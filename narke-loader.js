@@ -6,10 +6,10 @@
    Kill switch (same rule as the home tile in home.js): localStorage smd_narke = "0" or ?narke=0 for this load. */
 (function (G) {
   "use strict";
-  var V = "nrk9";
-  var CSS = ["specialty.css", "narke.css", "narke-explore-ui.css", "narke-clinic.css", "narke-vent.css", "narke-vent-bridge.css"];
+  var V = "nrk26-tts1";
+  var CSS = ["specialty.css", "narke.css", "narke-explore-ui.css", "narke-clinic.css", "narke-vent.css", "narke-vent-bridge.css", "narke-audio.css"];
   var JS = ["specialty-core.js", "specialty-data.js", "specialty-stage.js", "specialty-shell.js", "specialty-learn.js", "specialty-bank.js",
-    "specialty-explore.js", "specialty-tools.js", "specialty-notes.js", "narke.js", "narke-explore-ui.js", "narke-clinic.js", "narke-vent.js", "narke-vent-bridge.js"];
+    "specialty-explore.js", "specialty-tools.js", "specialty-notes.js", "narke.js", "narke-explore-ui.js", "narke-clinic.js", "narke-vent.js", "narke-vent-bridge.js", "narke-audio.js"];
   var BASE = G.SMD_NARKE_BASE || "/narke/";
   var loading = null;
 
@@ -44,19 +44,21 @@
   function load() {
     if (loading) return loading;
     CSS.forEach(css);
-    loading = Promise.all(JS.map(js)).then(models).then(function () {
+    loading = Promise.all(JS.map(js).concat(!G.SMD_LA_DOSES ? [js("la-doses.js")] : [])).then(models).then(function () {
       var T = G.NARKE;
       if (T && T._syncModels) T._syncModels();
       return T;
     }, function (e) { loading = null; throw e; });
     return loading;
   }
-  function fail() { try { if (G.toast) G.toast("Narkē could not load. Check your connection and try again."); } catch (e) {} }
+  function fail() { try { if (G.toast) G.toast("Anaesthetica could not load. Check your connection and try again."); } catch (e) {} }
+  // Full-screen loader with a medical fact while the files download (smd-loader.js).
+  function shown(p) { return G.SMD_LOADER ? G.SMD_LOADER.during(p, "NARKE") : p; }
   function real() { return G.NARKE && G.NARKE !== stub ? G.NARKE : null; }
 
   var stub = {
     // Loaded but no host (a script failed to run): the same retry message as a failed download.
-    open: function () { if (!enabled()) return false; load().then(function () { var t = real(); if (t) t.open(); else fail(); }, fail); return true; },
+    open: function () { if (!enabled()) return false; shown(load()).then(function () { var t = real(); if (t) t.open(); else fail(); }, fail); return true; },
     // Review Desk "Read it": false when switched off, as the real openCase answers.
     openCase: function (id) { if (!enabled()) return false; return load().then(function () { var t = real(); if (!t) fail(); return t ? t.openCase(id) : false; }, function () { fail(); return false; }); },
     isOpen: function () { return false; },

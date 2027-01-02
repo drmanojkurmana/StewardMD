@@ -67,6 +67,17 @@
    }
   },
   {
+   "tx": "The Berlin definition of **ARDS** needs a recent insult within one week with **bilateral opacities** that effusions, collapse or heart failure cannot explain. Grading uses oxygenation on at least 5 cm H2O of PEEP: mild when the **PaO2/FiO2 ratio** is 200 to 300, moderate from 100 to 200, and severe below 100. Ventilate with low tidal volumes near 6 mL per kg and keep plateau pressure under 30 cm H2O.",
+   "say": "This frontal chest radiograph shows diffuse bilateral infiltrates with labels marking oxygenation and PEEP thresholds. ARDS needs a known insult within one week with bilateral opacities not fully explained by effusions, collapse, cardiac failure or fluid overload. Severity bands are mild 200 to 300, moderate 100 to 200 and severe below 100 on PEEP above 5, managed with low tidal volume ventilation.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/ans-ventilation-gen1.webp",
+    "alt": "Frontal chest radiograph with diffuse bilateral opacities labelled bilateral infiltrates with oxygenation and PEEP thresholds.",
+    "caption": "Chest radiograph showing bilateral infiltrates meeting ARDS criteria, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Weaning begins when the cause has resolved and the patient is haemodynamically stable. Useful predictors include a rapid shallow breathing index below about 100 per minute per litre, minute ventilation below 10 L/min, vital capacity above 10 mL/kg, and negative inspiratory force of at least minus 20 cm H2O. Oxygen saturation above 90 percent and PEEP below 5 cm H2O also support success. A spontaneous breathing trial, often with low pressure support, tests readiness before **extubation**. No single index is fully predictive.",
    "say": "Weaning begins when the cause has resolved and the patient is haemodynamically stable. Useful predictors include a rapid shallow breathing index below about 100 per minute per litre, minute ventilation below 10 litres per minute, vital capacity above 10 mL per kg, and negative inspiratory force of at least minus 20 cm H2O. Oxygen saturation above 90 percent and PEEP below 5 cm H2O also support success. A spontaneous breathing trial, often with low pressure support, tests readiness before extubation. No single index is fully predictive.",
    "vis": {
@@ -117,6 +128,51 @@
    "tx": "Non-invasive ventilation uses a mask rather than an airway. **CPAP** is the simplest form and helps congestive heart failure and obstructive sleep apnoea. **BiPAP** provides inspiratory and expiratory pressures, with the expiratory level acting as PEEP. Switch to invasive ventilation if there is respiratory arrest, respiratory rate above 35 per minute, severe acidosis with pH below 7.25, life-threatening hypoxaemia, or failure to improve. Ventilator-associated pneumonia is pneumonia starting 48 hours or more after intubation.",
    "say": "Non-invasive ventilation uses a mask rather than an airway. CPAP is the simplest form and helps congestive heart failure and obstructive sleep apnoea. BiPAP provides inspiratory and expiratory pressures, with the expiratory level acting as PEEP. Switch to invasive ventilation if there is respiratory arrest, respiratory rate above 35 per minute, severe acidosis with pH below 7.25, life-threatening hypoxaemia, or failure to improve. Ventilator-associated pneumonia is pneumonia starting 48 hours or more after intubation.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Mechanical ventilation in respiratory failure follows lung-protective principles to avoid ventilator-induced lung injury. Tidal volumes are targeted strictly at six millilitres per kilogram of predicted body weight, with plateau pressures maintained below thirty centimetres of water and driving pressure below fourteen. The Berlin definition categorizes ARDS into mild, moderate, and severe using PaO2 to FiO2 ratios. A rapid shallow breathing index under 105 predicts successful extubation.",
+   "say": "High-yield for the exam. Mechanical ventilation in respiratory failure follows lung-protective principles to avoid ventilator-induced lung injury. Tidal volumes are targeted strictly at six millilitres per kilogram of predicted body weight, with plateau pressures maintained below thirty centimetres of water and driving pressure below fourteen. The Berlin definition categorizes ARDS into mild, moderate, and severe using PaO2 to FiO2 ratios. A rapid shallow breathing index under 105 predicts successful extubation.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Lung protective tidal volume",
+      "Six millilitres per kilogram calculated from ideal predicted body weight"
+     ],
+     [
+      "Target plateau airway pressure",
+      "Maintained below thirty centimetres of water to prevent barotrauma alveolar rupture"
+     ],
+     [
+      "Driving pressure safe threshold",
+      "Maintained strictly below fourteen centimetres of water to optimize lung mechanics"
+     ],
+     [
+      "Berlin mild ARDS definition",
+      "PaO2 to FiO2 ratio between two hundred and three hundred"
+     ],
+     [
+      "Berlin moderate ARDS criteria",
+      "PaO2 to FiO2 ratio between one hundred and two hundred"
+     ],
+     [
+      "Berlin severe ARDS threshold",
+      "PaO2 to FiO2 ratio under one hundred with positive end-expiratory pressure"
+     ],
+     [
+      "Weaning predictor RSBI limit",
+      "Respiratory rate divided by tidal volume less than one hundred five"
+     ],
+     [
+      "High PEEP hemodynamic hazard",
+      "Decreases right ventricular venous return producing systemic arterial hypotension"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [

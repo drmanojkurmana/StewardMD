@@ -1,0 +1,165 @@
+{
+ "id": "ner1-gaze",
+ "unit": "ner1",
+ "level": "resident",
+ "minutes": 6,
+ "review": {
+  "status": "ai_drafted",
+  "verify": [
+   "The MLF side is the side of the eye that does not turn in."
+  ]
+ },
+ "competencies": [],
+ "title": {
+  "en": "Eyes that do not move together",
+  "hi": "जो आँखें साथ नहीं घूमतीं"
+ },
+ "idea": {
+  "en": "One eye fails: a nerve. Both fail to look one way: the gaze centre. One eye does not turn in: the MLF.",
+  "hi": "एक आँख न घूमे: nerve। दोनों एक ओर न देखें: gaze centre। एक आँख अंदर न आए: MLF।"
+ },
+ "see": {
+  "diagram": "diagrams/ner1-gaze.svg",
+  "w": 320,
+  "h": 300,
+  "alt": {
+   "en": "Three pairs of eyes in a right one-and-a-half syndrome: looking right, ahead and left. Only the left eye moves, outwards.",
+   "hi": "दाएँ one-and-a-half syndrome में आँखों के तीन जोड़े: दाएँ, सामने और बाएँ देखते हुए। केवल बाईं आँख बाहर की ओर हिलती है।"
+  },
+  "caption": {
+   "en": "Right one-and-a-half syndrome. Top: asked to look right. Middle: ahead. Bottom: asked to look left.",
+   "hi": "दायाँ one-and-a-half syndrome। ऊपर: दाएँ देखने को कहा। बीच: सामने। नीचे: बाएँ देखने को कहा।"
+  },
+  "credit": "Original drawing, Neûron (MAIKNOWLEDGE LLP)",
+  "hotspots": [
+   {
+    "x": 0.5,
+    "y": 0.17,
+    "label": {
+     "en": "Asked to look right",
+     "hi": "दाएँ देखने को कहा"
+    },
+    "note": {
+     "en": "Neither eye moves. The right gaze centre is lost.",
+     "hi": "कोई आँख नहीं हिलती। दायाँ gaze centre गया।"
+    }
+   },
+   {
+    "x": 0.7,
+    "y": 0.83,
+    "label": {
+     "en": "Asked to look left",
+     "hi": "बाएँ देखने को कहा"
+    },
+    "note": {
+     "en": "The left eye turns out and beats. The right eye stays in the middle, because its MLF is cut.",
+     "hi": "बाईं आँख बाहर जाती है और झटके लेती है। दाईं आँख बीच में रहती है, क्योंकि उसका MLF कटा है।"
+    }
+   }
+  ]
+ },
+ "why": {
+  "steps": [
+   {
+    "en": "To look right, the right sixth nerve nucleus fires. It moves the right eye out, and it sends a message up the left MLF to turn the left eye in.",
+    "hi": "दाएँ देखने के लिए दायाँ sixth nerve nucleus चलता है। वह दाईं आँख बाहर ले जाता है, और बाएँ MLF से संदेश भेजकर बाईं आँख अंदर लाता है।"
+   },
+   {
+    "en": "Cut the left MLF and the left eye does not turn in on looking right. The right eye beats as it turns out. The MLF is named by the eye that fails.",
+    "hi": "बायाँ MLF कटे तो दाएँ देखने पर बाईं आँख अंदर नहीं आती। दाईं आँख बाहर जाते हुए झटके लेती है। MLF का नाम उस आँख से पड़ता है जो नहीं घूमती।"
+   },
+   {
+    "en": "Cut the gaze centre and the MLF on the same side and you lose one and a half of the two sideways movements.",
+    "hi": "एक ही ओर gaze centre और MLF कटें तो बगल की दो में से डेढ़ गतियाँ चली जाती हैं।"
+   },
+   {
+    "en": "A third nerve palsy is different: the lid is closed, the eye rests out and down, and the pupil may be wide.",
+    "hi": "Third nerve palsy अलग है: पलक बंद, आँख बाहर और नीचे, और पुतली चौड़ी हो सकती है।"
+   }
+  ],
+  "analogy": {
+   "en": "The gaze centre is the conductor, and the MLF is the wire to the second violin.",
+   "hi": "Gaze centre संचालक है, और MLF दूसरे वायलिन तक का तार।"
+  }
+ },
+ "spot": [
+  {
+   "en": "In a young adult think of multiple sclerosis. In an older one think of a small stroke.",
+   "hi": "युवा में multiple sclerosis सोचें। बड़ी उम्र में छोटा स्ट्रोक।"
+  },
+  {
+   "en": "Myasthenia can copy an MLF lesion. Test for tiring.",
+   "hi": "Myasthenia MLF के लीज़न जैसी दिख सकती है। थकान की जाँच करें।"
+  }
+ ],
+ "todo": [
+  {
+   "en": "Cut MLF alone on the left, open Eyes, and press To the right.",
+   "hi": "बाईं ओर केवल MLF काटें, आँखें खोलें, और दाएँ दबाएँ।"
+  }
+ ],
+ "remember": {
+  "en": "The MLF side is the side of the eye that does not turn in.",
+  "hi": "MLF की साइड वही है जिस ओर की आँख अंदर नहीं आती।"
+ },
+ "check": [
+  {
+   "q": {
+    "en": "On looking left, the right eye stays in the middle and the left eye beats. Which lesion?",
+    "hi": "बाएँ देखने पर दाईं आँख बीच में रहती है और बाईं झटके लेती है। कौन सा लीज़न?"
+   },
+   "o": [
+    {
+     "en": "Left MLF",
+     "hi": "बायाँ MLF"
+    },
+    {
+     "en": "Right MLF",
+     "hi": "दायाँ MLF"
+    },
+    {
+     "en": "Left sixth nerve",
+     "hi": "बाईं sixth nerve"
+    }
+   ],
+   "a": 1,
+   "why": {
+    "en": "The right eye fails to turn in, so it is the right MLF.",
+    "hi": "दाईं आँख अंदर नहीं आती, इसलिए दायाँ MLF।"
+   }
+  },
+  {
+   "q": {
+    "en": "Neither eye looks right, and only the left eye moves on looking left. Where?",
+    "hi": "कोई आँख दाएँ नहीं देखती, और बाएँ देखने पर केवल बाईं आँख हिलती है। कहाँ?"
+   },
+   "o": [
+    {
+     "en": "Right lower pons",
+     "hi": "दायाँ निचला pons"
+    },
+    {
+     "en": "Left lower pons",
+     "hi": "बायाँ निचला pons"
+    },
+    {
+     "en": "Right midbrain",
+     "hi": "दायाँ midbrain"
+    }
+   ],
+   "a": 0,
+   "why": {
+    "en": "The right gaze centre and the right MLF lie together in the lower pons.",
+    "hi": "दायाँ gaze centre और दायाँ MLF निचले pons में साथ हैं।"
+   }
+  }
+ ],
+ "test": {
+  "clinic": "lesion"
+ },
+ "glossary": [],
+ "sources": [
+  "Internuclear Ophthalmoplegia. StatPearls, NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK441970/",
+  "Vertebrobasilar Stroke. StatPearls, NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK556084/"
+ ]
+}

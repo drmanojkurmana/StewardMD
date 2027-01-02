@@ -3,7 +3,7 @@
  "module": "bio-translation",
  "subject": "biochemistry",
  "title": "Genetic code, translation and protein targeting",
- "minutes": 7,
+ "minutes": 8,
  "steps": [
   {
    "tx": "The **genetic code** is read in triplets called **codons**. Each codon is a three-base word in mRNA. There are 64 codons. Three of them are stop codons, and the remaining 61 code for 20 amino acids. Because there are more codons than amino acids, the code is **degenerate**. One amino acid can therefore be specified by more than one codon. Methionine and tryptophan are the only amino acids with a single codon.",
@@ -79,6 +79,17 @@
    }
   },
   {
+   "tx": "The image shows the **ribosome** with mRNA running across the **small subunit** from the 5 prime to the 3 prime end. The AUG start codon lies near the P site, where one tRNA holds the growing chain. A second tRNA enters the **A site**, the large subunit forms the peptide bond, and a nearby release factor will free the protein at a stop codon.",
+   "say": "Look at the ribosome in the image. Messenger RNA runs across the small subunit, with the AUG start codon marked near the P site. One transfer RNA sits in the P site and another enters the A site. The large subunit forms the peptide bond and the growing chain leaves from the top. A release factor waits nearby to free the finished protein when a stop codon arrives.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/bio-translation-gen1.webp",
+    "alt": "A large ribosome holds mRNA with tRNAs in the A and P sites while a new peptide exits and a release factor waits nearby.",
+    "caption": "Ribosome complex showing tRNA sites and peptide growth Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "The **aminoacyl tRNA synthetase** charges each tRNA with its correct amino acid, using ATP. This enzyme is the main proofreading step that checks the match between amino acid and tRNA. The **wobble hypothesis** explains why the third base of a codon can pair loosely with the anticodon. This allows fewer tRNA species than codons. Every mature tRNA ends in the sequence CCA at its 3 prime end.",
    "say": "The aminoacyl tRNA synthetase charges each tRNA with its correct amino acid, using ATP. This enzyme is the main proofreading step that checks the match between amino acid and tRNA. The wobble hypothesis explains why the third base of a codon can pair loosely with the anticodon. This allows fewer tRNA species than codons. Every mature tRNA ends in the sequence C C A at its three prime end.",
    "vis": {
@@ -150,6 +161,51 @@
      [
       "r",
       "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: The universal start codon is AUG encoding methionine in eukaryotes and N-formylmethionine in prokaryotes. The three stop codons are UAA, UAG, and UGA. Aminoacyl-tRNA synthetases ensure translational fidelity by matching amino acids to their cognate tRNAs, possessing proofreading hydrolytic sites. Prokaryotic 70S ribosomes consist of 50S and 30S subunits, while eukaryotic 80S ribosomes comprise 60S and 40S subunits. Aminoglycosides bind the 30S ribosomal subunit causing mRNA misreading, while chloramphenicol inhibits 50S peptidyl transferase activity.",
+   "say": "The universal start codon is AUG encoding methionine in eukaryotes and N-formylmethionine in prokaryotes. The three stop codons are UAA, UAG, and UGA. Aminoacyl-tRNA synthetases ensure translational fidelity by matching amino acids to their cognate tRNAs, possessing proofreading hydrolytic sites. Prokaryotic 70S ribosomes consist of 50S and 30S subunits, while eukaryotic 80S ribosomes comprise 60S and 40S subunits. Aminoglycosides bind the 30S ribosomal subunit causing mRNA misreading, while chloramphenicol inhibits 50S peptidyl transferase activity.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Initiation codon",
+      "AUG codes for methionine in eukaryotes and N-formylmethionine in bacteria"
+     ],
+     [
+      "Termination stop codons",
+      "UAA, UAG, and UGA signal translational termination via release factors"
+     ],
+     [
+      "Genetic code degeneracy",
+      "Multiple codons specify a single amino acid except methionine and tryptophan"
+     ],
+     [
+      "Wobble hypothesis mechanism",
+      "Non-standard base pairing allowed at third 3-prime codon base position"
+     ],
+     [
+      "Aminoacyl-tRNA charging",
+      "Aminoacyl-tRNA synthetase uses ATP and proofreads amino acid fit"
+     ],
+     [
+      "30S subunit inhibitors",
+      "Aminoglycosides cause codon misreading while tetracyclines block aminoacyl-tRNA entry"
+     ],
+     [
+      "50S subunit inhibitors",
+      "Macrolides prevent translocation and chloramphenicol inhibits peptidyl transferase activity"
+     ],
+     [
+      "Diphtheria toxin target",
+      "ADP-ribosylates elongation factor eEF-2 halting eukaryotic protein translation"
      ]
     ]
    }

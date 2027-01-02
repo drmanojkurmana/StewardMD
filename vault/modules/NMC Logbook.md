@@ -393,6 +393,10 @@ record already pins exactly what would be signed, so nothing in this design has 
 PDF → share sheet), `SMD_PDF.fromHtml` (html2canvas + jsPDF) elsewhere, browser print as the last
 fallback. No new dependency.
 
+**Since 2026-12-06 (FASTUP 3.4)** `sharePdfFromHtml` tries the Rust PDF maker first (`smd-pdf-html.js` +
+`smd-pdf.js`), then the phone's print engine, then html2canvas. The Rust path paints a text-free cell table (this
+QR) as an image so the modules stay square; `test/run-rust-pdf-html-ui.mjs` scans it back from the PDF.
+
 **The print QR is a TABLE, not the SVG** (`SMD_PGLOG_QR.toTableHtml` + `tableCss`). html2canvas's
 inline-SVG support is unreliable and a QR that silently fails to render is worse than none, because
 the document still says it is verifiable. It needs an explicit `<colgroup>`: `table-layout: fixed`
@@ -583,3 +587,7 @@ CSV escaping, the consent gate and the backup envelope. `test/run-pglog-quick-ui
 real app in headless Chrome: three taps to a saved entry, the supervisor gate for an MS programme,
 dictation filling the form, the consent sheet blocking the camera, and the analytics page refusing
 to print a percentage from three procedures.
+
+## iPad (2026-11-04)
+On a tablet at 1000 px and wider `pglog-screens.js` `entrySplit()` shows an open entry beside the entries list
+(`data-pgl="entryswap"`). Styles in `ipad-care.css`.

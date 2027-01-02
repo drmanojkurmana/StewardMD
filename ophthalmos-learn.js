@@ -6,6 +6,20 @@
    ophthalmos-data.js. Loaded after the other feature files. */
 (function (G) {
   "use strict";
+
+  /* Credit only on tap (owner 2026-12-16: "No image should have a credit line unless i icon is pressed and seen",
+     "No gemini anywhere, I should see only StewardMD ORIGINAL"). Inside StewardMD this is its small
+     "Image attribution and license (i)" line (smd-attrib.js); elsewhere a tap-to-open line with the same words. */
+  function attribLine(info) {
+    if (G.SMD_ATTRIB) return G.SMD_ATTRIB.link(info);
+    var e = function (s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); };
+    var cr = String(info.cr || "").replace(/\s*\([^)]*\b(?:claude|gemini|ai-generated)\b[^)]*\)/ig, "");
+    var who = /stewardmd|maik(?:nowledge)?|redrawn|^$/i.test(cr) ? "StewardMD original" : cr;
+    var bits = [e(who)];
+    if (who !== "StewardMD original" && info.li) bits.push(e(info.li));
+    if (who !== "StewardMD original" && /^https:\/\//.test(info.u || "")) bits.push('<a href="' + e(info.u) + '" target="_blank" rel="noopener noreferrer">Reference</a>');
+    return '<details class="oph-attrib" style="font-size:11px;margin-top:2px"><summary style="min-height:44px;cursor:pointer">Image attribution and license \u24d8</summary>' + bits.join(" · ") + "</details>";
+  }
   var O = G.OPHTHALMOS;
   if (!O || !O._internal) return;
   var I = O._internal, st = O._st, C = G.OPHTHALMOS_CORE, D = G.OPHTHALMOS_DATA, S = G.OPHTHALMOS_STAGE, A = I.ACTIONS, K = I.KEYS;
@@ -15,6 +29,7 @@
   /* ---------- Learn chrome, English and Hindi ---------- */
   var STR = {
     learn: { en: "Learn", hi: "सीखें" }, test: { en: "Test", hi: "टेस्ट" }, mode: { en: "Learn or test", hi: "सीखें या टेस्ट" },
+    imgLib: { en: "Image Library", hi: "Image Library" }, imgLibSub: { en: "Every eye image in the app, with its caption", hi: "ऐप की हर आँख की image, caption के साथ" },
     close: { en: "Close Ophthalmós", hi: "Ophthalmós बंद करें" }, back: { en: "Back", hi: "वापस" },
     homeSub: { en: "One idea at a time", hi: "एक समय में एक बात" },
     langSwitch: { en: "Switch to Hindi", hi: "अंग्रेज़ी में बदलें" }, language: { en: "Language", hi: "भाषा" },
@@ -232,6 +247,11 @@
   function picSize(see) { return deckSize(see) || (see.w > 0 && see.h > 0 ? { w: see.w, h: see.h } : null); }
   // Image library: files under learn/media/, beside the lessons (so the host's base URL covers them).
   function mediaUrl(m) { return BASE + "learn/media/" + m.file; }
+  function remoteFetch(url) {
+    var RM = G.SMD_REMOTE_MEDIA;
+    var pending = RM && RM.resolve ? RM.resolve(url) : Promise.resolve(url);
+    return pending.then(function (u) { return G.fetch(u); });
+  }
   function moreIds(l) { return ((l && l.see.more) || []).filter(function (id) { return W.media && W.media[id]; }); }
   // An animation's SVG source, fetched once. It is inlined (scoped per instance by D.scopeSvg) so it can be paused
   // and so its own reduced-motion rule applies; photos and still illustrations stay <img>.
@@ -239,7 +259,7 @@
     var c = W.svg[id];
     if (c) return c.p;
     c = W.svg[id] = { t: null };
-    c.p = G.fetch(mediaUrl(W.media[id])).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+    c.p = remoteFetch(mediaUrl(W.media[id])).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
       .then(function (t) { c.t = t; return t; }, function (e) { delete W.svg[id]; throw e; });
     return c.p;
   }
@@ -306,7 +326,7 @@
       W.loading.then(function () { if (st.view === "hub" && st.prefs.tab === "learn") home(); });
     } else if (!W.ix) body = '<section class="oph-today"><p class="oph-today-line">' + s("ixErr") + '</p><button class="oph-btn pri" data-act="lnretryix">' + ico("refresh") + " " + s("retry") + "</button></section>";
     else if (!allIds().length) body = '<section class="oph-today"><p class="oph-today-line">' + s("none") + "</p></section>";
-    else body = startCard() + reviseRow() + unitsHtml();
+    else body = startCard() + reviseRow() + imglibRow() + unitsHtml();
     paint(markTop(s("homeSub")) +
       '<div class="oph-scroll oph-pad ln-home"><div class="ln-col">' + tabs("learn") + body + (O._explore ? O._explore.homeHtml() : "") + referenceHtml() +
       "</div></div>", focusSel);
@@ -330,6 +350,12 @@
       '<p class="ln-start-idea">' + esc(plain(l.idea)) + "</p>" +
       '<p class="oph-small">' + s("min", { n: l.minutes }) + (u ? " · " + tx(u.title) : "") + (res ? " " + badge("learn.resident") : "") + "</p>" +
       '<button class="oph-btn pri oph-wide" data-act="lesson" data-l="' + esc(nx.id) + '">' + ico("play") + " " + (anyDone ? s("cont") : s("startHere")) + "</button></div></section>";
+  }
+
+  /* Image Library (SMD_IMGLIB): the shared bank, filtered to Eye. Hidden when the flag is off. */
+  function imglibRow() {
+    try { if (!G.SMD_IMGLIB || !G.SMD_IMGLIB.enabled()) return ""; } catch (e) { return ""; }
+    return '<ul class="oph-clinics ln-imglib">' + row("lnimglib", "", tile("book"), s("imgLib"), s("imgLibSub"), "") + "</ul>";
   }
 
   function reviseRow() {
@@ -485,7 +511,7 @@
     // Each step rises in once (motion grammar: 6 px, 200 ms); keyboard steps and reduced motion skip the rise.
     var art = G.document.getElementById("lnArt");
     if (!noAnim && art) { art.classList.add("oph-reveal", "pre"); G.requestAnimationFrame(function () { G.requestAnimationFrame(function () { art.classList.remove("pre"); }); }); }
-    if (k === "see") { wireSee(l); fillSvgs(); }
+    if (k === "see") { wireSee(l); fillSvgs(); wireRedrawSee(l); }
     if (k === "fields") paintFields();
     var ban = G.document.querySelector(".ln-banner img");
     if (ban) ban.addEventListener("error", function () { ban.parentNode.hidden = true; });
@@ -560,11 +586,38 @@
       '<figure class="ln-fig"><div class="ln-pic' + (see.img ? "" : " diagram") + '" id="lnPic"' + style + ">" +
       '<button class="ln-pic-b" data-act="lnzoom" aria-label="' + s("enlarge", { x: plain(see.alt) }) + '"><img id="lnImg" src="' + esc(imgSrc(see)) + '" alt="' + esc(plain(see.alt)) + '"' +
       (sz ? ' width="' + sz.w + '" height="' + sz.h + '"' : "") + ' decoding="async"></button>' + hots + "</div>" +
-      "<figcaption>" + tx(see.caption) + (see.credit ? ' <span class="oph-credit" lang="en">' + esc(see.credit) + "</span>" : "") + "</figcaption></figure>" +
+      "<figcaption>" + tx(see.caption) + (see.credit ? attribLine({ cr: see.credit }) : "") + "</figcaption></figure>" +
       '<p class="oph-small ln-tap" id="lnTap">' + s("tapPoints") + "</p>" +
       '<ol class="ln-hotlist" id="lnHotList">' + hotList(l) + "</ol>" +
       (hs.length && hs.some(function (h, i) { return !W.hot[i]; }) ? '<button class="oph-btn sec ln-showall" data-act="lnshowall">' + s("showAll") + "</button>" : "") +
-      moreHtml(l);
+      moreHtml(l) +
+      (G.SMD_IMGLIB && G.SMD_IMGLIB.redrawFigsOn && G.SMD_IMGLIB.redrawFigsOn()
+        ? '<div class="oph-redraw-slot" data-rf-key="lesson:' + esc(l.id) + '"></div>'
+        : "");
+  }
+  function wireRedrawSee(l) {
+    if (!l || !(G.SMD_IMGLIB && G.SMD_IMGLIB.redrawFigsOn && G.SMD_IMGLIB.redrawFigsOn() && G.SMD_IMGLIB.redrawLinksFor)) return;
+    var slot = G.document.querySelector('#lnArt .oph-redraw-slot[data-rf-key="lesson:' + l.id + '"]');
+    if (!slot) return;
+    G.SMD_IMGLIB.redrawLinksFor("ophthalmos", "lesson:" + l.id).then(function (figs) {
+      if (!slot.isConnected || !figs || !figs.length || !W.les || W.les.id !== l.id) return;
+      slot.innerHTML = '<h3 class="ln-moreh">' + s("more") + '</h3><div class="ln-more">' + figs.slice(0, 6).map(function (f) {
+        var url = G.KBFigure && G.KBFigure.apiUrl ? G.KBFigure.apiUrl(f.s) : f.s;
+        var attrs = G.KBFigure && G.KBFigure.imgAttrs ? G.KBFigure.imgAttrs(url) : ('src="' + esc(url) + '"');
+        var ar = Number(f.ar), arS = (ar > 0 && isFinite(ar)) ? ' style="aspect-ratio:' + ar.toFixed(4) + '"' : "";
+        var cap = (f.t || "") + (f.c ? ": " + f.c : "");
+        var leg = f.c || f.t || "";
+        var figCap = (G.KBFigure && G.KBFigure.redrawCaptionHtml)
+          ? G.KBFigure.redrawCaptionHtml(f, { creditClass: "oph-credit" })
+          : ('<figcaption class="smd-rfig-cap"><b class="smd-rfig-t">' + esc(f.t || "") + "</b>" +
+            (leg ? '<span class="smd-rfig-leg">' + esc(leg) + "</span>" : "") +
+            '<span class="smd-rfig-cr oph-credit" lang="en">Credits: StewardMD Original</span></figcaption>');
+        return '<figure class="ln-mfig oph-redraw-fig"><button class="ln-mpic" data-act="lnzoom" data-rf-src="' + esc(url) + '" data-rf-alt="' + esc(f.a || f.t || "") + '" data-rf-cap="' + esc(cap) + '" data-rf-leg="' + esc(leg) + '" aria-label="' + s("enlarge", { x: f.t || "Figure" }) + '"' + arS + ">" +
+          '<img class="oph-redraw-img" ' + attrs + ' alt="' + esc(f.a || f.t || "") + '" draggable="false" loading="lazy" decoding="async"></button>' +
+          figCap + "</figure>";
+      }).join("") + "</div>";
+      if (G.KBFigure && G.KBFigure.wire) G.KBFigure.wire(slot, { selector: "img.oph-redraw-img" });
+    });
   }
   /* ---------- More pictures: image-library items under the main one, each with its caption and credit ---------- */
   function moreHtml(l) {
@@ -587,12 +640,8 @@
   }
   // Credit as the licence asks: author, licence (linked), source link, "adapted" when changed; originals name MAIKNOWLEDGE LLP.
   function creditHtml(m) {
-    var c = D.mediaCredit(m), parts = [];
-    function a(u, t) { return '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(t) + "</a>"; }
-    if (c.by) parts.push(esc(c.by));
-    parts.push(c.licenceUrl ? a(c.licenceUrl, c.licence) : esc(c.licence));
-    if (c.source) parts.push(a(c.source, /commons\.wikimedia\.org/.test(c.source) ? "Wikimedia Commons" : "Source") + (c.adapted ? ", adapted" : ""));
-    return '<span class="oph-credit" lang="en">' + parts.join(" · ") + "</span>";
+    var c = D.mediaCredit(m);
+    return attribLine({ cr: c.by, li: c.licence + (c.adapted ? ", adapted" : ""), u: c.source || "" });
   }
   // Fill each animation frame painted before its SVG arrived.
   function fillSvgs() {
@@ -720,7 +769,10 @@
     img.decoding = "async";
     img.onload = function () { o.ok = true; o.wait.splice(0).forEach(function (f) { f(); }); };
     img.onerror = function () { o.bad = true; o.wait.splice(0).forEach(function (f) { f(); }); };
-    img.src = mediaUrl(m);
+    var raw = mediaUrl(m);
+    var RM = G.SMD_REMOTE_MEDIA;
+    var pending = RM && RM.resolve ? RM.resolve(raw) : Promise.resolve(raw);
+    pending.then(function (u) { img.src = u; }, function () { img.src = raw; });
     return o;
   }
   // The loss mask for one canvas: a small alpha map (MW x MH) computed from the pattern model in ophthalmos-data.js,
@@ -852,7 +904,12 @@
     var l = W.les, mid = b && b.getAttribute && b.getAttribute("data-m"), m = mid && W.media && W.media[mid], r = root();
     var pic = G.document.getElementById("lnPic"), see, sz;
     if (!l || W.zoom) return;
-    if (m) { see = { img: m.kind === "photo", alt: m.alt, caption: m.caption, src: mediaUrl(m) }; sz = { w: m.w, h: m.h }; }
+    if (b && b.getAttribute && b.getAttribute("data-rf-src")) {
+      var im = b.querySelector("img");
+      var live = (im && (im.currentSrc || im.src)) || b.getAttribute("data-rf-src");
+      see = { img: true, alt: b.getAttribute("data-rf-alt") || "", caption: b.getAttribute("data-rf-cap") || "", legend: b.getAttribute("data-rf-leg") || "", isRedraw: true, src: live };
+      sz = { w: (im && im.naturalWidth) || 800, h: (im && im.naturalHeight) || 600 };
+    } else if (m) { see = { img: m.kind === "photo", alt: m.alt, caption: m.caption, src: mediaUrl(m) }; sz = { w: m.w, h: m.h }; }
     else {
       see = l.see;
       if (!pic || pic.classList.contains("err")) return;
@@ -863,11 +920,17 @@
     z.setAttribute("role", "dialog");
     z.setAttribute("aria-modal", "true");
     z.setAttribute("aria-label", D.t(STR.enlarged, L()));
+    var zCap = see.isRedraw
+      ? ((G.KBFigure && G.KBFigure.redrawCaptionHtml)
+          ? G.KBFigure.redrawCaptionHtml({ c: see.legend || see.caption }, { showTitle: false, captionClass: "oph-zcap", creditClass: "oph-credit" })
+          : ('<figcaption class="smd-rfig-cap oph-zcap"><span class="smd-rfig-leg">' + esc(see.legend || see.caption) + '</span><span class="smd-rfig-cr oph-credit">Credits: StewardMD Original</span></figcaption>'))
+      : ('<p class="oph-zcap">' + tx(see.caption) + "</p>");
     z.innerHTML = I.top(s("closeImg"), s("enlarged"), s("zoomHint"),
         '<button class="oph-icon" data-act="lnzin" aria-label="' + s("zoomIn") + '">' + ico("plus") + "</button>" +
         '<button class="oph-icon" data-act="lnzfit" aria-label="' + s("fit") + '">' + ico("target") + "</button>") +
-      '<div class="oph-stage' + (see.img ? "" : " ln-zdiag") + '" id="lnZStage"><img id="lnZImg" src="' + esc(see.src || imgSrc(see)) + '" alt="' + esc(plain(see.alt)) + '" width="' + sz.w + '" height="' + sz.h + '" decoding="async"></div>' +
-      '<p class="oph-zcap">' + tx(see.caption) + "</p>";
+      '<div class="oph-stage' + (see.img ? "" : " ln-zdiag") + '" id="lnZStage"><img id="lnZImg" src="' + esc(see.src || imgSrc(see)) + '" alt="' + esc(plain(see.alt)) + '" width="' + sz.w + '" height="' + sz.h + '" draggable="false" decoding="async"></div>' +
+      zCap;
+    z.addEventListener("contextmenu", function (e) { e.preventDefault(); });
     Array.prototype.forEach.call(r.children, function (c) { c.inert = true; });
     r.appendChild(z);
     W.zoom = z; W.zoomFrom = b && b.nodeType === 1 ? b : null;
@@ -996,6 +1059,7 @@
   A.lnsetlang = function (b) { setPrefs("lang", b.getAttribute("data-l")); firstRun(); var f = G.document.querySelector('[data-act=lnsetlang][data-l="' + L() + '"]'); try { f.focus({ preventScroll: true }); } catch (e) {} };
   A.lnlang = function () { setPrefs("lang", L() === "hi" ? "en" : "hi"); if (W.again) W.again(".ln-lang"); };
   A.lnretryix = function () { load(); home(); };
+  A.lnimglib = function () { try { if (G.SMD_IMGLIB) G.SMD_IMGLIB.open({ system: "eye" }); } catch (e) {} };
   A.lesson = function (b) { openLesson(b.getAttribute("data-l") || b.getAttribute("data-k")); };
   A.lnexit = function () { I.leave(); O._renderHub(); };
   A.lnnext = function () { if (W.les && W.step < stepKeys(W.les).length - 1) renderStep(W.step + 1); };

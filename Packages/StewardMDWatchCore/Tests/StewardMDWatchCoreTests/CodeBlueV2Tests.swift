@@ -356,7 +356,7 @@ final class CodeBlueV2Tests: XCTestCase {
         XCTAssertEqual(json["v"] as! Int, 2)
         XCTAssertEqual(json["mode"] as! String, "adult")
         XCTAssertEqual(json["durationSeconds"] as! Int, 210)
-        XCTAssertEqual((json["startedAt"] as! String).prefix(4), "2026")
+        XCTAssertEqual(ISO8601DateFormatter().date(from: try XCTUnwrap(json["startedAt"] as? String)), startedAt)
         let events = json["events"] as! [[String: Any]]
         XCTAssertTrue(events.allSatisfy { $0["edited"] != nil && $0["id"] != nil })
         let summary = json["summary"] as! [String: Any]
@@ -397,5 +397,25 @@ final class CodeBlueV2Tests: XCTestCase {
         XCTAssertFalse(m.nextDrug.contains(" mg"))
         m.setMode(.adult)
         XCTAssertTrue(m.nextDrug.contains("1 mg"))
+    }
+
+    @MainActor
+    func test_setModeUpdatesIntervalAndLogsOnlyWhenRunning() {
+        let m = model()
+        m.setMode(.neonatal)
+        XCTAssertEqual(m.mode, .neonatal)
+        XCTAssertTrue(m.events.isEmpty)
+        XCTAssertTrue(m.tick(60))
+        XCTAssertEqual(m.cycle, 2)
+
+        m.startCode(mode: .adult)
+        let modeEventsBefore = m.events.filter { $0.kind == .modeSet }.count
+        m.setMode(.adult)
+        XCTAssertEqual(m.events.filter { $0.kind == .modeSet }.count, modeEventsBefore)
+
+        m.setMode(.paediatric)
+        XCTAssertEqual(m.mode, .paediatric)
+        XCTAssertEqual(m.events.filter { $0.kind == .modeSet }.count, modeEventsBefore + 1)
+        XCTAssertTrue(m.events.last?.label.contains("Paediatric") == true)
     }
 }

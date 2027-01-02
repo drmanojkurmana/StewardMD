@@ -1,6 +1,7 @@
 {
   "id": "choroidal_melanoma",
   "name": "Choroidal melanoma",
+  "hyTerms": ["melanocytes within the choroidal stroma","characteristic mushroom shape","Bruch membrane","secondary serous retinal detachment","lipofuscin","orange pigment","monosomy 3","chromosome 8q","haematogenous","strong hepatic tropism","most common primary intraocular malignancy","collar-stud","photopsia","thickness greater than about 2 mm","subretinal fluid","low internal reflectivity","acoustic hollowing","choroidal excavation","liver imaging","plaque brachytherapy","proton beam radiotherapy","enucleation","tebentafusp","HLA-A*02:01-positive"],
   "aliases": [
     "uveal melanoma",
     "posterior uveal melanoma",
@@ -60,7 +61,7 @@
     ],
     "crossLinks": [],
     "management": [
-      "Treat suitable tumours with eye-preserving radiotherapy — plaque brachytherapy or proton-beam therapy — as the mainstay of local control",
+      "Treat suitable tumours with eye-preserving radiotherapy, plaque brachytherapy or proton-beam therapy, as the mainstay of local control",
       "Reserve enucleation for large tumours, extensive local invasion or a blind painful eye not amenable to conservative treatment",
       "Consider adjunctive transpupillary thermotherapy or local resection in selected cases",
       "Undertake cytogenetic and gene-expression prognostication for monosomy 3 and chromosome 8q gain on biopsy material to stratify metastatic risk",
@@ -107,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of choroidal melanoma."
+    },
+    {
+      "id": "choroidal_melanoma-uveal-choroidal-melanoma-total-management-nccn-2026",
+      "title": "Uveal / Choroidal Melanoma Total Management (NCCN 2026)",
+      "page": "/kb/pathways/uveal-choroidal-melanoma-total-management-nccn-2026.html"
     }
   ],
   "tables": [
@@ -469,6 +475,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "choroidal-melanoma-fig1",
+      "type": "image",
+      "title": "Choroidal Melanoma Fundus and Ultrasound",
+      "src": "v1/kb/media/choroidal-melanoma-fig1.webp",
+      "alt": "Fundus image of large brown macular mass with orange pigment and detachment rim, with ultrasound inset showing collar button shape.",
+      "caption": "Fundus photo of pigmented collar stud melanoma with exudative detachment plus B-scan inset. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

@@ -23,13 +23,13 @@
       "jaundice",
       "abdominalPain"
     ],
-    "reasoningTemplate": "A severe, stereotyped pain episode in a patient with known sickle cell disease — often precipitated by dehydration, infection or hypoxia — indicates an acute vaso-occlusive crisis."
+    "reasoningTemplate": "A severe, stereotyped pain episode in a patient with known sickle cell disease, often precipitated by dehydration, infection or hypoxia, indicates an acute vaso-occlusive crisis."
   },
   "redFlags": [
-    "Acute chest syndrome — chest pain, cough, fever, hypoxia and a new pulmonary infiltrate; can progress rapidly to ARDS and multiorgan failure",
-    "Acute splenic sequestration — rapidly falling haemoglobin with splenic enlargement",
+    "Acute chest syndrome: chest pain, cough, fever, hypoxia and a new pulmonary infiltrate; can progress rapidly to ARDS and multiorgan failure",
+    "Acute splenic sequestration: rapidly falling haemoglobin with splenic enlargement",
     "Stroke / acute neurological deficit",
-    "Fever in a functionally asplenic patient — high risk of overwhelming encapsulated-organism sepsis"
+    "Fever in a functionally asplenic patient: high risk of overwhelming encapsulated-organism sepsis"
   ],
   "investigations": [
     {
@@ -39,7 +39,7 @@
       "test": "Assess hydration, oxygenation (SpO2/ABG) and screen for a precipitant (infection, hypoxia)"
     },
     {
-      "test": "CXR if chest pain / hypoxia / fever — exclude acute chest syndrome"
+      "test": "CXR if chest pain / hypoxia / fever: exclude acute chest syndrome"
     }
   ],
   "treatmentRef": null,
@@ -166,11 +166,6 @@
       "kind": "entry"
     },
     {
-      "id": "c2",
-      "label": "Tables PDF, Table 104-2",
-      "kind": "user-supplied"
-    },
-    {
       "id": "c3",
       "label": "Merck Manual Professional, Sickle Cell Disease, 2026",
       "url": "https://www.merckmanuals.com/professional/hematology-and-oncology/anemias-caused-by-hemolysis/sickle-cell-disease",
@@ -181,16 +176,6 @@
       "label": "GPnotebook, Management of painful crises (NICE CG143 summary)",
       "url": "https://gpnotebook.com/pages/haematology/management/management-of-painful-crises",
       "kind": "web"
-    },
-    {
-      "id": "c5",
-      "label": "Tables PDF, Table 285-3",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c6",
-      "label": "Tables PDF, Table 184-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -909,6 +894,35 @@
           "label": "No"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "sickle-cell-disease-fig1",
+      "type": "image",
+      "title": "Sickle Cell Vaso-Occlusive Crisis Pathophysiology",
+      "src": "v1/kb/media/sickle-cell-disease-fig1.webp",
+      "alt": "Medical illustration of sickle cell vaso-occlusive crisis showing deoxygenated haemoglobin polymerisation, erythrocyte sickling, endothelial cytoadherence, microvascular capillary plugging, intravascular haemolysis, and resultant bone marrow infarction.",
+      "caption": "Illustration of sickle erythrocyte polymerization causing microvascular occlusion, haemolysis, and bone infarction. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "sickle-cell-disease-fig2",
+      "type": "image",
+      "title": "Sickle Cell Molecular Pathophysiology",
+      "src": "v1/kb/media/sickle-cell-disease-fig2.webp",
+      "alt": "Molecular illustration detailing the GAG to GTG beta-globin mutation, exposure of hydrophobic valine causing HbS polymerisation into tactoid ropes, red cell sickling, microvascular vaso-occlusion, and hydroxyurea intervention.",
+      "caption": "Diagram of beta-globin point mutation, deoxygenated HbS polymerisation, tactoid formation, and vaso-occlusion. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "sickle-cell-disease-fig3",
+      "type": "image",
+      "title": "Sickle Cell Disease Smear",
+      "src": "v1/kb/media/sickle-cell-disease-fig3.webp",
+      "alt": "Blood smear with sickled cells, target cells, Howell Jolly body and reticulocytosis, plus normal RBC inset.",
+      "caption": "Blood smear showing sickled cells and target cells. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

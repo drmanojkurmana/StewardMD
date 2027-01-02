@@ -1,6 +1,7 @@
 {
   "id": "cervical_dystonia",
   "name": "Cervical dystonia (spasmodic torticollis)",
+  "hyTerms": ["basal ganglia","abnormal sensorimotor integration","torticollis","laterocollis","antecollis","retrocollis","sensory trick","geste antagoniste","sternocleidomastoid","botulinum toxin","electromyography","globus pallidus internus","deep brain stimulation","anticholinergics","baclofen","Wilson's disease","Copper studies","dopamine-blocking agents","Congenital muscular torticollis","Atlantoaxial rotatory subluxation","focal dystonia","head tremor","movement disorders neurologist"],
   "aliases": [
     "cervical dystonia",
     "spasmodic torticollis",
@@ -107,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of cervical dystonia (spasmodic torticollis)."
+    },
+    {
+      "id": "cervical_dystonia-cervical-dystonia-spasmodic-torticollis-total-management-aan-ean",
+      "title": "Cervical Dystonia (Spasmodic Torticollis) Total Management (AAN / EAN)",
+      "page": "/kb/pathways/cervical-dystonia-spasmodic-torticollis-total-management-aan-ean.html"
     }
   ],
   "tables": [
@@ -154,11 +160,6 @@
       "id": "c1",
       "label": "Bradley and Daroff Neurology in Clinical Practice",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 372-6",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -510,6 +511,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "cervical-dystonia-fig1",
+      "type": "image",
+      "title": "Cervical Dystonia Muscles and Treatment",
+      "src": "v1/kb/media/cervical-dystonia-fig1.webp",
+      "alt": "Side view neck muscle dissection labeling contracted sternocleidomastoid and posterior muscles plus insets of finger on chin and guided injection.",
+      "caption": "Anatomical illustration of overactive neck muscles with sensory trick and botulinum injection insets. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

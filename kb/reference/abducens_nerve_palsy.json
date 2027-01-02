@@ -1,6 +1,7 @@
 {
   "id": "abducens_nerve_palsy",
   "name": "Sixth nerve palsy",
+  "hyTerms": ["lateral rectus","unopposed medial rectus","false-localising behaviour","Microvascular ischaemia","horizontal binocular diplopia","esotropic","raised intracranial pressure","posterior fossa tumour","Papilloedema","MRI of the brain and orbits","cavernous sinus","Acetylcholine-receptor antibody","opening pressure","Thyroid eye disease","Medial orbital wall fracture","Myasthenia gravis","Duane retraction syndrome","Convergence spasm","divergence insufficiency","Internuclear ophthalmoplegia","Fresnel prism","acetazolamide","idiopathic intracranial hypertension","botulinum toxin","strabismus surgery"],
   "aliases": [
     "abducens palsy",
     "lateral rectus palsy"
@@ -102,6 +103,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of sixth nerve palsy."
+    },
+    {
+      "id": "abducens_nerve_palsy-sixth-nerve-abducens-palsy-total-management-aan-aao-nanos",
+      "title": "Sixth Nerve (Abducens) Palsy Total Management (AAN / AAO / NANOS)",
+      "page": "/kb/pathways/sixth-nerve-abducens-palsy-total-management-aan-aao-nanos.html"
     }
   ],
   "tables": [
@@ -440,6 +446,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "abducens-nerve-palsy-fig1",
+      "type": "image",
+      "title": "Sixth Nerve Palsy Anatomy",
+      "src": "v1/kb/media/abducens-nerve-palsy-fig1.webp",
+      "alt": "Superior cranial base view showing abducens nerve course through cavernous sinus to lateral rectus muscle, with clinical photograph demonstrating left eye impaired abduction on lateral gaze.",
+      "caption": "Illustration of abducens nerve pathway with clinical finding of impaired eye abduction. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

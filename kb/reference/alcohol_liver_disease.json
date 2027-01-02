@@ -1,6 +1,7 @@
 {
   "id": "alcohol_liver_disease",
   "name": "Alcohol-Associated Liver Disease",
+  "hyTerms": ["alcohol dehydrogenase 1","acetaldehyde","CYP2E1","reactive oxygen species","lipid peroxidation","ALDH2 deficiency","cutaneous flushing","portal hypertension","AST/ALT ratio","Maddrey discriminant function","MDF >=32","MELD >20","Lille score","bilirubin >3 mg/dL","tender hepatomegaly","rapid-onset jaundice","hepatic encephalopathy","variceal bleeding","spontaneous bacterial peritonitis","hepatorenal syndrome","Corticosteroids","alpha-fetoprotein","liver transplantation","Transient elastography","FibroScan","Fib-4 score","steatohepatitis"],
   "system": "Hepatology",
   "class": "non_infective",
   "chapter": 353,
@@ -83,7 +84,8 @@
     ],
     "severityClassification": "Alcohol-associated hepatitis severity: Moderate AH = MDF <32 or MELD <=20 (~20% 1-year mortality); Severe AH = Maddrey discriminant function (MDF) >=32 or MELD >20 (~30% 3-month mortality), candidates for glucocorticoids if no contraindication. MDF = 4.6 x (prothrombin time prolongation above control in seconds) + serum bilirubin (mg/dL). Day-7 Lille score >=0.45 defines glucocorticoid non-response. Cirrhosis prognosis assessed by Child-Pugh-Turcotte (CPT) and MELD (or sodium-MELD). Fibrosis staging by liver stiffness: <6 kPa normal, >8 kPa indicates >=F3 advanced fibrosis, >12.5 kPa indicates F4 cirrhosis.",
     "references": [
-      "Harrison 22e p.2697-2700"
+      "Harrison 22e p.2697-2700",
+      "Jophlin LL et al. ACG clinical guideline: alcohol-associated liver disease. Am J Gastroenterol 119:30, 2024."
     ],
     "crossLinks": [
       "decomp_cirrhosis",
@@ -95,7 +97,7 @@
       "Complete and sustained alcohol abstinence, the single most effective measure to halt progression and allow regression of steatosis",
       "Treatment of the underlying alcohol use disorder with relapse-prevention pharmacotherapy and psychosocial support",
       "Nutritional support with adequate protein and calorie intake and correction of micronutrient deficiency",
-      "Corticosteroids for severe alcohol-associated hepatitis, guided by discriminant function or MELD, after excluding and treating infection",
+      "Corticosteroids for severe alcohol-associated hepatitis with MELD above 20 (ACG 2024), typically prednisolone 40 mg daily for 28 days, stopped early if the day-7 Lille score shows no response, after excluding and treating infection",
       "Medically managed withdrawal with benzodiazepines and parenteral thiamine to prevent Wernicke encephalopathy",
       "Manage complications of cirrhosis and portal hypertension including ascites, variceal haemorrhage, hepatic encephalopathy and spontaneous bacterial peritonitis",
       "Surveillance for hepatocellular carcinoma and oesophageal varices in established cirrhosis",
@@ -133,6 +135,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of alcohol-associated liver disease."
+    },
+    {
+      "id": "alcohol_liver_disease-alcohol-associated-liver-disease-total-management-aasld-easl-inasl",
+      "title": "Alcohol-Associated Liver Disease Total Management (AASLD / EASL / INASL)",
+      "page": "/kb/pathways/alcohol-associated-liver-disease-total-management-aasld-easl-inasl.html"
     }
   ],
   "tables": [
@@ -186,11 +193,6 @@
       "label": "Merck Manual Professional, Alcohol-Related Liver Disease",
       "url": "https://www.merckmanuals.com/professional/hepatic-and-biliary-disorders/alcohol-related-liver-disease/alcohol-related-liver-disease",
       "kind": "web"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 307-2",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -344,7 +346,7 @@
           "cite": "c2"
         }
       ],
-      "footnote": "AST/ALT ratio: the Tables PDF states usually above 1, Merck states 2 or more is typical. Upper aminotransferase level: Tables PDF below 400 U/L, Merck usually below 300 IU/L. Both values are kept."
+      "footnote": "AST/ALT ratio: the Harrison tables state usually above 1, Merck states 2 or more is typical. Upper aminotransferase level: Harrison tables below 400 U/L, Merck usually below 300 IU/L. Both values are kept."
     },
     {
       "id": "alcohol_liver_disease-ddx",
@@ -657,11 +659,20 @@
     {
       "id": "alcohol-liver-disease-fig1",
       "type": "image",
-      "title": "ALD Progression Spectrum",
+      "title": "Liver Disease Progression Stages",
       "src": "v1/kb/media/alcohol-liver-disease-fig1.webp",
-      "alt": "Diagram showing the progression of Alcohol-Associated Liver Disease: normal liver, steatosis, steatohepatitis, fibrosis, and cirrhosis. Early stages are reversible with alcohol abstinence.",
-      "caption": "Spectrum of Alcohol-Associated Liver Disease progression from steatosis to cirrhosis, with reversibility. Image: Zhou, T.; Kundu, D.; Robles-Linares, J.; Meadows, V.; Sato, K.; Baiocc, CC BY 4.0, Wikimedia Commons.",
+      "alt": "Schematic diagram showing gross liver morphology and microscopic cellular changes, including steatosis, inflammation, fibrosis, and cirrhosis, across four stages: Normal, Steatosis, NASH, and NASH End-Stage.",
+      "caption": "Schematic diagram illustrating liver changes from normal to NASH end-stage. Image: Zhou, T.; Kundu, D.; Robles-Linares, J.; Meadows, V.; Sato, K.; Baiocc, CC BY 4.0, Wikimedia Commons.",
       "ar": 1.7582
+    },
+    {
+      "id": "alcohol-liver-disease-fig2",
+      "type": "image",
+      "title": "Alcohol Liver Disease Spectrum",
+      "src": "v1/kb/media/alcohol-liver-disease-fig2.webp",
+      "alt": "Three gross liver specimens from enlarged yellow steatosis through inflamed mottled hepatitis to shrunken nodular cirrhosis, each above a histology inset of steatosis, ballooning with Mallory Denk bodies, and fibrous septa.",
+      "caption": "Alcohol liver spectrum from steatosis and hepatitis to cirrhosis with histology. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

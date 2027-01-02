@@ -1,6 +1,7 @@
 {
   "id": "hyperemesis_gravidarum",
   "name": "Hyperemesis gravidarum",
+  "hyTerms": ["human chorionic gonadotrophin","oestrogen","first trimester","molar and multiple pregnancies","GDF15","dehydration","hypokalaemia","hypochloraemic metabolic alkalosis","ketosis","weight loss","5 percent of pre-pregnancy weight","electrolyte disturbance","Ketonuria","hyponatraemia","Wernicke encephalopathy","glucose-containing fluids","antiemetic","Transient biochemical hyperthyroidism","oliguria","haemodynamic instability","Confusion","ataxia","ophthalmoplegia","Haematemesis","Mallory-Weiss tears","intravenous glucose before thiamine","antithyroid drugs","Urine dipstick for ketones","Pelvic ultrasound","gestational trophoblastic disease","Diabetic ketoacidosis","raised intracranial pressure","dextrose infusion","antihistamine","cyclizine","dopamine antagonist","ondansetron","metoclopramide"],
   "aliases": [
     "HG",
     "severe pregnancy sickness",
@@ -57,16 +58,18 @@
     ],
     "references": [
       "Williams Obstetrics",
-      "Novak's Gynecology"
+      "Novak's Gynecology",
+      "Nelson-Piercy C et al: The management of nausea and vomiting in pregnancy and hyperemesis gravidarum (Green-top Guideline No. 69). BJOG, 2024"
     ],
     "crossLinks": [],
     "management": [
       "Rehydrate with intravenous fluids and correct hypokalaemia and other electrolyte disturbances, avoiding glucose-containing fluids until thiamine has been given",
       "Administer thiamine before any dextrose infusion to prevent Wernicke encephalopathy",
-      "Give antiemetics stepwise, starting with an antihistamine such as cyclizine and a dopamine antagonist, adding ondansetron or metoclopramide, and reserving corticosteroids for refractory cases",
+      "Give antiemetics stepwise: first an H1 antihistamine such as cyclizine, a phenothiazine, or doxylamine with pyridoxine; then ondansetron (first-trimester use carries only a very small rise in orofacial cleft risk) or metoclopramide, given slowly if intravenous because of extrapyramidal effects; reserve corticosteroids for refractory cases (RCOG 2024)",
       "Provide thromboprophylaxis and nutritional support during admission, escalating to enteral or parenteral nutrition if intake remains inadequate",
       "Confirm a viable intrauterine pregnancy and exclude multiple or molar gestation with pelvic ultrasound",
-      "Monitor weight, urinary ketones, electrolytes and hydration, and watch for refeeding and other complications",
+      "Monitor weight, electrolytes and hydration, without relying on urinary ketones to judge dehydration, and watch for refeeding and other complications",
+      "Grade severity with the PUQE and HELP scores and use community or ambulatory day care where possible, admitting those who do not settle; consider termination only after all treatment options have been tried",
       "Refer to obstetric and, where needed, dietetic and mental-health services, and counsel on the high recurrence in future pregnancies"
     ]
   },
@@ -108,6 +111,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of hyperemesis gravidarum."
+    },
+    {
+      "id": "hyperemesis_gravidarum-hyperemesis-gravidarum-hg-total-management-rcog-gtg-69-2024-acog-pb-189-fogsi",
+      "title": "Hyperemesis Gravidarum (HG) Total Management (RCOG GTG 69 2024 / ACOG PB 189 / FOGSI)",
+      "page": "/kb/pathways/hyperemesis-gravidarum-hg-total-management-rcog-gtg-69-2024-acog-pb-189-fogsi.html"
     }
   ],
   "tables": [
@@ -310,7 +318,7 @@
           "parameter": "Monitoring",
           "cells": [
             {
-              "text": "Weight, urinary ketones and electrolytes"
+              "text": "Weight, electrolytes and hydration; ketonuria does not measure dehydration"
             }
           ],
           "cite": "c1"
@@ -457,6 +465,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "hyperemesis-gravidarum-fig1",
+      "type": "image",
+      "title": "Hyperemesis Gravidarum Pathophysiology and Complications",
+      "src": "v1/kb/media/hyperemesis-gravidarum-fig1.webp",
+      "alt": "Illustration of pregnancy hormone effects on the chemoreceptor trigger zone, mucosal Mallory-Weiss tear at the gastroesophageal junction, and cerebral mammillary body atrophy.",
+      "caption": "Diagram showing placental hormone surge, chemoreceptor trigger zone, Mallory-Weiss tear, and mammillary atrophy. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

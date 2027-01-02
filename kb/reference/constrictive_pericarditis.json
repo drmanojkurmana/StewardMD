@@ -1,6 +1,7 @@
 {
   "id": "constrictive_pericarditis",
   "name": "Constrictive pericarditis",
+  "hyTerms": ["thickened, fibrotic, and often calcified","ventricular interdependence","septal bounce","respiratory variation","systemic venous congestion","right-sided heart failure","preserved or near-preserved systolic function","peripheral oedema","hepatic congestion","raised jugular venous pressure","prominent y descent","Kussmaul's sign","pericardial knock","prior cardiac surgery","radiotherapy","tuberculosis","connective tissue disease","idiopathic or post-viral pericarditis","dissociation of intrathoracic and intracardiac pressures","Pericardial calcification","pericardial thickening","restrictive cardiomyopathy","pericardiectomy","anti-inflammatory therapy","refractory ascites","cachexia","cirrhosis","Echocardiography with Doppler","Cardiac CT and MRI","equalisation of diastolic pressures","discordant ventricular pressures with respiration","Natriuretic peptides","diuretics","anti-tuberculous therapy","NSAID","colchicine","corticosteroid"],
   "aliases": [
     "pericardial constriction",
     "chronic constrictive pericarditis",
@@ -56,14 +57,15 @@
     ],
     "references": [
       "ESC guidelines for the diagnosis and management of pericardial diseases",
-      "Braunwald's Heart Disease: A Textbook of Cardiovascular Medicine"
+      "Braunwald's Heart Disease: A Textbook of Cardiovascular Medicine",
+      "Schulz-Menger J, et al. 2025 ESC Guidelines for the management of myocarditis and pericarditis. Eur Heart J 2025. doi:10.1093/eurheartj/ehaf192"
     ],
     "crossLinks": [],
     "management": [
-      "Offer pericardiectomy (surgical removal of the rigid pericardium) as the definitive treatment for established chronic constriction in suitable patients",
+      "Offer pericardiectomy (surgical removal of the rigid pericardium) as the definitive treatment for established chronic constriction in suitable patients, at an expert centre because of its considerable risk",
       "Relieve systemic and pulmonary congestion with diuretics, used cautiously to avoid compromising the already-limited diastolic filling",
-      "Treat the underlying cause — anti-tuberculous therapy for tuberculous pericarditis and management of any connective-tissue disease",
-      "Trial anti-inflammatory therapy with an NSAID, colchicine or corticosteroid in transient or subacute post-viral constriction, which may resolve without surgery",
+      "Treat the underlying cause: anti-tuberculous therapy for tuberculous pericarditis and management of any connective-tissue disease",
+      "Give anti-inflammatory therapy (NSAID, colchicine or corticosteroid) to newly diagnosed constriction with active inflammation, which may resolve without surgery and is less likely to progress; consider tricuspid repair when severe tricuspid regurgitation coexists",
       "Distinguish constriction from restrictive cardiomyopathy with imaging and haemodynamics, since management diverges sharply",
       "Recognise poorer surgical outcomes in radiation-induced disease and with significant myocardial or hepatic involvement, and time referral before advanced deterioration"
     ]
@@ -98,7 +100,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: Offer pericardiectomy (surgical removal of the rigid pericardium) as the definitive treatment for established chronic constriction in suitable patients"
+          "action": "Targeted management: Offer pericardiectomy (surgical removal of the rigid pericardium) as the definitive treatment for established chronic constriction in suitable patients, at an expert centre because of its considerable risk"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -106,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of constrictive pericarditis."
+    },
+    {
+      "id": "constrictive_pericarditis-constrictive-pericarditis-total-management-esc-acc-aha-india-tb",
+      "title": "Constrictive Pericarditis Total Management (ESC / ACC / AHA / India TB)",
+      "page": "/kb/pathways/constrictive-pericarditis-total-management-esc-acc-aha-india-tb.html"
     }
   ],
   "tables": [
@@ -153,16 +160,6 @@
       "id": "c1",
       "label": "ESC guidelines on pericardial diseases / Braunwald's Heart Disease",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 230-1",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 239-2",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -416,7 +413,7 @@
           "cite": "c2"
         }
       ],
-      "footnote": "Printed 'sc' is kept as in the source."
+      "footnote": "Printed 'sc' is kept as in the reference."
     },
     {
       "id": "constrictive_pericarditis-ddx-2",
@@ -905,6 +902,26 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "constrictive-pericarditis-fig1",
+      "type": "image",
+      "title": "Constrictive Pericarditis Pathophysiology and Hemodynamics",
+      "src": "v1/kb/media/constrictive-pericarditis-fig1.webp",
+      "alt": "Medical illustration of constrictive pericarditis with fibrotic calcified pericardium, ventricular dip-and-plateau pressure waveform, rapid jugular venous descents, septal bounce, and Kussmaul sign.",
+      "caption": "Illustration of calcified pericardial shell, square root pressure trace, and JVP. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "constrictive-pericarditis-fig2",
+      "type": "image",
+      "title": "Constrictive Pericarditis Chest CT",
+      "src": "v1/kb/media/constrictive-pericarditis-fig2.webp",
+      "alt": "Axial chest CT showing thickened calcified pericardium over right ventricle, tubular configuration, and dilated atrium.",
+      "caption": "Axial CT showing calcified pericardium, tubular ventricles, and dilated IVC. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

@@ -36,13 +36,12 @@ test("native streams over the PRISTINE fetch, not the buffering bridge", () => {
 });
 
 test("if the pristine fetch is missing we keep the old behaviour rather than buffering", () => {
-  assert.match(block, /if \(isNative && \(!nativeStreamOn \|\| !pristine\)\) return fallback\(\);/,
+  assert.match(block, /if \(isNative && !pristine\) return fallback\(\);/,
     "streaming through a buffering transport would be worse than not streaming");
 });
 
-test("it is reversible from the device", () => {
-  assert.match(block, /smd_maik_native_stream/);
-  assert.match(block, /!== "0"/, "default ON, '0' reverts");
+test("streaming has no off switch (owner, 2026-12-20)", () => {
+  assert.doesNotMatch(SRC, /smd_maik_native_stream/);
 });
 
 test("SAFETY: a deadline settles even when abort is ignored (the #562 hang)", () => {
@@ -111,4 +110,13 @@ test("resume re-warms the resolver, so the first tap is not the failing one", ()
   assert.match(src, /if \(!st \|\| !st\.isActive\) return/, "only on coming to the foreground");
   assert.match(src, /catch\(function \(\) \{\}\)|catch\(function \(\)\{\}\)|\.catch\(function \(\) \{\}\)/,
     "fire and forget - the warm-up must never surface an error of its own");
+});
+
+test("REGRESSION: the native stream XHR carries the App Check token (10+ s wait, 2026-12-30)", () => {
+  // /api/ai answers 403 without X-Firebase-AppCheck; app-check-init.js wraps fetch, not XHR.
+  assert.match(SRC, /aiHeaders\(\)\.then\(withAppCheck\)\.then\(function \(h\) \{\s*return new Promise\(function \(resolve\) \{\s*var xhr = new XHRc\(\)/);
+  const fn = SRC.slice(SRC.indexOf("function withAppCheck"), SRC.indexOf("function withAppCheck") + 400);
+  assert.match(fn, /SMD_APPCHECK/);
+  assert.match(fn, /raceTimeout\(ac\(false\), 4000, null\)/, "a slow attestation must not hang the answer");
+  assert.match(fn, /X-Firebase-AppCheck/);
 });

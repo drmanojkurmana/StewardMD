@@ -1,0 +1,301 @@
+{
+  "id": "holt_oram_syndrome",
+  "name": "Holt-Oram syndrome",
+  "hyTerms": [
+    "Hand and forearm radiographs",
+    "Echocardiography",
+    "ECG and rhythm monitoring",
+    "TBX5 testing including deletion and duplication analysis",
+    "Parental testing",
+    "Okihiro syndrome",
+    "Fanconi anaemia",
+    "Thrombocytopenia-absent radius (TAR) syndrome",
+    "VACTERL association",
+    "Townes-Brocks syndrome",
+    "Nager syndrome",
+    "LADD syndrome",
+    "Roberts syndrome",
+    "Cardiology assessment and continued rhythm surveillance"
+  ],
+  "aliases": [
+    "HOS",
+    "heart-hand syndrome type 1",
+    "atriodigital dysplasia",
+    "TBX5-related heart-hand syndrome"
+  ],
+  "class": "non_infective",
+  "system": "Cardiovascular / Genetics",
+  "specialty": "Clinical Genetics / Cardiology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Holt-Oram syndrome: clinical and molecular description of 78 patients with TBX5 variants. European Journal of Human Genetics, 2018",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Autosomal dominant combination of a radial-side upper limb defect with congenital heart disease, a rhythm disturbance or both, caused by TBX5 variants",
+      "Upper limb involvement is almost constant but ranges from a subtly abnormal thumb to phocomelia; it was bilateral in 96 percent and asymmetrical in 91 percent of the French series",
+      "Congenital heart disease was present in 91 percent of probands: atrial septal defect in 61.5 percent and ventricular septal defect in 34.6 percent",
+      "Rhythm or conduction problems affected 30 percent of living patients, and 38 percent of those needed a pacemaker",
+      "Clinical diagnosis needs an anterior (radial) upper limb defect plus a personal or family history of congenital heart disease or rhythm disturbance",
+      "Prevalence is estimated at 1 in 100,000 births"
+    ],
+    "pathophysiology": "TBX5 on chromosome 12q24 encodes a T-box transcription factor used in development of the heart and the radial side of the upper limb. Most disease-causing variants are nonsense, frameshift, splice or missense changes, with a smaller share of deletions and duplications. Penetrance is high but expression varies widely, even within a family, and clinically unaffected carriers and parental mosaicism have been documented.",
+    "additionalDifferentials": [
+      "Okihiro syndrome: SALL4 variant; Duane eye movement anomaly or renal defects",
+      "Fanconi anaemia: Pancytopenia, short stature and microcephaly",
+      "Thrombocytopenia-absent radius (TAR) syndrome: Low platelets with thumbs preserved; RBM8A microdeletion",
+      "VACTERL association: Vertebral, anal, tracheo-oesophageal and renal anomalies",
+      "Townes-Brocks syndrome: Anal atresia, ear malformation, deafness and triphalangeal thumb",
+      "Nager syndrome: Jaw and facial bone anomaly with deafness",
+      "LADD syndrome: Blocked tear ducts, abnormal teeth, ear malformation and deafness",
+      "Roberts syndrome: Growth restriction and limb reduction in both arms and legs"
+    ],
+    "additionalInvestigations": [
+      "Hand and forearm radiographs: Thumb absence, hypoplasia or triphalangeal thumb; radial hypoplasia or absence",
+      "Echocardiography: Atrial or ventricular septal defect, less often atrioventricular septal defect",
+      "ECG and rhythm monitoring: Sinus bradycardia, right bundle branch block, junctional rhythms",
+      "TBX5 testing including deletion and duplication analysis: Confirms the diagnosis; yield was 70 percent when bilateral limb defects and heart disease coexisted",
+      "Parental testing: Advised even when the case looks sporadic"
+    ],
+    "redFlags": [
+      "Syncope or marked bradycardia",
+      "Heart failure in an infant with a limb defect",
+      "A relative with sudden collapse or pacemaker at a young age"
+    ],
+    "prognosis": "Outcome depends mainly on the heart defect and conduction disease. In the series almost half of living patients with a heart defect had cardiac surgery, and the two deaths were linked to severe congenital heart disease.",
+    "pitfalls": [
+      "Overlooking a minor thumb or thenar abnormality in someone with an atrial septal defect",
+      "Stopping cardiac follow-up because the structural defect is repaired or absent",
+      "Calling a case sporadic without testing the parents",
+      "Diagnosing Holt-Oram when preaxial polydactyly is present: it was not seen in any of the 78 TBX5 probands"
+    ],
+    "management": [
+      "Cardiology assessment and continued rhythm surveillance: The condition itself calls for cardiac monitoring, which is one reason to confirm it genetically",
+      "Repair of the heart defect: According to the lesion",
+      "Pacemaker: For significant conduction disease",
+      "Orthopaedic and hand surgery: Most often index finger pollicisation; needed in about a quarter",
+      "Genetic counselling: Dominant inheritance with variable severity; offer testing to relatives"
+    ],
+    "references": [
+      "Holt-Oram syndrome: clinical and molecular description of 78 patients with TBX5 variants. European Journal of Human Genetics, 2018. https://pmc.ncbi.nlm.nih.gov/articles/PMC6460573/"
+    ],
+    "crossLinks": [
+      "fanconi_anaemia",
+      "vacterl_association",
+      "atrial_septal_defect",
+      "townes_brocks_syndrome"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Holt-Oram syndrome: clinical and molecular description of 78 patients with TBX5 variants. European Journal of Human Genetics, 2018",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6460573/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "holt_oram_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Hand and forearm radiographs",
+          "cells": [
+            {
+              "text": "Thumb absence, hypoplasia or triphalangeal thumb; radial hypoplasia or absence"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Echocardiography",
+          "cells": [
+            {
+              "text": "Atrial or ventricular septal defect, less often atrioventricular septal defect"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "ECG and rhythm monitoring",
+          "cells": [
+            {
+              "text": "Sinus bradycardia, right bundle branch block, junctional rhythms"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "TBX5 testing including deletion and duplication analysis",
+          "cells": [
+            {
+              "text": "Confirms the diagnosis; yield was 70 percent when bilateral limb defects and heart disease coexisted"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Parental testing",
+          "cells": [
+            {
+              "text": "Advised even when the case looks sporadic"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "holt_oram_syndrome-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Okihiro syndrome",
+          "cells": [
+            {
+              "text": "SALL4 variant; Duane eye movement anomaly or renal defects"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Fanconi anaemia",
+          "cells": [
+            {
+              "text": "Pancytopenia, short stature and microcephaly"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Thrombocytopenia-absent radius (TAR) syndrome",
+          "cells": [
+            {
+              "text": "Low platelets with thumbs preserved; RBM8A microdeletion"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "VACTERL association",
+          "cells": [
+            {
+              "text": "Vertebral, anal, tracheo-oesophageal and renal anomalies"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Townes-Brocks syndrome",
+          "cells": [
+            {
+              "text": "Anal atresia, ear malformation, deafness and triphalangeal thumb"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Nager syndrome",
+          "cells": [
+            {
+              "text": "Jaw and facial bone anomaly with deafness"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "LADD syndrome",
+          "cells": [
+            {
+              "text": "Blocked tear ducts, abnormal teeth, ear malformation and deafness"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Roberts syndrome",
+          "cells": [
+            {
+              "text": "Growth restriction and limb reduction in both arms and legs"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "holt_oram_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Cardiology assessment and continued rhythm surveillance",
+          "cells": [
+            {
+              "text": "The condition itself calls for cardiac monitoring, which is one reason to confirm it genetically"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Repair of the heart defect",
+          "cells": [
+            {
+              "text": "According to the lesion"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Pacemaker",
+          "cells": [
+            {
+              "text": "For significant conduction disease"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Orthopaedic and hand surgery",
+          "cells": [
+            {
+              "text": "Most often index finger pollicisation; needed in about a quarter"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Genetic counselling",
+          "cells": [
+            {
+              "text": "Dominant inheritance with variable severity; offer testing to relatives"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

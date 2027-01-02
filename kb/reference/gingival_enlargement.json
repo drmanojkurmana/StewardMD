@@ -1,0 +1,171 @@
+{
+  "id": "gingival_enlargement",
+  "name": "Gingival enlargement (gum overgrowth)",
+  "hyTerms": [
+    "Look at gums and teeth",
+    "Medicine list",
+    "Gingivitis",
+    "Periodontitis",
+    "Good brushing and professional cleaning",
+    "Ask the prescriber about another medicine",
+    "Remove plaque traps",
+    "Gum surgery by blade or laser",
+    "Regular dental care"
+  ],
+  "aliases": [
+    "gum overgrowth",
+    "gingival hyperplasia",
+    "phenytoin gums",
+    "drug-induced gingival overgrowth"
+  ],
+  "class": "non_infective",
+  "system": "Dental",
+  "specialty": "Dentistry",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Sabarudin MA, Taib H, Wan Mohamad WM. Refining the mechanism of drug-influenced gingival enlargement and its management. Cureus, 2022",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Thick, lobed gums that grow over the teeth, mostly at the front",
+      "Phenytoin, ciclosporin and calcium channel blockers such as amlodipine and nifedipine are the usual causes",
+      "May begin within 3 months of starting the medicine",
+      "Plaque makes it worse",
+      "Changing the medicine and cleaning the teeth well often help"
+    ],
+    "pathophysiology": "The medicine makes gum tissue build up collagen faster than it is removed. Inflammation from plaque adds to it.",
+    "additionalDifferentials": [
+      "Gingivitis",
+      "Periodontitis"
+    ],
+    "additionalInvestigations": [
+      "Look at gums and teeth: Firm lobes between the teeth; red and bleeding if inflamed",
+      "Medicine list: Usual cause"
+    ],
+    "redFlags": [
+      "Red or purplish gums that bleed easily: added infection",
+      "Gum covering the teeth"
+    ],
+    "prognosis": "Improves with good cleaning and a change of medicine, but can return.",
+    "pitfalls": [
+      "Stopping an antiseizure or transplant medicine without the prescriber",
+      "Surgery without plaque control"
+    ],
+    "management": [
+      "Good brushing and professional cleaning: First step",
+      "Ask the prescriber about another medicine: For example, another class for blood pressure",
+      "Remove plaque traps: Rough fillings, old roots and braces",
+      "Gum surgery by blade or laser: If it stays large",
+      "Regular dental care: Lowers recurrence"
+    ],
+    "references": [
+      "Sabarudin MA, Taib H, Wan Mohamad WM. Refining the mechanism of drug-influenced gingival enlargement and its management. Cureus, 2022. https://pmc.ncbi.nlm.nih.gov/articles/PMC9195644"
+    ],
+    "crossLinks": [
+      "gingivitis",
+      "periodontitis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Sabarudin MA, Taib H, Wan Mohamad WM. Refining the mechanism of drug-influenced gingival enlargement and its management. Cureus, 2022",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9195644"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "gingival_enlargement-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Look at gums and teeth",
+          "cells": [
+            {
+              "text": "Firm lobes between the teeth; red and bleeding if inflamed"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Medicine list",
+          "cells": [
+            {
+              "text": "Usual cause"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "gingival_enlargement-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Good brushing and professional cleaning",
+          "cells": [
+            {
+              "text": "First step"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ask the prescriber about another medicine",
+          "cells": [
+            {
+              "text": "For example, another class for blood pressure"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Remove plaque traps",
+          "cells": [
+            {
+              "text": "Rough fillings, old roots and braces"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Gum surgery by blade or laser",
+          "cells": [
+            {
+              "text": "If it stays large"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Regular dental care",
+          "cells": [
+            {
+              "text": "Lowers recurrence"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

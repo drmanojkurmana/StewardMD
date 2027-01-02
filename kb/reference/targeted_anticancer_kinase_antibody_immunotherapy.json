@@ -1,6 +1,7 @@
 {
   "id": "targeted_anticancer_kinase_antibody_immunotherapy",
   "name": "Targeted Anticancer: Kinase Inhibitors, Antibodies and Immunotherapy",
+  "hyTerms": ["Kinase ATP pocket blockade","BCL2 inhibition","checkpoint release","Imatinib","T315I","ponatinib","Rash predicts EGFR","ALK","Bevacizumab","hold surgery","Ibrutinib","BCR-ABL PCR","LVEF","trastuzumab","Cortisol with TFTs","Osimertinib","crizotinib","Venetoclax","colitis","dasatinib","nilotinib","QT"],
   "aliases": [
     "Imatinib CML GIST oedema",
     "EGFR rash, ALK vision, HER2 hearts",
@@ -35,5 +36,16 @@
       "LVEF on trastuzumab",
       "Cortisol with TFTs on checkpoint"
     ]
-  }
+  },
+  "figures": [
+    {
+      "id": "targeted-anticancer-kinase-antibody-immunotherapy-fig1",
+      "type": "image",
+      "title": "Targeted Kinase and Antibody Inhibition",
+      "src": "v1/kb/media/targeted-anticancer-kinase-antibody-immunotherapy-fig1.webp",
+      "alt": "Biochemical diagram of transmembrane receptor tyrosine kinase dimer inhibited by an extracellular monoclonal antibody and an intracellular small molecule kinase inhibitor.",
+      "caption": "Diagram showing extracellular monoclonal antibody and intracellular kinase inhibitor targeting dimerized receptor. Illustration: StewardMD original.",
+      "ar": 1.3333
+    }
+  ]
 }

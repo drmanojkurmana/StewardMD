@@ -1,6 +1,7 @@
 {
   "id": "glomerular_diseases",
   "name": "Glomerular Diseases (Spectrum)",
+  "hyTerms": ["podocyte foot processes with slit-pore membranes","size- and charge-selective filtration barrier","NPHS1/nephrin","NPHS2/podocin","TRPC6","APOL1 risk variants","type IV collagen alpha3/4/5","C3 glomerulopathy","subepithelial deposits","anti-GBM antibodies bind linearly","C5-9 membrane-attack complexes","foot-process effacement","red blood cell casts","dysmorphic red cells","Minimal change disease","corticomedullary junction","circulating IgG4 anti-PLA2R antibodies","dominant/codominant mesangial IgA deposits","synpharyngitic","GBM double contours","'tram-tracking'","sole/dominant glomerular C3","C3 nephritic factor","serum creatinine rising over days","pulmonary-renal syndrome","pauci-immune","alpha3 NC1 domain of type IV","linear IgG staining along the GBM","granular 'lumpy-bumpy' deposits","subepithelial 'humps' on electron microscopy","low C3/CH50 with normal C4","ISN/RPS class I-VI","Oxford MEST-C score","serum creatinine >5-6 mg/dL","renal vein thrombosis","spot urine albumin/creatinine ratio","anti-THSD7A","DNAJB9","Goodpasture's/anti-GBM disease","interstitial fibrosis is an ominous sign"],
   "system": "Nephrology",
   "class": "non_infective",
   "chapter": 326,
@@ -93,7 +94,8 @@
       "Harrison 22e p.2411",
       "Harrison 22e p.2412-2414",
       "Harrison 22e p.2414-2416",
-      "Harrison 22e p.2417-2423"
+      "Harrison 22e p.2417-2423",
+      "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease. Kidney Int 2024;105(4S):S117-S314"
     ],
     "crossLinks": [
       "glomerulonephritis",
@@ -102,7 +104,7 @@
     ],
     "management": [
       "Direct disease-specific immunosuppression by biopsy-proven lesion, using corticosteroids with agents such as cyclophosphamide, rituximab, calcineurin inhibitors or mycophenolate for immune-mediated glomerulonephritis",
-      "Renin-angiotensin blockade with an ACE inhibitor or angiotensin receptor blocker to reduce proteinuria and control blood pressure, the cornerstone of non-immunological management",
+      "Renin-angiotensin blockade with an ACE inhibitor or angiotensin receptor blocker, plus an SGLT2 inhibitor when eGFR is 20 or more, to reduce proteinuria, control blood pressure and slow loss of kidney function, the cornerstone of non-immunological management",
       "Manage oedema and volume overload with dietary salt restriction and diuretics, and treat nephrotic hyperlipidaemia with a statin",
       "Reduce thrombotic risk with anticoagulation in severe nephrotic states, and treat the underlying trigger such as infection, lupus or vasculitis",
       "Urgent immunosuppression with plasma exchange for rapidly progressive crescentic disease such as anti-GBM or ANCA-associated glomerulonephritis",
@@ -141,6 +143,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of glomerular diseases (spectrum)."
+    },
+    {
+      "id": "glomerular_diseases-nephrotic-syndrome-total-management-kdigo-glomerular",
+      "title": "Nephrotic Syndrome Total Management (KDIGO Glomerular)",
+      "page": "/kb/pathways/nephrotic-syndrome-total-management-kdigo-glomerular.html"
     }
   ],
   "tables": [
@@ -194,11 +201,6 @@
       "label": "Merck Manual Professional, Overview of Nephrotic Syndrome",
       "kind": "web",
       "url": "https://www.merckmanuals.com/professional/genitourinary-disorders/glomerular-disorders/overview-of-nephrotic-syndrome"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Tables 283-3, 283-4, 283-5",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -755,6 +757,26 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "glomerular-diseases-fig1",
+      "type": "image",
+      "title": "Glomerular Disease Microscopic Features",
+      "src": "v1/kb/media/glomerular-diseases-fig1.webp",
+      "alt": "Multi-panel image showing electron micrograph of MCD foot process effacement, light micrograph of FSGS focal sclerosis, immunofluorescence of IgA nephropathy mesangial IgA, and light micrograph of MPGN tram-tracking.",
+      "caption": "Key microscopic findings for minimal change, FSGS, IgA, and membranoproliferative glomerulonephritis. Illustration: StewardMD original.",
+      "ar": 1.8349
+    },
+    {
+      "id": "glomerular-diseases-fig2",
+      "type": "image",
+      "title": "RPGN Immunofluorescence Patterns",
+      "src": "v1/kb/media/glomerular-diseases-fig2.webp",
+      "alt": "Capillary wall diagrams and immunofluorescence patterns for anti-GBM, immune complex and pauci-immune crescentic glomerulonephritis.",
+      "caption": "RPGN immunofluorescence patterns with complement and associations. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

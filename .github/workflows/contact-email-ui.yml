@@ -1,0 +1,41 @@
+name: Contact email UI
+# Owner 2026-12-18: the app should show Hello@MaiKnowledge.com everywhere, not the old support address.
+# Runs test/run-contact-email-ui.mjs in a real headless Chrome as two phones, light and dark,
+# and keeps pictures of main next to the branch for the PR.
+on:
+  pull_request:
+    branches: [main]
+    paths: ['index.html', 'home.js', 'app.js', 'test/run-contact-email-ui.mjs', 'test/print-shots.mjs', '.github/workflows/contact-email-ui.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CHROME: /usr/bin/google-chrome
+      CHROME_FLAGS: --no-sandbox --disable-dev-shm-usage
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Help and support and About on phones
+        run: SMALL_SHOTS=1 SHOT_DIR=test-output/contact-email node test/run-contact-email-ui.mjs
+      - uses: actions/checkout@v4
+        if: always()
+        with:
+          ref: main
+          path: before-main
+      - name: Before pictures (main)
+        if: always()
+        run: cp test/run-contact-email-ui.mjs before-main/test/ && SMALL_SHOTS=1 BEFORE_ROOT="$PWD/before-main" SHOT_DIR=test-output/contact-email node before-main/test/run-contact-email-ui.mjs
+      - name: Small copies of the key pictures in the log
+        if: always()
+        run: node test/print-shots.mjs test-output/contact-email 'phone-393x852-light|phone-320x568-dark-contact-direct'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: contact-email-screens
+          path: test-output/contact-email/
+          if-no-files-found: ignore

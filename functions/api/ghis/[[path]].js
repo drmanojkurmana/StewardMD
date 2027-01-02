@@ -24,6 +24,7 @@
 
 import { identify } from '../../_fbauth.js';
 import { getCred } from '../../_watch.js';
+import { ownerOK } from '../../_adminauth.js';
 
 const GHIS = 'https://ghis.gitam.edu';
 const SSO  = 'https://gimsrlogin.gitam.edu';
@@ -120,9 +121,83 @@ async function loginGhis(userId, password) {
 // The token maps to a short-lived GHIS session (cookie jar) in KV. When the GHIS
 // session expires, the doctor simply logs in again — we do not persist credentials
 // and cannot silently re-login. This removes stored-password risk entirely.
+
+// ── pentest H-1 (2026-12-21): GHIS session cookies/CSRF encrypted at rest in KV ──
+// AES-GCM with env.GHIS_SESS_KEY (Pages secret; any passphrase, SHA-256 derived).
+// Stored form: "enc1:<iv b64>:<ciphertext b64>". Legacy plaintext JSON still reads
+// (and is rewritten encrypted on next use) so live sessions survive the deploy.
+// If neither GHIS_SESS_KEY nor GHIS_ENC_KEY is set, writes stay plaintext.
+async function sessKey(env) {
+  const secret = env && (env.GHIS_SESS_KEY || env.GHIS_ENC_KEY);
+  if (!secret) return null;
+  const raw = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('ghis-sess:' + secret));
+  return crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['encrypt', 'decrypt']);
+}
+const b64 = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf)));
+const unb64 = (t) => Uint8Array.from(atob(t), (c) => c.charCodeAt(0));
+async function sessPut(env, token, sess) {
+  const key = await sessKey(env);
+  if (!key) {
+    await env.GHIS_KV.put('sess:' + token, JSON.stringify(sess), { expirationTtl: SESS_KV_TTL });
+    return;
+  }
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(JSON.stringify(sess)));
+  await env.GHIS_KV.put('sess:' + token, 'enc1:' + b64(iv) + ':' + b64(ct), { expirationTtl: SESS_KV_TTL });
+}
+
+// M-3: GHIS login audit logging + 15-minute volume alerting (never stores passwords or tokens).
+const GHIS_AUDIT_TTL = 30 * 24 * 3600;
+async function ghisLoginAudit(env, request, route, userId, ok, reason) {
+  if (!env || !env.GHIS_KV) return;
+  try {
+    const now = Date.now();
+    const ip = (request.headers.get('CF-Connecting-IP') || request.headers.get('X-Forwarded-For') || '').split(',')[0].trim();
+    const ipHash = ip ? b64(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('ghis-ip:' + ip))).slice(0, 12) : 'none';
+    const uid = String(userId || '').slice(0, 64);
+    const idSuffix = randToken().slice(0, 8);
+    const entry = { ts: now, route, userId: uid, ok: !!ok, reason: String(reason || ''), ipHash, ua: String(request.headers.get('user-agent') || '').slice(0, 80) };
+    await env.GHIS_KV.put('audit:login:' + now + ':' + idSuffix, JSON.stringify(entry), { expirationTtl: GHIS_AUDIT_TTL });
+
+    const bucket = Math.floor(now / (15 * 60 * 1000));
+    const totKey = 'audit:login:vol:' + bucket;
+    const failKey = 'audit:login:fail:' + bucket;
+    const tot = (Number(await env.GHIS_KV.get(totKey)) || 0) + 1;
+    await env.GHIS_KV.put(totKey, String(tot), { expirationTtl: 3600 });
+    let fails = Number(await env.GHIS_KV.get(failKey)) || 0;
+    if (!ok) {
+      fails += 1;
+      await env.GHIS_KV.put(failKey, String(fails), { expirationTtl: 3600 });
+    }
+    if ((fails >= 15 || tot >= 40) && env.ALERT_WEBHOOK_URL) {
+      const alertKey = 'audit:login:alerted:' + bucket;
+      if (!(await env.GHIS_KV.get(alertKey))) {
+        await env.GHIS_KV.put(alertKey, '1', { expirationTtl: 3600 });
+        await fetch(env.ALERT_WEBHOOK_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ event: 'ghis_login_volume_spike', route, window15mTotal: tot, window15mFails: fails, ts: new Date(now).toISOString() }),
+        }).catch(() => {});
+      }
+    }
+  } catch (e) {}
+}
+async function sessGet(env, token) {
+  const raw = await env.GHIS_KV.get('sess:' + token);
+  if (!raw) return null;
+  if (raw.startsWith('enc1:')) {
+    const key = await sessKey(env); if (!key) return null;
+    try {
+      const [, iv, ct] = raw.split(':');
+      const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(iv) }, key, unb64(ct));
+      return JSON.parse(new TextDecoder().decode(pt));
+    } catch (e) { return null; }
+  }
+  try { return JSON.parse(raw); } catch (e) { return null; }
+}
 async function getSession(env, token) {
   if (!token || !env.GHIS_KV) return null;
-  const sess = await env.GHIS_KV.get('sess:' + token, 'json');
+  const sess = await sessGet(env, token);
   if (!sess) return null;                     // GHIS validates freshness; a stale cookie → unauth → re-login
   // SLIDING expiry: on use, extend the KV TTL to 30 min from NOW so an ACTIVE session never times out
   // mid-work (it only lapses after 30 min of inactivity). Throttled to ~once per 5 min to avoid a KV write
@@ -130,7 +205,7 @@ async function getSession(env, token) {
   try {
     if (Date.now() - (sess.ts || 0) > 5 * 60 * 1000) {
       sess.ts = Date.now();
-      await env.GHIS_KV.put('sess:' + token, JSON.stringify(sess), { expirationTtl: SESS_KV_TTL });
+      await sessPut(env, token, sess);
     }
   } catch (e) {}
   return { token, ...sess };
@@ -347,6 +422,8 @@ async function getMedications(env, token, patientId) {
       dosage:      (tds[3] || '').trim(),
       frequency:   (tds[5] || '').trim(),
       duration:    (tds[6] || '').trim(),
+      instructions: (tds[8] || '').trim(),
+      remarks:     (tds[9] || '').trim(),
       dept:        '',
       dateTime:    (tds[10] || '').trim(),
     });
@@ -612,8 +689,8 @@ async function getOpdHistory(env, token, patientId, visitId, episodeId, dbg) {
 // WRITE helper: after a service is picked, GHIS needs its pack-rate id + price, which FilterServices does NOT
 // return. The `addservices?Id=<id>` GET carries them. Its response shape is UNVERIFIED (not captured) — parsed
 // tolerantly; the client can also pass packRateId/price through to skip this lookup.
-async function getServiceDetail(env, token, id) {
-  const r = await ghisReq(env, token, 'GET', '/Doctor/Home/addservices?Id=' + encodeURIComponent(id || ''), null, { 'X-Requested-With': 'XMLHttpRequest' });
+async function getServiceDetail(env, token, id, cookie) {
+  const r = await ghisReq(env, token, 'GET', '/Doctor/Home/addservices?Id=' + encodeURIComponent(id || ''), null, cookie ? { 'X-Requested-With': 'XMLHttpRequest', 'Cookie': cookie } : { 'X-Requested-With': 'XMLHttpRequest' });
   if (r.unauth) return r;
   let d = parseGhis(r.body); if (Array.isArray(d)) d = d[0] || {}; d = d || {};
   const pk = (ks) => { for (let i = 0; i < ks.length; i++) { const v = d[ks[i]]; if (v != null && String(v).trim() !== '') return String(v).trim(); } return ''; };
@@ -624,17 +701,65 @@ async function getServiceDetail(env, token, id) {
     desc: pk(['material_desc', 'Service_desc']), serviceType: pk(['Service_type']) || 'In house'
   };
 }
+/* Does this GHIS page name this patient? The MR must stand as a whole token: "MR2609736" must not
+ * match inside "MR26097363", which is somebody else. Case and stray spaces in the caller's MR are
+ * ignored. This is the ONLY evidence that Searchnew opened the visit (a 200 proves nothing). */
+export function pageNamesPatient(body, mr) {
+  const id = String(mr || '').trim();
+  if (id.length < 3) return false;                     // "1" would be found on any page
+  const esc = id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp('(^|[^A-Za-z0-9])' + esc + '(?![A-Za-z0-9])', 'i').test(String(body || ''));
+}
+/* Open one patient's visit in the GHIS session and CONFIRM it. GHIS files a write against whatever
+ * visit its own session has open, so nothing may be posted unless this returned ok. */
+async function openVisit(env, token, s, mr, epi, cookie) {
+  if (!mr || !epi) return { ok: false, cookie };
+  let a;
+  try {
+    a = await ghisReq(env, token, 'POST', '/Doctor/Home/Searchnew', '__RequestVerificationToken=' + encodeURIComponent(s.csrf || '') + '&recordNo=' + encodeURIComponent(mr + '-' + epi), { 'X-Requested-With': 'XMLHttpRequest', 'Referer': GHIS + '/Doctor/home', 'Cookie': cookie });
+  } catch (e) { return { ok: false, cookie }; }
+  if (a.unauth) return { unauth: true, ok: false, cookie };
+  if (a.setCookie && a.setCookie.length) cookie = mergeCookies(cookie, a.setCookie);
+  return { ok: a.status >= 200 && a.status < 300 && pageNamesPatient(a.body, mr), cookie };
+}
+/* Did GHIS SAY the order went in? Its answers to a write are plain sentences at HTTP 200 (the
+ * assessment: "Successfully submitted" / "Unable to process your request !"), so a 2xx is not an
+ * answer, and neither is an HTML page. The exact CreateServices sentence has NOT been captured:
+ * anything that is not a short plain success sentence counts as not confirmed. */
+export function orderAccepted(body) {
+  let t = String(body == null ? '' : body).trim();
+  try { const j = JSON.parse(t); if (typeof j === 'string') t = j.trim(); } catch (e) {}
+  if (!t || t.length > 200 || /[<{]/.test(t)) return false;
+  if (/\b(not|un\w*|fail\w*|error\w*|invalid|denied|cannot|already|exists?)\b/i.test(t)) return false;
+  return /\bsuccess(ful|fully)?\b/i.test(t);
+}
 // WRITE: order an investigation. Field names VERIFIED from a live CreateServices capture (2026-08-07). serviceId,
 // deptId, groupId, desc come from the search row; pack-rate id + price (absent from search) are fetched via
 // getServiceDetail (addservices) unless the body supplies them. `antibiotics` is GHIS's (odd) name for the
 // typed indication field. Never fabricates values we don't have.
+/* WHO THE ORDER IS FOR. CreateServices carries no patient: GHIS files it against the visit its session
+ * has open, which may be the last patient this doctor looked at on any screen. So the caller must name
+ * the patient AND the visit, that visit is opened here, the page GHIS returns must name that patient,
+ * and only then is the order posted. The visit is opened a second time right before the post, because
+ * the service lookup in between is long enough for another screen of the same doctor to move it.
+ *
+ * THREE OUTCOMES. ok:true - GHIS said so. `unconfirmed` - the order was sent and GHIS's answer does not
+ * say what happened; the doctor checks GHIS, and nothing here retries, because a second post is a
+ * second order. Anything else - nothing was sent. App versions that send no patient land in the last. */
 export async function orderInvestigation(env, token, body) {
   const s = await getSession(env, token); if (!s) return { unauth: true };
   body = body || {};
   const id = String(body.serviceId || '');
   if (!id) return { ok: false, status: 400, error: 'missing serviceId' };
+  const mr = String(body.patientId || '').trim();
+  const epi = String(body.episodeId || body.visitId || '').trim();
+  if (!mr || !epi) return { ok: false, status: 409, error: 'visit_required', resp: 'Order not sent. Update the app, reopen the patient, then order again.' };
+  const notOpen = { ok: false, status: 409, error: 'visit_not_open', resp: 'Order not sent. This visit did not open. Reopen the patient and try again.' };
+  let v = await openVisit(env, token, s, mr, epi, s.cookie);
+  if (v.unauth) return { unauth: true };
+  if (!v.ok) return notOpen;
   let det = {};
-  try { const d = await getServiceDetail(env, token, id); if (d && !d.unauth) det = d; } catch (e) {}
+  try { const d = await getServiceDetail(env, token, id, v.cookie); if (d && !d.unauth) det = d; } catch (e) {}
   const p = new URLSearchParams();
   p.set('__RequestVerificationToken', s.csrf || '');
   p.set('mat_dept_id', String(body.deptId || det.deptId || ''));
@@ -652,8 +777,15 @@ export async function orderInvestigation(env, token, body) {
   p.set('collection', String(body.collection || ''));
   p.set('specimen', String(body.specimen || ''));
   p.set('X-Requested-With', 'XMLHttpRequest');
-  const r = await ghisReq(env, token, 'POST', '/Doctor/Home/CreateServices', p.toString(), { 'X-Requested-With': 'XMLHttpRequest' });
-  return r.unauth ? r : { ok: r.status >= 200 && r.status < 300, status: r.status };
+  v = await openVisit(env, token, s, mr, epi, v.cookie);
+  if (v.unauth) return { unauth: true };
+  if (!v.ok) return notOpen;
+  const unconfirmed = (status) => ({ ok: false, unconfirmed: true, status: status || 0, error: 'order_not_confirmed', resp: 'Order not confirmed. Check GHIS before you order it again.' });
+  let r;
+  try { r = await ghisReq(env, token, 'POST', '/Doctor/Home/CreateServices', p.toString(), { 'X-Requested-With': 'XMLHttpRequest', 'Cookie': v.cookie }); }
+  catch (e) { return unconfirmed(0); }                 // the connection dropped AFTER sending: it may be in
+  if (r.unauth || r.status < 200 || r.status >= 300 || !orderAccepted(r.body)) return unconfirmed(r.status);
+  return { ok: true, status: r.status };
 }
 // WRITE: prescribe a medication (Medication_form, ~14 fields). Only `frequency` + CSRF are captured names;
 // the rest are UNVERIFIED guesses built tolerantly from the body. Fix against a real capture before enabling.
@@ -794,6 +926,7 @@ export async function saveAssessment(env, token, body) {
    * not take would mean writing into whichever visit happened to be active from a previous
    * request — a cross-patient write. So it is recorded, and required before a create. */
   let epiActivated = false;
+  let confirmedEpi = '';                                // the FIRST visit GHIS confirmed: the caller's own, when it opens
   const activateAndLoad = async (epi, how) => {
     if (mr && epi) {
       epiUsed = epi;
@@ -812,8 +945,9 @@ export async function saveAssessment(env, token, body) {
          * echoes their MR (13 occurrences for MR00000001-IPMR000000001, 0 in the failed case).
          * Cheap, already in hand, and it confirms the identity rather than the transport.
          * The body is never logged — only whether it referenced the MR we asked for. */
-        const echoed = String((a && a.body) || '').indexOf(mr) !== -1;
+        const echoed = pageNamesPatient(a && a.body, mr);
         epiActivated = !!(a && a.status >= 200 && a.status < 300 && echoed);
+        if (epiActivated && !confirmedEpi) confirmedEpi = epi;
         attempts.push(how + ':act' + ((a && a.status) || '?') + ':ck' + sc.length + (echoed ? ':mr-ok' : ':mr-absent'));
       } catch (e) { attempts.push(how + ':act-threw'); }
     } else { epiActivated = false; attempts.push(how + ':no-epi'); }
@@ -923,20 +1057,34 @@ export async function saveAssessment(env, token, body) {
    * The guard refused BOTH since 2026-08-13, so the first-ever save for any visit was blocked — the
    * regression behind "it used to work". Told apart by whether we have a real patient AND visit to
    * attach the new record to: with both, this is a create, not an orphan. With neither, still refused.
+   * A record id from the client does NOT stand in for an opened visit (it used to, and the form's "0"
+   * was then posted anyway: a new record on whatever visit was open).
    *
    * Proven against the live server: the form comes back fully rendered (175KB, 113 fields) with
    * patient_id "" and doc_id 0, and Searchnew returns 200 setting no cookies — i.e. GHIS is handing us
    * a blank NEW assessment form, not a failed activation. */
-  const attachTo = String(body.episodeId || '') || epiUsed;
-  /* A create needs a CONFIRMED activation now, not merely an episode we could name. The posted ids
+  /* Every write needs a CONFIRMED visit now, not merely an episode we could name. The posted ids
    * no longer target the record (they are sent exactly as the form gave them, which for a new
-   * assessment is empty — matching GHIS's own UI), so "we know the episode" is no longer evidence
-   * that the write will land on it. Only a successful Searchnew is. */
-  const canCreate = !!(mr && attachTo && epiActivated);
-  if ((formDoc == null || String(formDoc) === '' || String(formDoc) === '0') && !clientDoc && !canCreate) {
+   * assessment is empty, matching GHIS's own UI), so "we know the episode" is no longer evidence
+   * that the write will land on it. Two things are: a Searchnew that answered with this patient's
+   * page, or a saved record that itself names this patient. */
+  const formEmpty = formDoc == null || String(formDoc) === '' || String(formDoc) === '0';
+  /* The search above may have moved the session on to another candidate visit. A blank form belongs to
+   * the visit that was confirmed first, so go back to it before writing. */
+  if (formEmpty && confirmedEpi && (epiUsed !== confirmedEpi || !epiActivated)) {
+    const v = await openVisit(env, token, s, mr, confirmedEpi, cookie);
+    if (v.unauth) return { unauth: true };
+    epiActivated = v.ok; epiUsed = confirmedEpi; cookie = v.cookie;
+  }
+  if (!(mr && epiUsed && epiActivated) && (formEmpty || !formPid)) {
     // Carry WHAT WAS TRIED. "not activated" alone cost two round-trips of guessing; this says whether
     // the caller's episode was absent or simply rejected, and whether GHIS's own OPD list had a row.
     return { ok: false, status: 409, resp: 'no_active_assessment: form doc_id is 0 (visit not activated) — refusing to write a blank/duplicate [tried ' + (attempts.join(' ') || 'none') + ']' };
+  }
+  /* The form is blank but the app loaded a saved record earlier: its current text is not in hand, so
+   * appending here would replace that text with the note alone. */
+  if (formEmpty && clientDoc && Object.keys(body.appendFields || {}).length) {
+    return { ok: false, status: 409, resp: 'no_active_assessment: the saved assessment could not be read - refusing to append to it' };
   }
   const fields = body.fields || {};
   Object.keys(fields).forEach(function (k) {
@@ -959,7 +1107,9 @@ export async function saveAssessment(env, token, body) {
   // The GET form is authoritative for the ids + antiforgery token — the doctor only edits clinical
   // fields. Use client-supplied ids ONLY as a fallback when the form omitted them: overriding the
   // form's real episode/doc id with a stale client value makes GHIS reject the post ("Unable to process").
-  if (!all['assessment.Initial_Assessment_doc_id'] && body.docId != null && String(body.docId) !== '') all['assessment.Initial_Assessment_doc_id'] = String(body.docId);
+  // GHIS writes "no record" as "0", which is truthy: treating it as an id is how a known record was
+  // posted as new.
+  if (formEmpty && clientDoc) all['assessment.Initial_Assessment_doc_id'] = clientDoc;
   /* PAYLOAD: send the ids exactly as the form gave them — which for a new assessment means EMPTY.
    *
    * This file used to fill assessment.patient_id and assessment.episode_id in whenever the form
@@ -975,7 +1125,7 @@ export async function saveAssessment(env, token, body) {
    *
    * So every create we sent deviated from the one payload known to work. Matching it exactly
    * removes that whole class of doubt; what it costs is that the ids are no longer a backstop, so
-   * the confirmed-activation requirement on canCreate above is now load-bearing rather than
+   * the confirmed-visit requirement above is now load-bearing rather than
    * belt-and-braces. An UPDATE is unaffected: the form supplies the real ids and we pass them
    * through untouched, exactly as before. */
   if (!all['assessment.patient_id']) all['assessment.patient_id'] = '';
@@ -998,7 +1148,7 @@ export async function saveAssessment(env, token, body) {
   const ok = /successfully\s+(submitted|updated)/i.test(rb);
   // Say whether this CREATED the visit's first assessment or updated an existing one — the two were
   // indistinguishable, which is how a blocked create looked like a broken save.
-  const mode = (formDoc && String(formDoc) !== '0') || clientDoc ? 'update' : 'create';
+  const mode = !formEmpty || clientDoc ? 'update' : 'create';
   return r.unauth ? r : { ok: ok, mode: mode, status: r.status, resp: rb.slice(0, 200) + (ok ? '' : ' [tried ' + attempts.join(' ') + ']') };
 }
 
@@ -1060,7 +1210,7 @@ export async function onRequest(context) {
   const q = url.searchParams;
   const token = bearer(request, url);
   try {
-    if (!env.GHIS_KV) return json({ error: 'server_misconfigured', detail: 'GHIS_KV binding missing' }, 500);
+    if (!env.GHIS_KV) return json({ error: 'internal_error' }, 500);
 
     // ---- login ----
     if (seg === 'login' && request.method === 'POST') {
@@ -1071,9 +1221,14 @@ export async function onRequest(context) {
       if (!body.userId || !body.password) return json({ error: 'missing_credentials' }, 400);
       let sess;
       try { sess = await loginGhis(String(body.userId), String(body.password)); }
-      catch (e) { return json({ error: e.code === 'bad_credentials' ? 'bad_credentials' : 'login_failed' }, 401); }
+      catch (e) {
+        const code = e.code === 'bad_credentials' ? 'bad_credentials' : 'login_failed';
+        await ghisLoginAudit(env, request, 'login', body.userId, false, code);
+        return json({ error: code }, 401);
+      }
       const t = randToken();
-      await env.GHIS_KV.put('sess:' + t, JSON.stringify({ ...sess, userId: String(body.userId), ts: Date.now() }), { expirationTtl: SESS_KV_TTL });
+      await sessPut(env, t, { ...sess, userId: String(body.userId), ts: Date.now() });
+      await ghisLoginAudit(env, request, 'login', body.userId, true, 'ok');
       // NOTE: we intentionally do NOT persist credentials (no "remember" store) — the
       // password never leaves this request. Sessions are token-only; on GHIS timeout the
       // doctor logs in again. `body.remember` is accepted but ignored for compatibility.
@@ -1091,9 +1246,14 @@ export async function onRequest(context) {
       if (!body.userId || !body.password) return json({ error: 'missing_credentials' }, 400);
       let sess;
       try { sess = await loginGhis(String(body.userId), String(body.password)); }
-      catch (e) { return json({ error: e.code === 'bad_credentials' ? 'bad_credentials' : 'login_failed' }, 401); }
+      catch (e) {
+        const code = e.code === 'bad_credentials' ? 'bad_credentials' : 'login_failed';
+        await ghisLoginAudit(env, request, 'staff-login', body.userId, false, code);
+        return json({ error: code }, 401);
+      }
       const t = randToken();
-      await env.GHIS_KV.put('sess:' + t, JSON.stringify({ ...sess, userId: String(body.userId), staff: true, ts: Date.now() }), { expirationTtl: SESS_KV_TTL });
+      await sessPut(env, t, { ...sess, userId: String(body.userId), staff: true, ts: Date.now() });
+      await ghisLoginAudit(env, request, 'staff-login', body.userId, true, 'ok');
       return json({ token: t, userId: String(body.userId), doctorName: (sess && sess.doctorName) || '' });
     }
 
@@ -1109,23 +1269,29 @@ export async function onRequest(context) {
       if (!cred || !cred.userId || !cred.password) return json({ error: 'no_stored_creds' }, 404);
       let sess;
       try { sess = await loginGhis(String(cred.userId), String(cred.password)); }
-      catch (e) { return json({ error: e.code === 'bad_credentials' ? 'bad_credentials' : 'login_failed' }, 401); }
+      catch (e) {
+        const code = e.code === 'bad_credentials' ? 'bad_credentials' : 'login_failed';
+        await ghisLoginAudit(env, request, 'refresh', cred.userId, false, code);
+        return json({ error: code }, 401);
+      }
       const t = randToken();
-      await env.GHIS_KV.put('sess:' + t, JSON.stringify({ ...sess, userId: String(cred.userId), ts: Date.now() }), { expirationTtl: SESS_KV_TTL });
+      await sessPut(env, t, { ...sess, userId: String(cred.userId), ts: Date.now() });
+      await ghisLoginAudit(env, request, 'refresh', cred.userId, true, 'ok');
       return json({ token: t, userId: String(cred.userId), refreshed: true });
     }
 
     // ---- logout ----
     if (seg === 'logout' && request.method === 'POST') {
-      if (token) { await env.GHIS_KV.delete('sess:' + token); await env.GHIS_KV.delete('cred:' + token); }
+      if (!token) return json({ error: 'unauthorized' }, 401); /* pentest L: no unauthenticated ok */
+      await env.GHIS_KV.delete('sess:' + token); await env.GHIS_KV.delete('cred:' + token);
       return json({ ok: true });
     }
 
     // ---- everything else needs a valid token ----
     const unauth = (r) => r && r.unauth;
-    if (seg === 'status')          { const s = await getSession(env, token); return json({ connected: !!s, userId: s ? s.userId : null }); }
+    if (seg === 'status')          { if (!token) return json({ error: 'unauthorized' }, 401); const s = await getSession(env, token); if (!s) return json({ error: 'unauthorized' }, 401); return json({ connected: true, userId: s.userId }); }
     if (seg === 'patients')        { const r = await getPatients(env, token);        return unauth(r) ? json({ error: 'login_required' }, 401) : json(r); }
-    if (seg === 'opd-patients')    { const dbg = q.get('raw') === '1'; const r = await getOpdPatients(env, token, q.get('sdate') || '', dbg, q.get('cb') || ''); return unauth(r) ? json({ error: 'login_required' }, 401) : (dbg ? json(r) : json({ rows: r })); }
+    if (seg === 'opd-patients')    { const dbg = q.get('raw') === '1' && (await ownerOK(request, env)); const r = await getOpdPatients(env, token, q.get('sdate') || '', dbg, q.get('cb') || ''); return unauth(r) ? json({ error: 'login_required' }, 401) : (dbg ? json(r) : json({ rows: r })); }
     if (seg === 'demographics')    { const r = await getDemographics(env, token, q.get('patientId') || '', q.get('recordNo') || ''); return unauth(r) ? json({ error: 'login_required' }, 401) : json(r); }
     if (seg === 'lab')             { const r = await getLabOrders(env, token, q.get('patientId') || ''); return unauth(r) ? json({ error: 'login_required' }, 401) : json(r); }
     if (seg === 'lab-detail')      { const r = await getLabDetail(env, token, q.get('renderId') || '', q.get('episodeId') || ''); return unauth(r) ? json({ error: 'login_required' }, 401) : json(r); }
@@ -1141,7 +1307,7 @@ export async function onRequest(context) {
     if (seg === 'history')         { const r = await getOpdHistory(env, token, q.get('patientId') || '', q.get('visitId') || '', q.get('episodeId') || '', q.get('dbg') === '1'); return unauth(r) ? json({ error: 'login_required' }, 401) : json(r); }
 
     // ---- OPD write-back: WRITES (P2/P3/P4). Gate FIRST: inert (501, nothing hits GHIS) until QUEUE_EMR_WRITE=1 ----
-    const writeGate = () => json({ error: 'emr_write_disabled', detail: 'Set QUEUE_EMR_WRITE=1 server-side only after the payload is verified against a real captured request' }, 501);
+    const writeGate = () => json({ error: 'feature_disabled' }, 501);
     if (seg === 'inv-order' && request.method === 'POST') {
       if (!emrWriteEnabled(env)) return writeGate();
       const r = await orderInvestigation(env, token, await request.json().catch(() => ({}))); return unauth(r) ? json({ error: 'login_required' }, 401) : json(r);
@@ -1150,7 +1316,7 @@ export async function onRequest(context) {
       // SAFETY HARD-BLOCK: the CreateDrugs payload is NOT captured/verified, so prescribing stays inert even when
       // QUEUE_EMR_WRITE=1 (a wrong field could mis-prescribe a drug). Owner sets QUEUE_EMR_PRESCRIBE_OK=1 ONLY after
       // the real CreateDrugs request is captured and prescribe()'s field names are verified.
-      if (env.QUEUE_EMR_PRESCRIBE_OK !== '1') return json({ error: 'prescribe_not_verified', detail: 'Prescribing is not enabled yet (CreateDrugs payload not verified). Assessment + investigation orders are live.' }, 501);
+      if (env.QUEUE_EMR_PRESCRIBE_OK !== '1') return json({ error: 'feature_disabled' }, 501);
       if (!emrWriteEnabled(env)) return writeGate();
       const r = await prescribe(env, token, await request.json().catch(() => ({}))); return unauth(r) ? json({ error: 'login_required' }, 401) : json(r);
     }
@@ -1195,8 +1361,8 @@ export async function onRequest(context) {
       });
       return unauth(r) ? json({ error: 'login_required' }, 401) : json(r);
     }
-    return json({ error: 'unknown endpoint', seg }, 404);
+    return json({ error: 'not_found' }, 404);
   } catch (e) {
-    return json({ error: String(e.message || e) }, 500);
+    return json({ error: 'internal_error' }, 500);
   }
 }

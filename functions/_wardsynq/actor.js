@@ -898,6 +898,9 @@ async function resolveClinicalActorFor(request, env, identity, tenantId, need, d
       return { identity, tenant, role: az.role, source: "opd", org: { id: org.id, name: org.name || null }, grant,
         actor: { ...actor, ...(blocked ? { credential: null, credentialSource: null, signingBlocked: signing.reason } : {}), requestContext: requestContextOf(request, identity) } };
     }
+    /* The hospital disabled or removed this person. That is its answer for the whole record: an old Connect membership,
+     * or the platform allow-list, must not open the chart the hospital has closed to them. */
+    if (az && az.disabled) throw new PermissionError("this person's access to the hospital has been ended");
     // Not a member of the linked organisation. Fall through: a Connect clinician may still be one.
   }
   if (identity.kind === "staff") throw new PermissionError("staff session is not a member of this organisation");

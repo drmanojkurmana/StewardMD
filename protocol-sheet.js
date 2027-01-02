@@ -513,7 +513,7 @@
       drug: "Vinca Alkaloids (Vincristine / Vinblastine)",
       title: "FATAL IF INTRATHECAL & Severe Paralytic Ileus / Neuropathy",
       symptoms: "FATAL ascending myeloencephalopathy if administered intrathecally. Severe constipation, paralytic ileus, sensorimotor neuropathy.",
-      management: "CRITICAL SAFETY: NEVER administer intrathecally — dispense in a minibag IV infusion ONLY, NEVER in a syringe. Prominently label: 'FOR INTRAVENOUS USE ONLY - FATAL IF GIVEN BY OTHER ROUTES'.\nSingle-Dose Cap: Vincristine capped at 2.0 mg max per single dose to prevent paralytic ileus.\nExtravasation Management: Warm compress (NOT cold) + Hyaluronidase 150–1500 units SC around site."
+      management: "CRITICAL SAFETY: NEVER administer intrathecally; dispense in a minibag IV infusion ONLY, NEVER in a syringe. Prominently label: 'FOR INTRAVENOUS USE ONLY - FATAL IF GIVEN BY OTHER ROUTES'.\nSingle-Dose Cap: Vincristine capped at 2.0 mg max per single dose to prevent paralytic ileus.\nExtravasation Management: Warm compress (NOT cold) + Hyaluronidase 150–1500 units SC around site."
     },
     {
       id: "methotrexate-rescue",
@@ -1633,6 +1633,7 @@
 
     var N = G.SMD_NATIVE;
     if (G.SMD_IS_NATIVE && N && N.sharePdfFromHtml) {
+      try { G.SMD_HAPTICS && G.SMD_HAPTICS.light(); } catch (e0) {}
       N.sharePdfFromHtml(fullHtml, name, "StewardMD - " + (pr.name || "Protocol sheet")).catch(function () {
         if (G.SMD_PDF && G.SMD_PDF.fromHtml) {
           G.SMD_PDF.fromHtml(fullHtml, name, "StewardMD - " + (pr.name || "Protocol sheet")).catch(function () {
@@ -1732,7 +1733,10 @@
     }
     if (protocolOrId && typeof protocolOrId === "object") return start(protocolOrId, patient, opts);
     if (!G.fetch) return;
-    G.fetch("/kb/protocols/" + encodeURIComponent(protocolOrId) + ".json").then(function (r) { return r.ok ? r.json() : null; })
+    var protoUrl = "/kb/protocols/" + encodeURIComponent(protocolOrId) + ".json";
+    ((G.SMD_CONTENT && G.SMD_CONTENT.fetchJSON)
+      ? G.SMD_CONTENT.fetchJSON(protoUrl, { optional: true })
+      : G.fetch(protoUrl).then(function (r) { return r.ok ? r.json() : null; }))
       .then(function (p) { if (p) start(p, patient, opts); else if (G.toast) G.toast("Protocol not found: " + protocolOrId); })
       .catch(function () { if (G.toast) G.toast("Could not load protocol."); });
   }

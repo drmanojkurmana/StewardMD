@@ -3,7 +3,7 @@
  "module": "phy-gfr",
  "subject": "physiology",
  "title": "Renal blood flow and glomerular filtration",
- "minutes": 5,
+ "minutes": 6,
  "steps": [
   {
    "tx": "The kidneys receive about **20 to 25 percent** of cardiac output, roughly 1.1 to 1.3 litres per minute. Renal plasma flow is about 600 mL per minute. Renal blood flow is derived from plasma flow using the haematocrit, since only plasma is delivered to the filter.",
@@ -82,6 +82,17 @@
    }
   },
   {
+   "tx": "This glomerulus diagram turns the lesson numbers into arrows. Outward **hydrostatic pressure** of about 60 pushes fluid through the podocyte and basement membrane barrier. Two forces resist: Bowman's space pressure near 18 and capillary **oncotic pressure** near 32. Subtracting both leaves a net **filtration pressure** near 10, which drives the glomerular filtration rate. For exams, read the gold arrow as the remainder after the two opposing arrows are paid off.",
+   "say": "This image turns filtration forces into arrows you can read. The outward push from glomerular blood pressure drives fluid across the barrier formed by podocytes and the basement membrane. Fluid already in Bowmans space and protein pull inside the capillary push back. The small remainder after those two opposing forces is the net filtration pressure that sets the filtration rate.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/phy-gfr-gen1.webp",
+    "alt": "Glomerular capillary shows outward hydrostatic push opposed by Bowmans space and oncotic pressures leaving net filtration.",
+    "caption": "Filtration forces across the glomerular barrier setting the filtration rate. Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Inulin clearance is the reference standard for GFR because it is freely filtered and neither secreted nor reabsorbed. **Creatinine clearance** is the clinical surrogate, but it overestimates GFR by about 10 to 20 percent because small amounts are secreted. **PAH clearance** measures effective renal plasma flow, about 625 mL per minute, which underestimates true flow by about 10 percent.",
    "say": "Inulin clearance is the gold standard for measuring glomerular filtration rate. Creatinine clearance is used clinically but overestimates it by ten to twenty percent, because creatinine is partly secreted. Para-aminohippurate clearance measures effective renal plasma flow, which is about six hundred and twenty five millilitres per minute.",
    "vis": {
@@ -119,6 +130,51 @@
     "alt": "Cross-section of the glomerular filtration barrier from capillary lumen to urinary space: fenestrated endothelium, glomerular basement membrane with negative charge, and podocyte foot processes joined by slit diaphragms; water and small solutes pass, albumin is held back by size and charge.",
     "caption": "Three layers: fenestrated endothelium, charged basement membrane, podocyte slit diaphragm. Loss of charge gives albuminuria.",
     "ar": 1.7021
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Kidneys receive **20 to 25 percent** of cardiac output. Renal plasma flow is about 600 mL per minute. **Glomerular filtration rate** is about 125 mL per minute. Net filtration pressure is about 10 mmHg. Glomerular hydrostatic pressure near 60 mmHg favours filtration. Bowman's capsule pressure near 18 mmHg and capillary oncotic pressure near 32 mmHg oppose it. Inulin clearance is the GFR standard. Creatinine clearance overestimates GFR by 10 to 20 percent. PAH clearance estimates effective renal plasma flow, about 625 mL per minute.",
+   "say": "High-yield for the exam: Kidneys receive 20 to 25 percent of cardiac output. Renal plasma flow is about 600 mL per minute. Glomerular filtration rate is about 125 mL per minute. Net filtration pressure is about 10 mmHg. Glomerular hydrostatic pressure near 60 mmHg favours filtration. Bowman's capsule pressure near 18 mmHg and capillary oncotic pressure near 32 mmHg oppose it. Inulin clearance is the GFR standard. Creatinine clearance overestimates GFR by 10 to 20 percent. PAH clearance estimates effective renal plasma flow, about 625 mL per minute.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Cardiac output share",
+      "20 to 25 percent to kidneys"
+     ],
+     [
+      "Renal plasma flow",
+      "About 600 mL per minute"
+     ],
+     [
+      "GFR value",
+      "About 125 mL per minute"
+     ],
+     [
+      "Net filtration pressure",
+      "About 10 mmHg"
+     ],
+     [
+      "Hydrostatic push",
+      "About 60 mmHg, favours filtration"
+     ],
+     [
+      "Opposing forces",
+      "Capsule 18 and oncotic 32 mmHg"
+     ],
+     [
+      "Inulin clearance",
+      "Reference standard for GFR"
+     ],
+     [
+      "Creatinine clearance",
+      "Overestimates GFR by 10 to 20 percent"
+     ]
+    ]
    }
   }
  ],

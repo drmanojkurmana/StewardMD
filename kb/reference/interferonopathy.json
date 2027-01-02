@@ -1,6 +1,7 @@
 {
   "id": "interferonopathy",
   "name": "Type I interferonopathies",
+  "hyTerms": ["type I interferon","Aicardi-Goutieres syndrome","STING gain-of-function","SAVI","CANDLE","chronic atypical neutrophilic dermatosis","proteasome dysfunction","interferon signature","interferon-stimulated gene expression","JAK inhibitors","baricitinib","ruxolitinib","IL-1 blockade","intracranial calcifications","white matter disease","CSF lymphocytosis","cutaneous vasculopathy","acral necrosis","interstitial lung disease","congenital infection","systemic lupus erythematosus","lipodystrophy","annular skin lesions","monogenic autoinflammatory disorders","nucleic acid metabolism enzymes","genetic counselling"],
   "aliases": [
     "type I interferonopathy",
     "Aicardi-Goutieres syndrome",
@@ -458,6 +459,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "interferonopathy-fig1",
+      "type": "image",
+      "title": "Type I Interferonopathy Pathophysiology",
+      "src": "v1/kb/media/interferonopathy-fig1.webp",
+      "alt": "Illustration of the cGAS-STING interferon pathway alongside head CT showing basal ganglia calcifications and hands demonstrating acral chilblain lesions.",
+      "caption": "Diagram, CT, and photograph showing STING activation, basal ganglia calcification, and chilblains. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

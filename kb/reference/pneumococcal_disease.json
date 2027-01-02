@@ -1,6 +1,7 @@
 {
   "id": "pneumococcal_disease",
   "name": "Pneumococcal Disease",
+  "hyTerms": ["encapsulated gram-positive diplococci","polysaccharide capsule","rough colonies","smooth colonies","pneumolysin","teichoic acids","peptidoglycan","alternative complement pathway","splenic function","otitis media","pneumonia","bacteraemia","meningitis","Neisseria meningitidis","urinary pneumococcal antigen test","Empyema","pH <=7.1","complete drainage","Asplenia","sickle cell disease","fulminant pneumococcal sepsis","Leukopenia","stiff neck","bradycardia, hypertension","PPSV23","WHO IMCI algorithms","lower chest-wall indrawing","lobar/segmental consolidation","Blood cultures","Urinary pneumococcal antigen assay","lung tissue pathology","beta-lactam","third-generation cephalosporin","vancomycin","adjunctive dexamethasone","myringotomy","pneumococcal conjugate and polysaccharide vaccination","penicillin prophylaxis","deafness","hydrocephalus"],
   "system": "Infectious Diseases",
   "class": "infective",
   "chapter": 151,
@@ -181,11 +182,6 @@
       "label": "AAFP summary of ATS/IDSA CAP guideline, 2020",
       "kind": "web",
       "url": "https://www.aafp.org/pubs/afp/issues/2020/0715/p121.html"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 257-4",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -615,6 +611,26 @@
           "label": "No"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "pneumococcal-disease-fig1",
+      "type": "image",
+      "title": "Pneumococcal disease pathology and manifestations",
+      "src": "v1/kb/media/pneumococcal-disease-fig1.webp",
+      "alt": "Medical illustration detailing encapsulated lancet-shaped Gram-positive diplococci with optochin sensitivity on blood agar, and anatomical cutaways showing purulent meningitis, acute otitis media, and lobar pneumonia consolidation.",
+      "caption": "Illustration showing pneumococcal diplococci, optochin sensitivity, meningitis, otitis media, and lobar consolidation. Illustration: StewardMD original.",
+      "ar": 1.3333
+    },
+    {
+      "id": "pneumococcal-disease-fig2",
+      "type": "image",
+      "title": "Pneumococcal Lobar Pneumonia",
+      "src": "v1/kb/media/pneumococcal-disease-fig2.webp",
+      "alt": "Chest radiograph showing right middle lobe consolidation with air bronchograms and silhouetted heart border.",
+      "caption": "Chest radiograph showing right middle lobe consolidation. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

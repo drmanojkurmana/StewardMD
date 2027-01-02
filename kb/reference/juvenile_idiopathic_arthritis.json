@@ -1,6 +1,7 @@
 {
   "id": "juvenile_idiopathic_arthritis",
   "name": "Juvenile Idiopathic Arthritis",
+  "hyTerms": ["pannus","interleukin-1","interleukin-6","macrophage activation syndrome","before 16 years of age","at least 6 weeks","Oligoarticular JIA","chronic anterior uveitis","slit-lamp screening","quotidian high fever","evanescent salmon-coloured rash","hepatosplenomegaly","haemophagocytic lymphohistiocytosis","Antinuclear antibody","rheumatoid factor","HLA-B27","enthesitis-related","methotrexate","first-line disease-modifying drug","TNF inhibitors","IL-1 or IL-6 inhibitors","intra-articular corticosteroid injections","non-steroidal anti-inflammatory drugs","anakinra","morning stiffness or gelling","refusal to use a limb","very high ferritin","septic arthritis","acute rheumatic fever","Systemic JIA"],
   "aliases": [
     "JIA",
     "juvenile rheumatoid arthritis",
@@ -57,7 +58,8 @@
       "Attributing a single hot joint to JIA and missing septic arthritis"
     ],
     "references": [
-      "Nelson Textbook of Pediatrics, 22e"
+      "Nelson Textbook of Pediatrics, 22e",
+      "FDA approval of emapalumab-lzsg (Gamifant) for HLH/MAS in known or suspected Still disease including sJIA with inadequate response or intolerance to glucocorticoids, or recurrent MAS, June 2025"
     ],
     "crossLinks": [],
     "management": [
@@ -67,7 +69,7 @@
       "Escalate to biologics, using TNF inhibitors for polyarticular disease and IL-1 or IL-6 inhibitors for systemic JIA",
       "Undertake regular slit-lamp ophthalmology screening and treat chronic anterior uveitis to prevent visual loss",
       "Provide physiotherapy and occupational therapy to preserve joint function and growth",
-      "Recognise and treat macrophage activation syndrome urgently in systemic JIA with anakinra and corticosteroids",
+      "Recognise and treat macrophage activation syndrome urgently in systemic JIA with anakinra and corticosteroids, adding emapalumab (FDA approved June 2025) when steroids are not enough or MAS recurs",
       "Coordinate multidisciplinary paediatric rheumatology care"
     ]
   },
@@ -109,6 +111,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of juvenile idiopathic arthritis."
+    },
+    {
+      "id": "juvenile_idiopathic_arthritis-juvenile-idiopathic-arthritis-jia-total-management-acr-2021-2024-eular-iap",
+      "title": "Juvenile Idiopathic Arthritis (JIA) Total Management (ACR 2021/2024 / EULAR / IAP)",
+      "page": "/kb/pathways/juvenile-idiopathic-arthritis-jia-total-management-acr-2021-2024-eular-iap.html"
     }
   ],
   "tables": [
@@ -156,11 +163,6 @@
       "id": "c1",
       "label": "Nelson Textbook of Pediatrics",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 315-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -1028,6 +1030,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "juvenile-idiopathic-arthritis-fig1",
+      "type": "image",
+      "title": "Juvenile Idiopathic Arthritis Features",
+      "src": "v1/kb/media/juvenile-idiopathic-arthritis-fig1.webp",
+      "alt": "Medical illustration of juvenile idiopathic arthritis showing knee joint effusion and destructive synovial pannus, evanescent salmon-pink trunk rash, and slit-lamp view of anterior uveitis.",
+      "caption": "Knee synovial pannus and effusion alongside systemic salmon pink rash and anterior uveitis. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

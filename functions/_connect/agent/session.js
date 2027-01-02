@@ -17,7 +17,8 @@
  *   hospital nobody has seen, so it is DATA here: a recorded recipe of the same steps, replayed. The
  *   mechanics around it (jar, headers, manual redirects) are identical.
  */
-import { raw, follow, jarHeader } from "./http.js";
+import { raw, follow, jarHeader, assertAllowedPublicHttpsUrl } from "./http.js";
+import { OnboardError } from "../onboard/errors.js";
 
 export const SESSION_TTL_MS = 15 * 60 * 1000;   // refresh inside the hospital's ~20 min idle window
 export const SESS_KV_TTL = 1800;                // 30 min in KV, as the hand-built adapter keeps it
@@ -69,19 +70,36 @@ function fillTemplate(tpl, vars, encode) {
  * }
  * Credentials arrive as {{userId}} / {{password}} and are never stored, logged, or returned.
  */
-export async function loginWithRecipe({ recipe, userId, password, fetchImpl = fetch }) {
-  if (!recipe || !Array.isArray(recipe.steps) || !recipe.steps.length) {
+/**
+ * Validate a recipe's origin and every step URL upfront against public-HTTPS and (if provided)
+ * the deployment's stored origins allow-list before any credentials or requests are touched.
+ */
+export function validateRecipeUrls(recipe, allowedOrigins = null) {
+  if (!recipe || typeof recipe !== "object" || !Array.isArray(recipe.steps) || !recipe.steps.length) {
     const e = new Error("no_login_recipe"); e.code = "no_login_recipe"; throw e;
   }
+  assertAllowedPublicHttpsUrl(recipe.origin, allowedOrigins, "recipe.origin");
+  for (let i = 0; i < recipe.steps.length; i += 1) {
+    const st = recipe.steps[i];
+    if (!st || typeof st !== "object" || typeof st.url !== "string" || !st.url) {
+      throw new OnboardError("bad-url", "step.url is not a valid URL");
+    }
+    assertAllowedPublicHttpsUrl(st.url, allowedOrigins, "step.url");
+  }
+}
+
+export async function loginWithRecipe({ recipe, userId, password, fetchImpl = fetch, allowedOrigins = null }) {
+  validateRecipeUrls(recipe, allowedOrigins);
   const jar = {};
   const vars = { userId, password };
   const bodies = {};
   for (let i = 0; i < recipe.steps.length; i += 1) {
     const st = recipe.steps[i];
     const url = fillTemplate(st.url, vars, false);
+    assertAllowedPublicHttpsUrl(url, allowedOrigins, "step.url");
     const body = st.body ? fillTemplate(st.body, vars, true) : null;
     let r = await raw(jar, st.method || "GET", url, body, st.headers || {}, fetchImpl);
-    if (st.follow) r = await follow(jar, r, 10, fetchImpl);
+    if (st.follow) r = await follow(jar, r, 10, fetchImpl, allowedOrigins);
     bodies[st.name || String(i)] = r.body;
     if (st.expect) {
       const got = pluck(r.body, st.expect);

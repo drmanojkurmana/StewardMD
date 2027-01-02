@@ -200,7 +200,7 @@ test("entitlement: a denied pending account gets no pending access; a paid claim
   const now = Date.now();
   assert.equal(isPro(ON, { provUntil: now + DAY, trialDenied: now }, now), false);
   assert.equal(isPro(ON, { verified: true, trialDenied: now, pro: true, proExp: now + DAY }, now), true);
-  assert.equal(isPro({ ...ON, OWNER_EMAILS: "o@x.in" }, { verified: true, trialDenied: now, email: "o@x.in" }, now), true);
+  assert.equal(isPro({ ...ON, OWNER_EMAILS: "o@x.in" }, { verified: true, trialDenied: now, email: "o@x.in", email_verified: true }, now), true);
   assert.equal(isPro(ON, { verified: true, verifiedAt: now - DAY }, now), true, "normal verified week unchanged");
 });
 

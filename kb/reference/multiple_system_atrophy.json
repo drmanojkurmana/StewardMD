@@ -1,6 +1,7 @@
 {
   "id": "multiple_system_atrophy",
   "name": "Multiple system atrophy",
+  "hyTerms": ["alpha-synuclein","glial cytoplasmic inclusions","striatonigral system","olivopontocerebellar system","MSA-P","MSA-C","orthostatic hypotension","urinary retention or incontinence","erectile dysfunction","inspiratory stridor","antecollis","hot cross bun sign","REM sleep behaviour disorder","poor levodopa response","fludrocortisone","midodrine","droxidopa","intermittent catheterisation","continuous positive airway pressure","tracheostomy","Progressive supranuclear palsy","Corticobasal degeneration","Dementia with Lewy bodies","Pure autonomic failure","post-void residual volume"],
   "aliases": [
     "MSA",
     "MSA-P",
@@ -110,6 +111,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of multiple system atrophy."
+    },
+    {
+      "id": "multiple_system_atrophy-multiple-system-atrophy-msa-p-msa-c-total-management-mds-2022-ean",
+      "title": "Multiple System Atrophy (MSA-P & MSA-C) Total Management (MDS 2022 / EAN)",
+      "page": "/kb/pathways/multiple-system-atrophy-msa-p-msa-c-total-management-mds-2022-ean.html"
     }
   ],
   "tables": [
@@ -479,6 +485,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "multiple-system-atrophy-fig1",
+      "type": "image",
+      "title": "Multiple System Atrophy Neuroimaging and Pathology",
+      "src": "v1/kb/media/multiple-system-atrophy-fig1.webp",
+      "alt": "Neuroanatomical cross sections showing pontocerebellar and putaminal atrophy, paired with an axial brain MRI showing pontine hot cross bun sign and a cell diagram of oligodendroglial alpha-synuclein inclusions.",
+      "caption": "Brain diagram, MRI, and illustration showing pontocerebellar atrophy, hot cross bun sign, and inclusions. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

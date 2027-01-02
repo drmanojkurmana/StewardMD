@@ -1,6 +1,7 @@
 {
   "id": "cryoglobulinaemic_vasculitis",
   "name": "Cryoglobulinaemic vasculitis",
+  "hyTerms": ["hepatitis C virus","rheumatoid-factor-producing B cells","IgM-IgG immune complexes","classical complement pathway","leukocytoclastic small-vessel vasculitis","type I disease","monoclonal immunoglobulin","hyperviscosity","thrombotic acral ischaemia","Cold exposure","palpable purpura","arthralgia","fatigue","Meltzer triad","peripheral neuropathy","Type II","chronic hepatitis C","Type I cryoglobulinaemia","Low C4","preserved C3","rheumatoid factor","Membranoproliferative glomerulonephritis","false negative","Rapidly progressive glomerulonephritis","Digital or acral necrosis","Mononeuritis multiplex","Diffuse alveolar haemorrhage","gastrointestinal ischaemia","Waldenstroem macroglobulinaemia","Serum cryoglobulin assay","cryocrit","HCV RNA","immunofixation","Nerve conduction studies","Henoch-Schoenlein purpura","ANCA-associated small-vessel vasculitis","Hypocomplementaemic urticarial vasculitis","direct-acting antiviral therapy","sustained virological clearance","rituximab"],
   "aliases": [
     "Cryoglobulinaemic small-vessel vasculitis",
     "Mixed cryoglobulinaemia syndrome",
@@ -116,6 +117,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of cryoglobulinaemic vasculitis."
+    },
+    {
+      "id": "cryoglobulinaemic_vasculitis-cryoglobulinaemic-vasculitis-cv-total-management-eular-kdigo-aasld-bsh",
+      "title": "Cryoglobulinaemic Vasculitis (CV) Total Management (EULAR / KDIGO / AASLD / BSH)",
+      "page": "/kb/pathways/cryoglobulinaemic-vasculitis-cv-total-management-eular-kdigo-aasld-bsh.html"
     }
   ],
   "tables": [
@@ -163,16 +169,6 @@
       "id": "c1",
       "label": "Kelley and Firestein's Textbook of Rheumatology",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 331-2",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 283-4",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -533,6 +529,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "cryoglobulinaemic-vasculitis-fig1",
+      "type": "image",
+      "title": "Cryoglobulinaemic Vasculitis Features",
+      "src": "v1/kb/media/cryoglobulinaemic-vasculitis-fig1.webp",
+      "alt": "Medical illustration showing a cross section of an inflamed blood vessel with cryoglobulin precipitates, neutrophil infiltration, and fibrinoid necrosis beside lower limbs with palpable purpura.",
+      "caption": "Diagram of vessel fibrinoid necrosis, cryoglobulin precipitates, and lower extremity palpable purpura. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

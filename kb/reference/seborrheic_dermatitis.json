@@ -1,6 +1,7 @@
 {
   "id": "seborrheic_dermatitis",
   "name": "Seborrheic dermatitis",
+  "hyTerms": ["Malassezia yeasts","normal skin flora","sebum lipids","free fatty acids","Sebaceous gland activity","HIV infection","Parkinson's disease","erythematous patches","greasy yellowish scale","sebum-rich areas","nasolabial folds","central chest","dandruff","cradle cap","bimodal age pattern","antifungal agents","low-potency topical corticosteroids","calcineurin inhibitors","relapsing condition","Erythroderma","Secondary bacterial infection","atrophy","Skin scrapings for mycology","HIV testing","Skin biopsy","Tinea capitis","tinea faciei","ketoconazole","ciclopirox","selenium sulphide","zinc pyrithione","coal tar"],
   "aliases": [
     "seborrhoeic dermatitis",
     "seborrhoeic eczema",
@@ -54,12 +55,13 @@
     ],
     "references": [
       "Fitzpatrick's Dermatology",
-      "Rook's Textbook of Dermatology"
+      "Rook's Textbook of Dermatology",
+      "Blauvelt A et al: Roflumilast foam 0.3% for adolescent and adult patients with seborrheic dermatitis (STRATUM). JAMA Dermatol 160:1, 2024"
     ],
     "crossLinks": [],
     "management": [
       "Treat with topical antifungal agents such as ketoconazole or ciclopirox and medicated shampoos containing selenium sulphide, zinc pyrithione or coal tar as the mainstay",
-      "Add short courses of low-potency topical corticosteroids or topical calcineurin inhibitors to settle inflammation",
+      "Add short courses of low-potency topical corticosteroids or topical calcineurin inhibitors to settle inflammation, or once-daily roflumilast 0.3% foam, a steroid-free option approved from age 9 (FDA December 2023, STRATUM)",
       "Manage infantile cradle cap with emollients, gentle descaling and mild antifungal preparations",
       "Use maintenance antifungal therapy to control this relapsing condition",
       "Consider systemic antifungal therapy for severe or widespread disease",
@@ -104,6 +106,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of seborrheic dermatitis."
+    },
+    {
+      "id": "seborrheic_dermatitis-seborrhoeic-dermatitis-total-management-aad-eadv-iadvl-india",
+      "title": "Seborrhoeic Dermatitis Total Management (AAD / EADV / IADVL India)",
+      "page": "/kb/pathways/seborrhoeic-dermatitis-total-management-aad-eadv-iadvl-india.html"
     }
   ],
   "tables": [
@@ -444,6 +451,20 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "seborrheic-dermatitis-fig1",
+      "type": "image",
+      "title": "Seborrheic dermatitis of nasolabial folds",
+      "src": "v1/kb/media/seborrheic-dermatitis-fig1.webp",
+      "alt": "A close-up of the lower nose and mouth showing redness and fine scale around the nostrils and folds.",
+      "caption": "A colour clinical close-up photograph of the nose, philtrum, and mouth shows ill-defined redness with fine dry scale in the nasolabial folds.",
+      "ar": 0.8565,
+      "licence": "CC BY-SA 3.0",
+      "author": "Roymishali",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seborrhoeic_dermatitis_highres.jpg"
     }
   ]
 }

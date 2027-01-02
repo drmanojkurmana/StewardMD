@@ -11,7 +11,7 @@
  */
 import "./helpers/trust-cf-access-header.mjs";
 import * as H from "./helpers/opd-router-harness.mjs";
-import { test, beforeEach } from "node:test";
+import { test, beforeEach, mock } from "node:test";
 import assert from "node:assert/strict";
 
 const { MemoryRepository } = await import("../functions/_wardsynq/repository.js");
@@ -72,6 +72,9 @@ test("SEC-13: a wrong PIN on a real login answers exactly like an unknown login"
 });
 
 test("SEC-15: one address spraying staff sign-ins is throttled across logins; another address is not", async () => {
+  // The limiter counts in fixed time slots: with a running clock the 61 tries can straddle two of them.
+  mock.timers.enable({ apis: ["Date"], now: Date.now() });
+  try {
   H.seed();
   let last;
   for (let i = 0; i < 61; i++) last = await staffLogin({ orgId: "org-a", identity: "name-" + i, pin: "1111" }, "203.0.113.9");
@@ -79,6 +82,7 @@ test("SEC-15: one address spraying staff sign-ins is throttled across logins; an
   assert.equal(last.body.error, "rate_limited");
   const other = await staffLogin({ orgId: "org-a", identity: "name-x", pin: "1111" }, "198.51.100.7");
   assert.equal(other.status, 401);
+  } finally { mock.timers.reset(); }
 });
 
 test("SEC-15: the portal redeem door is throttled per grant and per address", async () => {

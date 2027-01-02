@@ -198,3 +198,44 @@ test("results reached through Ask keep their citation and their safety notes", (
   assert.ok(r.refs.length && /ADA/.test(r.refs.join(" ")));
   assert.match(r.clinicalNotes.join(" "), /FEED STOPPING IS THE DANGER/i);
 });
+
+/* ── Weekly basal routing (ADA 2027 s9): slots only, type 2 gate enforced ── */
+
+test("weekly switch sentence routes to weekly with product/path/daily slots, engine doses", () => {
+  const { parse: p, result: r, fn } = run("type 2, switch from glargine 20 units to weekly icodec");
+  assert.equal(p.mode, "weekly"); assert.equal(fn, "weeklyBasal");
+  assert.equal(p.slots.wkProduct, "icodec"); assert.equal(p.slots.wkPath, "switch");
+  assert.equal(p.slots.curBasal, 20); assert.equal(p.dxType, "t2");
+  assert.equal(r.week1, 210); assert.equal(r.unit, "units/week");
+  assert.ok(!("dose" in p.slots), "parser never emits a dose");
+});
+test("efsitora / Awiqli brand names route weekly; naive needs no daily dose", () => {
+  assert.equal(A.parse("type 2 start efsitora").slots.wkProduct, "efsitora");
+  const p = A.parse("t2dm, start Awiqli, never had insulin");
+  assert.equal(p.mode, "weekly"); assert.equal(p.slots.wkPath, "naive");
+  assert.deepEqual(p.unresolved, []);
+});
+test("weekly mention does NOT invent type 2: unstated type stays blocked by engine", () => {
+  const { parse: p, result: r } = run("switch to once weekly basal insulin, on glargine 20 units");
+  assert.equal(p.mode, "weekly"); assert.equal(p.dxType, null);
+  assert.equal(r.rounded, null); assert.match(r.blocked, /type 2 diabetes only/);
+});
+test("weekly in type 1 / pregnancy is blocked, never dosed", () => {
+  assert.equal(run("type 1, switch to weekly icodec, glargine 20 units").result.rounded, null);
+  const g = run("pregnant GDM 30 weeks, switch to weekly insulin, glargine 20 units");
+  assert.equal(g.parse.mode, "weekly"); assert.equal(g.result.rounded, null);
+});
+test("weekly switch without daily dose asks, never defaults", () => {
+  const p = A.parse("type 2, switch to weekly icodec");
+  assert.equal(p.mode, "weekly");
+  assert.match(p.unresolved.join(" "), /daily background/);
+});
+test("LLM can fill weekly product/task but junk product is dropped", () => {
+  const base = A.parse("type 2 patient, glargine 20 units");
+  const m = A.applyLlm(base, { task: "weekly", wkProduct: "efsitora", wkPath: "switch", dose: 999 });
+  assert.equal(m.mode, "weekly"); assert.equal(m.slots.wkProduct, "efsitora");
+  assert.ok(!("dose" in m.slots));
+  const j = A.applyLlm(base, { task: "weekly", wkProduct: "glargine" });
+  assert.equal(j.slots.wkProduct, undefined);
+  assert.match(A.llmPrompt("x"), /'weekly'/);
+});

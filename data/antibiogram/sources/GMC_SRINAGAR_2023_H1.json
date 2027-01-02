@@ -27,7 +27,7 @@
  "issues": [
   "Second reader 2026-09-26: all 202 cells (including the seeded 40% sample of 81), all 27 row n values and all 20 counts were read blind from the page images (scale 3 to 5; the unruled tables of pages 7, 8, 10 and 11 at scale 4.5 to 5, with column lines overlaid on pages 7, 8 and 10) and compared with the file automatically: 0 differences, nothing corrected.",
   "Stratum checks: the report has no location split, so set \"all\" is right for every row; specimens (pus samples, blood, urine) and organisms confirmed. Only the urine Gram-negative table prints isolate numbers (278, 69, 65, 8, 5, 6, 1); the other rows have none (n null is right). The blood Gram-negative Burkholderia row (blank cells, no rules) sits under ciprofloxacin 18.1, tigecycline 18.1, levofloxacin 45.4 and cefoperazone-sulbactam 54.5 (printed without a % sign), as recorded.",
-  "Cells not kept, re-read: blood Enterococcus amikacin 7.14 (intrinsic, page 7) and urine Acinetobacter (n=8) ciprofloxacin 52 (caution, page 10) are printed that way (source, not transcription)."
+  "Cells not kept, re-read: blood Enterococcus amikacin 7.14 (intrinsic, page 7) and urine Acinetobacter (n=8) ciprofloxacin 52 (caution, page 10) are printed that way (reference, not transcription)."
  ],
  "rows": [
   {
@@ -528,7 +528,7 @@
     "piptazo": "Piperacillin + Tazobactum",
     "cefoperazone_sulbactam": "Cefoperazone + Sulbactum"
    },
-   "note": "Printed as \"8(1.8%)\" isolates. Ciprofloxacin 52 cannot be produced by 8 or fewer isolates (source error, recorded as printed).",
+   "note": "Printed as \"8(1.8%)\" isolates. Ciprofloxacin 52 cannot be produced by 8 or fewer isolates (reference error, recorded as printed).",
    "specimen_as_printed": "Urine"
   },
   {

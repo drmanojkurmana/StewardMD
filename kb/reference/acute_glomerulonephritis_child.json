@@ -1,6 +1,7 @@
 {
   "id": "acute_glomerulonephritis_child",
   "name": "Acute Glomerulonephritis (Child)",
+  "hyTerms": ["glomerular basement membrane","alternative pathway","nephritic syndrome","tea- or cola-coloured urine","Post-streptococcal glomerulonephritis","group A streptococcal","ASO","serum C3","hypertensive encephalopathy","red cell casts","dysmorphic red cells","membranoproliferative glomerulonephritis","lupus nephritis","anti-DNase B","Renal biopsy","IgA nephropathy","Henoch-Schonlein (IgA) vasculitis","Haemolytic uraemic syndrome","Alport syndrome","penicillin","Loop diuretics","calcium-channel blockers"],
   "aliases": [
     "acute post-streptococcal glomerulonephritis",
     "APSGN",
@@ -109,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of acute glomerulonephritis (child)."
+    },
+    {
+      "id": "acute_glomerulonephritis_child-acute-glomerulonephritis-agn-rpgn-total-management-kdigo",
+      "title": "Acute Glomerulonephritis (AGN / RPGN) Total Management (KDIGO)",
+      "page": "/kb/pathways/acute-glomerulonephritis-agn-rpgn-total-management-kdigo.html"
     }
   ],
   "tables": [
@@ -490,6 +496,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "acute-glomerulonephritis-child-fig1",
+      "type": "image",
+      "title": "Postinfectious Acute Glomerulonephritis",
+      "src": "v1/kb/media/acute-glomerulonephritis-child-fig1.webp",
+      "alt": "Diagrammatic cross section of a glomerulus showing neutrophil infiltration and red cell cast alongside an ultrastructural inset illustrating subepithelial immune complex humps on the basement membrane.",
+      "caption": "Glomerular diagram and ultrastructure showing endocapillary hypercellularity, red cell cast, and subepithelial humps. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

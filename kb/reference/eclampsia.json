@@ -1,6 +1,7 @@
 {
   "id": "eclampsia",
   "name": "Eclampsia",
+  "hyTerms": ["generalised tonic-clonic seizures","pre-eclampsia","posterior reversible encephalopathy syndrome","Cerebral haemorrhage","Magnesium sulfate","magnesium sulphate","calcium gluconate","loss of deep tendon reflexes","respiratory depression","left lateral position","labetalol, hydralazine or nifedipine","HELLP syndrome","Cerebral venous sinus thrombosis","Thrombotic thrombocytopenic purpura","antepartum, intrapartum, or postpartum","hyperreflexia","epigastric pain","status eclampticus","Neuroimaging (CT or MRI)","Continuous fetal monitoring","delivery is the definitive treatment","postpartum eclampsia","intracranial haemorrhage"],
   "aliases": [
     "eclamptic seizure",
     "eclamptic convulsion",
@@ -57,13 +58,15 @@
     ],
     "references": [
       "Williams Obstetrics",
-      "Novak's Gynecology"
+      "Novak's Gynecology",
+      "National Institute for Health and Care Excellence. Hypertension in pregnancy: diagnosis and management (NG133), 2019, updated 2023"
     ],
     "crossLinks": [],
     "management": [
       "Control and prevent recurrent seizures with intravenous magnesium sulphate, the agent of choice, continued through and after delivery",
+      "Give magnesium sulphate 4 g intravenously over 5 to 15 minutes, then 1 g per hour for 24 hours, with a further 2 to 4 g over 5 to 15 minutes for a recurrent seizure",
       "Secure the airway, give supplemental oxygen and protect from injury and aspiration during convulsions, nursing in the left lateral position",
-      "Control severe hypertension with antihypertensives such as labetalol, hydralazine or nifedipine to reduce the risk of intracranial haemorrhage",
+      "Control severe hypertension at once with labetalol (oral or intravenous), oral nifedipine or intravenous hydralazine to reduce the risk of intracranial haemorrhage, checking blood pressure every 15 to 30 minutes until it is below 160/110 mmHg",
       "Expedite delivery once the mother is stabilised, as delivery is the definitive treatment, with continuous foetal monitoring",
       "Monitor for magnesium toxicity by reflexes, respiration and urine output, keeping calcium gluconate available as antidote, and watch for pulmonary oedema and fluid overload",
       "Surveil for HELLP syndrome, renal failure, coagulopathy and cerebral haemorrhage, and image the brain if seizures are atypical, focal or persist despite magnesium",
@@ -108,6 +111,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of eclampsia."
+    },
+    {
+      "id": "eclampsia-pre-eclampsia-eclampsia-total-management-acog-who-fogsi-india",
+      "title": "Pre-eclampsia & Eclampsia Total Management (ACOG / WHO / FOGSI India)",
+      "page": "/kb/pathways/pre-eclampsia-eclampsia-total-management-acog-who-fogsi-india.html"
     }
   ],
   "tables": [
@@ -274,7 +282,7 @@
           "parameter": "Intravenous magnesium sulphate",
           "cells": [
             {
-              "text": "Agent of choice for seizure prevention and control, continued after delivery"
+              "text": "4 g IV over 5 to 15 minutes, then 1 g per hour for 24 hours; extra 2 to 4 g for a recurrent seizure"
             }
           ],
           "cite": "c1"
@@ -468,6 +476,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "eclampsia-fig1",
+      "type": "image",
+      "title": "Eclampsia: Immediate Management",
+      "src": "v1/kb/media/eclampsia-fig1.webp",
+      "alt": "Diagram showing immediate management of eclamptic seizure: airway, oxygen, injury prevention, magnesium sulfate, BP control, and delivery.",
+      "caption": "Key steps for immediate management of eclamptic seizure. Illustration: StewardMD original.",
+      "ar": 1.8349
     }
   ]
 }

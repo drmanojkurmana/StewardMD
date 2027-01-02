@@ -3,7 +3,7 @@
  "module": "mrheu-crystal",
  "subject": "mrcp-rheumatology",
  "title": "Crystal arthropathies: crystal optics, acute flares, urate lowering",
- "minutes": 7,
+ "minutes": 5,
  "steps": [
   {
    "tx": "**Gout** is an intensely painful inflammatory arthritis provoked by monosodium urate crystal deposition in synovial joints and periarticular tissues. The first metatarsophalangeal joint is the classical initial site of involvement, termed podagra. Hyperuricaemia drives crystal nucleation, but serum urate levels paradoxically drop during acute attacks due to systemic cortisol release.",
@@ -66,6 +66,17 @@
    }
   },
   {
+   "tx": "The field shows slender **needle shaped** crystals glowing yellow and blue among neutrophils in **synovial fluid**. The colour flip with orientation marks strong **negative birefringence**, the signature of monosodium urate. The inset contrasts chunky rhomboid crystals of pseudogout. Needles with negative colours confirm gout and separate it from calcium pyrophosphate disease.",
+   "say": "The image shows needle shaped monosodium urate crystals among neutrophils in synovial fluid, glowing yellow or blue as orientation changes. That strong negative birefringence defines gout under polarised light. The inset shows rhomboid crystals with weak positive birefringence seen in pseudogout. Shape plus colour behaviour gives definitive differentiation between the two crystal diseases.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/mrheu-crystal-gen1.webp",
+    "alt": "The image shows needle shaped urate crystals with negative birefringence among neutrophils.",
+    "caption": "Needle crystals with negative colours confirm gout. Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "**Acute flare management** prioritises rapid symptom control using first-line non-steroidal anti-inflammatory drugs combined with proton pump inhibitors, oral colchicine at modest doses, or short-course oral corticosteroids. Ongoing urate-lowering therapy must never be interrupted during an acute attack, as abrupt urate fluctuations prolong and destabilise joint inflammation.",
    "say": "Treat acute gout with NSAIDs, colchicine or oral steroids. Never stop ongoing urate-lowering therapy during an acute flare.",
    "vis": null
@@ -102,6 +113,47 @@
     "alt": "Plain radiograph of a knee joint revealing punctate and linear calcifications within the fibrocartilage, indicative of chondrocalcinosis.",
     "caption": "Knee radiograph showing chondrocalcinosis in calcium pyrophosphate deposition",
     "ar": 1.7921
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Gout crystals are needle shaped with strong negative birefringence, while calcium pyrophosphate crystals are rhomboid with weak positive birefringence. Treat an acute flare with a non-steroidal anti-inflammatory, colchicine or a short steroid course, and never stop ongoing urate lowering. Titrate allopurinol to a serum urate below 360 micromoles per litre, or below 300 if tophi are present, with colchicine flare prophylaxis. Pseudogout shows chondrocalcinosis. Screen for hyperparathyroidism, haemochromatosis and hypomagnesaemia.",
+   "say": "Gout crystals are needle shaped with strong negative birefringence, while calcium pyrophosphate crystals are rhomboid with weak positive birefringence. Treat an acute flare with a non-steroidal anti-inflammatory, colchicine or a short steroid course, and never stop ongoing urate lowering. Titrate allopurinol to a serum urate below 360 micromoles per litre, or below 300 if tophi are present, with colchicine flare prophylaxis. Pseudogout shows chondrocalcinosis. Screen for hyperparathyroidism, haemochromatosis and hypomagnesaemia.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Gout crystal shape",
+      "Needle, negative birefringence"
+     ],
+     [
+      "Parallel gout colour",
+      "Bright yellow"
+     ],
+     [
+      "Pseudogout crystal",
+      "Rhomboid, positive birefringence"
+     ],
+     [
+      "Parallel CPPD colour",
+      "Weak blue"
+     ],
+     [
+      "During acute flare",
+      "Do not stop urate lowering"
+     ],
+     [
+      "Standard urate target",
+      "Below 360 micromoles"
+     ],
+     [
+      "Tophaceous target",
+      "Below 300 micromoles"
+     ]
+    ]
    }
   }
  ],

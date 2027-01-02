@@ -1,0 +1,199 @@
+{
+ "id": "hs10",
+ "code": "HS10",
+ "title": "Ventricular Septal Defect (VSD)",
+ "short": "VSD",
+ "name": "Ventricular septal defect",
+ "category": "congenital",
+ "timing": "Holosystolic (pansystolic)",
+ "pitch": "Harsh, medium-high",
+ "character": "Harsh pansystolic murmur, often with thrill",
+ "best_site": "Left lower sternal edge (3rd-4th intercostal space)",
+ "position": "Supine",
+ "stethoscope": "Diaphragm",
+ "radiates_to": "Across precordium",
+ "maneuvers": [
+  "Handgrip increases murmur (increased afterload)"
+ ],
+ "causes": [],
+ "compare_with": null,
+ "key_points": [
+  "Hole between ventricles, left-to-right shunt.",
+  "Harsh holosystolic murmur, left lower sternal edge.",
+  "Often a thrill. Small defect = loud murmur.",
+  "Soft murmur + loud P2 = pulmonary hypertension."
+ ],
+ "key_points_easy": [
+  "Hole between ventricles, left-to-right shunt.",
+  "Harsh holosystolic murmur, left lower sternal edge.",
+  "Often a thrill. Small defect = loud murmur.",
+  "Soft murmur + loud P2 = pulmonary hypertension."
+ ],
+ "listen_for": "Harsh holosystolic murmur, left lower sternal edge.",
+ "steps": [
+  {
+   "id": "s01",
+   "type": "text",
+   "title": "What it is",
+   "repeat": false,
+   "body": "A ventricular septal defect is a hole in the wall between the two ventricles. Left ventricular pressure is much higher than right ventricular pressure. So in systole, blood jets from left to right through the hole. This turbulent jet makes a harsh murmur.",
+   "body_easy": "A ventricular septal defect is a hole in the wall between the two ventricles. Left ventricular pressure is much higher than right ventricular pressure. So in systole, blood jets from left to right through the hole. This turbulent jet makes a harsh murmur.",
+   "sentences": [
+    "A ventricular septal defect is a hole in the wall between the two ventricles.",
+    "Left ventricular pressure is much higher than right ventricular pressure.",
+    "So in systole, blood jets from left to right through the hole.",
+    "This turbulent jet makes a harsh murmur."
+   ],
+   "sentences_easy": [
+    "A ventricular septal defect is a hole in the wall between the two ventricles.",
+    "Left ventricular pressure is much higher than right ventricular pressure.",
+    "So in systole, blood jets from left to right through the hole.",
+    "This turbulent jet makes a harsh murmur."
+   ]
+  },
+  {
+   "id": "s02",
+   "type": "audio",
+   "title": "Listen 1",
+   "repeat": false,
+   "cue": "Ventricular septal defect murmur.",
+   "cue_easy": "Ventricular septal defect murmur.",
+   "listen_for": "Harsh murmur filling all of systole.",
+   "listen_for_easy": "Harsh murmur filling all of systole.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs10/clip_01.mp4",
+    "dur": 9.24,
+    "peaks": "0012czxxvuskddea8bdbad7fdabdf38nnpnmia231111111111111111111101111111czwxvwqpfbgdc8d7dbc6abg8d48nnpnmia34211111111111111011101111111cyzyvwwphafdc7d7adb8abg8d47mnpomic642111111111111111111111111119rzyvuwphbefcad7adc8aagbd55hnnpnlh843111111111111111111011111119rzyvuwphbaf8cd7adb88aged75hnnpnmia43111111111111111011011111114ozxvuwphbaf8cd79dc86aged72cnnpnmia34211111111111111011111111113czyxuwphbaf9cda9d9b6aggdb28nnpnmia24211111111111111111101111111czwyuwpodafdc8d7dbc6abg9d38nnpnmia24211111111111111011111111111czzyvwvphbfdc7d7adb8abg8d48nnpomib54211111111111111111101111111arzyvuwphbgecad7adc8a9g9d45hnopnlf843111111111111111111011111119rzyvuwphb9facd7adc88aged75hnnpnmia43111111111111111011111111115qzyvuwphbaf8cd6adb86aged73fnnpnmia34211",
+    "markers": [],
+    "credit": "uw",
+    "looped": false
+   }
+  },
+  {
+   "id": "s03",
+   "type": "text",
+   "title": "What you hear",
+   "repeat": false,
+   "body": "The murmur is holosystolic: it fills all of systole, from S1 to S2, like mitral regurgitation. But the place is different. VSD is loudest at the left lower sternal edge, not the apex. It is harsh, and you may feel a thrill, a vibration on the chest wall. Remember: small holes are loud. A small VSD makes a very loud murmur. A large hole with equal pressures can be quiet.",
+   "body_easy": "The murmur is holosystolic: it fills all of systole, from S1 to S2, like mitral regurgitation. But the place is different. VSD is loudest at the left lower sternal edge, not the apex. It is harsh, and you may feel a thrill, a vibration on the chest wall. Remember: small holes are loud. A small VSD makes a very loud murmur. A large hole with equal pressures can be quiet.",
+   "sentences": [
+    "The murmur is holosystolic: it fills all of systole, from S1 to S2, like mitral regurgitation.",
+    "But the place is different.",
+    "VSD is loudest at the left lower sternal edge, not the apex.",
+    "It is harsh, and you may feel a thrill, a vibration on the chest wall.",
+    "Remember: small holes are loud.",
+    "A small VSD makes a very loud murmur.",
+    "A large hole with equal pressures can be quiet."
+   ],
+   "sentences_easy": [
+    "The murmur is holosystolic: it fills all of systole, from S1 to S2, like mitral regurgitation.",
+    "But the place is different.",
+    "VSD is loudest at the left lower sternal edge, not the apex.",
+    "It is harsh, and you may feel a thrill, a vibration on the chest wall.",
+    "Remember: small holes are loud.",
+    "A small VSD makes a very loud murmur.",
+    "A large hole with equal pressures can be quiet."
+   ]
+  },
+  {
+   "id": "s04",
+   "type": "audio",
+   "title": "Listen 2",
+   "repeat": false,
+   "cue": "VSD, another patient.",
+   "cue_easy": "VSD, another patient.",
+   "listen_for": "Holosystolic harsh murmur at the left sternal edge.",
+   "listen_for_easy": "Holosystolic harsh murmur at the left sternal edge.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs10/clip_02.mp4",
+    "dur": 19.85,
+    "peaks": "00222322344421246jqkejlnqvupttpllkf89b9cea4a6443445323344444444444354532443423232233333565jkjidostsvwvwmhjfefdccga54696333334542222322232233422333223223212223333333222645fdanjqobikopmigfc9e8597995b6433244434332334343323333432223332222223322267bhfcibanvmkiowkhefdbc89c875ac7223532223233112222233421222222232232233669ldcifhezyldhjdcg9aa9975997762344634e622342322233223211122222332224427cdffcmqvpiwsqshcejl89b8c93aa43322552222223223333212212212222222674chdhjehmmqpliigfghfdb89cc99b432243322232212223600000000000000000000000000000000002223223344422357oqgjklqvuuttpmlkjd9b9cee9aa344435522344444444434355533343443332233333464bkjibisjtvwrwohjf7efccge953963232325422213321332234122332233232122232332333225659f9lnqoocknopigff8eb597695ab433234434332334344322333432223332222223322267bhgaifafuvmdowskeefcca9cb775c8123552223233112222223422222222223232233669lldgighrzqhcjdcg9aa9974897774334643ed32243322233223321122222332222437cbffcjmvpitwjsndbgl87b7c975a73322452222223222323211222211222222376chfhgjhimqpnligefghfbb8acb4b732244322233222223600000000000000000000000000000000002223322344422346jqghjlnqvujttpllkf99bbcea5a5444355223244444444444455432444423322333332567kfjiisqtsvwwthgjbefdcega54975233325532212322332234322332223223212233333333222645f9bnhqocklopiigfcee5987955b4333344334323344343323334422223322222133222379ghahiaapvmioswkeefc9c89c874cb422352223223211221223432122122223223223566fldcichjzvidjecgf9aa9956977753346526e522442322332223211122123332224349cefadluvpiwsrshbglh8babc92a933222542212232223333212212112222223777chghjggmmqpliggfghfab8acc6ab332343222232212236400000000000000000000000000000000",
+    "markers": [],
+    "credit": "vet",
+    "looped": true
+   }
+  },
+  {
+   "id": "s05",
+   "type": "text",
+   "title": "Danger signs",
+   "repeat": false,
+   "body": "If the hole is large, too much blood goes to the lungs. Over years, pressure in the lung arteries rises: pulmonary hypertension. Then the murmur becomes softer and P2 becomes loud. If pressure on the right becomes higher than the left, blood shunts right to left and the patient becomes blue (cyanosis). This is Eisenmenger syndrome.",
+   "body_easy": "If the hole is large, too much blood goes to the lungs. Over years, pressure in the lung arteries rises: pulmonary hypertension. Then the murmur becomes softer and P2 becomes loud. If pressure on the right becomes higher than the left, blood shunts right to left and the patient becomes blue (cyanosis). This is Eisenmenger syndrome.",
+   "sentences": [
+    "If the hole is large, too much blood goes to the lungs.",
+    "Over years, pressure in the lung arteries rises: pulmonary hypertension.",
+    "Then the murmur becomes softer and P2 becomes loud.",
+    "If pressure on the right becomes higher than the left, blood shunts right to left and the patient becomes blue (cyanosis).",
+    "This is Eisenmenger syndrome."
+   ],
+   "sentences_easy": [
+    "If the hole is large, too much blood goes to the lungs.",
+    "Over years, pressure in the lung arteries rises: pulmonary hypertension.",
+    "Then the murmur becomes softer and P2 becomes loud.",
+    "If pressure on the right becomes higher than the left, blood shunts right to left and the patient becomes blue (cyanosis).",
+    "This is Eisenmenger syndrome."
+   ]
+  },
+  {
+   "id": "s06",
+   "type": "audio",
+   "title": "Listen 3",
+   "repeat": false,
+   "cue": "VSD, third example.",
+   "cue_easy": "VSD, third example.",
+   "listen_for": "Loud systolic murmur with no gap before S2.",
+   "listen_for_easy": "Loud systolic murmur with no gap before S2.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs10/clip_03.mp4",
+    "dur": 13.71,
+    "peaks": "11129c68799655655acdgdgbdifhbivbc442222122221221222222222222221211223238b854aa555458798888696797ewe73g7422322222222222212222225964538956544555455546856rpf5poa31222116222222222224497676a854534554755999465qvj6id7311231212222222112125b9b67b6756656877587688879yv9g932222211122211212222111222121442342221214c88696643687679a9cdeccdgcvuab55311132222111213322112222111122122212121222a8756a6665564756585ab9caedu759642222222212111222232211112112125743378444345435656443665mkc4jf631211121222212222222122894538a354545577666444557mqc888422112212222221111221222212798759765476686587bac77699wxbe4324622222222221112111111121222212222222248b678786576779b98aaabfddeezy6833322222122221212122222222122111221218974387444469aa7b9a9b6ce7cm74aa321211222121121221222232212216655377553433344547467559evb3d63322112111122222211211111222211121221665288456645566bc899d798dgxl67655533332234331223322222223313234333474445544454569a5a95dpc45f5322222222222332143242222234453467545445435755533466flb37822222223212221122111222266444894536664867676799989mo697322112421111121111121111111111111111111111111113223bb7587545668b99a57abade2",
+    "markers": [],
+    "credit": "vet",
+    "looped": false
+   }
+  },
+  {
+   "id": "s07",
+   "type": "text",
+   "title": "Remember",
+   "repeat": false,
+   "body": "Remember: VSD = harsh holosystolic murmur, left lower sternal edge, often with thrill. Small hole, loud murmur.",
+   "body_easy": "Remember: VSD = harsh holosystolic murmur, left lower sternal edge, often with thrill. Small hole, loud murmur.",
+   "sentences": [
+    "Remember: VSD = harsh holosystolic murmur, left lower sternal edge, often with thrill.",
+    "Small hole, loud murmur."
+   ],
+   "sentences_easy": [
+    "Remember: VSD = harsh holosystolic murmur, left lower sternal edge, often with thrill.",
+    "Small hole, loud murmur."
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "question": "VSD murmur is heard best at:",
+   "options": [
+    "Apex",
+    "Left lower sternal edge",
+    "Second right space",
+    "Axilla"
+   ],
+   "answer_index": 1,
+   "answer": "Left lower sternal edge",
+   "explanation": "Classic site is left lower sternal edge."
+  },
+  {
+   "question": "A small VSD usually has:",
+   "options": [
+    "No murmur",
+    "A loud murmur",
+    "A diastolic murmur",
+    "Fixed split S2"
+   ],
+   "answer_index": 1,
+   "answer": "A loud murmur",
+   "explanation": "Small restrictive defects are loud (maladie de Roger)."
+  }
+ ]
+}

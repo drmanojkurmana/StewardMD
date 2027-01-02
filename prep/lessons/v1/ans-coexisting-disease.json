@@ -3,7 +3,7 @@
  "module": "ans-coexisting-disease",
  "subject": "anaesthesia",
  "title": "Anaesthesia in coexisting disease: high-yield principles",
- "minutes": 7,
+ "minutes": 8,
  "steps": [
   {
    "tx": "Coexisting disease changes how we choose drugs and techniques. The **anaesthetic goal** is to avoid worsening the organ system already compromised. Start by listing each comorbidity and asking which drug would be harmful. This module covers cardiac, airway, renal, hepatic, endocrine, neuromuscular and metabolic conditions, plus geriatric and obese patients.",
@@ -37,6 +37,17 @@
       "Beta blocker alone"
      ]
     ]
+   }
+  },
+  {
+   "tx": "In **aortic stenosis**, fixed outflow obstruction makes cardiac output depend on preload and coronary perfusion. The echo shows calcified leaflets with valve area 1.0 cm2 in **parasternal long axis** view. Treat hypotension with **phenylephrine**, which raises vascular resistance without beta stimulation or rate rise. Avoid falls in preload or afterload. In **coarctation of the aorta**, avoid spinal or epidural and prefer general anaesthesia for caesarean section.",
+   "say": "This parasternal long axis echo shows the left ventricle, left atrium and right ventricle with a calcified aortic valve measuring 1.0 cm2. In aortic stenosis, fixed outflow obstruction means the heart relies on preload and coronary perfusion, so hypotension is treated with phenylephrine which raises resistance without increasing heart rate. Avoid drops in preload or afterload, and in coarctation avoid spinal or epidural in favour of general anaesthesia for caesarean section.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/ans-coexisting-disease-gen1.webp",
+    "alt": "Parasternal long axis echocardiogram showing the right ventricle, left ventricle and left atrium with a calcified aortic valve measuring 1.0 cm2.",
+    "caption": "Calcified aortic valve with 1.0 cm2 area on echo, Illustration: StewardMD original.",
+    "ar": 1.3393
    }
   },
   {
@@ -110,6 +121,51 @@
     "alt": "A table summarizing anaesthetic considerations for porphyria, geriatrics, phaeochromocytoma, and carcinoid crisis, highlighting safe/unsafe drugs and physiological changes.",
     "caption": "Key considerations in specific coexisting diseases.",
     "ar": 1.8333
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Elective surgery is deferred when resting blood pressure exceeds one hundred and eighty over one hundred and ten millimetres of mercury until stabilized. SGLT2 inhibitors must be discontinued three to four days prior to major surgery to avoid life-threatening euglycaemic diabetic ketoacidosis. Metformin is withheld on the morning of surgery due to lactic acidosis risk under tissue hypoperfusion. Elective non-cardiac surgery is postponed for six months after drug-eluting coronary stent placement.",
+   "say": "High-yield for the exam: Elective surgery is deferred when resting blood pressure exceeds one hundred and eighty over one hundred and ten millimetres of mercury until stabilized. SGLT2 inhibitors must be discontinued three to four days prior to major surgery to avoid life-threatening euglycaemic diabetic ketoacidosis. Metformin is withheld on the morning of surgery due to lactic acidosis risk under tissue hypoperfusion. Elective non-cardiac surgery is postponed for six months after drug-eluting coronary stent placement.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Severe hypertension cutoff",
+      "Systolic >= 180 mmHg or diastolic >= 110 mmHg mandates postponement"
+     ],
+     [
+      "SGLT2 inhibitor hold duration",
+      "Stop 3 to 4 days preoperatively to prevent euglycaemic DKA"
+     ],
+     [
+      "Metformin hold timing",
+      "Withhold on morning of surgery; resume after normal renal function confirmed"
+     ],
+     [
+      "Drug-eluting stent delay",
+      "Minimum 6 months delay for elective non-cardiac surgical procedures"
+     ],
+     [
+      "Bare metal stent delay",
+      "Minimum 30 days delay before elective surgery with antiplatelet cessation"
+     ],
+     [
+      "Post-MI surgical delay",
+      "Minimum 60 days in absence of coronary intervention"
+     ],
+     [
+      "Perioperative glucose target",
+      "140 to 180 mg/dL (7.8 to 10.0 mmol/L)"
+     ],
+     [
+      "Full stomach fasting rule",
+      "2 hours clears, 6 hours light meal, 8 hours fatty meal"
+     ]
+    ]
    }
   }
  ],

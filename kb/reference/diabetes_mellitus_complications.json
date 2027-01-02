@@ -1,6 +1,7 @@
 {
   "id": "diabetes_mellitus_complications",
   "name": "Diabetes Mellitus: Complications",
+  "hyTerms": ["advanced glycosylation end products","VEGF-A","reactive oxygen species","glomerular hyperfiltration","mesangial expansion","basement-membrane thickening","microaneurysms","cotton-wool spots","intraretinal microvascular abnormalities","neovascularization","vitreous hemorrhage","traction retinal detachment","Macular edema","urinary albumin-to-creatinine ratio","distal symmetric polyneuropathy","10-g monofilament","silent ischemia","nontraumatic lower-extremity amputation","probes to bone","rhinocerebral mucormycosis","malignant (invasive) otitis externa","Pseudomonas aeruginosa","emphysematous cholecystitis","diabetic dermopathy","bullosis diabeticorum","necrobiosis lipoidica diabeticorum","acanthosis nigricans","metabolic memory","panretinal laser photocoagulation","anti-VEGF","type IV RTA","fluorescein angiography","optical coherence tomography","Ankle-brachial index"],
   "system": "Endocrine/Metabolic (multisystem)",
   "class": "non_infective",
   "chapter": 417,
@@ -88,13 +89,15 @@
       "Harrison 22e p.3227",
       "Harrison 22e p.3228",
       "Harrison 22e p.3229",
-      "Harrison 22e p.3230"
+      "Harrison 22e p.3230",
+      "American Diabetes Association Professional Practice Committee: 11. Chronic kidney disease and risk management: Standards of Care in Diabetes 2025. Diabetes Care 48(Suppl 1):S239, 2025"
     ],
     "crossLinks": [],
     "management": [
       "Optimise glycaemic control early to reduce microvascular complications, harnessing the durable legacy or metabolic-memory benefit of sustained control",
       "Retinopathy: panretinal laser photocoagulation for proliferative disease and intravitreal anti-VEGF therapy for macular oedema",
-      "Nephropathy: renin-angiotensin blockade with an ACE inhibitor or ARB plus SGLT2 inhibitors, alongside blood-pressure and albuminuria control",
+      "Nephropathy: ACE inhibitor or ARB at the maximum tolerated dose for albuminuria or eGFR under 60, plus an SGLT2 inhibitor with proven kidney benefit when eGFR is 20 or more, alongside blood-pressure and albuminuria control",
+      "In type 2 diabetes with CKD, add a GLP-1 receptor agonist with proven kidney and heart benefit such as semaglutide (FLOW), and finerenone for persistent albuminuria when eGFR is 25 or more, checking potassium; refer to nephrology when eGFR is under 30 or kidney function keeps falling",
       "Neuropathy: protective foot care, neuropathic-pain agents and management of autonomic features such as gastroparesis",
       "Diabetic foot: offloading, debridement, antimicrobials for infection, revascularisation and a multidisciplinary foot service",
       "Macrovascular risk reduction with statins, antihypertensives, antiplatelet therapy where indicated and smoking cessation",
@@ -410,7 +413,7 @@
           "cite": "c1"
         }
       ],
-      "footnote": "Values the sources did not state are left out."
+      "footnote": "Values the references did not state are left out."
     },
     {
       "id": "diabetes_mellitus_complications-treatment",
@@ -689,6 +692,15 @@
       "alt": "Diagram showing a human body with arrows pointing to eyes (retinopathy), kidneys (nephropathy), nerves (neuropathy), heart (CHD, HF), and foot (ulcer, amputation), illustrating multisystem diabetic complications.",
       "caption": "Overview of microvascular and macrovascular complications of diabetes mellitus. Illustration: StewardMD original.",
       "ar": 1.8349
+    },
+    {
+      "id": "diabetes-mellitus-complications-fig2",
+      "type": "image",
+      "title": "Diabetes Complications Screening Panels",
+      "src": "v1/kb/media/diabetes-mellitus-complications-fig2.webp",
+      "alt": "Retinal, renal, foot, cardiac, cerebral and leg panels of diabetic microvascular and macrovascular complications with screening tests.",
+      "caption": "Microvascular and macrovascular diabetic complications with screening. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

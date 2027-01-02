@@ -1,6 +1,7 @@
 {
   "id": "lassa_fever",
   "name": "Lassa fever",
+  "hyTerms": ["enveloped RNA arenavirus","multimammate rat","natural reservoir","viral haemorrhagic fever","West Africa","capillary leak","platelet dysfunction","retrosternal or muscular pain","facial and neck oedema","Sensorineural hearing loss","nosocomial transmission","third trimester","ribavirin","barrier nursing","RT-PCR for Lassa virus RNA","biosafety","IgM and IgG serology","antigen detection","coagulation studies","Severe malaria","Typhoid (enteric) fever","Ebola, CCHF","Severe bacterial sepsis","Leptospirosis","Severe dengue","fluid and electrolyte balance","post-exposure prophylaxis","uterine evacuation"],
   "aliases": [
     "Lassa virus infection",
     "Lassa haemorrhagic fever",
@@ -111,6 +112,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of lassa fever."
+    },
+    {
+      "id": "lassa_fever-lassa-fever-rift-valley-fever-total-management-who-cdc-ncdc",
+      "title": "Lassa Fever & Rift Valley Fever Total Management (WHO / CDC / NCDC)",
+      "page": "/kb/pathways/lassa-fever-rift-valley-fever-total-management-who-cdc-ncdc.html"
     }
   ],
   "tables": [
@@ -158,11 +164,6 @@
       "id": "c1",
       "label": "Harrison's Principles of Internal Medicine / WHO",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 196-4",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -558,7 +559,7 @@
           "cite": "c2"
         }
       ],
-      "footnote": "Source footnote (a) on the Rift Valley fever case-infection ratio is not shown."
+      "footnote": "Reference footnote (a) on the Rift Valley fever case-infection ratio is not shown."
     }
   ],
   "flowcharts": [
@@ -702,6 +703,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "lassa-fever-fig1",
+      "type": "image",
+      "title": "Lassa Fever Pathogenesis and Reservoir",
+      "src": "v1/kb/media/lassa-fever-fig1.webp",
+      "alt": "Diagram showing the Mastomys rodent reservoir, an arenavirus virion, a patient with exudative pharyngitis and facial edema, and microvascular capillary leakage.",
+      "caption": "Illustration of Mastomys reservoir, arenavirus virion, exudative pharyngitis, and vascular capillary leakage. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

@@ -1,6 +1,7 @@
 {
   "id": "chronic_intestinal_pseudo_obstruction",
   "name": "Chronic intestinal pseudo-obstruction",
+  "hyTerms": ["absence of any mechanical blockage","enteric nervous system","interstitial cells of Cajal","neuropathic","myopathic","mesenchymopathic","small intestinal bacterial overgrowth","malabsorption","air-fluid levels","parenteral nutrition","prokinetics","avoidance of unnecessary surgery","venting gastrostomy","nasogastric tube","Full-thickness biopsy","manometric studies","Ogilvie syndrome","systemic sclerosis","mitochondrial disease","paraneoplastic syndromes","catheter sepsis","intestinal failure","low-residue, low-fat meals","Cyclical antibiotics","repeated futile surgery"],
   "aliases": [
     "CIPO",
     "chronic intestinal pseudoobstruction",
@@ -105,6 +106,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of chronic intestinal pseudo-obstruction."
+    },
+    {
+      "id": "chronic_intestinal_pseudo_obstruction-chronic-intestinal-pseudo-obstruction-cipo-total-management-aga-espghan-espen",
+      "title": "Chronic Intestinal Pseudo-Obstruction (CIPO) Total Management (AGA / ESPGHAN / ESPEN)",
+      "page": "/kb/pathways/chronic-intestinal-pseudo-obstruction-cipo-total-management-aga-espghan-espen.html"
     }
   ],
   "tables": [
@@ -476,6 +482,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "chronic-intestinal-pseudo-obstruction-fig1",
+      "type": "image",
+      "title": "Abdominal X-ray",
+      "src": "v1/kb/media/chronic-intestinal-pseudo-obstruction-fig1.webp",
+      "alt": "An abdominal X-ray showing significantly dilated loops of small and large bowel, consistent with chronic intestinal pseudo-obstruction.",
+      "caption": "Abdominal X-ray showing dilated bowel loops, a sign of pseudo-obstruction. Image: Yousef H Ahmed, CC BY-SA 3.0, Wikimedia Commons.",
+      "ar": 0.8374
     }
   ]
 }

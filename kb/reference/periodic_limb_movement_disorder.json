@@ -1,6 +1,7 @@
 {
   "id": "periodic_limb_movement_disorder",
   "name": "Periodic limb movement disorder",
+  "hyTerms": ["brainstem motor generators","central dopaminergic transmission","brain iron availability","cofactor for dopamine synthesis","restless legs syndrome","extension of the big toe","ankle dorsiflexion","polysomnography","periodic limb movement index","diagnosis of exclusion","sleep apnoea","narcolepsy","increase with age","Iron deficiency","alpha-2-delta ligands","dopaminergic agents","Excessive daytime sleepiness","nocturnal seizures","myelopathy","neuropathy","antidepressants","Serum ferritin","iron studies","limb electromyography","Sleep-related leg cramps","Hypnic jerks","Fragmentary myoclonus","iron replacement","dopamine antagonists","sleep hygiene"],
   "aliases": [
     "PLMD",
     "periodic limb movements of sleep disorder"
@@ -54,7 +55,8 @@
     ],
     "references": [
       "International Classification of Sleep Disorders, 3rd edition (ICSD-3)",
-      "Principles and Practice of Sleep Medicine (Kryger, Roth, Dement)"
+      "Principles and Practice of Sleep Medicine (Kryger, Roth, Dement)",
+      "Winkelman JW, et al. Treatment of restless legs syndrome and periodic limb movement disorder: an American Academy of Sleep Medicine clinical practice guideline. J Clin Sleep Med 2025;21(1):137-152 (doi 10.5664/jcsm.11390)"
     ],
     "crossLinks": [
       "sleep_related_eating_disorder"
@@ -63,7 +65,7 @@
       "Identify and correct iron deficiency with iron replacement, since low brain iron availability aggravates the movements through impaired dopaminergic transmission",
       "Review and withdraw or substitute provoking medications, notably antidepressants and dopamine antagonists",
       "Treat any primary contributor rather than the movements alone, managing coexisting restless legs syndrome, sleep apnoea or narcolepsy",
-      "Offer a dopaminergic agent or an alpha-2-delta ligand (gabapentinoid) for a confirmed disorder that genuinely disrupts sleep",
+      "Offer an alpha-2-delta ligand (gabapentinoid) for a confirmed disorder that genuinely disrupts sleep, avoiding triazolam and valproate; dopamine agonists are no longer favoured because of augmentation with long-term use in restless legs syndrome (AASM 2024)",
       "Advise sleep hygiene and reduction of caffeine, alcohol and nicotine",
       "Confirm the diagnosis with polysomnography and monitor treatment response, recognising that asymptomatic periodic limb movements do not require treatment"
     ]
@@ -106,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of periodic limb movement disorder."
+    },
+    {
+      "id": "periodic_limb_movement_disorder-periodic-limb-movement-disorder-plmd-sleep-related-leg-cramps-total-management-aasm-2025-aan",
+      "title": "Periodic Limb Movement Disorder (PLMD) & Sleep-Related Leg Cramps Total Management (AASM 2025 / AAN)",
+      "page": "/kb/pathways/periodic-limb-movement-disorder-plmd-sleep-related-leg-cramps-total-management-aasm-2025-aan.html"
     }
   ],
   "tables": [

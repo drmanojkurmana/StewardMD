@@ -1,6 +1,7 @@
 {
   "id": "photoallergic_dermatitis",
   "name": "Photoallergic contact dermatitis",
+  "hyTerms": ["type IV, cell-mediated","UVA","hapten-protein complex","V of the neck","dorsa of the hands","upper eyelids","submental region","behind the ears","ketoprofen","organic ultraviolet filters","Photopatch testing","spongiotic dermatitis","minimal erythema dose","chronic actinic dermatitis","Airborne allergic contact dermatitis","polymorphic light eruption","Cutaneous lupus erythematosus","inorganic UVA-blocking sunscreen","prior sensitisation","eczematous","vesicular","fragrances","antimicrobials","topical non-steroidal anti-inflammatory drugs"],
   "aliases": [
     "photoallergy",
     "photoallergic contact dermatitis",
@@ -106,6 +107,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of photoallergic contact dermatitis."
+    },
+    {
+      "id": "photoallergic_dermatitis-photoallergic-dermatitis-phytophotodermatitis-total-management-aad-bad-iadvl",
+      "title": "Photoallergic Dermatitis & Phytophotodermatitis Total Management (AAD / BAD / IADVL)",
+      "page": "/kb/pathways/photoallergic-dermatitis-phytophotodermatitis-total-management-aad-bad-iadvl.html"
     }
   ],
   "tables": [
@@ -466,6 +472,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "photoallergic-dermatitis-fig1",
+      "type": "image",
+      "title": "Photoallergic contact dermatitis immunopathology",
+      "src": "v1/kb/media/photoallergic-dermatitis-fig1.webp",
+      "alt": "Skin cross section showing UVA-induced antigen presentation leading to type IV hypersensitivity and spongiosis, alongside facial photodistributed eczema and positive photopatch test.",
+      "caption": "Illustration demonstrating UVA photoantigen formation, Langerhans cell activation, eczematous rash, and photopatch testing. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

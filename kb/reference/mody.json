@@ -1,6 +1,7 @@
 {
   "id": "mody",
   "name": "Maturity-onset diabetes of the young",
+  "hyTerms": ["monogenic disorders","pancreatic beta-cell","insulin secretion","autosomal dominant","type 1 diabetes","autoimmune beta-cell destruction","type 2 diabetes","insulin resistance","glucose-sensing threshold","progressive insulin secretory failure","non-obese","islet autoantibodies","detectable C-peptide","honeymoon period","genetic testing","fasting hyperglycaemia","pregnancy management","ketoacidosis","renal or genitourinary abnormalities","syndromic subtype","lifelong insulin","Islet autoantibody panel","MODY genes","renal cysts","Cascade genetic screening","Latent autoimmune diabetes in adults","Neonatal diabetes","Gestational diabetes","low-dose sulfonylureas","transcription-factor subtypes","HNF1A","HNF4A","glucokinase","GCK","lifestyle measures","microvascular and macrovascular complications","genetic counselling","cascade testing"],
   "aliases": [
     "MODY",
     "monogenic diabetes",
@@ -107,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of maturity-onset diabetes of the young."
+    },
+    {
+      "id": "mody-maturity-onset-diabetes-of-the-young-mody-total-management-ispad-2022-ada-2024",
+      "title": "Maturity-Onset Diabetes of the Young (MODY) Total Management (ISPAD 2022 / ADA 2024)",
+      "page": "/kb/pathways/maturity-onset-diabetes-of-the-young-mody-total-management-ispad-2022-ada-2024.html"
     }
   ],
   "tables": [
@@ -418,6 +424,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "mody-fig1",
+      "type": "image",
+      "title": "Maturity-Onset Diabetes of the Young",
+      "src": "v1/kb/media/mody-fig1.webp",
+      "alt": "Medical illustration of a pancreatic beta cell highlighting the glucose transporter, glucokinase sensor enzyme, nuclear transcription factors, and insulin secretory granules in MODY.",
+      "caption": "Beta cell glucose transporter, glucokinase sensor, nuclear transcription factors, and insulin granules. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

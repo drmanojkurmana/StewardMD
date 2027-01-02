@@ -1,0 +1,135 @@
+{
+ "id": "intussusception",
+ "title": "Intussusception",
+ "subject": "paediatrics",
+ "population": "Adults and children",
+ "basis": "international",
+ "aliases": [
+  "Intussusception",
+  "Ileocolic intussusception",
+  "Bowel telescoping",
+  "Red currant jelly stool"
+ ],
+ "summary": "In infants and toddlers (typically 3 to 36 months), suspect intussusception in intermittent severe crying with leg drawing-up or unexplained lethargy; resuscitate first, confirm on abdominal ultrasound, and perform urgent pneumatic or hydrostatic enema reduction unless peritonitis/perforation requires immediate surgery.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Paroxysmal colicky abdominal pain every 15 to 20 minutes: infant suddenly cries inconsolably, draws knees to chest, then appears pale/lethargic between episodes.",
+    "Vomiting (progressing from non-bilious to bilious) and isolated profound lethargy/somnolence (can mimic sepsis or meningitis even before pain is obvious).",
+    "Sausage-shaped mass in the right upper/mid abdomen and 'red currant jelly' mucoid bloody stools (a LATE sign of mucosal ischaemia, do not wait for it).",
+    "In older children (>5 yr) and adults, intussusception usually has a pathological lead point (Meckel diverticulum, polyp, lymphoma, carcinoma)."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Keep NBM, insert an IV cannula, and resuscitate shock/dehydration with isotonic crystalloid (0.9% NaCl 20 mL/kg IV bolus).",
+    "Insert a nasogastric (NG) tube for gastric decompression if bilious vomiting or abdominal distension is present.",
+    "Notify paediatric surgery and radiology immediately for urgent abdominal ultrasound and planned non-operative reduction.",
+    "Examine carefully for peritonitis, rigidity, or haemodynamic instability (strict contraindications to enema reduction)."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Abdominal ultrasound (first-line, ~98 to 100% sensitivity): 'target/doughnut' sign in transverse view and 'pseudokidney' sign in longitudinal view.",
+    "Erect/decubitus abdominal X-ray only if perforation is suspected (free intraperitoneal air) or ultrasound is unavailable.",
+    "CBC, serum electrolytes, venous blood gas/lactate, and blood group & crossmatch (in case surgery is needed)."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Haemodynamically stable without peritonitis/perforation: Urgent image-guided pneumatic (air, preferred, pressure <=120 mmHg) or hydrostatic (saline/water-soluble contrast) enema reduction under fluoroscopy or ultrasound with surgical backup.",
+    "Peritonitis, perforation, refractory shock, or failed enema reduction (after 2 to 3 controlled attempts): Immediate surgical laparotomy/laparoscopy for manual reduction or bowel resection if gangrenous/lead point present.",
+    "Observe for 12 to 24 hours post-reduction (early recurrence rate ~5 to 10% within 48 hours); counsel parents to return immediately if colicky pain recurs.",
+    "Adults: Surgical resection is generally required due to high likelihood of an underlying neoplastic lead point."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Immediate hospital admission with paediatric surgery and radiology capability for all suspected or confirmed cases.",
+    "Transfer immediately if local facility lacks pneumatic/hydrostatic reduction and paediatric surgical backup."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Waiting for 'red currant jelly' stools to diagnose intussusception, bloody stool is a late sign of bowel necrosis.",
+    "Attempting enema reduction in a child with peritonitis, free air, or unresuscitated shock.",
+    "Missing intussusception in a lethargic, afebrile infant who has no obvious crying spells ('neurologic presentation')."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "IV resuscitation",
+   "dose": "0.9% NaCl 20 mL/kg IV bolus (repeat if perfusion poor), then maintenance isotonic fluids."
+  },
+  {
+   "name": "Pre-reduction / surgical antibiotic prophylaxis (mandatory if perforation/peritonitis/bowel ischaemia suspected)",
+   "dose": "Ceftriaxone 50 mg/kg IV OD (max 2 g) + Metronidazole 10 mg/kg IV q8h (adult 500 mg IV q8h) OR Piperacillin-Tazobactam 100 mg/kg (pip component) IV q8h."
+  },
+  {
+   "name": "Analgesia (after surgical assessment)",
+   "dose": "Paracetamol 15 mg/kg IV q6h or Fentanyl 0.5 to 1 mcg/kg IV titrated."
+  },
+  {
+   "name": "Child dose",
+   "dose": "Primarily a paediatric emergency (3 to 36 months); all fluid/antibiotic doses above are paediatric weight-based."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Adjust beta-lactam interval if AKI from dehydration/shock; correct hypovolaemia first."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "Rare in adults; if encountered, urgent surgical/radiological management prioritizing maternal stability."
+  }
+ ],
+ "sources": [
+  {
+   "org": "Elsevier",
+   "title": "Nelson Textbook of Pediatrics, 22nd edition",
+   "year": 2024,
+   "url": "https://shop.elsevier.com/books/nelson-textbook-of-pediatrics-2-volume-set/kliegman/978-0-323-88305-4"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ },
+ "figures": [
+  {
+   "id": "intussusception-pediatric-fig1",
+   "type": "image",
+   "title": "Paediatric intussusception target sign on ultrasound",
+   "src": "v1/kb/media/intussusception-pediatric-fig1.webp",
+   "alt": "Two-panel ultrasound with colour Doppler showing concentric bowel-wall rings of intussusception with on-image annotation.",
+   "caption": "Annotated abdominal ultrasound in axial view showing the concentric-ring target sign of ileocolic intussusception with colour Doppler overlay.",
+   "ar": 2.7907,
+   "credit": "Cerevisae",
+   "licence": "CC BY-SA 4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ultrasound_of_target_sign_in_intussusception_of_the_right_bowel.png"
+  },
+  {
+   "id": "intussusception-fig1",
+   "type": "image",
+   "title": "Intussusception Anatomy and Ultrasound",
+   "src": "v1/kb/media/intussusception-fig1.webp",
+   "alt": "Cross-sectional illustration of intussusceptum telescoping into intussuscipiens, with a transverse ultrasound inset demonstrating the target sign.",
+   "caption": "Diagram of bowel invagination and transverse ultrasound demonstrating target sign. Illustration: StewardMD original.",
+   "ar": 1.3333,
+   "credit": "StewardMD",
+   "licence": "StewardMD original"
+  }
+ ]
+}

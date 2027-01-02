@@ -1,6 +1,7 @@
 {
   "id": "lysozyme_amyloidosis",
   "name": "Lysozyme Amyloidosis (ALys)",
+  "hyTerms": ["bacteriolytic enzyme","macrophages","Paneth cells","amyloid fibrils","extracellular matrix","gastrointestinal tract","autosomal dominant","lysozyme gene","LYZ","hepatic and splenic rupture","splenic rupture","gastrointestinal bleeding","Sicca symptoms","dry eyes and mouth","cutaneous petechiae","nephrotic syndrome","Congo red staining","mass spectrometry","LYZ gene sequencing","Serum free light chains","immunofixation","renin-angiotensin blockade","renal replacement therapy","Genetic counselling","slowly progressive","spontaneous visceral haemorrhage","AL amyloidosis","hepatosplenomegaly","avoid contact sports","proteinuria"],
   "aliases": [
     "ALys amyloidosis",
     "Hereditary lysozyme amyloidosis"
@@ -154,11 +155,6 @@
       "id": "c1",
       "label": "Oxford Textbook of Medicine",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 112-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -603,7 +599,7 @@
           "cite": "c2"
         }
       ],
-      "footnote": "Footnote letters a and b appear on the AL and AA rows in the source but their text is not printed. The Abeta row layout is as printed."
+      "footnote": "Footnote letters a and b appear on the AL and AA rows in the reference but their text is not printed. The Abeta row layout is as printed."
     }
   ],
   "flowcharts": [

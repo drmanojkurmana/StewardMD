@@ -3,7 +3,7 @@
  "module": "sgm-iv-fluids",
  "subject": "ss-general-medicine",
  "title": "Intravenous fluid therapy: key principles for exams",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "Intravenous fluids correct **deficits**, cover **maintenance** needs and replace ongoing losses. Choose the fluid by the clinical problem, not habit. Crystalloids are the first line for most patients, while colloids have a narrower role. Always reassess volume status before and after each bolus, since overload is as harmful as underfilling.",
@@ -106,9 +106,65 @@
    }
   },
   {
+   "tx": "The two scenes test **fluid responsiveness** without giving fluid first. From a tilted baseline the legs rise and trunk flattens, sending blood back toward the heart. A clear jump in **stroke volume** on the monitor predicts that a bolus will help. No jump means hold fluids, since extra volume then only harms.",
+   "say": "The image shows a patient first propped up and then laid flat with legs lifted while a screen tracks output. Lifting the legs returns blood toward the chest like a free fluid challenge. If the screen value climbs, a real bolus should raise output too. If nothing moves, more fluid will likely harm, so the team holds back.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/sgm-iv-fluids-gen1.webp",
+    "alt": "The illustration shows a patient propped up then laid flat with raised legs beside a stroke volume monitor.",
+    "caption": "Leg raise test with output monitor, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Maintenance fluid needs are often estimated with a **weight-based hourly rule**, but the result should be checked against the patient's clinical state rather than applied blindly. In **sodium-sensitive states**, **rapid correction** of serum sodium risks osmotic demyelination, so changes should be gradual and closely monitored. The **SMART** trial suggested **balanced crystalloids** reduce major adverse kidney events in critical illness, whereas **BaSICS** found no mortality difference between balanced solutions and saline, and **PLUS** showed no mortality gain from Plasmalyte over saline.",
    "say": "Maintenance fluid needs are often estimated with a weight-based hourly rule, but the result should be checked against the patient's clinical state rather than applied blindly. In sodium-sensitive states, rapid correction of serum sodium risks osmotic demyelination, so changes should be gradual and closely monitored. The SMART trial suggested balanced crystalloids reduce major adverse kidney events in critical illness, whereas BaSICS found no mortality difference between balanced solutions and saline, and PLUS showed no mortality gain from Plasmalyte over saline.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Intravenous fluid therapy prefers crystalloids chosen for the problem, not by habit. Large volumes of 0.9 percent saline promote hyperchloraemic acidosis and poorer renal perfusion. Ringer lactate and Plasmalyte are the usual large volume choices. In ALBIOS, albumin added to crystalloid did not lower septic mortality. A passive leg raise that increases stroke volume predicts benefit from a bolus. SMART favoured balanced fluid for kidney events, whereas BaSICS and PLUS showed no mortality advantage. Rapid sodium correction risks osmotic demyelination.",
+   "say": "High-yield for the exam: Intravenous fluid therapy prefers crystalloids chosen for the problem, not by habit. Large volumes of 0.9 percent saline promote hyperchloraemic acidosis and poorer renal perfusion. Ringer lactate and Plasmalyte are the usual large volume choices. In ALBIOS, albumin added to crystalloid did not lower septic mortality. A passive leg raise that increases stroke volume predicts benefit from a bolus. SMART favoured balanced fluid for kidney events, whereas BaSICS and PLUS showed no mortality advantage. Rapid sodium correction risks osmotic demyelination.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Default fluid",
+      "Crystalloid matched to the problem"
+     ],
+     [
+      "Saline hazard",
+      "0.9 percent saline, hyperchloraemic acidosis"
+     ],
+     [
+      "Balanced choice",
+      "Ringer lactate or Plasmalyte"
+     ],
+     [
+      "ALBIOS finding",
+      "Albumin did not lower mortality"
+     ],
+     [
+      "Leg raise",
+      "Stroke volume rise predicts a bolus"
+     ],
+     [
+      "SMART signal",
+      "Fewer major adverse kidney events"
+     ],
+     [
+      "BaSICS and PLUS",
+      "No mortality difference versus saline"
+     ],
+     [
+      "Sodium repair",
+      "Too rapid, osmotic demyelination"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [

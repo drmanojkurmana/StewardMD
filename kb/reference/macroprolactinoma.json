@@ -1,6 +1,7 @@
 {
   "id": "macroprolactinoma",
   "name": "Macroprolactinoma",
+  "hyTerms": ["pituitary lactotroph cells","prolactin","gonadotropin-releasing hormone","hypogonadism","galactorrhoea","bitemporal hemianopia","optic chiasm","cavernous sinus","dopamine agonists","hook effect","Macroprolactinaemia","stalk effect","cabergoline","bromocriptine","Transsphenoidal surgery","pituitary apoplexy","ophthalmoplegia","Cerebrospinal fluid rhinorrhoea","hypopituitarism","Pituitary MRI","perimetry","amenorrhoea","erectile dysfunction","polyethylene glycol precipitation","at least 10 mm"],
   "aliases": [
     "prolactin-secreting macroadenoma",
     "large prolactinoma",
@@ -55,12 +56,13 @@
     ],
     "references": [
       "Williams Textbook of Endocrinology",
-      "Endocrine Society clinical practice guideline on hyperprolactinaemia"
+      "Endocrine Society clinical practice guideline on hyperprolactinaemia",
+      "Petersenn S, et al. Diagnosis and management of prolactin-secreting pituitary adenomas: a Pituitary Society international consensus statement. Nat Rev Endocrinol 2023;19:722"
     ],
     "crossLinks": [],
     "management": [
       "First-line medical therapy with a dopamine agonist (cabergoline preferred, or bromocriptine) to normalise prolactin, restore gonadal function and shrink the tumour",
-      "Transsphenoidal surgery reserved for dopamine-agonist resistance or intolerance, cerebrospinal fluid leak, or threatening mass effect not responding to medical therapy",
+      "Transsphenoidal surgery for dopamine-agonist resistance or intolerance, cerebrospinal fluid leak or mass effect not responding to medical therapy, and as an alternative first option for selected well-circumscribed macroprolactinomas in experienced pituitary centres",
       "Replace deficient anterior pituitary hormones where hypopituitarism coexists, including thyroid hormone, glucocorticoid and sex steroids",
       "Monitoring of serum prolactin, serial pituitary MRI and formal visual field perimetry to track tumour size and chiasmal compression",
       "Management of acute pituitary apoplexy with glucocorticoid cover and urgent surgical decompression if vision deteriorates",
@@ -106,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of macroprolactinoma."
+    },
+    {
+      "id": "macroprolactinoma-macroprolactinoma-10-mm-total-management-pituitary-society-2023-endocrine-society",
+      "title": "Macroprolactinoma (≥10 mm) Total Management (Pituitary Society 2023 / Endocrine Society)",
+      "page": "/kb/pathways/macroprolactinoma-10-mm-total-management-pituitary-society-2023-endocrine-society.html"
     }
   ],
   "tables": [
@@ -457,6 +464,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "macroprolactinoma-fig1",
+      "type": "image",
+      "title": "Pituitary Macroadenoma Chiasm Compression",
+      "src": "v1/kb/media/macroprolactinoma-fig1.webp",
+      "alt": "Coronal brain MRI of pituitary macroadenoma expanding sella and compressing chiasm with bitemporal hemianopia diagram and pearls.",
+      "caption": "Coronal MRI shows sellar macroadenoma compressing optic chiasm, causing hemianopia. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

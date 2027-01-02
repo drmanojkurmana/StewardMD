@@ -1,6 +1,7 @@
 {
   "id": "interstitial_cystitis",
   "name": "Interstitial Cystitis / Bladder Pain Syndrome",
+  "hyTerms": ["glycosaminoglycan","GAG","Hunner lesions","Hunner lesion subtype","fulguration","Mast cell activation","neurogenic inflammation","central sensitisation","relieved by voiding","bladder pain syndrome","urinary urgency and frequency","irritable bowel syndrome","fibromyalgia","chronic pelvic pain","Urine cytology","Bladder diary","hydrodistension","pentosan polysulfate","dimethyl sulfoxide","sacral neuromodulation","augmentation cystoplasty","urinary diversion","amitriptyline","hydroxyzine","pelvic floor physical therapy","carcinoma in situ","sterile pyuria"],
   "aliases": [
     "Bladder pain syndrome",
     "Hunner lesion cystitis",
@@ -69,13 +70,14 @@
     "references": [
       "Williams Obstetrics",
       "Novak's Gynecology",
-      "Campbell-Walsh Urology"
+      "Campbell-Walsh Urology",
+      "MHRA Drug Safety Update: pentosan polysulfate sodium (Elmiron), rare risk of pigmentary maculopathy, Sep 2019, updated Dec 2021; FDA label warning added 2020"
     ],
     "crossLinks": [],
     "management": [
       "Begin with conservative care: patient education, dietary trigger avoidance, fluid and stress management and bladder training",
       "Refer for pelvic floor physical therapy directed at associated myofascial dysfunction, avoiding pelvic floor strengthening",
-      "Offer oral therapy such as amitriptyline, an antihistamine (hydroxyzine) or pentosan polysulfate alongside multimodal pain management",
+      "Offer oral therapy such as amitriptyline, an antihistamine (hydroxyzine) or pentosan polysulfate alongside multimodal pain management; pentosan polysulfate can cause pigmentary maculopathy, so arrange an eye examination after 6 months, keep monitoring and stop it if maculopathy develops",
       "Escalate to intravesical instillations such as dimethyl sulfoxide, heparin or local anaesthetic for persistent symptoms",
       "Perform cystoscopy with hydrodistension and treat Hunner lesions with fulguration, resection or intralesional corticosteroid",
       "Reserve sacral neuromodulation and, in refractory disease, reconstructive surgery such as augmentation cystoplasty or urinary diversion",
@@ -120,6 +122,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of interstitial cystitis / bladder pain syndrome."
+    },
+    {
+      "id": "interstitial_cystitis-interstitial-cystitis-bps-total-management-aua-2022-2024-eau",
+      "title": "Interstitial Cystitis / BPS Total Management (AUA 2022/2024 / EAU)",
+      "page": "/kb/pathways/interstitial-cystitis-bps-total-management-aua-2022-2024-eau.html"
     }
   ],
   "tables": [
@@ -304,7 +311,7 @@
           "parameter": "Oral therapy",
           "cells": [
             {
-              "text": "Amitriptyline, hydroxyzine or pentosan polysulfate alongside pain management"
+              "text": "Amitriptyline, hydroxyzine or pentosan polysulfate (eye checks for maculopathy) alongside pain management"
             }
           ],
           "cite": "c1"

@@ -1,6 +1,7 @@
 {
   "id": "corticobasal_degeneration",
   "name": "Corticobasal degeneration",
+  "hyTerms": ["four-repeat tauopathy","astrocytic plaques","ballooned achromatic neurons","cerebral cortex","basal ganglia","asymmetrically","apraxia","cortical sensory loss","alien limb phenomenon","nigral degeneration","akinetic-rigid, dystonic parkinsonism","corticobasal syndrome","autopsy","asymmetric parkinsonism","cortical signs","poorly responsive to levodopa","focal dystonia","myoclonus","Rigidity","bradykinesia","nonfluent aphasia","asymmetric cortical atrophy","frontoparietal regions","Parkinson disease","Progressive dysphagia","aspiration risk","falls","MRI of the brain","asymmetric frontoparietal atrophy","Neuropsychological testing","dopaminergic therapy","FDG-PET","asymmetric hypometabolism","Progressive supranuclear palsy","Multiple system atrophy","Alzheimer disease","Frontotemporal dementia","primary progressive aphasia","vascular parkinsonism","botulinum toxin injection"],
   "aliases": [
     "CBD",
     "corticobasal syndrome",
@@ -108,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of corticobasal degeneration."
+    },
+    {
+      "id": "corticobasal_degeneration-corticobasal-degeneration-cbd-cbs-total-management-mds-aan-curepsp",
+      "title": "Corticobasal Degeneration (CBD / CBS) Total Management (MDS / AAN / CurePSP)",
+      "page": "/kb/pathways/corticobasal-degeneration-cbd-cbs-total-management-mds-aan-curepsp.html"
     }
   ],
   "tables": [
@@ -155,16 +161,6 @@
       "id": "c1",
       "label": "Harrison's Principles of Internal Medicine / Bradley's Neurology in Clinical Practice",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 372-1",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 371-4",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -484,7 +480,7 @@
           "cite": "c3"
         }
       ],
-      "footnote": "Source abbreviations: CBD, cortical basal degeneration; MND, motor neuron disease; PSP, progressive supranuclear palsy."
+      "footnote": "Reference abbreviations: CBD, cortical basal degeneration; MND, motor neuron disease; PSP, progressive supranuclear palsy."
     }
   ],
   "flowcharts": [
@@ -617,6 +613,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "corticobasal-degeneration-fig1",
+      "type": "image",
+      "title": "Corticobasal Degeneration Features",
+      "src": "v1/kb/media/corticobasal-degeneration-fig1.webp",
+      "alt": "Illustration showing a patient with alien limb phenomenon and an MRI scan depicting asymmetric frontoparietal cortical atrophy in corticobasal degeneration.",
+      "caption": "Key clinical signs and MRI findings in Corticobasal Degeneration. Illustration: StewardMD original.",
+      "ar": 1.8349
     }
   ]
 }

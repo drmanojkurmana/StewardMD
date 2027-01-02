@@ -1,0 +1,256 @@
+{
+  "id": "felty_syndrome",
+  "name": "Felty syndrome",
+  "hyTerms": [
+    "Blood count",
+    "Rheumatoid factor",
+    "Blood film and lymphocyte markers",
+    "Spleen examination or ultrasound",
+    "Bone marrow",
+    "Large granular lymphocyte leukaemia",
+    "Lupus",
+    "Sjogren syndrome",
+    "Lymphoma",
+    "Methotrexate",
+    "No treatment for the count alone",
+    "G-CSF",
+    "Rituximab",
+    "Splenectomy"
+  ],
+  "aliases": [
+    "Felty's syndrome",
+    "rheumatoid arthritis with neutropenia and splenomegaly"
+  ],
+  "class": "non_infective",
+  "system": "Rheumatology / Haematology",
+  "specialty": "Rheumatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Owlia MB, Newman K, Akhtari M. Felty's syndrome, insights and updates. Open Rheumatology Journal, 2014",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Long-standing rheumatoid arthritis with low neutrophils and a large spleen",
+      "Affects about 1 to 3 percent of people with rheumatoid arthritis, usually in their 40s to 60s, and is becoming rarer",
+      "Low neutrophils are essential; the large spleen can be missing",
+      "Infections of skin, mouth and lungs are the main danger",
+      "Leg ulcers, large liver or nodes and vasculitis can go with it"
+    ],
+    "pathophysiology": "Neutrophils are trapped and destroyed in the spleen, attacked by antibodies in the blood, and made too slowly in the marrow. HLA-DR4 is present in over 90 percent.",
+    "additionalDifferentials": [
+      "Large granular lymphocyte leukaemia: Clonal T cells; overlaps closely with Felty syndrome",
+      "Lupus: Low lymphocytes and low complement",
+      "Sjogren syndrome: Low white cells are uncommon",
+      "Lymphoma"
+    ],
+    "additionalInvestigations": [
+      "Blood count: Neutrophils below 1.5 to 2 x 10^9/L; often anaemia and sometimes low platelets",
+      "Rheumatoid factor: Usually high",
+      "Blood film and lymphocyte markers: Look for large granular lymphocyte leukaemia",
+      "Spleen examination or ultrasound: Large spleen",
+      "Bone marrow: Busy marrow with late neutrophil forms missing"
+    ],
+    "redFlags": [
+      "Fever or any serious infection",
+      "Neutrophils below 0.5 x 10^9/L",
+      "New enlarged nodes: lymphoma"
+    ],
+    "prognosis": "Infection is the leading cause of death. Risk of non-Hodgkin lymphoma is higher than in other rheumatoid arthritis.",
+    "pitfalls": [
+      "Waiting for all three features before thinking of it",
+      "Long steroid courses, which add infection risk"
+    ],
+    "management": [
+      "Methotrexate: Most used first treatment",
+      "No treatment for the count alone: If mild and no infections",
+      "G-CSF: Severe neutropenia with infection; can flare arthritis",
+      "Rituximab: Mixed results; for cases that do not respond",
+      "Splenectomy: Last resort; low counts return in about a quarter",
+      "Treat infection early: It is the main cause of death"
+    ],
+    "references": [
+      "Owlia MB, Newman K, Akhtari M. Felty's syndrome, insights and updates. Open Rheumatology Journal, 2014. https://pmc.ncbi.nlm.nih.gov/articles/PMC4296472/"
+    ],
+    "crossLinks": [
+      "rheumatoid_arthritis_long_case",
+      "large_granular_lymphocytic_leukemia",
+      "hypersplenism"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Owlia MB, Newman K, Akhtari M. Felty's syndrome, insights and updates. Open Rheumatology Journal, 2014",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4296472/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "felty_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Blood count",
+          "cells": [
+            {
+              "text": "Neutrophils below 1.5 to 2 x 10^9/L; often anaemia and sometimes low platelets"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Rheumatoid factor",
+          "cells": [
+            {
+              "text": "Usually high"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood film and lymphocyte markers",
+          "cells": [
+            {
+              "text": "Look for large granular lymphocyte leukaemia"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Spleen examination or ultrasound",
+          "cells": [
+            {
+              "text": "Large spleen"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Bone marrow",
+          "cells": [
+            {
+              "text": "Busy marrow with late neutrophil forms missing"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "felty_syndrome-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Large granular lymphocyte leukaemia",
+          "cells": [
+            {
+              "text": "Clonal T cells; overlaps closely with Felty syndrome"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Lupus",
+          "cells": [
+            {
+              "text": "Low lymphocytes and low complement"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Sjogren syndrome",
+          "cells": [
+            {
+              "text": "Low white cells are uncommon"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "felty_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Methotrexate",
+          "cells": [
+            {
+              "text": "Most used first treatment"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "No treatment for the count alone",
+          "cells": [
+            {
+              "text": "If mild and no infections"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "G-CSF",
+          "cells": [
+            {
+              "text": "Severe neutropenia with infection; can flare arthritis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Rituximab",
+          "cells": [
+            {
+              "text": "Mixed results; for cases that do not respond"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Splenectomy",
+          "cells": [
+            {
+              "text": "Last resort; low counts return in about a quarter"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat infection early",
+          "cells": [
+            {
+              "text": "It is the main cause of death"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

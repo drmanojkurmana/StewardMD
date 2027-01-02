@@ -1,6 +1,7 @@
 {
   "id": "intraventricular_hemorrhage_neonatal",
   "name": "Neonatal intraventricular haemorrhage",
+  "hyTerms": ["germinal matrix","very low birth weight infants","cranial ultrasound","post-haemorrhagic ventricular dilatation","periventricular haemorrhagic infarction","cerebral blood flow","pressure-passive cerebral circulation","antenatal corticosteroids","bulging fontanelle","falling haematocrit","raised intracranial pressure","ventriculoperitoneal shunt","ventricular access device","cerebrospinal fluid drainage","hypercarbia and hypoxia","coagulopathy","lung-protective ventilation","neurodevelopmental follow-up","cerebral palsy","post-haemorrhagic hydrocephalus","Periventricular leukomalacia","hypoxic-ischaemic encephalopathy","Serial head circumference","Full blood count","coagulation studies"],
   "aliases": [
     "GMH-IVH",
     "IVH",
@@ -110,6 +111,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of neonatal intraventricular haemorrhage."
+    },
+    {
+      "id": "intraventricular_hemorrhage_neonatal-neonatal-intraventricular-haemorrhage-ivh-phvd-total-management-aap-cns-nnf-india",
+      "title": "Neonatal Intraventricular Haemorrhage (IVH) & PHVD Total Management (AAP / CNS / NNF India)",
+      "page": "/kb/pathways/neonatal-intraventricular-haemorrhage-ivh-phvd-total-management-aap-cns-nnf-india.html"
     }
   ],
   "tables": [
@@ -461,6 +467,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "intraventricular-hemorrhage-neonatal-fig1",
+      "type": "image",
+      "title": "Neonatal Germinal Matrix Haemorrhage",
+      "src": "v1/kb/media/intraventricular-hemorrhage-neonatal-fig1.webp",
+      "alt": "Preterm cranial ultrasound showing germinal matrix bleed plus Papile grade diagrams.",
+      "caption": "Preterm cranial ultrasound with Papile grading diagrams. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

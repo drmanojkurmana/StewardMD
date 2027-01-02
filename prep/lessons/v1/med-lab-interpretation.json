@@ -3,7 +3,7 @@
  "module": "med-lab-interpretation",
  "subject": "medicine",
  "title": "Lab interpretation: count, chemistry, gas in context",
- "minutes": 7,
+ "minutes": 5,
  "steps": [
   {
    "tx": "The **full blood count** is read as one instrument. Haemoglobin with MCV and red cell numbers separates iron deficiency from thalassaemia trait and chronic disease, while white cells, platelets and film add marrow and systemic truth. Macrocytosis warns of B12, folate, alcohol, thyroid and drug causes before anaemia or neurology declares itself. Artefact, especially false low platelets, is excluded before alarm.",
@@ -90,9 +90,65 @@
    }
   },
   {
+   "tx": "The printout shows acid blood with low pH plus low carbon dioxide and low **bicarbonate**. Beside it a **Gamblegram** stacks cations against anions to reveal a raised **anion gap** with lactate. Low bicarbonate with breathing compensation fits metabolic acidosis. Read pH first, then assign origin, then check compensation and gap before naming the cause.",
+   "say": "The left side shows a blood gas printout with low pH, low carbon dioxide and low bicarbonate, plus raised lactate. The right side shows a Gamblegram with cations on one bar and anions on the other, leaving a raised anion gap. The pattern fits metabolic acidosis with breathing compensation. Solve gases in order by reading pH, assigning the primary disorder, checking compensation and then using the gap and clinical cause.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/med-lab-interpretation-gen1.webp",
+    "alt": "The image shows an acid blood gas printout beside a cation and anion Gamblegram with a raised gap.",
+    "caption": "Acid gas with raised anion gap pattern. Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "**Clotting and context** close the discipline. A prolonged screen is repeated and read with platelets, medicines, liver function and bleeding history, with haematology advice where meaning stays unclear. Plasma without indication, transfusion on one stable number and certainty from one isolated result all harm. Panels advise; patients, examined and heard, decide what results mean.",
    "say": "Interpret clotting with history, medicines and liver function. Isolated numbers never decide transfusion or surgery alone.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Read the full blood count as one instrument, using haemoglobin and MCV to separate iron deficiency, thalassaemia trait and chronic disease, and always exclude artefact. Left shift supports bacterial infection beside cultures and a source hunt. Solve arterial gases in order with pH, primary disorder, compensation and anion gap, remembering compensation never overcorrects. Transaminases towering over alkaline phosphatase mean hepatocellular injury, and troponin alone never declares infarction.",
+   "say": "High-yield for the exam. Read the full blood count as one instrument, using haemoglobin and MCV to separate iron deficiency, thalassaemia trait and chronic disease, and always exclude artefact. Left shift supports bacterial infection beside cultures and a source hunt. Solve arterial gases in order with pH, primary disorder, compensation and anion gap, remembering compensation never overcorrects. Transaminases towering over alkaline phosphatase mean hepatocellular injury, and troponin alone never declares infarction.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Full blood count approach",
+      "Read haemoglobin, MCV, white cells, platelets together"
+     ],
+     [
+      "Macrocytosis causes",
+      "B12, folate, alcohol, thyroid, drugs"
+     ],
+     [
+      "Left shift meaning",
+      "Bacterial infection, seek source with cultures"
+     ],
+     [
+      "Low platelet check",
+      "Repeat sample and blood film first"
+     ],
+     [
+      "Troponin rule",
+      "Injury only, name mechanism with ECG trend"
+     ],
+     [
+      "Gas solving order",
+      "pH, primary disorder, compensation, anion gap"
+     ],
+     [
+      "Compensation rule",
+      "Never overcorrects, mismatch means second disorder"
+     ],
+     [
+      "Clotting rule",
+      "Repeat screen, read with medicines and history"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [

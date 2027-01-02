@@ -86,6 +86,10 @@ REGION = {
     "skeleton": "BODY", "torso": "BODY", "vertebral-column": "SPINE", "vertebral-canal": "SPINE",
     "spinal-cord": "SPINE",
 }
+# One row per vertebra and rib level (vertebra-t7, rib-7), owned by levels.py.
+sys.path.insert(0, _HERE)
+from levels import LEVEL_REGION  # noqa: E402
+REGION.update(LEVEL_REGION)
 
 # Structures whose confidence is capped regardless of source, with the reason.
 CAVEAT = {
@@ -209,6 +213,17 @@ def build():
                 continue
             reg[cid]["source_model"].add(model)
             reg[cid]["source_dataset"].add(dataset)
+
+    # A level row (vertebra-t7, rib-7) shipped from the same masks as its family row: levels.py
+    # reads the level off those masks' own per-level surfaces, so it inherits their provenance.
+    from levels import BY_SID as _LEVELS
+    for sid, lv in _LEVELS.items():
+        row, par = reg.get(canonical(sid)), reg.get(canonical(lv["parent"]))
+        if not row or not par:
+            continue
+        row["aliases"].update(lv["stems"])
+        row["source_model"].update(m for m in par["source_model"] if m == "expert-masks-supplied")
+        row["source_dataset"].update(m for m in par["source_dataset"] if m == "totalsegmentator-dataset")
 
     # BodyParts3D (3D layer) mapping - hand-curated in bp3d-map.json, consumed by
     # bp3d_import.py. Merged here so ontology.json is the ONE registry that says, per

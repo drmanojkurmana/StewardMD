@@ -118,3 +118,15 @@ test("practical rounding steps", () => {
 test("no em dash anywhere in the calculator's text", () => {
   assert.equal(/—/.test(SRC), false);
 });
+
+test("US/INN spellings find the Indian-named row (audit 2026-12-09: amoxicillin, acetaminophen returned nothing)", () => {
+  const m = SRC.match(/function altQueries[\s\S]*?\n  }\n  function search[\s\S]*?\n  }\n/);
+  const pairs = SRC.match(/var ALT_NAMES = (\[[\s\S]*?\]\]);/)[1];
+  const drugs = (R.drugs || R).map((x) => Object.assign({}, x, { _q: String(x.n).toLowerCase() }));
+  const search = new Function("_data", "var ALT_NAMES = " + pairs + ";\n" + m[0] + "; return search;")({ drugs });
+  for (const q of ["amoxicillin", "acetaminophen", "furosemide", "epinephrine"]) {
+    const hits = search(q, 5).map((d) => d.n.toLowerCase());
+    assert.ok(hits.length > 0, q + " found nothing");
+  }
+  assert.ok(search("acetaminophen", 3)[0].n.toLowerCase().startsWith("paracetamol"));
+});

@@ -31,6 +31,15 @@ parallel safety case). The FAILING row is HAZ-DOWN-01, whose evidence suite is n
 SUITES list; that is a pre-existing gap, not a regression. Read the caveats; the summary line alone
 is not the state of the system.
 
+## iPad (2026-11-04, vault/plans/iPad-Standards.md)
+- WardSynQ chart: at 1000 px and wider on `html.smd-tablet`, `_render` wraps `chartView` in `ipadChart()` (ward.js): the
+  ward list is a rail beside the chart (`.w-ipad-split`, CSS in `ipad-hospital.css`). Rail rows send `railopen:<encounterId>`,
+  which refuses while `unsavedTyping()` (same words as the keyboard layer) and otherwise dispatches `open:`. Phones,
+  Split View and the node test sandboxes (no `classList`) get `chartView` unchanged.
+- Ward Sync (`ghis-ward.js`): at 1000 px and wider the lab drawer is the right pane beside the list (CSS keys off the
+  drawer's inline `display:none`); `openLab` keeps the list scroll and marks the card `.ghis-pt-sel` (cards carry `data-pid`).
+  The drawer's top offset (73 px) assumes the header's 44 px buttons; change both together.
+
 ## Ward Sync and WardSynQ are ONE system
 
 The existing "Ward Sync" (GIMSR GHIS integration: `ghis-ward.js`, plus `wardSync` state in `icu.js`,
@@ -1396,7 +1405,9 @@ It contains only static files plus `_worker.js`, which forwards `/api/*` server-
 
 - Source: `wardsynq/site/` (`index.html`, `shell.js`, `shell.css`, `_worker.js`, `pages/*.js`).
 - Build + publish: `scripts/build-wardsynq-site.sh --deploy` (assembles `dist-wardsynq/`, gitignored;
-  deploys from inside that directory so the repo's `wrangler.toml` is never read for this project).
+  deploys from a temporary folder outside the repo with a config of its own that names `wardsynq` and lists no
+  bindings. Before 2027-01-02 it deployed from inside `dist-wardsynq/`, where Wrangler found the repo's `wrangler.toml`
+  in the folder above and gave this project StewardMD's bindings).
 - The shell adds only sign-in (account / staff email-or-PIN / GHIS, the same endpoints as opd.html),
   hospital selection (`GET /api/queue/orgs`, owner + member hospitals; `POST /onboard/wardsynq` creates
   a WardSynQ hospital = record tenant + org in mode `wardsynq`), a role-aware home, and four pages
@@ -1458,3 +1469,9 @@ summary looked as though it stated a dose and stated none. `doseText()` fixes it
   What the row still cannot show, because `/ward/list` does not carry it: NEWS2 / acuity, open
   criticals, pending tasks, attending name, diagnosis. Those are the next joins for an Epic-grade
   round (server: `migrate-inpatient.js listWard`).
+
+## ICD diagnosis search needs a sign-in (2026-12-25)
+`/api/icd/*` refuses unknown callers since the 2026-12-21 security change; an Origin opens nothing. On wardsynq.com there is no App Check, so the
+search answered "unavailable" to everyone. `ward.js` now sends the caller's own sign-in and the route accepts a live staff session
+(`liveStaffSession`: revoked, disabled or owing two-step = refused). `/api/schemes/*` has the same gate and does NOT accept staff sessions.
+Tests: `test/wardsynq-icd-signin.test.mjs`.

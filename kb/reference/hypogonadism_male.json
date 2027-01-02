@@ -1,6 +1,7 @@
 {
   "id": "hypogonadism_male",
   "name": "Male hypogonadism",
+  "hyTerms": ["Male hypogonadism","Primary hypogonadism","Klinefelter syndrome","cryptorchidism","orchitis","elevation of LH and FSH","Secondary (hypogonadotropic) hypogonadism","congenital GnRH deficiency","pituitary tumours","hyperprolactinaemia","haemochromatosis","inappropriately normal gonadotrophins","morning total testosterone","sex hormone-binding globulin","free testosterone","Visual field defects","pituitary or hypothalamic mass","prolactinoma","fragility fractures","Semen analysis","Karyotype","pituitary MRI","iron studies","dopamine agonist","venesection","pituitary surgery","testosterone replacement","human chorionic gonadotrophin","pulsatile GnRH","haematocrit","prostate-specific antigen","bone mineral density","osteoporosis","sperm retrieval"],
   "aliases": [
     "testosterone deficiency",
     "androgen deficiency",
@@ -57,7 +58,8 @@
     ],
     "references": [
       "Harrison's Principles of Internal Medicine, 22e",
-      "Endocrine Society guidelines"
+      "Endocrine Society guidelines",
+      "Lincoff AM et al. Cardiovascular Safety of Testosterone-Replacement Therapy (TRAVERSE). N Engl J Med 2023;389(2):107-117. doi:10.1056/NEJMoa2215025"
     ],
     "crossLinks": [],
     "management": [
@@ -65,6 +67,7 @@
       "Offer testosterone replacement to symptomatic men not currently seeking fertility, using gel, patch or injectable preparations",
       "When fertility is desired in secondary hypogonadism, use gonadotrophin therapy (human chorionic gonadotrophin with FSH) or pulsatile GnRH rather than testosterone",
       "Screen before and during androgen therapy for contraindications and adverse effects, monitoring haematocrit, prostate-specific antigen and prostate symptoms",
+      "In men with hypogonadism and existing or high cardiovascular risk, testosterone gel did not increase major cardiovascular events over about 2 years, but atrial fibrillation, acute kidney injury and pulmonary embolism were more common, so use it cautiously in men with these conditions",
       "Monitor bone mineral density and treat associated osteoporosis, given the skeletal effects of hypogonadism",
       "Refer to reproductive and andrology services for semen analysis and assisted reproduction, including sperm retrieval in Klinefelter syndrome",
       "Arrange karyotyping and genetic counselling where Klinefelter syndrome or congenital GnRH deficiency is identified",
@@ -109,6 +112,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of male hypogonadism."
+    },
+    {
+      "id": "hypogonadism_male-male-hypogonadism-total-management-endocrine-society-aua-eau",
+      "title": "Male Hypogonadism Total Management (Endocrine Society / AUA / EAU)",
+      "page": "/kb/pathways/male-hypogonadism-total-management-endocrine-society-aua-eau.html"
     }
   ],
   "tables": [
@@ -467,6 +475,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "hypogonadism-male-fig1",
+      "type": "image",
+      "title": "Male Hypogonadism Endocrine Pathology",
+      "src": "v1/kb/media/hypogonadism-male-fig1.webp",
+      "alt": "Medical illustration of male hypogonadism showing pituitary hormonal signaling, an atrophic testis, and a histological cross section of seminiferous tubule fibrosis with adjacent Leydig cells.",
+      "caption": "Pituitary axis failure, testicular atrophy, seminiferous tubule fibrosis, and interstitial Leydig cells. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

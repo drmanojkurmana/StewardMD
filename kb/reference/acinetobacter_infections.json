@@ -1,6 +1,7 @@
 {
   "id": "acinetobacter_infections",
   "name": "Acinetobacter Infections",
+  "hyTerms": ["A. baumannii","biofilm formation","abaI","lipid A","Phospholipase C and D","outer-membrane vesicles","OmpA","efflux pumps","AmpC cephalosporinases","ISAba1","Ambler class D oxacillinases","OXA-51-like","OXA-23-","MALDI-TOF mass spectrometry","quantitative real-time PCR","nosocomial pneumonia","mechanical ventilation","Neisseria meningitidis","peau d'orange","hemorrhagic bullae","necrotizing fasciitis","Septic shock","disseminated intravascular coagulation","carbapenem-resistant","carbapenem","polymyxin","colistin","sulbactam","cefiderocol","sulbactam-durlobactam","Pseudomonas aeruginosa","Stenotrophomonas maltophilia"],
   "system": "Multisystem / Infectious Disease",
   "class": "infective",
   "chapter": 167,
@@ -72,7 +73,7 @@
       "Assuming susceptibility - intrinsic and acquired beta-lactamases (including OXA-type carbapenemases) make empirical choices unreliable without local epidemiology and susceptibility testing.",
       "Overlooking Acinetobacter in the differential of soft tissue infection following exposure to tropical/subtropical environments or natural disasters."
     ],
-    "severityClassification": "No formal disease-specific severity score is provided in the source. Severity is gauged clinically by site and host factors: presence of septic shock or DIC in bloodstream infection (~25-30%), need for prolonged mechanical ventilation in pneumonia, and carbapenem/extreme drug resistance, all of which predict markedly higher mortality.",
+    "severityClassification": "No formal disease-specific severity score is provided in the reference. Severity is gauged clinically by site and host factors: presence of septic shock or DIC in bloodstream infection (~25-30%), need for prolonged mechanical ventilation in pneumonia, and carbapenem/extreme drug resistance, all of which predict markedly higher mortality.",
     "references": [
       "Harrison 22e p.1294-1298"
     ],
@@ -119,6 +120,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of acinetobacter infections."
+    },
+    {
+      "id": "acinetobacter_infections-acinetobacter-baumannii-crab-susceptible-total-management-idsa-2024-icmr-escmid",
+      "title": "Acinetobacter baumannii (CRAB & Susceptible) Total Management (IDSA 2024 / ICMR / ESCMID)",
+      "page": "/kb/pathways/acinetobacter-baumannii-crab-susceptible-total-management-idsa-2024-icmr-escmid.html"
     }
   ],
   "tables": [
@@ -556,6 +562,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "acinetobacter-infections-fig1",
+      "type": "image",
+      "title": "Acinetobacter Pulmonary Infection",
+      "src": "v1/kb/media/acinetobacter-infections-fig1.webp",
+      "alt": "Medical illustration of lungs with endotracheal tube biofilm, necrotizing pneumonia, and alveolar consolidation, alongside a microscopic inset of Gram-negative coccobacilli.",
+      "caption": "Gross lung illustration and Gram stain showing necrotizing pneumonia and biofilm formation. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

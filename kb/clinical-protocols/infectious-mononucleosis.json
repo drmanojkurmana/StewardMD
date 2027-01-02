@@ -1,0 +1,126 @@
+{
+ "id": "infectious-mononucleosis",
+ "title": "Infectious mononucleosis",
+ "subject": "infectious-disease",
+ "population": "Adults and children",
+ "basis": "international",
+ "aliases": [
+  "Infectious mononucleosis",
+  "Glandular fever",
+  "EBV mononucleosis",
+  "Kissing disease"
+ ],
+ "summary": "Manage supportively with hydration and analgesia, strictly avoid amoxicillin/ampicillin (causes a severe maculopapular drug rash), restrict contact sports and heavy lifting for at least 3 to 4 weeks to prevent fatal splenic rupture, and reserve steroids strictly for impending airway obstruction.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Classic triad in adolescents/young adults: fever, exudative pharyngitis/tonsillitis, and prominent posterior cervical (or generalised) lymphadenopathy, plus profound fatigue.",
+    "Splenomegaly (50 to 60%, peaks weeks 2 to 3), hepatomegaly/mild transaminitis, palatal petechiae, and periorbital oedema (Hoagland sign).",
+    "Peripheral blood smear shows lymphocytosis with >10% atypical (Downey) lymphocytes.",
+    "Differentiate from Group A Strep pharyngitis, acute HIV seroconversion (always test if risk factors!), CMV, toxoplasmosis, and acute leukaemia."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Assess airway patency immediately, massive tonsillar hypertrophy with stridor, drooling, or dyspnoea is an emergency requiring IV steroids and ENT airway standby.",
+    "Do NOT prescribe amoxicillin or ampicillin empirically for exudative pharyngitis when IM is likely (>80 to 90% develop an intense generalised maculopapular rash).",
+    "Palpate the abdomen gently (never vigorously) to check for splenomegaly and counsel immediate abstinence from contact sports/heavy lifting.",
+    "Screen for acute HIV infection (4th-gen Ag/Ab + HIV RNA if high-risk exposure) in mononucleosis-like illness."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "CBC with peripheral smear (>50% lymphocytes, >10% atypical lymphocytes; mild thrombocytopenia common).",
+    "Heterophile antibody (Monospot) test (high specificity, but often false-negative in week 1 and in children <4 years); EBV-specific serology (VCA-IgM+, VCA-IgG+, EBNA-IgG negative) if Monospot negative or uncertain.",
+    "LFT (mild 2 to 5x transaminase rise is typical) and rapid strep/throat culture if GAS co-infection suspected; HIV test when clinically appropriate."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Supportive care: rest, fluids, saltwater gargles, and paracetamol or ibuprofen for fever/sore throat.",
+    "No role for acyclovir/valacyclovir (ineffective clinically in immunocompetent IM) and no routine antibiotics.",
+    "Short course of corticosteroids ONLY for severe complications: impending upper airway obstruction from massive tonsils, severe autoimmune haemolytic anaemia, or severe thrombocytopenia (NOT for routine fatigue or sore throat).",
+    "Strict avoidance of contact sports, heavy weightlifting, and abdominal trauma for at least 3 to 4 weeks from symptom onset (and until splenomegaly fully resolves)."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Stridor, drooling, dysphagia to saliva, or impending airway obstruction (immediate admission for IV steroids and airway monitoring).",
+    "Left upper quadrant/left shoulder (Kehr sign) pain with dizziness/hypotension (surgical emergency, splenic rupture!).",
+    "Severe haemolytic anaemia, severe thrombocytopenia (<20,000/uL), neurological complications (GBS, encephalitis), or persistent lymphadenopathy >6 weeks."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Prescribing amoxicillin/amox-clav for teenage exudative pharyngitis with posterior cervical nodes and splenomegaly (triggers severe rash and mislabels patient as 'penicillin-allergic').",
+    "Prescribing routine oral steroids for uncomplicated IM (increases secondary infection and prolonged viral shedding).",
+    "Failing to warn patients against contact sports/gym for 3 to 4 weeks (splenic rupture is the leading fatal complication)."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Symptom relief",
+   "dose": "Paracetamol 500 to 1,000 mg PO q6 to 8h PRN (child 15 mg/kg/dose; caution if marked transaminitis) OR Ibuprofen 400 mg PO q8h PRN (child 10 mg/kg/dose)."
+  },
+  {
+   "name": "Impending airway obstruction ONLY",
+   "dose": "Prednisolone 40 to 60 mg PO OD (or Dexamethasone 8 to 10 mg IV / Methylprednisolone 1 mg/kg IV) x 3 to 5 days, then taper over 7 days."
+  },
+  {
+   "name": "If confirmed concurrent GAS pharyngitis",
+   "dose": "Azithromycin 500 mg Day 1 then 250 mg OD Days 2 to 5 OR Penicillin V 500 mg PO BID x 10 days (AVOID amoxicillin/ampicillin)."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Avoid ibuprofen in CKD; use paracetamol."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "Supportive care + paracetamol; EBV is not classically teratogenic."
+  }
+ ],
+ "sources": [
+  {
+   "org": "McGraw Hill",
+   "title": "Harrison's Principles of Internal Medicine, 21st edition",
+   "year": 2022,
+   "url": "https://accessmedicine.mhmedical.com/book.aspx?bookid=3095"
+  },
+  {
+   "org": "Elsevier",
+   "title": "Nelson Textbook of Pediatrics, 22nd edition",
+   "year": 2024,
+   "url": "https://shop.elsevier.com/books/nelson-textbook-of-pediatrics-2-volume-set/kliegman/978-0-323-88305-4"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ },
+ "figures": [
+  {
+   "id": "infectious-mononucleosis-fig1",
+   "type": "image",
+   "title": "Infectious Mononucleosis Clinical Features",
+   "src": "v1/kb/media/infectious-mononucleosis-fig1.webp",
+   "alt": "Illustration of exudative tonsillitis, posterior cervical lymphadenopathy, and splenomegaly alongside a blood smear showing an atypical Downey lymphocyte.",
+   "caption": "Diagram and blood smear showing tonsillar exudates, lymphadenopathy, splenomegaly, and Downey lymphocytes. Illustration: StewardMD original.",
+   "ar": 1.3333,
+   "credit": "StewardMD",
+   "licence": "StewardMD original"
+  }
+ ]
+}

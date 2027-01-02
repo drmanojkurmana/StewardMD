@@ -1,6 +1,7 @@
 {
   "id": "confluent_reticulated_papillomatosis",
   "name": "Confluent and reticulated papillomatosis (Gougerot-Carteaud)",
+  "hyTerms": ["disturbance of epidermal keratinisation","Dietzia papillomatosis","Malassezia","insulin resistance","obesity","hyperkeratosis","increased basal pigmentation","verrucous","confluent plaques","reticulate (net-like) pattern","upper trunk","intermammary","interscapular","pityriasis versicolor","oral minocycline","Potassium hydroxide microscopy","malignant acanthosis nigricans","Skin biopsy","metabolic syndrome","Wood's lamp examination","Darier disease","Epidermal naevus","Prurigo pigmentosa","Terra firma-forme dermatosis","Dowling-Degos disease","doxycycline","macrolide","azithromycin","clarithromycin","topical retinoids","keratolytics"],
   "aliases": [
     "Gougerot-Carteaud syndrome",
     "CARP",
@@ -108,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of confluent and reticulated papillomatosis (gougerot-carteaud)."
+    },
+    {
+      "id": "confluent_reticulated_papillomatosis-confluent-and-reticulated-papillomatosis-carp-gougerot-carteaud-total-management-aad-bad-iadvl",
+      "title": "Confluent and Reticulated Papillomatosis (CARP / Gougerot-Carteaud) Total Management (AAD / BAD / IADVL)",
+      "page": "/kb/pathways/confluent-and-reticulated-papillomatosis-carp-gougerot-carteaud-total-management-aad-bad-iadvl.html"
     }
   ],
   "tables": [
@@ -448,6 +454,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "confluent-reticulated-papillomatosis-fig1",
+      "type": "image",
+      "title": "CARP: Upper trunk lesions",
+      "src": "v1/kb/media/confluent-reticulated-papillomatosis-fig1.webp",
+      "alt": "Clinical image of confluent and reticulated papillomatosis (CARP) on the upper trunk, showing hyperpigmented, scaly papules forming confluent plaques centrally and a net-like pattern peripherally.",
+      "caption": "Hyperpigmented papules coalesce centrally, forming a reticulate pattern peripherally. Illustration: StewardMD original.",
+      "ar": 1.8349
     }
   ]
 }

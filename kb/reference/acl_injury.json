@@ -1,6 +1,7 @@
 {
   "id": "acl_injury",
   "name": "Anterior cruciate ligament injury",
+  "hyTerms": ["anterior cruciate ligament","anterior translation of the tibia","valgus-external rotation force","haemarthrosis","Lachman test","anterior drawer","pivot-shift","meniscal tears","collateral ligament injury","bone bruising","tendon graft","knee dislocation","popliteal artery","peroneal nerve","bucket-handle meniscal tear","Segond fracture","Posterior cruciate ligament injury","Patellar dislocation","Osteochondral fracture","tibial spine avulsion","Extensor mechanism rupture","Arthroscopic ligament reconstruction"],
   "aliases": [
     "ACL rupture",
     "ACL tear",
@@ -109,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of anterior cruciate ligament injury."
+    },
+    {
+      "id": "acl_injury-anterior-cruciate-ligament-acl-injury-total-management-aaos-boa-esska",
+      "title": "Anterior Cruciate Ligament (ACL) Injury Total Management (AAOS / BOA / ESSKA)",
+      "page": "/kb/pathways/anterior-cruciate-ligament-acl-injury-total-management-aaos-boa-esska.html"
     }
   ],
   "tables": [
@@ -466,6 +472,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "acl-injury-fig1",
+      "type": "image",
+      "title": "Anterior Cruciate Ligament Tear",
+      "src": "v1/kb/media/acl-injury-fig1.webp",
+      "alt": "Anterior knee joint illustration showing a torn anterior cruciate ligament, intact posterior cruciate ligament, and medial meniscus tear, accompanied by a sagittal knee MRI.",
+      "caption": "Knee anatomy illustration and sagittal MRI demonstrating torn anterior cruciate ligament. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

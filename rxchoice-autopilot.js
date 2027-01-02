@@ -48,7 +48,11 @@
       ".rxc-auto-brand{font:600 11.5px/1.25 -apple-system,BlinkMacSystemFont,system-ui;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#1d1d1f}" +
       ".rxc-auto-cost{font:600 10.5px -apple-system,BlinkMacSystemFont,system-ui;color:#1d1d1f;margin-top:2px}" +
       ".rxc-auto-note{padding:4px 2px;color:#86868b}" +
-      ".rxc-auto-badge{font:600 8px -apple-system,BlinkMacSystemFont,system-ui;color:#0071e3;margin-left:4px;background:rgba(0,113,227,.08);padding:1px 5px;border-radius:999px}";
+      ".rxc-auto-badge{font:600 8px -apple-system,BlinkMacSystemFont,system-ui;color:#0071e3;margin-left:4px;background:rgba(0,113,227,.08);padding:1px 5px;border-radius:999px}" +
+      ".rxc-auto-strs{display:flex;flex-direction:column;gap:6px;margin-top:4px}" +
+      ".rxc-auto-str-btn{min-height:44px;border:1px solid rgba(0,113,227,.35);background:#fafcff;color:#1d1d1f;border-radius:10px;padding:8px 10px;text-align:left;cursor:pointer;font:600 11.5px -apple-system,BlinkMacSystemFont,'SF Pro Text',system-ui;display:flex;align-items:center;justify-content:space-between;gap:8px}" +
+      ".rxc-auto-str-btn:focus-visible{outline:2px solid #0071e3;outline-offset:2px}" +
+      ".rxc-auto-str-sub{font:400 10px -apple-system,BlinkMacSystemFont,'SF Pro Text',system-ui;color:#86868b;white-space:nowrap}";
     document.head.appendChild(s);
   }
 
@@ -128,12 +132,12 @@
     }).catch(function () { return []; });
   }
 
-  function choose(row, prescribed, cands) {
+  function choose(row, prescribed, cands, strengthKey) {
     var rx = {};
     Object.keys(prescribed || {}).forEach(function (k) { rx[k] = prescribed[k]; });
     if (!rx.pack && rx.form) rx.pack = rx.form;
     rx.dose = row.dose; rx.freq = row.freq; rx.duration = row.duration;
-    return core().choose(rx, cands);
+    return core().choose(rx, cands, { strengthKey: strengthKey || null });
   }
 
   function card(category, o) {
@@ -146,7 +150,7 @@
       '<div class="rxc-auto-cost">' + (o.courseCost != null ? money(o.courseCost) + " / course" : (o.mrp != null ? money(o.mrp) : "Price unavailable")) + '</div></button>';
   }
 
-  function paint(row, result) {
+  function paint(row, result, ctx) {
     var old = row.line.querySelector(":scope > .rxc-auto");
     if (old) old.remove();
     // If prescription.js inline container is active on this line, do not double-render
@@ -156,6 +160,29 @@
       wrap.innerHTML = '<div class="rxc-auto-head"><span class="rxc-auto-title">RxChoice™</span><span class="rxc-auto-status">No database match</span></div>' +
         '<div class="rxc-auto-note">Pick a database brand first. RxChoice will populate validated alternatives automatically.</div>';
       row.line.appendChild(wrap); return;
+    }
+    if (result.needsStrength) {
+      var groups = result.strengthGroups || [];
+      var btns = "";
+      groups.forEach(function (g, gi) {
+        var sub = g.count + (g.count === 1 ? " product" : " products");
+        if (g.minCourseCost != null) sub += " · from " + money(g.minCourseCost) + " / course";
+        btns += '<button type="button" class="rxc-auto-str-btn" data-rxc-str="' + gi + '">' +
+          '<span>' + esc(g.label) + '</span><span class="rxc-auto-str-sub">' + esc(sub) + "</span></button>";
+      });
+      wrap.innerHTML = '<div class="rxc-auto-head"><span class="rxc-auto-title">RxChoice™</span><span class="rxc-auto-status">Strength not stated</span></div>' +
+        '<div class="rxc-auto-note">' + esc((result.prescribed && result.prescribed.brand) || "This brand") + " states no strength" +
+        (groups.length ? ". Tap the strength you prescribed to compare products at that strength." : ", and no product states a strength for this combination. Your prescription is unchanged.") + "</div>" +
+        (groups.length ? '<div class="rxc-auto-strs">' + btns + "</div>" : "");
+      row.line.appendChild(wrap);
+      Array.from(wrap.querySelectorAll("[data-rxc-str]")).forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var g = groups[parseInt(btn.getAttribute("data-rxc-str"), 10)];
+          if (!g || !ctx || !ctx.prescribed) return;
+          paint(row, choose(row, ctx.prescribed, ctx.cands, g.key), ctx);
+        });
+      });
+      return;
     }
     if (result.blocked) {
       wrap.innerHTML = '<div class="rxc-auto-head"><span class="rxc-auto-title">RxChoice™</span><span class="rxc-auto-status">Original prescription retained</span></div>' +
@@ -203,7 +230,7 @@
         if (!prescribed) { paint(r, null); return; }
         return candidates(prescribed.composition).then(function (cands) {
           if (mySeq !== seq) return;
-          paint(r, choose(r, prescribed, cands));
+          paint(r, choose(r, prescribed, cands), { prescribed: prescribed, cands: cands });
         });
       }).catch(function () { if (mySeq === seq) paint(r, null); });
     });

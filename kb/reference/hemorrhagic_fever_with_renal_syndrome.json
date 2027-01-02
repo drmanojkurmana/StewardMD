@@ -1,6 +1,7 @@
 {
   "id": "hemorrhagic_fever_with_renal_syndrome",
   "name": "Haemorrhagic fever with renal syndrome",
+  "hyTerms": ["Old World hantaviruses","Hantaan","Dobrava","Puumala","nephropathia epidemica","aerosolised rodent excreta","vascular permeability","plasma leakage","renal microvasculature","polyuric recovery phase","convalescent phases","acute kidney injury","proteinuria","haematuria","Thrombocytopenia","elevated haematocrit","conjunctival haemorrhage","petechiae","lumbar and abdominal pain","transient myopia","ribavirin","hantavirus serology","RT-PCR","enlarged, oedematous kidneys","Leptospirosis","disseminated intravascular coagulation"],
   "aliases": [
     "HFRS",
     "Old World hantavirus infection",
@@ -110,6 +111,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of haemorrhagic fever with renal syndrome."
+    },
+    {
+      "id": "hemorrhagic_fever_with_renal_syndrome-hantavirus-cardiopulmonary-syndrome-hcps-hfrs-total-management-cdc-who-ecdc",
+      "title": "Hantavirus Cardiopulmonary Syndrome (HCPS) & HFRS Total Management (CDC / WHO / ECDC)",
+      "page": "/kb/pathways/hantavirus-cardiopulmonary-syndrome-hcps-hfrs-total-management-cdc-who-ecdc.html"
     }
   ],
   "tables": [
@@ -157,11 +163,6 @@
       "id": "c1",
       "label": "Mandell, Douglas, and Bennett's Principles and Practice of Infectious Diseases / WHO guidance",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 196-4",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -519,7 +520,7 @@
           "cite": "c2"
         }
       ],
-      "footnote": "Source footnote (a) on the Rift Valley fever case-infection ratio is not shown."
+      "footnote": "Reference footnote (a) on the Rift Valley fever case-infection ratio is not shown."
     }
   ],
   "flowcharts": [
@@ -652,6 +653,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "hemorrhagic-fever-with-renal-syndrome-fig1",
+      "type": "image",
+      "title": "Renal Pathology in Hemorrhagic Fever",
+      "src": "v1/kb/media/hemorrhagic-fever-with-renal-syndrome-fig1.webp",
+      "alt": "Medical illustration showing gross kidney pathology with a swollen pale cortex, hemorrhagic medullary pyramids, and subcapsular petechiae, alongside an inset depicting endothelial injury and capillary plasma extravasation.",
+      "caption": "Enlarged kidney showing pale cortex, congested hemorrhagic medulla, and endothelial plasma leak. Illustration: StewardMD original.",
+      "ar": 1.7921
     }
   ]
 }

@@ -1,6 +1,7 @@
 {
   "id": "rosette_forming_glioneuronal_tumor",
   "name": "Rosette-forming glioneuronal tumour",
+  "hyTerms": ["neuronal and glial differentiation","fourth ventricle","pineal region","aqueduct","biphasic architecture","neurocytic rosettes","perivascular pseudorosettes","pilocytic astrocytoma","synaptophysin","FGFR1","PIK3CA","NF1","CNS WHO grade 1","posterior fossa","ataxia","hydrocephalus","Obstructive hydrocephalus","raised intracranial pressure","ependymoma","Central neurocytoma","Medulloblastoma","Dysembryoplastic neuroepithelial tumour","gross total resection","endoscopic third ventriculostomy","ventriculoperitoneal shunting","Adjuvant radiotherapy","FGFR-targeted therapy"],
   "aliases": [
     "RGNT",
     "rosette-forming glioneuronal tumour",
@@ -115,6 +116,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of rosette-forming glioneuronal tumour."
+    },
+    {
+      "id": "rosette_forming_glioneuronal_tumor-rosette-forming-glioneuronal-tumour-rgnt-total-management-who-cns5-nccn-cns-2025-2026-eano",
+      "title": "Rosette-Forming Glioneuronal Tumour (RGNT) Total Management (WHO CNS5 / NCCN CNS 2025/2026 / EANO)",
+      "page": "/kb/pathways/rosette-forming-glioneuronal-tumour-rgnt-total-management-who-cns5-nccn-cns-2025-2026-eano.html"
     }
   ],
   "tables": [
@@ -361,6 +367,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "rosette-forming-glioneuronal-tumor-fig1",
+      "type": "image",
+      "title": "Rosette-Forming Glioneuronal Tumor",
+      "src": "v1/kb/media/rosette-forming-glioneuronal-tumor-fig1.webp",
+      "alt": "Sagittal brain diagram displaying a fourth ventricle tumor causing obstructive hydrocephalus, accompanied by a histological section demonstrating neurocytic rosettes and a pilocytic glial component.",
+      "caption": "Fourth ventricle tumor causing hydrocephalus with neurocytic rosettes on histology. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

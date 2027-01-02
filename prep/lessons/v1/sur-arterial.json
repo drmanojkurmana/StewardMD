@@ -43,6 +43,17 @@
    }
   },
   {
+   "tx": "This figure traces the leg **arteries** from aorta to tibial branches and marks where plaque stenoses cluster. Flow bands run from normal through claudication to severe ischaemia, matching the Fontaine march from exertional pain through rest pain to tissue loss. The six Ps flag **acute limb ischaemia**, and a femoropopliteal graft with reversed saphenous vein shows how inflow is restored around a blocked segment.",
+   "say": "Follow the arterial tree downward and note each stenosis site. Read the flow bands and place a claudicant, a rest pain patient and a gangrene patient on the Fontaine march. Recite the six Ps and pick which two signal immediately threatened tissue. Finish at the bypass panel and explain why autologous vein is the preferred conduit.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/sur-arterial-fig1.webp",
+    "alt": "Lower limb arterial tree with atherosclerotic stenosis sites, flow bands, Fontaine stages, the six Ps of acute ischaemia and femoropopliteal bypass graft.",
+    "caption": "Peripheral arterial disease: sites, flow bands, Fontaine stages, six Ps and bypass.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "The ankle-brachial index represents the cornerstone non-invasive diagnostic **modality** for evaluating lower extremity arterial perfusion. A resting index between 0.9 and 1.3 is normal, while values between 0.5 and 0.8 reflect moderate claudication. An index below 0.5 indicates severe ischemia, and ankle pressure under fifty millimeters of mercury signifies critical ischemia. In diabetic patients with heavily calcified, non-compressible tibial vessels yielding false values above 1.4, the toe-brachial index accurately measures microvascular perfusion.",
    "say": "The ankle-brachial index is the primary non-invasive test for lower limb ischemia. An index between 0.9 and 1.3 is normal, while values below 0.5 signify severe ischemia. Toe-brachial index is used when arteries are calcified and non-compressible.",
    "vis": {
@@ -116,6 +127,17 @@
    }
   },
   {
+   "tx": "Sudden embolic occlusion at the **femoral bifurcation** produces **acute limb ischaemia**, often from atrial fibrillation without prior collaterals. The angiogram shows the classic abrupt contrast cutoff with no tapering. Learn the **six Ps** displayed on the image, noting that paresthesia and paralysis mark threatened tissue. Heparin comes first to halt propagation, then Fogarty balloon embolectomy restores inflow.",
+   "say": "Sudden embolus lodging at the femoral bifurcation causes acute limb ischaemia, often arising from atrial fibrillation without prior collaterals. The angiogram shows an abrupt contrast cutoff with no tapering. Learn the six Ps on the image, remembering that paresthesia and paralysis signal threatened tissue. Give heparin first to stop clot spread, then remove the embolus with Fogarty balloon embolectomy.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/sur-arterial-gen1.webp",
+    "alt": "Lower limb angiogram shows abrupt femoral contrast cutoff beside a Fogarty balloon embolectomy inset with the six Ps listed.",
+    "caption": "Abrupt femoral cutoff treated by balloon embolectomy after heparin, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Emergency management of acute limb ischemia mandates immediate intravenous heparin anticoagulation to prevent propagating thrombus **formation**. Catheter-directed balloon thromboembolectomy using a Fogarty catheter rapidly restores arterial inflow. Post-reperfusion syndrome with severe muscle swelling mandates immediate prophylactic four-compartment calf fasciotomy to prevent myonecrosis. Chronic critical limb ischemia is managed by endovascular angioplasty or surgical bypass, where the reversed or in situ autologous great saphenous vein provides superior long-term patency.",
    "say": "Acute limb ischemia requires immediate heparinization and emergency Fogarty balloon embolectomy. Reperfusion swelling mandates four-compartment calf fasciotomy. Chronic critical ischemia is treated with endovascular angioplasty or autologous saphenous vein bypass.",
    "vis": {
@@ -136,6 +158,51 @@
       "Requires catheter thrombolysis or surgical bypass"
      ]
     }
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Peripheral arterial disease uses Fontaine stages. Stage two is claudication, stage three rest pain, and stage four tissue loss. Ankle-brachial index 0.9 to 1.3 is normal. Below 0.5 is severe. The six Ps mark acute ischaemia. Paresthesia and paralysis mean threatened limb. Emboli lodge at the femoral bifurcation. Give heparin, then do Fogarty embolectomy. Reperfusion swelling needs four compartment fasciotomy.",
+   "say": "High-yield for the exam: Peripheral arterial disease uses Fontaine stages. Stage two is claudication, stage three rest pain, and stage four tissue loss. Ankle-brachial index 0.9 to 1.3 is normal. Below 0.5 is severe. The six Ps mark acute ischaemia. Paresthesia and paralysis mean threatened limb. Emboli lodge at the femoral bifurcation. Give heparin, then do Fogarty embolectomy. Reperfusion swelling needs four compartment fasciotomy.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Stage two",
+      "Claudication"
+     ],
+     [
+      "Stage three",
+      "Rest pain"
+     ],
+     [
+      "Stage four",
+      "Ulcer or gangrene"
+     ],
+     [
+      "Normal ABI",
+      "0.9 to 1.3"
+     ],
+     [
+      "Severe ABI",
+      "Below 0.5"
+     ],
+     [
+      "Threatened signs",
+      "Paresthesia and paralysis"
+     ],
+     [
+      "Embolus lodge",
+      "Femoral bifurcation"
+     ],
+     [
+      "After flow returns",
+      "Four compartment fasciotomy"
+     ]
+    ]
    }
   }
  ],

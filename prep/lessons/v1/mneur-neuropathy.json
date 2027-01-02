@@ -45,6 +45,17 @@
    }
   },
   {
+   "tx": "The left panel shows clear spinal fluid with high protein but normal cell count, termed **albuminocytological dissociation**. The right panel shows **macrophages** stripping myelin from an intact **axon** after recent gut infection. That pairing explains ascending weakness with lost reflexes. Confirm the pattern early, then treat with immunoglobulin or plasma exchange while watching breathing.",
+   "say": "The left side shows spinal fluid analysis with raised protein and normal white cells, called albuminocytological dissociation. The right side shows macrophages causing segmental demyelination around an intact axon after Campylobacter gut infection. The pattern fits acute ascending weakness with reduced reflexes, treated with immunoglobulin or plasma exchange while vital capacity is watched closely.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/mneur-neuropathy-gen1.webp",
+    "alt": "The image shows high protein with normal cells in spinal fluid beside macrophage nerve demyelination.",
+    "caption": "Dissociated spinal fluid with demyelination after gut infection. Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "**Multifocal motor neuropathy** is a predominantly motor, asymmetric neuropathy with conduction block at non-entrapment sites, often with anti-GM1 IgM antibodies. Sensation is spared. Corticosteroids can worsen weakness, so long-term **intravenous immunoglobulin** is the mainstay. **Anti-MAG neuropathy** is a distinct chronic demyelinating disorder with IgM paraprotein and distal sensory ataxia.",
    "say": "Multifocal motor neuropathy is a predominantly motor, asymmetric neuropathy with conduction block at non-entrapment sites, often with anti-GM1 IgM antibodies. Sensation is spared. Corticosteroids can worsen weakness, so long-term intravenous immunoglobulin is the mainstay. Anti-MAG neuropathy is a distinct chronic demyelinating disorder with IgM paraprotein and distal sensory ataxia.",
    "vis": {
@@ -89,6 +100,51 @@
    "tx": "**Statin myopathy** ranges from myalgia to rhabdomyolysis. Stop the statin and check CK, renal function and thyroid function, giving IV fluids if myoglobinuria is present. Persistent weakness or raised CK after withdrawal suggests **anti-HMGCR antibody** myopathy, which needs specialist review and immunosuppression. **Inclusion body myositis** is an older-age myopathy with rimmed vacuoles that responds poorly to immunosuppression, so rehabilitation is central.",
    "say": "Statin myopathy ranges from myalgia to rhabdomyolysis. Stop the statin and check creatine kinase, renal function and thyroid function, giving intravenous fluids if myoglobinuria is present. Persistent weakness or raised creatine kinase after withdrawal suggests anti-HMGCR antibody myopathy, which needs specialist review and immunosuppression. Inclusion body myositis is an older-age myopathy with rimmed vacuoles that responds poorly to immunosuppression, so rehabilitation is central.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: **Guillain-Barre** gives ascending weakness, lost reflexes, and albuminocytological dissociation: high CSF protein with a normal white cell count. Treat with IVIG or plasma exchange and watch vital capacity. Myasthenia is postsynaptic, fatigable, and ocular, with acetylcholine receptor antibodies and possible thymoma. Lambert-Eaton is presynaptic, improves after brief effort, and is usually small cell lung cancer. Multifocal motor neuropathy spares sensation. Steroids can worsen it, so use long-term immunoglobulin.",
+   "say": "High-yield for the exam: Guillain-Barre gives ascending weakness, lost reflexes, and albuminocytological dissociation: high CSF protein with a normal white cell count. Treat with IVIG or plasma exchange and watch vital capacity. Myasthenia is postsynaptic, fatigable, and ocular, with acetylcholine receptor antibodies and possible thymoma. Lambert-Eaton is presynaptic, improves after brief effort, and is usually small cell lung cancer. Multifocal motor neuropathy spares sensation. Steroids can worsen it, so use long-term immunoglobulin.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Guillain-Barre CSF",
+      "High protein, normal white cells"
+     ],
+     [
+      "Guillain-Barre treatment",
+      "IVIG or plasma exchange"
+     ],
+     [
+      "Breathing risk",
+      "Monitor vital capacity closely"
+     ],
+     [
+      "Multifocal motor neuropathy",
+      "Asymmetric motor, sensation spared"
+     ],
+     [
+      "Steroids in that neuropathy",
+      "Can worsen the weakness"
+     ],
+     [
+      "Myasthenia",
+      "Postsynaptic, fatigable, often ocular"
+     ],
+     [
+      "Thymoma",
+      "Image the chest in myasthenia"
+     ],
+     [
+      "Lambert-Eaton",
+      "Improves with effort, often lung cancer"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [],

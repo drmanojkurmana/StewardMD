@@ -3,7 +3,7 @@
  "module": "der-connective-tissue",
  "subject": "dermatology",
  "title": "Connective tissue dermatoses: lupus erythematosus, dermatomyositis, systemic sclerosis, localized scleroderma",
- "minutes": 7,
+ "minutes": 5,
  "steps": [
   {
    "tx": "**Cutaneous lupus erythematosus** is classified into acute, subacute, and chronic subtypes. Acute cutaneous lupus presents as a transient, sun-induced **malar butterfly rash** over the nasal bridge and malar eminences, characteristically sparing the nasolabial folds. Subacute cutaneous lupus features annular polycyclic or papulosquamous plaques linked to anti-Ro/SSA antibodies, resolving without scarring.",
@@ -73,6 +73,17 @@
    }
   },
   {
+   "tx": "Both hands carry violaceous scaly papules over the knuckle joints, with lichenoid scale marked on the finger joints. These are **Gottron papules**, the hallmark of **dermatomyositis**, an autoimmune muscle disease often announced by its skin signs before **proximal weakness** appears. Unlike lupus rash, they sit directly over the **joint lines**.",
+   "say": "Violaceous scaly papules cap the knuckle joints of both hands. These Gottron papules are pathognomonic of dermatomyositis and often precede muscle weakness, so spotting them should prompt assessment of proximal strength and malignancy risk.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/der-connective-tissue-gen1.webp",
+    "alt": "Both dorsal hands show violaceous scaly papules over the metacarpophalangeal and finger joints.",
+    "caption": "Knuckle papules mark dermatomyositis skin disease Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "**Systemic sclerosis** displays characteristic cutaneous sclerosis driven by excessive fibroblast collagen deposition. Limited cutaneous systemic sclerosis (CREST syndrome) manifests with calcinosis, Raynaud phenomenon, oesophageal dysmotility, sclerodactyly (tight skin distal to elbows and knees), and telangiectasia, linked to anti-centromere antibodies. Diffuse disease features proximal trunk sclerosis and anti-Scl-70 antibodies.",
    "say": "Systemic sclerosis causes skin tightening and sclerodactyly, divided into limited CREST syndrome and diffuse truncal disease.",
    "vis": {
@@ -110,6 +121,47 @@
    "tx": "**Morphea (localized scleroderma)** is an isolated autoimmune fibrosing disorder confined to the skin and subcutaneous tissues without systemic organ sclerosis or Raynaud phenomenon. Lesions begin as erythematous violaceous expanding plaques that evolve into ivory-white sclerotic plaques with an active violaceous 'lilac ring' border, eventually resolving with subcutaneous atrophy.",
    "say": "Morphea is localized cutaneous sclerosis with ivory-white plaques and a lilac border, sparing internal organs.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Acute cutaneous lupus spares the nasolabial folds, while discoid lupus shows follicular plugging and scarring alopecia. Dermatomyositis shows heliotrope rash and Gottron papules over the knuckles. Limited systemic sclerosis is CREST with anti centromere antibodies, and diffuse disease carries anti Scl 70. Morphea shows a lilac ring and never causes Raynaud phenomenon.",
+   "say": "Acute cutaneous lupus spares the nasolabial folds, while discoid lupus shows follicular plugging and scarring alopecia. Dermatomyositis shows heliotrope rash and Gottron papules over the knuckles. Limited systemic sclerosis is CREST with anti centromere antibodies, and diffuse disease carries anti Scl 70. Morphea shows a lilac ring and never causes Raynaud phenomenon.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Acute lupus rash trap",
+      "Malar rash characteristically spares nasolabial folds"
+     ],
+     [
+      "Discoid lupus signs",
+      "Follicular plugging, carpet tack sign, scarring alopecia"
+     ],
+     [
+      "Subacute lupus antibody",
+      "Annular plaques linked to anti Ro SSA"
+     ],
+     [
+      "Dermatomyositis eye sign",
+      "Heliotrope violaceous rash with periorbital oedema"
+     ],
+     [
+      "Gottron papules site",
+      "Violaceous papules over dorsal knuckle joints"
+     ],
+     [
+      "Limited sclerosis antibody",
+      "CREST syndrome linked to anti centromere antibody"
+     ],
+     [
+      "Morphea active border",
+      "Ivory plaque with violaceous lilac ring border"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [],

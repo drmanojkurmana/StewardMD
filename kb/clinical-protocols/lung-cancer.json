@@ -1,0 +1,121 @@
+{
+ "id": "lung-cancer",
+ "title": "Lung cancer",
+ "subject": "respiratory",
+ "population": "Adults",
+ "basis": "international",
+ "aliases": [
+  "Lung cancer",
+  "Bronchogenic carcinoma",
+  "NSCLC",
+  "SCLC",
+  "Non-small cell lung cancer",
+  "Small cell lung cancer"
+ ],
+ "summary": "Never start antitubercular therapy empirically for a suspicious lung mass, obtain adequate core tissue biopsy for BOTH histology (NSCLC vs SCLC) and mandatory molecular biomarker testing (EGFR, ALK, ROS1, PD-L1, etc.) alongside complete PET-CT and brain MRI staging before oncology MDT treatment.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "New or changing cough >3 weeks, haemoptysis, unexplained weight loss, dyspnoea, chest/shoulder pain (Pancoast tumour), or hoarseness (recurrent laryngeal nerve palsy).",
+    "Red-flag emergencies: superior vena cava obstruction (facial/arm swelling, dilated chest veins), spinal cord compression, hypercalcaemia, SIADH, or massive haemoptysis.",
+    "In India, adenocarcinoma in never-smokers (high EGFR mutation rate ~25 to 35%) is common alongside smoking-related squamous and small-cell lung cancer."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Screen immediately for oncologic emergencies: SVC obstruction, stridor/central airway obstruction, cord compression, cardiac tamponade, or severe hypercalcaemia (corrected Ca >12 to 14 mg/dL).",
+    "Order contrast-enhanced CT chest + upper abdomen (adrenals/liver) promptly for any suspicious CXR mass, unresolving pneumonia (>6 wk), or haemoptysis.",
+    "Arrange image-guided core needle biopsy or EBUS-TBNA (NOT just sputum cytology/FNAC alone) so sufficient tissue is banked for IHC and comprehensive molecular profiling.",
+    "Assess ECOG performance status and counsel smoking cessation."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Contrast CT chest/abdomen, whole-body FDG PET-CT, and contrast MRI brain (mandatory in Stage II to IV NSCLC and all SCLC).",
+    "Core biopsy / EBUS-TBNA histopathology + IHC (TTF-1, p40, synaptophysin) to classify NSCLC (adenocarcinoma vs squamous) vs SCLC.",
+    "Mandatory molecular testing in advanced/resectable non-squamous NSCLC (and non-smoking squamous): EGFR, ALK, ROS1, BRAF V600E, KRAS G12C, RET, MET exon 14, NTRK, HER2, and PD-L1 TPS.",
+    "Baseline CBC, RFT, LFT, serum Ca, LDH, and spirometry/DLCO (if surgical resection planned)."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Stage I to IIIA resectable NSCLC: Surgical lobectomy + mediastinal lymph node dissection (or SBRT if medically inoperable), with neoadjuvant/adjuvant chemo-immunotherapy or adjuvant osimertinib (EGFR+) / alectinib (ALK+).",
+    "Unresectable Stage III NSCLC: Concurrent platinum-based chemoradiation followed by consolidation durvalumab (or osimertinib if EGFR+).",
+    "Stage IV NSCLC: Driver-mutation positive -> 1st-line oral targeted TKI (osimertinib for EGFR, alectinib/lorlatinib for ALK); Driver-negative -> immunotherapy (pembrolizumab) +/- platinum-doublet chemotherapy based on PD-L1.",
+    "SCLC: Limited-stage -> concurrent cisplatin/etoposide + thoracic RT + consolidation durvalumab; Extensive-stage -> carboplatin/etoposide + atezolizumab or durvalumab.",
+    "Early palliative care integration improves both quality of life and overall survival."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Immediate hospital admission for SVC obstruction, massive haemoptysis, stridor, spinal cord compression, symptomatic brain metastases, or severe hypercalcaemia/SIADH.",
+    "Urgent multidisciplinary thoracic oncology referral for all suspected or confirmed lung cancers."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Treating a persistent lung mass or non-resolving pneumonia in a smoker with empiric ATT for months (the #1 cause of delayed lung cancer diagnosis in India).",
+    "Starting chemotherapy in metastatic lung adenocarcinoma BEFORE EGFR/ALK/ROS1 molecular test results return.",
+    "Doing only a tiny FNAC smear that exhausts the sample and leaves no tissue for molecular profiling."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "EGFR-mutant NSCLC (1st-line)",
+   "dose": "Osimertinib 80 mg PO OD (or Gefitinib 250 mg PO OD / Erlotinib 150 mg PO OD where cost-constrained in India)."
+  },
+  {
+   "name": "ALK-rearranged NSCLC (1st-line)",
+   "dose": "Alectinib 600 mg PO BID with food (or Lorlatinib 100 mg PO OD / Crizotinib 250 mg PO BID)."
+  },
+  {
+   "name": "Driver-negative NSCLC (oncology specialist)",
+   "dose": "Pembrolizumab 200 mg IV q3wk +/- Carboplatin (AUC 5 to 6) + Pemetrexed 500 mg/m2 (non-squamous, with folic acid + B12 + dexamethasone) or Paclitaxel 175 to 200 mg/m2 (squamous)."
+  },
+  {
+   "name": "SCLC (oncology specialist)",
+   "dose": "Carboplatin AUC 5 Day 1 + Etoposide 100 mg/m2 IV Days 1 to 3 q21d + Atezolizumab 1,200 mg IV q21d."
+  },
+  {
+   "name": "Acute symptom relief",
+   "dose": "Dexamethasone 8 to 16 mg/day IV/PO for brain metastases with oedema or SVC obstruction; Morphine IR for cancer pain/dyspnoea."
+  },
+  {
+   "name": "Child dose",
+   "dose": "Extremely rare in children (refer pediatric oncology)."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Substitute carboplatin (Calvert formula) for cisplatin if CrCl <60 mL/min; avoid pemetrexed if CrCl <45 mL/min; osimertinib/alectinib need no adjustment down to CrCl 15 to 30."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "Systemic TKIs, immunotherapy, and cytotoxic chemotherapy are teratogenic (especially 1st trimester), manage via high-risk cardio/onco-obstetrics MDT."
+  }
+ ],
+ "sources": [
+  {
+   "org": "NCCN",
+   "title": "Non-Small Cell Lung Cancer, Version 4.2024, NCCN Clinical Practice Guidelines in Oncology",
+   "year": 2024,
+   "url": "https://doi.org/10.6004/jnccn.2204.0023"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

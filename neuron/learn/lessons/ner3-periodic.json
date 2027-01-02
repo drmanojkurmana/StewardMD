@@ -1,0 +1,177 @@
+{
+ "id": "ner3-periodic",
+ "unit": "ner3",
+ "level": "resident",
+ "minutes": 7,
+ "review": {
+  "status": "ai_drafted",
+  "verify": [
+   "Uses facts of ACNS 2021 critical care terminology in original wording; cites Hirsch et al., PMID 33475321."
+  ]
+ },
+ "competencies": [],
+ "title": {
+  "en": "Periodic discharges and the ICU continuum",
+  "hi": "Periodic discharges और ICU continuum"
+ },
+ "idea": {
+  "en": "ACNS 2021 splits repeating patterns by where they sit (lateralised or generalised) and how fast or evolving they run.",
+  "hi": "ACNS 2021 दोहराते patterns को उनकी जगह (lateralised या generalised) और गति या बदलाव के आधार पर बाँटता है।"
+ },
+ "see": {
+  "diagram": "diagrams/ner3-periodic.svg",
+  "w": 320,
+  "h": 300,
+  "alt": {
+   "en": "Three stacked repeating waveforms: left-sided LPDs, bilateral GPDs, and blunt triphasic waves with a front-to-back lag.",
+   "hi": "तीन ऊपर-नीचे दोहराते patterns: बाईं ओर LPDs, दोनों ओर GPDs और आगे से पीछे देरी वाली triphasic waves।"
+  },
+  "caption": {
+   "en": "All three are periodic, meaning a clear gap separates each repeating complex.",
+   "hi": "ये तीनों periodic हैं, यानी हर दोहराती तरंग के बीच साफ़ अंतराल होता है।"
+  },
+  "credit": "Original drawing, Neûron (MAIKNOWLEDGE LLP)",
+  "hotspots": [
+   {
+    "x": 0.35,
+    "y": 0.09,
+    "label": {
+     "en": "LPDs (one hemisphere)",
+     "hi": "LPDs (एक hemisphere)"
+    },
+    "note": {
+     "en": "Acute focal injury such as HSV encephalitis, stroke or abscess. High seizure risk.",
+     "hi": "नई एक तरफ़ की चोट जैसे HSV encephalitis, स्ट्रोक या फोड़ा। दौरों का ज़्यादा खतरा।"
+    }
+   },
+   {
+    "x": 0.35,
+    "y": 0.413,
+    "label": {
+     "en": "GPDs (both sides)",
+     "hi": "GPDs (दोनों ओर)"
+    },
+    "note": {
+     "en": "Diffuse hypoxic, septic, toxic or metabolic insult on an attenuated or slow background.",
+     "hi": "दबी या धीमी पृष्ठभूमि पर गंभीर hypoxia, sepsis, toxin या metabolic चोट।"
+    }
+   },
+   {
+    "x": 0.35,
+    "y": 0.733,
+    "label": {
+     "en": "Triphasic morphology",
+     "hi": "Triphasic आकृति"
+    },
+    "note": {
+     "en": "Blunt three-phase GPDs with front-to-back lag; metabolic causes lead, though NCSE can look identical.",
+     "hi": "आगे से पीछे देरी वाली तीन हिस्सों की कुंद तरंगें; मुख्यतः metabolic पर NCSE भी ऐसी दिख सकती है।"
+    }
+   }
+  ]
+ },
+ "why": {
+  "steps": [
+   {
+    "en": "Start with the ACNS 2021 first term: LPDs sit on one side (or clearly dominate one side); GPDs involve both hemispheres symmetrically.",
+    "hi": "ACNS 2021 के पहले शब्द से शुरू करें: LPDs एक ओर रहते हैं; GPDs दोनों hemispheres में बराबर होते हैं।"
+   },
+   {
+    "en": "A periodic pattern has a clear interdischarge interval between complexes, unlike a continuous sinusoidal rhythmic pattern.",
+    "hi": "periodic pattern में दो तरंगों के बीच साफ़ अंतराल होता है, जबकि rhythmic pattern लगातार चलता है।"
+   },
+   {
+    "en": "Use the 2.5 Hz benchmark: periodic discharges above 2.5 Hz for 10 seconds (or evolving clearly in rate, shape or spread) count as an electrographic seizure. Patterns above 1 and up to 2.5 Hz sit on the ictal-interictal continuum.",
+    "hi": "2.5 Hz का मानक देखें: 10 सेकंड के लिए 2.5 Hz से तेज़ या साफ़ बदलती गतिविधि electrographic दौरा है। 1 Hz से तेज़ और 2.5 Hz तक के patterns ictal-interictal continuum पर हैं।"
+   },
+   {
+    "en": "Triphasic waves are blunt three-phase GPDs with an anterior-to-posterior lag. They suggest metabolic encephalopathy, yet ACNS 2021 warns they overlap with non-convulsive status.",
+    "hi": "triphasic waves आगे से पीछे देरी वाले कुंद GPDs हैं। ये metabolic encephalopathy सुझाती हैं, पर ACNS 2021 बताता है कि ये non-convulsive status जैसी भी हो सकती हैं।"
+   }
+  ],
+  "analogy": {
+   "en": "Slow periodic discharges at 1 Hz are warning beacons around a damaged patch. Faster than 2.5 Hz or evolving, the beacon turns into an active alarm.",
+   "hi": "1 Hz के धीमे periodic discharges घायल जगह के चेतावनी संकेत हैं। 2.5 Hz से तेज़ होने या बदलने पर यही सक्रिय अलार्म बन जाता है।"
+  }
+ },
+ "spot": [
+  {
+   "en": "Fever, altered behaviour and left temporal LPDs mean urgent evaluation and empirical coverage for HSV encephalitis.",
+   "hi": "बुखार, बदले व्यवहार और बाएँ temporal LPDs का मतलब तुरंत HSV encephalitis की जाँच और इलाज है।"
+  },
+  {
+   "en": "Do not assume triphasic waves always equal liver failure; always check renal function, drugs and possible NCSE.",
+   "hi": "triphasic waves को केवल लिवर फेल न मानें; किडनी, दवाएँ और संभव NCSE भी देखें।"
+  }
+ ],
+ "todo": [
+  {
+   "en": "Compare patients 16, 17 and 18 in the EEG Lab side by side and spot which one has the front-to-back lag.",
+   "hi": "EEG Lab में मरीज़ 16, 17 और 18 की तुलना करें और देखें कि किसमें आगे से पीछे देरी है।"
+  }
+ ],
+ "remember": {
+  "en": "LPDs = one-sided acute injury. GPDs = diffuse insult. Above 2.5 Hz or evolving = seizure.",
+  "hi": "LPDs = एक तरफ़ नई चोट। GPDs = फैला हुआ नुकसान। 2.5 Hz से तेज़ या बदलता = दौरा।"
+ },
+ "check": [
+  {
+   "q": {
+    "en": "A febrile, confused patient has 1 Hz periodic sharp discharges strictly over the left hemisphere. What do you think of first?",
+    "hi": "बुखार और भ्रम वाले मरीज़ में केवल बाईं ओर 1 Hz के periodic sharp discharges हैं। पहले क्या सोचेंगे?"
+   },
+   "o": [
+    {
+     "en": "Normal stage N2 sleep",
+     "hi": "सामान्य stage N2 नींद"
+    },
+    {
+     "en": "Acute focal brain injury such as HSV encephalitis, stroke or abscess (LPDs)",
+     "hi": "नई एक तरफ़ की दिमागी चोट जैसे HSV encephalitis, स्ट्रोक या फोड़ा (LPDs)"
+    },
+    {
+     "en": "Childhood absence epilepsy",
+     "hi": "childhood absence epilepsy"
+    }
+   ],
+   "a": 1,
+   "why": {
+    "en": "LPDs indicate acute focal cortical injury and carry a high risk of seizures.",
+    "hi": "LPDs नई स्थानीय दिमागी चोट और दौरों का उच्च जोखिम दिखाते हैं।"
+   }
+  },
+  {
+   "q": {
+    "en": "Under ACNS 2021 terminology, how are classic triphasic waves classified?",
+    "hi": "ACNS 2021 में पारंपरिक triphasic waves को कैसे वर्गीकृत किया जाता है?"
+   },
+   "o": [
+    {
+     "en": "Normal posterior alpha variant",
+     "hi": "सामान्य पिछला alpha variant"
+    },
+    {
+     "en": "Electrode pop artefacts",
+     "hi": "electrode pop artefacts"
+    },
+    {
+     "en": "Generalised periodic discharges (GPDs) with triphasic morphology",
+     "hi": "triphasic आकृति वाले generalised periodic discharges (GPDs)"
+    }
+   ],
+   "a": 2,
+   "why": {
+    "en": "ACNS 2021 describes them descriptively as GPDs with triphasic morphology rather than implying one sole cause.",
+    "hi": "ACNS 2021 इन्हें किसी एक कारण से बांधने के बजाय triphasic आकृति वाले GPDs के रूप में लिखता है।"
+   }
+  }
+ ],
+ "test": {
+  "clinic": "eeg"
+ },
+ "glossary": [],
+ "sources": [
+  "ACNS Standardized Critical Care EEG Terminology: 2021 Version. Hirsch LJ et al., J Clin Neurophysiol 2021, https://pubmed.ncbi.nlm.nih.gov/33475321/",
+  "EEG Abnormal Waveforms. StatPearls, NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK557655/"
+ ]
+}

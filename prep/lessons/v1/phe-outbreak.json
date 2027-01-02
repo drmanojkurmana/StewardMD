@@ -3,7 +3,7 @@
  "module": "phe-outbreak",
  "subject": "population-health-and-ethics",
  "title": "Outbreaks and surveillance: detecting, investigating and controlling clusters",
- "minutes": 5,
+ "minutes": 6,
  "steps": [
   {
    "tx": "An **outbreak** is more cases of a disease than expected in a given place and time. Clinicians are often first to notice a cluster, so they should recognise patterns: several patients with similar illness and a shared exposure. **Surveillance** is the continuous collection and analysis of disease data to guide action. Early notification to the public health unit is the key clinical duty when a cluster is suspected, before results return.",
@@ -69,6 +69,62 @@
      [
       "d",
       "e"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "The rooftop view traces **Legionella** aerosol drifting from **cooling towers** over warm water plant toward nearby windows, with an inset of bacilli among alveoli and alveolar macrophages. Shared hotel or conference exposure with pneumonia should trigger notification and a hunt for the source. **Molecular subtyping** of isolates then shows whether cases share one strain, confirming a common source before control measures close it.",
+   "say": "This illustration traces Legionella aerosol drifting from a rooftop cooling tower over a warm water system toward nearby building windows, with an inset of bacilli among alveoli and macrophages. Suspect it after shared hotel or conference exposure, notify public health, and use molecular subtyping to confirm a common strain.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/phe-outbreak-gen1.webp",
+    "alt": "Rooftop cooling tower emits aerosol toward a building, with an inset of alveoli, bacilli and macrophages.",
+    "caption": "Cooling tower aerosol spreads Legionella. Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: An outbreak is more cases than expected in a place and time. Notify public health early, before results return. **Attack rate** is new cases among the exposed divided by all exposed, useful for a food vehicle. Secondary attack rate counts illness among contacts of an index case. Syndromic surveillance tracks symptoms such as influenza like illness without laboratory confirmation. **Legionella** grows in cooling towers and spa pools after shared hotel exposure. Shiga toxin producing E. coli can lead to haemolytic uraemic syndrome.",
+   "say": "High-yield for the exam: An outbreak is more cases than expected in a place and time. Notify public health early, before results return. Attack rate is new cases among the exposed divided by all exposed, useful for a food vehicle. Secondary attack rate counts illness among contacts of an index case. Syndromic surveillance tracks symptoms such as influenza like illness without laboratory confirmation. Legionella grows in cooling towers and spa pools after shared hotel exposure. Shiga toxin producing E. coli can lead to haemolytic uraemic syndrome.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Outbreak",
+      "More cases than expected in place and time"
+     ],
+     [
+      "Clinical duty",
+      "Notify public health before results return"
+     ],
+     [
+      "Attack rate",
+      "New cases among exposed, divided by all exposed"
+     ],
+     [
+      "Food vehicle",
+      "Compare attack rates, exposed versus unexposed"
+     ],
+     [
+      "Secondary attack",
+      "Cases among contacts of the index case"
+     ],
+     [
+      "Syndromic watch",
+      "Symptoms such as influenza like illness, no lab wait"
+     ],
+     [
+      "Legionella source",
+      "Cooling towers or spa pools, shared hotel"
+     ],
+     [
+      "Shiga toxin E. coli",
+      "Bloody diarrhoea can progress to uraemic syndrome"
      ]
     ]
    }

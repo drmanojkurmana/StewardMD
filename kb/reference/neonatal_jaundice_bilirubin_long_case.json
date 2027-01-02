@@ -1,6 +1,7 @@
 {
   "id": "neonatal_jaundice_bilirubin_long_case",
   "name": "Neonatal Jaundice Bilirubin Long Case",
+  "hyTerms": ["Cephalocaudal Kramer zones","hour Bhutani plots","ABO-Rh DAT","spherocyte smears","irradiance phototherapy","double-volume exchange","IVIG rescue","pale-stool direct jaundice","Kasai timing","Kramer Bhutani hour-charts","ABO Rh DAT spherocytes","Phototherapy exchange IVIG","Biliary pale Kasai","G6PD thyroid with sepsis screens","Hour nomograms with rebound repeats"],
   "aliases": [
     "Kramer cephalocaudal hour-bilirubin",
     "Breastfeeding versus breast-milk",
@@ -34,6 +35,29 @@
       "Total direct DAT with smears",
       "G6PD thyroid with sepsis screens",
       "Hour nomograms with rebound repeats"
+    ],
+    "management": [
+      "Measure bilirubin in every visibly jaundiced baby and plot on hour-specific charts by gestation and neurotoxicity risk",
+      "Start phototherapy at the threshold for age in hours; escalate care when within 2 mg/dL of the exchange level",
+      "Exchange transfusion for bilirubin at exchange level or signs of encephalopathy",
+      "IVIG for isoimmune haemolysis with rising bilirubin despite phototherapy",
+      "Prolonged or conjugated jaundice with pale stools: urgent biliary atresia workup; Kasai before 60 days",
+      "Support breastfeeding; follow up within 1 to 2 days of discharge"
+    ],
+    "references": [
+      "AAP 2022 Clinical Practice Guideline on hyperbilirubinemia in newborns 35 weeks or more",
+      "NICE CG98 neonatal jaundice"
     ]
-  }
+  },
+  "figures": [
+    {
+      "id": "neonatal-jaundice-bilirubin-long-case-fig1",
+      "type": "image",
+      "title": "Neonatal Jaundice and Bilirubin Metabolism",
+      "src": "v1/kb/media/neonatal-jaundice-bilirubin-long-case-fig1.webp",
+      "alt": "Illustration of neonatal jaundice showing erythrocyte haemolysis, unconjugated bilirubin undergoing phototherapy photoisomerization in cutaneous capillaries, hepatic conjugation in hepatocytes, and excretion into bile ducts.",
+      "caption": "Diagram of erythrocyte haemolysis, cutaneous phototherapy, hepatic conjugation, and biliary excretion. Illustration: StewardMD original.",
+      "ar": 1.3333
+    }
+  ]
 }

@@ -27,6 +27,7 @@ import { setTimeout as sleep } from "node:timers/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import fs from "node:fs";
+import { createRequire } from "node:module";
 import os from "node:os";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -46,6 +47,8 @@ async function loadPW() {
     const pw = await import(pathToFileURL(join(p, "index.mjs")).href);
     try { const exe = pw.webkit.executablePath(); if (exe && fs.existsSync(exe)) return pw; } catch {}
   }
+  // Chromium only (ENGINES=chromium): the machine's own playwright is enough.
+  if (!ENGINES.includes("webkit")) { try { return createRequire(import.meta.url)("playwright"); } catch {} }
   return null;
 }
 const pw = await loadPW();
@@ -135,13 +138,16 @@ async function assertions(engine) {
       const tabs = [].slice.call(n.querySelectorAll(".pnv-tab")).map((t) => { const b = t.getBoundingClientRect(); return { id: t.getAttribute("data-tab"), w: b.width, h: b.height, label: t.textContent.trim() }; });
       const menu = document.querySelector("#smdPrep .pn-bar-brand [data-act=menu]");
       return { tag: n.tagName, label: n.getAttribute("aria-label"), inDialog: !!n.closest('[role="dialog"]#smdPrep'), navs: document.querySelectorAll("nav.pnv").length, tabs, w: r.width, l: r.left, rr: innerWidth - r.right, b: innerHeight - r.bottom,
-        menuVis: menu ? getComputedStyle(menu).visibility : "none", pad: getComputedStyle(document.querySelector("#smdPrep > .pn-body")).paddingBottom };
+        menuDisp: menu ? getComputedStyle(menu).display : "none",
+        // Close on the left and Search on the right sit at the same gutter (owner screenshot 2026-10-30).
+        gut: (function () { var c = document.querySelector("#smdPrep .pn-bar-brand [data-act=close]"), f = document.querySelector("#smdPrep .pn-bar-brand [data-act=find]"); if (!c || !f) return null; var a = c.getBoundingClientRect(), b = f.getBoundingClientRect(); return { l: Math.round(a.left), r: Math.round(innerWidth - b.right) }; })(), pad: getComputedStyle(document.querySelector("#smdPrep > .pn-body")).paddingBottom };
     });
     ok(meta.tag === "NAV" && meta.label === "PrepNucleus" && meta.inDialog && meta.navs === 1, E + "one nav landmark labelled PrepNucleus inside the #smdPrep dialog");
-    ok(meta.tabs.map((t) => t.label).join(",") === "Home,Learn,Tests,You" && s.cur === "home", E + "tabs Home, Learn, Tests, You; Home is aria-current (" + meta.tabs.map((t) => t.label).join(",") + ")");
+    ok(meta.tabs.map((t) => t.label).join(",") === "Home,Learn,Study,Tests,You" && s.cur === "home", E + "tabs Home, Learn, Study, Tests, You; Home is aria-current (" + meta.tabs.map((t) => t.label).join(",") + ")");
     ok(meta.tabs.every((t) => t.w >= 44 && t.h >= 44), E + "every tab >= 44 x 44 (" + meta.tabs.map((t) => Math.round(t.w) + "x" + Math.round(t.h)).join(", ") + ")");
     ok(meta.w <= 420.5 && Math.abs(meta.l - meta.rr) < 1.5 && meta.b >= 11.5, E + "the bar is centred, " + Math.round(meta.w) + " px wide, " + Math.round(meta.b) + " px above the bottom");
-    ok(meta.menuVis === "hidden", E + "the home bar's Menu button steps aside while the bar shows (" + meta.menuVis + "), body padding-bottom " + meta.pad);
+    ok(meta.menuDisp === "none", E + "the home bar's Menu button steps aside while the bar shows (" + meta.menuDisp + "), body padding-bottom " + meta.pad);
+    ok(meta.gut && Math.abs(meta.gut.l - meta.gut.r) <= 2, E + "Search is flush right at the same gutter as Close on the left (" + JSON.stringify(meta.gut) + ")");
     let c = await clearOfBar(page);
     ok(c.ok, E + "home scrolled to the bottom: the last block (" + c.last + ") ends at " + c.lb + ", above the bar at " + c.nt);
     const lensInfo = await page.evaluate(() => { const n = document.querySelector("#smdPrep > nav.pnv"), cs = getComputedStyle(n); const f = cs.backdropFilter || cs.webkitBackdropFilter || ""; const im = n.querySelector("#pnvMap"); return { lens: n.classList.contains("pnv-lens"), f, wf: cs.webkitBackdropFilter || "", map: !!(im && /^data:image\/svg/.test(im.getAttribute("href") || "")) }; });
@@ -167,6 +173,17 @@ async function assertions(engine) {
     // ---- You, back
     await tab(page, "you");
     ok(await until(page, () => !!document.querySelector("#smdPrep > .pn-body.pn-menu"), 5000) && (await navState(page)).cur === "you", E + "You opens the menu and is current");
+    // The menu is a screen, not the question screen's popup (both once used the class pn-menu; the popup's absolute,
+    // max-content styles left You blank on the phone).
+    const mv = await page.evaluate(() => { const m = document.querySelector("#smdPrep > .pn-body.pn-menu"), r = m.getBoundingClientRect(), g = m.querySelector(".pn-group"); return { pos: getComputedStyle(m).position, w: r.width, vw: innerWidth, rows: m.querySelectorAll(".pn-row").length, gh: g ? g.getBoundingClientRect().height : 0 }; });
+    ok(mv.pos !== "absolute" && mv.w >= mv.vw - 2 && mv.rows >= 4 && mv.gh > 100, E + "You shows its rows full width (" + mv.rows + " rows, " + Math.round(mv.w) + " px)");
+    const me = await page.evaluate(() => { const b = document.querySelector("#smdPrep .pn-me-btn[data-act=me-edit]"); return b ? { t: b.textContent, h: b.getBoundingClientRect().height } : null; });
+    ok(!!me && /Edit|Sign in/.test(me.t) && me.h >= 44, E + "the profile card is a button (" + (me && me.t) + ")");
+    await page.evaluate(() => document.querySelector("#smdPrep .pn-me-btn").click());
+    const ps = await until(page, () => { const sh = document.getElementById("hvSheet"); return !!(sh && sh.classList.contains("on") && +getComputedStyle(sh).zIndex > +getComputedStyle(document.getElementById("smdPrep")).zIndex && document.body.classList.contains("pn-over-sheet")); }, 5000);
+    ok(ps, E + "tapping it opens the app's Profile page above PrepNucleus");
+    await page.evaluate(() => { const sc = document.getElementById("hvScrim"); if (sc) sc.click(); });
+    ok(await until(page, () => !document.getElementById("hvSheet").classList.contains("on") && !document.body.classList.contains("pn-over-sheet"), 5000), E + "closing Profile drops the lift");
     c = await clearOfBar(page);
     ok(c.ok, E + "You scrolled to the bottom ends above the bar (" + c.lb + " <= " + c.nt + ")");
     await page.evaluate(() => PREP.back());

@@ -9,7 +9,8 @@
  * applies. The CSS scope IS part of the feature gate.
  *
  * DESIGN INTENT: a surgical workspace, not a learning app and not a chatbot. That means one
- * domain hue (steel), hairline separation instead of shadow, a numbered vertical rail for the
+ * domain hue (theatre green: the scrub and drape green operating theatres use because it is the
+ * complement of blood red and rests the eye between glances at the field), hairline separation instead of shadow, a numbered vertical rail for the
  * protocol spine so the eye can jump straight to a band, and RED USED FOR EXACTLY ONE THING —
  * time-critical. Nothing bounces, nothing celebrates, there are no badges to collect.
  */
@@ -17,8 +18,16 @@
 #surgxRoot {
   /* Aliases with literal fallbacks so the module still renders if the design system is absent. */
   --sgx-primary: var(--rds-primary, #0F766E);
-  --sgx-steel: #1F4E5F;                       /* SURGX's domain hue: instrument steel */
-  --sgx-steel-soft: #ECF3F6;
+  /* Domain hue: theatre green (scrubs and drapes), the complement of blood red. Token keeps its
+     old name, --sgx-steel, so no rule had to change to adopt it. */
+  --sgx-steel: #0F5E55;
+  --sgx-steel-soft: #E3EFEB;
+  /* The room: a drape-green wash at the top of the screen fading to the sterile neutral the
+     content sits on. One gradient, behind everything, never on cards or text. */
+  --sgx-room-top: #D7E9E3;
+  --sgx-room-mid: #EAF3F0;
+  --sgx-room-end: var(--rds-bg, #F5F8F7);
+
   --sgx-bg: var(--rds-bg, #F5F8F9);
   --sgx-surface: var(--rds-surface, #FFFFFF);
   --sgx-surface-2: var(--rds-surface-2, #EEF3F5);
@@ -32,8 +41,8 @@
   --sgx-warn-bg: var(--sev-warning-bg, #FDF3E2);
   --sgx-bad: var(--sev-critical-fg, #B42332);
   --sgx-bad-bg: var(--sev-critical-bg, #FCEDEF);
-  --sgx-r: var(--rds-r, 16px);
-  --sgx-r-ctl: var(--rds-r-ctl, 12px);
+  --sgx-r: 12px;
+  --sgx-r-ctl: 10px;
   --sgx-ease: cubic-bezier(.2, .7, .2, 1);
   --sgx-sans: var(--rds-font, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
   --sgx-mono: var(--rds-mono, "IBM Plex Mono", ui-monospace, monospace);
@@ -45,11 +54,17 @@
   /* see the .mc-overlay lift rule at the end of this file - SURGX outranks the
      Calculators overlay, so a deep-linked calculator must be raised above it. */
   flex-direction: column;
-  background: var(--sgx-bg);
+  background: var(--sgx-room-end) linear-gradient(180deg, var(--sgx-room-top) 0, var(--sgx-room-mid) 220px, var(--sgx-room-end) 520px) no-repeat;
   color: var(--sgx-ink);
   font-family: var(--sgx-sans);
   -webkit-font-smoothing: antialiased;
+  caret-color: var(--sgx-steel);
+  accent-color: var(--sgx-steel);
 }
+/* Browser surfaces drawn from the palette, not left at the WebView's blue defaults. */
+#surgxRoot ::selection { background: rgba(15,94,85,.22); color: inherit; }
+#surgxRoot :focus-visible:not(input:not([type="checkbox"], [type="radio"], [type="range"], [type="button"], [type="submit"], [type="reset"], [type="color"], [type="file"]), textarea, select, [contenteditable]) { outline: 2px solid var(--sgx-steel); outline-offset: 2px; }
+#surgxRoot .sgx-scroll { scrollbar-width: thin; scrollbar-color: rgba(15,94,85,.35) transparent; }
 #surgxRoot.sgx-open { display: flex; }
 html.sgx-lock, html.sgx-lock body { overflow: hidden; }
 
@@ -73,8 +88,8 @@ html.sgx-lock, html.sgx-lock body { overflow: hidden; }
   position: sticky; top: 0; z-index: 6;
   display: flex; align-items: center; gap: 8px;
   padding: calc(env(safe-area-inset-top, 0px) + 10px) 10px 10px;
-  background: var(--sgx-surface);
-  border-bottom: 1px solid var(--sgx-line);
+  background: var(--sgx-room-top);
+  border-bottom: 1px solid rgba(15,94,85,.14);
 }
 #surgxRoot .sgx-hbtn {
   flex: 0 0 auto; width: 38px; height: 38px; display: flex; align-items: center; justify-content: center;
@@ -87,51 +102,48 @@ html.sgx-lock, html.sgx-lock body { overflow: hidden; }
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 #surgxRoot .sgx-hsub {
-  display: block; font: 600 11px/1.3 var(--sgx-sans); color: var(--sgx-faint);
-  letter-spacing: .04em; text-transform: uppercase;
+  display: block; margin-top: 1px; font: 500 12.5px/1.3 var(--sgx-sans); color: var(--sgx-muted);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; letter-spacing: 0;
 }
 
 /* ── hero (home only) ─────────────────────────────────────────────────────── */
 
 #surgxRoot .sgx-hero {
-  padding: 22px 18px 20px;
-  background: linear-gradient(160deg, #17414F 0%, #0E2C36 100%);
-  color: #fff;
+  /* A large title on the theatre-green wash, the native iOS pattern. No boxed gradient card. */
+  padding: 6px 18px 4px; max-width: 780px; margin: 0 auto; box-sizing: border-box;
+  color: var(--sgx-ink);
 }
 #surgxRoot .sgx-hero-logo {
-  display: block; width: 46px; height: auto; margin: 0 0 14px;
-  /* The source PNG is black + alpha-masked, so this forces it white on the hero gradient. */
-  filter: brightness(0) invert(1) drop-shadow(0 2px 4px rgba(0, 0, 0, .3));
+  display: block; width: 34px; height: auto; margin: 0 0 10px;
+  /* The source PNG is a black alpha mask: ink on the light wash, forced white in dark mode below. */
+  filter: none;
 }
-#surgxRoot .sgx-hero-mark { font: 800 30px/1 var(--sgx-sans); letter-spacing: -.02em; }
+#surgxRoot .sgx-hero-mark { font: 750 34px/1.05 var(--sgx-sans); letter-spacing: -.02em; color: var(--sgx-steel); }
 #surgxRoot .sgx-hero-mark sup { font-size: .56em; font-weight: 700; top: -.55em; position: relative; margin-left: 1px; }
-#surgxRoot .sgx-hero-tag { margin-top: 6px; font: 600 13px/1.45 var(--sgx-sans); color: rgba(255,255,255,.78); }
-#surgxRoot .sgx-hero-note { margin-top: 12px; font: 500 11.5px/1.5 var(--sgx-sans); color: rgba(255,255,255,.62); }
+#surgxRoot .sgx-hero-tag { margin-top: 4px; font: 600 15px/1.35 var(--sgx-sans); color: var(--sgx-ink); }
+#surgxRoot .sgx-hero-note { margin-top: 8px; max-width: 46ch; font: 500 13px/1.5 var(--sgx-sans); color: var(--sgx-muted); }
 
 /* ── section list (the 5 sections) ────────────────────────────────────────── */
 
 #surgxRoot .sgx-wrap { padding: 14px 14px 0; max-width: 780px; margin: 0 auto; width: 100%; box-sizing: border-box; }
 #surgxRoot .sgx-seclabel {
-  font: 700 10.5px/1.2 var(--sgx-sans); letter-spacing: .1em; text-transform: uppercase;
-  color: var(--sgx-faint); margin: 18px 2px 8px;
+  font: 650 13px/1.3 var(--sgx-sans); letter-spacing: 0;
+  color: var(--sgx-muted); margin: 22px 4px 8px;
 }
 #surgxRoot .sgx-sec {
   display: flex; align-items: center; gap: 13px; width: 100%; box-sizing: border-box;
   padding: 15px 15px; margin-bottom: 9px; text-align: left; cursor: pointer;
   background: var(--sgx-surface); border: 1px solid var(--sgx-line); border-radius: var(--sgx-r);
   color: var(--sgx-ink); font-family: inherit;
-  transition: border-color .16s var(--sgx-ease), transform .12s var(--sgx-ease);
+  transition: background-color .12s var(--sgx-ease);
 }
-#surgxRoot .sgx-sec:active { transform: scale(.995); border-color: var(--sgx-steel); }
-#surgxRoot .sgx-sec .n {
-  flex: 0 0 auto; width: 30px; font: 700 11px/1 var(--sgx-mono); color: var(--sgx-steel); letter-spacing: .06em;
-}
+#surgxRoot .sgx-sec:active { background: var(--sgx-surface-2); }
 #surgxRoot .sgx-sec .tx { flex: 1 1 auto; min-width: 0; }
 #surgxRoot .sgx-sec .tt { display: block; font: 700 15.5px/1.25 var(--sgx-sans); }
 #surgxRoot .sgx-sec .sb { display: block; margin-top: 3px; font: 500 12.5px/1.4 var(--sgx-sans); color: var(--sgx-muted); }
 #surgxRoot .sgx-sec .go { flex: 0 0 auto; color: var(--sgx-faint); }
 #surgxRoot .sgx-sec[disabled] { opacity: .55; cursor: default; }
-#surgxRoot .sgx-sec .lock { flex: 0 0 auto; font: 700 9.5px/1 var(--sgx-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--sgx-warn); background: var(--sgx-warn-bg); padding: 4px 7px; border-radius: 999px; }
+#surgxRoot .sgx-sec .lock { flex: 0 0 auto; font: 650 12.5px/1 var(--sgx-sans); letter-spacing: 0; color: var(--sgx-warn); background: var(--sgx-warn-bg); padding: 4px 7px; border-radius: 999px; }
 
 /* ── generic card / row ───────────────────────────────────────────────────── */
 
@@ -140,8 +152,8 @@ html.sgx-lock, html.sgx-lock body { overflow: hidden; }
   border-radius: var(--sgx-r); padding: 14px 15px; margin-bottom: 10px;
 }
 #surgxRoot .sgx-card h4 {
-  margin: 0 0 9px; font: 700 10.5px/1.2 var(--sgx-sans); letter-spacing: .09em;
-  text-transform: uppercase; color: var(--sgx-steel);
+  margin: 0 0 9px; font: 650 13px/1.3 var(--sgx-sans); letter-spacing: 0;
+  color: var(--sgx-steel);
 }
 #surgxRoot .sgx-row {
   display: flex; align-items: center; gap: 12px; width: 100%; box-sizing: border-box;
@@ -149,7 +161,16 @@ html.sgx-lock, html.sgx-lock body { overflow: hidden; }
   background: var(--sgx-surface); border: 1px solid var(--sgx-line); border-radius: var(--sgx-r-ctl);
   color: var(--sgx-ink); font-family: inherit;
 }
-#surgxRoot .sgx-row:active { border-color: var(--sgx-steel); }
+#surgxRoot .sgx-row:active { background: var(--sgx-surface-2); }
+/* Consecutive rows join into one grouped list with hairline separators, the iOS grouped-table
+   pattern, instead of a stack of floating cards. A WebView without :has() keeps separate cards. */
+#surgxRoot .sgx-row:has(+ .sgx-row), #surgxRoot .sgx-sec:has(+ .sgx-sec) {
+  margin-bottom: 0; border-bottom-color: transparent;
+  border-bottom-left-radius: 0; border-bottom-right-radius: 0;
+}
+#surgxRoot .sgx-row + .sgx-row, #surgxRoot .sgx-sec + .sgx-sec {
+  border-top-left-radius: 0; border-top-right-radius: 0; border-top-color: var(--sgx-line);
+}
 #surgxRoot .sgx-row .tx { flex: 1 1 auto; min-width: 0; }
 #surgxRoot .sgx-row .tt { display: block; font: 650 14.5px/1.3 var(--sgx-sans); }
 #surgxRoot .sgx-row .sb { display: block; margin-top: 2px; font: 500 12px/1.4 var(--sgx-sans); color: var(--sgx-muted); }
@@ -166,17 +187,45 @@ html.sgx-lock, html.sgx-lock body { overflow: hidden; }
 #surgxRoot .sgx-chip.on { background: var(--sgx-steel); border-color: var(--sgx-steel); color: #fff; }
 #surgxRoot .sgx-chip.danger { border-color: rgba(180,35,50,.35); background: var(--sgx-bad-bg); color: var(--sgx-bad); }
 #surgxRoot .sgx-chip.danger.on { background: var(--sgx-bad); border-color: var(--sgx-bad); color: #fff; }
-#surgxRoot .sgx-chip.calc { border-color: rgba(31,78,95,.4); background: var(--sgx-steel-soft); color: var(--sgx-steel); }
+#surgxRoot .sgx-chip.calc { border-color: rgba(15,94,85,.4); background: var(--sgx-steel-soft); color: var(--sgx-steel); }
 #surgxRoot .sgx-chip[disabled] { opacity: .5; cursor: default; }
+#surgxRoot .sgx-chips:has(> [data-sgx="level"]) {
+  flex-wrap: nowrap; gap: 2px; padding: 2px; border-radius: 9px; background: var(--sgx-surface-2);
+}
+#surgxRoot .sgx-chips > [data-sgx="level"] {
+  flex: 1 1 0; min-width: 0; border: 0; border-radius: 7px; background: none; padding: 9px 4px;
+  font-weight: 600; color: var(--sgx-ink);
+}
+#surgxRoot .sgx-chips > [data-sgx="level"].on {
+  background: var(--sgx-surface); color: var(--sgx-ink); box-shadow: 0 1px 2px rgba(13,27,36,.12), 0 1px 1px rgba(13,27,36,.06);
+}
+/* Choice fields (WHO checklist, Clavien-Dindo): 44 px tap targets, wrap on a narrow phone. */
+/* Exclusive options read as one segmented control, the native pattern for a single choice. */
+#surgxRoot .sgx-choice {
+  display: flex; gap: 2px; margin-top: 6px; padding: 2px; border-radius: 9px; background: var(--sgx-surface-2);
+}
+#surgxRoot .sgx-choice .sgx-chip {
+  flex: 1 1 0; min-width: 0; min-height: 40px; padding: 0 6px; border: 0; border-radius: 7px; background: none;
+  font-weight: 600; color: var(--sgx-ink);
+}
+#surgxRoot .sgx-choice .sgx-chip.on {
+  background: var(--sgx-surface); color: var(--sgx-steel); box-shadow: 0 1px 2px rgba(13,27,36,.12), 0 1px 1px rgba(13,27,36,.06);
+}
+/* Specialty filter: one scrollable row so twelve specialties never push the list off screen. */
+#surgxRoot .sgx-spec { display: flex; gap: 7px; overflow-x: auto; padding: 2px 0 10px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+#surgxRoot .sgx-spec::-webkit-scrollbar { display: none; }
+#surgxRoot .sgx-spec .sgx-chip { flex: 0 0 auto; min-height: 36px; white-space: nowrap; }
+#surgxRoot .sgx-find { width: 100%; box-sizing: border-box; min-height: 40px; margin: 0 0 10px; padding: 0 12px; border-radius: 10px;
+  border: 1px solid var(--sgx-line); background: var(--sgx-surface-2); color: var(--sgx-ink); font: 500 15px/1.2 var(--sgx-sans); }
 
 /* ── the protocol spine ───────────────────────────────────────────────────── */
 
 #surgxRoot .sgx-headline {
-  border-left: 4px solid var(--sgx-steel); padding: 12px 14px; margin-bottom: 12px;
-  background: var(--sgx-surface); border-radius: 0 var(--sgx-r-ctl) var(--sgx-r-ctl) 0;
+  border: 1px solid rgba(15,94,85,.22); padding: 12px 14px; margin-bottom: 12px;
+  background: var(--sgx-steel-soft); border-radius: var(--sgx-r-ctl);
   font: 700 15px/1.4 var(--sgx-sans);
 }
-#surgxRoot .sgx-headline.emerg { border-left-color: var(--sgx-bad); background: var(--sgx-bad-bg); color: var(--sgx-bad); }
+#surgxRoot .sgx-headline.emerg {  background: var(--sgx-bad-bg); color: var(--sgx-bad); }
 
 #surgxRoot .sgx-band { position: relative; padding-left: 30px; margin-bottom: 4px; }
 #surgxRoot .sgx-band::before {
@@ -190,7 +239,7 @@ html.sgx-lock, html.sgx-lock body { overflow: hidden; }
 #surgxRoot .sgx-band.filled > .dot { border-color: var(--sgx-steel); background: var(--sgx-steel); }
 #surgxRoot .sgx-band.crit > .dot { border-color: var(--sgx-bad); background: var(--sgx-bad); }
 #surgxRoot .sgx-band > .bt {
-  font: 700 11px/1.2 var(--sgx-sans); letter-spacing: .1em; text-transform: uppercase;
+  font: 650 12.5px/1.2 var(--sgx-sans); letter-spacing: 0;
   color: var(--sgx-ink); padding-top: 4px;
 }
 #surgxRoot .sgx-band.crit > .bt { color: var(--sgx-bad); }
@@ -198,11 +247,15 @@ html.sgx-lock, html.sgx-lock body { overflow: hidden; }
 #surgxRoot .sgx-band > .body { padding-bottom: 16px; }
 
 #surgxRoot .sgx-item {
-  display: flex; gap: 9px; padding: 9px 12px; margin-bottom: 6px;
+  display: flex; gap: 9px; padding: 11px 13px; margin-bottom: 6px;
   background: var(--sgx-surface); border: 1px solid var(--sgx-line); border-radius: var(--sgx-r-ctl);
   font: 500 13.5px/1.5 var(--sgx-sans); color: var(--sgx-ink);
 }
-#surgxRoot .sgx-item.tc { border-color: rgba(180,35,50,.4); background: var(--sgx-bad-bg); }
+#surgxRoot .sgx-item.tc { background: var(--sgx-bad-bg); }
+#surgxRoot .sgx-item:has(+ .sgx-item) {
+  margin-bottom: 0; border-bottom-color: transparent; border-bottom-left-radius: 0; border-bottom-right-radius: 0;
+}
+#surgxRoot .sgx-item + .sgx-item { border-top-left-radius: 0; border-top-right-radius: 0; border-top-color: var(--sgx-line); }
 #surgxRoot .sgx-item .txt { flex: 1 1 auto; min-width: 0; }
 #surgxRoot .sgx-item .cite {
   display: block; margin-top: 6px; font: 500 11px/1.45 var(--sgx-sans); color: var(--sgx-faint);
@@ -220,7 +273,7 @@ body.dark #surgxRoot .sgx-item.tc a, body.v3-dark #surgxRoot .sgx-item.tc a { co
 
 /* antibiotic block inside RESUSCITATE */
 #surgxRoot .sgx-abx { margin-top: 8px; border-top: 1px dashed var(--sgx-line); padding-top: 8px; }
-#surgxRoot .sgx-abx .k { font: 700 11px/1.2 var(--sgx-sans); letter-spacing: .05em; text-transform: uppercase; color: var(--sgx-muted); margin: 8px 0 4px; }
+#surgxRoot .sgx-abx .k { font: 650 12.5px/1.2 var(--sgx-sans); letter-spacing: 0; color: var(--sgx-muted); margin: 8px 0 4px; }
 #surgxRoot .sgx-abx ul { margin: 0; padding-left: 17px; }
 #surgxRoot .sgx-abx li { font: 500 13px/1.5 var(--sgx-sans); margin: 3px 0; }
 #surgxRoot .sgx-abx li b { font-weight: 700; }
@@ -232,7 +285,7 @@ body.dark #surgxRoot .sgx-item.tc a, body.v3-dark #surgxRoot .sgx-item.tc a { co
 #surgxRoot .sgx-ladder .r { display: flex; align-items: center; gap: 9px; font: 500 12.5px/1.35 var(--sgx-sans); color: var(--sgx-muted); }
 #surgxRoot .sgx-ladder .r .d { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 auto; background: var(--sgx-line); }
 #surgxRoot .sgx-ladder .r.on { font-weight: 700; color: var(--sgx-ink); }
-#surgxRoot .sgx-ladder .r.on .d { background: var(--sgx-steel); box-shadow: 0 0 0 3px rgba(31,78,95,.16); }
+#surgxRoot .sgx-ladder .r.on .d { background: var(--sgx-steel); box-shadow: 0 0 0 3px rgba(15,94,85,.16); }
 
 /* ── banners ──────────────────────────────────────────────────────────────── */
 
@@ -240,22 +293,23 @@ body.dark #surgxRoot .sgx-item.tc a, body.v3-dark #surgxRoot .sgx-item.tc a { co
   font: 600 12px/1.5 var(--sgx-sans); border-radius: var(--sgx-r-ctl);
   padding: 10px 12px; margin-bottom: 12px; border: 1px solid transparent;
 }
-#surgxRoot .sgx-banner.info { color: var(--sgx-steel); background: var(--sgx-steel-soft); border-color: rgba(31,78,95,.22); }
+#surgxRoot .sgx-banner.info { color: var(--sgx-muted); background: none; border: 0; padding: 0 4px; font-weight: 500; }
+#surgxRoot .sgx-banner.info .material-symbols-rounded { display: none; }
 #surgxRoot .sgx-banner.warn { color: var(--sgx-warn); background: var(--sgx-warn-bg); border-color: rgba(146,98,10,.28); }
 #surgxRoot .sgx-banner.bad { color: var(--sgx-bad); background: var(--sgx-bad-bg); border-color: rgba(180,35,50,.3); }
-#surgxRoot .sgx-banner.sim { color: var(--sgx-steel); background: var(--sgx-steel-soft); border-color: rgba(31,78,95,.22); letter-spacing: .04em; text-transform: uppercase; font-size: 10.5px; font-weight: 700; }
+#surgxRoot .sgx-banner.sim { color: var(--sgx-steel); background: none; border: 0; padding: 0 4px; font-size: 13px; font-weight: 600; }
+#surgxRoot .sgx-banner.sim .material-symbols-rounded { font-size: 17px; vertical-align: -3px; }
 
 /* The compressed meta strip: draft state, source currency and framing as small pills, so three
    full-width banners never push RED FLAGS below the fold on a 390px phone. */
-#surgxRoot .sgx-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+#surgxRoot .sgx-meta { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 2px 4px 14px; }
 #surgxRoot .sgx-pill {
-  display: inline-flex; align-items: center; gap: 5px;
-  font: 600 11px/1.3 var(--sgx-sans); padding: 5px 9px; border-radius: 999px;
-  border: 1px solid var(--sgx-line); background: var(--sgx-surface); color: var(--sgx-muted);
+  display: inline-flex; align-items: center; gap: 4px;
+  font: 500 12.5px/1.3 var(--sgx-sans); color: var(--sgx-muted);
 }
-#surgxRoot .sgx-pill .material-symbols-rounded { font-size: 14px; }
-#surgxRoot .sgx-pill.warn { color: var(--sgx-warn); background: var(--sgx-warn-bg); border-color: rgba(146,98,10,.32); }
-#surgxRoot .sgx-pill.live { color: var(--sgx-steel); background: var(--sgx-steel-soft); border-color: rgba(31,78,95,.3); }
+#surgxRoot .sgx-pill .material-symbols-rounded { font-size: 15px; color: var(--sgx-faint); }
+#surgxRoot .sgx-pill.warn, #surgxRoot .sgx-pill.warn .material-symbols-rounded { color: var(--sgx-warn); font-weight: 650; }
+#surgxRoot .sgx-pill.live, #surgxRoot .sgx-pill.live .material-symbols-rounded { color: var(--sgx-steel); }
 
 #surgxRoot .sgx-disclaim {
   font: 500 11.5px/1.6 var(--sgx-sans); color: var(--sgx-faint);
@@ -309,12 +363,12 @@ body.dark #surgxRoot .sgx-item.tc a, body.v3-dark #surgxRoot .sgx-item.tc a { co
   font: 500 14px/1.5 var(--sgx-sans); resize: vertical; -webkit-appearance: none;
 }
 #surgxRoot .sgx-fld textarea { min-height: 44px; }
-#surgxRoot .sgx-fld input:focus, #surgxRoot .sgx-fld textarea:focus { outline: 2px solid var(--sgx-steel); outline-offset: -1px; border-color: var(--sgx-steel); }
+#surgxRoot .sgx-fld input:focus, #surgxRoot .sgx-fld input:focus-visible, #surgxRoot .sgx-fld textarea:focus, #surgxRoot .sgx-fld textarea:focus-visible { outline: none; box-shadow: none; border-color: color-mix(in srgb, var(--sgx-ink) 32%, var(--sgx-line)); }
 
 /* PROVENANCE. The whole point of the Notes design: a clinician can see at a glance which words
    are theirs. Colour is doubled by a text label, never colour alone. */
 #surgxRoot .sgx-prov {
-  font: 700 9.5px/1 var(--sgx-sans); letter-spacing: .07em; text-transform: uppercase;
+  font: 650 12.5px/1 var(--sgx-sans); letter-spacing: 0;
   padding: 3px 6px; border-radius: 5px; margin-left: auto;
 }
 #surgxRoot .sgx-prov.clinician { color: var(--sgx-ok); background: var(--sgx-ok-bg); }
@@ -332,7 +386,7 @@ body.dark #surgxRoot .sgx-item.tc a, body.v3-dark #surgxRoot .sgx-item.tc a { co
 
 #surgxRoot .sgx-notesec { margin-bottom: 6px; }
 #surgxRoot .sgx-notesec > .h {
-  font: 700 11px/1.2 var(--sgx-sans); letter-spacing: .1em; text-transform: uppercase;
+  font: 650 12.5px/1.2 var(--sgx-sans); letter-spacing: 0;
   color: var(--sgx-steel); margin: 18px 2px 10px; display: flex; align-items: center; gap: 8px;
 }
 #surgxRoot .sgx-notesec > .n { font: 500 11.5px/1.5 var(--sgx-sans); color: var(--sgx-faint); margin: -4px 2px 10px; }
@@ -355,34 +409,97 @@ body.dark #surgxRoot .sgx-item.tc a, body.v3-dark #surgxRoot .sgx-item.tc a { co
 
 /* ── procedure steps ──────────────────────────────────────────────────────── */
 
-#surgxRoot .sgx-step { display: flex; gap: 12px; padding: 12px 0; border-top: 1px solid var(--sgx-line); }
-#surgxRoot .sgx-step:first-child { border-top: none; }
-#surgxRoot .sgx-step .n {
-  flex: 0 0 auto; width: 25px; height: 25px; border-radius: 50%;
-  background: var(--sgx-steel-soft); color: var(--sgx-steel);
-  font: 700 12px/25px var(--sgx-mono); text-align: center;
+/* Set like an operative atlas: a serif step title over a clean sans body, a ringed serif numeral,
+   the opening action of each instruction in bold, and labelled hazard lines. Newsreader and Inter
+   are both bundled in assets/fonts, so nothing loads from the network. */
+@font-face {
+  font-family: "SGX Serif"; font-style: normal; font-weight: 200 800; font-display: swap;
+  src: url("assets/fonts/newsreader-latin.woff2") format("woff2");
 }
-#surgxRoot .sgx-step.crit .n { background: var(--sgx-bad-bg); color: var(--sgx-bad); }
+#surgxRoot {
+  --sgx-serif: "SGX Serif", "Newsreader", Georgia, "Times New Roman", serif;
+  --sgx-text: "Inter Variable", var(--sgx-sans);
+  --sgx-body: #2B3A44;
+}
+#surgxRoot .sgx-step { display: flex; gap: 14px; padding: 18px 0 16px; border-top: 1px solid var(--sgx-line); }
+#surgxRoot .sgx-step:first-child { border-top: none; padding-top: 8px; }
+#surgxRoot .sgx-step .n {
+  flex: 0 0 auto; width: 32px; height: 32px; border-radius: 50%; box-sizing: border-box;
+  border: 1.5px solid var(--sgx-steel); background: var(--sgx-surface); color: var(--sgx-steel);
+  font: 600 15px/29px var(--sgx-serif); text-align: center; font-variant-numeric: lining-nums tabular-nums;
+}
+#surgxRoot .sgx-step.crit .n { border-color: var(--sgx-bad); color: var(--sgx-bad); background: var(--sgx-bad-bg); }
 #surgxRoot .sgx-step .b { flex: 1 1 auto; min-width: 0; }
-#surgxRoot .sgx-step .t { font: 650 14px/1.35 var(--sgx-sans); }
-#surgxRoot .sgx-step .w { margin-top: 4px; font: 500 12.5px/1.55 var(--sgx-sans); color: var(--sgx-muted); }
-#surgxRoot .sgx-step ul { margin: 7px 0 0; padding-left: 17px; }
-#surgxRoot .sgx-step li { font: 500 13px/1.55 var(--sgx-sans); margin: 3px 0; }
-#surgxRoot .sgx-step .risk { margin-top: 7px; font: 600 12px/1.5 var(--sgx-sans); color: var(--sgx-bad); }
-#surgxRoot .sgx-step .pit { margin-top: 6px; font: 500 12px/1.5 var(--sgx-sans); color: var(--sgx-warn); }
+#surgxRoot .sgx-step .t {
+  font: 650 18px/1.3 var(--sgx-serif); letter-spacing: -.005em; color: var(--sgx-ink);
+  display: flex; align-items: baseline; gap: 6px; text-wrap: balance;
+}
+#surgxRoot .sgx-step .t .material-symbols-rounded { font-size: 18px; color: var(--sgx-bad); align-self: center; }
+#surgxRoot .sgx-step .w { margin-top: 6px; font: italic 400 15.5px/1.55 var(--sgx-serif); color: var(--sgx-body); }
+#surgxRoot .sgx-step ol.how { list-style: none; margin: 10px 0 0; padding: 0; counter-reset: sgxhow; }
+#surgxRoot .sgx-step ol.how li {
+  position: relative; padding-left: 22px; margin: 7px 0; counter-increment: sgxhow;
+  font: 450 15px/1.6 var(--sgx-text); color: var(--sgx-ink);
+}
+#surgxRoot .sgx-step ol.how li::before {
+  content: counter(sgxhow); position: absolute; left: 0; top: .2em; width: 15px;
+  font: 700 11px/1.6 var(--sgx-text); color: var(--sgx-steel); text-align: right; font-variant-numeric: tabular-nums;
+}
+#surgxRoot .sgx-step ol.how li b.lead { font-weight: 700; color: var(--sgx-ink); }
+#surgxRoot .sgx-step .emph {
+  margin-top: 10px; padding: 9px 12px; background: var(--sgx-steel-soft); border-radius: 8px;
+  font: 600 14px/1.55 var(--sgx-text); color: var(--sgx-ink);
+}
+/* high-yield bolding from reasoning.js medFormat (same rule as the Knowledge Library: bold ink, never colour) */
+#surgxRoot .sgx-step [class^="md-"]:not(.md-hi) { font-weight: 700; color: inherit; }  /* md-hi = another open article's terms, not ours */
+#surgxRoot .sgx-step .risk, #surgxRoot .sgx-step .pit { margin-top: 9px; font: 500 13.5px/1.55 var(--sgx-text); }
+#surgxRoot .sgx-step .risk { color: var(--sgx-bad); }
+#surgxRoot .sgx-step .pit { color: var(--sgx-warn); }
+#surgxRoot .sgx-step .risk .lb, #surgxRoot .sgx-step .pit .lb {
+  display: inline-flex; align-items: center; gap: 3px; margin-right: 7px;
+  font: 750 11px/1 var(--sgx-text); letter-spacing: .08em; text-transform: uppercase; vertical-align: 1px;
+}
+#surgxRoot .sgx-step .lb .material-symbols-rounded { font-size: 15px; }
+body.dark #surgxRoot, body.v3-dark #surgxRoot { --sgx-body: #C9D4DA; }
 
-#surgxRoot .sgx-tabs { display: flex; gap: 6px; overflow-x: auto; padding: 10px 14px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+#surgxRoot .sgx-tabs {
+  display: flex; gap: 18px; overflow-x: auto; padding: 0 16px; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  background: var(--sgx-room-top); border-bottom: 1px solid rgba(15,94,85,.14);
+}
 #surgxRoot .sgx-tabs::-webkit-scrollbar { display: none; }
 #surgxRoot .sgx-tab {
-  flex: 0 0 auto; font: 650 12.5px/1 var(--sgx-sans); padding: 9px 13px; border-radius: 999px; cursor: pointer;
-  border: 1px solid var(--sgx-line); background: var(--sgx-surface); color: var(--sgx-muted); font-family: var(--sgx-sans);
+  flex: 0 0 auto; font: 600 14px/1 var(--sgx-sans); padding: 13px 0 11px; cursor: pointer;
+  border: 0; border-bottom: 2px solid transparent; background: none; color: var(--sgx-muted); font-family: var(--sgx-sans);
 }
-#surgxRoot .sgx-tab.on { background: var(--sgx-ink); border-color: var(--sgx-ink); color: var(--sgx-surface); }
+#surgxRoot .sgx-tab.on { color: var(--sgx-steel); border-bottom-color: var(--sgx-steel); }
 
 /* ── media ────────────────────────────────────────────────────────────────── */
 
 #surgxRoot .sgx-media { margin: 10px 0; }
 #surgxRoot .sgx-media img, #surgxRoot .sgx-media svg { width: 100%; height: auto; display: block; border-radius: var(--sgx-r-ctl); }
+#surgxRoot .sgx-embed { aspect-ratio: 16 / 9; border-radius: var(--sgx-r-ctl); overflow: hidden; background: #000; }
+#surgxRoot .sgx-embed iframe { width: 100%; height: 100%; border: 0; display: block; }
+/* App-owned full screen (surgx-screens.js fsOpen). The button sits over the player's own fullscreen
+   button, which Android's WebView ignores. Semi-transparent so the frame under it still reads. */
+#surgxRoot .sgx-embed, #surgxRoot .sgx-pic { position: relative; }
+#surgxRoot .sgx-fs {
+  position: absolute; right: 4px; bottom: 4px; z-index: 2; width: 44px; height: 44px; padding: 0;
+  display: grid; place-items: center; border: 0; border-radius: 12px; cursor: pointer;
+  background: rgba(0, 0, 0, .28); color: #fff; -webkit-tap-highlight-color: transparent;
+}
+#surgxRoot .sgx-fs:active { background: rgba(0, 0, 0, .5); }
+#surgxRoot .sgx-fs-on {
+  position: fixed; inset: 0; z-index: 2147483000; margin: 0; border-radius: 0; aspect-ratio: auto;
+  background: #000; display: flex; align-items: center; justify-content: center;
+}
+#surgxRoot .sgx-fs-on img { width: 100%; height: 100%; object-fit: contain; border-radius: 0; }
+#surgxRoot .sgx-fs-on .sgx-fs { right: max(10px, env(safe-area-inset-right)); bottom: max(10px, env(safe-area-inset-bottom)); }
+/* Phone upright: turn the clip sideways so it fills the screen without needing auto-rotate. The size comes
+   from fsSize() because the app zooms <html> (0.95) and 100vh under that zoom falls short of the screen. */
+@media (orientation: portrait) {
+  #surgxRoot .sgx-fs-on { inset: auto; top: 50%; left: 50%; width: var(--sgx-fs-w, 100vh); height: var(--sgx-fs-h, 100vw); transform: translate(-50%, -50%) rotate(90deg); }
+  #surgxRoot .sgx-fs-on .sgx-fs { right: 10px; bottom: 10px; }
+}
 #surgxRoot .sgx-media .cap { margin-top: 6px; font: 500 11.5px/1.5 var(--sgx-sans); color: var(--sgx-muted); }
 #surgxRoot .sgx-media .attr { margin-top: 3px; font: 500 10.5px/1.4 var(--sgx-sans); color: var(--sgx-faint); }
 #surgxRoot .sgx-media.pending {
@@ -393,15 +510,17 @@ body.dark #surgxRoot .sgx-item.tc a, body.v3-dark #surgxRoot .sgx-item.tc a { co
 /* ── cases ────────────────────────────────────────────────────────────────── */
 
 #surgxRoot .sgx-stem {
-  background: var(--sgx-surface); border: 1px solid var(--sgx-line); border-left: 4px solid var(--sgx-steel);
-  border-radius: 0 var(--sgx-r) var(--sgx-r) 0; padding: 14px 15px; margin-bottom: 12px;
+  background: var(--sgx-surface); border: 1px solid var(--sgx-line);
+  border-radius: var(--sgx-r); padding: 14px 15px; margin-bottom: 12px;
   font: 500 14px/1.6 var(--sgx-sans);
 }
 #surgxRoot .sgx-vitals { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 #surgxRoot .sgx-vital {
-  font: 600 11.5px/1 var(--sgx-mono); padding: 6px 9px; border-radius: 7px;
-  background: var(--sgx-surface-2); color: var(--sgx-ink); border: 1px solid var(--sgx-line);
+  display: inline-flex; flex-direction: column; gap: 2px; min-width: 64px;
+  font: 650 15px/1.15 var(--sgx-sans); font-variant-numeric: tabular-nums; padding: 7px 10px; border-radius: 8px;
+  background: var(--sgx-surface-2); color: var(--sgx-ink);
 }
+#surgxRoot .sgx-vital .k { font: 500 11.5px/1.2 var(--sgx-sans); color: var(--sgx-muted); }
 #surgxRoot .sgx-opt {
   display: block; width: 100%; box-sizing: border-box; text-align: left; cursor: pointer;
   padding: 12px 14px; margin-bottom: 8px; border-radius: var(--sgx-r-ctl);
@@ -418,7 +537,7 @@ body.dark #surgxRoot .sgx-item.tc a, body.v3-dark #surgxRoot .sgx-item.tc a { co
   background: var(--sgx-surface-2); border: 1px solid var(--sgx-line);
   font: 500 13px/1.6 var(--sgx-sans);
 }
-#surgxRoot .sgx-why .h { font: 700 10.5px/1.2 var(--sgx-sans); letter-spacing: .09em; text-transform: uppercase; color: var(--sgx-steel); margin-bottom: 6px; }
+#surgxRoot .sgx-why .h { font: 650 12.5px/1.2 var(--sgx-sans); letter-spacing: 0; color: var(--sgx-steel); margin-bottom: 6px; }
 #surgxRoot .sgx-why .miss { margin-top: 9px; color: var(--sgx-bad); font-weight: 600; }
 #surgxRoot .sgx-why .alt { margin-top: 9px; color: var(--sgx-muted); }
 #surgxRoot .sgx-progress { display: flex; gap: 4px; margin-bottom: 12px; }
@@ -432,32 +551,34 @@ body.dark #surgxRoot .sgx-item.tc a, body.v3-dark #surgxRoot .sgx-item.tc a { co
 #surgxRoot .sgx-ev .s { margin-top: 6px; font: 500 13px/1.6 var(--sgx-sans); color: var(--sgx-muted); }
 #surgxRoot .sgx-ev .src { margin-top: 9px; font: 500 11.5px/1.5 var(--sgx-sans); color: var(--sgx-faint); }
 #surgxRoot .sgx-ev .src a { color: var(--sgx-steel); }
-#surgxRoot .sgx-ev .own { margin-top: 8px; font: 600 10px/1.3 var(--sgx-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--sgx-faint); }
+#surgxRoot .sgx-ev .own { margin-top: 8px; font: 600 12px/1.35 var(--sgx-sans); letter-spacing: 0; color: var(--sgx-faint); }
 
 #surgxRoot .sgx-search {
   width: 100%; box-sizing: border-box; border: 1px solid var(--sgx-line); border-radius: var(--sgx-r-ctl);
   padding: 11px 13px; background: var(--sgx-surface); color: var(--sgx-ink);
   font: 500 14px/1.4 var(--sgx-sans); -webkit-appearance: none; margin-bottom: 12px;
 }
-#surgxRoot .sgx-search:focus { outline: 2px solid var(--sgx-steel); outline-offset: -1px; }
+#surgxRoot .sgx-search:focus, #surgxRoot .sgx-search:focus-visible { outline: none; box-shadow: none; border-color: color-mix(in srgb, var(--sgx-ink) 32%, var(--sgx-line)); }
 
 /* ── dark mode: the tokens already flip; only the hero needs a hand ───────── */
 
 body.dark #surgxRoot, body.v3-dark #surgxRoot {
-  --sgx-steel: #6FB4CC;
-  --sgx-steel-soft: rgba(111,180,204,.14);
+  --sgx-steel: #6CC3B3;
+  --sgx-steel-soft: rgba(108,195,179,.14);
+  --sgx-room-top: #0E2724;
+  --sgx-room-mid: #0B1A19;
+  --sgx-room-end: var(--rds-bg, #0A1012);
 }
-body.dark #surgxRoot .sgx-hero, body.v3-dark #surgxRoot .sgx-hero {
-  background: linear-gradient(160deg, #12333E 0%, #0A1E26 100%);
-}
-body.dark #surgxRoot .sgx-tab.on, body.v3-dark #surgxRoot .sgx-tab.on {
-  background: var(--sgx-steel); border-color: var(--sgx-steel); color: #06222B;
-}
+body.dark #surgxRoot .sgx-head, body.v3-dark #surgxRoot .sgx-head { border-bottom-color: rgba(108,195,179,.16); }
+body.dark #surgxRoot ::selection, body.v3-dark #surgxRoot ::selection { background: rgba(108,195,179,.3); }
+body.dark #surgxRoot .sgx-hero-logo, body.v3-dark #surgxRoot .sgx-hero-logo { filter: brightness(0) invert(1); }
+body.dark #surgxRoot .sgx-chips > [data-sgx="level"].on, body.v3-dark #surgxRoot .sgx-chips > [data-sgx="level"].on,
+body.dark #surgxRoot .sgx-choice .sgx-chip.on, body.v3-dark #surgxRoot .sgx-choice .sgx-chip.on { background: #2A2F33; color: #fff; }
 
 /* ── responsive + accessibility ───────────────────────────────────────────── */
 
 @media (min-width: 720px) {
-  #surgxRoot .sgx-hero { padding: 30px 24px 26px; }
+  #surgxRoot .sgx-hero { padding: 14px 24px 6px; }
   #surgxRoot .sgx-hero-mark { font-size: 36px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -470,7 +591,7 @@ body.dark #surgxRoot .sgx-tab.on, body.v3-dark #surgxRoot .sgx-tab.on {
 /* Every tappable control clears the 44px minimum. */
 #surgxRoot button, #surgxRoot .sgx-chip, #surgxRoot .sgx-tab { min-height: 38px; }
 #surgxRoot .sgx-sec, #surgxRoot .sgx-row, #surgxRoot .sgx-opt, #surgxRoot .sgx-btn { min-height: 46px; }
-#surgxRoot :focus-visible { outline: 2px solid var(--sgx-steel); outline-offset: 2px; }
+#surgxRoot :focus-visible:not(input:not([type="checkbox"], [type="radio"], [type="range"], [type="button"], [type="submit"], [type="reset"], [type="color"], [type="file"]), textarea, select, [contenteditable]) { outline: 2px solid var(--sgx-steel); outline-offset: 2px; }
 
 /* ── deep-linked calculators must render ABOVE the SURGX overlay ─────────────
    SURGX has no calculators of its own; a score chip deep-links into the
@@ -504,7 +625,7 @@ html.sgx-lock .abg { z-index: 1300; }
 #surgxRoot .sgx-bk-msg:not(:empty) { margin-top: 10px; font: 600 12.5px/1.45 var(--sgx-font, system-ui); }
 
 #surgxRoot .sgx-bk-form { display: flex; flex-direction: column; gap: 8px; width: 100%; }
-#surgxRoot .sgx-bk-l { font: 700 11.5px/1 var(--sgx-font, system-ui); letter-spacing: .04em; text-transform: uppercase; opacity: .7; }
+#surgxRoot .sgx-bk-l { font: 650 12.5px/1 var(--sgx-font, system-ui); letter-spacing: 0; opacity: .7; }
 #surgxRoot .sgx-bk-in { width: 100%; box-sizing: border-box; min-height: 46px; padding: 11px 12px; border-radius: 10px;
   border: 1px solid var(--sgx-line, #d7dee3); background: var(--sgx-surface, #fff); color: var(--sgx-ink, #14202b);
   font: 600 14px var(--sgx-font, system-ui); }
@@ -527,7 +648,7 @@ html.sgx-lock .abg { z-index: 1300; }
 #surgxRoot .sgx-md p { margin: 0 0 9px; }
 #surgxRoot .sgx-md strong { font-weight: 700; color: var(--sgx-ink); }
 #surgxRoot .sgx-md-h {
-  font: 700 12px var(--sgx-sans); letter-spacing: .04em; text-transform: uppercase;
+  font: 650 13px var(--sgx-sans); letter-spacing: 0;
   color: var(--sgx-steel); margin: 14px 0 6px;
 }
 #surgxRoot .sgx-md-ul { margin: 0 0 9px; padding-left: 18px; }
@@ -536,9 +657,447 @@ html.sgx-lock .abg { z-index: 1300; }
 #surgxRoot .sgx-fld input, #surgxRoot .sgx-fld textarea {
   transition: border-color var(--sgx-dur, .2s) var(--sgx-ease, ease), box-shadow var(--sgx-dur, .2s) var(--sgx-ease, ease);
 }
-#surgxRoot .sgx-fld input:focus, #surgxRoot .sgx-fld textarea:focus {
-  outline: none; border-color: var(--sgx-steel); box-shadow: 0 0 0 3px rgba(31,78,95,.25);
+#surgxRoot .sgx-fld input:focus, #surgxRoot .sgx-fld input:focus-visible, #surgxRoot .sgx-fld textarea:focus, #surgxRoot .sgx-fld textarea:focus-visible {
+  outline: none; box-shadow: none; border-color: color-mix(in srgb, var(--sgx-ink) 32%, var(--sgx-line));
 }
 
 /* iPad pass (2026-10-16): the "Ask the senior surgeon" box had no styling (171 px, monospace, browser border). */
 #surgxRoot #sgxMentorQ { display: block; width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; padding: 10px 12px; border: 1px solid var(--line, #d7dee3); border-radius: 10px; margin: 8px 0; background: var(--panel, #fff); color: inherit; }
+/* iPad: .sgx-scroll spans the screen; the wrap column widens to 960px. */
+@media (min-width: 700px) { #surgxRoot .sgx-wrap { max-width: 960px; } }
+
+/* ── home in the CliniX pattern (owner 2026-11-11: "it should look like CliniX UI") ─────────────
+   No top bar on home: a round close button floats on the wash, top RIGHT (owner 2026-11-11), the monogram sits
+   inline with the live-text wordmark in the brand green, a one-line tagline, a titled section group
+   with icon tiles (as .cx-rows / .cx-row-ic). Inner screens keep the sticky .sgx-head bar. */
+#surgxRoot .sgx-hero { position: relative; padding: calc(env(safe-area-inset-top, 0px) + 66px) 22px 6px; }
+#surgxRoot .sgx-hero-close {
+  position: absolute; top: calc(env(safe-area-inset-top, 0px) + 12px); right: 16px;
+  width: 40px; height: 40px; border-radius: 50%;
+  background: rgba(255,255,255,.62); box-shadow: 0 1px 2px rgba(16,48,59,.10); color: var(--sgx-ink);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  transition: transform .2s var(--sgx-ease);
+}
+#surgxRoot .sgx-hero-close:active { transform: scale(.94); background: rgba(255,255,255,.85); }
+#surgxRoot .sgx-hero-close .material-symbols-rounded { font-size: 20px; }
+#surgxRoot .sgx-hero-mark { display: flex; align-items: center; gap: 12px; font-size: 32px; font-weight: 750; letter-spacing: -.03em; line-height: 1.05; color: var(--sgx-steel); }
+#surgxRoot .sgx-hero-mark sup { font-size: .5em; top: -.7em; }
+#surgxRoot .sgx-hero-logo {
+  flex: 0 0 auto; display: block; width: 36px; height: 40px; margin: 0; filter: none; background: var(--sgx-steel);
+  -webkit-mask: url("/surgx-logo.png") center / contain no-repeat; mask: url("/surgx-logo.png") center / contain no-repeat;
+}
+#surgxRoot .sgx-hero-tag { margin-top: 10px; max-width: 34ch; font: 500 15px/1.45 var(--sgx-sans); color: var(--sgx-muted); }
+#surgxRoot .sgx-hero + .sgx-wrap .sgx-seclabel { font: 700 21px/1.2 var(--sgx-sans); letter-spacing: -.024em; color: var(--sgx-ink); margin: 22px 2px 12px; }
+#surgxRoot .sgx-secs { background: var(--sgx-surface); border-radius: 16px; box-shadow: 0 1px 2px rgba(16,48,59,.06), 0 6px 18px -8px rgba(16,48,59,.14); overflow: hidden; }
+#surgxRoot .sgx-secs .sgx-sec, #surgxRoot .sgx-secs .sgx-sec:has(+ .sgx-sec), #surgxRoot .sgx-secs .sgx-sec + .sgx-sec {
+  position: relative; margin: 0; border: 0; border-radius: 0; background: transparent; min-height: 64px; padding: 12px 16px; gap: 14px;
+}
+#surgxRoot .sgx-secs .sgx-sec + .sgx-sec::before { content: ""; position: absolute; top: 0; left: 64px; right: 0; height: 1px; background: var(--sgx-line); }
+#surgxRoot .sgx-secs .sgx-sec:active { background: var(--sgx-surface-2); }
+#surgxRoot .sgx-sec .ico { flex: 0 0 auto; display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 9px; background: var(--sgx-steel-soft); color: var(--sgx-steel); }
+#surgxRoot .sgx-sec .ico .material-symbols-rounded { font-size: 19px; }
+#surgxRoot .sgx-secs .sgx-sec .tt { font: 600 16px/1.25 var(--sgx-sans); letter-spacing: -.016em; }
+#surgxRoot .sgx-secs .sgx-sec .sb { font: 500 13.5px/1.35 var(--sgx-sans); }
+#surgxRoot .sgx-secs .sgx-sec .go .material-symbols-rounded { font-size: 18px; }
+body.dark #surgxRoot .sgx-hero-close, body.v3-dark #surgxRoot .sgx-hero-close { background: rgba(239,233,215,.10); box-shadow: none; }
+body.dark #surgxRoot .sgx-hero-logo, body.v3-dark #surgxRoot .sgx-hero-logo { filter: none; }
+body.dark #surgxRoot .sgx-secs, body.v3-dark #surgxRoot .sgx-secs { box-shadow: 0 0 0 1px var(--sgx-line); }
+@media (min-width: 720px) { #surgxRoot .sgx-hero { padding: calc(env(safe-area-inset-top, 0px) + 70px) 24px 6px; } #surgxRoot .sgx-hero-mark { font-size: 34px; } }
+@media (prefers-reduced-motion: reduce) { #surgxRoot .sgx-hero-close { transition: none; } #surgxRoot .sgx-hero-close:active { transform: none; } }
+
+/* iPad (owner 2026-11-21: "SurgX is not iPad optimised", it read stretched at 960px): one 700px reading column (renders wider under the app's iPad text scale),
+   and the top bar, section tabs, sticky bar and home hero line up with that same column instead of the screen edges. */
+@media (min-width: 700px) {
+  #surgxRoot .sgx-wrap { max-width: 700px; padding-left: 0; padding-right: 0; }
+  #surgxRoot .sgx-head,
+  #surgxRoot .sgx-tabs,
+  #surgxRoot .sgx-sticky { padding-left: max(16px, calc((100% - 700px) / 2)); padding-right: max(16px, calc((100% - 700px) / 2)); }
+  #surgxRoot .sgx-hero { max-width: 700px; padding-left: 0; padding-right: 0; }
+  #surgxRoot .sgx-hero-close { right: max(16px, calc((100% - 700px) / 2)); }
+}
+
+/* Procedure sections as clear buttons (owner 2026-11-21: users did not see the text tab row as buttons and never reached
+   Steps). Numbered, bordered, wrapping so nothing hides off-screen; Steps highlighted with its count; a Next button
+   ends each section. */
+#surgxRoot .sgx-secnav { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 16px; background: var(--sgx-room-top); border-bottom: 1px solid var(--sgx-line); }
+#surgxRoot .sgx-secbtn { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 14px 0 6px; border-radius: 20px; border: 1px solid var(--sgx-line); background: var(--sgx-surface); color: var(--sgx-ink); font: 600 14px/1 var(--sgx-sans); cursor: pointer; box-shadow: 0 1px 0 rgba(15,94,85,.10), 0 2px 6px rgba(16,48,59,.06); transition: transform .1s var(--sgx-ease, ease); }
+#surgxRoot .sgx-secbtn .n { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: var(--sgx-steel-soft); color: var(--sgx-primary); font: 700 12.5px/1 var(--sgx-sans); }
+#surgxRoot .sgx-secbtn .ct { margin-left: 2px; padding: 3px 7px; border-radius: 10px; background: var(--sgx-primary); color: #fff; font: 700 11.5px/1 var(--sgx-sans); }
+#surgxRoot .sgx-secbtn:active { transform: translateY(1px); }
+#surgxRoot .sgx-secbtn.on { background: var(--sgx-primary); border-color: var(--sgx-primary); color: #fff; box-shadow: none; }
+#surgxRoot .sgx-secbtn.on .n { background: rgba(255,255,255,.22); color: #fff; }
+#surgxRoot .sgx-secbtn.on .ct { background: #fff; color: var(--sgx-primary); }
+#surgxRoot .sgx-secbtn.steps:not(.on) { border-color: var(--sgx-primary); color: var(--sgx-primary); }
+#surgxRoot .sgx-secbtn:focus-visible, #surgxRoot .sgx-nextsec:focus-visible, #surgxRoot .sgx-tosteps:focus-visible { outline: 2px solid var(--sgx-primary); outline-offset: 2px; }
+#surgxRoot .sgx-nextsec { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 54px; margin: 14px 0 4px; padding: 0 18px; border: none; border-radius: var(--sgx-r, 14px); background: var(--sgx-primary); color: #fff; font: 700 16px/1.2 var(--sgx-sans); text-align: left; cursor: pointer; box-shadow: 0 2px 0 rgba(0,0,0,.18), 0 6px 14px rgba(16,48,59,.16); }
+#surgxRoot .sgx-nextsec:active { transform: translateY(1px); }
+#surgxRoot .sgx-tosteps { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 46px; margin: 4px 0 8px; border: 1px solid var(--sgx-primary); border-radius: var(--sgx-r, 14px); background: transparent; color: var(--sgx-primary); font: 700 14.5px/1 var(--sgx-sans); cursor: pointer; }
+body.dark #surgxRoot .sgx-secbtn.on .ct, body.v3-dark #surgxRoot .sgx-secbtn.on .ct { color: #0b1a1d; }
+@media (min-width: 700px) { #surgxRoot .sgx-secnav { padding-left: max(16px, calc((100% - 700px) / 2)); padding-right: max(16px, calc((100% - 700px) / 2)); } }
+@media (prefers-reduced-motion: reduce) { #surgxRoot .sgx-secbtn, #surgxRoot .sgx-nextsec { transition: none; } }
+
+/* Owner 2026-11-21: sections as ONE horizontal sliding row, not wrapped lines. Snap scrolling, a soft fade at the right
+   edge says there is more, and the active button is scrolled into view after every change (surgx-screens.js). */
+#surgxRoot .sgx-secnav { flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-left: 16px; -webkit-overflow-scrolling: touch; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); }
+#surgxRoot .sgx-secnav::-webkit-scrollbar { display: none; }
+#surgxRoot .sgx-secbtn { flex: 0 0 auto; scroll-snap-align: start; white-space: nowrap; }
+@media (min-width: 700px) { #surgxRoot .sgx-secnav { scroll-padding-left: max(16px, calc((100% - 700px) / 2)); } }
+
+/* ── note editor premium + Audio Scribe (owner 2026-12-20) ──────────────────
+   Fixes from the phone screenshots: dictation textarea was outside .sgx-fld so it
+   rendered tiny/default while its explanation inherited huge type; sticky bar
+   covered the preview and clipped "filled". Scoped to note editor classes. */
+#surgxRoot .sgx-notewrap { padding: 16px 16px 132px; }
+#surgxRoot .sgx-dictcard, #surgxRoot .sgx-previewcard {
+  border-radius: 28px; padding: 18px; margin-bottom: 14px;
+  box-shadow: 0 12px 32px rgba(13,27,36,.08), inset 0 1px 0 rgba(255,255,255,.5);
+}
+#surgxRoot .sgx-dict-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+#surgxRoot .sgx-dictcard h4, #surgxRoot .sgx-previewcard h4 {
+  margin: 0; font: 700 17px/1.25 var(--sgx-sans); letter-spacing: -.021em; color: var(--sgx-ink);
+}
+#surgxRoot .sgx-ondevice {
+  display: inline-flex; align-items: center; gap: 4px; flex: 0 0 auto;
+  font: 600 11.5px/1 var(--sgx-sans); color: var(--sgx-muted);
+  border: 1px solid var(--sgx-line); border-radius: 999px; padding: 6px 9px;
+}
+#surgxRoot .sgx-ondevice .material-symbols-rounded { font-size: 14px; }
+#surgxRoot .sgx-dict-note { margin: 8px 0 0; font: 500 13.5px/1.55 var(--sgx-sans); color: var(--sgx-muted); }
+#surgxRoot .sgx-microw { display: flex; align-items: center; gap: 12px; margin: 16px 0 14px; }
+#surgxRoot .sgx-mic {
+  flex: 0 0 auto; width: 64px; height: 64px; border-radius: 50%; border: 0; cursor: pointer;
+  display: grid; place-items: center; color: #fff; background: var(--sgx-steel);
+  box-shadow: 0 10px 24px rgba(15,94,85,.32), inset 0 1px 0 rgba(255,255,255,.35);
+  transition: transform .18s var(--sgx-ease), background-color .18s var(--sgx-ease);
+  -webkit-tap-highlight-color: transparent;
+}
+#surgxRoot .sgx-mic .material-symbols-rounded { font-size: 30px; }
+#surgxRoot .sgx-mic:active { transform: scale(.96); }
+#surgxRoot .sgx-micmeta { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+#surgxRoot #sgxScribeStatus { font: 600 13.5px/1.4 var(--sgx-sans); color: var(--sgx-ink); }
+#surgxRoot .sgx-mictimer { font: 600 13px/1.2 var(--sgx-sans); color: var(--sgx-muted); font-variant-numeric: tabular-nums; min-height: 16px; }
+#surgxRoot .sgx-miccancel { flex: 0 0 auto; border-radius: 999px; min-height: 44px; }
+#surgxRoot .sgx-dict-label { display: block; margin: 0 2px 6px; font: 650 12px/1.3 var(--sgx-sans); color: var(--sgx-muted); }
+#surgxRoot .sgx-dict-text {
+  width: 100%; box-sizing: border-box; min-height: 128px; resize: vertical; -webkit-appearance: none;
+  border: 1px solid var(--sgx-line); border-radius: 20px; padding: 14px 15px;
+  background: var(--sgx-surface-2); color: var(--sgx-ink); font: 500 15.5px/1.55 var(--sgx-sans);
+}
+#surgxRoot .sgx-dict-text:focus { outline: none; border-color: color-mix(in srgb, var(--sgx-ink) 32%, var(--sgx-line)); }
+#surgxRoot .sgx-dictcard .sgx-btnrow .sgx-btn { border-radius: 999px; min-height: 52px; font-size: 15px; }
+#surgxRoot .sgx-struct-note { margin-top: 12px; font: 600 13px/1.55 var(--sgx-sans); color: var(--sgx-muted); }
+#surgxRoot .sgx-fieldmic {
+  flex: 0 0 auto; margin-left: auto; width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid var(--sgx-line); background: var(--sgx-surface); color: var(--sgx-muted);
+  display: grid; place-items: center; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+#surgxRoot .sgx-fld label .sgx-prov + .sgx-fieldmic { margin-left: 0; }
+#surgxRoot .sgx-fieldmic .material-symbols-rounded { font-size: 20px; }
+#surgxRoot .sgx-fld input, #surgxRoot .sgx-fld textarea { border-radius: 16px; padding: 12px 13px; font-size: 15px; min-height: 48px; }
+#surgxRoot .sgx-confirm { min-height: 44px; padding: 10px 14px; font-size: 12.5px; }
+#surgxRoot .sgx-previewcard .sgx-pre { border-radius: 20px; padding: 15px; margin-top: 12px; font-size: 13px; }
+#surgxRoot .sgx-sticky {
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); gap: 10px;
+  background: color-mix(in srgb, var(--sgx-surface) 86%, transparent);
+  -webkit-backdrop-filter: blur(26px) saturate(190%); backdrop-filter: blur(26px) saturate(190%);
+  box-shadow: 0 -10px 30px rgba(13,27,36,.10), inset 0 1px 0 rgba(255,255,255,.45);
+}
+#surgxRoot .sgx-sticky .stat { font-size: 13px; line-height: 1.35; text-decoration: none !important; }
+#surgxRoot .sgx-sticky .stat .sub { display: block; margin-top: 1px; font-weight: 500; color: var(--sgx-muted); }
+#surgxRoot .sgx-sticky .sgx-btn { flex: 0 0 auto; min-height: 52px; border-radius: 999px; padding: 12px 18px; font-size: 14.5px; }
+#surgxRoot .sgx-sticky .sgx-btn.pri[disabled] { background: var(--sgx-surface-2); border-color: var(--sgx-line); color: var(--sgx-faint); opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  #surgxRoot .sgx-mic.rec, #surgxRoot .sgx-fieldmic.rec, }
+#surgxRoot .sgx-dict-text { resize: none; }
+body.dark #surgxRoot, body.v3-dark #surgxRoot {
+  --sgx-bad-bg: rgba(180,35,50,.18); --sgx-warn-bg: rgba(217,164,65,.16); --sgx-ok-bg: rgba(46,160,113,.16);
+}
+#surgxRoot .sgx-miccancel[hidden] { display: none !important; }
+#surgxRoot .sgx-mic { background: #0F5E55; }
+#surgxRoot .sgx-mic.rec { background: #B42332; }
+#surgxRoot .sgx-dictcard .sgx-btn.pri { background: #0F5E55; border-color: #0F5E55; color: #fff; }
+
+/* ── note editor v2 · Apple HIG pass (owner 2026-12-20) ───────────────────
+   Research rules applied (RESEARCH.md in patch): Liquid Glass is for the
+   material; inset-grouped sections like iOS Settings; SF type scale;
+   8pt grid, 16pt margins; concentric radii; spring motion, interruptible,
+   transform/opacity only; reduced motion = fades. No gradient text/glow. */
+#surgxRoot { --sgx-spring: cubic-bezier(.32,1.18,.36,1); --sgx-grouped: #F2F2F7; --sgx-grouped-card: #FFFFFF; }
+body.dark #surgxRoot, body.v3-dark #surgxRoot { --sgx-grouped: #000000; --sgx-grouped-card: #1C1C1E; }
+/* glass header over content (control layer), content scrolls beneath */
+#surgxRoot:has(.sgx-notewrap) .sgx-head {
+  background: color-mix(in srgb, var(--sgx-surface) 72%, transparent);
+  -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%);
+  border-bottom: 0; box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--sgx-ink) 8%, transparent);
+}
+#surgxRoot:has(.sgx-notewrap) .sgx-hbtn { width: 44px; height: 44px; border-radius: 50%; transition: transform .18s var(--sgx-spring), background-color .18s ease; }
+#surgxRoot:has(.sgx-notewrap) .sgx-hbtn:active { transform: scale(.92); }
+#surgxRoot .sgx-notewrap { background: var(--sgx-grouped); padding: 8px 16px 140px; border-radius: 0; }
+/* large title hierarchy (Title 1 / Subheadline), left aligned */
+#surgxRoot .sgx-notetitle { padding: 8px 4px 16px; }
+#surgxRoot .sgx-notetitle h2 { margin: 0; font: 700 28px/1.15 var(--sgx-sans); letter-spacing: -.024em; color: var(--sgx-ink); }
+#surgxRoot .sgx-notetitle p { margin: 6px 0 0; font: 500 15px/1.45 var(--sgx-sans); color: var(--sgx-muted); }
+#surgxRoot .sgx-legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 12px; font: 600 12.5px/1 var(--sgx-sans); color: var(--sgx-muted); }
+#surgxRoot .sgx-legend span { display: inline-flex; align-items: center; gap: 6px; }
+#surgxRoot .sgx-legend .dot { width: 8px; height: 8px; border-radius: 50%; }
+#surgxRoot .sgx-legend .dot.ok { background: var(--sgx-ok); }
+#surgxRoot .sgx-legend .dot.ai { background: #D9A441; }
+#surgxRoot .sgx-legend .dot.bad { background: var(--sgx-bad); }
+/* content cards: solid grouped material, NOT glass (Apple rule) */
+#surgxRoot .sgx-notewrap .sgx-card { background: var(--sgx-grouped-card); border: 0; border-radius: 20px; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+#surgxRoot .sgx-dictcard, #surgxRoot .sgx-previewcard { padding: 20px; margin-bottom: 24px; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+#surgxRoot .sgx-dictcard h4, #surgxRoot .sgx-previewcard h4 { font: 700 20px/1.2 var(--sgx-sans); letter-spacing: -.02em; }
+#surgxRoot .sgx-dict-note { font: 500 13px/1.55 var(--sgx-sans); margin-top: 8px; }
+#surgxRoot .sgx-microw { margin: 20px 0 16px; gap: 16px; }
+#surgxRoot .sgx-mic {
+  position: relative; width: 72px; height: 72px; background: var(--sgx-steel); color: #fff;
+  box-shadow: 0 12px 28px rgba(15,94,85,.30), inset 0 1px 0 rgba(255,255,255,.45), inset 0 -8px 16px rgba(0,0,0,.14);
+  transition: transform .22s var(--sgx-spring), background-color .2s ease;
+}
+body.dark #surgxRoot .sgx-mic, body.v3-dark #surgxRoot .sgx-mic { background: #14544B; }
+#surgxRoot .sgx-mic:active { transform: scale(.93); }
+#surgxRoot #sgxScribeStatus { font: 600 15px/1.35 var(--sgx-sans); letter-spacing: -.01em; }
+#surgxRoot .sgx-mictimer { font: 600 15px/1.2 var(--sgx-sans); color: var(--sgx-bad); }
+/* transcript: grouped inset field, Body size, concentric radius 20-? */
+#surgxRoot .sgx-dict-label { font: 600 13px/1.3 var(--sgx-sans); text-transform: uppercase; letter-spacing: .04em; margin: 0 4px 8px; }
+#surgxRoot .sgx-dict-text {
+  background: var(--sgx-grouped); border: 0; border-radius: 16px; padding: 16px;
+  font: 500 17px/1.5 var(--sgx-sans); min-height: 120px; transition: box-shadow .2s ease;
+}
+#surgxRoot .sgx-dict-text:focus { box-shadow: 0 0 0 2px color-mix(in srgb, var(--sgx-steel) 55%, transparent); }
+#surgxRoot .sgx-dictcard .sgx-btnrow .sgx-btn { min-height: 50px; font: 600 16px/1 var(--sgx-sans); letter-spacing: -.01em; transition: transform .18s var(--sgx-spring); }
+#surgxRoot .sgx-dictcard .sgx-btnrow .sgx-btn:active { transform: scale(.975); }
+#surgxRoot .sgx-struct-note { background: var(--sgx-grouped); border-radius: 12px; padding: 12px 14px; font: 600 13px/1.5 var(--sgx-sans); color: var(--sgx-ink); }
+/* inset-grouped sections: header outside, card, hairlines inset, borderless fields */
+#surgxRoot .sgx-notesec { margin-bottom: 24px; }
+#surgxRoot .sgx-notesec > .h {
+  font: 600 13px/1.3 var(--sgx-sans); text-transform: uppercase; letter-spacing: .05em;
+  color: var(--sgx-muted); margin: 0 4px 8px;
+}
+#surgxRoot .sgx-notesec > .n { font: 500 13px/1.45 var(--sgx-sans); margin: 0 4px 8px; }
+#surgxRoot .sgx-notesec .sgx-fld {
+  background: var(--sgx-grouped-card); margin: 0; padding: 12px 16px 12px; position: relative;
+}
+#surgxRoot .sgx-notesec .sgx-fld:first-of-type { border-radius: 20px 20px 0 0; }
+#surgxRoot .sgx-notesec .sgx-fld:last-of-type { border-radius: 0 0 20px 20px; }
+#surgxRoot .sgx-notesec .sgx-fld:only-of-type { border-radius: 20px; }
+#surgxRoot .sgx-notesec .sgx-fld + .sgx-fld::before {
+  content: ""; position: absolute; top: 0; left: 16px; right: 0; height: 1px;
+  background: color-mix(in srgb, var(--sgx-ink) 10%, transparent);
+}
+#surgxRoot .sgx-notewrap .sgx-fld label { font: 600 13px/1.3 var(--sgx-sans); color: var(--sgx-muted); margin-bottom: 2px; min-height: 20px; }
+#surgxRoot .sgx-notewrap .sgx-fld input, #surgxRoot .sgx-notewrap .sgx-fld textarea {
+  border: 0; background: transparent; border-radius: 0; padding: 4px 0 6px; min-height: 32px;
+  font: 500 17px/1.45 var(--sgx-sans); color: var(--sgx-ink);
+}
+#surgxRoot .sgx-notewrap .sgx-fld textarea { min-height: 44px; }
+#surgxRoot .sgx-notewrap .sgx-fld.is-missing input, #surgxRoot .sgx-notewrap .sgx-fld.is-missing textarea,
+#surgxRoot .sgx-notewrap .sgx-fld.is-ai input, #surgxRoot .sgx-notewrap .sgx-fld.is-ai textarea { background: transparent; }
+#surgxRoot .sgx-notewrap .sgx-fld:focus-within { box-shadow: inset 0 0 0 1px var(--sgx-steel); }
+#surgxRoot .sgx-prov { font: 600 11px/1 var(--sgx-sans); padding: 4px 8px; border-radius: 999px; text-transform: uppercase; letter-spacing: .03em; }
+#surgxRoot .sgx-fieldmic { width: 36px; height: 36px; border: 0; background: var(--sgx-grouped); color: var(--sgx-muted); transition: transform .18s var(--sgx-spring); position: relative; }
+#surgxRoot .sgx-fieldmic::after { content: ""; position: absolute; inset: -4px; } /* 44pt target */
+#surgxRoot .sgx-fieldmic:active { transform: scale(.9); }
+#surgxRoot .sgx-confirm { margin: 8px 0 4px; min-height: 36px; padding: 8px 14px; font: 600 13px/1 var(--sgx-sans); background: var(--sgx-steel-soft); border: 0; color: var(--sgx-steel); transition: transform .18s var(--sgx-spring); position: relative; }
+#surgxRoot .sgx-confirm::after { content: ""; position: absolute; inset: -4px 0; }
+#surgxRoot .sgx-confirm:active { transform: scale(.96); }
+#surgxRoot .sgx-confirm.done { background: var(--sgx-ok-bg); color: var(--sgx-ok); }
+#surgxRoot .sgx-notewrap .sgx-chip { min-height: 44px; border-radius: 999px; padding: 10px 16px; font: 600 15px/1 var(--sgx-sans); transition: transform .18s var(--sgx-spring), background-color .18s ease, color .18s ease; }
+#surgxRoot .sgx-notewrap .sgx-chip:active { transform: scale(.95); }
+/* filled fields: subtle tint, fades out */
+@keyframes sgxFill { 0% { background: var(--sgx-warn-bg); } 100% { background: var(--sgx-grouped-card); } }
+#surgxRoot .sgx-fld.just-filled { animation: sgxFill 1.2s ease-out both; }
+/* preview: document on grouped, mono footnote */
+#surgxRoot .sgx-previewcard .sgx-pre { background: var(--sgx-grouped); border: 0; border-radius: 16px; padding: 16px; font: 500 13px/1.65 var(--sgx-mono); }
+#surgxRoot .sgx-previewcard .sgx-btn { min-height: 50px; border-radius: 999px; font: 600 15px/1 var(--sgx-sans); transition: transform .18s var(--sgx-spring); }
+#surgxRoot .sgx-previewcard .sgx-btn:active { transform: scale(.97); }
+/* sticky bar: floating glass capsule (control layer), progress + actions */
+#surgxRoot .sgx-sticky {
+  margin: 0 12px calc(10px + env(safe-area-inset-bottom, 0px)); border-radius: 28px;
+  padding: 12px 12px 12px 18px; gap: 8px; border: 0;
+  background: color-mix(in srgb, var(--sgx-surface) 78%, transparent);
+  -webkit-backdrop-filter: blur(28px) saturate(190%); backdrop-filter: blur(28px) saturate(190%);
+  box-shadow: 0 16px 40px rgba(0,0,0,.16), inset 0 1px 0 rgba(255,255,255,.5), inset 0 0 0 1px color-mix(in srgb, var(--sgx-ink) 8%, transparent);
+}
+#surgxRoot .sgx-sticky .stat { font: 600 13px/1.3 var(--sgx-sans); }
+#surgxRoot .sgx-prog { display: block; height: 4px; border-radius: 999px; margin-top: 6px; max-width: 128px; background: color-mix(in srgb, var(--sgx-ink) 12%, transparent); overflow: hidden; }
+#surgxRoot .sgx-prog i { display: block; height: 100%; border-radius: 999px; background: var(--sgx-steel); transition: width .5s var(--sgx-spring); }
+#surgxRoot .sgx-sticky .stat.ok .sgx-prog i { background: var(--sgx-ok); }
+#surgxRoot .sgx-sticky .sgx-btn { min-height: 50px; border-radius: 999px; padding: 12px 18px; font: 600 15px/1 var(--sgx-sans); transition: transform .18s var(--sgx-spring); }
+#surgxRoot .sgx-sticky .sgx-btn:active { transform: scale(.95); }
+#surgxRoot .sgx-disclaim { font: 500 13px/1.55 var(--sgx-sans); color: var(--sgx-muted); padding: 4px 4px 0; }
+@media (prefers-reduced-motion: reduce) {
+  #surgxRoot .sgx-notewrap > *, #surgxRoot .sgx-fld.just-filled { animation: none; }
+  #surgxRoot .sgx-mic, #surgxRoot .sgx-sticky .sgx-btn, #surgxRoot .sgx-prog i,
+  #surgxRoot .sgx-notewrap .sgx-chip, #surgxRoot .sgx-confirm { transition: none; }
+}
+
+body.dark #surgxRoot .sgx-mic.rec, body.v3-dark #surgxRoot .sgx-mic.rec { background: var(--sgx-bad); }
+#surgxRoot .sgx-sticky .stat b { white-space: nowrap; }
+#surgxRoot .sgx-sticky .sgx-btn { padding: 12px 16px; }
+/* "7 required fields missing" ran under the Save button on a phone: a little smaller, and it wraps rather than overprints. */
+@media (max-width: 480px) { #surgxRoot .sgx-sticky .stat { font-size: 12px; } #surgxRoot .sgx-sticky .stat b { white-space: normal; text-wrap: balance; } #surgxRoot .sgx-sticky .sgx-btn { padding: 12px 13px; font-size: 14px; } }
+
+/* SF typography: optical sizes (Text ≤19, Display ≥20), tracking tightest at Body 17. */
+#surgxRoot {
+  --sgx-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", Inter, system-ui, sans-serif;
+  --sgx-display: "SF Pro Display", -apple-system, BlinkMacSystemFont, Inter, system-ui, sans-serif;
+  font-optical-sizing: auto; text-rendering: optimizeLegibility; letter-spacing: -.011em;
+}
+#surgxRoot .sgx-notetitle h2 { font: 700 28px/1.12 var(--sgx-display); letter-spacing: -.02em; }
+#surgxRoot .sgx-dictcard h4, #surgxRoot .sgx-previewcard h4 { font: 700 20px/1.2 var(--sgx-display); letter-spacing: -.02em; }
+#surgxRoot .sgx-notetitle p { font: 400 15px/1.45 var(--sgx-sans); letter-spacing: -.015em; }
+#surgxRoot .sgx-dict-note { font: 400 13px/1.55 var(--sgx-sans); letter-spacing: -.006em; }
+#surgxRoot .sgx-dict-text, #surgxRoot .sgx-notewrap .sgx-fld input, #surgxRoot .sgx-notewrap .sgx-fld textarea {
+  font: 400 17px/1.45 var(--sgx-sans); letter-spacing: -.025em;
+}
+#surgxRoot .sgx-notesec > .h, #surgxRoot .sgx-dict-label {
+  font: 600 13px/1.3 var(--sgx-sans); text-transform: uppercase; letter-spacing: .06em;
+}
+#surgxRoot .sgx-notewrap .sgx-fld label { font: 600 13px/1.3 var(--sgx-sans); letter-spacing: -.006em; }
+#surgxRoot #sgxScribeStatus { font: 600 15px/1.35 var(--sgx-sans); letter-spacing: -.015em; }
+#surgxRoot .sgx-mictimer { font: 600 15px/1.2 var(--sgx-sans); font-variant-numeric: tabular-nums; min-height: 18px; }
+#surgxRoot .sgx-sticky .stat, #surgxRoot .sgx-sticky .sgx-btn { letter-spacing: -.01em; }
+
+/* fixed-height row: idle and recording occupy identical space */
+#surgxRoot .sgx-microw { height: 72px; margin: 16px 0 16px; gap: 14px; }
+#surgxRoot .sgx-micmeta { min-height: 40px; justify-content: center; }
+/* idle mic disc (restraint pass below sets final material) */
+#surgxRoot .sgx-mic {
+  flex: 0 0 72px; width: 72px; height: 72px; color: var(--sgx-steel);
+  background: linear-gradient(180deg, rgba(255,255,255,.82), rgba(255,255,255,.58));
+  -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: 0 10px 26px rgba(15,94,85,.16), inset 0 1px 0 rgba(255,255,255,.9), inset 0 0 0 1px rgba(15,94,85,.14);
+  transition: transform .28s var(--sgx-spring), background-color .3s ease, box-shadow .3s ease;
+}
+body.dark #surgxRoot .sgx-mic, body.v3-dark #surgxRoot .sgx-mic {
+  color: #7FD1C0; background: linear-gradient(180deg, rgba(66,66,74,.66), rgba(38,38,44,.60));
+  box-shadow: 0 10px 26px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.22), inset 0 0 0 1px rgba(255,255,255,.10);
+}
+#surgxRoot .sgx-micglyph { width: 34px; height: 34px; display: block; margin: auto;
+  transition: opacity .3s ease, transform .38s var(--sgx-spring); }
+#surgxRoot .sgx-micglyph.sm { width: 19px; height: 19px; }
+
+/* ── v4 restraint pass (owner 2026-12-20): less vibe-coded, more professional ──
+   Voice Memos / Notes / Health register. No orb, rings, breath, decorative
+   waveform, glow or stagger theatrics. Glass only on the sticky bar. One
+   accent (steel), red only for recording. Weights regular/semibold only. */
+@keyframes sgxFade { from { opacity: 0; } to { opacity: 1; } }
+#surgxRoot .sgx-notewrap > * { animation: sgxFade .25s ease both; }
+#surgxRoot:has(.sgx-notewrap) .sgx-head {
+  background: var(--sgx-surface); -webkit-backdrop-filter: none; backdrop-filter: none;
+  box-shadow: inset 0 -1px 0 var(--sgx-line);
+}
+#surgxRoot .sgx-notetitle h2 { font: 600 22px/1.2 var(--sgx-sans); letter-spacing: -.02em; }
+#surgxRoot .sgx-dictcard h4, #surgxRoot .sgx-previewcard h4 { font: 600 17px/1.3 var(--sgx-sans); letter-spacing: -.015em; }
+#surgxRoot .sgx-notewrap .sgx-card, #surgxRoot .sgx-dictcard, #surgxRoot .sgx-previewcard { box-shadow: none; }
+#surgxRoot #sgxScribeStatus { font-weight: 400; color: var(--sgx-ink); }
+#surgxRoot .sgx-mictimer { font: 400 15px/1.2 var(--sgx-sans); color: var(--sgx-muted); min-height: 18px; }
+#surgxRoot .sgx-mictimer:not(:empty)::before {
+  content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+  background: #FF3B30; margin-right: 6px; vertical-align: 1px;
+}
+/* mic: neutral solid disc, glyph only. Listening: same button, clean solid orb.
+   One colour (deep teal identity), subtle top light, white level bars. No rings/glow/rainbow. */
+#surgxRoot .sgx-microw { height: 64px; margin: 16px 0; gap: 14px; }
+#surgxRoot .sgx-mic {
+  flex: 0 0 64px; width: 64px; height: 64px; position: relative; display: grid; place-items: center;
+  color: var(--sgx-steel); background: rgba(120,120,128,.16);
+  -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none;
+  transition: transform .15s ease, background-color .15s ease;
+}
+body.dark #surgxRoot .sgx-mic, body.v3-dark #surgxRoot .sgx-mic {
+  color: #5FB8A6; background: rgba(120,120,128,.28); box-shadow: none;
+}
+#surgxRoot .sgx-mic:active { transform: scale(.97); }
+#surgxRoot .sgx-micglyph { width: 30px; height: 30px; transition: opacity .18s ease, transform .22s ease; }
+#surgxRoot .sgx-orb {
+  position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+  display: flex; align-items: center; justify-content: center; gap: 3.5px;
+  background: radial-gradient(130% 130% at 50% 16%, #17796B 0%, #0F5E55 58%, #0B4A42 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.28), inset 0 -12px 20px rgba(0,0,0,.16);
+  opacity: 0; transform: scale(.82); transition: opacity .2s ease, transform .28s cubic-bezier(.32,1.25,.4,1);
+}
+#surgxRoot .sgx-orb i {
+  width: 3.5px; height: 24px; border-radius: 999px; background: #fff; transform-origin: center;
+  transform: scaleY(.55);
+}
+#surgxRoot .sgx-mic.rec .sgx-orb i, #surgxRoot .sgx-fieldmic.rec .sgx-orb i { animation: sgxOrbBars .9s ease-in-out infinite; }
+#surgxRoot .sgx-orb i:nth-child(1) { animation-delay: 0s; }
+#surgxRoot .sgx-orb i:nth-child(2) { animation-delay: .14s; }
+#surgxRoot .sgx-orb i:nth-child(3) { animation-delay: .28s; }
+#surgxRoot .sgx-orb i:nth-child(4) { animation-delay: .14s; }
+#surgxRoot .sgx-orb i:nth-child(5) { animation-delay: 0s; }
+@keyframes sgxOrbBars { 0%, 100% { transform: scaleY(.5); } 50% { transform: scaleY(1); } }
+#surgxRoot .sgx-mic.rec, body.dark #surgxRoot .sgx-mic.rec, body.v3-dark #surgxRoot .sgx-mic.rec { background: transparent; box-shadow: none; animation: none; }
+#surgxRoot .sgx-mic.rec .sgx-micglyph { opacity: 0; transform: scale(.8); }
+#surgxRoot .sgx-mic.rec .sgx-orb { opacity: 1; transform: scale(1); }
+/* per-field mic: same glyph, same clean mini orb */
+#surgxRoot .sgx-fieldmic { position: relative; display: grid; place-items: center; background: rgba(120,120,128,.14); color: var(--sgx-muted); transition: transform .15s ease, background-color .15s ease; }
+body.dark #surgxRoot .sgx-fieldmic, body.v3-dark #surgxRoot .sgx-fieldmic { background: rgba(120,120,128,.26); }
+#surgxRoot .sgx-fieldmic:active { transform: scale(.95); }
+#surgxRoot .sgx-fieldmic .sgx-orb { gap: 2px; }
+#surgxRoot .sgx-fieldmic .sgx-orb i { width: 2.5px; height: 13px; }
+#surgxRoot .sgx-fieldmic.rec { background: transparent; color: #fff; animation: none; }
+#surgxRoot .sgx-fieldmic.rec .sgx-micglyph { opacity: 0; transform: scale(.8); }
+#surgxRoot .sgx-fieldmic.rec .sgx-orb { opacity: 1; transform: scale(1); }
+/* quiet press states, no spring overshoot anywhere in the note editor */
+#surgxRoot .sgx-notewrap .sgx-chip, #surgxRoot .sgx-confirm, #surgxRoot .sgx-dictcard .sgx-btnrow .sgx-btn,
+#surgxRoot .sgx-previewcard .sgx-btn, #surgxRoot .sgx-sticky .sgx-btn, #surgxRoot:has(.sgx-notewrap) .sgx-hbtn {
+  transition: transform .15s ease, background-color .15s ease, color .15s ease;
+}
+#surgxRoot .sgx-notewrap .sgx-chip:active, #surgxRoot .sgx-confirm:active, #surgxRoot .sgx-sticky .sgx-btn:active { transform: scale(.98); }
+#surgxRoot .sgx-prog i { transition: width .3s ease; }
+#surgxRoot .sgx-sticky { box-shadow: 0 8px 24px rgba(0,0,0,.12), inset 0 0 0 1px color-mix(in srgb, var(--sgx-ink) 8%, transparent); }
+@media (prefers-reduced-motion: reduce) {
+  #surgxRoot .sgx-notewrap > *, #surgxRoot .sgx-fld.just-filled { animation: none; }
+  #surgxRoot .sgx-mic, #surgxRoot .sgx-fieldmic, #surgxRoot .sgx-micglyph, #surgxRoot .sgx-orb { transition: none; }
+  #surgxRoot .sgx-mic.rec .sgx-orb i, #surgxRoot .sgx-fieldmic.rec .sgx-orb i { animation: none; transform: scaleY(.65); }
+}
+
+/* ── lively hub (owner 2026-12-20, Tokos pilot family) ─────────────────────
+   Light sans headline, italic-serif last word, stagger fade+rise, count-up
+   live catalog stats, grouped rows with ↗ discs. Existing --sgx-* tokens
+   only, zero new colours. Hub only: protocol steps, doses and the Audio
+   Scribe clean orb (.sgx-mic) are untouched. */
+#surgxRoot .sgx-hero-eyebrow {
+  margin-top: 14px; font: 650 12px/1.3 var(--sgx-sans); letter-spacing: .08em;
+  text-transform: uppercase; color: var(--sgx-muted);
+}
+#surgxRoot .sgx-hero-head {
+  margin: 4px 0 0; font: 300 34px/1.12 var(--sgx-sans); letter-spacing: -.021em; color: var(--sgx-ink);
+}
+#surgxRoot .sgx-hero-head em {
+  font-family: Georgia, "Times New Roman", serif; font-style: italic; font-weight: 400;
+}
+#surgxRoot .sgx-liv-hero .sgx-hero-tag { font-weight: 500; color: var(--sgx-muted); }
+#surgxRoot .sgx-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 6px; }
+#surgxRoot .sgx-stat {
+  background: var(--sgx-surface); border: 1px solid var(--sgx-line); border-radius: 20px;
+  padding: 14px 14px 12px; box-sizing: border-box;
+}
+#surgxRoot .sgx-statn {
+  display: block; font: 300 30px/1.05 var(--sgx-sans); letter-spacing: -.02em;
+  color: var(--sgx-ink); font-variant-numeric: tabular-nums;
+}
+#surgxRoot .sgx-statl { display: block; margin-top: 3px; font: 600 12.5px/1.3 var(--sgx-sans); color: var(--sgx-muted); }
+#surgxRoot .sgx-statbar {
+  display: block; margin-top: 10px; height: 4px; border-radius: 999px;
+  background: var(--sgx-surface-2); overflow: hidden;
+}
+#surgxRoot .sgx-statbar i { display: block; height: 100%; border-radius: 999px; background: var(--sgx-steel); }
+#surgxRoot .sgx-seclabel-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+#surgxRoot .sgx-secmeta { flex: 0 0 auto; font: 600 12.5px/1.3 var(--sgx-sans); color: var(--sgx-muted); font-variant-numeric: tabular-nums; }
+#surgxRoot .sgx-godisc {
+  flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%;
+  display: grid; place-items: center; font: 600 15px/1 var(--sgx-sans);
+  background: var(--sgx-steel-soft); color: var(--sgx-steel);
+}
+#surgxRoot .sgx-liv { animation: sgx-liv-in .55s var(--sgx-ease) both; animation-delay: var(--sgx-d, 0ms); }
+@keyframes sgx-liv-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  #surgxRoot .sgx-liv { animation: none; }
+}
+
+/* The note label sits outside the grouped card, where a borderless box is invisible: it gets the card's own ground. */
+#surgxRoot#surgxRoot .sgx-notewrap .sgx-fld:not(.sgx-notesec .sgx-fld) > input { background: var(--sgx-grouped-card); border-radius: 12px; padding: 12px 16px; min-height: 48px; }

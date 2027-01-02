@@ -1,6 +1,7 @@
 {
   "id": "isolated_aortitis",
   "name": "Clinically isolated aortitis",
+  "hyTerms": ["giant cells","lymphoplasmacytic cells","aneurysmal dilatation","dissection","large-vessel vasculitis","ascending segment","thoracic aorta","Aneurysm formation","giant-cell arteritis","Takayasu arteritis","IgG4-related aortitis","Infective (mycotic) aortitis","Aortic regurgitation","erythrocyte sedimentation rate","C-reactive protein","Serum IgG4","PET imaging","CT or MR angiography","Glucocorticoid therapy","steroid-sparing immunosuppression","blood-pressure management","temporal artery assessment"],
   "aliases": [
     "idiopathic aortitis",
     "isolated aortitis",
@@ -467,6 +468,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "isolated-aortitis-fig1",
+      "type": "image",
+      "title": "Isolated Aortitis Macroscopic and Microscopic",
+      "src": "v1/kb/media/isolated-aortitis-fig1.webp",
+      "alt": "Cutaway diagram of the heart showing mural thickening of the ascending aorta, alongside a circular histology inset of giant cell infiltration in the tunica media.",
+      "caption": "Illustration of thickened ascending aorta wall and histology displaying giant cell aortitis. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

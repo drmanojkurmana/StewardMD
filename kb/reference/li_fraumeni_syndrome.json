@@ -1,6 +1,7 @@
 {
   "id": "li_fraumeni_syndrome",
   "name": "Li-Fraumeni syndrome",
+  "hyTerms": ["TP53","p53","germline pathogenic variants","autosomal dominant","osteosarcomas","premenopausal breast cancer","adrenocortical carcinoma","choroid plexus carcinoma","Toronto protocol","whole-body MRI","breast MRI","Chompret criteria","radiation-induced second malignancies","de novo variants","cascade testing","HER2 directed therapy","mastectomy","multigene cancer panel","Beckwith-Wiedemann","BRCA1","BRCA2","malignant peripheral nerve sheath tumours","germline TP53 testing","brain tumours"],
   "aliases": [
     "TP53",
     "LFS",
@@ -114,6 +115,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of li-fraumeni syndrome."
+    },
+    {
+      "id": "li_fraumeni_syndrome-li-fraumeni-syndrome-tp53-total-management-toronto-protocol-nccn-2024-ern-genturis",
+      "title": "Li-Fraumeni Syndrome (TP53) Total Management (Toronto Protocol / NCCN 2024 / ERN GENTURIS)",
+      "page": "/kb/pathways/li-fraumeni-syndrome-tp53-total-management-toronto-protocol-nccn-2024-ern-genturis.html"
     }
   ],
   "tables": [
@@ -483,6 +489,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "li-fraumeni-syndrome-fig1",
+      "type": "image",
+      "title": "Li-Fraumeni Syndrome Cancer Spectrum",
+      "src": "v1/kb/media/li-fraumeni-syndrome-fig1.webp",
+      "alt": "Female anatomical silhouette illustrating primary Li-Fraumeni tumors including brain glioma, breast carcinoma, adrenocortical carcinoma, and osteosarcoma, alongside a mutated cellular nucleus.",
+      "caption": "Diagram of component malignancies including glioma, breast carcinoma, adrenocortical carcinoma, and osteosarcoma. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

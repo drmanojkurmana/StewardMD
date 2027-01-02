@@ -8,9 +8,8 @@
  * (or a doctor who self-bound to a group they were never invited to) cannot obtain the key and
  * therefore cannot read the encrypted patient docs even if Firestore rules were ever relaxed.
  *
- * Requires the Pages secret ICU_GROUP_KEY_SECRET. If it is unset the endpoint 503s and the client
- * feature stays inert (the flag smd_icu_encrypt is default-OFF), so nothing changes until the owner
- * both sets the secret AND enables the flag.
+ * Requires the Pages secret ICU_GROUP_KEY_SECRET. If it is unset the endpoint 503s and client
+ * writes fail closed (never falling back to cleartext PHI).
  */
 import { verifyFirebaseToken } from "../../_fbauth.js";
 import { isGroupMember } from "../../_taskpush.js";
@@ -20,7 +19,7 @@ const ORIGINS = ["https://stewardmd.in", "https://www.stewardmd.in", "https://st
 function corsHeaders(request) {
   const o = request.headers.get("Origin") || "";
   const h = { "Vary": "Origin", "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type, Authorization" };
-  if (ORIGINS.indexOf(o) > -1 || o === "") h["Access-Control-Allow-Origin"] = o || "*";
+  if (ORIGINS.indexOf(o) > -1) h["Access-Control-Allow-Origin"] = o;
   return h;
 }
 function json(obj, status, request) {

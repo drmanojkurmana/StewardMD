@@ -1,6 +1,7 @@
 {
   "id": "dermatitis_herpetiformis",
   "name": "Dermatitis Herpetiformis",
+  "hyTerms": ["autoimmune blistering disease","gluten sensitivity","HLA-DQ2","DQ8","IgA antibodies","tissue transglutaminase","epidermal transglutaminase","dermal papillae","papillary microabscesses","subepidermal separation","villous atrophy","coeliac disease","grouped (herpetiform) vesicles","extensor surfaces","elbows","knees","buttocks","scalp","granular IgA deposits","perilesional skin","direct immunofluorescence","anti-tissue transglutaminase","anti-endomysial antibodies","Total IgA level","gluten-free diet","dapsone","glucose-6-phosphate dehydrogenase deficiency","haemolysis","methaemoglobinaemia","marrow suppression","sulfapyridine","sulfasalazine","autoimmune thyroid disease","small-bowel lymphoma","Bullous pemphigoid","Linear IgA bullous dermatosis"],
   "aliases": [
     "DH",
     "Duhring's disease",
@@ -105,6 +106,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of dermatitis herpetiformis."
+    },
+    {
+      "id": "dermatitis_herpetiformis-dermatitis-herpetiformis-dh-total-management-eadv-2021-bad-acg-celiac",
+      "title": "Dermatitis Herpetiformis (DH) Total Management (EADV 2021 / BAD / ACG Celiac)",
+      "page": "/kb/pathways/dermatitis-herpetiformis-dh-total-management-eadv-2021-bad-acg-celiac.html"
     }
   ],
   "tables": [
@@ -152,16 +158,6 @@
       "id": "c1",
       "label": "Fitzpatrick's Dermatology / Rook's Textbook of Dermatology",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 315-1",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 54-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -1188,6 +1184,32 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "dermatitis-herpetiformis-fig1",
+      "type": "image",
+      "title": "Dermatitis herpetiformis: grouped leg lesions",
+      "src": "v1/kb/media/dermatitis-herpetiformis-fig1.webp",
+      "alt": "Historic photograph of lower legs with grouped excoriated papules and crusts of dermatitis herpetiformis.",
+      "caption": "Grouped excoriated papules and crusts over the legs in dermatitis herpetiformis. Image: Wellcome Collection, CC BY 4.0, Wikimedia Commons.",
+      "ar": 0.6869,
+      "licence": "CC BY 4.0",
+      "author": "Wellcome Collection",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Legs_from_a_case_of_dermatitis_herpetiformis_Wellcome_L0061893.jpg"
+    },
+    {
+      "id": "dermatitis-herpetiformis-fig2",
+      "type": "image",
+      "title": "Dermatitis Herpetiformis on Skin Histopathology",
+      "src": "v1/kb/media/dermatitis-herpetiformis-fig2.webp",
+      "alt": "Two-panel skin biopsy micrograph showing neutrophilic inflammation at the dermoepidermal junction.",
+      "caption": "Two-panel haematoxylin and eosin micrograph of lesional skin shows a neutrophilic infiltrate clustered at the dermal papillae near the dermoepidermal junction. The image shows routine light microscopy only, with no immunofluorescence frame and no labels. Existing article figure is a clinical leg photo, so no real histopathology conflict. Image: Beatriz Di Martino Ortiz, Hugo Macchi, Celeste Valiente Rebull, María Lorena Re Dominguez, Guadalupe Barboza, CC BY 4.0, Wikimedia Commons.",
+      "ar": 2.679,
+      "licence": "CC BY 4.0",
+      "author": "Beatriz Di Martino Ortiz, Hugo Macchi, Celeste Valiente Rebull, María Lorena Re Dominguez, Guadalupe Barboza",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Micrograph_of_dermatitis_herpetiformis.jpg"
     }
   ]
 }

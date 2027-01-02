@@ -185,7 +185,14 @@
         }),
         queued: mine.filter(function (i) { return i.state === "queued"; }).map(function (i) { return { id: i.id, kind: i.kind, label: i.label, createdAt: iso(i.createdAt), patientId: i.patientId }; }) };
     }
-    function changed() { if (deps.onChange) { try { deps.onChange(snapshot()); } catch (e) {} } }
+    // How many unsent entries each person has here. Sign-out reads it (hospital-auth.js) without loading the ward.
+    function tellCounts() {
+      if (!deps.onCounts || readFailed) return;
+      var by = {};
+      items.forEach(function (i) { by[i.actor] = (by[i.actor] || 0) + 1; });
+      try { deps.onCounts(by); } catch (e) {}
+    }
+    function changed() { tellCounts(); if (deps.onChange) { try { deps.onChange(snapshot()); } catch (e) {} } }
 
     /* Loads what a previous page left. Another user's unsent writes are KEPT (hidden and unsent until they sign in
      * again); only their read cache is dropped, because a cached chart is re-read, and an unsent dose is not. */
@@ -211,7 +218,8 @@
       opts = opts || {};
       if (!KINDS[kind]) return Promise.reject(OfflineRefused("this kind of write is not kept offline", "NOT_QUEUEABLE"));
       if (!store.durable) return Promise.reject(OfflineRefused("this device cannot keep offline work; record it on paper", "NO_DEVICE_STORE"));
-      var who = actor();
+      // The person who pressed Save. A send can fail long after that, when somebody else may be signed in.
+      var who = opts.actor || actor();
       if (!who) return Promise.reject(OfflineRefused("an offline write must name who made it", "NO_ACTOR"));
       if (!body || typeof body !== "object") return Promise.reject(OfflineRefused("an offline write needs a body", "NO_BODY"));
       return load().then(function () {
@@ -232,6 +240,9 @@
         hh["Content-Type"] = "application/json";
         hh["X-Offline-Created-At"] = iso(item.createdAt);
         if (item.conflictReason) hh["X-Offline-Conflict-Reason"] = encodeURIComponent(item.conflictReason);
+        // The credential just read must still be its author's: a sign-out part way through a sync would
+        // otherwise send the rest under the next person's name. Reported as signed out, so it waits.
+        if (actor() !== item.actor) return { status: 401, json: function () { return { ok: false, error: "auth" }; } };
         return deps.fetch(api + item.path, { method: "POST", headers: hh, credentials: "include", body: JSON.stringify(item.body) });
       }).then(function (res) {
         return Promise.resolve(res.json ? res.json() : null).catch(function () { return null; }).then(function (j) { return { status: res.status || 0, json: j }; });
@@ -395,6 +406,9 @@
     deps.store = store;
     deps.fetch = deps.fetch || function (u, o) { return G.fetch(u, o); };
     deps.online = deps.online || function () { try { return G.navigator.onLine !== false; } catch (e) { return true; } };
+    deps.onCounts = function (by) {
+      try { if (Object.keys(by).length) G.localStorage.setItem("smd_ward_unsent", JSON.stringify(by)); else G.localStorage.removeItem("smd_ward_unsent"); } catch (e) {}
+    };
     device = create(deps);
     try { G.addEventListener("online", function () { device.sync(); }); G.addEventListener("offline", function () { device.load().then(function () { if (deps.onChange) deps.onChange(device.state()); }); }); } catch (e) {}
     return device;

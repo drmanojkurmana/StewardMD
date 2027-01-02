@@ -1,0 +1,180 @@
+{
+  "id": "hypermetropia",
+  "name": "Hypermetropia (long sight)",
+  "hyTerms": [
+    "Full eye examination",
+    "Check for squint and lazy eye",
+    "Presbyopia",
+    "Astigmatism",
+    "Amblyopia",
+    "Glasses or contact lenses",
+    "Surgery to reshape the cornea",
+    "Eye specialist review"
+  ],
+  "aliases": [
+    "hyperopia",
+    "long-sightedness",
+    "farsightedness",
+    "far-sighted"
+  ],
+  "class": "non_infective",
+  "system": "Ophthalmology",
+  "specialty": "Ophthalmology / Optometry",
+  "referenceOnly": true,
+  "reference": {
+    "source": "National Eye Institute. Farsightedness (hyperopia), 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Near objects look blurred, with eye strain and headache on reading",
+      "Most people who have it are born with it, and mild cases cause no symptoms",
+      "Severe long sight in a child can cause a squint or lazy eye",
+      "It is different from presbyopia, which comes with age",
+      "It tends to run in families"
+    ],
+    "pathophysiology": "The eyeball is too short or the cornea or lens has the wrong shape, so light focuses behind the retina.",
+    "additionalDifferentials": [
+      "Presbyopia: Usually after 45",
+      "Astigmatism",
+      "Amblyopia"
+    ],
+    "additionalInvestigations": [
+      "Full eye examination: Finds and measures the error",
+      "Check for squint and lazy eye: In children"
+    ],
+    "redFlags": [
+      "Child with a turned eye",
+      "Sudden change in one eye"
+    ],
+    "prognosis": "Good with correction.",
+    "pitfalls": [
+      "Missing severe long sight in a child",
+      "Treating reading headaches without an eye test"
+    ],
+    "management": [
+      "Glasses or contact lenses: Usual treatment",
+      "Surgery to reshape the cornea: An option for adults",
+      "Eye specialist review: Child with squint or lazy eye"
+    ],
+    "references": [
+      "National Eye Institute. Farsightedness (hyperopia), 2024. https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/farsightedness-hyperopia",
+      "National Eye Institute. Types of refractive errors, 2025. https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/refractive-errors/types-refractive-errors"
+    ],
+    "crossLinks": [
+      "presbyopia",
+      "amblyopia",
+      "strabismus",
+      "myopia"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "National Eye Institute. Farsightedness (hyperopia), 2024",
+      "kind": "web",
+      "url": "https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/farsightedness-hyperopia"
+    },
+    {
+      "id": "c2",
+      "label": "National Eye Institute. Types of refractive errors, 2025",
+      "kind": "web",
+      "url": "https://www.nei.nih.gov/eye-health-information/eye-conditions-and-diseases/refractive-errors/types-refractive-errors"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "hypermetropia-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Full eye examination",
+          "cells": [
+            {
+              "text": "Finds and measures the error"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Check for squint and lazy eye",
+          "cells": [
+            {
+              "text": "In children"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "hypermetropia-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Presbyopia",
+          "cells": [
+            {
+              "text": "Usually after 45"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "hypermetropia-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Glasses or contact lenses",
+          "cells": [
+            {
+              "text": "Usual treatment"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Surgery to reshape the cornea",
+          "cells": [
+            {
+              "text": "An option for adults"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Eye specialist review",
+          "cells": [
+            {
+              "text": "Child with squint or lazy eye"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 {
   "id": "sezary_syndrome",
   "name": "Sezary syndrome",
+  "hyTerms": ["cerebriform","Sezary cells","erythroderma","generalised lymphadenopathy","mature CD4-positive memory T-cells","cutaneous T-cell lymphoma","loss of CD7 and CD26","CD4/CD8 ratio","T-cell receptor clonality","palmoplantar hyperkeratosis","ectropion","alopecia","intense pruritus","Large-cell transformation","extracorporeal photopheresis","total-skin electron beam therapy","mogamulizumab","anti-CCR4 antibody","brentuximab vedotin","CD30 expression","denileukin diftitox","alemtuzumab","allogeneic hematopoietic stem cell transplantation","histone deacetylase inhibitors","interferon-alfa","oral bexarotene","mycosis fungoides","Adult T-cell leukaemia/lymphoma"],
   "aliases": [
     "SS",
     "leukaemic cutaneous T-cell lymphoma",
@@ -112,6 +113,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of sezary syndrome."
+    },
+    {
+      "id": "sezary_syndrome-mycosis-fungoides-se-zary-syndrome-ctcl-total-management",
+      "title": "Mycosis Fungoides & Sézary Syndrome (CTCL) Total Management",
+      "page": "/kb/pathways/mycosis-fungoides-se-zary-syndrome-ctcl-total-management.html"
     }
   ],
   "tables": [
@@ -470,6 +476,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "sezary-syndrome-fig1",
+      "type": "image",
+      "title": "Sezary Syndrome Manifestations",
+      "src": "v1/kb/media/sezary-syndrome-fig1.webp",
+      "alt": "Medical illustration showing generalized exfoliative erythroderma, generalized lymphadenopathy, peripheral blood smear with circulating cerebriform Sezary cells, and skin biopsy demonstrating band-like dermal infiltrate and epidermal Pautrier microabscesses.",
+      "caption": "Illustration showing erythroderma, circulating cerebriform Sezary cells, and dermal Pautrier microabscesses. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

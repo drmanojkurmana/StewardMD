@@ -3,7 +3,7 @@
  "module": "mic-superficial-subcutaneous-mycoses",
  "subject": "microbiology",
  "title": "General mycology: superficial and subcutaneous mycoses",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "Fungi are eukaryotic organisms with a **chitin** containing cell wall. Yeasts are unicellular, moulds are filamentous, and **dimorphic fungi** switch form with temperature, growing as yeast at 37 degrees C and as mould at 25 degrees C. Dermatophytes are filamentous fungi that digest keratin. Superficial mycoses stay in the stratum corneum, hair and nails, while subcutaneous mycoses enter through trauma and spread locally along lymphatics.",
@@ -94,6 +94,17 @@
    }
   },
   {
+   "tx": "The forearm shows a primary inoculation ulcer at the finger with an ascending chain of red **subcutaneous nodules** tracking along lymphatics toward the elbow. This is the classic picture of **rose gardener's disease** after a thorn prick. The inset shows **cigar shaped yeasts** of **Sporothrix schenckii** in tissue, confirming a dimorphic fungus that enters through minor trauma.",
+   "say": "This photo shows rose gardeners disease after a thorn injury. A crusted ulcer marks the finger prick site, and a chain of red nodules ascends the forearm along lymphatic lines. This ascending pattern after minor plant trauma points to gardeners disease. The tissue inset shows small cigar shaped yeasts, matching Sporothrix schenckii, which grows as yeast in tissue and mould in culture.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/mic-superficial-subcutaneous-mycoses-gen1.webp",
+    "alt": "Forearm shows a crusted finger ulcer with an ascending chain of red nodules toward the elbow and a tissue inset of cigar shaped yeasts.",
+    "caption": "Forearm with a primary inoculation ulcer and ascending lymphatic nodules plus a tissue inset of cigar shaped yeasts, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Chromoblastomycosis and eumycetoma are both subcutaneous. Chromoblastomycosis shows **sclerotic bodies**, brown spherical melanised cells in tissue, and produces verrucous cauliflower lesions on feet and legs. Eumycetoma is a triad of swelling, sinuses and grains, caused by true fungi such as Madurella mycetomatis, and does not respond to antibiotics. Actinomycetoma is bacterial and does respond to antibiotics.",
    "say": "Chromoblastomycosis and eumycetoma are both subcutaneous infections. Chromoblastomycosis shows sclerotic bodies, which are brown spherical melanised cells in tissue. It produces verrucous cauliflower lesions on feet and legs. Eumycetoma causes swelling, sinuses and grains, is caused by true fungi such as Madurella mycetomatis, and does not respond to antibiotics. Actinomycetoma is bacterial and does respond.",
    "vis": {
@@ -116,6 +127,47 @@
       "Actinomycetoma is bacterial"
      ]
     }
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Dimorphic fungi grow as mould at 25 degrees and yeast at 37 degrees. Trichophyton infects skin, hair and nails, while Microsporum spares nails. Malassezia furfur causes pityriasis versicolor with spaghetti and meatball forms on KOH. Sporothrix schenckii causes rose gardener disease with lymphocutaneous nodules. Chromoblastomycosis shows brown sclerotic Medlar bodies in tissue.",
+   "say": "Dimorphic fungi grow as mould at 25 degrees and yeast at 37 degrees. Trichophyton infects skin, hair and nails, while Microsporum spares nails. Malassezia furfur causes pityriasis versicolor with spaghetti and meatball forms on KOH. Sporothrix schenckii causes rose gardener disease with lymphocutaneous nodules. Chromoblastomycosis shows brown sclerotic Medlar bodies in tissue.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Dimorphic fungi rule",
+      "Mould at 25 degrees, yeast at 37 degrees"
+     ],
+     [
+      "Trichophyton sites",
+      "Skin, hair and nails all infected"
+     ],
+     [
+      "Microsporum sites",
+      "Skin and hair, nails spared"
+     ],
+     [
+      "Pityriasis versicolor KOH",
+      "Spaghetti and meatball hyphae plus yeasts"
+     ],
+     [
+      "Sporotrichosis pattern",
+      "Rose thorn injury, nodules along lymphatics"
+     ],
+     [
+      "Chromoblastomycosis tissue",
+      "Brown sclerotic Medlar bodies seen"
+     ],
+     [
+      "Fungal cell wall",
+      "Chitin containing, eukaryotic organisms"
+     ]
+    ]
    }
   }
  ],

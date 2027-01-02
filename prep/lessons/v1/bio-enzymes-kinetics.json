@@ -1,8 +1,8 @@
 {
- "module": "bio-enzymes-kinetics",
+ "module": "bio-enzymes",
  "subject": "biochemistry",
  "title": "Enzyme kinetics: Michaelis-Menten mechanics, Lineweaver-Burk analysis and reversible inhibition",
- "minutes": 6,
+ "minutes": 5,
  "refs": [
   "Harper's Illustrated Biochemistry 32nd ed",
   "Medical Biochemistry 5th ed"
@@ -73,6 +73,17 @@
    }
   },
   {
+   "tx": "The graph plots velocity against glucose with a steep muscle curve and a gradual liver curve. Muscle **hexokinase** shows low **Km** and traps glucose even when fasting levels run low, but its product slows it by feedback. Liver **glucokinase** shows high Km and stays quiet until meals raise glucose, then clears the load without product block. The split matches tissue roles in scarcity versus plenty.",
+   "say": "Read the blue muscle curve as high affinity trapping that saturates early, so fasting glucose still gets phosphorylated, with product feedback acting as a brake. Read the green liver curve as a low affinity sensor that wakes after meals and lacks that product brake. Assign muscle trapping to supply security and liver sensing to meal handling.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/bio-enzymes-kinetics-gen1.webp",
+    "alt": "A velocity graph contrasts steep low Km muscle hexokinase with gradual high Km liver glucokinase beside cell art.",
+    "caption": "Muscle trapping versus liver sensing across rising glucose Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Linear transformation via the **Lineweaver-Burk** double-reciprocal plot permits precise graphical determination of kinetic parameters. Plotting inverse initial velocity against inverse substrate concentration produces a straight line. The y-intercept represents the reciprocal of Vmax, while the x-intercept corresponds to the negative reciprocal of Km. Slope of the line equals Km divided by Vmax, simplifying mathematical differentiation of enzyme inhibitors.",
    "say": "The Lineweaver-Burk double-reciprocal plot graphs inverse velocity against inverse substrate concentration. The y-intercept yields the inverse of Vmax, while the x-intercept reveals negative inverse Km. The slope equals Km divided by Vmax, facilitating inhibitor analysis.",
    "vis": {
@@ -122,6 +133,51 @@
       "inh",
       "irr",
       "Covalent bond formation"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: In Michaelis-Menten kinetics, Km is the substrate concentration at half-maximal velocity, inversely proportional to enzyme affinity. Competitive inhibitors bind the active site, increasing apparent Km while Vmax remains unchanged; Lineweaver-Burk double reciprocal plots intersect on the y-axis. Non-competitive inhibitors bind allosteric sites, decreasing Vmax while Km remains unchanged, intersecting on the negative x-axis. Uncompetitive inhibitors bind only the enzyme-substrate complex, reducing both Km and Vmax proportionally, yielding parallel Lineweaver-Burk lines.",
+   "say": "In Michaelis-Menten kinetics, Km is the substrate concentration at half-maximal velocity, inversely proportional to enzyme affinity. Competitive inhibitors bind the active site, increasing apparent Km while Vmax remains unchanged; Lineweaver-Burk double reciprocal plots intersect on the y-axis. Non-competitive inhibitors bind allosteric sites, decreasing Vmax while Km remains unchanged, intersecting on the negative x-axis. Uncompetitive inhibitors bind only the enzyme-substrate complex, reducing both Km and Vmax proportionally, yielding parallel Lineweaver-Burk lines.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Km definition",
+      "Substrate concentration producing half of maximal velocity Vmax"
+     ],
+     [
+      "Competitive inhibition kinetics",
+      "Apparent Km increases, Vmax remains unchanged"
+     ],
+     [
+      "Competitive Lineweaver-Burk plot",
+      "Lines intersect on the vertical y-axis 1/Vmax"
+     ],
+     [
+      "Non-competitive inhibition kinetics",
+      "Vmax decreases, Km remains unchanged"
+     ],
+     [
+      "Non-competitive Lineweaver-Burk",
+      "Lines intersect on the negative x-axis -1/Km"
+     ],
+     [
+      "Uncompetitive inhibition kinetics",
+      "Both Km and Vmax decrease proportionally"
+     ],
+     [
+      "Uncompetitive Lineweaver-Burk",
+      "Produces parallel lines with identical slopes Km/Vmax"
+     ],
+     [
+      "Statin drug inhibition type",
+      "Reversible competitive inhibition of HMG-CoA reductase"
      ]
     ]
    }

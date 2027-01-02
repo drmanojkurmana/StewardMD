@@ -1,11 +1,13 @@
 {
   "id": "neoplasms_of_the_lung",
   "name": "Neoplasms of the Lung",
+  "hyTerms": ["tobacco smoke","CYP1A1","15q25","EGFR","ALK","KRAS","TP53","RB1","chromosome 3p","postobstructive pneumonia","Pancoast syndrome","superior vena cava syndrome","Horner syndrome","recurrent laryngeal nerve palsy","phrenic nerve palsy","small-cell carcinoma","adenocarcinoma","TTF-1","napsin-A","p40/p63","synaptophysin","chromogranin","standardized uptake value","above 2.5","lepidic growth","limited-stage","extensive-stage","FEV1 over 2 L","PCO2 over 45 mmHg","prophylactic cranial irradiation","tumor proportion score","Circulating tumor DNA","Hypercalcemia from ectopic PTH-related peptide","Weight loss over 10%","Malignant pleural mesothelioma","Low-dose CT screening"],
   "system": "Respiratory / Thoracic Oncology",
   "class": "non_infective",
   "chapter": 83,
   "page": 614,
   "aliases": [
+    "lung adenocarcinoma",
     "Lung cancer",
     "Bronchogenic carcinoma",
     "Non-small-cell lung cancer (NSCLC)",
@@ -95,15 +97,22 @@
       "Harrison 22e p.620",
       "Harrison 22e p.621",
       "Harrison 22e p.622",
-      "Harrison 22e p.623"
+      "Harrison 22e p.623",
+      "KEYNOTE-671 trial and FDA approval of perioperative pembrolizumab in resectable NSCLC (Oct 2023)",
+      "ALINA trial and FDA approval of adjuvant alectinib (Apr 2024)",
+      "LAURA trial and FDA approval of osimertinib after chemoradiation (Sep 2024)",
+      "ADRIATIC trial and FDA approval of durvalumab in limited-stage SCLC (Dec 2024)",
+      "DeLLphi-304 trial and FDA traditional approval of tarlatamab (Nov 2025)",
+      "FDA Novel Drug Approvals for 2025 (HER2-mutant, EGFR exon 20, ROS1 and c-Met lung cancer agents)",
+      "FDA Novel Drug Approvals for 2026: neladalkib and zidesamtinib for ALK-positive and ROS1-positive non-small cell lung cancer, approved Nov and Jul 2026"
     ],
     "crossLinks": [],
     "management": [
       "Base treatment on histology and stage, distinguishing small-cell from non-small-cell carcinoma and squamous from nonsquamous disease",
-      "Offer surgical resection (lobectomy with nodal sampling), often with adjuvant chemotherapy, for early-stage non-small-cell lung cancer",
-      "Direct molecularly targeted agents against driver alterations in advanced adenocarcinoma (EGFR, ALK, ROS1, RET, BRAF, MET or NTRK inhibitors) guided by next-generation sequencing",
+      "Offer surgical resection (lobectomy with nodal sampling) for early-stage non-small-cell lung cancer; for tumours 4 cm or larger or node positive, add perioperative immunotherapy with platinum chemotherapy (for example pembrolizumab, KEYNOTE-671, which improved overall survival), and after resection give adjuvant osimertinib for EGFR-mutant or alectinib for ALK-positive disease (ALINA, FDA approved Apr 2024)",
+      "Direct molecularly targeted agents against driver alterations in advanced adenocarcinoma (EGFR including exon 20 insertions, ALK, ROS1, RET, BRAF, MET, NTRK, KRAS G12C and HER2 mutations, with several new agents approved in 2025) guided by next-generation sequencing; 2026 approvals add neladalkib for previously treated ALK-positive disease (Nov 2026) and zidesamtinib for ROS1-positive disease after a ROS1 inhibitor (Jul 2026)",
       "Use immune checkpoint inhibitors (PD-1/PD-L1 blockade), alone or with platinum-based chemotherapy, guided by the PD-L1 tumour proportion score",
-      "Treat small-cell and unresectable locally advanced disease with platinum-based chemotherapy and radiotherapy or concurrent chemoradiation, considering prophylactic cranial irradiation in small-cell disease",
+      "Treat small-cell and unresectable locally advanced disease with platinum-based chemotherapy and radiotherapy or concurrent chemoradiation, considering prophylactic cranial irradiation in small-cell disease; after chemoradiation give consolidation durvalumab for limited-stage small-cell lung cancer (ADRIATIC, FDA approved Dec 2024) and osimertinib for EGFR-mutant stage III NSCLC (LAURA, FDA approved Sep 2024); tarlatamab, a DLL3 T-cell engager, improved survival over chemotherapy after platinum failure in extensive-stage small-cell disease (DeLLphi-304) but carries a boxed warning for cytokine release syndrome and neurotoxicity",
       "Provide early palliative care and symptom control, and support smoking cessation",
       "Manage all cases through a thoracic oncology multidisciplinary team with surveillance imaging for recurrence"
     ]
@@ -139,6 +148,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of neoplasms of the lung."
+    },
+    {
+      "id": "neoplasms_of_the_lung-lung-cancer-total-management",
+      "title": "Lung Cancer (NSCLC & SCLC) Total Management Decision Tree",
+      "page": "/kb/pathways/lung-cancer-total-management-decision-tree.html"
     }
   ],
   "tables": [
@@ -457,7 +471,7 @@
               "text": "{{hy:Early-stage NSCLC with adequate lung function}}"
             },
             {
-              "text": "Often with adjuvant chemotherapy"
+              "text": "Perioperative chemo-immunotherapy if 4 cm or larger or node positive; adjuvant osimertinib or alectinib for EGFR or ALK"
             }
           ],
           "cite": "c1"
@@ -466,7 +480,7 @@
           "parameter": "Concurrent chemoradiation",
           "cells": [
             {
-              "text": "Unresectable locally advanced NSCLC or limited-stage SCLC"
+              "text": "Unresectable locally advanced NSCLC or limited-stage SCLC; then durvalumab, or osimertinib if EGFR mutant"
             },
             {
               "text": "Platinum-based"
@@ -505,7 +519,7 @@
               "text": "Small-cell lung cancer"
             },
             {
-              "text": "Consider prophylactic cranial irradiation"
+              "text": "Consider prophylactic cranial irradiation; tarlatamab after platinum failure in extensive stage"
             }
           ],
           "cite": "c1"
@@ -685,6 +699,17 @@
           "label": "No"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "neoplasms-of-the-lung-fig1",
+      "type": "image",
+      "title": "Neoplasms of the Lung Histopathology",
+      "src": "v1/kb/media/neoplasms-of-the-lung-fig1.webp",
+      "alt": "Thoracic diagram illustrating apical, central, and peripheral locations of lung tumors, alongside histological micrographs of squamous cell carcinoma, adenocarcinoma, small cell lung cancer, and bronchial carcinoid.",
+      "caption": "Anatomical diagram and micrographs showing anatomical distribution and histology of lung neoplasms. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

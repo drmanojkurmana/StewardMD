@@ -3,7 +3,7 @@
  "module": "fmt-sexual-offences",
  "subject": "forensic-medicine",
  "title": "Sexual offences, POCSO and medicolegal examination",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "Rape is defined in the older penal code and carried forward into the newer Bharatiya Nyaya Sanhita, which keeps the same core elements. Non-consensual penetration of the vagina, mouth, urethra or anus, or manipulation of body parts, counts. **Penetration** need not be complete, and slight entry suffices. Punishment carries a **minimum term** of imprisonment, extending to life. Mere **impotence** is not a defence.",
@@ -79,6 +79,17 @@
    }
   },
   {
+   "tx": "The room shows a woman and child seated with a worker at a low desk with toys and picture charts, creating a calm setting for disclosure. The file marks **mandatory reporting** to police or the juvenile unit, while the sealed envelope marks **identity protection** for the child. Under the **POCSO Act**, anyone who learns of abuse of a person under eighteen must report it. Keeping the setting gentle and records sealed supports the child.",
+   "say": "This office is set up for children, with toys and bright charts on a low desk where a woman and child meet a worker. One file stands for the duty to pass information to police or the juvenile unit. The sealed envelope stands for keeping the childs identity private. Anyone who learns of abuse of a young person must report it while keeping the child comfortable.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/fmt-sexual-offences-gen1.webp",
+    "alt": "Child and caregiver meet a worker at a toy filled desk holding a report file and a sealed envelope.",
+    "caption": "Child friendly reporting room with sealed identity envelope, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "The accused is examined under **Section 53 CrPC**, now Section 53 of the BNSS. A registered medical practitioner examines the arrested person at a police officer's request, not below sub-inspector rank. Reasonable force may be used. A female accused must be examined by or under a female practitioner. Samples such as swabs, smegma and nail clippings are taken.",
    "say": "The accused is examined under Section 53 CrPC, now Section 53 of the BNSS. A registered medical practitioner examines the arrested person at a police officer's request, not below sub-inspector rank. Reasonable force may be used. A female accused must be examined by or under a female practitioner. Samples such as swabs, smegma and nail clippings are taken.",
    "vis": {
@@ -143,6 +154,51 @@
       "Also called lesbianism"
      ]
     }
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Slight penetration suffices for rape, and complete entry is never required. Impotence alone is not a defence. The POCSO Act protects every child below eighteen years. Section 19 makes reporting abuse mandatory for anyone who learns of it. Failure to report can bring six months imprisonment. Victim identity must remain protected. Accused examination needs a police request from sub inspector rank upward.",
+   "say": "High-yield for the exam: Slight penetration suffices for rape, and complete entry is never required. Impotence alone is not a defence. The POCSO Act protects every child below eighteen years. Section 19 makes reporting abuse mandatory for anyone who learns of it. Failure to report can bring six months imprisonment. Victim identity must remain protected. Accused examination needs a police request from sub inspector rank upward.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Rape penetration rule",
+      "Slight entry suffices, completeness not required"
+     ],
+     [
+      "Impotence defence",
+      "Mere impotence is not a defence"
+     ],
+     [
+      "POCSO age limit",
+      "Protects children under eighteen years"
+     ],
+     [
+      "POCSO reporting duty",
+      "Section 19 mandates reporting to police"
+     ],
+     [
+      "Failure to report",
+      "Up to six months imprisonment or fine"
+     ],
+     [
+      "Victim identity duty",
+      "Identity must stay protected always"
+     ],
+     [
+      "Accused examination request",
+      "Police officer not below sub inspector"
+     ],
+     [
+      "Female accused rule",
+      "Examined by or under female practitioner"
+     ]
+    ]
    }
   }
  ],

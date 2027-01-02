@@ -1,5 +1,5 @@
 {
- "module": "bio-extracellular-matrix",
+ "module": "bio-collagen-ecm",
  "subject": "biochemistry",
  "title": "Extracellular matrix biochemistry: collagen biosynthesis, lysyl oxidase and connective tissue disorders",
  "minutes": 6,
@@ -40,6 +40,17 @@
       "Alport syndrome (nephritis, sensorineural hearing loss)"
      ]
     ]
+   }
+  },
+  {
+   "tx": "The close view shows three wound strands with tiny beads packed inside. Every third position holds a small **glycine** at the center, giving the strict **Gly X Y repeat** of the **triple helix**. Proline and hydroxyproline sit outside and steady the coil. This explains why any bulky swap for glycine wrecks collagen structure.",
+   "say": "The model shows three chains coiled together with glycine buried in the middle. Labels mark the repeating pattern plus proline and hydroxyproline on the outside. Glycine fits because it is smallest. A larger residue in its place would distort the helix and weaken connective tissue.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/bio-extracellular-matrix-gen1.webp",
+    "alt": "Molecular model shows triple coiled strands with central glycine and labeled proline repeats.",
+    "caption": "Collagen triple helix with central glycine Illustration: StewardMD original.",
+    "ar": 1.3393
    }
   },
   {
@@ -154,6 +165,62 @@
       "FBN1 (Fibrillin-1 scaffold)",
       "Excess TGF-beta signaling, defective elastin",
       "Arachnodactyly, ectopia lentis, aortic root dissection"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "The eye shows a diffuse blue grey tint across the sclera. Thin sclera lets dark inner layers show through in **osteogenesis imperfecta**, where faulty **type I collagen** from glycine swaps weakens bone and eye wall. Seeing **blue sclerae** with fractures should trigger recall of dominant collagen defects rather than simple bruising.",
+   "say": "The photo shows a pale blue wash over the white of the eye. In osteogenesis imperfecta, abnormal type one collagen makes sclera thin so pigment beneath shows through. The same weak collagen breaks easily. Blue sclera plus repeated fractures points to this diagnosis.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/bio-extracellular-matrix-gen2.webp",
+    "alt": "Close eye view shows diffuse blue grey color across the sclera with vessels visible.",
+    "caption": "Diffuse blue sclera from thin collagen Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Collagen synthesis begins with translation of preprocollagen, followed by intracellular hydroxylation of proline and lysine residues requiring ascorbic acid vitamin C, iron, and alpha-ketoglutarate. Scurvy results from vitamin C deficiency, impairing collagen triple helix stability. Extracellular cross-linking between lysine residues is catalyzed by copper-dependent lysyl oxidase. Osteogenesis imperfecta results from type one collagen alpha chain mutations, presenting with brittle bones and blue sclerae. Ehlers-Danlos syndrome features joint hypermobility and vascular fragility.",
+   "say": "Collagen synthesis begins with translation of preprocollagen, followed by intracellular hydroxylation of proline and lysine residues requiring ascorbic acid vitamin C, iron, and alpha-ketoglutarate. Scurvy results from vitamin C deficiency, impairing collagen triple helix stability. Extracellular cross-linking between lysine residues is catalyzed by copper-dependent lysyl oxidase. Osteogenesis imperfecta results from type one collagen alpha chain mutations, presenting with brittle bones and blue sclerae. Ehlers-Danlos syndrome features joint hypermobility and vascular fragility.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Prolyl hydroxylase cofactors",
+      "Ascorbic acid vitamin C, ferrous iron Fe2+, alpha-ketoglutarate"
+     ],
+     [
+      "Collagen triple helix sequence",
+      "Repeating Gly-X-Y tripeptide with glycine every third residue"
+     ],
+     [
+      "Smallest amino acid requirement",
+      "Glycine fits into the crowded core of triple helix"
+     ],
+     [
+      "Extracellular cross-linking enzyme",
+      "Copper-dependent lysyl oxidase deaminating lysine residues"
+     ],
+     [
+      "Osteogenesis imperfecta type 1",
+      "COL1A1 and COL1A2 mutations causing blue sclera and fractures"
+     ],
+     [
+      "Vascular Ehlers-Danlos defect",
+      "Type III collagen deficiency predisposing to arterial rupture"
+     ],
+     [
+      "Menkes kinky hair disease defect",
+      "ATP7A copper transporter defect impairing lysyl oxidase"
+     ],
+     [
+      "Alport syndrome collagen defect",
+      "Type IV collagen basement membrane defect with nephritis and deafness"
      ]
     ]
    }

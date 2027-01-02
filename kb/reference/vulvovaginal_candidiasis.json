@@ -1,6 +1,7 @@
 {
   "id": "vulvovaginal_candidiasis",
   "name": "Vulvovaginal Candidiasis",
+  "hyTerms": ["Candida albicans","Candida glabrata","lactobacillus-dominant flora","hyphal form","cottage cheese","normal and acidic","budding yeasts and pseudohyphae","Vaginal pH","potassium hydroxide wet-mount","Fungal culture","HbA1c","clotrimazole","fluconazole","induction course","maintenance suppressive azole","intravaginal boric acid","nystatin","glycaemic control","topical azoles","avoid oral fluconazole","bland emollient","Bacterial vaginosis","Trichomonas vaginalis","Genital herpes"],
   "aliases": [
     "vaginal thrush",
     "candidal vaginitis",
@@ -58,12 +59,14 @@
     ],
     "references": [
       "Williams Obstetrics",
-      "Novak's Gynecology"
+      "Novak's Gynecology",
+      "Workowski KA et al. Sexually transmitted infections treatment guidelines, 2021. MMWR Recomm Rep 70(4):1, 2021.",
+      "FDA approval of oteseconazole (Vivjoa) for recurrent vulvovaginal candidiasis, April 2022; VIOLET phase 3 trials."
     ],
     "crossLinks": [],
     "management": [
       "Treat uncomplicated infection with a topical or single-dose oral azole antifungal such as clotrimazole or fluconazole",
-      "For recurrent disease, use an induction course followed by a maintenance suppressive azole regimen",
+      "For recurrent disease (3 or more episodes a year), induce with fluconazole on days 1, 4 and 7, then give weekly fluconazole for 6 months (CDC 2021); oteseconazole is an option only for women who cannot become pregnant",
       "For non-albicans or azole-resistant species, switch to an alternative agent such as intravaginal boric acid or nystatin guided by culture",
       "Address predisposing factors by optimising glycaemic control, reviewing antibiotic use and managing immunosuppression",
       "In pregnancy, use topical azoles and avoid oral fluconazole",
@@ -109,6 +112,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of vulvovaginal candidiasis."
+    },
+    {
+      "id": "vulvovaginal_candidiasis-vulvovaginal-candidiasis-total-management-cdc-sti-2021-fogsi-icmr",
+      "title": "Vulvovaginal Candidiasis Total Management (CDC STI 2021 / FOGSI / ICMR)",
+      "page": "/kb/pathways/vulvovaginal-candidiasis-total-management-cdc-sti-2021-fogsi-icmr.html"
     }
   ],
   "tables": [
@@ -156,11 +164,6 @@
       "id": "c1",
       "label": "Williams Obstetrics / Novak's Gynecology",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 130-5",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -480,7 +483,7 @@
           "cite": "c2"
         }
       ],
-      "footnote": "Source footnotes (a) to (d) on color, pH, microscopy and NAAT are not shown on the page."
+      "footnote": "Reference footnotes (a) to (d) on color, pH, microscopy and NAAT are not shown on the page."
     }
   ],
   "flowcharts": [
@@ -602,6 +605,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "vulvovaginal-candidiasis-fig1",
+      "type": "image",
+      "title": "Vulvovaginal Candidiasis Presentation",
+      "src": "v1/kb/media/vulvovaginal-candidiasis-fig1.webp",
+      "alt": "Illustration of the vagina showing inflamed erythematous mucosa covered by adherent white plaques, paired with a potassium hydroxide microscopic preparation demonstrating budding yeast cells and branching Candida pseudohyphae.",
+      "caption": "Erythematous vaginal mucosa with candidal plaques and microscopic budding pseudohyphae. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

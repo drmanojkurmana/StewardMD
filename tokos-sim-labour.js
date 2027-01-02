@@ -83,7 +83,7 @@
     pickH: T("Choose a labour", "एक प्रसव चुनें"), mbbs: T("MBBS", "MBBS"), resident: T("Resident", "रेज़िडेंट"),
     how: T("Time moves only when you wait. Each wait is watched in 5-minute steps; act between waits.", "समय केवल इंतज़ार करने पर बढ़ता है। हर इंतज़ार 5-मिनट के चरणों में देखा जाता है; इंतज़ारों के बीच कार्रवाई करें।"),
     delayNote: T("This simulator marks delay at Zhang's 95th percentile for each centimetre. Indian labour rooms use the partograph or the WHO Labour Care Guide 2020. Their time limits per centimetre are longer. Follow your unit's chart.", "यह सिम्युलेटर हर सेंटीमीटर के लिए ज़ांग के 95वें पर्सेंटाइल पर देरी मानता है। भारतीय लेबर रूम पार्टोग्राफ़ या WHO लेबर केयर गाइड 2020 का उपयोग करते हैं। उनकी हर सेंटीमीटर की समय-सीमा लंबी है। अपनी यूनिट का चार्ट मानें।"),
-    sources: T("Sources", "स्रोत"), learnOnly: T("For learning, not for clinical decisions. Rule-based, pending specialist review.", "सीखने के लिए, क्लिनिकल निर्णय के लिए नहीं। नियम-आधारित, विशेषज्ञ समीक्षा बाकी।"),
+    sources: T("Reference", "संदर्भ"), learnOnly: T("For learning, not for clinical decisions. Rule-based, pending specialist review.", "सीखने के लिए, क्लिनिकल निर्णय के लिए नहीं। नियम-आधारित, विशेषज्ञ समीक्षा बाकी।"),
     backTest: T("Back to Test", "टेस्ट पर वापस"), backPick: T("Back to the labours", "प्रसवों पर वापस"),
     since: T("Since admission", "भर्ती से"), stage1: T("First stage", "पहला चरण"), stage2: T("Second stage", "दूसरा चरण"),
     chartAria: T("Labour chart: cervix {d} cm, head station {s}, {u} contractions in 10 minutes, CTG {f}, at {t}.", "प्रसव चार्ट: गर्भाशय-ग्रीवा {d} cm, सिर स्टेशन {s}, 10 मिनट में {u} संकुचन, CTG {f}, {t} पर।"),

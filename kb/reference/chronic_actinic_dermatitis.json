@@ -1,6 +1,7 @@
 {
   "id": "chronic_actinic_dermatitis",
   "name": "Chronic actinic dermatitis",
+  "hyTerms": ["Chronic actinic dermatitis","delayed-type hypersensitivity reaction","ultraviolet radiation","photoantigen","T-cell mediated inflammatory response","contact or photocontact allergies","actinic reticuloid","cutaneous T-cell lymphoma","leonine","markedly reduced threshold to ultraviolet B","ultraviolet A","visible light","Compositae","patch and photopatch testing","Phototesting","reduced minimal erythema dose","Skin biopsy","Antinuclear antibody","lupus erythematosus","mycosis fungoides / Sezary syndrome","Polymorphic light eruption","broad-spectrum sunscreen","Topical corticosteroids","calcineurin inhibitors","azathioprine","ciclosporin","mycophenolate","photosensitising medications","sharp cut-off at clothing lines","Leonine facies"],
   "aliases": [
     "CAD",
     "actinic reticuloid",
@@ -106,6 +107,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of chronic actinic dermatitis."
+    },
+    {
+      "id": "chronic_actinic_dermatitis-chronic-actinic-dermatitis-cad-total-management-bad-aad-iadvl",
+      "title": "Chronic Actinic Dermatitis (CAD) Total Management (BAD / AAD / IADVL)",
+      "page": "/kb/pathways/chronic-actinic-dermatitis-cad-total-management-bad-aad-iadvl.html"
     }
   ],
   "tables": [
@@ -456,6 +462,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "chronic-actinic-dermatitis-fig1",
+      "type": "image",
+      "title": "Chronic Actinic Dermatitis",
+      "src": "v1/kb/media/chronic-actinic-dermatitis-fig1.webp",
+      "alt": "Clinical image of chronic actinic dermatitis showing thickened, eczematous plaques on sun-exposed skin, with sharp demarcation at clothing lines and sparing of shaded areas.",
+      "caption": "Chronic, lichenified plaques on sun-exposed skin with sharp cut-off and sparing. Illustration: StewardMD original.",
+      "ar": 1.8349
     }
   ]
 }

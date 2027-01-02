@@ -1,6 +1,7 @@
 {
   "id": "anorexia_nervosa",
   "name": "Anorexia nervosa",
+  "hyTerms": ["restriction of energy intake","significantly low body weight","intense fear of weight gain","restricting type","binge-eating/purging type","amenorrhoea","bradycardia","hypotension","hypothermia","lanugo hair","osteopenia","hypokalaemia","metabolic alkalosis","dental erosion","refeeding syndrome","QT prolongation","Suicidal ideation","family-based treatment","phosphate, potassium, and magnesium","thiamine","Bone density","body mass index","ECG","obsessive-compulsive features","highest mortality rates","serotonergic and dopaminergic dysregulation","harm avoidance"],
   "aliases": [
     "anorexia",
     "AN"
@@ -58,13 +59,14 @@
     ],
     "references": [
       "Kaplan & Sadock's Synopsis of Psychiatry",
-      "DSM-5-TR"
+      "DSM-5-TR",
+      "American Psychiatric Association. Practice guideline for the treatment of patients with eating disorders. Am J Psychiatry 2023;180:167-171"
     ],
     "crossLinks": [],
     "management": [
       "Make structured nutritional rehabilitation and weight restoration the cornerstone of care, advancing feeding cautiously to avoid refeeding syndrome",
       "Prevent refeeding syndrome by monitoring and replacing phosphate, potassium, and magnesium and giving thiamine before and during refeeding",
-      "Deliver psychological therapy, with family-based treatment favoured for adolescents and specialist eating-disorder-focused therapy for adults",
+      "Deliver eating-disorder-focused psychotherapy for adults, and eating-disorder-focused family-based treatment for adolescents and emerging adults with an involved caregiver, alongside individualised weekly weight-gain goals and a target weight (APA 2023)",
       "Medically stabilise severe cases with attention to bradycardia, hypotension, hypothermia, and electrolyte disturbances such as hypokalaemia",
       "Address bone health with attention to osteopenia and adequate calcium and vitamin D",
       "Treat comorbid depression and anxiety and monitor suicide risk, recognising no drug is a primary treatment",
@@ -109,6 +111,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of anorexia nervosa."
+    },
+    {
+      "id": "anorexia_nervosa-anorexia-nervosa-total-management-apa-2023-nice-ng69-meed-2022",
+      "title": "Anorexia Nervosa Total Management (APA 2023 / NICE NG69 / MEED 2022)",
+      "page": "/kb/pathways/anorexia-nervosa-total-management-apa-2023-nice-ng69-meed-2022.html"
     }
   ],
   "tables": [
@@ -156,11 +163,6 @@
       "id": "c1",
       "label": "Kaplan & Sadock's Synopsis of Psychiatry; DSM-5-TR",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 79-2",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -495,6 +497,26 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "anorexia-nervosa-fig1",
+      "type": "image",
+      "title": "Anorexia Nervosa Neural Circuitry",
+      "src": "v1/kb/media/anorexia-nervosa-fig1.webp",
+      "alt": "Cutaway view of brain highlighting prefrontal cortex, insular cortex, parietal cortex, ventral striatum, and hypothalamic arcuate nucleus involved in anorexia nervosa.",
+      "caption": "Illustration of cerebral cortex, insula, striatum, and hypothalamic arcuate nucleus in anorexia. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "anorexia-nervosa-fig2",
+      "type": "image",
+      "title": "Anorexia ECG Changes",
+      "src": "v1/kb/media/anorexia-nervosa-fig2.webp",
+      "alt": "Twelve lead ECG showing bradycardia, low voltage complexes and prolonged QTc interval",
+      "caption": "ECG showing bradycardia, low voltage and prolonged QTc. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

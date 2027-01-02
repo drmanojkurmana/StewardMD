@@ -1,6 +1,7 @@
 {
   "id": "thin_basement_membrane_nephropathy",
   "name": "Thin basement membrane nephropathy",
+  "hyTerms": ["type IV collagen network","glomerular basement membrane","COL4A3","COL4A4","heterozygous variants","alpha chains of type IV collagen","persistent or intermittent isolated microscopic haematuria","dysmorphic","diffuse thinning","lamellation","benign familial haematuria","Alport syndrome","Alport spectrum","Alport type IV collagen spectrum","significant proteinuria","declining renal function","phase-contrast microscopy","glomerular (dysmorphic) red cells","urine albumin-to-creatinine","protein-to-creatinine ratio","Audiometry and ophthalmological review","Kidney biopsy with electron microscopy","IgA nephropathy","Hypercalciuria or hyperuricosuria","ACE inhibitor","angiotensin-receptor blocker","nephrotoxic agents"],
   "aliases": [
     "COL4A3",
     "COL4A4",
@@ -111,6 +112,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of thin basement membrane nephropathy."
+    },
+    {
+      "id": "thin_basement_membrane_nephropathy-thin-basement-membrane-nephropathy-col4a3-a4-total-management-kdigo-2024-alport-expert-consensus",
+      "title": "Thin Basement Membrane Nephropathy (COL4A3/A4) Total Management (KDIGO 2024 / Alport Expert Consensus)",
+      "page": "/kb/pathways/thin-basement-membrane-nephropathy-col4a3-a4-total-management-kdigo-2024-alport-expert-consensus.html"
     }
   ],
   "tables": [
@@ -471,6 +477,17 @@
           "cite": "c1"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "thin-basement-membrane-nephropathy-fig1",
+      "type": "image",
+      "title": "Thin Basement Membrane Glomerular Pathology",
+      "src": "v1/kb/media/thin-basement-membrane-nephropathy-fig1.webp",
+      "alt": "Glomerular filtration barrier cross section showing fenestrated endothelium, diffusely thinned basement membrane, podocyte foot processes, and an erythrocyte traversing into Bowman space.",
+      "caption": "Diagram showing thinned glomerular basement membrane with erythrocyte diapedesis into Bowman space. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

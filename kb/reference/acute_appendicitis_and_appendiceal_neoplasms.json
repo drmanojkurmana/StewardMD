@@ -1,6 +1,7 @@
 {
   "id": "acute_appendicitis_and_appendiceal_neoplasms",
   "name": "Acute Appendicitis, Alvarado Scoring, Laparoscopic Appendectomy, and Carcinoid",
+  "hyTerms": ["Alvarado score >= 7","Laparoscopic appendectomy","Appendiceal neuroendocrine carcinoid","right hemicolectomy","McBurney point","mesoappendix","appendicular artery","fecalith","transmural infarction","Contrast-enhanced abdominal and pelvic CT","Graded compression abdominal ultrasound","C-reactive protein","Mesenteric adenitis","Meckel diverticulitis","Crohn terminal ileitis","fat stranding"],
   "aliases": [
     "Appendicitis",
     "McBurney point",
@@ -38,5 +39,37 @@
       "Complete blood count with differential and C-reactive protein level",
       "Routine histopathological examination of resected appendix for occult neoplasia"
     ]
-  }
+  },
+  "figures": [
+    {
+      "id": "acute-appendicitis-and-appendiceal-neoplasms-fig1",
+      "type": "image",
+      "title": "Acute Appendicitis Pathology",
+      "src": "v1/kb/media/acute-appendicitis-and-appendiceal-neoplasms-fig1.webp",
+      "alt": "Cutaway anatomical diagram of cecum and appendix occluded by an impacted fecalith with purulent and fibrinous exudate, accompanied by histology showing transmural neutrophil infiltration.",
+      "caption": "Cecal illustration and histology showing impacted fecalith, appendiceal inflammation, and transmural neutrophils. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "acute-appendicitis-and-appendiceal-neoplasms-fig2",
+      "type": "image",
+      "title": "Appendicitis Imaging Findings",
+      "src": "v1/kb/media/acute-appendicitis-and-appendiceal-neoplasms-fig2.webp",
+      "alt": "Ultrasound and axial CT showing noncompressible dilated appendix with appendicolith and periappendiceal fat stranding",
+      "caption": "Ultrasound and CT showing appendicolith with dilated inflamed appendix. Illustration: StewardMD original.",
+      "ar": 1.3405
+    }
+  ],
+  "algorithms": [
+    {
+      "id": "acute_appendicitis_and_appendiceal_neoplasms-appendiceal-mucinous-neoplasm-adenocarcinoma-total-management",
+      "title": "Appendiceal Mucinous Neoplasm & Adenocarcinoma Total Management",
+      "page": "/kb/pathways/appendiceal-mucinous-neoplasm-adenocarcinoma-total-management.html"
+    },
+    {
+      "id": "acute_appendicitis_and_appendiceal_neoplasms-gi-neuroendocrine-tumours-gep-net-total-management",
+      "title": "GI Neuroendocrine Tumours (GEP-NET) Total Management",
+      "page": "/kb/pathways/gi-neuroendocrine-tumours-gep-net-total-management.html"
+    }
+  ]
 }

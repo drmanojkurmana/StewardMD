@@ -3,7 +3,7 @@
  "module": "mic-bacterial-genetics",
  "subject": "microbiology",
  "title": "Bacterial genetics and antimicrobial resistance",
- "minutes": 7,
+ "minutes": 8,
  "steps": [
   {
    "tx": "Bacteria change their genetic makeup in two main ways. **Mutation** is a change in the base sequence of resident genes. **Horizontal gene transfer** moves DNA between bacteria, and it is the main reason resistance spreads quickly. Intrinsic resistance is different: it is an innate feature of a species, passed to daughter cells during division, such as anaerobes being resistant to aminoglycosides.",
@@ -55,6 +55,17 @@
       "Spreads multidrug resistance"
      ]
     }
+   }
+  },
+  {
+   "tx": "The image captures **conjugation** in the act. A donor cell and a recipient cell are joined by a **sex pilus** bridge, and a glowing strand of **plasmid DNA** travels across into the recipient, which then carries its own plasmid copy. This direct contact route is the commonest way multi gene **resistance plasmids** spread, so one resistant donor can rapidly share protection with neighbours.",
+   "say": "Watch two rod shaped cells joined by a narrow bridge called the sex pilus. A glowing strand of plasmid DNA travels from the donor across the bridge into the recipient, which ends up carrying its own plasmid copy. This is conjugation, the commonest route by which plasmids carrying several resistance genes spread. Because it needs only direct cell contact, one resistant donor can rapidly share protection with neighbours.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/mic-bacterial-genetics-gen1.webp",
+    "alt": "Two rod cells joined by a narrow bridge with a glowing DNA strand passing from donor to recipient.",
+    "caption": "Donor cell sharing plasmid DNA across a bridge, Illustration: StewardMD original.",
+    "ar": 1.3393
    }
   },
   {
@@ -145,6 +156,47 @@
    "tx": "**PCR** amplifies a small amount of DNA into large quantities. Each cycle has three steps: denaturation at about 95 degrees, primer annealing at about 55 degrees, and extension at about 72 degrees. **Real time PCR** uses fluorescent reporters to measure product formed in each cycle, so it avoids gel electrophoresis and is most valuable in virology. Probes and PCR are used to detect resistance genes directly.",
    "say": "PCR amplifies a small amount of DNA into large quantities. Each cycle has three steps: denaturation at about 95 degrees, primer annealing at about 55 degrees, and extension at about 72 degrees. Real time PCR uses fluorescent reporters to measure product formed in each cycle, so it avoids gel electrophoresis. It is most valuable in virology. Probes and PCR are used to detect resistance genes directly.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Transformation takes up naked DNA, transduction uses bacteriophage, and conjugation uses a sex pilus and is commonest for resistance plasmids. MRSA has mecA coding PBP2a and resists all beta-lactams. Cefoxitin disc best screens for MRSA. PCR cycles are denaturation at 95 degrees, annealing at 55 degrees and extension at 72 degrees.",
+   "say": "Transformation takes up naked DNA, transduction uses bacteriophage, and conjugation uses a sex pilus and is commonest for resistance plasmids. MRSA has mecA coding PBP2a and resists all beta-lactams. Cefoxitin disc best screens for MRSA. PCR cycles are denaturation at 95 degrees, annealing at 55 degrees and extension at 72 degrees.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Transformation definition",
+      "Uptake of free naked DNA"
+     ],
+     [
+      "Transduction definition",
+      "DNA transfer inside bacteriophage coat"
+     ],
+     [
+      "Conjugation definition",
+      "Sex pilus contact, resistance plasmids spread"
+     ],
+     [
+      "MRSA resistance gene",
+      "mecA codes low affinity PBP2a"
+     ],
+     [
+      "Best MRSA screening disc",
+      "Cefoxitin disc predicts mecA accurately"
+     ],
+     [
+      "ESBL and carbapenemase trap",
+      "Carbapenemase like NDM-1 hydrolyses carbapenems"
+     ],
+     [
+      "PCR cycle temperatures",
+      "95 denature, 55 anneal, 72 extend"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [

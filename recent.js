@@ -105,20 +105,8 @@
   function restoreDecision(snap) {
     snap = snap || {};
     var findings = snap.findings || {};
-    var adv = document.getElementById("modeAdvancedCard");
-    var run = document.getElementById("runBtn");
-    if (adv || run) {
-      try {
-        var shell = document.querySelector(".shell"); if (shell) shell.style.display = "block";
-        if (adv) adv.click();
-        setTimeout(function () {
-          try { if (window.SMD_setFindings) window.SMD_setFindings(findings); } catch (x) {}
-          var r = document.getElementById("runBtn");
-          if (r) { r.click(); var oa = document.getElementById("outputArea"); if (oa && oa.scrollIntoView) try { oa.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (x) {} }
-        }, adv ? 120 : 0);
-        return;
-      } catch (x) {}
-    }
+    // The classic form is gone from view (owner 2026-10-30): the case opens in the Start Case wizard, on the differential.
+    if (window.ABX_WIZARD && window.ABX_WIZARD.openCase) { try { window.ABX_WIZARD.openCase(findings, null, false); return; } catch (x) {} }
     // fallback — reopen in the reasoning workspace with the same findings
     if (window.DX && window.DX.restore) window.DX.restore({ findings: findings, caseId: snap.caseId });
   }
@@ -174,6 +162,11 @@
   }
   function wrapIcu(tries) {
     tries = tries || 0;
+    // ICU can be a lazy stub until first open (lazy-boot.js); wrap the real API once it loads (lazyparity1).
+    if (window.ICU && window.ICU.__lazyBoot && window.SMD_LAZY_BOOT && SMD_LAZY_BOOT.whenLoaded) {
+      SMD_LAZY_BOOT.whenLoaded("icu", function () { wrapIcu(0); });
+      return;
+    }
     if (!(window.ICU && window.ICU.loadPatient) && tries < 40) { setTimeout(function () { wrapIcu(tries + 1); }, 300); return; }
     if (!window.ICU || window.ICU._smdRecentWrapped) return;
     ["loadPatient", "savePatient"].forEach(function (m) {
@@ -224,7 +217,7 @@
       ".rc-scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px;max-width:720px;margin:0 auto;width:100%;box-sizing:border-box}",
       ".rc-note{font:500 12px var(--sans,system-ui);color:var(--slate-soft,#888);background:var(--teal-soft,#e0f2f1);border-radius:10px;padding:10px 12px;margin-bottom:14px;line-height:1.5}",
       ".rc-list{display:flex;flex-direction:column;gap:10px}",
-      ".rc-card{display:flex;align-items:center;gap:12px;background:var(--panel,#fff);border:1px solid var(--line,#e5e5e0);border-radius:13px;padding:13px 14px;cursor:pointer;text-align:left;width:100%;border-left:4px solid var(--line,#e5e5e0)}",
+      ".rc-card{display:flex;align-items:center;gap:12px;background:var(--panel,#fff);border:1px solid var(--line,#e5e5e0);border-radius:13px;padding:13px 14px;cursor:pointer;text-align:left;width:100%;}",
       ".rc-card:active{transform:scale(.995)}",
       ".rc-ic{flex:none;width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:20px;background:var(--teal-soft,#e0f2f1)}",
       ".rc-ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}",
@@ -247,7 +240,7 @@
       '<div class="rc-bar"><button class="rc-x" id="rcClose" aria-label="Back">‹ Back</button>' +
       '<div class="rc-h">'+rcIco("clock")+' Recent Cases</div>' +
       '<button class="rc-clr" id="rcClear">Clear</button></div>' +
-      '<div class="rc-scroll"><div class="rc-note">Your last ' + MAX + ' cases across Clinical reasoning, Clinical decision and ICU. Tap one to reopen it. Kept on this device only — the oldest is erased as new cases arrive.</div>' +
+      '<div class="rc-scroll"><div class="rc-note">Your last ' + MAX + ' cases across Clinical reasoning, Clinical decision and ICU. Tap one to reopen it. Kept on this device only: the oldest is erased as new cases arrive.</div>' +
       '<div class="rc-list" id="rcList"></div></div>';
     document.body.appendChild(_root);
     _root.querySelector("#rcClose").addEventListener("click", close);
@@ -263,7 +256,7 @@
     if (!list.length) { el.innerHTML = '<div class="rc-empty">No recent cases yet.<br>Work a case in Clinical reasoning, Clinical decision or ICU and it will appear here.</div>'; return; }
     el.innerHTML = list.map(function (c) {
       var f = FEAT[c.feature] || { icon: "stcase", label: "Case", color: "#0F766E" };
-      return '<button class="rc-card" data-cid="' + esc(c.caseId) + '" style="border-left-color:' + f.color + '">' +
+      return '<button class="rc-card" data-cid="' + esc(c.caseId) + '" style="">' +
         '<span class="rc-ic" style="color:' + f.color + '">' + rcIco(f.icon) + '</span>' +
         '<span class="rc-main"><span class="rc-feat" style="color:' + f.color + '">' + esc(f.label) + '</span>' +
         '<span class="rc-title">' + titleHtml(c, f.label) + '</span>' +

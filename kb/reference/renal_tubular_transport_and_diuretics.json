@@ -1,6 +1,7 @@
 {
   "id": "renal_tubular_transport_and_diuretics",
   "name": "Renal Tubular Transport and Diuretic Pharmacology",
+  "hyTerms": ["Bartter syndrome mutations","NKCC2","ROMK","Gitelman syndrome mutations","NCCT","Liddle syndrome","ENaC","pseudoaldosteronism","suppressed renin","hypokalemic alkalosis","hypercalciuria","hypocalciuria","furosemide","Thiazides inhibit distal tubule NCCT","Collecting duct principal cells","aldosterone control","Proximal convoluted tubule reabsorbs 65%","lumen-positive potential","abolishing medullary osmotic gradient","fractional excretion of sodium","Transtubular potassium gradient","plasma renin/aldosterone ratio","Renal tubular acidosis types 1, 2"],
   "aliases": [
     "Nephron transport",
     "SGLT2",
@@ -36,5 +37,16 @@
       "Spot urine electrolytes and fractional excretion of sodium (FENa)",
       "Transtubular potassium gradient (TTKG) and plasma renin/aldosterone ratio"
     ]
-  }
+  },
+  "figures": [
+    {
+      "id": "renal-tubular-transport-and-diuretics-fig1",
+      "type": "image",
+      "title": "Nephron Transport and Diuretics",
+      "src": "v1/kb/media/renal-tubular-transport-and-diuretics-fig1.webp",
+      "alt": "A detailed diagram of a nephron illustrating filtration, reabsorption, and secretion in various segments, highlighting the sites of action for furosemide and thiazides.",
+      "caption": "Nephron diagram showing transport processes and diuretic sites of action. Image: Nephron-urine.svg : M • Komorniczak -talk- , polish wikipedist. deriva, CC BY 3.0, Wikimedia Commons.",
+      "ar": 1.4205
+    }
+  ]
 }

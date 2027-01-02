@@ -3,7 +3,7 @@
  "module": "mh-medications",
  "subject": "mental-health",
  "title": "Psychotropic medications: high-yield toxicities and interactions",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "Psychotropic drugs carry predictable **adverse effects** that often appear through interactions. Serotonergic drugs can combine to cause **serotonin toxicity**, presenting with agitation, clonus, hyperreflexia, sweating and hyperthermia within about a day of the new drug. Rigidity is typically absent, which helps separate it from neuroleptic malignant syndrome.",
@@ -84,6 +84,17 @@
    }
   },
   {
+   "tx": "The left panel shows a blood film with near absent neutrophils among red cells, labelled **agranulocytosis** from clozapine. The right panel pairs a critical low lab report with a falling **serial ANC chart** that crosses from safe through amber into the red alert zone. Fever with sore throat and a low **neutrophil count** means stop the drug at once and arrange urgent review, since **sepsis** can develop quickly.",
+   "say": "This image shows the clozapine blood danger. The blood film has almost no neutrophils among red cells, the lab report flags a critical low count, and the serial chart falls from safe through amber into red. Fever with sore throat plus a low neutrophil count means stopping clozapine at once with urgent review, because infection can progress fast. Restart needs expert input.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/mh-medications-gen1.webp",
+    "alt": "Blood film shows red cells with near absent neutrophils beside a critical low lab report and a falling serial count chart entering a red alert zone.",
+    "caption": "Blood film with near absent neutrophils paired with a critical low report and a falling serial count chart into the red alert zone, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Several psychotropics prolong the **QTc interval**, including citalopram and ondansetron. Hypokalaemia and hypomagnesaemia greatly raise the risk of torsades de pointes. The safe approach is to review QT-prolonging drugs, correct potassium and magnesium, and repeat the ECG. Sudden arrhythmic death is the main concern, so the risk is treated as an emergency when QTc is markedly prolonged.",
    "say": "Several psychotropics prolong the QTc interval, including citalopram and ondansetron. Hypokalaemia and hypomagnesaemia greatly raise the risk of torsades de pointes. The safe approach is to review QT-prolonging drugs, correct potassium and magnesium, and repeat the ECG. Sudden arrhythmic death is the main concern, so the risk is treated as an emergency when QTc is markedly prolonged.",
    "vis": {
@@ -121,6 +132,47 @@
    "tx": "Acute dystonia is a **dystonic reaction** to dopamine blockade, often within a day of starting an antipsychotic such as haloperidol. Sustained neck twisting or upward eye deviation is treated with an anticholinergic such as intramuscular benztropine. Lithium-induced nephrogenic diabetes insipidus is a separate problem, seen with polyuria and high sodium, and needs renal review.",
    "say": "Acute dystonia is a dystonic reaction to dopamine blockade, often within a day of starting an antipsychotic such as haloperidol. Sustained neck twisting or upward eye deviation is treated with an anticholinergic such as intramuscular benztropine. Lithium-induced nephrogenic diabetes insipidus is a separate problem, seen with polyuria and high sodium, and needs renal review.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Serotonin toxicity causes clonus, hyperreflexia and hyperthermia within about a day of a new serotonergic drug, and rigidity is typically absent. Neuroleptic malignant syndrome shows lead-pipe rigidity after a dopamine antagonist. Lithium toxicity from diuretics, ACE inhibitors or dehydration needs lithium held and volume restored with sodium-containing fluids. Fever, sore throat and a low neutrophil count on clozapine mean stop the drug immediately, because sepsis can develop quickly.",
+   "say": "Serotonin toxicity causes clonus, hyperreflexia and hyperthermia within about a day of a new serotonergic drug, and rigidity is typically absent. Neuroleptic malignant syndrome shows lead-pipe rigidity after a dopamine antagonist. Lithium toxicity from diuretics, ACE inhibitors or dehydration needs lithium held and volume restored with sodium-containing fluids. Fever, sore throat and a low neutrophil count on clozapine mean stop the drug immediately, because sepsis can develop quickly.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Serotonin toxicity",
+      "Clonus without typical rigidity"
+     ],
+     [
+      "Onset clue",
+      "Within about a day"
+     ],
+     [
+      "Malignant syndrome",
+      "Lead-pipe rigidity"
+     ],
+     [
+      "Lithium toxicity",
+      "Hold drug, restore volume"
+     ],
+     [
+      "Clearance falls with",
+      "Diuretics, ACE inhibitors, dehydration"
+     ],
+     [
+      "Clozapine plus fever",
+      "Stop for low neutrophils"
+     ],
+     [
+      "Main danger",
+      "Sepsis can develop quickly"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [],

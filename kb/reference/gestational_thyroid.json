@@ -1,6 +1,7 @@
 {
   "id": "gestational_thyroid",
   "name": "Gestational thyroid disease",
+  "hyTerms": ["thyroxine-binding globulin","hCG-mediated stimulation of the TSH receptor","transient gestational thyrotoxicosis","hyperemesis gravidarum","TSH-receptor antibodies","orbitopathy","Graves' disease","Hashimoto (autoimmune) hypothyroidism","overt hypothyroidism","levothyroxine","Thyroid peroxidase antibodies","TSH and free thyroid hormone","radionuclide scanning","radioiodine","fetal goitre","thyroid storm","propylthiouracil in the first trimester","carbimazole thereafter","Gestational trophoblastic disease","Postpartum thyroiditis","Iodine deficiency or excess","fetal neurodevelopment","transplacental passage of TSH-receptor antibodies","placental deiodinase activity","Increased renal iodide clearance","lowest effective antithyroid drug"],
   "aliases": [
     "thyroid disease in pregnancy",
     "gestational thyrotoxicosis",
@@ -105,6 +106,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of gestational thyroid disease."
+    },
+    {
+      "id": "gestational_thyroid-gestational-thyroid-disease-total-management-ata-2017-acog-its-india",
+      "title": "Gestational Thyroid Disease Total Management (ATA 2017 / ACOG / ITS India)",
+      "page": "/kb/pathways/gestational-thyroid-disease-total-management-ata-2017-acog-its-india.html"
     }
   ],
   "tables": [
@@ -445,6 +451,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "gestational-thyroid-fig1",
+      "type": "image",
+      "title": "Maternal-Fetal Thyroid Physiology",
+      "src": "v1/kb/media/gestational-thyroid-fig1.webp",
+      "alt": "Medical illustration of gestational thyroid physiology showing maternal thyroid stimulation, transplacental thyroxine transfer across the placenta, and fetal brain development in utero.",
+      "caption": "Maternal thyroid, placental thyroxine transfer, and developing fetal brain in pregnancy. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

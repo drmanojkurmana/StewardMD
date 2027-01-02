@@ -3,7 +3,7 @@
  "module": "obg-other-medical",
  "subject": "obstetrics-gynaecology",
  "title": "Other medical disorders in pregnancy: key high-yield points",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "**Hypothyroidism** in pregnancy is most often due to **Hashimoto thyroiditis**. Overt disease is marked by a raised **TSH** with a low free thyroxine. Untreated disease raises the risk of **anaemia**, **pre-eclampsia**, **placental abruption**, **preterm birth** and **stillbirth**. Standard care is **thyroid hormone replacement**, and the dose often needs to rise early in pregnancy. **Polyhydramnios** is not a typical feature, so it is the least likely association in exam questions.",
@@ -98,9 +98,65 @@
    }
   },
   {
+   "tx": "Study the paired palms in this image. Linear scratch marks cross the wrists and palms, showing the intense itching of **intrahepatic cholestasis**. Note the absence of yellow discoloration, since jaundice may be absent. The lesson places this **generalised pruritus** in the third trimester, worse on palms and soles and at night. **Bile acids** are the best diagnostic marker, and **ursodeoxycholic acid** is the preferred treatment for itch and bile acid levels.",
+   "say": "Look at both palms. Scratch marks cross the wrists and palm surfaces, yet the skin shows no yellow color. This matches intrahepatic cholestasis of pregnancy, where itching is worst on the palms and soles and at night, and jaundice may be absent. The key test is the bile acid level, and the preferred treatment is ursodeoxycholic acid. Recurrence in later pregnancies is common.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/obg-other-medical-gen1.webp",
+    "alt": "Both palms show linear scratch marks and excoriations without yellow discoloration.",
+    "caption": "Excoriated palms without jaundice in cholestasis of pregnancy, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "**Epilepsy** in pregnancy needs folic acid, and it should be started at least one month before conception in women on antiepileptics. Phenytoin and other enzyme-inducing drugs lower folate and vitamin D, and they raise the risk of fetal hydantoin syndrome. Vitamin D of about 400 IU daily is advised. Women with asthma should continue their inhalers, because poor control is more harmful to the fetus than most drugs. Renal disease in pregnancy increases the risk of pre-eclampsia and must be monitored closely.",
    "say": "Epilepsy in pregnancy needs folic acid, and it should be started at least one month before conception in women on antiepileptics. Phenytoin and other enzyme-inducing drugs lower folate and vitamin D, and they raise the risk of fetal hydantoin syndrome. Vitamin D of about 400 IU daily is advised. Women with asthma should continue their inhalers, because poor control is more harmful to the fetus than most drugs. Renal disease in pregnancy increases the risk of pre-eclampsia and must be monitored closely.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Pregnancy **hypothyroidism** is usually Hashimoto thyroiditis, with raised TSH and low free thyroxine. Polyhydramnios is the least likely association. First trimester hyperthyroidism uses propylthiouracil, then methimazole, because methimazole and carbimazole cause aplasia cutis. Anti-Ro and anti-La antibodies risk congenital heart block, monitored from 18 to 26 weeks. Cholestasis itch is worst on palms and soles, and bile acids guide diagnosis.",
+   "say": "High-yield for the exam: Pregnancy hypothyroidism is usually Hashimoto thyroiditis, with raised TSH and low free thyroxine. Polyhydramnios is the least likely association. First trimester hyperthyroidism uses propylthiouracil, then methimazole, because methimazole and carbimazole cause aplasia cutis. Anti-Ro and anti-La antibodies risk congenital heart block, monitored from 18 to 26 weeks. Cholestasis itch is worst on palms and soles, and bile acids guide diagnosis.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Hypothyroid cause",
+      "Hashimoto thyroiditis"
+     ],
+     [
+      "Overt labs",
+      "Raised TSH, low thyroxine"
+     ],
+     [
+      "Least associated",
+      "Polyhydramnios"
+     ],
+     [
+      "First trimester drug",
+      "Propylthiouracil"
+     ],
+     [
+      "Methimazole risk",
+      "Aplasia cutis, atresias"
+     ],
+     [
+      "Anti-Ro and anti-La",
+      "Heart block, weeks 18 to 26"
+     ],
+     [
+      "Cholestasis marker",
+      "Serum bile acids"
+     ],
+     [
+      "Cholestasis treatment",
+      "Ursodeoxycholic acid"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [

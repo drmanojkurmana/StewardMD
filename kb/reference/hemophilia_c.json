@@ -1,6 +1,7 @@
 {
   "id": "hemophilia_c",
   "name": "Haemophilia C (factor XI deficiency)",
+  "hyTerms": ["coagulation factor XI","F11","autosomal","Ashkenazi Jewish ancestry","high fibrinolytic activity","fibrinolytic-rich sites","Spontaneous haemarthroses","activated partial thromboplastin time","factor XI assay","Mixing study","factor XI concentrate","fresh frozen plasma","thrombotic risk","tranexamic acid","lupus anticoagulant","prekallikrein","postpartum haemorrhage","F11 genetic testing","normal prothrombin time","contact-factor deficiencies","Platelet function disorders"],
   "aliases": [
     "haemophilia C",
     "factor XI deficiency",
@@ -108,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of haemophilia c (factor xi deficiency)."
+    },
+    {
+      "id": "hemophilia_c-haemophilia-c-factor-xi-deficiency-total-management-isth-wfh-bsh",
+      "title": "Haemophilia C (Factor XI Deficiency) Total Management (ISTH / WFH / BSH)",
+      "page": "/kb/pathways/haemophilia-c-factor-xi-deficiency-total-management-isth-wfh-bsh.html"
     }
   ],
   "tables": [
@@ -466,6 +472,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "hemophilia-c-fig1",
+      "type": "image",
+      "title": "Haemophilia C Lab Profile",
+      "src": "v1/kb/media/hemophilia-c-fig1.webp",
+      "alt": "Intrinsic coagulation pathway diagram highlighting factor XI deficiency plus mixing study table",
+      "caption": "Coagulation diagram and table of isolated prolonged aPTT correcting on mixing. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

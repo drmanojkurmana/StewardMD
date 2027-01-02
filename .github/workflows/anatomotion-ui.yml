@@ -1,0 +1,55 @@
+name: AnatoMotion light and dark UI
+# Owner 2026-12-18: AnatoMotion, real 3D muscles that contract and move the bones, as a card inside RadioAnatome and its
+# own Home module, matching the 3D preview he approved ("This is what I need. Excellent").
+# Runs test/run-anatomotion-ui.mjs in a real headless Chrome (phone and iPad, light and dark, WebGL in software) and keeps
+# pictures of main next to the branch for the PR (small copies are printed into the log as well).
+on:
+  pull_request:
+    branches: [main]
+    paths: ['anatomotion*', 'anatomotion/**', 'vendor/three/**', 'atlas.js', 'atlas3d.css', 'home.js', 'tool-groups.js', 'swipe-back.js', 'test/run-anatomotion-ui.mjs', '.github/workflows/anatomotion-ui.yml']
+  push:
+    branches: [main]
+    paths: ['anatomotion*', 'anatomotion/**', 'test/run-anatomotion-ui.mjs', '.github/workflows/anatomotion-ui.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    # one job per screen size, side by side: each pass builds the 3D packs in software WebGL
+    strategy:
+      fail-fast: false
+      matrix:
+        size: [phone-393x852, ipad-820x1180, ipad-1180x820]
+    timeout-minutes: 75
+    env:
+      CHROME: /usr/bin/google-chrome
+      CHROME_FLAGS: --no-sandbox --disable-dev-shm-usage
+      SIZE: ${{ matrix.size }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: AnatoMotion 3D pack (not in git; read from the bank and checked against the manifest)
+        env:
+          SMD_TOOL_TOKEN: ${{ secrets.SMD_TOOL_TOKEN }}
+        run: node tools/fetch-anatomotion-pack.mjs
+      - name: AnatoMotion home, 3D viewer, Card and Test me in light and dark
+        run: SMALL_SHOTS=1 SHOT_DIR=test-output/anatomotion node test/run-anatomotion-ui.mjs
+      - uses: actions/checkout@v4
+        if: always() && github.event_name == 'pull_request'
+        with:
+          ref: main
+          path: before-main
+      - name: Before pictures (main)
+        if: always() && github.event_name == 'pull_request'
+        run: SMALL_SHOTS=1 BEFORE_ROOT="$PWD/before-main" SHOT_DIR=test-output/anatomotion node test/run-anatomotion-ui.mjs
+      - name: Small copies of the pictures in the log
+        if: always()
+        run: node test/print-shots.mjs test-output/anatomotion '\.jpg$'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: anatomotion-screens-${{ matrix.size }}
+          path: test-output/anatomotion/
+          if-no-files-found: ignore

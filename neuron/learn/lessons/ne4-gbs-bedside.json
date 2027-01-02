@@ -1,0 +1,173 @@
+{
+ "id": "ne4-gbs-bedside",
+ "unit": "ne4",
+ "level": "mbbs",
+ "minutes": 5,
+ "review": {
+  "status": "ai_drafted",
+  "verify": [
+   "Ascending weakness with lost jerks: watch breathing early (20/30/40 rule); early NCS and CSF can be normal."
+  ]
+ },
+ "competencies": [],
+ "title": {
+  "en": "GBS at the bedside",
+  "hi": "बेडसाइड पर GBS"
+ },
+ "idea": {
+  "en": "Climbing symmetrical weakness with lost jerks is Guillain-Barré until proven otherwise. Watch breathing before oxygen drops.",
+  "hi": "तेज़ी से चढ़ती सममित कमज़ोरी और गायब jerk, गलत साबित होने तक Guillain-Barré है। ऑक्सीजन गिरने से पहले साँस पर नज़र रखें।"
+ },
+ "see": {
+  "diagram": "diagrams/ne4-gbs-bedside.svg",
+  "w": 320,
+  "h": 300,
+  "alt": {
+   "en": "Body silhouette showing upward spread of weakness, lost reflexes, and breathing check points.",
+   "hi": "कमज़ोरी के ऊपर चढ़ने, गायब reflexes और साँस जाँच के बिंदुओं को दिखाती शरीर की आकृति।"
+  },
+  "caption": {
+   "en": "GBS climbs from legs to arms to face and breathing muscles. Early nerve tests can look normal.",
+   "hi": "GBS पैरों से हाथों, चेहरे और साँस की मांसपेशियों तक चढ़ता है। शुरुआती nerve जाँच सामान्य मिल सकती है।"
+  },
+  "credit": "Original drawing, Neûron (MAIKNOWLEDGE LLP)",
+  "hotspots": [
+   {
+    "x": 0.54,
+    "y": 0.76,
+    "label": {
+     "en": "Ascending weakness",
+     "hi": "ऊपर चढ़ती कमज़ोरी"
+    },
+    "note": {
+     "en": "Starts in the legs with lost knee and ankle jerks, often after diarrhoea or a cold.",
+     "hi": "पैरों से शुरू और घुटने-टखने के jerk गायब; अक्सर दस्त या जुकाम के बाद।"
+    }
+   },
+   {
+    "x": 0.5,
+    "y": 0.4,
+    "label": {
+     "en": "Breathing check",
+     "hi": "साँस की जाँच"
+    },
+    "note": {
+     "en": "Track FVC, single breath count, neck flexion and cough. SpO2 falls late.",
+     "hi": "FVC, एक साँस की गिनती, गर्दन उठाने की ताकत और खाँसी देखें। SpO2 देर से गिरता है।"
+    }
+   },
+   {
+    "x": 0.58,
+    "y": 0.165,
+    "label": {
+     "en": "Bulbar and face",
+     "hi": "गला और चेहरा"
+    },
+    "note": {
+     "en": "Facial weakness, choking or quiet speech warns of airway danger.",
+     "hi": "चेहरे की कमज़ोरी, घूँट में खाँसी या धीमी आवाज़ एयरवे के ख़तरे का संकेत है।"
+    }
+   }
+  ]
+ },
+ "why": {
+  "steps": [
+   {
+    "en": "An infection such as Campylobacter or a respiratory virus triggers antibodies that attack peripheral myelin (AIDP) or motor axons (AMAN).",
+    "hi": "Campylobacter या किसी वायरल संक्रमण के बाद बनी antibodies peripheral myelin (AIDP) या motor axons (AMAN) पर हमला करती हैं।"
+   },
+   {
+    "en": "The main early killer is silent respiratory failure and dysautonomia, not limb weakness. Check the 20/30/40 rule regularly: vital capacity below 20 mL/kg, MIP weaker than 30 cmH2O, or MEP below 40 cmH2O.",
+    "hi": "शुरुआत में जान का सबसे बड़ा ख़तरा चुपचाप आती साँस की विफलता और dysautonomia है। 20/30/40 नियम देखें: vital capacity 20 mL/kg से कम, MIP 30 cmH2O से कमज़ोर, या MEP 40 cmH2O से कम।"
+   },
+   {
+    "en": "Both CSF protein and nerve conduction studies can be normal in the first week. Treat clinically when a patient cannot walk unaided or worsens fast.",
+    "hi": "पहले हफ़्ते में CSF protein और nerve conduction जाँच दोनों सामान्य हो सकते हैं। अगर मरीज़ सहारे के बिना नहीं चल पाता या तेज़ी से बिगड़ रहा हो तो इंतज़ार न करें।"
+   }
+  ],
+  "analogy": {
+   "en": "Waiting for SpO2 to drop in GBS is like checking the roof only after rain floods the bedroom.",
+   "hi": "GBS में SpO2 गिरने का इंतज़ार करना वैसा है जैसे बारिश से कमरा भरने के बाद छत देखना।"
+  }
+ },
+ "spot": [
+  {
+   "en": "Look for mimics: hypokalaemic paralysis, spinal cord compression (sensory level, early bladder loss), transverse myelitis and neurotoxic snake bite.",
+   "hi": "मिलती-जुलती बीमारियाँ खोजें: hypokalaemic paralysis, cord compression (sensory level, शुरुआती पेशाब की समस्या), transverse myelitis और साँप का ज़हर।"
+  },
+  {
+   "en": "Sural sparing on nerve studies (normal sural SNAP with low or absent median SNAP) supports GBS over length-dependent neuropathy.",
+   "hi": "Nerve जाँच में sural sparing (सामान्य sural SNAP और कम या गायब median SNAP) GBS का समर्थन करता है।"
+  }
+ ],
+ "todo": [
+  {
+   "en": "Compare patient n-05 (AIDP) and patient n-10 (AMAN) in Nerve Lab. Note how both are GBS with opposite wave patterns.",
+   "hi": "Nerve Lab में मरीज़ n-05 (AIDP) और मरीज़ n-10 (AMAN) की तुलना करें। दोनों GBS हैं पर waves अलग दिखती हैं।"
+  }
+ ],
+ "remember": {
+  "en": "Lost jerks and climbing weakness: measure FVC and single breath count early. Do not wait for low SpO2.",
+  "hi": "गायब jerk और चढ़ती कमज़ोरी: FVC और एक साँस की गिनती जल्दी नापें। कम SpO2 का इंतज़ार न करें।"
+ },
+ "check": [
+  {
+   "q": {
+    "en": "A patient with day-4 ascending weakness and lost jerks has normal CSF protein and borderline nerve studies. What should you do?",
+    "hi": "दिन 4 की चढ़ती कमज़ोरी और गायब jerk वाले मरीज़ का CSF protein सामान्य है और nerve जाँच लगभग सामान्य है। क्या करेंगे?"
+   },
+   "o": [
+    {
+     "en": "Send the patient home with reassurance",
+     "hi": "निश्चिंत कर घर भेज दें"
+    },
+    {
+     "en": "Start steroids and wait two weeks",
+     "hi": "Steroids देकर दो हफ़्ते इंतज़ार करें"
+    },
+    {
+     "en": "Admit, monitor breathing closely, and assess for GBS treatment on clinical grounds",
+     "hi": "भर्ती करें, साँस की निगरानी करें और क्लिनिकल आधार पर GBS का इलाज तय करें"
+    }
+   ],
+   "a": 2,
+   "why": {
+    "en": "Both CSF protein and NCS can be normal in week one. Steroids do not help GBS.",
+    "hi": "पहले हफ़्ते में CSF protein और NCS दोनों सामान्य हो सकते हैं। GBS में steroids मदद नहीं करते।"
+   }
+  },
+  {
+   "q": {
+    "en": "Which bedside finding warns FIRST of failing breathing in GBS?",
+    "hi": "GBS में साँस की विफलता की चेतावनी सबसे पहले किस जाँच में मिलती है?"
+   },
+   "o": [
+    {
+     "en": "Falling vital capacity and single breath count",
+     "hi": "गिरता हुआ vital capacity और एक साँस की गिनती"
+    },
+    {
+     "en": "Low SpO2 on room air",
+     "hi": "हवा पर कम SpO2"
+    },
+    {
+     "en": "Cyanosis of the lips",
+     "hi": "होंठ नीले पड़ना"
+    }
+   ],
+   "a": 0,
+   "why": {
+    "en": "SpO2 and cyanosis change late, after breathing muscles are already exhausted.",
+    "hi": "SpO2 और नीलापन तब आते हैं जब साँस की मांसपेशियाँ बहुत थक चुकी होती हैं।"
+   }
+  }
+ ],
+ "test": {
+  "clinic": "nerve"
+ },
+ "glossary": [],
+ "sources": [
+  "Guillain-Barré Syndrome. StatPearls, NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK532254/",
+  "Leonhard SE, et al. Diagnosis and management of Guillain-Barré syndrome in ten steps. Nat Rev Neurol 2019, https://pmc.ncbi.nlm.nih.gov/articles/PMC6821638/"
+ ]
+}

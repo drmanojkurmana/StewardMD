@@ -1,6 +1,7 @@
 {
   "id": "portal_vein_thrombosis",
   "name": "Portal vein thrombosis",
+  "hyTerms": ["Virchow's triad","reduced portal flow","endothelial injury","hypercoagulability","cavernous transformation","superior mesenteric vein","transmural infarction","myeloproliferative neoplasms","abdominal sepsis","pancreatitis","bland thrombus","tumour thrombus","expands the vein","pulsatile flow on Doppler","mesenteric veins","intestinal congestion","ischaemia and infarction","Doppler ultrasound is first line","contrast CT or MR portography","Anticoagulation","recanalisation","JAK2 V617F","standard thrombophilia screen is negative","portal cavernoma","lactic acidosis","mesenteric ischaemia","bowel infarction","Variceal haemorrhage","protein C and S","antiphospholipid antibodies","factor V Leiden","prothrombin gene mutation","Alpha-fetoprotein","hepatocellular carcinoma","low-molecular-weight heparin","septic thrombophlebitis of the portal vein"],
   "aliases": [
     "PVT",
     "Portal venous thrombosis"
@@ -58,13 +59,15 @@
     "references": [
       "Sherlock's Diseases of the Liver and Biliary System",
       "Oxford Textbook of Medicine",
-      "Baveno consensus workshop on portal hypertension"
+      "Baveno consensus workshop on portal hypertension",
+      "Davis JPE, et al. AGA clinical practice update on management of portal vein thrombosis in patients with cirrhosis: expert review. Gastroenterology 2025;168:396-404"
     ],
     "crossLinks": [],
     "management": [
       "Anticoagulation, initially low-molecular-weight heparin transitioning to an oral agent, for acute non-cirrhotic thrombosis to promote recanalisation and prevent propagation",
       "Treatment of the underlying cause, including a myeloproliferative neoplasm or thrombophilia, with haematology involvement",
-      "Endoscopic screening for varices and appropriate prophylaxis before or alongside anticoagulation to mitigate bleeding risk",
+      "In cirrhosis, consider anticoagulation for recent thrombosis (under 6 months) that occludes more than half the lumen or involves the main portal or mesenteric veins, observe smaller or intrahepatic clots with imaging every 3 months, and do not anticoagulate chronic cavernous transformation; direct oral anticoagulants may be used in Child-Pugh A and B (AGA 2024)",
+      "Endoscopic screening for varices unless already on a non-selective beta-blocker, without delaying anticoagulation, because delay lowers the chance of recanalisation",
       "Distinction of bland from tumour thrombus, with hepatocellular carcinoma directed therapy where tumour invasion is present",
       "Urgent surgical assessment for mesenteric extension threatening bowel viability, with systemic anticoagulation, possible thrombolysis or thrombectomy, and resection of infarcted bowel",
       "Broad-spectrum antibiotics when septic thrombophlebitis of the portal vein is present",
@@ -109,6 +112,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of portal vein thrombosis."
+    },
+    {
+      "id": "portal_vein_thrombosis-portal-vein-thrombosis-pvt-total-management-baveno-vii-2022-aasld-2020-easl",
+      "title": "Portal Vein Thrombosis (PVT) Total Management (Baveno VII 2022 / AASLD 2020 / EASL)",
+      "page": "/kb/pathways/portal-vein-thrombosis-pvt-total-management-baveno-vii-2022-aasld-2020-easl.html"
     }
   ],
   "tables": [
@@ -478,6 +486,29 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "portal-vein-thrombosis-fig1",
+      "type": "image",
+      "title": "Portal vein cavernous transformation on CT",
+      "src": "v1/kb/media/portal-vein-thrombosis-fig1.webp",
+      "alt": "Contrast-enhanced CT in portal venous phase showing cavernous transformation collateral vessels at the porta hepatis.",
+      "caption": "Contrast-enhanced CT showing cavernous transformation collateral vessels at the porta hepatis in portal vein thrombosis. Image: Hellerhoff, CC BY-SA 4.0, Wikimedia Commons.",
+      "ar": 2.2556,
+      "licence": "CC BY-SA 4.0",
+      "author": "Hellerhoff",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kavernoese_Transformation_der_Pfortader_73W_-_CT_KM_pv_-_001.jpg"
+    },
+    {
+      "id": "portal-vein-thrombosis-fig2",
+      "type": "image",
+      "title": "Portal Vein Thrombosis Imaging",
+      "src": "v1/kb/media/portal-vein-thrombosis-fig2.webp",
+      "alt": "Colour Doppler ultrasound with echogenic occlusive thrombus beside coronal CT showing cavernoma and collaterals",
+      "caption": "Doppler ultrasound and CT showing portal thrombus. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

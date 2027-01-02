@@ -30,6 +30,12 @@ async function plivoOriginate(env, to, callId, base) {
   } catch { return false; }
 }
 
+// Fails closed when the token is unset: an empty header used to match an empty secret.
+function voiceAuthed(request, env) {
+  const want = env.FOLLOWCARE_VOICE_SERVICE_TOKEN || "";
+  return want.length > 0 && (request.headers.get("X-Voice-Token") || "") === want;
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -66,7 +72,7 @@ export default {
 
     // Originate: pull the queue from Pages (or accept a relayed {call}), prepare the DO, dial. Token-gated.
     if (path === "/voice/originate" && request.method === "POST") {
-      if ((request.headers.get("X-Voice-Token") || "") !== (env.FOLLOWCARE_VOICE_SERVICE_TOKEN || ""))
+      if (!voiceAuthed(request, env))
         return json({ error: "unauthorized" }, 401);
       const body = await request.json().catch(() => ({}));
       let calls = [];
@@ -92,13 +98,15 @@ export default {
 
     // Debug: read a call's dialogue back (token-gated).
     if (path.startsWith("/voice/debug/")) {
-      if ((request.headers.get("X-Voice-Token") || "") !== (env.FOLLOWCARE_VOICE_SERVICE_TOKEN || ""))
+      if (!voiceAuthed(request, env))
         return json({ error: "unauthorized" }, 401);
       const callId = decodeURIComponent(path.split("/").pop() || "");
       return doStub(env, callId).fetch("https://do/debug");
     }
 
     // Diagnostic: can we open an outbound WebSocket from the edge? ?u=echo tests a known echo server.
+    // Diagnostics spend Sarvam credit, so they need the service token too (audit 2026-12-09).
+    if (path.startsWith("/test/") && !voiceAuthed(request, env)) return json({ error: "unauthorized" }, 401);
     if (path === "/test/stt") {
       const which = url.searchParams.get("u");
       const u = which === "echo" ? "https://ws.postman-echo.com/raw"
@@ -142,12 +150,12 @@ export default {
 
     if (path === "/test/timing") return doStub(env, "timing-fixed").fetch("https://do/timing");
     if (path.startsWith("/voice/kvlog/")) {
-      if ((request.headers.get("X-Voice-Token") || "") !== (env.FOLLOWCARE_VOICE_SERVICE_TOKEN || "")) return json({ error: "unauthorized" }, 401);
+      if (!voiceAuthed(request, env)) return json({ error: "unauthorized" }, 401);
       return json(JSON.parse(await env.VOICE_KV.get("log:" + decodeURIComponent(path.split("/").pop())) || "null"));
     }
 
     if (path.startsWith("/voice/trace/")) {
-      if ((request.headers.get("X-Voice-Token") || "") !== (env.FOLLOWCARE_VOICE_SERVICE_TOKEN || "")) return json({ error: "unauthorized" }, 401);
+      if (!voiceAuthed(request, env)) return json({ error: "unauthorized" }, 401);
       const id = decodeURIComponent(path.split("/").pop());
       return json({
         answer_hit: await env.VOICE_KV.get("trace:answer:" + id),

@@ -1,6 +1,7 @@
 {
   "id": "diabetic_retinopathy",
   "name": "Diabetic retinopathy",
+  "hyTerms": ["advanced glycation end-products","oxidative stress","pericyte loss","microaneurysms","retinal ischaemia","vascular endothelial growth factor","vitreous haemorrhage","tractional retinal detachment","blindness in working-age adults","duration of diabetes","glycaemic control","screening fundus photography","dot-and-blot haemorrhages","hard exudates","cotton-wool spots","venous beading","neovascularisation of the disc or retina","Diabetic maculopathy","Anti-VEGF intravitreal therapy","panretinal laser photocoagulation","Rubeosis iridis","neovascular glaucoma","Optical coherence tomography","Fluorescein angiography","HbA1c","Hypertensive retinopathy","Retinal vein occlusion","intravitreal corticosteroid","vitrectomy","Centre-involving macular oedema","Rapid tightening of glycaemic control","pregnancy as an accelerator of progression"],
   "aliases": [
     "DR",
     "diabetic eye disease",
@@ -58,13 +59,15 @@
     ],
     "references": [
       "Parsons' Diseases of the Eye",
-      "Kanski's Clinical Ophthalmology"
+      "Kanski's Clinical Ophthalmology",
+      "Wykoff CC et al: Efficacy, durability, and safety of intravitreal faricimab in diabetic macular oedema (YOSEMITE and RHINE). Lancet 399:741, 2022",
+      "Brown DM et al: Intravitreal aflibercept 8 mg in diabetic macular oedema (PHOTON). Lancet 403:1153, 2024"
     ],
     "crossLinks": [],
     "management": [
       "Optimise systemic control of glycaemia, blood pressure and lipids to slow progression and reduce sight-threatening disease",
       "Enrol in regular screening fundus photography to detect asymptomatic disease and stage progression",
-      "Treat centre-involving diabetic macular oedema with intravitreal anti-VEGF therapy as first line, with intravitreal corticosteroid as an alternative",
+      "Treat centre-involving diabetic macular oedema with intravitreal anti-VEGF therapy as first line, including longer-acting choices such as faricimab (FDA 2022) or high-dose aflibercept 8 mg (FDA 2023) that allow wider dosing intervals, with intravitreal corticosteroid as an alternative",
       "Treat proliferative disease with panretinal laser photocoagulation to induce regression of neovascularisation",
       "Refer for vitreoretinal surgery with vitrectomy for non-clearing vitreous haemorrhage or tractional retinal detachment",
       "Monitor visual acuity and use optical coherence tomography to guide macular oedema treatment",
@@ -109,6 +112,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of diabetic retinopathy."
+    },
+    {
+      "id": "diabetic_retinopathy-diabetic-retinopathy-npdr-pdr-dme-total-management-aao-ppp-2024-nice-ico-aios",
+      "title": "Diabetic Retinopathy (NPDR, PDR & DME) Total Management (AAO PPP 2024 / NICE / ICO / AIOS)",
+      "page": "/kb/pathways/diabetic-retinopathy-npdr-pdr-dme-total-management-aao-ppp-2024-nice-ico-aios.html"
     }
   ],
   "tables": [

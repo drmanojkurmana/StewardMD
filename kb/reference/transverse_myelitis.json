@@ -1,6 +1,7 @@
 {
   "id": "transverse_myelitis",
   "name": "Transverse myelitis",
+  "hyTerms": ["focal inflammation of the spinal cord","demyelination and axonal injury","sensory level","bladder and bowel involvement","Longitudinally extensive lesions","three or more vertebral segments","aquaporin-4 antibody testing","MOG antibody disease","multiple sclerosis","cerebrospinal fluid analysis","High-dose corticosteroids","plasma exchange","steroid-refractory","part of a relapsing disorder","Ascending deficit approaching the cervical cord","neurogenic bladder and bowel","oligoclonal bands","Serum aquaporin-4 and MOG antibodies","vitamin B12","Compressive myelopathy","Spinal cord infarction","anterior spinal artery syndrome","high-dose intravenous corticosteroids","methylprednisolone","Early multidisciplinary neurorehabilitation"],
   "aliases": [
     "acute transverse myelitis",
     "ATM",
@@ -106,6 +107,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of transverse myelitis."
+    },
+    {
+      "id": "transverse_myelitis-acute-transverse-myelitis-atm-nmosd-mogad-ms-total-management-aan-ean-ipnd",
+      "title": "Acute Transverse Myelitis (ATM / NMOSD / MOGAD / MS) Total Management (AAN / EAN / IPND)",
+      "page": "/kb/pathways/acute-transverse-myelitis-atm-nmosd-mogad-ms-total-management-aan-ean-ipnd.html"
     }
   ],
   "tables": [
@@ -466,6 +472,17 @@
           "cite": "c1"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "transverse-myelitis-fig1",
+      "type": "image",
+      "title": "Acute Transverse Myelitis Pathology",
+      "src": "v1/kb/media/transverse-myelitis-fig1.webp",
+      "alt": "Patient schematic with sharp truncal sensory level and paraparesis, sagittal T2 spinal MRI comparing short-segment lesion to longitudinally extensive transverse myelitis, and axial cord histology showing perivascular demyelination.",
+      "caption": "Illustration of sensory level, spinal cord lesion, spinal MRI, and histology. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

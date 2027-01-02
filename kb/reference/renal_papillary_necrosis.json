@@ -1,6 +1,7 @@
 {
   "id": "renal_papillary_necrosis",
   "name": "Renal papillary necrosis",
+  "hyTerms": ["vasa recta","POSTCARDS","Pyelonephritis","Obstruction","Sickle cell disease","Tuberculosis","Analgesics","Renal vein thrombosis","Diabetes mellitus","Systemic vasculitis","ring shadow","clubbed, irregular calyces","sloughing of the renal papillae","passage of tissue fragments","marginal blood and oxygen supply","CT urography","intravenous urogram","sloughed papilla","ureteric stenting","percutaneous nephrostomy","obstructing urosepsis","diabetic microvascular disease","analgesic-induced vascular injury","sickling of red cells","calcify in situ","haematuria","loin pain","Urine microscopy and cytology","sloughed papillary tissue","glycaemic control"],
   "aliases": [
     "papillary necrosis",
     "necrotising papillitis",
@@ -107,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of renal papillary necrosis."
+    },
+    {
+      "id": "renal_papillary_necrosis-renal-papillary-necrosis-rpn-total-management-kdigo-aua-eau",
+      "title": "Renal Papillary Necrosis (RPN) Total Management (KDIGO / AUA / EAU)",
+      "page": "/kb/pathways/renal-papillary-necrosis-rpn-total-management-kdigo-aua-eau.html"
     }
   ],
   "tables": [
@@ -154,11 +160,6 @@
       "id": "c1",
       "label": "Comprehensive Clinical Nephrology / Campbell-Walsh-Wein Urology",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 285-3",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [

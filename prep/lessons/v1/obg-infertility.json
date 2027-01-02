@@ -3,7 +3,7 @@
  "module": "obg-infertility",
  "subject": "obstetrics-gynaecology",
  "title": "Subfertility evaluation, ovulation induction and assisted reproductive technology",
- "minutes": 6,
+ "minutes": 5,
  "steps": [
   {
    "tx": "Clinical evaluation of **subfertility** commences after twelve months of regular unprotected sexual intercourse in women under thirty-five, or after six months in women aged thirty-five and older. Primary investigation simultaneously assesses three physiological pillars: male semen parameters, female ovulatory status, and tubal-pelvic anatomical patency. Identifying the underlying etiology guides stepwise escalation from ovulation induction to advanced assisted reproductive technology.",
@@ -115,6 +115,62 @@
       "Monogenic diseases / Aneuploidy risk",
       "Trophectoderm biopsy of blastocyst",
       "Euploid embryo transfer"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "The micrograph shows a holding pipette steadying the oocyte while a fine needle places one spermatozoon inside its cytoplasm. This is **intracytoplasmic sperm injection**, the **assisted reproductive technology** reserved for severe male factor infertility and prior fertilisation failure. Each **oocyte** receives a single chosen sperm. It bypasses the need for sperm to penetrate the egg unaided.",
+   "say": "The close up view shows one egg held still while a needle injects a single sperm directly into it. This method is used when sperm counts or function are very poor or earlier fertilisation attempts failed. Choosing one viable sperm for each egg overcomes barriers that simpler treatments cannot pass.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/obg-infertility-gen1.webp",
+    "alt": "Close view of an injection needle placing a single spermatozoon into a held oocyte.",
+    "caption": "Single sperm injection into the oocyte cytoplasm. Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Subfertility work starts after twelve months, or six months at age thirty-five or older. Test semen, ovulation and tubes together. Mid luteal progesterone above 30 nmol per litre shows ovulation. Anti-Mullerian hormone is stable across the cycle. Letrozole is first line for polycystic ovary syndrome and spares the endometrium. Spill on hysterosalpingography checks the tubes. One sperm is injected for severe male factor.",
+   "say": "High-yield for the exam: Subfertility work starts after twelve months, or six months at age thirty-five or older. Test semen, ovulation and tubes together. Mid luteal progesterone above 30 nmol per litre shows ovulation. Anti-Mullerian hormone is stable across the cycle. Letrozole is first line for polycystic ovary syndrome and spares the endometrium. Spill on hysterosalpingography checks the tubes. One sperm is injected for severe male factor.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Under thirty-five",
+      "Test after twelve months"
+     ],
+     [
+      "Older start",
+      "Six months of trying"
+     ],
+     [
+      "Three tests",
+      "Semen, ovulation, tubes"
+     ],
+     [
+      "Ovulation cut",
+      "Progesterone above 30"
+     ],
+     [
+      "Reserve marker",
+      "AMH any cycle day"
+     ],
+     [
+      "PCOS drug",
+      "Letrozole first"
+     ],
+     [
+      "Tube test",
+      "Hysterosalpingogram spill"
+     ],
+     [
+      "Severe sperm",
+      "Inject one into the egg"
      ]
     ]
    }

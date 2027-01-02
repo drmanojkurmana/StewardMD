@@ -15,7 +15,7 @@ import { identify, usageKv } from "../../_usage.js";
 import { cfAccessEmail } from "../../_fbauth.js";
 import { checkActive } from "../../_experimental.js";
 import { planEarlyAccess } from "../../_features.js";
-import { ownerOK } from "../../_adminauth.js";
+import { ownerOK, tokenMatch } from "../../_adminauth.js";
 
 const CORS_ORIGINS = ["https://localhost", "capacitor://localhost", "http://localhost", "ionic://localhost", "https://stewardmd.in", "https://www.stewardmd.in"];
 function num(v, d) { const n = Number(v); return Number.isFinite(n) && n > 0 ? n : d; }
@@ -31,8 +31,8 @@ function json(obj, status, request) { return new Response(JSON.stringify(obj), {
 async function authorise(request, env) {
   if (await cfAccessEmail(request, env)) return true;   // a VERIFIED Access JWT; the bare email header is forgeable
   const tok = request.headers.get("X-App-Token");
-  if (tok && (tok === env.FUNDX_APP_TOKEN || tok === env.AI_APP_TOKEN || tok === env.GHIS_APP_TOKEN)) return true;
-  if (env.APP_GATE_KEY && request.headers.get("X-SMD-App") === env.APP_GATE_KEY) return true;
+  if (tokenMatch(tok || "", env.FUNDX_APP_TOKEN) || tokenMatch(tok || "", env.AI_APP_TOKEN) || tokenMatch(tok || "", env.GHIS_APP_TOKEN)) return true;
+  if (tokenMatch(request.headers.get("X-SMD-App") || "", env.APP_GATE_KEY)) return true;
   const o = request.headers.get("Origin") || "";
   if (o === "https://stewardmd.in" || o === "https://www.stewardmd.in" || o === "https://localhost" || o === "capacitor://localhost") return true;
   // Empty Origin accepted ONLY until APP_GATE_KEY is set; then an anonymous non-app client is rejected.

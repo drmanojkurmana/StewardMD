@@ -1,6 +1,7 @@
 {
   "id": "cervical_spondylotic_myelopathy",
   "name": "Cervical spondylotic myelopathy",
+  "hyTerms": ["spondylotic bar","ligamentum flavum","congenitally narrow canal","lateral and posterior columns","demyelination and grey-matter loss","clumsy hands","broad-based gait","Upper motor neurone signs","extensor plantar responses","positive Hoffmann sign","inverted supinator reflex","myelopathic hand","finger escape sign","grip-and-release movements","Lhermitte phenomenon","electric-shock sensation","intramedullary signal change","anterior cervical discectomy and fusion","posterior laminectomy or laminoplasty","ossification of the posterior longitudinal ligament","Flexion-extension radiographs","amyotrophic lateral sclerosis","central cord injury from minor falls","myelomalacia","sphincter disturbance"],
   "aliases": [
     "CSM",
     "cervical myelopathy",
@@ -108,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of cervical spondylotic myelopathy."
+    },
+    {
+      "id": "cervical_spondylotic_myelopathy-cervical-spondylotic-myelopathy-csm-dcm-total-management-ao-spine-wfns",
+      "title": "Cervical Spondylotic Myelopathy (CSM / DCM) Total Management (AO Spine / WFNS)",
+      "page": "/kb/pathways/cervical-spondylotic-myelopathy-csm-dcm-total-management-ao-spine-wfns.html"
     }
   ],
   "tables": [
@@ -155,11 +161,6 @@
       "id": "c1",
       "label": "Rothman-Simeone and Herkowitz's The Spine",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 377-2",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -540,6 +541,20 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "cervical-spondylotic-myelopathy-fig1",
+      "type": "image",
+      "title": "Cervical myelopathy MRI",
+      "src": "v1/kb/media/cervical-spondylotic-myelopathy-fig1.webp",
+      "alt": "Sagittal cervical spine MRI showing cord compression at C6 C7",
+      "caption": "Sagittal T2 cervical spine MRI showing compressive myelopathy at C6 C7 with canal narrowing and cord signal change. Image: Jmarchn, CC BY-SA 3.0, Wikimedia Commons.",
+      "ar": 0.8971,
+      "licence": "CC BY-SA 3.0",
+      "author": "Jmarchn",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Compressive_myeolopathy_C6C7.png"
     }
   ]
 }

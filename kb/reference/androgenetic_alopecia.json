@@ -1,6 +1,7 @@
 {
   "id": "androgenetic_alopecia",
   "name": "Androgenetic alopecia",
+  "hyTerms": ["dihydrotestosterone","5-alpha-reductase","follicular miniaturisation","vellus hairs","non-scarring hair loss","bitemporal recession","vertex thinning","Hamilton-Norwood pattern","Ludwig pattern","frontal hairline","hair-diameter diversity","anisotrichosis","peripilar signs","polycystic ovary syndrome","telogen effluvium","Trichoscopy","terminal-to-vellus ratio","Topical minoxidil","prolong the anagen phase","finasteride","spironolactone","iron deficiency","thyroid dysfunction","hair transplantation","Frontal fibrosing alopecia","central centrifugal cicatricial alopecia","diffuse shedding","single-hair follicular units","terminal hairs into fine vellus-like hairs"],
   "aliases": [
     "AGA",
     "male pattern baldness",
@@ -53,11 +54,12 @@
     ],
     "references": [
       "Rook's Textbook of Dermatology",
-      "Bolognia Dermatology"
+      "Bolognia Dermatology",
+      "Randolph M, Tosti A: Oral minoxidil treatment for hair loss: a review of efficacy and safety. J Am Acad Dermatol 84:737, 2021"
     ],
     "crossLinks": [],
     "management": [
-      "Topical minoxidil to prolong the anagen phase and promote regrowth, applied continuously as benefit is lost on stopping",
+      "Topical minoxidil to prolong the anagen phase and promote regrowth, applied continuously as benefit is lost on stopping; low-dose oral minoxidil is a widely used off-label alternative when topical use is impractical, with checks for hypotension, fluid retention and hypertrichosis",
       "Oral 5-alpha-reductase inhibitor such as finasteride in men to reduce dihydrotestosterone-driven follicular miniaturisation",
       "Antiandrogen therapy such as spironolactone for female pattern loss, with reliable contraception advised in women of childbearing potential",
       "Correct contributory factors by treating iron deficiency and thyroid dysfunction that can worsen shedding",
@@ -96,7 +98,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: Topical minoxidil to prolong the anagen phase and promote regrowth, applied continuously as benefit is lost on stopping"
+          "action": "Targeted management: Topical minoxidil to prolong the anagen phase and promote regrowth, applied continuously as benefit is lost on stopping; low-dose oral minoxidil is a widely used off-label alternative when topical use is impractical, with checks for hypotension, fluid retention and hypertrichosis"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -104,6 +106,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of androgenetic alopecia."
+    },
+    {
+      "id": "androgenetic_alopecia-androgenetic-alopecia-total-management-edf-aad-iadvl-india",
+      "title": "Androgenetic Alopecia Total Management (EDF / AAD / IADVL India)",
+      "page": "/kb/pathways/androgenetic-alopecia-total-management-edf-aad-iadvl-india.html"
     }
   ],
   "tables": [
@@ -133,7 +140,7 @@
         ],
         [
           "Management Strategy",
-          "Topical minoxidil to prolong the anagen phase and promote regrowth, applied continuously as benefit is lost on stopping",
+          "Topical minoxidil to prolong the anagen phase and promote regrowth, applied continuously as benefit is lost on stopping; low-dose oral minoxidil is a widely used off-label alternative when topical use is impractical, with checks for hypotension, fluid retention and hypertrichosis",
           "Core treatment modality"
         ],
         [
@@ -151,11 +158,6 @@
       "id": "c1",
       "label": "Rook's Textbook of Dermatology",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 53-4",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -214,7 +216,7 @@
           "cite": "c1"
         }
       ],
-      "footnote": "Source states no numeric thresholds; cells use the source wording."
+      "footnote": "The reference states no numeric thresholds; cells use the reference wording."
     },
     {
       "id": "androgenetic_alopecia-ddx",
@@ -283,7 +285,7 @@
               "text": "In men, to reduce dihydrotestosterone-driven miniaturisation"
             },
             {
-              "text": "Named as the example in the source"
+              "text": "Named as the example in the reference"
             }
           ],
           "cite": "c1"
@@ -544,10 +546,10 @@
     {
       "id": "androgenetic-alopecia-fig1",
       "type": "image",
-      "title": "Pattern hair loss scales",
+      "title": "Male Androgenetic Alopecia Classification",
       "src": "v1/kb/media/androgenetic-alopecia-fig1.webp",
-      "alt": "Diagram showing male pattern baldness (Hamilton-Norwood scale) and female pattern hair loss (Ludwig scale), with an inset illustrating follicular miniaturization.",
-      "caption": "Male (Hamilton-Norwood) and female (Ludwig) pattern hair loss, and follicular miniaturization. Image: Keministi, CC0/PD, Wikimedia Commons.",
+      "alt": "Line drawings of male heads, profile and superior views, illustrating Norwood-Hamilton stages I-VII and variants IIA-VA of androgenetic alopecia.",
+      "caption": "Diagram showing progressive stages of male pattern hair loss. Image: Keministi, CC0/PD, Wikimedia Commons.",
       "ar": 1.0503
     }
   ]

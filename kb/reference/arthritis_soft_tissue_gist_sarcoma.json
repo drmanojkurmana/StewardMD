@@ -1,6 +1,7 @@
 {
  "id": "arthritis_soft_tissue_gist_sarcoma",
  "name": "Arthritis and Soft Tissue Tumours",
+ "hyTerms": ["Cartilage wear osteophytes joints","citrullinated peptides","pannus eroding bare areas","urate needles","podagra","KIT mutations","imatinib sensitive stromal tumours","DIP nodes","Symmetric MCP hour stiffness","Negative needles podagra","Hot joint","washout","RF with anti CCP","hand X-ray in symmetric polyarthritis","Polarised joint fluid in acute monoarthritis","Core biopsy with MDM2 and CD117","deep large masses","birefringence direction","Reactive versus septic by trigger","Gout versus pseudogout by birefringence direction"],
  "aliases": [
   "OA versus RA",
   "Crystal arthritis gout and pseudogout",
@@ -45,6 +46,13 @@
    "alt": "A four-panel image showing clinical signs of OA (DIP nodes), RA (symmetric MCP swelling), gout (podagra), and needle-shaped crystals in synovial fluid.",
    "caption": "Distinguishing features of osteoarthritis, rheumatoid arthritis, and gout. Illustration: StewardMD original.",
    "ar": 1.8349
+  }
+ ],
+ "algorithms": [
+  {
+   "id": "arthritis_soft_tissue_gist_sarcoma-soft-tissue-sarcoma-gist-total-management-decision-tree",
+   "title": "Soft Tissue Sarcoma & GIST Total Management Decision Tree",
+   "page": "/kb/pathways/soft-tissue-sarcoma-gist-total-management-decision-tree.html"
   }
  ]
 }

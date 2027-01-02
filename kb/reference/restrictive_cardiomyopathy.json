@@ -1,6 +1,7 @@
 {
   "id": "restrictive_cardiomyopathy",
   "name": "Restrictive cardiomyopathy",
+  "hyTerms": ["stiff, non-compliant ventricles","diastolic dysfunction","raised filling pressures","preserved or near-preserved systolic function","systemic venous congestion","amyloidosis","endomyocardial fibrosis","constrictive pericarditis","pericardiectomy","biatrial enlargement","atrial fibrillation","restrictive filling","Cardiac MRI","tafamidis","transthyretin cardiac amyloidosis","AL amyloidosis","cautious diuretics","preload dependence","low voltages","conduction disease","Endomyocardial biopsy","cardiac transplantation","tamponade physiology","pulmonary congestion","Invasive haemodynamic study","sudden death","genetic testing"],
   "aliases": [
     "RCM",
     "restrictive heart disease",
@@ -56,11 +57,14 @@
     ],
     "references": [
       "Harrison's Principles of Internal Medicine, 22e",
-      "ESC/ACC-AHA guidelines"
+      "ESC/ACC-AHA guidelines",
+      "ATTRibute-CM trial (Gillmore JD et al. N Engl J Med 2024;390:132-142) and US FDA approval of acoramidis for ATTR cardiomyopathy, November 2024",
+      "HELIOS-B trial (Fontana M et al. N Engl J Med 2025;392:33-44) and US FDA approval of vutrisiran for ATTR cardiomyopathy, March 2025",
+      "Kastritis E et al. Daratumumab-based treatment for immunoglobulin light-chain amyloidosis (ANDROMEDA). N Engl J Med 2021;385:46-58"
     ],
     "crossLinks": [],
     "management": [
-      "Identify and treat the underlying cause: tafamidis for transthyretin cardiac amyloidosis, plasma-cell-directed chemotherapy for AL amyloidosis, iron chelation or venesection for haemochromatosis, and corticosteroids for cardiac sarcoidosis or eosinophilic disease",
+      "Identify and treat the underlying cause: a TTR stabiliser (tafamidis, or acoramidis, FDA November 2024) or the TTR silencer vutrisiran (FDA March 2025) for transthyretin cardiac amyloidosis, daratumumab with bortezomib, cyclophosphamide and dexamethasone for AL amyloidosis (ANDROMEDA), iron chelation or venesection for haemochromatosis, and corticosteroids for cardiac sarcoidosis or eosinophilic disease",
       "Relieve systemic and pulmonary congestion with cautious diuretics, avoiding excessive preload reduction in these filling-dependent ventricles",
       "Anticoagulate and control rate in atrial fibrillation, which is poorly tolerated given atrial-dependent ventricular filling",
       "Actively exclude constrictive pericarditis, which is potentially curable by pericardiectomy",
@@ -154,11 +158,6 @@
       "id": "c1",
       "label": "Harrison's Principles of Internal Medicine / ESC & ACC-AHA guidelines",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 239-2",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -788,6 +787,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "restrictive-cardiomyopathy-fig1",
+      "type": "image",
+      "title": "Restrictive Cardiomyopathy Hemodynamics Causes",
+      "src": "v1/kb/media/restrictive-cardiomyopathy-fig1.webp",
+      "alt": "Heart cutaway shows biatrial enlargement with stiff ventricles, pressure tracings Doppler, amyloid sarcoid and iron histology.",
+      "caption": "Biatrial enlargement, diastolic tracings, infiltrative causes. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

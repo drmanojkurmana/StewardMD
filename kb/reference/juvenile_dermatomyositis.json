@@ -1,6 +1,7 @@
 {
   "id": "juvenile_dermatomyositis",
   "name": "Juvenile Dermatomyositis",
+  "hyTerms": ["systemic vasculopathy","capillary dropout","perifascicular muscle fibre atrophy","heliotrope rash","Gottron papules","proximal muscle weakness","Nailfold capillary changes","Nailfold capillaroscopy","Calcinosis","interstitial lung disease","Gastrointestinal vasculopathy","nasal regurgitation","dysphagia","creatine kinase","aldolase","Myositis-specific and myositis-associated autoantibodies","MRI of muscle","Electromyography","systemic corticosteroids","methotrexate","intravenous immunoglobulin","rituximab","ciclosporin","mycophenolate","monocyclic course","photoprotection"],
   "aliases": [
     "JDM",
     "juvenile dermatomyositis"
@@ -107,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of juvenile dermatomyositis."
+    },
+    {
+      "id": "juvenile_dermatomyositis-juvenile-dermatomyositis-jdm-total-management-share-europe-carra-pres",
+      "title": "Juvenile Dermatomyositis (JDM) Total Management (SHARE Europe / CARRA / PRES)",
+      "page": "/kb/pathways/juvenile-dermatomyositis-jdm-total-management-share-europe-carra-pres.html"
     }
   ],
   "tables": [
@@ -154,16 +160,6 @@
       "id": "c1",
       "label": "Nelson Textbook of Pediatrics",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 331-4",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 388-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -587,7 +583,7 @@
           "cite": "c3"
         }
       ],
-      "footnote": "Footnote letters a to e (including b for systemic autoimmune diseases) appear in the source but their text is not printed."
+      "footnote": "Footnote letters a to e (including b for systemic autoimmune diseases) appear in the reference but their text is not printed."
     }
   ],
   "flowcharts": [
@@ -731,6 +727,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "juvenile-dermatomyositis-fig1",
+      "type": "image",
+      "title": "Juvenile Dermatomyositis Hallmarks",
+      "src": "v1/kb/media/juvenile-dermatomyositis-fig1.webp",
+      "alt": "Child with heliotrope rash Gottron papules nailfold changes and Gowers sign plus muscle fascicle atrophy, calcinosis, labs and treatment",
+      "caption": "Rash myopathy and calcinosis with labs and treatment. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

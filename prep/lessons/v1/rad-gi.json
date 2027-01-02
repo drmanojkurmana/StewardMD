@@ -3,7 +3,7 @@
  "module": "rad-gi",
  "subject": "radiology",
  "title": "Gastrointestinal Radiology: Barium Studies and Key Signs",
- "minutes": 5,
+ "minutes": 6,
  "steps": [
   {
    "tx": "Barium studies remain core tools in GI radiology. A **barium swallow** images the oral cavity up to the fundus of the stomach. It is used for dysphagia, motility disorders, Zenker's diverticulum and assessing sites of oesophageal perforation. It is contraindicated in tracheo-oesophageal fistula and oesophageal perforation.",
@@ -60,6 +60,17 @@
    }
   },
   {
+   "tx": "The barium study shows a dilated contrast filled oesophagus tapering smoothly to a narrow point at the gastro oesophageal junction. This is the classic **bird beak** deformity of **achalasia** seen on **barium swallow**. Recognition matters because tapered distal narrowing points away from irregular malignant stricture and away from corkscrew spasm toward failed relaxation.",
+   "say": "The barium study shows a dilated oesophagus tapering smoothly to a narrow point at the junction with the stomach. This classic bird beak shape fits achalasia on barium swallow. It matters because smooth tapered narrowing points toward failed relaxation rather than an irregular malignant stricture or the corkscrew outline of diffuse spasm.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/rad-gi-gen1.webp",
+    "alt": "A barium swallow shows a dilated oesophagus tapering to a smooth bird beak point at the lower junction.",
+    "caption": "Dilated oesophagus with smooth distal tapering, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Pneumoperitoneum is a surgical emergency. A **Rigler sign** shows both walls of a bowel loop outlined by free gas, and the **football sign** shows a large central gas collection. The best view is an erect chest radiograph, or a left lateral decubitus film if the patient cannot sit, held for about 10 minutes. CT is the most sensitive test.",
    "say": "Pneumoperitoneum is a surgical emergency. A Rigler sign shows both walls of a bowel loop outlined by free gas, and the football sign shows a large central gas collection. The best view is an erect chest radiograph, or a left lateral decubitus film if the patient cannot sit, held for about ten minutes. CT is the most sensitive test.",
    "vis": {
@@ -100,6 +111,17 @@
    }
   },
   {
+   "tx": "The film shows dark free air under both hemidiaphragms above the liver and stomach. Lower down both inner and outer bowel walls are sharply outlined by gas. This is the **Rigler sign** of **pneumoperitoneum** from perforation. It is a surgical emergency best confirmed on **erect chest** film, with lateral decubitus view if the patient cannot sit, while CT is most sensitive.",
+   "say": "The film shows dark free air under both sides of the diaphragm with both bowel walls sharply outlined by gas. This Rigler sign means pneumoperitoneum from perforation and is a surgical emergency. The best initial view is an erect chest film, or a lateral decubitus view if the patient cannot sit, while CT is the most sensitive test.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/rad-gi-gen2.webp",
+    "alt": "A chest and abdominal film shows free air under both hemidiaphragms with both bowel walls outlined by gas.",
+    "caption": "Free abdominal air with outlined bowel walls, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Gastric ulcers are judged on barium studies. A benign ulcer shows a **Hampton line**, a thin lucent line at the neck, and a projection beyond the lumen. A malignant ulcer shows a **Carman meniscus** sign, an irregular lentiform inner margin, and often lies in the fundus or proximal greater curvature. Two or more benign features support a confident diagnosis.",
    "say": "Gastric ulcers are judged on barium studies. A benign ulcer shows a Hampton line, a thin lucent line at the neck, and a projection beyond the lumen. A malignant ulcer shows a Carman meniscus sign, an irregular lentiform inner margin, and often lies in the fundus or proximal greater curvature. Two or more benign features support a confident diagnosis.",
    "vis": {
@@ -123,7 +145,48 @@
      ]
     }
    }
-  }
+  },
+    {
+      "tx": "**High-yield for the exam**: A barium swallow runs from the mouth to the gastric fundus and is contraindicated in perforation and tracheo-oesophageal fistula. Bird beak means achalasia, rat tail means carcinoma, and corkscrew means diffuse oesophageal spasm. Rigler sign outlines both bowel walls, free gas is best seen on an erect chest film or a decubitus film held for about 10 minutes, and a Hampton line favours a benign ulcer while a Carman meniscus sign favours malignancy.",
+      "say": "A barium swallow runs from the mouth to the gastric fundus and is contraindicated in perforation and tracheo-oesophageal fistula. Bird beak means achalasia, rat tail means carcinoma, and corkscrew means diffuse oesophageal spasm. Rigler sign outlines both bowel walls, free gas is best seen on an erect chest film or a decubitus film held for about 10 minutes, and a Hampton line favours a benign ulcer while a Carman meniscus sign favours malignancy.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Point",
+          "What the exam asks"
+        ],
+        "rows": [
+          [
+            "Barium swallow",
+            "Mouth to gastric fundus"
+          ],
+          [
+            "Bird beak",
+            "Achalasia distal taper"
+          ],
+          [
+            "Rat tail",
+            "Carcinoma of the oesophagus"
+          ],
+          [
+            "Corkscrew outline",
+            "Diffuse oesophageal spasm"
+          ],
+          [
+            "Rigler sign",
+            "Both bowel walls outlined"
+          ],
+          [
+            "Hampton line",
+            "Benign ulcer beyond lumen"
+          ],
+          [
+            "Carman meniscus",
+            "Malignant gastric ulcer"
+          ]
+        ]
+      }
+    }
  ],
  "quiz": [
   "fe55d2b4-ac59-4735-991b-168c95012355",

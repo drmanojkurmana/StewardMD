@@ -1,6 +1,7 @@
 {
   "id": "diabetic_neuropathy",
   "name": "Diabetic neuropathy",
+  "hyTerms": ["advanced glycation end-products","polyol","protein kinase C pathways","oxidative stress","microvascular ischaemia","vasa nervorum","Schwann cells","distal symmetric sensorimotor polyneuropathy","stocking-and-glove distribution","Charcot arthropathy","allodynia","postural hypotension","resting tachycardia","gastroparesis","bladder dysfunction","erectile dysfunction","vitamin B12 deficiency","monofilament and vibration testing","HbA1c","Nerve conduction studies","orthostatic blood pressure measurement","Chronic inflammatory demyelinating polyneuropathy","Uraemic neuropathy","gabapentinoid","serotonin-noradrenaline reuptake inhibitor duloxetine","tricyclic antidepressant","Foot ulceration","Optimised glycaemic control","length-dependent loss","autonomic fibres"],
   "aliases": [
     "diabetic peripheral neuropathy",
     "distal symmetric polyneuropathy",
@@ -55,12 +56,13 @@
       "Missing autonomic neuropathy as the cause of unexplained postural symptoms or gastrointestinal complaints"
     ],
     "references": [
-      "Harrison's Principles of Internal Medicine, 22e"
+      "Harrison's Principles of Internal Medicine, 22e",
+      "Pop-Busui R et al: Diabetic neuropathy: a position statement by the American Diabetes Association. Diabetes Care 40:136, 2017"
     ],
     "crossLinks": [],
     "management": [
       "Optimise glycaemic control, which is central to preventing and slowing progression, particularly in type 1 diabetes",
-      "Treat painful neuropathy with neuropathic pain agents such as a gabapentinoid, the serotonin-noradrenaline reuptake inhibitor duloxetine, or a tricyclic antidepressant",
+      "Treat painful neuropathy with neuropathic pain agents such as a gabapentinoid, the serotonin-noradrenaline reuptake inhibitor duloxetine, or a tricyclic antidepressant, avoiding opioids as first or second line, and consider the 8% capsaicin patch (approved for painful diabetic neuropathy of the feet in 2020) as a topical option",
       "Institute protective foot care with regular examination, appropriate footwear and podiatry to prevent ulceration and Charcot arthropathy",
       "Manage autonomic features symptomatically, treating postural hypotension with lifestyle and pressor measures, gastroparesis with prokinetics and dietary change, and bladder or erectile dysfunction accordingly",
       "Exclude and correct other contributing causes such as vitamin B12 deficiency, alcohol excess, uraemia and hypothyroidism",
@@ -106,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of diabetic neuropathy."
+    },
+    {
+      "id": "diabetic_neuropathy-diabetic-neuropathy-dspn-painful-autonomic-total-management-ada-2025-aan-nice-cg173-rssdi",
+      "title": "Diabetic Neuropathy (DSPN, Painful & Autonomic) Total Management (ADA 2025 / AAN / NICE CG173 / RSSDI)",
+      "page": "/kb/pathways/diabetic-neuropathy-dspn-painful-autonomic-total-management-ada-2025-aan-nice-cg173-rssdi.html"
     }
   ],
   "tables": [
@@ -153,11 +160,6 @@
       "id": "c1",
       "label": "Harrison's Principles of Internal Medicine",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 384-3",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -508,7 +510,7 @@
           "cite": "c2"
         }
       ],
-      "footnote": "CB in the source means conduction block."
+      "footnote": "CB in the reference means conduction block."
     }
   ],
   "flowcharts": [
@@ -652,6 +654,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "diabetic-neuropathy-fig1",
+      "type": "image",
+      "title": "Diabetic Neuropathy and Foot Care",
+      "src": "v1/kb/media/diabetic-neuropathy-fig1.webp",
+      "alt": "Stocking-glove sensory loss, monofilament foot testing, Charcot foot, plantar ulcer and foot care measures.",
+      "caption": "Stocking-glove loss, monofilament testing and foot care. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

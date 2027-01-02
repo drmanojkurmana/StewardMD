@@ -26,10 +26,10 @@ test("the close button meets the 44x44 touch minimum", () => {
 
 test("keyboard focus is visible, and visible on the teal header too", () => {
   // There was exactly ONE :focus rule in the module before this.
-  assert.match(SRC, /\.fc-sheet :focus-visible\{outline:[^}]*\}/, "no focus ring on the sheet");
+  assert.match(SRC, /\.fc-sheet (:not\([^{]*\))?:focus-visible\{outline:[^}]*\}/, "no focus ring on the sheet");
   // A teal ring on the teal header is invisible, so that one has to invert.
-  assert.match(SRC, /\.fc-hd :focus-visible\{outline-color:#fff/, "focus ring would vanish on the header");
-  assert.match(SRC, /body\.dark \.fc-sheet :focus-visible/, "dark mode needs its own ring colour");
+  assert.match(SRC, /\.fc-hd (:not\([^{]*\))?:focus-visible\{outline-color:#fff/, "focus ring would vanish on the header");
+  assert.match(SRC, /body\.dark \.fc-sheet (:not\([^{]*\))?:focus-visible/, "dark mode needs its own ring colour");
 });
 
 test("focus-visible, not focus — so touch users never see a stray ring", () => {

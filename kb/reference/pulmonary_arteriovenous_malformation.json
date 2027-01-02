@@ -1,6 +1,7 @@
 {
   "id": "pulmonary_arteriovenous_malformation",
   "name": "Pulmonary arteriovenous malformation",
+  "hyTerms": ["right-to-left shunt","capillary filter","paradoxical stroke","cerebral abscess","hereditary haemorrhagic telangiectasia","Osler-Weber-Rendu disease","autosomal dominant","haemoptysis","haemothorax","hypoxaemia","paradoxical embolism","brain abscess","cyanosis","digital clubbing","epistaxis","mucocutaneous telangiectasia","Platypnoea","orthodeoxia","Contrast (bubble) echocardiography","CT pulmonary angiography","Transcatheter embolisation","feeding arteries","haemothorax from lesion rupture","Contrast (agitated saline bubble) echocardiography","Shunt fraction estimation","100% oxygen method","Antibiotic prophylaxis","paradoxical air embolism","iron-deficiency anaemia","Hepatopulmonary syndrome"],
   "aliases": [
     "pulmonary AVM",
     "PAVM",
@@ -107,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of pulmonary arteriovenous malformation."
+    },
+    {
+      "id": "pulmonary_arteriovenous_malformation-pulmonary-arteriovenous-malformation-total-management-bts-international-hht-guidelines",
+      "title": "Pulmonary Arteriovenous Malformation Total Management (BTS / International HHT Guidelines)",
+      "page": "/kb/pathways/pulmonary-arteriovenous-malformation-total-management-bts-international-hht-guidelines.html"
     }
   ],
   "tables": [
@@ -427,6 +433,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "pulmonary-arteriovenous-malformation-fig1",
+      "type": "image",
+      "title": "Pulmonary Arteriovenous Malformation Pathology",
+      "src": "v1/kb/media/pulmonary-arteriovenous-malformation-fig1.webp",
+      "alt": "Cutaway lung illustration displaying feeding pulmonary artery, aneurysmal vascular sac, and draining pulmonary vein, accompanied by an axial chest CT scan and clinical photograph of lip mucocutaneous telangiectasias.",
+      "caption": "Lung diagram and CT showing pulmonary arteriovenous fistula with telangiectasias. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

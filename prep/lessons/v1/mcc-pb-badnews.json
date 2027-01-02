@@ -3,7 +3,7 @@
  "module": "mcc-pb-badnews",
  "subject": "mcc-professional-behaviours",
  "title": "Breaking bad news",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "Breaking bad news is a staged process, not a single event. Before disclosing, the clinician should **explore the patient's understanding** and find out what information they want. Ask who they want present, and whether they want to hear details or only the main message. Patients with capacity decide what they wish to know, even when a relative is sitting beside them. Clarify this before any probable diagnosis is named.",
@@ -86,6 +86,17 @@
    "vis": null
   },
   {
+   "tx": "The image shows a clinician explaining a letter to a patient, labelled duty of candour, harm and next steps. When an error has caused **harm**, disclose it openly and offer a clear **apology**. Explain what happened and outline the **next steps** for care. Tell relatives only with the patient permission, and **document** the conversation accurately.",
+   "say": "This image shows a clinician sharing a letter with a patient, labelled with duty of candour, harm and next steps. When an error has harmed a patient, tell the patient directly and honestly. Give an apology, describe what happened, and set out the plan for further care. Update relatives only with permission, unless capacity is lacking, and record the discussion in the notes.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/mcc-pb-badnews-gen1.webp",
+    "alt": "Clinician in scrubs explaining a letter to a patient across a desk.",
+    "caption": "Open disclosure of harm with apology and next steps. Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Some conditions carry implications for relatives, such as a prolonged **corrected QT interval** in a young person who has died suddenly. The diagnosis may be inherited. Refer for genetic counselling and family screening, and explain to relatives that they may share the risk. Use plain language and check understanding, because family members often need time and repeated explanation to absorb news about hereditary disease.",
    "say": "Some conditions carry implications for relatives, such as a prolonged corrected QT interval in a young person who has died suddenly. The diagnosis may be inherited. Refer for genetic counselling and family screening, and explain to relatives that they may share the risk. Use plain language and check understanding, because family members often need time and repeated explanation to absorb news about hereditary disease.",
    "vis": {
@@ -112,6 +123,51 @@
      [
       "b",
       "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Breaking bad news is a staged conversation, not one speech. First ask what the patient understands and what they want to hear. A capable patient decides, even with a relative present. Use a private room and a qualified interpreter rather than family translation. A potassium-sparing diuretic overdose causing hyperkalaemia must be told to the patient with an apology. Prolonged corrected QT after sudden death in the young needs family screening.",
+   "say": "High-yield for the exam: Breaking bad news is a staged conversation, not one speech. First ask what the patient understands and what they want to hear. A capable patient decides, even with a relative present. Use a private room and a qualified interpreter rather than family translation. A potassium-sparing diuretic overdose causing hyperkalaemia must be told to the patient with an apology. Prolonged corrected QT after sudden death in the young needs family screening.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Before the news",
+      "Ask what they know and want"
+     ],
+     [
+      "Capable patient",
+      "They choose how much to hear"
+     ],
+     [
+      "Setting",
+      "Private room and time to sit"
+     ],
+     [
+      "Language barrier",
+      "Qualified interpreter, not family"
+     ],
+     [
+      "Uncertainty",
+      "State known facts and the next test"
+     ],
+     [
+      "Talk of dying",
+      "Name the feeling before numbers"
+     ],
+     [
+      "Drug error",
+      "Tell the patient and apologise"
+     ],
+     [
+      "Sudden young death",
+      "Prolonged QT, screen the family"
      ]
     ]
    }

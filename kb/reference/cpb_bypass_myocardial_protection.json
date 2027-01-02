@@ -1,6 +1,7 @@
 {
   "id": "cpb_bypass_myocardial_protection",
   "name": "Cardiopulmonary Bypass and Myocardial Protection",
+  "hyTerms": ["Heparinised blood","cardioplegic potassium","ischaemic tolerance","rewarming","protamine reversing","shed cells salvage","ACT 480","Cold blood","TEE","NIRS","TXA","heparin dose response","Lactate","ROTEM","On versus off pump","clamp","stabilisers","Antegrade versus retrograde","ostia","valves","Protamine reaction","anaphylaxis"],
   "aliases": [
     "ACT over 480 heparin",
     "Cardioplegia cold blood",
@@ -35,5 +36,16 @@
       "TEE air with NIRS trends",
       "Lactate with ROTEM"
     ]
-  }
+  },
+  "figures": [
+    {
+      "id": "cpb-bypass-myocardial-protection-fig1",
+      "type": "image",
+      "title": "Cardiopulmonary Bypass Circuit Architecture",
+      "src": "v1/kb/media/cpb-bypass-myocardial-protection-fig1.webp",
+      "alt": "Medical illustration of a cardiopulmonary bypass circuit with cardiac cannulation, cardioplegia delivery line, venous reservoir, membrane oxygenator, and arterial perfusion pump.",
+      "caption": "Diagram of cardiopulmonary bypass circuit with cannulated heart, reservoir, pump, and oxygenator. Illustration: StewardMD original.",
+      "ar": 1.3333
+    }
+  ]
 }

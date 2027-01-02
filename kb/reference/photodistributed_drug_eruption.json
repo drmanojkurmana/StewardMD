@@ -1,6 +1,7 @@
 {
   "id": "photodistributed_drug_eruption",
   "name": "Photodistributed drug eruption",
+  "hyTerms": ["reactive oxygen species","type IV, T-cell-mediated hypersensitivity","ultraviolet A","through window glass","thiazide diuretics","tetracyclines","fluoroquinolones","amiodarone","voriconazole","photo-onycholysis","lichenoid photoreaction","pseudoporphyria","slate-grey pigmentation","Porphyrin studies","true porphyria","Porphyria cutanea tarda","Pellagra","V of the neck","extensor forearms","dose-dependent","photoallergic","phototoxic","submental region","upper eyelids"],
   "aliases": [
     "drug-induced photosensitivity",
     "photodistributed drug eruption",
@@ -107,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of photodistributed drug eruption."
+    },
+    {
+      "id": "photodistributed_drug_eruption-sdrife-baboon-syndrome-photodistributed-drug-eruption-total-management-aad-bad-eaaci",
+      "title": "SDRIFE (Baboon Syndrome) & Photodistributed Drug Eruption Total Management (AAD / BAD / EAACI)",
+      "page": "/kb/pathways/sdrife-baboon-syndrome-photodistributed-drug-eruption-total-management-aad-bad-eaaci.html"
     }
   ],
   "tables": [
@@ -154,11 +160,6 @@
       "id": "c1",
       "label": "Rook's Textbook of Dermatology",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 56-3",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -500,7 +501,7 @@
           "cite": "c2"
         }
       ],
-      "footnote": "Blank topical cells in the source are written here as no."
+      "footnote": "Blank topical cells in the reference are written here as no."
     }
   ],
   "flowcharts": [
@@ -644,6 +645,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "photodistributed-drug-eruption-fig1",
+      "type": "image",
+      "title": "Photodistributed drug eruption features",
+      "src": "v1/kb/media/photodistributed-drug-eruption-fig1.webp",
+      "alt": "Clinical pattern of confluent erythema on sun-exposed skin sparing the submental area, with skin cross section showing ROS-mediated apoptotic keratinocytes.",
+      "caption": "Illustration showing photodistributed erythema, submental sparing, photo-onycholysis, and keratinocyte apoptosis. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

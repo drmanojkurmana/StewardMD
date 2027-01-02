@@ -1,6 +1,7 @@
 {
   "id": "dissecting_cellulitis_scalp",
   "name": "Dissecting cellulitis of the scalp",
+  "hyTerms": ["follicular hyperkeratosis","follicular rupture","neutrophilic inflammation","abscess formation","interconnecting sinus tracts","Secondary bacterial colonisation","follicular occlusion tetrad","hidradenitis suppurativa","acne conglobata","scarring alopecia","pilonidal sinus","boggy, fluctuant nodules","vertex and occiput","interconnecting subcutaneous tracts","young adult men","African descent","hypertrophic scarring","keloids","loss of follicular ostia","squamous carcinoma","malignant change","Bacterial swab and culture","Mycology","kerion","Trichoscopy","Scalp biopsy","granulomatous inflammation","Folliculitis decalvans","tufting","Acne keloidalis nuchae","cutis verticis gyrata","Oral retinoids","isotretinoin","tetracyclines","biologic therapy","TNF inhibitor","adalimumab","intralesional corticosteroids","incision and drainage","oral zinc"],
   "aliases": [
     "perifolliculitis capitis abscedens et suffodiens",
     "Hoffman disease",
@@ -53,11 +54,12 @@
     ],
     "references": [
       "Rook's Textbook of Dermatology",
-      "Bolognia Dermatology"
+      "Bolognia Dermatology",
+      "MHRA Drug Safety Update: isotretinoin (Roaccutane), new safety measures including two prescribers for under-18s and mental health and sexual function monitoring, 31 Oct 2023, updated Jun 2024"
     ],
     "crossLinks": [],
     "management": [
-      "Oral retinoids such as isotretinoin are the mainstay to reduce follicular occlusion and suppurative inflammation",
+      "Oral retinoids such as isotretinoin are the mainstay to reduce follicular occlusion and suppurative inflammation; isotretinoin needs the pregnancy prevention programme for anyone who could become pregnant, a check of mental health and sexual function before and during treatment, and in the UK agreement of two prescribers for patients under 18",
       "Give antibacterials such as tetracyclines guided by swab culture for secondary bacterial colonisation",
       "Use biologic therapy with a TNF inhibitor such as adalimumab for refractory disease, reflecting the shared pathogenesis with hidradenitis suppurativa",
       "Provide symptom relief with intralesional corticosteroids and incision and drainage of fluctuant abscesses",
@@ -105,6 +107,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of dissecting cellulitis of the scalp."
+    },
+    {
+      "id": "dissecting_cellulitis_scalp-folliculitis-decalvans-dissecting-cellulitis-of-scalp-total-management-aad-bad-eadv",
+      "title": "Folliculitis Decalvans & Dissecting Cellulitis of Scalp Total Management (AAD / BAD / EADV)",
+      "page": "/kb/pathways/folliculitis-decalvans-dissecting-cellulitis-of-scalp-total-management-aad-bad-eadv.html"
     }
   ],
   "tables": [
@@ -134,7 +141,7 @@
         ],
         [
           "Management Strategy",
-          "Oral retinoids such as isotretinoin are the mainstay to reduce follicular occlusion and suppurative inflammation",
+          "Oral retinoids such as isotretinoin are the mainstay to reduce follicular occlusion and suppurative inflammation; isotretinoin needs the pregnancy prevention programme for anyone who could become pregnant, a check of mental health and sexual function before and during treatment, and in the UK agreement of two prescribers for patients under 18",
           "Core treatment modality"
         ],
         [
@@ -465,6 +472,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "dissecting-cellulitis-scalp-fig1",
+      "type": "image",
+      "title": "Scalp hypertrophic scarring",
+      "src": "v1/kb/media/dissecting-cellulitis-scalp-fig1.webp",
+      "alt": "Posterior view of a scalp showing extensive, raised, irregular hypertrophic scars and areas of permanent hair loss on the occiput.",
+      "caption": "Hypertrophic scarring and patchy alopecia on the occiput in dissecting cellulitis. Image: Htirgan, CC BY-SA 3.0, Wikimedia Commons.",
+      "ar": 1.5
     }
   ]
 }

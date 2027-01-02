@@ -3,7 +3,7 @@
  "module": "shp-cirrhosis-prognosis-care",
  "subject": "ss-hepatology",
  "title": "Cirrhosis prognosis, nutrition and comprehensive care",
- "minutes": 5,
+ "minutes": 6,
  "steps": [
   {
    "tx": "The **Child-Turcotte-Pugh (CTP) score** remains a widely used way to group patients with cirrhosis by severity. It combines five items: **bilirubin**, **albumin**, **prothrombin time or INR**, **ascites** and **encephalopathy**. Each item earns one to three points, and the total places a patient in class A, B or C, with class C carrying the highest risk. Because ascites and encephalopathy rely on clinical judgement, different examiners may grade them differently, which limits precision.",
@@ -48,6 +48,17 @@
       "Grade 3 to 4"
      ]
     ]
+   }
+  },
+  {
+   "tx": "The image centers a nodular cirrhotic liver surrounded by brain, fluid filled abdomen and blood tubes for bilirubin, albumin and INR. These are core elements of the **Child Turcotte Pugh** score, which groups severity using **bilirubin**, **albumin**, clotting time, ascites and encephalopathy. Higher totals place patients in worse classes with greater risk.",
+   "say": "The picture shows a scarred nodular liver with icons for brain change, abdominal fluid, and three blood tubes. It teaches the five parts of the Child Turcotte Pugh score that grade cirrhosis severity. Clinical judgment of ascites and encephalopathy plus blood results decide the class, with the highest class carrying the greatest risk.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/shp-cirrhosis-prognosis-care-gen1.webp",
+    "alt": "Nodular cirrhotic liver surrounded by brain ascites and three labelled blood tubes shown.",
+    "caption": "Cirrhosis severity features used in prognostic scoring Illustration: StewardMD original.",
+    "ar": 1.3393
    }
   },
   {
@@ -103,6 +114,47 @@
     "alt": "Illustration of a patient performing grip strength, chair stands, and balance tests, alongside symbols for exercise and nutrition representing prehabilitation for improved outcomes.",
     "caption": "Liver Frailty Index components and prehabilitation",
     "ar": 1.8349
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Cirrhosis questions test Child-Pugh and MELD scoring, variceal prophylaxis, and spontaneous bacterial peritonitis management. MELD score incorporates bilirubin, creatinine, INR, and sodium to prioritize liver allocation. Primary variceal prophylaxis employs non-selective beta-blockers or endoscopic band ligation. Diagnostic paracentesis is mandatory in ascites with fever, where fluid PMN count exceeding 250 confirms SBP.",
+   "say": "High-yield for the exam: Cirrhosis questions test Child-Pugh and MELD scoring, variceal prophylaxis, and spontaneous bacterial peritonitis management. MELD score incorporates bilirubin, creatinine, INR, and sodium to prioritize liver allocation. Primary variceal prophylaxis employs non-selective beta-blockers or endoscopic band ligation. Diagnostic paracentesis is mandatory in ascites with fever, where fluid PMN count exceeding 250 confirms SBP.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Child-Pugh variables",
+      "Bilirubin, albumin, INR, ascites, and grade of hepatic encephalopathy"
+     ],
+     [
+      "MELD-Na formula",
+      "Creatinine, bilirubin, INR, and sodium predict 90-day waitlist mortality"
+     ],
+     [
+      "Variceal prophylaxis",
+      "Carvedilol or propranolol lowers portal pressure; banding prevents bleed"
+     ],
+     [
+      "SBP diagnostic rule",
+      "Ascitic fluid absolute neutrophil count of 250 or more"
+     ],
+     [
+      "SBP antibiotic",
+      "Intravenous ceftriaxone or cefotaxime combined with 20 percent albumin"
+     ],
+     [
+      "Hepatorenal syndrome",
+      "Terlipressin combined with albumin is medical therapy of choice"
+     ],
+     [
+      "HCC surveillance",
+      "Abdominal ultrasound with or without AFP every 6 months"
+     ]
+    ]
    }
   }
  ],

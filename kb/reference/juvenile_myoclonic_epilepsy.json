@@ -1,6 +1,33 @@
 {
   "id": "juvenile_myoclonic_epilepsy",
   "name": "Juvenile Myoclonic Epilepsy",
+  "hyTerms": [
+    "myoclonic jerks",
+    "generalised tonic-clonic seizures",
+    "absence seizures",
+    "sleep deprivation",
+    "photic stimulation",
+    "polyspike-and-wave discharges",
+    "photoparoxysmal response",
+    "thalamocortical network excitability",
+    "sleep-wake transition",
+    "Early morning clumsiness",
+    "toothbrush or cup",
+    "sodium valproate",
+    "levetiracetam",
+    "lamotrigine",
+    "carbamazepine",
+    "phenytoin",
+    "broad-spectrum antiseizure medication",
+    "narrow-spectrum agents",
+    "progressive myoclonic epilepsy",
+    "hypnagogic",
+    "status epilepticus",
+    "relapse on withdrawal",
+    "teratogenicity of valproate",
+    "after sleep deprivation",
+    "neuroimaging is usually unremarkable"
+  ],
   "aliases": [
     "JME",
     "Janz syndrome"
@@ -55,7 +82,8 @@
       "Overlooking coexisting absence seizures"
     ],
     "references": [
-      "Nelson Textbook of Pediatrics, 22e"
+      "Nelson Textbook of Pediatrics, 22e",
+      "MHRA: New valproate safety measures for patients under 55, applying from 31 January 2024"
     ],
     "crossLinks": [],
     "management": [
@@ -63,7 +91,7 @@
       "Avoid narrow-spectrum agents such as carbamazepine and phenytoin that can aggravate myoclonus and absences",
       "Advise lifestyle measures, avoiding sleep deprivation and excess alcohol and managing photic triggers",
       "Counsel that treatment is usually long-term or indefinite because relapse is common on withdrawal, and reinforce adherence",
-      "Provide preconception counselling to women of childbearing potential given the teratogenicity of valproate and adjust therapy accordingly",
+      "Provide preconception counselling to women of childbearing potential given the teratogenicity of valproate and adjust therapy accordingly, preferring levetiracetam or lamotrigine for them; in the UK since January 2024, valproate is not started in anyone under 55, male or female, unless two specialists record that no other effective or tolerated treatment exists",
       "Reassess the diagnosis and consider a progressive myoclonic epilepsy if seizures prove drug-resistant"
     ]
   },
@@ -105,6 +133,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of juvenile myoclonic epilepsy."
+    },
+    {
+      "id": "juvenile_myoclonic_epilepsy-juvenile-myoclonic-epilepsy-jme-total-management-ilae-nice-ng217-aan",
+      "title": "Juvenile Myoclonic Epilepsy (JME) Total Management (ILAE / NICE NG217 / AAN)",
+      "page": "/kb/pathways/juvenile-myoclonic-epilepsy-jme-total-management-ilae-nice-ng217-aan.html"
     }
   ],
   "tables": [
@@ -456,6 +489,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "juvenile-myoclonic-epilepsy-fig1",
+      "type": "image",
+      "title": "Juvenile Myoclonic Epilepsy Triad",
+      "src": "v1/kb/media/juvenile-myoclonic-epilepsy-fig1.webp",
+      "alt": "Illustration of morning jerks, tonic clonic and absence seizures, triggers, EEG discharges, and drug guidance",
+      "caption": "Illustration of juvenile myoclonic epilepsy triad, EEG, and treatment. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

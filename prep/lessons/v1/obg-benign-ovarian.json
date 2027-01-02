@@ -3,7 +3,7 @@
  "module": "obg-benign-ovarian",
  "subject": "obstetrics-gynaecology",
  "title": "Benign ovarian masses, mature cystic teratoma and adnexal torsion emergency",
- "minutes": 6,
+ "minutes": 5,
  "steps": [
   {
    "tx": "Adnexal masses in reproductive-age women are predominantly benign and require differentiation between physiological and neoplastic processes. **Functional ovarian cysts** arise from disruptions of normal follicular maturation. Follicular cysts develop when a mature dominant follicle fails to rupture, whereas corpus luteum cysts result from failure of involution following normal ovulation, frequently presenting with localized pelvic pain or delayed menses.",
@@ -70,6 +70,17 @@
    }
   },
   {
+   "tx": "The grayscale ultrasound shows an ovarian **dermoid cyst** with three classic clues labelled by arrows. The bright **Rokitansky protuberance** is the echogenic nodule containing hair and sebaceous material. A sharp **fat fluid level** crosses the cyst, and dense tissue below casts dark **acoustic shadowing**. Together these features point to mature cystic teratoma in a young woman.",
+   "say": "This ultrasound shows the classic features of an ovarian dermoid cyst, also called mature cystic teratoma. The bright echogenic Rokitansky protuberance is a nodule holding hair and oily sebaceous material. A fat fluid level layers across the cyst, and the dense contents block sound waves to leave dark acoustic shadowing behind. In a young woman, this combination is highly characteristic and helps separate dermoids from other cysts.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/obg-benign-ovarian-gen1.webp",
+    "alt": "Grayscale pelvic ultrasound shows an ovarian cyst with an echogenic Rokitansky nodule, a fat fluid level and dark posterior acoustic shadowing.",
+    "caption": "Ultrasound showing classic dermoid cyst features of an ovarian teratoma, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "**Adnexal torsion** constitutes a true gynaecological emergency characterized by twisting of the ovary and fallopian tube on their infundibulopelvic ligament vascular axis. Torsion occurs preferentially in moderately enlarged, mobile benign masses between five and ten centimeters. The twisting selectively compresses low-pressure venous and lymphatic drainage first, inducing massive ovarian congestion, edema, and parenchymal hemorrhage before arterial thrombosis terminates perfusion.",
    "say": "Adnexal torsion is an acute surgical emergency where the ovary twists on its vascular pedicle. It occurs in mobile cysts between five and ten centimeters. Twisting blocks venous outflow first, causing severe edema and hemorrhage before arterial perfusion stops.",
    "vis": {
@@ -115,6 +126,51 @@
       "Elective cystectomy at index or interval surgery",
       "Removes underlying mass predisposing to torsion",
       "Prevents recurrence"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: The commonest benign ovarian neoplasm under 30 is a **mature cystic teratoma**, with hair, teeth, and fat. Ultrasound shows a Rokitansky nodule, a fat fluid level, and acoustic shadowing. Ten to fifteen percent are bilateral. Adnexal torsion prefers mobile masses of about five to ten centimetres and blocks veins before arteries. Emergency care is laparoscopy and detorsion. Even a bluish black ovary is untwisted, because function returns in over ninety percent. Routine oophorectomy is avoided in reproductive age women.",
+   "say": "High-yield for the exam: The commonest benign ovarian neoplasm under 30 is a mature cystic teratoma, with hair, teeth, and fat. Ultrasound shows a Rokitansky nodule, a fat fluid level, and acoustic shadowing. Ten to fifteen percent are bilateral. Adnexal torsion prefers mobile masses of about five to ten centimetres and blocks veins before arteries. Emergency care is laparoscopy and detorsion. Even a bluish black ovary is untwisted, because function returns in over ninety percent. Routine oophorectomy is avoided in reproductive age women.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Follicular cyst",
+      "Unruptured follicle that usually regresses"
+     ],
+     [
+      "Corpus luteum cyst",
+      "Thick wall with ring of fire Doppler"
+     ],
+     [
+      "Dermoid frequency",
+      "Commonest benign neoplasm under 30"
+     ],
+     [
+      "Dermoid ultrasound",
+      "Rokitansky nodule, fat level, shadow"
+     ],
+     [
+      "Both ovaries",
+      "Ten to fifteen percent are bilateral"
+     ],
+     [
+      "Torsion size",
+      "Mobile masses about five to ten centimetres"
+     ],
+     [
+      "Vessel order",
+      "Veins compress before arterial flow stops"
+     ],
+     [
+      "Detorsion rule",
+      "Untwist even a bluish black ovary"
      ]
     ]
    }

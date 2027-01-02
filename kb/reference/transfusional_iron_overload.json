@@ -1,6 +1,7 @@
 {
   "id": "transfusional_iron_overload",
   "name": "Transfusional iron overload",
+  "hyTerms": ["non-transferrin-bound iron","reactive oxygen species","cardiomyopathy and arrhythmia","hepatic fibrosis and cirrhosis","hepcidin","thalassaemia major","sickle cell disease","myelodysplastic syndromes","secondary haemochromatosis","Serum ferritin","magnetic resonance imaging","iron chelation therapy","leading cause of death","Transferrin saturation","liver iron concentration","deferoxamine","deferasirox","deferiprone","combination chelation","hypogonadism","Cardiac magnetic resonance"],
   "aliases": [
     "transfusional haemosiderosis",
     "secondary haemochromatosis",
@@ -106,6 +107,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of transfusional iron overload."
+    },
+    {
+      "id": "transfusional_iron_overload-transfusional-iron-overload-total-management-tif-2021-bsh-ash",
+      "title": "Transfusional Iron Overload Total Management (TIF 2021 / BSH / ASH)",
+      "page": "/kb/pathways/transfusional-iron-overload-total-management-tif-2021-bsh-ash.html"
     }
   ],
   "tables": [
@@ -475,6 +481,17 @@
           "cite": "c1"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "transfusional-iron-overload-fig1",
+      "type": "image",
+      "title": "Transfusional Iron Overload Heart",
+      "src": "v1/kb/media/transfusional-iron-overload-fig1.webp",
+      "alt": "Short axis cardiac MRI shows dark septal siderosis beside ferritin versus transfusion burden graph.",
+      "caption": "Cardiac MRI shows siderosis with ferritin transfusion burden graph. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

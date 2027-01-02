@@ -1,6 +1,7 @@
 {
   "id": "recovery_ponv_postop_long_case",
   "name": "Recovery PONV Postop Long Case",
+  "hyTerms": ["Aldrete-scored handover","SBAR","PACU","street-fit discharge","Apfel tiers","antiemetics","TIVA","NEWS thresholds","CAM delirium","ERAS bundles","Aldrete SBAR fast-track","Apfel multimodal ondansetron","NEWS escalation ICU","PONV versus ileus versus bleeding","Delirium versus dementia versus depression","Fast-track versus PACU","rescue classes","hypothermic bleeding hypotensive drifts","outreach","vomit flatus and drains"],
   "aliases": [
     "Aldrete discharge fast-track",
     "PONV Apfel ondansetron dexamethasone",
@@ -34,6 +35,17 @@
       "Aldrete street-fit with SBAR",
       "Apfel tiers with rescue classes",
       "NEWS CAM with ERAS bundles"
+    ],
+    "management": [
+      "Assess PONV risk with Apfel score; give 2 antiemetics for 1 to 2 risk factors and 3 or more for higher risk (dexamethasone, ondansetron, droperidol, aprepitant, amisulpride)",
+      "Rescue PONV with a drug from a different class",
+      "Discharge from recovery using Aldrete criteria",
+      "ERAS: early feeding, early mobilisation, multimodal analgesia",
+      "Screen for delirium and use NEWS2 escalation"
+    ],
+    "references": [
+      "Fourth Consensus Guidelines for the Management of PONV (2020)",
+      "ERAS Society guidelines"
     ]
   }
 }

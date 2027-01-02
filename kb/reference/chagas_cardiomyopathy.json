@@ -1,6 +1,33 @@
 {
   "id": "chagas_cardiomyopathy",
   "name": "Chagas cardiomyopathy",
+  "hyTerms": [
+    "Trypanosoma cruzi",
+    "triatomine bugs",
+    "indeterminate phase",
+    "Right bundle branch block",
+    "left anterior fascicular block",
+    "left ventricular apical aneurysm",
+    "mural thrombus",
+    "systemic thromboembolism",
+    "conduction disease",
+    "ventricular arrhythmias",
+    "dilated cardiomyopathy",
+    "systolic dysfunction",
+    "serological detection",
+    "benznidazole",
+    "nifurtimox",
+    "amiodarone",
+    "implantable cardioverter-defibrillator",
+    "megaoesophagus",
+    "megacolon",
+    "12-lead ECG",
+    "Echocardiography",
+    "Ambulatory monitoring",
+    "Cardiac MRI",
+    "Sustained ventricular tachycardia",
+    "High-grade atrioventricular block"
+  ],
   "aliases": [
     "Chagas heart disease",
     "chagasic cardiomyopathy",
@@ -57,12 +84,13 @@
     ],
     "references": [
       "Harrison's Principles of Internal Medicine, 22e",
-      "ESC guidelines"
+      "ESC guidelines",
+      "Morillo CA et al. Randomized trial of benznidazole for chronic Chagas' cardiomyopathy (BENEFIT). N Engl J Med 2015;373:1295-1306"
     ],
     "crossLinks": [],
     "management": [
       "Give guideline-directed heart failure therapy with beta-blockers, ACE inhibitors or angiotensin receptor blockers, mineralocorticoid receptor antagonists and diuretics for systolic dysfunction",
-      "Consider antitrypanosomal therapy with benznidazole or nifurtimox, recognising its limited benefit once established cardiomyopathy is present but its greater role in earlier disease",
+      "Consider antitrypanosomal therapy with benznidazole or nifurtimox, recognising that in established cardiomyopathy benznidazole lowered parasite load but did not reduce cardiac death or progression (BENEFIT), while it has a greater role in earlier disease",
       "Manage bradyarrhythmia and conduction disease with pacing, and reduce sudden-death risk with amiodarone and an implantable cardioverter-defibrillator in selected patients",
       "Anticoagulate patients with apical aneurysm, mural thrombus, atrial fibrillation or prior embolism to prevent systemic thromboembolism",
       "Monitor with periodic electrocardiography, ambulatory rhythm monitoring and echocardiography to track ventricular function and arrhythmic burden",
@@ -108,6 +136,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of chagas cardiomyopathy."
+    },
+    {
+      "id": "chagas_cardiomyopathy-chagas-cardiomyopathy-trypanosoma-cruzi-total-management-aha-2018-esc-sbc-2023",
+      "title": "Chagas Cardiomyopathy (Trypanosoma cruzi) Total Management (AHA 2018 / ESC / SBC 2023)",
+      "page": "/kb/pathways/chagas-cardiomyopathy-trypanosoma-cruzi-total-management-aha-2018-esc-sbc-2023.html"
     }
   ],
   "tables": [
@@ -441,6 +474,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "chagas-cardiomyopathy-fig1",
+      "type": "image",
+      "title": "Chagas Cardiomyopathy Overview",
+      "src": "v1/kb/media/chagas-cardiomyopathy-fig1.webp",
+      "alt": "Illustrated panels show triatomine bug transmission, cardiac pseudocysts, dilated heart with fibrosis and thrombus, ECG blocks, and therapy boxes.",
+      "caption": "Illustrated panels show Chagas transmission, myocarditis, cardiomyopathy, ECG blocks and therapy. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

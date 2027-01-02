@@ -1,0 +1,737 @@
+[
+ {
+  "slug": "dengue",
+  "file": "01-dengue.json",
+  "question": "dengue with warning signs fluid management",
+  "cite2": 1,
+  "depth": "concise",
+  "tier": 1,
+  "matched": [
+   {
+    "diseaseId": "DENGUE",
+    "name": "Dengue Fever",
+    "sections": [
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "management.stewardship",
+     "management.stewardship"
+    ],
+    "knowledgeCount": 15,
+    "drugRefs": [],
+    "aliases": ""
+   }
+  ],
+  "hasTreatment": true,
+  "treatmentDefault": null,
+  "hasProtocol": true,
+  "protocolTitle": "Dengue: assessment and fluid management (India, NCVBDC)",
+  "protocolId": "dengue",
+  "protocolLineCount": 24,
+  "protocolLines": [
+   "Paracetamol: 10 to 15 mg/kg orally per dose, no more often than 6-hourly; adults 500 mg to 1 g per dose, maximum 4 g/day. Only antipyretic to use. Avoid aspirin and all NSAIDs.",
+   "Isotonic crystalloid (0.9% saline or Ringer lactate): Warning signs: 7 to 10 mL/kg over 1 hour (children 5 to 10 mL/kg). Compensated shock: 10 to 20 mL/kg over 1 hour. Hypotensive shock: 20 mL/kg over 15 minutes. Taper stepwise by haematocrit and clinical response; stop by 24 to 48 hours. Use ideal body weight in obesity.",
+   "Whole blood or packed red cells: Whole blood 10 mL/kg or packed red cells 5 mL/kg per aliquot. Shock with falling haematocrit or overt severe bleeding.",
+   "Platelet concentrate: Only for active bleeding; consider prophylaxis only below 10,000/mm3 or before emergency surgery. Prophylactic transfusion does not prevent bleeding and causes adverse events.",
+   "Furosemide: 1 mg/kg IV. Fluid overload once haemodynamically stable; monitor vital signs every 15 minutes for 1 hour afterwards.",
+   "Severe dengue: shock or fluid accumulation with respiratory distress from plasma leak, severe bleeding, AST or ALT 1000 U/L or more, impaired consciousness, or other severe organ involvement."
+  ],
+  "refsDrug": [],
+  "refsStewardship": 1,
+  "retrievedCount": 2,
+  "retrievedSections": [
+   "DENGUE#management.stewardship",
+   "DENGUE#management.stewardship"
+  ],
+  "topicMatch": {
+   "matched": true,
+   "topic": "dengue warning fluid",
+   "grounded": "Dengue Fever"
+  }
+ },
+ {
+  "slug": "gout",
+  "file": "02-gout.json",
+  "question": "acute gout in a patient with CKD stage 4",
+  "cite2": 1,
+  "depth": "concise",
+  "tier": 1,
+  "matched": [
+   {
+    "diseaseId": "crystal_arthritis",
+    "name": "Crystal arthritis (gout / pseudogout)",
+    "sections": [
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "management",
+     "management.investigation",
+     "management.treatment",
+     "management",
+     "management.treatment"
+    ],
+    "knowledgeCount": 23,
+    "drugRefs": [],
+    "aliases": "gout pseudogout podagra urate tophi monoarthritis"
+   }
+  ],
+  "hasTreatment": true,
+  "treatmentDefault": {
+   "line": "management",
+   "dosing": [
+    {
+     "drug": "naproxen",
+     "label": "NSAID option",
+     "dose": "500 mg",
+     "route": "oral",
+     "freq": "twice daily until attack settles, then taper",
+     "duration": null,
+     "coverage": null,
+     "why": "First-line for acute flare in patients without renal/GI/cardiovascular contraindication; co-prescribe gastroprotection if indicated."
+    },
+    {
+     "drug": "colchicine",
+     "label": "Colchicine option",
+     "dose": "0.5 mg (500 mcg) 2–3 times daily (e.g. 1 mg then 0.5 mg 1 h later on day 1)",
+     "route": "oral",
+     "freq": "until symptoms relieved (max ~6 mg/course)",
+     "duration": null,
+     "coverage": null,
+     "why": "Useful when NSAIDs are contraindicated. Reduce dose in renal impairment and with interacting drugs; low-dose regimens are as effective and better tolerated."
+    },
+    {
+     "drug": "prednisolone",
+     "label": "Oral corticosteroid option",
+     "dose": "30–35 mg once daily",
+     "route": "oral",
+     "freq": "for ~5 days (or intra-articular for a single joint)",
+     "duration": null,
+     "coverage": null,
+     "why": "Preferred where NSAIDs and colchicine are contraindicated (e.g. renal impairment); intra-articular steroid for an isolated large joint once sepsis excluded."
+    }
+   ],
+   "steps": [
+    "Aspirate the joint: crystals confirm gout/pseudogout; Gram stain/culture EXCLUDES septic arthritis.",
+    "Acute attack: NSAID, or colchicine, or corticosteroid (oral/intra-articular); choose by comorbidity.",
+    "Rest, ice, analgesia; continue any established urate-lowering therapy through the attack.",
+    "Never stop established urate-lowering therapy during a flare; starting it during the flare is acceptable with anti-inflammatory prophylaxis rather than waiting for the flare to settle (ACR 2020).",
+    "Address risk factors (diuretics, alcohol, renal function)."
+   ],
+   "source": ""
+  },
+  "hasProtocol": false,
+  "protocolTitle": "",
+  "protocolId": "",
+  "protocolLineCount": 0,
+  "protocolLines": [],
+  "refsDrug": [
+   "naproxen",
+   "colchicine",
+   "prednisolone",
+   "allopurinol"
+  ],
+  "refsStewardship": 0,
+  "retrievedCount": 7,
+  "retrievedSections": [
+   "crystal_arthritis#management.treatment",
+   "crystal_arthritis#harrison.pearl",
+   "crystal_arthritis#harrison.nonInfectiousMimic",
+   "ckd#management.treatment",
+   "crystal_arthritis#harrison.pathophysiology",
+   "crystal_arthritis#management",
+   "crystal_arthritis#management"
+  ],
+  "topicMatch": {
+   "matched": true,
+   "topic": "gout ckd stage",
+   "grounded": "Crystal arthritis (gout / pseudogout)"
+  }
+ },
+ {
+  "slug": "hf",
+  "file": "03-hf.json",
+  "question": "starting treatment in HFrEF, which drugs first",
+  "cite2": 1,
+  "depth": "concise",
+  "tier": 1,
+  "matched": [],
+  "hasTreatment": false,
+  "treatmentDefault": null,
+  "hasProtocol": false,
+  "protocolTitle": "",
+  "protocolId": "",
+  "protocolLineCount": 0,
+  "protocolLines": [],
+  "refsDrug": [],
+  "refsStewardship": 0,
+  "retrievedCount": 0,
+  "retrievedSections": [],
+  "topicMatch": {
+   "matched": false,
+   "mode": "none",
+   "topic": "starting hfref",
+   "nearest": null
+  }
+ },
+ {
+  "slug": "snake",
+  "file": "04-snake.json",
+  "question": "saanp ne kaata hai, ASV kab aur kitna dena hai",
+  "cite2": 1,
+  "depth": "concise",
+  "tier": 1,
+  "matched": [],
+  "hasTreatment": false,
+  "treatmentDefault": null,
+  "hasProtocol": false,
+  "protocolTitle": "",
+  "protocolId": "",
+  "protocolLineCount": 0,
+  "protocolLines": [],
+  "refsDrug": [],
+  "refsStewardship": 0,
+  "retrievedCount": 0,
+  "retrievedSections": [],
+  "topicMatch": {
+   "matched": false,
+   "mode": "none",
+   "topic": "saanp kaata hai asv kab aur kitna dena hai",
+   "nearest": null
+  }
+ },
+ {
+  "slug": "croup",
+  "file": "05-croup.json",
+  "question": "croup in a 2 year old, dexamethasone dose",
+  "cite2": 1,
+  "depth": "concise",
+  "tier": 1,
+  "matched": [
+   {
+    "diseaseId": "croup",
+    "name": "Croup (laryngotracheobronchitis)",
+    "sections": [
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "management",
+     "management",
+     "management",
+     "management",
+     "management",
+     "management"
+    ],
+    "knowledgeCount": 18,
+    "drugRefs": [],
+    "aliases": ""
+   }
+  ],
+  "hasTreatment": false,
+  "treatmentDefault": null,
+  "hasProtocol": true,
+  "protocolTitle": "Croup (laryngotracheobronchitis)",
+  "protocolId": "croup",
+  "protocolLineCount": 10,
+  "protocolLines": [
+   "Dexamethasone (mild with stridor, or moderate): 0.15 mg/kg orally",
+   "Prednisolone (alternative to dexamethasone): 1 mg/kg orally",
+   "Dexamethasone (severe or life-threatening): 0.6 mg/kg, maximum 12 mg. By mouth, IM or IV in severe croup; IM or IV if life-threatening.",
+   "Nebulised adrenaline (severe or life-threatening): 5 mL of 1:1000 by nebuliser. UK (BNFC): 0.4 mL/kg of 1:1000, maximum 5 mL. Can be repeated until senior airway help arrives. Observe for at least 3 hours after the last dose.",
+   "Life-threatening: also give 100% oxygen at 15 L/min by non-rebreather mask and prepare for intubation by an experienced clinician.",
+   "Mild with stridor, or with risk factors such as young age or poor access to urgent review: consider oral dexamethasone 0.15 mg/kg or prednisolone 1 mg/kg."
+  ],
+  "refsDrug": [],
+  "refsStewardship": 0,
+  "retrievedCount": 8,
+  "retrievedSections": [
+   "croup#management",
+   "croup#management",
+   "croup#management",
+   "croup#management",
+   "croup#management",
+   "croup#management",
+   "croup#harrison.pitfall",
+   "croup#harrison.investigation"
+  ],
+  "topicMatch": {
+   "matched": true,
+   "topic": "croup dexamethasone",
+   "grounded": "Croup (laryngotracheobronchitis)"
+  }
+ },
+ {
+  "slug": "warfarin",
+  "file": "06-warfarin.json",
+  "question": "INR 9 on warfarin, no bleeding, what to do",
+  "cite2": 1,
+  "depth": "concise",
+  "tier": 1,
+  "matched": [],
+  "hasTreatment": false,
+  "treatmentDefault": null,
+  "hasProtocol": true,
+  "protocolTitle": "High INR on warfarin without bleeding",
+  "protocolId": "high-inr-without-bleeding",
+  "protocolLineCount": 6,
+  "protocolLines": [
+   "Phytomenadione (vitamin K1), oral: 1 to 5 mg once for INR above 8 without bleeding. Not routine for INR 5 to 8. Discuss first if there is a mechanical heart valve.",
+   "INR above 5: withhold 1 to 2 doses of warfarin, then restart at a lower maintenance dose.",
+   "INR above 8: stop warfarin and give oral vitamin K 1 to 5 mg once (UK). US guidance (ACCP) starts vitamin K above 10.",
+   "Mechanical heart valve: the benefit of adding oral vitamin K for INR above 5 is uncertain. Discuss with cardiology or haematology before giving it.",
+   "After oral vitamin K for INR above 8, repeat the INR at 24 hours. Repeat the vitamin K if the INR is still high.",
+   "Restart warfarin when the INR is below 5, at a lower dose, and arrange an early repeat INR."
+  ],
+  "refsDrug": [],
+  "refsStewardship": 0,
+  "retrievedCount": 0,
+  "retrievedSections": [],
+  "topicMatch": {
+   "matched": false,
+   "mode": "none",
+   "topic": "inr warfarin bleeding",
+   "nearest": null
+  }
+ },
+ {
+  "slug": "tb",
+  "file": "07-tb.json",
+  "question": "new pulmonary TB adult regimen and duration",
+  "cite2": 1,
+  "depth": "concise",
+  "tier": 1,
+  "matched": [
+   {
+    "diseaseId": "PULMONARY_TB",
+    "name": "Pulmonary Tuberculosis",
+    "sections": [
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "management.treatment",
+     "management.treatment",
+     "management.stewardship",
+     "management.stewardship"
+    ],
+    "knowledgeCount": 25,
+    "drugRefs": [],
+    "aliases": ""
+   }
+  ],
+  "hasTreatment": true,
+  "treatmentDefault": {
+   "line": "empiric",
+   "dosing": [
+    {
+     "drug": "isoniazid + rifampicin + pyrazinamide + ethambutol",
+     "label": "Isoniazid + Rifampicin + Pyrazinamide + Ethambutol (HRZE)",
+     "dose": "Weight-band dosing per national TB program (e.g., RNTCP/NTEP in India)",
+     "route": "Oral",
+     "freq": "once daily (or per DOTS schedule)",
+     "duration": "2 months intensive phase, then HR for 4 months continuation phase (6 months total for drug-susceptible disease)",
+     "coverage": null,
+     "why": "Standard first-line four-drug regimen for drug-susceptible pulmonary TB, started ONLY after microbiological confirmation (or strong programmatic criteria per national guidelines), not empirically on clinical suspicion alone."
+    }
+   ],
+   "steps": [],
+   "source": ""
+  },
+  "hasProtocol": true,
+  "protocolTitle": "Pulmonary tuberculosis, drug-susceptible (adult, NTEP)",
+  "protocolId": "pulmonary-tuberculosis",
+  "protocolLineCount": 12,
+  "protocolLines": [
+   "4FDC HRZE (isoniazid 75 mg, rifampicin 150 mg, pyrazinamide 400 mg, ethambutol 275 mg): Orally once daily for 2 months: 25 to 34 kg 2 tablets; 35 to 49 kg 3; 50 to 64 kg 4; 65 to 75 kg 5; above 75 kg 6. Approximates H 5, R 10, Z 25, E 15 mg/kg/day.",
+   "3FDC HRE (isoniazid 75 mg, rifampicin 150 mg, ethambutol 275 mg): Orally once daily for 4 months, same number of tablets as in the intensive phase. Adjust band if weight changes by 5 kg or more.",
+   "Pyridoxine (vitamin B6): 10 to 25 mg orally once daily with isoniazid. For those at risk of neuropathy: diabetes, alcohol use, undernutrition, HIV, CKD, pregnancy, breastfeeding.",
+   "H mono/poly-resistant regimen (6)Lfx-REZ: Daily for 6 months. 30 to 45 kg: rifampicin 450 mg, ethambutol 800 mg, pyrazinamide 1250 mg, levofloxacin 750 mg. 46 to 70 kg: 600 mg, 1200 mg, 1750 mg, 1000 mg. Above 70 kg: 750 mg, 1600 mg, 2000 mg, 1000 mg. Only after rifampicin resistance is excluded; extend to 9 months for extensive disease or month-4 smear positive (NTEP DR-TB 2025).",
+   "Differentiated TB care: triage every patient at diagnosis and refer red-flag patients for admission. Vital-sign red flags: respiratory rate above 24/min, SpO2 below 94%, pulse above 120 or below 60/min, systolic BP below 90 mmHg.",
+   "Other red flags: BMI below 14 (or below 16 with oedema), unable to stand without support, confined to bed, breathless at rest, haemoptysis of a cup or more, altered consciousness or convulsions, jaundice, recurrent vomiting or diarrhoea."
+  ],
+  "refsDrug": [
+   "isoniazid + rifampicin + pyrazinamide + ethambutol",
+   "DST-driven DR-TB regimens (BPaLM · 9–11-mo shorter oral · 18–20-mo longer oral M/XDR · isoniazid mono/poly-resistant)"
+  ],
+  "refsStewardship": 1,
+  "retrievedCount": 4,
+  "retrievedSections": [
+   "PULMONARY_TB#management.treatment",
+   "PULMONARY_TB#management.stewardship",
+   "PULMONARY_TB#management.treatment",
+   "PULMONARY_TB#management.stewardship"
+  ],
+  "topicMatch": {
+   "matched": true,
+   "topic": "new pulmonary tb",
+   "grounded": "Pulmonary Tuberculosis"
+  }
+ },
+ {
+  "slug": "sah",
+  "file": "08-sah.json",
+  "question": "how to diagnose subarachnoid haemorrhage",
+  "cite2": 1,
+  "depth": "concise",
+  "tier": 1,
+  "matched": [
+   {
+    "diseaseId": "sah",
+    "name": "Subarachnoid hemorrhage",
+    "sections": [
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.differential",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "management",
+     "management.investigation",
+     "management.treatment",
+     "management",
+     "management.treatment"
+    ],
+    "knowledgeCount": 19,
+    "drugRefs": [],
+    "aliases": ""
+   }
+  ],
+  "hasTreatment": true,
+  "treatmentDefault": {
+   "line": "management",
+   "dosing": [
+    {
+     "drug": "nimodipine",
+     "label": "Oral calcium-channel blocker (vasospasm prophylaxis)",
+     "dose": "60 mg",
+     "route": "oral (NG if unable to swallow)",
+     "freq": "every 4 h",
+     "duration": "21 days",
+     "coverage": null,
+     "why": "Reduces delayed cerebral ischaemia from vasospasm and improves neurological outcome; standard for 21 days."
+    }
+   ],
+   "steps": [
+    "EMERGENCY: resuscitate (ABC), neurosurgery / stroke team immediately.",
+    "CT angiography to localise aneurysm; secure aneurysm early (endovascular coiling or clipping).",
+    "Nimodipine 60 mg PO q4h to reduce vasospasm-related deficits.",
+    "Control pain and BP (avoid extreme swings); bed rest, analgesia, antiemetics.",
+    "Monitor for hydrocephalus, rebleeding, vasospasm, hyponatraemia."
+   ],
+   "source": ""
+  },
+  "hasProtocol": true,
+  "protocolTitle": "Aneurysmal subarachnoid haemorrhage (SAH)",
+  "protocolId": "subarachnoid-haemorrhage",
+  "protocolLineCount": 13,
+  "protocolLines": [
+   "Nimodipine: 60 mg orally or by NG tube every 4 hours for 21 days. If hypotension: 30 mg every 2 hours. Enteral route is the recommended route.",
+   "Labetalol: 10 to 20 mg IV over 1 to 2 minutes, may repeat; or infusion 2 to 8 mg/min. Short-acting control of severe hypertension before securing; avoid hypotension.",
+   "Nicardipine: 5 mg/h IV infusion, increase by 2.5 mg/h every 5 to 15 minutes, max 15 mg/h. Titratable alternative where available.",
+   "Paracetamol: 1 g orally or IV every 6 hours (max 4 g/day). Analgesia and fever; reduce max dose in low weight or liver disease.",
+   "Levetiracetam: 500 to 1000 mg orally or IV twice daily for 7 days. For new seizures after SAH; reduce in renal impairment. Avoid phenytoin.",
+   "Sudden severe headache reaching maximum within seconds to 1 hour, with or without vomiting, neck stiffness, collapse, seizure or focal deficit. A warning (sentinel) headache precedes 10 to 43% of cases."
+  ],
+  "refsDrug": [
+   "nimodipine",
+   "labetalol",
+   "paracetamol",
+   "ondansetron"
+  ],
+  "refsStewardship": 0,
+  "retrievedCount": 4,
+  "retrievedSections": [
+   "sah#management",
+   "sah#management",
+   "sah#management.treatment",
+   "sah#management.treatment"
+  ],
+  "topicMatch": {
+   "matched": true,
+   "topic": "subarachnoid haemorrhage",
+   "grounded": "Subarachnoid hemorrhage"
+  }
+ },
+ {
+  "slug": "anaphylaxis",
+  "file": "09-anaphylaxis.json",
+  "question": "anaphylaxis adrenaline dose adult and child",
+  "cite2": 1,
+  "depth": "concise",
+  "tier": 1,
+  "matched": [
+   {
+    "diseaseId": "anaphylaxis",
+    "name": "Anaphylaxis",
+    "sections": [
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "management",
+     "management.investigation",
+     "management.treatment",
+     "management",
+     "management.treatment"
+    ],
+    "knowledgeCount": 18,
+    "drugRefs": [],
+    "aliases": "anaphylaxis anaphylactic"
+   }
+  ],
+  "hasTreatment": true,
+  "treatmentDefault": {
+   "line": "management",
+   "dosing": [
+    {
+     "drug": "adrenaline (epinephrine)",
+     "label": "IM Adrenaline 1:1000",
+     "dose": "0.5 mg (0.5 mL of 1:1000)",
+     "route": "IM (anterolateral thigh)",
+     "freq": "repeat every 5 min as needed",
+     "duration": "until haemodynamic/airway stability",
+     "coverage": null,
+     "why": "First-line and most time-critical agent: reverses airway oedema, bronchospasm and vasodilatory shock. Paediatric dose is weight-based via the paediatric formulary."
+    }
+   ],
+   "steps": [
+    "IM ADRENALINE 0.5 mg (0.5 mL 1:1000) into anterolateral thigh: repeat every 5 min as needed. FIRST and most important step.",
+    "Remove trigger; lie flat with legs raised (sit up if breathing difficulty); high-flow oxygen.",
+    "IV fluid bolus for hypotension; nebulised salbutamol for bronchospasm.",
+    "Refractory anaphylaxis (still needing treatment after two IM doses): get expert help to start a low-dose IV adrenaline infusion, give a third IM dose while it is set up, and give an IV crystalloid bolus (RCUK 2021).",
+    "Observe by risk: discharge may be considered 2 hours after resolution following a good response to a single dose, at least 6 hours if two doses were needed, and at least 12 hours after severe reactions or more than two doses (RCUK 2021); prescribe adrenaline auto-injector + allergy referral.",
+    "Antihistamines are for skin symptoms only and corticosteroids are no longer routine; neither should delay adrenaline or IV fluids (RCUK 2021)."
+   ],
+   "source": ""
+  },
+  "hasProtocol": true,
+  "protocolTitle": "Anaphylaxis (adults and children)",
+  "protocolId": "anaphylaxis",
+  "protocolLineCount": 19,
+  "protocolLines": [
+   "Adrenaline (epinephrine) 1 mg/mL IM: 0.01 mg/kg IM (maximum 0.5 mg): adult and over 12 years 500 micrograms; 6 to 12 years 300 micrograms; 6 months to 6 years 150 micrograms; under 6 months 100 to 150 micrograms. Repeat after 5 minutes if needed. Anterolateral mid-thigh.",
+   "Adrenaline IV infusion (refractory): 1 mg in 100 mL 0.9% saline; start 0.5 mL/kg/h (about 0.1 microgram/kg/min), 1 mL/kg/h if severe; titrate. Adults and children. Wean to 50% as symptoms improve; taper over 30 minutes starting 1 hour after resolution.",
+   "Crystalloid (0.9% saline, Ringer lactate, Plasma-Lyte): Adult 500 to 1000 mL IV bolus; child 10 mL/kg IV bolus; repeat as needed. Use non-glucose crystalloid; avoid colloids.",
+   "Glucagon: Adult 1 mg IV, repeat or infuse 1 to 2 mg/h; child 20 to 30 micrograms/kg IV (maximum 1 mg), repeat every 5 minutes. Refractory anaphylaxis in patients on beta blockers. Causes vomiting and hyperglycaemia.",
+   "Hydrocortisone: Adult 200 mg IV; child 4 mg/kg IV (maximum 200 mg). Refractory reactions or ongoing asthma/shock only, after initial resuscitation. Not routine.",
+   "Salbutamol (nebulised): Adult 5 mg; child under 5 years 2.5 mg, 5 years and over 5 mg; repeat as needed. Persistent bronchospasm after adrenaline."
+  ],
+  "refsDrug": [
+   "adrenaline (epinephrine)",
+   "sodium chloride 0.9%",
+   "salbutamol",
+   "hydrocortisone",
+   "chlorphenamine"
+  ],
+  "refsStewardship": 0,
+  "retrievedCount": 4,
+  "retrievedSections": [
+   "anaphylaxis#management",
+   "anaphylaxis#management",
+   "anaphylaxis#management.treatment",
+   "anaphylaxis#management.treatment"
+  ],
+  "topicMatch": {
+   "matched": true,
+   "topic": "anaphylaxis adrenaline",
+   "grounded": "Anaphylaxis"
+  }
+ },
+ {
+  "slug": "htn-preg",
+  "file": "10-htn-preg.json",
+  "question": "BP 170/112 at 34 weeks, what to give",
+  "cite2": 1,
+  "depth": "concise",
+  "tier": 1,
+  "matched": [],
+  "hasTreatment": false,
+  "treatmentDefault": null,
+  "hasProtocol": false,
+  "protocolTitle": "",
+  "protocolId": "",
+  "protocolLineCount": 0,
+  "protocolLines": [],
+  "refsDrug": [],
+  "refsStewardship": 0,
+  "retrievedCount": 0,
+  "retrievedSections": [],
+  "topicMatch": {
+   "matched": false,
+   "mode": "none",
+   "topic": "bp",
+   "nearest": null
+  }
+ },
+ {
+  "slug": "statin",
+  "file": "11-statin.json",
+  "question": "statin for a 55 year old diabetic, which intensity",
+  "cite2": 1,
+  "depth": "concise",
+  "tier": 1,
+  "matched": [
+   {
+    "diseaseId": "diabetic_hypertensive_retinal_vascular",
+    "name": "Diabetic, Hypertensive and Vascular Retinal Disease",
+    "sections": [
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.differential",
+     "harrison.differential",
+     "harrison.differential",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation"
+    ],
+    "knowledgeCount": 10,
+    "drugRefs": [],
+    "aliases": ""
+   }
+  ],
+  "hasTreatment": false,
+  "treatmentDefault": null,
+  "hasProtocol": true,
+  "protocolTitle": "Dyslipidaemia: risk categories, LDL-C goals and lipid-lowering therapy (India, CSI)",
+  "protocolId": "dyslipidaemia-management-india",
+  "protocolLineCount": 27,
+  "protocolLines": [
+   "Atorvastatin: High intensity 40 to 80 mg; moderate 10 to 20 mg; low 5 mg; orally once daily. Contraindicated in pregnancy, breastfeeding, decompensated cirrhosis.",
+   "Rosuvastatin: High intensity 20 to 40 mg; moderate 5 to 10 mg; orally once daily. Start lower in the elderly.",
+   "Pitavastatin: Moderate 2 to 4 mg; low 1 mg; orally once daily. Preferred with antiretroviral therapy.",
+   "Ezetimibe: 10 mg orally once daily. At initiation after ACS and in HeFH; lowers LDL-C about 15% alone. Not in moderate to severe hepatic insufficiency.",
+   "Bempedoic acid: 180 mg orally once daily. Add-on or statin intolerance; about 25% LDL-C fall alone. Raises uric acid. Not in pregnancy.",
+   "Evolocumab: 140 mg SC every 2 weeks, or 420 mg SC once a month. About 50 to 60% LDL-C reduction; very high risk not at goal."
+  ],
+  "refsDrug": [],
+  "refsStewardship": 0,
+  "retrievedCount": 0,
+  "retrievedSections": [],
+  "topicMatch": {
+   "matched": true,
+   "topic": "statin diabetic intensity",
+   "grounded": "Diabetic, Hypertensive and Vascular Retinal Disease"
+  }
+ },
+ {
+  "slug": "hypothyroid",
+  "file": "12-hypothyroid.json",
+  "question": "levothyroxine start dose in elderly with angina",
+  "cite2": 1,
+  "depth": "concise",
+  "tier": 1,
+  "matched": [
+   {
+    "diseaseId": "thyroid_levothyroxine_antithyroid_storm_coma",
+    "name": "Thyroid Drugs: Levothyroxine, Antithyroids, Storm and Coma",
+    "sections": [
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.differential",
+     "harrison.differential",
+     "harrison.differential",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation"
+    ],
+    "knowledgeCount": 10,
+    "drugRefs": [],
+    "aliases": ""
+   }
+  ],
+  "hasTreatment": false,
+  "treatmentDefault": null,
+  "hasProtocol": true,
+  "protocolTitle": "Primary hypothyroidism (adult)",
+  "protocolId": "hypothyroidism",
+  "protocolLineCount": 14,
+  "protocolLines": [
+   "Levothyroxine (adult under 65, no heart disease): 1.6 mcg/kg/day orally once daily, rounded to the nearest 25 mcg. Titrate by 12.5 to 25 mcg/day every 4 to 6 weeks to a TSH in the reference range. Empty stomach, 60 minutes before breakfast or at bedtime.",
+   "Levothyroxine (65 or over, or cardiovascular disease): 25 to 50 mcg/day orally; 12.5 to 25 mcg/day in known coronary artery disease. Increase slowly; watch for angina and arrhythmia. Target TSH 4 to 6 mIU/L may be acceptable over 70 to 80 years.",
+   "Levothyroxine (pregnancy adjustment): Increase the pre-pregnancy dose by 20 to 30% on confirmation of pregnancy (2 extra daily doses per week). TSH every 4 weeks to mid-gestation; return to the pre-pregnancy dose after delivery.",
+   "Overt primary hypothyroidism: TSH above the reference range with low FT4. Subclinical hypothyroidism: raised TSH with normal FT4. Central hypothyroidism (pituitary or hypothalamic disease): low FT4 with low or inappropriately normal TSH.",
+   "Measure TSH first; if it is above the range, measure FT4 on the same sample. Measure TSH and FT4 together when pituitary disease is suspected.",
+   "Adults under 65 without cardiovascular disease: start 1.6 mcg/kg/day rounded to the nearest 25 mcg (for example 100 mcg/day for a 60 kg adult)."
+  ],
+  "refsDrug": [],
+  "refsStewardship": 0,
+  "retrievedCount": 0,
+  "retrievedSections": [],
+  "topicMatch": {
+   "matched": true,
+   "topic": "levothyroxine start angina",
+   "grounded": "Thyroid Drugs: Levothyroxine, Antithyroids, Storm and Coma"
+  }
+ }
+]

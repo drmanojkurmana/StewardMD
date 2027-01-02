@@ -1,6 +1,7 @@
 {
   "id": "hantavirus",
   "name": "Hantavirus infection",
+  "hyTerms": ["enveloped RNA viruses","vascular endothelial cells","capillary permeability","non-cardiogenic pulmonary oedema","cardiovascular collapse","haemorrhagic fever with renal syndrome","oliguric and polyuric phases","acute kidney injury","aerosolised excreta","hantavirus pulmonary (cardiopulmonary) syndrome","bleeding tendency","immunoblasts on the blood film","Haemoconcentration","viral haemorrhagic fevers","safe specimen handling","ribavirin","renal replacement therapy","cautious fluids","vasopressor support for shock","extracorporeal membrane oxygenation","rodent-exposure avoidance","bilateral infiltrates","Hantavirus-specific IgM and IgG serology","RT-PCR for viral RNA","Leptospirosis","Severe dengue"],
   "aliases": [
     "hantavirus pulmonary syndrome",
     "HPS",
@@ -113,6 +114,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of hantavirus infection."
+    },
+    {
+      "id": "hantavirus-hantavirus-cardiopulmonary-syndrome-hcps-hfrs-total-management-cdc-who-ecdc",
+      "title": "Hantavirus Cardiopulmonary Syndrome (HCPS) & HFRS Total Management (CDC / WHO / ECDC)",
+      "page": "/kb/pathways/hantavirus-cardiopulmonary-syndrome-hcps-hfrs-total-management-cdc-who-ecdc.html"
     }
   ],
   "tables": [
@@ -424,6 +430,29 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "hantavirus-fig1",
+      "type": "image",
+      "title": "Hantavirus vascular leak mechanism",
+      "src": "v1/kb/media/hantavirus-fig1.webp",
+      "alt": "Medical illustration showing hantavirus causing capillary endothelial leakage, with resulting pulmonary alveolar oedema and renal medullary haemorrhage.",
+      "caption": "Vascular capillary leak producing pulmonary oedema and renal medulla haemorrhage. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "hantavirus-fig2",
+      "type": "image",
+      "title": "Hantavirus pulmonary syndrome chest radiograph",
+      "src": "v1/kb/media/hantavirus-fig2.webp",
+      "alt": "Chest radiograph showing diffuse bilateral interstitial and alveolar infiltrates of hantavirus pulmonary syndrome.",
+      "caption": "Chest radiograph showing diffuse bilateral interstitial infiltrates progressing to alveolar pulmonary edema in hantavirus pulmonary syndrome. Image: CDC/ D. Loren Ketai, M.D., Public domain, Wikimedia Commons.",
+      "ar": 1.5054,
+      "licence": "Public domain",
+      "author": "CDC/ D. Loren Ketai, M.D.",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:6077_lores.jpg"
     }
   ]
 }

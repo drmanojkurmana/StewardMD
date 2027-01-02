@@ -28,6 +28,8 @@ const armToasts=()=>ev(`window.__toasts=[];if(!window.toast||!window.toast.__rec
 const vals=()=>ev(`JSON.stringify(OPDEMR._state().assessVals)`).then(JSON.parse);
 // Visual stacking: the element actually on top at the screen centre.
 const topIs=(sel)=>ev(`(()=>{const e=document.elementFromPoint(innerWidth/2,innerHeight/2);return !!(e&&e.closest(${JSON.stringify(sel)}))})()`);
+// Sheets slide in over 300 ms (a Web Animation), so a sheet that has just opened is checked once it has settled.
+const topSoon=(sel)=>until(`(()=>{const e=document.elementFromPoint(innerWidth/2,innerHeight/2);return !!(e&&e.closest(${JSON.stringify(sel)}))})()`,3000);
 // Pick a kit the way a user does: from the chip row, or from the All kits picker when it is not there.
 const pickKit=async(root,kid)=>{if(!await ev(`!!document.querySelector('${root} .kit-chips [data-kit-act="kit:${kid}"]')`)){await click(`${root} [data-kit-act="picker"]`);await until(`!!document.querySelector('${root} [data-kit-picker] [data-kit-act="kit:${kid}"]')`);}await click(`${root} [data-kit-act="kit:${kid}"]`);return until(`document.querySelector('${root} .kit-chip.on')?.dataset.kitAct==='kit:${kid}'`);};
 const outText=(root,tool)=>ev(`(document.querySelector('${root} [data-kit-out="${tool}"]')||{}).textContent||''`);
@@ -55,13 +57,28 @@ try{
  await click('#smdKit [data-kit-act="picker"]');
  ok(await until(`!document.querySelector('#smdKit [data-kit-picker]')`),'tapping All kits again closes the picker');
  ok(await ev(`document.documentElement.classList.contains('kit-lock')&&getComputedStyle(document.querySelector('#smdKit')).zIndex==='880'`),'sheet is a full-screen layer and lifts the linked overlays');
- ok(await ev(`[...document.querySelectorAll('#smdKit .kit-add:not([data-kit-act="lcgadd"])')].every(b=>/Copy/.test(b.textContent))`),'standalone: every add action is Copy');
+ ok(await ev(`[...document.querySelectorAll('#smdKit .kit-add:not([data-kit-act="lcgadd"])')].every(b=>/copy/i.test(b.textContent))`),'standalone: every add action is Copy');
  ok(await ev(`!document.querySelector('#smdKit [data-kit-act^="inv:"]')&&!document.querySelector('#smdKit [data-kit-tool="immunisation"]')`),'standalone: no OPD-only investigation or immunisation shortcuts');
  await shot('sheet-obgyn-390');
 
  // Pregnancy dating computes in place and keeps focus while typing.
  await setF('dating','lmp','2026-01-01','#smdKit'); await setF('dating','asOf','2026-03-12','#smdKit');
  ok(await until(`/8 Oct 2026/.test(document.querySelector('#smdKit [data-kit-out="pregnancy-dating"]').textContent)&&/10\\+0 weeks/.test(document.querySelector('#smdKit [data-kit-out="pregnancy-dating"]').textContent)`),'dating tool shows EDD 8 Oct 2026 and 10+0 weeks');
+ // Compact screen (flag smd_kits_compact): the result sticks in the tool title, the header is one row,
+ // the kit bar sits flush with the bottom edge, and the first input is high on the screen.
+ ok(await ev(`(()=>{const b=document.querySelector('#smdKit [data-kit-sum="pregnancy-dating"]');return !!b&&!b.hidden&&b.querySelector('span').textContent==='EDD 8 Oct 2026, 10+0 weeks'})()`),'compact: the tool title carries the live result');
+ ok(await ev(`(()=>{const f=document.querySelector('#smdKit .kit-foot').getBoundingClientRect();return Math.abs(f.bottom-innerHeight)<=1})()`),'compact: the kit bar is flush with the bottom edge (no page showing under it)');
+ ok(await ev(`(()=>{const i=document.querySelector('#smdKit .kit-tool input').getBoundingClientRect();return i.top<300&&!document.querySelector('#smdKit .kit-kicker')&&!!document.querySelector('#smdKit .kit-head-c [aria-label="Set as my specialty"]')})()`),'compact: one-row header, first input in the top third (with the result line showing)');
+ await ev(`document.querySelector('#smdKit .kit-sheet-body').scrollTop=300;1`);
+ ok(await until(`(()=>{const h=document.querySelector('#smdKit .kit-thead').getBoundingClientRect(),b=document.querySelector('#smdKit .kit-sheet-body').getBoundingClientRect();return Math.abs(h.top-b.top)<=1})()`),'compact: the tool title sticks to the top while its inputs scroll');
+ await click('#smdKit [data-kit-act="jump:pregnancy-dating"]');
+ ok(await until(`(()=>{const o=document.querySelector('#smdKit [data-kit-out="pregnancy-dating"]').getBoundingClientRect();return o.top<innerHeight&&o.bottom>0})()`),'tapping the result line brings the full result into view');
+ await ev(`document.querySelector('#smdKit .kit-sheet-body').scrollTop=0;localStorage.setItem('smd_kits_compact','0');SMD_KITS.open({kit:'obgyn'});1`);
+ ok(await until(`!!document.querySelector('#smdKit .kit-kicker')&&!document.querySelector('#smdKit .kit-thead')&&!document.querySelector('#smdKit .kit-c')`),'flag off (smd_kits_compact=0) restores the earlier layout');
+ await ev(`localStorage.removeItem('smd_kits_compact');SMD_KITS.open({kit:'obgyn'});1`);
+ await until(`!!document.querySelector('#smdKit .kit-thead')`);
+ // 200% zoom (the app's Display setting zooms <html>): the header wraps instead of squeezing the title to one letter a line.
+ ok(await ev(`(()=>{document.documentElement.style.zoom='2';const w=document.querySelector('#smdKit .kit-head-c h2').getBoundingClientRect().width;const c=document.querySelector('#smdKit .kit-sheet-body');const ov=c.scrollWidth-c.clientWidth;document.documentElement.style.zoom='';return w>120&&ov<=1})()`),'200% zoom: the kit title keeps its width and nothing scrolls sideways');
  await setF('dating','usgDate','2026-03-12','#smdKit'); await setF('dating','usgWeeks','11','#smdKit'); await setF('dating','usgDays','2','#smdKit');
  ok(await until(`/redate to the ultrasound EDD/.test(document.querySelector('#smdKit [data-kit-out="pregnancy-dating"]').textContent)`),'a 9-day LMP and scan difference at 11 weeks redates (ACOG)');
  ok(await ev(`!!document.querySelector('#smdKit [data-kit-f="dating:usgDays"]')`),'inputs survive the in-place update (no repaint)');
@@ -100,6 +117,8 @@ try{
  ok(await ev(`(()=>{const t=[...document.querySelectorAll('#smdOpdEmr .oe-tab')].map(b=>b.dataset.oeAct);return JSON.stringify(t.filter(x=>x!=='tab:immun'))===JSON.stringify(['tab:profile','tab:assess','tab:kit','tab:inv','tab:meds','tab:note','tab:protocol','tab:onco'])})()`),'tabs run in consult order: Profile, Assessment, Specialty, then Investigations and Medications');
  await click('#smdOpdEmr [data-oe-act="tab:kit"]');
  ok(await until(`!!document.querySelector('#smdOpdEmr .kit[data-kit-host="opd"]')`),'Specialty tab renders the kit with the OPD host');
+ // Dark mode in the OPD: the EMR keeps its light teal, so the kit takes the dark teal (links and legends were 2.37:1).
+ ok(await ev(`(()=>{document.body.classList.add('dark');const k=document.querySelector('#smdOpdEmr .kit');const v=getComputedStyle(k).getPropertyValue('--primary').trim().toLowerCase();document.body.classList.remove('dark');return v==='#3fc7b3'})()`),'dark OPD: kit text uses the dark-theme teal (7.57:1 on the card)');
  ok(await ev(`(()=>{const t=document.querySelector('#smdOpdEmr .oe-tabs'),on=t.querySelector('.oe-tab.on');const a=t.getBoundingClientRect(),b=on.getBoundingClientRect();return on.dataset.oeAct==='tab:kit'&&b.left>=a.left-1&&b.right<=a.right+1})()`),'the active Specialty tab stays in view in the tab strip');
  ok(await ev(`document.querySelector('#smdOpdEmr .kit-chip.on').dataset.kitAct==='kit:paediatrics'`),'"my specialty" is the default kit in the consult');
  ok(await ev(`[...document.querySelectorAll('#smdOpdEmr .kit-add:not(.kit-addq)')].every(b=>!b.disabled)`),'write mode with the assessment loaded: every Add is enabled');
@@ -231,19 +250,23 @@ try{
 
  /* ---------------- wave 1 tools, order sets, notifiable reminder, documents, review desk ---------------- */
  const R='#smdOpdEmr';
- // Local anaesthetic: 80 kg lidocaine plain is capped at the 200 mg ceiling and counted at 70 kg.
+ // Local anaesthetic: lean (ideal) body weight rule with absolute mg ceilings (no separate 70 kg cutoff).
  await pickKit(R,'anaesthesia'); await until(`!!document.querySelector('${R} [data-kit-f="la:drug"]')`);
- await setF('la','weight','80',R); await setF('la','drug','Lidocaine (lignocaine)',R);
+ await setF('la','weight','90',R); await setF('la','drug','Lidocaine (lignocaine)',R);
  await until(`!!document.querySelector('${R} [data-kit-f="la:strength"] option[value="1%"]')`);
  await setF('la','adr','Plain',R); await setF('la','strength','1%',R);
- ok(await until(`/200 mg/.test((document.querySelector('${R} [data-kit-out="la-dose"]')||{}).textContent||'')&&/20 mL/.test(document.querySelector('${R} [data-kit-out="la-dose"]').textContent)&&/70 kg/.test(document.querySelector('${R} [data-kit-out="la-dose"]').textContent)`),'LA dose: 200 mg ceiling, 20 mL of 1%, worked out for 70 kg');
- // Audit 2026-09-25: lidocaine with adrenaline 7 mg/kg (70 x 7 = 490 mg, 49 mL of 1%); levobupivacaine is offered and credits its own source.
+ ok(await until(`/200 mg/.test((document.querySelector('${R} [data-kit-out="la-dose"]')||{}).textContent||'')&&/20 mL/.test(document.querySelector('${R} [data-kit-out="la-dose"]').textContent)&&!/capped at 70|count nobody above 70/i.test(document.querySelector('${R}').textContent)`),'LA dose: lidocaine plain at 90 kg capped at 200 mg ceiling, 20 mL of 1%, no 70 kg truncation');
+ // Lidocaine with adrenaline: 7 mg/kg (70 kg -> 490 mg, 90 kg -> 500 mg ceiling).
  await setF('la','adr','With adrenaline',R); await setF('la','strength','1%',R);
+ ok(await until(`/500 mg/.test(document.querySelector('${R} [data-kit-out="la-dose"]').textContent)&&/50 mL/.test(document.querySelector('${R} [data-kit-out="la-dose"]').textContent)`),'LA dose: lidocaine with adrenaline 7 mg/kg at 90 kg reaches 500 mg cap (50 mL of 1%)');
+ await setF('la','weight','70',R);
  ok(await until(`/490 mg/.test(document.querySelector('${R} [data-kit-out="la-dose"]').textContent)&&/49 mL/.test(document.querySelector('${R} [data-kit-out="la-dose"]').textContent)`),'LA dose: lidocaine with adrenaline 7 mg/kg gives 490 mg (49 mL of 1%) at 70 kg');
  ok(await ev(`[...document.querySelectorAll('${R} [data-kit-f="la:drug"] option')].some(o=>o.value==='Levobupivacaine')`),'LA dose: levobupivacaine is in the drug list');
  await setF('la','drug','Levobupivacaine',R); await until(`!!document.querySelector('${R} [data-kit-f="la:strength"] option[value="0.5%"]')`);
  await setF('la','adr','Plain',R); await setF('la','strength','0.5%',R);
  ok(await until(`/140 mg/.test(document.querySelector('${R} [data-kit-out="la-dose"]').textContent)&&/28 mL/.test(document.querySelector('${R} [data-kit-out="la-dose"]').textContent)&&/BJA Education 2020/.test(document.querySelector('${R} [data-kit-out="la-dose"]').textContent)`),'LA dose: levobupivacaine 2 mg/kg is 140 mg (28 mL of 0.5%) at 70 kg, citing BJA Education 2020');
+ await setF('la','weight','90',R);
+ ok(await until(`/150 mg/.test(document.querySelector('${R} [data-kit-out="la-dose"]').textContent)&&/30 mL/.test(document.querySelector('${R} [data-kit-out="la-dose"]').textContent)`),'LA dose: levobupivacaine at 90 kg hits 150 mg ceiling (30 mL of 0.5%)');
  // Burns: adult anterior trunk all burnt = 13%; Parkland 4 x 70 x 13 = 3640 mL.
  await pickKit(R,'emergency'); await until(`!!document.querySelector('${R} [data-kit-f="burns:age"]')`);
  await setF('burns','age','Adult',R); await until(`!!document.querySelector('${R} [data-kit-f="burns:r_ant-trunk"]')`);
@@ -293,7 +316,7 @@ try{
  // Documents from the consult: above the OPD EMR, prefilled with the patient.
  await pickKit(R,'forensic');
  await click(`${R} [data-kit-act="docs"]`);
- ok(await until(`document.querySelector('#smdDocs.on')`)&&await topIs('#smdDocs'),'documents open above the consult');
+ ok(await until(`document.querySelector('#smdDocs.on')`)&&await topSoon('#smdDocs'),'documents open above the consult');
  await click('#smdDocs [data-dl-act="type:leave"]');
  ok(await until(`(document.querySelector('#smdDocs [data-dl-f="name"], #smdDocs #dl_name')||{}).value==='Kit Patient'`),'leave certificate is prefilled with the patient name');
  await click('#smdDocs [data-dl-act="preview"]');
@@ -352,13 +375,74 @@ try{
  ok(await ev(`!document.querySelector('#smdReview [data-rv-act="export"]').disabled&&/Export 1 decision/.test(document.querySelector('#smdReview [data-rv-act="export"]').textContent)`),'export is enabled with the count');
  await click('#smdReview [data-rv-act="sel:obgyn"]'); await until(`!!document.querySelector('#smdReview [data-rv-act="read"]')`);
  await click('#smdReview [data-rv-act="read"]');
- ok(await until(`document.querySelector('#smdKit.on')`)&&await topIs('#smdKit'),'Read it opens the kit above the review desk');
+ ok(await until(`document.querySelector('#smdKit.on')`)&&await topSoon('#smdKit'),'Read it opens the kit above the review desk');
  await click('#smdKit [data-kit-act="close"]');
  ok(await topIs('#smdReview'),'closing the kit returns to the review desk');
  ok(!/[–—]/.test(await ev(`document.querySelector('#smdReview').innerText`)),'review desk: no em or en dash on screen');
  await shot('review-desk-390');
  await click('#smdReview [data-rv-act="close"]');
  await ev(`localStorage.removeItem('smd_review_decisions');1`);
+
+ // Specialty tools in the OPD notes (owner 2026-10-28): one floating button opens the doctor's kit; Export to EMR; field buttons are shortcuts.
+ const ftools=()=>ev(`JSON.stringify([...document.querySelectorAll('#smdOpdEmr .oe-ftool')].map(b=>b.dataset.oeAct.replace('kit-tool:','')))`).then(JSON.parse);
+ await ev(`SMD_KITS.setMySpecialty('rheumatology','manual');1`);
+ await openOpd('tab:assess'); await click('#smdOpdEmr [data-oe-act="tab:assess"]');
+ ok(await until(`!!document.querySelector('#smdOpdEmr [data-oe-inp="assess:History_present_illness"]')`),'assessment tab renders');
+ ok(await ev(`!!document.querySelector('#smdOpdEmr .oe-fab[data-oe-act="kit-tool"]')`),'a floating Specialty tools button shows on the Assessment tab');
+ await click('#smdOpdEmr [data-oe-act="tab:profile"]');
+ ok(await ev(`!!document.querySelector('#smdOpdEmr .oe-fab')`),'and on the Profile tab (every tab)');
+ await click('#smdOpdEmr .oe-fab');
+ ok(await until(`!!document.querySelector('#smdOpdEmr .oe-toolsheet .kit[data-kit-host="opd"]')`),'the button opens the kit sheet');
+ ok(await ev(`document.querySelector('#smdOpdEmr .oe-toolsheet .kit-chip.on').dataset.kitAct==='kit:rheumatology'`),'it is the doctor\'s own kit (Rheumatology), the existing kit with its chips');
+ ok(await ev(`!!document.querySelector('#smdOpdEmr .oe-toolsheet [data-kit-tool="joint-chart"]')&&!!document.querySelector('#smdOpdEmr .oe-toolsheet [data-kit-sec="inflammatory-joint-history"]')`),'the kit\'s joint chart tool and its history section are there');
+ ok(await ev(`!!document.querySelector('#smdOpdEmr .oe-toolsheet [data-oe-act="kit-export"]')&&!!document.querySelector('#smdOpdEmr .oe-toolsheet [data-oe-act="kit-export-one"]')`),'Export to EMR and the combined-note export sit at the bottom of the sheet');
+ await shot('opd-tools-sheet-390');
+ // nothing used yet: exporting says so and writes nothing
+ await click('#smdOpdEmr .oe-toolsheet [data-oe-act="kit-export"]');
+ ok(await ev(`!!document.querySelector('#smdOpdEmr .oe-toolsheet')&&!(OPDEMR._state().assessVals.History_present_illness||'')`),'exporting with nothing used writes nothing and keeps the sheet open');
+ // use a section and a tool, then export once
+ await setF('f','morning_stiffness','45','#smdOpdEmr');
+ await click('#smdOpdEmr .oe-toolsheet [data-kit-act^="joint:"]');
+ const preN=await ev(`SMD_KITS.exportItems(OPDEMR._state().kitKey).length`);
+ ok(preN>=1,'the sheet\'s own results are counted for the export ('+preN+')');
+ await click('#smdOpdEmr .oe-toolsheet [data-oe-act="kit-export"]');
+ v=await vals();
+ ok(await until(`!document.querySelector('#smdOpdEmr .oe-toolsheet')`),'Export to EMR closes the sheet');
+ ok(/Morning stiffness|Joint count|DAS28|tender/i.test((v.History_present_illness||'')+(v.musculo_skeletal_system||'')+(v.management_plan||'')+(v.sys_examination||'')),'the results are in the EMR note (one tap)');
+ // combined note
+ await click('#smdOpdEmr .oe-fab');
+ await until(`!!document.querySelector('#smdOpdEmr .oe-toolsheet [data-kit-tool="joint-chart"]')`);
+ await ev(`document.getElementById('oeKitExField').value='sys_examination';1`);
+ await click('#smdOpdEmr .oe-toolsheet [data-oe-act="kit-export-one"]');
+ v=await vals();
+ ok(await until(`!document.querySelector('#smdOpdEmr .oe-toolsheet')`)&&/Rheumatology \(/.test(v.sys_examination||''),'"One combined note" writes all results as a single block into the chosen field');
+ // a field button is a shortcut into the same sheet, at that tool
+ await ev(`SMD_KITS.setMySpecialty('obgyn','manual');1`);
+ await openOpd('tab:assess'); await click('#smdOpdEmr [data-oe-act="tab:assess"]');
+ ok(await until(`!!document.querySelector('#smdOpdEmr [data-oe-inp="assess:LMP"]')`),'assessment tab renders LMP');
+ ok(JSON.stringify(await ftools())===JSON.stringify(['LMP']),'obstetrician: the dating shortcut beside LMP');
+ await click('#smdOpdEmr .oe-ftool[data-oe-act="kit-tool:LMP"]');
+ ok(await until(`!!document.querySelector('#smdOpdEmr .oe-toolsheet [data-kit-tool="pregnancy-dating"]')&&document.querySelector('#smdOpdEmr .oe-toolsheet .kit-chip.on').dataset.kitAct==='kit:obgyn'`),'the LMP shortcut opens the O&G kit sheet at the dating tool');
+ await setF('dating','lmp','2026-01-01','#smdOpdEmr'); await setF('dating','asOf','2026-03-12','#smdOpdEmr');
+ await click('#smdOpdEmr .oe-toolsheet [data-oe-act="kit-export"]');
+ v=await vals();
+ ok(/Pregnancy dating: LMP 1 Jan 2026; EDD 8 Oct 2026 \(by LMP\)/.test(v.History_present_illness||'')&&v.LMP==='1 Jan 2026','export puts the dating result in Present history and fills LMP');
+ await ev(`SMD_KITS.setMySpecialty('paediatrics','manual');1`);
+ await openOpd('tab:assess'); await click('#smdOpdEmr [data-oe-act="tab:assess"]');
+ ok(await until(`!!document.querySelector('#smdOpdEmr [data-oe-inp="assess:Weight"]')`),'assessment tab renders Weight');
+ ok((await ftools()).sort().join(',')==='Height,Weight','paediatrician: growth shortcuts beside Weight and Height, no dating button: '+(await ftools()).join(','));
+ await click('#smdOpdEmr .oe-ftool[data-oe-act="kit-tool:Weight"]');
+ ok(await until(`!!document.querySelector('#smdOpdEmr .oe-toolsheet [data-kit-tool="growth-who"]')`),'the Weight shortcut opens the Paediatrics kit at the growth tool');
+ await click('#smdOpdEmr [data-oe-act="kit-tool-close"]');
+ ok(await until(`!document.querySelector('#smdOpdEmr .oe-toolsheet')`),'the close button closes the sheet without writing');
+ await ev(`localStorage.removeItem('smd_my_specialty');1`);
+ await openOpd('tab:assess'); await click('#smdOpdEmr [data-oe-act="tab:assess"]');
+ ok(await until(`!!document.querySelector('#smdOpdEmr [data-oe-inp="assess:Weight"]')`),'assessment tab renders (no specialty set)');
+ ok((await ftools()).sort().join(',')==='Height,LMP,Weight,local_examination,management_plan','no specialty set: every shortcut shows: '+(await ftools()).join(','));
+ await ev(`OPDEMR._state().writeOn=false;1`);
+ await click('#smdOpdEmr [data-oe-act="tab:profile"]'); await click('#smdOpdEmr [data-oe-act="tab:assess"]');
+ ok(await until(`!document.querySelector('#smdOpdEmr .oe-ftool')&&!document.querySelector('#smdOpdEmr .oe-fab')`),'read-only consult: no tool buttons and no floating button');
+ await ev(`OPDEMR.close();localStorage.removeItem('smd_my_specialty');1`);
 
  // Flag off: no Specialty tab, no Home tile.
  await ev(`SMD_KITS_FLAGS.set('smd_specialty_kits',false);1`);

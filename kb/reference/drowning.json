@@ -1,6 +1,7 @@
 {
   "id": "drowning",
   "name": "Drowning",
+  "hyTerms": ["respiratory impairment from submersion","near-drowning","hypoxaemia","hypercapnia","acidosis","pulmonary surfactant","alveolar-capillary membrane","atelectasis","ventilation-perfusion mismatch","non-cardiogenic pulmonary oedema","acute respiratory distress syndrome","hypoxic-ischaemic damage","airway and breathing","rescue breathing","high-flow oxygen","positive end-expiratory pressure","lung-protective strategy","extracorporeal membrane oxygenation","cervical spine injury","cervical spine precautions","Core temperature measurement","Arterial blood gas","Capillary glucose","hypothermia","rewarming","delayed respiratory deterioration","ventilatory support","Cardiac arrest","Prophylactic antibiotics","circulation-first"],
   "aliases": [
     "submersion injury",
     "near-drowning",
@@ -105,6 +106,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of drowning."
+    },
+    {
+      "id": "drowning-drowning-submersion-injury-total-management-aha-2024-erc-wms",
+      "title": "Drowning & Submersion Injury Total Management (AHA 2024 / ERC / WMS)",
+      "page": "/kb/pathways/drowning-submersion-injury-total-management-aha-2024-erc-wms.html"
     }
   ],
   "tables": [
@@ -456,6 +462,26 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "drowning-fig1",
+      "type": "image",
+      "title": "Pulmonary Pathophysiology of Drowning",
+      "src": "v1/kb/media/drowning-fig1.webp",
+      "alt": "Medical illustration of fluid-filled lungs and a microscopic alveolus showing surfactant washout, alveolar oedema, alveolar collapse, and congested pulmonary capillaries.",
+      "caption": "Gross lung flooding and alveolar diagram showing surfactant washout, oedema, and collapse. Illustration: StewardMD original.",
+      "ar": 1.3333
+    },
+    {
+      "id": "drowning-fig2",
+      "type": "image",
+      "title": "Pulmonary Oedema After Drowning",
+      "src": "v1/kb/media/drowning-fig2.webp",
+      "alt": "Frontal chest radiograph with arrows marking diffuse bilateral perihilar alveolar opacities and normal sized cardiac silhouette.",
+      "caption": "Chest radiograph showing diffuse bilateral pulmonary oedema with normal cardiac silhouette. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

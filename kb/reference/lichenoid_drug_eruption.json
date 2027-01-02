@@ -1,6 +1,7 @@
 {
   "id": "lichenoid_drug_eruption",
   "name": "Lichenoid drug eruption",
+  "hyTerms": ["hapten","latent period of weeks to months","Wickham striae","violaceous flat-topped papules","post-inflammatory hyperpigmentation","parakeratosis","perivascular infiltrate","eosinophils","antimalarials","immune checkpoint inhibitors","gold","Photodistributed drug eruption","sun-exposed sites","graft-versus-host disease","Subacute cutaneous lupus erythematosus","Pityriasis rosea","Patch testing","photoprotection","re-exposure","erythrodermic"],
   "aliases": [
     "drug-induced lichen planus",
     "lichenoid drug reaction",
@@ -107,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of lichenoid drug eruption."
+    },
+    {
+      "id": "lichenoid_drug_eruption-lichen-planus-pemphigoides-lpp-lichenoid-drug-eruption-lde-total-management-bad-aad-eadv",
+      "title": "Lichen Planus Pemphigoides (LPP) & Lichenoid Drug Eruption (LDE) Total Management (BAD / AAD / EADV)",
+      "page": "/kb/pathways/lichen-planus-pemphigoides-lpp-lichenoid-drug-eruption-lde-total-management-bad-aad-eadv.html"
     }
   ],
   "tables": [
@@ -476,6 +482,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "lichenoid-drug-eruption-fig1",
+      "type": "image",
+      "title": "Lichenoid Drug Eruption Histopathology",
+      "src": "v1/kb/media/lichenoid-drug-eruption-fig1.webp",
+      "alt": "Diagram of trunk violaceous plaques alongside a histological cross section showing parakeratosis, apoptotic necrotic keratinocytes, and infiltrating dermal eosinophils.",
+      "caption": "Illustration of violaceous trunk plaques and skin section showing parakeratosis and dermal eosinophils. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

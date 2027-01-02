@@ -1,6 +1,7 @@
 {
   "id": "anterior_uveitis",
   "name": "Anterior uveitis",
+  "hyTerms": ["iris and ciliary body","blood-aqueous barrier","cells and flare","HLA-B27","posterior synechiae","peripheral anterior synechiae","circumcorneal (ciliary) injection","photophobia","miotic","hypopyon","Keratic precipitates","granulomatous or non-granulomatous","ankylosing spondylitis","reactive arthritis","inflammatory bowel disease","psoriatic arthritis","topical corticosteroids","cycloplegic/mydriatic drops","ciliary spasm","macular oedema","Intraocular pressure measurement","secondary glaucoma","Dilated fundus examination","Endophthalmitis","Acute angle-closure glaucoma","steroid-induced pressure rise"],
   "aliases": [
     "iritis",
     "iridocyclitis",
@@ -55,7 +56,8 @@
     ],
     "references": [
       "Parsons' Diseases of the Eye",
-      "Kanski's Clinical Ophthalmology"
+      "Kanski's Clinical Ophthalmology",
+      "Ramanan AV, et al. Adalimumab plus methotrexate for uveitis in juvenile idiopathic arthritis. N Engl J Med 2017;376:1637-1646"
     ],
     "crossLinks": [],
     "management": [
@@ -63,7 +65,7 @@
       "Cycloplegic/mydriatic drops to relieve ciliary spasm and pain and to prevent or break posterior synechiae",
       "Monitor intraocular pressure and treat secondary ocular hypertension or glaucoma, including steroid-induced pressure rise",
       "Identify and treat any underlying systemic association (HLA-B27-related spondyloarthropathy, inflammatory bowel disease) or infective cause",
-      "Escalate refractory, chronic or bilateral disease to systemic corticosteroids and steroid-sparing immunosuppression or biologic therapy under specialist care",
+      "Escalate refractory, chronic or bilateral disease to systemic corticosteroids and steroid-sparing immunosuppression or biologic therapy under specialist care; in juvenile idiopathic arthritis-associated uveitis not controlled on methotrexate, adding adalimumab cut treatment failure from 57% to 23% in the SYCAMORE trial, at the cost of more adverse events",
       "Surveillance for sight-threatening complications including cataract and macular oedema, with prompt ophthalmology referral for recurrent disease"
     ]
   },
@@ -105,6 +107,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of anterior uveitis."
+    },
+    {
+      "id": "anterior_uveitis-anterior-uveitis-total-management-aao-sun-aios",
+      "title": "Anterior Uveitis Total Management (AAO / SUN / AIOS)",
+      "page": "/kb/pathways/anterior-uveitis-total-management-aao-sun-aios.html"
     }
   ],
   "tables": [
@@ -152,11 +159,6 @@
       "id": "c1",
       "label": "Parsons' Diseases of the Eye / Kanski Clinical Ophthalmology",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 315-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -1023,6 +1025,26 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "anterior-uveitis-fig1",
+      "type": "image",
+      "title": "Anterior Uveitis Clinical Findings",
+      "src": "v1/kb/media/anterior-uveitis-fig1.webp",
+      "alt": "Illustration of anterior uveitis displaying limbal ciliary injection, endothelial keratic precipitates, iris adherence to lens causing posterior synechiae, and settled leukocyte layering forming an anterior chamber hypopyon.",
+      "caption": "Anterior segment diagram showing ciliary injection, keratic precipitates, posterior synechiae, and hypopyon. Illustration: StewardMD original.",
+      "ar": 1.3333
+    },
+    {
+      "id": "anterior-uveitis-fig2",
+      "type": "image",
+      "title": "Anterior Uveitis Findings",
+      "src": "v1/kb/media/anterior-uveitis-fig2.webp",
+      "alt": "Slit lamp eye photo showing keratic precipitates, anterior chamber cells and layered hypopyon",
+      "caption": "Inflamed eye showing keratic precipitates and hypopyon. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

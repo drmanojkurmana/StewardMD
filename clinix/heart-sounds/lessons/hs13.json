@@ -1,0 +1,172 @@
+{
+ "id": "hs13",
+ "code": "HS13",
+ "title": "Mitral Valve Prolapse: Mid-Systolic Click",
+ "short": "MVP",
+ "name": "Mitral valve prolapse click",
+ "category": "valve",
+ "timing": "Mid-to-late systolic click, often with late systolic murmur",
+ "pitch": "Click high and sharp; murmur blowing",
+ "character": "Click then late systolic murmur",
+ "best_site": "Apex",
+ "position": "Supine, then standing",
+ "stethoscope": "Diaphragm",
+ "radiates_to": "Axilla if MR present",
+ "maneuvers": [
+  "Standing/Valsalva: click earlier, murmur longer",
+  "Squatting: click later, murmur shorter"
+ ],
+ "causes": [],
+ "compare_with": null,
+ "key_points": [
+  "Floppy mitral leaflet bulges into left atrium.",
+  "Mid-systolic click + late systolic murmur, apex.",
+  "Standing: click earlier, murmur longer.",
+  "Squatting: click later, murmur shorter."
+ ],
+ "key_points_easy": [
+  "Floppy mitral leaflet bulges into left atrium.",
+  "Mid-systolic click + late systolic murmur, apex.",
+  "Standing: click earlier, murmur longer.",
+  "Squatting: click later, murmur shorter."
+ ],
+ "listen_for": "Mid-systolic click + late systolic murmur, apex.",
+ "steps": [
+  {
+   "id": "s01",
+   "type": "text",
+   "title": "What it is",
+   "repeat": false,
+   "body": "In mitral valve prolapse, one or both mitral leaflets are floppy and bulge backward into the left atrium during systole. When the leaflet suddenly tightens, it makes a sharp click in mid-systole. If blood also leaks backward, a late systolic murmur follows the click, from the click to S2.",
+   "body_easy": "In mitral valve prolapse, one or both mitral leaflets are floppy and bulge backward into the left atrium during systole. When the leaflet suddenly tightens, it makes a sharp click in mid-systole. If blood also leaks backward, a late systolic murmur follows the click, from the click to S2.",
+   "sentences": [
+    "In mitral valve prolapse, one or both mitral leaflets are floppy and bulge backward into the left atrium during systole.",
+    "When the leaflet suddenly tightens, it makes a sharp click in mid-systole.",
+    "If blood also leaks backward, a late systolic murmur follows the click, from the click to S2."
+   ],
+   "sentences_easy": [
+    "In mitral valve prolapse, one or both mitral leaflets are floppy and bulge backward into the left atrium during systole.",
+    "When the leaflet suddenly tightens, it makes a sharp click in mid-systole.",
+    "If blood also leaks backward, a late systolic murmur follows the click, from the click to S2."
+   ]
+  },
+  {
+   "id": "s02",
+   "type": "audio",
+   "title": "Listen 1",
+   "repeat": false,
+   "cue": "Mitral valve prolapse with regurgitation.",
+   "cue_easy": "Mitral valve prolapse with regurgitation.",
+   "listen_for": "Systolic murmur at the apex; listen for the click before it.",
+   "listen_for_easy": "Systolic murmur at the apex; listen for the click before it.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs13/clip_01.mp4",
+    "dur": 16.27,
+    "peaks": "0112311b9633323921122475ba4542366ard7432214511111221112211232111222222284312212221222343882232343hp873222211111111122111121221112111212222gg843222111112544564443423ip9742122212111222112211222211122211121222221213g9754322111113455846364443zy9423222121121212211111332432222223422223442644245432222335326865466554tm645422222111112221232212224323343b83243d7644422112113356a78444455ara53236123311111212223221212122212222223232425346122222123656578543335xm76232511212221111111222122121321212b963232222222222737346322229b8623861211132211111222111221111222324e793423212111126b5b35432238k96621113111111212223211111122222218d6630000000000000000000000000000000022212312b6623328921122475b94532365hra6432215311111211112211322111212222384312222222222342872332343mp673222211111111222111121221111111212224g7833221111112544564343434np9621122122111222112212222211222211121222221224g7744221111114455846464444zo7423222121122212111111333431222234322233442644253422223245365854656554tg645222222111112121232222244333433b52346d7644422122113466a58443455mra4225622321111121222321121212221222223323244536512222113363657843323bxe75233511212221111111221222122311225b76323222222222472734632223b98532841211131211112222111221112222327e893423212111129bbb4542223gk8641111311111121222321111112222221bd65300000000000000000000000000000000",
+    "markers": [],
+    "credit": "vet",
+    "looped": true
+   }
+  },
+  {
+   "id": "s03",
+   "type": "text",
+   "title": "What you hear",
+   "repeat": false,
+   "body": "Listen at the apex: lub, click, shhh, dub. The click is high-pitched and very short. The murmur after it is blowing, like mitral regurgitation, but it starts late, not at S1. Standing or Valsalva makes the ventricle smaller, so prolapse happens earlier: the click moves closer to S1 and the murmur becomes longer. Squatting does the opposite.",
+   "body_easy": "Listen at the apex: lub, click, shhh, dub. The click is high-pitched and very short. The murmur after it is blowing, like mitral regurgitation, but it starts late, not at S1. Standing or Valsalva makes the ventricle smaller, so prolapse happens earlier: the click moves closer to S1 and the murmur becomes longer. Squatting does the opposite.",
+   "sentences": [
+    "Listen at the apex: lub, click, shhh, dub.",
+    "The click is high-pitched and very short.",
+    "The murmur after it is blowing, like mitral regurgitation, but it starts late, not at S1.",
+    "Standing or Valsalva makes the ventricle smaller, so prolapse happens earlier: the click moves closer to S1 and the murmur becomes longer.",
+    "Squatting does the opposite."
+   ],
+   "sentences_easy": [
+    "Listen at the apex: lub, click, shhh, dub.",
+    "The click is high-pitched and very short.",
+    "The murmur after it is blowing, like mitral regurgitation, but it starts late, not at S1.",
+    "Standing or Valsalva makes the ventricle smaller, so prolapse happens earlier: the click moves closer to S1 and the murmur becomes longer.",
+    "Squatting does the opposite."
+   ]
+  },
+  {
+   "id": "s04",
+   "type": "audio",
+   "title": "Listen 2",
+   "repeat": false,
+   "cue": "MVP with MR, another recording.",
+   "cue_easy": "MVP with MR, another recording.",
+   "listen_for": "Late systolic murmur after the click.",
+   "listen_for_easy": "Late systolic murmur after the click.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs13/clip_02.mp4",
+    "dur": 15.38,
+    "peaks": "01223233222233332233433322227a57egjnprrsvqrusssrqopnmmmoihd74563576hb933333222333433354cghkknmppsprnqsnqnmkihhb5444342333433343233233433333333a97himpoqstqwsuvvuursrpmkifda433323343333346223333343333233343343549gjjmottwvvsstxywwttrmmmljpd444333334432336938a7432332ac9egmoooqstsruqqopnllkjkjg93332323333333332222233326a8ceijmqosrsrqrtsqnonjjihe653334333443333323355523433333432354334234432432332223323333324533234332777fjknpprprrssvvtssrpmmmjljjc54235243343533334mm3343323433323233676cfgjmlnqqqprqqsponolkkijfd7444433334gc324444443353433335444455968ghgilpusvvqsussutrszrnmnjf64333334370000000000000000000000000000000011223233222223332233423332227a67cfjlprrsvqrtusssqppnmmmoiid96463575hcb333332223324333558ggkknnnpsqrpqsopqmljhhb54344433334323343332233433333336a6hiknppstqtwuvvuussrpmmjhda433323334333246323323343233233343344458dijmottvwvvstwywwvtrpmmllpja44332334432236932a94333335c9demmoopsttrupqppnllkkjkgb5332232333333332222233323a9aefimqosrsrqrtsqnonjjihf753434333443333323355533433333242354334334343442332223323333332533223432377djimplqrrrsquwussrpmmmjllje742354433425433348m7243323433323233476bfgimlloqqprqqsqpoollkjjfe7444443333gd333444343353343335444435978ehgikmuqsvqsuusustszrlnnjg654333334740000000000000000000000000000000",
+    "markers": [],
+    "credit": "vet",
+    "looped": true
+   }
+  },
+  {
+   "id": "s05",
+   "type": "audio",
+   "title": "Listen 3",
+   "repeat": false,
+   "cue": "Late systolic murmur at the apex (manikin example).",
+   "cue_easy": "Late systolic murmur at the apex (manikin example).",
+   "listen_for": "Murmur starts in mid-systole, not at S1.",
+   "listen_for_easy": "Murmur starts in mid-systole, not at S1.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs13/clip_03.mp4",
+    "dur": 15,
+    "peaks": "02efcfeeb97898755444659acfdbeeicfbfljufoiiflkdf89sbcaa96545544444569encbfaba986534466543487bedcfdfeccagesgldibffieb8u8b9988756437875797pgcebbb977664533444398ccfafegdebbddskfkhceghbc9oacb97556644433433577odbe8aa9976653454454888beccfidbcbcenobnhdbgfef9ribda9877535443778pfcfeccb9865454agjhd78cbifcflggfdejjuhqejcigdgeezeibaba984445644586nrcadegea854566435545abcfaaegjefdbfdqdmfhbgeffaavchea85654444345898rffdefca763445557645a9afcadchdeecdbscmeiceid9fasedfbd95673444bdca7rffeegg866543444554498bbeaddhecbcddrpbngedhcaebyacgb734444333454789qeecggdb954764443344aigfebeegfdecdedpbkehdeced9wwfida86975446554787qbccddea735443454544598deccechcbccccqcobfcgdch8bucha8676754444779c9rfbcefb743444445643496bfddeegfcccebrdmegdheccg9uacfa64434443433679rddccfb765457733434496addadegedbcdbqhemgbdgebg9waehc954544544345766seedeeg96443333efd83989bdbfdgdbdccdrpcoffdic9g9tecfa75344245655768seebccdb7554565388347879fc9dfgacbdedrclcfbfbcf9ax9e8775454333544567jrddcde96664445544343a7bfbbdbfedcbdbpcmcgbffdgf8v8eca54434434433667qfdccc8534444454233396aedbddhfddbdbqgfngdcgdafaxaef964444345645787rcceh7797465576676358799eaedhdcbcdcqnamfebgmon9wdaf9754444458a85678sddbabc87655343233348bbbgacdiecdgddfqamegbecbg8asdea8334343333543",
+    "markers": [],
+    "credit": "hls",
+    "looped": false
+   }
+  },
+  {
+   "id": "s06",
+   "type": "text",
+   "title": "Remember",
+   "repeat": false,
+   "body": "Remember: MVP = mid-systolic click plus late systolic murmur at apex. Click moves earlier on standing.",
+   "body_easy": "Remember: MVP = mid-systolic click plus late systolic murmur at apex. Click moves earlier on standing.",
+   "sentences": [
+    "Remember: MVP = mid-systolic click plus late systolic murmur at apex.",
+    "Click moves earlier on standing."
+   ],
+   "sentences_easy": [
+    "Remember: MVP = mid-systolic click plus late systolic murmur at apex.",
+    "Click moves earlier on standing."
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "question": "The click in MVP occurs in:",
+   "options": [
+    "Early diastole",
+    "Mid-systole",
+    "Late diastole",
+    "At S2"
+   ],
+   "answer_index": 1,
+   "answer": "Mid-systole",
+   "explanation": "Mid-to-late systolic click."
+  },
+  {
+   "question": "On standing, the MVP click:",
+   "options": [
+    "Moves later",
+    "Moves earlier, murmur longer",
+    "Disappears always",
+    "Becomes diastolic"
+   ],
+   "answer_index": 1,
+   "answer": "Moves earlier, murmur longer",
+   "explanation": "Smaller LV, earlier prolapse."
+  }
+ ]
+}

@@ -13,7 +13,7 @@
  */
 import * as repo from "./_updates_repo.js";
 import { summarizeDocument, diffDocument } from "./_summarize.js";
-import { clean, sha256hex, itemHashInput, parseRss, keepItem, tidyFeedTitle } from "./_updates_util.js";
+import { clean, sha256hex, itemHashInput, parseRss, keepItem, tidyFeedTitle, teaser } from "./_updates_util.js";
 import { fetchLitApi } from "./_litapi.js";
 import { fetchPubMed } from "./_pubmed.js";
 import { fetchOpenFdaApprovals } from "./_openfda.js";
@@ -47,7 +47,7 @@ async function storeSummary(env, source, item, docKey, hash, mode) {
   const res = await summarizeDocument(env, Object.assign(metaFor(source, item, excerpt), { search }));
   if (!res.ok) return { ai: true, ok: false, error: res.error };
   const d = res.data;
-  const body = (d.summary || "").slice(0, 240);
+  const body = teaser(d.summary || "", 240);   // plain-text card preview, never cut mid-word
   const summary_json = JSON.stringify(d);
   const base = {
     doc_key: docKey, source_id: source.id, type: source.type, organization: d.organization || source.name,

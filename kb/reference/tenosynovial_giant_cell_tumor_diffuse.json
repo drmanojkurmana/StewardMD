@@ -1,6 +1,7 @@
 {
   "id": "tenosynovial_giant_cell_tumor_diffuse",
   "name": "Diffuse-type tenosynovial giant cell tumour",
+  "hyTerms": ["CSF1 gene","COL6A3-CSF1 fusion","colony-stimulating factor 1","CSF1 receptor","landscape effect","haemosiderin deposition","blooming artefact","pigmented villonodular synovitis","haemorrhagic or brownish effusions","mononuclear cells","multinucleated osteoclast-type giant cells","foamy macrophages","Surgical synovectomy","CSF1R-targeted therapy","CSF1 rearrangement","Imatinib","pexidartinib","drug-induced liver injury","arthroplasty","Adjuvant radiotherapy","high-grade sarcoma","Synovial chondromatosis","Haemophilic arthropathy","Synovial sarcoma","knee and hip"],
   "aliases": [
     "pigmented villonodular synovitis",
     "PVNS",
@@ -55,7 +56,9 @@
     ],
     "references": [
       "WHO Classification of Tumours: Soft Tissue and Bone Tumours",
-      "Enzinger and Weiss's Soft Tissue Tumors"
+      "Enzinger and Weiss's Soft Tissue Tumors",
+      "MOTION trial and FDA approval of vimseltinib (Feb 2025)",
+      "FDA Novel Drug Approvals for 2026: pimicotinib for symptomatic tenosynovial giant cell tumour where surgery risks serious disability, approved Nov 2026"
     ],
     "crossLinks": [],
     "management": [
@@ -65,7 +68,7 @@
       "Adjuvant radiotherapy reduces local recurrence but is generally reserved for recurrent or incompletely resectable disease rather than used routinely, because of the risk of joint fibrosis and secondary malignancy.",
       "For recurrent or unresectable disease, CSF1 receptor targeted systemic therapy is the option, since TGCT biology is driven by CSF1 overexpression recruiting CSF1 receptor bearing macrophages.",
       "Imatinib, a multi-kinase inhibitor with activity against the CSF1 receptor, produces disease stabilisation in a majority of patients but appears less effective in diffuse-type tumours with a malignant component.",
-      "More potent CSF1 receptor inhibitors such as pexidartinib have shown meaningful response rates in diffuse-type TGCT, though evidence in metastatic disease specifically remains limited.",
+      "More potent CSF1 receptor inhibitors have shown meaningful response rates in diffuse-type TGCT: pexidartinib, and vimseltinib, which was FDA approved in Feb 2025 for symptomatic TGCT when surgery would worsen function (MOTION: 40% response versus 0% with placebo), though evidence in metastatic disease specifically remains limited; pimicotinib was added in Nov 2026 for symptomatic TGCT where surgery risks serious disability.",
       "CSF1 receptor inhibitors carry a serious, potentially fatal drug-induced liver injury risk, so liver function must be monitored closely during therapy with this drug class.",
       "If a malignant component is identified (increased mitotic count, nuclear dysmorphism, or metastasis), manage as a high-grade sarcoma with complete surgical resection as the backbone of treatment, since malignant TGCT can metastasise to lung or lymph nodes.",
       "Long-term surveillance, typically with MRI, is appropriate given the high recurrence rate of diffuse-type disease after surgery.",
@@ -113,6 +116,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of diffuse-type tenosynovial giant cell tumour."
+    },
+    {
+      "id": "tenosynovial_giant_cell_tumor_diffuse-synovial-chondromatosis-pvns-total-management-aaos-nccn-soft-tissue",
+      "title": "Synovial Chondromatosis & PVNS Total Management (AAOS / NCCN Soft Tissue)",
+      "page": "/kb/pathways/synovial-chondromatosis-pvns-total-management-aaos-nccn-soft-tissue.html"
     }
   ],
   "tables": [
@@ -464,7 +472,7 @@
           "cite": "c1"
         },
         {
-          "parameter": "Pexidartinib",
+          "parameter": "Pexidartinib or vimseltinib",
           "cells": [
             {
               "text": "More potent CSF1 receptor inhibitor; meaningful responses in diffuse disease"

@@ -1,0 +1,177 @@
+{
+ "id": "ne3-what-eeg-shows",
+ "unit": "ne3",
+ "level": "mbbs",
+ "minutes": 5,
+ "review": {
+  "status": "ai_drafted",
+  "verify": [
+   "Scalp EEG sums postsynaptic potentials from aligned cortical pyramidal neurons, not single action potentials."
+  ]
+ },
+ "competencies": [],
+ "title": {
+  "en": "What an EEG actually records",
+  "hi": "EEG असल में क्या रिकॉर्ड करता है"
+ },
+ "idea": {
+  "en": "Scalp EEG measures the tiny voltage sum of millions of cortical neurons working together. It shows brain state and timing, rarely the exact cause.",
+  "hi": "scalp EEG लाखों cortical neurons के एक साथ काम करने का हल्का voltage जोड़ मापता है। यह दिमाग की स्थिति और समय बताता है, अक्सर सटीक कारण नहीं।"
+ },
+ "see": {
+  "diagram": "diagrams/ne3-what-eeg-shows.svg",
+  "w": 320,
+  "h": 300,
+  "alt": {
+   "en": "Cross-section of scalp, skull, dura and cortical gyrus showing aligned pyramidal neurons under a 10-20 electrode.",
+   "hi": "खोपड़ी, हड्डी और cortex के मोड़ का काट जहाँ एक 10-20 electrode के नीचे pyramidal neurons कतार में हैं।"
+  },
+  "caption": {
+   "en": "Odd electrode numbers sit on the left, even on the right, and z on the midline.",
+   "hi": "विषम नंबर के electrodes बाईं ओर, सम दाईं ओर और z मध्य रेखा पर होते हैं।"
+  },
+  "credit": "Original drawing, Neûron (MAIKNOWLEDGE LLP)",
+  "hotspots": [
+   {
+    "x": 0.4,
+    "y": 0.22,
+    "label": {
+     "en": "Scalp electrode",
+     "hi": "Scalp electrode"
+    },
+    "note": {
+     "en": "Measures voltage differences in microvolts after passing through bone and skin.",
+     "hi": "हड्डी और त्वचा से गुज़रकर आए microvolt स्तर के voltage का अंतर मापता है।"
+    }
+   },
+   {
+    "x": 0.5,
+    "y": 0.6,
+    "label": {
+     "en": "Pyramidal cortex",
+     "hi": "Pyramidal cortex"
+    },
+    "note": {
+     "en": "Synchronous postsynaptic potentials create the wave seen on screen.",
+     "hi": "एक साथ चलने वाले postsynaptic potentials स्क्रीन की तरंग बनाते हैं।"
+    }
+   },
+   {
+    "x": 0.82,
+    "y": 0.9,
+    "label": {
+     "en": "Deep structures",
+     "hi": "गहरे हिस्से"
+    },
+    "note": {
+     "en": "Signals from deep nuclei or small patches fade before reaching the scalp.",
+     "hi": "गहरे हिस्सों या बहुत छोटे क्षेत्र के संकेत खोपड़ी तक पहुँचने से पहले कमज़ोर पड़ जाते हैं।"
+    }
+   }
+  ]
+ },
+ "why": {
+  "steps": [
+   {
+    "en": "Electrodes sit according to the 10-20 system: odd numbers on the patient's left (F3, T3, O1), even on the right (F4, T4, O2), and z down the centre.",
+    "hi": "10-20 प्रणाली में विषम नंबर मरीज़ के बाईं ओर (F3, T3, O1), सम दाईं ओर (F4, T4, O2) और z बीच में होते हैं।"
+   },
+   {
+    "en": "The pen or trace draws negative polarity upwards by convention. Every channel subtracts two inputs to reject shared room noise.",
+    "hi": "परंपरा से negative तरंग ऊपर की ओर खींची जाती है। हर channel दो बिंदुओं का अंतर लेता है ताकि कमरे का शोर घट सके।"
+   },
+   {
+    "en": "Group waves by speed: delta below 4 Hz, theta 4 to 7 Hz, alpha 8 to 12 Hz, and beta above 13 Hz.",
+    "hi": "तरंगों को गति से पहचानें: delta 4 Hz से कम, theta 4 से 7 Hz, alpha 8 से 12 Hz और beta 13 Hz से अधिक।"
+   },
+   {
+    "en": "Slowing tells you cortex is impaired (diffuse encephalopathy or a focal lesion), not whether the cause is infection, low sodium or tumour.",
+    "hi": "धीमापन यह बताता है कि cortex सुस्त है (फैला हुआ या एक जगह), पर कारण संक्रमण है, कम sodium या ट्यूमर, यह अकेले नहीं बताता।"
+   }
+  ],
+  "analogy": {
+   "en": "Recording scalp EEG is like listening outside a cricket stadium. You hear the crowd roar together, not one person speaking.",
+   "hi": "scalp EEG स्टेडियम के बाहर खड़े होकर सुनने जैसा है। आपको पूरी भीड़ की एक साथ आवाज़ सुनाई देती है, एक व्यक्ति की नहीं।"
+  }
+ },
+ "spot": [
+  {
+   "en": "Diffuse theta-delta slowing with lost alpha means encephalopathy from many possible causes; always check the chart.",
+   "hi": "alpha के जाने के साथ पूरे सिर का theta-delta धीमापन कई कारणों से encephalopathy हो सकता है; हमेशा चार्ट देखें।"
+  },
+  {
+   "en": "A small deep seizure focus can leave a scalp EEG looking completely normal.",
+   "hi": "दिमाग के भीतर बहुत छोटा दौरा केंद्र होने पर भी scalp EEG सामान्य दिख सकता है।"
+  }
+ ],
+ "todo": [
+  {
+   "en": "Open patient 12 (diffuse slowing) and patient 15 (focal slowing) and read which side holds the even electrode numbers.",
+   "hi": "मरीज़ 12 (diffuse धीमापन) और 15 (focal धीमापन) खोलें और देखें कि सम नंबर किस ओर हैं।"
+  }
+ ],
+ "remember": {
+  "en": "Delta <4, theta 4 to 7, alpha 8 to 12, beta >13 Hz. Odd is left, even is right.",
+  "hi": "delta <4, theta 4 से 7, alpha 8 से 12, beta >13 Hz। विषम बायाँ, सम दायाँ।"
+ },
+ "check": [
+  {
+   "q": {
+    "en": "Where does electrode T4 sit on the patient's head?",
+    "hi": "T4 electrode मरीज़ के सिर पर कहाँ होता है?"
+   },
+   "o": [
+    {
+     "en": "Right mid-temporal region",
+     "hi": "दायाँ मध्य temporal भाग"
+    },
+    {
+     "en": "Left mid-temporal region",
+     "hi": "बायाँ मध्य temporal भाग"
+    },
+    {
+     "en": "Occipital midline",
+     "hi": "पिछली मध्य रेखा"
+    }
+   ],
+   "a": 0,
+   "why": {
+    "en": "Even numbers mark the patient's right side, and T marks the temporal strip.",
+    "hi": "सम संख्या मरीज़ की दाईं ओर और T temporal क्षेत्र बताता है।"
+   }
+  },
+  {
+   "q": {
+    "en": "A drowsy patient has continuous diffuse 2 Hz delta and no alpha rhythm. What does that prove?",
+    "hi": "सुस्त मरीज़ में पूरे सिर पर लगातार 2 Hz delta है और alpha नहीं है। यह क्या साबित करता है?"
+   },
+   "o": [
+    {
+     "en": "Certain hepatic failure",
+     "hi": "पक्का लिवर फेल होना"
+    },
+    {
+     "en": "Non-specific diffuse cerebral dysfunction requiring clinical correlation",
+     "hi": "गैर-विशिष्ट diffuse दिमागी सुस्ती जिसके लिए क्लीनिकल कारण खोजना ज़रूरी है"
+    },
+    {
+     "en": "Normal awake state",
+     "hi": "सामान्य जागृत अवस्था"
+    }
+   ],
+   "a": 1,
+   "why": {
+    "en": "Diffuse slowing shows severity of brain dysfunction rather than naming a single disease.",
+    "hi": "फैला धीमापन गड़बड़ी की गंभीरता बताता है, किसी एक बीमारी का पक्का नाम नहीं।"
+   }
+  }
+ ],
+ "test": {
+  "clinic": "eeg"
+ },
+ "glossary": [],
+ "sources": [
+  "Normal EEG Waveforms. StatPearls, NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK539805/",
+  "Electroencephalography (EEG): An Introductory Text and Atlas. AES, NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK390349/"
+ ]
+}

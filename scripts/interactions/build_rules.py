@@ -54,7 +54,7 @@ def _auto_duplicate_rules(curated_dup_tags):
             "subjects": [{"kind": "class", "value": slug}],
             "severity": "monitor",
             "mechanism": "Two or more medicines from the same pharmacologic class (" + cname + ").",
-            "effect": "Possible therapeutic duplication — additive effect and adverse-effect risk without added benefit.",
+            "effect": "Possible therapeutic duplication: additive effect and adverse-effect risk without added benefit.",
             "action": "Confirm the overlap is intended (e.g. cross-titration); otherwise consolidate to a single agent.",
             "monitoring": "Review the indication for each same-class medicine.",
             "sourceId": "rxnorm-rxclass",

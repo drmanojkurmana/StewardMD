@@ -1,6 +1,7 @@
 {
   "id": "alexander_adult",
   "name": "Adult-onset Alexander disease (GFAP)",
+  "hyTerms": ["GFAP","glial fibrillary acidic protein","Rosenthal fibres","astrocytopathy","medulla oblongata","upper cervical spinal cord","tadpole-like appearance","palatal myoclonus","dysarthria","dysphagia","cerebellar ataxia","spasticity","de novo dominant GFAP variants","Multiple system atrophy","Multiple sclerosis","videofluoroscopy","Sleep study","non-invasive ventilation","gastrostomy feeding","Autonomic instability","central hypoventilation"],
   "aliases": [
     "Alexander disease type II",
     "GFAP-related astrocytopathy",
@@ -57,11 +58,12 @@
     ],
     "references": [
       "GeneReviews, University of Washington, Seattle",
-      "Bradley and Daroff's Neurology in Clinical Practice"
+      "Bradley and Daroff's Neurology in Clinical Practice",
+      "FDA Novel Drug Approvals for 2026: zilganersen for Alexander disease in paediatric and adult patients, approved Sep 2026"
     ],
     "crossLinks": [],
     "management": [
-      "No disease-modifying treatment exists; care is supportive and directed at the bulbar, cerebellar and autonomic features",
+      "The GFAP-lowering antisense oligonucleotide zilganersen was FDA approved for paediatric and adult Alexander disease in Sep 2026; otherwise care is supportive and directed at the bulbar, cerebellar and autonomic features",
       "Swallow assessment with dietary texture modification and gastrostomy feeding where aspiration risk is high",
       "Symptomatic treatment of palatal myoclonus, spasticity with antispasticity agents, and cerebellar symptoms",
       "Management of autonomic disturbance such as orthostatic intolerance and bladder dysfunction, and sleep-disordered breathing with non-invasive ventilation where indicated",
@@ -108,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of adult-onset alexander disease (gfap)."
+    },
+    {
+      "id": "alexander_adult-adult-onset-alexander-disease-gfap-total-management-genereviews",
+      "title": "Adult-Onset Alexander Disease (GFAP) Total Management (GeneReviews)",
+      "page": "/kb/pathways/adult-onset-alexander-disease-gfap-total-management-genereviews.html"
     }
   ],
   "tables": [
@@ -137,7 +144,7 @@
         ],
         [
           "Management Strategy",
-          "No disease-modifying treatment exists; care is supportive and directed at the bulbar, cerebellar and autonomic features",
+          "The GFAP-lowering antisense oligonucleotide zilganersen was FDA approved for paediatric and adult Alexander disease in Sep 2026; otherwise care is supportive and directed at the bulbar, cerebellar and autonomic features",
           "Core treatment modality"
         ],
         [

@@ -1,6 +1,7 @@
 {
   "id": "ischemic_colitis",
   "name": "Ischaemic colitis",
+  "hyTerms": ["watershed areas","low-flow (non-occlusive) event","submucosal haemorrhage","superficial ulceration","transmural (gangrenous) necrosis","fibrotic stricture","intestinal ischaemia","bloody or maroon stool","splenic flexure","rectosigmoid junction","dual blood supply","segmental bowel-wall thickening","colonoscopy","abrupt transition","bowel rest","intravenous fluids","isolated right colon","acute mesenteric ischaemia","Peritonism","rising lactate","gangrenous colitis","colonic stricture","vasoconstrictors","broad-spectrum antibiotics","surgical resection"],
   "aliases": [
     "colonic ischaemia",
     "colonic ischemia",
@@ -107,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of ischaemic colitis."
+    },
+    {
+      "id": "ischemic_colitis-ischaemic-colitis-total-management-acg-clinical-guideline-wses-ascrs",
+      "title": "Ischaemic Colitis Total Management (ACG Clinical Guideline / WSES / ASCRS)",
+      "page": "/kb/pathways/ischaemic-colitis-total-management-acg-clinical-guideline-wses-ascrs.html"
     }
   ],
   "tables": [
@@ -458,6 +464,20 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "ischemic-colitis-fig1",
+      "type": "image",
+      "title": "Histology of ischaemic colitis",
+      "src": "v1/kb/media/ischemic-colitis-fig1.webp",
+      "alt": "Pink and purple H and E stained section of colon wall with inflammation and necrotic mucosa.",
+      "caption": "A low-power H and E stained microscopy section shows inflamed colonic wall with congested vessels and a necrotic mucosal edge.",
+      "ar": 1.5,
+      "licence": "CC BY-SA 3.0",
+      "author": "Patho",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ischemic_colitis,_HE_1.jpg"
     }
   ]
 }

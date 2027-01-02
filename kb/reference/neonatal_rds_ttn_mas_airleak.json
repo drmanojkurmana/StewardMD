@@ -1,6 +1,7 @@
 {
   "id": "neonatal_rds_ttn_mas_airleak",
   "name": "Neonatal Respiratory Disorders: RDS, TTN, MAS and Air Leaks",
+  "hyTerms": ["Surfactant lowers alveolar tension","retained fluid","meconium plugs","ball valve","pulmonary pressures shunt right","Glass preterm thin","Hours meconium nitric","Gap 10 NO ECMO","Caffeine 90 95","Chest ground glass with gases","Pre post ductal saturations","Echo shunt with pressures","versus MAS by age and staining","PPHN versus cyanotic heart","hyperoxia test","Apnoea versus seizures","spells and EEG"],
   "aliases": [
     "RDS ground glass preterm",
     "Surfactant INSURE LISA",
@@ -35,5 +36,16 @@
       "Pre post ductal saturations",
       "Echo shunt with pressures"
     ]
-  }
+  },
+  "figures": [
+    {
+      "id": "neonatal-rds-ttn-mas-airleak-fig1",
+      "type": "image",
+      "title": "Neonatal RDS TTN MAS Radiographs",
+      "src": "v1/kb/media/neonatal-rds-ttn-mas-airleak-fig1.webp",
+      "alt": "Three neonatal chest radiographs labeled RDS with ground glass lungs, TTN with fissure fluid, and MAS with patchy aspiration.",
+      "caption": "Neonatal chest radiographs comparing RDS, TTN, and MAS findings. Illustration: StewardMD original.",
+      "ar": 1.3405
+    }
+  ]
 }

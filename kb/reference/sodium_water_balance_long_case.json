@@ -1,6 +1,7 @@
 {
   "id": "sodium_water_balance_long_case",
   "name": "Sodium Water Balance Long Case",
+  "hyTerms": ["fluids bolusing","thirsty","drugs","Turgor","pigmented","myelinolysis","8-10","hypertonic","Serum urine osmolality","cortisol TSH","Deprivation","pituitary imaging","Hypovolemic","euvolemic","hypervolemic","JVP","oedema","urine sodium","SIADH","adrenal","thyroid","Central","nephrogenic DI","desmopressin response"],
   "aliases": [
     "Confusion seizures falls drugs",
     "SIADH lung tumour euvolemic",
@@ -34,6 +35,28 @@
       "Serum urine osmolality with cortisol TSH",
       "Deprivation with lung pituitary imaging",
       "Endocrine with restrict correct plan"
+    ],
+    "management": [
+      "Severe symptomatic hyponatraemia: 3 percent saline 100 to 150 mL boluses to raise sodium by 4 to 6 mmol/L",
+      "Limit correction to 10 mmol/L in 24 hours (8 if high risk) to avoid osmotic demyelination",
+      "SIADH: fluid restriction, then urea or tolvaptan",
+      "Hypovolaemic: isotonic saline; hypervolaemic: fluid and salt restriction",
+      "Hypernatraemia: slow correction with free water",
+      "AVP deficiency: desmopressin"
+    ],
+    "references": [
+      "2014 European Clinical Practice Guideline on hyponatraemia"
     ]
-  }
+  },
+  "figures": [
+    {
+      "id": "sodium-water-balance-long-case-fig1",
+      "type": "image",
+      "title": "Renal Water Balance and Aquaporins",
+      "src": "v1/kb/media/sodium-water-balance-long-case-fig1.webp",
+      "alt": "Physiological illustration showing posterior pituitary, collecting duct principal cell with aquaporin channels, and hypertonic renal medullary interstitium.",
+      "caption": "Diagram illustrating posterior pituitary ADH regulation of collecting duct principal cell aquaporins. Illustration: StewardMD original.",
+      "ar": 1.3333
+    }
+  ]
 }

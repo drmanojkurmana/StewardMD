@@ -753,6 +753,24 @@ function checkDose(pack, order, clinical) {
   return out;
 }
 
+/**
+ * PURE. What in this order has no dose limit in the pack, in the words the prescriber reads. The pack holds limits for a
+ * handful of drugs, and checkDose returns nothing for the rest, insulin and morphine among them, which looks the same as
+ * a dose found within limits. [] only when every ingredient has one. Not a finding: no rule fired.
+ */
+function doseLimitsNotHeld(pack, order) {
+  const text = String(order.drugCode || order.drug || ""), drug = order.drug || text;
+  const parts = resolveComponents(text, pack);
+  const without = parts.filter((g) => !pack.doseLimits.get(g));
+  // "Something + paracetamol" with only the paracetamol recognised: the rest was not checked either.
+  const unread = parts.length > 0 && text.split("+").filter((p) => p.trim()).length > parts.length;
+  if (parts.length && !without.length && !unread) return [];
+  const partly = without.length < parts.length;
+  return [{ code: "DOSE_LIMIT_NOT_HELD", generics: without,
+    message: !partly ? `No dose limit held for ${drug}: dose not checked.`
+      : `No dose limit held for ${without.length ? without.join(", ") : "every ingredient"} in ${drug}: that part of the dose was not checked.` }];
+}
+
 /* Doses a day from the frequency as written, or null when it gives no count (PRN, blank, or not
  * understood). The same reading as parseFrequency() in functions/_wardsynq/mar-schedule.js, which
  * schedules the round; this file runs in the browser and cannot import that one, so
@@ -1061,6 +1079,6 @@ export {
   SEVERITY, SEVERITY_ORDER, DISPOSITION, NON_OVERRIDABLE_REACTIONS,
   SafetyEngine, SafetyEngineError,
   compileRulePack, emptyRulePack, defaultDisposition,
-  checkAllergies, checkInteractions, checkDose, checkRenal, checkSameDrug, checkPregnancyLactation, collapseDuplicateFindings, dosesPerDay,
+  checkAllergies, checkInteractions, checkDose, doseLimitsNotHeld, checkRenal, checkSameDrug, checkPregnancyLactation, collapseDuplicateFindings, dosesPerDay,
   resolveGeneric, resolveComponents, renalBand, isSevereReaction, satisfyRule, satisfyDuplicationRule, isDuplicationRule,
 };

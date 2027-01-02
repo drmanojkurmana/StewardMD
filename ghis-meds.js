@@ -259,7 +259,7 @@
     noPatient: "Select a Ward Sync patient first.",
     empty: "No medication history available for this patient.",
     failed: "Could not fetch medication history. Try again or add medicines manually.",
-    expired: "GHIS session expired — reconnect Ward Sync."
+    expired: "GHIS session expired: reconnect Ward Sync."
   };
   function errMessage(code) {
     if (code === "session_expired") return MSG.expired;
@@ -371,7 +371,7 @@
         top.appendChild(cb);
       }
       var tw = el("div", { cls: "gi-titlewrap" });
-      tw.appendChild(el("div", { cls: "gi-mapped", text: c.generic || "Not mapped — review" }));
+      tw.appendChild(el("div", { cls: "gi-mapped", text: c.generic || "Not mapped: review" }));
       // Original GHIS drug text (verbatim) — never the product code.
       tw.appendChild(el("div", { cls: "gi-orig", text: c.originalText || c.ingredientText || "" }));
       top.appendChild(tw);
@@ -388,8 +388,8 @@
       var dup = (_draft.dupInfo || []).find(function (d) { return d.candidate === c; });
       if (dup) {
         var dupText = dup.kind === "different-dose"
-          ? "Already in list at a different dose — choose merge, keep both, or replace."
-          : "Already in your list — choose merge, keep both, or replace.";
+          ? "Already in list at a different dose: choose merge, keep both, or replace."
+          : "Already in your list: choose merge, keep both, or replace.";
         card.appendChild(el("div", { cls: "gi-dup", text: dupText }));
         var mrow = el("div", { cls: "gi-merge-row" });
         ["Merge", "Keep both", "Replace"].forEach(function (lbl, i) {
@@ -501,7 +501,7 @@
     var css = ".gi-summary{font:700 12px var(--sans,system-ui);color:var(--ink,#1a1a1a);background:var(--paper,#f7f7f5);border:1px solid var(--line,#e5e5e0);border-radius:9px;padding:8px 11px;margin-bottom:8px;line-height:1.4}"
       + ".gi-rows{display:flex;flex-direction:column;gap:10px;padding-top:6px}"
       + ".gi-row{border:1px solid var(--line,#e5e5e0);border-radius:12px;padding:11px 12px;background:var(--panel,#fff)}"
-      + ".gi-row.gi-flagged{border-left:4px solid #c77700;background:#fffaf2}"
+      + ".gi-row.gi-flagged{background:#fffaf2}"
       + ".gi-top{display:flex;align-items:flex-start;gap:9px}"
       + ".gi-titlewrap{flex:1;min-width:0}"
       + ".gi-mapped{font:700 14px var(--sans,system-ui);color:var(--ink,#1a1a1a)}"

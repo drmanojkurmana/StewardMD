@@ -1,6 +1,7 @@
 {
   "id": "rhinoscleroma",
   "name": "Rhinoscleroma (Klebsiella rhinoscleromatis)",
+  "hyTerms": ["Klebsiella rhinoscleromatis","Gram-negative bacillus","foamy Mikulicz cells","Russell bodies","plasma cells","catarrhal","granulomatous (proliferative)","sclerotic (fibrotic)","Airway obstruction","fluoroquinolones","tetracyclines","Warthin-Starry","periodic acid-Schiff","Nasal endoscopy","Granulomatosis with polyangiitis","mucormycosis","leishmaniasis","poor sanitation","intracellular killing","Antimicrobial susceptibility testing","tracheostomy","endoscopic dilatation","encapsulated","Sarcoidosis"],
   "aliases": [
     "Klebsiella rhinoscleromatis infection",
     "scleroma",
@@ -107,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of rhinoscleroma (klebsiella rhinoscleromatis)."
+    },
+    {
+      "id": "rhinoscleroma-rhinoscleroma-klebsiella-rhinoscleromatis-total-management-who-idsa-ent-consensus",
+      "title": "Rhinoscleroma (Klebsiella rhinoscleromatis) Total Management (WHO / IDSA / ENT Consensus)",
+      "page": "/kb/pathways/rhinoscleroma-klebsiella-rhinoscleromatis-total-management-who-idsa-ent-consensus.html"
     }
   ],
   "tables": [
@@ -429,6 +435,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "rhinoscleroma-fig1",
+      "type": "image",
+      "title": "Rhinoscleroma Nasal Pathology",
+      "src": "v1/kb/media/rhinoscleroma-fig1.webp",
+      "alt": "Sagittal anatomical cross section of head showing nodular Hebra nose mass and nasal stenosis beside histopathology showing foamy Mikulicz cells with intracellular Klebsiella bacilli and Russell bodies in plasma cells.",
+      "caption": "Sagittal head cross section and histology showing nasal mass and Mikulicz cells. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

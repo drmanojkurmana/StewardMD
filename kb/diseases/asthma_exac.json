@@ -1,6 +1,7 @@
 {
   "id": "asthma_exac",
   "name": "Asthma exacerbation",
+  "hyTerms": ["airway hyperresponsiveness","eosinophilic","acute bronchospasm","airway smooth-muscle constriction","mast cells","subepithelial collagen deposition","air trapping","ventilation-perfusion mismatch","accessory-muscle use","prolonged expiratory phase","silent chest","loss of breath sounds","hypocapnic","impending respiratory failure","PEFR","FEV1","FEV1/FVC","PEFR >60% predicted","beta2-agonists","systemic corticosteroids","Status asthmaticus","vocal-cord dysfunction","aspirin-exacerbated respiratory disease","Arterial blood gas","PaCO2","Bronchodilator reversibility testing","Methacholine","Blood eosinophil count","eosinophilic granulomatosis with polyangiitis","IgE >1000 IU/mL","ABPA","Fractional exhaled nitric oxide","FeNO","Alpha-1 antitrypsin deficiency","Bronchiolitis obliterans"],
   "class": "non_infective",
   "system": "Pulmonary",
   "coding": {
@@ -182,6 +183,11 @@
         }
       ],
       "caption": "Clinical decision and evaluation pathway for asthma exacerbation."
+    },
+    {
+      "id": "asthma_exac-asthma-chronic-total-management-gina-2025-2026",
+      "title": "Asthma (Chronic) Total Management (GINA 2025/2026)",
+      "page": "/kb/pathways/asthma-chronic-total-management-gina-2025-2026.html"
     }
   ],
   "tables": [
@@ -237,9 +243,10 @@
       "kind": "web"
     },
     {
-      "id": "c3",
-      "label": "Tables PDF, Table 254-4",
-      "kind": "user-supplied"
+      "id": "sign158",
+      "label": "SIGN 158 / BTS, British guideline on the management of asthma, 2024 revision, section 9.3.12",
+      "url": "https://www.sign.ac.uk/media/2269/sign-158-2024-update-final.pdf",
+      "kind": "web"
     }
   ],
   "valueTables": [
@@ -369,18 +376,15 @@
         },
         {
           "parameter": "Intubation criteria",
-          "unit": "mm Hg",
           "cells": [
             {
-              "text": "PaCO2 >60 or falling consciousness",
-              "op": ">",
-              "value": 60
+              "text": "Exhaustion, falling consciousness, worsening hypoxia, or a rising PaCO2 despite full treatment (do not wait for a cut-off) (SIGN 158, 2024)"
             },
             {
               "text": "Or no improvement after 1 h of NIPPV"
             }
           ],
-          "cite": "c2"
+          "cite": "sign158"
         },
         {
           "parameter": "Spirometry pitfall",
@@ -582,13 +586,13 @@
           "parameter": "Intubation and ventilation",
           "cells": [
             {
-              "text": "PaCO2 >60 mm Hg, falling consciousness, NIV failure"
+              "text": "Exhaustion, falling consciousness, worsening hypoxia, or a rising PaCO2 despite full treatment (do not wait for a cut-off), NIV failure (SIGN 158, 2024)"
             },
             {
               "text": "Tidal volume 6 to 8 mL/kg, low rate, permissive hypercapnia"
             }
           ],
-          "cite": "c2"
+          "cite": "sign158"
         },
         {
           "parameter": "Antibiotics",
@@ -776,6 +780,35 @@
           "label": "No"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "asthma-exac-fig1",
+      "type": "image",
+      "title": "Asthma Exacerbation Pathophysiology",
+      "src": "v1/kb/media/asthma-exac-fig1.webp",
+      "alt": "Medical illustration comparing a normal bronchiole with an asthmatic airway demonstrating smooth muscle bronchospasm, mucosal oedema with eosinophil influx, luminal mucus plugging, and resultant air trapping.",
+      "caption": "Illustration comparing normal airway to bronchospasm, mucosal oedema, and luminal mucus plugging. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "asthma-exac-fig2",
+      "type": "image",
+      "title": "Asthma Immunopathogenesis and Airway Remodeling",
+      "src": "v1/kb/media/asthma-exac-fig2.webp",
+      "alt": "Medical illustration showing inhaled allergen uptake by dendritic cells activating Th2 cells, driving interleukin-mediated IgE synthesis, mast cell degranulation, eosinophil recruitment, goblet cell hyperplasia, and bronchoconstriction.",
+      "caption": "Diagram showing dendritic and Th2 cell mediated eosinophilic inflammation and bronchoconstriction. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "asthma-exac-fig3",
+      "type": "image",
+      "title": "Asthma Exacerbation Chest Radiograph",
+      "src": "v1/kb/media/asthma-exac-fig3.webp",
+      "alt": "Frontal chest radiograph with arrows marking hyperinflated lungs, peribronchial wall thickening, clear lung fields without consolidation, and flattened diaphragms.",
+      "caption": "Chest radiograph showing hyperinflation, peribronchial cuffing and flattened diaphragms. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

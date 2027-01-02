@@ -2223,7 +2223,7 @@
   {
    "what": "Urine OPD organism chart count Klebsiella pneumoniae 85 (p10)",
    "org": "Klebsiella pneumoniae",
-   "why": "the urine OPD antibiogram row is the genus \"Klebsiella spps\" (94 = K. pneumoniae 85 + K. oxytoca 9 in the same chart), and K. pneumoniae shares its organism key with Klebsiella spp., so the build would compare 94 with 85 and report a count mismatch the source does not have; the K. oxytoca count (9) is kept"
+   "why": "the urine OPD antibiogram row is the genus \"Klebsiella spps\" (94 = K. pneumoniae 85 + K. oxytoca 9 in the same chart), and K. pneumoniae shares its organism key with Klebsiella spp., so the build would compare 94 with 85 and report a count mismatch the reference does not have; the K. oxytoca count (9) is kept"
   },
   {
    "what": "Organism chart counts without an organism key: blood OPD Acinetobacter lwoffii 1; blood OPD Chryseobacterium indologenes 1; blood ICU Acinetobacter lwoffii 4; blood ICU Chryseobacterium indologenes 3; sterile IPD Acinetobacter lwoffii 7; respiratory OPD Acinetobacter lwoffii 1; respiratory IPD Acinetobacter lwoffii 6; respiratory ICU Acinetobacter lwoffii 10; respiratory ICU Chryseobacterium indologenes 2; pus OPD Acinetobacter lwoffii 1; pus IPD Acinetobacter lwoffii 3; pus ICU Acinetobacter lwoffii 2; urine OPD Acinetobacter lwoffii 16; urine OPD Chryseobacterium indologenes 1; urine IPD Acinetobacter lwoffii 6; urine ICU Acinetobacter lwoffii 1",

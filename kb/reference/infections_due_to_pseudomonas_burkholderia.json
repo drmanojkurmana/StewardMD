@@ -1,6 +1,7 @@
 {
   "id": "infections_due_to_pseudomonas_burkholderia",
   "name": "Infections Due to Pseudomonas, Burkholderia, and Stenotrophomonas Species",
+  "hyTerms": ["Ecthyma gangrenosum","green-nail syndrome","pyocyanin","Hot-tub folliculitis","Malignant (necrotizing) otitis externa","cranial nerve VII","ESR is invariably elevated","100 mm/h","Technetium-99 bone scan","puncture wound through a sneaker","B. pseudomallei","cepacia syndrome","B. cenocepacia","Stenotrophomonas maltophilia","trimethoprim-sulfamethoxazole as preferred therapy","L1 and L2 beta-lactamases","ExoU","exotoxin A","alginate","fruity odor","positive oxidase reaction","failure to ferment lactose","Melioidosis","intravenous ceftazidime or a carbapenem","prolonged oral eradication therapy","contact lenses","Southeast Asia and northern Australia","multidrug-resistant (MDR)","Carbapenemase production","44% reported in Thailand"],
   "system": "Multisystem / Infectious Diseases",
   "class": "infective",
   "chapter": 170,
@@ -75,7 +76,7 @@
       "Treating S. maltophilia or P. aeruginosa pulmonary cultures as infection when they may represent colonization, especially in non-neutropenic patients; unnecessary therapy promotes resistance.",
       "Assuming community sputum cultures prove community-acquired P. aeruginosa pneumonia in patients prone to airway colonization by multiple bacterial strains.",
       "Empirically relying on first-line antipseudomonal agents in settings where susceptibility is below 80%, or on the newer agents/cefiderocol without susceptibility testing given unpredictable resistance mechanisms.",
-      "Failing to remove indwelling foreign bodies (urinary catheters, stents, stones, central lines) — relapse of UTI or bacteremia may be due to the retained device or ongoing obstruction rather than antibiotic resistance.",
+      "Failing to remove indwelling foreign bodies (urinary catheters, stents, stones, central lines): relapse of UTI or bacteremia may be due to the retained device or ongoing obstruction rather than antibiotic resistance.",
       "Not recognizing that melioidosis can present long after travel to an endemic area due to latent intracellular infection."
     ],
     "severityClassification": "No single formal severity score is presented. Resistance is graded as multidrug-resistant (MDR) and extensively drug-resistant (XDR) P. aeruginosa, with extremely high MDR rates reported from eastern/southern Europe, Latin America, India, and China, especially in ICUs. Carbapenemase production is highlighted as the most threatening resistance mechanism. The B. cepacia cepacia syndrome denotes a rapidly fatal severe phenotype. Melioidosis spans a clinical spectrum from asymptomatic infection through localized abscesses and pneumonia to high-mortality disseminated septicemic disease.",
@@ -185,11 +186,6 @@
       "label": "Merck Manual Professional, Melioidosis",
       "kind": "web",
       "url": "https://www.merckmanuals.com/professional/infectious-diseases/gram-negative-bacilli/melioidosis"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 257-8 and community-acquired pneumonia table (p90 to 91)",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -389,7 +385,7 @@
       "rowHeader": "Option",
       "columns": [
         "When to use",
-        "Regimen or notes as stated by source"
+        "Regimen or notes as stated by the reference"
       ],
       "rows": [
         {
@@ -477,7 +473,7 @@
           "cite": "c2"
         }
       ],
-      "footnote": "Melioidosis mortality: Harrison 22e cites septicaemia mortality up to 44% in Thailand; Merck gives overall mortality under 10% with septicaemic disease often fatal. Both kept. Beta-lactam and fluoroquinolone doses are from the Tables PDF pneumonia regimens."
+      "footnote": "Melioidosis mortality: Harrison 22e cites septicaemia mortality up to 44% in Thailand; Merck gives overall mortality under 10% with septicaemic disease often fatal. Both kept. Beta-lactam and fluoroquinolone doses are from the Harrison tables pneumonia regimens."
     }
   ],
   "flowcharts": [
@@ -610,6 +606,17 @@
           "label": "No"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "infections-due-to-pseudomonas-burkholderia-fig1",
+      "type": "image",
+      "title": "Pseudomonas and Burkholderia Pathogenesis",
+      "src": "v1/kb/media/infections-due-to-pseudomonas-burkholderia-fig1.webp",
+      "alt": "Illustration of Pseudomonas infection featuring ecthyma gangrenosum skin lesion, perivascular bacterial invasion in a dermal vessel, flagellated bacilli, and airway mucoid biofilm formation.",
+      "caption": "Ecthyma gangrenosum, perivascular bacterial invasion, flagellated bacilli, and airway mucoid biofilm. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

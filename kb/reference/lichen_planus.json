@@ -1,6 +1,7 @@
 {
   "id": "lichen_planus",
   "name": "Lichen planus",
+  "hyTerms": ["CD8 T lymphocytes","basal keratinocytes","band-like lymphocytic infiltrate","dermo-epidermal junction","saw-tooth epidermal profile","hypergranulosis","Civatte bodies","post-inflammatory hyperpigmentation","hepatitis C","six P's","Wickham striae","Koebner phenomenon","buccal mucosa","pterygium formation","lichen planopilaris","scarring alopecia","lichenoid drug eruption","erosive oral","malignant transformation","narrowband UVB","PUVA","acitretin","ciclosporin","topical calcineurin inhibitors"],
   "aliases": [
     "LP",
     "lichen planus (cutaneous)"
@@ -61,7 +62,7 @@
       "Prescribe potent topical corticosteroids as first-line treatment for cutaneous lesions, with antihistamines for pruritus",
       "Use topical calcineurin inhibitors or corticosteroid gels and mouthwashes for oral and genital erosive disease",
       "Offer phototherapy (narrowband UVB or PUVA) for widespread cutaneous involvement",
-      "Reserve systemic therapy — corticosteroids, acitretin, ciclosporin, methotrexate or mycophenolate mofetil — for severe or refractory disease",
+      "Reserve systemic therapy, corticosteroids, acitretin, ciclosporin, methotrexate or mycophenolate mofetil, for severe or refractory disease",
       "Review medications and withdraw a suspected lichenoid drug trigger, and screen for and treat hepatitis C where epidemiologically relevant",
       "Maintain long-term surveillance of erosive oral and genital disease, with biopsy of persistent or indurated lesions to exclude malignant transformation",
       "Refer nail and scalp (lichen planopilaris) involvement early to limit permanent scarring"
@@ -105,6 +106,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of lichen planus."
+    },
+    {
+      "id": "lichen_planus-lichen-planus-cutaneous-oral-nail-scalp-total-management-edf-eadv-2020-bad-iadvl-india",
+      "title": "Lichen Planus (Cutaneous, Oral, Nail & Scalp) Total Management (EDF/EADV 2020 / BAD / IADVL India)",
+      "page": "/kb/pathways/lichen-planus-cutaneous-oral-nail-scalp-total-management-edf-eadv-2020-bad-iadvl-india.html"
     }
   ],
   "tables": [
@@ -465,6 +471,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "lichen-planus-fig1",
+      "type": "image",
+      "title": "Lichen Planus Clinical and Histopathology",
+      "src": "v1/kb/media/lichen-planus-fig1.webp",
+      "alt": "Illustration of lichen planus showing violaceous polygonal papules with fine white Wickham striae on the wrist, alongside skin histology with saw-toothed rete ridges and band-like lymphocytic infiltrate.",
+      "caption": "Violaceous papules with Wickham striae, sawtoothed rete ridges, and band infiltrate. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

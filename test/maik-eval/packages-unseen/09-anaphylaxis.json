@@ -1,0 +1,370 @@
+{
+ "package": {
+  "schema": "steward-rag-1",
+  "hospitalId": "GIMSR",
+  "patientCase": {},
+  "reasoning": {
+   "gate": null,
+   "dominantSystem": null,
+   "differential": []
+  },
+  "grounding": [
+   {
+    "diseaseId": "anaphylaxis",
+    "name": "Anaphylaxis",
+    "class": "non_infective",
+    "knowledge": [
+     {
+      "section": "harrison.pearl",
+      "text": "Onset is typically within seconds to minutes of exposure to the trigger; an exception is the delayed (about 3-6 h) reaction to mammalian meat seen in alpha-gal syndrome (p. 2812-2813).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch. 364 (Anaphylaxis), pp. 2812-2814; distributive-shock context p. 2358"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Most episodes (about 80-90%) are uniphasic, but roughly 10-20% are biphasic, with symptoms recurring an hour or more after the initial reaction has resolved (p. 2812).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch. 364 (Anaphylaxis), pp. 2812-2814; distributive-shock context p. 2358"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Cutaneous features (urticaria, flushing, generalized warmth) are the most common manifestation, present in over 90% of cases (p. 2812).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch. 364 (Anaphylaxis), pp. 2812-2814; distributive-shock context p. 2358"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Cross-linking of allergen with IgE bound to FcepsilonRI receptors on mast cells and basophils is the usual initiating mechanism; sensitization requires prior exposure, so repeated exposure to the antigen is a key risk factor (p. 2812-2813).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch. 364 (Anaphylaxis), pp. 2812-2814; distributive-shock context p. 2358"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Some severe reactions are non-IgE-mediated and can occur on first known exposure, because direct mast-cell activation needs no prior sensitization (e.g., via the MRGPRX2 receptor with neuromuscular blockers, quinolones, and icatibant) (p. 2813).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch. 364 (Anaphylaxis), pp. 2812-2814; distributive-shock context p. 2358"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Severe Hymenoptera sting anaphylaxis, especially with prominent hypotension, may be the first presentation of underlying systemic mastocytosis; checking a baseline tryptase screens for this (p. 2812-2813).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch. 364 (Anaphylaxis), pp. 2812-2814; distributive-shock context p. 2358"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Failure to give epinephrine within the first 20 minutes of symptoms is a risk factor for poor outcomes (p. 2813).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch. 364 (Anaphylaxis), pp. 2812-2814; distributive-shock context p. 2358"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "About 6% of Western populations carry hereditary alpha-tryptasemia, an extra TPSAB1 allele giving a high baseline tryptase that can confound interpretation and may itself be a risk factor for severe reactions (p. 2813).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch. 364 (Anaphylaxis), pp. 2812-2814; distributive-shock context p. 2358"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Serum tryptase peaks 60-90 min after onset and remains measurable for up to about 5 h; apply the '20% + 2' rule (an acute level >20% above the patient's baseline plus 2 ng/mL is diagnostic of clinically significant mast-cell activation) (p. 2813)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch. 364 (Anaphylaxis), pp. 2812-2814; distributive-shock context p. 2358"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Repeat tryptase once the patient is stable to establish the individual baseline, since baseline serum tryptase varies widely and can be raised by hereditary alpha-tryptasemia or high environmental allergen exposure (p. 2813)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch. 364 (Anaphylaxis), pp. 2812-2814; distributive-shock context p. 2358"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Serum histamine is of limited use acutely - its measurable window expires within about 1 h of onset (p. 2813)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch. 364 (Anaphylaxis), pp. 2812-2814; distributive-shock context p. 2358"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Allergen-specific skin testing or serum-specific IgE to confirm a suspected drug or food trigger (p. 2813)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch. 364 (Anaphylaxis), pp. 2812-2814; distributive-shock context p. 2358"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Baseline tryptase in sting-induced anaphylaxis to screen for underlying systemic mastocytosis (p. 2813)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch. 364 (Anaphylaxis), pp. 2812-2814; distributive-shock context p. 2358"
+      }
+     },
+     {
+      "section": "management",
+      "text": "Management / how to treat Anaphylaxis: IM ADRENALINE 0.5 mg (0.5 mL 1:1000) into anterolateral thigh: repeat every 5 min as needed. FIRST and most important step. Remove trigger; lie flat with legs raised (sit up if breathing difficulty); high-flow oxygen. IV fluid bolus for hypotension; nebulised salbutamol for bronchospasm. Refractory anaphylaxis (still needing treatment after two IM doses): get expert help to start a low-dose IV adrenaline infusion, give a third IM dose while it is set up, and give an IV crystalloid bolus (RCUK 2021). Observe by risk: discharge may be considered 2 hours after resolution following a good response to a single dose, at least 6 hours if two doses were needed, and at least 12 hours after severe reactions or more than two doses (RCUK 2021); prescribe adrenaline auto-injector + allergy referral. Antihistamines are for skin symptoms only and corticosteroids are no longer routine; neither should delay adrenaline or IV fluids (RCUK 2021).",
+      "source": {
+       "ref": "StewardMD management protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management.investigation",
+      "text": "Investigations & monitoring: Clinical diagnosis; Serial mast-cell tryptase; Allergy referral",
+      "source": {
+       "ref": "StewardMD management protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management.treatment",
+      "text": "Treatment (management) for Anaphylaxis: adrenaline (epinephrine): 0.5 mg (0.5 mL of 1:1000) IM (anterolateral thigh) repeat every 5 min as needed for until haemodynamic/airway stability — First-line and most time-critical agent: reverses airway oedema, bronchospasm and vasodilatory shock. Paediatric dose is weight-based via the paediatric formulary.",
+      "source": {
+       "ref": "StewardMD Drug Index / protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management",
+      "text": "Management steps (management) for Anaphylaxis: IM ADRENALINE 0.5 mg (0.5 mL 1:1000) into anterolateral thigh: repeat every 5 min as needed. FIRST and most important step. Remove trigger; lie flat with legs raised (sit up if breathing difficulty); high-flow oxygen. IV fluid bolus for hypotension; nebulised salbutamol for bronchospasm. Refractory anaphylaxis (still needing treatment after two IM doses): get expert help to start a low-dose IV adrenaline infusion, give a third IM dose while it is set up, and give an IV crystalloid bolus (RCUK 2021). Observe by risk: discharge may be considered 2 hours after resolution following a good response to a single dose, at least 6 hours if two doses were needed, and at least 12 hours after severe reactions or more than two doses (RCUK 2021); prescribe adrenaline auto-injector + allergy referral. Antihistamines are for skin symptoms only and corticosteroids are no longer routine; neither should delay adrenaline or IV fluids (RCUK 2021).",
+      "source": {
+       "ref": "StewardMD management protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management.treatment",
+      "text": "Treatment (adjunct) for Anaphylaxis: sodium chloride 0.9%: 500–1000 mL (adult) IV repeat to clinical response — Corrects distributive hypotension from capillary leak; large volumes may be required.; salbutamol: 5 mg nebulised repeat as needed — Persistent bronchospasm not resolved by adrenaline.; adrenaline (epinephrine): titrated infusion (e.g. 0.05–0.5 mcg/kg/min) IV infusion continuous, in a monitored/critical-care setting — For anaphylaxis refractory to repeated IM adrenaline; requires haemodynamic monitoring.; hydrocortisone: 200 mg IV once, then as needed — Second-line; does not treat the acute event and must never delay adrenaline. Deemphasised in recent guidance.; chlorphenamine: 10 mg IV/IM once — Relieves cutaneous symptoms (urticaria/itch) only; not life-saving and must not delay adrenaline.",
+      "source": {
+       "ref": "StewardMD Drug Index / protocol",
+       "page": null
+      }
+     }
+    ],
+    "provenance": [
+     "Harrison's Principles of Internal Medicine, 22e (2025)",
+     "StewardMD management protocol",
+     "StewardMD Drug Index / protocol"
+    ],
+    "drugRefs": [],
+    "aliases": "anaphylaxis anaphylactic"
+   }
+  ],
+  "retrieved": [
+   {
+    "chunkId": "anaphylaxis#management#1",
+    "diseaseId": "anaphylaxis",
+    "section": "management",
+    "text": "Management / how to treat Anaphylaxis: IM ADRENALINE 0.5 mg (0.5 mL 1:1000) into anterolateral thigh: repeat every 5 min as needed. FIRST and most important step. Remove trigger; lie flat with legs raised (sit up if breathing difficulty); high-flow oxygen. IV fluid bolus for hypotension; nebulised salbutamol for bronchospasm. Refractory anaphylaxis (still needing treatment after two IM doses): get expert help to start a low-dose IV adrenaline infusion, give a third IM dose while it is set up, and give an IV crystalloid bolus (RCUK 2021). Observe by risk: discharge may be considered 2 hours after resolution following a good response to a single dose, at least 6 hours if two doses were needed, and at least 12 hours after severe reactions or more than two doses (RCUK 2021); prescribe adrenaline auto-injector + allergy referral. Antihistamines are for skin symptoms only and corticosteroids are no longer routine; neither should delay adrenaline or IV fluids (RCUK 2021).",
+    "source": {
+     "ref": "StewardMD management protocol",
+     "page": null
+    },
+    "score": 102.061
+   },
+   {
+    "chunkId": "anaphylaxis#management#2",
+    "diseaseId": "anaphylaxis",
+    "section": "management",
+    "text": "Management steps (management) for Anaphylaxis: IM ADRENALINE 0.5 mg (0.5 mL 1:1000) into anterolateral thigh: repeat every 5 min as needed. FIRST and most important step. Remove trigger; lie flat with legs raised (sit up if breathing difficulty); high-flow oxygen. IV fluid bolus for hypotension; nebulised salbutamol for bronchospasm. Refractory anaphylaxis (still needing treatment after two IM doses): get expert help to start a low-dose IV adrenaline infusion, give a third IM dose while it is set up, and give an IV crystalloid bolus (RCUK 2021). Observe by risk: discharge may be considered 2 hours after resolution following a good response to a single dose, at least 6 hours if two doses were needed, and at least 12 hours after severe reactions or more than two doses (RCUK 2021); prescribe adrenaline auto-injector + allergy referral. Antihistamines are for skin symptoms only and corticosteroids are no longer routine; neither should delay adrenaline or IV fluids (RCUK 2021).",
+    "source": {
+     "ref": "StewardMD management protocol",
+     "page": null
+    },
+    "score": 102.061
+   },
+   {
+    "chunkId": "anaphylaxis#management.treatment#2",
+    "diseaseId": "anaphylaxis",
+    "section": "management.treatment",
+    "text": "Treatment (adjunct) for Anaphylaxis: sodium chloride 0.9%: 500–1000 mL (adult) IV repeat to clinical response — Corrects distributive hypotension from capillary leak; large volumes may be required.; salbutamol: 5 mg nebulised repeat as needed — Persistent bronchospasm not resolved by adrenaline.; adrenaline (epinephrine): titrated infusion (e.g. 0.05–0.5 mcg/kg/min) IV infusion continuous, in a monitored/critical-care setting — For anaphylaxis refractory to repeated IM adrenaline; requires haemodynamic monitoring.; hydrocortisone: 200 mg IV once, then as needed — Second-line; does not treat the acute event and must never delay adrenaline. Deemphasised in recent guidance.; chlorphenamine: 10 mg IV/IM once — Relieves cutaneous symptoms (urticaria/itch) only; not life-saving and must not delay adrenaline.",
+    "source": {
+     "ref": "StewardMD Drug Index / protocol",
+     "page": null
+    },
+    "score": 91.492
+   },
+   {
+    "chunkId": "anaphylaxis#management.treatment#1",
+    "diseaseId": "anaphylaxis",
+    "section": "management.treatment",
+    "text": "Treatment (management) for Anaphylaxis: adrenaline (epinephrine): 0.5 mg (0.5 mL of 1:1000) IM (anterolateral thigh) repeat every 5 min as needed for until haemodynamic/airway stability — First-line and most time-critical agent: reverses airway oedema, bronchospasm and vasodilatory shock. Paediatric dose is weight-based via the paediatric formulary.",
+    "source": {
+     "ref": "StewardMD Drug Index / protocol",
+     "page": null
+    },
+    "score": 60.75
+   }
+  ],
+  "treatment": {
+   "diseaseId": "anaphylaxis",
+   "precedence": [
+    "icmr",
+    "guideline",
+    "harrison"
+   ],
+   "default": {
+    "tier": "guideline",
+    "line": "management",
+    "source": null,
+    "regimenLabel": "First-line: IM adrenaline",
+    "steps": [
+     "IM ADRENALINE 0.5 mg (0.5 mL 1:1000) into anterolateral thigh: repeat every 5 min as needed. FIRST and most important step.",
+     "Remove trigger; lie flat with legs raised (sit up if breathing difficulty); high-flow oxygen.",
+     "IV fluid bolus for hypotension; nebulised salbutamol for bronchospasm.",
+     "Refractory anaphylaxis (still needing treatment after two IM doses): get expert help to start a low-dose IV adrenaline infusion, give a third IM dose while it is set up, and give an IV crystalloid bolus (RCUK 2021).",
+     "Observe by risk: discharge may be considered 2 hours after resolution following a good response to a single dose, at least 6 hours if two doses were needed, and at least 12 hours after severe reactions or more than two doses (RCUK 2021); prescribe adrenaline auto-injector + allergy referral.",
+     "Antihistamines are for skin symptoms only and corticosteroids are no longer routine; neither should delay adrenaline or IV fluids (RCUK 2021)."
+    ],
+    "drugRefs": [
+     "adrenaline (epinephrine)"
+    ],
+    "dosing": [
+     {
+      "drug": "adrenaline (epinephrine)",
+      "label": "IM Adrenaline 1:1000",
+      "dose": "0.5 mg (0.5 mL of 1:1000)",
+      "route": "IM (anterolateral thigh)",
+      "freq": "repeat every 5 min as needed",
+      "duration": "until haemodynamic/airway stability",
+      "coverage": null,
+      "why": "First-line and most time-critical agent: reverses airway oedema, bronchospasm and vasodilatory shock. Paediatric dose is weight-based via the paediatric formulary."
+     }
+    ]
+   },
+   "alternatives": [
+    {
+     "tier": "guideline",
+     "line": "adjunct",
+     "drugRefs": [
+      "sodium chloride 0.9%",
+      "salbutamol",
+      "adrenaline (epinephrine)",
+      "hydrocortisone",
+      "chlorphenamine"
+     ],
+     "dosing": [
+      {
+       "drug": "sodium chloride 0.9%",
+       "label": "IV crystalloid bolus",
+       "dose": "500–1000 mL (adult)",
+       "route": "IV",
+       "freq": "repeat to clinical response",
+       "duration": null,
+       "coverage": null,
+       "why": "Corrects distributive hypotension from capillary leak; large volumes may be required."
+      },
+      {
+       "drug": "salbutamol",
+       "label": "Nebulised salbutamol",
+       "dose": "5 mg",
+       "route": "nebulised",
+       "freq": "repeat as needed",
+       "duration": null,
+       "coverage": null,
+       "why": "Persistent bronchospasm not resolved by adrenaline."
+      },
+      {
+       "drug": "adrenaline (epinephrine)",
+       "label": "IV adrenaline infusion (refractory)",
+       "dose": "titrated infusion (e.g. 0.05–0.5 mcg/kg/min)",
+       "route": "IV infusion",
+       "freq": "continuous, in a monitored/critical-care setting",
+       "duration": null,
+       "coverage": null,
+       "why": "For anaphylaxis refractory to repeated IM adrenaline; requires haemodynamic monitoring."
+      },
+      {
+       "drug": "hydrocortisone",
+       "label": "Corticosteroid (second-line, not a substitute for adrenaline)",
+       "dose": "200 mg",
+       "route": "IV",
+       "freq": "once, then as needed",
+       "duration": null,
+       "coverage": null,
+       "why": "Second-line; does not treat the acute event and must never delay adrenaline. Deemphasised in recent guidance."
+      },
+      {
+       "drug": "chlorphenamine",
+       "label": "Antihistamine (symptomatic, second-line)",
+       "dose": "10 mg",
+       "route": "IV/IM",
+       "freq": "once",
+       "duration": null,
+       "coverage": null,
+       "why": "Relieves cutaneous symptoms (urticaria/itch) only; not life-saving and must not delay adrenaline."
+      }
+     ]
+    }
+   ],
+   "overlay": null,
+   "overlayApplied": false,
+   "conflicts": []
+  },
+  "refs": {
+   "drug": [
+    "adrenaline (epinephrine)",
+    "sodium chloride 0.9%",
+    "salbutamol",
+    "hydrocortisone",
+    "chlorphenamine"
+   ],
+   "calculators": [],
+   "icuProtocols": [],
+   "stewardship": []
+  },
+  "topicMatch": {
+   "matched": true,
+   "topic": "anaphylaxis adrenaline",
+   "grounded": "Anaphylaxis"
+  },
+  "question": "anaphylaxis adrenaline dose adult and child",
+  "protocol": {
+   "id": "anaphylaxis",
+   "title": "Anaphylaxis (adults and children)",
+   "summary": "Give IM adrenaline into the anterolateral thigh at once (0.01 mg/kg, maximum 0.5 mg; adults 500 micrograms), repeat after 5 minutes if needed, lie the patient flat, give oxygen and IV fluid for shock, and start a low-dose adrenaline infusion if two doses fail. Antihistamines and steroids are not first-line.",
+   "lines": [
+    "Adrenaline (epinephrine) 1 mg/mL IM: 0.01 mg/kg IM (maximum 0.5 mg): adult and over 12 years 500 micrograms; 6 to 12 years 300 micrograms; 6 months to 6 years 150 micrograms; under 6 months 100 to 150 micrograms. Repeat after 5 minutes if needed. Anterolateral mid-thigh.",
+    "Adrenaline IV infusion (refractory): 1 mg in 100 mL 0.9% saline; start 0.5 mL/kg/h (about 0.1 microgram/kg/min), 1 mL/kg/h if severe; titrate. Adults and children. Wean to 50% as symptoms improve; taper over 30 minutes starting 1 hour after resolution.",
+    "Crystalloid (0.9% saline, Ringer lactate, Plasma-Lyte): Adult 500 to 1000 mL IV bolus; child 10 mL/kg IV bolus; repeat as needed. Use non-glucose crystalloid; avoid colloids.",
+    "Glucagon: Adult 1 mg IV, repeat or infuse 1 to 2 mg/h; child 20 to 30 micrograms/kg IV (maximum 1 mg), repeat every 5 minutes. Refractory anaphylaxis in patients on beta blockers. Causes vomiting and hyperglycaemia.",
+    "Hydrocortisone: Adult 200 mg IV; child 4 mg/kg IV (maximum 200 mg). Refractory reactions or ongoing asthma/shock only, after initial resuscitation. Not routine.",
+    "Salbutamol (nebulised): Adult 5 mg; child under 5 years 2.5 mg, 5 years and over 5 mg; repeat as needed. Persistent bronchospasm after adrenaline.",
+    "Cetirizine (oral): Adult and 12 years or over 10 to 20 mg; 6 to 11 years 5 to 10 mg; 2 to 6 years 2.5 to 5 mg; under 2 years 250 micrograms/kg. Skin symptoms only, after stabilisation; preferred over sedating chlorphenamine.",
+    "IM adrenaline 1 mg/mL into the anterolateral mid-thigh immediately: adult and child over 12 years 500 micrograms (0.5 mL); 6 to 12 years 300 micrograms (0.3 mL); 6 months to 6 years 150 micrograms (0.15 mL); under 6 months 100 to 150 micrograms. Weight-based: 0.01 mg/kg, maximum 0.5 mg.",
+    "High-flow oxygen, then titrate to SpO2 94 to 98%.",
+    "Hypotension or poor response to the first dose: IV or IO crystalloid bolus, 500 to 1000 mL in adults and 10 mL/kg in children; repeat as needed (adults may need 3 to 5 L). Stop any colloid infusion.",
+    "Low-dose IV adrenaline infusion: 1 mg in 100 mL 0.9% saline (10 micrograms/mL) by pump via a dedicated line; start 0.5 mL/kg/h (about 0.1 microgram/kg/min), or 1 mL/kg/h if hypotensive or hypoxic; titrate. A peripheral cannula or IO is acceptable initially.",
+    "IV adrenaline boluses (adult 50 micrograms, child about 1 microgram/kg) only by specialists experienced in vasopressor titration. Never give undiluted 1 mg/mL adrenaline IV.",
+    "Cardiac arrest: standard ALS (adrenaline 1 mg IV), aggressive fluids, and consider prolonged resuscitation.",
+    "Mast cell tryptase: first sample as soon as feasible without delaying treatment, second at 1 to 2 hours (no later than 4 hours) after onset, third at least 24 hours after resolution for a baseline. Record the sample times.",
+    "During treatment: continuous ECG and SpO2, BP at least every 5 minutes; watch for adrenaline excess (tachycardia, arrhythmia, marked hypertension).",
+    "Observe at least 6 hours after resolution if 2 doses of IM adrenaline were needed or there was a previous biphasic reaction.",
+    "Observe at least 12 hours after resolution if: more than 2 doses needed, severe asthma or severe respiratory compromise, possible continuing absorption (slow-release drug), late-night presentation, or poor access to emergency care.",
+    "Biphasic reactions occur in about 5% (median around 12 hours): give written advice to return immediately if symptoms recur.",
+    "Children: IM doses by age as above; give 300 micrograms to a small or prepubertal child over 12 years; fluid boluses of 10 mL/kg. Pallor after 2 to 3 doses may be vasoconstriction; a raised BP suggests adrenaline excess."
+   ]
+  }
+ },
+ "depth": "concise",
+ "tier": 1,
+ "cite2": 1
+}

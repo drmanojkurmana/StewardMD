@@ -1,6 +1,7 @@
 {
   "id": "nutcracker_syndrome",
   "name": "Nutcracker syndrome",
+  "hyTerms": ["mechanical compression","inferior vena cava","anterior variant","superior mesenteric artery","aorta","posterior variant","retroaortic vein","venous congestion","development of collaterals","gonadal vein","varicocele","pelvic congestion","vertebral column","Nutcracker phenomenon","nutcracker syndrome","left flank or abdominal pain","orthostatic proteinuria","slender individuals","retroperitoneal fat","Doppler ultrasound","cross-sectional venous imaging","venography with pressure gradient measurement","left renal vein transposition","clot retention","renal impairment","CT or MR venography","Retrograde venography","renocaval pressure gradient measurement","Urinalysis","Cystoscopy","left ureteric orifice","IgA nephropathy","thin basement membrane disease","Urolithiasis","Loin pain-haematuria syndrome","Endovascular stenting","stent migration","thrombosis"],
   "aliases": [
     "renal vein compression syndrome",
     "left renal vein entrapment",
@@ -105,6 +106,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of nutcracker syndrome."
+    },
+    {
+      "id": "nutcracker_syndrome-nutcracker-syndrome-total-management-svs-esvs-kdigo",
+      "title": "Nutcracker Syndrome Total Management (SVS / ESVS / KDIGO)",
+      "page": "/kb/pathways/nutcracker-syndrome-total-management-svs-esvs-kdigo.html"
     }
   ],
   "tables": [
@@ -427,6 +433,20 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "nutcracker-syndrome-fig1",
+      "type": "image",
+      "title": "Left renal vein compression in nutcracker syndrome",
+      "src": "v1/kb/media/nutcracker-syndrome-fig1.webp",
+      "alt": "Annotated axial contrast CT showing compression of the left renal vein between the aorta and superior mesenteric artery.",
+      "caption": "Axial contrast CT showing compression of the left renal vein as it passes between the aorta and superior mesenteric artery (annotated). Image: James Heilman, MD, CC BY-SA 3.0, Wikimedia Commons.",
+      "ar": 1.3858,
+      "licence": "CC BY-SA 3.0",
+      "author": "James Heilman, MD",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:NutCracker1.PNG"
     }
   ]
 }

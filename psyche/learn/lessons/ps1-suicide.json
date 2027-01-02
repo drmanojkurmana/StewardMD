@@ -1,0 +1,133 @@
+{
+ "id": "ps1-suicide",
+ "unit": "ps1",
+ "level": "mbbs",
+ "minutes": 5,
+ "review": { "status": "reviewed", "reviewer": "Dr Manoj Kumar Kurmana, MD Internal Medicine, 2026-12-26" },
+ "title": {
+  "en": "Talking about suicide",
+  "hi": "आत्महत्या पर बात"
+ },
+ "idea": {
+  "en": "Write why now and what would change it. Do not write a colour or a number.",
+  "hi": "लिखें कि अभी क्यों और क्या बदल सकता है। रंग या नंबर न लिखें।"
+ },
+ "see": {
+  "diagram": "diagrams/ps1-suicide.svg",
+  "w": 340,
+  "h": 290,
+  "alt": {
+   "en": "Four linked boxes: background, now, what holds them, what could change it",
+   "hi": "चार जुड़े खाने: पृष्ठभूमि, अभी, क्या थामे है, क्या बदल सकता है"
+  },
+  "caption": {
+   "en": "Four things to write after the conversation",
+   "hi": "बातचीत के बाद लिखने की चार बातें"
+  },
+  "credit": "Original, MAIKNOWLEDGE LLP",
+  "hotspots": [
+   {
+    "x": 0.5,
+    "y": 0.369,
+    "label": {
+     "en": "Now",
+     "hi": "अभी"
+    },
+    "note": {
+     "en": "Ask what is within reach at home and plan with the family to put distance from it.",
+     "hi": "पूछें कि घर में क्या पहुँच में है और परिवार के साथ उसे दूर करने की योजना बनाएँ।"
+    }
+   },
+   {
+    "x": 0.5,
+    "y": 0.838,
+    "label": {
+     "en": "What could change it",
+     "hi": "क्या बदल सकता है"
+    },
+    "note": {
+     "en": "Name the event, and what everyone will do if it happens.",
+     "hi": "घटना लिखें, और यह भी कि होने पर कौन क्या करेगा।"
+    }
+   }
+  ]
+ },
+ "why": {
+  "steps": [
+   {
+    "en": "Asking does not plant the idea. It usually brings relief.",
+    "hi": "पूछने से विचार नहीं आता। अक्सर राहत मिलती है।"
+   },
+   {
+    "en": "Risk scales predict poorly. NICE says not to use them to decide who gets help.",
+    "hi": "Risk scale अच्छा अनुमान नहीं देते। NICE कहता है कि इनसे तय न करें कि किसे मदद मिले।"
+   },
+   {
+    "en": "Treat what can be treated: depression, drink, pain, sleep.",
+    "hi": "जो ठीक हो सके उसका इलाज करें: depression, शराब, दर्द, नींद।"
+   },
+   {
+    "en": "Make a safety plan together, in their words.",
+    "hi": "साथ मिलकर, उनके शब्दों में safety plan बनाएँ।"
+   }
+  ],
+  "analogy": {
+   "en": "Weather, not a verdict: describe today and what might blow in.",
+   "hi": "मौसम, फ़ैसला नहीं: आज का हाल लिखें और क्या आ सकता है।"
+  }
+ },
+ "spot": [
+  {
+   "en": "The days after leaving hospital need early contact.",
+   "hi": "अस्पताल से जाने के बाद के दिनों में जल्दी संपर्क चाहिए।"
+  },
+  {
+   "en": "Sudden calm after great distress deserves another question.",
+   "hi": "गहरी तकलीफ़ के बाद अचानक शांति हो तो एक सवाल और पूछें।"
+  }
+ ],
+ "todo": [
+  {
+   "en": "Write one safety plan with a patient from the On duty tab.",
+   "hi": "On duty टैब से किसी मरीज़ के साथ एक safety plan लिखें।"
+  }
+ ],
+ "remember": {
+  "en": "Ask plainly, listen, make it harder to act, meet again soon.",
+  "hi": "साफ़ पूछें, सुनें, साधन दूर करें, जल्दी फिर मिलें।"
+ },
+ "check": [
+  {
+   "q": {
+    "en": "What should decide who gets follow-up after self-harm?",
+    "hi": "Self-harm के बाद किसे follow-up मिले, यह कैसे तय हो?"
+   },
+   "o": [
+    {
+     "en": "A risk score",
+     "hi": "Risk स्कोर"
+    },
+    {
+     "en": "High, medium or low",
+     "hi": "High, medium या low"
+    },
+    {
+     "en": "Their needs, found by talking",
+     "hi": "बातचीत से जानी उनकी ज़रूरतें"
+    }
+   ],
+   "a": 2,
+   "why": {
+    "en": "NICE advises against scores and risk bands for this. Needs guide care.",
+    "hi": "NICE इसके लिए स्कोर और risk band से मना करता है। देखभाल ज़रूरत से तय हो।"
+   }
+  }
+ ],
+ "test": {
+  "mcqTopic": "psy-suicide"
+ },
+ "glossary": [],
+ "sources": [
+  "NICE NG225 (2022): self-harm, assessment, management and preventing recurrence, https://www.nice.org.uk/guidance/ng225/chapter/Recommendations"
+ ]
+}

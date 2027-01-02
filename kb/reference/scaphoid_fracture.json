@@ -1,6 +1,7 @@
 {
   "id": "scaphoid_fracture",
   "name": "Scaphoid fracture",
+  "hyTerms": ["retrograde direction","delayed union","non-union","avascular necrosis","carpal kinematics","degenerative collapse of the wrist","fall on the outstretched hand","anatomical snuffbox","scaphoid tubercle","axial compression of the thumb","waist","proximal pole fractures","occult fracture","posteroanterior projection in ulnar deviation","cast immobilisation","scaphoid non-union advanced collapse","humpback (flexion) deformity","sclerosis","marrow oedema","Radionuclide bone scan","Distal radius fracture","De Quervain tenosynovitis","Scapholunate ligament injury","First carpometacarpal osteoarthritis","percutaneous or open screw fixation","post-traumatic arthritis","dorsiflexed and radially deviated"],
   "aliases": [
     "carpal scaphoid fracture",
     "scaphoid waist fracture",
@@ -104,6 +105,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of scaphoid fracture."
+    },
+    {
+      "id": "scaphoid_fracture-scaphoid-fracture-total-management-nice-ng38-boa-aaos",
+      "title": "Scaphoid Fracture Total Management (NICE NG38 / BOA / AAOS)",
+      "page": "/kb/pathways/scaphoid-fracture-total-management-nice-ng38-boa-aaos.html"
     }
   ],
   "tables": [
@@ -406,6 +412,29 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "scaphoid-fracture-fig1",
+      "type": "image",
+      "title": "Scaphoid Waist Fracture",
+      "src": "v1/kb/media/scaphoid-fracture-fig1.webp",
+      "alt": "Wrist radiographs showing scaphoid waist fracture with proximal pole at risk",
+      "caption": "Radiographs showing scaphoid waist fracture, proximal pole risk. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "scaphoid-fracture-fig2",
+      "type": "image",
+      "title": "Scaphoid waist fracture on wrist radiograph",
+      "src": "v1/kb/media/scaphoid-fracture-fig2.webp",
+      "alt": "Wrist radiograph showing a lucent fracture line across the waist of the scaphoid, marked by a large red arrow.",
+      "caption": "Single wrist radiograph showing a lucent fracture line across the waist of the scaphoid. The large red arrow pointing to the fracture is retained from the original image. Image: Gilo1969, CC BY 3.0, Wikimedia Commons.",
+      "ar": 0.7475,
+      "licence": "CC BY 3.0",
+      "author": "Gilo1969",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:X-ray_of_scaphoid_fracture.png"
     }
   ]
 }

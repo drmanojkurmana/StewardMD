@@ -3,7 +3,7 @@
  "module": "cm-levels-prevention",
  "subject": "community-medicine",
  "title": "Levels of Prevention and Modes of Intervention",
- "minutes": 7,
+ "minutes": 8,
  "steps": [
   {
    "tx": "Prevention is organised into four levels: **primordial**, **primary**, **secondary** and **tertiary**. Each level is matched to a stage of the natural history of disease. Primordial prevention stops risk factors from ever appearing in a population. Primary prevention acts before disease onset, while the risk factor is already present. Secondary prevention finds and treats disease early. Tertiary prevention limits disability and supports rehabilitation once disease is established. Exam questions usually test whether you can place an intervention at the correct level.",
@@ -147,6 +147,17 @@
    }
   },
   {
+   "tx": "The iceberg shows a small **clinical tip** above the waterline and a large hidden mass below it. The submerged part holds **subclinical cases**, undiagnosed illness and carriers that sustain transmission unseen. Screening searches below the surface for early disease, so **secondary prevention** shortens illness and lowers prevalence even when clinics see only the tip.",
+   "say": "The iceberg shows the hidden burden of disease. The small tip above the waterline is clinically recognised illness. The large submerged mass holds subclinical, undiagnosed and carrier cases that sustain transmission. Screening reaches below the surface to find early disease, which is why secondary prevention shortens illness and lowers prevalence in the community.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/cm-levels-prevention-gen1.webp",
+    "alt": "An iceberg floats with a small tip above the sea and a vast mass hidden below the surface.",
+    "caption": "Iceberg view of seen cases above hidden burden below Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Use the **epidemiological triad** of agent, host and environment when classifying disease causation. Time is not one of the three components. Remember the main exam traps: BCG at birth is primary prevention by specific protection, and a total mastectomy for breast cancer is secondary prevention rather than tertiary. Primordial prevention is delivered mainly through individual and mass education, aiming at children and lifestyle formation. Indian exam answers follow the Park framework throughout.",
    "say": "Use the epidemiological triad of agent, host and environment when classifying disease causation. Time is not one of the three components. Remember the main exam traps: BCG at birth is primary prevention by specific protection, and a total mastectomy for breast cancer is secondary prevention rather than tertiary. Primordial prevention is delivered mainly through individual and mass education, aiming at children and lifestyle formation. Indian exam answers follow the Park framework throughout.",
    "vis": {
@@ -167,6 +178,51 @@
      [
       "Environment",
       "Crowding, sanitation, climate"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Place the action on the right prevention level. Primordial prevention stops risk factors from appearing. Primary prevention uses health promotion or specific protection, so BCG at birth is primary prevention. Secondary prevention is early diagnosis and prompt treatment. A total mastectomy for breast cancer is secondary, not tertiary. Tertiary prevention limits disability and rehabilitates. The epidemiological triad is agent, host and environment. Time is not one of the three. Impairment leads to disability, then handicap.",
+   "say": "High-yield for the exam: Place the action on the right prevention level. Primordial prevention stops risk factors from appearing. Primary prevention uses health promotion or specific protection, so BCG at birth is primary prevention. Secondary prevention is early diagnosis and prompt treatment. A total mastectomy for breast cancer is secondary, not tertiary. Tertiary prevention limits disability and rehabilitates. The epidemiological triad is agent, host and environment. Time is not one of the three. Impairment leads to disability, then handicap.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Primordial",
+      "Stops risk factors from appearing"
+     ],
+     [
+      "Primary modes",
+      "Health promotion or specific protection"
+     ],
+     [
+      "BCG at birth",
+      "Primary prevention, specific protection"
+     ],
+     [
+      "Secondary",
+      "Early diagnosis and prompt treatment"
+     ],
+     [
+      "Mastectomy",
+      "Secondary prevention, not tertiary"
+     ],
+     [
+      "Tertiary",
+      "Limits disability and rehabilitates"
+     ],
+     [
+      "Triad",
+      "Agent, host and environment only"
+     ],
+     [
+      "Impairment sequence",
+      "Impairment, then disability, then handicap"
      ]
     ]
    }

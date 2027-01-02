@@ -1,6 +1,7 @@
 {
   "id": "fixed_drug_eruption",
   "name": "Fixed drug eruption",
+  "hyTerms": ["delayed hypersensitivity reaction","Intraepidermal CD8 memory T lymphocytes","resident effector-memory cells","basal keratinocytes","interface dermatitis","keratinocyte necrosis","pigment incontinence","grey-brown pigmentation","generalised bullous variant","lips, genitalia, hands and feet","post-inflammatory pigmentation","antibiotics","non-steroidal anti-inflammatory drugs","paracetamol","sedatives","skin detachment","Stevens-Johnson syndrome","toxic epidermal necrolysis","necrotic keratinocytes","lichenoid infiltrate","topical corticosteroids","supportive care","Widespread blistering","severe cutaneous adverse reaction","Significant mucosal involvement","Skin biopsy","Patch testing","Oral provocation testing","Erythema multiforme","Arthropod bite reactions","Bullous pemphigoid","Post-inflammatory hyperpigmentation","oral antihistamines","fluid and electrolyte support","burns setting"],
   "aliases": [
     "FDE",
     "fixed drug reaction",
@@ -107,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of fixed drug eruption."
+    },
+    {
+      "id": "fixed_drug_eruption-fixed-drug-eruption-total-management-aad-bad-eaaci-iadvl",
+      "title": "Fixed Drug Eruption Total Management (AAD / BAD / EAACI / IADVL)",
+      "page": "/kb/pathways/fixed-drug-eruption-total-management-aad-bad-eaaci-iadvl.html"
     }
   ],
   "tables": [
@@ -456,6 +462,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "fixed-drug-eruption-fig1",
+      "type": "image",
+      "title": "Fixed Drug Eruption",
+      "src": "v1/kb/media/fixed-drug-eruption-fig1.webp",
+      "alt": "A composite image showing a classic fixed drug eruption lesion, its post-inflammatory pigmentation, and a histological view.",
+      "caption": "Clinical features and histology of fixed drug eruption. Illustration: StewardMD original.",
+      "ar": 1.8349
     }
   ]
 }

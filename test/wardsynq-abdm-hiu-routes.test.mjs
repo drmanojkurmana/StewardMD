@@ -53,7 +53,7 @@ const { onRequest } = await import("../functions/api/connect/[[path]].js");
 import { ENDPOINTS } from "../functions/_connect/abdm/gateway.js";
 import { makeAbdmDb, makeR2 } from "../functions/_connect/abdm/abdm-testkit.js";
 import { makeMockKv } from "../functions/_connect/testkit.js";
-import { getConsentReq, getTxnByRequestId } from "../functions/_connect/abdm/state.js";
+import { getConsentReq, getTxnByRequestId, listBuffered } from "../functions/_connect/abdm/state.js";
 import { makeHiuMockGateway } from "./connect/abdm/mock-gateway.mjs";
 
 /* THE REAL CLOCK, deliberately. The composition root injects `() => new Date().toISOString()`, and
@@ -151,10 +151,14 @@ async function setup(over) {
 const json = (obj, status) => ({ ok: status < 400, status, json: async () => obj, text: async () => JSON.stringify(obj),
   headers: { get: () => null }, clone() { return this; } });
 
-const post = (env, path, body, email) => onRequest({
+const post = (env, path, body, email, extraHeaders) => onRequest({
   request: new Request("https://x/api/connect" + path, {
     method: "POST",
-    headers: { "Content-Type": "application/json", ...(email === null ? {} : { "Cf-Access-Authenticated-User-Email": email || EMAIL }) },
+    headers: {
+      "Content-Type": "application/json",
+      ...(email === null ? {} : { "Cf-Access-Authenticated-User-Email": email || EMAIL }),
+      ...(extraHeaders || {}),
+    },
     body: JSON.stringify(body || {}),
   }),
   env,
@@ -375,7 +379,7 @@ test("12. POST /api/connect/abdm/hiu/consent-request sends the doctor's registra
   assert.equal((await read(await post(h2.env, "/abdm/hiu/consent-request", consentBody(), null))).__status, 401, "no session is refused");
 });
 
-test("13. POST /api/connect/abdm/hiu/data (the V3 dataPushUrl) decrypts and acknowledges through the same consume tail", async () => {
+test("13. POST /api/connect/abdm/hiu/data (the V3 dataPushUrl) requires gateway auth, decrypts and acknowledges through the same consume tail", async () => {
   const h = await setup();
   await post(h.env, "/abdm/hiu/consent-request", consentBody());
   await h.mock.fireConsentNotify();
@@ -384,10 +388,13 @@ test("13. POST /api/connect/abdm/hiu/data (the V3 dataPushUrl) decrypts and ackn
   assert.equal(d.__status, 200, JSON.stringify(d));
   await h.mock.fireOnRequest();
   const body = await h.mock.v3PushBody({ docs: [ndhmDoc()] });
-  const r = await read(await post(h.env, "/abdm/hiu/data", body, null));
+  const bearer = await h.mock.signBearer();
+  const r = await read(await post(h.env, "/abdm/hiu/data", body, null, { Authorization: "Bearer " + bearer }));
   assert.equal(r.__status, 202, JSON.stringify(r));
+  assert.equal(r.outcome, "TRANSFERRED");
   assert.equal(h.mock.acks.length, 1, "decrypted with our sealed key and acknowledged exactly once");
-  const again = await read(await post(h.env, "/abdm/hiu/data", body, null));
+  assert.equal(h.mock.acks[0].sessionStatus, "TRANSFERRED");
+  const again = await read(await post(h.env, "/abdm/hiu/data", body, null, { Authorization: "Bearer " + bearer }));
   assert.equal(again.__status, 202);
   assert.equal(again.deduped, true, "a re-delivery after the ack buffers nothing");
   assert.equal(h.mock.acks.length, 1);
@@ -401,9 +408,103 @@ test("14. a V3 push for a transaction this hospital never started buffers nothin
   await post(h.env, "/abdm/hiu/data-request", dataBody(h.mock.consentId));
   await h.mock.fireOnRequest();
   const body = await h.mock.v3PushBody({ docs: [ndhmDoc()], transactionId: "txn-nobody-started" });
-  const r = await read(await post(h.env, "/abdm/hiu/data", body, null));
+  const bearer = await h.mock.signBearer();
+  const r = await read(await post(h.env, "/abdm/hiu/data", body, null, { Authorization: "Bearer " + bearer }));
   assert.equal(r.__status, 403, JSON.stringify(r));
   assert.equal(r.error, "unknown_correlation");
   assert.equal((await h.r2.list({ prefix: "" })).objects.length, 0, "R2 untouched");
   assert.equal(h.mock.acks.length, 0);
+});
+
+test("15. forged or unauthenticated POST /api/connect/abdm/hiu/data push is rejected before touching R2 or txn state", async () => {
+  const h = await setup();
+  await post(h.env, "/abdm/hiu/consent-request", consentBody());
+  await h.mock.fireConsentNotify();
+  await h.mock.fireOnFetch(SCOPE);
+  await post(h.env, "/abdm/hiu/data-request", dataBody(h.mock.consentId));
+  await h.mock.fireOnRequest();
+  const body = await h.mock.v3PushBody({ docs: [ndhmDoc()] });
+
+  // No Authorization header at all
+  const noAuth = await read(await post(h.env, "/abdm/hiu/data", body, null));
+  assert.equal(noAuth.__status, 401, JSON.stringify(noAuth));
+  assert.equal(noAuth.error, "rejected");
+
+  // Forged HS256 / junk token
+  const forged = await read(await post(h.env, "/abdm/hiu/data", body, null, {
+    Authorization: "Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwczovL2Rldi5hYmRtLmdvdi5pbi9hdXRoL3JlYWxtcy9jZW50cmFsLXJlZ2lzdHJ5In0.zzzz",
+  }));
+  assert.equal(forged.__status, 401, JSON.stringify(forged));
+
+  // Expired token
+  const expired = await h.mock.signBearer({ exp: Math.floor(Date.now() / 1000) - 60 });
+  const expRes = await read(await post(h.env, "/abdm/hiu/data", body, null, { Authorization: "Bearer " + expired }));
+  assert.equal(expRes.__status, 401, JSON.stringify(expRes));
+
+  // Wrong issuer
+  const wrongIss = await h.mock.signBearer({ iss: "https://evil.example/auth/realms/central-registry" });
+  const issRes = await read(await post(h.env, "/abdm/hiu/data", body, null, { Authorization: "Bearer " + wrongIss }));
+  assert.equal(issRes.__status, 401, JSON.stringify(issRes));
+
+  // Unknown RSA key
+  const rogue = await webcrypto.subtle.generateKey(
+    { name: "RSASSA-PKCS1-v1_5", modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: "SHA-256" },
+    true, ["sign", "verify"]);
+  const b64u = (v) => Buffer.from(v).toString("base64url");
+  const hdr = b64u(JSON.stringify({ alg: "RS256", kid: "abdm-cm-1", typ: "JWT" }));
+  const pay = b64u(JSON.stringify({ iss: "https://dev.abdm.gov.in/auth/realms/central-registry", exp: Math.floor(Date.now() / 1000) + 600 }));
+  const sig = await webcrypto.subtle.sign("RSASSA-PKCS1-v1_5", rogue.privateKey, new TextEncoder().encode(hdr + "." + pay));
+  const rogueTok = hdr + "." + pay + "." + b64u(sig);
+  const rogueRes = await read(await post(h.env, "/abdm/hiu/data", body, null, { Authorization: "Bearer " + rogueTok }));
+  assert.equal(rogueRes.__status, 401, JSON.stringify(rogueRes));
+
+  assert.equal((await h.r2.list({ prefix: "" })).objects.length, 0, "R2 buffer untouched by forged pushes");
+  assert.equal(h.mock.acks.length, 0, "no hiNotify ack");
+  assert.equal((h.db._tables.connect_abdm_txn[0] || {}).ack_claimed, 0, "ack_claimed still 0");
+});
+
+test("16. V3 push reports real PARTIAL outcome (not hardcoded TRANSFERRED) when one entry fails decryption", async () => {
+  const h = await setup({ knobs: { partial: true } });
+  await post(h.env, "/abdm/hiu/consent-request", consentBody());
+  await h.mock.fireConsentNotify();
+  await h.mock.fireOnFetch(SCOPE);
+  await post(h.env, "/abdm/hiu/data-request", dataBody(h.mock.consentId));
+  await h.mock.fireOnRequest();
+  const body = await h.mock.v3PushBody({ docs: [ndhmDoc(), ndhmDoc()], partial: true });
+  const bearer = await h.mock.signBearer();
+  const r = await read(await post(h.env, "/abdm/hiu/data", body, null, { Authorization: "Bearer " + bearer }));
+  assert.equal(r.__status, 202, JSON.stringify(r));
+  assert.equal(r.outcome, "PARTIAL");
+  assert.equal(h.mock.acks.length, 1);
+  assert.equal(h.mock.acks[0].sessionStatus, "PARTIAL", "hiNotify reports real PARTIAL outcome, not TRANSFERRED");
+});
+
+test("17. V3 push where ALL entries fail decryption keeps ack_claimed=0 and R2 buffer intact, allowing valid retry", async () => {
+  const h = await setup({ knobs: { partial: true } });
+  await post(h.env, "/abdm/hiu/consent-request", consentBody());
+  await h.mock.fireConsentNotify();
+  await h.mock.fireOnFetch(SCOPE);
+  const d = await read(await post(h.env, "/abdm/hiu/data-request", dataBody(h.mock.consentId)));
+  await h.mock.fireOnRequest();
+  const badBody = await h.mock.v3PushBody({ docs: [ndhmDoc()], partial: true }); // single entry, corrupted
+  const bearer = await h.mock.signBearer();
+  const r = await read(await post(h.env, "/abdm/hiu/data", badBody, null, { Authorization: "Bearer " + bearer }));
+  assert.equal(r.__status, 202, JSON.stringify(r));
+  assert.equal(r.outcome, "FAILED");
+  assert.equal(r.ok, false);
+  assert.equal(h.mock.acks.length, 0, "no hiNotify on all-fail decryption");
+  assert.equal((await getTxnByRequestId(h.db, d.requestId)).ack_claimed, 0, "ack_claimed stays 0");
+  assert.equal((await getTxnByRequestId(h.db, d.requestId)).status, "RECEIVING", "FSM stays RECEIVING");
+  assert.equal((await listBuffered(h.r2, h.mock.transactionId)).length, 1, "R2 buffer retained");
+
+  // A valid retry for the same careContextReference now succeeds and claims the ack
+  const goodBody = await h.mock.v3PushBody({ docs: [ndhmDoc()], partial: false });
+  const ok = await read(await post(h.env, "/abdm/hiu/data", goodBody, null, { Authorization: "Bearer " + bearer }));
+  assert.equal(ok.__status, 202, JSON.stringify(ok));
+  assert.equal(ok.outcome, "TRANSFERRED");
+  assert.equal(ok.ok, true);
+  assert.equal(h.mock.acks.length, 1);
+  assert.equal(h.mock.acks[0].sessionStatus, "TRANSFERRED");
+  assert.equal((await getTxnByRequestId(h.db, d.requestId)).ack_claimed, 1);
+  assert.equal((await listBuffered(h.r2, h.mock.transactionId)).length, 0, "buffer deleted after winning ack");
 });

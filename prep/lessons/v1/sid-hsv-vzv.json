@@ -3,7 +3,7 @@
  "module": "sid-hsv-vzv",
  "subject": "ss-infectious-diseases",
  "title": "Herpes simplex and varicella zoster infections: high-yield essentials",
- "minutes": 7,
+ "minutes": 8,
  "steps": [
   {
    "tx": "Herpes simplex virus (HSV) and varicella zoster virus (VZV) are both **alpha herpesviruses** that establish lifelong latency in sensory ganglia. HSV-1 usually causes orolabial disease, while HSV-2 is the main cause of genital herpes. VZV causes primary varicella (chickenpox) and, after reactivation, herpes zoster (shingles). Reactivation risk rises with age and immunosuppression. Know the sites of latency and the typical clinical patterns, because exams test these links directly.",
@@ -84,6 +84,17 @@
    }
   },
   {
+   "tx": "The photo shows grouped clear vesicles on a red base across the nose with some crusted spots. Labels mark the **nasociliary branch** territory and warn of high ocular risk. This is the **Hutchinson sign** of herpes zoster where nose skin disease signals **eye** involvement. Such patients need urgent **ophthalmology review** with dilated fundus exam because keratitis uveitis and retinitis can threaten sight.",
+   "say": "The close photo shows clustered blisters on reddened nasal skin, marking the nasociliary territory. A sore on the nose tip or side in shingles warns the eye is at risk. These patients need same day eye review with a dilated exam, since inflammation inside the eye can threaten vision, plus early antiviral treatment for the shingles itself.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/sid-hsv-vzv-gen1.webp",
+    "alt": "Close photo shows grouped nasal vesicles on a red base marking nasociliary territory with high ocular risk.",
+    "caption": "Grouped nasal vesicles warn of eye involvement Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Herpes simplex encephalitis is the most common sporadic fatal encephalitis, with a predilection for the **temporal lobes**. Suspect it in patients with fever, altered mental status and focal or seizure features. Start empirical intravenous aciclovir without waiting for results, because early CSF HSV PCR can be falsely negative. Confirm with MRI showing temporal lobe changes and CSF PCR. A negative PCR should not stop treatment unless repeat testing is also negative.",
    "say": "Herpes simplex encephalitis is the commonest sporadic fatal encephalitis and tends to affect the temporal lobes. Suspect it in patients with fever, altered mental state and focal or seizure features. Start intravenous aciclovir empirically without waiting, because early CSF PCR can be falsely negative. MRI often shows temporal lobe changes, and CSF PCR confirms the diagnosis. A single negative PCR should not stop treatment.",
    "vis": {
@@ -127,6 +138,51 @@
    "tx": "Varicella pneumonia is the most serious complication of chickenpox in adults and must be treated with **intravenous aciclovir**. Herpes zoster vaccine should be given to adults aged 50 and above; the recombinant zoster vaccine is preferred over the live vaccine and is recommended even after prior zoster. Live varicella vaccine is contraindicated in immunocompromised patients. Discharge teaching on contact precautions and vaccination completes the lesson.",
    "say": "Varicella pneumonia is the most serious complication of chickenpox in adults and needs intravenous aciclovir. The recombinant zoster vaccine is preferred and is advised for adults aged 50 and over, even after a previous episode of zoster. Live varicella vaccine is contraindicated in immunocompromised patients. Remember these points for exams.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: HSV encephalitis favours temporal lobes and kills untreated, so start intravenous aciclovir 10 mg per kg eight hourly before results return. A nose tip vesicle is Hutchinson sign and demands urgent eye review. Varicella pneumonia in adults also needs intravenous aciclovir.",
+   "say": "High-yield for the exam: HSV encephalitis favours temporal lobes and kills untreated, so start intravenous aciclovir 10 mg per kg eight hourly before results return. A nose tip vesicle is Hutchinson sign and demands urgent eye review. Varicella pneumonia in adults also needs intravenous aciclovir.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Latency site HSV VZV",
+      "Sensory ganglia lifelong"
+     ],
+     [
+      "Primary HSV-1 childhood disease",
+      "Gingivostomatitis, painful oral ulcers"
+     ],
+     [
+      "Hutchinson sign meaning",
+      "Nasociliary involvement, ocular risk"
+     ],
+     [
+      "HSV encephalitis lobe",
+      "Temporal lobes, most common fatal sporadic"
+     ],
+     [
+      "Encephalitis aciclovir dose",
+      "10 mg per kg IV eight hourly"
+     ],
+     [
+      "Encephalitis course length",
+      "14 to 21 days"
+     ],
+     [
+      "Resistant HSV treatment",
+      "Foscarnet, immunocompromised mainly"
+     ],
+     [
+      "Zoster vaccine age",
+      "Adults 50 and above, recombinant preferred"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [

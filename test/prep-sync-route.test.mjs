@@ -101,8 +101,8 @@ import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 const SRC = fs.readFileSync(new URL("../prep-sync.js", import.meta.url), "utf8");
 const CORE = require("../specialty-core.js");
-function win(env, tok, uid) {
-  const ls = new Map();
+function win(env, tok, uid, acct = "0") {
+  const ls = new Map([["smd_prep_acct", acct]]);   // "0": the old opt-in behaviour; "1": a signed-in account syncs on its own
   const w = {
     document: { addEventListener() {} }, SPECIALTY_CORE: CORE,
     localStorage: { getItem: (k) => (ls.has(k) ? ls.get(k) : null), setItem: (k, v) => ls.set(k, String(v)), removeItem: (k) => ls.delete(k) },
@@ -156,4 +156,24 @@ test("client end to end: enable, review, sync both ways, 412 retry, disable with
   // B still on: its next sync sees no server copy, re-uploads its own state under the new salt
   assert.equal((await B.PREP_SYNC.sync("t")).ok, true);
   assert.ok(store(B).cards["p:ana:q3"]);
+});
+
+test("account scope: a signed-in account syncs on its own, follows to a second phone, and honours an opt-out", async () => {
+  const env = { PREP_ARENA_DB: d1() };
+  const A = win(env, "tok-a", "uid-alpha-123", "1");
+  A.localStorage.setItem("smd_prep_v1", JSON.stringify({ v: 1, cards: { "p:ana:q1": [5, 3, 100, 103, 1, 0] }, conf: {}, days: { 100: 1 }, mod: { ana: { t: 1, ok: 1, last: 100 } }, exam: "usmle" }));
+  assert.equal((await A.PREP_SYNC.auto()).ok, true);
+  assert.equal(A.PREP_SYNC.status().on, true, "on without anyone opening settings");
+  // The same account on a brand-new phone gets the progress with no setup.
+  const P2 = win(env, "tok-a", "uid-alpha-123", "1");
+  assert.equal((await P2.PREP_SYNC.auto()).ok, true);
+  assert.ok(store(P2).cards["p:ana:q1"], "progress shows on the second phone");
+  // A different account on that phone gets none of it.
+  const P3 = win(env, "tok-b", "uid-beta-456", "1");
+  await P3.PREP_SYNC.auto();
+  assert.equal(store(P3).cards && store(P3).cards["p:ana:q1"], undefined);
+  // Turning sync off for this account sticks: auto() leaves it off.
+  await P2.PREP_SYNC.disable();
+  assert.equal((await P2.PREP_SYNC.auto()).err, "off");
+  assert.equal(P2.PREP_SYNC.status().on, false);
 });

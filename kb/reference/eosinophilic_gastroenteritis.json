@@ -1,6 +1,7 @@
 {
   "id": "eosinophilic_gastroenteritis",
   "name": "Eosinophilic gastroenteritis",
+  "hyTerms": ["interleukin-5","eotaxin","toxic granule proteins","eosinophilic ascites","eosinophil-rich ascites","Peripheral blood eosinophilia","food allergy","asthma, eczema","multiple biopsies from several sites","erythema, nodularity or ulceration","Stool microscopy and serology","Diagnostic paracentesis","strongyloidiasis","anisakiasis","Hypereosinophilic syndrome with gastrointestinal involvement","Drug-induced eosinophilic mucosal injury","Dietary elimination therapy","systemic prednisolone or targeted budesonide","anti-IL-5 biologics","iron deficiency and protein loss","bowel obstruction","transmural muscular disease","relapsing-remitting course"],
   "aliases": [
     "eosinophilic gastroenteropathy",
     "EGE",
@@ -106,6 +107,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of eosinophilic gastroenteritis."
+    },
+    {
+      "id": "eosinophilic_gastroenteritis-eosinophilic-gastroenteritis-colitis-egid-total-management-aga-espghan-joint-consensus",
+      "title": "Eosinophilic Gastroenteritis & Colitis (EGID) Total Management (AGA / ESPGHAN / Joint Consensus)",
+      "page": "/kb/pathways/eosinophilic-gastroenteritis-colitis-egid-total-management-aga-espghan-joint-consensus.html"
     }
   ],
   "tables": [
@@ -153,11 +159,6 @@
       "id": "c1",
       "label": "Sleisenger and Fordtran's Gastrointestinal and Liver Disease",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 294-6",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -710,6 +711,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "eosinophilic-gastroenteritis-fig1",
+      "type": "image",
+      "title": "EGE: Pathology & Clinical Impact",
+      "src": "v1/kb/media/eosinophilic-gastroenteritis-fig1.webp",
+      "alt": "A composite image showing microscopic eosinophilic infiltration, endoscopic views of inflamed GI mucosa, and a diagram illustrating how eosinophil accumulation in different bowel layers causes distinct symptoms.",
+      "caption": "Histology, endoscopy, and diagram showing eosinophilic infiltration of bowel layers and symptoms. Illustration: StewardMD original.",
+      "ar": 1.8349
     }
   ]
 }

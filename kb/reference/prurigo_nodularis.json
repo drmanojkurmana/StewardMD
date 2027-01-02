@@ -1,6 +1,7 @@
 {
   "id": "prurigo_nodularis",
   "name": "Prurigo nodularis",
+  "hyTerms": ["itch-scratch cycle","butterfly sign","hyperkeratotic nodules","extensor limbs","chronic kidney disease","atopic dermatitis","hepatobiliary disease","thyroid dysfunction","HIV","lymphoma","Neural hyperplasia","pruritogenic cytokines","cutaneous nerve fibres","dermal fibrosis","epidermal hyperplasia","bullous pemphigoid","Pemphigoid nodularis","Hypertrophic lichen planus","Lichen simplex chronicus","acquired reactive perforating collagenosis","Skin biopsy","Full blood count","renal and liver function tests","Thyroid function tests","Intralesional corticosteroid injection","narrowband ultraviolet B","dupilumab","methotrexate","ciclosporin","gabapentinoids","topical calcineurin inhibitors","lymphadenopathy","night sweats","weight loss"],
   "aliases": [
     "nodular prurigo",
     "Hyde prurigo nodularis",
@@ -56,7 +57,8 @@
     ],
     "references": [
       "Rook's Textbook of Dermatology",
-      "Fitzpatrick's Dermatology in General Medicine"
+      "Fitzpatrick's Dermatology in General Medicine",
+      "FDA approval of nemolizumab for prurigo nodularis, Aug 2024"
     ],
     "crossLinks": [],
     "management": [
@@ -65,7 +67,7 @@
       "Intralesional corticosteroid injection for individual resistant nodules",
       "Antipruritic measures including emollients, topical menthol, sedating antihistamines and neuromodulators such as gabapentinoids",
       "Phototherapy with narrowband ultraviolet B for widespread disease",
-      "Systemic or biologic therapy for refractory cases, notably dupilumab, or immunosuppressants such as methotrexate or ciclosporin",
+      "Systemic or biologic therapy for refractory cases, notably dupilumab or the anti-IL-31 antibody nemolizumab (every 4 weeks, approved for adults in 2024), or immunosuppressants such as methotrexate or ciclosporin",
       "Psychological support to address scratching behaviour, with dermatology referral for resistant disease"
     ]
   },
@@ -107,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of prurigo nodularis."
+    },
+    {
+      "id": "prurigo_nodularis-prurigo-nodularis-pn-total-management-ifsi-aad-eadv-iadvl",
+      "title": "Prurigo Nodularis (PN) Total Management (IFSI / AAD / EADV / IADVL)",
+      "page": "/kb/pathways/prurigo-nodularis-pn-total-management-ifsi-aad-eadv-iadvl.html"
     }
   ],
   "tables": [
@@ -316,7 +323,7 @@
           "parameter": "Systemic or biologic therapy",
           "cells": [
             {
-              "text": "Refractory cases: dupilumab, methotrexate or ciclosporin"
+              "text": "Refractory cases: dupilumab, nemolizumab, methotrexate or ciclosporin"
             }
           ],
           "cite": "c1"
@@ -463,6 +470,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "prurigo-nodularis-fig1",
+      "type": "image",
+      "title": "Prurigo Nodularis Clinical Histopathology",
+      "src": "v1/kb/media/prurigo-nodularis-fig1.webp",
+      "alt": "Illustration of lower extremity excoriated hyperkeratotic nodules alongside a skin biopsy block showing compact orthokeratosis, irregular epidermal hyperplasia, and dermal neural hypertrophy.",
+      "caption": "Diagram and micrograph showing excoriated nodules, compact orthokeratosis, epidermal hyperplasia, and neural hypertrophy. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

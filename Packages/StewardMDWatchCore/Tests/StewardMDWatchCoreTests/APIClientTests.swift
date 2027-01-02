@@ -89,4 +89,57 @@ final class APIClientTests: XCTestCase {
             XCTAssertEqual(error as? APIError, .http(503))
         }
     }
+
+    private static func bodyJSON(from req: URLRequest) throws -> [String: Any] {
+        var data = req.httpBody ?? Data()
+        if data.isEmpty, let stream = req.httpBodyStream {
+            stream.open()
+            defer { stream.close() }
+            let buf = UnsafeMutablePointer<UInt8>.allocate(capacity: 1024)
+            defer { buf.deallocate() }
+            while stream.hasBytesAvailable {
+                let n = stream.read(buf, maxLength: 1024)
+                if n > 0 { data.append(buf, count: n) } else { break }
+            }
+        }
+        return try JSONSerialization.jsonObject(with: data) as! [String: Any]
+    }
+
+    func testSetTaskStatusEncodesOptionalOperationId() async throws {
+        nonisolated(unsafe) var captured: [String: Any] = [:]
+        MockURLProtocol.handler = { req in
+            XCTAssertTrue(req.url!.absoluteString.hasSuffix("/api/watch/task"))
+            XCTAssertEqual(req.httpMethod, "POST")
+            captured = (try? Self.bodyJSON(from: req)) ?? [:]
+            return (HTTPURLResponse(url: req.url!, statusCode: 200, httpVersion: nil, headerFields: nil)!, Data(#"{"ok":true}"#.utf8))
+        }
+        let api = AppAPI(client: makeClient(token: StubToken()))
+
+        try await api.setTaskStatus(gid: "g1", pid: "p1", taskId: "t1", status: "done")
+        XCTAssertNil(captured["operationId"])
+        XCTAssertEqual(captured["taskId"] as? String, "t1")
+
+        try await api.setTaskStatus(gid: "g1", pid: "p1", taskId: "t1", status: "done", operationId: "op-123")
+        XCTAssertEqual(captured["operationId"] as? String, "op-123")
+    }
+
+    func testAppendTimelineEncodesOptionalOperationId() async throws {
+        nonisolated(unsafe) var captured: [String: Any] = [:]
+        MockURLProtocol.handler = { req in
+            XCTAssertTrue(req.url!.absoluteString.hasSuffix("/api/watch/timeline"))
+            XCTAssertEqual(req.httpMethod, "POST")
+            captured = (try? Self.bodyJSON(from: req)) ?? [:]
+            return (HTTPURLResponse(url: req.url!, statusCode: 200, httpVersion: nil, headerFields: nil)!, Data(#"{"ok":true}"#.utf8))
+        }
+        let api = AppAPI(client: makeClient(token: StubToken()))
+
+        try await api.appendTimeline(gid: "g1", pid: "p1", title: "Acked")
+        XCTAssertNil(captured["operationId"])
+        XCTAssertEqual(captured["title"] as? String, "Acked")
+
+        try await api.appendTimeline(gid: "g1", pid: "p1", title: "Acked", type: "lab", detail: "K 6.8", operationId: "op-456")
+        XCTAssertEqual(captured["operationId"] as? String, "op-456")
+        XCTAssertEqual(captured["type"] as? String, "lab")
+        XCTAssertEqual(captured["detail"] as? String, "K 6.8")
+    }
 }

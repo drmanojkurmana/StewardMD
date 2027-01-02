@@ -80,7 +80,7 @@
   }
 
   function caption(d) {
-    return "Committed to continuous evidence-based learning — a " + d.streakDays + "-day StewardMD learning streak and " + d.knowledgeUnits +
+    return "Committed to continuous evidence-based learning: a " + d.streakDays + "-day StewardMD learning streak and " + d.knowledgeUnits +
       " Knowledge Units so far. Level " + d.level + " · " + d.levelName + ".\n\n#StewardMD #MedicalEducation #EvidenceBasedMedicine #DoctorLife";
   }
 
@@ -302,16 +302,18 @@
       if (native && C.Plugins && C.Plugins.Filesystem && C.Plugins.Share) {
         return blobToBase64(blob).then(function (b64) {
           return C.Plugins.Filesystem.writeFile({ path: fname, data: b64, directory: "CACHE" }).then(function (w) {
+            try { window.SMD_HAPTICS && SMD_HAPTICS.light(); } catch (e0) {}
             return C.Plugins.Share.share({ title: "My StewardMD learning streak", text: cap || "", url: w.uri, dialogTitle: "Share your achievement" });
           });
         });
       }
       var file = new File([blob], fname, { type: "image/png" });
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try { window.SMD_HAPTICS && SMD_HAPTICS.light(); } catch (e0) {}
         return navigator.share({ files: [file], text: cap || "", title: "My StewardMD learning streak" });
       }
       downloadBlob(blob, fname);
-      try { if (navigator.clipboard && cap) navigator.clipboard.writeText(cap); } catch (e) {}
+      try { if (navigator.clipboard && cap) navigator.clipboard.writeText(cap).then(function () { try { window.SMD_HAPTICS && SMD_HAPTICS.success(); } catch (e0) {} }, function () {}); } catch (e) {}
       if (window.SMD_toast) window.SMD_toast("Card downloaded" + (cap ? " · caption copied" : ""));
       return null;
     });
@@ -361,7 +363,7 @@
     ov.querySelector("[data-dl]").addEventListener("click", function () { render(format).then(canvasToBlob).then(function (b) { if (b) downloadBlob(b, "stewardmd-streak.png"); }); });
     ov.querySelector("[data-share]").addEventListener("click", function () {
       var btn = ov.querySelector("[data-share]"); btn.textContent = "Preparing…"; btn.disabled = true;
-      share(format, capEl.value).then(function () { close(); }).catch(function () { btn.textContent = "Share"; btn.disabled = false; if (window.SMD_toast) window.SMD_toast("Couldn't share — try Download"); });
+      share(format, capEl.value).then(function () { close(); }).catch(function () { btn.textContent = "Share"; btn.disabled = false; if (window.SMD_toast) window.SMD_toast("Couldn't share: try Download"); });
     });
     refresh();
   }

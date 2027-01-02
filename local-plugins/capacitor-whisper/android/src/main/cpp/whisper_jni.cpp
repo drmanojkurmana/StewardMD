@@ -4,6 +4,7 @@
 // WhisperNative.kt (an `object`, so each native method receives the singleton `jobject`). The
 // decoding config mirrors the iOS WhisperEngine (beam search, no timestamps, no_context,
 // suppress_blank) so Android and iOS transcribe identically. Audio never leaves this process.
+#include <algorithm>
 #include <jni.h>
 #include <string>
 #include <vector>
@@ -40,7 +41,7 @@ Java_in_stewardmd_whisper_WhisperNative_freeContext(
 JNIEXPORT jstring JNICALL
 Java_in_stewardmd_whisper_WhisperNative_fullTranscribe(
         JNIEnv* env, jobject /*thiz*/, jlong ctxHandle, jfloatArray samples,
-        jstring language, jstring initialPrompt, jint nThreads, jint beamSize) {
+        jstring language, jstring initialPrompt, jint nThreads, jint beamSize, jint windowPad) {
     auto* ctx = reinterpret_cast<whisper_context*>(ctxHandle);
     if (ctx == nullptr) return nullptr;
 
@@ -67,10 +68,21 @@ Java_in_stewardmd_whisper_WhisperNative_fullTranscribe(
     p.no_timestamps    = true;
     p.translate        = false;
     p.no_context       = true;   // one-shot dictation, don't carry prior context
-    p.suppress_blank   = true;
+    p.suppress_blank   = windowPad <= 0;  // a model trained for the short window may answer with nothing; others only do worse
+    // whisper.cpp decodes a block again, up to 5 times, when the text looks repetitive. Normal Telugu often looks
+    // so to it: 51-86 s for a 8-12 s block on a Pixel 9. So: a less sensitive check, and one retry at most.
+    // Not zero retries: on noise it then writes long made-up text.
+    p.temperature_inc  = 0.6f;   // 0, then 0.6
+    // windowPad > 0 only for a model trained for it: listen to the speech plus that many 20 ms steps.
+    // Under 8 s: rounded up to 256 steps, the wider window that single drug names need; 1500 steps = 30 s.
+    // From 8 s: the speech plus 48 steps, exact (needs the corrected engine, see CMakeLists.txt). 20% less work a block.
+    if (windowPad > 0) p.audio_ctx = std::min(1500, n >= 8 * 16000 ? (int) n / 320 + 48
+                                                                  : ((int) n / 320 + (int) windowPad + 255) / 256 * 256);
     bool detect = (lang == nullptr || lang[0] == '\0' || std::string(lang) == "auto");
     p.language        = detect ? "auto" : lang;
     p.detect_language = detect;
+    // Hindi needs the stricter check, or a phrase said over and over gets through. It only slows Telugu down.
+    p.entropy_thold   = std::string(p.language) == "hi" ? 2.1f : 1.8f;  // whisper.cpp default 2.4
     if (prompt != nullptr && prompt[0] != '\0') p.initial_prompt = prompt;
 
     LOGI("fullTranscribe: begin samples=%d threads=%d beam=%d lang=%s", n, (int) nThreads, (int) beamSize, p.language);

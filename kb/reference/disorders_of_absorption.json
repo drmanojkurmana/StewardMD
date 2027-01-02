@@ -1,6 +1,7 @@
 {
   "id": "disorders_of_absorption",
   "name": "Malabsorption (Disorders of Absorption)",
+  "hyTerms": ["enterohepatic circulation of bile acids","small-intestinal bacterial overgrowth","HLA-DQ2/DQ8","villus atrophy","crypt hyperplasia","abetalipoproteinemia","chylomicrons","protein-losing enteropathy","Tissue transglutaminase IgA","anti-deamidated gliadin peptide","intraepithelial lymphocytes","Marsh classification","negative predictive value >99%","Dermatitis herpetiformis","gluten-free diet","Tropical sprue","folate and vitamin B12","Whipple's disease","Tropheryma whipplei","PAS-positive","cholerheic","bile-acid sequestrants","Chronic pancreatitis","exocrine pancreatic insufficiency","stool elastase","calcium-oxalate renal stones","refractory celiac disease","enteropathy-associated T-cell lymphoma","alpha-1 antitrypsin","Short-bowel syndrome","72-h quantitative fecal fat collection","Sudan III stain","stool osmotic gap","breath hydrogen test","rifaximin","pancreatic enzyme replacement therapy","intestinal lymphangiectasia","ileocecal valve"],
   "system": "Gastroenterology",
   "class": "non_infective",
   "chapter": 336,
@@ -196,16 +197,6 @@
       "kind": "entry"
     },
     {
-      "id": "c2",
-      "label": "Tables PDF, Table 294-7",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 294-6",
-      "kind": "user-supplied"
-    },
-    {
       "id": "c4",
       "label": "Merck Manual Professional, Tropical Sprue",
       "url": "https://www.merckmanuals.com/professional/gastrointestinal-disorders/malabsorption-syndromes/tropical-sprue",
@@ -216,11 +207,6 @@
       "label": "Merck Manual Professional, Whipple Disease",
       "url": "https://www.merckmanuals.com/professional/gastrointestinal-disorders/malabsorption-syndromes/whipple-disease",
       "kind": "web"
-    },
-    {
-      "id": "c6",
-      "label": "Tables PDF, Table e37-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -364,7 +350,7 @@
           "cite": "c1"
         }
       ],
-      "footnote": "The Tables PDF also lists Schilling test results; that test is largely historical."
+      "footnote": "The Harrison tables also list Schilling test results; that test is largely historical."
     },
     {
       "id": "disorders_of_absorption-ddx",
@@ -593,7 +579,7 @@
           "cite": "c1"
         }
       ],
-      "footnote": "No drug doses are given because the opened sources stated durations only."
+      "footnote": "No drug doses are given because the opened references stated durations only."
     },
     {
       "id": "disorders_of_absorption-ddx-2",

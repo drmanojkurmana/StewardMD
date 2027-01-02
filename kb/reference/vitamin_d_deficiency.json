@@ -1,6 +1,7 @@
 {
   "id": "vitamin_d_deficiency",
   "name": "Vitamin D deficiency",
+  "hyTerms": ["secondary hyperparathyroidism","rickets","osteomalacia","rachitic rosary","bowing of the legs","widened wrists","delayed growth","proximal myopathy","Proximal muscle weakness","bone pain","25-hydroxyvitamin D","1,25-dihydroxyvitamin D","alkaline phosphatase","looser zones","pseudofractures","tetany","laryngospasm","hypocalcaemic seizures","cardiomyopathy","insufficiency fractures","fall and fracture risk","calcium and phosphate homeostasis","bone mineralisation","ultraviolet B","Renal osteodystrophy","chronic kidney disease","Hypophosphataemic rickets","colecalciferol","ergocalciferol"],
   "aliases": [
     "hypovitaminosis D",
     "rickets",
@@ -55,7 +56,8 @@
     ],
     "references": [
       "Harrison's Principles of Internal Medicine, 22e",
-      "WHO nutrition guidance"
+      "WHO nutrition guidance",
+      "Demay MB, et al. Vitamin D for the prevention of disease: an Endocrine Society clinical practice guideline. J Clin Endocrinol Metab 2024;109:1907-1947"
     ],
     "crossLinks": [],
     "management": [
@@ -64,7 +66,7 @@
       "Advise sensible sunlight exposure and vitamin D-rich foods, and correct the underlying cause such as malabsorption or limited sun exposure",
       "Monitor calcium, phosphate, alkaline phosphatase, parathyroid hormone and 25-hydroxyvitamin D to confirm biochemical and radiological healing",
       "Physiotherapy and falls-risk reduction for proximal myopathy, with analgesia for bone pain in osteomalacia or rickets",
-      "Routine supplementation of at-risk groups including exclusively breastfed infants, housebound older adults, and those with pigmented or covered skin",
+      "Routine supplementation of at-risk groups including exclusively breastfed infants, housebound older adults, and those with pigmented or covered skin; the 2024 Endocrine Society guideline advises against routine 25-hydroxyvitamin D screening in healthy adults and suggests empiric supplementation for children and adolescents, adults over 75, pregnancy and prediabetes",
       "Refer for specialist metabolic assessment when deficiency is severe, refractory, or due to malabsorption or chronic kidney or liver disease"
     ]
   },
@@ -106,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of vitamin d deficiency."
+    },
+    {
+      "id": "vitamin_d_deficiency-vitamin-d-deficiency-adult-special-groups-total-management-endocrine-society-2024-nice-esi",
+      "title": "Vitamin D Deficiency (Adult & Special Groups) Total Management (Endocrine Society 2024 / NICE / ESI)",
+      "page": "/kb/pathways/vitamin-d-deficiency-adult-special-groups-total-management-endocrine-society-2024-nice-esi.html"
     }
   ],
   "tables": [
@@ -390,6 +397,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "vitamin-d-deficiency-fig1",
+      "type": "image",
+      "title": "Rickets Skeletal Lab Features",
+      "src": "v1/kb/media/vitamin-d-deficiency-fig1.webp",
+      "alt": "Wrist radiograph with cupping and fraying beside rachitic child skeleton with rosary, deformities and lab profile.",
+      "caption": "Rickets radiograph with skeletal deformities and labs. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

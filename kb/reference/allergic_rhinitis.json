@@ -1,6 +1,7 @@
 {
   "id": "allergic_rhinitis",
   "name": "Allergic rhinitis",
+  "hyTerms": ["IgE-mediated","mast cells","histamine","sneezing","rhinorrhoea","nasal itching","pollen-driven","dust mite","animal dander","allergic conjunctivitis","atopic spectrum","allergic salute","allergic shiners","Skin prick testing","specific IgE","intranasal corticosteroids","antihistamines","leukotriene receptor antagonist","allergen immunotherapy","Rhinitis medicamentosa"],
   "aliases": [
     "hay fever",
     "seasonal allergic rhinitis",
@@ -55,14 +56,15 @@
       "Underusing intranasal corticosteroids, the most effective agents, in moderate to severe disease"
     ],
     "references": [
-      "Dhingra, Diseases of Ear, Nose and Throat"
+      "Dhingra, Diseases of Ear, Nose and Throat",
+      "Dykewicz MS, et al. Rhinitis 2020: a practice parameter update. J Allergy Clin Immunol 2020;146:721-767"
     ],
     "crossLinks": [],
     "management": [
       "Begin with allergen avoidance and nasal saline irrigation to reduce mucosal exposure and symptoms",
-      "Use intranasal corticosteroids as the mainstay for moderate-to-severe or persistent symptoms",
+      "Use intranasal corticosteroids as the preferred single treatment for moderate-to-severe or persistent symptoms, and avoid depot injected corticosteroids (Rhinitis 2020)",
       "Add oral or intranasal antihistamines for sneezing, itching and rhinorrhoea, using an intranasal antihistamine and corticosteroid combination when control is inadequate",
-      "Consider a leukotriene receptor antagonist, particularly where asthma coexists",
+      "Reserve montelukast for patients who respond poorly to or cannot take other treatments, given its boxed warning for neuropsychiatric effects (Rhinitis 2020; FDA 2020)",
       "Treat associated allergic conjunctivitis with ocular antihistamines or mast-cell stabilisers and coordinate asthma management",
       "Refer for allergen immunotherapy, subcutaneous or sublingual, in confirmed refractory single-allergen disease",
       "Refer to ENT or allergy services for diagnostic uncertainty, nasal polyps or treatment failure"
@@ -106,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of allergic rhinitis."
+    },
+    {
+      "id": "allergic_rhinitis-allergic-rhinitis-total-management-aria-2020-aao-hns-aaaai",
+      "title": "Allergic Rhinitis Total Management (ARIA 2020 / AAO-HNS / AAAAI)",
+      "page": "/kb/pathways/allergic-rhinitis-total-management-aria-2020-aao-hns-aaaai.html"
     }
   ],
   "tables": [
@@ -511,6 +518,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "allergic-rhinitis-fig1",
+      "type": "image",
+      "title": "Allergic Rhinitis Airway Inflammation",
+      "src": "v1/kb/media/allergic-rhinitis-fig1.webp",
+      "alt": "Cross-sectional illustration of nasal cavity showing edematous turbinates and inhaled pollen, with an inset depicting mucosal mast cell degranulation and eosinophils.",
+      "caption": "Illustration of edematous nasal turbinates with mast cell degranulation and eosinophil recruitment. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

@@ -85,6 +85,10 @@ bucket_name = "stewardmd-followcare-media"
 # the shipped app calls /api/ota/check yet; this binding only serves the admin console + CI staging.
 [[r2_buckets]]
 binding = "OTA_R2"
+# OTA_URL_SECRET (Pages secret, not a var): HMAC key for /api/ota/file/<hash>?exp=&sig= URLs.
+#   wrangler pages secret put OTA_URL_SECRET
+# Set BEFORE flipping OTA_ENFORCE=1 (KV billing:cfg flags or env). See briefs/sec-ota-lock/REPORT.md.
+# FIREBASE_PROJECT_NUMBER (optional): App Check iss/aud; defaults to 911280405587 (GCM_SENDER_ID in GoogleService-Info.plist).
 bucket_name = "stewardmd-offline"
 
 # R2 — WardSynQ scheduled backups (functions/_wardsynq/backup-destinations.js, "WardSynQ platform storage").
@@ -106,22 +110,18 @@ bucket_name = "stewardmd-offline"
 # DPDP §8(7) storage limitation: auto-erase a FollowCare episode 7 days after it is
 # recovered/closed (active follow-ups are never touched; see functions/_followcare_dispatch.js).
 [vars]
+# Cloudflare caps a Pages Function at 128 text bindings (these vars + dashboard secrets). At 130 every production
+# deploy failed (2026-12-29..31). Vars whose value equals the code default are left out: MAIK_CACHE_VERSION ("1"),
+# FOUNDING_SEATS (500), PGLOG_VERIFY_BASE (https://stewardmd.in). Remove one before adding one.
 # PrepNucleus MaiK modules (functions/_prep-qgen.js) set NO vars here on purpose: production is at Cloudflare's limit
 # of 128 text bindings (vars + secrets; 133 failed the 640190c deploy). The secret ANTHROPIC_API_KEY switches it on;
 # code defaults: 3 modules a day, 30 questions a module, $5 a day for all students, Author = drmanojkurmana@gmail.com.
-# OPS-26/F26: OFF by default. functions/api/ai/[[path]].js documents in detail why this must default
-# off (a 2026-08-20 commit silently flipped this fallback to "1", re-enabling an SSE-hang regression;
-# restored to OFF), and docs/MAIK_ARCHITECTURE_AUDIT.md states streaming is effectively off. Cloudflare
-# Pages named environments (production included) do not inherit this bare [vars] block, so production
-# was already unaffected either way - but a preview/branch deploy or `wrangler pages dev` locally with
-# real AI creds in .dev.vars DOES pick this up, which silently re-enabled the exact regression the code
-# says was reverted, in exactly the environment someone would exercise it.
-MAIK_LIVE_STREAM = "0"
+# MaiK always streams live: hardcoded in functions/api/ai/[[path]].js, no MAIK_LIVE_STREAM var (owner, 2026-12-31).
 AI_PROVIDER = "vertex"        # Vertex main (VERTEX_API_KEY), Gemini key = fallback (owner, 2026-09-24)
 FOLLOWCARE_RETENTION_DAYS = "7"
 # Admin/owner allowlist (comma-separated Google account emails). The authoritative server gate
 # (functions/_adminauth.js ownerOK) uses this; the in-code defaults are kept in sync as a fallback.
-OWNER_EMAILS = "drmanojkurmana@gmail.com,mkkmanojkumar0@gmail.com,kdiwakar45@gmail.com,stewardmd.in@gmail.com"
+OWNER_EMAILS = "drmanojkurmana@gmail.com,mkkmanojkumar0@gmail.com,kdiwakar45@gmail.com"   # college customer account removed (owner 2026-12-09)
 # AI Control Center abuse watchlist FALLBACK: flag a doctor once their AI requests today reach this
 # count. The per-module daily caps (MaiK 50 + cases 25 + Vision 50 + STT 50 + ECG 10) already
 # hard-block runaway use at ~185/day, so 150 (~80% of the max) surfaces only the heaviest users.
@@ -143,7 +143,6 @@ FOLLOWCARE_MSG_CHANNEL = "whatsapp"
 # Never caches case/PHI answers. Bump MAIK_CACHE_VERSION to invalidate the whole cache after a
 # prompt/model/KB change. Set "0" to disable instantly.
 MAIK_ANSWER_CACHE = "1"
-MAIK_CACHE_VERSION = "1"
 # MaiK cite-or-abstain: "1" makes the model ground+cite and say "verify / not certain" instead of
 # confidently guessing. Set "0" to revert to the prior prompt exactly.
 MAIK_ABSTAIN = "1"
@@ -156,6 +155,13 @@ QUEUE_ONCO_WRITE = "1"
 # Set "0" to revert instantly. (Caps today: MaiK 50, cases 25, Vision 50, STT 50, ECG 10, research 2,
 # + 60 req/day, 200k tok/day, 3M/month, 3s min-interval — tune in _ai_usage.js/_usage.js if too tight.)
 MAIK_ENFORCE_CAPS = "1"
+# Owner 2026-12-09: new features ON. RZP_SUBS_ON stays invisible to users until RZP_PLAN_* ids are set (rzpSubsOffered).
+REFERRAL2_ON = "1"
+PREP_COHORT_ON = "1"
+# Owner 2026-12-13 (Bet 1): PrepNucleus usage counters by hashed id, counts only. "0" stops them (the app then stops sending).
+PREP_METRICS_ON = "1"
+SEO_PAGES_ON = "1"
+RZP_SUBS_ON = "1"
 # Experimental Access code-gate ENFORCEMENT for the imaging AI cloud-compute endpoints. "1" = the
 # server requires an owner OR a valid access code (X-XA-Token) to hit /api/{sknx,thorex,kardiox}
 # compute. On-device imaging is unaffected; owner accounts always pass (ownerOK). Set "0" to revert.
@@ -179,19 +185,12 @@ ONCO_ADDON_MONTHLY = "8900"          # Physician Onco add-on +₹89/mo
 CLINIC_ADDON_MONTHLY = "13900"       # extra personal clinic ₹139/mo each (beyond tier limit)
 FOUNDING_PRICE_YEAR = "39900"        # Founding-Doctor ₹399 for the whole year (first 500)
 # ── Per-user daily AI COST cap (₹/day) by role. Read by functions/_credits.js. INERT unless AI_COST_CAP_ON="1".
-AI_DAILY_COST_CAP_INR = "0.5"        # Free default
-AI_COST_CAP_STUDENT = "5"            # trainee: GST-net ₹169 rev → ₹5/day keeps worst-case margin non-negative
-AI_COST_CAP_RESIDENT = "5"
-AI_COST_CAP_CO_RESIDENT = "6"        # POOLED across the 2 accounts
-AI_COST_CAP_INTERN = "5"
-AI_COST_CAP_PHYSICIAN = "10"         # Pro (worst-case ~41% margin after GST)
-AI_COST_CAP_PHYSICIAN_PRO = "25"     # Physician Pro (worst-case ~41%)
+AI_DAILY_COST_CAP_INR = "0.1667"     # Free default (1,000 MT/day at MT_PER_INR=6000)
 CREDIT_CONVERSION = "0.5"            # buy ₹50 credits → ₹25 of AI allowance
 # ── Founding-Doctor fixed annual AI pool (₹): ₹120 grant + one ₹120 auto-refill = ₹240/yr ceiling.
 FOUNDING_AI_GRANT_INR = "120"
 FOUNDING_AI_REFILL_INR = "120"
 FOUNDING_DAILY_CAP_INR = "0.01"      # ~0 free daily allowance → founding AI draws the annual pool
-FOUNDING_SEATS = "500"
 # Anti-sharing device lock: "1" enforces the signed-in-device limit (1/tier, Co-Resident + Physician Pro 2;
 # override per role via DEVICE_LIMIT_<ROLE>). "0"/unset = record-only, no eviction. Clinic limits per role
 # are code defaults (Pro 2, Physician 4, Physician Pro 6; override via CLINIC_LIMIT_<ROLE>).
@@ -213,21 +212,24 @@ DEVICE_LOCK_ON = "0"
 # ROTATION IS EFFECTIVELY PERMANENT: the digest is derived from the key, so changing it makes every
 # code ever issued read as TAMPERED. Rotate only in response to an actual key compromise, and expect
 # to re-issue certificates.
-PGLOG_VERIFY_BASE = "https://stewardmd.in"
+RESEARCH_CONTACT_EMAIL = "support@stewardmd.in"
 # AI_COST_CAP_ON intentionally UNSET → the rupee cost cap + founding pool stay INERT until go-live.
 
 [env.production]
 compatibility_date = "2026-06-28"
 
 [env.production.vars]
+# ROLLBACK (2026-12-28): App Check enforce broke sign-in confirmation / AnatoMotion models on owner phone.
+# Restore emergency-off until client token bridge proven on device. OTA enforce also off (needs App Check/ID token).
+APPCHECK_EMERGENCY_OFF = "1"
 # PrepNucleus MaiK modules (functions/_prep-qgen.js) set NO vars here on purpose: production is at Cloudflare's limit
 # of 128 text bindings (vars + secrets; 133 failed the 640190c deploy). The secret ANTHROPIC_API_KEY switches it on;
 # code defaults: 3 modules a day, 30 questions a module, $5 a day for all students, Author = drmanojkurmana@gmail.com.
-AI_PROVIDER = "vertex"      # Vertex main (VERTEX_API_KEY), Gemini key = fallback (owner, 2026-09-24). NOT "azure" (slow, MaiK-only). Named envs don't inherit top-level [vars], so it must be set here too.
+AI_PROVIDER = "runware"     # Runware first (secret RUNWARE_API_KEY), Vertex/Gemini key after: Vertex credits exhausted (owner, 2026-11-14). Back to "vertex" when Vertex is funded. NOT "azure". Named envs don't inherit top-level [vars], so it must be set here too.
 MAIK_AI_TIMEOUT_MS = "22000"   # hard per-request ceiling so MaiK fails fast instead of buffering ~100s through a provider chain
 FOLLOWCARE_RETENTION_DAYS = "7"
 AI_ABUSE_REQ_THRESHOLD = "150"
-OWNER_EMAILS = "drmanojkurmana@gmail.com,mkkmanojkumar0@gmail.com,kdiwakar45@gmail.com,stewardmd.in@gmail.com"
+OWNER_EMAILS = "drmanojkurmana@gmail.com,mkkmanojkumar0@gmail.com,kdiwakar45@gmail.com"   # college customer account removed (owner 2026-12-09)
 QUEUE_ENABLED = "1"   # PUBLIC-RELEASE-GATE: OPD queue backend on for dev/testing; set "0" before release
 QUEUE_EMR_WRITE = "1"   # LIVE GHIS write-back for assessment + investigation orders (prescribe stays blocked). PUBLIC-RELEASE-GATE
 QUEUE_STAFF_ENABLED = "1"   # OPD staff platform on for dev/testing. PUBLIC-RELEASE-GATE: set "0" before release
@@ -236,6 +238,13 @@ MAIK_ANSWER_CACHE = "1"   # semantic answer cache ON (generic Qs only, never cas
 MAIK_ABSTAIN = "1"   # cite-or-abstain prompt directive ON (ground+cite, say 'verify' vs guess)
 QUEUE_ONCO_WRITE = "1"   # onco treatment-plan writes on (cap-gated EMR_TREAT/EMR_VITALS + confirm). PUBLIC-RELEASE-GATE
 MAIK_ENFORCE_CAPS = "1"   # enforce per-user/per-module AI daily+rate caps (owner exempt); set "0" to revert
+# Owner 2026-12-09: new features ON. RZP_SUBS_ON stays invisible to users until RZP_PLAN_* ids are set (rzpSubsOffered).
+REFERRAL2_ON = "1"
+PREP_COHORT_ON = "1"
+# Owner 2026-12-13 (Bet 1): PrepNucleus usage counters by hashed id, counts only. "0" stops them (the app then stops sending).
+PREP_METRICS_ON = "1"
+SEO_PAGES_ON = "1"
+RZP_SUBS_ON = "1"
 EXPERIMENTAL_ENFORCE_SKNX = "1"   # imaging code-gate enforced server-side (owner + code-holders only); "0" reverts
 EXPERIMENTAL_ENFORCE_THOREX = "1"
 EXPERIMENTAL_ENFORCE_KARDIOX = "1"
@@ -246,27 +255,16 @@ PRO_PRICE_ANNUAL = "499900"          # Pro ₹4,999/yr
 STUDENT_PRICE_MONTHLY = "19900"      # Student ₹199/mo
 STUDENT_PRICE_ANNUAL = "199900"      # Student ₹1,999/yr
 CORESIDENT_PRICE_MONTHLY = "29900"   # Co-Resident ₹299/mo (2 accounts, shared pool)
-PHYSICIAN_PRICE_MONTHLY = "149900"   # Physician ₹1,499/mo
-PHYSICIAN_PRICE_ANNUAL = "1499900"   # Physician ₹14,999/yr
-PHYSICIANPRO_PRICE_MONTHLY = "249900"  # Physician Pro ₹2,499/mo
-PHYSICIANPRO_PRICE_ANNUAL = "2499900"  # Physician Pro ₹24,999/yr
-PHYSICIAN_REGULAR = "349900"         # Clinician struck-through ₹3,499 (owner 2026-09-26)
-PHYSICIANPRO_REGULAR = "499900"      # Clinician Pro struck-through ₹4,999 (owner 2026-09-26)
-ONCO_ADDON_MONTHLY = "8900"          # Physician Onco +₹89/mo
-CLINIC_ADDON_MONTHLY = "13900"       # extra personal clinic ₹139/mo each
-FOUNDING_PRICE_YEAR = "39900"        # Founding-Doctor ₹399/year (first 500)
-AI_DAILY_COST_CAP_INR = "0.5"        # Free default (₹/day)
-AI_COST_CAP_STUDENT = "5"
-AI_COST_CAP_RESIDENT = "5"
-AI_COST_CAP_CO_RESIDENT = "6"        # POOLED across the 2 accounts
-AI_COST_CAP_INTERN = "5"
-AI_COST_CAP_PHYSICIAN = "10"         # Pro
-AI_COST_CAP_PHYSICIAN_PRO = "25"     # Physician Pro
-CREDIT_CONVERSION = "0.5"            # ₹50 → ₹25 of AI
-FOUNDING_AI_GRANT_INR = "120"        # founding annual pool: ₹120 + one ₹120 refill = ₹240/yr ceiling
-FOUNDING_AI_REFILL_INR = "120"
-FOUNDING_DAILY_CAP_INR = "0.01"      # ~0 free daily → founding AI draws the annual pool
-FOUNDING_SEATS = "500"
+AI_DAILY_COST_CAP_INR = "0.1667"     # Free default (1,000 MT/day at MT_PER_INR=6000)
+# PHYSICIAN_PRICE_MONTHLY/ANNUAL, PHYSICIANPRO_PRICE_MONTHLY/ANNUAL, PHYSICIAN_REGULAR, PHYSICIANPRO_REGULAR, ONCO_ADDON_MONTHLY, CLINIC_ADDON_MONTHLY, FOUNDING_PRICE_YEAR,
+# CREDIT_CONVERSION, FOUNDING_AI_GRANT_INR, FOUNDING_AI_REFILL_INR, FOUNDING_DAILY_CAP_INR and FOUNDING_SEATS
+# removed from [env.production.vars]: each equals its code default in functions/_credits.js and
+# functions/api/billing/[[path]].js, keeping total text bindings well under Cloudflare Pages' 128 cap (129 failed deploy).
+# ResearchMD server routes on (owner: "flag on", 2026-11-24). Unset or any other value answers 404.
+RESEARCH_MODE = "pilot"
+RESEARCH_CONTACT_EMAIL = "support@stewardmd.in"
+RESEARCH_TRIALS_ENABLED = "1"   # ClinicalTrials.gov routes on (owner 2026-11-27); "0" hides them
+RESEARCH_PO_ENABLED = "1"   # PaperOrchestra full-paper drafts on (owner 2026-11-27); "0" rejects new draft jobs
 # NMC PG Logbook verification domain (public). Named envs do NOT inherit top-level [vars], so it is
 # repeated here. The SIGNING KEY is a Pages secret, never a var — see the note in [vars] above.
 # PGLOG_VERIFY_BASE, MAIK_CACHE_VERSION and DEVICE_LOCK_ON removed from production 2026-09-13: each equalled the code default (see functions/_pglog_verify.js, _maik_cache.js, _devices.js), and Cloudflare caps a Pages Function at 128 text bindings (vars + secrets). Removing them changes nothing at runtime.
@@ -282,6 +280,10 @@ binding = "MAIK_KV"
 [[env.production.kv_namespaces]]
 id = "48a600aeff5b4500a2ae73e632eafe3f"
 binding = "UPDATES_KV"
+
+[[env.production.kv_namespaces]]
+id = "a5966356753246559986e1a16eb6e79e"
+binding = "WSQ_RL_KV"
 
 [env.production.ai]
 binding = "CF_AI_FREE"
@@ -339,6 +341,10 @@ bucket_name = "stewardmd-followcare-media"
 
 [[env.production.r2_buckets]]
 binding = "OTA_R2"
+# OTA_URL_SECRET (Pages secret, not a var): HMAC key for /api/ota/file/<hash>?exp=&sig= URLs.
+#   wrangler pages secret put OTA_URL_SECRET
+# Set BEFORE flipping OTA_ENFORCE=1 (KV billing:cfg flags or env). See briefs/sec-ota-lock/REPORT.md.
+# FIREBASE_PROJECT_NUMBER (optional): App Check iss/aud; defaults to 911280405587 (GCM_SENDER_ID in GoogleService-Info.plist).
 bucket_name = "stewardmd-offline"
 
 [[env.production.r2_buckets]]
@@ -349,3 +355,36 @@ bucket_name = "wardsynq-backups"
 binding = "PREP_BANK_R2"
 bucket_name = "stewardmd-offline"
 
+
+# ResearchMD (flag smd_research, default OFF). Owner approved provisioning 2026-11-23 (plan decision D-2).
+# Schema: docs/research/contracts/phase-*/NNNN_*.sql applied in order, each with a rollback script.
+[[d1_databases]]
+binding = "RESEARCH_DB"
+database_name = "stewardmd-research"
+database_id = "fcb5adad-89d8-4d32-a6d1-315b007d2b7a"
+
+# Private bucket: PDFs, search ID lists, run manifests, worker results. Never public.
+[[r2_buckets]]
+binding = "RESEARCH_R2"
+bucket_name = "stewardmd-research"
+
+# Pull queue (plan 5.3): the API produces job messages; the worker polls over HTTP (consumer: http pull,
+# visibility 900 s, 3 retries, dead letters to research-jobs-dlq).
+[[queues.producers]]
+binding = "RESEARCH_QUEUE"
+queue = "research-jobs"
+
+# Production copies of the three research bindings: Wrangler environments do not inherit top-level
+# bindings, so without these the live API answered 503 "Research database is not provisioned".
+[[env.production.d1_databases]]
+binding = "RESEARCH_DB"
+database_name = "stewardmd-research"
+database_id = "fcb5adad-89d8-4d32-a6d1-315b007d2b7a"
+
+[[env.production.r2_buckets]]
+binding = "RESEARCH_R2"
+bucket_name = "stewardmd-research"
+
+[[env.production.queues.producers]]
+binding = "RESEARCH_QUEUE"
+queue = "research-jobs"

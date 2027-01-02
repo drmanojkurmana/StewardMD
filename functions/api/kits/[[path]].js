@@ -10,6 +10,8 @@
  *   POST /api/kits/unit/publish|retire
  *   POST /api/kits/hist/add|read|forget   per-patient kit history (E3, E4); patient id only in the body
  *   POST /api/kits/reviews             review-desk decisions (F1);  GET /api/kits/reviews/all (owner)
+ *   GET  /api/kits/contact/list|requests|blocks, POST /api/kits/contact/add|accept|decline|remove (verified only)
+ *   POST /api/kits/contact/block|unblock|report (verified only);  GET /api/kits/reports/all (owner)
  *
  * ON by default since the owner turned wave 2 on (2026-09-25). Kill switch: env KITS_SHARE_ON = "0" makes
  * every route answer 404 { error: "disabled" }. The default lives here rather than in a wrangler.toml var
@@ -25,7 +27,7 @@ import { getUserClaims } from "../../_fbadmin.js";
 import { listOrgsForMember, listOrgsForOwner } from "../../_opd_org_store.js";
 import { sendNativeToAll } from "../../_nativepush.js";
 import { hitLimit } from "../../_ratelimit.js";
-import { ROUTES, reviewsAll } from "../../_kits_share.js";
+import { ROUTES, reviewsAll, reportsAll } from "../../_kits_share.js";
 
 const json = (obj, status = 200) => new Response(JSON.stringify(obj), { status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
 
@@ -55,6 +57,11 @@ export async function onRequest(context) {
   if (method === "GET" && path === "reviews/all") {
     if (!(await ownerOK(request, env))) return json({ error: "forbidden" }, 403);
     const r = await reviewsAll({ env, uid, claims, deps: makeDeps(env, waitUntil), now: Date.now(), waitUntil });
+    return json(r.body, r.status);
+  }
+  if (method === "GET" && path === "reports/all") {
+    if (!(await ownerOK(request, env))) return json({ error: "forbidden" }, 403);
+    const r = await reportsAll({ env, uid, claims, deps: makeDeps(env, waitUntil), now: Date.now(), waitUntil });
     return json(r.body, r.status);
   }
   if (!uid) return json({ error: "auth_required" }, 401);

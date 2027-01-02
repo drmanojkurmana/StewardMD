@@ -1,6 +1,7 @@
 {
   "id": "acute_eosinophilic_pneumonia",
   "name": "Acute eosinophilic pneumonia",
+  "hyTerms": ["acute hypersensitivity reaction","cigarette smoking","dust exposure","eosinophils within the alveoli","diffuse alveolar damage","capillary leak","acute hypoxaemic respiratory failure","steroid responsive","Peripheral blood eosinophilia is often absent","bronchoalveolar lavage","diffuse ground-glass opacity","consolidation","interlobular septal thickening","High-resolution CT","acute respiratory distress syndrome","Diffuse alveolar haemorrhage","Hypersensitivity pneumonitis","Loeffler-type","Systemic corticosteroids","mechanical ventilation","smoking cessation"],
   "aliases": [
     "AEP",
     "acute eosinophilic pneumonitis",
@@ -106,6 +107,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of acute eosinophilic pneumonia."
+    },
+    {
+      "id": "acute_eosinophilic_pneumonia-acute-eosinophilic-pneumonia-aep-total-management-ers-ats",
+      "title": "Acute Eosinophilic Pneumonia (AEP) Total Management (ERS / ATS)",
+      "page": "/kb/pathways/acute-eosinophilic-pneumonia-aep-total-management-ers-ats.html"
     }
   ],
   "tables": [
@@ -153,11 +159,6 @@
       "id": "c1",
       "label": "ATS/ERS statements on eosinophilic lung disease / Murray & Nadel's Textbook of Respiratory Medicine",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 261-3",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [

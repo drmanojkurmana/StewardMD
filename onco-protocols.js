@@ -106,7 +106,7 @@
     (lin.warnings || []).forEach(function (w) { warn += '<div class="oe-onco-warn">' + ms("warning") + "<span>" + esc(w) + "</span></div>"; });
 
     var actions = '<div class="oe-onco-drawer-actions">' +
-      '<button class="oe-btn ghost" disabled>' + ms("description") + "View protocol source</button>" +
+      '<button class="oe-btn ghost" disabled>' + ms("description") + "View protocol reference</button>" +
       '<button class="oe-btn ghost" disabled>' + ms("history") + "View audit trail</button></div>";
 
     return '<div class="oe-report oe-onco-drawer"><header class="oe-top">' +

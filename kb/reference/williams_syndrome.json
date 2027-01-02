@@ -1,6 +1,30 @@
 {
   "id": "williams_syndrome",
   "name": "Williams syndrome",
+  "hyTerms": [
+    "hemizygous microdeletion",
+    "chromosome 7q11.23",
+    "elastin gene (ELN)",
+    "generalised arteriopathy",
+    "supravalvular aortic stenosis",
+    "GTF2I",
+    "low-copy repeats",
+    "hypersociability",
+    "elfin facies",
+    "broad forehead",
+    "Idiopathic infantile hypercalcaemia",
+    "visuospatial tasks",
+    "renal arteries",
+    "hoarse voice",
+    "Hypertension",
+    "fluorescence in situ hybridisation",
+    "chromosomal microarray",
+    "Echocardiography",
+    "renal artery stenosis",
+    "risk of sudden death from coronary",
+    "coronary or biventricular outflow arteriopathy",
+    "vitamin D intake"
+  ],
   "aliases": [
     "Williams-Beuren syndrome",
     "WBS",
@@ -104,6 +128,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of williams syndrome."
+    },
+    {
+      "id": "williams_syndrome-williams-syndrome-7q11-23-deletion-total-management-aap-2020-guidelines",
+      "title": "Williams Syndrome (7q11.23 Deletion) Total Management (AAP 2020 Guidelines)",
+      "page": "/kb/pathways/williams-syndrome-7q11-23-deletion-total-management-aap-2020-guidelines.html"
     }
   ],
   "tables": [
@@ -361,6 +390,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "williams-syndrome-fig1",
+      "type": "image",
+      "title": "Williams Beuren Syndrome",
+      "src": "v1/kb/media/williams-syndrome-fig1.webp",
+      "alt": "Chromosome microdeletion and FISH diagram plus child facial features, heart defects and kidney vessel.",
+      "caption": "Genetics diagram, facial phenotype and vascular pathology. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

@@ -183,7 +183,9 @@ def main():
         fp = os.path.join(segdir, stem + ".nii.gz")
         if not os.path.exists(fp):
             continue
-        mask = np.asanyarray(nib.load(fp).dataobj) > 0
+        # The dataset's own masks are stored from the feet up, live_seg.nii.gz from the head down (see world_from_voxel):
+        # read alike, the skeleton stood upside down among the organs until 2026-12-26.
+        mask = np.asanyarray(nib.load(fp).dataobj)[:, :, ::-1] > 0
         if mask.sum() < 400:
             continue
         if cid and cid not in onto:

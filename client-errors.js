@@ -28,14 +28,42 @@
     } catch (e) {}
   }
 
+  function scrubSrc(raw) {
+    try {
+      var u = String(raw || "");
+      var q = u.indexOf("?"); if (q > -1) u = u.slice(0, q);
+      var h = u.indexOf("#"); if (h > -1) u = u.slice(0, h);
+      u = u.replace(/^https?:\/\/[^/]+/i, "").replace(/\/[0-9a-fA-F]{6,}(?=\/|$)/g, "/:id");
+      return u.slice(0, 140);
+    } catch (e) { return ""; }
+  }
+
   window.addEventListener("error", function (e) {
     if (posting) return;
     posting = true;
     try {
+      var tgt = e && e.target;
       var err = e && e.error;
+      // Resource load failures (<img/script/link>) fire with capture:true and blank message/error/filename.
+      // Label them distinctly with a scrubbed path so they never collapse into one generic "error" bucket.
+      if (tgt && tgt !== window && tgt.tagName && !(e && e.message) && !err) {
+        var rSrc = scrubSrc(tgt.currentSrc || tgt.src || tgt.href || "");
+        var tag = String(tgt.tagName).toLowerCase();
+        if (rSrc || tag) {
+          post({
+            level: "warn",
+            message: "resource_error:" + tag + (rSrc ? ":" + rSrc : ""),
+            stack: "",
+            url: (location && location.pathname) || "",
+          });
+        }
+        return;
+      }
+      var msg = String((e && e.message) || (err && err.message) || "error");
+      if (/^ResizeObserver loop/i.test(msg)) return;
       post({
         level: "error",
-        message: String((e && e.message) || (err && err.message) || "error"),
+        message: msg,
         stack: (err && err.stack) ? String(err.stack) : ((e && e.filename) ? (e.filename + ":" + e.lineno + ":" + e.colno) : ""),
         url: (location && location.pathname) || "",
       });

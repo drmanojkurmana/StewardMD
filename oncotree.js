@@ -15,11 +15,11 @@
   var D = (typeof document !== "undefined") ? document : null;
 
   var CAT = {
-    criteria: { color: "#785EF0", icon: "checklist", name: "Criteria" },
-    workup: { color: "#648FFF", icon: "biotech", name: "Work-up" },
-    treatment: { color: "#FE6100", icon: "medication", name: "Treatment" },
-    surveillance: { color: "#FFB000", icon: "monitor_heart", name: "Surveillance" },
-    other: { color: "#870F54", icon: "more_horiz", name: "Other" }
+    criteria: { color: "#7a4fd0", icon: "checklist", name: "Criteria" },
+    workup: { color: "#5868c9", icon: "biotech", name: "Work-up" },
+    treatment: { color: "#9c3a8f", icon: "medication", name: "Treatment" },
+    surveillance: { color: "#b0658f", icon: "monitor_heart", name: "Surveillance" },
+    other: { color: "#6f2c6b", icon: "more_horiz", name: "Other" }
   };
 
   // Diseases with an authored + reviewed navigator graph (kb/oncotree/<id>.json). The engine + UI are
@@ -135,6 +135,16 @@
       return ns.status === "active" && (node.nodeType === "end" || node.showsRecommendation);
     }).map(function (id) { return st.byId[id]; });
   }
+  // What the LAST answer led to when the graph also has a question after it (treatment, then "if it comes back").
+  // Without this the Steps view asked the later question and never showed the treatment that had been reached.
+  function justReached(state) {
+    var steps = answeredSteps(state), last = steps[steps.length - 1];
+    if (!last || !ENG()) return [];
+    var before = {}, k;
+    for (k in st.answers) if (k !== last.id) before[k] = st.answers[k];
+    var was = ENG().evaluate(st.graph, before, { rebaseId: st.rebaseId }).nodes;
+    return reachedOutcomes(state).filter(function (n) { return n.nodeType !== "question" && !(was[n.id] && was[n.id].status === "active"); });
+  }
   function answeredSteps(state) {
     return state.order.filter(function (id) {
       var ns = state.nodes[id], node = st.byId[id];
@@ -160,9 +170,9 @@
       var label = sel.length ? sel[0].label : "";
       return '<button class="ot-rail-chip" data-ot-act="edit" data-ot-node="' + esc(n.id) + '">' +
         '<span class="ot-rail-k">' + esc(n.name) + "</span>" +
-        '<span class="ot-rail-v">' + esc(shortLabel(label)) + "</span>" + ms("edit") + "</button>";
-    }).join('<span class="ot-rail-arrow">' + ms("chevron_right") + "</span>");
-    return '<div class="ot-rail">' + chips + "</div>";
+        '<span class="ot-rail-v">' + esc(shortLabel(label)) + "</span>" + ms("chevron_right") + "</button>";
+    }).join("");
+    return '<div class="ot-rail" aria-label="Answered steps">' + chips + "</div>";
   }
   function shortLabel(l) { l = String(l || ""); var i = l.indexOf(" ("); return i > 0 ? l.slice(0, i) : l; }
 
@@ -407,34 +417,90 @@
     return { pos: pos, edges: edges, width: canvasW, height: (maxL + 1) * (NH + VGAP) - VGAP, ids: ids };
   }
 
+  // Focus layout (the default Overview on a phone): the walked path stacked in one readable column, and the
+  // branches open from the current step laid out under it in two columns. Excluded and not-yet-reachable
+  // branches stay out of this view; "Full map" shows the whole graph. Positions carry their own w/h.
+  var FW = 320, FH = 66, FGAP = 34, OW = 154, OH = 62, OGAP = 12;
+  function focusLayout(state) {
+    var order = asArr(state.order), links = state.links || {};
+    var path = order.filter(function (id) { return state.nodes[id] && state.nodes[id].status === "active"; });
+    var onPath = {}; path.forEach(function (id) { onPath[id] = true; });
+    var frontier = path.filter(function (id) { return !state.nodes[id].isAnswered; });
+    var nextIds = [], seen = {};
+    Object.keys(links).forEach(function (lid) {
+      var l = links[lid];
+      if (frontier.indexOf(l.from) < 0 || onPath[l.to] || seen[l.to]) return;
+      var ns = state.nodes[l.to]; if (!ns || ns.status === "disabled" || ns.status === "unreachable") return;
+      seen[l.to] = true; nextIds.push(l.to);
+    });
+    nextIds.sort(function (x, y) { return order.indexOf(x) - order.indexOf(y); });
+    var pos = {}, y = 0;
+    path.forEach(function (id) {
+      var h = state.nodes[id].isAnswered ? FH + 20 : FH;   // answered steps show their answer on a third line
+      pos[id] = { x: 0, y: y, w: FW, h: h }; y += h + FGAP;
+    });
+    var optTop = y + (nextIds.length ? 10 : 0) - (path.length ? 0 : FGAP);
+    nextIds.forEach(function (id, i) {
+      var col = nextIds.length === 1 ? -1 : i % 2, row = nextIds.length === 1 ? 0 : Math.floor(i / 2);
+      var w = col < 0 ? FW : OW, x = col < 0 ? 0 : col * (OW + OGAP);
+      pos[id] = { x: x, y: optTop + row * (OH + OGAP), w: w, h: OH };
+    });
+    var height = nextIds.length ? optTop + Math.ceil(nextIds.length / (nextIds.length === 1 ? 1 : 2)) * (OH + OGAP) - OGAP : Math.max(y - FGAP, FH);
+    var edges = [];
+    for (var i = 1; i < path.length; i++) {
+      var a = pos[path[i - 1]], b = pos[path[i]];
+      edges.push({ d: "M" + (a.x + a.w / 2) + "," + (a.y + a.h) + " L" + (b.x + b.w / 2) + "," + b.y, active: true });
+    }
+    var src = frontier.length ? pos[frontier[frontier.length - 1]] : null;
+    if (src) nextIds.forEach(function (id) {
+      var t = pos[id], x1 = src.x + src.w / 2, y1 = src.y + src.h, x2 = t.x + t.w / 2, y2 = t.y, my = (y1 + y2) / 2;
+      edges.push({ d: "M" + x1 + "," + y1 + " C" + x1 + "," + my + " " + x2 + "," + my + " " + x2 + "," + y2, next: true });
+    });
+    return { pos: pos, edges: edges, width: FW, height: height, ids: path.concat(nextIds), hidden: order.length - path.length - nextIds.length, focus: true,
+      frontier: frontier[frontier.length - 1] || path[path.length - 1] || null };
+  }
+
   function mapHtml(state) {
-    var g = graphLayout(state);
-    st._graphSize = { w: g.width, h: g.height };
+    var all = !!st.mapAll;
+    var g = all ? graphLayout(state) : focusLayout(state);
+    if (all) { g.frontier = asArr(state.order).filter(function (id) { var n = state.nodes[id]; return n && n.status === "active" && !n.isAnswered; })[0] || null; }
+    st._graphSize = { w: g.width, h: g.height + (!all && g.hidden > 0 ? 78 : 0) };
     st._graphPos = g.pos;
+    st._graphFocus = g.frontier;
     var paths = g.edges.map(function (e) {
-      return '<path class="ot-edge' + (e.active ? " active" : "") + (e.disabled ? " disabled" : "") + '" d="' + e.d + '"/>';
+      return '<path class="ot-edge' + (e.active ? " active" : "") + (e.disabled ? " disabled" : "") + (e.next ? " next" : "") + '" d="' + e.d + '"/>';
     }).join("");
     var svg = '<svg class="ot-graph-svg" width="' + g.width + '" height="' + g.height + '" viewBox="0 0 ' + g.width + " " + g.height + '" fill="none">' + paths + "</svg>";
     var nodes = g.ids.map(function (id) {
       var ns = state.nodes[id], raw = st.byId[id] || {}, p = g.pos[id], cat = CAT[raw.nodeCategory] || CAT.other;
       var sel = ns.options.filter(function (o) { return o.isSelected; });
       var frontier = ns.status === "active" && !ns.isAnswered;
-      var cls = "ot-gnode " + ns.status + (raw.nodeType === "end" ? " end" : "") + (ns.isResolved ? " resolved" : "") + (frontier ? " frontier" : "") + (st.mapSel === id ? " sel" : "");
-      var mark = ns.status === "active" ? (ns.isAnswered ? "task_alt" : "radio_button_unchecked") : ns.status === "disabled" ? "block" : "more_horiz";
-      return '<button class="' + cls + '" data-ot-act="mapnode" data-ot-node="' + esc(id) + '" style="left:' + p.x + "px;top:" + p.y + "px;width:" + NW + "px;height:" + NH + "px;--ot-c:" + cat.color + '">' +
-        '<span class="ot-gn-top">' + ms(cat.icon) + '<span class="ot-gn-cat">' + esc(cat.name) + "</span>" + '<span class="ot-gn-mark">' + ms(mark) + "</span></span>" +
+      var w = p.w || NW, h = p.h || NH;
+      var cls = "ot-gnode " + ns.status + (raw.nodeType === "end" ? " end" : "") + (ns.isResolved ? " resolved" : "") + (frontier ? " frontier" : "") + (st.mapSel === id ? " sel" : "") + (w < 200 ? " narrow" : "");
+      var mark = ns.status === "active" ? (ns.isAnswered ? "check_circle" : "radio_button_checked") : ns.status === "disabled" ? "block" : "";
+      var label = frontier ? "Current step" : ns.status === "disabled" || ns.status === "unreachable" ? "Excluded" : ns.status === "active" ? cat.name : "Possible next";
+      return '<button class="' + cls + '" data-ot-act="mapnode" data-ot-node="' + esc(id) + '" style="left:' + p.x + "px;top:" + p.y + "px;width:" + w + "px;height:" + h + "px;--ot-c:" + cat.color + '">' +
+        '<span class="ot-gn-top"><span class="ot-gn-cat">' + esc(label) + "</span>" + (mark ? '<span class="ot-gn-mark">' + ms(mark) + "</span>" : "") + "</span>" +
         '<span class="ot-gn-name">' + esc(raw.name || raw.title || id) + "</span>" +
-        (asArr(raw.evidenceCategory).length ? '<span class="ot-gn-ev">' + evBadge(raw) + "</span>" : "") +
         (sel.length ? '<span class="ot-gn-sel">' + esc(shortLabel(sel[0].label)) + "</span>" : "") +
         "</button>";
     }).join("");
-    return '<div class="ot-graph" id="otGraph">' +
-      '<div class="ot-graph-vp" id="otGraphVp"><div class="ot-graph-canvas" id="otGraphCanvas" style="width:' + g.width + "px;height:" + g.height + 'px">' + svg + nodes + "</div></div>" +
+    return '<div class="ot-graph' + (all ? " ot-graph-all" : " ot-graph-focus") + (st.mapSel ? " ot-graph-pop" : "") + '" id="otGraph">' +
+      '<div class="ot-graph-vp" id="otGraphVp"><div class="ot-graph-canvas" id="otGraphCanvas" style="width:' + g.width + "px;height:" + g.height + 'px">' + svg + nodes +
+        // the way to the rest of the graph sits after the last card, in the flow, so it never covers a step
+        (!all && g.hidden > 0 ? '<button class="ot-graph-more" data-ot-act="map-mode" data-ot-arg="all" style="top:' + (g.height + 22) + "px;width:" + g.width + 'px">' + g.hidden + " other steps in the full map" + ms("chevron_right") + "</button>" : "") +
+      "</div></div>" +
+      '<div class="ot-graph-bar">' +
+        '<div class="ot-gseg" role="tablist" aria-label="Map">' +
+          '<button class="ot-gseg-b' + (all ? "" : " on") + '" role="tab" aria-selected="' + !all + '" data-ot-act="map-mode" data-ot-arg="path">Your path</button>' +
+          '<button class="ot-gseg-b' + (all ? " on" : "") + '" role="tab" aria-selected="' + all + '" data-ot-act="map-mode" data-ot-arg="all">Full map</button>' +
+        "</div>" +
+      "</div>" +
       '<div class="ot-graph-ctl">' +
-        '<button class="ot-gctl" data-ot-act="graph-zoom" data-ot-arg="out" aria-label="Zoom out">' + ms("remove") + "</button>" +
-        '<button class="ot-gctl" data-ot-act="graph-fit" aria-label="Fit">' + ms("fit_screen") + "</button>" +
-        '<button class="ot-gctl" data-ot-act="graph-zoom" data-ot-arg="in" aria-label="Zoom in">' + ms("add") + "</button></div>" +
-      '<div class="ot-graph-hint">' + ms("drag_pan") + "Drag to pan &middot; pinch to zoom &middot; tap a node</div>" +
+        (all ? '<button class="ot-gctl" data-ot-act="graph-zoom" data-ot-arg="in" aria-label="Zoom in">' + ms("add") + "</button>" +
+          '<button class="ot-gctl" data-ot-act="graph-zoom" data-ot-arg="out" aria-label="Zoom out">' + ms("remove") + "</button>" +
+          '<button class="ot-gctl" data-ot-act="graph-fit" aria-label="Show the whole map">' + ms("fit_screen") + "</button>" : "") +
+        '<button class="ot-gctl" data-ot-act="graph-locate" aria-label="Go to the current step">' + ms("my_location") + "</button></div>" +
       tocHtml(state) +
       (st.mapSel ? mapPopHtml(st.mapSel, state) : "") +
       "</div>";
@@ -472,7 +538,7 @@
     }).join("");
   }
   function tocHtml(state) {
-    if (st.tocOpen === false) return '<button class="ot-toc-fab" data-ot-act="toc-toggle" aria-label="Contents">' + ms("list") + "</button>";
+    if (!st.tocOpen) return '<button class="ot-toc-fab" data-ot-act="toc-toggle" aria-label="Contents">' + ms("list") + "</button>";
     return '<div class="ot-toc"><div class="ot-toc-hd">' + ms("list") + "<span>Contents</span>" +
       '<button class="ot-toc-x" data-ot-act="toc-toggle" aria-label="Collapse contents">' + ms("close") + "</button></div>" +
       '<div class="ot-toc-search-wrap">' + ms("search") +
@@ -525,7 +591,7 @@
         (p.version ? '<div><b>Version</b>' + esc(p.version) + "</div>" : "") +
       "</div>" +
       (drugs ? '<div class="ot-detail-sec">Regimen (per-administration dose; the dose engine computes patient doses)</div><table class="ot-drugs"><thead><tr><th>Drug</th><th>Dose</th><th>Route / days</th></tr></thead><tbody>' + drugs + "</tbody></table>" : "") +
-      (src ? '<div class="ot-detail-src"><b>Evidence source</b> ' + esc(src) + "</div>" : "") +
+      (src ? '<div class="ot-detail-src"><b>Evidence reference</b> ' + esc(src) + "</div>" : "") +
       '<div class="ot-detail-actions">' +
         (G.SMD_PROTOSHEET ? '<button class="ot-btn ghost lg" data-ot-act="proto-sheet" data-ot-proto="' + esc(ref) + '">' + ms("description") + "Protocol sheet</button>" : "") +
         '<button class="ot-btn primary lg" data-ot-act="select-proto" data-ot-proto="' + esc(ref) + '">' + ms("check_circle") + "Select this protocol</button></div>" +
@@ -552,9 +618,9 @@
         "<div>Phenotype: " + esc(phenoSummary(s.phenotype)) + "</div>" +
       "</div>" +
       '<div class="ot-sel-actions">' +
+        '<button class="ot-btn primary" data-ot-act="handoff">' + ms("open_in_new") + "Continue in treatment workflow</button>" +
         '<button class="ot-btn ghost" data-ot-act="back-pathway">' + ms("arrow_back") + "Back to pathway</button>" +
         (G.SMD_PROTOSHEET ? '<button class="ot-btn ghost" data-ot-act="proto-sheet" data-ot-proto="' + esc(s.protocolId) + '">' + ms("description") + "Protocol sheet</button>" : "") +
-        '<button class="ot-btn primary" data-ot-act="handoff">' + ms("open_in_new") + "Continue in treatment workflow</button>" +
       "</div></div>";
   }
   function phenoSummary(ph) {
@@ -653,12 +719,11 @@
 
     return '<div class="ot-picker">' +
       '<div class="ot-picker-hd">' +
-        '<div class="ot-picker-topline">' +
-          '<div class="ot-picker-badge">' + ms("verified") + '<span>NCCN GUIDELINES HARMONIZED · V2026</span></div>' +
-          '<button type="button" class="ot-calc-pill" data-ot-act="open-calvert-calc">' + ms("calculate") + '<span>Creatinine &amp; Calvert</span></button>' +
-        '</div>' +
+        // The two capsules that sat above the title (an all-caps "harmonized" badge and a Calvert pill
+        // that repeated the header's calculator button) are gone; the source line is plain text.
         '<h1 class="ot-picker-h">Oncology Navigator</h1>' +
         '<p class="ot-picker-sub">Evidence-based clinical decision algorithms, biomarker stratifications, and standardized treatment protocols.</p>' +
+        '<p class="ot-picker-src">' + ms("verified") + '<span>Harmonized with NCCN guidelines, v2026</span></p>' +
       '</div>' +
       '<div class="ot-picker-controls">' +
         '<div class="ot-search-box">' +
@@ -670,8 +735,8 @@
           '<button class="ot-tab-chip' + (curCat === "all" ? " on" : "") + '" data-ot-act="picker-filter" data-ot-cat="all">All <span class="ot-chip-num">' + counts.all + '</span></button>' +
           '<button class="ot-tab-chip' + (curCat === "common" ? " on" : "") + '" data-ot-act="picker-filter" data-ot-cat="common">Common <span class="ot-chip-num">' + counts.common + '</span></button>' +
           '<button class="ot-tab-chip' + (curCat === "solid" ? " on" : "") + '" data-ot-act="picker-filter" data-ot-cat="solid">Solid <span class="ot-chip-num">' + counts.solid + '</span></button>' +
-          '<button class="ot-tab-chip' + (curCat === "heme" ? " on" : "") + '" data-ot-act="picker-filter" data-ot-cat="heme">Hematologic <span class="ot-chip-num">' + counts.heme + '</span></button>' +
-          '<button class="ot-tab-chip' + (curCat === "peds" ? " on" : "") + '" data-ot-act="picker-filter" data-ot-cat="peds">Pediatric <span class="ot-chip-num">' + counts.peds + '</span></button>' +
+          '<button class="ot-tab-chip' + (curCat === "heme" ? " on" : "") + '" data-ot-act="picker-filter" data-ot-cat="heme">Heme <span class="ot-chip-num">' + counts.heme + '</span></button>' +
+          '<button class="ot-tab-chip' + (curCat === "peds" ? " on" : "") + '" data-ot-act="picker-filter" data-ot-cat="peds">Peds <span class="ot-chip-num">' + counts.peds + '</span></button>' +
         '</div>' +
       '</div>' +
       '<div class="ot-disease-list" id="otDiseaseList">' +
@@ -1062,7 +1127,7 @@
         var opt = opts[0];
         optsHtml = '<div class="ot-flow-single-opt">' +
           '<button class="ot-flow-continue-btn" data-ot-act="answer" data-ot-node="' + esc(cur.id) + '" data-ot-opt="' + esc(opt.id) + '">' +
-            ms("task_alt") + '<span>' + esc(opt.label || "Workup Reviewed — Proceed to Next Step") + '</span>' +
+            ms("task_alt") + '<span>' + esc(opt.label || "Workup Reviewed: Proceed to Next Step") + '</span>' +
           '</button>' +
           '</div>';
       } else {
@@ -1161,11 +1226,19 @@
       '</div>';
   }
 
+  // The guideline version of THIS cancer, as its own graph states it. Nothing is shown when the graph names none.
+  function guidelineVersion(g) {
+    if (!g) return "";
+    var inSub = /\(([^()]*\d+\.20\d\d[^()]*)\)/.exec(String(g.subtitle || ""));
+    if (inSub) return inSub[1].replace(/NCCN (Guidelines )?/g, "").trim();
+    var v = g.version || (/Version (\d+\.20\d\d)/.exec(String(g.sourceNote || "") + " " + String(g.provenanceNote || "")) || [])[1];
+    return v ? "Version " + v : "";
+  }
   function navToolbarHtml(state) {
     var cur = currentQuestion(state);
     var curName = cur ? (cur.name || cur.title || "") : "Recommendations";
     var title = (st.graph && st.graph.title) || "Breast Cancer";
-    var version = "Version 6.2026 — July 29, 2026";
+    var version = guidelineVersion(st.graph);
     var mode = currentNavMode();
 
     return '<div class="ot-nav-toolbar">' +
@@ -1173,7 +1246,7 @@
         (st.sidebarOpen === false ? '<button class="ot-nav-tb-btn" data-ot-act="nav-sidebar-toggle" aria-label="Open Table of Contents">' + ms("menu") + '</button>' : "") +
         '<div class="ot-nav-brand">' +
           '<span class="ot-nav-brand-t">' + esc(title) + '</span>' +
-          '<span class="ot-nav-brand-v">' + esc(version) + '</span>' +
+          (version ? '<span class="ot-nav-brand-v">' + esc(version) + '</span>' : "") +
         '</div>' +
         '<div class="ot-nav-crumb-sep">/</div>' +
         '<div class="ot-nav-cur-node">' + esc(curName) + '</div>' +
@@ -1442,7 +1515,10 @@
 
     var cur = currentQuestion(state);
     var mid = "";
-    if (cur) mid = questionCardHtml(cur, state);
+    if (cur) {
+      var got = justReached(state);
+      mid = got.map(function (n) { return outcomeHtml(n, state); }).join("") + (got.length ? '<h3 class="ot-next-h">Next question</h3>' : "") + questionCardHtml(cur, state);
+    }
     else {
       var outs = reachedOutcomes(state);
       mid = outs.length ? outs.map(function (n) { return outcomeHtml(n, state); }).join("")
@@ -1513,22 +1589,28 @@
     }
   }
 
+  // A blank or invalid box gives NO dose. It never falls back to an example value.
+  var CALC_MISSING = "Enter age, weight, creatinine and AUC to calculate the dose.";
+  function calcMissingAlert() { return '<div class="ot-alert warning">' + ms("info") + " " + CALC_MISSING + "</div>"; }
   function calvertCalcHtml(params) {
     params = params || {};
     var p = params.patient || {};
-    var age = params.age != null ? params.age : (p.age != null ? p.age : 65);
+    // The example values are for an empty calculator only. For a picked patient, what is not known stays blank.
+    function known(v, example) { return v != null ? v : (p.patientId ? "" : example); }
+    var age = params.age != null ? params.age : known(p.age, 65);
     var sex = params.sex || p.sex || "male";
-    var weight = params.weight != null ? params.weight : (p.weightKg != null ? p.weightKg : 70);
-    var scr = params.scr != null ? params.scr : (p.creatinine != null ? p.creatinine : 1.0);
+    var weight = params.weight != null ? params.weight : known(p.weightKg, 70);
+    var scr = params.scr != null ? params.scr : known(p.creatinine, 1.0);
     var auc = params.auc != null ? params.auc : 5.0;
 
     var cg = G.SMD_ONCO_ORGAN_DOSE ? G.SMD_ONCO_ORGAN_DOSE.calculateCockcroftGault({ age: age, weightKg: weight, serumCreatinine: scr, sex: sex }) : { crcl: 60 };
     var calvert = G.SMD_ONCO_ORGAN_DOSE ? G.SMD_ONCO_ORGAN_DOSE.calculateCalvertCarboplatin({ targetAuc: auc, gfr: cg.crcl }) : { totalDoseMg: 425, gfrUsed: 60 };
 
-    var crcl = cg.crcl || 0;
+    var crcl = cg.crcl || 0, noDose = !(cg.crcl > 0) || calvert.totalDoseMg == null;
     var renalStage = "Normal (≥ 90 mL/min)";
     var stageBadge = "badge-success";
-    if (crcl < 15) { renalStage = "Kidney Failure (< 15 mL/min)"; stageBadge = "badge-danger"; }
+    if (noDose) { renalStage = "Not calculated"; stageBadge = "badge-warning"; }
+    else if (crcl < 15) { renalStage = "Kidney Failure (< 15 mL/min)"; stageBadge = "badge-danger"; }
     else if (crcl < 30) { renalStage = "Severe Impairment (15–29 mL/min)"; stageBadge = "badge-danger"; }
     else if (crcl < 60) { renalStage = "Moderate Impairment (30–59 mL/min)"; stageBadge = "badge-warning"; }
     else if (crcl < 90) { renalStage = "Mild Impairment (60–89 mL/min)"; stageBadge = "badge-info"; }
@@ -1539,9 +1621,10 @@
       '<div class="ot-calc-desc">Bedside Cockcroft-Gault CrCl &amp; Calvert Carboplatin dosing engine with ASCO/FDA/NCCN safety caps.</div>' +
       ((G.SMD_ONCO_ORGAN_DOSE && G.SMD_ONCO_ORGAN_DOSE.fetchWardSyncPatientLabs) || (G.GHIS && G.GHIS.pickPatient) ? (
         '<div class="ot-calc-sync-row">' +
-          '<button type="button" class="ot-btn ghost sm ot-sync-btn" data-ot-act="calc-wardsync-fetch">' + ms("sync") + ' Pick patient from WardSynQ &amp; fetch labs</button>' +
-          '<div class="ot-calc-patient" data-ot-calc-patient style="font:600 12px system-ui;color:#607D8B;margin-top:6px">' + esc(p.name ? (p.name + (p.patientId ? " · MR " + p.patientId : "")) : "No patient picked yet. Values below are editable defaults.") + '</div>' +
-        '</div>'
+          '<button type="button" class="ot-btn ghost sm ot-sync-btn" data-ot-act="calc-wardsync-fetch">' + ms("sync") + '<span>Pick patient from WardSynQ &amp; fetch labs</span></button>' +
+          '<div class="ot-calc-patient" data-ot-calc-patient>' + esc(p.name ? (p.name + (p.patientId ? " · MR " + p.patientId : "")) : "No patient picked yet. Values below are editable defaults.") + '</div>' +
+        '</div>'   // patient note. NB .ot-calc-sync-row is closed by a later </div> in this template, so the fields
+                   // below sit inside it; oncotree.css makes the row a block so they lay out full width.
       ) : '') +
       '<div class="ot-calc-grid">' +
         '<div class="ot-calc-f">' +
@@ -1582,7 +1665,7 @@
             '<span class="ot-res-title">' + ms("water_drop") + ' Creatinine Clearance (CrCl)</span>' +
             '<span class="badge ' + stageBadge + '" id="otCalcStageBadge">' + renalStage + '</span>' +
           '</div>' +
-          '<div class="ot-res-val" id="otCalcCrclVal">' + round2(crcl) + ' <span class="ot-res-unit">mL/min</span></div>' +
+          '<div class="ot-res-val" id="otCalcCrclVal">' + (noDose ? "-" : round2(crcl)) + ' <span class="ot-res-unit">mL/min</span></div>' +
           '<div class="ot-res-sub">Cockcroft-Gault: ((140 - Age) × Weight) / (72 × SCr)' + (isFemale ? ' × 0.85' : '') + '</div>' +
         '</div>' +
 
@@ -1592,12 +1675,12 @@
             (calvert.isGfrCapped ? '<span class="badge badge-warning" id="otCalcCapBadge">GFR Capped at 125</span>' : '<span class="badge badge-info" id="otCalcCapBadge">Target AUC ' + auc + '</span>') +
           '</div>' +
           '<div class="ot-res-val ot-res-glow" id="otCalcDoseVal">' + round2(calvert.totalDoseMg) + ' <span class="ot-res-unit">mg</span></div>' +
-          '<div class="ot-res-sub" id="otCalcDoseSub">Calvert: Dose = AUC ' + auc + ' × (' + round2(calvert.gfrUsed) + ' + 25)' + (calvert.isGfrCapped ? ' · GFR capped at 125 mL/min per ASCO/FDA/NCCN safety guidance' : '') + '</div>' +
+          '<div class="ot-res-sub" id="otCalcDoseSub">' + (noDose ? CALC_MISSING : 'Calvert: Dose = AUC ' + auc + ' × (' + round2(calvert.gfrUsed) + ' + 25)') + (calvert.isGfrCapped ? ' · GFR capped at 125 mL/min per ASCO/FDA/NCCN safety guidance' : '') + '</div>' +
         '</div>' +
       '</div>' +
 
       '<div class="ot-calc-alerts" id="otCalcAlerts">' +
-        (crcl < 45 ? '<div class="ot-alert danger">' + ms("warning") + ' <b>Cisplatin Contraindicated:</b> CrCl ' + round2(crcl) + ' mL/min is below 45 mL/min. Switch to Carboplatin dosed by Calvert formula.</div>' : (crcl < 60 ? '<div class="ot-alert warning">' + ms("info") + ' <b>Renal Caution:</b> CrCl ' + round2(crcl) + ' mL/min. For Cisplatin, reduce dose by 25% or switch to Carboplatin. For Capecitabine, reduce dose by 25%.</div>' : '<div class="ot-alert success">' + ms("verified") + ' <b>Normal Renal Function:</b> Standard cytotoxic dosing permitted without renal reduction.</div>')) +
+        (noDose ? calcMissingAlert() : crcl < 45 ? '<div class="ot-alert danger">' + ms("warning") + ' <b>Cisplatin Contraindicated:</b> CrCl ' + round2(crcl) + ' mL/min is below 45 mL/min. Switch to Carboplatin dosed by Calvert formula.</div>' : (crcl < 60 ? '<div class="ot-alert warning">' + ms("info") + ' <b>Renal Caution:</b> CrCl ' + round2(crcl) + ' mL/min. For Cisplatin, reduce dose by 25% or switch to Carboplatin. For Capecitabine, reduce dose by 25%.</div>' : '<div class="ot-alert success">' + ms("verified") + ' <b>Normal Renal Function:</b> Standard cytotoxic dosing permitted without renal reduction.</div>')) +
       '</div>' +
       '</div>';
   }
@@ -1611,25 +1694,26 @@
     var scrInp = shell.querySelector("[data-ot-calc='scr']");
     var aucInp = shell.querySelector("[data-ot-calc='auc']");
 
-    var age = Number(ageInp ? ageInp.value : 65) || 65;
+    var age = Number(ageInp ? ageInp.value : 65);
     var sex = (sexInp ? sexInp.value : "male") || "male";
-    var weight = Number(wtInp ? wtInp.value : 70) || 70;
-    var scr = Number(scrInp ? scrInp.value : 1.0) || 1.0;
-    var auc = Number(aucInp ? aucInp.value : 5.0) || 5.0;
+    var weight = Number(wtInp ? wtInp.value : 70);
+    var scr = Number(scrInp ? scrInp.value : 1.0);
+    var auc = Number(aucInp ? aucInp.value : 5.0);
 
     var cg = G.SMD_ONCO_ORGAN_DOSE.calculateCockcroftGault({ age: age, weightKg: weight, serumCreatinine: scr, sex: sex });
     var calvert = G.SMD_ONCO_ORGAN_DOSE.calculateCalvertCarboplatin({ targetAuc: auc, gfr: cg.crcl });
 
-    var crcl = cg.crcl || 0;
+    var crcl = cg.crcl || 0, noDose = !(cg.crcl > 0) || calvert.totalDoseMg == null;
     var renalStage = "Normal (≥ 90 mL/min)";
     var stageBadge = "badge-success";
-    if (crcl < 15) { renalStage = "Kidney Failure (< 15 mL/min)"; stageBadge = "badge-danger"; }
+    if (noDose) { renalStage = "Not calculated"; stageBadge = "badge-warning"; }
+    else if (crcl < 15) { renalStage = "Kidney Failure (< 15 mL/min)"; stageBadge = "badge-danger"; }
     else if (crcl < 30) { renalStage = "Severe Impairment (15–29 mL/min)"; stageBadge = "badge-danger"; }
     else if (crcl < 60) { renalStage = "Moderate Impairment (30–59 mL/min)"; stageBadge = "badge-warning"; }
     else if (crcl < 90) { renalStage = "Mild Impairment (60–89 mL/min)"; stageBadge = "badge-info"; }
 
     var crclValEl = D.getElementById("otCalcCrclVal");
-    if (crclValEl) crclValEl.innerHTML = round2(crcl) + ' <span class="ot-res-unit">mL/min</span>';
+    if (crclValEl) crclValEl.innerHTML = (noDose ? "-" : round2(crcl)) + ' <span class="ot-res-unit">mL/min</span>';
     var stageBadgeEl = D.getElementById("otCalcStageBadge");
     if (stageBadgeEl) {
       stageBadgeEl.className = "badge " + stageBadge;
@@ -1650,12 +1734,12 @@
     }
     var doseSubEl = D.getElementById("otCalcDoseSub");
     if (doseSubEl) {
-      doseSubEl.textContent = "Calvert: Dose = AUC " + auc + " × (" + round2(calvert.gfrUsed) + " + 25)" + (calvert.isGfrCapped ? " · GFR capped at 125 mL/min per ASCO/FDA/NCCN safety guidance" : "");
+      doseSubEl.textContent = noDose ? CALC_MISSING : "Calvert: Dose = AUC " + auc + " × (" + round2(calvert.gfrUsed) + " + 25)" + (calvert.isGfrCapped ? " · GFR capped at 125 mL/min per ASCO/FDA/NCCN safety guidance" : "");
     }
 
     var alertsEl = D.getElementById("otCalcAlerts");
     if (alertsEl) {
-      alertsEl.innerHTML = (crcl < 45
+      alertsEl.innerHTML = noDose ? calcMissingAlert() : (crcl < 45
         ? '<div class="ot-alert danger">' + ms("warning") + ' <b>Cisplatin Contraindicated:</b> CrCl ' + round2(crcl) + ' mL/min is below 45 mL/min. Switch to Carboplatin dosed by Calvert formula.</div>'
         : (crcl < 60
           ? '<div class="ot-alert warning">' + ms("info") + ' <b>Renal Caution:</b> CrCl ' + round2(crcl) + ' mL/min. For Cisplatin, reduce dose by 25% or switch to Carboplatin. For Capecitabine, reduce dose by 25%.</div>'
@@ -1666,26 +1750,33 @@
   // ---- shell + paint -----------------------------------------------------------------------------
   function shellHtml() {
     var hasGraph = !!st.graph;
-    var title = hasGraph ? (st.graph.title || "ONCOTREE") : "Oncology Navigator";
+    var title = hasGraph ? (st.graph.title || "ONCOTREE") : "OncoTree";
+    // Graph views: a three-way segmented control (text only, equal segments) with Summary and Restart as round
+    // keys at its end. Staging lives once, in the header, instead of also being a fourth segment.
     var viewToggle = hasGraph ? ('<div class="ot-viewtoggle">' +
-      '<button class="ot-vt' + (st.view === "navigator" ? " on" : "") + '" data-ot-act="view-navigator">' + ms("account_tree") + "Navigator</button>" +
-      '<button class="ot-vt' + (st.view === "pathway" ? " on" : "") + '" data-ot-act="view-pathway">' + ms("format_list_bulleted") + "Step Flow</button>" +
-      '<button class="ot-vt' + (st.view === "map" ? " on" : "") + '" data-ot-act="view-map">' + ms("map") + "Overview</button>" +
-      '<button class="ot-vt ot-vt-stg" data-ot-act="open-staging" title="TNM Staging for this cancer">' + ms("stairs") + "Staging</button>" +
-      '<button class="ot-vt ot-vt-act" data-ot-act="summary">' + ms("summarize") + "Summary</button></div>") : "";
-    var kicker = hasGraph
-      ? '<button class="ot-hkicker ot-hkicker-btn" data-ot-act="change-disease">' + ms("swap_horiz") + "Change cancer</button>"
-      : '<span class="ot-hkicker">STEWARDMD ONCOLOGY</span>';
+      '<div class="ot-seg" role="tablist" aria-label="View">' +
+        '<button class="ot-vt' + (st.view === "navigator" ? " on" : "") + '" role="tab" aria-selected="' + (st.view === "navigator") + '" data-ot-act="view-navigator">Navigator</button>' +
+        '<button class="ot-vt' + (st.view === "pathway" ? " on" : "") + '" role="tab" aria-selected="' + (st.view === "pathway") + '" data-ot-act="view-pathway">Steps</button>' +
+        '<button class="ot-vt' + (st.view === "map" ? " on" : "") + '" role="tab" aria-selected="' + (st.view === "map") + '" data-ot-act="view-map">Overview</button>' +
+      '</div>' +
+      '<button type="button" class="ot-vkey" data-ot-act="summary" aria-label="Pathway summary">' + ms("summarize") + '</button>' +
+      '<button type="button" class="ot-vkey" data-ot-act="reset" aria-label="Restart">' + ms("restart_alt") + '</button>' +
+      '</div>') : "";
+    // The cancer name is the title; tapping it changes cancer (no all-caps "change cancer" eyebrow above it).
+    var titleHtml = hasGraph
+      ? '<button type="button" class="ot-htitle-btn" data-ot-act="change-disease" aria-label="Change cancer"><span class="ot-hname">' + esc(title) + '</span>' + ms("expand_more") + '</button>'
+      : '<span class="ot-hname">' + esc(title) + '</span>';
     var rightBtn = '<div class="ot-h-actions">' +
       '<button type="button" class="ot-hbtn ot-hbtn-stg" data-ot-act="open-staging" aria-label="TNM Cancer Staging" title="TNM Cancer Staging">' + ms("stairs") + '</button>' +
       '<button type="button" class="ot-hbtn ot-hbtn-calc" data-ot-act="open-calvert-calc" aria-label="Creatinine & Calvert Calculator" title="Creatinine & Calvert Calculator">' + ms("calculate") + '</button>' +
-      (hasGraph ? '<button class="ot-hbtn" data-ot-act="reset" aria-label="Restart">' + ms("restart_alt") + '</button>' : '<span class="ot-hbtn" aria-hidden="true" style="opacity:0;pointer-events:none;"></span>') +
       '</div>';
     var isNavScrollLocked = !!st.graph && !st.openedProtocol && !st.selection && (st.view === "navigator");
-    return '<div class="ot-shell">' +
+    // The picker carries its own large "Oncology Navigator" title, so its bar starts transparent and untitled and
+    // only frosts (with the compact title) once the list scrolls under it; see syncOtScrolled().
+    return '<div class="ot-shell' + (hasGraph ? "" : " ot-collapse") + '">' +
       '<header class="ot-header">' +
         '<button class="ot-hbtn" data-ot-act="close" aria-label="Close">' + ms("close") + "</button>" +
-        '<div class="ot-htitle">' + kicker + '<span class="ot-hname">' + esc(title) + "</span></div>" +
+        '<div class="ot-htitle">' + titleHtml + "</div>" +
         rightBtn +
       "</header>" +
       viewToggle +
@@ -1729,9 +1820,21 @@
     var el = D && D.getElementById("smdOncoTree");
     if (!el) return;
     el.innerHTML = shellHtml();
+    bindOtScroll();
     motionRender();
     setupGraph();
     setupNavigatorCanvas();
+  }
+  function syncOtScrolled() {
+    var sh = D && D.querySelector("#smdOncoTree .ot-shell"), b = D && D.getElementById("otBody");
+    if (sh && b) sh.classList.toggle("ot-scrolled", b.scrollTop > 28);
+  }
+  function bindOtScroll() {
+    var b = D && D.getElementById("otBody");
+    if (!b || b.__otScrollBound) { syncOtScrolled(); return; }
+    b.__otScrollBound = true;
+    b.addEventListener("scroll", syncOtScrolled, { passive: true });
+    syncOtScrolled();
   }
   function repaintBody() {
     var b = D && D.getElementById("otBody");
@@ -1750,14 +1853,34 @@
     var vp = D && D.getElementById("otGraphVp"), pos = st._graphPos && st._graphPos[id];
     if (!vp || !pos) return;
     var s = (st.graphT && st.graphT.s) || 1;
-    st.graphT = { x: vp.clientWidth / 2 - (pos.x + NW / 2) * s, y: vp.clientHeight / 2 - (pos.y + NH / 2) * s, s: s };
+    st.graphT = { x: vp.clientWidth / 2 - (pos.x + (pos.w || NW) / 2) * s, y: vp.clientHeight * 0.4 - (pos.y + (pos.h || NH) / 2) * s, s: s };
     applyGraphT();
+  }
+  // Opening view. Your path: full width, scrolled so the current step sits in the upper half when the path is
+  // long. Full map: readable zoom (not fit-everything, which made 53 nodes unreadable) centred on the current step.
+  function graphInitial() {
+    var vp = D && D.getElementById("otGraphVp"), sz = st._graphSize; if (!vp || !sz) return;
+    var W = vp.clientWidth, H = vp.clientHeight, top = 64, f = st._graphFocus && st._graphPos && st._graphPos[st._graphFocus];
+    if (!st.mapAll) {
+      var s = Math.min(1.08, (W - 32) / sz.w), x = (W - sz.w * s) / 2, y = top;
+      if (f && top + (f.y + f.h) * s > H * 0.5) y = Math.max(H - 24 - sz.h * s, H * 0.26 - f.y * s);
+      if (sz.h * s + top + 24 <= H) y = top;
+      st.graphT = { x: x, y: y, s: s }; applyGraphT(); return;
+    }
+    st.graphT = { x: 0, y: 0, s: 0.72 };
+    if (f) centerOnNode(st._graphFocus); else graphFit();
+  }
+  function graphLocate() {
+    if (!st._graphFocus) { graphInitial(); return; }
+    if (!st.mapAll) { st.graphT = null; graphInitial(); return; }
+    var t = st.graphT || { s: 0.72 }; if (t.s < 0.6) st.graphT = { x: t.x, y: t.y, s: 0.72 };
+    centerOnNode(st._graphFocus);
   }
   function graphFit() {
     var vp = D && D.getElementById("otGraphVp"), sz = st._graphSize; if (!vp || !sz) return;
-    var pad = 20, s = Math.min((vp.clientWidth - pad * 2) / sz.w, (vp.clientHeight - pad * 2) / sz.h, 1);
+    var pad = 20, top = 64, s = Math.min((vp.clientWidth - pad * 2) / sz.w, (vp.clientHeight - top - pad) / sz.h, 1);
     if (!isFinite(s) || s <= 0) s = 1;
-    st.graphT = { x: Math.max(pad, (vp.clientWidth - sz.w * s) / 2), y: pad, s: s }; applyGraphT();
+    st.graphT = { x: Math.max(pad, (vp.clientWidth - sz.w * s) / 2), y: top, s: s }; applyGraphT();
   }
   function graphZoom(dir) {
     var vp = D && D.getElementById("otGraphVp"); var t = st.graphT || { x: 0, y: 0, s: 1 };
@@ -1769,7 +1892,7 @@
   function setupGraph() {
     if (st.view !== "map") return;
     var vp = D && D.getElementById("otGraphVp"); if (!vp) return;
-    if (!st.graphT) graphFit(); else applyGraphT();
+    if (!st.graphT) graphInitial(); else applyGraphT();
     if (vp._otWired) return; vp._otWired = true;
     var pts = {}, base = null, baseMid = null, baseDist = 0;
     function ids() { return Object.keys(pts); }
@@ -1929,22 +2052,29 @@
         G.GHIS.pickPatient(function (pk) {
           if (!pk || !pk.patientId) return;
           if (G.toast) G.toast("Fetching labs for " + (pk.name || "patient") + "…");
+          var mySeq = st.calcFetchSeq = (st.calcFetchSeq || 0) + 1;   // a slow answer for an earlier pick must not fill this one
           G.GHIS.latestLabsFor(pk.patientId).then(function (res) {
+            if (mySeq !== st.calcFetchSeq) return;
             res = res || {};
             var dem = res.patient || {}, labs = res.labs || {};
-            var filled = [];
-            if (dem.age) { var aInp2 = D.querySelector("[data-ot-calc='age']"); if (aInp2) { aInp2.value = dem.age; filled.push("age"); } }
+            var filled = [], blank = [];
+            if (dem.age) { var aInp2 = D.querySelector("[data-ot-calc='age']"); if (aInp2) { aInp2.value = dem.age; filled.push("age"); } } else blank.push("age");
             if (dem.sex) { var sInp2 = D.querySelector("[data-ot-calc='sex']"); if (sInp2) { sInp2.value = /^f/i.test(String(dem.sex)) ? "female" : "male"; filled.push("sex"); } }
-            if (dem.weightKg) { var wInp2 = D.querySelector("[data-ot-calc='weight']"); if (wInp2) { wInp2.value = dem.weightKg; filled.push("weight"); } }
-            if (labs.creatinine != null) { var scInp2 = D.querySelector("[data-ot-calc='scr']"); if (scInp2) { scInp2.value = labs.creatinine; filled.push("creatinine"); } }
+            if (dem.weightKg) { var wInp2 = D.querySelector("[data-ot-calc='weight']"); if (wInp2) { wInp2.value = dem.weightKg; filled.push("weight"); } } else blank.push("weight");
+            // No safe value for THIS patient empties the box: one left from the last patient would dose this one.
+            blank.forEach(function (k) { var el = D.querySelector("[data-ot-calc='" + k + "']"); if (el) el.value = ""; });
+            var scInp2 = D.querySelector("[data-ot-calc='scr']");
+            if (scInp2) { scInp2.value = labs.creatinine != null ? labs.creatinine : ""; if (labs.creatinine != null) filled.push("creatinine"); }
             st.ctx = st.ctx || {};
             st.ctx.patient = Object.assign({}, st.ctx.patient || {}, { name: pk.name, patientId: pk.patientId, age: dem.age, sex: dem.sex, weightKg: dem.weightKg, creatinine: labs.creatinine });
-            if (labs.creatinine != null) st.ctx.serumCreatinine = labs.creatinine;
-            if (dem.age) st.ctx.age = dem.age;
+            if (labs.creatinine != null) st.ctx.serumCreatinine = labs.creatinine; else delete st.ctx.serumCreatinine;
+            if (dem.age) st.ctx.age = dem.age; else delete st.ctx.age;
             var lbl = D.querySelector("[data-ot-calc-patient]");
             if (lbl) lbl.textContent = (pk.name || "Patient") + " · WardSynQ" + (labs.creatinineDate ? " · creatinine " + labs.creatinineDate : "");
             updateCalvertCalc();
-            if (G.toast) G.toast(filled.length ? ("Filled " + filled.join(", ") + " from WardSynQ") : "No creatinine on file for this patient; enter it manually.");
+            var scrWhy = { unread: "Some lab reports did not load.", undated: "The creatinine date is unclear.", conflict: "Two creatinine results disagree.", unit: "The creatinine unit is unclear.", none: "No serum creatinine found." };
+            var scrNote = labs.creatinine != null ? "" : (scrWhy[labs.creatinineReason] || "No serum creatinine found.") + " Enter it manually.";
+            if (G.toast) G.toast(((filled.length ? "Filled " + filled.join(", ") + ". " : "") + scrNote + (blank.length ? " Enter the " + blank.join(" and ") + "." : "")).trim());
           }).catch(function () { if (G.toast) G.toast("Could not fetch labs from WardSynQ."); });
         });
         return;
@@ -1984,7 +2114,7 @@
     }
     if (act === "view-navigator") { st.openedProtocol = null; st.selection = null; st.view = "navigator"; paint(); return; }
     if (act === "view-pathway") { st.openedProtocol = null; st.selection = null; st.view = "pathway"; paint(); return; }
-    if (act === "view-map") { st.openedProtocol = null; st.selection = null; st.view = "map"; paint(); return; }
+    if (act === "view-map") { st.openedProtocol = null; st.selection = null; st.view = "map"; st.graphT = null; st.mapSel = null; paint(); return; }
     if (act === "nav-sidebar-toggle") { st.sidebarOpen = !(st.sidebarOpen !== false); repaintBody(); return; }
     if (act === "nav-toggle-nonactive") { st.showNonActive = !st.showNonActive; repaintBody(); return; }
     if (act === "nav-zoom-in") { navZoom("in"); return; }
@@ -2016,8 +2146,10 @@
     if (act === "nav-jump-section") { navJumpSection(t.getAttribute("data-ot-sec"), t.getAttribute("data-ot-opt")); return; }
     if (act === "graph-zoom") { graphZoom(t.getAttribute("data-ot-arg")); return; }
     if (act === "graph-fit") { graphFit(); return; }
-    if (act === "toc-toggle") { st.tocOpen = !(st.tocOpen !== false); repaintBody(); return; }
-    if (act === "toc-goto") { st.mapSel = node; repaintBody(); centerOnNode(node); return; }
+    if (act === "toc-toggle") { st.tocOpen = !st.tocOpen; repaintBody(); return; }
+    if (act === "map-mode") { var wantAll = t.getAttribute("data-ot-arg") === "all"; if (!!st.mapAll !== wantAll) { st.mapAll = wantAll; st.graphT = null; st.mapSel = null; repaintBody(); } return; }
+    if (act === "graph-locate") { graphLocate(); return; }
+    if (act === "toc-goto") { if (!(st._graphPos && st._graphPos[node])) { st.mapAll = true; st.graphT = null; } st.mapSel = node; st.tocOpen = false; repaintBody(); centerOnNode(node); return; }
     if (act === "mapnode") { if (graphMoved) { graphMoved = false; return; } st.mapSel = (st.mapSel === node ? null : node); repaintBody(); return; }
     if (act === "mappop-close") { st.mapSel = null; repaintBody(); return; }
     if (act === "footnote") { st.footnoteOpen = t.getAttribute("data-ot-fn"); repaintBody(); return; }
@@ -2092,10 +2224,11 @@
         h += '<div class="ot-organ-calc-divider"></div>';
         h += '<h4 style="margin:14px 0 6px;font-size:15px;font-weight:700;">Interactive Bedside Calculator</h4>';
         h += calvertCalcHtml({
-          age: c.age || 65,
-          sex: c.sex || "male",
-          weight: c.weightKg || 70,
-          scr: c.serumCreatinine || 1.1,
+          patient: c.patient || {},
+          age: c.age || undefined,
+          sex: c.sex || undefined,
+          weight: c.weightKg || undefined,
+          scr: c.serumCreatinine || (c.patient && c.patient.patientId ? undefined : 1.1),
           auc: (asArr(pObj.drugs).find(function(d) { return d.basis === "auc"; }) || {}).dosePerUnit || 5
         });
         st.superpowerModal = { title: "Organ Function & Calvert Dosing (" + esc(pObj.name || proto) + ")", html: h };
@@ -2228,7 +2361,7 @@
     var txt = summaryText(state);
     try {
       if (G.navigator && G.navigator.clipboard && G.navigator.clipboard.writeText) {
-        G.navigator.clipboard.writeText(txt).then(function () { if (G.toast) G.toast("Pathway summary copied"); }, function () { if (G.toast) G.toast("Copy failed"); });
+        G.navigator.clipboard.writeText(txt).then(function () { try { G.SMD_HAPTICS && G.SMD_HAPTICS.success(); } catch (e0) {} if (G.toast) G.toast("Pathway summary copied"); }, function () { if (G.toast) G.toast("Copy failed"); });
       } else if (G.toast) { G.toast("Clipboard unavailable"); }
     } catch (e) { if (G.toast) G.toast("Copy failed"); }
   }
@@ -2324,7 +2457,10 @@
     st.guideline = id; st.graph = null; st.byId = {}; st.answers = {}; st.protocols = {};
     st.openedProtocol = null; st.selection = null; st.whyOpen = {}; st.showExcluded = false; st.view = "pathway"; st.rebaseId = null; st.superpowerModal = null;
     st.loading = true; st.error = null; paint();
-    G.fetch("/kb/oncotree/" + encodeURIComponent(id) + ".json").then(function (r) { return r.ok ? r.json() : null; })
+    var graphUrl = "/kb/oncotree/" + encodeURIComponent(id) + ".json";
+    ((G.SMD_CONTENT && G.SMD_CONTENT.fetchJSON)
+      ? G.SMD_CONTENT.fetchJSON(graphUrl, { optional: true })
+      : G.fetch(graphUrl).then(function (r) { return r.ok ? r.json() : null; }))
       .then(function (graph) {
         if (!graph) throw new Error("navigator graph not found");
         st.graph = graph; st.byId = {}; asArr(graph.nodes).forEach(function (n) { st.byId[n.id] = n; });
@@ -2332,7 +2468,10 @@
         asArr(graph.nodes).forEach(function (n) { asArr(n.protocolRefs).forEach(function (r) { refs[r] = 1; }); });
         var ids = Object.keys(refs);
         return Promise.all(ids.map(function (id) {
-          return G.fetch("/kb/protocols/" + encodeURIComponent(id) + ".json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+          var pUrl = "/kb/protocols/" + encodeURIComponent(id) + ".json";
+          return ((G.SMD_CONTENT && G.SMD_CONTENT.fetchJSON)
+            ? G.SMD_CONTENT.fetchJSON(pUrl, { optional: true })
+            : G.fetch(pUrl).then(function (r) { return r.ok ? r.json() : null; })).catch(function () { return null; });
         })).then(function (protos) {
           protos.forEach(function (p, i) { if (p) st.protocols[ids[i]] = p; });
           st.loaded = true; st.loading = false; prepopulate();
@@ -2394,7 +2533,7 @@
 
   var API = {
     open: open, close: close, _evalState: evalState, _bodyHtml: bodyHtml, _st: st,
-    _answer: answer, _select: selectProtocol, _doHandoff: doHandoff, _version: "1.0"
+    _answer: answer, _guidelineVersion: guidelineVersion, _select: selectProtocol, _doHandoff: doHandoff, _version: "1.0"
   };
   if (root) root.SMD_ONCOTREE = API;
   if (typeof module !== "undefined" && module.exports) module.exports = API;

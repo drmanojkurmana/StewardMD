@@ -1,6 +1,7 @@
 {
   "id": "opioids_perioperative_analgesia_long_case",
   "name": "Opioids Perioperative Analgesia Long Case",
+  "hyTerms": ["Mu agonism","kappa-delta","fentanyl","remifentanil esterase","TIVA","PCA","multimodal paracetamol","naloxone","Mu kappa delta","Naloxone respiratory retention","Renal elderly apnoea","Receptor curves","CYP","Sedation capnography","rigidity","ERAS","Full versus partial versus antagonist","Remifentanil versus fentanyl versus morphine","PCA versus epidural versus wound","hypotension"],
   "aliases": [
     "Mu kappa delta receptors",
     "Fentanyl alfentanil remifentanil infusions",
@@ -34,6 +35,18 @@
       "Receptor curves with CYP flags",
       "Sedation capnography with rigidity watches",
       "Scores bowels with ERAS falls"
+    ],
+    "management": [
+      "Use multimodal, opioid-sparing analgesia: paracetamol, NSAID, dexamethasone, regional blocks and procedure-specific plans",
+      "Prefer immediate-release oral opioids; avoid modified-release opioids for acute postoperative pain",
+      "PCA for major surgery; monitor sedation scores and breathing, more closely in sleep apnoea, older age and with gabapentinoids",
+      "Kidney impairment: avoid morphine and codeine; use reduced doses of oxycodone or fentanyl",
+      "Opioid-induced respiratory depression: naloxone in small titrated doses",
+      "Give a short opioid supply at discharge with a stop plan"
+    ],
+    "references": [
+      "PROSPECT procedure-specific postoperative pain recommendations",
+      "Faculty of Pain Medicine Surgery and Opioids 2021 guidance"
     ]
   }
 }

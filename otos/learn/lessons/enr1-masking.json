@@ -1,0 +1,265 @@
+{
+  "id": "enr1-masking",
+  "unit": "enr1",
+  "level": "resident",
+  "minutes": 8,
+  "review": {
+    "status": "ai_drafted",
+    "verify": [
+      "BSA 2018 IA minimums: 40 dB supra-aural, 55 dB insert, 0 dB BC",
+      "BSA 2018 Rules 1, 2 (10 dB ABG), and 3 (hidden asymmetry)",
+      "Plateau criterion: three consecutive masking levels (20 to 30 dB window) within 5 dB (exact same level in strict BSA criteria)",
+      "Occlusion effect rough values: ~15 dB at 250 Hz, ~10 to 15 dB at 500 Hz, ~5 dB at 1000 Hz, 0 dB at 2000 and 4000 Hz"
+    ]
+  },
+  "competencies": ["EN2.4"],
+  "title": {
+    "en": "Clinical masking, plateau method and the masking dilemma",
+    "hi": "क्लिनिकल मास्किंग, प्लैटो तरीका और मास्किंग दुविधा"
+  },
+  "idea": {
+    "en": "Sound crosses the skull whenever [[enr1-ia]] is exceeded. Narrow-band noise placed in the non-test ear stops cross-hearing so you can find the true threshold on the flat [[enr1-plateau]].",
+    "hi": "[[enr1-ia]] पार होते ही ध्वनि खोपड़ी से दूसरी कॉक्लिया तक पहुँच जाती है। अच्छे कान में narrow-band noise देकर [[enr1-plateau]] पर टेस्ट कान का सही थ्रेशोल्ड निकाला जाता है।"
+  },
+  "see": {
+    "diagram": "diagrams/enr1-masking.svg",
+    "w": 480,
+    "h": 300,
+    "alt": {
+      "en": "A graph without text dividing masking level into three shaded vertical bands. In the left amber band the threshold slopes downward as noise rises (undermasking). In the middle teal band bounded by dashed lines, three bold dots lie flat at the same level (plateau). In the right coral band the threshold slopes downward again (overmasking). A blue double-headed bar underneath extends rightward across the coral boundary to represent wider headroom with insert earphones.",
+      "hi": "बिना पाठ का ग्राफ़ जो मास्किंग स्तर को तीन खड़ी पट्टियों में बाँटता है। बाईं amber पट्टी में शोर बढ़ने पर थ्रेशोल्ड नीचे गिरता है (undermasking), बीच की teal पट्टी में तीन बिंदु एक सीध में रहते हैं (plateau), और दाईं coral पट्टी में थ्रेशोल्ड फिर गिरता है (overmasking)। नीचे नीली पट्टी insert ईयरफ़ोन से बढ़ने वाली सुरक्षित सीमा दिखाती है।"
+    },
+    "caption": {
+      "en": "Hood plateau curve: threshold worsens (moves down) during undermasking and overmasking, and stays level on the plateau.",
+      "hi": "Hood प्लैटो वक्र: undermasking और overmasking में थ्रेशोल्ड नीचे खिसकता है, जबकि प्लैटो पर स्थिर रहता है।"
+    },
+    "credit": "Original diagram, Otos (MAIKNOWLEDGE LLP)",
+    "hotspots": [
+      {
+        "x": 0.238,
+        "y": 0.293,
+        "label": {
+          "en": "Undermasking zone",
+          "hi": "Undermasking क्षेत्र"
+        },
+        "note": {
+          "en": "Masker is too soft: the non-test ear still hears the tone, so every 10 dB noise increase pushes the recorded threshold worse by 10 dB.",
+          "hi": "मास्किंग शोर कम है: दूसरा कान अब भी टोन सुन रहा है, इसलिए शोर बढ़ाने पर थ्रेशोल्ड बराबर खिसकता रहता है।"
+        }
+      },
+      {
+        "x": 0.383,
+        "y": 0.333,
+        "label": {
+          "en": "Minimum effective masking (MEM)",
+          "hi": "न्यूनतम प्रभावी मास्किंग (MEM)"
+        },
+        "note": {
+          "en": "Lowest masker level in the non-test ear that just eliminates cross-hearing. Marks the left edge of the plateau.",
+          "hi": "दूसरे कान में वह न्यूनतम शोर स्तर जो क्रॉस-हियरिंग रोक देता है। यही प्लैटो का बायाँ किनारा है।"
+        }
+      },
+      {
+        "x": 0.504,
+        "y": 0.473,
+        "label": {
+          "en": "Masking plateau",
+          "hi": "मास्किंग प्लैटो"
+        },
+        "note": {
+          "en": "Test-ear threshold stays unchanged across three consecutive masking levels (20 to 30 dB). Record this as the true masked threshold.",
+          "hi": "लगातार तीन मास्किंग स्तरों (20 से 30 dB) पर थ्रेशोल्ड स्थिर रहता है। यही टेस्ट कान का सही मास्क्ड थ्रेशोल्ड है।"
+        }
+      },
+      {
+        "x": 0.775,
+        "y": 0.633,
+        "label": {
+          "en": "Overmasking zone",
+          "hi": "Overmasking क्षेत्र"
+        },
+        "note": {
+          "en": "Masker crosses back to the test-ear cochlea (above XUM = BC_TE + IA), artificially worsening the true threshold.",
+          "hi": "शोर ख़ुद खोपड़ी पार कर टेस्ट कान में पहुँच जाता है (XUM = BC_TE + IA के ऊपर) और थ्रेशोल्ड कृत्रिम रूप से ख़राब कर देता है।"
+        }
+      },
+      {
+        "x": 0.692,
+        "y": 0.86,
+        "label": {
+          "en": "Insert earphone headroom",
+          "hi": "Insert ईयरफ़ोन का लाभ"
+        },
+        "note": {
+          "en": "Raising IA from 40 dB (supra-aural) to 55 dB (inserts) pushes XUM rightward, widening or restoring the safe plateau.",
+          "hi": "IA को 40 dB से 55 dB तक बढ़ाकर insert ईयरफ़ोन XUM को आगे खिसकाते हैं और सुरक्षित प्लैटो वापस लाते हैं।"
+        }
+      }
+    ]
+  },
+  "why": {
+    "steps": [
+      {
+        "en": "Use conservative BSA 2018 minimums for [[enr1-ia]]: 40 dB for supra-aural or circum-aural headphones (AC), 55 dB for insert earphones (AC), and 0 dB for bone conduction (the whole skull vibrates together).",
+        "hi": "BSA 2018 के अनुसार सुरक्षित [[enr1-ia]] मान रखें: supra-aural हेडफ़ोन 40 dB, insert ईयरफ़ोन 55 dB, और बोन कंडक्शन 0 dB (पूरी खोपड़ी साथ काँपती है)।"
+      },
+      {
+        "en": "Apply the three BSA masking rules. Rule 1 (AC): mask when the unmasked AC difference between ears is >= IA. Rule 2 (BC): mask at any frequency where unmasked BC is better than either ear's AC by >= 10 dB. Rule 3 (AC): mask if one ear's BC is better than the opposite ear's unmasked AC by >= IA (catches hidden asymmetry).",
+        "hi": "तीन BSA नियम लगाएँ। नियम 1 (AC): दोनों कानों के AC का अंतर >= IA हो। नियम 2 (BC): unmasked BC किसी भी कान के AC से >= 10 dB बेहतर हो। नियम 3 (AC): एक कान का BC दूसरे कान के unmasked AC से >= IA बेहतर हो।"
+      },
+      {
+        "en": "Start narrow-band noise in the non-test ear at its AC threshold (plus the occlusion effect for BC at 250, 500 or 1000 Hz, and a 5 to 10 dB safety margin). Keep the test ear uncovered during BC masking.",
+        "hi": "दूसरे कान में narrow-band noise उसके AC थ्रेशोल्ड से शुरू करें (BC में 250, 500 या 1000 Hz पर occlusion effect और 5 से 10 dB सुरक्षा मार्जिन जोड़ें)। BC मास्किंग के दौरान टेस्ट कान खुला रखें।"
+      },
+      {
+        "en": "Follow the Hood plateau method: re-check test-ear threshold, then raise masking in 10 dB steps (5 dB steps if a narrow plateau is expected). Rising thresholds mean undermasking; three flat consecutive levels identify the [[enr1-plateau]].",
+        "hi": "Hood प्लैटो तरीका अपनाएँ: टेस्ट कान का थ्रेशोल्ड फिर नापें और शोर 10 dB के कदम में बढ़ाएँ (छोटा प्लैटो लगे तो 5 dB)। थ्रेशोल्ड खिसके तो undermasking है; लगातार तीन समान मान [[enr1-plateau]] देते हैं।"
+      },
+      {
+        "en": "Covering the non-test ear with a supra-aural cushion boosts low-frequency BC (occlusion effect: roughly 15 dB at 250 Hz, 10 to 15 dB at 500 Hz, 5 dB at 1000 Hz, 0 dB at 2000 to 4000 Hz). Deeply placed insert earphones markedly reduce occlusion effect.",
+        "hi": "Supra-aural हेडफ़ोन से दूसरा कान ढकने पर निचली आवृत्ति का BC बढ़ता है (occlusion effect: 250 Hz पर ~15 dB, 500 Hz पर ~10 से 15 dB, 1000 Hz पर ~5 dB, 2000 से 4000 Hz पर 0 dB)। गहरे insert ईयरफ़ोन इसे काफ़ी घटा देते हैं।"
+      },
+      {
+        "en": "Overmasking occurs when the masker reaches XUM = BC_TE + IA. The masking dilemma (Naunton's dilemma) occurs when MEM >= XUM, leaving no plateau, typically in bilateral moderate-to-severe conductive loss (for example AC 55 dB, BC 5 dB bilaterally with supra-aural phones).",
+        "hi": "शोर XUM = BC_TE + IA पर पहुँच जाए तो overmasking होता है। जब MEM >= XUM हो तो कोई प्लैटो नहीं बनता (masking dilemma / Naunton's dilemma), खासकर दोनों ओर मध्यम-गंभीर कंडक्टिव बहरेपन में।"
+      },
+      {
+        "en": "To solve a masking dilemma, switch to insert earphones (higher IA and minimal occlusion effect). If still unresolved, correlate unmasked BC with tuning forks, tympanometry, acoustic reflexes and temporal bone CT.",
+        "hi": "मास्किंग दुविधा सुलझाने के लिए पहले insert ईयरफ़ोन अपनाएँ। फिर भी हल न हो तो unmasked BC को ट्यूनिंग फ़ोर्क, टिम्पेनोमेट्री, अकॉस्टिक रिफ्लेक्स और CT के साथ मिलाकर पढ़ें।"
+      }
+    ],
+    "analogy": {
+      "en": "Masking is like playing quiet static in a roommate's ear so they cannot overhear your phone call. Too quiet and they still hear you (undermasking); too loud and your roommate's static drowns out your own call (overmasking).",
+      "hi": "मास्किंग साथ वाले के कान में हल्का शोर चलाने जैसी है ताकि वह आपकी फ़ोन कॉल न सुने। बहुत धीमा हो तो वह सुन लेता है (undermasking); बहुत तेज़ हो तो उसका शोर आपकी कॉल भी दबा देता है (overmasking)।"
+    }
+  },
+  "spot": [
+    {
+      "en": "A 'shadow curve' mimics a moderate conductive loss (~40 to 55 dB worse than the good ear) in a dead ear when AC masking was omitted.",
+      "hi": "AC मास्किंग छूटने पर बधिर कान का नक़ली 'shadow curve' अच्छे कान से लगभग 40 से 55 dB नीचे दिखता है।"
+    },
+    {
+      "en": "If unmasked BC is 10 dB or better than AC in either ear, unmasked BC cannot be assigned to that ear without masking (BSA Rule 2).",
+      "hi": "यदि unmasked BC किसी भी कान के AC से 10 dB या ज़्यादा बेहतर है, तो बिना मास्किंग के उसे किसी कान का नहीं मान सकते (BSA नियम 2)।"
+    },
+    {
+      "en": "In bilateral large air-bone gaps, anticipate the masking dilemma early and switch directly to insert earphones.",
+      "hi": "दोनों कानों में बड़े एयर-बोन गैप हों तो शुरू से ही insert ईयरफ़ोन इस्तेमाल कर मास्किंग दुविधा से बचें।"
+    }
+  ],
+  "todo": [
+    {
+      "en": "Plot a worked bilateral conductive case (AC 55 dB, BC 5 dB both ears at 500 Hz) and calculate MEM and XUM for supra-aural vs insert phones.",
+      "hi": "500 Hz पर दोनों कानों में AC 55 dB और BC 5 dB मानकर supra-aural व insert फ़ोन के लिए MEM और XUM की गणना करें।"
+    },
+    {
+      "en": "Observe an audiologist run a full BC plateau in clinic and mark the exact three-step flat window on the worksheet.",
+      "hi": "क्लिनिक में ऑडियोलॉजिस्ट को पूरा BC प्लैटो निकालते देखें और तीन कदम की स्थिर खिड़की शीट पर चिह्नित करें।"
+    }
+  ],
+  "remember": {
+    "en": "IA: 40 dB supra-aural, 55 dB inserts, 0 dB BC. Mask BC for any gap >= 10 dB. Plateau = 3 unchanged steps. Solve masking dilemma with insert earphones.",
+    "hi": "IA: supra-aural 40 dB, insert 55 dB, BC 0 dB। >= 10 dB गैप पर BC मास्क करें। प्लैटो = 3 स्थिर कदम। मास्किंग दुविधा में insert ईयरफ़ोन लगाएँ।"
+  },
+  "check": [
+    {
+      "q": {
+        "en": "Using insert earphones (IA = 55 dB), at what unmasked interaural AC difference does BSA Rule 1 first require AC masking?",
+        "hi": "Insert ईयरफ़ोन (IA = 55 dB) के साथ BSA नियम 1 में किस न्यूनतम AC अंतर पर AC मास्किंग ज़रूरी होती है?"
+      },
+      "o": [
+        {
+          "en": "10 dB or more",
+          "hi": "10 dB या उससे ज़्यादा"
+        },
+        {
+          "en": "40 dB or more",
+          "hi": "40 dB या उससे ज़्यादा"
+        },
+        {
+          "en": "55 dB or more",
+          "hi": "55 dB या उससे ज़्यादा"
+        },
+        {
+          "en": "70 dB or more",
+          "hi": "70 dB या उससे ज़्यादा"
+        }
+      ],
+      "a": 2,
+      "why": {
+        "en": "BSA 2018 sets the conservative minimum IA at 55 dB for insert earphones, so AC masking triggers at >= 55 dB interaural difference. Forty dB is the cutoff for supra-aural headphones, not inserts.",
+        "hi": "BSA 2018 में insert ईयरफ़ोन के लिए न्यूनतम IA 55 dB तय है, इसलिए >= 55 dB अंतर पर मास्किंग होती है। 40 dB की सीमा supra-aural हेडफ़ोन के लिए है।"
+      }
+    },
+    {
+      "q": {
+        "en": "What is the best first practical step when you encounter Naunton's masking dilemma with supra-aural headphones?",
+        "hi": "Supra-aural हेडफ़ोन के साथ Naunton's masking dilemma आने पर पहला व्यावहारिक कदम क्या होना चाहिए?"
+      },
+      "o": [
+        {
+          "en": "Raise masker another 20 dB",
+          "hi": "मास्कर 20 dB और बढ़ा दें"
+        },
+        {
+          "en": "Switch to insert earphones",
+          "hi": "Insert ईयरफ़ोन इस्तेमाल करें"
+        },
+        {
+          "en": "Use broad white noise instead",
+          "hi": "White noise इस्तेमाल करें"
+        },
+        {
+          "en": "Occlude both ears tightly",
+          "hi": "दोनों कान कसकर बंद करें"
+        }
+      ],
+      "a": 1,
+      "why": {
+        "en": "Deeply seated insert earphones raise IA from 40 dB to at least 55 dB (often higher at low frequencies) and sharply cut the occlusion effect, restoring a plateau. Raising the masker further only deepens overmasking.",
+        "hi": "गहरे insert ईयरफ़ोन IA को 40 dB से बढ़ाकर कम से कम 55 dB करते हैं और occlusion effect घटाते हैं, जिससे प्लैटो वापस मिलता है। मास्कर बढ़ाने से सिर्फ़ overmasking बढ़ता है।"
+      }
+    },
+    {
+      "q": {
+        "en": "While increasing narrow-band masking in 10 dB steps, the test-ear threshold moves from 35 to 45 to 55 dB, then holds at 55, 55, 55 dB. What is the true threshold?",
+        "hi": "10 dB के कदम में मास्किंग बढ़ाने पर टेस्ट कान का थ्रेशोल्ड 35 से 45, फिर 55, 55, 55 dB रहता है। सही थ्रेशोल्ड क्या है?"
+      },
+      "o": [
+        {
+          "en": "35 dB HL (initial unmasked)",
+          "hi": "35 dB HL (प्रारंभिक मान)"
+        },
+        {
+          "en": "45 dB HL (midpoint value)",
+          "hi": "45 dB HL (बीच का मान)"
+        },
+        {
+          "en": "55 dB HL (plateau value)",
+          "hi": "55 dB HL (प्लैटो का मान)"
+        },
+        {
+          "en": "65 dB HL (projected value)",
+          "hi": "65 dB HL (अनुमानित मान)"
+        }
+      ],
+      "a": 2,
+      "why": {
+        "en": "The rise from 35 to 45 to 55 dB was undermasking (shadowing the non-test ear). Three consecutive unchanged readings at 55 dB form the plateau, representing the true threshold.",
+        "hi": "35 से 45 तक बढ़ना undermasking था (दूसरे कान से सुनना)। 55 dB पर लगातार तीन स्थिर मान प्लैटो बनाते हैं और यही सही थ्रेशोल्ड है।"
+      }
+    }
+  ],
+  "test": {
+    "mcqTopic": "hearing-tests"
+  },
+  "glossary": [
+    "enr1-ia",
+    "enr1-plateau"
+  ],
+  "sources": [
+    "British Society of Audiology. Recommended Procedure: Pure-tone air-conduction and bone-conduction threshold audiometry with and without masking (August 2018, https://www.thebsa.org.uk/wp-content/uploads/2018/11/OD104-32-Recommended-Procedure-Pure-Tone-Audiometry-August-2018-FINAL.pdf).",
+    "Watkinson JC, Clarke RW. Scott-Brown's Otorhinolaryngology and Head and Neck Surgery, 8th edition (clinical masking).",
+    "Flint PW, et al. Cummings Otolaryngology: Head and Neck Surgery, 7th edition (audiological masking principles)."
+  ]
+}

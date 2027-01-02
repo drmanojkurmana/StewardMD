@@ -1,6 +1,7 @@
 {
   "id": "beh_et_syndrome",
   "name": "Behçet Syndrome",
+  "hyTerms": ["20-gauge (20-21 gauge) needle","5-year mortality of about 20-25%","apremilast","azathioprine","bilateral panuveitis","Budd-Chiari syndrome","cerebral venous sinus thrombosis","ciclosporin","colchicine","cyclophosphamide","deep-vein thrombosis","enthesitis","HLA-B*51","Hypopyon","infliximab or adalimumab","interferon-alpha","International Study Group (ISG) criteria","intracardiac thrombosis","macular edema","Neutrophil hyperreactivity","oral and genital ulcers","pathergy reaction","pulmonary artery aneurysm","retinal vasculitis","round ileocecal ulcers","Superficial thrombophlebitis","systemic vasculitis","TNF-alpha inhibitors"],
   "system": "Rheumatologic / Multisystem vasculitis",
   "class": "non_infective",
   "chapter": 376,
@@ -116,6 +117,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of behçet syndrome."
+    },
+    {
+      "id": "beh_et_syndrome-behc-et-syndrome-total-management-eular-2018-ira",
+      "title": "Behçet Syndrome Total Management (EULAR 2018 / IRA)",
+      "page": "/kb/pathways/behc-et-syndrome-total-management-eular-2018-ira.html"
     }
   ],
   "tables": [
@@ -163,11 +169,6 @@
       "id": "c1",
       "label": "Harrison 22e, p.2908-2909",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 327-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -552,6 +553,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "beh-et-syndrome-fig1",
+      "type": "image",
+      "title": "Clinical Manifestations of Behcet Syndrome",
+      "src": "v1/kb/media/beh-et-syndrome-fig1.webp",
+      "alt": "Composite medical illustration of Behcet syndrome featuring an oral aphthous ulcer, hypopyon uveitis, a cutaneous pathergy reaction, and histopathology of small vessel vasculitis.",
+      "caption": "Montage showing oral aphthous ulcer, hypopyon uveitis, pathergy reaction, and small vessel vasculitis. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

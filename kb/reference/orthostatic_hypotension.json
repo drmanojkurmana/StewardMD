@@ -1,6 +1,7 @@
 {
   "id": "orthostatic_hypotension",
   "name": "Orthostatic hypotension",
+  "hyTerms": ["Orthostatic hypotension","baroreceptor-mediated reflex","cerebral hypoperfusion","20 mmHg","10 mmHg","three minutes of standing","light-headedness","visual dimming","antihypertensives","alpha-blockers","nitrates","autonomic neuropathies","Parkinson disease","synucleinopathies","post-prandial blood pressure fall","compression garments","abdominal binder","physical counter-manoeuvres","head-up sleeping","fludrocortisone","midodrine","droxidopa","supine hypertension","Vasovagal syncope","Adrenal insufficiency","presyncopal symptoms"],
   "aliases": [
     "postural hypotension",
     "orthostatic intolerance",
@@ -61,7 +62,7 @@
     ],
     "crossLinks": [],
     "management": [
-      "Review and rationalise contributing drugs — antihypertensives, diuretics, nitrates, alpha-blockers and agents with vasodilating or anticholinergic effects — and correct volume depletion",
+      "Review and rationalise contributing drugs, antihypertensives, diuretics, nitrates, alpha-blockers and agents with vasodilating or anticholinergic effects, and correct volume depletion",
       "Non-pharmacological measures first: liberalising salt and fluid intake, graduated compression garments or an abdominal binder, physical counter-manoeuvres, slow staged rising and head-up sleeping",
       "Pharmacological therapy when non-drug measures fail, using a volume expander such as fludrocortisone or a pressor such as midodrine or droxidopa, particularly in neurogenic causes",
       "Identify and treat the underlying cause, including diabetic or other autonomic neuropathy and neurodegenerative synucleinopathies such as Parkinson disease",
@@ -108,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of orthostatic hypotension."
+    },
+    {
+      "id": "orthostatic_hypotension-orthostatic-hypotension-oh-total-management-esc-aha-acc-aas-efas-consensus",
+      "title": "Orthostatic Hypotension (OH) Total Management (ESC / AHA-ACC / AAS-EFAS Consensus)",
+      "page": "/kb/pathways/orthostatic-hypotension-oh-total-management-esc-aha-acc-aas-efas-consensus.html"
     }
   ],
   "tables": [

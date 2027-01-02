@@ -1,6 +1,7 @@
 {
   "id": "scleroderma_renal_crisis",
   "name": "Scleroderma renal crisis",
+  "hyTerms": ["obliterative vasculopathy","renal arcuate","interlobular arteries","intimal proliferation","luminal narrowing","renal blood flow","renin-angiotensin system","severe hypertension","thrombotic microangiopathy","mechanical fragmentation","platelet consumption","Angiotensin-converting enzyme inhibition","malignant hypertension","rapidly rising creatinine","early diffuse systemic sclerosis","Anti-RNA polymerase III antibodies","glucocorticoid exposure","microangiopathic haemolytic anaemia","thrombocytopenia","acute pulmonary oedema","normotensive","schistocytes","proteinuria","haematuria","ADAMTS13 activity","thrombotic thrombocytopenic purpura","calcium-channel blockers","renal replacement therapy","kidney transplantation","oligoanuria","Flash pulmonary oedema"],
   "aliases": [
     "SRC",
     "systemic sclerosis renal crisis",
@@ -107,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of scleroderma renal crisis."
+    },
+    {
+      "id": "scleroderma_renal_crisis-scleroderma-renal-crisis-src-total-management-eular-2023-bsr-sctc",
+      "title": "Scleroderma Renal Crisis (SRC) Total Management (EULAR 2023 / BSR / SCTC)",
+      "page": "/kb/pathways/scleroderma-renal-crisis-src-total-management-eular-2023-bsr-sctc.html"
     }
   ],
   "tables": [
@@ -154,11 +160,6 @@
       "id": "c1",
       "label": "Kelley & Firestein's Textbook of Rheumatology / EULAR systemic sclerosis guidance",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 323-4",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -428,7 +429,7 @@
           "cite": "c2"
         }
       ],
-      "footnote": "The 90 for skin involvement in limited disease carries an asterisk in the source whose footnote text is not printed."
+      "footnote": "The 90 for skin involvement in limited disease carries an asterisk in the reference whose footnote text is not printed."
     }
   ],
   "flowcharts": [
@@ -561,6 +562,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "scleroderma-renal-crisis-fig1",
+      "type": "image",
+      "title": "Scleroderma Renal Crisis Pathology",
+      "src": "v1/kb/media/scleroderma-renal-crisis-fig1.webp",
+      "alt": "Bisected kidney with cortical ischemic infarcts, a renal arteriole showing onion-skin intimal proliferation and fibrinoid necrosis, and a blood smear revealing fragmented schistocytes from microangiopathic hemolytic anemia.",
+      "caption": "Cortical renal infarcts, onion-skin vascular proliferation, and peripheral blood schistocytes. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

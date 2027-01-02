@@ -1,6 +1,7 @@
 {
   "id": "tay_sachs_disease",
   "name": "Tay-Sachs disease",
+  "hyTerms": ["HEXA","beta-hexosaminidase A","GM2 ganglioside","GM2 gangliosidosis","autosomal recessive","Ashkenazi Jewish population","carrier screening","cherry-red spot","exaggerated startle response","hypotonia","spasticity","Progressive macrocephaly","no hepatosplenomegaly","Sandhoff disease","hexosaminidase A and B","hexosaminidase A activity","HEXA molecular genetic testing","developmental regression","anticonvulsant therapy","gastrostomy","paediatric palliative care","prenatal or preimplantation diagnosis","GM1 gangliosidosis","Niemann-Pick disease","loss of milestones"],
   "aliases": [
     "hexosaminidase A deficiency",
     "GM2 gangliosidosis type 1",
@@ -104,6 +105,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of tay-sachs disease."
+    },
+    {
+      "id": "tay_sachs_disease-tay-sachs-sandhoff-disease-gm2-gangliosidosis-total-management-acmg-genereviews",
+      "title": "Tay-Sachs & Sandhoff Disease (GM2 Gangliosidosis) Total Management (ACMG / GeneReviews)",
+      "page": "/kb/pathways/tay-sachs-sandhoff-disease-gm2-gangliosidosis-total-management-acmg-genereviews.html"
     }
   ],
   "tables": [
@@ -464,6 +470,17 @@
           "cite": "c1"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "tay-sachs-disease-fig1",
+      "type": "image",
+      "title": "Cherry Red Spot Tay Sachs",
+      "src": "v1/kb/media/tay-sachs-disease-fig1.webp",
+      "alt": "Retinal fundus photo showing central cherry red foveal spot surrounded by pale macular storage ring.",
+      "caption": "Fundus photograph shows cherry red foveal spot and macular pallor. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

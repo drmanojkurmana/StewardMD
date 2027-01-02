@@ -1,8 +1,11 @@
 {
   "_comment": "CliniX catalog. Small on purpose: the app fetches this first, then only the packs the student actually opens. Modelled on atlas/modules.json, deliberately NOT on kardiox-content-pack.js (a 1.9 MB array parsed on every page load).",
   "schemaVersion": 1,
-  "contentVersion": "0.10.0-finalyear",
+  "contentVersion": "0.11.3-factcheck1-dsh1-ich26",
   "updated": "2026-10-19",
+  "practicals": {
+    "index": "practicals/index.json"
+  },
   "skillPacks": [
     {
       "id": "core",
@@ -95,6 +98,78 @@
       "subtitle": "Peritonitis, hollow viscus perforation, bowel obstruction, acute vascular ischemia, and medical mimics",
       "file": "presentations/acute_abdomen.json",
       "estMinutes": 50,
+      "review": "ai_drafted"
+    },
+    {
+      "id": "early_pregnancy_bleeding",
+      "title": "Approach to Bleeding in Early Pregnancy",
+      "subtitle": "First-trimester vaginal bleeding, ectopic pregnancy triage, miscarriage spectrum, and gestational trophoblastic disease",
+      "file": "presentations/early_pregnancy_bleeding.json",
+      "estMinutes": 45,
+      "review": "ai_drafted"
+    },
+    {
+      "id": "antepartum_haemorrhage",
+      "title": "Approach to Antepartum Haemorrhage",
+      "subtitle": "Obstetric haemorrhage after 20 weeks, placenta praevia, placental abruption, vasa praevia, and emergency resuscitation",
+      "file": "presentations/antepartum_haemorrhage.json",
+      "estMinutes": 45,
+      "review": "ai_drafted"
+    },
+    {
+      "id": "abnormal_or_postmenopausal_uterine_bleeding",
+      "title": "Approach to Abnormal and Postmenopausal Uterine Bleeding",
+      "subtitle": "FIGO PALM-COEIN classification, endometrial cancer evaluation, postmenopausal bleeding triage, and outpatient biopsy",
+      "file": "presentations/abnormal_or_postmenopausal_uterine_bleeding.json",
+      "estMinutes": 45,
+      "review": "ai_drafted"
+    },
+    {
+      "id": "neck_lump",
+      "title": "Approach to a Lump in the Neck",
+      "subtitle": "Diagnostic triage of midline vs lateral cervical swellings, lymphadenopathy, thyroid pathology, and head-neck malignancy",
+      "file": "presentations/neck_lump.json",
+      "estMinutes": 45,
+      "review": "ai_drafted"
+    },
+    {
+      "id": "breast_lump",
+      "title": "Approach to a Lump in the Breast",
+      "subtitle": "Triple assessment of benign and malignant mammary masses, fibroadenoma, fibrocystic change, and breast carcinoma staging",
+      "file": "presentations/breast_lump.json",
+      "estMinutes": 45,
+      "review": "ai_drafted"
+    },
+    {
+      "id": "groin_and_scrotal_swelling",
+      "title": "Approach to Swelling in the Groin and Scrotum",
+      "subtitle": "Inguinal vs femoral hernias, acute scrotum, testicular torsion, hydrocele, varicocele, and inguinoscrotal differential diagnosis",
+      "file": "presentations/groin_and_scrotal_swelling.json",
+      "estMinutes": 50,
+      "review": "ai_drafted"
+    },
+    {
+      "id": "febrile_child",
+      "title": "Approach to the Febrile Child and Danger Signs",
+      "subtitle": "IMNCI general danger signs, fever without focus, tropical infections, and emergency paediatric triage",
+      "file": "presentations/febrile_child.json",
+      "estMinutes": 45,
+      "review": "ai_drafted"
+    },
+    {
+      "id": "child_with_fits",
+      "title": "Approach to the Child with Fits and Convulsions",
+      "subtitle": "Febrile seizures, status epilepticus, acute symptomatic convulsions, epilepsy syndromes, and emergency abortive triage",
+      "file": "presentations/child_with_fits.json",
+      "estMinutes": 50,
+      "review": "ai_drafted"
+    },
+    {
+      "id": "failure_to_thrive",
+      "title": "Approach to Failure to Thrive and Poor Weight Gain",
+      "subtitle": "Growth faltering, severe acute malnutrition, organic vs non-organic aetiologies, anthropometric assessment, and structured rehabilitation",
+      "file": "presentations/failure_to_thrive.json",
+      "estMinutes": 45,
       "review": "ai_drafted"
     }
   ],
@@ -549,6 +624,150 @@
           "estMinutes": 60,
           "chapters": 14,
           "review": "ai_drafted"
+        },
+        {
+          "id": "miscarriage",
+          "title": "Abortion and miscarriage",
+          "subtitle": "Threatened, inevitable, incomplete, missed",
+          "file": "diseases/miscarriage.json",
+          "estMinutes": 60,
+          "chapters": 14,
+          "review": "ai_drafted"
+        },
+        {
+          "id": "ectopic-pregnancy",
+          "title": "Ectopic pregnancy",
+          "subtitle": "Diagnosis and medical or surgical management",
+          "file": "diseases/ectopic-pregnancy.json",
+          "estMinutes": 60,
+          "chapters": 14,
+          "review": "ai_drafted"
+        },
+        {
+          "id": "post-term-pregnancy",
+          "title": "Post-term pregnancy and induction of labour",
+          "subtitle": "Bishop score and induction",
+          "file": "diseases/post-term-pregnancy.json",
+          "estMinutes": 60,
+          "chapters": 14,
+          "review": "ai_drafted"
+        },
+        {
+          "id": "twin-pregnancy",
+          "title": "Twin pregnancy",
+          "subtitle": "Chorionicity, complications, delivery",
+          "file": "diseases/twin-pregnancy.json",
+          "estMinutes": 60,
+          "chapters": 14,
+          "review": "ai_drafted"
+        },
+        {
+          "id": "fetal-growth-restriction",
+          "title": "Fetal growth restriction and oligohydramnios",
+          "subtitle": "Surveillance and timing of delivery",
+          "file": "diseases/fetal-growth-restriction.json",
+          "estMinutes": 60,
+          "chapters": 14,
+          "review": "ai_drafted"
+        },
+        {
+          "id": "rh-isoimmunisation",
+          "title": "Rh isoimmunisation",
+          "subtitle": "Anti-D and haemolytic disease of the newborn",
+          "file": "diseases/rh-isoimmunisation.json",
+          "estMinutes": 60,
+          "chapters": 14,
+          "review": "ai_drafted"
+        },
+        {
+          "id": "puerperal-sepsis",
+          "title": "Puerperal sepsis",
+          "subtitle": "Postpartum fever and its management",
+          "file": "diseases/puerperal-sepsis.json",
+          "estMinutes": 45,
+          "chapters": 14,
+          "review": "ai_drafted"
+        },
+        {
+          "id": "heart-disease-in-pregnancy",
+          "title": "Heart disease in pregnancy",
+          "subtitle": "Risk stratification and labour planning",
+          "file": "diseases/heart-disease-in-pregnancy.json",
+          "estMinutes": 60,
+          "chapters": 14,
+          "review": "ai_drafted"
+        },
+        {
+          "id": "hyperemesis-gravidarum",
+          "title": "Hyperemesis gravidarum",
+          "subtitle": "Early pregnancy vomiting",
+          "file": "diseases/hyperemesis-gravidarum.json",
+          "estMinutes": 60,
+          "chapters": 14,
+          "review": "ai_drafted"
+        },
+        {
+          "id": "caesarean-section",
+          "title": "Caesarean section",
+          "subtitle": "Indications, consent and complications",
+          "file": "diseases/caesarean-section.json",
+          "estMinutes": 45,
+          "chapters": 14,
+          "review": "ai_drafted"
+        },
+        {
+          "id": "amenorrhoea",
+          "title": "Amenorrhoea",
+          "subtitle": "Primary and secondary causes",
+          "file": "diseases/amenorrhoea.json",
+          "estMinutes": 60,
+          "chapters": 14,
+          "review": "ai_drafted"
+        },
+        {
+          "id": "endometrial-carcinoma",
+          "title": "Endometrial carcinoma",
+          "subtitle": "Postmenopausal bleeding",
+          "file": "diseases/endometrial-carcinoma.json",
+          "estMinutes": 60,
+          "chapters": 14,
+          "review": "ai_drafted"
+        },
+        {
+          "id": "urinary-incontinence-women",
+          "title": "Urinary incontinence in women",
+          "subtitle": "Stress and urge incontinence",
+          "file": "diseases/urinary-incontinence-women.json",
+          "estMinutes": 40,
+          "chapters": 14,
+          "review": "ai_drafted"
+        },
+        {
+          "id": "gestational-trophoblastic-disease",
+          "title": "Gestational trophoblastic disease",
+          "subtitle": "Hydatidiform mole",
+          "file": "diseases/gestational-trophoblastic-disease.json",
+          "estMinutes": 35,
+          "chapters": 14,
+          "review": "ai_drafted"
+        },
+        {
+          "id": "cervical-screening-cin",
+          "title": "Cervical screening and CIN",
+          "subtitle": "Pap, HPV, colposcopy",
+          "file": "diseases/cervical-screening-cin.json",
+          "estMinutes": 60,
+          "chapters": 14,
+          "review": "ai_drafted"
+        },
+        {
+          "id": "contraception",
+          "title": "Contraception counselling",
+          "subtitle": "Method choice and eligibility",
+          "file": "diseases/contraception.json",
+          "estMinutes": 60,
+          "chapters": 14,
+          "review": "ai_drafted"
         }
       ],
       "module": {
@@ -716,8 +935,107 @@
           "estMinutes": 60,
           "chapters": 14,
           "review": "ai_drafted"
+        },
+        {
+          "id": "asthma-child",
+          "title": "Bronchial asthma and bronchiolitis in children",
+          "subtitle": "Wheeze in childhood",
+          "file": "diseases/asthma-child.json",
+          "estMinutes": 60,
+          "chapters": 14,
+          "review": "ai_drafted"
+        },
+        {
+          "id": "acute-glomerulonephritis",
+          "title": "Acute glomerulonephritis",
+          "subtitle": "Post-streptococcal disease",
+          "file": "diseases/acute-glomerulonephritis.json",
+          "estMinutes": 60,
+          "chapters": 14,
+          "review": "ai_drafted"
+        },
+        {
+          "id": "urinary-tract-infection-child",
+          "title": "Urinary tract infection in children",
+          "subtitle": "Imaging and prophylaxis",
+          "file": "diseases/urinary-tract-infection-child.json",
+          "estMinutes": 60,
+          "chapters": 14,
+          "review": "ai_drafted"
+        },
+        {
+          "id": "tuberculosis-child",
+          "title": "Tuberculosis in children",
+          "subtitle": "Contact history and diagnosis",
+          "file": "diseases/tuberculosis-child.json",
+          "estMinutes": 60,
+          "chapters": 14,
+          "review": "ai_drafted"
+        },
+        {
+          "id": "enteric-dengue-malaria",
+          "title": "Typhoid, dengue and malaria in children",
+          "subtitle": "Fever in the tropics",
+          "file": "diseases/enteric-dengue-malaria.json",
+          "estMinutes": 60,
+          "chapters": 14,
+          "review": "ai_drafted"
+        },
+        {
+          "id": "cerebral-palsy-development",
+          "title": "Cerebral palsy and developmental delay",
+          "subtitle": "Assessment of development",
+          "file": "diseases/cerebral-palsy-development.json",
+          "estMinutes": 60,
+          "chapters": 14,
+          "review": "ai_drafted"
+        },
+        {
+          "id": "down-syndrome",
+          "title": "Down syndrome",
+          "subtitle": "Features and counselling",
+          "file": "diseases/down-syndrome.json",
+          "estMinutes": 60,
+          "chapters": 14,
+          "review": "ai_drafted"
+        },
+        {
+          "id": "type-1-diabetes-child",
+          "title": "Type 1 diabetes in children",
+          "subtitle": "DKA and long-term care",
+          "file": "diseases/type-1-diabetes-child.json",
+          "estMinutes": 60,
+          "chapters": 14,
+          "review": "ai_drafted"
+        },
+        {
+          "id": "prematurity-low-birth-weight",
+          "title": "Prematurity and low birth weight",
+          "subtitle": "Care of the preterm newborn",
+          "file": "diseases/prematurity-low-birth-weight.json",
+          "estMinutes": 60,
+          "chapters": 14,
+          "review": "ai_drafted"
+        },
+        {
+          "id": "hypothyroidism-child",
+          "title": "Congenital hypothyroidism",
+          "subtitle": "Screening and treatment",
+          "file": "diseases/hypothyroidism-child.json",
+          "estMinutes": 60,
+          "chapters": 14,
+          "review": "ai_drafted"
         }
-      ]
+      ],
+      "module": {
+        "id": "paediatrics-osce",
+        "title": "OSCE and viva stations",
+        "subtitle": "12 stations: history, development, growth chart, neonatal and child systemic examination, counselling and resuscitation",
+        "file": "systems/paediatrics.json",
+        "estMinutes": 180,
+        "chapters": 5,
+        "review": "ai_drafted"
+      }
     },
     {
       "id": "surgery",
@@ -907,8 +1225,107 @@
           "estMinutes": 60,
           "chapters": 14,
           "review": "ai_drafted"
+        },
+        {
+          "id": "salivary-gland-swelling",
+          "title": "Salivary gland swelling",
+          "subtitle": "Parotid and submandibular",
+          "file": "diseases/salivary-gland-swelling.json",
+          "estMinutes": 60,
+          "chapters": 14,
+          "review": "ai_drafted"
+        },
+        {
+          "id": "scrotal-swellings",
+          "title": "Hydrocele and scrotal swellings",
+          "subtitle": "Examination of the scrotum",
+          "file": "diseases/scrotal-swellings.json",
+          "estMinutes": 60,
+          "chapters": 14,
+          "review": "ai_drafted"
+        },
+        {
+          "id": "gi-bleeding",
+          "title": "Gastrointestinal bleeding",
+          "subtitle": "Upper and lower",
+          "file": "diseases/gi-bleeding.json",
+          "estMinutes": 60,
+          "chapters": 14,
+          "review": "ai_drafted"
+        },
+        {
+          "id": "deep-vein-thrombosis",
+          "title": "Deep vein thrombosis",
+          "subtitle": "Wells score",
+          "file": "diseases/deep-vein-thrombosis.json",
+          "estMinutes": 60,
+          "chapters": 14,
+          "review": "ai_drafted"
+        },
+        {
+          "id": "abdominal-trauma",
+          "title": "Abdominal and chest trauma",
+          "subtitle": "Primary survey",
+          "file": "diseases/abdominal-trauma.json",
+          "estMinutes": 60,
+          "chapters": 14,
+          "review": "ai_drafted"
+        },
+        {
+          "id": "burns",
+          "title": "Burns",
+          "subtitle": "Assessment and fluid resuscitation",
+          "file": "diseases/burns.json",
+          "estMinutes": 60,
+          "chapters": 14,
+          "review": "ai_drafted"
+        },
+        {
+          "id": "carcinoma-stomach",
+          "title": "Carcinoma stomach",
+          "subtitle": "Dyspepsia and weight loss",
+          "file": "diseases/carcinoma-stomach.json",
+          "estMinutes": 60,
+          "chapters": 14,
+          "review": "ai_drafted"
+        },
+        {
+          "id": "neck-swellings",
+          "title": "Neck swellings",
+          "subtitle": "Midline and lateral swellings",
+          "file": "diseases/neck-swellings.json",
+          "estMinutes": 60,
+          "chapters": 14,
+          "review": "ai_drafted"
+        },
+        {
+          "id": "oral-cancer",
+          "title": "Oral cavity cancer and ulcer",
+          "subtitle": "Examination of the mouth",
+          "file": "diseases/oral-cancer.json",
+          "estMinutes": 60,
+          "chapters": 14,
+          "review": "ai_drafted"
+        },
+        {
+          "id": "cleft-lip-palate",
+          "title": "Cleft lip and palate and congenital anomalies",
+          "subtitle": "Paediatric surgical conditions",
+          "file": "diseases/cleft-lip-palate.json",
+          "estMinutes": 60,
+          "chapters": 14,
+          "review": "ai_drafted"
         }
-      ]
+      ],
+      "module": {
+        "id": "surgery-osce",
+        "title": "OSCE and viva stations",
+        "subtitle": "14 stations: lump, ulcer, thyroid, breast, hernia, scrotum, veins, arterial, acute abdomen, DRE, trauma, consent, tubes and suturing",
+        "file": "systems/surgery.json",
+        "estMinutes": 160,
+        "chapters": 4,
+        "review": "ai_drafted"
+      }
     }
   ],
   "media": {

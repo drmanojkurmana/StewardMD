@@ -1,6 +1,7 @@
 {
   "id": "hypoxic_ischemic_encephalopathy",
   "name": "Neonatal hypoxic-ischaemic encephalopathy",
+  "hyTerms": ["Hypoxic-ischaemic encephalopathy","primary energy failure","anaerobic metabolism","lactic acidosis","cytotoxic oedema","secondary energy failure","excitotoxicity","glutamate","mitochondrial dysfunction","oxidative stress","therapeutic window","cooling","basal ganglia","thalamus","perirolandic cortex","watershed regions","sentinel perinatal event","low Apgar scores","metabolic acidaemia","Sarnat staging","Therapeutic hypothermia","Amplitude-integrated EEG","conventional EEG","subclinical seizures","Multi-organ dysfunction","diffusion-weighted imaging","Sarnat stage 3","burst-suppression","Cranial ultrasound","Inborn errors of metabolism","phenobarbital","cerebral palsy"],
   "aliases": [
     "HIE",
     "birth asphyxia",
@@ -109,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of neonatal hypoxic-ischaemic encephalopathy."
+    },
+    {
+      "id": "hypoxic_ischemic_encephalopathy-neonatal-hypoxic-ischaemic-encephalopathy-hie-total-management-aap-ilcor-nnf-india",
+      "title": "Neonatal Hypoxic-Ischaemic Encephalopathy (HIE) Total Management (AAP / ILCOR / NNF India)",
+      "page": "/kb/pathways/neonatal-hypoxic-ischaemic-encephalopathy-hie-total-management-aap-ilcor-nnf-india.html"
     }
   ],
   "tables": [
@@ -478,6 +484,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "hypoxic-ischemic-encephalopathy-fig1",
+      "type": "image",
+      "title": "Neonatal HIE MRI",
+      "src": "v1/kb/media/hypoxic-ischemic-encephalopathy-fig1.webp",
+      "alt": "Neonatal axial T1 and DWI brain MRI showing absent PLIC sign and hyperintense thalami with Sarnat staging panel.",
+      "caption": "Neonatal MRI showing profound hypoxic ischemic brain injury. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

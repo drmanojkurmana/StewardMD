@@ -197,6 +197,8 @@ test("prefs: first run until a tab is chosen; MBBS and English by default; bad v
   const q = D.loadPrefs(ls, PKEY);
   assert.deepEqual(q, { level: "resident", tab: "learn", lang: "hi" });
   assert.equal(D.firstRun(q), false);
+  D.savePrefs(ls, { level: "mbbs", tab: "clinic", lang: "en" }, PKEY);
+  assert.equal(D.loadPrefs(ls, PKEY).tab, "clinic", "the bedside home tab survives a reload");
   D.savePrefs(ls, { level: "x", tab: "stats", lang: "fr" }, PKEY);
   assert.deepEqual(D.loadPrefs(ls, PKEY), { level: "mbbs", lang: "en" });
   D.savePrefs(ls, { level: "resident" }, PKEY);

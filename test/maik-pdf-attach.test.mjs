@@ -32,8 +32,8 @@ test("the attach input accepts PDFs as well as images", () => {
 test("the button tells the clinician it takes a PDF", () => {
   const btn = HOME.match(/<button[^>]*id="maikImg"[^>]*>/);
   assert.ok(btn, "the attach button exists");
-  assert.match(btn[0], /aria-label="[^"]*PDF/i, "the accessible name mentions PDF");
-  assert.match(btn[0], /title="[^"]*PDF/i, "the tooltip mentions PDF");
+  assert.match(btn[0], /aria-haspopup="dialog"/, "the button opens the attach sheet");
+  assert.ok(HOME.includes('"PDF file"'), "the attach sheet's PDF row tells the clinician it takes a PDF");
 });
 
 test("the PDF path LOADS pdf.js instead of giving up when it is absent", () => {

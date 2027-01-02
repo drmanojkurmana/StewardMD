@@ -3,7 +3,7 @@
  "module": "mcc-cc-bipolar",
  "subject": "mcc-chronic-care",
  "title": "Chronic bipolar disorder: long-term maintenance and safe prescribing",
- "minutes": 5,
+ "minutes": 6,
  "steps": [
   {
    "tx": "Chronic bipolar disorder needs **maintenance therapy** to prevent relapse, not just treatment of the acute episode. Lithium, valproate, lamotrigine and quetiapine are commonly used mood stabilisers. Choice depends on relapse pattern, comorbidity, pregnancy potential and adverse effect profile. Adherence is central, because missed follow-up is a common route to relapse. Stability over time guides whether a drug is continued unchanged.",
@@ -50,6 +50,17 @@
    }
   },
   {
+   "tx": "The image contrasts **valproate** harm with a safer planned path. Valproate in pregnancy risks neural tube defects and lasting neurodevelopmental harm, so it is avoided where conception is possible. With counselling and contraception first, treatment switches to **lamotrigine** with **folic acid** before conception. Never stop a stabiliser abruptly, since relapse risk rises sharply without supervised planning.",
+   "say": "Follow the arrow in the image. Continuing valproate into pregnancy threatens the developing neural tube and later learning, so planning must come first. Use reliable contraception while counselling covers the options, then change to lamotrigine with folic acid well before trying to conceive. Keep every change supervised, because sudden withdrawal invites relapse that harms mother and baby alike.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/mcc-cc-bipolar-gen1.webp",
+    "alt": "Embryo at risk from valproate beside a healthy embryo after preconception switch to lamotrigine with folate.",
+    "caption": "Diagram of valproate pregnancy risk with safer lamotrigine preconception switch, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Safe prescribing needs attention to **QT prolongation** with antipsychotics and citalopram. Before treating agitation, check the ECG, potassium and magnesium, and correct any electrolyte deficit. Review QT-prolonging drugs and avoid stacking them where possible. Capacity must be assessed for each treatment decision, and when capacity is lacking, consent passes to a legally designated substitute under the relevant statute.",
    "say": "Safe prescribing needs attention to QT prolongation with antipsychotics and citalopram. Before treating agitation, check the ECG, potassium and magnesium, and correct any electrolyte deficit. Review QT-prolonging drugs and avoid stacking them where possible. Capacity must be assessed for each treatment decision. When capacity is lacking, consent passes to a legally designated substitute under the relevant statute.",
    "vis": {
@@ -81,6 +92,47 @@
       "Document the assessment"
      ]
     }
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Maintenance therapy prevents bipolar relapse, and the stabiliser is chosen by relapse pattern, comorbidity, pregnancy potential and adverse effects. Valproate risks neural tube defects and neurodevelopmental harm, so women who may conceive are switched under supervision to lamotrigine with folic acid rather than stopped abruptly. Before treating agitation, review QT prolonging drugs and check the ECG, potassium and magnesium, and obtain consent from the patient or a legal substitute after a decision specific capacity assessment.",
+   "say": "Maintenance therapy prevents bipolar relapse, and the stabiliser is chosen by relapse pattern, comorbidity, pregnancy potential and adverse effects. Valproate risks neural tube defects and neurodevelopmental harm, so women who may conceive are switched under supervision to lamotrigine with folic acid rather than stopped abruptly. Before treating agitation, review QT prolonging drugs and check the ECG, potassium and magnesium, and obtain consent from the patient or a legal substitute after a decision specific capacity assessment.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Maintenance mood stabilisers",
+      "Lithium, valproate, lamotrigine or quetiapine"
+     ],
+     [
+      "Valproate in pregnancy",
+      "Neural tube and neurodevelopmental harm"
+     ],
+     [
+      "Planning conception",
+      "Prefer lamotrigine with folic acid"
+     ],
+     [
+      "Abrupt stabiliser stop",
+      "Raises relapse risk before conception"
+     ],
+     [
+      "QT prolonging drugs",
+      "Check ECG, potassium and magnesium"
+     ],
+     [
+      "Severe mania refusal",
+      "Assess capacity for that treatment"
+     ],
+     [
+      "Capacity lacking",
+      "Identify a legal substitute decision maker"
+     ]
+    ]
    }
   }
  ],

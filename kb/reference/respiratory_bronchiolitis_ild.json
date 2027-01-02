@@ -1,6 +1,7 @@
 {
   "id": "respiratory_bronchiolitis_ild",
   "name": "Respiratory Bronchiolitis-Associated Interstitial Lung Disease",
+  "hyTerms": ["cigarette smoke","alveolar macrophages","golden-brown cytoplasmic pigment","respiratory bronchioles","lymphocytes and histiocytes","peribronchiolar fibrosis","desquamative interstitial pneumonia","centrilobular emphysema","small-airway disease","heavy cigarette smokers","exertional dyspnoea","fine crackles","clubbing","centrilobular nodules","ground-glass opacities","bronchial wall thickening","Smoking cessation","corticosteroids","mixed obstructive-restrictive pattern","reduced gas transfer factor","gas transfer","honeycombing","pulmonary hypertension","cor pulmonale","hypersensitivity pneumonitis","Bronchoalveolar lavage","pigmented smoker's macrophages","High-resolution computed tomography","Pulmonary function tests","pulmonary rehabilitation"],
   "aliases": [
     "RB-ILD",
     "Respiratory bronchiolitis interstitial lung disease",
@@ -111,6 +112,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of respiratory bronchiolitis-associated interstitial lung disease."
+    },
+    {
+      "id": "respiratory_bronchiolitis_ild-desquamative-respiratory-bronchiolitis-ild-total-management-ats-ers-smoking-related-ild",
+      "title": "Desquamative & Respiratory Bronchiolitis ILD Total Management (ATS / ERS Smoking-Related ILD)",
+      "page": "/kb/pathways/desquamative-respiratory-bronchiolitis-ild-total-management-ats-ers-smoking-related-ild.html"
     }
   ],
   "tables": [
@@ -384,6 +390,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "respiratory-bronchiolitis-ild-fig1",
+      "type": "image",
+      "title": "Respiratory Bronchiolitis-Associated ILD",
+      "src": "v1/kb/media/respiratory-bronchiolitis-ild-fig1.webp",
+      "alt": "Cutaway view of a respiratory bronchiole filled with pigmented smoker's macrophages and mild fibrosis, alongside an HRCT chest showing centrilobular ground-glass nodules and a histology inset showing macrophages containing golden-brown granules.",
+      "caption": "Bronchiolar illustration, CT, and histology showing pigmented macrophages and centrilobular nodules. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

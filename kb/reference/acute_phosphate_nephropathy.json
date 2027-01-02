@@ -1,6 +1,7 @@
 {
   "id": "acute_phosphate_nephropathy",
   "name": "Acute phosphate nephropathy",
+  "hyTerms": ["oral sodium phosphate","calcium phosphate","nephrocalcinosis","bowel preparation","colonoscopy","chronic kidney disease","ACE inhibitors","ARBs","diuretics","NSAIDs","hyperphosphataemia","hypocalcaemia","Renal biopsy","Renal ultrasound","polyethylene glycol-based alternatives","Prerenal acute kidney injury","Acute tubular necrosis","Acute interstitial nephritis","Contrast-associated acute kidney injury","oxalate or urate deposition","renal replacement therapy"],
   "aliases": [
     "phosphate nephropathy",
     "oral sodium phosphate nephropathy",
@@ -107,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of acute phosphate nephropathy."
+    },
+    {
+      "id": "acute_phosphate_nephropathy-acute-phosphate-nephropathy-oral-sodium-phosphate-tumour-lysis-total-management-kdigo-asge-fda",
+      "title": "Acute Phosphate Nephropathy (Oral Sodium Phosphate / Tumour Lysis) Total Management (KDIGO / ASGE / FDA)",
+      "page": "/kb/pathways/acute-phosphate-nephropathy-oral-sodium-phosphate-tumour-lysis-total-management-kdigo-asge-fda.html"
     }
   ],
   "tables": [
@@ -154,11 +160,6 @@
       "id": "c1",
       "label": "Comprehensive Clinical Nephrology / Campbell-Walsh-Wein Urology",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 352-3",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -564,6 +565,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "acute-phosphate-nephropathy-fig1",
+      "type": "image",
+      "title": "Acute Phosphate Nephropathy Histopathology",
+      "src": "v1/kb/media/acute-phosphate-nephropathy-fig1.webp",
+      "alt": "Three dimensional renal tubule cutaway and histology inset showing intraluminal calcium phosphate crystal deposition with tubular obstruction, epithelial injury, and interstitial fibrosis in a kidney.",
+      "caption": "Renal tubule diagram and histology showing calcium phosphate crystals causing tubular obstruction. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

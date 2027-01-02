@@ -1,6 +1,7 @@
 {
   "id": "histiocytic_sarcoma",
   "name": "Histiocytic sarcoma",
+  "hyTerms": ["CD163","CD68","lysozyme","RAS-RAF-MEK-ERK","MAPK","transdifferentiation","immunoglobulin gene rearrangements","gastrointestinal tract","fever, weight loss and cytopenias","large and pleomorphic","follicular lymphoma","chronic lymphocytic leukaemia","BRAF","surgery and radiotherapy","anthracycline-based combination chemotherapy","haemophagocytic lymphohistiocytosis","PET-CT","Bone marrow examination","interdigitating dendritic cell sarcoma","Langerhans cell histiocytosis","Metastatic carcinoma or melanoma","Undifferentiated pleomorphic sarcoma","complete surgical resection","Adjuvant radiotherapy","BRAF/MEK-directed targeted therapy","systemic B symptoms","haemato-oncology or sarcoma multidisciplinary team","anaplastic large cell lymphoma","Diffuse large B-cell lymphoma","full blood count"],
   "aliases": [
     "HS",
     "malignant histiocytosis (historical)",
@@ -116,6 +117,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of histiocytic sarcoma."
+    },
+    {
+      "id": "histiocytic_sarcoma-histiocytic-sarcoma-hs-total-management-nccn-histiocytic-neoplasms-2026",
+      "title": "Histiocytic Sarcoma (HS) Total Management (NCCN Histiocytic Neoplasms 2026)",
+      "page": "/kb/pathways/histiocytic-sarcoma-hs-total-management-nccn-histiocytic-neoplasms-2026.html"
     }
   ],
   "tables": [
@@ -445,6 +451,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "histiocytic-sarcoma-fig1",
+      "type": "image",
+      "title": "Histiocytic Sarcoma Pathology",
+      "src": "v1/kb/media/histiocytic-sarcoma-fig1.webp",
+      "alt": "Gross cutaway of an extranodal intestinal tumor paired with a histological micrograph displaying pleomorphic malignant histiocytes with abundant eosinophilic cytoplasm and hemophagocytosis.",
+      "caption": "Diagram and micrograph showing extranodal fleshy tumor, pleomorphic histiocytes, and hemophagocytosis. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

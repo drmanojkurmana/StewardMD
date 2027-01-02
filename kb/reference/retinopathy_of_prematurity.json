@@ -1,6 +1,7 @@
 {
   "id": "retinopathy_of_prematurity",
   "name": "Retinopathy of prematurity",
+  "hyTerms": ["low-birthweight infants","low gestational age","low birthweight","supplemental oxygen","vascular endothelial growth factor","neovascularisation","zone I","'plus' disease","demarcation line","laser ablation","avascular peripheral retina","anti-VEGF","bevacizumab","ranibizumab","tractional retinal detachment","myopia","amblyopia","(aggressive) ROP","screening dilated indirect ophthalmoscopy","targeted saturation ranges","hyperoxia","Familial exudative vitreoretinopathy","Incontinentia pigmenti","scleral buckling","vitrectomy","childhood blindness","type 1"],
   "aliases": [
     "ROP",
     "retrolental fibroplasia"
@@ -52,12 +53,13 @@
     ],
     "references": [
       "Parsons' Diseases of the Eye",
-      "Kanski's Clinical Ophthalmology"
+      "Kanski's Clinical Ophthalmology",
+      "US FDA approval of aflibercept for retinopathy of prematurity, February 2023 (FIREFLEYE and BUTTERFLEYE trials; Stahl A et al. JAMA 2022;328:348-359)"
     ],
     "crossLinks": [],
     "management": [
       "Ablate the avascular peripheral retina with laser photocoagulation for type 1 (threshold) disease to halt the neovascular drive",
-      "Reserve intravitreal anti-VEGF therapy (such as bevacizumab or ranibizumab) for aggressive posterior or zone I disease, with vigilant follow-up for reactivation",
+      "Use intravitreal anti-VEGF therapy (aflibercept, FDA approved for ROP in February 2023, or off-label bevacizumab or ranibizumab) especially for aggressive or zone I disease, with vigilant follow-up for late reactivation, which is more common than after laser",
       "Regulate supplemental oxygen to targeted saturation ranges and avoid unnecessary hyperoxia to limit ongoing vascular injury",
       "Enrol at-risk preterm infants in structured screening dilated indirect ophthalmoscopy at intervals set by gestational age and birthweight",
       "Refer for vitreoretinal surgery (scleral buckling or vitrectomy) when tractional retinal detachment develops",
@@ -103,6 +105,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of retinopathy of prematurity."
+    },
+    {
+      "id": "retinopathy_of_prematurity-retinopathy-of-prematurity-total-management-aap-aao-nnf-india-rbsk",
+      "title": "Retinopathy of Prematurity Total Management (AAP / AAO / NNF India / RBSK)",
+      "page": "/kb/pathways/retinopathy-of-prematurity-total-management-aap-aao-nnf-india-rbsk.html"
     }
   ],
   "tables": [
@@ -405,6 +412,26 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "retinopathy-of-prematurity-fig1",
+      "type": "image",
+      "title": "Retinopathy of Prematurity Stages",
+      "src": "v1/kb/media/retinopathy-of-prematurity-fig1.webp",
+      "alt": "Biphasic oxygen pathogenesis flowchart, zonal retinal map, five stage blocks, plus disease, laser, and injection panels",
+      "caption": "ROP pathogenesis, zones, stages, and treatment options. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "retinopathy-of-prematurity-fig2",
+      "type": "image",
+      "title": "Retinopathy of Prematurity",
+      "src": "v1/kb/media/retinopathy-of-prematurity-fig2.webp",
+      "alt": "Fundus photo showing ridge, neovascular tufts and tortuous posterior vessels",
+      "caption": "Fundus showing ridge, tufts and tortuous posterior vessels. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

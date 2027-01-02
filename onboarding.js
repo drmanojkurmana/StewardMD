@@ -75,13 +75,13 @@
   // group by section exactly like the design; steps whose target is absent auto-skip.
   var APP_TOUR = [
     { sel: ".rnav-qa,.v4-qc,.v3-primary", title: "Start here every shift",
-      body: "Your most-used actions sit up top — start a structured Case, get a live differential with Dx Patient, check drugs, or open the calculators. Whatever the moment calls for." },
+      body: "Your most-used actions sit up top: start a structured Case, get a live differential with Dx Patient, check drugs, or open the calculators. Whatever the moment calls for." },
     { sel: ".rnav-qrow,.v4-tiles,.v3-qc", title: "Jump to any ward tool",
-      body: "Syndromes, Ward Sync, the ICU dashboard and your unit Antibiogram are one tap away — no digging through menus mid-round." },
+      body: "Syndromes, Ward Sync, the ICU dashboard and your unit Antibiogram are one tap away: no digging through menus mid-round." },
     { sel: ".rnav-grid,.v4-grid", title: "Reference at the bedside",
-      body: "Calculators, a Drugs & interactions checker, Electrolyte correction and protocol Guides — the everyday tools, always to hand." },
+      body: "Calculators, a Drugs & interactions checker, Electrolyte correction and protocol Guides: the everyday tools, always to hand." },
     { sel: ".rnav-tabbar,.v3-tabbar", title: "Always know where you are",
-      body: "Home, Cases, Drugs and More stay pinned to the bottom, with MaiK — your AI assistant — front and centre. One tap always brings you back here." },
+      body: "Home, Cases, Drugs and More stay pinned to the bottom, with MaiK, your AI assistant, front and centre. One tap always brings you back here." },
     { sel: '.rnav-qc[data-act="hospital"],[data-act="hospital"]', kind: "tap", optional: true,
       title: "Open your patient hub", tapHint: "Tap Hospital+",
       body: "ICU, OPD, Ward Sync and FollowCare all live inside Hospital+, your admitted-patient hub. Tap it to take a look." }
@@ -96,17 +96,17 @@
   var ICU_TOUR = [
     // ── Board orientation ──
     { group: "board", live: ".icu-v2-uhead-top,.icu-v2-uhead", title: "Your whole unit, one screen",
-      body: "This is your ICU unit board — every patient you’re covering in one place. The header shows the unit and how many patients are on your list." },
+      body: "This is your ICU unit board: every patient you’re covering in one place. The header shows the unit and how many patients are on your list." },
     { group: "board", live: ".icu-v2-strip", title: "Triage in a single glance",
-      body: "Patients are counted by acuity — Critical, Needs review, Stable. Tap any count to filter the board, so on a busy shift you see the sickest first." },
+      body: "Patients are counted by acuity: Critical, Needs review, Stable. Tap any count to filter the board, so on a busy shift you see the sickest first." },
     { group: "board", live: ".icu-v2-attn", title: "Who needs you first",
       body: "“Needs your attention” pulls the critical and review patients to the top, each with the reason why. Start your round here." },
     // ── Group mode / shared unit ──
     { group: "board", live: '.icu-v2-gswitch,.icu-v2-utitle,[data-icu-act="grppick"],[data-icu-act="unitpick"]', title: "Work as a team",
-      body: "Tap the unit name to open or create a shared unit. Your whole team then sees the same live board, patients, tasks and handovers in real time — and presence shows who else is viewing." },
+      body: "Tap the unit name to open or create a shared unit. Your whole team then sees the same live board, patients, tasks and handovers in real time, and presence shows who else is viewing." },
     // ── Notifications ──
     { group: "board", live: '.icu-v2-ubtn[data-icu-act="icualerts"],[data-icu-act="icualerts"]', title: "Never miss a change",
-      body: "The bell badges unread alerts. Tap it for the Alerts feed — critical changes, new orders, completed tasks and handovers, gathered across every bed." },
+      body: "The bell badges unread alerts. Tap it for the Alerts feed: critical changes, new orders, completed tasks and handovers, gathered across every bed." },
     // ── Open a patient ── (stays on the board so the USER taps; only runs when a real card exists)
     { group: "board", open: true, live: ".icu-v2-card", kind: "tap", doneSel: ".icu-v2-banner", tapHint: "Tap a patient card", title: "Anatomy of a patient card",
       body: "Each card shows the bed, name, diagnosis, an acuity pill and key vitals, colour-tinted so danger stands out. Tap a card to open that patient." },
@@ -114,35 +114,35 @@
     { group: "patient", live: ".icu-v2-banner", title: "The patient workspace",
       body: "The banner takes the patient’s acuity colour, and carries the name, bed, age/sex, ICU day and diagnosis. Tap ‹ any time to go back to the board." },
     { group: "patient", live: ".icu-v2-banner-vitals", title: "Live vitals, always in view",
-      body: "Key vitals stay pinned under the banner as you move between sections — never more than a glance away." },
+      body: "Key vitals stay pinned under the banner as you move between sections: never more than a glance away." },
     { group: "patient", live: ".icu-v2-presence", title: "Saved, and in sync",
-      body: "Everything you enter is saved automatically. In a shared unit you’ll see teammates’ avatars here — who else is viewing — and a live-sync indicator." },
+      body: "Everything you enter is saved automatically. In a shared unit you’ll see teammates’ avatars here, who else is viewing, and a live-sync indicator." },
     { group: "patient", live: ".icu-v2-tabwrap,.icu-v2-tabs", title: "Five focused workspaces",
       body: "Overview, Monitoring, Care Plan, Rounds and Records. Each groups the tools for one part of the work, so the screen never feels crowded." },
-    { group: "patient", tab: "overview", live: ".icu-vitals", title: "Overview — the full picture",
+    { group: "patient", tab: "overview", live: ".icu-vitals", title: "Overview: the full picture",
       body: "The Overview brings every vital and key lab onto one screen, with today’s goals. Values outside the safe range are flagged so what needs action stands out." },
     { group: "patient", live: '[data-icu-act="ws:monitoring"]', kind: "tap", doneSel: ".icu-subnav,.icu-elyte-alerts", tapHint: "Tap Monitoring", title: "Let’s look at Monitoring",
       body: "Open the Monitoring workspace to see how StewardMD interprets results and guides correction." },
     { group: "patient", ws: "monitoring", tab: "lytes", live: ".icu-elyte-alerts", title: "The app flags the danger for you",
-      body: "StewardMD interprets every result and surfaces the alerts first — severe hyperkalaemia, hyponatraemia, acidosis — so you read the clinical picture, not just raw numbers." },
+      body: "StewardMD interprets every result and surfaces the alerts first, severe hyperkalaemia, hyponatraemia, acidosis, so you read the clinical picture, not just raw numbers." },
     { group: "patient", ws: "monitoring", tab: "lytes", live: ".icu-elyte-alerts,.icu-v2-body", title: "Colour tells the story",
-      body: "Each electrolyte is colour-coded — red critical, amber out-of-range, normal in white. Tap a tile to enter a value and get a suggested correction." },
+      body: "Each electrolyte is colour-coded: red critical, amber out-of-range, normal in white. Tap a tile to enter a value and get a suggested correction." },
     // ── Deep clinical review (Care Plan → Diagnosis) ──
     { group: "patient", ws: "careplan", live: '[data-icu-act="corrdeep"]', title: "Deep clinical review",
-      body: "In Care Plan → Diagnosis, StewardMD can run a deep clinical review — correlating findings, labs, imaging and vitals against the evidence to sharpen the differential and flag what’s been missed." },
+      body: "In Care Plan → Diagnosis, StewardMD can run a deep clinical review: correlating findings, labs, imaging and vitals against the evidence to sharpen the differential and flag what’s been missed." },
     // ── Rounds & tasks ──
     { group: "patient", tab: "rounds", live: '.icu-v2-addround,[data-icu-act="grpround"],.icu-v2-tab[data-icu-act="tab:rounds"]', title: "Rounds & tasks",
-      body: "Rounds captures instructions and tasks — each with a priority and who it’s for. In a shared unit, posting an instruction pushes it to the right people and tracks it through to completion." },
+      body: "Rounds captures instructions and tasks: each with a priority and who it’s for. In a shared unit, posting an instruction pushes it to the right people and tracks it through to completion." },
     // ── Handover ──
     { group: "patient", live: '.icu-v2-handover,[data-icu-act="tab:handover"]', title: "Handover in one tap",
-      body: "The ⇄ button builds a clean SBAR summary — vitals, labs, active problems and plan — ready for the on-call team." },
+      body: "The ⇄ button builds a clean SBAR summary, vitals, labs, active problems and plan, ready for the on-call team." },
     { group: "patient", live: '.icu-v2-back,[data-icu-act="icuboard"]', kind: "tap", doneSel: ".icu-v2-uhead", tapHint: "Tap ‹ to go back", title: "Back to the whole unit",
       body: "Tap ‹ to return to the board and switch patients. Each keeps their own vitals, labs, goals and tasks." },
     // ── Unit tools + notification settings ──
     { group: "board", live: ".icu-v2-bottombar", title: "Your unit tools",
       body: "Unit brings you here; Alerts collects events across every bed; Team shows who’s on and lets you share the unit; Admit adds a new patient." },
     { group: "board", live: '.icu-v2-bottombar [data-icu-act="icusettings"],[data-icu-act="icusettings"]', title: "Tune it to you",
-      body: "Settings is where you switch on group mode and fine-tune notifications — mute routine chatter while critical and overdue alerts always come through." },
+      body: "Settings is where you switch on group mode and fine-tune notifications: mute routine chatter while critical and overdue alerts always come through." },
     { group: "board", live: null, title: "You’re ready to round 🎉", cta: "Finish",
       body: "That’s the ICU end to end: scan the unit → open a patient → review, correct and reason → assign tasks → hand over → move on, with your team in sync. Replay this tour any time from Menu → About & Help." }
   ];
@@ -210,6 +210,7 @@
       ".smdt-rp-x{width:40px;height:40px;border:0;border-radius:11px;background:#f1f5f9;color:#334155;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center}",
       ".smdt-rp-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:20px 18px calc(40px + env(safe-area-inset-bottom))}",
       ".smdt-rp-h{font:600 26px/1.15 var(--sans,'Inter',system-ui,sans-serif);color:#0f172a;letter-spacing:-.3px}",
+      ".smdt-rp-list + .smdt-rp-h{margin-top:32px}",
       ".smdt-rp-p{font:500 14px/1.55 var(--sans,'Inter',system-ui,sans-serif);color:#64748b;margin:8px 0 20px}",
       ".smdt-rp-list{display:flex;flex-direction:column;gap:11px}",
       ".smdt-rp-card{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #eaeef2;border-radius:16px;padding:16px;text-align:left}",
@@ -222,10 +223,10 @@
       "body.dark .smdt-card,body.v3-dark .smdt-card{background:#111b2e;color:#e7edf5;border-color:rgba(45,212,191,.3)}",
       "body.dark .smdt-text,body.v3-dark .smdt-text{color:#8fa3ba}",
       "body.dark .smdt-b.gho,body.v3-dark .smdt-b.gho{color:#8fa3ba;border-color:#2a3a52}",
-      "body.dark .smdt-replay,body.v3-dark .smdt-replay{background:#0b1220}",
-      "body.dark .smdt-rp-head,body.dark .smdt-rp-card,body.v3-dark .smdt-rp-head,body.v3-dark .smdt-rp-card{background:#111b2e;border-color:#22314a}",
+      "body.dark .smdt-replay,body.v3-dark .smdt-replay{background:#000}",
+      "body.dark .smdt-rp-head,body.dark .smdt-rp-card,body.v3-dark .smdt-rp-head,body.v3-dark .smdt-rp-card{background:#111214;border-color:rgba(255,255,255,.1)}body:is(.dark,.v3-dark) .smdt-rp-go{color:#5fd3bd;border-color:rgba(95,211,189,.45)}body:is(.dark,.v3-dark) :is(.smdt-rp-p,.smdt-rp-card .s){color:#a7b0b6}",
       "body.dark .smdt-rp-head h2,body.dark .smdt-rp-h,body.dark .smdt-rp-card .n,body.v3-dark .smdt-rp-head h2,body.v3-dark .smdt-rp-h,body.v3-dark .smdt-rp-card .n{color:#e7edf5}",
-      "body.dark .smdt-rp-x,body.v3-dark .smdt-rp-x{background:#1a2740;color:#c7d2da}",
+      "body.dark .smdt-rp-x,body.v3-dark .smdt-rp-x{background:#1f2124;color:#e7edf5}",
       "@media (prefers-reduced-motion:reduce){.smdt-spot{transition:none;animation:none}.smdt-tap.anim .h{animation:none}}"
     ].join("");
     (document.head || document.documentElement).appendChild(st);
@@ -632,7 +633,7 @@
     });
     if (!hasCards) {
       var done = list[list.length - 1];
-      if (done && !done.live) done.body = "Your unit board lives here — patients, acuity and alerts in one place. Admit a patient and you unlock the full workspace: vitals, labs, deep clinical review, tasks and one-tap handover. Replay this tour any time from Menu → About & Help.";
+      if (done && !done.live) done.body = "Your unit board lives here: patients, acuity and alerts in one place. Admit a patient and you unlock the full workspace: vitals, labs, deep clinical review, tasks and one-tap handover. Replay this tour any time from Menu → About & Help.";
     }
     return list;
   }
@@ -691,7 +692,7 @@
       ICU.reset();
       var st = ICU.state();
       st.patient.name = "Test Patient"; st.patient.age = 58; st.patient.sex = "m"; st.patient.bed = "04";
-      st.patient.diagnosis = "Septic shock — demo"; st.patient.weightKg = 70; st.patient.icuDay = 3;
+      st.patient.diagnosis = "Septic shock: demo"; st.patient.weightKg = 70; st.patient.icuDay = 3;
       st.patient.mrn = "DEMO-TOUR"; st.patient.doctor = "Dr Test";                   // markers for purge
       try { st.patient._id = "demo_tour_" + Date.now(); } catch (e) {}
       // Septic-shock picture, randomised within critical bands so it lights every feature.
@@ -764,11 +765,11 @@
         '<div class="smdt-wel-ic"><img src="/mark-white.png" alt="StewardMD"></div>' +
         '<div class="smdt-wel-brand">Steward<b>MD</b></div>' +
         '<div class="smdt-wel-h">Welcome, Doctor.</div>' +
-        '<p class="smdt-wel-p">Let’s take two minutes to get you comfortable. First — which best describes you? We’ll tailor the tour.</p>' +
+        '<p class="smdt-wel-p">Let’s take two minutes to get you comfortable. First, which best describes you? We’ll tailor the tour.</p>' +
         '<div class="smdt-roles">' + roles + "</div>" +
       "</div>" +
       '<button class="smdt-wel-cta" data-w="start">Start the guided tour  →</button>' +
-      '<button class="smdt-wel-skip" data-w="skip">Skip — I’ll explore on my own</button>';
+      '<button class="smdt-wel-skip" data-w="skip">Skip: I’ll explore on my own</button>';
     _welEl.style.display = "flex";
     _welEl.onclick = function (e) {
       var role = e.target.closest && e.target.closest("[data-role]");
@@ -776,7 +777,9 @@
       var w = e.target.closest && e.target.closest("[data-w]"); if (!w) return;
       var act = w.getAttribute("data-w");
       hideWelcome();
-      if (act === "start") { startAppTour(); }
+      // The particle story (onboard-story.js, flag smd_onboard_story, default OFF) plays first, once per device.
+      // A finished story (not Skip) hands over to a renal dose on an example patient first (owner 2026-11-28).
+      if (act === "start") { var ST = window.SMD_STORY; if (ST && ST.enabled() && !ST.seen("clinician")) ST.play("clinician").then(function (r) { return r && r.done && ST.demoDose ? ST.demoDose() : null; }).then(function () { startAppTour(); }); else startAppTour(); }
       else { var s = getState(); s.skippedCount = (s.skippedCount || 0) + 1; setState(s); toast("You can replay tours from Menu → About & Help"); emit("skipped", { tour: "welcome" }); }
     };
     emit("started", { tour: "welcome", replay: !!fromReplay });
@@ -879,7 +882,7 @@
 
   // Blocking pre-home gates (kept structurally stable — a harness extracts gateUp()/homeForeground()).
   function gateUp() {
-    var ids = ["accountGate", "introPoster", "verifyGate", "splash", "smdBootSplash"];
+    var ids = ["accountGate", "introPoster", "verifyGate", "splash", "smdBootSplash", "smdOb2Pre"];
     for (var i = 0; i < ids.length; i++) { var el = document.getElementById(ids[i]); if (el && visible(el)) return true; }
     return false;
   }
@@ -916,13 +919,36 @@
     if (_sessionShown || _arming || _welEl && _welEl.style.display === "flex") return;
     if (!shouldAuto()) return;
     if (!homeForeground()) return;
+    // Onboarding v2 (onboard-v2.js): wait for the server's A/B arm, then either run the six-step flow
+    // in place of the welcome role picker, or carry on exactly as before.
+    var OB2 = window.SMD_OB2;
+    if (OB2 && OB2.pending()) return;   // watch() calls back every 500 ms
     _arming = true;
     setTimeout(function () {
       _arming = false;
       if (_sessionShown || !shouldAuto() || !homeForeground()) return;
       _sessionShown = true;
-      try { showWelcome(false); } catch (e) {}
+      var O = window.SMD_OB2;
+      // Owner, 2026-12-18: the full-screen welcome (welcome-hero.js) shows here, once per account, right after
+      // sign-up. Get started carries on below exactly as before; Skip goes straight to Home.
+      if (O && O.welcomeAfter && O.welcomeAfter(function (skipped) { if (!skipped) firstRun(O); })) return;
+      firstRun(O);
     }, 650);
+  }
+  function firstRun(O) {
+      if (O && O.shouldRun()) {
+        O.run().then(function (r) { if (!(r && r.inPrep)) setTimeout(function () { try { startAppTour(); } catch (e) {} }, 400); });
+        return;
+      }
+      // Tapped "Sign in" in the pre-sign-in onboarding (an existing account on a reinstalled or signed-out
+      // phone): they know the app, so no welcome and no tour. Marked done for this account.
+      if (O && O.returning && O.returning()) {
+        try { var st = getState(); st.completedVersion = TOUR_VERSION; st.lastCompletedAt = new Date().toISOString(); setState(st); localStorage.removeItem("smd_ob2_returning"); } catch (e) {}
+        return;
+      }
+      // Finished v2 on this device: the role was asked there, so go straight to the tour.
+      if (O && O.doneHere()) { try { startAppTour(); } catch (e) {} return; }
+      try { showWelcome(false); } catch (e) {}
   }
   function watch() {
     var tries = 0;
@@ -968,7 +994,7 @@
       { screen: "dx", sel: "#dxImportPt", title: "Import the patient", body: "Pull labs, imaging and cultures from Ward Sync straight into the case, then add symptoms on top." },
       { screen: "home", sel: '[data-act="syndromes"]', title: "Syndromes", body: "Start from the syndrome instead: empiric to definitive therapy, likely organisms, coverage, dose, route, duration and de-escalation, with the hospital policy and AWaRe class on every drug." },
       { screen: "home", sel: '[data-act="antibiogram"]', title: "Antibiogram", body: "Local susceptibility by organism and specimen. The ICMR antibiogram is built in when no local one is loaded." },
-      { screen: "home", sel: '[data-act="guidelines"]', title: "Guidelines and protocols", body: "Surviving Sepsis, IDSA, ICMR, WHO, GOLD, NICE and more, offline. Every recommendation in the app carries its source badge." },
+      { screen: "home", sel: '[data-act="guidelines"]', title: "Guidelines and protocols", body: "Surviving Sepsis, IDSA, ICMR, WHO, GOLD, NICE and more, offline. Every recommendation in the app carries its reference badge." },
       { screen: "home", sel: null, title: "The antibiotic gate", cta: "Done", body: "Before any antibiotic is suggested the case is graded from Infection very likely to Non-infectious favoured. Antibiotics surface only when infection genuinely leads, with sepsis and febrile-neutropenia safety rules. StewardMD supports the decision; you make it." }
     ] },
     { id: "maik", icon: "spark", name: "MaiK AI", sub: "Ask, dictate, attach, review · 1 min", steps: [
@@ -976,7 +1002,7 @@
       { screen: "maik", sel: "#maikSend", title: "Send", body: "Answers are grounded in the StewardMD Knowledge Base with the citation beside the claim. Chips under an answer open the calculator, the Drug Index or a follow-up." },
       { screen: "maik", sel: "#maikMic", title: "Dictate: MaiK Scribe", body: "Hold the microphone and speak the history and examination. A structured note comes back to review, edit and sign. Read every line before it enters the record." },
       { screen: "maik", sel: "#maikImg,#maikExtract", title: "Attach an image", body: "With an on-device model loaded a camera button appears here: photograph an ECG, a chest film, a fundus or a lesion and ask about it. Imaging AI is decision support: it never makes the diagnosis." },
-      { screen: "maik", sel: "#maikResearch", title: "Evidence Review", body: "A cited answer on a management question, references listed, each one openable to the source passage." },
+      { screen: "maik", sel: "#maikResearch", title: "Evidence Review", body: "A cited answer on a management question, references listed, each one openable to the reference passage." },
       { screen: "maik", sel: "#maikExtract", title: "Extract findings", body: "Turn a pasted vignette or a dictated history into structured findings for the reasoning engine." },
       { screen: "maik", sel: "#maikNew,#maikMenu", title: "Threads", body: "Start a new thread for a new patient; earlier threads stay in the side list. Free accounts have a monthly AI allowance; Pro removes the cap." }
     ] },
@@ -991,7 +1017,7 @@
     { id: "calculators", icon: "calc", name: "Calculators", sub: "Hundreds of scores, by name · 30s", steps: [
       { screen: "calc", sel: "#mcSearch", title: "Search by name", body: "CURB-65, HACOR, CrCl, MELD, CHA2DS2-VASc. Type the name; the calculator opens with its inputs, interpretation and citation." },
       { screen: "calc", sel: ".mc-cats", title: "Browse by category", body: "Swipe the category rail: cardiology, critical care, renal, hepatology, neurology and more." },
-      { screen: "calc", sel: ".mc-list,.mc-body", title: "Fill and read", body: "Enter the values; the score, the band and the source appear below. Age fields expect a plausible age and say so rather than returning a wrong number." },
+      { screen: "calc", sel: ".mc-list,.mc-body", title: "Fill and read", body: "Enter the values; the score, the band and the reference appear below. Age fields expect a plausible age and say so rather than returning a wrong number." },
       { screen: "calc", sel: null, title: "Ask MaiK by name", cta: "Done", body: "In MaiK, typing a score's name opens the same calculator and costs nothing. Related calculators also appear on diagnosis cards when they matter." }
     ] },
     { id: "hospital", icon: "hospital", name: "Hospital: ICU, Ward, clinic", sub: "Ward Sync, Lab Watch, OPD, FollowCare · 1 min", steps: [
@@ -1005,7 +1031,7 @@
       { screen: "hospital", sel: null, title: "Take the ICU walkthrough", cta: "Start ICU tour", then: "icu", body: "The ICU tour opens the real dashboard on a demo patient and walks board, patient, monitoring, rounds and handover end to end." }
     ] },
     { id: "imaging", icon: "scan", name: "Imaging AI and learning", sub: "KardiQ X, ThoreX, FundX, SknX, CliniX, SURGX, Logbook · 1 min", steps: [
-      { screen: "sidebar", sel: '[data-sbr-act="settings"]', title: "Settings, then Experimental Features", body: "The Beta modules live under Settings (sidebar, then Settings): the four image readers, CliniX for students and SURGX for surgeons. Each is decision support under clinical evaluation." },
+      { screen: "sidebar", sel: '[data-sbr-act="settings"]', title: "Settings, then Experimental Features", body: "These modules live under Settings (sidebar, then Settings): CliniX for students and SURGX for surgeons. Each is decision support under clinical evaluation." },
       { screen: "sidebar-exp", sel: '[data-sbr-tg="kardiox"]', title: "KardiQ X: the ECG", body: "Photograph the 12-lead flat and in good light. Rhythm, intervals and the STEMI question, with the confidence shown. Treat a flag as a prompt to look, not a result to act on." },
       { screen: "sidebar-exp", sel: '[data-sbr-tg="thorex"]', title: "ThoreX: the chest film", body: "On-device chest radiograph interpretation: consolidation, effusion, pneumothorax, cardiomegaly, flagged for your review." },
       { screen: "sidebar-exp", sel: '[data-sbr-tg="fundx"]', title: "FundX: the retina", body: "Smartphone fundus imaging support with retinal red flags and referral advice." },
@@ -1021,7 +1047,7 @@
       { screen: "sidebar", sel: '[data-sbr-act="aiusage"]', title: "AI Usage", body: "MaiK tokens used today, the remaining allowance and the top-up packs." },
       { screen: "sidebar", sel: '[data-sbr-act="settings"]', title: "Settings", body: "Notifications (choose what reaches you; critical and overdue alerts always come through), Appearance and Theme (font size, density, auto-fit, and typefaces such as Atkinson Hyperlegible and Lexend), AI and advanced options, all in one place." },
       { screen: "sidebar", sel: '[data-sbr-act="help"]', title: "Help and support", body: "Contact the team and track your requests. Feature news email can be switched off with the Unsubscribe button in any such email; account notices always arrive." },
-      { screen: "sidebar", sel: '[data-sbr-act="disclaimer"]', title: "The rules the app follows", body: "Clinical decision support and an educational aid: verify every dose and recommendation against the primary source. No confirmed diagnoses. Patient details never leave the device in notifications, SMS or logs." }
+      { screen: "sidebar", sel: '[data-sbr-act="disclaimer"]', title: "The rules the app follows", body: "Clinical decision support and an educational aid: verify every dose and recommendation against the primary reference. No confirmed diagnoses. Patient details never leave the device in notifications, SMS or logs." }
     ] }
   ];
 
@@ -1107,7 +1133,7 @@
       { screen: "steward", find: function () { return stewardCard("09"); }, title: "De-escalation plan",
         body: "The exit is planned on day one: narrow to the organism once cultures return, and the total duration by pathogen." },
       { screen: "steward", find: function () { return stewardCard("10"); }, title: "The evidence",
-        body: "Every recommendation carries its source. Open the reference to read the passage the line came from." },
+        body: "Every recommendation carries its reference. Open the reference to read the passage the line came from." },
       { screen: "steward", sel: null, title: "You just did the whole loop", cta: "Done",
         body: "Findings in, the gate, the ranked differential, a committed diagnosis and its stewardship plan. That is the loop for every patient. This demo case is cleared now; your own cases live in My Cases." }
     ] };

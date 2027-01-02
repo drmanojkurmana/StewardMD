@@ -91,13 +91,18 @@ export function smsSpec(event, session, ticket, link, nowMs, clinicPhone) {
   if (event === "ahead2") return { key: "checkin_alert", slots: ["Patient", dr, at, eta, link] };
   return null;
 }
+// The approved Meta template for a queue event (functions/_followcare_whatsapp.js WA_TEMPLATES). PURE.
+export function waSpec(event, dept, token, ahead, eta, link) {
+  var mid = { registered: token || "see the live page", next: token || "see the live page", ahead5: ahead, ahead2: ahead, delayed: eta || "see the live page" };
+  return { key: "q_" + event, slots: event === "complete" ? [dept] : [dept, mid[event], link] };
+}
 // "11.40am" and "27.9.2026": the shapes the approved DLT samples used.
 export function smsTime(ms) { return clockTime(ms).replace(":", ".").replace(/\s+/g, ""); }
 export function smsDate(ms) {
   try { return new Date(ms).toLocaleDateString("en-IN", { day: "numeric", month: "numeric", year: "numeric", timeZone: "Asia/Kolkata" }).replace(/\//g, "."); } catch (e) { return ""; }
 }
-async function send(env, toE164, body, link, sms) {
-  var payload = { toE164: toE164, body: body, vars: { link: link, text: body } };
+async function send(env, toE164, body, link, sms, wa) {
+  var payload = { toE164: toE164, body: body, vars: { link: link, text: body }, wa: wa };
   // WhatsApp first (when configured); if that send fails or the patient isn't on WhatsApp, fall back to an
   // SMS from the event's DLT template (2Factor), when it has one. Otherwise SMS is the primary channel.
   if (queueChannel(env) === "whatsapp" && waConfigured(env)) {
@@ -148,7 +153,7 @@ export async function notifyTimeline(env, session, ticket, url, clinicPhone) {
   var doctor = session.doctorName || "your doctor";
   var body = "Your visit summary from " + doctor + " is ready. View it here (private link, valid 7 days): " + url;
   var res;
-  try { res = await send(env, mobile, body, url, smsSpec("timeline", session, ticket, url, Date.now(), clinicPhone)); } catch (e) { res = { ok: false, reason: "exception" }; }
+  try { res = await send(env, mobile, body, url, smsSpec("timeline", session, ticket, url, Date.now(), clinicPhone), { key: "q_timeline", slots: [doctor, url] }); } catch (e) { res = { ok: false, reason: "exception" }; }
   await auditNotify(env, session, ticket, "timeline", res, mask(mobile));
   return res;
 }
@@ -160,17 +165,37 @@ export async function notifyTeleLink(env, session, ticket, body, url) {
   if (!mobile) return { skipped: true, reason: "no_phone" };
   if (!(await chargeVisit(env, session, ticket))) return { skipped: true, reason: "quota-exhausted" };
   var res;
-  try { res = await send(env, mobile, body, url); } catch (e) { res = { ok: false, reason: "exception" }; }
+  try { res = await send(env, mobile, body, url, null, { key: "q_tele", slots: [url] }); } catch (e) { res = { ok: false, reason: "exception" }; }
   await auditNotify(env, session, ticket, "tele_link", res, mask(mobile));
   return res;
+}
+
+// PURE: the message that fits a ticket now, for a desk resend. "" = no queue message fits this state.
+export function resendEvent(ticket) {
+  if (!ticket) return "";
+  if (ticket.status === "completed") return "complete";
+  if (ticket.status !== "registered" && ticket.status !== "waiting" && ticket.status !== "called") return "";
+  var p = ticket.position || 0;
+  if (ticket.status === "called" || p === 1) return "next";
+  if (p > 1 && p <= (DEFAULT_THRESHOLDS.prep || 2)) return "ahead2";
+  if (p > 1 && p <= (DEFAULT_THRESHOLDS.early || 5)) return "ahead5";
+  return "registered";
+}
+// Whether any configured channel could carry this event, checked before a resend slot is claimed.
+export function resendConfigured(env, session, ticket, event) {
+  if (queueChannel(env) === "whatsapp" && waConfigured(env)) return true;
+  var sms = smsSpec(event, session, ticket, "https://stewardmd.in/queue", Date.now());
+  return !!(sms && dltConfigured(env));
 }
 
 // Send one event for one ticket (idempotent, best-effort — never throws to the caller).
 export async function notifyTicket(env, session, ticket, event, vars) {
   vars = vars || {};
   var stageNum = STAGE[event], boolFlag = BOOL[event];
-  if (stageNum && (ticket.n_stage || 0) >= stageNum) return { skipped: true, reason: "already_sent" };
-  if (boolFlag && ticket[boolFlag]) return { skipped: true, reason: "already_sent" };
+  if (!vars.force) {
+    if (stageNum && (ticket.n_stage || 0) >= stageNum) return { skipped: true, reason: "already_sent" };
+    if (boolFlag && ticket[boolFlag]) return { skipped: true, reason: "already_sent" };
+  }
   var mobile = "";
   try { mobile = await decPHI(env, ticket.encMobile); } catch (e) {}
   // No number yet (e.g. a GHIS-imported ticket before the lazy demographics lookup): skip WITHOUT
@@ -182,20 +207,19 @@ export async function notifyTicket(env, session, ticket, event, vars) {
   var res;
   try {
     var link = await linkUrl(env, ticket);
-    var body = I18n.t("queue.msg." + event, ticket.lang || "en", {
-      dept: ticket.department || session.department || "the clinic", doctor: session.doctorName || "", link: link,
-      ahead: vars.ahead != null ? vars.ahead : Math.max(0, (ticket.position || 1) - 1), eta: vars.eta || ""
-    });
+    var dept = ticket.department || session.department || "the clinic";
+    var ahead = vars.ahead != null ? vars.ahead : Math.max(0, (ticket.position || 1) - 1);
+    var body = I18n.t("queue.msg." + event, ticket.lang || "en", { dept: dept, doctor: session.doctorName || "", link: link, ahead: ahead, eta: vars.eta || "" });
     if (ticket.token && (event === "registered" || event === "next")) body = I18n.t("queue.msg.token", ticket.lang || "en", { token: ticket.token }) + " " + body;
-    res = await send(env, mobile, body, link, smsSpec(event, session, ticket, link, Date.now()));
+    res = await send(env, mobile, body, link, smsSpec(event, session, ticket, link, Date.now()), waSpec(event, dept, ticket.token, ahead, vars.eta, link));
   } catch (e) { res = { ok: false, reason: "exception" }; }
   // Mark the tier attempted (we had a number) so it never re-fires; audit masked. Best-effort writes.
   var patch = { updatedAt: Date.now() };
-  if (stageNum) patch.n_stage = stageNum;
+  if (stageNum) patch.n_stage = Math.max(ticket.n_stage || 0, stageNum);   // a resend after a move back never lowers it
   if (boolFlag) patch[boolFlag] = true;
   if (event === "delayed") { patch.n_delays = (ticket.n_delays || 0) + 1; patch.n_delayAt = Date.now(); patch.n_etaTold = ticket.etaStart || 0; Object.assign(ticket, { n_delays: patch.n_delays, n_delayAt: patch.n_delayAt, n_etaTold: patch.n_etaTold }); }
   try { await fsCommit(env, [wUpdate(env, "q_tickets/" + ticket.id, patch)]); } catch (e) {}
-  if (stageNum) ticket.n_stage = stageNum;
+  if (stageNum) ticket.n_stage = Math.max(ticket.n_stage || 0, stageNum);
   if (boolFlag) ticket[boolFlag] = true;
   await auditNotify(env, session, ticket, event, res, mask(mobile));
   return res;

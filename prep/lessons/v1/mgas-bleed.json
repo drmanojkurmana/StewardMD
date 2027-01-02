@@ -3,7 +3,7 @@
  "module": "mgas-bleed",
  "subject": "mrcp-gastroenterology",
  "title": "Upper GI bleeding and dyspepsia: risk, acid suppression and antiplatelets",
- "minutes": 7,
+ "minutes": 8,
  "steps": [
   {
    "tx": "Upper GI bleeding is bleeding proximal to the ligament of Treitz. Formal risk assessment uses two scores at different times. The **Blatchford score** is calculated at first assessment, before endoscopy, from clinical and blood results. A score of 0 identifies very low risk patients who may be considered for **early discharge** with safety-netting. The **full Rockall score** needs endoscopic findings, so it is applied after endoscopy to estimate rebleeding and mortality.",
@@ -102,6 +102,17 @@
    }
   },
   {
+   "tx": "The endoscopy shows bleeding **oesophageal varices** alongside their definitive treatment. Dark bands encircle the lower varices where **band ligation** has been applied, while the inset shows a gastric varix after **glue injection**. The lesson pairs this endoscopy with drugs at presentation, namely **terlipressin** plus antibiotics, and reserves TIPS for bleeding that persists. Seeing bands and glue in place teaches the key split: bands for oesophageal varices and glue first for gastric varices.",
+   "say": "This endoscopy shows bleeding oesophageal varices treated with band ligation, with an inset of a gastric varix after glue injection. At presentation, terlipressin plus prophylactic antibiotics are offered before definitive endoscopic control. Remember the split: band ligation for oesophageal varices and glue injection first for gastric varices, with TIPS offered if bleeding persists despite these measures.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/mgas-bleed-gen1.webp",
+    "alt": "An endoscopic view shows bleeding oesophageal varices with ligation bands plus an inset of a gastric varix glue injection site.",
+    "caption": "Bleeding varices treated with bands and glue injection, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Platelet transfusion is reserved for patients who are actively bleeding and have a low count, typically below 50 x 10^9/litre. Stable, non-bleeding patients are not offered platelets. Fresh frozen plasma corrects prolonged clotting times, and **cryoprecipitate** is added when fibrinogen stays low despite plasma. Warfarin-related bleeding is reversed with **prothrombin complex concentrate**, while recombinant factor VIIa is a last resort.",
    "say": "Platelet transfusion is reserved for patients who are actively bleeding and have a low count, typically below 50 x 10^9 per litre. Stable, non-bleeding patients are not offered platelets. Fresh frozen plasma corrects prolonged clotting times, and cryoprecipitate is added when fibrinogen stays low despite plasma. Warfarin-related bleeding is reversed with prothrombin complex concentrate, while recombinant factor VIIa is a last resort.",
    "vis": null
@@ -136,6 +147,47 @@
     "alt": "Microscopic views of Barrett's oesophagus with goblet cells, gastric AL amyloidosis with Congo red deposits, and pancreatic lipomatosis.",
     "caption": "Upper GI pathologies: histological features",
     "ar": 1.8349
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Bleeding proximal to the ligament of Treitz uses Blatchford before endoscopy, and a score of 0 may allow early discharge, while full Rockall needs endoscopic findings. Avoid acid suppression before endoscopy for non variceal bleeding, endoscope within 24 hours, and give a proton pump inhibitor only for stigmata of recent haemorrhage. Varices need terlipressin plus antibiotics, bands for the oesophagus or glue first for the stomach, and aspirin usually continues once haemostasis is achieved.",
+   "say": "Bleeding proximal to the ligament of Treitz uses Blatchford before endoscopy, and a score of 0 may allow early discharge, while full Rockall needs endoscopic findings. Avoid acid suppression before endoscopy for non variceal bleeding, endoscope within 24 hours, and give a proton pump inhibitor only for stigmata of recent haemorrhage. Varices need terlipressin plus antibiotics, bands for the oesophagus or glue first for the stomach, and aspirin usually continues once haemostasis is achieved.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Before endoscopy",
+      "Blatchford score guides early discharge"
+     ],
+     [
+      "After endoscopy",
+      "Full Rockall estimates rebleeding risk"
+     ],
+     [
+      "Acid suppression",
+      "Avoid it before non variceal endoscopy"
+     ],
+     [
+      "Variceal drugs",
+      "Terlipressin plus prophylactic antibiotics"
+     ],
+     [
+      "Endoscopic split",
+      "Bands for oesophagus, glue for stomach"
+     ],
+     [
+      "Histology trap",
+      "Barrett shows intestinal metaplasia"
+     ],
+     [
+      "Secondary prevention",
+      "Continue aspirin after haemostasis"
+     ]
+    ]
    }
   }
  ],

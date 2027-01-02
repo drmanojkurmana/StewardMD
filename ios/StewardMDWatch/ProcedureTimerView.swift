@@ -22,6 +22,7 @@ struct ProcedureTimerView: View {
                 .font(.system(size: 48, weight: .bold, design: .rounded))
                 .monospacedDigit()
                 .foregroundStyle(SMDPalette.text1.color)
+                .accessibilityLabel("Procedure elapsed time \(model.label)")
             HStack {
                 Button(model.running ? "Stop" : "Start") {
                     if model.running {
@@ -32,12 +33,14 @@ struct ProcedureTimerView: View {
                         WatchConnectivityManager.shared.sendTimerActivity(type: "procedure", startedAt: startDate ?? Date(), targetSeconds: 0, running: true)
                     }
                 }
+                .frame(minHeight: SMDSpacing.minTapTarget)
                 .tint(model.running ? SMDPalette.critical.color : SMDPalette.success.color)
                 Button("Reset") {
                     model.reset(); startDate = nil
                     WatchConnectivityManager.shared.sendTimerActivity(type: "procedure", startedAt: Date(), targetSeconds: 0, running: false)
                 }
-                    .tint(SMDPalette.text2.color)
+                .frame(minHeight: SMDSpacing.minTapTarget)
+                .tint(SMDPalette.text2.color)
             }
         }
         .padding(SMDSpacing.screenMargin)

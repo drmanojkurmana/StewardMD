@@ -3,7 +3,7 @@
  "module": "mhaem-haemolysis",
  "subject": "mrcp-haematology-oncology",
  "title": "Haemolysis, thalassaemia and haemoglobinopathies: high-yield essentials",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "**Hereditary spherocytosis** results from defects in membrane proteins such as spectrin, ankyrin or band 3. Loss of surface area makes cells rigid and spherical, so they are trapped and removed in the spleen. It is usually autosomal dominant, with raised MCHC, spherocytes and a negative DAT. Splenectomy often helps once gallstones and anaemia are established.",
@@ -47,6 +47,17 @@
       "d"
      ]
     ]
+   }
+  },
+  {
+   "tx": "The smear shows **bite cells** with semicircular missing pieces and pale **blister cells** after oxidant stress. The inset shows dark **Heinz bodies** on special stain with blue reticulocytes signalling marrow response. Low NADPH weakens red cell defence, so triggers such as fava beans cause self limited haemolysis. Stopping the trigger plus supportive care is the mainstay.",
+   "say": "The smear shows red cells with bites taken from their edges and pale blister cells, with blue reticulocytes showing marrow response. The inset shows Heinz bodies on supravital stain. The labels link damage to low NADPH and weak oxidative defence after triggers such as fava beans. Haemolysis is usually self limited once the trigger stops, so supportive care is the mainstay.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/mhaem-haemolysis-gen1.webp",
+    "alt": "The image shows bite cells, blister cells and Heinz bodies with reticulocytosis on blood smear.",
+    "caption": "Oxidant haemolysis with bite cells and Heinz bodies. Illustration: StewardMD original.",
+    "ar": 1.3393
    }
   },
   {
@@ -118,6 +129,47 @@
    "tx": "**Acute chest syndrome** in sickle cell disease presents with a new lung infiltrate, fever, chest pain or hypoxia. Treat with antibiotics, oxygen, adequate analgesia and incentive spirometry. Transfusion or exchange is reserved for deterioration, and fluids must be given cautiously. In cold agglutinin disease, IgM antibodies cause complement-mediated haemolysis, so avoiding cold is key.",
    "say": "Acute chest syndrome in sickle cell disease presents with a new lung infiltrate, fever, chest pain or hypoxia. Treat with antibiotics, oxygen, adequate analgesia and incentive spirometry. Transfusion or exchange is reserved for deterioration, and fluids must be given cautiously. In cold agglutinin disease, IgM antibodies cause complement-mediated haemolysis, so avoiding cold is key.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Hereditary spherocytosis gives spherocytes, a raised MCHC and a negative DAT, with cells removed in the spleen. G6PD deficiency is X-linked. Primaquine, dapsone or fava beans cause Heinz bodies and bite cells, and haemolysis usually settles once the trigger stops. Sickle cell disease is glutamic acid to valine at position 6 of beta-globin. Homozygous children need penicillin prophylaxis. Warm autoimmune haemolysis has a positive DAT and starts with prednisolone. Thrombotic thrombocytopenic purpura needs immediate plasma exchange.",
+   "say": "Hereditary spherocytosis gives spherocytes, a raised MCHC and a negative DAT, with cells removed in the spleen. G6PD deficiency is X-linked. Primaquine, dapsone or fava beans cause Heinz bodies and bite cells, and haemolysis usually settles once the trigger stops. Sickle cell disease is glutamic acid to valine at position 6 of beta-globin. Homozygous children need penicillin prophylaxis. Warm autoimmune haemolysis has a positive DAT and starts with prednisolone. Thrombotic thrombocytopenic purpura needs immediate plasma exchange.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Spherocytosis film",
+      "Spherocytes, negative DAT"
+     ],
+     [
+      "Oxidant triggers",
+      "Primaquine, dapsone, fava beans"
+     ],
+     [
+      "Film after stress",
+      "Bite cells and Heinz bodies"
+     ],
+     [
+      "After stopping trigger",
+      "Haemolysis usually self-limiting"
+     ],
+     [
+      "Sickle mutation",
+      "Valine at position 6"
+     ],
+     [
+      "Asplenic children",
+      "Early penicillin prophylaxis"
+     ],
+     [
+      "TTP emergency",
+      "Immediate plasma exchange"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [],

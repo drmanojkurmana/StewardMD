@@ -1,6 +1,7 @@
 {
   "id": "autosomal_recessive_polycystic_kidney_disease",
   "name": "Autosomal recessive polycystic kidney disease (PKHD1)",
+  "hyTerms": ["PKHD1","fibrocystin","polyductin","primary cilium","fusiform dilatation of the collecting ducts","ductal plate malformation","congenital hepatic fibrosis","oligohydramnios","pulmonary hypoplasia","Potter sequence","large, echogenic kidneys","corticomedullary differentiation","portal hypertension","varices","hypersplenism","Ascending cholangitis","ACE inhibitor","angiotensin-receptor blocker","combined liver-kidney transplantation","parental carrier assessment"],
   "aliases": [
     "ARPKD",
     "PKHD1",
@@ -107,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of autosomal recessive polycystic kidney disease (pkhd1)."
+    },
+    {
+      "id": "autosomal_recessive_polycystic_kidney_disease-autosomal-recessive-polycystic-kidney-disease-arpkd-pkhd1-total-management-kdigo-espn-erknet",
+      "title": "Autosomal Recessive Polycystic Kidney Disease (ARPKD / PKHD1) Total Management (KDIGO / ESPN / ERKNet)",
+      "page": "/kb/pathways/autosomal-recessive-polycystic-kidney-disease-arpkd-pkhd1-total-management-kdigo-espn-erknet.html"
     }
   ],
   "tables": [
@@ -478,6 +484,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "autosomal-recessive-polycystic-kidney-disease-fig1",
+      "type": "image",
+      "title": "Polycystic Neonatal Kidneys Ultrasound",
+      "src": "v1/kb/media/autosomal-recessive-polycystic-kidney-disease-fig1.webp",
+      "alt": "Neonatal renal ultrasound of both kidneys showing massively enlarged hyperechoic kidneys without corticomedullary differentiation.",
+      "caption": "Enlarged hyperechoic kidneys without corticomedullary differentiation. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

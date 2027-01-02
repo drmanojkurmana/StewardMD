@@ -3,7 +3,7 @@
  "module": "cm-health-indicators",
  "subject": "community-medicine",
  "title": "Concept of Health and Health Indicators",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "The spectral concept says health is not static. It lies on a continuum, from **positive health** at one end, through better health and freedom from sickness, to unrecognised sickness, mild and severe sickness, and finally death. Positive health itself is treated as a mirage, because the determinants keep changing with time, environment and behaviour.",
@@ -101,6 +101,17 @@
    }
   },
   {
+   "tx": "**Infant mortality rate** counts deaths in the first year against live births and stands among the most universally accepted reflections of a whole population's health and socioeconomic conditions. **Under five mortality** is the single best marker of development. The picture follows the live birth cohort through infancy toward age five, the same span these two indicators summarise.",
+   "say": "This graphic follows a live birth cohort through infancy toward age five beside rising bar charts. Infant mortality rate reflects the health of the whole population and its social and economic conditions. Under five mortality is the single best marker of development.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/cm-health-indicators-gen1.webp",
+    "alt": "Infant cohort with bar charts and arrows marking infant and under five mortality.",
+    "caption": "Live birth cohort tracked for infant and under five mortality indicators. Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Composite indices rank development. The **HDI** combines longevity, measured by life expectancy at birth, knowledge, measured by mean and expected years of schooling, and income, measured by GNI per capita. The **PQLI** uses literacy, infant mortality and life expectancy at age one, each weighted equally on a zero to 100 scale. Life expectancy at birth belongs to HDI, not PQLI, a frequent confusion.",
    "say": "Composite indices rank development. The HDI combines longevity, measured by life expectancy at birth, knowledge, measured by mean and expected years of schooling, and income, measured by GNI per capita. The PQLI uses literacy, infant mortality and life expectancy at age one, each weighted equally on a zero to 100 scale. Life expectancy at birth belongs to HDI, not PQLI, which is a frequent confusion.",
    "vis": {
@@ -155,6 +166,51 @@
       "Health infrastructure",
       "Accessible primary care",
       "Earlier detection and better outcomes"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Infant mortality rate is among the most universally accepted indicators of population health and socioeconomic conditions. UNICEF calls under five mortality the single best indicator of development. Sullivan index is life expectancy minus duration of disability. HDI uses life expectancy at birth, while PQLI uses literacy, infant mortality and life expectancy at age one.",
+   "say": "High-yield for the exam. Infant mortality rate is among the most universally accepted indicators of population health and socioeconomic conditions. UNICEF calls under five mortality the single best indicator of development. Sullivan index is life expectancy minus duration of disability. HDI uses life expectancy at birth, while PQLI uses literacy, infant mortality and life expectancy at age one.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Positive health concept",
+      "Continuum endpoint, treated as mirage"
+     ],
+     [
+      "Biomedical concept",
+      "Absence of disease, germ theory"
+     ],
+     [
+      "Ecological concept",
+      "Dynamic man environment equilibrium"
+     ],
+     [
+      "DALY components",
+      "Premature death plus disability years"
+     ],
+     [
+      "HALE meaning",
+      "Health adjusted life expectancy"
+     ],
+     [
+      "HDI income measure",
+      "GNI per capita"
+     ],
+     [
+      "PQLI scale",
+      "Zero to one hundred, equal weights"
+     ],
+     [
+      "PQLI trap",
+      "Life expectancy at birth excluded"
      ]
     ]
    }

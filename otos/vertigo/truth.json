@@ -1,0 +1,4381 @@
+{
+  "v": 1,
+  "review": "ai_drafted",
+  "rows": [
+    {
+      "id": "pc-canal-R-dixhallpike-R",
+      "condition": "pc-canal",
+      "side": "R",
+      "test": "dixhallpike-R",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "none",
+        "vertical": "up",
+        "torsionUpperPole": "patientRight",
+        "latencySec": [
+          1,
+          20
+        ],
+        "durationSec": [
+          5,
+          60
+        ],
+        "stronger": true
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V1",
+        "V2",
+        "V3",
+        "V5"
+      ]
+    },
+    {
+      "id": "pc-canal-R-dixhallpike-L",
+      "condition": "pc-canal",
+      "side": "R",
+      "test": "dixhallpike-L",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V3",
+        "V4",
+        "V5"
+      ]
+    },
+    {
+      "id": "pc-canal-R-roll-R",
+      "condition": "pc-canal",
+      "side": "R",
+      "test": "roll-R",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V3",
+        "V4",
+        "V5"
+      ]
+    },
+    {
+      "id": "pc-canal-R-roll-L",
+      "condition": "pc-canal",
+      "side": "R",
+      "test": "roll-L",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V3",
+        "V4",
+        "V5"
+      ]
+    },
+    {
+      "id": "pc-canal-R-sit-up",
+      "condition": "pc-canal",
+      "side": "R",
+      "test": "sit-up",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "none",
+        "vertical": "down",
+        "torsionUpperPole": "patientLeft",
+        "latencySec": [
+          1,
+          10
+        ],
+        "durationSec": [
+          5,
+          30
+        ],
+        "stronger": false
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V1",
+        "V5"
+      ]
+    },
+    {
+      "id": "pc-canal-R-gaze-centre",
+      "condition": "pc-canal",
+      "side": "R",
+      "test": "gaze-centre",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V3",
+        "V4",
+        "V5"
+      ]
+    },
+    {
+      "id": "pc-canal-R-gaze-R",
+      "condition": "pc-canal",
+      "side": "R",
+      "test": "gaze-R",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V3",
+        "V4",
+        "V5"
+      ]
+    },
+    {
+      "id": "pc-canal-R-gaze-L",
+      "condition": "pc-canal",
+      "side": "R",
+      "test": "gaze-L",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V3",
+        "V4",
+        "V5"
+      ]
+    },
+    {
+      "id": "pc-canal-R-impulse-R",
+      "condition": "pc-canal",
+      "side": "R",
+      "test": "impulse-R",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": "normal",
+      "skew": null,
+      "src": [
+        "V5",
+        "V18"
+      ]
+    },
+    {
+      "id": "pc-canal-R-impulse-L",
+      "condition": "pc-canal",
+      "side": "R",
+      "test": "impulse-L",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": "normal",
+      "skew": null,
+      "src": [
+        "V5",
+        "V18"
+      ]
+    },
+    {
+      "id": "pc-canal-R-skew",
+      "condition": "pc-canal",
+      "side": "R",
+      "test": "skew",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": false,
+      "src": [
+        "V5",
+        "V20"
+      ]
+    },
+    {
+      "id": "pc-canal-L-dixhallpike-R",
+      "condition": "pc-canal",
+      "side": "L",
+      "test": "dixhallpike-R",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V3",
+        "V4",
+        "V5"
+      ]
+    },
+    {
+      "id": "pc-canal-L-dixhallpike-L",
+      "condition": "pc-canal",
+      "side": "L",
+      "test": "dixhallpike-L",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "none",
+        "vertical": "up",
+        "torsionUpperPole": "patientLeft",
+        "latencySec": [
+          1,
+          20
+        ],
+        "durationSec": [
+          5,
+          60
+        ],
+        "stronger": true
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V1",
+        "V2",
+        "V3",
+        "V5"
+      ]
+    },
+    {
+      "id": "pc-canal-L-roll-R",
+      "condition": "pc-canal",
+      "side": "L",
+      "test": "roll-R",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V3",
+        "V4",
+        "V5"
+      ]
+    },
+    {
+      "id": "pc-canal-L-roll-L",
+      "condition": "pc-canal",
+      "side": "L",
+      "test": "roll-L",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V3",
+        "V4",
+        "V5"
+      ]
+    },
+    {
+      "id": "pc-canal-L-sit-up",
+      "condition": "pc-canal",
+      "side": "L",
+      "test": "sit-up",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "none",
+        "vertical": "down",
+        "torsionUpperPole": "patientRight",
+        "latencySec": [
+          1,
+          10
+        ],
+        "durationSec": [
+          5,
+          30
+        ],
+        "stronger": false
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V1",
+        "V5"
+      ]
+    },
+    {
+      "id": "pc-canal-L-gaze-centre",
+      "condition": "pc-canal",
+      "side": "L",
+      "test": "gaze-centre",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V3",
+        "V4",
+        "V5"
+      ]
+    },
+    {
+      "id": "pc-canal-L-gaze-R",
+      "condition": "pc-canal",
+      "side": "L",
+      "test": "gaze-R",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V3",
+        "V4",
+        "V5"
+      ]
+    },
+    {
+      "id": "pc-canal-L-gaze-L",
+      "condition": "pc-canal",
+      "side": "L",
+      "test": "gaze-L",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V3",
+        "V4",
+        "V5"
+      ]
+    },
+    {
+      "id": "pc-canal-L-impulse-R",
+      "condition": "pc-canal",
+      "side": "L",
+      "test": "impulse-R",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": "normal",
+      "skew": null,
+      "src": [
+        "V5",
+        "V18"
+      ]
+    },
+    {
+      "id": "pc-canal-L-impulse-L",
+      "condition": "pc-canal",
+      "side": "L",
+      "test": "impulse-L",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": "normal",
+      "skew": null,
+      "src": [
+        "V5",
+        "V18"
+      ]
+    },
+    {
+      "id": "pc-canal-L-skew",
+      "condition": "pc-canal",
+      "side": "L",
+      "test": "skew",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": false,
+      "src": [
+        "V5",
+        "V20"
+      ]
+    },
+    {
+      "id": "pc-cupula-R-dixhallpike-R",
+      "condition": "pc-cupula",
+      "side": "R",
+      "test": "dixhallpike-R",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "none",
+        "vertical": "up",
+        "torsionUpperPole": "patientRight",
+        "latencySec": [
+          0,
+          3
+        ],
+        "durationSec": "persistent",
+        "stronger": true
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V1",
+        "V2",
+        "V3",
+        "V6"
+      ]
+    },
+    {
+      "id": "pc-cupula-R-dixhallpike-L",
+      "condition": "pc-cupula",
+      "side": "R",
+      "test": "dixhallpike-L",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V3",
+        "V4",
+        "V6"
+      ]
+    },
+    {
+      "id": "pc-cupula-R-roll-R",
+      "condition": "pc-cupula",
+      "side": "R",
+      "test": "roll-R",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V3",
+        "V4",
+        "V6"
+      ]
+    },
+    {
+      "id": "pc-cupula-R-roll-L",
+      "condition": "pc-cupula",
+      "side": "R",
+      "test": "roll-L",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V3",
+        "V4",
+        "V6"
+      ]
+    },
+    {
+      "id": "pc-cupula-R-sit-up",
+      "condition": "pc-cupula",
+      "side": "R",
+      "test": "sit-up",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "none",
+        "vertical": "down",
+        "torsionUpperPole": "patientLeft",
+        "latencySec": [
+          0,
+          3
+        ],
+        "durationSec": [
+          5,
+          60
+        ],
+        "stronger": false
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V1",
+        "V6"
+      ]
+    },
+    {
+      "id": "pc-cupula-R-gaze-centre",
+      "condition": "pc-cupula",
+      "side": "R",
+      "test": "gaze-centre",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V3",
+        "V4",
+        "V6"
+      ]
+    },
+    {
+      "id": "pc-cupula-R-gaze-R",
+      "condition": "pc-cupula",
+      "side": "R",
+      "test": "gaze-R",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V3",
+        "V4",
+        "V6"
+      ]
+    },
+    {
+      "id": "pc-cupula-R-gaze-L",
+      "condition": "pc-cupula",
+      "side": "R",
+      "test": "gaze-L",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V3",
+        "V4",
+        "V6"
+      ]
+    },
+    {
+      "id": "pc-cupula-R-impulse-R",
+      "condition": "pc-cupula",
+      "side": "R",
+      "test": "impulse-R",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": "normal",
+      "skew": null,
+      "src": [
+        "V6",
+        "V18"
+      ]
+    },
+    {
+      "id": "pc-cupula-R-impulse-L",
+      "condition": "pc-cupula",
+      "side": "R",
+      "test": "impulse-L",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": "normal",
+      "skew": null,
+      "src": [
+        "V6",
+        "V18"
+      ]
+    },
+    {
+      "id": "pc-cupula-R-skew",
+      "condition": "pc-cupula",
+      "side": "R",
+      "test": "skew",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": false,
+      "src": [
+        "V6",
+        "V20"
+      ]
+    },
+    {
+      "id": "pc-cupula-L-dixhallpike-R",
+      "condition": "pc-cupula",
+      "side": "L",
+      "test": "dixhallpike-R",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V3",
+        "V4",
+        "V6"
+      ]
+    },
+    {
+      "id": "pc-cupula-L-dixhallpike-L",
+      "condition": "pc-cupula",
+      "side": "L",
+      "test": "dixhallpike-L",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "none",
+        "vertical": "up",
+        "torsionUpperPole": "patientLeft",
+        "latencySec": [
+          0,
+          3
+        ],
+        "durationSec": "persistent",
+        "stronger": true
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V1",
+        "V2",
+        "V3",
+        "V6"
+      ]
+    },
+    {
+      "id": "pc-cupula-L-roll-R",
+      "condition": "pc-cupula",
+      "side": "L",
+      "test": "roll-R",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V3",
+        "V4",
+        "V6"
+      ]
+    },
+    {
+      "id": "pc-cupula-L-roll-L",
+      "condition": "pc-cupula",
+      "side": "L",
+      "test": "roll-L",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V3",
+        "V4",
+        "V6"
+      ]
+    },
+    {
+      "id": "pc-cupula-L-sit-up",
+      "condition": "pc-cupula",
+      "side": "L",
+      "test": "sit-up",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "none",
+        "vertical": "down",
+        "torsionUpperPole": "patientRight",
+        "latencySec": [
+          0,
+          3
+        ],
+        "durationSec": [
+          5,
+          60
+        ],
+        "stronger": false
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V1",
+        "V6"
+      ]
+    },
+    {
+      "id": "pc-cupula-L-gaze-centre",
+      "condition": "pc-cupula",
+      "side": "L",
+      "test": "gaze-centre",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V3",
+        "V4",
+        "V6"
+      ]
+    },
+    {
+      "id": "pc-cupula-L-gaze-R",
+      "condition": "pc-cupula",
+      "side": "L",
+      "test": "gaze-R",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V3",
+        "V4",
+        "V6"
+      ]
+    },
+    {
+      "id": "pc-cupula-L-gaze-L",
+      "condition": "pc-cupula",
+      "side": "L",
+      "test": "gaze-L",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V3",
+        "V4",
+        "V6"
+      ]
+    },
+    {
+      "id": "pc-cupula-L-impulse-R",
+      "condition": "pc-cupula",
+      "side": "L",
+      "test": "impulse-R",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": "normal",
+      "skew": null,
+      "src": [
+        "V6",
+        "V18"
+      ]
+    },
+    {
+      "id": "pc-cupula-L-impulse-L",
+      "condition": "pc-cupula",
+      "side": "L",
+      "test": "impulse-L",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": "normal",
+      "skew": null,
+      "src": [
+        "V6",
+        "V18"
+      ]
+    },
+    {
+      "id": "pc-cupula-L-skew",
+      "condition": "pc-cupula",
+      "side": "L",
+      "test": "skew",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": false,
+      "src": [
+        "V6",
+        "V20"
+      ]
+    },
+    {
+      "id": "hc-geo-R-dixhallpike-R",
+      "condition": "hc-geo",
+      "side": "R",
+      "test": "dixhallpike-R",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V4",
+        "V7"
+      ]
+    },
+    {
+      "id": "hc-geo-R-dixhallpike-L",
+      "condition": "hc-geo",
+      "side": "R",
+      "test": "dixhallpike-L",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V4",
+        "V7"
+      ]
+    },
+    {
+      "id": "hc-geo-R-roll-R",
+      "condition": "hc-geo",
+      "side": "R",
+      "test": "roll-R",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "patientRight",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": [
+          0,
+          10
+        ],
+        "durationSec": [
+          10,
+          60
+        ],
+        "stronger": true
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V1",
+        "V4",
+        "V7",
+        "V9"
+      ]
+    },
+    {
+      "id": "hc-geo-R-roll-L",
+      "condition": "hc-geo",
+      "side": "R",
+      "test": "roll-L",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "patientLeft",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": [
+          0,
+          10
+        ],
+        "durationSec": [
+          10,
+          60
+        ],
+        "stronger": false
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V1",
+        "V4",
+        "V7",
+        "V9"
+      ]
+    },
+    {
+      "id": "hc-geo-R-sit-up",
+      "condition": "hc-geo",
+      "side": "R",
+      "test": "sit-up",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V4",
+        "V7"
+      ]
+    },
+    {
+      "id": "hc-geo-R-gaze-centre",
+      "condition": "hc-geo",
+      "side": "R",
+      "test": "gaze-centre",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V4",
+        "V7"
+      ]
+    },
+    {
+      "id": "hc-geo-R-gaze-R",
+      "condition": "hc-geo",
+      "side": "R",
+      "test": "gaze-R",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V4",
+        "V7"
+      ]
+    },
+    {
+      "id": "hc-geo-R-gaze-L",
+      "condition": "hc-geo",
+      "side": "R",
+      "test": "gaze-L",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V4",
+        "V7"
+      ]
+    },
+    {
+      "id": "hc-geo-R-impulse-R",
+      "condition": "hc-geo",
+      "side": "R",
+      "test": "impulse-R",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": "normal",
+      "skew": null,
+      "src": [
+        "V7",
+        "V18"
+      ]
+    },
+    {
+      "id": "hc-geo-R-impulse-L",
+      "condition": "hc-geo",
+      "side": "R",
+      "test": "impulse-L",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": "normal",
+      "skew": null,
+      "src": [
+        "V7",
+        "V18"
+      ]
+    },
+    {
+      "id": "hc-geo-R-skew",
+      "condition": "hc-geo",
+      "side": "R",
+      "test": "skew",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": false,
+      "src": [
+        "V7",
+        "V20"
+      ]
+    },
+    {
+      "id": "hc-geo-L-dixhallpike-R",
+      "condition": "hc-geo",
+      "side": "L",
+      "test": "dixhallpike-R",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V4",
+        "V7"
+      ]
+    },
+    {
+      "id": "hc-geo-L-dixhallpike-L",
+      "condition": "hc-geo",
+      "side": "L",
+      "test": "dixhallpike-L",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V4",
+        "V7"
+      ]
+    },
+    {
+      "id": "hc-geo-L-roll-R",
+      "condition": "hc-geo",
+      "side": "L",
+      "test": "roll-R",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "patientRight",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": [
+          0,
+          10
+        ],
+        "durationSec": [
+          10,
+          60
+        ],
+        "stronger": false
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V1",
+        "V4",
+        "V7",
+        "V9"
+      ]
+    },
+    {
+      "id": "hc-geo-L-roll-L",
+      "condition": "hc-geo",
+      "side": "L",
+      "test": "roll-L",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "patientLeft",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": [
+          0,
+          10
+        ],
+        "durationSec": [
+          10,
+          60
+        ],
+        "stronger": true
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V1",
+        "V4",
+        "V7",
+        "V9"
+      ]
+    },
+    {
+      "id": "hc-geo-L-sit-up",
+      "condition": "hc-geo",
+      "side": "L",
+      "test": "sit-up",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V4",
+        "V7"
+      ]
+    },
+    {
+      "id": "hc-geo-L-gaze-centre",
+      "condition": "hc-geo",
+      "side": "L",
+      "test": "gaze-centre",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V4",
+        "V7"
+      ]
+    },
+    {
+      "id": "hc-geo-L-gaze-R",
+      "condition": "hc-geo",
+      "side": "L",
+      "test": "gaze-R",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V4",
+        "V7"
+      ]
+    },
+    {
+      "id": "hc-geo-L-gaze-L",
+      "condition": "hc-geo",
+      "side": "L",
+      "test": "gaze-L",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V4",
+        "V7"
+      ]
+    },
+    {
+      "id": "hc-geo-L-impulse-R",
+      "condition": "hc-geo",
+      "side": "L",
+      "test": "impulse-R",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": "normal",
+      "skew": null,
+      "src": [
+        "V7",
+        "V18"
+      ]
+    },
+    {
+      "id": "hc-geo-L-impulse-L",
+      "condition": "hc-geo",
+      "side": "L",
+      "test": "impulse-L",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": "normal",
+      "skew": null,
+      "src": [
+        "V7",
+        "V18"
+      ]
+    },
+    {
+      "id": "hc-geo-L-skew",
+      "condition": "hc-geo",
+      "side": "L",
+      "test": "skew",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": false,
+      "src": [
+        "V7",
+        "V20"
+      ]
+    },
+    {
+      "id": "hc-apo-R-dixhallpike-R",
+      "condition": "hc-apo",
+      "side": "R",
+      "test": "dixhallpike-R",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V4",
+        "V8"
+      ]
+    },
+    {
+      "id": "hc-apo-R-dixhallpike-L",
+      "condition": "hc-apo",
+      "side": "R",
+      "test": "dixhallpike-L",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V4",
+        "V8"
+      ]
+    },
+    {
+      "id": "hc-apo-R-roll-R",
+      "condition": "hc-apo",
+      "side": "R",
+      "test": "roll-R",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "patientLeft",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": [
+          0,
+          3
+        ],
+        "durationSec": "persistent",
+        "stronger": false
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V1",
+        "V4",
+        "V8",
+        "V9"
+      ]
+    },
+    {
+      "id": "hc-apo-R-roll-L",
+      "condition": "hc-apo",
+      "side": "R",
+      "test": "roll-L",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "patientRight",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": [
+          0,
+          3
+        ],
+        "durationSec": "persistent",
+        "stronger": true
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V1",
+        "V4",
+        "V8",
+        "V9"
+      ]
+    },
+    {
+      "id": "hc-apo-R-sit-up",
+      "condition": "hc-apo",
+      "side": "R",
+      "test": "sit-up",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V4",
+        "V8"
+      ]
+    },
+    {
+      "id": "hc-apo-R-gaze-centre",
+      "condition": "hc-apo",
+      "side": "R",
+      "test": "gaze-centre",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V4",
+        "V8"
+      ]
+    },
+    {
+      "id": "hc-apo-R-gaze-R",
+      "condition": "hc-apo",
+      "side": "R",
+      "test": "gaze-R",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V4",
+        "V8"
+      ]
+    },
+    {
+      "id": "hc-apo-R-gaze-L",
+      "condition": "hc-apo",
+      "side": "R",
+      "test": "gaze-L",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V4",
+        "V8"
+      ]
+    },
+    {
+      "id": "hc-apo-R-impulse-R",
+      "condition": "hc-apo",
+      "side": "R",
+      "test": "impulse-R",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": "normal",
+      "skew": null,
+      "src": [
+        "V8",
+        "V18"
+      ]
+    },
+    {
+      "id": "hc-apo-R-impulse-L",
+      "condition": "hc-apo",
+      "side": "R",
+      "test": "impulse-L",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": "normal",
+      "skew": null,
+      "src": [
+        "V8",
+        "V18"
+      ]
+    },
+    {
+      "id": "hc-apo-R-skew",
+      "condition": "hc-apo",
+      "side": "R",
+      "test": "skew",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": false,
+      "src": [
+        "V8",
+        "V20"
+      ]
+    },
+    {
+      "id": "hc-apo-L-dixhallpike-R",
+      "condition": "hc-apo",
+      "side": "L",
+      "test": "dixhallpike-R",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V4",
+        "V8"
+      ]
+    },
+    {
+      "id": "hc-apo-L-dixhallpike-L",
+      "condition": "hc-apo",
+      "side": "L",
+      "test": "dixhallpike-L",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V4",
+        "V8"
+      ]
+    },
+    {
+      "id": "hc-apo-L-roll-R",
+      "condition": "hc-apo",
+      "side": "L",
+      "test": "roll-R",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "patientLeft",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": [
+          0,
+          3
+        ],
+        "durationSec": "persistent",
+        "stronger": true
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V1",
+        "V4",
+        "V8",
+        "V9"
+      ]
+    },
+    {
+      "id": "hc-apo-L-roll-L",
+      "condition": "hc-apo",
+      "side": "L",
+      "test": "roll-L",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "patientRight",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": [
+          0,
+          3
+        ],
+        "durationSec": "persistent",
+        "stronger": false
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V1",
+        "V4",
+        "V8",
+        "V9"
+      ]
+    },
+    {
+      "id": "hc-apo-L-sit-up",
+      "condition": "hc-apo",
+      "side": "L",
+      "test": "sit-up",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V4",
+        "V8"
+      ]
+    },
+    {
+      "id": "hc-apo-L-gaze-centre",
+      "condition": "hc-apo",
+      "side": "L",
+      "test": "gaze-centre",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V4",
+        "V8"
+      ]
+    },
+    {
+      "id": "hc-apo-L-gaze-R",
+      "condition": "hc-apo",
+      "side": "L",
+      "test": "gaze-R",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V4",
+        "V8"
+      ]
+    },
+    {
+      "id": "hc-apo-L-gaze-L",
+      "condition": "hc-apo",
+      "side": "L",
+      "test": "gaze-L",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V4",
+        "V8"
+      ]
+    },
+    {
+      "id": "hc-apo-L-impulse-R",
+      "condition": "hc-apo",
+      "side": "L",
+      "test": "impulse-R",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": "normal",
+      "skew": null,
+      "src": [
+        "V8",
+        "V18"
+      ]
+    },
+    {
+      "id": "hc-apo-L-impulse-L",
+      "condition": "hc-apo",
+      "side": "L",
+      "test": "impulse-L",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": "normal",
+      "skew": null,
+      "src": [
+        "V8",
+        "V18"
+      ]
+    },
+    {
+      "id": "hc-apo-L-skew",
+      "condition": "hc-apo",
+      "side": "L",
+      "test": "skew",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": false,
+      "src": [
+        "V8",
+        "V20"
+      ]
+    },
+    {
+      "id": "ac-canal-R-dixhallpike-R",
+      "condition": "ac-canal",
+      "side": "R",
+      "test": "dixhallpike-R",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "none",
+        "vertical": "down",
+        "torsionUpperPole": "patientRight",
+        "latencySec": [
+          1,
+          20
+        ],
+        "durationSec": [
+          5,
+          60
+        ],
+        "stronger": false
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V1",
+        "V3",
+        "V10"
+      ]
+    },
+    {
+      "id": "ac-canal-R-dixhallpike-L",
+      "condition": "ac-canal",
+      "side": "R",
+      "test": "dixhallpike-L",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "none",
+        "vertical": "down",
+        "torsionUpperPole": "patientRight",
+        "latencySec": [
+          1,
+          20
+        ],
+        "durationSec": [
+          5,
+          60
+        ],
+        "stronger": true
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V1",
+        "V3",
+        "V10"
+      ]
+    },
+    {
+      "id": "ac-canal-R-roll-R",
+      "condition": "ac-canal",
+      "side": "R",
+      "test": "roll-R",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V4",
+        "V10"
+      ]
+    },
+    {
+      "id": "ac-canal-R-roll-L",
+      "condition": "ac-canal",
+      "side": "R",
+      "test": "roll-L",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V4",
+        "V10"
+      ]
+    },
+    {
+      "id": "ac-canal-R-sit-up",
+      "condition": "ac-canal",
+      "side": "R",
+      "test": "sit-up",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "none",
+        "vertical": "up",
+        "torsionUpperPole": "patientLeft",
+        "latencySec": [
+          1,
+          10
+        ],
+        "durationSec": [
+          5,
+          30
+        ],
+        "stronger": false
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V1",
+        "V10"
+      ]
+    },
+    {
+      "id": "ac-canal-R-gaze-centre",
+      "condition": "ac-canal",
+      "side": "R",
+      "test": "gaze-centre",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V4",
+        "V10"
+      ]
+    },
+    {
+      "id": "ac-canal-R-gaze-R",
+      "condition": "ac-canal",
+      "side": "R",
+      "test": "gaze-R",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V4",
+        "V10"
+      ]
+    },
+    {
+      "id": "ac-canal-R-gaze-L",
+      "condition": "ac-canal",
+      "side": "R",
+      "test": "gaze-L",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V4",
+        "V10"
+      ]
+    },
+    {
+      "id": "ac-canal-R-impulse-R",
+      "condition": "ac-canal",
+      "side": "R",
+      "test": "impulse-R",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": "normal",
+      "skew": null,
+      "src": [
+        "V10",
+        "V18"
+      ]
+    },
+    {
+      "id": "ac-canal-R-impulse-L",
+      "condition": "ac-canal",
+      "side": "R",
+      "test": "impulse-L",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": "normal",
+      "skew": null,
+      "src": [
+        "V10",
+        "V18"
+      ]
+    },
+    {
+      "id": "ac-canal-R-skew",
+      "condition": "ac-canal",
+      "side": "R",
+      "test": "skew",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": false,
+      "src": [
+        "V10",
+        "V20"
+      ]
+    },
+    {
+      "id": "ac-canal-L-dixhallpike-R",
+      "condition": "ac-canal",
+      "side": "L",
+      "test": "dixhallpike-R",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "none",
+        "vertical": "down",
+        "torsionUpperPole": "patientLeft",
+        "latencySec": [
+          1,
+          20
+        ],
+        "durationSec": [
+          5,
+          60
+        ],
+        "stronger": true
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V1",
+        "V3",
+        "V10"
+      ]
+    },
+    {
+      "id": "ac-canal-L-dixhallpike-L",
+      "condition": "ac-canal",
+      "side": "L",
+      "test": "dixhallpike-L",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "none",
+        "vertical": "down",
+        "torsionUpperPole": "patientLeft",
+        "latencySec": [
+          1,
+          20
+        ],
+        "durationSec": [
+          5,
+          60
+        ],
+        "stronger": false
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V1",
+        "V3",
+        "V10"
+      ]
+    },
+    {
+      "id": "ac-canal-L-roll-R",
+      "condition": "ac-canal",
+      "side": "L",
+      "test": "roll-R",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V4",
+        "V10"
+      ]
+    },
+    {
+      "id": "ac-canal-L-roll-L",
+      "condition": "ac-canal",
+      "side": "L",
+      "test": "roll-L",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V4",
+        "V10"
+      ]
+    },
+    {
+      "id": "ac-canal-L-sit-up",
+      "condition": "ac-canal",
+      "side": "L",
+      "test": "sit-up",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "none",
+        "vertical": "up",
+        "torsionUpperPole": "patientRight",
+        "latencySec": [
+          1,
+          10
+        ],
+        "durationSec": [
+          5,
+          30
+        ],
+        "stronger": false
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V1",
+        "V10"
+      ]
+    },
+    {
+      "id": "ac-canal-L-gaze-centre",
+      "condition": "ac-canal",
+      "side": "L",
+      "test": "gaze-centre",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V4",
+        "V10"
+      ]
+    },
+    {
+      "id": "ac-canal-L-gaze-R",
+      "condition": "ac-canal",
+      "side": "L",
+      "test": "gaze-R",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V4",
+        "V10"
+      ]
+    },
+    {
+      "id": "ac-canal-L-gaze-L",
+      "condition": "ac-canal",
+      "side": "L",
+      "test": "gaze-L",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V4",
+        "V10"
+      ]
+    },
+    {
+      "id": "ac-canal-L-impulse-R",
+      "condition": "ac-canal",
+      "side": "L",
+      "test": "impulse-R",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": "normal",
+      "skew": null,
+      "src": [
+        "V10",
+        "V18"
+      ]
+    },
+    {
+      "id": "ac-canal-L-impulse-L",
+      "condition": "ac-canal",
+      "side": "L",
+      "test": "impulse-L",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": "normal",
+      "skew": null,
+      "src": [
+        "V10",
+        "V18"
+      ]
+    },
+    {
+      "id": "ac-canal-L-skew",
+      "condition": "ac-canal",
+      "side": "L",
+      "test": "skew",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": false,
+      "src": [
+        "V10",
+        "V20"
+      ]
+    },
+    {
+      "id": "neuritis-R-dixhallpike-R",
+      "condition": "neuritis",
+      "side": "R",
+      "test": "dixhallpike-R",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "patientLeft",
+        "vertical": "none",
+        "torsionUpperPole": "patientLeft",
+        "latencySec": null,
+        "durationSec": "persistent",
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V17",
+        "V22",
+        "V24"
+      ]
+    },
+    {
+      "id": "neuritis-R-dixhallpike-L",
+      "condition": "neuritis",
+      "side": "R",
+      "test": "dixhallpike-L",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "patientLeft",
+        "vertical": "none",
+        "torsionUpperPole": "patientLeft",
+        "latencySec": null,
+        "durationSec": "persistent",
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V17",
+        "V22",
+        "V24"
+      ]
+    },
+    {
+      "id": "neuritis-R-roll-R",
+      "condition": "neuritis",
+      "side": "R",
+      "test": "roll-R",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "patientLeft",
+        "vertical": "none",
+        "torsionUpperPole": "patientLeft",
+        "latencySec": null,
+        "durationSec": "persistent",
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V17",
+        "V22",
+        "V24"
+      ]
+    },
+    {
+      "id": "neuritis-R-roll-L",
+      "condition": "neuritis",
+      "side": "R",
+      "test": "roll-L",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "patientLeft",
+        "vertical": "none",
+        "torsionUpperPole": "patientLeft",
+        "latencySec": null,
+        "durationSec": "persistent",
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V17",
+        "V22",
+        "V24"
+      ]
+    },
+    {
+      "id": "neuritis-R-sit-up",
+      "condition": "neuritis",
+      "side": "R",
+      "test": "sit-up",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "patientLeft",
+        "vertical": "none",
+        "torsionUpperPole": "patientLeft",
+        "latencySec": null,
+        "durationSec": "persistent",
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V17",
+        "V22",
+        "V24"
+      ]
+    },
+    {
+      "id": "neuritis-R-gaze-centre",
+      "condition": "neuritis",
+      "side": "R",
+      "test": "gaze-centre",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "patientLeft",
+        "vertical": "none",
+        "torsionUpperPole": "patientLeft",
+        "latencySec": null,
+        "durationSec": "persistent",
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V1",
+        "V19",
+        "V22",
+        "V24"
+      ]
+    },
+    {
+      "id": "neuritis-R-gaze-R",
+      "condition": "neuritis",
+      "side": "R",
+      "test": "gaze-R",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "patientLeft",
+        "vertical": "none",
+        "torsionUpperPole": "patientLeft",
+        "latencySec": null,
+        "durationSec": "persistent",
+        "stronger": false
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V1",
+        "V19",
+        "V22",
+        "V24"
+      ]
+    },
+    {
+      "id": "neuritis-R-gaze-L",
+      "condition": "neuritis",
+      "side": "R",
+      "test": "gaze-L",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "patientLeft",
+        "vertical": "none",
+        "torsionUpperPole": "patientLeft",
+        "latencySec": null,
+        "durationSec": "persistent",
+        "stronger": true
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V1",
+        "V19",
+        "V22",
+        "V24"
+      ]
+    },
+    {
+      "id": "neuritis-R-impulse-R",
+      "condition": "neuritis",
+      "side": "R",
+      "test": "impulse-R",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": "corrective-saccade",
+      "skew": null,
+      "src": [
+        "V18",
+        "V24"
+      ]
+    },
+    {
+      "id": "neuritis-R-impulse-L",
+      "condition": "neuritis",
+      "side": "R",
+      "test": "impulse-L",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": "normal",
+      "skew": null,
+      "src": [
+        "V18",
+        "V24"
+      ]
+    },
+    {
+      "id": "neuritis-R-skew",
+      "condition": "neuritis",
+      "side": "R",
+      "test": "skew",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": false,
+      "src": [
+        "V20",
+        "V24"
+      ]
+    },
+    {
+      "id": "neuritis-L-dixhallpike-R",
+      "condition": "neuritis",
+      "side": "L",
+      "test": "dixhallpike-R",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "patientRight",
+        "vertical": "none",
+        "torsionUpperPole": "patientRight",
+        "latencySec": null,
+        "durationSec": "persistent",
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V17",
+        "V22",
+        "V24"
+      ]
+    },
+    {
+      "id": "neuritis-L-dixhallpike-L",
+      "condition": "neuritis",
+      "side": "L",
+      "test": "dixhallpike-L",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "patientRight",
+        "vertical": "none",
+        "torsionUpperPole": "patientRight",
+        "latencySec": null,
+        "durationSec": "persistent",
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V17",
+        "V22",
+        "V24"
+      ]
+    },
+    {
+      "id": "neuritis-L-roll-R",
+      "condition": "neuritis",
+      "side": "L",
+      "test": "roll-R",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "patientRight",
+        "vertical": "none",
+        "torsionUpperPole": "patientRight",
+        "latencySec": null,
+        "durationSec": "persistent",
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V17",
+        "V22",
+        "V24"
+      ]
+    },
+    {
+      "id": "neuritis-L-roll-L",
+      "condition": "neuritis",
+      "side": "L",
+      "test": "roll-L",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "patientRight",
+        "vertical": "none",
+        "torsionUpperPole": "patientRight",
+        "latencySec": null,
+        "durationSec": "persistent",
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V17",
+        "V22",
+        "V24"
+      ]
+    },
+    {
+      "id": "neuritis-L-sit-up",
+      "condition": "neuritis",
+      "side": "L",
+      "test": "sit-up",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "patientRight",
+        "vertical": "none",
+        "torsionUpperPole": "patientRight",
+        "latencySec": null,
+        "durationSec": "persistent",
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V17",
+        "V22",
+        "V24"
+      ]
+    },
+    {
+      "id": "neuritis-L-gaze-centre",
+      "condition": "neuritis",
+      "side": "L",
+      "test": "gaze-centre",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "patientRight",
+        "vertical": "none",
+        "torsionUpperPole": "patientRight",
+        "latencySec": null,
+        "durationSec": "persistent",
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V1",
+        "V19",
+        "V22",
+        "V24"
+      ]
+    },
+    {
+      "id": "neuritis-L-gaze-R",
+      "condition": "neuritis",
+      "side": "L",
+      "test": "gaze-R",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "patientRight",
+        "vertical": "none",
+        "torsionUpperPole": "patientRight",
+        "latencySec": null,
+        "durationSec": "persistent",
+        "stronger": true
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V1",
+        "V19",
+        "V22",
+        "V24"
+      ]
+    },
+    {
+      "id": "neuritis-L-gaze-L",
+      "condition": "neuritis",
+      "side": "L",
+      "test": "gaze-L",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "patientRight",
+        "vertical": "none",
+        "torsionUpperPole": "patientRight",
+        "latencySec": null,
+        "durationSec": "persistent",
+        "stronger": false
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V1",
+        "V19",
+        "V22",
+        "V24"
+      ]
+    },
+    {
+      "id": "neuritis-L-impulse-R",
+      "condition": "neuritis",
+      "side": "L",
+      "test": "impulse-R",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": "normal",
+      "skew": null,
+      "src": [
+        "V18",
+        "V24"
+      ]
+    },
+    {
+      "id": "neuritis-L-impulse-L",
+      "condition": "neuritis",
+      "side": "L",
+      "test": "impulse-L",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": "corrective-saccade",
+      "skew": null,
+      "src": [
+        "V18",
+        "V24"
+      ]
+    },
+    {
+      "id": "neuritis-L-skew",
+      "condition": "neuritis",
+      "side": "L",
+      "test": "skew",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": false,
+      "src": [
+        "V20",
+        "V24"
+      ]
+    },
+    {
+      "id": "central-pica-R-dixhallpike-R",
+      "condition": "central-pica",
+      "side": "R",
+      "test": "dixhallpike-R",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "patientRight",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": "persistent",
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V19",
+        "V28"
+      ]
+    },
+    {
+      "id": "central-pica-R-dixhallpike-L",
+      "condition": "central-pica",
+      "side": "R",
+      "test": "dixhallpike-L",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "patientRight",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": "persistent",
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V19",
+        "V28"
+      ]
+    },
+    {
+      "id": "central-pica-R-roll-R",
+      "condition": "central-pica",
+      "side": "R",
+      "test": "roll-R",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "patientRight",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": "persistent",
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V19",
+        "V28"
+      ]
+    },
+    {
+      "id": "central-pica-R-roll-L",
+      "condition": "central-pica",
+      "side": "R",
+      "test": "roll-L",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "patientRight",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": "persistent",
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V19",
+        "V28"
+      ]
+    },
+    {
+      "id": "central-pica-R-sit-up",
+      "condition": "central-pica",
+      "side": "R",
+      "test": "sit-up",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "patientRight",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": "persistent",
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V19",
+        "V28"
+      ]
+    },
+    {
+      "id": "central-pica-R-gaze-centre",
+      "condition": "central-pica",
+      "side": "R",
+      "test": "gaze-centre",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "patientRight",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": "persistent",
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V1",
+        "V19",
+        "V28"
+      ]
+    },
+    {
+      "id": "central-pica-R-gaze-R",
+      "condition": "central-pica",
+      "side": "R",
+      "test": "gaze-R",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "patientRight",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": "persistent",
+        "stronger": true
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V1",
+        "V19",
+        "V28"
+      ]
+    },
+    {
+      "id": "central-pica-R-gaze-L",
+      "condition": "central-pica",
+      "side": "R",
+      "test": "gaze-L",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "patientLeft",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": "persistent",
+        "stronger": false
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V1",
+        "V19",
+        "V28"
+      ]
+    },
+    {
+      "id": "central-pica-R-impulse-R",
+      "condition": "central-pica",
+      "side": "R",
+      "test": "impulse-R",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": "normal",
+      "skew": null,
+      "src": [
+        "V17",
+        "V18",
+        "V28"
+      ]
+    },
+    {
+      "id": "central-pica-R-impulse-L",
+      "condition": "central-pica",
+      "side": "R",
+      "test": "impulse-L",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": "normal",
+      "skew": null,
+      "src": [
+        "V17",
+        "V18",
+        "V28"
+      ]
+    },
+    {
+      "id": "central-pica-R-skew",
+      "condition": "central-pica",
+      "side": "R",
+      "test": "skew",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": true,
+      "src": [
+        "V20",
+        "V28"
+      ]
+    },
+    {
+      "id": "central-pica-L-dixhallpike-R",
+      "condition": "central-pica",
+      "side": "L",
+      "test": "dixhallpike-R",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "patientLeft",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": "persistent",
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V19",
+        "V28"
+      ]
+    },
+    {
+      "id": "central-pica-L-dixhallpike-L",
+      "condition": "central-pica",
+      "side": "L",
+      "test": "dixhallpike-L",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "patientLeft",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": "persistent",
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V19",
+        "V28"
+      ]
+    },
+    {
+      "id": "central-pica-L-roll-R",
+      "condition": "central-pica",
+      "side": "L",
+      "test": "roll-R",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "patientLeft",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": "persistent",
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V19",
+        "V28"
+      ]
+    },
+    {
+      "id": "central-pica-L-roll-L",
+      "condition": "central-pica",
+      "side": "L",
+      "test": "roll-L",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "patientLeft",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": "persistent",
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V19",
+        "V28"
+      ]
+    },
+    {
+      "id": "central-pica-L-sit-up",
+      "condition": "central-pica",
+      "side": "L",
+      "test": "sit-up",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "patientLeft",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": "persistent",
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V19",
+        "V28"
+      ]
+    },
+    {
+      "id": "central-pica-L-gaze-centre",
+      "condition": "central-pica",
+      "side": "L",
+      "test": "gaze-centre",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "patientLeft",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": "persistent",
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V1",
+        "V19",
+        "V28"
+      ]
+    },
+    {
+      "id": "central-pica-L-gaze-R",
+      "condition": "central-pica",
+      "side": "L",
+      "test": "gaze-R",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "patientRight",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": "persistent",
+        "stronger": false
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V1",
+        "V19",
+        "V28"
+      ]
+    },
+    {
+      "id": "central-pica-L-gaze-L",
+      "condition": "central-pica",
+      "side": "L",
+      "test": "gaze-L",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "patientLeft",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": "persistent",
+        "stronger": true
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V1",
+        "V19",
+        "V28"
+      ]
+    },
+    {
+      "id": "central-pica-L-impulse-R",
+      "condition": "central-pica",
+      "side": "L",
+      "test": "impulse-R",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": "normal",
+      "skew": null,
+      "src": [
+        "V17",
+        "V18",
+        "V28"
+      ]
+    },
+    {
+      "id": "central-pica-L-impulse-L",
+      "condition": "central-pica",
+      "side": "L",
+      "test": "impulse-L",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": "normal",
+      "skew": null,
+      "src": [
+        "V17",
+        "V18",
+        "V28"
+      ]
+    },
+    {
+      "id": "central-pica-L-skew",
+      "condition": "central-pica",
+      "side": "L",
+      "test": "skew",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": true,
+      "src": [
+        "V20",
+        "V28"
+      ]
+    },
+    {
+      "id": "central-aica-R-dixhallpike-R",
+      "condition": "central-aica",
+      "side": "R",
+      "test": "dixhallpike-R",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "patientLeft",
+        "vertical": "none",
+        "torsionUpperPole": "patientLeft",
+        "latencySec": null,
+        "durationSec": "persistent",
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V19",
+        "V28"
+      ]
+    },
+    {
+      "id": "central-aica-R-dixhallpike-L",
+      "condition": "central-aica",
+      "side": "R",
+      "test": "dixhallpike-L",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "patientLeft",
+        "vertical": "none",
+        "torsionUpperPole": "patientLeft",
+        "latencySec": null,
+        "durationSec": "persistent",
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V19",
+        "V28"
+      ]
+    },
+    {
+      "id": "central-aica-R-roll-R",
+      "condition": "central-aica",
+      "side": "R",
+      "test": "roll-R",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "patientLeft",
+        "vertical": "none",
+        "torsionUpperPole": "patientLeft",
+        "latencySec": null,
+        "durationSec": "persistent",
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V19",
+        "V28"
+      ]
+    },
+    {
+      "id": "central-aica-R-roll-L",
+      "condition": "central-aica",
+      "side": "R",
+      "test": "roll-L",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "patientLeft",
+        "vertical": "none",
+        "torsionUpperPole": "patientLeft",
+        "latencySec": null,
+        "durationSec": "persistent",
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V19",
+        "V28"
+      ]
+    },
+    {
+      "id": "central-aica-R-sit-up",
+      "condition": "central-aica",
+      "side": "R",
+      "test": "sit-up",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "patientLeft",
+        "vertical": "none",
+        "torsionUpperPole": "patientLeft",
+        "latencySec": null,
+        "durationSec": "persistent",
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V19",
+        "V28"
+      ]
+    },
+    {
+      "id": "central-aica-R-gaze-centre",
+      "condition": "central-aica",
+      "side": "R",
+      "test": "gaze-centre",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "patientLeft",
+        "vertical": "none",
+        "torsionUpperPole": "patientLeft",
+        "latencySec": null,
+        "durationSec": "persistent",
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V1",
+        "V19",
+        "V21",
+        "V28"
+      ]
+    },
+    {
+      "id": "central-aica-R-gaze-R",
+      "condition": "central-aica",
+      "side": "R",
+      "test": "gaze-R",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "patientRight",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": "persistent",
+        "stronger": false
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V1",
+        "V19",
+        "V28"
+      ]
+    },
+    {
+      "id": "central-aica-R-gaze-L",
+      "condition": "central-aica",
+      "side": "R",
+      "test": "gaze-L",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "patientLeft",
+        "vertical": "none",
+        "torsionUpperPole": "patientLeft",
+        "latencySec": null,
+        "durationSec": "persistent",
+        "stronger": true
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V1",
+        "V19",
+        "V28"
+      ]
+    },
+    {
+      "id": "central-aica-R-impulse-R",
+      "condition": "central-aica",
+      "side": "R",
+      "test": "impulse-R",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": "corrective-saccade",
+      "skew": null,
+      "src": [
+        "V18",
+        "V21",
+        "V28"
+      ]
+    },
+    {
+      "id": "central-aica-R-impulse-L",
+      "condition": "central-aica",
+      "side": "R",
+      "test": "impulse-L",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": "normal",
+      "skew": null,
+      "src": [
+        "V18",
+        "V28"
+      ]
+    },
+    {
+      "id": "central-aica-R-skew",
+      "condition": "central-aica",
+      "side": "R",
+      "test": "skew",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": true,
+      "src": [
+        "V20",
+        "V28"
+      ]
+    },
+    {
+      "id": "central-aica-L-dixhallpike-R",
+      "condition": "central-aica",
+      "side": "L",
+      "test": "dixhallpike-R",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "patientRight",
+        "vertical": "none",
+        "torsionUpperPole": "patientRight",
+        "latencySec": null,
+        "durationSec": "persistent",
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V19",
+        "V28"
+      ]
+    },
+    {
+      "id": "central-aica-L-dixhallpike-L",
+      "condition": "central-aica",
+      "side": "L",
+      "test": "dixhallpike-L",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "patientRight",
+        "vertical": "none",
+        "torsionUpperPole": "patientRight",
+        "latencySec": null,
+        "durationSec": "persistent",
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V19",
+        "V28"
+      ]
+    },
+    {
+      "id": "central-aica-L-roll-R",
+      "condition": "central-aica",
+      "side": "L",
+      "test": "roll-R",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "patientRight",
+        "vertical": "none",
+        "torsionUpperPole": "patientRight",
+        "latencySec": null,
+        "durationSec": "persistent",
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V19",
+        "V28"
+      ]
+    },
+    {
+      "id": "central-aica-L-roll-L",
+      "condition": "central-aica",
+      "side": "L",
+      "test": "roll-L",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "patientRight",
+        "vertical": "none",
+        "torsionUpperPole": "patientRight",
+        "latencySec": null,
+        "durationSec": "persistent",
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V19",
+        "V28"
+      ]
+    },
+    {
+      "id": "central-aica-L-sit-up",
+      "condition": "central-aica",
+      "side": "L",
+      "test": "sit-up",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "patientRight",
+        "vertical": "none",
+        "torsionUpperPole": "patientRight",
+        "latencySec": null,
+        "durationSec": "persistent",
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V19",
+        "V28"
+      ]
+    },
+    {
+      "id": "central-aica-L-gaze-centre",
+      "condition": "central-aica",
+      "side": "L",
+      "test": "gaze-centre",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "patientRight",
+        "vertical": "none",
+        "torsionUpperPole": "patientRight",
+        "latencySec": null,
+        "durationSec": "persistent",
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V1",
+        "V19",
+        "V21",
+        "V28"
+      ]
+    },
+    {
+      "id": "central-aica-L-gaze-R",
+      "condition": "central-aica",
+      "side": "L",
+      "test": "gaze-R",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "patientRight",
+        "vertical": "none",
+        "torsionUpperPole": "patientRight",
+        "latencySec": null,
+        "durationSec": "persistent",
+        "stronger": true
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V1",
+        "V19",
+        "V28"
+      ]
+    },
+    {
+      "id": "central-aica-L-gaze-L",
+      "condition": "central-aica",
+      "side": "L",
+      "test": "gaze-L",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "patientLeft",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": "persistent",
+        "stronger": false
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V1",
+        "V19",
+        "V28"
+      ]
+    },
+    {
+      "id": "central-aica-L-impulse-R",
+      "condition": "central-aica",
+      "side": "L",
+      "test": "impulse-R",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": "normal",
+      "skew": null,
+      "src": [
+        "V18",
+        "V28"
+      ]
+    },
+    {
+      "id": "central-aica-L-impulse-L",
+      "condition": "central-aica",
+      "side": "L",
+      "test": "impulse-L",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": "corrective-saccade",
+      "skew": null,
+      "src": [
+        "V18",
+        "V21",
+        "V28"
+      ]
+    },
+    {
+      "id": "central-aica-L-skew",
+      "condition": "central-aica",
+      "side": "L",
+      "test": "skew",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": true,
+      "src": [
+        "V20",
+        "V28"
+      ]
+    },
+    {
+      "id": "central-positional-none-dixhallpike-R",
+      "condition": "central-positional",
+      "side": null,
+      "test": "dixhallpike-R",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "none",
+        "vertical": "down",
+        "torsionUpperPole": "none",
+        "latencySec": [
+          0,
+          0
+        ],
+        "durationSec": "persistent",
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V1",
+        "V29"
+      ]
+    },
+    {
+      "id": "central-positional-none-dixhallpike-L",
+      "condition": "central-positional",
+      "side": null,
+      "test": "dixhallpike-L",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "none",
+        "vertical": "down",
+        "torsionUpperPole": "none",
+        "latencySec": [
+          0,
+          0
+        ],
+        "durationSec": "persistent",
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V1",
+        "V29"
+      ]
+    },
+    {
+      "id": "central-positional-none-roll-R",
+      "condition": "central-positional",
+      "side": null,
+      "test": "roll-R",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "none",
+        "vertical": "down",
+        "torsionUpperPole": "none",
+        "latencySec": [
+          0,
+          0
+        ],
+        "durationSec": "persistent",
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V1",
+        "V29"
+      ]
+    },
+    {
+      "id": "central-positional-none-roll-L",
+      "condition": "central-positional",
+      "side": null,
+      "test": "roll-L",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "none",
+        "vertical": "down",
+        "torsionUpperPole": "none",
+        "latencySec": [
+          0,
+          0
+        ],
+        "durationSec": "persistent",
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V1",
+        "V29"
+      ]
+    },
+    {
+      "id": "central-positional-none-sit-up",
+      "condition": "central-positional",
+      "side": null,
+      "test": "sit-up",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V29"
+      ]
+    },
+    {
+      "id": "central-positional-none-gaze-centre",
+      "condition": "central-positional",
+      "side": null,
+      "test": "gaze-centre",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V29"
+      ]
+    },
+    {
+      "id": "central-positional-none-gaze-R",
+      "condition": "central-positional",
+      "side": null,
+      "test": "gaze-R",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "patientRight",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": "persistent",
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V1",
+        "V19",
+        "V29"
+      ]
+    },
+    {
+      "id": "central-positional-none-gaze-L",
+      "condition": "central-positional",
+      "side": null,
+      "test": "gaze-L",
+      "nystagmus": {
+        "present": true,
+        "horizontal": "patientLeft",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": "persistent",
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V1",
+        "V19",
+        "V29"
+      ]
+    },
+    {
+      "id": "central-positional-none-impulse-R",
+      "condition": "central-positional",
+      "side": null,
+      "test": "impulse-R",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": "normal",
+      "skew": null,
+      "src": [
+        "V18",
+        "V29"
+      ]
+    },
+    {
+      "id": "central-positional-none-impulse-L",
+      "condition": "central-positional",
+      "side": null,
+      "test": "impulse-L",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": "normal",
+      "skew": null,
+      "src": [
+        "V18",
+        "V29"
+      ]
+    },
+    {
+      "id": "central-positional-none-skew",
+      "condition": "central-positional",
+      "side": null,
+      "test": "skew",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": false,
+      "src": [
+        "V20",
+        "V29"
+      ]
+    },
+    {
+      "id": "none-none-dixhallpike-R",
+      "condition": "none",
+      "side": null,
+      "test": "dixhallpike-R",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V1",
+        "V17"
+      ]
+    },
+    {
+      "id": "none-none-dixhallpike-L",
+      "condition": "none",
+      "side": null,
+      "test": "dixhallpike-L",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V1",
+        "V17"
+      ]
+    },
+    {
+      "id": "none-none-roll-R",
+      "condition": "none",
+      "side": null,
+      "test": "roll-R",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V1",
+        "V17"
+      ]
+    },
+    {
+      "id": "none-none-roll-L",
+      "condition": "none",
+      "side": null,
+      "test": "roll-L",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V1",
+        "V17"
+      ]
+    },
+    {
+      "id": "none-none-sit-up",
+      "condition": "none",
+      "side": null,
+      "test": "sit-up",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V1",
+        "V17"
+      ]
+    },
+    {
+      "id": "none-none-gaze-centre",
+      "condition": "none",
+      "side": null,
+      "test": "gaze-centre",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V1",
+        "V17"
+      ]
+    },
+    {
+      "id": "none-none-gaze-R",
+      "condition": "none",
+      "side": null,
+      "test": "gaze-R",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V1",
+        "V17"
+      ]
+    },
+    {
+      "id": "none-none-gaze-L",
+      "condition": "none",
+      "side": null,
+      "test": "gaze-L",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": null,
+      "src": [
+        "V1",
+        "V17"
+      ]
+    },
+    {
+      "id": "none-none-impulse-R",
+      "condition": "none",
+      "side": null,
+      "test": "impulse-R",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": "normal",
+      "skew": null,
+      "src": [
+        "V18"
+      ]
+    },
+    {
+      "id": "none-none-impulse-L",
+      "condition": "none",
+      "side": null,
+      "test": "impulse-L",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": "normal",
+      "skew": null,
+      "src": [
+        "V18"
+      ]
+    },
+    {
+      "id": "none-none-skew",
+      "condition": "none",
+      "side": null,
+      "test": "skew",
+      "nystagmus": {
+        "present": false,
+        "horizontal": "none",
+        "vertical": "none",
+        "torsionUpperPole": "none",
+        "latencySec": null,
+        "durationSec": null,
+        "stronger": null
+      },
+      "impulse": null,
+      "skew": false,
+      "src": [
+        "V20"
+      ]
+    }
+  ]
+}

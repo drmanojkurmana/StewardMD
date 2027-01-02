@@ -3,7 +3,7 @@
  "module": "ana-connective-cartilage-bone",
  "subject": "anatomy",
  "title": "Connective tissue, cartilage and bone histology: high-yield essentials",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "Connective tissue is made of cells, **ground substance** and fibres. The main cell is the fibroblast, which secretes collagen and elastin. Mast cells are a prominent source of histamine. Collagen is the most abundant protein in the body, and its fibres show a triple-stranded, quarter-staggered arrangement of tropocollagen molecules, which aids mineralisation of bone.",
@@ -112,6 +112,17 @@
    }
   },
   {
+   "tx": "The pink stained section shows one circular **osteon** with concentric **lamellae** ringing a dark central **Haversian canal**, joined from the side by a transverse Volkmann canal. This is the Haversian system of mature compact bone, where each cylinder carries vessels and nerves at its core. The lesson contrasts this with spongy bone at epiphyses and vertebrae, which has no Haversian systems and opens into marrow spaces.",
+   "say": "This microscope view shows a single osteon cut in cross section, with rings of lamellae around a central Haversian canal and a Volkmann canal crossing from the side. The pattern is the Haversian system that defines mature compact bone of the shaft. The lesson teaches that lamellae form concentric cylinders around each canal, with transverse Volkmann canals linking them. Spongy bone at the epiphyses and vertebrae lacks these systems and instead holds trabeculae around marrow cavities.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/ana-connective-cartilage-bone-gen1.webp",
+    "alt": "The stained section shows a circular osteon with concentric lamellae around a central Haversian canal.",
+    "caption": "Osteon with concentric lamellae around a Haversian canal, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "In **endochondral ossification**, a cartilage model is replaced by bone. The growth plate has zones: resting, proliferative, hypertrophic, calcified and ossification. Chondrocytes stack in columns in the proliferative zone and enlarge in the hypertrophic zone, where the matrix calcifies. Periosteum supplies osteoblasts that make the major share of new bone after a fracture. Remember that most long bones are preformed in hyaline cartilage, except the clavicle.",
    "say": "In endochondral ossification, a cartilage model is replaced by bone. The growth plate has zones: resting, proliferative, hypertrophic, calcified and ossification. Chondrocytes stack in columns in the proliferative zone and enlarge in the hypertrophic zone, where the matrix calcifies. Periosteum supplies osteoblasts that make the major share of new bone after a fracture. Remember that most long bones are preformed in hyaline cartilage, except the clavicle.",
    "vis": {
@@ -154,6 +165,51 @@
      [
       "c",
       "o"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Hyaline cartilage contains predominantly type two collagen and forms articular surfaces, tracheal rings, and costal cartilages. Fibrocartilage possesses thick bundles of type one collagen, lacks a perichondrium, and forms intervertebral discs, the pubic symphysis, and knee menisci. Elastic cartilage contains abundant elastin fibers and composes the external ear, epiglottis, and corniculate cartilages. Osteoclasts derive from the monocyte-macrophage lineage and resorb bone matrix within shallow depressions called Howship lacunae.",
+   "say": "Hyaline cartilage contains predominantly type two collagen and forms articular surfaces, tracheal rings, and costal cartilages. Fibrocartilage possesses thick bundles of type one collagen, lacks a perichondrium, and forms intervertebral discs, the pubic symphysis, and knee menisci. Elastic cartilage contains abundant elastin fibers and composes the external ear, epiglottis, and corniculate cartilages. Osteoclasts derive from the monocyte-macrophage lineage and resorb bone matrix within shallow depressions called Howship lacunae.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Hyaline cartilage collagen",
+      "Type II collagen fibers providing compressive resistance"
+     ],
+     [
+      "Fibrocartilage collagen",
+      "Dense type I collagen with no surrounding perichondrium"
+     ],
+     [
+      "Elastic cartilage sites",
+      "Auricle of ear, epiglottis, and cuneiform cartilages"
+     ],
+     [
+      "Osteoclast cell lineage",
+      "Hematopoietic monocyte-macrophage progenitor system"
+     ],
+     [
+      "Bone resorption site",
+      "Howship lacunae beneath ruffled border membranes"
+     ],
+     [
+      "Osteocyte communication",
+      "Gap junctions between cytoplasmic processes in canaliculi"
+     ],
+     [
+      "Haversian canal content",
+      "Neurovascular bundle running longitudinally in osteons"
+     ],
+     [
+      "Volkmann canals function",
+      "Transverse vascular channels linking adjacent Haversian systems"
      ]
     ]
    }

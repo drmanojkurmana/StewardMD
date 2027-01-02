@@ -1,6 +1,7 @@
 {
   "id": "adrenal_disorders",
   "name": "Adrenal Cortical Disorders",
+  "hyTerms": ["zona fasciculata","zona glomerulosa","renin-angiotensin-aldosterone","Cushing's disease","ectopic ACTH","small-cell lung cancer","11beta-HSD2","mineralocorticoid receptor","hypokalemia","metabolic alkalosis","primary aldosteronism","aldosterone-producing adenoma","Conn's","Addison's","CYP21A2","21-hydroxylase","17-hydroxyprogesterone","broad (>1 cm) purplish striae","proximal myopathy","1 mg overnight dexamethasone test","24-h urinary free cortisol","late-night (midnight) serum/salivary cortisol","aldosterone-renin ratio","saline infusion test","adrenal vein sampling","short cosyntropin (Synacthen) test","Hyperpigmentation","alabaster-pale skin","Mild autonomous cortisol secretion","'Connshing' syndrome","salt-wasting","testicular adrenal rest tumors","adrenal crisis","steroid emergency card","central:peripheral ACTH ratio >2"],
   "system": "Endocrine",
   "class": "non_infective",
   "chapter": 398,
@@ -87,7 +88,8 @@
     ],
     "severityClassification": "Adrenal insufficiency is classified as primary (Addison's, combined glucocorticoid + mineralocorticoid deficiency, high ACTH) vs secondary/central (isolated glucocorticoid deficiency, low/inappropriate ACTH), with acute adrenal crisis as the life-threatening acute form. Endogenous Cushing's is classified as ACTH-dependent (~90%; Cushing's disease vs ectopic ACTH) vs ACTH-independent (~10%; adenoma, carcinoma, hyperplasia). Cortisol excess severity ranges from overt Cushing's to mild autonomous cortisol secretion (MACS). Primary aldosteronism is divided into unilateral (adenoma/Conn's, surgically curable) vs bilateral (hyperplasia, medical therapy). CAH (21-hydroxylase deficiency) is graded by severity into classic salt-wasting, simple virilizing, and nonclassic forms. Adrenocortical carcinoma is staged by the ENSAT/TNM system (Stage I T1 <=5 cm to advanced/metastatic).",
     "references": [
-      "Harrison 22e p.3050-3072"
+      "Harrison 22e p.3050-3072",
+      "FDA approval of crinecerfont as add-on therapy for classic congenital adrenal hyperplasia (Dec 2024)"
     ],
     "crossLinks": [
       "adrenal_crisis",
@@ -96,7 +98,7 @@
     "management": [
       "Treat endogenous Cushing's by removing the source, with transsphenoidal resection of a corticotroph adenoma or adrenalectomy for adrenal disease, using steroidogenesis inhibitors such as metyrapone or ketoconazole to control cortisol when surgery is delayed or incomplete",
       "Manage primary aldosteronism with unilateral adrenalectomy for lateralising disease or a mineralocorticoid-receptor antagonist such as spironolactone or eplerenone for bilateral disease",
-      "Replace deficient hormones in adrenal insufficiency with glucocorticoid and, in primary disease, mineralocorticoid, and treat congenital adrenal hyperplasia with glucocorticoid to suppress adrenal androgen excess",
+      "Replace deficient hormones in adrenal insufficiency with glucocorticoid and, in primary disease, mineralocorticoid, and treat congenital adrenal hyperplasia with glucocorticoid to suppress adrenal androgen excess, adding the CRF1 receptor antagonist crinecerfont (FDA Dec 2024) so androgens stay controlled at lower glucocorticoid doses",
       "Educate patients on sick-day rules, stress dosing and carriage of a steroid emergency card",
       "Treat adrenal crisis urgently with parenteral hydrocortisone and intravenous fluid resuscitation",
       "Monitor treatment response, HPA-axis recovery after tumour removal and complications, and screen selected hypertensives for primary aldosteronism",
@@ -134,6 +136,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of adrenal cortical disorders."
+    },
+    {
+      "id": "adrenal_disorders-adrenal-cortical-disorders-total-management-endocrine-society-ese",
+      "title": "Adrenal Cortical Disorders Total Management (Endocrine Society / ESE)",
+      "page": "/kb/pathways/adrenal-cortical-disorders-total-management-endocrine-society-ese.html"
     }
   ],
   "tables": [
@@ -193,11 +200,6 @@
       "label": "Merck Manual Professional, Primary Aldosteronism",
       "url": "https://www.merckmanuals.com/professional/endocrine-and-metabolic-disorders/adrenal-disorders/primary-aldosteronism",
       "kind": "web"
-    },
-    {
-      "id": "c4",
-      "label": "Tables PDF, Table 315-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -1187,10 +1189,10 @@
     {
       "id": "adrenal-disorders-fig1",
       "type": "image",
-      "title": "Cushing's Diagnostic Algorithm",
+      "title": "Cushing's Syndrome Diagnostic Algorithm",
       "src": "v1/kb/media/adrenal-disorders-fig1.webp",
-      "alt": "Flowchart showing the diagnostic steps for Cushing's syndrome, from screening to ACTH, CT, MRI, and IPS sampling.",
-      "caption": "Diagnostic pathway for endogenous Cushing's syndrome, including imaging and specialized tests. Image: Fleseriu M, Auchus R, Bancos I, Ben-Shlomo A, Bertherat J, Biermasz NR, CC0/PD, Wikimedia Commons.",
+      "alt": "Diagnostic algorithm flowchart for Cushing's syndrome, detailing screening tests, ACTH measurement, adrenal/pituitary imaging, and specialized tests leading to diagnosis.",
+      "caption": "Flowchart for diagnosing Cushing's syndrome, from suspicion to specific diagnosis. Image: Fleseriu M, Auchus R, Bancos I, Ben-Shlomo A, Bertherat J, Biermasz NR, CC0/PD, Wikimedia Commons.",
       "ar": 0.8421
     }
   ]

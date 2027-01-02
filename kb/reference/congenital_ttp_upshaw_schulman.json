@@ -1,6 +1,7 @@
 {
   "id": "congenital_ttp_upshaw_schulman",
   "name": "Congenital TTP (Upshaw-Schulman, ADAMTS13)",
+  "hyTerms": ["Upshaw-Schulman syndrome","metalloprotease","ultra-large von Willebrand factor multimers","biallelic loss-of-function ADAMTS13 variants","platelet-rich microthrombi","schistocytes","thrombotic microangiopathy","microangiopathic haemolytic anaemia","thrombocytopenia","lactate dehydrogenase","low haptoglobin","direct antiglobulin test is negative","neonatal period with jaundice","pregnancy","severe ADAMTS13 deficiency","inhibitor","plasma exchange","plasma infusion","ADAMTS13 replacement","troponin rise","Acute kidney injury","immunosuppression","ADAMTS13 activity assay","ADAMTS13 gene sequencing","Complement-mediated (atypical) haemolytic uraemic syndrome","Shiga toxin-associated haemolytic uraemic syndrome","Disseminated intravascular coagulation","HELLP syndrome","Severe vitamin B12 deficiency","recombinant ADAMTS13","autosomal recessive inheritance"],
   "aliases": [
     "Upshaw-Schulman syndrome",
     "congenital thrombotic thrombocytopenic purpura",
@@ -56,12 +57,14 @@
     ],
     "references": [
       "Williams Hematology",
-      "Hoffman: Hematology - Basic Principles and Practice"
+      "Hoffman: Hematology - Basic Principles and Practice",
+      "US FDA. FDA Approves First Treatment for Patients with Rare Inherited Blood Clotting Disorder (Adzynma, recombinant ADAMTS13). Press announcement, 9 November 2023"
     ],
     "crossLinks": [],
     "management": [
-      "Provide regular ADAMTS13 replacement — prophylactic plasma infusion or recombinant ADAMTS13 — as definitive therapy to supply the missing protease and prevent microangiopathic crises",
+      "Provide regular ADAMTS13 replacement, either prophylactic plasma infusion or recombinant ADAMTS13, as definitive therapy to supply the missing protease and prevent microangiopathic crises",
       "Treat acute episodes with plasma infusion to replace ADAMTS13; plasma exchange is unnecessary as there is no autoantibody to remove",
+      "Recombinant ADAMTS13 (Adzynma, FDA November 2023, adults and children) is given IV every other week for prophylaxis or daily on demand for acute events; in the 46-patient crossover trial it was compared with plasma-based therapy, all acute events resolved, and no infusion or allergic reactions were seen",
       "Intensify prophylactic replacement during recognised triggers such as pregnancy, surgery and intercurrent infection",
       "Promptly treat precipitating infections and inflammatory stress that provoke acute episodes",
       "Monitor for and support ischaemic organ involvement of the brain, kidneys and heart during acute episodes",
@@ -456,6 +459,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "congenital-ttp-upshaw-schulman-fig1",
+      "type": "image",
+      "title": "Congenital TTP Blood Smear",
+      "src": "v1/kb/media/congenital-ttp-upshaw-schulman-fig1.webp",
+      "alt": "Blood smear showing fragmented red cells, helmet cells, keratocyte and reticulocyte with absent platelets labeled.",
+      "caption": "Blood smear with schistocytes, helmet cells and thrombocytopenia. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

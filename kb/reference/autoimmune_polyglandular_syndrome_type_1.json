@@ -1,6 +1,7 @@
 {
   "id": "autoimmune_polyglandular_syndrome_type_1",
   "name": "Autoimmune polyglandular syndrome type 1",
+  "hyTerms": ["AIRE gene","autoimmune regulator (AIRE)","autosomal recessive","chronic mucocutaneous candidiasis","hypoparathyroidism","primary adrenal insufficiency","T-helper-17 cytokines","IL-17 and IL-22","interferon-omega","Adrenal crisis","Severe hypocalcaemia","enamel and nail dystrophy","keratopathy","hypogonadism","type 1 diabetes","anti-interferon-omega","calcium with active vitamin D analogues","azoles","oral carcinoma","sick-day glucocorticoid rules","emergency parenteral hydrocortisone","glucocorticoid before levothyroxine","IPEX syndrome","DiGeorge syndrome","autoimmune hepatitis"],
   "aliases": [
     "APS-1",
     "APECED",
@@ -52,12 +53,15 @@
     ],
     "references": [
       "Endocrinology reference texts (standard reference)",
-      "Immunology reference texts (standard reference)"
+      "Immunology reference texts (standard reference)",
+      "Khan AA, Rubin MR, Schwarz P, et al. Efficacy and safety of parathyroid hormone replacement with TransCon PTH in hypoparathyroidism: 26-week results from the phase 3 PaTHway trial. J Bone Miner Res 2023;38(1):14-25",
+      "FDA approval of palopegteriparatide (Yorvipath), once-daily PTH replacement for adults with hypoparathyroidism, Aug 2024"
     ],
     "crossLinks": [],
     "management": [
       "Hormone replacement for each failed gland: glucocorticoid and mineralocorticoid for adrenal insufficiency, calcium with active vitamin D analogues for hypoparathyroidism, and levothyroxine and sex-hormone replacement as required",
       "Antifungal therapy with azoles for chronic mucocutaneous candidiasis, monitoring for resistance and oral carcinoma",
+      "In adults whose hypoparathyroidism stays poorly controlled on calcium and active vitamin D, consider once-daily palopegteriparatide (FDA 2024), reducing calcium and active vitamin D as the dose is titrated",
       "Immunosuppression for non-endocrine autoimmune features such as autoimmune hepatitis",
       "Adrenal crisis prevention with sick-day glucocorticoid rules and emergency parenteral hydrocortisone, commencing glucocorticoid before levothyroxine",
       "Lifelong surveillance for cumulative endocrine and non-endocrine components that accrue over time",
@@ -103,6 +107,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of autoimmune polyglandular syndrome type 1."
+    },
+    {
+      "id": "autoimmune_polyglandular_syndrome_type_1-autoimmune-polyglandular-syndrome-type-1-type-2-total-management-endocrine-society-ese",
+      "title": "Autoimmune Polyglandular Syndrome Type 1 & Type 2 Total Management (Endocrine Society / ESE)",
+      "page": "/kb/pathways/autoimmune-polyglandular-syndrome-type-1-type-2-total-management-endocrine-society-ese.html"
     }
   ],
   "tables": [
@@ -150,11 +159,6 @@
       "id": "c1",
       "label": "Endocrinology and immunology references",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 351-2",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -615,6 +619,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "autoimmune-polyglandular-syndrome-type-1-fig1",
+      "type": "image",
+      "title": "AIRE Tolerance Loss in APS-1",
+      "src": "v1/kb/media/autoimmune-polyglandular-syndrome-type-1-fig1.webp",
+      "alt": "Normal medullary thymic epithelial cell presenting tissue antigens for clonal deletion and Treg formation versus AIRE mutant cell letting autoreactive T cells escape to destroy adrenals, parathyroids, islets and gonads.",
+      "caption": "Intact AIRE grants self tolerance; its loss destroys endocrine organs. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

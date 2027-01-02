@@ -1,6 +1,7 @@
 {
   "id": "charcot_marie_tooth",
   "name": "Charcot-Marie-Tooth disease",
+  "hyTerms": ["PMP22","PMP22 gene duplication","PMP22 overexpression","PMP22 dosage","pes cavus","hammer toes","foot drop","inverted champagne bottle","absent ankle reflexes","Distal sensory loss","connexin-32/GJB1","intermediate conduction values","demyelinating versus axonal disease","liability to pressure palsies","Friedreich ataxia","Chronic inflammatory demyelinating polyneuropathy","ankle-foot orthoses","tendon transfer","osteotomy","arthrodesis","vincristine","scoliosis","hip dysplasia"],
   "aliases": [
     "CMT",
     "hereditary motor and sensory neuropathy",
@@ -107,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of charcot-marie-tooth disease."
+    },
+    {
+      "id": "charcot_marie_tooth-charcot-marie-tooth-disease-cmt-total-management-aan-ean-cmta",
+      "title": "Charcot-Marie-Tooth Disease (CMT) Total Management (AAN / EAN / CMTA)",
+      "page": "/kb/pathways/charcot-marie-tooth-disease-cmt-total-management-aan-ean-cmta.html"
     }
   ],
   "tables": [
@@ -154,11 +160,6 @@
       "id": "c1",
       "label": "Bradley's Neurology in Clinical Practice / Harrison's Principles of Internal Medicine",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 384-3",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -522,7 +523,7 @@
           "cite": "c2"
         }
       ],
-      "footnote": "CB in the source means conduction block."
+      "footnote": "CB in the reference means conduction block."
     }
   ],
   "flowcharts": [

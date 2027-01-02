@@ -1,6 +1,7 @@
 {
   "id": "papillary_thyroid_carcinoma",
   "name": "Papillary thyroid carcinoma",
+  "hyTerms": ["follicular epithelial cells","MAPK signalling cascade","BRAF V600E mutation","RET/PTC gene rearrangements","thyroglobulin monitoring","intrathyroidal lymphatics","multifocal disease","regional cervical lymph nodes","painless thyroid nodule","euthyroid","ground-glass 'Orphan-Annie eye' nuclei","nuclear grooves","intranuclear pseudo-inclusions","psammoma bodies","marked hypoechogenicity","microcalcifications","irregular margins","taller-than-wide shape","fine-needle aspiration","lobectomy","total thyroidectomy","TSH suppression","serum thyroglobulin","recurrent laryngeal nerve","stridor","dysphagia","anti-thyroglobulin antibodies","Neck ultrasound","Bethesda system","Molecular testing","Follicular thyroid carcinoma","Medullary thyroid carcinoma","Hashimoto thyroiditis","compartment-oriented neck dissection","radioactive iodine ablation","Levothyroxine","radioiodine-refractory","kinase inhibitors"],
   "aliases": [
     "PTC",
     "papillary carcinoma of thyroid",
@@ -55,12 +56,15 @@
     ],
     "references": [
       "Williams Textbook of Endocrinology",
-      "WHO Classification of Endocrine and Neuroendocrine Tumours"
+      "WHO Classification of Endocrine and Neuroendocrine Tumours",
+      "Ringel MD et al: 2025 American Thyroid Association management guidelines for adult patients with differentiated thyroid cancer. Thyroid 35:841, 2025",
+      "Leboulleux S et al: Thyroidectomy without radioiodine in patients with low-risk thyroid cancer (ESTIMABL2). N Engl J Med 386:923, 2022",
+      "Mallick U et al: Thyroid remnant ablation in low-risk differentiated thyroid cancer (IoN). N Engl J Med 386:1569, 2022"
     ],
     "crossLinks": [],
     "management": [
-      "Surgical resection is the mainstay, with thyroid lobectomy for low-risk intrathyroidal tumours or total thyroidectomy for larger or higher-risk disease, plus compartment-oriented neck dissection for proven nodal metastases",
-      "Selective radioactive iodine ablation after total thyroidectomy in intermediate- and high-risk disease to treat residual thyroid tissue and micrometastases",
+      "Surgical resection is the mainstay, with thyroid lobectomy as the recommended operation for low-risk intrathyroidal tumours of 2 cm or less, lobectomy or total thyroidectomy as a shared choice for 2 to 4 cm, and total thyroidectomy for tumours over 4 cm, extrathyroidal extension or nodal disease (ATA 2025), plus compartment-oriented neck dissection for proven nodal metastases",
+      "Selective radioactive iodine ablation after total thyroidectomy in intermediate- and high-risk disease to treat residual thyroid tissue and micrometastases; low-risk patients can usually be followed without it, since outcomes were no worse without ablation in the ESTIMABL2 and IoN trials",
       "Levothyroxine for thyroid hormone replacement with TSH suppression titrated to recurrence risk",
       "Long-term surveillance with serum thyroglobulin and anti-thyroglobulin antibodies together with neck ultrasound to detect recurrence",
       "Targeted systemic therapy for radioiodine-refractory or progressive disease using kinase inhibitors, including BRAF- or RET-directed agents guided by molecular testing",
@@ -97,7 +101,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: Surgical resection is the mainstay, with thyroid lobectomy for low-risk intrathyroidal tumours or total thyroidectomy for larger or higher-risk disease, plus compartment-oriented neck dissection for proven nodal"
+          "action": "Targeted management: Surgical resection is the mainstay, with thyroid lobectomy as the recommended operation for low-risk intrathyroidal tumours of 2 cm or less, lobectomy or total thyroidectomy as a shared choice for 2 to 4 cm, and total thyroidectomy for tumours over 4 cm, extrathyroidal extension or nodal disease (ATA 2025), plus compartment-oriented neck dissection for proven nodal"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -105,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of papillary thyroid carcinoma."
+    },
+    {
+      "id": "papillary_thyroid_carcinoma-thyroid-cancer-total-management-decision-tree",
+      "title": "Thyroid Cancer Total Management Decision Tree",
+      "page": "/kb/pathways/thyroid-cancer-total-management-decision-tree.html"
     }
   ],
   "tables": [
@@ -134,7 +143,7 @@
         ],
         [
           "Management Strategy",
-          "Surgical resection is the mainstay, with thyroid lobectomy for low-risk intrathyroidal tumours or total thyroidectomy for larger",
+          "Lobectomy for low-risk tumours of 2 cm or less, total thyroidectomy for over 4 cm or higher-risk disease (ATA 2025)",
           "Core treatment modality"
         ],
         [
@@ -463,6 +472,41 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "papillary-thyroid-carcinoma-fig1",
+      "type": "image",
+      "title": "Papillary thyroid carcinoma cytology",
+      "src": "v1/kb/media/papillary-thyroid-carcinoma-fig1.webp",
+      "alt": "Annotated thyroid cytology composite showing papillary formations, crowded overlapping nuclei, psammoma bodies, chromatin clearing, pseudoinclusions and grooves.",
+      "caption": "Annotated cytology composite showing papillary formations, crowded overlapping nuclei, psammoma bodies, Orphan Annie chromatin clearing, pseudoinclusions and nuclear grooves. Image: Mikael Häggström, CC0, Wikimedia Commons.",
+      "ar": 1.1194,
+      "licence": "CC0",
+      "author": "Mikael Häggström",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cytopathology_of_papillary_thyroid_carcinoma.png"
+    },
+    {
+      "id": "papillary-thyroid-carcinoma-fig2",
+      "type": "image",
+      "title": "Papillary Thyroid Carcinoma",
+      "src": "v1/kb/media/papillary-thyroid-carcinoma-fig2.webp",
+      "alt": "Thyroid ultrasound showing hypoechoic nodule with microcalcifications plus Orphan Annie histology",
+      "caption": "Ultrasound and histology showing papillary carcinoma nodule, nuclei, psammoma. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "papillary-thyroid-carcinoma-fig3",
+      "type": "image",
+      "title": "Papillary thyroid carcinoma cells on high power microscopy",
+      "src": "v1/kb/media/papillary-thyroid-carcinoma-fig3.webp",
+      "alt": "High magnification micrograph of papillary thyroid carcinoma showing crowded cells with cleared nuclei and intranuclear cytoplasmic inclusions.",
+      "caption": "High power micrograph showing crowded thyroid tumour cells with pale optically clear nuclei, nuclear grooves and intranuclear cytoplasmic inclusions. No papillary frond architecture or psammoma body is visible in this field. Image: Mikael Häggström, CC0, Wikimedia Commons.",
+      "ar": 1.3378,
+      "licence": "CC0",
+      "author": "Mikael Häggström",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Histopathology_of_papillary_thyroid_cancer_in_a_thyroglossal_cyst,_high_magnification.jpg"
     }
   ]
 }

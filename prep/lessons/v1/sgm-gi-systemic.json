@@ -3,7 +3,7 @@
  "module": "sgm-gi-systemic",
  "subject": "ss-general-medicine",
  "title": "Gut in systemic disease and therapeutic endoscopy",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "Protein-losing enteropathy (PLE) is excessive loss of **plasma proteins** into the gut lumen. Loss is non-selective, so both albumin and globulins fall, causing oedema. Common causes include Fontan circulation, where raised systemic venous pressure leads to intestinal lymphatic obstruction, and intestinal lymphangiectasia. Serum albumin is low while liver function and urinary protein are normal, which separates PLE from liver and renal causes.",
@@ -107,9 +107,65 @@
    }
   },
   {
+   "tx": "The two views pair a duct **stent** placed through the papilla with an echo scope sampling a node beside a mass. Stenting plus rectal cover lowers the chance of **pancreatitis** after ERCP, the commonest serious harm. The second skill is staging: sound waves find the node, and a thin needle takes cells. Tools treat on the left and diagnose on the right.",
+   "say": "The left panel shows a scope in the bowel with a small tube holding the pancreatic duct open through its mouth. That stent, along with rectal medicine, cuts the risk of inflammation after the procedure. The right panel shows an echo scope using sound to aim a needle at a nearby node by a mass. One side opens flow, the other side wins a diagnosis.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/sgm-gi-systemic-gen1.webp",
+    "alt": "The illustration shows two panels of a duct stent through the papilla and an echo scope sampling a node near a mass.",
+    "caption": "Duct stenting paired with node sampling views, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Remember the exam essentials. Amyloidosis, scleroderma and eosinophilic gastroenteritis all disturb gut motility or absorption. Abdominal **tuberculosis** is often ileocaecal and needs biopsy to separate it from Crohn's disease. Always treat the systemic disease first, then manage the gut complication. Early gastroenterology referral is essential for any suspected PLE.",
    "say": "Remember the exam essentials. Amyloidosis, scleroderma and eosinophilic gastroenteritis all disturb gut motility or absorption. Abdominal tuberculosis is often ileocaecal and needs biopsy to separate it from Crohn's disease. Treat the systemic disease first, then manage the gut complication. Early gastroenterology referral is essential for any suspected protein-losing enteropathy.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Protein losing enteropathy drops albumin and globulins with normal liver and urine tests. Confirm with stool alpha-1 antitrypsin clearance and treat with high protein, low fat diet using medium chain triglycerides. Post ERCP pancreatitis is the commonest serious endoscopy harm.",
+   "say": "High-yield for the exam: Protein losing enteropathy drops albumin and globulins with normal liver and urine tests. Confirm with stool alpha-1 antitrypsin clearance and treat with high protein, low fat diet using medium chain triglycerides. Post ERCP pancreatitis is the commonest serious endoscopy harm.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "PLE protein pattern",
+      "Albumin and globulins both fall"
+     ],
+     [
+      "PLE versus liver or kidney",
+      "Liver tests and urine protein normal"
+     ],
+     [
+      "Confirmatory stool test",
+      "Alpha-1 antitrypsin clearance raised"
+     ],
+     [
+      "Gold standard quantification",
+      "51Cr labelled albumin clearance"
+     ],
+     [
+      "PLE diet",
+      "High protein, low fat, MCT"
+     ],
+     [
+      "Protein target in PLE",
+      "About 2 to 3 g per kg daily"
+     ],
+     [
+      "Commonest serious ERCP harm",
+      "Post ERCP pancreatitis"
+     ],
+     [
+      "Ileocaecal TB versus Crohn",
+      "Biopsy helps separate them"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [

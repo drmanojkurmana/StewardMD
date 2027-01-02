@@ -39,6 +39,17 @@
    }
   },
   {
+   "tx": "The photograph shows **modified ECT** being given to a supine patient with airway support, monitors and seizure tracing on screen. Team members manage breathing and the device while leads sit on the head. Labels point to the lesson indications of severe depression and **catatonia**, stressing rapid relief. The scene underlines that modern treatment happens under anaesthesia with full monitoring, not awake and unprotected.",
+   "say": "This bedside photo captures modified ECT in progress, with the patient supine, airway held open, monitors running and the stimulus unit plus tracing display beside the bed. Labels name severe depression and catatonia as reasons for use and call out the speed of relief. Present the image as proof that modern ECT is a monitored anaesthetic procedure aimed at rapid rescue in severe illness.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/psy-ect-neuromodulation-gen1.webp",
+    "alt": "The photo shows clinicians giving monitored ECT to a supine patient with airway support and tracing displays.",
+    "caption": "Monitored ECT session with airway support and seizure tracing for severe illness, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "The only **absolute contraindication** to ECT is **raised intracranial pressure**. Relative contraindications include recent myocardial infarction, severe hypertension, cerebrovascular accident, space-occupying lesions, phaeochromocytoma, and retinal detachment. Pregnancy and cardiac disease are not absolute bars and need anaesthetic and obstetric planning rather than exclusion.",
    "say": "The only absolute contraindication to ECT is raised intracranial pressure. Relative contraindications include recent myocardial infarction, severe hypertension, cerebrovascular accident, space-occupying lesions, phaeochromocytoma, and retinal detachment. Pregnancy and cardiac disease are not absolute bars and need anaesthetic and obstetric planning rather than exclusion.",
    "vis": null
@@ -83,7 +94,48 @@
     "caption": "Comparison of rTMS, DBS, and VNS neuromodulation techniques",
     "ar": 1.8349
    }
-  }
+  },
+    {
+      "tx": "**High-yield for the exam**: Electroconvulsive therapy is the fastest treatment for severe depression with suicidal ideas, and it is also used for catatonia and for severe psychotic or manic states. The only absolute contraindication is raised intracranial pressure, and modern treatment is modified with an anaesthetic, a muscle relaxant, and an anticholinergic. Memory disturbance is the commonest adverse effect, retrograde amnesia is more common than anterograde, and a seizure longer than 180 seconds needs more anaesthetic or intravenous diazepam.",
+      "say": "Electroconvulsive therapy is the fastest treatment for severe depression with suicidal ideas, and it is also used for catatonia and for severe psychotic or manic states. The only absolute contraindication is raised intracranial pressure, and modern treatment is modified with an anaesthetic, a muscle relaxant, and an anticholinergic. Memory disturbance is the commonest adverse effect, retrograde amnesia is more common than anterograde, and a seizure longer than 180 seconds needs more anaesthetic or intravenous diazepam.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Point",
+          "What the exam asks"
+        ],
+        "rows": [
+          [
+            "Top exam indication",
+            "Depression with suicidal ideas"
+          ],
+          [
+            "Absolute contraindication",
+            "Raised intracranial pressure only"
+          ],
+          [
+            "Modified ECT drugs",
+            "Anaesthetic, relaxant, and anticholinergic"
+          ],
+          [
+            "Common adverse effect",
+            "Memory loss, mainly retrograde"
+          ],
+          [
+            "Prolonged seizure",
+            "Longer than 180 seconds"
+          ],
+          [
+            "Repetitive TMS",
+            "No anaesthesia and no seizure"
+          ],
+          [
+            "Deep brain stimulation",
+            "Approved for OCD not depression"
+          ]
+        ]
+      }
+    }
  ],
  "quiz": [
   "bad50871-6901-49e6-9bb2-4f2c560d31e8",

@@ -215,7 +215,7 @@
         if (imaging && smoothedReflection >= CRITICAL_GLARE) self.criticalGlareActive = true;
         else if (!imaging || smoothedReflection < CRITICAL_GLARE - ENGINE_CFG.glareHysteresis) self.criticalGlareActive = false;
         var critical = self.criticalGlareActive
-          ? { code: "severe_glare", text: "Too much glare — dim the light or change the angle", detail: "Bright light is washing out the retinal view — dim the room or tilt away from the light." }
+          ? { code: "severe_glare", text: "Too much glare: dim the light or change the angle", detail: "Bright light is washing out the retinal view: dim the room or tilt away from the light." }
           : null;
         var gDetail = critical ? critical.detail : (V.Coach.detailFor ? V.Coach.detailFor(state) : "");
         var gTier = critical ? "critical" : (cue.tone === "warn" ? "warn" : (r >= rank(STATE.READY) ? "good" : "info"));
@@ -227,14 +227,14 @@
         var decision, reason;
         if (self.lostFrames >= ENGINE_CFG.regressLostFrames) {
           decision = DECISION.RESTART;
-          reason = "retinal view lost for " + self.lostFrames + " frames — restart acquisition";
+          reason = "retinal view lost for " + self.lostFrames + " frames: restart acquisition";
         } else if (step.shouldCapture) {
           // Auto-capture timing is owned by the validated FSM (READY sustained). Never loosened.
           decision = DECISION.CAPTURE;
           reason = "diagnostic-quality retina held steady";
         } else if (state === STATE.READY || (ready && !stable)) {
           decision = DECISION.WAIT;
-          reason = ready ? "quality reached — steadying before capture" : "hold steady";
+          reason = ready ? "quality reached: steadying before capture" : "hold steady";
         } else {
           decision = DECISION.CONTINUE;
           reason = failure ? failure.code : "guiding";

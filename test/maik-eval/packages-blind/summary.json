@@ -1,0 +1,984 @@
+[
+ {
+  "slug": "q01",
+  "file": "01-q01.json",
+  "question": "What is the first-line treatment for a first unprovoked tonic-clonic seizure in an adult, and when should treatment start?",
+  "cite2": 1,
+  "depth": "concise",
+  "tier": 1,
+  "matched": [],
+  "hasTreatment": false,
+  "treatmentDefault": null,
+  "hasProtocol": false,
+  "protocolTitle": "",
+  "protocolId": "",
+  "protocolLineCount": 0,
+  "protocolLines": [],
+  "refsDrug": [],
+  "refsStewardship": 0,
+  "retrievedCount": 0,
+  "retrievedSections": [],
+  "topicMatch": {
+   "matched": false,
+   "mode": "none",
+   "topic": "unprovoked tonic clonic seizure start",
+   "nearest": null
+  }
+ },
+ {
+  "slug": "q02",
+  "file": "02-q02.json",
+  "question": "A 65-year-old with COPD has a second exacerbation this year on LAMA/LABA, eosinophils 350. What next?",
+  "cite2": 1,
+  "depth": "concise",
+  "tier": 1,
+  "matched": [
+   {
+    "diseaseId": "COPD_EXACERBATION",
+    "name": "Acute COPD Exacerbation",
+    "sections": [
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.redFlag",
+     "harrison.redFlag",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "management.treatment",
+     "management.treatment",
+     "management.treatment",
+     "management.stewardship",
+     "management.stewardship"
+    ],
+    "knowledgeCount": 16,
+    "drugRefs": [],
+    "aliases": "copd aecopd"
+   }
+  ],
+  "hasTreatment": true,
+  "treatmentDefault": {
+   "line": "empiric",
+   "dosing": [
+    {
+     "drug": "amoxicillin-clavulanate",
+     "label": "Amoxicillin-clavulanate",
+     "dose": "875/125 mg",
+     "route": "Oral",
+     "freq": "every 12 hours",
+     "duration": "5 days",
+     "coverage": null,
+     "why": "Covers the three classic bacterial triggers (H. influenzae, S. pneumoniae, M. catarrhalis) when antibiotics are indicated by Anthonisen criteria, particularly sputum purulence."
+    }
+   ],
+   "steps": [],
+   "source": ""
+  },
+  "hasProtocol": true,
+  "protocolTitle": "COPD stable management (GOLD ABE)",
+  "protocolId": "copd-stable-management",
+  "protocolLineCount": 0,
+  "protocolLines": [],
+  "refsDrug": [
+   "amoxicillin-clavulanate",
+   "doxycycline",
+   "levofloxacin"
+  ],
+  "refsStewardship": 1,
+  "retrievedCount": 5,
+  "retrievedSections": [
+   "COPD_EXACERBATION#harrison.pearl",
+   "COPD_EXACERBATION#harrison.pearl",
+   "COPD_EXACERBATION#management.stewardship",
+   "COPD_EXACERBATION#management.stewardship",
+   "COPD_EXACERBATION#management.treatment"
+  ],
+  "topicMatch": {
+   "matched": true,
+   "topic": "copd exacerbation lama laba eosinophils next",
+   "grounded": "Acute COPD Exacerbation"
+  }
+ },
+ {
+  "slug": "q03",
+  "file": "03-q03.json",
+  "question": "How should apixaban be managed before and after a colonoscopy with polypectomy?",
+  "cite2": 1,
+  "depth": "concise",
+  "tier": 1,
+  "matched": [],
+  "hasTreatment": false,
+  "treatmentDefault": null,
+  "hasProtocol": false,
+  "protocolTitle": "",
+  "protocolId": "",
+  "protocolLineCount": 0,
+  "protocolLines": [],
+  "refsDrug": [],
+  "refsStewardship": 0,
+  "retrievedCount": 0,
+  "retrievedSections": [],
+  "topicMatch": {
+   "matched": false,
+   "mode": "none",
+   "topic": "apixaban managed colonoscopy polypectomy",
+   "nearest": null
+  }
+ },
+ {
+  "slug": "q04",
+  "file": "04-q04.json",
+  "question": "Empiric antibiotics for acute bacterial meningitis in a 60-year-old, with doses",
+  "cite2": 1,
+  "depth": "concise",
+  "tier": 1,
+  "matched": [
+   {
+    "diseaseId": "MENINGITIS",
+    "name": "Acute Bacterial Meningitis",
+    "sections": [
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "management.treatment",
+     "management.treatment",
+     "management.treatment",
+     "management.stewardship",
+     "management.stewardship"
+    ],
+    "knowledgeCount": 22,
+    "drugRefs": [],
+    "aliases": "meningitis meningococcal kernig nuchal photophobia"
+   }
+  ],
+  "hasTreatment": true,
+  "treatmentDefault": {
+   "line": "empiric",
+   "dosing": [
+    {
+     "drug": "ceftriaxone",
+     "label": "Ceftriaxone",
+     "dose": "2 g",
+     "route": "IV",
+     "freq": "every 12 hours",
+     "duration": "10-14 days (organism-dependent)",
+     "coverage": null,
+     "why": "Reliable CSF penetration and coverage of S. pneumoniae and N. meningitidis, the two dominant pathogens in community-acquired bacterial meningitis."
+    },
+    {
+     "drug": "vancomycin",
+     "label": "Vancomycin",
+     "dose": "15-20 mg/kg",
+     "route": "IV",
+     "freq": "every 8-12 hours (trough-guided)",
+     "duration": "10-14 days",
+     "coverage": null,
+     "why": "Added empirically to cover the possibility of ceftriaxone-resistant S. pneumoniae, given the high stakes of inadequate coverage in this disease."
+    },
+    {
+     "drug": "dexamethasone",
+     "label": "Dexamethasone (adjunctive)",
+     "dose": "10 mg",
+     "route": "IV",
+     "freq": "every 6 hours, given with or just before first antibiotic dose",
+     "duration": "4 days",
+     "coverage": null,
+     "why": "Adjunctive dexamethasone reduces mortality and neurological sequelae specifically in pneumococcal meningitis when given with or before the first antibiotic dose."
+    }
+   ],
+   "steps": [],
+   "source": ""
+  },
+  "hasProtocol": true,
+  "protocolTitle": "Acute bacterial meningitis (adult)",
+  "protocolId": "acute-bacterial-meningitis",
+  "protocolLineCount": 18,
+  "protocolLines": [
+   "Ceftriaxone: 2 g IV every 12 hours. Empirical backbone. Does not cover Listeria. Do not co-infuse with calcium-containing solutions.",
+   "Vancomycin: 15 to 20 mg/kg IV every 8 to 12 hours (individual doses usually capped at 2 g), target trough 15 to 20 mg/L. For possibly resistant pneumococci; stop if the isolate is cephalosporin-susceptible. Adjust to renal function and levels.",
+   "Amoxicillin or ampicillin: 2 g IV every 4 hours. Listeria cover; at least 21 days if Listeria is confirmed.",
+   "Dexamethasone: 10 mg IV every 6 hours for 4 days (0.15 mg/kg). First dose before or with the first antibiotic dose.",
+   "Meropenem: 2 g IV every 8 hours. Alternative (with vancomycin) for non-anaphylactic beta-lactam allergy or resistant gram-negative infection.",
+   "Ciprofloxacin (contact prophylaxis): 500 mg orally, single dose. Meningococcal close contacts."
+  ],
+  "refsDrug": [
+   "ceftriaxone",
+   "vancomycin",
+   "dexamethasone",
+   "ampicillin",
+   "meropenem"
+  ],
+  "refsStewardship": 1,
+  "retrievedCount": 8,
+  "retrievedSections": [
+   "MENINGITIS#management.stewardship",
+   "MENINGITIS#management.treatment",
+   "MENINGITIS#management.stewardship",
+   "MENINGITIS#management.treatment",
+   "MENINGITIS#management.treatment",
+   "MENINGITIS#harrison.pitfall",
+   "MENINGITIS#harrison.pearl",
+   "MENINGITIS#harrison.investigation"
+  ],
+  "topicMatch": {
+   "matched": true,
+   "topic": "antibiotics bacterial meningitis",
+   "grounded": "Acute Bacterial Meningitis"
+  }
+ },
+ {
+  "slug": "q05",
+  "file": "05-q05.json",
+  "question": "A 30-year-old woman with newly diagnosed Graves disease is planning pregnancy. Which treatment?",
+  "cite2": 1,
+  "depth": "concise",
+  "tier": 1,
+  "matched": [],
+  "hasTreatment": false,
+  "treatmentDefault": null,
+  "hasProtocol": false,
+  "protocolTitle": "",
+  "protocolId": "",
+  "protocolLineCount": 0,
+  "protocolLines": [],
+  "refsDrug": [],
+  "refsStewardship": 0,
+  "retrievedCount": 0,
+  "retrievedSections": [],
+  "topicMatch": {
+   "matched": false,
+   "mode": "none",
+   "topic": "newly diagnosed graves planning pregnancy",
+   "nearest": null
+  }
+ },
+ {
+  "slug": "q06",
+  "file": "06-q06.json",
+  "question": "SGLT2 inhibitor in type 2 diabetes with eGFR 25: benefit, limits and sick-day rules",
+  "cite2": 1,
+  "depth": "concise",
+  "tier": 1,
+  "matched": [
+   {
+    "diseaseId": "diabetes_mellitus",
+    "name": "Diabetes Mellitus",
+    "sections": [
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "management",
+     "management",
+     "management",
+     "management",
+     "management",
+     "management",
+     "management",
+     "management",
+     "management",
+     "management.investigation"
+    ],
+    "knowledgeCount": 26,
+    "drugRefs": [],
+    "aliases": ""
+   }
+  ],
+  "hasTreatment": false,
+  "treatmentDefault": null,
+  "hasProtocol": true,
+  "protocolTitle": "Gestational diabetes mellitus (GDM): India DIPSI pathway",
+  "protocolId": "gestational-diabetes",
+  "protocolLineCount": 24,
+  "protocolLines": [
+   "Human premix insulin 30/70: Start 4, 6 or 8 units SC 30 minutes before breakfast (PPBS 120 to 160, 160 to 200, above 200 mg/dL); adjust by 2 units every 3rd day; split with a pre-dinner dose if FBS is raised. MoHFW first-choice drug. Refer if more than 20 units/day. Use 40 IU/mL vials with 40 IU syringes.",
+   "Metformin: 500 mg orally twice daily with meals, titrate to maximum 2 g/day. Only from 20 weeks. Add insulin if targets not met. GI upset common.",
+   "Oral glucose (hypoglycaemia): 15 to 20 g glucose in water; repeat if still below 70 mg/dL after 15 minutes, then a snack. Women on insulin should keep glucose or sugar at home.",
+   "Dexamethasone (if preterm birth expected): 6 mg IM every 12 hours for 4 doses. 24 to 34 weeks. Expect hyperglycaemia for about 72 hours; increase monitoring and insulin.",
+   "Universal testing: at the first antenatal contact (as early as possible) and again at 24 to 28 weeks if the first test is negative, at least 4 weeks apart. If first seen after 28 weeks, test once at first contact.",
+   "Method: 75 g glucose dissolved in about 300 mL water, drunk within 5 to 10 minutes, whether fasting or not and irrespective of the last meal. Measure plasma glucose at 2 hours (plasma-calibrated glucometer acceptable). If she vomits within 30 minutes, repeat the next day."
+  ],
+  "refsDrug": [],
+  "refsStewardship": 0,
+  "retrievedCount": 0,
+  "retrievedSections": [],
+  "topicMatch": {
+   "matched": true,
+   "topic": "sglt2 inhibitor diabetes egfr benefit limits sick day rules",
+   "grounded": "Diabetes Mellitus"
+  }
+ },
+ {
+  "slug": "q07",
+  "file": "07-q07.json",
+  "question": "Management of acute upper GI bleed from varices in the first 24 hours",
+  "cite2": 1,
+  "depth": "concise",
+  "tier": 1,
+  "matched": [
+   {
+    "diseaseId": "peptic_ulcer",
+    "name": "Peptic ulcer disease / upper GI bleed",
+    "sections": [
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.differential",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "management",
+     "management.investigation",
+     "management.treatment",
+     "management",
+     "management.treatment"
+    ],
+    "knowledgeCount": 20,
+    "drugRefs": [],
+    "aliases": "melena melaena malena hematemesis haematemesis ugib coffee ground vomitus black stool tarry stool tarry stools"
+   }
+  ],
+  "hasTreatment": true,
+  "treatmentDefault": {
+   "line": "management",
+   "dosing": [
+    {
+     "drug": "omeprazole",
+     "label": "IV PPI (high-risk stigmata post-endoscopy)",
+     "dose": "80 mg IV bolus, then 8 mg/hour infusion for 72 h",
+     "route": "IV",
+     "freq": "bolus then continuous infusion",
+     "duration": null,
+     "coverage": null,
+     "why": "Raises intragastric pH to stabilise clot and reduce rebleeding after endoscopic haemostasis of high-risk stigmata."
+    },
+    {
+     "drug": "omeprazole",
+     "label": "Oral PPI (continuation / healing)",
+     "dose": "20–40 mg PO once daily",
+     "route": "PO",
+     "freq": "once daily",
+     "duration": null,
+     "coverage": null,
+     "why": "Continued acid suppression heals the ulcer; step down from IV once oral intake resumes and re-bleeding risk falls."
+    },
+    {
+     "drug": "packed red blood cells",
+     "label": "Transfusion (restrictive threshold)",
+     "dose": "transfuse to a restrictive target (Hb ~70 g/L)",
+     "route": "IV",
+     "freq": "as needed to threshold",
+     "duration": null,
+     "coverage": null,
+     "why": "Restrictive transfusion improves outcomes in acute upper-GI bleeding except in significant cardiovascular disease."
+    }
+   ],
+   "steps": [
+    "Active bleed: resuscitate (IV access, fluids/blood, transfuse to Hb ~70 g/L threshold); correct coagulopathy.",
+    "Urgent endoscopy (within 24 h) for haemostasis; IV PPI infusion for high-risk stigmata.",
+    "Test and treat H. pylori; stop NSAIDs; continue PPI.",
+    "Repeat endoscopy/IR embolisation or surgery for rebleeding.",
+    "Risk score (Glasgow-Blatchford/Rockall) guides admission and timing."
+   ],
+   "source": ""
+  },
+  "hasProtocol": false,
+  "protocolTitle": "",
+  "protocolId": "",
+  "protocolLineCount": 0,
+  "protocolLines": [],
+  "refsDrug": [
+   "omeprazole",
+   "packed red blood cells",
+   "amoxicillin",
+   "clarithromycin"
+  ],
+  "refsStewardship": 0,
+  "retrievedCount": 7,
+  "retrievedSections": [
+   "peptic_ulcer#management.treatment",
+   "peptic_ulcer#management.treatment",
+   "peptic_ulcer#management",
+   "peptic_ulcer#management",
+   "peptic_ulcer#management.investigation",
+   "peptic_ulcer#harrison.investigation",
+   "peptic_ulcer#harrison.pitfall"
+  ],
+  "topicMatch": {
+   "matched": true,
+   "topic": "upper gi bleed varices hours",
+   "grounded": "Peptic ulcer disease / upper GI bleed"
+  }
+ },
+ {
+  "slug": "q08",
+  "file": "08-q08.json",
+  "question": "Sepsis with atrial fibrillation at 150 per minute, BP 85/50. How do you control the rate?",
+  "cite2": 1,
+  "depth": "concise",
+  "tier": 1,
+  "matched": [
+   {
+    "diseaseId": "atrial_fib",
+    "name": "Atrial fibrillation / arrhythmia",
+    "sections": [
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "management",
+     "management.investigation",
+     "management.treatment",
+     "management"
+    ],
+    "knowledgeCount": 15,
+    "drugRefs": [],
+    "aliases": "af afib rvr palpitations arrhythmia fibrillation"
+   }
+  ],
+  "hasTreatment": true,
+  "treatmentDefault": {
+   "line": "management",
+   "dosing": [
+    {
+     "drug": "metoprolol",
+     "label": "Beta-blocker rate control",
+     "dose": "25–100 mg orally twice daily (or IV 2.5–5 mg over 2 min, repeat to max 15 mg)",
+     "route": "oral / IV",
+     "freq": "regular; IV titrated for acute control",
+     "duration": null,
+     "coverage": null,
+     "why": "First-line rate control in stable AF; slows AV-nodal conduction. Avoid in decompensated heart failure or hypotension."
+    },
+    {
+     "drug": "diltiazem",
+     "label": "Non-dihydropyridine calcium-channel blocker (rate control)",
+     "dose": "120–360 mg/day orally (or IV 0.25 mg/kg over 2 min)",
+     "route": "oral / IV",
+     "freq": "regular; IV for acute control",
+     "duration": null,
+     "coverage": null,
+     "why": "Alternative rate control when beta-blockers are contraindicated. Avoid in HFrEF (as with verapamil)."
+    },
+    {
+     "drug": "digoxin",
+     "label": "Digoxin rate control (HF/hypotension)",
+     "dose": "loading ~500 mcg then 250 mcg at intervals (total ~0.75–1.5 mg/24 h), then 62.5–250 mcg/day",
+     "route": "oral / IV",
+     "freq": "loading then once daily maintenance",
+     "duration": null,
+     "coverage": null,
+     "why": "Preferred rate-control agent when there is heart failure or hypotension; less effective on exertional rates. Adjust for renal function."
+    },
+    {
+     "drug": "apixaban",
+     "label": "DOAC for stroke prevention",
+     "dose": "5 mg twice daily (2.5 mg twice daily if ≥2 of: age ≥80, weight ≤60 kg, creatinine ≥133 µmol/L)",
+     "route": "oral",
+     "freq": "twice daily",
+     "duration": null,
+     "coverage": null,
+     "why": "Stroke prevention guided by CHA2DS2-VASc; DOACs preferred over warfarin except in mechanical valves/moderate–severe mitral stenosis."
+    }
+   ],
+   "steps": [
+    "Unstable (shock, ischaemia, pulmonary oedema): emergency synchronised DC cardioversion.",
+    "Stable: rate control with a beta-blocker or diltiazem/verapamil (digoxin if HF/hypotension).",
+    "Rhythm control (drug/electrical cardioversion) for selected/recent-onset; consider early rhythm control within 12 months of diagnosis in higher-risk patients (EAST-AFNET 4); early cardioversion without prior anticoagulation or TOE only when AF has lasted under 24 hours (ESC 2024).",
+    "Anticoagulate by stroke risk, DOAC preferred: ESC 2024 uses CHA2DS2-VA (sex removed), anticoagulating at 2 or more and considering it at 1; ACC/AHA 2023 still uses CHA2DS2-VASc.",
+    "Identify/treat triggers: sepsis, thyroid, electrolytes, alcohol, ischaemia."
+   ],
+   "source": ""
+  },
+  "hasProtocol": true,
+  "protocolTitle": "Atrial fibrillation: rapid ventricular rate, rhythm control and anticoagulation",
+  "protocolId": "atrial-fibrillation",
+  "protocolLineCount": 17,
+  "protocolLines": [
+   "Metoprolol: 2.5 to 5 mg IV bolus over 2 minutes, repeat up to 4 doses; oral metoprolol tartrate 25 to 100 mg twice daily. Avoid in decompensated HF, severe asthma, hypotension.",
+   "Esmolol: 500 mcg/kg IV over 1 minute, then 50 to 300 mcg/kg/min infusion. Short-acting; useful in critically ill or peri-operative patients.",
+   "Diltiazem: 0.25 mg/kg IV over 5 minutes, then 5 to 15 mg/h infusion; oral 60 mg three times daily up to 360 mg/day (modified release once daily). Only if LVEF above 40%. Hypotension.",
+   "Verapamil: 2.5 to 10 mg IV over 5 minutes; oral 40 mg twice daily up to 480 mg/day. Only if LVEF above 40%. Interacts with dabigatran and digoxin.",
+   "Digoxin: 0.5 mg IV bolus, total 0.75 to 1.5 mg over 24 hours in divided doses; oral maintenance 62.5 to 250 mcg once daily. Reduce in CKD and elderly. Slow onset; useful in HF and low BP.",
+   "Amiodarone: 300 mg IV in 250 mL 5% glucose over 30 to 60 minutes, then 900 to 1200 mg IV over 24 hours (central line preferred); oral 200 mg three times daily for about 4 weeks then 200 mg daily. Rate or rhythm control in HF or haemodynamic instability. Can cardiovert, so consider stroke risk. Thyroid, liver, lung toxicity long term."
+  ],
+  "refsDrug": [
+   "metoprolol",
+   "diltiazem",
+   "digoxin",
+   "apixaban"
+  ],
+  "refsStewardship": 0,
+  "retrievedCount": 5,
+  "retrievedSections": [
+   "atrial_fib#management",
+   "atrial_fib#management.treatment",
+   "atrial_fib#management",
+   "atrial_fib#harrison.pathophysiology",
+   "atrial_fib#harrison.differential"
+  ],
+  "topicMatch": {
+   "matched": true,
+   "topic": "sepsis atrial fibrillation minute bp control rate",
+   "grounded": "Atrial fibrillation / arrhythmia"
+  }
+ },
+ {
+  "slug": "q09",
+  "file": "09-q09.json",
+  "question": "When should steroids be given in severe community-acquired pneumonia, and at what dose?",
+  "cite2": 1,
+  "depth": "concise",
+  "tier": 1,
+  "matched": [
+   {
+    "diseaseId": "SEVERE_CAP",
+    "name": "Severe Community Acquired Pneumonia",
+    "sections": [
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "management.treatment",
+     "management.treatment",
+     "management.treatment",
+     "management.stewardship",
+     "management.stewardship"
+    ],
+    "knowledgeCount": 20,
+    "drugRefs": [],
+    "aliases": ""
+   }
+  ],
+  "hasTreatment": true,
+  "treatmentDefault": {
+   "line": "empiric",
+   "dosing": [
+    {
+     "drug": "ceftriaxone",
+     "label": "Ceftriaxone",
+     "dose": "2 g",
+     "route": "IV",
+     "freq": "once daily",
+     "duration": "7-10 days (step down to oral when stable)",
+     "coverage": null,
+     "why": "Ceftriaxone provides reliable coverage for S. pneumoniae and H. influenzae, the core typical pathogens, with good CNS and tissue penetration appropriate for severe disease."
+    },
+    {
+     "drug": "azithromycin",
+     "label": "Azithromycin",
+     "dose": "500 mg",
+     "route": "IV/Oral",
+     "freq": "once daily",
+     "duration": "5 days (can switch to oral)",
+     "coverage": null,
+     "why": "Added for atypical and Legionella coverage, which is essential in severe CAP given the disproportionate contribution of Legionella to severe and fatal presentations."
+    }
+   ],
+   "steps": [],
+   "source": ""
+  },
+  "hasProtocol": true,
+  "protocolTitle": "Community-acquired pneumonia (adult)",
+  "protocolId": "community-acquired-pneumonia",
+  "protocolLineCount": 20,
+  "protocolLines": [
+   "Amoxicillin-clavulanate: 625 mg orally three times daily or 1 g twice daily; 1.2 g IV every 8 hours. ICMR preferred outpatient agent. Reduce dose if eGFR below 30 mL/min.",
+   "Cefuroxime / cefpodoxime: Cefuroxime 500 mg orally twice daily (1.5 g IV twice daily); cefpodoxime 200 mg orally twice daily. Outpatient alternatives.",
+   "Azithromycin: 500 mg orally or IV once daily. Atypical cover in combination; check QTc.",
+   "Clarithromycin: 500 mg orally twice daily. Alternative macrolide; drug interactions.",
+   "Doxycycline: 100 mg orally twice daily. Alternative to macrolide in combination; also covers scrub typhus and leptospirosis. Avoid in pregnancy.",
+   "Ceftriaxone: 2 g IV once daily (IDSA/ATS range 1 to 2 g daily). Ward and ICU backbone. Cefotaxime 2 g IV every 8 hours is an alternative."
+  ],
+  "refsDrug": [
+   "ceftriaxone",
+   "azithromycin",
+   "levofloxacin",
+   "piperacillin-tazobactam + azithromycin"
+  ],
+  "refsStewardship": 1,
+  "retrievedCount": 8,
+  "retrievedSections": [
+   "SEVERE_CAP#management.treatment",
+   "CAP#management.treatment",
+   "CAP#management.stewardship",
+   "CAP#management.stewardship",
+   "CAP#management.treatment",
+   "CAP#management.treatment",
+   "SEVERE_CAP#management.stewardship",
+   "SEVERE_CAP#management.stewardship"
+  ],
+  "topicMatch": {
+   "matched": true,
+   "topic": "steroids given community acquired pneumonia",
+   "grounded": "Severe Community Acquired Pneumonia"
+  }
+ },
+ {
+  "slug": "q10",
+  "file": "10-q10.json",
+  "question": "Iron deficiency anaemia in the third trimester, Hb 7.8. Oral or IV iron, and how much?",
+  "cite2": 1,
+  "depth": "concise",
+  "tier": 1,
+  "matched": [
+   {
+    "diseaseId": "iron_deficiency_anemia",
+    "name": "Iron Deficiency Anemia",
+    "sections": [
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "management",
+     "management",
+     "management",
+     "management",
+     "management",
+     "management",
+     "management",
+     "management",
+     "management.investigation"
+    ],
+    "knowledgeCount": 26,
+    "drugRefs": [],
+    "aliases": ""
+   }
+  ],
+  "hasTreatment": false,
+  "treatmentDefault": null,
+  "hasProtocol": true,
+  "protocolTitle": "Iron deficiency anaemia (adult)",
+  "protocolId": "iron-deficiency-anaemia",
+  "protocolLineCount": 16,
+  "protocolLines": [
+   "Ferrous sulfate: 200 mg tablet (65 mg elemental iron) orally once daily or on alternate days. Continue about 3 months after Hb normalises.",
+   "Ferric carboxymaltose: 20 mg/kg IV per infusion, maximum 1000 mg, over at least 15 minutes; may repeat after 7 days. Monitor phosphate with repeated doses. Avoid in first trimester and during bacteraemia.",
+   "Iron sucrose: 200 mg IV over 30 minutes per dose, up to 3 times a week, until the total deficit is replaced. Needs multiple visits.",
+   "Albendazole: 400 mg orally, single dose. Deworming where hookworm is endemic.",
+   "Anaemia: Hb below 13 g/dL in men and below 12 g/dL in non-pregnant women. Confirm iron deficiency with iron studies before investigating the cause.",
+   "Serum ferritin is the single most useful test: below 15 micrograms/L is highly specific; below 30 generally indicates iron deficiency; AGA uses a cut-off of 45 ng/mL for better sensitivity."
+  ],
+  "refsDrug": [],
+  "refsStewardship": 0,
+  "retrievedCount": 8,
+  "retrievedSections": [
+   "iron_deficiency_anemia#harrison.pathophysiology",
+   "iron_deficiency_anemia#management",
+   "iron_deficiency_anemia#management",
+   "iron_deficiency_anemia#management",
+   "iron_deficiency_anemia#management",
+   "iron_deficiency_anemia#harrison.investigation",
+   "iron_deficiency_anemia#harrison.pearl",
+   "iron_deficiency_and_microcytic_anaemias#harrison.differential"
+  ],
+  "topicMatch": {
+   "matched": true,
+   "topic": "iron anaemia trimester iron",
+   "grounded": "Iron Deficiency Anemia"
+  }
+ },
+ {
+  "slug": "q11",
+  "file": "11-q11.json",
+  "question": "Vitamin B12 deficiency with neurological symptoms: dose and schedule",
+  "cite2": 1,
+  "depth": "concise",
+  "tier": 1,
+  "matched": [
+   {
+    "diseaseId": "vitamin_b12_deficiency",
+    "name": "Vitamin B12 deficiency",
+    "sections": [
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "management",
+     "management",
+     "management",
+     "management",
+     "management",
+     "management",
+     "management"
+    ],
+    "knowledgeCount": 20,
+    "drugRefs": [],
+    "aliases": ""
+   }
+  ],
+  "hasTreatment": false,
+  "treatmentDefault": null,
+  "hasProtocol": true,
+  "protocolTitle": "Vitamin B12 and folate deficiency (adult)",
+  "protocolId": "vitamin-b12-and-folate-deficiency",
+  "protocolLineCount": 13,
+  "protocolLines": [
+   "Hydroxocobalamin: 1 mg IM three times weekly for 2 weeks, then 1 mg every 3 months; with neurological involvement 1 mg IM on alternate days until no further improvement, then 1 mg every 2 months. Lifelong in autoimmune gastritis, total gastrectomy or terminal ileal resection.",
+   "Cyanocobalamin (oral): 1 mg orally daily for malabsorption or in pregnancy and breastfeeding; 50 to 150 micrograms daily can suffice for purely dietary deficiency. Increase to the maximum licensed dose or switch to IM if response is poor.",
+   "Folic acid (treatment): 5 mg orally daily for 4 months; if the cause persists, 5 mg every 1 to 7 days. Only when B12 is replete or being replaced.",
+   "Folic acid (neural tube defect prevention): 400 micrograms orally daily from before conception to 12 weeks; 5 mg daily if high risk. High risk: previous NTD, diabetes, antiepileptic drugs, BMI 30 or more, sickle cell disease, malabsorption.",
+   "Offer testing when at least 1 symptom or sign and at least 1 risk factor are present; use judgement if there is a symptom but no risk factor (NICE NG239).",
+   "Total B12 below 180 ng/L (133 pmol/L) or active B12 (holotranscobalamin) below 25 pmol/L confirms deficiency; 180 to 350 ng/L (133 to 258 pmol/L) or 25 to 70 pmol/L is indeterminate (NICE). Use local laboratory cut-offs where they differ."
+  ],
+  "refsDrug": [],
+  "refsStewardship": 0,
+  "retrievedCount": 8,
+  "retrievedSections": [
+   "vitamin_b12_deficiency#management",
+   "vitamin_b12_deficiency#management",
+   "vitamin_b12_deficiency#management",
+   "vitamin_b12_deficiency#management",
+   "vitamin_b12_deficiency#management",
+   "vitamin_b12_deficiency#management",
+   "vitamin_b12_deficiency#management",
+   "vitamin_b12_deficiency#harrison.pitfall"
+  ],
+  "topicMatch": {
+   "matched": true,
+   "topic": "vitamin b12 neurological schedule",
+   "grounded": "Vitamin B12 deficiency"
+  }
+ },
+ {
+  "slug": "q12",
+  "file": "12-q12.json",
+  "question": "How long should dual antiplatelet therapy continue after a drug-eluting stent for NSTEMI in a patient with high bleeding risk?",
+  "cite2": 1,
+  "depth": "concise",
+  "tier": 1,
+  "matched": [
+   {
+    "diseaseId": "acs",
+    "name": "Acute coronary syndrome",
+    "sections": [
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "management",
+     "management.investigation",
+     "management.treatment",
+     "management"
+    ],
+    "knowledgeCount": 20,
+    "drugRefs": [],
+    "aliases": "mi stemi nstemi angina acs coronary infarction heart attack heartattack"
+   }
+  ],
+  "hasTreatment": true,
+  "treatmentDefault": {
+   "line": "management",
+   "dosing": [
+    {
+     "drug": "aspirin",
+     "label": "Loading + maintenance antiplatelet",
+     "dose": "300 mg loading, then 75 mg maintenance",
+     "route": "PO",
+     "freq": "loading once, then once daily",
+     "duration": null,
+     "coverage": null,
+     "why": "Immediate antiplatelet: reduces thrombus propagation; give as soon as ACS suspected."
+    },
+    {
+     "drug": "ticagrelor",
+     "label": "P2Y12 inhibitor (preferred)",
+     "dose": "180 mg loading, then 90 mg",
+     "route": "PO",
+     "freq": "loading once, then twice daily",
+     "duration": "12 months (dual antiplatelet therapy)",
+     "coverage": null,
+     "why": "Second antiplatelet for dual antiplatelet therapy; more potent than clopidogrel in ACS."
+    },
+    {
+     "drug": "clopidogrel",
+     "label": "P2Y12 inhibitor (alternative)",
+     "dose": "300–600 mg loading, then 75 mg",
+     "route": "PO",
+     "freq": "loading once, then once daily",
+     "duration": "up to 12 months",
+     "coverage": null,
+     "why": "Alternative P2Y12 inhibitor where ticagrelor is contraindicated (e.g. high bleeding risk, on anticoagulation)."
+    },
+    {
+     "drug": "fondaparinux",
+     "label": "Anticoagulation (NSTE-ACS)",
+     "dose": "2.5 mg",
+     "route": "SC",
+     "freq": "once daily",
+     "duration": null,
+     "coverage": null,
+     "why": "Anticoagulation in NSTE-ACS pending angiography; favourable bleeding profile."
+    },
+    {
+     "drug": "enoxaparin",
+     "label": "LMWH anticoagulation (alternative)",
+     "dose": "1 mg/kg",
+     "route": "SC",
+     "freq": "twice daily",
+     "duration": null,
+     "coverage": null,
+     "why": "Alternative parenteral anticoagulant; dose-reduce in renal impairment."
+    },
+    {
+     "drug": "atorvastatin",
+     "label": "High-intensity statin",
+     "dose": "80 mg",
+     "route": "PO",
+     "freq": "once daily",
+     "duration": null,
+     "coverage": null,
+     "why": "High-intensity statin started early for plaque stabilisation and secondary prevention."
+    },
+    {
+     "drug": "bisoprolol",
+     "label": "Beta-blocker",
+     "dose": "2.5–10 mg",
+     "route": "PO",
+     "freq": "once daily",
+     "duration": null,
+     "coverage": null,
+     "why": "Reduces myocardial oxygen demand and reinfarction; start once haemodynamically stable and no acute heart failure."
+    },
+    {
+     "drug": "ramipril",
+     "label": "ACE inhibitor",
+     "dose": "2.5–10 mg",
+     "route": "PO",
+     "freq": "once daily",
+     "duration": null,
+     "coverage": null,
+     "why": "ACE inhibitor for LV remodelling and secondary prevention, titrated as tolerated."
+    }
+   ],
+   "steps": [
+    "Aspirin 300 mg + a second antiplatelet (ticagrelor/clopidogrel); analgesia, oxygen only if hypoxic.",
+    "STEMI: primary PCI (or thrombolysis if PCI unavailable); time-critical.",
+    "NSTE-ACS: anticoagulate (e.g. fondaparinux/LMWH) and risk-stratify (GRACE) for early angiography.",
+    "Start high-intensity statin, beta-blocker and ACE-inhibitor as tolerated; add a non-statin agent (ezetimibe, a PCSK9 inhibitor, inclisiran or bempedoic acid) if LDL cholesterol stays at 70 mg/dL (1.8 mmol/L) or more on the maximum tolerated statin, and recheck lipids 4 to 8 weeks after any change (2025 ACC/AHA).",
+    "Continuous monitoring; treat arrhythmia/heart failure.",
+    "Aim for complete revascularisation of significant non-culprit disease in both STEMI and NSTE-ACS, and continue dual antiplatelet therapy for at least 12 months unless bleeding risk is high, when shorter or de-escalated strategies apply (2025 ACC/AHA)."
+   ],
+   "source": ""
+  },
+  "hasProtocol": true,
+  "protocolTitle": "Non-ST-elevation acute coronary syndrome (NSTEMI and unstable angina)",
+  "protocolId": "nste-acs",
+  "protocolLineCount": 17,
+  "protocolLines": [
+   "Aspirin: 150 to 300 mg orally loading, then 75 to 100 mg once daily",
+   "Prasugrel: 60 mg orally loading at PCI, then 10 mg once daily; 5 mg daily if 75 years or older or weight under 60 kg. Contraindicated after previous stroke or TIA.",
+   "Ticagrelor: 180 mg orally loading, then 90 mg twice daily. Dyspnoea is common and usually benign. Avoid after intracranial haemorrhage.",
+   "Clopidogrel: 300 to 600 mg orally loading, then 75 mg once daily. For patients on oral anticoagulation or when potent agents are contraindicated.",
+   "Fondaparinux: 2.5 mg SC once daily. Preferred when angiography is not expected within 24 hours. Give a full UFH bolus at PCI. Contraindicated if eGFR below 20.",
+   "Enoxaparin: 1 mg/kg SC every 12 hours. eGFR 15 to 29: 1 mg/kg once daily; avoid below 15."
+  ],
+  "refsDrug": [
+   "aspirin",
+   "ticagrelor",
+   "clopidogrel",
+   "fondaparinux",
+   "enoxaparin",
+   "atorvastatin",
+   "bisoprolol",
+   "ramipril"
+  ],
+  "refsStewardship": 0,
+  "retrievedCount": 0,
+  "retrievedSections": [],
+  "topicMatch": {
+   "matched": true,
+   "topic": "long dual antiplatelet continue eluting stent nstemi high bleeding risk",
+   "grounded": "Acute coronary syndrome"
+  }
+ }
+]

@@ -1,6 +1,7 @@
 {
   "id": "mdr_tuberculosis",
   "name": "Multidrug-resistant tuberculosis",
+  "hyTerms": ["isoniazid and rifampicin","rpoB mutations","katG","inhA","rifampicin resistance","pre-XDR","extensively drug-resistant tuberculosis","cartridge-based nucleic acid amplification","line-probe assays","bedaquiline","linezolid","pretomanid","later-generation fluoroquinolone","BPaLM","QT prolongation","peripheral neuropathy","Airborne infection control","directly observed","Mycobacterium tuberculosis","NTEP","Culture-conversion monitoring","HIV testing","phenotypic drug-susceptibility testing","Culture-based monitoring"],
   "aliases": [
     "MDR-TB",
     "drug-resistant TB",
@@ -60,11 +61,13 @@
     ],
     "references": [
       "Harrison's Principles of Internal Medicine, 22e",
-      "WHO/NTEP guidelines"
+      "WHO/NTEP guidelines",
+      "WHO consolidated guidelines on tuberculosis, Module 4: treatment and care, April 2025 update (BDLLfxC and modified 9-month regimens)"
     ],
     "crossLinks": [],
     "management": [
       "All-oral, shorter, susceptibility-guided regimen built around bedaquiline with companion agents such as pretomanid, linezolid and a later-generation fluoroquinolone (BPaLM)",
+      "WHO guidance from April 2025 adds a 6-month all-oral regimen of bedaquiline, delamanid, linezolid, levofloxacin and clofazimine (BDLLfxC) for MDR or rifampicin-resistant disease with or without fluoroquinolone resistance, and modified 9-month all-oral regimens when fluoroquinolone resistance has been excluded",
       "Tailor the regimen to line-probe and phenotypic drug-susceptibility results, substituting agents as resistance broadens",
       "Deliver treatment with programmatic or directly observed support and adherence measures to prevent amplification of resistance",
       "Baseline and serial toxicity monitoring: ECG for QT prolongation, full blood count for linezolid myelosuppression, visual acuity, and liver and renal function",
@@ -112,6 +115,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of multidrug-resistant tuberculosis."
+    },
+    {
+      "id": "mdr_tuberculosis-pulmonary-tuberculosis-total-management-who-2025-ntep",
+      "title": "Pulmonary Tuberculosis Total Management (WHO 2025 / NTEP)",
+      "page": "/kb/pathways/pulmonary-tuberculosis-total-management-who-2025-ntep.html"
     }
   ],
   "tables": [
@@ -159,11 +167,6 @@
       "id": "c1",
       "label": "Harrison's Principles of Internal Medicine / WHO / India NTEP",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 168-2",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [

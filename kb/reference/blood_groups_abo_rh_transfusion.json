@@ -1,6 +1,7 @@
 {
   "id": "blood_groups_abo_rh_transfusion",
   "name": "Blood Groups and Transfusion: ABO, Rh and Reactions",
+  "hyTerms": ["natural antibodies","agglutinating mismatches","D negative","crossmatched serums","O cells","AB plasma","Dopplers","TRALI","TACO","Forward reverse","IAT","Kleihauer","MCA Doppler","Rh","HDN ABO","severity and DAT","pressure and diuretics"],
   "aliases": [
     "O universal red cells",
     "RhD negative mothers",
@@ -35,5 +36,16 @@
       "Kleihauer with MCA Doppler",
       "Vefiy tags with vitals"
     ]
-  }
+  },
+  "figures": [
+    {
+      "id": "blood-groups-abo-rh-transfusion-fig1",
+      "type": "image",
+      "title": "ABO RhD Transfusion Chart",
+      "src": "v1/kb/media/blood-groups-abo-rh-transfusion-fig1.webp",
+      "alt": "Reference chart with Coombs test diagrams, ABO RhD agglutination grid and donor rules",
+      "caption": "Transfusion chart of Coombs tests and ABO grouping. Illustration: StewardMD original.",
+      "ar": 1.3405
+    }
+  ]
 }

@@ -1,6 +1,7 @@
 {
   "id": "acute_angle_closure_glaucoma",
   "name": "Acute angle-closure glaucoma",
+  "hyTerms": ["shallow anterior chamber","short axial length","pupillary block","trabecular meshwork","intraocular pressure","corneal endothelium","ciliary","hazy oedematous cornea","fixed mid-dilated oval pupil","stony hard","hypermetropic","laser peripheral iridotomy","prophylactic iridotomy","Gonioscopy","Applanation","glaucomatous cupping","acetazolamide","mannitol","pilocarpine","Topical corticosteroids","prostaglandin analogue","Acute anterior uveitis"],
   "aliases": [
     "AACG",
     "acute angle closure",
@@ -42,7 +43,7 @@
       "Anterior segment OCT or ultrasound biomicroscopy to document angle configuration"
     ],
     "redFlags": [
-      "Sight-threatening ophthalmic emergency — irreversible optic nerve damage can occur within hours of sustained high pressure",
+      "Sight-threatening ophthalmic emergency: irreversible optic nerve damage can occur within hours of sustained high pressure",
       "Stony-hard eye with a fixed mid-dilated pupil and corneal haze requires immediate ophthalmology referral",
       "Systemic nausea and vomiting can mask the ocular origin and delay treatment",
       "Failure of the fellow eye to receive prophylactic iridotomy risks a subsequent contralateral attack"
@@ -56,7 +57,8 @@
     ],
     "references": [
       "Parsons' Diseases of the Eye",
-      "Kanski's Clinical Ophthalmology"
+      "Kanski's Clinical Ophthalmology",
+      "Azuara-Blanco A, et al. Effectiveness of early lens extraction for the treatment of primary angle-closure glaucoma (EAGLE): a randomised controlled trial. Lancet 2016;388(10052):1389-1397"
     ],
     "crossLinks": [],
     "management": [
@@ -64,7 +66,7 @@
       "Topical pilocarpine as a miotic to constrict the pupil and break the pupillary block once pressure begins to fall",
       "Topical corticosteroids to reduce the associated intraocular inflammation",
       "Analgesia and antiemetics for the pain and vomiting that accompany the attack",
-      "Definitive laser peripheral iridotomy once the cornea clears, with lens extraction as an alternative definitive option",
+      "Definitive laser peripheral iridotomy once the cornea clears; in people aged 50 or more with primary angle closure and high pressure or angle-closure glaucoma, early clear lens extraction gave better pressure control, fewer additional glaucoma operations and better quality of life than iridotomy (EAGLE trial), so lens extraction is a reasonable first-line definitive option when a surgeon judges it safe",
       "Prophylactic laser peripheral iridotomy to the anatomically at-risk fellow eye",
       "Urgent ophthalmology referral, with ongoing intraocular pressure and optic disc monitoring"
     ]
@@ -107,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of acute angle-closure glaucoma."
+    },
+    {
+      "id": "acute_angle_closure_glaucoma-acute-angle-closure-glaucoma-aacg-total-management-aao-egs",
+      "title": "Acute Angle-Closure Glaucoma (AACG) Total Management (AAO / EGS)",
+      "page": "/kb/pathways/acute-angle-closure-glaucoma-aacg-total-management-aao-egs.html"
     }
   ],
   "tables": [
@@ -278,7 +285,7 @@
               "text": "Definitive treatment once the cornea clears"
             },
             {
-              "text": "Lens extraction as an alternative definitive option"
+              "text": "Early clear lens extraction is a reasonable first-line alternative at age 50 or more (EAGLE trial)"
             }
           ],
           "cite": "c1"
@@ -440,6 +447,26 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "acute-angle-closure-glaucoma-fig1",
+      "type": "image",
+      "title": "Acute Angle-Closure Glaucoma Mechanisms",
+      "src": "v1/kb/media/acute-angle-closure-glaucoma-fig1.webp",
+      "alt": "Anatomical cross section of the anterior ocular segment demonstrating pupillary block leading to iris bombe and obstruction of the trabecular meshwork in closed angle glaucoma.",
+      "caption": "Cross section of anterior eye showing pupillary block, iris bombe, and closed angle. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "acute-angle-closure-glaucoma-fig2",
+      "type": "image",
+      "title": "Acute Angle Closure Glaucoma",
+      "src": "v1/kb/media/acute-angle-closure-glaucoma-fig2.webp",
+      "alt": "Slit lamp photo of red eye with hazy cornea, mid dilated pupil and injected conjunctiva",
+      "caption": "Slit lamp eye showing corneal oedema and mid-dilated pupil. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

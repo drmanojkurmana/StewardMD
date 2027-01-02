@@ -1,6 +1,7 @@
 {
   "id": "meconium_ileus",
   "name": "Meconium ileus",
+  "hyTerms": ["CFTR chloride channel","soap-bubble","ground-glass appearance","microcolon","bilious vomiting","failure to pass meconium","volvulus","meconium peritonitis","dystrophic calcification","cystic fibrosis","Sweat chloride testing","CFTR mutation analysis","gastrograffin-type","N-acetylcysteine","Hirschsprung disease","Meconium plug syndrome","small left colon syndrome","Anorectal malformation","immunoreactive trypsinogen","enterotomy and irrigation"],
   "aliases": [
     "neonatal meconium obstruction",
     "inspissated meconium obstruction",
@@ -109,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of meconium ileus."
+    },
+    {
+      "id": "meconium_ileus-meconium-ileus-total-management-espghan-cff-apsa-paediatric-surgery",
+      "title": "Meconium Ileus Total Management (ESPGHAN / CFF / APSA Paediatric Surgery)",
+      "page": "/kb/pathways/meconium-ileus-total-management-espghan-cff-apsa-paediatric-surgery.html"
     }
   ],
   "tables": [
@@ -429,6 +435,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "meconium-ileus-fig1",
+      "type": "image",
+      "title": "Meconium Ileus Film",
+      "src": "v1/kb/media/meconium-ileus-fig1.webp",
+      "alt": "Neonatal abdominal film showing dilated loops without air fluid levels and bubbly meconium",
+      "caption": "Abdominal film showing dilated loops and bubbly meconium. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

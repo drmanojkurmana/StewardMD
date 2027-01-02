@@ -32,24 +32,36 @@ function loadWard(opts) {
 const tick = () => new Promise((r) => setTimeout(r, 20));
 
 // ---- BUG-MU06X41N-V874: the ICD search the ward already calls --------------------------------------
-test("BUG-MU06X41N-V874: /api/icd/search accepts the Origin wardsynq.com's worker forwards, and still refuses others", async () => {
-  const { onRequest } = await import("../functions/api/icd/[[path]].js");
-  const call = async (origin) => {
-    let queried = false;
-    const env = { ICD_DB: { prepare() { queried = true; throw new Error("stub"); } } };
-    const request = new Request("https://stewardmd.in/api/icd/search?q=diabetes", { headers: { Origin: origin } });
-    const res = await onRequest({ request, env, params: { path: ["search"] } });
-    return { queried, body: await res.json() };
-  };
-  assert.equal((await call("https://wardsynq.com")).queried, true, "wardsynq.com was refused before the lookup ran");
-  const evil = await call("https://evil.example");
-  assert.equal(evil.queried, false);
-  assert.equal(evil.body.error, "unavailable");
+// Since the 2026-12-21 security change an Origin opens nothing (any client can write one): the caller's own sign-in does.
+// The staff side of the ICD door is test/wardsynq-icd-signin.test.mjs.
+test("BUG-MU06X41N-V874: an Origin alone, even wardsynq.com's, opens neither the ICD nor the scheme search", async () => {
+  for (const [route, db] of [["icd", "ICD_DB"], ["schemes", "GOVSCHEMES_DB"]]) {
+    const { onRequest } = await import(`../functions/api/${route}/[[path]].js`);
+    for (const origin of ["https://wardsynq.com", "https://evil.example"]) {
+      let queried = false;
+      const request = new Request(`https://stewardmd.in/api/${route}/search?q=diabetes`, { headers: { Origin: origin } });
+      const res = await onRequest({ request, env: { [db]: { prepare() { queried = true; throw new Error("stub"); } } }, params: { path: ["search"] } });
+      assert.equal(queried, false, route + " " + origin);
+      assert.equal((await res.json()).error, "unavailable");
+    }
+  }
 });
 
-test("BUG-MU06X41N-V874: the scheme package search accepts wardsynq.com too", () => {
-  const s = readFileSync(fileURLToPath(new URL("../functions/api/schemes/[[path]].js", import.meta.url)), "utf8");
-  assert.match(s, /o === "https:\/\/wardsynq\.com"/);
+test("the ward sends the signed-in caller's own credential with an ICD search, and nothing else", async () => {
+  const sent = [];
+  const { W } = loadWard({
+    els: { wProbText: { value: "type 2 diabetes" }, wProbCode: { value: "" } },
+    globals: { SMD_HOSPITAL_AUTH: { headersFor: (org) => Promise.resolve({ "Content-Type": "application/json", "X-Staff-Token": "tok-" + org }) } },
+    fetch: (url, init) => { sent.push({ url, init }); return Promise.resolve({ ok: true, status: 200, json: () => Promise.resolve({ results: [{ code: "E11", title: "Type 2 diabetes mellitus" }] }) }); },
+  });
+  W._st.orgId = "org-test";
+  W._dispatch("icd");
+  await tick();
+  const c = sent.find((x) => /\/api\/icd\/search/.test(x.url));
+  assert.equal(c.init.headers["X-Staff-Token"], "tok-org-test");
+  assert.equal(c.url, "/api/icd/search?limit=8&q=type%202%20diabetes");
+  assert.equal(c.init.credentials, "omit");
+  assert.equal(W._st.icd[0].code, "E11");
 });
 
 test("BUG-MU06X41N-V874: an unavailable ICD search is said as unavailable, never as 'No matching code'", async () => {

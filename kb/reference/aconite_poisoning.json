@@ -1,6 +1,7 @@
 {
   "id": "aconite_poisoning",
   "name": "Aconite poisoning",
+  "hyTerms": ["aconitine","diterpenoid ester alkaloids","Aconitum","voltage-gated sodium channels","membrane depolarisation","bidirectional ventricular tachycardia","depolarising conduction block","monkshood","wolfsbane","paraesthesiae","amiodarone","extracorporeal support","cardiogenic shock","cardiac glycoside","Ciguatera fish poisoning","Catecholaminergic polymorphic ventricular tachycardia","lidocaine","flecainide","activated charcoal","venoarterial ECMO","cardiopulmonary bypass"],
   "aliases": [
     "Aconitine poisoning",
     "Monkshood poisoning",
@@ -112,6 +113,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of aconite poisoning."
+    },
+    {
+      "id": "aconite_poisoning-aconite-monkshood-vatsanabha-meetha-vish-poisoning-total-management-aact-icmr-india",
+      "title": "Aconite (Monkshood / Vatsanabha / Meetha Vish) Poisoning Total Management (AACT / ICMR India)",
+      "page": "/kb/pathways/aconite-monkshood-vatsanabha-meetha-vish-poisoning-total-management-aact-icmr-india.html"
     }
   ],
   "tables": [
@@ -499,6 +505,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "aconite-poisoning-fig1",
+      "type": "image",
+      "title": "Aconite Poisoning Cardiotoxicity Mechanism",
+      "src": "v1/kb/media/aconite-poisoning-fig1.webp",
+      "alt": "Diagram showing an Aconitum plant, cardiomyocyte membrane sodium channel with persistent sodium influx, and an electrocardiogram strip demonstrating ventricular tachycardia.",
+      "caption": "Illustration of sodium channel activation causing persistent influx and ventricular tachycardia. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

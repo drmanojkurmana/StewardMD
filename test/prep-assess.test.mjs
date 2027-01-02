@@ -20,6 +20,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { createRequire } from "node:module";
 import { execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 
 const require = createRequire(import.meta.url);
 const A = require("../prep-assess.js");
@@ -28,7 +29,7 @@ const P = require("../prep.js");
 const ROOT = new URL("../", import.meta.url);
 
 test("prep-profiles.js is the up-to-date compile of prep/assess/profiles/*.json", () => {
-  const out = execFileSync(process.execPath, [new URL("../tools/prep-profiles-build.mjs", import.meta.url).pathname, "--check"], { encoding: "utf8" });
+  const out = execFileSync(process.execPath, [fileURLToPath(new URL("../tools/prep-profiles-build.mjs", import.meta.url)), "--check"], { encoding: "utf8" });
   assert.match(out, /up to date/);
   const files = fs.readdirSync(new URL("prep/assess/profiles/", ROOT)).filter((f) => f.endsWith(".json")).map((f) => f.slice(0, -5)).sort();
   assert.deepEqual(PP.ids.slice().sort(), files);
@@ -44,7 +45,7 @@ test("every profile validates; official rules have a source; no dashes", () => {
   const nos = JSON.parse(JSON.stringify(A.profile("neet-pg"))); nos.provenance = nos.provenance.filter((r) => r.field !== "/scoring/incorrect");
   assert.ok(A.validateProfile(nos).some((e) => /no provenance for \/scoring\/incorrect/.test(e)));
   const unsrc = JSON.parse(JSON.stringify(A.profile("fmge"))); unsrc.provenance[0].src = "NOPE";
-  assert.ok(A.validateProfile(unsrc).some((e) => /without a source/.test(e)));
+  assert.ok(A.validateProfile(unsrc).some((e) => /without a reference/.test(e)));
 });
 
 test("official numbers as checked in the stored bulletins (2026-10-10)", () => {
@@ -475,4 +476,15 @@ test("assemble: profile item_ex keeps MRCP Part 1 and Part 2 pools apart", () =>
   assert.ok(r2.items.every((it) => it.ex && it.ex.indexOf("mrcp-part2-written") >= 0), "Part 2 mini has Part 2 items only");
   const ids1 = r1.items.map((i) => i.id), ids2 = r2.items.map((i) => i.id);
   assert.equal(ids1.filter((id) => ids2.includes(id)).length, 0, "no shared item");
+});
+
+test("needsImage: a stem that reads a missing picture is caught, text-described findings and image-bearing items stay", () => {
+  const no = (q) => A.needsImage({ q });
+  for (const q of ["The radiograph of skull is suggestive of which of the following diagnosis ?", "ECG of a patient with snake bite is shown below. What is the abnormality seen?",
+    "The given below instrument is used for:", "Identify the structure marked A", "What is this instrument used to measure?", "CXR of a patient is shown. What is the next investigation?"])
+    assert.equal(no(q), true, q);
+  for (const q of ["Bat wing appearance on chest X-ray is seen in which condition?", "Rugger jersey spine on X-ray is characteristic of:", "PR interval in ECG shows?",
+    "DMPA is given:", "Which of the drugs given below is safe?", "Earliest X-ray sign of rickets is:", "Hair on end appearance on skull X-ray is seen in"])
+    assert.equal(no(q), false, q);
+  assert.equal(A.needsImage({ q: "The radiograph of skull is suggestive of which?", img: ["v90/img/fx-abc.webp"] }), false);
 });

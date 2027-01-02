@@ -1,6 +1,7 @@
 {
   "id": "gastric_bezoar",
   "name": "gastric bezoar",
+  "hyTerms": ["Phytobezoars","undigested plant fibre","diospyrobezoars from unripe persimmons","Trichobezoars","trichotillomania","trichophagia","Rapunzel syndrome","Delayed gastric emptying","diabetic gastroparesis","hypochlorhydria","gastric outlet obstruction","halitosis","early satiety","Upper gastrointestinal endoscopy","cellulase","cola lavage","mottled, freely mobile intraluminal filling defect","Gastric emptying study","small bowel obstruction","surgical removal","prokinetic agents","iron-deficiency anaemia"],
   "aliases": [
     "phytobezoar",
     "trichobezoar",
@@ -112,6 +113,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of gastric bezoar."
+    },
+    {
+      "id": "gastric_bezoar-gastric-bezoar-rapunzel-syndrome-total-management-asge-esge-acg",
+      "title": "Gastric Bezoar & Rapunzel Syndrome Total Management (ASGE / ESGE / ACG)",
+      "page": "/kb/pathways/gastric-bezoar-rapunzel-syndrome-total-management-asge-esge-acg.html"
     }
   ],
   "tables": [
@@ -461,6 +467,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "gastric-bezoar-fig1",
+      "type": "image",
+      "title": "Gastric Bezoar CT",
+      "src": "v1/kb/media/gastric-bezoar-fig1.webp",
+      "alt": "Axial CT showing mottled gas filled intraluminal gastric mass distending the stomach.",
+      "caption": "CT showing mottled intraluminal gastric bezoar mass. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

@@ -1,0 +1,364 @@
+{
+ "package": {
+  "schema": "steward-rag-1",
+  "hospitalId": "GIMSR",
+  "patientCase": {},
+  "reasoning": {
+   "gate": null,
+   "dominantSystem": null,
+   "differential": []
+  },
+  "grounding": [
+   {
+    "diseaseId": "iron_deficiency_anemia",
+    "name": "Iron Deficiency Anemia",
+    "class": "non_infective",
+    "knowledge": [
+     {
+      "section": "harrison.pearl",
+      "text": "Classic blood picture is a microcytic, hypochromic anemia (MCV <80 fL in established disease), but microcytosis can be ABSENT in early iron deficiency or masked by liver disease or concomitant folate/B12 deficiency (Harrison 22e p.765, p.450).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": "Harrison 22e p.764"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Low serum ferritin is the mainstay of absolute iron deficiency, reflecting depleted stores; ferritin <30 µg/L has high sensitivity and specificity (92% and 98%) and can be used as a single diagnostic test (Harrison 22e p.765).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": "Harrison 22e p.764"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Transferrin saturation (serum iron/TIBC) measures iron available for erythropoiesis; erythropoiesis becomes iron-restricted at values <15-20% (Harrison 22e p.765).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": "Harrison 22e p.764"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Anemia develops only in the LATE stage because the erythron is relatively spared compared with heart and skeletal muscle, which become iron-depleted earlier; slow progression plus compensation means anemia is often undetected, especially in the young, until hemoglobin falls below ~8 g/dL (Harrison 22e p.765).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": "Harrison 22e p.764"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Clinical clues include pica (compulsive ingestion of nonnutritive substances such as ice, soil, or clay), nail fragility and koilonychia, hair loss, cheilosis, atrophic glossitis, and dysphagia from esophageal webs (Plummer-Vinson syndrome) (Harrison 22e p.765; Koilonychia association noted p.~).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": "Harrison 22e p.764"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Even symptomatic isolated iron deficiency WITHOUT anemia matters: suboptimal myocyte, cardiomyocyte, and neuron function can cause fatigue, irritability, poor concentration, restless legs syndrome, and reduced exercise capacity (Harrison 22e p.765).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": "Harrison 22e p.764"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Severe iron-deficiency anemia may be accompanied by thrombocytosis, due to prevalent megakaryocyte commitment of the common erythroid-platelet progenitor when iron is insufficient (Harrison 22e p.766).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": "Harrison 22e p.764"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Serum hepcidin is low/undetectable in absolute iron deficiency (maximizing dietary iron absorption) but elevated in inflammation and in IRIDA (TMPRSS6 mutations) (Harrison 22e p.766).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": "Harrison 22e p.764"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Serum ferritin (mainstay; <30 µg/L diagnostic, sensitivity 92% / specificity 98%); note ferritin is an acute-phase reactant and may rise severalfold in inflammation (Harrison 22e p.765, p.450).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": "Harrison 22e p.764"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Transferrin saturation (serum iron/TIBC); iron-restricted erythropoiesis at <15-20% (Harrison 22e p.765).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": "Harrison 22e p.764"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Serum iron (reduced, but diurnal fluctuation prevents use as a single test) (Harrison 22e p.765).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": "Harrison 22e p.764"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "MCV and RDW from the CBC (MCV <80 fL when established; RDW often elevated reflecting anisocytosis) (Harrison 22e p.765).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": "Harrison 22e p.764"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Soluble transferrin receptor (sTfR) - increased in iron deficiency; sTfR/log ferritin ratio >2 favors iron deficiency (Harrison 22e p.766, p.767).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": "Harrison 22e p.764"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Reticulocyte hemoglobin content (CHr, reduced) and percentage of hypochromic red cells (%HYPO, increased >6%), reflecting iron availability days to months before testing (Harrison 22e p.766, p.767).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": "Harrison 22e p.764"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Serum hepcidin (low/undetectable in absolute deficiency; not routinely measured, reference values not standardized) (Harrison 22e p.766, p.767).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": "Harrison 22e p.764"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Absence of stainable iron in bone marrow remains the gold standard, although it is rarely needed and unacceptably invasive (Harrison 22e p.765).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": "Harrison 22e p.764"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Endoscopy and/or radiographic imaging to identify the cause - essential in males and postmenopausal females to rule out malignancy or other severe bleeding sources (Harrison 22e p.765, p.~).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": "Harrison 22e p.764"
+      }
+     },
+     {
+      "section": "management",
+      "text": "Replace iron with oral iron salts such as ferrous sulphate, fumarate or gluconate as first-line, one tablet once daily or on alternate days (larger or more frequent doses add side effects without better absorption), continuing for about 3 months after the haemoglobin normalises to replenish stores and prevent early recurrence",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": "Harrison 22e p.764"
+      }
+     },
+     {
+      "section": "management",
+      "text": "Use intravenous iron such as ferric carboxymaltose or iron sucrose when oral iron is not tolerated, is ineffective, absorption is impaired, or in functional iron deficiency",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": "Harrison 22e p.764"
+      }
+     },
+     {
+      "section": "management",
+      "text": "Identify and treat the underlying cause, investigating for gastrointestinal blood loss, menstrual loss, malabsorption including coeliac disease, and dietary inadequacy",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": "Harrison 22e p.764"
+      }
+     },
+     {
+      "section": "management",
+      "text": "Reserve red cell transfusion for severe symptomatic anaemia or haemodynamic compromise",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": "Harrison 22e p.764"
+      }
+     },
+     {
+      "section": "management",
+      "text": "Monitor the response with reticulocytosis and haemoglobin rise, and reassess adherence, absorption and ongoing loss if the response is inadequate",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": "Harrison 22e p.764"
+      }
+     },
+     {
+      "section": "management",
+      "text": "Optimise dietary iron intake and counsel on taking oral iron with vitamin C and away from tea and calcium to improve absorption",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": "Harrison 22e p.764"
+      }
+     },
+     {
+      "section": "management",
+      "text": "Refer at-risk adults for endoscopic evaluation to exclude a gastrointestinal malignancy",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": "Harrison 22e p.764"
+      }
+     },
+     {
+      "section": "management",
+      "text": "Management / how to treat Iron Deficiency Anemia: ORAL IRON first-line – ferrous sulfate 200mg; once-daily/alternate-day = better absorption, fewer GI effects. Investigate + TREAT UNDERLYING CAUSE – GI blood loss, menorrhagia, coeliac, poor intake. Continue iron ~3 months AFTER Hb normalises to replenish stores; recheck Hb at 2–4 weeks. IV IRON if oral intolerance/malabsorption/CKD/ongoing loss or inadequate response. TRANSFUSE only for symptomatic severe anaemia or haemodynamic compromise.",
+      "source": {
+       "ref": "StewardMD management protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management.investigation",
+      "text": "Investigations & monitoring: FBC + blood film (low MCV/MCH, hypochromia, pencil cells); Serum ferritin (low) + transferrin saturation/TIBC; CRP (ferritin falsely raised in inflammation) ± reticulocytes; GI workup – OGD + colonoscopy (men & postmenopausal women); coeliac serology; Urinalysis for haematuria; menstrual/dietary history",
+      "source": {
+       "ref": "StewardMD management protocol",
+       "page": null
+      }
+     }
+    ],
+    "provenance": [
+     "Harrison's Principles of Internal Medicine, 22e",
+     "StewardMD management protocol"
+    ],
+    "drugRefs": [],
+    "aliases": ""
+   }
+  ],
+  "retrieved": [
+   {
+    "chunkId": "iron_deficiency_anemia#harrison.pathophysiology#1",
+    "diseaseId": "iron_deficiency_anemia",
+    "section": "harrison.pathophysiology",
+    "text": "Iron supply becomes inadequate for needs through excessive demand, insufficient intake, defective absorption, or blood loss; multiple causes frequently co-occur, especially in the elderly and in multimorbidity (Harrison 22e p.764). In ISOLATED iron deficiency, stores are depleted while hemoglobin is still normal; when iron remains sufficient for erythropoiesis, red cells are normochromic/normocytic with decreased ferritin (<15-30 µg/L). As transferrin saturation falls <15-20%, iron supply to erythropoiesis is insufficient and cells become hypochromic and microcytic, the classic feature of iron-deficiency anemia (Harrison 22e p.764). Iron deficiency is ABSOLUTE when stores are exhausted and FUNCTIONAL when erythropoiesis is iron-restricted but stores are adequate or even increased. Low hepcidin in iron deficiency maximizes dietary absorption; TMPRSS6 mutations cause hereditary iron-refractory IDA (IRIDA) with reduced absorption and oral-iron refractoriness. In inflammation, high hepcidin sequesters iron into stores, producing functional iron deficiency with low serum iron and transferrin saturation despite elevated ferritin; absolute and functional deficiency often coexist (IBD, CKD, aging). Beyond anemia, heart, muscle, and brain are affected; immune response may be blunted as lymphocytes require iron during the metabolic burst (Harrison 22e p.764).",
+    "source": {
+     "ref": "Harrison's Principles of Internal Medicine, 22e",
+     "page": "Harrison 22e p.764"
+    },
+    "score": 51.422
+   },
+   {
+    "chunkId": "iron_deficiency_anemia#management#8",
+    "diseaseId": "iron_deficiency_anemia",
+    "section": "management",
+    "text": "Management / how to treat Iron Deficiency Anemia: ORAL IRON first-line – ferrous sulfate 200mg; once-daily/alternate-day = better absorption, fewer GI effects. Investigate + TREAT UNDERLYING CAUSE – GI blood loss, menorrhagia, coeliac, poor intake. Continue iron ~3 months AFTER Hb normalises to replenish stores; recheck Hb at 2–4 weeks. IV IRON if oral intolerance/malabsorption/CKD/ongoing loss or inadequate response. TRANSFUSE only for symptomatic severe anaemia or haemodynamic compromise.",
+    "source": {
+     "ref": "StewardMD management protocol",
+     "page": null
+    },
+    "score": 50.267
+   },
+   {
+    "chunkId": "iron_deficiency_anemia#management#2",
+    "diseaseId": "iron_deficiency_anemia",
+    "section": "management",
+    "text": "Use intravenous iron such as ferric carboxymaltose or iron sucrose when oral iron is not tolerated, is ineffective, absorption is impaired, or in functional iron deficiency",
+    "source": {
+     "ref": "Harrison's Principles of Internal Medicine, 22e",
+     "page": "Harrison 22e p.764"
+    },
+    "score": 36.45
+   },
+   {
+    "chunkId": "iron_deficiency_anemia#management#1",
+    "diseaseId": "iron_deficiency_anemia",
+    "section": "management",
+    "text": "Replace iron with oral iron salts such as ferrous sulphate, fumarate or gluconate as first-line, one tablet once daily or on alternate days (larger or more frequent doses add side effects without better absorption), continuing for about 3 months after the haemoglobin normalises to replenish stores and prevent early recurrence",
+    "source": {
+     "ref": "Harrison's Principles of Internal Medicine, 22e",
+     "page": "Harrison 22e p.764"
+    },
+    "score": 29.168
+   },
+   {
+    "chunkId": "iron_deficiency_anemia#management#6",
+    "diseaseId": "iron_deficiency_anemia",
+    "section": "management",
+    "text": "Optimise dietary iron intake and counsel on taking oral iron with vitamin C and away from tea and calcium to improve absorption",
+    "source": {
+     "ref": "Harrison's Principles of Internal Medicine, 22e",
+     "page": "Harrison 22e p.764"
+    },
+    "score": 29.168
+   },
+   {
+    "chunkId": "iron_deficiency_anemia#harrison.investigation#5",
+    "diseaseId": "iron_deficiency_anemia",
+    "section": "harrison.investigation",
+    "text": "Soluble transferrin receptor (sTfR) - increased in iron deficiency; sTfR/log ferritin ratio >2 favors iron deficiency (Harrison 22e p.766, p.767).",
+    "source": {
+     "ref": "Harrison's Principles of Internal Medicine, 22e",
+     "page": "Harrison 22e p.764"
+    },
+    "score": 27.747
+   },
+   {
+    "chunkId": "iron_deficiency_anemia#harrison.pearl#3",
+    "diseaseId": "iron_deficiency_anemia",
+    "section": "harrison.pearl",
+    "text": "Transferrin saturation (serum iron/TIBC) measures iron available for erythropoiesis; erythropoiesis becomes iron-restricted at values <15-20% (Harrison 22e p.765).",
+    "source": {
+     "ref": "Harrison's Principles of Internal Medicine, 22e",
+     "page": "Harrison 22e p.764"
+    },
+    "score": 27.533
+   },
+   {
+    "chunkId": "iron_deficiency_and_microcytic_anaemias#harrison.differential#2",
+    "diseaseId": "iron_deficiency_and_microcytic_anaemias",
+    "section": "harrison.differential",
+    "text": "Iron deficiency versus anaemia of chronic disease",
+    "source": {
+     "ref": "Robbins Basic Pathology 9th Edition (topic map; text rewritten, no verbatim copy)",
+     "page": null
+    },
+    "score": 27.051
+   }
+  ],
+  "treatment": null,
+  "refs": {
+   "drug": [],
+   "calculators": [],
+   "icuProtocols": [],
+   "stewardship": []
+  },
+  "topicMatch": {
+   "matched": true,
+   "topic": "iron anaemia trimester iron",
+   "grounded": "Iron Deficiency Anemia"
+  },
+  "question": "Iron deficiency anaemia in the third trimester, Hb 7.8. Oral or IV iron, and how much?",
+  "protocol": {
+   "id": "iron-deficiency-anaemia",
+   "title": "Iron deficiency anaemia (adult)",
+   "summary": "Confirm iron deficiency with ferritin (below 15 micrograms/L diagnostic, below 45 suggestive, higher with inflammation), start once-daily or alternate-day oral iron, switch to IV iron if oral fails or is unsuitable, and always find the cause, including bidirectional endoscopy in men and postmenopausal women.",
+   "lines": [
+    "Ferrous sulfate: 200 mg tablet (65 mg elemental iron) orally once daily or on alternate days. Continue about 3 months after Hb normalises.",
+    "Ferric carboxymaltose: 20 mg/kg IV per infusion, maximum 1000 mg, over at least 15 minutes; may repeat after 7 days. Monitor phosphate with repeated doses. Avoid in first trimester and during bacteraemia.",
+    "Iron sucrose: 200 mg IV over 30 minutes per dose, up to 3 times a week, until the total deficit is replaced. Needs multiple visits.",
+    "Albendazole: 400 mg orally, single dose. Deworming where hookworm is endemic.",
+    "Anaemia: Hb below 13 g/dL in men and below 12 g/dL in non-pregnant women. Confirm iron deficiency with iron studies before investigating the cause.",
+    "Serum ferritin is the single most useful test: below 15 micrograms/L is highly specific; below 30 generally indicates iron deficiency; AGA uses a cut-off of 45 ng/mL for better sensitivity.",
+    "Ferritin is an acute phase protein, so a normal value can hide iron deficiency during inflammation; ferritin above 150 micrograms/L makes absolute deficiency unlikely even with inflammation. Transferrin saturation below 20% supports iron restriction.",
+    "A rise in Hb of 1 g/dL or more within 2 weeks of oral iron supports the diagnosis.",
+    "Microcytosis with normal ferritin in India: consider beta thalassaemia trait (HbA2 above 3.5% on HPLC) and anaemia of inflammation; mixed iron with B12 or folate deficiency is common.",
+    "One tablet a day of ferrous sulfate, fumarate or gluconate (50 to 100 mg elemental iron), ideally fasting; vitamin C may improve absorption. Do not give more than once daily.",
+    "Check Hb at 2 to 4 weeks: expect a rise of at least 1 g/dL by 2 weeks, or 2 g/dL (or normal Hb) by 4 weeks. Failure predicts poor response and favours IV iron.",
+    "Prefer formulations that replace the deficit in 1 or 2 infusions. Ferric carboxymaltose: 20 mg/kg per infusion, maximum 1000 mg, over at least 15 minutes; repeat after 1 week if the deficit is larger.",
+    "Iron sucrose: 200 mg per dose by infusion over 30 minutes, up to 3 times a week, until the calculated deficit is given.",
+    "Total deficit (Ganzoni): weight (kg) x (target Hb minus actual Hb in g/dL) x 2.4, plus 500 mg for stores; a target Hb of 13 g/dL is often used.",
+    "Transfuse only for severe symptomatic anaemia or circulatory compromise (target Hb 7 to 9 g/dL), then complete iron replacement.",
+    "Deworm with albendazole 400 mg orally as a single dose where soil-transmitted helminths are common."
+   ]
+  }
+ },
+ "depth": "concise",
+ "tier": 1,
+ "cite2": 1
+}

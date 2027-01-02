@@ -1,6 +1,7 @@
 {
   "id": "igg4_hypophysitis",
   "name": "IgG4-related hypophysitis",
+  "hyTerms": ["IgG4-related hypophysitis","IgG4-related disease","IgG4-positive plasma cells","storiform fibrosis","obliterative phlebitis","anterior hypopituitarism","central diabetes insipidus","T-follicular-helper","older men","autoimmune pancreatitis","sialadenitis","retroperitoneal fibrosis","orbital disease","pituitary enlargement","thickened stalk","Serum IgG4","dense lymphoplasmacytic infiltrate","glucocorticoid therapy","ophthalmoplegia","Adrenal insufficiency","ACTH deficiency","hypernatraemia","pituitary adenoma","Pituitary MRI","loss of the posterior bright spot","water deprivation testing","IgG4 immunostaining","Lymphocytic (autoimmune) hypophysitis","Immune checkpoint inhibitor-induced hypophysitis","Langerhans cell histiocytosis","Germinoma","thyroxine","desmopressin","rituximab"],
   "aliases": [
     "IgG4-related hypophysitis",
     "IgG4-related pituitary disease",
@@ -58,7 +59,8 @@
     "references": [
       "Williams Textbook of Endocrinology",
       "DeGroot's Endocrinology",
-      "Diagnostic criteria for IgG4-related hypophysitis (Leporati et al.)"
+      "Diagnostic criteria for IgG4-related hypophysitis (Leporati et al.)",
+      "FDA approval of inebilizumab for adults with IgG4-related disease, 3 April 2025 (MITIGATE trial, NEJM 2025)"
     ],
     "crossLinks": [],
     "management": [
@@ -66,7 +68,7 @@
       "Replace deficient anterior pituitary hormones, ensuring glucocorticoid cover is established before thyroxine, and add sex-steroid or growth-hormone replacement as needed",
       "Treat central diabetes insipidus with desmopressin, as this deficit often persists",
       "Monitor with serial pituitary MRI, formal visual field assessment and repeat hormone profiling",
-      "Use steroid-sparing immunosuppression or rituximab for relapse or steroid dependence",
+      "Use steroid-sparing immunosuppression, rituximab or inebilizumab (FDA approved for IgG4-related disease, April 2025) for relapse or steroid dependence",
       "Screen for IgG4-related disease in other organs such as the pancreas, salivary glands and retroperitoneum",
       "Manage through endocrinology, reserving neurosurgery for compressive disease unresponsive to medical therapy"
     ]
@@ -109,6 +111,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of igg4-related hypophysitis."
+    },
+    {
+      "id": "igg4_hypophysitis-lymphocytic-igg4-related-hypophysitis-total-management-endocrine-society-ese",
+      "title": "Lymphocytic & IgG4-Related Hypophysitis Total Management (Endocrine Society / ESE)",
+      "page": "/kb/pathways/lymphocytic-igg4-related-hypophysitis-total-management-endocrine-society-ese.html"
     }
   ],
   "tables": [

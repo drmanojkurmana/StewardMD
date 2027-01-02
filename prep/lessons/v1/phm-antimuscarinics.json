@@ -3,7 +3,7 @@
  "module": "phm-antimuscarinics",
  "subject": "pharmacology",
  "title": "Antimuscarinic drugs: receptors, uses and toxicity",
- "minutes": 7,
+ "minutes": 8,
  "steps": [
   {
    "tx": "Antimuscarinic drugs are **competitive antagonists** at muscarinic acetylcholine receptors. They block the parasympathetic effects of acetylcholine on the eye, gut, bladder, bronchi, glands and heart. Atropine is the prototype, and scopolamine (hyoscine) is closely related. Quaternary agents such as glycopyrrolate and ipratropium act mainly peripherally because they do not cross the blood brain barrier.",
@@ -108,6 +108,17 @@
    }
   },
   {
+   "tx": "This body map collects the classic poisoning picture into one glance. The red flushed skin, dilated pupil with blurred near vision, racing heart, dry mouth, stopped gut and full bladder all point to blocked **muscarinic** receptors. The mnemonic in the labels runs mad, blind, red, hot and dry. The inset shows rescue: **physostigmine** restores acetylcholine signalling and reverses both central and peripheral harm. For exams, tie delirium plus **mydriasis** plus dryness to this toxidrome and its antidote.",
+   "say": "Use this figure to fix the anticholinergic toxidrome in memory. The patient is agitated and confused, with flushed red skin, a widely dilated pupil, fast heart rate, dry mouth, silent gut and a full bladder from retention. The labels run mad, blind, red, hot and dry. Physostigmine is the antidote because it restores acetylcholine action at central and peripheral sites.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/phm-antimuscarinics-gen1.webp",
+    "alt": "Flushed delirious man shows mydriasis, tachycardia, dry mucosa and urinary retention with a physostigmine reversal inset.",
+    "caption": "Anticholinergic toxidrome features with physostigmine rescue. Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "In organophosphate poisoning, atropine is given to block muscarinic overstimulation, mainly excess bronchial secretions. The **endpoint** of atropinisation is dried pulmonary secretions and adequate oxygenation, not heart rate or pupil size. Tachycardia and mydriasis must not be used to stop further doses. Atropine antagonises muscarinic but not nicotinic receptors, so it does not reactivate acetylcholinesterase.",
    "say": "In organophosphate poisoning, atropine is given to block muscarinic overstimulation, mainly excess bronchial secretions. The endpoint of atropinisation is dried pulmonary secretions and adequate oxygenation, not heart rate or pupil size. Tachycardia and mydriasis must not be used to stop further doses. Atropine antagonises muscarinic but not nicotinic receptors, so it does not reactivate acetylcholinesterase.",
    "vis": {
@@ -144,6 +155,51 @@
       "Reduces secretions"
      ]
     }
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Antimuscarinic drugs competitively block muscarinic receptors. Quaternary agents such as glycopyrrolate and ipratropium do not enter the brain. Tropicamide lasts about 6 hours and suits adult fundoscopy. Atropine lasts 7 to 14 days and is the cycloplegic for young children. Atropine poisoning is hot, dry, mad and flushed, reversed by physostigmine. In organophosphate poisoning, stop atropine when the lungs are dry, not when the heart slows.",
+   "say": "High-yield for the exam: Antimuscarinic drugs competitively block muscarinic receptors. Quaternary agents such as glycopyrrolate and ipratropium do not enter the brain. Tropicamide lasts about 6 hours and suits adult fundoscopy. Atropine lasts 7 to 14 days and is the cycloplegic for young children. Atropine poisoning is hot, dry, mad and flushed, reversed by physostigmine. In organophosphate poisoning, stop atropine when the lungs are dry, not when the heart slows.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Prototype",
+      "Atropine, tertiary amine"
+     ],
+     [
+      "No brain entry",
+      "Glycopyrrolate and ipratropium"
+     ],
+     [
+      "Short mydriatic",
+      "Tropicamide, about 6 hours"
+     ],
+     [
+      "Child cycloplegia",
+      "Atropine for 7 to 14 days"
+     ],
+     [
+      "Poison antidote",
+      "Physostigmine, cool, dark room"
+     ],
+     [
+      "Atropine endpoint",
+      "Dry lungs, ignore pupil size"
+     ],
+     [
+      "Bladder target",
+      "M3 receptors on detrusor"
+     ],
+     [
+      "Glaucoma ban",
+      "May close a narrow angle"
+     ]
+    ]
    }
   }
  ],

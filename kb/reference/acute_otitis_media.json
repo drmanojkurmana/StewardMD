@@ -1,6 +1,7 @@
 {
   "id": "acute_otitis_media",
   "name": "Acute otitis media",
+  "hyTerms": ["Eustachian tube dysfunction","adenoid obstruction","tympanic membrane","Streptococcus pneumoniae","Haemophilus influenzae","Moraxella catarrhalis","myringotomy","bulging congested drum","mastoiditis","Facial nerve weakness","Tuning fork tests","audiometry","Tympanometry","Bullous myringitis","paracetamol","ibuprofen","amoxicillin","co-amoxiclav","grommets","conduction-type hearing loss"],
   "aliases": [
     "AOM",
     "acute suppurative otitis media",
@@ -54,17 +55,18 @@
       "Failing to follow up to ensure resolution of effusion and return of hearing"
     ],
     "references": [
-      "Dhingra, Diseases of Ear, Nose and Throat"
+      "Dhingra, Diseases of Ear, Nose and Throat",
+      "Lieberthal AS, et al. The diagnosis and management of acute otitis media. Pediatrics 2013;131:e964-e999"
     ],
     "crossLinks": [],
     "management": [
       "Adequate analgesia and antipyresis with paracetamol or ibuprofen as first-line symptom control",
-      "Watchful waiting in otherwise well children with mild disease, reserving antibiotics for severe, bilateral, or non-resolving cases",
-      "Oral amoxicillin as first-line antibiotic, with co-amoxiclav for treatment failure or severe disease",
+      "Give antibiotics for severe disease (moderate to severe pain, pain for 48 hours or more, or fever of 39 C or higher) and for bilateral disease under 2 years; otherwise offer watchful waiting by shared decision from 6 months, with a safety net to start antibiotics if not better in 48 to 72 hours (AAP 2013)",
+      "High-dose oral amoxicillin (90 mg/kg/day) as first-line antibiotic, with co-amoxiclav if amoxicillin was taken in the past 30 days, with purulent conjunctivitis, or for failure after 48 to 72 hours (AAP 2013)",
       "Myringotomy for a bulging drum, severe pain, or threatened complications",
       "Monitor for persistent effusion and conductive hearing loss after the acute episode",
       "Watch for intratemporal and intracranial complications such as mastoiditis and refer urgently if they arise",
-      "ENT referral for recurrent episodes, with consideration of ventilation tubes (grommets)"
+      "ENT referral for recurrent episodes (3 in 6 months, or 4 in a year with 1 in the last 6 months) to consider ventilation tubes, without prophylactic antibiotics, and encourage pneumococcal and annual influenza vaccination, breastfeeding and a smoke-free home (AAP 2013)"
     ]
   },
   "review": {
@@ -105,6 +107,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of acute otitis media."
+    },
+    {
+      "id": "acute_otitis_media-acute-otitis-media-aom-total-management-aap-nice-iap",
+      "title": "Acute Otitis Media (AOM) Total Management (AAP / NICE / IAP)",
+      "page": "/kb/pathways/acute-otitis-media-aom-total-management-aap-nice-iap.html"
     }
   ],
   "tables": [
@@ -486,6 +493,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "acute-otitis-media-fig1",
+      "type": "image",
+      "title": "Acute Otitis Media Anatomy",
+      "src": "v1/kb/media/acute-otitis-media-fig1.webp",
+      "alt": "Illustration of the ear showing purulent effusion filling the middle ear cavity behind a bulging tympanic membrane, paired with an otoscopic view of an erythematous, bulging eardrum.",
+      "caption": "Ear cross section showing middle ear purulence and otoscopic bulging tympanic membrane. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

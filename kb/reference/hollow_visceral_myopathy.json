@@ -1,6 +1,7 @@
 {
   "id": "hollow_visceral_myopathy",
   "name": "Hollow visceral myopathy (chronic intestinal pseudo-obstruction)",
+  "hyTerms": ["chronic intestinal pseudo-obstruction","degeneration","vacuolar change","replacement fibrosis","peristalsis","megaduodenum","megacystis","patent lumen","small-intestinal bacterial overgrowth","malabsorption","recurrent episodes of obstruction","distension","vomiting","autosomal dominant","urinary tract smooth muscle","dilated bowel loops","dilated bladder","delayed transit","Full-thickness intestinal biopsy","vacuolation","myopathic","neuropathic pseudo-obstruction","Gastrointestinal manometry","low-amplitude","Mitochondrial neurogastrointestinal encephalomyopathy","parenteral nutrition","cyclical antibiotics","nasogastric","intermittent catheterisation","intestinal transplantation"],
   "aliases": [
     "visceral myopathy",
     "familial visceral myopathy",
@@ -108,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of hollow visceral myopathy (chronic intestinal pseudo-obstruction)."
+    },
+    {
+      "id": "hollow_visceral_myopathy-chronic-intestinal-pseudo-obstruction-cipo-total-management-aga-espghan-espen",
+      "title": "Chronic Intestinal Pseudo-Obstruction (CIPO) Total Management (AGA / ESPGHAN / ESPEN)",
+      "page": "/kb/pathways/chronic-intestinal-pseudo-obstruction-cipo-total-management-aga-espghan-espen.html"
     }
   ],
   "tables": [
@@ -466,6 +472,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "hollow-visceral-myopathy-fig1",
+      "type": "image",
+      "title": "Hollow Visceral Myopathy Pathology",
+      "src": "v1/kb/media/hollow-visceral-myopathy-fig1.webp",
+      "alt": "Gross cutaway showing dilated intestinal loops with air-fluid levels and atonic megacystis alongside a trichrome micrograph demonstrating longitudinal muscle fibrosis and vacuolar myocyte degeneration.",
+      "caption": "Diagram and micrograph showing dilated bowel loops, megacystis, smooth muscle fibrosis, and vacuolization. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

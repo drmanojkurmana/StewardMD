@@ -1,6 +1,7 @@
 {
   "id": "high_ankle_sprain",
   "name": "High ankle sprain",
+  "hyTerms": ["anterior inferior tibiofibular ligament","interosseous membrane","external rotation","ankle mortise","syndesmotic injuries","distal tibiofibular syndesmosis","lateral ligament ankle sprain","forced dorsiflexion","squeeze","external rotation tests","tibiofibular clear space","surgical stabilisation","Mortise widening","diastasis","Maisonneuve","proximal fibula","Neurovascular compromise","syndesmotic screw","suture-button device","Protected weight bearing","proprioceptive rehabilitation","post-traumatic arthritis","chronic instability","Deltoid ligament injury","Osteochondral injury of the talus","Ankle impingement"],
   "aliases": [
     "syndesmotic ankle injury",
     "distal tibiofibular syndesmosis injury"
@@ -102,6 +103,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of high ankle sprain."
+    },
+    {
+      "id": "high_ankle_sprain-high-ankle-sprain-syndesmotic-injury-maisonneuve-fracture-total-management-aaos-aofas-esska",
+      "title": "High Ankle Sprain (Syndesmotic Injury) & Maisonneuve Fracture Total Management (AAOS / AOFAS / ESSKA)",
+      "page": "/kb/pathways/high-ankle-sprain-syndesmotic-injury-maisonneuve-fracture-total-management-aaos-aofas-esska.html"
     }
   ],
   "tables": [
@@ -442,6 +448,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "high-ankle-sprain-fig1",
+      "type": "image",
+      "title": "High Ankle Syndesmotic Sprain",
+      "src": "v1/kb/media/high-ankle-sprain-fig1.webp",
+      "alt": "Anatomical illustration of a high ankle sprain displaying an interosseous membrane tear, anterior inferior tibiofibular ligament rupture, syndesmotic diastasis, and the underlying talus.",
+      "caption": "Anterior ankle skeleton showing tibiofibular ligament rupture, interosseous tear, and syndesmotic diastasis. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

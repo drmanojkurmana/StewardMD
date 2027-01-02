@@ -16,8 +16,14 @@
  *   POST   groups/create {name, dailyTarget} -> { code };  groups/join {code};  groups/leave {code} -> { ok:true }
  *   GET    groups                      -> { groups:[{code,name,dailyTarget,owner,mine,members:[{name,todayDone}]}] }
  *   GET    groups/board?code=          -> { rows:[{name,score}], week }
+ *   GET    squads/board                -> { week, rows:[{rank,name,size,score,streak}], me:[{code,rank}] }   (groups of 3 to 6)
+ * Each group in GET groups also carries { squad, streak, todayAll }: a squad (3 to 6 members) keeps a streak of days on
+ * which every member met the daily target (functions/_prep-social.js squadStreak).
  *   POST   progress {done}             -> { ok:true }   (questions done today; feeds todayDone and the group sprint)
  *   POST   nudges {on, token, quiet, tz} -> { ok:true } | { error }   (social pushes for this phone, functions/_prep-nudge-push.js)
+ *   POST   share {smdId, ref}          -> { ok:true }   (PrepReels: accepted friends only; ref = validShareRef; 40 a day)
+ *   GET    shares                      -> { shares:[{id, from:{smdId,name}, ref, at}] }   (sent to me, last 14 days, newest first)
+ *   POST   shares/seen {ids:[id]}      -> { ok:true }   (removes them from my inbox)
  *   POST   digest  (no user: X-Prep-Cron = PREP_CRON_TOKEN, the prep-arena Worker's cron) -> { players, sent }
  *
  * A challenge pushes to the friend it names (their limits apply); see functions/_prep-nudge-push.js.
@@ -28,12 +34,13 @@
 import { verifiedClaimsFor } from "../../../_fbauth.js";
 import { EXAMS, uidHash } from "../../../_prep-arena.js";
 import { register as nudgeRegister, pushTo, digest, cronOk, safely, first } from "../../../_prep-nudge-push.js";
-import { istDay, weekStart, randomCode, ROOM_RE, GROUP_RE, COLLEGES, collegeKey, cleanText, uidhForSmd, ensureMySmd, leaveGroupStmts, normalizeSmdId } from "../../../_prep-social.js";
+import { squadStreak, SQUAD_MIN, SQUAD_MAX } from "../../../_prep-social.js";
+import { istDay, weekStart, randomCode, ROOM_RE, GROUP_RE, COLLEGES, collegeKey, cleanText, uidhForSmd, ensureMySmd, leaveGroupStmts, normalizeSmdId, validShareRef, SHARE_DDL, SHARE_IDX } from "../../../_prep-social.js";
 
 const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
 const err = (code, s) => json({ error: code }, s);
 const DAY = 86400e3, CHALLENGE_MS = 10 * 60e3, BOARD_DAYS = 30;
-const MAX_FRIENDS = 200, MAX_OPEN_CHALLENGES = 5, MAX_GROUPS = 10, GROUP_MAX = 30;
+const MAX_FRIENDS = 200, MAX_OPEN_CHALLENGES = 5, MAX_GROUPS = 10, GROUP_MAX = 30, SHARES_PER_DAY = 40, SHARE_DAYS = 14;
 const pair = (x, y) => (x < y ? [x, y] : [y, x]);
 function ranked(rows, key) {
   let prev = null, rank = 0;
@@ -115,6 +122,33 @@ export async function handle(request, env, path, now = Date.now(), bg = null) {
       db.prepare("DELETE FROM social_friends WHERE a = ? AND b = ?").bind(x, y),
       db.prepare("DELETE FROM social_challenges WHERE (from_uidh = ? AND to_uidh = ?) OR (from_uidh = ? AND to_uidh = ?)").bind(uidh, o, o, uidh),
     ]);
+    return json({ ok: true });
+  }
+
+  if (route === "POST share" || route === "GET shares" || route === "POST shares/seen") {
+    await db.batch([db.prepare(SHARE_DDL), db.prepare(SHARE_IDX)]);
+    if (route === "POST share") {
+      const ref = validShareRef(b.ref);
+      if (!ref) return err("bad_request", 400);
+      const { o, res } = await other(false);
+      if (res) return res;
+      const row = await friendRow(o);
+      if (!row || row.status !== "accepted") return err("not_friends", 403);
+      const n = await db.prepare("SELECT COUNT(*) AS c FROM social_shares WHERE from_uidh = ? AND at > ?").bind(uidh, now - 86400000).first();
+      if (n && n.c >= SHARES_PER_DAY) return err("limit", 429);
+      await db.prepare("INSERT INTO social_shares (from_uidh, to_uidh, ref, at) VALUES (?, ?, ?, ?)").bind(uidh, o, JSON.stringify(ref), now).run();
+      return json({ ok: true });
+    }
+    if (route === "GET shares") {
+      const { results } = await db.prepare(
+        "SELECT x.id, x.ref, x.at, p.name, s.smd_id FROM social_shares x JOIN arena_players p ON p.uidh = x.from_uidh LEFT JOIN social_ids s ON s.uidh = x.from_uidh " +
+        "WHERE x.to_uidh = ? AND x.at > ? ORDER BY x.at DESC LIMIT 20").bind(uidh, now - SHARE_DAYS * 86400000).all();
+      const shares = [];
+      for (const r of results || []) { let ref = null; try { ref = validShareRef(JSON.parse(r.ref)); } catch (e) {} if (ref) shares.push({ id: r.id, from: { smdId: r.smd_id || null, name: r.name }, ref, at: r.at }); }
+      return json({ shares });
+    }
+    const ids = (Array.isArray(b.ids) ? b.ids : []).filter((x) => Number.isInteger(x) && x > 0).slice(0, 50);
+    if (ids.length) await db.prepare("DELETE FROM social_shares WHERE to_uidh = ? AND id IN (" + ids.map(() => "?").join(",") + ")").bind(uidh, ...ids).run();
     return json({ ok: true });
   }
 
@@ -247,7 +281,26 @@ export async function handle(request, env, path, now = Date.now(), bg = null) {
       if (!by.has(r.code)) by.set(r.code, { code: r.code, name: r.name, dailyTarget: r.daily_target, owner: r.owner_name || null, mine: r.owner === uidh, members: [] });
       by.get(r.code).members.push({ name: r.m_name, todayDone: r.done });
     }
-    return json({ groups: [...by.values()] });
+    const groups = [...by.values()];
+    const small = groups.filter((g) => g.members.length >= SQUAD_MIN && g.members.length <= SQUAD_MAX);
+    for (const g of groups) { g.squad = false; g.streak = 0; g.todayAll = false; }
+    if (small.length) {
+      const codes = small.map((g) => g.code), since = istDay(now - 400 * DAY);
+      const { results: rows } = await db.prepare(
+        "SELECT m.code, m.uidh, pr.day, pr.done FROM social_group_members m LEFT JOIN social_progress pr ON pr.uidh = m.uidh AND pr.day >= ? " +
+        "WHERE m.code IN (" + codes.map(() => "?").join(",") + ")").bind(since, ...codes).all();
+      const mem = new Map(), done = {};
+      for (const r of rows || []) {
+        if (!mem.has(r.code)) mem.set(r.code, new Set());
+        mem.get(r.code).add(r.uidh);
+        if (r.day) (done[r.uidh] = done[r.uidh] || {})[r.day] = r.done;
+      }
+      for (const g of small) {
+        const st = squadStreak([...(mem.get(g.code) || [])], done, g.dailyTarget, now);
+        g.squad = true; g.streak = st.streak; g.todayAll = st.today;
+      }
+    }
+    return json({ groups });
   }
   if (route === "GET groups/board") {
     const code = q("code").trim().toUpperCase();
@@ -258,6 +311,19 @@ export async function handle(request, env, path, now = Date.now(), bg = null) {
       "SELECT p.name, COALESCE((SELECT SUM(pr.done) FROM social_progress pr WHERE pr.uidh = m.uidh AND pr.day >= ? AND pr.day <= ?), 0) AS score " +
       "FROM social_group_members m JOIN arena_players p ON p.uidh = m.uidh WHERE m.code = ? ORDER BY score DESC, p.name").bind(week, today, code).all();
     return json({ week, rows: (results || []).map((r) => ({ name: r.name, score: r.score })) });
+  }
+
+  if (route === "GET squads/board") {
+    const week = weekStart(now);
+    const { results } = await db.prepare(
+      "SELECT g.code, g.name, COUNT(DISTINCT m.uidh) AS size, COALESCE(SUM(pr.done), 0) AS score FROM social_groups g " +
+      "JOIN social_group_members m ON m.code = g.code LEFT JOIN social_progress pr ON pr.uidh = m.uidh AND pr.day >= ? AND pr.day <= ? " +
+      "GROUP BY g.code HAVING size >= ? AND size <= ? ORDER BY score DESC, g.created_at LIMIT 200").bind(week, today, SQUAD_MIN, SQUAD_MAX).all();
+    const mineRows = await db.prepare("SELECT code FROM social_group_members WHERE uidh = ?").bind(uidh).all();
+    const mine = new Set(((mineRows && mineRows.results) || []).map((r) => r.code));
+    const rk = ranked(results || [], (r) => r.score);
+    return json({ week, rows: rk.slice(0, 50).map(({ rank, r }) => ({ rank, name: r.name, size: r.size, score: r.score, mine: mine.has(r.code) })),
+      me: rk.filter(({ r }) => mine.has(r.code)).map(({ rank, r }) => ({ name: r.name, rank, score: r.score })) });
   }
 
   return err("not-found", 404);

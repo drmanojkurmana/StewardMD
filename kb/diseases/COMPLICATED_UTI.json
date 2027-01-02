@@ -1,6 +1,7 @@
 {
   "id": "COMPLICATED_UTI",
   "name": "Complicated Urinary Tract Infection",
+  "hyTerms": ["renal parenchymal infection","hematogenous route","S. aureus","Salmonella","vesicoureteral reflux","prostatic hypertrophy","neurogenic bladder","P fimbriae","type 1 pili","Candiduria","visceral dissemination","prostatitis","indwelling catheterization","obstructive uropathy","urine culture","relapse","intraparenchymal renal abscess","emphysematous pyelonephritis","Acute papillary necrosis","nitrofurantoin","fosfomycin","intrinsic resistance","CAUTI","leukocyte esterase","nitrite","xanthogranulomatous pyelonephritis","staghorn calculi","nephrectomy"],
   "class": "infective",
   "system": "Genitourinary",
   "coding": {
@@ -73,7 +74,7 @@
   "investigations": [
     {
       "test": "Urine culture and sensitivity",
-      "why": "Essential in complicated UTI given higher rates of resistant organisms — guides definitive therapy."
+      "why": "Essential in complicated UTI given higher rates of resistant organisms: guides definitive therapy."
     },
     {
       "test": "Renal function tests",
@@ -262,6 +263,11 @@
         }
       ],
       "caption": "Clinical decision and evaluation pathway for complicated urinary tract infection."
+    },
+    {
+      "id": "COMPLICATED_UTI-urinary-tract-infection-cystitis-to-pyelonephritis-total-management",
+      "title": "Urinary Tract Infection (Cystitis to Pyelonephritis) Total Management",
+      "page": "/kb/pathways/urinary-tract-infection-cystitis-to-pyelonephritis-total-management.html"
     }
   ],
   "tables": [
@@ -872,6 +878,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "complicated-uti-fig1",
+      "type": "image",
+      "title": "Complicated Urinary Tract Infection",
+      "src": "v1/kb/media/complicated-uti-fig1.webp",
+      "alt": "Bilateral kidneys with stones, strictures, reflux arrows, bladder outlet labels, renal complication kidney inset, pathogen box.",
+      "caption": "Kidneys showing obstruction, reflux, abscesses, host factors, management panels. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

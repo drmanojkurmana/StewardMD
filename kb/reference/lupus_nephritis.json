@@ -1,6 +1,7 @@
 {
   "id": "lupus_nephritis",
   "name": "Lupus nephritis",
+  "hyTerms": ["immune complexes","anti-DNA antibodies","complement activation","subendothelial","subepithelial","mesangium","nephritic picture","nephrotic syndrome","rapidly progressive nephritic disease","Kidney biopsy","histological classes","proliferative classes","Low complement levels","anti-double-stranded DNA antibodies","antiphospholipid antibodies","thrombotic microangiopathy","crescents","glomerulosclerosis","tubulointerstitial scarring","Nephrotic-range proteinuria","hypoalbuminaemia","mycophenolate mofetil","cyclophosphamide","belimumab","voclosporin","azathioprine","hydroxychloroquine","renin-angiotensin system blockade","pulsed intravenous methylprednisolone","end-stage kidney disease"],
   "aliases": [
     "LN",
     "SLE nephritis",
@@ -56,12 +57,13 @@
     ],
     "references": [
       "Harrison's Principles of Internal Medicine, 22e",
-      "KDIGO guidelines"
+      "KDIGO guidelines",
+      "FDA approval of obinutuzumab for adults with active lupus nephritis, Oct 2025 (REGENCY: complete renal response 46.4% vs 33.1% with mycophenolate and glucocorticoids)"
     ],
     "crossLinks": [],
     "management": [
       "Biopsy-class-guided immunosuppression, with induction using glucocorticoids plus mycophenolate mofetil or cyclophosphamide for proliferative disease",
-      "Add-on belimumab or the calcineurin inhibitor voclosporin to intensify induction and spare glucocorticoids",
+      "Add-on belimumab, the calcineurin inhibitor voclosporin or the anti-CD20 antibody obinutuzumab (FDA Oct 2025) to intensify induction and spare glucocorticoids",
       "Maintenance immunosuppression with mycophenolate or azathioprine to prevent relapse",
       "Background hydroxychloroquine in all patients, with renin-angiotensin system blockade to reduce proteinuria and control blood pressure",
       "Monitor complement levels, anti-double-stranded DNA titres, urinalysis, quantified proteinuria and renal function to detect flares early",
@@ -108,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of lupus nephritis."
+    },
+    {
+      "id": "lupus_nephritis-lupus-nephritis-total-management-kdigo-2024-eular-2023-acr-2024",
+      "title": "Lupus Nephritis Total Management (KDIGO 2024 / EULAR 2023 / ACR 2024)",
+      "page": "/kb/pathways/lupus-nephritis-total-management-kdigo-2024-eular-2023-acr-2024.html"
     }
   ],
   "tables": [
@@ -155,11 +162,6 @@
       "id": "c1",
       "label": "Harrison's Principles of Internal Medicine / KDIGO",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 283-3",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -288,7 +290,7 @@
           "parameter": "Add-on agents",
           "cells": [
             {
-              "text": "Belimumab or voclosporin to intensify induction"
+              "text": "Belimumab, voclosporin or obinutuzumab to intensify induction"
             }
           ],
           "cite": "c1"
@@ -467,7 +469,7 @@
         {
           "id": "n8",
           "type": "action",
-          "text": "Belimumab or voclosporin to intensify induction",
+          "text": "Belimumab, voclosporin or obinutuzumab to intensify induction",
           "cite": "c1"
         },
         {

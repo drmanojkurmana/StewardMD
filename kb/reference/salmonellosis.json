@@ -1,6 +1,7 @@
 {
   "id": "salmonellosis",
   "name": "Nontyphoidal Salmonellosis",
+  "hyTerms": ["polymorphonuclear leukocyte infiltration","interleukin 8","inflammasome activation","tetrathionate","S. Typhimurium","S. Enteritidis","S. Typhi","S. Paratyphi","bacteremia","S. Choleraesuis","S. Dublin","ST313","ST11","Reactive arthritis","HLA-B27","Salmonella osteomyelitis","sickle cell disease","hemoglobinopathies","endovascular infection","mycotic aneurysm","Stool culture","Blood cultures","Indium-labeled white-cell scanning","ciprofloxacin MIC","Etest","fluoroquinolone","third-generation cephalosporin","azithromycin","aortoenteric fistula","Oral rehydration"],
   "system": "Infectious Diseases",
   "class": "infective",
   "chapter": 171,
@@ -126,6 +127,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of nontyphoidal salmonellosis."
+    },
+    {
+      "id": "salmonellosis-nontyphoidal-salmonellosis-nts-gastroenteritis-invasive-nts-total-management-idsa-who-icmr-india",
+      "title": "Nontyphoidal Salmonellosis (NTS Gastroenteritis & Invasive NTS) Total Management (IDSA / WHO / ICMR India)",
+      "page": "/kb/pathways/nontyphoidal-salmonellosis-nts-gastroenteritis-invasive-nts-total-management-idsa-who-icmr-india.html"
     }
   ],
   "tables": [
@@ -179,11 +185,6 @@
       "label": "Merck Manual Professional, Nontyphoidal Salmonella Infections",
       "kind": "web",
       "url": "https://www.merckmanuals.com/professional/infectious-diseases/gram-negative-bacilli/nontyphoidal-salmonella-infections"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 128-4",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -612,6 +613,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "salmonellosis-fig1",
+      "type": "image",
+      "title": "Nontyphoidal Salmonellosis Pathogenesis",
+      "src": "v1/kb/media/salmonellosis-fig1.webp",
+      "alt": "Diagram showing flagellated Salmonella using type III secretion systems to induce enterocyte membrane ruffling and neutrophilic enterocolitis, alongside an agar plate with hydrogen sulfide-positive black colonies.",
+      "caption": "Salmonella bacterial invasion via mucosal membrane ruffling and black agar colonies. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

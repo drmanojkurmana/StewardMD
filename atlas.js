@@ -6,6 +6,29 @@
 (function (G) {
   "use strict";
 
+  /* ATLAS MEDIA (owner 2026-11-17): RadioAnatome files live on the public R2 bucket behind
+   * media.stewardmd.in (tools/atlas-media-sync.mjs); atlas/ is excluded from the Pages deploy
+   * (scripts/pages-build.sh) to stay under the 20,000-file cap. The files were already public
+   * on Pages, so nothing gated moves. window.SMD_ATLAS_MEDIA overrides the base; "" disables
+   * it and everything below is the old relative path again. One constant per reader file,
+   * same default value (the app is buildless ES5, so there is no shared import). */
+  var ATLAS_MEDIA_DEFAULT = "https://media.stewardmd.in/atlas";
+  function mediaBase() {
+    var b = G.SMD_ATLAS_MEDIA;
+    if (b === "" || b === false) return "";
+    return String(b || ATLAS_MEDIA_DEFAULT).replace(/\/+$/, "");
+  }
+  function mediaUrl(u) {
+    var base = mediaBase(), s = String(u || "");
+    if (!base || s.indexOf("/atlas/") !== 0) return u;
+    return base + s.slice("/atlas".length);
+  }
+  function mediaRel(u) {
+    var base = mediaBase(), s = String(u || "");
+    if (!base || s.indexOf(base) !== 0) return u;
+    return "/atlas" + s.slice(base.length);
+  }
+
   /* ---------- pure helpers ---------- */
 
   // Distribute labels down one gutter so none overlap and none leave the column.
@@ -627,12 +650,16 @@
   /* ---------- data ---------- */
 
   // Network JSON, falling back to a downloaded module's offline cache (airplane mode). Resolves
-  // null when neither has it.
+  // null when neither has it. Atlas JSON is tried on the media host first (Pages no longer
+  // ships it) and then on the old relative path, which is also where the native bundle keeps it.
   function fetchJson(url) {
     if (!G.fetch) return Promise.resolve(null);
-    return G.fetch(url)
-      .then(function (r) { if (!r || !r.ok) throw new Error("http"); return r.json(); })
-      .catch(function () { return cachedJson(url); });
+    var alt = mediaUrl(url);
+    function ok(r) { if (!r || !r.ok) throw new Error("http"); return r.json(); }
+    if (alt === url) return G.fetch(url).then(ok).catch(function () { return cachedJson(url); });
+    return G.fetch(alt).then(ok).catch(function () {
+      return G.fetch(url).then(ok).catch(function () { return cachedJson(url); });
+    });
   }
   function cachedJson(url) {
     if (!offCaps()) return Promise.resolve(null);
@@ -643,8 +670,15 @@
     return ids.reduce(function (p, id) {
       return p.then(function (hit) {
         if (hit) return hit;
-        return G.caches.open(offCacheName(id)).then(function (c) { return c.match(url); })
-          .then(function (r) { return r ? r.json() : null; }).catch(function () { return null; });
+        return G.caches.open(offCacheName(id)).then(function (c) {
+          // Old caches store JSON under the relative path, new ones under the media host.
+          return c.match(url).then(function (r) { return r ? r.json() : null; }).then(function (j) {
+            if (j) return j;
+            var m = mediaUrl(url);
+            if (m === url) return null;
+            return c.match(m).then(function (r2) { return r2 ? r2.json() : null; });
+          });
+        }).catch(function () { return null; });
       });
     }, Promise.resolve(null));
   }
@@ -687,12 +721,14 @@
     if (st.view === "viewer") afterViewerPaint();
   }
 
-  // Native builds do not bundle the .webp slices (~2 MB/module), so point them at
-  // the live origin — mirroring kardiox-screens.js kxImg() for kardiox-learn.
+  // Atlas files live on the media host (tools/atlas-media-sync.mjs), not the Pages origin:
+  // the native bundle never bundled the .webp slices (~2 MB/module) and Pages no longer ships
+  // them, so every host resolves atlas files through mediaUrl(). Every consumer below pairs
+  // this with the old relative path as a fallback (fetchJson, one()), which is also where
+  // the native bundle keeps the JSON.
   function netUrl(u) {
     try {
-      if (u && u.charAt(0) === "/" && u.indexOf("/atlas/") === 0 && !/\.json$/.test(u) && G.SMD_IS_NATIVE)
-        return "https://stewardmd.in" + u;
+      if (u && u.charAt(0) === "/" && u.indexOf("/atlas/") === 0) return mediaUrl(u);
     } catch (e) {}
     return u;
   }
@@ -728,13 +764,32 @@
   function threeDCard() {
     if (!threeD()) return "";
     return '<button class="atlas-3d-card" data-atlas-act="3d"><i>3D</i>' +
-      '<span><b>3D Anatomy</b><span>Reference body · 2,200+ structures · linked to CT and MRI</span></span></button>';
+      '<span><b>3D Anatomy</b><span>Reference body · 2,200+ structures · linked to CT and MRI</span></span></button>' +
+      (immersive() ? '<button class="atlas-3d-card imm" data-atlas-act="imm"><i>CT</i>' +
+        '<span><b>Immersive CT</b><span>One living patient: 3D body and its CT on one screen, moving together</span></span></button>' : "");
   }
+  // AnatoMotion (anatomotion-loader.js, flag smd_anatomotion): muscles that contract and move the bones. A card in the
+  // catalog (owner 2026-12-18: a tab inside RadioAnatome AND its own Home module); it opens above this overlay and
+  // closes back to it. Shown whatever the 3D-layer flag says, hidden when its own flag is off.
+  function anatoMotion() { return !!(G.ANATOMOTION && G.ANATOMOTION.enabled && G.ANATOMOTION.enabled()); }
+  function anatoMotionCard() {
+    if (!anatoMotion()) return "";
+    return '<button class="atlas-am-card" data-atlas-act="anatomotion"><i aria-hidden="true"></i>' +
+      '<span><b>AnatoMotion</b><span>Muscles in real 3D · contract them, see the bones move</span></span></button>';
+  }
+  function anatoScale() { return !!(G.ANATOSCALE && G.ANATOSCALE.enabled && G.ANATOSCALE.enabled()); }
+  function anatoScaleCard() {
+    if (!anatoScale()) return "";
+    return '<button class="atlas-as-card" data-atlas-act="anatoscale"><i aria-hidden="true">AS</i>' +
+      '<span><b>AnatoScale</b><span>Whole body, organs, 201 muscles, and 16 molecular drug targets</span></span></button>';
+  }
+  // Immersive CT (atlas3d.js, flag smd_atlas_imm) lives inside the 3D layer, so it needs both flags.
+  function immersive() { return threeD() && !!(G.ATLAS3D.immEnabled && G.ATLAS3D.immEnabled()); }
 
   // A module is Beta until a radiologist marks it verified on /validation; only then does
   // modules.json carry `verified: true`. New modules are Beta by default.
   function isBeta(m) { return !!m && !m.verified; }
-  var BETA_PILL = '<span class="atlas-beta">Beta<span class="atlas-sr">, unverified, may contain mistakes.</span></span>';
+  var BETA_PILL = '<span class="atlas-beta">Unverified<span class="atlas-sr">, may contain mistakes.</span></span>';
 
   function moduleRow(m) {
     if (!m) return "";
@@ -772,7 +827,7 @@
         '<span class="atlas-hd"><span class="atlas-ttl">RadioAnatome</span></span>' +
         '<button class="atlas-info" data-atlas-act="info" aria-label="About this atlas">' + (ico("info") || "i") + "</button></div>" +
       '<div class="atlas-scroll">' + (mods.length ? searchBoxHtml() : "") +
-        '<div id="atlasBrowse">' + recentsHtml() + bookmarksHtml() + threeDCard() + chipRow() + body + "</div></div>" +
+        '<div id="atlasBrowse">' + recentsHtml() + bookmarksHtml() + threeDCard() + anatoMotionCard() + anatoScaleCard() + chipRow() + body + "</div></div>" +
       '<div class="atlas-foot">Educational reference only, not for diagnosis.</div>';
   }
 
@@ -799,7 +854,7 @@
         "diagnostic tool and must not be used to interpret a patient's imaging." +
       "</p>" +
       (st.view === "viewer" && isBeta(mod)
-        ? '<p class="atlas-prose atlas-notice">Beta: this module has not yet been verified by a radiologist ' +
+        ? '<p class="atlas-prose atlas-notice">This module has not yet been verified by a radiologist ' +
           "and may contain mistakes in its images or labels.</p>"
         : "") +
       (notice
@@ -1006,7 +1061,7 @@
       "</div>" +
       scrubHtml() +
       (isBeta(m)
-        ? '<div class="atlas-foot is-beta">Beta · Unverified, may contain mistakes. Not for diagnosis.</div>'
+        ? '<div class="atlas-foot is-beta">Unverified, may contain mistakes. Not for diagnosis.</div>'
         : '<div class="atlas-foot">Educational reference only, not for diagnosis.</div>') +
       '<div class="atlas-sr" id="atlasLive" aria-live="polite" aria-atomic="true"></div>';
   }
@@ -1190,7 +1245,7 @@
         : '<div class="atlas-empty">Not labelled on any slice in this module.</div>';
     } else {
       body = '<p class="atlas-def">' +
-        (s.definition ? esc(s.definition) : "No definition available for this structure.") + "</p>";
+        (s.definition ? esc(s.definition) : "No definition available for this structure.") + "</p>" + livingHtml(id);
     }
 
     return '<div class="atlas-grab"></div>' +
@@ -1673,7 +1728,16 @@
     var stage = $("atlasStage");
     function cls(add, name) { if (stage) stage.classList[add ? "add" : "remove"](name); }
     function show() { cls(false, "is-loading"); cls(false, "is-error"); drawOverlay(); warmModule(); }
-    function fail() { cls(false, "is-loading"); cls(true, "is-error"); }
+    function fail() {
+      cls(false, "is-loading");
+      // One retry on the old relative path when the media host failed (kill-switch shape of
+      // prep-bank-client.js mediaFallback); the error state lands only if that fails too.
+      if (!img._smdMediaRelTried) {
+        var rel = mediaRel(img.src || url);
+        if (rel && rel !== img.src) { img._smdMediaRelTried = 1; img.src = rel; return; }
+      }
+      cls(true, "is-error");
+    }
     img.onload = show; img.onerror = fail;
     if (url != null) { cls(false, "is-error"); cls(true, "is-loading"); img.src = url; }
     if (img.complete && img.naturalWidth > 0) show();
@@ -1902,6 +1966,9 @@
     if (a === "adjreset") { st.adj = { b: 100, c: 100 }; renderTools(); return drawOverlay(); }
     if (a === "zoomreset") { st.z = { s: 1, px: 0, py: 0 }; return drawOverlay(); }
     if (a === "cine") return toggleCine();
+    if (a === "imm") { if (immersive()) G.ATLAS3D.openImmersive(); return; }
+    if (a === "anatomotion") { if (anatoMotion()) G.ANATOMOTION.open({ from: "atlas" }); return; }
+    if (a === "anatoscale") { if (anatoScale()) G.ANATOSCALE.open({ from: "atlas" }); return; }
     if (a === "3d") {
       if (!threeD()) return;
       var canon = b.getAttribute("data-canon");
@@ -2107,13 +2174,16 @@
     var mod = modById(id) || {}, d = _dl = { id: id, done: 0, total: 0, bytes: 0, stop: false, err: null };
     _dlErr = null; offUi();
     var name = offCacheName(id), mc = G.SMD_THOREX_MODEL_CACHE;
+    function dl(u) {
+      return (mc && mc.loadModelBytes) ? mc.loadModelBytes(u, { cacheName: name })
+        : G.fetch(u).then(function (r) {
+            if (!r || !r.ok) throw new Error("http " + (r && r.status));
+            return G.caches.open(name).then(function (c) { return c.put(u, r.clone()); }).then(function () { return r.arrayBuffer(); });
+          });
+    }
     function one(path) {
       var url = netUrl(path);
-      var p = (mc && mc.loadModelBytes) ? mc.loadModelBytes(url, { cacheName: name })
-        : G.fetch(url).then(function (r) {
-            if (!r || !r.ok) throw new Error("http " + (r && r.status));
-            return G.caches.open(name).then(function (c) { return c.put(url, r.clone()); }).then(function () { return r.arrayBuffer(); });
-          });
+      var p = (url !== path) ? dl(url).catch(function () { return dl(path); }) : dl(url);
       return p.then(function (buf) { d.bytes += (buf && buf.byteLength) || 0; d.done++; offUi(); })
         .catch(function (e) { d.err = e || true; throw e; });
     }
@@ -2248,7 +2318,7 @@
     if (i) { stopCoast(); setSlice(i); }
   }
 
-  /* ---------- clinical notes (flag smd_atlas_notes, default ON: owner decision 2026-09-28) ---------- */
+  /* ---------- clinical notes (flag smd_atlas_notes, default ON: owner decision 2026-09-28; review line 2026-12-15) ---------- */
   // ?atlasnotes=1|0 wins, else localStorage "0"/"off"/"false" turns it off, else ON.
   var NOTES_KEY = "smd_atlas_notes", NOTES_Q = "atlasnotes";
   function notesOn() {
@@ -2270,10 +2340,17 @@
       loadNotes().then(function () { if (_tab === "clinical" && (st.sel === id) && sheetOpen()) openSheet(id); });
       return '<p class="atlas-def">Loading…</p>';
     }
-    var n = (st.notes.notes || {})[id];
+    var notes = st.notes.notes || {}, n = notes[id], from = null;
+    // A level (T7 vertebra, 7th rib) shares its family's note (thoracic vertebra, rib) and says so.
+    var sd = st.atlas && st.atlas.structures && st.atlas.structures[id];
+    if (!n && sd && sd.parent && notes[sd.parent]) { n = notes[sd.parent]; from = (st.atlas.structures[sd.parent] || {}).name || sd.parent; }
     if (!n || (!n.clinical && !n.imaging)) return '<p class="atlas-def">No clinical note for this structure yet.</p>';
-    return (n.clinical ? '<h3 class="atlas-note-h">Clinical</h3><p class="atlas-def">' + esc(n.clinical) + "</p>" : "") +
-      (n.imaging ? '<h3 class="atlas-note-h">Imaging</h3><p class="atlas-def">' + esc(n.imaging) + "</p>" : "");
+    // Notes are drafted with AI and not yet signed off (notes.json review: "ai_drafted"): say so, quietly.
+    var draft = (n.review || st.notes.review) === "ai_drafted";
+    return (from ? '<p class="atlas-note-from">Note for every ' + esc(from.toLowerCase()) + ".</p>" : "") +
+      (n.clinical ? '<h3 class="atlas-note-h">Clinical</h3><p class="atlas-def">' + esc(n.clinical) + "</p>" : "") +
+      (n.imaging ? '<h3 class="atlas-note-h">Imaging</h3><p class="atlas-def">' + esc(n.imaging) + "</p>" : "") +
+      (draft ? '<p class="atlas-note-flag">Drafted with AI. Not yet reviewed by a radiologist.</p>' : "");
   }
   function sheetOpen() { var el = $("atlasSheet"); return !!(el && el.classList.contains("on")); }
 
@@ -2318,6 +2395,40 @@
     if (!G.setTimeout) return runSearch();
     if (_qT) G.clearTimeout(_qT);
     _qT = G.setTimeout(function () { _qT = null; runSearch(); }, 140);
+  }
+  // On a cadaver module, the same structure on a living patient's CT: the living modules come from
+  // one patient's expert masks, and the torso set is radiologist-verified, so they are the better
+  // second look. Rows come from atlas/index.json (structure -> module, slice), loaded on demand.
+  function isLiving(mid) { return /^ct-live-|^mri-brain-/.test(mid || ""); }
+  function livingRows(id) {
+    if (!st.index || isLiving(st.moduleId)) return [];
+    var plane = (st.moduleId || "").split("-").pop(), mods = (st.catalog && st.catalog.modules) || [], byId = {};
+    mods.forEach(function (m) { byId[m.id] = m; });
+    var row = (st.index.structures || []).filter(function (r) { return r.s === id; })[0];
+    var hits = ((row && row.m) || []).filter(function (h) { return isLiving(h[0]) && byId[h[0]] && !byId[h[0]].hidden; });
+    hits.sort(function (a, b) {             // same plane first, then the verified set, then catalog order
+      var pa = a[0].split("-").pop() === plane ? 0 : 1, pb = b[0].split("-").pop() === plane ? 0 : 1;
+      if (pa !== pb) return pa - pb;
+      var va = byId[a[0]].verified ? 0 : 1, vb = byId[b[0]].verified ? 0 : 1;
+      if (va !== vb) return va - vb;
+      return mods.indexOf(byId[a[0]]) - mods.indexOf(byId[b[0]]);
+    });
+    return hits.slice(0, 3).map(function (h) { return { m: h[0], i: h[1], meta: byId[h[0]] }; });
+  }
+  function livingHtml(id) {
+    if (isLiving(st.moduleId)) return "";
+    if (!st.index) {
+      loadIndex().then(function () { if (_tab === "definition" && st.sel === id && sheetOpen() && livingRows(id).length) openSheet(id); });
+      return "";
+    }
+    var rows = livingRows(id);
+    if (!rows.length) return "";
+    return '<h3 class="atlas-note-h atlas-live-h">On a living patient\'s CT</h3><div class="atlas-live-row">' +
+      rows.map(function (r) {
+        var t = (r.meta.title || "").replace(/ - (CT|MRI)$/, "") + ", " + ((r.meta.subtitle || "").split(" - ")[0] || "").toLowerCase();
+        return '<button class="atlas-chip" data-atlas-act="open" data-m="' + esc(r.m) + '" data-s="' + esc(id) + '" data-i="' + r.i + '">' +
+          esc(t) + "</button>";
+      }).join("") + "</div>";
   }
   function loadIndex() {
     if (st.index) return Promise.resolve(st.index);
@@ -2481,6 +2592,7 @@
     if (!isOpen()) return false;
     // The 3D layer stacks above the atlas; unwind it first so swipe-back and Escape step
     // through its panels before touching the slice viewer underneath.
+    try { if (G.ANATOSCALE && G.ANATOSCALE.isOpen && G.ANATOSCALE.isOpen()) return G.ANATOSCALE.back(); } catch (e) {}
     try { if (G.ATLAS3D && G.ATLAS3D.isOpen && G.ATLAS3D.isOpen()) return G.ATLAS3D.back(); } catch (e) {}
     if ($("atlasInfo")) { dropOverlay("atlasInfo"); return true; }
     if ($("atlasGrid")) { dropOverlay("atlasGrid"); return true; }
@@ -2528,7 +2640,8 @@
     windowUrl: windowUrl, defaultLabelMode: defaultLabelMode, placePins: placePins,
     normText: normText, searchAtlas: searchAtlas, pushRecent: pushRecent, qPoint: qPoint,
     qNormal: qNormal, planeDist: planeDist, nearestSlice: nearestSlice, planeLine: planeLine,
-    offlineFiles: offlineFiles, flipOf: flipOf, imgTransform: imgTransform, scoutSegment: scoutSegment
+    offlineFiles: offlineFiles, flipOf: flipOf, imgTransform: imgTransform, scoutSegment: scoutSegment,
+    mediaBase: mediaBase, mediaUrl: mediaUrl, mediaRel: mediaRel, netUrl: netUrl
   };
 
   G.ATLAS = G.ATLAS || {};

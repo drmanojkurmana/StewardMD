@@ -1,6 +1,7 @@
 {
   "id": "serous_cystadenoma_ovary",
   "name": "Ovarian serous cystadenoma",
+  "hyTerms": ["tubal-type epithelium","Psammoma bodies","stromal invasion","torsion or rupture","thin-walled unilocular cyst","CA125","Transvaginal ultrasound","cystectomy or oophorectomy","Serous borderline tumour","low-grade serous carcinoma","Mucinous cystadenoma","Hydrosalpinx","Endometrioma","OVA1","ROMA","HE4","BRCA1","Lynch syndrome","gynecologic oncologist","Doppler assessment","ascites","Solid or papillary components","mural nodules"],
   "aliases": [
     "benign serous ovarian tumour",
     "serous cystadenoma"
@@ -112,6 +113,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of ovarian serous cystadenoma."
+    },
+    {
+      "id": "serous_cystadenoma_ovary-ovarian-serous-mucinous-cystadenoma-total-management-acog-rcog-esgo",
+      "title": "Ovarian Serous & Mucinous Cystadenoma Total Management (ACOG / RCOG / ESGO)",
+      "page": "/kb/pathways/ovarian-serous-mucinous-cystadenoma-total-management-acog-rcog-esgo.html"
     }
   ],
   "tables": [
@@ -455,6 +461,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "serous-cystadenoma-ovary-fig1",
+      "type": "image",
+      "title": "Ovarian Serous Cystadenoma",
+      "src": "v1/kb/media/serous-cystadenoma-ovary-fig1.webp",
+      "alt": "TV ultrasound of unilocular ovarian cyst with clear fluid plus H and E histology inset showing epithelium and psammoma bodies.",
+      "caption": "TVS of unilocular ovarian cyst with histology inset. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

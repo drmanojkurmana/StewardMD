@@ -1,6 +1,7 @@
 {
   "id": "the_metabolic_syndrome",
   "name": "The Metabolic Syndrome",
+  "hyTerms": ["Insulin resistance","free fatty acids","apoB","apoC-III","PAI-1","TNF-alpha","IL-6","adiponectin","leptin resistance","NCEP:ATPIII","waist circumference","acanthosis nigricans","lipoatrophy","obstructive sleep apnea","polycystic ovary syndrome","MAFLD","MASH","hsCRP","fibrinogen","Hyperuricemia","FIB-4 fibrosis score","elastography","metformin","GLP-1 receptor agonist","bariatric surgery","small, dense"],
   "system": "Endocrine/Metabolic",
   "class": "non_infective",
   "chapter": 420,
@@ -85,7 +86,7 @@
       "Control blood pressure, favouring renin-angiotensin system inhibitors given their metabolic profile",
       "Address hyperglycaemia and insulin resistance with metformin alongside lifestyle measures to reduce progression to type 2 diabetes",
       "Consider weight-loss pharmacotherapy such as a GLP-1 receptor agonist, or bariatric surgery, for obesity not controlled by lifestyle alone",
-      "Screen for and treat associated conditions — obstructive sleep apnoea and metabolic-dysfunction-associated fatty liver disease",
+      "Screen for and treat associated conditions: obstructive sleep apnoea and metabolic-dysfunction-associated fatty liver disease",
       "Reduce global cardiovascular risk with smoking cessation and periodic monitoring of glycaemia, lipids and blood pressure"
     ]
   },
@@ -119,6 +120,11 @@
         }
       ],
       "caption": "Aligned with 2009 Harmonized Consensus Statement (IDF, NHLBI, AHA, WHF, IAS, IASO)."
+    },
+    {
+      "id": "the_metabolic_syndrome-metabolic-syndrome-obesity-total-management-ada-easo-2024-icmr-nin-consensus-india-south-asian-cutoffs",
+      "title": "Metabolic Syndrome & Obesity Total Management (ADA/EASO 2024 / ICMR-NIN / Consensus India South Asian Cutoffs)",
+      "page": "/kb/pathways/metabolic-syndrome-obesity-total-management-ada-easo-2024-icmr-nin-consensus-india-south-asian-cutoffs.html"
     }
   ],
   "tables": [
@@ -164,7 +170,7 @@
   "citations": [
     {
       "id": "c1",
-      "label": "Entry text (source not recorded)",
+      "label": "Entry text (reference not recorded)",
       "kind": "entry"
     }
   ],
@@ -506,6 +512,17 @@
           "cite": "c1"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "the-metabolic-syndrome-fig1",
+      "type": "image",
+      "title": "Metabolic Syndrome Pathophysiology",
+      "src": "v1/kb/media/the-metabolic-syndrome-fig1.webp",
+      "alt": "Pathophysiologic illustration of metabolic syndrome showing visceral adipose tissue releasing free fatty acids to induce hepatic steatosis, muscle insulin receptor defect, and endothelial dysfunction.",
+      "caption": "Diagram illustrating visceral adiposity, free fatty acid release, hepatic steatosis, and endothelial dysfunction. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

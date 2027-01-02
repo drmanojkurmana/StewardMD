@@ -3,7 +3,7 @@
  "module": "ahs-prostate",
  "subject": "adult-health-surgery",
  "title": "Prostate disorders: benign enlargement, infection, cancer and complications",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "Prostate disorders range from **benign prostatic hyperplasia** to infection and cancer. Benign enlargement causes lower urinary tract symptoms such as hesitancy, a poor stream and nocturia. **Alpha blockers** such as tamsulosin relax smooth muscle and act within days. **Finasteride** inhibits 5 alpha reductase, so less testosterone becomes dihydrotestosterone and the gland shrinks over months. Acute retention needs urethral catheterisation.",
@@ -95,6 +95,17 @@
    }
   },
   {
+   "tx": "Investigation of suspected **prostate cancer** starts with PSA and rectal examination, since raised PSA alone never confirms cancer. The paired scans show a dark T2 lesion with **restricted diffusion** in the peripheral zone plus the planned needle path. **Targeted biopsy** of such an MRI lesion gives the best yield, and histology then reports the Gleason grade group.",
+   "say": "When prostate cancer is suspected, blood testing and physical examination come first, since a high PSA alone does not prove cancer. The scans show a dark spot with limited water movement in the outer zone of the gland, with a needle route marked for sampling. Aiming the biopsy at this spot gives the most reliable tissue, and grading of the sample then guides further care.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/ahs-prostate-gen1.webp",
+    "alt": "Paired prostate scans show a dark lesion with limited diffusion and a marked biopsy needle path.",
+    "caption": "Prostate scans showing suspicious lesion with biopsy path, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Management depends on **risk group** and extent of disease. Low-risk localised cancer in older men with limited life expectancy often suits active surveillance with regular PSA and review. Higher-risk localised disease is treated with curative intent by surgery or radiotherapy. Metastatic disease, including bone spread, is treated with **androgen deprivation therapy**, which suppresses testicular androgens. Bone pain and raised alkaline phosphatase suggest skeletal disease.",
    "say": "Management depends on risk group and extent of disease. Low-risk localised cancer in older men with limited life expectancy often suits active surveillance, with regular PSA testing and review. Higher-risk localised disease is treated with curative intent by surgery or radiotherapy. Metastatic disease, including bone spread, is treated with androgen deprivation therapy, which suppresses testicular androgens. Bone pain and raised alkaline phosphatase suggest skeletal disease.",
    "vis": {
@@ -127,6 +138,51 @@
    "tx": "In known prostate cancer, persistent back pain with raised alkaline phosphatase suggests **bone metastases**, even when neurology is normal. Do not dismiss these red flags. Treat metastatic disease with **androgen deprivation therapy**. Choose surveillance over treatment when comorbidity limits benefit and the patient prefers to avoid side effects.",
    "say": "In known prostate cancer, persistent back pain with raised alkaline phosphatase suggests bone metastases, even when neurology is normal. Do not dismiss these red flags. Treat metastatic disease with androgen deprivation therapy. Choose surveillance over treatment when comorbidity limits benefit and the patient prefers to avoid side effects.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Benign prostatic enlargement causes a poor stream and nocturia. Tamsulosin works within days. Finasteride blocks 5 alpha reductase and shrinks the gland over months. Acute prostatitis is febrile and boggy. Do not massage or biopsy it. Cancer workup uses PSA, rectal examination, MRI, and targeted biopsy with a Gleason group. Low-risk disease may be watched. Bone pain with high alkaline phosphatase needs androgen deprivation.",
+   "say": "High-yield for the exam: Benign prostatic enlargement causes a poor stream and nocturia. Tamsulosin works within days. Finasteride blocks 5 alpha reductase and shrinks the gland over months. Acute prostatitis is febrile and boggy. Do not massage or biopsy it. Cancer workup uses PSA, rectal examination, MRI, and targeted biopsy with a Gleason group. Low-risk disease may be watched. Bone pain with high alkaline phosphatase needs androgen deprivation.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "LUTS drugs",
+      "Tamsulosin acts within days"
+     ],
+     [
+      "Shrinkage",
+      "Finasteride blocks 5 alpha reductase"
+     ],
+     [
+      "Acute prostatitis",
+      "Fever and a tender boggy gland"
+     ],
+     [
+      "Avoid in sepsis",
+      "No massage and no biopsy"
+     ],
+     [
+      "Cancer start",
+      "PSA plus rectal examination"
+     ],
+     [
+      "Best biopsy",
+      "Target the MRI lesion"
+     ],
+     [
+      "Low risk",
+      "Active surveillance in selected men"
+     ],
+     [
+      "Bone spread",
+      "Androgen deprivation therapy"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [],

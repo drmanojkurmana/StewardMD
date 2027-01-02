@@ -11,7 +11,7 @@
      "label": "Medical group",
      "feeder": "MD/DNB General Medicine",
      "kind": "medical",
-     "includes": "Cardiology, Neurology, Nephrology and 10 more",
+     "includes": "Cardiology, Neurology, Nephrology and 9 more",
      "subjects": [
       "ss-general-medicine",
       "ss-cardiology",
@@ -21,7 +21,6 @@
       "ss-hepatology",
       "ss-endocrinology",
       "ss-haematology",
-      "ss-medical-oncology",
       "ss-rheumatology-immunology",
       "ss-pulmonology",
       "ss-infectious-diseases",
@@ -37,13 +36,14 @@
      "includes": "Urology, Neurosurgery, Surgical Oncology and 5 more",
      "subjects": [
       "ss-biostatistics",
-      "ss-general-surgery",
-      "ss-urology",
-      "ss-neurosurgery",
-      "ss-surgical-oncology",
       "ss-ctvs",
+      "ss-neurosurgery",
       "ss-paediatric-surgery",
       "ss-plastic-surgery",
+      "ss-urology",
+      "ss-general-surgery",
+      "ss-surgical-oncology",
+      "ss-ctvs",
       "ss-vascular-surgery"
      ]
     },
@@ -67,6 +67,7 @@
      "includes": "Neonatology, Paediatric Cardiology and 6 more",
      "subjects": [
       "ss-biostatistics",
+      "ss-paediatric-cardiology",
       "ss-neonatology",
       "ss-paediatric-cardiology",
       "ss-paediatric-neurology",
@@ -85,6 +86,8 @@
      "includes": "Gynaecological Oncology, Reproductive Medicine",
      "subjects": [
       "ss-biostatistics",
+      "ss-gynaecological-oncology",
+      "ss-reproductive-medicine",
       "ss-gynaecological-oncology",
       "ss-reproductive-medicine"
      ]
@@ -107,21 +110,9 @@
      "id": "radio-diagnosis",
      "label": "Radio-diagnosis group",
      "feeder": "MD/DNB Radiodiagnosis",
-     "kind": "medical",
-     "includes": "Radiology plus the medical subjects and Biostatistics",
+     "kind": "own",
+     "includes": "Radiology and Biostatistics",
      "subjects": [
-      "ss-general-medicine",
-      "ss-cardiology",
-      "ss-neurology",
-      "ss-nephrology",
-      "ss-gastroenterology",
-      "ss-hepatology",
-      "ss-endocrinology",
-      "ss-haematology",
-      "ss-medical-oncology",
-      "ss-rheumatology-immunology",
-      "ss-pulmonology",
-      "ss-infectious-diseases",
       "ss-biostatistics",
       "ss-radiology"
      ]
@@ -130,22 +121,10 @@
      "id": "respiratory",
      "label": "Respiratory Medicine group",
      "feeder": "MD/DNB Respiratory Medicine",
-     "kind": "medical",
-     "includes": "Pulmonology, Critical Care plus the medical subjects and Biostatistics",
+     "kind": "own",
+     "includes": "Pulmonology and Biostatistics",
      "subjects": [
-      "ss-general-medicine",
-      "ss-cardiology",
-      "ss-neurology",
-      "ss-nephrology",
-      "ss-gastroenterology",
-      "ss-hepatology",
-      "ss-endocrinology",
-      "ss-haematology",
-      "ss-medical-oncology",
-      "ss-rheumatology-immunology",
       "ss-pulmonology",
-      "ss-infectious-diseases",
-      "ss-critical-care",
       "ss-biostatistics"
      ]
     },
@@ -209,21 +188,10 @@
      "id": "critical-care",
      "label": "Critical Care group",
      "feeder": "Critical Care Medicine (own paper)",
-     "kind": "medical",
-     "includes": "Critical Care, Pulmonology plus the medical subjects and Biostatistics",
+     "kind": "only",
+     "includes": "Critical Care, Pulmonology and Biostatistics",
      "subjects": [
-      "ss-general-medicine",
-      "ss-cardiology",
-      "ss-neurology",
-      "ss-nephrology",
-      "ss-gastroenterology",
-      "ss-hepatology",
-      "ss-endocrinology",
-      "ss-haematology",
-      "ss-medical-oncology",
-      "ss-rheumatology-immunology",
       "ss-pulmonology",
-      "ss-infectious-diseases",
       "ss-critical-care",
       "ss-biostatistics"
      ]
@@ -232,21 +200,10 @@
      "id": "medical-oncology",
      "label": "Medical Oncology group",
      "feeder": "Medical Oncology (own paper)",
-     "kind": "medical",
-     "includes": "Medical Oncology plus the medical subjects and Biostatistics",
+     "kind": "only",
+     "includes": "Medical Oncology and Biostatistics",
      "subjects": [
-      "ss-general-medicine",
-      "ss-cardiology",
-      "ss-neurology",
-      "ss-nephrology",
-      "ss-gastroenterology",
-      "ss-hepatology",
-      "ss-endocrinology",
-      "ss-haematology",
       "ss-medical-oncology",
-      "ss-rheumatology-immunology",
-      "ss-pulmonology",
-      "ss-infectious-diseases",
       "ss-biostatistics"
      ]
     }

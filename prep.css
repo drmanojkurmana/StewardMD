@@ -112,7 +112,7 @@ body.dark .pn-root .pn-bar-logo.pn-lg-d { display: inline-block; }
 .pn-root .pn-chip { flex: 0 0 auto; min-height: 40px; padding: 0 14px; border-radius: var(--pn-r-pill); border: 1px solid var(--pn-edge); background: var(--pn-card); font-size: 14px; font-weight: 600; white-space: nowrap; transition: background-color var(--pn-d-press) ease, color var(--pn-d-press) ease, border-color var(--pn-d-press) ease, transform var(--pn-d-press) var(--pn-ease); }
 .pn-root .pn-chip:active { transform: scale(.96); }
 .pn-root .pn-chip.on { background: var(--pn-pri-soft); border-color: color-mix(in srgb, var(--pn-pri) 45%, transparent); color: var(--pn-pri-ink); }
-.pn-root .pn-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+.pn-root .pn-wrap { display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px; }
 
 /* ---- body ---- */
 .pn-root .pn-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
@@ -163,6 +163,100 @@ body.dark .pn-root .pn-bar-logo.pn-lg-d { display: inline-block; }
 .pn-root .pn-next .pn-ri { background: var(--pn-pri-soft); color: var(--pn-pri-ink); }
 .pn-root .pn-next .pn-rb small { order: -1; font-size: 12px; font-weight: 600; letter-spacing: .01em; color: var(--pn-mut); }
 .pn-root .pn-next .pn-rb b { font-size: 15.5px; font-weight: 650; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Compact home (owner 2026-11-17: "overwhelming, more options, more scrolling"). The same rows and actions, laid out
+   tighter: Practise as icon tiles, Play as a sideways strip whose next card peeks in, Subjects cut to 6 with Show all,
+   and PrepReels as one card beside Solve next. */
+/* Below the countdown everything scrolls solid (owner 2026-12-20: melting only till the countdown, not further
+   scroll; colour theme stays the old one, 2026-12-20: no background is painted here, so the tide field behind
+   the transparent root shows exactly as before): sections under the hero sit above it, and the engine hides the
+   hero once covered (lqh-gone), so it can never ghost through on further scroll. The hero stays sticky and melts. */
+.pn-root .pn-home > * { position: relative; z-index: 1; }
+.pn-root .pn-home > #pnPlanTop.lqh-hero { position: sticky; z-index: -1; }
+/* Exactly two rows (owner 2026-12-20: "I need only two rows, I don't want this type of UI mistakes"): the Practise
+   tiles flow down two equal rows and sideways with snap, four full tiles across, the rest one swipe away. Every tile
+   is the same size; labels wrap to two lines and never clip. */
+/* Owner 2026-12-28: all Practise tiles visible, symmetric 4 columns, NO sideways scroll, no free spaces.
+   Hardened after the simulator screenshot (old 2-row column-flow grid still cached there, tiles cut at the
+   right edge): the container can never exceed the phone width, tiles can never exceed their quarter, and
+   .pn-row's base width:100% is explicitly cancelled so no tile can force overflow at 390-430px. Flex wrap
+   keeps the last row growing equally edge to edge whatever the tile count (11, 12 or 13). */
+.pn-root .pn-home > .pn-group.pn-grid4 { display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; border: 0; border-radius: 0; background: none; overflow: hidden; box-shadow: none; padding: 2px; margin: -2px; }
+.pn-root .pn-home > .pn-grid4 > .pn-row { flex: 1 1 calc((100% - 24px) / 4); width: auto; max-width: 100%; min-width: 0; box-sizing: border-box; }
+.pn-root .pn-home > .pn-group.pn-grid4::-webkit-scrollbar { display: none; }
+.pn-root .pn-home > .pn-grid4 > .pn-row { flex-direction: column; justify-content: flex-start; align-items: center; gap: 7px; height: 96px; min-height: 96px; padding: 12px 4px 8px; border: 1px solid var(--pn-edge); border-radius: var(--pn-r-lg); background: var(--pn-card); text-align: center; scroll-snap-align: start; overflow: hidden; }
+.pn-root .pn-home > :is(.pn-grid4, .pn-strip) > .pn-row::before, .pn-root .pn-home > :is(.pn-grid4, .pn-strip) > .pn-row > svg:last-child, .pn-root .pn-home > .pn-grid4 .pn-rb small { display: none; }
+.pn-root .pn-home > :is(.pn-grid4, .pn-strip) > .pn-row { border-color: var(--pn-card-edge); box-shadow: var(--pn-elev); }
+.pn-root .pn-home > .pn-grid4 .pn-rb { flex: 0 0 auto; align-items: center; }
+.pn-root .pn-home > .pn-grid4 .pn-rb { min-width: 0; width: 100%; }
+.pn-root .pn-home > .pn-grid4 .pn-rb b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; white-space: normal; overflow-wrap: normal; word-break: normal; hyphens: none; font-size: 11.5px; font-weight: 600; letter-spacing: -.02em; line-height: 1.2; }
+.pn-root .pn-home > .pn-group.pn-strip { flex-direction: row; gap: 8px; overflow-x: auto; overflow-y: hidden; border: 0; border-radius: 0; background: none; box-shadow: none; padding: 2px 0 8px; margin-bottom: -8px; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.pn-root .pn-home > .pn-strip::-webkit-scrollbar { display: none; }
+.pn-root .pn-home > .pn-strip > .pn-row { flex: 0 0 148px; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 8px; min-height: 124px; padding: 12px; border: 1px solid var(--pn-edge); border-radius: var(--pn-r-lg); background: var(--pn-card); scroll-snap-align: start; }
+.pn-root .pn-home > .pn-strip .pn-rb b { font-size: 14px; line-height: 1.25; }
+.pn-root .pn-home > .pn-strip .pn-rb small { font-size: 12.5px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.pn-root .pn-mgh { display: flex; gap: 8px; }
+.pn-root .pn-mgh > .pn-next { flex: 1 1 auto; min-width: 0; }
+.pn-root .pn-mgh > .pn-mgh-sv { flex: 0 0 auto; }
+/* PrepReels card (owner 2026-11-28: glowing, premium, sliding motion; "mixture of A and B"). Palette 02 Amber & Violet
+   (vault/design/palettes). A: a light travels round the edge (conic rim) and a mini reel on the right slides a question,
+   a video and an image up in turn. B: under the title a strip of the feed's card kinds glides past. Behind it all,
+   amber and violet light drift on a dark ground. Dark in both themes on purpose (a media card). Still under reduced
+   motion and Low Power Mode (html.smd-low-power): the rim, reel, strip and glow stop where they rest. */
+@property --mgx-ang { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.pn-root .pn-home .pn-next.pn-mgx { --mg-ground: #1a1a1f; --mg-deep: #2d2b55; --mg-violet: #6a5acd; --mg-orchid: #a678b9; --mg-cream: #f0d9b5; --mg-amber: #f4a62a;
+  display: block; padding: 1px; border: 0; color: #fbf6ee; overflow: hidden;
+  background: conic-gradient(from var(--mgx-ang), rgba(255, 255, 255, .07) 0 44%, rgba(244, 166, 42, .5) 60%, rgba(166, 120, 185, .3) 72%, rgba(255, 255, 255, .07) 88%);
+  box-shadow: 0 12px 28px -18px rgba(0, 0, 0, .45);
+  animation: mgx-rim 14s linear infinite; transition: transform 160ms cubic-bezier(.16, 1, .3, 1); }
+.pn-root .pn-home .pn-next.pn-mgx:active { transform: scale(.985); }
+.pn-root .pn-mgx-in { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; gap: 12px; padding: 12px 14px 13px; border-radius: calc(var(--pn-r-lg) - 1px); background: var(--mg-ground); }
+.pn-root .pn-next.pn-mgx:active .pn-mgx-in { background: #202027; }
+.pn-root .pn-mgx-glow { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.pn-root .pn-mgx-glow::before, .pn-root .pn-mgx-glow::after { content: ""; position: absolute; inset: -30% -20%; }
+.pn-root .pn-mgx-glow::before { background: radial-gradient(40% 60% at 16% 30%, rgba(244, 166, 42, .14), transparent 72%); animation: mgx-a 14s ease-in-out infinite alternate; }
+.pn-root .pn-mgx-glow::after { background: radial-gradient(42% 70% at 88% 60%, rgba(106, 90, 205, .24), rgba(166, 120, 185, .06) 50%, transparent 76%); animation: mgx-b 16s ease-in-out infinite alternate; }
+
+.pn-root .pn-mgx-top { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.pn-root .pn-next.pn-mgx .pn-ri { position: relative; background: linear-gradient(160deg, #f7b94a, var(--mg-amber)); color: var(--mg-ground); box-shadow: 0 4px 10px -6px rgba(0, 0, 0, .5); }
+.pn-root .pn-next.pn-mgx .pn-ri::after { content: ""; position: absolute; inset: -5px; border-radius: inherit; border: 1px solid rgba(240, 217, 181, .3); animation: mgx-ring 4s cubic-bezier(.16, 1, .3, 1) infinite; }
+.pn-root .pn-next.pn-mgx .pn-rb { flex: 1 1 auto; min-width: 0; }
+.pn-root .pn-next.pn-mgx .pn-rb small { color: var(--mg-cream); }
+.pn-root .pn-next.pn-mgx .pn-rb b { color: #fff; }
+
+/* A: the mini reel. Three cards take turns sliding up into a small window. */
+.pn-root .pn-mgx-reel { position: relative; flex: 0 0 auto; width: 34px; height: 44px; overflow: hidden; border-radius: 9px; background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1px rgba(240, 217, 181, .18); }
+.pn-root .pn-mgx-reel i { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 9px; color: var(--mg-ground); transform: translateY(110%); animation: mgx-reel 7.5s cubic-bezier(.16, 1, .3, 1) infinite; }
+.pn-root .pn-mgx-reel i.q { background: var(--mg-cream); animation-delay: 0s; }
+.pn-root .pn-mgx-reel i.v { background: var(--mg-amber); animation-delay: 2.5s; }
+.pn-root .pn-mgx-reel i.i { background: var(--mg-orchid); animation-delay: 5s; }
+
+/* B: the strip. The kinds glide left in a loop (the list is drawn twice), faded at both ends. */
+.pn-root .pn-mgx-strip { display: block; overflow: hidden; margin: 0 -14px; -webkit-mask: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); mask: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }
+.pn-root .pn-mgx-track { display: flex; gap: 8px; width: max-content; padding: 0 14px; animation: mgx-slide 22s linear infinite; }
+.pn-root .pn-mgx-k { flex: 0 0 auto; display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 8px; align-items: center; min-width: 124px; padding: 8px 11px 8px 9px; border-radius: 12px; background: rgba(255, 255, 255, .05); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07); text-align: left; }
+.pn-root .pn-mgx-k svg { grid-row: 1 / 3; width: 26px; height: 26px; padding: 6px; border-radius: 8px; box-sizing: border-box; }
+.pn-root .pn-mgx-k b { font-size: 12.5px; font-weight: 650; color: #fff; line-height: 1.2; }
+.pn-root .pn-mgx-k small { font-size: 11px; font-weight: 500; color: rgba(240, 217, 181, .78); line-height: 1.2; white-space: nowrap; }
+.pn-root .pn-mgx-k.q svg { background: rgba(240, 217, 181, .16); color: var(--mg-cream); }
+.pn-root .pn-mgx-k.v svg { background: rgba(244, 166, 42, .18); color: var(--mg-amber); }
+.pn-root .pn-mgx-k.i svg { background: rgba(166, 120, 185, .22); color: #d3b1e0; }
+.pn-root .pn-mgx-k.p svg { background: rgba(106, 90, 205, .26); color: #b9b0f0; }
+.pn-root .pn-mgx-k.l svg { background: rgba(240, 217, 181, .12); color: var(--mg-cream); }
+
+@keyframes mgx-rim { to { --mgx-ang: 360deg; } }
+@keyframes mgx-a { to { transform: translateX(14%); } }
+@keyframes mgx-b { to { transform: translateX(-16%); } }
+@keyframes mgx-ring { 0% { transform: scale(.9); opacity: .9; } 100% { transform: scale(1.35); opacity: 0; } }
+@keyframes mgx-reel { 0% { transform: translateY(110%); } 6%, 30% { transform: translateY(0); } 36%, 100% { transform: translateY(-110%); } }
+@keyframes mgx-slide { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .pn-root .pn-home .pn-next.pn-mgx, .pn-root .pn-mgx-glow::before, .pn-root .pn-mgx-glow::after, .pn-root .pn-next.pn-mgx .pn-ri::after, .pn-root .pn-mgx-reel i, .pn-root .pn-mgx-track { animation: none; }
+  .pn-root .pn-mgx-reel i.q { transform: none; }
+}
+/* Low Power no longer stills the PrepReels card (owner 2026-11-29: it must stay live); reduced motion still does. */
+.pn-root .pn-subs.pn-cut > .pn-tile:nth-child(n+7) { display: none; }
+.pn-root .pn-subs-all { align-self: stretch; }
+
 
 /* ---- subjects: one list on a phone (name, modules done, MCQs, a thin progress line), a grid of rows from 700 px ---- */
 .pn-root .pn-subs { display: grid; grid-template-columns: minmax(0, 1fr); border: 1px solid var(--pn-edge); border-radius: var(--pn-r-lg); background: var(--pn-card); overflow: hidden; }
@@ -203,6 +297,12 @@ body.dark .pn-root .pn-bar-logo.pn-lg-d { display: inline-block; }
 .pn-root .pn-stars svg { width: 14px; height: 14px; }
 .pn-root .pn-st { flex: 0 0 auto; padding: 4px 9px; border-radius: var(--pn-r-pill); background: var(--pn-s1); font-size: 12px; font-weight: 650; color: var(--pn-mut); font-variant-numeric: tabular-nums; }
 .pn-root .pn-st.done { background: var(--pn-ok-bg); color: var(--pn-ok); }
+/* Done ticks (owner 2026-11-28): a read lesson, a done paper, subject set or plan day shows a filled check before its
+   chevron; the row still opens to redo. .pn-donel is the "Done on ..." line on a paper's panel. */
+.pn-root .pn-donetk { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: var(--pn-ok); color: var(--pn-card); }
+.pn-root .pn-donetk svg { width: 15px; height: 15px; stroke-width: 3; }
+.pn-root .pn-donel { display: flex; align-items: center; gap: 8px; margin: 4px 0 8px; padding: 8px 12px; border-radius: 12px; background: var(--pn-ok-bg); color: var(--pn-ok); font-size: 14px; font-weight: 600; }
+.pn-root .pn-donel svg { flex: 0 0 auto; width: 16px; height: 16px; }
 
 /* ---- panels and buttons ---- */
 .pn-root .pn-panel { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 18px 16px; border-radius: var(--pn-r-lg); background: var(--pn-card); border: 1px solid var(--pn-edge); }
@@ -235,7 +335,7 @@ body.dark .pn-root .pn-link { color: var(--pn-pri); }
 /* ---- search ---- */
 .pn-root .pn-sl { display: flex; flex-direction: column; gap: 6px; }
 .pn-root .pn-in { width: 100%; min-height: 50px; padding: 0 16px; border: 1px solid var(--pn-edge); border-radius: var(--pn-r-md); background: var(--pn-card); color: var(--pn-text); font: inherit; font-size: 16px; transition: border-color var(--pn-d-press) ease, box-shadow var(--pn-d-press) ease; }
-.pn-root .pn-in:focus { outline: none; border-color: var(--pn-pri); box-shadow: 0 0 0 3px color-mix(in srgb, var(--pn-pri) 22%, transparent); }
+.pn-root .pn-in:focus { outline: none; border-color: color-mix(in srgb, var(--pn-text) 32%, var(--pn-edge)); box-shadow: none; }
 
 /* ---- question runner ---- */
 .pn-root .pn-run { gap: 14px; }
@@ -419,12 +519,18 @@ body.dark .pn-root .pn-sheet { box-shadow: none; }
 .pn-root .pn-vimg { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: var(--pn-r-md); overflow: hidden; background: #fff; transition: transform var(--pn-d-press) var(--pn-ease); }
 .pn-root .pn-vimg:active { transform: scale(.985); }
 .pn-root .pn-vimg img { display: block; width: 100%; height: auto; }
+/* The watermark host around a figure (prep-lessons.js wmImg, prep-pyq.js figure): the overlay sits on its box, so the
+   box hugs the picture. --ar is the image's width / height (from the lesson data, or set on load for a PYQ image). */
+.pn-root .pn-wmh { display: block; }
+.pn-root .pn-yq-fig .pn-wmh { width: min(100%, calc(60vh * var(--ar, 99))); }
+.pn-root .pn-yq-fig .pn-wmh img { width: 100%; max-height: 60vh; object-fit: contain; }
 body.dark .pn-root .pn-vimg img, body.dark .pn-root .pn-zoom-b img { filter: brightness(.94); }
 .pn-root .pn-vfig figcaption { display: flex; gap: 8px; align-items: flex-start; padding: 0 4px; font-size: 13px; line-height: 1.4; color: var(--pn-mut); }
 .pn-root .pn-vzi { flex: 0 0 auto; display: inline-flex; margin-top: 1px; color: var(--pn-pri); }
 .pn-root .pn-vzi svg { width: 16px; height: 16px; }
 /* bottom bar: a solid shelf with a hairline; the text scrolls under it */
-.pn-root .pn-lsn-bar { position: relative; z-index: 1; flex: 0 0 auto; display: flex; align-items: center; gap: 8px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--pn-edge); background: var(--pn-bg); }
+/* Its own layer above the step: on iOS a 3D flip card scrolled under the bar otherwise takes the Play tap. */
+.pn-root .pn-lsn-bar { position: relative; z-index: 5; transform: translateZ(0); flex: 0 0 auto; display: flex; align-items: center; gap: 8px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--pn-edge); background: var(--pn-bg); }
 .pn-root .pn-lsn-bar > *, .pn-root .pn-lsn-bin > * { flex: 0 0 auto; }
 /* The controls sit in the 720 px reading column; the shelf behind them stays the full width. */
 .pn-root .pn-lsn-bin { display: flex; align-items: center; gap: 8px; width: 100%; max-width: 720px; margin: 0 auto; }
@@ -453,7 +559,7 @@ body.dark .pn-root .pn-vimg img, body.dark .pn-root .pn-zoom-b img { filter: bri
 .pn-root .pn-zoom-sc { flex: 1 1 auto; min-height: 0; display: flex; align-items: center; padding: 8px; overscroll-behavior: contain; }
 .pn-root .pn-zoom-b { display: block; flex: 0 0 auto; width: 100%; margin: auto; padding: 0; border: 0; border-radius: var(--pn-r-sm); background: #fff; cursor: zoom-in; }
 .pn-root .pn-zoom-b.big { cursor: zoom-out; }
-.pn-root .pn-zoom-b img { display: block; width: 100%; height: auto; border-radius: var(--pn-r-sm); }
+.pn-root .pn-zoom-b img { display: block; width: 100%; height: auto; border-radius: var(--pn-r-sm); -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-user-drag: none; }
 .pn-root .pn-zoom-h { padding: 6px 16px calc(14px + env(safe-area-inset-bottom, 0px)); font-size: 12px; text-align: center; color: #a9b1c7; }
 @keyframes pn-step-f { from { opacity: 0; transform: translateX(16px); } }
 @keyframes pn-step-r { from { opacity: 0; transform: translateX(-16px); } }
@@ -474,7 +580,7 @@ body.dark .pn-root .pn-vimg img, body.dark .pn-root .pn-zoom-b img { filter: bri
 .pn-root .pn-yq-subs li { display: flex; align-items: center; padding: 8px 14px; font-size: 15px; }
 .pn-root .pn-yq-subs li + li { border-top: 1px solid var(--pn-line); }
 .pn-root .pn-yq-chips { padding-bottom: 2px; }
-.pn-root .pn-yq-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.pn-root .pn-yq-tags { display: flex; flex-direction: row; flex-wrap: wrap; gap: 6px; }
 .pn-root .pn-yq-tag { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; min-height: 28px; padding: 3px 10px 3px 8px; border-radius: var(--pn-r-pill); background: var(--pn-pri-soft); color: var(--pn-pri-ink); font-size: 12px; font-weight: 650; line-height: 1.3; }
 .pn-root .pn-yq-tag > span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pn-root .pn-yq-fig .pn-vimg { max-height: 60vh; display: flex; align-items: center; justify-content: center; }
@@ -583,7 +689,7 @@ body.dark .pn-root .pn-vimg img, body.dark .pn-root .pn-zoom-b img { filter: bri
 .pn-root .pn-lsn-prog i.cur { flex-basis: 22px; background: var(--pn-pri); }
 .pn-root .pn-lsn-tx { font-size: 21px; line-height: 1.6; letter-spacing: -.011em; }
 @media (min-width: 600px) { .pn-root .pn-lsn-tx { font-size: 22px; } }
-.pn-root .pn-lsn-tx b { font-weight: 700; color: var(--pn-text); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; text-decoration-color: color-mix(in srgb, var(--pn-pri) 55%, transparent); text-decoration-skip-ink: auto; }
+.pn-root .pn-lsn-tx b { font-weight: 700; color: var(--pn-text); text-decoration: none; }   /* key terms: black bold only, no coloured underline (owner 2026-11-11) */
 @media (max-width: 751px) {
   .pn-root .pn-lsn-step > .pn-vis-image { width: auto; margin: 0 -16px; padding: 0 0 10px; border-radius: 0; border: 0; box-shadow: none; background: none; }
   .pn-root .pn-lsn-step > .pn-vis-image .pn-vimg { border-radius: 0; }
@@ -736,7 +842,7 @@ body.dark .pn-root .pn-vimg img, body.dark .pn-root .pn-zoom-b img { filter: bri
 .pn-root .pn-subbar .d, .pn-root .pn-subkey .d { background: var(--pn-pri); }
 .pn-root .pn-subbar .p, .pn-root .pn-subkey .p { background: color-mix(in srgb, var(--pn-pri) 40%, var(--pn-s2)); }
 .pn-root .pn-subbar .n, .pn-root .pn-subkey .n { background: var(--pn-s2); }
-.pn-root .pn-subkey { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12.5px; font-weight: 600; color: var(--pn-mut); font-variant-numeric: tabular-nums; }
+.pn-root .pn-subkey { display: flex; flex-direction: row; flex-wrap: wrap; gap: 4px 14px; font-size: 12.5px; font-weight: 600; color: var(--pn-mut); font-variant-numeric: tabular-nums; }
 .pn-root .pn-subkey > span { display: inline-flex; align-items: center; gap: 6px; }
 .pn-root .pn-subkey i { flex: none; width: 8px; height: 8px; min-width: 0; }
 
@@ -780,6 +886,16 @@ body.dark .pn-root .pn-vimg img, body.dark .pn-root .pn-zoom-b img { filter: bri
 .pn-root .pn-seg4 .pn-chip { min-width: 0; padding: 0 6px; }
 .pn-root .pn-seg4:has(> :nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .pn-root .pn-cm .pn-chip:not(.on) { background: var(--pn-s1); border-color: transparent; }
+/* Topics inside each picked subject: one row per subject that opens to its topic chips. */
+.pn-root .pn-cm .pn-wrap + .pn-sec, .pn-root .pn-cm-tl + * { padding-top: 12px; }
+.pn-root .pn-cm-tl { display: grid; gap: 8px; }
+.pn-root .pn-cm-t { display: grid; gap: 10px; }
+.pn-root .pn-cm-th { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 48px; padding: 8px 12px; border: 0; border-radius: 12px; background: var(--pn-s1); color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.pn-root .pn-cm-th span { display: grid; gap: 2px; min-width: 0; }
+.pn-root .pn-cm-th small { color: var(--pn-mut); font-size: 13px; font-variant-numeric: tabular-nums; }
+.pn-root .pn-cm-th svg { width: 18px; height: 18px; flex: none; color: var(--pn-mut); transition: transform .2s cubic-bezier(.2, .8, .2, 1); }
+.pn-root .pn-cm-th[aria-expanded="true"] svg { transform: rotate(90deg); }
+@media (prefers-reduced-motion: reduce) { .pn-root .pn-cm-th svg { transition: none; } }
 .pn-root .pn-cm-sum { text-align: center; font-size: 14px; font-weight: 600; color: var(--pn-mut); padding-top: 4px; font-variant-numeric: tabular-nums; }
 
 .pn-root #pnDl .pn-mod.on { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pn-ok) 55%, transparent); }
@@ -788,7 +904,7 @@ body.dark .pn-root .pn-vimg img, body.dark .pn-root .pn-zoom-b img { filter: bri
 /* Question grid: cells and a key drawn with the same marks. */
 .pn-root .pn-qgrid { grid-template-columns: repeat(auto-fill, minmax(50px, 1fr)); gap: 8px; }
 .pn-root .pn-qn { height: 50px; border-radius: var(--pn-r-md); border-width: 1px; border-color: var(--pn-edge); font-family: var(--pn-num); font-size: 16px; font-weight: 650; }
-.pn-root .pn-qkey { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.pn-root .pn-qkey { display: flex; flex-direction: row; flex-wrap: wrap; gap: 6px 16px; }
 .pn-root .pn-qkey span { display: inline-flex; align-items: center; gap: 6px; }
 .pn-root .pn-qkey i { width: 14px; height: 14px; border-radius: var(--pn-r-xs); background: var(--pn-card); box-shadow: inset 0 0 0 1px var(--pn-edge); }
 .pn-root .pn-qkey i.ans { background: var(--pn-fill); box-shadow: none; }
@@ -815,6 +931,9 @@ body.dark .pn-root .pn-vimg img, body.dark .pn-root .pn-zoom-b img { filter: bri
 /* ---- sheets: a real grab handle, drag state, a sticky action bar on scrolling sheets ---- */
 .pn-root .pn-sheet { --pn-sheet: var(--pn-card); }
 .pn-root .pn-grab { position: relative; flex: 0 0 auto; touch-action: none; }
+/* The sheet drag also starts from the header row (prep.js bindSheetDrag); without none here Android Chrome
+   claimed a downward header drag as overscroll and pointercancelled the sheet drag (2026-12-15). */
+.pn-root .pn-sheet-h { touch-action: none; }
 .pn-root .pn-grab::before { content: ""; position: absolute; inset: -14px -120px -12px; }
 .pn-root .pn-sheet > * { flex-shrink: 0; }
 .pn-root .pn-sheet.pn-drag { will-change: transform; }
@@ -829,7 +948,7 @@ body.dark .pn-root .pn-vimg img, body.dark .pn-root .pn-zoom-b img { filter: bri
 .pn-root .pt-chat { gap: 14px; }
 .pn-root .pt-ctx { position: sticky; top: -2px; z-index: 2; display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border-radius: var(--pn-r-lg); background: var(--pn-card); border: 1px solid var(--pn-edge); }
 .pn-root .pt-q { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; font-size: 15px; font-weight: 600; line-height: 1.45; }
-.pn-root .pt-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.pn-root .pt-pills { display: flex; flex-direction: row; flex-wrap: wrap; gap: 6px; }
 .pn-root .pt-pill { display: inline-flex; align-items: center; min-height: 28px; padding: 0 11px; border-radius: var(--pn-r-pill); background: var(--pn-s1); font-size: 13px; font-weight: 650; color: var(--pn-text); }
 .pn-root .pt-pill.ok { background: var(--pn-ok-bg); color: var(--pn-ok); }
 .pn-root .pt-pill.bad { background: var(--pn-bad-bg); color: var(--pn-bad); }
@@ -861,7 +980,7 @@ body.dark .pn-root .pn-vimg img, body.dark .pn-root .pn-zoom-b img { filter: bri
 .pn-root .pt-msg.ai { animation: pt-in var(--pn-d-base) var(--pn-ease) both; }
 .pn-root .pt-msg.me { animation: pt-in var(--pn-d-base) var(--pn-ease) both; }
 @keyframes pt-in { from { opacity: 0; transform: translateY(6px); } }
-.pn-root .pt-chips { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; padding: 2px 0 8px 42px; }
+.pn-root .pt-chips { display: flex; flex-direction: row; flex-wrap: wrap; align-items: flex-start; gap: 8px; padding: 2px 0 8px 42px; }
 .pn-root .pt-chip { display: inline-flex; align-items: center; min-height: 44px; border: 1px solid var(--pn-edge); }
 .pn-root .pt-more[open] { flex-basis: 100%; }
 .pn-root .pt-more > summary { display: inline-flex; align-items: center; list-style: none; cursor: pointer; }
@@ -940,9 +1059,11 @@ body.dark .pn-root .pn-fb .pn-mtag { border-top-color: var(--pn-edge); }
    own bottom padding on a feedback screen so the row sits flush with the bottom edge; the row carries the safe-area padding,
    an opaque plate (::before) as wide as the column plus the body's 16px gutters, so it never adds sideways scroll and a hairline top border, so no text ever shows under or around the button, and
    the last explanation line scrolls clear of it (the 14px gap above the row, plus its own padding). */
-.pn-root .pn-run:has(> .pn-qw > .pn-fb + .pn-navrow) { padding-bottom: 0; }
+.pn-root .pn-run:has(> .pn-qw > .pn-fb + .pn-navrow) { padding-bottom: 0; scroll-padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)); }
 .pn-root .pn-qw > .pn-fb + .pn-navrow { position: sticky; bottom: 0; z-index: 2; margin-top: 2px; padding: 12px 0 calc(12px + env(safe-area-inset-bottom, 0px)); }
 .pn-root .pn-qw > .pn-fb button { scroll-margin-bottom: calc(110px + env(safe-area-inset-bottom, 0px)); }   /* a focused chip clears the sticky row */
+.pn-root .pn-qw > .pn-fb { scroll-margin-bottom: calc(104px + env(safe-area-inset-bottom, 0px)); }
+.pn-root .pn-qw > .pn-fb > :last-child { margin-bottom: 4px; }   /* last feedback line (memory aids) scrolls fully clear of the sticky row */
 .pn-root .pn-qw > .pn-fb + .pn-navrow::before { content: ""; position: absolute; inset: 0 -16px; z-index: -1; pointer-events: none; background: var(--pn-bg); border-top: 1px solid var(--pn-line); }
 
 .pn-root .pn-recap { display: flex; justify-content: center; gap: 4px; margin: 2px auto 0; max-width: 280px; width: 100%; }
@@ -1041,7 +1162,7 @@ body.dark .pn-root .pn-fb .pn-mtag { border-top-color: var(--pn-edge); }
 /* Render-time explanation references (prep-expfmt.js): a REF: line becomes a quiet pill where it stood.
    Token-only colours, so light and dark follow the theme; non-interactive, no animation, no glow. */
 .pn-root .pn-xchip { display: inline-block; padding: 3px 12px; -webkit-box-decoration-break: clone; box-decoration-break: clone; border: 1px solid var(--pn-line); border-radius: 999px; background: var(--pn-card); font-size: 13px; font-weight: 600; color: var(--pn-mut); white-space: normal; }
-.pn-root .pn-kp { display: flex; flex-direction: column; gap: 3px; max-width: 40em; padding: 12px 14px 13px 16px; border-left: 3px solid var(--pn-pri); border-radius: var(--pn-r-xs) var(--pn-r-md) var(--pn-r-md) var(--pn-r-xs); background: var(--pn-pri-soft); font-size: 15.5px; line-height: 1.55; }
+.pn-root .pn-kp { display: flex; flex-direction: column; gap: 3px; max-width: 40em; padding: 12px 14px 13px 16px;  border-radius: var(--pn-r-xs) var(--pn-r-md) var(--pn-r-md) var(--pn-r-xs); background: var(--pn-pri-soft); font-size: 15.5px; line-height: 1.55; }
 .pn-root .pn-kp > b { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--pn-pri-ink); }
 @media (min-width: 600px) {
   .pn-root .pn-xkey { font-size: 18px; }
@@ -1087,12 +1208,20 @@ body.dark .pn-root .pn-fb .pn-mtag { border-top-color: var(--pn-edge); }
 .pn-root .pn-sublearn > svg { color: var(--pn-pri); flex-shrink: 0; }
 .pn-root .pn-sl-n { font-size: 13.5px; font-weight: 600; color: var(--pn-mut); font-variant-numeric: tabular-nums; }
 .pn-root .pn-sl-n::before { content: "\00b7"; margin-right: 8px; }
+/* An atlas button (prep-imglearn.js atlasBtn: "Image Library · Every image in the app") beside Practise in a two-column
+   row on iPad: the title stays on one line and the note shortens with an ellipsis, instead of both wrapping into a
+   three-line block (2026-11-07). */
+.pn-root .pn-sublearn { min-width: 0; }
+.pn-root .pn-sublearn > .pn-sl-t { flex: none; white-space: nowrap; }
+.pn-root .pn-sublearn > .pn-sl-n { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 @media (min-width: 700px) {
   .pn-root .pn-subacts { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
   .pn-root .pn-subacts > .pn-btn:only-child, .pn-root .pn-subacts > .su-lastb, .pn-root .pn-subacts > .pn-subgo:not(:has(+ .pn-sublearn)) { grid-column: 1 / -1; }
 }
 /* Learn: a subject's lessons by module. */
 .pn-root .pn-lsn-sum { font-size: 14.5px; line-height: 1.5; text-wrap: pretty; }
+/* A lesson first added within 45 days. Dark-green chip on the title line; the row stays the control. */
+.pn-root .pn-newtag { display: inline-block; margin-left: 8px; padding: 0 6px; border-radius: var(--pn-r-xs); background: var(--pn-why-on, #16383E); color: var(--pn-why-accent, #42CDB5); font-size: 12px; font-weight: 700; letter-spacing: .02em; line-height: 18px; white-space: nowrap; vertical-align: 1px; }
 .pn-root .pn-lsn-mod { display: flex; flex-direction: column; gap: 8px; }
 
 /* Browse screens widen to 1040 px; the module list goes two a row. */
@@ -1122,7 +1251,9 @@ body.dark .pn-root .pn-fb .pn-mtag { border-top-color: var(--pn-edge); }
 /* Landscape iPad runner: the question (and its image) on the left, options and feedback on the right. The stem stays
    in view while the answer side scrolls. Floats keep today's markup and reading order. */
 @media (orientation: landscape) and (min-width: 900px) {
-  .pn-root .pn-run:not(.pn-battle) > * { max-width: 1040px; }
+  /* Questions use the whole iPad width (owner 2026-11-09): side gutters only past 1280 px, instead of the 960 px column. */
+  .pn-root .pn-body.pn-run:not(.pn-battle) { padding-left: max(28px, env(safe-area-inset-left, 0px), calc((100vw - 1280px) / 2)); padding-right: max(28px, env(safe-area-inset-right, 0px), calc((100vw - 1280px) / 2)); }
+  .pn-root .pn-run:not(.pn-battle) > * { max-width: 1280px; }
   .pn-root > .pn-qprog { max-width: 1072px; }
   .pn-root .pn-run:not(.pn-battle) .pn-qw { --pn-ql: 50%; display: flow-root; }
   .pn-root .pn-run:not(.pn-battle) .pn-qw:has(> .pn-yq-fig, > .pn-stack) { --pn-ql: 56%; }
@@ -1132,6 +1263,17 @@ body.dark .pn-root .pn-fb .pn-mtag { border-top-color: var(--pn-edge); }
   .pn-root .pn-run:not(.pn-battle) .pn-qw:not(:has(> .pn-yq-fig, > .pn-stack)) > .pn-q { position: sticky; top: 0; }
   .pn-root .pn-run:not(.pn-battle) .pn-qw > :is(.pn-yq-fig:last-of-type, .pn-stack) { position: sticky; top: 0; }
   .pn-root .pn-run:not(.pn-battle) .pn-qw > .pn-stack { margin-top: 2px; }
+  /* Layout D (owner 2026-11-08): the question is a card on the left with the IQoach intro under it, so the answer column
+     holds only the options, their strike cells and the confidence row, all on one right edge. */
+  .pn-root .pn-run:not(.pn-battle) .pn-qw > .ky-intro { float: left; clear: left; width: calc(var(--pn-ql) - 14px); margin-left: 0; }
+  .pn-root .pn-run:not(.pn-battle) .pn-qw > :not(.pn-yq-tags, .pn-q, .pn-yq-fig, .pn-stack, .ky-intro) { clear: right; }
+  .pn-root .pn-run:not(.pn-battle) .pn-qw > .pn-q { box-sizing: border-box; padding: 24px 26px; border-radius: 20px; background: var(--pn-card); box-shadow: var(--pn-elev), inset 0 0 0 1px var(--pn-card-edge, var(--pn-edge)); }
+  .pn-root .pn-run:not(.pn-battle) .pn-qw > .ky-intro { box-sizing: border-box; border-radius: 14px; background: var(--pn-s1); box-shadow: none; }
+  .pn-root .pn-run:not(.pn-battle) .pn-opt .pn-l { width: 36px; height: 36px; border-radius: 10px; }
+  .pn-root .pn-run:not(.pn-battle) .pn-opt { min-height: 64px; }
+  .pn-root .pn-run:not(.pn-battle) .pn-qw > .ky-cap > .pn-wrap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 14px; background: var(--pn-s1); }
+  .pn-root .pn-run:not(.pn-battle) .pn-qw > .ky-cap > .pn-wrap > .pn-chip { min-height: 44px; height: auto; padding: 6px 10px; white-space: normal; text-align: center; justify-content: center; line-height: 1.25; border-color: transparent; border-radius: 10px; background: transparent; box-shadow: none; }
+  .pn-root .pn-run:not(.pn-battle) .pn-qw > .ky-cap > .pn-wrap > .pn-chip.on { background: var(--pn-card); color: var(--pn-text); box-shadow: var(--pn-elev); }
   .pn-root .pn-run:not(.pn-battle) .pn-qw > .pn-fb + .pn-navrow { margin-bottom: 0; }   /* the footer row ends flush with the scroller */
 }
 
@@ -1143,6 +1285,7 @@ body.dark .pn-root .pn-fb .pn-mtag { border-top-color: var(--pn-edge); }
   .pn-root .pn-lsn-step:has(> .pn-vis-image) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 32px; align-items: start; }
   .pn-root .pn-lsn-step > .pn-vis-image { position: sticky; top: 0; }
   .pn-root .pn-lsn-step > .pn-vis-image .pn-vimg img { width: 100%; max-height: calc(100cqh - 96px); object-fit: contain; }
+  .pn-root .pn-lsn-step > .pn-vis-image .pn-vimg .pn-wmh { width: min(100%, calc((100cqh - 96px) * var(--ar, 99))); margin: 0 auto; }
 }
 /* The narrowest windows (an iPad Slide Over pane at 320 px keeps zoom 1.0 now): the lesson bar fits without the
    waveform, so Next keeps its label. */
@@ -1176,37 +1319,8 @@ body.dark .pn-root .pn-fb .pn-mtag { border-top-color: var(--pn-edge); }
 .pn-root .pn-missed .pn-rv-ok small { color: var(--pn-ok); }
 .pn-root .pn-missed .pn-rv-no small { color: var(--pn-bad); }
 
-/* ---- Image viewer (prep-viewer.js): one full-screen viewer for every enlarged image ----
-   Always dark (a light-box reads images best on near black, in both themes). It owns every touch on it (touch-action:
-   none; the script keeps the page behind still). Controls are 44 px, inside the safe areas; the bottom bar holds zoom
-   out, the zoom level (tap to fit) and zoom in, for anyone who cannot pinch. */
-.pv { position: fixed; inset: 0; z-index: 2147483000; display: flex; flex-direction: column; color: #f5f3ee; touch-action: none; overscroll-behavior: contain;
-  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
-  font-family: var(--sans, -apple-system, "Segoe UI", Roboto, sans-serif); }
-.pv:focus { outline: none; }
-.pv-scrim { position: absolute; inset: 0; background: #0e0e1c; }
-.pv-stage { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; touch-action: none; cursor: zoom-in;
-  padding: calc(64px + env(safe-area-inset-top, 0px)) calc(8px + env(safe-area-inset-right, 0px)) calc(88px + env(safe-area-inset-bottom, 0px)) calc(8px + env(safe-area-inset-left, 0px)); }
-.pv.pv-zoomed .pv-stage { cursor: grab; }
-.pv-img { display: block; flex: 0 0 auto; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 6px; background: #fff;
-  transform-origin: 50% 50%; will-change: transform; -webkit-user-drag: none; pointer-events: none; }
-.pv-top, .pv-bot { position: absolute; left: 0; right: 0; z-index: 1; display: flex; align-items: center; gap: 12px; pointer-events: none; transition: opacity 180ms ease-out; }
-.pv-top { top: 0; padding: calc(8px + env(safe-area-inset-top, 0px)) calc(12px + env(safe-area-inset-right, 0px)) 8px calc(16px + env(safe-area-inset-left, 0px));
-  background: linear-gradient(180deg, rgba(14, 14, 28, .85), rgba(14, 14, 28, 0)); }
-.pv-bot { bottom: 0; flex-direction: column; gap: 6px; padding: 8px 16px calc(10px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(0deg, rgba(14, 14, 28, .85), rgba(14, 14, 28, 0)); }
-.pv-cap { flex: 1 1 auto; min-width: 0; margin: 0; font-size: 13px; line-height: 1.4; color: #c3c8d8; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.pv-b { pointer-events: auto; flex: 0 0 auto; min-width: 44px; height: 44px; padding: 0 10px; border: 0; border-radius: 22px; background: rgba(255, 255, 255, .14); color: #fff;
-  display: inline-flex; align-items: center; justify-content: center; font: inherit; font-size: 14px; font-weight: 650; font-variant-numeric: tabular-nums; cursor: pointer;
-  touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition: transform 120ms cubic-bezier(.23, 1, .32, 1), background-color 120ms ease; }
-.pv-b:active { transform: scale(.92); background: rgba(255, 255, 255, .24); }
-.pv-b:focus-visible { outline: 2px solid #efc07b; outline-offset: 2px; }
-.pv-x { width: 44px; padding: 0; }
-.pv-zb { display: inline-flex; gap: 8px; pointer-events: auto; }
-.pv-pct { min-width: 72px; }
-.pv-hint { margin: 0; font-size: 12px; color: #a9b1c7; text-align: center; }
-.pv.pv-zoomed .pv-hint { opacity: 0; }
-@media (hover: hover) and (pointer: fine) { .pv-b:hover { background: rgba(255, 255, 255, .22); } }
-@media (prefers-reduced-motion: reduce) { .pv-b, .pv-top, .pv-bot { transition: none; } }
+/* The image viewer's styles (.pv*) moved to image-viewer.css (2026-11-05): every image in the app opens in it now
+   (image-zoom.js), so they load with the app, not with PrepNucleus. */
 
 /* ---- App shell (mobile-native pass, 2026-10-09) ----
    The overlay is the app: it never moves, nothing behind it scrolls, only the screen body (.pn-body) scrolls, and only
@@ -1320,11 +1434,11 @@ body.dark .pn-root .pn-tabs { background: var(--pn-s1); }
 .pn-root .pn-tab { border-radius: 9px; color: var(--pn-mut); font-weight: 600; transition: background-color var(--pn-d-quick) ease, color var(--pn-d-quick) ease, box-shadow var(--pn-d-quick) ease; }
 .pn-root .pn-tab.on { background: var(--pn-seg); color: var(--pn-text); box-shadow: var(--pn-shadow); }
 
-/* Fields: a filled well, the focus ring in the accent. */
-.pn-root .pn-in { border: 0; border-radius: var(--pn-r-md); background: var(--pn-card); box-shadow: var(--pn-elev); }
+/* Fields: a filled well, calm focus without a coloured ring. */
+.pn-root .pn-in { border: 1px solid transparent; border-radius: var(--pn-r-md); background: var(--pn-card); box-shadow: var(--pn-elev); }
 body.dark .pn-root .pn-in { background: var(--pn-s1); box-shadow: none; }
 .pn-root .pn-sheet .pn-in { background: var(--pn-s1); box-shadow: none; }
-.pn-root .pn-in:focus { box-shadow: 0 0 0 2px var(--pn-pri); }
+.pn-root .pn-in:focus { outline: none; border-color: color-mix(in srgb, var(--pn-text) 28%, var(--pn-edge)); box-shadow: none; }
 
 /* Meters and progress: capsules. */
 .pn-root :is(.pn-prog, .pn-meter, .pn-lvbar, .pl-sbar, .pl-lvbar, .pn-yq-bar, .pn-dlbar, .pn-mm-bar) { height: 5px; border-radius: 3px; }
@@ -1340,7 +1454,6 @@ body.dark .pn-root .pn-in { background: var(--pn-s1); box-shadow: none; }
 /* ---- Home ---- */
 /* Your progress: three figures. */
 .pn-root .pl-pc b { font-family: var(--pn-disp); font-size: 24px; letter-spacing: -.03em; }
-.pn-root .pl-prog .pl-pc + .pl-pc { border-left-color: var(--pn-line); }
 
 /* Solve next: a card whose lead tile is the amber start disc. */
 .pn-root .pn-next { min-height: 70px; padding: 12px 16px; }
@@ -1437,7 +1550,6 @@ body.dark .pn-root .ps-item .pn-btn.sm.pri { color: var(--pn-c-amber); }
 .pn-root .pn-heat-g i, .pn-root .pn-heat-l i { border-radius: 3px; }
 
 /* ---- Lessons ---- */
-.pn-root .pn-lsn-tx b { text-decoration-color: color-mix(in srgb, var(--pn-acc) 85%, transparent); text-decoration-thickness: 3px; }
 .pn-root .pn-lsn-bar { background: var(--pn-bg); border-top-color: var(--pn-line); }
 .pn-root .pn-lsn-play { background: var(--pn-s1); color: var(--pn-text); }
 .pn-root .pn-lsn-play.on { background: var(--pn-sel-bg); color: var(--pn-sel-ink); }
@@ -1472,7 +1584,7 @@ body.dark .pn-root .pt-who { color: var(--pn-c-amber); }
 .pn-root.pn-tided { background: transparent; }
 .pn-tidehost .pn-tide { position: absolute; left: 0; right: 0; top: 0; height: 100%; overflow: hidden; will-change: transform;
   -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 150px), transparent 100%); mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 150px), transparent 100%); }
-.pn-tidehost[data-m="read"] .pn-tide { -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 45%, transparent 100%); mask-image: linear-gradient(to bottom, #000 0, #000 45%, transparent 100%); }
+.pn-tidehost[data-m="read"] .pn-tide { -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 150px), transparent 100%); mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 150px), transparent 100%); }
 .pn-tidehost .pn-tide-cv { display: block; width: 100%; height: 420px; }
 .pn-tidehost .pn-tide-gr { position: absolute; inset: 0; background-size: 96px 96px; opacity: .035; mix-blend-mode: multiply; }
 body.dark .pn-tidehost .pn-tide-gr { opacity: .06; mix-blend-mode: screen; }
@@ -1523,15 +1635,30 @@ body.dark .pn-root .pl-orb .pl-hl small, body.dark .pn-root .pl-orb .pl-hl svg {
 @media (min-width: 700px) { .pn-root .pl-orb .pl-ring { width: 150px; height: 150px; } .pn-root .pl-orb .pl-num { font-size: 50px; } }
 
 /* ---- Question of the day ---- */
-.pn-root .pn-qotd { padding: 16px 16px 14px; border-radius: var(--pn-r-lg); background: var(--pn-card); box-shadow: var(--pn-elev), inset 0 0 0 1px var(--pn-card-edge); }
+.pn-root .pn-qotd { padding: 18px 18px 16px; border-radius: var(--pn-r-lg); background: var(--pn-card); box-shadow: var(--pn-elev), inset 0 0 0 1px var(--pn-card-edge); }
 .pn-root .pn-qotd[hidden] { display: none; }
+.pn-root .pn-qotd.pn-qotd-wait { min-height: 300px; }
+/* ---- Never an empty box while loading (owner 2026-12-13): "take time to load but don't show empty screens; keep showing
+   the PrepNucleus logo (the one at the end of the intro)". The Question-of-the-day placeholder and every page-level
+   loading skeleton show the intro's logo, breathing slowly; no glow. Reduced motion: the logo stays still. ---- */
+.pn-root .pn-qotd.pn-qotd-wait { display: flex; align-items: center; justify-content: center; }
+.pn-root .pn-qotd.pn-qotd-wait::before { content: ""; width: 88px; height: 88px; background: url(/prepnucleus-logo.png) center / contain no-repeat;
+  animation: pn-logo-breathe 1800ms ease-in-out infinite; }
+.pn-root .pn-load::before { left: 50%; right: auto; top: 96px; width: 88px; height: 88px; margin-left: -44px; border-radius: 0; box-shadow: none;
+  background: url(/prepnucleus-logo.png) center / contain no-repeat; animation: pn-logo-breathe 1800ms ease-in-out infinite; }
+.pn-root .pn-body > .pn-load::before { height: 88px; border-radius: 0; box-shadow: none; }
+.pn-root .pn-load::after { content: none; }
+body.dark .pn-root .pn-qotd.pn-qotd-wait::before, body.dark .pn-root .pn-load::before { background: var(--pn-pri);
+  -webkit-mask: url(/prepnucleus-logo.png) center / contain no-repeat; mask: url(/prepnucleus-logo.png) center / contain no-repeat; }
+@keyframes pn-logo-breathe { 0%, 100% { opacity: .5; transform: scale(.95); } 50% { opacity: 1; transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .pn-root .pn-qotd.pn-qotd-wait::before, .pn-root .pn-load::before { animation: none; opacity: 1; } }
 .pn-root .pn-qd-h { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 650; letter-spacing: -.005em; color: var(--pn-pri-ink); }
 body.dark .pn-root .pn-qd-h { color: var(--pn-c-amber); }
 .pn-root .pn-qd-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--pn-c-amber); box-shadow: 0 0 0 3px color-mix(in srgb, var(--pn-c-amber) 28%, transparent); }
 .pn-root .pn-qd-s { margin-left: auto; font-weight: 500; color: var(--pn-mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 50%; }
-.pn-root .pn-qd-q { margin: 10px 0 12px; font-size: 17px; font-weight: 600; line-height: 1.45; letter-spacing: -.016em; text-wrap: pretty; }
+.pn-root .pn-qd-q { margin: 12px 0 14px; font-size: 17.5px; font-weight: 600; line-height: 1.5; letter-spacing: -.02em; text-wrap: pretty; }
 .pn-root .pn-qd-o { display: grid; gap: 8px; }
-.pn-root .pn-qd-b { width: 100%; min-height: 48px; display: flex; align-items: center; gap: 12px; padding: 8px 12px; border: 0; border-radius: 12px; background: var(--pn-s1); text-align: left; font-size: 15.5px; line-height: 1.35;
+.pn-root .pn-qd-b { width: 100%; min-height: 52px; display: flex; align-items: center; gap: 12px; padding: 10px 14px; border: 0; border-radius: 14px; background: var(--pn-s1); text-align: left; font-size: 15.5px; line-height: 1.35;
   transition: transform var(--pn-d-snap) var(--pn-spring-snap), background-color var(--pn-d-press) ease, box-shadow var(--pn-d-quick) ease; }
 .pn-root .pn-qd-b .pn-l { width: 28px; height: 28px; flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--pn-card); color: var(--pn-mut); font-size: 13.5px; font-weight: 650; }
 .pn-root .pn-qd-b:active { transform: scale(.98); transition-duration: 90ms; transition-timing-function: ease-out; }
@@ -1577,6 +1704,10 @@ body.dark .pn-root .pn-seg-th { background: var(--pn-c-prussian-hi); box-shadow:
 .pn-root .pn-seg .pn-chip.on { color: var(--pn-text); }
 body.dark .pn-root .pn-seg .pn-chip.on { color: var(--pn-c-amber); }
 .pn-root .pn-seg .pn-chip:active { transform: scale(.96); }
+/* Search type bar (All, Questions, Lessons, Modules): the same capsule, inside the body under the box, so no side inset */
+.pn-root .pn-body .pn-filters.pn-fkind { padding: 10px 0 12px; margin: 0; max-width: none; }
+.pn-root .pn-fkind::before { left: 0; right: 0; top: 10px; }
+.pn-root .pn-fkind .pn-seg-th { left: 3px; top: 13px; width: calc((100% - 6px) / var(--n, 4)); }
 
 /* ---- Module list: a timeline. Numbered nodes on a rail; the rail between two modules turns amber once the first is done ---- */
 .pn-root .pn-mods { gap: 14px; }
@@ -1592,7 +1723,7 @@ body.dark .pn-root .pn-seg .pn-chip.on { color: var(--pn-c-amber); }
 .pn-root .pn-split-bar { display: flex; gap: 3px; height: 10px; }
 .pn-root .pn-split-bar i { border-radius: 5px; min-width: 6px; transform-origin: 0 50%; }
 .pn-root .pn-split i.ok { background: var(--pn-ok); } .pn-root .pn-split i.no { background: var(--pn-bad); } .pn-root .pn-split i.sk { background: var(--pn-s2); }
-.pn-root .pn-split-key { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--pn-mut); font-variant-numeric: tabular-nums; }
+.pn-root .pn-split-key { display: flex; flex-direction: row; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--pn-mut); font-variant-numeric: tabular-nums; }
 .pn-root .pn-split-key span { display: inline-flex; align-items: center; gap: 6px; }
 .pn-root .pn-split-key i { width: 9px; height: 9px; border-radius: 50%; }
 .pn-root .pn-self { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px 16px; border-radius: var(--pn-r-lg); background: var(--pn-card); box-shadow: var(--pn-elev), inset 0 0 0 1px var(--pn-card-edge); }
@@ -1606,6 +1737,182 @@ body.dark .pn-root .pn-seg .pn-chip.on { color: var(--pn-c-amber); }
 body.dark .pn-root .pn-self-c .a0 { fill: rgba(239, 192, 123, .1); } body.dark .pn-root .pn-self-c .a1 { fill: rgba(239, 192, 123, .32); }
 body.dark .pn-root .pn-self-c .ln { stroke: var(--pn-c-amber); } body.dark .pn-root .pn-self-c .mk { stroke: #fff3df; }
 .pn-root .pn-self-t { font-size: 15px; } .pn-root .pn-self-t b { font-family: var(--pn-disp); font-size: 22px; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+
+/* ---- Results screen v2 (resultsfx2): full-bleed hero, segmented ring, odometer, reward strip ---- */
+.pn-root:has(.pn-res-hero) {
+  --pn-elev: none; --pn-shadow: none; --pn-card-edge: var(--pn-edge);
+}
+.pn-root:has(.pn-res-hero),
+.pn-root.pn-tided:has(.pn-res-hero) {
+  background: var(--pn-bg);
+}
+.pn-root:has(.pn-res-hero) > .pn-bar,
+.pn-root.pn-tided:has(.pn-res-hero) > .pn-bar,
+.pn-root.pn-tided.pn-scr:has(.pn-res-hero) > .pn-bar {
+  background: var(--pn-bg);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+.pn-root.pn-tided.pn-scr:has(.pn-res-hero) > .pn-bar { box-shadow: inset 0 -1px 0 var(--pn-line); }
+.pn-root.pn-tided:has(.pn-res-hero) > .pn-bar .pn-ib {
+  background: var(--pn-card);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: inset 0 0 0 1px var(--pn-edge);
+}
+body.dark .pn-root:has(.pn-res-hero) {
+  --pn-bg: #071318; --pn-card: #0D1D23; --pn-s1: #12262E; --pn-s2: #1A333D;
+  --pn-line: #16323B; --pn-edge: #16323B; --pn-card-edge: #16323B;
+  --pn-text: #E2F1EE; --pn-mut: #94B4AB; --pn-mut2: #72928A;
+  --pn-pri: #42CDB5; --pn-on-pri: #071318; --pn-pri-soft: #16383E; --pn-pri-ink: #42CDB5;
+  --pn-fill: #42CDB5; --pn-fill-press: #36B59F; --pn-on-fill: #071318;
+  --pn-ok: #7dd3a0; --pn-ok-bg: #122B24; --pn-bad: #ff8f8f; --pn-bad-bg: #2E1A21;
+  --pn-elev: none; --pn-shadow: none;
+  --ky-bg: #0D1D23; --ky-bg2: #071318; --ky-line: #16323B; --ky-edge: #1F4A42;
+  --ky-text: #E2F1EE; --ky-mut: #94B4AB; --ky-acc: #42CDB5; --ky-acc-soft: #123437;
+}
+
+.pn-root .pn-res-hero {
+  align-self: stretch; width: auto; max-width: none; margin: -4px -16px 4px;
+  padding: 12px 16px 24px;
+  display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px;
+  background: transparent; border: 0; border-bottom: 1px solid var(--pn-line); border-radius: 0; box-shadow: none;
+}
+.pn-root .pn-res-hero .pn-ring { position: relative; width: 168px; height: 168px; margin: 4px auto 4px; display: grid; place-items: center; }
+.pn-root .pn-res-hero .pn-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: none; overflow: visible; }
+.pn-root .pn-res-hero .pn-rseg-bg { fill: none; stroke: rgba(19, 32, 61, .11); }
+body.dark .pn-root .pn-res-hero .pn-rseg-bg { stroke: rgba(226, 241, 238, .12); }
+.pn-root .pn-res-hero .pn-rseg { fill: none; }
+.pn-root .pn-res-hero .pn-rseg-ok { stroke: var(--pn-ok); }
+.pn-root .pn-res-hero .pn-rseg-no { stroke: var(--pn-bad); }
+.pn-root .pn-res-hero .pn-rseg-skip { stroke: rgba(19, 32, 61, .28); }
+body.dark .pn-root .pn-res-hero .pn-rseg-skip { stroke: rgba(226, 241, 238, .28); }
+
+.pn-root .pn-res-hero .pn-ring .pn-big {
+  position: relative; inset: auto; overflow: hidden;
+  display: inline-flex; align-items: baseline; justify-content: center;
+  font-family: var(--pn-disp); font-size: 38px; font-weight: 700; letter-spacing: -.035em; line-height: 1.08;
+  font-variant-numeric: tabular-nums; color: var(--pn-text);
+}
+.pn-root .pn-res-hero .pn-big-sep { font-weight: 500; color: var(--pn-mut); }
+.pn-root .pn-odo { display: inline-flex; align-items: baseline; }
+.pn-root .pn-odo-d { display: inline-block; height: 1.08em; line-height: 1.08em; overflow: hidden; vertical-align: bottom; transition: opacity 160ms var(--pn-ease); }
+.pn-root .pn-odo-col { display: flex; flex-direction: column; will-change: transform; transition: transform 150ms var(--pn-ease); }
+.pn-root .pn-odo-col i { display: block; height: 1.08em; line-height: 1.08em; font-style: normal; text-align: center; }
+
+.pn-root .pn-res-shimmer {
+  position: absolute; inset: -4px 0; pointer-events: none;
+  background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, .55) 50%, transparent 80%);
+}
+body.dark .pn-root .pn-res-shimmer {
+  background: linear-gradient(105deg, transparent 20%, rgba(226, 241, 238, .48) 50%, transparent 80%);
+}
+
+.pn-root .pn-res-verdict {
+  font-family: var(--pn-disp); font-size: 24px; font-weight: 700; letter-spacing: -.028em; line-height: 1.2;
+  color: var(--pn-text); margin-top: 4px; text-wrap: balance;
+}
+.pn-root .pn-res-verdict .pn-vw { display: inline-block; will-change: transform, opacity; }
+.pn-root .pn-res-sub { font-size: 14.5px; font-weight: 500; color: var(--pn-mut); font-variant-numeric: tabular-nums; }
+.pn-root .pn-res-enc { font-size: 13.5px; font-weight: 500; color: var(--pn-mut); max-width: 34ch; line-height: 1.4; text-wrap: pretty; }
+
+/* Quiet row of 3 inline figures (no boxed cards). */
+.pn-root .pn-res-stats {
+  display: flex; align-items: center; justify-content: center; flex-wrap: nowrap;
+  width: 100%; max-width: 440px; margin: 12px auto 0; padding-top: 12px;
+  border-top: 1px solid var(--pn-line);
+}
+.pn-root .pn-res-stat {
+  flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 0 8px; border: 0; border-radius: 0; background: none;
+}
+.pn-root .pn-res-stat + .pn-res-stat { border-left: 1px solid var(--pn-line); }
+.pn-root .pn-res-stat b { font-family: var(--pn-num); font-size: 20px; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; font-variant-numeric: tabular-nums; color: var(--pn-text); }
+.pn-root .pn-res-stat span { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 500; color: var(--pn-mut); white-space: nowrap; }
+.pn-root .pn-res-stat span::before { content: ""; width: 6px; height: 6px; border-radius: 50%; flex: 0 0 auto; }
+.pn-root .pn-res-stat.ok span::before { background: var(--pn-ok); }
+.pn-root .pn-res-stat.no span::before { background: var(--pn-bad); }
+.pn-root .pn-res-stat.sk span::before { background: var(--pn-mut2); }
+.pn-root .pn-res-hero .pn-tstat { margin-top: 4px; }
+.pn-root .pn-res-hero .pn-mile span { background: var(--pn-pri-soft); color: var(--pn-pri-ink); border: 1px solid var(--pn-edge); }
+
+/* Reward strip: XP earned, level bar, level-up badge, and day streak from real store data. */
+.pn-root .pn-res-reward {
+  display: flex; flex-direction: column; gap: 10px; padding: 14px 16px;
+  border-radius: var(--pn-r-lg); background: var(--pn-card); border: 1px solid var(--pn-edge);
+  width: 100%; max-width: 720px; margin-left: auto; margin-right: auto; box-sizing: border-box; /* same column as IQoach (.ky-sec) on iPad */
+}
+.pn-root .pn-rew-top { display: flex; align-items: center; justify-content: space-between; gap: 8px 12px; flex-wrap: wrap; }
+.pn-root .pn-rew-lv { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; min-width: 0; }
+.pn-root .pn-rew-title { font-size: 14.5px; font-weight: 650; color: var(--pn-text); letter-spacing: -.01em; }
+.pn-root .pn-rew-sub { font-size: 13px; font-weight: 500; color: var(--pn-mut); font-variant-numeric: tabular-nums; }
+.pn-root .pn-rew-lvlup { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: var(--pn-r-pill); background: var(--pn-pri-soft); color: var(--pn-pri-ink); font-size: 12px; font-weight: 700; }
+.pn-root .pn-rew-badges { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.pn-root .pn-rew-xp { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: var(--pn-r-pill); background: var(--pn-pri-soft); color: var(--pn-pri-ink); font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.pn-root .pn-rew-streak { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: var(--pn-r-pill); background: var(--pn-s1); color: var(--pn-text); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.pn-root .pn-rew-streak svg { width: 13px; height: 13px; color: var(--pn-pri-ink); }
+.pn-root .pn-rew-bar { display: block; height: 6px; border-radius: 3px; background: var(--pn-s1); overflow: hidden; }
+.pn-root .pn-rew-bar i { display: block; width: 100%; height: 100%; border-radius: 3px; background: var(--pn-pri); transform-origin: 0 50%; }
+
+/* One-shot particle burst for 90%+ sets (30 particles, <1.2s, transform + opacity only). */
+.pn-root .pn-res-burst { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; z-index: 3; }
+.pn-root .pn-res-dot { position: absolute; left: -3px; top: -3px; width: 6px; height: 6px; border-radius: 50%; opacity: 0; will-change: transform, opacity; }
+.pn-root .pn-res-dot.pn-res-tick { left: -4px; top: -2px; width: 8px; height: 4px; border-radius: 2px; }
+
+/* Self-curve & cards on result screen: surface steps + hairlines only, no halos. */
+.pn-root .pn-self { gap: 10px; padding: 16px; border: 1px solid var(--pn-edge); box-shadow: none; }
+.pn-root .pn-res-body .pn-maikline { box-shadow: none; }
+.pn-root .pn-res-body .pn-btn.pri { box-shadow: none; }
+.pn-root .pn-res-body .pn-missed .pn-mod { padding: 12px 16px; border: 1px solid var(--pn-edge); box-shadow: none; }
+
+/* Review heading, 44px filter chips with crisp selected state, and list polish. */
+.pn-root #pnRvH { padding-top: 20px; font-family: var(--pn-disp); font-size: 19px; font-weight: 700; letter-spacing: -.02em; }
+.pn-root .pn-body .pn-rvf { padding: 4px 2px 12px; gap: 8px; }
+.pn-root .pn-rvf .pn-chip { min-height: 44px; padding: 0 16px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; font-size: 14px; box-shadow: none; border: 1px solid var(--pn-edge); }
+.pn-root .pn-rvf .pn-chip.on { background: var(--pn-c-prussian); color: #fff; border-color: var(--pn-c-prussian); box-shadow: none; }
+body.dark .pn-root .pn-rvf .pn-chip.on { background: var(--pn-pri-soft); color: var(--pn-pri-ink); border-color: var(--pn-pri); box-shadow: none; }
+.pn-root .pn-again { gap: 8px; padding-top: 4px; }
+.pn-root .pn-again .pn-btn { min-height: 50px; }
+
+/* Press targets on results screen: 0.97 scale, 120ms, hover gated to fine pointers. */
+.pn-root .pn-res-body :is(.pn-btn, .pn-chip, .pn-mod, .ky-card > summary),
+.pn-root:has(.pn-res-hero) > .pn-bar .pn-ib {
+  transition: transform 120ms var(--pn-ease), background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+.pn-root .pn-res-body :is(.pn-btn, .pn-chip, .pn-mod, .ky-card > summary):active:not([disabled]),
+.pn-root:has(.pn-res-hero) > .pn-bar .pn-ib:active {
+  transform: scale(.97);
+}
+@media (hover: hover) and (pointer: fine) {
+  .pn-root .pn-res-body .pn-mod:hover,
+  .pn-root .pn-res-body .ky-card > summary:hover {
+    background: var(--pn-s1);
+  }
+}
+
+/* Suppress CSS entrance replay on revisit or when WAAPI stagger owns the entrance. */
+.pn-root .pn-body.pn-res-seen .pn-maikline,
+.pn-root .pn-body.pn-res-fx .pn-maikline { animation: none; }
+.pn-root .pn-iq-wait > i { transform: scaleX(0); }
+
+@media (min-width: 700px) {
+  .pn-root .pn-res-hero { padding: 20px 24px 28px; }
+  .pn-root .pn-res-hero .pn-ring { width: 188px; height: 188px; }
+  .pn-root .pn-res-hero .pn-ring .pn-big { font-size: 44px; }
+  .pn-root .pn-res-verdict { font-size: 28px; }
+}
+@media (max-width: 360px) {
+  .pn-root .pn-res-stat { padding: 0 4px; }
+  .pn-root .pn-res-stat span { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pn-root .pn-res-burst, .pn-root .pn-res-shimmer { display: none; }
+  .pn-root .pn-odo-d, .pn-root .pn-odo-col { transition: none; }
+  .pn-root .pn-iq-wait > i { transform: none; }
+  .pn-root .pn-res-body :is(.pn-btn, .pn-chip, .pn-mod, .ky-card > summary):active:not([disabled]),
+  .pn-root:has(.pn-res-hero) > .pn-bar .pn-ib:active { transform: none; }
+}
 
 /* ---- Review list: a status number, the question, the answer ---- */
 .pn-root .pn-rvq { width: 30px; height: 30px; flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; background: var(--pn-s1); color: var(--pn-mut); }
@@ -1638,6 +1945,20 @@ body.dark .pn-root .pn-self-c .ln { stroke: var(--pn-c-amber); } body.dark .pn-r
 .pn-root .pn-me-av .pn-lg-d, body.dark .pn-root .pn-me-av .pn-lg-l { display: none; }
 body.dark .pn-root .pn-me-av .pn-lg-d { display: block; }
 .pn-root .pn-me .pn-tb b { font-family: var(--pn-disp); font-size: 20px; letter-spacing: -.025em; }
+/* The You card is a button to the app's Profile page when the account layer is there. */
+.pn-root .pn-me-btn { width: 100%; border: 0; text-align: left; font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform var(--pn-d-press, 120ms) ease; }
+.pn-root .pn-me-btn:active { transform: scale(.985); }
+.pn-root .pn-me-btn:focus-visible { outline: 2px solid var(--pn-pri); outline-offset: 2px; }
+.pn-root .pn-me .pn-tb { flex: 1 1 auto; min-width: 0; }
+.pn-root .pn-me .pn-tb b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pn-root .pn-me-av { overflow: hidden; }
+.pn-root .pn-me-pic { width: 100%; height: 100%; object-fit: cover; }
+.pn-root .pn-me-ini { font-family: var(--pn-disp); font-size: 22px; font-weight: 750; color: var(--pn-tile-ink, var(--pn-pri)); }
+.pn-root .pn-me-ed { flex: 0 0 auto; min-height: 32px; padding: 0 14px; display: inline-flex; align-items: center; border-radius: var(--pn-r-pill); background: var(--pn-pri-soft); color: var(--pn-pri); font-size: 13px; font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { .pn-root .pn-me-btn { transition: none; } }
+/* The app's Profile sheet (home.js #hvSheet, z-index 640) opened from PrepNucleus (z-index 885): lifted above while open. */
+body.pn-over-sheet .hv-sheet { z-index: 892; }
+body.pn-over-sheet .hv-scrim { z-index: 891; }
 
 /* ---- Pressables: a specular sheen crosses a primary button on press (React Bits ShinyText / SpecularButton, as one
    CSS sweep started by prep-tide.js on pointerdown), and a soft light follows the finger or pointer on cards
@@ -1676,7 +1997,7 @@ body.dark .pn-root :is(.pn-next, .pn-qotd, .pn-subs > .pn-tile, .pl-upnext) { ba
 .pn-root .pn-fb .pn-verdict.pn-vtu { color: var(--pn-warn); }
 .pn-root .pn-fb .pn-verdict.pn-vtu .pn-vb { background: var(--pn-warn); }
 /* Result: time a question took, on the score card */
-.pn-root .pn-tstat { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; margin-top: 2px; font-size: 13.5px; color: var(--pn-mut); }
+.pn-root .pn-tstat { display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 4px 16px; margin-top: 2px; font-size: 13.5px; color: var(--pn-mut); }
 .pn-root .pn-tstat b { font-family: var(--pn-num); font-variant-numeric: tabular-nums; font-weight: 700; color: var(--pn-text); }
 .pn-root .pn-score .pn-tstat { color: var(--pn-hero-mut, var(--pn-mut)); }
 .pn-root .pn-score .pn-tstat b { color: var(--pn-hero-ink, var(--pn-text)); }
@@ -1686,13 +2007,78 @@ body.dark .pn-root :is(.pn-next, .pn-qotd, .pn-subs > .pn-tile, .pl-upnext) { ba
 .pn-root .pn-qbs { margin: -4px 2px 10px; font-variant-numeric: tabular-nums; }
 
 .pn-root .pn-figrow { margin: 12px 0 4px; }
-.pn-root .pn-figchip { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; }
+.pn-root .pn-figchip { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; max-width: 100%; box-sizing: border-box; padding-block: 8px; white-space: normal; text-align: left; }
+.pn-root .pn-figchip b { min-width: 0; overflow-wrap: anywhere; }
+.pn-root .pn-figchip > span { flex: 0 0 auto; }
+/* Question-actions menu: one "More" button in the bar, the four actions as labelled rows under it. */
+.pn-root .pn-more { position: relative; flex: 0 0 auto; }
+.pn-root .pn-qmenu { position: absolute; top: calc(100% + 6px); right: 0; z-index: 30; width: max-content; min-width: 220px; max-width: calc(100vw - 24px); display: flex; flex-direction: column; gap: 2px; padding: 6px; border-radius: 16px; background: var(--pn-card); box-shadow: var(--pn-elev, 0 8px 28px rgba(0, 0, 0, .18)); border: 1px solid var(--pn-edge); }
+.pn-root .pn-qmenu[hidden] { display: none; }
+.pn-root .pn-qmenu .pn-ib, .pn-root.pn-tided > .pn-bar .pn-qmenu .pn-ib, body.dark .pn-root.pn-tided > .pn-bar .pn-qmenu .pn-ib { box-sizing: border-box; width: 100%; height: 48px; flex: 0 0 auto; border-radius: 12px; justify-content: flex-start; gap: 12px; padding: 0 12px; box-shadow: none; background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.pn-root .pn-qmenu .pn-ib svg { flex: 0 0 auto; }
+.pn-root .pn-qmenu .pn-ib::after { content: attr(aria-label); font-size: 15px; font-weight: 600; color: var(--pn-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.pn-root .pn-qmenu .pn-ib:active { background: var(--pn-s1); }
 /* Interactive figure card (prep-lessons.js figureHtml); the full-screen page is fig-viewer.js. */
 .pn-root .pn-figgo { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 12px 14px; border: 1px solid var(--pn-edge); border-radius: var(--pn-r-lg); background: var(--pn-card); color: var(--pn-text); font: inherit; text-align: left; cursor: pointer; }
 .pn-root .pn-figgo-i { flex: 0 0 auto; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--pn-pri); color: var(--pn-text); }
 .pn-root .pn-figgo-t { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .pn-root .pn-figgo-t small { color: var(--pn-mut); }
 .pn-root .pn-vfigx figcaption { padding: 8px 2px 0; }
+
+/* ---- Learn more (owner 2026-11-17: "consistent spacing, alignment, touch targets and typography"; "Learn more becomes a
+   distinct section rather than a collection of floating buttons"). One titled group under the explanation: Know more
+   targets, the interactive figure and Ask MaiK are rows of one inset list, each 60px tall, a 32px icon tile on a single
+   left edge, title over its kind, a chevron on the right, hairlines between. The ID sits below as a quiet meta line.
+   Selectors carry .pn-lm-list so they outrank the older per-button looks (dark Know more card, the Ask MaiK pill). */
+.pn-root .pn-lm { margin: 10px 0 0; }
+.pn-root .pn-fb .pn-lm .pn-lm-h { margin: 0 0 8px; padding-top: 0; }
+html body .pn-root .pn-lm .pn-lm-list { display: flex; flex-direction: column; gap: 8px; }
+html body .pn-root .pn-lm .pn-lm-list :is(.pn-km, .pn-km-row, .pn-km-duo, .pn-km-proto-row, .pn-figrow) { display: contents; }
+html body .pn-root .pn-lm .pn-lm-list :is(.pn-km-h, .pn-km-count), html body .pn-root .pn-lm .pn-lm-list .pn-figchip > span[aria-hidden] { display: none; }
+html body .pn-root .pn-lm .pn-lm-list :is(.pn-km-btn, .pn-figchip, .pa-ask, [data-act="teach"]) { position: relative; display: grid; grid-template-columns: 32px minmax(0, 1fr); grid-template-rows: auto auto; gap: 1px 14px; align-items: center; align-content: center;
+  justify-content: stretch; width: 100%; max-width: none; min-height: 60px; margin: 0; padding: 10px 44px 10px 14px; box-sizing: border-box;
+  border: 1px solid var(--pn-edge); border-radius: 14px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='rgb(148,154,168)' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l6 6-6 6'/%3E%3C/svg%3E") no-repeat right 16px center / 16px 16px, var(--pn-lm-bg);
+  color: var(--pn-text); text-align: left; font: inherit; white-space: normal; transform: none; -webkit-tap-highlight-color: transparent; box-shadow: var(--pn-lm-sh); transition: transform .12s ease, box-shadow .12s ease; }
+html body .pn-root .pn-lm .pn-lm-list :is(.pn-km-btn, .pn-figchip, .pa-ask, [data-act="teach"]):active { transform: translateY(1px); box-shadow: var(--pn-lm-sh-on); }
+html body .pn-root .pn-lm .pn-lm-list :is(.pn-km-btn, .pn-figchip, .pa-ask, [data-act="teach"]):focus-visible { outline: 2px solid var(--pn-pri); outline-offset: -2px; }
+html body .pn-root .pn-lm .pn-lm-list :is(.pn-km-btn, .pn-figchip, .pa-ask, [data-act="teach"]) > :is(b, small, span:not(.pt-av)) { grid-column: 2; min-width: 0; margin: 0; }
+html body .pn-root .pn-lm .pn-lm-list :is(.pn-km-btn, .pn-figchip, .pa-ask, [data-act="teach"]) > :only-child, html body .pn-root .pn-lm .pn-lm-list :is(.pn-km-btn, .pn-figchip, .pa-ask, [data-act="teach"]) > b:last-child:first-of-type { grid-row: 1 / span 2; }
+html body .pn-root .pn-lm .pn-lm-list :is(.pn-km-btn, .pn-figchip, .pa-ask, [data-act="teach"]) b, html body .pn-root .pn-lm .pn-lm-list .pa-ask > span:not(.pt-av) { font-size: 15px; font-weight: 600; line-height: 1.3; color: var(--pn-text); overflow-wrap: anywhere; }
+html body .pn-root .pn-lm .pn-lm-list :is(.pn-km-btn, .pn-figchip, .pa-ask, [data-act="teach"]) small { font-size: 13px; font-weight: 500; line-height: 1.35; color: var(--pn-mut); overflow-wrap: anywhere; }
+html body .pn-root .pn-lm .pn-lm-list :is(.pn-km-btn, .pn-figchip, .pa-ask, [data-act="teach"]) > small:first-child { grid-row: 2; }
+html body .pn-root .pn-lm .pn-lm-list :is(.pn-km-btn, .pn-figchip, .pa-ask, [data-act="teach"]) > small:first-child + b { grid-row: 1; }
+html body .pn-root .pn-lm .pn-lm-list .pa-ask > .pt-av { grid-column: 1; grid-row: 1 / span 2; width: 32px; height: 32px; border-radius: 10px; }
+html body .pn-root .pn-lm .pn-lm-list .pa-ask > span:not(.pt-av) { grid-row: 1 / span 2; }
+/* 3D (owner 2026-11-17: "give 3D effect and differentiation between buttons, a line at least"): every row is its own
+   raised key: a top-lit surface, a hairline edge, a soft drop below and a bright top lip; it sinks 1px when pressed.
+   The icon tiles are lit the same way. */
+.pn-root .pn-lm { --pn-lm-bg: linear-gradient(180deg, var(--pn-card) 0%, var(--pn-s1) 100%);
+  --pn-lm-sh: inset 0 1px 0 rgba(255, 255, 255, .9), 0 1px 1px rgba(19, 32, 61, .06), 0 4px 10px -4px rgba(19, 32, 61, .16);
+  --pn-lm-sh-on: inset 0 1px 2px rgba(19, 32, 61, .12), 0 0 0 rgba(19, 32, 61, 0);
+  --pn-lm-tile-sh: inset 0 1px 0 rgba(255, 255, 255, .7), inset 0 -1px 0 rgba(19, 32, 61, .08), 0 1px 2px rgba(19, 32, 61, .12); }
+body.dark .pn-root .pn-lm { --pn-lm-bg: linear-gradient(180deg, color-mix(in srgb, var(--pn-s1) 82%, white) 0%, var(--pn-s1) 100%);
+  --pn-lm-sh: inset 0 1px 0 rgba(255, 255, 255, .07), 0 1px 1px rgba(0, 0, 0, .35), 0 6px 14px -6px rgba(0, 0, 0, .6);
+  --pn-lm-sh-on: inset 0 2px 4px rgba(0, 0, 0, .45);
+  --pn-lm-tile-sh: inset 0 1px 0 rgba(255, 255, 255, .12), 0 1px 2px rgba(0, 0, 0, .4); }
+/* The icon tile: the tint is ::before, the glyph (masked, in the accent) is ::after over it. */
+html body .pn-root .pn-lm .pn-lm-list :is(.pn-km-btn, .pn-figchip, [data-act="teach"])::before { content: ""; grid-column: 1; grid-row: 1 / span 2; width: 32px; height: 32px; border-radius: 10px; background: var(--pn-pri-soft); box-shadow: var(--pn-lm-tile-sh); }
+html body .pn-root .pn-lm .pn-lm-list :is(.pn-km-btn, .pn-figchip, [data-act="teach"])::after { content: ""; position: absolute; left: 23px; top: 50%; width: 18px; height: 18px; margin-top: -9px; background: var(--pn-pri);
+  -webkit-mask: var(--pn-lm-i, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5zM12 6v13.5'/%3E%3C/svg%3E")) center / contain no-repeat; mask: var(--pn-lm-i, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5zM12 6v13.5'/%3E%3C/svg%3E")) center / contain no-repeat; }
+html body .pn-root .pn-lm .pn-lm-list [data-act="l-open"] { --pn-lm-i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 9.5 12 5l10 4.5L12 14zM6 11.5V16c3.5 2.5 8.5 2.5 12 0v-4.5M22 9.5V15'/%3E%3C/svg%3E"); }
+html body .pn-root .pn-lm .pn-lm-list [data-act="r-drug"] { --pn-lm-i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.5 20.5a5 5 0 0 1-7-7l7-7a5 5 0 0 1 7 7zM7 10l7 7'/%3E%3C/svg%3E"); }
+html body .pn-root .pn-lm .pn-lm-list :is([data-act="r-proto"], [data-act="r-cancer-protocols"]) { --pn-lm-i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 3h6v3H9zM7 4.5H5.5v16.5h13V4.5H17M8.5 11h7M8.5 15h5'/%3E%3C/svg%3E"); }
+html body .pn-root .pn-lm .pn-lm-list [data-act="k-open"] { --pn-lm-i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 7.5h12.5v13H3.5zM8 3.5h12.5v13'/%3E%3C/svg%3E"); }
+html body .pn-root .pn-lm .pn-lm-list [data-act="n360-topic"] { --pn-lm-i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18'/%3E%3C/svg%3E"); }
+html body .pn-root .pn-lm .pn-lm-list .pn-figchip { --pn-lm-i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='M8 5.5v13l10.5-6.5z'/%3E%3C/svg%3E"); }
+html body .pn-root .pn-lm .pn-lm-list .pn-km-more { --pn-lm-i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z'/%3E%3C/svg%3E"); }
+/* A module-level fallback row: the same shape, a neutral tile (it is not about this question). */
+html body .pn-root .pn-lm .pn-lm-list .pn-km-fb::before { background: var(--pn-s2); }
+html body .pn-root .pn-lm .pn-lm-list .pn-km-fb::after { background: var(--pn-mut); }
+/* The ID: a quiet meta line on the same left edge as everything above, still a 44px copy target. */
+.pn-root .pn-run .pn-fb > .pi-chip { align-self: flex-start; margin: 4px 0 0; padding: 0 2px; background: transparent; color: var(--pn-mut); }
+/* The Daily card (prep-arena.js dailyCardHtml, owner 2026-12-13): the Solve next button's look, under Today's plan. */
+.pn-root .pn-daily { margin: 12px 0 4px; }
+
 
 /* ---- Reasoning explanations (prep-reason.js): scannable sections, collapsed wrong-option rows, Learn more,
    the one next action, related questions. Old items never match these selectors, so they render as before. ---- */
@@ -1727,6 +2113,9 @@ body.dark .pn-root :is(.pn-next, .pn-qotd, .pn-subs > .pn-tile, .pl-upnext) { ba
 .pn-root .pn-img-credit-wrap { margin-top: 6px; margin-bottom: 8px; }
 .pn-root .pn-img-credit-chip { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; padding: 4px 10px; background: var(--pn-s1); border-radius: var(--pn-r-sm); border: 1px solid var(--pn-edge); color: var(--pn-mut); cursor: pointer; }
 .pn-root .pn-img-credit-chip:hover { color: var(--pn-text); }
+/* Image credit footer: after the answer only, 10px */
+.pn-root .pn-img-credit-foot { margin: 10px 0 0; text-align: left; }
+.pn-root .pn-img-credit-foot button { background: none; border: 0; padding: 2px 0; font: inherit; font-size: 10px; line-height: 1.4; color: var(--pn-mut); cursor: pointer; text-align: left; }
 .pn-root .pn-credit-wrap { z-index: 100; }
 .pn-root .pn-credit-sheet { max-height: 80vh; overflow-y: auto; }
 .pn-root .pn-credit-body { display: flex; flex-direction: column; gap: 8px; font-size: 14.5px; line-height: 1.5; margin: 8px 0; }
@@ -1734,10 +2123,10 @@ body.dark .pn-root :is(.pn-next, .pn-qotd, .pn-subs > .pn-tile, .pl-upnext) { ba
 .pn-root .pn-credits-body { padding: 16px; }
 .pn-root .pn-cred-item { border: 1px solid var(--pn-edge); border-radius: var(--pn-r-md); padding: 12px; margin-bottom: 10px; background: var(--pn-card); }
 /* Image learning atlases (prep-imglearn.js): ECG atlas cards reuse pn- tokens. */
-.pn-root .pn-il-cats { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.pn-root .pn-il-cats { display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
 .pn-root .pn-il-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 16px; }
 @media (min-width: 640px) { .pn-root .pn-il-grid { grid-template-columns: 1fr 1fr; } }
-.pn-root .pn-il-card { border: 1px solid var(--pn-edge); border-radius: var(--pn-r-md); overflow: hidden; background: var(--pn-s0); }
+.pn-root .pn-il-card { border: 1px solid var(--pn-edge); border-radius: var(--pn-r-md); overflow: hidden; background: var(--pn-card); }
 .pn-root .pn-il-fig { margin: 0; }
 .pn-root .pn-il-fig img { display: block; width: 100%; height: auto; }
 .pn-root .pn-il-fig figcaption { padding: 2px 12px 0; }
@@ -1794,7 +2183,7 @@ body.dark .pn-root .pn-km-sheet .pn-sheet-act .pn-btn { background: var(--pn-km-
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
-  border-left: 3px solid var(--pn-km-mint);
+  
 }
 .pn-root .pn-km-btn.pn-km-proto-btn b {
   color: var(--pn-text);
@@ -1887,9 +2276,188 @@ body.dark .pn-root .pn-proto-sheet .pn-sheet-act .pn-btn {
 }
 
 
+/* iPad: .pn-body spans the screen; its children are centred by gutters on the scroller. The tabs and the filter row
+   (the subject's All / In progress / Completed / Unattempted control) take the same gutters, so their first chip starts
+   at the column's left edge instead of the window's (2026-11-07: they had kept the old 720 / 1072 px centred widths and
+   ran edge to edge over a 960 px column). --pn-fpad is the filter row's side padding; the segmented track and thumb
+   read it. */
+@media (min-width: 700px) {
+  .pn-root { --pn-gutl: max(28px, env(safe-area-inset-left, 0px), calc((100vw - 960px) / 2)); --pn-gutr: max(28px, env(safe-area-inset-right, 0px), calc((100vw - 960px) / 2)); }
+  .pn-root .pn-body { padding-left: var(--pn-gutl); padding-right: var(--pn-gutr); }
+  .pn-root .pn-body > * { max-width: none; margin-left: 0; margin-right: 0; }
+  .pn-root > .pn-filters, .pn-root:has(> #pnSub) > .pn-filters { width: 100%; max-width: none; margin-left: 0; margin-right: 0; --pn-fpad: var(--pn-gutl); padding-left: var(--pn-gutl); padding-right: var(--pn-gutr); }
+  .pn-root > .pn-tabs, .pn-root:has(> .pn-body.pn-home) > .pn-tabs { width: auto; max-width: none; margin-left: var(--pn-gutl); margin-right: var(--pn-gutr); }
+  .pn-root > .pn-filters.pn-seg::before { left: var(--pn-gutl); right: var(--pn-gutr); }
+  .pn-root > .pn-filters.pn-seg .pn-seg-th { left: calc(var(--pn-gutl) + 3px); width: calc((100% - var(--pn-gutl) - var(--pn-gutr) - 6px) / var(--n, 4)); }
+}
+
+/* More menu: opens from the button's corner, rows rise in one after another. */
+@keyframes pn-menu-in { from { opacity: 0; transform: translateY(-6px) scale(.88); } to { opacity: 1; transform: none; } }
+@keyframes pn-menu-row { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+.pn-root .pn-qmenu { transform-origin: top right; animation: pn-menu-in 180ms var(--pn-ease, ease-out) both; }
+.pn-root .pn-qmenu .pn-ib { animation: pn-menu-row 220ms var(--pn-ease, ease-out) both; }
+.pn-root .pn-qmenu .pn-ib:nth-child(2) { animation-delay: 40ms; }
+.pn-root .pn-qmenu .pn-ib:nth-child(3) { animation-delay: 80ms; }
+.pn-root .pn-qmenu .pn-ib:nth-child(4) { animation-delay: 120ms; }
+@media (prefers-reduced-motion: reduce) { .pn-root .pn-qmenu, .pn-root .pn-qmenu .pn-ib { animation: none; } }
+
+/* Tables: tightened to fit when they nearly do; otherwise they scroll, fade the edge that has more, and nudge once. */
+.pn-root :is(.pn-vtbl, .pn-xt, .pn-pearl-tablewrap).pn-ovf { --pn-fl: 0px; --pn-fr: 0px; -webkit-mask-image: linear-gradient(90deg, transparent 0, black var(--pn-fl), black calc(100% - var(--pn-fr)), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, black var(--pn-fl), black calc(100% - var(--pn-fr)), transparent 100%); }
+.pn-root :is(.pn-vtbl, .pn-xt, .pn-pearl-tablewrap).pn-more-l { --pn-fl: 26px; }
+.pn-root :is(.pn-vtbl, .pn-xt, .pn-pearl-tablewrap).pn-more-r { --pn-fr: 34px; }
+.pn-root .pn-xt.pn-tight table { font-size: 13.5px; }
+.pn-root .pn-xt.pn-tight th, .pn-root .pn-xt.pn-tight td { min-width: 0; padding: 8px 8px; }
+.pn-root .pn-vtbl.pn-tight table { font-size: 13px; }
+.pn-root .pn-vtbl.pn-tight th, .pn-root .pn-vtbl.pn-tight td { padding: 8px 8px; }
+.pn-root .pn-vtbl.pn-tight tbody th { min-width: 0; }
+.pn-root .pn-pearl-tablewrap.pn-tight :is(th, td) { padding-inline: 8px; min-width: 0; }
+
+/* One-time natural voice download: a card floating just above the lesson bar. */
+.pn-root .pn-lsn-bar > .pn-vdl { position: absolute; left: 12px; right: 12px; bottom: calc(100% + 10px); padding: 12px 14px 12px; border-radius: var(--pn-r-lg); background: var(--pn-s1); border: 1px solid var(--pn-edge); animation: pn-vdl-in var(--pn-d-base, 260ms) var(--pn-ease, ease) both; }
+.pn-root .pn-vdl-row { display: flex; align-items: center; gap: 12px; }
+.pn-root .pn-vdl-ic { flex: 0 0 auto; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--pn-pri-soft); color: var(--pn-pri); }
+.pn-root .pn-vdl-ic .pn-wave { height: 14px; gap: 2px; }
+.pn-root .pn-vdl-ic .pn-wave i { width: 2.5px; height: 14px; opacity: 1; animation: pn-wave 820ms ease-in-out infinite alternate; }
+.pn-root .pn-vdl-ic .pn-wave i:nth-child(2n) { animation-delay: -420ms; animation-duration: 700ms; }
+.pn-root .pn-vdl-ic .pn-wave i:nth-child(3) { animation-delay: -160ms; }
+.pn-root .pn-vdl-t { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.pn-root .pn-vdl-t b { font-size: 14px; font-weight: 700; color: var(--pn-text); }
+.pn-root .pn-vdl-t small { font-size: 12px; color: var(--pn-mut); line-height: 1.35; }
+.pn-root .pn-vdl-pc { flex: 0 0 auto; font-size: 15px; font-weight: 750; color: var(--pn-pri); font-variant-numeric: tabular-nums; }
+.pn-root .pn-vdl-track { position: relative; height: 6px; margin-top: 10px; border-radius: var(--pn-r-pill); background: var(--pn-ring-track, var(--pn-s2)); overflow: hidden; }
+.pn-root .pn-vdl-track i { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: var(--pn-pri); transition: width 400ms ease-out; overflow: hidden; }
+.pn-root .pn-vdl-track i::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent); transform: translateX(-100%); animation: pn-vdl-sheen 1.4s ease-in-out infinite; }
+.pn-root .pn-vdl.ok .pn-vdl-track i::after { animation: none; }
+.pn-root .pn-vdl.ok .pn-vdl-ic { background: var(--pn-ok-bg); color: var(--pn-ok); }
+.pn-root .pn-vdl.ok .pn-vdl-pc { color: var(--pn-ok); }
+.pn-root .pn-vdl.ok .pn-vdl-track i { background: var(--pn-ok); }
+@keyframes pn-vdl-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes pn-vdl-sheen { to { transform: translateX(100%); } }
+@media (prefers-reduced-motion: reduce) { .pn-root .pn-lsn-bar > .pn-vdl, .pn-root .pn-vdl-track i::after, .pn-root .pn-vdl-ic .pn-wave i { animation: none; } .pn-root .pn-vdl-track i { transition: none; } }
+
+/* Read-along: the sentence being spoken in a lesson step. */
+.pn-root .pn-sent { border-radius: 6px; -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background-color 220ms ease; }
+.pn-root .pn-sent.on { background: var(--pn-pri-soft); }
+/* Tap a sentence, table or flow to read from there (owner 2026-11-13). The press shows on the line itself. */
+.pn-root .pn-sent[data-act], .pn-root .pn-vis[data-act] { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.pn-root .pn-sent[data-act]:active { background: color-mix(in srgb, var(--pn-pri-soft) 70%, transparent); }
+.pn-root .pn-vis { transition: border-color 220ms ease; }
+.pn-root .pn-vis.say { border-color: var(--pn-pri); }
+@media (prefers-reduced-motion: reduce) { .pn-root .pn-sent, .pn-root .pn-vis { transition: none; } }
+
+/* Lesson text is selectable for highlighting (owner, 2026-11-14). Each sentence is a tap target (data-act="l-say"), and
+   native-feel.css makes every [data-act] user-select:none, so a long-press could only select the spaces BETWEEN
+   sentences: the striped, broken selection. The sentences, their bold terms and highlights are text again. */
+.pn-root .pn-lsn-tx, .pn-root .pn-lsn-tx .pn-sent, .pn-root .pn-lsn-tx .pn-sent * { -webkit-user-select: text !important; user-select: text !important; -webkit-touch-callout: none; }
+/* Redrawn clinical figures (smd_redraw_figs): MCQ explanations, lesson steps, and flashcards.
+   Uses existing dark palette tokens with crisp 1px borders and flat surfaces. */
+.pn-root .pn-rfig-slot:empty,
+.pn-root .pn-il-redraw:empty { display: none; }
+.pn-root .pn-il-redraw { margin: 14px 0 18px; }
+.pn-root .pn-rfigs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.pn-root .pn-rfig {
+  margin: 0;
+  padding: 10px;
+  border-radius: var(--pn-r-md);
+  background: var(--pn-card);
+  border: 1px solid var(--pn-edge);
+  gap: 8px;
+}
+.pn-root .pn-rfig .pn-vimg {
+  min-height: 44px;
+  border-radius: var(--pn-r-sm);
+  background: var(--pn-card);
+}
+.pn-root .pn-rfig .pn-vimg:focus-visible {
+  outline: 2px solid var(--pn-pri);
+  outline-offset: 2px;
+}
+.pn-root .pn-rfig-box {
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--ar, 16 / 10);
+  max-height: 240px;
+  overflow: hidden;
+  background: transparent;
+}
+.pn-root .pn-rfig-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: 240px;
+  object-fit: contain;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.pn-root .pn-rfig figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 0 2px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--pn-mut);
+}
+.pn-root .pn-rfig-t {
+  font-size: 13.5px;
+  font-weight: 650;
+  color: var(--pn-text);
+  overflow-wrap: anywhere;
+}
+.pn-root .pn-rfig-c {
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--pn-mut);
+  overflow-wrap: anywhere;
+}
+.pn-root .pn-rfig-cr {
+  font-size: 12px;
+  color: var(--pn-mut);
+  opacity: .85;
+}
+.pn-root .pn-rfig-o {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  color: var(--pn-pri);
+}
+body.dark .pn-root .pn-rfig {
+  background: var(--pn-km-card);
+  border-color: color-mix(in srgb, var(--pn-km-mint) 18%, transparent);
+}
+body.dark .pn-root .pn-rfig .pn-vimg {
+  background: var(--pn-km-deep);
+}
+body.dark .pn-root .pn-rfig .pn-vimg:focus-visible {
+  outline-color: var(--pn-km-mint);
+}
+body.dark .pn-root .pn-rfig-t {
+  color: var(--pn-km-ink);
+}
+body.dark .pn-root .pn-rfig-c,
+body.dark .pn-root .pn-rfig-cr {
+  color: var(--pn-km-mut);
+}
+body.dark .pn-root .pn-rfig-o,
+body.dark .pn-root .pn-rfig .pn-vzi {
+  color: var(--pn-km-mint);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pn-root .pn-rfig .pn-vimg { transition: none; }
+}
+
+
 /* ---- Why option chips (free stored explanation) ---- */
 .pn-root .pn-why-wrap { margin: 10px 0 6px; display: flex; flex-direction: column; gap: 8px; }
-.pn-root .pn-why-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.pn-root .pn-why-row { display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px; align-items: center; }
 .pn-root .pn-why-chip {
   flex: 0 0 auto;
   white-space: nowrap;

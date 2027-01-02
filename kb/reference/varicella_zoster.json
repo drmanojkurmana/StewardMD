@@ -1,6 +1,7 @@
 {
   "id": "varicella_zoster",
   "name": "Varicella-Zoster Virus Infection",
+  "hyTerms": ["double-stranded DNA","lipid envelope","icosahedral nucleocapsid","viremia","ballooning degeneration","multinucleated giant cells","eosinophilic intranuclear inclusions","dorsal root ganglia","remains latent","herpes zoster","dewdrop on a rose petal","crops over a 2-4 day period","attack rate >=90% in seronegatives","~48 h before the rash appears","Incubation is usually 14-17 days","Dermatomes T3 to L3","VZV DNA in vesicular fluid","Tzanck smear","Hutchinson sign","Ramsay Hunt syndrome","geniculate ganglion","ipsilateral facial palsy","Varicella pneumonia","Reye syndrome","Zoster sine herpetica","fluorescent antibody to membrane antigen","aciclovir, valaciclovir or famciclovir","Intravenous aciclovir","postherpetic neuralgia","Shingrix subunit vaccine","Guillain-Barre syndrome"],
   "system": "Infectious Diseases",
   "class": "infective",
   "chapter": 198,
@@ -77,7 +78,9 @@
       "Cohen JI. A new vaccine to prevent herpes zoster. N Engl J Med 372:2149, 2015.",
       "Gershon AA et al. Varicella zoster virus infection. Nat Rev Dis Primers 1:15016, 2015.",
       "Gnann JW, Whitley RJ. Herpes zoster. N Engl J Med 347:340, 2002.",
-      "Lai H et al. Efficacy of an adjuvanted herpes zoster subunit vaccine in older adults. N Engl J Med 372:2087, 2015."
+      "Lai H et al. Efficacy of an adjuvanted herpes zoster subunit vaccine in older adults. N Engl J Med 372:2087, 2015.",
+      "Anderson TC et al. Use of recombinant zoster vaccine in immunocompromised adults aged 19 years and older: ACIP recommendations, United States, 2022. MMWR 71:80, 2022.",
+      "Cohen EJ et al. Low-dose valacyclovir in herpes zoster ophthalmicus: the Zoster Eye Disease randomized clinical trial. JAMA Ophthalmol 143:269, 2025."
     ],
     "crossLinks": [],
     "management": [
@@ -85,9 +88,9 @@
       "Intravenous aciclovir for severe or disseminated disease and immunocompromised hosts",
       "Symptomatic care of varicella with antipyretics such as paracetamol, avoiding aspirin because of Reye syndrome, plus antipruritics and skin hygiene to prevent secondary bacterial infection",
       "Analgesia for zoster and multimodal management of postherpetic neuralgia with agents such as tricyclic antidepressants, gabapentinoids and topical lidocaine or capsaicin",
-      "Urgent ophthalmology referral for herpes zoster ophthalmicus and specialist input for other complications",
+      "Urgent ophthalmology referral for herpes zoster ophthalmicus, where a year of suppressive valaciclovir 1 g daily can be considered (it cut keratitis and iritis episodes, though the 12-month primary result missed significance; ZEDS 2025), and specialist input for other complications",
       "Infection control with respiratory and contact isolation until lesions crust, and post-exposure prophylaxis with varicella-zoster immunoglobulin or vaccine for susceptible high-risk contacts",
-      "Prevention through varicella vaccination and recombinant zoster vaccination in eligible groups"
+      "Prevention through varicella vaccination and two doses of recombinant zoster vaccine in eligible groups, including all adults aged 19 and over who are or will be immunosuppressed (ACIP 2022)"
     ]
   },
   "algorithms": [
@@ -121,6 +124,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of varicella-zoster virus infection."
+    },
+    {
+      "id": "varicella_zoster-varicella-zoster-virus-chickenpox-herpes-zoster-total-management-cdc-idsa-iap-india",
+      "title": "Varicella-Zoster Virus (Chickenpox & Herpes Zoster) Total Management (CDC / IDSA / IAP India)",
+      "page": "/kb/pathways/varicella-zoster-virus-chickenpox-herpes-zoster-total-management-cdc-idsa-iap-india.html"
     }
   ],
   "tables": [
@@ -479,7 +487,7 @@
           "cite": "c2"
         }
       ],
-      "footnote": "Antiviral doses were not stated in the sources opened. Avoid glucocorticoids for zoster without antiviral cover (Harrison)."
+      "footnote": "Antiviral doses were not stated in the references opened. Avoid glucocorticoids for zoster without antiviral cover (Harrison)."
     }
   ],
   "flowcharts": [
@@ -612,6 +620,29 @@
           "label": "No"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "varicella-zoster-fig1",
+      "type": "image",
+      "title": "Varicella Zoster Clinical and Cytopathology",
+      "src": "v1/kb/media/varicella-zoster-fig1.webp",
+      "alt": "Illustration of thoracic dermatomal herpes zoster vesicles with sensory nerve axonal transport from the dorsal root ganglion, accompanied by a Tzanck smear showing multinucleated giant cells with intranuclear inclusions.",
+      "caption": "Anatomical cutaway and Tzanck smear showing dermatomal zoster and multinucleated giant cells. Illustration: StewardMD original.",
+      "ar": 1.3333
+    },
+    {
+      "id": "varicella-zoster-fig2",
+      "type": "image",
+      "title": "Tzanck smear in varicella zoster",
+      "src": "v1/kb/media/varicella-zoster-fig2.webp",
+      "alt": "Giemsa-stained Tzanck smear from a vesicle base showing multinucleated giant cells with nuclear molding.",
+      "caption": "Giemsa-stained Tzanck smear from a vesicle base showing multinucleated giant cells with nuclear molding. Image: Ajay Kumar Chaurasiya, CC BY-SA 4.0, Wikimedia Commons.",
+      "ar": 1.3333,
+      "licence": "CC BY-SA 4.0",
+      "author": "Ajay Kumar Chaurasiya",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tzanck_smear_positive_picture_of_Giemsa_stained_smear_of_ulcer_miroscopy.jpg"
     }
   ]
 }

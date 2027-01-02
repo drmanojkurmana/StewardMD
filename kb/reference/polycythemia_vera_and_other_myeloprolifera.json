@@ -1,6 +1,7 @@
 {
   "id": "polycythemia_vera_and_other_myeloprolifera",
   "name": "Polycythemia Vera and Other Myeloproliferative Neoplasms",
+  "hyTerms": ["JAK2 V617F","autoinhibitory pseudokinase domain","erythropoietin hypersensitivity","Bcl-XL","Loss of heterozygosity","uniparental disomy","MPL","CALR","JAK2 exon 12 mutation","LNK","red cell mass","Budd-Chiari","Aquagenic pruritus","erythromelalgia","microcytic erythrocytosis","leukoerythroblastic picture","teardrop-shaped red cells","dry tap","osteosclerosis","spurious (test-tube) hyperkalemia","acquired von Willebrand disease","high-molecular-weight von Willebrand multimers","FISH for BCR-ABL","splenic infarction","extramedullary hematopoiesis","DIPSS-Plus","Ristocetin cofactor activity","Gaisbock's syndrome","therapeutic venesection","Low-dose aspirin","hydroxycarbamide","interferon alfa","ruxolitinib","Allogeneic haematopoietic stem cell transplantation","ASXL1","EZH2","SRSF2","IDH1/2","triple-negative PMF"],
   "system": "Hematologic/Oncologic",
   "class": "non_infective",
   "chapter": 108,
@@ -102,13 +103,14 @@
       "Harrison 22e p.821",
       "Harrison 22e p.822",
       "Harrison 22e p.823",
-      "Harrison 22e p.824"
+      "Harrison 22e p.824",
+      "FDA approval of ropeginterferon alfa-2b for adults with polycythaemia vera (Nov 2021)"
     ],
     "crossLinks": [],
     "management": [
       "Maintain a target haematocrit by regular therapeutic venesection to reduce hyperviscosity and thrombotic risk in polycythaemia vera",
       "Low-dose aspirin for antiplatelet prophylaxis against arterial and microvascular thrombosis unless contraindicated by bleeding",
-      "Cytoreduction with hydroxycarbamide as first-line in high-risk disease, with interferon alfa preferred in younger patients and pregnancy",
+      "Cytoreduction with hydroxycarbamide as first-line in high-risk disease, with interferon alfa preferred in younger patients and pregnancy, ropeginterferon alfa-2b (FDA-approved Nov 2021) being the long-acting form given every 2 to 4 weeks",
       "JAK1/2 inhibition with ruxolitinib for hydroxycarbamide-resistant or intolerant disease and for symptomatic splenomegaly and constitutional symptoms in myelofibrosis",
       "Symptom control of aquagenic pruritus with antihistamines or selective serotonin reuptake inhibitors and of erythromelalgia with aspirin",
       "Surveillance for thrombosis, progressive myelofibrosis and leukaemic transformation with serial full blood counts and clinical review",
@@ -147,6 +149,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of polycythemia vera and other myeloproliferative neoplasms."
+    },
+    {
+      "id": "polycythemia_vera_and_other_myeloprolifera-mds-mpn-pv-et-mf-total-management-decision-tree",
+      "title": "MDS & MPN (PV, ET, MF) Total Management Decision Tree",
+      "page": "/kb/pathways/mds-mpn-pv-et-mf-total-management-decision-tree.html"
     }
   ],
   "tables": [
@@ -206,16 +213,6 @@
       "label": "Merck Manual Professional, Essential Thrombocythemia",
       "kind": "web",
       "url": "https://www.merckmanuals.com/professional/hematology-and-oncology/myeloproliferative-disorders/essential-thrombocythemia"
-    },
-    {
-      "id": "c4",
-      "label": "Tables PDF, Table 108-2",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c5",
-      "label": "Tables PDF, Table 108-5",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -251,7 +248,7 @@
             {
               "text": "Over 16.0 g/dL",
               "op": ">",
-              "value": 16.0
+              "value": 16
             },
             {
               "text": "Plasma expansion can mask raised red cell mass"
@@ -721,10 +718,10 @@
     {
       "id": "polycythemia-vera-and-other-myeloprolifera-fig1",
       "type": "image",
-      "title": "PMF Peripheral Smear",
+      "title": "Peripheral Blood Smear",
       "src": "v1/kb/media/polycythemia-vera-and-other-myeloprolifera-fig1.webp",
-      "alt": "Microscopic image of a peripheral blood smear from a patient with Primary Myelofibrosis, showing teardrop-shaped red cells, nucleated red cells, myelocytes, and promyelocytes.",
-      "caption": "Peripheral blood smear showing leukoerythroblastosis with teardrop cells in Primary Myelofibrosis. Image: Ajay Kumar Chaurasiya, CC BY-SA 4.0, Wikimedia Commons.",
+      "alt": "Peripheral blood smear showing red blood cells with poikilocytosis, including numerous dacrocytes.",
+      "caption": "Peripheral blood smear showing poikilocytosis with dacrocytes. Image: Ajay Kumar Chaurasiya, CC BY-SA 4.0, Wikimedia Commons.",
       "ar": 1.3333
     }
   ]

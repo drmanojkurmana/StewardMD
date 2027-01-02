@@ -1,0 +1,11 @@
+import fs from 'fs'; import assert from 'assert';
+const css=fs.readFileSync(new URL('../specialty.css',import.meta.url),'utf8');
+const js=fs.readFileSync(new URL('../specialty-learn.js',import.meta.url),'utf8');
+assert(js.includes('livelyHeadHtml')&&js.includes('Learn one')&&js.includes('sp-serif-i'));
+assert(js.includes('!cfg.hubToday'),'Tokos hubToday path excluded from generic header');
+assert(js.includes('cfg.hubToday ?'),'Tokos lesson-row markup unchanged');
+assert(css.includes('ln-lively-in')&&css.includes(':has(.ln-lively)')&&css.includes('prefers-reduced-motion'));
+const block=css.slice(css.indexOf('Lively Lessons'));
+assert(!/#[0-9a-f]{3,8}\b/i.test(block),'no new colour literals in lively lessons CSS');
+assert(!/research/i.test(block+js.slice(js.indexOf('livelyHeadHtml'),js.indexOf('function chipsHtml'))),'ResearchMD not touched');
+console.log('lively-lessons assertions pass');

@@ -40,6 +40,17 @@
    }
   },
   {
+   "tx": "Resumed feeding after rapid weight loss triggers an **insulin surge** that drives phosphate, **potassium** and **magnesium** into cells, producing the severe blood lows shown around the membrane. Low phosphate and low potassium signal **refeeding syndrome** risk once intake rises, and the inset warns that bradycardia and fatal rhythm disturbance can follow. Check medical instability before intake increases.",
+   "say": "This picture shows why refeeding can be dangerous. When feeding resumes after rapid weight loss, insulin surges and pushes phosphate, potassium and magnesium into cells, leaving blood levels severely low. Low phosphate and low potassium warn of refeeding syndrome as intake rises. The heart inset shows slow pulse and rhythm danger, so pulse, electrolytes and cardiac status are checked first.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/mh-child-gen1.webp",
+    "alt": "Glowing torso with stomach shows resumed feeding driving phosphate potassium and magnesium into cells beside a heart inset warning of slow pulse and rhythm danger.",
+    "caption": "Diagram of resumed feeding causing insulin driven shifts of phosphate potassium and magnesium into cells with cardiac danger, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Some medicines carry specific risks in young people. Citalopram can prolong the **QT interval**, and this risk rises with low **potassium** or **magnesium**, vomiting or syncope. Such a combination calls for stopping the drug, correcting electrolytes and repeating the ECG. Antidepressant prescribing in younger patients also needs close monitoring for **suicidal thoughts**, particularly during early treatment and after dose changes.",
    "say": "Some medicines carry specific risks in young people. Citalopram can prolong the QT interval, and this risk rises with low potassium or magnesium, vomiting or fainting. Such a combination calls for stopping the drug, correcting electrolytes and repeating the ECG. Antidepressant prescribing in younger patients also needs close monitoring for suicidal thoughts, particularly during early treatment and after dose changes.",
    "vis": null
@@ -117,6 +128,51 @@
       "Neurodevelopmental onset"
      ]
     }
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: In adolescent eating disorders, check medical instability first. Bradycardia, orthostatic dizziness and low phosphate or potassium warn of **refeeding syndrome** once insulin shifts minerals into cells. **Citalopram** prolongs the QT interval, more so with low potassium, magnesium, vomiting or syncope. Stop it, correct electrolytes and repeat the ECG. Report child abuse to the statutory authority without waiting for proof or parental agreement. Self-harm with hopelessness needs urgent safety planning even without a plan. Selective mutism keeps normal language. Autism affects communication across settings.",
+   "say": "High-yield for the exam: In adolescent eating disorders, check medical instability first. Bradycardia, orthostatic dizziness and low phosphate or potassium warn of refeeding syndrome once insulin shifts minerals into cells. Citalopram prolongs the QT interval, more so with low potassium, magnesium, vomiting or syncope. Stop it, correct electrolytes and repeat the ECG. Report child abuse to the statutory authority without waiting for proof or parental agreement. Self-harm with hopelessness needs urgent safety planning even without a plan. Selective mutism keeps normal language. Autism affects communication across settings.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Medical instability",
+      "Bradycardia, dizziness, rapid weight loss"
+     ],
+     [
+      "Refeeding syndrome",
+      "Low phosphate or potassium after feeding"
+     ],
+     [
+      "Citalopram risk",
+      "QT prolongation with low potassium"
+     ],
+     [
+      "Drug action",
+      "Stop it, replace electrolytes, repeat ECG"
+     ],
+     [
+      "Abuse disclosure",
+      "Report to authority without waiting"
+     ],
+     [
+      "Suicide risk",
+      "Self-harm and hopelessness, even no plan"
+     ],
+     [
+      "Selective mutism",
+      "Silent in some settings, normal language"
+     ],
+     [
+      "Autism spectrum",
+      "Deficits across settings, repetitive behaviour"
+     ]
+    ]
    }
   }
  ],

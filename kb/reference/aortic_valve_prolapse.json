@@ -1,6 +1,7 @@
 {
   "id": "aortic_valve_prolapse",
   "name": "aortic valve prolapse",
+  "hyTerms": ["left ventricular outflow tract during diastole","eccentric jet","ventricular septal defect","right coronary or non-coronary cusp","doubly committed subarterial","perimembranous defects","Venturi effect","myxomatous degeneration","bicuspid valve","Ehlers-Danlos syndromes","below the annular plane","early decrescendo diastolic murmur","valve-sparing repair","Severe aortic regurgitation","left ventricular dilatation or dysfunction","infective endocarditis","Transoesophageal and 3D echocardiography","Cardiac MRI","regurgitant fraction","left ventricular hypertrophy","Cardiac CT","Bicuspid aortic valve with regurgitation","Aortic root dilatation causing central regurgitation","cusp perforation","Rheumatic aortic regurgitation","Aortic cusp fenestration","Subaortic membrane"],
   "aliases": [
     "aortic cusp prolapse",
     "prolapsing aortic valve"
@@ -105,6 +106,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of aortic valve prolapse."
+    },
+    {
+      "id": "aortic_valve_prolapse-aortic-valve-prolapse-total-management-acc-aha-esc",
+      "title": "Aortic Valve Prolapse Total Management (ACC / AHA / ESC)",
+      "page": "/kb/pathways/aortic-valve-prolapse-total-management-acc-aha-esc.html"
     }
   ],
   "tables": [
@@ -426,6 +432,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "aortic-valve-prolapse-fig1",
+      "type": "image",
+      "title": "Aortic Valve Prolapse with Regurgitation",
+      "src": "v1/kb/media/aortic-valve-prolapse-fig1.webp",
+      "alt": "Medical illustration of aortic valve prolapse depicting a prolapsing aortic cusp, the aortic root, left ventricle, and an aortic regurgitant flow jet.",
+      "caption": "Cross section showing aortic valve cusp prolapse and regurgitant jet into left ventricle. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

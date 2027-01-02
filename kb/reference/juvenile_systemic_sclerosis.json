@@ -1,6 +1,7 @@
 {
   "id": "juvenile_systemic_sclerosis",
   "name": "Juvenile systemic sclerosis",
+  "hyTerms": ["microvascular injury","obliterative vasculopathy","Raynaud phenomenon","digital ischaemia","pulmonary hypertension","Interstitial lung disease","pulmonary arterial hypertension","leading causes of mortality","sclerodactyly","puffy fingers","nailfold capillaroscopy","abnormal capillary loops","anti-Scl-70","topoisomerase I","anticentromere","renal crisis","hypertensive emergency","methotrexate","mycophenolate","cyclophosphamide","rituximab","calcium-channel blockers","phosphodiesterase-5 inhibitors","endothelin-receptor antagonists","prostacyclin analogues","proton-pump inhibitors","ACE inhibitors","high-resolution chest CT","Pulmonary function tests","Echocardiography","Localised scleroderma (morphoea)"],
   "aliases": [
     "juvenile scleroderma",
     "paediatric systemic sclerosis",
@@ -112,6 +113,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of juvenile systemic sclerosis."
+    },
+    {
+      "id": "juvenile_systemic_sclerosis-juvenile-systemic-sclerosis-total-management-share-2021-pres-acr-eular",
+      "title": "Juvenile Systemic Sclerosis Total Management (SHARE 2021 / PRES / ACR-EULAR)",
+      "page": "/kb/pathways/juvenile-systemic-sclerosis-total-management-share-2021-pres-acr-eular.html"
     }
   ],
   "tables": [
@@ -159,26 +165,6 @@
       "id": "c1",
       "label": "Textbook of Pediatric Rheumatology / ILAR & PRINTO criteria",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 331-2",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 331-4",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c4",
-      "label": "Tables PDF, Table 323-2",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c5",
-      "label": "Tables PDF, Table 323-4",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -708,7 +694,7 @@
           "cite": "c5"
         }
       ],
-      "footnote": "The 90 for skin involvement in limited disease carries an asterisk in the source whose footnote text is not printed."
+      "footnote": "The 90 for skin involvement in limited disease carries an asterisk in the reference whose footnote text is not printed."
     }
   ],
   "flowcharts": [
@@ -852,6 +838,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "juvenile-systemic-sclerosis-fig1",
+      "type": "image",
+      "title": "Juvenile Systemic Sclerosis Manifestations",
+      "src": "v1/kb/media/juvenile-systemic-sclerosis-fig1.webp",
+      "alt": "Diagram depicting sclerodactyly and Raynaud discoloration in a child hand, along with cutaway torso showing pulmonary fibrosis and dilated esophagus.",
+      "caption": "Illustration of sclerodactyly, Raynaud phenomenon, pulmonary fibrosis, and oesophageal dilatation. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

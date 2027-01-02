@@ -1,6 +1,7 @@
 {
   "id": "polyglandular_autoimmune",
   "name": "Autoimmune polyglandular syndrome",
+  "hyTerms": ["loss-of-function mutations","autoimmune regulator (AIRE) gene","thymic negative selection","HLA haplotypes","organ-specific autoantibodies","APECED","chronic mucocutaneous candidiasis","hypoparathyroidism","adrenal insufficiency","type 1 diabetes","vitiligo","pernicious anaemia","coeliac disease","alopecia","stress dosing","Adrenal crisis","hypotension","hyponatraemia","Severe hypocalcaemia","tetany","seizures","Invasive candidiasis","levothyroxine","genetic counselling","Morning cortisol","ACTH","Thyroid function tests","thyroid autoantibodies","HbA1c","islet autoantibodies","PTH","Vitamin B12","coeliac serology","Genetic testing","Addison disease","Hashimoto thyroiditis"],
   "aliases": [
     "APS",
     "polyglandular autoimmune syndrome",
@@ -110,6 +111,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of autoimmune polyglandular syndrome."
+    },
+    {
+      "id": "polyglandular_autoimmune-autoimmune-polyglandular-syndrome-type-1-type-2-total-management-endocrine-society-ese",
+      "title": "Autoimmune Polyglandular Syndrome Type 1 & Type 2 Total Management (Endocrine Society / ESE)",
+      "page": "/kb/pathways/autoimmune-polyglandular-syndrome-type-1-type-2-total-management-endocrine-society-ese.html"
     }
   ],
   "tables": [
@@ -157,11 +163,6 @@
       "id": "c1",
       "label": "Harrison's Principles of Internal Medicine / Endocrine Society",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 351-2",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -632,6 +633,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "polyglandular-autoimmune-fig1",
+      "type": "image",
+      "title": "Autoimmune Polyglandular Syndrome Manifestations",
+      "src": "v1/kb/media/polyglandular-autoimmune-fig1.webp",
+      "alt": "Illustration of endocrine organs targeted in autoimmune polyglandular syndrome: thyroid, parathyroid, adrenal, pancreatic islets, and microscopic lymphocytic infiltrate.",
+      "caption": "Diagram showing thyroid, parathyroid, adrenal, and pancreatic endocrine targets with lymphocytic infiltrate. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

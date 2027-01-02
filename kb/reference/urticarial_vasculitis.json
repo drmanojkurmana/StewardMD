@@ -1,6 +1,7 @@
 {
   "id": "urticarial_vasculitis",
   "name": "Urticarial vasculitis",
+  "hyTerms": ["immune complex-mediated small-vessel vasculitis","postcapillary venules","leucocytoclastic inflammation","fibrin deposition","residual bruising","Wheals persist beyond 24 hours","bruising or pigmentation","leucocytoclastic vasculitis","normal complement levels","arthralgia, angio-oedema, or abdominal pain","connective tissue disease","Hypocomplementaemic urticarial vasculitis","Low complement","proteinuria or haematuria","Skin biopsy","direct immunofluorescence","C3, C4, CH50","Antinuclear antibody","urinalysis","colchicine","dapsone","hydroxychloroquine","azathioprine","mycophenolate mofetil","rituximab","Systemic lupus erythematosus","Schnitzler syndrome","paraproteinaemia or malignancy"],
   "aliases": [
     "UV",
     "normocomplementaemic urticarial vasculitis",
@@ -55,13 +56,14 @@
     ],
     "references": [
       "Kelley & Firestein's Textbook of Rheumatology",
-      "Chapel Hill Consensus Conference vasculitis nomenclature"
+      "Chapel Hill Consensus Conference vasculitis nomenclature",
+      "Yusuf IH, Foot B, Lotery AJ. Royal College of Ophthalmologists recommendations on monitoring for hydroxychloroquine and chloroquine users, 2020 revision. Eye 2021;35:1532-1537"
     ],
     "crossLinks": [],
     "management": [
       "Identify and treat any underlying cause, such as connective tissue disease, infection, a culprit drug, paraproteinaemia or malignancy",
       "Use antihistamines for symptomatic relief, recognising they are often insufficient alone",
-      "Treat mild, skin-limited, normocomplementaemic disease with NSAIDs, colchicine, dapsone or hydroxychloroquine",
+      "Treat mild, skin-limited, normocomplementaemic disease with NSAIDs, colchicine, dapsone or hydroxychloroquine; keep hydroxychloroquine at or below 5 mg/kg actual body weight a day and arrange yearly retinal screening after 5 years of use, or after 1 year with eGFR below 60, tamoxifen or a higher dose",
       "Treat systemic or hypocomplementaemic disease with corticosteroids and a steroid-sparing immunosuppressant such as azathioprine, mycophenolate mofetil or methotrexate, escalating to rituximab or other biologics for refractory cases",
       "Monitor complement levels, renal function and urinalysis to detect systemic and renal involvement",
       "Refer to rheumatology for confirmed systemic or hypocomplementaemic disease"
@@ -105,6 +107,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of urticarial vasculitis."
+    },
+    {
+      "id": "urticarial_vasculitis-urticarial-vasculitis-total-management-eaaci-acr-eular-bad",
+      "title": "Urticarial Vasculitis Total Management (EAACI / ACR / EULAR / BAD)",
+      "page": "/kb/pathways/urticarial-vasculitis-total-management-eaaci-acr-eular-bad.html"
     }
   ],
   "tables": [
@@ -152,11 +159,6 @@
       "id": "c1",
       "label": "Kelley & Firestein's Textbook of Rheumatology / vasculitis guidance",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 331-2",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [

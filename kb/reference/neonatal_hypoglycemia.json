@@ -1,6 +1,7 @@
 {
   "id": "neonatal_hypoglycemia",
   "name": "Neonatal Hypoglycaemia",
+  "hyTerms": ["counter-regulatory hormones","hepatic glycogen","gluconeogenesis","infant of a diabetic mother","Whipple triad","hyperinsulinism","bedside glucose testing","intravenous dextrose","High glucose infusion requirement","Congenital hyperinsulinism","Inborn errors of metabolism","Panhypopituitarism or cortisol deficiency","Critical sample during hypoglycaemia","Confirmatory laboratory plasma glucose","ketones, free fatty acids","acylcarnitine profile","temperature instability","jitteriness, poor feeding","diazoxide","octreotide or glucagon","early, frequent feeding","neurodevelopmental impairment","Seizures, apnoea, or coma","hypothermia, sepsis","point-of-care meters","laboratory sample"],
   "aliases": [
     "Neonatal hypoglycaemia",
     "hypoglycaemia of the newborn",
@@ -58,11 +59,12 @@
       "Overlooking hyperinsulinism when a high rate of glucose infusion is needed to keep glucose normal"
     ],
     "references": [
-      "Nelson Textbook of Pediatrics, 22e"
+      "Nelson Textbook of Pediatrics, 22e",
+      "Harris DL, Weston PJ, Signal M, Chase JG, Harding JE. Dextrose gel for neonatal hypoglycaemia (the Sugar Babies Study): a randomised, double-blind, placebo-controlled trial. Lancet 2013;382:2077-2083"
     ],
     "crossLinks": [],
     "management": [
-      "Initiate early, frequent feeding (breast or formula) as first-line treatment for at-risk and mildly affected newborns",
+      "Initiate early, frequent feeding (breast or formula) as first-line treatment for at-risk and mildly affected newborns, with buccal 40% dextrose gel alongside feeding, which reverses hypoglycaemia and reduces NICU admission for low glucose (Sugar Babies)",
       "Escalate to intravenous dextrose for symptomatic hypoglycaemia or when feeding fails to normalise glucose",
       "Investigate and treat persistent hyperinsulinism with diazoxide, reserving octreotide or glucagon for unresponsive cases",
       "Correct and prevent contributing factors such as hypothermia, sepsis and inadequate intake",
@@ -109,6 +111,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of neonatal hypoglycaemia."
+    },
+    {
+      "id": "neonatal_hypoglycemia-neonatal-hypoglycaemia-total-management-aap-pes-nnf-india-bapm",
+      "title": "Neonatal Hypoglycaemia Total Management (AAP / PES / NNF India / BAPM)",
+      "page": "/kb/pathways/neonatal-hypoglycaemia-total-management-aap-pes-nnf-india-bapm.html"
     }
   ],
   "tables": [
@@ -138,7 +145,7 @@
         ],
         [
           "Management Strategy",
-          "Initiate early, frequent feeding (breast or formula) as first-line treatment for at-risk and mildly affected newborns",
+          "Initiate early, frequent feeding (breast or formula) as first-line treatment for at-risk and mildly affected newborns, with buccal 40% dextrose gel alongside feeding, which reverses hypoglycaemia and reduces NICU admission for low glucose (Sugar Babies)",
           "Core treatment modality"
         ],
         [
@@ -467,6 +474,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "neonatal-hypoglycemia-fig1",
+      "type": "image",
+      "title": "Neonatal Hypoglycaemia Management",
+      "src": "v1/kb/media/neonatal-hypoglycemia-fig1.webp",
+      "alt": "Flowchart of at risk newborns, symptoms, critical sample testing and first line feeding treatment.",
+      "caption": "Infographic of neonatal hypoglycaemia risks, evaluation and management. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

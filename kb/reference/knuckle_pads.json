@@ -1,0 +1,214 @@
+{
+  "id": "knuckle_pads",
+  "name": "Knuckle pads",
+  "hyTerms": [
+    "Clinical examination",
+    "Ultrasound",
+    "Examination for linked conditions",
+    "Biopsy",
+    "Synovitis",
+    "Rheumatoid nodules",
+    "Granuloma annulare",
+    "Pachydermodactyly",
+    "Reassurance",
+    "Reduce rubbing or biting",
+    "Moisturiser",
+    "Surgery"
+  ],
+  "aliases": [
+    "Garrod pads",
+    "Garrod nodules",
+    "holoderma"
+  ],
+  "class": "non_infective",
+  "system": "Dermatology / Musculoskeletal",
+  "specialty": "Dermatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Knuckle pads. DermNet (modified 25 August 2026)",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Firm, smooth, harmless thickenings over finger joints, most often the middle (proximal interphalangeal) joints",
+      "Related to Dupuytren contracture, Ledderhose disease and Peyronie disease",
+      "May be inherited, including with some palmoplantar keratodermas",
+      "Repeated rubbing, chewing or self-induced vomiting can cause similar calluses"
+    ],
+    "pathophysiology": "Extra collagen forms in the dermis over the joint with thickening of the surface layer. Whether repeated injury causes true pads or only calluses is debated.",
+    "additionalDifferentials": [
+      "Synovitis: Joint itself is swollen and tender",
+      "Rheumatoid nodules",
+      "Granuloma annulare",
+      "Pachydermodactyly: Swelling at the sides of finger joints"
+    ],
+    "additionalInvestigations": [
+      "Clinical examination: Painless firm pads over the back of finger joints, sometimes toes or knees",
+      "Ultrasound: Separates pads from joint swelling",
+      "Examination for linked conditions: Palm, sole and family history",
+      "Biopsy: Seldom needed"
+    ],
+    "redFlags": [
+      "Joint pain, stiffness or swelling suggesting arthritis",
+      "Calluses on the knuckles with signs of an eating disorder"
+    ],
+    "prognosis": "Harmless and usually without symptoms.",
+    "pitfalls": [
+      "Treating as arthritis",
+      "Removing them for appearance, which can leave a keloid"
+    ],
+    "management": [
+      "Reassurance: No treatment is usually needed",
+      "Reduce rubbing or biting: If present",
+      "Moisturiser: For thick surface skin",
+      "Surgery: Rarely advised because of keloid scarring"
+    ],
+    "references": [
+      "Knuckle pads. DermNet (modified 25 August 2026). https://dermnetnz.org/topics/knuckle-pads"
+    ],
+    "crossLinks": [
+      "dupuytren_contracture",
+      "peyronie_disease",
+      "granuloma_annulare"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Knuckle pads. DermNet (modified 25 August 2026)",
+      "kind": "web",
+      "url": "https://dermnetnz.org/topics/knuckle-pads"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "knuckle_pads-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Clinical examination",
+          "cells": [
+            {
+              "text": "Painless firm pads over the back of finger joints, sometimes toes or knees"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ultrasound",
+          "cells": [
+            {
+              "text": "Separates pads from joint swelling"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Examination for linked conditions",
+          "cells": [
+            {
+              "text": "Palm, sole and family history"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Biopsy",
+          "cells": [
+            {
+              "text": "Seldom needed"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "knuckle_pads-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Synovitis",
+          "cells": [
+            {
+              "text": "Joint itself is swollen and tender"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Pachydermodactyly",
+          "cells": [
+            {
+              "text": "Swelling at the sides of finger joints"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "knuckle_pads-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Reassurance",
+          "cells": [
+            {
+              "text": "No treatment is usually needed"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Reduce rubbing or biting",
+          "cells": [
+            {
+              "text": "If present"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Moisturiser",
+          "cells": [
+            {
+              "text": "For thick surface skin"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Surgery",
+          "cells": [
+            {
+              "text": "Rarely advised because of keloid scarring"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

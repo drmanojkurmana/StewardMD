@@ -3,7 +3,7 @@
  "module": "mcc-pb-adolescent",
  "subject": "mcc-professional-behaviours",
  "title": "Mature minors and adolescent consent",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "Adolescents below eighteen are not automatically barred from consenting. A **mature minor** is a young person who has sufficient understanding and intelligence to grasp the nature, purpose and risks of a proposed treatment. Under the Gillick principle, the young person can consent without parents, and the test is decision-specific rather than based on age alone. Capacity must be assessed for each decision, not assumed or denied by age.",
@@ -96,6 +96,17 @@
    }
   },
   {
+   "tx": "The photo shows a private **contraception counselling** visit with a teenage patient seated across a desk spread with samples and forms. Labels mark a **confidential consultation** with a **competent mature minor** plus a **safeguarding discussion**. Keep details private by default and explain that limit clearly. Share information with parents only for serious risk such as abuse, coercion or danger to life.",
+   "say": "This photo shows a private contraception counselling visit. A teenage patient sits across a desk spread with samples and forms. The labels mark a confidential consultation with a competent mature minor, plus a safeguarding discussion. Keep details private by default and explain that limit clearly. Share information with parents only for serious risk such as abuse, coercion or danger to life, and tell the young person why.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/mcc-pb-adolescent-gen1.webp",
+    "alt": "The photo shows a clinician counselling a teenage girl privately at a desk with contraceptive samples and forms.",
+    "caption": "Confidential contraception counselling visit with a young patient, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "When a minor lacks capacity, such as a child with severe intellectual disability, a **legal guardian** gives substitute consent in the child's best interests. The child's **assent** should still be sought and respected where possible, because it supports cooperation and dignity. Distress or turning away is not automatically a refusal; the child may still be engaged through clear, simple explanation.",
    "say": "When a minor lacks capacity, such as a child with severe intellectual disability, a legal guardian gives substitute consent in the child's best interests. The child's assent should still be sought and respected where possible, because it supports cooperation and dignity. Distress or turning away is not automatically a refusal, and the child may still be engaged through clear, simple explanation.",
    "vis": null
@@ -104,6 +115,47 @@
    "tx": "In high-risk situations such as **anorexia nervosa** with medical instability, a young person's stated understanding does not settle **decision-making capacity**. Starvation can impair insight, so the clinician must test whether the patient can appreciate the real medical danger. Low potassium, low glucose and marked bradycardia signal risk of arrhythmia and need urgent **medical management**. Parental views inform the process but do not decide competence, and the assessment must be structured and documented.",
    "say": "In high-risk situations such as anorexia nervosa with medical instability, a young person's stated understanding does not settle decision-making capacity. Starvation can impair insight, so the clinician must test whether the patient can appreciate the real medical danger. Low potassium, low glucose and marked bradycardia signal risk of arrhythmia and need urgent medical management. Parental views inform the process but do not decide competence, and the assessment must be structured and documented.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: A mature minor can consent without parents when understanding is enough for that specific decision, under the Gillick principle, so age alone does not decide capacity. Capacity needs understanding, appreciation, reasoning and a stable choice, and a competent young person may refuse treatment that a parent cannot override. Confidentiality is the default for contraception and sexual health, with disclosure only for serious harm such as abuse, coercion or danger to life.",
+   "say": "A mature minor can consent without parents when understanding is enough for that specific decision, under the Gillick principle, so age alone does not decide capacity. Capacity needs understanding, appreciation, reasoning and a stable choice, and a competent young person may refuse treatment that a parent cannot override. Confidentiality is the default for contraception and sexual health, with disclosure only for serious harm such as abuse, coercion or danger to life.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Mature minor test",
+      "Decision specific not age alone"
+     ],
+     [
+      "Gillick principle",
+      "Consent possible without parents"
+     ],
+     [
+      "Capacity elements",
+      "Understand appreciate reason and express"
+     ],
+     [
+      "Competent refusal",
+      "Parents cannot override it"
+     ],
+     [
+      "Unsafe anorexia",
+      "Test appreciation of medical danger"
+     ],
+     [
+      "Confidentiality default",
+      "Contraception and sexual health"
+     ],
+     [
+      "Break confidentiality",
+      "Abuse coercion or danger to life"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [],

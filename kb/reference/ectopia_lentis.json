@@ -1,0 +1,259 @@
+{
+  "id": "ectopia_lentis",
+  "name": "Ectopia lentis (dislocated or subluxed lens)",
+  "hyTerms": [
+    "Slit lamp examination",
+    "Refraction",
+    "Eye pressure",
+    "Heart review",
+    "Test for homocystinuria",
+    "Gene tests",
+    "Traumatic lens dislocation",
+    "Marfan syndrome",
+    "Homocystinuria",
+    "Pseudoexfoliation syndrome",
+    "Glasses or contact lenses",
+    "Lens removal",
+    "Lens implant",
+    "Cardiology follow-up"
+  ],
+  "aliases": [
+    "lens subluxation",
+    "subluxated lens",
+    "lens dislocation",
+    "dislocated lens"
+  ],
+  "class": "non_infective",
+  "system": "Ophthalmology",
+  "specialty": "Ophthalmology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Chandra A, Charteris D. Molecular pathogenesis and management strategies of ectopia lentis. Eye, 2014",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "The lens of the eye moves out of place because its supporting fibres are weak or torn",
+      "Injury is a common cause; without injury, think of Marfan syndrome first",
+      "Up to 60 percent of people with Marfan syndrome have it, so check the aorta",
+      "Homocystinuria, Weill-Marchesani syndrome and ADAMTSL4 gene defects are other inherited causes",
+      "Typical directions of displacement described for each syndrome have not been confirmed, so do not rely on them"
+    ],
+    "pathophysiology": "Abnormal fibrillin-1 or related proteins weaken the zonular fibres that hold the lens. The lens shifts, giving blurred or double vision in one eye, and may fall into the front or back of the eye.",
+    "additionalDifferentials": [
+      "Traumatic lens dislocation: History of injury",
+      "Marfan syndrome",
+      "Homocystinuria: Short sight, Marfan-like build and blood clots",
+      "Pseudoexfoliation syndrome"
+    ],
+    "additionalInvestigations": [
+      "Slit lamp examination: Shows the displaced lens",
+      "Refraction: Measures the refractive error",
+      "Eye pressure: Pupil block glaucoma",
+      "Heart review: Possible Marfan syndrome or another FBN1 disorder",
+      "Test for homocystinuria: When no injury explains it",
+      "Gene tests: FBN1 and ADAMTSL4 are the main genes"
+    ],
+    "redFlags": [
+      "Painful red eye with high pressure: pupil block",
+      "Lens in the front chamber",
+      "Flashes, floaters or field loss: retinal detachment"
+    ],
+    "prognosis": "Many keep useful vision with glasses, and displacement seldom worsens after childhood. Complications are cataract, glaucoma and retinal detachment.",
+    "pitfalls": [
+      "Treating the eye without looking for a syndrome",
+      "Calling FBN1-related disease isolated and stopping heart follow-up",
+      "Waiting too long when pressure rises"
+    ],
+    "management": [
+      "Glasses or contact lenses: Enough for most people",
+      "Lens removal: For progression, cataract, unstable lens, glaucoma or retinal detachment",
+      "Lens implant: Iris, scleral or front chamber fixation; no agreed best method",
+      "Cardiology follow-up: Long term in FBN1 disease",
+      "Genetic advice: For inherited forms"
+    ],
+    "references": [
+      "Chandra A, Charteris D. Molecular pathogenesis and management strategies of ectopia lentis. Eye, 2014. https://pmc.ncbi.nlm.nih.gov/articles/PMC3930276/",
+      "Borges L et al. Ectopia lentis. Arquivos Brasileiros de Oftalmologia, 2024. https://pmc.ncbi.nlm.nih.gov/articles/PMC12590405/"
+    ],
+    "crossLinks": [
+      "marfan_syndrome",
+      "homocystinuria",
+      "weill_marchesani_syndrome",
+      "acute_angle_closure_glaucoma",
+      "retinal_detachment"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Chandra A, Charteris D. Molecular pathogenesis and management strategies of ectopia lentis. Eye, 2014",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3930276/"
+    },
+    {
+      "id": "c2",
+      "label": "Borges L et al. Ectopia lentis. Arquivos Brasileiros de Oftalmologia, 2024",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12590405/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "ectopia_lentis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Slit lamp examination",
+          "cells": [
+            {
+              "text": "Shows the displaced lens"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Refraction",
+          "cells": [
+            {
+              "text": "Measures the refractive error"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Eye pressure",
+          "cells": [
+            {
+              "text": "Pupil block glaucoma"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Heart review",
+          "cells": [
+            {
+              "text": "Possible Marfan syndrome or another FBN1 disorder"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Test for homocystinuria",
+          "cells": [
+            {
+              "text": "When no injury explains it"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Gene tests",
+          "cells": [
+            {
+              "text": "FBN1 and ADAMTSL4 are the main genes"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "ectopia_lentis-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Traumatic lens dislocation",
+          "cells": [
+            {
+              "text": "History of injury"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Homocystinuria",
+          "cells": [
+            {
+              "text": "Short sight, Marfan-like build and blood clots"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "ectopia_lentis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Glasses or contact lenses",
+          "cells": [
+            {
+              "text": "Enough for most people"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Lens removal",
+          "cells": [
+            {
+              "text": "For progression, cataract, unstable lens, glaucoma or retinal detachment"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Lens implant",
+          "cells": [
+            {
+              "text": "Iris, scleral or front chamber fixation; no agreed best method"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cardiology follow-up",
+          "cells": [
+            {
+              "text": "Long term in FBN1 disease"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Genetic advice",
+          "cells": [
+            {
+              "text": "For inherited forms"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

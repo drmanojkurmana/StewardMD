@@ -3,7 +3,7 @@
  "module": "sur-breast-benign",
  "subject": "surgery",
  "title": "Benign Breast Disorders and Clinical Assessment",
- "minutes": 5,
+ "minutes": 6,
  "steps": [
   {
    "tx": "Fibroadenoma is the most frequent benign solid mass in younger women. It presents as a mobile, firm, well-defined lump, often called a **breast mouse**. Diagnosis relies on **triple assessment** using ultrasound and core needle biopsy to distinguish it from a phyllodes tumour. Rapid growth or large size requires careful exclusion of malignancy.",
@@ -77,6 +77,17 @@
    }
   },
   {
+   "tx": "A lactational **breast abscess** follows **milk stasis** and Staphylococcus aureus infection, forming the dark collection seen on this ultrasound. The scan confirms pus that needs drainage rather than antibiotics alone. First line care is **ultrasound guided aspiration** with antibiotics, reserving incision for large or multiloculated cases. Remember smoking as the key link when abscesses occur outside lactation.",
+   "say": "A lactational breast abscess follows milk stasis with Staphylococcus aureus infection and forms the dark collection seen on this ultrasound. The scan confirms pus that needs drainage rather than antibiotics alone. First line care is ultrasound guided aspiration with antibiotics, reserving incision for large or multiloculated cases. Remember smoking as the key link when abscesses occur outside lactation.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/sur-breast-benign-gen1.webp",
+    "alt": "Breast ultrasound shows a dark lactational abscess collection with labels for milk stasis, drainage need and smoking link.",
+    "caption": "Lactational abscess collection needing image guided drainage, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Gynaecomastia is the benign proliferation of glandular male breast tissue, forming a tender disc behind the areola. It results from an imbalance between oestrogen and androgen. Clinicians must distinguish this from **pseudogynaecomastia** and male breast cancer. Malignancy should be suspected if the mass is hard, eccentric, or fixed.",
    "say": "Gynaecomastia is the benign proliferation of glandular male breast tissue, forming a tender disc behind the areola. It results from an imbalance between oestrogen and androgen. Clinicians must distinguish this from pseudogynaecomastia and male breast cancer. Malignancy should be suspected if the mass is hard, eccentric, or fixed.",
    "vis": {
@@ -103,7 +114,48 @@
    "tx": "Mondor disease manifests as superficial thrombophlebitis of the breast or chest wall veins. It typically presents as a firm, tender, palpable cord. The condition is **self-limiting** and benign. However, clinicians must perform full triple assessment to exclude underlying malignancy, especially if there is an associated breast lump or atypical skin tethering.",
    "say": "Mondor disease manifests as superficial thrombophlebitis of the breast or chest wall veins. It typically presents as a firm, tender, palpable cord. The condition is self-limiting and benign. However, clinicians must perform full triple assessment to exclude underlying malignancy, especially if there is an associated breast lump or atypical skin tethering.",
    "vis": null
-  }
+  },
+    {
+      "tx": "**High-yield for the exam**: A fibroadenoma is a mobile breast mouse in younger women and needs triple assessment with core biopsy to exclude phyllodes tumour. Fat necrosis after trauma, surgery, or radiation mimics cancer, so biopsy is essential. Lactational abscess follows milk stasis and Staphylococcus aureus and is aspirated under ultrasound, non lactational abscess links to smoking, gynaecomastia is a central tender disc, and a hard eccentric fixed mass suggests male breast cancer.",
+      "say": "A fibroadenoma is a mobile breast mouse in younger women and needs triple assessment with core biopsy to exclude phyllodes tumour. Fat necrosis after trauma, surgery, or radiation mimics cancer, so biopsy is essential. Lactational abscess follows milk stasis and Staphylococcus aureus and is aspirated under ultrasound, non lactational abscess links to smoking, gynaecomastia is a central tender disc, and a hard eccentric fixed mass suggests male breast cancer.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Point",
+          "What the exam asks"
+        ],
+        "rows": [
+          [
+            "Breast mouse",
+            "Mobile firm fibroadenoma"
+          ],
+          [
+            "Phyllodes clue",
+            "Rapid growth needs excision"
+          ],
+          [
+            "Fat necrosis",
+            "Mimics cancer after trauma"
+          ],
+          [
+            "Lactational abscess",
+            "Staphylococcus aureus after stasis"
+          ],
+          [
+            "Outside lactation",
+            "Linked strongly to smoking"
+          ],
+          [
+            "Male disc",
+            "Central tender gynaecomastia"
+          ],
+          [
+            "Mondor cord",
+            "Self limiting thrombophlebitis"
+          ]
+        ]
+      }
+    }
  ],
  "quiz": [
   "df976d65-9ca6-4357-a499-b14f43c91f1d",

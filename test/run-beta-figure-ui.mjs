@@ -72,9 +72,9 @@ try {
   await page.evaluate(() => { const b = document.querySelector('#smdPrep [data-act="back"]'); });
   await page.evaluate(() => { try { SMD_REASON.openRef("heart_failure_management", { from: "prep" }); } catch (e) { window.__kbErr = String(e); } });
   await page.waitForTimeout(2500);
-  const kb = await page.evaluate(() => { const c = document.querySelector("#dxMgmt .kbr-figchip"); return c ? { f: c.getAttribute("data-f"), vis: c.offsetWidth > 0 } : (window.__kbErr || "none"); });
+  const kb = await page.evaluate(() => { const c = document.querySelector("#dxMgmt .kbr-figcard"); return c ? { f: c.getAttribute("data-f"), vis: c.offsetWidth > 0 } : (window.__kbErr || "none"); });
   ok(kb && (kb.f === "beta-blockers" || kb.f === "heart-failure-drugs") && kb.vis, "Knowledge Library article (heart failure): the figure row shows " + JSON.stringify(kb));
-  if (kb && kb.f) { await page.evaluate(() => document.querySelector("#dxMgmt .kbr-figchip").click()); await page.waitForSelector(".smdfig iframe", { timeout: 5000 }); ok(true, "the KB chip opens the figure"); await page.keyboard.press("Escape"); }
+  if (kb && kb.f) { await page.evaluate(() => document.querySelector("#dxMgmt .kbr-figcard").click()); await page.waitForSelector(".smdfig iframe", { timeout: 5000 }); ok(true, "the KB chip opens the figure"); await page.keyboard.press("Escape"); }
 
   for (const dark of [true, false]) {
     await page.evaluate((dk) => { document.body.classList.toggle("dark", dk); }, dark);
@@ -82,7 +82,9 @@ try {
     await page.evaluate(() => document.querySelector(".db-fig").click());
     await page.waitForSelector(".smdfig iframe", { timeout: 5000 });
     const src = await page.evaluate(() => document.querySelector(".smdfig iframe").getAttribute("src"));
-    ok(dark ? !/-light/.test(src) : /-light\.html/.test(src), (dark ? "dark" : "light") + " build opens: " + src);
+    // The app bundle ships one page per figure (SMD_FIG_ONEFILE): light is the same page in a frame named smdfig-light.
+    const one = await page.evaluate(() => ({ on: window.SMD_FIG_ONEFILE === 1, name: document.querySelector(".smdfig iframe").name }));
+    ok(dark ? !/-light/.test(src) : (one.on ? (!/-light/.test(src) && one.name === "smdfig-light") : /-light\.html/.test(src)), (dark ? "dark" : "light") + " build opens: " + src);
     const fr = page.frames().find((f) => /beta-blockers/.test(f.url()));
     await fr.waitForFunction(() => document.querySelector("[data-readout]") && document.getElementById("drug"), null, { timeout: 10000 });
     const st = await fr.evaluate(() => ({ drug: document.getElementById("drug").value, ro: document.querySelector("[data-readout]").textContent, theme: document.body.getAttribute("data-theme") || document.documentElement.getAttribute("data-theme"), name: /Metoprolol/.test(document.body.innerText) }));

@@ -1,6 +1,7 @@
 {
   "id": "dravet_syndrome",
   "name": "Dravet syndrome",
+  "hyTerms": ["SCN1A","Nav1.1 voltage-gated sodium channel","inhibitory GABAergic interneurons","first year of life","prolonged febrile and afebrile hemiclonic","sensitive to temperature elevation","hot baths","myoclonic","atypical absence","status epilepticus","convulsive status epilepticus","Development is usually normal at onset","intellectual disability","ataxia","Sodium-channel-blocking antiseizure medications","sudden unexpected death in epilepsy","SUDEP","sodium valproate and clobazam first-line","stiripentol","fenfluramine","cannabidiol","carbamazepine","buccal midazolam","rectal diazepam","Genetic epilepsy with febrile seizures plus","GEFS+","PCDH19-related epilepsy","video EEG"],
   "aliases": [
     "SCN1A",
     "severe myoclonic epilepsy of infancy",
@@ -55,12 +56,13 @@
     ],
     "references": [
       "ILAE classification of the epilepsies",
-      "Nelson Textbook of Paediatrics"
+      "Nelson Textbook of Paediatrics",
+      "Fenfluramine prescribing information, boxed warning on valvular heart disease and pulmonary arterial hypertension"
     ],
     "crossLinks": [],
     "management": [
       "Base antiseizure treatment on agents effective in this syndrome, with sodium valproate and clobazam first-line and stiripentol, fenfluramine or cannabidiol added for refractory seizures",
-      "Avoid sodium-channel-blocking antiseizure drugs (carbamazepine, oxcarbazepine, phenytoin, lamotrigine), which aggravate seizures in this channelopathy",
+      "Avoid sodium-channel-blocking antiseizure drugs (carbamazepine, oxcarbazepine, phenytoin, lamotrigine), which aggravate seizures in this channelopathy. If fenfluramine is used, arrange an echocardiogram before treatment, every 6 months during it and 3 to 6 months after stopping",
       "Provide a home rescue plan with buccal midazolam or rectal diazepam and a clear status epilepticus protocol, given the strong tendency to prolonged seizures",
       "Minimise seizure triggers with prompt antipyresis during febrile illness and avoidance of overheating such as hot baths, while still recommending vaccination with pre-emptive fever control",
       "Support the developmental and epileptic encephalopathy with developmental therapies and management of ataxia and behavioural difficulties",
@@ -106,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of dravet syndrome."
+    },
+    {
+      "id": "dravet_syndrome-dravet-syndrome-total-management-international-consensus-2022-ilae-nice-ng217",
+      "title": "Dravet Syndrome Total Management (International Consensus 2022 / ILAE / NICE NG217)",
+      "page": "/kb/pathways/dravet-syndrome-total-management-international-consensus-2022-ilae-nice-ng217.html"
     }
   ],
   "tables": [

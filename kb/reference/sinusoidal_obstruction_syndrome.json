@@ -1,6 +1,7 @@
 {
   "id": "sinusoidal_obstruction_syndrome",
   "name": "Sinusoidal obstruction syndrome (veno-occlusive disease)",
+  "hyTerms": ["hepatic sinusoidal endothelial cells","zone-3 hepatocytes","pyrrolizidine alkaloids","conditioning chemoradiotherapy","tender hepatomegaly","weight gain","ascites","jaundice","hyperbilirubinaemia","portal hypertension","hepatocellular necrosis","cholestasis","hepatorenal","multi-organ failure","myeloablative haematopoietic stem-cell transplantation","modified Seattle/Baltimore","paediatric EBMT","Doppler ultrasound","gallbladder-wall oedema","reversed or absent portal venous flow","hepatic venous pressure gradient","transjugular biopsy","Defibrotide","ursodeoxycholic acid","graft-versus-host disease","Budd-Chiari syndrome","hepatic vein thrombosis","bilirubin rise","coagulopathy","tense ascites","encephalopathy","fluid and sodium"],
   "aliases": [
     "SOS",
     "hepatic veno-occlusive disease",
@@ -108,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of sinusoidal obstruction syndrome (veno-occlusive disease)."
+    },
+    {
+      "id": "sinusoidal_obstruction_syndrome-sinusoidal-obstruction-syndrome-vod-total-management-ebmt-bcsh-aasld",
+      "title": "Sinusoidal Obstruction Syndrome (VOD) Total Management (EBMT / BCSH / AASLD)",
+      "page": "/kb/pathways/sinusoidal-obstruction-syndrome-vod-total-management-ebmt-bcsh-aasld.html"
     }
   ],
   "tables": [
@@ -466,6 +472,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "sinusoidal-obstruction-syndrome-fig1",
+      "type": "image",
+      "title": "Sinusoidal Obstruction Syndrome",
+      "src": "v1/kb/media/sinusoidal-obstruction-syndrome-fig1.webp",
+      "alt": "Medical illustration depicting sloughed sinusoidal endothelial cells, red cell extravasation into Disse space, terminal hepatic venule obliteration, centrilobular hepatocyte necrosis, jaundice, tender hepatomegaly, and Doppler ultrasound demonstrating hepatofugal flow.",
+      "caption": "Hepatic lobule cutaway showing sinusoidal endothelial sloughing, venule obliteration, hepatomegaly, and Doppler. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

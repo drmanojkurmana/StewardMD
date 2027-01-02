@@ -1,0 +1,266 @@
+{
+ "package": {
+  "schema": "steward-rag-1",
+  "hospitalId": "GIMSR",
+  "patientCase": {},
+  "reasoning": {
+   "gate": null,
+   "dominantSystem": null,
+   "differential": []
+  },
+  "grounding": [
+   {
+    "diseaseId": "acromegaly",
+    "name": "Acromegaly",
+    "class": "non_infective",
+    "knowledge": [
+     {
+      "section": "harrison.pearl",
+      "text": "Insidious onset means diagnosis is often delayed by years; comparing old photographs can reveal the gradual coarsening of features",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine / Endocrine Society",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Characteristic findings include enlarging hands and feet, coarse facial features, frontal bossing, prognathism, and interdental spacing",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine / Endocrine Society",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Soft-tissue overgrowth commonly causes carpal tunnel syndrome, arthralgia, excessive sweating, and obstructive sleep apnoea",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine / Endocrine Society",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Systemic complications include hypertension, glucose intolerance or diabetes, cardiomyopathy, and an increased risk of colonic polyps",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine / Endocrine Society",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Because GH secretion is pulsatile, a random GH level is not reliable; IGF-1 is the preferred screening test as it reflects integrated secretion",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine / Endocrine Society",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Biochemical confirmation rests on failure of GH to suppress during an oral glucose load",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine / Endocrine Society",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Most cases arise from a GH-secreting pituitary adenoma, so pituitary MRI and assessment of other pituitary axes and visual fields are essential",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine / Endocrine Society",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Transsphenoidal surgical resection is the usual first-line treatment, with medical therapy or radiotherapy for residual disease",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine / Endocrine Society",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Serum IGF-1 interpreted against age-matched reference ranges as the initial screen",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine / Endocrine Society",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Oral glucose tolerance test with GH measurement to confirm non-suppression",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine / Endocrine Society",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Pituitary MRI to define adenoma size and relation to the optic chiasm",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine / Endocrine Society",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Formal visual field assessment when a macroadenoma abuts the chiasm",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine / Endocrine Society",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Evaluation of remaining anterior pituitary axes for co-secretion or hypopituitarism",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine / Endocrine Society",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Screening for complications including echocardiography, sleep study, and colonoscopy",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine / Endocrine Society",
+       "page": null
+      }
+     },
+     {
+      "section": "management",
+      "text": "Transsphenoidal surgical resection of the somatotroph adenoma as first-line treatment",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine / Endocrine Society",
+       "page": null
+      }
+     },
+     {
+      "section": "management",
+      "text": "Medical therapy for residual or unresectable disease: somatostatin analogues (octreotide, lanreotide, pasireotide, or oral options such as octreotide capsules and the once-daily paltusotine, FDA Sep 2025), the growth hormone receptor antagonist pegvisomant, and dopamine agonists such as cabergoline",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine / Endocrine Society",
+       "page": null
+      }
+     },
+     {
+      "section": "management",
+      "text": "Pituitary radiotherapy for disease persisting after surgery and medical therapy",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine / Endocrine Society",
+       "page": null
+      }
+     },
+     {
+      "section": "management",
+      "text": "Biochemical monitoring with IGF-1 and glucose-suppressed growth hormone, plus pituitary MRI and formal visual-field assessment",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine / Endocrine Society",
+       "page": null
+      }
+     },
+     {
+      "section": "management",
+      "text": "Manage systemic complications, hypertension, glucose intolerance, obstructive sleep apnoea and cardiomyopathy, and undertake colonoscopic surveillance",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine / Endocrine Society",
+       "page": null
+      }
+     },
+     {
+      "section": "management",
+      "text": "Replace deficient anterior pituitary hormones where hypopituitarism develops",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine / Endocrine Society",
+       "page": null
+      }
+     }
+    ],
+    "provenance": [
+     "Harrison's Principles of Internal Medicine / Endocrine Society"
+    ],
+    "drugRefs": [],
+    "aliases": ""
+   }
+  ],
+  "retrieved": [
+   {
+    "chunkId": "acromegaly#management#1",
+    "diseaseId": "acromegaly",
+    "section": "management",
+    "text": "Transsphenoidal surgical resection of the somatotroph adenoma as first-line treatment",
+    "source": {
+     "ref": "Harrison's Principles of Internal Medicine / Endocrine Society",
+     "page": null
+    },
+    "score": 40.156
+   },
+   {
+    "chunkId": "acromegaly#management#4",
+    "diseaseId": "acromegaly",
+    "section": "management",
+    "text": "Biochemical monitoring with IGF-1 and glucose-suppressed growth hormone, plus pituitary MRI and formal visual-field assessment",
+    "source": {
+     "ref": "Harrison's Principles of Internal Medicine / Endocrine Society",
+     "page": null
+    },
+    "score": 28.668
+   },
+   {
+    "chunkId": "acromegaly#management#2",
+    "diseaseId": "acromegaly",
+    "section": "management",
+    "text": "Medical therapy for residual or unresectable disease: somatostatin analogues (octreotide, lanreotide, pasireotide, or oral options such as octreotide capsules and the once-daily paltusotine, FDA Sep 2025), the growth hormone receptor antagonist pegvisomant, and dopamine agonists such as cabergoline",
+    "source": {
+     "ref": "Harrison's Principles of Internal Medicine / Endocrine Society",
+     "page": null
+    },
+    "score": 18.371
+   },
+   {
+    "chunkId": "acromegaly#management#3",
+    "diseaseId": "acromegaly",
+    "section": "management",
+    "text": "Pituitary radiotherapy for disease persisting after surgery and medical therapy",
+    "source": {
+     "ref": "Harrison's Principles of Internal Medicine / Endocrine Society",
+     "page": null
+    },
+    "score": 18.371
+   }
+  ],
+  "treatment": null,
+  "refs": {
+   "drug": [],
+   "calculators": [],
+   "icuProtocols": [],
+   "stewardship": []
+  },
+  "topicMatch": {
+   "matched": true,
+   "topic": "acromegaly monitoring",
+   "grounded": "Acromegaly"
+  },
+  "question": "acromegaly first line and monitoring",
+  "protocol": {
+   "id": "acromegaly",
+   "title": "Acromegaly",
+   "summary": "Screen with age- and sex-matched serum IGF-1 (never random GH), confirm with an oral glucose tolerance test showing failure of GH suppression, localise the pituitary adenoma on contrast MRI sella, and refer for first-line transsphenoidal surgical resection while screening for cardiac, sleep apnoea, diabetes, and colonic complications.",
+   "lines": [
+    "Octreotide LAR (1st-line medical, specialist): 20 mg deep IM (gluteal) every 28 days, titrate to 10 to 30 mg (max 40 mg) q28d based on IGF-1/GH (monitor for gallstones and mild hyperglycaemia).",
+    "Lanreotide Autogel (1st-line medical, specialist): 90 mg deep SC every 28 days, titrate 60 to 120 mg q28d.",
+    "Pegvisomant (2nd-line / refractory): 10 to 30 mg SC daily (monitor IGF-1 ONLY, GH rises; check LFTs).",
+    "Cabergoline (adjunct for mild residual IGF-1 elevation): 0.5 to 1 mg PO twice weekly.",
+    "Child dose (gigantism): Transsphenoidal surgery + pediatric endocrinology-guided octreotide LAR/pegvisomant.",
+    "Kidney disease: No routine adjustment for octreotide/lanreotide/pegvisomant; monitor closely in dialysis.",
+    "Pregnancy: Stop somatostatin analogues and pegvisomant upon pregnancy confirmation; monitor visual fields each trimester (IGF-1 naturally rises in pregnancy).",
+    "Visual field cuts (bitemporal hemianopia) and headaches from macroadenoma (>70% are >=10 mm at diagnosis).",
+    "Refer to endocrinology for confirmatory 75 g OGTT with GH suppression and contrast MRI pituitary.",
+    "Confirmation: 75 g Oral Glucose Tolerance Test (OGTT) with GH at 0, 30, 60, 90, 120 min (failure of GH nadir to suppress <0.4 to 1.0 ng/mL confirms acromegaly).",
+    "First-line curative therapy: Transsphenoidal surgical resection by an experienced pituitary neurosurgeon (achieves remission in ~80% microadenomas, ~50% macroadenomas)."
+   ]
+  }
+ },
+ "depth": "concise",
+ "tier": 1,
+ "cite2": 1
+}

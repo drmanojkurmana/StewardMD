@@ -1,6 +1,7 @@
 {
   "id": "dermatomyositis",
   "name": "Dermatomyositis",
+  "hyTerms": ["idiopathic inflammatory myopathy","complement-dependent microangiopathy","membrane attack complex","perifascicular atrophy","type I interferon signature","paraneoplastic mechanisms","symmetric proximal muscle weakness","heliotrope discolouration of the eyelids","Gottron papules","shawl and V-signs","periungual telangiectasia","amyopathic (clinically hypomyopathic)","creatine kinase","myopathic EMG","perivascular inflammation","occult malignancy","Interstitial lung disease","anti-MDA5 antibodies","cutaneous ulcerating phenotype","Myositis-specific antibodies","anti-Mi-2","anti-TIF1-gamma","antisynthetase","corticosteroids","methotrexate","azathioprine","mycophenolate","intravenous immunoglobulin","rituximab","photoprotection","hydroxychloroquine","High-resolution CT chest","pulmonary function tests","Cutaneous ulceration","Cardiac involvement","rapidly progressive lung disease"],
   "aliases": [
     "DM",
     "idiopathic inflammatory myopathy",
@@ -57,12 +58,13 @@
     ],
     "references": [
       "Harrison's Principles of Internal Medicine, 22e",
-      "ACR/EULAR guidelines"
+      "ACR/EULAR guidelines",
+      "FDA Novel Drug Approvals for 2026: brepocitinib for dermatomyositis in adults, approved Aug 2026"
     ],
     "crossLinks": [],
     "management": [
       "Induce control of muscle and skin inflammation with systemic corticosteroids as first-line therapy",
-      "Add steroid-sparing immunosuppression or immunomodulation such as methotrexate, azathioprine, mycophenolate or intravenous immunoglobulin, escalating to rituximab in refractory disease",
+      "Add steroid-sparing immunosuppression or immunomodulation such as methotrexate, azathioprine, mycophenolate or intravenous immunoglobulin, escalating to rituximab in refractory disease; the oral TYK2 and JAK1 inhibitor brepocitinib was FDA approved for adult dermatomyositis in Aug 2026",
       "Manage cutaneous disease with strict photoprotection, topical corticosteroids or calcineurin inhibitors, and hydroxychloroquine",
       "Screen for interstitial lung disease with high-resolution CT and pulmonary function tests, treating rapidly progressive disease (especially anti-MDA5 positive) aggressively with calcineurin inhibitors and cyclophosphamide",
       "Perform age- and risk-appropriate malignancy screening at diagnosis and during follow-up given the paraneoplastic association",
@@ -108,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of dermatomyositis."
+    },
+    {
+      "id": "dermatomyositis-adult-dermatomyositis-dm-total-management-imacs-2023-bsr-2022-eular-acr",
+      "title": "Adult Dermatomyositis (DM) Total Management (IMACS 2023 / BSR 2022 / EULAR / ACR)",
+      "page": "/kb/pathways/adult-dermatomyositis-dm-total-management-imacs-2023-bsr-2022-eular-acr.html"
     }
   ],
   "tables": [
@@ -155,16 +162,6 @@
       "id": "c1",
       "label": "Harrison's Principles of Internal Medicine / ACR-EULAR",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 331-4",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 388-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -588,7 +585,7 @@
           "cite": "c3"
         }
       ],
-      "footnote": "Footnote letters a to e (including b for systemic autoimmune diseases) appear in the source but their text is not printed."
+      "footnote": "Footnote letters a to e (including b for systemic autoimmune diseases) appear in the reference but their text is not printed."
     }
   ],
   "flowcharts": [
@@ -732,6 +729,29 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "dermatomyositis-fig1",
+      "type": "image",
+      "title": "Dermatomyositis: Gottron's Papules",
+      "src": "v1/kb/media/dermatomyositis-fig1.webp",
+      "alt": "Dorsal hands with erythematous, scaly papules over MCP and IP joints (Gottron's papules) and periungual erythema.",
+      "caption": "Clinical photograph showing Gottron's papules and periungual erythema on both hands. Image: Elizabeth M. Dugan, Adam M. Huber, Frederick W. Miller, Lisa G. Rider, CC BY-SA 3.0, Wikimedia Commons.",
+      "ar": 1.7376
+    },
+    {
+      "id": "dermatomyositis-fig2",
+      "type": "image",
+      "title": "Dermatomyositis Muscle Biopsy Histopathology",
+      "src": "v1/kb/media/dermatomyositis-fig2.webp",
+      "alt": "H and E stained muscle biopsy cross section showing smaller atrophic fibres at the fascicle edge.",
+      "caption": "Transverse H and E stained muscle section showing fascicles of red fibres with smaller atrophic fibres along the perifascicular edge beside a pale perimysial septum with inflammatory cells. A 100 micrometer scale bar is printed at the lower right. No patient text appears in the image. Image: Jensflorian, CC BY-SA 4.0, Wikimedia Commons.",
+      "ar": 1.3498,
+      "licence": "CC BY-SA 4.0",
+      "author": "Jensflorian",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dermatomyositis_muscle_biopsy_HE.jpg"
     }
   ]
 }

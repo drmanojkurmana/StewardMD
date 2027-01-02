@@ -1,6 +1,7 @@
 {
   "id": "CEREBRAL_VENOUS_THROMBOSIS",
   "name": "Cerebral venous sinus thrombosis",
+  "hyTerms": ["dural venous sinus","vasogenic edema","venous congestion","venous infarction","secondary hemorrhage","estrogen-containing contraception","postpartum","thunderclap-like","idiopathic intracranial hypertension","Papilledema","raised intracranial pressure","Hemorrhagic venous infarcts","anticoagulation","Seizures","arterial ischemic stroke","non-contrast CT","dedicated venous imaging","herniation","Status epilepticus","thrombophilia","MR venography","CT venography","hyperdense sinus","MRI brain with venous sequences","D-dimer","Lumbar puncture with opening pressure","Subarachnoid hemorrhage","Posterior reversible encephalopathy syndrome","heparin","oral anticoagulant","Endovascular thrombectomy","thrombolysis","acetazolamide","decompressive craniectomy","Antiseizure medication"],
   "system": "Neurology",
   "class": "non_infective",
   "chapter": null,
@@ -52,13 +53,13 @@
       "Posterior reversible encephalopathy syndrome"
     ],
     "additionalInvestigations": [
-      "MR venography or CT venography — confirms sinus/cortical vein occlusion and is the primary diagnostic study",
-      "Non-contrast head CT — may show hyperdense sinus or hemorrhagic venous infarct but can be normal early on",
-      "MRI brain with venous sequences — detects venous infarction, edema, and hemorrhage better than CT",
-      "D-dimer — supportive if elevated but a normal level does not exclude the diagnosis, especially with isolated headache",
-      "Coagulation and thrombophilia workup — evaluates for underlying prothrombotic states once acute treatment is underway",
-      "Lumbar puncture with opening pressure — assesses for raised intracranial pressure and excludes infectious causes when imaging is inconclusive",
-      "Ophthalmologic exam for papilledema — assesses risk of visual loss from raised intracranial pressure",
+      "MR venography or CT venography: confirms sinus/cortical vein occlusion and is the primary diagnostic study",
+      "Non-contrast head CT: may show hyperdense sinus or hemorrhagic venous infarct but can be normal early on",
+      "MRI brain with venous sequences: detects venous infarction, edema, and hemorrhage better than CT",
+      "D-dimer: supportive if elevated but a normal level does not exclude the diagnosis, especially with isolated headache",
+      "Coagulation and thrombophilia workup: evaluates for underlying prothrombotic states once acute treatment is underway",
+      "Lumbar puncture with opening pressure: assesses for raised intracranial pressure and excludes infectious causes when imaging is inconclusive",
+      "Ophthalmologic exam for papilledema: assesses risk of visual loss from raised intracranial pressure",
       "Screening for precipitating factors (pregnancy/postpartum status, oral contraceptive or hormonal therapy use, malignancy, recent infection or dehydration)"
     ],
     "redFlags": [
@@ -76,13 +77,15 @@
     ],
     "prognosis": "Most patients who receive timely anticoagulation have a favorable outcome with good functional recovery, though a minority develop persistent neurological deficits, chronic intracranial hypertension, or, rarely, death from extensive venous infarction or herniation. Recurrence risk depends on the presence and persistence of underlying prothrombotic risk factors.",
     "references": [
-      "Harrison's Principles of Internal Medicine, 22e — Cerebrovascular Diseases (Cerebral Venous Thrombosis)"
+      "Harrison's Principles of Internal Medicine, 22e, Cerebrovascular Diseases (Cerebral Venous Thrombosis)",
+      "Saposnik G et al: Diagnosis and management of cerebral venous thrombosis: a scientific statement from the American Heart Association. Stroke 55:e77, 2024"
     ],
     "crossLinks": [
       "ischemic_stroke"
     ],
     "management": [
       "Prompt anticoagulation with therapeutic heparin followed by an oral anticoagulant, continued even when a haemorrhagic venous infarct is present.",
+      "A direct oral anticoagulant is a safe and effective alternative to warfarin for the oral phase, as the 2024 AHA scientific statement notes from ACTION-CVT and RE-SPECT CVT.",
       "Endovascular thrombectomy or thrombolysis reserved for patients who deteriorate despite adequate anticoagulation.",
       "Management of raised intracranial pressure with acetazolamide, therapeutic lumbar puncture, and decompressive craniectomy for impending herniation.",
       "Antiseizure medication for patients who have had seizures.",
@@ -122,6 +125,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of cerebral venous sinus thrombosis."
+    },
+    {
+      "id": "CEREBRAL_VENOUS_THROMBOSIS-cerebral-venous-sinus-thrombosis-cvst-total-management-aha-asa-2024-eso",
+      "title": "Cerebral Venous Sinus Thrombosis (CVST) Total Management (AHA/ASA 2024 / ESO)",
+      "page": "/kb/pathways/cerebral-venous-sinus-thrombosis-cvst-total-management-aha-asa-2024-eso.html"
     }
   ],
   "tables": [
@@ -175,16 +183,6 @@
       "label": "Pathophysiology, diagnosis and management of cerebral venous thrombosis, Medicine (Baltimore) 2023",
       "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10695550/fullTextXML",
       "kind": "web"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 347-6",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c4",
-      "label": "Tables PDF, Table 58-3",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -851,11 +849,20 @@
     {
       "id": "cerebral-venous-thrombosis-fig1",
       "type": "image",
-      "title": "Cerebral Venous Sinus Thrombosis",
+      "title": "Cerebral venous sinus thrombosis imaging",
       "src": "v1/kb/media/cerebral-venous-thrombosis-fig1.webp",
-      "alt": "Diagram showing a thrombus in a dural venous sinus, obstructing blood flow and leading to venous infarction and hemorrhage in the brain parenchyma.",
-      "caption": "Thrombus obstructs venous drainage, causing infarction and hemorrhage. Image: Marc E. Wolf 1 ,2OrcID,Beate Luz 3 ,Ludwig Niehaus 4 OrcID,Pervinder B, CC BY-SA 4.0, Wikimedia Commons.",
+      "alt": "Axial FLAIR MRI (a) shows sulcal hyperintensity. Coronal MR venography (b, c) demonstrates absent flow signal in the superior sagittal sinus (red, yellow arrows) and right transverse sinus (white arrow), consistent with thrombosis. Left transverse sinus (green arrow) is patent.",
+      "caption": "MRI and MRV showing cerebral venous sinus thrombosis. Image: Marc E. Wolf 1 ,2OrcID,Beate Luz 3 ,Ludwig Niehaus 4 OrcID,Pervinder B, CC BY-SA 4.0, Wikimedia Commons.",
       "ar": 2.2749
+    },
+    {
+      "id": "cerebral-venous-thrombosis-fig2",
+      "type": "image",
+      "title": "Cerebral Venous Thrombosis CT",
+      "src": "v1/kb/media/cerebral-venous-thrombosis-fig2.webp",
+      "alt": "Side by side non contrast head CT and CT venogram labeled hyperdense cord sign and empty delta sign in sinuses.",
+      "caption": "Head CT and venogram showing hyperdense cord sign and empty delta sign. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

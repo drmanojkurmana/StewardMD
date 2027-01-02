@@ -1,0 +1,235 @@
+{
+  "id": "neurosyphilis",
+  "name": "Neurosyphilis (including ocular syphilis and otosyphilis)",
+  "hyTerms": [
+    "Syphilis serology",
+    "CSF examination",
+    "Full eye examination including cranial nerves",
+    "Hearing assessment",
+    "HIV test",
+    "Viral or tuberculous meningitis",
+    "Stroke from another cause",
+    "Dementia or psychiatric illness of another cause",
+    "Uveitis of another cause",
+    "Intravenous benzylpenicillin",
+    "Procaine penicillin with probenecid",
+    "Ceftriaxone",
+    "Penicillin desensitisation",
+    "Urgent specialist input"
+  ],
+  "aliases": [
+    "ocular syphilis",
+    "otosyphilis",
+    "syphilitic meningitis",
+    "meningovascular syphilis",
+    "general paresis"
+  ],
+  "class": "infective",
+  "system": "Nervous system / Infection",
+  "specialty": "Infectious Diseases / Neurology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Neurosyphilis, Ocular Syphilis, and Otosyphilis. CDC STI Treatment Guidelines, 2021",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Treponema pallidum can affect the nervous system at any stage of syphilis, not only late disease",
+      "Think of it in meningitis, stroke, cranial nerve palsy, cognitive decline, uveitis or hearing loss with reactive serology",
+      "Examine CSF before treatment when there are neurological signs",
+      "Isolated confirmed eye disease, or isolated hearing symptoms with a normal neurological examination, can be treated without a lumbar puncture",
+      "Ocular and ear disease need the neurosyphilis regimen even if CSF is normal",
+      "Test everyone for HIV at diagnosis"
+    ],
+    "pathophysiology": "The organism can enter the nervous system early in infection, and CSF abnormalities are common in early syphilis even without symptoms. Disease may involve the meninges, blood vessels, brain, cranial nerves, eye or inner ear.",
+    "additionalDifferentials": [
+      "Viral or tuberculous meningitis",
+      "Stroke from another cause",
+      "Dementia or psychiatric illness of another cause",
+      "Uveitis of another cause"
+    ],
+    "additionalInvestigations": [
+      "Syphilis serology: Reactive; serum RPR is also used to follow response",
+      "CSF examination: Needed when there are neurological signs or cranial nerve dysfunction",
+      "Full eye examination including cranial nerves: Uveitis, neuroretinitis or optic neuritis",
+      "Hearing assessment: Sensorineural loss in otosyphilis",
+      "HIV test: For all patients"
+    ],
+    "redFlags": [
+      "Visual loss or eye pain: same-day ophthalmology",
+      "Sudden hearing loss",
+      "Stroke symptoms with reactive serology",
+      "Pregnancy with penicillin allergy"
+    ],
+    "prognosis": "Treatment stops active infection. In people without HIV, and in those on effective HIV treatment, a falling serum RPR predicts that CSF has returned to normal, so a repeat lumbar puncture is not needed when the patient is responding.",
+    "pitfalls": [
+      "Treating ocular syphilis as early syphilis with a single injection",
+      "Requiring a lumbar puncture before treating isolated confirmed eye disease",
+      "Repeating CSF tests in everyone",
+      "Forgetting partner evaluation"
+    ],
+    "management": [
+      "Intravenous benzylpenicillin: First choice, for 10 to 14 days",
+      "Procaine penicillin with probenecid: Alternative for 10 to 14 days if adherence is assured",
+      "Ceftriaxone: Possible alternative in penicillin allergy; evidence is limited",
+      "Penicillin desensitisation: Required in pregnancy with allergy; consider in others",
+      "Urgent specialist input: Ophthalmology for eye disease, ENT for ear disease",
+      "Corticosteroid: Often added for eye or ear disease, without proven benefit",
+      "HIV prevention: Offer PrEP to those who test negative"
+    ],
+    "references": [
+      "Neurosyphilis, Ocular Syphilis, and Otosyphilis. CDC STI Treatment Guidelines, 2021. https://www.cdc.gov/std/treatment-guidelines/neurosyphilis.htm"
+    ],
+    "crossLinks": [
+      "syphilis",
+      "tabes_dorsalis",
+      "congenital_syphilis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Neurosyphilis, Ocular Syphilis, and Otosyphilis. CDC STI Treatment Guidelines, 2021",
+      "kind": "web",
+      "url": "https://www.cdc.gov/std/treatment-guidelines/neurosyphilis.htm"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "neurosyphilis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Syphilis serology",
+          "cells": [
+            {
+              "text": "Reactive; serum RPR is also used to follow response"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CSF examination",
+          "cells": [
+            {
+              "text": "Needed when there are neurological signs or cranial nerve dysfunction"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Full eye examination including cranial nerves",
+          "cells": [
+            {
+              "text": "Uveitis, neuroretinitis or optic neuritis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hearing assessment",
+          "cells": [
+            {
+              "text": "Sensorineural loss in otosyphilis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "HIV test",
+          "cells": [
+            {
+              "text": "For all patients"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "neurosyphilis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Intravenous benzylpenicillin",
+          "cells": [
+            {
+              "text": "First choice, for 10 to 14 days"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Procaine penicillin with probenecid",
+          "cells": [
+            {
+              "text": "Alternative for 10 to 14 days if adherence is assured"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ceftriaxone",
+          "cells": [
+            {
+              "text": "Possible alternative in penicillin allergy; evidence is limited"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Penicillin desensitisation",
+          "cells": [
+            {
+              "text": "Required in pregnancy with allergy; consider in others"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Urgent specialist input",
+          "cells": [
+            {
+              "text": "Ophthalmology for eye disease, ENT for ear disease"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Corticosteroid",
+          "cells": [
+            {
+              "text": "Often added for eye or ear disease, without proven benefit"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "HIV prevention",
+          "cells": [
+            {
+              "text": "Offer PrEP to those who test negative"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

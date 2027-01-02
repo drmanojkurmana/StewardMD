@@ -165,14 +165,14 @@
     var ev = plan.evidenceSnapshot || tmpl.evidence || null;
     var core = ev ? arr(ev.core) : [];
     var rows = core.length
-      ? '<table class="otbl"><thead><tr><th>Layer</th><th>Source</th><th>Status</th></tr></thead><tbody>' +
+      ? '<table class="otbl"><thead><tr><th>Layer</th><th>Reference</th><th>Status</th></tr></thead><tbody>' +
         core.map(function (e) { e = e || {}; return "<tr><td>" + esc(e.layer || "core") + "</td><td>" + esc(e.source || "") + "</td><td>" + esc(e.evidenceStatus || "") + "</td></tr>"; }).join("") +
         "</tbody></table>"
-      : '<div class="legend">No source evidence recorded on this treatment plan.</div>';
+      : '<div class="legend">No reference evidence recorded on this treatment plan.</div>';
     return "<h2>Evidence and protocol version</h2>" +
       '<div class="meta">' +
       metaRow("Protocol version", version || "Not provided") +
-      metaRow("Source protocol", plan.sourceProtocolId || plan.protocolId || "Not provided") +
+      metaRow("Protocol used", plan.sourceProtocolId || plan.protocolId || "Not provided") +
       (plan.hospitalImplementationVersion ? metaRow("Hospital implementation", plan.hospitalImplementationVersion) : "") +
       "</div>" + rows;
   }
@@ -193,7 +193,7 @@
   }
   function buildPage1(plan, opts) {
     return '<div class="page page-break"><div class="hdr">' +
-      '<div class="hdr-txt"><div class="brand">StewardMD</div><div class="tag">Oncology Treatment Plan</div></div>' +
+      '<div class="hdr-txt"><div class="brand">Steward<span style="color:#0f9d8a">MD</span></div><div class="tag">Oncology Treatment Plan</div></div>' +
       '<div class="hdr-right"><div class="hr-l">PROTOCOL SHEET</div><div class="hr-s">Page 1 of 2</div></div></div>' +
       '<div class="rule"></div>' +
       buildHeaderMeta(plan, opts) +
@@ -305,7 +305,7 @@
 
   function buildPage2(plan, cycle) {
     return '<div class="page"><div class="hdr">' +
-      '<div class="hdr-txt"><div class="brand">StewardMD</div><div class="tag">Oncology Treatment Plan</div></div>' +
+      '<div class="hdr-txt"><div class="brand">Steward<span style="color:#0f9d8a">MD</span></div><div class="tag">Oncology Treatment Plan</div></div>' +
       '<div class="hdr-right"><div class="hr-l">PROTOCOL SHEET</div><div class="hr-s">Page 2 of 2</div></div></div>' +
       '<div class="rule"></div>' +
       "<h2>Cycle detail</h2>" +

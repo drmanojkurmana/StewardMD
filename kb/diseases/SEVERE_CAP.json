@@ -1,6 +1,7 @@
 {
   "id": "SEVERE_CAP",
   "name": "Severe Community Acquired Pneumonia",
+  "hyTerms": ["hypoxic pulmonary vasoconstriction","intrapulmonary shunting","red hepatization","gray hepatization","Pneumonia Severity Index (PSI)","CURB-65","septic shock requiring vasopressors","mechanical ventilation","Legionella","CA-MRSA","Procalcitonin (PCT)","CRP >15 mg/dL","O2 saturation <92%","Multilobar infiltrates","Gross hemoptysis","necrotizing pneumonia","lung abscess","empyema","IDSA/ATS severe-CAP criteria","respiratory rate >=30 breaths/min","PaO2/FiO2 ratio <=250","uremia (BUN >=20 mg/dL)","leukopenia (WBC <4000/uL)","thrombocytopenia (platelets <100,000/uL)","hypothermia (core temperature <36 C)","bronchoalveolar lavage","MRSA rapid nasal PCR","pH <7.2","glucose <2.2 mmol/L","LDH >1000 U/L"],
   "class": "infective",
   "system": "Respiratory",
   "coding": {
@@ -177,7 +178,7 @@
         "The microbial spectrum of severe (ICU) CAP differs from milder CAP: Legionella tends to cause more serious disease, and S. aureus and gram-negative bacilli become more prominent (p.1024).",
         "Prior respiratory-tract isolation of MRSA or P. aeruginosa within the past year is a stronger (more robust) risk factor for these pathogens than recent hospitalization plus parenteral antibiotic exposure (p.1028).",
         "Procalcitonin (PCT) is insufficiently accurate to diagnose bacterial CAP and must NOT be used as a basis for withholding initial antibiotics; CRP is even less sensitive than PCT (p.1026).",
-        "If only a viral pathogen (e.g., influenza or SARS-CoV-2) is found and no bacterial pathogen is evident, antibacterial therapy can be stopped — BUT in severe illness, bacterial-viral co-infection must still be considered (p.1028).",
+        "If only a viral pathogen (e.g., influenza or SARS-CoV-2) is found and no bacterial pathogen is evident, antibacterial therapy can be stopped, BUT in severe illness, bacterial-viral co-infection must still be considered (p.1028).",
         "Gross hemoptysis suggests necrotizing pneumonia, e.g., due to CA-MRSA (p.1024).",
         "In the elderly, severe CAP may present atypically as new-onset or worsening confusion or decompensation of a chronic illness with few classic respiratory findings (p.1025).",
         "Recent data show a mortality benefit for corticosteroids in severe CAP, particularly when there is a high level of systemic inflammation (CRP >15 mg/dL) (p.1029)."
@@ -290,6 +291,11 @@
         }
       ],
       "caption": "Clinical decision and evaluation pathway for severe community acquired pneumonia."
+    },
+    {
+      "id": "SEVERE_CAP-community-acquired-pneumonia-cap-total-management",
+      "title": "Community-Acquired Pneumonia (CAP) Total Management",
+      "page": "/kb/pathways/community-acquired-pneumonia-cap-total-management.html"
     }
   ],
   "tables": [
@@ -376,21 +382,6 @@
       "label": "Cleveland Clinic J Med, systemic corticosteroids in severe bacterial CAP, 2025",
       "url": "https://www.ccjm.org/content/92/10/600",
       "kind": "web"
-    },
-    {
-      "id": "c5",
-      "label": "Tables PDF, Table 257-2",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c6",
-      "label": "Tables PDF, Table 257-4",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c7",
-      "label": "Tables PDF, Table 147-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -754,7 +745,7 @@
           "cite": "c2"
         }
       ],
-      "footnote": "Regimens follow Tables PDF Table 257-4 with ATS/IDSA 2019 doses as alternatives. Conflicts: vancomycin 1 g every 12 hours (PDF) versus 15 mg/kg every 12 hours (ATS/IDSA); cefepime 1 to 2 g every 12 hours (PDF) versus 2 g every 8 hours (ATS/IDSA). Steroid advice conflicts: the 2019 ATS/IDSA guideline advised against routine corticosteroids except refractory septic shock; the 2024 SCCM update recommends them in severe CAP. ICU pathogens per Tables PDF Table 257-2: S. pneumoniae, S. aureus, Legionella, gram-negative bacilli, H. influenzae."
+      "footnote": "Regimens follow Harrison Table 257-4 with ATS/IDSA 2019 doses as alternatives. Conflicts: vancomycin 1 g every 12 hours (PDF) versus 15 mg/kg every 12 hours (ATS/IDSA); cefepime 1 to 2 g every 12 hours (PDF) versus 2 g every 8 hours (ATS/IDSA). Steroid advice conflicts: the 2019 ATS/IDSA guideline advised against routine corticosteroids except refractory septic shock; the 2024 SCCM update recommends them in severe CAP. ICU pathogens per Harrison Table 257-2: S. pneumoniae, S. aureus, Legionella, gram-negative bacilli, H. influenzae."
     },
     {
       "id": "SEVERE_CAP-diagnostic-2",
@@ -977,6 +968,17 @@
           "label": "No"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "severe-cap-fig1",
+      "type": "image",
+      "title": "Severe Community-Acquired Pneumonia",
+      "src": "v1/kb/media/severe-cap-fig1.webp",
+      "alt": "Medical illustration of severe community-acquired pneumonia showing gross multilobar lung consolidation alongside a microscopic cross-section of alveolar flooding, hyaline membrane formation, and capillary injury.",
+      "caption": "Illustration of multilobar lung consolidation, alveolar exudative flooding, and alveolar capillary injury. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

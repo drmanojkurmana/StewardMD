@@ -1,6 +1,7 @@
 {
   "id": "follicular_thyroid_carcinoma",
   "name": "Follicular thyroid carcinoma",
+  "hyTerms": ["follicular epithelium","capsular and/or vascular invasion","haematogenous","lung and bone","RAS mutations","PAX8-PPARG","PAX8-PPARG rearrangement","follicular neoplasm","Bethesda category","radioactive iodine","TSH suppression","thyroglobulin","anti-thyroglobulin antibodies","Minimally invasive","angioinvasive","widely invasive","solitary, slowly enlarging thyroid nodule","euthyroid","iodine-deficient regions","fine-needle aspiration","diagnostic hemithyroidectomy","Total thyroidectomy","levothyroxine","lenvatinib","sorafenib","pathological fracture","hoarseness","Rising thyroglobulin","tyrosine kinase inhibitors","neck ultrasound"],
   "aliases": [
     "FTC",
     "follicular carcinoma of thyroid",
@@ -55,7 +56,8 @@
     ],
     "references": [
       "Williams Textbook of Endocrinology",
-      "WHO Classification of Endocrine and Neuroendocrine Tumours"
+      "WHO Classification of Endocrine and Neuroendocrine Tumours",
+      "US FDA. FDA approves cabozantinib for differentiated thyroid cancer after prior VEGFR-targeted therapy (COSMIC-311), 17 September 2021"
     ],
     "crossLinks": [],
     "management": [
@@ -63,7 +65,7 @@
       "Administer radioactive iodine ablation for iodine-avid residual or metastatic disease, exploiting the tumour's retained iodine uptake",
       "Suppress TSH with levothyroxine to reduce stimulation of residual differentiated tumour, individualising the degree of suppression to recurrence risk",
       "Undertake surveillance with serum thyroglobulin and anti-thyroglobulin antibodies together with neck ultrasound to detect recurrence",
-      "Treat radioiodine-refractory progressive disease with tyrosine kinase inhibitors such as lenvatinib or sorafenib",
+      "Treat radioiodine-refractory progressive disease with tyrosine kinase inhibitors such as lenvatinib or sorafenib, then cabozantinib after progression on VEGFR-targeted therapy (FDA September 2021, age 12 and over, COSMIC-311); test for RET and NTRK fusions, which open targeted options",
       "Manage skeletal metastases with external beam radiotherapy and bone-targeted agents, and pulmonary metastases within a specialist framework",
       "Coordinate care through an endocrine surgery, endocrinology and nuclear medicine multidisciplinary team"
     ]
@@ -106,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of follicular thyroid carcinoma."
+    },
+    {
+      "id": "follicular_thyroid_carcinoma-thyroid-cancer-total-management-decision-tree",
+      "title": "Thyroid Cancer Total Management Decision Tree",
+      "page": "/kb/pathways/thyroid-cancer-total-management-decision-tree.html"
     }
   ],
   "tables": [
@@ -446,6 +453,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "follicular-thyroid-carcinoma-fig1",
+      "type": "image",
+      "title": "Follicular Carcinoma Invasion",
+      "src": "v1/kb/media/follicular-thyroid-carcinoma-fig1.webp",
+      "alt": "Two histology panels showing full thickness capsular invasion and intravascular tumour plug.",
+      "caption": "Histology showing capsular and vascular tumour invasion. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

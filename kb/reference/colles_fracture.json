@@ -1,6 +1,7 @@
 {
   "id": "colles_fracture",
   "name": "Colles' fracture",
+  "hyTerms": ["distal radius","metaphyseal cancellous bone","Osteoporosis","postmenopausal women","volar tilt","radial inclination","median nerve","carpal tunnel","distal radioulnar joint","triangular fibrocartilage","dorsal displacement","dinner-fork' deformity","fall onto the outstretched hand","ulnar styloid fracture","closed reduction","volar locking plate","K-wires","extensor pollicis longus tendon rupture","complex regional pain syndrome","acute carpal tunnel syndrome","Cotton-Loder position","Posteroanterior and lateral wrist radiographs","radial length","Smith's fracture","Barton's fracture","Scaphoid fracture","bisphosphonates"],
   "aliases": [
     "distal radius fracture",
     "dorsally displaced distal radial fracture",
@@ -105,6 +106,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of colles' fracture."
+    },
+    {
+      "id": "colles_fracture-colles-fracture-distal-radius-total-management-aaos-boa-nice",
+      "title": "Colles' Fracture (Distal Radius) Total Management (AAOS / BOA / NICE)",
+      "page": "/kb/pathways/colles-fracture-distal-radius-total-management-aaos-boa-nice.html"
     }
   ],
   "tables": [
@@ -436,6 +442,29 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "colles-fracture-fig1",
+      "type": "image",
+      "title": "Colles Fracture Wrist Radiographs",
+      "src": "v1/kb/media/colles-fracture-fig1.webp",
+      "alt": "Side by side labeled PA and lateral wrist X-rays showing extra articular fracture, radial shortening, dorsal tilt and dinner fork deformity.",
+      "caption": "PA and lateral wrist radiographs showing distal radius fracture with dorsal displacement. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "colles-fracture-fig2",
+      "type": "image",
+      "title": "Colles fracture wrist radiographs",
+      "src": "v1/kb/media/colles-fracture-fig2.webp",
+      "alt": "Three wrist radiograph views showing a distal radius fracture with dorsal displacement, with thin oval outlines marking the fracture.",
+      "caption": "Three wrist radiograph views show an extra-articular distal radial fracture with dorsal displacement and angulation of the distal fragment. The middle view shows the dorsal tilt most clearly. Thin white and black oval outlines drawn on the image circle the fracture in each view. Image: Ashish j29, CC BY 3.0, Wikimedia Commons.",
+      "ar": 1.2121,
+      "licence": "CC BY 3.0",
+      "author": "Ashish j29",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Colles_fracture.JPG"
     }
   ]
 }

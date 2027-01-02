@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><title>wait</title><style>html,body{margin:0;background:transparent}canvas{display:block;width:100vw;height:100vh}</style><canvas id="c"></canvas>
+<script type="module">
+/* Draws the shared patient for PocketSteth's pictures. Driven by render.mjs. Query: who, view (chest|sitting|supine|side), bone=1 lists names. */
+import { createPatient, room, couch, THREE } from '../../specialty-patient.mjs';
+const q = new URLSearchParams(location.search), V = (x, y, z) => new THREE.Vector3(x, y, z);
+const c = document.getElementById('c'), view = q.get('view') || 'chest', G = room(c, { fov: +q.get('fov') || 22 });
+try {
+  const P = await createPatient({ who: q.get('who') || 'man-exam' }); G.scene.add(P.root);
+  const pose = { chest: 'standing', sitting: 'sitting', supine: 'supine', side: 'side-left' }[view];
+  P.set({ pose, face: {} }, true); P.root.updateMatrixWorld(true); window.P = P; window.G = G; window.THREE = THREE; window.couchObj = () => couch(0.95);
+  const names = []; P.root.traverse((o) => { if (o.isBone) names.push(o.name); }); window.names = names;
+  window.look = (ex, ey, ez, ax, ay, az) => { G.look(V(ex, ey, ez), V(ax, ay, az), V(ax + 1.4, ay + 1.6, az + 1.2)); G.draw(); };
+  G.draw(); setTimeout(() => { document.title = 'ready'; }, 900);
+} catch (e) { document.title = 'ERR ' + e.stack; }
+</script>

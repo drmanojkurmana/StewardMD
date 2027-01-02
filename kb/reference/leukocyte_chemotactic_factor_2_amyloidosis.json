@@ -1,6 +1,7 @@
 {
   "id": "leukocyte_chemotactic_factor_2_amyloidosis",
   "name": "Leukocyte Chemotactic Factor 2 Amyloidosis (ALECT2)",
+  "hyTerms": ["leukocyte chemotactic factor 2","wild-type","renal amyloidosis","chronic kidney disease","sub-nephrotic proteinuria","renal cortical interstitium","glomeruli","LECT2","Mexican or Hispanic","Congo red staining","Amyloid typing by mass spectrometry","Serum free light chains","immunofixation","Serum amyloid A","SAP scintigraphy","renin-angiotensin system blockade","Renal replacement therapy","kidney transplantation","AL amyloidosis","AA amyloidosis"],
   "aliases": [
     "ALECT2 amyloidosis",
     "LECT2 amyloidosis"
@@ -154,11 +155,6 @@
       "id": "c1",
       "label": "Comprehensive Clinical Nephrology",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 112-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -621,7 +617,7 @@
           "cite": "c2"
         }
       ],
-      "footnote": "Footnote letters a and b appear on the AL and AA rows in the source but their text is not printed. The Abeta row layout is as printed."
+      "footnote": "Footnote letters a and b appear on the AL and AA rows in the reference but their text is not printed. The Abeta row layout is as printed."
     }
   ],
   "flowcharts": [

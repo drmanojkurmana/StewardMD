@@ -1,6 +1,7 @@
 {
   "id": "fibrocystic_breast",
   "name": "Fibrocystic Breast Change",
+  "hyTerms": ["cyclical ovarian hormones","oestrogen","progesterone","terminal duct-lobular units","cyst formation","fibrosis","adenosis","epithelial hyperplasia","premenstrual worsening","commonest benign breast condition","luteal (premenstrual) phase","upper outer quadrants","cyclical mastalgia","triple assessment","ultrasound in younger women","mammography in older","simple cyst","Bloodstained cyst aspirate","residual mass after aspiration","rapidly recurring cyst","spontaneous bloody nipple discharge","Skin dimpling","nipple retraction","Axillary lymphadenopathy","Proliferative change with atypia","Clinical breast examination","Fine-needle aspiration","core biopsy","cytology","Fibroadenoma","Breast carcinoma","Breast abscess","mastitis","Fat necrosis","Phyllodes tumour","Duct ectasia","topical non-steroidal anti-inflammatory drugs","danazol","tamoxifen","menopause"],
   "aliases": [
     "fibrocystic breast change",
     "fibrocystic breast disease",
@@ -115,6 +116,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of fibrocystic breast change."
+    },
+    {
+      "id": "fibrocystic_breast-fibrocystic-breast-change-breast-cyst-total-management-nccn-acog-abs-uk-2024",
+      "title": "Fibrocystic Breast Change & Breast Cyst Total Management (NCCN / ACOG / ABS UK 2024)",
+      "page": "/kb/pathways/fibrocystic-breast-change-breast-cyst-total-management-nccn-acog-abs-uk-2024.html"
     }
   ],
   "tables": [
@@ -455,6 +461,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "fibrocystic-breast-fig1",
+      "type": "image",
+      "title": "Fibrocystic Breast Changes",
+      "src": "v1/kb/media/fibrocystic-breast-fig1.webp",
+      "alt": "Diagram of breast showing nodularity and cysts, with an inset ultrasound image of a simple breast cyst.",
+      "caption": "Clinical features and ultrasound of fibrocystic breast changes. Illustration: StewardMD original.",
+      "ar": 1.8349
     }
   ]
 }

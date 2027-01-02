@@ -1,6 +1,38 @@
 {
   "id": "chronic_eosinophilic_leukemia",
   "name": "Chronic eosinophilic leukaemia / myeloid neoplasm with eosinophilia",
+  "hyTerms": [
+    "clonal proliferation of eosinophil precursors",
+    "constitutively active tyrosine kinases",
+    "PDGFRA",
+    "PDGFRB",
+    "FGFR1",
+    "JAK2",
+    "FIP1L1-PDGFRA fusion",
+    "cryptic deletion on chromosome 4",
+    "endomyocardial fibrosis",
+    "serum tryptase",
+    "blast count",
+    "Idiopathic hypereosinophilic syndrome",
+    "Thromboembolic events",
+    "acute leukaemia",
+    "parasitic infection",
+    "T-cell receptor studies",
+    "lymphocytic variant",
+    "Eosinophilic granulomatosis with polyangiitis",
+    "Systemic mastocytosis",
+    "imatinib",
+    "ruxolitinib",
+    "Corticosteroids",
+    "hydroxycarbamide",
+    "interferon-alfa",
+    "allogeneic haematopoietic stem-cell transplantation",
+    "Echocardiography",
+    "cardiac troponin",
+    "Molecular monitoring",
+    "increased blasts",
+    "PCM1-JAK2"
+  ],
   "aliases": [
     "CEL",
     "chronic eosinophilic leukaemia not otherwise specified",
@@ -58,13 +90,14 @@
     ],
     "references": [
       "Williams Hematology",
-      "WHO Classification of Haematolymphoid Tumours"
+      "WHO Classification of Haematolymphoid Tumours",
+      "US FDA approval of pemigatinib for relapsed or refractory myeloid/lymphoid neoplasms with FGFR1 rearrangement, 26 August 2022"
     ],
     "crossLinks": [],
     "management": [
       "Tyrosine kinase inhibition with imatinib for PDGFRA- and PDGFRB-rearranged disease, with the FIP1L1-PDGFRA fusion being exquisitely sensitive, and JAK inhibition with ruxolitinib for PCM1-JAK2 disease",
       "Corticosteroids to control eosinophil-driven organ injury rapidly, especially cardiac involvement, while awaiting molecular characterisation",
-      "Cytoreduction with hydroxycarbamide and interferon-alfa, reserving allogeneic haematopoietic stem-cell transplantation for FGFR1-rearranged or blast-phase disease",
+      "Cytoreduction with hydroxycarbamide and interferon-alfa; for FGFR1-rearranged myeloid/lymphoid neoplasms use the FGFR inhibitor pemigatinib (FDA August 2022 for relapsed or refractory disease) as a bridge, reserving allogeneic haematopoietic stem-cell transplantation for FGFR1-rearranged or blast-phase disease",
       "Cardiac assessment with troponin and echocardiography, with anticoagulation for eosinophilic thrombosis and endomyocardial fibrosis",
       "Exclusion of reactive causes such as parasitic infection, allergy, drug reaction and other malignancies before committing to therapy",
       "Molecular monitoring of response and surveillance for progression under haematology care"
@@ -108,6 +141,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of chronic eosinophilic leukaemia / myeloid neoplasm with eosinophilia."
+    },
+    {
+      "id": "chronic_eosinophilic_leukemia-mds-mpn-pv-et-mf-total-management-decision-tree",
+      "title": "MDS & MPN (PV, ET, MF) Total Management Decision Tree",
+      "page": "/kb/pathways/mds-mpn-pv-et-mf-total-management-decision-tree.html"
     }
   ],
   "tables": [
@@ -155,11 +193,6 @@
       "id": "c1",
       "label": "Williams Hematology / WHO classification of haematolymphoid tumours",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table e21-4",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -549,6 +582,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "chronic-eosinophilic-leukemia-fig1",
+      "type": "image",
+      "title": "Chronic Eosinophilic Leukemia Overview",
+      "src": "v1/kb/media/chronic-eosinophilic-leukemia-fig1.webp",
+      "alt": "Illustration shows FIP1L1 PDGFRA signaling, blood and marrow eosinophil morphology, organ damage and imatinib therapy.",
+      "caption": "Illustration shows CEL genetics, signaling, morphology, organ damage and therapy. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

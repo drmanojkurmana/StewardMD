@@ -1,6 +1,7 @@
 {
   "id": "SBP",
   "name": "Spontaneous Bacterial Peritonitis",
+  "hyTerms": ["bacterial translocation","mesenteric lymph nodes","low ascitic complement levels","Enterobacteriaceae","small-intestinal bacterial overgrowth","Paneth-cell defensins","portal-hypertensive enteropathy","at least 250/microL","hepatic encephalopathy","acute kidney injury","diagnostic paracentesis","blood-culture bottles","monomicrobial","Gram stain","at least a 25% fall","secondary peritonitis","Free air under the diaphragm","peritoneal-dialysis peritonitis","proton-pump inhibitors","low ascitic-fluid total protein","Child-Turcotte-Pugh score","Serum-ascites albumin gradient","SAAG","Contrast-enhanced abdominal CT","hepatorenal syndrome","liver transplantation"],
   "class": "infective",
   "system": "Hepatobiliary / GI",
   "coding": {
@@ -68,7 +69,7 @@
   "investigations": [
     {
       "test": "Diagnostic paracentesis with ascitic fluid cell count and culture",
-      "why": "Defines the diagnosis (neutrophil count ≥250/mm³) and identifies the organism for targeted therapy — essential before committing to a full antibiotic course where feasible."
+      "why": "Defines the diagnosis (neutrophil count ≥250/mm³) and identifies the organism for targeted therapy: essential before committing to a full antibiotic course where feasible."
     },
     {
       "test": "Blood cultures",
@@ -254,6 +255,11 @@
         }
       ],
       "caption": "Clinical decision and evaluation pathway for spontaneous bacterial peritonitis."
+    },
+    {
+      "id": "SBP-decompensated-cirrhosis-ascites-sbp-he-total-management",
+      "title": "Decompensated Cirrhosis (Ascites, SBP, HE) Total Management",
+      "page": "/kb/pathways/decompensated-cirrhosis-ascites-sbp-he-total-management.html"
     }
   ],
   "tables": [
@@ -782,6 +788,17 @@
           "label": "No"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "sbp-fig1",
+      "type": "image",
+      "title": "Spontaneous Bacterial Peritonitis Pathophysiology",
+      "src": "v1/kb/media/sbp-fig1.webp",
+      "alt": "Medical cutaway illustration of cirrhotic abdomen demonstrating portal hypertension, bacterial translocation across the bowel wall into mesenteric lymph nodes and ascitic fluid, and peritoneal neutrophil influx.",
+      "caption": "Diagram of bacterial translocation from intestine into cirrhotic ascitic fluid with neutrophil influx. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

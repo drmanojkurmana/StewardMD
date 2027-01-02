@@ -3,7 +3,7 @@
  "module": "phy-hearing-vestibular",
  "subject": "physiology",
  "title": "Hearing and vestibular function: high-yield physiology",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "The **organ of Corti** sits on the basilar membrane inside the scala media and holds the auditory receptors. Its hair cells are arranged in one row of inner hair cells and three to four rows of outer hair cells. Each hair cell's stereocilia are embedded in the tectorial membrane. The scala media is filled with **endolymph**, a potassium-rich fluid that is electrically positive, at about +85 mV, because the stria vascularis secretes potassium into it.",
@@ -143,6 +143,62 @@
       "Anterior, posterior, lateral canals",
       "Ampulla, crista",
       "Angular acceleration"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "The image shows the inner ear beside a magnified macula with **otolith organs** holding crystals called otoconia over hair cells. Tilt or forward motion shifts this weighted membrane and bends the hairs, signalling position to the brain. The three **semicircular canals** nearby sense rotation instead. This split explains why one system reports gravity while the other reports turning during everyday movement.",
+   "say": "This panel pairs the whole inner ear with a close view of the macula, where otoconia crystals rest on a membrane above hair cells. When the head tilts or the body moves in a straight line, the heavy crystal layer lags and bends the hairs, which reports gravity and linear motion. The looped canals handle turning separately. Remember macula for tilt and straight line movement, canals for rotation.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/phy-hearing-vestibular-gen1.webp",
+    "alt": "The illustration shows the inner ear with a magnified macula carrying otoconia crystals above hair cells.",
+    "caption": "Close view of the macula with otoconia over hair cells beside the canals, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: The **organ of Corti** lies on the basilar membrane in endolymph, about 85 mV positive because the stria vascularis secretes potassium. Inner hair cells, one row, supply about 90 to 95 percent of afferents. Stereocilia bending opens potassium channels, then calcium entry releases glutamate. **Place theory** maps high frequencies to the base by the oval window and low frequencies to the apex by the helicotrema. Utricle and saccule detect gravity and linear acceleration. Semicircular canals detect angular acceleration by bending the cupula.",
+   "say": "High-yield for the exam: The organ of Corti lies on the basilar membrane in endolymph, about 85 mV positive because the stria vascularis secretes potassium. Inner hair cells, one row, supply about 90 to 95 percent of afferents. Stereocilia bending opens potassium channels, then calcium entry releases glutamate. Place theory maps high frequencies to the base by the oval window and low frequencies to the apex by the helicotrema. Utricle and saccule detect gravity and linear acceleration. Semicircular canals detect angular acceleration by bending the cupula.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Corti location",
+      "Basilar membrane in scala media"
+     ],
+     [
+      "Endolymph potential",
+      "About 85 mV, high potassium"
+     ],
+     [
+      "Inner hair cells",
+      "One row, 90 to 95 percent afferents"
+     ],
+     [
+      "Hair cell output",
+      "Glutamate onto the eighth nerve"
+     ],
+     [
+      "High frequency site",
+      "Base, near the oval window"
+     ],
+     [
+      "Low frequency site",
+      "Apex, near the helicotrema"
+     ],
+     [
+      "Otolith organs",
+      "Gravity and linear acceleration"
+     ],
+     [
+      "Semicircular canals",
+      "Angular acceleration bends cupula"
      ]
     ]
    }

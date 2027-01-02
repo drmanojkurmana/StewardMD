@@ -1,6 +1,7 @@
 {
   "id": "pseudohypoparathyroidism",
   "name": "Pseudohypoparathyroidism (GNAS)",
+  "hyTerms": ["stimulatory G-protein","cyclic AMP","Gs-alpha signalling","hypocalcaemia","hyperphosphataemia","elevated PTH","GNAS","adenylate cyclase","Albright hereditary osteodystrophy","short stature","rounded face","TSH resistance","hypothyroidism","tissue-specific imprinting","Pseudopseudohypoparathyroidism","tetany","laryngospasm","Prolonged QT interval","Ectopic ossification","PTH resistance","calcitriol","alfacalcidol","hypercalciuria","nephrocalcinosis","levothyroxine","oral calcium supplementation","shortened metacarpals and other skeletal features"],
   "aliases": [
     "PHP",
     "Albright hereditary osteodystrophy",
@@ -105,6 +106,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of pseudohypoparathyroidism (gnas)."
+    },
+    {
+      "id": "pseudohypoparathyroidism-pseudohypoparathyroidism-php1a-php1b-ippsd-total-management-international-consensus-endocrine-society",
+      "title": "Pseudohypoparathyroidism (PHP1A / PHP1B / iPPSD) Total Management (International Consensus / Endocrine Society)",
+      "page": "/kb/pathways/pseudohypoparathyroidism-php1a-php1b-ippsd-total-management-international-consensus-endocrine-society.html"
     }
   ],
   "tables": [
@@ -152,11 +158,6 @@
       "id": "c1",
       "label": "Williams Textbook of Endocrinology / Nelson Textbook of Pediatrics",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 353-6",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -570,6 +571,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "pseudohypoparathyroidism-fig1",
+      "type": "image",
+      "title": "Pseudohypoparathyroidism Hand Radiograph",
+      "src": "v1/kb/media/pseudohypoparathyroidism-fig1.webp",
+      "alt": "Bilateral hand radiograph showing shortened fourth and fifth metacarpals with positive Archibald sign.",
+      "caption": "Hand radiograph with shortened metacarpals and Archibald sign. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

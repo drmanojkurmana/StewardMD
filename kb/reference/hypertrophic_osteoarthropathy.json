@@ -1,6 +1,7 @@
 {
   "id": "hypertrophic_osteoarthropathy",
   "name": "Hypertrophic osteoarthropathy (incl. pachydermoperiostosis)",
+  "hyTerms": ["proliferative periostitis","platelet-derived growth factor","vascular endothelial growth factor","right-to-left shunting","pachydermoperiostosis","prostaglandin E2","HPGD","SLCO2A1","periosteal new bone deposition","synovial effusions","digital clubbing","periostitis of the long bones","painful swelling of the joints","paraneoplastic marker","intrathoracic malignancy","non-small-cell lung cancer","chronic suppurative lung disease","cyanotic congenital heart disease","cirrhosis","burning bone pain","tibiae","fibulae","radii and ulnae","cutis verticis gyrata","bone scintigraphy","symmetrical periosteal new bone formation","diaphyses of tubular bones","NSAIDs","bisphosphonates","smoker","haemoptysis","infective endocarditis","lung abscess","acromegaly","CT thorax","tramline","double stripe","cortical uptake"],
   "aliases": [
     "HOA",
     "hypertrophic pulmonary osteoarthropathy",
@@ -154,11 +155,6 @@
       "id": "c1",
       "label": "Firestein & Kelley's Textbook of Rheumatology",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 336-3",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -502,6 +498,26 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "hypertrophic-osteoarthropathy-fig1",
+      "type": "image",
+      "title": "Hypertrophic Osteoarthropathy Pathophysiology",
+      "src": "v1/kb/media/hypertrophic-osteoarthropathy-fig1.webp",
+      "alt": "Illustration of digital clubbing with vascular enlargement, primary bronchogenic lung carcinoma, and symmetrical periosteal new bone formation along the tubular bone diaphyses.",
+      "caption": "Diagram showing digital clubbing, bronchogenic carcinoma, and tubular bone periosteal proliferation. Illustration: StewardMD original.",
+      "ar": 1.3333
+    },
+    {
+      "id": "hypertrophic-osteoarthropathy-fig2",
+      "type": "image",
+      "title": "Periosteal Reaction Legs",
+      "src": "v1/kb/media/hypertrophic-osteoarthropathy-fig2.webp",
+      "alt": "Leg radiographs showing diaphyseal periosteal reaction and soft tissue swelling",
+      "caption": "Radiographs showing periosteal reaction along tibial diaphysis. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

@@ -1,0 +1,198 @@
+{
+  "id": "alcohol_related_neuropathy",
+  "name": "Alcohol-related peripheral neuropathy",
+  "hyTerms": [
+    "Neurological examination",
+    "Nerve conduction studies",
+    "Thiamine and other B vitamins",
+    "Tests for diabetes and other causes",
+    "Diabetic neuropathy",
+    "Thiamine deficiency (beriberi)",
+    "Vitamin B12 deficiency",
+    "Guillain-Barre syndrome",
+    "Drug or toxin neuropathy",
+    "Stop alcohol",
+    "Thiamine and B vitamins with a good diet",
+    "Pain control"
+  ],
+  "aliases": [
+    "alcoholic neuropathy",
+    "alcoholic polyneuropathy",
+    "alcohol neuropathy"
+  ],
+  "class": "non_infective",
+  "system": "Neurology",
+  "specialty": "Neurology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Julian T et al. Alcohol-related peripheral neuropathy: a systematic review and meta-analysis. Journal of Neurology, 2018",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Slowly progressive numbness, tingling and pain starting in the feet, found in nearly half of people with long-term heavy drinking",
+      "Mainly sensory; weakness comes later",
+      "It can occur without vitamin deficiency, though thiamine lack often adds to it",
+      "Rapid weakness over days to weeks suggests thiamine deficiency or Guillain-Barre syndrome instead",
+      "Stopping alcohol is the key treatment"
+    ],
+    "pathophysiology": "Long nerve fibres degenerate from the ends. Direct toxicity of alcohol and acetaldehyde, poor nutrition and liver disease may all contribute.",
+    "additionalDifferentials": [
+      "Diabetic neuropathy",
+      "Thiamine deficiency (beriberi): Faster and mainly motor",
+      "Vitamin B12 deficiency",
+      "Guillain-Barre syndrome",
+      "Drug or toxin neuropathy"
+    ],
+    "additionalInvestigations": [
+      "Neurological examination: Sensory loss that starts in the feet",
+      "Nerve conduction studies: Low amplitudes, legs more than arms",
+      "Thiamine and other B vitamins: Deficiency may add to the damage",
+      "Tests for diabetes and other causes: The diagnosis is made by excluding these"
+    ],
+    "redFlags": [
+      "Rapid weakness or breathlessness",
+      "Confusion, eye movement change or unsteady gait: treat as possible Wernicke encephalopathy"
+    ],
+    "prognosis": "Sensory symptoms can begin to ease within days of stopping alcohol; strength may take months, and severe cases up to two years. Some deficit usually remains.",
+    "pitfalls": [
+      "Assuming alcohol is the cause without excluding others",
+      "Treating pain while drinking continues"
+    ],
+    "management": [
+      "Stop alcohol: With medical and psychological support",
+      "Thiamine and B vitamins with a good diet: Limited but mostly supportive evidence",
+      "Pain control: Pain affects about 4 in 10; choose medicines with liver disease in mind"
+    ],
+    "references": [
+      "Julian T et al. Alcohol-related peripheral neuropathy: a systematic review and meta-analysis. Journal of Neurology, 2018. https://pmc.ncbi.nlm.nih.gov/articles/PMC6851213/"
+    ],
+    "crossLinks": [
+      "alcohol_use_disorder",
+      "wernicke",
+      "korsakoff_syndrome",
+      "diabetic_neuropathy"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Julian T et al. Alcohol-related peripheral neuropathy: a systematic review and meta-analysis. Journal of Neurology, 2018",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6851213/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "alcohol_related_neuropathy-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Neurological examination",
+          "cells": [
+            {
+              "text": "Sensory loss that starts in the feet"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Nerve conduction studies",
+          "cells": [
+            {
+              "text": "Low amplitudes, legs more than arms"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Thiamine and other B vitamins",
+          "cells": [
+            {
+              "text": "Deficiency may add to the damage"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Tests for diabetes and other causes",
+          "cells": [
+            {
+              "text": "The diagnosis is made by excluding these"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "alcohol_related_neuropathy-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Thiamine deficiency (beriberi)",
+          "cells": [
+            {
+              "text": "Faster and mainly motor"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "alcohol_related_neuropathy-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Stop alcohol",
+          "cells": [
+            {
+              "text": "With medical and psychological support"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Thiamine and B vitamins with a good diet",
+          "cells": [
+            {
+              "text": "Limited but mostly supportive evidence"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Pain control",
+          "cells": [
+            {
+              "text": "Pain affects about 4 in 10; choose medicines with liver disease in mind"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

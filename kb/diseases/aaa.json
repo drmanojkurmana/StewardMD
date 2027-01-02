@@ -1,6 +1,7 @@
 {
   "id": "aaa",
   "name": "Ruptured abdominal aortic aneurysm",
+  "hyTerms": ["pathologic dilation of the aortic wall","true aneurysm","pseudoaneurysm","elastin and collagen","matrix metalloproteinases","loss of vascular smooth muscle","palpable, pulsatile, expansile, nontender mass","New aneurysmal pain","Acute pain plus hypotension","frank rupture","infrarenal","Cigarette smoking","Mural thrombus","peripheral (distal) embolization","impending rupture","renal/ureteric colic","maximal aortic diameter",">=5.5 cm in men",">=5.0 cm in women","ultrasound surveillance","Abdominal ultrasound","Contrast-enhanced CT","Contrast aortography","atheroembolism","Acute mesenteric ischemia","5-year rupture risk"],
   "class": "non_infective",
   "system": "Vascular emergency",
   "coding": {
@@ -77,28 +78,28 @@
       ],
       "pathophysiology": "Aneurysm is a pathologic dilation of the aortic wall; a true aneurysm involves all three wall layers, versus a pseudoaneurysm in which intima and media are disrupted and the dilated segment is contained only by adventitia (and sometimes perivascular clot). Most abdominal aortic aneurysms are degenerative and atherosclerotic. Wall failure results from degradation or abnormal production of the structural matrix proteins elastin and collagen, driven by inflammation, oxidative stress, proteolysis, and biomechanical wall stress. B- and T-lymphocytes, macrophages, inflammatory cytokines, and matrix metalloproteinases degrade elastin and collagen, reducing tensile strength and the aorta's ability to tolerate pulsatile stretch; histology shows elastin/collagen destruction, loss of vascular smooth muscle, neovascularization, and inflammation (p.2208).",
       "additionalDifferentials": [
-        "Acute mesenteric ischemia (SMA embolism/thrombosis) — also causes severe diffuse abdominal pain, classically pain out of proportion to exam findings (p.154).",
+        "Acute mesenteric ischemia (SMA embolism/thrombosis): also causes severe diffuse abdominal pain, classically pain out of proportion to exam findings (p.154).",
         "Thoracic / thoracoabdominal aortic aneurysm, which is often contiguous with infradiaphragmatic disease (p.2208)."
       ],
       "infectionMimics": [
-        "Mycotic (infective) aortic aneurysm from staphylococcal, streptococcal, Salmonella, or fungal seeding — typically saccular and often with positive blood cultures (p.2209).",
-        "Syphilitic aortitis — uncommon cause, predominantly involves the ascending aorta/arch rather than the abdominal aorta (p.2209).",
-        "Tuberculous aneurysm — typically affects the thoracic aorta via contiguous spread from hilar nodes or abscess (p.2209)."
+        "Mycotic (infective) aortic aneurysm from staphylococcal, streptococcal, Salmonella, or fungal seeding: typically saccular and often with positive blood cultures (p.2209).",
+        "Syphilitic aortitis: uncommon cause, predominantly involves the ascending aorta/arch rather than the abdominal aorta (p.2209).",
+        "Tuberculous aneurysm: typically affects the thoracic aorta via contiguous spread from hilar nodes or abscess (p.2209)."
       ],
       "nonInfectiousMimics": [
-        "Renal/ureteric colic — rupturing AAA pain radiating to flank or genitalia can mimic urolithiasis (p.154).",
-        "Rectus sheath hematoma — abdominal wall mass and pain, especially on anticoagulants (p.154)."
+        "Renal/ureteric colic: rupturing AAA pain radiating to flank or genitalia can mimic urolithiasis (p.154).",
+        "Rectus sheath hematoma: abdominal wall mass and pain, especially on anticoagulants (p.154)."
       ],
       "additionalInvestigations": [
-        "Abdominal ultrasound — delineates transverse and longitudinal dimensions, can detect mural thrombus, and is the tool for serial size surveillance and screening (p.2211).",
-        "Plain abdominal radiograph — may show a calcified aneurysm outline, but ~25% are non-calcified and not visualized (p.2211).",
-        "Contrast-enhanced CT or MRI — accurate for location and size and for planning open or endovascular repair (p.2211).",
+        "Abdominal ultrasound: delineates transverse and longitudinal dimensions, can detect mural thrombus, and is the tool for serial size surveillance and screening (p.2211).",
+        "Plain abdominal radiograph: may show a calcified aneurysm outline, but ~25% are non-calcified and not visualized (p.2211).",
+        "Contrast-enhanced CT or MRI: accurate for location and size and for planning open or endovascular repair (p.2211).",
         "Contrast aortography may underestimate true diameter when mural thrombus reduces luminal size, and carries risks of bleeding, allergy, and atheroembolism (p.2211)."
       ],
       "redFlags": [
         "New or worsening aneurysmal pain (abdomen, lower back, chest, or scrotum) signals impending rupture (p.2211).",
         "Abdominal pain radiating to sacrum, flank, or genitalia should always raise suspicion of a rupturing AAA (p.154).",
-        "Acute pain with hypotension indicates rupture — emergency repair required (p.2211)."
+        "Acute pain with hypotension indicates rupture: emergency repair required (p.2211)."
       ],
       "prognosis": "Prognosis depends on aneurysm size and on the severity of coexisting coronary and cerebrovascular disease. Rupture risk rises sharply with diameter: the 5-year rupture risk is roughly 1-2% for aneurysms <5 cm versus 20-40% for aneurysms >5 cm. At smaller diameters the rupture risk is higher in women than in men (p.2211-2212).",
       "pitfalls": [
@@ -157,6 +158,11 @@
         }
       ],
       "caption": "Clinical decision and evaluation pathway for ruptured abdominal aortic aneurysm."
+    },
+    {
+      "id": "aaa-ruptured-abdominal-aortic-aneurysm-aaa-total-management-2024-esc-svs",
+      "title": "Ruptured Abdominal Aortic Aneurysm (AAA) Total Management (2024 ESC / SVS)",
+      "page": "/kb/pathways/ruptured-abdominal-aortic-aneurysm-aaa-total-management-2024-esc-svs.html"
     }
   ],
   "tables": [
@@ -703,6 +709,29 @@
           "label": "No"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "aaa-fig1",
+      "type": "image",
+      "title": "Ruptured Abdominal Aortic Aneurysm",
+      "src": "v1/kb/media/aaa-fig1.webp",
+      "alt": "Medical illustration showing a ruptured infrarenal abdominal aortic aneurysm, aortic wall tear, mural thrombus, and retroperitoneal haematoma arising below the renal arteries.",
+      "caption": "Illustration of ruptured infrarenal abdominal aortic aneurysm with retroperitoneal hematoma and thrombus. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "aaa-fig2",
+      "type": "image",
+      "title": "Infrarenal abdominal aortic aneurysm on contrast CT",
+      "src": "v1/kb/media/aaa-fig2.webp",
+      "alt": "Axial contrast CT showing a large contrast filled infrarenal aortic aneurysm with caliper measurements",
+      "caption": "Contrast enhanced axial CT of the abdomen showing a large infrarenal abdominal aortic aneurysm with on screen caliper measurements near 48 mm (measurement overlay retained). Image: James Heilman, MD, CC BY-SA 3.0, Wikimedia Commons.",
+      "ar": 1.4545,
+      "licence": "CC BY-SA 3.0",
+      "author": "James Heilman, MD",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Contrast-enhanced_CT_scan_demonstrating_abdominal_aortic_aneurysm.jpg"
     }
   ]
 }

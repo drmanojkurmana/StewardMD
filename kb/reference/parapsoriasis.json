@@ -1,0 +1,196 @@
+{
+  "id": "parapsoriasis",
+  "name": "Parapsoriasis (small and large plaque)",
+  "hyTerms": [
+    "Skin examination",
+    "Skin biopsy with cell markers and T-cell receptor test",
+    "Syphilis test",
+    "Mycosis fungoides",
+    "Psoriasis",
+    "Discoid (nummular) eczema",
+    "Pityriasis rosea",
+    "Pityriasis lichenoides",
+    "Narrowband UVB light treatment",
+    "Steroid cream, tar or moisturiser",
+    "Regular skin checks with repeat biopsy",
+    "Refer"
+  ],
+  "aliases": [
+    "large plaque parapsoriasis",
+    "small plaque parapsoriasis",
+    "digitate dermatosis"
+  ],
+  "class": "non_infective",
+  "system": "Dermatology",
+  "specialty": "Dermatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Das S. Parapsoriasis. MSD Manual Professional, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Long-lasting, thin, pink scaly patches that are not psoriasis",
+      "Large-plaque type (over 5 cm) can turn into skin T-cell lymphoma in about a third, at a median of 6 years",
+      "Small-plaque type (under 5 cm) is usually harmless, though about 1 in 10 change, at a median of 10 years",
+      "Itch is mild or absent",
+      "Follow-up with repeat biopsy matters more than the cream chosen"
+    ],
+    "pathophysiology": "The cause is unknown. It is a mixed group of conditions that look alike.",
+    "additionalDifferentials": [
+      "Mycosis fungoides: Can look the same early",
+      "Psoriasis",
+      "Discoid (nummular) eczema",
+      "Pityriasis rosea",
+      "Pityriasis lichenoides"
+    ],
+    "additionalInvestigations": [
+      "Skin examination: Size, wrinkling and place; finger-like patches on the trunk in the small type",
+      "Skin biopsy with cell markers and T-cell receptor test: If lymphoma is possible, and repeated if the rash changes",
+      "Syphilis test: Secondary syphilis can look alike"
+    ],
+    "redFlags": [
+      "Any change in the rash",
+      "Plaques over 5 cm"
+    ],
+    "prognosis": "Course cannot be predicted, so regular checks are needed.",
+    "pitfalls": [
+      "One normal biopsy taken as final",
+      "Discharging a patient with large-plaque disease"
+    ],
+    "management": [
+      "Narrowband UVB light treatment: First choice for both types",
+      "Steroid cream, tar or moisturiser: Small type may need no treatment",
+      "Regular skin checks with repeat biopsy: Above all for the large type",
+      "Refer: Any sign of lymphoma"
+    ],
+    "references": [
+      "Das S. Parapsoriasis. MSD Manual Professional, 2026. https://www.msdmanuals.com/professional/dermatologic-disorders/psoriasis-and-other-papulosquamous-disorders/parapsoriasis"
+    ],
+    "crossLinks": [
+      "mycosis_fungoides",
+      "pityriasis_lichenoides"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Das S. Parapsoriasis. MSD Manual Professional, 2026",
+      "kind": "web",
+      "url": "https://www.msdmanuals.com/professional/dermatologic-disorders/psoriasis-and-other-papulosquamous-disorders/parapsoriasis"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "parapsoriasis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Skin examination",
+          "cells": [
+            {
+              "text": "Size, wrinkling and place; finger-like patches on the trunk in the small type"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Skin biopsy with cell markers and T-cell receptor test",
+          "cells": [
+            {
+              "text": "If lymphoma is possible, and repeated if the rash changes"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Syphilis test",
+          "cells": [
+            {
+              "text": "Secondary syphilis can look alike"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "parapsoriasis-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Mycosis fungoides",
+          "cells": [
+            {
+              "text": "Can look the same early"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "parapsoriasis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Narrowband UVB light treatment",
+          "cells": [
+            {
+              "text": "First choice for both types"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Steroid cream, tar or moisturiser",
+          "cells": [
+            {
+              "text": "Small type may need no treatment"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Regular skin checks with repeat biopsy",
+          "cells": [
+            {
+              "text": "Above all for the large type"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Refer",
+          "cells": [
+            {
+              "text": "Any sign of lymphoma"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

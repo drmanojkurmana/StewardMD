@@ -334,10 +334,21 @@ test("media: every entry validates", () => {
   });
 });
 
-test("media: ONLY self-authored inline diagrams are cleared, and every one has a real diagram", () => {
+test("media: cleared = a self-authored inline diagram OR a YouTube embed the inline shim allow-lists", () => {
+  const shim = readFileSync(join(ROOT, "_site", "yt.html"), "utf8");
   Object.keys(media.media).forEach((id) => {
     const m = media.media[id];
     if (!m.cleared) return;
+    if (m.kind === "embed") {
+      assert.equal(M.isEmbeddable(m), true, id + " is a cleared embed but not embeddable");
+      assert.ok(shim.includes('"' + m.videoId + '": 1'), id + " (" + m.videoId + ") is missing from _site/yt.html ALLOW, so it cannot play in the app");
+      return;
+    }
+    if (m.kind === "image") {
+      assert.ok(/StewardMD/i.test(m.attribution) && M.isOwnerProduced(m), id + " is a cleared image but not StewardMD-produced");
+      assert.ok(existsSync(join(ROOT, m.src)), id + " points at " + m.src + " which is not in the repo");
+      return;
+    }
     assert.equal(m.inline, true, id + " is cleared but is not a self-authored inline diagram");
     assert.ok(/StewardMD/i.test(m.attribution), id + " is cleared but not attributed to StewardMD");
     assert.ok(DIA.get(m.diagramId), id + " references diagram '" + m.diagramId + "' which surgx-diagrams.js does not draw");
@@ -363,6 +374,11 @@ test("media: every media id referenced by a procedure exists in the registry", (
     Object.keys(pr.media || {}).forEach((chapter) => {
       (pr.media[chapter] || []).forEach((mid) => {
         assert.ok(media.media[mid], entry.id + " references unknown media " + mid);
+      });
+    });
+    (pr.steps || []).forEach((ref) => {
+      ((ref && ref.media) || []).forEach((mid) => {
+        assert.ok(media.media[mid], entry.id + "/" + ref.ref + " references unknown media " + mid);
       });
     });
     Object.keys(pr.steps_local || {}).forEach((sid) => {
@@ -517,7 +533,10 @@ test("the SURGX logo ships and is ALPHA-MASKED, not a white-background image", (
   const home = readFileSync(join(ROOT, "home.js"), "utf8");
   const screens = readFileSync(join(ROOT, "surgx-screens.js"), "utf8");
   assert.ok(/surgx-logo\.png/.test(home), "the home tile badge must use the logo");
-  assert.ok(/surgx-logo\.png/.test(screens), "the SURGX hero must use the logo");
+  // Since 2026-11-11 the hero draws it as a CSS mask (.sgx-hero-logo in surgx.css) so it takes the brand green.
+  const sgxCss = readFileSync(join(ROOT, "surgx.css"), "utf8");
+  assert.ok(/surgx-logo\.png/.test(screens) || (/sgx-hero-logo/.test(screens) && /\.sgx-hero-logo \{[^}]*mask: url\("\/surgx-logo\.png"\)/.test(sgxCss)),
+    "the SURGX hero must use the logo");
   assert.ok(/brightness\(0\) invert\(1\)/.test(home), "the tile badge must force it white on the dark badge");
 });
 

@@ -1,6 +1,7 @@
 {
   "id": "coagulation_disorders",
   "name": "Coagulation Disorders",
+  "hyTerms": ["secondary hemostasis","hemophilia A","hemophilia B","F8","F9","lyonization","von Willebrand factor","VWD","ADAMTS13","hemarthrosis","target joint","compartment syndrome","Type 2N VWD","prolonged PT","prolonged aPTT","Mixing study","Bethesda assay","Hageman factor","prekallikrein","emicizumab","Factor XI deficiency","hemophilia C","Glanzmann thrombasthenia","Bernard-Soulier syndrome","storage pool disorder","desmopressin","tranexamic acid","bypassing agents","immune tolerance induction","haemophilic arthropathy","hepatocellular carcinoma","pseudotumor syndrome"],
   "system": "Haematology",
   "class": "non_infective",
   "chapter": 121,
@@ -61,7 +62,7 @@
     ],
     "prognosis": "Without treatment severe hemophilia may limit life expectancy; with modern recombinant factor concentrates, prophylaxis, and viral-inactivated products, life expectancy of severe hemophilia is now only ~10 years shorter than the general male population and near normal in mild/moderate disease. Since 1998 no new viral hepatitis or HIV infections have been reported in hemophilia patients, though aging patients carry burdens of arthropathy, chronic pain, and prior HCV/HIV infection (hepatocellular carcinoma is the most common cause of death in HIV-negative patients). TTP-related microangiopathy and inhibitors worsen prognosis when present. (Harrison 22e p.930-932)",
     "pitfalls": [
-      "FXII (Hageman factor), high-molecular-weight kininogen, and prekallikrein deficiencies markedly prolong the aPTT but do NOT cause bleeding (no bleeding phenotype; treatment is not indicated) — do not treat the lab abnormality (Harrison 22e p.928).",
+      "FXII (Hageman factor), high-molecular-weight kininogen, and prekallikrein deficiencies markedly prolong the aPTT but do NOT cause bleeding (no bleeding phenotype; treatment is not indicated): do not treat the lab abnormality (Harrison 22e p.928).",
       "Not all patients with low VWF levels bleed; mildly decreased VWF should be diagnosed as VWD only with bleeding symptoms and/or a family history, and type O blood physiologically lowers VWF (overlapping the diagnostic range) (Harrison 22e p.926-927).",
       "Bleeding phenotype does not always correlate with factor activity in FXI deficiency, and a negative bleeding history with prior procedures does NOT exclude increased hemorrhage risk (Harrison 22e p.931-932).",
       "Family history of hemophilia is absent in ~30% of cases (de novo mutations), so its absence does not exclude the diagnosis (Harrison 22e p.930).",
@@ -170,21 +171,6 @@
       "label": "Merck Manual Professional, Hemophilia",
       "url": "https://www.merckmanuals.com/professional/hematology-and-oncology/coagulation-disorders/hemophilia",
       "kind": "web"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 115-2",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c4",
-      "label": "Tables PDF, Table 58-1",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c5",
-      "label": "Tables PDF, Table 113-2",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -531,7 +517,7 @@
               "text": "Mild haemophilia A with FVIII >=5% and proven response"
             },
             {
-              "text": "Dose not stated in source"
+              "text": "Dose not stated in the reference"
             }
           ],
           "cite": "c2"
@@ -782,6 +768,15 @@
       "alt": "Diagram showing von Willebrand factor (VWF) binding to Factor VIII (FVIII) and mediating platelet adhesion to the subendothelium at a site of vascular injury.",
       "caption": "VWF stabilizes FVIII and mediates platelet adhesion, crucial for hemostasis. Illustration: StewardMD original.",
       "ar": 1.8349
+    },
+    {
+      "id": "coagulation-disorders-fig2",
+      "type": "image",
+      "title": "Coagulation Cascade Drug Targets",
+      "src": "v1/kb/media/coagulation-disorders-fig2.webp",
+      "alt": "Vessel with platelet plug and fibrin clot beside intrinsic, extrinsic and common pathway cascade with anticoagulant targets.",
+      "caption": "Platelet aggregation and coagulation cascade with drug targets. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

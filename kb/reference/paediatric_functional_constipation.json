@@ -1,6 +1,7 @@
 {
   "id": "paediatric_functional_constipation",
   "name": "Paediatric functional constipation",
+  "hyTerms": ["overflow soiling","paradoxical","stool withholding","Rome criteria","delayed passage of meconium","Hirschsprung disease","macrogol (polyethylene glycol)","disimpaction","stimulant laxative","scheduled toilet sitting after meals","progressive rectal loading","faecal impaction","Ribbon-like stools","empty rectum with a palpable abdominal","tethered cord","spina bifida occulta","Cow's milk protein allergy","hypercalcaemia","Coeliac serology","thyroid function tests","Rectal biopsy","Anorectal malformation","faltering growth"],
   "aliases": [
     "childhood functional constipation",
     "idiopathic constipation",
@@ -482,6 +483,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "paediatric-functional-constipation-fig1",
+      "type": "image",
+      "title": "Paediatric Functional Constipation Anatomy",
+      "src": "v1/kb/media/paediatric-functional-constipation-fig1.webp",
+      "alt": "Illustration of functional constipation in children depicting sigmoid colon, dilated rectum packed with fecal impaction, levator ani, and anal sphincter.",
+      "caption": "Coronal diagram demonstrating rectal dilation with fecal impaction above the anal sphincter. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

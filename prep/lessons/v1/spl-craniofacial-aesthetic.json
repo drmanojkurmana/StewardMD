@@ -1,66 +1,7 @@
 {
- "v": 1,
+ "gen": "AI",
+ "minutes": 8,
  "module": "spl-craniofacial-aesthetic",
- "subject": "surgery",
- "title": "Craniofacial, cleft and aesthetic surgery",
- "minutes": 6,
- "steps": [
-  {
-   "tx": "**Craniosynostosis** (**sagittal** scaphocephaly, **coronal** plagiocephaly, **metopic** trigonocephaly, **lambdoid** posterior, **syndromic** Apert Crouzon exorbitism, **strip** craniectomy young, **vault** remodel) with **distraction** (mandible Pierre Robin airway, **Le Fort** midface, **monobloc** syndromic) advances; **ICP** (papilledema, **CT** fused) watches. Sutures fuse early while fontanelles bulge vomits warn.",
-   "say": "Boat flat triangle back fused syndromic bulging is synostosis: strips young vaults remodel distracts advance. Pressures eyes.",
-   "vis": null
-  },
-  {
-   "tx": "**Cleft** (**lip 3 months** Millard rotation, **palate 12 months** Veau pushback, **alveolus** bone graft 9 years, **velopharyngeal** speech fistula, **orthodontics** maxilla, **rhinoplasty** teens) with **feeding** (special bottles upright, **weight** gains operate) and **speech** (therapy articulation, **hearing** otitis tubes) teams; **Pierre Robin** (prone tongue stitch) airways. Months teams.",
-   "say": "Lip threes palates twelves bones nines speeches tubes is cleft: bottles upright weights gain stitches tongues prone. Teams time.",
-   "vis": null
-  },
-  {
-   "tx": "**Rhinoplasty** (**open** columellar, **closed** endonasal, **osteotomies** narrow, **dorsal** hump rasp, **tip** sutures grafts, **septoplasty** function, **packing** splints) with **blepharoplasty** (upper skin, **lower** fat pads, **ptosis** levator, **dry eyes** screen) and **facelift** (**SMAS** vectors, **neck** platysma, **haematoma** drains, **nerve** temporal marginal) lifts; **photos** (frontal lateral basal) plan. Noses shape.",
-   "say": "Opens humps tips septums packs splints is rhinoplasty: lids fats SMAS necks drains nerves spare. Photos plan.",
-   "vis": {
-    "kind": "image",
-    "src": "v1/lessons/media/spl-craniofacial-aesthetic-fig1.webp",
-    "alt": "Diagram illustrating surgical approaches for rhinoplasty (osteotomies, tip sutures), blepharoplasty (skin, fat pads), and facelift (SMAS vectors, platysma).",
-    "caption": "Key surgical techniques for facial aesthetic procedures",
-    "ar": 1.8349
-   }
-  },
-  {
-   "tx": "**Non-surgical** (**botulinum** forehead glabella crow 3 months, **fillers** hyaluronic hyaluronidase, **vascular occlusion** emergency dissolve, **lasers** resurfacing pigment, **peels** depth) with **breast** (**augmentation** implants dual plane, **reduction** Wise pedicle, **mastopexy** lift, **capsular** Baker massage) and **body** (**liposuction** tumescent, **abdominoplasty** diastasis, **thromboembolism** prophylaxis) contours; **consent** (BDD screen, **expectations**) selects. Toxins fill.",
-   "say": "Botox months fillers dissolve occlusions lasers peels is non-surgical: implants lifts suctions tummies clots prevent. Minds screen.",
-   "vis": {
-    "kind": "table",
-    "cols": [
-     "Craniofacial",
-     "Pearl",
-     "Act"
-    ],
-    "rows": [
-     [
-      "Skull",
-      "Sutures fuse",
-      "Strip vault"
-     ],
-     [
-      "Cleft",
-      "3 12 9",
-      "Teams"
-     ],
-     [
-      "Nose face",
-      "Osteotomies SMAS",
-      "Photos"
-     ],
-     [
-      "Office breast",
-      "Toxins implants",
-      "Minds"
-     ]
-    ]
-   }
-  }
- ],
  "quiz": [
   "bk2-pla-021",
   "bk2-pla-022",
@@ -73,23 +14,225 @@
   "bk2-pla-029",
   "bk2-pla-030"
  ],
- "src": [],
- "refs": [
-  "Plastic Surgery 5th Edition 2024 (topic map; text rewritten, no verbatim copy)"
+ "steps": [
+  {
+   "say": "The face is divided into aesthetic units that share skin character. The forehead forms one unit and the eye and brow form another unit. The nose, cheek, lip, and chin form the remaining aesthetic units. Surgeons hide scar junctions along unit boundaries whenever possible. A boundary scar draws less attention than a crossing scar.",
+   "tx": "The face divides into **facial aesthetic units**, namely the forehead, the eye and brow region, the nose, the cheek, the lip, and the chin. Skin within one unit shares colour, texture, and thickness more closely than skin across a boundary. Surgeons hide scar junctions along unit **boundaries** whenever possible. A scar that follows a natural junction draws far less attention than a scar that crosses a unit.",
+   "vis": {
+    "cols": [
+     "Aesthetic units",
+     "Territories"
+    ],
+    "kind": "table",
+    "rows": [
+     [
+      "Units",
+      "Forehead, eye and brow, nose, cheek, lip, chin"
+     ],
+     [
+      "Rule",
+      "Hide scar junctions along unit boundaries"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "This skull shows a **fused sagittal suture** with an elongated vault, frontal bossing, and occipital bulleting, which together indicate sagittal craniosynostosis. The lower panels contrast early endoscopic **strip craniectomy** with open total **vault remodelling**. A third panel reminds the team to watch for raised intracranial pressure. Timing and technique choice remain the classic examination focus here.",
+   "say": "The skull shows a fused sagittal suture with an elongated vault. Frontal bossing and occipital bulleting complete the sagittal synostosis picture. Early strip craniectomy contrasts with open vault remodelling below. The team also watches for raised intracranial pressure. Timing and technique choice dominate examination questions here.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/spl-craniofacial-aesthetic-gen1.webp",
+    "alt": "3D skull showing fused sagittal suture and elongated vault above diagrams of strip craniectomy, vault remodelling and pressure monitoring.",
+    "caption": "Skull CT views and diagrams of cranial vault surgery. Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
+   "say": "Relaxed skin tension lines run perpendicular to mimetic muscle pull. An incision parallel to these lines is closed under less tension. Such an incision spreads less while healing progresses. A crossing incision widens and remains visible afterward. The surgeon marks the lines before cutting skin.",
+   "tx": "**Relaxed skin tension lines** run **perpendicular** to the pull vectors of the underlying **mimetic muscles**. Incisions placed parallel to these lines close under less tension and spread less during healing. Incisions that cross the lines widely tend to widen and remain visible. The surgeon therefore marks the lines before cutting and aligns every elective incision with them.",
+   "vis": {
+    "cols": [
+     "RSTL",
+     "Rule"
+    ],
+    "kind": "table",
+    "rows": [
+     [
+      "Direction",
+      "Perpendicular to underlying mimetic muscle contracture vectors"
+     ],
+     [
+      "Incisions",
+      "Parallel relaxed skin tension lines to avoid spreading"
+     ]
+    ]
+   }
+  },
+  {
+   "say": "The facial nerve passes deep to the SMAS within the cheek. The layer protects the trunk during facelift dissection. Branches emerge and supply mimetic muscles from their deep surface. The wrong dissection plane causes weakness of facial expression.",
+   "tx": "The **facial nerve** travels **deep to the SMAS** within the cheek, where the layer protects the trunk during dissection. Branches then emerge and supply the **mimetic muscles** from their deep surface. The superficial musculoaponeurotic system therefore forms the key surgical plane in facelift surgery. Dissection in the wrong plane risks weakness of facial expression.",
+   "vis": {
+    "alt": "Diagram illustrating surgical approaches for rhinoplasty (osteotomies, tip sutures), blepharoplasty (skin, fat pads), and facelift (SMAS vectors, platysma).",
+    "ar": 1.8349,
+    "caption": "Key surgical techniques for facial aesthetic procedures",
+    "kind": "image",
+    "src": "v1/lessons/media/spl-craniofacial-aesthetic-fig1.webp"
+   }
+  },
+  {
+   "say": "Three mimetic muscles break the usual deep surface rule. The mentalis receives its supply on the superficial surface. The levator anguli oris and the buccinator have this exception in common. Every other mimetic muscle has its supply from the deep surface. This reversal is a favourite viva question for examiners.",
+   "tx": "Only three mimetic muscles receive their nerve supply on the **superficial surface**, which breaks the usual deep surface rule. They are the **mentalis**, the **levator anguli oris**, and the **buccinator**. Every other mimetic muscle receives its branch from the deep surface. This exception is a favourite viva question because it reverses the general pattern.",
+   "vis": {
+    "cols": [
+     "Superficial trio",
+     "Action"
+    ],
+    "kind": "table",
+    "rows": [
+     [
+      "Mentalis",
+      "Chin pouting"
+     ],
+     [
+      "Levator anguli oris",
+      "Mouth corner lifting"
+     ],
+     [
+      "Buccinator",
+      "Cheek trumpeting"
+     ]
+    ]
+   }
+  },
+  {
+   "say": "The frontal branch crosses the zygomatic arch midway along the Pitanguy line. The line runs from the tragus toward the lateral canthus region. The branch runs inside temporoparietal fascia at the arch. Careless dissection causes branch injury and loss of brow elevation.",
+   "tx": "The **frontal branch** of the facial nerve crosses the **zygomatic arch** midway along the **Pitanguy line**, which joins the tragus to a point beyond the lateral canthus. At the arch the branch runs inside the temporoparietal fascia and remains vulnerable. Brow and forehead dissection therefore stays in a safe plane near this line. Injury silences forehead movement and brow elevation.",
+   "vis": {
+    "alt": "Facial nerve trunk with branches fanning over mimetic muscles, showing frontal branch territory toward the brow and forehead.",
+    "ar": 1.3333,
+    "caption": "Facial nerve branches over mimetic muscles. Pitanguy line is in the text, not on the drawing (StewardMD).",
+    "kind": "image",
+    "src": "v1/kb/media/facial-nerve-disorders-fig1.webp"
+   }
+  },
+  {
+   "say": "The marginal mandibular nerve runs superficial to the facial vessels. The nerve passes below the mandibular border near the angle. This dip exposes it during submandibular and neck dissection. Injury causes weak lower lip depression and an uneven smile.",
+   "tx": "The **marginal mandibular nerve** runs **superficial to the facial vessels** at the mandibular angle, where neck dissection exposes it. The nerve may dip up to **one to two centimetres below** the inferior mandibular border. This dip places it inside the field during submandibular and neck surgery. Injury weakens lower lip depression and distorts the smile.",
+   "vis": {
+    "cols": [
+     "Marginal mandibular",
+     "Course"
+    ],
+    "kind": "table",
+    "rows": [
+     [
+      "Vessels",
+      "Superficial to facial vessels at the mandibular angle"
+     ],
+     [
+      "Dip",
+      "Up to 1 to 2 cm below the inferior mandibular border"
+     ],
+     [
+      "Risk",
+      "Submandibular and neck dissection injury"
+     ]
+    ]
+   }
+  },
+  {
+   "say": "The nose divides into subunits for reconstruction planning. The dorsum, tip, and columella form the central subunits. Paired sidewalls, alar lobules, and soft tissue triangles complete the map. Scars hide best along subunit seams after reconstruction. Whole subunit replacement usually looks better than patching.",
+   "tx": "The nose divides into **nasal subunits**, with the **dorsum, tip, and columella** placed centrally. Paired sidewalls, paired alar lobules, and paired soft tissue triangles complete the map laterally. Reconstruction respects these subunits because scars hide best along subunit seams. Replacing a whole subunit usually looks better than patching part of one subunit.",
+   "vis": {
+    "cols": [
+     "Nasal subunits",
+     "Parts"
+    ],
+    "kind": "table",
+    "rows": [
+     [
+      "Midline",
+      "Dorsum, tip, columella"
+     ],
+     [
+      "Paired",
+      "Sidewalls, alar lobules, soft tissue triangles"
+     ]
+    ]
+   }
+  },
+  {
+   "say": "A defect beyond half a subunit needs whole subunit reconstruction. The surgeon excises the remaining skin of that subunit. The team reconstructs the entire subunit as one piece. A partial patch shows borders and betrays the repair. Whole unit rebuilding gives superior camouflage afterward.",
+   "tx": "When a nasal defect involves **more than fifty percent** of one subunit, the surgeon excises the remaining skin of that subunit. The team then reconstructs the **entire subunit** as one aesthetic piece. A partial patch shows borders inside the subunit and betrays the repair. The **fifty percent rule** therefore converts a patch problem into a cleaner whole unit rebuild.",
+   "vis": {
+    "cols": [
+     "50% rule",
+     "Action"
+    ],
+    "kind": "table",
+    "rows": [
+     [
+      "Trigger",
+      "Nasal defect greater than 50% of a subunit"
+     ],
+     [
+      "Move",
+      "Excise remaining subunit skin"
+     ],
+     [
+      "Rebuild",
+      "Reconstruct the entire nasal subunit"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Scars hide along aesthetic unit boundaries and parallel to relaxed skin tension lines, which run perpendicular to mimetic muscle pull. Only mentalis, levator anguli oris and buccinator receive facial nerve supply superficially. The frontal branch crosses the zygomatic arch on the Pitanguy line, and nasal defects over half a subunit need whole subunit reconstruction.",
+   "say": "High-yield for the exam: Scars hide along aesthetic unit boundaries and parallel to relaxed skin tension lines, which run perpendicular to mimetic muscle pull. Only mentalis, levator anguli oris and buccinator receive facial nerve supply superficially. The frontal branch crosses the zygomatic arch on the Pitanguy line, and nasal defects over half a subunit need whole subunit reconstruction.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Aesthetic units",
+      "Forehead, eye brow, nose, cheek, lip, chin"
+     ],
+     [
+      "Scar rule",
+      "Hide junctions along unit boundaries"
+     ],
+     [
+      "RSTL direction",
+      "Perpendicular to mimetic muscle vectors"
+     ],
+     [
+      "Incision rule",
+      "Parallel to relaxed skin tension lines"
+     ],
+     [
+      "Facial nerve plane",
+      "Deep to SMAS in cheek"
+     ],
+     [
+      "Superficial supply trio",
+      "Mentalis, levator anguli oris, buccinator"
+     ],
+     [
+      "Pitanguy line",
+      "Tragus beyond lateral canthus, frontal branch"
+     ],
+     [
+      "Marginal mandibular dip",
+      "1 to 2 cm below mandibular border"
+     ]
+    ]
+   }
+  }
  ],
- "gen": "AI",
- "run": "books2-plas1",
- "model": "muse-wonder (local authoring, no external API)",
- "checks": {
-  "shape": true,
-  "numbers": true,
-  "drugs": true,
-  "verbatim": true,
-  "dashes": true,
-  "verify": true,
-  "redone": 0,
-  "dropped": 0,
-  "kbWords": 0,
-  "itemN": 10
- }
+ "subject": "ss-plastic-surgery",
+ "title": "Facial Aesthetic Units and Aesthetic Surgery Principles",
+ "v": 1
 }

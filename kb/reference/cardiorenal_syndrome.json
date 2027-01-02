@@ -1,0 +1,202 @@
+{
+  "id": "cardiorenal_syndrome",
+  "name": "Cardiorenal syndrome",
+  "hyTerms": [
+    "Creatinine, eGFR, electrolytes and urine protein",
+    "BNP or NT-proBNP and troponin",
+    "Congestion on examination",
+    "Cystatin C",
+    "Heart failure alone",
+    "Kidney disease alone",
+    "Whole-body illness such as sepsis",
+    "Find the type and treat the first cause",
+    "Clear congestion",
+    "ACE inhibitor or ARB",
+    "SGLT2 inhibitor"
+  ],
+  "aliases": [
+    "CRS heart and kidney",
+    "heart failure with kidney failure"
+  ],
+  "class": "non_infective",
+  "system": "Cardiovascular / Renal",
+  "specialty": "Cardiology / Nephrology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Zhao BR, et al. Cardiorenal syndrome. Acta Pharmacologica Sinica, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Failure of the heart or the kidney harms the other organ",
+      "Seen in about a third of admissions with worsening heart failure",
+      "Types 1 and 2 start in the heart (sudden or long-lasting), 3 and 4 in the kidney, and type 5 is a whole-body illness such as sepsis",
+      "Congestion of the veins matters as much as poor forward flow",
+      "Leaving hospital still congested predicts early return or death"
+    ],
+    "pathophysiology": "High venous pressure, low forward flow and salt-retaining hormones damage both organs. Inflammation and scarring then keep it going.",
+    "additionalDifferentials": [
+      "Heart failure alone",
+      "Kidney disease alone",
+      "Whole-body illness such as sepsis: Counts as type 5"
+    ],
+    "additionalInvestigations": [
+      "Creatinine, eGFR, electrolytes and urine protein: Kidney damage; repeat often",
+      "BNP or NT-proBNP and troponin: Heart strain",
+      "Congestion on examination: Still present at discharge predicts a poor outcome",
+      "Cystatin C: Another measure of kidney function"
+    ],
+    "redFlags": [
+      "Rising creatinine with worsening heart failure",
+      "Congestion that does not clear"
+    ],
+    "prognosis": "Serious: both illness and death rates are high. No single treatment has been proved for all types.",
+    "pitfalls": [
+      "Discharge while still congested",
+      "Treating one organ and forgetting the other"
+    ],
+    "management": [
+      "Find the type and treat the first cause: Heart, kidney or whole-body illness",
+      "Clear congestion: Before discharge",
+      "ACE inhibitor or ARB: Lack of it was linked with more deaths in hospital in one study",
+      "SGLT2 inhibitor: Dapagliflozin or empagliflozin"
+    ],
+    "references": [
+      "Zhao BR, et al. Cardiorenal syndrome. Acta Pharmacologica Sinica, 2025. https://pmc.ncbi.nlm.nih.gov/articles/PMC12098865"
+    ],
+    "crossLinks": [
+      "ckd",
+      "heart_failure"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Zhao BR, et al. Cardiorenal syndrome. Acta Pharmacologica Sinica, 2025",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12098865"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "cardiorenal_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Creatinine, eGFR, electrolytes and urine protein",
+          "cells": [
+            {
+              "text": "Kidney damage; repeat often"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "BNP or NT-proBNP and troponin",
+          "cells": [
+            {
+              "text": "Heart strain"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Congestion on examination",
+          "cells": [
+            {
+              "text": "Still present at discharge predicts a poor outcome"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cystatin C",
+          "cells": [
+            {
+              "text": "Another measure of kidney function"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "cardiorenal_syndrome-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Whole-body illness such as sepsis",
+          "cells": [
+            {
+              "text": "Counts as type 5"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "cardiorenal_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Find the type and treat the first cause",
+          "cells": [
+            {
+              "text": "Heart, kidney or whole-body illness"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Clear congestion",
+          "cells": [
+            {
+              "text": "Before discharge"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "ACE inhibitor or ARB",
+          "cells": [
+            {
+              "text": "Lack of it was linked with more deaths in hospital in one study"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "SGLT2 inhibitor",
+          "cells": [
+            {
+              "text": "Dapagliflozin or empagliflozin"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

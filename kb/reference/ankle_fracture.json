@@ -1,0 +1,172 @@
+{
+  "id": "ankle_fracture",
+  "name": "Ankle fracture",
+  "hyTerms": [
+    "Ottawa ankle rules",
+    "Radiographs: front, side and mortise views",
+    "Stress radiograph",
+    "Radiograph of the knee",
+    "Lifting the foot",
+    "Ankle sprain",
+    "Foot fracture",
+    "Achilles tendon rupture",
+    "Walking boot or cast",
+    "Operation with plates and screws"
+  ],
+  "aliases": [
+    "malleolar fracture",
+    "bimalleolar fracture"
+  ],
+  "class": "non_infective",
+  "system": "Orthopaedics / Trauma",
+  "specialty": "Orthopaedics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Campagne D. Ankle fractures. Merck Manual Professional, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Usually from turning the foot inwards while running or jumping",
+      "The Ottawa rules decide who needs a radiograph",
+      "The ankle is a ring: a break in one place often means a torn ligament in another",
+      "Two or more injured parts make it unstable",
+      "Always examine the knee and upper fibula to find a Maisonneuve fracture"
+    ],
+    "pathophysiology": "The two malleoli and the ligaments hold the talus in place. Twisting breaks bone, ligament or both.",
+    "additionalDifferentials": [
+      "Ankle sprain",
+      "Foot fracture",
+      "Achilles tendon rupture"
+    ],
+    "additionalInvestigations": [
+      "Ottawa ankle rules: Radiograph if over 55, unable to take 4 steps, or bone tenderness over the back edge or tip of a malleolus",
+      "Radiographs: front, side and mortise views: Shows the break and joint spacing",
+      "Stress radiograph: Single fibula fracture, to find a hidden ligament tear",
+      "Radiograph of the knee: If an upper fibula fracture is possible",
+      "Lifting the foot: Weak if the peroneal nerve is injured"
+    ],
+    "redFlags": [
+      "Both malleoli broken: probably unstable",
+      "High fibula fracture",
+      "Weak lifting of the foot"
+    ],
+    "prognosis": "Usually good if stable and well lined up. Poor position leads to arthritis.",
+    "pitfalls": [
+      "Missing a high fibula fracture",
+      "Treating an unstable fracture in a boot"
+    ],
+    "management": [
+      "Walking boot or cast: Stable fracture",
+      "Operation with plates and screws: Often needed if unstable, and always for a Maisonneuve fracture"
+    ],
+    "references": [
+      "Campagne D. Ankle fractures. Merck Manual Professional, 2026. https://www.merckmanuals.com/professional/injuries-poisoning/fractures/ankle-fractures"
+    ],
+    "crossLinks": [
+      "maisonneuve_fracture",
+      "high_ankle_sprain"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Campagne D. Ankle fractures. Merck Manual Professional, 2026",
+      "kind": "web",
+      "url": "https://www.merckmanuals.com/professional/injuries-poisoning/fractures/ankle-fractures"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "ankle_fracture-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Ottawa ankle rules",
+          "cells": [
+            {
+              "text": "Radiograph if over 55, unable to take 4 steps, or bone tenderness over the back edge or tip of a malleolus"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Radiographs: front, side and mortise views",
+          "cells": [
+            {
+              "text": "Shows the break and joint spacing"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Stress radiograph",
+          "cells": [
+            {
+              "text": "Single fibula fracture, to find a hidden ligament tear"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Radiograph of the knee",
+          "cells": [
+            {
+              "text": "If an upper fibula fracture is possible"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Lifting the foot",
+          "cells": [
+            {
+              "text": "Weak if the peroneal nerve is injured"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "ankle_fracture-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Walking boot or cast",
+          "cells": [
+            {
+              "text": "Stable fracture"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Operation with plates and screws",
+          "cells": [
+            {
+              "text": "Often needed if unstable, and always for a Maisonneuve fracture"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

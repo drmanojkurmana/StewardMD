@@ -1,6 +1,7 @@
 {
   "id": "vocal_cord_dysfunction",
   "name": "Vocal cord dysfunction",
+  "hyTerms": ["inducible laryngeal obstruction","paradoxical closure of the vocal folds","Laryngeal hyperresponsiveness","transiently narrowing the glottic airway","inspiratory symptoms","does not respond to bronchodilators","difficulty getting air in","throat tightness","inspiratory noise localised to the neck","misdiagnosed as refractory asthma","paradoxical adduction","diagnostic gold standard","Speech and language therapy","breathing retraining","laryngeal control techniques","Stridor with hypoxia","Suspected anaphylaxis","fixed structural airway lesion","truncation of the inspiratory flow-volume loop","Flexible laryngoscopy","Exercise-induced bronchoconstriction","Anaphylaxis with laryngeal oedema","Bilateral vocal cord palsy","rescue breathing manoeuvres","Botulinum toxin injection","postnasal drip","airborne irritants","psychological stress"],
   "aliases": [
     "paradoxical vocal fold motion",
     "inducible laryngeal obstruction"
@@ -103,6 +104,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of vocal cord dysfunction."
+    },
+    {
+      "id": "vocal_cord_dysfunction-vocal-cord-dysfunction-inducible-laryngeal-obstruction-ilo-total-management-ers-els-accp",
+      "title": "Vocal Cord Dysfunction (Inducible Laryngeal Obstruction / ILO) Total Management (ERS / ELS / ACCP)",
+      "page": "/kb/pathways/vocal-cord-dysfunction-inducible-laryngeal-obstruction-ilo-total-management-ers-els-accp.html"
     }
   ],
   "tables": [
@@ -369,6 +375,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "vocal-cord-dysfunction-fig1",
+      "type": "image",
+      "title": "Vocal Cord Dysfunction Laryngoscopy",
+      "src": "v1/kb/media/vocal-cord-dysfunction-fig1.webp",
+      "alt": "Laryngoscopic illustration of vocal cord dysfunction during inspiration showing paradoxical adduction of the anterior vocal cords while preserving a posterior glottic chink between the arytenoid cartilages.",
+      "caption": "Laryngoscopic view showing paradoxical adduction of vocal cords with posterior glottic chink. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

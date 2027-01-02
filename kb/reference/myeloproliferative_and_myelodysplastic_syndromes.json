@@ -1,6 +1,7 @@
 {
  "id": "myeloproliferative_and_myelodysplastic_syndromes",
  "name": "Myeloproliferative Neoplasms and Myelodysplastic Syndromes",
+ "hyTerms": ["JAK STAT signalling","JAK2","CALR","MPL mutations","fibrosis","blast transformation","maturation arrest","intramedullary apoptosis","Low erythropoietin","polycythaemia vera","high EPO","Teardrop dacrocytes","leukoerythroblastic film","dry tap","myelofibrosis","Aquagenic itch","Budd Chiari thrombosis","5q deletion MDS","lenalidomide","reticulin grading","cytogenetics","BCR ABL1","basophilia","erythrocytosis"],
  "aliases": [
   "Polycythaemia vera",
   "Essential thrombocythaemia",
@@ -45,6 +46,13 @@
    "alt": "Peripheral blood smear micrograph showing teardrop-shaped red blood cells (dacrocytes) and immature white and red blood cells, characteristic of myelofibrosis.",
    "caption": "Teardrop dacrocytes and leukoerythroblastic film in myelofibrosis. Illustration: StewardMD original.",
    "ar": 1.8349
+  }
+ ],
+ "algorithms": [
+  {
+   "id": "myeloproliferative_and_myelodysplastic_syndromes-mds-mpn-pv-et-mf-total-management-decision-tree",
+   "title": "MDS & MPN (PV, ET, MF) Total Management Decision Tree",
+   "page": "/kb/pathways/mds-mpn-pv-et-mf-total-management-decision-tree.html"
   }
  ]
 }

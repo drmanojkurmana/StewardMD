@@ -1,6 +1,7 @@
 {
   "id": "vertebral_osteomyelitis",
   "name": "Vertebral osteomyelitis",
+  "hyTerms": ["haematogenous spread","end-plate region","spondylodiscitis","epidural abscesses","vertebral collapse","lumbar spine most commonly affected","worse at night","bacteraemia","Staphylococcus aureus","Pott's disease","Mycobacterium tuberculosis","injecting drug use","indwelling vascular catheters","MRI with contrast","blood cultures","image-guided biopsy","infective endocarditis","ESR and CRP","Echocardiography","Tuberculous spondylitis","Modic degenerative end-plate changes","targeted prolonged antibiotic therapy","antistaphylococcal cover","multidrug antituberculous regimen","surgical decompression and stabilisation","spinal instability","bladder or bowel dysfunction","cauda equina compression","glycaemic control in diabetes"],
   "aliases": [
     "spinal osteomyelitis",
     "spondylodiscitis",
@@ -112,6 +113,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of vertebral osteomyelitis."
+    },
+    {
+      "id": "vertebral_osteomyelitis-vertebral-osteomyelitis-pyogenic-spondylodiscitis-pott-spine-total-management-idsa-aaos-nass-ntep-india",
+      "title": "Vertebral Osteomyelitis (Pyogenic Spondylodiscitis & Pott Spine) Total Management (IDSA / AAOS / NASS / NTEP India)",
+      "page": "/kb/pathways/vertebral-osteomyelitis-pyogenic-spondylodiscitis-pott-spine-total-management-idsa-aaos-nass-ntep-india.html"
     }
   ],
   "tables": [
@@ -436,6 +442,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "vertebral-osteomyelitis-fig1",
+      "type": "image",
+      "title": "Vertebral Osteomyelitis and Discitis",
+      "src": "v1/kb/media/vertebral-osteomyelitis-fig1.webp",
+      "alt": "Medical illustration and sagittal spinal MRI demonstrating vertebral osteomyelitis and discitis with bony endplate destruction, intervertebral disc collapse, and an epidural abscess causing spinal cord compression.",
+      "caption": "Spine model and sagittal MRI showing discitis-osteomyelitis, endplate destruction, and epidural abscess. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

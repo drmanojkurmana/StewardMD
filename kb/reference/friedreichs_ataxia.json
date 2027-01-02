@@ -1,6 +1,7 @@
 {
   "id": "friedreichs_ataxia",
   "name": "Friedreich's ataxia",
+  "hyTerms": ["GAA repeat expansion","FXN gene","frataxin","iron-sulphur cluster assembly","most common inherited ataxia","autosomal recessive","gait and limb ataxia","areflexia","extensor plantar responses","proprioception","vibration sense","Dysarthria","nystagmus","hypertrophic cardiomyopathy","Diabetes mellitus","scoliosis","pes cavus","omaveloxolone","Nrf2-pathway activator","Echocardiography","HbA1c","sensory axonal neuropathy"],
   "aliases": [
     "Friedreich ataxia",
     "FRDA",
@@ -107,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of friedreich's ataxia."
+    },
+    {
+      "id": "friedreichs_ataxia-friedreich-ataxia-frda-total-management-aan-ean-fara-2022-2025",
+      "title": "Friedreich Ataxia (FRDA) Total Management (AAN / EAN / FARA 2022–2025)",
+      "page": "/kb/pathways/friedreich-ataxia-frda-total-management-aan-ean-fara-2022-2025.html"
     }
   ],
   "tables": [
@@ -154,16 +160,6 @@
       "id": "c1",
       "label": "Harrison's Principles of Internal Medicine / Bradley's Neurology in Clinical Practice",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 24-2",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 61-6",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -911,6 +907,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "friedreichs-ataxia-fig1",
+      "type": "image",
+      "title": "Friedreich's Ataxia Features",
+      "src": "v1/kb/media/friedreichs-ataxia-fig1.webp",
+      "alt": "Diagram of a human figure with arrows pointing to affected areas: brain (nystagmus), spinal cord (dorsal column degeneration), heart (hypertrophic cardiomyopathy), spine (scoliosis), feet (pes cavus), and legs (areflexia, gait/limb ataxia).",
+      "caption": "Key neurological and systemic manifestations of Friedreich's ataxia. Illustration: StewardMD original.",
+      "ar": 1.8349
     }
   ]
 }

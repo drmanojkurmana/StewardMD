@@ -1,0 +1,188 @@
+{
+  "id": "earwax_impaction",
+  "name": "Earwax impaction (cerumen impaction)",
+  "hyTerms": [
+    "Otoscopy",
+    "History before removal",
+    "Recheck symptoms after removal",
+    "Otitis externa",
+    "Foreign body",
+    "Cholesteatoma",
+    "Sudden sensorineural hearing loss",
+    "Leave it alone",
+    "Softening drops",
+    "Irrigation",
+    "Manual removal or suction",
+    "Prevention"
+  ],
+  "aliases": [
+    "cerumen impaction",
+    "ear wax",
+    "impacted wax"
+  ],
+  "class": "non_infective",
+  "system": "Ear, nose and throat",
+  "specialty": "ENT / General Practice",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Hauk L. Cerumen impaction: an updated guideline from the AAO-HNSF. American Family Physician, 2017",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Wax that blocks the view of the eardrum or causes hearing loss, fullness, itch, pain or ringing",
+      "More common in young children, older people, hearing aid users and people with learning or memory problems",
+      "Treat only if there are symptoms or the eardrum must be seen",
+      "Drops, irrigation and manual removal all work; none is clearly best",
+      "Cotton buds push wax deeper"
+    ],
+    "pathophysiology": "The ear normally cleans itself. Hearing aids disturb this, and cotton buds push wax inwards.",
+    "additionalDifferentials": [
+      "Otitis externa",
+      "Foreign body",
+      "Cholesteatoma",
+      "Sudden sensorineural hearing loss"
+    ],
+    "additionalInvestigations": [
+      "Otoscopy: Shows wax; repeat after removal",
+      "History before removal: Perforation, narrow canal, blood thinners, diabetes, weak immunity and past radiotherapy",
+      "Recheck symptoms after removal: Lasting hearing loss needs another explanation"
+    ],
+    "redFlags": [
+      "Known perforated eardrum",
+      "Pain, bleeding or dizziness after removal",
+      "Hearing loss that remains once the canal is clear"
+    ],
+    "prognosis": "Good. It may clear without treatment, and can come back.",
+    "pitfalls": [
+      "Blaming hearing loss on wax without rechecking after removal",
+      "Not asking about a perforated drum before removal",
+      "Ear candles, which are unproven and carry risk"
+    ],
+    "management": [
+      "Leave it alone: If there are no symptoms",
+      "Softening drops: Water, saline or commercial drops",
+      "Irrigation: If the drum is intact and risk is low",
+      "Manual removal or suction: By a trained clinician",
+      "Prevention: No cotton buds; regular checks for hearing aid users"
+    ],
+    "references": [
+      "Hauk L. Cerumen impaction: an updated guideline from the AAO-HNSF. American Family Physician, 2017. https://www.aafp.org/pubs/afp/issues/2017/0815/p263.html"
+    ],
+    "crossLinks": [
+      "otitis_externa",
+      "cholesteatoma",
+      "sudden_sensorineural_hearing_loss"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Hauk L. Cerumen impaction: an updated guideline from the AAO-HNSF. American Family Physician, 2017",
+      "kind": "web",
+      "url": "https://www.aafp.org/pubs/afp/issues/2017/0815/p263.html"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "earwax_impaction-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Otoscopy",
+          "cells": [
+            {
+              "text": "Shows wax; repeat after removal"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "History before removal",
+          "cells": [
+            {
+              "text": "Perforation, narrow canal, blood thinners, diabetes, weak immunity and past radiotherapy"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Recheck symptoms after removal",
+          "cells": [
+            {
+              "text": "Lasting hearing loss needs another explanation"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "earwax_impaction-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Leave it alone",
+          "cells": [
+            {
+              "text": "If there are no symptoms"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Softening drops",
+          "cells": [
+            {
+              "text": "Water, saline or commercial drops"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Irrigation",
+          "cells": [
+            {
+              "text": "If the drum is intact and risk is low"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Manual removal or suction",
+          "cells": [
+            {
+              "text": "By a trained clinician"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Prevention",
+          "cells": [
+            {
+              "text": "No cotton buds; regular checks for hearing aid users"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

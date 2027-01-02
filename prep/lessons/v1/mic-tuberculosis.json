@@ -3,7 +3,7 @@
  "module": "mic-tuberculosis",
  "subject": "microbiology",
  "title": "Mycobacterium tuberculosis: Identification, Diagnosis and Drug Resistance",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "**Mycobacterium tuberculosis** is a non-spore-forming, non-motile, slender aerobic rod. It is poorly stained by Gram stain but holds the **carbol fuchsin** dye on Ziehl-Neelsen staining, so it is called an **acid-fast bacillus**. Acid fastness comes from its waxy mycolic acid-rich cell wall, which resists decolourisation by acid alcohol.",
@@ -74,6 +74,17 @@
    }
   },
   {
+   "tx": "The cutaway shows glowing points on the bacterial chromosome labelled **chromosomal resistance**. One arrow marks **rpoB** change blocking rifampicin action on RNA polymerase. Lower arrows mark **katG** and inhA changes blocking isoniazid. Combined isoniazid plus rifampicin resistance defines multidrug resistant disease, with wider resistance marking extensively drug resistant disease.",
+   "say": "The image shows a tuberculosis bacillus cut open to reveal glowing mutation points on its chromosome. One marker shows rpoB change that blocks rifampicin by altering RNA polymerase. Other markers show katG and inhA changes that block isoniazid. Resistance to at least those two drugs defines multidrug resistant disease, while added resistance to further second line agents defines extensively drug resistant disease.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/mic-tuberculosis-gen1.webp",
+    "alt": "The image shows mutation points on the tuberculosis chromosome blocking rifampicin and isoniazid.",
+    "caption": "Chromosomal changes behind multidrug resistant disease. Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "For suspected MDR-TB, the sequence is rapid molecular testing for rifampicin resistance at diagnosis, then line-probe assays and phenotypic susceptibility testing to define the pattern. The regimen is then tailored to these results and referred to a specialist drug-resistant TB service. **Malabsorption** and non-adherence can mimic resistance, so they must be excluded.",
    "say": "For suspected MDR TB, the sequence is rapid molecular testing for rifampicin resistance at diagnosis, then line probe assays and phenotypic susceptibility testing to define the pattern. The regimen is then tailored to these results and referred to a specialist drug resistant TB service. Malabsorption and non adherence can mimic resistance, so they must be excluded.",
    "vis": {
@@ -108,6 +119,51 @@
      [
       "c",
       "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: **Mycobacterium tuberculosis** is acid fast because its mycolic acid wall holds carbol fuchsin after acid alcohol. A direct smear needs at least 10,000 bacilli per ml. Lowenstein Jensen culture is the gold standard but takes 3 to 6 weeks. Malachite green suppresses other bacteria. Glycerol favours tuberculosis. Pyruvate without glycerol favours bovis. CBNAAT finds DNA and rifampicin resistance, the rpoB change, in about 90 minutes. **MDR-TB** resists at least isoniazid and rifampicin. XDR-TB also resists a fluoroquinolone and one injectable second line drug.",
+   "say": "High-yield for the exam: Mycobacterium tuberculosis is acid fast because its mycolic acid wall holds carbol fuchsin after acid alcohol. A direct smear needs at least 10,000 bacilli per ml. Lowenstein Jensen culture is the gold standard but takes 3 to 6 weeks. Malachite green suppresses other bacteria. Glycerol favours tuberculosis. Pyruvate without glycerol favours bovis. CBNAAT finds DNA and rifampicin resistance, the rpoB change, in about 90 minutes. MDR-TB resists at least isoniazid and rifampicin. XDR-TB also resists a fluoroquinolone and one injectable second line drug.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Stain result",
+      "Acid fast with carbol fuchsin"
+     ],
+     [
+      "Wall reason",
+      "Mycolic acid resists acid alcohol"
+     ],
+     [
+      "Smear threshold",
+      "At least 10,000 bacilli per ml"
+     ],
+     [
+      "Gold standard",
+      "LJ culture, 3 to 6 weeks"
+     ],
+     [
+      "Selective agent",
+      "Malachite green"
+     ],
+     [
+      "Bovis preference",
+      "Pyruvate without glycerol"
+     ],
+     [
+      "Rapid test",
+      "CBNAAT, rpoB, about 90 minutes"
+     ],
+     [
+      "MDR-TB",
+      "Isoniazid and rifampicin resistance"
      ]
     ]
    }

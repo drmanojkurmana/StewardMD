@@ -8,6 +8,7 @@ import { getRemoteConfig } from "../_remoteconfig.js";
 export async function onRequestGet({ env }) {
   var cfg;
   try { cfg = await getRemoteConfig(usageKv(env)); } catch (e) { cfg = { minBuild: null, maintenance: { on: false }, banners: [], flags: {} }; }
+  delete cfg.ts; // boot-needed only: minBuild/upgrade/maintenance/banners/flags (pre-auth by design)
   return new Response(JSON.stringify(cfg), {
     status: 200,
     headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=60, s-maxage=60" },

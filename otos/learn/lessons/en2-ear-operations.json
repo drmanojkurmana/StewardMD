@@ -1,0 +1,266 @@
+{
+  "id": "en2-ear-operations",
+  "unit": "en2",
+  "level": "mbbs",
+  "minutes": 7,
+  "review": {
+    "status": "ai_drafted",
+    "verify": [
+      "Safe myringotomy quadrants (anteroinferior or posteroinferior, avoiding posterosuperior ossicles) per StatPearls NBK565858",
+      "Tympanoplasty graft materials (temporalis fascia, cartilage/perichondrium) and dry-ear requirement >=3 months per kb/clinical-protocols/chronic-suppurative-otitis-media.json",
+      "Cortical vs canal-wall-down mastoidectomy overview aligned with resident lesson enr1-mastoid-surgery"
+    ]
+  },
+  "competencies": [
+    "EN4.10",
+    "EN4.11"
+  ],
+  "title": {
+    "en": "Myringotomy, tympanoplasty and mastoidectomy: indications and steps",
+    "hi": "मायरिंगोटॉमी, टिम्पैनोप्लास्टी और मैस्टॉइडेक्टॉमी: संकेत और चरण"
+  },
+  "idea": {
+    "en": "Three core ear operations work at increasing depth: myringotomy vents the middle ear through the drum, tympanoplasty closes a dry perforation and restores ossicles, and mastoidectomy clears coalescent infection or cholesteatoma from the temporal bone. The resident mastoid lesson covers surgical landmarks in detail.",
+    "hi": "तीन मुख्य कान ऑपरेशन बढ़ती गहराई में काम करते हैं: मायरिंगोटॉमी पर्दे से हवा-निकास खोलती है, टिम्पैनोप्लास्टी सूखा छिद्र बंद कर अस्थिकाएँ ठीक करती है, और मैस्टॉइडेक्टॉमी टेम्पोरल बोन से कोलेसेंट संक्रमण या कोलेस्टियाटोमा निकालती है। विस्तृत सर्जरी चिह्न रेज़िडेंट पाठ में हैं।"
+  },
+  "see": {
+    "img": "learn/media/en2-ear-operations.webp",
+    "w": 960,
+    "h": 720,
+    "alt": {
+      "en": "Microscopic view down a dark metal ear speculum showing a right tympanic membrane with no blood. The pale malleus handle runs from upper right down and back to the central umbo. A small sky-blue grommet sits in the front lower quadrant (viewer's lower right), the safe back lower quadrant is smooth on the viewer's lower left, and a faint incus shadow lies behind the translucent back upper quadrant on the viewer's upper left.",
+      "hi": "धातु के ऑरल स्पेकुलम (aural speculum) से माइक्रोस्कोप का दृश्य जिसमें बिना खून वाला दायाँ कान का पर्दा (tympanic membrane) दिख रहा है। हल्का मैलियस हैंडल (malleus handle) ऊपर-दाईं ओर से नीचे-पीछे बीच के अम्बो (umbo) तक जाता है। छोटा नीला ग्रोमेट (grommet) आगे-नीचे चौथाई (दर्शक के नीचे-दाएँ) में बैठा है, सुरक्षित पीछे-नीचे चौथाई नीचे-बाएँ साफ़ है, और पीछे-ऊपर चौथाई में पर्दे के पीछे इंकस (incus) की हल्की छाया दिखती है।"
+    },
+    "caption": {
+      "en": "Right eardrum through an ear speculum under the microscope: grommet in the safe front lower quadrant, with the ossicle shadow behind the danger back upper quadrant.",
+      "hi": "माइक्रोस्कोप और स्पेकुलम से दायाँ कान का पर्दा: सुरक्षित आगे-नीचे चौथाई में ग्रोमेट, जबकि खतरनाक पीछे-ऊपर चौथाई के पीछे अस्थिका की छाया है।"
+    },
+    "credit": "StewardMD original",
+    "hotspots": [
+      {
+        "x": 0.57,
+        "y": 0.62,
+        "label": {
+          "en": "Grommet",
+          "hi": "ग्रोमेट (grommet)"
+        },
+        "note": {
+          "en": "Small ventilation tube seated in the front lower (anteroinferior) quadrant to aerate the middle ear with no bleeding.",
+          "hi": "मध्य कान में हवा पहुँचाने के लिए आगे-नीचे (anteroinferior) चौथाई में बिना खून के बैठाई गई छोटी वेंटिलेशन ट्यूब।"
+        }
+      },
+      {
+        "x": 0.54,
+        "y": 0.42,
+        "label": {
+          "en": "Malleus handle",
+          "hi": "मैलियस हैंडल (malleus handle)"
+        },
+        "note": {
+          "en": "Runs downward and backward from the lateral process at 1 o'clock in a right ear, dividing anterior from posterior quadrants.",
+          "hi": "दाएँ कान में 1 बजे स्थित पार्श्व उभार से नीचे-पीछे की ओर जाता है और आगे व पीछे के हिस्सों को बाँटता है।"
+        }
+      },
+      {
+        "x": 0.5,
+        "y": 0.51,
+        "label": {
+          "en": "Umbo",
+          "hi": "अम्बो (umbo)"
+        },
+        "note": {
+          "en": "Slightly indrawn central tip of the malleus handle; avoid incising directly over it during myringotomy.",
+          "hi": "मैलियस हैंडल का हल्का अंदर धँसा केंद्रीय सिरा; मायरिंगोटॉमी के समय इस पर सीधे चीरा न लगाएँ।"
+        }
+      },
+      {
+        "x": 0.41,
+        "y": 0.62,
+        "label": {
+          "en": "Safe back lower quadrant",
+          "hi": "सुरक्षित पीछे-नीचे चौथाई"
+        },
+        "note": {
+          "en": "Posteroinferior quadrant lies clear of the ossicular chain and is also safe for myringotomy when needed.",
+          "hi": "पोस्टीरोइन्फ़ीरियर चौथाई अस्थिका श्रृंखला से दूर रहता है और ज़रूरत पड़ने पर मायरिंगोटॉमी के लिए सुरक्षित है।"
+        }
+      },
+      {
+        "x": 0.43,
+        "y": 0.37,
+        "label": {
+          "en": "Danger back upper quadrant",
+          "hi": "खतरनाक पीछे-ऊपर चौथाई"
+        },
+        "note": {
+          "en": "Posterosuperior quadrant hides the incudostapedial joint, stapes and chorda tympani behind the drum; never incise here.",
+          "hi": "पोस्टीरोसुपीरियर चौथाई के पीछे इंकस-स्टेपीज़ जोड़, स्टेपीज़ और कॉर्डा टिम्पैनी होते हैं; यहाँ चीरा कभी न लगाएँ।"
+        }
+      }
+    ]
+  },
+  "why": {
+    "steps": [
+      {
+        "en": "Myringotomy makes a controlled small incision in the tympanic membrane, often combined with inserting a grommet (ventilation tube). Indications include persistent bilateral otitis media with effusion (usually after 3 months watchful waiting) with hearing loss, recurrent acute otitis media (3 episodes in 6 months or 4 in 12 months), complicated AOM needing culture or drainage, and severe barotrauma.",
+        "hi": "मायरिंगोटॉमी कान के पर्दे में छोटा नियंत्रित चीरा लगाती है, जिसमें अक्सर ग्रोमेट (वेंटिलेशन ट्यूब) भी डाली जाती है। संकेत: सुनने की कमी के साथ लगातार दोनों कानों में द्रव (सामान्यतः 3 माह निगरानी के बाद), बार-बार AOM (6 माह में 3 या 12 माह में 4 बार), जटिल AOM में मवाद निकालना/कल्चर और गंभीर बैरोट्रॉमा।"
+      },
+      {
+        "en": "Myringotomy steps: perform under general anaesthesia in children (local anaesthesia possible in cooperative adults) using the ear microscope and aural speculum. Make a small radial or curvilinear incision in the anteroinferior or posteroinferior quadrant (NEVER posterosuperior, to protect the incudostapedial joint, chorda tympani and round window niche), gently suction fluid and seat the grommet flange across the opening if indicated.",
+        "hi": "मायरिंगोटॉमी चरण: बच्चों में जनरल एनेस्थीसिया में (सहयोगी वयस्क में लोकल में) माइक्रोस्कोप व ऑरल स्पेकुलम से करें। आगे-नीचे (anteroinferior) या पीछे-नीचे (posteroinferior) चौथाई में छोटा चीरा लगाएँ (पीछे-ऊपर कभी नहीं, ताकि अस्थिका जोड़, कॉर्डा टिम्पैनी व राउंड विंडो सुरक्षित रहें), द्रव धीरे सक्शन करें और ज़रूरत हो तो ग्रोमेट बैठाएँ।"
+      },
+      {
+        "en": "Tympanoplasty repairs a perforated eardrum (Type I = myringoplasty alone) and reconstructs damaged ossicles when needed. Best candidate: a quiet, dry mucosal [[en2-csom]] perforation (dry for at least 3 months) without cholesteatoma, with pure-tone audiometry documented pre-operatively.",
+        "hi": "टिम्पैनोप्लास्टी पर्दे का छेद बंद करती है (टाइप I = केवल मायरींगोप्लास्टी) और ज़रूरत पड़ने पर अस्थिकाएँ भी सुधारती है। सर्वोत्तम उम्मीदवार: कोलेस्टियाटोमा रहित शांत, सूखा म्यूकोसल [[en2-csom]] छिद्र (कम से कम 3 माह सूखा) जिसकी पूर्व ऑडियोमेट्री दर्ज हो।"
+      },
+      {
+        "en": "Tympanoplasty steps: harvest a graft (commonly autologous temporalis fascia, or tragal perichondrium/cartilage), freshen the perforation margins under the microscope, elevate a tympanomeatal flap to inspect middle-ear mucosa and ossicular mobility, place the graft (underlay medial to the drum remnant, or overlay), reposition the flap and pack lightly with absorbable sponge.",
+        "hi": "टिम्पैनोप्लास्टी चरण: ग्राफ़्ट लें (प्रायः टेम्पोरैलिस फ़ैशिया, या ट्रैगल पेरीकॉन्ड्रियम/उपास्थि), माइक्रोस्कोप में छिद्र के किनारे ताज़ा करें, टिम्पैनोमिएटल फ़्लैप उठाकर मध्य कान व अस्थिकाओं की गति जाँचें, ग्राफ़्ट लगाएँ (अंडरले भीतर या ओवरले बाहर), फ़्लैप वापस रखकर हल्की घुलने वाली पैकिंग करें।"
+      },
+      {
+        "en": "Mastoidectomy opens and clears diseased mastoid air cells inside the temporal bone. Two broad strategies exist at MBBS level: cortical (Schwartze) mastoidectomy keeps the posterior ear-canal wall intact (used for acute coalescent mastoiditis or subperiosteal abscess failing IV antibiotics); canal-wall-down (modified radical or radical) removes the posterior wall to exteriorise extensive cholesteatoma or unsafe CSOM, paired with a wide meatoplasty.",
+        "hi": "मैस्टॉइडेक्टॉमी टेम्पोरल बोन की रोगग्रस्त वायु कोशिकाओं को खोलकर साफ़ करती है। MBBS स्तर पर दो प्रमुख प्रकार हैं: कॉर्टिकल (Schwartze) जिसमें पिछली नली दीवार बची रहती है (तीव्र कोलेसेंट मैस्टॉइडाइटिस या मवाद में); और कैनाल-वॉल-डाउन (मॉडीफ़ाइड रेडिकल/रेडिकल) जिसमें पिछली दीवार हटाकर विस्तृत कोलेस्टियाटोमा को बाहर खोला जाता है व चौड़ी मिएटोप्लास्टी बनाई जाती है।"
+      },
+      {
+        "en": "Mastoidectomy core steps (MBBS overview): read HRCT temporal bone pre-operatively, make a postauricular incision, expose the mastoid cortex, drill systematically into the mastoid antrum, clear diseased cells or keratin sac while respecting the middle fossa dura (tegmen), sigmoid sinus, horizontal semicircular canal and facial nerve, and finish with meatoplasty (if canal-wall-down). See the resident lesson enr1-mastoid-surgery for MacEwen's triangle, Citelli's angle and facial recess landmarks.",
+        "hi": "मैस्टॉइडेक्टॉमी के मुख्य चरण: पहले HRCT टेम्पोरल बोन पढ़ें, कान के पीछे चीरा लगाएँ, कॉर्टेक्स खोलें, ड्रिल से मैस्टॉइड एंट्रम तक जाएँ, ड्यूरा (टेगमेन), सिग्मॉइड साइनस, हॉरिज़ॉन्टल नलिका व फ़ेशियल नर्व बचाते हुए रोगी कोशिकाएँ या केराटिन थैली निकालें, और कैनाल-वॉल-डाउन में चौड़ी मिएटोप्लास्टी बनाएँ। विस्तृत चिह्न रेज़िडेंट पाठ enr1-mastoid-surgery में देखें।"
+      },
+      {
+        "en": "Key consent risks to name before ear surgery: myringotomy/grommet (bleeding, otorrhoea, tube extrusion, persistent perforation, tympanosclerosis); tympanoplasty and mastoidectomy (graft failure, persistent or worse hearing loss including rare dead ear, tinnitus, dizziness, altered taste from chorda tympani injury, facial nerve palsy, and in mastoidectomy CSF leak, intracranial injury or cholesteatoma recurrence).",
+        "hi": "सहमति में बताने योग्य मुख्य जोखिम: मायरिंगोटॉमी/ग्रोमेट (रक्तस्राव, स्राव, ट्यूब निकलना, स्थायी छिद्र, टिम्पैनोस्क्लेरोसिस); टिम्पैनोप्लास्टी व मैस्टॉइडेक्टॉमी (ग्राफ़्ट विफलता, बहरापन, टिनिटस, चक्कर, कॉर्डा टिम्पैनी से स्वाद बदलाव, फ़ेशियल नर्व कमज़ोरी, और मैस्टॉइडेक्टॉमी में CSF रिसाव या कोलेस्टियाटोमा की वापसी)।"
+      }
+    ],
+    "analogy": {
+      "en": "Think of the three operations like roof repair: myringotomy adds a vent pipe, tympanoplasty patches a dry hole in the skylight, and mastoidectomy strips out rotting timbers behind the attic wall.",
+      "hi": "तीनों ऑपरेशन को छत की मरम्मत समझें: मायरिंगोटॉमी हवा की नली लगाती है, टिम्पैनोप्लास्टी सूखे छेद पर पैच लगाती है और मैस्टॉइडेक्टॉमी बंद अटारी के भीतर सड़ी लकड़ी साफ़ करती है।"
+    }
+  },
+  "spot": [
+    {
+      "en": "Perform myringotomy in the anteroinferior or posteroinferior quadrant; avoid the posterosuperior quadrant to protect the ossicles.",
+      "hi": "मायरिंगोटॉमी आगे-नीचे या पीछे-नीचे चौथाई में करें; अस्थिकाओं को बचाने हेतु पीछे-ऊपर चौथाई से बचें।"
+    },
+    {
+      "en": "Graft a quiet ear: waiting for at least 3 months of dryness markedly improves tympanoplasty success.",
+      "hi": "शांत कान में ग्राफ़्ट लगाएँ: कम से कम 3 महीने सूखे रहने से टिम्पैनोप्लास्टी सफलता बढ़ती है।"
+    },
+    {
+      "en": "Never myringotomise a pulsatile red retrotympanic mass (glomus tympanicum) in clinic.",
+      "hi": "साबुत पर्दे के पीछे धड़कते लाल द्रव्यमान (ग्लोमस टिम्पैनिकम) पर क्लिनिक में चीरा कभी न लगाएँ।"
+    }
+  ],
+  "todo": [
+    {
+      "en": "Draw a right tympanic membrane and shade the two safe quadrants for myringotomy, labelling the structures avoided in the posterosuperior quadrant.",
+      "hi": "दायाँ कान का पर्दा बनाकर मायरिंगोटॉमी के दो सुरक्षित चौथाई हिस्से रंगें और पीछे-ऊपर बचाई जाने वाली संरचनाएँ लिखें।"
+    },
+    {
+      "en": "Write a two-line comparison of cortical mastoidectomy versus canal-wall-down mastoidectomy giving one classic indication for each.",
+      "hi": "कॉर्टिकल बनाम कैनाल-वॉल-डाउन मैस्टॉइडेक्टॉमी की दो-पंक्ति तुलना और हर एक का एक प्रमुख संकेत लिखें।"
+    }
+  ],
+  "remember": {
+    "en": "Myringotomy vents the inferior drum quadrants; tympanoplasty grafts a dry mucosal perforation (3+ months); mastoidectomy clears coalescent mastoiditis (cortical) or extensive cholesteatoma (canal-wall-down).",
+    "hi": "मायरिंगोटॉमी निचले चौथाई में हवा-निकास देती है; टिम्पैनोप्लास्टी 3+ माह सूखा म्यूकोसल छिद्र बंद करती है; मैस्टॉइडेक्टॉमी कोलेसेंट मैस्टॉइडाइटिस (कॉर्टिकल) या विस्तृत कोलेस्टियाटोमा (कैनाल-वॉल-डाउन) साफ़ करती है।"
+  },
+  "check": [
+    {
+      "q": {
+        "en": "Which quadrants of the tympanic membrane are safest for a myringotomy and grommet incision?",
+        "hi": "मायरिंगोटॉमी और ग्रोमेट डालने के लिए कान के पर्दे के कौन से चौथाई हिस्से सबसे सुरक्षित होते हैं?"
+      },
+      "o": [
+        {
+          "en": "Anteroinferior or posteroinferior",
+          "hi": "आगे-नीचे या पीछे-नीचे चौथाई"
+        },
+        {
+          "en": "Posterosuperior near incus joint",
+          "hi": "इंकस जोड़ के पास पीछे-ऊपर"
+        },
+        {
+          "en": "Attic pars flaccida at 12 o'clock",
+          "hi": "12 बजे एटिक पार्स फ़्लैसिडा"
+        },
+        {
+          "en": "Directly across the central umbo",
+          "hi": "सीधे बीच में अम्बो के ऊपर"
+        }
+      ],
+      "a": 0,
+      "why": {
+        "en": "The anteroinferior and posteroinferior quadrants lie away from the ossicular chain, chorda tympani and round window niche. The posterosuperior quadrant (the nearest wrong pars tensa option) puts the incudostapedial joint and stapes at direct risk of injury.",
+        "hi": "आगे-नीचे और पीछे-नीचे चौथाई हिस्से अस्थिकाओं, कॉर्डा टिम्पैनी व राउंड विंडो से दूर होते हैं। पीछे-ऊपर चौथाई (निकटतम गलत विकल्प) इंकस-स्टेपीज़ जोड़ को चोट के जोखिम में डालता है।"
+      }
+    },
+    {
+      "q": {
+        "en": "Which patient is the most suitable candidate for elective Type I tympanoplasty (myringoplasty)?",
+        "hi": "चयनित टाइप I टिम्पैनोप्लास्टी (मायरींगोप्लास्टी) के लिए कौन-सा मरीज़ सबसे उपयुक्त उम्मीदवार है?"
+      },
+      "o": [
+        {
+          "en": "Active foul attic cholesteatoma",
+          "hi": "सक्रिय बदबूदार एटिक कोलेस्टियाटोमा"
+        },
+        {
+          "en": "Central perforation dry 4 months",
+          "hi": "4 माह सूखा केंद्रीय छिद्र"
+        },
+        {
+          "en": "Pulsatile red mass behind drum",
+          "hi": "पर्दे के पीछे धड़कती लाल गाँठ"
+        },
+        {
+          "en": "Acute coalescent mastoid abscess",
+          "hi": "तीव्र कोलेसेंट मैस्टॉइड पस"
+        }
+      ],
+      "a": 1,
+      "why": {
+        "en": "A central mucosal perforation dry for at least 3 months with no squamous disease gives the highest graft take rate. Attic cholesteatoma (the nearest wrong chronic middle-ear option) requires mastoidectomy to eradicate trapped skin rather than simple drum patching.",
+        "hi": "कम से कम 3 महीने सूखा केंद्रीय म्यूकोसल छिद्र ग्राफ़्ट सफलता की सबसे अच्छी स्थिति देता है। एटिक कोलेस्टियाटोमा (निकटतम गलत विकल्प) में केवल पैचिंग नहीं बल्कि मैस्टॉइडेक्टॉमी लगती है।"
+      }
+    },
+    {
+      "q": {
+        "en": "A 7-year-old with acute otitis media develops postauricular fluctuant swelling, high fever and CT showing coalescent septal erosion with cortical breach. Which operation is indicated?",
+        "hi": "7 वर्षीय बच्चे को AOM के बाद कान के पीछे फूली सूजन, तेज़ बुखार व CT पर सेप्टा क्षरण और कॉर्टेक्स टूटन है। कौन-सा ऑपरेशन आवश्यक है?"
+      },
+      "o": [
+        {
+          "en": "Simple office myringotomy alone",
+          "hi": "केवल साधारण क्लिनिक मायरिंगोटॉमी"
+        },
+        {
+          "en": "Elective overlay tympanoplasty",
+          "hi": "चयनित ओवरले टिम्पैनोप्लास्टी"
+        },
+        {
+          "en": "Cortical mastoidectomy drainage",
+          "hi": "कॉर्टिकल मैस्टॉइडेक्टॉमी निकास"
+        },
+        {
+          "en": "Topical ciprofloxacin drops only",
+          "hi": "केवल सिप्रोफ़्लॉक्सासिन बूँदें"
+        }
+      ],
+      "a": 2,
+      "why": {
+        "en": "Coalescent mastoiditis with cortical breach and subperiosteal abscess requires IV antibiotics plus urgent cortical (Schwartze) mastoidectomy to drain infected cells while preserving the canal wall. Office myringotomy alone (the nearest wrong drainage option) cannot evacuate the coalescent mastoid cavity.",
+        "hi": "कॉर्टेक्स टूटन व पस वाले कोलेसेंट मैस्टॉइडाइटिस में IV एंटीबायोटिक व कॉर्टिकल (Schwartze) मैस्टॉइडेक्टॉमी ज़रूरी है। केवल मायरिंगोटॉमी (निकटतम गलत विकल्प) मैस्टॉइड गुहा का मवाद नहीं निकाल सकती।"
+      }
+    }
+  ],
+  "test": {
+    "mcqTopic": "middle-ear-infection"
+  },
+  "glossary": [
+    "en2-csom"
+  ],
+  "sources": [
+    "StatPearls: Tympanostomy Tube Insertion (2024). https://www.ncbi.nlm.nih.gov/books/NBK565858/",
+    "StatPearls: Tympanoplasty (2023). https://www.ncbi.nlm.nih.gov/books/NBK565863/",
+    "StatPearls: Mastoidectomy (2026). https://www.ncbi.nlm.nih.gov/books/NBK559153/"
+  ]
+}

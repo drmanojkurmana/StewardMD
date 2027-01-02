@@ -1,6 +1,7 @@
 {
   "id": "gastric_angiodysplasia",
   "name": "Gastric angiodysplasia",
+  "hyTerms": ["dilated, tortuous, thin-walled ectatic vessels","arteriovenous communications","fibromuscular hyperplasia","fibrin thrombi","Heyde syndrome","aortic stenosis","acquired von Willebrand factor deficiency","watermelon stomach","red stripes","iron-deficiency anaemia","obscure or occult gastrointestinal bleeding","chronic kidney disease","cirrhosis","argon plasma coagulation","valve replacement","endoscopic band ligation","octreotide","thalidomide","portal hypertensive gastropathy","Dieulafoy lesion","Hereditary haemorrhagic telangiectasia","Capsule endoscopy"],
   "aliases": [
     "gastric vascular ectasia",
     "gastric antral vascular ectasia",
@@ -108,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of gastric angiodysplasia."
+    },
+    {
+      "id": "gastric_angiodysplasia-angiodysplasia-gastric-antral-vascular-ectasia-gave-total-management-acg-esge-bsg",
+      "title": "Angiodysplasia & Gastric Antral Vascular Ectasia (GAVE) Total Management (ACG / ESGE / BSG)",
+      "page": "/kb/pathways/angiodysplasia-gastric-antral-vascular-ectasia-gave-total-management-acg-esge-bsg.html"
     }
   ],
   "tables": [
@@ -428,6 +434,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "gastric-angiodysplasia-fig1",
+      "type": "image",
+      "title": "Watermelon Stomach Endoscopy",
+      "src": "v1/kb/media/gastric-angiodysplasia-fig1.webp",
+      "alt": "Endoscopic image of gastric antral vascular ectasia (GAVE), also known as watermelon stomach, showing characteristic red stripes radiating along the antral folds.",
+      "caption": "Endoscopic view of gastric antral vascular ectasia (watermelon stomach) with radiating red stripes. Illustration: StewardMD original.",
+      "ar": 1.8349
     }
   ]
 }

@@ -3,7 +3,7 @@
  "module": "cm-vaccines-cold-chain",
  "subject": "community-medicine",
  "title": "Vaccines, cold chain and AEFI",
- "minutes": 5,
+ "minutes": 6,
  "steps": [
   {
    "tx": "Vaccines are classified by how they are made. **Live attenuated** vaccines use weakened living organisms, such as BCG, OPV, measles, MMR and yellow fever 17D. **Killed** or inactivated vaccines use organisms destroyed by heat or chemicals, such as Hepatitis A, rabies, pertussis and IPV. **Toxoids**, such as tetanus and diphtheria, use inactivated toxins. Subunit and conjugate vaccines use only part of the organism, such as HBsAg in Hepatitis B vaccine.",
@@ -58,6 +58,17 @@
    }
   },
   {
+   "tx": "The image shows four vials with progressive **vaccine vial monitor** colour change from light inner square to dark, plus a thermometer and calendar. Stages one and two remain usable while stage three reaches discard point and stage four must not be used. The **28 day limit** reminds that qualifying multidose vials may be reused only within that period under correct storage and sterile handling.",
+   "say": "This panel shows the vaccine vial monitor in four colour stages with a thermometer and a calendar. Stages one and two are usable because the inner square is still lighter than the outer circle. Stage three reaches the discard point and stage four must not be used. Qualifying multidose vials may be reused only within the stated day limit when storage and sterility conditions are met.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/cm-vaccines-cold-chain-gen1.webp",
+    "alt": "Four vials show progressive vaccine vial monitor colour stages beside a thermometer and a calendar marking the reuse limit.",
+    "caption": "Vaccine monitor stages with storage cues Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Adverse events following immunisation, or **AEFI**, are any untoward medical events after vaccination. **Toxic shock syndrome** is linked to measles vaccine when the vial is contaminated or reused on the same or next day, and it should not be used beyond 4 hours of reconstitution. Symptoms are severe watery diarrhoea, vomiting and high fever, and it can be fatal within 48 hours. It is preventable and reflects poor immunisation quality.",
    "say": "Adverse events following immunisation, or AEFI, are any untoward medical events after vaccination. Toxic shock syndrome is linked to measles vaccine when the vial is contaminated or reused on the same or next day, and it should not be used beyond 4 hours of reconstitution. Symptoms are severe watery diarrhoea, vomiting and high fever, and it can be fatal within 48 hours. It is preventable and reflects poor immunisation quality.",
    "vis": {
@@ -72,6 +83,47 @@
    "tx": "Measles vaccine is a freeze dried, thermolabile **live attenuated** vaccine given subcutaneously from 9 months. After reconstitution it is stored in the dark at 2 to 8 degrees and used within 4 hours. BCG is given intradermally, with diluent normal saline rather than distilled water. Reconstituted BCG is used within 3 hours. Yellow fever 17D is given subcutaneously as a single dose, with revaccination every 10 years.",
    "say": "Measles vaccine is a freeze dried, thermolabile live attenuated vaccine given subcutaneously from 9 months. After reconstitution it is stored in the dark at 2 to 8 degrees and used within 4 hours. BCG is given intradermally, with diluent normal saline rather than distilled water. Reconstituted BCG is used within 3 hours. Yellow fever 17D is given subcutaneously as a single dose, with revaccination every 10 years.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Open vial policy allows reuse up to 28 days for OPV, pentavalent, DPT, Hepatitis B, IPV and PCV, but never BCG or measles. VVM stages one and two are usable, and stage three is the discard point. Reconstituted measles is used within four hours, and BCG within three hours. BCG diluent is normal saline.",
+   "say": "Open vial policy allows reuse up to 28 days for OPV, pentavalent, DPT, Hepatitis B, IPV and PCV, but never BCG or measles. VVM stages one and two are usable, and stage three is the discard point. Reconstituted measles is used within four hours, and BCG within three hours. BCG diluent is normal saline.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Open vial policy limit",
+      "Reuse qualifying multidose vials up to 28 days"
+     ],
+     [
+      "Open vial exclusions",
+      "BCG, measles, MR, JE and rotavirus excluded"
+     ],
+     [
+      "VVM discard point",
+      "Stage three discard, stage four never use"
+     ],
+     [
+      "Measles vaccine use window",
+      "Within four hours after reconstitution, keep dark"
+     ],
+     [
+      "BCG vaccine use window",
+      "Within three hours after reconstitution intradermally"
+     ],
+     [
+      "BCG diluent trap",
+      "Normal saline diluent, never distilled water"
+     ],
+     [
+      "Toxic shock syndrome link",
+      "Contaminated measles vial reused beyond four hours"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [

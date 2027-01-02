@@ -1,6 +1,7 @@
 {
   "id": "age_related_macular_degeneration",
   "name": "Age-related macular degeneration",
+  "hyTerms": ["retinal pigment epithelium","Bruch's membrane","choriocapillaris","drusen deposition","complement-mediated inflammation","lipofuscin accumulation","geographic atrophy","choroidal new vessels","irreversible central visual loss","Dry (non-exudative) form","Wet (neovascular/exudative) form","choroidal neovascularisation","metamorphopsia","central blur/scotoma","Amsler grid","Smoking","most important modifiable risk factor","Intravitreal anti-VEGF injection","antioxidant and zinc supplementation","submacular haemorrhage","Dilated fundus examination","colour fundus photography","Optical coherence tomography","intraretinal/subretinal fluid","fluorescein angiography","ranibizumab","aflibercept","bevacizumab","treat-and-extend regimen","smoking cessation","low-vision rehabilitation"],
   "aliases": [
     "ARMD",
     "AMD",
@@ -44,7 +45,7 @@
       "Visual acuity and near vision testing"
     ],
     "redFlags": [
-      "Sudden central distortion, blurring, or a new scotoma suggesting conversion to neovascular AMD — urgent referral",
+      "Sudden central distortion, blurring, or a new scotoma suggesting conversion to neovascular AMD: urgent referral",
       "Sudden severe drop in central vision from submacular haemorrhage",
       "Rapid progression in the second eye of a patient with unilateral wet AMD",
       "Any acute change while on anti-VEGF therapy indicating recurrent activity"
@@ -58,12 +59,14 @@
     ],
     "references": [
       "Parsons' Diseases of the Eye",
-      "Kanski's Clinical Ophthalmology"
+      "Kanski's Clinical Ophthalmology",
+      "FDA Novel Drug Approvals for 2026: bevacizumab-vikg for wet age-related macular degeneration, approved Jul 2026",
+      "FDA approvals for geographic atrophy: pegcetacoplan intravitreal (Syfovre), Feb 2023; avacincaptad pegol (Izervay), 4 Aug 2023"
     ],
     "crossLinks": [],
     "management": [
-      "Treat neovascular (wet) disease with intravitreal anti-VEGF injections such as ranibizumab, aflibercept or bevacizumab on a regular or treat-and-extend regimen",
-      "Offer antioxidant and zinc supplementation of an AREDS-type formulation to slow progression in intermediate or advanced dry disease",
+      "Treat neovascular (wet) disease with intravitreal anti-VEGF injections such as ranibizumab, aflibercept or bevacizumab on a regular or treat-and-extend regimen; bevacizumab-vikg, a bevacizumab made for the eye, was FDA approved for wet disease in Jul 2026 as an alternative to repackaged bevacizumab",
+      "Offer antioxidant and zinc supplementation of an AREDS-type formulation to slow progression in intermediate or advanced dry disease; for geographic atrophy, intravitreal complement inhibitors pegcetacoplan (FDA Feb 2023) or avacincaptad pegol (FDA Aug 2023) slow lesion growth but do not improve vision, and carry risks of neovascular conversion and intraocular inflammation",
       "Strongly advise smoking cessation as the most important modifiable risk factor, and address diet and cardiovascular risk",
       "Arrange Amsler grid self-monitoring with urgent re-referral for new distortion or central scotoma signalling conversion to wet disease",
       "Monitor with optical coherence tomography to guide retreatment and detect recurrent fluid",
@@ -101,7 +104,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: Treat neovascular (wet) disease with intravitreal anti-VEGF injections such as ranibizumab, aflibercept or bevacizumab on a regular or treat-and-extend regimen"
+          "action": "Targeted management: Treat neovascular (wet) disease with intravitreal anti-VEGF injections such as ranibizumab, aflibercept or bevacizumab on a regular or treat-and-extend regimen; bevacizumab-vikg, a bevacizumab made for the eye, was FDA approved for wet disease in Jul 2026 as an alternative to repackaged bevacizumab"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -109,6 +112,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of age-related macular degeneration."
+    },
+    {
+      "id": "age_related_macular_degeneration-age-related-macular-degeneration-total-management-aao-ppp-areds2-tenaya",
+      "title": "Age-Related Macular Degeneration Total Management (AAO PPP / AREDS2 / TENAYA)",
+      "page": "/kb/pathways/age-related-macular-degeneration-total-management-aao-ppp-areds2-tenaya.html"
     }
   ],
   "tables": [
@@ -468,6 +476,26 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "age-related-macular-degeneration-fig1",
+      "type": "image",
+      "title": "Age-Related Macular Degeneration Pathology",
+      "src": "v1/kb/media/age-related-macular-degeneration-fig1.webp",
+      "alt": "Cross-sectional comparison of dry age-related macular degeneration showing subretinal drusen beneath the pigment epithelium versus wet neovascular AMD with choroidal neovascularization and subretinal hemorrhage.",
+      "caption": "Retinal cross sections comparing dry macular drusen with wet choroidal neovascularisation and hemorrhage. Illustration: StewardMD original.",
+      "ar": 1.3333
+    },
+    {
+      "id": "age-related-macular-degeneration-fig2",
+      "type": "image",
+      "title": "Macular Degeneration Fundus",
+      "src": "v1/kb/media/age-related-macular-degeneration-fig2.webp",
+      "alt": "Fundus photo showing yellow soft drusen clustered at macula around fovea near optic disc",
+      "caption": "Fundus photo showing soft drusen at macula. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

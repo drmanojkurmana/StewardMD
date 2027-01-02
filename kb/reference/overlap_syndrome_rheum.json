@@ -1,6 +1,7 @@
 {
   "id": "overlap_syndrome_rheum",
   "name": "Rheumatological overlap syndrome",
+  "hyTerms": ["anti-PM/Scl","anti-Ku","scleromyositis","mixed connective tissue disease","connective tissue disease","systemic sclerosis with inflammatory myositis","lupus with rheumatoid arthritis","Lupus-type nephritis","Progressive interstitial lung disease","pulmonary hypertension","pulmonary arterial hypertension","Creatine kinase","Antinuclear antibody","extractable nuclear antigen","High-resolution CT","Transthoracic echocardiography","Renal function and urinalysis","cyclophosphamide","rituximab","methotrexate","azathioprine","mycophenolate","calcium-channel blocker","vasculopathy","synovitis","Digital or systemic ischaemia","Undifferentiated connective tissue disease"],
   "aliases": [
     "overlap syndrome",
     "connective tissue overlap",
@@ -154,11 +155,6 @@
       "id": "c1",
       "label": "Kelley & Firestein's Textbook of Rheumatology / international connective tissue disease guidance",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 331-4",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -614,6 +610,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "overlap-syndrome-rheum-fig1",
+      "type": "image",
+      "title": "Rheumatological overlap syndrome features",
+      "src": "v1/kb/media/overlap-syndrome-rheum-fig1.webp",
+      "alt": "Medical illustration showing cutaneous and musculoskeletal signs in the hand alongside pulmonary arterial hypertension and anti-U1 RNP antibodies.",
+      "caption": "Illustration showing sclerodactyly, Raynaud phenomenon, myositis, pulmonary hypertension, and anti-U1 RNP antibodies. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

@@ -1,6 +1,7 @@
 {
   "id": "measles",
   "name": "Measles (Rubeola)",
+  "hyTerms": ["Koplik's spots","three Cs","cough, coryza, and conjunctivitis","erythematous maculopapular rash","paramyxovirus","respiratory droplets","immune amnesia","interferon-gamma","interleukin-4","vitamin A","MMR","human immunoglobulin","giant cell pneumonitis","Post-measles encephalomyelitis","Subacute sclerosing panencephalitis","Measles inclusion body encephalitis","measles virus-specific IgM","Reverse-transcription PCR","Airborne and contact isolation","protective immunity","otitis media","croup","cephalocaudally","buccal mucosa"],
   "system": "Infectious Diseases",
   "class": "infective",
   "chapter": 211,
@@ -86,14 +87,16 @@
       "Harrison 22e p.1641",
       "Harrison 22e p.1642",
       "Harrison 22e p.1117 (SSPE)",
-      "Harrison 22e p.1369 (travel/outbreaks)"
+      "Harrison 22e p.1369 (travel/outbreaks)",
+      "CDC Yellow Book, Measles (Rubeola): vitamin A for all children with acute measles.",
+      "Yang HM, Mao M, Wan C. Vitamin A for treating measles in children. Cochrane Database Syst Rev 2005, Issue 4, CD001479."
     ],
     "crossLinks": [
       "ENCEPHALITIS"
     ],
     "management": [
       "Supportive care with antipyretics, oral or intravenous rehydration and rest, as there is no specific licensed antiviral",
-      "Vitamin A supplementation for affected children to reduce morbidity and mortality",
+      "Vitamin A for every child with acute measles, two daily doses (200,000 IU from 12 months, 100,000 IU at 6 to 11 months, 50,000 IU under 6 months), with a third dose at 2 to 4 weeks if there are signs of deficiency (WHO, CDC)",
       "Treat secondary bacterial complications such as pneumonia and otitis media with appropriate antibacterials, which are not given routinely",
       "Airborne and contact isolation to limit the high transmissibility, with statutory public-health notification",
       "Post-exposure prophylaxis for susceptible contacts using MMR vaccine early after exposure, or human immunoglobulin where vaccine is contraindicated",
@@ -133,6 +136,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of measles (rubeola)."
+    },
+    {
+      "id": "measles-measles-total-management-who-aap-iap-mohfw-india",
+      "title": "Measles Total Management (WHO / AAP / IAP / MoHFW India)",
+      "page": "/kb/pathways/measles-total-management-who-aap-iap-mohfw-india.html"
     }
   ],
   "tables": [
@@ -620,6 +628,17 @@
           "label": "No"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "measles-fig1",
+      "type": "image",
+      "title": "Measles Clinical and Histologic Features",
+      "src": "v1/kb/media/measles-fig1.webp",
+      "alt": "Illustration of measles demonstrating confluent maculopapular cutaneous rash, Koplik spots on the buccal mucosa, and a histopathologic inset showing a characteristic multinucleated giant cell.",
+      "caption": "Facial maculopapular rash, buccal Koplik spots, and multinucleated Warthin-Finkeldey giant cell. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

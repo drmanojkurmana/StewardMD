@@ -1,6 +1,7 @@
 {
   "id": "membranoproliferative_glomerulonephritis",
   "name": "Membranoproliferative glomerulonephritis",
+  "hyTerms": ["MPGN","mesangium","subendothelial space","glomerular basement membrane","double-contour","C3 glomerulopathy","alternative complement pathway","C3 nephritic factor","dense deposit disease","endocapillary hypercellularity","tram-track","mesangial interposition","paraprotein screen","nephrotic syndrome","haematuria","low serum complement","Crescentic transformation","Renal biopsy","electron microscopy","Serum C3 and C4","protein electrophoresis","serum free light chains","cryoglobulins","Postinfectious glomerulonephritis","Lupus nephritis","Cryoglobulinaemic glomerulonephritis","Thrombotic microangiopathy","ACE inhibitor","angiotensin receptor blocker","eculizumab","end-stage kidney disease"],
   "aliases": [
     "C3 glomerulopathy",
     "MPGN",
@@ -58,14 +59,16 @@
     ],
     "references": [
       "Comprehensive Clinical Nephrology",
-      "Brenner and Rector's The Kidney"
+      "Brenner and Rector's The Kidney",
+      "US FDA. FDA approves first treatment for adults with complement 3 glomerulopathy (iptacopan), March 2025",
+      "Pegcetacoplan for C3 glomerulopathy and primary immune-complex MPGN: VALIANT phase 3 trial; US FDA approval July 2025"
     ],
     "crossLinks": [],
     "management": [
       "Identify and treat the underlying cause, whether chronic infection, autoimmune disease or a monoclonal gammopathy in immune-complex disease",
       "Use renin-angiotensin system blockade with an ACE inhibitor or angiotensin receptor blocker to reduce proteinuria and control blood pressure",
       "Give immunosuppression such as corticosteroids with mycophenolate or a calcineurin inhibitor for idiopathic immune-complex disease with heavy proteinuria or declining function",
-      "Consider complement inhibition with a terminal complement C5 inhibitor such as eculizumab for progressive C3 glomerulopathy",
+      "For C3 glomerulopathy with persistent proteinuria, consider a licensed proximal complement inhibitor: oral iptacopan (factor B inhibitor, FDA March 2025, adults; APPEAR-C3G cut proteinuria by about 35% versus placebo) or subcutaneous pegcetacoplan (C3 inhibitor, FDA July 2025, age 12 and over, also for primary immune-complex MPGN; VALIANT cut proteinuria by about 68% versus placebo). Both need meningococcal and pneumococcal vaccination first. Eculizumab is off label with variable response",
       "Direct clone-targeted therapy where a monoclonal immunoglobulin is driving the disease",
       "Provide general nephroprotection with lipid control, oedema management and dietary sodium restriction",
       "Consider transplantation with counselling on the risk of disease recurrence in the graft"
@@ -109,6 +112,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of membranoproliferative glomerulonephritis."
+    },
+    {
+      "id": "membranoproliferative_glomerulonephritis-membranoproliferative-glomerulonephritis-mpgn-total-management-kdigo-2021-2025",
+      "title": "Membranoproliferative Glomerulonephritis (MPGN) Total Management (KDIGO 2021/2025)",
+      "page": "/kb/pathways/membranoproliferative-glomerulonephritis-mpgn-total-management-kdigo-2021-2025.html"
     }
   ],
   "tables": [
@@ -156,11 +164,6 @@
       "id": "c1",
       "label": "Comprehensive Clinical Nephrology / Brenner and Rector's The Kidney",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 283-4",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -510,6 +513,20 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "membranoproliferative-glomerulonephritis-fig1",
+      "type": "image",
+      "title": "Membranoproliferative glomerulonephritis histology",
+      "src": "v1/kb/media/membranoproliferative-glomerulonephritis-fig1.webp",
+      "alt": "Kidney histology with hypercellular glomeruli and mesangial proliferation in membranoproliferative glomerulonephritis.",
+      "caption": "Kidney histology showing hypercellular glomeruli with mesangial proliferation in membranoproliferative glomerulonephritis. Image: Nephron, CC BY-SA 3.0, Wikimedia Commons.",
+      "ar": 1.5019,
+      "licence": "CC BY-SA 3.0",
+      "author": "Nephron",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Membranoproliferative_glomerulonephritis_-_intermed_mag.jpg"
     }
   ]
 }

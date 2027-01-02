@@ -69,6 +69,11 @@ const BOOT = `
       body = { ok: true, days: +p.get("days"), counts: { total: 2, today: 1, week: 2 }, users: list };
     } else if (u.indexOf("/api/ai/admin/user-detail") === 0) body = window.__detailErr ? Object.assign({}, DETAIL, { profile: {}, errors: { profile: "fs_get 403" } }) : DETAIL;
     else if (u.indexOf("/api/ai/admin/pro-tokens") === 0) { var pb = opts.body ? JSON.parse(opts.body) : null; if (pb) window.__pt = pb.tokens === "" ? null : +pb.tokens; body = { ok: true, tokens: window.__pt == null ? null : window.__pt, default: 20000, effective: window.__pt == null ? 20000 : window.__pt }; }
+    else if (u.indexOf("/api/entitlements/admin/prep-status") === 0) body = { ok: true, uid: "u-pend", prepPro: window.__prep || { active: false, until: null, source: null } };
+    else if (u.indexOf("/api/entitlements/admin/prep-grant") === 0) { window.__prep = { active: true, until: ${NOW} + 365 * ${DAY}, source: "admin", grant: { until: ${NOW} + 365 * ${DAY}, source: "admin" } }; body = { ok: true, uid: "u-pend", prepPro: window.__prep }; }
+    else if (u.indexOf("/api/entitlements/admin/prep-revoke") === 0) { window.__prep = { active: false, until: null, source: null }; body = { ok: true, uid: "u-pend", removed: true, prepPro: window.__prep }; }
+    else if (u.indexOf("/api/billing/coupon/list") === 0) body = { coupons: [{ code: "GMCPREP26", type: "prep", months: 12, studentsOnly: true, redeemedBy: ["a"], maxRedemptions: 100, note: "GMC batch", createdAt: 1 }, { code: "HOSPPRO", type: "pro", months: 12, redeemedBy: [], createdAt: 0 }] };
+    else if (u.indexOf("/api/billing/coupon/create") === 0) body = { ok: true, coupon: Object.assign({ code: "NEWCODE" }, JSON.parse(opts.body || "{}")) };
     else if (u.indexOf("/api/ai/admin/model") === 0) body = { model: null, effective: "gemini-3.1-flash-lite", allowed: ["gemini-3.1-flash-lite"], rates: { "gemini-3.1-flash-lite": { in: 0.024, out: 0.144 } } };
     else if (u.indexOf("/api/entitlements/admin/set-budget") === 0 && window.__failBudget) return Promise.resolve(new Response(JSON.stringify({ ok: false, error: "fs_commit", status: 403, detail: "PERMISSION_DENIED: Missing or insufficient permissions." }), { status: 500, headers: { "Content-Type": "application/json" } }));
     return Promise.resolve(new Response(JSON.stringify(body), { status: 200, headers: { "Content-Type": "application/json" } }));
@@ -123,6 +128,15 @@ try {
   ok(/Today: 12,000 of 20,000 \(app-wide\)/.test(await ev(`return document.getElementById("ucDetail").innerText`)), "with today's use against the app-wide allowance");
   await act(`document.getElementById("ucProTok").value="60000"; document.getElementById("ucProTokSave").click()`, /POST \/api\/ai\/admin\/user-tokens \{"email":"sravani\.ysn@gmail\.com","tokens":60000\}/, "Raise this account's daily MaiK tokens");
   await act(`document.getElementById("ucProTokUnl").click()`, /user-tokens \{"email":"sravani\.ysn@gmail\.com","tokens":"unlimited"\}/, "Unlimited for this account");
+  // PrepNucleus Pro without payment (owner, 2026-12-04)
+  ok(/PrepNucleus Pro/.test(await ev(`return document.getElementById("ucDetail").innerText`)) && /Not active\./.test(await ev(`return document.getElementById("ucPrepNow").textContent`)), "the account shows its PrepNucleus status");
+  ok(await ev(`return document.getElementById("ucPrepRev").style.display==="none"`), "no Remove button without a free grant");
+  await act(`document.getElementById("ucPrepDur").value="365"; document.getElementById("ucPrepNote").value="student scholarship"; document.getElementById("ucPrepGive").click()`, /POST \/api\/entitlements\/admin\/prep-grant \{"uid":"u-pend","note":"student scholarship","days":365\}/, "Give PrepNucleus Pro for a year, no payment");
+  ok(/Active until .* given by admin/.test(await ev(`return document.getElementById("ucPrepNow").textContent`)) && await ev(`return document.getElementById("ucPrepRev").style.display===""`), "status updates and Remove appears");
+  await act(`document.getElementById("ucPrepDur").value="forever"; document.getElementById("ucPrepGive").click()`, /prep-grant \{"uid":"u-pend","note":"student scholarship","forever":true\}/, "Give PrepNucleus Pro with no end date");
+  await ev(`window.__confirm = window.confirm; window.confirm = function(){ return true; }; return 1;`);
+  await act(`document.getElementById("ucPrepRev").click()`, /POST \/api\/entitlements\/admin\/prep-revoke \{"uid":"u-pend"\}/, "Remove free PrepNucleus access");
+  ok(/Not active\./.test(await ev(`return document.getElementById("ucPrepNow").textContent`)), "and the status says so");
   // A failed change says WHY (owner, 2026-10-09: the pane showed only "Failed: 500").
   await ev(`window.__failBudget = true; document.getElementById("ucBudget").value="5000"; document.getElementById("ucBudgetSave").click(); return 1;`); await sleep(500);
   const fm = await ev(`return document.getElementById("ucActMsg").textContent`);
@@ -132,6 +146,16 @@ try {
   const dt = await ev(`return document.getElementById("ucDetail").innerText`);
   ok(/Could not read: profile \(fs_get 403\)/.test(dt) && !/Profile not filled in yet/.test(dt), "an unreadable profile is reported, not shown as empty");
   ok(!/—/.test(await ev(`return document.getElementById("pane-userctl").innerText`)), "no em dash on the pane");
+  // Coupons: a PrepNucleus code, students only (owner, 2026-12-04)
+  await ev(`document.querySelector('[data-p="pro"]').click(); return 1;`); await sleep(500);
+  await ev(`document.getElementById("cpnReload").click(); return 1;`); await sleep(400);
+  const cl = await ev(`return document.getElementById("cpnList").innerText`);
+  ok(/GMCPREP26/.test(cl) && /PrepNucleus Pro, 12mo, students only/.test(cl) && /Pro, 12mo/.test(cl), "coupon list says what each code unlocks: " + cl.replace(/\s+/g, " ").slice(0, 160));
+  ok(await ev(`return document.getElementById("cpnStuWrap").style.display==="none"`), "students-only choice hidden for a Pro code");
+  await ev(`var k=document.getElementById("cpnKind"); k.value="prep"; k.dispatchEvent(new Event("change")); return 1;`);
+  ok(await ev(`return document.getElementById("cpnStuWrap").style.display==="" && document.getElementById("cpnFoundOpt").disabled`), "PrepNucleus code: students-only shown, Founding offer not allowed");
+  await act(`document.getElementById("cpnStu").value="1"; document.getElementById("cpnDur").value="months:6"; document.getElementById("cpnMax").value="200"; document.getElementById("cpnNote").value="GMC 2026 batch"; document.getElementById("cpnCreate").click()`,
+    /POST \/api\/billing\/coupon\/create \{"note":"GMC 2026 batch","maxRedemptions":200,"type":"prep","studentsOnly":true,"months":6\}/, "Create a 6-month PrepNucleus code for students");
   // AI control: the app-wide Pro allowance, with what it costs on the live model
   await ev(`document.querySelector('[data-p="aictl"]').click(); return 1;`); await sleep(700);
   ok(/Now 20,000 a day/.test(await ev(`return document.getElementById("aicProTokCost").textContent`)), "AI control shows the Pro daily MaiK tokens now in force");

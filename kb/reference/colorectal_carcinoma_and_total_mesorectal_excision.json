@@ -1,6 +1,7 @@
 {
   "id": "colorectal_carcinoma_and_total_mesorectal_excision",
   "name": "Colorectal Carcinoma: Staging, Total Mesorectal Excision, and Genetic Syndromes",
+  "hyTerms": ["Chromosomal instability","DNA mismatch repair","mesenteric lymphatics","portal venous circulation","Adenoma-carcinoma sequence","Lynch syndrome","MSI-high","Oncologic colectomy","high vascular pedicle ligation","Total mesorectal excision (TME)","holy plane","pelvic autonomic nerves","circumferential resection margin","Abdominoperineal resection (APR)","ink tattooing","mesorectal fascia","carcinoembryonic antigen (CEA)"],
   "aliases": [
     "Colorectal cancer",
     "TME",
@@ -38,5 +39,28 @@
       "Contrast-enhanced CT of chest, abdomen, and pelvis for distant metastasis staging",
       "Baseline serum carcinoembryonic antigen (CEA) and tumor mismatch repair IHC"
     ]
-  }
+  },
+  "figures": [
+    {
+      "id": "colorectal-carcinoma-and-total-mesorectal-excision-fig1",
+      "type": "image",
+      "title": "Sigmoid Carcinoma Apple Core Lesion",
+      "src": "v1/kb/media/colorectal-carcinoma-and-total-mesorectal-excision-fig1.webp",
+      "alt": "Contrast enema shows apple core sigmoid stricture with shouldered edges and proximal colonic dilatation.",
+      "caption": "Enema shows apple core sigmoid carcinoma with obstruction. Illustration: StewardMD original.",
+      "ar": 1.3405
+    }
+  ],
+  "algorithms": [
+    {
+      "id": "colorectal_carcinoma_and_total_mesorectal_excision-rectal-cancer-total-management-decision-tree",
+      "title": "Rectal Cancer Total Management Decision Tree",
+      "page": "/kb/pathways/rectal-cancer-total-management-decision-tree.html"
+    },
+    {
+      "id": "colorectal_carcinoma_and_total_mesorectal_excision-colon-cancer-surgical-timing-decision-tree",
+      "title": "Colon Cancer Surgical Timing Decision Tree",
+      "page": "/kb/pathways/colon-cancer-surgical-timing.html"
+    }
+  ]
 }

@@ -1,0 +1,247 @@
+{
+  "id": "en2-glue-ear",
+  "unit": "en2",
+  "level": "mbbs",
+  "minutes": 5,
+  "review": {
+    "status": "ai_drafted",
+    "verify": [
+      "AAO-HNSF 2016 OME guideline: 3-month watchful waiting in non-at-risk children and no routine antibiotics/steroids/decongestants/antihistamines",
+      "Tympanogram Type B (normal ECV) and Type C patterns from docs/otos/rules-hearing.md rule H19",
+      "Adult persistent unilateral OME (>6 to 8 weeks) warning for nasopharyngeal carcinoma from kb/clinical-protocols/acute-otitis-media-adult.json"
+    ]
+  },
+  "competencies": ["EN2.5", "EN4.4"],
+  "title": {
+    "en": "Glue ear (otitis media with effusion)",
+    "hi": "ग्लू ईयर (ओटाइटिस मीडिया विद इफ़्यूज़न)"
+  },
+  "idea": {
+    "en": "Glue ear is painless [[en2-effusion]] behind an intact drum, causing muffled hearing rather than fever. Most childhood cases clear within 3 months without antibiotics or decongestants. In an adult, persistent unilateral effusion requires nasopharyngoscopy to exclude cancer.",
+    "hi": "ग्लू ईयर साबुत पर्दे के पीछे बिना दर्द का [[en2-effusion]] है, जिससे बुखार नहीं बल्कि आवाज़ दबी सुनाई देती है। बच्चों में अधिकतर मामले बिना एंटीबायोटिक या डिकॉन्जेस्टेंट के 3 महीने में ठीक हो जाते हैं। वयस्क में एकतरफ़ा द्रव बना रहे तो कैंसर खारिज करने हेतु नेज़ोफ़ैरिंक्स जाँच ज़रूरी है।"
+  },
+  "see": {
+    "img": "learn/media/en2-glue-ear.webp",
+    "w": 960,
+    "h": 717,
+    "alt": {
+      "en": "Otoscopic view of a retracted dull tympanic membrane with a prominent malleus handle, air-fluid level and bubbles, plus a side panel comparing OME and AOM.",
+      "hi": "अंदर खिंचे हुए फीके पर्दे का ओटोस्कोपिक दृश्य जिसमें उभरा मैलियस हैंडल, हवा-द्रव स्तर और बुलबुले हैं, साथ में OME और AOM की तुलना वाला बॉक्स।"
+    },
+    "caption": {
+      "en": "Otitis media with effusion showing retraction, amber fluid level and bubbles, contrasted with acute otitis media.",
+      "hi": "ओटाइटिस मीडिया विद इफ़्यूज़न: अंदर खिंचा पर्दा, हल्का पीला द्रव स्तर और बुलबुले, AOM के साथ तुलना।"
+    },
+    "credit": "StewardMD original",
+    "hotspots": [
+      {
+        "x": 0.43,
+        "y": 0.35,
+        "label": {
+          "en": "Prominent malleus handle",
+          "hi": "उभरा हुआ मैलियस हैंडल"
+        },
+        "note": {
+          "en": "Negative middle-ear pressure pulls the drum inwards, making the lateral process stand out and the handle look shorter and more horizontal.",
+          "hi": "मध्य कान के ऋणात्मक दबाव से पर्दा अंदर खिंच जाता है, जिससे लेटरल प्रोसेस उभर आता है और हैंडल छोटा व आड़ा दिखता है।"
+        }
+      },
+      {
+        "x": 0.47,
+        "y": 0.66,
+        "label": {
+          "en": "Air-fluid level and bubbles",
+          "hi": "हवा-द्रव स्तर और बुलबुले"
+        },
+        "note": {
+          "en": "Thin serous fluid behind a semi-translucent drum shows a glistening meniscus or round air bubbles. Thick mucoid glue ear may look opaque grey-blue with no bubbles.",
+          "hi": "हल्के पारदर्शी पर्दे के पीछे पतला द्रव चमकती रेखा या बुलबुले दिखाता है। गाढ़े ग्लू ईयर में पर्दा अपारदर्शी नीला-भूरा हो सकता है और बुलबुले नहीं दिखते।"
+        }
+      },
+      {
+        "x": 0.26,
+        "y": 0.64,
+        "label": {
+          "en": "Retracted tympanic membrane",
+          "hi": "अंदर खिंचा हुआ पर्दा"
+        },
+        "note": {
+          "en": "On pneumatic otoscopy, drum mobility is sharply reduced or absent. No bulging or acute fever is present.",
+          "hi": "न्यूमैटिक ओटोस्कोपी पर पर्दे की गतिशीलता बहुत कम या बंद मिलती है। इसमें उभार या तेज़ बुखार नहीं होता।"
+        }
+      },
+      {
+        "x": 0.84,
+        "y": 0.27,
+        "label": {
+          "en": "OME versus AOM",
+          "hi": "OME बनाम AOM"
+        },
+        "note": {
+          "en": "OME is dull, amber-grey and retracted; AOM is bright red, bulging and painful. Only AOM needs antibiotic consideration.",
+          "hi": "OME फीका, पीला-भूरा और अंदर खिंचा है; AOM लाल, उभरा और दर्दनाक है। एंटीबायोटिक केवल AOM में सोचें।"
+        }
+      }
+    ]
+  },
+  "why": {
+    "steps": [
+      {
+        "en": "Eustachian tube dysfunction creates negative middle-ear pressure (type C tympanogram). Over time, mucosa secretes thin serous fluid that thickens into sticky mucoid 'glue' (flat type B tympanogram with normal ear canal volume).",
+        "hi": "यूस्टेशियन ट्यूब के काम न करने से मध्य कान में ऋणात्मक दबाव बनता है (टाइप C टिम्पैनोग्राम)। धीरे-धीरे म्यूकोसा से पतला द्रव निकलता है जो गाढ़े 'ग्लू' में बदल जाता है (सामान्य कैनाल वॉल्यूम के साथ सपाट टाइप B टिम्पैनोग्राम)।"
+      },
+      {
+        "en": "Children present with reduced hearing, turning up the television, inattention at school or delayed speech, often after a cold or AOM. Pain is absent or mild.",
+        "hi": "बच्चों में कम सुनना, TV की आवाज़ बढ़ाना, स्कूल में ध्यान न देना या बोलने में देरी जैसे लक्षण मिलते हैं, अक्सर जुकाम या AOM के बाद। दर्द नहीं या बहुत कम होता है।"
+      },
+      {
+        "en": "Confirm with pneumatic otoscopy (poor or absent drum mobility) and 226 Hz tympanometry. Use a 1000 Hz probe tone in infants under 6 months because soft canal walls make 226 Hz unreliable.",
+        "hi": "न्यूमैटिक ओटोस्कोपी (पर्दे की कम या बंद गति) और 226 Hz टिम्पैनोमेट्री से पुष्टि करें। 6 महीने से कम उम्र के शिशुओं में 1000 Hz प्रोब टोन इस्तेमाल करें क्योंकि नरम नली में 226 Hz भरोसेमंद नहीं होता।"
+      },
+      {
+        "en": "In children who are not at risk of speech or learning delay, watch and wait for 3 months from diagnosis or onset, because most effusions resolve on their own.",
+        "hi": "जिन बच्चों को बोलने या सीखने में देरी का अतिरिक्त जोखिम नहीं है, उनमें निदान के बाद 3 महीने तक निगरानी रखें क्योंकि अधिकतर द्रव अपने आप सूख जाता है।"
+      },
+      {
+        "en": "Do not routinely prescribe systemic antibiotics, oral or intranasal steroids, antihistamines or decongestants for OME. None give lasting benefit.",
+        "hi": "OME में सामान्यतः एंटीबायोटिक, मौखिक या नाक के स्टेरॉइड, एंटीहिस्टामाइन या डिकॉन्जेस्टेंट न दें। इनसे स्थायी लाभ नहीं मिलता।"
+      },
+      {
+        "en": "Obtain an age-appropriate hearing test if OME persists for 3 months or longer, or sooner in at-risk children (cleft palate, Down syndrome, speech delay, permanent hearing loss). Bilateral persistent effusion with hearing loss is treated with grommets (ventilation tubes) placed in the anteroinferior or posteroinferior quadrant; add adenoidectomy if nasal obstruction or age 4 years and over with recurrent disease.",
+        "hi": "3 महीने या अधिक समय तक द्रव रहे तो सुनने की जाँच कराएँ; जोखिम वाले बच्चों (कटे तालु, डाउन सिंड्रोम, बोलने में देरी) में और पहले कराएँ। दोनों कानों में लगातार द्रव और बहरेपन पर पर्दे के अगले-निचले या पिछले-निचले भाग में ग्रोमेट (वेंटिलेशन ट्यूब) डालते हैं; नाक बंद हो या 4 वर्ष से ऊपर बार-बार समस्या हो तो साथ में एडिनॉइड सर्जरी कर सकते हैं।"
+      },
+      {
+        "en": "An adult with unilateral OME lasting more than 6 to 8 weeks must have nasopharyngoscopy to rule out a nasopharyngeal tumour blocking the Eustachian tube opening (fossa of Rosenmuller).",
+        "hi": "यदि किसी वयस्क में एकतरफ़ा OME 6 से 8 सप्ताह से अधिक रहे तो नेज़ोफ़ैरिंक्स की दूरबीन जाँच (nasopharyngoscopy) अनिवार्य है ताकि यूस्टेशियन ट्यूब के मुँह को बंद करने वाला ट्यूमर छूट न जाए।"
+      }
+    ],
+    "analogy": {
+      "en": "A grommet acts like a small vent hole punched in a tin can: air enters through the front, pressure equalises and the thick fluid clears without hurting the ossicles.",
+      "hi": "ग्रोमेट एक बंद डिब्बे में छोटे हवा के छेद जैसा काम करता है: आगे से हवा जाती है, दबाव बराबर होता है और गाढ़ा द्रव अस्थिकाओं को नुकसान पहुँचाए बिना साफ हो जाता है।"
+    }
+  },
+  "spot": [
+    {
+      "en": "Dull amber or grey-blue retracted drum with absent cone of light and no bulging points to OME.",
+      "hi": "फीका पीला-भूरा या नीला-भूरा अंदर खिंचा पर्दा, गायब लाइट रिफ़्लेक्स और उभार का न होना OME दर्शाता है।"
+    },
+    {
+      "en": "Flat type B tympanogram with normal ear canal volume (adult 0.9 to 2.0 mL; child 0.4 to 1.4 mL) matches fluid behind an intact drum.",
+      "hi": "सामान्य कैनाल वॉल्यूम (वयस्क 0.9 से 2.0 mL; बच्चा 0.4 से 1.4 mL) के साथ सपाट टाइप B टिम्पैनोग्राम साबुत पर्दे के पीछे द्रव बताता है।"
+    }
+  ],
+  "todo": [
+    {
+      "en": "Ask parents specifically about speech delay, school performance and cleft palate or Down syndrome before choosing watchful waiting.",
+      "hi": "निगरानी चुनने से पहले अभिभावकों से बोलने में देरी, स्कूल में प्रदर्शन और कटे तालु या डाउन सिंड्रोम के बारे में अवश्य पूछें।"
+    },
+    {
+      "en": "Tell the family to seat the child near the front of the class, face them when speaking and avoid tobacco smoke at home during observation.",
+      "hi": "निगरानी के दौरान बच्चे को कक्षा में आगे बिठाने, सामने देखकर बात करने और घर में तम्बाकू के धुएँ से दूर रखने की सलाह दें।"
+    }
+  ],
+  "remember": {
+    "en": "Glue ear is painless fluid behind an intact drum: observe 3 months in non-at-risk children, skip antibiotics and decongestants, place grommets for persistent hearing loss, and scope any adult with unilateral OME.",
+    "hi": "ग्लू ईयर साबुत पर्दे के पीछे बिना दर्द का द्रव है: सामान्य बच्चे में 3 महीने निगरानी रखें, एंटीबायोटिक और डिकॉन्जेस्टेंट न दें, लगातार बहरेपन में ग्रोमेट लगाएँ और एकतरफ़ा वयस्क OME में नेज़ोफ़ैरिंक्स जाँचें।"
+  },
+  "check": [
+    {
+      "q": {
+        "en": "A healthy 5-year-old boy has bilateral dull retracted drums with air bubbles after a cold 4 weeks ago. No fever or pain. Speech is normal. What is the best management?",
+        "hi": "एक स्वस्थ 5 वर्षीय बच्चे को 4 सप्ताह पहले जुकाम के बाद दोनों कानों में फीके अंदर खिंचे पर्दे और बुलबुले हैं। बुखार या दर्द नहीं, बोलना सामान्य है। सबसे सही इलाज क्या है?"
+      },
+      "o": [
+        {
+          "en": "Watchful waiting for three months total",
+          "hi": "कुल तीन महीने तक निगरानी रखना"
+        },
+        {
+          "en": "Ten days of high-dose oral amoxicillin",
+          "hi": "दस दिन हाई-डोज़ मौखिक एमॉक्सिसिलिन"
+        },
+        {
+          "en": "Oral prednisolone taper for ten days",
+          "hi": "दस दिन के लिए मौखिक प्रेडनिसोलोन"
+        },
+        {
+          "en": "Urgent bilateral grommet insertion today",
+          "hi": "आज ही दोनों कान में ग्रोमेट लगाना"
+        }
+      ],
+      "a": 0,
+      "why": {
+        "en": "Most uncomplicated childhood OME resolves spontaneously, so observe for 3 months before repeating evaluation and audiometry. Oral steroids or amoxicillin (the nearest wrong options) do not provide lasting clearance and cause avoidable side effects.",
+        "hi": "बच्चों में अधिकतर साधारण OME अपने आप ठीक हो जाता है, इसलिए 3 महीने निगरानी के बाद दोबारा जाँच और सुनने की जाँच करें। स्टेरॉइड या एमॉक्सिसिलिन (निकटतम गलत विकल्प) स्थायी लाभ नहीं देते।"
+      }
+    },
+    {
+      "q": {
+        "en": "Which tympanogram pattern fits glue ear (intact eardrum with middle-ear fluid) in a 6-year-old child?",
+        "hi": "6 वर्षीय बच्चे में ग्लू ईयर (साबुत पर्दे के पीछे द्रव) से कौन-सा टिम्पैनोग्राम मेल खाता है?"
+      },
+      "o": [
+        {
+          "en": "Flat type B with high canal volume",
+          "hi": "अधिक कैनाल वॉल्यूम, सपाट टाइप B"
+        },
+        {
+          "en": "Flat type B with normal canal volume",
+          "hi": "सामान्य कैनाल वॉल्यूम, सपाट टाइप B"
+        },
+        {
+          "en": "Shallow type As with normal pressure",
+          "hi": "सामान्य दबाव के साथ उथला टाइप As"
+        },
+        {
+          "en": "Tall type Ad with normal pressure",
+          "hi": "सामान्य दबाव के साथ ऊँचा टाइप Ad"
+        }
+      ],
+      "a": 1,
+      "why": {
+        "en": "Fluid stiffens the drum, giving a flat type B curve with normal ear canal volume. A flat type B with high canal volume (the nearest wrong option) indicates a perforation or patent grommet.",
+        "hi": "द्रव पर्दे को कड़ा कर देता है, जिससे सामान्य कैनाल वॉल्यूम पर सपाट टाइप B ग्राफ़ मिलता है। अधिक कैनाल वॉल्यूम के साथ सपाट टाइप B (निकटतम गलत विकल्प) पर्दे में छेद या खुले ग्रोमेट का संकेत है।"
+      }
+    },
+    {
+      "q": {
+        "en": "A 48-year-old man has unilateral left middle-ear effusion persisting for 10 weeks with no pain. What is the mandatory next step?",
+        "hi": "48 वर्षीय पुरुष को बिना दर्द के 10 सप्ताह से बाएँ कान में एकतरफ़ा द्रव है। अगला अनिवार्य कदम क्या है?"
+      },
+      "o": [
+        {
+          "en": "Give oral decongestants for four weeks",
+          "hi": "चार सप्ताह मौखिक डिकॉन्जेस्टेंट दें"
+        },
+        {
+          "en": "Reassure and review after six months",
+          "hi": "आश्वस्त कर छह महीने बाद बुलाएँ"
+        },
+        {
+          "en": "Arrange urgent nasopharyngoscopy by ENT",
+          "hi": "ENT से तुरंत नेज़ोफ़ैरिंक्स जाँच कराएँ"
+        },
+        {
+          "en": "Start ciprofloxacin ear drops for ten days",
+          "hi": "दस दिन सिप्रोफ़्लॉक्सासिन ड्रॉप्स दें"
+        }
+      ],
+      "a": 2,
+      "why": {
+        "en": "Persistent unilateral OME in an adult (over 6 to 8 weeks) can be the first sign of nasopharyngeal carcinoma obstructing the Eustachian tube, so nasopharyngoscopy is mandatory. Decongestants (the nearest wrong option) delay cancer diagnosis.",
+        "hi": "वयस्क में 6 से 8 सप्ताह से अधिक एकतरफ़ा OME नेज़ोफ़ैरिंजियल कैंसर का पहला संकेत हो सकता है, इसलिए दूरबीन जाँच अनिवार्य है। डिकॉन्जेस्टेंट (निकटतम गलत विकल्प) निदान में देरी करते हैं।"
+      }
+    }
+  ],
+  "test": {
+    "mcqTopic": "middle-ear-infection"
+  },
+  "glossary": [
+    "en2-effusion"
+  ],
+  "sources": [
+    "AAO-HNSF. Clinical practice guideline: otitis media with effusion (update) (2016). https://doi.org/10.1177/0194599815623467",
+    "StewardMD reviewed protocol kb/clinical-protocols/acute-otitis-media-adult.json (compiled 2026-12-19).",
+    "StewardMD Otos rules docs/otos/rules-ear.md (rules E16, E19, E24) and docs/otos/rules-hearing.md (rules H18, H19)."
+  ]
+}

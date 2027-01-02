@@ -1,6 +1,7 @@
 {
   "id": "acute_transplant_rejection",
   "name": "Acute transplant rejection",
+  "hyTerms": ["allorecognition","cellular rejection","antibody-mediated rejection","donor-specific antibodies","split product C4d","Allograft biopsy","histological grading","mononuclear inflammatory infiltrates","HLA mismatch","high-dose corticosteroids","plasma exchange","BK virus","cytomegalovirus","Calcineurin-inhibitor toxicity","delayed graft function","antithymocyte globulin","intravenous immunoglobulin","rituximab","Pneumocystis","organ-specific markers"],
   "aliases": [
     "acute allograft rejection",
     "acute cellular rejection",
@@ -113,6 +114,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of acute transplant rejection."
+    },
+    {
+      "id": "acute_transplant_rejection-acute-kidney-transplant-rejection-total-management-kdigo-banff-2022-ast",
+      "title": "Acute Kidney Transplant Rejection Total Management (KDIGO / Banff 2022 / AST)",
+      "page": "/kb/pathways/acute-kidney-transplant-rejection-total-management-kdigo-banff-2022-ast.html"
     }
   ],
   "tables": [
@@ -512,6 +518,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "acute-transplant-rejection-fig1",
+      "type": "image",
+      "title": "Acute Renal Allograft Rejection",
+      "src": "v1/kb/media/acute-transplant-rejection-fig1.webp",
+      "alt": "Medical illustration of a renal allograft with two histological panels demonstrating acute cellular rejection with lymphocytic tubulitis and intimal arteritis, and antibody-mediated rejection with peritubular capillaritis.",
+      "caption": "Renal allograft with histology panels illustrating lymphocytic tubulitis, intimal arteritis, and peritubular capillaritis. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

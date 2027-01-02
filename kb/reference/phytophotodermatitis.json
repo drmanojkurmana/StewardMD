@@ -1,6 +1,7 @@
 {
   "id": "phytophotodermatitis",
   "name": "Phytophotodermatitis",
+  "hyTerms": ["furocoumarins","psoralens","ultraviolet A radiation","covalent adducts with DNA","PUVA","post-inflammatory hyperpigmentation","giant hogweed","margarita","streaky, bizarre or drip-like","erythema and blistering","Handprint-shaped marks","non-accidental injury","Berloque dermatitis","broad-spectrum UVA sunscreen","topical corticosteroids","topical depigmenting agents","parsnip","celery","figs","limes","phototoxic","prior sensitisation"],
   "aliases": [
     "plant-induced phototoxic dermatitis",
     "meadow dermatitis",
@@ -107,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of phytophotodermatitis."
+    },
+    {
+      "id": "phytophotodermatitis-photoallergic-dermatitis-phytophotodermatitis-total-management-aad-bad-iadvl",
+      "title": "Photoallergic Dermatitis & Phytophotodermatitis Total Management (AAD / BAD / IADVL)",
+      "page": "/kb/pathways/photoallergic-dermatitis-phytophotodermatitis-total-management-aad-bad-iadvl.html"
     }
   ],
   "tables": [
@@ -458,6 +464,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "phytophotodermatitis-fig1",
+      "type": "image",
+      "title": "Phytophotodermatitis clinical pathophysiology",
+      "src": "v1/kb/media/phytophotodermatitis-fig1.webp",
+      "alt": "Forearm displaying linear bullous lesions and postinflammatory hyperpigmentation, alongside a cutaneous diagram demonstrating psoralen-UVA mediated DNA interstrand cross-linking.",
+      "caption": "Illustration showing linear streaky bullae, postinflammatory hyperpigmentation, psoralen absorption, and DNA cross-linking. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

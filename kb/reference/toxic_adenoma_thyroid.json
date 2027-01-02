@@ -1,6 +1,7 @@
 {
   "id": "toxic_adenoma_thyroid",
   "name": "Toxic thyroid adenoma",
+  "hyTerms": ["benign monoclonal follicular tumour","TSH-receptor gene","Gs-alpha subunit","cyclic-AMP signalling pathway","suppresses TSH","focal uptake on isotope imaging","suppressed TSH","free thyroid hormones","TSH-receptor antibodies","focal 'hot' nodule","suppression of uptake in the surrounding","radioactive iodine","surgical lobectomy","euthyroid","carbimazole","propylthiouracil","propranolol","iodinated contrast","amiodarone","thyroid storm","Atrial fibrillation","tachyarrhythmia","hot nodule on isotope scanning","Graves disease","Toxic multinodular goitre","levothyroxine replacement"],
   "aliases": [
     "autonomously functioning thyroid nodule",
     "hot nodule",
@@ -55,12 +56,13 @@
     ],
     "references": [
       "Williams Textbook of Endocrinology",
-      "WHO Classification of Endocrine and Neuroendocrine Tumours"
+      "WHO Classification of Endocrine and Neuroendocrine Tumours",
+      "MHRA Drug Safety Update: carbimazole, increased risk of congenital malformations; strengthened advice on contraception, 18 Feb 2019"
     ],
     "crossLinks": [],
     "management": [
       "Definitive treatment with radioactive iodine, concentrated by the autonomous nodule, or surgical lobectomy",
-      "Render the patient euthyroid before definitive therapy using an antithyroid drug such as carbimazole or propylthiouracil",
+      "Render the patient euthyroid before definitive therapy using an antithyroid drug such as carbimazole or propylthiouracil; carbimazole can cause malformations if taken in early pregnancy, so women who could become pregnant need effective contraception, and every patient should report sore throat or fever at once for a neutrophil count because of agranulocytosis",
       "Beta-blockade with propranolol for adrenergic symptoms and to control tachycardia",
       "Avoid iodine-rich contrast and amiodarone, which can precipitate thyrotoxicosis in autonomous tissue",
       "Consider percutaneous ethanol or thermal ablation as an alternative for a solitary nodule in selected patients",
@@ -106,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of toxic thyroid adenoma."
+    },
+    {
+      "id": "toxic_adenoma_thyroid-toxic-multinodular-goitre-toxic-thyroid-adenoma-total-management-ata-eta-its",
+      "title": "Toxic Multinodular Goitre & Toxic Thyroid Adenoma Total Management (ATA / ETA / ITS)",
+      "page": "/kb/pathways/toxic-multinodular-goitre-toxic-thyroid-adenoma-total-management-ata-eta-its.html"
     }
   ],
   "tables": [
@@ -466,6 +473,17 @@
           "cite": "c1"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "toxic-adenoma-thyroid-fig1",
+      "type": "image",
+      "title": "Toxic Thyroid Adenoma Scan",
+      "src": "v1/kb/media/toxic-adenoma-thyroid-fig1.webp",
+      "alt": "Anterior I-123 thyroid scan with intense focal uptake in right lobe nodule and suppressed remaining gland.",
+      "caption": "I-123 thyroid scan shows solitary hot right lobe nodule. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

@@ -1,6 +1,7 @@
 {
   "id": "sleep_related_eating_disorder",
   "name": "Sleep-related eating disorder",
+  "hyTerms": ["disorder of arousal","non-REM parasomnia","partial arousals","restless legs syndrome","periodic limb movements","zolpidem","Sedative-hypnotics","night eating syndrome","fully awake","high-calorie","toxic substances","sleepwalking","kitchen equipment","cooking during episodes","nocturnal seizures","weight gain","food diary","Collateral history","Video-polysomnography","Nocturnal binge eating","Kleine-Levin syndrome","hyperphagia","topiramate","dopaminergic agents","sleep hygiene","sleep-environment safety measures"],
   "aliases": [
     "SRED",
     "sleep-related eating"
@@ -53,7 +54,8 @@
     ],
     "references": [
       "International Classification of Sleep Disorders, 3rd edition (ICSD-3)",
-      "Principles and Practice of Sleep Medicine (Kryger, Roth, Dement)"
+      "Principles and Practice of Sleep Medicine (Kryger, Roth, Dement)",
+      "MHRA Drug Safety Update: topiramate (Topamax), new safety measures including a pregnancy prevention programme, 20 Jun 2024"
     ],
     "crossLinks": [
       "periodic_limb_movement_disorder"
@@ -62,7 +64,7 @@
       "Withdraw or switch precipitating drugs, particularly sedative-hypnotics such as zolpidem",
       "Diagnose and treat underlying sleep disorders, including restless legs syndrome and periodic limb movements with dopaminergic agents, and any coexisting parasomnia",
       "Institute sleep-environment safety measures, securing food, hazardous substances and kitchen appliances to prevent injury and harmful ingestion",
-      "Consider pharmacotherapy such as topiramate where episodes persist despite removal of precipitants",
+      "Consider pharmacotherapy such as topiramate where episodes persist despite removal of precipitants; topiramate is contraindicated in women who could become pregnant unless highly effective contraception is used under the pregnancy prevention programme",
       "Optimise sleep hygiene and treat any comorbid mood or daytime eating disorder",
       "Refer to sleep medicine and arrange video-polysomnography where the diagnosis is unclear or seizures are suspected"
     ]
@@ -105,6 +107,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of sleep-related eating disorder."
+    },
+    {
+      "id": "sleep_related_eating_disorder-sleep-related-eating-disorder-sred-total-management-aasm-icsd-3-tr-apa",
+      "title": "Sleep-Related Eating Disorder (SRED) Total Management (AASM / ICSD-3-TR / APA)",
+      "page": "/kb/pathways/sleep-related-eating-disorder-sred-total-management-aasm-icsd-3-tr-apa.html"
     }
   ],
   "tables": [

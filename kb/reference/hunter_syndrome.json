@@ -1,6 +1,7 @@
 {
   "id": "hunter_syndrome",
   "name": "Hunter syndrome",
+  "hyTerms": ["IDS gene","iduronate-2-sulfatase","dermatan sulfate","heparan sulfate","lysosomal accumulation","Mucopolysaccharidosis type II","X-linked recessive","Corneal clouding","Hurler syndrome","coarse facies","organomegaly","joint stiffness","dysostosis multiplex","ivory-coloured skin lesions","cognitive decline","obstructive sleep apnoea","cardiac valve disease","hearing loss","blood-brain barrier","idursulfase","Urinary glycosaminoglycan analysis","IDS molecular genetic testing","carrier detection in females","continuous positive airway pressure","adenotonsillectomy","Cervical cord compromise","hydrocephalus","carpal tunnel"],
   "aliases": [
     "MPS II",
     "iduronate-2-sulfatase deficiency",
@@ -53,12 +54,13 @@
       "Expecting standard enzyme replacement to halt neurological decline"
     ],
     "references": [
-      "Nelson Textbook of Pediatrics, 22e"
+      "Nelson Textbook of Pediatrics, 22e",
+      "FDA Novel Drug Approvals for 2026: tividenofusp alfa for certain individuals with Hunter syndrome, approved Mar 2026"
     ],
     "crossLinks": [],
     "management": [
       "Give enzyme replacement therapy with intravenous idursulfase, recombinant iduronate-2-sulfatase, to reduce glycosaminoglycan storage and improve somatic disease",
-      "Recognise that standard intravenous enzyme replacement does not cross the blood-brain barrier and so does not treat the neuronopathic central nervous system disease, and consider trials of intrathecal enzyme where available",
+      "Recognise that standard intravenous enzyme replacement does not cross the blood-brain barrier and so does not treat the neuronopathic central nervous system disease, and consider trials of intrathecal enzyme where available; tividenofusp alfa, an enzyme engineered to reach the brain, was FDA approved in Mar 2026 for certain patients",
       "Manage airway and respiratory disease with continuous positive airway pressure for obstructive sleep apnoea, adenotonsillectomy, and careful anaesthetic airway planning",
       "Provide supportive management of cardiac valve disease, joint stiffness and contractures with physiotherapy, hearing loss with aids, and hydrocephalus or carpal tunnel surgically",
       "Undertake regular multisystem surveillance of cardiac, respiratory, audiological, ophthalmological, neurological and skeletal systems",
@@ -104,6 +106,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of hunter syndrome."
+    },
+    {
+      "id": "hunter_syndrome-mucopolysaccharidosis-hurler-mps-i-hunter-mps-ii-total-management-acmg-muenzer-ebmt",
+      "title": "Mucopolysaccharidosis (Hurler MPS I & Hunter MPS II) Total Management (ACMG / Muenzer / EBMT)",
+      "page": "/kb/pathways/mucopolysaccharidosis-hurler-mps-i-hunter-mps-ii-total-management-acmg-muenzer-ebmt.html"
     }
   ],
   "tables": [

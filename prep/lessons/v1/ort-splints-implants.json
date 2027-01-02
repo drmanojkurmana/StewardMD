@@ -3,7 +3,7 @@
  "module": "ort-splints-implants",
  "subject": "orthopaedics",
  "title": "Splints, traction, casts and implants",
- "minutes": 5,
+ "minutes": 6,
  "steps": [
   {
    "tx": "Non-plaster splints have named uses. The **Cock-up splint** treats radial nerve palsy, the **knuckle-bender splint** treats ulnar nerve palsy, and the **Aeroplane splint** supports the arm in brachial plexus palsy. The **Denis Browne splint** is used for clubfoot, and the **toe-raising splint** for foot drop.",
@@ -99,6 +99,17 @@
    }
   },
   {
+   "tx": "The lateral knee film shows two parallel **K wires** across the patella linked by a figure of eight wire. Arrows show the quadriceps pulling the fragments apart while the wire squeezes the fracture shut. This is **tension band wiring**, which converts **distraction** into compression. The lesson lists the **patella** among its ideal sites and calls it the treatment of choice for a displaced transverse patellar fracture.",
+   "say": "This side view of the knee shows a broken kneecap held by two straight pins plus a loop of wire in a figure of eight. When the thigh muscle pulls upward, the wire turns that pulling force into squeezing force across the break, which helps it heal. This method suits the kneecap and the point of the elbow. It is the preferred fix for a transverse kneecap fracture that has shifted apart.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/ort-splints-implants-gen1.webp",
+    "alt": "Lateral knee X ray shows patellar pins and a figure of eight wire turning pull into compression.",
+    "caption": "Patellar tension band wiring converting distraction into compression, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "The **locking compression plate** is mechanically superior to a conventional plate and suits osteoporotic bone, periarticular fractures and periprosthetic fractures. It does not cause periosteal necrosis and can also act as a compression plate. Vertebroplasty uses **polymethyl methacrylate** cement injected into vertebral bodies for painful osteoporotic compression fractures.",
    "say": "The locking compression plate is mechanically superior to a conventional plate and suits osteoporotic bone, periarticular fractures and periprosthetic fractures. It does not cause periosteal necrosis and can also act as a compression plate. Vertebroplasty uses polymethyl methacrylate cement injected into vertebral bodies for painful osteoporotic compression fractures.",
    "vis": {
@@ -107,6 +118,51 @@
     "alt": "Diagram showing vertebroplasty, where polymethyl methacrylate cement is injected into a painful osteoporotic compression fracture in a vertebral body.",
     "caption": "Vertebroplasty: PMMA cement injection for osteoporotic compression fracture",
     "ar": 1.8349
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Match the splint to the palsy. The **Cock-up splint** treats radial nerve palsy, the knuckle-bender treats ulnar nerve palsy, and the Aeroplane splint supports brachial plexus palsy. Skin traction carries only a small load. Skeletal traction carries much more. Tension band wiring turns distraction into compression and is the choice for a displaced transverse patella fracture. A locking compression plate suits osteoporotic and periprosthetic bone and does not necrose periosteum. Vertebroplasty injects polymethyl methacrylate into a painful osteoporotic vertebral body.",
+   "say": "High-yield for the exam: Match the splint to the palsy. The Cock-up splint treats radial nerve palsy, the knuckle-bender treats ulnar nerve palsy, and the Aeroplane splint supports brachial plexus palsy. Skin traction carries only a small load. Skeletal traction carries much more. Tension band wiring turns distraction into compression and is the choice for a displaced transverse patella fracture. A locking compression plate suits osteoporotic and periprosthetic bone and does not necrose periosteum. Vertebroplasty injects polymethyl methacrylate into a painful osteoporotic vertebral body.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Cock-up splint",
+      "Radial nerve palsy"
+     ],
+     [
+      "Knuckle-bender splint",
+      "Ulnar nerve palsy"
+     ],
+     [
+      "Aeroplane splint",
+      "Brachial plexus palsy"
+     ],
+     [
+      "Denis Browne splint",
+      "Used for clubfoot"
+     ],
+     [
+      "Skin versus skeletal",
+      "Skeletal traction carries the heavier load"
+     ],
+     [
+      "Tension band sites",
+      "Patella, olecranon, and medial malleolus"
+     ],
+     [
+      "Locking plate",
+      "Osteoporotic, periarticular, periprosthetic bone"
+     ],
+     [
+      "Vertebroplasty",
+      "Polymethyl methacrylate into the vertebral body"
+     ]
+    ]
    }
   }
  ],

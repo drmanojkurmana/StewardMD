@@ -1,6 +1,7 @@
 {
   "id": "lateral_medullary_syndrome",
   "name": "Lateral medullary (Wallenberg) syndrome",
+  "hyTerms": ["dorsolateral medulla oblongata","intracranial vertebral artery","posterior inferior cerebellar artery","spinal trigeminal nucleus and tract","spinothalamic tract","vestibular nuclei","nucleus ambiguus","descending sympathetic pathway","Horner syndrome","inferior cerebellar peduncle","corticospinal tract","crossed sensory pattern","reduced gag reflex","intractable hiccups","Vertebral artery dissection","Diffusion-weighted MRI","HINTS bedside oculomotor examination","formal swallow assessment","Medial medullary (Dejerine) syndrome","Vestibular neuronitis","intravenous thrombolysis","high-intensity statin","nasogastric feeding","baclofen","chlorpromazine","central neuropathic facial pain","MR or CT angiography"],
   "aliases": [
     "Wallenberg syndrome",
     "posterior inferior cerebellar artery syndrome",
@@ -56,7 +57,9 @@
     ],
     "references": [
       "Bradley and Daroff Neurology in Clinical Practice",
-      "Adams and Victor's Principles of Neurology"
+      "Adams and Victor's Principles of Neurology",
+      "OCEANIC-STROKE trial (NEJM 2026): asundexian 50 mg daily with antiplatelet therapy after noncardioembolic stroke or high-risk TIA, ischaemic stroke 6.2% vs 8.4%, no excess major bleeding",
+      "FDA approval of asundexian for stroke risk reduction after noncardioembolic stroke or high-risk TIA, Nov 2026"
     ],
     "crossLinks": [
       "medial_medullary_syndrome",
@@ -64,7 +67,7 @@
     ],
     "management": [
       "Manage as an acute posterior-circulation stroke, considering intravenous thrombolysis within the window then antiplatelet therapy, while imaging for vertebral artery dissection which may instead warrant anticoagulation",
-      "Institute secondary prevention with antiplatelet or anticoagulant therapy, high-intensity statin, and control of blood pressure, glucose, and other vascular risk factors",
+      "Institute secondary prevention with antiplatelet or anticoagulant therapy, high-intensity statin, and control of blood pressure, glucose, and other vascular risk factors; after a recent noncardioembolic stroke or high-risk TIA with atherosclerosis, the oral factor XIa inhibitor asundexian 50 mg daily, started within 72 hours and added to antiplatelet therapy, lowered recurrent ischaemic stroke (6.2% vs 8.4% at about a year) without more major bleeding (OCEANIC-STROKE; FDA Nov 2026), and is not for patients who need anticoagulation for atrial fibrillation",
       "Keep nil by mouth until formal swallow assessment, using nasogastric feeding and aspiration precautions given the high dysphagia and aspiration risk",
       "Treat vertigo and nausea with vestibular sedatives and antiemetics, and control intractable hiccups with agents such as baclofen or chlorpromazine",
       "Manage persistent central neuropathic facial pain with neuropathic agents",
@@ -110,6 +113,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of lateral medullary (wallenberg) syndrome."
+    },
+    {
+      "id": "lateral_medullary_syndrome-lateral-medullary-wallenberg-syndrome-total-management-aha-asa-2021-2026-eso",
+      "title": "Lateral Medullary (Wallenberg) Syndrome Total Management (AHA / ASA 2021–2026 / ESO)",
+      "page": "/kb/pathways/lateral-medullary-wallenberg-syndrome-total-management-aha-asa-2021-2026-eso.html"
     }
   ],
   "tables": [
@@ -470,6 +478,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "lateral-medullary-syndrome-fig1",
+      "type": "image",
+      "title": "Lateral Medullary Infarct DWI Map",
+      "src": "v1/kb/media/lateral-medullary-syndrome-fig1.webp",
+      "alt": "Axial diffusion MRI of medulla with bright dorsolateral infarct, arrows naming affected tracts, nuclei and clinical deficits.",
+      "caption": "Axial DWI shows dorsolateral medullary infarct with labeled tracts and deficits. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

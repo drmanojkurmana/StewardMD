@@ -1,6 +1,7 @@
 {
   "id": "phenylketonuria",
   "name": "Phenylketonuria",
+  "hyTerms": ["phenylalanine hydroxylase","tetrahydrobiopterin","phenylalanine to tyrosine","phenylketones","autosomal recessive inborn error","intellectual disability","musty or mousy body odour","newborn screening","Newborn bloodspot screening","low-phenylalanine diet","protein substitute","blood phenylalanine levels","sapropterin","pegvaliase","Dihydropteridine reductase","PAH","maternal phenylketonuria embryopathy","microcephaly","congenital heart disease","hypopigmentation","fair hair and skin","eczema","Tetrahydrobiopterin loading test","Quantitative plasma amino acids"],
   "aliases": [
     "PKU",
     "phenylalanine hydroxylase deficiency",
@@ -56,13 +57,14 @@
       "Overlooking the need for strict preconception and pregnancy control in affected mothers"
     ],
     "references": [
-      "Nelson Textbook of Pediatrics, 22e"
+      "Nelson Textbook of Pediatrics, 22e",
+      "FDA approval of sepiapterin for phenylketonuria, Jul 2025"
     ],
     "crossLinks": [],
     "management": [
       "Lifelong low-phenylalanine diet with a phenylalanine-free amino-acid protein substitute as the cornerstone of treatment",
       "Regular monitoring of blood phenylalanine to keep levels within the target therapeutic range and guide dietary adjustment",
-      "Sapropterin, a tetrahydrobiopterin analogue, for cofactor-responsive patients to increase phenylalanine tolerance",
+      "Sapropterin, a tetrahydrobiopterin analogue, or the newer oral sepiapterin (approved Jul 2025 from age 1 month, including some classical PKU) for responsive patients to increase phenylalanine tolerance alongside the diet",
       "Enzyme substitution therapy with pegvaliase for selected adults with inadequate dietary control",
       "Ensuring nutritional adequacy of tyrosine, vitamin B12, iron and micronutrients with growth monitoring on the restricted diet",
       "Preconception counselling for women to establish strict control before pregnancy and prevent maternal phenylketonuria embryopathy",
@@ -107,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of phenylketonuria."
+    },
+    {
+      "id": "phenylketonuria-phenylketonuria-pku-total-management-acmg-european-pku-guidelines",
+      "title": "Phenylketonuria (PKU) Total Management (ACMG / European PKU Guidelines)",
+      "page": "/kb/pathways/phenylketonuria-pku-total-management-acmg-european-pku-guidelines.html"
     }
   ],
   "tables": [
@@ -253,7 +260,7 @@
           "parameter": "Sapropterin",
           "cells": [
             {
-              "text": "For cofactor-responsive patients, to increase phenylalanine tolerance"
+              "text": "For cofactor-responsive patients, to increase phenylalanine tolerance; sepiapterin is a newer oral option from age 1 month"
             }
           ],
           "cite": "c1"
@@ -438,6 +445,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "phenylketonuria-fig1",
+      "type": "image",
+      "title": "Phenylketonuria Screening and Management",
+      "src": "v1/kb/media/phenylketonuria-fig1.webp",
+      "alt": "Infographic with metabolic pathway defect, low phenylalanine diet guidance and positive newborn blood spot screening card",
+      "caption": "Educational graphic of PKU pathway, diet and screening card. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

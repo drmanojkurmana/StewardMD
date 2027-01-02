@@ -150,7 +150,7 @@
       overall = Math.min(digitization, calibration, leadQuality);
     } else {
       overall = Math.min(0.45, ctx.overallCoverage + 0.2);   // partial layout is capped LOW
-      warnings.push("partial paper layout (coverage " + Math.round(ctx.overallCoverage * 100) + "%): the ensemble is NOT run on fabricated data; morphology per-lead only, cross-column axis/concordance unreliable, diagnosis deferred to rhythm strip — clinician review advised");
+      warnings.push("partial paper layout (coverage " + Math.round(ctx.overallCoverage * 100) + "%): the ensemble is NOT run on fabricated data; morphology per-lead only, cross-column axis/concordance unreliable, diagnosis deferred to rhythm strip: clinician review advised");
     }
 
     return {
@@ -167,13 +167,13 @@
   // A clean dense 10s x 12 signal EcgLib can validly consume — ONLY when every lead is fully covered.
   // Returns { dense:[12][N], reason } ; dense is null for partial layouts (never fabricate to fit the API).
   function toDense(recon) {
-    if (!recon.full) return { dense: null, reason: "partial coverage (" + recon.layout + ", " + Math.round(recon.overallCoverage * 100) + "%); EcgLib needs a dense 10s x 12 — refusing to fabricate. Use the rhythm strip + warn." };
+    if (!recon.full) return { dense: null, reason: "partial coverage (" + recon.layout + ", " + Math.round(recon.overallCoverage * 100) + "%); EcgLib needs a dense 10s x 12: refusing to fabricate. Use the rhythm strip + warn." };
     var N = recon.samples, out = [];
     for (var li = 0; li < 12; li++) {
       var lead = new Array(N);
       for (var i = 0; i < N; i++) {
         var v = recon.canvas[li * N + i];
-        if (v !== v) return { dense: null, reason: "residual NaN at supposedly-full coverage — refusing to zero-fill (never fabricate)" };
+        if (v !== v) return { dense: null, reason: "residual NaN at supposedly-full coverage: refusing to zero-fill (never fabricate)" };
         lead[i] = v;
       }
       out.push(lead);

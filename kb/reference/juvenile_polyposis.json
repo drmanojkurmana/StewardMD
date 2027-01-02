@@ -1,6 +1,7 @@
 {
   "id": "juvenile_polyposis",
   "name": "Juvenile polyposis syndrome",
+  "hyTerms": ["SMAD4","BMPR1A","TGF-beta/BMP signalling pathway","hamartomatous juvenile polyps","autosomal dominantly","de novo","rectal bleeding","iron-deficiency anaemia","intussusception","protein-losing enteropathy","colorectal cancer","gastric cancer","hereditary haemorrhagic telangiectasia","arteriovenous malformations","Colonoscopy","upper gastrointestinal endoscopy","polypectomy","colectomy or gastrectomy","Peutz-Jeghers syndrome","Cowden syndrome","Familial adenomatous polyposis","pulmonary and cerebral arteriovenous malformations","iron studies","first-degree relatives"],
   "aliases": [
     "BMPR1A",
     "JPS",
@@ -109,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of juvenile polyposis syndrome."
+    },
+    {
+      "id": "juvenile_polyposis-juvenile-polyposis-syndrome-total-management-acg-nccn-espghan",
+      "title": "Juvenile Polyposis Syndrome Total Management (ACG / NCCN / ESPGHAN)",
+      "page": "/kb/pathways/juvenile-polyposis-syndrome-total-management-acg-nccn-espghan.html"
     }
   ],
   "tables": [
@@ -451,6 +457,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "juvenile-polyposis-fig1",
+      "type": "image",
+      "title": "Juvenile Polyposis Syndrome Pathology",
+      "src": "v1/kb/media/juvenile-polyposis-fig1.webp",
+      "alt": "Cutaway view of a colonic segment with pedunculated polyps, alongside a circular histological inset showing cystically dilated mucin-filled glands in inflamed stroma.",
+      "caption": "Diagram of colonic pedunculated polyps and histology showing dilated cystic glands. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

@@ -1,0 +1,457 @@
+{
+  "id": "nbems",
+  "shortName": "NBEMS",
+  "name": "National Board of Examinations in Medical Sciences",
+  "cityState": "New Delhi, Delhi",
+  "registrarAddress": null,
+  "degreesCovered": [
+    "DNB",
+    "DrNB"
+  ],
+  "sourceFiles": [
+    "NBEMS_Thesis_Protocol_and_Thesis_Submission_Guidelines.pdf"
+  ],
+  "documentYearOrCircular": null,
+  "protocol": {
+    "submissionDeadline": "Broad/super-specialty DNB/DrNB (3 years): 180 days from date of joining; Post-diploma DNB (2 years): 90 days from date of joining (after IEC assessment/approval)",
+    "wordOrPageLimit": "Title 120 characters with spacing; Synopsis (structured) 250-300 words; Introduction 300-500; Review of literature 800-1000; Aim and Objectives up to 200; Material and Methods 1200-1600",
+    "requiredSectionsInOrder": [
+      "Title",
+      "Synopsis [structured]",
+      "Introduction",
+      "Review of literature",
+      "Aim and Objectives",
+      "Material and Methods",
+      "References"
+    ],
+    "referenceCountLimit": "10-25 References [ICMJE style]",
+    "requiredForms": [
+      "Institutional Ethics Committee (IEC) approval before initiation of research work",
+      "Thesis Protocol Approval (TPA) annexure, issued only on official letterhead of the hospital, submitted to NBEMS by the hospital"
+    ],
+    "signatoriesRequired": [
+      "Academic Head/DNB Coordinator (TPA)",
+      "Administrative Head (TPA)"
+    ],
+    "copiesRequired": null
+  },
+  "thesis": {
+    "submissionDeadline": "Broad/super-specialty (3 years): last date 26 months from joining, with late fee Rs. 10,000 up to 27 months; Post-diploma (2 years): research completed by 15 months, last date with late fee 16 months from joining (table layout); modified thesis within 6 weeks of issuance of communication",
+    "pageLimit": {
+      "min": null,
+      "max": 80,
+      "excludes": "No exclusion stated; 80-page maximum includes text, figures, references, annexure and certificates. Introduction restricted to 2 pages, Review of literature 10-12 pages, Discussion 8-10 pages"
+    },
+    "frontMatterInOrder": [
+      "Cover Page or Outer Cover",
+      "Declaration (Fresh Thesis or Modified Thesis format)"
+    ],
+    "certificateWordingVerbatim": {
+      "declaration": "I [Candidate] hereby declare that this thesis entitled \"[Title]\" is 'bonafide' in nature and was carried out by me for under the guidance and supervision of my guide [Guide] and co-guide [Guide]. The interpretations put forth are based on my reading and understanding of the original texts and they are not published anywhere in the form of books, monographs or articles. The other books, articles and websites, which I have made use of are acknowledged at the respective place in the text. For the present thesis, which i am submitting to the National Board of Examinations in Medical Sciences, New Delhi, no degree or diploma or distinction has been conferred on me before elsewhere. Place: Date: (Candidate Signature) Trainee Name: Specialty: Registration Number: COUNTERSIGNED & VERIFIED (Guide Signature) Guide Name: Guide Designation: Institution: Stamp bearing Guide name: (Co-Guide Signature) Co-Guide Name: Co-Guide Designation: Institution: Stamp bearing Co-Guide name: (HOI Signature) HOI Name: HOI Designation: Institution: Stamp bearing HOI name [Modified thesis adds: I hereby declare that the thesis has been modified as per the suggestions by the appraiser.]",
+      "guideCertificate": null,
+      "hodCertificate": null,
+      "principalCertificate": null,
+      "copyright": null,
+      "plagiarism": null
+    },
+    "bodyChaptersInOrder": [
+      "Introduction",
+      "Review of Literature",
+      "Aim and Objectives",
+      "Material and Methods",
+      "Results",
+      "Discussion",
+      "Summary and Conclusion",
+      "References"
+    ],
+    "annexuresInOrder": [
+      "Appendices: questionnaire",
+      "interview schedules",
+      "observation checklists",
+      "informed consent form (ICF)",
+      "Master Chart",
+      "participant information sheet (PIS)",
+      "Thesis Protocol Approval",
+      "Annexure - Thesis Protocol Approval (TPA)",
+      "Declaration cum undertaking for Fresh Thesis",
+      "Declaration cum undertaking for Modified Thesis",
+      "Publication (keywords form)"
+    ],
+    "plagiarismLimitPercent": null,
+    "plagiarismToolNamed": null,
+    "copiesRequired": null,
+    "softCopyFormat": "Soft copy of thesis uploaded on NBEMS website (file format not stated); summary of thesis in hard copy",
+    "bindingType": "Bound thesis with front cover page printed in standard format; modified thesis hard bound and labelled MODIFIED THESIS",
+    "coverColour": null,
+    "spineText": null
+  },
+  "abstract": {
+    "required": true,
+    "wordLimit": null,
+    "fileFormat": null,
+    "headingsInOrder": [],
+    "font": null,
+    "fontSizePt": null,
+    "headingSizePt": null,
+    "lineSpacing": null,
+    "marginsInch": null,
+    "authorAffiliationRule": null
+  },
+  "formatting": {
+    "paperSize": "A4 (21cm X 29.7 cm)",
+    "font": "Times New Roman/Arial/Garamond (preferably), clear and vivid font",
+    "bodyFontSizePt": 12,
+    "chapterHeadingSizePt": null,
+    "subHeadingSizePt": null,
+    "lineSpacing": 1.5,
+    "marginsInch": {
+      "left": 1,
+      "right": 1,
+      "top": 1,
+      "bottom": 1
+    },
+    "pageNumbering": "Numerals (1,2,3....) at bottom centre of all pages; roman numerals in lower-case for preliminary/front pages; every page numbered, no blank page; new chapters and appendices start on new page; chapter headings centred, other headings left-aligned and larger than text",
+    "pageBorder": null,
+    "printSides": "Printed on both sides of the page",
+    "citationStyle": "ICMJE style for protocol references; references cited in text in superscripts",
+    "tableFigureNumberingRule": "Title and numbering with data caption clearly describing nature of table and figure; caption at bottom of table/figure on same page; text description above and on same page as table/figure/graph"
+  },
+  "coverPage": {
+    "linesInOrderVerbatim": [
+      "Title of Thesis",
+      "Trainee's Name",
+      "Year of Thesis",
+      "NBEMS Logo",
+      "Name of Institute",
+      "Guide's Name (Optional)"
+    ],
+    "logoPlacement": "NBEMS Logo listed on Cover Page or Outer Cover (exact position not stated)",
+    "suggestedAppCoverStyle": "nbems_dual"
+  },
+  "ethicsConsent": {
+    "consentLanguagesRequired": [],
+    "witnessCount": null,
+    "ctriRequiredWhen": null,
+    "iecFormsNamed": [
+      "Thesis Protocol Approval (TPA)",
+      "Institutional Ethics Committee (IEC) approval (IEC registered with NECRBHR)"
+    ]
+  },
+  "evidence": [
+    {
+      "field": "name",
+      "value": "National Board of Examinations in Medical Sciences",
+      "file": "NBEMS_Thesis_Protocol_and_Thesis_Submission_Guidelines.pdf",
+      "page": 1,
+      "quote": "NATIONAL BOARD OF EXAMINATIONS IN MEDICAL SCIENCES Medical Enclave, Ansari Nagar, New Delhi"
+    },
+    {
+      "field": "cityState",
+      "value": "New Delhi, Delhi",
+      "file": "NBEMS_Thesis_Protocol_and_Thesis_Submission_Guidelines.pdf",
+      "page": 1,
+      "quote": "Medical Enclave, Ansari Nagar, New Delhi Delhi-110029, INDIA"
+    },
+    {
+      "field": "degreesCovered",
+      "value": "DNB, DrNB",
+      "file": "NBEMS_Thesis_Protocol_and_Thesis_Submission_Guidelines.pdf",
+      "page": 3,
+      "quote": "The DNB/DrNB Trainees are required to submit a thesis at the prescribed time line"
+    },
+    {
+      "field": "protocol.submissionDeadline",
+      "value": "Broad/super-specialty DNB/DrNB (3 years): 180 days from date of joining; Post-diploma DNB (2 years): 90 days from date of joining (after IEC assessment/approval)",
+      "file": "NBEMS_Thesis_Protocol_and_Thesis_Submission_Guidelines.pdf",
+      "page": 6,
+      "quote": "Submission Of Thesis Protocol 180 days from date of joining 90 days from date of joining"
+    },
+    {
+      "field": "protocol.wordOrPageLimit",
+      "value": "Title 120 characters with spacing; Synopsis (structured) 250-300 words; Introduction 300-500; Review of literature 800-1000; Aim and Objectives up to 200; Material and Methods 1200-1600",
+      "file": "NBEMS_Thesis_Protocol_and_Thesis_Submission_Guidelines.pdf",
+      "page": 5,
+      "quote": "Title : 120 characters (with spacing) Synopsis [structured] : 250-300 Introduction : 300-500"
+    },
+    {
+      "field": "protocol.wordOrPageLimit",
+      "value": "Review/Aim/Material limits",
+      "file": "NBEMS_Thesis_Protocol_and_Thesis_Submission_Guidelines.pdf",
+      "page": 5,
+      "quote": "Review of literature : 800-1000 Aim and Objectives : Up to 200 Material and Methods : 1200-1600"
+    },
+    {
+      "field": "protocol.requiredSectionsInOrder",
+      "value": "Title, Synopsis [structured], Introduction, Review of literature, Aim and Objectives, Material and Methods, References",
+      "file": "NBEMS_Thesis_Protocol_and_Thesis_Submission_Guidelines.pdf",
+      "page": 5,
+      "quote": "The thesis protocol should be restricted to the following word limits:"
+    },
+    {
+      "field": "protocol.referenceCountLimit",
+      "value": "10-25 References [ICMJE style]",
+      "file": "NBEMS_Thesis_Protocol_and_Thesis_Submission_Guidelines.pdf",
+      "page": 5,
+      "quote": "10-25 25 References [ICMJE style]"
+    },
+    {
+      "field": "protocol.requiredForms",
+      "value": "IEC approval mandatory",
+      "file": "NBEMS_Thesis_Protocol_and_Thesis_Submission_Guidelines.pdf",
+      "page": 5,
+      "quote": "It is mandatory to have Ethics committee approval before initiation of the research work."
+    },
+    {
+      "field": "protocol.requiredForms",
+      "value": "TPA submission",
+      "file": "NBEMS_Thesis_Protocol_and_Thesis_Submission_Guidelines.pdf",
+      "page": 5,
+      "quote": "the same has to be submitted to NBEMS by the concerned hospital as per format specified in Annexure - Thesis Protocol Approval (TPA)."
+    },
+    {
+      "field": "protocol.requiredForms",
+      "value": "TPA letterhead",
+      "file": "NBEMS_Thesis_Protocol_and_Thesis_Submission_Guidelines.pdf",
+      "page": 20,
+      "quote": "Annexure - Thesis Protocol Approval (TPA) (To be issued only on Official letterhead of the hospital)"
+    },
+    {
+      "field": "protocol.signatoriesRequired",
+      "value": "Academic Head/DNB Coordinator (TPA), Administrative Head (TPA)",
+      "file": "NBEMS_Thesis_Protocol_and_Thesis_Submission_Guidelines.pdf",
+      "page": 20,
+      "quote": "Name & Signature of the Academic Head/DNB Coordinator Name & Signature of Administrative Head"
+    },
+    {
+      "field": "thesis.submissionDeadline",
+      "value": "3-year timeline",
+      "file": "NBEMS_Thesis_Protocol_and_Thesis_Submission_Guidelines.pdf",
+      "page": 16,
+      "quote": "Last date for submission of Thesis for Assessment 26 months from date of joining"
+    },
+    {
+      "field": "thesis.submissionDeadline",
+      "value": "Late fee / post-diploma",
+      "file": "NBEMS_Thesis_Protocol_and_Thesis_Submission_Guidelines.pdf",
+      "page": 16,
+      "quote": "Last date for submission of Thesis with late fees of Rs. 10,000/- 27 months from date of joining 16 months from date of joining"
+    },
+    {
+      "field": "thesis.submissionDeadline",
+      "value": "Modified thesis 6 weeks",
+      "file": "NBEMS_Thesis_Protocol_and_Thesis_Submission_Guidelines.pdf",
+      "page": 14,
+      "quote": "Modified thesis is required to be submitted within 6 weeks of issuance of the communication."
+    },
+    {
+      "field": "thesis.pageLimit.max",
+      "value": 80,
+      "file": "NBEMS_Thesis_Protocol_and_Thesis_Submission_Guidelines.pdf",
+      "page": 9,
+      "quote": "The thesis should be restricted to the size of 80 pages (maximum)."
+    },
+    {
+      "field": "thesis.pageLimit.excludes",
+      "value": "No exclusion stated; 80-page maximum includes text, figures, references, annexure and certificates. Introduction restricted to 2 pages, Review of literature 10-12 pages, Discussion 8-10 pages",
+      "file": "NBEMS_Thesis_Protocol_and_Thesis_Submission_Guidelines.pdf",
+      "page": 9,
+      "quote": "This includes the text, figures, references, annexure, and certificates etc."
+    },
+    {
+      "field": "thesis.pageLimit.excludes",
+      "value": "Section page restrictions",
+      "file": "NBEMS_Thesis_Protocol_and_Thesis_Submission_Guidelines.pdf",
+      "page": 9,
+      "quote": "Restrict the introduction to 2 pages, Review of literature to 10-12 pages, and Discussion to 8-10 pages."
+    },
+    {
+      "field": "thesis.frontMatterInOrder",
+      "value": "Cover Page or Outer Cover, Declaration (Fresh Thesis or Modified Thesis format)",
+      "file": "NBEMS_Thesis_Protocol_and_Thesis_Submission_Guidelines.pdf",
+      "page": 12,
+      "quote": "1. Cover Page or Outer Cover- It should carry the following details:"
+    },
+    {
+      "field": "thesis.frontMatterInOrder",
+      "value": "Declaration layout item",
+      "file": "NBEMS_Thesis_Protocol_and_Thesis_Submission_Guidelines.pdf",
+      "page": 12,
+      "quote": "3. Declaration- Under the declaration, trainees shall submit the declaration as per format specified for Fresh Thesis or Modified Thesis."
+    },
+    {
+      "field": "thesis.certificateWordingVerbatim.declaration",
+      "value": "Fresh thesis declaration (see JSON value)",
+      "file": "NBEMS_Thesis_Protocol_and_Thesis_Submission_Guidelines.pdf",
+      "page": 21,
+      "quote": "hereby declare that this thesis entitled is 'bonafide' in nature and was carried out by me"
+    },
+    {
+      "field": "thesis.certificateWordingVerbatim.declaration",
+      "value": "Modified thesis sentence",
+      "file": "NBEMS_Thesis_Protocol_and_Thesis_Submission_Guidelines.pdf",
+      "page": 22,
+      "quote": "I hereby declare that the thesis has been modified as per the suggestions by the appraiser."
+    },
+    {
+      "field": "thesis.bodyChaptersInOrder",
+      "value": "Introduction, Review of Literature, Aim and Objectives, Material and Methods",
+      "file": "NBEMS_Thesis_Protocol_and_Thesis_Submission_Guidelines.pdf",
+      "page": 12,
+      "quote": "4. Introduction- It should be focused on the research question"
+    },
+    {
+      "field": "thesis.bodyChaptersInOrder",
+      "value": "Results to References",
+      "file": "NBEMS_Thesis_Protocol_and_Thesis_Submission_Guidelines.pdf",
+      "page": 12,
+      "quote": "9. Results- Results should be organized in readily identifiable sections"
+    },
+    {
+      "field": "thesis.bodyChaptersInOrder",
+      "value": "Summary and Conclusion",
+      "file": "NBEMS_Thesis_Protocol_and_Thesis_Submission_Guidelines.pdf",
+      "page": 12,
+      "quote": "11. Summary and Conclusion- This should be a precis of the findings of the thesis"
+    },
+    {
+      "field": "thesis.annexuresInOrder",
+      "value": "Appendices list",
+      "file": "NBEMS_Thesis_Protocol_and_Thesis_Submission_Guidelines.pdf",
+      "page": 13,
+      "quote": "questionnaire, interview schedules, observation checklists, informed consent form (ICF), Master Chart, participant information sheet (PIS) and Thesis Protocol Approval"
+    },
+    {
+      "field": "thesis.softCopyFormat",
+      "value": "Soft copy of thesis uploaded on NBEMS website (file format not stated); summary of thesis in hard copy",
+      "file": "NBEMS_Thesis_Protocol_and_Thesis_Submission_Guidelines.pdf",
+      "page": 15,
+      "quote": "Along with your thesis, send the summary of your thesis as per the earlier format in hard copy. Soft copy for thesis has to be uploaded on website."
+    },
+    {
+      "field": "thesis.bindingType",
+      "value": "Bound thesis with front cover page printed in standard format; modified thesis hard bound and labelled MODIFIED THESIS",
+      "file": "NBEMS_Thesis_Protocol_and_Thesis_Submission_Guidelines.pdf",
+      "page": 18,
+      "quote": "Thesis should be bound and the front cover page should be printed in the standard format."
+    },
+    {
+      "field": "thesis.bindingType",
+      "value": "Modified hard bound",
+      "file": "NBEMS_Thesis_Protocol_and_Thesis_Submission_Guidelines.pdf",
+      "page": 14,
+      "quote": "Modified thesis should be hard bound and the front cover page should be printed in the standard format. However, it should be labeled as MODIFIED THESIS."
+    },
+    {
+      "field": "abstract.required",
+      "value": true,
+      "file": "NBEMS_Thesis_Protocol_and_Thesis_Submission_Guidelines.pdf",
+      "page": 18,
+      "quote": "A bound thesis should be accompanied with: a. Print out of online application form b. Synopsis of thesis"
+    },
+    {
+      "field": "formatting.paperSize",
+      "value": "A4 (21cm X 29.7 cm)",
+      "file": "NBEMS_Thesis_Protocol_and_Thesis_Submission_Guidelines.pdf",
+      "page": 9,
+      "quote": "Typewriting of the Thesis work should always be done on an A4 size sheet having dimensions 21cm X 29.7 cm."
+    },
+    {
+      "field": "formatting.font",
+      "value": "Times New Roman/Arial/Garamond (preferably), clear and vivid font",
+      "file": "NBEMS_Thesis_Protocol_and_Thesis_Submission_Guidelines.pdf",
+      "page": 9,
+      "quote": "using a clear and vivid font, preferably, Times New Roman/Arial/ Garamond size 12 font"
+    },
+    {
+      "field": "formatting.bodyFontSizePt",
+      "value": 12,
+      "file": "NBEMS_Thesis_Protocol_and_Thesis_Submission_Guidelines.pdf",
+      "page": 9,
+      "quote": "Times New Roman/Arial/ Garamond size 12 font, 1\" margins should be left on all four sides."
+    },
+    {
+      "field": "formatting.lineSpacing",
+      "value": 1.5,
+      "file": "NBEMS_Thesis_Protocol_and_Thesis_Submission_Guidelines.pdf",
+      "page": 9,
+      "quote": "The thesis should be typed in 1.5 space using a clear and vivid font"
+    },
+    {
+      "field": "formatting.marginsInch",
+      "value": "1 inch all four sides",
+      "file": "NBEMS_Thesis_Protocol_and_Thesis_Submission_Guidelines.pdf",
+      "page": 9,
+      "quote": "1\" margins should be left on all four sides."
+    },
+    {
+      "field": "formatting.pageNumbering",
+      "value": "Numerals (1,2,3....) at bottom centre of all pages; roman numerals in lower-case for preliminary/front pages; every page numbered, no blank page; new chapters and appendices start on new page; chapter headings centred, other headings left-aligned and larger than text",
+      "file": "NBEMS_Thesis_Protocol_and_Thesis_Submission_Guidelines.pdf",
+      "page": 9,
+      "quote": "Use numerals (1,2,3....) at the bottom in the centre of the pages to number all the pages."
+    },
+    {
+      "field": "formatting.pageNumbering",
+      "value": "Roman preliminary",
+      "file": "NBEMS_Thesis_Protocol_and_Thesis_Submission_Guidelines.pdf",
+      "page": 9,
+      "quote": "Use roman numerals for the preliminary pages in the lower-case to number front pages."
+    },
+    {
+      "field": "formatting.printSides",
+      "value": "Printed on both sides of the page",
+      "file": "NBEMS_Thesis_Protocol_and_Thesis_Submission_Guidelines.pdf",
+      "page": 9,
+      "quote": "It should be printed on both sides of the page and every page has to be numbered. Do not leave any page blank."
+    },
+    {
+      "field": "formatting.citationStyle",
+      "value": "ICMJE style for protocol references; references cited in text in superscripts",
+      "file": "NBEMS_Thesis_Protocol_and_Thesis_Submission_Guidelines.pdf",
+      "page": 13,
+      "quote": "12. References- Relevant References should be cited in the text of the protocol (in superscripts)."
+    },
+    {
+      "field": "formatting.tableFigureNumberingRule",
+      "value": "Title and numbering with data caption clearly describing nature of table and figure; caption at bottom of table/figure on same page; text description above and on same page as table/figure/graph",
+      "file": "NBEMS_Thesis_Protocol_and_Thesis_Submission_Guidelines.pdf",
+      "page": 10,
+      "quote": "Title and numbering along with data caption that clearly describes the nature of table and figure."
+    },
+    {
+      "field": "formatting.tableFigureNumberingRule",
+      "value": "Caption position",
+      "file": "NBEMS_Thesis_Protocol_and_Thesis_Submission_Guidelines.pdf",
+      "page": 10,
+      "quote": "Illustrate the caption at the bottom of the table and figure and on the same page."
+    },
+    {
+      "field": "coverPage.linesInOrderVerbatim",
+      "value": "Title of Thesis, Trainee's Name, Year of Thesis, NBEMS Logo, Name of Institute, Guide's Name (Optional)",
+      "file": "NBEMS_Thesis_Protocol_and_Thesis_Submission_Guidelines.pdf",
+      "page": 12,
+      "quote": "a. Title of Thesis b. Trainee's Name c. Year of Thesis d. NBEMS Logo e. Name of Institute f. Guide's Name (Optional)"
+    },
+    {
+      "field": "coverPage.logoPlacement",
+      "value": "NBEMS Logo listed on Cover Page or Outer Cover (exact position not stated)",
+      "file": "NBEMS_Thesis_Protocol_and_Thesis_Submission_Guidelines.pdf",
+      "page": 12,
+      "quote": "d. NBEMS Logo e. Name of Institute"
+    },
+    {
+      "field": "coverPage.suggestedAppCoverStyle",
+      "value": "nbems_dual",
+      "file": "NBEMS_Thesis_Protocol_and_Thesis_Submission_Guidelines.pdf",
+      "page": 12,
+      "quote": "d. NBEMS Logo e. Name of Institute f. Guide's Name (Optional)"
+    },
+    {
+      "field": "ethicsConsent.iecFormsNamed",
+      "value": "Thesis Protocol Approval (TPA), Institutional Ethics Committee (IEC) approval (IEC registered with NECRBHR)",
+      "file": "NBEMS_Thesis_Protocol_and_Thesis_Submission_Guidelines.pdf",
+      "page": 7,
+      "quote": "It should be registered with the National Ethics Committee Registry for Biomedical and Health Research (NECRBHR)"
+    }
+  ]
+}

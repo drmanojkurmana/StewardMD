@@ -1,6 +1,7 @@
 {
   "id": "complement_c1_inhibitor_deficiency",
   "name": "Complement C1 inhibitor deficiency",
+  "hyTerms": ["serine protease inhibitor","classical complement pathway","contact (kallikrein-kinin) system","hereditary angioedema","autosomal dominant","plasma kallikrein","high-molecular-weight kininogen","B2 receptors","vascular permeability","subcutaneous and submucosal oedema","low C4","non-pruritic, non-urticarial angioedema","C1 esterase inhibitor","laryngeal involvement","asphyxiation","surgical abdomen","laparotomy","ACE inhibitors","C1-INH concentrate","bradykinin B2-receptor antagonist","attenuated androgens","Acquired C1-INH deficiency","low C1q","Laryngeal oedema","stridor","third-space fluid loss","C1 inhibitor functional activity assay","SERPING1 gene sequencing","Gleich syndrome","Systemic capillary leak syndrome","icatibant","lanadelumab","berotralstat"],
   "aliases": [
     "Hereditary angioedema",
     "C1-INH deficiency",
@@ -61,14 +62,15 @@
     "references": [
       "Middleton's Allergy: Principles and Practice, current edition",
       "World Allergy Organization/European Academy of Allergy guideline on hereditary angioedema",
-      "Stiehm's Immune Deficiencies, current edition"
+      "Stiehm's Immune Deficiencies, current edition",
+      "US Food and Drug Administration. Novel drug approvals for 2025: Ekterly (sebetralstat, 3 July 2025), Andembry (garadacimab, 16 June 2025), Dawnzera (donidalorsen, 21 August 2025)."
     ],
     "crossLinks": [],
     "management": [
-      "Treat acute attacks with a bradykinin-targeted agent - plasma-derived or recombinant C1-inhibitor concentrate, the bradykinin B2-receptor antagonist icatibant, or a kallikrein inhibitor - rather than antihistamines, corticosteroids or adrenaline, which are ineffective",
+      "Treat acute attacks with a bradykinin-targeted agent - plasma-derived or recombinant C1-inhibitor concentrate, the bradykinin B2-receptor antagonist icatibant, a kallikrein inhibitor, or oral sebetralstat at attack onset (approved July 2025), rather than antihistamines, corticosteroids or adrenaline, which are ineffective",
       "Secure the airway urgently and early in laryngeal attacks because of the risk of fatal asphyxiation",
       "Provide short-term prophylaxis with C1-inhibitor concentrate before dental work, surgery or other anticipated trauma",
-      "Offer long-term prophylaxis where attacks are frequent or severe, using C1-inhibitor replacement, a kallikrein inhibitor such as lanadelumab, the oral agent berotralstat, or attenuated androgens or antifibrinolytics where these are unavailable",
+      "Offer long-term prophylaxis where attacks are frequent or severe, using C1-inhibitor replacement, a kallikrein inhibitor such as lanadelumab, the oral agent berotralstat, the monthly factor XIIa antibody garadacimab or the antisense drug donidalorsen (both approved 2025), or attenuated androgens or antifibrinolytics where these are unavailable",
       "Avoid known triggers, in particular ACE inhibitors and oestrogen-containing preparations",
       "Equip patients with an on-demand supply and a written emergency management plan",
       "Provide genetic counselling and family screening given the autosomal dominant inheritance",
@@ -105,7 +107,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: Treat acute attacks with a bradykinin-targeted agent - plasma-derived or recombinant C1-inhibitor concentrate, the bradykinin B2-receptor antagonist icatibant, or a kallikrein inhibitor - rather than antihistamines,"
+          "action": "Targeted management: Treat acute attacks with a bradykinin-targeted agent - plasma-derived or recombinant C1-inhibitor concentrate, the bradykinin B2-receptor antagonist icatibant, a kallikrein inhibitor, or oral sebetralstat at attack onset (approved July 2025), rather than antihistamines,"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -160,11 +162,6 @@
       "id": "c1",
       "label": "Middleton's Allergy: Principles and Practice",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 314-17",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -266,7 +263,7 @@
           "parameter": "Bradykinin-targeted acute treatment",
           "cells": [
             {
-              "text": "Plasma-derived or recombinant C1-inhibitor concentrate, or a B2-receptor antagonist"
+              "text": "Plasma-derived or recombinant C1-inhibitor concentrate, a B2-receptor antagonist, or oral sebetralstat"
             }
           ],
           "cite": "c1"
@@ -293,7 +290,7 @@
           "parameter": "Long-term prophylaxis",
           "cells": [
             {
-              "text": "Where attacks are frequent or severe; C1-inhibitor replacement, kallikrein inhibitor or oral agents"
+              "text": "Where attacks are frequent or severe; C1-inhibitor replacement, kallikrein inhibitor, oral berotralstat, garadacimab or donidalorsen"
             }
           ],
           "cite": "c1"

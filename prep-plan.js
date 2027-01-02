@@ -63,9 +63,13 @@
    * Radiology course, whose qualifying degree is MD Radiodiagnosis and whose interventional radiology lessons and MCQs
    * live there: owner 2026-10-17, "why can I not see the 1000+ IR MCQs, module and lessons"), then Biostatistics. */
   var INI_GENERAL = ["ss-general-medicine", "ss-general-surgery"];
+  /* Courses whose NEET-SS paper is their own (Medical Oncology, so no group pairs them with General Medicine) but whose INI-SS
+     qualifying degree is MD General Medicine (owner 2026-10-28: "ini medical onco plus gen medicine module"). */
+  var INI_PAIR = { "ss-medical-oncology": "ss-general-medicine" };
   function iniSubjects(id) {
     if (!id) return [];
     var out = [id];
+    if (INI_PAIR[id] && out.indexOf(INI_PAIR[id]) < 0) out.push(INI_PAIR[id]);
     INI_GENERAL.forEach(function (gen) {
       if (gen === id || id === "ss-radiology" || id === "ss-biostatistics") return;
       for (var gi = 0; gi < SS_GROUPS.length; gi++) {
@@ -95,6 +99,9 @@
     return c;
   }
   var MINUTES = [15, 30, 60, 90, 120];
+  // The first-open goals (prep-ob2.js: 5, 10, 20 min) are kept too; Settings lists the current one beside MINUTES.
+  var OB_MINUTES = [5, 10, 20];
+  function minsWith(cur) { return MINUTES.indexOf(cur) >= 0 || OB_MINUTES.indexOf(cur) < 0 ? MINUTES : [cur].concat(MINUTES).sort(function (a, b) { return a - b; }); }
   /* Blueprints: marks per subject as published. FMGE: NBEMS FMGE October 2026 information bulletin, section 12.2
      (pre and para clinical 100, clinical 200). Radiotherapy (5) has no subject in the bank and is left out. */
   var BLUEPRINT = {
@@ -106,7 +113,11 @@
 
   function choiceOf(id) { for (var i = 0; i < EXAM_CHOICES.length; i++) if (EXAM_CHOICES[i].id === id) return EXAM_CHOICES[i]; return null; }
   function emptyCfg() { return { ob: 0, exam: null, date: null, min: 30, rem: null }; }
-  function needsOnboard(store) { return !(store && store.pl && store.pl.ob); }
+  // v2 first open (prep-ob2.js, flag smd_prep_ob2 default ON): shown until pl.ob2, while nothing is answered yet.
+  function needsOnboard(store) {
+    if (!NODE && G.PREP_OB2 && G.PREP_OB2.on()) return G.PREP_OB2.needs(store);
+    return !(store && store.pl && store.pl.ob);
+  }
   // "YYYY-MM-DD" -> local day number on the same scale as SPECIALTY_CORE.dayNum; null when not a date.
   function dayOfDate(s) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || "")); return m ? Math.floor(Date.UTC(+m[1], +m[2] - 1, +m[3]) / 864e5) : null; }
   // Days to the exam: null without a date or once it has passed; 0 on the day.
@@ -199,15 +210,17 @@
      in the weak modules (at least 5, else none). The list reads reviews, lesson, new questions, mock.
      -> { items: [{ k, n?, min, ... }], total, minutes }. Every total fits the minutes. */
   function planDay(o) {
-    var left = o.minutes, rev = null, lesson = null, mock = null, fresh = null, late = o.daysLeft != null && o.daysLeft <= 14;
+    var left = o.minutes, rev = null, lesson = null, mock = null, fresh = null, late = o.late || (o.daysLeft != null && o.daysLeft <= 14);
     if (o.due > 0) {
       var nr = Math.min(o.due, Math.floor(left / REV_MIN));
       if (nr > 0) { rev = { k: "rev", n: nr, min: Math.ceil(nr * REV_MIN) }; left -= rev.min; }
     }
+    // A timetable rest day (prep-timetable.js): due reviews only.
+    if (o.rest) { var r0 = [rev].filter(Boolean); return { items: r0, total: r0.reduce(function (a, it) { return a + it.min; }, 0), minutes: o.minutes }; }
     if (o.mock && (o.weekend || late) && left >= o.mock.min) { mock = { k: "mock", id: o.mock.id, label: o.mock.label, min: o.mock.min }; left -= mock.min; }
     if (o.lesson && !late && left >= o.lesson.minutes) { lesson = { k: "lsn", m: o.lesson.m, s: o.lesson.s, title: o.lesson.title, min: o.lesson.minutes }; if (o.lesson.k && o.lesson.k !== o.lesson.m) lesson.l = o.lesson.k; left -= lesson.min; }
     var per = o.perQ || 1, nn = Math.floor(left / per);
-    if (nn >= 5) { fresh = { k: "new", n: nn, min: Math.ceil(nn * per), mods: (o.weak || []).slice(0, 3) }; left -= fresh.min; }
+    if (nn >= 5) { fresh = { k: "new", n: nn, min: Math.ceil(nn * per), mods: (o.weak || []).slice(0, 3) }; if (o.tts) fresh.tts = o.tts; left -= fresh.min; }
     var items = [rev, lesson, fresh, mock].filter(Boolean);
     return { items: items, total: items.reduce(function (a, it) { return a + it.min; }, 0), minutes: o.minutes };
   }
@@ -225,8 +238,11 @@
     if (it.k === "new") { var y = Math.min(it.n, Math.max(0, newToday(store, today) - (it.base || 0))); return { x: y, of: it.n, done: y >= it.n }; }
     if (it.k === "lsn") { var l = (store.ls || {})[it.l || it.m], d = !!(l && l.done && dayOf(l.done) === today); return { x: d ? 1 : 0, of: 1, done: d }; }
     if (it.k === "mock") { var m = (store.mh || []).some(function (h) { return dayOf(h.ts) === today && h.ts >= (it.t0 || 0); }); return { x: m ? 1 : 0, of: 1, done: m }; }
+    // ReWise practice (prep-timetable.js planItems): answers in its modules since the plan was made, old or new.
+    if (it.k === "prac" || it.k === "mix") { var z = Math.min(it.n, Math.max(0, modAnswers(store, it.mods) - (it.b0 || 0))); return { x: z, of: it.n, done: z >= it.n }; }
     return { x: 0, of: 1, done: false };
   }
+  function modAnswers(store, mods) { var n = 0; (mods || []).forEach(function (p) { var r = (store.mod || {})[p.m]; if (r) n += r.t || 0; }); return n; }
   // The answer log prep.js keeps: [module, 1|0], newest last, at most RA_MAX.
   function noteAnswer(store, mid, ok) { var ra = store.ra || (store.ra = []); ra.push([mid, ok ? 1 : 0]); if (ra.length > RA_MAX) ra.splice(0, ra.length - RA_MAX); }
 
@@ -249,7 +265,7 @@
   var PURE = { xpOf: xpOf, levelOf: levelOf, EXAM_CHOICES: EXAM_CHOICES, SS_GROUPS: SS_GROUPS, MINUTES: MINUTES, BLUEPRINT: BLUEPRINT, choiceOf: choiceOf,
     ssGroupOf: ssGroupOf, ssGroupSubjects: ssGroupSubjects, ssGroupExtras: ssGroupExtras, iniSubjects: iniSubjects, defaultSsGroup: defaultSsGroup, planProfileId: planProfileId, planGroup: planGroup, normalizePlan: normalizePlan, emptyCfg: emptyCfg, needsOnboard: needsOnboard,
     dayOfDate: dayOfDate, daysLeft: daysLeft, geo: geo, readiness: readiness, subjectAction: subjectAction, pickLesson: pickLesson, planDay: planDay,
-    newToday: newToday, dueNow: dueNow, itemProgress: itemProgress, noteAnswer: noteAnswer, isQ: isQ };
+    newToday: newToday, dueNow: dueNow, itemProgress: itemProgress, modAnswers: modAnswers, noteAnswer: noteAnswer, isQ: isQ };
   if (NODE) { module.exports = PURE; return; }
 
   /* ================= browser ================= */
@@ -266,6 +282,7 @@
   };
   function ic(n) { return '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ICO[n] + "</svg>"; }
   function esc(s) { return H.esc(s); }
+  function subjName(sid) { var sb = H.subjectById(sid); return sb ? H.tx(sb.name) : sid; }
   function store() { return H.store(); }
   function cfg() { var s = store(); if (!s.pl) s.pl = emptyCfg(); return s.pl; }
   function dayOf(ms) { return CORE.dayNum(ms, new Date(ms).getTimezoneOffset()); }
@@ -313,15 +330,22 @@
     var inExam = {}; order.forEach(function (id) { inExam[id] = 1; });
     var weak = H.pure.weakModules(s, 6).map(function (m) { return { s: H.subjectOfModule(m), m: m }; }).filter(function (x) { return x.s && inExam[x.s]; });
     var wd = new Date().getDay();
-    var p = planDay({ minutes: cfg().min || 30, due: dueNow(s, td), perQ: ex.sec / 60, lesson: pickLesson(lessons.filter(function (l) { return inExam[l.s]; }), order, s),
-      mock: mockFor(), weekend: wd === 0 || wd === 6, daysLeft: examDays(), weak: weak });
+    // Revision timetable (prep-timetable.js): a study day takes its new questions and lesson from that day's subject,
+    // a rest day keeps only reviews, the revision stretch plans like the last two weeks.
+    // ReWise (timetable v2): the day's blocks become the plan (read, practise, mixed, the grand test), sized to its hours.
+    var RW = G.PREP_TT && G.PREP_TT.planItems ? G.PREP_TT.planItems(H, { due: dueNow(s, td), lessons: lessons }) : null;
+    var TW = !RW && G.PREP_TT ? G.PREP_TT.today(H) : null, ttSid = TW && TW.k === "study" ? TW.sid : null;
+    if (ttSid) { order = [ttSid]; weak = TW.mods || []; }
+    var p = RW || planDay({ minutes: cfg().min || 30, due: dueNow(s, td), perQ: ex.sec / 60, lesson: pickLesson(lessons.filter(function (l) { return ttSid ? l.s === ttSid : inExam[l.s]; }), order, s),
+      mock: mockFor(), weekend: wd === 0 || wd === 6, daysLeft: examDays(), weak: weak, rest: !!(TW && TW.k === "rest"), late: !!(TW && TW.k === "rev"), tts: ttSid });
     var due0 = dueNow(s, td), base = newToday(s, td), t0 = Date.now();
-    p.items.forEach(function (it) { if (it.k === "rev") it.due0 = due0; if (it.k === "new") it.base = base; if (it.k === "mock") it.t0 = t0; });
-    s.pt = { d: td, ex: ex.id, min: cfg().min || 30, items: p.items, total: p.total };   // the minutes step can be skipped: the plan was built on 30
+    p.items.forEach(function (it) { if (it.k === "rev") it.due0 = due0; if (it.k === "new") it.base = base; if (it.k === "mock") it.t0 = t0; if (it.k === "prac" || it.k === "mix") it.b0 = modAnswers(s, it.mods); });
+    s.pt = { d: td, ex: ex.id, min: cfg().min || 30, items: p.items, total: p.total };
+    if (RW) { s.pt.cap = RW.cap; s.pt.rw = 1; }   // the minutes step can be skipped: the plan was built on 30
     H.save();
     return s.pt;
   }
-  function planValid(s) { return s.pt && s.pt.d === H.today() && s.pt.ex === H.exam().id && s.pt.min === cfg().min; }
+  function planValid(s) { return s.pt && s.pt.d === H.today() && s.pt.ex === H.exam().id && s.pt.min === cfg().min; }   // a timetable change clears s.pt
 
   /* ---------- home ---------- */
   // The readiness card (2026-10-10 quiet pass): the score and the days to the exam as two figures, one bar for the score,
@@ -360,18 +384,20 @@
   }
   // Section heads: a small line above each, from real data (today's date for the plan).
   function eyebrow() { try { return new Date().toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" }); } catch (e) { return ""; } }
-  function planHead() { return '<p class="pn-eb" aria-hidden="true">' + esc(eyebrow()) + '</p><h2 class="pn-h">Today\'s plan</h2>'; }
+  function planHead() { return '<p class="pn-eb" aria-hidden="true">' + esc(eyebrow()) + '</p><h2 class="pn-h">Today\'s plan</h2>' + (G.PREP_TT ? G.PREP_TT.lineHtml(H) : ""); }
   // The item's one-line name: the plan row, the widget's "next" and the Live Activity.
   function itemTitle(it) {
+    if (it.ttl) return it.ttl;
     return it.k === "rev" ? "Review " + plural(it.n, "due question", "due questions") : it.k === "lsn" ? "Lesson: " + it.title :
       it.k === "new" ? plural(it.n, "new question", "new questions") : "Mini mock: " + String(it.label || "").replace(/ pattern$/, "");
   }
   function itemHtml(it, pr, nextUp) {
     var t = itemTitle(it), sub, attrs = "";
     if (it.k === "rev") { sub = "About " + it.min + " min" + (pr.x && !pr.done ? " · " + pr.x + " of " + it.n + " done" : ""); }
-    else if (it.k === "lsn") { sub = "About " + it.min + " min" + (it.l ? "" : ", then 3 quick questions"); attrs = ' data-s="' + esc(it.s) + '" data-m="' + esc(it.m) + '"' + (it.l ? ' data-l="' + esc(it.l) + '"' : ""); }
-    else if (it.k === "new") { sub = (it.mods && it.mods.length ? "In your weakest modules" : "Where you left off") + " · about " + it.min + " min" + (pr.x && !pr.done ? " · " + pr.x + " of " + it.n + " done" : ""); }
-    else { sub = "50 questions, " + it.min + " min, marked like the exam"; }
+    else if (it.k === "lsn") { sub = (it.rw ? "ReWise · " : "") + "About " + it.min + " min" + (it.l ? "" : ", then 3 quick questions"); attrs = ' data-s="' + esc(it.s) + '" data-m="' + esc(it.m) + '"' + (it.l ? ' data-l="' + esc(it.l) + '"' : ""); }
+    else if (it.k === "new") { sub = (it.tts ? "Timetable: " + subjName(it.tts) : it.mods && it.mods.length ? "In your weakest modules" : "Where you left off") + " · about " + it.min + " min" + (pr.x && !pr.done ? " · " + pr.x + " of " + it.n + " done" : ""); }
+    else if (it.k === "prac" || it.k === "mix") { sub = (it.sub || "ReWise") + " · about " + it.min + " min" + (pr.x && !pr.done ? " · " + pr.x + " of " + it.n + " done" : ""); }
+    else { sub = it.sub || "50 questions, " + it.min + " min, marked like the exam"; }
     var act = it.k === "lsn" ? "l-open" : "p-go";
     // The first task not yet done is the one filled control on home ("Up next").
     var now = !pr.done && nextUp;
@@ -389,7 +415,7 @@
   function planHtml(pt, live) {
     if (!pt) return '<div class="pl-plan pl-wait" role="status"><p class="pn-mut pn-small">Working out today\'s plan</p></div>';
     var s = store(), td = H.today(), prs = pt.items.map(function (it) { return itemProgress(it, s, td, dayOf); }), done = prs.filter(function (p) { return p.done; }).length;
-    var foot = !pt.items.length ? "Nothing to plan yet for this exam." : done === pt.items.length ? "Today's plan is done. Anything more still counts." : "About " + pt.total + " of your " + (pt.min || 30) + " minutes";
+    var foot = !pt.items.length ? (pt.rw ? "Nothing planned today in ReWise." : "Nothing to plan yet for this exam.") : done === pt.items.length ? "Today's plan is done. Anything more still counts." : "About " + pt.total + " of your " + (pt.cap || pt.min || 30) + " minutes";
     var cele = !!(live && pt.items.length && done === pt.items.length && celePlan());
     var firstOpen = -1; prs.some(function (p, i) { if (!p.done) { firstOpen = i; return true; } return false; });
     return '<div class="pl-plan"' + (cele ? ' data-cele="balloons"' : "") + ">" + (pt.items.length ? '<ul class="pn-group pl-list">' + pt.items.map(function (it, i) { return itemHtml(it, prs[i], i === firstOpen); }).join("") + "</ul>" : "") +
@@ -406,20 +432,30 @@
     return '<div class="pl-wm" aria-hidden="true"><span class="pl-wm-pn"></span><span class="pl-wm-rule"></span>' +
       '<span class="pl-wm-by"><span class="pl-wm-pb">Powered by</span><span class="pl-wm-sd"><i class="pl-wm-gl"></i><span class="pl-wm-wd">Steward<b>MD</b></span></span></span></div>';
   }
-  function homeHtml(h) {
+  // mid: drawn between the readiness card and Today's plan (owner 2026-11-17: Question of the day goes there). The two
+  // halves are separate boxes so homeMounted() repaints them without touching what sits between.
+  function homeHtml(h, mid) {
     H = h;
     var s = store();
-    return '<div id="pnPlanTop" class="pl-top">' + wmHtml() + heroHtml(computeReadiness()) + planHead() + planHtml(planValid(s) ? s.pt : null) + "</div>";
+    return '<div id="pnPlanTop" class="pl-top">' + wmHtml() + heroHtml(computeReadiness()) + "</div>" + (mid || "") +
+      '<div id="pnPlanList" class="pl-top">' + planHead() + planHtml(planValid(s) ? s.pt : null) + "</div>";
   }
   function homeMounted(h) {
     H = h;
     lessonList().then(function (lessons) {
-      var box = root() && root().querySelector("#pnPlanTop");
-      if (!box) return;
+      var box = root() && root().querySelector("#pnPlanTop"), list = root() && root().querySelector("#pnPlanList");
+      if (!box || !list) return;
       var s = store(), pt = planValid(s) ? s.pt : makePlan(lessons);
-      box.innerHTML = wmHtml() + heroHtml(computeReadiness()) + planHead() + planHtml(pt, true);
+      box.innerHTML = wmHtml() + heroHtml(computeReadiness());
+      list.innerHTML = planHead() + planHtml(pt, true);
       if (G.PREP_NATIVE) G.PREP_NATIVE.changed();
     });
+  }
+  // Reminder lines [today, tomorrow]: ReWise when the student has one, else the NEET-SS Medical Oncology 30-day plan (prep-pyqss.js).
+  function rwLines() {
+    var r = G.PREP_TT && G.PREP_TT.notice ? [G.PREP_TT.notice(H, 0), G.PREP_TT.notice(H, 1)] : null;
+    if (r && (r[0] || r[1])) return r;
+    return G.PREP_PYQSS && G.PREP_PYQSS.notice && H.exam().id === "neet-ss" ? [G.PREP_PYQSS.notice(H, 0), G.PREP_PYQSS.notice(H, 1)] : r;
   }
   /* For prep-native.js and prep-nudges.js: { score, exam, examId, daysLeft, items: [{ label, done, k, x, of, min }],
      planDay "YYYY-MM-DD" | null, weak: { id, name, score } | null }. items = today's plan when it is made for today,
@@ -431,7 +467,8 @@
     return { score: rd.score, exam: examLabel(), examId: H.exam().id, daysLeft: examDays(),
       items: pt ? pt.items.map(function (it) { var p = itemProgress(it, s, td, dayOf); return { label: itemTitle(it), done: p.done, k: it.k, x: p.x, of: p.of, min: it.min }; }) : [],
       planDay: pt ? d.toISOString().slice(0, 10) : null,
-      weak: sb ? { id: w.id, name: String(sb.name && typeof sb.name === "object" ? sb.name.en || "" : sb.name || ""), score: w.score } : null };
+      weak: sb ? { id: w.id, name: String(sb.name && typeof sb.name === "object" ? sb.name.en || "" : sb.name || ""), score: w.score } : null,
+      rw: rwLines() };
   }
 
   /* ---------- starting an item ---------- */
@@ -439,7 +476,8 @@
     var s = store(), pt = s.pt; if (!pt) return;
     var it = pt.items.filter(function (x) { return x.k === k; })[0]; if (!it) return;
     var pr = itemProgress(it, s, H.today(), dayOf);
-    if (k === "mock") return H.startMock(it.id, "mini");
+    if (k === "mock") return H.startMock(it.id, it.full ? "full" : "mini");
+    if (k === "prac" || k === "mix") return startNew(it, Math.max(5, it.n - pr.x));
     if (k === "rev") return startReviews(Math.max(1, it.n - pr.x));
     if (k === "new") return startNew(it, Math.max(5, it.n - pr.x));
   }
@@ -467,15 +505,16 @@
   function startNew(it, n) {
     var s = store(), ex = H.exam(), pairs = (it.mods || []).filter(function (x) { return x.s; });
     var go2 = function (pp) {
-      loadingScreen("New questions");
+      loadingScreen(it.rw ? "ReWise practice" : "New questions");
       loadPairs(pp).then(function (lists) {
         var per = Math.ceil(Math.min(n, 50) / Math.max(1, lists.length)), out = [], td = H.today();
         lists.forEach(function (l) { out = out.concat(H.pure.diversePick(H.pure.poolFor(l.items, ex.id, s.hid && s.hid.ids), per, { cards: s.cards, dk: "p:" + l.m, today: td, mt: s.mt, target: H.pure.targetDifficulty(s.mod[l.m]), seed: "plan-new:" + l.m + ":" + td })); });
-        done(H.pure.diverseOrder(out), "New questions", "No new questions left in these modules. Pick a subject below.");
+        done(H.pure.diverseOrder(out), it.rw ? "ReWise practice" : "New questions", it.rw ? "No questions loaded for these topics. Check the connection and try again." : "No new questions left in these modules. Pick a subject below.");
       });
     };
     if (pairs.length) return go2(pairs);
     var subs = H.subjectsOf(ex.id);
+    if (it.tts) { var one = H.subjectById(it.tts); if (one) subs = [one]; }
     Promise.all(subs.map(function (sb) { return H.loadIndex(sb.id); })).then(function () {
       var nx = H.pure.solveNext(subs, H.ix(), s, H.today(), ex.id);
       if (!nx) return H.toast("Every module is started. Open a subject below.");
@@ -634,10 +673,10 @@
     out.date = step ? calBody :
       '<button type="button" class="pl-cell" data-act="p-f-calopen" aria-expanded="' + !!P.calOpen + '" aria-controls="plCalBox"><span class="pn-rb"><b>' + (c.date ? esc(dateLabel(c.date)) : "Not decided yet") + "</b><small>" + (c.date ? (left > 1 ? "In " + left + " days" : left === 1 ? "Tomorrow" : "Today") : "Pick the day to count down to") + '</small></span><span class="pl-chev" aria-hidden="true">' + ic("chev") + "</span></button>" +
       '<div id="plCalBox" class="pl-calbox' + (P.calJust ? " pl-in" : "") + '"' + (P.calOpen ? "" : " hidden") + ">" + calBody + "</div>";
-    out.min = step ? '<div class="pl-opts" role="radiogroup" aria-label="Minutes a day">' + MINUTES.map(function (m) {
+    out.min = step ? '<div class="pl-opts" role="radiogroup" aria-label="Minutes a day">' + minsWith(c.min).map(function (m) {
       var on = c.min === m;
       return '<button type="button" class="pl-opt' + (on ? " on" : "") + '" role="radio" aria-checked="' + on + '" data-act="p-f-min" data-v="' + m + '"><span class="pn-rb"><b>' + minLabel(m) + "</b><small>About " + m + " questions, or reviews and a lesson</small></span><span class=\"pl-dot\" aria-hidden=\"true\">" + (on ? ic("check") : "") + "</span></button>";
-    }).join("") + "</div>" : segHtml("p-f-min", "Minutes a day", MINUTES.map(function (m) { return [m, m < 60 ? m + " min" : m === 60 ? "1 h" : m === 90 ? "1 h 30" : "2 h"]; }), c.min) + '<p class="pn-mut pn-small pl-segsub">About ' + c.min + " questions, or reviews and a lesson.</p>";
+    }).join("") + "</div>" : segHtml("p-f-min", "Minutes a day", minsWith(c.min).map(function (m) { return [m, m < 60 ? m + " min" : m === 60 ? "1 h" : m === 90 ? "1 h 30" : "2 h"]; }), c.min) + '<p class="pn-mut pn-small pl-segsub">About ' + c.min + " questions, or reviews and a lesson.</p>";
     var rt = /^(\d{2}):(\d{2})$/.exec(c.rem || "") || [0, "07", "30"];
     out.rem = '<div class="pl-time' + (c.rem ? "" : " off") + '" role="group" aria-label="Reminder time">' + spin("h", +rt[1], 24, "Hour", !c.rem) + '<b class="pl-tsep" aria-hidden="true">:</b>' + spin("m", Math.round(+rt[2] / 5) * 5 % 60, 60, "Minutes", !c.rem) + "</div>" +
       '<div class="pn-wrap">' + chip("p-f-norem", "1", !c.rem, "No reminder") + "</div>" +
@@ -647,6 +686,21 @@
   }
   // A plan choice for an exam tab: the first choice on it (legacy "usmle" reads Step 1).
   function choiceForTab(tab) { for (var i = 0; i < EXAM_CHOICES.length; i++) if (EXAM_CHOICES[i].tab === tab) return EXAM_CHOICES[i].id; return null; }
+  // Sound (Beta) lives here, not on home (owner 2026-11-01). Ambience is flag-gated; the Spotify player is on for all.
+  /* Spotify switch (owner 2026-11-11): OFF by default; on here, off here. Shown whatever else Sound shows. */
+  function spotifyIsOn() { try { return G.localStorage.getItem("smd_prep_sound_spotify") === "1"; } catch (e) { return false; } }
+  function spotifySwitchHtml() {
+    var on = spotifyIsOn();
+    return '<section class="pl-grp pl-g-spotify"><h3 class="pl-sh"><span class="pl-sic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M20 3v11.6a3.4 3.4 0 1 1-2-3.1V7.3l-8 1.6v7.7a3.4 3.4 0 1 1-2-3.1V5.4L20 3z"/></svg></span>Sound</h3><p class="pl-sp-l"><b>Spotify player</b></p>' +
+      '<div class="pn-wrap">' + '<button type="button" class="pn-chip' + (on ? " on" : "") + '" data-act="p-spotify" data-v="1" aria-pressed="' + on + '">On</button>' +
+      '<button type="button" class="pn-chip' + (on ? "" : " on") + '" data-act="p-spotify" data-v="0" aria-pressed="' + !on + '">Off</button></div>' +
+      '<p class="pn-mut pn-small">' + (on ? "A small player shows while a song plays. Swipe it down to tuck it away." : "Off: no player appears in PrepNucleus.") + "</p>" +
+      (on && G.PREP_SOUND_SPOTIFY ? '<button type="button" class="pn-btn" data-act="p-music">Open music player</button>' : "") + "</section>";
+  }
+  function soundSettingsHtml() {
+    if (G.PREP_SOUND && G.PREP_SOUND.settingsHtml) return G.PREP_SOUND.settingsHtml(H) + spotifySwitchHtml();
+    return spotifySwitchHtml();
+  }
   function settingsSheet() {
     SET = JSON.parse(JSON.stringify(cfg())); P.cal = null; P.calOpen = false;
     if (SET.exam === "usmle") SET.exam = "usmle-step1";
@@ -665,7 +719,7 @@
     var ch = choiceOf(SET.exam), mins = SET.min < 60 ? SET.min + " min" : SET.min === 60 ? "1 hour" : SET.min === 90 ? "1 h 30 min" : "2 hours";
     var sec = function (k, icon, title, body) { return '<section class="pl-grp pl-g-' + k + '"><h3 class="pl-sh"><span class="pl-sic" aria-hidden="true">' + ic(icon) + "</span>" + title + "</h3>" + body + "</section>"; };
     var html = '<span class="pn-grab" aria-hidden="true"></span><div class="pl-shead"><span class="pl-shart" aria-hidden="true"></span><div><h2 id="pnSetT">Your plan</h2><p class="pn-mut pn-small">' + esc((ch ? ch.label : "Your exam") + scopeLabel(SET) + " · " + mins + " a day" + (SET.rem ? " · reminder " + SET.rem : "")) + '</p></div></div><div class="pl-setbody">' +
-      sec("exam", "cap", "Exam", f.exam) + sec("date", "cal", "Exam date", f.date) + sec("min", "clock", "Time a day", f.min) + sec("rem", "bell", "Reminder", f.rem) + (G.PREP_ASK ? G.PREP_ASK.settingsHtml(H) : "") + (G.PREP_NATIVE ? G.PREP_NATIVE.syncHtml() : "") + "</div>" +
+      sec("exam", "cap", "Exam", f.exam) + sec("date", "cal", "Exam date", f.date) + sec("min", "clock", "Time a day", f.min) + sec("rem", "bell", "Reminder", f.rem) + (G.PREP_ASK ? G.PREP_ASK.settingsHtml(H) : "") + (G.PREP_BUDDY && G.PREP_BUDDY.settingsHtml ? G.PREP_BUDDY.settingsHtml() : "") + soundSettingsHtml() + (G.PREP_NATIVE ? G.PREP_NATIVE.syncHtml() : "") + "</div>" +
       '<div class="pn-sheet-act"><button type="button" class="pn-btn pri" data-act="p-save">Save</button><button type="button" class="pn-btn" data-act="p-close">Cancel</button></div>';
     if (first) openSheet("set", html, "pnSetT");
     else {
@@ -717,7 +771,7 @@
   function apply(c) {
     var s = store(), ch = choiceOf((c || {}).exam);
     c = normalizePlan({ exam: ch ? ch.id : null, group: c.group, subject: c.subject, date: c.date || null,
-      min: MINUTES.indexOf(c.min) >= 0 ? c.min : 30, rem: c.rem || null });
+      min: MINUTES.indexOf(c.min) >= 0 || OB_MINUTES.indexOf(c.min) >= 0 ? c.min : 30, rem: c.rem || null });
     s.pl = { ob: 1, exam: c.exam, date: c.date, min: c.min, rem: c.rem };
     if (c.group) s.pl.group = c.group;
     if (c.subject) s.pl.subject = c.subject;
@@ -736,6 +790,7 @@
   ];
   function onboard(h) {
     H = h;
+    if (G.PREP_OB2 && G.PREP_OB2.on()) return G.PREP_OB2.open(h);
     if (!P.ob) { P.ob = { i: 0, sub: null, c: { exam: null, date: null, min: 30, rem: null } }; P.cal = null; }
     var o = P.ob;
     // NEET-SS asks the group on its own pages after the exam step: Step 1 who you are, Step 2 your shortlist.
@@ -804,6 +859,8 @@
     if (skip) apply({ exam: c.exam || null, group: c.group, subject: c.subject, date: c.date, min: c.min || 30, rem: c.rem });
     else apply(c);
     P.ob = null;
+    // The first win (prep-welcome.js, flag smd_onboard_story): warm-up and Focus setup, once, never after Skip.
+    if (!skip && G.PREP_WELCOME && G.PREP_WELCOME.open(H)) return;
     var stk = H.stack(); stk.length = 0; stk.push(H.home); H.home();
   }
 
@@ -811,9 +868,20 @@
   function act(a, b, h) {
     H = h;
     var v = b.getAttribute("data-v");
+    if (a.indexOf("p-o2-") === 0) return G.PREP_OB2 ? G.PREP_OB2.act(a, b, h) : false;
     if (a === "p-why") return whySheet();
     if (a === "p-settings") return settingsSheet();
+    // Study buddy (prep-buddy.js): look, energy, show or hide; saved at once, the sheet redraws in place.
+    if ((a === "p-pal" || a === "p-en" || a === "p-buddy") && G.PREP_BUDDY && G.PREP_BUDDY.settingsAct) { G.PREP_BUDDY.settingsAct(a, v); drawSettings(false); return true; }
     if (a === "p-close") return closeSheet();
+    if (a === "p-spotify") {
+      var want = b && b.getAttribute("data-v") === "1";
+      try { G.localStorage.setItem("smd_prep_sound_spotify", want ? "1" : "0"); } catch (e) {}
+      if (want && !G.PREP_SOUND_SPOTIFY && G.PREP_LOADER && G.PREP_LOADER.loadSpotify) G.PREP_LOADER.loadSpotify().then(function () { drawSettings(false); }, function () {});
+      if (!want && G.PREP_SOUND_SPOTIFY) { try { var sp = G.PREP_SOUND_SPOTIFY.adapter; if (sp && sp.pause) sp.pause(); } catch (e) {} }
+      drawSettings(false); return true;
+    }
+    if (a === "p-music") { closeSheet(); try { G.PREP_SOUND_SPOTIFY.act("sp-open", null, H); } catch (e) {} return true; }
     if (a === "p-go") return go(b.getAttribute("data-k"));
     if (a === "p-mod" || a === "p-sub") {
       var sid = b.getAttribute("data-s"), mid = b.getAttribute("data-m");
@@ -874,6 +942,7 @@
   // PREP.back() asks first: a sheet closes; inside onboarding a step goes back.
   function back() {
     if (P.sheet) { closeSheet(); return true; }
+    if (G.PREP_OB2 && G.PREP_OB2.active() && H && H.stack().length === 1) return G.PREP_OB2.back();
     if (P.ob && H && H.stackTop && H.stack().length === 1 && (P.ob.i > 0 || (P.ob.i === 0 && P.ob.sub))) {
       if (P.ob.i === 0) P.ob.sub = P.ob.sub === "spec" ? "who" : null;
       else P.ob.i--;
@@ -881,7 +950,15 @@
     }
     return false;
   }
-  function leave() { P.sheet = null; P.ob = null; SET = null; if (G.PREP_NATIVE) G.PREP_NATIVE.leave(); }
+  function leave() { P.sheet = null; P.ob = null; SET = null; if (G.PREP_OB2) G.PREP_OB2.leave(); if (G.PREP_NATIVE) G.PREP_NATIVE.leave(); }
 
-  G.PREP_PLAN = { needsOnboard: needsOnboard, onboard: onboard, homeHtml: homeHtml, progressHtml: progressHtml, homeMounted: homeMounted, snapshot: snapshot, act: act, back: back, leave: leave, noteAnswer: noteAnswer, _pure: PURE, _p: P };
+  /* ensure(h): today's plan made (ReWise's Start buttons use its items). One make at a time. */
+  var making = null;
+  function ensure(h) {
+    H = h || H;
+    if (planValid(store())) return Promise.resolve(store().pt);
+    if (!making) making = lessonList().then(function (lessons) { making = null; return planValid(store()) ? store().pt : makePlan(lessons); }, function () { making = null; });
+    return making;
+  }
+  G.PREP_PLAN = { ensure: ensure, needsOnboard: needsOnboard, onboard: onboard, homeHtml: homeHtml, progressHtml: progressHtml, homeMounted: homeMounted, snapshot: snapshot, act: act, back: back, leave: leave, noteAnswer: noteAnswer, applyPlan: apply, _pure: PURE, _p: P };
 })(typeof window !== "undefined" ? window : this);

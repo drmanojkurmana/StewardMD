@@ -1,0 +1,118 @@
+{
+ "id": "disseminated-intravascular-coagulation",
+ "title": "Disseminated intravascular coagulation",
+ "subject": "haematology-oncology",
+ "population": "Adults and children",
+ "basis": "international",
+ "aliases": [
+  "DIC",
+  "Consumptive coagulopathy",
+  "Defibrination syndrome"
+ ],
+ "summary": "Identify and aggressively treat the underlying trigger (sepsis, placental abruption, trauma, APL, snakebite) as the ONLY definitive cure, calculate the ISTH DIC score, and transfuse blood products (platelets, FFP, cryoprecipitate) ONLY for active bleeding or urgent procedures, not solely to fix lab numbers.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Systemic activation of coagulation causing both microvascular thrombosis (organ failure, purpura fulminans, acrocyanosis) and consumption bleeding (oozing from IV lines/mucosa/wounds).",
+    "Common triggers in India: Gram-negative/Gram-positive sepsis, obstetric emergencies (abruption, amniotic fluid embolism, retained dead fetus, puerperal sepsis), haemotoxic snakebite (Russell's viper/saw-scaled viper), severe falciparum malaria/dengue, trauma, and acute promyelocytic leukaemia (APL).",
+    "Classic lab pentad: falling platelets, prolonged PT/INR and aPTT, markedly elevated D-dimer/FDPs, falling fibrinogen (<100 to 150 mg/dL), and schistocytes on blood smear."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Search for and treat the underlying cause IMMEDIATELY (1-hour IV antibiotics/source control for sepsis, delivery for abruption, anti-snake venom for viper bite, ATRA immediately for suspected APL).",
+    "Send CBC + peripheral smear, PT/INR, aPTT, fibrinogen, D-dimer, RFT, LFT, and type & crossmatch; compute ISTH overt DIC score (>=5 confirms overt DIC).",
+    "Distinguish acute bleeding DIC from thrombotic/chronic DIC (malignancy) and from TTP/HUS (normal PT/aPTT/fibrinogen in TTP!).",
+    "Transfuse platelets, cryoprecipitate, or FFP if actively bleeding or before an invasive procedure."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Serial (q6 to 12h) CBC/platelets, PT/INR, aPTT, serum fibrinogen, and D-dimer (ISTH DIC score: platelets, D-dimer, PT prolongation, fibrinogen).",
+    "Peripheral blood smear (schistocytes; check for promyelocytes/Auer rods -> APL!).",
+    "Trigger-directed tests: blood cultures, lactate, obstetric ultrasound, 20-minute whole blood clotting test (snakebite), malaria RDT/smear."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Cornerstone: Treat the underlying disorder aggressively, blood products only buy time.",
+    "Blood product replacement (for active bleeding OR high-risk procedure): Platelets if <50,000/uL (or <10,000 to 20,000 without bleeding); FFP (15 to 20 mL/kg) if PT/aPTT >1.5x ULN with active bleeding; Cryoprecipitate (or fibrinogen concentrate) if fibrinogen <150 mg/dL (<200 mg/dL in obstetric haemorrhage).",
+    "Anticoagulation (prophylactic LMWH/UFH) in non-bleeding ICU patients for VTE prophylaxis; therapeutic UFH ONLY in predominantly thrombotic DIC (purpura fulminans, arterial/venous thrombosis).",
+    "Avoid tranexamic acid in routine DIC (risk of fatal thrombosis), EXCEPT in hyperfibrinolytic obstetric haemorrhage or trauma."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "ALL acute DIC patients require immediate ICU/HDU admission with 24/7 blood bank access.",
+    "Urgent haematology referral if suspected APL, unexplained thrombotic microangiopathy (rule out TTP, needs emergency plasma exchange!), or refractory coagulopathy."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Transfusing FFP/platelets aggressively in a non-bleeding patient just to 'make the INR look pretty' (risks fluid overload/TRALI and fuels microvascular clotting).",
+    "Confusing TTP with DIC and giving platelets in TTP (platelets are normal PT/aPTT/fibrinogen in TTP and platelet transfusion can worsen thrombosis).",
+    "Giving routine tranexamic acid in sepsis-induced DIC (precipitates fatal organ thrombosis)."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Supportive blood products (active bleeding)",
+   "dose": "Platelets 1 apheresis unit (or 4 to 6 random donor units) if <50,000/uL; FFP 15 mL/kg IV if PT/aPTT >1.5x normal; Cryoprecipitate 10 units (or Fibrinogen concentrate 3 to 4 g) if fibrinogen <150 mg/dL (<200 obstetric)."
+  },
+  {
+   "name": "Vitamin K1 (if concurrent vitamin K deficiency/liver/malabsorption)",
+   "dose": "10 mg slow IV OD x 3 days."
+  },
+  {
+   "name": "VTE prophylaxis (non-bleeding DIC, platelets >30,000 to 50,000)",
+   "dose": "Enoxaparin 40 mg SC OD or UFH 5,000 U SC q8 to 12h."
+  },
+  {
+   "name": "Suspected APL trigger",
+   "dose": "Oral ATRA (All-trans retinoic acid) 45 mg/m2/day div BID immediately (haematology)."
+  },
+  {
+   "name": "Child dose",
+   "dose": "Platelets 10 to 15 mL/kg, FFP 10 to 15 mL/kg, Cryoprecipitate 1 unit/5 to 10 kg IV."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Use UFH instead of LMWH if CrCl <30 mL/min; monitor volume overload during FFP transfusion."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "In obstetric DIC (abruption/PPH), target fibrinogen >200 mg/dL early with cryoprecipitate/fibrinogen concentrate and deliver/control uterine source urgently."
+  }
+ ],
+ "sources": [
+  {
+   "org": "ISTH",
+   "title": "Guidance for diagnosis and treatment of DIC from harmonization of the recommendations from three guidelines",
+   "year": 2013,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/23379279/"
+  },
+  {
+   "org": "Wolters Kluwer",
+   "title": "The Washington Manual of Critical Care, 4th edition",
+   "year": 2024,
+   "url": "https://shop.lww.com/The-Washington-Manual-of-Critical-Care/p/9781975215453"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

@@ -1,6 +1,7 @@
 {
   "id": "erdheim_chester_disease",
   "name": "Erdheim-Chester disease",
+  "hyTerms": ["non-Langerhans histiocytosis","MAPK/ERK signalling pathway","BRAF-V600E","foamy (lipid-laden) CD68-positive, CD1a-negative histiocytes","Touton giant cells","symmetrical osteosclerosis of the long bones","bone pain","hairy kidney","coated aorta","periaortic encasement","right atrial pseudotumour","diabetes insipidus","technetium bone scan","vemurafenib or dabrafenib","cobimetinib or trametinib","Interferon-alpha","desmopressin for cranial diabetes insipidus","IgG4-related disease","Rosai-Dorfman disease","Langerhans cell histiocytosis","perirenal and periureteric encasement","Serial PET imaging","clonal myeloid neoplasm"],
   "aliases": [
     "ECD",
     "non-Langerhans cell histiocytosis",
@@ -108,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of erdheim-chester disease."
+    },
+    {
+      "id": "erdheim_chester_disease-erdheim-chester-disease-total-management-nccn-histiocytic-neoplasms-2025-ecd-consensus",
+      "title": "Erdheim-Chester Disease Total Management (NCCN Histiocytic Neoplasms 2025 / ECD Consensus)",
+      "page": "/kb/pathways/erdheim-chester-disease-total-management-nccn-histiocytic-neoplasms-2025-ecd-consensus.html"
     }
   ],
   "tables": [
@@ -477,6 +483,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "erdheim-chester-disease-fig1",
+      "type": "image",
+      "title": "ECD: Characteristic Imaging Findings",
+      "src": "v1/kb/media/erdheim-chester-disease-fig1.webp",
+      "alt": "Axial CT image showing perirenal infiltration ('hairy kidney') and periaortic encasement ('coated aorta') in Erdheim-Chester disease.",
+      "caption": "Characteristic 'hairy kidney' and 'coated aorta' on abdominal cross-sectional imaging. Illustration: StewardMD original.",
+      "ar": 1.8349
     }
   ]
 }

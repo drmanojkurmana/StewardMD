@@ -1,6 +1,7 @@
 {
   "id": "barth_syndrome",
   "name": "Barth syndrome",
+  "hyTerms": ["tafazzin","cardiolipin","monolysocardiolipin","monolysocardiolipin-to-cardiolipin ratio","inner mitochondrial membrane","oxidative phosphorylation","respiratory chain complexes","X-linked recessive","TAZ","dilated cardiomyopathy","left ventricular non-compaction","skeletal myopathy","neutropenia","3-methylglutaconic acid","3-methylglutaconic aciduria","catch-up growth","Recurrent bacterial infections","Granulocyte colony-stimulating factor","ACE inhibitors","beta-blockers","cardiac transplantation","Echocardiography","Creatine kinase","Ventricular arrhythmia","Growth delay","proximal weakness","carrier testing"],
   "aliases": [
     "TAZ deficiency",
     "tafazzin deficiency",
@@ -58,11 +59,12 @@
     ],
     "references": [
       "Scriver's Online Metabolic and Molecular Bases of Inherited Disease",
-      "Nelson Textbook of Paediatrics"
+      "Nelson Textbook of Paediatrics",
+      "FDA accelerated approval of elamipretide for Barth syndrome, Sep 2025"
     ],
     "crossLinks": [],
     "management": [
-      "Standard heart-failure therapy with agents such as ACE inhibitors, beta-blockers and diuretics for the dilated cardiomyopathy",
+      "Standard heart-failure therapy with agents such as ACE inhibitors, beta-blockers and diuretics for the dilated cardiomyopathy. Elamipretide, a once-daily subcutaneous mitochondria-targeted peptide, has accelerated approval for patients weighing 30 kg or more, based on improved knee-extensor muscle strength; a confirmatory trial is still required",
       "Granulocyte colony-stimulating factor to correct neutropenia, with prompt antibiotic treatment of intercurrent bacterial infection",
       "Consideration of antibiotic prophylaxis given the risk of recurrent life-threatening sepsis",
       "Nutritional support and physiotherapy for skeletal myopathy and growth delay",
@@ -102,7 +104,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: Standard heart-failure therapy with agents such as ACE inhibitors, beta-blockers and diuretics for the dilated cardiomyopathy"
+          "action": "Targeted management: Standard heart-failure therapy with agents such as ACE inhibitors, beta-blockers and diuretics for the dilated cardiomyopathy. Elamipretide, a once-daily subcutaneous mitochondria-targeted peptide, has accelerated approval for patients weighing 30 kg or more, based on improved knee-extensor muscle strength; a confirmatory trial is still required"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -110,6 +112,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of barth syndrome."
+    },
+    {
+      "id": "barth_syndrome-barth-syndrome-tafazzin-x-linked-cardiolipinopathy-total-management-genereviews-aha",
+      "title": "Barth Syndrome (TAFAZZIN / X-Linked Cardiolipinopathy) Total Management (GeneReviews / AHA)",
+      "page": "/kb/pathways/barth-syndrome-tafazzin-x-linked-cardiolipinopathy-total-management-genereviews-aha.html"
     }
   ],
   "tables": [
@@ -139,7 +146,7 @@
         ],
         [
           "Management Strategy",
-          "Standard heart-failure therapy with agents such as ACE inhibitors, beta-blockers and diuretics for the dilated cardiomyopathy",
+          "Standard heart-failure therapy with agents such as ACE inhibitors, beta-blockers and diuretics for the dilated cardiomyopathy. Elamipretide, a once-daily subcutaneous mitochondria-targeted peptide, has accelerated approval for patients weighing 30 kg or more, based on improved knee-extensor muscle strength; a confirmatory trial is still required",
           "Core treatment modality"
         ],
         [

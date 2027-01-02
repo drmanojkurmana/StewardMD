@@ -1,6 +1,7 @@
 {
   "id": "oncocytoma_salivary",
   "name": "Salivary gland oncocytoma",
+  "hyTerms": ["oncocytes","granular eosinophilic cytoplasm","mitochondria","parotid","well-circumscribed","encapsulated","painless mass","lymphoid stroma","Warthin tumour","technetium pertechnetate","scintigraphy","oncocytosis","clear-cell variant","intracytoplasmic glycogen","metastatic clear-cell renal carcinoma","antimitochondrial antibody","oncocytic carcinoma","infiltration","Fine-needle aspiration cytology","facial nerve preservation","superficial or partial parotidectomy","Acinic cell carcinoma","Mucoepidermoid carcinoma","Pleomorphic adenoma","Facial nerve weakness","Regional lymphadenopathy","older adults","round nuclei"],
   "aliases": [
     "Oxyphilic adenoma",
     "Oncocytic adenoma"
@@ -108,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of salivary gland oncocytoma."
+    },
+    {
+      "id": "oncocytoma_salivary-sialadenosis-salivary-gland-tumours-total-management-asco-2021-nccn-2025-2026-aao-hns",
+      "title": "Sialadenosis & Salivary Gland Tumours Total Management (ASCO 2021 / NCCN 2025/2026 / AAO-HNS)",
+      "page": "/kb/pathways/sialadenosis-salivary-gland-tumours-total-management-asco-2021-nccn-2025-2026-aao-hns.html"
     }
   ],
   "tables": [
@@ -456,6 +462,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "oncocytoma-salivary-fig1",
+      "type": "image",
+      "title": "Salivary Oncocytoma Gross and Histopathology",
+      "src": "v1/kb/media/oncocytoma-salivary-fig1.webp",
+      "alt": "Medical illustration of a salivary oncocytoma depicting an encapsulated brown parotid tumour and high-power microscopy showing sheets of polygonal oncocytes with granular eosinophilic cytoplasm.",
+      "caption": "Encapsulated parotid brown tumour with histology showing polygonal oncocytes and granular cytoplasm. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

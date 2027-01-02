@@ -1,6 +1,7 @@
 {
   "id": "low_grade_fibromyxoid_sarcoma",
   "name": "Low-grade fibromyxoid sarcoma",
+  "hyTerms": ["FUS-CREB3L2","FUS-CREB3L1","EWSR1-CREB3L1","MUC4","bland spindle cells","alternating fibrous and myxoid zones","arcades of small curvilinear vessels","spindle cell tumour with giant rosettes","collagen rosettes","painless deep soft-tissue mass","late pulmonary metastasis","MUC4 immunohistochemistry","FISH","Staging chest imaging","Long-term imaging surveillance","complete surgical resection","negative margins","adjuvant radiotherapy","pulmonary metastasectomy","sclerosing epithelioid fibrosarcoma","Desmoid-type fibromatosis","Perineurioma","S100","SOX10","beta-catenin"],
   "aliases": [
     "LGFMS",
     "Evans tumour",
@@ -116,6 +117,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of low-grade fibromyxoid sarcoma."
+    },
+    {
+      "id": "low_grade_fibromyxoid_sarcoma-soft-tissue-sarcoma-gist-total-management-decision-tree",
+      "title": "Soft Tissue Sarcoma & GIST Total Management Decision Tree",
+      "page": "/kb/pathways/soft-tissue-sarcoma-gist-total-management-decision-tree.html"
     }
   ],
   "tables": [
@@ -485,6 +491,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "low-grade-fibromyxoid-sarcoma-fig1",
+      "type": "image",
+      "title": "Low-Grade Fibromyxoid Sarcoma Histopathology",
+      "src": "v1/kb/media/low-grade-fibromyxoid-sarcoma-fig1.webp",
+      "alt": "Diagram of a deep muscular thigh mass accompanied by a circular histology inset showing alternating collagenous and myxoid areas with curvilinear blood vessels.",
+      "caption": "Illustration of intramuscular thigh mass and histology showing alternating collagenous and myxoid zones. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

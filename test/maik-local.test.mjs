@@ -190,6 +190,15 @@ const { L } = load();
   ok("package retrieved cleared", pkg2.retrieved.length === 0);
   ok("package sources cleared", pkg2.sources.length === 0);
   ok("package treatment removed", pkg2.treatment === undefined);
+  // A brand is read as its generic on a copy; what the answer clears must still be cleared for the screen (2026-12-26).
+  const pkg3 = { question: "Dolo 650 dose?", grounding: [{ name: "A", knowledge: [{ text: "t" }] }],
+                 retrieved: [{ text: "u" }], treatment: { default: { line: "l" } },
+                 sources: [{ n: 1, title: "Harrison 22e" }] };
+  await L2.answer(pkg3, null, null);
+  ok("brand question: package grounding cleared so the UI cannot cite it", pkg3.grounding.length === 0);
+  ok("brand question: package retrieved cleared", pkg3.retrieved.length === 0);
+  ok("brand question: package sources cleared", pkg3.sources.length === 0);
+  ok("brand question: package treatment removed", pkg3.treatment === undefined);
   ok("result names the MAiK tier, not the upstream model", r.model === "MAiK Lite");
 }
 
@@ -445,6 +454,10 @@ if (fail) process.exit(1);
   ok("bare 'thought' preamble is stripped", L.stripReasoning(leak) === "5 mg PO once daily");
   ok("gemma control tokens are stripped",
      L.stripReasoning("<start_of_turn>5 mg PO<end_of_turn>") === "5 mg PO");
+  ok("MedGemma multi-paragraph <unused94>thought block is stripped completely",
+     L.stripReasoning("<unused94>thought\nStep 1\n\nStep 2<unused95>5 mg PO once daily") === "5 mg PO once daily");
+  ok("unterminated MedGemma <unused94>thought block returns empty while streaming",
+     L.stripReasoning("<unused94>thought\nStep 1\n\nStep 2") === "");
   ok("an answer that merely begins with a normal word is untouched",
      L.stripReasoning("Thoughtful monitoring is required.") === "Thoughtful monitoring is required.");
   ok("plain text passes through unchanged",
@@ -555,20 +568,20 @@ function loadWithRag({ tokens, kbLoadFails = false } = {}) {
   ok("retrieval ran for maik-lite", calls.searched.length === 1);
   ok("evidence was prepended to the prompt sent to the model", /Reference material/.test(calls.generate[0].prompt));
   ok("gate-passing answer is marked grounded", r.grounded === true);
-  ok("gate-passing answer gets a plain source line", /Source: StewardMD Knowledge Base - based on standard medical resources/.test(r.text));
+  ok("gate-passing answer gets a plain source line", /Reference: StewardMD Knowledge Base - based on standard medical resources/.test(r.text));
   ok("the source line NEVER carries a page number, on owner order", !/p\.\d/.test(r.text));
 }
 
 // ── REGRESSION (owner screenshot, 2026-09-04): a greeting must never carry a KB source line ──
 // The fake book always returns a hit for any query, reproducing the live bug exactly: "Hi" scored
 // above MIN_SCORE, so grounding ran, the gate passed (nothing to contradict), and the greeting's
-// answer was stamped "Source: StewardMD Knowledge Base..." - a citation for a hello.
+// answer was stamped "Reference: StewardMD Knowledge Base..." - a citation for a hello.
 {
   const { L, calls } = loadWithRag({ tokens: ["Hi, I'm MaiK. How can I help with a clinical question today?"] });
   const r = await L.answer({ question: "Hi" }, { pack: "maik-lite" }, null);
   ok("a greeting never triggers retrieval", calls.searched.length === 0);
   ok("a greeting is never marked grounded", r.grounded === false);
-  ok("a greeting NEVER carries the Knowledge Base source line", !/Source: StewardMD Knowledge Base/.test(r.text));
+  ok("a greeting NEVER carries the Knowledge Base source line", !/Reference: StewardMD Knowledge Base/.test(r.text));
   ok("a greeting still gets the greeting system prompt", /nothing clinical/i.test(calls.generate[0].system));
 }
 
@@ -607,7 +620,7 @@ function loadWithRag({ tokens, kbLoadFails = false } = {}) {
   ok("the model was asked twice", calls.generate.length === 2);
   ok("the first pass carried the reference material", /Reference material/.test(calls.generate[0].prompt));
   ok("the second pass carried NO reference material (own weights)", !/Reference material/.test(calls.generate[1].prompt));
-  ok("the result is marked ungrounded and carries no source line", r.grounded === false && !/Source: StewardMD/.test(r.text));
+  ok("the result is marked ungrounded and carries no source line", r.grounded === false && !/Reference: StewardMD/.test(r.text));
   const ok1 = loadWithRag({ tokens: ["For penicillin allergy, use doxycycline monotherapy."] });
   await ok1.L.answer({ question: "Treatment of Pneumonia?" }, { pack: "maik-lite" }, null);
   ok("a covered answer is not re-asked", ok1.calls.generate.length === 1);
@@ -700,7 +713,7 @@ function loadForWeb({ tokens, replies }) {   // replies: one string per generate
   ok("web research ran with the web-research prompt as the system prompt", /knowledgeable clinical AI/.test(w.calls.generate[0].system));
   ok("the prompt carries the numbered web results, not the book-RAG wrapper", /\[1\] CDC pneumonia treatment guidance/.test(w.calls.generate[0].prompt) && !/Reference material from the StewardMD Knowledge Base/.test(w.calls.generate[0].prompt));
   ok("a gate-passing answer is returned as-is, engine local, with the source list", r.engine === "local" && r.mode === "web-local" && r.sources.length === 2 && r.sources[0].url === sources[0].url);
-  ok("no book source line is ever appended to a web answer", !/Source: StewardMD Knowledge Base/.test(r.text));
+  ok("no book source line is ever appended to a web answer", !/Reference: StewardMD Knowledge Base/.test(r.text));
 
   const bad = loadForWeb({ tokens: ["Use azithromycin 250 mg once daily instead."] });
   const rb = await bad.L.webAnswer("Treatment of community acquired pneumonia", sources, { pack: "maik-lite" });
@@ -722,11 +735,11 @@ function loadForWeb({ tokens, replies }) {   // replies: one string per generate
 // emitted plain text; leave the model's own markdown, and the Source line, alone ──
 {
   const { L: LE } = load();
-  const e1 = LE.emphasize("Give amoxicillin 500 mg three times daily for 7 days. Alternative: doxycycline 100 mg once daily for 7 to 14 days.\nSource: StewardMD Knowledge Base - based on standard medical resources.");
+  const e1 = LE.emphasize("Give amoxicillin 500 mg three times daily for 7 days. Alternative: doxycycline 100 mg once daily for 7 to 14 days.\nReference: StewardMD Knowledge Base - based on standard medical resources.");
   ok("drug names are bolded (drug-suffix regex)", /\*\*amoxicillin\*\*/.test(e1) && /\*\*doxycycline\*\*/.test(e1));
   ok("doses are bolded", /\*\*500 mg\*\*/.test(e1) && /\*\*100 mg\*\*/.test(e1));
   ok("durations and ranges are bolded", /\*\*7 days\*\*/.test(e1) && /\*\*7 to 14 days\*\*/.test(e1));
-  ok("the Source line is never touched", /\nSource: StewardMD Knowledge Base - based on standard medical resources\.$/.test(e1) && !/\*\*Source/.test(e1));
+  ok("the Reference line is never touched", /\nReference: StewardMD Knowledge Base - based on standard medical resources\.$/.test(e1) && !/\*\*Reference/.test(e1));
   ok("nothing is double-wrapped", !/\*\*\*\*/.test(e1) && !/\*\*\*\*/.test(e1));
   const already = "Use **amoxicillin 500 mg** for 7 days.";
   ok("a model that already formatted is left exactly as it wrote", LE.emphasize(already) === already);
@@ -779,7 +792,7 @@ function loadRealRag({ tokens, rows }) {
   ok("treatment ask: the treatment chunk is in the evidence", /nitrofurantoin 100 mg twice daily/i.test(p1));
   ok("treatment ask: the DEFINITIONS chapter is dropped when a real answer chunk exists", !/DEFINITIONS/.test(p1));
   ok("glyph noise (■■) never reaches the prompt", !/■/.test(p1));
-  ok("grounded, gate passed (nitrofurantoin and 100 mg are in the evidence)", r1.grounded === true && /Source: StewardMD Knowledge Base/.test(r1.text));
+  ok("grounded, gate passed (nitrofurantoin and 100 mg are in the evidence)", r1.grounded === true && /Reference: StewardMD Knowledge Base/.test(r1.text));
 
   const b = loadRealRag({ tokens: ["In pregnancy, lamivudine is widely used."], rows });
   await b.L.answer({ question: "uncomplicated uti non pregnant woman: management considerations in pregnancy" }, { pack: "maik-lite" }, null);
@@ -859,7 +872,7 @@ function loadRealRag({ tokens, rows }) {
   const a = loadRealRag({ tokens: ["Yes, semi-supervised learning combines labeled and unlabeled data."], rows });
   const r1 = await a.L.answer({ question: "Can I learn a new medical topic today. Teach me one" }, { pack: "maik-lite" }, null);
   ok("a topic-less question never grounds on whatever scored highest (no ML chapter leak)", r1.grounded === false);
-  ok("...and its answer carries no fabricated Knowledge Base citation", !/Source: StewardMD Knowledge Base/.test(r1.text));
+  ok("...and its answer carries no fabricated Knowledge Base citation", !/Reference: StewardMD Knowledge Base/.test(r1.text));
 
   const b = loadRealRag({ tokens: ["x"], rows });
   await b.L.answer({ question: "Treatment of uncomplicated UTI" }, { pack: "maik-lite" }, null);

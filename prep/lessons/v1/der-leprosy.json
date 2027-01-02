@@ -3,7 +3,7 @@
  "module": "der-leprosy",
  "subject": "dermatology",
  "title": "Leprosy and Hansen disease: Ridley-Jopling spectrum, slit-skin smears, lepra reactions, WHO MDT",
- "minutes": 7,
+ "minutes": 5,
  "steps": [
   {
    "tx": "**Leprosy (Hansen disease)** is a chronic granulomatous infection caused by Mycobacterium leprae, primarily affecting cooler peripheral nerves and skin. The clinical presentation is determined by host cell-mediated immunity along the Ridley-Jopling spectrum, spanning polar tuberculoid (TT), borderline tuberculoid (BT), mid-borderline (BB), borderline lepromatous (BL), to polar lepromatous leprosy (LL).",
@@ -73,6 +73,17 @@
    }
   },
   {
+   "tx": "The stained field shows foamy cells packed with red bacilli clumps labelled as **globus**, with a high **bacteriological index** in a **lepromatous pattern**. This heavy load reflects failed cellular immunity in **lepromatous leprosy**, the opposite pole from tuberculoid disease where smears stay negative. Such smears confirm multibacillary status and guide therapy length.",
+   "say": "Foamy macrophages bulge with red bacilli in dense globus clusters, giving a high bacteriological index. This lepromatous pattern means failed cellular immunity with unchecked bacillary growth, placing the patient at the multibacillary pole that needs the longer multidrug course.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/der-leprosy-gen1.webp",
+    "alt": "An acid fast stained field shows foamy macrophages packed with red bacilli in globus clusters.",
+    "caption": "Microscopy shows heavy lepromatous bacillary load Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "**Lepra reactions** are acute immunological flares causing permanent neurological disability. Type 1 (reversal) reaction represents delayed Type IV hypersensitivity in borderline leprosy, causing acute inflammation of existing skin lesions and severe nerve pain or sudden motor weakness. Type 2 reaction (erythema nodosum leprosum) represents immune-complex Type III hypersensitivity in BL and LL, manifesting with painful crops of evanescent subcutaneous nodules.",
    "say": "Type 1 reactions involve delayed hypersensitivity with acute neuritis. Type 2 reactions involve immune complexes with erythema nodosum.",
    "vis": {
@@ -110,6 +121,47 @@
    "tx": "**WHO multidrug therapy (MDT)** remains the global cornerstone to cure infection and prevent drug resistance. Paucibacillary leprosy is treated for six months with rifampicin and dapsone. Multibacillary leprosy is treated for twelve months with rifampicin, dapsone, and clofazimine. Monthly supervised rifampicin kills over ninety-nine percent of viable bacilli, whilst clofazimine provides anti-inflammatory and bacteriostatic effects.",
    "say": "WHO multidrug therapy combines rifampicin, dapsone, and clofazimine to cure infection and avert resistance.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Tuberculoid leprosy has one to three anaesthetic plaques, negative slit skin smears and positive lepromin test. Lepromatous disease has diffuse symmetric nodules, leonine facies, globi on smear and negative lepromin test. Type 1 reaction is type IV hypersensitivity in borderline cases. Type 2 ENL is type III in lepromatous cases. Paucibacillary therapy lasts six months. Multibacillary therapy lasts twelve months.",
+   "say": "Tuberculoid leprosy has one to three anaesthetic plaques, negative slit skin smears and positive lepromin test. Lepromatous disease has diffuse symmetric nodules, leonine facies, globi on smear and negative lepromin test. Type 1 reaction is type IV hypersensitivity in borderline cases. Type 2 ENL is type III in lepromatous cases. Paucibacillary therapy lasts six months. Multibacillary therapy lasts twelve months.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Tuberculoid pole TT",
+      "Few anaesthetic plaques, strong cell mediated immunity"
+     ],
+     [
+      "Lepromatous pole LL",
+      "Diffuse nodules, leonine facies, weak cellular immunity"
+     ],
+     [
+      "Slit skin smear",
+      "Negative in paucibacillary, globi in multibacillary disease"
+     ],
+     [
+      "Lepromin test",
+      "Positive in tuberculoid, negative in lepromatous leprosy"
+     ],
+     [
+      "Type 1 reaction",
+      "Type IV hypersensitivity inflaming borderline lesions and nerves"
+     ],
+     [
+      "Type 2 ENL reaction",
+      "Type III immune complex painful nodules in LL"
+     ],
+     [
+      "WHO MDT duration",
+      "Six months paucibacillary, twelve months multibacillary treatment"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [],

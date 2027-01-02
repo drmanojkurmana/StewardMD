@@ -129,4 +129,21 @@ final class AppGroupStoreTests: XCTestCase {
         XCTAssertTrue(store.loadCalcs().isEmpty)
         UserDefaults(suiteName: suite)?.removePersistentDomain(forName: suite)
     }
+
+    func testClearRemovesAccountScopedAndLegacyAckQueues() {
+        let suite = "test.smd.appgroup.ack.\(UUID().uuidString)"
+        let store = AppGroupStore(suite: suite)
+        let defaults = UserDefaults(suiteName: suite)!
+        let ackStore = UserDefaultsAckStore(suite: suite)
+        let ack = Ack(id: "a1", labId: "L1", patientLabel: "Bed 1", ackedAt: 1)
+        defaults.set(Data("legacy".utf8), forKey: UserDefaultsAckStore.baseKey)
+        ackStore.save([ack], for: "acct-a")
+        ackStore.save([ack], for: "acct-b")
+
+        store.clear()
+        XCTAssertNil(defaults.object(forKey: UserDefaultsAckStore.baseKey))
+        XCTAssertTrue(ackStore.load(for: "acct-a").isEmpty)
+        XCTAssertTrue(ackStore.load(for: "acct-b").isEmpty)
+        UserDefaults(suiteName: suite)?.removePersistentDomain(forName: suite)
+    }
 }

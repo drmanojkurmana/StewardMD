@@ -1,0 +1,215 @@
+{
+  "id": "toxic_megacolon",
+  "name": "Toxic megacolon",
+  "hyTerms": [
+    "Abdominal radiograph",
+    "CT with contrast",
+    "Blood tests",
+    "Stool test for Clostridioides difficile",
+    "Limited sigmoidoscopy without preparation",
+    "Colonic pseudo-obstruction",
+    "Mechanical large bowel obstruction",
+    "Hirschsprung disease or chronic megacolon",
+    "Severe colitis without dilatation",
+    "Joint care with surgeons from the start",
+    "Resuscitation",
+    "Stop opioids and anti-motility drugs",
+    "Inflammatory bowel disease",
+    "Clostridioides difficile"
+  ],
+  "aliases": [
+    "toxic dilatation of the colon",
+    "fulminant colitis with megacolon",
+    "toxic colon"
+  ],
+  "class": "non_infective",
+  "system": "Gastroenterology",
+  "specialty": "Gastroenterology / Colorectal Surgery",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Desai J et al. Toxic megacolon: background, pathophysiology, management challenges and solutions. Clinical and Experimental Gastroenterology, 2020",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Transverse colon wider than 6 cm with loss of haustra in a patient with severe colitis and signs of toxicity",
+      "Main causes are ulcerative colitis, Crohn colitis and Clostridioides difficile; consider cytomegalovirus in immune suppression",
+      "Opioids, anti-motility drugs, low potassium, barium enema and colonoscopy can trigger it",
+      "Perforation raises the death rate three to five times",
+      "Steroids can hide peritonitis"
+    ],
+    "pathophysiology": "Inflammation spreads through the colon wall and releases nitric oxide, which relaxes the muscle. The colon stops contracting, dilates and thins, and may perforate.",
+    "additionalDifferentials": [
+      "Colonic pseudo-obstruction",
+      "Mechanical large bowel obstruction",
+      "Hirschsprung disease or chronic megacolon",
+      "Severe colitis without dilatation"
+    ],
+    "additionalInvestigations": [
+      "Abdominal radiograph: Dilated transverse colon; repeat twice daily at first, then daily",
+      "CT with contrast: Confirms and finds perforation, abscess or ischaemia",
+      "Blood tests: White cells, haemoglobin, potassium, albumin, CRP and lactate",
+      "Stool test for Clostridioides difficile: Important, because treatment differs",
+      "Limited sigmoidoscopy without preparation: Only if needed; full colonoscopy can perforate the bowel"
+    ],
+    "redFlags": [
+      "Peritonitis or free air",
+      "Low blood pressure, confusion or organ failure",
+      "No improvement after 2 to 3 days",
+      "White cells above 50 x 10^9/L or lactate above 5 mmol/L"
+    ],
+    "prognosis": "Hospital death rate is about 8 percent overall, and about 40 percent when surgery comes after perforation, against 8 percent when it comes before. Clostridioides difficile disease has carried a high death rate (31 to 67 percent).",
+    "pitfalls": [
+      "Giving loperamide or opioids",
+      "Waiting too long to involve the surgeon",
+      "Being reassured by a soft abdomen in a patient on steroids"
+    ],
+    "management": [
+      "Joint care with surgeons from the start: At least daily review",
+      "Resuscitation: Fluids, correct potassium and magnesium, bowel rest and nasogastric tube if vomiting",
+      "Stop opioids and anti-motility drugs",
+      "Inflammatory bowel disease: Intravenous steroid; infliximab or ciclosporin if no response in 3 days",
+      "Clostridioides difficile: Stop the causative antibiotic and start specific treatment; avoid steroids",
+      "Surgery: Subtotal colectomy with end ileostomy for perforation, ischaemia, peritonitis or failure to improve"
+    ],
+    "severityClassification": "Jalan criteria: colon over 6 cm; plus three of fever above 38.6 C, pulse above 120, white cells above 10.5 x 10^9/L or anaemia; plus one of dehydration, confusion, electrolyte upset or low blood pressure.",
+    "references": [
+      "Desai J et al. Toxic megacolon: background, pathophysiology, management challenges and solutions. Clinical and Experimental Gastroenterology, 2020. https://pmc.ncbi.nlm.nih.gov/articles/PMC7245441/"
+    ],
+    "crossLinks": [
+      "ibd_flare",
+      "inflammatory_bowel_disease",
+      "C_DIFF",
+      "ogilvie_syndrome",
+      "pouchitis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Desai J et al. Toxic megacolon: background, pathophysiology, management challenges and solutions. Clinical and Experimental Gastroenterology, 2020",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7245441/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "toxic_megacolon-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Abdominal radiograph",
+          "cells": [
+            {
+              "text": "Dilated transverse colon; repeat twice daily at first, then daily"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CT with contrast",
+          "cells": [
+            {
+              "text": "Confirms and finds perforation, abscess or ischaemia"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood tests",
+          "cells": [
+            {
+              "text": "White cells, haemoglobin, potassium, albumin, CRP and lactate"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Stool test for Clostridioides difficile",
+          "cells": [
+            {
+              "text": "Important, because treatment differs"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Limited sigmoidoscopy without preparation",
+          "cells": [
+            {
+              "text": "Only if needed; full colonoscopy can perforate the bowel"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "toxic_megacolon-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Joint care with surgeons from the start",
+          "cells": [
+            {
+              "text": "At least daily review"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Resuscitation",
+          "cells": [
+            {
+              "text": "Fluids, correct potassium and magnesium, bowel rest and nasogastric tube if vomiting"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Inflammatory bowel disease",
+          "cells": [
+            {
+              "text": "Intravenous steroid; infliximab or ciclosporin if no response in 3 days"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Clostridioides difficile",
+          "cells": [
+            {
+              "text": "Stop the causative antibiotic and start specific treatment; avoid steroids"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Surgery",
+          "cells": [
+            {
+              "text": "Subtotal colectomy with end ileostomy for perforation, ischaemia, peritonitis or failure to improve"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

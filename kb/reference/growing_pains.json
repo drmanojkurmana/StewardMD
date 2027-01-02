@@ -1,0 +1,219 @@
+{
+  "id": "growing_pains",
+  "name": "Growing pains",
+  "hyTerms": [
+    "Full examination of legs, joints and walking",
+    "No tests",
+    "Blood count, inflammatory markers and radiograph",
+    "Juvenile arthritis",
+    "Leukaemia or bone tumour",
+    "Restless legs syndrome",
+    "Metabolic muscle disease",
+    "Vitamin D deficiency",
+    "Explain and reassure",
+    "Local massage",
+    "Simple pain relief",
+    "Daily muscle stretching",
+    "Shoe inserts"
+  ],
+  "aliases": [
+    "benign nocturnal limb pains of childhood",
+    "benign limb pain in children",
+    "night leg pain in children"
+  ],
+  "class": "non_infective",
+  "system": "Paediatrics / Musculoskeletal",
+  "specialty": "Paediatrics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Uziel Y, Hashkes PJ. Growing pains in children. Pediatric Rheumatology, 2007",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Leg pain in both legs, late in the day or at night, in an otherwise well child aged 3 to 12",
+      "The child is pain free and active by morning",
+      "Pain is in the shins, calves, thighs or behind the knees, not in the joints",
+      "Examination is normal, and no test is needed when the story is typical",
+      "The name is misleading, as the pain is not linked to fast growth"
+    ],
+    "pathophysiology": "The cause is unknown. Affected children have a lower pain threshold, and pain often follows active days.",
+    "additionalDifferentials": [
+      "Juvenile arthritis",
+      "Leukaemia or bone tumour",
+      "Restless legs syndrome: Family history",
+      "Metabolic muscle disease: Pain after exercise",
+      "Vitamin D deficiency"
+    ],
+    "additionalInvestigations": [
+      "Full examination of legs, joints and walking: Must be normal",
+      "No tests: When features are typical",
+      "Blood count, inflammatory markers and radiograph: Only if something is not typical"
+    ],
+    "redFlags": [
+      "Pain in one leg or in a joint",
+      "Limp, swelling or morning stiffness",
+      "Fever or a child who looks unwell",
+      "Pain that lasts into the day"
+    ],
+    "prognosis": "Harmless. Most children grow out of it by adolescence.",
+    "pitfalls": [
+      "Using the label when pain is one-sided or the child limps",
+      "Repeated tests in a well child"
+    ],
+    "management": [
+      "Explain and reassure: Most important step",
+      "Local massage: During an attack",
+      "Simple pain relief: Paracetamol or an anti-inflammatory drug when needed",
+      "Daily muscle stretching: Helped in small studies",
+      "Shoe inserts: May help children with flat, rolled-in feet"
+    ],
+    "references": [
+      "Uziel Y, Hashkes PJ. Growing pains in children. Pediatric Rheumatology, 2007. https://pmc.ncbi.nlm.nih.gov/articles/PMC1869025/"
+    ],
+    "crossLinks": [
+      "juvenile_idiopathic_arthritis",
+      "restless_legs_syndrome",
+      "nutritional_rickets"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Uziel Y, Hashkes PJ. Growing pains in children. Pediatric Rheumatology, 2007",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1869025/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "growing_pains-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Full examination of legs, joints and walking",
+          "cells": [
+            {
+              "text": "Must be normal"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "No tests",
+          "cells": [
+            {
+              "text": "When features are typical"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood count, inflammatory markers and radiograph",
+          "cells": [
+            {
+              "text": "Only if something is not typical"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "growing_pains-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Restless legs syndrome",
+          "cells": [
+            {
+              "text": "Family history"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Metabolic muscle disease",
+          "cells": [
+            {
+              "text": "Pain after exercise"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "growing_pains-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Explain and reassure",
+          "cells": [
+            {
+              "text": "Most important step"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Local massage",
+          "cells": [
+            {
+              "text": "During an attack"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Simple pain relief",
+          "cells": [
+            {
+              "text": "Paracetamol or an anti-inflammatory drug when needed"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Daily muscle stretching",
+          "cells": [
+            {
+              "text": "Helped in small studies"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Shoe inserts",
+          "cells": [
+            {
+              "text": "May help children with flat, rolled-in feet"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

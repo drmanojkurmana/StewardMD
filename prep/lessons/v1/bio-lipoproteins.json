@@ -48,6 +48,17 @@
    }
   },
   {
+   "tx": "This figure follows dietary and hepatic fat from chylomicrons and **VLDL** through lipase action to LDL, then shows **HDL** returning cholesterol to the liver. Watch the apolipoprotein labels that license each handoff, especially Apo C-II, Apo B-100 and Apo A-I. Close with the classification table that sorts the primary **dyslipidaemias** by their raised lipid and clinical clue.",
+   "say": "Trace the forward path first from gut and liver to tissues, noting where lipoprotein lipase frees fatty acids. Then trace the reverse path where HDL collects cholesterol and hands it toward hepatic clearance. Finish by reading each classification row and asking which particle accumulates and which xanthoma or vascular clue gives it away.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/bio-lipoproteins-fig1.webp",
+    "alt": "Exogenous and endogenous lipoprotein pathways with receptor-mediated uptake, and the Fredrickson classification of primary dyslipidaemias with defects, lipid elevations and key features.",
+    "caption": "Lipoprotein pathways and Fredrickson classification of dyslipidaemias",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Capillary endothelial **lipoprotein lipase** (LPL) hydrolyzes core triacylglycerols in chylomicrons and VLDL, releasing free fatty acids for muscular oxidation and adipose storage. LPL requires apolipoprotein C-II as an obligatory cofactor. Depleted chylomicrons become chylomicron remnants, cleared by hepatic LDL-receptor-related protein via apolipoprotein E. VLDL remnants (IDL) are either cleared by the liver or further hydrolyzed by hepatic lipase to yield **LDL**, which contains solely Apo B-100.",
    "say": "Endothelial lipoprotein lipase hydrolyzes triglycerides in chylomicrons and VLDL, activated by Apo C-II. Remnants are cleared via Apo E. IDL undergoes hepatic lipase cleavage to generate LDL containing only Apo B-100.",
    "vis": {
@@ -171,6 +182,62 @@
      [
       "h4",
       "h5"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Circulating **LDL** particles carry **ApoB-100** as their sole ligand for hepatic **LDL receptor** uptake through clathrin coated pits, the step shown failing here. When receptor or ligand is mutant, or excess PCSK9 destroys receptors, endocytosis stalls and plasma LDL remains high, labelled impaired clearance. Deposited lipid forms tendon xanthomas, seen in the hand inset, with xanthelasma and premature coronary atherosclerosis completing the familial hypercholesterolaemia picture.",
+   "say": "Follow ApoB 100 on the LDL particle into the LDL receptor in the clathrin pit, then see the defective pathway block that leaves LDL in the blood. Excess PCSK9 drives receptor loss in the same way. Link the retained circulating LDL to the xanthoma nodules in the hand inset and to premature coronary disease in familial hypercholesterolaemia.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/bio-lipoproteins-gen1.webp",
+    "alt": "Vessel with LDL particles binding ApoB 100 to LDL receptors in clathrin pits blocked by PCSK9, with a hand inset showing xanthoma nodules.",
+    "caption": "Defective LDL receptor clearance with PCSK9 blockade, retained LDL and xanthoma inset. Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Chylomicrons transport dietary lipids from the intestine, carrying apolipoprotein B-48. Low-density lipoprotein carries cholesterol to peripheral tissues using apolipoprotein B-100, which binds specific LDL receptors. High-density lipoprotein mediates reverse cholesterol transport via apolipoprotein A-1, activating lecithin-cholesterol acyltransferase to esterify cholesterol. Familial hypercholesterolaemia is an autosomal dominant disorder caused by LDL receptor mutations, presenting with tendon xanthomas and premature atherosclerosis.",
+   "say": "Chylomicrons transport dietary lipids from the intestine, carrying apolipoprotein B-48. Low-density lipoprotein carries cholesterol to peripheral tissues using apolipoprotein B-100, which binds specific LDL receptors. High-density lipoprotein mediates reverse cholesterol transport via apolipoprotein A-1, activating lecithin-cholesterol acyltransferase to esterify cholesterol. Familial hypercholesterolaemia is an autosomal dominant disorder caused by LDL receptor mutations, presenting with tendon xanthomas and premature atherosclerosis.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Chylomicron apolipoprotein",
+      "Apo B-48 produced via intestinal RNA editing of apo B-100"
+     ],
+     [
+      "LDL receptor ligand",
+      "Apo B-100 mediates cellular uptake of low-density lipoproteins"
+     ],
+     [
+      "HDL primary apolipoprotein",
+      "Apo A-1 activates lecithin-cholesterol acyltransferase for reverse transport"
+     ],
+     [
+      "Lipoprotein lipase activator",
+      "Apo C-II activates capillary endothelial lipoprotein lipase for triacylglycerol hydrolysis"
+     ],
+     [
+      "Hepatic remnant uptake",
+      "Apo E mediates remnant clearance via liver LDL-related receptors"
+     ],
+     [
+      "Familial hypercholesterolaemia",
+      "Autosomal dominant LDL receptor mutations with severe hypercholesterolaemia"
+     ],
+     [
+      "Physical diagnostic sign",
+      "Achilles tendon xanthomas and corneal arcus in early adulthood"
+     ],
+     [
+      "Abetalipoproteinaemia defect",
+      "MTP gene mutation impairs apo B synthesis causing acanthocytosis"
      ]
     ]
    }

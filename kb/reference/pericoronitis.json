@@ -1,0 +1,212 @@
+{
+  "id": "pericoronitis",
+  "name": "Pericoronitis (wisdom tooth gum infection)",
+  "hyTerms": [
+    "Look at the lower wisdom tooth",
+    "Mouth opening",
+    "Feel the floor of the mouth and take the temperature",
+    "Periapical abscess",
+    "Pulpitis",
+    "Ludwig angina",
+    "Salt-water or chlorhexidine rinses",
+    "Dental treatment",
+    "Antibiotic",
+    "Hospital"
+  ],
+  "aliases": [
+    "wisdom tooth infection",
+    "infected wisdom tooth gum flap",
+    "operculitis"
+  ],
+  "class": "infective",
+  "system": "Dental / Infection",
+  "specialty": "Dentistry",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Hennessy BJ. Toothache and infection. Merck Manual Professional, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Pain and swelling of the gum flap over a tooth that is partly through",
+      "Almost always a lower wisdom tooth",
+      "Dull, constant pain that is worse on chewing",
+      "Pus may come from under the flap, and the mouth may not open fully",
+      "Look for signs of spread to the neck or floor of the mouth"
+    ],
+    "pathophysiology": "The space under the gum flap of a partly erupted third molar becomes inflamed and infected.",
+    "additionalDifferentials": [
+      "Periapical abscess: One tooth tender to tapping",
+      "Pulpitis: Pain set off by heat, cold or sweet things",
+      "Ludwig angina: Both sides of the floor of the mouth tender and swollen"
+    ],
+    "additionalInvestigations": [
+      "Look at the lower wisdom tooth: Inflamed flap, sometimes with pus",
+      "Mouth opening: Limited by muscle spasm",
+      "Feel the floor of the mouth and take the temperature: To find spread"
+    ],
+    "redFlags": [
+      "Swelling of the floor of the mouth, raised tongue or trouble swallowing",
+      "Fever",
+      "Headache behind the eye or trouble moving the eye: cavernous sinus thrombosis"
+    ],
+    "prognosis": "Needs dental treatment to settle. Deep spread is life-threatening.",
+    "pitfalls": [
+      "Antibiotics without a dental visit",
+      "Missing early spread to the neck"
+    ],
+    "management": [
+      "Salt-water or chlorhexidine rinses: Until seen by a dentist",
+      "Dental treatment: Same day if possible",
+      "Antibiotic: May be added if dental care is delayed",
+      "Hospital: Any sign of deep spread"
+    ],
+    "references": [
+      "Hennessy BJ. Toothache and infection. Merck Manual Professional, 2026. https://www.merckmanuals.com/professional/dental-disorders/symptoms-of-dental-and-oral-disorders/toothache-and-infection"
+    ],
+    "crossLinks": [
+      "pulpitis",
+      "periapical_abscess",
+      "ludwig_angina"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Hennessy BJ. Toothache and infection. Merck Manual Professional, 2026",
+      "kind": "web",
+      "url": "https://www.merckmanuals.com/professional/dental-disorders/symptoms-of-dental-and-oral-disorders/toothache-and-infection"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "pericoronitis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Look at the lower wisdom tooth",
+          "cells": [
+            {
+              "text": "Inflamed flap, sometimes with pus"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Mouth opening",
+          "cells": [
+            {
+              "text": "Limited by muscle spasm"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Feel the floor of the mouth and take the temperature",
+          "cells": [
+            {
+              "text": "To find spread"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "pericoronitis-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Periapical abscess",
+          "cells": [
+            {
+              "text": "One tooth tender to tapping"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Pulpitis",
+          "cells": [
+            {
+              "text": "Pain set off by heat, cold or sweet things"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ludwig angina",
+          "cells": [
+            {
+              "text": "Both sides of the floor of the mouth tender and swollen"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "pericoronitis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Salt-water or chlorhexidine rinses",
+          "cells": [
+            {
+              "text": "Until seen by a dentist"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Dental treatment",
+          "cells": [
+            {
+              "text": "Same day if possible"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antibiotic",
+          "cells": [
+            {
+              "text": "May be added if dental care is delayed"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hospital",
+          "cells": [
+            {
+              "text": "Any sign of deep spread"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

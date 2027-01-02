@@ -41,7 +41,7 @@ test("kits.json, KITS_V, GROWTH_V and the index.html token are in sync (build --
   assert.match(js, new RegExp(`var KITS_V = "${BUNDLE.version}";`));
   assert.match(js, new RegExp(`var GROWTH_V = "${B.growthVersion()}";`));
   const html = readFileSync(join(ROOT, "index.html"), "utf8");
-  assert.match(html, /<script src="\/specialty-kits-flags\.js\?v=[^"]+" defer><\/script>\s*<script src="\/specialty-kits\.js\?v=kits\d+\.[0-9a-f]{10}" defer><\/script>/);
+  assert.match(html, /<script src="\/specialty-kits-flags\.js\?v=[^"]+" defer><\/script>[\s\S]*\/specialty-kits\.js\?v=kits\d+\.[0-9a-f]{10}/);
   assert.match(html, /<link rel="stylesheet" href="\/specialty-kits\.css\?v=[^"]+">/);
 });
 
@@ -333,7 +333,7 @@ test("every kit renders for the OPD host and the standalone host without undefin
       assert.equal(html.includes("Investigations</h3>"), kit.investigations.length > 0);
       if (kit.investigations.length) {
         assert.equal((html.match(/data-kit-act="invtick:/g) || []).length, kit.investigations.length, kit.id + " tick per test");
-        assert.ok(html.includes(host.queueTests ? "Add 0 to investigations" : "Copy 0 tests"), kit.id + " add button");
+        assert.ok(html.includes(host.queueTests ? "Tick tests to add" : "Tick tests to copy") || html.includes(host.queueTests ? "Add 0 to investigations" : "Copy 0 tests"), kit.id + " add button");
       }
       assert.equal(html.includes("Calculators</h3>"), host.kind === "standalone" && kit.calculators.length > 0);
       assert.ok(!/pending clinical review|Draft kit/i.test(html), kit.id + " carries no draft / pending-review note");

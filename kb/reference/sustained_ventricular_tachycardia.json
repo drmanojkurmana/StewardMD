@@ -81,7 +81,8 @@
       "Harrison 22e p.1965",
       "Harrison 22e p.1966",
       "Harrison 22e p.1967",
-      "Harrison 22e p.1968"
+      "Harrison 22e p.1968",
+      "Sapp JL et al. Catheter ablation or antiarrhythmic drugs for ventricular tachycardia (VANISH2). N Engl J Med 2025"
     ],
     "crossLinks": [],
     "management": [
@@ -90,7 +91,7 @@
       "Correct reversible contributors including electrolyte disturbance and ischaemia, and optimise guideline-directed heart-failure therapy for the underlying cardiomyopathy",
       "Implant a cardioverter-defibrillator for secondary prevention in structural heart disease, as recurrence risk is high",
       "Suppress recurrent episodes with antiarrhythmic drugs such as amiodarone, sotalol or beta-blockers, with device antitachycardia pacing to terminate detected episodes",
-      "Offer catheter ablation of the scar-related reentry substrate for recurrent tachycardia or frequent device therapies",
+      "Offer catheter ablation of the scar-related reentry substrate for recurrent tachycardia or frequent device therapies; in ischaemic cardiomyopathy, first-line ablation rather than antiarrhythmic drugs lowers the combined rate of death, VT storm, appropriate shocks and treated sustained VT (VANISH2, 2025)",
       "Refer to a cardiac electrophysiology service, and screen family members where an inherited cardiomyopathy is identified"
     ]
   },
@@ -125,6 +126,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of sustained ventricular tachycardia."
+    },
+    {
+      "id": "sustained_ventricular_tachycardia-ventricular-tachycardia-total-management-esc-2022-aha-acc-hrs-csi",
+      "title": "Ventricular Tachycardia Total Management (ESC 2022 / AHA-ACC-HRS / CSI)",
+      "page": "/kb/pathways/ventricular-tachycardia-total-management-esc-2022-aha-acc-hrs-csi.html"
     }
   ],
   "tables": [
@@ -645,6 +651,26 @@
           "label": "No"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "sustained-ventricular-tachycardia-fig1",
+      "type": "image",
+      "title": "Sustained Monomorphic Ventricular Tachycardia",
+      "src": "v1/kb/media/sustained-ventricular-tachycardia-fig1.webp",
+      "alt": "Cardiac electrophysiology illustration showing an epicardial border-zone reentry circuit around a dense myocardial scar, generating sustained monomorphic wide-complex ventricular tachycardia on rhythm strip.",
+      "caption": "Diagram of post-infarct myocardial scar reentry circuit and continuous wide-complex ventricular tachycardia. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "sustained-ventricular-tachycardia-fig2",
+      "type": "image",
+      "title": "Sustained Ventricular Tachycardia ECG",
+      "src": "v1/kb/media/sustained-ventricular-tachycardia-fig2.webp",
+      "alt": "Twelve lead ECG plus rhythm strip showing wide monomorphic QRS tachycardia with AV dissociation, capture and fusion beats.",
+      "caption": "ECG showing wide QRS tachycardia with AV dissociation. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

@@ -1,6 +1,7 @@
 {
   "id": "infections_of_the_skin_muscles",
   "name": "Infections of the Skin, Muscles, and Soft Tissues",
+  "hyTerms": ["stratum corneum","purple bullae","cutaneous anesthesia","disproportionate soft-tissue pain","'dewdrop' vesicles","dermatomal herpes zoster","Rickettsia akari","crusted black eschar","impetigo contagiosa","bullous impetigo","poststreptococcal glomerulonephritis but NOT rheumatic fever","USA300 MRSA clone","Erysipelothrix rhusiopathiae","Mycobacterium marinum","Vibrio vulnificus","sharply demarcated indurated margins","along the nasolabial fold","gas is usually absent","Fournier gangrene","Clostridium sordellii infection","very high WBC count","creatine phosphokinase","PVL-producing MRSA","TSST-1/enterotoxins","exfoliatin","frozen-section evaluation of the cleavage plane","unusually vancomycin-resistant","only about 20% of cases","Open surgical inspection","clindamycin for its antitoxin effect"],
   "system": "Skin / Soft Tissue / Musculoskeletal (Infectious Diseases)",
   "class": "infective",
   "chapter": 134,
@@ -181,16 +182,6 @@
       "label": "MSF Clinical Guidelines, Necrotising infections of the skin and soft tissues",
       "kind": "web",
       "url": "https://medicalguidelines.msf.org/en/viewport/CG/english/necrotising-infections-of-the-skin-and-soft-tissues-18482422.html"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 135-3",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c4",
-      "label": "Tables PDF, Table 52-5",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -439,7 +430,7 @@
       "rowHeader": "Option",
       "columns": [
         "When to use",
-        "Regimen as stated by source"
+        "Regimen as stated by the reference"
       ],
       "rows": [
         {
@@ -695,6 +686,17 @@
           "label": "No"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "infections-of-the-skin-muscles-fig1",
+      "type": "image",
+      "title": "Spectrum of Soft Tissue Infections",
+      "src": "v1/kb/media/infections-of-the-skin-muscles-fig1.webp",
+      "alt": "Cutaway cross section of skin and soft tissue showing depth progression from superficial erysipelas to subcutaneous cellulitis, deep necrotising fasciitis, and dusky muscle myonecrosis.",
+      "caption": "Cutaneous block demonstrating superficial erysipelas, subcutaneous cellulitis, necrotising fasciitis, and deep myonecrosis. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

@@ -1,6 +1,7 @@
 {
   "id": "acute_abdomen",
   "name": "Acute abdomen",
+  "hyTerms": ["parietal peritoneum","bacterial peritonitis","third-space fluid loss","bowel ischaemia and infarction","Peritonism","guarding","rigidity","rebound","mesenteric ischaemia","abdominal aortic aneurysm","ectopic pregnancy","Serum lactate","Bedside ultrasound","CT abdomen","laparotomy","laparoscopy","nasogastric decompression","appendicectomy","cholecystectomy","hypovolaemia"],
   "aliases": [
     "surgical abdomen",
     "acute abdominal pain",
@@ -108,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of acute abdomen."
+    },
+    {
+      "id": "acute_abdomen-acute-abdomen-total-management-wses-sages-acs-acr",
+      "title": "Acute Abdomen Total Management (WSES / SAGES / ACS / ACR)",
+      "page": "/kb/pathways/acute-abdomen-total-management-wses-sages-acs-acr.html"
     }
   ],
   "tables": [

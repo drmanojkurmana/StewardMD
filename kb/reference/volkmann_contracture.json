@@ -1,0 +1,197 @@
+{
+  "id": "volkmann_contracture",
+  "name": "Volkmann ischaemic contracture",
+  "hyTerms": [
+    "Hand and nerve examination",
+    "Radiographs",
+    "MRI",
+    "Angiogram",
+    "Pseudo-Volkmann contracture",
+    "Urgent fasciotomy",
+    "Release or slide of tight flexor muscles",
+    "Nerve release or repair",
+    "Free muscle transfer"
+  ],
+  "aliases": [
+    "Volkmann contracture",
+    "ischaemic contracture of the forearm"
+  ],
+  "class": "non_infective",
+  "system": "Orthopaedics",
+  "specialty": "Orthopaedics / Hand Surgery",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Stevanovic M, Sharpe FE. Refinements in the treatment of Volkmann ischemic contracture of the forearm. Plastic and Reconstructive Surgery Global Open, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Permanent claw-like stiffening of the hand and wrist after missed compartment syndrome of the forearm",
+      "Usually follows a fracture, when the pressure was not relieved in time",
+      "The deep finger and thumb flexors are hit first, and the median nerve most often",
+      "By this stage it does not hurt",
+      "Prevention is everything: open the compartment early"
+    ],
+    "pathophysiology": "Lack of blood kills forearm muscle, which turns to scar and shortens. Nerves are damaged by the first injury and later by scar.",
+    "additionalDifferentials": [
+      "Pseudo-Volkmann contracture: Tendon stuck to a fracture or plate; mild and fixable"
+    ],
+    "additionalInvestigations": [
+      "Hand and nerve examination: Which muscles are short and what feeling is lost",
+      "Radiographs: Healing, alignment and growth",
+      "MRI: Amount of dead muscle; separates it from tendon stuck to a fracture",
+      "Angiogram: Before major reconstruction"
+    ],
+    "redFlags": [
+      "Severe pain after an arm fracture: acute compartment syndrome, operate at once",
+      "Newborn with signs of compartment syndrome"
+    ],
+    "prognosis": "Lasting loss of grip is common. Mild cases do well with surgery, but it can return in growing children.",
+    "pitfalls": [
+      "Delay in opening the compartment",
+      "Lengthening the tendons alone, as it often returns"
+    ],
+    "management": [
+      "Urgent fasciotomy: Prevents it in acute compartment syndrome",
+      "Release or slide of tight flexor muscles: Mild to moderate cases",
+      "Nerve release or repair: With loss of feeling or power",
+      "Free muscle transfer: Severe cases"
+    ],
+    "references": [
+      "Stevanovic M, Sharpe FE. Refinements in the treatment of Volkmann ischemic contracture of the forearm. Plastic and Reconstructive Surgery Global Open, 2024. https://pmc.ncbi.nlm.nih.gov/articles/PMC10887438/"
+    ],
+    "crossLinks": [
+      "compartment_syndrome"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Stevanovic M, Sharpe FE. Refinements in the treatment of Volkmann ischemic contracture of the forearm. Plastic and Reconstructive Surgery Global Open, 2024",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10887438/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "volkmann_contracture-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Hand and nerve examination",
+          "cells": [
+            {
+              "text": "Which muscles are short and what feeling is lost"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Radiographs",
+          "cells": [
+            {
+              "text": "Healing, alignment and growth"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MRI",
+          "cells": [
+            {
+              "text": "Amount of dead muscle; separates it from tendon stuck to a fracture"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Angiogram",
+          "cells": [
+            {
+              "text": "Before major reconstruction"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "volkmann_contracture-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Pseudo-Volkmann contracture",
+          "cells": [
+            {
+              "text": "Tendon stuck to a fracture or plate; mild and fixable"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "volkmann_contracture-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Urgent fasciotomy",
+          "cells": [
+            {
+              "text": "Prevents it in acute compartment syndrome"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Release or slide of tight flexor muscles",
+          "cells": [
+            {
+              "text": "Mild to moderate cases"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Nerve release or repair",
+          "cells": [
+            {
+              "text": "With loss of feeling or power"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Free muscle transfer",
+          "cells": [
+            {
+              "text": "Severe cases"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

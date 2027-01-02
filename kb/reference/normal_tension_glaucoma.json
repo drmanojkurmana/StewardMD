@@ -1,6 +1,46 @@
 {
   "id": "normal_tension_glaucoma",
   "name": "Normal tension glaucoma",
+  "hyTerms": [
+    "progressive optic neuropathy",
+    "vascular dysregulation",
+    "nocturnal hypotension",
+    "cerebrospinal-fluid pressure",
+    "translaminar pressure gradient",
+    "retinal ganglion cells",
+    "focal rim thinning",
+    "nerve-fibre-bundle field defects",
+    "open-angle glaucoma",
+    "glaucomatous optic-nerve cupping",
+    "visual field loss",
+    "focal notching",
+    "acquired pits",
+    "splinter disc haemorrhages",
+    "neuroretinal rim",
+    "migraine",
+    "Raynaud phenomenon",
+    "obstructive sleep apnoea",
+    "diurnal pressure spikes",
+    "thin corneas",
+    "field loss respecting the vertical midline",
+    "thick corneas",
+    "evening antihypertensives",
+    "Diurnal intraocular pressure phasing",
+    "Central corneal thickness measurement",
+    "Automated perimetry",
+    "Neuroimaging",
+    "Compressive or infiltrative optic neuropathy",
+    "Ischaemic optic neuropathy",
+    "colobomas",
+    "optic neuritis",
+    "prostaglandin analogue",
+    "beta-blockers",
+    "alpha-agonists",
+    "carbonic anhydrase inhibitors",
+    "laser trabeculoplasty",
+    "filtration surgery",
+    "trabeculectomy"
+  ],
   "aliases": [
     "NTG",
     "normal-pressure glaucoma",
@@ -63,7 +103,7 @@
     "management": [
       "Lower intraocular pressure substantially with topical medical therapy led by a prostaglandin analogue, since pressure reduction slows progression even from a normal baseline",
       "Escalate pressure-lowering with additional classes such as beta-blockers, alpha-agonists or carbonic anhydrase inhibitors, laser trabeculoplasty, or filtration surgery like trabeculectomy for continued progression",
-      "Address pressure-independent vascular factors — avoid excessive antihypertensive-induced nocturnal hypotension and treat obstructive sleep apnoea and migraine-related dysregulation",
+      "Address pressure-independent vascular factors: avoid excessive antihypertensive-induced nocturnal hypotension and treat obstructive sleep apnoea and migraine-related dysregulation",
       "Monitor progression with serial OCT of the retinal nerve fibre layer and ganglion cell complex and with automated perimetry focused on defects near fixation",
       "Detect missed pressure peaks with diurnal phasing and correct apparent readings for central corneal thickness",
       "Exclude non-glaucomatous and neurological causes with neuroimaging when disc pallor, atypical field loss or rapid progression is present",
@@ -108,6 +148,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of normal tension glaucoma."
+    },
+    {
+      "id": "normal_tension_glaucoma-normal-tension-glaucoma-total-management-cntgs-aao-egs",
+      "title": "Normal Tension Glaucoma Total Management (CNTGS / AAO / EGS)",
+      "page": "/kb/pathways/normal-tension-glaucoma-total-management-cntgs-aao-egs.html"
     }
   ],
   "tables": [
@@ -421,6 +466,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "normal-tension-glaucoma-fig1",
+      "type": "image",
+      "title": "Normal Tension Glaucoma Overview",
+      "src": "v1/kb/media/normal-tension-glaucoma-fig1.webp",
+      "alt": "Illustration of optic disc cupping with field loss, vascular and pressure gradient mechanisms, and CNTGS management options",
+      "caption": "Illustration of normal tension glaucoma findings, mechanisms, management. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

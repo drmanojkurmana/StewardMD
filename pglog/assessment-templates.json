@@ -1,6 +1,6 @@
 {
   "version": "2026-08-27",
-  "readMe": "Assessment templates are TAKEN FROM the NMC curricula's own printed proformas — criterion names, scale anchors and mark totals are quoted, not designed. A template with no NMC source is institutional and must say so. See NMC_PG_LOGBOOK_REQUIREMENTS.md section 2.4.",
+  "readMe": "Assessment templates are TAKEN FROM the NMC curricula's own printed proformas: criterion names, scale anchors and mark totals are quoted, not designed. A template with no NMC source is institutional and must say so. See NMC_PG_LOGBOOK_REQUIREMENTS.md section 2.4.",
   "scales": {
     "em_0_5": {
       "id": "em_0_5",
@@ -40,7 +40,7 @@
       "min": 1,
       "max": 9,
       "source": "nmc_curriculum",
-      "sourceTitle": "NMC MD General Medicine (revised 2022), Annexure 1 — Student appraisal form",
+      "sourceTitle": "NMC MD General Medicine (revised 2022), Annexure 1: Student appraisal form",
       "bands": [
         {
           "from": 1,
@@ -71,7 +71,7 @@
       "logbookMax": 10,
       "totalLabel": "8 × 5 = 40 + Logbook 10 = 50 marks",
       "source": "nmc_curriculum",
-      "sourceTitle": "NMC MD Emergency Medicine Curriculum V6 (2024), Annexure I — Emergency Medicine Workplace Based Observation, Directly Observed Procedural Skills",
+      "sourceTitle": "NMC MD Emergency Medicine Curriculum V6 (2024), Annexure I: Emergency Medicine Workplace Based Observation, Directly Observed Procedural Skills",
       "sourceUrl": "https://www.nmc.org.in/wp-content/uploads/2024/10/NMC%20MD%20EM%20CURRICULUM-V6%20with%20logo%20revised-1.pdf",
       "header": [
         "Name of student",
@@ -84,7 +84,7 @@
       "criteria": [
         {
           "key": "technical_skill",
-          "label": "Technical Skill — Performing the Procedure",
+          "label": "Technical Skill: Performing the Procedure",
           "hint": "Knowledge, technique, efficiency, safety"
         },
         {
@@ -137,7 +137,7 @@
     },
     {
       "id": "wpba_shift",
-      "label": "Workplace Based Observation — Shift Based Assessment",
+      "label": "Workplace Based Observation: Shift Based Assessment",
       "appliesTo": "period",
       "scaleId": "em_0_5",
       "scaleMin": 0,
@@ -207,7 +207,7 @@
     },
     {
       "id": "wpba_clinical",
-      "label": "Workplace Based Observation — Clinical Skills",
+      "label": "Workplace Based Observation: Clinical Skills",
       "appliesTo": "clinical",
       "scaleId": "em_0_5",
       "scaleMin": 0,
@@ -276,7 +276,7 @@
       "logbookMax": 0,
       "totalLabel": "15 elements, rated 1–9 each. The NMC form prints no total.",
       "source": "nmc_curriculum",
-      "sourceTitle": "NMC MD General Medicine (revised 2022), Annexure 1 — Student appraisal form. The same form appears in the other 2022-revised guidelines.",
+      "sourceTitle": "NMC MD General Medicine (revised 2022), Annexure 1: Student appraisal form. The same form appears in the other 2022-revised guidelines.",
       "sourceUrl": "https://www.nmc.org.in/wp-content/uploads/2022/revised/MD-in-General-Medicine-(revised).pdf",
       "groups": [
         {
@@ -376,7 +376,7 @@
         }
       ],
       "requireDiscussed": true,
-      "discussedLabel": "5  Disposition — Has this assessment been discussed with the trainee?",
+      "discussedLabel": "5  Disposition: Has this assessment been discussed with the trainee?",
       "signatureLabel": "Name and Signature of the assessor",
       "note": "requireDiscussed is true because the form itself asks the question. pglog-model.assess() throws if it is left unanswered. noTotal is true because Annexure 1 is a banded per-element rating with a comments column and NO total row. Synthesising '105 / 135' on a document an examiner may see would be a mark the NMC form does not have. (R1 finding I5.)",
       "noTotal": true
@@ -391,7 +391,7 @@
       "logbookMax": 0,
       "totalLabel": "5 × 5 = 25 marks",
       "source": "institution",
-      "sourceTitle": "INSTITUTIONAL. The NMC curricula require academic presentations to be graded ('The presenter(s) shall be assessed by faculty and grades recorded in the logbook' — MD General Medicine, Journal club) but print no rubric. These criteria are StewardMD's default and are editable by the Academic Cell. They are NOT an NMC form.",
+      "sourceTitle": "INSTITUTIONAL. The NMC curricula require academic presentations to be graded ('The presenter(s) shall be assessed by faculty and grades recorded in the logbook': MD General Medicine, Journal club) but print no rubric. These criteria are StewardMD's default and are editable by the Academic Cell. They are NOT an NMC form.",
       "criteria": [
         {
           "key": "content",

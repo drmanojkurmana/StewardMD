@@ -1,6 +1,7 @@
 {
   "id": "pleuroparenchymal_fibroelastosis",
   "name": "Pleuroparenchymal fibroelastosis",
+  "hyTerms": ["dense fibroelastotic thickening","visceral pleura","subpleural parenchyma","elastin-rich fibrosis","upper lobes","upper-zone distribution","haematopoietic stem cell","lung transplantation","platythorax","deepening of the suprasternal notch","breathlessness","dry cough","recurrent pneumothoraces","weight loss","HRCT","volume loss","traction bronchiectasis","architectural distortion","Histology","intra-alveolar fibrosis","prominent elastosis","visceral pleural thickening","elastofibrosis","UIP","antifibrotic agents","bilateral pneumothorax","cachexia","Pulmonary function tests","restriction","residual volume","total lung capacity","Surgical lung biopsy","Autoimmune serology","Six-minute walk test with oximetry","Idiopathic pulmonary fibrosis","Chronic hypersensitivity pneumonitis"],
   "aliases": [
     "PPFE",
     "Idiopathic pleuroparenchymal fibroelastosis"
@@ -57,12 +58,14 @@
     ],
     "references": [
       "Murray & Nadel's Textbook of Respiratory Medicine",
-      "ATS/ERS international multidisciplinary classification of the idiopathic interstitial pneumonias"
+      "ATS/ERS international multidisciplinary classification of the idiopathic interstitial pneumonias",
+      "FDA approval of nerandomilast (Jascayd) for idiopathic pulmonary fibrosis, 7 Oct 2025",
+      "FDA approval of nerandomilast (Jascayd) for progressive pulmonary fibrosis, 19 Dec 2025 (FIBRONEER-ILD: slower FVC decline at 52 weeks)"
     ],
     "crossLinks": [],
     "management": [
       "Recognise there is no proven disease-specific cure, so base care on a progressive-fibrosing interstitial lung disease framework",
-      "Consider an antifibrotic agent such as nintedanib or pirfenidone where a progressive fibrosing phenotype is demonstrated",
+      "Consider an antifibrotic agent such as nintedanib, pirfenidone or nerandomilast where a progressive fibrosing phenotype is demonstrated",
       "Treat any associated or underlying condition, including autoimmune disease, recurrent infection, or post-transplant and chemotherapy-related injury",
       "Provide supportive care with supplemental oxygen, pulmonary rehabilitation and nutritional support for the characteristic weight loss",
       "Manage recurrent pneumothorax with drainage and cautious pleurodesis, mindful of the impact on future lung transplantation",
@@ -363,7 +366,7 @@
         {
           "id": "n7",
           "type": "action",
-          "text": "Antifibrotic such as nintedanib or pirfenidone where progressive",
+          "text": "Antifibrotic such as nintedanib, pirfenidone or nerandomilast where progressive",
           "cite": "c1"
         },
         {
@@ -459,6 +462,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "pleuroparenchymal-fibroelastosis-fig1",
+      "type": "image",
+      "title": "Pleuroparenchymal fibroelastosis pathology and anatomy",
+      "src": "v1/kb/media/pleuroparenchymal-fibroelastosis-fig1.webp",
+      "alt": "Diagram depicting coronal chest anatomy with apical pleuroparenchymal fibrosis, platythorax, and hilar retraction, alongside an EVG histology inset showing subpleural elastosis and intra-alveolar collagen fibrosis.",
+      "caption": "Illustration showing apical fibrosis, platythorax, upward hilar retraction, and EVG elastosis histology. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

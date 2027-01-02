@@ -1,6 +1,7 @@
 {
   "id": "cushing_syndrome",
   "name": "Cushing syndrome",
+  "hyTerms": ["excess glucocorticoid","ACTH-dependent","pituitary corticotroph adenoma","ectopic ACTH-secreting tumour","ACTH-independent","adrenal adenoma","carcinoma","bilateral hyperplasia","hypothalamic-pituitary-adrenal axis","circadian rhythm of cortisol","central weight gain","rounded plethoric face","dorsocervical fat pad","thin skin","easy bruising","Wide purple abdominal striae","proximal muscle weakness","osteoporosis","Exogenous glucocorticoid use","late-night salivary cortisol","24-hour urinary free cortisol","low-dose dexamethasone suppression test","suppressed ACTH","Cushing disease","neuroendocrine tumours","hypokalaemia","pigmentation","pseudo-Cushing states","pituitary microadenoma","Plasma ACTH","Pituitary MRI","adrenal CT","Inferior petrosal sinus sampling","Polycystic ovary syndrome","adrenalectomy","transsphenoidal surgery","steroidogenesis inhibitors","metyrapone","ketoconazole","osilodrostat"],
   "aliases": [
     "hypercortisolism",
     "Cushing's syndrome",
@@ -58,13 +59,14 @@
     ],
     "references": [
       "Harrison's Principles of Internal Medicine, 22e",
-      "Endocrine Society guidelines"
+      "Endocrine Society guidelines",
+      "Fleseriu M et al: Consensus on diagnosis and management of Cushing disease: a guideline update. Lancet Diabetes Endocrinol 9:847, 2021"
     ],
     "crossLinks": [],
     "management": [
       "Identify and treat the underlying cause, tapering and withdrawing exogenous glucocorticoids where the disease is iatrogenic",
       "Curative surgery directed at the source: adrenalectomy for an adrenal tumour, transsphenoidal surgery for a pituitary adenoma, or resection of an ectopic ACTH-secreting tumour",
-      "Medical control of hypercortisolism with steroidogenesis inhibitors such as metyrapone, ketoconazole or osilodrostat when surgery is delayed or not feasible",
+      "Medical control of hypercortisolism with steroidogenesis inhibitors such as metyrapone, osilodrostat, levoketoconazole (FDA December 2021) or ketoconazole, or the pituitary-directed agent pasireotide in Cushing disease, when surgery is delayed, not feasible or unsuccessful",
       "Glucocorticoid replacement after curative surgery to cover secondary adrenal insufficiency",
       "Manage complications including hypertension, hyperglycaemia, hypokalaemia and osteoporosis, with venous thromboprophylaxis for the raised thrombotic risk",
       "Long-term biochemical surveillance for recurrence",
@@ -109,6 +111,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of cushing syndrome."
+    },
+    {
+      "id": "cushing_syndrome-cushing-syndrome-cushing-disease-total-management-pituitary-society-2021-endocrine-society",
+      "title": "Cushing Syndrome & Cushing Disease Total Management (Pituitary Society 2021 / Endocrine Society)",
+      "page": "/kb/pathways/cushing-syndrome-cushing-disease-total-management-pituitary-society-2021-endocrine-society.html"
     }
   ],
   "tables": [
@@ -478,6 +485,15 @@
       "alt": "A composite image showing a patient with classic signs of Cushing syndrome: moon face, buffalo hump, central obesity, and purple abdominal striae.",
       "caption": "Key clinical manifestations of Cushing syndrome (hypercortisolism). Illustration: StewardMD original.",
       "ar": 1.8349
+    },
+    {
+      "id": "cushing-syndrome-fig2",
+      "type": "image",
+      "title": "Cushing Syndrome Etiology and Features",
+      "src": "v1/kb/media/cushing-syndrome-fig2.webp",
+      "alt": "Illustration depicting exogenous steroids, pituitary adenoma, ectopic ACTH, and adrenal adenoma etiologies alongside clinical features including moon facies, central obesity, abdominal striae, and proximal myopathy.",
+      "caption": "Diagram of hypothalamic-pituitary-adrenal axis causes and classic somatic manifestations. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

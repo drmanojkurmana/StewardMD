@@ -1,5 +1,5 @@
 {
- "module": "bio-neurochemistry-bbb",
+ "module": "bio-cell-membrane",
  "subject": "biochemistry",
  "title": "Neurochemistry: blood-brain barrier transport, myelin lipids, and glutamate excitotoxicity",
  "minutes": 6,
@@ -40,6 +40,17 @@
       "Actively pumps lipophilic xenobiotics back into blood"
      ]
     ]
+   }
+  },
+  {
+   "tx": "This capillary cutaway shows the **blood-brain barrier** as continuous endothelium sealed by **tight junctions**, with dots for blocked peripheral transmitters held outside. A pericyte embraces the wall while astrocyte foot processes wrap the vessel, inducing junction integrity and neurovascular coupling. Small lipophilic molecules diffuse freely, whereas glucose needs facilitated carriage through **GLUT1** and large neutral amino acids use LAT1, with P glycoprotein pumping xenobiotics back to blood.",
+   "say": "Start at the tight junction sealing the endothelium, then note the pericyte on the wall and the astrocyte foot processes wrapping the vessel. Blocked peripheral transmitters stay in the blood while gases diffuse freely. Recall that glucose enters through GLUT1 and neutral amino acids through LAT1, with efflux pumps returning unwanted lipid soluble agents to blood.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/bio-neurochemistry-bbb-gen1.webp",
+    "alt": "Cutaway brain capillary with sealed endothelium, red cells, a pericyte and wrapping astrocyte foot processes excluding peripheral transmitters.",
+    "caption": "Brain capillary sealed by tight junctions with pericyte and astrocyte end feet excluding peripheral transmitters. Illustration: StewardMD original.",
+    "ar": 1.3393
    }
   },
   {
@@ -171,7 +182,7 @@
    }
   },
   {
-   "tx": "Synaptic glutamate over-activates NMDA receptors, relieving the magnesium block and flooding neurons with calcium. Intracellular calcium overload activates calpains and caspases to trigger neuronal apoptosis. Massive synaptic glutamate over-activates NMDA receptors, relieving the physiological magnesium block and flooding neurons with toxic amounts of calcium.",
+   "tx": "Synaptic glutamate over-activates **NMDA** receptors, relieving the magnesium block and flooding neurons with calcium. Intracellular calcium overload activates calpains and caspases to trigger neuronal apoptosis. Massive synaptic glutamate over-activates NMDA receptors, relieving the physiological magnesium block and flooding neurons with toxic amounts of calcium.",
    "say": "Synaptic glutamate over-activates NMDA receptors, relieving the magnesium block and flooding neurons with calcium. Intracellular calcium overload activates calpains and caspases to trigger neuronal apoptosis. Massive synaptic glutamate over-activates NMDA receptors, relieving the physiological magnesium block and flooding neurons with toxic amounts of calcium.",
    "vis": {
     "kind": "image",
@@ -179,6 +190,51 @@
     "alt": "Flowchart showing glutamate excitotoxicity from NMDA receptor over-activation to neuronal apoptosis.",
     "caption": "Glutamate excitotoxicity cascade and calcium-mediated apoptosis",
     "ar": 1.8349
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: The blood-brain barrier is formed by capillary endothelial tight junctions, pericytes, and astrocyte end-feet. Lipophilic molecules cross freely, whereas glucose and amino acids require specific carrier-mediated transport. Central nervous system myelin is produced by oligodendrocytes, whereas peripheral nervous system myelin is synthesized by Schwann cells. Multiple sclerosis involves autoimmune demyelination of central white matter with oligoclonal IgG bands in cerebrospinal fluid.",
+   "say": "High-yield for the exam: The blood-brain barrier is formed by capillary endothelial tight junctions, pericytes, and astrocyte end-feet. Lipophilic molecules cross freely, whereas glucose and amino acids require specific carrier-mediated transport. Central nervous system myelin is produced by oligodendrocytes, whereas peripheral nervous system myelin is synthesized by Schwann cells. Multiple sclerosis involves autoimmune demyelination of central white matter with oligoclonal IgG bands in cerebrospinal fluid.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "BBB anatomical substrate",
+      "Non-fenestrated brain capillary endothelial cells with claudin-rich tight junctions"
+     ],
+     [
+      "Astrocyte contribution",
+      "Astrocytic end-feet release sonic hedgehog maintaining junctional tightness"
+     ],
+     [
+      "Glucose transport across BBB",
+      "Insulin-independent facilitated diffusion mediated by GLUT1 transporters"
+     ],
+     [
+      "CNS myelinating cell",
+      "Oligodendrocytes, each myelinating segments of up to forty axons"
+     ],
+     [
+      "PNS myelinating cell",
+      "Schwann cells, each myelinating a single internodal axonal segment"
+     ],
+     [
+      "Guillain-Barre syndrome",
+      "Acute inflammatory demyelinating polyradiculoneuropathy affecting peripheral Schwann cell myelin"
+     ],
+     [
+      "Multiple sclerosis hallmark",
+      "CNS demyelinating plaques with CSF oligoclonal bands on electrophoresis"
+     ],
+     [
+      "Circumventricular organs",
+      "Brain regions lacking BBB, including area postrema and neurohypophysis"
+     ]
+    ]
    }
   }
  ],

@@ -1,6 +1,7 @@
 {
   "id": "aspergillosis",
   "name": "Aspergillosis",
+  "hyTerms": ["hyaline septate branching mold","A. fumigatus","profound neutropenia","angioinvasion","hemorrhagic infarction","TH2-like hypersensitivity response","cystic fibrosis","chronic cavitary pulmonary aspergillosis","single fungal ball","severe asthma with fungal sensitization","allergic fungal rhinosinusitis","halo sign","air-crescent","Galactomannan antigen detection","tracheobronchial/BAL fluid","beta-D-glucan","real-time PCR","Aspergillus IgG antibody","Aspergillus-specific IgE",">1000 IU/mL","branching at 45 degrees","massive hemoptysis","cerebral aspergillosis","Orbital apex syndrome","cavernous sinus thrombosis","voriconazole or isavuconazole","liposomal amphotericin B","has NO activity against Aspergillus species","HEPA filtration","bronchial artery embolization","Therapeutic drug monitoring","azole resistance","pulmonary tuberculosis","mucormycosis","Aspergillus endocarditis"],
   "system": "Infectious Diseases",
   "class": "infective",
   "chapter": 223,
@@ -84,7 +85,8 @@
       "Harrison 22e p.1714",
       "Harrison 22e p.1715",
       "Harrison 22e p.1716",
-      "Harrison 22e p.1717"
+      "Harrison 22e p.1717",
+      "Maertens JA et al. Posaconazole versus voriconazole for primary treatment of invasive aspergillosis: a phase 3, randomised, controlled, non-inferiority trial. Lancet 397:499, 2021."
     ],
     "crossLinks": [
       "FEBRILE_NEUTROPENIA",
@@ -92,7 +94,7 @@
       "PULMONARY_TB"
     ],
     "management": [
-      "Prompt antifungal therapy for invasive disease with a mould-active triazole such as voriconazole or isavuconazole first-line, with liposomal amphotericin B or an echinocandin as alternatives",
+      "Prompt antifungal therapy for invasive disease with a mould-active triazole first-line: voriconazole, isavuconazole or posaconazole, which matched voriconazole on 6-week mortality with fewer drug-related adverse events, with liposomal amphotericin B or an echinocandin as alternatives",
       "Reversal of predisposing immunosuppression where possible, including reducing glucocorticoids and supporting neutrophil recovery in neutropenic hosts",
       "Long-term oral triazole therapy (itraconazole or voriconazole) for chronic pulmonary aspergillosis, and oral corticosteroids with an antifungal, plus anti-IgE therapy such as omalizumab in selected patients, for allergic bronchopulmonary aspergillosis",
       "Surgical resection for symptomatic aspergilloma, localised chronic cavitary disease or life-threatening haemoptysis, with bronchial artery embolisation as an alternative for bleeding",
@@ -124,7 +126,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: Prompt antifungal therapy for invasive disease with a mould-active triazole such as voriconazole or isavuconazole first-line, with liposomal amphotericin B or an echinocandin as alternatives"
+          "action": "Targeted management: Prompt antifungal therapy for invasive disease with a mould-active triazole first-line: voriconazole, isavuconazole or posaconazole, which matched voriconazole on 6-week mortality with fewer drug-related adverse events, with liposomal amphotericin B or an echinocandin as alternatives"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -132,6 +134,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of aspergillosis."
+    },
+    {
+      "id": "aspergillosis-aspergillosis-total-management-idsa-escmid-icmr",
+      "title": "Aspergillosis Total Management (IDSA / ESCMID / ICMR)",
+      "page": "/kb/pathways/aspergillosis-total-management-idsa-escmid-icmr.html"
     }
   ],
   "tables": [
@@ -161,7 +168,7 @@
         ],
         [
           "Management Strategy",
-          "Prompt antifungal therapy for invasive disease with a mould-active triazole such as voriconazole or isavuconazole first-line,",
+          "Prompt antifungal therapy for invasive disease with a mould-active triazole first-line: voriconazole, isavuconazole or posaconazole, which matched voriconazole on 6-week mortality with fewer drug-related adverse events,",
           "Core treatment modality"
         ],
         [
@@ -185,31 +192,6 @@
       "label": "Merck Manual Professional, Aspergillosis",
       "url": "https://www.merckmanuals.com/professional/infectious-diseases/fungi/aspergillosis",
       "kind": "web"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 255-3",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c4",
-      "label": "Tables PDF, Table 258-2",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c5",
-      "label": "Tables PDF, Table 132-5",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c6",
-      "label": "Tables PDF, Table 132-3",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c7",
-      "label": "Tables PDF, Table 282-5",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -540,7 +522,7 @@
           "cite": "c1"
         }
       ],
-      "footnote": "No doses or durations were stated in the sources opened. Mortality of treated invasive disease 30 to 70% (Harrison)."
+      "footnote": "No doses or durations were stated in the references opened. Mortality of treated invasive disease 30 to 70% (Harrison)."
     },
     {
       "id": "aspergillosis-diagnostic-2",
@@ -716,7 +698,7 @@
           "cite": "c4"
         }
       ],
-      "footnote": "The source groups the first four rows as one block of mixed settings; source footnotes (a) and (b) are not legible."
+      "footnote": "The reference groups the first four rows as one block of mixed settings; reference footnotes (a) and (b) are not legible."
     },
     {
       "id": "aspergillosis-diagnostic-4",
@@ -850,7 +832,7 @@
           "cite": "c5"
         }
       ],
-      "footnote": "The source column headings leave a gap between 4 and 6 months."
+      "footnote": "The reference column headings leave a gap between 4 and 6 months."
     },
     {
       "id": "aspergillosis-diagnostic-5",
@@ -1145,6 +1127,15 @@
       "alt": "Composite image showing Aspergillus hyphae with 45-degree branching and angioinvasion, alongside CT scans depicting the halo sign and air-crescent sign in pulmonary aspergillosis.",
       "caption": "Microscopic and CT findings for aspergillosis diagnosis. Illustration: StewardMD original.",
       "ar": 1.8349
+    },
+    {
+      "id": "aspergillosis-fig2",
+      "type": "image",
+      "title": "Invasive Pulmonary Aspergillosis Overview",
+      "src": "v1/kb/media/aspergillosis-fig2.webp",
+      "alt": "Vessel cross section with branching hyphae, chest CT halo signs, fungal membrane drug targets.",
+      "caption": "Angioinvasion, CT halo signs, antifungal targets in aspergillosis. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

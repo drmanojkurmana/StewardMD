@@ -1,6 +1,7 @@
 {
   "id": "necrotizing_enterocolitis",
   "name": "Necrotizing Enterocolitis",
+  "hyTerms": ["immature gut mucosa","altered microbial colonisation","impaired mucosal perfusion","bacterial translocation","full-thickness necrosis","peritonitis","acquired gastrointestinal emergency of the newborn","preterm, low-birth-weight infants","feeding intolerance","abdominal distension","bloody stools","temperature instability","pneumatosis intestinalis","intramural gas","portal venous gas","Free intraperitoneal air","human milk is protective","Bell staging system","short bowel syndrome","parenteral nutrition","Persistent metabolic acidosis","rising lactate","disseminated intravascular coagulation","Abdominal wall erythema","Spontaneous intestinal perforation","Malrotation with midgut volvulus","Blood culture","nasogastric tube decompression","Broad-spectrum intravenous antibiotics"],
   "aliases": [
     "NEC",
     "necrotising enterocolitis"
@@ -107,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of necrotizing enterocolitis."
+    },
+    {
+      "id": "necrotizing_enterocolitis-necrotising-enterocolitis-total-management-bell-staging-aap-apsa-nnf",
+      "title": "Necrotising Enterocolitis Total Management (Bell Staging / AAP / APSA / NNF)",
+      "page": "/kb/pathways/necrotising-enterocolitis-total-management-bell-staging-aap-apsa-nnf.html"
     }
   ],
   "tables": [
@@ -447,6 +453,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "necrotizing-enterocolitis-fig1",
+      "type": "image",
+      "title": "Necrotizing Enterocolitis Signs",
+      "src": "v1/kb/media/necrotizing-enterocolitis-fig1.webp",
+      "alt": "Abdominal radiograph showing pneumatosis, portal venous gas and dilated loops",
+      "caption": "Radiograph showing pneumatosis, portal gas and dilated loops. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

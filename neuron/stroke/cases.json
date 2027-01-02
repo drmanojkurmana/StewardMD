@@ -1,0 +1,5145 @@
+{
+ "v": 1,
+ "review": "ai_drafted",
+ "cases": [
+  {
+   "id": "s-01",
+   "level": "mbbs",
+   "type": "clot",
+   "sex": "m",
+   "age": 64,
+   "weightKg": 72,
+   "hook": {
+    "en": "Stopped mid-sentence at his shop",
+    "hi": "दुकान पर बोलते-बोलते रुक गए"
+   },
+   "story": {
+    "en": "He dropped his ledger at 10:00 am and could not speak clearly. His right arm fell limp. His pulse is irregular. He reached the hospital at 11:35 am.",
+    "hi": "सुबह 10:00 बजे उनके हाथ से बही गिर गई और वे साफ़ बोल नहीं पाए। दायाँ हाथ ढीला पड़ गया। नाड़ी अनियमित है। वे 11:35 बजे अस्पताल पहुँचे।"
+   },
+   "side": "L",
+   "place": {
+    "en": "Left middle cerebral artery (M1)",
+    "hi": "बाईं middle cerebral artery (M1)"
+   },
+   "clock": {
+    "lkwMin": 95,
+    "wake": false,
+    "note": {
+     "en": "Witnessed at 10:00 am; 95 minutes since last known well.",
+     "hi": "सुबह 10:00 बजे देखा गया; अंतिम सामान्य समय से 95 मिनट।"
+    }
+   },
+   "vitals": {
+    "sbp": 164,
+    "dbp": 92,
+    "hr": 102,
+    "spo2": 97,
+    "glucose": 118,
+    "temp": 36.8
+   },
+   "history": [
+    {
+     "en": "Hypertension on amlodipine; irregular pulse, no blood thinner",
+     "hi": "हाई ब्लड प्रेशर, amlodipine पर; नाड़ी अनियमित, कोई खून पतला करने की दवा नहीं"
+    },
+    {
+     "en": "Independent before today (mRS 0)",
+     "hi": "आज से पहले पूरी तरह आत्मनिर्भर (mRS 0)"
+    },
+    {
+     "en": "No surgery, head injury or recent bleed",
+     "hi": "हाल में कोई सर्जरी, सिर की चोट या रक्तस्राव नहीं"
+    }
+   ],
+   "nihss": {
+    "loc": 0,
+    "locq": 1,
+    "locc": 1,
+    "gaze": 2,
+    "vis": 2,
+    "face": 2,
+    "larm": 0,
+    "rarm": 4,
+    "lleg": 0,
+    "rleg": 3,
+    "ataxia": 0,
+    "sens": 1,
+    "lang": 2,
+    "dys": 1,
+    "ext": 0,
+    "total": 19
+   },
+   "gazeTo": "L",
+   "ct": {
+    "scan": null,
+    "report": {
+     "en": "No parenchymal or extra-axial hyperdensity. Hyperdense dot in the left M1 segment. Mild loss of the left insular ribbon. Remaining MCA zones normal. Ventricles midline.",
+     "hi": "दिमाग के अंदर या बाहर कोई सफ़ेद खून नहीं। बाएँ M1 भाग में तेज़ सफ़ेद धब्बा। बाएँ insular ribbon की हल्की धुँधलाहट। बाकी MCA क्षेत्र सामान्य। Ventricles बीच में।"
+    },
+    "q": {
+     "en": "What does the plain CT show?",
+     "hi": "सादा CT क्या दिखाता है?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "Left hemisphere bleed",
+       "hi": "बाएँ हिस्से में खून"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "There is no parenchymal hyperdensity. The bright dot sits inside the vessel, which means clot.",
+       "hi": "दिमाग के ऊतक में कोई सफ़ेद खून नहीं है। चमकीला धब्बा नस के अंदर है, जो थक्का दिखाता है।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "Early left MCA clot with no bleed",
+       "hi": "खून नहीं, बाईं MCA में शुरुआती थक्का"
+      },
+      "correct": true,
+      "feedback": {
+       "en": "Correct. A hyperdense M1 sign and lost insular ribbon point to an early clot, with no bleed to block treatment.",
+       "hi": "सही। Hyperdense M1 और धुँधला insular ribbon शुरुआती थक्का दिखाते हैं और खून नहीं है।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "Large established infarct",
+       "hi": "बड़ा पुराना जमा हुआ infarct"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Only the insular ribbon is subtly blurred. ASPECTS is 9, so most of the territory is still salvageable.",
+       "hi": "केवल insular ribbon हल्का धुँधला है। ASPECTS 9 है, ज़्यादातर क्षेत्र बचाया जा सकता है।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "Normal CT ruling out stroke",
+       "hi": "सामान्य CT, स्ट्रोक नहीं है"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "A plain CT can look near normal early in ischaemic stroke. Here the hyperdense M1 sign is visible.",
+       "hi": "शुरुआती clot स्ट्रोक में सादा CT लगभग सामान्य दिख सकता है। यहाँ hyperdense M1 संकेत दिख रहा है।"
+      }
+     }
+    ],
+    "aspects": 9
+   },
+   "steps": [
+    {
+     "id": "ivt",
+     "budgetSec": 40,
+     "prompt": {
+      "en": "BP is 164/92 mmHg, glucose 118 mg/dL, 95 minutes since onset. Clot drug?",
+      "hi": "BP 164/92 mmHg, शुगर 118 mg/dL, शुरुआत से 95 मिनट। थक्के की दवा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "en": "Give IV tenecteplase 18 mg single bolus",
+        "hi": "IV tenecteplase 18 mg एक bolus दें"
+       },
+       "correct": true,
+       "feedback": {
+        "en": "Correct. Disabling deficit inside 4.5 hours, BP below 185/110, no bleed. 0.25 mg/kg x 72 kg = 18 mg.",
+        "hi": "सही। 4.5 घंटे के अंदर गंभीर कमी, BP 185/110 से कम, खून नहीं। 0.25 mg/kg x 72 kg = 18 mg।"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "en": "Give IV tenecteplase 40 mg bolus",
+        "hi": "IV tenecteplase 40 mg bolus दें"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "That is a cardiac dose. For stroke the dose is 0.25 mg/kg, capped at 25 mg.",
+        "hi": "वह हृदय के दौरे की खुराक है। स्ट्रोक में खुराक 0.25 mg/kg है, अधिकतम 25 mg।"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "en": "Wait for full blood count and INR first",
+        "hi": "पहले CBC और INR का इंतज़ार करें"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "Only glucose is needed before the clot drug when no blood thinner or bleeding risk is suspected.",
+        "hi": "जब खून पतला करने की दवा या रक्तस्राव का शक न हो तो दवा से पहले केवल शुगर ज़रूरी है।"
+       }
+      },
+      {
+       "id": "d",
+       "text": {
+        "en": "Give aspirin 300 mg instead",
+        "hi": "इसके बजाय aspirin 300 mg दें"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "He is inside 4.5 hours with a disabling stroke. Give the clot drug now and hold aspirin for 24 hours.",
+        "hi": "वे 4.5 घंटे के अंदर हैं और कमी गंभीर है। अभी थक्के की दवा दें और aspirin 24 घंटे रोकें।"
+       }
+      }
+     ]
+    },
+    {
+     "id": "evt",
+     "budgetSec": 35,
+     "prompt": {
+      "en": "CT angiography confirms a left M1 occlusion. Next?",
+      "hi": "CT angiography में बाईं M1 रुकावट पक्की। आगे क्या?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "en": "Watch for 1 hour to see if tenecteplase works",
+        "hi": "1 घंटा देखें कि दवा काम करती है या नहीं"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "Do not wait to judge response before thrombectomy. Waiting loses brain tissue.",
+        "hi": "Thrombectomy से पहले दवा के असर का इंतज़ार न करें। इससे दिमाग नष्ट होता है।"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "en": "Cancel thrombectomy because he received the clot drug",
+        "hi": "दवा दे दी इसलिए thrombectomy रोक दें"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "Large vessel occlusions respond poorly to the clot drug alone. He needs both.",
+        "hi": "बड़ी नस की रुकावट अकेली दवा से कम खुलती है। उन्हें दोनों उपचार चाहिए।"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "en": "Proceed straight to mechanical thrombectomy",
+        "hi": "सीधे mechanical thrombectomy के लिए भेजें"
+       },
+       "correct": true,
+       "feedback": {
+        "en": "Correct. Within 6 hours, NIHSS 6 or more, mRS 0 to 1 and ASPECTS 3 to 10 all meet criteria.",
+        "hi": "सही। 6 घंटे के अंदर, NIHSS 6 या ज़्यादा, mRS 0 से 1 और ASPECTS 3 से 10 पूरे मानदंड हैं।"
+       }
+      }
+     ]
+    },
+    {
+     "id": "after",
+     "budgetSec": 35,
+     "prompt": {
+      "en": "After reperfusion, what is the antithrombotic and BP plan?",
+      "hi": "खुलने के बाद खून पतला करने और BP की योजना क्या है?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "en": "Start aspirin now and aim systolic below 120 mmHg",
+        "hi": "अभी aspirin शुरू करें और ऊपर का BP 120 से नीचे रखें"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "No antiplatelet for 24 hours after the clot drug, and do not aim below 140 systolic after thrombectomy.",
+        "hi": "थक्के की दवा के 24 घंटे बाद तक antiplatelet नहीं, और thrombectomy के बाद ऊपर का BP 140 से नीचे न रखें।"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "en": "Hold antiplatelets 24 h; keep BP below 180/105, systolic not below 140",
+        "hi": "24 घंटे antiplatelet रोकें; BP 180/105 से नीचे, ऊपर का 140 से नीचे नहीं"
+       },
+       "correct": true,
+       "feedback": {
+        "en": "Correct. Repeat imaging at 24 hours to rule out bleed before starting aspirin, and avoid dropping systolic below 140.",
+        "hi": "सही। Aspirin से पहले 24 घंटे पर scan से खून बाहर करें, और ऊपर का BP 140 से नीचे न गिराएँ।"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "en": "Start heparin infusion immediately",
+        "hi": "तुरंत heparin शुरू करें"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "No anticoagulant for 24 hours after the clot drug because it raises bleeding risk.",
+        "hi": "थक्के की दवा के 24 घंटे तक anticoagulant नहीं, इससे रक्तस्राव का खतरा बढ़ता है।"
+       }
+      }
+     ]
+    }
+   ],
+   "dose": {
+    "drug": "tenecteplase",
+    "mg": 18
+   },
+   "why": {
+    "en": "A left M1 clot hits the face, arm, speech area and frontal eye field. Eyes look toward the left lesion while the right side goes weak. Give the clot drug inside 4.5 hours and go straight to thrombectomy.",
+    "hi": "बाएँ M1 का थक्का चेहरा, हाथ, बोली क्षेत्र और आँख मोड़ने के केंद्र को प्रभावित करता है। आँखें बाएँ लीज़न की ओर देखती हैं और दायाँ भाग कमज़ोर होता है। 4.5 घंटे में थक्के की दवा दें और सीधे thrombectomy के लिए भेजें।"
+   },
+   "trap": {
+    "en": "Using the cardiac tenecteplase dose or waiting to see if the clot drug works before calling the thrombectomy team.",
+    "hi": "हृदय के दौरे वाली tenecteplase खुराक देना, या thrombectomy टीम बुलाने से पहले दवा के असर का इंतज़ार करना।"
+   },
+   "lesson": "ne2-clot-drug",
+   "sources": [
+    {
+     "label": "AHA/ASA 2026 Acute Ischemic Stroke Guideline",
+     "url": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000513"
+    },
+    {
+     "label": "Middle Cerebral Artery Stroke. StatPearls, NCBI Bookshelf",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK556132/"
+    }
+   ],
+   "review": "ai_drafted"
+  },
+  {
+   "id": "s-02",
+   "level": "mbbs",
+   "type": "clot",
+   "sex": "f",
+   "age": 68,
+   "weightKg": 64,
+   "hook": {
+    "en": "Eats only from one half of her plate",
+    "hi": "थाली के एक ही आधे से खा रही हैं"
+   },
+   "story": {
+    "en": "At 2:00 pm she stopped noticing her daughter standing on her left. She said her left arm was fine, though it lay limp on her lap. She reached hospital at 4:00 pm.",
+    "hi": "दोपहर 2:00 बजे उन्होंने अपनी बाईं ओर खड़ी बेटी को देखना बंद कर दिया। उन्होंने कहा बायाँ हाथ ठीक है, पर वह गोद में ढीला पड़ा था। वे शाम 4:00 बजे अस्पताल पहुँचीं।"
+   },
+   "side": "R",
+   "place": {
+    "en": "Right middle cerebral artery (M1)",
+    "hi": "दाईं middle cerebral artery (M1)"
+   },
+   "clock": {
+    "lkwMin": 120,
+    "wake": false,
+    "note": {
+     "en": "Last seen normal at 2:00 pm; 120 minutes ago.",
+     "hi": "दोपहर 2:00 बजे सामान्य देखी गईं; 120 मिनट पहले।"
+    }
+   },
+   "vitals": {
+    "sbp": 158,
+    "dbp": 88,
+    "hr": 84,
+    "spo2": 98,
+    "glucose": 106,
+    "temp": 36.6
+   },
+   "history": [
+    {
+     "en": "Type 2 diabetes on metformin",
+     "hi": "Type 2 diabetes, metformin पर"
+    },
+    {
+     "en": "Pre-stroke mRS 0",
+     "hi": "स्ट्रोक से पहले mRS 0"
+    },
+    {
+     "en": "No anticoagulants or recent surgery",
+     "hi": "कोई anticoagulant या हाल की सर्जरी नहीं"
+    }
+   ],
+   "nihss": {
+    "loc": 0,
+    "locq": 0,
+    "locc": 0,
+    "gaze": 1,
+    "vis": 2,
+    "face": 2,
+    "larm": 3,
+    "rarm": 0,
+    "lleg": 2,
+    "rleg": 0,
+    "ataxia": 0,
+    "sens": 1,
+    "lang": 0,
+    "dys": 1,
+    "ext": 2,
+    "total": 14
+   },
+   "gazeTo": "R",
+   "ct": {
+    "scan": null,
+    "report": {
+     "en": "No intracranial haemorrhage. Subtle loss of grey-white distinction in the right insula and M5 region. Basal ganglia preserved. No midline shift.",
+     "hi": "खोपड़ी के अंदर कोई रक्तस्राव नहीं। दाएँ insula और M5 क्षेत्र में grey-white अंतर हल्का कम। Basal ganglia सुरक्षित। कोई midline shift नहीं।"
+    },
+    "q": {
+     "en": "How do you read this plain CT?",
+     "hi": "इस सादे CT को आप कैसे पढ़ेंगे?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "Early right MCA ischaemic change, no bleed",
+       "hi": "दाईं MCA में शुरुआती ischaemic बदलाव, खून नहीं"
+      },
+      "correct": true,
+      "feedback": {
+       "en": "Correct. Two subtle zones are affected (ASPECTS 8) with no haemorrhage.",
+       "hi": "सही। दो हल्के क्षेत्र प्रभावित हैं (ASPECTS 8) और कोई खून नहीं है।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "Right subdural haematoma",
+       "hi": "दायाँ subdural haematoma"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "There is no bright crescent along the skull.",
+       "hi": "खोपड़ी की हड्डी के साथ कोई चमकीला अर्धचंद्र नहीं है।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "Old right parietal infarct",
+       "hi": "पुराना दायाँ parietal infarct"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Old infarcts look sharply dark like CSF. This is subtle blurring.",
+       "hi": "पुराने infarct CSF की तरह गहरे काले और तीखे दिखते हैं। यह हल्की धुँधलाहट है।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "Normal scan, rule out stroke",
+       "hi": "सामान्य scan, स्ट्रोक नहीं है"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "A non-dominant right MCA stroke often shows subtle changes early on.",
+       "hi": "दाईं MCA स्ट्रोक में शुरुआत में बदलाव बहुत हल्के दिखते हैं।"
+      }
+     }
+    ],
+    "aspects": 8
+   },
+   "steps": [
+    {
+     "id": "ivt",
+     "budgetSec": 40,
+     "prompt": {
+      "en": "Weight 64 kg, BP 158/88 mmHg, 2 hours since onset. Best step?",
+      "hi": "वज़न 64 kg, BP 158/88 mmHg, शुरुआत से 2 घंटे। सही कदम?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "en": "Give IV tenecteplase 25 mg bolus",
+        "hi": "IV tenecteplase 25 mg bolus दें"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "25 mg is the cap for 100 kg or more. At 64 kg give 0.25 x 64 = 16 mg.",
+        "hi": "25 mg की सीमा 100 kg या ऊपर के लिए है। 64 kg पर 0.25 x 64 = 16 mg दें।"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "en": "Give IV tenecteplase 16 mg bolus",
+        "hi": "IV tenecteplase 16 mg bolus दें"
+       },
+       "correct": true,
+       "feedback": {
+        "en": "Correct. 0.25 mg/kg x 64 kg = 16 mg single IV bolus, with no bleed and BP below 185/110.",
+        "hi": "सही। 0.25 mg/kg x 64 kg = 16 mg एक IV bolus, खून नहीं और BP 185/110 से कम।"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "en": "Hold clot drug because speech is clear",
+        "hi": "बोली साफ़ है इसलिए दवा रोकें"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "Neglect and left hemiparesis are disabling deficits even with normal language.",
+        "hi": "भाषा सामान्य होने पर भी neglect और बाएँ भाग की कमज़ोरी गंभीर कमी है।"
+       }
+      }
+     ]
+    },
+    {
+     "id": "evt",
+     "budgetSec": 35,
+     "prompt": {
+      "en": "CTA shows a right M1 occlusion. Next step?",
+      "hi": "CTA में दाईं M1 रुकावट है। अगला कदम?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "en": "Send directly for mechanical thrombectomy",
+        "hi": "सीधे mechanical thrombectomy के लिए भेजें"
+       },
+       "correct": true,
+       "feedback": {
+        "en": "Correct. Within 6 hours with NIHSS 14, mRS 0 and ASPECTS 8, thrombectomy is strongly indicated.",
+        "hi": "सही। 6 घंटे के अंदर NIHSS 14, mRS 0 और ASPECTS 8 में thrombectomy साफ़ रूप से ज़रूरी है।"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "en": "No thrombectomy because right-brain strokes do not qualify",
+        "hi": "दाएँ दिमाग के स्ट्रोक योग्य नहीं होते इसलिए नहीं"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "Right hemisphere LVO carries severe disability and benefits just as much from thrombectomy.",
+        "hi": "दाएँ हिस्से की LVO से भी भारी विकलांगता होती है और उसे उतना ही लाभ मिलता है।"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "en": "Repeat CT in 6 hours first",
+        "hi": "पहले 6 घंटे बाद CT दोहराएँ"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "Delaying thrombectomy turns salvageable brain into completed infarct.",
+        "hi": "Thrombectomy में देरी बचाने लायक दिमाग को नष्ट कर देती है।"
+       }
+      }
+     ]
+    },
+    {
+     "id": "ward",
+     "budgetSec": 30,
+     "prompt": {
+      "en": "What safety step is essential before giving her water or tablets?",
+      "hi": "पानी या गोली देने से पहले कौन सा सुरक्षा कदम ज़रूरी है?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "en": "Give water with a straw",
+        "hi": "स्ट्रॉ से पानी पिलाएँ"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "Straws raise aspiration risk before swallowing is tested.",
+        "hi": "निगलने की जाँच से पहले स्ट्रॉ से पानी देने पर फेफड़ों में जाने का खतरा बढ़ता है।"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "en": "Keep her nil by mouth until a swallow screen passes",
+        "hi": "निगलने की जाँच पास होने तक मुँह से कुछ न दें"
+       },
+       "correct": true,
+       "feedback": {
+        "en": "Correct. Acute stroke patients are at high risk of silent aspiration.",
+        "hi": "सही। तीव्र स्ट्रोक में बिना खाँसी के फेफड़ों में जाने का खतरा ज़्यादा रहता है।"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "en": "Place a routine nasogastric tube immediately",
+        "hi": "तुरंत routine NG tube डालें"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "Avoid NG tubes during the first 24 hours after the clot drug unless essential.",
+        "hi": "थक्के की दवा के पहले 24 घंटे में ज़रूरी न हो तो NG tube से बचें।"
+       }
+      }
+     ]
+    }
+   ],
+   "dose": {
+    "drug": "tenecteplase",
+    "mg": 16
+   },
+   "why": {
+    "en": "A right parietal and MCA lesion causes left neglect, left visual field loss and left weakness, while speech stays clear. Do not underestimate right-brain strokes.",
+    "hi": "दाएँ parietal और MCA लीज़न से बायाँ neglect, बाईं दृष्टि हानि और बाईं कमज़ोरी होती है, पर भाषा साफ़ रहती है। दाएँ दिमाग के स्ट्रोक को हल्का न आँकें।"
+   },
+   "trap": {
+    "en": "Missing neglect because language is intact, or using the 25 mg ceiling instead of calculating 0.25 mg/kg.",
+    "hi": "भाषा ठीक देखकर neglect चूक जाना, या 0.25 mg/kg गिनने के बजाय सीधी 25 mg की ऊपरी सीमा दे देना।"
+   },
+   "lesson": "ne2-nihss",
+   "sources": [
+    {
+     "label": "AHA/ASA 2026 Acute Ischemic Stroke Guideline",
+     "url": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000513"
+    },
+    {
+     "label": "Middle Cerebral Artery Stroke. StatPearls, NCBI Bookshelf",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK556132/"
+    }
+   ],
+   "review": "ai_drafted"
+  },
+  {
+   "id": "s-03",
+   "level": "mbbs",
+   "type": "bleed",
+   "sex": "m",
+   "age": 58,
+   "weightKg": 78,
+   "hook": {
+    "en": "Severe headache and left side collapsed",
+    "hi": "तेज़ सिरदर्द और बाईं ओर ढह गई"
+   },
+   "story": {
+    "en": "He suddenly complained of headache, vomited once, and sank to the floor unable to move his left arm or leg. He stopped blood pressure pills six months ago. Arrived 70 minutes after onset.",
+    "hi": "अचानक सिरदर्द की शिकायत की, एक बार उल्टी हुई और बायाँ हाथ-पैर हिलाने में असमर्थ होकर गिर पड़े। छह महीने पहले BP की दवा छोड़ दी थी। 70 मिनट बाद अस्पताल पहुँचे।"
+   },
+   "side": "R",
+   "place": {
+    "en": "Right basal ganglia",
+    "hi": "दायाँ basal ganglia"
+   },
+   "clock": {
+    "lkwMin": 70,
+    "wake": false,
+    "note": {
+     "en": "Witnessed 70 minutes before arrival.",
+     "hi": "आने से 70 मिनट पहले देखा गया।"
+    }
+   },
+   "vitals": {
+    "sbp": 198,
+    "dbp": 112,
+    "hr": 88,
+    "spo2": 96,
+    "glucose": 134,
+    "temp": 36.9
+   },
+   "history": [
+    {
+     "en": "Untreated hypertension for several years",
+     "hi": "कई साल से बिना इलाज हाई ब्लड प्रेशर"
+    },
+    {
+     "en": "No antiplatelets or anticoagulants",
+     "hi": "कोई antiplatelet या anticoagulant नहीं"
+    },
+    {
+     "en": "No trauma",
+     "hi": "कोई चोट नहीं"
+    }
+   ],
+   "nihss": {
+    "loc": 1,
+    "locq": 1,
+    "locc": 0,
+    "gaze": 1,
+    "vis": 1,
+    "face": 2,
+    "larm": 4,
+    "rarm": 0,
+    "lleg": 4,
+    "rleg": 0,
+    "ataxia": 0,
+    "sens": 1,
+    "lang": 0,
+    "dys": 1,
+    "ext": 0,
+    "total": 16
+   },
+   "gazeTo": "R",
+   "ct": {
+    "scan": null,
+    "report": {
+     "en": "Well-defined hyperdense collection centred in the right putamen measuring 3.2 x 2.4 x 2.5 cm (about 10 mL). Thin rim of low density around it. No intraventricular blood. Mild effacement of right frontal horn, midline shift 2 mm.",
+     "hi": "दाएँ putamen में स्पष्ट सफ़ेद जमाव 3.2 x 2.4 x 2.5 cm (लगभग 10 mL)। चारों ओर हल्की काली किनारी। Ventricles में खून नहीं। दाएँ frontal horn पर हल्का दबाव, midline shift 2 mm।"
+    },
+    "q": {
+     "en": "What is the CT finding?",
+     "hi": "CT में क्या दिखता है?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "Calcified benign cyst",
+       "hi": "कैल्शियम वाली साधारण गांठ"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "A 10 mL acute putaminal hyperdensity with surrounding rim fits acute bleeding, not calcification.",
+       "hi": "किनारी के साथ putamen में 10 mL सफ़ेद जमाव ताज़ा खून है, कैल्शियम गांठ नहीं।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "Right putaminal ischaemic infarct",
+       "hi": "दायाँ putaminal clot infarct"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Acute infarcts look subtle or dark, not brightly hyperdense like blood.",
+       "hi": "ताज़ा infarct हल्का या काला दिखता है, खून की तरह चमकीला सफ़ेद नहीं।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "Right basal ganglia intracerebral haemorrhage",
+       "hi": "दाएँ basal ganglia में दिमाग का रक्तस्राव"
+      },
+      "correct": true,
+      "feedback": {
+       "en": "Correct. Classic hypertensive putaminal bleed with minimal shift and no intraventricular blood.",
+       "hi": "सही। यह सामान्य हाई BP से हुआ putamen रक्तस्राव है, shift बहुत कम है।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "Subarachnoid haemorrhage",
+       "hi": "Subarachnoid रक्तस्राव"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "The blood sits inside the deep brain tissue, not in the basal cisterns or sulci.",
+       "hi": "खून दिमाग के गहरे ऊतक में है, cisterns या sulci में नहीं।"
+      }
+     }
+    ],
+    "aspects": null
+   },
+   "steps": [
+    {
+     "id": "bp",
+     "budgetSec": 35,
+     "prompt": {
+      "en": "Systolic BP is 198 mmHg. What is your blood pressure target?",
+      "hi": "ऊपर का BP 198 mmHg है। आपका BP लक्ष्य क्या है?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "en": "Target systolic 130 to 140 mmHg within 30 to 60 minutes",
+        "hi": "30 से 60 मिनट में ऊपर का BP 130 से 140 mmHg करें"
+       },
+       "correct": true,
+       "feedback": {
+        "en": "Correct. For systolic 140 to 220 mmHg, lower smoothly to 130 to 140 within 30 to 60 minutes. Never below 130.",
+        "hi": "सही। 140 से 220 mmHg पर 30 से 60 मिनट में धीरे से 130 से 140 तक लाएँ। 130 से नीचे कभी नहीं।"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "en": "Do not treat BP unless it reaches 220/120 mmHg",
+        "hi": "220/120 से ऊपर न हो तो BP का इलाज न करें"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "That threshold is for clot strokes without reperfusion, not brain bleeds.",
+        "hi": "वह सीमा बिना reperfusion वाले clot स्ट्रोक की है, दिमाग के रक्तस्राव की नहीं।"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "en": "Drop systolic rapidly to 105 mmHg",
+        "hi": "ऊपर का BP तुरंत गिराकर 105 mmHg करें"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "Going below 130 systolic is harmful and risks kidney and brain hypoperfusion.",
+        "hi": "130 से नीचे गिराना नुकसानदेह है और गुर्दे व दिमाग में खून कम करता है।"
+       }
+      },
+      {
+       "id": "d",
+       "text": {
+        "en": "Give a clot drug first, then lower BP",
+        "hi": "पहले थक्के की दवा दें, फिर BP कम करें"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "A clot drug is completely ruled out in active brain bleeding.",
+        "hi": "दिमाग में रक्तस्राव में थक्के की दवा पूरी तरह मना है।"
+       }
+      }
+     ]
+    },
+    {
+     "id": "bundle",
+     "budgetSec": 35,
+     "prompt": {
+      "en": "Which ward care bundle step is right?",
+      "hi": "वार्ड देखभाल में कौन सा कदम सही है?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "en": "Start routine antiseizure prophylaxis",
+        "hi": "बचाव के लिए नियमित दौरे की दवा शुरू करें"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "Do not give routine seizure prophylaxis in a brain bleed without seizures.",
+        "hi": "बिना दौरे के दिमाग के रक्तस्राव में नियमित बचाव की दवा न दें।"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "en": "Give corticosteroids to reduce swelling",
+        "hi": "सूजन घटाने के लिए steroid दें"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "Steroids do not help bleeding oedema and add infection and sugar risks.",
+        "hi": "Steroid रक्तस्राव की सूजन में मदद नहीं करते और संक्रमण व शुगर बढ़ाते हैं।"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "en": "Admit to stroke unit or neuro ICU; control glucose and fever",
+        "hi": "Stroke unit या neuro ICU में रखें; शुगर और बुखार नियंत्रित रखें"
+       },
+       "correct": true,
+       "feedback": {
+        "en": "Correct. Hourly neuro checks, normothermia and blood sugar control are part of the acute care bundle.",
+        "hi": "सही। हर घंटे जाँच, सामान्य तापमान और शुगर नियंत्रण तीव्र देखभाल का हिस्सा हैं।"
+       }
+      }
+     ]
+    }
+   ],
+   "dose": null,
+   "why": {
+    "en": "Headache, vomiting and very high BP hint at bleeding, yet only CT can prove it. In a brain bleed with systolic 140 to 220 mmHg, smooth lowering to 130 to 140 within 30 to 60 minutes helps curb expansion.",
+    "hi": "सिरदर्द, उल्टी और बहुत ऊँचा BP रक्तस्राव का संकेत देते हैं, पर पक्का केवल CT ही करता है। 140 से 220 mmHg पर 30 से 60 मिनट में धीरे से 130 से 140 तक लाना खून बढ़ने से रोकता है।"
+   },
+   "trap": {
+    "en": "Overshooting systolic BP below 130 mmHg, or giving routine seizure prophylaxis or steroids.",
+    "hi": "ऊपर के BP को 130 mmHg से नीचे गिरा देना, या बिना दौरे के नियमित दवा या steroid देना।"
+   },
+   "lesson": "ne2-bleed-first-hour",
+   "sources": [
+    {
+     "label": "AHA/ASA 2026 Spontaneous Intracerebral Hemorrhage Guideline",
+     "url": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000541"
+    },
+    {
+     "label": "INTERACT3 Trial. Ma et al., Lancet 2023",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/37245517/"
+    }
+   ],
+   "review": "ai_drafted"
+  },
+  {
+   "id": "s-04",
+   "level": "mbbs",
+   "type": "clot",
+   "sex": "m",
+   "age": 59,
+   "weightKg": 70,
+   "hook": {
+    "en": "Right face, arm and leg equally weak",
+    "hi": "दायाँ चेहरा, हाथ और पैर बराबर कमज़ोर"
+   },
+   "story": {
+    "en": "He could not button his shirt or stand unaided at 8:00 am. Speech is slightly thick but he understands and names every object. Arrived at 9:50 am.",
+    "hi": "सुबह 8:00 बजे वे शर्ट के बटन नहीं लगा पाए और बिना सहारे खड़े नहीं हो पाए। बोली थोड़ी भारी है, पर हर बात समझते और नाम बताते हैं। 9:50 बजे पहुँचे।"
+   },
+   "side": "L",
+   "place": {
+    "en": "Left internal capsule",
+    "hi": "बायाँ internal capsule"
+   },
+   "clock": {
+    "lkwMin": 110,
+    "wake": false,
+    "note": {
+     "en": "Witnessed at 8:00 am; 110 minutes ago.",
+     "hi": "सुबह 8:00 बजे देखा गया; 110 मिनट पहले।"
+    }
+   },
+   "vitals": {
+    "sbp": 168,
+    "dbp": 94,
+    "hr": 76,
+    "spo2": 98,
+    "glucose": 124,
+    "temp": 36.7
+   },
+   "history": [
+    {
+     "en": "Hypertension and diabetes for 12 years",
+     "hi": "12 साल से हाई BP और diabetes"
+    },
+    {
+     "en": "No blood thinners, no prior bleed",
+     "hi": "कोई खून पतला करने की दवा नहीं, पहले कभी रक्तस्राव नहीं"
+    },
+    {
+     "en": "Pre-stroke mRS 0",
+     "hi": "पहले से mRS 0"
+    }
+   ],
+   "nihss": {
+    "loc": 0,
+    "locq": 0,
+    "locc": 0,
+    "gaze": 0,
+    "vis": 0,
+    "face": 2,
+    "larm": 0,
+    "rarm": 3,
+    "lleg": 0,
+    "rleg": 3,
+    "ataxia": 0,
+    "sens": 0,
+    "lang": 0,
+    "dys": 1,
+    "ext": 0,
+    "total": 9
+   },
+   "gazeTo": null,
+   "ct": {
+    "scan": null,
+    "report": {
+     "en": "No acute haemorrhage. No large territorial hypodensity or hyperdense vessel sign. Mild age-related periventricular white matter changes. Ventricles symmetric.",
+     "hi": "कोई ताज़ा रक्तस्राव नहीं। कोई बड़ा काला क्षेत्र या hyperdense नस संकेत नहीं। उम्र के अनुसार हल्के सफेद पदार्थ बदलाव। Ventricles बराबर।"
+    },
+    "q": {
+     "en": "What does this CT exclude?",
+     "hi": "यह CT क्या बाहर करता है?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "Acute brain haemorrhage and large early infarct",
+       "hi": "ताज़ा रक्तस्राव और बड़ा शुरुआती infarct"
+      },
+      "correct": true,
+      "feedback": {
+       "en": "Correct. Lacunar infarcts are often invisible on early plain CT. The scan clears him for the clot drug.",
+       "hi": "सही। छोटे lacunar infarct शुरुआती सादे CT पर अक्सर नहीं दिखते। यह scan दवा देने की इजाज़त देता है।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "All ischaemic strokes",
+       "hi": "हर तरह का clot स्ट्रोक"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "A normal plain CT never rules out an acute clot stroke.",
+       "hi": "सामान्य सादा CT कभी ताज़ा clot स्ट्रोक को बाहर नहीं करता।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "Left M1 occlusion without CTA",
+       "hi": "बिना CTA के बाईं M1 रुकावट"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "A plain CT without hyperdense vessel sign cannot exclude an occlusion, though clinical signs here are lacunar.",
+       "hi": "बिना hyperdense संकेत के सादा CT रुकावट बाहर नहीं करता, पर यहाँ संकेत lacunar हैं।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "Brain tumour only",
+       "hi": "केवल दिमाग की गांठ"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "The scan rules out haemorrhage and extensive hypodensity as well.",
+       "hi": "यह scan रक्तस्राव और बड़े काले हिस्से को भी बाहर करता है।"
+      }
+     }
+    ],
+    "aspects": 10
+   },
+   "steps": [
+    {
+     "id": "ivt",
+     "budgetSec": 40,
+     "prompt": {
+      "en": "Disabling pure motor weakness, 110 min since onset, weight 70 kg. Your team stocks alteplase. Dose?",
+      "hi": "गंभीर pure motor कमज़ोरी, 110 मिनट, वज़न 70 kg। आपकी यूनिट में alteplase है। खुराक?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "en": "Withhold clot drug because CT looks normal",
+        "hi": "CT सामान्य है इसलिए दवा रोक दें"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "Early clot strokes often have a normal CT. Do not withhold treatment for that.",
+        "hi": "शुरुआती clot स्ट्रोक में CT अक्सर सामान्य होता है। इसके कारण दवा न रोकें।"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "en": "Alteplase 63 mg total: 6.3 mg bolus over 1 min, then 56.7 mg over 60 min",
+        "hi": "Alteplase कुल 63 mg: 6.3 mg bolus 1 मिनट में, फिर 56.7 mg 60 मिनट में"
+       },
+       "correct": true,
+       "feedback": {
+        "en": "Correct. 0.9 mg/kg x 70 kg = 63 mg (cap 90 mg). Give 10% as bolus over 1 minute and 90% over 60 minutes.",
+        "hi": "सही। 0.9 mg/kg x 70 kg = 63 mg (सीमा 90 mg)। 10% bolus 1 मिनट में और 90% 60 मिनट में।"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "en": "Alteplase 17.5 mg single bolus",
+        "hi": "Alteplase 17.5 mg एक bolus"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "0.25 mg/kg single bolus is the tenecteplase dose, not alteplase.",
+        "hi": "0.25 mg/kg एक bolus tenecteplase की खुराक है, alteplase की नहीं।"
+       }
+      }
+     ]
+    },
+    {
+     "id": "evt",
+     "budgetSec": 30,
+     "prompt": {
+      "en": "CTA shows no large vessel occlusion. What is the next step?",
+      "hi": "CTA में बड़ी नस की रुकावट नहीं है। अगला कदम?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "en": "Finish the infusion; stroke unit care and hold antiplatelets 24 h",
+        "hi": "Infusion पूरा करें; stroke unit देखभाल और 24 घंटे antiplatelet रोकें"
+       },
+       "correct": true,
+       "feedback": {
+        "en": "Correct. Without LVO, thrombectomy is not indicated. Repeat scan at 24 hours before starting aspirin.",
+        "hi": "सही। बिना LVO के thrombectomy नहीं होती। Aspirin शुरू करने से पहले 24 घंटे पर scan दोहराएँ।"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "en": "Take him to the cath lab anyway",
+        "hi": "फिर भी cath lab भेजें"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "Thrombectomy is for occluded large vessels, not deep penetrating lacunes.",
+        "hi": "Thrombectomy बड़ी नस की रुकावट के लिए है, गहरे छोटे lacune के लिए नहीं।"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "en": "Start aspirin immediately during the infusion",
+        "hi": "Infusion के दौरान ही aspirin शुरू करें"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "Wait 24 hours after the clot drug and check imaging first.",
+        "hi": "दवा के 24 घंटे रुकें और पहले scan देखें।"
+       }
+      }
+     ]
+    }
+   ],
+   "dose": {
+    "drug": "alteplase",
+    "mg": 63
+   },
+   "why": {
+    "en": "In the internal capsule, motor fibres pack tightly together, so face, arm and leg weaken equally with no aphasia, neglect or field loss. Lacunar strokes still deserve the clot drug when disabling.",
+    "hi": "Internal capsule में motor fibres पास-पास होते हैं, इसलिए बिना aphasia, neglect या दृष्टि हानि के चेहरा, हाथ और पैर बराबर कमज़ोर होते हैं। गंभीर होने पर lacunar स्ट्रोक में भी थक्के की दवा मिलती है।"
+   },
+   "trap": {
+    "en": "Withholding the clot drug because the CT looks clear, or mixing up alteplase and tenecteplase dosing.",
+    "hi": "CT साफ़ देखकर दवा रोक देना, या alteplase और tenecteplase की खुराक आपस में बदल देना।"
+   },
+   "lesson": "ne2-ct-first",
+   "sources": [
+    {
+     "label": "AHA/ASA 2026 Acute Ischemic Stroke Guideline",
+     "url": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000513"
+    },
+    {
+     "label": "Lacunar Stroke. StatPearls, NCBI Bookshelf",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK563216/"
+    }
+   ],
+   "review": "ai_drafted"
+  },
+  {
+   "id": "s-05",
+   "level": "mbbs",
+   "type": "mimic",
+   "sex": "f",
+   "age": 55,
+   "weightKg": 62,
+   "hook": {
+    "en": "Sweaty, slurred speech and weak right arm",
+    "hi": "पसीना, लड़खड़ाती बोली और दायाँ हाथ कमज़ोर"
+   },
+   "story": {
+    "en": "She has diabetes and skipped lunch before a long bus ride. Fifty minutes ago she began sweating, slurred her words and could not lift her right arm. She wakes easily to voice.",
+    "hi": "उन्हें diabetes है और लंबे बस सफ़र से पहले दोपहर का खाना छूट गया। 50 मिनट पहले पसीना आने लगा, बोली लड़खड़ाई और दायाँ हाथ नहीं उठा पाईं। आवाज़ से आसानी से जाग जाती हैं।"
+   },
+   "side": "mid",
+   "place": {
+    "en": "Low blood glucose (stroke mimic, no brain lesion)",
+    "hi": "कम ब्लड शुगर (स्ट्रोक mimic, दिमाग में लीज़न नहीं)"
+   },
+   "clock": {
+    "lkwMin": 50,
+    "wake": false,
+    "note": {
+     "en": "Started 50 minutes ago on the bus.",
+     "hi": "50 मिनट पहले बस में शुरू हुआ।"
+    }
+   },
+   "vitals": {
+    "sbp": 148,
+    "dbp": 84,
+    "hr": 108,
+    "spo2": 98,
+    "glucose": 44,
+    "temp": 36.4
+   },
+   "history": [
+    {
+     "en": "Type 2 diabetes on glimepiride and metformin",
+     "hi": "Type 2 diabetes, glimepiride और metformin पर"
+    },
+    {
+     "en": "Skipped lunch today",
+     "hi": "आज दोपहर का खाना छूटा"
+    },
+    {
+     "en": "No previous stroke",
+     "hi": "पहले कभी स्ट्रोक नहीं"
+    }
+   ],
+   "nihss": {
+    "loc": 1,
+    "locq": 1,
+    "locc": 0,
+    "gaze": 0,
+    "vis": 0,
+    "face": 1,
+    "larm": 0,
+    "rarm": 2,
+    "lleg": 0,
+    "rleg": 0,
+    "ataxia": 0,
+    "sens": 0,
+    "lang": 0,
+    "dys": 1,
+    "ext": 0,
+    "total": 6
+   },
+   "gazeTo": null,
+   "ct": {
+    "scan": null,
+    "report": {
+     "en": "No haemorrhage, mass or early ischaemic change. Normal grey-white differentiation throughout. Basal cisterns patent.",
+     "hi": "कोई रक्तस्राव, गांठ या शुरुआती ischaemic बदलाव नहीं। हर जगह grey-white अंतर सामान्य। Basal cisterns खुले।"
+    },
+    "q": {
+     "en": "Before acting on the CT, what bed-side number changes everything?",
+     "hi": "CT पर फैसला लेने से पहले कौन सी जाँच सब बदल देती है?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "SpO2 98%",
+       "hi": "SpO2 98%"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Oxygen saturation is normal.",
+       "hi": "ऑक्सीजन स्तर सामान्य है।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "Heart rate 108/min",
+       "hi": "धड़कन 108/min"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Fast pulse is a clue from adrenaline release, but the defining number is blood glucose 44 mg/dL.",
+       "hi": "तेज़ धड़कन एक संकेत है, पर निर्णायक आँकड़ा ब्लड शुगर 44 mg/dL है।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "Temperature 36.4 C",
+       "hi": "तापमान 36.4 C"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Temperature is normal.",
+       "hi": "तापमान सामान्य है।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "Blood glucose 44 mg/dL",
+       "hi": "ब्लड शुगर 44 mg/dL"
+      },
+      "correct": true,
+      "feedback": {
+       "en": "Correct. Always check capillary glucose first. Treat low glucose before any clot-drug decision.",
+       "hi": "सही। सबसे पहले शुगर जाँचें। थक्के की दवा के किसी भी फैसले से पहले कम शुगर ठीक करें।"
+      }
+     }
+    ],
+    "aspects": null
+   },
+   "steps": [
+    {
+     "id": "treat",
+     "budgetSec": 30,
+     "prompt": {
+      "en": "Capillary glucose is 44 mg/dL. What is your immediate step?",
+      "hi": "शुगर 44 mg/dL है। तुरंत क्या करें?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "en": "Give IV tenecteplase because she is inside 4.5 hours",
+        "hi": "4.5 घंटे में हैं इसलिए IV tenecteplase दें"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "Never give a clot drug for low blood sugar. It causes bleeding risk with zero benefit.",
+        "hi": "कम शुगर में कभी थक्के की दवा न दें। इससे बिना लाभ रक्तस्राव का खतरा होता है।"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "en": "Correct blood glucose with IV dextrose per unit protocol and re-examine",
+        "hi": "यूनिट प्रोटोकॉल अनुसार IV dextrose से शुगर ठीक करें और दोबारा जाँचें"
+       },
+       "correct": true,
+       "feedback": {
+        "en": "Correct. Minutes after glucose recovery her right arm strength and speech return to normal.",
+        "hi": "सही। शुगर ठीक होते ही कुछ मिनटों में दाएँ हाथ की ताकत और बोली सामान्य हो जाती है।"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "en": "Start aspirin and admit for observation only",
+        "hi": "aspirin देकर केवल निगरानी में रखें"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "She needs immediate glucose correction, not antiplatelets.",
+        "hi": "उन्हें तुरंत शुगर ठीक करने की ज़रूरत है, antiplatelet की नहीं।"
+       }
+      }
+     ]
+    },
+    {
+     "id": "after",
+     "budgetSec": 30,
+     "prompt": {
+      "en": "Her deficit resolves completely 10 minutes after dextrose. What next?",
+      "hi": "Dextrose के 10 मिनट बाद कमी पूरी तरह ठीक हो गई। आगे क्या?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "en": "Send her straight home on the same glimepiride dose",
+        "hi": "उसी glimepiride खुराक पर तुरंत घर भेज दें"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "Sulfonylurea hypoglycaemia often recurs over 24 hours. Observe and review diabetes therapy.",
+        "hi": "Sulfonylurea से हुई कम शुगर 24 घंटे में लौट सकती है। निगरानी और दवा समीक्षा ज़रूरी है।"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "en": "Monitor glucose closely, feed once alert, review glimepiride; no clot drug",
+        "hi": "शुगर पर नज़र रखें, होश में आने पर खिलाएँ, glimepiride की समीक्षा करें; थक्के की दवा नहीं"
+       },
+       "correct": true,
+       "feedback": {
+        "en": "Correct. Document that the deficit resolved once glucose was corrected.",
+        "hi": "सही। दर्ज करें कि शुगर ठीक होते ही कमी पूरी तरह ठीक हो गई।"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "en": "Give alteplase in case a small clot remains",
+        "hi": "कहीं छोटा थक्का न रह गया हो इसलिए alteplase दें"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "With complete resolution after glucose correction, she has no stroke.",
+        "hi": "शुगर ठीक होने पर पूरे सुधार के बाद यह स्ट्रोक नहीं है।"
+       }
+      }
+     ]
+    }
+   ],
+   "dose": null,
+   "why": {
+    "en": "Low blood glucose can copy almost any focal stroke sign, including hemiparesis and slurred speech. That is why capillary glucose is the one blood test required before the clot drug.",
+    "hi": "कम ब्लड शुगर लगभग किसी भी स्ट्रोक संकेत की नकल कर सकती है, जैसे एक ओर कमज़ोरी और लड़खड़ाती बोली। इसीलिए थक्के की दवा से पहले शुगर एकमात्र अनिवार्य खून जाँच है।"
+   },
+   "trap": {
+    "en": "Calling a code stroke straight to the scanner or drug tray without checking capillary glucose first.",
+    "hi": "शुगर जाँचे बिना ही मरीज़ को सीधा scanner या दवा की ओर ले जाना।"
+   },
+   "lesson": "ne2-time-is-brain",
+   "sources": [
+    {
+     "label": "AHA/ASA 2026 Acute Ischemic Stroke Guideline",
+     "url": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000513"
+    },
+    {
+     "label": "Acute Ischemic Stroke. StatPearls, NCBI Bookshelf",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK499997/"
+    }
+   ],
+   "review": "ai_drafted"
+  },
+  {
+   "id": "s-06",
+   "level": "mbbs",
+   "type": "bleed",
+   "sex": "f",
+   "age": 63,
+   "weightKg": 68,
+   "hook": {
+    "en": "Collapsed in the kitchen, right side limp",
+    "hi": "रसोई में गिरीं, दाईं ओर ढीली"
+   },
+   "story": {
+    "en": "She suddenly stopped speaking, held her head, and slumped to the right. She has had poorly controlled hypertension for 15 years. She arrived 85 minutes later.",
+    "hi": "वे अचानक बोलते-बोलते रुकीं, सिर पकड़ा और दाईं ओर गिर गईं। 15 साल से उनका BP ठीक से नियंत्रित नहीं था। 85 मिनट बाद अस्पताल पहुँचीं।"
+   },
+   "side": "L",
+   "place": {
+    "en": "Left basal ganglia",
+    "hi": "बायाँ basal ganglia"
+   },
+   "clock": {
+    "lkwMin": 85,
+    "wake": false,
+    "note": {
+     "en": "Witnessed 85 minutes before arrival.",
+     "hi": "आने से 85 मिनट पहले देखा गया।"
+    }
+   },
+   "vitals": {
+    "sbp": 232,
+    "dbp": 124,
+    "hr": 92,
+    "spo2": 95,
+    "glucose": 146,
+    "temp": 37.0
+   },
+   "history": [
+    {
+     "en": "Poorly controlled hypertension; stopped medication last month",
+     "hi": "अनियंत्रित हाई BP; पिछले महीने दवा बंद कर दी"
+    },
+    {
+     "en": "No blood thinners",
+     "hi": "कोई खून पतला करने की दवा नहीं"
+    },
+    {
+     "en": "No trauma",
+     "hi": "कोई चोट नहीं"
+    }
+   ],
+   "nihss": {
+    "loc": 1,
+    "locq": 2,
+    "locc": 1,
+    "gaze": 2,
+    "vis": 1,
+    "face": 2,
+    "larm": 0,
+    "rarm": 4,
+    "lleg": 0,
+    "rleg": 4,
+    "ataxia": 0,
+    "sens": 1,
+    "lang": 2,
+    "dys": 1,
+    "ext": 0,
+    "total": 21
+   },
+   "gazeTo": "L",
+   "ct": {
+    "scan": null,
+    "report": {
+     "en": "Bright hyperdense collection in the left putamen and internal capsule measuring 3.8 x 2.8 x 3.0 cm (about 16 mL). Minimal compression of left lateral ventricle. Midline shift 3 mm. No IVH.",
+     "hi": "बाएँ putamen और internal capsule में चमकीला सफ़ेद जमाव 3.8 x 2.8 x 3.0 cm (लगभग 16 mL)। बाएँ lateral ventricle पर हल्का दबाव। Midline shift 3 mm। IVH नहीं।"
+    },
+    "q": {
+     "en": "What does the CT show?",
+     "hi": "CT क्या दिखाता है?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "Left basal ganglia intracerebral haemorrhage",
+       "hi": "बाएँ basal ganglia में दिमाग का रक्तस्राव"
+      },
+      "correct": true,
+      "feedback": {
+       "en": "Correct. A 16 mL deep left hypertensive bleed explains the right hemiplegia, left gaze preference and aphasia.",
+       "hi": "सही। 16 mL बाएँ गहरे रक्तस्राव से दायाँ लकवा, बाईं नज़र और aphasia मिलते हैं।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "Left MCA clot stroke",
+       "hi": "बाईं MCA में clot स्ट्रोक"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "A hyperdense mass inside the putamen is blood, not an ischaemic infarct.",
+       "hi": "Putamen के अंदर सफ़ेद गोला खून है, infarct नहीं।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "Left temporal lobe tumour",
+       "hi": "बाएँ temporal lobe की गांठ"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Acute onset with severe hypertension and uniform bright density fits haemorrhage.",
+       "hi": "अचानक शुरुआत, बहुत ऊँचा BP और एकसमान सफ़ेद जमाव रक्तस्राव दर्शाते हैं।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "Normal CT scan",
+       "hi": "सामान्य CT scan"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "There is a 16 mL acute haematoma in the left basal ganglia.",
+       "hi": "बाएँ basal ganglia में 16 mL ताज़ा रक्तस्राव साफ़ है।"
+      }
+     }
+    ],
+    "aspects": null
+   },
+   "steps": [
+    {
+     "id": "bp",
+     "budgetSec": 40,
+     "prompt": {
+      "en": "Systolic BP is 232 mmHg (above 220). How should you lower it?",
+      "hi": "ऊपर का BP 232 mmHg (220 से ऊपर) है। इसे कैसे कम करें?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "en": "Lower rapidly to 130 mmHg in 15 minutes",
+        "hi": "15 मिनट में तुरंत 130 mmHg तक गिराएँ"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "Above 220 mmHg, a sudden huge drop harms the kidneys and brain. Go slower.",
+        "hi": "220 mmHg से ऊपर अचानक बड़ी गिरावट गुर्दे और दिमाग को नुकसान पहुँचाती है। धीरे जाएँ।"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "en": "Do not treat BP at all",
+        "hi": "BP का बिल्कुल इलाज न करें"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "Very high BP above 220 drives haematoma expansion and must be lowered carefully.",
+        "hi": "220 से ऊपर BP रक्तस्राव बढ़ाता है और इसे सावधानी से कम करना ज़रूरी है।"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "en": "Lower more slowly using IV agent per unit protocol, avoiding a sharp drop",
+        "hi": "यूनिट प्रोटोकॉल की IV दवा से धीरे कम करें, अचानक बड़ी गिरावट न होने दें"
+       },
+       "correct": true,
+       "feedback": {
+        "en": "Correct. When systolic is above 220 mmHg, go slower than in the 140 to 220 range and avoid going below 130.",
+        "hi": "सही। 220 mmHg से ऊपर 140 से 220 वाले समूह की तुलना में धीरे कम करें और 130 से नीचे न जाएँ।"
+       }
+      }
+     ]
+    },
+    {
+     "id": "surg",
+     "budgetSec": 35,
+     "prompt": {
+      "en": "Should she go for routine minimally invasive clot removal?",
+      "hi": "क्या उनकी सामान्य minimally invasive सर्जरी करानी चाहिए?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "en": "Yes, all basal ganglia bleeds need immediate surgery",
+        "hi": "हाँ, हर basal ganglia रक्तस्राव में तुरंत सर्जरी होती है"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "Minimally invasive surgery benefit is shown for lobar bleeds 30 to 80 mL, not deep basal ganglia bleeds.",
+        "hi": "Minimally invasive सर्जरी का लाभ 30 से 80 mL के lobar रक्तस्राव में दिखा है, गहरे basal ganglia में नहीं।"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "en": "No routine surgery; monitor hourly GCS, pupils and repeat CT on any drop",
+        "hi": "सामान्य सर्जरी नहीं; हर घंटे GCS, पुतली देखें और बिगड़ने पर CT दोहराएँ"
+       },
+       "correct": true,
+       "feedback": {
+        "en": "Correct. Deep putaminal bleeds of this size without major mass effect are managed medically with close monitoring.",
+        "hi": "सही। बिना बड़े दबाव वाले इस आकार के गहरे रक्तस्राव का इलाज दवा और निगरानी से होता है।"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "en": "Give platelets to stop bleeding",
+        "hi": "खून रोकने के लिए platelets चढ़ाएँ"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "Platelet transfusion is not indicated and worsens outcomes even in antiplatelet-associated bleeds.",
+        "hi": "Platelets चढ़ाना सही नहीं है और परिणाम बिगाड़ सकता है।"
+       }
+      }
+     ]
+    }
+   ],
+   "dose": null,
+   "why": {
+    "en": "Systolic BP above 220 mmHg is treated differently from 140 to 220 mmHg: lower it more slowly to avoid kidney and brain injury. Deep basal ganglia bleeds do not qualify for routine minimally invasive surgery.",
+    "hi": "220 mmHg से ऊपर का BP 140 से 220 से अलग सँभाला जाता है: गुर्दे और दिमाग की चोट से बचने के लिए धीरे कम करें। गहरे basal ganglia रक्तस्राव सामान्य minimally invasive सर्जरी के योग्य नहीं होते।"
+   },
+   "trap": {
+    "en": "Applying the rapid 130 to 140 target to a patient starting above 220 mmHg, causing a steep drop.",
+    "hi": "220 mmHg से ऊपर वाले मरीज़ में भी तुरंत 130 से 140 का लक्ष्य रखकर तेज़ गिरावट ला देना।"
+   },
+   "lesson": "ne2-bleed-first-hour",
+   "sources": [
+    {
+     "label": "AHA/ASA 2026 Spontaneous Intracerebral Hemorrhage Guideline",
+     "url": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000541"
+    },
+    {
+     "label": "ENRICH Trial. Pradilla et al., NEJM 2024",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/38598795/"
+    }
+   ],
+   "review": "ai_drafted"
+  },
+  {
+   "id": "s-07",
+   "level": "mbbs",
+   "type": "clot",
+   "sex": "m",
+   "age": 61,
+   "weightKg": 75,
+   "hook": {
+    "en": "Mild tingling on one side, walks fine",
+    "hi": "एक ओर हल्की झनझनाहट, ठीक चलते हैं"
+   },
+   "story": {
+    "en": "Two hours and twenty minutes ago his left cheek and left hand felt slightly dull to touch, with a faint smile droop. He walked into the emergency room himself, writes neatly and says it barely bothers him.",
+    "hi": "दो घंटे बीस मिनट पहले उनका बायाँ गाल और बायाँ हाथ छूने पर हल्के सुन्न लगे, मुस्कान थोड़ी झुकी। वे खुद चलकर आए, साफ़ लिखते हैं और कहते हैं खास परेशानी नहीं है।"
+   },
+   "side": "R",
+   "place": {
+    "en": "Right thalamus or small penetrating branch",
+    "hi": "दायाँ thalamus या छोटी गहरी शाखा"
+   },
+   "clock": {
+    "lkwMin": 140,
+    "wake": false,
+    "note": {
+     "en": "Started 140 minutes before arrival.",
+     "hi": "आने से 140 मिनट पहले शुरू हुआ।"
+    }
+   },
+   "vitals": {
+    "sbp": 160,
+    "dbp": 90,
+    "hr": 74,
+    "spo2": 99,
+    "glucose": 112,
+    "temp": 36.6
+   },
+   "history": [
+    {
+     "en": "Hypertension, high cholesterol; no AF",
+     "hi": "हाई BP, बढ़ा cholesterol; AF नहीं"
+    },
+    {
+     "en": "Not on any antiplatelet or anticoagulant",
+     "hi": "कोई antiplatelet या anticoagulant नहीं"
+    },
+    {
+     "en": "Independent office worker (mRS 0)",
+     "hi": "पूरी तरह आत्मनिर्भर (mRS 0)"
+    }
+   ],
+   "nihss": {
+    "loc": 0,
+    "locq": 0,
+    "locc": 0,
+    "gaze": 0,
+    "vis": 0,
+    "face": 1,
+    "larm": 0,
+    "rarm": 0,
+    "lleg": 0,
+    "rleg": 0,
+    "ataxia": 0,
+    "sens": 1,
+    "lang": 0,
+    "dys": 0,
+    "ext": 0,
+    "total": 2
+   },
+   "gazeTo": null,
+   "ct": {
+    "scan": null,
+    "report": {
+     "en": "No intracranial haemorrhage, no large vessel hyperdensity, no acute territorial hypodensity. Normal ventricles and cisterns.",
+     "hi": "कोई रक्तस्राव नहीं, बड़ी नस में थक्का संकेत नहीं, कोई बड़ा काला क्षेत्र नहीं। Ventricles और cisterns सामान्य।"
+    },
+    "q": {
+     "en": "What does the CT show?",
+     "hi": "CT क्या दिखाता है?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "No haemorrhage and no large established infarct",
+       "hi": "कोई रक्तस्राव या बड़ा जमा infarct नहीं"
+      },
+      "correct": true,
+      "feedback": {
+       "en": "Correct. A clear CT excludes bleeding so antiplatelet treatment can begin safely.",
+       "hi": "सही। साफ़ CT रक्तस्राव बाहर करता है ताकि antiplatelet सुरक्षित शुरू किया जा सके।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "Left parietal bleed",
+       "hi": "बायाँ parietal रक्तस्राव"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "No blood is seen anywhere on the scan.",
+       "hi": "Scan में कहीं खून नहीं दिखता।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "Hydrocephalus",
+       "hi": "Hydrocephalus"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Ventricles are normal in size.",
+       "hi": "Ventricles का आकार सामान्य है।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "Right M1 hyperdense sign",
+       "hi": "दायाँ M1 hyperdense संकेत"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "No bright clot sign is present in any vessel.",
+       "hi": "किसी नस में चमकीला थक्का संकेत नहीं है।"
+      }
+     }
+    ],
+    "aspects": 10
+   },
+   "steps": [
+    {
+     "id": "ivt",
+     "budgetSec": 35,
+     "prompt": {
+      "en": "NIHSS is 2 and the deficit is non-disabling. Clot drug?",
+      "hi": "NIHSS 2 है और कमी कामकाज नहीं रोक रही। थक्के की दवा?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "en": "Give IV tenecteplase anyway",
+        "hi": "फिर भी IV tenecteplase दें"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "In a minor non-disabling stroke, bleeding risk from the clot drug outweighs benefit.",
+        "hi": "हल्की गैर-अक्षम करने वाली कमी में थक्के की दवा का रक्तस्राव जोखिम लाभ से ज़्यादा है।"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "en": "No clot drug; start aspirin plus clopidogrel for 21 days (clopidogrel load 300 to 600 mg)",
+        "hi": "थक्के की दवा नहीं; 21 दिन aspirin व clopidogrel दें (clopidogrel load 300 से 600 mg)"
+       },
+       "correct": true,
+       "feedback": {
+        "en": "Correct. Dual antiplatelet therapy started within 24 hours cuts early recurrence in minor non-cardioembolic stroke.",
+        "hi": "सही। 24 घंटे के अंदर शुरू की गई दोहरी antiplatelet दवा हल्के स्ट्रोक में दोबारा स्ट्रोक का खतरा घटाती है।"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "en": "Discharge without any medication",
+        "hi": "बिना किसी दवा के घर भेज दें"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "The first days carry a high risk of a larger repeat stroke.",
+        "hi": "पहले कुछ दिनों में बड़े स्ट्रोक के दोबारा होने का खतरा ज़्यादा रहता है।"
+       }
+      }
+     ]
+    },
+    {
+     "id": "bp",
+     "budgetSec": 30,
+     "prompt": {
+      "en": "BP is 160/90 mmHg with no reperfusion planned. Manage BP?",
+      "hi": "कोई reperfusion नहीं है और BP 160/90 mmHg है। क्या करें?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "en": "Leave BP alone; treat only at 220/120 mmHg or above",
+        "hi": "BP को अभी छोड़ दें; केवल 220/120 या ऊपर पर इलाज करें"
+       },
+       "correct": true,
+       "feedback": {
+        "en": "Correct. Permissive hypertension protects collateral flow in acute clot stroke without reperfusion.",
+        "hi": "सही। बिना reperfusion वाले clot स्ट्रोक में 220/120 से नीचे BP को अपने आप न गिराएँ।"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "en": "Lower immediately below 140 systolic",
+        "hi": "तुरंत ऊपर का BP 140 से नीचे करें"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "That target is for brain bleeds, not untreated clot strokes.",
+        "hi": "वह लक्ष्य दिमाग के रक्तस्राव का है, बिना reperfusion वाले clot स्ट्रोक का नहीं।"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "en": "Keep dual antiplatelet forever",
+        "hi": "दोहरी antiplatelet जीवन भर चलाएँ"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "Stop dual therapy after 21 days and switch to one antiplatelet.",
+        "hi": "21 दिन बाद दोहरी दवा रोककर एक antiplatelet पर आएँ।"
+       }
+      }
+     ]
+    }
+   ],
+   "dose": null,
+   "why": {
+    "en": "The key test for the clot drug is whether the deficit is disabling, not the NIHSS number alone. A minor non-disabling stroke does better with 21 days of aspirin plus clopidogrel than with a clot drug.",
+    "hi": "थक्के की दवा का मुख्य आधार केवल NIHSS संख्या नहीं, बल्कि यह है कि कमी अक्षम करने वाली है या नहीं। हल्की गैर-अक्षम करने वाली कमी में दवा के बजाय 21 दिन aspirin व clopidogrel बेहतर हैं।"
+   },
+   "trap": {
+    "en": "Giving the clot drug automatically because the patient arrived inside 4.5 hours, or keeping dual antiplatelet beyond 21 days.",
+    "hi": "4.5 घंटे में आने पर अपने आप थक्के की दवा दे देना, या 21 दिन के बाद भी दोहरी antiplatelet जारी रखना।"
+   },
+   "lesson": "ne2-clot-drug",
+   "sources": [
+    {
+     "label": "AHA/ASA 2026 Acute Ischemic Stroke Guideline",
+     "url": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000513"
+    },
+    {
+     "label": "POINT Trial. Johnston et al., NEJM 2018",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/29766750/"
+    }
+   ],
+   "review": "ai_drafted"
+  },
+  {
+   "id": "s-08",
+   "level": "mbbs",
+   "type": "clot",
+   "sex": "m",
+   "age": 70,
+   "weightKg": 104,
+   "hook": {
+    "en": "Right side weak, BP very high on arrival",
+    "hi": "दाईं ओर कमज़ोरी, आने पर BP बहुत ऊँचा"
+   },
+   "story": {
+    "en": "He suddenly could not lift his right arm or find his words while watching the news. He arrived 105 minutes later. His cuff reads 196/114 mmHg twice.",
+    "hi": "ख़बरें देखते हुए अचानक दायाँ हाथ नहीं उठा पाए और शब्द नहीं मिले। 105 मिनट बाद अस्पताल पहुँचे। दो बार BP 196/114 mmHg आया।"
+   },
+   "side": "L",
+   "place": {
+    "en": "Left middle cerebral artery (M2 superior)",
+    "hi": "बाईं middle cerebral artery (M2 ऊपरी शाखा)"
+   },
+   "clock": {
+    "lkwMin": 105,
+    "wake": false,
+    "note": {
+     "en": "Witnessed 105 minutes before arrival.",
+     "hi": "आने से 105 मिनट पहले देखा गया।"
+    }
+   },
+   "vitals": {
+    "sbp": 196,
+    "dbp": 114,
+    "hr": 82,
+    "spo2": 97,
+    "glucose": 130,
+    "temp": 36.8
+   },
+   "history": [
+    {
+     "en": "Hypertension, missed morning tablet",
+     "hi": "हाई BP, सुबह की गोली छूटी"
+    },
+    {
+     "en": "No blood thinners or recent surgery",
+     "hi": "कोई खून पतला करने की दवा या हाल की सर्जरी नहीं"
+    },
+    {
+     "en": "Pre-stroke mRS 0",
+     "hi": "पहले से mRS 0"
+    }
+   ],
+   "nihss": {
+    "loc": 0,
+    "locq": 1,
+    "locc": 0,
+    "gaze": 1,
+    "vis": 0,
+    "face": 2,
+    "larm": 0,
+    "rarm": 3,
+    "lleg": 0,
+    "rleg": 2,
+    "ataxia": 0,
+    "sens": 0,
+    "lang": 2,
+    "dys": 1,
+    "ext": 0,
+    "total": 12
+   },
+   "gazeTo": "L",
+   "ct": {
+    "scan": null,
+    "report": {
+     "en": "No intracranial haemorrhage. Subtle sulcal effacement and mild loss of grey-white difference over the left frontal operculum. Deep nuclei intact. No hyperdense M1 segment.",
+     "hi": "कोई रक्तस्राव नहीं। बाएँ frontal operculum के ऊपर sulci हल्के दबे और grey-white अंतर हल्का कम। गहरे nuclei साफ़। कोई hyperdense M1 संकेत नहीं।"
+    },
+    "q": {
+     "en": "What does the plain CT show?",
+     "hi": "सादा CT क्या दिखाता है?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "Hypertensive intracerebral bleed",
+       "hi": "हाई BP से रक्तस्राव"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "High BP never proves a bleed. This CT has no hyperdensity.",
+       "hi": "ऊँचा BP कभी रक्तस्राव साबित नहीं करता। इस CT में कोई सफ़ेद खून नहीं है।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "Left frontal early ischaemic change, no bleed",
+       "hi": "बाएँ frontal में शुरुआती बदलाव, खून नहीं"
+      },
+      "correct": true,
+      "feedback": {
+       "en": "Correct. ASPECTS is 9 and there is no bleeding.",
+       "hi": "सही। ASPECTS 9 है और खून नहीं है।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "Brain abscess",
+       "hi": "दिमाग में फोड़ा"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Sudden onset and plain CT findings fit acute stroke.",
+       "hi": "अचानक शुरुआत और सादे CT के संकेत तीव्र स्ट्रोक के हैं।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "Subarachnoid bleed",
+       "hi": "Subarachnoid रक्तस्राव"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "No bright blood sits in the sulci or cisterns.",
+       "hi": "Sulci या cisterns में कोई चमकीला खून नहीं है।"
+      }
+     }
+    ],
+    "aspects": 9
+   },
+   "steps": [
+    {
+     "id": "bp_first",
+     "budgetSec": 35,
+     "prompt": {
+      "en": "BP is 196/114 mmHg (both above threshold). What first?",
+      "hi": "BP 196/114 mmHg है (दोनों सीमा से ऊपर)। पहले क्या करें?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "en": "Give tenecteplase immediately without touching BP",
+        "hi": "BP छुए बिना तुरंत tenecteplase दें"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "Giving the clot drug at 196/114 raises brain bleed risk sharply.",
+        "hi": "196/114 पर दवा देने से दिमाग में रक्तस्राव का खतरा बहुत बढ़ता है।"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "en": "Lower BP gently below 185/110 mmHg with IV drug per protocol, then reassess",
+        "hi": "प्रोटोकॉल की IV दवा से BP 185/110 से नीचे लाएँ, फिर दोबारा देखें"
+       },
+       "correct": true,
+       "feedback": {
+        "en": "Correct. Both systolic below 185 and diastolic below 110 are required before the clot drug.",
+        "hi": "सही। दवा से पहले ऊपर का BP 185 से कम और नीचे का 110 से कम दोनों चाहिए।"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "en": "Give no treatment because BP is above 185/110",
+        "hi": "BP 185/110 से ऊपर है इसलिए कोई इलाज न करें"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "Try lowering BP safely first. Only skip the clot drug if it stays above 185/110.",
+        "hi": "पहले BP सुरक्षित ढंग से घटाकर देखें। 185/110 से ऊपर रहने पर ही दवा छोड़ें।"
+       }
+      }
+     ]
+    },
+    {
+     "id": "dose",
+     "budgetSec": 35,
+     "prompt": {
+      "en": "BP settles at 176/98 mmHg. Weight is 104 kg. Tenecteplase dose?",
+      "hi": "BP 176/98 mmHg हो गया। वज़न 104 kg। Tenecteplase खुराक?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "en": "26 mg IV bolus",
+        "hi": "26 mg IV bolus"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "0.25 x 104 = 26 mg exceeds the maximum cap of 25 mg.",
+        "hi": "0.25 x 104 = 26 mg अधिकतम सीमा 25 mg से ज़्यादा है।"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "en": "50 mg IV bolus",
+        "hi": "50 mg IV bolus"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "50 mg is the cardiac ceiling, never for stroke.",
+        "hi": "50 mg हृदय की सीमा है, स्ट्रोक के लिए कभी नहीं।"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "en": "25 mg IV single bolus (capped)",
+        "hi": "25 mg IV एक bolus (अधिकतम सीमा)"
+       },
+       "correct": true,
+       "feedback": {
+        "en": "Correct. Stroke tenecteplase is 0.25 mg/kg, maximum 25 mg. Keep BP below 180/105 for 24 hours after.",
+        "hi": "सही। स्ट्रोक में tenecteplase 0.25 mg/kg है, अधिकतम 25 mg। बाद में 24 घंटे BP 180/105 से नीचे रखें।"
+       }
+      }
+     ]
+    }
+   ],
+   "dose": {
+    "drug": "tenecteplase",
+    "mg": 25
+   },
+   "why": {
+    "en": "Both BP numbers must be below 185 and 110 before giving the clot drug, then kept below 180/105 for 24 hours. At 104 kg, 0.25 x 104 is 26 mg, so the stroke cap stops you at 25 mg.",
+    "hi": "थक्के की दवा से पहले दोनों संख्याएँ 185 और 110 से नीचे होनी चाहिए, और बाद के 24 घंटे 180/105 से नीचे। 104 kg पर 0.25 x 104 = 26 mg बनता है, इसलिए ऊपरी सीमा 25 mg पर रुकें।"
+   },
+   "trap": {
+    "en": "Forgetting the 25 mg tenecteplase ceiling in heavier patients, or giving the clot drug while BP is still 185/110 or higher.",
+    "hi": "ज़्यादा वज़न वाले मरीज़ में 25 mg की सीमा भूल जाना, या BP 185/110 या ऊपर रहते दवा दे देना।"
+   },
+   "lesson": "ne2-clot-drug",
+   "sources": [
+    {
+     "label": "AHA/ASA 2026 Acute Ischemic Stroke Guideline",
+     "url": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000513"
+    },
+    {
+     "label": "Acute Ischemic Stroke. StatPearls, NCBI Bookshelf",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK499997/"
+    }
+   ],
+   "review": "ai_drafted"
+  },
+  {
+   "id": "s-09",
+   "level": "resident",
+   "type": "bleed",
+   "sex": "m",
+   "age": 71,
+   "weightKg": 70,
+   "hook": {
+    "en": "Sudden confusion and weak left arm",
+    "hi": "अचानक भ्रम और बायाँ हाथ कमज़ोर"
+   },
+   "story": {
+    "en": "He suddenly complained of right frontal headache and became drowsy, leaning to the left. He has no history of high blood pressure. Arrived 150 minutes after onset, GCS 11 (E3 V3 M5).",
+    "hi": "अचानक दाएँ माथे में दर्द बताया, उनींदे हुए और बाईं ओर झुक गए। हाई BP का कोई इतिहास नहीं है। 150 मिनट बाद पहुँचे, GCS 11 (E3 V3 M5)।"
+   },
+   "side": "R",
+   "place": {
+    "en": "Right frontal lobe",
+    "hi": "दायाँ frontal lobe"
+   },
+   "clock": {
+    "lkwMin": 150,
+    "wake": false,
+    "note": {
+     "en": "Witnessed 150 minutes before arrival.",
+     "hi": "आने से 150 मिनट पहले देखा गया।"
+    }
+   },
+   "vitals": {
+    "sbp": 176,
+    "dbp": 98,
+    "hr": 80,
+    "spo2": 97,
+    "glucose": 128,
+    "temp": 36.8
+   },
+   "history": [
+    {
+     "en": "No hypertension; occasional mild forgetfulness",
+     "hi": "हाई BP नहीं; कभी-कभी हल्की भूलने की आदत"
+    },
+    {
+     "en": "Pre-stroke mRS 0; lives with family",
+     "hi": "पहले से mRS 0; परिवार के साथ रहते हैं"
+    },
+    {
+     "en": "No anticoagulants",
+     "hi": "कोई anticoagulant नहीं"
+    }
+   ],
+   "nihss": {
+    "loc": 1,
+    "locq": 2,
+    "locc": 2,
+    "gaze": 1,
+    "vis": 0,
+    "face": 2,
+    "larm": 3,
+    "rarm": 0,
+    "lleg": 2,
+    "rleg": 0,
+    "ataxia": 0,
+    "sens": 0,
+    "lang": 0,
+    "dys": 1,
+    "ext": 1,
+    "total": 15
+   },
+   "gazeTo": "R",
+   "ct": {
+    "scan": null,
+    "report": {
+     "en": "Superficial hyperdense collection in the right frontal lobe measuring 5.0 x 4.0 x 4.8 cm. Mild surrounding oedema and 4 mm leftward midline shift. No intraventricular blood.",
+     "hi": "दाएँ frontal lobe में सतही सफ़ेद जमाव 5.0 x 4.0 x 4.8 cm। हल्की सूजन और 4 mm बाईं ओर shift। IVH नहीं।"
+    },
+    "q": {
+     "en": "What is the CT volume and pattern?",
+     "hi": "CT का आकार और प्रकार क्या है?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "Deep thalamic bleed",
+       "hi": "गहरा thalamic रक्तस्राव"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "This bleed is superficial in the frontal lobe, not deep.",
+       "hi": "यह रक्तस्राव सतही frontal lobe में है, गहरा नहीं।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "48 mL right frontal lobar haematoma",
+       "hi": "48 mL दायाँ frontal lobar रक्तस्राव"
+      },
+      "correct": true,
+      "feedback": {
+       "en": "Correct. ABC/2 = (5 x 4 x 4.8) / 2 = 48 mL. A lobar bleed without hypertension also warrants CTA to look for a vessel lesion or amyloid angiopathy.",
+       "hi": "सही। ABC/2 = (5 x 4 x 4.8) / 2 = 48 mL। बिना हाई BP के lobar रक्तस्राव में कारण खोजने के लिए CTA भी कराएँ।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "15 mL right MCA infarct",
+       "hi": "15 mL दायाँ MCA infarct"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "The collection is brightly hyperdense blood and measures 48 mL.",
+       "hi": "यह जमाव चमकीला सफ़ेद खून है और लगभग 48 mL है।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "Extra-axial epidural haematoma",
+       "hi": "बाहरी epidural रक्तस्राव"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "The blood sits inside the frontal brain tissue, not between skull and dura.",
+       "hi": "खून दिमाग के ऊतक के अंदर है, हड्डी और dura के बीच नहीं।"
+      }
+     }
+    ],
+    "aspects": null
+   },
+   "steps": [
+    {
+     "id": "bp",
+     "budgetSec": 35,
+     "prompt": {
+      "en": "Systolic BP is 176 mmHg. Target?",
+      "hi": "ऊपर का BP 176 mmHg है। लक्ष्य?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "en": "Target systolic 130 to 140 mmHg within 30 to 60 minutes, never below 130",
+        "hi": "30 से 60 मिनट में ऊपर का BP 130 से 140 mmHg, 130 से नीचे नहीं"
+       },
+       "correct": true,
+       "feedback": {
+        "en": "Correct. He is in the 140 to 220 mmHg range. If surgery is planned early or a structural cause is found, avoid rapid lowering and agree the target with neurosurgery.",
+        "hi": "सही। वे 140 से 220 mmHg की सीमा में हैं। जल्द सर्जरी तय हो या कोई संरचनात्मक कारण मिले तो BP तेज़ी से न घटाएँ, लक्ष्य neurosurgery के साथ तय करें।"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "en": "Do not treat BP unless systolic reaches 220 mmHg",
+        "hi": "220 से ऊपर न हो तो इलाज न करें"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "Treat systolic 140 to 220 mmHg early in brain bleeds.",
+        "hi": "दिमाग के रक्तस्राव में 140 से 220 mmHg का इलाज जल्दी करते हैं।"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "en": "Aim for 110 mmHg systolic",
+        "hi": "ऊपर का BP 110 mmHg रखें"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "Never aim below 130 mmHg systolic.",
+        "hi": "ऊपर का BP 130 mmHg से नीचे कभी न रखें।"
+       }
+      }
+     ]
+    },
+    {
+     "id": "surg",
+     "budgetSec": 40,
+     "prompt": {
+      "en": "48 mL lobar bleed, GCS 11, age 71, mRS 0. Best surgical decision?",
+      "hi": "48 mL lobar रक्तस्राव, GCS 11, उम्र 71, mRS 0। सही सर्जरी निर्णय?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "en": "No surgery option exists for lobar bleeds",
+        "hi": "Lobar रक्तस्राव में सर्जरी नहीं होती"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "Selected lobar bleeds 30 to 80 mL benefit from early minimally invasive evacuation.",
+        "hi": "चुने हुए 30 से 80 mL lobar रक्तस्राव में जल्दी minimally invasive सर्जरी लाभ देती है।"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "en": "Minimally invasive evacuation within 24 to 48 hours",
+        "hi": "24 से 48 घंटे के अंदर minimally invasive सर्जरी"
+       },
+       "correct": true,
+       "feedback": {
+        "en": "Correct. Lobar bleed 30 to 80 mL, GCS 5 to 14, under 80 and mRS 0 to 1 all match the criteria.",
+        "hi": "सही। Lobar 30 से 80 mL, GCS 5 से 14, उम्र 80 से कम और mRS 0 से 1 मानदंड पूरे हैं।"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "en": "Wait two weeks before calling neurosurgery",
+        "hi": "Neurosurgery बुलाने के लिए दो हफ़्ते रुकें"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "Early evacuation within 24 to 48 hours is the target window.",
+        "hi": "24 से 48 घंटे के अंदर सर्जरी का समय लक्ष्य है।"
+       }
+      }
+     ]
+    },
+    {
+     "id": "workup",
+     "budgetSec": 35,
+     "prompt": {
+      "en": "What else does a lobar bleed without hypertension need?",
+      "hi": "बिना हाई BP के lobar रक्तस्राव में और क्या ज़रूरी है?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "en": "CT or MR angiography to look for a structural cause",
+        "hi": "संरचनात्मक कारण खोजने के लिए CT या MR angiography"
+       },
+       "correct": true,
+       "feedback": {
+        "en": "Correct. Lobar bleeds without hypertension need vessel imaging to look for aneurysm, AVM, venous clot or tumour.",
+        "hi": "सही। ऐसे रक्तस्राव में aneurysm, AVM, शिरा का थक्का या गांठ खोजने के लिए angiography चाहिए।"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "en": "Start routine antiseizure medication",
+        "hi": "नियमित दौरे की दवा शुरू करें"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "No routine seizure prophylaxis without clinical or EEG seizures.",
+        "hi": "बिना दौरे के नियमित बचाव की दवा नहीं दी जाती।"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "en": "Give high-dose steroids",
+        "hi": "ऊँची खुराक में steroid दें"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "Steroids are not indicated in brain bleeds.",
+        "hi": "दिमाग के रक्तस्राव में steroid नहीं दिए जाते।"
+       }
+      }
+     ]
+    }
+   ],
+   "dose": null,
+   "why": {
+    "en": "Lobar bleeds between 30 and 80 mL in patients under 80 with GCS 5 to 14 and mRS 0 to 1 are candidates for minimally invasive surgery within 24 to 48 hours. Always search for an underlying cause when hypertension is absent.",
+    "hi": "80 से कम उम्र, GCS 5 से 14 और mRS 0 से 1 वाले 30 से 80 mL lobar रक्तस्राव में 24 से 48 घंटे के अंदर minimally invasive सर्जरी का विचार करें। हाई BP न होने पर हमेशा कारण खोजें।"
+   },
+   "trap": {
+    "en": "Assuming every brain bleed is hypertensive and skipping vessel imaging, or missing the early minimally invasive surgery window.",
+    "hi": "हर रक्तस्राव को हाई BP का मानकर angiography छोड़ देना, या सर्जरी का शुरुआती समय चूक जाना।"
+   },
+   "lesson": "ne2-bleed-first-hour",
+   "sources": [
+    {
+     "label": "AHA/ASA 2026 Spontaneous Intracerebral Hemorrhage Guideline",
+     "url": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000541"
+    },
+    {
+     "label": "ENRICH Trial. Pradilla et al., NEJM 2024",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/38598795/"
+    }
+   ],
+   "review": "ai_drafted"
+  },
+  {
+   "id": "s-10",
+   "level": "mbbs",
+   "type": "clot",
+   "sex": "f",
+   "age": 67,
+   "weightKg": 60,
+   "hook": {
+    "en": "Cannot see the left half of the room",
+    "hi": "कमरे का बायाँ आधा भाग नहीं दिख रहा"
+   },
+   "story": {
+    "en": "While reading the morning paper, she suddenly lost the start of every line and bumped the doorway on her left. Her arms and legs feel completely normal. She reached hospital 130 minutes after onset.",
+    "hi": "सुबह अख़बार पढ़ते समय अचानक हर पंक्ति की शुरुआत छूटने लगी और बाईं ओर दरवाज़े से टकरा गईं। हाथ-पैर बिल्कुल सामान्य हैं। वे 130 मिनट बाद अस्पताल पहुँचीं।"
+   },
+   "side": "R",
+   "place": {
+    "en": "Right posterior cerebral artery (occipital lobe)",
+    "hi": "दाईं posterior cerebral artery (occipital lobe)"
+   },
+   "clock": {
+    "lkwMin": 130,
+    "wake": false,
+    "note": {
+     "en": "Witnessed 130 minutes before arrival.",
+     "hi": "आने से 130 मिनट पहले देखा गया।"
+    }
+   },
+   "vitals": {
+    "sbp": 154,
+    "dbp": 86,
+    "hr": 78,
+    "spo2": 98,
+    "glucose": 108,
+    "temp": 36.7
+   },
+   "history": [
+    {
+     "en": "Hypertension, works as an accountant",
+     "hi": "हाई BP, accountant के रूप में काम करती हैं"
+    },
+    {
+     "en": "No blood thinners or recent surgery",
+     "hi": "कोई खून पतला करने की दवा या हाल की सर्जरी नहीं"
+    },
+    {
+     "en": "Pre-stroke mRS 0",
+     "hi": "पहले से mRS 0"
+    }
+   ],
+   "nihss": {
+    "loc": 0,
+    "locq": 0,
+    "locc": 0,
+    "gaze": 0,
+    "vis": 2,
+    "face": 0,
+    "larm": 0,
+    "rarm": 0,
+    "lleg": 0,
+    "rleg": 0,
+    "ataxia": 0,
+    "sens": 0,
+    "lang": 0,
+    "dys": 0,
+    "ext": 0,
+    "total": 2
+   },
+   "gazeTo": null,
+   "ct": {
+    "scan": null,
+    "report": {
+     "en": "No intracranial haemorrhage. Subtle blurring along the right medial occipital cortex. Anterior circulation territories appear normal. No midline shift.",
+     "hi": "कोई रक्तस्राव नहीं। दाएँ भीतरी occipital cortex में हल्की धुँधलाहट। अगला रक्त परिसंचरण सामान्य। Midline shift नहीं।"
+    },
+    "q": {
+     "en": "Which vascular territory matches the scan and visual loss?",
+     "hi": "कौन सी धमनी का क्षेत्र scan और दृष्टि हानि से मेल खाता है?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "Left optic nerve",
+       "hi": "बाईं optic nerve"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "A single optic nerve hits one eye only, not the left half of vision in both eyes.",
+       "hi": "एक optic nerve केवल एक आँख को प्रभावित करती है, दोनों आँखों के बाएँ आधे को नहीं।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "Right anterior cerebral artery",
+       "hi": "दाईं anterior cerebral artery"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "ACA hits the contralateral leg, not the visual cortex.",
+       "hi": "ACA उल्टे पैर को प्रभावित करती है, दृष्टि क्षेत्र को नहीं।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "Right middle cerebral artery",
+       "hi": "दाईं middle cerebral artery"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "With normal arm, leg, face and no neglect, this isolated field cut points to PCA.",
+       "hi": "जब हाथ, पैर, चेहरा सामान्य हों और neglect न हो तो केवल दृष्टि कटना PCA दर्शाता है।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "Right posterior cerebral artery",
+       "hi": "दाईं posterior cerebral artery"
+      },
+      "correct": true,
+      "feedback": {
+       "en": "Correct. Complete left homonymous hemianopia comes from the right occipital lobe.",
+       "hi": "सही। पूरा बायाँ homonymous hemianopia दाएँ occipital lobe से होता है।"
+      }
+     }
+    ],
+    "aspects": null
+   },
+   "steps": [
+    {
+     "id": "ivt",
+     "budgetSec": 40,
+     "prompt": {
+      "en": "NIHSS is only 2, but she cannot read or drive safely. Weight 60 kg. Action?",
+      "hi": "NIHSS केवल 2 है, पर वे पढ़ या सुरक्षित गाड़ी नहीं चला सकतीं। वज़न 60 kg। कदम?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "en": "Skip clot drug because NIHSS is below 6",
+        "hi": "NIHSS 6 से कम है इसलिए दवा छोड़ दें"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "NIHSS 6 is a guide for large vessel thrombectomy, not for blocking the clot drug. Complete hemianopia is disabling.",
+        "hi": "NIHSS 6 बड़ी नस की thrombectomy के लिए है, थक्के की दवा रोकने के लिए नहीं। पूरा hemianopia अक्षम करने वाला है।"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "en": "Give IV tenecteplase 15 mg single bolus",
+        "hi": "IV tenecteplase 15 mg एक bolus दें"
+       },
+       "correct": true,
+       "feedback": {
+        "en": "Correct. Complete homonymous hemianopia is disabling. 0.25 mg/kg x 60 kg = 15 mg inside 4.5 hours.",
+        "hi": "सही। पूरा homonymous hemianopia अक्षम करने वाला है। 0.25 mg/kg x 60 kg = 15 mg 4.5 घंटे में।"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "en": "Refer to eye clinic next week",
+        "hi": "अगले हफ़्ते नेत्र विभाग भेजें"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "Sudden binocular field loss is a brain stroke until proven otherwise.",
+        "hi": "अचानक दोनों आँखों का आधा दिखना बंद होना दिमाग का स्ट्रोक है।"
+       }
+      }
+     ]
+    },
+    {
+     "id": "after",
+     "budgetSec": 30,
+     "prompt": {
+      "en": "What monitoring follows tenecteplase?",
+      "hi": "Tenecteplase के बाद कैसी निगरानी रखें?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "en": "Start aspirin after 2 hours",
+        "hi": "2 घंटे बाद aspirin शुरू करें"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "Wait 24 hours and confirm no haemorrhage on repeat imaging.",
+        "hi": "24 घंटे रुकें और scan पर खून न होना पक्का करें।"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "en": "Neuro checks and BP below 180/105 for 24 h; no antiplatelet for 24 h",
+        "hi": "24 घंटे तक जाँच व BP 180/105 से नीचे; 24 घंटे antiplatelet नहीं"
+       },
+       "correct": true,
+       "feedback": {
+        "en": "Correct. Watch closely for headache, vomiting or falling alertness, which signal bleeding.",
+        "hi": "सही। सिरदर्द, उल्टी या घटती सजगता पर नज़र रखें, ये रक्तस्राव के संकेत हैं।"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "en": "Discharge if vision improves in 30 minutes",
+        "hi": "30 मिनट में दृष्टि सुधरे तो घर भेज दें"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "Every patient given a clot drug needs 24-hour stroke unit monitoring.",
+        "hi": "थक्के की दवा लेने वाले हर मरीज़ को 24 घंटे stroke unit निगरानी चाहिए।"
+       }
+      }
+     ]
+    }
+   ],
+   "dose": {
+    "drug": "tenecteplase",
+    "mg": 15
+   },
+   "why": {
+    "en": "The NIHSS heavily favours arm power and speech, so posterior strokes can score low despite serious disability. A complete homonymous hemianopia stops reading, work and safe travel, so it counts as disabling.",
+    "hi": "NIHSS हाथ की ताकत और बोली को ज़्यादा अंक देता है, इसलिए पिछले हिस्से के स्ट्रोक गंभीर होने पर भी कम अंक दिखाते हैं। पूरा homonymous hemianopia पढ़ना और सुरक्षित चलना रोकता है, इसलिए यह अक्षम करने वाला है।"
+   },
+   "trap": {
+    "en": "Calling a complete hemianopia 'minor' just because the NIHSS total is 2.",
+    "hi": "NIHSS 2 देखकर पूरे hemianopia को हल्का मान लेना।"
+   },
+   "lesson": "ner2-posterior",
+   "sources": [
+    {
+     "label": "AHA/ASA 2026 Acute Ischemic Stroke Guideline",
+     "url": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000513"
+    },
+    {
+     "label": "Posterior Cerebral Artery Stroke. StatPearls, NCBI Bookshelf",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK532296/"
+    }
+   ],
+   "review": "ai_drafted"
+  },
+  {
+   "id": "s-11",
+   "level": "mbbs",
+   "type": "clot",
+   "sex": "m",
+   "age": 74,
+   "weightKg": 76,
+   "hook": {
+    "en": "On warfarin, right side suddenly weak",
+    "hi": "Warfarin पर, दाईं ओर अचानक कमज़ोरी"
+   },
+   "story": {
+    "en": "He takes warfarin for atrial fibrillation. One hundred minutes ago his speech broke down and his right arm and leg went limp. He lost his left leg below the knee in a road accident ten years ago. His INR comes back 2.6.",
+    "hi": "वे atrial fibrillation के लिए warfarin लेते हैं। 100 मिनट पहले बोली टूट गई और दायाँ हाथ-पैर ढीले पड़ गए। दस साल पहले दुर्घटना में उनका बायाँ पैर घुटने के नीचे से कट गया था। INR 2.6 आया है।"
+   },
+   "side": "L",
+   "place": {
+    "en": "Left middle cerebral artery (M1)",
+    "hi": "बाईं middle cerebral artery (M1)"
+   },
+   "clock": {
+    "lkwMin": 100,
+    "wake": false,
+    "note": {
+     "en": "Witnessed 100 minutes before arrival.",
+     "hi": "आने से 100 मिनट पहले देखा गया।"
+    }
+   },
+   "vitals": {
+    "sbp": 162,
+    "dbp": 90,
+    "hr": 94,
+    "spo2": 97,
+    "glucose": 116,
+    "temp": 36.8
+   },
+   "history": [
+    {
+     "en": "Atrial fibrillation on warfarin; INR today 2.6",
+     "hi": "Atrial fibrillation, warfarin पर; आज INR 2.6"
+    },
+    {
+     "en": "Old left below-knee amputation; he lifts and holds the left thigh normally (scores 0)",
+     "hi": "पुराना बायाँ पैर घुटने के नीचे से कटा; बाईं जाँघ सामान्य रूप से उठाकर थामे रखते हैं (स्कोर 0)"
+    },
+    {
+     "en": "Pre-stroke mRS 1 (walks well with prosthesis)",
+     "hi": "पहले से mRS 1 (कृत्रिम पैर से ठीक चलते हैं)"
+    }
+   ],
+   "nihss": {
+    "loc": 0,
+    "locq": 1,
+    "locc": 1,
+    "gaze": 2,
+    "vis": 1,
+    "face": 2,
+    "larm": 0,
+    "rarm": 4,
+    "lleg": 0,
+    "rleg": 3,
+    "ataxia": 0,
+    "sens": 1,
+    "lang": 2,
+    "dys": 1,
+    "ext": 0,
+    "total": 18
+   },
+   "gazeTo": "L",
+   "ct": {
+    "scan": null,
+    "report": {
+     "en": "No intracranial haemorrhage. Hyperdense left M1 segment. Mild blurring of left insular ribbon and caudate head. Remaining MCA zones preserved.",
+     "hi": "कोई रक्तस्राव नहीं। बाएँ M1 भाग में सफ़ेद थक्का संकेत। बाएँ insular ribbon और caudate सिर पर हल्की धुँधलाहट। बाकी MCA क्षेत्र सुरक्षित।"
+    },
+    "q": {
+     "en": "Which statement about the CT and NIHSS is right?",
+     "hi": "CT और NIHSS के बारे में कौन सी बात सही है?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "Score the absent left leg as 4 for no movement",
+       "hi": "कटे बाएँ पैर को कोई हरकत न होने से 4 अंक दें"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Test the remaining limb. He holds the left thigh up normally, so it scores 0. UN is only for amputation or joint fusion at the hip.",
+       "hi": "बचे हुए अंग को जाँचें। वे बाईं जाँघ सामान्य रूप से थामे रखते हैं, इसलिए 0 अंक। UN केवल कूल्हे पर कटे या जुड़े जोड़ के लिए है।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "Left M1 clot with ASPECTS 8; left leg scores 0 because he holds the thigh up",
+       "hi": "बाएँ M1 में थक्का, ASPECTS 8; बाईं जाँघ थामे रखते हैं इसलिए बाएँ पैर के 0 अंक"
+      },
+      "correct": true,
+      "feedback": {
+       "en": "Correct. Two subtle zones are affected (ASPECTS 8), no bleed, and the left thigh holds normally, so that leg scores 0.",
+       "hi": "सही। दो हल्के क्षेत्र प्रभावित हैं (ASPECTS 8), खून नहीं, और बाईं जाँघ सामान्य रूप से थमी रहती है, इसलिए उस पैर के 0 अंक।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "Left hemisphere bleed",
+       "hi": "बाएँ हिस्से में रक्तस्राव"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "No parenchymal blood is seen. The bright spot is inside the M1 vessel.",
+       "hi": "दिमाग के ऊतक में खून नहीं है। सफ़ेद धब्बा M1 नस के अंदर है।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "Normal CT, wait for INR to fall",
+       "hi": "सामान्य CT, INR कम होने का इंतज़ार करें"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "CTA and thrombectomy must not wait for warfarin reversal.",
+       "hi": "CTA और thrombectomy के लिए warfarin उलटने का इंतज़ार न करें।"
+      }
+     }
+    ],
+    "aspects": 8
+   },
+   "steps": [
+    {
+     "id": "ivt",
+     "budgetSec": 35,
+     "prompt": {
+      "en": "INR is 2.6. Can you give tenecteplase or alteplase?",
+      "hi": "INR 2.6 है। क्या tenecteplase या alteplase दे सकते हैं?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "en": "Give half-dose tenecteplase",
+        "hi": "आधी खुराक tenecteplase दें"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "Half-dose is not approved and does not make an INR above 1.7 safe.",
+        "hi": "आधी खुराक मान्य नहीं है और INR 1.7 से ऊपर सुरक्षित नहीं करती।"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "en": "No clot drug: INR above 1.7 rules it out",
+        "hi": "थक्के की दवा नहीं: INR 1.7 से ऊपर इसे बाहर करता है"
+       },
+       "correct": true,
+       "feedback": {
+        "en": "Correct. Because he is on warfarin, checking INR before the clot drug is mandatory. Above 1.7 rules it out.",
+        "hi": "सही। Warfarin पर होने के कारण दवा से पहले INR जाँचना अनिवार्य है। 1.7 से ऊपर दवा मना है।"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "en": "Reverse warfarin with PCC then give the clot drug",
+        "hi": "PCC से warfarin उलटकर फिर थक्के की दवा दें"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "Giving PCC to force thrombolysis is unsafe and not recommended.",
+        "hi": "थक्के की दवा देने के लिए PCC से warfarin उलटना सुरक्षित नहीं है।"
+       }
+      }
+     ]
+    },
+    {
+     "id": "evt",
+     "budgetSec": 35,
+     "prompt": {
+      "en": "CTA shows a left M1 occlusion. Next step?",
+      "hi": "CTA में बाईं M1 रुकावट है। अगला कदम?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "en": "Send straight for mechanical thrombectomy",
+        "hi": "सीधे mechanical thrombectomy के लिए भेजें"
+       },
+       "correct": true,
+       "feedback": {
+        "en": "Correct. Anticoagulation rules out the clot drug, not thrombectomy. He meets all 0 to 6 hour criteria.",
+        "hi": "सही। Anticoagulation थक्के की दवा रोकता है, thrombectomy नहीं। वे 0 से 6 घंटे के सारे मानदंड पूरे करते हैं।"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "en": "No thrombectomy because of warfarin",
+        "hi": "Warfarin के कारण thrombectomy नहीं"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "Warfarin with INR 2.6 is NOT a bar to mechanical thrombectomy.",
+        "hi": "INR 2.6 के साथ warfarin thrombectomy के लिए रुकावट नहीं है।"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "en": "Start aspirin right now",
+        "hi": "अभी aspirin शुरू करें"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "He is already anticoagulated and going for thrombectomy; wait for the stroke team.",
+        "hi": "वे पहले से anticoagulant पर हैं और thrombectomy के लिए जा रहे हैं; टीम की सलाह लें।"
+       }
+      }
+     ]
+    }
+   ],
+   "dose": null,
+   "why": {
+    "en": "On warfarin, wait for the INR before the clot drug; above 1.7 rules it out. Thrombectomy still goes ahead straight away. On the real NIHSS, a below-knee stump is still tested at the hip; UN is only for amputation or joint fusion at the hip.",
+    "hi": "Warfarin पर दवा से पहले INR का इंतज़ार करें; 1.7 से ऊपर दवा मना है। Thrombectomy फिर भी तुरंत होती है। असली NIHSS में घुटने के नीचे से कटे पैर को कूल्हे से उठवाकर जाँचते हैं; UN केवल कूल्हे पर कटे या जुड़े जोड़ के लिए है।"
+   },
+   "trap": {
+    "en": "Scoring an amputated leg as 4 points for 'no movement', or denying thrombectomy because the INR is above 1.7.",
+    "hi": "कटे हुए पैर को 4 अंक दे देना, या INR 1.7 से ऊपर देखकर thrombectomy से मना कर देना।"
+   },
+   "lesson": "ne2-nihss",
+   "sources": [
+    {
+     "label": "AHA/ASA 2026 Acute Ischemic Stroke Guideline",
+     "url": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000513"
+    },
+    {
+     "label": "Middle Cerebral Artery Stroke. StatPearls, NCBI Bookshelf",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK556132/"
+    }
+   ],
+   "review": "ai_drafted"
+  },
+  {
+   "id": "s-12",
+   "level": "resident",
+   "type": "clot",
+   "sex": "f",
+   "age": 57,
+   "weightKg": 68,
+   "hook": {
+    "en": "Woke up unable to lift her left arm",
+    "hi": "सुबह बायाँ हाथ न उठने के साथ जागीं"
+   },
+   "story": {
+    "en": "She went to sleep well at 11:00 pm, woke at 6:00 am with a crooked smile and weak left side, and reached hospital at 7:30 am. Midpoint of sleep is 2:30 am (5 hours ago).",
+    "hi": "रात 11:00 बजे ठीक सोईं, सुबह 6:00 बजे टेढ़ी मुस्कान और कमज़ोर बाएँ भाग के साथ जागीं, और 7:30 बजे अस्पताल पहुँचीं। नींद का मध्य बिंदु रात 2:30 बजे है (5 घंटे पहले)।"
+   },
+   "side": "R",
+   "place": {
+    "en": "Right middle cerebral artery branch (M2/subcortical)",
+    "hi": "दाईं MCA शाखा (M2/subcortical)"
+   },
+   "clock": {
+    "lkwMin": 510,
+    "wake": true,
+    "note": {
+     "en": "Last known well 11:00 pm (8.5 h); midpoint of sleep 2:30 am (5 h ago).",
+     "hi": "अंतिम सामान्य 11:00 बजे रात (8.5 घंटे); नींद का मध्य 2:30 बजे (5 घंटे पहले)।"
+    }
+   },
+   "vitals": {
+    "sbp": 162,
+    "dbp": 88,
+    "hr": 76,
+    "spo2": 98,
+    "glucose": 114,
+    "temp": 36.6
+   },
+   "history": [
+    {
+     "en": "Hypertension on telmisartan; no blood thinners",
+     "hi": "हाई BP, telmisartan पर; कोई खून पतला करने की दवा नहीं"
+    },
+    {
+     "en": "Pre-stroke mRS 0",
+     "hi": "पहले से mRS 0"
+    },
+    {
+     "en": "MRI shows DWI lesion with NO matching FLAIR signal; CTA shows distal branch cut, not suitable for thrombectomy",
+     "hi": "MRI में DWI पर लीज़न है पर FLAIR पर नहीं; CTA में दूर की शाखा कटी है, thrombectomy योग्य नहीं"
+    }
+   ],
+   "nihss": {
+    "loc": 0,
+    "locq": 0,
+    "locc": 0,
+    "gaze": 0,
+    "vis": 1,
+    "face": 2,
+    "larm": 3,
+    "rarm": 0,
+    "lleg": 2,
+    "rleg": 0,
+    "ataxia": 0,
+    "sens": 1,
+    "lang": 0,
+    "dys": 1,
+    "ext": 1,
+    "total": 11
+   },
+   "gazeTo": null,
+   "ct": {
+    "scan": null,
+    "report": {
+     "en": "Plain CT shows no haemorrhage and no clear hypodensity. Follow-on MRI: acute diffusion restriction in the right frontal-parietal region with normal FLAIR signal in the same zone.",
+     "hi": "सादे CT में रक्तस्राव या स्पष्ट कालापन नहीं। बाद के MRI में दाएँ frontal-parietal भाग में ताज़ा diffusion restriction है, पर उसी भाग में FLAIR सामान्य है।"
+    },
+    "q": {
+     "en": "What does the DWI-FLAIR mismatch mean?",
+     "hi": "DWI-FLAIR mismatch का क्या अर्थ है?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "Chronic old scar",
+       "hi": "पुराना स्थायी दाग"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Old scars are bright on FLAIR and dark on DWI.",
+       "hi": "पुराने दाग FLAIR पर चमकते हैं और DWI पर गहरे होते हैं।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "Tissue likely salvageable, likely early stroke",
+       "hi": "ऊतक बचने लायक, संभवतः शुरुआती स्ट्रोक"
+      },
+      "correct": true,
+      "feedback": {
+       "en": "Correct. A positive DWI with normal FLAIR suggests the infarct happened within roughly 4.5 hours and tissue may be saved.",
+       "hi": "सही। सकारात्मक DWI और सामान्य FLAIR दिखाते हैं कि स्ट्रोक हाल का है और ऊतक बच सकता है।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "Active parenchymal haemorrhage",
+       "hi": "सक्रिय रक्तस्राव"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Plain CT excluded bleeding.",
+       "hi": "सादे CT ने रक्तस्राव बाहर कर दिया है।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "No stroke present",
+       "hi": "कोई स्ट्रोक नहीं"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Restricted diffusion confirms acute ischaemia.",
+       "hi": "Restricted diffusion ताज़ा ischaemia पक्का करता है।"
+      }
+     }
+    ],
+    "aspects": 10
+   },
+   "steps": [
+    {
+     "id": "ivt",
+     "budgetSec": 45,
+     "prompt": {
+      "en": "Wake-up stroke, 5 h from sleep midpoint, salvageable tissue, no thrombectomy target. Weight 68 kg, team stocks alteplase. Action?",
+      "hi": "Wake-up स्ट्रोक, नींद के मध्य से 5 घंटे, बचने लायक ऊतक, thrombectomy नहीं। वज़न 68 kg, alteplase उपलब्ध। कदम?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "en": "Refuse clot drug solely because last known well was 8.5 h ago",
+        "hi": "अंतिम सामान्य 8.5 घंटे पहले होने से ही दवा मना कर दें"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "Wake-up strokes within 9 hours of the sleep midpoint qualify when imaging shows salvageable tissue and thrombectomy is not done.",
+        "hi": "जब imaging बचने लायक ऊतक दिखाए और thrombectomy न हो, तब नींद के मध्य से 9 घंटे तक दवा दे सकते हैं।"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "en": "Give alteplase 61.2 mg (6.1 mg bolus over 1 min, then 55.1 mg over 60 min)",
+        "hi": "Alteplase 61.2 mg (6.1 mg bolus 1 मिनट में, फिर 55.1 mg 60 मिनट में)"
+       },
+       "correct": true,
+       "feedback": {
+        "en": "Correct. 0.9 mg/kg x 68 kg = 61.2 mg. Imaging mismatch unlocks the extended window.",
+        "hi": "सही। 0.9 mg/kg x 68 kg = 61.2 mg। Imaging mismatch विस्तारित समय खोलता है।"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "en": "Start aspirin plus clopidogrel instead",
+        "hi": "इसके बजाय aspirin और clopidogrel शुरू करें"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "Her deficit is disabling (NIHSS 11) and mismatch favours the clot drug.",
+        "hi": "उसकी कमी गंभीर है (NIHSS 11) और mismatch दवा के पक्ष में है।"
+       }
+      }
+     ]
+    },
+    {
+     "id": "after",
+     "budgetSec": 30,
+     "prompt": {
+      "en": "When can you start aspirin after the clot drug?",
+      "hi": "थक्के की दवा के बाद aspirin कब शुरू कर सकते हैं?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "en": "After 6 hours",
+        "hi": "6 घंटे बाद"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "Too early. Bleeding risk stays high through the first day.",
+        "hi": "बहुत जल्दी। पहले दिन रक्तस्राव का खतरा ज़्यादा रहता है।"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "en": "After 24 hours once repeat imaging excludes bleeding",
+        "hi": "24 घंटे बाद scan से खून बाहर करने के बाद"
+       },
+       "correct": true,
+       "feedback": {
+        "en": "Correct. Give 300 mg within 24 to 48 hours after confirming no haemorrhage, then 75 to 150 mg daily.",
+        "hi": "सही। खून न होने की पुष्टि के बाद 24 से 48 घंटे में 300 mg, फिर रोज़ 75 से 150 mg।"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "en": "At the end of the 60-minute infusion",
+        "hi": "60 मिनट का infusion खत्म होते ही"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "No antiplatelet for 24 hours after the clot drug.",
+        "hi": "दवा के 24 घंटे तक कोई antiplatelet नहीं।"
+       }
+      }
+     ]
+    }
+   ],
+   "dose": {
+    "drug": "alteplase",
+    "mg": 61.2
+   },
+   "why": {
+    "en": "In a wake-up stroke, the clock starts when she went to sleep, so plain CT alone cannot clear the clot drug. Imaging that shows salvageable tissue (DWI-FLAIR or perfusion mismatch) within 9 hours of the midpoint of sleep opens the door when thrombectomy is not performed.",
+    "hi": "Wake-up स्ट्रोक में घड़ी सोने के समय से चलती है, इसलिए अकेला सादा CT दवा नहीं दिला सकता। यदि नींद के मध्य से 9 घंटे के अंदर imaging बचने लायक ऊतक दिखाए और thrombectomy न हो, तब दवा दी जा सकती है।"
+   },
+   "trap": {
+    "en": "Using the time she woke up (6:00 am) as last known well, or dismissing every wake-up stroke without advanced imaging.",
+    "hi": "जागने के समय को अंतिम सामान्य मान लेना, या बिना उन्नत imaging के हर wake-up स्ट्रोक को लौटा देना।"
+   },
+   "lesson": "ner2-aspects",
+   "sources": [
+    {
+     "label": "AHA/ASA 2026 Acute Ischemic Stroke Guideline",
+     "url": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000513"
+    },
+    {
+     "label": "WAKE-UP Trial. Thomalla et al., NEJM 2018",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/29766770/"
+    }
+   ],
+   "review": "ai_drafted"
+  },
+  {
+   "id": "s-13",
+   "level": "resident",
+   "type": "bleed",
+   "sex": "m",
+   "age": 62,
+   "weightKg": 74,
+   "hook": {
+    "en": "Headache and unsteadiness after spine surgery",
+    "hi": "रीढ़ की सर्जरी के बाद सिरदर्द और लड़खड़ाहट"
+   },
+   "story": {
+    "en": "Four days after lumbar spine surgery he developed sudden occipital headache, vomiting, and marked unsteadiness. He cannot sit up without swaying to his left. He grew drowsy on the way to the scanner.",
+    "hi": "कमर की रीढ़ की सर्जरी के चार दिन बाद अचानक सिर के पिछले भाग में दर्द, उल्टी और तेज़ लड़खड़ाहट शुरू हुई। बाईं ओर झुके बिना बैठ नहीं पा रहे। Scan के लिए ले जाते समय उनींदे हो गए।"
+   },
+   "side": "L",
+   "place": {
+    "en": "Left cerebellar hemisphere",
+    "hi": "बायाँ cerebellar hemisphere"
+   },
+   "clock": {
+    "lkwMin": 180,
+    "wake": false,
+    "note": {
+     "en": "Started 3 hours ago on the postoperative ward.",
+     "hi": "ऑपरेशन के बाद के वार्ड में 3 घंटे पहले शुरू।"
+    }
+   },
+   "vitals": {
+    "sbp": 178,
+    "dbp": 102,
+    "hr": 66,
+    "spo2": 96,
+    "glucose": 122,
+    "temp": 36.9
+   },
+   "history": [
+    {
+     "en": "Lumbar spine surgery 4 days ago (with dural tear repaired)",
+     "hi": "4 दिन पहले कमर की रीढ़ की सर्जरी (dural tear मरम्मत सहित)"
+    },
+    {
+     "en": "Prophylactic heparin held since morning",
+     "hi": "सुबह से बचाव वाला heparin बंद"
+    },
+    {
+     "en": "No prior stroke",
+     "hi": "पहले कभी स्ट्रोक नहीं"
+    }
+   ],
+   "nihss": {
+    "loc": 1,
+    "locq": 1,
+    "locc": 0,
+    "gaze": 0,
+    "vis": 0,
+    "face": 0,
+    "larm": 0,
+    "rarm": 0,
+    "lleg": 0,
+    "rleg": 0,
+    "ataxia": 2,
+    "sens": 0,
+    "lang": 0,
+    "dys": 1,
+    "ext": 0,
+    "total": 5
+   },
+   "gazeTo": null,
+   "ct": {
+    "scan": null,
+    "report": {
+     "en": "Hyperdense collection in the left cerebellar hemisphere measuring 3.8 x 3.2 x 3.3 cm (about 20 mL). Effacement of the fourth ventricle with mild early enlargement of both lateral ventricles. Tight posterior fossa cisterns.",
+     "hi": "बाएँ cerebellar hemisphere में सफ़ेद जमाव 3.8 x 3.2 x 3.3 cm (लगभग 20 mL)। चौथा ventricle दबा हुआ और दोनों lateral ventricles हल्के बढ़े हुए। पिछला fossa तंग।"
+    },
+    "q": {
+     "en": "What makes this CT an immediate surgical alarm?",
+     "hi": "इस CT में कौन सी बात तुरंत सर्जरी की चेतावनी है?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "It is small and can wait until morning",
+       "hi": "यह छोटा है और सुबह तक रुक सकता है"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "A 20 mL cerebellar bleed with fourth ventricle effacement can obstruct CSF and kill rapidly.",
+       "hi": "20 mL का cerebellar रक्तस्राव और दबा चौथा ventricle अचानक जानलेवा हो सकता है।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "20 mL cerebellar bleed with brainstem crowding and early hydrocephalus",
+       "hi": "20 mL cerebellar रक्तस्राव, brainstem पर दबाव और शुरुआती hydrocephalus"
+      },
+      "correct": true,
+      "feedback": {
+       "en": "Correct. The posterior fossa is tiny and rigid. Note also the recent spine surgery (remote cerebellar haemorrhage can follow CSF leak).",
+       "hi": "सही। पिछला fossa छोटा और कठोर है। हाल की रीढ़ की सर्जरी पर भी ध्यान दें (CSF रिसाव से यह रक्तस्राव हो सकता है)।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "Left PCA ischaemic stroke",
+       "hi": "बाईं PCA का clot स्ट्रोक"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "It is a bright cerebellar haematoma, not an occipital infarct.",
+       "hi": "यह चमकीला cerebellar रक्तस्राव है, occipital infarct नहीं।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "Normal post-operative scan",
+       "hi": "ऑपरेशन के बाद का सामान्य scan"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Acute cerebellar blood with hydrocephalus is visible.",
+       "hi": "ताज़ा cerebellar खून और hydrocephalus साफ़ हैं।"
+      }
+     }
+    ],
+    "aspects": null
+   },
+   "steps": [
+    {
+     "id": "surg",
+     "budgetSec": 35,
+     "prompt": {
+      "en": "20 mL cerebellar bleed, falling alertness, tight posterior fossa. First call?",
+      "hi": "20 mL cerebellar रक्तस्राव, घटती सजगता, तंग पिछला fossa। पहला कदम?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "en": "Admit to a general ward for overnight rest",
+        "hi": "रात भर आराम के लिए सामान्य वार्ड में रखें"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "Posterior fossa swelling deteriorates rapidly without warning.",
+        "hi": "पिछले fossa की सूजन बिना चेतावनी तेज़ी से बिगड़ती है।"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "en": "Urgent neurosurgery for decompression/evacuation and CSF diversion; avoid lumbar puncture",
+        "hi": "तुरंत neurosurgery बुलाएँ (evacuation और EVD विचार); lumbar puncture बिल्कुल न करें"
+       },
+       "correct": true,
+       "feedback": {
+        "en": "Correct. Cerebellar bleeds causing compression or hydrocephalus need immediate neurosurgery. Lumbar puncture risks fatal herniation.",
+        "hi": "सही। दबाव या hydrocephalus वाले cerebellar रक्तस्राव में तुरंत सर्जरी चाहिए। LP से जानलेवा herniation हो सकता है।"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "en": "Perform a lumbar puncture to check CSF pressure",
+        "hi": "CSF दबाव देखने के लिए lumbar puncture करें"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "Never do an LP in a posterior fossa haematoma with tight cisterns.",
+        "hi": "तंग पिछली fossa और रक्तस्राव में LP कभी न करें।"
+       }
+      }
+     ]
+    },
+    {
+     "id": "bp",
+     "budgetSec": 35,
+     "prompt": {
+      "en": "BP is 178/102 mmHg while waiting for theatre. Target?",
+      "hi": "ऑपरेशन का इंतज़ार करते हुए BP 178/102 mmHg है। लक्ष्य?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "en": "Avoid rapid lowering before evacuation; agree a gradual target with neurosurgery and anaesthesia, never below 130",
+        "hi": "सर्जरी से पहले BP तेज़ी से न घटाएँ; neurosurgery और anaesthesia के साथ धीरे घटाने का लक्ष्य तय करें, 130 से नीचे कभी नहीं"
+       },
+       "correct": true,
+       "feedback": {
+        "en": "Correct. The 30 to 60 minute target is not for a patient about to have the bleed removed. Get the airway and theatre ready while BP comes down gradually. This follows NICE. The 2026 American guideline differs: it says a target of 130 to 140 can be reasonable before surgery.",
+        "hi": "सही। 30 से 60 मिनट वाला लक्ष्य उस मरीज़ के लिए नहीं है जिसकी जल्द सर्जरी होनी है। BP धीरे घटाते हुए एयरवे और ऑपरेशन की तैयारी करें। यह NICE के अनुसार है। 2026 की American guideline अलग है: वह सर्जरी से पहले 130 से 140 का लक्ष्य ठीक मान सकती है।"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "en": "Give a clot drug to clear the brainstem",
+        "hi": "Brainstem साफ़ करने के लिए थक्के की दवा दें"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "Both the active bleed AND spine surgery 4 days ago (within 14 days) rule it out.",
+        "hi": "सक्रिय रक्तस्राव और 4 दिन पहले हुई रीढ़ की सर्जरी (14 दिन के अंदर) दोनों दवा को मना करते हैं।"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "en": "Keep head flat and give hypotonic fluids",
+        "hi": "सिर सपाट रखें और hypotonic तरल दें"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "Elevate head 30 degrees and avoid hypotonic fluids.",
+        "hi": "सिर 30 डिग्री ऊँचा रखें और hypotonic तरल से बचें।"
+       }
+      }
+     ]
+    }
+   ],
+   "dose": null,
+   "why": {
+    "en": "Headache and unsteadiness after recent spine surgery can signal cerebellar haemorrhage after CSF loss. Do not dismiss them as a simple headache or anaesthetic overhang. Because the posterior fossa has no spare room, 20 mL with a tight fourth ventricle demands urgent neurosurgery.",
+    "hi": "हाल की रीढ़ की सर्जरी के बाद सिरदर्द और लड़खड़ाहट में केवल सामान्य दर्द न मानें, cerebellar रक्तस्राव सोचें। पिछले fossa में जगह नहीं होती, इसलिए 20 mL खून और दबा चौथा ventricle तुरंत neurosurgery मांगते हैं।"
+   },
+   "trap": {
+    "en": "Blaming postoperative unsteadiness on painkillers, or ordering a lumbar puncture with a posterior fossa mass.",
+    "hi": "सर्जरी के बाद की लड़खड़ाहट को दर्द की दवा का असर मानना, या पिछली fossa में जमाव होने पर LP कर देना।"
+   },
+   "lesson": "ner2-posterior",
+   "sources": [
+    {
+     "label": "AHA/ASA 2026 Spontaneous Intracerebral Hemorrhage Guideline",
+     "url": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000541"
+    },
+    {
+     "label": "Intracerebral Hemorrhagic Stroke. StatPearls, NCBI Bookshelf",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK553103/"
+    },
+    {
+     "label": "NICE NG128, recommendation 1.5.7 (blood pressure in brain bleeds)",
+     "url": "https://www.nice.org.uk/guidance/ng128/chapter/recommendations"
+    }
+   ],
+   "review": "ai_drafted"
+  },
+  {
+   "id": "s-14",
+   "level": "resident",
+   "type": "clot",
+   "sex": "m",
+   "age": 66,
+   "weightKg": 82,
+   "hook": {
+    "en": "Brought in 11 hours after right side went limp",
+    "hi": "दायाँ भाग ढीला पड़ने के 11 घंटे बाद आए"
+   },
+   "story": {
+    "en": "He lives alone in a village and was found by a neighbour unable to speak or move his right side. His daughter last spoke with him normally 11 hours earlier. He reached the hub hospital 11 hours after last known well.",
+    "hi": "वे गाँव में अकेले रहते हैं और पड़ोसी को बोलने व दाईं ओर हिलने में असमर्थ मिले। बेटी ने 11 घंटे पहले उनसे सामान्य बात की थी। वे अंतिम सामान्य समय से 11 घंटे बाद केंद्र पहुँचे।"
+   },
+   "side": "L",
+   "place": {
+    "en": "Left internal carotid / M1 occlusion",
+    "hi": "बाईं internal carotid / M1 रुकावट"
+   },
+   "clock": {
+    "lkwMin": 660,
+    "wake": false,
+    "note": {
+     "en": "Last known well 11 hours before arrival (6 to 24 h window).",
+     "hi": "आने से 11 घंटे पहले अंतिम सामान्य (6 से 24 घंटे का समय)।"
+    }
+   },
+   "vitals": {
+    "sbp": 166,
+    "dbp": 90,
+    "hr": 88,
+    "spo2": 97,
+    "glucose": 120,
+    "temp": 36.8
+   },
+   "history": [
+    {
+     "en": "Hypertension, smoker; no blood thinners",
+     "hi": "हाई BP, धूम्रपान; कोई खून पतला करने की दवा नहीं"
+    },
+    {
+     "en": "Pre-stroke mRS 0",
+     "hi": "पहले से mRS 0"
+    },
+    {
+     "en": "CT perfusion shows small core (18 mL) and large salvageable penumbra (110 mL)",
+     "hi": "CT perfusion में छोटा core (18 mL) और बड़ा बचने लायक penumbra (110 mL)"
+    }
+   ],
+   "nihss": {
+    "loc": 0,
+    "locq": 2,
+    "locc": 1,
+    "gaze": 2,
+    "vis": 2,
+    "face": 2,
+    "larm": 0,
+    "rarm": 4,
+    "lleg": 0,
+    "rleg": 3,
+    "ataxia": 0,
+    "sens": 1,
+    "lang": 2,
+    "dys": 1,
+    "ext": 0,
+    "total": 20
+   },
+   "gazeTo": "L",
+   "ct": {
+    "scan": null,
+    "report": {
+     "en": "No haemorrhage. Mild early hypodensity in left putamen and insula. Remaining MCA regions preserved. CTA confirms left M1 occlusion. Perfusion shows 18 mL core and 110 mL penumbra.",
+     "hi": "कोई रक्तस्राव नहीं। बाएँ putamen और insula में हल्का कालापन। बाकी MCA क्षेत्र सुरक्षित। CTA में बाईं M1 रुकावट पक्की। Perfusion में 18 mL core और 110 mL penumbra।"
+    },
+    "q": {
+     "en": "What is the ASPECTS and imaging message?",
+     "hi": "ASPECTS और imaging का संदेश क्या है?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "ASPECTS 8 with large salvageable mismatch",
+       "hi": "ASPECTS 8 और बड़ा बचने लायक mismatch"
+      },
+      "correct": true,
+      "feedback": {
+       "en": "Correct. Two zones lost (ASPECTS 8) and a huge penumbra means brain tissue is still waiting to be rescued.",
+       "hi": "सही। दो क्षेत्र प्रभावित (ASPECTS 8) और बड़ा penumbra बताता है कि काफी दिमाग बचाया जा सकता है।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "Completed whole-hemisphere infarct",
+       "hi": "पूरा hemisphere मर चुका है"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "The core is only 18 mL, while 110 mL is still salvageable.",
+       "hi": "Core केवल 18 mL है, जबकि 110 mL अभी बचाया जा सकता है।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "Haemorrhagic transformation",
+       "hi": "रक्तस्रावी बदलाव"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "There is no hyperdense blood on plain CT.",
+       "hi": "सादे CT पर कोई सफ़ेद खून नहीं है।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "Normal perfusion, no vessel blocked",
+       "hi": "सामान्य perfusion, कोई नस बंद नहीं"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "CTA confirms a left M1 occlusion with a large mismatch.",
+       "hi": "CTA बाईं M1 रुकावट और बड़ा mismatch पक्का करता है।"
+      }
+     }
+    ],
+    "aspects": 8
+   },
+   "steps": [
+    {
+     "id": "ivt",
+     "budgetSec": 35,
+     "prompt": {
+      "en": "At 11 hours, thrombectomy IS available in house. Give clot drug?",
+      "hi": "11 घंटे पर इसी अस्पताल में thrombectomy उपलब्ध है। थक्के की दवा दें?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "en": "Give full-dose alteplase right away",
+        "hi": "तुरंत पूरी खुराक alteplase दें"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "Outside 4.5 hours (and not a wake-up within 9 h of sleep midpoint) when thrombectomy is available, skip the clot drug and go straight to thrombectomy.",
+        "hi": "जब thrombectomy उपलब्ध हो और समय 4.5 घंटे से बाहर हो, तब थक्के की दवा छोड़कर सीधे thrombectomy करें।"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "en": "Skip clot drug and proceed straight to mechanical thrombectomy",
+        "hi": "थक्के की दवा न दें, सीधे mechanical thrombectomy करें"
+       },
+       "correct": true,
+       "feedback": {
+        "en": "Correct. Tenecteplase up to 24 hours is only weak advice for LVO when thrombectomy is NOT available.",
+        "hi": "सही। 24 घंटे तक tenecteplase केवल तब कमज़ोर सलाह है जब thrombectomy उपलब्ध न हो।"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "en": "Give aspirin and refuse thrombectomy after 6 hours",
+        "hi": "6 घंटे के बाद aspirin दें और thrombectomy मना करें"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "The thrombectomy window runs to 24 hours when imaging shows salvageable tissue.",
+        "hi": "बचने लायक ऊतक होने पर thrombectomy 24 घंटे तक हो सकती है।"
+       }
+      }
+     ]
+    },
+    {
+     "id": "after",
+     "budgetSec": 30,
+     "prompt": {
+      "en": "After successful M1 reopening, systolic BP target?",
+      "hi": "M1 सफलतापूर्वक खुलने के बाद ऊपर का BP लक्ष्य?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "en": "Aim for 110 to 120 mmHg systolic",
+        "hi": "ऊपर का BP 110 से 120 mmHg रखें"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "Intensive lowering below 140 systolic after thrombectomy is harmful.",
+        "hi": "Thrombectomy के बाद 140 से नीचे लक्ष्य रखना नुकसानदेह है।"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "en": "Keep at or below 180/105 mmHg, and do not aim below 140 systolic",
+        "hi": "180/105 से नीचे रखें, और ऊपर का 140 से नीचे न रखें"
+       },
+       "correct": true,
+       "feedback": {
+        "en": "Correct. Avoid both very high surges and intensive drops below 140 systolic.",
+        "hi": "सही। बहुत ऊँचे उछाल और 140 से नीचे की गिरावट दोनों से बचें।"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "en": "Leave BP untreated even at 210/118",
+        "hi": "210/118 पर भी BP का इलाज न करें"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "After thrombectomy keep BP at or below 180/105 for 24 hours.",
+        "hi": "Thrombectomy के बाद 24 घंटे BP 180/105 से नीचे रखें।"
+       }
+      }
+     ]
+    }
+   ],
+   "dose": null,
+   "why": {
+    "en": "Late arrival no longer shuts the door on large vessel occlusion. Between 6 and 24 hours, mismatch imaging (small core, large deficit or penumbra) selects patients who still gain major independence from thrombectomy.",
+    "hi": "देरी से आने पर बड़ी नस की रुकावट में उम्मीद खत्म नहीं होती। 6 से 24 घंटे में mismatch imaging उन मरीज़ों को चुनती है जिन्हें thrombectomy से बड़ा लाभ मिलता है।"
+   },
+   "trap": {
+    "en": "Writing off a patient at 11 hours because the 4.5-hour clot-drug window has closed, or aiming below 140 systolic after reopening.",
+    "hi": "4.5 घंटे का समय निकल जाने पर 11 घंटे के मरीज़ को छोड़ देना, या खुलने के बाद BP 140 से नीचे रखना।"
+   },
+   "lesson": "ner2-thrombectomy",
+   "sources": [
+    {
+     "label": "AHA/ASA 2026 Acute Ischemic Stroke Guideline",
+     "url": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000513"
+    },
+    {
+     "label": "DAWN Trial. Nogueira et al., NEJM 2018",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/29129157/"
+    },
+    {
+     "label": "DEFUSE 3 Trial. Albers et al., NEJM 2018",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/29364767/"
+    }
+   ],
+   "review": "ai_drafted"
+  },
+  {
+   "id": "s-15",
+   "level": "resident",
+   "type": "clot",
+   "sex": "m",
+   "age": 60,
+   "weightKg": 72,
+   "hook": {
+    "en": "Fluctuating drowsiness, weak on both sides",
+    "hi": "उतार-चढ़ाव वाली उनींदापन, दोनों ओर कमज़ोरी"
+   },
+   "story": {
+    "en": "Eight hours ago he had spinning dizziness and slurred speech, seemed slightly better for an hour, then became sleepy with weak arms and legs on both sides. He opens eyes to voice.",
+    "hi": "8 घंटे पहले चक्कर और लड़खड़ाती बोली आई, एक घंटे हल्का ठीक लगा, फिर उनींदे हो गए और दोनों हाथ-पैर कमज़ोर पड़ गए। आवाज़ पर आँखें खोलते हैं।"
+   },
+   "side": "mid",
+   "place": {
+    "en": "Basilar artery",
+    "hi": "Basilar artery"
+   },
+   "clock": {
+    "lkwMin": 480,
+    "wake": false,
+    "note": {
+     "en": "Started 8 hours ago with stuttering decline.",
+     "hi": "8 घंटे पहले शुरू होकर उतार-चढ़ाव के साथ बिगड़ा।"
+    }
+   },
+   "vitals": {
+    "sbp": 172,
+    "dbp": 96,
+    "hr": 84,
+    "spo2": 95,
+    "glucose": 126,
+    "temp": 36.8
+   },
+   "history": [
+    {
+     "en": "Hypertension, diabetes, smoker",
+     "hi": "हाई BP, diabetes, धूम्रपान"
+    },
+    {
+     "en": "Pre-stroke mRS 0",
+     "hi": "पहले से mRS 0"
+    },
+    {
+     "en": "No blood thinners or recent surgery",
+     "hi": "कोई खून पतला करने की दवा या हाल की सर्जरी नहीं"
+    }
+   ],
+   "nihss": {
+    "loc": 1,
+    "locq": 2,
+    "locc": 1,
+    "gaze": 1,
+    "vis": 0,
+    "face": 1,
+    "larm": 2,
+    "rarm": 2,
+    "lleg": 3,
+    "rleg": 3,
+    "ataxia": 0,
+    "sens": 0,
+    "lang": 0,
+    "dys": 2,
+    "ext": 0,
+    "total": 18
+   },
+   "gazeTo": null,
+   "ct": {
+    "scan": null,
+    "report": {
+     "en": "No intracranial haemorrhage. Hyperdense basilar artery in the prepontine cistern. Subtle early hypodensity in one cerebellar hemisphere and one occipital pole; brainstem largely spared. CTA confirms proximal basilar occlusion.",
+     "hi": "कोई रक्तस्राव नहीं। Prepontine cistern में सफ़ेद hyperdense basilar artery। एक cerebellar hemisphere और एक occipital छोर पर हल्का कालापन; brainstem ज़्यादातर सुरक्षित। CTA में basilar रुकावट पक्की।"
+    },
+    "q": {
+     "en": "What is the PC-ASPECTS implication?",
+     "hi": "PC-ASPECTS से क्या समझ आता है?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "PC-ASPECTS is 8, showing viable brainstem and posterior territory",
+       "hi": "PC-ASPECTS 8 है, यानी brainstem और पिछला भाग जीवित हैं"
+      },
+      "correct": true,
+      "feedback": {
+       "en": "Correct. A PC-ASPECTS of 6 or more with NIHSS 10 or more meets the basilar thrombectomy threshold up to 24 hours.",
+       "hi": "सही। PC-ASPECTS 6 या ऊपर और NIHSS 10 या ऊपर होने पर 24 घंटे तक basilar thrombectomy की जाती है।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "Basilar strokes never show on plain CT",
+       "hi": "Basilar स्ट्रोक कभी सादे CT पर नहीं दिखते"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "A hyperdense basilar sign can appear right in front of the pons.",
+       "hi": "Pons के आगे hyperdense basilar संकेत दिख सकता है।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "Whole brainstem is already dead",
+       "hi": "पूरा brainstem पहले ही मर चुका है"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "The pons and midbrain remain largely spared on CT.",
+       "hi": "CT पर pons और midbrain ज़्यादातर सुरक्षित हैं।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "Subarachnoid haemorrhage",
+       "hi": "Subarachnoid रक्तस्राव"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "The bright line follows the midline basilar artery, not diffuse basal cistern blood.",
+       "hi": "चमकीली रेखा सीधी basilar artery की है, पूरे cistern का खून नहीं।"
+      }
+     }
+    ],
+    "aspects": null
+   },
+   "steps": [
+    {
+     "id": "evt",
+     "budgetSec": 40,
+     "prompt": {
+      "en": "8 hours since onset, basilar occlusion, NIHSS 18, PC-ASPECTS 8, mRS 0. Best action?",
+      "hi": "8 घंटे, basilar रुकावट, NIHSS 18, PC-ASPECTS 8, mRS 0। सही कदम?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "en": "Only anterior circulation strokes qualify for thrombectomy",
+        "hi": "केवल अगले भाग के स्ट्रोक thrombectomy योग्य होते हैं"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "Basilar occlusion carries high mortality without reopening and qualifies up to 24 hours.",
+        "hi": "बिना खोले basilar रुकावट बहुत जानलेवा होती है और 24 घंटे तक thrombectomy योग्य है।"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "en": "Proceed urgently to mechanical thrombectomy (secure airway early if GCS falls)",
+        "hi": "तुरंत mechanical thrombectomy करें (GCS गिरने पर एयरवे सुरक्षित करें)"
+       },
+       "correct": true,
+       "feedback": {
+        "en": "Correct. Basilar occlusion up to 24 hours with NIHSS 10 or more and PC-ASPECTS 6 or more warrants thrombectomy.",
+        "hi": "सही। 24 घंटे तक NIHSS 10 या ऊपर और PC-ASPECTS 6 या ऊपर में basilar thrombectomy ज़रूरी है।"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "en": "Wait to see if he worsens before acting",
+        "hi": "कदम उठाने से पहले और बिगड़ने का इंतज़ार करें"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "Basilar strokes fluctuate and then suddenly lock in or cause coma.",
+        "hi": "Basilar स्ट्रोक उतार-चढ़ाव के बाद अचानक कोमा या locked-in स्थिति में जा सकते हैं।"
+       }
+      }
+     ]
+    },
+    {
+     "id": "after",
+     "budgetSec": 30,
+     "prompt": {
+      "en": "Why did his early symptoms improve slightly before crashing?",
+      "hi": "शुरुआती लक्षण अचानक बिगड़ने से पहले थोड़े ठीक क्यों लगे?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "en": "Basilar artery clot often stutters with blood pressure shifts and collaterals",
+        "hi": "BP बदलने और collaterals से basilar थक्का अक्सर उतार-चढ़ाव दिखाता है"
+       },
+       "correct": true,
+       "feedback": {
+        "en": "Correct. Never be falsely reassured by a brief lull in suspected basilar occlusion.",
+        "hi": "सही। संदिग्ध basilar रुकावट में हल्के सुधार से निश्चिंत न हों।"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "en": "He probably had a harmless migraine",
+        "hi": "शायद साधारण माइग्रेन था"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "Bilateral weakness and gaze change with a hyperdense basilar sign prove vascular occlusion.",
+        "hi": "दोनों ओर कमज़ोरी, नज़र का बदलाव और hyperdense basilar संकेत नस रुकावट पक्का करते हैं।"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "en": "A small improvement always means a TIA",
+        "hi": "थोड़ा सुधार हमेशा TIA होता है"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "Stuttering progression is classic for basilar thrombosis.",
+        "hi": "रुक-रुक कर बिगड़ना basilar थक्के की पहचान है।"
+       }
+      }
+     ]
+    }
+   ],
+   "dose": null,
+   "why": {
+    "en": "Basilar occlusion often starts with stuttering vertigo, slurred speech or brief improvement before causing bilateral weakness and coma. Within 24 hours, NIHSS 10 or more and PC-ASPECTS 6 or more strongly support thrombectomy.",
+    "hi": "Basilar रुकावट अक्सर चक्कर, लड़खड़ाती बोली या हल्के सुधार के साथ शुरू होकर दोनों ओर कमज़ोरी और कोमा में बदलती है। 24 घंटे के अंदर NIHSS 10 या ऊपर और PC-ASPECTS 6 या ऊपर thrombectomy को समर्थन देते हैं।"
+   },
+   "trap": {
+    "en": "Being fooled by fluctuating symptoms or missing the hyperdense basilar artery in front of the pons.",
+    "hi": "उतार-चढ़ाव वाले लक्षणों से धोखा खाना, या pons के आगे hyperdense basilar artery चूक जाना।"
+   },
+   "lesson": "ner2-posterior",
+   "sources": [
+    {
+     "label": "AHA/ASA 2026 Acute Ischemic Stroke Guideline",
+     "url": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000513"
+    },
+    {
+     "label": "ATTENTION Trial. Tao et al., NEJM 2022",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/36239644/"
+    },
+    {
+     "label": "Vertebrobasilar Stroke. StatPearls, NCBI Bookshelf",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK556084/"
+    }
+   ],
+   "review": "ai_drafted"
+  },
+  {
+   "id": "s-16",
+   "level": "resident",
+   "type": "bleed",
+   "sex": "m",
+   "age": 54,
+   "weightKg": 84,
+   "hook": {
+    "en": "Found unresponsive with tiny pupils",
+    "hi": "बेहोश मिले, पुतलियाँ सुई जैसी छोटी"
+   },
+   "story": {
+    "en": "He suddenly shouted, collapsed at work, and stopped answering within minutes. Both pupils are 1 mm and barely react. His arms and legs only stiffen in extension to pain. Arrived 60 minutes later.",
+    "hi": "काम पर अचानक चिल्लाकर गिरे और मिनटों में जवाब देना बंद कर दिया। दोनों पुतलियाँ 1 mm की हैं और बहुत कम सिकुड़ती हैं। दर्द देने पर हाथ-पैर केवल अकड़कर सीधे होते हैं। 60 मिनट बाद अस्पताल पहुँचे।"
+   },
+   "side": "mid",
+   "place": {
+    "en": "Pons",
+    "hi": "Pons"
+   },
+   "clock": {
+    "lkwMin": 60,
+    "wake": false,
+    "note": {
+     "en": "Witnessed collapse 60 minutes ago.",
+     "hi": "60 मिनट पहले बेहोश होकर गिरे।"
+    }
+   },
+   "vitals": {
+    "sbp": 214,
+    "dbp": 118,
+    "hr": 62,
+    "spo2": 89,
+    "glucose": 152,
+    "temp": 37.8
+   },
+   "history": [
+    {
+     "en": "Severe untreated hypertension",
+     "hi": "गंभीर बिना इलाज हाई BP"
+    },
+    {
+     "en": "No blood thinners or drug overdose history",
+     "hi": "कोई खून पतला करने की दवा या नशीली दवा का इतिहास नहीं"
+    },
+    {
+     "en": "GCS 4 (E1 V1 M2)",
+     "hi": "GCS 4 (E1 V1 M2)"
+    }
+   ],
+   "nihss": {
+    "loc": 3,
+    "locq": 2,
+    "locc": 2,
+    "gaze": 2,
+    "vis": 0,
+    "face": 3,
+    "larm": 4,
+    "rarm": 4,
+    "lleg": 4,
+    "rleg": 4,
+    "ataxia": 0,
+    "sens": 2,
+    "lang": 3,
+    "dys": 2,
+    "ext": 0,
+    "total": 35
+   },
+   "gazeTo": null,
+   "ct": {
+    "scan": null,
+    "report": {
+     "en": "Large central hyperdense collection expanding the pons and extending into the fourth ventricle. Early dilation of the temporal horns.",
+     "hi": "Pons के बीच में बड़ा सफ़ेद जमाव जो pons को फुला रहा है और चौथे ventricle में जा रहा है। Temporal horns हल्के चौड़े।"
+    },
+    "q": {
+     "en": "Where is the bleed and what classic sign matches it?",
+     "hi": "रक्तस्राव कहाँ है और कौन सा संकेत इससे मेल खाता है?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "Basal ganglia bleed; aphasia",
+       "hi": "Basal ganglia रक्तस्राव; aphasia"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Aphasia and one-sided weakness point to a hemisphere, not deep coma with pinpoint pupils.",
+       "hi": "Aphasia और एकतरफ़ा कमज़ोरी hemisphere दर्शाते हैं, गहरी बेहोशी और छोटी पुतलियाँ नहीं।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "Basilar ischaemic stroke",
+       "hi": "Basilar clot स्ट्रोक"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "CT shows bright parenchymal blood filling the pons.",
+       "hi": "CT में pons भरा हुआ सफ़ेद खून दिखाता है।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "Opioid overdose only",
+       "hi": "केवल opioid overdose"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Always scan before blaming pinpoint pupils on opioids when onset is sudden collapse with high BP.",
+       "hi": "अचानक बेहोशी और ऊँचे BP में बिना scan के छोटी पुतलियों को opioid न मानें।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "Primary pontine haemorrhage; pinpoint pupils and quadriparesis",
+       "hi": "Pons का रक्तस्राव; सुई जैसी छोटी पुतलियाँ और चारों अंगों की कमज़ोरी"
+      },
+      "correct": true,
+      "feedback": {
+       "en": "Correct. Sympathetic fibres descend in the pons, so destruction leaves unopposed pinpoint pupils.",
+       "hi": "सही। Sympathetic fibres pons से उतरते हैं, इसलिए नष्ट होने पर पुतलियाँ सुई जैसी छोटी हो जाती हैं।"
+      }
+     }
+    ],
+    "aspects": null
+   },
+   "steps": [
+    {
+     "id": "airway",
+     "budgetSec": 30,
+     "prompt": {
+      "en": "GCS 4, SpO2 89%. Immediate priority?",
+      "hi": "GCS 4, SpO2 89%। पहली प्राथमिकता?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "en": "Give opioid reversal agent and wait an hour",
+        "hi": "Opioid उलटने की दवा देकर एक घंटा रुकें"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "Imaging has already proven a massive pontine bleed, and his airway is unprotected.",
+        "hi": "Scan ने बड़ा pontine रक्तस्राव पक्का कर दिया है और एयरवे असुरक्षित है।"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "en": "Secure the airway with intubation now",
+        "hi": "तुरंत intubation कर एयरवे सुरक्षित करें"
+       },
+       "correct": true,
+       "feedback": {
+        "en": "Correct. GCS 8 or less with hypoxia requires immediate airway protection before anything else.",
+        "hi": "सही। GCS 8 या कम और कम ऑक्सीजन में सबसे पहले एयरवे सुरक्षित करें।"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "en": "Call for immediate surgical evacuation of the pons",
+        "hi": "तुरंत pons के रक्तस्राव की सर्जरी बुलाएँ"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "Central pontine bleeds are not resectable; focus on airway, BP and critical care.",
+        "hi": "बीच का pontine रक्तस्राव ऑपरेशन योग्य नहीं होता; एयरवे, BP और ICU देखभाल पर ध्यान दें।"
+       }
+      }
+     ]
+    },
+    {
+     "id": "bp",
+     "budgetSec": 35,
+     "prompt": {
+      "en": "Airway is secure. BP is 214/118 mmHg. Next?",
+      "hi": "एयरवे सुरक्षित है। BP 214/118 mmHg है। अगला कदम?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "en": "No rapid lowering at GCS 4; agree a gradual target with ICU and neurosurgery, never below 130; no routine seizure prophylaxis",
+        "hi": "GCS 4 में BP तेज़ी से न घटाएँ; ICU और neurosurgery के साथ धीरे घटाने का लक्ष्य तय करें, 130 से नीचे कभी नहीं; नियमित दौरे की दवा नहीं"
+       },
+       "correct": true,
+       "feedback": {
+        "en": "Correct. The 30 to 60 minute target is not for GCS below 6 or a massive bleed. This follows NICE. The 2026 American guideline differs: it says a target of 130 to 140 can be reasonable in severe bleeds. Avoid early withdrawal of care based only on severity scores.",
+        "hi": "सही। 30 से 60 मिनट वाला लक्ष्य GCS 6 से कम या बहुत बड़े रक्तस्राव के लिए नहीं है। यह NICE के अनुसार है। 2026 की American guideline अलग है: वह गंभीर रक्तस्राव में 130 से 140 का लक्ष्य ठीक मान सकती है। केवल स्कोर के आधार पर जल्दी इलाज बंद न करें।"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "en": "Give routine antiseizure drugs and steroids",
+        "hi": "नियमित दौरे की दवा और steroid दें"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "Neither routine seizure prophylaxis nor steroids help brain bleeds.",
+        "hi": "दिमाग के रक्तस्राव में नियमित दौरे की दवा और steroid दोनों मदद नहीं करते।"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "en": "Stop all active care immediately in the emergency room",
+        "hi": "इमरजेंसी में ही सारा इलाज बंद कर दें"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "Provide active stabilisation first and hold honest prognosis talks with the family over the first days.",
+        "hi": "पहले सक्रिय स्थिरता दें और पहले कुछ दिनों में परिवार से ईमानदार चर्चा करें।"
+       }
+      }
+     ]
+    }
+   ],
+   "dose": null,
+   "why": {
+    "en": "Sudden coma, pinpoint pupils, high BP and no purposeful limb movement point to a pontine bleed. Secure the airway first, lower BP gradually to a target agreed with ICU, never below 130, and avoid early nihilism based on a single score.",
+    "hi": "अचानक कोमा, सुई जैसी पुतलियाँ, ऊँचा BP और अंगों की कोई सोची-समझी हरकत न होना pontine रक्तस्राव दिखाता है। पहले एयरवे सुरक्षित करें, ICU के साथ तय लक्ष्य तक BP धीरे घटाएँ, 130 से नीचे कभी नहीं, और केवल स्कोर देखकर तुरंत उम्मीद न छोड़ें।"
+   },
+   "trap": {
+    "en": "Assuming pinpoint pupils mean opioid overdose and delaying the CT, or forgetting to intubate first.",
+    "hi": "छोटी पुतलियाँ देखकर opioid मान लेना और CT में देरी करना, या पहले intubation भूल जाना।"
+   },
+   "lesson": "ne2-bleed-first-hour",
+   "sources": [
+    {
+     "label": "AHA/ASA 2026 Spontaneous Intracerebral Hemorrhage Guideline",
+     "url": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000541"
+    },
+    {
+     "label": "Intracerebral Hemorrhagic Stroke. StatPearls, NCBI Bookshelf",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK553103/"
+    },
+    {
+     "label": "NICE NG128, recommendation 1.5.7 (blood pressure in brain bleeds)",
+     "url": "https://www.nice.org.uk/guidance/ng128/chapter/recommendations"
+    }
+   ],
+   "review": "ai_drafted"
+  },
+  {
+   "id": "s-17",
+   "level": "resident",
+   "type": "clot",
+   "sex": "f",
+   "age": 76,
+   "weightKg": 58,
+   "hook": {
+    "en": "Left side weak; took apixaban this morning",
+    "hi": "बाईं ओर कमज़ोरी; सुबह apixaban ली थी"
+   },
+   "story": {
+    "en": "Her family confirms she swallowed her morning apixaban tablet 10 hours ago for atrial fibrillation. Ninety minutes ago her left arm and leg suddenly dropped and she stopped looking to the left.",
+    "hi": "परिवार पक्का करता है कि उन्होंने atrial fibrillation के लिए सुबह 10 घंटे पहले apixaban की गोली ली थी। 90 मिनट पहले बायाँ हाथ-पैर गिर गया और बाईं ओर देखना बंद हो गया।"
+   },
+   "side": "R",
+   "place": {
+    "en": "Right middle cerebral artery (M1)",
+    "hi": "दाईं middle cerebral artery (M1)"
+   },
+   "clock": {
+    "lkwMin": 90,
+    "wake": false,
+    "note": {
+     "en": "Witnessed 90 minutes ago; apixaban taken 10 hours ago.",
+     "hi": "90 मिनट पहले देखा गया; apixaban 10 घंटे पहले ली गई।"
+    }
+   },
+   "vitals": {
+    "sbp": 156,
+    "dbp": 88,
+    "hr": 98,
+    "spo2": 97,
+    "glucose": 110,
+    "temp": 36.7
+   },
+   "history": [
+    {
+     "en": "Atrial fibrillation on apixaban; last dose 10 hours ago",
+     "hi": "Atrial fibrillation, apixaban पर; अंतिम खुराक 10 घंटे पहले"
+    },
+    {
+     "en": "Pre-stroke mRS 0; renal function mildly reduced",
+     "hi": "पहले से mRS 0; गुर्दे की कार्यक्षमता हल्की कम"
+    },
+    {
+     "en": "No prior bleed or recent surgery",
+     "hi": "पहले रक्तस्राव या हाल की सर्जरी नहीं"
+    }
+   ],
+   "nihss": {
+    "loc": 0,
+    "locq": 0,
+    "locc": 0,
+    "gaze": 2,
+    "vis": 2,
+    "face": 2,
+    "larm": 4,
+    "rarm": 0,
+    "lleg": 3,
+    "rleg": 0,
+    "ataxia": 0,
+    "sens": 1,
+    "lang": 0,
+    "dys": 1,
+    "ext": 2,
+    "total": 17
+   },
+   "gazeTo": "R",
+   "ct": {
+    "scan": null,
+    "report": {
+     "en": "No intracranial haemorrhage. Hyperdense right M1 segment. Mild blurring of right insular ribbon. Remaining zones preserved.",
+     "hi": "कोई रक्तस्राव नहीं। दाएँ M1 में सफ़ेद थक्का संकेत। दाएँ insular ribbon पर हल्की धुँधलाहट। बाकी क्षेत्र सुरक्षित।"
+    },
+    "q": {
+     "en": "What does the CT show?",
+     "hi": "CT क्या दिखाता है?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "Apixaban-related brain bleed",
+       "hi": "Apixaban से दिमाग में रक्तस्राव"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "There is no parenchymal blood; the bright spot is clot inside the M1 vessel.",
+       "hi": "दिमाग के ऊतक में खून नहीं है; चमकीला धब्बा M1 नस में थक्का है।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "Right M1 clot, ASPECTS 9, no bleed",
+       "hi": "दाएँ M1 में थक्का, ASPECTS 9, खून नहीं"
+      },
+      "correct": true,
+      "feedback": {
+       "en": "Correct. A hyperdense M1 with mild insular change confirms acute LVO.",
+       "hi": "सही। Hyperdense M1 और हल्का insula बदलाव तीव्र LVO पक्का करते हैं।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "Large established infarct",
+       "hi": "बड़ा जमा infarct"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Nine of ten MCA zones remain preserved.",
+       "hi": "दस में से नौ MCA क्षेत्र सुरक्षित हैं।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "Normal CT ruling out LVO",
+       "hi": "सामान्य CT, LVO नहीं है"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "The hyperdense M1 sign directly points to an occlusion.",
+       "hi": "Hyperdense M1 संकेत सीधा रुकावट दिखाता है।"
+      }
+     }
+    ],
+    "aspects": 9
+   },
+   "steps": [
+    {
+     "id": "ivt",
+     "budgetSec": 45,
+     "prompt": {
+      "en": "Last apixaban dose was 10 hours ago (within 48 hours). How do you handle the clot drug?",
+      "hi": "अंतिम apixaban खुराक 10 घंटे पहले थी (48 घंटे के अंदर)। थक्के की दवा पर क्या फैसला?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "en": "Give tenecteplase blindly without specialist input",
+        "hi": "बिना विशेषज्ञ सलाह के सीधे tenecteplase दें"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "DOAC within 48 hours is a case-by-case decision, never automatic.",
+        "hi": "48 घंटे के अंदर DOAC लेने पर फैसला अपने आप नहीं, केस-दर-केस होता है।"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "en": "Treat as case-by-case with the stroke specialist; here thrombectomy is ready so go straight to thrombectomy",
+        "hi": "विशेषज्ञ के साथ केस-दर-केस तय करें; यहाँ thrombectomy तैयार है इसलिए सीधे उसी के लिए जाएँ"
+       },
+       "correct": true,
+       "feedback": {
+        "en": "Correct. Recent DOAC within 48 hours is a case-by-case clot-drug call, weighing bleeding risk and drug level if available. It never blocks thrombectomy.",
+        "hi": "सही। 48 घंटे के अंदर DOAC केस-दर-केस फैसला है। यह thrombectomy को नहीं रोकता।"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "en": "Routine INR checks rule out apixaban effect",
+        "hi": "सामान्य INR से apixaban का असर नकार सकते हैं"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "Standard INR and aPTT are unreliable for apixaban levels.",
+        "hi": "Apixaban के असर के लिए सामान्य INR और aPTT भरोसेमंद नहीं हैं।"
+       }
+      }
+     ]
+    },
+    {
+     "id": "evt",
+     "budgetSec": 30,
+     "prompt": {
+      "en": "CTA confirms right M1 occlusion. Next?",
+      "hi": "CTA में दाईं M1 रुकावट पक्की। आगे क्या?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "en": "Proceed immediately to mechanical thrombectomy",
+        "hi": "तुरंत mechanical thrombectomy करें"
+       },
+       "correct": true,
+       "feedback": {
+        "en": "Correct. Direct thrombectomy opens the vessel without adding systemic fibrinolytic bleeding risk.",
+        "hi": "सही। सीधी thrombectomy बिना पूरे शरीर के रक्तस्राव जोखिम के नस खोलती है।"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "en": "Cancel thrombectomy because she took apixaban",
+        "hi": "Apixaban लेने के कारण thrombectomy रोक दें"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "Recent DOAC use does NOT bar mechanical thrombectomy.",
+        "hi": "हाल में DOAC लेना thrombectomy को नहीं रोकता।"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "en": "Delay 38 hours until 48 hours pass",
+        "hi": "48 घंटे पूरे होने तक 38 घंटे रुकें"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "Waiting destroys the right hemisphere.",
+        "hi": "इंतज़ार करने से दायाँ hemisphere नष्ट हो जाएगा।"
+       }
+      }
+     ]
+    }
+   ],
+   "dose": null,
+   "why": {
+    "en": "A DOAC taken within 48 hours is NOT a blanket ban and NOT an automatic green light: it is decided case by case with a stroke specialist, and routine INR cannot clear it. When a large vessel is blocked, go straight to thrombectomy.",
+    "hi": "48 घंटे के अंदर DOAC लेना न पूरी मनाही है न सीधी छूट: विशेषज्ञ के साथ केस-दर-केस तय होता है और सामान्य INR भरोसेमंद नहीं है। बड़ी नस बंद हो तो सीधे thrombectomy पर जाएँ।"
+   },
+   "trap": {
+    "en": "Trusting a normal INR to prove apixaban has worn off, or delaying thrombectomy.",
+    "hi": "सामान्य INR देखकर यह मान लेना कि apixaban का असर खत्म हो गया, या thrombectomy में देरी करना।"
+   },
+   "lesson": "ne2-clot-drug",
+   "sources": [
+    {
+     "label": "AHA/ASA 2026 Acute Ischemic Stroke Guideline",
+     "url": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000513"
+    },
+    {
+     "label": "Middle Cerebral Artery Stroke. StatPearls, NCBI Bookshelf",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK556132/"
+    }
+   ],
+   "review": "ai_drafted"
+  },
+  {
+   "id": "s-18",
+   "level": "resident",
+   "type": "clot",
+   "sex": "m",
+   "age": 69,
+   "weightKg": 78,
+   "hook": {
+    "en": "Large early change on CT, 8.5 hours out",
+    "hi": "CT पर बड़ा शुरुआती बदलाव, 8.5 घंटे बीते"
+   },
+   "story": {
+    "en": "He collapsed at his farm 8.5 hours ago with dense left-sided weakness and eyes turned hard to the right. He was fully independent before today. No drowsiness requiring intubation.",
+    "hi": "8.5 घंटे पहले खेत में बाईं ओर पूरे लकवे और दाईं ओर टिकी आँखों के साथ गिर पड़े। आज से पहले पूरी तरह आत्मनिर्भर थे। Intubation लायक बेहोशी नहीं है।"
+   },
+   "side": "R",
+   "place": {
+    "en": "Right middle cerebral artery (M1, large core)",
+    "hi": "दाईं middle cerebral artery (M1, बड़ा core)"
+   },
+   "clock": {
+    "lkwMin": 510,
+    "wake": false,
+    "note": {
+     "en": "Last known well 8.5 hours ago (6 to 24 h window).",
+     "hi": "अंतिम सामान्य 8.5 घंटे पहले (6 से 24 घंटे का समय)।"
+    }
+   },
+   "vitals": {
+    "sbp": 168,
+    "dbp": 92,
+    "hr": 86,
+    "spo2": 97,
+    "glucose": 124,
+    "temp": 36.8
+   },
+   "history": [
+    {
+     "en": "Hypertension, former smoker; no blood thinners",
+     "hi": "हाई BP, पहले धूम्रपान; कोई खून पतला करने की दवा नहीं"
+    },
+    {
+     "en": "Age 69, pre-stroke mRS 0",
+     "hi": "उम्र 69, पहले से mRS 0"
+    },
+    {
+     "en": "No major swelling or midline shift on CT",
+     "hi": "CT पर बड़ी सूजन या midline shift नहीं"
+    }
+   ],
+   "nihss": {
+    "loc": 1,
+    "locq": 1,
+    "locc": 0,
+    "gaze": 2,
+    "vis": 2,
+    "face": 2,
+    "larm": 4,
+    "rarm": 0,
+    "lleg": 4,
+    "rleg": 0,
+    "ataxia": 0,
+    "sens": 1,
+    "lang": 0,
+    "dys": 1,
+    "ext": 2,
+    "total": 20
+   },
+   "gazeTo": "R",
+   "ct": {
+    "scan": null,
+    "report": {
+     "en": "No haemorrhage. Early hypodensity involving the right caudate, lentiform nucleus, internal capsule, insula, M1 and M2 regions. Zones M3, M4, M5 and M6 appear relatively preserved. No major swelling or midline shift. CTA confirms right M1 occlusion.",
+     "hi": "कोई रक्तस्राव नहीं। दाएँ caudate, lentiform, internal capsule, insula, M1 और M2 क्षेत्रों में शुरुआती कालापन। M3, M4, M5 और M6 क्षेत्र लगभग सुरक्षित। कोई बड़ी सूजन या midline shift नहीं। CTA में दाईं M1 रुकावट।"
+    },
+    "q": {
+     "en": "What is the ASPECTS score?",
+     "hi": "ASPECTS स्कोर कितना है?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "ASPECTS 8",
+       "hi": "ASPECTS 8"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Six of the ten MCA zones are affected: 10 minus 6 is 4.",
+       "hi": "दस में से छह क्षेत्र प्रभावित हैं: 10 में से 6 घटाने पर 4 आता है।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "ASPECTS 4 (large core, no major swelling)",
+       "hi": "ASPECTS 4 (बड़ा core, बड़ी सूजन नहीं)"
+      },
+      "correct": true,
+      "feedback": {
+       "en": "Correct. Six zones lost (C, L, IC, I, M1, M2) gives ASPECTS 4.",
+       "hi": "सही। छह क्षेत्र प्रभावित (C, L, IC, I, M1, M2) से ASPECTS 4 बनता है।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "ASPECTS 0",
+       "hi": "ASPECTS 0"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Four cortical zones (M3 to M6) remain preserved.",
+       "hi": "चार क्षेत्र (M3 से M6) अभी सुरक्षित हैं।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "Cannot score without MRI",
+       "hi": "MRI के बिना स्कोर नहीं निकलता"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "ASPECTS is designed specifically for plain non-contrast CT.",
+       "hi": "ASPECTS खास सादे non-contrast CT के लिए बना है।"
+      }
+     }
+    ],
+    "aspects": 4
+   },
+   "steps": [
+    {
+     "id": "evt",
+     "budgetSec": 45,
+     "prompt": {
+      "en": "Age 69, mRS 0, 8.5 h, NIHSS 20, right M1, ASPECTS 4, no major swelling. Thrombectomy?",
+      "hi": "उम्र 69, mRS 0, 8.5 घंटे, NIHSS 20, दाईं M1, ASPECTS 4, बड़ी सूजन नहीं। Thrombectomy?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "en": "Refuse thrombectomy because ASPECTS is below 6",
+        "hi": "ASPECTS 6 से कम है इसलिए thrombectomy मना करें"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "Updated guidelines include large core ASPECTS 3 to 5 at 6 to 24 hours when under 80 with no major swelling.",
+        "hi": "नई गाइडलाइन के अनुसार 80 से कम उम्र और बड़ी सूजन न होने पर 6 से 24 घंटे में ASPECTS 3 से 5 भी योग्य हैं।"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "en": "Proceed to mechanical thrombectomy (skip clot drug)",
+        "hi": "Mechanical thrombectomy करें (थक्के की दवा नहीं)"
+       },
+       "correct": true,
+       "feedback": {
+        "en": "Correct. He meets every large-core 6 to 24 hour criterion: age under 80, no major swelling, mRS 0, NIHSS 6 or more, ASPECTS 3 to 5.",
+        "hi": "सही। वे बड़े core के 6 से 24 घंटे वाले सभी मानदंड पूरे करते हैं: उम्र 80 से कम, बड़ी सूजन नहीं, mRS 0, NIHSS 6 या ऊपर, ASPECTS 3 से 5।"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "en": "Give IV tenecteplase only and send to ward",
+        "hi": "केवल IV tenecteplase देकर वार्ड में भेजें"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "He is outside 4.5 hours and thrombectomy is available.",
+        "hi": "वे 4.5 घंटे से बाहर हैं और thrombectomy उपलब्ध है।"
+       }
+      }
+     ]
+    },
+    {
+     "id": "watch",
+     "budgetSec": 35,
+     "prompt": {
+      "en": "What complication needs close watch over the next 48 hours?",
+      "hi": "अगले 48 घंटे किस जटिलता पर कड़ी नज़र रखें?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "en": "Malignant MCA swelling (alert neurosurgery early if drowsiness rises)",
+        "hi": "खतरनाक MCA सूजन (उनींदापन बढ़े तो तुरंत neurosurgery बुलाएँ)"
+       },
+       "correct": true,
+       "feedback": {
+        "en": "Correct. Large core infarcts can swell sharply in the first 48 hours; early neurosurgical referral saves lives.",
+        "hi": "सही। बड़े core वाले infarct पहले 48 घंटे में तेज़ी से सूज सकते हैं; जल्दी सर्जरी सलाह जान बचाती है।"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "en": "Sudden hypoglycaemia from thrombectomy",
+        "hi": "Thrombectomy से अचानक कम शुगर"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "Brain swelling and bleeding into the infarct are the key risks to watch.",
+        "hi": "मुख्य खतरा दिमाग की सूजन और infarct में रक्तस्राव है।"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "en": "Routine steroid therapy to prevent swelling",
+        "hi": "सूजन रोकने के लिए नियमित steroid दें"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "Steroids do not prevent cytotoxic stroke swelling.",
+        "hi": "Steroid स्ट्रोक की सूजन नहीं रोकते।"
+       }
+      }
+     ]
+    }
+   ],
+   "dose": null,
+   "why": {
+    "en": "An old rule stopped thrombectomy below ASPECTS 6. Current guidance extends it to ASPECTS 3 to 5 up to 24 hours if the patient is under 80 with no major swelling, mRS 0 to 1 and NIHSS 6 or more.",
+    "hi": "पुराने नियम में ASPECTS 6 से नीचे thrombectomy रुक जाती थी। नई सलाह 80 से कम उम्र, बड़ी सूजन न होने, mRS 0 से 1 और NIHSS 6 या ऊपर में 24 घंटे तक ASPECTS 3 से 5 को शामिल करती है।"
+   },
+   "trap": {
+    "en": "Using the old ASPECTS 6 cut-off to deny thrombectomy to an eligible large-core patient under 80.",
+    "hi": "पुराने ASPECTS 6 नियम से 80 से कम उम्र के योग्य बड़े core मरीज़ को thrombectomy से मना कर देना।"
+   },
+   "lesson": "ner2-aspects",
+   "sources": [
+    {
+     "label": "AHA/ASA 2026 Acute Ischemic Stroke Guideline",
+     "url": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000513"
+    },
+    {
+     "label": "ASPECTS Study. Barber et al., Lancet 2000",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/10801174/"
+    }
+   ],
+   "review": "ai_drafted"
+  },
+  {
+   "id": "s-19",
+   "level": "mbbs",
+   "type": "bleed",
+   "sex": "f",
+   "age": 46,
+   "weightKg": 62,
+   "hook": {
+    "en": "Worst headache of her life in a second",
+    "hi": "एक सेकंड में जीवन का सबसे तेज़ सिरदर्द"
+   },
+   "story": {
+    "en": "While lifting a bucket of water she felt an instant explosion in the back of her head, vomited twice, and briefly fainted. Now she shields her eyes from light and her neck is stiff. Arrived 160 minutes later.",
+    "hi": "पानी की बाल्टी उठाते हुए अचानक सिर के पीछे धमाके जैसा दर्द हुआ, दो बार उल्टी आई और पल भर को बेहोश हो गईं। अब रोशनी से आँखें बचा रही हैं और गर्दन अकड़ी है। 160 मिनट बाद पहुँचीं।"
+   },
+   "side": "mid",
+   "place": {
+    "en": "Subarachnoid space (basal cisterns)",
+    "hi": "Subarachnoid जगह (basal cisterns)"
+   },
+   "clock": {
+    "lkwMin": 160,
+    "wake": false,
+    "note": {
+     "en": "Instant onset 160 minutes ago.",
+     "hi": "160 मिनट पहले पल भर में शुरू।"
+    }
+   },
+   "vitals": {
+    "sbp": 184,
+    "dbp": 102,
+    "hr": 96,
+    "spo2": 98,
+    "glucose": 116,
+    "temp": 37.1
+   },
+   "history": [
+    {
+     "en": "No prior headaches; smoker",
+     "hi": "पहले सिरदर्द नहीं रहता था; धूम्रपान"
+    },
+    {
+     "en": "Brief loss of consciousness at onset",
+     "hi": "शुरुआत में पल भर के लिए बेहोशी"
+    },
+    {
+     "en": "No trauma, no blood thinners",
+     "hi": "कोई चोट या खून पतला करने की दवा नहीं"
+    }
+   ],
+   "nihss": {
+    "loc": 1,
+    "locq": 1,
+    "locc": 0,
+    "gaze": 0,
+    "vis": 0,
+    "face": 0,
+    "larm": 0,
+    "rarm": 0,
+    "lleg": 0,
+    "rleg": 0,
+    "ataxia": 0,
+    "sens": 0,
+    "lang": 0,
+    "dys": 0,
+    "ext": 0,
+    "total": 2
+   },
+   "gazeTo": null,
+   "ct": {
+    "scan": null,
+    "report": {
+     "en": "Diffuse hyperdensity filling the suprasellar cistern, interpeduncular fossa and both Sylvian fissures. No focal parenchymal clot. Ventricles mildly prominent.",
+     "hi": "Suprasellar cistern, interpeduncular fossa और दोनों Sylvian fissures में फैली हुई सफ़ेदी। दिमाग के ऊतक में अलग थक्का नहीं। Ventricles हल्के बड़े।"
+    },
+    "q": {
+     "en": "What does this CT show?",
+     "hi": "यह CT क्या दिखाता है?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "Basal ganglia haemorrhage",
+       "hi": "Basal ganglia रक्तस्राव"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "The blood outlines the CSF spaces, not the deep nuclei.",
+       "hi": "खून CSF की जगहों में फैला है, गहरे nuclei में नहीं।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "Migraine aura with normal scan",
+       "hi": "सामान्य scan के साथ माइग्रेन"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Bright blood clearly fills the basal cisterns and Sylvian fissures.",
+       "hi": "Basal cisterns और Sylvian fissures में चमकीला खून साफ़ दिख रहा है।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "Subdural haematoma",
+       "hi": "Subdural रक्तस्राव"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "There is no crescent along the inner table of the skull.",
+       "hi": "खोपड़ी की भीतरी दीवार के साथ कोई अर्धचंद्र नहीं है।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "Subarachnoid haemorrhage",
+       "hi": "Subarachnoid रक्तस्राव"
+      },
+      "correct": true,
+      "feedback": {
+       "en": "Correct. Star-shaped blood in the basal cisterns and Sylvian fissures is the hallmark of aneurysmal subarachnoid haemorrhage.",
+       "hi": "सही। Basal cisterns और Sylvian fissures में तारे जैसा खून aneurysmal SAH की पहचान है।"
+      }
+     }
+    ],
+    "aspects": null
+   },
+   "steps": [
+    {
+     "id": "next",
+     "budgetSec": 35,
+     "prompt": {
+      "en": "CT confirms subarachnoid haemorrhage. Most urgent imaging and transfer step?",
+      "hi": "CT में subarachnoid रक्तस्राव पक्का। सबसे ज़रूरी जाँच और रेफ़र कदम?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "en": "Give a clot drug for suspected vasospasm",
+        "hi": "Vasospasm के शक में थक्के की दवा दें"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "Clot drugs are fatal in active haemorrhage.",
+        "hi": "सक्रिय रक्तस्राव में थक्के की दवा जानलेवा है।"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "en": "CT angiography to find the aneurysm and early transfer to neurosurgery/neurointervention",
+        "hi": "Aneurysm खोजने के लिए CT angiography और तुरंत neurosurgery केंद्र रेफ़र"
+       },
+       "correct": true,
+       "feedback": {
+        "en": "Correct. Securing the ruptured aneurysm early (ideally within 24 hours) prevents devastating rebleeding.",
+        "hi": "सही। फटे aneurysm को जल्दी बंद करना (आदर्श रूप से 24 घंटे में) दोबारा रक्तस्राव रोकता है।"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "en": "Treat headache and repeat CT in 48 hours",
+        "hi": "सिरदर्द की दवा देकर 48 घंटे बाद CT दोहराएँ"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "Unsecured aneurysms rebleed with high mortality.",
+        "hi": "असुरक्षित aneurysm दोबारा फटने पर भारी मृत्यु दर होती है।"
+       }
+      }
+     ]
+    },
+    {
+     "id": "ward",
+     "budgetSec": 35,
+     "prompt": {
+      "en": "Before the aneurysm is secured, which blood pressure approach is right?",
+      "hi": "Aneurysm बंद होने से पहले BP के लिए कौन सा तरीका सही है?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "en": "Drop systolic rapidly to 110 mmHg with repeated boluses",
+        "hi": "बार-बार bolus देकर ऊपर का BP तुरंत 110 mmHg तक गिराएँ"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "Steep drops cause ischaemia before the aneurysm is secured.",
+        "hi": "अचानक बड़ी गिरावट aneurysm बंद होने से पहले दिमाग में खून घटाती है।"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "en": "Control severe rises gently and avoid low BP and big swings",
+        "hi": "बहुत ऊँचे BP को धीरे रोकें, कम BP और बड़े उतार-चढ़ाव से बचें"
+       },
+       "correct": true,
+       "feedback": {
+        "en": "Correct. Avoid severe hypertension, hypotension and wild BP swings before securing. Watch for delayed cerebral ischaemia on days 4 to 14.",
+        "hi": "सही। बंद होने से पहले बहुत ऊँचे BP, कम BP और तेज़ उतार-चढ़ाव से बचें। दिन 4 से 14 में delayed ischaemia देखें।"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "en": "Allow BP to climb unchecked above 220/120 mmHg",
+        "hi": "BP को बिना रोके 220/120 mmHg से ऊपर जाने दें"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "Severe hypertension raises the risk of early rebleeding before coiling or clipping.",
+        "hi": "बहुत ऊँचा BP coiling या clipping से पहले दोबारा रक्तस्राव का खतरा बढ़ाता है।"
+       }
+      }
+     ]
+    }
+   ],
+   "dose": null,
+   "why": {
+    "en": "An instant thunderclap headache peaking in seconds with vomiting, brief collapse and stiff neck is aneurysmal subarachnoid haemorrhage until proven otherwise. CT finds the blood, CTA finds the aneurysm, and urgent transfer gets it secured within 24 hours.",
+    "hi": "पल भर में फटा सबसे तेज़ सिरदर्द, उल्टी, हल्की बेहोशी और गर्दन की अकड़न तब तक aneurysmal SAH है जब तक नकार न दिया जाए। CT खून दिखाता है, CTA aneurysm खोजता है और जल्दी रेफ़र से 24 घंटे में इसे बंद कराया जाता है।"
+   },
+   "trap": {
+    "en": "Calling a thunderclap headache 'severe migraine' or 'cervical spasm', or missing that a normal CT after 6 hours needs a lumbar puncture.",
+    "hi": "धमाके जैसे सिरदर्द को माइग्रेन मान लेना, या यह भूल जाना कि 6 घंटे बाद सामान्य CT में LP ज़रूरी है।"
+   },
+   "lesson": "ne2-ct-first",
+   "sources": [
+    {
+     "label": "AHA/ASA 2023 Aneurysmal Subarachnoid Hemorrhage Guideline",
+     "url": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000436"
+    },
+    {
+     "label": "Subarachnoid Hemorrhage. StatPearls, NCBI Bookshelf",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK441958/"
+    }
+   ],
+   "review": "ai_drafted"
+  },
+  {
+   "id": "s-20",
+   "level": "resident",
+   "type": "clot",
+   "sex": "f",
+   "age": 56,
+   "weightKg": 64,
+   "hook": {
+    "en": "Sudden vertigo, hoarse voice, cannot stand",
+    "hi": "अचानक चक्कर, बैठी आवाज़, खड़ी नहीं हो पा रहीं"
+   },
+   "story": {
+    "en": "Two hours ago while hanging clothes she had sudden spinning vertigo, repeated vomiting, a hoarse voice and choking on water. Her left arm misses the nose and she falls to the left when seated. Power is full in all limbs.",
+    "hi": "दो घंटे पहले कपड़े सुखाते समय अचानक तेज़ चक्कर, बार-बार उल्टी, आवाज़ बैठना और पानी पर खाँसी आने लगी। बायाँ हाथ नाक से चूकता है और बैठने पर बाईं ओर गिरती हैं। सभी अंगों में ताकत पूरी है।"
+   },
+   "side": "L",
+   "place": {
+    "en": "Left posterior inferior cerebellar artery (PICA / lateral medulla)",
+    "hi": "बाईं PICA (lateral medulla और cerebellum)"
+   },
+   "clock": {
+    "lkwMin": 120,
+    "wake": false,
+    "note": {
+     "en": "Witnessed 120 minutes before arrival.",
+     "hi": "आने से 120 मिनट पहले देखा गया।"
+    }
+   },
+   "vitals": {
+    "sbp": 164,
+    "dbp": 92,
+    "hr": 88,
+    "spo2": 97,
+    "glucose": 112,
+    "temp": 36.8
+   },
+   "history": [
+    {
+     "en": "Hypertension, neck pain yesterday after turning sharply",
+     "hi": "हाई BP, कल तेज़ी से गर्दन मुड़ने के बाद दर्द"
+    },
+    {
+     "en": "No blood thinners or recent surgery",
+     "hi": "कोई खून पतला करने की दवा या हाल की सर्जरी नहीं"
+    },
+    {
+     "en": "Pre-stroke mRS 0",
+     "hi": "पहले से mRS 0"
+    }
+   ],
+   "nihss": {
+    "loc": 0,
+    "locq": 0,
+    "locc": 0,
+    "gaze": 0,
+    "vis": 0,
+    "face": 0,
+    "larm": 0,
+    "rarm": 0,
+    "lleg": 0,
+    "rleg": 0,
+    "ataxia": 2,
+    "sens": 1,
+    "lang": 0,
+    "dys": 1,
+    "ext": 0,
+    "total": 4
+   },
+   "gazeTo": null,
+   "ct": {
+    "scan": null,
+    "report": {
+     "en": "No intracranial haemorrhage. Posterior fossa shows no acute clear hypodensity on plain CT. Fourth ventricle midline and open. CTA requested to assess the vertebral arteries for dissection or occlusion.",
+     "hi": "कोई रक्तस्राव नहीं। सादे CT पर पिछले fossa में कोई स्पष्ट ताज़ा कालापन नहीं। चौथा ventricle बीच में और खुला। Vertebral नस में dissection या रुकावट देखने के लिए CTA माँगा गया।"
+    },
+    "q": {
+     "en": "Why is plain CT often normal here?",
+     "hi": "यहाँ सादा CT अक्सर सामान्य क्यों दिखता है?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "Posterior fossa bone artefact and early ischaemia hide PICA strokes on plain CT",
+       "hi": "हड्डी की परछाई और शुरुआती बदलाव से सादे CT पर PICA स्ट्रोक छिप जाता है"
+      },
+      "correct": true,
+      "feedback": {
+       "en": "Correct. A normal plain CT never rules out brainstem or cerebellar ischaemia. MRI DWI and CTA are far better.",
+       "hi": "सही। सामान्य सादा CT brainstem या cerebellar स्ट्रोक को बाहर नहीं करता। MRI DWI और CTA कहीं बेहतर हैं।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "Because vertigo is always an inner ear problem",
+       "hi": "क्योंकि चक्कर हमेशा कान की बीमारी है"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Hoarseness, choking, ataxia and inability to sit point straight to the brainstem/cerebellum.",
+       "hi": "बैठी आवाज़, पानी पर खाँसी, ataxia और बैठ न पाना सीधा brainstem या cerebellum दिखाते हैं।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "Because NIHSS is 4, no clot exists",
+       "hi": "NIHSS 4 है इसलिए कोई थक्का नहीं"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Posterior strokes routinely score low on NIHSS despite severe swallowing and balance disability.",
+       "hi": "निगलने और संतुलन की गंभीर कमी होने पर भी पिछले हिस्से के स्ट्रोक में NIHSS कम रहता है।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "Because it must be a brain bleed",
+       "hi": "क्योंकि यह पक्का रक्तस्राव है"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Plain CT easily detects acute haemorrhage, and none is present here.",
+       "hi": "सादा CT ताज़ा रक्तस्राव आसानी से पकड़ता है, जो यहाँ नहीं है।"
+      }
+     }
+    ],
+    "aspects": null
+   },
+   "steps": [
+    {
+     "id": "ivt",
+     "budgetSec": 45,
+     "prompt": {
+      "en": "2 hours since onset, BP 164/92, no bleed, choking and unable to sit or walk. Weight 64 kg. Action?",
+      "hi": "शुरुआत से 2 घंटे, BP 164/92, खून नहीं, खाँसी और खड़ी नहीं हो पा रहीं। वज़न 64 kg। कदम?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "en": "Send home with vertigo tablets",
+        "hi": "चक्कर की गोली देकर घर भेज दें"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "Brainstem/cerebellar strokes can swell, obstruct CSF or cause fatal aspiration.",
+        "hi": "Brainstem या cerebellar स्ट्रोक सूज सकते हैं, CSF रोक सकते हैं या जानलेवा aspiration कर सकते हैं।"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "en": "Give IV tenecteplase 16 mg bolus (keep nil by mouth; exclude aortic arch dissection first)",
+        "hi": "IV tenecteplase 16 mg bolus दें (मुँह से कुछ न दें; पहले aortic arch dissection बाहर करें)"
+       },
+       "correct": true,
+       "feedback": {
+        "en": "Correct. Inability to swallow and stand is clearly disabling inside 4.5 hours. Check pulses and chest/neck pain to exclude aortic dissection before giving the clot drug. Neck pain after a sharp turn makes a neck artery dissection likely. By itself that does not rule out the clot drug within 4.5 hours. Aortic dissection does.",
+        "hi": "सही। निगलने और खड़े होने में असमर्थता 4.5 घंटे में गंभीर कमी है। दवा से पहले नाड़ी और सीने/गर्दन का दर्द देखकर aortic dissection बाहर करें। गर्दन तेज़ी से घुमाने के बाद का दर्द गर्दन की धमनी के dissection की ओर इशारा करता है। केवल इससे 4.5 घंटे के अंदर clot की दवा मना नहीं होती। Aortic dissection में मना है।"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "en": "Skip the clot drug because limb power is 5/5",
+        "hi": "हाथ-पैर की ताकत पूरी है इसलिए दवा छोड़ दें"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "Dysphagia, ataxia and inability to stand are disabling even with full power.",
+        "hi": "पूरी ताकत के बावजूद निगलने में दिक़्क़त, ataxia और खड़े न हो पाना गंभीर कमी है।"
+       }
+      }
+     ]
+    },
+    {
+     "id": "watch",
+     "budgetSec": 35,
+     "prompt": {
+      "en": "What complication over the next 2 to 4 days needs neurosurgical readiness?",
+      "hi": "अगले 2 से 4 दिन किस जटिलता के लिए neurosurgery तैयार रखें?"
+     },
+     "options": [
+      {
+       "id": "a",
+       "text": {
+        "en": "Cerebellar swelling compressing the brainstem or causing hydrocephalus",
+        "hi": "Cerebellar सूजन से brainstem दबाव या hydrocephalus"
+       },
+       "correct": true,
+       "feedback": {
+        "en": "Correct. Large cerebellar infarcts peak in swelling on days 2 to 4 and may need urgent decompression.",
+        "hi": "सही। बड़े cerebellar infarct की सूजन दिन 2 से 4 पर चरम पर होती है और तुरंत सर्जरी मांग सकती है।"
+       }
+      },
+      {
+       "id": "b",
+       "text": {
+        "en": "Routine seizure prophylaxis for 7 days",
+        "hi": "7 दिन नियमित दौरे की दवा"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "Seizure prophylaxis is not indicated in cerebellar infarction.",
+        "hi": "Cerebellar infarct में नियमित दौरे की दवा नहीं दी जाती।"
+       }
+      },
+      {
+       "id": "c",
+       "text": {
+        "en": "Give water by mouth to test her cough",
+        "hi": "खाँसी देखने के लिए मुँह से पानी दें"
+       },
+       "correct": false,
+       "feedback": {
+        "en": "Never give water to a choking patient before a formal swallow screen.",
+        "hi": "औपचारिक निगलने की जाँच से पहले खाँसते मरीज़ को पानी न दें।"
+       }
+      }
+     ]
+    }
+   ],
+   "dose": {
+    "drug": "tenecteplase",
+    "mg": 16
+   },
+   "why": {
+    "en": "Full limb power and a low NIHSS hide dangerous PICA and lateral medullary strokes. Hoarseness, choking, ipsilateral ataxia and inability to sit upright separate brainstem/cerebellar stroke from an inner-ear illness.",
+    "hi": "पूरी ताकत और कम NIHSS खतरनाक PICA व lateral medulla स्ट्रोक को छिपा सकते हैं। बैठी आवाज़, खाँसी, उसी ओर ataxia और न बैठ पाना इसे कान की बीमारी से अलग करते हैं।"
+   },
+   "trap": {
+    "en": "Sending a patient with vertigo home because limb power is 5/5 and plain CT is normal, or forgetting to check for aortic arch dissection when neck pain precedes stroke.",
+    "hi": "ताकत पूरी और सादा CT सामान्य देखकर चक्कर वाले मरीज़ को घर भेज देना, या गर्दन दर्द के साथ aortic dissection न सोचना।"
+   },
+   "lesson": "ner2-posterior",
+   "sources": [
+    {
+     "label": "AHA/ASA 2026 Acute Ischemic Stroke Guideline",
+     "url": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000513"
+    },
+    {
+     "label": "Vertebrobasilar Stroke. StatPearls, NCBI Bookshelf",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK556084/"
+    }
+   ],
+   "review": "ai_drafted"
+  }
+ ]
+}

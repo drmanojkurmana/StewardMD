@@ -1,6 +1,7 @@
 {
   "id": "alzheimers_disease",
   "name": "Alzheimer's Disease",
+  "hyTerms": ["neuritic plaques","amyloid beta","neurofibrillary tangles","hyperphosphorylated tau","amyloid angiopathy","amyloid precursor protein","nucleus basalis of Meynert","acetylcholine","PSEN-1","ApoE epsilon4","mild cognitive impairment","posterior cortical atrophy","logopenic progressive aphasia","amyloid PET","p-Tau217","lecanemab","donanemab","amyloid-related imaging abnormalities","ARIA-E","ARIA-H","donepezil","rivastigmine","galantamine","memantine","aspiration"],
   "system": "Neurology",
   "class": "non_infective",
   "chapter": 442,
@@ -92,13 +93,17 @@
       "Van Dyck CH et al: Lecanemab in early Alzheimer's disease. N Engl J Med 388:9, 2023",
       "Sims JR et al: Donanemab in early symptomatic Alzheimer disease: The TRAILBLAZER-ALZ 2 randomized clinical trial. JAMA 330:512, 2023",
       "Belloy ME et al: A quarter century of APOE and Alzheimer's disease. Neuron 101:820, 2019",
-      "Andrews SJ et al: Interpretation of risk loci from genome-wide association studies of Alzheimer's disease. Lancet Neurol 19:326, 2020"
+      "Andrews SJ et al: Interpretation of risk loci from genome-wide association studies of Alzheimer's disease. Lancet Neurol 19:326, 2020",
+      "FDA: Clearance of the first blood test used in diagnosing Alzheimer disease (Lumipulse G pTau217/beta-amyloid 1-42 plasma ratio), May 2025",
+      "FDA: Kisunla (donanemab-azbt) label update with modified titration, July 2025 (TRAILBLAZER-ALZ 6)",
+      "FDA: Leqembi Iqlik (lecanemab-irmb) subcutaneous maintenance approval, August 2025, and initiation dosing approval, July 2026"
     ],
     "crossLinks": [],
     "management": [
       "Offer a cholinesterase inhibitor such as donepezil, rivastigmine or galantamine in mild-to-moderate disease to modestly improve cognition and function",
+      "Confirm amyloid pathology before anti-amyloid therapy with amyloid PET, CSF biomarkers or, in specialist care, an FDA-cleared plasma pTau217/amyloid-beta 1-42 ratio test (cleared May 2025 for adults 55 and over with symptoms), which is not a screening test and is read with the clinical picture",
       "Add or switch to the NMDA-receptor antagonist memantine in moderate-to-severe disease",
-      "Consider anti-amyloid monoclonal antibodies such as lecanemab or donanemab in early biomarker-confirmed disease, with MRI monitoring for amyloid-related imaging abnormalities",
+      "Consider anti-amyloid monoclonal antibodies such as lecanemab or donanemab in early biomarker-confirmed disease (mild cognitive impairment or mild dementia), after APOE testing and baseline MRI, with scheduled MRI monitoring for amyloid-related imaging abnormalities; donanemab now starts with a slower titration that lowered ARIA-E by about 41% at 24 weeks (TRAILBLAZER-ALZ 6, FDA label July 2025), and lecanemab can be given as a weekly subcutaneous autoinjector (maintenance from August 2025, initiation from July 2026)",
       "Manage neuropsychiatric symptoms first with non-pharmacological strategies, reserving cautious antidepressant or antipsychotic use for refractory agitation or psychosis",
       "Treat vascular risk factors and review medication to minimise anticholinergic and sedative burden",
       "Provide cognitive stimulation, structured routines, carer education and support, and timely advance care planning",
@@ -136,6 +141,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of alzheimer's disease."
+    },
+    {
+      "id": "alzheimers_disease-alzheimer-s-disease-ad-total-management-nia-aa-2024-aan-nice",
+      "title": "Alzheimer's Disease (AD) Total Management (NIA-AA 2024 / AAN / NICE)",
+      "page": "/kb/pathways/alzheimer-s-disease-ad-total-management-nia-aa-2024-aan-nice.html"
     }
   ],
   "tables": [
@@ -189,16 +199,6 @@
       "label": "Merck Manual Professional, Alzheimer Disease",
       "url": "https://www.merckmanuals.com/professional/neurologic-disorders/delirium-and-dementia/alzheimer-disease",
       "kind": "web"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 371-4",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c4",
-      "label": "Tables PDF, Table 26-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -451,7 +451,7 @@
           "cite": "c1"
         }
       ],
-      "footnote": "Tables PDF Table 371-4 compares AD, FTD, DLB, CJD and vascular dementia by first symptom, mental status, neuropsychiatry, neurology and imaging; its cell text is not in the inventory, so features here come from Harrison text."
+      "footnote": "Harrison Table 371-4 compares AD, FTD, DLB, CJD and vascular dementia by first symptom, mental status, neuropsychiatry, neurology and imaging; its cell text is not in the inventory, so features here come from Harrison text."
     },
     {
       "id": "alzheimers_disease-treatment",
@@ -572,7 +572,7 @@
           "cite": "c1"
         }
       ],
-      "footnote": "Harrison cites about 22 to 27% slowing for anti-amyloid antibodies; Merck gives 27% (lecanemab) and 35% (donanemab) on different scales. No drug doses were stated in the sources opened."
+      "footnote": "Harrison cites about 22 to 27% slowing for anti-amyloid antibodies; Merck gives 27% (lecanemab) and 35% (donanemab) on different scales. No drug doses were stated in the references opened."
     },
     {
       "id": "alzheimers_disease-ddx-2",
@@ -927,11 +927,29 @@
     {
       "id": "alzheimers-disease-fig1",
       "type": "image",
-      "title": "AD PET Biomarkers",
+      "title": "Brain PET Scans",
       "src": "v1/kb/media/alzheimers-disease-fig1.webp",
-      "alt": "Multi-panel brain PET scans illustrating amyloid and tau pathology in Alzheimer's disease compared to normal, used for diagnosis and staging.",
-      "caption": "Amyloid and tau PET scans for AD diagnosis and staging. Image: Health and Human Services Department, National Institutes of Health, N, CC0/PD, Wikimedia Commons.",
+      "alt": "Two axial brain PET scans. Left: normal brain with widespread metabolic activity. Right: Alzheimer's brain with reduced cortical metabolism.",
+      "caption": "Axial brain PET scans showing normal versus Alzheimer's disease metabolic patterns. Image: Health and Human Services Department, National Institutes of Health, N, CC0/PD, Wikimedia Commons.",
       "ar": 1.7492
+    },
+    {
+      "id": "alzheimers-disease-fig2",
+      "type": "image",
+      "title": "Alzheimers Disease Neuropathology",
+      "src": "v1/kb/media/alzheimers-disease-fig2.webp",
+      "alt": "Diagram contrasting normal and Alzheimer brains with hippocampal atrophy and ventricular enlargement, accompanied by molecular views of amyloid precursor protein cleavage, amyloid-beta plaque deposition, and neurofibrillary tangles.",
+      "caption": "Illustration comparing cortical atrophy and showing extracellular amyloid plaques with neurofibrillary tangles. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "alzheimers-disease-fig3",
+      "type": "image",
+      "title": "Alzheimer Hippocampal Atrophy MRI",
+      "src": "v1/kb/media/alzheimers-disease-fig3.webp",
+      "alt": "Coronal brain MRI with inset of normal hippocampus, arrows marking bilateral hippocampal atrophy, enlarged temporal horns and temporoparietal cortical volume loss.",
+      "caption": "Coronal MRI showing hippocampal atrophy and temporoparietal volume loss. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

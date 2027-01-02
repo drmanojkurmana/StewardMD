@@ -1,0 +1,274 @@
+{
+  "id": "primary_hypertension",
+  "name": "Essential hypertension (primary hypertension)",
+  "hyTerms": [
+    "Ambulatory or validated home monitoring",
+    "Renin and aldosterone",
+    "Thyroid function and cortisol",
+    "24-hour urinary metanephrines and catecholamines",
+    "Assessment for organ damage",
+    "White-coat hypertension",
+    "Primary aldosteronism",
+    "Fibromuscular dysplasia",
+    "Obstructive sleep apnoea",
+    "Drug-induced hypertension",
+    "Lifestyle measures",
+    "First-line drug classes",
+    "Two-drug single pill",
+    "Three-drug combination"
+  ],
+  "aliases": [
+    "hypertension",
+    "essential hypertension",
+    "primary hypertension",
+    "systemic hypertension",
+    "high blood pressure",
+    "arterial hypertension",
+    "HTN"
+  ],
+  "class": "non_infective",
+  "system": "Cardiovascular",
+  "specialty": "Internal Medicine / Cardiology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Advances in Hypertension Management: Insights from the Latest European Guidelines. Journal of Cardiovascular Development and Disease, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "European guidelines define hypertension as an office reading of 140/90 mmHg or more; the 2017 American guideline uses 130/80 mmHg or more",
+      "The 2024 European guideline adds a category of elevated blood pressure, 120 to 139 systolic or 70 to 89 diastolic",
+      "Most treated adults should aim for a systolic pressure of 120 to 129 mmHg if they tolerate it; frail patients need an individual target, as low as reasonably achievable",
+      "Confirm the diagnosis outside the clinic: white-coat hypertension affects about 15 to 25 percent and masked hypertension 10 to 20 percent",
+      "Most patients need two drugs, preferably in one pill",
+      "Look for a secondary cause in the young, when onset is rapid, or when pressure stays high on treatment"
+    ],
+    "pathophysiology": "Primary hypertension has no single identifiable cause. It becomes more common with age and affects an estimated 30 to 45 percent of European adults. Secondary causes such as primary aldosteronism, fibromuscular dysplasia, sleep apnoea and medicines must be separated from it, because their treatment differs.",
+    "additionalDifferentials": [
+      "White-coat hypertension: High in clinic, normal outside it",
+      "Primary aldosteronism: Abnormal renin and aldosterone pattern",
+      "Fibromuscular dysplasia",
+      "Obstructive sleep apnoea",
+      "Drug-induced hypertension: Includes oestrogen-progestogen contraceptives"
+    ],
+    "additionalInvestigations": [
+      "Ambulatory or validated home monitoring: Confirms sustained hypertension and detects white-coat and masked patterns",
+      "Renin and aldosterone: Screens for primary aldosteronism",
+      "Thyroid function and cortisol: When a secondary endocrine cause is suspected",
+      "24-hour urinary metanephrines and catecholamines: When phaeochromocytoma is suspected",
+      "Assessment for organ damage: Recommended in adults under 40 with high cardiovascular risk"
+    ],
+    "redFlags": [
+      "Very high pressure with headache, confusion, visual loss, chest pain or breathlessness: assess for hypertensive emergency",
+      "Hypertension in pregnancy",
+      "Rapid onset in a young person",
+      "Pressure uncontrolled on three drugs that include a diuretic"
+    ],
+    "prognosis": "Risk rises with the level of pressure and falls with treatment. True resistant hypertension is now thought to affect about 5 percent of patients.",
+    "pitfalls": [
+      "Diagnosing from a single clinic reading",
+      "Using age alone, rather than frailty, to relax the target",
+      "Adding drugs before checking adherence and out-of-office readings",
+      "Combining an ACE inhibitor with an angiotensin receptor blocker: the first-line choice is one or the other"
+    ],
+    "management": [
+      "Lifestyle measures: Less sodium, adequate potassium and regular exercise, alongside drugs at every stage",
+      "First-line drug classes: ACE inhibitor or angiotensin receptor blocker, dihydropyridine calcium channel blocker, thiazide or thiazide-like diuretic",
+      "Two-drug single pill: Usual starting treatment",
+      "Three-drug combination: If the target is not reached",
+      "Beta-blocker: For angina, heart failure, after infarction or another specific reason",
+      "Renal denervation: Only in selected resistant hypertension at experienced centres; not first line and not when eGFR is below 40"
+    ],
+    "references": [
+      "Advances in Hypertension Management: Insights from the Latest European Guidelines. Journal of Cardiovascular Development and Disease, 2025. https://pmc.ncbi.nlm.nih.gov/articles/PMC12027560/",
+      "European Society of Cardiology press release on the 2024 ESC hypertension guidelines. https://www.escardio.org/news/press/press-releases/New-ESC-Hypertension-Guidelines-recommend-intensified-BP-targets-and-introduce-a-novel-elevated-blood-pressure-category-to-better-identify-people-at-risk-for-heart-attack-and-stroke/"
+    ],
+    "crossLinks": [
+      "htn_emergency",
+      "fibromuscular_dysplasia",
+      "pheo",
+      "renal_artery_stenosis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Advances in Hypertension Management: Insights from the Latest European Guidelines. Journal of Cardiovascular Development and Disease, 2025",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12027560/"
+    },
+    {
+      "id": "c2",
+      "label": "European Society of Cardiology press release on the 2024 ESC hypertension guidelines",
+      "kind": "web",
+      "url": "https://www.escardio.org/news/press/press-releases/New-ESC-Hypertension-Guidelines-recommend-intensified-BP-targets-and-introduce-a-novel-elevated-blood-pressure-category-to-better-identify-people-at-risk-for-heart-attack-and-stroke/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "primary_hypertension-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Ambulatory or validated home monitoring",
+          "cells": [
+            {
+              "text": "Confirms sustained hypertension and detects white-coat and masked patterns"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Renin and aldosterone",
+          "cells": [
+            {
+              "text": "Screens for primary aldosteronism"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Thyroid function and cortisol",
+          "cells": [
+            {
+              "text": "When a secondary endocrine cause is suspected"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "24-hour urinary metanephrines and catecholamines",
+          "cells": [
+            {
+              "text": "When phaeochromocytoma is suspected"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Assessment for organ damage",
+          "cells": [
+            {
+              "text": "Recommended in adults under 40 with high cardiovascular risk"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "primary_hypertension-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "White-coat hypertension",
+          "cells": [
+            {
+              "text": "High in clinic, normal outside it"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Primary aldosteronism",
+          "cells": [
+            {
+              "text": "Abnormal renin and aldosterone pattern"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Drug-induced hypertension",
+          "cells": [
+            {
+              "text": "Includes oestrogen-progestogen contraceptives"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "primary_hypertension-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Lifestyle measures",
+          "cells": [
+            {
+              "text": "Less sodium, adequate potassium and regular exercise, alongside drugs at every stage"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "First-line drug classes",
+          "cells": [
+            {
+              "text": "ACE inhibitor or angiotensin receptor blocker, dihydropyridine calcium channel blocker, thiazide or thiazide-like diuretic"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Two-drug single pill",
+          "cells": [
+            {
+              "text": "Usual starting treatment"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Three-drug combination",
+          "cells": [
+            {
+              "text": "If the target is not reached"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Beta-blocker",
+          "cells": [
+            {
+              "text": "For angina, heart failure, after infarction or another specific reason"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Renal denervation",
+          "cells": [
+            {
+              "text": "Only in selected resistant hypertension at experienced centres; not first line and not when eGFR is below 40"
+            }
+          ],
+          "cite": "c2"
+        }
+      ]
+    }
+  ]
+}

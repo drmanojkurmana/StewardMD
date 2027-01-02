@@ -1,6 +1,7 @@
 {
   "id": "enteropathy_associated_t_cell_lymphoma",
   "name": "Enteropathy-associated T-cell lymphoma",
+  "hyTerms": ["intraepithelial T-lymphocytes","coeliac disease","refractory coeliac disease type II","JAK-STAT signalling pathway","CD103","CD3","CD30","villous atrophy","crypt hyperplasia","monomorphic epitheliotropic intestinal T-cell lymphoma","HLA-DQ2/DQ8","jejunum","bowel perforation","malabsorptive symptoms","gluten-free diet","T-cell receptor clonality analysis","Video capsule endoscopy","PET for staging","Bone marrow examination","anthracycline-based chemotherapy","autologous stem cell transplantation","CHOP-type combination chemotherapy","hypoalbuminaemia","multifocal","ulceration"],
   "aliases": [
     "EATL",
     "type I enteropathy-associated T-cell lymphoma",
@@ -115,6 +116,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of enteropathy-associated t-cell lymphoma."
+    },
+    {
+      "id": "enteropathy_associated_t_cell_lymphoma-enteropathy-associated-t-cell-lymphoma-eatl-total-management-nccn-2026",
+      "title": "Enteropathy-Associated T-Cell Lymphoma (EATL) Total Management (NCCN 2026)",
+      "page": "/kb/pathways/enteropathy-associated-t-cell-lymphoma-eatl-total-management-nccn-2026.html"
     }
   ],
   "tables": [
@@ -162,11 +168,6 @@
       "id": "c1",
       "label": "WHO Classification of Haematolymphoid Tumours",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 294-6",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -775,6 +776,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "enteropathy-associated-t-cell-lymphoma-fig1",
+      "type": "image",
+      "title": "EATL: Histology & Pathology",
+      "src": "v1/kb/media/enteropathy-associated-t-cell-lymphoma-fig1.webp",
+      "alt": "Composite image showing EATL histology (villous atrophy, abnormal IELs) and gross pathology (multifocal jejunal ulcers).",
+      "caption": "Histology and gross pathology of EATL. Illustration: StewardMD original.",
+      "ar": 1.8349
     }
   ]
 }

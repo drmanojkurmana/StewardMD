@@ -1,6 +1,7 @@
 {
   "id": "accommodative_esotropia",
   "name": "accommodative esotropia",
+  "hyTerms": ["hypermetropic","AC/A","fusional divergence","refractive accommodative esotropia","amblyopia","convergent squint","high AC/A","cycloplegic refraction","bifocals","antimuscarinic","penalisation","partially accommodative esotropia","sixth nerve palsy","retinoblastoma","cataract","cyclopentolate","atropine","Stereoacuity","Infantile (congenital) esotropia","Duane retraction syndrome type I","Strabismus surgery"],
   "aliases": [
     "refractive accommodative esotropia",
     "accommodative convergent squint"
@@ -113,6 +114,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of accommodative esotropia."
+    },
+    {
+      "id": "accommodative_esotropia-accommodative-esotropia-total-management-aao-ppp-aapos-rcophth",
+      "title": "Accommodative Esotropia Total Management (AAO PPP / AAPOS / RCOphth)",
+      "page": "/kb/pathways/accommodative-esotropia-total-management-aao-ppp-aapos-rcophth.html"
     }
   ],
   "tables": [
@@ -488,6 +494,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "accommodative-esotropia-fig1",
+      "type": "image",
+      "title": "Accommodative Esotropia Correction Mechanism",
+      "src": "v1/kb/media/accommodative-esotropia-fig1.webp",
+      "alt": "Anatomical diagrams of paired eyes showing hyperopia leading to inward eye deviation from excessive accommodation, and correction to orthophoric alignment using convex spectacle lenses.",
+      "caption": "Diagram illustrating hyperopic eye esotropia and realignment following convex lens correction. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

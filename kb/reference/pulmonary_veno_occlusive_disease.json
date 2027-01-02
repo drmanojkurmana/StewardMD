@@ -1,6 +1,7 @@
 {
   "id": "pulmonary_veno_occlusive_disease",
   "name": "Pulmonary veno-occlusive disease",
+  "hyTerms": ["fibrotic obstruction","pulmonary venules","capillary proliferation","EIF2AK4","interstitial oedema","capillary congestion","pulmonary artery wedge pressure","pre-capillary","acute pulmonary oedema","pulmonary hypertension","idiopathic pulmonary arterial hypertension","right heart failure","Right heart catheterisation","high-resolution CT triad","smooth interlobular septal thickening","Kerley lines","centrilobular ground-glass opacity","mediastinal lymphadenopathy","diffusing capacity for carbon monoxide","hypoxaemia","lung biopsy","Pulmonary vasodilators","lung transplantation","Syncope","low cardiac output","Pulmonary function tests","Echocardiography","right ventricular size and function","Ventilation-perfusion","CT pulmonary angiography","chronic thromboembolic disease","Left heart failure","Pulmonary capillary haemangiomatosis","Interstitial lung disease","Mitral valve disease"],
   "aliases": [
     "PCH",
     "PVOD",
@@ -433,6 +434,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "pulmonary-veno-occlusive-disease-fig1",
+      "type": "image",
+      "title": "Pulmonary Veno-Occlusive Disease Pathology",
+      "src": "v1/kb/media/pulmonary-veno-occlusive-disease-fig1.webp",
+      "alt": "Microscopic cross section showing fibrous occlusion of a pulmonary venule, engorged capillaries, and hemosiderin-laden macrophages beside an HRCT chest slice showing smooth septal thickening, centrilobular ground-glass opacities, and mediastinal lymphadenopathy.",
+      "caption": "Microscopic venular cross section and CT showing venular occlusion and septal thickening. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

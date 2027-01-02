@@ -1,6 +1,7 @@
 {
   "id": "scarlet_fever",
   "name": "Scarlet fever",
+  "hyTerms": ["Group A Streptococcus","Streptococcus pyogenes","streptococcal pyrogenic exotoxins","superantigens","acute rheumatic fever","post-streptococcal glomerulonephritis","suppurative complications","erythrogenic (pyrogenic) exotoxins","streptococcal pharyngitis","sandpaper texture","blanches on pressure","Pastia's lines","circumoral pallor","strawberry tongue","Desquamation","throat swab culture","rapid antigen testing","penicillin-class agents","migratory arthritis","carditis","peritonsillar or retropharyngeal abscess","otitis media","cervical lymphadenitis","streptococcal toxic shock syndrome","Kawasaki disease","Anti-streptolysin O","Measles","Rubella","phenoxymethylpenicillin","macrolide for penicillin allergy"],
   "aliases": [
     "scarlatina",
     "streptococcal scarlet fever",
@@ -109,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of scarlet fever."
+    },
+    {
+      "id": "scarlet_fever-scarlet-fever-gas-total-management-idsa-ukhsa-iap-india",
+      "title": "Scarlet Fever (GAS) Total Management (IDSA / UKHSA / IAP India)",
+      "page": "/kb/pathways/scarlet-fever-gas-total-management-idsa-ukhsa-iap-india.html"
     }
   ],
   "tables": [
@@ -422,6 +428,29 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "scarlet-fever-fig1",
+      "type": "image",
+      "title": "Scarlet Fever Clinical Features",
+      "src": "v1/kb/media/scarlet-fever-fig1.webp",
+      "alt": "Illustration of a child showing a strawberry tongue, diffuse sandpaper rash, and Pastia lines, alongside Streptococcus pyogenes chains releasing erythrogenic exotoxin.",
+      "caption": "Strawberry tongue, sandpaper rash, and Pastia lines with streptococcal exotoxin secretion. Illustration: StewardMD original.",
+      "ar": 1.3333
+    },
+    {
+      "id": "scarlet-fever-fig2",
+      "type": "image",
+      "title": "White strawberry tongue in scarlet fever",
+      "src": "v1/kb/media/scarlet-fever-fig2.webp",
+      "alt": "Oral view showing a white-coated tongue with prominent hyperplastic red fungiform papillae projecting through the coating.",
+      "caption": "Oral view showing a white-coated strawberry tongue with prominent red papillae projecting through the coating. Image: Whispyhistory, CC BY-SA 4.0, Wikimedia Commons.",
+      "ar": 1.1976,
+      "licence": "CC BY-SA 4.0",
+      "author": "Whispyhistory",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Strep_throat_with_white_strawberry_tongue.jpg"
     }
   ]
 }

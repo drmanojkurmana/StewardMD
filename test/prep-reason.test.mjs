@@ -149,9 +149,9 @@ test("wiring: the loader carries prep-reason.js after prep.js, optional; the CSS
 
 test("srcOf: source plus version/via only when a version-ish field exists", () => {
   assert.equal(R.srcOf({ prov: "SMD", x: { links: { ver: "wave-w17@2026-10-11", via: "grounding-tier-1" } } }),
-    "Source: StewardMD · wave-w17 · grounding-tier-1");
-  assert.equal(R.srcOf({ prov: "SMD", x: { links: { via: "grounding-source" } } }), "Source: StewardMD · grounding-source");
-  assert.equal(R.srcOf(byId["fx-reason-1"]), "Source: Licensed bank", "references alone still name the source");
+    "Reference: StewardMD · wave-w17 · grounding-tier-1");
+  assert.equal(R.srcOf({ prov: "SMD", x: { links: { via: "grounding-source" } } }), "Reference: StewardMD · grounding-source");
+  assert.equal(R.srcOf(byId["fx-reason-1"]), "Reference: Licensed bank", "references alone still name the source");
   assert.equal(R.srcOf(byId["fx-reason-old1"]), "", "bare prov stays unshown");
   assert.equal(R.srcOf(byId["fx-reason-old2"]), "", "old x stays unshown");
   assert.equal(R.srcOf({ x: { refs: ["a"] } }), "", "no prov, no line");
@@ -161,7 +161,7 @@ test("srcOf: source plus version/via only when a version-ish field exists", () =
 test("body: the provenance line sits under references, omitted without version fields", () => {
   const h = R.body(byId["fx-reason-1"], { why: "", pearl: "", rs: null, chosen: -1, md, inl });
   assert.ok(h.indexOf("References") < h.indexOf("pn-src") && h.indexOf("pn-src") < h.indexOf("pn-rx"), "refs, provenance, slot");
-  assert.match(h, /<p class="pn-src">Source: Licensed bank<\/p>/);
+  assert.match(h, /<p class="pn-src">Reference: Licensed bank<\/p>/);
   const bare = R.body({ ...byId["fx-reason-1"], prov: "LIC", x: { ...byId["fx-reason-1"].x, links: {}, refs: [] } },
     { why: "", pearl: "", rs: null, chosen: -1, md, inl });
   assert.doesNotMatch(bare, /pn-src/);

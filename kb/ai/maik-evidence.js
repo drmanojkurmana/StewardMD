@@ -134,7 +134,7 @@
     var out = [];
     for (var i = 0; i < recs.length; i++) for (var j = i + 1; j < recs.length; j++) {
       if (recs[i].drug !== recs[j].drug) {
-        out.push({ conflict: true, a: recs[i], b: recs[j], reason: "sources recommend different first-line agents (" + recs[i].drug + " vs " + recs[j].drug + ")", consensus: recs[i].tier <= recs[j].tier ? recs[i] : recs[j] });
+        out.push({ conflict: true, a: recs[i], b: recs[j], reason: "references recommend different first-line agents (" + recs[i].drug + " vs " + recs[j].drug + ")", consensus: recs[i].tier <= recs[j].tier ? recs[i] : recs[j] });
       }
     }
     return out;

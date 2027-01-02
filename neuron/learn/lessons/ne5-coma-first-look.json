@@ -1,0 +1,190 @@
+{
+ "id": "ne5-coma-first-look",
+ "unit": "ne5",
+ "level": "mbbs",
+ "minutes": 6,
+ "review": {
+  "status": "ai_drafted",
+  "verify": [
+   "Always check airway, breathing, circulation and bedside glucose first.",
+   "Record GCS as E, V, M components, never only the total; check pupils for symmetry and light reflex."
+  ]
+ },
+ "competencies": [],
+ "title": {
+  "en": "First look at a comatose patient",
+  "hi": "बेहोश (coma) मरीज़ पर पहली नज़र"
+ },
+ "idea": {
+  "en": "Protect the airway and check the blood glucose first. Then let GCS, pupils and limb response tell you whether the problem is structural or diffuse.",
+  "hi": "पहले airway और blood glucose देखें। फिर GCS, पुतलियाँ और हाथ-पैर की प्रतिक्रिया से पता करें कि समस्या एक जगह की है या पूरे दिमाग की।"
+ },
+ "see": {
+  "diagram": "diagrams/ne5-coma-first-look.svg",
+  "w": 320,
+  "h": 300,
+  "alt": {
+   "en": "Diagram of a comatose patient highlighting ABC and glucose, pupils, motor symmetry, and GCS components.",
+   "hi": "बेहोश मरीज़ का चित्र: ABC व glucose, पुतलियाँ, हाथ-पैर की सममिति और GCS के हिस्से चिह्नित।"
+  },
+  "caption": {
+   "en": "One minute of structured looking prevents missed hypoglycaemia and late herniation.",
+   "hi": "एक मिनट की व्यवस्थित जाँच छूटी हुई कम sugar और देर से पकड़े गए herniation से बचाती है।"
+  },
+  "credit": "Original drawing, Neûron (MAIKNOWLEDGE LLP)",
+  "hotspots": [
+   {
+    "x": 0.21,
+    "y": 0.41,
+    "label": {
+     "en": "ABC and glucose",
+     "hi": "ABC और glucose"
+    },
+    "note": {
+     "en": "Airway, breathing, circulation, oxygen and a finger-stick glucose before anything else.",
+     "hi": "बाकी सब से पहले airway, breathing, circulation, oxygen और उँगली से blood glucose।"
+    }
+   },
+   {
+    "x": 0.5,
+    "y": 0.25,
+    "label": {
+     "en": "Pupils",
+     "hi": "पुतलियाँ"
+    },
+    "note": {
+     "en": "One wide fixed pupil warns of uncal herniation. Equal reactive pupils favour a metabolic cause.",
+     "hi": "एक बड़ी और न सिकुड़ने वाली पुतली uncal herniation बताती है। बराबर और सक्रिय पुतलियाँ metabolic कारण सुझाती हैं।"
+    }
+   },
+   {
+    "x": 0.5,
+    "y": 0.8,
+    "label": {
+     "en": "Motor response",
+     "hi": "Motor प्रतिक्रिया"
+    },
+    "note": {
+     "en": "Score the best side for GCS, and note any asymmetry between left and right.",
+     "hi": "GCS में सबसे अच्छी प्रतिक्रिया लिखें, पर बाएँ और दाएँ में कोई फ़र्क़ ज़रूर नोट करें।"
+    }
+   },
+   {
+    "x": 0.885,
+    "y": 0.615,
+    "label": {
+     "en": "E, V and M score",
+     "hi": "E, V और M स्कोर"
+    },
+    "note": {
+     "en": "Always report Eye, Verbal and Motor separately alongside the total.",
+     "hi": "कुल अंक के साथ Eye, Verbal और Motor हमेशा अलग-अलग लिखें।"
+    }
+   }
+  ]
+ },
+ "why": {
+  "steps": [
+   {
+    "en": "A drop in GCS to 8 or below raises immediate airway risk. Secure the airway, check breathing and oxygen, support blood pressure and protect the neck if trauma is possible.",
+    "hi": "GCS 8 या उससे कम हो तो airway का ख़तरा तुरंत बढ़ जाता है। Airway सुरक्षित करें, साँस व oxygen देखें, BP सँभालें और चोट की आशंका हो तो गर्दन स्थिर रखें।"
+   },
+   {
+    "en": "Check bedside glucose every time. Low glucose mimics stroke, seizure and deep coma, and delay damages the brain. If it is low, correct it at once by the unit protocol.",
+    "hi": "हर बार bedside glucose जाँचें। कम sugar स्ट्रोक, दौरे और गहरे कोमा की नकल कर सकती है, और देरी दिमाग को नुकसान पहुँचाती है। कम हो तो प्रोटोकॉल अनुसार तुरंत ठीक करें।"
+   },
+   {
+    "en": "Look for asymmetry. One dilated unreactive pupil, gaze fixed to one side or one-sided weakness points to a structural lesion such as a bleed, large infarct or mass.",
+    "hi": "असमानता खोजें। एक चौड़ी, रोशनी पर न सिकुड़ने वाली पुतली, एक ओर टकटकी या एकतरफ़ा कमज़ोरी ब्लीड, बड़े स्ट्रोक या गाँठ जैसी संरचनात्मक वजह बताती है।"
+   },
+   {
+    "en": "Equal, reactive pupils with symmetric limbs point toward diffuse or metabolic causes: low sugar, hypoxia, sepsis, liver or kidney failure, drugs or status epilepticus. Symmetry does not rule out subarachnoid haemorrhage, hydrocephalus, brainstem stroke or meningitis. If no cause is found quickly, scan. Very small pupils suggest opioids or a pontine bleed.",
+    "hi": "बराबर सक्रिय पुतलियाँ और एक जैसे हाथ-पैर पूरे दिमाग पर असर वाले या metabolic कारण दिखाते हैं: कम sugar, कम oxygen, sepsis, लिवर या किडनी की विफलता, दवाएँ या नशा, या status epilepticus। दोनों ओर बराबर होने से subarachnoid haemorrhage, hydrocephalus, brainstem स्ट्रोक या meningitis खारिज नहीं होते। वजह जल्दी न मिले तो scan कराएँ। बहुत छोटी पुतलियाँ opioid या pons के ब्लीड की ओर इशारा करती हैं।"
+   }
+  ],
+  "analogy": {
+   "en": "A metabolic coma dims the power to the whole building. A structural coma drops a wall on one side.",
+   "hi": "Metabolic coma पूरी इमारत की बिजली धीमी कर देता है। Structural coma एक तरफ़ की दीवार गिरा देता है।"
+  }
+ },
+ "spot": [
+  {
+   "en": "Write E, V and M every time (for example E1 V1 M4 = 6). A total alone hides whether the patient is worsening in motor power.",
+   "hi": "हर बार E, V और M लिखें (जैसे E1 V1 M4 = 6)। केवल कुल अंक से यह छिप जाता है कि motor प्रतिक्रिया गिर रही है या नहीं।"
+  },
+  {
+   "en": "Do not forget silent non-convulsive seizures. Check for tiny eye twitches or fluttering lids if coma has no clear cause.",
+   "hi": "चुप non-convulsive दौरे न भूलें। कोमा की वजह साफ़ न हो तो आँखों की हल्की फड़कन या पलकें झपकना देखें।"
+  }
+ ],
+ "todo": [
+  {
+   "en": "Check the GCS calculator and the Coma look checklist in the Bedside tab.",
+   "hi": "Bedside टैब में GCS calculator और Coma look checklist देखें।"
+  }
+ ],
+ "remember": {
+  "en": "ABC and glucose first. Record E, V, M. Scan if pupils or limbs differ, or if the cause is not clear.",
+  "hi": "पहले ABC और glucose। E, V, M लिखें। पुतलियों या हाथ-पैर में फ़र्क़ हो, या वजह साफ़ न हो, तो scan करें।"
+ },
+ "check": [
+  {
+   "q": {
+    "en": "A patient is found unresponsive in the ward. Your very first check after ABC is:",
+    "hi": "वार्ड में मरीज़ बेहोश मिलता है। ABC के ठीक बाद आपकी पहली जाँच है:"
+   },
+   "o": [
+    {
+     "en": "MRI brain",
+     "hi": "MRI brain"
+    },
+    {
+     "en": "Lumbar puncture",
+     "hi": "Lumbar puncture"
+    },
+    {
+     "en": "Bedside blood glucose",
+     "hi": "Bedside blood glucose"
+    }
+   ],
+   "a": 2,
+   "why": {
+    "en": "Hypoglycaemia is fast, reversible and mimics any brain lesion. Check it at the bedside immediately.",
+    "hi": "कम blood glucose तुरंत ठीक हो सकता है और किसी भी दिमागी बीमारी की नकल करता है। इसे तुरंत जाँचें।"
+   }
+  },
+  {
+   "q": {
+    "en": "An unconscious man has a wide fixed left pupil and moves only his left arm to pain. What does this suggest?",
+    "hi": "बेहोश आदमी की बाईं पुतली बड़ी है और रोशनी पर नहीं सिकुड़ती, और दर्द पर केवल बायाँ हाथ हिलता है। यह क्या बताता है?"
+   },
+   "o": [
+    {
+     "en": "Structural lesion on the left side of the brain",
+     "hi": "दिमाग के बाएँ भाग में संरचनात्मक लीज़न"
+    },
+    {
+     "en": "Purely mild dehydration",
+     "hi": "केवल हल्की पानी की कमी"
+    },
+    {
+     "en": "Normal sleep cycle",
+     "hi": "सामान्य नींद का चक्र"
+    }
+   ],
+   "a": 0,
+   "why": {
+    "en": "Left third nerve compression blows the left pupil, and pressure on the left motor tract weakens the right arm.",
+    "hi": "बाईं third nerve दबने से बाईं पुतली बड़ी होती है और बाएँ motor रास्ते पर दबाव से दायाँ हाथ कमज़ोर पड़ता है।"
+   }
+  }
+ ],
+ "test": {
+  "clinic": "lesion"
+ },
+ "glossary": [],
+ "sources": [
+  "NICE NG232: Head injury, assessment and early management, https://www.nice.org.uk/guidance/ng232/chapter/Recommendations",
+  "Michelson and Ashwal: Evaluation of coma and brain death (review, abstract), https://pubmed.ncbi.nlm.nih.gov/15259864/"
+ ]
+}

@@ -1,6 +1,7 @@
 {
   "id": "fabry_disease",
   "name": "Fabry disease",
+  "hyTerms": ["GLA gene","X chromosome","globotriaosylceramide","vascular endothelial","podocytes","cardiomyocytes","endothelial dysfunction","prothrombotic","fibrosis","X-linked lysosomal storage disorder","Hemizygous males","variable X-inactivation","acroparaesthesias","Angiokeratomas","bathing-trunk distribution","cornea verticillata","hypohidrosis","heat intolerance","cardiomyopathy","arrhythmia","early stroke","transient ischaemic attack","Left ventricular hypertrophy","heart failure","leukocyte alpha-galactosidase A activity","GLA molecular genetic testing","lyso-Gb3","Enzyme replacement therapy","agalsidase","pharmacological chaperone","migalastat","amenable GLA missense variants","anticonvulsants","ACE inhibitor","angiotensin-receptor blocker","end-stage renal disease"],
   "aliases": [
     "alpha-galactosidase A deficiency",
     "Anderson-Fabry disease",
@@ -53,11 +54,12 @@
       "Failing to screen and counsel at-risk relatives given X-linked inheritance"
     ],
     "references": [
-      "Nelson Textbook of Pediatrics, 22e"
+      "Nelson Textbook of Pediatrics, 22e",
+      "US Food and Drug Administration. Drug Trials Snapshot: Elfabrio (pegunigalsidase alfa) for adults with Fabry disease. 9 May 2023."
     ],
     "crossLinks": [],
     "management": [
-      "Enzyme replacement therapy with recombinant alpha-galactosidase A (agalsidase) to clear lysosomal Gb3 and slow multisystem progression",
+      "Enzyme replacement therapy with recombinant alpha-galactosidase A (agalsidase alfa or beta, or in adults pegunigalsidase alfa 1 mg/kg every two weeks, approved May 2023) to clear lysosomal Gb3 and slow multisystem progression",
       "Oral pharmacological chaperone (migalastat) as an alternative for patients carrying amenable GLA missense variants",
       "Neuropathic pain control for acroparaesthesias with anticonvulsants, alongside avoidance of provoking triggers such as heat, fever and exertion",
       "Renoprotection with an ACE inhibitor or angiotensin-receptor blocker to reduce proteinuria and preserve renal function",
@@ -97,7 +99,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: Enzyme replacement therapy with recombinant alpha-galactosidase A (agalsidase) to clear lysosomal Gb3 and slow multisystem progression"
+          "action": "Targeted management: Enzyme replacement therapy with recombinant alpha-galactosidase A (agalsidase alfa or beta, or in adults pegunigalsidase alfa 1 mg/kg every two weeks, approved May 2023) to clear lysosomal Gb3 and slow multisystem progression"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -105,6 +107,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of fabry disease."
+    },
+    {
+      "id": "fabry_disease-fabry-disease-total-management-european-fabry-working-group-acmg",
+      "title": "Fabry Disease Total Management (European Fabry Working Group / ACMG)",
+      "page": "/kb/pathways/fabry-disease-total-management-european-fabry-working-group-acmg.html"
     }
   ],
   "tables": [
@@ -436,6 +443,20 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "fabry-disease-fig1",
+      "type": "image",
+      "title": "Cornea verticillata in Fabry disease",
+      "src": "v1/kb/media/fabry-disease-fig1.webp",
+      "alt": "Slit-lamp view of the cornea showing fine golden-brown whorl-like lines radiating from the centre of the epithelium.",
+      "caption": "Slit-lamp view showing fine golden-brown whorl-like lines radiating from the central cornea (cornea verticillata). Image: Alessandro P Burlina et al., CC BY 2.0, Wikimedia Commons.",
+      "ar": 1.669,
+      "licence": "CC BY 2.0",
+      "author": "Alessandro P Burlina, Katherine B Sims, Juan M Politei, Gary J Bennett, Ralf Baron, Claudia Sommer, Anette Torvin Moller and Max J Hilz",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Morbus_Fabry_Cornea_verticillata_01.jpg"
     }
   ]
 }

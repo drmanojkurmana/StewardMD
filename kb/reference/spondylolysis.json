@@ -1,6 +1,7 @@
 {
   "id": "spondylolysis",
   "name": "Spondylolysis (pars defect)",
+  "hyTerms": ["pars interarticularis","fatigue (stress) fracture","repetitive hyperextension","L5","isthmic spondylolisthesis","low back pain","adolescent athletes","cricket fast bowling","gymnastics","lumbar extension","single-leg hyperextension (stork) test","collar or broken neck","Scotty dog","bilateral defect","slip forward","SPECT or SPECT/CT","stress reaction","activity restriction","antilordotic orthosis","Scotty-dog sign","first-line advanced imaging","dynamic instability","radicular symptoms","nerve-root compression","core and lumbar stabilisation","Surgical repair or segmental fusion"],
   "aliases": [
     "pars interarticularis defect",
     "pars defect",
@@ -107,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of spondylolysis (pars defect)."
+    },
+    {
+      "id": "spondylolysis-spondylolisthesis-spondylolysis-total-management-nass-aaos-srs",
+      "title": "Spondylolisthesis & Spondylolysis Total Management (NASS / AAOS / SRS)",
+      "page": "/kb/pathways/spondylolisthesis-spondylolysis-total-management-nass-aaos-srs.html"
     }
   ],
   "tables": [
@@ -438,6 +444,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "spondylolysis-fig1",
+      "type": "image",
+      "title": "Spondylolysis Scottie Dog Sign",
+      "src": "v1/kb/media/spondylolysis-fig1.webp",
+      "alt": "Lumbar spine radiograph with Scottie dog overlay marking articular process, pedicle, pars defect and lamina.",
+      "caption": "Lumbar radiograph showing pars defect Scottie dog sign. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

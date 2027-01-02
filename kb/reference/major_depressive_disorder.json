@@ -1,6 +1,7 @@
 {
   "id": "major_depressive_disorder",
   "name": "Major depressive disorder",
+  "hyTerms": ["low mood","loss of interest/pleasure","at least around two weeks","psychomotor slowing","worthlessness or excessive guilt","recurrent thoughts of death","suicidal ideation","prior attempts","access to means","manic or hypomanic episode","bipolar diathesis","hypothyroidism","cognitive behavioural therapy","interpersonal therapy","SSRIs","SNRIs","mirtazapine","bupropion","electroconvulsive therapy","mood-congruent delusions","catatonia","Standardised symptom rating scales","safety planning","lithium","atypical antipsychotic","pseudodementia"],
   "aliases": [
     "MDD",
     "major depression",
@@ -59,7 +60,8 @@
     ],
     "references": [
       "Kaplan & Sadock's Synopsis of Psychiatry",
-      "DSM-5-TR"
+      "DSM-5-TR",
+      "FDA approval of esketamine nasal spray as monotherapy for treatment-resistant depression, Jan 2025"
     ],
     "crossLinks": [],
     "management": [
@@ -67,7 +69,7 @@
       "Evidence-based psychotherapy such as cognitive behavioural therapy or interpersonal therapy, alone or combined with medication according to severity",
       "Structured and repeated suicide risk assessment with safety planning and restriction of access to means",
       "Screen for a prior manic or hypomanic episode before starting an antidepressant, and exclude and treat medical contributors such as hypothyroidism and anaemia",
-      "Manage treatment-resistant disease with switching, augmentation using lithium or an atypical antipsychotic, and electroconvulsive therapy for severe, psychotic or life-threatening depression",
+      "Manage treatment-resistant disease with switching, augmentation using lithium or an atypical antipsychotic, intranasal esketamine (with an oral antidepressant or alone) under supervised administration, and electroconvulsive therapy for severe, psychotic or life-threatening depression",
       "Monitor response with standardised rating scales, continue treatment to prevent relapse, and address psychosocial support and comorbid substance use",
       "Escalate to specialist psychiatric services and consider admission for high suicide risk, psychosis or severe functional impairment"
     ]
@@ -110,6 +112,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of major depressive disorder."
+    },
+    {
+      "id": "major_depressive_disorder-major-depressive-disorder-total-management-canmat-2023-apa-nice-ng222-ips-india",
+      "title": "Major Depressive Disorder Total Management (CANMAT 2023 / APA / NICE NG222 / IPS India)",
+      "page": "/kb/pathways/major-depressive-disorder-total-management-canmat-2023-apa-nice-ng222-ips-india.html"
     }
   ],
   "tables": [
@@ -303,7 +310,7 @@
           "parameter": "Treatment-resistant disease",
           "cells": [
             {
-              "text": "Switching, lithium or atypical antipsychotic augmentation, ECT for severe cases"
+              "text": "Switching, lithium or atypical antipsychotic augmentation, supervised intranasal esketamine, ECT for severe cases"
             }
           ],
           "cite": "c1"
@@ -461,6 +468,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "major-depressive-disorder-fig1",
+      "type": "image",
+      "title": "Neurobiology of Major Depressive Disorder",
+      "src": "v1/kb/media/major-depressive-disorder-fig1.webp",
+      "alt": "Illustration of major depressive disorder showing involved cerebral regions including prefrontal cortex, hippocampus, and raphe nuclei alongside a depleted monoamine synaptic junction.",
+      "caption": "Brain circuitry showing prefrontal cortex, hippocampus, raphe nuclei, and depleted monoamine synapse. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

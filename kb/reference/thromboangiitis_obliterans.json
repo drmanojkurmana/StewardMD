@@ -1,6 +1,7 @@
 {
   "id": "thromboangiitis_obliterans",
   "name": "thromboangiitis obliterans",
+  "hyTerms": ["inflammatory occlusive thrombus","internal elastic lamina","necrotising vasculitis","Tobacco exposure","endothelial dysfunction","segmental thrombotic occlusion","non-atherosclerotic","small and medium arteries and veins","foot or instep claudication","rest pain","ulceration","gangrene","Superficial migratory thrombophlebitis","Raynaud phenomenon","Allen test","'corkscrew' collaterals","atheroma","tobacco cessation","Olin and Shionoya","Ischaemic rest pain","digital ulceration","ANCA","Antiphospholipid antibodies","thrombophilia screen","polyarteritis nodosa","iloprost","critical ischaemia","sympathectomy","intermittent pneumatic compression"],
   "aliases": [
     "Buerger disease",
     "Buerger's disease"
@@ -16,7 +17,7 @@
     "clinicalPearls": [
       "A non-atherosclerotic, segmental inflammatory occlusive disease affecting the small and medium arteries and veins of the extremities.",
       "Occurs almost exclusively in tobacco users, characteristically young men, though incidence in women is rising with changing smoking patterns.",
-      "Presents with distal extremity ischaemia — digital ischaemia, foot or instep claudication, rest pain, ulceration and gangrene.",
+      "Presents with distal extremity ischaemia: digital ischaemia, foot or instep claudication, rest pain, ulceration and gangrene.",
       "Superficial migratory thrombophlebitis and Raynaud phenomenon are common accompanying features.",
       "Both upper and lower limbs are typically involved, and the Allen test is frequently abnormal, so the hands must always be examined.",
       "Angiography classically shows segmental occlusions with 'corkscrew' collaterals and normal, smooth proximal vessels free of atheroma.",
@@ -108,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of thromboangiitis obliterans."
+    },
+    {
+      "id": "thromboangiitis_obliterans-thromboangiitis-obliterans-buerger-s-disease-total-management-svs-esvs-indian-vsi",
+      "title": "Thromboangiitis Obliterans (Buerger's Disease) Total Management (SVS / ESVS / Indian VSI)",
+      "page": "/kb/pathways/thromboangiitis-obliterans-buerger-s-disease-total-management-svs-esvs-indian-vsi.html"
     }
   ],
   "tables": [
@@ -468,6 +474,17 @@
           "cite": "c1"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "thromboangiitis-obliterans-fig1",
+      "type": "image",
+      "title": "Buerger Disease Vascular Pathology",
+      "src": "v1/kb/media/thromboangiitis-obliterans-fig1.webp",
+      "alt": "Illustration of thromboangiitis obliterans showing cross section of neurovascular bundle with cellular inflammatory thrombus preserving internal elastic lamina, corkscrew collateral vessels, and digital gangrene.",
+      "caption": "Diagram showing inflammatory vascular thrombus, intact elastic lamina, corkscrew collaterals, and digital necrosis. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

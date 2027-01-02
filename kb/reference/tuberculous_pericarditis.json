@@ -1,0 +1,229 @@
+{
+  "id": "tuberculous_pericarditis",
+  "name": "Tuberculous pericarditis",
+  "hyTerms": [
+    "Echocardiography",
+    "Pericardiocentesis",
+    "Adenosine deaminase in fluid",
+    "Culture of fluid",
+    "Xpert MTB/RIF",
+    "Pericardial biopsy",
+    "HIV test",
+    "Viral or idiopathic pericarditis",
+    "Malignant effusion",
+    "Purulent pericarditis",
+    "Uraemic pericarditis",
+    "Other causes of constrictive pericarditis",
+    "Anti-tuberculous treatment",
+    "Urgent pericardiocentesis"
+  ],
+  "aliases": [
+    "TB pericarditis",
+    "pericardial tuberculosis",
+    "tubercular pericardial effusion"
+  ],
+  "class": "infective",
+  "system": "Cardiovascular / Infection",
+  "specialty": "Cardiology / Infectious Diseases",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Diagnosis and Management of Tuberculous Pericarditis: What Is New?. Current Cardiology Reports, 2020",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "The commonest cause of a large pericardial effusion where TB is endemic: about two-thirds of cases in some African reports",
+      "Most patients present with an effusion and heart failure; a minority present in tamponade",
+      "Four stages: dry, effusive, absorbing with thickening, and constrictive",
+      "A definite diagnosis needs organisms or caseating granulomas, but often rests on a lymphocytic exudate with raised ADA",
+      "Constriction still follows in about 5 to 25 percent despite treatment"
+    ],
+    "pathophysiology": "Mycobacterium tuberculosis reaches the pericardium from lymph nodes, through the blood (especially with HIV) or from neighbouring lung. The immune response produces a protein-rich, often blood-stained effusion and promotes fibrosis, which can thicken and calcify the pericardium.",
+    "additionalDifferentials": [
+      "Viral or idiopathic pericarditis",
+      "Malignant effusion",
+      "Purulent pericarditis",
+      "Uraemic pericarditis",
+      "Other causes of constrictive pericarditis"
+    ],
+    "additionalInvestigations": [
+      "Echocardiography: Size of effusion, tamponade and early constriction",
+      "Pericardiocentesis: Lymphocytic, protein-rich and often bloody exudate",
+      "Adenosine deaminase in fluid: Widely used supportive test",
+      "Culture of fluid: Positive in about 53 to 75 percent at best and takes 3 weeks or more",
+      "Xpert MTB/RIF: Specific, but sensitivity only about 64 percent",
+      "Pericardial biopsy: Granulomas in 10 to 64 percent",
+      "HIV test: Changes prognosis and the steroid decision"
+    ],
+    "redFlags": [
+      "Low blood pressure, fast pulse or raised neck veins suggesting tamponade",
+      "Persistent heart failure after drainage, suggesting effusive-constrictive disease"
+    ],
+    "prognosis": "Older series reported constriction in 30 to 60 percent; modern care has reduced this to 5 to 25 percent. A heavy bacterial load in the fluid predicts death.",
+    "pitfalls": [
+      "Using a skin test or interferon-gamma blood test to prove active disease in a high-burden area",
+      "Excluding TB because smear or culture is negative",
+      "Giving steroids in advanced untreated HIV without weighing the cancer risk"
+    ],
+    "management": [
+      "Anti-tuberculous treatment: Standard four-drug regimen for at least 6 months",
+      "Urgent pericardiocentesis: Treatment of choice for tamponade, guided by echo or fluoroscopy",
+      "Corticosteroid: Reduces constriction and readmission; no clear fall in overall deaths. Considered in HIV-negative patients and generally avoided in HIV",
+      "Antiretroviral therapy: For people with HIV, timed with TB treatment",
+      "Surgical review: For established constriction"
+    ],
+    "references": [
+      "Diagnosis and Management of Tuberculous Pericarditis: What Is New?. Current Cardiology Reports, 2020. https://pmc.ncbi.nlm.nih.gov/articles/PMC7222865/"
+    ],
+    "crossLinks": [
+      "pericardial_disease",
+      "constrictive_pericarditis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Diagnosis and Management of Tuberculous Pericarditis: What Is New?. Current Cardiology Reports, 2020",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7222865/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "tuberculous_pericarditis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Echocardiography",
+          "cells": [
+            {
+              "text": "Size of effusion, tamponade and early constriction"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Pericardiocentesis",
+          "cells": [
+            {
+              "text": "Lymphocytic, protein-rich and often bloody exudate"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Adenosine deaminase in fluid",
+          "cells": [
+            {
+              "text": "Widely used supportive test"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Culture of fluid",
+          "cells": [
+            {
+              "text": "Positive in about 53 to 75 percent at best and takes 3 weeks or more"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Xpert MTB/RIF",
+          "cells": [
+            {
+              "text": "Specific, but sensitivity only about 64 percent"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Pericardial biopsy",
+          "cells": [
+            {
+              "text": "Granulomas in 10 to 64 percent"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "HIV test",
+          "cells": [
+            {
+              "text": "Changes prognosis and the steroid decision"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "tuberculous_pericarditis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Anti-tuberculous treatment",
+          "cells": [
+            {
+              "text": "Standard four-drug regimen for at least 6 months"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Urgent pericardiocentesis",
+          "cells": [
+            {
+              "text": "Treatment of choice for tamponade, guided by echo or fluoroscopy"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Corticosteroid",
+          "cells": [
+            {
+              "text": "Reduces constriction and readmission; no clear fall in overall deaths. Considered in HIV-negative patients and generally avoided in HIV"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antiretroviral therapy",
+          "cells": [
+            {
+              "text": "For people with HIV, timed with TB treatment"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Surgical review",
+          "cells": [
+            {
+              "text": "For established constriction"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

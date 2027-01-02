@@ -1,6 +1,7 @@
 {
   "id": "hyperthyroidism_and_other_causes_of",
   "name": "Hyperthyroidism and Other Causes of Thyrotoxicosis",
+  "hyTerms": ["Graves' disease","thyroid-stimulating immunoglobulins","TPO","thyroglobulin antibodies","Ophthalmopathy","glycosaminoglycan accumulation","IGF-1 receptor","destructive thyroiditis","low radionuclide uptake","Toxic multinodular goiter","toxic adenoma","GSalpha","TSH receptor antibodies (TRAb","neonatal thyrotoxicosis","proximal myopathy","Apathetic thyrotoxicosis","atrial fibrillation","Subacute (de Quervain's) thyroiditis","tender goiter","high ESR","T4/T3 ratio","heterogeneous patchy uptake","hypercalcemia","Thyrotoxic crisis (thyroid storm","high-output heart failure","optic nerve compression","Thyrotoxic hypokalemic periodic paralysis","proptosis","NO SPECS","EUGOGO","T3 toxicosis","Color-flow Doppler ultrasonography","TSH-secreting pituitary adenoma","Struma ovarii","carbimazole","propylthiouracil","radioactive iodine","thyroidectomy","Beta-blockade","teprotumumab"],
   "system": "Endocrine",
   "class": "non_infective",
   "chapter": 396,
@@ -134,6 +135,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of hyperthyroidism and other causes of thyrotoxicosis."
+    },
+    {
+      "id": "hyperthyroidism_and_other_causes_of-thyrotoxicosis-thyroid-storm-total-management-ata-eta",
+      "title": "Thyrotoxicosis & Thyroid Storm Total Management (ATA / ETA)",
+      "page": "/kb/pathways/thyrotoxicosis-thyroid-storm-total-management-ata-eta.html"
     }
   ],
   "tables": [
@@ -187,16 +193,6 @@
       "label": "Merck Manual Professional, Hyperthyroidism",
       "kind": "web",
       "url": "https://www.merckmanuals.com/professional/endocrine-and-metabolic-disorders/thyroid-disorders/hyperthyroidism"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 247-2",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c4",
-      "label": "Tables PDF, Table 315-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -450,7 +446,7 @@
       "rowHeader": "Option",
       "columns": [
         "When to use",
-        "Dose or notes as stated by source"
+        "Dose or notes as stated by the reference"
       ],
       "rows": [
         {
@@ -1283,6 +1279,24 @@
       "alt": "Illustration comparing clinical features of Graves' ophthalmopathy, goiter, and tremor, alongside representative radionuclide scans for Graves' disease, toxic multinodular goiter, and thyroiditis.",
       "caption": "Clinical signs and radionuclide scan patterns differentiate major causes of thyrotoxicosis. Illustration: StewardMD original.",
       "ar": 1.8349
+    },
+    {
+      "id": "hyperthyroidism-and-other-causes-of-fig2",
+      "type": "image",
+      "title": "Graves Disease Mechanisms",
+      "src": "v1/kb/media/hyperthyroidism-and-other-causes-of-fig2.webp",
+      "alt": "Thyroid follicular cell TSH receptor signaling, thionamide iodine beta-blocker boxes, goitre, exophthalmos, pretibial myxoedema, acropachy.",
+      "caption": "TSI receptor activation, ophthalmopathy, dermopathy, antithyroid drug sites. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "hyperthyroidism-and-other-causes-of-fig3",
+      "type": "image",
+      "title": "Thyroid Uptake Patterns",
+      "src": "v1/kb/media/hyperthyroidism-and-other-causes-of-fig3.webp",
+      "alt": "Thyroid scans comparing normal, Graves diffuse, hot nodule and multinodular uptake",
+      "caption": "Scans showing normal, Graves, hot nodule, multinodular uptake patterns. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

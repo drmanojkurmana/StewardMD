@@ -1559,11 +1559,11 @@ test("each clinical write is recognised ONLY by its own structured payload, neve
   assert.ok(!invOrder.includes("rx: {"), "an investigation order does not send a prescription payload");
   assert.ok(!prescribe.includes("vals:"), "a prescription does not send structured vals");
   assert.ok(!prescribe.includes("order: {"), "a prescription does not send an investigation order payload");
-  assert.ok(prescribe.includes("rx: { drugId:"), "a prescription does send its own structured rx");
+  assert.ok(/rx[:=] ?\{ ?drugId:|rx = \{ drugId:/.test(prescribe), "a prescription does send its own structured rx");
   // WardSynQ-native investigation ordering and prescribing both post straight to
   // postWardsynqTimeline; prescribing (2026-09-06, second pass) additionally runs the advisory-only
-  // CDSS pre-check first (checkWardsynqRxSafety) and folds its findings into the confirm() text —
-  // it still never blocks, per rx-safety.js's own header.
+  // CDSS pre-check first (checkWardsynqRxSafety) and folds its findings into the confirm() text;
+  // since the audit fix a serious finding, or a check that did not run, asks for a reason instead.
   assert.ok(invOrder.includes('st.source === "wardsynq"'), "investigation orders get a native WardSynQ branch");
   assert.ok(invOrder.includes("postWardsynqTimeline("), "…using the shared native-write helper");
   assert.ok(prescribe.includes('st.source === "wardsynq"'), "prescribing gets a native WardSynQ branch too, now that CDSS is wired in");
@@ -1981,7 +1981,7 @@ test("SHADOW does not alter GHIS: prescribing is hard-blocked upstream, and a re
   // The GHIS route refuses to prescribe at all until the real CreateDrugs payload is captured.
   const ghis = readFileSync(new URL("../functions/api/ghis/[[path]].js", import.meta.url), "utf8");
   assert.ok(ghis.includes("env.QUEUE_EMR_PRESCRIBE_OK !== '1'"), "the safety hard-block still guards prescribing");
-  assert.ok(ghis.includes("prescribe_not_verified"));
+  assert.ok(ghis.includes("json({ error: 'feature_disabled' }, 501)"), "the refusal is the minimised 501 (fd0949c3b1 renamed prescribe_not_verified)");
   // ...and the client returns on that 501 BEFORE mirroring anything to the timeline, so the
   // migration cannot file a medication order for a prescription that was never actually placed.
   const emr = readFileSync(new URL("../opd-emr.js", import.meta.url), "utf8");
@@ -2659,11 +2659,11 @@ test("native investigation-order search: reuses the existing tariff catalog, ses
 });
 
 // 2026-09-06 (part 4): native prescribing, gated on the advisory-only CDSS pre-check existing.
-test("native prescribing: the GET /rx-safety pre-check NEVER gates, reuses wsqForcedMigration, and degrades safely for a non-wardsynq/unlinked org", () => {
+test("native prescribing: the /rx-safety route writes nothing, reuses wsqForcedMigration, and degrades safely for a non-wardsynq/unlinked org", () => {
   const src = readFileSync(new URL("../functions/api/queue/[[path]].js", import.meta.url), "utf8");
   const route = src.slice(src.indexOf('seg === "rx-safety"'), src.indexOf('method === "GET" && seg === "opd-board"'));
   assert.ok(route.includes("wsqForcedMigration(env, wOrg)"), "reuses the SAME shared helper — no separate org.mode check invented");
-  assert.ok(route.includes("checkPrescriptionSafety("), "delegates the actual evaluation to rx-safety.js");
+  assert.ok(route.includes("opdRxCheck("), "the ward's order check, shared with the write (opd-rx-check.js; test/wardsynq-opd-rx-check.test.mjs)");
   assert.ok(route.includes("degraded: true"), "a non-wardsynq or unlinked org gets a safe degraded advisory, not an error that could be mistaken for a block");
   assert.ok(route.includes("loadSessionFor("), "session-scoped like every other clinical route");
   assert.ok(route.includes("CAPS.EMR_TREAT"));

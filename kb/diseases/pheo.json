@@ -1,6 +1,7 @@
 {
   "id": "pheo",
   "name": "Phaeochromocytoma crisis",
+  "hyTerms": ["chromaffin cells","adrenal medulla","paraganglion tissue","paraganglioma","paroxysmal hypertension","microvascular myocardial ischaemia","catecholamine-mediated cardiomyopathy","takotsubo","apical ballooning","diaphoresis","Postural hypotension","hypertensive emergency","titratable IV agent","24-hour urinary catecholamine measurement","plasma/urine metanephrines","positron emission tomography","131-I-metaiodobenzylguanidine","MIBG","MEN2/RET","von Hippel-Lindau","neurofibromatosis type 1","hereditary paraganglioma syndromes","Cushing's syndrome","Thyrotoxicosis","Systemic mastocytosis","mast-cell activation","surgical extirpation","adrenalectomy","alpha-adrenergic receptor blockade"],
   "class": "non_infective",
   "system": "Endocrine",
   "coding": {
@@ -27,7 +28,7 @@
     "reasoningTemplate": "Episodic headache, palpitations and sweating with paroxysmal hypertension suggests a catecholamine-secreting tumour."
   },
   "redFlags": [
-    "Paroxysmal severe hypertension — alpha-blockade before beta"
+    "Paroxysmal severe hypertension: alpha-blockade before beta"
   ],
   "investigations": [
     {
@@ -68,7 +69,7 @@
     "harrison": {
       "source": "Harrison's Principles of Internal Medicine, 22e (2025)",
       "sourceEdition": "22e-2025",
-      "pages": "Harrison 22e — referenced across chapters: hypertension (book p.2140-2141), cardiomyopathy/heart failure, palpitations, cancer genetics, cardiac tumors, mastocytosis; dedicated pheochromocytoma chapter (Ch. 399, book p.3073)",
+      "pages": "Harrison 22e, referenced across chapters: hypertension (book p.2140-2141), cardiomyopathy/heart failure, palpitations, cancer genetics, cardiac tumors, mastocytosis; dedicated pheochromocytoma chapter (Ch. 399, book p.3073)",
       "clinicalPearls": [
         "The classic triad is episodic headache, palpitations and sweating (diaphoresis) occurring with paroxysmal hypertension (p.2140).",
         "Most patients present with hypertension at a relatively young age, often between 30 and 50 years (p.2140).",
@@ -82,15 +83,15 @@
         "Cushing's syndrome and other secondary causes of hypertension (more common than pheochromocytoma, so the classic triad is frequently misleading) (p.2140).",
         "Thyrotoxicosis / hyperthyroidism (overlapping palpitations, sweating, tremor; an endocrine cause of palpitations) (palpitations chapter).",
         "Panic / anxiety disorder and somatization (episodic palpitations, sweating, sense of doom mimicking paroxysms) (palpitations chapter).",
-        "Stimulant toxicity — cocaine, amphetamines and related catecholaminergic drugs (produce hypertension, tachyarrhythmia, microvascular ischaemia resembling pheochromocytoma) (cardiomyopathy chapter).",
+        "Stimulant toxicity: cocaine, amphetamines and related catecholaminergic drugs (produce hypertension, tachyarrhythmia, microvascular ischaemia resembling pheochromocytoma) (cardiomyopathy chapter).",
         "Systemic mastocytosis / mast-cell activation (flushing, palpitations, hypotensive episodes) (mastocytosis chapter)."
       ],
       "infectionMimics": [],
       "nonInfectiousMimics": [
-        "Systemic mastocytosis — flushing and palpitation attacks; urinary metanephrines help exclude pheochromocytoma when evaluating mast-cell symptoms (mastocytosis chapter).",
-        "Carcinoid tumour — overlapping flushing/paroxysmal symptoms; assessed together with metanephrines in differential testing (mastocytosis chapter).",
+        "Systemic mastocytosis: flushing and palpitation attacks; urinary metanephrines help exclude pheochromocytoma when evaluating mast-cell symptoms (mastocytosis chapter).",
+        "Carcinoid tumour: overlapping flushing/paroxysmal symptoms; assessed together with metanephrines in differential testing (mastocytosis chapter).",
         "Stimulant (cocaine/amphetamine) toxicity producing a catecholaminergic crisis with hypertension and arrhythmia (cardiomyopathy chapter).",
-        "Takotsubo (stress / apical ballooning) cardiomyopathy — catecholamine-mediated, can follow a surge resembling pheochromocytoma (cardiac trauma / cardiomyopathy chapters)."
+        "Takotsubo (stress / apical ballooning) cardiomyopathy: catecholamine-mediated, can follow a surge resembling pheochromocytoma (cardiac trauma / cardiomyopathy chapters)."
       ],
       "additionalInvestigations": [
         "Blood and 24-hour urinary catecholamine measurement (in addition to plasma/urine metanephrines) (p.2140).",
@@ -105,7 +106,7 @@
       ],
       "prognosis": "A benign tumour is usual; definitive treatment is surgical extirpation (complete or partial adrenalectomy, typically minimally invasive), which is generally curative. Surgery requires prior alpha-adrenergic receptor blockade. Untreated catecholamine excess can precipitate hypertensive emergency, arrhythmia, catecholamine cardiomyopathy and heart failure (hypertension and cardiomyopathy chapters).",
       "pitfalls": [
-        "Representativeness-heuristic trap: clinicians overestimate the probability of pheochromocytoma when the classic headache-palpitations-sweating triad is present, because they neglect its low prevalence relative to common causes of hypertension; the triad also occurs in patients who do not have the tumour (clinical-reasoning chapter, p.~? — diagnostic reasoning).",
+        "Representativeness-heuristic trap: clinicians overestimate the probability of pheochromocytoma when the classic headache-palpitations-sweating triad is present, because they neglect its low prevalence relative to common causes of hypertension; the triad also occurs in patients who do not have the tumour (clinical-reasoning chapter, p.~?: diagnostic reasoning).",
         "Conversely, non-specific or atypical presentations can lead to the diagnosis being missed entirely (clinical-reasoning chapter).",
         "Postural hypotension may be wrongly attributed to over-treatment of hypertension rather than recognised as a catecholamine-excess clue (cardiomyopathy chapter)."
       ],
@@ -152,6 +153,11 @@
         }
       ],
       "caption": "Clinical decision and evaluation pathway for phaeochromocytoma crisis."
+    },
+    {
+      "id": "pheo-phaeochromocytoma-crisis-total-management-endocrine-society-ese",
+      "title": "Phaeochromocytoma Crisis Total Management (Endocrine Society / ESE)",
+      "page": "/kb/pathways/phaeochromocytoma-crisis-total-management-endocrine-society-ese.html"
     }
   ],
   "tables": [
@@ -762,6 +768,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "pheo-fig1",
+      "type": "image",
+      "title": "Phaeochromocytoma Crisis Pathophysiology",
+      "src": "v1/kb/media/pheo-fig1.webp",
+      "alt": "Medical illustration of a phaeochromocytoma crisis showing an adrenal medullary neuroendocrine tumour releasing excess catecholamines, causing alpha-mediated vasoconstriction, malignant hypertension, cardiac tachyarrhythmia, headache, and profuse diaphoresis.",
+      "caption": "Illustration showing adrenal medullary tumour catecholamine surge driving vasoconstriction, hypertension, and tachyarrhythmia. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

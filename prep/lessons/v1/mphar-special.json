@@ -3,7 +3,7 @@
  "module": "mphar-special",
  "subject": "mrcp-pharmacology",
  "title": "Prescribing in pregnancy, elderly and organ impairment",
- "minutes": 5,
+ "minutes": 7,
  "steps": [
   {
    "tx": "Older people and those with organ impairment often have reduced clearance, so the same dose can produce toxicity. Creatinine production depends on muscle mass, which falls with age and frailty, so a **normal serum creatinine** can hide a significant fall in **glomerular filtration rate**. For renally excreted drugs, estimate clearance with the Cockcroft and Gault equation using actual body weight rather than relying on the laboratory eGFR alone in small or frail patients.",
@@ -54,7 +54,7 @@
    }
   },
   {
-   "tx": "Morphine produces active glucuronide metabolites that depend on renal excretion. In renal impairment, metabolite accumulation triggers severe sedation, myoclonus, and delirium. Morphine produces active metabolites, morphine-3-glucuronide and morphine-6-glucuronide, which are renally excreted and accumulate in renal impairment. This causes sedation, myoclonus and delirium.",
+   "tx": "Morphine produces active glucuronide metabolites that depend on renal excretion. In renal **impairment**, metabolite accumulation triggers severe sedation, myoclonus, and delirium. Morphine produces active metabolites, morphine-3-glucuronide and morphine-6-glucuronide, which are renally excreted and accumulate in renal impairment. This causes sedation, myoclonus and delirium.",
    "say": "Morphine produces active glucuronide metabolites that depend on renal excretion. In renal impairment, metabolite accumulation triggers severe sedation, myoclonus, and delirium. Morphine produces active metabolites, morphine-3-glucuronide and morphine-6-glucuronide, which are renally excreted and accumulate in renal impairment. This causes sedation, myoclonus and delirium.",
    "vis": {
     "kind": "image",
@@ -105,6 +105,17 @@
    }
   },
   {
+   "tx": "Small warfarin molecules cross the **placenta** into fetal blood and cause **warfarin embryopathy** with nasal hypoplasia and stippled epiphyses after exposure in weeks 6 to 12. Large polar molecules of **low molecular weight heparin** stay blocked at the placenta and so are preferred for clots in pregnancy. Direct oral anticoagulants are not advised because they cross and safety data are limited.",
+   "say": "The left panel shows tiny warfarin particles slipping across the placenta into the baby, where they disturb cartilage and bone growth and flatten the nose. The right panel shows heparin chains as large charged clusters that cannot cross, so the baby stays shielded. That size contrast is why heparin is chosen for clots in pregnancy while warfarin and the newer oral agents are avoided.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/mphar-special-gen1.webp",
+    "alt": "Split placenta diagram showing tiny warfarin particles crossing to the fetus while large heparin clusters stay blocked outside.",
+    "caption": "Diagram contrasting warfarin crossing the placenta with heparin staying blocked outside it, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Sodium valproate carries a **major teratogenic risk**, as exposure in early pregnancy is tied to **neural tube defects** and lower developmental scores in childhood. It is therefore generally avoided in people who could become pregnant unless other options have failed. Stopping an antiseizure drug suddenly can provoke breakthrough fits or **status epilepticus**, so any switch should be gradual and planned. Clinicians also advise **high-dose folic acid** for those on antiseizure drugs who are pregnant or trying to conceive, guided by a specialist epilepsy review.",
    "say": "Sodium valproate carries a major teratogenic risk, because exposure in early pregnancy is linked to neural tube defects and lower developmental scores in childhood. It is therefore generally avoided in people who could become pregnant, unless other options have failed. Stopping an antiseizure drug suddenly can provoke breakthrough fits or status epilepticus, so any switch should be gradual and planned. Clinicians also advise high-dose folic acid for those on antiseizure drugs who are pregnant or trying to conceive, with the plan guided by a specialist epilepsy review.",
    "vis": {
@@ -125,6 +136,47 @@
      [
       "Folic acid",
       "Offer high-dose supplementation before and during pregnancy"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: A normal serum creatinine can hide a low glomerular filtration rate in frail older adults, so estimate clearance with Cockcroft and Gault using actual body weight. Morphine metabolites accumulate in renal impairment and cause sedation, myoclonus and delirium, so prefer fentanyl or buprenorphine. Warfarin between 6 and 12 weeks causes embryopathy, so use low molecular weight heparin in pregnancy. Avoid valproate where pregnancy is possible, and do not stop an antiseizure drug suddenly.",
+   "say": "A normal serum creatinine can hide a low glomerular filtration rate in frail older adults, so estimate clearance with Cockcroft and Gault using actual body weight. Morphine metabolites accumulate in renal impairment and cause sedation, myoclonus and delirium, so prefer fentanyl or buprenorphine. Warfarin between 6 and 12 weeks causes embryopathy, so use low molecular weight heparin in pregnancy. Avoid valproate where pregnancy is possible, and do not stop an antiseizure drug suddenly.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Normal creatinine",
+      "May hide low filtration"
+     ],
+     [
+      "Renal dosing",
+      "Cockcroft and Gault, actual weight"
+     ],
+     [
+      "Morphine in kidney disease",
+      "Active metabolites accumulate"
+     ],
+     [
+      "Preferred opioids",
+      "Fentanyl or buprenorphine"
+     ],
+     [
+      "Warfarin weeks 6 to 12",
+      "Nasal hypoplasia, stippled bone"
+     ],
+     [
+      "Pregnancy anticoagulation",
+      "Low molecular weight heparin"
+     ],
+     [
+      "Valproate risk",
+      "Neural tube defects"
      ]
     ]
    }

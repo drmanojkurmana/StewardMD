@@ -30,6 +30,9 @@ struct SepsisTimerView: View {
                 .gaugeStyle(.accessoryCircularCapacity)
                 .tint(model.shouldNudge ? SMDPalette.critical.color : SMDPalette.warning.color)
                 .frame(height: 90)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel("Sepsis bundle time remaining")
+                .accessibilityValue(model.remainingLabel)
 
                 // Checklist completion, shown separately from the time ring.
                 Text("Bundle \(Int(model.progress * 4))/4")
@@ -42,10 +45,14 @@ struct SepsisTimerView: View {
                         HStack {
                             Image(systemName: model.isDone(step) ? "checkmark.circle.fill" : "circle")
                                 .foregroundStyle(model.isDone(step) ? SMDPalette.success.color : SMDPalette.text2.color)
+                                .accessibilityHidden(true)
                             Text(step.label).foregroundStyle(SMDPalette.text1.color)
                         }
+                        .frame(maxWidth: .infinity, minHeight: SMDSpacing.minTapTarget, alignment: .leading)
                     }
                     .buttonStyle(.plain)
+                    .accessibilityLabel(step.label)
+                    .accessibilityValue(model.isDone(step) ? "Completed" : "Not completed")
                 }
 
                 Button(running ? "Pause" : "Start") {
@@ -56,7 +63,7 @@ struct SepsisTimerView: View {
                         ResusAlerts.schedule(id: "sepsis-nudge", after: max(0, 3000 - model.elapsed),
                                              title: "Sepsis bundle", body: "10 minutes left in the 1-hour bundle.")
                         ResusAlerts.schedule(id: "sepsis-deadline", after: max(0, 3600 - model.elapsed),
-                                             title: "Sepsis 1-hour bundle", body: "The hour has elapsed — complete/review the bundle.")
+                                             title: "Sepsis 1-hour bundle", body: "The hour has elapsed. Complete or review the bundle.")
                         WatchConnectivityManager.shared.sendTimerActivity(type: "sepsis", startedAt: startDate ?? Date(), targetSeconds: 3600, running: true, bundleDone: model.done.count)
                     } else {
                         ResusAlerts.cancel(["sepsis-nudge", "sepsis-deadline"])

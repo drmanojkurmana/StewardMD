@@ -1,6 +1,7 @@
 {
   "id": "autoimmune_polyendocrine_syndromes",
   "name": "Autoimmune Polyendocrine Syndromes",
+  "hyTerms": ["AIRE (autoimmune regulator) gene","chromosome 21","thymic medullary epithelial cells","PHD1 domain","HLA-DR3 and HLA-DR4","HLA-B8","DQ2","PTPN22","CTLA4","21-hydroxylase","GAD65","thyroid peroxidase","intrinsic factor","chronic mucocutaneous candidiasis","Addison's disease","anti-interferon alpha and anti-interferon omega","Howell-Jolly bodies","functional asplenism","stage 1 type 1 diabetes","cosyntropin (ACTH) stimulation test","Graves' disease","type 1 diabetes","primary hypogonadism","myasthenia gravis","pernicious anemia","ketoconazole","adrenal crisis","IPEX syndrome","POEMS syndrome","DIDMOAD (Wolfram)","Anti-tissue transglutaminase antibodies"],
   "system": "Endocrine",
   "class": "non_infective",
   "chapter": 401,
@@ -132,6 +133,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of autoimmune polyendocrine syndromes."
+    },
+    {
+      "id": "autoimmune_polyendocrine_syndromes-autoimmune-polyendocrine-syndromes-aps-1-aps-2-total-management-endocrine-society-ese",
+      "title": "Autoimmune Polyendocrine Syndromes (APS-1 & APS-2) Total Management (Endocrine Society / ESE)",
+      "page": "/kb/pathways/autoimmune-polyendocrine-syndromes-aps-1-aps-2-total-management-endocrine-society-ese.html"
     }
   ],
   "tables": [
@@ -179,11 +185,6 @@
       "id": "c1",
       "label": "Harrison 22e p.3089",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 351-2",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -701,6 +702,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "autoimmune-polyendocrine-syndromes-fig1",
+      "type": "image",
+      "title": "Autoimmune Polyendocrine Syndromes Clinical Features",
+      "src": "v1/kb/media/autoimmune-polyendocrine-syndromes-fig1.webp",
+      "alt": "Medical illustration comparing autoimmune polyendocrine syndrome type 1 with candidiasis, hypoparathyroidism, and adrenal insufficiency against type 2 with adrenal insufficiency, thyroid disease, and type 1 diabetes.",
+      "caption": "Diagram comparing affected endocrine glands and features of APS-1 and APS-2. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

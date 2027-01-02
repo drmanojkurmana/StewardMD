@@ -1,6 +1,7 @@
 {
   "id": "AUTOIMMUNE_HEPATITIS",
   "name": "Autoimmune hepatitis",
+  "hyTerms": ["T-cell-mediated attack","ANA","anti-smooth-muscle antibody","interface hepatitis","hypergammaglobulinemia","elevated IgG","type 2","autoimmune thyroiditis","type 1 diabetes","celiac disease","ulcerative colitis","plasma cell infiltrate","Overlap syndromes","primary biliary cholangitis","primary sclerosing cholangitis","coagulopathy","encephalopathy","acute liver failure","cirrhosis","portal hypertension","ascites","variceal bleeding","seronegative AIH","Anti-LKM1 antibody","Serum IgG level","Liver biopsy","Ceruloplasmin and copper studies","antimitochondrial antibody","Standardized AIH scoring system","Drug-induced liver injury","Wilson disease","prednisolone","azathioprine","budesonide","mycophenolate mofetil","Thiopurine methyltransferase testing"],
   "system": "Hepatology",
   "class": "non_infective",
   "chapter": null,
@@ -48,14 +49,14 @@
       "Primary biliary cholangitis and primary sclerosing cholangitis overlap"
     ],
     "additionalInvestigations": [
-      "ANA and anti-smooth-muscle antibody — supports type 1 AIH diagnosis",
-      "Anti-LKM1 antibody — supports type 2 AIH, more typical in pediatric cases",
-      "Serum IgG level — characteristic hypergammaglobulinemia aids diagnosis and monitoring",
-      "Liver biopsy — confirms interface hepatitis and plasma cell infiltrate, stages fibrosis",
-      "Viral hepatitis serologies (hepatitis B and C) — exclude viral etiology",
-      "Ceruloplasmin and copper studies — exclude Wilson disease, especially in younger patients",
-      "Alkaline phosphatase and antimitochondrial antibody — screen for overlap with primary biliary cholangitis",
-      "Standardized AIH scoring system (simplified diagnostic criteria) — integrates autoantibodies, IgG, histology, and viral exclusion"
+      "ANA and anti-smooth-muscle antibody: supports type 1 AIH diagnosis",
+      "Anti-LKM1 antibody: supports type 2 AIH, more typical in pediatric cases",
+      "Serum IgG level: characteristic hypergammaglobulinemia aids diagnosis and monitoring",
+      "Liver biopsy: confirms interface hepatitis and plasma cell infiltrate, stages fibrosis",
+      "Viral hepatitis serologies (hepatitis B and C): exclude viral etiology",
+      "Ceruloplasmin and copper studies: exclude Wilson disease, especially in younger patients",
+      "Alkaline phosphatase and antimitochondrial antibody: screen for overlap with primary biliary cholangitis",
+      "Standardized AIH scoring system (simplified diagnostic criteria): integrates autoantibodies, IgG, histology, and viral exclusion"
     ],
     "redFlags": [
       "Acute presentation with coagulopathy or encephalopathy suggesting evolution to acute liver failure",
@@ -72,14 +73,15 @@
     ],
     "prognosis": "With timely immunosuppressive treatment, most patients achieve biochemical remission and have a favorable long-term prognosis, though relapse after treatment withdrawal is common and many require long-term maintenance therapy. Untreated or refractory disease can progress to cirrhosis, liver failure, and the need for liver transplantation.",
     "references": [
-      "Harrison's Principles of Internal Medicine, 22e — Autoimmune Hepatitis chapter (Chronic Hepatitis section)"
+      "Harrison's Principles of Internal Medicine, 22e, Autoimmune Hepatitis chapter (Chronic Hepatitis section)",
+      "EASL Clinical Practice Guidelines on the management of autoimmune hepatitis. J Hepatol, 2025"
     ],
     "crossLinks": [
       "PRIMARY_BILIARY_CHOLANGITIS",
       "PRIMARY_SCLEROSING_CHOLANGITIS"
     ],
     "management": [
-      "Induction of remission with corticosteroids such as prednisolone, commonly combined with azathioprine, using budesonide as a steroid alternative in non-cirrhotic disease.",
+      "Induction of remission with corticosteroids such as prednisolone, combined with azathioprine or, as an equally valid first-line choice, mycophenolate mofetil (avoid in pregnancy); the EASL 2025 guideline no longer endorses budesonide, and response is judged over 6 to 12 months.",
       "Maintenance immunosuppression, typically azathioprine with steroid tapering, and second-line mycophenolate mofetil or tacrolimus for intolerance or refractory disease.",
       "Thiopurine methyltransferase testing before azathioprine, with monitoring of liver function and serum IgG to confirm and sustain biochemical remission.",
       "Bone protection and vaccination before and during long-term immunosuppression.",
@@ -111,7 +113,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: Induction of remission with corticosteroids such as prednisolone, commonly combined with azathioprine, using budesonide as a steroid alternative in non-cirrhotic disease."
+          "action": "Targeted management: Induction of remission with corticosteroids such as prednisolone, combined with azathioprine or, as an equally valid first-line choice, mycophenolate mofetil (avoid in pregnancy); the EASL 2025 guideline no longer endorses budesonide, and response is judged over 6 to 12 months."
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -119,6 +121,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of autoimmune hepatitis."
+    },
+    {
+      "id": "AUTOIMMUNE_HEPATITIS-autoimmune-hepatitis-total-management-aasld-easl-inasl",
+      "title": "Autoimmune Hepatitis Total Management (AASLD / EASL / INASL)",
+      "page": "/kb/pathways/autoimmune-hepatitis-total-management-aasld-easl-inasl.html"
     }
   ],
   "tables": [
@@ -148,7 +155,7 @@
         ],
         [
           "Management Strategy",
-          "Induction of remission with corticosteroids such as prednisolone, commonly combined with azathioprine, using budesonide as a",
+          "Induction with prednisolone plus azathioprine or mycophenolate mofetil (EASL 2025)",
           "Core treatment modality"
         ],
         [
@@ -172,16 +179,6 @@
       "label": "Clinical management of autoimmune hepatitis (review), 2019",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6826525/",
       "kind": "web"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 306-1",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c4",
-      "label": "Tables PDF, Table 315-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -387,7 +384,7 @@
           "cite": "c3"
         }
       ],
-      "footnote": "Values the sources did not state are left out."
+      "footnote": "Values the references did not state are left out."
     },
     {
       "id": "AUTOIMMUNE_HEPATITIS-treatment",
@@ -1219,6 +1216,15 @@
       "alt": "Micrograph of a liver biopsy showing interface hepatitis with a dense plasma cell infiltrate, characteristic of autoimmune hepatitis.",
       "caption": "Liver biopsy showing interface hepatitis with dense plasma cell infiltrate. Illustration: StewardMD original.",
       "ar": 1.8349
+    },
+    {
+      "id": "autoimmune-hepatitis-fig2",
+      "type": "image",
+      "title": "Autoimmune Hepatitis Overview",
+      "src": "v1/kb/media/autoimmune-hepatitis-fig2.webp",
+      "alt": "Three panel infographic showing hepatic lobule histology with interface hepatitis, serum IgG and autoantibody serology, and immunosuppression mechanism",
+      "caption": "Histopathology lobule diagram, serology chart, and treatment mechanism schematic. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

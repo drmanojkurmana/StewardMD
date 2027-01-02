@@ -125,7 +125,7 @@
 
     var s = "Suggested for " + phenoTxt + ". Confirmed matches: " + matchTxt + ".";
     if (unconfirmed.length) s += " Needs verification: " + unconfirmed.join(", ") + ".";
-    s += " Evidence status: " + evidenceStatus + ". Core sources: " + coreSources(proto.evidence) + ".";
+    s += " Evidence status: " + evidenceStatus + ". Core references: " + coreSources(proto.evidence) + ".";
     s += " Decision support only; physician review required, not auto-selected.";
     return s;
   }

@@ -3,7 +3,7 @@
  "module": "mcc-cc-oncology",
  "subject": "mcc-chronic-care",
  "title": "Cancer survivorship and follow-up: the essentials",
- "minutes": 7,
+ "minutes": 8,
  "steps": [
   {
    "tx": "Cancer survivorship begins at diagnosis and continues for life. Survivors need planned **surveillance** for recurrence, a check for **late effects** of treatment, and attention to psychological and social needs. Care is shared between oncology, primary care and specialists. The aim is to find problems early and prevent avoidable harm.",
@@ -125,6 +125,17 @@
    }
   },
   {
+   "tx": "The scan shows bone loss from **aromatase inhibitor** therapy measured by **bone mineral density** testing. The lumbar spine image looks washed out at several levels, and the reference graph places the result in the osteoporotic band. Lower density means higher fracture risk during long term adjuvant treatment. This is why the lesson advises a baseline **DXA scan** with vitamin D review, plus calcium, exercise and bone protective treatment when indicated.",
+   "say": "This panel pairs a lumbar spine scan with its density graph. The bones look thin and the marker sits in the osteoporotic zone, showing treatment related bone loss during aromatase inhibitor therapy. Weaker bone raises fracture risk, so baseline density testing and vitamin D review matter, with calcium, exercise and bone protective treatment when needed.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/mcc-cc-oncology-gen1.webp",
+    "alt": "Lumbar spine scan beside a density graph with the result plotted in the osteoporotic zone.",
+    "caption": "Lumbar bone loss on density testing during adjuvant therapy, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Cardiac and thyroid surveillance continue for life. Asymptomatic survivors of anthracycline therapy need echocardiography, while raised TSH with low free thyroxine after neck radiotherapy indicates overt **primary hypothyroidism** treated with levothyroxine. Breathlessness and oedema with a reduced ejection fraction call for heart failure therapy such as an ACE inhibitor and beta blocker.",
    "say": "Cardiac and thyroid surveillance continue for life. Asymptomatic survivors of anthracycline therapy need echocardiography, while raised TSH with low free thyroxine after neck radiotherapy indicates overt primary hypothyroidism treated with levothyroxine. Breathlessness and oedema with a reduced ejection fraction call for heart failure therapy such as an ACE inhibitor and beta blocker.",
    "vis": {
@@ -133,6 +144,47 @@
     "alt": "Flowchart showing lifelong surveillance for cardiac and thyroid late effects after cancer treatments like anthracyclines and neck radiotherapy.",
     "caption": "Lifelong cardiac and thyroid surveillance after cancer treatment",
     "ar": 1.8349
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Survivorship care looks for recurrence and late effects matched to past treatment, including echocardiography after anthracyclines and thyroid testing after neck radiotherapy. Colon cancer follow up uses CEA, CT imaging and colonoscopy, not routine PET CT when the patient is asymptomatic, and early onset disease with young affected relatives suggests Lynch syndrome. Aromatase inhibitors lower bone density, androgen deprivation raises metabolic risk, and persistent low mood should prompt depression screening and psychosocial support.",
+   "say": "Survivorship care looks for recurrence and late effects matched to past treatment, including echocardiography after anthracyclines and thyroid testing after neck radiotherapy. Colon cancer follow up uses CEA, CT imaging and colonoscopy, not routine PET CT when the patient is asymptomatic, and early onset disease with young affected relatives suggests Lynch syndrome. Aromatase inhibitors lower bone density, androgen deprivation raises metabolic risk, and persistent low mood should prompt depression screening and psychosocial support.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Anthracycline late effect",
+      "Cardiomyopathy years after doxorubicin"
+     ],
+     [
+      "Neck radiotherapy",
+      "Watch for primary hypothyroidism"
+     ],
+     [
+      "Aromatase inhibitor bones",
+      "Baseline DXA and vitamin D"
+     ],
+     [
+      "Colon cancer follow up",
+      "CEA, CT imaging and colonoscopy"
+     ],
+     [
+      "Asymptomatic survivor scans",
+      "Routine PET CT not recommended"
+     ],
+     [
+      "Early colorectal cancer",
+      "Suggests Lynch syndrome testing"
+     ],
+     [
+      "Androgen deprivation therapy",
+      "Raises metabolic and cardiovascular risk"
+     ]
+    ]
    }
   }
  ],

@@ -1,6 +1,7 @@
 {
   "id": "coccidioidomycosis",
   "name": "Coccidioidomycosis",
+  "hyTerms": ["arthroconidia","spherules","endospores","necrotizing granulomas","C. immitis","C. posadasii","Valley fever","toxic erythema","erythema nodosum","erythema multiforme","Sweet syndrome","desert rheumatism","immunodiffusion","complement-fixation","Papanicolaou","Gomori methenamine silver","calcofluor white","coccidioidal meningitis","communicating hydrocephalus","TNF-alpha antagonists","pyopneumothorax","eosinophilia","histoplasmosis","blastomycosis","lymphocytic pleocytosis","hypoglycorrhachia","basilar meningeal enhancement","fluconazole","itraconazole","amphotericin B","intrathecal amphotericin B","shunting"],
   "system": "Infectious Diseases",
   "class": "infective",
   "chapter": 219,
@@ -123,6 +124,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of coccidioidomycosis."
+    },
+    {
+      "id": "coccidioidomycosis-coccidioidomycosis-valley-fever-total-management-idsa",
+      "title": "Coccidioidomycosis (Valley Fever) Total Management (IDSA)",
+      "page": "/kb/pathways/coccidioidomycosis-valley-fever-total-management-idsa.html"
     }
   ],
   "tables": [
@@ -176,11 +182,6 @@
       "label": "Merck Manual Professional, Coccidioidomycosis",
       "url": "https://www.merckmanuals.com/professional/infectious-diseases/fungi/coccidioidomycosis",
       "kind": "web"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 258-2",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -473,7 +474,7 @@
           "cite": "c2"
         }
       ],
-      "footnote": "No drug doses were stated in the sources opened. Itraconazole needs level monitoring."
+      "footnote": "No drug doses were stated in the references opened. Itraconazole needs level monitoring."
     },
     {
       "id": "coccidioidomycosis-diagnostic-2",
@@ -548,7 +549,7 @@
           "cite": "c3"
         }
       ],
-      "footnote": "The source groups the first four rows as one block of mixed settings; source footnotes (a) and (b) are not legible."
+      "footnote": "The reference groups the first four rows as one block of mixed settings; reference footnotes (a) and (b) are not legible."
     }
   ],
   "flowcharts": [
@@ -670,6 +671,17 @@
           "label": "No"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "coccidioidomycosis-fig1",
+      "type": "image",
+      "title": "Coccidioides spherules with endospores",
+      "src": "v1/kb/media/coccidioidomycosis-fig1.webp",
+      "alt": "Microscopic image showing multiple large, thick-walled Coccidioides spherules, many containing numerous smaller endospores, in stained tissue.",
+      "caption": "Microscopic view of Coccidioides spherules with endospores in tissue. Image: Yale Rosen from USA, CC BY-SA 2.0, Wikimedia Commons.",
+      "ar": 1.3333
     }
   ]
 }

@@ -1,6 +1,7 @@
 {
   "id": "parvovirus_infections",
   "name": "Parvovirus Infections",
+  "hyTerms": ["nonenveloped single-stranded DNA virus","erythroid progenitor cells","VP1u","blood group P antigen","globoside","transient aplastic crisis","pure red cell aplasia","erythema infectiosum","antibody-dependent enhancement","fifth disease","slapped-cheek disease","rheumatoid factor","giant pronormoblasts","reticulocytopenia","Human bocavirus 1","Nonimmune hydrops fetalis","Hemophagocytic syndrome","polyarthropathy syndrome","B19V IgM","enzyme immunoassay","B19V IgG","IgG avidity testing","quantitative PCR","amniotic fluid","Rheumatoid arthritis","NSAIDs","red-cell transfusion","intravenous immunoglobulin","middle cerebral artery Doppler","intrauterine transfusion","droplet precautions","TAC","PRCA","HBoV1","reticulocytes","congenital anemia","Bone marrow examination"],
   "system": "Infectious Diseases (Hematologic/Multisystem viral infection)",
   "class": "infective",
   "chapter": 202,
@@ -168,11 +169,6 @@
       "kind": "entry"
     },
     {
-      "id": "c2",
-      "label": "Tables PDF, Table 184-1",
-      "kind": "user-supplied"
-    },
-    {
       "id": "c3",
       "label": "SMFM, Human Parvovirus B19 in Pregnancy",
       "kind": "web",
@@ -236,7 +232,7 @@
             {
               "text": "Often over 10^12 IU/mL, falls rapidly",
               "op": ">",
-              "value": 1000000000000.0
+              "value": 1000000000000
             }
           ],
           "cite": "c2"
@@ -251,7 +247,7 @@
             {
               "text": "Often over 10^12 IU/mL; over 10^6 if untreated",
               "op": ">",
-              "value": 1000000.0
+              "value": 1000000
             }
           ],
           "cite": "c2"
@@ -600,6 +596,17 @@
           "label": "No"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "parvovirus-infections-fig1",
+      "type": "image",
+      "title": "Parvovirus virology and clinical spectrum",
+      "src": "v1/kb/media/parvovirus-infections-fig1.webp",
+      "alt": "Illustration of icosahedral single-stranded DNA parvovirus virion alongside manifestations including papular purpuric gloves and socks syndrome, symmetric polyarthritis, and respiratory disease.",
+      "caption": "Illustration showing parvovirus virion structure, gloves-and-socks syndrome, polyarthropathy, and respiratory infection. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

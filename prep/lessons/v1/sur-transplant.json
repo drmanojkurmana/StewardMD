@@ -82,6 +82,17 @@
    }
   },
   {
+   "tx": "The biopsy shows pink tubules invaded by dark lymphocytes, labelled **tubulitis**, set in a dense **interstitial infiltrate**. This pair defines **acute cellular rejection** developing weeks after transplant, driven by recipient T cells. The lesson treats this pattern as steroid responsive, so the image teaches the one rejection type where prompt pulse steroids can rescue the graft.",
+   "say": "Acute cellular rejection arrives weeks to months after transplant when recipient T cells invade graft tubules and interstitium. The biopsy here shows tubulitis with a dense interstitial infiltrate, the textbook pair. Unlike hyperacute rejection, which needs prevention by crossmatching, this pattern responds to pulsed steroids. Recognise it early because prompt treatment can reverse the rejection and save the graft.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/sur-transplant-gen1.webp",
+    "alt": "The renal biopsy shows tubulitis with dense interstitial lymphocytic infiltrate of acute cellular rejection.",
+    "caption": "Renal biopsy showing acute cellular rejection needing pulse steroids, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Maintenance immunosuppression typically incorporates a triple-drug **regimen** consisting of a calcineurin inhibitor, an antimetabolite, and a corticosteroid. Tacrolimus binds FK-binding protein 12 to inhibit calcineurin phosphatase, blocking interleukin-2 transcription; therapeutic monitoring of trough blood levels is mandatory to prevent nephrotoxicity and neurotoxicity. Mycophenolate mofetil reversibly inhibits inosine monophosphate dehydrogenase, blocking de novo purine synthesis in proliferating lymphocytes. Basiliximab or anti-thymocyte globulin provides biological induction therapy during the perioperative implantation window.",
    "say": "Triple maintenance immunosuppression includes tacrolimus, mycophenolate mofetil, and prednisone. Tacrolimus blocks interleukin-2 transcription, requiring trough monitoring to avoid nephrotoxicity. Mycophenolate inhibits de novo purine synthesis in lymphocytes.",
    "vis": {
@@ -139,7 +150,7 @@
    }
   },
   {
-   "tx": "Renal allograft in the iliac fossa with iliac vascular anastomoses and bladder implant. Renal transplantation involves heterotopic placement of the donor allograft within the recipient iliac fossa extraperitoneally. Vascular reconstruction anastomoses the donor renal vein end-to-side to the external iliac vein, and the donor renal artery end-to-side to the external iliac artery.",
+   "tx": "Renal allograft in the iliac fossa with iliac vascular anastomoses and bladder implant. Renal **transplantation** involves heterotopic placement of the donor allograft within the recipient iliac fossa extraperitoneally. Vascular reconstruction anastomoses the donor renal vein end-to-side to the external iliac vein, and the donor renal artery end-to-side to the external iliac artery.",
    "say": "Renal allograft in the iliac fossa with iliac vascular anastomoses and bladder implant. Renal transplantation involves heterotopic placement of the donor allograft within the recipient iliac fossa extraperitoneally. Vascular reconstruction anastomoses the donor renal vein end-to-side to the external iliac vein, and the donor renal artery end-to-side to the external iliac artery.",
    "vis": {
     "kind": "image",
@@ -147,6 +158,51 @@
     "alt": "Surgical view of a renal allograft in the right iliac fossa showing end-to-side anastomosis of the donor renal artery and vein to the external iliac artery and vein and ureteroneocystostomy into the bladder.",
     "caption": "Renal allograft in the iliac fossa with iliac vascular anastomoses and bladder implant.",
     "ar": 1.3333
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Transplantation matches HLA genes on chromosome 6. Class I antigens meet CD8 cells and class II antigens meet CD4 cells. Hyperacute rejection is immediate from preformed antibody and is prevented by crossmatch. Acute cellular rejection shows tubulitis and answers to pulse steroids. Maintenance is tacrolimus, mycophenolate, and steroid. The kidney sits in the iliac fossa on the external iliac vessels, with a Lich-Gregoir implant. Early oliguria needs Doppler ultrasound.",
+   "say": "High-yield for the exam: Transplantation matches HLA genes on chromosome 6. Class I antigens meet CD8 cells and class II antigens meet CD4 cells. Hyperacute rejection is immediate from preformed antibody and is prevented by crossmatch. Acute cellular rejection shows tubulitis and answers to pulse steroids. Maintenance is tacrolimus, mycophenolate, and steroid. The kidney sits in the iliac fossa on the external iliac vessels, with a Lich-Gregoir implant. Early oliguria needs Doppler ultrasound.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "MHC site",
+      "HLA genes on chromosome 6"
+     ],
+     [
+      "Class I",
+      "All nucleated cells, to CD8"
+     ],
+     [
+      "Class II",
+      "Antigen-presenting cells, to CD4"
+     ],
+     [
+      "Hyperacute",
+      "Preformed antibody, prevent by crossmatch"
+     ],
+     [
+      "Acute cellular",
+      "Tubulitis, pulse steroids"
+     ],
+     [
+      "Maintenance",
+      "Tacrolimus, mycophenolate, steroid"
+     ],
+     [
+      "Implant site",
+      "Extraperitoneal iliac fossa"
+     ],
+     [
+      "Early oliguria",
+      "Doppler for vascular thrombosis"
+     ]
+    ]
    }
   }
  ],

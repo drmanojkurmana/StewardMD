@@ -23,7 +23,7 @@
 (function (root) {
   "use strict";
   var G = root, D = root.document;
-  var KITS_V = "4bdeadeeb67e";
+  var KITS_V = "c287d0d7fc7f";
   var GROWTH_V = "3f0c86f21010";
 
   function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
@@ -31,6 +31,8 @@
   function num(v) { if (v === "" || v == null) return null; var n = parseFloat(String(v).replace(",", ".")); return isFinite(n) ? n : null; }
   function r2(x) { return Math.round(x * 100) / 100; }
   function flagOn() { try { return !G.SMD_KITS_FLAGS || G.SMD_KITS_FLAGS.on(); } catch (e) { return true; } }
+  // Compact kit screen (flag smd_kits_compact, default on): one-row header, sticky tool title with the live result.
+  function compactOn() { try { return !G.SMD_KITS_FLAGS || !G.SMD_KITS_FLAGS.compact || G.SMD_KITS_FLAGS.compact(); } catch (e) { return true; } }
 
   /* ================================ pure maths (node-tested) ================================ */
 
@@ -354,21 +356,26 @@
   function pad2(n) { return ("0" + n).slice(-2); }
   function nowLocal() { var d = new Date(); return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()) + "T" + pad2(d.getHours()) + ":" + pad2(d.getMinutes()); }
 
-  // Local anaesthetic maximum dose: min(mg/kg x weight, ceiling); volume from the % strength (1% = 10 mg/mL).
-  function laDrug(t) { var d = DATA("la-doses"); return d ? (d.drugs.filter(function (x) { return x.label === t.drug; })[0] || null) : null; }
-  // Williams and Walker 2014 (and the BNF) dose on ideal body weight, counting nobody above 70 kg. Without this
-  // cap the preparations that have no mg ceiling (with adrenaline, ropivacaine) would grow without limit.
-  var LA_WEIGHT_CAP = 70;
+  function laShared() { return G.SMD_LA_DOSES || (typeof require === "function" ? require("./la-doses.js") : null); }
+  function laTable() { return DATA("la-doses") || (laShared() && laShared().table) || null; }
+  // Local anaesthetic maximum dose: min(mg/kg x dosing weight, ceiling); volume from % strength (1% = 10 mg/mL).
+  function laDrug(t) { var d = laTable(); return d ? (d.drugs.filter(function (x) { return x.label === t.drug; })[0] || null) : null; }
   function laCalc(t) {
+    var d = laTable(), sh = laShared();
+    if (!d) return null;
+    if (sh && typeof sh.calcForTable === "function") {
+      return sh.calcForTable(d, { drug: t.drug, withAdrenaline: t.adr === "With adrenaline", weight: t.weight, strengthPct: t.strength, strictStrength: true });
+    }
     var drug = laDrug(t), w0 = num(t.weight); if (!drug || w0 == null || w0 <= 0) return null;
     var withA = t.adr === "With adrenaline" && !!drug.withAdrenaline, p = withA ? drug.withAdrenaline : drug.plain; if (!p) return null;
-    var w = Math.min(w0, LA_WEIGHT_CAP), byWt = p.mgPerKg != null ? p.mgPerKg * w : null;
+    var capKg = d.weightRule && d.weightRule.weightCapKg != null ? Number(d.weightRule.weightCapKg) : null;
+    var w = (capKg != null && capKg > 0 && w0 > capKg) ? capKg : w0, byWt = p.mgPerKg != null ? p.mgPerKg * w : null;
     var mg = byWt == null ? p.maxMg : (p.maxMg != null ? Math.min(byWt, p.maxMg) : byWt); if (mg == null) return null;
     var pct = num(String(t.strength || "").replace("%", "")); if (pct != null && (drug.strengths || []).indexOf(pct) < 0) pct = null;
-    return { drug: drug, withA: withA, p: p, w: w, wCapped: w0 > LA_WEIGHT_CAP, mg: Math.round(mg * 10) / 10, capped: byWt != null && p.maxMg != null && byWt > p.maxMg, pct: pct, ml: pct ? Math.round(mg / (pct * 10) * 10) / 10 : null };
+    return { drug: drug, withA: withA, p: p, w: w, wCapped: capKg != null && capKg > 0 && w0 > capKg, weightCapKg: capKg, mg: Math.round(mg * 10) / 10, capped: byWt != null && p.maxMg != null && byWt > p.maxMg, pct: pct, ml: pct ? Math.round(mg / (pct * 10) * 10) / 10 : null };
   }
-  // A drug or preparation from another source than the file's first (e.g. levobupivacaine) names it in "ref".
-  function laSrc(r, d) { return (r.p && r.p.ref) || r.drug.ref || srcName(d); }
+  // A drug or preparation from another source than the file's first names it in "ref".
+  function laSrc(r, d) { return (r && r.source) || (r && r.p && r.p.ref) || (r && r.drug && r.drug.ref) || srcName(d); }
 
   // Burns: Lund and Browder chart (region % by age column) x fraction burnt; Parkland 4 mL x kg x %TBSA.
   var FRAC = { "1/4": 0.25, "1/2": 0.5, "3/4": 0.75, "All": 1 };
@@ -534,14 +541,20 @@
   function loadKits() {
     if (BUNDLE) return Promise.resolve(BUNDLE);
     if (pendKits) return pendKits;
-    pendKits = fetch("/kb/specialty-kits/kits.json?v=" + encodeURIComponent(KITS_V)).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    var kitsUrl = "/kb/specialty-kits/kits.json?v=" + encodeURIComponent(KITS_V);
+    pendKits = (window.SMD_CONTENT && SMD_CONTENT.fetchJSON
+      ? SMD_CONTENT.fetchJSON(kitsUrl)
+      : fetch(kitsUrl).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }))
       .then(function (b) { BUNDLE = b; pendKits = null; return b; }, function (e) { pendKits = null; throw e; });
     return pendKits;
   }
   function loadGrowth() {
     if (GROWTH) return Promise.resolve(GROWTH);
     if (pendGrowth) return pendGrowth;
-    pendGrowth = fetch("/kb/growth/who-growth.json?v=" + encodeURIComponent(GROWTH_V)).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    var growthUrl = "/kb/growth/who-growth.json?v=" + encodeURIComponent(GROWTH_V);
+    pendGrowth = (window.SMD_CONTENT && SMD_CONTENT.fetchJSON
+      ? SMD_CONTENT.fetchJSON(growthUrl)
+      : fetch(growthUrl).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }))
       .then(function (g) { GROWTH = g; pendGrowth = null; return g; }, function (e) { pendGrowth = null; throw e; });
     return pendGrowth;
   }
@@ -622,7 +635,9 @@
       patient: function () { return {}; }
     };
   }
+  var HS = { host: null, key: "", opts: null };   // the generic host sheet (ICU and ward notes), see openHostSheet
   function hostFor(el) {
+    if (el && el.closest && el.closest("#smdKitHost") && HS.host) return HS.host;
     if (el && el.closest && el.closest("#smdOpdEmr") && G.OPDEMR && G.OPDEMR.kitHost) return G.OPDEMR.kitHost;
     return standaloneHost();
   }
@@ -637,8 +652,8 @@
     } catch (e) { return false; }
   }
   function copyText(text) {
-    if (legacyCopy(text)) { toast("Copied to the clipboard."); return; }
-    var settled = false, finish = function (ok) { if (settled) return; settled = true; toast(ok ? "Copied to the clipboard." : "Could not copy. " + text); };
+    if (legacyCopy(text)) { try { G.SMD_HAPTICS && G.SMD_HAPTICS.success(); } catch (e0) {} toast("Copied to the clipboard."); return; }
+    var settled = false, finish = function (ok) { if (settled) return; settled = true; if (ok) { try { G.SMD_HAPTICS && G.SMD_HAPTICS.success(); } catch (e0) {} } toast(ok ? "Copied to the clipboard." : "Could not copy. " + text); };
     try {
       if (G.navigator && G.navigator.clipboard && G.navigator.clipboard.writeText) {
         G.navigator.clipboard.writeText(text).then(function () { finish(true); }, function () { finish(false); });
@@ -653,8 +668,10 @@
   var DUTY_LINE = "The treating doctor is responsible for every instruction used or recorded; StewardMD accepts no liability.";
 
   /* ======================================= rendering ======================================= */
-  function reviewNote(kit, host) {
+  function reviewNote(kit, host, compact) {
     var st = (kit.review && kit.review.status) || "ai_drafted";
+    if (compact && st !== "approved" && st !== "reviewed") return '<p class="kit-savenote" role="note">' + ms("info") + "<span>" +
+      (host && host.kind === "opd" ? "Adds editable text; saved when you save the assessment." : "Prepares text to copy and check; nothing is saved.") + "</span></p>";
     if (st === "approved" || st === "reviewed") return '<div class="kit-status ok" role="note">' + ms("verified") + "<span><strong>Clinically " + (st === "approved" ? "approved" : "reviewed") + "</strong>" + (kit.review.reviewer ? " by " + esc(kit.review.reviewer) : "") + ".</span></div>";
     return '<div class="kit-status" role="note">' + ms("info") + "<span>" +
       (host && host.kind === "opd" ? "It only adds text you can edit; nothing is saved until you save the assessment." : "It only prepares text for you to copy and check; nothing is saved.") + "</span></div>";
@@ -667,7 +684,7 @@
     var below = f.hint && (f.type === "select" || f.type === "check" || f.hint.length > 28);
     var hint = below ? '<small class="kit-hint">' + esc(f.hint) + "</small>" : "", ph = below ? "" : esc(f.hint || "");
     if (f.type === "check") return '<label class="kit-check"><input type="checkbox" data-kit-f="' + name + '"' + (val ? " checked" : "") + "><span>" + esc(f.label) + hint + "</span></label>";
-    if (f.type === "select") return '<label class="kit-field" for="' + id + '">' + lab + '<select id="' + id + '" class="kit-inp" data-kit-f="' + name + '"><option value=""></option>' +
+    if (f.type === "select") return '<label class="kit-field" for="' + id + '">' + lab + '<select id="' + id + '" class="kit-inp" data-kit-f="' + name + '"><option value="">' + esc(f.empty || "") + "</option>" +
       (f.opts || []).map(function (o, oi) { return '<option value="' + esc(o) + '"' + (String(o) === String(val) ? " selected" : "") + ">" + esc(f.optLabels ? f.optLabels[oi] : o) + "</option>"; }).join("") + "</select>" + hint + "</label>";
     if (f.type === "textarea") return micWrap(f, name, '<label class="kit-field wide" for="' + id + '">' + lab + '<textarea id="' + id + '" rows="2" class="kit-inp" data-kit-f="' + name + '" placeholder="' + ph + '">' + esc(val) + "</textarea>" + hint + "</label>", true);
     var type = f.type === "number" ? 'type="number" inputmode="decimal" step="any"' : f.type === "date" ? 'type="date"' : f.type === "datetime" ? 'type="datetime-local"' : 'type="text"';
@@ -699,7 +716,7 @@
     toast("Listening. Tap the mic again when you finish.");
     var done = function (t) {
       var s = String(t || "").trim(); micStop(); if (!s) { toast("Nothing was heard. Try again, closer to the mic."); return; }
-      if (/[\u0900-\u097F\u0C00-\u0C7F]/.test(s) && G.SMD_AI && G.SMD_AI.translate) {     // the record is in English
+      if (/[\u0900-\u097F\u0C00-\u0C7F\u0B80-\u0BFF\u0C80-\u0CFF]/.test(s) && G.SMD_AI && G.SMD_AI.translate) {     // the record is in English
         G.SMD_AI.translate(s).then(function (r) { micPut(root, name, (r && r.text && !r.error) ? r.text : s); }, function () { micPut(root, name, s); });
       } else micPut(root, name, s);
     };
@@ -708,7 +725,7 @@
   }
   function addBtn(act, host, label) {
     var dis = !host.canWrite() || !host.ready();
-    return '<button type="button" class="kit-add" data-kit-act="' + act + '"' + (dis ? " disabled" : "") + ">" + ms(host.kind === "opd" ? "playlist_add" : "content_copy") + esc(label || host.addLabel()) + "</button>";
+    return '<button type="button" class="kit-add" data-kit-act="' + act + '"' + (dis ? " disabled" : "") + ">" + ms(host.kind === "opd" || host.addToNote ? "playlist_add" : "content_copy") + esc(label || host.addLabel()) + "</button>";
   }
   function targetName(host, field) { return host.fieldLabel ? host.fieldLabel(field) : field; }
   function sectionHtml(kit, sec, k, host) {
@@ -934,25 +951,25 @@
       title: "Local anaesthetic maximum dose", icon: "vaccines", reform: ["drug"],
       kw: "local anaesthetic anesthetic lignocaine lidocaine bupivacaine levobupivacaine ropivacaine prilocaine maximum safe dose toxic LAST lipid emulsion",
       form: function (t) {
-        var d = DATA("la-doses"); if (!d) return '<p class="kit-muted">Reference data not loaded.</p>';
+        var d = laTable(); if (!d) return '<p class="kit-muted">Reference data not loaded.</p>';
         var cur = laDrug(t);
         return '<div class="kit-grid">' +
-          fieldHtml({ id: "weight", label: "Ideal body weight", type: "number", unit: "kg", hint: "Doses count nobody above 70 kg." }, t.weight, "la") +
+          fieldHtml({ id: "weight", label: "Lean (ideal) body weight", type: "number", unit: "kg", hint: "Use lean weight in obesity; capped at absolute mg limit." }, t.weight, "la") +
           fieldHtml({ id: "drug", label: "Drug", type: "select", opts: d.drugs.map(function (x) { return x.label; }) }, t.drug, "la") +
           fieldHtml({ id: "adr", label: "Preparation", type: "select", opts: cur && cur.withAdrenaline ? ["Plain", "With adrenaline"] : ["Plain"] }, t.adr, "la") +
           fieldHtml({ id: "strength", label: "Strength", type: "select", opts: ((cur && cur.strengths) || []).map(function (x) { return x + "%"; }) }, t.strength, "la") + "</div>";
       },
       out: function (t) {
-        var r = laCalc(t), d = DATA("la-doses");
+        var r = laCalc(t), d = laTable();
         if (!r) return '<p class="kit-muted">Enter the weight and choose the drug.</p>';
         var basis = (r.p.mgPerKg != null ? r.p.mgPerKg + " mg/kg" : "") + (r.p.maxMg != null ? (r.p.mgPerKg != null ? ", not more than " : "at most ") + r.p.maxMg + " mg" : "");
         return '<div class="kit-result"><div><span>Maximum dose</span><strong>' + esc(r.mg) + ' mg</strong><small>' + esc(r.drug.label + (r.withA ? " with adrenaline" : ", plain")) + "</small></div>" +
           (r.ml != null ? "<div><span>Volume</span><strong>" + esc(r.ml) + " mL</strong><small>of " + esc(r.pct) + "% (" + esc(r.pct * 10) + " mg/mL)</small></div>" : "") + "</div>" +
-          '<p class="kit-muted">' + esc(basis) + (r.capped ? ": the weight-based dose is above the ceiling, so the ceiling applies" : "") + (r.wCapped ? ". Worked out for 70 kg, the most the source counts" : "") + ". Source: " + esc(laSrc(r, d)) + ".</p>" + notes(d.notes);
+          '<p class="kit-muted">' + esc(basis) + (r.capped ? ": the weight-based dose is above the ceiling, so the ceiling applies" : "") + (r.wCapped && r.weightCapKg ? ". Worked out for " + r.weightCapKg + " kg, the most the reference counts" : "") + ". Reference: " + esc(laSrc(r, d)) + ".</p>" + notes(d && d.notes);
       },
       text: function (t) {
         var r = laCalc(t); if (!r) return "";
-        return "Local anaesthetic maximum dose (" + laSrc(r, DATA("la-doses")) + "): " + r.drug.label + (r.withA ? " with adrenaline" : " plain") + ", dosing weight " + r.w + " kg" + (r.wCapped ? " (capped at 70)" : "") + ": " + r.mg + " mg" +
+        return "Local anaesthetic maximum dose (" + laSrc(r, laTable()) + "): " + r.drug.label + (r.withA ? " with adrenaline" : " plain") + ", dosing weight " + r.w + " kg" + (r.wCapped && r.weightCapKg ? " (capped at " + r.weightCapKg + ")" : "") + ": " + r.mg + " mg" +
           (r.ml != null ? " = " + r.ml + " mL of " + r.pct + "%" : "") + ".";
       },
       target: "management_plan"
@@ -963,10 +980,10 @@
       form: function (t) {
         var d = DATA("lund-browder"); if (!d) return '<p class="kit-muted">Reference data not loaded.</p>';
         var ai = burnsAge(t, d), fr = ["1/4", "1/2", "3/4", "All"];
-        return '<div class="kit-grid">' + fieldHtml({ id: "age", label: "Age column", type: "select", opts: d.ages.map(burnsAgeLabel) }, t.age, "burns") +
+        return '<div class="kit-grid">' + fieldHtml({ id: "age", label: "Age column", type: "select", opts: d.ages.map(burnsAgeLabel), empty: compactOn() ? "Choose age" : "" }, t.age, "burns") +
           fieldHtml({ id: "weight", label: "Weight", type: "number", unit: "kg" }, t.weight, "burns") + "</div>" +
           '<p class="kit-muted">For each region, how much has partial or full thickness burn (not simple redness).</p><div class="kit-grid">' +
-          d.regions.map(function (r) { return fieldHtml({ id: "r_" + r.id, label: r.label + (ai >= 0 ? " (" + r.percent[ai] + "%)" : ""), type: "select", opts: fr }, t["r_" + r.id], "burns"); }).join("") + "</div>";
+          d.regions.map(function (r) { return fieldHtml({ id: "r_" + r.id, label: r.label + (ai >= 0 ? " (" + r.percent[ai] + "%)" : ""), type: "select", opts: fr, empty: compactOn() ? "None" : "" }, t["r_" + r.id], "burns"); }).join("") + "</div>";
       },
       out: function (t) {
         var r = burnsCalc(t); if (!r) return '<p class="kit-muted">Choose the age column, then mark the burnt regions.</p>';
@@ -1179,6 +1196,43 @@
   function msAges() { return (BUNDLE && BUNDLE.data && BUNDLE.data.milestones && BUNDLE.data.milestones.ages) || []; }
   function msAt(age) { var a = msAges(); if (!a.length) return null; var m = a.filter(function (x) { return String(x.months) === String(age); })[0]; return m || a[0]; }
 
+  /* The one line a doctor scrolls back up for (compact screen): shown in the tool's sticky title while
+   * the inputs are being filled, so the result stays in view. Falls back to the tool's own text. */
+  var SUMS = {
+    "pregnancy-dating": function (t) { var r = dating(t); return r.edd ? "EDD " + fmtDate(r.edd) + (r.ok ? ", " + fmtGA(r.ga) : "") : ""; },
+    "growth-who": function (t) {
+      var r = TOOLS["growth-who"].compute(t); if (!r || !r.rows.length) return "";
+      return (r.sam ? "SAM; " : "") + r.rows.slice(0, 3).map(function (x) { return x.label.split("-for-").map(function (w) { return w.charAt(0).toUpperCase(); }).join("/") + " z " + x.z.toFixed(1); }).join(", ");
+    },
+    "la-dose": function (t) { var r = laCalc(t); return r ? "Max " + r.mg + " mg" + (r.ml != null ? " (" + r.ml + " mL of " + r.pct + "%)" : "") : ""; },
+    "burns-chart": function (t) { var r = burnsCalc(t); return r ? r.tbsa + "% TBSA" + (r.parkland != null ? ", Parkland " + r.parkland + " mL/24 h" : "") : ""; },
+    "ckd-grid": function (t) { var r = ckdCalc(t); return r ? "eGFR " + r.egfr + " (" + r.g + (r.a ? " " + r.a : "") + ")" + (r.a ? ", " + RISK_LABEL[r.risk].toLowerCase() + " risk" : "") : ""; },
+    "joint-chart": function (t) {
+      var r = jointCalc(t); if (r.das28esr != null) return "DAS28-ESR " + r.das28esr + " (" + activity(r.das28esr, DAS_BANDS).toLowerCase() + ")";
+      if (r.das28crp != null) return "DAS28-CRP " + r.das28crp + " (" + activity(r.das28crp, DAS_BANDS).toLowerCase() + ")";
+      if (r.cdai != null) return "CDAI " + r.cdai + " (" + activity(r.cdai, CDAI_BANDS).toLowerCase() + ")";
+      return r.tjc || r.sjc ? "Tender " + r.tjc + ", swollen " + r.sjc : "";
+    },
+    "odontogram": function (t) { var c = t.chart || {}; if (!Object.keys(c).some(function (n) { return c[n]; })) return ""; return (t.primary ? "dmft " : "DMFT ") + dmft(c, !!t.primary).total; },
+    "labour-care": function (t) { var e = lcgSorted(t); if (!DATA("lcg") || !e.length) return ""; var al = lcgAlerts(t); return e.length + " time points, " + (al.length ? al.length + " alert" + (al.length > 1 ? "s" : "") : "no alerts"); }
+  };
+  function toolSum(id, t) {
+    var f = SUMS[id], T = TOOLS[id], s = "";
+    try { s = f ? f(t) : (T && T.text ? T.text(t) : ""); } catch (e) { s = ""; }
+    s = String(s || "");
+    if (!f) { var i = s.indexOf(": "); if (i > 0 && i < 60) s = s.slice(i + 2); }
+    return s.replace(/\.$/, "");
+  }
+  function sumHtml(id, t) {
+    var s = toolSum(id, t);
+    return '<button type="button" class="kit-sum" data-kit-act="jump:' + id + '" data-kit-sum="' + id + '"' + (s ? "" : " hidden") + ' aria-label="Result: ' + esc(s) + '. Show the full result">' +
+      '<span>' + esc(s) + "</span>" + ms("south") + "</button>";
+  }
+  function setSum(rootEl, id, t) {
+    var b = rootEl && rootEl.querySelector('[data-kit-sum="' + id + '"]'); if (!b) return;
+    var s = toolSum(id, t); b.hidden = !s; b.querySelector("span").textContent = s; b.setAttribute("aria-label", "Result: " + s + ". Show the full result");
+  }
+
   function toolHtml(id, k, host) {
     var T = TOOLS[id]; if (!T) return "";
     if (T.opdOnly && host.kind !== "opd") return "";
@@ -1187,9 +1241,11 @@
       var ps = String((host.patient() || {}).sex || "");
       if (/^m/i.test(ps)) t.sex = "Male"; else if (/^f/i.test(ps)) t.sex = "Female";
     }
-    return '<section class="kit-card kit-tool" data-kit-tool="' + id + '"><h3>' + ms(T.icon) + esc(T.title) + "</h3>" + T.form(t) +
+    var title = "<h3>" + ms(T.icon) + esc(T.title) + "</h3>";
+    if (compactOn()) title = '<div class="kit-thead">' + title + (T.text ? sumHtml(id, t) : "") + "</div>";
+    return '<section class="kit-card kit-tool" data-kit-tool="' + id + '">' + title + T.form(t) +
       '<div class="kit-out" data-kit-out="' + id + '" aria-live="polite">' + T.out(t) + "</div>" +
-      (T.text ? '<div class="kit-row">' + addBtn("tool:" + id, host, host.kind === "opd" ? "Add to " + targetName(host, T.target) : "Copy") + "</div>" : "") + "</section>";
+      (T.text ? '<div class="kit-row">' + addBtn("tool:" + id, host, host.kind === "opd" || host.addToNote ? "Add to " + targetName(host, T.target) : "Copy") + "</div>" : "") + "</section>";
   }
 
   /* Investigations (owner, 2026-09-26): tick the ones you want, then ONE button puts them on the
@@ -1216,7 +1272,7 @@
       '<div class="kit-ticks">' + rows + "</div>" +
       '<div class="kit-tickbar"><button type="button" class="kit-link" data-kit-act="invall">' + (allOn ? "Clear all" : "Select all " + list.length) + "</button>" +
       '<button type="button" class="kit-add kit-addq" data-kit-act="invadd"' + (n ? "" : " disabled") + ">" + ms(canQueue ? "playlist_add" : "content_copy") +
-      (canQueue ? "Add " + n + " to investigations" : "Copy " + n + " tests") + "</button></div></section>";
+      (!n && compactOn() ? (canQueue ? "Tick tests to add" : "Tick tests to copy") : canQueue ? "Add " + n + " to investigations" : "Copy " + n + " tests") + "</button></div></section>";
   }
   /* Protocols: Open reads it, Assign opens it with its instruction tick list so the ones that apply
    * land in this patient's case sheet (opd-emr.js protoAssign, flag smd_protocol_assign). */
@@ -1249,10 +1305,18 @@
     if (!kit) return '<div class="kit" data-kit-root data-kit-key="' + esc(ctx.key) + '" data-kit-host="' + host.kind + '">' + '<div class="kit-empty">No kit selected.</div>' + chips + "</div>";
     var blocked = host.kind === "opd" && !host.canWrite() ? '<div class="kit-status">' + ms("lock") + "<span>" + esc(writeNote(host)) + "</span></div>"
       : host.kind === "opd" && !host.ready() ? '<div class="kit-status">' + ms("hourglass_top") + "<span>" + esc(host.readyNote ? host.readyNote() : "Loading the assessment…") + "</span></div>" : "";
-    var head = '<div class="kit-head"><div><span class="kit-kicker">Specialty kit</span><h2>' + esc(kit.label) + "</h2></div>" +
-      (kit.id === mine ? '<span class="kit-mine">' + ms("star") + "My specialty</span>" : '<button type="button" class="kit-link" data-kit-act="mine:' + esc(kit.id) + '">Set as my specialty</button>') + "</div>";
+    var compact = compactOn();
+    var mineHtml = compact
+      ? (kit.id === mine ? '<span class="kit-mine kit-hstar" role="img" aria-label="My specialty" title="My specialty">' + ms("star") + "</span>"
+        : '<button type="button" class="kit-link kit-hbtn kit-hstar" data-kit-act="mine:' + esc(kit.id) + '" aria-label="Set as my specialty" title="Set as my specialty">' + ms("star") + "</button>")
+      : kit.id === mine ? '<span class="kit-mine">' + ms("star") + "My specialty</span>" : '<button type="button" class="kit-link" data-kit-act="mine:' + esc(kit.id) + '">Set as my specialty</button>';
+    var docsOn = !!(G.SMD_DOCS && G.SMD_DOCS.on && G.SMD_DOCS.on());
+    var head = compact
+      ? '<div class="kit-head kit-head-c"><h2>' + esc(kit.label) + '</h2><div class="kit-hacts">' + mineHtml +
+        (docsOn ? '<button type="button" class="kit-hbtn kit-docs" data-kit-act="docs" aria-label="' + (host.kind === "opd" ? "Certificate, referral letter, consent form or handout for this patient" : "Certificates, consent forms and handouts") + '">' + ms("description") + "Documents</button>" : "") + "</div></div>"
+      : '<div class="kit-head"><div><span class="kit-kicker">Specialty kit</span><h2>' + esc(kit.label) + "</h2></div>" + mineHtml + "</div>";
     var tools = (kit.tools || []).map(function (id) { return toolHtml(id, k, host); }).join("");
-    var docs = (G.SMD_DOCS && G.SMD_DOCS.on && G.SMD_DOCS.on()) ? '<button type="button" class="kit-pill kit-docs" data-kit-act="docs">' + ms("description") +
+    var docs = (!compact && docsOn) ? '<button type="button" class="kit-pill kit-docs" data-kit-act="docs">' + ms("description") +
       (host.kind === "opd" ? "Certificate, referral letter, consent form or handout for this patient" : "Certificates, consent forms and handouts") + "</button>" : "";
     var secs = (kit.sections || []).map(function (s) { return sectionHtml(kit, s, k, host); }).join("");
     var osets = (host.queueTests && (kit.orderSets || []).length) ? '<section class="kit-card"><h3>' + ms("playlist_add_check") + "Order sets</h3>" +
@@ -1268,13 +1332,13 @@
     var adv = (kit.advice || []).length ? '<section class="kit-card"><h3>' + ms("record_voice_over") + "Patient advice</h3>" + kit.advice.map(function (a) {
       return '<div class="kit-adv"><b>' + esc(a.title) + "</b><p>" + esc(a.text) + "</p>" + addBtn("adv:" + a.id, host, host.kind === "opd" ? "Add to " + targetName(host, a.target) : "Copy") + "</div>";
     }).join("") + "</section>" : "";
-    var src = '<section class="kit-card kit-src"><h3>' + ms("menu_book") + "Sources</h3><ol>" + (kit.sources || []).map(function (s) {
+    var src = '<section class="kit-card kit-src"><h3>' + ms("menu_book") + "Reference</h3><ol>" + (kit.sources || []).map(function (s) {
       return '<li><a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.title) + "</a><span>" + esc(s.org) + " · " + esc(s.year) + "</span></li>";
     }).join("") + '</ol><p class="kit-muted">Decision support only. The kit adds text for you to check and edit; it never saves, signs or orders anything.</p>' +
       '<p class="kit-duty">' + esc(DUTY_LINE) + "</p></section>";
     var share = shareHtml(kit, k, host);
     if (share) setTimeout(fillUnits, 0);
-    return '<div class="kit" data-kit-root data-kit-key="' + esc(ctx.key) + '" data-kit-host="' + host.kind + '">' + head + reviewNote(kit, host) + blocked + docs + tools + secs + adv + osets + share + inv + protos + calcs + src + chips + "</div>";
+    return '<div class="kit' + (compact ? " kit-c" : "") + '" data-kit-root data-kit-key="' + esc(ctx.key) + '" data-kit-host="' + host.kind + '">' + head + reviewNote(kit, host, compact) + blocked + docs + tools + secs + adv + osets + share + inv + protos + calcs + src + chips + "</div>";
   }
 
   /* ---- wave 2 (kits-share.js, flag smd_kits_share, default OFF): the hospital's own version of the kit,
@@ -1380,7 +1444,7 @@
     Array.prototype.forEach.call(D.querySelectorAll("[data-kit-root]"), function (rootEl) {
       var k = ks(rootEl.getAttribute("data-kit-key"));
       Array.prototype.forEach.call(rootEl.querySelectorAll("[data-kit-out]"), function (o) {
-        var id = o.getAttribute("data-kit-out"), T = TOOLS[id]; if (T) o.innerHTML = T.out(toolState(k, id));
+        var id = o.getAttribute("data-kit-out"), T = TOOLS[id]; if (T) { o.innerHTML = T.out(toolState(k, id)); setSum(rootEl, id, toolState(k, id)); }
       });
     });
   }
@@ -1447,13 +1511,92 @@
     if (toolId === "milestones" && fid.indexOf("done:") === 0) { t.done = t.done || {}; t.done[fid.slice(5)] = val; return; }
     if (TT.set) TT.set(t, fid, val); else t[fid] = val;
     if (TT.reform && TT.reform.indexOf(fid) >= 0) { hostFor(el).repaint(); return; }
-    var out = el.closest("[data-kit-root]").querySelector('[data-kit-out="' + toolId + '"]');
+    var rootEl = el.closest("[data-kit-root]"), out = rootEl.querySelector('[data-kit-out="' + toolId + '"]');
     if (out) out.innerHTML = TOOLS[toolId].out(t);
+    setSum(rootEl, toolId, t);
   }
+  function secSets(sec, k) {
+    var sets = {};
+    (sec.fields || []).forEach(function (f) { if (f.set && k.vals[f.id] != null && String(k.vals[f.id]).trim() !== "" && f.type !== "check") sets[f.set] = f.type === "date" && parseISO(k.vals[f.id]) ? fmtDate(parseISO(k.vals[f.id])) : String(k.vals[f.id]).trim(); });
+    return sets;
+  }
+  /* Everything filled in the current kit as export items { label, target, text, sets }: its sections, then its tools, each aimed at the
+     EMR field the kit already names for it. */
+  function exportItems(kit, k) {
+    var out = [];
+    (kit.sections || []).forEach(function (sec) { var t = composeSection(sec, k.vals); if (t) out.push({ label: sec.title || sec.id, target: sec.target, text: t, sets: secSets(sec, k) }); });
+    (kit.tools || []).forEach(function (id) {
+      var T = TOOLS[id]; if (!T || !T.text || !k.tools[id]) return;
+      var t = ""; try { t = T.text(k.tools[id]); } catch (e) { t = ""; }
+      if (t) out.push({ label: T.title, target: T.target, text: t, sets: T.sets ? T.sets(k.tools[id]) : {} });
+    });
+    return out;
+  }
+  /** Export to the EMR. mode "each" (one tap): every item into its own field. mode "one": all items joined into ONE text block in
+   *  opts.field. One repaint and one toast either way (host.insertMany). Returns the number of items exported. */
+  function exportAll(opts) {
+    var host = opts.host, k = ks(opts.key), kit = kitById(k.kitId);
+    if (!kit) { toast("Pick a specialty kit first."); return 0; }
+    if (!host.canWrite() || !host.ready()) { toast(host.canWrite() ? (host.readyNote ? host.readyNote() : "Not ready yet.") : (host.writeNote ? host.writeNote() : "This note cannot be written.")); return 0; }
+    var items = exportItems(kit, k);
+    if (!items.length) { toast(!GROWTH && (kit.tools || []).indexOf("growth-who") >= 0 ? "Growth tables are still loading." : "Nothing to export yet. Use a tool or fill a section first."); return 0; }
+    var list;
+    if (opts.mode === "one") {
+      var sets = {}; items.forEach(function (it) { Object.keys(it.sets || {}).forEach(function (n) { sets[n] = it.sets[n]; }); });
+      list = [{ field: opts.field || "History_present_illness", text: kit.label + " (" + items.map(function (it) { return it.label; }).join(", ") + "):\n" + items.map(function (it) { return it.text; }).join("\n"), sets: sets }];
+    } else list = items.map(function (it) { return { field: it.target, text: it.text, sets: it.sets || {} }; });
+    if (host.insertMany) host.insertMany(list); else list.forEach(function (it) { host.insert(it.field, it.text, it.sets); });
+    return items.length;
+  }
+  /* The kit that holds a tool, preferring the doctor's own: the kit sheet opens there when a field button is tapped. */
+  function kitHoldingTool(toolId) {
+    var mine = kitById(mySpecialty());
+    if (mine && (mine.tools || []).indexOf(toolId) >= 0) return mine.id;
+    var hit = (kitList() || []).filter(function (kk) { return (kk.tools || []).indexOf(toolId) >= 0; })[0];
+    return hit ? hit.id : "";
+  }
+
+  /* ======================================= generic host sheet =======================================
+   * The kit in a sheet for a host with its own notes (ICU and ward, owner 2026-10-28): openHostSheet({ host, key, title, exportLabel,
+   * oneLabel }). The footer's Export puts every result the doctor used into the host's note in one tap (host.insertMany); "One combined
+   * note" joins them into one block. The host decides where a note goes (ICU: the patient timeline). */
+  function hsEl() { return D && D.getElementById("smdKitHost"); }
+  function renderHostSheet() {
+    var el = hsEl(); if (!el || !HS.host) return;
+    var body = el.querySelector(".kit-sheet-body"); if (!body) return;
+    var top = body.scrollTop;
+    body.innerHTML = kitBody({ host: HS.host, key: HS.key, defaultKit: mySpecialty() });
+    body.scrollTop = top;
+  }
+  function openHostSheet(opts) {
+    if (!D || !flagOn() || !opts || !opts.host) return;
+    HS = { host: opts.host, key: opts.key || "host", opts: opts };
+    var wrap = hsEl();
+    if (!wrap) {
+      wrap = D.createElement("div"); wrap.id = "smdKitHost"; wrap.setAttribute("role", "dialog"); wrap.setAttribute("aria-modal", "true"); wrap.setAttribute("aria-label", "Specialty tools");
+      D.body.appendChild(wrap);
+    }
+    wrap.innerHTML = '<div class="kit-sheet"><header class="kit-sheet-top"><button type="button" class="kit-x" data-kit-act="hclose" aria-label="Close specialty tools">' + ms("close") + "</button><h1>" + esc(opts.title || "Specialty tools") + "</h1><span></span></header>" +
+      '<div class="kit-sheet-body"></div><footer class="kit-hfoot"><button type="button" class="kit-hexport" data-kit-act="hexport">' + ms("upload") + esc(opts.exportLabel || "Export to EMR") + "</button>" +
+      '<button type="button" class="kit-hexport ghost" data-kit-act="hexport1">' + esc(opts.oneLabel || "One combined note") + "</button></footer></div>";
+    wrap.classList.add("on"); D.body.style.overflow = "hidden";
+    renderHostSheet();
+    loadKits().then(function () { if (HS.host === opts.host) { if (opts.tool && kitHoldingTool(opts.tool)) ks(HS.key).kitId = kitHoldingTool(opts.tool); renderHostSheet(); if (opts.tool) { var t = wrap.querySelector('[data-kit-tool="' + opts.tool + '"]'); if (t && t.scrollIntoView) t.scrollIntoView({ block: "start" }); } } }, function () {});
+    if (opts.tool === "growth-who") loadGrowth().then(function () { renderHostSheet(); }, function () {});
+  }
+  function closeHostSheet() { var el = hsEl(); if (el) el.classList.remove("on"); if (D) D.body.style.overflow = ""; HS.host = null; micStop(); }
+
   function onClick(e) {
     var btn = e.target && e.target.closest && e.target.closest("[data-kit-act]"); if (!btn) return;
     var act = btn.getAttribute("data-kit-act"), i = act.indexOf(":"), cmd = i < 0 ? act : act.slice(0, i), arg = i < 0 ? "" : act.slice(i + 1);
     if (cmd === "close") { micStop(); close(); return; }
+    if (cmd === "hclose") { closeHostSheet(); return; }
+    if (cmd === "hexport" || cmd === "hexport1") {
+      if (!HS.host) return;
+      var nx = exportAll({ host: HS.host, key: HS.key, mode: cmd === "hexport1" ? "one" : "each", field: HS.host.exportField || "" });
+      if (nx) closeHostSheet();
+      return;
+    }
     var key = keyOf(btn); if (!key) return;
     var host = hostFor(btn), k = ks(key), kit = kitById(k.kitId);
     if (cmd === "kit") { k.kitId = arg; k.picker = false; k.pickerQ = ""; k.invSel = {}; pushRecent(arg); var kk = kitById(arg); if (kk && kk.scribe && host.setScribe) host.setScribe(kk.scribe); host.repaint(); return; }
@@ -1461,22 +1604,22 @@
     if (cmd === "docs") { if (G.SMD_DOCS) G.SMD_DOCS.open({ ctx: host.patient && host.kind === "opd" && host.consult ? host.consult() : null, kitId: kit.id, kitSummary: host.kind === "opd" ? kitSummary(kit, k) : "" }); return; }
     if (cmd === "picker") { k.picker = !k.picker; host.repaint(); if (k.picker && D) { var qi = D.getElementById("kit_picker_q"); if (qi) try { qi.focus(); } catch (e) {} } return; }
     if (cmd === "mine") { setMySpecialty(arg, "manual"); toast("Saved as your specialty."); host.repaint(); return; }
-    if (!kit) return;
-    if (cmd === "sec") {
-      var sec = findSection(kit, arg); if (!sec) return;
-      var text = composeSection(sec, k.vals);
-      var sets = {};
-      sec.fields.forEach(function (f) { if (f.set && k.vals[f.id] != null && String(k.vals[f.id]).trim() !== "" && f.type !== "check") sets[f.set] = f.type === "date" && parseISO(k.vals[f.id]) ? fmtDate(parseISO(k.vals[f.id])) : String(k.vals[f.id]).trim(); });
-      if (!text) { toast("Fill in at least one finding first."); return; }
-      apply(host, sec.target, text, sets); return;
-    }
-    if (cmd === "clr") { var s2 = findSection(kit, arg); if (s2) s2.fields.forEach(function (f) { delete k.vals[f.id]; }); host.repaint(); return; }
+    // a tool needs no kit: the one-tool sheet inside a host's notes has none selected
     if (cmd === "tool") {
       var T = TOOLS[arg]; if (!T || !T.text) return;
       var tt = T.text(toolState(k, arg));
       if (!tt) { toast(arg === "growth-who" && !GROWTH ? "Growth tables are still loading." : "Nothing to add yet."); return; }
       apply(host, T.target, tt, T.sets ? T.sets(toolState(k, arg)) : {}); return;
     }
+    if (!kit) return;
+    if (cmd === "sec") {
+      var sec = findSection(kit, arg); if (!sec) return;
+      var text = composeSection(sec, k.vals);
+      var sets = secSets(sec, k);
+      if (!text) { toast("Fill in at least one finding first."); return; }
+      apply(host, sec.target, text, sets); return;
+    }
+    if (cmd === "clr") { var s2 = findSection(kit, arg); if (s2) s2.fields.forEach(function (f) { delete k.vals[f.id]; }); host.repaint(); return; }
     if (cmd === "adv") { var a = (kit.advice || []).filter(function (x) { return x.id === arg; })[0]; if (a) apply(host, a.target, a.text, {}); return; }
     if (cmd === "inv") { var inv = (kit.investigations || [])[+arg]; if (inv && host.investigate) host.investigate(inv.query); return; }
     if (cmd === "invtick") { var sel = invSelOf(k); sel[+arg] = !sel[+arg]; host.repaint(); return; }
@@ -1503,6 +1646,14 @@
       var codes = TOOTH.map(function (x) { return x[0]; }), cur = t.chart[arg] || "", nx = codes[(codes.indexOf(cur) + 1) % codes.length];
       if (nx) t.chart[arg] = nx; else delete t.chart[arg];
       host.repaint(); return;
+    }
+    if (cmd === "jump") {   // sticky result line: bring the full result into view
+      var jo = btn.closest("[data-kit-root]").querySelector('[data-kit-out="' + arg + '"]');
+      if (jo) {
+        var calm = false; try { calm = G.matchMedia && G.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+        try { jo.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" }); } catch (e) { jo.scrollIntoView(); }
+      }
+      return;
     }
     if (cmd === "dent") { var td = toolState(k, "odontogram"); td.primary = arg === "prim"; host.repaint(); return; }
     if (cmd === "gchart") { toolState(k, "growth-who").chart = arg; var go = btn.closest("[data-kit-root]").querySelector('[data-kit-out="growth-who"]'); if (go) go.innerHTML = TOOLS["growth-who"].out(toolState(k, "growth-who")); return; }
@@ -1570,7 +1721,35 @@
     D.addEventListener("smd:profile-loaded", onProfile, false);
   }
 
+  /* ======================================= tool buttons inside a host's own notes (owner 2026-10-28) =======================================
+   * Not a separate module: the OPD notes put a small button beside the field a tool belongs to (LMP, Weight and Height, Local
+   * examination, Management plan). It opens just that tool in a small sheet; its Add button writes into the tool's own target field
+   * (the same insert the Specialty tab uses). Which buttons show follows the doctor's specialty: an obstetrician sees the dating
+   * button, a paediatrician the growth chart; with no specialty set, all of them. */
+  var FIELD_TOOLS = { LMP: "pregnancy-dating", Weight: "growth-who", Height: "growth-who", local_examination: "burns-chart", management_plan: "la-dose" };
+  var KIT_FIELD_TOOLS = {
+    obgyn: ["pregnancy-dating"], paediatrics: ["growth-who"], anaesthesia: ["la-dose"], emergency: ["burns-chart", "la-dose", "growth-who"],
+    "general-surgery": ["burns-chart", "la-dose"], orthopaedics: ["la-dose", "burns-chart"], "community-medicine": ["growth-who", "pregnancy-dating"]
+  };
+  /* fieldTool(fieldName) -> { id, title, icon } for the tool button that belongs beside that field for this doctor, else null. */
+  function fieldTool(field) {
+    var id = FIELD_TOOLS[field];
+    if (!id || !TOOLS[id] || !flagOn()) return null;
+    var mine = mySpecialty();
+    if (mine && (KIT_FIELD_TOOLS[mine] || []).indexOf(id) < 0) return null;
+    return { id: id, title: TOOLS[id].title, icon: TOOLS[id].icon };
+  }
+  /* toolSheetBody(id, { host, key }) -> the one tool's card, wired like the kit tab (same state key, same Add). */
+  function toolSheetBody(id, ctx) {
+    if (!TOOLS[id] || !ctx || !ctx.host) return "";
+    return '<div class="kit" data-kit-root data-kit-key="' + esc(ctx.key) + '" data-kit-host="' + ctx.host.kind + '">' + toolHtml(id, ks(ctx.key), ctx.host) + "</div>";
+  }
+  function toolTitle(id) { return TOOLS[id] ? TOOLS[id].title : ""; }
+
   var API = {
+    exportAll: exportAll, exportItems: function (key) { var kk = ks(key), kit = kitById(kk.kitId); return kit ? exportItems(kit, kk) : []; }, kitHoldingTool: kitHoldingTool,
+    openHostSheet: openHostSheet, closeHostSheet: closeHostSheet, renderHostSheet: renderHostSheet,
+    fieldTool: fieldTool, toolSheetBody: toolSheetBody, toolTitle: toolTitle, _FIELD_TOOLS: FIELD_TOOLS, _KIT_FIELD_TOOLS: KIT_FIELD_TOOLS,
     open: open, close: close, html: kitBody, loadKits: loadKits, loadGrowth: loadGrowth, kits: kitList, kit: kitById,
     mySpecialty: mySpecialty, setMySpecialty: setMySpecialty, myScribe: myScribe, myLabel: myLabel, kitForProfile: kitForProfile, state: ks, forget: forget, on: flagOn, notifiable: notifiable, groups: groupList,
     KITS_V: KITS_V, GROWTH_V: GROWTH_V, DUTY_LINE: DUTY_LINE, TOOL_IDS: Object.keys(TOOLS), refresh: refresh, _kitSummary: kitSummary, _histHtml: histHtml, _unitHtml: unitHtml,

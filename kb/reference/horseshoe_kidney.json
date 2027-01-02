@@ -1,6 +1,7 @@
 {
   "id": "horseshoe_kidney",
   "name": "Horseshoe kidney",
+  "hyTerms": ["metanephric masses","lower poles","inferior mesenteric artery","isthmus","anteriorly directed pelves","high ureteric insertions","ureteropelvic junction obstruction","calculus formation","multiple accessory arteries","lower than normal","Wilms tumour","renal and transitional cell tumours","retroperitoneal sarcoma","Turner syndrome","trisomy 18","MAG3 diuretic renogram","differential function","Micturating cystourethrogram (MCUG)","Crossed fused renal ectopia","Pelvic or ectopic kidney","Malrotated kidney without fusion","Nephroptosis","pyeloplasty","culture-directed antibiotics","CT or MR angiography","Renal ultrasound","hydronephrosis","impaired drainage"],
   "aliases": [
     "renal fusion anomaly",
     "horseshoe kidney anomaly",
@@ -106,6 +107,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of horseshoe kidney."
+    },
+    {
+      "id": "horseshoe_kidney-horseshoe-kidney-renal-agenesis-total-management-kdigo-aua-eau",
+      "title": "Horseshoe Kidney & Renal Agenesis Total Management (KDIGO / AUA / EAU)",
+      "page": "/kb/pathways/horseshoe-kidney-renal-agenesis-total-management-kdigo-aua-eau.html"
     }
   ],
   "tables": [
@@ -426,6 +432,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "horseshoe-kidney-fig1",
+      "type": "image",
+      "title": "Horseshoe Kidney CT",
+      "src": "v1/kb/media/horseshoe-kidney-fig1.webp",
+      "alt": "Coronal abdominal CT showing both kidneys fused across midline by parenchymal isthmus.",
+      "caption": "Coronal CT shows horseshoe kidney with midline isthmus fusion. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

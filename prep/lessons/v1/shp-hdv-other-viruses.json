@@ -3,7 +3,7 @@
  "module": "shp-hdv-other-viruses",
  "subject": "ss-hepatology",
  "title": "Hepatitis D and Other Hepatotropic Infections",
- "minutes": 5,
+ "minutes": 6,
  "steps": [
   {
    "tx": "Hepatitis D virus (HDV) is a defective **RNA virus** that needs hepatitis B surface antigen (HBsAg) to package its envelope. It cannot infect anyone without HBV. Therefore, HBsAg-negative patients cannot have HDV infection. HDV spreads through blood and needle exposure, and it worsens the course of HBV disease.",
@@ -114,9 +114,65 @@
    }
   },
   {
+   "tx": "The paired panels contrast confluent **liver necrosis** with intranuclear viral inclusions on routine stain against brown **HSV positive nuclei** on immunohistochemistry. The lesson contrast is the point: while **CMV** and EBV hepatitis usually run mild, herpes simplex hepatitis runs severe and fulminant with very high enzymes and fever. Seeing necrosis plus stained nuclei teaches learners to recognise this urgent pattern early and act.",
+   "say": "These two liver panels show confluent necrosis with viral inclusions on routine stain and brown HSV positive nuclei on special stain. They mark herpes simplex hepatitis as the severe fulminant outlier beside milder CMV and EBV patterns. The message is to spot this destructive picture early because fever with soaring enzymes needs urgent care.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/shp-hdv-other-viruses-gen1.webp",
+    "alt": "Paired liver sections show confluent necrosis with inclusions beside brown HSV positive nuclei on special stain.",
+    "caption": "HSV hepatitis with necrosis and stained nuclei, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Hepatitis E deserves special mention in pregnancy, where it carries a high risk of **fulminant hepatic failure**, especially in third trimester. Malarial hepatopathy causes jaundice with raised bilirubin in severe Plasmodium falciparum infection. In India, always test for hepatitis E in pregnant women with jaundice and monitor INR closely.",
    "say": "Hepatitis E carries a high risk of fulminant hepatic failure in pregnancy, especially in the third trimester. Malarial hepatopathy causes jaundice in severe Plasmodium falciparum infection. In India, pregnant women with jaundice should be tested for hepatitis E and their INR monitored closely.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Hepatitis D is defective and needs HBsAg, so HBsAg negative patients cannot have it. Superinfection on chronic hepatitis B progresses fast, while coinfection usually resolves. Rising INR with encephalopathy warns of liver failure even as transaminases fall, and hepatitis E is dangerous in pregnancy.",
+   "say": "High-yield for the exam: Hepatitis D is defective and needs HBsAg, so HBsAg negative patients cannot have it. Superinfection on chronic hepatitis B progresses fast, while coinfection usually resolves. Rising INR with encephalopathy warns of liver failure even as transaminases fall, and hepatitis E is dangerous in pregnancy.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "HDV envelope requirement",
+      "Needs HBsAg from hepatitis B"
+     ],
+     [
+      "Coinfection course",
+      "Usually self limiting, low chronicity"
+     ],
+     [
+      "Superinfection course",
+      "Rapid progression to cirrhosis"
+     ],
+     [
+      "Active HDV markers",
+      "IgM anti-HDV, HDV RNA"
+     ],
+     [
+      "Liver failure warning sign",
+      "Rising INR plus encephalopathy"
+     ],
+     [
+      "HSV hepatitis pattern",
+      "Fulminant, very high transaminases, fever"
+     ],
+     [
+      "Weil disease pairing",
+      "Jaundice with renal failure"
+     ],
+     [
+      "Hepatitis E in pregnancy",
+      "High fulminant failure, third trimester"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [

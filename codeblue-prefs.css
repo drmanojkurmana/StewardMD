@@ -294,6 +294,8 @@
   margin: 16px 0 8px; letter-spacing: 0.02em;
 }
 #cbpRoot .cbp-label:first-child { margin-top: 0; }
+#cbpRoot .cbp-sheet > .cbp-note { flex: none; margin: 0; padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--cbp-line, #343a40); }
+#cbpRoot .cbp-sheet > .cbp-body { padding-bottom: 20px; }
 #cbpRoot .cbp-note { font-size: 14px; color: var(--cbp-muted, #aab2bd); margin: 8px 0; }
 #cbpRoot .cbp-count { font-weight: 400; }
 #cbpRoot .cbp-sr {
@@ -394,7 +396,7 @@
   background: var(--cbp-accent, #3b82f6); border-color: var(--cbp-accent, #3b82f6);
   color: var(--cbp-accent-ink, #101317); min-height: 52px;
 }
-#cbpRoot .cbp-btn:focus-visible, #cbpRoot .cbp-input:focus-visible,
+#cbpRoot .cbp-btn:focus-visible,
 #cbpRoot .cbp-range:focus-visible {
   outline: 2px solid var(--cbp-accent, #3b82f6); outline-offset: 2px;
 }

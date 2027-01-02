@@ -16,7 +16,7 @@ body.dark .pn-root { --pc-warn-bg: #33270f; --pc-warn-line: #6b5420; }
 .pn-root .pc-lbl { font-size: 13px; font-weight: 700; color: var(--pn-mut); text-transform: uppercase; letter-spacing: .04em; padding-top: 4px; }
 .pn-root #pcCreateView .pn-chip { min-height: 44px; }
 .pn-root .pc-in { width: 100%; min-height: 48px; padding: 12px 14px; border: 1.5px solid var(--pn-line); border-radius: var(--pn-r-md); background: var(--pn-card); color: var(--pn-text); font: inherit; font-size: 16px; }
-.pn-root .pc-in:focus { outline: none; border-color: var(--pn-pri); }
+.pn-root .pc-in:focus, .pn-root .pc-in:focus-visible { outline: none; box-shadow: none; border-color: color-mix(in srgb, var(--pn-text) 32%, var(--pn-line)); }
 .pn-root .pc-ta { min-height: 180px; resize: vertical; line-height: 1.5; }
 .pn-root .pc-file { padding: 10px 14px; border-radius: var(--pn-r-md); background: var(--pn-s1); overflow-wrap: anywhere; }
 .pn-root .pc-check { display: flex; align-items: flex-start; gap: 12px; min-height: 44px; padding: 10px 12px; border: 1px solid var(--pn-edge); box-shadow: var(--pn-elev); border-radius: var(--pn-r-lg); background: var(--pn-card); text-align: left; font-size: 15px; }
@@ -110,6 +110,8 @@ body.dark .pn-root .pc-pimg { background: #e9eef0; }
 .pn-root .pc-pulse { flex: 0 0 auto; width: 10px; height: 10px; border-radius: 50%; background: var(--pn-pri); box-shadow: 0 0 0 0 var(--pn-pri); animation: pc-pulse 1.6s ease-out infinite; }
 @keyframes pc-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--pn-pri) 55%, transparent); } 100% { box-shadow: 0 0 0 10px transparent; } }
 .pn-root .pc-capl { text-align: center; }
+.pn-root .pc-mk2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.pn-root .pc-mk2 .pn-btn { width: 100%; }
 .pn-root .pc-skel { height: 76px; border-radius: var(--pn-r-lg); background: linear-gradient(90deg, var(--pn-s1) 0%, var(--pn-s2) 50%, var(--pn-s1) 100%); background-size: 200% 100%; animation: pc-shimmer 1.4s ease-in-out infinite; }
 @keyframes pc-shimmer { to { background-position: -200% 0; } }
 .pn-root .pc-decks .pn-load { padding: 12px; }

@@ -1,6 +1,7 @@
 {
   "id": "peripheral_neuropathy",
   "name": "Peripheral Neuropathy",
+  "hyTerms": ["glove-and-stocking","length-dependent axonopathies","sensory neuronopathy/ganglionopathy","segmental demyelination","conduction block","temporal dispersion","pupil-sparing","mononeuropathy multiplex","amyloid polyneuropathy","monoclonal gammopathy","anti-Hu","Charcot-Marie-Tooth","Nerve conduction studies and needle EMG","low-amplitude potentials","prolonged distal latencies","conduction velocities","fibrillations on EMG","small-fiber neuropathy","methylmalonic acid and homocysteine","free light chains and kappa/lambda ratio","elevated CSF protein","intravenous immunoglobulin or plasma exchange","multifocal motor neuropathy","B12 deficiency","Diabetic third nerve palsies","cryoglobulinemia"],
   "system": "Neurology",
   "class": "non_infective",
   "chapter": 457,
@@ -87,7 +88,8 @@
       "Harrison 22e p.3597",
       "Harrison 22e p.3598",
       "Harrison 22e p.3604",
-      "Harrison 22e p.3612"
+      "Harrison 22e p.3612",
+      "Allen JA et al. Subcutaneous efgartigimod in chronic inflammatory demyelinating polyneuropathy (ADHERE). Lancet Neurol 2024"
     ],
     "crossLinks": [
       "gbs",
@@ -96,7 +98,7 @@
     ],
     "management": [
       "Direct treatment at the underlying cause: optimise glycaemic control in diabetes, correct vitamin B12 or folate deficiency, withdraw offending drugs and toxins and abstain from alcohol",
-      "Treat immune-mediated demyelinating neuropathy specifically, with intravenous immunoglobulin or plasma exchange for Guillain-Barre syndrome and corticosteroids, immunoglobulin or plasma exchange for CIDP",
+      "Treat immune-mediated demyelinating neuropathy specifically, with intravenous immunoglobulin or plasma exchange for Guillain-Barre syndrome and corticosteroids, immunoglobulin or plasma exchange for CIDP, with the FcRn blocker efgartigimod (FDA June 2024) as a maintenance option",
       "Relieve neuropathic pain with agents such as gabapentinoids, duloxetine or tricyclic antidepressants",
       "Provide supportive care with foot care, protection of insensate skin, gait aids and physiotherapy or occupational therapy",
       "Manage autonomic features such as postural hypotension and gastrointestinal and bladder dysfunction symptomatically",
@@ -135,6 +137,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of peripheral neuropathy."
+    },
+    {
+      "id": "peripheral_neuropathy-peripheral-neuropathy-total-management-aan-2022-ean-pns-icmr-ian",
+      "title": "Peripheral Neuropathy Total Management (AAN 2022 / EAN-PNS / ICMR-IAN)",
+      "page": "/kb/pathways/peripheral-neuropathy-total-management-aan-2022-ean-pns-icmr-ian.html"
     }
   ],
   "tables": [
@@ -182,21 +189,6 @@
       "id": "c1",
       "label": "Harrison's Principles of Internal Medicine, 22e",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 384-3",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 11-2",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c4",
-      "label": "Tables PDF, Table 385-3",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -658,6 +650,26 @@
           "label": "No"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "peripheral-neuropathy-fig1",
+      "type": "image",
+      "title": "Neuropathy Distribution Patterns",
+      "src": "v1/kb/media/peripheral-neuropathy-fig1.webp",
+      "alt": "Three diagrams of human figures illustrating peripheral neuropathy patterns: length-dependent symmetric distal sensory loss, symmetric proximal and distal weakness, and asymmetric multifocal deficits.",
+      "caption": "Key patterns of peripheral neuropathy aid diagnosis: distal symmetric, proximal/distal, and multifocal. Illustration: StewardMD original.",
+      "ar": 1.8349
+    },
+    {
+      "id": "peripheral-neuropathy-fig2",
+      "type": "image",
+      "title": "Axonal Peripheral Neuropathy Patterns",
+      "src": "v1/kb/media/peripheral-neuropathy-fig2.webp",
+      "alt": "Body shows stocking sensory loss beside dying back axon, demyelinating Schwann segment and aetiology mnemonic list.",
+      "caption": "Stocking neuropathy, axonal and demyelinating diagrams. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

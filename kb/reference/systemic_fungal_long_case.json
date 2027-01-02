@@ -1,6 +1,7 @@
 {
   "id": "systemic_fungal_long_case",
   "name": "Systemic Fungal Long Case",
+  "hyTerms": ["Neutropenic and diabetic hosts","thrush","candidaemia","halo-ring aspergillus","India-ink crypto meningitis","black-turbinate mucor","broad aseptate hyphae","amphotericin with voriconazole steps","exenterating surgery","Neutropenia","galactomannan","voriconazole","Mucor","exenterate","amphotericin","Crypto","fluconazole","pressures","KOH","India-ink","beta-glucan","crypto antigen","reverse-halo CT","HIV CD4","granulomas lobar PET","septae reverse-halo","ink ADA","thrush to candidaemia","tightness"],
   "aliases": [
     "Neutropenia steroids halo galactomannan",
     "Thrush oesophageal fluconazole",
@@ -34,6 +35,28 @@
       "Galactomannan beta-glucan with crypto antigen",
       "Halo reverse-halo CT with KOH India-ink",
       "Cultures histology with HIV CD4 bands"
+    ],
+    "management": [
+      "Invasive aspergillosis: voriconazole or isavuconazole; check galactomannan",
+      "Mucormycosis: urgent surgical debridement with liposomal amphotericin; step down to isavuconazole or posaconazole; control diabetes",
+      "Candidaemia: echinocandin, remove lines, eye exam, treat 14 days after clearance",
+      "Cryptococcal meningitis: induction with amphotericin and flucytosine",
+      "Prophylaxis with posaconazole in high-risk haematology patients"
+    ],
+    "references": [
+      "IDSA guidelines for aspergillosis and candidiasis",
+      "Global guideline for mucormycosis (ECMM/MSG 2019)"
     ]
-  }
+  },
+  "figures": [
+    {
+      "id": "systemic-fungal-long-case-fig1",
+      "type": "image",
+      "title": "Systemic Fungal Microscopic Morphology",
+      "src": "v1/kb/media/systemic-fungal-long-case-fig1.webp",
+      "alt": "Diagnostic illustrations of systemic fungi showing intracellular Histoplasma within macrophage, Coccidioides spherule filled with endospores, broad-based budding yeast, and septate hyphae.",
+      "caption": "Microscopic diagram illustrating intracellular Histoplasma, Coccidioides spherule with endospores, Blastomyces, and hyphae. Illustration: StewardMD original.",
+      "ar": 1.3333
+    }
+  ]
 }

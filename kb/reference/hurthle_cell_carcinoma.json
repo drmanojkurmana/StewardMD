@@ -1,6 +1,7 @@
 {
   "id": "hurthle_cell_carcinoma",
   "name": "Hurthle cell carcinoma",
+  "hyTerms": ["differentiated follicular-cell malignancy","oncocytes","abnormal mitochondria","mitochondrial DNA mutations","genome-wide chromosomal loss","capsular or vascular invasion","sodium-iodide symporter","radioactive iodine","functional imaging","oncocytic carcinoma of the thyroid","large eosinophilic oncocytic (Hurthle) cells","indeterminate oncocytic neoplasm","follicular carcinoma","BRAF","RET","Total thyroidectomy","TSH suppression","thyroglobulin surveillance","radioiodine scanning","Non-iodine-avid recurrence","hoarseness","cervical nodal involvement","Rising thyroglobulin","oncocytic adenoma","Hashimoto thyroiditis","fine-needle aspiration","Bethesda system","anti-thyroglobulin antibodies","Molecular profiling","Follicular thyroid carcinoma","Papillary thyroid carcinoma, oncocytic variant","Medullary thyroid carcinoma","renal cell carcinoma","central or lateral neck dissection","levothyroxine","multikinase tyrosine kinase inhibitor therapy","lenvatinib","FDG-PET","cross-sectional imaging","External beam radiotherapy"],
   "aliases": [
     "oncocytic thyroid carcinoma",
     "oncocytic carcinoma of thyroid",
@@ -55,7 +56,8 @@
     ],
     "references": [
       "Williams Textbook of Endocrinology",
-      "WHO Classification of Endocrine and Neuroendocrine Tumours"
+      "WHO Classification of Endocrine and Neuroendocrine Tumours",
+      "US FDA. FDA approves cabozantinib for differentiated thyroid cancer (17 September 2021), based on COSMIC-311 (Brose MS et al., Lancet Oncol 2021;22(8):1126-1138)"
     ],
     "crossLinks": [],
     "management": [
@@ -63,6 +65,7 @@
       "Postoperative thyroid-stimulating hormone suppression with levothyroxine to reduce recurrence risk",
       "Selective radioactive iodine ablation guided by assessment of iodine avidity, recognising many oncocytic tumours concentrate iodine poorly",
       "Systemic multikinase tyrosine kinase inhibitor therapy such as lenvatinib for progressive radioiodine-refractory or metastatic disease",
+      "After progression on a VEGFR-targeted drug such as lenvatinib or sorafenib, cabozantinib 60 mg daily is an option for radioiodine-refractory differentiated thyroid cancer, including oncocytic carcinoma (median progression-free survival 11.0 vs 1.9 months with placebo)",
       "Long-term surveillance with serum thyroglobulin and anti-thyroglobulin antibodies alongside neck ultrasound, using FDG-PET or cross-sectional imaging for non-iodine-avid or recurrent disease",
       "External beam radiotherapy for locally unresectable or recurrent disease not amenable to surgery or iodine",
       "Management within a specialist thyroid cancer multidisciplinary team"
@@ -106,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of hurthle cell carcinoma."
+    },
+    {
+      "id": "hurthle_cell_carcinoma-thyroid-cancer-total-management-decision-tree",
+      "title": "Thyroid Cancer Total Management Decision Tree",
+      "page": "/kb/pathways/thyroid-cancer-total-management-decision-tree.html"
     }
   ],
   "tables": [
@@ -426,6 +434,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "hurthle-cell-carcinoma-fig1",
+      "type": "image",
+      "title": "Hurthle Cell Carcinoma Histology",
+      "src": "v1/kb/media/hurthle-cell-carcinoma-fig1.webp",
+      "alt": "Histology of thyroid Hurthle cells with inset showing capsular and vascular invasion.",
+      "caption": "Thyroid histology showing oncocytic Hurthle cells and invasion. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

@@ -270,14 +270,15 @@ test("snapshot older than 6 h discards", () => {
   assert.equal(edge.ok, "resume");
 });
 
-test("paused snapshot does not advance on wall time", () => {
+/* The code clock runs through a pause in CPR (it used to stop, so a pause read 0 s). */
+test("paused snapshot keeps the code clock running", () => {
   const s = E.newSession("adult", { wallNow: 0 });
   const snap = E.takeSnapshot(s, 100, 1000);
   snap.running = true;
   snap.paused = true;
   const r = E.restoreSnapshot(snap, 1000 + 600 * 1000);
   assert.equal(r.ok, "resume");
-  assert.equal(r.elapsed, 100);
+  assert.equal(r.elapsed, 700);
 });
 
 test("unreadable snapshot discards", () => {
@@ -537,4 +538,9 @@ test("past entries: capped at 50, newest first, short link id only", () => {
   assert.equal(list[0].id, "p54");
   assert.equal(list[0].linkShort, "abcdef");
   assert.equal(E.shortLinkId(null), "");
+});
+
+test("the rhythm picture of PEA shows organised beats, only asystole is a flat line", async () => {
+  const { readFileSync } = await import("node:fs"), js = readFileSync(new URL("../codeblue-live.js", import.meta.url), "utf8");
+  assert.match(js, /\/Asystole\/\.test\(r\) \? "0,12 36,12"/); assert.match(js, /\/PEA\/\.test\(r\) \? "0,13 5,13 7,6/);
 });

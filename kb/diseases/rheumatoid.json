@@ -1,6 +1,7 @@
 {
   "id": "rheumatoid",
   "name": "Rheumatoid arthritis",
+  "hyTerms": ["HLA shared epitope","synovial CD4+ T cells","TCR-MHC class II","CD28-CD80/86 co-stimulation","anti-CCP/ACPA","TNF-alpha","DKK-1","osteoclastogenesis","RANKL signalling","osteoprotegerin","pannus formation","Flexor tendon tenosynovitis","flexor pollicis longus","anti-MPO","anti-PR3","ANCA-associated vasculitis","septic (most often S. aureus) arthritis","Atlantoaxial (C1-C2) subluxation","compressive myelopathy","mononeuritis multiplex","rheumatoid vasculitis","Felty's syndrome","2010 ACR-EULAR criteria","Rheumatoid nodules","chronic tophaceous gout tophi","Periarticular osteopenia","Health Assessment Questionnaire","HAQ","Primary Sjogren's syndrome","Spondyloarthropathies","RS3PE"],
   "class": "non_infective",
   "system": "Rheumatology",
   "coding": {
@@ -171,6 +172,11 @@
         }
       ],
       "caption": "Clinical decision and evaluation pathway for rheumatoid arthritis."
+    },
+    {
+      "id": "rheumatoid-rheumatoid-arthritis-total-management-eular-2025-2026-acr",
+      "title": "Rheumatoid Arthritis Total Management (EULAR 2025/2026 & ACR)",
+      "page": "/kb/pathways/rheumatoid-arthritis-total-management-eular-2025-2026-acr.html"
     }
   ],
   "tables": [
@@ -224,21 +230,6 @@
       "label": "Merck Manual Professional, Rheumatoid Arthritis",
       "url": "https://www.merckmanuals.com/professional/musculoskeletal-and-connective-tissue-disorders/joint-disorders/rheumatoid-arthritis-ra",
       "kind": "web"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 315-1",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c4",
-      "label": "Tables PDF, Table 321-1",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c5",
-      "label": "Tables PDF, Table 11-2",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -1556,6 +1547,35 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "rheumatoid-fig1",
+      "type": "image",
+      "title": "Rheumatoid Arthritis Pathophysiology",
+      "src": "v1/kb/media/rheumatoid-fig1.webp",
+      "alt": "Medical illustration comparing a normal synovial joint to rheumatoid arthritis, demonstrating synovial hyperplasia, invasive pannus formation, articular cartilage destruction, marginal bone erosions, joint space narrowing, and clinical hand ulnar deviation.",
+      "caption": "Illustration of synovial hyperplasia, invasive pannus formation, marginal bone erosions, and ulnar deviation. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "rheumatoid-fig2",
+      "type": "image",
+      "title": "Rheumatoid Deformities DMARD Sites",
+      "src": "v1/kb/media/rheumatoid-fig2.webp",
+      "alt": "Deformed hand joints with swan neck and boutonniere beside pannus, cytokines and DMARD targets",
+      "caption": "Rheumatoid hand deformities with pannus cytokines and DMARD action sites. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "rheumatoid-fig3",
+      "type": "image",
+      "title": "Rheumatoid Hand Changes",
+      "src": "v1/kb/media/rheumatoid-fig3.webp",
+      "alt": "Hand radiographs showing symmetric MCP erosions, osteopenia and PIP involvement",
+      "caption": "Radiographs showing symmetric erosions, osteopenia, MCP PIP disease. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

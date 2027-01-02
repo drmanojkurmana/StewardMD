@@ -1,6 +1,7 @@
 {
   "id": "metabolic_alkalosis",
   "name": "Metabolic alkalosis",
+  "hyTerms": ["net gain of bicarbonate","loss of hydrogen ions","chloride depletion","potassium depletion","mineralocorticoid activity","chloride-responsive","chloride-resistant","reduced ventilation","Urine chloride","low urine chloride","high urine chloride","nasogastric suction","Hypokalaemia","tetany","surreptitious vomiting","Primary hyperaldosteronism","Cushing syndrome","Bartter and Gitelman syndromes","Milk-alkali syndrome","acetazolamide","dilute hydrochloric acid infusion"],
   "aliases": [
     "metabolic alkalaemia",
     "chloride-responsive alkalosis",
@@ -108,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of metabolic alkalosis."
+    },
+    {
+      "id": "metabolic_alkalosis-metabolic-alkalosis-total-management-nephrology-critical-care-kdigo-consensus",
+      "title": "Metabolic Alkalosis Total Management (Nephrology / Critical Care / KDIGO Consensus)",
+      "page": "/kb/pathways/metabolic-alkalosis-total-management-nephrology-critical-care-kdigo-consensus.html"
     }
   ],
   "tables": [

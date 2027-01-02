@@ -1,6 +1,7 @@
 {
   "id": "neuroimaging_in_neurologic_disorders",
   "name": "Neuroimaging in Neurologic Disorders",
+  "hyTerms": ["Diffusion-weighted imaging","restricted diffusion","ischemic penumbra","blood-brain barrier","Susceptibility-weighted imaging","microhemorrhages","FLAIR","Gadolinium-based contrast","nephrogenic systemic fibrosis","BOLD signal","functional MRI","T1-weighted images","T2-weighted images","cerebral blood volume","mean transit time","Vessel wall MR imaging","reversible cerebral vasoconstriction syndrome","primary CNS vasculitis","amyloid angiopathy","Creutzfeldt-Jakob disease","herpes simplex encephalitis","Amyloid PET","tau PET","FDG-PET","noncontrast CT","CT angiography","MR angiography","eGFR <30 mL/min per 1.73 m2","dentate nuclei","globus pallidus"],
   "system": "Nervous system",
   "class": "non_infective",
   "chapter": 434,
@@ -177,11 +178,6 @@
       "label": "Merck Manual Professional, Radiographic Contrast Agents and Contrast Reactions",
       "kind": "web",
       "url": "https://www.merckmanuals.com/professional/special-subjects/principles-of-radiologic-imaging/radiographic-contrast-agents-and-contrast-reactions"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 370-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -621,6 +617,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "neuroimaging-in-neurologic-disorders-fig1",
+      "type": "image",
+      "title": "Patterns of Intracranial Neuroimaging",
+      "src": "v1/kb/media/neuroimaging-in-neurologic-disorders-fig1.webp",
+      "alt": "Neuroimaging diagram comparing characteristic patterns of epidural haematoma, subdural haematoma, subarachnoid haemorrhage in basal cisterns, and an ischaemic stroke territory.",
+      "caption": "Axial brain sections illustrating epidural haematoma, subdural haematoma, subarachnoid haemorrhage, and ischaemic stroke. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

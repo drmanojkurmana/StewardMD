@@ -1,6 +1,7 @@
 {
   "id": "carcinoid_tumour",
   "name": "Carcinoid tumour",
+  "hyTerms": ["enterochromaffin","neurosecretory granules","hepatic metastases","desmoplastic reaction","mesenteric desmoplastic reaction","Ki-67 index","mitotic count","WHO G1 to G3","Chromogranin A","somatostatin receptor PET/CT (DOTATATE)","24-hour urinary 5-HIAA","carcinoid syndrome","carcinoid crisis","foregut","midgut","hindgut","neuroendocrine carcinoma","Peptide receptor radionuclide therapy","Everolimus","Telotristat","Small bowel obstruction","platinum-based chemotherapy","FDG-PET","Beta-2 agonists should be avoided","small-cell carcinoma"],
   "aliases": [
     "well-differentiated neuroendocrine tumour",
     "neuroendocrine tumour (carcinoid)",
@@ -61,7 +62,9 @@
     "references": [
       "WHO Classification of Tumours: Digestive System and Thoracic Tumours",
       "ENETS Consensus Guidelines for neuroendocrine tumours",
-      "Harrison's Principles of Internal Medicine"
+      "Harrison's Principles of Internal Medicine",
+      "Singh S et al. [177Lu]Lu-DOTA-TATE plus long-acting octreotide versus high-dose long-acting octreotide for newly diagnosed grade 2 or 3 GEP-NETs (NETTER-2). Lancet, 2024.",
+      "FDA approval of cabozantinib for previously treated pancreatic and extra-pancreatic neuroendocrine tumours, 26 March 2025 (CABINET trial, NCT03375320)."
     ],
     "crossLinks": [],
     "management": [
@@ -72,9 +75,10 @@
       "Asymptomatic, newly diagnosed unresectable or metastatic low-grade disease can be actively surveilled without immediate systemic therapy.",
       "Liver-dominant metastatic disease is managed with liver-directed options such as resection or ablation, radiofrequency or microwave ablation, transarterial embolisation or chemoembolisation, or selective liver transplantation.",
       "Somatostatin analogues are first-line antitumour therapy for progressive metastatic midgut NETs and are also the foundation of carcinoid syndrome symptom control.",
-      "Peptide receptor radionuclide therapy targeting the somatostatin receptor is used on progression after standard-dose somatostatin analogue therapy in somatostatin-receptor-positive midgut disease.",
+      "Peptide receptor radionuclide therapy targeting the somatostatin receptor is used on progression after standard-dose somatostatin analogue therapy in somatostatin-receptor-positive midgut disease; in newly diagnosed grade 2 or 3 tumours with Ki-67 of 10 to 55%, first-line lutetium-177 dotatate with octreotide extended median progression-free survival to 22.8 months versus 8.5 months with high-dose octreotide (NETTER-2).",
       "Everolimus, an mTOR inhibitor, has an established role in metastatic pancreatic NETs but a less certain, more selectively used role in midgut/small-bowel carcinoid.",
       "Antiangiogenic tyrosine kinase inhibitors such as sunitinib have a clearer role in pancreatic NETs than in carcinoid or midgut tumours.",
+      "Cabozantinib is an option after prior therapy for well-differentiated extra-pancreatic NETs, where it doubled median progression-free survival (8.5 versus 4.2 months) in the CABINET trial (FDA March 2025).",
       "Interferon-alpha and cytotoxic chemotherapy are later-line or generally not recommended options for well-differentiated small bowel carcinoid, while checkpoint inhibition is not established as first-line.",
       "Telotristat is added for diarrhoea inadequately controlled on a somatostatin analogue, alongside adjunctive measures like bile-acid binders, pancreatic enzymes, antibacterial treatment for overgrowth, and anti-motility agents.",
       "Beta-2 agonists should be avoided for bronchospasm during flushing episodes, as they can provoke further mediator release.",
@@ -119,6 +123,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of carcinoid tumour."
+    },
+    {
+      "id": "carcinoid_tumour-gi-neuroendocrine-tumours-gep-net-total-management",
+      "title": "GI Neuroendocrine Tumours (GEP-NET) Total Management",
+      "page": "/kb/pathways/gi-neuroendocrine-tumours-gep-net-total-management.html"
     }
   ],
   "tables": [
@@ -174,15 +183,73 @@
       "kind": "diagnostic",
       "title": "Diagnostic investigations in carcinoid tumour",
       "rowHeader": "Criterion",
-      "columns": ["What it shows"],
+      "columns": [
+        "What it shows"
+      ],
       "rows": [
-        {"parameter": "Chromogranin A", "cells": [{"text": "Main circulating tumour marker"}], "cite": "c1"},
-        {"parameter": "24-hour urinary 5-HIAA", "cells": [{"text": "Functional disease, carcinoid syndrome"}], "cite": "c1"},
-        {"parameter": "Somatostatin receptor PET/CT (DOTATATE)", "cells": [{"text": "Staging and receptor status; imaging modality of choice"}], "cite": "c1"},
-        {"parameter": "Multiphase contrast CT or MRI", "cells": [{"text": "Primary, mesenteric and hepatic disease"}], "cite": "c1"},
-        {"parameter": "Endoscopy, colonoscopy or bronchoscopy with biopsy", "cells": [{"text": "Accessible primaries"}], "cite": "c1"},
-        {"parameter": "Histology with Ki-67 index and mitotic count", "cells": [{"text": "WHO grading G1 to G3"}], "cite": "c1"},
-        {"parameter": "FDG-PET", "cells": [{"text": "Higher-grade tumours"}], "cite": "c1"}
+        {
+          "parameter": "Chromogranin A",
+          "cells": [
+            {
+              "text": "Main circulating tumour marker"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "24-hour urinary 5-HIAA",
+          "cells": [
+            {
+              "text": "Functional disease, carcinoid syndrome"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Somatostatin receptor PET/CT (DOTATATE)",
+          "cells": [
+            {
+              "text": "Staging and receptor status; imaging modality of choice"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Multiphase contrast CT or MRI",
+          "cells": [
+            {
+              "text": "Primary, mesenteric and hepatic disease"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Endoscopy, colonoscopy or bronchoscopy with biopsy",
+          "cells": [
+            {
+              "text": "Accessible primaries"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Histology with Ki-67 index and mitotic count",
+          "cells": [
+            {
+              "text": "WHO grading G1 to G3"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "FDG-PET",
+          "cells": [
+            {
+              "text": "Higher-grade tumours"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     },
     {
@@ -190,19 +257,143 @@
       "kind": "treatment",
       "title": "Management options in carcinoid tumour",
       "rowHeader": "Option",
-      "columns": ["Step", "Notes"],
+      "columns": [
+        "Step",
+        "Notes"
+      ],
       "rows": [
-        {"parameter": "Surgical resection", "cells": [{"text": "Local or endoscopic excision for small low-risk lesions; formal resection with lymphadenectomy for larger tumours"}, {"text": "Localised resectable disease"}], "cite": "c1"},
-        {"parameter": "Perioperative somatostatin analogue", "cells": [{"text": "Mandatory before surgery or anaesthesia in functional disease to prevent carcinoid crisis"}, {"text": "Functional disease"}], "cite": "c1"},
-        {"parameter": "Symptomatic primary resection", "cells": [{"text": "Obstructing or symptomatic primary, especially ileal, even if metastatic"}, {"text": "Symptom control"}], "cite": "c1"},
-        {"parameter": "High-grade neuroendocrine carcinoma", "cells": [{"text": "Platinum-based chemotherapy as for small-cell carcinoma; urgent oncology referral"}, {"text": "Poorly differentiated"}], "cite": "c1"},
-        {"parameter": "Low-grade unresectable or metastatic disease", "cells": [{"text": "Active surveillance without immediate systemic therapy if asymptomatic"}, {"text": "Selected cases"}], "cite": "c1"},
-        {"parameter": "Liver-dominant metastases", "cells": [{"text": "Resection or ablation, transarterial embolisation or chemoembolisation, or selective liver transplantation"}, {"text": "Liver-directed"}], "cite": "c1"},
-        {"parameter": "Somatostatin analogues", "cells": [{"text": "First-line antitumour therapy for progressive metastatic midgut disease; symptom control"}, {"text": "Foundation of therapy"}], "cite": "c1"},
-        {"parameter": "Peptide receptor radionuclide therapy", "cells": [{"text": "On progression after standard-dose somatostatin analogue in receptor-positive midgut disease"}, {"text": "Later line"}], "cite": "c1"},
-        {"parameter": "Telotristat", "cells": [{"text": "Diarrhoea inadequately controlled on somatostatin analogue; with bile-acid binders, enzymes, antibiotics for overgrowth and anti-motility agents"}, {"text": "Adjunct"}], "cite": "c1"},
-        {"parameter": "Bronchospasm during flushing", "cells": [{"text": "Avoid beta-2 agonists, which can provoke further mediator release"}, {"text": "Safety"}], "cite": "c1"},
-        {"parameter": "Monitoring", "cells": [{"text": "Chromogranin A, 24-hour 5-HIAA, cross-sectional and receptor imaging; periodic echocardiography for carcinoid heart disease"}, {"text": "Ongoing"}], "cite": "c1"}
+        {
+          "parameter": "Surgical resection",
+          "cells": [
+            {
+              "text": "Local or endoscopic excision for small low-risk lesions; formal resection with lymphadenectomy for larger tumours"
+            },
+            {
+              "text": "Localised resectable disease"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Perioperative somatostatin analogue",
+          "cells": [
+            {
+              "text": "Mandatory before surgery or anaesthesia in functional disease to prevent carcinoid crisis"
+            },
+            {
+              "text": "Functional disease"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Symptomatic primary resection",
+          "cells": [
+            {
+              "text": "Obstructing or symptomatic primary, especially ileal, even if metastatic"
+            },
+            {
+              "text": "Symptom control"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "High-grade neuroendocrine carcinoma",
+          "cells": [
+            {
+              "text": "Platinum-based chemotherapy as for small-cell carcinoma; urgent oncology referral"
+            },
+            {
+              "text": "Poorly differentiated"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Low-grade unresectable or metastatic disease",
+          "cells": [
+            {
+              "text": "Active surveillance without immediate systemic therapy if asymptomatic"
+            },
+            {
+              "text": "Selected cases"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Liver-dominant metastases",
+          "cells": [
+            {
+              "text": "Resection or ablation, transarterial embolisation or chemoembolisation, or selective liver transplantation"
+            },
+            {
+              "text": "Liver-directed"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Somatostatin analogues",
+          "cells": [
+            {
+              "text": "First-line antitumour therapy for progressive metastatic midgut disease; symptom control"
+            },
+            {
+              "text": "Foundation of therapy"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Peptide receptor radionuclide therapy",
+          "cells": [
+            {
+              "text": "On progression after standard-dose somatostatin analogue in receptor-positive midgut disease"
+            },
+            {
+              "text": "Later line"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Telotristat",
+          "cells": [
+            {
+              "text": "Diarrhoea inadequately controlled on somatostatin analogue; with bile-acid binders, enzymes, antibiotics for overgrowth and anti-motility agents"
+            },
+            {
+              "text": "Adjunct"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Bronchospasm during flushing",
+          "cells": [
+            {
+              "text": "Avoid beta-2 agonists, which can provoke further mediator release"
+            },
+            {
+              "text": "Safety"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Monitoring",
+          "cells": [
+            {
+              "text": "Chromogranin A, 24-hour 5-HIAA, cross-sectional and receptor imaging; periodic echocardiography for carcinoid heart disease"
+            },
+            {
+              "text": "Ongoing"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     }
   ],
@@ -212,27 +403,119 @@
       "title": "Diagnosis and management of carcinoid tumour",
       "start": "n1",
       "nodes": [
-        {"id": "n1", "type": "start", "text": "Gastrointestinal or bronchopulmonary neuroendocrine lesion, or flushing and diarrhoea", "cite": "c1"},
-        {"id": "n2", "type": "decision", "text": "Red flag: bowel obstruction or ischaemia, new carcinoid syndrome, or carcinoid heart disease?", "cite": "c1"},
-        {"id": "n3", "type": "action", "text": "Escalate: urgent surgical and oncology review; somatostatin analogue cover before any procedure", "cite": "c1"},
-        {"id": "n4", "type": "action", "text": "Chromogranin A, 5-HIAA, DOTATATE PET/CT, multiphase CT or MRI; biopsy with Ki-67", "cite": "c1"},
-        {"id": "n5", "type": "decision", "text": "Localised resectable disease?", "cite": "c1"},
-        {"id": "n6", "type": "action", "text": "Surgical resection with lymphadenectomy as appropriate", "cite": "c1"},
-        {"id": "n7", "type": "action", "text": "Somatostatin analogue therapy; liver-directed or receptor-targeted therapy as indicated", "cite": "c1"},
-        {"id": "n8", "type": "outcome", "text": "Small localised appendiceal or rectal tumours have an excellent prognosis after resection", "cite": "c1"},
-        {"id": "n9", "type": "outcome", "text": "Metastatic disease managed for control; prognosis depends on grade and extent", "cite": "c1"}
+        {
+          "id": "n1",
+          "type": "start",
+          "text": "Gastrointestinal or bronchopulmonary neuroendocrine lesion, or flushing and diarrhoea",
+          "cite": "c1"
+        },
+        {
+          "id": "n2",
+          "type": "decision",
+          "text": "Red flag: bowel obstruction or ischaemia, new carcinoid syndrome, or carcinoid heart disease?",
+          "cite": "c1"
+        },
+        {
+          "id": "n3",
+          "type": "action",
+          "text": "Escalate: urgent surgical and oncology review; somatostatin analogue cover before any procedure",
+          "cite": "c1"
+        },
+        {
+          "id": "n4",
+          "type": "action",
+          "text": "Chromogranin A, 5-HIAA, DOTATATE PET/CT, multiphase CT or MRI; biopsy with Ki-67",
+          "cite": "c1"
+        },
+        {
+          "id": "n5",
+          "type": "decision",
+          "text": "Localised resectable disease?",
+          "cite": "c1"
+        },
+        {
+          "id": "n6",
+          "type": "action",
+          "text": "Surgical resection with lymphadenectomy as appropriate",
+          "cite": "c1"
+        },
+        {
+          "id": "n7",
+          "type": "action",
+          "text": "Somatostatin analogue therapy; liver-directed or receptor-targeted therapy as indicated",
+          "cite": "c1"
+        },
+        {
+          "id": "n8",
+          "type": "outcome",
+          "text": "Small localised appendiceal or rectal tumours have an excellent prognosis after resection",
+          "cite": "c1"
+        },
+        {
+          "id": "n9",
+          "type": "outcome",
+          "text": "Metastatic disease managed for control; prognosis depends on grade and extent",
+          "cite": "c1"
+        }
       ],
       "edges": [
-        {"from": "n1", "to": "n2", "label": "Next"},
-        {"from": "n2", "to": "n3", "label": "Yes"},
-        {"from": "n2", "to": "n4", "label": "No"},
-        {"from": "n3", "to": "n4", "label": "Next"},
-        {"from": "n4", "to": "n5", "label": "Next"},
-        {"from": "n5", "to": "n6", "label": "Yes"},
-        {"from": "n5", "to": "n7", "label": "No"},
-        {"from": "n6", "to": "n8", "label": "Next"},
-        {"from": "n7", "to": "n9", "label": "Next"}
+        {
+          "from": "n1",
+          "to": "n2",
+          "label": "Next"
+        },
+        {
+          "from": "n2",
+          "to": "n3",
+          "label": "Yes"
+        },
+        {
+          "from": "n2",
+          "to": "n4",
+          "label": "No"
+        },
+        {
+          "from": "n3",
+          "to": "n4",
+          "label": "Next"
+        },
+        {
+          "from": "n4",
+          "to": "n5",
+          "label": "Next"
+        },
+        {
+          "from": "n5",
+          "to": "n6",
+          "label": "Yes"
+        },
+        {
+          "from": "n5",
+          "to": "n7",
+          "label": "No"
+        },
+        {
+          "from": "n6",
+          "to": "n8",
+          "label": "Next"
+        },
+        {
+          "from": "n7",
+          "to": "n9",
+          "label": "Next"
+        }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "carcinoid-tumour-fig1",
+      "type": "image",
+      "title": "Ileal Mesenteric Carcinoid Tumor",
+      "src": "v1/kb/media/carcinoid-tumour-fig1.webp",
+      "alt": "Coronal and axial CT show calcified ileal mesenteric mass with radiating fibrotic bands and tethered small bowel loops.",
+      "caption": "CT shows mesenteric carcinoid mass with spoke wheel fibrosis. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

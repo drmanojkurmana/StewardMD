@@ -1,0 +1,121 @@
+{
+ "id": "toxoplasmosis-in-hiv",
+ "title": "Toxoplasmosis in HIV",
+ "subject": "infectious-disease",
+ "population": "Adults and children",
+ "basis": "international",
+ "aliases": [
+  "Toxoplasmosis in HIV",
+  "toxoplasmosis",
+  "cerebral toxoplasmosis",
+  "Toxoplasmic encephalitis",
+  "CNS toxoplasmosis"
+ ],
+ "summary": "Suspect cerebral toxoplasmosis in any HIV patient with CD4 <100 to 200 cells/uL presenting with headache, fever, focal neurological deficits, or seizures and multiple ring-enhancing brain lesions (basal ganglia/corticomedullary junction).",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Subacute onset (days to weeks) of headache, fever, confusion/lethargy, focal neurological deficits (hemiparesis, cranial nerve palsies, aphasia, ataxia), or new-onset seizures in advanced HIV (typically CD4 <100 cells/uL, not on cotrimoxazole prophylaxis).",
+    "Classic neuroimaging: MULTIPLE (sometimes solitary) ring-enhancing lesions with surrounding vasogenic oedema and mass effect, classically in the basal ganglia, thalamus, or grey-white junction ('eccentric target sign').",
+    "Key Indian differential diagnosis: CNS Tuberculoma (very common in India, often thicker wall/basal meningeal enhancement/extracranial TB), Primary CNS Lymphoma (often solitary periventricular, EBV+ in CSF), and Nocardia/fungal abscess."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Suspect cerebral toxoplasmosis in any HIV patient with CD4 <100 to 200 cells/uL presenting with headache, fever, focal neurological deficits, or seizures and multiple ring-enhancing brain lesions (basal ganglia/corticomedullary junction); start empiric anti-Toxoplasma therapy immediately, TMP-SMX (widely available 1st-line in India) OR Pyrimethamine + Sulfadiazine + Leucovorin, for 6 weeks, use steroids ONLY for severe mass effect/midline shift, and expect clear clinical/radiological improvement within 10 to 14 days (if not, biopsy to exclude CNS lymphoma or tuberculoma!).",
+    "Stabilise airway/seizures (start Levetiracetam if seizures occurred, do NOT give routine prophylactic antiseizure drugs without seizures) and assess for impending herniation/midline shift.",
+    "Order urgent contrast MRI brain (preferred over CT) + serum Toxoplasma IgG (positive in >90 to 95% of TE; negative IgG makes TE unlikely!) + CD4 count.",
+    "Start empiric anti-Toxoplasma therapy IMMEDIATELY if CD4 <100 to 200, Toxoplasma IgG+, and typical ring-enhancing lesions, do NOT delay for brain biopsy unless atypical/single lesion with negative IgG.",
+    "Give Dexamethasone ONLY if significant midline shift/impending herniation (avoid routine steroids because steroids temporarily shrink CNS lymphoma too, masking the diagnosis!)."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Contrast MRI brain (gold standard, repeat at 14 days of therapy to confirm lesion shrinkage!).",
+    "Serum Toxoplasma IgG antibody, CD4 count, HIV viral load, CBC, LFT, RFT, and G6PD (before sulfonamides/dapsone if risk).",
+    "Exclude Indian mimics: Chest X-ray + sputum/urine TB-LAM/Xpert (disseminated TB), serum Cryptococcal Antigen (CrAg), and CSF analysis (ONLY if safe without mass effect/herniation risk, Toxoplasma PCR, EBV PCR, Xpert MTB/RIF, CrAg)."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Acute Induction Therapy (6 weeks minimum, until clinical & MRI resolution): Preferred internationally -> Pyrimethamine + Sulfadiazine + Leucovorin (folinic acid); Widely used 1st-line in India (NACO/WHO, equally effective, IV/PO available, far lower cost!) -> High-dose TMP-SMX (Cotrimoxazole). Sulfa-allergic alternative -> Pyrimethamine + Clindamycin + Leucovorin (or Atovaquone + Pyrimethamine).",
+    "Reassess strictly at 10 to 14 days: >85 to 90% of cerebral toxoplasmosis improves clinically within 7 to 14 days and radiologically by 14 days. If NO improvement or worsening at 14 days -> urgent stereotactic brain biopsy (rule out CNS lymphoma, tuberculoma, or PML).",
+    "ART timing: Start or optimise Antiretroviral Therapy (ART) within 2 weeks of initiating Toxoplasma treatment (monitor for IRIS).",
+    "Secondary prophylaxis (chronic maintenance after 6 wk induction): Half-dose maintenance (e.g., TMP-SMX DS OD or Pyrimethamine 25 to 50 mg + Sulfadiazine 2 g/d + Leucovorin) until CD4 >200 cells/uL for >=6 months on ART. Primary prophylaxis for all HIV with CD4 <100 and Toxo IgG+: TMP-SMX DS 1 tab PO OD."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Immediate hospital admission for all acute cerebral toxoplasmosis (seizures, focal deficits, altered sensorium, or raised ICP).",
+    "Urgent neurosurgery referral if impending herniation or failure to respond after 10 to 14 days of empiric therapy (stereotactic biopsy)."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Giving routine Dexamethasone when there is no significant mass effect, steroids shrink CNS lymphoma temporarily and delay life-saving biopsy.",
+    "Giving Folic acid instead of Leucovorin (Folinic acid) with Pyrimethamine, folic acid reverses pyrimethamine's antiparasitic action without rescuing bone marrow.",
+    "Failing to repeat MRI/clinical assessment at 14 days (misses CNS tuberculoma or primary CNS lymphoma)."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "India / WHO 1st-line (widely available, IV/PO)",
+   "dose": "TMP-SMX (Cotrimoxazole) 5 mg/kg (TMP component) IV or PO q12h (typically 2 DS tabs [320/1600 mg] PO/IV q12h for 60 to 70 kg adult) x 6 weeks, then secondary prophylaxis 1 DS tab (160/800 mg) PO OD."
+  },
+  {
+   "name": "NIH/US 1st-line",
+   "dose": "Pyrimethamine 200 mg PO loading dose, then 50 mg (<60 kg) or 75 mg (>=60 kg) PO OD PLUS Sulfadiazine 1000 mg (<60 kg) or 1500 mg (>=60 kg) PO q6h PLUS Leucovorin (folinic acid, NOT folic acid!) 10 to 25 mg PO OD x 6 weeks."
+  },
+  {
+   "name": "Sulfa-allergic alternative",
+   "dose": "Pyrimethamine (same dose) + Clindamycin 600 mg IV/PO q6h + Leucovorin 10 to 25 mg PO OD x 6 weeks."
+  },
+  {
+   "name": "Severe mass effect / midline shift ONLY",
+   "dose": "Dexamethasone 4 mg IV/PO q6h, taper off rapidly as soon as clinically safe."
+  },
+  {
+   "name": "Child dose",
+   "dose": "TMP-SMX 5 mg/kg (TMP) IV/PO q12h x 6 wk OR Pyrimethamine 2 mg/kg/day x 3 d then 1 mg/kg/day (max 25 to 50 mg) + Sulfadiazine 25 to 50 mg/kg q6h + Leucovorin 10 to 25 mg OD."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Reduce TMP-SMX by 50% if CrCl 15 to 30 (monitor K+ and creatinine closely; avoid if CrCl <15 unless haemodialysis); hydrate well on Sulfadiazine to prevent crystalluria."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "Cerebral toxoplasmosis in pregnant HIV is life-threatening, Pyrimethamine + Sulfadiazine + Leucovorin (after 1st trimester; or Clindamycin/TMP-SMX with high-dose folinic acid balancing maternal survival); neonatal congenital toxoplasmosis evaluation mandatory."
+  }
+ ],
+ "sources": [
+  {
+   "org": "HHS Panel on Opportunistic Infections",
+   "title": "Toxoplasma gondii Encephalitis: Adult and Adolescent Opportunistic Infections",
+   "year": 2024,
+   "url": "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-opportunistic-infections/toxoplasmosis"
+  },
+  {
+   "org": "Oxford University Press",
+   "title": "Oxford Handbook of Tropical Medicine, 5th edition",
+   "year": 2021,
+   "url": "https://academic.oup.com/book/35983"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

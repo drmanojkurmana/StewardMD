@@ -3,7 +3,7 @@
  "module": "phe-refugee",
  "subject": "population-health-and-ethics",
  "title": "Refugee and migrant health: first-contact screening and care",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "Refugees and migrants often arrive with **latent tuberculosis**, under-immunised children and language barriers that hide symptoms. A structured initial health check is the first priority. Screening for infection without symptoms or radiographic change points to latent rather than active disease. The aim is to find treatable problems early and link people to ongoing primary care.",
@@ -85,6 +85,17 @@
    }
   },
   {
+   "tx": "The photo shows a nurse vaccinating a child at the same visit, with a catch up vaccination schedule card on the table. Labels stress no waiting for records, an **age appropriate schedule**, and an **interpreter** with a translated card. It matches the lesson rule to start **catch up immunisation** now when the record is unclear. Delay leaves the child exposed to preventable disease.",
+   "say": "Look at the vaccination scene and recall the catch up rule. When a refugee child has an unclear record, start the age appropriate schedule at the same visit and do not wait for records. Use an interpreter and a translated card to explain the plan. Delay leaves the child exposed to preventable disease, so serology is only selective.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/phe-refugee-gen1.webp",
+    "alt": "The photo shows a nurse vaccinating a child beside a catch up schedule card and interpreter support.",
+    "caption": "Photo of a nurse vaccinating a child using an age appropriate catch up schedule without waiting for records, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Language barriers change what a clinician hears. A **professional interpreter** should be booked rather than a family member, because relatives may alter, omit or soften disclosure. Sexual health and safety at home are sensitive topics. A private consultation allows honest history and protects confidentiality, and it supports identifying possible abuse or coercion.",
    "say": "Language barriers change what a clinician hears. A professional interpreter should be booked rather than a family member, because relatives may alter, omit or soften disclosure. Sexual health and safety at home are sensitive topics. A private consultation allows honest history and protects confidentiality, and it supports identifying possible abuse or coercion.",
    "vis": {
@@ -121,6 +132,47 @@
     "alt": "Flowchart showing initial health check for refugees and migrants, covering infection, immunisation, language, and mental health, leading to primary care.",
     "caption": "Systematic first-contact health screening for refugees and migrants",
     "ar": 1.8349
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Comprehensive initial refugee health assessment includes screening for latent tuberculosis, iron deficiency, parasitic infections, viral hepatitis, and catch-up vaccination. Interferon-gamma release assay or tuberculin skin test detects latent tuberculosis, followed by chest radiograph to exclude active pulmonary disease. Missing immunization records require an age-appropriate catch-up schedule without restarting series. Professional medical interpreters are mandatory to eliminate communication barriers and legal risks.",
+   "say": "Comprehensive initial refugee health assessment includes screening for latent tuberculosis, iron deficiency, parasitic infections, viral hepatitis, and catch-up vaccination. Interferon-gamma release assay or tuberculin skin test detects latent tuberculosis, followed by chest radiograph to exclude active pulmonary disease. Missing immunization records require an age-appropriate catch-up schedule without restarting series. Professional medical interpreters are mandatory to eliminate communication barriers and legal risks.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Latent tuberculosis screening test",
+      "Interferon-gamma release assay preferred over tuberculin skin test"
+     ],
+     [
+      "Next step after positive IGRA",
+      "Chest radiograph to differentiate latent from active disease"
+     ],
+     [
+      "Catch-up immunization principle",
+      "Follow age-appropriate catch-up schedule, do not restart series"
+     ],
+     [
+      "Parasitic infection screening",
+      "Stool microscopy for ova and parasites plus Strongyloides serology"
+     ],
+     [
+      "Interpreter standard of practice",
+      "Accredited professional medical interpreter, never minor family members"
+     ],
+     [
+      "Hepatitis B screening markers",
+      "HBsAg, anti-HBs, and anti-HBc to assess infection and immunity"
+     ],
+     [
+      "Nutritional deficiency workup",
+      "Complete blood count, ferritin, vitamin D, and hemoglobinopathy screening"
+     ]
+    ]
    }
   }
  ],

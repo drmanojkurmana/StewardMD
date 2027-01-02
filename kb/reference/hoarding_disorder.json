@@ -1,0 +1,239 @@
+{
+  "id": "hoarding_disorder",
+  "name": "Hoarding disorder",
+  "hyTerms": [
+    "Interview",
+    "Insight",
+    "Ask about depression and anxiety",
+    "Consider other causes",
+    "Normal collecting",
+    "Short-term clutter",
+    "Schizophrenia",
+    "Obsessive-compulsive disorder",
+    "Prader-Willi syndrome",
+    "Cognitive behavioural therapy for hoarding",
+    "Motivational approach",
+    "SSRI, SNRI or atomoxetine",
+    "Reduce danger at home",
+    "Treat depression or anxiety"
+  ],
+  "aliases": [
+    "compulsive hoarding",
+    "pathological hoarding",
+    "animal hoarding"
+  ],
+  "class": "non_infective",
+  "system": "Psychiatry",
+  "specialty": "Psychiatry",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Phillips KA, Stein DJ. Hoarding disorder. MSD Manual Professional, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Lasting difficulty in throwing things away, whatever their value, until living rooms can no longer be used",
+      "Affects 1.5 to 6 percent of people, men and women equally",
+      "Starts mildly in the teens and is usually disabling by the mid-30s",
+      "Most also collect or buy too much",
+      "Many do not see it as a problem"
+    ],
+    "pathophysiology": "The person feels a strong need to save things and distress at the thought of discarding them.",
+    "additionalDifferentials": [
+      "Normal collecting: Organised and does not block living space",
+      "Short-term clutter: For example after an inheritance; clears with time",
+      "Schizophrenia: Delusions explain the behaviour",
+      "Obsessive-compulsive disorder",
+      "Prader-Willi syndrome"
+    ],
+    "additionalInvestigations": [
+      "Interview: Difficulty discarding, clutter in living areas, distress and harm",
+      "Insight: Good, poor or absent",
+      "Ask about depression and anxiety: Need treatment in their own right",
+      "Consider other causes: Psychosis or Prader-Willi syndrome"
+    ],
+    "redFlags": [
+      "Fire risk or blocked exits",
+      "Falls",
+      "Animals kept without proper care",
+      "Threat of eviction"
+    ],
+    "prognosis": "Long-lasting, with little natural recovery. Results of treatment are mixed.",
+    "pitfalls": [
+      "Mistaking it for ordinary collecting",
+      "Missing neglect of animals"
+    ],
+    "management": [
+      "Cognitive behavioural therapy for hoarding: First choice: practise discarding, not acquiring and decision-making",
+      "Motivational approach: Many are unsure about treatment",
+      "SSRI, SNRI or atomoxetine: May be tried if therapy fails; weak evidence",
+      "Reduce danger at home: Fire and fall risks",
+      "Treat depression or anxiety: If present"
+    ],
+    "references": [
+      "Phillips KA, Stein DJ. Hoarding disorder. MSD Manual Professional, 2025. https://www.msdmanuals.com/professional/psychiatric-disorders/obsessive-compulsive-and-related-disorders/hoarding-disorder"
+    ],
+    "crossLinks": [
+      "obsessive_compulsive_disorder",
+      "major_depressive_disorder",
+      "skin_picking_disorder"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Phillips KA, Stein DJ. Hoarding disorder. MSD Manual Professional, 2025",
+      "kind": "web",
+      "url": "https://www.msdmanuals.com/professional/psychiatric-disorders/obsessive-compulsive-and-related-disorders/hoarding-disorder"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "hoarding_disorder-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Interview",
+          "cells": [
+            {
+              "text": "Difficulty discarding, clutter in living areas, distress and harm"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Insight",
+          "cells": [
+            {
+              "text": "Good, poor or absent"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ask about depression and anxiety",
+          "cells": [
+            {
+              "text": "Need treatment in their own right"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Consider other causes",
+          "cells": [
+            {
+              "text": "Psychosis or Prader-Willi syndrome"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "hoarding_disorder-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Normal collecting",
+          "cells": [
+            {
+              "text": "Organised and does not block living space"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Short-term clutter",
+          "cells": [
+            {
+              "text": "For example after an inheritance; clears with time"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Schizophrenia",
+          "cells": [
+            {
+              "text": "Delusions explain the behaviour"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "hoarding_disorder-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Cognitive behavioural therapy for hoarding",
+          "cells": [
+            {
+              "text": "First choice: practise discarding, not acquiring and decision-making"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Motivational approach",
+          "cells": [
+            {
+              "text": "Many are unsure about treatment"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "SSRI, SNRI or atomoxetine",
+          "cells": [
+            {
+              "text": "May be tried if therapy fails; weak evidence"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Reduce danger at home",
+          "cells": [
+            {
+              "text": "Fire and fall risks"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat depression or anxiety",
+          "cells": [
+            {
+              "text": "If present"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

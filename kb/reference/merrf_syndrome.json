@@ -1,6 +1,7 @@
 {
   "id": "merrf_syndrome",
   "name": "MERRF syndrome",
+  "hyTerms": ["m.8344A>G","MT-TK","heteroplasmic","ragged-red fibres","trichrome staining","myoclonus","cerebellar ataxia","sensorineural deafness","optic atrophy","multiple symmetrical lipomatosis","cytochrome c oxidase deficient","lactic acidosis","lactate and pyruvate","Electroencephalography","Unverricht-Lundborg","Lafora disease","MELAS","levetiracetam","clonazepam","avoiding sodium valproate","coenzyme Q10","riboflavin","L-carnitine"],
   "aliases": [
     "Myoclonic epilepsy with ragged-red fibres",
     "m.8344A>G",
@@ -107,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of merrf syndrome."
+    },
+    {
+      "id": "merrf_syndrome-melas-merrf-mitochondrial-syndromes-total-management-mms-newcastle-efns",
+      "title": "MELAS & MERRF Mitochondrial Syndromes Total Management (MMS / Newcastle / EFNS)",
+      "page": "/kb/pathways/melas-merrf-mitochondrial-syndromes-total-management-mms-newcastle-efns.html"
     }
   ],
   "tables": [
@@ -154,11 +160,6 @@
       "id": "c1",
       "label": "Nelson Textbook of Pediatrics / GeneReviews mitochondrial disease",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 61-5",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [

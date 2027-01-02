@@ -1,0 +1,209 @@
+{
+  "id": "postpartum_blues",
+  "name": "Postpartum blues (baby blues)",
+  "hyTerms": [
+    "Ask about mood, sleep and support",
+    "Edinburgh Postnatal Depression Scale",
+    "Ask directly about suicidal thoughts and strange beliefs",
+    "Postpartum depression",
+    "Postpartum psychosis",
+    "Thyroid disease after birth",
+    "Reassure mother and family",
+    "Rest, sleep and help with the baby",
+    "Check again at two weeks",
+    "Mental health referral"
+  ],
+  "aliases": [
+    "baby blues",
+    "maternity blues",
+    "postnatal blues"
+  ],
+  "class": "non_infective",
+  "system": "Psychiatry / Obstetrics",
+  "specialty": "Obstetrics & Gynaecology / Psychiatry",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Tosto V, et al. Maternity blues: a narrative review. Journal of Personalized Medicine, 2023",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Tears, mood swings, worry and poor sleep in the first days after birth",
+      "Affects about 4 in 10 mothers",
+      "Peaks on days 3 to 5 and goes by itself within two weeks",
+      "Suicidal thoughts are not part of it: they mean something more serious",
+      "It raises the risk of postpartum depression, so follow up"
+    ],
+    "pathophysiology": "The cause is not settled. Past mood disorder, little support, caesarean birth and lost sleep raise the risk.",
+    "additionalDifferentials": [
+      "Postpartum depression: Lasts more than two weeks, and is deeper",
+      "Postpartum psychosis: Confusion, strange beliefs or voices; an emergency",
+      "Thyroid disease after birth"
+    ],
+    "additionalInvestigations": [
+      "Ask about mood, sleep and support: Every mother in the first week",
+      "Edinburgh Postnatal Depression Scale: Most widely used score",
+      "Ask directly about suicidal thoughts and strange beliefs: Excludes depression and psychosis"
+    ],
+    "redFlags": [
+      "Suicidal thoughts, or thoughts of harming the baby",
+      "Strange beliefs, voices or no need for sleep",
+      "Symptoms beyond two weeks"
+    ],
+    "prognosis": "Clears by itself. Women who have had it need a check for depression in the following weeks.",
+    "pitfalls": [
+      "Dismissing low mood after two weeks as the blues",
+      "Starting medicine for ordinary blues"
+    ],
+    "management": [
+      "Reassure mother and family: Everyone",
+      "Rest, sleep and help with the baby: Everyone",
+      "Check again at two weeks: Catches depression early",
+      "Mental health referral: Lasting or severe symptoms"
+    ],
+    "references": [
+      "Tosto V, et al. Maternity blues: a narrative review. Journal of Personalized Medicine, 2023. https://pmc.ncbi.nlm.nih.gov/articles/PMC9863514/",
+      "Friedman SH et al. Postpartum psychosis. Current Psychiatry Reports, 2023. https://pmc.ncbi.nlm.nih.gov/articles/PMC9838449"
+    ],
+    "crossLinks": [
+      "postpartum_depression",
+      "postpartum_psychosis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Tosto V, et al. Maternity blues: a narrative review. Journal of Personalized Medicine, 2023",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9863514/"
+    },
+    {
+      "id": "c2",
+      "label": "Friedman SH et al. Postpartum psychosis. Current Psychiatry Reports, 2023",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9838449"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "postpartum_blues-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Ask about mood, sleep and support",
+          "cells": [
+            {
+              "text": "Every mother in the first week"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Edinburgh Postnatal Depression Scale",
+          "cells": [
+            {
+              "text": "Most widely used score"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ask directly about suicidal thoughts and strange beliefs",
+          "cells": [
+            {
+              "text": "Excludes depression and psychosis"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "postpartum_blues-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Postpartum depression",
+          "cells": [
+            {
+              "text": "Lasts more than two weeks, and is deeper"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Postpartum psychosis",
+          "cells": [
+            {
+              "text": "Confusion, strange beliefs or voices; an emergency"
+            }
+          ],
+          "cite": "c2"
+        }
+      ]
+    },
+    {
+      "id": "postpartum_blues-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Reassure mother and family",
+          "cells": [
+            {
+              "text": "Everyone"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Rest, sleep and help with the baby",
+          "cells": [
+            {
+              "text": "Everyone"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Check again at two weeks",
+          "cells": [
+            {
+              "text": "Catches depression early"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Mental health referral",
+          "cells": [
+            {
+              "text": "Lasting or severe symptoms"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

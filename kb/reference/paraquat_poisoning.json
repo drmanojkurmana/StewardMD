@@ -1,6 +1,7 @@
 {
   "id": "paraquat_poisoning",
   "name": "Paraquat poisoning",
+  "hyTerms": ["redox cycling","superoxide","reactive oxygen species","NADPH","lipid peroxidation","alveolitis","haemorrhagic oedema","obliterative pulmonary fibrosis","acute injury","oxidative damage","herbicide","no effective antidote","pulmonary oedema","haemorrhage","corrosive burns","Oxygen supplementation","severe, refractory hypoxaemia","gastrointestinal decontamination","adsorbent","activated charcoal","Fuller's earth","Enhanced elimination","haemoperfusion","haemodialysis","immunosuppression","corticosteroids","cyclophosphamide","Acute kidney injury","hepatic injury","Plasma paraquat concentration","urine dithionite qualitative test","Serial renal and liver function tests","Arterial blood gas","chest imaging","Corrosive ingestion","organophosphate","aluminium phosphide","Acute respiratory distress syndrome"],
   "aliases": [
     "paraquat toxicity",
     "herbicide poisoning",
@@ -106,6 +107,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of paraquat poisoning."
+    },
+    {
+      "id": "paraquat_poisoning-paraquat-poisoning-total-management-icmr-aiims-sri-lanka-asia-toxicology-consensus",
+      "title": "Paraquat Poisoning Total Management (ICMR / AIIMS / Sri Lanka-Asia Toxicology Consensus)",
+      "page": "/kb/pathways/paraquat-poisoning-total-management-icmr-aiims-sri-lanka-asia-toxicology-consensus.html"
     }
   ],
   "tables": [
@@ -456,6 +462,26 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "paraquat-poisoning-fig1",
+      "type": "image",
+      "title": "Paraquat Herbicide Poisoning Overview",
+      "src": "v1/kb/media/paraquat-poisoning-fig1.webp",
+      "alt": "Alveolar redox cycling diagram, tongue kidney liver injury panels, oxygen contraindication warning, and elimination therapy list",
+      "caption": "Paraquat lung redox injury, organ features, and management. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "paraquat-poisoning-fig2",
+      "type": "image",
+      "title": "Paraquat lung injury radiograph",
+      "src": "v1/kb/media/paraquat-poisoning-fig2.webp",
+      "alt": "Chest radiograph with labeled pneumomediastinum, diffuse alveolar damage and progressive fibrosis",
+      "caption": "Chest radiograph showing pneumomediastinum, alveolar damage and fibrosis. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

@@ -1,0 +1,202 @@
+{
+  "id": "hirayama_disease",
+  "name": "Hirayama disease",
+  "hyTerms": [
+    "MRI with the neck bent forwards",
+    "Ordinary MRI",
+    "EMG and nerve conduction",
+    "Motor neurone disease",
+    "Cervical spondylosis with muscle wasting",
+    "Syringomyelia",
+    "Trapped nerve in the arm",
+    "Soft collar to stop neck bending",
+    "Avoid neck bending",
+    "Surgery",
+    "Medicines"
+  ],
+  "aliases": [
+    "monomelic amyotrophy",
+    "juvenile amyotrophy of the distal upper limb"
+  ],
+  "class": "non_infective",
+  "system": "Neurology",
+  "specialty": "Neurology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Wang H, et al. Hirayama disease. Frontiers in Neurology, 2022",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Young man with slowly wasting hand and forearm on one side, without loss of feeling",
+      "Mostly reported from Asia, including India",
+      "Weakness is worse in the cold",
+      "The outer forearm muscle (brachioradialis) is spared",
+      "It stops by itself after 3 to 5 years, but the lost muscle stays"
+    ],
+    "pathophysiology": "During the growth spurt the covering of the spinal cord is too tight. Bending the neck presses the lower cervical cord and starves its motor nerve cells.",
+    "additionalDifferentials": [
+      "Motor neurone disease: Keeps spreading",
+      "Cervical spondylosis with muscle wasting: Usually older",
+      "Syringomyelia",
+      "Trapped nerve in the arm"
+    ],
+    "additionalInvestigations": [
+      "MRI with the neck bent forwards: Key test: the dura moves forward and presses the cord",
+      "Ordinary MRI: Flat or thin lower cervical cord",
+      "EMG and nerve conduction: Lower cervical motor damage with normal sensory tests"
+    ],
+    "redFlags": [
+      "Still getting worse in spite of a collar",
+      "Stiff legs or brisk reflexes: cord signs"
+    ],
+    "prognosis": "Good: most stop getting worse within a few years. A few relapse or worsen later.",
+    "pitfalls": [
+      "MRI only with the neck straight",
+      "Labelling a young man with motor neurone disease"
+    ],
+    "management": [
+      "Soft collar to stop neck bending: First choice; worn all day for 3 to 4 years in reports",
+      "Avoid neck bending: Main aim of treatment",
+      "Surgery: Worsening in spite of the collar, or cord signs",
+      "Medicines: Have not helped"
+    ],
+    "references": [
+      "Wang H, et al. Hirayama disease. Frontiers in Neurology, 2022. https://pmc.ncbi.nlm.nih.gov/articles/PMC8844368/"
+    ],
+    "crossLinks": [
+      "amyotrophic_lateral_sclerosis",
+      "syringomyelia"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Wang H, et al. Hirayama disease. Frontiers in Neurology, 2022",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8844368/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "hirayama_disease-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "MRI with the neck bent forwards",
+          "cells": [
+            {
+              "text": "Key test: the dura moves forward and presses the cord"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ordinary MRI",
+          "cells": [
+            {
+              "text": "Flat or thin lower cervical cord"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "EMG and nerve conduction",
+          "cells": [
+            {
+              "text": "Lower cervical motor damage with normal sensory tests"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "hirayama_disease-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Motor neurone disease",
+          "cells": [
+            {
+              "text": "Keeps spreading"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cervical spondylosis with muscle wasting",
+          "cells": [
+            {
+              "text": "Usually older"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "hirayama_disease-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Soft collar to stop neck bending",
+          "cells": [
+            {
+              "text": "First choice; worn all day for 3 to 4 years in reports"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Avoid neck bending",
+          "cells": [
+            {
+              "text": "Main aim of treatment"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Surgery",
+          "cells": [
+            {
+              "text": "Worsening in spite of the collar, or cord signs"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Medicines",
+          "cells": [
+            {
+              "text": "Have not helped"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

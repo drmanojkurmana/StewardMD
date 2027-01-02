@@ -85,6 +85,17 @@
    }
   },
   {
+   "tx": "The bladder cutaway shows bleeding mucosa with tissue sloughing after **cyclophosphamide**. The urinary metabolite **acrolein** is shown attacking the lining and producing haemorrhagic cystitis. Alongside it, **mesna** molecules with thiol groups bind the toxin before injury spreads. Remember this pairing. The protectant travels with the alkylating agent, and bladder bleeding is the toxicity it prevents.",
+   "say": "This bladder section shows cyclophosphamide injury. Its urinary metabolite acrolein damages the mucosa and causes bleeding cystitis with sloughing. Mesna, a thiol protectant, binds acrolein in urine and limits the injury. For exams, link bladder bleeding to cyclophosphamide and mesna as the protectant.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/phm-cytotoxic-anticancer-gen1.webp",
+    "alt": "Bladder section showing bleeding mucosa from acrolein with mesna molecules nearby.",
+    "caption": "Bladder injury from acrolein with mesna protection, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "**Methotrexate** inhibits dihydrofolate reductase, blocking tetrahydrofolate formation. High-dose methotrexate toxicity is treated with **leucovorin rescue**, which supplies reduced folate that bypasses the block. Methotrexate resistance can arise from defective transport, altered DHFR with lower affinity, or increased DHFR. Low-dose methotrexate is used in rheumatoid arthritis.",
    "say": "Methotrexate inhibits dihydrofolate reductase, blocking tetrahydrofolate formation. High-dose methotrexate toxicity is treated with leucovorin rescue, which supplies reduced folate that bypasses the block. Methotrexate resistance can arise from defective transport, altered DHFR with lower affinity, or increased DHFR. Low-dose methotrexate is used in rheumatoid arthritis.",
    "vis": {
@@ -122,6 +133,51 @@
    "tx": "**Tumour lysis syndrome** follows rapid cell kill, especially in fast-growing haematological malignancies with high tumour burden. Intracellular **potassium**, **phosphate** and **uric acid** flood the circulation, causing hyperkalaemia, hyperphosphataemia, secondary hypocalcaemia and acute kidney injury. Prevention relies on vigorous intravenous hydration, close electrolyte monitoring and starting treatment with care in high-risk patients.",
    "say": "Tumour lysis syndrome follows rapid cell kill, particularly in fast-growing blood cancers with a large tumour burden. When cells break open, potassium, phosphate and uric acid pour into the bloodstream. This causes high potassium, high phosphate, low calcium and acute kidney injury. Prevention depends on vigorous intravenous fluids, close electrolyte monitoring and cautious starting of treatment in high-risk patients.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Alkylators such as **cyclophosphamide** are cell cycle non-specific. Antimetabolites including methotrexate and 5-fluorouracil are S phase specific. Vincristine blocks spindles in M phase. Paclitaxel stabilises them. Acrolein causes haemorrhagic cystitis, and **mesna** binds it. Leucovorin rescues high dose methotrexate. Doxorubicin causes cumulative cardiotoxicity. Bleomycin causes pulmonary fibrosis. Tumour lysis releases potassium, phosphate, and uric acid.",
+   "say": "High-yield for the exam: Alkylators such as cyclophosphamide are cell cycle non-specific. Antimetabolites including methotrexate and 5-fluorouracil are S phase specific. Vincristine blocks spindles in M phase. Paclitaxel stabilises them. Acrolein causes haemorrhagic cystitis, and mesna binds it. Leucovorin rescues high dose methotrexate. Doxorubicin causes cumulative cardiotoxicity. Bleomycin causes pulmonary fibrosis. Tumour lysis releases potassium, phosphate, and uric acid.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Alkylators",
+      "Cell cycle non-specific, like cyclophosphamide"
+     ],
+     [
+      "Mesna",
+      "Binds acrolein, prevents cystitis"
+     ],
+     [
+      "Methotrexate",
+      "DHFR block, leucovorin rescue"
+     ],
+     [
+      "Vincristine",
+      "M phase spindle block"
+     ],
+     [
+      "Paclitaxel",
+      "M phase spindle stabiliser"
+     ],
+     [
+      "Bleomycin",
+      "G2 phase drug, lung fibrosis"
+     ],
+     [
+      "Doxorubicin",
+      "Cumulative irreversible heart toxicity"
+     ],
+     [
+      "Tumour lysis",
+      "Potassium, phosphate, and uric acid"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [

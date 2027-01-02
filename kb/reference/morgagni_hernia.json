@@ -1,6 +1,7 @@
 {
   "id": "morgagni_hernia",
   "name": "Morgagni hernia",
+  "hyTerms": ["foramen of Morgagni","retrosternal defect","superior epigastric vessels","peritoneal sac","transverse colon","right cardiophrenic angle","congenital diaphragmatic hernia","band of omental fat","fatty band sign","incarceration","strangulation","obesity, pregnancy, constipation","Pericardial fat pad","Pericardial cyst","Bochdalek (posterolateral) diaphragmatic hernia","Diaphragmatic eventration","Contrast-enhanced CT","laparoscopic or thoracoscopic approach","mesh reinforcement","herniated bowel","Anterior mediastinal mass"],
   "aliases": [
     "retrosternal diaphragmatic hernia",
     "anterior diaphragmatic hernia",
@@ -103,6 +104,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of morgagni hernia."
+    },
+    {
+      "id": "morgagni_hernia-morgagni-hernia-congenital-anterior-retrosternal-diaphragmatic-hernia-total-management-sages-wses-apsa",
+      "title": "Morgagni Hernia (Congenital Anterior Retrosternal Diaphragmatic Hernia) Total Management (SAGES / WSES / APSA)",
+      "page": "/kb/pathways/morgagni-hernia-congenital-anterior-retrosternal-diaphragmatic-hernia-total-management-sages-wses-apsa.html"
     }
   ],
   "tables": [
@@ -425,6 +431,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "morgagni-hernia-fig1",
+      "type": "image",
+      "title": "Morgagni Hernia Anatomy and Radiography",
+      "src": "v1/kb/media/morgagni-hernia-fig1.webp",
+      "alt": "Anterior view of opened thorax showing transverse colon and greater omentum herniating through foramen of Morgagni defect, alongside a lateral chest radiograph showing retrosternal herniated mass.",
+      "caption": "Anatomical dissection and lateral radiograph showing retrosternal diaphragmatic herniation of colon and omentum. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

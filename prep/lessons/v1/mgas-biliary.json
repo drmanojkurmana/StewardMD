@@ -3,7 +3,7 @@
  "module": "mgas-biliary",
  "subject": "mrcp-gastroenterology",
  "title": "Gallbladder and biliary disease: high-yield essentials",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "Gallstones are classified mainly as **cholesterol** stones, which form when bile is supersaturated with cholesterol, and **pigment** stones, which form when excess bilirubin is present. Pigment stones are seen in chronic haemolysis such as sickle cell disease. Most gallstones are silent, and only symptomatic stones need intervention.",
@@ -107,6 +107,17 @@
    }
   },
   {
+   "tx": "The scan shows a dilated **common bile duct** with a dark impacted stone at its lower end. Labels list **Charcot triad** of fever, jaundice and right upper quadrant pain. Added confusion and low blood pressure complete **Reynolds pentad** and mark severe disease. Obstructed infected bile needs resuscitation, antibiotics and urgent drainage.",
+   "say": "The scan shows a dilated common bile duct ending in a dark impacted stone, with a stricture marked higher up. The labels list fever, jaundice and right upper quadrant pain as Charcot triad, with altered mental state and shock added for Reynolds pentad. The combination signals severe infection of obstructed bile needing resuscitation, antibiotics and urgent drainage.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/mgas-biliary-gen1.webp",
+    "alt": "The image shows a dilated bile duct with an impacted stone and labelled clinical features on scan.",
+    "caption": "Dilated duct with impacted stone and severe features. Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "**Primary sclerosing cholangitis** causes fibrous inflammation of intrahepatic and extrahepatic bile ducts, strongly linked to ulcerative colitis and typically in young men. MRCP shows multifocal strictures with beading. **Primary biliary cholangitis** is autoimmune destruction of small intrahepatic ducts, mostly in middle-aged women, with positive anti-mitochondrial antibodies. Ursodeoxycholic acid is first-line for PBC.",
    "say": "Primary sclerosing cholangitis causes fibrous inflammation of intrahepatic and extrahepatic bile ducts, strongly linked to ulcerative colitis and typically in young men. MRCP shows multifocal strictures with beading. Primary biliary cholangitis is autoimmune destruction of small intrahepatic ducts, mostly in middle-aged women, with positive anti-mitochondrial antibodies. Ursodeoxycholic acid is first-line for PBC.",
    "vis": {
@@ -144,6 +155,51 @@
     "alt": "Diagram contrasting Courvoisier's law (distended gallbladder from pancreatic tumor) with shrunken gallbladder from chronic gallstone disease.",
     "caption": "Courvoisier's law: Malignant obstruction vs. gallstone disease",
     "ar": 1.8349
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Biliary colic lasts one to five hours, while pain beyond that with Murphy sign means cholecystitis. Charcot triad plus shock and confusion becomes Reynolds pentad needing urgent ERCP drainage. A painless palpable gallbladder with jaundice points to pancreatic head cancer.",
+   "say": "High-yield for the exam: Biliary colic lasts one to five hours, while pain beyond that with Murphy sign means cholecystitis. Charcot triad plus shock and confusion becomes Reynolds pentad needing urgent ERCP drainage. A painless palpable gallbladder with jaundice points to pancreatic head cancer.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Stone type in haemolysis",
+      "Pigment stones from excess bilirubin"
+     ],
+     [
+      "Biliary colic duration",
+      "Typically one to five hours"
+     ],
+     [
+      "Cholecystitis definitive care",
+      "Early laparoscopic cholecystectomy within a week"
+     ],
+     [
+      "Charcot triad parts",
+      "Fever, jaundice, right upper pain"
+     ],
+     [
+      "Reynolds pentad addition",
+      "Hypotension plus confusion, urgent drainage"
+     ],
+     [
+      "PSC classic link",
+      "Young men with ulcerative colitis"
+     ],
+     [
+      "PBC classic patient",
+      "Middle-aged women, anti-mitochondrial positive"
+     ],
+     [
+      "Courvoisier gallbladder meaning",
+      "Painless jaundice, palpable gallbladder, malignancy"
+     ]
+    ]
    }
   }
  ],

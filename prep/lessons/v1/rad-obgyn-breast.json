@@ -3,7 +3,7 @@
  "module": "rad-obgyn-breast",
  "subject": "radiology",
  "title": "Obstetric, gynaecological and breast imaging: key high-yield facts",
- "minutes": 5,
+ "minutes": 6,
  "steps": [
   {
    "tx": "Early pregnancy ultrasound begins with the **gestational sac**, the first sign of an intrauterine pregnancy that becomes visible on transvaginal scanning. The **yolk sac** follows and helps confirm the pregnancy. **Fetal heart activity** is detected later. Transvaginal probes give better resolution than transabdominal probes, which is why they are preferred in the early weeks.",
@@ -60,6 +60,17 @@
    }
   },
   {
+   "tx": "The scan shows a first trimester fetus measured by **crown rump length** in a neutral mid sagittal plane. The calipers read 45 mm at 11 weeks and 2 days, within the **nuchal translucency** window. This is the most accurate method of **gestational age** dating, beating later **femur length** and biparietal diameter. Correct dating anchors every later growth and anomaly assessment.",
+   "say": "This ultrasound dates a first trimester pregnancy with crown rump length. The fetus lies in a neutral mid sagittal plane with calipers from crown to rump, here reading 45 mm at 11 weeks and 2 days. First trimester crown rump length is the most accurate dating method. Later scans switch to femur length and biparietal diameter, which reflect size more than age.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/rad-obgyn-breast-gen1.webp",
+    "alt": "First trimester ultrasound shows a fetus measured by crown rump calipers in a mid sagittal plane.",
+    "caption": "First trimester dating by crown rump length measurement, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "**Nuchal translucency** is the most effective sonographic marker of trisomy 21 at 11 to 14 weeks. An NT below 3.5 mm is normal in this window. In the second trimester, a raised **nuchal skin fold** carries the highest risk for Down syndrome. Anomaly scan is done at 18 to 20 weeks, best at 20 weeks. Diagnosis of chromosomal disease is confirmed by karyotype from amniocentesis or chorionic villus sampling.",
    "say": "Nuchal translucency is the most effective sonographic marker of trisomy 21 at 11 to 14 weeks. An NT below 3.5 mm is normal in this window. In the second trimester, a raised nuchal skin fold carries the highest risk for Down syndrome. Anomaly scan is done at 18 to 20 weeks, best at 20 weeks. Diagnosis of chromosomal disease is confirmed by karyotype from amniocentesis or chorionic villus sampling.",
    "vis": null
@@ -73,6 +84,51 @@
     "alt": "Fetal ultrasound images depicting banana sign, lemon sign, and anencephaly.",
     "caption": "Ultrasound signs of spina bifida and anencephaly",
     "ar": 1.8349
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Obstetric imaging dates pregnancy best by first trimester crown-rump length. Nuchal translucency is taken from 11 to 13 plus 6 weeks, with CRL 45 to 84 mm. NT below 3.5 mm is normal and best flags trisomy 21. Anomaly scanning is best at 20 weeks. Spina bifida shows banana and lemon signs. Anencephaly is accurate by 12 weeks. The gestational sac is the earliest intrauterine sign on transvaginal scan.",
+   "say": "High-yield for the exam: Obstetric imaging dates pregnancy best by first trimester crown-rump length. Nuchal translucency is taken from 11 to 13 plus 6 weeks, with CRL 45 to 84 mm. NT below 3.5 mm is normal and best flags trisomy 21. Anomaly scanning is best at 20 weeks. Spina bifida shows banana and lemon signs. Anencephaly is accurate by 12 weeks. The gestational sac is the earliest intrauterine sign on transvaginal scan.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Best dating",
+      "Crown-rump length"
+     ],
+     [
+      "NT weeks",
+      "11 to 13 plus 6"
+     ],
+     [
+      "CRL limits",
+      "45 to 84 mm"
+     ],
+     [
+      "Normal NT",
+      "Below 3.5 mm"
+     ],
+     [
+      "Down marker",
+      "Nuchal translucency"
+     ],
+     [
+      "Anomaly time",
+      "Best at 20 weeks"
+     ],
+     [
+      "Spina bifida",
+      "Banana and lemon signs"
+     ],
+     [
+      "Anencephaly",
+      "Accurate by 12 weeks"
+     ]
+    ]
    }
   }
  ],

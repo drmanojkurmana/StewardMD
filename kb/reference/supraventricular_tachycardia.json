@@ -57,7 +57,8 @@
     ],
     "references": [
       "Harrison's Principles of Internal Medicine, 22e",
-      "ESC/ACC-AHA guidelines"
+      "ESC/ACC-AHA guidelines",
+      "FDA approval of etripamil nasal spray for paroxysmal supraventricular tachycardia, Dec 2025"
     ],
     "crossLinks": [],
     "management": [
@@ -65,7 +66,7 @@
       "Give an AV nodal blocking agent such as adenosine under continuous monitoring when vagal manoeuvres fail, using verapamil, diltiazem or a beta-blocker as alternatives",
       "Perform immediate synchronised cardioversion when the patient is haemodynamically unstable",
       "Offer catheter ablation as curative definitive treatment for recurrent reentrant SVT",
-      "Use long-term beta-blockers or calcium-channel blockers for prevention when ablation is declined or unsuitable",
+      "Use long-term beta-blockers or calcium-channel blockers for prevention when ablation is declined or unsuitable; adults with infrequent episodes can be given etripamil nasal spray to self-treat an episode (approved Dec 2025)",
       "Avoid AV nodal blocking drugs in pre-excited atrial fibrillation associated with an accessory pathway",
       "Identify and correct reversible triggers such as electrolyte disturbance, thyroid dysfunction and stimulants, and refer to cardiology electrophysiology"
     ]
@@ -108,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of supraventricular tachycardia."
+    },
+    {
+      "id": "supraventricular_tachycardia-supraventricular-tachycardia-svt-total-management-esc-2019-aha-acc-hrs-csi",
+      "title": "Supraventricular Tachycardia (SVT) Total Management (ESC 2019 / AHA-ACC-HRS / CSI)",
+      "page": "/kb/pathways/supraventricular-tachycardia-svt-total-management-esc-2019-aha-acc-hrs-csi.html"
     }
   ],
   "tables": [
@@ -459,6 +465,29 @@
           "cite": "c1"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "supraventricular-tachycardia-fig1",
+      "type": "image",
+      "title": "Supraventricular Tachycardia Conduction Circuits",
+      "src": "v1/kb/media/supraventricular-tachycardia-fig1.webp",
+      "alt": "Illustration of cardiac conduction pathways showing sinoatrial node, AV nodal dual fast and slow pathways, and an accessory pathway.",
+      "caption": "Cardiac diagram showing AV nodal fast and slow pathways and accessory conduction tract. Illustration: StewardMD original.",
+      "ar": 1.3333
+    },
+    {
+      "id": "supraventricular-tachycardia-fig2",
+      "type": "image",
+      "title": "PJRT narrow complex tachycardia rhythm strip",
+      "src": "v1/kb/media/supraventricular-tachycardia-fig2.webp",
+      "alt": "Lead II rhythm strips showing sustained narrow complex tachycardia",
+      "caption": "Lead II rhythm strips showing sustained narrow complex tachycardia with retrograde P waves consistent with permanent junctional reciprocating tachycardia, single lead recording rather than 12 lead. Image: G.steph.rocket, CC BY-SA 3.0, Wikimedia Commons.",
+      "ar": 1.7316,
+      "licence": "CC BY-SA 3.0",
+      "author": "G.steph.rocket",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tachicardia_di_Coumel_DII.jpg"
     }
   ]
 }

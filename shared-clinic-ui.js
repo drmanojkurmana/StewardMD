@@ -61,12 +61,12 @@
     });
   }
 
-  function renderLoading(msg) { var el = document.getElementById("smdShared"); if (el) el.innerHTML = '<div class="sc-top"><span class="sc-ic"></span><div class="sc-ttl">Shared Clinic</div><span class="sc-ic"></span></div><div class="sc-body"><div class="sc-empty">' + esc(msg || "Loading…") + "</div></div>"; }
+  function renderLoading(msg) { var el = document.getElementById("smdShared"); if (el) el.innerHTML = '<div class="sc-top"><span class="sc-ic" aria-hidden="true" style="visibility:hidden"></span><div class="sc-ttl">Shared Clinic</div><span class="sc-ic" aria-hidden="true" style="visibility:hidden"></span></div><div class="sc-body"><div class="sc-empty">' + esc(msg || "Loading…") + "</div></div>"; }
 
   function renderSetup() {
     var el = document.getElementById("smdShared"); if (!el) return;
     el.innerHTML =
-      '<div class="sc-top"><button class="sc-ic" data-sc="close" aria-label="Close">&#10005;</button><div class="sc-ttl">Shared Clinic</div><span class="sc-ic"></span></div>' +
+      '<div class="sc-top"><button class="sc-ic" data-sc="close" aria-label="Close">&#10005;</button><div class="sc-ttl">Shared Clinic</div><span class="sc-ic" aria-hidden="true" style="visibility:hidden"></span></div>' +
       '<div class="sc-body">' +
         '<div class="sc-card"><div class="sc-card-t">Create a clinic</div>' +
           '<div class="sc-card-s">For a clinic or small hospital with no EMR. Patients + consults are shared across all your clinic devices, encrypted, through your clinic Google account.</div>' +
@@ -79,7 +79,7 @@
           '<form id="scJoin" class="sc-form" style="margin-top:12px">' +
             '<label class="sc-f"><span>Clinic passphrase</span><input name="pw" type="password" autocomplete="off" required></label>' +
             '<button class="sc-btn2" type="submit" style="margin:0">Find + join clinic</button></form></div>' +
-        '<div class="sc-foot">The passphrase never leaves your device (kept in the Keychain) and is not stored in Drive. Only devices with it can read the clinic. Keep it safe — it cannot be recovered.</div>' +
+        '<div class="sc-foot">The passphrase never leaves your device (kept in the Keychain) and is not stored in Drive. Only devices with it can read the clinic. Keep it safe: it cannot be recovered.</div>' +
       '</div>';
     bindForm("scNew", function (d) {
       if (!String(d.name || "").trim() || !d.pw) return;
@@ -108,7 +108,7 @@
   function renderUnlock(cfg) {
     var el = document.getElementById("smdShared"); if (!el) return;
     el.innerHTML =
-      '<div class="sc-top"><button class="sc-ic" data-sc="close" aria-label="Close">&#10005;</button><div class="sc-ttl">' + esc(cfg.name || "Shared Clinic") + '</div><span class="sc-ic"></span></div>' +
+      '<div class="sc-top"><button class="sc-ic" data-sc="close" aria-label="Close">&#10005;</button><div class="sc-ttl">' + esc(cfg.name || "Shared Clinic") + '</div><span class="sc-ic" aria-hidden="true" style="visibility:hidden"></span></div>' +
       '<div class="sc-body"><div class="sc-card"><div class="sc-card-t">Unlock this clinic</div>' +
         '<div class="sc-card-s">Enter the clinic passphrase to open patients on this device.</div>' +
         '<form id="scUnlock" class="sc-form" style="margin-top:12px"><label class="sc-f"><span>Passphrase</span><input name="pw" type="password" autocomplete="off" required></label>' +
@@ -117,7 +117,7 @@
     bindForm("scUnlock", function (d) {
       if (!d.pw) return;
       renderLoading("Opening…");
-      setSecret(d.pw).then(function () { return boot(cfg, d.pw); }).then(function () { _app.syncNow(); renderList(); }, function () { toast("Could not open the clinic — check the passphrase."); renderUnlock(cfg); });
+      setSecret(d.pw).then(function () { return boot(cfg, d.pw); }).then(function () { _app.syncNow(); renderList(); }, function () { toast("Could not open the clinic: check the passphrase."); renderUnlock(cfg); });
     });
   }
 
@@ -145,7 +145,7 @@
   function renderNew() {
     var el = document.getElementById("smdShared"); if (!el) return;
     el.innerHTML =
-      '<div class="sc-top"><button class="sc-ic" data-sc="list" aria-label="Back">&#8249;</button><div class="sc-ttl">New patient</div><span class="sc-ic"></span></div>' +
+      '<div class="sc-top"><button class="sc-ic" data-sc="list" aria-label="Back">&#8249;</button><div class="sc-ttl">New patient</div><span class="sc-ic" aria-hidden="true" style="visibility:hidden"></span></div>' +
       '<div class="sc-body"><form id="scForm" class="sc-form">' +
         '<label class="sc-f"><span>Name</span><input data-phi-input name="name" autocomplete="off" required></label>' +
         '<div class="sc-frow"><label class="sc-f"><span>Age</span><input name="age" inputmode="numeric"></label>' +
@@ -160,7 +160,7 @@
     if (!_app) return; var p = _app.getPatient(id); if (!p) return;
     close();
     var author = (function () { try { var u = G.SMD_AUTH && G.SMD_AUTH.currentUser; return (u && (u.displayName || u.email)) || ""; } catch (e) { return ""; } })();
-    if (G.OPDEMR && G.OPDEMR.openProfile) G.OPDEMR.openProfile({ source: "shared", localStore: _app.localStore, name: p.name, patientId: id, displayId: p.mrn || "", author: author, tab: "assess" });
+    if (G.OPDEMR && G.OPDEMR.openProfile) G.OPDEMR.openProfile({ source: "shared", localStore: _app.localStore, name: p.name, patientId: id, displayId: p.mrn || "", age: p.age || "", sex: p.sex || "", phone: p.phone || "", author: author, tab: "assess" });
     else toast("EMR module not available.");
   }
 

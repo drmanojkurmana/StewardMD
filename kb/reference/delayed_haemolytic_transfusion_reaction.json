@@ -1,6 +1,7 @@
 {
   "id": "delayed_haemolytic_transfusion_reaction",
   "name": "Delayed haemolytic transfusion reaction",
+  "hyTerms": ["secondary (anamnestic) immune response","anamnestic antibody response","Kidd","Duffy","Kell","MNS systems","anti-Jk","several days to two weeks","extravascular","IgG antibody","memory B cells","Fc-receptor-mediated phagocytosis","reticuloendothelial system","direct antiglobulin test","newly detectable alloantibody","spherocytes","unexplained fall in haemoglobin","rising unconjugated bilirubin","lactate dehydrogenase","haptoglobin","reticulocyte count","hyperhaemolysis","sickle cell disease","antigen-negative units","alloimmunisation alert card","Elution studies","haemoglobinuria","Kidd system","crossmatch"],
   "aliases": [
     "DHTR",
     "Delayed serologic and haemolytic transfusion reaction",
@@ -112,6 +113,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of delayed haemolytic transfusion reaction."
+    },
+    {
+      "id": "delayed_haemolytic_transfusion_reaction-delayed-haemolytic-transfusion-reaction-dhtr-total-management-ash-2020-bsh-aabb",
+      "title": "Delayed Haemolytic Transfusion Reaction (DHTR) Total Management (ASH 2020 / BSH / AABB)",
+      "page": "/kb/pathways/delayed-haemolytic-transfusion-reaction-dhtr-total-management-ash-2020-bsh-aabb.html"
     }
   ],
   "tables": [
@@ -463,6 +469,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "delayed-haemolytic-transfusion-reaction-fig1",
+      "type": "image",
+      "title": "Delayed Haemolytic Reaction Timeline",
+      "src": "v1/kb/media/delayed-haemolytic-transfusion-reaction-fig1.webp",
+      "alt": "Timeline graph of hemoglobin fall with blood film spherocytes and serology diagrams.",
+      "caption": "Diagram of delayed haemolytic transfusion reaction timeline and findings. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

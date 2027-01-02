@@ -1,6 +1,7 @@
 {
   "id": "congenital_glaucoma",
   "name": "Primary congenital glaucoma",
+  "hyTerms": ["anterior chamber angle","trabecular meshwork","aqueous outflow","intraocular pressure","autosomal recessive","CYP1B1 gene","buphthalmos","Descemet membrane","Haab striae","corneal oedema","trabeculodysgenesis","epiphora","photophobia","blepharospasm","assessment under anaesthesia","gonioscopy","Optic-disc cupping","goniotomy","trabeculotomy","amblyopia","nasolacrimal duct obstruction","cup-to-disc ratio","anisometropia","Megalocornea","sclerocornea","mucopolysaccharidoses","Axenfeld-Rieger","Peters anomaly","aniridia","carbonic anhydrase inhibitors","beta-blockers","prostaglandin analogues","trabeculectomy","cyclodestruction"],
   "aliases": [
     "PCG",
     "infantile glaucoma",
@@ -109,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of primary congenital glaucoma."
+    },
+    {
+      "id": "congenital_glaucoma-primary-congenital-glaucoma-total-management-aao-wga-aios",
+      "title": "Primary Congenital Glaucoma Total Management (AAO / WGA / AIOS)",
+      "page": "/kb/pathways/primary-congenital-glaucoma-total-management-aao-wga-aios.html"
     }
   ],
   "tables": [
@@ -464,10 +470,10 @@
     {
       "id": "congenital-glaucoma-fig1",
       "type": "image",
-      "title": "PCG: Clinical Signs",
+      "title": "Congenital Glaucoma Ocular Manifestations",
       "src": "v1/kb/media/congenital-glaucoma-fig1.webp",
-      "alt": "Illustration showing buphthalmos, corneal clouding, Haab striae, and a diagram of trabecular meshwork abnormality in primary congenital glaucoma.",
-      "caption": "Key clinical features and underlying pathology of primary congenital glaucoma. Image: Williams AL and Bohnsack BL, CC BY 4.0, Wikimedia Commons.",
+      "alt": "Panel A: Slit lamp showing corneal edema and Haab's striae. Panels B and C: External photos showing diffuse corneal edema, buphthalmos, and Haab's striae.",
+      "caption": "Ocular findings in primary congenital glaucoma: corneal edema, Haab's striae, and buphthalmos. Image: Williams AL and Bohnsack BL, CC BY 4.0, Wikimedia Commons.",
       "ar": 3.0189
     }
   ]

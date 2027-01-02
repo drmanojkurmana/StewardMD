@@ -13,6 +13,10 @@
  *     Notice (#privacyModal). Reversible via localStorage smd_privacy_gate=0.
  *   • Defense-in-depth: SMD_AI.* is guarded so AI calls await consent.
  *
+ *   • Cloud AI permission (Apple 5.1.2(i)): the first request that would send content to an
+ *     outside AI company waits for Allow. Kept apart from the consent record above: neither the
+ *     splash tick nor an older consent satisfies it. Checked on fetch, the one path all AI calls use.
+ *
  * Versions/contacts come from SMD_PRIVACY (privacy-config.js) — never hardcoded.
  */
 (function () {
@@ -105,10 +109,12 @@
   // de-identified-data consent is NOT on the gate — it's an opt-in in Settings ›
   // Privacy & Data Controls (default off), so consent stays specific + withdrawable.
   function openGate() {
-    if (_gateOpen) return;
     var ov = document.getElementById("consentOverlay");
+    if (_gateOpen && ov && ov.classList.contains("show")) return;
     if (ov) {
       _gateOpen = true;
+      // It is written inside #splash, which is invisible once the app is open: show it from the page itself.
+      try { if (ov.parentNode !== document.body) document.body.appendChild(ov); } catch (e) {}
       try { ov.style.zIndex = "10002"; } catch (e) {}   // above all sheets including #maikSheet (z-index 999)
       if (!ov.classList.contains("show")) {
         ov.setAttribute("aria-hidden", "false");
@@ -150,8 +156,56 @@
       var orig = AI[m]; if (typeof orig !== "function") return;
       AI[m] = function () { var args = arguments, self = this; return ensureConsent().then(function (ok) { if (!ok) return Promise.reject(new Error("Consent required to use AI analysis.")); return orig.apply(self, args); }); };
     });
+    // "Turn on MaiK" after a Not now: ask again at the next question instead of staying off.
+    var setFlag = AI.setFlag;
+    if (typeof setFlag === "function") AI.setFlag = function (on) { if (on && aiState() === "0") { try { localStorage.removeItem(AI_KEY); } catch (e) {} } return setFlag.apply(this, arguments); };
     AI.__privacyGuarded = true;
   }
+
+  // ── cloud AI permission ─────────────────────────────────────────────────
+  // "1" agreed on the first screen, "0" turned off in Settings, unset = not agreed yet. Change the key name when the companies or the data change.
+  var AI_KEY = "smd_ai_cloud_ok1", _aiAsk = null, _aiTold = 0;
+  var AI_RE = /\/api\/(?:(?:ai|thorex|sknx|fundx|kardiox)\/|retrieve(?:[\/?]|$)|verify-doctor(?:[\/?]|$)|research\/(?!.*extractions\/device).*(?:ai-draft|suggest|paper-card|topics|scibot|gap-check|read-any-paper|internal\/llm|\/jobs))/;
+  var AI_SKIP = /\/api\/(?:ai\/(?:health|usage|status|admin|figures)|[a-z]+\/(?:health|feedback))(?:[\/?]|$)/;
+  var AI_OFF_TEXT = "Cloud AI is off. Turn it on in Settings, Safety and clinical.";
+  function aiState() { try { return localStorage.getItem(AI_KEY); } catch (e) { return null; } }
+  function setAi(on) { try { localStorage.setItem(AI_KEY, on ? "1" : "0"); } catch (e) {} }
+  function sendsToAi(url, method) { url = String(url || ""); return !/^(?:GET|HEAD|OPTIONS|DELETE)?$/i.test(method || "") && AI_RE.test(url) && !AI_SKIP.test(url); }
+  // The permission is the Privacy Notice the doctor accepts at login; its AI section says where the text goes
+  // (owner, 2026-12-28: no question of its own). Nobody has accepted yet: that login screen opens, and closing it sends nothing.
+  function askAi() {
+    if (!_aiAsk) {
+      _aiAsk = getConsent().then(function (rec) {
+        if (rec && rec.consentAcceptedAt) { setAi(true); return true; }
+        return new Promise(function (resolve) { _pending.push(function () { resolve(aiState() === "1"); }); openGate(); });
+      });
+      _aiAsk.then(function () { _aiAsk = null; });
+    }
+    return _aiAsk;
+  }
+  function aiToast(m) { try { (window.SMD_toast || window.toast)(m); } catch (e) {} }
+  // Same shape the screens already read when AI is switched off ({ error: "ai-off" }).
+  function aiRefusal() {
+    if (Date.now() - _aiTold > 4000) { _aiTold = Date.now(); aiToast(AI_OFF_TEXT); }
+    return new Response(JSON.stringify({ error: "ai-off", message: AI_OFF_TEXT, matches: [] }), { status: 200, headers: { "Content-Type": "application/json" } });
+  }
+  (function () {
+    var send = window.fetch; if (typeof send !== "function" || send._smdAiAsk) return;
+    var f = function (input, init) {
+      var self = this, args = arguments, req = input && typeof input === "object" && "url" in input ? input : null;
+      if (aiState() === "1" || !sendsToAi(req ? req.url : input, (init && init.method) || (req && req.method))) return send.apply(self, args);
+      if (aiState() === "0") return Promise.resolve(aiRefusal());
+      return askAi().then(function (ok) {
+        if (!ok) return aiRefusal();
+        var sig = (init && init.signal) || (req && req.signal);
+        if (sig && sig.aborted) aiToast("Cloud AI is on. Please try again.");   // the caller gave up while the question was open
+        return send.apply(self, args);
+      });
+    };
+    f._smdAiAsk = true; if (send._smdPaywrap) f._smdPaywrap = true;
+    window.fetch = f;
+  })();
+  window.SMD_AI_PERMISSION = { KEY: AI_KEY, allowed: function () { return aiState() === "1"; }, set: setAi, ask: askAi, sendsToAi: sendsToAi };
 
   // Populate the Privacy Notice (#privacyModal) from config so versions,
   // contact and the provider list are single-sourced (never hardcoded twice).
@@ -161,7 +215,7 @@
       var c = document.getElementById("pnContact"); if (c) { c.textContent = CFG.contactEmail; c.setAttribute("href", "mailto:" + CFG.contactEmail); }
       var ul = document.getElementById("pnProviders");
       if (ul && Array.isArray(CFG.serviceProviders) && CFG.serviceProviders.length) {
-        ul.innerHTML = CFG.serviceProviders.map(function (p) { return "<li><strong>" + esc(p.name) + "</strong> — " + esc(p.role) + "</li>"; }).join("");
+        ul.innerHTML = CFG.serviceProviders.map(function (p) { return "<li><strong>" + esc(p.name) + "</strong>: " + esc(p.role) + "</li>"; }).join("");
       }
     } catch (e) {}
   }
@@ -181,6 +235,7 @@
         sb.__consentHooked = true;
         sb.addEventListener("click", function () {
           try { recordConsent(false); } catch (e) {}   // optional consent → Settings, default off
+          if (aiState() !== "0") setAi(true);           // accepting the Privacy Notice covers cloud AI; an Off chosen in Settings stays
           closeGate();                                  // hide the splash overlay
           resolveAll(true);                             // release any AI/entry waiters
         });
@@ -190,6 +245,10 @@
       if (cx && !cx.__consentHooked) {
         cx.__consentHooked = true;
         cx.addEventListener("click", function () { closeGate(); resolveAll(false); });
+        // Tapping outside or Escape hides the screen too (index.html): release the waiters, or MaiK would wait forever.
+        var ovl = document.getElementById("consentOverlay"), away = function () { if (_gateOpen || _pending.length) { closeGate(); resolveAll(false); } };
+        if (ovl) ovl.addEventListener("click", function (e) { if (e.target === ovl) away(); });
+        document.addEventListener("keydown", function (e) { if (e.key === "Escape") away(); });
       }
     } catch (e) {}
     // Attach to auth state so the gate appears right after sign-in.

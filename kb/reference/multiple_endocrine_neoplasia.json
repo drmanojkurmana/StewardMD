@@ -1,6 +1,7 @@
 {
   "id": "multiple_endocrine_neoplasia",
   "name": "Multiple Endocrine Neoplasia (MEN)",
+  "hyTerms": ["two-hit tumor-suppressor paradigm","MEN1 gene","menin","chromosome 11q13","RET protooncogene","receptor tyrosine kinase","medullary thyroid carcinoma","pheochromocytoma","hyperparathyroidism","parathyroid, pancreatic islet, and pituitary tumors","prolactinomas","acromegaly","Zollinger-Ellison syndrome","prophylactic thyroidectomy","central neck dissection","vandetanib","cabozantinib","alpha- then beta-adrenergic blockade","adrenalectomy","proton-pump inhibitors","dopamine agonists for prolactinoma","Germline RET mutation testing","cascade screening","Genetic counselling","autosomal dominant","hypertensive crisis"],
   "system": "Endocrine",
   "class": "non_infective",
   "chapter": 400,
@@ -95,6 +96,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of multiple endocrine neoplasia (men)."
+    },
+    {
+      "id": "multiple_endocrine_neoplasia-multiple-endocrine-neoplasia-men1-men2a-men2b-men4-total-management-endocrine-society-ata-nccn",
+      "title": "Multiple Endocrine Neoplasia (MEN1, MEN2A, MEN2B & MEN4) Total Management (Endocrine Society / ATA / NCCN)",
+      "page": "/kb/pathways/multiple-endocrine-neoplasia-men1-men2a-men2b-men4-total-management-endocrine-society-ata-nccn.html"
     }
   ],
   "tables": [
@@ -643,6 +649,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "multiple-endocrine-neoplasia-fig1",
+      "type": "image",
+      "title": "Multiple Endocrine Neoplasia Tumour Spectrum",
+      "src": "v1/kb/media/multiple-endocrine-neoplasia-fig1.webp",
+      "alt": "Anatomical diagram of multiple endocrine neoplasia syndromes highlighting pituitary adenoma, parathyroid hyperplasia, medullary thyroid carcinoma, pancreatic neuroendocrine tumour, and adrenal phaeochromocytoma.",
+      "caption": "Anatomical distribution of pituitary adenoma, parathyroid hyperplasia, medullary thyroid carcinoma, and phaeochromocytoma. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

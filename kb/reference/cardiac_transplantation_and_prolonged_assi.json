@@ -1,6 +1,7 @@
 {
   "id": "cardiac_transplantation_and_prolonged_assi",
   "name": "Cardiac Transplantation and Prolonged Assisted Circulation",
+  "hyTerms": ["low cardiac output state","cardiac allograft vasculopathy","T cell-mediated","donor-specific antibody","complement fixation","endothelial swelling","arteriolar vasculitis","cardiorenal syndrome","inotrope dependence","surgically denervated","isoproterenol or temporary pacing","intravascular ultrasound","optical coherence tomography","peak VO2","continuous-flow LVAS","mean arterial pressure","von Willebrand disease","Lactate dehydrogenase","pump thrombosis","Posttransplant lymphoproliferative disorders","Epstein-Barr virus driven","basal- and squamous-cell skin malignancies","Driveline infection","Gastrointestinal bleeding","right ventricular failure","surveillance endomyocardial biopsy","calcineurin inhibitor","antiproliferative agent","plasma exchange","intravenous immunoglobulin","rituximab"],
   "system": "Cardiovascular",
   "class": "non_infective",
   "chapter": 271,
@@ -166,11 +167,6 @@
       "id": "c1",
       "label": "Harrison's Principles of Internal Medicine, 22e",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 132-5",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -524,7 +520,7 @@
           "cite": "c1"
         }
       ],
-      "footnote": "Built from Harrison text and Tables PDF only; immunosuppressant doses not stated."
+      "footnote": "Built from Harrison text and tables only; immunosuppressant doses not stated."
     }
   ],
   "flowcharts": [
@@ -657,6 +653,17 @@
           "label": "No"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "cardiac-transplantation-and-prolonged-assi-fig1",
+      "type": "image",
+      "title": "Ventricular Assist Device and Transplantation",
+      "src": "v1/kb/media/cardiac-transplantation-and-prolonged-assi-fig1.webp",
+      "alt": "Illustration comparing a left ventricular assist device with apical inflow cannula and aortic outflow graft to an orthotopic heart transplant with bicaval and aortic anastomoses.",
+      "caption": "Comparison of left ventricular assist device placement and orthotopic cardiac transplantation anastomoses. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

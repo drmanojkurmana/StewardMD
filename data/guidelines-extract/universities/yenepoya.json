@@ -1,0 +1,409 @@
+{
+  "id": "yenepoya",
+  "shortName": "Yenepoya University",
+  "name": "Yenepoya University",
+  "cityState": "Mangalore, Karnataka",
+  "registrarAddress": null,
+  "degreesCovered": [
+    "PhD"
+  ],
+  "sourceFiles": [
+    "Yenepoya_PhD_Thesis_Guidelines.pdf"
+  ],
+  "documentYearOrCircular": null,
+  "protocol": {
+    "submissionDeadline": null,
+    "wordOrPageLimit": null,
+    "requiredSectionsInOrder": [],
+    "referenceCountLimit": null,
+    "requiredForms": [],
+    "signatoriesRequired": [],
+    "copiesRequired": null
+  },
+  "thesis": {
+    "submissionDeadline": null,
+    "pageLimit": {
+      "min": 200,
+      "max": 250,
+      "excludes": null
+    },
+    "frontMatterInOrder": [
+      "Cover page",
+      "Inside cover page",
+      "Dedication page (Optional)",
+      "Certificates from Research Guide and co-guide on letter head",
+      "Declaration by the candidate",
+      "Acknowledgements",
+      "Table of Contents",
+      "Abstract",
+      "List of Tables",
+      "List of Figures",
+      "Annexures",
+      "List of Symbols, Abbreviations or Nomenclature (Optional)"
+    ],
+    "certificateWordingVerbatim": {
+      "declaration": "I hereby declare that the thesis titled [Title] submitted to the Yenepoya University, Mangalore 575018 for the award of the degree of Doctor of Philosophy (PhD) in the faculty of ________________ is the result of the study carried out by me under the guidance of [Guide] during the period 20__ to 20___. I further declare that I have not submitted any of the results of the study for the award of any other degree or diploma.",
+      "guideCertificate": "This is to certify that the thesis entitled [Title] submitted by [Candidate] to the Yenepoya University, Mangalore 575 018, for the award of the degree of Doctor of Philosophy (PhD) is a bonafide record of research work carried out by him under my / our supervision. The contents of this thesis, in full or in parts, have not been submitted to any other Institute or University for the award of any degree or diploma.",
+      "hodCertificate": null,
+      "principalCertificate": null,
+      "copyright": null,
+      "plagiarism": null
+    },
+    "bodyChaptersInOrder": [
+      "Introduction",
+      "Literature review",
+      "Methodology",
+      "Results",
+      "Discussion",
+      "Summary and Conclusion"
+    ],
+    "annexuresInOrder": [
+      "Scanned copies of original ethical clearances",
+      "Permission letters to collect data from all centers",
+      "Request letter for validation of the tools",
+      "Copy of the tools used",
+      "Request letter for conducting pre-testing, reliability and pilot study",
+      "Copy of the informed consent",
+      "Letter requesting conducting of the study proper"
+    ],
+    "plagiarismLimitPercent": null,
+    "plagiarismToolNamed": null,
+    "copiesRequired": null,
+    "softCopyFormat": null,
+    "bindingType": "Black laminated cover with golden letters",
+    "coverColour": "Black (laminated, golden letters)",
+    "spineText": null
+  },
+  "abstract": {
+    "required": true,
+    "wordLimit": 600,
+    "fileFormat": null,
+    "headingsInOrder": [],
+    "font": null,
+    "fontSizePt": null,
+    "headingSizePt": null,
+    "lineSpacing": 1.5,
+    "marginsInch": null,
+    "authorAffiliationRule": null
+  },
+  "formatting": {
+    "paperSize": "A4",
+    "font": "Times New Roman",
+    "bodyFontSizePt": 12,
+    "chapterHeadingSizePt": 14,
+    "subHeadingSizePt": 13,
+    "lineSpacing": 1.5,
+    "marginsInch": {
+      "left": 1.5,
+      "right": 1,
+      "top": 1,
+      "bottom": 1
+    },
+    "pageNumbering": "No number on title page; lowercase Roman numerals centered at bottom of preliminary pages; Arabic numerals from first page of text, bottom centered, consecutively including appendix and references",
+    "pageBorder": null,
+    "printSides": "One side only",
+    "citationStyle": "Vancouver",
+    "tableFigureNumberingRule": "Tables and figures numbered chapter-wise in Arabic numerals in sequential order (e.g. Table 1.3, Fig. 4.5); table number/title above table, figure number/caption below figure"
+  },
+  "coverPage": {
+    "linesInOrderVerbatim": [
+      "[Title]",
+      "A thesis submitted for the award of the degree of",
+      "DOCTOR OF PHILOSOPHY (Ph.D) in",
+      "Name of the Department",
+      "by",
+      "[Candidate]",
+      "workplace address of the Ph.D Scholar",
+      "[University emblem]",
+      "NAME OF THE DEPARTMENT",
+      "YENEPOYA MEDICAL COLLEGE",
+      "YENEPOYA UNIVERSITY",
+      "MANGALORE 575018",
+      "KARANTAKA, INDIA.",
+      "[Month Year]"
+    ],
+    "logoPlacement": "University emblem, 1.25 inch x 1.25 inch, on front cover (Appendix I places it between candidate/workplace address and department name)",
+    "suggestedAppCoverStyle": "single_crest"
+  },
+  "ethicsConsent": {
+    "consentLanguagesRequired": [],
+    "witnessCount": null,
+    "ctriRequiredWhen": null,
+    "iecFormsNamed": []
+  },
+  "evidence": [
+    {
+      "field": "name",
+      "value": "Yenepoya University",
+      "file": "Yenepoya_PhD_Thesis_Guidelines.pdf",
+      "page": 1,
+      "quote": "Yenepoya University GUIDELINES FOR THE PREPARATION OF Ph.D. Thesis"
+    },
+    {
+      "field": "shortName",
+      "value": "Yenepoya University",
+      "file": "Yenepoya_PhD_Thesis_Guidelines.pdf",
+      "page": 1,
+      "quote": "Yenepoya University GUIDELINES FOR THE PREPARATION OF Ph.D. Thesis"
+    },
+    {
+      "field": "cityState",
+      "value": "Mangalore, Karnataka",
+      "file": "Yenepoya_PhD_Thesis_Guidelines.pdf",
+      "page": 9,
+      "quote": "YENEPOYA UNIVERSITY MANGALORE 575018 KARANTAKA, INDIA."
+    },
+    {
+      "field": "degreesCovered",
+      "value": "PhD",
+      "file": "Yenepoya_PhD_Thesis_Guidelines.pdf",
+      "page": 1,
+      "quote": "GUIDELINES FOR THE PREPARATION OF Ph.D. Thesis"
+    },
+    {
+      "field": "thesis.pageLimit",
+      "value": "200-250",
+      "file": "Yenepoya_PhD_Thesis_Guidelines.pdf",
+      "page": 2,
+      "quote": "RECOMMENDATION : TOTAL NUMBER OF PAGES IN THE THESIS NOT TO EXCEED 200- 250"
+    },
+    {
+      "field": "thesis.frontMatterInOrder",
+      "value": "arrangement 1-6",
+      "file": "Yenepoya_PhD_Thesis_Guidelines.pdf",
+      "page": 1,
+      "quote": "1. Cover page 2. Inside cover page 3. Dedication page (Optional) 4. Certificates from Research Guide and co-guide"
+    },
+    {
+      "field": "thesis.frontMatterInOrder",
+      "value": "arrangement 5-10",
+      "file": "Yenepoya_PhD_Thesis_Guidelines.pdf",
+      "page": 1,
+      "quote": "5. Declaration by the candidate 6. Acknowledgements 7. Table of Contents 8. Abstract 9. List of Tables 10. List of Figures"
+    },
+    {
+      "field": "thesis.frontMatterInOrder",
+      "value": "arrangement 11-12",
+      "file": "Yenepoya_PhD_Thesis_Guidelines.pdf",
+      "page": 1,
+      "quote": "11. Annexures 12. List of Symbols, Abbreviations or Nomenclature (Optional)"
+    },
+    {
+      "field": "thesis.certificateWordingVerbatim.declaration",
+      "value": "declaration",
+      "file": "Yenepoya_PhD_Thesis_Guidelines.pdf",
+      "page": 12,
+      "quote": "I hereby declare that the thesis titled ---------------------------------------------------------------------- submitted to the Yenepoya University, Mangalore 575018"
+    },
+    {
+      "field": "thesis.certificateWordingVerbatim.declaration",
+      "value": "declaration part 2",
+      "file": "Yenepoya_PhD_Thesis_Guidelines.pdf",
+      "page": 12,
+      "quote": "I further declare that I have not submitted any of the results of the study for the award of any other degree"
+    },
+    {
+      "field": "thesis.certificateWordingVerbatim.guideCertificate",
+      "value": "guide certificate",
+      "file": "Yenepoya_PhD_Thesis_Guidelines.pdf",
+      "page": 10,
+      "quote": "This is to certify that the thesis entitled TITLE OF THE THESIS submitted by NAME OF THE CANDIDATE"
+    },
+    {
+      "field": "thesis.certificateWordingVerbatim.guideCertificate",
+      "value": "guide certificate part 2",
+      "file": "Yenepoya_PhD_Thesis_Guidelines.pdf",
+      "page": 10,
+      "quote": "is a bonafide record of research work carried out by him under my / our supervision."
+    },
+    {
+      "field": "thesis.bodyChaptersInOrder",
+      "value": "chapters 1-6",
+      "file": "Yenepoya_PhD_Thesis_Guidelines.pdf",
+      "page": 1,
+      "quote": "13.Chapters - (1) Introduction, (2) Literature review, (3) Methodology, (4) Results, (5) Discussion, (6) Summary and Conclusion"
+    },
+    {
+      "field": "thesis.annexuresInOrder",
+      "value": "appendices contents",
+      "file": "Yenepoya_PhD_Thesis_Guidelines.pdf",
+      "page": 8,
+      "quote": "Should include scanned copies of the original ethical clearances obtained, permission letters to collect data from all the centers"
+    },
+    {
+      "field": "thesis.annexuresInOrder",
+      "value": "appendices contents 2",
+      "file": "Yenepoya_PhD_Thesis_Guidelines.pdf",
+      "page": 8,
+      "quote": "Copy of the tools used, Request letter for conducting the pre- testing, reliability and pilot study, copy of the informed consent"
+    },
+    {
+      "field": "thesis.bindingType",
+      "value": "black laminated golden letters",
+      "file": "Yenepoya_PhD_Thesis_Guidelines.pdf",
+      "page": 8,
+      "quote": "Binding The thesis shall have a black laminated cover with golden letters."
+    },
+    {
+      "field": "thesis.coverColour",
+      "value": "black",
+      "file": "Yenepoya_PhD_Thesis_Guidelines.pdf",
+      "page": 8,
+      "quote": "The thesis shall have a black laminated cover with golden letters."
+    },
+    {
+      "field": "abstract.required",
+      "value": "true",
+      "file": "Yenepoya_PhD_Thesis_Guidelines.pdf",
+      "page": 1,
+      "quote": "7. Table of Contents 8. Abstract 9. List of Tables"
+    },
+    {
+      "field": "abstract.wordLimit",
+      "value": "600",
+      "file": "Yenepoya_PhD_Thesis_Guidelines.pdf",
+      "page": 2,
+      "quote": "abstract should provide a brief, descriptive account of the thesis not exceeding 600 words, 1.5 spaced lines"
+    },
+    {
+      "field": "abstract.wordLimit",
+      "value": "600 words, 6 keywords, two pages",
+      "file": "Yenepoya_PhD_Thesis_Guidelines.pdf",
+      "page": 1,
+      "quote": "Abstract Should not exceed two pages (about 600 words and should contain a maximum of 6 key words)"
+    },
+    {
+      "field": "abstract.lineSpacing",
+      "value": "1.5",
+      "file": "Yenepoya_PhD_Thesis_Guidelines.pdf",
+      "page": 2,
+      "quote": "not exceeding 600 words, 1.5 spaced lines and should adhere to the same style as the thesis manuscript."
+    },
+    {
+      "field": "formatting.paperSize",
+      "value": "A4",
+      "file": "Yenepoya_PhD_Thesis_Guidelines.pdf",
+      "page": 4,
+      "quote": "SIZE OF THE PAPER : Standard A4 size (210 mm X 297 mm) paper should be used"
+    },
+    {
+      "field": "formatting.font",
+      "value": "Times New Roman",
+      "file": "Yenepoya_PhD_Thesis_Guidelines.pdf",
+      "page": 4,
+      "quote": "STANDARD FONT TYPE : Times New Roman"
+    },
+    {
+      "field": "formatting.bodyFontSizePt",
+      "value": "12",
+      "file": "Yenepoya_PhD_Thesis_Guidelines.pdf",
+      "page": 4,
+      "quote": "FONT SIZE : 12 pts"
+    },
+    {
+      "field": "formatting.chapterHeadingSizePt",
+      "value": "14",
+      "file": "Yenepoya_PhD_Thesis_Guidelines.pdf",
+      "page": 4,
+      "quote": "Headings ( Font Size 14, bold, Times New Roman) and sub-headings ( Font Size 13, bold, Times New Roman)"
+    },
+    {
+      "field": "formatting.subHeadingSizePt",
+      "value": "13",
+      "file": "Yenepoya_PhD_Thesis_Guidelines.pdf",
+      "page": 4,
+      "quote": "Headings ( Font Size 14, bold, Times New Roman) and sub-headings ( Font Size 13, bold, Times New Roman)"
+    },
+    {
+      "field": "formatting.lineSpacing",
+      "value": "1.5",
+      "file": "Yenepoya_PhD_Thesis_Guidelines.pdf",
+      "page": 4,
+      "quote": "LINE SPACING : 1.5"
+    },
+    {
+      "field": "formatting.marginsInch",
+      "value": "top 1 left 1.5",
+      "file": "Yenepoya_PhD_Thesis_Guidelines.pdf",
+      "page": 4,
+      "quote": "Top edge : 1 inch (25 mm) Left side : 1 1/2 inch (38 mm) [For binding]"
+    },
+    {
+      "field": "formatting.marginsInch",
+      "value": "bottom 1 right 1",
+      "file": "Yenepoya_PhD_Thesis_Guidelines.pdf",
+      "page": 4,
+      "quote": "Bottom edge : 1 inch (25 mm) Right side : 1 inch (25 mm)"
+    },
+    {
+      "field": "formatting.pageNumbering",
+      "value": "Roman preliminary",
+      "file": "Yenepoya_PhD_Thesis_Guidelines.pdf",
+      "page": 2,
+      "quote": "Page numbers shall be placed in lowercase, Roman numerals centered at the bottom of the preliminary pages."
+    },
+    {
+      "field": "formatting.pageNumbering",
+      "value": "Arabic from text",
+      "file": "Yenepoya_PhD_Thesis_Guidelines.pdf",
+      "page": 4,
+      "quote": "Beginning with the first page of the text, all pages are to be numbered with Arabic numerals, positioned at the bottom"
+    },
+    {
+      "field": "formatting.printSides",
+      "value": "one side only",
+      "file": "Yenepoya_PhD_Thesis_Guidelines.pdf",
+      "page": 4,
+      "quote": "The text must be 1.5 lines spaced and printed on only one side of each page."
+    },
+    {
+      "field": "formatting.citationStyle",
+      "value": "Vancouver",
+      "file": "Yenepoya_PhD_Thesis_Guidelines.pdf",
+      "page": 3,
+      "quote": "The references should be in VANCOUVER style"
+    },
+    {
+      "field": "formatting.tableFigureNumberingRule",
+      "value": "chapter-wise",
+      "file": "Yenepoya_PhD_Thesis_Guidelines.pdf",
+      "page": 6,
+      "quote": "Table and figures shall be numbered chapter -wise. For example, the fifth figure in Chapter 4 will bear the number - Fig. 4.5"
+    },
+    {
+      "field": "formatting.tableFigureNumberingRule",
+      "value": "title above, caption below",
+      "file": "Yenepoya_PhD_Thesis_Guidelines.pdf",
+      "page": 6,
+      "quote": "Table number and title will be placed above the table while the figure number and caption will be located below"
+    },
+    {
+      "field": "coverPage.linesInOrderVerbatim",
+      "value": "Appendix I cover top",
+      "file": "Yenepoya_PhD_Thesis_Guidelines.pdf",
+      "page": 9,
+      "quote": "TITLE OF THE THESIS A thesis submitted for the award of the degree of DOCTOR OF PHILOSOPHY"
+    },
+    {
+      "field": "coverPage.linesInOrderVerbatim",
+      "value": "Appendix I cover bottom",
+      "file": "Yenepoya_PhD_Thesis_Guidelines.pdf",
+      "page": 9,
+      "quote": "NAME OF THE DEPARTMENT YENEPOYA MEDICAL COLLEGE YENEPOYA UNIVERSITY MANGALORE 575018 KARANTAKA, INDIA."
+    },
+    {
+      "field": "coverPage.logoPlacement",
+      "value": "emblem 1.25 inch",
+      "file": "Yenepoya_PhD_Thesis_Guidelines.pdf",
+      "page": 8,
+      "quote": "A 1.25 \" x 1.25 \" size of the University emblem."
+    },
+    {
+      "field": "coverPage.suggestedAppCoverStyle",
+      "value": "single_crest",
+      "file": "Yenepoya_PhD_Thesis_Guidelines.pdf",
+      "page": 8,
+      "quote": "A 1.25 \" x 1.25 \" size of the University emblem."
+    }
+  ]
+}

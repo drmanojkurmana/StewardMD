@@ -1,0 +1,234 @@
+{
+  "id": "travellers_diarrhoea",
+  "name": "Travellers' diarrhoea",
+  "hyTerms": [
+    "How much it limits the person",
+    "Signs of dehydration",
+    "Stool tests",
+    "Where the person travelled",
+    "Food poisoning from toxin",
+    "Giardiasis",
+    "Clostridioides difficile",
+    "Oral rehydration solution",
+    "Loperamide",
+    "Antibiotic, usually azithromycin",
+    "Treat the parasite",
+    "Prevention"
+  ],
+  "aliases": [
+    "traveler's diarrhea",
+    "traveller's diarrhoea",
+    "Delhi belly"
+  ],
+  "class": "infective",
+  "system": "Gastroenterology / Infection",
+  "specialty": "General Medicine / Infection",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Connor BA, Leung DT. Travelers' diarrhea. CDC Yellow Book, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Affects 30 to 70 percent of travellers to higher-risk places within two weeks",
+      "Most cases are bacterial, above all enterotoxigenic Escherichia coli",
+      "Bacterial illness lasts 3 to 7 days, and viral 2 to 3 days, without treatment",
+      "Diarrhoea beyond two weeks suggests a parasite such as Giardia",
+      "Fluids matter most, and mild cases should not get antibiotics"
+    ],
+    "pathophysiology": "Germs in food or water irritate or invade the bowel. Unsafe water, poor refrigeration and unwashed hands raise the risk.",
+    "additionalDifferentials": [
+      "Food poisoning from toxin: Over within 12 to 24 hours",
+      "Giardiasis: Slow start, lasts weeks",
+      "Clostridioides difficile: After antibiotics"
+    ],
+    "additionalInvestigations": [
+      "How much it limits the person: Mild, moderate or severe; any dysentery is severe",
+      "Signs of dehydration: Guide fluid treatment",
+      "Stool tests: To find the germ when illness is severe or lasts",
+      "Where the person travelled: Likely germs and resistance"
+    ],
+    "redFlags": [
+      "Blood in stool or high fever",
+      "Signs of dehydration",
+      "Symptoms for more than two weeks"
+    ],
+    "prognosis": "Bacterial illness lasts 3 to 7 days untreated. Irritable bowel, reactive arthritis or Guillain-Barre syndrome can follow.",
+    "pitfalls": [
+      "Antibiotics for mild illness, which breed resistance",
+      "Loperamide alone when there is blood or fever"
+    ],
+    "management": [
+      "Oral rehydration solution: Everyone with significant loss",
+      "Loperamide: Mild or moderate illness",
+      "Antibiotic, usually azithromycin: Severe illness; fluoroquinolone resistance is common in South Asia",
+      "Treat the parasite: If found",
+      "Prevention: Safe food and water, and hand washing; routine preventive antibiotics are not advised"
+    ],
+    "references": [
+      "Connor BA, Leung DT. Travelers' diarrhea. CDC Yellow Book, 2026. https://www.cdc.gov/yellow-book/hcp/preparing-international-travelers/travelers-diarrhea.html"
+    ],
+    "crossLinks": [
+      "giardiasis",
+      "C_DIFF",
+      "ibs"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Connor BA, Leung DT. Travelers' diarrhea. CDC Yellow Book, 2026",
+      "kind": "web",
+      "url": "https://www.cdc.gov/yellow-book/hcp/preparing-international-travelers/travelers-diarrhea.html"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "travellers_diarrhoea-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "How much it limits the person",
+          "cells": [
+            {
+              "text": "Mild, moderate or severe; any dysentery is severe"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Signs of dehydration",
+          "cells": [
+            {
+              "text": "Guide fluid treatment"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Stool tests",
+          "cells": [
+            {
+              "text": "To find the germ when illness is severe or lasts"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Where the person travelled",
+          "cells": [
+            {
+              "text": "Likely germs and resistance"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "travellers_diarrhoea-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Food poisoning from toxin",
+          "cells": [
+            {
+              "text": "Over within 12 to 24 hours"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Giardiasis",
+          "cells": [
+            {
+              "text": "Slow start, lasts weeks"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Clostridioides difficile",
+          "cells": [
+            {
+              "text": "After antibiotics"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "travellers_diarrhoea-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Oral rehydration solution",
+          "cells": [
+            {
+              "text": "Everyone with significant loss"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Loperamide",
+          "cells": [
+            {
+              "text": "Mild or moderate illness"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antibiotic, usually azithromycin",
+          "cells": [
+            {
+              "text": "Severe illness; fluoroquinolone resistance is common in South Asia"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat the parasite",
+          "cells": [
+            {
+              "text": "If found"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Prevention",
+          "cells": [
+            {
+              "text": "Safe food and water, and hand washing; routine preventive antibiotics are not advised"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

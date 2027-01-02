@@ -1,6 +1,7 @@
 {
   "id": "hiv_aids",
   "name": "HIV/AIDS",
+  "hyTerms": ["human retrovirus","CD4 receptor","CCR5 or CXCR4","CD4+ T lymphocytes","Reverse transcriptase","latent reservoir","acute retroviral syndrome","viral set point","mononucleosis-like illness","diffuse macular/papular eruption","upper thorax, face and collar region","HIV viral load (RNA)","p24 antigen","HIV antibody","fourth-generation Ag/Ab combination assays","window period","below ~200 cells/uL","Pneumocystis jirovecii pneumonia","cerebral toxoplasmosis","disseminated Mycobacterium avium complex","CMV end-organ disease","Undetectable = Untransmittable (U=U)","treatment-as-prevention","immune reconstitution inflammatory syndrome (IRIS)","co-trimoxazole","HIV genotypic resistance testing","HIV RNA (plasma viral load)","CD4+ T-lymphocyte count","Epstein-Barr virus","combination antiretroviral therapy","nondetectable (suppressed) HIV viral load"],
   "system": "Infectious Diseases",
   "class": "infective",
   "chapter": 208,
@@ -44,27 +45,28 @@
     ],
     "additionalInvestigations": [
       "Fourth-generation HIV-1/2 antigen/antibody combination immunoassay with supplemental confirmatory antibody differentiation assay (cross-ref ch.126, Fig.126-1)",
-      "HIV RNA (plasma viral load) quantification — diagnostic in the early window before antibody, and the key on-treatment monitoring test (cross-ref ch.126; ch.108)",
+      "HIV RNA (plasma viral load) quantification: diagnostic in the early window before antibody, and the key on-treatment monitoring test (cross-ref ch.126; ch.108)",
       "CD4+ T-lymphocyte count to stage immunodeficiency and guide opportunistic-infection prophylaxis",
       "HIV genotypic resistance testing recommended before starting antiretrovirals (cross-ref ch.126, Fig.126-1)",
       "Screening for co-infections (hepatitis B, hepatitis C) prior to immunosuppressive or antineoplastic therapy in HIV-positive patients (cross-ref ch.108 p.745)"
     ],
     "redFlags": [
-      "New CD4+ count below ~200 cells/uL — high risk of Pneumocystis pneumonia and other opportunistic infections; prompts prophylaxis (cross-ref ch.62 p.461)",
+      "New CD4+ count below ~200 cells/uL: high risk of Pneumocystis pneumonia and other opportunistic infections; prompts prophylaxis (cross-ref ch.62 p.461)",
       "Clinical or radiographic worsening after starting ART suggesting immune reconstitution inflammatory syndrome (IRIS), especially with an underlying opportunistic infection such as PML (cross-ref ch.205 p.1490)",
       "Features suggesting an AIDS-defining opportunistic process (e.g., focal neurologic deficit from toxoplasmosis or CNS lymphoma; cross-ref ch.30)",
-      "Adrenal insufficiency precipitated by stress or steroidogenesis-inhibiting drugs in advanced HIV — adrenal involvement is usually subclinical but can become clinically significant (cross-ref ch.49 p.379)"
+      "Adrenal insufficiency precipitated by stress or steroidogenesis-inhibiting drugs in advanced HIV: adrenal involvement is usually subclinical but can become clinically significant (cross-ref ch.49 p.379)"
     ],
     "prognosis": "Untreated HIV infection is progressive and ultimately fatal once advanced immunodeficiency and AIDS-defining illnesses supervene. Effective antiretroviral therapy that achieves a durable nondetectable viral load markedly improves survival and restores immune function; for example, in HIV-positive patients with PML, institution of ART enhances survival, and those with higher CD4 counts (>300/uL) and low or nondetectable HIV viral loads have a better prognosis (cross-ref ch.205, p.1490).",
     "pitfalls": [
-      "Failing to consider acute HIV in a mononucleosis-like illness: although about half of patients with acute HIV infection have a sore throat, in most U.S. settings only about 1% of patients with viral or mononucleosis-like symptoms actually have acute HIV — a negative antibody test early does not exclude it, so check viral load/p24 (cross-ref ch.38 p.293).",
+      "Failing to consider acute HIV in a mononucleosis-like illness: although about half of patients with acute HIV infection have a sore throat, in most U.S. settings only about 1% of patients with viral or mononucleosis-like symptoms actually have acute HIV: a negative antibody test early does not exclude it, so check viral load/p24 (cross-ref ch.38 p.293).",
       "Relying on antibody testing alone during the window period can miss acute infection before seroconversion; the dashed limit-of-detection and marker sequence (VL, then p24, then Ab) explain false-negative antibody results (cross-ref ch.126, Fig.126-1).",
       "Attributing post-ART clinical deterioration to treatment failure rather than recognising IRIS, particularly in patients with a treated or unmasked opportunistic infection (cross-ref ch.205 p.1490).",
       "Overlooking subclinical adrenal insufficiency in advanced HIV, which may be unmasked by stress or by drugs that inhibit steroidogenesis (cross-ref ch.49 p.379)."
     ],
     "severityClassification": "Staging is based on the CD4+ T-lymphocyte count, which predicts the spectrum of opportunistic disease: relatively preserved counts carry low opportunistic-infection risk, whereas progressively lower counts (notably <200 cells/uL) define increasing risk for Pneumocystis pneumonia, cerebral toxoplasmosis, cryptococcosis, disseminated Mycobacterium avium complex and CMV disease, with the lowest counts associated with the broadest range of AIDS-defining illnesses (Harrison 22e ch.208, p.1556; opportunistic-infection associations cross-ref ch.62, ch.222, ch.227, ch.235).",
     "references": [
-      "Harrison 22e p.1556"
+      "Harrison 22e p.1556",
+      "FDA Novel Drug Approvals for 2026: doravirine and islatravir for switching virologically suppressed adults with HIV-1, approved Apr 2026"
     ],
     "crossLinks": [
       "pneumocystis_pneumonia",
@@ -74,7 +76,7 @@
       "nontuberculous_mycobacterial_infection"
     ],
     "management": [
-      "Lifelong combination antiretroviral therapy for all patients, targeting a durable undetectable viral load",
+      "Lifelong combination antiretroviral therapy for all patients, targeting a durable undetectable viral load; doravirine with islatravir, a complete two-drug regimen, was FDA approved in Apr 2026 for switching virologically suppressed adults",
       "Baseline genotypic resistance testing before initiation, with ongoing viral load and CD4 count monitoring",
       "Opportunistic-infection prophylaxis guided by CD4 count, such as co-trimoxazole against Pneumocystis and toxoplasmosis",
       "Screening, vaccination and treatment for co-infections including hepatitis B, hepatitis C and tuberculosis",
@@ -106,7 +108,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: Lifelong combination antiretroviral therapy for all patients, targeting a durable undetectable viral load"
+          "action": "Targeted management: Lifelong combination antiretroviral therapy for all patients, targeting a durable undetectable viral load; doravirine with islatravir, a complete two-drug regimen, was FDA approved in Apr 2026 for switching virologically suppressed adults"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -114,6 +116,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of hiv/aids."
+    },
+    {
+      "id": "hiv_aids-hiv-aids-total-management-who-2024-naco-india-2021-dhhs",
+      "title": "HIV/AIDS Total Management (WHO 2024 / NACO India 2021 / DHHS)",
+      "page": "/kb/pathways/hiv-aids-total-management-who-2024-naco-india-2021-dhhs.html"
     }
   ],
   "tables": [
@@ -143,7 +150,7 @@
         ],
         [
           "Management Strategy",
-          "Lifelong combination antiretroviral therapy for all patients, targeting a durable undetectable viral load",
+          "Lifelong combination antiretroviral therapy for all patients, targeting a durable undetectable viral load; doravirine with islatravir, a complete two-drug regimen, was FDA approved in Apr 2026 for switching virologically suppressed adults",
           "Core treatment modality"
         ],
         [
@@ -167,26 +174,6 @@
       "label": "WHO Fact Sheet, HIV and AIDS",
       "kind": "web",
       "url": "https://www.who.int/news-room/fact-sheets/detail/hiv-aids"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Tables 189-11, 189-23 and 189-24",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c4",
-      "label": "Tables PDF, Table 189-13",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c5",
-      "label": "Tables PDF, Table 120-1",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c6",
-      "label": "Tables PDF, Table 189-12",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -480,7 +467,7 @@
           "cite": "c1"
         }
       ],
-      "footnote": "The Tables PDF (older Harrison Table 189-23) lists ART initiation for asymptomatic patients with CD4 below 500/uL; current Harrison 22e and WHO practice is to treat everyone regardless of CD4. Both kept; follow current guidance. Specific ART regimens and doses are not stated in the opened sources."
+      "footnote": "Harrison Table 189-23 lists ART initiation for asymptomatic patients with CD4 below 500/uL; current Harrison 22e and WHO practice is to treat everyone regardless of CD4. Both kept; follow current guidance. Specific ART regimens and doses are not stated in the opened references."
     },
     {
       "id": "hiv_aids-ddx-2",
@@ -597,7 +584,7 @@
           "parameter": "Human herpesvirus type 6",
           "cells": [
             {
-              "text": "Not stated (question mark in source)"
+              "text": "Not stated (question mark in the reference)"
             },
             {
               "text": "CD46"
@@ -834,7 +821,7 @@
           "cite": "c5"
         }
       ],
-      "footnote": "The source groups rows as viral, bacterial, fungal and protozoal pathogens."
+      "footnote": "The reference groups rows as viral, bacterial, fungal and protozoal pathogens."
     },
     {
       "id": "hiv_aids-diagnostic-3",
@@ -1158,6 +1145,15 @@
       "alt": "Line graph illustrating the typical progression of HIV infection, showing the sequential appearance of HIV RNA, p24 antigen, and HIV antibody, alongside the decline in CD4+ T-cell count over time.",
       "caption": "Timeline of HIV infection, showing diagnostic markers and CD4+ T-cell count. Illustration: StewardMD original.",
       "ar": 1.8349
+    },
+    {
+      "id": "hiv-aids-fig2",
+      "type": "image",
+      "title": "HIV Life Cycle Drugs",
+      "src": "v1/kb/media/hiv-aids-fig2.webp",
+      "alt": "Host cell showing HIV attachment, fusion, reverse transcription, integration, transcription, budding, each with blocking drug classes.",
+      "caption": "Seven stage HIV replication cycle with antiretroviral blockade sites. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

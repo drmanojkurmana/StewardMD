@@ -1,0 +1,270 @@
+{
+  "id": "en2-external-ear-wax-foreign-body",
+  "unit": "en2",
+  "level": "mbbs",
+  "minutes": 6,
+  "review": {
+    "status": "ai_drafted",
+    "verify": [
+      "AAO-HNS 2014 acute otitis externa topical drop doses and non-ototoxic fluoroquinolone choice when TM is unseen or perforated",
+      "AAO-HNS 2017 cerumen impaction removal indications and contraindications to irrigation",
+      "Button battery foreign body urgent removal timeline and avoidance of irrigation",
+      "Malignant/necrotising otitis externa IV antibiotic regimens from kb/clinical-protocols/otitis-externa-and-ear-wax.json"
+    ]
+  },
+  "competencies": ["EN4.2"],
+  "title": {
+    "en": "External ear: wax, foreign bodies and otitis externa",
+    "hi": "बाहरी कान: मैल, बाहरी वस्तु और ओटाइटिस एक्सटर्ना"
+  },
+  "idea": {
+    "en": "Most ear canal problems are painful but safe if you check drum integrity first. Remove [[en2-cerumen]] only when symptomatic, pull button batteries immediately, use topical drops for otitis externa and never miss [[en2-noe]] in an elderly diabetic.",
+    "hi": "यदि आप पहले कान के पर्दे की स्थिति जाँच लें, तो बाहरी नली की अधिकतर समस्याएँ सुरक्षित ढंग से ठीक हो जाती हैं। [[en2-cerumen]] केवल लक्षण होने पर निकालें, बटन बैटरी तुरंत निकालें, ओटाइटिस एक्सटर्ना में कान की बूँदें दें और बुज़ुर्ग मधुमेह मरीज़ में [[en2-noe]] कभी न चूकें।"
+  },
+  "see": {
+    "img": "learn/media/en2-external-ear-wax-foreign-body.webp",
+    "w": 960,
+    "h": 717,
+    "alt": {
+      "en": "Otoscopic view of an ear canal showing red swollen walls, yellow discharge and an inset demonstrating tragus tenderness.",
+      "hi": "कान की नली का ओटोस्कोपिक दृश्य जिसमें लाल सूजी हुई दीवारें, पीला स्राव और ट्रैगस को दबाने पर दर्द दिखाने वाला इनसेट है।"
+    },
+    "caption": {
+      "en": "Acute otitis externa: swollen, narrowed canal with yellow debris and marked tragal tenderness.",
+      "hi": "एक्यूट ओटाइटिस एक्सटर्ना: सूजी और संकरी नली, पीला स्राव और ट्रैगस पर तेज़ दर्द।"
+    },
+    "credit": "StewardMD original",
+    "hotspots": [
+      {
+        "x": 0.62,
+        "y": 0.25,
+        "label": {
+          "en": "Canal wall oedema",
+          "hi": "नली की दीवार में सूजन"
+        },
+        "note": {
+          "en": "Red, swollen skin narrows the lumen. If drops cannot enter, place a gentle ear wick (Pope wick) after cleaning.",
+          "hi": "लाल और सूजी त्वचा नली को संकरा कर देती है। बूँदें अंदर न जा पाएँ तो सफाई के बाद हल्की ईयर विक (ear wick) रखें।"
+        }
+      },
+      {
+        "x": 0.61,
+        "y": 0.56,
+        "label": {
+          "en": "Purulent debris",
+          "hi": "मवाद जैसा स्राव"
+        },
+        "note": {
+          "en": "Clear debris by dry mopping or microsuction so topical drops reach the inflamed skin. Common pathogens are Pseudomonas aeruginosa and Staphylococcus aureus.",
+          "hi": "बूँदों को सूजी त्वचा तक पहुँचाने के लिए स्राव को ड्राई मॉपिंग (dry mopping) या माइक्रोसक्शन से साफ करें। मुख्य जीवाणु Pseudomonas aeruginosa और Staphylococcus aureus हैं।"
+        }
+      },
+      {
+        "x": 0.44,
+        "y": 0.65,
+        "label": {
+          "en": "Outer cartilaginous canal",
+          "hi": "बाहरी उपास्थि नली"
+        },
+        "note": {
+          "en": "The outer third holds hair follicles and ceruminous glands. Straighten it by pulling the pinna up and back in adults and children aged 3 years and over.",
+          "hi": "बाहरी एक-तिहाई हिस्से में बाल और सेरुमेन ग्रंथियाँ होती हैं। वयस्कों और 3 वर्ष या अधिक उम्र के बच्चों में पिन्ना को ऊपर और पीछे खींचकर नली सीधी करें।"
+        }
+      },
+      {
+        "x": 0.5,
+        "y": 0.45,
+        "label": {
+          "en": "Deep view of drum",
+          "hi": "कान के पर्दे का गहरा दृश्य"
+        },
+        "note": {
+          "en": "Always assess whether the tympanic membrane is intact. If perforated or unseen, use only non-ototoxic fluoroquinolone drops.",
+          "hi": "हमेशा जाँचें कि पर्दा साबुत है या नहीं। छेद हो या पर्दा न दिखे तो केवल सुरक्षित फ़्लोरोक्विनोलोन (fluoroquinolone) बूँदें दें।"
+        }
+      },
+      {
+        "x": 0.9,
+        "y": 0.85,
+        "label": {
+          "en": "Tragal tenderness",
+          "hi": "ट्रैगस पर दर्द"
+        },
+        "note": {
+          "en": "Pain when pressing the tragus or tugging the pinna separates acute otitis externa from middle-ear infection.",
+          "hi": "ट्रैगस दबाने या पिन्ना खींचने पर तेज़ दर्द एक्यूट ओटाइटिस एक्सटर्ना को मध्य कान के संक्रमण से अलग करता है।"
+        }
+      }
+    ]
+  },
+  "why": {
+    "steps": [
+      {
+        "en": "The adult ear canal is about 25 mm long: outer third cartilaginous (with wax glands and hairs), inner two-thirds bony (thin, sensitive skin). Pull the pinna up and back from age 3 years onwards, and down and back under 3 years.",
+        "hi": "वयस्क कान की नली लगभग 25 mm लंबी है: बाहरी तिहाई उपास्थि (मैल ग्रंथियाँ और बाल) और भीतरी दो-तिहाई हड्डी (पतली, संवेदनशील त्वचा)। 3 वर्ष से ऊपर पिन्ना ऊपर-पीछे और 3 वर्ष से कम में नीचे-पीछे खींचें।"
+      },
+      {
+        "en": "Cerumen protects the canal and migrates outwards on its own. Soften symptomatic wax with olive oil, mineral oil or sodium bicarbonate drops for 3 to 5 days. Irrigate with warm water only when the drum is intact, with no prior ear surgery and no diabetes.",
+        "hi": "सेरुमेन नली की रक्षा करता है और अपने आप बाहर खिसकता है। तकलीफ देने वाले मैल को 3 से 5 दिन जैतून के तेल, मिनरल ऑयल या सोडियम बाइकार्बोनेट की बूँदों से नरम करें। गुनगुने पानी से धुलाई तभी करें जब पर्दा साबुत हो, पहले कान की सर्जरी न हुई हो और मधुमेह न हो।"
+      },
+      {
+        "en": "Foreign bodies need calm vision and the right tool. Kill a live insect first with oil or lignocaine drops before removal. Never syringe a hygroscopic vegetable seed (it swells) or a button battery (it causes rapid caustic necrosis and needs emergency removal).",
+        "hi": "बाहरी वस्तु को शांत दृष्टि और सही औज़ार से निकालें। ज़िंदा कीड़े को पहले तेल या लिग्नोकेन (lignocaine) की बूँदों से मारकर निकालें। फूलने वाले बीज या बटन बैटरी (button battery) की पानी से धुलाई कभी न करें। बटन बैटरी तेज़ी से ऊतक जलाती है और तुरंत निकाली जानी चाहिए।"
+      },
+      {
+        "en": "Uncomplicated acute otitis externa is a topical disease. Give oral analgesia (paracetamol or ibuprofen) and clean the canal. If the drum is intact, use neomycin/polymyxin B/hydrocortisone or gentamicin/hydrocortisone 3 to 4 drops q6 to 8h for 7 to 10 days, or ciprofloxacin 0.3% with dexamethasone 0.1% 4 drops twice daily for 7 days.",
+        "hi": "सामान्य एक्यूट ओटाइटिस एक्सटर्ना का इलाज कान की बूँदों से होता है। दर्द की दवा (पैरासिटामोल या इबुप्रोफेन) दें और नली साफ करें। पर्दा साबुत होने पर नियोमाइसिन/पॉलीमिक्सिन B/हाइड्रोकॉर्टिसोन या जेंटामाइसिन/हाइड्रोकॉर्टिसोन 3 से 4 बूँदें हर 6 से 8 घंटे पर 7 से 10 दिन, या सिप्रोफ़्लॉक्सासिन 0.3% और डेक्सामेथासोन 0.1% की 4 बूँदें दिन में दो बार 7 दिन दें।"
+      },
+      {
+        "en": "If the tympanic membrane is perforated, has a grommet or cannot be seen, avoid aminoglycoside drops completely because they damage the cochlea. Use ciprofloxacin 0.3% (with or without dexamethasone) 4 to 5 drops twice daily for 7 days, or ofloxacin 0.3% 10 drops twice daily for 7 days (5 drops twice daily under 12 years).",
+        "hi": "पर्दा फटा हो, ग्रोमेट लगा हो या पर्दा दिखाई न दे तो अमिनोग्लाइकोसाइड (aminoglycoside) बूँदें बिल्कुल न दें क्योंकि वे आंतरिक कान को स्थायी नुकसान पहुँचाती हैं। इसकी जगह सिप्रोफ़्लॉक्सासिन 0.3% की 4 से 5 बूँदें दिन में दो बार 7 दिन, या ओफ़्लॉक्सासिन 0.3% की 10 बूँदें दिन में दो बार 7 दिन (12 वर्ष से कम में 5 बूँदें) दें।"
+      },
+      {
+        "en": "Otomycosis causes itching, fullness and moist fungal debris. Clean thoroughly by dry mopping or microsuction and give clotrimazole 1% ear drops, 3 to 4 drops two to three times daily for 14 days. Avoid antibiotic or steroid-only drops.",
+        "hi": "ओटोमाइकोसिस (otomycosis) में खुजली, भारीपन और नम फंगल मैल दिखता है। ड्राई मॉपिंग या माइक्रोसक्शन से पूरी सफाई करें और क्लोट्रिमेज़ोल 1% (clotrimazole) बूँदें 3 से 4 बूँद दिन में दो से तीन बार 14 दिन दें। एंटीबायोटिक या केवल स्टेरॉइड बूँदों से बचें।"
+      },
+      {
+        "en": "Suspect necrotising otitis externa in any elderly, diabetic or immunocompromised patient with severe deep throbbing pain at night, granulation tissue on the canal floor or facial nerve palsy. Admit immediately for piperacillin-tazobactam 4.5 g IV q6 to 8h or ceftazidime 2 g IV q8h (stepping down to ciprofloxacin 750 mg PO twice daily for at least 6 weeks total), strict glycaemic control, biopsy to exclude carcinoma and skull-base imaging.",
+        "hi": "बुज़ुर्ग, मधुमेह या कम प्रतिरोधकता वाले मरीज़ में रात को तेज़ गहरा दर्द, नली के फर्श पर दानेदार ऊतक या चेहरे की नस की कमज़ोरी हो तो नेक्रोटाइज़िंग ओटाइटिस एक्सटर्ना मानें। तुरंत भर्ती कर पिपेरासिलिन-टैज़ोबैक्टम 4.5 g IV हर 6 से 8 घंटे या सेफ़्टाज़िडिम 2 g IV हर 8 घंटे दें (फिर सिप्रोफ़्लॉक्सासिन 750 mg PO दिन में दो बार, कुल कम से कम 6 सप्ताह), शर्करा नियंत्रण करें, कैंसर खारिज करने हेतु बायोप्सी लें और स्कल-बेस इमेजिंग कराएँ।"
+      }
+    ],
+    "analogy": {
+      "en": "Think of the ear canal as a narrow tiled corridor: wiping and topical sprays reach the wall directly, while oral pills barely enter the tile.",
+      "hi": "कान की नली को एक संकरा गलियारा समझिए: सफाई और सीधी बूँदें दीवार तक पूरी ताकत से पहुँचती हैं, जबकि मुँह की गोली वहाँ बहुत कम पहुँचती है।"
+    }
+  },
+  "spot": [
+    {
+      "en": "Tragal or pinna tenderness with swollen red canal walls points to acute otitis externa.",
+      "hi": "ट्रैगस या पिन्ना पर दर्द और लाल सूजी नली एक्यूट ओटाइटिस एक्सटर्ना का संकेत है।"
+    },
+    {
+      "en": "White fluffy debris dotted with black spores ('wet newspaper') points to Aspergillus niger; creamy white cheesy plaques suggest Candida.",
+      "hi": "काले दानों वाला सफेद रोएंदार मैल Aspergillus niger बताता है; मलाईदार सफेद पनीर जैसी परत Candida दर्शाती है।"
+    },
+    {
+      "en": "Granulation tissue on the canal floor with severe nocturnal pain in a diabetic patient is an emergency until necrotising otitis externa or carcinoma is excluded.",
+      "hi": "मधुमेह मरीज़ में नली के फर्श पर दानेदार ऊतक और रात का तेज़ दर्द नेक्रोटाइज़िंग ओटाइटिस एक्सटर्ना या कैंसर खारिज होने तक आपातकाल है।"
+    }
+  ],
+  "todo": [
+    {
+      "en": "Always test gentle tragal pressure and record whether the tympanic membrane was fully seen before prescribing ear drops.",
+      "hi": "कान की बूँदें लिखने से पहले ट्रैगस को हल्के से दबाकर जाँचें और लिखें कि पर्दा पूरा दिखा या नहीं।"
+    },
+    {
+      "en": "Show the patient how to keep the ear dry while bathing using a cotton ball lightly coated with petroleum jelly, and advise against cotton buds.",
+      "hi": "मरीज़ को नहाते समय पेट्रोलियम जेली लगी रुई से कान सूखा रखना सिखाएँ और कॉटन बड इस्तेमाल न करने की सलाह दें।"
+    },
+    {
+      "en": "Reassess acute otitis externa in 48 to 72 hours if pain or swelling fails to settle, and check blood glucose in every older or diabetic patient.",
+      "hi": "48 से 72 घंटे में दर्द या सूजन कम न हो तो दोबारा जाँच करें और हर बुज़ुर्ग या मधुमेह मरीज़ की ब्लड शुगर जाँचें।"
+    }
+  ],
+  "remember": {
+    "en": "Uncomplicated otitis externa takes topical drops, never routine oral amoxicillin. Never put aminoglycosides or irrigation water past an unseen or perforated drum, and never miss necrotising otitis externa.",
+    "hi": "सामान्य ओटाइटिस एक्सटर्ना में कान की बूँदें दें, सामान्य मौखिक एमॉक्सिसिलिन नहीं। न दिखने वाले या फटे पर्दे पर अमिनोग्लाइकोसाइड बूँदें या पानी की धुलाई कभी न करें, और नेक्रोटाइज़िंग ओटाइटिस एक्सटर्ना कभी न चूकें।"
+  },
+  "check": [
+    {
+      "q": {
+        "en": "A 24-year-old swimmer has severe ear pain for 2 days, marked tragal tenderness and a canal swollen shut so the eardrum cannot be seen. Which drop is safest?",
+        "hi": "24 वर्षीय तैराक को 2 दिन से कान में तेज़ दर्द, ट्रैगस पर दर्द और इतनी सूजी नली है कि पर्दा नहीं दिख रहा। कौन-सी बूँद सबसे सुरक्षित है?"
+      },
+      "o": [
+        {
+          "en": "Gentamicin with hydrocortisone ear drops",
+          "hi": "जेंटामाइसिन और हाइड्रोकॉर्टिसोन ईयर ड्रॉप्स"
+        },
+        {
+          "en": "Ciprofloxacin 0.3% ear drops with analgesia",
+          "hi": "सिप्रोफ़्लॉक्सासिन 0.3% ड्रॉप्स और दर्द निवारक"
+        },
+        {
+          "en": "Neomycin with polymyxin B ear drops",
+          "hi": "नियोमाइसिन और पॉलीमिक्सिन B ईयर ड्रॉप्स"
+        },
+        {
+          "en": "Oral amoxicillin alone for seven days",
+          "hi": "सात दिन तक केवल मौखिक एमॉक्सिसिलिन"
+        }
+      ],
+      "a": 1,
+      "why": {
+        "en": "When the drum cannot be seen, assume it could be perforated and use non-ototoxic fluoroquinolone drops (ciprofloxacin or ofloxacin) with analgesia. Gentamicin and neomycin (the nearest wrong options) are ototoxic if a perforation is hidden.",
+        "hi": "जब पर्दा न दिखे तो उसे फटा मानकर सुरक्षित फ़्लोरोक्विनोलोन (सिप्रोफ़्लॉक्सासिन या ओफ़्लॉक्सासिन) बूँदें और दर्द की दवा दें। जेंटामाइसिन और नियोमाइसिन (निकटतम गलत विकल्प) छिपे हुए छेद में आंतरिक कान को नुकसान पहुँचाते हैं।"
+      }
+    },
+    {
+      "q": {
+        "en": "A 68-year-old man with poorly controlled diabetes has throbbing deep ear pain worse at night, foul discharge and granulation tissue on the canal floor. What is the priority action?",
+        "hi": "अनियंत्रित मधुमेह वाले 68 वर्षीय पुरुष को रात में तेज़ गहरा कान दर्द, बदबूदार स्राव और नली के फर्श पर दानेदार ऊतक है। सबसे पहले क्या करेंगे?"
+      },
+      "o": [
+        {
+          "en": "Syringe the ear canal with warm saline",
+          "hi": "गुनगुने सलाइन से कान की धुलाई करें"
+        },
+        {
+          "en": "Give clotrimazole ear drops for two weeks",
+          "hi": "दो सप्ताह के लिए क्लोट्रिमेज़ोल बूँदें दें"
+        },
+        {
+          "en": "Admit for IV antipseudomonal antibiotics",
+          "hi": "IV एंटीस्यूडोमोनल एंटीबायोटिक हेतु भर्ती करें"
+        },
+        {
+          "en": "Prescribe oral paracetamol and review next week",
+          "hi": "पैरासिटामोल देकर अगले सप्ताह बुलाएँ"
+        }
+      ],
+      "a": 2,
+      "why": {
+        "en": "This is suspected necrotising otitis externa, a skull-base emergency needing urgent admission for IV antipseudomonal therapy, strict glucose control, biopsy and imaging. Syringing (the nearest wrong procedure) can worsen spread and precipitate osteomyelitis.",
+        "hi": "यह संदिग्ध नेक्रोटाइज़िंग ओटाइटिस एक्सटर्ना है, जिसमें IV एंटीस्यूडोमोनल दवाओं, शुगर नियंत्रण, बायोप्सी और इमेजिंग के लिए तुरंत भर्ती ज़रूरी है। पानी से धुलाई (निकटतम गलत विकल्प) संक्रमण को और फैला सकती है।"
+      }
+    },
+    {
+      "q": {
+        "en": "A 4-year-old child arrives 1 hour after placing a small disc battery in the right ear canal. What must you do?",
+        "hi": "4 वर्ष का बच्चा दाएँ कान में छोटी बटन बैटरी डालने के 1 घंटे बाद आया है। आपको क्या करना चाहिए?"
+      },
+      "o": [
+        {
+          "en": "Flush the canal gently with warm water",
+          "hi": "गुनगुने पानी से नली को धीरे धोएँ"
+        },
+        {
+          "en": "Instil olive oil drops and wait overnight",
+          "hi": "जैतून का तेल डालकर रात भर प्रतीक्षा करें"
+        },
+        {
+          "en": "Prescribe steroid drops for five days first",
+          "hi": "पहले पाँच दिन स्टेरॉइड बूँदें दें"
+        },
+        {
+          "en": "Remove the battery urgently without irrigation",
+          "hi": "बिना धुलाई किए बैटरी तुरंत निकालें"
+        }
+      ],
+      "a": 3,
+      "why": {
+        "en": "A button battery generates hydroxide ions and causes rapid tissue necrosis, so remove it immediately as an emergency under direct vision (or anaesthesia). Flushing with water (the nearest wrong option) accelerates the electrochemical burn.",
+        "hi": "बटन बैटरी तेज़ी से ऊतकों को गलाती है, इसलिए इसे बिना देर किए सीधी दृष्टि (या बेहोशी) में आपातकालीन रूप से निकालें। पानी से धोना (निकटतम गलत विकल्प) रासायनिक जलन को और तेज़ कर देता है।"
+      }
+    }
+  ],
+  "test": {
+    "mcqTopic": "external-ear"
+  },
+  "glossary": [
+    "en2-cerumen",
+    "en2-noe"
+  ],
+  "sources": [
+    "AAO-HNSF. Clinical practice guideline: acute otitis externa (2014). https://pubmed.ncbi.nlm.nih.gov/24492208/",
+    "AAO-HNSF. Clinical practice guideline (update): earwax (cerumen impaction) (2017). https://pubmed.ncbi.nlm.nih.gov/28045632/",
+    "StewardMD reviewed protocol kb/clinical-protocols/otitis-externa-and-ear-wax.json (compiled 2026-12-19).",
+    "StewardMD Otos rules docs/otos/rules-ear.md (rules E1 to E6, E25)."
+  ]
+}

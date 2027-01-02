@@ -1,6 +1,7 @@
 {
   "id": "primary_cns_lymphoma",
   "name": "Primary CNS lymphoma",
+  "hyTerms": ["aggressive B-cell neoplasm","diffuse large B-cell type","activated B-cell origin","MYD88","CD79B","blood vessels","Epstein-Barr virus","extranodal lymphoma","cognitive or personality change","raised intracranial pressure","ocular involvement","homogeneously enhancing periventricular lesions","diffusion-restricting","Corticosteroids","high-dose methotrexate-based combination chemotherapy","rituximab","autologous transplantation","neurotoxicity","impending herniation","Status epilepticus","Leptomeningeal","toxoplasmosis","Contrast-enhanced MRI","Stereotactic brain biopsy","immunohistochemistry","Cerebrospinal fluid cytology","flow cytometry","Slit-lamp examination","vitreous sampling","PET-CT","bone marrow","testicular assessment","High-grade glioma","tumefactive multiple sclerosis lesion","Neurosarcoidosis","cytarabine","autologous stem-cell transplant","whole-brain radiotherapy","intravitreal chemotherapy","ocular radiotherapy"],
   "aliases": [
     "PCNSL",
     "primary central nervous system lymphoma",
@@ -57,7 +58,8 @@
     ],
     "references": [
       "WHO Classification of Haematolymphoid Tumours",
-      "Swerdlow SH et al. WHO monograph on lymphoid neoplasms"
+      "Swerdlow SH et al. WHO monograph on lymphoid neoplasms",
+      "FDA Novel Drug Approvals for 2026: tirabrutinib for primary CNS lymphoma in adults, approved Dec 2026"
     ],
     "crossLinks": [],
     "management": [
@@ -74,7 +76,7 @@
       "Avoid focal radiation or radiosurgery given the infiltrative, often multifocal nature of the disease, and reserve whole-brain radiotherapy alone for patients unfit for chemotherapy",
       "Manage ocular involvement, present in roughly a fifth of patients, with intravitreal chemotherapy or ocular radiotherapy",
       "Perform regular surveillance neuroimaging after treatment given the frequency of relapse, and assess response using the disease's dedicated criteria combining imaging, corticosteroid dose, ophthalmologic findings, and CSF cytology",
-      "For relapsed or refractory disease, prioritise clinical trial enrollment, and otherwise consider rechallenge with methotrexate-based therapy, transplant in previously untransplanted fit patients, or whole-brain radiotherapy in patients who have not yet received it, while managing suspected or confirmed cases within a combined haemato-oncology and neuro-oncology multidisciplinary team from diagnosis"
+      "For relapsed or refractory disease, prioritise clinical trial enrollment, and otherwise consider rechallenge with methotrexate-based therapy, transplant in previously untransplanted fit patients, or whole-brain radiotherapy in patients who have not yet received it, while managing suspected or confirmed cases within a combined haemato-oncology and neuro-oncology multidisciplinary team from diagnosis; the oral BTK inhibitor tirabrutinib is FDA approved for adults with primary CNS lymphoma (Dec 2026)"
     ]
   },
   "review": {
@@ -115,6 +117,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of primary cns lymphoma."
+    },
+    {
+      "id": "primary_cns_lymphoma-primary-cns-lymphoma-pcnsl-total-management",
+      "title": "Primary CNS Lymphoma (PCNSL) Total Management",
+      "page": "/kb/pathways/primary-cns-lymphoma-pcnsl-total-management.html"
     }
   ],
   "tables": [
@@ -489,6 +496,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "primary-cns-lymphoma-fig1",
+      "type": "image",
+      "title": "Primary CNS Lymphoma Pathology",
+      "src": "v1/kb/media/primary-cns-lymphoma-fig1.webp",
+      "alt": "Coronal brain section and axial MRI showing a periventricular mass invading the corpus callosum paired with histology displaying angiocentric lymphoma cells.",
+      "caption": "Diagram, MRI, and micrograph showing periventricular mass, corpus callosum invasion, and angiocentric lymphoma. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

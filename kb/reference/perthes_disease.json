@@ -1,6 +1,7 @@
 {
   "id": "perthes_disease",
   "name": "Perthes' disease",
+  "hyTerms": ["avascular necrosis of the femoral head","4 and 8 years","referred knee pain","abduction and internal rotation","coxa magna","femoral head containment","fragmentation","reossification","frog-lateral radiographs of both hips","Slipped capital femoral epiphysis","Transient synovitis","Septic arthritis","femoral varus","pelvic acetabular osteotomy","premature hip osteoarthritis","abduction bracing","Protected weight-bearing","skeletal dysplasia","hypothyroidism","sickle cell disease"],
   "aliases": [
     "Legg-Calve-Perthes disease",
     "idiopathic avascular necrosis of the femoral head in children",
@@ -106,6 +107,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of perthes' disease."
+    },
+    {
+      "id": "perthes_disease-legg-calve-perthes-disease-lcpd-total-management-aaos-posna-ipsg",
+      "title": "Legg-Calve-Perthes Disease (LCPD) Total Management (AAOS / POSNA / IPSG)",
+      "page": "/kb/pathways/legg-calve-perthes-disease-lcpd-total-management-aaos-posna-ipsg.html"
     }
   ],
   "tables": [
@@ -466,6 +472,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "perthes-disease-fig1",
+      "type": "image",
+      "title": "Perthes Hip Radiograph",
+      "src": "v1/kb/media/perthes-disease-fig1.webp",
+      "alt": "Pelvis radiograph comparing normal head with flattened fragmented sclerotic Perthes head",
+      "caption": "Radiograph showing flattened fragmented sclerotic femoral head. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

@@ -1,6 +1,7 @@
 {
   "id": "acrocyanosis",
   "name": "acrocyanosis",
+  "hyTerms": ["vasospasm of the small arterioles","subpapillary venous plexuses","deoxygenated blood","Raynaud phenomenon","cryoproteins","hyperhidrosis","peripheral pulses","connective-tissue disease","cryoglobulinaemia","antiphospholipid syndrome","anorexia nervosa","Central cyanosis","hypoxaemia","oxygen saturation","Diascopy","Pulse oximetry","arterial blood gas","Nailfold capillaroscopy","antinuclear","antiphospholipid antibodies","cold agglutinin titres","Doppler studies","Chilblains (pernio)","calcium-channel blockers","smoking cessation"],
   "aliases": [
     "acral cyanosis",
     "Crocq disease"
@@ -64,7 +65,7 @@
     "crossLinks": [],
     "management": [
       "Reassurance in primary disease, which is benign and does not threaten limb viability",
-      "Conservative measures — cold avoidance, keeping the extremities warm, and smoking cessation",
+      "Conservative measures: cold avoidance, keeping the extremities warm, and smoking cessation",
       "A trial of vasodilators such as calcium-channel blockers for troublesome cases, though benefit is limited",
       "Identify and treat any underlying cause in secondary disease, including connective-tissue disease, cryoglobulinaemia, antiphospholipid syndrome, malignancy, anorexia nervosa or drugs",
       "Exclude central cyanosis from hypoxaemia before attributing the discolouration to peripheral vasospasm"
@@ -108,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of acrocyanosis."
+    },
+    {
+      "id": "acrocyanosis-acrocyanosis-primary-vs-secondary-total-management-esvm-vascular-medicine-consensus",
+      "title": "Acrocyanosis (Primary vs Secondary) Total Management (ESVM / Vascular Medicine Consensus)",
+      "page": "/kb/pathways/acrocyanosis-primary-vs-secondary-total-management-esvm-vascular-medicine-consensus.html"
     }
   ],
   "tables": [
@@ -155,11 +161,6 @@
       "id": "c1",
       "label": "Rook's Textbook of Dermatology",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 35-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -514,6 +515,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "acrocyanosis-fig1",
+      "type": "image",
+      "title": "Acrocyanosis Microvascular Pathophysiology",
+      "src": "v1/kb/media/acrocyanosis-fig1.webp",
+      "alt": "Clinical illustration of cyanotic hands and fingers alongside a microscopic dermal cutaway demonstrating precapillary arteriolar vasospasm and pooling within a dilated subpapillary venous plexus.",
+      "caption": "Hand illustration and dermal vascular diagram showing cyanotic digits and arteriolar vasospasm. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

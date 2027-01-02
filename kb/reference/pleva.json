@@ -1,6 +1,7 @@
 {
   "id": "pleva",
   "name": "PLEVA (pityriasis lichenoides et varioliformis acuta)",
+  "hyTerms": ["CD8-positive cytotoxic T-cell","lymphocytic vasculitis","epidermal injury","keratinocytes","dermal vessels","vesiculation","varioliform scarring","febrile ulceronecrotic variant","clonal T-cell population","pityriasis lichenoides spectrum","erythematous papules","varioliform (smallpox-like) pitted scars","PLC","febrile ulceronecrotic Mucha-Habermann variant","wedge-shaped lymphocytic infiltrate","interface change","keratinocyte necrosis","extravasated red cells","topical corticosteroids","tetracyclines","macrolides","phototherapy","systemic immunosuppression","coalescing necrotic ulcers","febrile ulceronecrotic Mucha-Habermann disease","secondary infection","sepsis","lymphomatoid papulosis","chickenpox","Skin biopsy","T-cell receptor gene rearrangement studies","immunophenotyping","varicella-zoster","herpes simplex","Epstein-Barr virus","Toxoplasma"],
   "aliases": [
     "pityriasis lichenoides et varioliformis acuta",
     "acute pityriasis lichenoides",
@@ -111,6 +112,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of pleva (pityriasis lichenoides et varioliformis acuta)."
+    },
+    {
+      "id": "pleva-pityriasis-lichenoides-pleva-plc-fumhd-total-management-aad-bad-pedra",
+      "title": "Pityriasis Lichenoides (PLEVA, PLC & FUMHD) Total Management (AAD / BAD / PeDRA)",
+      "page": "/kb/pathways/pityriasis-lichenoides-pleva-plc-fumhd-total-management-aad-bad-pedra.html"
     }
   ],
   "tables": [
@@ -462,6 +468,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "pleva-fig1",
+      "type": "image",
+      "title": "PLEVA histopathology features",
+      "src": "v1/kb/media/pleva-fig1.webp",
+      "alt": "Three-dimensional skin histology block showing confluent parakeratosis, epidermal keratinocyte necrosis, basal vacuolar degeneration, extravasated erythrocytes, and a wedge-shaped perivascular infiltrate in the dermis.",
+      "caption": "Histological block illustration of PLEVA showing parakeratosis, necrotic keratinocytes, and extravasated erythrocytes. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

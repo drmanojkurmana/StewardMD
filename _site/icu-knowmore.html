@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ICU · Inside StewardMD</title>
+<meta name="description" content="From nowhere to ICU-ready. ICU inside StewardMD keeps right severity, right intervention and right reassessment in one view — severity scores, ventilation, vasopressors, sedation, burn chart, ECG calipers, 72-hour timeline, bed board, protocols and calculators.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700;800&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f172a;--muted:#475569;--faint:#94a3b8;--line:#e2e8f0;--paper:#fbfbfd;--paper2:#f5f5f7;--brand:#065f46;--blue:#047857;--blue-deep:#064e3b;--blue-tint:#ecfdf5;--amber:#059669;--amber-bright:#10b981;--covered:#15803d;--covered-bg:#f0fdf4;--escape:#dc2626;--escape-bg:#fef2f2}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:'Inter',-apple-system,'SF Pro Text',system-ui,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{text-decoration:none;color:inherit}.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.eyebrow{display:inline-flex;align-items:center;gap:11px;font-size:10.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--blue);white-space:nowrap}
+.eyebrow .rule{width:22px;height:1px;background:var(--amber-bright)}
+.kicker{font-size:10.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--blue)}
+h1,h2{font-weight:700;letter-spacing:-.042em;line-height:1.02;color:var(--ink);text-wrap:balance}
+h2{font-size:clamp(34px,4.6vw,58px);letter-spacing:-.045em}
+.lead{font-size:17px;line-height:1.65;color:var(--muted);text-wrap:pretty}.lead strong{color:var(--ink);font-weight:600}
+.caption{font-size:12.5px;line-height:1.55;color:var(--faint)}
+header{position:fixed;top:0;left:0;right:0;z-index:90;background:rgba(251,251,253,.72);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(226,232,240,.7)}
+nav{max-width:1320px;margin:0 auto;padding:11px 28px;display:flex;align-items:center;gap:28px}
+.wordmark{display:flex;align-items:center;gap:9px;white-space:nowrap;padding:6px 0}
+.wordmark img{width:25px;height:25px;object-fit:contain}
+.wordmark span{font-family:'Nunito',sans-serif;font-weight:800;font-size:18.5px;letter-spacing:-.02em;color:#000}
+.wordmark span b{color:var(--brand);font-weight:600}
+.navlinks{display:flex;gap:24px;font-size:12.5px;font-weight:500;color:var(--muted);white-space:nowrap}
+.navlinks a{padding:10px 0}.navlinks a:hover{color:var(--ink)}
+.navright{margin-left:auto;display:flex;gap:9px;align-items:center}
+.pill-opd{display:inline-flex;align-items:center;color:var(--blue-deep);font-size:13px;font-weight:500;padding:11px 15px;border-radius:11px;border:1px solid rgba(4,120,87,.3);background:var(--blue-tint);white-space:nowrap}
+.pill-dark{display:inline-flex;align-items:center;background:var(--ink);color:#fff;font-size:13px;font-weight:500;padding:11px 17px;border-radius:11px;white-space:nowrap}
+.hero{position:relative;padding:168px 28px 0;overflow:hidden;text-align:center}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(55% 42% at 18% 0%,rgba(167,243,208,.55),transparent 65%),radial-gradient(60% 48% at 82% 4%,rgba(16,185,129,.28),transparent 68%),radial-gradient(52% 40% at 55% 22%,rgba(209,250,229,.8),transparent 65%),linear-gradient(180deg,#fff 0%,#f7fefb 55%,#ecfdf5 100%)}
+.hero::after{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,rgba(15,23,42,.03) 0 1px,transparent 1px 46px),repeating-linear-gradient(90deg,rgba(15,23,42,.03) 0 1px,transparent 1px 46px);mask-image:radial-gradient(85% 65% at 50% 34%,#000 0%,transparent 76%);-webkit-mask-image:radial-gradient(85% 65% at 50% 34%,#000 0%,transparent 76%)}
+.hero-in{position:relative;z-index:1;max-width:1120px;margin:0 auto}
+.hero h1{margin:26px auto 0;max-width:920px;font-size:clamp(44px,6.6vw,92px);line-height:.98;letter-spacing:-.05em}
+.hero h1 .blue{color:var(--blue)}
+.hero .sub{margin:28px auto 0;max-width:640px;font-size:17px;line-height:1.62;color:var(--muted);text-wrap:pretty}
+.ctas{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.btn-primary{position:relative;display:inline-flex;align-items:center;gap:10px;background:var(--blue);color:#fff;font-size:14.5px;font-weight:500;padding:16px 27px;border-radius:999px;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 1px 2px rgba(6,78,59,.5),0 12px 28px -14px rgba(4,120,87,.8);transition:box-shadow .45s cubic-bezier(.16,1,.3,1),transform .45s cubic-bezier(.16,1,.3,1)}
+.btn-primary::before{content:"";position:absolute;inset:0;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.20),rgba(255,255,255,0) 52%);pointer-events:none}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 2px 4px rgba(6,78,59,.45),0 20px 40px -16px rgba(4,120,87,.9),0 0 0 7px rgba(4,120,87,.13)}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;color:var(--ink);font-size:14.5px;font-weight:500;padding:16px 24px;border-radius:999px;border:1px solid #cbd5e1;background:rgba(255,255,255,.6);white-space:nowrap;transition:border-color .4s,background .4s,transform .4s cubic-bezier(.16,1,.3,1)}
+.btn-ghost:hover{transform:translateY(-2px);border-color:var(--blue);background:#fff}
+.phone-zone{margin:clamp(44px,5vw,68px) auto 0;display:flex;flex-direction:column;align-items:center}
+.phone{position:relative;width:min(372px,84vw);aspect-ratio:452/932}
+.phone .shadow{position:absolute;left:6%;right:6%;bottom:-2.5%;height:7%;border-radius:50%;background:rgba(15,23,42,.32);filter:blur(26px)}
+.screen{position:absolute;inset:1.9% 4.4%;border-radius:44px;background:#fff;overflow:hidden;text-align:left;display:flex;flex-direction:column}
+.frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.scr-head{padding:36px 20px 14px;border-bottom:1px solid var(--line)}
+.scr-head .app{font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+.scr-head h3{margin-top:6px;font-size:19px;font-weight:700;letter-spacing:-.03em;line-height:1.18}
+.scr-head p{margin-top:5px;font-size:12px;line-height:1.5;color:var(--muted)}
+.tabs{margin:14px 18px 0;display:flex;gap:6px;align-items:center}
+.tabs span{flex:1;text-align:center;font-size:11px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:8px 2px;white-space:nowrap}
+.tabs span.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.spec{margin:14px 18px 0;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.spec-head{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;background:#ecfdf5;border-bottom:1px solid #a7f3d0;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue-deep)}
+.spec-head span:last-child{color:var(--faint);letter-spacing:.02em;text-transform:none;font-weight:600;text-align:right}
+.spec-grid{display:grid;grid-template-columns:1.25fr repeat(4,.82fr);font-size:11px}
+.spec-grid>div{min-width:0;overflow:hidden;padding:9px 3px;border-bottom:1px solid #f1f5f9;border-right:1px solid #f1f5f9;text-align:center;color:var(--muted);line-height:1.3}
+.spec-grid>div:nth-child(5n){border-right:0}
+.spec-grid .org{text-align:left;padding-left:12px;font-weight:600;color:var(--ink);font-style:italic}
+.spec-grid .colh{font-size:9.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+.spec-grid .yes{color:var(--covered);background:var(--covered-bg);font-weight:800;font-size:13px}
+.spec-grid .no{color:var(--escape);background:var(--escape-bg);font-weight:800;font-size:13px}
+.spec-grid .intr{color:var(--faint);background:#f8fafc;font-size:9px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.escape{margin:12px 18px 0;padding:13px 14px;border-radius:16px;background:var(--escape-bg);border:1px solid #fecaca}
+.escape-head{display:flex;align-items:center;gap:8px}
+.escape-dot{width:8px;height:8px;border-radius:50%;background:var(--escape);animation:pulse 2.2s ease-in-out infinite;flex:none}
+.escape-head b{font-size:12.5px;letter-spacing:-.01em;color:#7f1d1d;line-height:1.3}
+.escape p{margin-top:7px;font-size:11.5px;line-height:1.55;color:#7f1d1d}
+.escape .apply{margin-top:10px;display:flex;gap:7px;flex-wrap:wrap}
+.escape .apply span{font-size:10.5px;font-weight:700;color:#fff;background:var(--blue);border-radius:999px;padding:7px 12px}
+.escape .apply span.ghost{background:#fff;color:var(--blue-deep);border:1px solid rgba(4,120,87,.4)}
+.verified{margin-top:auto;padding:13px 20px 28px;border-top:1px solid var(--line);display:flex;gap:9px;align-items:flex-start}
+.verified svg{flex:none;margin-top:1px}
+.verified p{font-size:11.5px;line-height:1.5;color:var(--muted)}.verified p b{color:var(--ink);font-weight:600}
+.hero .caption{margin-top:30px;position:relative;z-index:1}
+.strip-zone{padding:64px 28px 8px}
+.strip{max-width:1120px;margin:0 auto;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.88);overflow:hidden}
+.strip-head{display:flex;align-items:center;gap:10px;padding:16px 22px;border-bottom:1px solid var(--line)}
+.strip-head .dot{width:7px;height:7px;border-radius:50%;background:var(--amber-bright);flex:none}
+.strip-head b{font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.strip-head span{margin-left:auto;font-size:12px;color:var(--faint)}
+.tiles{display:grid;grid-template-columns:repeat(6,1fr)}
+.tile{padding:20px 18px 22px;border-right:1px solid #f1f5f9}.tile:last-child{border-right:0}
+.tile small{display:block;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+.tile b{display:block;margin-top:8px;font-size:14px;font-weight:600;letter-spacing:-.015em;line-height:1.3}
+.tile p{margin-top:5px;font-size:11.5px;line-height:1.5;color:var(--faint)}
+.deep{padding:clamp(84px,10vw,132px) 0}.deep.tight{padding-top:0}
+.deep h2{margin-top:18px}.deep .lead{margin-top:22px;max-width:760px}.deep .lead+.lead{margin-top:16px}
+.triad{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.chapter{border-top:1px solid var(--line);padding-top:20px}
+.chapter small{font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+.chapter h3{margin-top:12px;font-size:20px;font-weight:700;letter-spacing:-.03em;line-height:1.2}
+.chapter p{margin-top:9px;font-size:15px;line-height:1.62;color:var(--muted)}
+.plain-list{list-style:none;margin-top:18px}
+.plain-list li{padding:13px 0;border-bottom:1px solid #f1f5f9;font-size:14.5px;line-height:1.6;color:var(--muted)}
+.plain-list li:last-child{border-bottom:0}.plain-list li b{color:var(--ink);font-weight:600}
+.journey{margin-top:56px;border-top:1px solid var(--line)}
+.jrow{display:grid;grid-template-columns:190px 1fr 1.25fr;gap:36px;padding:24px 0;border-bottom:1px solid var(--line)}
+.jrow .stage small{display:block;font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+.jrow .stage h3{margin-top:9px;font-size:20px;font-weight:700;letter-spacing:-.03em;line-height:1.15}
+.jrow p{font-size:15px;line-height:1.65;color:var(--muted)}.jrow p b{color:var(--ink);font-weight:600}
+.jrow .who span{display:block}.jrow .who span+span{margin-top:9px}
+.jrow .who em{font-style:normal;font-weight:600;color:var(--blue-deep)}
+.steps{margin-top:56px;display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
+.step{border-top:1px solid var(--line);padding-top:20px}
+.step small{font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+.step h3{margin-top:12px;font-size:19px;font-weight:700;letter-spacing:-.03em;line-height:1.2}
+.step p{margin-top:9px;font-size:14.5px;line-height:1.62;color:var(--muted)}
+.cap-grid{margin-top:56px;display:grid;grid-template-columns:1fr 1fr;gap:0 64px}
+.cap{padding:28px 0;border-top:1px solid var(--line)}
+.cap>small{font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+.cap h3{margin-top:11px;font-size:21px;font-weight:700;letter-spacing:-.03em}
+.cap ul{list-style:none;margin-top:14px}
+.cap li{padding:9px 0;border-bottom:1px solid #f1f5f9;font-size:14.5px;line-height:1.58;color:var(--muted)}
+.cap li:last-child{border-bottom:0}.cap li b{color:var(--ink);font-weight:600}
+.doc-rows{margin-top:52px;border-top:1px solid var(--line)}
+.drow{display:grid;grid-template-columns:240px 1fr 1fr;gap:36px;padding:24px 0;border-bottom:1px solid var(--line)}
+.drow h3{font-size:19px;font-weight:700;letter-spacing:-.03em;line-height:1.2}
+.drow h3 small{display:block;margin-bottom:8px;font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+.drow p{font-size:15px;line-height:1.65;color:var(--muted)}.drow p b{color:var(--ink);font-weight:600}
+.example-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,84px);align-items:start}
+.example-grid .lead{max-width:540px}
+.panel{border:1px solid var(--line);border-radius:22px;background:#fff;overflow:hidden;box-shadow:0 24px 60px -42px rgba(15,23,42,.35)}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:15px 22px;background:#f8fafc;border-bottom:1px solid var(--line);font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.panel-head .tag{color:var(--escape);letter-spacing:.08em;white-space:nowrap}
+.rows{padding:6px 22px}
+.row{display:flex;justify-content:space-between;gap:22px;padding:15px 0;border-bottom:1px solid #f1f5f9}
+.row:last-child{border-bottom:0}
+.row .lab{font-size:13px;color:var(--muted);line-height:1.55}
+.row .lab b{display:block;color:var(--ink);font-size:14px;font-weight:600;letter-spacing:-.01em}
+.row .val{font-size:13.5px;font-weight:600;text-align:right;white-space:nowrap;line-height:1.5}
+.row .val small{display:block;font-size:11.5px;font-weight:450;color:var(--faint)}
+.row .val.blue{color:var(--blue-deep)}.row .val.red{color:var(--escape)}.row .val.green{color:var(--covered)}
+.panel-foot{padding:14px 22px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.55;color:var(--faint)}
+.panel-foot b{color:var(--ink);font-weight:600}
+.never{margin-top:18px;padding:13px 15px;border-radius:14px;background:var(--escape-bg);border:1px solid rgba(220,38,38,.22);font-size:13px;line-height:1.6;color:#7f1d1d}
+.never b{color:#991b1b}
+.aware{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+.aware span{font-size:10.5px;font-weight:700;padding:6px 11px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.aware .access{color:var(--covered);background:var(--covered-bg);border-color:rgba(21,128,61,.3)}
+.aware .watch{color:var(--blue-deep);background:var(--blue-tint);border-color:rgba(4,120,87,.35)}
+.aware .reserve{color:var(--escape);background:var(--escape-bg);border-color:rgba(220,38,38,.3)}
+.film-grid{margin-top:56px;display:grid;grid-template-columns:1fr 1fr;gap:36px 32px}
+.film:first-child{grid-column:1/-1}
+.film-frame{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:radial-gradient(120% 130% at 18% 0%,#fff 0%,#fffbeb 48%,#fef3c7 100%);color:var(--ink);box-shadow:0 34px 70px -44px rgba(6,78,59,.5)}
+.film-frame::before{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,rgba(6,78,59,.05) 0 1px,transparent 1px 44px),repeating-linear-gradient(90deg,rgba(6,78,59,.05) 0 1px,transparent 1px 44px);mask-image:radial-gradient(90% 90% at 50% 45%,#000 0%,transparent 92%);-webkit-mask-image:radial-gradient(90% 90% at 50% 45%,#000 0%,transparent 92%)}
+.film-frame::after{content:"";position:absolute;left:0;right:0;bottom:0;height:38%;background:linear-gradient(180deg,transparent,rgba(255,251,235,.92))}
+.film-top{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:20px 24px;font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#065f46}
+.film-top .soon{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid rgba(4,120,87,.35);border-radius:999px;background:rgba(255,255,255,.75);color:#064e3b;letter-spacing:.1em;white-space:nowrap}
+.film-top .soon i{width:6px;height:6px;border-radius:50%;background:var(--amber);animation:pulse 2.6s ease-in-out infinite}
+.film-scene{position:absolute;inset:13% 7% 27%;z-index:2;display:flex;align-items:center;justify-content:center}
+.film:not(:first-child) .film-scene{inset:14% 9% 38%}
+.film:not(:first-child) .film-bottom h3{font-size:clamp(20px,2.2vw,27px)}
+.film-scene svg{width:100%;height:100%;max-height:100%}
+.film-bottom{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;align-items:flex-end;gap:18px;padding:22px 24px}
+.play{flex:none;width:58px;height:58px;border-radius:50%;border:1px solid rgba(4,120,87,.4);background:var(--blue);display:grid;place-items:center;box-shadow:0 14px 34px -12px rgba(5,150,105,.7)}
+.film-bottom h3{font-size:clamp(21px,2.6vw,32px);font-weight:700;letter-spacing:-.035em;line-height:1.08;color:var(--ink)}
+.film-bottom p{margin-top:6px;font-size:13.5px;line-height:1.5;color:var(--muted);max-width:560px}
+.film-meta{margin-left:auto;flex:none;text-align:right;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#065f46;line-height:1.7}
+.film-cap{padding:18px 4px 0;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.film-cap p{font-size:14.5px;line-height:1.62;color:var(--muted)}
+.film-cap p b{display:block;margin-bottom:5px;font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.anim-float{animation:floaty 5s ease-in-out infinite}
+.knowmore{background:#000;color:#fff;padding:clamp(88px,11vw,140px) 0;position:relative;overflow:hidden}
+.knowmore::before{content:"";position:absolute;inset:0;background:radial-gradient(46% 40% at 12% 0%,rgba(5,150,105,.22),transparent 62%),radial-gradient(52% 46% at 55% 0%,rgba(5,150,105,.30),transparent 65%),radial-gradient(44% 38% at 90% 6%,rgba(16,185,129,.16),transparent 62%)}
+.knowmore .wrap{position:relative}.knowmore h2{color:#fff;max-width:760px}
+.knowmore .lead{color:#a1a1a6;margin-top:22px;max-width:620px}.knowmore .lead strong{color:#fff}
+.km-cols{margin-top:64px;display:grid;grid-template-columns:repeat(3,1fr)}
+.km-col{padding:6px 34px 6px 0;border-right:1px solid rgba(255,255,255,.14)}
+.km-col+.km-col{padding-left:34px}.km-col:last-child{border-right:0;padding-right:0}
+.km-col small{font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#6ee7b7}
+.km-col h3{margin-top:14px;font-size:23px;font-weight:700;letter-spacing:-.03em}
+.km-col p{margin-top:11px;font-size:15px;line-height:1.65;color:#a1a1a6}
+.faq{padding:clamp(84px,10vw,128px) 0}
+.faq-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:clamp(36px,6vw,84px)}
+.faq-list{border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 2px;font-size:17px;font-weight:600;letter-spacing:-.02em;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary .plus{flex:none;width:28px;height:28px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--blue);font-weight:450;transition:transform .35s}
+details[open] summary .plus{transform:rotate(45deg)}
+details p{padding:0 44px 24px 2px;font-size:15px;line-height:1.68;color:var(--muted);max-width:640px}
+.final{padding:clamp(84px,10vw,128px) 28px;text-align:center;background:radial-gradient(90% 70% at 50% 0%,#ecfdf5 0%,var(--paper) 70%)}
+.final h2{margin:20px auto 0;max-width:780px}.final .lead{margin:22px auto 0;max-width:600px}
+.price-panel{max-width:640px;margin:44px auto 0;text-align:left}
+.final .ctas{margin-top:36px}
+.final .disclaimer{margin:34px auto 0;max-width:620px;font-size:12.5px;line-height:1.6;color:var(--faint)}
+.card-preview{padding:clamp(72px,9vw,110px) 0;background:var(--paper2);border-top:1px solid var(--line)}
+.card-preview .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.card-preview h2{font-size:clamp(28px,3.6vw,42px);margin-top:16px}
+.home-card{margin-top:40px;max-width:560px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:34px 36px 30px;box-shadow:0 24px 60px -46px rgba(15,23,42,.4)}
+.home-card .kicker{display:block}
+.home-card h3{margin-top:14px;font-size:30px;font-weight:700;letter-spacing:-.04em;line-height:1.08}
+.home-card h3 .blue{color:var(--blue)}
+.home-card p{margin-top:13px;font-size:15.5px;line-height:1.62;color:var(--muted)}
+.home-card .meta{margin-top:22px;padding-top:18px;border-top:1px solid #f1f5f9;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.home-card .meta span{font-size:12px;color:var(--faint);line-height:1.5}
+.home-card .know{font-size:14px;font-weight:600;color:var(--blue);padding:10px 0;white-space:nowrap}
+footer{background:var(--paper2);border-top:1px solid var(--line);padding:64px 0 40px;font-size:13px;color:var(--muted)}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px}
+.foot-brand p{margin-top:16px;line-height:1.65;max-width:320px}
+footer h4{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-bottom:16px}
+footer ul{list-style:none}footer li{margin-bottom:6px;line-height:1.55}
+footer li a{display:inline-block;padding:6px 0}footer li a:hover{color:var(--ink)}
+.foot-bottom{margin-top:52px;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12px;color:var(--faint);line-height:1.6}
+section[id]{scroll-margin-top:72px}
+[data-rise]{transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+[data-rise].pre{transform:translateY(18px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}[data-rise]{transition:none}.btn-primary,.btn-ghost{transition:none}.film-top .soon i,.anim-float,.escape-dot{animation:none}}
+@media (max-width:980px){.tiles{grid-template-columns:repeat(3,1fr)}.tile{border-bottom:1px solid #f1f5f9}.steps{grid-template-columns:repeat(2,1fr)}.jrow{grid-template-columns:150px 1fr 1fr;gap:24px}.drow{grid-template-columns:190px 1fr 1fr;gap:24px}}
+@media (max-width:820px){.navlinks{display:none}.pill-opd{display:none}nav{padding:10px 20px}.wrap{padding:0 20px}.faq-grid,.example-grid{grid-template-columns:1fr}.triad,.cap-grid,.film-grid{grid-template-columns:1fr}.film:first-child{grid-column:auto}.film-cap{grid-template-columns:1fr;gap:12px}.film-meta{display:none}.play{width:48px;height:48px}.jrow,.drow{grid-template-columns:1fr;gap:12px}.km-cols{grid-template-columns:1fr}.km-col{border-right:0;border-bottom:1px solid rgba(255,255,255,.14);padding:26px 0}.km-col+.km-col{padding-left:0}.km-col:last-child{border-bottom:0}.foot-grid{grid-template-columns:1fr 1fr}.hero{padding-top:132px}}
+@media (max-width:560px){.tiles{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr}.strip-head span{display:none}.row{gap:14px}.row .val{white-space:normal}.home-card{padding:28px 24px 24px}.foot-grid{grid-template-columns:1fr}.eyebrow{white-space:normal;text-align:center}}
+
+/* ICU: dark monitor panels, restrained */
+.dark-screen{background:#07120e;color:#ecfdf5}
+.dark-screen .scr-head{border-bottom:1px solid rgba(110,231,183,.18)}
+.dark-screen .scr-head .app{color:#6ee7b7}
+.dark-screen .scr-head p{color:#a7c4b5}
+.dark-screen .tabs span{border-color:rgba(110,231,183,.25);color:#a7c4b5}
+.dark-screen .tabs span.on{background:#047857;border-color:#047857;color:#fff}
+.vitals{margin:14px 18px 0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.vital{border:1px solid rgba(110,231,183,.2);border-radius:14px;padding:11px 13px;background:rgba(255,255,255,.03)}
+.vital small{display:block;font-size:9.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#6ee7b7}
+.vital b{display:block;margin-top:4px;font-size:26px;font-weight:700;letter-spacing:-.03em;color:#fff;line-height:1}
+.vital span{display:block;margin-top:4px;font-size:10.5px;color:#a7c4b5}
+.vital.alarm{border-color:rgba(248,113,113,.45)} .vital.alarm small{color:#fca5a5} .vital.alarm b{color:#fecaca}
+.ecg{margin:12px 18px 0;width:calc(100% - 36px);height:44px}
+.dark-escape{background:rgba(220,38,38,.12);border-color:rgba(248,113,113,.35)}
+.dark-escape .escape-head b{color:#fecaca}.dark-escape p{color:#fca5a5}
+.dark-escape .apply span.ghost{background:transparent;color:#a7f3d0;border-color:rgba(110,231,183,.4)}
+.dark-verified{border-top:1px solid rgba(110,231,183,.18)}
+.dark-verified p{color:#a7c4b5}.dark-verified p b{color:#fff}
+.dark-panel{background:#07120e;border-color:#0b241a;color:#ecfdf5}
+.dark-panel .panel-head{background:#0b1f16;border-bottom:1px solid rgba(110,231,183,.18);color:#a7c4b5}
+.dark-panel .panel-head .tag{color:#fca5a5}
+.dark-panel .row{border-bottom:1px solid rgba(110,231,183,.14)}
+.dark-panel .row .lab{color:#a7c4b5}.dark-panel .row .lab b{color:#fff}
+.dark-panel .row .val{color:#ecfdf5}.dark-panel .row .val small{color:#7fa392}
+.dark-panel .row .val.blue{color:#6ee7b7}.dark-panel .row .val.red{color:#fca5a5}.dark-panel .row .val.green{color:#6ee7b7}
+.dark-panel .panel-foot{border-top:1px solid rgba(110,231,183,.18);color:#7fa392}.dark-panel .panel-foot b{color:#fff}
+.film-frame{background:radial-gradient(120% 130% at 18% 0%,#0d2b1e 0%,#07120e 55%,#04100b 100%);color:#fff;box-shadow:0 34px 70px -44px rgba(6,78,59,.65)}
+.film-frame::before{background-image:repeating-linear-gradient(0deg,rgba(110,231,183,.06) 0 1px,transparent 1px 44px),repeating-linear-gradient(90deg,rgba(110,231,183,.06) 0 1px,transparent 1px 44px)}
+.film-frame::after{background:linear-gradient(180deg,transparent,rgba(4,16,11,.94))}
+.film-top{color:#6ee7b7}.film-top .soon{border-color:rgba(110,231,183,.4);background:rgba(7,18,14,.7);color:#a7f3d0}
+.film-bottom h3{color:#fff}.film-bottom p{color:#a7c4b5}.film-meta{color:#6ee7b7}
+.play{border-color:rgba(110,231,183,.45);box-shadow:0 14px 34px -12px rgba(5,150,105,.7)}
+button,summary{min-height:44px}
+@media(max-width:560px){.vital b{font-size:22px}}
+</style><link rel="canonical" href="https://stewardmd.in/_site/icu-knowmore.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+</head>
+<body><header><nav>
+<a class="wordmark" href="#top" aria-label="StewardMD home"><span>Steward<b>MD</b></span></a>
+<div class="navlinks"><a href="#what">What we do</a><a href="#journey">Zero to hero</a><a href="#watch">Watch</a><a href="#worked">Worked shock</a><a href="#everything">Everything</a><a href="#faq">FAQ</a></div>
+<div class="navright"><a class="pill-opd" href="#knowmore">KnowMore</a><a class="pill-dark" href="#pricing">Try StewardMD</a></div>
+</nav></header>
+
+<main id="top">
+<section class="hero"><div class="hero-in">
+<span class="eyebrow"><span class="rule"></span>ICU · Critical Care · Inside StewardMD</span>
+<h1>From nowhere to <span class="blue">ICU-ready.</span></h1>
+<p class="sub">The monitor alarms, the pressure falls, and everyone looks at you. ICU inside StewardMD helps you answer the only three questions that matter — <strong>how sick, what now, and did it work</strong> — with severity, intervention and reassessment kept in one calm view.</p>
+<div class="ctas"><a class="btn-primary" href="#journey">Start from zero →</a><a class="btn-ghost" href="#worked">See septic shock worked through</a></div>
+
+<div class="phone-zone"><div class="phone"><div class="shadow"></div>
+<div class="screen dark-screen">
+<div class="scr-head"><div class="app">ICU · Bed board</div><h3>Who needs you first?</h3><p>Severity first, not bed number first. The sickest patient rises to the top.</p></div>
+<div class="tabs"><span class="on">Board</span><span>Scores</span><span>Protocols</span><span>Timeline</span></div>
+<div class="vitals">
+<div class="vital alarm"><small>MAP</small><b>58</b><span>mmHg · target ≥ 65</span></div>
+<div class="vital"><small>Lactate</small><b>4.2</b><span>mmol/L · recheck</span></div>
+<div class="vital"><small>SpO₂</small><b>93%</b><span>on oxygen</span></div>
+<div class="vital"><small>Urine</small><b>15</b><span>mL/h · falling</span></div>
+</div>
+<svg class="ecg" viewBox="0 0 320 54" role="img" aria-label="ECG trace illustration"><polyline points="0,32 34,32 44,32 50,18 58,44 66,32 96,32 106,32 112,14 120,46 128,32 158,32 168,32 174,18 182,44 190,32 220,32 230,32 236,14 244,46 252,32 320,32" fill="none" stroke="#34d399" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg>
+<div class="escape dark-escape"><div class="escape-head"><span class="escape-dot"></span><b>Septic shock — first hour running</b></div>
+<p>Lactate sent · cultures taken · antibiotics given · fluids running. Next: reassess MAP and start vasopressor if it stays below 65.</p>
+<div class="apply"><span>Open protocol</span><span class="ghost">72-hour timeline</span></div></div>
+<div class="verified dark-verified"><p><b>Support, not a substitute.</b> Your intensivist and your unit’s protocol decide. ICU keeps the reasoning visible.</p></div>
+</div></div>
+<p class="caption">Illustrative screen. Values shown are a teaching example, not a real patient.</p>
+</div>
+</div></section>
+
+<section class="strip-zone"><div class="strip">
+<div class="strip-head"><span class="dot"></span><b>Inside ICU</b><span>Severity · Intervention · Reassessment</span></div>
+<div class="tiles">
+<div class="tile"><small>Severity</small><b>Scores that triage</b><p>How sick, in a number you can defend.</p></div>
+<div class="tile"><small>Ventilation</small><b>Settings with reasons</b><p>Mode, pressures and what to watch.</p></div>
+<div class="tile"><small>Vasopressors</small><b>Pressure, supported</b><p>Which drug, titrated to what target.</p></div>
+<div class="tile"><small>Sedation</small><b>Calm, not buried</b><p>Depth, daily review, delirium watch.</p></div>
+<div class="tile"><small>Bed board</small><b>The whole unit</b><p>Every bed, sickest first.</p></div>
+<div class="tile"><small>Timeline</small><b>72 hours, one line</b><p>What changed, and when it changed.</p></div>
+</div></div></section>
+
+<section class="deep" id="what"><div class="wrap" data-rise>
+<span class="kicker">What we do</span>
+<h2>Right severity. Right intervention.<br>Right reassessment.</h2>
+<p class="lead">Critical care is not a list of machines. It is a loop: <strong>measure how sick the patient is, intervene for a stated reason, then prove the intervention worked.</strong> ICU is built around that loop, so nothing is started and forgotten.</p>
+<div class="triad">
+<article class="chapter"><small>01 · Right severity</small><h3>Know how sick, first</h3><p>Severity scores, lactate, urine output, oxygen need and mentation are read together — not as isolated numbers. Severity decides who you see first, how fast you escalate, and how honestly you speak to the family.</p></article>
+<article class="chapter"><small>02 · Right intervention</small><h3>Act for a stated reason</h3><p>Ventilation, vasopressors, sedation, fluids and protocols each carry their indication and target beside them. If you cannot say what a setting or infusion is for, ICU makes you pause before you start it.</p></article>
+<article class="chapter"><small>03 · Right reassessment</small><h3>Prove it worked</h3><p>Every intervention gets a review point: MAP after fluids, lactate clearance, gases after a ventilator change, sedation depth each shift. The 72-hour timeline shows whether the patient is actually turning.</p></article>
+</div>
+<ul class="plain-list">
+<li><b>Severity is never a guess.</b> Scores sit beside the raw values that produced them, so you can check the arithmetic and the judgement.</li>
+<li><b>Targets travel with treatments.</b> A vasopressor without a MAP target, or a ventilator change without a gas to recheck, is flagged as unfinished.</li>
+<li><b>The unit is one picture.</b> The ward bed board ranks patients by need, so a quiet deteriorating patient is not lost behind a loud stable one.</li>
+</ul>
+</div></section>
+
+<section class="deep tight" id="journey"><div class="wrap" data-rise>
+<span class="kicker">Zero to hero</span>
+<h2>From nowhere to ICU-ready.</h2>
+<p class="lead">You do not need a critical-care fellowship to start. You need the loop, practised in order, until the first hour of shock feels like a sequence you own — <strong>not a panic you survive.</strong></p>
+<div class="journey">
+<div class="jrow"><div class="stage"><small>Stage 0</small><h3>Zero — the alarm</h3></div><p>Where most doctors begin: the monitor alarms, numbers flash, and the response is to silence first and think later. <b>ICU starts by replacing alarm-response with severity-response.</b></p><p class="who"><span><em>ICU shows</em> the bed board, sickest first.</span><span><em>You learn</em> to ask “how sick?” before “what drug?”</span></p></div>
+<div class="jrow"><div class="stage"><small>Stage 1</small><h3>Read severity</h3></div><p>Scores, lactate, MAP, urine output, oxygen requirement and consciousness, read as one story. A rising score with falling urine is a patient telling you something.</p><p class="who"><span><em>ICU shows</em> each score with its inputs visible.</span><span><em>You learn</em> which numbers change management.</span></p></div>
+<div class="jrow"><div class="stage"><small>Stage 2</small><h3>Stabilise the first hour</h3></div><p>Airway, breathing, circulation — in that order, every time. In septic shock: lactate, cultures, early antibiotics, fluids, and vasopressors when pressure will not hold.</p><p class="who"><span><em>ICU shows</em> the first-hour protocol as a checklist.</span><span><em>You learn</em> sequence under pressure.</span></p></div>
+<div class="jrow"><div class="stage"><small>Stage 3</small><h3>Ventilate with reasons</h3></div><p>Mode, tidal volume by predicted body weight, PEEP, plateau pressure — each setting explained by the physiology it serves, and the harm it can do if ignored.</p><p class="who"><span><em>ICU shows</em> settings beside their targets.</span><span><em>You learn</em> lung protection as a habit.</span></p></div>
+<div class="jrow"><div class="stage"><small>Stage 4</small><h3>Support the pressure</h3></div><p>When fluids are not enough, vasopressors are titrated to a MAP target — not to a feeling. Choice, titration and weaning are one continuous decision.</p><p class="who"><span><em>ICU shows</em> drug, target and review point together.</span><span><em>You learn</em> to titrate, then to wean.</span></p></div>
+<div class="jrow"><div class="stage"><small>Stage 5</small><h3>Sedate lightly, review daily</h3></div><p>Sedation is a drug with a depth target, a daily interruption review and a delirium watch — not a switch that keeps the unit quiet.</p><p class="who"><span><em>ICU shows</em> depth scores beside infusions.</span><span><em>You learn</em> calm without burying.</span></p></div>
+<div class="jrow"><div class="stage"><small>Stage 6</small><h3>See the trajectory</h3></div><p>Burn charts, ECG calipers and the 72-hour timeline turn scattered observations into a direction: improving, plateauing, or quietly deteriorating.</p><p class="who"><span><em>ICU shows</em> three days on one line.</span><span><em>You learn</em> to treat trends, not snapshots.</span></p></div>
+<div class="jrow"><div class="stage"><small>Stage 7</small><h3>Hero — run the board</h3></div><p>You walk in, read the board severity-first, state each patient’s problem, intervention and review point — and hand over a unit the next doctor can actually run.</p><p class="who"><span><em>ICU shows</em> the whole unit, ranked by need.</span><span><em>You become</em> the calm first call.</span></p></div>
+</div>
+</div></section>
+
+<section class="deep tight"><div class="wrap" data-rise>
+<span class="kicker">No previous ICU knowledge?</span>
+<h2>No intensivist beside you?<br>No problem. We are here.</h2>
+<p class="lead">Most first ICU nights are survived by copying yesterday’s settings. ICU teaches the reasoning instead — <strong>in plain language, at the bedside, in the order you need it.</strong></p>
+<div class="steps">
+<article class="step"><small>First</small><h3>Ask how sick</h3><p>Before touching a setting, read severity: score, lactate, MAP, urine, oxygen, mentation. That one habit prevents most ICU errors.</p></article>
+<article class="step"><small>Then</small><h3>State the target</h3><p>Every intervention names its target out loud — MAP ≥ 65, a gas to recheck, a sedation depth. No target, no start.</p></article>
+<article class="step"><small>Then</small><h3>Set the review</h3><p>Decide when you will look again before you walk away. Reassessment is scheduled, not remembered.</p></article>
+<article class="step"><small>Always</small><h3>Escalate early</h3><p>ICU supports your judgement; it never replaces your intensivist. Rising severity is a reason to call, not to wait.</p></article>
+</div>
+</div></section>
+
+<section class="deep tight" id="watch"><div class="wrap" data-rise>
+<span class="kicker">Watch · Video chapters</span>
+<h2>Watch one ICU night come together, chapter by chapter.</h2>
+<p class="lead">Six short films, designed now and filmed next. Each chapter follows the same loop — severity, intervention, reassessment — so the videos teach a habit, not a heap of facts.</p>
+<div class="film-grid" id="films"></div>
+</div></section>
+
+<section class="deep tight" id="worked"><div class="wrap" data-rise>
+<span class="kicker">Worked example · Septic shock, first hour</span>
+<h2>One falling pressure, one disciplined hour.</h2>
+<div class="example-grid" style="margin-top:44px">
+<div>
+<p class="lead">A teaching case: a 62-year-old with pneumonia, febrile, breathing fast, MAP 58 mmHg, lactate 4.2 mmol/L, urine output falling. This is septic shock until proven otherwise — and the first hour is a sequence, not a scramble.</p>
+<p class="lead"><strong>Right severity:</strong> hypotension plus raised lactate plus organ dysfunction. This patient is seen first, escalated early, and monitored continuously.</p>
+<p class="lead"><strong>Right intervention:</strong> lactate measured, blood cultures taken before antibiotics where that causes no delay, broad-spectrum antibiotics started early, crystalloid fluids given for hypotension, and a vasopressor — noradrenaline first-line in most protocols — started if MAP stays below 65 during or after fluids, titrated to target.</p>
+<p class="lead"><strong>Right reassessment:</strong> MAP and urine output rechecked, lactate repeated, oxygen and breathing reviewed, source of infection hunted and controlled. The timeline records each step, so the next doctor sees what was done and what it achieved.</p>
+<div class="never"><b>Never</b> let a checklist delay antibiotics, fluids or escalation — and never treat this page as your unit’s protocol. Local antimicrobial policy, your intensivist and the patient in front of you decide.</div>
+</div>
+<div class="panel dark-panel">
+<div class="panel-head"><span>First hour · Teaching case</span><span class="tag">Illustrative</span></div>
+<div class="rows">
+<div class="row"><div class="lab"><b>Severity</b>MAP 58 · lactate 4.2 · urine falling</div><div class="val red">Shock<small>see first, escalate</small></div></div>
+<div class="row"><div class="lab"><b>Lactate + cultures</b>Before antibiotics if no delay</div><div class="val">Sent<small>repeat lactate later</small></div></div>
+<div class="row"><div class="lab"><b>Antibiotics</b>Broad-spectrum, early, per local policy</div><div class="val green">Given<small>source hunt continues</small></div></div>
+<div class="row"><div class="lab"><b>Fluids</b>Crystalloid for hypotension, reassessed</div><div class="val">Running<small>watch breathing + overload</small></div></div>
+<div class="row"><div class="lab"><b>Vasopressor</b>If MAP &lt; 65 despite fluids</div><div class="val blue">Titrate<small>target MAP ≥ 65</small></div></div>
+<div class="row"><div class="lab"><b>Reassessment</b>MAP · urine · lactate · gases</div><div class="val green">Scheduled<small>on the 72-hour timeline</small></div></div>
+</div>
+<div class="panel-foot"><b>Teaching example only.</b> Doses, drug choices and fluid volumes follow your local protocol and senior review — ICU keeps the sequence and targets visible.</div>
+</div>
+</div>
+</div></section>
+
+<section class="deep tight" id="everything"><div class="wrap" data-rise>
+<span class="kicker">Everything ICU can do</span>
+<h2>The full capability map.</h2>
+<p class="lead">Not a ventilator manual, not a score calculator with a new coat of paint. <strong>The whole critical-care loop, in one place.</strong></p>
+<div class="cap-grid">
+<article class="cap"><small>Severity</small><h3>Know how sick</h3><ul>
+<li><b>Severity scores</b> with their inputs visible, so the number can be checked and defended.</li>
+<li><b>Organ-by-organ reading</b> — circulation, breathing, kidney, brain — in one view.</li>
+<li><b>Trend over snapshot</b> — a rising score matters more than any single value.</li></ul></article>
+<article class="cap"><small>Ventilation</small><h3>Breathe for them, safely</h3><ul>
+<li><b>Settings with reasons</b> — mode, tidal volume, PEEP and pressures explained by physiology.</li>
+<li><b>Lung-protective habits</b> — predicted body weight and plateau pressure kept in sight.</li>
+<li><b>Gas-linked changes</b> — every ventilator change carries the blood gas that will judge it.</li></ul></article>
+<article class="cap"><small>Circulation</small><h3>Support the pressure</h3><ul>
+<li><b>Vasopressors titrated to target</b> — drug, MAP goal and review point together.</li>
+<li><b>Fluids with reassessment</b> — given for a reason, stopped for a reason.</li>
+<li><b>Weaning as a decision</b> — support is reduced deliberately, not forgotten.</li></ul></article>
+<article class="cap"><small>Sedation</small><h3>Calm, not buried</h3><ul>
+<li><b>Depth beside infusion</b> — sedation scores read next to the drugs causing them.</li>
+<li><b>Daily review</b> — interruption and lightening considered every day.</li>
+<li><b>Delirium watch</b> — the quiet complication, actively looked for.</li></ul></article>
+<article class="cap"><small>Tools</small><h3>Measure properly</h3><ul>
+<li><b>Burn chart</b> — surface area mapped on the body, not guessed.</li>
+<li><b>ECG calipers</b> — intervals measured on the trace, not eyeballed.</li>
+<li><b>Calculators</b> — the ICU arithmetic done openly, inputs shown.</li></ul></article>
+<article class="cap"><small>Unit</small><h3>Run the whole board</h3><ul>
+<li><b>Ward bed board</b> — every bed ranked by severity, sickest first.</li>
+<li><b>Protocols</b> — first-hour and escalation pathways as checklists.</li>
+<li><b>72-hour timeline</b> — three days of change on one line for handover.</li></ul></article>
+</div>
+</div></section>
+
+<section class="deep tight"><div class="wrap" data-rise>
+<span class="kicker">Full potential</span>
+<h2>The ceiling, for each kind of doctor.</h2>
+<div class="triad">
+<article class="chapter"><small>For the junior</small><h3>Never freeze at the alarm</h3><p>Severity first, target stated, review scheduled, senior called early. The first ICU night becomes a sequence you can run — and explain.</p></article>
+<article class="chapter"><small>For the medical officer</small><h3>Hold the unit safely</h3><p>Ventilation, vasopressors and sedation managed with reasons and review points, even where no intensivist is on site — with clear escalation triggers.</p></article>
+<article class="chapter"><small>For the intensivist</small><h3>See the unit at a glance</h3><p>A severity-ranked board and 72-hour trajectories make rounds faster, handovers cleaner and quiet deterioration harder to miss.</p></article>
+</div>
+</div></section>
+
+<section class="deep tight"><div class="wrap" data-rise>
+<span class="kicker">Any doctor</span>
+<h2>Whoever you are, start from nowhere.</h2>
+<div class="doc-rows">
+<div class="drow"><h3><small>Intern / junior resident</small>“I just silence the alarm.”</h3><p>Learn the loop in order: severity, intervention, reassessment — with the board telling you who to see first.</p><p><b>Start:</b> zero-to-hero stages 0–2, then the first-hour film.</p></div>
+<div class="drow"><h3><small>Medical officer, small unit</small>“No intensivist here.”</h3><p>Protocols, targets and escalation triggers that support safe holding care — and make the referral call earlier and clearer.</p><p><b>Start:</b> protocols and the septic-shock worked example.</p></div>
+<div class="drow"><h3><small>Anaesthesia / ICU resident</small>“Settings by habit.”</h3><p>Ventilation and sedation reasoning made explicit, with gases and depth scores judging every change.</p><p><b>Start:</b> ventilation and sedation chapters.</p></div>
+<div class="drow"><h3><small>Consultant / intensivist</small>“Handover loses the story.”</h3><p>Severity-ranked board and 72-hour timelines that carry each patient’s trajectory across shifts.</p><p><b>Start:</b> bed board and timeline.</p></div>
+<div class="drow"><h3><small>Exam aspirant / student</small>“ICU was never taught.”</h3><p>Scores, shock and ventilation taught as one loop, the way examiners actually ask — and patients actually present.</p><p><b>Start:</b> the six video chapters, in order.</p></div>
+</div>
+</div></section>
+
+<section class="knowmore" id="knowmore"><div class="wrap" data-rise>
+<span class="kicker" style="color:#6ee7b7">KnowMore · ICU</span>
+<h2>Every number can go one level deeper.</h2>
+<p class="lead">KnowMore is where ICU explains itself: <strong>what the severity means, what action follows, and where doctors fall.</strong></p>
+<div class="km-cols">
+<div class="km-col"><small>Severity</small><h3>How sick is sick?</h3><p>What each score counts, what it misses, and why a trend beats a snapshot. Severity is a judgement with arithmetic attached — KnowMore shows both.</p></div>
+<div class="km-col"><small>Action</small><h3>What follows, in order</h3><p>The intervention, its target and its review point, sequenced the way the first hour actually runs — so action never outruns reasoning.</p></div>
+<div class="km-col"><small>Trap</small><h3>Where doctors fall</h3><p>Silencing alarms, chasing single numbers, fluids without reassessment, sedation without depth. The traps are named before the night shift teaches them.</p></div>
+</div>
+</div></section>
+
+<section class="faq" id="faq"><div class="wrap faq-grid" data-rise>
+<div><span class="kicker">Honest FAQ</span><h2 style="margin-top:18px">Before your next ICU night.</h2>
+<p class="lead" style="margin-top:20px">Plain answers, including the limits. ICU supports clinical judgement — it does not replace your intensivist, your unit protocol, or the patient in front of you.</p></div>
+<div class="faq-list">
+<details><summary>Does ICU replace an intensivist?<span class="plus">+</span></summary><p>No. ICU is decision support and teaching: severity, targets, protocols and timelines made visible. Diagnosis, drug choice, doses and escalation remain with the treating team and local protocol. Rising severity should trigger a senior call, not a longer look at a screen.</p></details>
+<details><summary>I have no ICU background. Where do I start?<span class="plus">+</span></summary><p>At zero, deliberately. The journey teaches severity first, then the first hour, then ventilation, vasopressors and sedation — each with its target and review point. The six video chapters follow the same order.</p></details>
+<details><summary>Are the numbers on this page real patients?<span class="plus">+</span></summary><p>No. Every value here is a labelled teaching example. This page makes no outcome claims and invents no unit data; in the app, scores show their inputs so you can verify them against your patient.</p></details>
+<details><summary>What about drug doses and ventilator settings?<span class="plus">+</span></summary><p>ICU explains indications, targets and reassessment, and calculators show their inputs openly. Final doses and settings follow your formulary, your unit protocol and senior review — especially in shock, where small differences matter.</p></details>
+<details><summary>When do the videos arrive?<span class="plus">+</span></summary><p>Coming. The six chapters on this page are the finished storyboard — the design is complete, the films follow. Nothing here pretends a video exists before it does.</p></details>
+<details><summary>How is ICU priced?<span class="plus">+</span></summary><p>ICU lives inside StewardMD on the same published plans as the rest of the app. There is no separate ICU price invented on this page — one source, always current.</p></details>
+</div>
+</div></section>
+
+<section class="final" id="pricing"><div data-rise>
+<span class="kicker">Pricing</span>
+<h2>Be ICU-ready. Plans as on the site.</h2>
+<p class="lead">ICU lives inside StewardMD, on the same published plans as the rest of the app — one source, always current, no separate ICU price invented here.</p>
+<div class="panel price-panel"><div class="rows">
+<div class="row"><div class="lab"><b>ICU access</b>Board, scores, protocols, timeline — inside StewardMD</div><div class="val">Inside StewardMD</div></div>
+<div class="row"><div class="lab"><b>Plans</b>As published on the StewardMD pricing page</div><div class="val blue">One source<small>always up to date</small></div></div>
+<div class="row"><div class="lab"><b>Teaching content</b>Zero-to-hero journey and KnowMore explanations</div><div class="val green">Included</div></div>
+</div></div>
+<div class="ctas"><a class="btn-primary" href="#top">Try StewardMD →</a><a class="btn-ghost" href="#journey">Walk the journey again</a></div>
+<p class="disclaimer">ICU is education and decision support for doctors and students. It does not replace an intensivist, local protocols, or bedside judgement, and it makes no claims about patient outcomes. Worked examples are teaching cases, not real patients.</p>
+</div></section>
+
+<section class="card-preview"><div class="wrap" data-rise>
+<div class="head"><div><span class="kicker">Homepage card</span><h2>How ICU sits on the homepage.</h2></div><p class="caption">One card among StewardMD’s rooms — same style, emerald accent.</p></div>
+<article class="home-card"><span class="kicker">ICU · Critical Care</span>
+<h3>From nowhere to <span class="blue">ICU-ready.</span></h3>
+<p>Right severity, right intervention, right reassessment — scores, ventilation, vasopressors, sedation, bed board and the 72-hour timeline, in one calm view.</p>
+<div class="meta"><span>Board · Scores · Protocols · Timeline<br>Burn chart · ECG calipers · Calculators</span><a class="know" href="#knowmore">KnowMore →</a></div>
+</article>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<div class="foot-grid">
+<div class="foot-brand"><a class="wordmark" href="#top"><span>Steward<b>MD</b></span></a>
+<p>Everything a doctor needs. ICU is the critical-care room — severity, intervention and reassessment, inside StewardMD.</p></div>
+<div><h4>ICU</h4><ul><li><a href="#what">What we do</a></li><li><a href="#journey">Zero to hero</a></li><li><a href="#worked">Worked septic shock</a></li><li><a href="#everything">Everything ICU can do</a></li></ul></div>
+<div><h4>Learn</h4><ul><li><a href="#watch">Video chapters</a></li><li><a href="#knowmore">KnowMore</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+<div><h4>StewardMD</h4><ul><li><a href="#pricing">Pricing</a></li><li><a href="#top">Any doctor</a></li><li><a href="#pricing">Try StewardMD</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>ICU · Inside StewardMD · MaiKnowledge</span><span>Decision support, not a substitute for your intensivist or local protocol.</span></div>
+</div></footer>
+
+<script>
+var films=[
+["Chapter 01 · Severity","How sick is this patient?","Scores, lactate, MAP, urine and oxygen read as one story — and the board reorders itself, sickest first.","Severity","The habit that replaces alarm-silencing.","Watch for","A rising score with falling urine output."],
+["Chapter 02 · First hour","Septic shock, minute by minute","Lactate, cultures, antibiotics, fluids, vasopressor — the sequence run calmly against the clock.","Action","Sequence under pressure, without scramble.","Watch for","Antibiotics delayed by anything."],
+["Chapter 03 · Ventilation","Settings with reasons","Mode, tidal volume, PEEP and plateau pressure, each tied to the physiology it serves.","Action","Lung protection as a daily habit.","Watch for","A setting nobody can explain."],
+["Chapter 04 · Vasopressors","Titrate to a target","Noradrenaline and friends, titrated to MAP — then weaned deliberately as the patient turns.","Action","Pressure supported, never chased blindly.","Watch for","An infusion with no stated target."],
+["Chapter 05 · Sedation","Calm, not buried","Depth scores, daily review and delirium watch, beside the infusions that cause them.","Trap","Quiet is not the same as comfortable.","Watch for","Sedation nobody has reviewed today."],
+["Chapter 06 · Trajectory","72 hours on one line","Burn chart, ECG calipers and the timeline turn scattered numbers into a direction you can hand over.","Severity","Trends over snapshots, every shift.","Watch for","The quiet patient who is drifting."]
+];
+function scene(i){
+ var traces=[
+ '<polyline points="10,90 70,90 84,60 98,118 112,90 180,90 194,52 208,124 222,90 310,90" fill="none" stroke="#34d399" stroke-width="3" stroke-linejoin="round"/><circle cx="252" cy="52" r="26" fill="none" stroke="#6ee7b7" stroke-width="2"/><text x="252" y="58" text-anchor="middle" fill="#ecfdf5" font-size="17" font-weight="700">58</text><text x="252" y="96" text-anchor="middle" fill="#a7f3d0" font-size="10" letter-spacing="2">MAP</text>',
+ '<circle cx="160" cy="86" r="58" fill="none" stroke="#34d399" stroke-width="3"/><polyline points="160,86 160,48 188,102" fill="none" stroke="#ecfdf5" stroke-width="3" stroke-linecap="round"/><text x="160" y="168" text-anchor="middle" fill="#a7f3d0" font-size="11" letter-spacing="3">FIRST 60 MINUTES</text>',
+ '<path d="M70 130 C70 60 130 34 160 86 C190 34 250 60 250 130 C250 152 210 160 160 160 C110 160 70 152 70 130Z" fill="none" stroke="#34d399" stroke-width="3"/><path d="M160 86 L160 160" stroke="#6ee7b7" stroke-width="2"/><text x="160" y="182" text-anchor="middle" fill="#a7f3d0" font-size="11" letter-spacing="3">PEEP · PLATEAU · VOLUME</text>',
+ '<polyline points="16,140 90,140 130,84 190,84 230,58 304,58" fill="none" stroke="#34d399" stroke-width="3" stroke-linejoin="round"/><line x1="16" y1="66" x2="304" y2="66" stroke="#fbbf24" stroke-width="2" stroke-dasharray="6 6"/><text x="304" y="52" text-anchor="end" fill="#fde68a" font-size="12" font-weight="700">MAP ≥ 65</text>',
+ '<path d="M30 100 C80 60 120 140 170 100 C220 60 260 140 300 100" fill="none" stroke="#34d399" stroke-width="3" stroke-linecap="round"/><circle cx="170" cy="100" r="7" fill="#ecfdf5"/><text x="160" y="168" text-anchor="middle" fill="#a7f3d0" font-size="11" letter-spacing="3">LIGHT · REVIEWED · AWAKE-ABLE</text>',
+ '<polyline points="16,150 80,132 140,138 200,96 260,70 306,44" fill="none" stroke="#34d399" stroke-width="3" stroke-linejoin="round"/><g fill="#ecfdf5"><circle cx="80" cy="132" r="5"/><circle cx="140" cy="138" r="5"/><circle cx="200" cy="96" r="5"/><circle cx="260" cy="70" r="5"/></g><text x="160" y="182" text-anchor="middle" fill="#a7f3d0" font-size="11" letter-spacing="3">DAY 1 · DAY 2 · DAY 3</text>'
+ ];
+ return '<svg viewBox="0 0 320 200" role="img" aria-label="Chapter illustration">'+traces[i]+'</svg>';
+}
+document.getElementById('films').innerHTML=films.map(function(f,i){
+ return '<article class="film"><div class="film-frame"><div class="film-top"><span>'+f[0]+'</span><span class="soon"><i></i>Video coming</span></div>'
+ +'<div class="film-scene">'+scene(i)+'</div>'
+ +'<div class="film-bottom"><span class="play" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18"><path d="M5 3 L15 9 L5 15 Z" fill="#fff"/></svg></span><div><h3>'+f[1]+'</h3><p>'+f[2]+'</p></div><div class="film-meta">Storyboard<br>Designed</div></div></div>'
+ +'<div class="film-cap"><p><b>'+f[3]+'</b>'+f[4]+'</p><p><b>'+f[5]+'</b>'+f[6]+'</p></div></article>';
+}).join('');
+var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove('pre');io.unobserve(e.target);}})},{threshold:.08}):null;
+document.querySelectorAll('[data-rise]').forEach(function(el){if(io){el.classList.add('pre');io.observe(el);}});
+</script>
+</body></html>

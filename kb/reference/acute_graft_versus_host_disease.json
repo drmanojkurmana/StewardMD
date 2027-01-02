@@ -1,6 +1,7 @@
 {
   "id": "acute_graft_versus_host_disease",
   "name": "Acute graft-versus-host disease",
+  "hyTerms": ["allogeneic haematopoietic stem cell transplantation","donor T lymphocytes","minor histocompatibility antigens","maculopapular rash","secretory, watery diarrhoea","cholestatic enzymes","HLA mismatch","calcineurin-inhibitor","ciclosporin","tacrolimus","Ruxolitinib","extracorporeal photopheresis","budesonide","Skin biopsy","cytomegalovirus","Clostridioides difficile","sinusoidal obstruction syndrome","Epstein-Barr virus","adenovirus","chimerism","human herpesvirus 6","Engraftment syndrome"],
   "aliases": [
     "acute GVHD",
     "aGVHD",
@@ -61,12 +62,14 @@
     "references": [
       "Consensus grading criteria for acute graft-versus-host disease",
       "Standard haematopoietic cell transplantation reference texts",
-      "Transplant immunology reference literature"
+      "Transplant immunology reference literature",
+      "Bolanos-Meade J, Hamadani M, Wu J, et al. Post-Transplantation Cyclophosphamide-Based Graft-versus-Host Disease Prophylaxis (BMT CTN 1703). N Engl J Med 2023;388(25):2338-2348"
     ],
     "crossLinks": [],
     "management": [
       "First-line systemic corticosteroids as the mainstay for grade II or higher disease",
       "Continuation or optimisation of calcineurin-inhibitor prophylaxis with ciclosporin or tacrolimus",
+      "For prevention after reduced-intensity matched transplants, post-transplant cyclophosphamide with tacrolimus and mycophenolate gave better 1-year GVHD-free, relapse-free survival than tacrolimus with methotrexate (52.7% vs 34.9%), with less grade III to IV acute GVHD (6.3% vs 14.7%)",
       "Ruxolitinib or extracorporeal photopheresis for steroid-refractory disease",
       "Topical corticosteroids for cutaneous disease and non-absorbable enteral steroids such as budesonide for gut involvement",
       "Supportive care with skin protection, fluid and electrolyte replacement for diarrhoea, and nutritional support",
@@ -112,6 +115,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of acute graft-versus-host disease."
+    },
+    {
+      "id": "acute_graft_versus_host_disease-acute-graft-versus-host-disease-agvhd-total-management-ebmt-2024-nccn-astct",
+      "title": "Acute Graft-versus-Host Disease (aGVHD) Total Management (EBMT 2024 / NCCN / ASTCT)",
+      "page": "/kb/pathways/acute-graft-versus-host-disease-agvhd-total-management-ebmt-2024-nccn-astct.html"
     }
   ],
   "tables": [
@@ -502,6 +510,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "acute-graft-versus-host-disease-fig1",
+      "type": "image",
+      "title": "Acute Graft-Versus-Host Disease Pathophysiology",
+      "src": "v1/kb/media/acute-graft-versus-host-disease-fig1.webp",
+      "alt": "Medical illustration showing donor lymphocytes attacking skin with apoptotic keratinocytes, liver with bile duct injury, and gastrointestinal tract with crypt cell apoptosis and mucosal sloughing.",
+      "caption": "Illustration of donor lymphocyte-mediated target organ damage in skin, liver, and intestine. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

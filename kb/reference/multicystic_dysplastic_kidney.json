@@ -1,6 +1,7 @@
 {
   "id": "multicystic_dysplastic_kidney",
   "name": "Multicystic dysplastic kidney",
+  "hyTerms": ["ureteric bud","metanephric blastema","non-communicating cysts","no functioning nephrons","non-functioning renal unit","incompatible with life","antenatal ultrasound","DMSA or MAG3","compensatory hypertrophy","vesicoureteric reflux","ureteropelvic junction obstruction","Micturating cystourethrogram","hydronephrosis","polycystic kidney disease","cystic nephroma","cystic Wilms","Conservative management","Nephrectomy","hypertension","paediatric nephrology"],
   "aliases": [
     "MCDK",
     "multicystic kidney",
@@ -106,6 +107,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of multicystic dysplastic kidney."
+    },
+    {
+      "id": "multicystic_dysplastic_kidney-multicystic-dysplastic-kidney-mcdk-crossed-fused-renal-ectopia-cfre-total-management-kdigo-eau-ispn",
+      "title": "Multicystic Dysplastic Kidney (MCDK) & Crossed Fused Renal Ectopia (CFRE) Total Management (KDIGO / EAU / ISPN)",
+      "page": "/kb/pathways/multicystic-dysplastic-kidney-mcdk-crossed-fused-renal-ectopia-cfre-total-management-kdigo-eau-ispn.html"
     }
   ],
   "tables": [
@@ -464,6 +470,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "multicystic-dysplastic-kidney-fig1",
+      "type": "image",
+      "title": "Multicystic Dysplastic Kidney Ultrasound",
+      "src": "v1/kb/media/multicystic-dysplastic-kidney-fig1.webp",
+      "alt": "Renal ultrasound shows multiple noncommunicating cysts of varying sizes with echogenic parenchyma and absent central pelvis.",
+      "caption": "Ultrasound shows noncommunicating cysts without central renal pelvis. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

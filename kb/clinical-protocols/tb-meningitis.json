@@ -1,0 +1,115 @@
+{
+ "id": "tb-meningitis",
+ "title": "TB meningitis",
+ "subject": "infectious-disease",
+ "population": "Adults and children",
+ "basis": "india",
+ "aliases": [
+  "TB meningitis",
+  "tubercular meningitis",
+  "TBM",
+  "Tuberculous meningitis",
+  "CNS tuberculosis",
+  "Neuro-TB"
+ ],
+ "summary": "Start empiric antitubercular therapy (2HRZE/7 to 10HRE) plus adjunctive IV dexamethasone immediately on clinical suspicion, never delay treatment waiting for CSF Xpert or culture, and monitor closely for hydrocephalus and hyponatraemia.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Subacute prodrome (1 to 3 weeks) of low-grade fever, worsening headache, malaise, vomiting, and personality change.",
+    "Progresses to neck stiffness, cranial nerve palsies (especially CN VI, III, VII), altered sensorium, seizures, or hemiparesis (basal arteritis/infarcts).",
+    "CSF classically shows lymphocytic pleocytosis (100 to 500 cells/uL), markedly elevated protein (>100 mg/dL), and low glucose (<40 to 50% of serum).",
+    "MRC Staging: Stage I (alert, no deficit), Stage II (GCS 11 to 14 or focal deficit), Stage III (GCS <=10)."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Stabilise airway, breathing, circulation; treat seizures and raised ICP (head elevation 30°, mannitol/3% saline if herniation).",
+    "Perform urgent CT/MRI brain (rule out mass/herniation and detect hydrocephalus/basal exudates), then perform lumbar puncture if safe.",
+    "Start empiric ATT + IV dexamethasone IMMEDIATELY, a negative CSF Xpert does NOT exclude TBM.",
+    "Check serum sodium (SIADH vs cerebral salt wasting is very common) and HIV status (in HIV+, delay ART 4 to 8 weeks in TBM to reduce fatal CNS IRIS)."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "CSF opening pressure, cell count/differential, protein, paired CSF/blood glucose, Xpert MTB/RIF Ultra (send >=6 mL CSF centrifuged), AFB smear/liquid culture, and cryptococcal antigen (if HIV+).",
+    "Contrast-enhanced MRI brain (preferred) or CECT head: basal meningeal enhancement, communicating hydrocephalus, tuberculomas, basal ganglia infarcts.",
+    "Chest X-ray, HIV test, baseline LFT, RFT, serum sodium/osmolality."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "First-line DS-TBM (NTEP/INDEX-TB): Daily 2HRZE intensive phase followed by 7 to 10 months HRE continuation phase (total 9 to 12 months).",
+    "Mandatory adjunctive corticosteroids in all HIV-negative patients (reduces mortality by ~25 to 30%); taper slowly over 8 to 12 weeks.",
+    "Neurosurgical intervention (EVD or ventriculoperitoneal shunt) promptly for symptomatic hydrocephalus.",
+    "Careful fluid and sodium management; add pyridoxine 10 to 25 mg/day."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "ALL suspected TBM cases require immediate hospital admission (ICU if MRC Stage II to III, GCS <12, or seizures).",
+    "Urgent neurosurgery referral for hydrocephalus, deteriorating GCS, or large tuberculoma with mass effect.",
+    "Suspected/confirmed DR-TBM (refer to N/DDR-TBC for CNS-penetrating regimen)."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Withholding ATT because CSF Xpert MTB/RIF or AFB smear came back negative (sensitivity is only ~50 to 60%).",
+    "Omitting adjunctive steroids or tapering them too rapidly (causes paradoxical deterioration and cerebral oedema).",
+    "Starting ART immediately in newly diagnosed HIV-TBM (unlike pulmonary TB, TBM requires delaying ART ~4 to 8 weeks)."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "ATT (9 to 12 months)",
+   "dose": "Daily adult weight-band FDC (2HRZE / 7 to 10 HRE): H 5 mg/kg, R 10 mg/kg, Z 25 mg/kg, E 15 mg/kg PO (or via NG tube if comatose) OD + Pyridoxine 25 mg PO OD."
+  },
+  {
+   "name": "Adult steroid",
+   "dose": "MRC Grade II/III: Dexamethasone 0.4 mg/kg/day IV (div q6-8h) wk 1 -> 0.3 wk 2 -> 0.2 wk 3 -> 0.1 wk 4, then oral 4, 3, 2, 1 mg/day each for 1 wk (total 8 wk; slower taper up to 12 wk if needed). MRC Grade I: start at 0.3 mg/kg/day."
+  },
+  {
+   "name": "Child dose",
+   "dose": "2HRZE / 10HRE via NTEP paediatric FDCs (H 7-15, R 10-20, Z 30-40, E 15-25 mg/kg/day) + Pyridoxine 10 mg OD (WHO 2022 alternative: 6HRZEto intensive regimen in HIV-negative children). Steroid: Prednisolone 2 mg/kg/day PO (max 60 mg/day; may increase to 4 mg/kg/day in severely ill children per WHO) x 4 wk, then taper over 4 wk. (Equivalent IV dexamethasone for prednisolone 2 mg/kg is ~0.3 mg/kg/day; NTEP 2022 prints 0.6 mg/kg/day, which corresponds to ~4 mg/kg/day prednisolone.)"
+  },
+  {
+   "name": "Kidney disease (CrCl <30 mL/min)",
+   "dose": "H & R daily; Z and E 3 times/week."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "Treat urgently with full HRZE + dexamethasone + pyridoxine (untreated TBM is fatal); avoid streptomycin."
+  }
+ ],
+ "sources": [
+  {
+   "org": "INDEX-TB",
+   "title": "Index-TB guidelines: Guidelines on extrapulmonary tuberculosis for India",
+   "year": 2017,
+   "url": "https://doi.org/10.4103/ijmr.ijmr_1950_16"
+  },
+  {
+   "org": "McGraw Hill",
+   "title": "Harrison's Principles of Internal Medicine, 21st edition",
+   "year": 2022,
+   "url": "https://accessmedicine.mhmedical.com/book.aspx?bookid=3095"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

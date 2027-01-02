@@ -135,7 +135,7 @@
   { "id": "new-diabetes-work-up", "label": "New diabetes work-up", "tests": ["FBS", "PPBS", "HbA1c", "lipid profile", "creatinine", "urine ACR", "urine routine", "urine ketones", "LFT", "TSH", "CBC", "ECG", "fundus", "C-peptide", "GAD antibody"] }
  ],
  "protocols": ["type-2-diabetes-management", "type-1-diabetes-management", "diabetic-ketoacidosis", "hyperosmolar-hyperglycaemic-state", "hypoglycaemia", "inpatient-hyperglycaemia", "paediatric-dka", "gestational-diabetes", "gestational-diabetes-international", "hypothyroidism", "hyperthyroidism-graves", "thyroid-storm", "myxoedema-coma", "adrenal-crisis", "osteoporosis", "vitamin-d-deficiency", "obesity-management", "polycystic-ovary-syndrome", "hypercalcaemia", "hypocalcaemia", "dyslipidaemia-management", "hypertension-management", "chronic-kidney-disease", "masld-fatty-liver", "vitamin-b12-and-folate-deficiency", "cellulitis-skin-soft-tissue", "type-2-diabetes-management-india", "hypertension-type-2-diabetes-india", "dyslipidaemia-management-india"],
- "calculators": ["hba1c", "eag", "insulin_rules", "findrisc", "homa_ir", "homa_b", "quicki", "burch", "steroid_conv", "corr_na", "effective_osm", "osm", "anion_gap", "corr_ca", "fai", "ferriman_gallwey", "bmi", "whr", "whtr", "ckdepi", "uacr", "abi", "ldl_friedewald", "non_hdl", "ascvd", "fib4"],
+ "calculators": ["hba1c", "eag", "insulin_rules", "findrisc", "homa_ir", "homa_b", "quicki", "burch", "steroid_conv", "corr_na", "effective_osm", "osm", "anion_gap", "corr_ca", "fai", "ferriman_gallwey", "bmi", "whr", "whtr", "ckdepi", "uacr", "abi", "ldl", "non_hdl", "ascvd", "fib4"],
  "advice": [
   {
    "id": "diabetic-foot-care",

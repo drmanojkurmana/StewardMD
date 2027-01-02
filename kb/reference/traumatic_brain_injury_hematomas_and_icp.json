@@ -1,6 +1,7 @@
 {
   "id": "traumatic_brain_injury_hematomas_and_icp",
   "name": "Traumatic Brain Injury, Intracranial Hematomas, and Elevated ICP",
+  "hyTerms": ["middle meningeal artery rupture","pterion","biconvex lenticular CT mass","Classic lucid interval","ipsilateral blown pupil","contralateral hemiparesis","bridging cortical veins","crescentic mass crossing suture lines","Monro-Kellie doctrine","Uncal herniation","cranial nerve III","Kernohan notch","ipsilateral hemiparesis","CPP = MAP - ICP","cerebral perfusion pressure","brainstem herniation","Emergency non-contrast cranial CT scan","external ventricular drain","arterial blood pressure monitoring","Serial Glasgow Coma Scale","bilateral pupillary light reflex","Diffuse axonal injury","Spontaneous intracranial hemorrhage","aneurysm / AVM"],
   "aliases": [
     "Epidural hematoma",
     "Subdural hematoma",
@@ -38,5 +39,16 @@
       "Continuous arterial blood pressure monitoring for cerebral perfusion pressure maintenance",
       "Serial Glasgow Coma Scale (GCS) and bilateral pupillary light reflex assessments"
     ]
-  }
+  },
+  "figures": [
+    {
+      "id": "traumatic-brain-injury-hematomas-and-icp-fig1",
+      "type": "image",
+      "title": "Intracranial Hematomas & Herniation",
+      "src": "v1/kb/media/traumatic-brain-injury-hematomas-and-icp-fig1.webp",
+      "alt": "A diagram illustrating the characteristic CT appearances of biconvex epidural and crescentic subdural hematomas, the Monro-Kellie doctrine, and the mechanism of uncal herniation.",
+      "caption": "Key features of epidural/subdural hematomas, Monro-Kellie doctrine, and uncal herniation. Illustration: StewardMD original.",
+      "ar": 1.8349
+    }
+  ]
 }

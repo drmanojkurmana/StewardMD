@@ -1,6 +1,7 @@
 {
   "id": "localised_amyloidosis",
   "name": "Localised Amyloidosis",
+  "hyTerms": ["immunoglobulin light chains","plasma cells","B-lymphocytes","urinary tract","bladder","larynx","tracheobronchial tree","painless haematuria","hoarseness","haemoptysis","Congo red staining","mass spectrometry","immunohistochemistry","Serum free light chains","immunofixation","SAP scintigraphy","Bone marrow examination","Cerebral amyloid angiopathy","beta-amyloid","local radiotherapy","endoscopic or surgical excision","watchful waiting","Systemic AL amyloidosis","bladder or laryngeal carcinoma","proteinuria","local recurrence","systemic chemotherapy"],
   "aliases": [
     "Localised AL amyloidosis",
     "Organ-limited amyloidosis",
@@ -155,11 +156,6 @@
       "id": "c1",
       "label": "Williams Hematology",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 112-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -622,7 +618,7 @@
           "cite": "c2"
         }
       ],
-      "footnote": "Footnote letters a and b appear on the AL and AA rows in the source but their text is not printed. The Abeta row layout is as printed."
+      "footnote": "Footnote letters a and b appear on the AL and AA rows in the reference but their text is not printed. The Abeta row layout is as printed."
     }
   ],
   "flowcharts": [

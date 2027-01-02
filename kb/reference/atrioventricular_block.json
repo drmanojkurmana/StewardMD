@@ -1,6 +1,7 @@
 {
   "id": "atrioventricular_block",
   "name": "atrioventricular block",
+  "hyTerms": ["Wenckebach periodicity","Mobitz type I","Mobitz type II","complete atrioventricular dissociation","junctional escape","ventricular escape","narrow escape complex","His-Purkinje system","infranodal block","PR prolongation","alternating bundle branch block","acute anterior myocardial infarction","maternal anti-Ro antibodies","AV-nodal blockers","hyperkalaemia","hypothyroidism","Lyme disease","Lyme carditis","symptomatic bradycardia","blocked atrial premature beats","concealed junctional extrasystoles","atropine","isoprenaline","permanent pacemaker","temporary transcutaneous or transvenous pacing","His-bundle recording","twelve-lead ECG"],
   "aliases": [
     "AV block",
     "heart block"
@@ -108,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of atrioventricular block."
+    },
+    {
+      "id": "atrioventricular_block-atrioventricular-block-total-management-esc-acc-aha-hrs",
+      "title": "Atrioventricular Block Total Management (ESC / ACC / AHA / HRS)",
+      "page": "/kb/pathways/atrioventricular-block-total-management-esc-acc-aha-hrs.html"
     }
   ],
   "tables": [
@@ -467,6 +473,20 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "atrioventricular-block-fig1",
+      "type": "image",
+      "title": "Mobitz type II second degree AV block",
+      "src": "v1/kb/media/atrioventricular-block-fig1.webp",
+      "alt": "Multi-lead ECG with rhythm strip showing Mobitz type II AV block",
+      "caption": "Multi lead ECG with rhythm strip showing second degree atrioventricular block of Mobitz type II with intermittently dropped QRS complexes without PR lengthening. Image: James Heilman, MD, CC BY-SA 3.0, Wikimedia Commons.",
+      "ar": 1.9139,
+      "licence": "CC BY-SA 3.0",
+      "author": "James Heilman, MD",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2ndDegreeType2.jpg"
     }
   ]
 }

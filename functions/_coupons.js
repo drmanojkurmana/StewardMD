@@ -4,8 +4,12 @@
  * coupon:<CODE> -> { code, type:"pro", forever|months|days, maxRedemptions, redeemedBy[], expiresAt,
  * revoked, note, createdAt }. Redeem grants Pro via _entitlement.grantPro; revoke pulls Pro from every
  * redeemer whose entitlement STILL came from this coupon (never nukes a doctor who has since paid).
+ * type "prep" (owner, 2026-12-04) unlocks PrepNucleus Pro instead, as a free grant kept apart from paid time
+ * (_prep_pro.js grantPrep); studentsOnly limits it to trainee-verified students and interns. Revoking a prep
+ * code removes only grants that still came from that code.
  * Pure verdict + deps-injectable IO (kv/grantPro/revokePro/getUserClaims) so it tests offline. */
 import { grantPro, revokePro } from "./_entitlement.js";
+import { grantPrep, revokePrepGrant, studentVerified } from "./_prep_pro.js";
 import { getUserClaims } from "./_fbadmin.js";
 
 const PFX = "coupon:";
@@ -36,7 +40,7 @@ export async function createCoupon(env, opts, deps) {
   const code = normCode(opts.code) || genCode(Math.min(16, Math.max(6, +opts.length || 10)));
   // type "founding" = the Founding-Doctor SKU: 1 year of Pro + a fixed annual AI pool applied on redeem
   // (see the billing redeem handler + _credits.grantFoundingPool). Otherwise a plain "pro" grant.
-  const type = opts.type === "founding" ? "founding" : "pro";
+  const type = opts.type === "founding" ? "founding" : opts.type === "prep" ? "prep" : "pro";
   const rec = {
     code, type,
     forever: !!opts.forever,
@@ -46,6 +50,7 @@ export async function createCoupon(env, opts, deps) {
     redeemedBy: [], revoked: false,
     expiresAt: opts.expiresAt ? +opts.expiresAt : 0,
     note: String(opts.note || "").slice(0, 200), createdAt: Date.now(),
+    studentsOnly: type === "prep" && !!opts.studentsOnly,
   };
   if (!rec.forever && !rec.months && !rec.days) rec.months = 12;   // default grant: 1 year of Pro
   if (type === "founding" && !rec.maxRedemptions) rec.maxRedemptions = Math.max(1, +(env && env.FOUNDING_SEATS) || 500);
@@ -77,6 +82,19 @@ export async function redeemCoupon(env, code, uid, deps) {
   const c = await getCoupon(env, code, deps);
   const v = couponVerdict(c, uid, Date.now());
   if (!v.ok) return v;
+  if (c.type === "prep") {
+    if (c.studentsOnly && !v.already) {
+      const isStudent = (deps && deps.studentVerified) || studentVerified;
+      if (!(await isStudent(env, uid, deps))) return { ok: false, reason: "students-only" };
+    }
+    const gp = (deps && deps.grantPrep) || grantPrep;
+    const days = c.forever ? 0 : (c.days || (c.months || 12) * 30);
+    // A re-redeem is idempotent: it never adds the days twice.
+    const g = v.already ? null : await gp(env, uid, { forever: !!c.forever, days, source: "coupon:" + c.code, note: c.note }, deps);
+    if (g && g.ok === false) return { ok: false, reason: g.error || "grant-failed" };
+    if (!v.already) { c.redeemedBy = (c.redeemedBy || []).concat([uid]); await kv.put(PFX + c.code, JSON.stringify(c)); }
+    return { ok: true, code: c.code, type: "prep", already: !!v.already, prepPro: g && g.prepPro };
+  }
   const grant = (deps && deps.grantPro) || grantPro;
   const opts = c.forever ? { forever: true, source: "coupon:" + c.code }
     : c.days ? { days: c.days, source: "coupon:" + c.code }
@@ -95,6 +113,12 @@ export async function revokeCoupon(env, code, deps) {
   await kv.put(PFX + c.code, JSON.stringify(c));
   // Pull Pro from redeemers whose entitlement STILL came from this coupon. Skip anyone who has since
   // paid (source no longer "coupon:...") so revoking an institution's code never nukes a paying doctor.
+  if (c.type === "prep") {
+    const rp = (deps && deps.revokePrepGrant) || revokePrepGrant;
+    let n = 0;
+    for (const uid of (c.redeemedBy || [])) { try { const r = await rp(env, uid, { onlySource: "coupon:" + c.code }, deps); if (r && r.removed) n++; } catch (e) {} }
+    return { ok: true, code: c.code, revoked: true, type: "prep", pulledPrep: n };
+  }
   const revoke = (deps && deps.revokePro) || revokePro;
   const claimsOf = (deps && deps.getUserClaims) || getUserClaims;
   const pulled = [];

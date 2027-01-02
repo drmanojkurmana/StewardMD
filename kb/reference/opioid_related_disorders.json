@@ -1,6 +1,7 @@
 {
   "id": "opioid_related_disorders",
   "name": "Opioid-Related Disorders",
+  "hyTerms": ["ventral tegmental area","nucleus accumbens","GABAergic interneurons","mesolimbic dopaminergic pathway","G protein-coupled inwardly rectifying potassium channels","cyclic AMP","cAMP-PKA-CREB cascade","locus coeruleus noradrenergic neurons","tyrosine hydroxylase","BDNF","opioid use disorder","opioid intoxication","opioid withdrawal","mu receptor","dysphoria","psychotic symptoms","miosis","bradycardia","hypothermia","Fentanyl overdose","re-sedation","xylazine","tissue necrosis","limb amputation","tramadol","meperidine","QT interval","sudden death","speedball","naloxone","methadone","buprenorphine","naltrexone","clonidine","lofexidine","take-home naloxone","needle exchange","piloerection","lacrimation","rhinorrhea"],
   "system": "Neurologic/Psychiatric (substance use)",
   "class": "non_infective",
   "chapter": 467,
@@ -172,11 +173,6 @@
       "label": "CDC, Opioid Use Disorder: Diagnosis",
       "kind": "web",
       "url": "https://www.cdc.gov/overdose-prevention/hcp/clinical-care/opioid-use-disorder-diagnosis.html"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 393-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -509,7 +505,7 @@
           "cite": "c1"
         }
       ],
-      "footnote": "No naloxone or maintenance doses are stated in the opened sources."
+      "footnote": "No naloxone or maintenance doses are stated in the opened references."
     }
   ],
   "flowcharts": [
@@ -631,6 +627,17 @@
           "label": "No"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "opioid-related-disorders-fig1",
+      "type": "image",
+      "title": "Neurobiology of Opioid Use Disorder",
+      "src": "v1/kb/media/opioid-related-disorders-fig1.webp",
+      "alt": "Diagram of opioid use disorder showing brain reward circuitry including ventral tegmental area, nucleus accumbens, and locus coeruleus alongside a membrane-bound mu opioid receptor.",
+      "caption": "Mesolimbic reward pathway and locus coeruleus circuitry alongside membrane mu opioid receptor. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

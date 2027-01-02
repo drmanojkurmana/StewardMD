@@ -1,6 +1,7 @@
 {
   "id": "marasmus",
   "name": "Marasmus",
+  "hyTerms": ["severe acute malnutrition","deficiency of overall energy intake","prolonged starvation","preserving visceral protein and albumin","oedema is characteristically absent","gut mucosal atrophy","impaired thermoregulation","glucose homeostasis","hypoglycaemia","hypothermia","subcutaneous fat","emaciated, wizened appearance","loose skin folds","alert but irritable","ravenously hungry","low weight-for-height","mid-upper-arm circumference","sepsis","Circulatory compromise","severe dehydration","refeeding syndrome","cardiac failure","tuberculosis","Anthropometry","potassium","magnesium","phosphate","marasmic-kwashiorkor","HIV","Malabsorptive disorders","failure to thrive","phased nutritional rehabilitation","low-energy stabilisation feeds","catch-up feeding","ready-to-use therapeutic food","oral rehydration solution formulated for malnutrition","fluid overload","broad-spectrum antibiotics"],
   "aliases": [
     "severe wasting",
     "protein-energy malnutrition (non-oedematous)",
@@ -104,6 +105,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of marasmus."
+    },
+    {
+      "id": "marasmus-kwashiorkor-marasmus-severe-acute-malnutrition-total-management-who-2023-iap-mohfw-india",
+      "title": "Kwashiorkor & Marasmus (Severe Acute Malnutrition) Total Management (WHO 2023 / IAP / MoHFW India)",
+      "page": "/kb/pathways/kwashiorkor-marasmus-severe-acute-malnutrition-total-management-who-2023-iap-mohfw-india.html"
     }
   ],
   "tables": [
@@ -415,6 +421,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "marasmus-fig1",
+      "type": "image",
+      "title": "Marasmus Severe Wasting",
+      "src": "v1/kb/media/marasmus-fig1.webp",
+      "alt": "Emaciated child with visible ribs and loose skin, MUAC tape on arm, therapeutic food sachet nearby.",
+      "caption": "Photo of marasmic child with wasting and MUAC band. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

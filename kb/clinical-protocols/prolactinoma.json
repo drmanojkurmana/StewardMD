@@ -1,0 +1,106 @@
+{
+ "id": "prolactinoma",
+ "title": "Prolactinoma",
+ "subject": "endocrinology",
+ "population": "Adults",
+ "basis": "international",
+ "aliases": [
+  "Prolactinoma",
+  "Hyperprolactinaemia",
+  "Pituitary lactotroph adenoma",
+  "Microprolactinoma",
+  "Macroprolactinoma"
+ ],
+ "summary": "Exclude pregnancy, hypothyroidism, and offending drugs (antipsychotics, metoclopramide, domperidone) first, confirm a pituitary adenoma on contrast MRI sella, and treat BOTH micro- and macroprolactinomas medically with oral cabergoline (dopamine agonist) as first-line therapy rather than surgery.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Premenopausal women: oligomenorrhoea/amenorrhoea, galactorrhoea, infertility, and low bone mineral density (usually microadenoma <10 mm).",
+    "Men and postmenopausal women: decreased libido, erectile dysfunction, gynaecomastia, and mass-effect symptoms (headache, bitemporal hemianopia from optic chiasm compression, often macroadenoma >=10 mm).",
+    "Serum prolactin correlates with tumour size: >250 ng/mL almost always indicates a macroprolactinoma (25 to 150 ng/mL may be microadenoma, drugs, or stalk effect)."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Rule out pregnancy immediately (urine/serum beta-hCG) in every reproductive-age woman.",
+    "Check TSH (primary hypothyroidism raises TRH and prolactin) and review medications (risperidone, haloperidol, metoclopramide, domperidone, levosulpiride, very common in India!, verapamil, SSRIs).",
+    "Order contrast MRI pituitary (sella protocol) once secondary causes are excluded; if macroadenoma (>=10 mm) with unexpectedly mild prolactin elevation, ask lab for 1:100 diluted prolactin (rules out 'high-dose hook effect').",
+    "Check formal visual fields (perimetry) and full anterior pituitary panel if macroadenoma is found."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Serum prolactin (morning, fasting, stress-free; request 1:100 dilution if giant adenoma with low-normal level; check macroprolactin if asymptomatic).",
+    "Urine/serum beta-hCG, TSH/free T4, RFT (CKD raises prolactin).",
+    "Contrast MRI pituitary (dynamic sella protocol) + formal visual field testing (if macroadenoma or touching optic chiasm) + morning cortisol, IGF-1, LH/FSH/testosterone/estradiol."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "First-line (micro- AND macroprolactinomas, even with visual field loss): Oral dopamine agonist, Cabergoline is strongly preferred over bromocriptine (higher efficacy, better tolerability, twice-weekly dosing); shrinks macroadenomas rapidly and restores vision and fertility.",
+    "Asymptomatic microprolactinoma in postmenopausal women (or women on OCP not desiring fertility): Observation with annual prolactin is acceptable.",
+    "Transsphenoidal surgery reserved for cabergoline-resistant tumours, intolerable side effects, pituitary apoplexy with rapid vision loss, or patient preference in well-circumscribed microadenoma.",
+    "Consider tapering/stopping cabergoline after >=2 years of normal prolactin AND disappearance/marked shrinkage of tumour on MRI."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Sudden severe thunderclap headache, acute visual loss, diplopia, or hypotension (EMERGENCY, pituitary apoplexy: give IV hydrocortisone 100 mg stat and refer urgently to neurosurgery).",
+    "All confirmed macroprolactinomas, visual field defects, or cabergoline-resistant tumours require endocrinology (+/- neurosurgery) follow-up."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Sending a patient with a macroprolactinoma straight to pituitary surgery before trying cabergoline (medical therapy shrinks >80 to 90% of prolactinomas).",
+    "Missing levosulpiride, domperidone, or risperidone as the cause of hyperprolactinaemia in Indian OPD practice.",
+    "Missing the 'high-dose hook effect' in a giant pituitary tumour with a falsely mild prolactin reading (always request 1:100 dilution)."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Cabergoline (1st-line)",
+   "dose": "Start 0.25 mg PO twice weekly (with evening meal to reduce nausea/orthostasis); increase gradually by 0.25 mg twice weekly q4wk per prolactin level (typical 0.5 to 2 mg/week; if >2 mg/wk long-term, get periodic echocardiogram for valvular fibrosis)."
+  },
+  {
+   "name": "Bromocriptine (2nd-line / alternative)",
+   "dose": "Start 1.25 mg PO nocte with food, titrate slowly to 2.5 to 7.5 mg/day in 2 to 3 divided doses (more nausea/postural hypotension)."
+  },
+  {
+   "name": "Child/adolescent dose",
+   "dose": "Rare, pediatric endocrinology; cabergoline 0.25 mg twice weekly."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Cabergoline and bromocriptine require no routine renal dose adjustment."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "Stop cabergoline once pregnancy is confirmed in microprolactinoma (low risk of tumour growth); in macroprolactinoma near optic chiasm, endocrinology/neuro-ophthalmology monitors visual fields each trimester and may continue/restart bromocriptine or cabergoline if symptomatic growth occurs."
+  }
+ ],
+ "sources": [
+  {
+   "org": "Pituitary Society",
+   "title": "Diagnosis and management of prolactin-secreting pituitary adenomas: a Pituitary Society international Consensus Statement",
+   "year": 2023,
+   "url": "https://doi.org/10.1038/s41574-023-00886-5"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

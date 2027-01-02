@@ -1,8 +1,8 @@
 /* PrepNucleus Pro: the free "taste" tier gates, the limit sheet and the pricing screen. window.PrepPro. ES5.
    Decision: vault/decisions/Decisions.md "PrepNucleus pricing, free tier and social" (2026-10-06).
 
-   Flag smd_prep_pro_enforce, default OFF (owner: enforce only after a real payment test). localStorage
-   smd_prep_pro_enforce = "1" or ?prepenforce=1 turns it on, "0" off. Off: can() is always true; the only visible change
+   Flag smd_prep_pro_enforce, default ON (owner 2026-12-04: "turn it on now"; it was OFF pending a real payment
+   test). localStorage smd_prep_pro_enforce = "0" or ?prepenforce=0 turns it off, "1" on. Off: can() is always true; the only visible change
    is the "PrepNucleus Pro" row on the home screen. On and not Pro: CFG below a local day; the daily sprint (Arena runs,
    which never reach the runner's gate) stays free, and the first CFG.open modules of each subject (taxonomy order) are
    fully open. Your own deck questions (_s "deck") are never counted. Pro unlocks all.
@@ -20,7 +20,7 @@
   /* ================= pure ================= */
   var CFG = { questions: 50, lessons: 1, cards: 10, open: 2 };
   // Fallback display only (published prices); the quote is the truth and checkout never sends a price.
-  var PLAN = { id: "prep_pro_year", listPaise: 599900 };
+  var PLAN = { id: "prep_pro_year", listPaise: 499900 };
   var DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
   function pad(n) { return (n < 10 ? "0" : "") + n; }
@@ -93,11 +93,14 @@
   // The cancel line before buying, by checkout path: store subscriptions auto-renew and cancel in the store;
   // Razorpay sells a one-time year, so there is nothing to cancel.
   var STORE_SUBS = "https://apps.apple.com/account/subscriptions";
+  // Free access given by the team (admin) or by a PrepNucleus code: never a purchase.
+  function isGrant(src) { src = String(src || ""); return src === "admin" || src.indexOf("coupon:") === 0; }
   function buyCancelView(store) { return store ? { kind: "store", text: "Cancel anytime in your App Store subscriptions.", url: STORE_SUBS } : cancelView({}); }
   /* The cancel line for a Pro entitlement { active, until, source, autoRenews, manageUrl }: a store subscription opens
      its manage page (manageUrl); a one-time purchase (Razorpay orders) says truthfully that it does not renew. */
   function cancelView(e) {
     e = e || {};
+    if (isGrant(e.source)) return { kind: "none", text: "Given to you free of charge. Nothing to pay or cancel." };
     if (!e.autoRenews) return { kind: "none", text: "Cancel anytime: no auto-renewal, you choose whether to renew." };
     if (e.manageUrl) return { kind: "store", text: "Cancel anytime from your store subscriptions.", url: e.manageUrl };
     return { kind: "none", text: "Cancel anytime from your store subscriptions." };
@@ -115,12 +118,13 @@
 
   /* ================= browser ================= */
   var D = G.document, KEY_DAY = "smd_prep_pro_day", KEY_ENT = "smd_prep_pro", FLAG = "smd_prep_pro_enforce";
-  var P = { quote: null, offer: null, ent: null, sheet: null, prevFocus: null, msg: "" };
+  var P = { quote: null, offer: null, store: null, ent: null, sheet: null, prevFocus: null, msg: "" };
 
   function ls(k, v) { try { if (v === undefined) return G.localStorage.getItem(k); G.localStorage.setItem(k, v); } catch (e) {} return null; }
   function enforce() {
+    if (storePath() && !P.store) return false;   // no daily limit on iOS while Apple has no PrepNucleus Pro to sell
     try { var q = (G.location.search.match(/[?&]prepenforce=([^&]+)/) || [])[1]; if (q != null) return q === "1" || q === "on" || q === "true"; } catch (e) {}
-    return ls(FLAG) === "1";
+    return ls(FLAG) !== "0";
   }
   function ent() { if (!P.ent) { try { P.ent = JSON.parse(ls(KEY_ENT) || "null"); } catch (e) { P.ent = null; } } return P.ent || {}; }
   function isPro() { var e = ent(); return !!e.active && (!e.until || e.until > Date.now()); }
@@ -149,6 +153,9 @@
   // pro-paywall.js doBuy sends iOS purchases to StoreKit (SMD_IAP); web and Android go through Razorpay.
   function storePath() { try { return !!(G.SMD_IAP && G.SMD_IAP.isIOS && G.SMD_IAP.isIOS()); } catch (e) { return false; } }
   function signedIn() { return !!(G.SMD_AUTH && G.SMD_AUTH.currentUser); }
+  function referral2On() {
+    try { return !!(G.SMD_REFERRAL_FLAGS && G.SMD_REFERRAL_FLAGS.bool && G.SMD_REFERRAL_FLAGS.bool("smd_referral2")); } catch (e) { return false; }
+  }
   function refreshEnt() {
     if (!signedIn()) return Promise.resolve(ent());
     return api("GET", "").then(function (x) {
@@ -158,6 +165,11 @@
   }
   function loadQuotes() {
     return api("GET", "/prep-quote?plan=year").then(function (x) { P.quote = x.s === 200 && x.d.firstYearPaise != null ? x.d : null; }, function () {});
+  }
+  // iOS: the App Store's own product and price. Null until StoreKit returns it, and then nothing is offered.
+  function loadStore() {
+    if (!storePath() || !G.SMD_IAP.getProducts) return Promise.resolve(null);
+    return Promise.resolve(G.SMD_IAP.getProducts([PLAN.id])).then(function (l) { P.store = (l || []).filter(function (p) { return p && p.id === PLAN.id && p.price; })[0] || null; return P.store; }, function () { return P.store; });
   }
   function loadOffer() {
     // Never on the store path: the first GET starts the one-time 48 h window, and the card is not shown there.
@@ -171,6 +183,7 @@
   function star() { return '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + STAR + "</svg>"; }
   // Home: the pricing row (always) and the win-back card when the server offers one (filled after the fetch).
   function homeHtml(H) {
+    if (storePath() && !P.store && !isPro()) return "";
     var sub = isPro() ? "Active" + (ent().until ? " until " + fmtDate(ent().until) : "") : "Plans, free tier and refunds";
     return '<div id="ppOfferSlot"></div><div class="pn-group">' + H.row("pro-open", star(), "PrepNucleus Pro", esc(sub)) + "</div>";
   }
@@ -184,11 +197,14 @@
       '<div class="pn-navrow"><button type="button" class="pn-btn" data-act="pro-odismiss">Dismiss</button><button type="button" class="pn-btn pri" data-act="pro-obuy">Get this price</button></div></section>';
   }
   function planHtml() {
-    var store = storePath(), v = quoteView(P.quote, store), c = buyCancelView(store);
+    var store = storePath(), v = store ? { price: P.store && P.store.price, per: "a year" } : quoteView(P.quote, store), c = buyCancelView(store);
+    if (store && !P.store) return '<section class="pn-panel pp-plan"><p>PrepNucleus is free to use on this device, with no daily limit.</p></section>';
     return '<section class="pn-panel pp-plan" aria-labelledby="ppPlanT"><h2 class="pp-price" id="ppPlanT"><b>' + v.price + "</b> <span>" + v.per + "</span>" + (v.strike ? ' <s class="pp-strike" aria-label="List price ' + v.strike + '">' + v.strike + "</s>" : "") + "</h2>" +
       (v.reason ? '<p class="pp-why">' + esc(v.reason) + "</p>" : "") + (v.off ? '<p class="pp-save">' + esc(v.off) + "</p>" : "") +
       '<button type="button" class="pn-btn pri" data-act="pro-buy">Get PrepNucleus Pro</button>' +
-      (c.url ? '<a class="pn-link pp-start pp-cancel" href="' + esc(c.url) + '" target="_blank" rel="noopener">' + esc(c.text) + "</a>" : '<p class="pn-mut pn-small pp-cancel">' + esc(c.text) + "</p>") + "</section>";
+      (c.url ? '<a class="pn-link pp-start pp-cancel" href="' + esc(c.url) + '" target="_blank" rel="noopener">' + esc(c.text) + "</a>" : '<p class="pn-mut pn-small pp-cancel">' + esc(c.text) + "</p>") +
+      (store ? '<p class="pn-mut pn-small">Payment is charged to your Apple ID when you confirm. The subscription renews automatically at the same price and period unless you cancel at least 24 hours before it ends. Manage or cancel in Settings, Apple ID, Subscriptions.</p>' +
+        '<p><a class="pn-link pp-start" href="https://stewardmd.in/terms" target="_blank" rel="noopener">Terms of Use</a> <a class="pn-link pp-start" href="https://stewardmd.in/privacy" target="_blank" rel="noopener">Privacy Policy</a></p>' : "") + "</section>";
   }
   function manageHtml() {
     var e = ent(), c = cancelView(e);
@@ -205,11 +221,19 @@
         (!studentOffer(P.quote, storePath()) ? "" : '<p class="pn-mut pn-small pp-line">Students: verify your college ID for the student price. <button type="button" class="pn-link pp-inl" data-act="pro-verify">Verify</button></p>')) +
       '<h2 class="pn-sec">Free and Pro</h2><table class="pp-cmp"><thead><tr><th scope="col"><span class="pp-sr">Feature</span></th><th scope="col">Free</th><th scope="col">Pro</th></tr></thead><tbody>' +
       ROWS.map(function (r) { return '<tr><th scope="row">' + r[0] + "</th><td>" + r[1] + "</td><td>" + r[2] + "</td></tr>"; }).join("") + "</tbody></table>" +
-      (pro ? "" : '<h2 class="pn-sec">Referred by a friend?</h2><label class="pn-sl" for="ppRef"><span class="pn-mut pn-small">Their StewardMD ID (optional)</span>' +
+      (pro ? "" : '<h2 class="pn-sec">Referred by a friend?</h2><label class="pn-sl" for="ppRef"><span class="pn-mut pn-small">' +
+        (referral2On() ? "Their invite code or StewardMD ID (optional)" : "Their StewardMD ID (optional)") + "</span>" +
         '<span class="pp-refrow"><input id="ppRef" name="referral" class="pn-in" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done">' +
-        '<button type="button" class="pn-btn sm" data-act="pro-ref">Apply</button></span></label><p class="pn-mut pn-small" id="ppRefMsg" aria-live="polite">' + esc(P.msg) + "</p>") +
-      '<section class="pn-panel pp-refund"><p><b>7-day full refund.</b> Not for you? Ask within 7 days of paying and you get all of it back.</p>' +
-      '<button type="button" class="pn-link pp-start" data-act="pro-refund">Request refund</button>' +
+        '<button type="button" class="pn-btn sm" data-act="pro-ref">Apply</button></span></label>' +
+        (referral2On() ? '<p class="pn-mut pn-small">Both you and your friend get 30 extra days of PrepNucleus Pro when you subscribe.</p>' : "") +
+        '<p class="pn-mut pn-small" id="ppRefMsg" aria-live="polite">' + esc(P.msg) + "</p>") +
+      // A PrepNucleus code from your college or the team. Not on iOS: Apple allows unlocking only through its own purchase.
+      (pro || storePath() ? "" : '<h2 class="pn-sec">Have a code?</h2><label class="pn-sl" for="ppCode"><span class="pn-mut pn-small">A PrepNucleus code from your college or the StewardMD team</span>' +
+        '<span class="pp-refrow"><input id="ppCode" name="coupon" class="pn-in" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done" maxlength="20">' +
+        '<button type="button" class="pn-btn sm" data-act="pro-code">Redeem</button></span></label><p class="pn-mut pn-small" id="ppCodeMsg" aria-live="polite">' + esc(P.codeMsg || "") + "</p>") +
+      '<section class="pn-panel pp-refund">' + (storePath() ? '<p>Apple handles refunds for App Store purchases. <a class="pn-link pp-start" href="https://reportaproblem.apple.com" target="_blank" rel="noopener">Ask Apple for a refund</a></p>' :
+      '<p><b>7-day full refund.</b> Not for you? Ask within 7 days of paying and you get all of it back.</p>' +
+      '<button type="button" class="pn-link pp-start" data-act="pro-refund">Request refund</button>') +
       (ios ? '<button type="button" class="pn-link pp-start" data-act="pro-restore">Restore purchases</button>' : "") + "</section>" +
       (pro ? "" : '<p class="pn-mut pn-small">Your free questions, lesson and cards reset every night at midnight. The daily sprint is always free.</p>') + "</div>");
   }
@@ -217,7 +241,7 @@
     var H = host(); if (!H) return false;
     closeSheet(true);
     H.push(function () { renderPricing(H); });
-    Promise.all([refreshEnt(), loadQuotes(), loadOffer()]).then(function () { if (H.stackTop && H.root() && H.root().querySelector("#ppPricing")) renderPricing(H); });
+    Promise.all([refreshEnt(), loadQuotes(), loadOffer(), loadStore()]).then(function () { if (H.stackTop && H.root() && H.root().querySelector("#ppPricing")) renderPricing(H); });
     return true;
   }
 
@@ -272,7 +296,7 @@
   }
   // Refund request through the in-app support desk (POST /api/support); without sign-in or on failure, an email.
   function refund(btn) {
-    var mail = function () { try { G.location.href = "mailto:support@stewardmd.in?subject=Refund%20request%20(PrepNucleus)"; } catch (e) {} };
+    var mail = function () { try { G.location.href = "mailto:Hello@MaiKnowledge.com?subject=Refund%20request%20(PrepNucleus)"; } catch (e) {} };
     var u = G.SMD_AUTH && G.SMD_AUTH.currentUser; if (!u || !u.getIdToken) return mail();
     btn.disabled = true;
     u.getIdToken().then(function (tok) {
@@ -293,18 +317,44 @@
       if (!(G.SMD_IAP && G.SMD_IAP.restore)) return;
       return G.SMD_IAP.restore().then(function () { toast("Purchases restored."); return refreshEnt().then(function () { renderPricing(H); }); }, function () { toast("No purchase to restore on this Apple ID."); });
     }
+    if (a === "pro-code") return redeemCode(b, H);
     if (a === "pro-ref") {
-      var inp = D.querySelector("#ppRef"), code = String(inp && inp.value || "").trim();
-      if (!code) { P.msg = "Type your friend's StewardMD ID first."; return renderMsg(); }
+      var inp = D.querySelector("#ppRef"), code = String(inp && inp.value || "").trim(), ref2 = referral2On();
+      if (!code) { P.msg = ref2 ? "Type your friend's invite code or StewardMD ID first." : "Type your friend's StewardMD ID first."; return renderMsg(); }
       if (!signedIn()) { P.msg = "Sign in to StewardMD to use a referral."; return renderMsg(); }
       return api("POST", "/prep-referral", { code: code }).then(function (x) {
-        P.msg = x.s === 200 ? "Referral saved. Your friend gets credit when you subscribe." : x.s === 404 && !x.d.error ? "Referrals are not switched on yet." : "That ID did not work. Check it and try again.";
+        P.msg = x.s === 200
+          ? (ref2 ? "Referral saved. You both get 30 extra days of PrepNucleus Pro when you subscribe." : "Referral saved. Your friend gets credit when you subscribe.")
+          : x.s === 404 && !x.d.error ? "Referrals are not switched on yet."
+          : (ref2 ? "That code or ID did not work. Check it and try again." : "That ID did not work. Check it and try again.");
         renderMsg();
       }, function () { P.msg = "No connection. Try again."; renderMsg(); });
     }
   }
+  var CODE_WHY = { "not-found": "Code not recognised. Check it and try again.", revoked: "This code has been withdrawn.", expired: "This code has expired.",
+    exhausted: "This code has been used the maximum number of times.", "students-only": "This code is for verified medical students and interns. Verify your college ID first." };
+  function redeemCode(btn, H) {
+    var inp = D.querySelector("#ppCode"), code = String(inp && inp.value || "").trim();
+    var say = function (m) { P.codeMsg = m; var el = D.querySelector("#ppCodeMsg"); if (el) el.textContent = m; };
+    if (!code) return say("Type the code first.");
+    var u = G.SMD_AUTH && G.SMD_AUTH.currentUser;
+    if (!u || !u.getIdToken) return say("Sign in to StewardMD to redeem a code.");
+    if (btn) btn.disabled = true; say("Checking the code\u2026");
+    return u.getIdToken().then(function (tok) {
+      return G.fetch((G.SMD_API_BASE || "") + "/api/billing/coupon/redeem", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + tok }, body: JSON.stringify({ code: code }) });
+    }).then(function (r) { return r.json().then(function (d) { return { s: r.status, d: d || {} }; }, function () { return { s: r.status, d: {} }; }); }).then(function (x) {
+      if (btn) btn.disabled = false;
+      if (x.s === 200 && x.d.ok && x.d.type === "prep") {
+        P.codeMsg = "";
+        return refreshEnt().then(function () { toast(x.d.already ? "This code is already on your account." : "PrepNucleus Pro is on."); if (H) renderPricing(H); });
+      }
+      if (x.s === 200 && x.d.ok) return say("That code is for StewardMD Pro, and it is now on your account. It does not include PrepNucleus Pro.");
+      say(CODE_WHY[x.d.reason] || "Could not redeem this code. Try again.");
+    }, function () { if (btn) btn.disabled = false; say("No connection. Try again."); });
+  }
   function renderMsg() { var el = D.querySelector("#ppRefMsg"); if (el) el.textContent = P.msg; }
 
   if (signedIn()) G.setTimeout(refreshEnt, 0);
+  loadStore();
   G.PrepPro = { can: can, use: use, status: status, openPricing: openPricing, openLimit: openLimit, back: back, act: act, homeHtml: homeHtml, homeMounted: homeMounted, _pure: PURE, _p: P };
 })(typeof window !== "undefined" ? window : this);

@@ -1,6 +1,7 @@
 {
   "id": "median_arcuate_ligament_syndrome",
   "name": "Median arcuate ligament syndrome (Dunbar)",
+  "hyTerms": ["median arcuate ligament","fibrous arch connecting the diaphragmatic crura","proximal coeliac artery","coeliac neural plexus","foregut ischaemia","postprandial epigastric pain","food-fear-related weight loss","epigastric bruit","diagnosis of exclusion","velocities that worsen on expiration","focal hooked narrowing","ligament release","Mesenteric duplex ultrasound","CT or MR angiography","Coeliac plexus block","Chronic mesenteric ischaemia from atherosclerotic disease","Peptic ulcer disease","Superior mesenteric artery syndrome","Coeliac plexus neurolysis","angioplasty and stenting","Postoperative duplex surveillance"],
   "aliases": [
     "MALS",
     "Dunbar syndrome",
@@ -107,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of median arcuate ligament syndrome (dunbar)."
+    },
+    {
+      "id": "median_arcuate_ligament_syndrome-median-arcuate-ligament-syndrome-total-management-svs-acg-esvs",
+      "title": "Median Arcuate Ligament Syndrome Total Management (SVS / ACG / ESVS)",
+      "page": "/kb/pathways/median-arcuate-ligament-syndrome-total-management-svs-acg-esvs.html"
     }
   ],
   "tables": [
@@ -456,6 +462,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "median-arcuate-ligament-syndrome-fig1",
+      "type": "image",
+      "title": "Median Arcuate Ligament Syndrome Anatomy",
+      "src": "v1/kb/media/median-arcuate-ligament-syndrome-fig1.webp",
+      "alt": "Anatomical illustration showing the median arcuate ligament of the diaphragm impinging on the origin of the coeliac trunk off the abdominal aorta, causing luminal narrowing and post-stenotic dilatation.",
+      "caption": "Abdominal aorta showing median arcuate ligament compressing coeliac trunk with post-stenotic dilatation. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

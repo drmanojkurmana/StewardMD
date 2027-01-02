@@ -1,6 +1,7 @@
 {
   "id": "hookworm_infection",
   "name": "Hookworm infection (Ancylostoma/Necator)",
+  "hyTerms": ["Necator americanus","Ancylostoma duodenale","soil-transmitted nematodes","iron-deficiency anaemia","warm, moist soil","filariform larvae","penetrate intact skin","ground itch","pulmonary eosinophilia","Loeffler syndrome","small-intestinal mucosa","cutting plates or teeth","anticoagulant secretions","microcytic hypochromic anaemia","hypoalbuminaemia","hypoproteinaemia","worm burden","thin-shelled eggs","stool microscopy","Kato-Katz","peripheral eosinophilia","Albendazole or mebendazole","iron replacement","after the first trimester","mass deworming","growth, development and cognition","oedema","Strongyloidiasis"],
   "aliases": [
     "ancylostomiasis",
     "necatoriasis",
@@ -107,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of hookworm infection (ancylostoma/necator)."
+    },
+    {
+      "id": "hookworm_infection-hookworm-infection-total-management-who-cdc-icmr",
+      "title": "Hookworm Infection Total Management (WHO / CDC / ICMR)",
+      "page": "/kb/pathways/hookworm-infection-total-management-who-cdc-icmr.html"
     }
   ],
   "tables": [
@@ -418,6 +424,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "hookworm-infection-fig1",
+      "type": "image",
+      "title": "Hookworm Infection Pathophysiology",
+      "src": "v1/kb/media/hookworm-infection-fig1.webp",
+      "alt": "Illustration of cutaneous filariform larva penetration and intestinal mucosal bleeding alongside close-ups of buccal capsule teeth and a thin-shelled segmented egg.",
+      "caption": "Diagram and micrograph showing larval penetration, mucosal bleeding, buccal teeth, and segmented egg. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

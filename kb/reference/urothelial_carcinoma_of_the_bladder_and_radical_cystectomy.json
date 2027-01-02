@@ -1,6 +1,7 @@
 {
   "id": "urothelial_carcinoma_of_the_bladder_and_radical_cystectomy",
   "name": "Urothelial Carcinoma of the Bladder, TURBT, and Radical Cystectomy",
+  "hyTerms": ["FGFR3","PIK3CA","TP53","RB1","tumor suppressor loss","detrusor invasion","lymph node spread","distant visceral metastasis","Painless gross hematuria","bladder cancer","Cigarette smoking","aromatic industrial amines","benzidine","detrusor muscularis propria","TURBT","muscle-invasive status","intravesical BCG immunotherapy","Muscle-invasive bladder cancer","neoadjuvant cisplatin chemotherapy","radical cystectomy","Flexible cystoscopy","urine cytology","Transurethral resection of bladder tumor","muscularis propria sampling","CT urography","perivesical fat","Chest computed tomography","systemic metastatic staging","Schistosoma haematobium","squamous cell carcinoma","Benign prostatic hyperplasia","friable mucosal bleeding"],
   "aliases": [
     "Bladder cancer",
     "Transitional cell carcinoma",
@@ -38,5 +39,28 @@
       "CT urography of the abdomen and pelvis to evaluate upper tracts and perivesical fat",
       "Chest computed tomography for systemic metastatic staging"
     ]
-  }
+  },
+  "figures": [
+    {
+      "id": "urothelial-carcinoma-of-the-bladder-and-radical-cystectomy-fig1",
+      "type": "image",
+      "title": "Bladder Cancer Staging and TURBT",
+      "src": "v1/kb/media/urothelial-carcinoma-of-the-bladder-and-radical-cystectomy-fig1.webp",
+      "alt": "Bladder wall cross section with TURBT loop and endoscopic view of pink papillary urothelial carcinoma fronds.",
+      "caption": "Bladder wall staging diagram, TURBT and papillary tumour endoscopy. Illustration: StewardMD original.",
+      "ar": 1.3405
+    }
+  ],
+  "algorithms": [
+    {
+      "id": "urothelial_carcinoma_of_the_bladder_and_radical_cystectomy-bladder-cancer-urothelial-total-management-decision-tree",
+      "title": "Bladder Cancer (Urothelial) Total Management Decision Tree",
+      "page": "/kb/pathways/bladder-cancer-urothelial-total-management-decision-tree.html"
+    },
+    {
+      "id": "urothelial_carcinoma_of_the_bladder_and_radical_cystectomy-bladder-cancer-surgical-timing-decision-tree",
+      "title": "Bladder Cancer Surgical Timing Decision Tree",
+      "page": "/kb/pathways/bladder-cancer-surgical-timing-decision-tree.html"
+    }
+  ]
 }

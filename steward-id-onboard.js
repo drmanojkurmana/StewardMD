@@ -25,9 +25,9 @@
   function serverTs() { try { return window.firebase.firestore.FieldValue.serverTimestamp(); } catch (e) { return null; } }
   function idToken() { var a = auth(); var u = a && a.currentUser; return u && u.getIdToken ? u.getIdToken() : Promise.reject(new Error("no-user")); }
 
-  // writeAnchorBrowser: set profile/self fields + the e_<hash> uniqueness index. Aborts the
-  // directory write (but NOT the profile write... actually: only commits if the index is free or
-  // already ours) via a transaction, mirroring the reg-no one-account-per-identity guard.
+  // writeAnchorBrowser: set profile/self fields once the e_<hash> uniqueness index is ours. A missing
+  // entry is created by the SERVER, which checks that this account owns the address (the Firestore
+  // rules cannot); an address nobody has proved yet is saved as not verified and stays unlisted.
   function writeAnchorBrowser(email, source, verified) {
     email = String(email || "").trim().toLowerCase();
     var d = db(); var u = auth() && auth().currentUser;
@@ -36,20 +36,19 @@
     var profRef = d.collection("users").doc(uid).collection("profile").doc("self");
     var hash = window.SMD_STEWARD_ID.emailHash(email);
     var dirRef = d.collection("doctorDirectory").doc("e_" + hash);
-    return d.runTransaction(function (tx) {
-      return tx.get(dirRef).then(function (snap) {
-        if (snap && snap.exists) {
-          var data = snap.data() || {};
-          if (data.uid && data.uid !== uid) return Promise.reject(new Error("email-taken"));
-        }
-        tx.set(dirRef, { uid: uid, at: serverTs() }, { merge: true });
-        tx.set(profRef, {
-          anchorEmail: email,
-          anchorEmailVerified: !!verified,
-          anchorEmailSource: source,
-          anchorEmailAt: serverTs()
-        }, { merge: true });
-      });
+    return dirRef.get().then(function (snap) {
+      var data = (snap && snap.exists) ? (snap.data() || {}) : {};
+      if (data.uid === uid) return { ok: true };
+      return window.SMD_STEWARD_ID.registerEmail(email);
+    }).then(function (r) {
+      if (r && r.error === "email-taken") return Promise.reject(new Error("email-taken"));
+      if (!r || (!r.ok && r.error !== "email-not-verified")) return Promise.reject(new Error("directory-unavailable"));
+      return profRef.set({
+        anchorEmail: email,
+        anchorEmailVerified: !!verified && !!r.ok,
+        anchorEmailSource: source,
+        anchorEmailAt: serverTs()
+      }, { merge: true });
     }).catch(function (e) {
       if (e && e.message === "email-taken") {
         toast("This email is already linked to another StewardMD account");
@@ -171,6 +170,10 @@
     }).then(function (r) { return r.json().catch(function () { return {}; }); })
       .then(function (j) {
         if (j && j.ok && j.verified) {
+          // The code was right, but another account signs in with this address: say so, never "Email verified".
+          if (j.directory && j.directory.error === "email-taken") {
+            busy(false); err("This email is already linked to another StewardMD account. Use a different email."); return;
+          }
           return writeAnchorBrowser(email, "manual", true).then(function () {
             busy(false); close(); toast("Email verified");
           }, function () { busy(false); });
@@ -187,7 +190,7 @@
 
   function linkGoogle() {
     var a = auth(); var u = a && a.currentUser;
-    if (!u || !u.linkWithPopup) { err("Sign-in is still loading — try again in a moment."); return; }
+    if (!u || !u.linkWithPopup) { err("Sign-in is still loading: try again in a moment."); return; }
     err(""); busy(true);
     var provider = new window.firebase.auth.GoogleAuthProvider();
     u.linkWithPopup(provider).then(function (result) {
@@ -236,7 +239,7 @@
     run(user, {
       ensure: ensure,
       promptRealEmail: promptRealEmailBrowser,
-      writeAnchor: function (email, source) { writeAnchorBrowser(email, source, true); }
+      writeAnchor: function (email, source) { writeAnchorBrowser(email, source, true).catch(function () {}); }
     });
   }
   function watch() {

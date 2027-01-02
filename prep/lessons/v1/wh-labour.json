@@ -3,7 +3,7 @@
  "module": "wh-labour",
  "subject": "womens-health",
  "title": "Normal and abnormal labour",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "Labour is the process by which the **uterus** expels the fetus, placenta and membranes through a dilating cervix. Normal labour is divided into three stages. The first stage runs from the onset of regular contractions to full cervical dilatation of 10 cm. The second stage ends with delivery of the baby. The third stage ends with delivery of the placenta. Abnormal labour is recognised by deviation from these expected time frames and progress.",
@@ -113,6 +113,17 @@
    }
   },
   {
+   "tx": "The section shows the head born while one **shoulder** stays hooked behind the front pelvic bone. Arrows show the legs drawn sharply back to flatten the low **spine** curve and widen the outlet, with firm hand **pressure** just above the bone to free the stuck point. The inset shows the next rescue of reaching in to bring the back arm out first.",
+   "say": "The picture shows the head delivered with the front shoulder still caught behind the pubic bone. Legs are drawn back to flatten the spinal curve and open the outlet while pressure above the bone frees the shoulder. The inset shows delivery of the posterior arm if the first moves fail.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/wh-labour-gen1.webp",
+    "alt": "Section shows trapped shoulder freed by leg positioning plus hand pressure and arm inset.",
+    "caption": "Shoulder dystocia rescue moves shown as Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Intrapartum infection, or **chorioamnionitis**, is suspected with maternal fever, uterine tenderness, maternal tachycardia, a raised white cell count and raised CRP, especially after prolonged rupture of membranes. Ascending bacteria infect the amnion, chorion and decidua. Management is prompt intravenous broad-spectrum antibiotics and expedited delivery. Sepsis signs must be treated urgently in parallel.",
    "say": "Intrapartum infection, called chorioamnionitis, is suspected with maternal fever, uterine tenderness, maternal tachycardia, a raised white cell count and raised C reactive protein, especially after prolonged rupture of membranes. Bacteria ascend and infect the membranes and decidua. Management is prompt intravenous broad spectrum antibiotics and expedited delivery. Sepsis signs must be treated urgently in parallel.",
    "vis": {
@@ -145,6 +156,47 @@
     "caption": "Uterine rupture at previous caesarean scar: a life-threatening obstetric emergency",
     "ar": 1.8349
    }
+  },
+  {
+   "tx": "**High-yield for the exam**: The first stage ends at full dilatation of 10 cm, the second with birth, and the third with placenta delivery. Recurrent late decelerations with reduced variability mean uteroplacental insufficiency: stop oxytocin, reposition and correct hypotension first. Shoulder dystocia takes McRoberts with suprapubic pressure, then posterior arm delivery. Scar rupture gives constant pain, fetal bradycardia and a presenting part moving upward, needing immediate caesarean.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "First stage end",
+      "Full dilatation at 10 cm"
+     ],
+     [
+      "Worrying CTG",
+      "Late decelerations, reduced variability"
+     ],
+     [
+      "First CTG actions",
+      "Stop oxytocin, reposition, correct pressure"
+     ],
+     [
+      "Shoulder first move",
+      "McRoberts plus suprapubic pressure"
+     ],
+     [
+      "Chorioamnionitis",
+      "Fever, tenderness, antibiotics, expedite delivery"
+     ],
+     [
+      "Scar rupture signs",
+      "Constant pain, bradycardia, part rises"
+     ],
+     [
+      "Severe pre-eclampsia",
+      "Magnesium sulfate for seizure prophylaxis"
+     ]
+    ]
+   },
+   "say": "High-yield for the exam: The first stage ends at full dilatation of 10 cm, the second with birth, and the third with placenta delivery. Recurrent late decelerations with reduced variability mean uteroplacental insufficiency: stop oxytocin, reposition and correct hypotension first. Shoulder dystocia takes McRoberts with suprapubic pressure, then posterior arm delivery. Scar rupture gives constant pain, fetal bradycardia and a presenting part moving upward, needing immediate caesarean."
   }
  ],
  "quiz": [],

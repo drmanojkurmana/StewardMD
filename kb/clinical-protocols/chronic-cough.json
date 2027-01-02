@@ -1,0 +1,113 @@
+{
+ "id": "chronic-cough",
+ "title": "Chronic cough",
+ "subject": "respiratory",
+ "population": "Adults and children",
+ "basis": "international",
+ "aliases": [
+  "Chronic cough",
+  "Persistent cough",
+  "UACS",
+  "Post-nasal drip",
+  "Cough-variant asthma"
+ ],
+ "summary": "In India, rule out pulmonary TB (chest X-ray and sputum Xpert) and red flags first, stop any ACE inhibitor immediately, and systematically treat the top three non-TB causes: upper airway cough syndrome (UACS), asthma/eosinophilic bronchitis, and GERD.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Cough lasting >8 weeks in adults (>4 weeks in children).",
+    "Red flags: haemoptysis, weight loss, night sweats, fever, hoarseness >3 weeks, dysphagia, dyspnoea, or heavy smoking >45 years.",
+    "Clues to etiology: throat clearing/nasal drip (UACS), nocturnal/exercise wheeze (cough-variant asthma), post-meal/supine cough with heartburn (GERD), or recent ACEi start (enalapril/ramipril).",
+    "Post-infectious cough (including pertussis) may linger 3 to 8 weeks after viral URI."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Screen for red flags and TB exposure; order chest X-ray for every adult with cough >8 weeks (and sputum AFB/Xpert if productive or constitutional symptoms).",
+    "Review medication list and immediately switch any ACE inhibitor (e.g., ramipril, enalapril) to an ARB (e.g., losartan, telmisartan).",
+    "Assess smoking/biomass fuel/occupational dust exposure and counsel cessation.",
+    "Perform spirometry with bronchodilator reversibility if chest X-ray is normal."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Chest X-ray (mandatory baseline) and sputum Xpert MTB/RIF + AFB smear in Indian practice if productive or >=2 weeks with systemic symptoms.",
+    "Spirometry with post-bronchodilator reversibility (and FeNO if available).",
+    "CBC with absolute eosinophil count (tropical pulmonary eosinophilia / eosinophilic bronchitis).",
+    "High-resolution CT chest or bronchoscopy if red flags, abnormal CXR, or refractory cough after sequential empiric trials."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Stepwise targeted trials (reassess every 2 to 4 weeks) when CXR is normal and non-smoker/off ACEi:",
+    "1. UACS/allergic rhinitis: Intranasal corticosteroid + oral 2nd-generation antihistamine (or 1st-generation antihistamine/decongestant short-term for non-allergic UACS) + saline nasal rinse.",
+    "2. Cough-variant asthma: Low-dose ICS-formoterol (GINA Track 1) or ICS + SABA PRN.",
+    "3. GERD-related cough (especially with reflux symptoms): Lifestyle changes (elevate head of bed, avoid late meals) + 8-week PPI trial.",
+    "Refractory chronic cough (after excluding all causes): Speech/cough-suppression therapy; low-dose gabapentin or pregabalin under specialist care."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Haemoptysis, unexplained weight loss, suspicious mass/nodule on CXR, or stridor (urgent pulmonology/ENT referral).",
+    "Cough persisting despite normal CXR, spirometry, and sequential treatment of UACS, asthma, and GERD."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Prescribing codeine/dextromethorphan cough syrups repeatedly without getting a chest X-ray or checking for ACEi use.",
+    "Missing pulmonary TB or lung cancer in a smoker by jumping straight to empiric antihistamines.",
+    "Stopping an ACEi and expecting cough to vanish in 2 days, it takes 1 to 4 weeks (sometimes up to 3 months) to resolve."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "UACS",
+   "dose": "Fluticasone propionate nasal spray 100 mcg (2 sprays)/nostril OD + Cetirizine 10 mg PO OD (or Levocetirizine 5 mg OD) x 2 to 4 weeks."
+  },
+  {
+   "name": "Cough-variant asthma",
+   "dose": "Budesonide-formoterol 200/6 mcg inhaler 1 to 2 puffs BID and PRN (GINA)."
+  },
+  {
+   "name": "GERD (if reflux symptoms)",
+   "dose": "Omeprazole 20 to 40 mg PO OD (or Pantoprazole 40 mg OD) 30 min before breakfast x 8 weeks."
+  },
+  {
+   "name": "Child dose (>4 wk wet cough -> protracted bacterial bronchitis)",
+   "dose": "Amoxicillin-clavulanate 45 mg/kg/day div BID x 14 days; Asthma: Budesonide MDI with spacer 100 to 200 mcg BID."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Reduce cetirizine to 5 mg OD if CrCl <30 to 50 mL/min; inhaled steroids and PPIs require no renal adjustment."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "Budesonide (inhaled/intranasal), cetirizine/loratadine, and omeprazole are safe."
+  }
+ ],
+ "sources": [
+  {
+   "org": "ERS",
+   "title": "ERS guidelines on the diagnosis and treatment of chronic cough in adults and children",
+   "year": 2020,
+   "url": "https://doi.org/10.1183/13993003.01136-2019"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

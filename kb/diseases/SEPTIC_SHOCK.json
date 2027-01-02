@@ -1,6 +1,7 @@
 {
   "id": "SEPTIC_SHOCK",
   "name": "Septic Shock",
+  "hyTerms": ["distributive shock","systemic vascular resistance","vasoplegia","nitric oxide","vasopressin deficiency","pathogen-associated molecular patterns","damage-associated molecular patterns","pattern-recognition receptors","neutrophil extracellular traps","glycocalyx degradation","VE-cadherin tight junctions","C5b-9 membrane attack complex","activated protein C","PAI-1","Sepsis-induced cardiomyopathy","Sepsis-3","SOFA score","qSOFA","respiratory rate >=22/min","systolic BP <=100 mmHg","MAP >65 mmHg","lactate >2 mmol/L","Sepsis-associated encephalopathy","coagulopathy/DIC","SIRS criteria","POCUS","PaO2/FiO2","adrenal crisis","cardiac tamponade"],
   "class": "infective",
   "system": "Systemic",
   "coding": {
@@ -43,7 +44,7 @@
   },
   "pathogens": {
     "veryLikely": [
-      "Source-dependent — gram-negative bacilli are disproportionately represented in septic shock overall"
+      "Source-dependent: gram-negative bacilli are disproportionately represented in septic shock overall"
     ],
     "likely": [
       "Gram-positive cocci (S. aureus, streptococci) depending on source"
@@ -51,7 +52,7 @@
     "possible": [
       "Candida species in prolonged ICU stay, central lines, or broad-spectrum antibiotic exposure"
     ],
-    "why": "Septic shock has the highest mortality of the sepsis spectrum and the broadest reasonable empiric coverage is justified initially, since the cost of inadequate empiric coverage (each hour of delay increases mortality) outweighs the stewardship cost of initial broad coverage — provided aggressive de-escalation follows."
+    "why": "Septic shock has the highest mortality of the sepsis spectrum and the broadest reasonable empiric coverage is justified initially, since the cost of inadequate empiric coverage (each hour of delay increases mortality) outweighs the stewardship cost of initial broad coverage: provided aggressive de-escalation follows."
   },
   "redFlags": [
     "Immediate empiric antibiotics required"
@@ -107,7 +108,7 @@
   },
   "reason": [
     "lit",
-    "Suspected infection with persistent hypotension requiring vasopressors despite adequate fluid resuscitation, and elevated lactate (>2 mmol/L), meets criteria for septic shock — the most severe and time-critical sepsis presentation. Empiric broad-spectrum antibiotics must be given within 1 hour, alongside aggressive fluid resuscitation, vasopressor support, and urgent source identification/control."
+    "Suspected infection with persistent hypotension requiring vasopressors despite adequate fluid resuscitation, and elevated lactate (>2 mmol/L), meets criteria for septic shock: the most severe and time-critical sepsis presentation. Empiric broad-spectrum antibiotics must be given within 1 hour, alongside aggressive fluid resuscitation, vasopressor support, and urgent source identification/control."
   ],
   "enrichment": {
     "harrison": {
@@ -227,6 +228,11 @@
         }
       ],
       "caption": "Clinical decision and evaluation pathway for septic shock."
+    },
+    {
+      "id": "SEPTIC_SHOCK-sepsis-septic-shock-total-management-ssc-guidelines",
+      "title": "Sepsis & Septic Shock Total Management (SSC Guidelines)",
+      "page": "/kb/pathways/sepsis-septic-shock-total-management-ssc-guidelines.html"
     }
   ],
   "tables": [
@@ -298,11 +304,6 @@
       "label": "Guideline Central, SCCM/ESICM sepsis guideline spotlight, March 2026",
       "url": "https://www.guidelinecentral.com/insights/mar-2026-sccmesicm-sepsis-guideline-spotlight/",
       "kind": "web"
-    },
-    {
-      "id": "c6",
-      "label": "Tables PDF, Table 267-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -1189,6 +1190,26 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "septic-shock-fig1",
+      "type": "image",
+      "title": "Septic Shock Pathophysiology",
+      "src": "v1/kb/media/septic-shock-fig1.webp",
+      "alt": "Medical illustration of septic shock pathophysiology showing profound vasodilatation, endothelial capillary leakage, interstitial oedema, and resultant tissue hypoxia in surrounding cells.",
+      "caption": "Illustration showing arteriolar vasodilatation, capillary leak, interstitial oedema, and cellular hypoxia. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "septic-shock-fig2",
+      "type": "image",
+      "title": "Septic Shock Pathophysiology Bundle",
+      "src": "v1/kb/media/septic-shock-fig2.webp",
+      "alt": "Macrophage TLR4 triggering cytokine storm and iNOS nitric oxide surge with systemic vasodilation, capillary leak, microthrombosis, cellular dysoxia and lactate, plus resuscitation bundle boxes.",
+      "caption": "Endotoxin cytokine iNOS vasodilation with leak, thrombosis, dysoxia; bundle guides resuscitation. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

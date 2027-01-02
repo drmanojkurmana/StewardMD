@@ -1,6 +1,7 @@
 {
   "id": "cerebellar_circuits_and_ataxia",
   "name": "Cerebellar Circuits, Deep Nuclei and Ataxia",
+  "hyTerms": ["Don't Eat Greasy Food","Dentate, Emboliform, Globose, Fastigial","Purkinje cells","sole output from the cerebellar cortex","inhibitory GABA","Climbing fibres","inferior olivary nucleus","Mossy fibres","pontine nuclei","granule cells","parallel fibres","ipsilateral deficits","truncal ataxia","intention tremor","dysmetria","dysdiadochokinesia","past-pointing","sagittal T1 and axial FLAIR","spinocerebellar ataxias","SCA trinucleotide repeats","anti-Yo / anti-Hu antibodies","hot cross bun sign","Friedreich ataxia","FXN GAA repeat","Multiple system atrophy cerebellar type"],
   "aliases": [
     "Cerebellum anatomy",
     "Purkinje cells",
@@ -36,5 +37,23 @@
       "Genetic testing for spinocerebellar ataxias (SCA trinucleotide repeats)",
       "Screening for paraneoplastic anti-Yo / anti-Hu antibodies"
     ]
-  }
+  },
+  "figures": [
+    {
+      "id": "cerebellar-circuits-and-ataxia-fig1",
+      "type": "image",
+      "title": "Cerebellar Circuits and Structural Anatomy",
+      "src": "v1/kb/media/cerebellar-circuits-and-ataxia-fig1.webp",
+      "alt": "Detailed illustration of the cerebellum and brainstem showing cerebellar cortical folia, the Purkinje cell layer, dentate nucleus, and cerebellar peduncle fiber tracts.",
+      "caption": "Cross section of cerebellum and brainstem displaying cortex, Purkinje layer, and dentate nucleus. Illustration: StewardMD original.",
+      "ar": 1.3333
+    }
+  ],
+  "algorithms": [
+    {
+      "id": "cerebellar_circuits_and_ataxia-cerebellar-circuits-deep-nuclei-ataxia-total-management-aan-neuroanatomy-localization-consensus",
+      "title": "Cerebellar Circuits, Deep Nuclei & Ataxia Total Management (AAN / Neuroanatomy Localization Consensus)",
+      "page": "/kb/pathways/cerebellar-circuits-deep-nuclei-ataxia-total-management-aan-neuroanatomy-localization-consensus.html"
+    }
+  ]
 }

@@ -59,7 +59,7 @@
     if (m.kind !== kind) e.push("kind: " + kind);
     if (!bi(m.title)) e.push("title: needs {en, hi}");
     if (m.level !== "mbbs" && m.level !== "resident") e.push("level: mbbs or resident");
-    if (m.review !== "ai_drafted" && m.review !== "reviewed") e.push("review: ai_drafted until approved");
+    if (m.review !== "ai_drafted" && m.review !== "pending_owner_review" && m.review !== "reviewed") e.push("review: ai_drafted until approved");
     if (!Array.isArray(m.sources) || !m.sources.length) e.push("sources: at least one");
     else m.sources.forEach(function (x, i) { if (!x || typeof x.label !== "string" || !x.label) e.push("sources[" + i + "]: {label, url}"); });
     return e;
@@ -163,9 +163,9 @@
 
   /* ================= shared UI helpers ================= */
   var STR = {
-    rule: T("Rule", "नियम"), sources: T("Sources", "स्रोत"), learnOnly: T("For learning, not for clinical decisions.", "सीखने के लिए, क्लिनिकल निर्णय के लिए नहीं।"),
+    rule: T("Rule", "नियम"), sources: T("Reference", "संदर्भ"), learnOnly: T("For learning, not for clinical decisions.", "सीखने के लिए, क्लिनिकल निर्णय के लिए नहीं।"),
     drafted: T("Rule-based, pending specialist review.", "नियम-आधारित, विशेषज्ञ समीक्षा बाकी।"),
-    result: T("Result", "नतीजा"), example: T("Worked example {n}", "हल किया उदाहरण {n}"), examples: T("Worked examples from the source", "स्रोत से हल किए उदाहरण"),
+    result: T("Result", "नतीजा"), example: T("Worked example {n}", "हल किया उदाहरण {n}"), examples: T("Worked examples from the reference", "संदर्भ से हल किए उदाहरण"),
     fill: T("Fill in the inputs", "इनपुट भरें"), check: T("Check {x}", "{x} जाँचें"), backTools: T("Back to calculators", "कैलकुलेटर पर वापस"),
     up: T("{x} up {s}", "{x} {s} बढ़ाएँ"), down: T("{x} down {s}", "{x} {s} घटाएँ"),
     normal: T("Normal", "सामान्य"), caution: T("Caution", "सावधानी"), danger: T("Urgent", "तुरंत ध्यान दें"),
@@ -289,7 +289,7 @@
         (ex ? '<h2 class="sp-h2">' + s("examples") + '</h2><div class="tl-exs">' + ex + "</div>" : "") +
         '<footer class="tl-src"><h2 class="sp-h2">' + s("rule") + '</h2><p class="tl-rule" id="tlRule"></p>' +
         '<h2 class="sp-h2">' + s("sources") + "</h2>" + K.srcList(m) +
-        "<p>" + s("learnOnly") + (m.review === "ai_drafted" ? " " + s("drafted") : "") + "</p></footer>" +
+        "<p>" + s("learnOnly") + ((m.review === "ai_drafted" || m.review === "pending_owner_review") ? " " + s("drafted") : "") + "</p></footer>" +
         '</div></div><p class="sp-sr" id="tlSay" role="status" aria-live="polite" aria-atomic="true"></p>');
       st.onLeave = function () { if (cur) mem[cur.m.id] = cur.v; G.clearTimeout(sayT); cur = null; };
       var f = $("tlForm");
@@ -442,7 +442,7 @@
         (m.timeLimitSec ? '<p class="sp-small">' + (ico("clock") || "") + " " + s("limit", { m: Math.round(m.timeLimitSec / 60) }) + "</p>" : "") +
         '<button type="button" class="sp-btn pri sp-wide" data-act="drillgo">' + (ico("play") || "") + " " + s("start") + "</button>" +
         '<h2 class="sp-h2">' + s("sources") + "</h2>" + K.srcList(m) +
-        '<p class="sp-note">' + s("learnOnly") + (m.review === "ai_drafted" ? " " + s("drafted") : "") + "</p></div></div>", "[data-act=drillgo]");
+        '<p class="sp-note">' + s("learnOnly") + ((m.review === "ai_drafted" || m.review === "pending_owner_review") ? " " + s("drafted") : "") + "</p></div></div>", "[data-act=drillgo]");
       R = { m: m };
     }
     function begin() {

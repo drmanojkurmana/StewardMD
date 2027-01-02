@@ -1,6 +1,7 @@
 {
   "id": "falls_in_elderly",
   "name": "Falls in the elderly",
+  "hyTerms": ["sarcopenia","neurodegenerative disorders","cardiovascular instability","environmental hazards","gait and balance assessment","visual impairment","cognitive impairment","culprit medications","Psychoactive drugs","antihypertensives","orthostatic hypotension","loss of consciousness","Fear of falling","deconditioning","progressive strength and balance exercise","Vitamin D repletion","osteoporosis","anticoagulants","intracranial haemorrhage","cardiac syncope","Long lie","rhabdomyolysis","pressure injury","hypothermia","stroke","Multifactorial falls assessment","Orthostatic blood pressure measurement","DXA","cardiac arrhythmia","structural heart disease","Transient ischaemic attack","benign paroxysmal positional vertigo","Otago-style exercise programme","bisphosphonates","hip fracture","one-year mortality","institutionalisation"],
   "aliases": [
     "geriatric falls",
     "recurrent falls",
@@ -59,15 +60,16 @@
       "Neglecting fear of falling and the resulting deconditioning spiral"
     ],
     "references": [
-      "Hazzard's Geriatric Medicine and Gerontology"
+      "Hazzard's Geriatric Medicine and Gerontology",
+      "Montero-Odasso M, et al. World guidelines for falls prevention and management for older adults: a global initiative. Age Ageing 2022;51:afac205"
     ],
     "crossLinks": [],
     "management": [
-      "Multifactorial falls assessment with interventions targeted at each identified risk factor",
+      "Multifactorial falls assessment with interventions targeted at each identified risk factor, offered to those at high risk after opportunistic case finding and risk stratification (a fall with injury, two or more falls in a year, frailty, inability to get up or syncope), as set out in the 2022 World Falls Guidelines",
       "Progressive strength and balance training through physiotherapy, such as an Otago-style exercise programme",
       "Medication review to reduce or withdraw psychoactive, sedative and hypotensive agents that provoke falls",
       "Treatment of orthostatic hypotension and cardiac causes of syncope, and correction of visual impairment",
-      "Bone-health optimisation with calcium and vitamin D, fracture-risk assessment and bone-protective therapy such as bisphosphonates where indicated",
+      "Bone-health optimisation with fracture-risk assessment and bone-protective therapy such as bisphosphonates where indicated, correcting vitamin D deficiency but not giving vitamin D solely to prevent falls, which the 2022 World Falls Guidelines do not recommend",
       "Home hazard assessment and modification, appropriate footwear, walking aids and podiatry",
       "Addressing fear of falling and deconditioning, with referral to a multidisciplinary falls service for recurrent or injurious falls"
     ]
@@ -110,6 +112,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of falls in the elderly."
+    },
+    {
+      "id": "falls_in_elderly-falls-in-the-elderly-total-management-world-falls-guidelines-2022-ags-bgs-nice-cg161",
+      "title": "Falls in the Elderly Total Management (World Falls Guidelines 2022 / AGS-BGS / NICE CG161)",
+      "page": "/kb/pathways/falls-in-the-elderly-total-management-world-falls-guidelines-2022-ags-bgs-nice-cg161.html"
     }
   ],
   "tables": [
@@ -139,7 +146,7 @@
         ],
         [
           "Management Strategy",
-          "Multifactorial falls assessment with interventions targeted at each identified risk factor",
+          "Multifactorial falls assessment with interventions targeted at each identified risk factor, offered to those at high risk after opportunistic case finding and risk stratification (a fall with injury, two or more falls in a year, frailty, inability to get up or syncope), as set out in the 2022 World Falls Guidelines",
           "Core treatment modality"
         ],
         [

@@ -1,6 +1,7 @@
 {
   "id": "diseases_of_the_aorta",
   "name": "Diseases of the Aorta",
+  "hyTerms": ["matrix metalloproteinases","fibrillin-1","FBN1","SMAD3","COL3A1","type III procollagen","intimal tear","ligamentum arteriosum","Laplace's law",">=4.5 cm","Medial degeneration","bicuspid aortic valve","tearing chest or interscapular pain","Stanford type A","type B","DeBakey","Acute aortic regurgitation","hemopericardium","tamponade","Intramural hematoma","vasa vasorum","penetrating atherosclerotic ulcer","infrarenal","saddle embolus","Leriche syndrome","mycotic aneurysm","infective aortitis","hydralazine","IgG4-related aortitis","Acute aortic syndromes","widened mediastinum","Contrast-enhanced CT angiography","Transesophageal echocardiography","Abdominal ultrasound","beta-blockers","angiotensin receptor blockers","intravenous beta-blockade","isometric exertion"],
   "system": "Cardiovascular",
   "class": "non_infective",
   "chapter": 291,
@@ -716,6 +717,29 @@
           "label": "No"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "diseases-of-the-aorta-fig1",
+      "type": "image",
+      "title": "Aortic Dissection and Aneurysm",
+      "src": "v1/kb/media/diseases-of-the-aorta-fig1.webp",
+      "alt": "Medical illustration of the aorta showing a thoracic aortic dissection with intimal tear and false lumen, and an infrarenal abdominal fusiform aneurysm lined with mural thrombus.",
+      "caption": "Diagram of aorta showing thoracic dissection false lumen and abdominal fusiform aneurysm. Illustration: StewardMD original.",
+      "ar": 1.3333
+    },
+    {
+      "id": "diseases-of-the-aorta-fig2",
+      "type": "image",
+      "title": "Ruptured thoracic aortic aneurysm CT",
+      "src": "v1/kb/media/diseases-of-the-aorta-fig2.webp",
+      "alt": "Contrast CT showing a ruptured descending thoracic aortic aneurysm",
+      "caption": "Axial contrast CT showing a ruptured descending thoracic aortic aneurysm with surrounding blood in the thorax, indicated by kept black and white teaching arrows. Image: James Heilman, MD, CC BY-SA 3.0, Wikimedia Commons.",
+      "ar": 1.115,
+      "licence": "CC BY-SA 3.0",
+      "author": "James Heilman, MD",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:CTRupturedTA.PNG"
     }
   ]
 }

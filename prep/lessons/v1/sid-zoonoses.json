@@ -71,9 +71,65 @@
    }
   },
   {
+   "tx": "The chest film shows a widened **mediastinum** from bleeding nodes with fluid layering at both lung bases. Labels mark **pleural effusion** on each side and haemorrhagic nodes near the hilum. The inset shows large boxcar rods with a **capsule**, the classic look of **Bacillus anthracis**. Together these chest and smear clues mark fulminant inhalational anthrax needing urgent care.",
+   "say": "The chest film shows a broad mediastinum from swollen bleeding nodes plus fluid at both bases. The inset shows chunky rods with a capsule typical of Bacillus anthracis. This pairing of widened mediastinum, effusions and large gram positive rods points to inhaled anthrax, which moves fast and needs urgent care.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/sid-zoonoses-gen1.webp",
+    "alt": "Chest film shows widened mediastinum with bleeding nodes and bilateral effusions plus an inset of large capped rods.",
+    "caption": "Widened mediastinum with effusions and capped rods Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "**Tularaemia**, caused by **Francisella tularensis**, presents with a sudden influenza-like illness after animal or tick exposure and is often missed. Use gentamicin or streptomycin first line, with ciprofloxacin or doxycycline as alternatives. Avoid doxycycline alone for severe infection. **Glanders**, from Burkholderia mallei, needs prolonged co-trimoxazole with or without doxycycline to prevent relapse.",
    "say": "Tularaemia, caused by Francisella tularensis, presents with a sudden influenza-like illness after animal or tick exposure and is often missed. Use gentamicin or streptomycin first line, with ciprofloxacin or doxycycline as alternatives. Avoid doxycycline alone for severe infection. Glanders, from Burkholderia mallei, needs prolonged co-trimoxazole with or without doxycycline to prevent relapse.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Plague shows bipolar safety pin bacilli and responds to gentamicin or streptomycin, with chloramphenicol for meningitis. Anthrax is a large encapsulated gram positive rod; painless black eschar is cutaneous disease, widened mediastinum is inhalational. Tularaemia follows tick or animal exposure and also takes aminoglycosides.",
+   "say": "High-yield for the exam: Plague shows bipolar safety pin bacilli and responds to gentamicin or streptomycin, with chloramphenicol for meningitis. Anthrax is a large encapsulated gram positive rod; painless black eschar is cutaneous disease, widened mediastinum is inhalational. Tularaemia follows tick or animal exposure and also takes aminoglycosides.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Plague stain appearance",
+      "Bipolar safety pin coccobacilli"
+     ],
+     [
+      "Plague growth clue",
+      "Nonmotile, best 25 to 29 degrees"
+     ],
+     [
+      "Plague first line treatment",
+      "Streptomycin or gentamicin"
+     ],
+     [
+      "Plague meningitis preferred",
+      "Chloramphenicol"
+     ],
+     [
+      "Anthrax organism capsule",
+      "Poly-D-glutamate, large gram positive rod"
+     ],
+     [
+      "Cutaneous anthrax lesion",
+      "Painless papule, black eschar, oedema"
+     ],
+     [
+      "Inhalational anthrax chest sign",
+      "Widened mediastinum, haemorrhagic nodes"
+     ],
+     [
+      "Tularaemia first line",
+      "Gentamicin or streptomycin"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [

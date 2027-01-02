@@ -1,6 +1,7 @@
 {
   "id": "apeced",
   "name": "APECED",
+  "hyTerms": ["AIRE","autoimmune regulator","medullary thymic epithelial cells","negative selection","autoreactive T cells","autosomal recessive disorder","chronic mucocutaneous candidiasis","hypoparathyroidism","primary adrenal insufficiency (Addison disease)","Th17-related cytokines","IL-17 and IL-22","type 1 interferons","oral squamous cell carcinoma","Adrenal crisis","Symptomatic hypocalcaemia","AIRE genetic testing","Th17 cytokines","IPEX","FOXP3-related","STAT1 gain-of-function","azole antifungals such as fluconazole","azole resistance","parenteral hydrocortisone","vitamin B12 replacement","autoimmune hepatitis"],
   "aliases": [
     "APECED",
     "autoimmune polyendocrinopathy-candidiasis-ectodermal dystrophy",
@@ -58,12 +59,15 @@
       "Confusing APECED with IPEX, which is X-linked, FOXP3-related, and presents in infancy"
     ],
     "references": [
-      "Harrison's Principles of Internal Medicine, 22e"
+      "Harrison's Principles of Internal Medicine, 22e",
+      "Khan AA, Rubin MR, Schwarz P, et al. Efficacy and safety of parathyroid hormone replacement with TransCon PTH in hypoparathyroidism: 26-week results from the phase 3 PaTHway trial. J Bone Miner Res 2023;38(1):14-25",
+      "FDA approval of palopegteriparatide (Yorvipath), once-daily PTH replacement for adults with hypoparathyroidism, Aug 2024"
     ],
     "crossLinks": [],
     "management": [
       "Replace failing endocrine axes: glucocorticoid and mineralocorticoid for adrenal insufficiency, calcium with an activated vitamin D analogue (alfacalcidol or calcitriol) for hypoparathyroidism, levothyroxine for hypothyroidism, insulin for type 1 diabetes, and sex-hormone replacement for gonadal failure",
       "Treat chronic mucocutaneous candidiasis with azole antifungals such as fluconazole, cycling agents to manage emerging azole resistance",
+      "In adults whose hypoparathyroidism stays poorly controlled on calcium and active vitamin D, consider once-daily palopegteriparatide (FDA 2024), reducing calcium and active vitamin D as the dose is titrated",
       "Prevent and treat adrenal crisis with parenteral hydrocortisone and fluids, plus patient stress-dosing education, an emergency steroid card and an injection kit",
       "Manage other autoimmune components as they arise, for example immunosuppression for autoimmune hepatitis and vitamin B12 replacement for pernicious anaemia",
       "Undertake lifelong periodic screening for evolving endocrine and organ-specific autoimmunity, and surveillance for oral squamous cell carcinoma in chronic candidiasis",
@@ -109,6 +113,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of apeced."
+    },
+    {
+      "id": "apeced-apeced-aps-1-core-triad-cmc-hypoparathyroidism-addison-s-total-management-endocrine-society-nih",
+      "title": "APECED (APS-1 Core Triad: CMC, Hypoparathyroidism & Addison's) Total Management (Endocrine Society / NIH)",
+      "page": "/kb/pathways/apeced-aps-1-core-triad-cmc-hypoparathyroidism-addison-s-total-management-endocrine-society-nih.html"
     }
   ],
   "tables": [
@@ -156,11 +165,6 @@
       "id": "c1",
       "label": "Harrison's Principles of Internal Medicine / standard immunology references",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 351-2",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -630,6 +634,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "apeced-fig1",
+      "type": "image",
+      "title": "APECED Clinical Manifestations and Pathophysiology",
+      "src": "v1/kb/media/apeced-fig1.webp",
+      "alt": "Medical illustration of APECED showing thymic autoimmune tolerance failure leading to oral candidiasis, parathyroid gland atrophy, adrenal cortical destruction, and ectodermal nail dystrophy.",
+      "caption": "Illustration of thymic tolerance defect causing candidiasis, hypoparathyroidism, adrenal destruction, and nail dystrophy. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

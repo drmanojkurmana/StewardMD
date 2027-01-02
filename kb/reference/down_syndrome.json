@@ -1,6 +1,32 @@
 {
   "id": "down_syndrome",
   "name": "Down Syndrome",
+  "hyTerms": [
+    "extra copy of chromosome 21",
+    "meiotic nondisjunction",
+    "advancing maternal age",
+    "translocation or mosaicism",
+    "hypotonia",
+    "upslanting palpebral fissures",
+    "epicanthic folds",
+    "flat nasal bridge",
+    "single transverse palmar crease",
+    "sandal gap between the toes",
+    "atrioventricular septal defects",
+    "early echocardiography",
+    "duodenal atresia",
+    "Hirschsprung disease",
+    "obstructive sleep apnoea",
+    "atlantoaxial instability",
+    "cervical cord compression",
+    "transient myeloproliferative disorder",
+    "leukaemia in childhood",
+    "Karyotype",
+    "Thyroid function testing",
+    "levothyroxine",
+    "trisomy 18",
+    "Bilious vomiting"
+  ],
   "aliases": [
     "trisomy 21",
     "Down's syndrome",
@@ -107,6 +133,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of down syndrome."
+    },
+    {
+      "id": "down_syndrome-down-syndrome-trisomy-21-total-management-aap-2022-iap-dsmig",
+      "title": "Down Syndrome (Trisomy 21) Total Management (AAP 2022 / IAP / DSMIG)",
+      "page": "/kb/pathways/down-syndrome-trisomy-21-total-management-aap-2022-iap-dsmig.html"
     }
   ],
   "tables": [
@@ -467,6 +498,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "down-syndrome-fig1",
+      "type": "image",
+      "title": "Down Syndrome Overview",
+      "src": "v1/kb/media/down-syndrome-fig1.webp",
+      "alt": "Infographic of a child with Down facies, brushfield spots, simian crease, sandal gap, hypotonia plus genetics, heart, gut, blood and brain panels.",
+      "caption": "Infographic of trisomy 21 genetics, dysmorphic features, hypotonia and systemic anomalies. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

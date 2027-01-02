@@ -3,7 +3,7 @@
  "module": "mcc-ac-dka",
  "subject": "mcc-acute-care",
  "title": "DKA and HHS: Recognition and Initial Management",
- "minutes": 5,
+ "minutes": 6,
  "steps": [
   {
    "tx": "**Diabetic ketoacidosis** (DKA) is defined by hyperglycaemia, ketosis and metabolic acidosis, usually in type 1 diabetes. **Hyperosmolar hyperglycaemic state** (HHS) shows marked hyperglycaemia and high effective osmolality with little or no ketoacidosis, typically in older type 2 patients. Both are emergencies driven by relative insulin deficiency with raised counter-regulatory hormones. Recognising which one you face decides the fluids and insulin plan.",
@@ -84,6 +84,17 @@
    }
   },
   {
+   "tx": "The tracing shows the electrical signature of low **potassium**: flattened T waves, prominent **U waves** and a prolonged QU interval. In DKA total body potassium is depleted even when the first reading looks normal, so **serum potassium** must be checked before insulin starts. Insulin drives potassium into cells, and missing this check risks a dangerous fall.",
+   "say": "This twelve lead tracing teaches the heart signs of low potassium. The T waves flatten, extra U waves pop up behind them, and the QU stretch lengthens. People with DKA often carry this hidden shortage because acid and insulin lack leave the body short of potassium despite a normal looking number. That is why potassium is checked before insulin begins, since starting insulin first can drop the level into danger.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/mcc-ac-dka-gen1.webp",
+    "alt": "Twelve lead ECG tracing shows flat T waves with prominent U waves and a prolonged QU interval.",
+    "caption": "ECG signature of low potassium with U waves and long QU Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Euglycaemic DKA occurs with **SGLT2 inhibitors** such as empagliflozin, especially with poor intake, vomiting or surgery. Glucose may be only 11 mmol/L despite high ketones and acidosis. Treatment still needs fluids and insulin, but **dextrose** must run alongside insulin to prevent hypoglycaemia while ketogenesis is suppressed. Stop the SGLT2 inhibitor and check for precipitating causes such as sepsis or infection.",
    "say": "Euglycaemic DKA occurs with SGLT2 inhibitors such as empagliflozin, especially with poor intake, vomiting or surgery. Glucose may be only 11 millimoles per litre despite high ketones and acidosis. Treatment still needs fluids and insulin, but dextrose must run alongside insulin to prevent hypoglycaemia while ketogenesis is suppressed. Stop the SGLT2 inhibitor and look for precipitating causes such as sepsis or infection.",
    "vis": {
@@ -115,6 +126,47 @@
     "alt": "Diagram illustrating Hyperosmolar Hyperglycemic State (HHS) pathophysiology, showing high osmolality, altered consciousness, and the critical need for gradual fluid correction to prevent cerebral oedema.",
     "caption": "HHS: High osmolality, altered consciousness, gradual fluid correction prevents cerebral oedema",
     "ar": 1.8349
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Diabetic ketoacidosis is hyperglycaemia, ketosis, and acidosis, usually in type 1 diabetes, whereas hyperosmolar state has high glucose and osmolality with little ketosis in older type 2 patients. Check serum potassium before insulin, because body stores are depleted and insulin drives potassium into cells. On an SGLT2 inhibitor, ketoacidosis can occur at a glucose of only 11 mmol/L, so give dextrose with insulin, and correct hyperosmolar deficits gradually after isotonic saline.",
+   "say": "Diabetic ketoacidosis is hyperglycaemia, ketosis, and acidosis, usually in type 1 diabetes, whereas hyperosmolar state has high glucose and osmolality with little ketosis in older type 2 patients. Check serum potassium before insulin, because body stores are depleted and insulin drives potassium into cells. On an SGLT2 inhibitor, ketoacidosis can occur at a glucose of only 11 mmol/L, so give dextrose with insulin, and correct hyperosmolar deficits gradually after isotonic saline.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "DKA triad",
+      "Hyperglycaemia, ketosis, acidosis"
+     ],
+     [
+      "Typical HHS patient",
+      "Older type 2 diabetes"
+     ],
+     [
+      "Severity grading",
+      "Arterial pH and bicarbonate"
+     ],
+     [
+      "Before any insulin",
+      "Check serum potassium"
+     ],
+     [
+      "Low potassium ECG",
+      "Flat T waves and U waves"
+     ],
+     [
+      "Euglycaemic DKA",
+      "SGLT2 inhibitor plus dextrose"
+     ],
+     [
+      "HHS fluid correction",
+      "Gradual after isotonic saline"
+     ]
+    ]
    }
   }
  ],

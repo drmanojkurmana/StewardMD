@@ -1,6 +1,7 @@
 {
   "id": "rocky_mountain_spotted_fever",
   "name": "Rocky Mountain spotted fever",
+  "hyTerms": ["Rickettsia rickettsii","obligate intracellular Gram-negative bacterium","vascular endothelial cells","small-vessel vasculitis","increased vascular permeability","microvascular leak","disseminated intravascular coagulation","multi-organ failure","ixodid (hard) ticks","Dermacentor species","maculopapular","petechial","wrists and ankles","spreading centripetally","palms and soles","Doxycycline","first-line therapy","infective vasculitis","thrombocytopenia","hyponatraemia","raised transaminases","meningoencephalitis","non-cardiogenic pulmonary oedema","acute kidney injury","beta-lactam","Indirect immunofluorescence antibody serology","paired acute and convalescent sera","skin biopsy","Meningococcaemia","Human monocytic ehrlichiosis","granulocytic anaplasmosis","chloramphenicol"],
   "aliases": [
     "RMSF",
     "Rickettsia rickettsii infection",
@@ -109,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of rocky mountain spotted fever."
+    },
+    {
+      "id": "rocky_mountain_spotted_fever-rickettsial-spotted-fever-total-management-cdc-icmr-india",
+      "title": "Rickettsial (Spotted) Fever Total Management (CDC / ICMR India)",
+      "page": "/kb/pathways/rickettsial-spotted-fever-total-management-cdc-icmr-india.html"
     }
   ],
   "tables": [
@@ -156,16 +162,6 @@
       "id": "c1",
       "label": "Mandell, Douglas and Bennett / Harrison's Principles of Internal Medicine",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 174-1",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 143-2",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -309,7 +305,7 @@
               "text": "Tick bite: Dermacentor andersoni, D. variabilis (United States); Amblyomma cajennense, A. aureolatum (Central/South America); Rhipicephalus sanguineus (Mexico, Brazil, United States)"
             },
             {
-              "text": "Not separately listed in the source row"
+              "text": "Not separately listed in the reference row"
             },
             {
               "text": "2 to 14"
@@ -696,7 +692,7 @@
               "text": "Coxiella burnetii"
             },
             {
-              "text": "Inhalation of aerosols of infected parturition material (sheep, dogs, others), ingestion of infected milk or other routes (rest of cell cut off in source)"
+              "text": "Inhalation of aerosols of infected parturition material (sheep, dogs, others), ingestion of infected milk or other routes (rest of cell cut off in the reference)"
             },
             {
               "text": "Worldwide"
@@ -720,7 +716,7 @@
           "cite": "c2"
         }
       ],
-      "footnote": "For Rocky Mountain spotted fever the geographic range appears merged into the transmission cell in the source (the geographic cell is blank). Source footnote (a) on lymphadenopathy is cut off at the page edge."
+      "footnote": "For Rocky Mountain spotted fever the geographic range appears merged into the transmission cell in the reference (the geographic cell is blank). Reference footnote (a) on lymphadenopathy is cut off at the page edge."
     },
     {
       "id": "rocky_mountain_spotted_fever-diagnostic-2",
@@ -898,6 +894,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "rocky-mountain-spotted-fever-fig1",
+      "type": "image",
+      "title": "Rocky Mountain Spotted Fever",
+      "src": "v1/kb/media/rocky-mountain-spotted-fever-fig1.webp",
+      "alt": "Medical illustration of Dermacentor ticks, centripetal petechial rash involving palms and soles, and cross-sectional microvascular cutaway showing endothelial invasion by Rickettsia rickettsii with actin comet tails and thrombosis.",
+      "caption": "Illustration depicting tick vectors, petechial extremity rash, and necrotizing microvascular vasculitis. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

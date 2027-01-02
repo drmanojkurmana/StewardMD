@@ -1,6 +1,7 @@
 {
   "id": "pemphigus_vulgaris",
   "name": "Pemphigus vulgaris",
+  "hyTerms": ["combined mucosal and cutaneous lesions","keratinocyte adhesion","suprabasal split within the epidermis","fragile flaccid blisters and erosions","painful, non-healing oral erosions","positive Nikolsky sign","suprabasal acantholysis","IgG deposition in a fishnet pattern","Circulating antibodies to desmoglein 3","fluid loss, protein depletion","secondary infection and sepsis","Inability to eat or drink","paraneoplastic pemphigus","malignancy evaluation","Bullous pemphigoid","Stevens-Johnson syndrome and toxic epidermal necrolysis","Erosive lichen planus","systemic corticosteroids combined with rituximab","azathioprine or mycophenolate mofetil","intravenous immunoglobulin or immunoadsorption","fluid and protein replacement","anti-desmoglein-3 and anti-desmoglein-1 titres"],
   "aliases": [
     "pemphigus",
     "PV"
@@ -106,6 +107,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of pemphigus vulgaris."
+    },
+    {
+      "id": "pemphigus_vulgaris-pemphigus-vulgaris-total-management-eadv-2020-bad-iadvl-india",
+      "title": "Pemphigus Vulgaris Total Management (EADV 2020 / BAD / IADVL India)",
+      "page": "/kb/pathways/pemphigus-vulgaris-total-management-eadv-2020-bad-iadvl-india.html"
     }
   ],
   "tables": [
@@ -153,16 +159,6 @@
       "id": "c1",
       "label": "Fitzpatrick's Dermatology / Rook's Textbook of Dermatology",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 315-1",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 54-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -1216,6 +1212,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "pemphigus-vulgaris-fig1",
+      "type": "image",
+      "title": "Pemphigus Vulgaris Histopathology",
+      "src": "v1/kb/media/pemphigus-vulgaris-fig1.webp",
+      "alt": "Cross section and histologic diagram of pemphigus vulgaris displaying a flaccid blister, suprabasal clefting, floating acantholytic cells, and tombstone basal layer.",
+      "caption": "Diagram showing intraepidermal flaccid blister, suprabasal cleft, and tombstoning basal keratinocytes. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

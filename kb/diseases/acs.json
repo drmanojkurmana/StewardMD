@@ -1,6 +1,7 @@
 {
   "id": "acs",
   "name": "Acute coronary syndrome",
+  "hyTerms": ["acute coronary atherothrombosis","type 2 MI","unstable angina","NSTEMI","STEMI","immediate reperfusion","ST-segment depression","symmetric T-wave inversions","cardiogenic shock","mitral regurgitation","ventricular septal defect","Pulmonary edema","S3","anginal equivalents","Bezold-Jarisch reflex","High-sensitivity troponin","myocarditis","HEART score","EDACS","TIMI","GRACE","Right-sided ECG leads","regional wall-motion abnormality","tamponade","Coronary CT angiography","Stress nuclear perfusion imaging","Cardiac MRI","B-type natriuretic peptide","D-dimer","Esophageal spasm"],
   "class": "non_infective",
   "system": "Cardiology",
   "coding": {
@@ -193,6 +194,11 @@
         }
       ],
       "caption": "Clinical decision and evaluation pathway for acute coronary syndrome."
+    },
+    {
+      "id": "acs-acute-coronary-syndrome-stemi-nstemi-total-management",
+      "title": "Acute Coronary Syndrome (STEMI / NSTEMI) Total Management",
+      "page": "/kb/pathways/acute-coronary-syndrome-stemi-nstemi-total-management.html"
     }
   ],
   "tables": [
@@ -246,41 +252,6 @@
       "label": "Merck Manual Professional, Overview of Acute Coronary Syndromes",
       "url": "https://www.merckmanuals.com/professional/cardiovascular-disorders/coronary-artery-disease/overview-of-acute-coronary-syndromes-acs",
       "kind": "web"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 244-3",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c4",
-      "label": "Tables PDF, Table 243-1",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c5",
-      "label": "Tables PDF, Table 230-1",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c6",
-      "label": "Tables PDF, Table 118-5",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c7",
-      "label": "Tables PDF, Table 118-1",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c8",
-      "label": "Tables PDF, Table 118-7",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c9",
-      "label": "Tables PDF, Table 118-6",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -694,7 +665,7 @@
               "text": "Recurrent rest angina, raised TnT or TnI, new ST depression, CHF signs or new MR, positive stress test, EF <0.40, low BP, sustained VT, PCI within 6 months, prior CABG, high-risk score"
             },
             {
-              "text": "Tables PDF list"
+              "text": "Harrison table list"
             }
           ],
           "cite": "c3"
@@ -1380,6 +1351,38 @@
           "label": "No"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "acs-fig1",
+      "type": "image",
+      "title": "Acute Coronary Syndrome Pathophysiology",
+      "src": "v1/kb/media/acs-fig1.webp",
+      "alt": "Cross-sectional medical illustration of a coronary artery in acute coronary syndrome showing fibrous cap rupture over a lipid core, platelet aggregation, fibrin mesh, occlusive thrombus, and downstream myocardial ischaemia.",
+      "caption": "Cross-sectional illustration showing atheromatous plaque rupture with occlusive coronary thrombus and myocardial ischaemia. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "acs-fig2",
+      "type": "image",
+      "title": "Coronary Plaque Rupture and Antithrombotics",
+      "src": "v1/kb/media/acs-fig2.webp",
+      "alt": "Illustration showing coronary plaque rupture with thrombus formation, alongside diagrams of activated platelet receptor pathways and coagulation cascade inhibition sites for antiplatelet and anticoagulant medications.",
+      "caption": "Diagram of plaque rupture, platelet activation pathways, and coagulation cascade drug targets. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "acs-fig3",
+      "type": "image",
+      "title": "Lateral wall myocardial infarction on 12 lead ECG",
+      "src": "v1/kb/media/acs-fig3.webp",
+      "alt": "Twelve lead ECG with wide Q waves in leads I and aVL and poor anterior R wave progression",
+      "caption": "Twelve lead ECG showing sinus rhythm with wide Q waves in leads I and aVL and poor R wave progression across the anterior chest leads, consistent with lateral wall myocardial infarction. Image: Michael Rosengarten BEng, MD.McGill, CC BY-SA 3.0, Wikimedia Commons.",
+      "ar": 2.087,
+      "licence": "CC BY-SA 3.0",
+      "author": "Michael Rosengarten BEng, MD.McGill",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:E268_(CardioNetworks_ECGpedia).jpg"
     }
   ]
 }

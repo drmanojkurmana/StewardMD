@@ -162,7 +162,7 @@
       var discordant = LEAD_ORDER.some(function (l) { return (st[l] >= 1.0 && pol[l] < 0) || (st[l] <= -1.0 && pol[l] > 0); });
       var score = (concordantSTE ? 5 : 0) + (concordantSTD ? 3 : 0);
       sgarbossa = { applicable: true, concordantSTE: concordantSTE, concordantSTD: concordantSTD, discordant: discordant, score: score, note: "Sgarbossa is advisory only on automated single-lead analysis; confirm on the full 12-lead and compare with a prior ECG." };
-      advisory = "Wide-QRS / suspected " + (lbbbFlag ? "LBBB" : "IVCD") + ": automated ST-elevation thresholds are invalid. Sgarbossa components " + (score >= 3 ? "PRESENT (" + score + ") — urgent clinician review to exclude STEMI." : "not met.") + " Compare with a prior ECG.";
+      advisory = "Wide-QRS / suspected " + (lbbbFlag ? "LBBB" : "IVCD") + ": automated ST-elevation thresholds are invalid. Sgarbossa components " + (score >= 3 ? "PRESENT (" + score + "): urgent clinician review to exclude STEMI." : "not met.") + " Compare with a prior ECG.";
     }
 
     var fired = !!best;

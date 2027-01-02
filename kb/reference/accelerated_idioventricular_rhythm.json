@@ -1,6 +1,7 @@
 {
   "id": "accelerated_idioventricular_rhythm",
   "name": "accelerated idioventricular rhythm",
+  "hyTerms": ["enhanced automaticity","His-Purkinje system","ventricular tachycardia","reperfusion","calcium loading","fusion and capture complexes","40 to 120 per minute","thrombolysis","primary percutaneous intervention","acute myocardial infarction","atrioventricular synchrony","digoxin toxicity","cardiomyopathy","myocarditis","twelve-lead ECG","cardiac troponin","junctional rhythm","complete heart block","hyperkalaemia","atropine","atrial pacing","antiarrhythmic suppression"],
   "aliases": [
     "AIVR",
     "slow ventricular tachycardia"
@@ -109,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of accelerated idioventricular rhythm."
+    },
+    {
+      "id": "accelerated_idioventricular_rhythm-accelerated-idioventricular-rhythm-aivr-total-management-aha-acc-esc",
+      "title": "Accelerated Idioventricular Rhythm (AIVR) Total Management (AHA/ACC / ESC)",
+      "page": "/kb/pathways/accelerated-idioventricular-rhythm-aivr-total-management-aha-acc-esc.html"
     }
   ],
   "tables": [
@@ -487,6 +493,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "accelerated-idioventricular-rhythm-fig1",
+      "type": "image",
+      "title": "Accelerated Idioventricular Rhythm Pathophysiology",
+      "src": "v1/kb/media/accelerated-idioventricular-rhythm-fig1.webp",
+      "alt": "Cardiac illustration displaying an ectopic ventricular focus and conduction system alongside an electrocardiogram tracing demonstrating wide QRS complexes and a fusion beat in accelerated idioventricular rhythm.",
+      "caption": "Heart illustration and electrocardiogram showing ventricular ectopic focus with wide QRS complexes. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

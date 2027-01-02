@@ -1,6 +1,7 @@
 {
   "id": "coenurosis",
   "name": "Coenurosis (Taenia multiceps)",
+  "hyTerms": ["Taenia multiceps","canids","intermediate hosts","canine faeces","Oncospheres","coenurus","protoscolices","raised intracranial pressure","cord compression","Multiceps","cysticercus","hydatid cysts","eosinophilia","albendazole","corticosteroids","deworming dogs","multi-scolex coenurus","Neurocysticercosis","Taenia solium","Hydatid disease","Echinococcus","Sparganosis","surgical excision","hydrocephalus","anticonvulsants"],
   "aliases": [
     "Taenia multiceps infection",
     "Multiceps multiceps infection",
@@ -107,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of coenurosis (taenia multiceps)."
+    },
+    {
+      "id": "coenurosis-coenurosis-taenia-multiceps-t-serialis-larval-cyst-total-management-cdc-idsa",
+      "title": "Coenurosis (Taenia multiceps / T. serialis Larval Cyst) Total Management (CDC / IDSA)",
+      "page": "/kb/pathways/coenurosis-taenia-multiceps-t-serialis-larval-cyst-total-management-cdc-idsa.html"
     }
   ],
   "tables": [
@@ -454,6 +460,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "coenurosis-fig1",
+      "type": "image",
+      "title": "Coenurus cyst features",
+      "src": "v1/kb/media/coenurosis-fig1.webp",
+      "alt": "Diagram or imaging of a coenurus cyst, highlighting its fluid-filled bladder and multiple invaginated protoscolices, as seen in Taenia multiceps infection.",
+      "caption": "Coenurus cyst showing multiple protoscolices, distinguishing it from other larval cestodes. Illustration: StewardMD original.",
+      "ar": 1.8349
     }
   ]
 }

@@ -3,7 +3,7 @@
  "module": "sid-anaerobic-infections",
  "subject": "ss-infectious-diseases",
  "title": "Anaerobic and clostridial infections: key principles for exams",
- "minutes": 7,
+ "minutes": 8,
  "steps": [
   {
    "tx": "**Anaerobic infections** arise from the patient's own flora, mainly mucosal surfaces of the gut, mouth and female genital tract. **Bacteroides fragilis** is the most frequently isolated anaerobe in intra-abdominal infection, despite forming a tiny fraction of colonic flora. Its capsular polysaccharide A drives abscess formation. Foul-smelling pus is only present in about a third to a half of cases, so its absence does not exclude anaerobes.",
@@ -111,6 +111,17 @@
    }
   },
   {
+   "tx": "The rendering shows rod shaped bacilli releasing **toxins A and B** onto gut lining cells, where the toxins switch off **Rho GTPases** and break actin cables and tight junctions. The surface lifts into a yellow **pseudomembrane** over damaged crypts, the hallmark of severe colitis. The corner box grades severity by high white cell count, so the image connects molecular injury to the bedside rule for severe disease.",
+   "say": "This illustration shows Clostridioides difficile bacilli releasing toxins A and B onto colon cells, where the toxins inactivate Rho family switches and dissolve actin filaments and tight junctions between cells. The injured surface heaps into a volcano-like pseudomembrane over broken crypts. A severity box reminds you that a white cell count crossing 15,000, or creatinine climbing upward, marks severe disease. Link the three layers: toxin action inside the cell, barrier collapse, then pseudomembrane on top.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/sid-anaerobic-infections-gen1.webp",
+    "alt": "Rendering shows bacilli releasing toxins that break cell junctions beneath a colonic pseudomembrane.",
+    "caption": "Toxin injury with junction loss under colonic pseudomembrane, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "For **fulminant colitis**, give high-dose oral vancomycin with IV metronidazole. If ileus blocks oral drug reaching the colon, add rectal vancomycin as a retention enema. Surgical review is urgent, since a rising lactate or toxic megacolon may need colectomy. Antiperistaltic agents such as loperamide should be avoided because they can mask severity. Bezlotoxumab, a monoclonal antibody to toxin B, can reduce recurrence.",
    "say": "For fulminant colitis, give high-dose oral vancomycin with IV metronidazole. If ileus blocks oral drug reaching the colon, add rectal vancomycin as a retention enema. Surgical review is urgent, since a rising lactate or toxic megacolon may need colectomy. Antiperistaltic agents such as loperamide should be avoided because they can mask severity. Bezlotoxumab, a monoclonal antibody to toxin B, can reduce recurrence.",
    "vis": {
@@ -125,6 +136,51 @@
    "tx": "**Lemierre syndrome** is septic thrombophlebitis of the internal jugular vein after oropharyngeal infection, usually caused by Fusobacterium necrophorum. Clostridium septicum bacteraemia in neutropenic enterocolitis should prompt a search for occult colon cancer. Gentamicin lacks anaerobic activity, so it fails in mixed abdominal infections. Aspiration while supine favours the posterior upper or superior lower lobe segments.",
    "say": "Lemierre syndrome is septic thrombophlebitis of the internal jugular vein after oropharyngeal infection, usually caused by Fusobacterium necrophorum. Clostridium septicum bacteraemia in neutropenic enterocolitis should prompt a search for occult colon cancer. Gentamicin lacks anaerobic activity, so it fails in mixed abdominal infections. Aspiration while supine favours the posterior upper or superior lower lobe segments.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Bacteroides fragilis dominates intra abdominal anaerobic infection and its capsule drives abscesses, yet foul pus is absent in many cases. Test C. difficile only on unformed stool and never test for cure. Fulminant disease needs oral vancomycin plus intravenous metronidazole and urgent surgical review.",
+   "say": "High-yield for the exam: Bacteroides fragilis dominates intra abdominal anaerobic infection and its capsule drives abscesses, yet foul pus is absent in many cases. Test C. difficile only on unformed stool and never test for cure. Fulminant disease needs oral vancomycin plus intravenous metronidazole and urgent surgical review.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Commonest intra abdominal anaerobe",
+      "Bacteroides fragilis"
+     ],
+     [
+      "Abscess driver in Bacteroides",
+      "Capsular polysaccharide A"
+     ],
+     [
+      "Foul pus frequency",
+      "Only third to half cases"
+     ],
+     [
+      "C. difficile testing rule",
+      "Unformed stool only, no test cure"
+     ],
+     [
+      "Hand hygiene for spores",
+      "Soap and water, alcohol fails"
+     ],
+     [
+      "Severe C. difficile markers",
+      "WCC over 15,000 or creatinine rising"
+     ],
+     [
+      "Fulminant colitis regimen",
+      "Oral vancomycin plus IV metronidazole"
+     ],
+     [
+      "Lemierre syndrome organism",
+      "Fusobacterium necrophorum, jugular thrombophlebitis"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [

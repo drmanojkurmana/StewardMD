@@ -116,7 +116,7 @@
     injectCSS();
     if (btn._smdDC) { btn._smdDC.onConfirm = opts.onConfirm || function () {}; return btn._smdDC; }  // re-bind callback only
     var idleHTML = opts.idleHTML != null ? opts.idleHTML : btn.innerHTML;
-    var armHTML = opts.armHTML || "⚠️ Confirm — tap again";
+    var armHTML = opts.armHTML || "⚠️ Confirm: tap again";
     var timeout = opts.timeout || 4000;
     var armClass = opts.armClass || "smd-dc-armed";
     var handle = { armed: false, onConfirm: opts.onConfirm || function () {}, timer: null };
@@ -142,7 +142,7 @@
     opts = opts || {};
     return doubleConfirm(btn, {
       idleHTML: opts.idleHTML || "✅ Sign Off in GHIS",
-      armHTML: opts.armHTML || "⚠️ Tap again to Sign Off — final, can’t be undone",
+      armHTML: opts.armHTML || "⚠️ Tap again to Sign Off: final, can’t be undone",
       timeout: opts.timeout || 5000,
       onArm: opts.onArm,
       onConfirm: onConfirm || function () {}

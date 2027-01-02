@@ -3,7 +3,7 @@
  "module": "bio-water-soluble-vitamins",
  "subject": "biochemistry",
  "title": "Water-soluble vitamins: key coenzymes and deficiency syndromes",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "Water-soluble vitamins are mostly **coenzymes** or their precursors. They are not stored in large amounts, so deficiency can appear within weeks when intake falls. The B complex and vitamin C form this group. Learn each vitamin with its active form, its reaction type and its classic deficiency disease.",
@@ -92,6 +92,17 @@
    }
   },
   {
+   "tx": "This smear shows the **megaloblastic** pattern the lesson links to B12 or folate lack. Oversized oval red cells crowd the field beside a **neutrophil** with extra nuclear segments. Both cell lines look oversized because maturation has gone awry. Use the lesson split that B12 lack adds cord and nerve injury while **folate** lack spares the nervous system.",
+   "say": "This smear shows large oval red cells and a neutrophil with extra nuclear segments, the classic megaloblastic picture of B12 or folate deficiency. Use the lesson rule to separate them. B12 deficiency adds spinal cord and nerve damage, while folate deficiency spares the nervous system.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/bio-water-soluble-vitamins-gen1.webp",
+    "alt": "Blood smear shows large oval red cells beside a neutrophil with extra nuclear segments.",
+    "caption": "Megaloblastic smear with oversized cells labeled, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Folate, as **tetrahydrofolate**, carries one-carbon units for thymidylate, purine and methionine synthesis. Methotrexate blocks dihydrofolate reductase, so the body becomes functionally folate deficient. Raw egg white contains avidin, which binds **biotin**, and cooking denatures it. Biotin is a cofactor for carboxylases such as acetyl CoA carboxylase.",
    "say": "Folate, as tetrahydrofolate, carries one-carbon units for thymidylate, purine and methionine synthesis. Methotrexate blocks dihydrofolate reductase, so the body becomes functionally folate deficient. Raw egg white contains avidin, which binds biotin, and cooking denatures it. Biotin is a cofactor for carboxylases such as acetyl CoA carboxylase.",
    "vis": null
@@ -119,6 +130,51 @@
       "Coenzyme A",
       "Fatty acid metabolism, citric acid cycle",
       "Rare; seen mainly in severe malnutrition"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Thiamine pyrophosphate is a coenzyme for pyruvate dehydrogenase, alpha-ketoglutarate dehydrogenase, branched-chain alpha-ketoacid dehydrogenase, and transketolase. Niacin deficiency causes pellagra, characterized by dermatitis in sun-exposed areas (Casal necklace), diarrhoea, dementia, and death. Vitamin B12 deficiency causes subacute combined degeneration of the spinal cord due to impaired methylmalonyl-CoA mutase, presenting with elevated methylmalonic acid and homocysteine. Folate deficiency causes megaloblastic anaemia with normal methylmalonic acid. Giving folate alone in B12 deficiency corrects anaemia but precipitates irreversible neurological damage.",
+   "say": "Thiamine pyrophosphate is a coenzyme for pyruvate dehydrogenase, alpha-ketoglutarate dehydrogenase, branched-chain alpha-ketoacid dehydrogenase, and transketolase. Niacin deficiency causes pellagra, characterized by dermatitis in sun-exposed areas (Casal necklace), diarrhoea, dementia, and death. Vitamin B12 deficiency causes subacute combined degeneration of the spinal cord due to impaired methylmalonyl-CoA mutase, presenting with elevated methylmalonic acid and homocysteine. Folate deficiency causes megaloblastic anaemia with normal methylmalonic acid. Giving folate alone in B12 deficiency corrects anaemia but precipitates irreversible neurological damage.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Thiamine coenzyme role",
+      "Cofactor for PDH, alpha-ketoglutarate dehydrogenase, and red cell transketolase"
+     ],
+     [
+      "Wernicke encephalopathy triad",
+      "Ophthalmoplegia, ataxia, and acute confusion relieved promptly by thiamine"
+     ],
+     [
+      "Pellagra clinical tetrad",
+      "Photosensitive dermatitis Casal necklace, diarrhoea, dementia, and death"
+     ],
+     [
+      "Niacin flushing mechanism",
+      "Prostaglandin-mediated cutaneous vasodilation prevented by pretreatment with aspirin"
+     ],
+     [
+      "B12 deficiency biomarkers",
+      "Elevated methylmalonic acid and elevated serum homocysteine levels"
+     ],
+     [
+      "Folate versus B12 difference",
+      "Normal methylmalonic acid in folate deficiency with elevated homocysteine"
+     ],
+     [
+      "Subacute combined degeneration",
+      "Demyelination of posterior columns and lateral corticospinal tracts from B12 lack"
+     ],
+     [
+      "Folate masking danger",
+      "Folate supplementation corrects megaloblastic anaemia while neurological degeneration progresses"
      ]
     ]
    }

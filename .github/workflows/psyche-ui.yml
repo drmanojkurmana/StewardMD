@@ -1,0 +1,30 @@
+name: Psyche UI
+on:
+  pull_request:
+    branches: [main]
+    paths: ['psyche*', 'psyche/**', 'specialty*', 'home.js', 'swipe-back.js', 'index.html', 'test/run-psyche-ui.mjs', 'test/otos-harness.mjs', '.github/workflows/psyche-ui.yml']
+  push:
+    branches: [main]
+    paths: ['psyche*', 'psyche/**', 'specialty*', 'home.js', 'swipe-back.js', 'index.html', 'test/run-psyche-ui.mjs', 'test/otos-harness.mjs', '.github/workflows/psyche-ui.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CHROME: /usr/bin/google-chrome
+      SHOTS: test-output/psyche
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Psychē in the real app
+        run: node test/run-psyche-ui.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: psyche-screens
+          path: test-output/psyche/*.png
+          if-no-files-found: ignore

@@ -1,6 +1,7 @@
 {
   "id": "dyskeratosis_congenita",
   "name": "Dyskeratosis congenita",
+  "hyTerms": ["telomere maintenance machinery","telomerase enzyme complex","shelterin proteins","accelerated telomere shortening","bone marrow failure","DKC1","TERT","TERC","TINF2","reticulate skin hyperpigmentation","nail dystrophy","oral leukoplakia","aplastic anaemia","myelodysplasia","leukaemia","mucosal squamous cell carcinomas","Pulmonary fibrosis","hepatic disease","Hoyeraal-Hreidarsson syndrome","cerebellar hypoplasia","immunodeficiency","flow-FISH","Fanconi anaemia","haematopoietic stem cell transplantation","reduced-intensity conditioning","danazol","oxymetholone","interstitial lung disease"],
   "aliases": [
     "DKC1",
     "TERT",
@@ -108,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of dyskeratosis congenita."
+    },
+    {
+      "id": "dyskeratosis_congenita-dyskeratosis-congenita-telomere-biology-disorder-tbd-total-management-ash-team-telomere-nccn",
+      "title": "Dyskeratosis Congenita & Telomere Biology Disorder (TBD) Total Management (ASH / Team Telomere / NCCN)",
+      "page": "/kb/pathways/dyskeratosis-congenita-telomere-biology-disorder-tbd-total-management-ash-team-telomere-nccn.html"
     }
   ],
   "tables": [
@@ -468,6 +474,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "dyskeratosis-congenita-fig1",
+      "type": "image",
+      "title": "Classic Mucocutaneous Triad",
+      "src": "v1/kb/media/dyskeratosis-congenita-fig1.webp",
+      "alt": "Composite image showing reticulate skin hyperpigmentation, nail dystrophy, and oral leukoplakia, key clinical features of Dyskeratosis congenita.",
+      "caption": "Classic mucocutaneous triad of Dyskeratosis congenita (DKC). Illustration: StewardMD original.",
+      "ar": 1.8349
     }
   ]
 }

@@ -16,7 +16,8 @@ function stub() {
   return { calls, restore: () => { globalThis.fetch = real; } };
 }
 const kvOf = () => { const m = new Map(); return { m, get: async (k) => (m.has(k) ? m.get(k) : null), put: async (k, v) => { m.set(k, v); } }; };
-const post = (env) => route.onRequest({ request: new Request("https://stewardmd.in/api/retrieve", { method: "POST", headers: { Origin: "https://stewardmd.in", "Content-Type": "application/json" }, body: JSON.stringify({ query: "burning urination" }) }), env }).then((r) => r.json());
+globalThis.__SMD_TEST_TRUST_CF_ACCESS_HEADER = true; // test identity stand-in (cfAccessEmail verifies the Access JWT in production)
+const post = (env) => route.onRequest({ request: new Request("https://stewardmd.in/api/retrieve", { method: "POST", headers: { Origin: "https://stewardmd.in", "Cf-Access-Authenticated-User-Email": "doc@example.com", "Content-Type": "application/json" }, body: JSON.stringify({ query: "burning urination" }) }), env }).then((r) => r.json());
 const VEC = { query: async () => ({ matches: [{ id: "uti", score: 0.8, metadata: { diseaseId: "uti" } }] }) };
 
 test("one question = one Vertex embed call, key in a header, Workers AI never used", async () => {

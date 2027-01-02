@@ -27,7 +27,8 @@ test("a neonatal_status none drug renders the note and register child doses, nev
     if (d.paediatric.length) {
       for (const p of d.paediatric) {
         assert.equal(p.src, "owner-register-2026-10-10", `${d.id}: register source`);
-        assert.ok(h.includes(p.quote), `${d.id}: verbatim child dose shown`);
+        assert.ok(p.text && h.includes(p.text), `${d.id}: own-words child dose shown`);
+        assert.ok(!h.includes(p.quote), `${d.id}: register quote never shown verbatim (licneo)`);
       }
     } else {
       assert.ok(h.includes("No paediatric dose on file."), `${d.id}: says no child dose`);

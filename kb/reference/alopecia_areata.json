@@ -1,6 +1,7 @@
 {
   "id": "alopecia_areata",
   "name": "Alopecia Areata",
+  "hyTerms": ["immune privilege","anagen-phase follicular bulb","Interferon-gamma","JAK-STAT pathway","swarm of bees","exclamation-mark hairs","hair-pull test","totalis","universalis","ophiasis pattern","fine regular pitting","yellow dots","black dots","vitiligo","Intralesional corticosteroids","topical minoxidil","baricitinib","ritlecitinib","diphencyprone","tinea capitis"],
   "aliases": [
     "AA",
     "patchy hair loss",
@@ -56,13 +57,14 @@
     ],
     "references": [
       "Fitzpatrick's Dermatology",
-      "Rook's Textbook of Dermatology"
+      "Rook's Textbook of Dermatology",
+      "FDA approval of deuruxolitinib 8 mg twice daily for severe alopecia areata in adults (Jul 2024); boxed warning shared with other JAK inhibitors"
     ],
     "crossLinks": [],
     "management": [
       "Intralesional corticosteroids are first-line for limited patchy scalp disease, with potent topical corticosteroids as an alternative",
       "Use topical minoxidil as an adjunct to promote regrowth",
-      "For extensive, rapidly progressive or totalis and universalis disease, consider oral JAK inhibitors such as baricitinib or ritlecitinib, which target the interferon-gamma driven JAK-STAT pathway",
+      "For extensive, rapidly progressive or totalis and universalis disease, consider oral JAK inhibitors such as baricitinib, ritlecitinib (from age 12) or deuruxolitinib (adults), which target the interferon-gamma driven JAK-STAT pathway",
       "Consider topical immunotherapy such as diphencyprone for extensive or chronic patchy disease",
       "Screen for and manage associated autoimmune conditions such as thyroid disease and vitiligo",
       "Offer psychological support and camouflage options including wigs and cosmetic measures given the impact on wellbeing",
@@ -107,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of alopecia areata."
+    },
+    {
+      "id": "alopecia_areata-alopecia-areata-total-management-aad-bad-eadv-ace-consensus",
+      "title": "Alopecia Areata Total Management (AAD / BAD / EADV / ACE Consensus)",
+      "page": "/kb/pathways/alopecia-areata-total-management-aad-bad-eadv-ace-consensus.html"
     }
   ],
   "tables": [
@@ -154,11 +161,6 @@
       "id": "c1",
       "label": "Fitzpatrick's Dermatology / Rook's Textbook of Dermatology",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 53-4",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -325,7 +327,7 @@
           "cite": "c1"
         },
         {
-          "parameter": "Oral JAK inhibitors such as baricitinib or ritlecitinib",
+          "parameter": "Oral JAK inhibitors such as baricitinib, ritlecitinib or deuruxolitinib",
           "cells": [
             {
               "text": "Extensive, rapidly progressive, totalis or universalis"
@@ -562,6 +564,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "alopecia-areata-fig1",
+      "type": "image",
+      "title": "Alopecia Areata Follicular Histopathology",
+      "src": "v1/kb/media/alopecia-areata-fig1.webp",
+      "alt": "Cutaway illustration of a hair follicle showing a peribulbar lymphocytic infiltrate and exclamation mark hair, with a dermoscopic inset.",
+      "caption": "Illustration of hair follicle with peribulbar lymphocyte swarm and exclamation mark hair. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

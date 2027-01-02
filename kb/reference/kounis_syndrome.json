@@ -1,0 +1,258 @@
+{
+  "id": "kounis_syndrome",
+  "name": "Kounis syndrome",
+  "hyTerms": [
+    "12-lead ECG, repeated",
+    "Troponin",
+    "Serum tryptase",
+    "Coronary angiography",
+    "Allergy assessment after recovery",
+    "Anaphylaxis without coronary involvement",
+    "Acute coronary syndrome without an allergic trigger",
+    "Adrenaline for anaphylaxis",
+    "H1 and H2 antihistamines with corticosteroid",
+    "Nitrates",
+    "Verapamil or diltiazem",
+    "Fluids",
+    "Oxygen",
+    "Fentanyl if an opioid is needed"
+  ],
+  "aliases": [
+    "allergic acute coronary syndrome",
+    "allergic myocardial infarction",
+    "allergic angina"
+  ],
+  "class": "non_infective",
+  "system": "Cardiovascular / Allergy",
+  "specialty": "Cardiology / Emergency Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Allergy-Associated Acute Coronary Syndromes: Therapeutic Framework for Kounis Syndrome. JACC Case Reports, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Acute coronary syndrome that occurs together with an allergic or other mast-cell reaction",
+      "Type I is spasm in normal coronary arteries (46 percent of a 155-case review), type II occurs on existing atheroma (26 percent) and type III is thrombosis of a coronary stent (14 percent)",
+      "Medicines were the commonest trigger (44 percent), then insect or animal venom (28 percent), contrast medium (10 percent), food (7 percent) and vaccines (6 percent)",
+      "ST elevation was recorded in about two-thirds of reviewed cases",
+      "Both problems need treatment at once: drugs for one can worsen the other",
+      "There are no dedicated guidelines; advice rests mainly on case reports and series"
+    ],
+    "pathophysiology": "Mast cell activation releases histamine and other mediators that can cause coronary spasm, erosion or rupture of a plaque, or thrombosis of a stent. Platelets are activated at the same time. The result ranges from transient angina to infarction.",
+    "additionalDifferentials": [
+      "Anaphylaxis without coronary involvement",
+      "Acute coronary syndrome without an allergic trigger"
+    ],
+    "additionalInvestigations": [
+      "12-lead ECG, repeated: ST elevation or depression, T-wave inversion",
+      "Troponin: Raised when there is myocardial injury",
+      "Serum tryptase: Supports mast cell activation; take within 24 hours",
+      "Coronary angiography: Confirms spasm, plaque rupture or stent thrombosis",
+      "Allergy assessment after recovery: Identifies the trigger"
+    ],
+    "redFlags": [
+      "Chest pain or ECG change during any allergic reaction",
+      "Shock",
+      "Recent coronary stent with an allergic reaction",
+      "Worsening ischaemia after adrenaline or a beta-blocker"
+    ],
+    "prognosis": "In the 2025 review 57.5 percent had a myocardial infarction and 4.4 percent died. Deaths were concentrated in stent thrombosis (type III).",
+    "pitfalls": [
+      "Treating anaphylaxis and never recording an ECG",
+      "Giving beta-blockers, which may leave alpha-mediated spasm unopposed",
+      "Using morphine, codeine or pethidine freely: they can release more histamine",
+      "Continuing aspirin when aspirin was the trigger",
+      "Missing the tryptase window"
+    ],
+    "management": [
+      "Adrenaline for anaphylaxis: Intramuscular route first; keep intravenous use for repeated failure or persistent instability because it can worsen ischaemia",
+      "H1 and H2 antihistamines with corticosteroid: Treat the allergic reaction",
+      "Nitrates: Mainstay for spasm in types I and II when blood pressure allows",
+      "Verapamil or diltiazem: Added for persistent spasm",
+      "Fluids: Needed in anaphylactic shock; watch for pulmonary oedema",
+      "Oxygen: Only when saturation is below 90 percent",
+      "Fentanyl if an opioid is needed: Less mast cell activation than morphine",
+      "Coronary intervention with dual antiplatelet therapy: For type II or III when indicated",
+      "Joint cardiology and allergy follow-up: Trigger avoidance and, where appropriate, an adrenaline autoinjector"
+    ],
+    "references": [
+      "Allergy-Associated Acute Coronary Syndromes: Therapeutic Framework for Kounis Syndrome. JACC Case Reports, 2026. https://pmc.ncbi.nlm.nih.gov/articles/PMC13221886/",
+      "Triggers, Types, and Treatments for Kounis Syndrome: A Systematic Review. Clinics and Practice, 2025. https://pmc.ncbi.nlm.nih.gov/articles/PMC11941540/"
+    ],
+    "crossLinks": [
+      "anaphylaxis",
+      "acs"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Allergy-Associated Acute Coronary Syndromes: Therapeutic Framework for Kounis Syndrome. JACC Case Reports, 2026",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13221886/"
+    },
+    {
+      "id": "c2",
+      "label": "Triggers, Types, and Treatments for Kounis Syndrome: A Systematic Review. Clinics and Practice, 2025",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11941540/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "kounis_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "12-lead ECG, repeated",
+          "cells": [
+            {
+              "text": "ST elevation or depression, T-wave inversion"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Troponin",
+          "cells": [
+            {
+              "text": "Raised when there is myocardial injury"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Serum tryptase",
+          "cells": [
+            {
+              "text": "Supports mast cell activation; take within 24 hours"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Coronary angiography",
+          "cells": [
+            {
+              "text": "Confirms spasm, plaque rupture or stent thrombosis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Allergy assessment after recovery",
+          "cells": [
+            {
+              "text": "Identifies the trigger"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "kounis_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Adrenaline for anaphylaxis",
+          "cells": [
+            {
+              "text": "Intramuscular route first; keep intravenous use for repeated failure or persistent instability because it can worsen ischaemia"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "H1 and H2 antihistamines with corticosteroid",
+          "cells": [
+            {
+              "text": "Treat the allergic reaction"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Nitrates",
+          "cells": [
+            {
+              "text": "Mainstay for spasm in types I and II when blood pressure allows"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Verapamil or diltiazem",
+          "cells": [
+            {
+              "text": "Added for persistent spasm"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Fluids",
+          "cells": [
+            {
+              "text": "Needed in anaphylactic shock; watch for pulmonary oedema"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Oxygen",
+          "cells": [
+            {
+              "text": "Only when saturation is below 90 percent"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Fentanyl if an opioid is needed",
+          "cells": [
+            {
+              "text": "Less mast cell activation than morphine"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Coronary intervention with dual antiplatelet therapy",
+          "cells": [
+            {
+              "text": "For type II or III when indicated"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Joint cardiology and allergy follow-up",
+          "cells": [
+            {
+              "text": "Trigger avoidance and, where appropriate, an adrenaline autoinjector"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

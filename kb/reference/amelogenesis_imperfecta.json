@@ -1,6 +1,7 @@
 {
   "id": "amelogenesis_imperfecta",
   "name": "Amelogenesis imperfecta",
+  "hyTerms": ["ameloblasts","hypoplastic","hypocalcified","hypomature","AMELX","ENAM","MMP20","KLK4","FAM83H","yellow-brown","anterior open bite","dentinogenesis imperfecta","enamel-renal syndrome","nephrocalcinosis","composite build-ups","preformed metal crowns","Molar-incisor hypomineralisation","fluorosis","X-linked","autosomal dominant"],
   "aliases": [
     "AI",
     "hereditary enamel dysplasia",
@@ -107,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of amelogenesis imperfecta."
+    },
+    {
+      "id": "amelogenesis_imperfecta-amelogenesis-imperfecta-total-management-aapd-eapd-rare-dental-consensus",
+      "title": "Amelogenesis Imperfecta Total Management (AAPD / EAPD / Rare Dental Consensus)",
+      "page": "/kb/pathways/amelogenesis-imperfecta-total-management-aapd-eapd-rare-dental-consensus.html"
     }
   ],
   "tables": [
@@ -509,6 +515,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "amelogenesis-imperfecta-fig1",
+      "type": "image",
+      "title": "Amelogenesis Imperfecta Tooth Structure",
+      "src": "v1/kb/media/amelogenesis-imperfecta-fig1.webp",
+      "alt": "Cross-sectional illustration of a molar showing hypoplastic pitted enamel, exposed dentin, normal pulp, and an accompanying dental radiograph.",
+      "caption": "Illustration of hypoplastic pitted enamel, exposed dentin, ameloblasts, and dental radiography. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

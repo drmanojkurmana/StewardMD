@@ -1,6 +1,30 @@
 {
   "id": "orbital_cellulitis",
   "name": "Orbital cellulitis",
+  "hyTerms": [
+    "orbital septum",
+    "paranasal sinuses",
+    "lamina papyracea",
+    "proptosis",
+    "ophthalmoplegia",
+    "pain on eye movement",
+    "relative afferent pupillary defect",
+    "colour vision loss",
+    "ethmoid",
+    "Staphylococcus, Streptococcus, and Haemophilus species",
+    "anaerobes",
+    "contrast CT of the orbit",
+    "subperiosteal or orbital abscess",
+    "intravenous broad-spectrum antibiotics",
+    "functional endoscopic sinus surgery",
+    "cavernous sinus thrombosis",
+    "meningitis",
+    "intracranial abscess",
+    "preseptal cellulitis",
+    "orbital decompression",
+    "Blood cultures",
+    "MRSA"
+  ],
   "aliases": [
     "postseptal cellulitis",
     "post-septal cellulitis",
@@ -40,7 +64,7 @@
       "Ophthalmology and ENT review; consider MRI if intracranial extension is suspected"
     ],
     "redFlags": [
-      "Emergency — threatens vision (optic nerve compression) and life (cavernous sinus thrombosis, meningitis, intracranial abscess)",
+      "Emergency: threatens vision (optic nerve compression) and life (cavernous sinus thrombosis, meningitis, intracranial abscess)",
       "Reduced acuity, impaired colour vision, or a relative afferent pupillary defect indicate imminent optic nerve damage",
       "Restricted or painful eye movements and proptosis distinguishing it from benign preseptal cellulitis",
       "Bilateral involvement, drowsiness, or cranial nerve palsies suggesting cavernous sinus or intracranial spread"
@@ -104,6 +128,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of orbital cellulitis."
+    },
+    {
+      "id": "orbital_cellulitis-orbital-cellulitis-postseptal-infection-total-management-aao-idsa-chandler-classification",
+      "title": "Orbital Cellulitis (Postseptal Infection) Total Management (AAO / IDSA / Chandler Classification)",
+      "page": "/kb/pathways/orbital-cellulitis-postseptal-infection-total-management-aao-idsa-chandler-classification.html"
     }
   ],
   "tables": [
@@ -465,6 +494,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "orbital-cellulitis-fig1",
+      "type": "image",
+      "title": "Orbital Cellulitis Overview",
+      "src": "v1/kb/media/orbital-cellulitis-fig1.webp",
+      "alt": "Axial orbit with infected ethmoid sinus spreading past septum, Chandler stages with CT, red chemotic eye, drug boxes.",
+      "caption": "Orbital anatomy, Chandler stages, eye signs, and antibiotic boxes. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

@@ -1,6 +1,7 @@
 {
   "id": "mononeuritis_multiplex",
   "name": "Mononeuritis multiplex",
+  "hyTerms": ["vasa nervorum","nerve ischaemia","axonal loss","sural nerve","Nerve conduction studies","electromyography","length-dependent symmetrical neuropathy","polyarteritis nodosa","granulomatosis with polyangiitis","eosinophilic granulomatosis with polyangiitis","hereditary neuropathy with pressure palsies","Cryoglobulinaemia","Diabetes mellitus","diabetic amyotrophy","leprosy","weight loss","arthralgia","renal impairment","pulmonary haemorrhage","gut ischaemia","ESR, CRP, ANCA, ANA","cyclophosphamide","rituximab","intravenous immunoglobulin","gabapentinoids","tricyclic antidepressants","foot-drop splint"],
   "aliases": [
     "mononeuropathy multiplex",
     "multiple mononeuropathy",
@@ -107,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of mononeuritis multiplex."
+    },
+    {
+      "id": "mononeuritis_multiplex-mononeuritis-multiplex-vasculitic-neuropathy-total-management-pns-eular-aan-nlep-india",
+      "title": "Mononeuritis Multiplex (Vasculitic Neuropathy) Total Management (PNS / EULAR / AAN / NLEP India)",
+      "page": "/kb/pathways/mononeuritis-multiplex-vasculitic-neuropathy-total-management-pns-eular-aan-nlep-india.html"
     }
   ],
   "tables": [
@@ -438,6 +444,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "mononeuritis-multiplex-fig1",
+      "type": "image",
+      "title": "Mononeuritis Multiplex Pathophysiology and Manifestations",
+      "src": "v1/kb/media/mononeuritis-multiplex-fig1.webp",
+      "alt": "Cutaway diagram of peripheral nerve trunk showing epineurial vasculitis, thrombotic vessel occlusion, and Wallerian degeneration, alongside illustrations of radial-nerve wrist drop and peroneal-nerve foot drop.",
+      "caption": "Nerve section and diagrams showing vasa nervorum vasculitis, wrist drop, and foot drop. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

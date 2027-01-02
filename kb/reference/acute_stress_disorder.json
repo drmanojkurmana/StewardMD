@@ -1,6 +1,7 @@
 {
   "id": "acute_stress_disorder",
   "name": "Acute stress disorder",
+  "hyTerms": ["amygdala-driven threat processing","disturbed hypothalamic-pituitary-adrenal axis","noradrenergic activity","dissociative symptoms","three days up to one month","flashbacks","post-traumatic stress disorder","depersonalisation","derealisation","Trauma-focused cognitive behavioural therapy","single-session psychological debriefing","benzodiazepines","suicide risk assessment","psychological first aid","Adjustment disorder","Panic disorder","Major depressive episode","Traumatic brain injury","Brief psychotic disorder","hyperarousal"],
   "aliases": [
     "ASD",
     "acute stress reaction"
@@ -107,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of acute stress disorder."
+    },
+    {
+      "id": "acute_stress_disorder-acute-stress-disorder-asd-total-management-nice-ng116-va-dod-2023-apa",
+      "title": "Acute Stress Disorder (ASD) Total Management (NICE NG116 / VA-DoD 2023 / APA)",
+      "page": "/kb/pathways/acute-stress-disorder-asd-total-management-nice-ng116-va-dod-2023-apa.html"
     }
   ],
   "tables": [
@@ -488,6 +494,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "acute-stress-disorder-fig1",
+      "type": "image",
+      "title": "Acute Stress Disorder Neurocircuitry",
+      "src": "v1/kb/media/acute-stress-disorder-fig1.webp",
+      "alt": "Sagittal medical illustration of the brain showing hyperactive amygdala signaling to the hypothalamus and locus coeruleus alongside prefrontal cortex and hippocampal involvement in acute stress disorder.",
+      "caption": "Sagittal brain diagram illustrating amygdala hyperactivity, prefrontal modulation, and locus coeruleus signaling. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

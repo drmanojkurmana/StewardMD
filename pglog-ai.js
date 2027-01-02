@@ -149,7 +149,7 @@
       "Write a short progress summary for an Indian PG medical resident's NMC logbook. Two short " +
       "paragraphs, plain professional English, no bullet points, no emoji, no praise.\n\n" +
       "USE ONLY THESE FACTS. Do not add a requirement, a number or a regulation that is not here. " +
-      "Do not say the resident is compliant, eligible, or on track for the examination — that is not " +
+      "Do not say the resident is compliant, eligible, or on track for the examination: that is not " +
       "yours to say.\n\n" + JSON.stringify(facts);
     return ask(prompt, { maxTokens: 400 }).then(function (t) { return { text: t, advisory: true, label: LABEL }; });
   }

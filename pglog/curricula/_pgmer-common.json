@@ -2,19 +2,19 @@
   "id": "_pgmer-common",
   "kindOfPack": "regulation",
   "programmeType": "PG",
-  "label": "PGMER-2023 — requirements that apply to every PG student",
+  "label": "PGMER-2023: requirements that apply to every PG student",
   "version": "2026-08-27",
   "appliesTo": "All broad-specialty and super-specialty PG students (MD / MS / DM / M.Ch / PG Diploma), irrespective of specialty.",
   "source": {
     "title": "Post-Graduate Medical Education Regulations, 2023 (PGMER-23)",
-    "publisher": "National Medical Commission — Post-Graduate Medical Education Board",
+    "publisher": "National Medical Commission: Post-Graduate Medical Education Board",
     "fileNo": "N-P016(11)/2/2023-PGMEB-NMC",
-    "gazette": "THE GAZETTE OF INDIA : EXTRAORDINARY, PART III — SEC. 4 · CG-DL-E-03012024-251108 · New Delhi, the 29th December, 2023",
+    "gazette": "THE GAZETTE OF INDIA : EXTRAORDINARY, PART III; SEC. 4 · CG-DL-E-03012024-251108 · New Delhi, the 29th December, 2023",
     "url": "https://www.nmc.org.in/MCIRest/open/getDocument?path=/Documents/Public/Portal/LatestNews/PGMER%202023.pdf",
     "retrieved": "2026-08-27",
     "note": "RE-CITED 2026-08-27 against the PUBLISHED GAZETTE. Every clause number in this file was previously taken from the pre-publication draft (LatestNews/MER.pdf, headed \"[To be published in the Gazette of India...]\"), whose numbering and some of whose wording differ. See NMC_PG_LOGBOOK_REQUIREMENTS.md section 16."
   },
-  "readMe": "Every requirement here quotes its clause. Nothing in this file is inferred. Where the regulation mandates an activity without giving a number, target is null and the module COUNTS rather than showing a denominator — see NMC_PG_LOGBOOK_REQUIREMENTS.md.",
+  "readMe": "Every requirement here quotes its clause. Nothing in this file is inferred. Where the regulation mandates an activity without giving a number, target is null and the module COUNTS rather than showing a denominator: see NMC_PG_LOGBOOK_REQUIREMENTS.md.",
   "requirements": [
     {
       "id": "pgmer_elogbook_weekly",
@@ -198,7 +198,7 @@
     {
       "id": "pgmer_cert_research_methodology",
       "kind": "certification",
-      "label": "Course in Research Methodology (online) — first year",
+      "label": "Course in Research Methodology (online): first year",
       "target": 1,
       "per": "course",
       "dueByMonths": 12,
@@ -214,7 +214,7 @@
     {
       "id": "pgmer_cert_ethics",
       "kind": "certification",
-      "label": "Course in Ethics incl. Good Clinical Practices / Good Laboratory Practices — first year",
+      "label": "Course in Ethics incl. Good Clinical Practices / Good Laboratory Practices: first year",
       "target": 1,
       "per": "course",
       "dueByMonths": 12,
@@ -230,7 +230,7 @@
     {
       "id": "pgmer_cert_bcls_acls",
       "kind": "certification",
-      "label": "Basic + Advanced Cardiac Life Support (BCLS / ACLS) — first year",
+      "label": "Basic + Advanced Cardiac Life Support (BCLS / ACLS): first year",
       "target": 1,
       "per": "course",
       "dueByMonths": 12,
@@ -246,7 +246,7 @@
     {
       "id": "pgmer_drp",
       "kind": "rotation",
-      "label": "District Residency Programme — 3 months, in the 3rd, 4th or 5th semester",
+      "label": "District Residency Programme: 3 months, in the 3rd, 4th or 5th semester",
       "target": 3,
       "unit": "months",
       "per": "course",
@@ -264,7 +264,7 @@
     {
       "id": "pgmer_thesis",
       "kind": "research",
-      "label": "Thesis — written, submitted and accepted",
+      "label": "Thesis: written, submitted and accepted",
       "target": 1,
       "per": "course",
       "mandatoryForExam": true,
@@ -306,7 +306,7 @@
     {
       "id": "pgmer_leave_paid",
       "kind": "attendance",
-      "label": "Paid leave entitlement — minimum 20 days per year",
+      "label": "Paid leave entitlement: minimum 20 days per year",
       "target": 20,
       "unit": "days",
       "per": "year",
@@ -318,7 +318,7 @@
     {
       "id": "pgmer_leave_academic",
       "kind": "attendance",
-      "label": "Academic paid leave entitlement — 5 days per year",
+      "label": "Academic paid leave entitlement: 5 days per year",
       "target": 5,
       "unit": "days",
       "per": "year",
@@ -326,12 +326,12 @@
       "source": "nmc_regulation",
       "clause": "5.5(e)",
       "quote": "In addition to 20 days' paid leave, the candidates will be allowed academic paid leave of 5 days per year.",
-      "note": "PGMEB FAQ 10.04.2024 Q1 settles that this leave is counted as duty — see pgmer_faq_academic_leave_duty."
+      "note": "PGMEB FAQ 10.04.2024 Q1 settles that this leave is counted as duty: see pgmer_faq_academic_leave_duty."
     },
     {
       "id": "pgmer_faq_digital_logbook",
       "kind": "meta",
-      "label": "Log book maintained digitally — PG students from the 2023-24 batch",
+      "label": "Log book maintained digitally: PG students from the 2023-24 batch",
       "target": 1,
       "per": "course",
       "source": "nmc_faq",
@@ -342,7 +342,7 @@
     {
       "id": "pgmer_faq_ethics_cls_applicability",
       "kind": "certification",
-      "label": "Ethics and Cardiac Life Support courses — students admitted from 2021 onwards",
+      "label": "Ethics and Cardiac Life Support courses: students admitted from 2021 onwards",
       "target": 1,
       "per": "course",
       "source": "nmc_faq",
@@ -354,7 +354,7 @@
     {
       "id": "pgmer_faq_drp_sites",
       "kind": "rotation",
-      "label": "District Residency — where a resident may and may not be posted",
+      "label": "District Residency: where a resident may and may not be posted",
       "target": null,
       "per": "course",
       "source": "nmc_faq",
@@ -391,7 +391,7 @@
     {
       "id": "pgmsr_operative_exposure",
       "kind": "procedure",
-      "label": "Operation Theatre training — at least two full days a week (surgical departments)",
+      "label": "Operation Theatre training: at least two full days a week (surgical departments)",
       "target": 2,
       "per": "week",
       "appliesToDegrees": [

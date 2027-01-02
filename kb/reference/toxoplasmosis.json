@@ -1,6 +1,7 @@
 {
   "id": "toxoplasmosis",
   "name": "Toxoplasmosis",
+  "hyTerms": ["Toxoplasma gondii","tachyzoites","bradyzoites","tissue cysts","oocysts","sporozoites","parasitophorous vacuole","CD8+ cytotoxic T lymphocytes","IFN-gamma","IL-12-driven TH1 response","definitive host","cervical lymphadenopathy","reactivation encephalitis","CD4+ T-cell count falls below 100/microL","multiple ring-enhancing lesions","basal ganglia and corticomedullary junction","posterior uveitis","chorioretinitis","transplacental passage","hydrocephalus","microcephaly","pyrimethamine and sulfadiazine","folinic acid","spiramycin","co-trimoxazole","Sabin-Feldman dye test","IgG avidity testing","Goldmann-Witmer coefficient","primary CNS lymphoma","Pneumocystis pneumonia"],
   "system": "Infectious Diseases",
   "class": "infective",
   "chapter": 235,
@@ -136,6 +137,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of toxoplasmosis."
+    },
+    {
+      "id": "toxoplasmosis-toxoplasmosis-total-management-nih-cdc-idsa-hiv-oi-acog-naco-india",
+      "title": "Toxoplasmosis Total Management (NIH/CDC/IDSA HIV OI / ACOG / NACO India)",
+      "page": "/kb/pathways/toxoplasmosis-total-management-nih-cdc-idsa-hiv-oi-acog-naco-india.html"
     }
   ],
   "tables": [
@@ -189,11 +195,6 @@
       "label": "CDC, Clinical Care of Toxoplasmosis",
       "kind": "web",
       "url": "https://www.cdc.gov/toxoplasmosis/hcp/clinical-care/index.html"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 189-13",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -702,6 +703,26 @@
           "label": "No"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "toxoplasmosis-fig1",
+      "type": "image",
+      "title": "Toxoplasmosis Life Cycle and Manifestations",
+      "src": "v1/kb/media/toxoplasmosis-fig1.webp",
+      "alt": "Diagram of parasite transmission via cat feces and undercooked meat, axial brain MRI showing ring-enhancing basal ganglia lesions, and congenital triad of chorioretinitis, hydrocephalus, and intracranial calcifications.",
+      "caption": "Illustration of Toxoplasma transmission, cerebral lesions on MRI, and congenital triad. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "toxoplasmosis-fig2",
+      "type": "image",
+      "title": "Toxoplasmosis Cycle and Lesions",
+      "src": "v1/kb/media/toxoplasmosis-fig2.webp",
+      "alt": "Cat cattle transmission cycle, infant brain and eye lesions, MRI abscesses and drug pathway.",
+      "caption": "Transmission cycle, congenital findings, fundus and MRI plus drug targets. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

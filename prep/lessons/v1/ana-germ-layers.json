@@ -3,7 +3,7 @@
  "module": "ana-germ-layers",
  "subject": "anatomy",
  "title": "Bilaminar and trilaminar disc, gastrulation and neurulation",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "The embryo starts as a **bilaminar disc** in the second week. It has two layers, the **epiblast** and the **hypoblast**. The epiblast is the source of all three germ layers. The hypoblast contributes mainly to extraembryonic tissue and the prochordal plate.",
@@ -106,6 +106,17 @@
    }
   },
   {
+   "tx": "The three panels trace **neurulation** from a flat **neural plate** with raised folds, through a deepening groove, to a closed round **neural tube** beneath the surface. The notochord sits below as the inducer while neural crest cells gather at the fold edges and then migrate away. The lesson times closure to the fourth week, with failed anterior closure causing anencephaly and failed posterior closure causing rachischisis.",
+   "say": "This diagram shows neurulation in three stages. First the neural plate dimples between raised folds above the notochord. Then the folds rise around a groove with neural crest cells at their tips. Finally the folds meet to form a closed neural tube covered by surface ectoderm while crest cells migrate outward. The lesson teaches that the notochord induces this folding and that closure spreads from the middle, with the anterior pore closing around day 25 and the posterior pore around day 28.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/ana-germ-layers-gen1.webp",
+    "alt": "The three panel diagram shows the neural plate folding through a groove into a closed neural tube above the notochord.",
+    "caption": "Neural plate folding into a groove then a closed tube, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "**Neural crest** cells give rise to many structures. These include dorsal root and autonomic ganglia, the **adrenal medulla**, melanocytes, Schwann cells, odontoblasts, and parafollicular C cells. The adrenal cortex, enamel and the thoracic duct are not neural crest derived. Defective crest migration causes Hirschsprung disease, albinism and some neurocristopathies.",
    "say": "Neural crest cells give rise to many structures. These include dorsal root and autonomic ganglia, the adrenal medulla, melanocytes, Schwann cells, odontoblasts, and parafollicular C cells. The adrenal cortex, enamel and the thoracic duct are not neural crest derived. Defective crest migration causes Hirschsprung disease, albinism and some neurocristopathies.",
    "vis": {
@@ -130,6 +141,47 @@
      [
       "Not neural crest",
       "Enamel (surface ectoderm)"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Gastrulation establishes the trilaminar embryonic disc through the primitive streak, with all three germ layers deriving from epiblast cells. Notochord induces overlying surface ectoderm to thicken into the neural plate. Notochord adult remnant is the nucleus pulposus of intervertebral discs. Neural crest cells give rise to Schwann cells, melanocytes, dorsal root and autonomic ganglia, adrenal chromaffin cells, and branchial arch bones and cartilages.",
+   "say": "High-yield for the exam. Gastrulation establishes the trilaminar embryonic disc through the primitive streak, with all three germ layers deriving from epiblast cells. Notochord induces overlying surface ectoderm to thicken into the neural plate. Notochord adult remnant is the nucleus pulposus of intervertebral discs. Neural crest cells give rise to Schwann cells, melanocytes, dorsal root and autonomic ganglia, adrenal chromaffin cells, and branchial arch bones and cartilages.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Source of all three germ layers",
+      "Epiblast migrating through primitive streak"
+     ],
+     [
+      "Notochord adult anatomical remnant",
+      "Nucleus pulposus of intervertebral disc"
+     ],
+     [
+      "Gastrulation embryonic timeline",
+      "Occurs during third week of embryonic development"
+     ],
+     [
+      "Neural crest PNS derivatives",
+      "Dorsal root ganglia and sympathetic chain ganglia"
+     ],
+     [
+      "Neural crest endocrine derivative",
+      "Chromaffin cells of adrenal medulla"
+     ],
+     [
+      "Neural crest glial derivative",
+      "Schwann cells and arachnoid pia leptomeninges"
+     ],
+     [
+      "Primitive streak remnant tumour",
+      "Sacrococcygeal teratoma with multiple tissue types"
      ]
     ]
    }

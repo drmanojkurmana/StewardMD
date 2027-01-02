@@ -1,6 +1,7 @@
 {
   "id": "chagas_trypanosomiasis",
   "name": "Trypanosomiasis (Chagas & Sleeping Sickness)",
+  "hyTerms": ["trypomastigotes","amastigotes","Romaña sign","chagoma","indeterminate form","apical aneurysm","Winterbottom sign","Mott (morular) cells","variant surface glycoprotein","apolipoprotein L-1","tsetse fly","Glossina","card agglutination test","T. b. gambiense","T. b. rhodesiense","T. cruzi","achalasia","Hirschsprung's disease","Strout method","anti-T. cruzi IgG","right bundle branch block","left anterior fascicular block","fexinidazole","pentamidine","nifurtimox-eflornithine","suramin","melarsoprol","benznidazole","CSF leukocytes >5/uL","daytime somnolence"],
   "system": "Infectious Diseases",
   "class": "infective",
   "chapter": 234,
@@ -145,6 +146,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of trypanosomiasis (chagas & sleeping sickness)."
+    },
+    {
+      "id": "chagas_trypanosomiasis-chagas-disease-sleeping-sickness-hat-total-management-who-2024-cdc-paho",
+      "title": "Chagas Disease & Sleeping Sickness (HAT) Total Management (WHO 2024 / CDC / PAHO)",
+      "page": "/kb/pathways/chagas-disease-sleeping-sickness-hat-total-management-who-2024-cdc-paho.html"
     }
   ],
   "tables": [
@@ -198,16 +204,6 @@
       "label": "CDC, Clinical Care of Chagas Disease, 2024",
       "url": "https://www.cdc.gov/chagas/hcp/clinical-care/index.html",
       "kind": "web"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 213-1",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c4",
-      "label": "Tables PDF, Table 213-2",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -472,7 +468,7 @@
               "text": "Gambiense HAT stage I (normal CSF)"
             },
             {
-              "text": "Per Tables PDF"
+              "text": "Per Harrison tables"
             }
           ],
           "cite": "c4"
@@ -484,7 +480,7 @@
               "text": "Gambiense HAT stage II (abnormal CSF)"
             },
             {
-              "text": "Per Tables PDF"
+              "text": "Per Harrison tables"
             }
           ],
           "cite": "c4"
@@ -496,7 +492,7 @@
               "text": "Rhodesiense HAT stage I"
             },
             {
-              "text": "Per Tables PDF"
+              "text": "Per Harrison tables"
             }
           ],
           "cite": "c4"
@@ -508,7 +504,7 @@
               "text": "Rhodesiense HAT stage II"
             },
             {
-              "text": "Per Tables PDF"
+              "text": "Per Harrison tables"
             }
           ],
           "cite": "c4"
@@ -526,7 +522,7 @@
           "cite": "c1"
         }
       ],
-      "footnote": "Tables PDF HAT regimens predate newer oral options; check current WHO guidance. Benznidazole and nifurtimox side effects rise with age."
+      "footnote": "Harrison tables HAT regimens predate newer oral options; check current WHO guidance. Benznidazole and nifurtimox side effects rise with age."
     }
   ],
   "flowcharts": [
@@ -665,11 +661,20 @@
     {
       "id": "chagas-trypanosomiasis-fig1",
       "type": "image",
-      "title": "Chagas & HAT Clinical Signs",
+      "title": "Unilateral periorbital edema (Romaña's sign)",
       "src": "v1/kb/media/chagas-trypanosomiasis-fig1.webp",
-      "alt": "Split image showing Romaña sign (unilateral eyelid swelling) and a trypanosomal chancre (skin lesion), key initial clinical manifestations of Chagas disease and African trypanosomiasis, respectively.",
-      "caption": "Distinct initial clinical signs: Romaña sign (Chagas) and trypanosomal chancre (HAT). Image: Extracted from the article: \"Louis-Alexandre Romaña has granted permis, CC BY 4.0, Wikimedia Commons.",
+      "alt": "Clinical photograph of a child's face with an inset showing severe unilateral periorbital edema, characteristic of Romaña's sign.",
+      "caption": "Clinical photograph showing unilateral periorbital edema, consistent with Romaña's sign. Image: Extracted from the article: \"Louis-Alexandre Romaña has granted permis, CC BY 4.0, Wikimedia Commons.",
       "ar": 1.115
+    },
+    {
+      "id": "chagas-trypanosomiasis-fig2",
+      "type": "image",
+      "title": "Chagas Disease Complications",
+      "src": "v1/kb/media/chagas-trypanosomiasis-fig2.webp",
+      "alt": "Infographic showing triatomine vector with Romana sign, dilated cardiomyopathy heart section, megaoesophagus, megacolon, and drug boxes",
+      "caption": "Vector transmission diagram, cardiac and gastrointestinal complication illustrations, treatment boxes. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

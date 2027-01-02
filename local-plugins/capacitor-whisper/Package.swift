@@ -37,11 +37,15 @@ let package = Package(
             checksum: "8c3ecbe73f48b0cb9318fc3058264f951ab336fd530e82c4ccdd2298d1311a4c"
         ),
         .target(
+            name: "WhisperObjC",
+            path: "ios/Sources/WhisperObjC"),
+        .target(
             name: "WhisperPlugin",
             dependencies: [
                 .product(name: "Capacitor", package: "capacitor-swift-pm"),
                 .product(name: "Cordova", package: "capacitor-swift-pm"),
-                "WhisperFramework"
+                "WhisperFramework",
+                "WhisperObjC"
             ],
             path: "ios/Sources/WhisperPlugin")
     ]

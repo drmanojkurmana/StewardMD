@@ -1,6 +1,7 @@
 {
   "id": "acoustic_neuroma",
   "name": "Acoustic neuroma",
+  "hyTerms": ["vestibular nerve","internal auditory canal","cerebellopontine angle","sensorineural hearing loss","tinnitus","neurofibromatosis type 2","vestibular schwannoma","Speech discrimination","retrocochlear","corneal reflex","internal auditory meatus","stereotactic radiosurgery","microsurgical excision","Pure tone and speech audiometry","Auditory brainstem response","Meniere disease","gamma knife","translabyrinthine","retrosigmoid","middle-fossa","bevacizumab"],
   "aliases": [
     "vestibular schwannoma",
     "acoustic schwannoma",
@@ -108,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of acoustic neuroma."
+    },
+    {
+      "id": "acoustic_neuroma-acoustic-neuroma-vestibular-schwannoma-total-management-cns-eano-2020",
+      "title": "Acoustic Neuroma (Vestibular Schwannoma) Total Management (CNS / EANO 2020)",
+      "page": "/kb/pathways/acoustic-neuroma-vestibular-schwannoma-total-management-cns-eano-2020.html"
     }
   ],
   "tables": [
@@ -155,11 +161,6 @@
       "id": "c1",
       "label": "Dhingra, Diseases of Ear, Nose and Throat",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 21-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -446,7 +447,7 @@
           "cite": "c2"
         }
       ],
-      "footnote": "The source prints footnote markers a and b but no footnote text."
+      "footnote": "The reference prints footnote markers a and b but no footnote text."
     }
   ],
   "flowcharts": [
@@ -579,6 +580,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "acoustic-neuroma-fig1",
+      "type": "image",
+      "title": "Acoustic Neuroma Anatomy and Histology",
+      "src": "v1/kb/media/acoustic-neuroma-fig1.webp",
+      "alt": "Anatomical illustration showing a vestibular schwannoma occupying the internal auditory canal and cerebellopontine angle, with an inset of Antoni A tissue and Verocay bodies.",
+      "caption": "Illustration of cerebellopontine angle vestibular schwannoma and histological Verocay bodies. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

@@ -70,10 +70,12 @@ test("T58: a tutor turn is never replaced by a passage or given a Source line; a
   assert.match(r.text, /ankle swelling\?/);
   assert.doesNotMatch(r.text, /40 mg/, "an unsupported dose is removed even in teaching mode");
   assert.equal(r.checked, true);
-  // The ordinary (non-persona) path still falls back as before.
+  // The ordinary path no longer swaps in a passage (owner 2026-11-30, one answer): MaiK's own answer, labelled.
   const plain = engine({ book: BOOK, text: "- Warfarin is the drug of choice." });
   const rp = await plain.L.answer({ question: "treatment of hypertension" }, { pack: "maik-lite" }, null);
-  assert.match(rp.text, /reference passage on this topic instead/);
+  assert.equal(plain.calls.generate.length, 1);
+  assert.match(rp.text, /^From MaiK's own knowledge \(not in the StewardMD Knowledge Base\):/);
+  assert.doesNotMatch(rp.text, /reference passage on this topic instead/);
 });
 
 // ── T23: Balanced follows the evidence; curated disease grounding joins it ──
@@ -133,7 +135,7 @@ test("T27: default pin is MaiK Lite; Neural, Horizon, Swift, Max and Max 2 are l
   const M = require("../maik-models.js");
   assert.equal(M.activePack(), "maik-lite");
   const labs = Object.keys(M.PACKS).filter((id) => M.PACKS[id].labs).sort();
-  assert.deepEqual(labs, ["bonsai-27b", "bonsai-8b", "maik-horizon", "maik-neural", "mimo-cortex-9b"]);
+  assert.deepEqual(labs, ["bonsai-27b", "bonsai-8b", "maik-clinical-2", "maik-horizon", "maik-neural", "mimo-cortex-9b"]);
   for (const id of labs) assert.ok(M.PACKS[id].files.length, id + " is still downloadable");
   const ENG = readFileSync(new URL("../maik-engine.js", import.meta.url), "utf8");
   assert.match(ENG, /var PACK_ID = "maik-lite";/);

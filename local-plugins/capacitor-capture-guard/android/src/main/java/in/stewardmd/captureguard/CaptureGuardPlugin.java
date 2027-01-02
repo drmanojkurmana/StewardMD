@@ -1,7 +1,9 @@
 package in.stewardmd.captureguard;
 
 import android.app.Activity;
+import android.os.Build;
 import android.view.WindowManager;
+import java.util.concurrent.Executors;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
@@ -16,14 +18,18 @@ import com.getcapacitor.annotation.CapacitorPlugin;
  * screen; capture-guard.js turns it off again as soon as none is, so the rest of the app stays
  * screenshot-able. The state is re-applied on activity start in case the window was recreated.
  *
- * No Android 14 Activity.ScreenCaptureCallback: per the Android docs it is not invoked while
- * FLAG_SECURE is set, and the notice is only wanted while an image (so FLAG_SECURE) is on screen,
- * so it could never fire usefully. Exposed to JS as `Capacitor.Plugins.CaptureGuard`.
+ * Daily allowance (owner 2026-12-23): 20 screenshots/day in PrepNucleus, 10/day in other
+ * modules, admin-granted permission can raise/remove it. capture-guard.js keeps FLAG_SECURE
+ * OFF while allowance remains and turns it ON once used up. Android 14+ ScreenCaptureCallback
+ * reports each allowed screenshot as a `screenshot` event so JS can count it (it is not invoked
+ * while FLAG_SECURE is set, which is exactly the blocked state). Older Android cannot report;
+ * JS then relies on server counts synced at open. Exposed as `Capacitor.Plugins.CaptureGuard`.
  */
 @CapacitorPlugin(name = "CaptureGuard")
 public class CaptureGuardPlugin extends Plugin {
 
     private volatile boolean secure = false;
+    private Activity.ScreenCaptureCallback captureCallback;
 
     @PluginMethod
     public void getState(PluginCall call) {
@@ -48,6 +54,34 @@ public class CaptureGuardPlugin extends Plugin {
     protected void handleOnStart() {
         super.handleOnStart();
         if (secure) applySecure();
+        registerCaptureCallback();
+    }
+
+    @Override
+    protected void handleOnStop() {
+        unregisterCaptureCallback();
+        super.handleOnStop();
+    }
+
+    private void registerCaptureCallback() {
+        if (Build.VERSION.SDK_INT < 34 || captureCallback != null) return;
+        final Activity activity = getActivity();
+        if (activity == null) return;
+        captureCallback = () -> notifyListeners("screenshot", new JSObject());
+        try {
+            activity.registerScreenCaptureCallback(Executors.newSingleThreadExecutor(), captureCallback);
+        } catch (Exception e) {
+            captureCallback = null;
+        }
+    }
+
+    private void unregisterCaptureCallback() {
+        if (Build.VERSION.SDK_INT < 34 || captureCallback == null) return;
+        final Activity activity = getActivity();
+        if (activity != null) {
+            try { activity.unregisterScreenCaptureCallback(captureCallback); } catch (Exception ignored) {}
+        }
+        captureCallback = null;
     }
 
     private void applySecure() {

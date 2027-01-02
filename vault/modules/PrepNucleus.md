@@ -4,13 +4,15 @@ Exam question bank for NEET-PG / INI-CET, NEET-SS, USMLE and FMGE (FMGE = the MB
 SS Medicine groups, laid out as exam tabs, a subject grid, sections with numbered modules, practice with
 explanations, timed tests with a question grid, bookmarks, a custom module, subject search and offline downloads.
 FSRS-6 spaced review through `specialty-core.js`. Students can also turn their own PDF or notes into a deck
-(Layer C). Plan: [[plans/PrepNucleus]] (revision 8) and [[plans/PrepNucleus-LayerC]].
+(Layer C). Plan: [[plans/PrepNucleus]] (revision 8) and [[plans/PrepNucleus-LayerC]]. Competitor audit and 10x plan:
+[[plans/prep-competitor-audit-2026-12-12]].
 
 - **Entry points:** Home tile `prep` (flag-gated) · `PREP.open()` · `PREP.open({ subject })`
-- **Flag + default:** `smd_prep`, default **OFF**. `localStorage.smd_prep = "1"` or `?prep=1` turns it on; `"0"`
-  or `?prep=0` off. The same rule lives in `prep-loader.js` (`enabled`) and `home.js` (`eligible`).
-- **Arena flag:** `smd_prep_arena`, default **OFF** (needs `smd_prep` too). `localStorage.smd_prep_arena = "1"` or
-  `?arena=1` shows the Compete section; `"0"` or `?arena=0` hides it. Rule in `prep-arena.js` (`enabled`).
+- **Flag + default:** `smd_prep`, default **ON** (owner 2026-10-06; `prep-loader.js` `enabled`). `"0"` or `?prep=0`
+  turns it off; `?prep=1` on. The same rule lives in `prep-loader.js` (`enabled`) and `home.js` (`eligible`).
+- **Arena flag:** `smd_prep_arena`, default **ON** (needs `smd_prep` too; joining still needs consent,
+  `smd_prep_arena_in`). `?arena=1` shows the Compete section; `"0"` or `?arena=0` hides it. Rule in `prep-arena.js` (`enabled`).
+- **Study Studio flag:** `smd_study`, default **OFF** (needs `smd_prep`), `?study=1`; PDF library, viewer and pen. See [[Study Studio]].
 - **Status (2026-10-06):** bank v1 (147,310 questions, Gemini-mapped, key-screened: about 16.6k disputed keys flagged)
   uploaded to R2 `stewardmd-offline/prep-bank/`; Phase 0 passed (98% seeded-key catch, temperatures set; billing
   reconciliation pending); Layer B pilot run; full fill and phone tests pending. Doctor grading deferred by the owner
@@ -38,7 +40,10 @@ FSRS-6 spaced review through `specialty-core.js`. Students can also turn their o
   pattern (`MOCKS`: NEET-PG +4/-1, INI-CET +1/-1/3, NEET-SS +4/-1, USMLE block, FMGE +1/0 in parts of 150) with per-subject analysis.
 - Offline teacher: `prep-teacher.js` ("Why is B wrong? Ask MaiK offline", native with a downloaded pack only;
   answers checked for numbers and drug names against the grounding, else the stored explanation).
-- Edge: `start_mcq` in `edge-router.js` opens `PREP.open({ query, n, mode })` ([[StewardMD Edge]]).
+- Edge: `start_mcq` in `edge-router.js` opens `PREP.open({ query, n, mode })` ([[StewardMD Edge]]). MaiK closes its sheet
+  first (it sits above PrepNucleus), and "create 10 MCQs" with no topic uses the chat's topic. `findModule` (2026-12-19) reads
+  US and UK spelling alike, knows short forms (`FM_SHORT`), needs the rarest word to match, and opens a whole subject by name.
+  Test: `test/run-maik-mcq-prep-ui.mjs`.
 - Review Desk: "PrepNucleus reports" tab (owners and signers see the tab; the list is owner-only).
 - Build tools (dev only, `tools/` is 404 on the web): `prep-embed.py` (local bge-small classifier, $0),
   `prep-build-bank.mjs` (Layer A from MedMCQA, $0; `--upload`; writes `vault/plans/prep-bank-<date>.md`),
@@ -66,6 +71,265 @@ FSRS-6 spaced review through `specialty-core.js`. Students can also turn their o
 - Share IDs: `prep-ids.js` + `prep-ids.css` (optional), `tools/prep-ids.mjs` (fetch, build, verify, publish the
   `v1/ids/` index). See "Share IDs".
 
+## First open v2: the owner's mobile prototype, in PrepNucleus colours (2026-12-05, `prep-ob2.js`, loader `prep236`)
+Owner: the "prepnucleus-onboarding-mobile" prototype "100% similar", PrepNucleus logo, the first question "as per speciality
+and grade they chose", "not oncology question for all", PrepNucleus theme colours "rather than green", for everyone who opens
+PrepNucleus for the first time (not the app's intro storyboard).
+- **Flow** (`window.PREP_OB2`), the prototype screen for screen, header back + track + "n / 9" + Skip:
+  1 hook (PrepNucleus logo + "NEET PG · NEET SS · USMLE · PLAB · MRCP", mascot `prep/art/ob-mascot-336.webp`, quote) and
+  who are you; 2 specialty (13 chips, Still exploring before PG); 3 group (PG: NEET SS, INI-SS, Both, DrNB/FNB, staying
+  updated; UG: NEET PG, INI-CET, Both, International) + SS target chips (required on an SS group); 4 pains; 5 minutes
+  5/10/20 (10 "Most popular"); 6 why PrepNucleus (owner addition: `WHY`, 13 rows, each a shipped module: Nucleus360,
+  IQoach, Focus timer that locks apps, Boss battles, We remind you (nudges), ReWise, PYQs, spaced cards, lessons read aloud,
+  Ask MaiK, PrepReels, Arena, Spot diagnosis; add a row only for a feature that exists); 7 plan (18% bar); 8 a real bank
+  question; 9 habit time; 10 finish (Start Day 1, confetti, Restart). Skip moves on with the field empty (no group: NEET-SS for PG, NEET-PG otherwise).
+- **Copy** is the prototype's, with its em-dashes as ":" or "·" (house rule). The quote is the prototype's sample.
+- **Colours** (`prep-ob2.css`): the prototype layout on prep.css tokens: `--pn-pri` accents, `--pn-fill` amber buttons,
+  prussian plan card with an amber bar; follows light/dark. Avatars and confetti in prussian/amber.
+- **Saved** on 7 -> 8 (before the question) and again at Start Day 1 through `PREP_PLAN.applyPlan` (exam, NEET-SS group
+  from the target, INI-SS subject, minutes, reminder) plus `pl.ob2, stream, spec, grp, target, pain`. prep-plan keeps
+  5/10/20 (`OB_MINUTES`); Settings lists the current one beside its own scale.
+- **The question** (`questionSubjects`): MBBS-level groups use the specialty's MBBS subject (Still exploring: Medicine);
+  SS groups the target's subject (`TARGET_ID`; GI Surgery and Fetal Medicine have none), else the degree's general SS
+  subject, else the group's. The oncology plan line only for an oncology target. Offline: "needs a connection".
+- **Shown when** `PREP_OB2.needs(store)`: no `pl.ob2` and nothing answered. **Flag** `smd_prep_ob2`, default ON; `"0"` or
+  `?prepob2=0` = the old four-step onboarding (tested by `test/run-prep-plan-ui.mjs`).
+- **Gotcha:** `paint()` patches the same screen in place and matches untagged nodes by tag name, so the loading screen
+  turning into the question dropped the options. The question's blocks carry `data-key` (`o2-qopts`, `o2-explain`,
+  `o2-streak`, `o2-cta`).
+- **Tests:** `test/prep-ob2.test.mjs`, `test/run-prep-ob2-ui.mjs` (PG Medicine -> NEET SS -> Cardiology through finish;
+  MBBS Paediatrics with Skip and no file; flag off), light and dark. Not seen on a phone yet.
+
+## Progress belongs to the account, not the phone (2026-12-04, `prep-acct.js`, loader `prep235`)
+Owner: three accounts on one phone showed the same score (60/100); "link all the progress to the concerned id only,
+wherever they sign in they should show that progress". Cause: one device-wide store `smd_prep_v1`, no owner, and sync
+was opt-in.
+- **Scope:** `prep-acct.js` (first in the loader list, runs before prep.js reads the store). `smd_prep_v1` always holds the
+  ACTIVE account's store; the outgoing one is stashed under `smd_prep_v1:<uid>`; owner in `smd_prep_owner`. The key is the
+  Firebase uid, one-to-one with the StewardMD ID (`steward-id.js` mints it per uid). Sign-out stashes and clears.
+  Auth callback is authoritative (null = sign-out); at load only a resolved user is acted on.
+- **One-time claim:** the pre-existing unowned store goes to the first account that signs in (`smd_prep_claimed`); a copy
+  stays in `smd_prep_v1:legacy`. Later accounts start empty and get their progress from the server.
+- **Sync on by default** for a signed-in account (`PREP_SYNC.auto()`), unless the user switched it off for that uid on this
+  phone (`smd_prep_sync_v1.optout`). The D1 `prep_sync` table exists on production (checked 2026-12-05).
+- **Flag:** `smd_prep_acct`, default ON, `"0"` = old behaviour (also stops auto sync). Reset: delete `smd_prep_owner`.
+- **Not scoped:** IndexedDB decks (already per uid via /api/prep/decks), device prefs (buddy, flags), Focus/Play data inside
+  the store are scoped because they live in it. `onboard-v2.js` still writes the active store before PrepNucleus opens.
+- **Tests:** `test/prep-acct.test.mjs`, `test/prep-sync-route.test.mjs` (auto sync, second phone, other account, opt-out),
+  `test/run-prep-acct-ui.mjs`. Not seen on a phone yet.
+
+## Study buddy looks, energy, redeem cheer, daily nudge (2026-11-28, `?v=prep210`)
+Owner (for a friend): "more active and motile, engaging; encouraging when right or when old ones which were wrong are
+now right; 5 more variants, very active, funny; small settings; remind once a day until used, then never".
+- **Looks** (`prep-mascot.js LOOKS`, `PREP_MASCOT.looks/lookOf/thumb`): Nucleo (nucleus, cap), Pulse (heart, ENT head
+  mirror), Neura (brain, specs pushed up, idea spark), Capsy (capsule, propeller beanie that spins), Mito (mitochondrion,
+  sweatband with a bolt), Ruby (red cell, O2 balloon, bow). One rig: only `.pnm-body` and `.pnm-cap` change, so every
+  face, pose, tension flush and cue works for all. Colours per look in CSS `[data-look]` (before `.t1/.t2`, which win).
+  **Gotcha:** inside `mount()` the eye function is `look()`; the look id is `lookId` (shadowing it broke idle and taps).
+- **Energy** `smd_prep_energy` 0 calm / 1 lively (default) / 2 hyper: idle gap 4.2-7.4 s / 1.8-3.8 s / 1.1-2.4 s, roam
+  48 / 64 / 120 px, tricks (flip, twirl, zoomies, wiggle) 0 / 10% / 34% of idle acts.
+- **Redeem:** `prep.js answer()` keeps `r.wasWrong[i]` = the My-mistakes timestamp before `record()` drops it;
+  `decide(..., { was })` -> kind `redeem` (always speaks, with the miss date "12 Nov"; every 3rd says the count); the end
+  line adds "N old mistakes fixed this set". Mascot cue `redeem` = backflip + stars + check. Signature lines per look
+  (`L.sig`) on some 5+ streaks.
+- **Settings:** "Study buddy" section in the plan settings sheet (`PREP_BUDDY.settingsHtml`, acts `p-pal` / `p-en` /
+  `p-buddy` via `PREP_PLAN.act` -> `settingsAct`): On/Off, 6 looks, energy. The Study buddy sheet (Menu) has the
+  same switch as its first row, **Off** (owner 2026-11-29); picking any buddy there turns it back on (`smd_prep_buddy`). Applied at once (localStorage, this phone).
+- **Nudge:** practice only, before the first answer, at most once a day (`smd_prep_pal_day`) until any change in the bubble
+  or Settings sets `smd_prep_pal_used=1` (`nudgeDue`), then never. The bubble is the picker itself; "Not now" closes it.
+- **Tests:** `test/prep-buddy.test.mjs` (redeem, count, nudgeDue, no dash), `test/run-prep-buddy-ui.mjs` (redeem date,
+  nudge picker swaps to Mito, Hyper, never again once used, Settings picks Capsy). Not seen on a phone yet.
+
+## Done ticks and Mark in Learning Mode (2026-11-28, `?v=prep203`)
+Owner: "anything once read must have a tick"; old PYQ sets and daily sets show done once all MCQs are done, redo allowed;
+Mark for review in tests and practice.
+- **Store `dn`** (`{ key: ms }`, synced as a last-writer-wins map in `prep-sync.js` MAPS). `HOST.run(items, mode, title,
+  { doneKey, onDone })`; `finish()` stamps `s.dn[doneKey]` when `doneRun(r)` (pure): a test once submitted, practice only
+  when every question (bar `_gone`) was answered or timed out. A redo stamps it again.
+- **Keys:** `y:<paper>` (PYQ paper, timed or practice), `y:<paper>/<subject>` (setup sheet, only when every question of
+  the subject was chosen), `ym:<module>` (module PYQs), `ys:<paper>` (NEET-SS oncology papers). 30-day plan days use
+  `onDone` to set `store.ys.done[n]` (the manual "Mark day done" stays).
+- **Drawn:** `HOST.doneTick(on)` (`.pn-donetk`, green filled check before the chevron) and `HOST.row(..., done)`; lesson
+  rows (`prep-lessons.js rowHtml`, "Read · read again or take the questions"), Learn subject rows (all read), Find lesson
+  rows, PYQ papers list and subject rows, paper panel line `.pn-donel` "Done on <d Mon>. You can redo it any time.", the
+  module PYQ chip, NEET-SS papers and plan days. Daily 10 ("Done today") and fixed papers already had theirs.
+- **Mark in Learning Mode:** a Mark button beside Next once the answer shows (not in Arena runs); marks from practice go to
+  My notebook too (`prep-tools.js finished` no longer exam-only); notebook tab and setup filter renamed "Marked for review".
+  Result review gains a "Marked" filter when any question was marked.
+- **Tests:** `test/prep-done.test.mjs`; `test/run-prep-pyq-ui.mjs` (Mark beside Next, Marked filter, Done on line, list
+  tick). The pyq/tools/lessons UI runners had 5/3/41 failures before this change in this container (same list after).
+
+## Focus (2026-11-28, `prep-focus.js`, loader `prep203`, branch `feat/prep-focus`)
+Owner: Regain-like focus timer with app blocking. Flag `smd_prep_focus` default ON since 2026-11-28 (loader `prep204`; `"0"` off). Own amber tile in the Practise grid (prep205; full-width bar when alone on its row). Replaces the Play Focus room row when
+on. Timer / Pomodoro / Stopwatch, goal ring, answers during a session counted and tagged by subject, Leave early? sheet,
+summary, timeline, week, recent. App blocking through the native `SmdFocus` plugin (iOS built in a Mac session; JS fails
+open without it). Strict mode is a Pro extra once `smd_prep_pro_enforce` is on. Brief and plugin contract:
+[[plans/PrepNucleus-Focus]]. Tests: `test/prep-focus.test.mjs`, `test/run-prep-focus-ui.mjs`. Not seen on a phone yet.
+iOS native (2026-11-28, branch `feat/prep-focus-ios`): `ios/App/App/SmdFocusPlugin.swift` (+ `SmdFocusShared.swift`) and
+extensions `ios/App/FocusMonitor`, `FocusShield`, `FocusShieldAction` (bundle IDs `in.stewardmd.app.Focus*`). Extensions
+build signed for device with the app (all checks in the plan); the on-phone acceptance is still open.
+
+## Startup clip (2026-11-26, `prep-startup.js?v=pnstart3`, loader `prep199`)
+Owner supplied two silent intro clips (cosmos to cell to logo on cream). `prep/startup/prep-startup-v.mp4` (1512x2688,
+7.8 s) plays in portrait, `-h.mp4` (2688x1512, 6.35 s) in landscape; HEVC (`hvc1`) CRF 22, 60 fps, no audio, VMAF about 96
+against the originals (native resolution: the sources are not 4K, an upscale adds bytes and no detail).
+- Full screen `object-fit: cover`; the logo sits in the middle third so tall phones and 4:3 iPads only lose starfield.
+  No glow, blur or feather layers. The last frame (logo) holds until PrepNucleus is ready, then fades (0.5 s).
+- `prep-loader.js` opens PrepNucleus under the clip (`PREP.opened()` = the taxonomy load and first screen), so the home
+  is painted before the fade. Orientation change swaps clip at the same fraction. Reduced motion: end still for 0.95 s.
+- A WebView that cannot decode HEVC fires `error`: the clip closes at once and the app opens normally.
+- Test: `test/prep-startup.test.mjs`, `test/run-prep-startup-ui.mjs` (7 iPhone/iPad sizes, `SHOTS=<dir>`).
+
+## Search type bar (2026-11-24, `?v=prep197`)
+Owner screenshot of a QBank search with All / QBank / Videos / Tests / Pearls tabs: "need this type of division filter".
+- `renderFind` (Home's search) has a `.pn-seg.pn-fkind` bar under the box: All, Questions, Lessons, Modules (`fnd.kind`,
+  reset to All on each open). `setFindKind` patches the bar in place (thumb slides, box keeps text and focus) and reruns
+  `runFind`, which skips the sections not chosen; a single type lifts its cap (lessons 15 -> 60, modules 8 -> 60).
+- No Pearls tab: the lessons index has no pearl flag (`PREP_PEARL.isPearl` needs the full lesson), and every lesson has
+  a PN- ID, so pearls live under Lessons.
+- CSS `.pn-fkind` drops the side inset of `.pn-seg` (it sits inside `.pn-body`). Test: `test/run-prep-subject-ui.mjs`.
+
+## MaiK buddy (2026-11-20, `prep-buddy.js`, `?v=prep189`)
+Owner: "mascot to celebrate user if gets correct mcq or three in a row correct, motivate user, feel sad if wrong mcqs,
+more wrongs asking to prepare topic again"; tap = "mini quick-ask bubble".
+- **What:** the MaiK companion (`maik-companion.js`, style from `smd_maik_doc_style`, "classic" maps to attending) stands
+  bottom-right in a **practice** set only (`mode === "study"`; never in a timed test or mock, it would give answers away).
+  Reacts per answer through the new `cue("quiz", { kind, n })`: right (thumbs, speaks about 1 in 3), streak 3/5/10/every
+  10 (hop + hearts; the existing confetti still fires), back (right after 2+ misses), wrong (shrug + frown, mood forced to
+  -0.3), slump (3 wrong in a row or 3 wrong in one module this set, once per module: "Revise topic" / "Keep going"),
+  end of set (5+ answered; perfect = bow, quiet under "You are the boss"). One late-hours line (23:00-04:00) per open.
+- **Words** live in `prep-buddy.js` (`L`), drawn in its own bubble on `document.body` (z 887; `#smdPrep` is 885), not
+  the companion's `say()`, so it can carry buttons. The companion is body language only.
+- **Revise topic** calls `HOST.buddyRevise` -> `openModule` (back returns to the set). Only when `buddyCanRevise`: the
+  subject index must be loaded, because `renderModule` paints nothing for an unknown topic (a blank pushed screen).
+  Otherwise the line says "worth revising after this set" with no button.
+- **Tap him:** quick-ask bubble (2-3 chips + a 16 px box) -> `HOST.buddyAsk` -> `PREP_ASK.open({ kind: "mcq", prefill })`;
+  the Ask sheet does the asking (device/online/tokens). No answer is generated inside the bubble.
+- **Placement:** stands on the sticky Next bar when it is on the bottom edge (`--pnb-lift`, `place()` on paint, scroll,
+  resize), else the bottom edge. Hidden while `#pnAsk` or `.pn-zoom` is open (CSS `:has`).
+- **Flags:** `smd_prep_buddy` default ON, "0" off. Swipe left hides him, kept in `smd_prep_buddy_off` (new companion
+  `opts.hideKey`, so it does not hide the MaiK sheet's buddy). Companion also got `opts.onTap`.
+- **Hooks in prep.js:** `paint()` end -> `PREP_BUDDY.sync(top === renderRun ? st.run : null, HOST)`; `answer()` ->
+  `answered(r)`; `finish()` -> `finished(r)`; `close()` -> `leave()`.
+- **Tests:** `test/prep-buddy.test.mjs` (decide/doneLine), `test/run-prep-buddy-ui.mjs` (headless, SHOTS=<dir>).
+  Not seen on a phone yet.
+
+- **After the set (2026-11-20, `?v=prep195`, owner screenshot: the question chips showed on "Set finished"):** a tap on
+  the result screen opens a what-next bubble from `HOST.buddyEnd(r)` (practise the missed, ask MaiK what I keep missing
+  via `PREP_ASK.open({kind:"card"})` with the missed stems, revise the topic most misses came from, show my mistakes /
+  practise all again); `buddyEndDo` clicks the result screen's own buttons where one exists. The result body now keeps
+  room for him (`> .pn-body` padding, not only `.pn-run`). After a low score a fist pump ("pep"), then a beckon wave.
+  Livelier: idle every 2-4.4 s, he wanders up to 64 px along the bottom edge and back (`walkTo`, `--pnm-x`), bounces,
+  tilts; `hold(true)` keeps him still while a bubble's tail points at him.
+- **Lively + clock tension (2026-11-20, `?v=prep191`, owner: "very lively ... get tensed turn red when time is almost
+  up"):** Nucleo has an idle life (`idle()` every 3-6 s: glance, read the question, peek, stretch, sway, tassel flick,
+  hop, wave, a dance when mood is high), eyes follow taps and scrolling (`.pnm-look`), drowsy at 45 s and asleep at 60 s
+  without input (z's; a tap startles him awake). Clock: `prep-buddy.js` reads `HOST.buddyClock(r)` twice a second
+  (per-question clock via `qcLeft`, whole-test via `r.limit`; sections not covered) and `tension()` maps it to 0/1/2:
+  per question tense at 30% (5-15 s), panic at 12% (3-5 s); whole test tense in the last 10% (30 s-5 min), panic in the
+  last 3% (10 s-1 min). Tense = flushed body (`--pnm-*` registered with `@property` so the colour fades), sweat, gritted
+  teeth, tremble, glances at the clock; panic = red, steam, scream, flailing arms; 0 left = mind blown (cap shoots off),
+  then sad; back to calm = relief (brow wipe). **He now also appears in timed tests**, clock only: no answer reactions
+  (they would leak answers) and no quick ask (no help in a test). Untimed tests: still no buddy. The per-question clock
+  ignores jumps over `QC_GAP` (3 s), so the UI test steps `SMD_PREP_NOW` in 2.5 s steps.
+- **Bubble look (2026-11-20, owner: "premium non ai slop"):** the bubble copies PrepNucleus tokens from `#smdPrep`
+  (`tokens()`, re-read when body's class changes) so it is the screen's own card in light and dark; slump = one tonal
+  primary (`--pn-pri-soft` / `--pn-pri-ink`) + a text "Keep going"; topic named alone and bold (`buddyTopic` drops the
+  "Subject · " prefix); tail aimed at the mascot from layout sizes (`aim()`; rects are scaled mid-entrance); quick ask =
+  title, one hairline list with chevrons, one field with an inline send (disabled until typed). Entrance 280 ms
+  `--pn-ease` from the tail, 140 ms exit. Impeccable detector clean.
+- **Nucleo, PrepNucleus's own mascot (2026-11-20, `prep-mascot.js`, `?v=prep190`; 5 more looks 2026-11-28, see above, owner: "create new mascot to suit
+  prepnucleus"):** default character of the buddy. A cell nucleus in hematoxylin blue-violet (membrane with pores,
+  nucleolus, chromatin curl) in a graduation cap with a PrepNucleus-amber tassel. One inline SVG; faces (`data-face`:
+  normal, proud, happy, sad, cry, think, wow) and arm poses (`data-pose`: rest, thumbs, cheer, wave, droop, hug) are CSS
+  states, motion is CSS keyframes (bob, jump, nod, sink, squish, cap toss on 80%+ and perfect). No rAF loop. Reduced
+  motion: faces only. `window.PREP_MASCOT.mount(host, opts)` has the companion's shape (`cue("quiz")`, `state()`,
+  `destroy()`), so `prep-buddy.js` drives either. `smd_prep_mascot = "maik"` brings back the MaiK companion.
+  Face sheet: `SHOTS=<dir> node test/run-prep-buddy-ui.mjs` writes `nucleo-faces.png` / `-dark.png`.
+- **Downloadable buddies: Gojo (2026-11-29, `prep-mascot-pack.js`, loader `prep200`, owner: "best quality possible
+  compression, no compromise in quality of character", "downloadable on click selection (will stay in R2)"):**
+  Menu > You > **Study buddy** opens a sheet: Nucleo (built in) or Gojo (Download 8.2 MB). Tapping Gojo downloads his
+  whole pack into Cache Storage `smd-mascot-v1` with progress, then selects him; Remove download deletes it and goes back
+  to Nucleo. Ready mark: `smd_mascot_gojo` (version-checked); choice: `smd_prep_mascot = "gojo"`. `prep-buddy.js`
+  `charOf()` mounts him only when picked AND on the phone, else Nucleo (box `#pnBuddy.pnb-pack` 72x112, body
+  `pnb-packed`). He is drawn on a canvas at device pixel ratio from one WebP atlas per action, each frame placed on the
+  same shoe spot at the same shoe width (manifest `feet`); at most 5 atlases decoded besides idle (LRU).
+  **Motion (2026-11-29, owner: "transitioning is so fake, looks sluggish", rated 4/10):** the player blends each frame
+  into the next at display rate (canvas `lighter` = true premultiplied mix), eases a new action in over 150 ms, one-shots
+  run at 0.8x the sheet time with the peak held only 1.25x (was 1.8x), a squash-and-stretch pop from the shoes on each
+  beat, right/wrong decoded ahead, an action waits for its atlas. No repack. The real fix is a per-action VIDEO source
+  (coherent 24 fps): prompts at `~/Desktop/Mascot-Video-Prompts.md`. Review motion with `FILM=<dir>` on
+  `test/run-prep-mascot-pack-ui.mjs` (canvas every 33 ms).
+  **Preview (2026-12-01, owner: "preview at study buddy to see and select each model in settings"):** every character
+  row in the Study buddy sheet has Preview: his idle, a right answer and his power move (`preview.webp` in the pack's
+  version folder, `tools/mascot/preview.py`, 0.4 to 1 MB, fetched only when opened; reduced motion: `thumb.webp`), with
+  the size and the same Download and use / Use button. Settings > Study buddy has a Character row that opens the same
+  sheet (`p-char`). Android back leaves the preview first. A new pack needs `preview.py` then
+  `upload.mjs <dir> --only preview.webp` (or a full upload: it includes preview.webp when present).
+  **Sideways screens and Gojo's film (2026-12-01):** a fixed film can have versions of different shapes; `pickFilm(films,
+  n, wide)` gives a sideways screen (an iPad in landscape, `innerWidth > innerHeight`) the landscape one. Zenitsu v7
+  adds `fiveL` (landscape 5-streak, with sound). Gojo v4 has one film (Hollow Purple, landscape), so it plays at every
+  5 in a row (owner: "every 5, any streak, same video").
+  **The 5-streak film (2026-12-01, owner: "only for first 5 correct, or five correct after breaking streak; with sound
+  and high vibration"):** a manifest film with `at: 5` plays at exactly 5 in a row, every time (a broken streak counts
+  from 0 again); the other films take turns at 10, 15, 20... (`pickFilm`). `sound: true` plays its own AAC track
+  (`cinema.py --audio`; Capacitor sets no user-gesture rule for media on iOS or Android; refused -> silent replay), and
+  its hits are three heavy pulses (`thud`). Zenitsu v6. Never with another celebration (`otherCele`); a 100% set gets
+  the card, the boss clip only after a boss fight.
+  **Films are stacked H.264 (2026-12-01):** the VP9/HEVC-with-alpha films drew an opaque white wall with blocky edges
+  over the question on the owner's iPad (HEVC alpha in WKWebView). Now each film is ONE plain H.264 MP4 twice the
+  height, premultiplied colour on top and alpha as grey below (`tools/mascot/cinema.py`), recombined by WebGL in
+  `stackGL` (hidden `<video>` -> texture -> canvas). Same file on every phone, 5.8 to 8.9 MB each (was 11 to 33 MB),
+  SSIM 0.986 to 0.990. Checked in real WebKit with `node test/webkit-stack-check.mjs <film> [w=1280&h=720]` (opens
+  Safari, reads the pixels back: corners alpha 0, no white). Older installs' alpha films never play on Apple; no WebGL:
+  confetti. Zenitsu v5.
+  **Celebrations, every MCQ screen (2026-12-01, owner: "with all 5 achievements, in every module", "for every 5 one
+  video, for every 10 one video", "haptics when he arrives"):** `PREP_MASCOT_PACK.celebrate(n)` is the one entry point,
+  called at 5, 10, 15... in a row by practice sets (`prep.js` streakCele, study mode only: a test never shows
+  correctness), lessons (`prep-lessons.js` score) and PrepReels (`prep-medigram.js`, `S.run`); the buddy's own power cue
+  goes through it too and a second call while one plays is a no-op (one streak, one film). Plays only the SELECTED
+  buddy's films, only when the buddy is on, never with reduced motion, only from the phone's copy (never fetched
+  mid-set); false = the caller's confetti. Manifest `cinemas: [{tier 5|10, ms, beats, webm, mp4}]`; `pickFilm`: every 5
+  the next film in manifest order, round and round (owner: "all four alternately"; tiers are ignored). A haptic on arrival, then on `beats` read off the
+  video's own play position. Installing a new version reuses same-named cached files and deletes the old version's.
+  Zenitsu v4: dash (tier 5) + three dragons (tier 10).
+  **Celebrations (2026-11-29, owner: "power move when 5 are correct", "remove green screen, play on the MCQ screen"):**
+  5 in a row (every streak milestone from 5) and a perfect set play the power move. A pack with `manifest.cinema`
+  (Zenitsu v3, `tools/mascot/cinema.py`) plays it as a full-screen transparent video over the question (`.pmp-cine`,
+  HEVC+alpha on iOS, VP9+alpha elsewhere; only that one is downloaded), haptics on `cinema.beats`, tap skips, cues
+  ignored while it plays, reduced motion or a failed play falls back to the power atlas.
+  Cue map (`cueAction`): right/back/pep > right, streak, wrong, slump, perfect > power (Hollow Purple, never cut
+  short), done by % (80+ streak, 50+ right, else wrong), timeout > timeup, newq, beckon/calm/tap > hello; tense 1/2 =
+  tense/panic loops (answers do not interrupt them); 60 s untouched = sleep (doze frames, then the z loop; a touch
+  anywhere plays the wake frames). Reduced motion: his first idle frame, still.
+  Pack: R2 `stewardmd-public-media` key `mascots/<id>/2/` = `https://media.stewardmd.in/mascots/<id>/2/` (manifest,
+  thumb, 12 content-addressed atlases, immutable; bucket CORS already allows the app's origins). Built by
+  `tools/mascot/pack.py` from `tools/mascot/gojo.json` + the owner's sheets (kept OUTSIDE the repo at
+  `~/Desktop/Gojo-Mascot-Assets/source/`), uploaded by `tools/mascot/upload.mjs`. Quality numbers: `tools/mascot/README.md`.
+  Override host for tests: `window.SMD_MASCOT_MEDIA`. Tests: `test/prep-mascot-pack.test.mjs`,
+  `PACK=<dir> node test/run-prep-mascot-pack-ui.mjs` (61 checks Gojo, 59 Tanjiro). Licensing: Gojo and Tanjiro are
+  licensed characters (Jujutsu Kaisen, Demon Slayer); owner informed.
+  **Tanjiro (2026-11-29, `tools/mascot/tanjiro.json`, R2 `mascots/tanjiro/2/`, ~4.8 MB, 11 actions x 25 frames, no sleep
+  sheet so he never sleeps):** the owner's sheets are 204 px cells, so he is softer than Gojo on a 3x screen
+  (about 1.8x up-scale); a sharper set is a new pack `version` (one more download for those who have him).
+  **Nine more (2026-11-29, Gemini shares, 6x6 of 512 px cells, 36 frames, 12 fps, no sleep sheet):** Zenitsu,
+  Inosuke, Giyu, Rengoku, Mitsuri, Muzan, Sukuna, Luffy, Pikachu. Specs written by `tools/mascot/spec-from-sheets.py`
+  (hold "auto": pack.py finds each action's peak). At native 512 px near-lossless they are 16 to 36 MB each: the
+  owner's no-compromise call; lossy q95 would be about a third. Pack v2 (all 11): pack.py unmixes the sheet's navy
+  from see-through pixels (glows looked muddy on the light theme in v1). v1 keys in R2 are orphans, never shipped.
+  Player keeps decoded atlases under 24 MP (DECODE_PX) besides idle.
+  **One-time download (owner: "one time download, not every time from R2"):** after the install nothing of a pack is
+  fetched again: atlases, manifest AND thumbnail are read from Cache Storage (the picker shows the cached thumb as a
+  blob), `navigator.storage.persist()` is asked once. Only an evicted cache (mount finds a file missing: the ready mark
+  is dropped, Nucleo stands in) brings the Download offer back.
+  **Haptics for every buddy action (owner: "add haptics to all mascots actions, previous, this and coming up"):**
+  `prep-buddy.js` `BEAT` maps an action to its feel (tap light, hello/wrong/newq selection, right light, streak medium
+  then light, slump medium, timeup and tense warning, panic warning then heavy, power celebrate, wake light). The
+  answer already buzzes in `prep-motion.js`, so the buddy's feel lands on HIS peak: characters with `beats: true`
+  call `opts.onBeat(name)` there (Nucleo: timed to his CSS moves; packs: the manifest `beat` frame, else `hold[0]`);
+  any other character (MaiK, a future one without beats) gets the same feel from `cue()` after `BEAT_MS`. Loops buzz
+  once on entering, never per frame. `SMD_HAPTICS` keeps the haptics setting and is a no-op off the phone.
+
 ## Arena server (2026-10-06, merged into `feat/prepnucleus`, not deployed)
 Plan: [[plans/PrepNucleus-Arena]] (deviations listed there). Flags `smd_prep` + `smd_prep_arena` stay OFF.
 - **Pages:** `functions/api/prep/arena/[[path]].js` (consent, events, start, submit, event board, rating board,
@@ -89,6 +353,16 @@ Plan: [[plans/PrepNucleus-Arena]] (deviations listed there). Flags `smd_prep` + 
   replaced by `?u=`; never deploy `smoke/`).
 - **Gotchas:** NEET-SS has no bank items yet, so its events answer 503 `bank-empty` and battles answer `nobody`.
   One active battle per uid holds per exam (one Matchmaker each), not across exams.
+
+## Arena battles from the QBank, 50 s rounds (2026-12-16, `?v=prep272`)
+Owner: "Use qbank questions in 1vs1 battle and give 50secs time each 20sec is too less." Decision: [[decisions/Decisions]] 2026-12-16.
+- Worker `drawFor`: `drawItems(bank, exam, 7, id, { qbank: true, ovc, fixes })` (bank file + overlay files per module, Review
+  Desk fixes, text-only), then bank files only, then the prebuilt pool. `ovc` = bundled `prep/bank/overlay-counts.json` sets +
+  R2 MaiK manifest counts (`bankFrom().maikCounts()`, pointer re-read every 5 min). Fixes from `PREP_FIX_URL` (default
+  `https://stewardmd.in/api/prep/fix`). Both players get the same 7 (one draw per match, as before).
+- `ROUND_SECS` 50; bot pauses scale by `secs / 20`. Client default `secs` 50; home row "7 QBank questions, 50 seconds each, live".
+- Gotcha: overlay-counts.json is bundled at deploy, so a new non-MaiK overlay set reaches battles on the next `wrangler deploy`.
+- Tests: `test/prep-arena-qbank.test.mjs`; battle/bot tests updated for 50 s.
 
 ## Arena client (2026-10-06, merged into `feat/prepnucleus`)
 Plan: [[plans/PrepNucleus-Arena]] (client half; the server half and its deviations are on `feat/prep-arena-server`).
@@ -122,6 +396,7 @@ Plan: [[plans/PrepNucleus-Arena]] (client half; the server half and its deviatio
   `SHOTS=<dir>` saves dark and light screenshots of every Arena screen).
 
 ## Lessons (2026-10-06, branch `feat/prepnucleus`)
+- **Lessons and pictures load from R2 on first view, signed-in only (2026-11-12).** `remote-media.js` (window.SMD_REMOTE_MEDIA) watches every `<img>`: a gated bank picture (`/api/prep/bank/v<n>/lessons/media/*`) or, when `window.SMD_REMOTE_MEDIA_ON === 1`, a picture that used to ship (`/prep/lessons/media/*`, `/clinix/media/practicals|skills/*`, served from R2 at `app/<same path>`) is fetched once through a short-lived signed URL with the WebView's own fetch (`CapacitorWebFetch`: the CapacitorHttp bridge turns bodies into text and corrupts images), kept in Cache Storage `smd-media-v1`, and shown as a blob; signed out it shows "Sign in to see this picture" and retries on sign-in or reconnect. `prep-lessons.js` reads lessons that used to ship from `app/prep/lessons/v1/<key>.json` through `PREP_BANK_CLIENT.fetchBankJSON` and keeps them in IndexedDB. Server: `app/...` is always enforced (no older build needs it); `v<n>/lessons/<key>.json` and `v<n>/lessons/media/*` become signed-in only only when `PREP_LESSONS_GATED=1`, because builds already on phones fetch them without proof (the lesson list stays public). Turn on in this order: `npm run build:www` -> `node tools/upload-app-media.mjs --yes` -> `--check` -> `SMD_REMOTE_MEDIA=1 npm run build:www` -> native release -> once old builds are gone, `PREP_LESSONS_GATED=1`. Tests: `test/remote-media.test.mjs`, `test/prep-app-media-gate.test.mjs`, `test/run-remote-media-ui.mjs`.
 Short chapter lessons (Revisable's "Path", done our way): text on top, one visual below, read aloud, then 3 quick
 questions. No flag of its own: a module screen shows a **Lesson** row only when `prep/lessons/v1/index.json` lists the
 module. Decision: [[decisions/Decisions]] 2026-10-06 "PrepNucleus Lessons".
@@ -139,9 +414,72 @@ module. Decision: [[decisions/Decisions]] 2026-10-06 "PrepNucleus Lessons".
   0.75/1/1.25/1.5, Next/Finish; swipe left/right; "Auto" in the top bar advances when a step's narration ends. Image:
   tap to enlarge (opaque overlay, tap again for 2.2x, back/Escape closes it first). Finish: +10 XP a step on the first
   finish only, then "3 quick questions" through the normal runner (`study` mode: FSRS cards, mistakes), "Read again".
+- **What is read (2026-11-11, `prep135`):** the voice reads what the step shows, not the stored `say`: the displayed `tx`
+  through `sayText`, then the visual (`visSay`: table row by row with column names, flow nodes then labelled links, both
+  sides of a compare, a figure's caption, a spot question, a pair's tags and why). Not read: buttons, the quick check,
+  mark labels and the spot answer (hidden until tapped). Reason: about 15,400 of 34,700 shipped steps carried a `say`
+  under 60% of the text's length (worst about 17%, a one-line summary), so the owner heard the voice skip most of the
+  page. `say` stays in the format and the gates but is no longer spoken. While the visual is read it is lit
+  (`.pn-vis.say`) and kept in view. Tests: `test/prep-lessons.test.mjs` (every bundled step: at least 90% of displayed
+  words spoken), `test/run-prep-lessons-ui.mjs`.
 - **Narration:** `Capacitor.Plugins.TextToSpeech` on native (`lang en-IN`, `rate` = speed), `speechSynthesis` on the
-  web; nothing leaves the phone. Pause stops and Play restarts the current step (the plugin has no pause). Leaving the
+  web; nothing leaves the phone.
+  Text goes through `sayText` first (mg, %, >, markdown spoken as words) and is read a sentence at a time (`sayChunks`,
+  160 ms rest between them). The voice is `bestVoice`: an installed on-device English voice whose identifier says
+  premium, enhanced, neural or Siri (iOS `voiceURI` is the AVSpeechSynthesisVoice identifier; the plugin's `voice` is an
+  index into that list); compact, Eloquence, novelty and network voices (`localService:false`) are never chosen, and
+  with none installed the en-IN system default stays. The better voices are a user download (iOS Settings,
+  Accessibility, Spoken Content, Voices), so a phone with only compact voices sounds as before. Pause stops and Play restarts the current step (the plugin has no pause). Leaving the
   reader, closing PrepNucleus or Ask MaiK stops it. No voice available: the play and speed controls are not drawn.
+  **Natural voice (`prep-voice.js`, optional):** Phonon 31M (Gradium phonon-31m-en, Apache-2.0, 64.5 MB at 8 bits, pinned
+  commit), its one default voice, run by the vendored `phonon-tts` 0.6.0 WebAssembly runtime (`vendor/phonon-tts/`, MIT or
+  Apache-2.0; single-thread builds only, because the threaded one needs a cross-origin isolated page the app does not
+  have) in a module worker. It reads the text itself: no phonemizer, no lexicon. The first tap of Play starts the
+  download (Hugging Face, kept in the Cache API `phonon-tts-v1`) and reading waits for it, so the lesson is read by Phonon from the first word (owner's call: no phone voice meanwhile); a card above the bar shows the one-time download (fill updated in place, then "Natural voice ready"
+  for 1.8 s). Once downloaded it is never fetched again: `prep_voice_have_phonon` in localStorage marks it (no card on
+  later loads), and `navigator.storage.persist()` asks the phone not to evict the Cache API copy. A voice downloaded
+  before loads when a lesson opens and is released when it closes. No model name or voice switch is shown anywhere.
+  Read-along: the sentence being spoken is highlighted (`.pn-sent.on`), mapped from spoken pieces to displayed sentences
+  by `alignSay` (word overlap, monotonic).
+  **Start without the wait (owner 2026-11-13, "takes 5 sec"):** each page's first spoken piece is rendered as soon as the
+  page shows (`primeVoice` -> `PREP_VOICE.prefetch`, also once `init()` resolves on open), every render has its own
+  AbortController so the Play tap's `stop()` cancels only the sentence being spoken (it used to abort the ahead-render),
+  and `leave()` calls `idle(120000)`: the model stays loaded 2 minutes, then is released (`release()` still frees it at
+  once). **Tap to read:** each `.pn-sent` and a table / flow / figure `.pn-vis` carry `data-act="l-say"` (`data-k`, -2 =
+  the visual); `readFrom(k)` starts reading at the first spoken piece mapped to it (`narrate(from)`), playing or not.
+  A tap on a text highlight opens its palette only (`text-highlight.js` stops that click). Tests:
+  `test/run-prep-lessons-voice-ui.mjs`, `test/run-prep-voice-ui.mjs`. Not timed on a phone.
+  **Loads as PrepNucleus / Learn opens (owner 2026-11-14):** `PREP_LESSONS.warmVoice()` runs in `PREP.open`, the Learn tab
+  (`prep-nav.js learnView`) and `openSubject`: a voice saved on the phone starts loading then, not when a lesson opens.
+  The first 65 MB download still waits for the first Play (never started unasked). Unused, it is released after 10 minutes
+  (`idle(600000, true)`: soft, never cuts speech playing in voice mode); a lesson's `init()` or any `say()` disarms it.
+  **Next page without the wait (owner 2026-11-19, "5 secs to start on next page"):** `speak()` calls `say(part)` BEFORE
+  `prefetch(next)`. The old order let the prefetch cancel the current sentence while it was still rendering (prefetch drops
+  an unclaimed older render), so a page's first sentence started over. On a page's last sentence the NEXT page's first
+  piece (`firstOf(L.i + 1)`) is rendered ahead, so auto-advance and Next speak at once. A Next tapped mid-page still
+  renders on demand (the worker renders one sentence at a time).
+- **Lesson quiz errors say the cause (owner 2026-11-19):** "The questions need a connection the first time" showed on the
+  finish screen with the network on: `startQuiz` mapped only 401/429/flagged and sent every other refusal (403 origin,
+  404 file, 503, clock/signature codes, script errors) to that text. `quizErr(e)` now names the cause and the fix, and
+  an unknown one shows its status and code ("code 403 ...") so a screenshot identifies it; the error is also logged to
+  the console. Root cause of the owner's failure on `ss-general-medicine/sgm-genomic-testing` (v5 index lists 15
+  items) is NOT known yet: the bank needs the app's device binding, so it could not be fetched from the sandbox.
+- **Ask MaiK is medical study only (owner 2026-11-19, it answered "Who is indias pm"):** three layers, the same predicate
+  as the MaiK assistant (`kb/ai/maik-scope.js isRefusable`): `prep-ask.js send()` refuses a positively non-medical message
+  in the app (both modes; no request, no model run, no token, no chat count); `functions/api/ai/_prep-teach.js` refuses
+  it on the server before quota, tokens or the model (`outOfScope`, 200 `{ text, outOfScope: true }`); `CHAT_SYSTEM` (and
+  its word-for-word copy in `prep-teacher.js`) carries a SCOPE block for what the classifier cannot place, which also
+  forbids refusing short medical follow-ups. Tests: `test/prep-teach-scope.test.mjs`, `test/run-prep-ask-scope-ui.mjs`. After loading, a short phrase is timed once (`prep_voice_rtf_phonon` in localStorage): slower than 1.3 times
+  real time and `usable()` is false, so the lesson uses the system voice rather than stall between sentences; the system voice is otherwise only the fallback when Phonon cannot load. Each
+  sentence (`sayChunks`) is rendered, the next one rendered ahead, and played through one `<audio>` element unlocked in
+  the Play tap (WebAudio is muted by the iOS silent switch); the lesson's speed is its `playbackRate`.
+  `window.SMD_PREP_VOICE = false` turns it off (the UI tests do). Tests use a stub of the module
+  (`test/run-prep-voice-ui.mjs`). **The real Phonon runtime has not been run by us** (the sandbox blocked executing the
+  npm package): its speed, sound and behaviour in the iOS and Android WebViews (module worker on the app's scheme,
+  Cache API writes from a worker) are unverified, and so is whether phones keep up. History: Kokoro-82M (92 MB,
+  onnxruntime-web, CMU lexicon phonemizer) was built and merged in #1966 beside Phonon for a comparison, rendered 2.3
+  times real time on a 4-core VM, and was removed on the owner's call; the system-voice work (voice choice, units as
+  words, sentence by sentence) stays as the fallback.
 - **Data and offline:** lessons, the index and `prep/lessons/media/*` ship in www (`scripts/build-www.sh`); each lesson
   is also kept in IndexedDB `prep-bank` under `lessons/v1/<module>.json`. **Generated lessons are served from R2**
   (2026-10-06, branch `feat/prep-native`): `prep-bank/v1/lessons/index.json` + `<module>.json` (1,082 modules, uploaded
@@ -331,7 +669,7 @@ Owner checklist: [[plans/PrepNucleus-Phase4-OwnerChecklist]]. Cache token `prep8
 - **Sync (opt-in, off by default, needs sign-in):** `prep-sync.js` (`window.PREP_SYNC`: `status/enable/disable({wipe})/sync/onChange`),
   route `functions/api/prep/sync/[[path]].js` (GET/PUT/DELETE, base64 body because native `/api/*` goes through
   CapacitorHttp string bodies; 256 KB cap; `If-Match` + salt compare-and-set; DELETE returns 200 `{deleted}`), table
-  `prep_sync` in `PREP_ARENA_DB` (`prep-arena-worker/migrations/0001_prep_sync.sql`, NOT applied). Row key
+  `prep_sync` in `PREP_ARENA_DB` (`prep-arena-worker/migrations/0001_prep_sync.sql`, applied on production, checked 2026-12-05). Row key
   sha256("prep-sync|"+uid); the uid is never stored.
   Crypto: HKDF-SHA256(uid, per-user random server salt) -> AES-GCM-256, gzip (CompressionStream; raw-JSON flag fallback).
   Merge: `specialty-core.js review()` appends `[key, day, g, ts]` to `store.rl` only when the store has `rl` (sync on);
@@ -627,6 +965,11 @@ Owner decisions: [[decisions/Decisions]] "PrepNucleus pricing, free tier and soc
   `due - last == 1` (a miss is rescheduled for the next day).
 - Draw: `customDraw` (prep.js) is the only picker; a Mix splits the count first (type thirds; repeat 50% new, 30% due,
   20% incorrect, short groups refilled; difficulty in proportion to the pool). Empty pool: `relaxHint` names the row.
+- Multi-select filter rows (2026-11-13, `?v=prep143`): Question type, New or repeat and Difficulty each take All or Mix
+  alone, or any set of specific chips (saved as `"img,case"`, `"new,wrong"`, `"1,3"` in row order; `normSel` ->
+  `pickMulti`). A question passes a row when it matches any chosen chip. Chips are `aria-pressed` toggles (a radio
+  group stays for count, mode and timer). Tapping the last chip off returns the row to the All/Mix it had before.
+  Two or more types are drawn in equal shares (as Mix). Old single-value saves read unchanged.
 - Remembered per scope in localStorage `smd_prep_setup` (`kind:id`, then `kind`, 40 kept). "Start with last settings"
   (`su-last`, `PREP_SETUP.quick`) starts a module, subject, bookmarks or mistakes set in one tap; decks and PYQ open the
   sheet already set to the last choice.
@@ -730,6 +1073,15 @@ prefers confident Gemini answers; embeddings are only the fallback, so bge-small
 `vec-*.npy` caches are not.
 
 ## Gotchas
+- **"Learn this module" must open the module's own lesson** (owner bug 2026-11-12, `?v=prep140`). The links index
+  (`tools/prep-links.mjs` `subjectLesson`) can give a module that HAS its own lesson the subject rapid-review lesson
+  (`med-mixed`) as its `lt ev 0` fallback, so Q-SYY-89K-M86 (son-natural-products, Anthracyclines) opened "Mixed
+  practice: high-yield medicine review". `prep-reason.js` `routeFallbackLessons` now re-points every fallback lesson
+  at the module's own lesson from the live lesson index (`ownLessonIn`: key === mid, else first `module === mid`);
+  item pipeline lessons and lessons already in the module are kept; with no own lesson the row is subtitled with the
+  real lesson title instead of the module name. Test: `test/prep-reason-module-lesson.test.mjs`. The builder already
+  prefers an own lesson (`own: k === mid`), so the published shard likely predates the module's lesson: a links
+  rebuild + publish (owner's Mac, needs the bank and Cloudflare token) refreshes the data side.
 - **MedMCQA "rt" repair needs guards.** Building the repair vocabulary over every subject attests rare words
   ("RTIs", "tort", "arts"), and the unguarded Tokós repair turned "is" into "rtis" in about half the questions.
   `REPAIR` in `prep-build-bank.mjs` (ratio guards + keep list) fixes it; Tokós calls `buildRepair` without options
@@ -1298,6 +1650,14 @@ keyboard; conversation and box hidden under the keyboard, the page showing throu
   counts and "finished", plus up to 3 lessons in progress; rows use the existing `l-subject` / `l-open` actions; left out
   when prep-lessons.js is missing), Tests (renderMocks), You (renderMenu). The home bar's Menu button is hidden
   (`visibility`) while the bar shows.
+- You card (`meCard` in prep.js): the account's name and photo from `SMD_ACCOUNT.profile()` (initial when no photo,
+  Guest when signed out), the course and level, and an Edit (or Sign in) pill. Tapping it opens the app's Profile page
+  (`SMD_openProfile`, home.js: role, registration, hospital, degree, speciality, city, phone); that sheet (`.hv-sheet`,
+  z-index 640) would sit under `#smdPrep` (885), so `body.pn-over-sheet` lifts it to 892 while it is open and a
+  MutationObserver drops the class and redraws You when it closes. Gotcha (2026-11-06): the You screen body is
+  `.pn-body.pn-menu` (prep-nav.js matches it), so the question screen's More popup is `.pn-qmenu`; when both used
+  `pn-menu` the popup's absolute, max-content styles blanked the You screen on the phone. `run-prep-nav-ui.mjs`
+  (ENGINES=chromium runs without WebKit) asserts You shows its rows full width and the profile card opens Profile.
 - Navigation: a tab sets the stack to `[home]` or `[home, root]` (Android back from a tab goes home), cross-fade (nav 0).
   Current tab = nearest tab root down the stack. Tapping the current tab pops to its root (back slide); at the root it
   scrolls to the top. Each tab root keeps its scroll (`tabY`). Focus returns to the pressed tab after a keyboard switch.
@@ -1762,3 +2122,573 @@ numbers or R-L letters. Book credit kept; the book figures are never called "ori
 - `hemodialysis-simple` (tools/figures/scenes/dialysis-bench.mjs): the first, flat bench layout of the same figure, reached by the "Show simple bench view" button on the unit page (and back). Not in the registry; the button carries the Without/With setting and blood flow across via `?d=&l=`. Both generators share `dialysis.page.js` and `dialysis.css`.
 - Cell-scene figures on the shared framework (`bio-scene.mjs`, `bio.lib.js`, `bio-scene.css`; each scene is `<name>.mjs` + `<name>.page.js`, run with ANIMA_DIR set): `sepsis-pathogenesis`, `airway-inflammation`, `graft-rejection`. Each has a model (`modelOf`, asserted by TESTS), a level slider, a treatment select (Without = setting 0, With = last non-zero via data-without/data-with), gauges and hover text. Never put CSS `opacity` on a pooled particle class: it overrides the opacity attribute.
 - Pathophysiology scenes (same framework): `acs-myocardial-infarction`, `shock-types`, `heart-failure-pathophysiology`, `cardiac-conduction-ecg`, `coagulation-dic`, `hypersensitivity-types`, `tb-pathogenesis`, `hiv-pathogenesis`, `malaria-life-cycle`, `dka-pathophysiology`. Each has `<name>.reg.json` (the registry entry) beside its generator. Candidate topics still open, ranked by lessons mentioning them: nephron/AKI/nephrotic vs nephritic, respiratory V/Q and acid-base, portal hypertension, endocrine feedback axes (thyroid, adrenal), raised ICP, apoptosis and cell injury, leukocyte adhesion, pulmonary embolism, fluid and electrolyte (Na, K), calcium/PTH, pregnancy/labour, fetal circulation, glycolysis/TCA.
+- **MaiK modules run on Vertex (2026-10-28, owner: "use the existing MaiK AI").** `qgenConfig(env).provider`: `vertex` when `VERTEX_API_KEY` or `GCP_PROJECT` exists (default), `anthropic` when `PREP_QGEN_PROVIDER=anthropic` with the Claude key or when only that key exists. Vertex goes through the router's injected `callGemini` (`callVertex` in `functions/_prep-qgen.js` maps the Messages-shaped body, converts the JSON schema with `toGeminiSchema`, maps usage and finish reason). Models: gen `PREP_QGEN_MODEL` (default `ACCURATE_MODEL`), verify `PREP_QGEN_VERIFY_MODEL` (default `MODEL_HARD_DEFAULT`), costed from `_ai_usage` MODEL_RATES. Owner batch ops (`bsubmit`/`bpoll`) stay Claude-only and answer 503 `batch-provider` on Vertex. Caps, wallet, gates and verifier unchanged.
+
+## Import MCQs (2026-10-28, owner: no AI tokens)
+- **What:** `prep-import.js` (`window.PREP_IMPORT`, optional in `prep-loader.js` after `prep-qgen.js`, token prep89) turns questions that already exist into a module with no AI call. Two inputs: (1) JSON from the template (`PREP_IMPORT._pure.template()` / `.prompt()`: the user gives the prompt + PDF to ChatGPT or Gemini and pastes the JSON back; format `stewardmd-mcq-v1`, tolerant of code fences, a bare array, aliases, 5 options, "Option B", several pasted blocks); (2) a PDF in the INI-SS recall layout (`MCQ n:`, Question Stem, Options, Correct Answer, Why Correct, Why Other Options Are Wrong incl. "Options B, C, and D:"), parsed on the phone by `parsePdfLines`. Bad questions are skipped with a reason, never silently.
+- **Student:** Menu and QBank rows "Import MCQs" (`g-imp`): a PRIVATE deck on the phone (manifest `source.type "import"`, `prov "hand"`, items `gen "hand"`, no `qg` block, no network). The deck screen shows "Imported module with N questions" (no 50 cap, no "make more").
+- **Owner:** Author > "Import MCQs (no AI)" (`g-imp-owner`) pushes the questions into `au.list` undecided (ids `imp_<sha12>`, no `qg`, review shows "Imported, not checked by MaiK"); Approve all, then the existing publish op (`mk-<sha12>` ids, 200 a call) puts them in chosen subject modules for every student.
+- **PDF reading gotcha:** the app's `PREP_SRC.readPdfPages` scrubs hyphens and brackets and drops pages it calls "garbled" (lost MCQ 1). Import reads `getTextContent()` directly (`hasEOL` = line end). Google Docs exports carry `( ) [ ] - : < > + ~` as private-use glyphs U+E081.. which `decodePua` maps (table aligned against poppler on the recall PDF; `>=`/`<=` are glyph pairs). Unknown glyphs are dropped and the screen says how many. If a PDF is not in the layout the screen says so and points to the JSON route.
+- **Verified:** the real 70-page recall PDF gives 68 questions in headless Chromium, identical (alphanumerics) to poppler text. Tests: `test/prep-import.test.mjs` (fixture `test/fixtures/import-recall-sample.txt`).
+- **Per-option reasons, topic explanation, publish fixes (2026-10-28, prep91):** `normQ` reads `topic_explanation` (aliases `topic_notes`, `notes`, `concept`, `background`; line breaks kept, 3,000 chars) and `toItems` stores it as `x { key: exp, others: {A..D wrong-option reasons}, notes }` (only when a topic explanation exists), so the answer screen shows "Why A is right", the key line, the topic notes below, and each wrong option's own reason (`r`). Template filler ("X is not the best answer because it does not match the defining feature...") is dropped and counted; the import summary says how many and how many questions still lack a reason for some wrong option. `prompt()` and `promptFor()` now require: the COMPLETE explanation (no shortened sentences; a JSON conversion of the NEET-SS recall PDF had cut 18 of 46), a specific reason for every wrong option ("Option B is wrong because ... It would be the answer if ..."), never a generic line, and a 3 to 6 sentence `topic_explanation`. **Publish** (`functions/api/ai/_prep-qgen.js`): `cleanItem` keeps `x`; imported items are stamped `gen "hand"` (no `pv`/`src.maik`) and are never labelled AI; publishing a question again REPLACES the live copy (it used to be skipped, so a corrected import never updated), `updated` is returned and the item moves to the new batch; new owner ops `plist` (every published question by subject and module, text cut to 160) and `pdelete` (`{ all: true }`, or `{ targets: [{ subject, module, all: true | ids: [...] }] }`; only `rec.a` is touched, content fixes in the same record stay; the module key is deleted when nothing is left). Author > "Published questions" (`g-pubs`, `openPubs` in `prep-qgen.js`): list by module, select any, "Delete selected", "Delete all in this module", "Delete everything published"; it reads the server list, so it works after a reload (the old "Take them down" only knew the last batch from this phone). Tests: `test/prep-qgen.test.mjs` (upsert, x, hand label, list, selective and total delete), `test/prep-import.test.mjs`, headless `test/run-prep-qgen-ui.mjs`.
+- **New module from Author publish (2026-10-28, prep93):** Publish has "Or create a new module in this subject" (title, 3 to 80 chars; `g-atnew`). `op publish` targets `{ subject, title }` (no `module`) create the module: id `au-<slug of the title>` (a clash with another subject adds `-<4 hex of the subject>`; the same title again reuses it), registered in KV `prep:newmods` `{ subject: [{ id, title, ts }] }`; the questions are the published ones in `prep:fixmod:<id>`. `GET /api/prep/fix?ix=1` now also returns `nm { subject: [{ id, title, n }] }` (only modules with live questions); `prep.js` `addedModules` (called from `loadIndexRaw`, 2 s race) pushes each as an index row `group "added", added: 1`, the subject screen lists them under "Added modules", and `loadModuleSingle` skips the missing bank file for them. A module with no published question left leaves the registry (`pruneNewMods` after unpublish and pdelete). Limits: 40 new modules a subject; the module list refreshes with the fix index (up to 30 min on a phone, 5 min on the server cache); added modules are not in taxonomy.json, so they have no cross-links, lessons or Nucleus360 link. Tests: `test/prep-qgen.test.mjs`, `test/run-prep-qgen-ui.mjs`, headless `test/run-prep-addmod-ui.mjs` (synthetic `test/fixtures/prep-addmod/fix.json`).
+- **NEET-SS group scope (2026-10-28, prep95):** `prep/ss-groups.json` kinds are `medical` (own + medical core + Biostatistics), `surgical`/`own` (own + Biostatistics) and the new `only` (own subjects only). `medical-oncology` and `critical-care` are `only` (see Decisions 2026-10-28), so the Medical Oncology group lists Medical Oncology alone; Respiratory and Radio-diagnosis are `own` (no medical core), the Medical group has no Medical Oncology, and INI-SS Medical Oncology gets General Medicine from `INI_PAIR` (`prep-plan.js`). Rebuild with `node tools/prep-ss-groups-build.mjs` (writes `prep-ss-groups.js`). Test: `test/prep-ss-groups.test.mjs`.
+- **Stage is not publish (2026-10-28, prep94):** Review has two routes: "Stage N for the Mac command (not live)" (`op stage`: saves the set to R2 for `tools/prep-qgen.mjs publish`, and REMOVES the approved questions from the Review list) and "Publish to all students" (live, no Mac). An owner staged 60 questions by mistake and thought they were live. The button now says "not live", the staged panel says "Staged, NOT live" and offers "Put these N back in Review" (`op stageget`, owner only, returns the staged items; they come back approved, so they can go live with Publish, existing or new module). Test: `test/prep-qgen.test.mjs`, `test/run-prep-qgen-ui.mjs`.
+- **NEET-SS Oncology recall module (2026-10-28):** the owner's recall PDF (Part I oncology 46, Part II general medicine and statistics 20; Part III is 15 fragments with no usable stem, Part IV an index) is published through Author > Import MCQs, not as a bank overlay (an `iniss2` overlay was built and removed: it needed an R2 upload from a Mac and phantom-counted 46 questions). Recall text never enters git (public repo, same rule as PYQ).
+- **Custom prompt (2026-10-28):** the Import screen builds the prompt from exam (7 profile ids), subject, topic, count (10 to 40) and difficulty (`promptFor`), with "Copy the prompt", "Open ChatGPT" (prefilled `?q=`), "Open Gemini" (prompt copied first) and Share. The prompt is written so any LLM answers at once with one code block of JSON (no questions back, no intro, no tools, a validity and answer-key self-check at the end, explanation rules: 2 to 4 sentences with mechanism and take-home, `why_wrong` per option). The reply comes back pasted or as a .json/.txt file; the template carries `exam`, `subject`, `topic` so the module name defaults to the topic. The convert prompt (`prompt()`) uses the same reply rules for an existing PDF.
+
+## Study tools and revision timetable (2026-10-30, prep99)
+Owner: match other QBanks on bookmarks-plus features. Decision: [[decisions/Decisions]] 2026-10-30.
+- **Files:** `prep-tools.js` + `prep-tools.css` (`window.PREP_TOOLS`, acts `x-*`, flag `smd_prep_tools`, default ON,
+  `?tools=0` off) and `prep-timetable.js` + `prep-timetable.css` (`window.PREP_TT`, acts `tt-*`, flag `smd_prep_tt`,
+  default ON, `?tt=0` off). Both optional in `prep-loader.js`; with either missing or off, every screen is as before.
+- **Cross out:** a toggle beside each option before the answer, in practice and timed tests (`r.strike`, run only).
+- **Notes:** pencil in the study bar (not in a timed test), note under the explanation; store `qn[id] = [s, m, text, ts,
+  stem]`. **My notebook** (home Practise and You): Notes and Marked in tests (`mk[id] = [s, m, ts, stem]`, written when a
+  timed test finishes with questions marked), Practise these reloads them from their module files. `qn`, `mk` and `tt`
+  sync through `prep-sync.js` (MAPS / SCALARS).
+- **How others answered:** `GET /api/prep/stats?pct=1&ids=` (public, 60 ids, cached 30 min) returns an item only with
+  `PCT_MIN_N` = 30 answers. Practice answers are POSTed (type `practice`, no id) only with `smd_prep_stats = "1"`, the
+  same opt-in as Tests 2; the switch is also in **Progress and data** (You). Nothing is estimated or seeded.
+- **Rank:** `functions/_prep-rank.js`, served by `/api/prep/stats` (`?rank=1`, POST `kind: "rank"`; one public door for the
+  security scan's allowlist), D1 `prep_score_hist` (k, bin = pct x 10, n); apply
+  `prep-arena-worker/migrations/0006_prep_rank.sql` first. Key `<profile>:<type>[:<paper>]`. Opted in: POST adds the
+  score; else GET reads. `rank`/`percentile` null under `MIN_N` = 20. Shown in the Tests 2 result's Analysis tab.
+- **Setup sheet filters:** New or repeat gains "With my note" and "Marked in tests" (hidden when the pool has none).
+- **Reset progress** (You > Progress and data): one subject (its cards, conf, mod, mt, coach, ky_q, ra) or every subject
+  (also streak days; test history only when ticked). Bookmarks, notes, decks, settings stay. Refused with sync on.
+  Limits (owner 2026-10-30): one reset in any 3 months and at most 3 in any 12 months (`resetQuota`, log `store.rsl`,
+  synced as a scalar). A subject reset counts; a reset that cleared nothing does not. Clearing the app's data also wipes
+  the log, but it wipes the progress with it.
+- **Timetable:** superseded by ReWise (below). A stored v1 subject timetable (`tt.v === 1`) switches to ReWise on the
+  next home draw.
+- **Tests:** `test/prep-study-tools.test.mjs` (pure + server) and `test/run-prep-tools-ui.mjs` (headless; SHOTS=<dir>).
+- **Gotcha:** `.pn-panel .pn-btn:not(.pri)` (prep.css) beats a plain `.pn-btn.x`; the red Reset button needs the panel and
+  sheet selectors too.
+
+## Play (2026-10-30, prep100)
+Owner: "features that make PrepNucleus unique, Gen Z oriented, build all". Decision: [[decisions/Decisions]] 2026-10-30 Play.
+- **Files:** `prep-play.js` + `prep-play.css` (`window.PREP_PLAY`, acts `v-*`, flag `smd_prep_play` default ON, `?play=0` off;
+  optional in `prep-loader.js`). Server `functions/api/prep/play/[[path]].js` + `functions/_prep-play.js`, D1 tables in
+  `prep-arena-worker/migrations/0007_prep_play.sql` (apply before focus, spot board and mnemonics work). Squads live in
+  `functions/api/prep/social` + `prep-social.js`; revenge in `prep-arena.js`.
+- **Home Play section:** a sideways strip (`.pn-strip`): Spot diagnosis of the day, Boss battles, Quick fire, Voice mode,
+  Focus room, Wrapped, Season (Arena on). Streak freezes moved to Your progress (`PREP_PLAY.freezeRow`, 2026-11-17).
+  Swipe feed IS PrepReels since 2026-11-17: `v-feed` and `PREP.open({ play: "feed" })` go through `feed()` -> `PREP_MEDIGRAM.open`;
+  the old feed (`openFeed`, `#pvFeed`) runs only when PrepReels is off (`?medigram=0`), and only then shows its row.
+- **Swipe feed:** vertical scroll-snap cards from 4 random plan modules; a pearl after every 3rd question (only from a
+  question already passed), an image card (eye/PSM atlas) after every 5th. Answers record through `HOST.record`.
+- **Spot diagnosis:** pool = `prep/imglearn/eye.json` + `psm.json` (now copied by build-www; the Eye and PSM atlases were
+  empty in the app bundle before). Pick = hash of the IST day, so everyone gets the same image; right dx + 3 from its deck.
+  10 s. Store `spot`, `spoth[day]`; board POST/GET `play/spot` (Arena consent; right answers by ms).
+- **Boss battles:** per plan subject, 20 questions hard first (`bossPick`), 3 lives (`r.onAnswer` ends the run at 0),
+  `custom` result; store `boss[sid] = { won, best, tries }`.
+- **Quick fire:** one question (a due one when the draw has one). Deep link `PREP.open({ play: "quick" | "spot" | "feed" |
+  "focus" })` for widgets, watch and notifications; the native widget and watch faces themselves are NOT changed yet
+  (Swift/Kotlin, needs a Mac build).
+- **Voice mode:** all speech goes through `window.PREP_VOICE` (Phonon 31M, as the lessons) since `prep131`: `unlock()`
+  synchronously in the Play row tap, a first download shows the `.pn-vdl` card ("One time, 65 MB") in the voice bar and
+  reading waits for it, a saved voice loads quietly; missing/unavailable/error/too-slow (`voiceChoice`) or one failed
+  sentence falls back to the system voice chosen by the lessons' `bestVoice`, text shaped by their `sayText`/`sayChunks`
+  (no copy in prep-play.js). `hush`/`stopVoice` stop Phonon too, `stopVoice` `release()`s it like the lessons' leave,
+  backgrounding hushes and invalidates the token, a length-based watchdog (`sayWatchdogMs`, scaled by rate) keeps a hung
+  `say()` from stalling the session, and the mic opens 250 ms after playback ends (re-`unlock()` after a mic session,
+  system fallback when `play()` rejects). Listens through `SMD_NATIVE.transcribe` only when
+  `Capacitor.Plugins.SpeechRecognition` exists (it throws otherwise), else Web Speech; native ranked alternatives now
+  reach JS via `opts.onMatches` in `native-bridge.js` (the plugin already sent them; JS used to keep only the first).
+  `parseVoice`: risky letter words (a, to, for, be, see, the, eight…) count only as the whole utterance or after a
+  strong cue (option/answer/letter/choice), natural phrases ("I'll go with B", "my answer would be D"), joined forms
+  (optionb, b.), repeats, numbers, corrections after "wait", negations and letter ties give null; option words are
+  normalised both sides (Greek symbols as words, hyphens as spaces, number words as digits, "%" as percent) and match
+  exactly first (60% or one word found in only one option with everything heard belonging to it; joined splits and
+  spelled acronyms join; a fragment like "a beta" never commits), fuzzily only with one clear winner, identical or
+  fully tied options give null, and a leading "I think" or trailing "is the answer" never blocks the match; bare
+  example/NATO words (apple…elephant, alpha…echo) count only as the whole utterance when no option uses the word,
+  "A for apple" answers from the letter before "for", and commands are whole-utterance phrases (repeat/skip/stop in
+  natural phrasing, slower/faster one clamped step) that an option's own words still beat ("stop codon"); a sentence
+  merely containing the word never fires. Partials commit a fast set (standalone letter, whole-utterance command) held
+  500 ms and everything else that parses held 1200 ms (`partialVote`). Every prompt steers to "option B": listening
+  reads "Listening… say option A to D, or read it", a first miss shows what was heard (`Heard "…"` / `Nothing heard.`,
+  status only, never logged or sent) and speaks "Sorry, say option A to D, or read the option.", two misses wait for
+  a tap, listening runs about 10 s and extends briefly mid-word. Bar (`prep133`): speed (the lessons' `lsp.r`,
+  `nextSpeed`/`speedLabel`, used by Phonon `say`/`prefetch` and the system voice; while listening it only saves,
+  during reading it restarts the current block), Repeat (stops speech and mic, clears misses, re-reads the question
+  or the feedback, `unlock()` in the tap) and Stop voice; stopping (button or spoken "stop") keeps a "Voice off"
+  bar with Start voice for the rest of the run across re-renders, Start resumes the same questions with answers
+  kept (saved voice reloads quietly, no card), and leaving or finishing clears it fully. iPhone letter check
+  (2026-11, code only): with `partialResults` on, iOS `Plugin.swift` resolves `start()` empty at engine start, so
+  the bridge never finishes early from that promise, and its `partialResults` listeners attach before `start()`;
+  a recognition error after start rejects an already-settled call (a no-op) and ends as `listeningState stopped`,
+  so the bridge finishes with the last partial (empty on silence) while a pre-start error (permission, busy mic,
+  unavailable locale) reaches `onError`, which Voice mode now treats as "Tap your answer" instead of burning a
+  miss; `onDevice: "prefer"` with no on-device en-IN model silently uses Apple's server recogniser in Swift (audio
+  may leave the phone, offline it errors into that empty finish). Not verified on a phone; the iOS speech plugin
+  never restores the `AVAudioSession` it sets in `start` (no `setActive(false)` in `Plugin.swift`), which only a
+  device can confirm.
+- **Focus room:** 25/50/90 min, `localStorage smd_prep_focus`, heartbeat POST each minute; live count = heartbeats in
+  150 s (`play/focus`). Minutes in `fxm[month]` (under a minute logs nothing).
+- **Wrapped:** story cards from the store only (`days`, `wm[month][subject]`, `mod`, `hr`, `boss`, `spoth`, `fxm`), then a
+  1080x1920 share image (Filesystem + Share on the phone). Before the 6th of a month it shows the previous month.
+- **Seasons:** 8 weeks from Monday 2026-01-05 IST; points = battle win 3, draw 1, each submitted sprint or grand test 1;
+  tiers Bronze 0, Silver 15, Gold 40, Platinum 80, Diamond 140; computed from `arena_battles` and `arena_entries` (no table).
+- **Mnemonic lab:** under an explained question (signed in): top 5 by Helpful votes, add (6 to 280 chars, no links,
+  handles or phone numbers, 5 a day), report (hidden at 3), delete own. Labelled "written by students and not checked".
+- **Streak freezes:** earned, never bought: one for a day with 50 beyond the daily goal, 2 banked at most (`frz`);
+  `applyFreezes` on the first home paint of a day covers a gap right before today; `specialty-core.js streak()` treats a
+  used day as a link that does not add to the count.
+- **Squads:** a study group of 3 to 6; GET groups adds `squad, streak, todayAll` (`squadStreak` = days in a row every
+  member hit the target); GET `squads/board` ranks squads by questions this week.
+- **Revenge:** `battleStep` keeps `log` of closed rounds; the battle end offers "Revenge: replay the N you missed" (study
+  run, `norec`, items `_s: "deck"`, `_rv`), then Battle again.
+- **Hooks in prep.js:** `HOST.record/finish/poolFor/countFor`, runQuestions `onAnswer`, `onRender`, `norec`; record() calls
+  `PREP_PLAY.noteAnswer` (hour, month, freeze earn).
+- **Leaving the Arena** deletes play rows (`socialDeleteStmts`).
+- **Tests:** `test/prep-play.test.mjs`, `test/prep-play-server.test.mjs`, `test/run-prep-play-ui.mjs` (SHOTS=<dir>).
+- **Gotchas:** `app.js` reassigns `window.SMD_AUTH` after boot: a UI test's signed-in stub must be pinned
+  (defineProperty), or calls go out unsigned at random. Chromium has its own `window.SpeechRecognition`; stub both names.
+  Home bar: the Menu button is `display: none` under the tab bar (a `visibility: hidden` one kept its slot and pushed
+  Search in from the edge).
+
+
+
+## MediGram (proposed, 2026-10-31)
+
+**2026-11-17 rebuild:** PrepReels now runs on the real bank (random modules across every subject of the exam), mixes questions, pearls, lessons, images and the cleared CliniX videos (played through the `stewardmd.in/_site/yt` shim, since YouTube rejects capacitor://). Files: `prep-medigram.js` (feed), `prep-medigram-media.js` (shim player), `prep-medigram-data.js` (`mixFeed`, flags, break timer). UI test: `test/run-prep-medigram-ui.mjs`. See Decisions 2026-11-17.
+
+Optional short-form adaptive learning feed inside PrepNucleus: MCQs, explanations, first-party micro-lessons, curated clinical discovery and spaced recall. Reuses the existing bank, lessons, My Mistakes, bookmarks and FSRS-6; it does not create a parallel learning engine. Proposed flag: smd_prep_medigram (default OFF). YouTube is an optional compliant public-video source only; personalised Shorts feeds are not imported or cloned. Smart Break is time-bounded and deferred until the Study Feed is validated. Full product, architecture, rollout, policy, privacy, measurement and test plan: [[plans/PrepNucleus-MediGram]].
+
+
+## PrepNucleus Sound (proposed, 2026-10-31)
+
+Optional background-music layer for reading, MCQs, lessons, MediGram and mock-test preparation on Android and Web/PWA. One provider-independent Sound Dock supports embedded playback where officially permitted and external-app handoff otherwise. Proposed flag: `smd_prep_sound` (default OFF; requires `smd_prep`). MVP starts with provider handoff plus a first-party licensed-audio path; Apple Music is the first embedded catalogue candidate subject to Android SDK and commercial validation. Spotify remote controls/streaming require written commercial approval; no unofficial provider APIs or scraping. Full architecture, provider matrix, Android/web lifecycle, privacy, licensing, rollout and test plan: [[plans/PrepNucleus-Sound]].
+
+## ReWise, the revision plan (2026-10-31, prep101)
+Owner: "see the timetable your PrepNucleus vs ChatGPT created, find the flaws, name it ReWise"; "revision should be
+integrated into the app, reminding us what to read, what to practise". Decision: [[decisions/Decisions]] 2026-10-31.
+- **Why v2:** v1 planned by subject, so a one-subject paper (NEET-SS Medical Oncology, 104 topics) showed "Medical
+  Oncology" on every day. It had no grand tests, no daily routine, no use of weak data, and did not flag a past exam date.
+  Its lists also sat at the left edge on the iPad: `.tt-week { margin: 0 }` beat `.pn-body > * { margin: auto }`.
+- **Files:** `prep-timetable.js` (still `window.PREP_TT`, acts `tt-*`, flag `smd_prep_tt`), `prep-timetable.css`. Pure
+  planner exported for node: `tierOf whyOf priority pack kinds plan blocks missed readSet weakest summary`.
+- **Store:** `tt = { v: 2, ex, start, end (first reading by), off, gt (weekday or -1), hrs, order, weak: { mid: 1 },
+  days: [{ d, k, t?, g? }], strong, topicsAll, tk: { day: { block: 1 } } }`. Exam date stays in `pl.date` (the editor
+  writes it there). Synced as the `tt` scalar.
+- **Day kinds:** learn (topics), gt (Friday by default, never in the first 3 days or the taper), gtr (next study day:
+  error review + repair on the 3 weakest topics with 10+ answers), rev (whole sections, weakest first, 3/4 of the
+  revision days), mixed, taper (last 2 days when the exam is 10+ days out), rest, exam.
+- **Topic tiers (own numbers only):** 1 weak (ticked, <60% over 10+, or a quarter guessed/confused), 2 under 10
+  answers, 3 rest, 4 strong (80%+ over 30+, no first-reading day). Reasons shown under today's topics.
+- **Blocks (share of hrs):** learn = recall 10, read 30, topic MCQs 25, mixed 15, errors 15, quick recall 5; questions
+  at 1.5 min each, reviews 0.5 min. Each block has Start/Open (p-go items, l-open, module, tt-err = mistakes, k-open)
+  and a tick (`tt.tk`).
+- **Integration:** `PREP_TT.planItems` makes Today's plan when ReWise is on (`prac` and `mix` items: progress = answers in
+  their modules since the plan was made, `modAnswers`; a grand test is `mock` with `full`). `PREP_PLAN.ensure(h)` makes the
+  plan from the ReWise screen. `PREP_TT.notice(h, 0|1)` gives "Read X. Practise N questions on Y." for the snapshot
+  (`rw`), smart nudges (`rw_today`, `rw_next`; never on a rest day) and the daily reminder (title "ReWise: ...").
+- **Missed days:** a past learn day whose topics have no answer since that day. Re-plan lays the unread topics from
+  today; nothing is doubled up.
+- **Block progress (today):** measured where the app can see it, so the tick sets itself: Recall, Topic MCQs, Mixed
+  MCQs, the grand test and a lesson from Today's plan items; Error review from its own run over My mistakes (newest
+  first, `tt.ac[day] = { err, errT }`, counted by the runner's `onAnswer`); Quick recall from flashcards graded today
+  (10 to 40). Reading notes without a lesson stays a hand tick (`tt.tk`). Mixed never shares a module with today's
+  topics, so the two counts stay apart.
+- **QBank modules per day:** under Today, the day's modules (learn: its topics; rev: its sections' modules, 8 shown then
+  Show all; review day: the repair modules), each with its question count (`tt.tn`, real counts from the indexes only),
+  unique questions seen (card keys), accuracy, misses in the test, a seen bar, and `data-act="module"` to open it.
+  Question targets never exceed what the modules hold. The PDF's date table names the modules with their counts.
+- **Grand test review:** prep.js now keeps each finished test's misses in `mh[]` (`wq` ids, 150 max; `wm` per module).
+  A test day's First review and the review day's Error review become "Name each error" (`tt-gtrev` screen: each miss
+  still in My mistakes with the runner's four reasons, saved as `mt[id][2]`; "Answer these again"). The block ticks when
+  every miss is named; the review day repairs the test's 3 most-missed modules (fallback: weakest overall) and says
+  "From Fri's test: 12 misses, 8 named: Did not know 5, ...". Pure: `lastTest missTop tagCounts`.
+- **Checked on the real bank:** NEET-SS Medical Oncology, 46 days at 8 h: 92 topics with questions, 3 to 6 a learn day,
+  weekly test and review, 3 section sweeps, mixed, 2 light days. Several topics: the card heading reads "4 topics,
+  weakest first" with each topic and its reason below.
+- **PDF:** "Share the plan as PDF" draws the whole plan (routine, own-number priorities, every remaining day, the
+  grand test protocol, rules) with `pdfDoc`, a small PDF 1.4 writer in the file (Helvetica, WinAnsi, AFM widths for
+  wrapping, no library). The phone shares it through Capacitor Filesystem (CACHE) + Share; without the plugins (the
+  test harness) it is a download (`window.__rwPdf`). `PREP_TT._pdf(h)` returns the bytes for tests.
+- **v1 switch:** a stored subject timetable becomes ReWise by itself on the next home draw (same subjects, dates and
+  rest days, grand test Friday unless Friday is a rest day), with a one-time toast.
+- **Tests:** `test/prep-rewise.test.mjs` (planner, reminders, PDF structure: offsets, lengths, footers, wrapping);
+  `test/run-prep-tools-ui.mjs` ReWise section (phone and iPad column, home plan, block progress, Error review run, PDF
+  read back with pdftotext when installed, v1 switch, rest day, past exam date).
+
+## Image Library (2026-11-04)
+
+Every PrepNucleus subject screen shows an "Image Library" button next to the atlases (`prep-imglearn.js`, act `il-imglib`), opening the shared central image bank ([[Image Library]], flag `smd_imglib` default ON) filtered to the subject system where one maps. Lesson images (`vis.kind "image"`) and the ECG atlas tracings are part of the bank.
+
+## Celebrations back (owner 2026-11-11)
+- Right answers in a row in a practice set burst confetti with the celebration buzz at 3, 5, 10 and every 10 after
+  (`streakCele` in prep.js, from `answer()`; practice only, once per question). A boss win is a full celebration
+  card with a big burst (`bossDone` in prep-play.js, key `prepboss:<sid>:<t0>`). Both go through the app-wide
+  `SMD_CELEBRATE` (smd-celebrate.js) and `SMD_HAPTICS.celebrate` (success + three pops), not the retired
+  `PREP_MOTION.confetti`. Off under reduced motion; kill switch `smd_confetti = "0"`. Test: run-prep-play-ui.
+- "You are the boss" clip (owner 2026-11-11): a boss win and 100% on 5+ questions play boss-cele.js (male/female
+  doctor by profile gender) instead of the card. See Decisions 2026-11-11.
+
+## Learn more group (2026-11-17)
+Owner: "consistent spacing, alignment, touch targets and typography"; "Learn more becomes a distinct section rather than
+a collection of floating buttons". Under every answered MCQ (practice, review, test solutions) `prep.js lmGroup()` wraps
+the Know more slot, the interactive-figure row and Ask MaiK in `<section class="pn-lm">` titled "Learn more". CSS
+(`prep.css`, before the Why chips block) flattens the Know more rows (`display: contents`) into one inset list: 60px
+rows, 32px icon tile per kind (book, lesson, drug, protocol, cards, Nucleus360, figure, more), title over kind, chevron,
+hairlines. Fallback rows keep a neutral tile. Then (owner: "3D effect and differentiation between buttons") each row became its own raised key: top-lit gradient, hairline edge, soft drop, 1px press; block now sits before "Reasoning explanations" (that block bans shadows) with an `html body` specificity bump. The ID chip is a quiet left-aligned line. Inner label markup unchanged
+(tests pin it); icons are masked pseudo-elements. Items with the reasoning body (RX) keep Know more inside `.pn-rx`; the
+group then holds the figure and Ask MaiK. Known: `run-prep-relabel-ui` q4 and `run-beta-figure-ui` paracetamol fail on
+main before this change.
+
+## Compact home (2026-11-17, prep180; order prep183)
+Owner: "Homepage is overwhelming, more options more scrolling" and "Swipe feed and PrepReels are same, unite them". Phone home
+went from 6.7 screens to 3.7. Same rows and actions, laid out tighter (CSS block "Compact home" near the top of prep.css,
+ahead of the scoped "Reasoning explanations" / "Why option chips" blocks whose tests read everything after their marker):
+- Order (owner, same day, then moved by the owner's markup): readiness score, Question of the day, Today's plan (`#pnPlanTop` and `#pnPlanList` are separate boxes so `homeMounted` never wipes it), Practise, IQoach, Play, Subjects,
+  Your progress, Compete. `#pnQotd` keeps 300 px (`.pn-qotd-wait`) until the question loads, so the plan does not jump;
+  no question (offline, empty, failed index load) hides it.
+- PrepReels: one `.pn-next`-style card under Solve next (`.pn-mgh`), Saved beside it once anything is saved.
+- Practise: `.pn-group.pn-grid4` icon tiles (auto-fit, min 78 px: 4 a row on a phone, 3 under 360 px, one row on iPad),
+  subtitles hidden. Nucleus360, ReWise, Custom, Mistakes, Weak areas, Bookmarks, Previous year papers (NEET-PG), Cards due, decks.
+- With the tab bar (`G.PREP_NAV`) these leave home: My stats, Friends, Accuracy, Settings, Notebook (You tab) and Mock exam
+  (Tests tab). Without prep-nav.js they stay. Settings stays one tap away as "Change plan" in Today's plan once a plan exists.
+- Subjects: first 6, then "Show all N subjects" (`subs-all`, `st.subsAll`, CSS `.pn-cut`); the DOM keeps every tile.
+  NEET-SS scoped homes are not cut. Tests > QBank lists every subject too.
+- Harness note: overflow checks must skip `.pn-strip` (its off-screen cards are scroll content, not page overflow).
+
+
+## Auto explanations (2026-11-20, `?v=prep195`)
+Owner (Revenge screenshot, "No explanation is stored for this question yet"): "I shouldnt see a single mcq without explanation. Fix all. Use haiku 5.5".
+- **Cause of the screenshot:** Arena battle questions reached the phone as stem + options only, so Revenge items had no `exp`/`x`.
+  Now `functions/_prep-arena.js expOf` keeps the bank's stored explanation (`exp`, `x`, `r`, `kp`, capped) on each drawn item,
+  `prep-arena-worker` keeps it in the room and sends it only in the round result `r` (`e`), never with the question; `prep-arena.js`
+  puts it on the Revenge items. The worker needs `wrangler deploy` (prep-arena-worker) for this half.
+- **Every other gap:** `functions/api/prep/explain.js` (POST `{ q, o, a }`): `claude-haiku-5-5` (env `PREP_AX_MODEL`), effort medium,
+  json_schema `{ key, notes, others: {letter}, pearl }`, told the key, never asked to judge it. One copy per question in R2
+  `PREP_BANK_R2` `prep-explain/v1/<sha256>.json` (outside `prep-bank/`), served to every later caller with no call. Limits (code
+  defaults): 300 a day signed in, 40 by IP for guests, $4 a day all callers (KV `prep:ax:*`); `PREP_AX_ON` "0" turns it off. Uses
+  the existing `ANTHROPIC_API_KEY` (`key::workspace`); no new binding.
+- **Client** (`prep.js`): `whyHtml` no longer says "No explanation is stored"; `autoExplain(it)` starts on question render (ready by
+  answer time), fills `.pn-ax` in place (`axFill`, no repaint), sets `it.x` + `it._ax` so Ask MaiK and the offline teacher read it,
+  shows "Explanation written by MaiK AI. Report it if something looks wrong." Phone copy: localStorage `smd_prep_ax` (newest 400).
+  Offline/failure: "could not be loaded" + Try again (`axretry`).
+- **Not done:** a bank-wide Batch backfill (no R2/Anthropic creds in the cloud session). The route fills each question on first view
+  and shares it, so the gap closes as questions are seen.
+- Tests: `test/prep-autoexplain.test.mjs`; `test/run-prep-explain-ui.mjs` (stubbed `/__ax`). Its "nothing scrolls sideways" check
+  fails on main too (measures during the reveal slide).
+- **Bank fill (2026-11-20):** `tools/prep-fill-missing.mjs` (owner-run, needs `~/.stewardmd-secrets/r2-s3.env` and the Anthropic key):
+  `scan` reads every served file from R2 (live bank version per subject, listed overlay sets, PYQ), `run --max-usd n` writes the
+  missing explanations with claude-haiku-5-5 Message Batches (resumable, one retry), `apply --yes` uploads the changed files and then
+  the touched manifests. Items get `x`, `r` (when none) and `ax: 1`. Work dir `~/prep-data/fill-missing`. Test: `test/prep-fill-missing.test.mjs`.
+
+## Fixes 2026-11-27 (owner screenshots)
+- Lesson image "Image Attribution and License (i)" opened its sheet behind the PrepNucleus overlay (z 60 under 885); now z 1000 (`prep-pearl.css`).
+- Learn more lesson rows use the lesson index title when the links shard carries only a slug ("Lesson: son cll"): `titled()` in `prep-reason.js`.
+- NEET-SS Medical Oncology topic rows: `lesFor()` in `prep-pyqss.js` corrects lexical mismatches from `tools/pyq-ss-build.mjs` (Cisplatin emetogenicity -> `son-cinv`); the build applies the same map.
+- Ask MaiK on iPad with a hardware keyboard: WebKit panned the page for the small shortcut bar; `onVV` in `prep-ask.js` undoes the pan when the gap is under 160 px. Not yet checked on the iPad.
+- `son-fn-infections` step 5 now lists all seven MASCC criteria (max 26). Phones that cached the lesson (remote media builds keep it in IndexedDB) need the R2 copy at `app/prep/lessons/v1/` re-uploaded or a Review Desk lesson fix.
+
+
+- 2026-12-01 (owner: "All videos play at 2x speed, half their time"): the celebration films, the PrepNucleus intro and the boss clip play at playbackRate 2 (defaultPlaybackRate too, so an orientation src swap keeps it). Haptic beats follow the video clock, so they stay on the hits; the boss hero fallback timer is halved.
+- 2026-12-01 (owner: "1.5x please and PrepNucleus also"): every video (celebration films, PrepNucleus intro, boss clip) now plays at 1.5x instead of 2x.
+- 2026-12-02 (owner): the PrepNucleus intro is back at 1x (films and boss clip stay 1.5x). Strong haptics: a heavy thump at the start, a double pulse on each hit, a success tap as the logo settles. The first intro ever is unskippable; after that a small liquid-glass skip button sits bottom right (localStorage smd_prep_startup_seen).
+
+## Free access: owner grants and PrepNucleus codes (2026-12-04, `?v=prep234`)
+Owner: "give powers of granting access to PrepNucleus to any user in admin section (to students without payment) or
+coupon based access (coupon created in admin)".
+- **Storage**: `entitlements/{uid}` fields `prepGrantExp`, `prepGrantForever`, `prepGrantSource` ("admin" or
+  "coupon:<CODE>"), `prepGrantAt/By/Note`. Kept APART from paid `prepProExp`, so removing a grant never removes paid
+  time, and a grant is never counted as a payment (`prepFirstPaidAt` untouched). `prepProView` returns whichever
+  ends later, plus `grant` when one is live. Code: `functions/_prep_pro.js grantPrep / revokePrepGrant / grantView`.
+- **Admin, User control**: "PrepNucleus Pro" section on any account: 1 month to 1 year or no end date, optional note,
+  Remove free access. Endpoints `POST /api/entitlements/admin/prep-grant|prep-revoke|prep-status`
+  ({uid|smdId|email|regNo, days|forever, note}), owner-gated like the rest of `admin/`.
+- **Admin, Coupons**: "Unlocks: PrepNucleus Pro" makes a `type:"prep"` code (`functions/_coupons.js`), optional
+  "Verified students and interns only" (`studentsOnly`, checked against the `traineeVerified` claim). Revoking a code
+  removes only grants that still came from it; paid time and later owner grants stay.
+- **App**: PrepNucleus Pro screen has "Have a code?" (POST `/api/billing/coupon/redeem`). Hidden on iOS, as the app
+  Pro paywall already does: App Store rule 3.1.1 bars unlocking content with the app's own codes. Owner grants are
+  server-side and work on iOS. Free access shows "Given to you free of charge. Nothing to pay or cancel."
+- Tests: `test/prep-access.test.mjs`, `test/run-userctl-admin-ui.mjs`, `test/run-prep-pro-ui.mjs`.
+- **Confirmation email** (2026-12-04): `functions/_email.js prepEmailOpts / emailPrepConfirmation`, same Apple-style
+  shell as every StewardMD email plus a new `receipt()` rows block. Three versions: paid (receipt: plan, access until,
+  amount only when the payment carried it, method, date, reference), admin ("Given by The StewardMD team", Free),
+  code (the code, Free). Sent by `_prep_pro.js notifyPrep` from: `fulfilPurchase` (once per payment ref; webhook
+  replays send nothing), the admin grant (User control "Email them", ticked by default), the first redeem of a
+  PrepNucleus code. Greets by first name (students), never "Dr.". Store purchases do not promise the 7-day refund.
+  Preview: `/api/email-preview?kind=prep-paid|prep-store|prep-admin|prep-coupon` (owner). Needs `RESEND_API_KEY`.
+
+## Import MCQs: copy always works, imported modules sync (owner, 2026-12-07)
+- **Copy:** `prep-import.js copy()` copies inside the tap with `execCommand("copy")` on a hidden 16 px textarea first
+  (the iOS WebView refused `navigator.clipboard.writeText`, the "Copy did not work" toast on iPad), then the Clipboard
+  API, then the share sheet (Capacitor Share, else `navigator.share`). No `@capacitor/clipboard` in package.json; adding
+  it would need a store build. Headless check: Clipboard API forced to reject, a real CDP click still copies.
+- **Sync:** imported modules (`imp_<sha12>`) were never backed up: the decks route and `fromPayload` only took `gen_`.
+  Both take `imp_` now. Owner rule: the account holds at most 500 imported questions and takes at most 500 new ones a
+  calendar month (IST); a new import pushes the oldest imported decks out of the account (row kept `gone = 1`, so it is
+  never sent again; 410), never off a phone. Decks on a phone stay forever. The client sends `X-Prep-Count` and
+  `X-Prep-Created` (the blob is encrypted, so the count is declared); 429 month-limit retries next push, 409 older /
+  410 / 413 stay on the phone only. Migration `prep-arena-worker/migrations/0009_prep_decks_imported.sql` (additive)
+  MUST be applied to `prep-arena-db` before the route deploys: the route reads `gone`. Other phones get the module from
+  Your decks (`restore()`). Generated decks are not counted. Tests: `test/prep-decks.test.mjs` imported-budget case.
+- **Round 2 (owner 2026-12-07, items 2/4/5/6):** (2) Fix the answer key on your own copy: under the explanation of any
+  own-deck question (`prep.js` calls `PREP_IMPORT.fixHtml(it, L)` when `own`), "Answer key wrong? Fix it on your copy"
+  opens option chips; `setKey` saves `a` (first original kept in `a0`, shown as "You changed the key from A to B") to
+  IndexedDB, bumps the manifest and `changed()`, so it syncs with the deck. (4) `PREP_DECKS.autoSync(force)`: restore
+  then push, 4 s after PrepNucleus loads, on `PREP_ACCT.onChange` and on coming back to the app (at most every 10 min);
+  Your decks refreshes through `onRestore`. (5) `PREP_DECKS.where(id)` from `smd_prep_deck_bk.st`: "In your account",
+  "On this phone only" (pushed out, or over 500 questions), "Syncs next month" (429) in each Your decks row; the import
+  screen toasts the last two 6 s after saving. (6) "Paste the reply" reads the clipboard in one tap (native
+  `@capacitor/clipboard` when the build has it, else `navigator.clipboard.readText`, else focus + "press and hold") and
+  reads the reply at once. `@capacitor/clipboard ^8.0.1` is in package.json: it needs cap sync + a store build; until
+  then copy and paste use the WebView paths. Test: `test/prep-decks.test.mjs` "imported module: syncs to a second phone".
+- **Round 3 (owner 2026-12-07):** (a) **Delete is everywhere.** `DELETE /api/prep/decks/<id>` leaves a tombstone
+  (`gone = 2`, empty blob); the list returns `deleted: [{ id, at }]`; `prep-decks.js dropDeleted` (inside `listing`, so
+  every restore/push/autoSync) removes the local copy unless it was made after `at`, and records `DEL_KEY[id] = at`.
+  A PUT of a deleted id is 410 unless `X-Prep-Created > at` (a PDF deck remade from the same file has the same
+  deterministic id), which revives it. An offline delete is re-sent on the next push. Tombstones older than 180 days
+  are dropped. Gone codes: 1 pushed out (imported budget), 2 deleted. File restore now also takes `imp_` files.
+  (b) **Biostatistics in every NEET-SS group**, including the own-paper groups (Medical Oncology, Critical Care):
+  `tools/prep-ss-groups-build.mjs` adds it to all groups; INI-SS `iniSubjects` already added it to every course.
+  (c) **Custom module topics:** each picked subject gets a Topics row (`.pn-cm-th`) that opens to "All topics" + one
+  chip per topic; `cm.tops[sid]` holds picked module ids (none = all); `cmMods` feeds both `startCustom` and
+  `scopeCustom`. Tests: `test/prep-decks.test.mjs` delete-everywhere case, `test/prep-ss-groups.test.mjs`,
+  `test/run-prep-ui.mjs` custom-module topic checks.
+- **Voice on any MCQ (owner 2026-12-07):** every study-mode question set shows a mic in the question bar
+  (`PREP_PLAY.micHtml(r)`, added in prep.js next to the bookmark). Tapping it (`v-voicehere` -> `voiceHere`) turns the
+  set on screen into a Voice mode run: `r.onRender` gets `voiceStep` (chained after any existing hook), then
+  `resumeVoice()` unlocks audio inside the tap and reads from the current question; same bar, Repeat, Stop, speed, natural
+  voice download and spoken answers as Voice mode. Not in timed tests. Leaving stops it (`PREP_PLAY.back`). Test:
+  `test/run-prep-ui.mjs` "voice:" checks.
+
+## Account deletion removes the server rows (2026-12-07)
+`purgeUserData` (functions/_lifecycle.js; used by Delete account and the unverified-account sweep) now deletes the
+user's PREP_ARENA_DB rows: `prep_sync` (sha256("prep-sync|"+uid)), `prep_decks`/`prep_deck_keys`/`prep_deck_month`
+(sha256("prep-decks|"+uid)), and the Leave Arena set (arena entries, battles marked 'gone', `socialDeleteStmts`,
+`arena_players`) by `uidHash(uid)`. Before this, a deleted account's PrepNucleus data stayed on the server. Each
+statement runs alone so a missing table does not stop the rest. A new per-user table must be added there too.
+Test: `test/account-purge-prep.test.mjs` (real schema + migrations, another user's rows stay).
+
+### Paste the reply = instant module (2026-12-07)
+- `takeReply` in `prep-import.js`: whatever the Paste button reads (native `@capacitor/clipboard`, else `navigator.clipboard.readText`), or whatever is pasted into the box, is parsed and saved as the module at once (student mode). No "Read" or "Make" tap.
+- The native clipboard plugin is NOT in the store binaries yet (not in `ios/App/CapApp-SPM/Package.swift`). Until a store build with `cap sync`, iOS relies on WebKit's Paste bubble and Android WebView refuses `readText`, so the fallback focuses the box and builds on paste.
+
+### Voice mode on Whisper tiny + dock (2026-12-07)
+- iOS: Voice mode listens with Whisper `tiny-q5_1` (31 MB, downloads on first Voice mode start) through `SMD_NATIVE.transcribeWhisper`, prompt "Option A. Option B. ...", 700 ms end-of-speech stop. Android keeps the system recogniser (its Whisper plugin has no end-of-speech stop). Whisper error falls back to the system recogniser.
+- Voice controls moved from a top bar to a bottom dock (`.pv-vdock`, four dots: speak/listen/think/idle via `data-st`); choices show "A 1" while voice is on (`.pv-von`, `data-n` on `.pn-l`). MaiK buddy stands on the dock (`PREP_BUDDY.place`).
+
+### Voice mode live listening + Gemini-style dock (2026-12-07, round 2)
+- Each session runs a readiness gate (`readyAll`): natural voice (Phonon) + listening model (Whisper `tiny-q5_1`), with progress in the dock; then says "Voice ready. I am listening." Mode is fixed per session: `live` (iOS, plugin has `flushTranscribe`), `turn` (system recogniser), `none` (tap). No switching reader or listener mid-session; a stalled Phonon sentence is retried once, a second failure moves the session to the system voice for good.
+- Live: one Whisper session (`silenceEndpointMs: 0`, no prompt so silence cannot invent an answer), flushed every 1 s. `livePick` accepts only programmed words + near spellings (next/skip/repeat/stop/slower/faster, "option" + letter or number, a lone letter/digit), max 4 words. Echo guard: audio captured while the reader was talking is dropped if it is mostly the words just read (`echoOf`) or the reader's own "Option X" (`saidOption`). No echo cancelling exists natively (Whisper session uses `.measurement`); that needs a native change.
+- With Phonon reading, the mic is re-opened after each reading (`liveFresh`), since web view audio may take the audio session.
+- Dock: `.pv-vdock` dark pill, flowing light (`.pv-vglow i`, state via `data-st` listen/speak/think/idle/off), state line `#pvVoiceT` + heard words / hint `#pvVoiceS`.
+- Settings ▸ Voice models (voice.js): "Downloaded on this phone" (all installed Whisper models + the natural voice, sizes, delete) and "PrepNucleus Voice mode" (tiny listener + natural voice).
+
+### Voice mode liquid waves, Import MCQs on Your decks, 2x speed (2026-12-07, round 3)
+- Dock light is two canvases in `prep-play.js` (`waveDraw`/`waveRun`): a CSS-blurred glow layer (3 colours, additive in dark) and a shaded liquid body with a crest sheen. Height follows the voice: `PREP_VOICE.level()` (real loudness of the natural voice, 20 ms envelope from `envOf`), a speech-like swell for the phone voice, a surge when words are heard. Silence = still river at the floor. rAF runs only while the dock is on screen; reduced motion draws one still frame.
+- The user's own mic loudness is not available to JS (the Whisper plugin does not emit levels), so their waves surge when words are recognised (about 1 s late). True mic level needs a native change + store build.
+- Dock headline is the live words: the sentence being read, then the words heard; the state sits under it.
+- Your decks: Make a deck and Import MCQs side by side (`.pc-mk2`, `g-imp` routes through prep.js to PREP_IMPORT).
+- Speeds now 0.75 to 2x (`SPEEDS` in prep-lessons.js, shared with lessons).
+
+## Voice mode: mic closed while reading (2026-12-08, prep245)
+Owner: with the live mic open, the recogniser heard the reader, and the reader came out of the earpiece. Cause: an open Whisper
+capture keeps iOS in play-and-record (call) mode, and the web view's audio then routes to the receiver. Fix (JS only, OTA):
+`speak()` closes the live mic (`liveStop`) before the first sentence (250 ms for the route to return to the main speaker), and
+`liveFresh` re-opens it after every reading, for both the natural and the phone voice. Trade-off: no talking over the reader;
+commands are heard in the pauses. Talking over the reader would need native echo cancelling (voice processing on the Whisper
+input node) plus a forced speaker route, which needs a store build. Browser check: "the mic is never open while the reader speaks".
+iPad (same day, prep246): at 700 px and wider the voice dock gets a taller sea (canvas +200 px, +280 px on tall screens), a
+24 px caption, 56 px buttons, an 880 px pill and more bottom room so the subtitle clears the liquid. Browser shots
+`play-voice-ipad` (820x1180) and `play-voice-ipad-land` (1180x820).
+Deaf mic fix (same day, prep247): owner shouted, nothing heard, mic dot on and dock "Listening". Cause: closing and re-opening
+the mic around every sentence let a stale "listening" event from the closed session mark the new one open; the first flush hit
+the plugin before capture (silently dropped, no event), so `lv.pend` stayed 1 and no flush was ever sent again. Fix: a flush with
+no answer is given up after 4 s, and the mic re-opens 150 ms after reading (cancelled when the next sentence starts).
+
+## Voice setup, once, like setting up Siri (2026-12-08, prep248)
+The first time Voice mode starts in live mode (iOS, Whisper always listening) and `store().vset` is unset, the dock runs a
+setup before any question: the reader says a sample (volume, main speaker) and asks for "yes", then the user says Option A,
+Option C, Next and Repeat (9 s each, one retry). A word Whisper hears as something else ("often sea" for option C) is
+saved as this user's alias in `vset.al` and matched first in `liveHeard` (`aliasPick`). Never learned: Whisper's silence
+talk ("thank you" etc.), anything over 4 words, anything that already parses as another command, and a hearing given for
+two different words (dropped). Skip saves `vset.skip`; nothing heard at all saves nothing, so it runs again next time.
+Turn mode (Android, older builds) has no setup. There is no re-run button yet.
+
+### Voice mode mic: end-of-speech turns (prep249, 2026-12-08)
+Owner: still nothing heard after OTA 912. The live mic no longer flushes one-second slices to Whisper. Each listen is one
+`transcribeWhisper` turn with `silenceEndpointMs: 700` (the native VAD path MaiK Ask uses), so the whole phrase is
+transcribed at once and arrives as `onFinal`; the mic then reopens. A turn with no end (steady noise) is closed at 8 s
+with `stopWhisper`. Still closed while the reader speaks. Not device-verified (phone on Wi-Fi only, no logs).
+Same PR: the live echo filter is gone (it dropped "option D" because the reader had just said "Option D. C8"; the mic is
+closed while reading, so it is not needed). Spoken "next"/"skip" before an answer now moves on directly: study mode has
+no Next button until answered, and the old fallback called finish, which did nothing.
+
+### Live conversation voice mode (prep250, store build 73+, 2026-12-08)
+Owner: "should feel like live voice mode on Claude or Gemini, where people converse normally". New mode `duplex`,
+chosen first when the Whisper plugin answers `liveAvailable` (native `LiveVoiceEngine.swift`, iOS 26+):
+- One AVAudioEngine, `.playAndRecord` + `.voiceChat`, voice processing on the input (Apple echo cancelling), loud speaker.
+- The reader's speech plays THROUGH that engine (`livePlay` takes Phonon PCM as base64 16-bit, `liveSay` renders the system
+  voice natively), so the canceller removes it. The mic is never closed during a session.
+- Apple `SpeechAnalyzer` + `SpeechTranscriber` (on-device, volatile + fast results) stream words: events `liveText {text, final}`,
+  `liveState`, `liveLevel`, `liveError`.
+- JS (`prep-play.js` dup*): barge-in (talk over the reader stops it; echo residue of the current sentence is ignored), a
+  phrase acts on final or after 650 ms still, de-duplicated by key so one "next" moves once. Natural phrases: `talkPick`
+  = TALK_W (why/explain, go back, I don't know -> tells the answer) + aliases + `parseVoice` + `livePick`.
+- Voice log: five taps on the dock text copy `PREP_PLAY.voiceLog()` (mode, heard, barge-ins, acts, errors); console `[PN-voice]`.
+- Build 72 and Android: `liveAvailable` missing, so the Whisper turn mode (prep249) runs as before.
+Not device-verified at merge.
+
+### prep251: the reader no longer answers itself (2026-12-08)
+Echo leaking past the canceller is checked during reading and for 1.5 s after (`DUP_TAIL`, late finals). While reading,
+a barge-in is judged only on words the reader did not just say. OTA 914/915 had shipped old main because ship.sh had a
+fixed PR number; build 73/74 bundles were newer than the OTA, so auto-update downgraded voice mode until OTA 916.
+
+### prep252: option words, why, staying live (2026-12-08)
+- `textPick`: an option's own words win over its number ("3%" = "Approximately 3%", not option 3); only when the phrase has
+  content beyond a bare letter/number and fits exactly one option; command words never match.
+- "why" just after moving on (within 30 s, `V.lastFb`) explains the last question, then re-asks the current one; before
+  answering it says "Please answer the question first."
+- An audio interruption reopens the live engine after 2.5 s (`dupRevive`); coming back to the app resumes a duplex session.
+
+## NEET-SS Medical Oncology PYQ bank (2026-12-08, prep253, branch `prep-onc-pyqbank`)
+Owner: "Convert into MCQS with explanation everything 100% similar into app named as seperate PYQ module in NEET SS
+MEDICAL ONCOLOGY SECTION" (a 433-page PDF export, 302 questions).
+- **Tool** `tools/pyq-ss-pdf.mjs <pdf> [prep/pyq-ssb/out]` ($0, no model): pdftotext -layout + pdftohtml -xml. Format
+  "Question No: / Question ID: / Question: / Answer Options: / (A): / Correct Answer: X / Explanation: / Explanation of
+  other options: / Reference:". Stem, options (source order, no shuffle), key and explanation kept as the source has
+  them; wrapped lines joined (also across page breaks), bullets as "- ", short "Heading:" lines bold, the other-options
+  part appended, references kept as "Reference: ..." lines (prep-expfmt chips). Dropped: platform question IDs, the
+  title page, every link. `assertClean` from `pyq-ss-build.mjs` fails the build on a source name. Figures: placed by
+  page position after the last section label; stem -> `img`, explanation -> `img` + `imgPlace: "exp"`, or `ximg` when
+  the item also has a stem figure (new: `prep-pyq.js figure()` reads `ximg` for "exp"; `prep.js hasExplain` counts it so
+  a figure-only explanation never asks MaiK). Names are bank paths `v5/pyq-ssb/img/pyqssb-<n>-q1|x1.webp`.
+  The 65 figures carry the source platform's semi-transparent logo watermark. Owner decision 2026-12-08: "Ship as they
+  are" (offered: rebuild as our own tables/redrawn diagrams, or leave figures out). An exception to the no-watermark rule
+  for this module only; the multi-image watermark subtraction tried first does not work (the logo moves between figures).
+  First run: 302 items, 7 sets of 50, 65 figures, 0.09 % of source words absent (link fragments only), keys A107 B110
+  C55 D30 as in the source. No year per question in the source: `pyq: []`, so no "Asked in" chip; provenance "Recall question."
+- **Data** gitignored `/prep/pyq-ssb/`; R2 `prep-bank/v5/pyq-ssb/` via
+  `node tools/prep-upload-bank.mjs --dir prep/pyq-ssb/out --as v5/pyq-ssb --yes`. Route `PYQ_RE` allows `pyq-ssb`;
+  its index.json is short-cached like the other PYQ indexes (pyq-ss's index now is too).
+- **Client** `prep-pyqss.js`: row "Medical Oncology PYQ bank" under the subject's Previous year questions; screen with
+  the recall note, Set 1-7 (done ticks `ys:<set id>`), All 302 (practice in order) and a timed test of all (NEET-SS
+  marking). Actions `ys-bhome`, `ys-bset`, `ys-bstart`, `ys-ball`.
+  prep254 (owner: "options to select new or old like how do you want to practice dialog"): every start in
+  prep-pyqss.js (bank sets, all, the recall papers and all papers) opens the practice setup sheet (`practise()`, scope kinds
+  `pyq-ssb` / `pyq-ss`); without prep-setup.js it runs straight away.
+- **Tests** `test/prep-pyqss.test.mjs` (parser, tidy, figures, sets on made-up text), `test/prep-server.test.mjs`
+  (route), `test/run-prep-pyq-ui.mjs` bank section (fixture `test/fixtures/prep/api/v2/pyq-ssb/` + `v5/pyq-ssb/img/`).
+
+## 10x bets 1, 3, 4, 5 (2026-12-13, loader `prep265`, merged with main as `prep287` on 2026-12-25, branch `claude/kind-fermi-w8kw5m`)
+Owner approved Bets 1, 3, 4 (Daily 19:00 to 23:00 IST), 5 and 6 of [[plans/prep-competitor-audit-2026-12-12]]; Bet 2
+(Verified Core) was not approved. Owner, mid-build: "premium, motion, graphics, achievement, celebration". Recovery point:
+local tag `prep-pre-10x-2026-12-13` (main at c6ab6acd). Checklist: [[plans/prep-10x-owner-checklist-2026-12-13]].
+- **The Daily (Bet 4):** `functions/_prep-arena.js` `DAILY_V2_FROM = "20261214"`: a daily event from that IST day opens
+  19:00 and closes 23:00 IST; each entry keeps its own 20 min clock; older ids keep the 20:00-20:20 sprint. A signed-in
+  student takes it without Arena consent (`dailyOpen`, kill switch env `PREP_DAILY_OPEN = "0"`); boards still list only
+  Arena players (JOIN), everyone counts in rank and percentile, shown to each student about themselves. Submit stores
+  picks in `arena_entries.ans` (migration 0012; without the column the submit still counts). `GET events/<id>/result`
+  after the close: takers, mean, me { rank, pct }, the 3 most-missed with keys (`dailyResult`, cached 5 min per isolate).
+  Client `prep-arena.js`: home card `dailyCardHtml` (`#pnDaily`, states soon / live / done / result, `dailyState`),
+  lobby with no consent sheet for v2 ids (`openToAll`), `isDaily2` by the id's date, result stages `dyStage` (drawn ring,
+  count-up, badge `dailyBadge`, "you beat N of M" `beatOf`, Daily-streak chip `dailyRun`, stat tiles, square grid,
+  shimmer share, most-missed cards with bars), confetti + haptics once per Daily per session for a strong night, plain
+  final state under reduced motion. Styles `prep-daily.css`. Share text `dailyShare`: squares only, no answers.
+  Local grids `smd_prep_daily` (14 kept). Nudge `daily` at 19:00 IST for every signed-in student (`prep-nudges.js`
+  `arenaTimes(..., who)`), route `{ daily: 1 }` -> `PREP.open({ daily: 1 })`. Flag `smd_prep_daily` "0" = old consent flow.
+- **Usage counters (Bet 1):** `prep-metrics.js` (flag `smd_prep_metrics` default ON) sends the day's counts (answers,
+  right, plan done/total, Daily taken, streak, points, goal, surface opens from a fixed list) at most every 10 min and
+  on close/background; `/api/prep/metrics` (env `PREP_METRICS_ON = "1"` in wrangler.toml; 404 makes the phone stop for
+  the day), `functions/_prep-metrics.js` keeps the larger count per field (max-merge), tables on first use and in
+  migration 0013. Owner summary `GET /api/prep/metrics/summary?days=30` (ownerOK): days, D1/D7/D30 return, plan and
+  goal completion, Daily takers, surface reach over 7 days, 7+ streak share. Account deletion removes the rows.
+- **Points, goal, league (Bet 3):** `prep-goal.js` + `prep-goal.css` (flag `smd_prep_goal` default ON). Points in the
+  store `gp.<day>` (synced map): answer 1, right +1, card 1, lesson 10 (first finish), Daily 10, boss 20. Goal `gx`
+  (synced scalar): 20 / 50 / 100 / 200, first default from `pl.min`. Goal card `#pnGoal`: drawn ring, points to go,
+  goal-day streak, week total, Continue (`solvenext`), league line. Goal hit: `SMD_CELEBRATE.show` once a day. League
+  server `functions/_prep-league.js` + `/api/prep/league` (env `PREP_LEAGUE_ON = "0"` turns off; tables on first use,
+  migration 0014): IST weeks, groups of 30 per tier, top 7 up (with points) and bottom 5 down in groups of 10+, ten
+  tiers Intern..Legend, "Student 4f2a" until Show my name, Leave deletes rows (a bare left marker stays so a GET does
+  not re-place them). League screen: tier emblem, ladder, rank hero, zones, my row; a promotion is celebrated once.
+  The old "Season" card is off the lean Play strip (the league replaces it); Arena XP and lesson XP still exist.
+- **Lean home (Bet 5):** `prep.js leanOn()` (flag `smd_prep_lean` default ON, `?lean=0`): the Daily first, the goal card right under the Question of the day (owner 2026-12-13, prep266; goal card glow cut to 10%);
+  Practise shows My mistakes, Weak areas, Cards due, Custom and More practice (`more-p`, the rest in `.pn-xt`, still in
+  the DOM); Play (`PREP_PLAY.homeHtml(h, lean)`) shows Daily case, Boss, 1v1 battle, More games (`v-all`).
+- **Tests:** `test/prep-daily.test.mjs`, `prep-metrics.test.mjs`, `prep-league.test.mjs`, `prep-goal.test.mjs`, new
+  cases in `prep-arena-server.test.mjs`, `prep-nudges.test.mjs`, `account-purge-prep.test.mjs`; UI
+  `test/run-prep-daily-ui.mjs`, `test/run-prep-goal-ui.mjs`. `run-prep-arena-ui`, `run-prep-plan-ui`,
+  `run-prep-play-ui`, `run-prep-home-live-ui` fail the same checks as main before this work (compared in a worktree).
+- **Not seen on a phone yet.** Needs build-www, cap sync and a native build or OTA.
+
+## Option shuffle (2026-12-12, `prep-shuffle.js`, loader `prep263`, brief p1shuffle phase 1)
+Owner-approved audit P1 fix: the bank keys option A in about 44% of items as stored, so position alone leaked the key.
+Options now permute per question at render time. `window.PREP_SHUFFLE` (`prep-shuffle.js`, loaded just before `prep.js`,
+optional) clones each item with a seeded Fisher-Yates order and remaps every position-keyed field: `a`, per-option `r`,
+letter-keyed `x.others`/`why_wrong`, `options` notes, and letter references in `exp`/`x.key` text ("Ans. (A)", "option B",
+"(C)" move; bare letters like "vitamin A" never do). `_o0`/`_a0`/`_shuf` keep the stored order on the clone;
+`unmapIndex(item, shown)` speaks stored indices again.
+- **Stability:** seed = attempt seed + question id. One attempt shows one order (re-renders and a resumed saved
+  session included: `sessPack` saves `run.shufSeed` as `sh`, `prep-tests.js resume()` passes it back as `shufSeed`,
+  and a resume with no seed, saved before this existed, is not shuffled). A new attempt draws a new seed.
+- **Never shuffled:** "All/none of the above" style options stay pinned last in their original relative order;
+  ordinal option sets (1, 2, 3, 4; 10 mg, 20 mg...; I, II, III; one, two, three) and letter-combination options
+  ("A and B only") keep the whole question in its stored order.
+- **Flag:** `smd_prep_shuffle`, default ON (2026-12-12 owner-approved P1 fix, brief exception to the default-off
+  rule); `"0"` or `?shuffle=0` off, `?shuffle=1` on. With it off, or without the file, every screen renders as before.
+- **Wired (phase 1):** the central runner in `prep.js runQuestions` only, for non-custom runs: practice, tests
+  (legacy and Tests 2), lesson quizzes and Play runs that use the runner. Custom runs (Arena events) are NOT
+  shuffled yet: their submit speaks stored indices to the server, so they need an unmap at submit (phase 2,
+  with Arena battle, `prep-play.js` voice feed, `prep-ob2.js`, `prep-medigram.js`, saved practice sets via
+  `openSet`, stats `chosen` indices, and KardiQ X quiz).
+- **Tests:** `test/prep-shuffle.test.mjs` (distribution over the 312-item real corpus in
+  `test/prep-expfmt-corpus.json`: stored A share 47%, shuffled 22%; pinned last; ordinal sets; letter remap;
+  flag). No headless UI run yet (phase 2). Not seen on a phone yet.
+
+### Phase 2 (2026-12-12, loader `prep264`, `sw.js` `-shuf2`)
+Every remaining MCQ surface shuffles, and every stored-order boundary unmaps:
+- **Runner custom runs** (`prep.js runQuestions`): the `!opts.custom` guard is gone. Arena events unmap at the seam
+  (`prep-arena.js answersOf` sends stored indices; the returned key maps back to the shown seat in `submitEvent`),
+  Boss battles and Revenge compare shown answers with shown keys.
+- **Arena battle** (`prep-arena.js`): `battleStep` stores `b.perm` (shown -> stored, seeded by battle id + round,
+  so a reconnect resend shows the same order). State, result key, both picks and the Revenge log stay stored;
+  only the paint (`dispO`, mapped key/picks) and the pick send (`storedOf`) convert. `shownOf`/`storedOf` exported.
+- **Own renders:** Play swipe feed cards (`prep-play.js`, one seed per feed session; voice mode already rides the
+  runner; Spot diagnosis already shuffles seeded per day for everyone), onboarding first question (`prep-ob2.js`),
+  MediGram reels and the Saved reel (`prep-medigram.js`, one seed per reel session).
+- **Saved sets:** `psPack` stores answers in stored order; `openSet` shuffles afresh and maps stored answers into
+  the shown order. Sets saved by phase 1 alone (same day) kept shown answers and may highlight the wrong pick.
+- **Statistics in stored order:** `record()` unmaps for the confusion matrix, coach pairs and anonymous practice
+  stats (`prep-tools.js statRow` compares against `_a0`); `peerHtml` walks stored percentages in shown order;
+  Tests 2 `prep-assess.js result()` sends stored `chosen` and stored confused-pair indices.
+- `PREP_SHUFFLE.mapIndex(item, stored)` added (inverse of `unmapIndex`).
+- **Tests:** `test/prep-shuffle.test.mjs` now 15/15 (phase 2: mapIndex inverse, Arena answers/key, battle perm and
+  stored log, Tests 2 stored chosen, psPack stored answers); `prep-assess`, `prep-play`, `prep-tools`,
+  `prep-expfmt`, `sw-activate` and `prep-app` suites pass. Headless UI harnesses could not run in the phase 2
+  sandbox (`listen EPERM`, escalation denied); still not seen on a phone. KardiQ X quiz is phase 3.
+
+### Phase 3 (2026-12-12, loader `prep265`, `sw.js` `-shuf3`): KardiQ X quiz
+The last surface from the brief. `kardiox-screens.js` `render10` (lesson quiz, daily challenge, practice set and
+analysis quiz all resolve through the same seam) now shuffles options at `state.questions = shufList(res.questions)`,
+one seed per quiz session, so repaints keep the order and a new quiz reshuffles.
+- **Adapter:** `PREP_SHUFFLE.shuffleQuizQuestion(s)` in `prep-shuffle.js` maps the KardiQ X shape
+  (`stem/options/correctIndex/explanation`, plus `category`/`lessonId`/`stemImg`) onto the bank shape and back, so the
+  pinned-last, ordinal-set and explanation-letter rules are shared. Stored questions are never mutated; broken
+  questions (no options, key out of range) pass through. `recordQuiz` items carry only a correct boolean, so no
+  stored-order unmap is needed there.
+- **Availability:** KardiQ X does not load the PrepNucleus loader, so `index.html` now loads `prep-shuffle.js`
+  (at boot, before `kardiox-screens.js`, token `prep265`); the loader skips its own copy when `PREP_SHUFFLE` exists.
+  Flag `smd_prep_shuffle` governs both, default ON. The design-fallback question shuffles with the same session seed,
+  so the fallback paint and its resolved re-paint show one order.
+- **Checked, left as is:** Kardia Practice spot diagnosis already shuffles seeded per day at build time; its POCUS
+  protocol decisions are not A-biased (3 of 24 steps keyed first in `kardia/practice/protocols.json`) and are a timed
+  scenario, not in the brief's list.
+- **Tests:** `test/prep-shuffle.test.mjs` now 19/19 (phase 3: KardiQ X remap and stored-untouched, session stability,
+  pinned/ordinal/broken, resolve-seam and index load-order source checks); `kardiox-screens`, `prep-app` and
+  `sw-activate` suites pass (38 tests). Headless UI harness retried (`test/run-kardiox-progress-ui.mjs`): Chrome does
+  not launch in this sandbox (`webSocketDebuggerUrl` undefined), same blocker as phase 2; still not seen on a phone.
+
+## CliniX bridge (2026-12-16, loader `prep273`, flag `smd_clinix_bridge` in clinix-flags.js)
+- Answer feedback / review "Learn more" group gains "<topic> in CliniX" (`cxRowHtml`, act `cxb-topic`) when the module maps to a CliniX topic
+  (`SMD_CX_BRIDGE.forModule`). Home Practise group gains a CliniX row ("CliniX today: <topic>" once a CliniX plan exists, act `cxb-open`).
+- `PREP.goModule(sid, mid)`: used by CliniX when PrepNucleus is already open underneath. Refuses while a run is in progress.
+- Shared streak: `save()` mirrors days to `SMD_STUDY.prepSaved`; `load()` adds a non-enumerable `store.xdays` getter (CliniX days) that
+  specialty-core.js `streak()` now counts. Not saved into smd_prep_v1. See [[CliniX]].

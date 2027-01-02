@@ -3,7 +3,7 @@
  "module": "phm-antiparkinsonian",
  "subject": "pharmacology",
  "title": "Antiparkinsonian drugs and drugs for dementia",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "Parkinsonism results from loss of dopaminergic neurons in the substantia nigra. **Levodopa** is the most effective drug and is converted to dopamine in the brain. Because it is decarboxylated in the periphery, it is always given with **carbidopa**, a peripheral dopa decarboxylase inhibitor, which raises brain levodopa and cuts nausea. Pyridoxine must be avoided with levodopa alone because it speeds peripheral breakdown.",
@@ -32,6 +32,17 @@
       "Reduces levodopa effect"
      ]
     ]
+   }
+  },
+  {
+   "tx": "The diagram separates blood in the periphery from brain across the barrier. Outside the brain, **carbidopa** blocks the enzyme that would waste **levodopa**. Protected levodopa crosses into the brain, where central enzyme action rebuilds **dopamine** near the striatum. This explains why the two drugs are always paired. More precursor reaches its target, brain levels rise, and peripheral nausea falls.",
+   "say": "This figure shows why levodopa is paired with carbidopa. Carbidopa blocks breakdown outside the brain, so more levodopa crosses the barrier. Inside the brain it is converted to dopamine near the striatum, replacing what Parkinsonism has lost. Remember the pairing logic for exams.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/phm-antiparkinsonian-gen1.webp",
+    "alt": "Brain diagram showing peripheral blockade letting levodopa reach the brain to form dopamine.",
+    "caption": "Levodopa plus carbidopa pathway into brain dopamine, Illustration: StewardMD original.",
+    "ar": 1.3393
    }
   },
   {
@@ -151,6 +162,51 @@
       "Memantine",
       "NMDA antagonist",
       "Alzheimer disease"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: **Levodopa** is the most effective drug and is always paired with **carbidopa**, which blocks peripheral decarboxylation, raises brain levodopa, and cuts nausea. Avoid pyridoxine with levodopa alone. Long term use brings wearing off, on off swings, and dose limiting dyskinesias. Entacapone is the preferred COMT inhibitor because tolcapone risks hepatotoxicity. Ergot agonists such as bromocriptine can cause retroperitoneal fibrosis. Memantine blocks NMDA receptors in Alzheimer disease.",
+   "say": "High-yield for the exam: Levodopa is the most effective drug and is always paired with carbidopa, which blocks peripheral decarboxylation, raises brain levodopa, and cuts nausea. Avoid pyridoxine with levodopa alone. Long term use brings wearing off, on off swings, and dose limiting dyskinesias. Entacapone is the preferred COMT inhibitor because tolcapone risks hepatotoxicity. Ergot agonists such as bromocriptine can cause retroperitoneal fibrosis. Memantine blocks NMDA receptors in Alzheimer disease.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Levodopa",
+      "Most effective, converted to dopamine"
+     ],
+     [
+      "Carbidopa",
+      "Blocks peripheral decarboxylase, stays outside brain"
+     ],
+     [
+      "Pyridoxine",
+      "Avoid with levodopa given alone"
+     ],
+     [
+      "Wearing off",
+      "Benefit falls before the next dose"
+     ],
+     [
+      "On off",
+      "Later all or none responses"
+     ],
+     [
+      "Entacapone",
+      "Preferred COMT inhibitor over tolcapone"
+     ],
+     [
+      "Ergot agonists",
+      "Vasospasm and retroperitoneal fibrosis"
+     ],
+     [
+      "Memantine",
+      "NMDA antagonist for Alzheimer disease"
      ]
     ]
    }

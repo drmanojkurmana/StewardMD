@@ -1,0 +1,250 @@
+{
+  "id": "leukaemoid_reaction",
+  "name": "Leukaemoid reaction",
+  "hyTerms": [
+    "Blood film",
+    "Search for infection",
+    "Medicine review",
+    "BCR-ABL1 test",
+    "CT or marrow examination",
+    "Chronic myeloid leukaemia",
+    "Chronic neutrophilic leukaemia",
+    "Chronic myelomonocytic leukaemia",
+    "Acute leukaemia",
+    "Marrow infiltration",
+    "Find and treat the cause",
+    "Sepsis care",
+    "Repeat count and film",
+    "Urgent haematology referral"
+  ],
+  "aliases": [
+    "leukemoid reaction",
+    "reactive hyperleukocytosis",
+    "reactive neutrophilia"
+  ],
+  "class": "non_infective",
+  "system": "Haematology",
+  "specialty": "Haematology / General Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Grami N et al. Leukemoid reactions. CMAJ, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "White cell count above about 25 x 10^9/L (no agreed cut-off) from a reaction to illness, not from leukaemia",
+      "Infection is the usual cause, notably Clostridioides difficile and tuberculosis",
+      "Steroids, growth factor injections, cancer, bleeding and trauma are other causes",
+      "The film shows neutrophils with a left shift and toxic granules, with few or no blasts",
+      "It is a warning sign: hospital death rate approaches 40 percent, mostly from the underlying illness"
+    ],
+    "pathophysiology": "Severe illness, steroids or growth factor drugs make the marrow release large numbers of maturing neutrophils. Cancer in the marrow can also push out immature cells.",
+    "additionalDifferentials": [
+      "Chronic myeloid leukaemia: Basophils, eosinophils, large spleen and BCR-ABL1 positive",
+      "Chronic neutrophilic leukaemia",
+      "Chronic myelomonocytic leukaemia: Raised monocytes point to a marrow cancer",
+      "Acute leukaemia: Blasts",
+      "Marrow infiltration: Nucleated red cells and immature white cells together"
+    ],
+    "additionalInvestigations": [
+      "Blood film: Left shift, toxic granulation and Dohle bodies; blasts rare or absent",
+      "Search for infection: Cultures, chest imaging and Clostridioides difficile test",
+      "Medicine review: Steroids and growth factors",
+      "BCR-ABL1 test: Excludes chronic myeloid leukaemia when no cause is found or count stays high",
+      "CT or marrow examination: If cancer or marrow disease is suspected"
+    ],
+    "redFlags": [
+      "White cells above 100 x 10^9/L",
+      "Blasts, dysplasia or large spleen",
+      "Shock or organ failure",
+      "Count that stays high after treatment of the cause"
+    ],
+    "prognosis": "Depends on the cause. When it lasted more than a day, mortality was nearly 60 percent.",
+    "pitfalls": [
+      "Treating the number, not the illness",
+      "Accepting a reactive cause when basophils or blasts are present",
+      "Forgetting recent steroid or growth factor"
+    ],
+    "management": [
+      "Find and treat the cause: Most important step",
+      "Sepsis care: If infection is likely",
+      "Repeat count and film: To confirm it settles",
+      "Urgent haematology referral: For any red flag"
+    ],
+    "references": [
+      "Grami N et al. Leukemoid reactions. CMAJ, 2026. https://pmc.ncbi.nlm.nih.gov/articles/PMC13759205/"
+    ],
+    "crossLinks": [
+      "chronic_myeloid_leukemia",
+      "C_DIFF",
+      "SEPSIS",
+      "chronic_neutrophilic_leukemia"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Grami N et al. Leukemoid reactions. CMAJ, 2026",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13759205/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "leukaemoid_reaction-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Blood film",
+          "cells": [
+            {
+              "text": "Left shift, toxic granulation and Dohle bodies; blasts rare or absent"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Search for infection",
+          "cells": [
+            {
+              "text": "Cultures, chest imaging and Clostridioides difficile test"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Medicine review",
+          "cells": [
+            {
+              "text": "Steroids and growth factors"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "BCR-ABL1 test",
+          "cells": [
+            {
+              "text": "Excludes chronic myeloid leukaemia when no cause is found or count stays high"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CT or marrow examination",
+          "cells": [
+            {
+              "text": "If cancer or marrow disease is suspected"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "leukaemoid_reaction-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Chronic myeloid leukaemia",
+          "cells": [
+            {
+              "text": "Basophils, eosinophils, large spleen and BCR-ABL1 positive"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Chronic myelomonocytic leukaemia",
+          "cells": [
+            {
+              "text": "Raised monocytes point to a marrow cancer"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Acute leukaemia",
+          "cells": [
+            {
+              "text": "Blasts"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Marrow infiltration",
+          "cells": [
+            {
+              "text": "Nucleated red cells and immature white cells together"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "leukaemoid_reaction-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Find and treat the cause",
+          "cells": [
+            {
+              "text": "Most important step"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Sepsis care",
+          "cells": [
+            {
+              "text": "If infection is likely"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Repeat count and film",
+          "cells": [
+            {
+              "text": "To confirm it settles"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Urgent haematology referral",
+          "cells": [
+            {
+              "text": "For any red flag"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -3,7 +3,7 @@
  "module": "phe-disclosure",
  "subject": "population-health-and-ethics",
  "title": "Open disclosure: telling patients about adverse events",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "**Open disclosure** means openly telling a patient when an adverse event has harmed them, what happened, and what will be done about it. It is an ethical and professional duty, not optional. Disclosure should happen promptly, once the facts are known enough to share honestly. Waiting for a formal review or legal advice does not justify withholding information about the patient's own care.",
@@ -37,6 +37,17 @@
       "Outline review, updates and contact point"
      ]
     ]
+   }
+  },
+  {
+   "tx": "The photo shows a clinician sharing treatment and care plan papers with two family members, with labels for sincere apology, what happened, harm and follow up. It matches the lesson elements of **facts**, **apology**, **harm** and review with a plan. Seeing the four labels together helps you recall each part during a viva answer. Honest and prompt talk builds trust after injury.",
+   "say": "Look at the photo and name the four parts of open disclosure. The clinician explains what happened, says sorry sincerely, describes the harm and its treatment, and outlines review and follow up with papers to take home. Family are present because the patient agreed. In the exam, list all four parts together and stress prompt and honest talk.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/phe-disclosure-gen1.webp",
+    "alt": "The photo shows a clinician sharing care plan papers with two family members beside labels for apology, events, harm and follow up.",
+    "caption": "Photo of a clinician sharing care plan papers covering apology, events, harm and follow up, Illustration: StewardMD original.",
+    "ar": 1.3393
    }
   },
   {
@@ -118,6 +129,47 @@
       "Explain harm and management plan"
      ]
     }
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Open disclosure is the ethical communication process following an adverse healthcare event causing harm. Essential components include prompt factual explanation, sincere apology, consequence mitigation, and preventive system changes. The senior responsible clinician should lead disclosure. Apologizing does not constitute a legal admission of liability under protected disclosure legislation. Conversations must be documented contemporaneously in the patient record without defensive or speculative commentary.",
+   "say": "Open disclosure is the ethical communication process following an adverse healthcare event causing harm. Essential components include prompt factual explanation, sincere apology, consequence mitigation, and preventive system changes. The senior responsible clinician should lead disclosure. Apologizing does not constitute a legal admission of liability under protected disclosure legislation. Conversations must be documented contemporaneously in the patient record without defensive or speculative commentary.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Open disclosure definition",
+      "Timely open discussion with patient and family after harm"
+     ],
+     [
+      "Who leads open disclosure",
+      "Senior treating consultant clinician responsible for patient care"
+     ],
+     [
+      "Core elements of disclosure",
+      "Factual account, sincere apology, treatment plan, preventive steps"
+     ],
+     [
+      "Legal effect of an apology",
+      "Protected by statutory legislation, not an admission of liability"
+     ],
+     [
+      "Documentation requirements",
+      "Contemporaneous objective record in notes, no speculation or blame"
+     ],
+     [
+      "Root cause analysis purpose",
+      "Identify latent system failures to prevent future adverse events"
+     ],
+     [
+      "Supportive care for staff",
+      "Second victim support programs for involved healthcare clinicians"
+     ]
+    ]
    }
   }
  ],

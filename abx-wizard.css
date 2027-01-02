@@ -28,7 +28,7 @@ html.abx-ui #abxWizard .abxw-scroll { position: absolute; inset: 0; overflow-y: 
 html.abx-ui #abxWizard .abxw-wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px calc(130px + env(safe-area-inset-bottom)); }
 html.abx-ui #abxWizard .abx-ms { font-family: 'Material Symbols Rounded'; font-weight: normal; line-height: 1; letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; display: inline-block; vertical-align: middle; -webkit-font-feature-settings: 'liga'; font-feature-settings: 'liga'; -webkit-font-smoothing: antialiased; }
 html.abx-ui #abxWizard button { font-family: inherit; cursor: pointer; }
-html.abx-ui #abxWizard button:focus-visible, html.abx-ui #abxWizard input:focus-visible, html.abx-ui #abxWizard select:focus-visible { outline: 3px solid var(--w-teal); outline-offset: 2px; }
+html.abx-ui #abxWizard button:focus-visible { outline: 3px solid var(--w-teal); outline-offset: 2px; }
 
 /* header */
 html.abx-ui #abxWizard .abxw-head { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--w-paper) 88%, transparent); backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px); border-bottom: 1px solid var(--w-line); padding: calc(14px + env(safe-area-inset-top)) 0 12px; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
@@ -174,11 +174,11 @@ html.abx-ui #abxWizard .abxw-diff.sev-red .abxw-diffpct { color: var(--sv-red-ba
 html.abx-ui #abxWizard .abxw-diff.sev-yellow .abxw-diffpct { color: var(--sv-yellow-bar); } html.abx-ui #abxWizard .abxw-diff.sev-green .abxw-diffpct { color: var(--sv-green-bar); }
 
 /* decision */
-html.abx-ui #abxWizard .abxw-deccard { border-radius: 16px; padding: 18px; border: 1px solid var(--w-line); border-left: 5px solid var(--w-slate); background: var(--w-panel); }
-html.abx-ui #abxWizard .abxw-deccard.sev-green { background: var(--sv-green-bg); border-color: var(--sv-green-ln); border-left-color: var(--sv-green-bar); }
-html.abx-ui #abxWizard .abxw-deccard.sev-yellow { background: var(--sv-yellow-bg); border-color: var(--sv-yellow-ln); border-left-color: var(--sv-yellow-bar); }
-html.abx-ui #abxWizard .abxw-deccard.sev-orange { background: var(--sv-orange-bg); border-color: var(--sv-orange-ln); border-left-color: var(--sv-orange-bar); }
-html.abx-ui #abxWizard .abxw-deccard.sev-red { background: var(--sv-red-bg); border-color: var(--sv-red-ln); border-left-color: var(--sv-red-bar); }
+html.abx-ui #abxWizard .abxw-deccard { border-radius: 16px; padding: 18px; border: 1px solid var(--w-line);  background: var(--w-panel); }
+html.abx-ui #abxWizard .abxw-deccard.sev-green { background: var(--sv-green-bg); border-color: var(--sv-green-ln);  }
+html.abx-ui #abxWizard .abxw-deccard.sev-yellow { background: var(--sv-yellow-bg); border-color: var(--sv-yellow-ln);  }
+html.abx-ui #abxWizard .abxw-deccard.sev-orange { background: var(--sv-orange-bg); border-color: var(--sv-orange-ln);  }
+html.abx-ui #abxWizard .abxw-deccard.sev-red { background: var(--sv-red-bg); border-color: var(--sv-red-ln);  }
 html.abx-ui #abxWizard .abxw-dechead { display: flex; align-items: flex-start; gap: 12px; }
 html.abx-ui #abxWizard .abxw-decic { width: 44px; height: 44px; border-radius: 12px; flex: none; display: grid; place-items: center; background: #fff; border: 1px solid var(--w-line); }
 html.abx-ui #abxWizard .abxw-deccard.sev-green .abxw-decic .abx-ms { color: var(--sv-green-bar); } html.abx-ui #abxWizard .abxw-deccard.sev-yellow .abxw-decic .abx-ms { color: var(--sv-yellow-bar); }
@@ -199,7 +199,7 @@ html.abx-ui #abxWizard .abxw-why { background: var(--w-panel); border: 1px solid
 html.abx-ui #abxWizard .abxw-why p { margin: 6px 0 0; font: 400 14.5px/1.6 var(--w-sans); color: var(--w-slate); }
 
 /* plan */
-html.abx-ui #abxWizard .abxw-drug { background: var(--w-panel); border: 1px solid var(--w-line); border-left: 4px solid var(--w-teal); border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; }
+html.abx-ui #abxWizard .abxw-drug { background: var(--w-panel); border: 1px solid var(--w-line);  border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; }
 html.abx-ui #abxWizard .abxw-drugnm { font: 800 16px var(--w-sans); color: var(--w-ink); }
 html.abx-ui #abxWizard .abxw-drugdose { font: 500 13.5px var(--w-mono); color: var(--w-slate); margin-top: 6px; }
 html.abx-ui #abxWizard .abxw-drugwhy { font: 400 13.5px/1.55 var(--w-sans); color: var(--w-slate); margin-top: 4px; }
@@ -285,7 +285,7 @@ html.abx-ui #abxWizard .abxw-find-input {
   -webkit-appearance: none; appearance: none;
 }
 html.abx-ui #abxWizard .abxw-find-input::placeholder { color: var(--w-muted); }
-html.abx-ui #abxWizard .abxw-find-input:focus { outline: none; border-color: var(--w-teal); box-shadow: 0 0 0 3px rgba(14,110,99,.14); }
+html.abx-ui #abxWizard .abxw-find-input:focus { outline: none; border-color: color-mix(in srgb, var(--w-ink) 34%, var(--w-line)); box-shadow: none; }
 html.abx-ui #abxWizard .abxw-find-results { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 html.abx-ui #abxWizard .abxw-find-hit .nm { font: 600 13.5px var(--w-sans); }
 html.abx-ui #abxWizard .abxw-find-hit .grp { font: 600 11px var(--w-sans); opacity: .6; margin-left: 2px; }
@@ -316,8 +316,8 @@ html.abx-ui #abxWizard .abxw-resume-yes { height: 40px; padding: 0 16px; border-
 html.abx-ui #abxWizard .abxw-resume-no { height: 40px; padding: 0 14px; border-radius: 11px; border: 1px solid var(--w-line); background: var(--w-panel); color: var(--w-slate); font: 700 13.5px var(--w-sans); }
 
 /* --- PINNED EMERGENCY ALERT (time-critical) — theme-invariant red --------- */
-html.abx-ui #abxWizard .abxw-emergency { margin: 0 0 14px; border-radius: 14px; padding: 14px 16px; background: var(--sv-red-bg); border: 1.5px solid var(--sv-red-bar); border-left: 6px solid var(--sv-red-bar); box-shadow: 0 2px 14px rgba(171,28,44,.28); }
-html body.dark.abx-ui #abxWizard .abxw-emergency, html.abx-ui body.dark #abxWizard .abxw-emergency { background: #2a0810; border-color: #e85070; border-left-color: #e85070; box-shadow: 0 2px 16px rgba(232,80,112,.35); }
+html.abx-ui #abxWizard .abxw-emergency { margin: 0 0 14px; border-radius: 14px; padding: 14px 16px; background: var(--sv-red-bg); border: 1.5px solid var(--sv-red-bar);  box-shadow: 0 2px 14px rgba(171,28,44,.28); }
+html body.dark.abx-ui #abxWizard .abxw-emergency, html.abx-ui body.dark #abxWizard .abxw-emergency { background: #2a0810; border-color: #e85070;  box-shadow: 0 2px 16px rgba(232,80,112,.35); }
 html.abx-ui #abxWizard .abxw-emerg-hd { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
 html.abx-ui #abxWizard .abxw-emerg-hd .abx-ms { color: var(--sv-red-bar); font-size: 24px; flex: none; }
 html body.dark.abx-ui #abxWizard .abxw-emerg-hd .abx-ms { color: #e85070; }
@@ -354,3 +354,19 @@ html body.dark.abx-ui #abxWizard .abxw-emerg-list li { color: #ffc2cc; }
   html.abx-ui #abxWizard .abxw-reset { order: 4; flex: 0 0 auto; padding: 0 12px; }
   html.abx-ui #abxWizard .abxw-reset-t { display: none; }   /* icon-only on phone, like the Aa button */
 }
+
+/* Header bar is edge to edge (2026-10-30). The appearance themes paint .abxw-head as a glass panel, but it had no
+   side padding: the logo and the Reset button sat flush on its edges, with square corners floating 16px in from
+   the screen. It now bleeds over the wrap's 16px gutter as a full-width top bar (under the status bar too) and
+   keeps its contents on the same 16px margin as the page. */
+html.abx-ui[class] #abxWizard:not(#_) .abxw-head {
+  margin-left: -16px; margin-right: -16px;
+  padding-left: calc(16px + env(safe-area-inset-left)); padding-right: calc(16px + env(safe-area-inset-right));
+  border-width: 0 0 1px; border-radius: 0;
+}
+/* The text-size zoom on .abxw-wrap leaves a phantom scroll width (390px at 95% scrolls to 411px), so the whole
+   screen could be dragged sideways and both ends of the step rail slid under the edges. Nothing here scrolls
+   horizontally on purpose (wide rows carry their own overflow), so the shell never does. */
+html.abx-ui #abxWizard .abxw-scroll { overflow-x: hidden; overscroll-behavior-x: none; }
+/* Placeholder ended mid-letter ("sensoriu") at phone width; shorter copy above, and an ellipsis if text size grows. */
+html.abx-ui #abxWizard .abxw-find-input { text-overflow: ellipsis; }

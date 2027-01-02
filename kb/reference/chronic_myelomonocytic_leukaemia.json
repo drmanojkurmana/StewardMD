@@ -1,6 +1,7 @@
 {
   "id": "chronic_myelomonocytic_leukaemia",
   "name": "Chronic myelomonocytic leukaemia",
+  "hyTerms": ["monocytosis","dysplastic","myeloproliferative","TET2","SRSF2","ASXL1","transformation to acute myeloid leukaemia","cytopenias","splenomegaly","BCR-ABL1 fusion","Bone marrow aspirate and trephine","BCR-ABL1 testing","hypomethylating agents","azacitidine","decitabine","Allogeneic haematopoietic stem cell transplantation","only curative option","hydroxycarbamide","Reactive monocytosis","Juvenile myelomonocytic leukaemia","Atypical chronic myeloid leukaemia","prognostic scoring","blast percentage"],
   "aliases": [
     "CMML"
   ],
@@ -50,13 +51,14 @@
     ],
     "references": [
       "WHO classification of haematolymphoid tumours",
-      "Haematology reference texts (standard reference)"
+      "Haematology reference texts (standard reference)",
+      "Itzykson R et al. Decitabine versus hydroxyurea for advanced proliferative chronic myelomonocytic leukemia: randomized phase III DACOTA trial (EMSCO). J Clin Oncol, 2023 (NCT02214407)."
     ],
     "crossLinks": [],
     "management": [
       "Risk-adapted management using prognostic scoring, with hypomethylating agents (azacitidine or decitabine) for higher-risk or dysplastic disease",
       "Allogeneic haematopoietic stem cell transplantation as the only curative option for eligible higher-risk patients",
-      "Cytoreduction with hydroxycarbamide to control the proliferative phenotype, symptomatic leucocytosis and splenomegaly",
+      "Cytoreduction with hydroxycarbamide to control the proliferative phenotype (in advanced proliferative disease, decitabine gave more responses but no better event-free or overall survival than hydroxycarbamide in the DACOTA trial), symptomatic leucocytosis and splenomegaly",
       "Supportive care with red-cell transfusion and erythropoiesis-stimulating agents for anaemia, and prompt treatment of infection during cytopenias",
       "Serial monitoring of blood counts and marrow blast percentage for disease progression",
       "Surveillance for transformation to acute myeloid leukaemia",
@@ -101,6 +103,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of chronic myelomonocytic leukaemia."
+    },
+    {
+      "id": "chronic_myelomonocytic_leukaemia-mds-mpn-pv-et-mf-total-management-decision-tree",
+      "title": "MDS & MPN (PV, ET, MF) Total Management Decision Tree",
+      "page": "/kb/pathways/mds-mpn-pv-et-mf-total-management-decision-tree.html"
     }
   ],
   "tables": [
@@ -472,6 +479,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "chronic-myelomonocytic-leukaemia-fig1",
+      "type": "image",
+      "title": "Chronic Myelomonocytic Leukemia Smear",
+      "src": "v1/kb/media/chronic-myelomonocytic-leukaemia-fig1.webp",
+      "alt": "Blood smear shows mature monocytes, promonocyte with folded nucleus, and dysplastic bilobed Pelger Huet neutrophil.",
+      "caption": "Smear shows monocytosis with dysplastic Pelger Huet neutrophil. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

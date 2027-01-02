@@ -1,6 +1,7 @@
 {
   "id": "pituitary_gigantism",
   "name": "Pituitary gigantism",
+  "hyTerms": ["growth hormone hypersecretion","somatotroph pituitary adenoma","epiphyseal growth plates","insulin-like growth factor 1","X-linked acrogigantism","GPR101 duplication","AIP mutations","McCune-Albright syndrome","GNAS mutations","Carney complex","MEN1","coarse facies","prognathism","oral glucose tolerance test","failure of growth hormone to suppress","Transsphenoidal surgical resection","somatostatin analogues","pegvisomant","growth-hormone-receptor antagonist","octreotide","lanreotide","cabergoline","prolactin co-secretion","cafe-au-lait patches","fibrous dysplasia","Marfan syndrome","Homocystinuria","Klinefelter syndrome","Sotos syndrome","Serum IGF-1"],
   "aliases": [
     "pituitary gigantism",
     "gigantism",
@@ -59,12 +60,13 @@
     "references": [
       "Williams Textbook of Endocrinology",
       "Endocrine Society Clinical Practice Guideline on Acromegaly",
-      "Sperling Pediatric Endocrinology"
+      "Sperling Pediatric Endocrinology",
+      "US FDA approval of paltusotine (Palsonify), a once-daily oral SST2 receptor agonist, for adults with acromegaly, September 2025"
     ],
     "crossLinks": [],
     "management": [
       "Transsphenoidal surgical resection of the somatotroph adenoma as first-line definitive treatment",
-      "Somatostatin receptor ligands such as octreotide or lanreotide to suppress growth hormone when surgery is incomplete",
+      "Somatostatin receptor ligands such as octreotide or lanreotide to suppress growth hormone when surgery is incomplete; for adults, oral options now include octreotide capsules and the once-daily SST2 agonist paltusotine (FDA September 2025), though these are not studied in children",
       "Growth hormone receptor antagonist pegvisomant, alone or in combination, for persistent IGF-1 elevation",
       "Adjunctive dopamine agonist cabergoline, particularly where prolactin is co-secreted",
       "Radiotherapy for residual or aggressive tumour not controlled medically",
@@ -111,6 +113,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of pituitary gigantism."
+    },
+    {
+      "id": "pituitary_gigantism-thyrotropinoma-tsh-oma-pituitary-gigantism-total-management-endocrine-society-eta",
+      "title": "Thyrotropinoma (TSH-oma) & Pituitary Gigantism Total Management (Endocrine Society / ETA)",
+      "page": "/kb/pathways/thyrotropinoma-tsh-oma-pituitary-gigantism-total-management-endocrine-society-eta.html"
     }
   ],
   "tables": [
@@ -480,6 +487,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "pituitary-gigantism-fig1",
+      "type": "image",
+      "title": "Pituitary Gigantism Diagnosis Imaging",
+      "src": "v1/kb/media/pituitary-gigantism-fig1.webp",
+      "alt": "Growth chart with tall stature plus hand radiograph and MRI of pituitary adenoma",
+      "caption": "Growth chart, hand radiograph and MRI of somatotroph adenoma. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

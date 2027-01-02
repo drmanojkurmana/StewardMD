@@ -1,5 +1,5 @@
 {
- "module": "bio-cholesterol-steroids",
+ "module": "bio-lipid-synthesis",
  "subject": "biochemistry",
  "title": "Cholesterol and steroidogenesis: HMG-CoA reductase, statins, bile acids and adrenocortical pathways",
  "minutes": 6,
@@ -48,7 +48,7 @@
    }
   },
   {
-   "tx": "HMG-CoA reductase catalyses the rate-limiting reduction of HMG-CoA to mevalonate in cholesterol biosynthesis. Statins competitively inhibit this enzyme, reducing cellular cholesterol synthesis. All twenty-seven carbons of cholesterol originate from cytosolic acetyl-CoA. Two acetyl-CoAs condense to acetoacetyl-CoA, followed by condensation with a third acetyl-CoA by cytosolic HMG-CoA synthase.",
+   "tx": "HMG-CoA reductase catalyses the rate-limiting reduction of HMG-CoA to mevalonate in **cholesterol** biosynthesis. Statins competitively inhibit this enzyme, reducing cellular cholesterol synthesis. All twenty-seven carbons of cholesterol originate from cytosolic acetyl-CoA. Two acetyl-CoAs condense to acetoacetyl-CoA, followed by condensation with a third acetyl-CoA by cytosolic HMG-CoA synthase.",
    "say": "HMG-CoA reductase catalyses the rate-limiting reduction of HMG-CoA to mevalonate in cholesterol biosynthesis. Statins competitively inhibit this enzyme, reducing cellular cholesterol synthesis. All twenty-seven carbons of cholesterol originate from cytosolic acetyl-CoA. Two acetyl-CoAs condense to acetoacetyl-CoA, followed by condensation with a third acetyl-CoA by cytosolic HMG-CoA synthase.",
    "vis": {
     "kind": "image",
@@ -111,6 +111,17 @@
    }
   },
   {
+   "tx": "The image contrasts high cholesterol, where SREBP2 is held in the ER by SCAP and Insig, with low cholesterol, where vesicles carry it to the Golgi for protease release. This is **SREBP2** control of sterol balance. When sterols fall, **SCAP** escorts the protein to the **Golgi apparatus**, cleavage frees the active fragment, and the nucleus switches on LDL receptor and reductase genes.",
+   "say": "When cholesterol is plentiful, SREBP2 stays anchored in the ER with SCAP and Insig. When levels drop, SCAP moves it to the Golgi, where proteases free the active part to enter the nucleus and turn on LDL receptor and reductase genes.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/bio-cholesterol-steroids-gen1.webp",
+    "alt": "SREBP2 moves from the ER to the Golgi and nucleus to switch on LDL receptor genes when cholesterol is low.",
+    "caption": "SREBP2 cholesterol sensing from ER to Golgi to nucleus, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Hepatic conversion into **bile acids** represents the primary quantitative pathway for cholesterol elimination. Cholesterol 7-alpha-hydroxylase catalyzes the rate-limiting initial hydroxylation, forming primary bile acids: cholic acid and chenodeoxycholic acid. These are conjugated with glycine or taurine to form amphipathic bile salts. Intestinal bacteria deconjugate and 7-dehydroxylate them into secondary bile acids (deoxycholic acid and lithocholic acid), ninety-five percent of which are reabsorbed via the terminal ileum.",
    "say": "Converting cholesterol into bile acids provides the primary route for cholesterol excretion. Cholesterol 7-alpha-hydroxylase catalyzes the rate-limiting step, producing primary bile acids. Conjugation with glycine or taurine forms bile salts. Intestinal bacteria generate secondary bile acids, ninety-five percent recycled by the terminal ileum.",
    "vis": {
@@ -168,6 +179,51 @@
       "Decreased cortisol",
       "Decreased",
       "Hypertension, hypokalemia, female external genitalia"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: HMG-CoA reductase catalyses the rate-limiting step of cholesterol biosynthesis in the cytoplasm, serving as the competitive target for statin drugs. Steroidogenesis initiates in mitochondria where the StAR protein and desmolase (CYP11A1) cleave cholesterol side chains to generate pregnenolone. Congenital adrenal hyperplasia most frequently stems from 21-hydroxylase deficiency, elevating 17-hydroxyprogesterone and virilizing female infants.",
+   "say": "High-yield for the exam: HMG-CoA reductase catalyses the rate-limiting step of cholesterol biosynthesis in the cytoplasm, serving as the competitive target for statin drugs. Steroidogenesis initiates in mitochondria where the StAR protein and desmolase CYP11A1 cleave cholesterol side chains to generate pregnenolone. Congenital adrenal hyperplasia most frequently stems from 21-hydroxylase deficiency, elevating 17-hydroxyprogesterone and virilizing female infants.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Rate-limiting cholesterol step",
+      "HMG-CoA reductase converting HMG-CoA to mevalonate in smooth endoplasmic reticulum"
+     ],
+     [
+      "Statin drug mechanism",
+      "Competitive reversible inhibition of HMG-CoA reductase structural binding pocket"
+     ],
+     [
+      "First steroid committed step",
+      "Cholesterol desmolase (CYP11A1) converts cholesterol into pregnenolone inside mitochondria"
+     ],
+     [
+      "Rate-limiting steroid entry",
+      "StAR transport protein mediates cholesterol translocation across inner mitochondrial membrane"
+     ],
+     [
+      "Most common CAH defect",
+      "21-hydroxylase deficiency accounts for over 90 percent of clinical cases"
+     ],
+     [
+      "21-hydroxylase CAH marker",
+      "Marked elevation of serum 17-hydroxyprogesterone with sodium-wasting crisis"
+     ],
+     [
+      "11-beta-hydroxylase CAH",
+      "Produces 11-deoxycorticosterone causing hypertension alongside female virilization"
+     ],
+     [
+      "17-alpha-hydroxylase CAH",
+      "Causes hypertension, hypokalemia, and sexual infantilism without androgen production"
      ]
     ]
    }

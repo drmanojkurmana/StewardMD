@@ -1,6 +1,7 @@
 {
   "id": "citrate_toxicity",
   "name": "Citrate toxicity",
+  "hyTerms": ["chelating calcium ions","ionised calcium falls","citric acid cycle to bicarbonate","acute hypocalcaemia","hypomagnesaemia","QT prolongation","depressed myocardial contractility","metabolic alkalosis","massive or rapid transfusion","exchange transfusion","apheresis procedures","perioral and peripheral tingling","apheresis donors","prolonged QT interval","Ionised calcium, not total calcium","slow or pause the infusion","calcium gluconate or calcium chloride","corrected QT interval","Serum magnesium level","carpopedal spasm","hepatic dysfunction","Rapid citrate load in a neonate","Transfusion-associated hyperkalaemia","metabolised to bicarbonate","Continuous cardiac monitoring"],
   "aliases": [
     "Citrate-induced hypocalcaemia",
     "Transfusion citrate toxicity"
@@ -108,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of citrate toxicity."
+    },
+    {
+      "id": "citrate_toxicity-manganese-toxicity-manganism-citrate-toxicity-total-management-acmt-aabb-goldfrank",
+      "title": "Manganese Toxicity (Manganism) & Citrate Toxicity Total Management (ACMT / AABB / Goldfrank)",
+      "page": "/kb/pathways/manganese-toxicity-manganism-citrate-toxicity-total-management-acmt-aabb-goldfrank.html"
     }
   ],
   "tables": [
@@ -155,11 +161,6 @@
       "id": "c1",
       "label": "AABB Technical Manual",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 113-2",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [

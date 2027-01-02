@@ -3,7 +3,7 @@
  "module": "shm-myeloproliferative-neoplasms",
  "subject": "ss-haematology",
  "title": "Philadelphia-negative myeloproliferative neoplasms: driver mutations, risk and key therapy",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "Philadelphia-negative myeloproliferative neoplasms include **polycythaemia vera**, **essential thrombocythaemia** and **primary myelofibrosis**. All arise from a clonal haematopoietic stem cell and share driver mutations in JAK2, CALR or MPL. Most patients carry one of these three drivers, and patients lacking all three are called triple-negative. Identifying the driver is the first step in classifying the disorder for exam purposes.",
@@ -85,6 +85,17 @@
    }
   },
   {
+   "tx": "The smear shows red cells pulled into **teardrop** shapes with immature white and red cells scattered among them, the classic leukoerythroblastosis pattern. One inset shows dark fibres of reactive marrow **fibrosis** driven by cytokines, while the scan inset shows a large spleen treated with the **JAK inhibitor** ruxolitinib. The lesson ties these three views together, so one glance links blood shape, marrow scarring and spleen control.",
+   "say": "This composite shows primary myelofibrosis in three panels. The main smear has teardrop red cells with immature white and red cells, the leukoerythroblastosis pattern, and the marrow inset shows reactive fibrosis with dark fibres. The scan inset shows an enlarged spleen, treated with ruxolitinib, a JAK inhibitor used for spleen and symptom control. Marrow fibrosis here is a reactive process driven by cytokines, and sampling often gives a dry tap. Read the three panels as one story: misshapen blood, scarred marrow, big spleen.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/shm-myeloproliferative-neoplasms-gen1.webp",
+    "alt": "Blood smear shows teardrop cells with marrow fibrosis and enlarged spleen insets.",
+    "caption": "Teardrop smear with fibrosis and spleen panels, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Targeted therapy in myelofibrosis includes **ruxolitinib**, a JAK1 and JAK2 inhibitor for splenomegaly and symptoms, along with **fedratinib**, **momelotinib** and **pacritinib**. In polycythaemia vera, **ropeginterferon** and **hydroxyurea** lower the red cell mass. Phlebotomy aims for a haematocrit below 45 percent, as shown in the CYTO-PV trial, together with low-dose aspirin in low-risk disease.",
    "say": "Targeted therapy in myelofibrosis includes ruxolitinib, a JAK1 and JAK2 inhibitor for splenomegaly and symptoms, along with fedratinib, momelotinib and pacritinib. In polycythaemia vera, ropeginterferon and hydroxyurea lower the red cell mass. Phlebotomy aims for a haematocrit below 45 percent, as shown in the CYTO-PV trial, together with low-dose aspirin in low-risk disease.",
    "vis": {
@@ -122,6 +133,51 @@
    "tx": "**Systemic mastocytosis** is usually driven by a gain-of-function **KIT** mutation, leading to clonal **mast cell** infiltration of the skin, marrow and other organs. Patients often report flushing, pruritus and mediator symptoms such as itching, palpitations or gastrointestinal upset. **Hypereosinophilic syndrome** is a separate entity defined by persistently raised **eosinophils** with evidence of organ damage, once secondary causes have been excluded.",
    "say": "Systemic mastocytosis is usually driven by a gain-of-function KIT mutation. It leads to clonal mast cell infiltration of the skin, marrow and other organs. Patients often report flushing, itching, palpitations or gut upset from mediator release. Hypereosinophilic syndrome is a separate entity. It is defined by persistently raised eosinophils with evidence of organ damage, once secondary causes have been excluded.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: All three Philadelphia negative neoplasms share JAK2, CALR or MPL drivers. JAK2 V617F marks most polycythaemia vera, with exon 12 next if negative, and phlebotomy targets haematocrit under 45 percent. Myelofibrosis shows teardrop cells, leukoerythroblastosis and a dry tap.",
+   "say": "High-yield for the exam: All three Philadelphia negative neoplasms share JAK2, CALR or MPL drivers. JAK2 V617F marks most polycythaemia vera, with exon 12 next if negative, and phlebotomy targets haematocrit under 45 percent. Myelofibrosis shows teardrop cells, leukoerythroblastosis and a dry tap.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Three driver mutations",
+      "JAK2, CALR, MPL"
+     ],
+     [
+      "No driver found called",
+      "Triple negative disease"
+     ],
+     [
+      "JAK2 V617F in PV",
+      "About 95 percent of cases"
+     ],
+     [
+      "V617F negative next test",
+      "JAK2 exon 12 mutation"
+     ],
+     [
+      "Phlebotomy haematocrit target",
+      "Below 45 percent, CYTO-PV"
+     ],
+     [
+      "Myelofibrosis smear pattern",
+      "Teardrop cells, leukoerythroblastosis, dry tap"
+     ],
+     [
+      "Ruxolitinib role",
+      "JAK1 JAK2 inhibitor, spleen symptoms"
+     ],
+     [
+      "Systemic mastocytosis driver",
+      "KIT gain of function mutation"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [

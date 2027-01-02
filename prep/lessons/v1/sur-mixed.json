@@ -3,7 +3,7 @@
  "module": "sur-mixed",
  "subject": "surgery",
  "title": "Mixed practice: surgery rapid review",
- "minutes": 5,
+ "minutes": 6,
  "steps": [
   {
    "tx": "This mixed review covers high-yield surgical facts that recur in exams. Each step gives one **key principle** with its classic clue. Focus on recognising the pattern quickly, since exam questions often test a single feature. Work through each step and link the clinical clue to the correct management or diagnosis.",
@@ -73,6 +73,17 @@
    }
   },
   {
+   "tx": "Major burns leak plasma into injured tissue, so resuscitation starts with **crystalloid**, usually Ringer lactate as shown in the image. The **Parkland formula** sets the volume from weight and burn size, with half given in the first eight hours. A **Foley catheter** tracks hourly urine output, and the bag target of 0.5 ml per kg per hour confirms perfusion. Albumin is not first line and pressure readings alone cannot guide volume.",
+   "say": "Major burns leak plasma into injured tissue, so resuscitation starts with crystalloid, usually Ringer lactate as shown. The Parkland formula sets fluid volume from weight and burn size, with half given in the first eight hours. A Foley catheter tracks hourly urine output, aiming for 0.5 ml per kg per hour in adults. Albumin is not first line, and pressure readings alone cannot guide volume replacement.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/sur-mixed-gen1.webp",
+    "alt": "Man with burns lies in a hospital bed receiving Ringer lactate infusion with a Foley catheter bag tracking urine output.",
+    "caption": "Parkland resuscitation with crystalloid guided by urine output, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Sign and test recall: the **Brodie-Trendelenburg test** identifies sapheno-femoral incompetence and separates it from perforator incompetence. Howship-Romberg sign points to an obturator hernia. The stomach appearance 'upside down' on barium meal suggests mesenteroaxial gastric volvulus. Early gastric cancer is confined to mucosa and submucosa.",
    "say": "Sign and test recall: the Brodie-Trendelenburg test identifies sapheno-femoral incompetence and separates it from perforator incompetence. Howship-Romberg sign points to an obturator hernia. The stomach appearance upside down on barium meal suggests mesenteroaxial gastric volvulus. Early gastric cancer is confined to mucosa and submucosa.",
    "vis": {
@@ -110,6 +121,51 @@
     "alt": "Diagram illustrating penile fracture with rupture of tunica albuginea and intact Buck's fascia, showing haematoma confined to the penile shaft (eggplant deformity).",
     "caption": "Penile fracture: haematoma confined by Buck's fascia (eggplant deformity)",
     "ar": 1.8349
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Necrotising fasciitis needs urgent debridement to fascia, not antibiotics alone. Major burns are resuscitated with crystalloid, usually Ringer lactate or Hartmann solution, by the **Parkland formula**, and adult urine output of 0.5 ml/kg/h shows adequate perfusion. The **Brodie-Trendelenburg test** detects sapheno-femoral incompetence. Howship-Romberg sign indicates an obturator hernia. An upside-down stomach on barium suggests mesenteroaxial volvulus. Early gastric cancer is limited to mucosa and submucosa. With intact Buck fascia, a penile fracture haematoma stays on the shaft as the eggplant deformity.",
+   "say": "High-yield for the exam: Necrotising fasciitis needs urgent debridement to fascia, not antibiotics alone. Major burns are resuscitated with crystalloid, usually Ringer lactate or Hartmann solution, by the Parkland formula, and adult urine output of 0.5 ml/kg/h shows adequate perfusion. The Brodie-Trendelenburg test detects sapheno-femoral incompetence. Howship-Romberg sign indicates an obturator hernia. An upside-down stomach on barium suggests mesenteroaxial volvulus. Early gastric cancer is limited to mucosa and submucosa. With intact Buck fascia, a penile fracture haematoma stays on the shaft as the eggplant deformity.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Necrotising fasciitis",
+      "Urgent debridement down to fascia"
+     ],
+     [
+      "Burn fluid",
+      "Crystalloid, Ringer lactate or Hartmann"
+     ],
+     [
+      "Parkland timing",
+      "Half the volume in eight hours"
+     ],
+     [
+      "Perfusion marker",
+      "Urine output of 0.5 ml/kg/h"
+     ],
+     [
+      "Brodie-Trendelenburg test",
+      "Sapheno-femoral junction incompetence"
+     ],
+     [
+      "Howship-Romberg sign",
+      "Obturator hernia"
+     ],
+     [
+      "Upside-down stomach",
+      "Mesenteroaxial gastric volvulus"
+     ],
+     [
+      "Intact Buck fascia",
+      "Shaft haematoma, the eggplant deformity"
+     ]
+    ]
    }
   }
  ],

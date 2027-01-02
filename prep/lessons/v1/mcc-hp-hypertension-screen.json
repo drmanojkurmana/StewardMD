@@ -3,7 +3,7 @@
  "module": "mcc-hp-hypertension-screen",
  "subject": "mcc-health-promotion",
  "title": "Hypertension screening: finding and confirming raised blood pressure",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "Hypertension is often **silent**, so screening means checking **blood pressure** opportunistically at routine contacts with clinicians. One elevated reading is never a diagnosis on its own. Under **NICE** guidance, a raised clinic value prompts confirmation, typically with **ambulatory** or **home monitoring**, before any treatment decision. The aim is detecting disease early, ideally before **target organ damage** appears.",
@@ -148,6 +148,17 @@
    }
   },
   {
+   "tx": "The paired panels capture baseline **end-organ** screening. The twelve lead tracing shows **left ventricular hypertrophy**, while the urine panel flags **albuminuria** as early kidney injury even when creatinine is normal. Fasting glucose or HbA1c completes the set by exposing diabetes as an added risk. Together these findings change targets and urgency.",
+   "say": "Once hypertension is confirmed, look for damage already done and risks travelling with it. A twelve lead ECG may reveal left ventricular hypertrophy, and a urine albumin to creatinine ratio detects early kidney injury even when blood creatinine is normal. Fasting glucose or HbA1c may expose diabetes alongside. Each finding changes treatment targets and urgency, so complete these checks at baseline.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/mcc-hp-hypertension-screen-gen1.webp",
+    "alt": "Twelve lead ECG showing left ventricular hypertrophy beside a urine panel flagging albuminuria.",
+    "caption": "Hypertensive end organ screen with ECG hypertrophy and urine albuminuria. Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Compare the two measurement methods. A **clinic reading** is a single snapshot and can be inflated by anxiety, the white coat effect. Home or ambulatory measurements average many readings and reflect the true sustained load. Use the averaged result, not one visit, to decide whether to treat.",
    "say": "Compare the two measurement methods. A clinic reading is a single snapshot and can be inflated by anxiety, the white coat effect. Home or ambulatory measurements average many readings and reflect the true sustained load. Use the averaged result, not one visit, to decide whether to treat.",
    "vis": {
@@ -168,6 +179,47 @@
       "Reflects sustained load"
      ]
     }
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Hypertension is often silent, so check blood pressure opportunistically, but one raised clinic reading never confirms the diagnosis. Under NICE guidance, confirm with ambulatory or home monitoring, because only sustained elevation meets the threshold and white coat anxiety can inflate a single visit. Measure with a fitting cuff after seated rest, then look for end-organ damage and secondary causes only when clinical clues are present.",
+   "say": "Hypertension is often silent, so check blood pressure opportunistically, but one raised clinic reading never confirms the diagnosis. Under NICE guidance, confirm with ambulatory or home monitoring, because only sustained elevation meets the threshold and white coat anxiety can inflate a single visit. Measure with a fitting cuff after seated rest, then look for end-organ damage and secondary causes only when clinical clues are present.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Opportunistic screening",
+      "Check pressure at routine contacts"
+     ],
+     [
+      "Single clinic reading",
+      "Never enough for diagnosis"
+     ],
+     [
+      "Confirmation tests",
+      "Ambulatory or home monitoring"
+     ],
+     [
+      "Undersized cuff",
+      "Overestimates the blood pressure"
+     ],
+     [
+      "Aldosteronism clue",
+      "Low potassium without diuretics"
+     ],
+     [
+      "Phaeochromocytoma clue",
+      "Episodic headache sweating palpitations"
+     ],
+     [
+      "Baseline damage screen",
+      "Albumin ratio ECG and glucose"
+     ]
+    ]
    }
   }
  ],

@@ -1,6 +1,7 @@
 {
   "id": "chordoid_glioma",
   "name": "Chordoid glioma of the third ventricle",
+  "hyTerms": ["anterior third ventricle","lamina terminalis","epithelioid glial cells","chordoid stroma","lymphoplasmacytic inflammatory infiltrate","PRKCA gene mutation","GFAP-positive","CNS WHO grade 2","hypothalamus and optic pathways","raised intracranial pressure","suprasellar/third-ventricular mass","Obstructive hydrocephalus","diabetes insipidus","Craniopharyngioma","Chordoid meningioma","Maximal safe surgical resection","transcallosal or transcortical approach","stereotactic radiosurgery","Progressive visual field loss","Hypothalamic dysfunction","homogeneously enhancing","glial-fibrillary-acidic-protein-positive","tanycyte-like cells"],
   "aliases": [
     "chordoid glioma",
     "chordoid glioma of the third ventricle",
@@ -115,6 +116,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of chordoid glioma of the third ventricle."
+    },
+    {
+      "id": "chordoid_glioma-glioblastoma-adult-glioma-total-management-decision-tree",
+      "title": "Glioblastoma & Adult Glioma Total Management Decision Tree",
+      "page": "/kb/pathways/glioblastoma-adult-glioma-total-management-decision-tree.html"
     }
   ],
   "tables": [
@@ -477,6 +483,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "chordoid-glioma-fig1",
+      "type": "image",
+      "title": "Chordoid Glioma: MRI & Histology",
+      "src": "v1/kb/media/chordoid-glioma-fig1.webp",
+      "alt": "Composite image showing an MRI of a third ventricular chordoid glioma and its characteristic histology with epithelioid cells and mucinous matrix.",
+      "caption": "Characteristic MRI and histological features of chordoid glioma of the third ventricle. Illustration: StewardMD original.",
+      "ar": 1.8349
     }
   ]
 }

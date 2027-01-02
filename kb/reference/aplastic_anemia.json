@@ -1,6 +1,7 @@
 {
   "id": "aplastic_anemia",
   "name": "Aplastic anaemia",
+  "hyTerms": ["Chromosomal fragility testing","Fanconi anaemia","allogeneic stem cell transplant","antithymocyte globulin","benzene","broad-spectrum antibiotics","calcineurin inhibitor","ciclosporin","clonal evolution","cytotoxic T lymphocytes","dyskeratosis congenita","eltrombopag","flow cytometry for PNH clones","hypocellular","hypoplastic myelodysplasia","interferon-gamma","leucodepleted red cell and platelet transfusions","matched sibling donor","mucocutaneous bleeding","pancytopenia","paroxysmal nocturnal haemoglobinuria","petechiae","pluripotent haematopoietic stem cells","reticulocytopenia","seronegative","stem cell apoptosis","telomere length","thrombopoietin receptor agonist","tumour necrosis factor","very severe disease"],
   "aliases": [
     "AA",
     "acquired aplastic anaemia",
@@ -59,7 +60,8 @@
       "Giving platelet or red cell transfusions without irradiation or leucodepletion in a potential transplant candidate"
     ],
     "references": [
-      "Harrison's Principles of Internal Medicine, 22e"
+      "Harrison's Principles of Internal Medicine, 22e",
+      "RACE trial, Peffault de Latour et al, NEJM 2022"
     ],
     "crossLinks": [],
     "management": [
@@ -110,6 +112,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of aplastic anaemia."
+    },
+    {
+      "id": "aplastic_anemia-aplastic-anaemia-total-management-bsh-2024-ebmt-ash",
+      "title": "Aplastic Anaemia Total Management (BSH 2024 / EBMT / ASH)",
+      "page": "/kb/pathways/aplastic-anaemia-total-management-bsh-2024-ebmt-ash.html"
     }
   ],
   "tables": [
@@ -157,21 +164,6 @@
       "id": "c1",
       "label": "Harrison's Principles of Internal Medicine",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 107-3",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 184-1",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c4",
-      "label": "Tables PDF, Table 189-12",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -295,7 +287,7 @@
           "parameter": "Immunosuppressive therapy",
           "cells": [
             {
-              "text": "Antithymocyte globulin with a calcineurin inhibitor such as ciclosporin"
+              "text": "Antithymocyte globulin with a calcineurin inhibitor such as ciclosporin, plus eltrombopag, which gave more and faster complete responses in the RACE trial"
             },
             {
               "text": "Where transplant is not appropriate"

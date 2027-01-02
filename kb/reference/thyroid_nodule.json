@@ -1,6 +1,7 @@
 {
   "id": "thyroid_nodule",
   "name": "Thyroid nodule",
+  "hyTerms": ["follicular cells","colloid nodules","TSH-receptor","G-protein signalling pathway","MAPK pathway","serum TSH","radionuclide scan","marked hypoechogenicity","microcalcifications","irregular margins","taller-than-wide shape","Fine-needle aspiration","Hot (functioning) nodules","childhood neck irradiation","family history of thyroid cancer","vocal cord palsy","recurrent laryngeal nerve","Cervical lymphadenopathy","Molecular testing","indeterminate cytology","Serum calcitonin","medullary carcinoma","Follicular adenoma","papillary or follicular","radioiodine","diagnostic lobectomy","MEN syndromes","Thyroid ultrasound"],
   "aliases": [
     "thyroid lump",
     "solitary thyroid nodule",
@@ -56,7 +57,8 @@
       "Overlooking calcitonin measurement when clinical features suggest medullary carcinoma"
     ],
     "references": [
-      "Harrison's Principles of Internal Medicine, 22e"
+      "Harrison's Principles of Internal Medicine, 22e",
+      "Papini E, et al. 2020 European Thyroid Association clinical practice guideline for the use of image-guided ablation in benign thyroid nodules. Eur Thyroid J 2020;9(4):172-185"
     ],
     "crossLinks": [],
     "management": [
@@ -64,7 +66,7 @@
       "Manage cytologically benign nodules with clinical and ultrasound surveillance rather than intervention",
       "Refer nodules with malignant or suspicious cytology for surgery (diagnostic lobectomy or thyroidectomy), using molecular testing to guide indeterminate results",
       "Treat autonomously functioning (hot) nodules causing hyperthyroidism with radioiodine or surgery",
-      "Offer surgery for large or compressive nodules causing local symptoms",
+      "Offer surgery for large or compressive nodules causing local symptoms; for a cytologically benign nodule causing pressure or cosmetic symptoms in a patient who declines surgery, consider radiofrequency or laser ablation (ethanol ablation first-line for cystic nodules), but not for asymptomatic nodules, high-risk ultrasound features or compressive multinodular goitre",
       "Refer suspected malignancy to a thyroid multidisciplinary team, and measure calcitonin where medullary carcinoma is suspected"
     ]
   },
@@ -106,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of thyroid nodule."
+    },
+    {
+      "id": "thyroid_nodule-thyroid-nodule-multinodular-goitre-total-management-ata-2015-2025-acr-ti-rads-its-india",
+      "title": "Thyroid Nodule & Multinodular Goitre Total Management (ATA 2015/2025 / ACR TI-RADS / ITS India)",
+      "page": "/kb/pathways/thyroid-nodule-multinodular-goitre-total-management-ata-2015-2025-acr-ti-rads-its-india.html"
     }
   ],
   "tables": [

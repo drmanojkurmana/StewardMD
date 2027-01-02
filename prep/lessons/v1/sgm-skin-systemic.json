@@ -3,7 +3,7 @@
  "module": "sgm-skin-systemic",
  "subject": "ss-general-medicine",
  "title": "Sweet syndrome: a febrile neutrophilic dermatosis",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "**Sweet syndrome**, also called acute febrile neutrophilic dermatosis, is a reactive condition in which **neutrophils** accumulate in the dermis. It produces tender, red-violaceous plaques, fever and systemic inflammation. It is thought to be a hypersensitivity-type response driven by cytokines and colony-stimulating factors, not by infection or primary vasculitis.",
@@ -79,6 +79,17 @@
    }
   },
   {
+   "tx": "The micrograph shows pale **oedema** beneath the epidermis with a dense sheet of **neutrophils** filling the dermis. Vessel walls remain intact with no vasculitis, which separates Sweet syndrome from vessel wall disease. The **biopsy** pattern with fever plus tender plaques and raised inflammatory markers completes the exam picture and prompts a search for triggers including myeloid disease.",
+   "say": "Study the labels from top to bottom. Clear oedema sits under the surface, then a dense crowd of neutrophils packs the dermis, while the vessel walls stay intact. That intact wall is the point that argues against vasculitis. Link this picture to fever with tender plaques and blood tests showing neutrophils and inflammation, then look for infection, autoimmune disease, pregnancy, drugs and myeloid malignancy.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/sgm-skin-systemic-gen1.webp",
+    "alt": "The image shows a skin section with upper dermal oedema plus a dense neutrophil sheet and intact vessel walls.",
+    "caption": "Dermal oedema with dense neutrophils and intact vessels, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Several conditions can look similar and must be separated from Sweet syndrome. **Erythema nodosum** and other panniculitides involve subcutaneous fat rather than the dermis. **Pyoderma gangrenosum** is a neutrophilic ulcer, **cellulitis** is an infection, and **erythema multiforme** produces target lesions. **Behcet disease** may also cause skin lesions. Biopsy showing no vasculitis argues against leukocytoclastic vasculitis.",
    "say": "Several conditions can look similar to Sweet syndrome and must be separated from it. Erythema nodosum and other panniculitides affect the fat layer beneath the skin rather than the dermis. Pyoderma gangrenosum is another neutrophilic condition that forms painful ulcers. Cellulitis is a bacterial infection, and erythema multiforme produces target-shaped lesions. Behcet disease can also cause skin lesions. A biopsy showing no vasculitis argues against leukocytoclastic vasculitis.",
    "vis": {
@@ -117,6 +128,51 @@
     "alt": "Composite image showing Sweet syndrome's red-violaceous skin plaques, a histological view of dense dermal neutrophils without vasculitis, and an indication of associated myeloid malignancy.",
     "caption": "Key features of Sweet syndrome: clinical lesions, dermal infiltrate, and malignancy",
     "ar": 1.8349
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Sweet syndrome, or acute febrile neutrophilic dermatosis, causes tender red violaceous plaques and fever. Biopsy shows dense dermal neutrophils without vasculitis. Pathergy produces lesions at sites of trauma. The exam trigger is myeloid malignancy, especially acute myeloid leukaemia. Erythema nodosum affects fat, pyoderma gangrenosum ulcerates, and cellulitis is infection. Systemic corticosteroids usually clear skin and systemic inflammation quickly. Return of the rash can announce haematological relapse.",
+   "say": "High-yield for the exam: Sweet syndrome, or acute febrile neutrophilic dermatosis, causes tender red violaceous plaques and fever. Biopsy shows dense dermal neutrophils without vasculitis. Pathergy produces lesions at sites of trauma. The exam trigger is myeloid malignancy, especially acute myeloid leukaemia. Erythema nodosum affects fat, pyoderma gangrenosum ulcerates, and cellulitis is infection. Systemic corticosteroids usually clear skin and systemic inflammation quickly. Return of the rash can announce haematological relapse.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Histology",
+      "Dense dermal neutrophils, no vasculitis"
+     ],
+     [
+      "Skin look",
+      "Tender red violaceous plaques"
+     ],
+     [
+      "Pathergy",
+      "New lesions at trauma sites"
+     ],
+     [
+      "Classic malignancy",
+      "Acute myeloid leukaemia"
+     ],
+     [
+      "Erythema nodosum",
+      "Panniculitis of subcutaneous fat"
+     ],
+     [
+      "Cellulitis",
+      "An infection, not this dermatosis"
+     ],
+     [
+      "First drug",
+      "Systemic corticosteroids, rapid response"
+     ],
+     [
+      "Rash returns",
+      "May signal haematological relapse"
+     ]
+    ]
    }
   }
  ],

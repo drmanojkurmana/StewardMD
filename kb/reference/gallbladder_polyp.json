@@ -1,6 +1,7 @@
 {
   "id": "gallbladder_polyp",
   "name": "Gallbladder polyp",
+  "hyTerms": ["cholesterol-laden macrophages","adenoma-to-carcinoma sequence","gallbladder adenocarcinoma","primary sclerosing cholangitis","solitary sessile polyp","rapid growth on surveillance","coexisting gallstones","cholecystectomy","ultrasound surveillance","Endoscopic ultrasound","Contrast-enhanced ultrasound","CA 19-9","Liver function tests","Serial ultrasound surveillance","focal wall thickening","cholesterol polyps","inflammatory polyps","localised adenomyomatosis","Adenomyomatosis of the gallbladder","tumefactive sludge","laparoscopic","hepatobiliary surgery","Gallbladder adenoma","size threshold","one centimetre","growth on serial imaging","Inflammatory or fibrous polyp"],
   "aliases": [
     "gallbladder polypoid lesion",
     "polypoid lesion of the gallbladder",
@@ -108,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of gallbladder polyp."
+    },
+    {
+      "id": "gallbladder_polyp-gallbladder-polyp-total-management-esgar-eaes-efisds-esge-2022-sru-2022",
+      "title": "Gallbladder Polyp Total Management (ESGAR/EAES/EFISDS/ESGE 2022 / SRU 2022)",
+      "page": "/kb/pathways/gallbladder-polyp-total-management-esgar-eaes-efisds-esge-2022-sru-2022.html"
     }
   ],
   "tables": [
@@ -448,6 +454,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "gallbladder-polyp-fig1",
+      "type": "image",
+      "title": "Gallbladder Polyp Ultrasound",
+      "src": "v1/kb/media/gallbladder-polyp-fig1.webp",
+      "alt": "Ultrasound image of a gallbladder showing a large, irregular, sessile polyp (indicated by a red arrow) attached to the inner wall of the gallbladder.",
+      "caption": "Ultrasound showing a sessile gallbladder polyp (arrow) attached to the wall. Image: James Heilman, MD, CC BY-SA 4.0, Wikimedia Commons.",
+      "ar": 0.885
     }
   ]
 }

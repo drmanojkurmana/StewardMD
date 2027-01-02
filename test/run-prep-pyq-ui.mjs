@@ -119,6 +119,10 @@ try {
   ok(/2025 recall question \(memory-based, not an official paper\)/.test(await text("#smdPrep .pn-prov")), "the source line says recall, not official");
   ok(await ev(`var h=Array.from(document.querySelectorAll("#smdPrep .pn-fb h3")).map(function(x){return x.textContent;}).join("|"), w=document.querySelectorAll("#smdPrep .pn-why li"); return h==="Why C is right|Why the others are wrong" && w.length===3 && /A is a distractor/.test(w[0].textContent) && !/AI/.test(document.querySelector("#smdPrep .pn-fb").textContent.replace(/NEET-PG|AIIMS/g,""));`) === true, "round 7: why the key is right, then a reason for each other option, no AI label");
   await shot("practice-answer");
+  // Owner 2026-11-28: Mark for review in Learning Mode too, beside Next.
+  ok(await ev(`return !!document.querySelector("#smdPrep .pn-navrow [data-act=markq]") && !!document.querySelector("#smdPrep .pn-navrow [data-act=next]");`) === true, "Learning Mode shows Mark beside Next once answered");
+  await click("#smdPrep [data-act=markq]");
+  ok(await ev(`return document.querySelector("#smdPrep [data-act=markq]").getAttribute("aria-pressed");`) === "true", "Mark toggles on");
   await click("#smdPrep [data-act=next]");
   ok(await until(`var i=document.querySelector("#smdPrep .pn-yq-fig img"); return !!(i && i.complete && i.naturalWidth > 0);`, 6000), "an image question shows its image (loaded)");
   ok(await ev(`var f=document.querySelector("#smdPrep .pn-yq-fig"), q=document.querySelector("#smdPrep .pn-q"), o=document.querySelector("#smdPrep .pn-opts"); return !!(q.compareDocumentPosition(f) & 4) && !!(f.compareDocumentPosition(o) & 4);`) === true, "the image sits between the stem and the options");
@@ -141,7 +145,17 @@ try {
   await click("#smdPrep [data-act=next]");
   ok(await until(`return !!document.querySelector("#smdPrep [data-act=donerun]");`, 3000), "the set finishes after 3 questions");
   ok(await ev(`var s=JSON.parse(localStorage.getItem("smd_prep_v1")); return !!s.cards["p:ana-brachial-plexus:pyq-fx-2025-r1-1"] && !s.mt["pyq-fx-2025-r1-2"];`) === true, "answers write FSRS cards under the mapped module; recall items stay out of My mistakes");
+  ok(await ev(`var c=document.querySelector("#smdPrep [data-act=rfilter][data-v=mk]"); return !!c && /Marked\\s*1/.test(c.textContent);`) === true, "the review has a Marked filter with the marked question");
+  await shot("review-marked");
   await click("#smdPrep [data-act=donerun]");
+  // Done ticks: every question of the paper practised -> the paper panel says done, the papers list carries the tick.
+  ok(await until(`return /Done on/.test((document.querySelector("#smdPrep .pn-donel")||{}).textContent||"");`, 3000), "the paper panel says Done on <date>, redo any time");
+  ok(await ev(`var s=JSON.parse(localStorage.getItem("smd_prep_v1")); return !!(s.dn && s.dn["y:" + document.querySelector("#smdPrep [data-act=y-start]").getAttribute("data-v")]);`) === true, "the done paper is stamped in store.dn");
+  await shot("paper-done");
+  await ev(`PREP.back(); return 1;`);
+  ok(await until(`return !!document.querySelector("#smdPrep .pn-yq-row.pn-isdone .pn-donetk");`, 3000), "the papers list shows the done tick on that paper");
+  await shot("papers-done");
+  await click("#smdPrep .pn-yq-row.pn-isdone");
 
   // ---- timed test
   await until(`return !!document.querySelector("#smdPrep [data-act=y-start][data-k=exam]");`, 3000);
@@ -184,6 +198,43 @@ try {
   await click(`#smdPrep [data-act=start][data-k=study]`);
   ok(await until(`return /Fixture question/.test((document.querySelector("#smdPrep .pn-q")||{}).textContent||"");`, 5000), "ordinary practice still works");
   ok(await ev(`var q=document.querySelector("#smdPrep .pn-q").textContent; var t=document.querySelector("#smdPrep .pn-yq-tags"); return /question 1 of/.test(q) ? !!t : !t;`) === true, "only the tagged item carries a chip in ordinary practice");
+
+  // ---- NEET-SS Medical Oncology PYQ bank (prep-pyqss.js "ys-b*", fixture v2/pyq-ssb/): its own row, sets, source order, figures
+  ok(/Medical Oncology PYQ bank/.test(await ev(`return PREP_PYQSS.homeRow(PREP._host);`)), "the Medical Oncology section lists the PYQ bank as its own row");
+  await ev(`var b=document.createElement("button"); b.setAttribute("data-act","ys-bhome"); document.querySelector("#smdPrep").appendChild(b); b.click(); return 1;`);
+  ok(await until(`return document.querySelectorAll("#smdPrep [data-act=ys-bset]").length === 1;`, 8000), "the bank screen lists its set");
+  ok(/Set 1/.test(await text("#smdPrep [data-act=ys-bset]")) && /Questions 1 to 2/.test(await text("#smdPrep [data-act=ys-bset]")) && /NBEMS does not publish/.test(await text("#smdPrep .pn-yq-note")), "set row names its range; the recall note shows");
+  ok(/All 2 questions/.test(await text("#smdPrep [data-act=ys-ball][data-k=study]")) && /Timed test of all 2/.test(await text("#smdPrep [data-act=ys-ball][data-k=exam]")), "practise-all and timed-test rows");
+  ok(await overflow() === "", "bank screen fits 390 px");
+  await shot("ssb-home");
+  await click(`#smdPrep [data-act=ys-bset]`);
+  ok(await until(`return !!document.querySelector("#smdPrep [data-act=ys-bstart][data-k=study]");`, 4000), "a set opens its panel");
+  await click(`#smdPrep [data-act=ys-bstart][data-k=study]`);
+  ok(await until(`return /Synthetic bank stem one/.test((document.querySelector("#smdPrep .pn-q")||{}).textContent||"");`, 5000), "practice starts at question 1 of the set");
+  ok(await ev(`return Array.from(document.querySelectorAll("#smdPrep [data-act=answer]")).map(function(b){return b.textContent.replace(/^[A-D]\s*/,"").trim();}).join("|");`) === "Made-up alpha|Made-up beta|3%|Made-up delta", "options stay in source order");
+  await click(`#smdPrep [data-act=answer][data-k="2"]`);
+  ok(await until(`return !!document.querySelector("#smdPrep .pn-fb.ok");`, 3000), "the source key is marked correct");
+  ok(await ev(`var x=document.querySelector("#smdPrep .pn-exp"); return !!x && x.querySelectorAll("li").length===2 && /Key points/.test(x.querySelector("strong").textContent) && /Synthetic Journal/.test(x.textContent);`) === true, "explanation keeps its heading, bullets and reference");
+  ok(await until(`var i=document.querySelector("#smdPrep .pn-xfig img"); if (i) i.scrollIntoView(); return !!(i && i.complete && i.naturalWidth > 0) && !!(document.querySelector("#smdPrep .pn-exp").compareDocumentPosition(i) & 4);`, 6000), "an explanation figure shows after the notes");
+  ok(await ev(`return !document.querySelector("#smdPrep .pn-yq-fig:not(.pn-xfig)");`) === true, "no figure in the stem of an explanation-figure item");
+  await shot("ssb-answer");
+  await click(`#smdPrep [data-act=next]`);
+  ok(await until(`var i=document.querySelector("#smdPrep .pn-yq-fig:not(.pn-xfig) img"); return /Synthetic bank stem two/.test((document.querySelector("#smdPrep .pn-q")||{}).textContent||"") && !!(i && i.complete && i.naturalWidth > 0);`, 6000), "question 2 shows its stem figure");
+  await click(`#smdPrep [data-act=answer][data-k="0"]`);
+  ok(await until(`return !!document.querySelector("#smdPrep .pn-xfig img") && !!document.querySelector("#smdPrep .pn-yq-fig:not(.pn-xfig) img");`, 4000), "an item with a stem figure also shows its explanation figure (ximg)");
+  ok(await ev(`return !document.querySelector("#smdPrep .pn-ax");`) === true, "a figure-only explanation does not ask MaiK to write one");
+  ok(await overflow() === "", "bank question fits 390 px");
+  await shot("ssb-ximg");
+  await ev(`PREP.back(); return 1;`);
+  // With prep-setup.js on, the bank opens "How do you want to practise?" (new / incorrect before, count, mode) before a set.
+  await ev(`window.SMD_PREP_SETUP = true; return 1;`);
+  await until(`return !!document.querySelector("#smdPrep [data-act=ys-bstart][data-k=study]");`, 4000);
+  await click(`#smdPrep [data-act=ys-bstart][data-k=study]`);
+  ok(await until(`var h=document.getElementById("suT"); return !!h && /How do you want to practise/.test(h.textContent);`, 4000), "a bank set opens the practice setup sheet");
+  await shot("ssb-setup");
+  await click("#suGo");
+  ok(await until(`return /Synthetic bank stem/.test((document.querySelector("#smdPrep .pn-q")||{}).textContent||"");`, 5000), "Start in the sheet runs the set's questions");
+  await ev(`window.SMD_PREP_SETUP = false; PREP.back(); return 1;`);
 
   // ---- offline copy, network, errors
   ok(await evA(`PREP._host.cacheGet("pyq/index.json").then(function(f){ return !!(f && f.papers && f.papers.length===3); })`) === true, "the PYQ index is kept in IndexedDB");

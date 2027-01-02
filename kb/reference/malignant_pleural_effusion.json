@@ -1,6 +1,7 @@
 {
   "id": "malignant_pleural_effusion",
   "name": "malignant pleural effusion",
+  "hyTerms": ["haematogenous or lymphatic metastasis","parietal and visceral pleura","direct invasion","capillary and mesothelial permeability","vascular endothelial growth factor","lymphatic stomata","mediastinal lymphatics","exudate","trapped lung","indwelling catheter","poor prognosis","Lung and breast carcinoma","mesothelioma","Light's criteria","blood-stained","mediastinal shift towards the effusion","central obstructing tumour","Low pleural fluid pH and glucose","pleurodesis success","Pleural fluid cytology","adenocarcinoma","thoracoscopic pleural biopsy","molecular characterisation","therapeutic aspiration","talc pleurodesis","indwelling pleural catheter","LENT","PROMISE","contralateral mediastinal shift","superior vena cava obstruction","pleural infection","re-expansion pulmonary oedema","paramalignant effusion","Diagnostic pleural aspiration","Contrast-enhanced CT","Thoracic ultrasound","Immunohistochemistry","Parapneumonic effusion"],
   "aliases": [
     "MPE",
     "metastatic pleural effusion"
@@ -60,14 +61,15 @@
     "references": [
       "BTS Pleural Disease Guideline",
       "Light's Pleural Diseases",
-      "ERS/EACTS Statement on the Management of Malignant Pleural Effusions"
+      "ERS/EACTS Statement on the Management of Malignant Pleural Effusions",
+      "Roberts ME, et al. British Thoracic Society guideline for pleural disease. Thorax 2023;78(Suppl 3):s1-s42"
     ],
     "crossLinks": [],
     "management": [
       "Direct treatment at the underlying malignancy with systemic chemotherapy, targeted or hormonal therapy according to tumour type, which may control fluid reaccumulation",
       "Therapeutic pleural aspiration to relieve breathlessness, with the volume drained guided by symptoms",
-      "Chemical pleurodesis, typically with talc, for recurrent effusion when the lung re-expands fully after drainage",
-      "Indwelling pleural catheter for trapped lung, failed pleurodesis or patient preference, allowing ambulatory drainage",
+      "With an expandable lung, offer either talc pleurodesis or an indwelling pleural catheter as definitive first-line treatment, guided by patient preference",
+      "Indwelling pleural catheter for non-expandable (trapped) lung or failed pleurodesis, allowing ambulatory drainage, with repeat aspiration an option when prognosis is very limited",
       "Assess lung re-expansion after drainage to choose between pleurodesis and an indwelling catheter",
       "Symptomatic relief of breathlessness with opioids and other measures alongside early palliative care involvement",
       "Manage through a multidisciplinary team of respiratory medicine, oncology and palliative care"
@@ -111,6 +113,16 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of malignant pleural effusion."
+    },
+    {
+      "id": "malignant_pleural_effusion-pleural-effusion-total-management-bts-2023-light-s-criteria",
+      "title": "Pleural Effusion Total Management (BTS 2023 / Light's Criteria)",
+      "page": "/kb/pathways/pleural-effusion-total-management-bts-2023-light-s-criteria.html"
+    },
+    {
+      "id": "malignant_pleural_effusion-malignant-pleural-effusion-mpe-total-management-ats-sts-bts-2023",
+      "title": "Malignant Pleural Effusion (MPE) Total Management (ATS/STS & BTS 2023)",
+      "page": "/kb/pathways/malignant-pleural-effusion-mpe-total-management-ats-sts-bts-2023.html"
     }
   ],
   "tables": [
@@ -462,6 +474,26 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "malignant-pleural-effusion-fig1",
+      "type": "image",
+      "title": "Malignant Pleural Effusion",
+      "src": "v1/kb/media/malignant-pleural-effusion-fig1.webp",
+      "alt": "Coronal section of the thorax illustrating pleural metastases causing a large haemorrhagic effusion with lung compression, accompanied by a cytology inset showing a cohesive malignant epithelial cell cluster.",
+      "caption": "Hemithorax showing pleural metastases, compressed lung, haemorrhagic fluid, and cytology cell cluster. Illustration: StewardMD original.",
+      "ar": 1.3333
+    },
+    {
+      "id": "malignant-pleural-effusion-fig2",
+      "type": "image",
+      "title": "Massive Pleural Effusion Radiograph",
+      "src": "v1/kb/media/malignant-pleural-effusion-fig2.webp",
+      "alt": "Chest radiograph showing massive left pleural effusion with white out, mediastinal shift, and compressed right lung.",
+      "caption": "Chest radiograph showing massive pleural effusion with mediastinal shift. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

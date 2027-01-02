@@ -1,11 +1,13 @@
 {
   "id": "pancreatic_cancer",
   "name": "Pancreatic Cancer",
+  "hyTerms": ["Ductal adenocarcinoma","desmoplastic stromal reaction","pancreatic intraepithelial neoplasia","KRAS","p16/CDKN2A","TP53","DPC4/SMAD4","BRCA2","painless","Courvoisier's sign","Trousseau's syndrome","Migratory superficial thrombophlebitis","hypercoagulable state","New-onset diabetes","CA19-9","CA125","Lewis-antigen non-secretors","Cigarette smoking","Virchow's node","Sister Mary Joseph's nodule","peritoneal metastases","radiation to the back","splanchnic nerve plexus","pruritus","bile salt skin deposition","FOLFIRINOX","gemcitabine plus nab-paclitaxel","olaparib","coeliac plexus neurolysis","pancreaticoduodenectomy","Tru-Cut core needle biopsy","Endoscopic ultrasound","microsatellite instability","NTRK1-3","NRG-1"],
   "system": "Oncology",
   "class": "non_infective",
   "chapter": 88,
   "page": 671,
   "aliases": [
+    "pancreatic ductal adenocarcinoma",
     "pancreatic adenocarcinoma"
   ],
   "referenceOnly": true,
@@ -80,15 +82,18 @@
       "Harrison 22e p.671",
       "Harrison 22e p.672",
       "Harrison 22e p.673",
-      "Harrison 22e p.674"
+      "Harrison 22e p.674",
+      "FDA approval of NALIRIFOX for metastatic pancreatic cancer, Feb 2024 (NAPOLI-3)",
+      "Conroy et al, NEJM 2018 (PRODIGE 24, adjuvant mFOLFIRINOX)",
+      "FDA Novel Drug Approvals for 2026: daraxonrasib for metastatic pancreatic cancer, approved Aug 2026"
     ],
     "crossLinks": [
       "pancreatitis"
     ],
     "management": [
       "Upfront surgical resection by pancreaticoduodenectomy, distal or total pancreatectomy for anatomically resectable disease, followed by adjuvant chemotherapy",
-      "Combination chemotherapy with FOLFIRINOX or gemcitabine plus nab-paclitaxel in the adjuvant, neoadjuvant borderline-resectable and palliative metastatic settings",
-      "Molecularly guided therapy including maintenance PARP inhibition with olaparib in BRCA-mutated disease and targeted or immunotherapy for actionable alterations such as BRAF mutation, NTRK or NRG1 fusions and mismatch-repair deficiency",
+      "Combination chemotherapy in the adjuvant, neoadjuvant borderline-resectable and palliative metastatic settings: modified FOLFIRINOX as preferred adjuvant regimen for fit patients, and FOLFIRINOX, NALIRIFOX (liposomal irinotecan, fluorouracil, leucovorin, oxaliplatin) or gemcitabine plus nab-paclitaxel first line in metastatic disease",
+      "Molecularly guided therapy including maintenance PARP inhibition with olaparib in BRCA-mutated disease and targeted or immunotherapy for actionable alterations such as BRAF mutation, NTRK or NRG1 fusions and mismatch-repair deficiency; the oral RAS inhibitor daraxonrasib was FDA approved for metastatic pancreatic cancer in Aug 2026",
       "Endoscopic or percutaneous biliary stenting to relieve obstructive jaundice and pruritus",
       "Pancreatic enzyme replacement for exocrine insufficiency and management of pancreatogenic diabetes",
       "Symptom control with opioid analgesia and coeliac plexus neurolysis for tumour-related back pain, and anticoagulation for Trousseau-related thromboembolism",
@@ -127,6 +132,16 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of pancreatic cancer."
+    },
+    {
+      "id": "pancreatic_cancer-pancreatic-cancer-pdac-total-management-decision-tree",
+      "title": "Pancreatic Cancer (PDAC) Total Management Decision Tree",
+      "page": "/kb/pathways/pancreatic-cancer-pdac-total-management-decision-tree.html"
+    },
+    {
+      "id": "pancreatic_cancer-pancreatic-cancer-surgical-timing-decision-tree",
+      "title": "Pancreatic Cancer Surgical Timing Decision Tree",
+      "page": "/kb/pathways/pancreatic-cancer-surgical-timing-decision-tree.html"
     }
   ],
   "tables": [
@@ -433,7 +448,7 @@
               "text": "Adjuvant, neoadjuvant or metastatic, good performance status"
             },
             {
-              "text": "Fluorouracil, leucovorin, irinotecan, oxaliplatin"
+              "text": "Fluorouracil, leucovorin, irinotecan, oxaliplatin; NALIRIFOX (liposomal irinotecan) is an approved first-line alternative in metastatic disease"
             }
           ],
           "cite": "c2"

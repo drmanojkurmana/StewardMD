@@ -1,0 +1,112 @@
+{
+ "id": "cataract",
+ "title": "Cataract",
+ "subject": "ophthalmology-ent",
+ "population": "Adults and children",
+ "basis": "international",
+ "aliases": [
+  "Cataract",
+  "Motiyabind",
+  "Lens opacity",
+  "Senile cataract",
+  "Congenital cataract"
+ ],
+ "summary": "Cataract causes gradual, painless blurring and glare, surgery (phacoemulsification or manual small-incision cataract surgery with IOL implantation) is the ONLY effective treatment, indicated whenever visual impairment affects daily activities; NEVER miss a white pupil (leukocoria) in a newborn/infant (urgent referral to prevent permanent amblyopia and exclude retinoblastoma).",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Adults: Gradual, painless, progressive cloudy/hazy vision, night-driving glare/haloes around headlights, faded colours, and frequent spectacle prescription changes ('second sight' myopic shift in nuclear sclerosis).",
+    "Red-flag emergencies: Hypermature cataract causing phacomorphic/phacolytic glaucoma (sudden severe eye pain, red eye, rock-hard globe, vomiting -> emergency ophthalmology).",
+    "Infants/children: Absent red reflex or white pupil (leukocoria), strabismus, or nystagmus, MUST urgently exclude congenital cataract AND retinoblastoma.",
+    "Secondary causes: Diabetes, chronic systemic/topical/inhaled steroids, ocular trauma, uveitis, and smoking."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Check visual acuity (with pinhole) and red reflex in BOTH eyes; verify pupils are reactive with NO relative afferent pupillary defect (RAPD, an uncomplicated cataract does NOT cause an RAPD!).",
+    "Ask about sudden pain/redness (phacomorphic glaucoma) or sudden vision drop (retinal detachment/vascular occlusion).",
+    "In infants with absent red reflex/leukocoria, refer URGENTLY (days, not months) to paediatric ophthalmology."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Dilated slit-lamp examination (grades nuclear, cortical, or posterior subcapsular cataract) + IOP measurement + dilated fundus exam (or B-scan ocular ultrasound if dense white cataract obscures retina).",
+    "Pre-operative ocular biometry (IOL power calculation, keratometry & axial length) and lacrimal sac syringing (exclude chronic dacryocystitis before intraocular surgery).",
+    "Systemic check before surgery: Blood glucose/HbA1c, blood pressure, ECG if cardiac history; routine extensive pre-op blood panels are NOT needed for uncomplicated cataract surgery under local anaesthesia."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Definitive treatment: Day-care cataract extraction, Phacoemulsification (gold standard) or Manual Small-Incision Cataract Surgery (MSICS, widely used and excellent for dense/hypermature cataracts in India) with foldable posterior-chamber IOL implantation.",
+    "Timing: Operate whenever visual impairment interferes with daily function (do NOT wait for cataract to 'ripen' or become mature, older waiting increases surgical risk).",
+    "Post-operative care: Topical antibiotic (1 to 2 wk) + topical corticosteroid tapered over 4 to 6 wk + protective eye shield; counsel urgent return for increasing pain, redness, or drop in vision (post-op endophthalmitis emergency).",
+    "Congenital cataract: Urgent surgery (ideally 4 to 8 weeks of age for dense unilateral/bilateral) + aggressive optical correction and amblyopia patching therapy.",
+    "No eye drops or supplements can dissolve or cure cataract."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Same-day emergency ophthalmology referral for suspected phacomorphic/phacolytic glaucoma or post-operative endophthalmitis (pain/redness/vision drop within days to weeks of surgery).",
+    "Urgent (within days) paediatric ophthalmology referral for any infant/child with leukocoria or absent red reflex.",
+    "Routine ophthalmology referral for adult cataract impairing daily living or obscuring diabetic fundus monitoring."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Telling elderly patients to 'wait until the cataract is fully ripe/mature', hypermature cataracts cause phacomorphic glaucoma and harder surgery.",
+    "Ignoring an RAPD (Marcus Gunn pupil) in a cataract patient, cataract alone never causes an RAPD; look for optic neuropathy or retinal detachment.",
+    "Missing congenital cataract or retinoblastoma by skipping the newborn/infant red-reflex check."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Post-operative antibiotic (standard prophylaxis)",
+   "dose": "Moxifloxacin 0.5% eye drops 1 drop QID x 1 to 2 weeks (plus intracameral cefuroxime/moxifloxacin given in theatre)."
+  },
+  {
+   "name": "Post-operative anti-inflammatory",
+   "dose": "Prednisolone acetate 1% eye drops 1 drop q2 to 4h for 1 week, then tapered weekly over 4 to 6 weeks +/- Nepafenac 0.1% TID (especially in diabetics to prevent cystoid macular oedema)."
+  },
+  {
+   "name": "Antiplatelets/anticoagulants",
+   "dose": "Generally CONTINUE aspirin/clopidogrel/warfarin (if INR therapeutic) for routine topical-anaesthesia cataract surgery, confirm with surgeon."
+  },
+  {
+   "name": "Child dose",
+   "dose": "Paediatric post-op regimen uses more frequent topical prednisolone acetate 1% + cycloplegic (homatropine/atropine) + moxifloxacin under paediatric ophthalmologist."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Topical eye drops require no renal adjustment."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "Defer elective cataract surgery until postpartum if possible; topical drops with punctal occlusion safe if surgery urgent."
+  }
+ ],
+ "sources": [
+  {
+   "org": "AAO",
+   "title": "Cataract in the Adult Eye Preferred Practice Pattern",
+   "year": 2022,
+   "url": "https://doi.org/10.1016/j.ophtha.2021.10.006"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

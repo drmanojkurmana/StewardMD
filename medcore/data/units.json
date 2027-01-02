@@ -36,7 +36,7 @@
     "creat":    { "canonical": "mg/dL",    "assumedFrom": ["icu-state"], "plausible": [0.1, 25],
                   "units": { "mg/dl": 1, "umol/l": 0.011312217194570135, "mg/l": 0.1 } },
     "urea":     { "canonical": "mg/dL",    "assumedFrom": ["icu-state"], "plausible": [2, 400],
-                  "units": { "mg/dl": 1, "mmol/l": 2.8011 } },
+                  "units": { "mg/dl": 1, "mmol/l": 6.006 } },
     "na":       { "canonical": "mEq/L",    "assumedFrom": ["icu-state"], "plausible": [90, 200],
                   "units": { "meq/l": 1, "mmol/l": 1 } },
     "k":        { "canonical": "mEq/L",    "assumedFrom": ["icu-state"], "plausible": [1, 10],

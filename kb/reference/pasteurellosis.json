@@ -1,6 +1,7 @@
 {
   "id": "pasteurellosis",
   "name": "Pasteurellosis",
+  "hyTerms": ["Pasteurella multocida","polysaccharide capsule","endotoxin","tendon sheaths","Gram-negative coccobacillus","cat bite","serosanguinous or purulent discharge","staphylococcal and streptococcal wound infections","tenosynovitis","septic arthritis","osteomyelitis","bacteraemia","meningitis","Co-amoxiclav","flucloxacillin","first-generation cephalosporins","rabies risk","necrotising process","asplenia","chronic liver disease","cat-bite puncture","Culture of wound exudate","Blood cultures","Gram stain","Gram-negative coccobacilli","Plain radiography","retained foreign body","tooth fragment","Capnocytophaga canimorsus","Bartonella henselae","cat-scratch disease","Necrotising soft-tissue infection","Erysipeloid","doxycycline","fluoroquinolone","macrolide","penicillin-allergic","wound irrigation and debridement"],
   "aliases": [
     "Pasteurella multocida infection",
     "animal-bite cellulitis",
@@ -108,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of pasteurellosis."
+    },
+    {
+      "id": "pasteurellosis-pasteurellosis-pasteurella-multocida-total-management-idsa-bite-ssti-guidelines",
+      "title": "Pasteurellosis (Pasteurella multocida) Total Management (IDSA Bite / SSTI Guidelines)",
+      "page": "/kb/pathways/pasteurellosis-pasteurella-multocida-total-management-idsa-bite-ssti-guidelines.html"
     }
   ],
   "tables": [
@@ -425,6 +431,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "pasteurellosis-fig1",
+      "type": "image",
+      "title": "Pasteurellosis infection and microbiology",
+      "src": "v1/kb/media/pasteurellosis-fig1.webp",
+      "alt": "Diagram illustrating a cat bite puncture wound leading to rapid cellulitis and tenosynovitis, paired with Pasteurella multocida bipolar staining and agar culture plates.",
+      "caption": "Illustration showing cat bite cellulitis, tenosynovitis, bipolar coccobacilli, and culture characteristics. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

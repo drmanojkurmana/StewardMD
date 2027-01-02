@@ -1,6 +1,7 @@
 {
   "id": "drug_induced_qt_prolongation",
   "name": "Drug-induced QT prolongation / torsades",
+  "hyTerms": ["rapid delayed rectifier potassium current","hERG channel","torsades de pointes","polymorphic ventricular tachycardia","ventricular fibrillation","early afterdepolarisations","repolarisation reserve","low potassium, magnesium or calcium","hypokalaemia","hypomagnesaemia","hypocalcaemia","bradycardia","subclinical congenital long QT mutations","short-long-short RR sequence","palpitations, syncope or cardiac arrest","intravenous magnesium sulphate","overdrive pacing","isoprenaline infusion","rate-corrected QT (QTc)","Twelve-lead electrocardiogram","Serum potassium, magnesium and calcium","Congenital long QT syndrome","macrolide and fluoroquinolone antibiotics","antipsychotics","methadone","female sex","structural heart disease","Continuous cardiac (telemetry) monitoring","Renal and hepatic function","Cardiac arrest"],
   "aliases": [
     "acquired long QT syndrome",
     "drug-induced torsades de pointes",
@@ -110,6 +111,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of drug-induced qt prolongation / torsades."
+    },
+    {
+      "id": "drug_induced_qt_prolongation-drug-induced-qt-prolongation-torsades-de-pointes-total-management-aha-acc-esc-2022-va-guidelines",
+      "title": "Drug-Induced QT Prolongation & Torsades de Pointes Total Management (AHA/ACC / ESC 2022 VA Guidelines)",
+      "page": "/kb/pathways/drug-induced-qt-prolongation-torsades-de-pointes-total-management-aha-acc-esc-2022-va-guidelines.html"
     }
   ],
   "tables": [
@@ -461,6 +467,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "drug-induced-qt-prolongation-fig1",
+      "type": "image",
+      "title": "Drug Induced QT Prolongation",
+      "src": "v1/kb/media/drug-induced-qt-prolongation-fig1.webp",
+      "alt": "Twelve lead ECG with prolonged QT intervals and rhythm strip showing R on T extrasystole degenerating into torsades.",
+      "caption": "ECG showing prolonged QTc progressing to torsades de pointes. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

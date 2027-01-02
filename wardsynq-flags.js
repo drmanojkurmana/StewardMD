@@ -6,7 +6,10 @@
    * integration is the SAME system: it becomes WardSynQ's first hospital-data adapter, feeding the
    * canonical model and the Clinical Event Bus. See vault/modules/WardSynQ.md.
    *
-   * NOTHING HERE SHIPS ON. Every flag still defaults OFF and must be turned on deliberately.
+   * NOTHING HERE SHIPS ON, WITH ONE EXCEPTION. Every flag defaults OFF and must be turned on
+   * deliberately, except smd_wsq_push (critical-result alerts on this phone). A clinician who joined a
+   * hospital and was never told their phone alerts were off is a critical result nobody hears, so that
+   * one defaults ON and is turned off by the person, on the phone, in words they can see.
    *
    * WHY A SHADOW PATH RATHER THAN A CUT-OVER. `ingestFromWard` in icu.js is read through by the ICU
    * flowsheet, medlist and autofetch, and `STATE.wardSync` is read directly at 22 sites in icu.js
@@ -35,11 +38,11 @@
     },
     smd_wardsynq_cutover: {
       type: "bool", def: false, query: "wardsynq_cutover",
-      desc: "Feed ward data through the WardSynQ adapter into the canonical model, alongside the legacy ingest. DEFAULT OFF. IMPLEMENTED (wardsynq/wardsynq-ghis-live.js) and WIRED (wardsynq-ghis-live-boot.js, 2026-09-06) — window.SMD_WARDSYNQ_LIVE once installed. The legacy path still owns STATE and the mobile UI and is not modified: it runs FIRST and its result is returned untouched, so enabling this cannot change what the app shows. The adapter path can never throw into the caller, is idempotent on the source event identity, writes as an ADAPTER actor and is therefore capped at DRAFT, and can be halted in-process without a reload via window.SMD_WARDSYNQ_LIVE.halt(). Writes only through the tenant already opened by ?wardsynq_record=<tenantId>; with none configured this runs as a dry run (mapped and counted, nothing written)."
+      desc: "Feed ward data through the WardSynQ adapter into the canonical model, alongside the legacy ingest. DEFAULT OFF. IMPLEMENTED (wardsynq/wardsynq-ghis-live.js) and WIRED (wardsynq-ghis-live-boot.js, 2026-09-06): window.SMD_WARDSYNQ_LIVE once installed. The legacy path still owns STATE and the mobile UI and is not modified: it runs FIRST and its result is returned untouched, so enabling this cannot change what the app shows. The adapter path can never throw into the caller, is idempotent on the source event identity, writes as an ADAPTER actor and is therefore capped at DRAFT, and can be halted in-process without a reload via window.SMD_WARDSYNQ_LIVE.halt(). Writes only through the tenant already opened by ?wardsynq_record=<tenantId>; with none configured this runs as a dry run (mapped and counted, nothing written)."
     },
     smd_wsq_push: {
-      type: "bool", def: false, query: "wsq_push",
-      desc: "S3 P1 critical-result alerts on this phone. DEFAULT OFF. When on: choosing a WardSynQ hospital (or a staff sign-in) binds this phone to that hospital identity (POST /api/push/register-member), staff sign-out unbinds it, and a v2 thin push opens the alert screen, which fetches the detail only after app lock and only for the hospital being worked in. Off: a v2 push is shown as a plain notification and nothing is bound. The server side is separately gated per hospital by wardsynq.alerts.push.enabled."
+      type: "bool", def: true, query: "wsq_push",
+      desc: "S3 P1 critical-result alerts on this phone. DEFAULT ON (audit 2026-12); an explicit off, saved by the person on this phone, always wins. When on: choosing a WardSynQ hospital (or a staff sign-in) binds this phone to that hospital identity (POST /api/push/register-member), staff sign-out unbinds it, and a v2 thin push opens the alert screen, which fetches the detail only after app lock and only for the hospital being worked in. Off: a v2 push is shown as a plain notification and nothing is bound. The server side is separately gated per hospital by wardsynq.alerts.push.enabled."
     }
   };
   function store()  { try { return localStorage; } catch (e) { return null; } }

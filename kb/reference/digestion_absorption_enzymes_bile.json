@@ -1,6 +1,7 @@
 {
   "id": "digestion_absorption_enzymes_bile",
   "name": "Digestion and Absorption: Enzymes, Bile and Malabsorption",
+  "hyTerms": ["Zymogens","trypsin","micelles","brush borders","disaccharides","pancreatic failure","Creon","Faecal elastase","72h fat","Breath tests","biopsies","Stool gap","osmolarity","Osmotic","secretory","Celiac","tTG","Lactose","SIBO"],
   "aliases": [
     "Salivary amylase ptyalin",
     "Pepsin acid intrinsic",
@@ -35,5 +36,16 @@
       "Breath tests with biopsies",
       "Stool gap with osmolarity"
     ]
-  }
+  },
+  "figures": [
+    {
+      "id": "digestion-absorption-enzymes-bile-fig1",
+      "type": "image",
+      "title": "Intestinal Digestion and Absorption",
+      "src": "v1/kb/media/digestion-absorption-enzymes-bile-fig1.webp",
+      "alt": "Medical illustration showing the duodenum and pancreas, an intestinal villus with central lacteal and capillaries, and an enterocyte brush border with microvilli absorbing digested micelles.",
+      "caption": "Diagram of pancreaticoduodenal junction, intestinal villus lacteal, and enterocyte brush border microvilli. Illustration: StewardMD original.",
+      "ar": 1.3333
+    }
+  ]
 }

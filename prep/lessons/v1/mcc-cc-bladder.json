@@ -46,6 +46,17 @@
    }
   },
   {
+   "tx": "The view shows the female continence mechanism in midline section. The bladder neck and urethra rest on the **levator ani** sling, which squeezes shut during contraction as the arrows show. Good pelvic floor tone supports the **bladder neck** and raises urethral closure pressure during cough or strain. This anatomy explains why **supervised pelvic floor muscle training** is first line for stress leakage without major prolapse.",
+   "say": "This midline view shows why pelvic floor training works. The bladder, bladder neck and urethra sit above the levator sling, and the arrows show the sling tightening to support the outlet. Stronger muscle gives better support and better closure when pressure rises with cough or strain. That is why supervised training comes before drugs or surgery for simple stress leakage.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/mcc-cc-bladder-gen1.webp",
+    "alt": "Midline pelvic view showing the bladder and urethra supported by the contracting levator sling.",
+    "caption": "Pelvic floor support of bladder neck and urethra during contraction, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "**Acute urinary retention** with a palpable bladder and deranged renal function is an emergency. Obstruction raises upstream pressure and impairs potassium excretion, so **hyperkalaemia** and **obstructive acute kidney injury** must be treated promptly. Immediate bladder drainage with a urethral catheter restores flow. Oral drugs or outpatient review are unsafe here.",
    "say": "Acute urinary retention with a palpable bladder and deranged renal function is an emergency. Obstruction raises upstream pressure and impairs potassium excretion, so hyperkalaemia and obstructive acute kidney injury must be treated promptly. Immediate bladder drainage with a urethral catheter restores flow. Oral drugs or outpatient review are unsafe here.",
    "vis": {
@@ -122,6 +133,51 @@
    "tx": "For a **patient lacking capacity**, a substitute decision-maker must decide using the patient's known values and prior wishes, not their own preference or signature alone. Elective procedures should wait if the patient may regain capacity. In progressive dementia, capacity rarely returns, so the decision rests on past wishes and best interests. Document the reasoning clearly.",
    "say": "For a patient lacking capacity, a substitute decision-maker must decide using the patient's known values and prior wishes, not their own preference or signature alone. Elective procedures should wait if the patient may regain capacity. In progressive dementia, capacity rarely returns, so the decision rests on past wishes and best interests. Document the reasoning clearly.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Incontinence and bladder care follow the leak type. Stress leakage without major prolapse starts with supervised pelvic floor training. Acute retention with a palpable bladder and kidney injury needs an immediate catheter and potassium checks. Oxybutynin can worsen cognition in dementia, so stop it and use prompted voiding. Do not antibiotic-treat asymptomatic catheter urine. Treat fever, flank pain or systemic signs. Substitutes must use the patient's known wishes.",
+   "say": "High-yield for the exam: Incontinence and bladder care follow the leak type. Stress leakage without major prolapse starts with supervised pelvic floor training. Acute retention with a palpable bladder and kidney injury needs an immediate catheter and potassium checks. Oxybutynin can worsen cognition in dementia, so stop it and use prompted voiding. Do not antibiotic-treat asymptomatic catheter urine. Treat fever, flank pain or systemic signs. Substitutes must use the patient's known wishes.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Stress leak",
+      "Supervised pelvic floor training first"
+     ],
+     [
+      "Antimuscarinics",
+      "Do not fix stress leakage"
+     ],
+     [
+      "Failed training",
+      "Midurethral sling later"
+     ],
+     [
+      "Acute retention",
+      "Catheter now if kidneys are failing"
+     ],
+     [
+      "Oxybutynin",
+      "May worsen dementia cognition"
+     ],
+     [
+      "Urge alternative",
+      "Prompted voiding and bladder training"
+     ],
+     [
+      "Catheter urine",
+      "No antibiotics if asymptomatic"
+     ],
+     [
+      "No capacity",
+      "Use known wishes, not the substitute preference"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [],

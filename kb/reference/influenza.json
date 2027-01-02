@@ -1,6 +1,7 @@
 {
   "id": "influenza",
   "name": "Influenza",
+  "hyTerms": ["Orthomyxoviridae","hemagglutinin (H)","neuraminidase (N)","antigenic drift","antigenic shift","mixing vessel","H1N1 and H3N2","Victoria lineage","baloxavir marboxil","within 2 days of onset","oseltamivir or zanamivir","S. aureus","S. pneumoniae","RT-PCR molecular testing","gold standard but insensitive/slow","amantadine, rimantadine","annual inactivated influenza vaccination","abrupt febrile illness","secondary bacterial infection","H5N1, H7N9"],
   "system": "Infectious Diseases",
   "class": "infective",
   "chapter": 206,
@@ -73,7 +74,9 @@
       "Harrison 22e p.1576",
       "Harrison 22e p.1537",
       "Harrison 22e p.1538",
-      "Harrison 22e p.1580"
+      "Harrison 22e p.1580",
+      "Uyeki TM et al: Clinical practice guidelines by the Infectious Diseases Society of America: seasonal influenza in adults and children. Clin Infect Dis 68:e1, 2019",
+      "CENTERSTONE trial of single-dose baloxavir to reduce household transmission of influenza. N Engl J Med, 2025"
     ],
     "crossLinks": [
       "CAP"
@@ -82,7 +85,7 @@
       "Start antiviral therapy early with neuraminidase inhibitors (oseltamivir or zanamivir) or the endonuclease inhibitor baloxavir marboxil, prioritising high-risk and hospitalised patients",
       "Provide supportive care with antipyretics, analgesia, hydration and oxygen as needed, avoiding antibacterials for uncomplicated viral illness",
       "Treat secondary bacterial pneumonia with antibacterials directed at staphylococcal and streptococcal superinfection",
-      "Prevent disease and spread with annual inactivated influenza vaccination and antiviral post-exposure prophylaxis for vulnerable contacts",
+      "Prevent disease and spread with annual influenza vaccination; a single dose of baloxavir given to the index case also cut household transmission by 29% in the CENTERSTONE trial (2025), with resistant virus in about 7% of treated patients and antiviral post-exposure prophylaxis for vulnerable contacts",
       "Monitor high-risk groups (the elderly, immunocompromised, very young and those with comorbidities) for deterioration and complications",
       "Escalate to hospital admission and respiratory support for severe or complicated pneumonia and respiratory failure"
     ]
@@ -118,6 +121,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of influenza."
+    },
+    {
+      "id": "influenza-influenza-total-management-idsa-who-cdc-mohfw-india",
+      "title": "Influenza Total Management (IDSA / WHO / CDC / MoHFW India)",
+      "page": "/kb/pathways/influenza-total-management-idsa-who-cdc-mohfw-india.html"
     }
   ],
   "tables": [
@@ -171,11 +179,6 @@
       "label": "CDC Influenza Antiviral Medications: Summary for Clinicians",
       "kind": "web",
       "url": "https://www.cdc.gov/flu/hcp/antivirals/summary-clinicians.html"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 120-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -357,7 +360,7 @@
       "rowHeader": "Option",
       "columns": [
         "When to use",
-        "Regimen as stated by source"
+        "Regimen as stated by the reference"
       ],
       "rows": [
         {
@@ -508,7 +511,7 @@
           "parameter": "Human herpesvirus type 6",
           "cells": [
             {
-              "text": "Not stated (question mark in source)"
+              "text": "Not stated (question mark in the reference)"
             },
             {
               "text": "CD46"
@@ -745,7 +748,7 @@
           "cite": "c3"
         }
       ],
-      "footnote": "The source groups rows as viral, bacterial, fungal and protozoal pathogens."
+      "footnote": "The reference groups rows as viral, bacterial, fungal and protozoal pathogens."
     }
   ],
   "flowcharts": [

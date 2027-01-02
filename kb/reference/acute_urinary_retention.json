@@ -1,6 +1,7 @@
 {
   "id": "acute_urinary_retention",
   "name": "Acute urinary retention",
+  "hyTerms": ["failure to empty the bladder","prostatic enlargement","urethral stricture","impaired detrusor contractility","hydronephrosis","renal impairment","anticholinergic drugs","palpable, tender, distended bladder","dull to percussion","benign prostatic obstruction","urgent bladder decompression","urethral catheter","suprapubic catheterisation","High-pressure chronic retention","post-obstructive diuresis","trial without catheter","alpha-blocker","cauda equina","saddle anaesthesia","urosepsis","haematuria ex vacuo","Bladder ultrasound","Serum creatinine and electrolytes","Renal tract ultrasound","Benign prostatic hyperplasia","Prostate cancer","Blood clot retention","Neurogenic bladder","tamsulosin","5-alpha-reductase inhibitor","transurethral resection"],
   "aliases": [
     "AUR",
     "acute retention of urine",
@@ -59,13 +60,14 @@
     ],
     "references": [
       "Smith & Tanagho's General Urology",
-      "Campbell-Walsh Urology"
+      "Campbell-Walsh Urology",
+      "MHRA Drug Safety Update: finasteride and dutasteride, updated safety warnings for psychiatric side effects and sexual dysfunction, 11 May 2026"
     ],
     "crossLinks": [],
     "management": [
       "Relieve retention immediately by draining the bladder with a urethral catheter, using suprapubic catheterisation when urethral access fails or is contraindicated",
       "Identify and reverse precipitants: stop anticholinergic and sympathomimetic drugs, relieve constipation, and treat infection and pain",
-      "Start an alpha-blocker such as tamsulosin before a trial without catheter in men with benign prostatic obstruction, adding a 5-alpha-reductase inhibitor for a large prostate",
+      "Start an alpha-blocker such as tamsulosin before a trial without catheter in men with benign prostatic obstruction, adding a 5-alpha-reductase inhibitor for a large prostate; warn that 5-alpha-reductase inhibitors can cause sexual dysfunction that may persist and, rarely, depression or suicidal thoughts, so ask about mood before starting and at review",
       "Anticipate and manage post-obstructive diuresis with monitoring of urine output, weight and electrolytes and appropriate fluid replacement",
       "Record the drained volume and check renal function and the upper tracts to identify high-pressure chronic retention",
       "Arrange a trial without catheter and refer for definitive prostatic surgery such as transurethral resection when this fails or retention recurs",
@@ -110,6 +112,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of acute urinary retention."
+    },
+    {
+      "id": "acute_urinary_retention-acute-urinary-retention-aur-bph-total-management-aua-eau",
+      "title": "Acute Urinary Retention (AUR) & BPH Total Management (AUA / EAU)",
+      "page": "/kb/pathways/acute-urinary-retention-aur-bph-total-management-aua-eau.html"
     }
   ],
   "tables": [
@@ -488,6 +495,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "acute-urinary-retention-fig1",
+      "type": "image",
+      "title": "Acute Urinary Retention Male Anatomy",
+      "src": "v1/kb/media/acute-urinary-retention-fig1.webp",
+      "alt": "Midsagittal pelvic diagram of a male showing an enlarged prostate compressing the urethra, resulting in severe urinary bladder distension relieved by an indwelling urethral catheter.",
+      "caption": "Midsagittal pelvic illustration showing bladder distension, prostatic compression, and Foley catheter decompression. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

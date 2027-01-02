@@ -1,6 +1,7 @@
 {
   "id": "patent_ductus_arteriosus",
   "name": "Patent Ductus Arteriosus",
+  "hyTerms": ["rising oxygen tension","falling circulating prostaglandins","pulmonary vascular resistance","left-to-right shunt","volume-loads","diastolic runoff","pulmonary vascular remodelling","shunt reversal","preterm infants","continuous machinery murmur","beneath the left clavicle","bounding peripheral pulses","wide pulse pressure","respiratory distress","heart failure","necrotising enterocolitis","intraventricular haemorrhage","duct-dependent congenital heart lesions","prostaglandin infusion","pharmacological prostaglandin inhibitors","transcatheter/surgical closure","Echocardiography","pulmonary vascular disease","cardiovascular collapse","pulmonary hypertension","venous hum","Chest radiograph","cardiomegaly","increased pulmonary vascular markings","Electrocardiogram","left ventricular volume overload","Ventricular septal defect","Aortopulmonary window","Coronary or systemic arteriovenous fistula","Truncus arteriosus","Peripheral pulmonary stenosis murmur","cyclo-oxygenase inhibitor","ibuprofen"],
   "aliases": [
     "PDA",
     "persistent ductus arteriosus"
@@ -56,7 +57,9 @@
       "Delaying closure of a haemodynamically significant duct until pulmonary vascular disease develops"
     ],
     "references": [
-      "Nelson Textbook of Pediatrics, 22e"
+      "Nelson Textbook of Pediatrics, 22e",
+      "Hundscheid T, et al. Expectant management or early ibuprofen for patent ductus arteriosus (BeNeDuctus). N Engl J Med 2023;388:980-990",
+      "Gupta S, et al. Trial of selective early treatment of patent ductus arteriosus with ibuprofen (Baby-OSCAR). N Engl J Med 2024;390:314-325"
     ],
     "crossLinks": [],
     "management": [
@@ -64,6 +67,7 @@
       "Where the ductus is essential in a duct-dependent congenital lesion, maintain patency with a prostaglandin E infusion until definitive surgical or interventional repair",
       "Offer definitive closure of a persistent haemodynamically significant duct by transcatheter device occlusion, reserving surgical ligation for infants too small or unsuitable for the catheter approach",
       "Support the volume-loaded circulation with judicious fluid restriction, diuretics and respiratory support for pulmonary overcirculation and cardiac failure",
+      "In extremely preterm infants, routine early drug treatment of the duct does not improve outcomes: expectant management was noninferior in BeNeDuctus, and early ibuprofen did not reduce death or bronchopulmonary dysplasia in Baby-OSCAR, so reserve treatment for a duct causing clear haemodynamic compromise",
       "Monitor shunt magnitude and left heart dilatation with serial echocardiography and watch for evolving pulmonary hypertension",
       "Remain alert for the complications of a significant duct in preterm infants, particularly necrotising enterocolitis and intraventricular haemorrhage",
       "Refer to paediatric cardiology and escalate to closure when the shunt causes failure to thrive, heart failure or rising pulmonary pressures"
@@ -107,6 +111,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of patent ductus arteriosus."
+    },
+    {
+      "id": "patent_ductus_arteriosus-patent-ductus-arteriosus-total-management-aap-nnf-india-aha-esc",
+      "title": "Patent Ductus Arteriosus Total Management (AAP / NNF India / AHA / ESC)",
+      "page": "/kb/pathways/patent-ductus-arteriosus-total-management-aap-nnf-india-aha-esc.html"
     }
   ],
   "tables": [
@@ -412,6 +421,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "patent-ductus-arteriosus-fig1",
+      "type": "image",
+      "title": "Patent ductus arteriosus echocardiogram",
+      "src": "v1/kb/media/patent-ductus-arteriosus-fig1.webp",
+      "alt": "Two panel echocardiogram with color ductal jet into MPA and Doppler tracing",
+      "caption": "Echocardiogram showing ductal jet, Doppler flow and overload. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

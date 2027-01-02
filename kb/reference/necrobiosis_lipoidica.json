@@ -1,6 +1,7 @@
 {
   "id": "necrobiosis_lipoidica",
   "name": "Necrobiosis lipoidica",
+  "hyTerms": ["granulomatous disorder","dermal collagen","vessel-wall thickening","immune-complex-mediated vascular injury","diabetes mellitus","glycaemic control","yellow-brown, atrophic, waxy centre","raised violaceous border","pretibial skin","telangiectasia","minor trauma","squamous cell carcinoma","secondary infection","granuloma annulare","stasis dermatitis","lipodermatosclerosis","Diabetic dermopathy","Morphoea (localised scleroderma)","Fasting glucose and HbA1c","poor wound healing","potent topical or intralesional corticosteroids","topical calcineurin inhibitors","pentoxifylline","TNF-alpha inhibitors","Smoking cessation"],
   "aliases": [
     "necrobiosis lipoidica diabeticorum",
     "NLD",
@@ -106,6 +107,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of necrobiosis lipoidica."
+    },
+    {
+      "id": "necrobiosis_lipoidica-necrobiosis-lipoidica-total-management-aad-bad-iadvl",
+      "title": "Necrobiosis Lipoidica Total Management (AAD / BAD / IADVL)",
+      "page": "/kb/pathways/necrobiosis-lipoidica-total-management-aad-bad-iadvl.html"
     }
   ],
   "tables": [
@@ -464,6 +470,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "necrobiosis-lipoidica-fig1",
+      "type": "image",
+      "title": "Necrobiosis Lipoidica Clinical and Histopathology",
+      "src": "v1/kb/media/necrobiosis-lipoidica-fig1.webp",
+      "alt": "Illustration of a pretibial waxy yellow plaque with arborizing telangiectasias and violaceous border, alongside a 3D skin diagram showing horizontal tiers of necrobiosis and palisading histiocytes.",
+      "caption": "Pretibial lesion diagram and skin block showing necrobiotic collagen tiers and palisading granulomas. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

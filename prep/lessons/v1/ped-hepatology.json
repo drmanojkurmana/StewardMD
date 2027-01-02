@@ -3,7 +3,7 @@
  "module": "ped-hepatology",
  "subject": "paediatrics",
  "title": "Paediatric liver disease: high-yield essentials",
- "minutes": 5,
+ "minutes": 6,
  "steps": [
   {
    "tx": "Paediatric liver disease covers acute and chronic conditions that differ from adults. **Portal hypertension** in children is most often pre-sinusoidal, and **extrahepatic portal vein obstruction** is the leading cause in India. Key entities for exams include Wilson disease, Reye syndrome, and autoimmune hepatitis. Recognising the pattern of jaundice, liver size and spleen size guides the diagnosis.",
@@ -40,6 +40,17 @@
    "vis": null
   },
   {
+   "tx": "The pair contrasts routine pink staining with fat specific red staining: the left panel keeps **central nuclei** surrounded by pale vacuoles of **microvesicular fat**, while the right panel lights the same droplets deep red, proving lipid. This diffuse infiltration after a viral illness with aspirin exposure defines **Reye syndrome**, where bilirubin stays near normal yet **transaminases** climb. Treat the picture as acute liver failure.",
+   "say": "On the left the liver cells keep central nuclei but fill with pale vacuoles, and on the right the same droplets stain deep red for lipid. This diffuse microvesicular fat after a viral illness with aspirin exposure means Reye syndrome. Bilirubin stays near normal while transaminases rise, so manage the child as acute liver failure.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/ped-hepatology-gen1.webp",
+    "alt": "Paired liver sections with vacuolated cells on routine stain and red lipid droplets on fat stain.",
+    "caption": "Liver histology of microvesicular steatosis shown on routine and fat stains, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Conjugated hyperbilirubinaemia in infancy points to cholestatic causes such as **Alagille syndrome**, with triangular facies, pulmonary stenosis and butterfly vertebrae. **Dubin-Johnson syndrome** is an autosomal recessive cause of conjugated hyperbilirubinaemia with a black liver. **Autoimmune hepatitis** responds to corticosteroids, and **biliary atresia** is the commonest indication for paediatric liver transplantation.",
    "say": "Conjugated hyperbilirubinaemia in infancy points to cholestatic causes such as Alagille syndrome, with triangular facies, pulmonary stenosis and butterfly vertebrae. Dubin-Johnson syndrome is an autosomal recessive cause of conjugated hyperbilirubinaemia with a black liver. Autoimmune hepatitis responds to corticosteroids, and biliary atresia is the commonest indication for paediatric liver transplantation.",
    "vis": {
@@ -48,6 +59,51 @@
     "alt": "Composite image showing a child's face with triangular facies and an X-ray of the spine with butterfly vertebrae, characteristic of Alagille syndrome.",
     "caption": "Alagille syndrome: characteristic triangular facies and butterfly vertebrae",
     "ar": 1.8349
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Paediatric liver disease causes portal hypertension that is usually pre-sinusoidal, and extrahepatic portal vein obstruction leads in India. Wilson disease is ATP7B disease on chromosome 13, with low ceruloplasmin, high urine copper, and Kayser-Fleischer rings if neurology is present. Reye syndrome follows virus plus aspirin, shows microvesicular fat, and keeps bilirubin near normal while enzymes rise. Alagille syndrome has triangular facies, pulmonary stenosis, and butterfly vertebrae. Biliary atresia is the leading paediatric transplant indication.",
+   "say": "High-yield for the exam: Paediatric liver disease causes portal hypertension that is usually pre-sinusoidal, and extrahepatic portal vein obstruction leads in India. Wilson disease is ATP7B disease on chromosome 13, with low ceruloplasmin, high urine copper, and Kayser-Fleischer rings if neurology is present. Reye syndrome follows virus plus aspirin, shows microvesicular fat, and keeps bilirubin near normal while enzymes rise. Alagille syndrome has triangular facies, pulmonary stenosis, and butterfly vertebrae. Biliary atresia is the leading paediatric transplant indication.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Portal site",
+      "Usually pre-sinusoidal"
+     ],
+     [
+      "India leader",
+      "Extrahepatic portal vein obstruction"
+     ],
+     [
+      "Wilson gene",
+      "ATP7B, chromosome 13"
+     ],
+     [
+      "Wilson labs",
+      "Low ceruloplasmin, high urine copper"
+     ],
+     [
+      "Wilson eye",
+      "Kayser-Fleischer rings with neurology"
+     ],
+     [
+      "Reye trigger",
+      "Viral illness plus aspirin"
+     ],
+     [
+      "Reye labs",
+      "Normal bilirubin, high transaminases"
+     ],
+     [
+      "Transplant lead",
+      "Biliary atresia"
+     ]
+    ]
    }
   }
  ],

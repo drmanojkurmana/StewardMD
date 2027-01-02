@@ -1,6 +1,7 @@
 {
   "id": "harlequin_ichthyosis",
   "name": "Harlequin ichthyosis",
+  "hyTerms": ["ABCA12","ATP-binding cassette transporter","lamellar granules","lamellar lipid bilayers","epidermal permeability barrier","massive hyperkeratosis","transepidermal water loss","autosomal recessive congenital ichthyosis","biallelic loss-of-function variants","plate-like armoured scale","deep erythematous fissures","Severe ectropion","eclabium","constricting bands on digits","restricts chest expansion","constriction ischaemia","hypernatraemic dehydration","temperature instability","systemic retinoid therapy","acitretin","humidified incubator","massive compact orthohyperkeratosis","ABCA12 molecular genetic testing","Prenatal genetic diagnosis","congenital ichthyosiform erythroderma","corneal exposure","neonatal sepsis"],
   "aliases": [
     "ABCA12",
     "harlequin fetus",
@@ -107,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of harlequin ichthyosis."
+    },
+    {
+      "id": "harlequin_ichthyosis-lamellar-harlequin-ichthyosis-arci-total-management-european-consensus-aad-bad-aap",
+      "title": "Lamellar & Harlequin Ichthyosis (ARCI) Total Management (European Consensus / AAD / BAD / AAP)",
+      "page": "/kb/pathways/lamellar-harlequin-ichthyosis-arci-total-management-european-consensus-aad-bad-aap.html"
     }
   ],
   "tables": [
@@ -436,6 +442,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "harlequin-ichthyosis-fig1",
+      "type": "image",
+      "title": "Harlequin ichthyosis neonatal clinical features",
+      "src": "v1/kb/media/harlequin-ichthyosis-fig1.webp",
+      "alt": "Medical illustration of a neonate with thick plate like armoured scales, erythematous fissures, severe ectropion, eclabium, and constricting bands on the digits.",
+      "caption": "Armoured scales, erythematous fissures, severe ectropion, eclabium, and digital constricting bands. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

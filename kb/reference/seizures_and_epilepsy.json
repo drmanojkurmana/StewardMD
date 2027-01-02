@@ -1,6 +1,7 @@
 {
   "id": "seizures_and_epilepsy",
   "name": "Seizures and Epilepsy",
+  "hyTerms": ["hypersynchronization","paroxysmal depolarization shift","calcium influx","voltage-dependent sodium channels","hyperpolarizing afterpotential","NMDA-receptor activation","corpus callosum","SCN1A","KCNQ2","SLC2A1/GLUT-1","Jacksonian march","Todd's paralysis","3-Hz generalized spike-and-wave EEG","hyperventilation","Mesial temporal lobe epilepsy","hippocampal sclerosis","cerebrovascular disease","transient serum prolactin rise","Psychogenic nonepileptic seizures","Generalized convulsive status epilepticus","status epilepticus","lamotrigine","carbamazepine","valproate","levetiracetam","vagus nerve stimulation","ketogenic diet","sudden unexpected death in epilepsy","teratogenic valproate","Lennox-Gastaut syndrome","juvenile myoclonic epilepsy","SUDEP"],
   "system": "Nervous system",
   "class": "non_infective",
   "chapter": 436,
@@ -93,7 +94,8 @@
       "Harrison 22e p.3418",
       "Harrison 22e p.3419",
       "Harrison 22e p.3425",
-      "Harrison 22e p.3427"
+      "Harrison 22e p.3427",
+      "MHRA: New valproate safety measures for patients under 55, applying from 31 January 2024"
     ],
     "crossLinks": [],
     "management": [
@@ -102,7 +104,7 @@
       "Treat status epilepticus urgently with benzodiazepines, then intravenous antiseizure loading, escalating to anaesthesia if refractory",
       "Consider epilepsy surgery to resect an epileptogenic focus, vagus nerve stimulation, or a ketogenic diet in drug-resistant epilepsy",
       "Counsel on trigger and lifestyle measures, driving restrictions, safety, and the risk of sudden unexpected death in epilepsy",
-      "Give pre-conception advice avoiding teratogenic valproate in women of childbearing potential and offer folic acid supplementation",
+      "Give pre-conception advice avoiding teratogenic valproate in women of childbearing potential and offer folic acid supplementation; in the UK since January 2024, valproate is not started in anyone under 55, male or female, unless two specialists record that no other effective or tolerated treatment exists or that the reproductive risks do not apply",
       "Refer to neurology and specialist epilepsy services and monitor for drug adverse effects"
     ]
   },
@@ -137,6 +139,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of seizures and epilepsy."
+    },
+    {
+      "id": "seizures_and_epilepsy-seizure-status-epilepticus-total-management-aes-esett",
+      "title": "Seizure & Status Epilepticus Total Management (AES / ESETT)",
+      "page": "/kb/pathways/seizure-status-epilepticus-total-management-aes-esett.html"
     }
   ],
   "tables": [
@@ -190,16 +197,6 @@
       "label": "Merck Manual Professional, Seizure Disorders",
       "kind": "web",
       "url": "https://www.merckmanuals.com/professional/neurologic-disorders/seizure-disorders/seizure-disorders"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 369-5",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c4",
-      "label": "Tables PDF, Table 369-3",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -659,10 +656,10 @@
     {
       "id": "seizures-and-epilepsy-fig1",
       "type": "image",
-      "title": "Absence Seizure EEG",
+      "title": "EEG: Generalized Seizure Activity",
       "src": "v1/kb/media/seizures-and-epilepsy-fig1.webp",
-      "alt": "An electroencephalogram (EEG) tracing displaying the diagnostic 3-Hz generalized spike-and-wave pattern of an absence seizure, often provoked by hyperventilation.",
-      "caption": "Characteristic 3-Hz generalized spike-and-wave EEG, provoked by hyperventilation. Image: Bromfield EB, Cavazos JE, Sirven JI, editors., CC BY-SA 4.0, Wikimedia Commons.",
+      "alt": "Electroencephalogram displaying generalized, rhythmic, high-amplitude spike-and-wave discharges across multiple leads, indicative of seizure activity.",
+      "caption": "EEG showing generalized spike-and-wave discharges during a seizure. Image: Bromfield EB, Cavazos JE, Sirven JI, editors., CC BY-SA 4.0, Wikimedia Commons.",
       "ar": 1.2903
     }
   ]

@@ -3,7 +3,7 @@
  "module": "ahm-dka",
  "subject": "adult-health-medicine",
  "title": "Diabetic emergencies: DKA, HHS, hypoglycaemia and hyperkalaemia traps",
- "minutes": 7,
+ "minutes": 8,
  "steps": [
   {
    "tx": "**Diabetic ketoacidosis** (DKA) is defined by hyperglycaemia, ketosis and acidosis. Typical features include vomiting, abdominal pain, deep rapid Kussmaul breathing and drowsiness. Confirmation rests on venous blood gas and blood ketone measurement. Severity is graded by the degree of acidosis and bicarbonate depletion, with the most severe cases carrying the highest risk. Osmotic diuresis causes major fluid and electrolyte loss, so the order of treatment matters.",
@@ -99,6 +99,17 @@
    }
   },
   {
+   "tx": "**Hypokalaemia** is a major hazard in **diabetic ketoacidosis** because insulin and correction of **acidosis** drive potassium into cells and serum levels can fall swiftly. The tracing shows the classic electrical warning pattern with ST depression, flattened T waves and prominent U waves. Spotting these changes supports urgent potassium replacement before insulin when levels are low, preventing dangerous **arrhythmia**.",
+   "say": "In diabetic ketoacidosis, total body potassium is low even when blood results look normal, and starting insulin pushes potassium into cells so levels can drop fast. This ECG tracing shows typical low potassium changes with ST depression, flattened T waves and prominent U waves. Recognising this pattern matters because replacement must come before insulin when potassium is low, or a dangerous rhythm problem can follow.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/ahm-dka-gen1.webp",
+    "alt": "Annotated ECG tracing highlights ST depression, flattened T waves and prominent U waves of low potassium.",
+    "caption": "ECG tracing showing low potassium changes with U waves, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "**Hyperosmolar hyperglycaemic state** (HHS) occurs in older adults with type 2 diabetes, often after weeks of poor intake. Glucose is typically very high, serum osmolality is markedly raised and confusion is common. Venous pH and bicarbonate are normal and ketones are absent or minimal, because enough insulin is present to block ketogenesis. Severe dehydration and hyperosmolality explain the altered mental state. Management uses fluids and insulin, with careful correction of sodium and glucose to avoid cerebral oedema.",
    "say": "Hyperosmolar hyperglycaemic state, or HHS, occurs in older adults with type 2 diabetes, often after weeks of poor intake. Glucose is typically very high, serum osmolality is markedly raised and confusion is common. Venous pH and bicarbonate are normal, and ketones are absent or minimal, because enough insulin is present to block ketogenesis. Severe dehydration and hyperosmolality explain the altered mental state. Management uses fluids and insulin, with careful correction of sodium and glucose to avoid cerebral oedema.",
    "vis": {
@@ -172,7 +183,48 @@
     "caption": "Euglycaemic DKA with SGLT2 inhibitors and remote DKA management",
     "ar": 1.8349
    }
-  }
+  },
+    {
+      "tx": "**High-yield for the exam**: Diabetic ketoacidosis combines high glucose, ketones, and acidosis, and treatment runs intravenous saline, a potassium decision, then insulin, because body potassium is depleted and insulin can drop the serum level into arrhythmia. Hyperosmolar hyperglycaemic state affects older adults with very high glucose and osmolality but little ketosis or acidosis. An unresponsive patient with low glucose and no venous access needs intramuscular glucagon, and near normal glucose with ketones on an SGLT2 inhibitor is still ketoacidosis.",
+      "say": "Diabetic ketoacidosis combines high glucose, ketones, and acidosis, and treatment runs intravenous saline, a potassium decision, then insulin, because body potassium is depleted and insulin can drop the serum level into arrhythmia. Hyperosmolar hyperglycaemic state affects older adults with very high glucose and osmolality but little ketosis or acidosis. An unresponsive patient with low glucose and no venous access needs intramuscular glucagon, and near normal glucose with ketones on an SGLT2 inhibitor is still ketoacidosis.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Point",
+          "What the exam asks"
+        ],
+        "rows": [
+          [
+            "DKA triad",
+            "High glucose, ketones, and acidosis"
+          ],
+          [
+            "Treatment order",
+            "Saline, then potassium, then insulin"
+          ],
+          [
+            "Low potassium",
+            "Replace it before starting insulin"
+          ],
+          [
+            "HHS picture",
+            "Very high osmolality without much ketosis"
+          ],
+          [
+            "Hypoglycaemia rescue",
+            "Glucagon if no swallow or access"
+          ],
+          [
+            "Euglycaemic DKA",
+            "Ketones with a near normal glucose"
+          ],
+          [
+            "SGLT2 inhibitor",
+            "Stop it and give glucose with insulin"
+          ]
+        ]
+      }
+    }
  ],
  "quiz": [],
  "src": [],

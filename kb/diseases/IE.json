@@ -1,6 +1,7 @@
 {
   "id": "IE",
   "name": "Infective Endocarditis",
+  "hyTerms": ["vegetation","nonbacterial thrombotic endocarditis","MSCRAMMs","Janeway lesions","Osler nodes","Roth spots","splinter hemorrhages","septic pulmonary emboli","anterior mitral leaflet","paravalvular extension","mycotic aneurysm","Duke-ISCVID","modified Duke criteria","Transesophageal echocardiography","TEE","TTE","18F-FDG-PET/CT","Libman-Sacks-type","HACEK","S. aureus","E. faecalis","C. burnetii","Bartonella","T. whipplei","CoNS","CIED-IE","TAVR-PVE","vertebral osteomyelitis","rheumatoid factor","bicuspid aortic valve"],
   "class": "infective",
   "system": "Cardiovascular",
   "coding": {
@@ -69,17 +70,17 @@
     "possible": [
       "HACEK organisms and other fastidious organisms (culture-negative endocarditis)"
     ],
-    "why": "Pathogen likelihood depends heavily on the clinical context: native valve subacute disease points toward viridans streptococci, acute presentations and IV drug use point toward S. aureus, and prosthetic valve infection (especially early) points toward coagulase-negative staphylococci — empiric choice should be tailored to this context pending blood culture results."
+    "why": "Pathogen likelihood depends heavily on the clinical context: native valve subacute disease points toward viridans streptococci, acute presentations and IV drug use point toward S. aureus, and prosthetic valve infection (especially early) points toward coagulase-negative staphylococci: empiric choice should be tailored to this context pending blood culture results."
   },
   "redFlags": [],
   "investigations": [
     {
       "test": "Blood cultures (≥3 sets from separate sites, before antibiotics)",
-      "why": "The single most important diagnostic step — identifies the organism and is a major Duke criterion; false-negative cultures from premature antibiotics significantly complicate diagnosis and management."
+      "why": "The single most important diagnostic step: identifies the organism and is a major Duke criterion; false-negative cultures from premature antibiotics significantly complicate diagnosis and management."
     },
     {
       "test": "Transthoracic echocardiography (TTE), followed by transesophageal echocardiography (TEE) if TTE inconclusive or high suspicion persists",
-      "why": "Identifies vegetations, abscess, or valve destruction — a major Duke criterion and essential for surgical planning."
+      "why": "Identifies vegetations, abscess, or valve destruction: a major Duke criterion and essential for surgical planning."
     },
     {
       "test": "ECG",
@@ -273,6 +274,11 @@
         }
       ],
       "caption": "Clinical decision and evaluation pathway for infective endocarditis."
+    },
+    {
+      "id": "IE-infective-endocarditis-ie-total-management-2023-esc-duke-iscvid",
+      "title": "Infective Endocarditis (IE) Total Management (2023 ESC / Duke-ISCVID)",
+      "page": "/kb/pathways/infective-endocarditis-ie-total-management-2023-esc-duke-iscvid.html"
     }
   ],
   "tables": [
@@ -332,41 +338,6 @@
       "label": "Merck Manual Professional, Infective Endocarditis, 2025",
       "url": "https://www.merckmanuals.com/professional/cardiovascular-disorders/endocarditis/infective-endocarditis",
       "kind": "web"
-    },
-    {
-      "id": "c4",
-      "label": "Tables PDF, Table 135-3",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c5",
-      "label": "Tables PDF, Table 146-1",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c6",
-      "label": "Tables PDF, Table 124-7",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c7",
-      "label": "Tables PDF, Table 230-1",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c8",
-      "label": "Tables PDF, Table 124-5",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c9",
-      "label": "Tables PDF, Table 124-3",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c10",
-      "label": "Tables PDF, Table 136-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -453,7 +424,7 @@
             {
               "text": ">38.0",
               "op": ">",
-              "value": 38.0
+              "value": 38
             },
             {
               "text": "Minor criterion"
@@ -749,7 +720,7 @@
           "cite": "c6"
         }
       ],
-      "footnote": "Cefazolin may be hydrolysed by type A beta-lactamase and lose efficacy in endocarditis (Tables PDF, Table 135-3)."
+      "footnote": "Cefazolin may be hydrolysed by type A beta-lactamase and lose efficacy in endocarditis."
     },
     {
       "id": "IE-diagnostic-2",
@@ -1225,6 +1196,29 @@
           "label": "No"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "ie-fig2",
+      "type": "image",
+      "title": "Infective Endocarditis Peripheral Manifestations",
+      "src": "v1/kb/media/ie-fig2.webp",
+      "alt": "Medical illustration detailing cardiac valve vegetations shedding septic emboli and immune complexes, producing Janeway lesions, Osler nodes, splinter hemorrhages, and Roth spots.",
+      "caption": "Diagram of valvular vegetations and associated cutaneous, ungual, and retinal microvascular lesions. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "ie-fig3",
+      "type": "image",
+      "title": "Tricuspid valve vegetation in infective endocarditis",
+      "src": "v1/kb/media/ie-fig3.webp",
+      "alt": "Grayscale echocardiogram with an arrow pointing to a vegetation on the tricuspid valve",
+      "caption": "Echocardiogram showing a vegetation on the tricuspid valve marked by a white arrow, with ECG and phonocardiogram tracings below, in infective endocarditis (grayscale still without colour Doppler jet). Image: Daisuke Koya et al., CC BY 2.0, Wikimedia Commons.",
+      "ar": 1.467,
+      "licence": "CC BY 2.0",
+      "author": "Daisuke Koya et al.",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Endocarditis_ultrasound.JPG"
     }
   ]
 }

@@ -1,6 +1,7 @@
 {
   "id": "cowpox_infection",
   "name": "Cowpox infection",
+  "hyTerms": ["wild rodent populations","cats","inoculation","broken skin","scratch or bite","epidermis and dermis","haemorrhagic","black eschar","tissue necroses","lymphadenopathy","smallpox vaccination","cross-protection","disseminated disease","atopic dermatitis","zoonotic","hands or face","flu-like constitutional illness","PCR","viral culture","electron microscopy","immunocompetent","self-limiting","antiviral therapy","Ocular involvement","secondary bacterial infection","cutaneous anthrax","mpox","brick-shaped orthopoxvirus particles","Skin biopsy","Orf","milker's nodule","parapoxvirus","Herpetic whitlow","herpes simplex infection","Cutaneous tularaemia","ulceroglandular zoonoses","surgical debridement","tecovirimat","brincidofovir","vaccinia immune globulin"],
   "aliases": [
     "cowpox virus",
     "orthopoxvirus infection",
@@ -56,14 +57,15 @@
     ],
     "references": [
       "Mandell, Douglas and Bennett's Principles and Practice of Infectious Diseases",
-      "UpToDate: Cowpox and other orthopoxvirus infections"
+      "UpToDate: Cowpox and other orthopoxvirus infections",
+      "NIH STOMP trial: tecovirimat safe but did not improve lesion resolution or pain in clade II mpox (Dec 2024; CROI Mar 2025); PALM007 similar for clade I (2024)"
     ],
     "crossLinks": [],
     "management": [
       "Supportive management in immunocompetent patients, as disease is self-limiting, with local wound care, analgesia and allowing the eschar to heal",
       "Keep the lesion clean and covered, and treat any secondary bacterial infection with antibiotics",
       "Avoid unnecessary surgical debridement, which may delay healing",
-      "In severe or disseminated disease, particularly with immunocompromise or extensive atopic dermatitis, consider antiviral therapy such as tecovirimat or brincidofovir with infectious diseases input",
+      "In severe or disseminated disease, particularly with immunocompromise or extensive atopic dermatitis, consider antiviral therapy such as tecovirimat or brincidofovir with infectious diseases input; benefit is unproven, as tecovirimat did not speed healing over placebo in the STOMP and PALM007 mpox trials",
       "Consider vaccinia immune globulin for severe orthopoxvirus infection under specialist guidance",
       "Advise on the zoonotic source, including safe handling of infected cats, hand hygiene, and avoiding autoinoculation and contact with vulnerable people",
       "Assess immune status and skin-barrier integrity in extensive disease"
@@ -282,7 +284,7 @@
           "parameter": "Antiviral therapy",
           "cells": [
             {
-              "text": "Tecovirimat in severe or disseminated disease, with immunocompromise or extensive atopic dermatitis"
+              "text": "Tecovirimat in severe or disseminated disease, with immunocompromise or extensive atopic dermatitis; benefit unproven in mpox trials"
             }
           ],
           "cite": "c1"
@@ -438,6 +440,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "cowpox-infection-fig1",
+      "type": "image",
+      "title": "Cowpox Lesion Progression",
+      "src": "v1/kb/media/cowpox-infection-fig1.webp",
+      "alt": "Sequential images showing cowpox lesion progression: macule, papule, vesicle, haemorrhagic pustule, and black eschar on human skin.",
+      "caption": "Evolution of cowpox skin lesions from macule to black eschar. Illustration: StewardMD original.",
+      "ar": 1.8349
     }
   ]
 }

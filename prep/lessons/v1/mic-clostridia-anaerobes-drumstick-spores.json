@@ -1,0 +1,267 @@
+{
+  "v": 1,
+  "module": "mic-clostridia-anaerobes",
+  "subject": "microbiology",
+  "title": "Drumstick Spores, Tetanospasmin Mechanism and Tetanus Forms",
+  "minutes": 6,
+  "gen": "AI",
+  "quiz": [],
+  "steps": [
+    {
+      "tx": "**Drumstick spores** (terminal, spherical, wider than the bacillus) identify tetani morphologically in wound specimens and cultures, though clostridia sporulate poorly in tissue and other species share terminal spores. Spore position vocabulary (central oval perfringens, subterminal, terminal) is Gram stain shorthand examiners require precisely.",
+      "say": "Terminal round spore swells the rod into a drumstick; position is vocabulary, not proof alone.",
+      "vis": {
+        "kind": "compare",
+        "left": {
+          "title": "Spore positions",
+          "points": [
+            "Terminal spherical: tetani drumstick",
+            "Central oval: perfringens (rarely seen)",
+            "Subterminal: botulinum, difficile",
+            "Free spores after sporulation in culture"
+          ]
+        },
+        "right": {
+          "title": "Bench cautions",
+          "points": [
+            "Tissue forms mostly vegetative",
+            "Mixed wound flora confuses",
+            "Sporulation needs culture conditions",
+            "Morphology never delays prophylaxis"
+          ]
+        }
+      }
+    },
+    {
+      "tx": "**Drumstick spores** are terminal, spherical, and wider than the rod, and they identify Clostridium tetani morphologically in wound specimens and cultures. Clostridia sporulate poorly in tissue, and other species can share terminal spores, so shape is not proof by itself. Spore position is Gram stain vocabulary that must be stated exactly: central oval for perfringens, subterminal for some species, and terminal for tetani.",
+      "say": "A round terminal spore wider than the rod gives tetani its drumstick outline in wounds and cultures. Sporulation is poor in tissue, and other clostridia can look similar. Position still matters: central oval, subterminal, or terminal.",
+      "vis": {
+        "kind": "image",
+        "src": "v1/lessons/media/need-n406-mic-clostridia-anaerobes-drumstick-spores.webp",
+        "alt": "A micrograph shows slender bacilli with round terminal spores wider than the rods, like drumsticks.",
+        "caption": "Terminal round spores swell the ends of tetanus bacilli into drumstick shapes on the Gram film. Illustration: StewardMD original.",
+        "ar": 1.3393
+      }
+    },
+    {
+      "tx": "**Tetanospasmin molecularly** is a 150 kilodalton dichain zinc protease: heavy chain binds gangliosides and synaptic vesicle protein at motor terminals and drives retrograde transport, light chain cleaves VAMP2 in inhibitory terminals. Minute quantities (lethal dose micrograms) explainHTIG urgency and toxoid potency.",
+      "say": "A protease that rides nerves backwards to cut brake vesicles: potency measured in micrograms.",
+      "vis": {
+        "kind": "compare",
+        "left": {
+          "title": "Heavy chain jobs",
+          "points": [
+            "Ganglioside and SV2 receptor binding",
+            "Endocytosis and retrograde transport",
+            "Transcytosis across motor neuron",
+            "Delivery of light chain to interneuron cytosol"
+          ]
+        },
+        "right": {
+          "title": "Light chain job",
+          "points": [
+            "Zinc endopeptidase on VAMP synaptobrevin",
+            "Glycine and GABA vesicles silenced",
+            "Motor disinhibition and autonomic disinhibition",
+            "Recovery needs terminal sprouting (weeks)"
+          ]
+        }
+      }
+    },
+    {
+      "tx": "**Incubation and period of onset** grade tetanus: incubation injury to first symptom (usually 3 to 21 days), period of onset first symptom to first spasm (under 48 hours ominous), shorter in cephalic and neonatal forms, prognostic together with autonomic features for ventilation planning.",
+      "say": "Short incubation plus fast onset buys a ventilator early.",
+      "vis": {
+        "kind": "compare",
+        "left": {
+          "title": "Timing definitions",
+          "points": [
+            "Incubation: wound to trismus or local rigidity",
+            "Period of onset: first symptom to first reflex spasm",
+            "Distant wounds incubate longer",
+            "Unknown wound in a third of cases"
+          ]
+        },
+        "right": {
+          "title": "Severity grading",
+          "points": [
+            "Ablett grades I to IV traditions",
+            "Autonomic dysfunction marks severe",
+            "Age and comorbidity add",
+            "ICU admission threshold low once spasms generalise"
+          ]
+        }
+      }
+    },
+    {
+      "tx": "**Spatula test** (touching posterior pharynx provokes masseter spasm and biting instead of gag) is bedside tetanus specificity folklore with study support, differential including strychnine poisoning (glycine receptor blocked, no trismus prominence, awareness until late), rabies, hypocalcaemic tetany (Chvostek, carpopedal, different meaning of tetany entirely) and dystonic reactions.",
+      "say": "Biting the spatula supports tetanus; strychnine mimics without the wound and lockjaw story.",
+      "vis": {
+        "kind": "compare",
+        "left": {
+          "title": "Tetanus differentials",
+          "points": [
+            "Strychnine: convulsions between relaxations, no trismus lead",
+            "Rabies: hydrophobia, encephalitis signs",
+            "Hypocalcaemia: tetany not tetanus, QT long",
+            "Drug dystonia: oculogyric, antipsychotic history"
+          ]
+        },
+        "right": {
+          "title": "Bedside clues",
+          "points": [
+            "Spatula test biting",
+            "Risus sardonicus and board abdomen",
+            "Consciousness clear until hypoxia",
+            "Wound may be trivial or healed"
+          ]
+        }
+      }
+    },
+    {
+      "tx": "**Autonomic dysfunction** in severe tetanus (labile hypertension, tachycardia storms, arrhythmias, ileus, urinary retention second week) is the modern mortality driver, managed with magnesium sulphate infusions, clonidine, morphine, esmolol moments, deep sedation and sometimes prolonged neuromuscular blockade with ventilation and tracheostomy.",
+      "say": "After spasms, storms: autonomic tetanus kills in week two without magnesium and patience.",
+      "vis": {
+        "kind": "compare",
+        "left": {
+          "title": "Storm portrait",
+          "points": [
+            "Sympathetic overactivity unopposed",
+            "Labile pressure and tachyarrhythmias",
+            "Sudden hypotension and bradycardia also",
+            "Fever, ileus, retention accompany"
+          ]
+        },
+        "right": {
+          "title": "Storm answers",
+          "points": [
+            "Magnesium vasodilates and blocks catecholamines",
+            "Clonidine and morphine sympatholysis",
+            "Short acting agents for labile swings",
+            "Tracheostomy early in severe course"
+          ]
+        }
+      }
+    },
+    {
+      "tx": "**Neonatal tetanus** follows unclean cord cutting and stump applications (soil, dung traditions) plus unimmunised mothers: stops sucking day 3 to 14, rigidity and spasms, mortality high without intensive care; elimination validated country by country via maternal toxoid (two doses pregnancy), clean delivery kits and surveillance of every case as programme failure.",
+      "say": "Every neonatal tetanus case is a maternal immunisation system failure with a name.",
+      "vis": {
+        "kind": "compare",
+        "left": {
+          "title": "Neonatal portrait",
+          "points": [
+            "Normal suck first two days",
+            "Failure to feed, trismus, spasms",
+            "Umbilical infection source often",
+            "Apnoea during spasms lethal"
+          ]
+        },
+        "right": {
+          "title": "Elimination system",
+          "points": [
+            "Maternal Td two dose minimum pregnancy",
+            "Clean hands, blade, cord care messages",
+            "Case investigation mandatory",
+            "Supplementary immunisation in high risk districts"
+          ]
+        }
+      }
+    },
+    {
+      "tx": "**Localised and cephalic tetanus** teach toxin geography: local rigidity may remain or generalise (immunoglobulin still indicated), cephalic after head and ear wounds produces cranial nerve palsies (facial weak mimicking Bell's) with trismus and dysphagia, high generalisation, otitis media chronic portals cultured.",
+      "say": "Facial palsy plus lockjaw after ear infection is cephalic tetanus, not Bell's alone.",
+      "vis": {
+        "kind": "compare",
+        "left": {
+          "title": "Localised",
+          "points": [
+            "Rigidity confined near wound",
+            "May generalise days later",
+            "Partial immunity modifies",
+            "HTIG and toxoid both given (different sites)"
+          ]
+        },
+        "right": {
+          "title": "Cephalic",
+          "points": [
+            "Incubation shortest (1 to 2 days possible)",
+            "Cranial palsies, facial often",
+            "Dysphagia and trismus dominate",
+            "Progression to generalised common"
+          ]
+        }
+      }
+    },
+    {
+      "tx": "**Tetanus immunoglobulin and toxoid together** (different syringes and sites, toxoid series completed) in cases and wound prophylaxis confuse students yearly: HTIG gives today's antibodies, toxoid builds next month's, disease itself builds none reliably because toxin binds before immune instruction completes.",
+      "say": "Borrow antibodies for today, vaccinate for tomorrow; the disease itself teaches the immune system nothing safe.",
+      "vis": {
+        "kind": "compare",
+        "left": {
+          "title": "HTIG role",
+          "points": [
+            "Neutralises unbound toxin only",
+            "500 IU therapeutic traditions (250 prophylaxis)",
+            "Single dose, human product preferred",
+            "Equine serum where human unavailable with testing"
+          ]
+        },
+        "right": {
+          "title": "Toxoid role",
+          "points": [
+            "Start or complete 3 dose series in cases",
+            "Separate site from HTIG",
+            "Boosters per wound tables",
+            "Documentation drives future wound decisions"
+          ]
+        }
+      }
+    },
+    {
+      "tx": "**High-yield for the exam**: **Drumstick spores** are terminal and round, wider than the tetanus rod, but shape alone is not proof. **Tetanospasmin** is a zinc protease. The heavy chain travels back along nerves. The light chain cuts VAMP and blocks glycine and GABA, so muscles lose inhibition. A short gap from first symptom to first spasm is ominous. A spatula on the pharynx can make the jaw bite. Give immunoglobulin and toxoid at different sites. Disease does not immunise. Neonatal tetanus follows a dirty cord and no maternal toxoid.",
+      "say": "High-yield for the exam: Drumstick spores are terminal and round, wider than the tetanus rod, but shape alone is not proof. Tetanospasmin is a zinc protease. The heavy chain travels back along nerves. The light chain cuts VAMP and blocks glycine and GABA, so muscles lose inhibition. A short gap from first symptom to first spasm is ominous. A spatula on the pharynx can make the jaw bite. Give immunoglobulin and toxoid at different sites. Disease does not immunise. Neonatal tetanus follows a dirty cord and no maternal toxoid.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Point",
+          "What the exam asks"
+        ],
+        "rows": [
+          [
+            "Drumstick look",
+            "Terminal round spore wider than the rod"
+          ],
+          [
+            "Toxin travel",
+            "Heavy chain moves backward inside nerves"
+          ],
+          [
+            "Toxin cut",
+            "Light chain cleaves VAMP and blocks GABA"
+          ],
+          [
+            "Ominous timing",
+            "Short gap from first symptom to spasm"
+          ],
+          [
+            "Spatula test",
+            "A pharyngeal touch makes the masseter bite"
+          ],
+          [
+            "Severe course",
+            "Labile blood pressure in the second week"
+          ],
+          [
+            "Dual prevention",
+            "Immunoglobulin today, toxoid at another site"
+          ],
+          [
+            "Neonatal tetanus",
+            "Unclean cord and a mother lacking toxoid"
+          ]
+        ]
+      }
+    }
+  ]
+}

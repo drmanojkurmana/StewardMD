@@ -27,6 +27,7 @@ test("the transcript's case is a patient case, and on its own it gets the choice
 });
 
 test("a message that asks for something is answered at once", () => {
+  for (const q of ["5yr boy fitting since 10 min, no iv line, wat drug", "60m chest pain st elevation, shd i lyse", "child 12 kg seizing, exact dose of midazolam"]) assert.equal(MAIK_PT_ASK.test(q), true, q);   // ward typing (2026-12-19)
   for (const q of [CASE + " Give me dd", CASE + "???", CASE + " ddx", "my patient has fever and rash, management?",
     "this patient with DKA, what is the next step", "differential for my patient with ascites", "rx for this patient"]) {
     assert.equal(MAIK_PT_ASK.test(q), true, q);

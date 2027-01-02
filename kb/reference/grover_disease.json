@@ -1,6 +1,7 @@
 {
   "id": "grover_disease",
   "name": "Grover disease (transient acantholytic dermatosis)",
+  "hyTerms": ["focal acantholysis","dyskeratosis","direct immunofluorescence is negative","eccrine duct occlusion","keratotic papules","discrete keratotic or crusted papules","papulovesicles on the trunk","middle-aged and older men","central chest and back","prolonged bed rest","febrile illness","spongiotic disease","topical corticosteroids with emollients","topical calcineurin inhibitors","vitamin D analogue","oral antihistamines","acitretin","phototherapy","Darier disease","Hailey-Hailey disease","Pemphigus foliaceus / pemphigus vulgaris","Dermatitis herpetiformis","Miliaria","xerosis"],
   "aliases": [
     "transient acantholytic dermatosis",
     "persistent acantholytic dermatosis",
@@ -106,6 +107,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of grover disease (transient acantholytic dermatosis)."
+    },
+    {
+      "id": "grover_disease-grover-disease-transient-acantholytic-dermatosis-total-management-aad-bad",
+      "title": "Grover Disease (Transient Acantholytic Dermatosis) Total Management (AAD / BAD)",
+      "page": "/kb/pathways/grover-disease-transient-acantholytic-dermatosis-total-management-aad-bad.html"
     }
   ],
   "tables": [
@@ -446,6 +452,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "grover-disease-fig1",
+      "type": "image",
+      "title": "Grover disease histology",
+      "src": "v1/kb/media/grover-disease-fig1.webp",
+      "alt": "Microscopic view of skin biopsy revealing focal acantholysis, suprabasal clefting, and dyskeratotic cells, characteristic of Grover disease.",
+      "caption": "Skin biopsy showing focal acantholysis with suprabasal clefting. Image: Nephron, CC BY-SA 3.0, Wikimedia Commons.",
+      "ar": 1.5
     }
   ]
 }

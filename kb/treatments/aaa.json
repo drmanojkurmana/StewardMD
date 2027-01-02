@@ -13,9 +13,9 @@
       "line": "management",
       "regimenLabel": "Permissive hypotension + major haemorrhage protocol, then emergency repair",
       "steps": [
-        "EMERGENCY — call vascular surgery immediately; do NOT delay for extensive imaging if unstable.",
+        "EMERGENCY: call vascular surgery immediately; do NOT delay for extensive imaging if unstable.",
         "Permissive hypotension (avoid aggressive fluids/overshoot before repair); large-bore access, major haemorrhage protocol.",
-        "Immediate transfer to theatre / endovascular suite for repair (EVAR or open).",
+        "Immediate transfer to theatre / endovascular suite for repair, preferring endovascular repair where the anatomy is suitable and open repair otherwise (ESVS 2024).",
         "CT angiography only if stable enough.",
         "Cross-match; ICU post-op."
       ],
@@ -40,18 +40,19 @@
       "evidence": {
         "source": "Harrison 22e · ESVS",
         "refs": [
-          "Harrison's Principles of Internal Medicine, 22e — Diseases of the Aorta",
-          "ESVS 2019 Clinical Practice Guidelines on the Management of Abdominal Aorto-iliac Artery Aneurysms"
+          "Harrison's Principles of Internal Medicine, 22e: Diseases of the Aorta",
+          "ESVS 2019 Clinical Practice Guidelines on the Management of Abdominal Aorto-iliac Artery Aneurysms",
+          "Wanhainen A, et al. European Society for Vascular Surgery 2024 clinical practice guidelines on the management of abdominal aorto-iliac artery aneurysms. Eur J Vasc Endovasc Surg 2024;67:192-331"
         ]
       }
     }
   ],
   "decision": {
     "status": "red",
-    "label": "Emergency vascular surgery — ruptured AAA"
+    "label": "Emergency vascular surgery: ruptured AAA"
   },
   "antibioticRelevant": false,
-  "confirm": "Sudden abdominal/back/flank pain with hypotension and a pulsatile mass in an older patient — ruptured AAA until proven otherwise.",
+  "confirm": "Sudden abdominal/back/flank pain with hypotension and a pulsatile mass in an older patient: ruptured AAA until proven otherwise.",
   "investigations": [
     {
       "test": "Bedside US / CT angio if stable"

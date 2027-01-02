@@ -1,6 +1,7 @@
 {
   "id": "hydatid_liver_cyst",
   "name": "Hydatid liver cyst",
+  "hyTerms": ["Echinococcus eggs","canine faeces","portal circulation","first filter","fibrous pericyst","acellular laminated membrane","germinal layer","protoscolices","daughter cysts","anaphylactic reaction","obstructive jaundice","Echinococcus granulosus","definitive hosts","accidental intermediate hosts","right upper quadrant mass","Ultrasound","CT","detached membranes","Gharbi/WHO classification","Serology","eosinophilia","Diagnostic aspiration","peritoneal seeding","PAIR","scolicidal agent","anthelmintic therapy","scolicidal precautions","anaphylactic shock","Secondary bacterial infection","sclerosing cholangitis","pulmonary hydatid disease","MRCP","ERCP","albendazole","Surgical cystectomy","pericystectomy","calcified cysts","cystobiliary communication","adrenaline"],
   "aliases": [
     "hepatic hydatid disease",
     "hepatic echinococcosis",
@@ -109,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of hydatid liver cyst."
+    },
+    {
+      "id": "hydatid_liver_cyst-hydatid-liver-cyst-echinococcus-granulosus-total-management-who-iwge-classification-inasl-india",
+      "title": "Hydatid Liver Cyst (Echinococcus granulosus) Total Management (WHO-IWGE Classification / INASL India)",
+      "page": "/kb/pathways/hydatid-liver-cyst-echinococcus-granulosus-total-management-who-iwge-classification-inasl-india.html"
     }
   ],
   "tables": [
@@ -438,6 +444,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "hydatid-liver-cyst-fig1",
+      "type": "image",
+      "title": "Hydatid Liver Cyst Ultrasound",
+      "src": "v1/kb/media/hydatid-liver-cyst-fig1.webp",
+      "alt": "Liver ultrasound showing round cyst with detached wavy membrane floating inside cyst lumen.",
+      "caption": "Ultrasound shows liver hydatid cyst with water lily sign. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

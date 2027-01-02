@@ -1,6 +1,7 @@
 {
   "id": "chronic_venous_insufficiency",
   "name": "Chronic venous insufficiency",
+  "hyTerms": ["ambulatory venous hypertension","Valvular incompetence","venous outflow obstruction","calf-muscle pump failure","capillary leakage","fibrin deposition","leucocyte activation","haemosiderin staining","lipodermatosclerosis","venous ulceration","gaiter region","telangiectasia and varicose veins","venous eczema","atrophie blanche","CEAP classification","C6 being an active venous ulcer","gaiter area around the medial malleolus","shallow with irregular margins","Venous duplex ultrasound","Compression therapy","ankle-brachial pressure index","endovenous ablation","Marjolin's ulcer","spreading cellulitis","Photoplethysmography","Cross-sectional venography","Graduated compression therapy","foam sclerotherapy","surgical stripping","Venous stenting","micronised purified flavonoid fraction","pentoxifylline"],
   "aliases": [
     "CVI",
     "chronic venous disease",
@@ -108,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of chronic venous insufficiency."
+    },
+    {
+      "id": "chronic_venous_insufficiency-chronic-venous-insufficiency-total-management-esvs-2022-svs-avf",
+      "title": "Chronic Venous Insufficiency Total Management (ESVS 2022 / SVS / AVF)",
+      "page": "/kb/pathways/chronic-venous-insufficiency-total-management-esvs-2022-svs-avf.html"
     }
   ],
   "tables": [
@@ -155,11 +161,6 @@
       "id": "c1",
       "label": "Rutherford's Vascular Surgery and Endovascular Therapy",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 249-3",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -534,6 +535,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "chronic-venous-insufficiency-fig1",
+      "type": "image",
+      "title": "Stigmata of Chronic Venous Insufficiency",
+      "src": "v1/kb/media/chronic-venous-insufficiency-fig1.webp",
+      "alt": "Illustration of a lower leg showing chronic venous insufficiency with cutaneous haemosiderin staining, lipodermatosclerosis, an incompetent perforator vein, and a medial malleolar ulcer.",
+      "caption": "Medial leg illustration showing hemosiderin staining, lipodermatosclerosis, venous ulceration, and incompetent perforators. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

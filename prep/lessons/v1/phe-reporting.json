@@ -3,7 +3,7 @@
  "module": "phe-reporting",
  "subject": "population-health-and-ethics",
  "title": "Mandatory reporting: notifiable infections and public health duties",
- "minutes": 7,
+ "minutes": 8,
  "steps": [
   {
    "tx": "**Mandatory notification** is a legal duty to report specified infectious diseases to the public health authority, regardless of patient consent. Its purpose is to let public health staff trace contacts, investigate sources and stop outbreaks. Notification is confidential and is not disclosure to employers, schools or family. In India, the list of notifiable diseases is set by the state and central authorities, so the local list must be checked.",
@@ -79,6 +79,17 @@
    }
   },
   {
+   "tx": "The open mouth view shows tiny white **Koplik spots** scattered on the red **buccal mucosa**, visible in the prodrome before any rash appears. These spots flag **measles** while it is still highly transmissible, so the case needs **urgent notification** by phone before laboratory confirmation. Acting on the mouth findings lets public health trace contacts in time.",
+   "say": "Look for tiny white Koplik spots on the red buccal mucosa during the prodrome before the rash appears. These spots identify measles while it is still highly transmissible. Notify public health urgently by phone without waiting for laboratory confirmation so contacts can be traced in time.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/phe-reporting-gen1.webp",
+    "alt": "Open mouth photograph showing white Koplik spots on the red buccal mucosa before any rash.",
+    "caption": "Oral view of Koplik spots flagging measles before the rash appears, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Patient **confidentiality** is important, but it does not override a statutory notification duty. A clinician should explain to the patient why notification is required and how the information is protected. Refusing a request to share a diagnosis is not the same as refusing to notify. Requests to keep a notifiable diagnosis from the public health unit should be declined politely, with the reasons given and the patient's concerns addressed.",
    "say": "Patient confidentiality is important, but it does not override a statutory notification duty. A clinician should explain to the patient why notification is required and how the information is protected. Refusing a request to share a diagnosis is not the same as refusing to notify. Requests to keep a notifiable diagnosis from the public health unit should be declined politely, with the reasons given and the patient's concerns addressed.",
    "vis": {
@@ -116,6 +127,51 @@
    "tx": "In summary, notify promptly, exclude food handlers when indicated, act early on clusters, and protect confidentiality within the system. Never agree to withhold a notifiable diagnosis from the public health unit. **Notification** protects the wider community, and it is a legal duty. Check the current notifiable disease list for your state or region, since lists vary across India.",
    "say": "In summary, notify promptly, exclude food handlers when indicated, act early on clusters, and protect confidentiality within the system. Never agree to withhold a notifiable diagnosis from the public health unit. Notification protects the wider community, and it is a legal duty. Check the current notifiable disease list for your state or region, since lists vary across India.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Mandatory reporting is a legal duty to notify specified infections to public health without needing consent. Notification is not disclosure to employers, schools, or family. Measles, including Koplik spots before the rash, needs urgent phone notification. A food handler with enteric illness may need exclusion. Haemolytic uraemic syndrome after undercooked mince suggests Shiga toxin E. coli and should be notified before culture returns.",
+   "say": "High-yield for the exam: Mandatory reporting is a legal duty to notify specified infections to public health without needing consent. Notification is not disclosure to employers, schools, or family. Measles, including Koplik spots before the rash, needs urgent phone notification. A food handler with enteric illness may need exclusion. Haemolytic uraemic syndrome after undercooked mince suggests Shiga toxin E. coli and should be notified before culture returns.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Legal duty",
+      "Notify even without consent"
+     ],
+     [
+      "Not a public disclosure",
+      "Do not tell employer or school"
+     ],
+     [
+      "Urgent phone call",
+      "Measles before lab confirmation"
+     ],
+     [
+      "Koplik spots",
+      "White spots flag early measles"
+     ],
+     [
+      "Food handler",
+      "Exclude while risk is assessed"
+     ],
+     [
+      "Cluster meals",
+      "Report a common source early"
+     ],
+     [
+      "Syphilis in pregnancy",
+      "Treat and notify congenital risk"
+     ],
+     [
+      "HUS pattern",
+      "Undercooked beef, Shiga toxin E. coli"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [],

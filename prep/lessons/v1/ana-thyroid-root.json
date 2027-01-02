@@ -3,7 +3,7 @@
  "module": "ana-thyroid-root",
  "subject": "anatomy",
  "title": "Thyroid, parathyroid and root of neck: anatomy essentials",
- "minutes": 5,
+ "minutes": 6,
  "steps": [
   {
    "tx": "The **thyroid gland** lies in the anterior triangle of the neck, against the vertebrae from C5 to T1, embracing the upper trachea. Each lobe runs from the middle of the thyroid cartilage to the fourth or fifth tracheal ring. The **isthmus** crosses the midline in front of the second to fourth tracheal rings. Exam tip: the isthmus is the commonly tested landmark for tracheal rings.",
@@ -69,6 +69,17 @@
    }
   },
   {
+   "tx": "The dissection shows the thyroid over the trachea flanked by great vessels and the yellow **vagus nerve** trunks descending toward the chest. The **recurrent laryngeal nerve** runs within the tracheo oesophageal groove, hugging the **inferior thyroid artery**, so it is at risk when the gland is removed. Hoarseness after the operation usually signals injury to this nerve. Remember it supplies most intrinsic laryngeal muscles.",
+   "say": "The dissection shows the thyroid over the trachea with great vessels and the yellow vagus nerve trunks on each side. The recurrent laryngeal nerve runs in the tracheo oesophageal groove close to the inferior thyroid artery, so it is at risk during thyroid surgery. Hoarseness after the operation usually signals injury to this nerve, which supplies most of the intrinsic laryngeal muscles.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/ana-thyroid-root-gen1.webp",
+    "alt": "Frontal dissection of the neck and upper thorax showing the thyroid over the trachea with great vessels and both vagus nerves.",
+    "caption": "Thyroid with great vessels and vagus nerves in the neck. Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "The **parathyroid glands** develop from the third and fourth pharyngeal pouches. The superior glands arise from the fourth pouch, and the inferior glands from the third pouch, which also gives rise to the thymus. The inferior glands can descend with the thymus, so they show more variable position. Each gland weighs about 50 mg. Chief cells produce parathormone.",
    "say": "The parathyroid glands develop from the third and fourth pharyngeal pouches. The superior glands arise from the fourth pouch, and the inferior glands from the third pouch, which also gives rise to the thymus. The inferior glands can descend with the thymus, so their position is more variable. Each gland weighs about 50 milligrams.",
    "vis": {
@@ -88,6 +99,51 @@
       "Inferior",
       "Third",
       "Variable, may descend with thymus"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Superior thyroid artery arises from external carotid artery and runs in close proximity to external laryngeal nerve, which must be preserved during high vascular pedicle ligation to prevent loss of high-pitch vocal timbre. Inferior thyroid artery arises from thyrocervical trunk, crossed by recurrent laryngeal nerve near thyroid capsule. Suspensory ligament of Berry anchors thyroid to cricoid cartilage, causing the gland to ascend during deglutition. Superior parathyroids derive from fourth pouch, whereas inferior derive from third.",
+   "say": "High-yield for the exam: Superior thyroid artery arises from external carotid artery and runs in close proximity to external laryngeal nerve, which must be preserved during high vascular pedicle ligation to prevent loss of high-pitch vocal timbre. Inferior thyroid artery arises from thyrocervical trunk, crossed by recurrent laryngeal nerve near thyroid capsule. Suspensory ligament of Berry anchors thyroid to cricoid cartilage, causing the gland to ascend during deglutition. Superior parathyroids derive from fourth pouch, whereas inferior derive from third.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Superior thyroid pedicle",
+      "Accompanied by external laryngeal nerve; ligate close to gland"
+     ],
+     [
+      "External laryngeal deficit",
+      "Inability to tense vocal cords; loss of high-pitch voice"
+     ],
+     [
+      "Inferior thyroid pedicle",
+      "Crossed by recurrent laryngeal nerve; ligate far from gland"
+     ],
+     [
+      "Recurrent nerve deficit",
+      "Unilateral hoarseness with vocal cord fixed in paramedian position"
+     ],
+     [
+      "Ligament of Berry",
+      "Connects thyroid posteromedial lobes to cricoid and upper trachea"
+     ],
+     [
+      "Movement on deglutition",
+      "Thyroid moves with larynx during swallowing due to pretracheal fascia"
+     ],
+     [
+      "Inferior parathyroid origin",
+      "3rd pharyngeal pouch; accompanies thymus in descent"
+     ],
+     [
+      "Superior parathyroid origin",
+      "4th pharyngeal pouch; constant dorsal position on thyroid capsule"
      ]
     ]
    }

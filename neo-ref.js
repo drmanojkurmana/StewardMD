@@ -37,11 +37,11 @@
         h += '<div class="nh-row"><div class="nh-lbl">' + esc(k) + "</div>";
         byA[k].forEach(function (x) {
           var r = x.r, fit = x.m.ok === true;
-          h += '<div style="' + (fit ? "background:var(--nh-acc-soft);border-radius:8px;padding:6px 8px" : "padding:0 8px") + '"><div style="font:600 15px var(--nh-f)">' + esc(fmtRange(r)) + (fit ? ' <span class="nh-ok">fits this baby</span>' : "") + '</div><div class="nh-work">' + esc(E.condText(r.when) || "all ages in the source") + "</div>" + (r.note ? '<div class="nh-work" style="font-family:inherit">' + esc(r.note) + "</div>" : "") + A.srcLine(doc, r) + "</div>";
+          h += '<div style="' + (fit ? "background:var(--nh-acc-soft);border-radius:8px;padding:6px 8px" : "padding:0 8px") + '"><div style="font:600 15px var(--nh-f)">' + esc(fmtRange(r)) + (fit ? ' <span class="nh-ok">fits this baby</span>' : "") + '</div><div class="nh-work">' + esc(E.condText(r.when) || "all ages in the reference") + "</div>" + (r.note ? '<div class="nh-work" style="font-family:inherit">' + esc(r.note) + "</div>" : "") + A.srcLine(doc, r) + "</div>";
         });
         h += "</div>";
       });
-      el.innerHTML = h + '<div class="nh-foot">Normal ranges differ by lab method and population; each row names its source.</div></section>';
+      el.innerHTML = h + '<div class="nh-foot">Normal ranges differ by lab method and population; each row names its reference.</div></section>';
       el.onchange = function (e) { var k = e.target.getAttribute && e.target.getAttribute("data-ref"); if (!k) return; if (k === "g") S.g = e.target.value; else S.mine = e.target.checked; screen(el, A); };
     });
   }

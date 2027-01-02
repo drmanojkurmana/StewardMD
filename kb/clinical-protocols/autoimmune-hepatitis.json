@@ -1,0 +1,126 @@
+{
+ "id": "autoimmune-hepatitis",
+ "title": "Autoimmune hepatitis",
+ "subject": "gastroenterology",
+ "population": "Adults and children",
+ "basis": "international",
+ "aliases": [
+  "Autoimmune hepatitis",
+  "AIH",
+  "Type 1 AIH",
+  "Type 2 AIH",
+  "Autoimmune chronic active hepatitis"
+ ],
+ "summary": "Suspect autoimmune hepatitis in unexplained acute or chronic transaminitis with elevated serum IgG and positive autoantibodies (ANA/ASMA in Type 1; anti-LKM1 in Type 2) after excluding viral hepatitis, Wilson disease, and drugs.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Variable presentation (female predominance ~3:1, any age): asymptomatic elevated AST/ALT, chronic fatigue/jaundice/arthralgia, established cirrhosis at diagnosis (~30%), OR severe acute/fulminant hepatitis.",
+    "Serological types: Type 1 AIH (~80%, adults & children): ANA and/or Anti-Smooth Muscle Antibody (ASMA/anti-actin) +/- anti-SLA; Type 2 AIH (mostly children/young women): Anti-LKM1 and/or Anti-LC1.",
+    "Hallmark lab clue: Markedly elevated total serum IgG (polyclonal hypergammaglobulinaemia) alongside transaminitis (AST/ALT often 5 to 20x ULN) with relatively mild ALP rise (if high ALP -> suspect PBC/PSC overlap!).",
+    "Frequently associated with other autoimmune diseases (Hashimoto thyroiditis, coeliac disease, T1DM, vitiligo, ulcerative colitis)."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Suspect autoimmune hepatitis in unexplained acute or chronic transaminitis with elevated serum IgG and positive autoantibodies (ANA/ASMA in Type 1; anti-LKM1 in Type 2) after excluding viral hepatitis, Wilson disease, and drugs; confirm with liver biopsy (interface hepatitis/plasma cells) and induce remission with Prednisolone + Azathioprine (checking TPMT/NUDT15 first) to prevent rapid cirrhosis and liver failure.",
+    "Check INR, bilirubin, and encephalopathy immediately (acute severe AIH with INR >=1.5 needs urgent hepatology admission for IV/high-dose steroids and early transplant listing if no rapid improvement within 7 days!).",
+    "Exclude viral hepatitis (HBsAg, anti-HBc, anti-HCV, anti-HAV/HEV IgM), drug-induced liver injury (DILI, including herbal/Ayurvedic supplements, nitrofurantoin, minocycline!), alcohol, and Wilson disease (in <40 to 50 yr).",
+    "Screen for Hepatitis B (HBsAg AND anti-HBc) and latent TB (CXR/IGRA) BEFORE starting high-dose corticosteroids/azathioprine."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "LFT (AST, ALT, ALP, GGT, bilirubin), INR, serum albumin, CBC.",
+    "Quantitative total Serum IgG (key diagnostic AND treatment-response marker!).",
+    "Autoimmune liver panel: ANA, ASMA (anti-smooth muscle), Anti-LKM1, Anti-SLA/LP, and AMA (exclude PBC overlap).",
+    "Liver biopsy (mandatory before/near treatment initiation unless severe coagulopathy, transjugular if INR high): interface hepatitis, lymphoplasmacytic infiltrate, emperipolesis, hepatic rosettes, fibrosis stage.",
+    "Pre-azathioprine check: TPMT and NUDT15 genotyping (NUDT15 deficiency is much more common in South Asian/Indian populations and causes severe myelosuppression!)."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "1st-line remission induction (AASLD 2019 / EASL): Prednisolone (40 to 60 mg/day monotherapy OR 30 to 40 mg/day + Azathioprine started at week 2 once bilirubin <6 mg/dL and TPMT/NUDT15 checked). In non-cirrhotic patients without acute severe hepatitis, Budesonide (9 mg/day) + Azathioprine is an alternative with fewer systemic steroid side effects (NEVER use Budesonide in cirrhosis, portosystemic shunting causes systemic toxicity and portal vein thrombosis!).",
+    "Maintenance therapy: Taper prednisolone gradually over 3 to 6 months to lowest dose (or off) while maintaining Azathioprine (1 to 2 mg/kg/day) for at least 2 to 3 years AFTER complete biochemical remission (normal AST/ALT AND normal IgG).",
+    "2nd-line (azathioprine intolerance/non-response): Mycophenolate mofetil (MMF, 1 to 2 g/day, preferred 2nd-line; teratogenic!) or Tacrolimus.",
+    "Bone & infection protection: Calcium + Vitamin D, DEXA scan, Hepatitis A & B vaccination (if non-immune), and hepatocellular carcinoma (HCC) surveillance (USG q6mo) if cirrhotic."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Immediate hepatology/transplant-centre admission for acute severe AIH (jaundice + INR >=1.5) or acute liver failure (assess response to IV steroids within 7 days, no response requires urgent transplant listing).",
+    "Mandatory gastroenterology/hepatology referral for liver biopsy confirmation and long-term immunosuppression."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Prescribing Budesonide to a patient with cirrhotic AIH (bypasses first-pass metabolism -> severe systemic Cushing's and portal vein thrombosis).",
+    "Starting Azathioprine without checking NUDT15/TPMT (or close early CBC monitoring) in Indian patients, can trigger sudden fatal pancytopenia.",
+    "Stopping Azathioprine/Prednisolone during pregnancy (precipitates severe maternal/fetal flare) or stopping therapy before both ALT AND IgG are completely normal."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "1st-line induction (adults)",
+   "dose": "Prednisolone 30 to 40 mg PO OD (or 0.5 to 1 mg/kg/day, up to 60 mg in acute severe AIH) tapered by 5 to 10 mg q2 to 4wk as transaminases fall, PLUS Azathioprine 50 mg PO OD started 2 weeks later (after checking TPMT/NUDT15 & bilirubin <6 mg/dL) and increased to 1 to 2 mg/kg/day (max 150 mg/day)."
+  },
+  {
+   "name": "Non-cirrhotic steroid-sparing induction alternative",
+   "dose": "Budesonide 3 mg PO TID (9 mg/day) + Azathioprine (CONTRAINDICATED in cirrhosis!)."
+  },
+  {
+   "name": "2nd-line (intolerance/refractory)",
+   "dose": "Mycophenolate mofetil 500 to 1000 mg PO BID (or Tacrolimus trough 5 to 8 ng/mL)."
+  },
+  {
+   "name": "Child dose",
+   "dose": "Prednisolone 1 to 2 mg/kg/day (max 60 mg) PO OD -> taper + Azathioprine 1 to 2 mg/kg/day started after 2 weeks; paediatric AIH is often more aggressive and frequently needs lifelong maintenance."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Prednisolone needs no adjustment; reduce Azathioprine by 25 to 50% if CrCl <30 and monitor CBC weekly initially."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "AIH often flares postpartum, NEVER stop immunosuppression! Prednisolone and Azathioprine are SAFE in pregnancy and breastfeeding; STRICTLY STOP Mycophenolate mofetil >=6 weeks before conception (severe teratogen)."
+  }
+ ],
+ "sources": [
+  {
+   "org": "AASLD",
+   "title": "Diagnosis and Management of Autoimmune Hepatitis in Adults and Children: 2019 Practice Guidance and Guidelines From the American Association for the Study of Liver Diseases",
+   "year": 2020,
+   "url": "https://doi.org/10.1002/hep.31065"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ },
+ "figures": [
+  {
+   "id": "autoimmune-hepatitis-fig1",
+   "type": "image",
+   "title": "AIH Liver Biopsy",
+   "src": "v1/kb/media/autoimmune-hepatitis-fig1.webp",
+   "alt": "Micrograph of a liver biopsy showing interface hepatitis with a dense plasma cell infiltrate, characteristic of autoimmune hepatitis.",
+   "caption": "Liver biopsy showing interface hepatitis with dense plasma cell infiltrate. Illustration: StewardMD original.",
+   "ar": 1.8349,
+   "credit": "StewardMD",
+   "licence": "StewardMD original"
+  }
+ ]
+}

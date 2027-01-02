@@ -79,8 +79,11 @@ try {
   await ev(`document.getElementById("maikQ").value=""; return 1;`);
   await shot("answer");
   await call("Emulation.setDeviceMetricsOverride", { width: 320, height: 700, deviceScaleFactor: 2, mobile: true }); await sleep(300);
-  ok(await ev(`var a=[].slice.call(document.querySelectorAll("#maikBody .maik-acts .maik-act")); return a.length===4 && a.every(function(b){var r=document.createRange(); r.selectNodeContents(b); return b.scrollWidth<=b.clientWidth+1 && r.getClientRects().length===1;});`) === true, "320px: all four actions show their label on one line (2 x 2), none broken mid-word");
-  console.log("   320px actions: " + await ev(`return JSON.stringify([].slice.call(document.querySelectorAll("#maikBody .maik-acts .maik-act")).map(function(b){var r=document.createRange(); r.selectNodeContents(b); return [b.textContent,b.clientWidth,b.scrollWidth,r.getClientRects().length,b.offsetTop];}));`));
+  // 2026-11-14: the actions are one row of icons (owner: "so overwhelming"). At 320px all six (four
+  // actions + helpful / not helpful) sit on ONE line, are 44px targets, carry an accessible name, and stay
+  // inside the answer.
+  ok(await ev(`var b=document.querySelector("#maikBody .maik-b.ai:last-of-type .maik-fb")||document.querySelector("#maikBody .maik-fb"); var a=[].slice.call(b.querySelectorAll(".maik-ib")); var host=b.parentElement.getBoundingClientRect(); var tops=a.map(function(x){return Math.round(x.getBoundingClientRect().top);}); return a.length===6 && tops.every(function(t){return Math.abs(t-tops[0])<2;}) && a.every(function(x){var r=x.getBoundingClientRect(); return x.offsetWidth>=44&&x.offsetHeight>=44&&!!x.getAttribute("aria-label")&&r.right<=host.right+13&&r.left>=host.left-13;});`) === true, "320px: copy, regenerate, edit, save, helpful, not helpful: one row of named 44px icons inside the answer");
+  console.log("   320px actions: " + await ev(`return JSON.stringify([].slice.call(document.querySelectorAll("#maikBody .maik-fb .maik-ib")).map(function(b){var r=b.getBoundingClientRect(); return [b.getAttribute("aria-label"),Math.round(r.left),Math.round(r.top),Math.round(r.width)];}));`));
   await ev(`var f=document.querySelector("#maikBody .maik-fb"); f.scrollIntoView({block:"center"}); return 1;`); await sleep(200);
   await shot("answer-320");
   await call("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 2, mobile: true }); await sleep(300);
@@ -90,7 +93,7 @@ try {
   await sleep(200);
   await ev(`var i=document.querySelector("#maikBody .maik-save-in"); i.value="Breast staging"; document.querySelector("#maikBody .maik-save-ok").click(); return 1;`);
   await sleep(200);
-  ok(await ev(`var k=Object.keys(localStorage).filter(function(k){return k.indexOf("smd_maik_saved_")===0})[0]; var a=JSON.parse(localStorage.getItem(k)||"[]"); return a.length===1 && a[0].topic==="Breast staging" && /IIIB/.test(a[0].html) && !/maik-fb/.test(a[0].html);`) === true, "the answer is stored under its topic, without its buttons");
+  ok(await ev(`var S=window.SMD_MKSTORE; var k=(S?S.keys("smd_maik_saved_"):Object.keys(localStorage).filter(function(k){return k.indexOf("smd_maik_saved_")===0}))[0]; var a=JSON.parse((S?S.get(k):localStorage.getItem(k))||"[]"); return a.length===1 && a[0].topic==="Breast staging" && /IIIB/.test(a[0].html) && !/maik-fb/.test(a[0].html);`) === true, "the answer is stored under its topic, without its buttons");
   await shot("saved");
   await ev(`document.getElementById("maikMenu").click(); return 1;`); await sleep(500);
   ok(await ev(`return document.getElementById("maikSideSavedN").textContent;`) === "1", "the sidebar shows 1 saved answer");
@@ -123,12 +126,13 @@ try {
   await shot("retry");
 
   // AI Usage sheet
-  await ev(`(function(){var f=window.fetch; window.fetch=function(u,o){ if(String(u).indexOf("/usage")>=0) return Promise.resolve(new Response(JSON.stringify({balanceMt:248000,tokensUsedMt:3400,req:12,tokens:41000,avgLatencyMs:6400,byModule:{maik:9,ocr:2,stt:1},limits:{maik:0,ocr:0,stt:0,ecg:0,tts:0},capsEnforced:false,costCapOn:true,dailyFreeMt:20000,updatedAt:new Date().toISOString(),resetsAt:new Date(Date.now()+3600e3).toISOString(),rates:{model:"gemini-2.5-flash",inPer1k:14,outPer1k:50,perImage:700,perAudioSec:40},packs:[{mt:50000,inr:49}]}),{status:200,headers:{"Content-Type":"application/json"}})); return f.apply(this,arguments);};})(); return 1;`);
+  await ev(`(function(){var f=window.fetch; window.fetch=function(u,o){ if(String(u).indexOf("/usage")>=0) return Promise.resolve(new Response(JSON.stringify({balanceMt:248000,tokensUsedMt:3400,req:12,tokens:41000,avgLatencyMs:6400,byModule:{maik:9,ocr:2,stt:1},limits:{maik:0,ocr:0,stt:0,ecg:0,tts:0},capsEnforced:false,costCapOn:true,dailyFreeMt:20000,allowance:{plan:"free",day:{limit:20000,used:3000},week:{used:9000},month:{limit:300000,used:40000}},updatedAt:new Date().toISOString(),resetsAt:new Date(Date.now()+3600e3).toISOString(),rates:{model:"gemini-2.5-flash",inPer1k:14,outPer1k:50,perImage:700,perAudioSec:40},packs:[{mt:50000,inr:49}]}),{status:200,headers:{"Content-Type":"application/json"}})); return f.apply(this,arguments);};})(); return 1;`);
   await ev(`try{document.querySelector(".maik-close,#maikClose").click()}catch(e){} return 1;`); await sleep(400);
-  await ev(`var b=document.querySelector('[data-act="more"]'); if(b) b.click(); return !!b;`); await sleep(600);
-  await ev(`var m=document.querySelector('[data-mi="aiusage"]'); if(m) m.click(); return !!m;`); await sleep(1200);
-  ok(await ev(`var h=document.getElementById("aiUsageBody"); return !!h && /MaiK Tokens left/.test(h.textContent) && /248k/.test(h.textContent) && !!document.getElementById("aiuRefresh");`) === true, "AI Usage leads with tokens left and has Refresh");
-  ok(await ev(`return /17k of 20k MT left/.test(document.getElementById("aiUsageBody").textContent);`) === true, "the free allowance says what is LEFT");
+  // AI Usage left the More sheet for the sidebar; both call the same dispatcher
+  await ev(`if (window.SMD_moreAct) SMD_moreAct("aiusage"); return !!window.SMD_moreAct;`); await sleep(1200);
+  // the one-unit screen (owner 2026-10-10): tokens LEFT today leads, then week and month, and Refresh
+  ok(await ev(`var h=document.getElementById("aiUsageBody"); return !!h && /MaiK Tokens left today/.test(h.textContent) && /17,000/.test(h.textContent) && !!document.getElementById("aiuRefresh");`) === true, "AI Usage leads with tokens left today and has Refresh");
+  ok(await ev(`var t=document.getElementById("aiUsageBody").textContent; return /Left this month\s*2,60,000/.test(t) && !/gemini/i.test(t);`) === true, "the month says what is LEFT, and no model name");
   await shot("usage");
 } catch (e) {
   console.log("❌ harness error: " + (e && e.stack || e)); fails++;

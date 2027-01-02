@@ -1,0 +1,115 @@
+{
+ "id": "coeliac-disease",
+ "title": "Coeliac disease",
+ "subject": "gastroenterology",
+ "population": "Adults and children",
+ "basis": "international",
+ "aliases": [
+  "Coeliac disease",
+  "Celiac disease",
+  "Gluten-sensitive enteropathy",
+  "Coeliac sprue"
+ ],
+ "summary": "Test serum tTG-IgA plus total IgA WHILE the patient is still eating gluten, confirm with duodenal biopsy (Marsh classification) before starting a strict lifelong gluten-free diet (wheat, barley, rye), and screen for iron, folate, B12, vitamin D, and bone density deficiencies.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Classic GI: chronic diarrhoea, steatorrhoea, abdominal bloating, weight loss, or failure to thrive and short stature in children (common in North India).",
+    "Non-classic/extraintestinal: unexplained iron-deficiency anaemia refractory to oral iron, osteopenia/osteoporosis, elevated transaminases, dermatitis herpetiformis (intensely itchy grouped vesicles on elbows/knees/buttocks), recurrent aphthous ulcers, or infertility.",
+    "Higher prevalence in Type 1 diabetes, autoimmune thyroiditis, Down/Turner syndrome, and first-degree relatives."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Instruct the patient NOT to stop eating wheat/gluten until serology and duodenal biopsy are completed (premature gluten avoidance causes false-negative tests).",
+    "Order tissue transglutaminase IgA (tTG-IgA) TOGETHER with total serum IgA (to catch IgA deficiency).",
+    "Check nutritional status: CBC, iron/ferritin, folate, B12, vitamin D, calcium, and LFT.",
+    "Refer to gastroenterology for upper GI endoscopy with multiple duodenal biopsies (at least 4 from D2 + 1 to 2 from duodenal bulb)."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "First-line serology (on gluten-containing diet): Serum tTG-IgA + total serum IgA (if IgA-deficient, order DGP-IgG and tTG-IgG).",
+    "Gold standard confirmation in adults: Upper GI endoscopy with duodenal biopsies (villous atrophy, crypt hyperplasia, intraepithelial lymphocytosis >25/100 enterocytes). In children (ESPGHAN 2020): biopsy-free diagnosis allowed ONLY if tTG-IgA >=10x ULN AND positive EMA-IgA on a second blood draw.",
+    "Nutritional & bone workup: CBC, ferritin, B12, folate, 25(OH) Vitamin D, Ca, LFT, TSH, and DEXA scan in adults."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Strict, lifelong gluten-free diet (GFD), completely eliminate wheat (roti, maida, suji, dalia), barley, and rye; naturally safe Indian staples include rice, millets (ragi, bajra, jowar), maize (makki), besan, pulses, fruits, vegetables, dairy, and uncontaminated oats.",
+    "Refer to an experienced dietician to prevent hidden cross-contamination (shared chakki/grinders, soy sauce, hing compounded with wheat).",
+    "Correct iron, folate, B12, calcium, and vitamin D deficiencies; vaccinate against pneumococcus (functional hyposplenism in severe adult coeliac).",
+    "Monitor tTG-IgA at 6 and 12 months, then annually to track adherence.",
+    "No curative drug, strict lifelong Gluten-Free Diet is the definitive treatment."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Coeliac crisis (rare emergency: profuse diarrhoea, severe dehydration, hypokalaemia, metabolic acidosis, admit for IV fluids/electrolytes and short-term IV hydrocortisone).",
+    "All confirmed cases need gastroenterology + dietician follow-up; re-evaluate urgently if symptoms persist >6 to 12 months despite strict GFD (refractory coeliac or enteropathy-associated T-cell lymphoma)."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Starting a gluten-free diet BEFORE checking tTG-IgA and doing duodenal biopsy (invalidates diagnosis).",
+    "Ordering tTG-IgA without total serum IgA (misses coeliac disease in IgA-deficient patients).",
+    "Overlooking hidden wheat in Indian diets (shared flour mills, commercial hing/asafoetida, soy sauce, besan mixed with wheat)."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Nutritional replacement (as deficient)",
+   "dose": "Elemental Iron 60 to 100 mg PO OD to alternate day; Vitamin D3 (Cholecalciferol) 60,000 IU PO weekly x 8 weeks then maintenance 1,000 to 2,000 IU/day + Calcium 1,000 mg/day; Folic acid 1 to 5 mg PO OD; Vitamin B12 1,000 mcg PO OD (or IM if malabsorption)."
+  },
+  {
+   "name": "Dermatitis herpetiformis (severe itch while GFD takes months)",
+   "dose": "Dapsone 50 to 100 mg PO OD (check G6PD first; monitor CBC/methaemoglobin)."
+  },
+  {
+   "name": "Child dose",
+   "dose": "Strict GFD + weight-adjusted iron (3 to 6 mg/kg/day elemental) and vitamin D."
+  },
+  {
+   "name": "Kidney disease / Pregnancy",
+   "dose": "GFD is completely safe and essential in pregnancy (untreated coeliac increases miscarriage and IUGR); avoid dapsone in pregnancy if possible."
+  }
+ ],
+ "sources": [
+  {
+   "org": "ACG",
+   "title": "American College of Gastroenterology Guidelines Update: Diagnosis and Management of Celiac Disease",
+   "year": 2023,
+   "url": "https://doi.org/10.14309/ajg.0000000000002075"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ },
+ "figures": [
+  {
+   "id": "celiac-disease-fig1",
+   "type": "image",
+   "title": "Duodenal biopsy, Coeliac disease",
+   "src": "v1/kb/media/celiac-disease-fig1.webp",
+   "alt": "Hematoxylin and Eosin stained duodenal biopsy showing villous atrophy, crypt hyperplasia, and increased intraepithelial lymphocytes, characteristic of coeliac disease.",
+   "caption": "H&E duodenal biopsy: villous atrophy, crypt hyperplasia, increased intraepithelial lymphocytes. Image: Abhinav Vasudevan, John S Lubel, CC BY 4.0, Wikimedia Commons.",
+   "ar": 1.3378,
+   "credit": "Abhinav Vasudevan, John S Lubel",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

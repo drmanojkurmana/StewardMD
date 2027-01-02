@@ -3,7 +3,7 @@
  "module": "med-osce-procedures",
  "subject": "medicine",
  "title": "OSCE procedures: asepsis, access, oxygen, communication",
- "minutes": 7,
+ "minutes": 5,
  "steps": [
   {
    "tx": "Every procedure opens with **identity, consent, allergy, indication and site**, plus hand hygiene, equipment and help. Wrong patient and wrong site errors survive every technology that skips these sentences. Aseptic non touch technique then protects key parts and key sites in ward procedures as strictly as in theatres, because microbes respect no hierarchy of rooms.",
@@ -58,6 +58,17 @@
    }
   },
   {
+   "tx": "The photo pairs an aseptic antecubital **venepuncture** with tray bottles in correct **order of draw** beside a sharps bin. A second label check matches tubes against the patient wristband at the **bedside**. Calm escalation after failed attempts, correct bottles, **sharps safety** and bedside labelling mark safe access skills.",
+   "say": "The photo pairs an aseptic antecubital venepuncture with tray bottles in correct order of draw beside a sharps bin. A second label check matches tubes against the patient wristband at the bedside. Calm escalation after failed attempts, correct bottles, sharps safety and bedside labelling mark safe access skills.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/med-osce-procedures-gen1.webp",
+    "alt": "The photo shows a venepuncture in progress with wristband identity check and ordered blood bottles beside a sharps bin.",
+    "caption": "Venepuncture setup showing identity check and correct bottle order with sharps safety, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "**Oxygen** is prescribed like a medicine, with target saturation range, device and monitoring, then reviewed. Unprescribed oxygen drifts into harm for susceptible lungs while deficiency injures every organ. Hand hygiene at the five moments, before contact and asepsis and after exposure, contact and surroundings, interrupts transmission that gloves alone never stop.",
    "say": "Prescribe oxygen to a target range and review it. Practise hand hygiene at all five moments for every patient.",
    "vis": null
@@ -92,6 +103,51 @@
     "alt": "Illustration of a comprehensive medical note template with essential sections for safe patient care, contrasting with an inadequate 'Done' note.",
     "caption": "Structured notes ensure safe patient handover and continuity of care",
     "ar": 1.8349
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Every procedure starts with identity, consent, allergy, indication and site, plus hand hygiene, equipment and help, using aseptic non touch technique for key parts and key sites. Label blood tubes at the bedside in correct order of draw, and seek senior help after two failed cannulations in a sick patient. Confirm catheter placement before balloon inflation. Prescribe oxygen to a target range, and document indication, findings, specimens and aftercare.",
+   "say": "High-yield for the exam. Start every procedure by checking identity, consent, allergy, indication and site, and protect key parts with aseptic non touch technique. Label blood tubes at the bedside and get senior help early after failed cannulation. Prescribe oxygen to a target range and document findings, specimens and aftercare clearly.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Opening checks",
+      "Identity, consent, allergy, indication, site"
+     ],
+     [
+      "Aseptic technique",
+      "Protect key parts and sites"
+     ],
+     [
+      "Venepuncture labelling",
+      "Label tubes at the bedside"
+     ],
+     [
+      "Failed cannulation",
+      "Senior help after two attempts"
+     ],
+     [
+      "Catheter safety",
+      "Confirm placement before balloon inflation"
+     ],
+     [
+      "Oxygen prescribing",
+      "Target range, device and review"
+     ],
+     [
+      "Hand hygiene moments",
+      "Five moments for every patient"
+     ],
+     [
+      "Procedure notes",
+      "Indication, findings, specimens, aftercare, escalation"
+     ]
+    ]
    }
   }
  ],

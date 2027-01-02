@@ -1,0 +1,36 @@
+{
+ "v": 1,
+ "tracks": [],
+ "access": {
+  "freeLevels": [
+   "mbbs",
+   "resident"
+  ]
+ },
+ "sources": {
+  "medmcqa": {
+   "name": {
+    "en": "Question bank: MedMCQA, subject ENT",
+    "hi": "प्रश्न बैंक: MedMCQA, विषय ENT"
+   },
+   "license": "MIT (repository), Apache-2.0 (Hugging Face dataset card)",
+   "cite": "Pal A, Umapathi LK, Sankarasubbu M. MedMCQA: A Large-scale Multi-Subject Multi-Choice Dataset for Medical domain Question Answering. PMLR 174:248-260, 2022. Hugging Face openlifescienceai/medmcqa at commit 91c6572c454088bf71b679ad90aa8dffcd0d5868, train and validation splits. Cleaned, de-duplicated, mapped to Otós topics and tagged by difficulty. Answer keys and explanations are the source's and are not clinically reviewed.",
+   "url": "https://github.com/medmcqa/medmcqa"
+  },
+  "labs": {
+   "name": {
+    "en": "Hearing, Vertigo, Ear and Scope labs",
+    "hi": "श्रवण, वर्टिगो, कान और स्कोप लैब"
+   },
+   "license": "Original, MAIKNOWLEDGE LLP",
+   "cite": {
+    "en": "Patients, tests and views are generated from rules, not from patient data or patient photographs. The rules follow the British Society of Audiology pure-tone audiometry procedure (2018), the WHO World Report on Hearing (2021), the Barany Society criteria and the AAO-HNSF BPPV guideline (2017); each case lists its own sources.",
+    "hi": "मरीज़, जाँच और दृश्य नियमों से बने हैं, मरीज़ों के डेटा या तस्वीरों से नहीं। नियम British Society of Audiology की प्योर-टोन ऑडियोमेट्री विधि (2018), WHO World Report on Hearing (2021), Barany Society के मानदंड और AAO-HNSF BPPV दिशानिर्देश (2017) पर आधारित हैं; हर केस में उसके स्रोत लिखे हैं।"
+   }
+  }
+ },
+ "reviewNote": {
+  "en": "Every lesson, drill, case and lab view here is drafted from the cited sources and is pending review by an ENT surgeon. For learning, not for patient care.",
+  "hi": "यहाँ हर पाठ, ड्रिल, केस और लैब दृश्य उद्धृत स्रोतों से तैयार किया गया मसौदा है और ENT सर्जन की समीक्षा बाकी है। सीखने के लिए, मरीज़ की देखभाल के लिए नहीं।"
+ }
+}

@@ -3,7 +3,7 @@
  "module": "rad-contrast",
  "subject": "radiology",
  "title": "Contrast media and reactions",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "Contrast osmolality depends on the ratio of iodine atoms to particles in solution. **Ionic monomers** (ratio 3:2) are high osmolar. **Non-ionic monomers** such as iohexol (ratio 3:1) are low osmolar, and **non-ionic dimers** such as iodixanol (ratio 6:1) are the least osmolar and nearly isotonic. Low osmolar agents are preferred in at-risk patients.",
@@ -115,6 +115,62 @@
    "tx": "**Barium sulphate** is the GI contrast of choice for barium studies. It is cheap, dense, insoluble and not absorbed, so it can be used anywhere in the bowel. **Gastrografin**, a water-soluble iodinated agent, is used where barium is unsafe, such as suspected perforation or peritonitis, because barium leaking into the peritoneum causes severe inflammation. Extravasation of iodinated contrast can cause compartment syndrome, needing urgent fasciotomy.",
    "say": "Barium sulphate is the gastrointestinal contrast of choice for barium studies. It is cheap, dense, insoluble and not absorbed, so it can be used anywhere in the bowel. Gastrografin, a water-soluble iodinated agent, is used where barium is unsafe, such as suspected perforation or peritonitis, because leaked barium causes severe peritoneal inflammation. Extravasation of iodinated contrast can cause compartment syndrome, which needs urgent fasciotomy.",
    "vis": null
+  },
+  {
+   "tx": "The paired chest films teach **contrast selection** when perforation is suspected. Barium gives superior mucosal detail but must be avoided if a leak is possible, since barium in the mediastinum risks **mediastinitis**. The right panel shows a **water soluble** agent, Gastrografin, revealing a contrast leak safely. For suspected oesophageal or GI **perforation**, start with the water soluble study first.",
+   "say": "When oesophageal perforation is suspected, choose the contrast carefully. Barium shows fine mucosal detail but is dangerous if it escapes, because leaked barium causes severe inflammation in the chest. A water soluble agent like Gastrografin is the safe first test, and here it clearly outlines the leak. Reserve barium for cases where perforation has been ruled out.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/rad-contrast-gen1.webp",
+    "alt": "Paired swallow images compare barium detail with a water soluble study revealing an oesophageal contrast leak.",
+    "caption": "Water soluble contrast safely showing an oesophageal leak where barium is unsafe, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Ionic monomers at ratio 3:2 are high osmolar. Non-ionic monomers such as iohexol at 3:1 are low osmolar. Non-ionic dimers such as iodixanol at 6:1 are nearly isotonic. **Contrast-associated acute kidney injury** uses KDIGO criteria within 48 h, and risk is greatest when eGFR is below 30. Hydrate at-risk patients. Linear gadolinium can cause **nephrogenic systemic fibrosis** below that same kidney threshold. Barium is unsafe if perforation is possible. Use water soluble contrast first.",
+   "say": "High-yield for the exam: Ionic monomers at ratio 3:2 are high osmolar. Non-ionic monomers such as iohexol at 3:1 are low osmolar. Non-ionic dimers such as iodixanol at 6:1 are nearly isotonic. Contrast-associated acute kidney injury uses KDIGO criteria within 48 h, and risk is greatest when eGFR is below 30. Hydrate at-risk patients. Linear gadolinium can cause nephrogenic systemic fibrosis below that same kidney threshold. Barium is unsafe if perforation is possible. Use water soluble contrast first.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Ionic monomer",
+      "Ratio 3:2, high osmolar"
+     ],
+     [
+      "Non-ionic monomer",
+      "Iohexol, ratio 3:1, low"
+     ],
+     [
+      "Non-ionic dimer",
+      "Iodixanol, nearly isotonic"
+     ],
+     [
+      "Kidney injury risk",
+      "Greatest if eGFR below 30"
+     ],
+     [
+      "Linear gadolinium",
+      "Fibrosis risk if eGFR below 30"
+     ],
+     [
+      "Macrocyclic agents",
+      "Group 2, preferred if at risk"
+     ],
+     [
+      "Perforation contrast",
+      "Water soluble first, not barium"
+     ],
+     [
+      "Prior contrast reaction",
+      "Strongest predictor of reaction"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [

@@ -1,6 +1,7 @@
 {
   "id": "hypereosinophilic_cardiomyopathy",
   "name": "hypereosinophilic cardiomyopathy",
+  "hyTerms": ["activated eosinophils","cationic granule proteins","major basic protein","eosinophil cationic protein","eosinophilic infiltration","myocardial necrosis","mural thrombus","restrictive filling","atrioventricular valve regurgitation","leaflet tethering","restrictive cardiomyopathy","Loeffler endocarditis","acute necrotic stage","thrombotic stage","fibrotic stage","tropical endomyocardial fibrosis","Apical obliteration","preserved basal function","pulmonary thromboembolism","Cardiac magnetic resonance","subendocardial late gadolinium enhancement","troponin elevation","FIP1L1-PDGFRA","tyrosine kinase inhibition","corticosteroids","Anticoagulation","thrombectomy","endocardectomy","valve repair or replacement","large mobile ventricular thrombus","restrictive physiology","peripheral blood film","bone marrow assessment","endomyocardial biopsy","cardiac amyloidosis","cardiac sarcoidosis","constrictive pericarditis","apical hypertrophic cardiomyopathy","imatinib","diuretics"],
   "aliases": [
     "Loeffler endocarditis",
     "eosinophilic endomyocardial disease"
@@ -14,7 +15,7 @@
     "sourceEdition": "current",
     "pages": null,
     "clinicalPearls": [
-      "Cardiac involvement in the hypereosinophilic syndromes (Loeffler endocarditis) results from sustained eosinophilia of any cause—clonal/myeloproliferative, lymphocytic/reactive, or idiopathic—and is a major source of morbidity and mortality.",
+      "Cardiac involvement in the hypereosinophilic syndromes (Loeffler endocarditis) results from sustained eosinophilia of any cause, clonal/myeloproliferative, lymphocytic/reactive, or idiopathic, and is a major source of morbidity and mortality.",
       "Disease evolves through three overlapping stages: an early acute necrotic stage, an intermediate thrombotic stage with mural thrombus, and a late fibrotic stage producing a restrictive cardiomyopathy resembling tropical endomyocardial fibrosis.",
       "The degree or duration of eosinophilia does not reliably predict cardiac damage, so cardiac surveillance is warranted whenever significant eosinophilia persists.",
       "Apical obliteration of one or both ventricles by thrombus, with preserved basal function and characteristic tethering of the atrioventricular valves causing regurgitation, is a hallmark on imaging.",
@@ -23,7 +24,7 @@
       "Testing for the FIP1L1-PDGFRA fusion is essential because such myeloproliferative disease responds dramatically to tyrosine kinase inhibition, whereas reactive and idiopathic forms are treated with corticosteroids and other eosinophil-lowering agents.",
       "Anticoagulation is generally required once mural thrombus is present, and surgery (thrombectomy, endocardectomy and valve repair or replacement) may be needed in the fibrotic stage."
     ],
-    "pathophysiology": "Prolonged elevation of activated eosinophils leads to release of cationic granule proteins—including major basic protein and eosinophil cationic protein—that are directly toxic to the endocardium and myocardium. The initial acute stage is characterised by eosinophilic infiltration and myocardial necrosis with an intense inflammatory response. Endocardial injury then promotes mural thrombus formation, particularly at the ventricular apices and along the inflow tracts, during the thrombotic stage. Organisation of thrombus and progressive endomyocardial fibrosis follow, encasing the subvalvular apparatus and obliterating the ventricular cavities. The stiff, scarred endocardium and reduced cavity volume produce restrictive filling, atrioventricular valve regurgitation from leaflet tethering, and ultimately restrictive cardiomyopathy with congestive failure.",
+    "pathophysiology": "Prolonged elevation of activated eosinophils leads to release of cationic granule proteins, including major basic protein and eosinophil cationic protein, that are directly toxic to the endocardium and myocardium. The initial acute stage is characterised by eosinophilic infiltration and myocardial necrosis with an intense inflammatory response. Endocardial injury then promotes mural thrombus formation, particularly at the ventricular apices and along the inflow tracts, during the thrombotic stage. Organisation of thrombus and progressive endomyocardial fibrosis follow, encasing the subvalvular apparatus and obliterating the ventricular cavities. The stiff, scarred endocardium and reduced cavity volume produce restrictive filling, atrioventricular valve regurgitation from leaflet tethering, and ultimately restrictive cardiomyopathy with congestive failure.",
     "additionalDifferentials": [
       "tropical endomyocardial fibrosis",
       "idiopathic restrictive cardiomyopathy",
@@ -60,12 +61,13 @@
     "references": [
       "Braunwald's Heart Disease: A Textbook of Cardiovascular Medicine",
       "ESC Guidelines on cardiomyopathies",
-      "Consensus criteria and management guidance for hypereosinophilic syndromes"
+      "Consensus criteria and management guidance for hypereosinophilic syndromes",
+      "US FDA approval of mepolizumab for hypereosinophilic syndrome of 6 months or more without an identifiable non-haematological secondary cause, September 2020 (Roufosse F et al. J Allergy Clin Immunol 2020;146:1397-1405)"
     ],
     "crossLinks": [],
     "management": [
       "Lower the eosinophil count promptly with corticosteroids as first-line therapy to halt ongoing myocardial injury",
-      "Give a tyrosine kinase inhibitor such as imatinib where FIP1L1-PDGFRA or related clonal disease is confirmed, and treat any identified secondary cause of eosinophilia",
+      "Give a tyrosine kinase inhibitor such as imatinib where FIP1L1-PDGFRA or related clonal disease is confirmed, treat any identified secondary cause of eosinophilia, and in idiopathic hypereosinophilic syndrome consider the anti-IL-5 antibody mepolizumab (FDA September 2020) to spare steroids and cut flares",
       "Anticoagulate to treat and prevent mural thrombus and systemic or pulmonary thromboembolism during the thrombotic stage",
       "Manage restrictive heart failure and atrioventricular valve regurgitation with standard heart-failure pharmacotherapy and diuretics",
       "Consider surgery in the fibrotic stage, including endocardial thrombectomy, endocardectomy and valve repair or replacement",
@@ -111,6 +113,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of hypereosinophilic cardiomyopathy."
+    },
+    {
+      "id": "hypereosinophilic_cardiomyopathy-hypereosinophilic-syndrome-hes-total-management-who-icc-nccn-ash",
+      "title": "Hypereosinophilic Syndrome (HES) Total Management (WHO/ICC / NCCN / ASH)",
+      "page": "/kb/pathways/hypereosinophilic-syndrome-hes-total-management-who-icc-nccn-ash.html"
     }
   ],
   "tables": [

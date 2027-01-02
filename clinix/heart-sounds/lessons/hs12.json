@@ -1,0 +1,160 @@
+{
+ "id": "hs12",
+ "code": "HS12",
+ "title": "Hypertrophic Obstructive Cardiomyopathy (HOCM)",
+ "short": "HOCM",
+ "name": "HOCM",
+ "category": "cardiomyopathy",
+ "timing": "Ejection systolic, diamond-shaped",
+ "pitch": "Harsh",
+ "character": "Harsh ejection systolic murmur, dynamic obstruction",
+ "best_site": "Left lower sternal edge / apex",
+ "position": "Supine, then standing and Valsalva",
+ "stethoscope": "Diaphragm",
+ "radiates_to": "Not to carotids (unlike AS)",
+ "maneuvers": [
+  "Standing / Valsalva: murmur louder",
+  "Squatting / handgrip: murmur softer"
+ ],
+ "causes": [],
+ "compare_with": null,
+ "key_points": [
+  "Thick ventricle muscle, dynamic outflow obstruction.",
+  "Harsh ejection systolic murmur, left sternal edge/apex.",
+  "Louder standing/Valsalva; softer squatting/handgrip.",
+  "S4 common. Cause of sudden death in young athletes."
+ ],
+ "key_points_easy": [
+  "Thick ventricle muscle, dynamic outflow obstruction.",
+  "Harsh ejection systolic murmur, left sternal edge/apex.",
+  "Louder standing/Valsalva; softer squatting/handgrip.",
+  "S4 common. Cause of sudden death in young athletes."
+ ],
+ "listen_for": "Harsh ejection systolic murmur, left sternal edge/apex.",
+ "steps": [
+  {
+   "id": "s01",
+   "type": "text",
+   "title": "What it is",
+   "repeat": false,
+   "body": "In hypertrophic obstructive cardiomyopathy, the heart muscle becomes very thick, especially the wall between the ventricles. The thick muscle narrows the path out of the left ventricle. When the heart squeezes hard, the mitral valve leaflet is sucked into the outflow path. This dynamic blockage makes an ejection systolic murmur. There is often also mitral regurgitation at the same time.",
+   "body_easy": "In hypertrophic obstructive cardiomyopathy, the heart muscle becomes very thick, especially the wall between the ventricles. The thick muscle narrows the path out of the left ventricle. When the heart squeezes hard, the mitral valve leaflet is sucked into the outflow path. This dynamic blockage makes an ejection systolic murmur. There is often also mitral regurgitation at the same time.",
+   "sentences": [
+    "In hypertrophic obstructive cardiomyopathy, the heart muscle becomes very thick, especially the wall between the ventricles.",
+    "The thick muscle narrows the path out of the left ventricle.",
+    "When the heart squeezes hard, the mitral valve leaflet is sucked into the outflow path.",
+    "This dynamic blockage makes an ejection systolic murmur.",
+    "There is often also mitral regurgitation at the same time."
+   ],
+   "sentences_easy": [
+    "In hypertrophic obstructive cardiomyopathy, the heart muscle becomes very thick, especially the wall between the ventricles.",
+    "The thick muscle narrows the path out of the left ventricle.",
+    "When the heart squeezes hard, the mitral valve leaflet is sucked into the outflow path.",
+    "This dynamic blockage makes an ejection systolic murmur.",
+    "There is often also mitral regurgitation at the same time."
+   ]
+  },
+  {
+   "id": "s02",
+   "type": "audio",
+   "title": "Listen 1",
+   "repeat": false,
+   "cue": "Hypertrophic cardiomyopathy murmur with S4 gallop.",
+   "cue_easy": "Hypertrophic cardiomyopathy murmur with S4 gallop.",
+   "listen_for": "Harsh diamond-shaped systolic murmur ending before S2, plus S4.",
+   "listen_for_easy": "Harsh diamond-shaped systolic murmur ending before S2, plus S4.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs12/clip_01.mp4",
+    "dur": 17.3,
+    "peaks": "01125333fjhhhhiif853235448fmnrqrpnlf849aciiihb533222217bhnqrpomnkihgghhfa442221111123mnoonmlkkkkijhijkjklljhgge436559klkiihggjmppomh84332239kljhhhgg838535hjjca9fjiihhihc8422234befovxxwywqplg95322222212233lnnmojjiefedcbaa89888653221111111122211110000000000000000000000000000000001155233ijhghhihe843235448imnqqronla839c9iiigb633222118binqrponlkihgghhda422211111227nmopnmkjklkjjgijkkklljhgga43655bklkiihggjoopomd8433223dkljhhhgf738339jjfa9ajihihihfc6322245begtvyxyytpolg84322222122233nnkmnjjiffeccaa989888633221111111112211100000000000000000000000000000000001156337jjhghhihe74324545bimnrrqomja738cbiiig943222211abnorqnonmiihgghgd742221111122enoppnmkkkljjjiijkkklliggfa32655glkjiihggknopokd6333223iljihhhgf73733djjfa9bjiiihihfb5322346cejtyywyysnoig7432222212223bnnkmmikhfedcbaa98988853321111111111221110000000000000000000000000000000001115633bjihhhiigb73234546cjmnrrpnmj8687cciihd943222112aanorqommmiiggghgd642221111122gnoppnmkkkljjhiijkkllkiggf932655ilkjiigggkoopnka6332234iljihhhgd37744gjjca9fjiiihiheb432234aceluxyxzysnogf7322222212223jmnlmmikhfedcbaa99988753221111111111221110000000000000000000000000000000001115633fjihhhiig853235546flnnsrpnlf8689ciiihd833222118ahorroommkiigghhga642221111223mnpqnnmkkklijhiikjkllkhgge636447klkijiggjmoppoh96332237kljhhhhgd36734hjjca9fjiihhjhc8432234bcfowxxxzxsong96322222212233kmnmknkhdfedcbaa89888653221111111121211110000000000000000000000000000000",
+    "markers": [],
+    "credit": "pcs",
+    "looped": true
+   }
+  },
+  {
+   "id": "s03",
+   "type": "text",
+   "title": "What you hear",
+   "repeat": false,
+   "body": "The murmur is harsh and diamond-shaped, like aortic stenosis. But it is heard best at the left lower sternal edge and apex, and it does not radiate to the neck. An S4 gallop is common because the thick ventricle is stiff. The key test is how the murmur changes with position and manoeuvres.",
+   "body_easy": "The murmur is harsh and diamond-shaped, like aortic stenosis. But it is heard best at the left lower sternal edge and apex, and it does not radiate to the neck. An S4 gallop is common because the thick ventricle is stiff. The key test is how the murmur changes with position and manoeuvres.",
+   "sentences": [
+    "The murmur is harsh and diamond-shaped, like aortic stenosis.",
+    "But it is heard best at the left lower sternal edge and apex, and it does not radiate to the neck.",
+    "An S4 gallop is common because the thick ventricle is stiff.",
+    "The key test is how the murmur changes with position and manoeuvres."
+   ],
+   "sentences_easy": [
+    "The murmur is harsh and diamond-shaped, like aortic stenosis.",
+    "But it is heard best at the left lower sternal edge and apex, and it does not radiate to the neck.",
+    "An S4 gallop is common because the thick ventricle is stiff.",
+    "The key test is how the murmur changes with position and manoeuvres."
+   ]
+  },
+  {
+   "id": "s04",
+   "type": "text",
+   "title": "The manoeuvre that matters",
+   "repeat": false,
+   "body": "Standing up or Valsalva (straining) reduces blood returning to the heart. The ventricle becomes smaller, the blockage becomes worse, and the murmur becomes louder. Squatting or handgrip does the opposite: murmur becomes softer. This is the opposite of most murmurs, including aortic stenosis. HOCM and mitral valve prolapse are the two murmurs that get louder on standing.",
+   "body_easy": "Standing up or Valsalva (straining) reduces blood returning to the heart. The ventricle becomes smaller, the blockage becomes worse, and the murmur becomes louder. Squatting or handgrip does the opposite: murmur becomes softer. This is the opposite of most murmurs, including aortic stenosis. HOCM and mitral valve prolapse are the two murmurs that get louder on standing.",
+   "sentences": [
+    "Standing up or Valsalva (straining) reduces blood returning to the heart.",
+    "The ventricle becomes smaller, the blockage becomes worse, and the murmur becomes louder.",
+    "Squatting or handgrip does the opposite: murmur becomes softer.",
+    "This is the opposite of most murmurs, including aortic stenosis.",
+    "HOCM and mitral valve prolapse are the two murmurs that get louder on standing."
+   ],
+   "sentences_easy": [
+    "Standing up or Valsalva (straining) reduces blood returning to the heart.",
+    "The ventricle becomes smaller, the blockage becomes worse, and the murmur becomes louder.",
+    "Squatting or handgrip does the opposite: murmur becomes softer.",
+    "This is the opposite of most murmurs, including aortic stenosis.",
+    "HOCM and mitral valve prolapse are the two murmurs that get louder on standing."
+   ]
+  },
+  {
+   "id": "s05",
+   "type": "text",
+   "title": "Remember",
+   "repeat": false,
+   "body": "Remember: HOCM = harsh ejection murmur, left sternal edge, louder on standing/Valsalva, softer on squatting. Young athlete with fainting: think HOCM.",
+   "body_easy": "Remember: HOCM = harsh ejection murmur, left sternal edge, louder on standing/Valsalva, softer on squatting. Young athlete with fainting: think HOCM.",
+   "sentences": [
+    "Remember: HOCM = harsh ejection murmur, left sternal edge, louder on standing/Valsalva, softer on squatting.",
+    "Young athlete with fainting: think HOCM."
+   ],
+   "sentences_easy": [
+    "Remember: HOCM = harsh ejection murmur, left sternal edge, louder on standing/Valsalva, softer on squatting.",
+    "Young athlete with fainting: think HOCM."
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "question": "HOCM murmur becomes louder with:",
+   "options": [
+    "Squatting",
+    "Standing / Valsalva",
+    "Handgrip",
+    "Lying flat"
+   ],
+   "answer_index": 1,
+   "answer": "Standing / Valsalva",
+   "explanation": "Less preload, smaller ventricle, worse obstruction."
+  },
+  {
+   "question": "HOCM murmur differs from AS because it:",
+   "options": [
+    "Radiates to neck",
+    "Does not radiate to carotids and changes with posture",
+    "Is diastolic",
+    "Is holosystolic"
+   ],
+   "answer_index": 1,
+   "answer": "Does not radiate to carotids and changes with posture",
+   "explanation": "Postural change is the discriminator."
+  }
+ ]
+}

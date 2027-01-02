@@ -1,6 +1,7 @@
 {
   "id": "whipple_arthropathy",
   "name": "Whipple disease arthropathy",
+  "hyTerms": ["Tropheryma whipplei","seronegative inflammatory arthropathy","non-erosive, migratory joint disease","migratory or intermittent","non-destructive, seronegative oligo- or polyarthritis","large and medium joints","weight loss","chronic diarrhoea","malabsorption","lymphadenopathy","culture-negative endocarditis","middle-aged man","PAS-positive macrophages","small-bowel biopsy","confirmatory PCR","central nervous system","myorhythmia","ophthalmoplegia","cerebrospinal fluid","echocardiography","Rheumatoid factor","anti-CCP antibodies","ceftriaxone","co-trimoxazole","anti-TNF agents"],
   "aliases": [
     "Whipple arthritis",
     "Tropheryma whipplei arthropathy",
@@ -105,6 +106,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of whipple disease arthropathy."
+    },
+    {
+      "id": "whipple_arthropathy-whipple-disease-arthropathy-total-management-idsa-eular-gastroenterology",
+      "title": "Whipple Disease Arthropathy Total Management (IDSA / EULAR / Gastroenterology)",
+      "page": "/kb/pathways/whipple-disease-arthropathy-total-management-idsa-eular-gastroenterology.html"
     }
   ],
   "tables": [
@@ -333,6 +339,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "whipple-arthropathy-fig1",
+      "type": "image",
+      "title": "Whipple Disease Arthropathy Pathology",
+      "src": "v1/kb/media/whipple-arthropathy-fig1.webp",
+      "alt": "Illustration of Whipple disease arthropathy showing knee and carpal synovitis, accompanied by histologic views of synovial infiltration by foamy macrophages filled with rod-shaped intracellular bacilli.",
+      "caption": "Knee synovitis with synovial membrane histology showing foamy macrophages containing intracellular bacilli. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

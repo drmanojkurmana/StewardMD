@@ -3,7 +3,7 @@
  "module": "mcc-pb-disputes",
  "subject": "mcc-professional-behaviours",
  "title": "Goals-of-care disputes: resolving conflict at the bedside",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "Goals-of-care disputes arise when a patient, family and team disagree about escalation or limits of treatment. The starting point is always the **capacity** of the patient. A capable adult may accept or refuse any treatment, including life-prolonging care, after informed discussion. Family preference does not override a capable refusal. When the patient lacks capacity, the **substitute decision-maker** decides using the patient's known values and prior wishes.",
@@ -114,6 +114,17 @@
    }
   },
   {
+   "tx": "The ward photo shows a **capable patient** declining **dialysis**, with the machine idle beside the bed. The labels point to **conservative care** with a palliative approach and a **documented informed refusal**. A capable refusal stands even for life prolonging treatment, and family preference cannot override it. Record the discussion, the reasons and the agreed plan, and ask what may be shared.",
+   "say": "This ward photo shows a capable patient declining dialysis, with the machine idle beside the bed. The labels point to conservative care with a palliative approach, and a documented informed refusal. A capable refusal stands even for life prolonging treatment, and family preference cannot override it. Record the discussion, the reasons and the agreed plan, and ask the patient what may be shared with others.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/mcc-pb-disputes-gen1.webp",
+    "alt": "The ward photo shows a patient declining dialysis with the care team recording an informed refusal.",
+    "caption": "Capable refusal of dialysis with palliative pathway and records, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Escalation should not be driven by a single voice. Begin by asking the patient who should be present and what information they want shared. Then convene an **interdisciplinary case conference** with the **substitute decision-maker**, and document the **prognosis**, the options, the reasons and the agreed plan. **Ethics committees** and courts are a last resort, reserved for disputes that structured discussion cannot settle.",
    "say": "Escalation should not be driven by a single voice. Start by asking the patient who should be present and what information they want shared. Then convene an interdisciplinary case conference with the substitute decision-maker, and record the prognosis, the options, the reasons and the agreed plan. Ethics committees and courts are a last resort, reserved for disputes that structured discussion cannot settle.",
    "vis": {
@@ -122,6 +133,51 @@
     "alt": "Flowchart detailing steps to resolve goals-of-care disputes, from patient input to interdisciplinary conference and ethics consultation.",
     "caption": "Resolving goals-of-care disputes: a structured approach",
     "ar": 1.8349
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Start every goals-of-care dispute with **capacity**. A capable adult may refuse life-prolonging treatment, and family preference cannot override that refusal. Offer conservative or palliative care and document the informed refusal. An incapable patient is decided for by an appointed **substitute decision-maker** using prior wishes, not the surrogate's own preference. Unclear wishes call for best-interest reasoning. A conscientious objector may decline Medical Assistance in Dying but must arrange a willing provider. Convene an interdisciplinary conference and document prognosis, options and the plan. Ethics or courts come last.",
+   "say": "High-yield for the exam: Start every goals-of-care dispute with capacity. A capable adult may refuse life-prolonging treatment, and family preference cannot override that refusal. Offer conservative or palliative care and document the informed refusal. An incapable patient is decided for by an appointed substitute decision-maker using prior wishes, not the surrogate's own preference. Unclear wishes call for best-interest reasoning. A conscientious objector may decline Medical Assistance in Dying but must arrange a willing provider. Convene an interdisciplinary conference and document prognosis, options and the plan. Ethics or courts come last.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Capable refusal",
+      "Honour it, even if life prolonging"
+     ],
+     [
+      "Family preference",
+      "Cannot override a capable patient"
+     ],
+     [
+      "Dialysis declined",
+      "Conservative or palliative care is valid"
+     ],
+     [
+      "Advance directive",
+      "Check scope, date and current fit"
+     ],
+     [
+      "Unclear prior wish",
+      "Best-interest reasoning with the team"
+     ],
+     [
+      "Objection to MAID",
+      "Inform the patient and arrange transfer"
+     ],
+     [
+      "Who hears details",
+      "Ask the patient before sharing"
+     ],
+     [
+      "Talks fail",
+      "Ethics committee or court is last"
+     ]
+    ]
    }
   }
  ],

@@ -1,0 +1,31 @@
+{
+ "package": {
+  "schema": "steward-rag-1",
+  "hospitalId": "GIMSR",
+  "patientCase": {},
+  "reasoning": {
+   "gate": null,
+   "dominantSystem": null,
+   "differential": []
+  },
+  "grounding": [],
+  "retrieved": [],
+  "treatment": null,
+  "refs": {
+   "drug": [],
+   "calculators": [],
+   "icuProtocols": [],
+   "stewardship": []
+  },
+  "topicMatch": {
+   "matched": false,
+   "mode": "none",
+   "topic": "unprovoked tonic clonic seizure start",
+   "nearest": null
+  },
+  "question": "What is the first-line treatment for a first unprovoked tonic-clonic seizure in an adult, and when should treatment start?"
+ },
+ "depth": "concise",
+ "tier": 1,
+ "cite2": 1
+}

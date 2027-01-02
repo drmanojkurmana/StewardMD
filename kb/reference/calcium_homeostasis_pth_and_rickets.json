@@ -1,6 +1,7 @@
 {
   "id": "calcium_homeostasis_pth_and_rickets",
   "name": "Calcium and Phosphate Homeostasis: Parathyroid Hormone, Vitamin D, and Mineralization Defects",
+  "hyTerms": ["Calcium-sensing receptors","PTH secretion","hypocalcemia","CYP27B1 (1-alpha-hydroxylase)","25-OH-vitamin D","calcitriol","secondary hyperparathyroidism","renal phosphate wasting","hydroxyapatite","uncalcified osteoid","RANKL","RANK","osteoprotegerin (OPG)","decoy receptor","osteomalacia","failure of osteoid matrix calcification","Paget disease of bone","alkaline phosphatase","cupping and fraying of metaphyses","intact parathyroid hormone (PTH)","25-hydroxyvitamin D","1,25-dihydroxyvitamin D","PHEX mutation","X-linked hypophosphatemic rickets","Primary hyperparathyroidism","1,25-(OH)2-D3","renal Ca2+ reabsorption"],
   "aliases": [
     "Parathyroid hormone",
     "Calcitriol",
@@ -38,5 +39,16 @@
       "Serum alkaline phosphatase (bone-specific ALP)",
       "Plain radiographs of wrists/knees for cupping and fraying of metaphyses in rickets"
     ]
-  }
+  },
+  "figures": [
+    {
+      "id": "calcium-homeostasis-pth-and-rickets-fig1",
+      "type": "image",
+      "title": "Paget Disease of Bone",
+      "src": "v1/kb/media/calcium-homeostasis-pth-and-rickets-fig1.webp",
+      "alt": "Anterior and lateral X-rays of a femur show cortical thickening and bowing. Anterior and posterior bone scans show increased uptake in the same femur, consistent with Paget disease.",
+      "caption": "X-rays and bone scan show Paget disease of femur. Image: Hellerhoff, CC BY-SA 3.0, Wikimedia Commons.",
+      "ar": 1.7423
+    }
+  ]
 }

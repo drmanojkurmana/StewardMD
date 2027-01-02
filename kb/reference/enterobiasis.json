@@ -1,6 +1,7 @@
 {
   "id": "enterobiasis",
   "name": "Enterobiasis (pinworm)",
+  "hyTerms": ["Enterobius vermicularis","pinworm","nocturnal perianal","perineal itching","gravid female","perianal skin","cellulose tape","sticky tape","early morning","oval and flattened on one side","vulvovaginitis","autoinfection","fomites","mebendazole","albendazole","pyrantel pamoate","repeat dose","household contacts","subungual scrapings","pruritus ani","Lichen sclerosus","Stool microscopy","caecum","benzimidazole"],
   "aliases": [
     "pinworm infection",
     "threadworm infection",
@@ -107,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of enterobiasis (pinworm)."
+    },
+    {
+      "id": "enterobiasis-enterobiasis-pinworm-total-management-cdc-aap-iap",
+      "title": "Enterobiasis (Pinworm) Total Management (CDC / AAP / IAP)",
+      "page": "/kb/pathways/enterobiasis-pinworm-total-management-cdc-aap-iap.html"
     }
   ],
   "tables": [
@@ -429,6 +435,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "enterobiasis-fig1",
+      "type": "image",
+      "title": "Pinworm life cycle",
+      "src": "v1/kb/media/enterobiasis-fig1.webp",
+      "alt": "Diagram illustrating the Enterobius vermicularis life cycle within a human, showing egg ingestion, larval development, adult worms, and nocturnal egg laying.",
+      "caption": "Enterobius vermicularis life cycle showing ingestion, development, and egg deposition. Image: Danvasilis, CC BY-SA 3.0, Wikimedia Commons.",
+      "ar": 0.8982
     }
   ]
 }

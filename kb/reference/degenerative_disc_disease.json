@@ -1,6 +1,7 @@
 {
   "id": "degenerative_disc_disease",
   "name": "Degenerative disc disease",
+  "hyTerms": ["Degenerative disc disease","intervertebral disc ageing","proteoglycan","disc-height loss","annular fissuring","Modic","endplate (Modic) changes","dark disc","axial (midline) mechanical low back","disc dehydration","core stabilisation","Provocative discography","disc arthroplasty","spinal fusion","HLA-B27","Facet joint syndrome","Lumbar disc herniation with radiculopathy","Sacroiliac joint dysfunction","cognitive behavioural therapy","smoking accelerates disc degeneration","disc-space narrowing","discogenic pain"],
   "aliases": [
     "DDD",
     "discogenic back pain",
@@ -109,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of degenerative disc disease."
+    },
+    {
+      "id": "degenerative_disc_disease-degenerative-disc-disease-ddd-total-management-nass-acp-nice",
+      "title": "Degenerative Disc Disease (DDD) Total Management (NASS / ACP / NICE)",
+      "page": "/kb/pathways/degenerative-disc-disease-ddd-total-management-nass-acp-nice.html"
     }
   ],
   "tables": [
@@ -460,6 +466,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "degenerative-disc-disease-fig1",
+      "type": "image",
+      "title": "Degenerative Disc Disease Pathology",
+      "src": "v1/kb/media/degenerative-disc-disease-fig1.webp",
+      "alt": "Medical illustration of a lumbar vertebral segment showing intervertebral disc space narrowing, annular tears, marginal osteophytes, and compression of an exiting spinal nerve root.",
+      "caption": "Vertebral column diagram showing disc space narrowing, osteophytes, and annular tear. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

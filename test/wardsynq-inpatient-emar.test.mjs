@@ -3644,7 +3644,9 @@ test("AN INCOMPLETE NEWS2 IS NEVER REASSURING, however low the partial total", a
    * fact, is how a system gets trusted for something it has no authority to say. */
   assert.equal(scored.escalationApproved, false);
   assert.match(scored.escalationWarning, /UNAPPROVED seed content/);
-  assert.match(scored.monitoring, /Nothing has been paged/);
+  // True per state since alerts were wired (deterioration-alerts.js): a normal score pages nobody, and says so.
+  assert.equal(scored.paging.state, "below");
+  assert.match(scored.monitoring, /Nobody is paged at this score/);
 
   // With the hospital's own policy configured, it is theirs and the warning goes.
   const org = docs.get(`q_orgs/${ORG}`);
@@ -6935,15 +6937,18 @@ test("DOCUMENTS: with no storage configured, an upload is refused and says so, a
   assert.equal(list.storageConfigured, false);
 });
 
-test("DOCUMENTS: the public ready check says whether storage really works - a round trip, not just settings present", async () => {
-  const ready = async () => (await (await onRequest({ request: new Request("https://x/api/queue/ready"), env: ENV })).json()).documentStorage;
+test("DOCUMENTS: ready hides storage internals unauthenticated, and reports real probe to owner", async () => {
+  const pubReady = await (await onRequest({ request: new Request("https://x/api/queue/ready"), env: ENV })).json();
+  assert.deepEqual(pubReady, { ok: true });
+  const ownerReq = () => new Request("https://x/api/queue/ready", { headers: { "X-Admin-Token": "test-owner-tok" } });
+  const ready = async () => (await (await onRequest({ request: ownerReq(), env: { ...ENV, UPDATES_ADMIN_TOKEN: "test-owner-tok" } })).json()).documentStorage;
   assert.deepEqual(await ready(), { state: "not_configured" });
   await withDocStore(async ({ objects, calls }) => {
     assert.deepEqual(await ready(), { state: "ok" });
     assert.deepEqual(calls.map((c) => c.method), ["PUT", "GET", "DELETE"], "it saved, read back and deleted");
     assert.equal(objects.size, 0, "and left nothing behind");
     await ready();
-    assert.equal(calls.length, 3, "cached, so the public endpoint cannot run up storage calls");
+    assert.equal(calls.length, 3, "cached, so even the owner probe cannot run up storage calls");
   });
 });
 
@@ -7237,7 +7242,7 @@ test("NURSING TASKS: created, overdue when open past due, done or cancelled with
   assert.equal(panel.tasksOverdue, 0);
 });
 
-test("OBSERVATION FREQUENCY: none set says so (never 'not due'); a weight is not obs; set, overdue, then not due after vitals; a high NEWS2 is flagged, not paged", async () => {
+test("OBSERVATION FREQUENCY: none set says so (never 'not due'); a weight is not obs; set, overdue, then not due after vitals; a high NEWS2 with phone alerts off says nobody was paged", async () => {
   seedHospital();
   const { adm } = await admittedPatientOnDrug();
   const panel = () => as(NURSE, `/ward/nursing-patient?orgId=${ORG}&patientId=${adm.patientId}&encounterId=${adm.encounterId}`);
@@ -7255,7 +7260,7 @@ test("OBSERVATION FREQUENCY: none set says so (never 'not due'); a weight is not
   assert.equal(p.vitals.state, "not_due"); assert.equal(p.vitals.everyHours, 4); assert.ok(p.vitals.dueAt);
   const row = (await as(NURSE, `/ward/nurse-worklist?orgId=${ORG}`)).rows.find((r) => r.patientId === adm.patientId);
   assert.equal(row.news2.risk, "high", JSON.stringify(row.news2));
-  assert.match(row.escalation.text, /NEWS2 \d+ \(high\)\. Escalation is your call; nothing has been paged\./);
+  assert.match(row.escalation.text, /NEWS2 \d+ \(high\)\. Nobody has been paged: this hospital's phone alerts are off\. Call the doctor now\./);
   assert.equal(row.vitals.state, "not_due");
 });
 

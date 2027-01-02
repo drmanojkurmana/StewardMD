@@ -1,6 +1,7 @@
 {
   "id": "cholera",
   "name": "Cholera",
+  "hyTerms": ["toxin-coregulated pilus","cholera toxin","GM1 ganglioside","ADP-ribosylates","adenylate cyclase","cyclic AMP","rice-water stool","cholera gravis","250 mL/kg","washerwoman skin","sunken eyes","hypovolaemic shock","Vibrio cholerae serogroup O1 or O139","painless watery diarrhoea","24-48 h incubation","fishy, inoffensive odour","muscle cramps","Ringer's lactate","oral rehydration solution","tetracycline","macrolide","zinc supplementation","oral cholera vaccination","Cary-Blair transport medium","TCBS","thiosulfate-citrate-bile salts-sucrose (TCBS) agar","oxidase-positive","prerenal azotaemia","acute tubular necrosis","dark-field microscopy","ctxAB","CTX-phi"],
   "system": "Infectious Diseases",
   "class": "infective",
   "chapter": 173,
@@ -63,7 +64,8 @@
       "Harrison 22e p.1326",
       "Harrison 22e p.1327",
       "Harrison 22e p.1328",
-      "Harrison 22e p.1329"
+      "Harrison 22e p.1329",
+      "Global Task Force on Cholera Control. Interim technical note: use of antibiotics for the treatment and control of cholera. Revised October 2022"
     ],
     "crossLinks": [
       "hypovolemic_shock"
@@ -71,7 +73,7 @@
     "management": [
       "Aggressive fluid and electrolyte replacement is the cornerstone, using oral rehydration solution for mild-to-moderate dehydration and rapid intravenous isotonic fluid such as Ringer's lactate for severe hypovolaemia",
       "Match ongoing replacement to continuing stool losses and correct the accompanying metabolic acidosis and potassium deficit",
-      "Give an appropriate antimicrobial such as a tetracycline or a macrolide in moderate-to-severe cases to shorten the illness and reduce stool volume and shedding",
+      "Give a single oral antibiotic dose to anyone admitted with severe dehydration, with high purging or not improving after 4 hours of rehydration, and to anyone pregnant or with a comorbidity such as severe acute malnutrition or HIV whatever the dehydration; doxycycline is first choice where strains are susceptible (300 mg in adults including pregnancy, 2 to 4 mg/kg under 12 years), with azithromycin or ciprofloxacin (1 g, or 20 mg/kg in children) as alternatives; this shortens illness and reduces stool volume and shedding",
       "Add zinc supplementation in affected children to reduce diarrhoea duration and severity",
       "Monitor hydration status, urine output and electrolytes, reassessing frequently during the phase of high fluid loss",
       "Institute infection-prevention measures with safe water, sanitation, hand hygiene and isolation, and notify public health authorities",
@@ -109,6 +111,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of cholera."
+    },
+    {
+      "id": "cholera-cholera-total-management-who-gtfcc-icmr-iap",
+      "title": "Cholera Total Management (WHO / GTFCC / ICMR / IAP)",
+      "page": "/kb/pathways/cholera-total-management-who-gtfcc-icmr-iap.html"
     }
   ],
   "tables": [
@@ -162,16 +169,6 @@
       "label": "Merck Manual Professional, Cholera",
       "url": "https://www.merckmanuals.com/professional/infectious-diseases/gram-negative-bacilli/cholera",
       "kind": "web"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 128-4",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c4",
-      "label": "Tables PDF, Table 221-2",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -690,9 +687,18 @@
       "type": "image",
       "title": "Cholera Toxin Mechanism",
       "src": "v1/kb/media/cholera-fig1.webp",
-      "alt": "Diagram showing cholera toxin binding to intestinal cells, increasing cAMP, and causing water and electrolyte secretion.",
-      "caption": "Cholera toxin causes secretory diarrhoea by altering ion transport in intestinal cells. Image: Jessica Brochu, CC BY-SA 4.0, Wikimedia Commons.",
+      "alt": "Diagram of cholera toxin binding to a ganglioside receptor on an epithelial cell, activating G-protein, adenylyl cyclase, and cAMP, leading to increased Cl-, Na+, and H2O secretion into the intestinal lumen.",
+      "caption": "Schematic of cholera toxin action on epithelial cells, causing ion and water secretion. Image: Jessica Brochu, CC BY-SA 4.0, Wikimedia Commons.",
       "ar": 1.7778
+    },
+    {
+      "id": "cholera-fig2",
+      "type": "image",
+      "title": "Cholera Toxin and ORS",
+      "src": "v1/kb/media/cholera-fig2.webp",
+      "alt": "Enterocyte diagram showing cholera toxin ADP-ribosylation, CFTR chloride efflux, NHE3 inhibition, and SGLT1 glucose sodium water absorption.",
+      "caption": "Enterocyte cAMP CFTR chloride secretion mechanism, SGLT1 ORS rehydration physiology. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

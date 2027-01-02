@@ -1,6 +1,7 @@
 {
   "id": "cannabis_and_cannabis_use_disorder",
   "name": "Cannabis and Cannabis Use Disorder",
+  "hyTerms": ["Delta-9-THC","CB1R and CB2R","G protein-coupled cannabinoid receptors","nucleus accumbens","ventral tegmental area","2-arachidonoylglycerol","anandamide","endocannabinoid system (ECS)","0.3% Delta-9-THC by dry weight","20-30% Delta-9-THC","DSM-5","craving","withdrawal syndrome","insomnia","cannabis hyperemesis syndrome","Acute psychosis","Tachycardia","EVALI","vitamin E acetate","11-nor-carboxy-THC","11-COOH-THC","motivational interviewing","cognitive behavioural therapy","contingency management","dronabinol","chemotherapy-induced nausea","lower birth weight and preterm delivery","Delta-8-THC"],
   "system": "Neuropsychiatric / Substance Use",
   "class": "non_infective",
   "chapter": 466,
@@ -117,6 +118,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of cannabis and cannabis use disorder."
+    },
+    {
+      "id": "cannabis_and_cannabis_use_disorder-cannabis-cannabis-use-disorder-cud-total-management-asam-apa-nice-ips-india",
+      "title": "Cannabis & Cannabis Use Disorder (CUD) Total Management (ASAM / APA / NICE / IPS India)",
+      "page": "/kb/pathways/cannabis-cannabis-use-disorder-cud-total-management-asam-apa-nice-ips-india.html"
     }
   ],
   "tables": [
@@ -421,7 +427,7 @@
               "text": "Acute CHS"
             },
             {
-              "text": "Off-label; no dose stated in source"
+              "text": "Off-label; no dose stated in the reference"
             }
           ],
           "cite": "c2"
@@ -451,7 +457,7 @@
           "cite": "c1"
         }
       ],
-      "footnote": "No approved pharmacotherapy for cannabis use disorder was stated in the sources opened."
+      "footnote": "No approved pharmacotherapy for cannabis use disorder was stated in the references opened."
     }
   ],
   "flowcharts": [
@@ -551,6 +557,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "cannabis-and-cannabis-use-disorder-fig1",
+      "type": "image",
+      "title": "Cannabis Neural Circuitry and Synapse",
+      "src": "v1/kb/media/cannabis-and-cannabis-use-disorder-fig1.webp",
+      "alt": "Illustration of a human brain highlighting the prefrontal cortex and nucleus accumbens, alongside a presynaptic terminal with cannabinoid receptors.",
+      "caption": "Diagram of prefrontal cortex and nucleus accumbens circuitry with presynaptic cannabinoid receptors. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

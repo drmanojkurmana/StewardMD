@@ -3,7 +3,7 @@
  "module": "mic-other-dna-viruses",
  "subject": "microbiology",
  "title": "Poxviruses, adenoviruses, papillomaviruses and parvoviruses: high-yield microbiology",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "Poxviruses are some of the largest viruses, and they carry a **double-stranded DNA** genome. Unusually, they complete their whole replication cycle in the **cytoplasm** rather than the nucleus, so they bring their own transcription machinery. Among vertebrate-infecting members, the **orthopoxviruses** are the key genus, including variola, the cause of smallpox, vaccinia used for vaccination, and monkeypox virus. Under electron microscopy many orthopoxviruses appear brick-shaped, a helpful laboratory clue.",
@@ -31,6 +31,17 @@
       "Koilocytic atypia on Pap smear"
      ]
     }
+   }
+  },
+  {
+   "tx": "The cervical section displays the hallmark of papillomavirus infection: **koilocytes** with pale perinuclear halos around enlarged nuclei. Brackets on the right grade the lesion by thickness, from **CIN 1** in the lower third through CIN 2 to **CIN 3** across the full thickness. The lesson links this picture to high risk **HPV types** 16 and 18, whose E6 and E7 proteins block growth control. Tracing halos plus grade teaches both recognition and why these lesions need follow up.",
+   "say": "This cervical section shows koilocytes with pale halos around enlarged nuclei, the hallmark of papillomavirus infection. Brackets grade the lesion by thickness from CIN 1 in the lower third to CIN 3 across the full thickness. High risk HPV types 16 and 18 drive these changes through E6 and E7 proteins. Recognising halos plus grade matters because higher grade lesions need closer follow up.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/mic-other-dna-viruses-gen1.webp",
+    "alt": "A cervical section shows koilocytes with perinuclear halos beside brackets marking CIN grade zones from lower third to full thickness.",
+    "caption": "Koilocytes and CIN grade zones in cervical epithelium, Illustration: StewardMD original.",
+    "ar": 1.3393
    }
   },
   {
@@ -86,6 +97,51 @@
     "alt": "Microscopic images showing BK virus infection: urine cytology with decoy cells and kidney biopsy with nuclear SV40 large T antigen staining.",
     "caption": "BK virus: Decoy cells on urine cytology and SV40 large T antigen staining",
     "ar": 1.8349
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Other DNA viruses here are poxviruses, papillomaviruses, parvovirus and polyomaviruses. Poxviruses carry large double stranded DNA and replicate in cytoplasm. HPV types 6 and 11 cause low risk warts. Types 16 and 18 drive cervical neoplasia through E6 and E7, which block p53 and Rb, with koilocytes on histology. L1 virus like particles prevent disease but do not treat it. Parvovirus B19 binds globoside and stops red cell production.",
+   "say": "High-yield for the exam: Other DNA viruses here are poxviruses, papillomaviruses, parvovirus and polyomaviruses. Poxviruses carry large double stranded DNA and replicate in cytoplasm. HPV types 6 and 11 cause low risk warts. Types 16 and 18 drive cervical neoplasia through E6 and E7, which block p53 and Rb, with koilocytes on histology. L1 virus like particles prevent disease but do not treat it. Parvovirus B19 binds globoside and stops red cell production.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Poxvirus site",
+      "Whole cycle in the cytoplasm"
+     ],
+     [
+      "EM shape",
+      "Brick shaped orthopoxviruses"
+     ],
+     [
+      "Low risk HPV",
+      "Types 6 and 11 cause warts"
+     ],
+     [
+      "High risk HPV",
+      "Types 16 and 18, E6 and E7"
+     ],
+     [
+      "Histology",
+      "Koilocytes with perinuclear halos"
+     ],
+     [
+      "L1 vaccine",
+      "Prevents lesions, does not treat them"
+     ],
+     [
+      "Parvovirus B19",
+      "Globoside receptor, aplastic crisis"
+     ],
+     [
+      "BK virus",
+      "Nephropathy, reduce immunosuppression"
+     ]
+    ]
    }
   }
  ],

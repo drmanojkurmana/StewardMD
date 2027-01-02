@@ -1,6 +1,7 @@
 {
   "id": "aneurysmal_bone_cyst",
   "name": "Aneurysmal bone cyst",
+  "hyTerms": ["USP6 gene","USP6 rearrangement","blood-filled cystic spaces","osteoclast-type giant cells","reactive woven bone","first two decades","metaphysis of long bones","posterior elements of the spine","expansile, eccentric, multiloculated lytic lesion","thin shell of bone","fluid-fluid levels","fluid-fluid levels on MRI or CT","giant cell tumour","chondroblastoma","osteoblastoma","telangiectatic osteosarcoma","intralesional curettage","bone grafting","sclerotherapy","selective embolisation","Pathological fracture","neurological compromise","vertebral instability","Molecular testing for USP6 rearrangement","Plain radiography","denosumab","RANKL inhibition","Do not use radiotherapy routinely","Local recurrence","Unicameral (simple) bone cyst"],
   "aliases": [
     "ABC",
     "primary aneurysmal bone cyst",
@@ -112,6 +113,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of aneurysmal bone cyst."
+    },
+    {
+      "id": "aneurysmal_bone_cyst-aneurysmal-bone-cyst-total-management-nccn-bone-musculoskeletal-oncology",
+      "title": "Aneurysmal Bone Cyst Total Management (NCCN Bone / Musculoskeletal Oncology)",
+      "page": "/kb/pathways/aneurysmal-bone-cyst-total-management-nccn-bone-musculoskeletal-oncology.html"
     }
   ],
   "tables": [
@@ -217,7 +223,7 @@
           "cite": "c1"
         }
       ],
-      "footnote": "Source states no numeric thresholds; cells use the source wording."
+      "footnote": "The reference states no numeric thresholds; cells use the reference wording."
     },
     {
       "id": "aneurysmal_bone_cyst-ddx",
@@ -484,6 +490,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "aneurysmal-bone-cyst-fig1",
+      "type": "image",
+      "title": "Aneurysmal Bone Cyst Pathology",
+      "src": "v1/kb/media/aneurysmal-bone-cyst-fig1.webp",
+      "alt": "Cutaway bone illustration showing blood-filled cavernous spaces and fibrous septa, flanked by magnetic resonance imaging displaying fluid-fluid levels and histology.",
+      "caption": "Illustration of metaphyseal blood-filled cyst with magnetic resonance imaging showing fluid-fluid levels. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

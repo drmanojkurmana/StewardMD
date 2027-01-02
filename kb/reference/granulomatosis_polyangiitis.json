@@ -1,6 +1,7 @@
 {
   "id": "granulomatosis_polyangiitis",
   "name": "Granulomatosis with polyangiitis",
+  "hyTerms": ["c-ANCA","proteinase 3","anti-PR3","pauci-immune","saddle-nose deformity","subglottic stenosis","alveolar haemorrhage","rapidly progressive glomerulonephritis","crescentic glomerulonephritis","pulmonary-renal syndrome","rituximab","cyclophosphamide","avacopan","plasma exchange","nasal crusting","Mononeuritis multiplex","orbital pseudotumour","scleritis","Pneumocystis jirovecii prophylaxis","necrotising granulomatous inflammation","active urinary sediment","dysmorphic red cells"],
   "aliases": [
     "GPA",
     "Wegener granulomatosis",
@@ -57,13 +58,15 @@
     ],
     "references": [
       "Harrison's Principles of Internal Medicine, 22e",
-      "ACR/EULAR guidelines"
+      "ACR/EULAR guidelines",
+      "KDIGO 2024 Clinical Practice Guideline for the Management of ANCA-Associated Vasculitis. Kidney Int 2024;105(3S):S71-S116",
+      "Walsh M, Merkel PA, Peh CA, et al. Plasma exchange and glucocorticoids in severe ANCA-associated vasculitis (PEXIVAS). N Engl J Med 2020;382:622-631"
     ],
     "crossLinks": [],
     "management": [
-      "Induce remission with high-dose glucocorticoids combined with either rituximab or cyclophosphamide for organ-threatening disease",
+      "Induce remission with glucocorticoids combined with either rituximab or cyclophosphamide for organ-threatening disease, using a reduced-dose steroid taper, which was as effective with fewer serious infections (PEXIVAS)",
       "Use the C5a receptor antagonist avacopan as a glucocorticoid-sparing adjunct to reduce steroid exposure",
-      "Add plasma exchange in selected patients with severe rapidly progressive glomerulonephritis or diffuse alveolar haemorrhage",
+      "Consider plasma exchange only in selected patients, such as creatinine above 300 micromol/L (3.4 mg/dL), dialysis need or rapidly rising creatinine, or alveolar haemorrhage with hypoxaemia, since PEXIVAS showed no overall reduction in death or kidney failure (KDIGO 2024)",
       "Maintain remission with rituximab, azathioprine or methotrexate while tapering glucocorticoids",
       "Provide supportive care with Pneumocystis jirovecii prophylaxis using co-trimoxazole, bone protection and vaccination and infection surveillance",
       "Support acute organ failure, with respiratory support for alveolar haemorrhage and renal replacement therapy for advanced renal failure",
@@ -109,6 +112,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of granulomatosis with polyangiitis."
+    },
+    {
+      "id": "granulomatosis_polyangiitis-granulomatosis-with-polyangiitis-gpa-total-management-eular-2023-kdigo-2024-acr-vf-ira",
+      "title": "Granulomatosis with Polyangiitis (GPA) Total Management (EULAR 2023 / KDIGO 2024 / ACR-VF / IRA)",
+      "page": "/kb/pathways/granulomatosis-with-polyangiitis-gpa-total-management-eular-2023-kdigo-2024-acr-vf-ira.html"
     }
   ],
   "tables": [
@@ -138,7 +146,7 @@
         ],
         [
           "Management Strategy",
-          "Induce remission with high-dose glucocorticoids combined with either rituximab or cyclophosphamide for organ-threatening disease",
+          "Induce remission with glucocorticoids combined with either rituximab or cyclophosphamide for organ-threatening disease, using a reduced-dose steroid taper, which was as effective with fewer serious infections (PEXIVAS)",
           "Core treatment modality"
         ],
         [
@@ -469,6 +477,15 @@
       "alt": "Diagram showing the classic triad of Granulomatosis with polyangiitis (GPA) affecting the upper airway (saddle nose), lungs (nodules, hemorrhage), and kidneys (glomerulonephritis), with c-ANCA.",
       "caption": "GPA affects upper airway, lungs, and kidneys, often with c-ANCA. Illustration: StewardMD original.",
       "ar": 1.8349
+    },
+    {
+      "id": "granulomatosis-polyangiitis-fig2",
+      "type": "image",
+      "title": "Pulmonary Nodules CT",
+      "src": "v1/kb/media/granulomatosis-polyangiitis-fig2.webp",
+      "alt": "Axial chest CT with arrows marking thick walled cavitating right lung nodule and solid left sided nodules.",
+      "caption": "Chest CT showing cavitating and solid pulmonary nodules. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

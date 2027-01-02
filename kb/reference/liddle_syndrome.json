@@ -1,6 +1,7 @@
 {
   "id": "liddle_syndrome",
   "name": "Liddle syndrome",
+  "hyTerms": ["SCNN1B","SCNN1G","epithelial sodium channel","gain-of-function variants","ubiquitin ligase","apical membrane","hypokalaemia","metabolic alkalosis","low-renin hypertension","pseudoaldosteronism","ENaC","amiloride","triamterene","aldosterone-receptor antagonist","autosomal dominant","early-onset","Aldosterone-to-renin ratio","Plasma renin activity","Conn syndrome","HSD11B2 deficiency","Glucocorticoid-remediable aldosteronism","liquorice","premature stroke"],
   "aliases": [
     "pseudoaldosteronism",
     "ENaC gain-of-function",
@@ -108,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of liddle syndrome."
+    },
+    {
+      "id": "liddle_syndrome-liddle-syndrome-gordon-syndrome-total-management-endocrine-society-kdigo-esh",
+      "title": "Liddle Syndrome & Gordon Syndrome Total Management (Endocrine Society / KDIGO / ESH)",
+      "page": "/kb/pathways/liddle-syndrome-gordon-syndrome-total-management-endocrine-society-kdigo-esh.html"
     }
   ],
   "tables": [
@@ -477,6 +483,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "liddle-syndrome-fig1",
+      "type": "image",
+      "title": "Liddle Syndrome Principal Cell Mechanism",
+      "src": "v1/kb/media/liddle-syndrome-fig1.webp",
+      "alt": "Cell diagram of cortical collecting duct principal cell showing constitutive ENaC activity, blocked Nedd4-2 degradation and transporters.",
+      "caption": "Diagram of collecting duct principal cell shows overactive ENaC sodium uptake. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

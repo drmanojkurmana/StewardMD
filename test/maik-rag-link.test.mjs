@@ -108,7 +108,7 @@ test("DISCONNECTED: the model's own answer survives verbatim — no gate, no rew
   assert.ok(plain.trim().length > 0, "an unlinked answer must never come back empty");
   assert.match(plain, /pantoprazole 80 mg/i, "the model's own words reach the clinician unaltered");
   assert.doesNotMatch(plain, /could not be verified/i, "the evidence gate must not run with no evidence");
-  assert.doesNotMatch(plain, /Source: StewardMD Knowledge Base/i, "no source line for a book it never read");
+  assert.doesNotMatch(plain, /Reference: StewardMD Knowledge Base/i, "no source line for a book it never read");
   assert.doesNotMatch(plain, /reference passage on this topic/i, "no passage substitution when unlinked");
   assert.ok(!r.grounding || !r.grounding.removed, "nothing is reported as removed by a gate that did not run");
 });
@@ -137,8 +137,8 @@ test("the header disclaimer tells the truth in each state, and never says 'no so
 
   assert.notEqual(on, off, "the disclaimer must change with the switch");
   assert.match(on, /Knowledge Base/i, "connected: names the Knowledge Base");
-  assert.doesNotMatch(on, /no sources/i, "connected: must not claim it read nothing");
-  assert.match(off, /no sources/i, "disconnected: says plainly that nothing was read");
+  assert.doesNotMatch(on, /no references/i, "connected: must not claim it read nothing");
+  assert.match(off, /no references/i, "disconnected: says plainly that nothing was read");
   assert.doesNotMatch(off, /Knowledge Base/i, "disconnected: must not imply the KB was used");
 });
 
@@ -195,7 +195,7 @@ test("the toggle renders as a real switch with the app's own markup and an acces
   E.setRagLinked(false);
   const off = E.ragLinkHTML();
   assert.match(off, /aria-checked="false"/);
-  assert.match(off, /shows no sources/, "off: says what it costs");
+  assert.match(off, /shows no references/, "off: says what it costs");
   assert.doesNotMatch(off, /Disconnected/);
   assert.doesNotMatch(off, /class="smd-nav-sw on"/, "off state is not painted as on");
 });

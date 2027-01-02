@@ -20,7 +20,7 @@
   }
   function brand() {
     if (typeof G.SMD_KB_BANNER === "function") return G.SMD_KB_BANNER();
-    return '<div class="smd-kb-banner"><img class="smd-kb-logo" src="/logo.png" alt="" width="34" height="34"><div class="smd-kb-brand"><strong>StewardMD</strong><span>Knowledge Base</span></div></div>';
+    return '<div class="smd-kb-banner"><img class="smd-kb-logo" src="/logo.png" alt="" width="34" height="34"><div class="smd-kb-brand"><strong>Steward<b class="smd-md">MD</b></strong><span>Knowledge Base</span></div></div>';
   }
   function all() { return (G.SMD_FIG && G.SMD_FIG.list && G.SMD_FIG.list()) || []; }
   function shown() {

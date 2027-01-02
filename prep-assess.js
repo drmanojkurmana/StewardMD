@@ -117,7 +117,7 @@
     }
     var prov = {}; (p.provenance || []).forEach(function (r) {
       need(typeof r.official === "boolean" && /^\d{4}-\d{2}-\d{2}$/.test(r.verified_on || ""), "provenance " + r.field);
-      if (r.official) need(r.src && p.sources && p.sources[r.src] && p.sources[r.src].url, "official rule " + r.field + " without a source");
+      if (r.official) need(r.src && p.sources && p.sources[r.src] && p.sources[r.src].url, "official rule " + r.field + " without a reference");
       prov[r.field] = r;
     });
     NEED_PROV.forEach(function (k) { need(!!prov[k], "no provenance for " + k); });
@@ -152,7 +152,58 @@
     if (n < 2) return false;
     return it.o.filter(function (o) { return COMBO.test(String(o)); }).length >= 3;
   }
+  /* Owner 2026-11-13: every question shows exactly four options. A five-option item (MaiK single-best-answer overlays) drops its
+     last distractor, with the per-option reasons and lettered "others" kept in step; the key never changes. One whose text
+     names an option letter or whose options lean on each other ("all of the above") cannot be cut safely: it is hidden.
+     Items tagged for a best-of-five exam (MRCP, MRCS, PLAB, AMC, MCCQE) keep five: that is the real paper's format. */
+  var LETTERS = "ABCDE", BEST_OF_FIVE = /^(?:mrcp|mrcs|plab|amc|mccqe)/;
+  function bestOfFive(it) { return !!(it && it.ex && it.ex.some && it.ex.some(function (e) { return BEST_OF_FIVE.test(String(e)); })); }
+  function fourOptions(it) {
+    if (!it || !it.o || it.o.length <= 4 || bestOfFive(it)) return it;
+    var n = it.o.length, refs = /\b(?:[Oo]ption|[Cc]hoice|[Aa]nswer)\s*\(?[A-E]\)?(?![a-z])|\([A-E]\)/;
+    var x = it.x || {}, text = [it.exp, it.kp, x.key].join(" ");
+    if (n !== 5 || typeof it.a !== "number" || it.a < 0 || it.a > 4 || refs.test(text) ||
+        it.o.some(function (s) { return /all of the above|none of the above|both (?:a|b)\b|\b[a-e] and [a-e]\b/i.test(String(s)); })) {
+      if (!(it.flags && it.flags.indexOf("opt-count") >= 0)) it.flags = (it.flags || []).concat("opt-count");
+      return it;
+    }
+    var drop = it.a === 4 ? 3 : 4, keep = function (_, i) { return i !== drop; };
+    it.o = it.o.filter(keep);
+    if (it.r && it.r.length === 5) it.r = it.r.filter(keep);
+    if (it.a > drop) it.a--;
+    if (x.others && typeof x.others === "object") {
+      var o2 = {};
+      for (var i = 0, j = 0; i < 5; i++) { if (i === drop) continue; if (x.others[LETTERS[i]] != null) o2[LETTERS[j]] = x.others[LETTERS[i]]; j++; }
+      x.others = o2;
+    }
+    return it;
+  }
   function hasImage(it) { return !!(it && ((it.img && it.img.length) || it.stack)); }
+  /* needsImage(it): the stem reads a picture the item does not carry ("The radiograph of skull is suggestive of which",
+     "ECG shown below", "instrument marked A"); such an item can never be answered (owner 2026-11-08). Tuned on all
+     182,822 MedMCQA stems: text-described findings ("Bat wing appearance on chest X-ray is seen in") stay. */
+  var IMG_N = "(?:radiographs?|x-?rays?|cxr|skiagrams?|ct(?: scans?)?|mri|ecg|ekg|photographs?|photo|pictures?|images?|figures?|diagrams?|slides?|smears?|specimens?|films?|fundus|usg|ultrasound|sonograms?|histopathology|microphotographs?|photomicrographs?|instruments?|graphs?|charts?|tracings?|angiograms?|mammograms?|ivp|hsg|mcu|barium (?:swallow|meal|enema))";
+  var IMG_RE = [
+    new RegExp("\\b(?:this|these|the (?:given(?: below| above)?|above|below|accompanying|attached|adjacent|displayed|shown|provided))\\s+(?:[a-z-]+\\s+){0,2}" + IMG_N + "\\b", "i"),
+    new RegExp("\\b" + IMG_N + "\\s+(?:shown|provided|displayed|depicted|given (?:below|above|here))\\b", "i"),
+    new RegExp("(?:^|[.?!]\\s+)(?:the|a|an|his|her|their)?\\s*(?:(?!in |on |of |by |at |with |for )[a-z-]+\\s+){0,3}" + IMG_N + "\\b[^.?]{0,50}?\\b(?:is suggestive of|suggests|shows?|showing|depicts|demonstrates|reveals|indicates|is (?:characteristic|diagnostic|typical|consistent) (?:of|with)|is most likely|is likely)\\s*(?:which|what|the following(?! (?:changes|features|findings|signs))|[:?])", "i"),
+    /\b(?:is|are|was|were) (?:shown|depicted|displayed)(?: below| above| here| alongside)?\s*(?:[.:?;,]|$)/i,
+    /\bas shown\b|\b(?:shown|depicted|displayed) (?:below|above|here|alongside|in (?:the )?(?:figure|image|picture|plate))\b|\bin (?:the )?plate\b/i,
+    /\bidentify (?:the|this) (?:instrument|structure|bone|specimen|lesion|device|tool|organ|pattern|appearance|sign)\b/i,
+    /\b(?:shown|marked|indicated|pointed|labell?ed)(?: out)? (?:by|with) (?:an? |the )?(?:[a-z]+ )?arrows?\b|\barrow (?:head )?(?:points?|marks?|shows?)\b/i,
+    /\b(?:marked|labell?ed)(?: as)? ['"(]?[A-Z]['")]?(?=[\s,.?]|$)|\blettered structure\b/,
+    /\bthe given (?:below |above )?(?:condition|lesion|rash|appearance|finding|sign|structure|procedure|technique|maneuver|manoeuvre)\b/i,
+    /* "You are shown an MLO view of the left breast" (tester 2026-11-12, Q-48J-SJ4-MA3) */
+    /\byou are (?:being )?shown\b/i,
+    /\b(?:is|are|you) shown (?:an?|the|this) (?:[a-z-]+ ){0,3}views?\b/i
+  ];
+  var IMG_GIVEN = /\b(?:is|are) (?:given|provided)\s*[.:]/i, IMG_NOUN = new RegExp("\\b" + IMG_N + "\\b", "i");
+  function needsImage(it) {
+    if (!it || hasImage(it) || (it.x && it.x.img)) return false;
+    var q = String(it.q == null ? "" : it.q);
+    for (var i = 0; i < IMG_RE.length; i++) if (IMG_RE[i].test(q)) return true;
+    return IMG_GIVEN.test(q) && IMG_NOUN.test(q);
+  }
   // Clinical vignette: the same rule the bank build tags USMLE items with (tools/prep-build-bank.mjs isVignette,
   // plan 5.1): age-led or "presents / is brought / complains", at least 25 words. A USMLE-tagged item counts on any
   // exam; the pattern covers untagged bank and overlay items so case tests work beyond USMLE subjects.
@@ -174,6 +225,7 @@
   function eligible(it, ctx, type) {
     ctx = ctx || {};
     if (!it || it.id == null || !it.o || !(it.o.length >= 2) || typeof it.a !== "number") return "malformed";
+    if (it.o.length > 4 && !bestOfFive(it)) return "five-options";   // owner 2026-11-13: four options only (fourOptions trims the safe ones on load)
     if (it.flags && it.flags.length) return "flagged";
     if (ctx.hidden && ctx.hidden[it.id]) return "withdrawn";
     if (ctx.exclude && ctx.exclude[it.id]) return "excluded";
@@ -467,7 +519,7 @@
     var rec = {
       attempt_id: x.attempt_id, idempotency_key: x.idempotency_key || undefined, exam: p.id, profile_version: p.version, blueprint_id: x.blueprint ? x.blueprint.id : undefined, blueprint_version: x.blueprint ? x.blueprint.version : undefined,
       test_type: x.test_type, started_at: new Date(x.started).toISOString(), finished_at: x.finished ? new Date(x.finished).toISOString() : null, state: x.state || "submitted",
-      items: x.items.map(function (it, i) { var a = x.ans[i], o = { item_id: String(it.id), chosen: a >= 0 ? a : null, correct: a >= 0 ? a === it.a : null, ms: Math.round((x.ms && x.ms[i]) || 0), marked: !!(x.mark && x.mark[i]), changed: (x.changed && x.changed[i]) || 0, section: secOf[i] || null }, c = cleanConf(x.conf && x.conf[i]), n = (it.o && it.o.length) || 4, pr = c === "confused" ? cleanPair(x.pair && x.pair[i], n) : null; if (c) o.conf = c; if (pr) o.pair = pr; return o; }),
+      items: x.items.map(function (it, i) { var a = x.ans[i], sa = a >= 0 && it._shuf && it._shuf[a] != null ? it._shuf[a] : a, o = { item_id: String(it.id), chosen: a >= 0 ? sa : null, correct: a >= 0 ? a === it.a : null, ms: Math.round((x.ms && x.ms[i]) || 0), marked: !!(x.mark && x.mark[i]), changed: (x.changed && x.changed[i]) || 0, section: secOf[i] || null }, c = cleanConf(x.conf && x.conf[i]), n = (it.o && it.o.length) || 4, pr = c === "confused" ? cleanPair(x.pair && x.pair[i], n) : null; if (pr && it._shuf) pr = pr.map(function (v) { return it._shuf[v] != null ? it._shuf[v] : v; }); if (c) o.conf = c; if (pr) o.pair = pr; return o; }),
       score: { raw: sc.raw, max: sc.max, correct: sc.correct, incorrect: sc.incorrect, unanswered: sc.unanswered, accuracy: sc.accuracy, avg_ms: sc.avg_ms, scheme: sc.scheme },
       by_section: sc.by_section, by_subject: sc.by_subject, by_topic: sc.by_topic, by_difficulty: sc.by_difficulty,
       distribution: x.asm ? { planned: x.asm.planned, actual: x.asm.actual, deviations: x.asm.deviations.slice() } : { planned: {}, actual: {}, deviations: [] },
@@ -548,7 +600,7 @@
   /* ---------- in-progress session (saved to IndexedDB by prep-tests.js) ---------- */
   function sessPack(run, now) {
     return { v: 1, saved: now, t2: run.t2, title: run.title, mode: run.mode, i: run.i, ans: run.ans.slice(), mark: ext({}, run.mark || {}), ms: (run.ms || []).slice(), changed: (run.changed || []).slice(), conf: (run.conf || []).slice(), pair: (run.confPair || []).slice(),
-      q: run.items.map(function (it) { return [it._s, it._m || it.t, String(it.id)]; }), sc: run.sc ? JSON.parse(JSON.stringify(run.sc)) : null, t0: run.t0, limit: run.limit || 0, phase: run.phase || "" };
+      q: run.items.map(function (it) { return [it._s, it._m || it.t, String(it.id)]; }), sh: run.shufSeed || "", sc: run.sc ? JSON.parse(JSON.stringify(run.sc)) : null, t0: run.t0, limit: run.limit || 0, phase: run.phase || "" };
   }
   // sessUnpack(pack, lists) -> { items, missing } with lists { "subject|module": items }; a question no longer in its
   // module (withdrawn) is reported missing rather than dropped silently (its answer slot is kept).
@@ -565,7 +617,7 @@
 
   var API = { RANK_MIN_N: RANK_MIN_N, CLOCK_BACK_MS: CLOCK_BACK_MS, SAVE_EVERY_MS: SAVE_EVERY_MS, TYPES: TYPES,
     profiles: profiles, profileIds: profileIds, profile: profile, forTab: forTab, paceSec: paceSec, scheme: scheme, legacyMocks: legacyMocks, schemes: schemes, coreProfiles: coreProfiles, validateProfile: validateProfile, provOf: provOf, bankStatus: bankStatus,
-    rng: rng, hashStr: hashStr, istDate: istDate, normStem: normStem, isCombination: isCombination, hasImage: hasImage, isVignette: isVignette, itemStyle: itemStyle, levelOf: levelOf, eligible: eligible, readQuality: readQuality,
+    rng: rng, hashStr: hashStr, istDate: istDate, normStem: normStem, isCombination: isCombination, hasImage: hasImage, needsImage: needsImage, fourOptions: fourOptions, isVignette: isVignette, itemStyle: itemStyle, levelOf: levelOf, eligible: eligible, readQuality: readQuality,
     blueprint: blueprint, apportion: apportion, assemble: assemble, targetLevel: targetLevel,
     scNew: scNew, scLeft: scLeft, scStart: scStart, scCharge: scCharge, scResume: scResume, scClose: scClose,
     score: score, result: result, nextActions: nextActions, ownTrend: ownTrend, rankShown: rankShown, streaks: streaks, summary: summary, SUMMARY_MAX_BYTES: SUMMARY_MAX_BYTES,

@@ -1,6 +1,7 @@
 {
   "id": "pigmentary_glaucoma",
   "name": "pigmentary glaucoma",
+  "hyTerms": ["Krukenberg spindle","iris transillumination defects","radial spoke-like pattern","trabecular meshwork","Reverse pupillary block","posteriorly bowed","iridozonular chafing","myopic Caucasian men","third to fourth decade","primary open-angle glaucoma","Laser peripheral iridotomy","Pilocarpine","induced myopia","retinal detachment","Laser trabeculoplasty","post-laser pressure spike","gonioscopy","concave peripheral iris","diurnal intraocular pressure phasing","standard automated perimetry","retinal nerve fibre layer","optic disc cupping","corneal oedema","pseudoexfoliation glaucoma","prostaglandin analogue","filtration surgery","drainage device","aqueous outflow facility","glaucomatous optic neuropathy"],
   "aliases": [
     "PDS",
     "Pigmentary glaucoma",
@@ -113,6 +114,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of pigmentary glaucoma."
+    },
+    {
+      "id": "pigmentary_glaucoma-pseudoexfoliation-pigmentary-glaucoma-total-management-aao-egs",
+      "title": "Pseudoexfoliation & Pigmentary Glaucoma Total Management (AAO / EGS)",
+      "page": "/kb/pathways/pseudoexfoliation-pigmentary-glaucoma-total-management-aao-egs.html"
     }
   ],
   "tables": [
@@ -482,6 +488,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "pigmentary-glaucoma-fig1",
+      "type": "image",
+      "title": "Pigmentary glaucoma ocular pathophysiology",
+      "src": "v1/kb/media/pigmentary-glaucoma-fig1.webp",
+      "alt": "Cross section of anterior segment showing iris chafing against zonules with pigment dispersion into the trabecular meshwork, with slit lamp and gonioscopy insets.",
+      "caption": "Illustration demonstrating iris-zonule rubbing, Krukenberg spindle, transillumination defects, and trabecular pigment. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

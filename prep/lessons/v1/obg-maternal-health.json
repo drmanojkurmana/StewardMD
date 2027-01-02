@@ -3,7 +3,7 @@
  "module": "obg-maternal-health",
  "subject": "obstetrics-gynaecology",
  "title": "Maternal mortality and safe motherhood programmes",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "A **maternal death** is the death of a woman while pregnant or within 42 days of termination of pregnancy, from any cause related to or aggravated by the pregnancy or its management. Deaths from accidents or incidental causes are non-maternal. The **maternal mortality ratio** (MMR) is expressed per 100,000 live births, and it reflects the level of obstetric risk. It is a ratio rather than a rate because the numerator can include cases not in the denominator.",
@@ -66,6 +66,17 @@
       "Indirect"
      ]
     ]
+   }
+  },
+  {
+   "tx": "The uterus shows why bleeding kills mothers. A lax **atonic wall** fails to clamp down and a **retained placenta** keeps vessels open, pouring blood into the cavity. **Haemorrhage**, mostly after delivery, is the commonest direct cause of maternal death, ahead of infection and obstructed labour. Direct causes together account for about three quarters of deaths.",
+   "say": "The uterus shows why bleeding kills mothers. A lax atonic wall fails to clamp down and a retained placenta keeps vessels open, pouring blood into the cavity. Bleeding after delivery is the commonest direct cause of maternal death, ahead of infection and obstructed labour. Direct causes together account for about three quarters of deaths.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/obg-maternal-health-gen1.webp",
+    "alt": "Cutaway uterus shows a lax atonic wall with retained placenta and heavy bleeding plus a small eclampsia inset.",
+    "caption": "Atonic uterus with retained placenta causing heavy bleeding. Illustration: StewardMD original.",
+    "ar": 1.3393
    }
   },
   {
@@ -141,6 +152,47 @@
      [
       "PMMVY",
       "Conditional cash support"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Maternal death is death in pregnancy or within forty two days from pregnancy related causes, excluding accidents. Haemorrhage is the commonest direct cause, and direct causes form about seventy five percent. Janani Suraksha Yojana pays cash for institutional delivery, while PMSMA gives free checks on the ninth monthly.",
+   "say": "Maternal death is death in pregnancy or within forty two days from pregnancy related causes, excluding accidents. Haemorrhage is the commonest direct cause, and direct causes form about seventy five percent. Janani Suraksha Yojana pays cash for institutional delivery, while PMSMA gives free checks on the ninth monthly.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Maternal death window",
+      "Pregnancy or within forty two days ending"
+     ],
+     [
+      "MMR denominator",
+      "Deaths per one lakh live births"
+     ],
+     [
+      "Commonest direct cause",
+      "Haemorrhage mostly postpartum twenty to twenty five percent"
+     ],
+     [
+      "Direct cause share",
+      "About seventy five percent all deaths"
+     ],
+     [
+      "Anaemia classification",
+      "Indirect cause fifteen to twenty percent"
+     ],
+     [
+      "Comprehensive EmOC adds",
+      "Caesarean section and safe blood transfusion"
+     ],
+     [
+      "PMSMA day",
+      "Free antenatal check ninth every month"
      ]
     ]
    }

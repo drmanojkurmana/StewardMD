@@ -1,6 +1,7 @@
 {
   "id": "slipped_capital_femoral_epiphysis",
   "name": "Slipped capital femoral epiphysis",
+  "hyTerms": ["shear forces","proximal femoral physis","posteriorly and inferiorly","adolescent growth spurt","obesity","epiphyseal blood supply","avascular necrosis","femoroacetabular impingement","growth plate","overweight adolescents","pubertal growth spurt","referred knee pain","limp","obligatory external rotation","limited internal rotation","frog-lateral view","Klein's line","stable versus unstable","orthopaedic urgency","stop weight-bearing","surgical stabilisation","in-situ pinning","contralateral hip","endocrine or metabolic disorder","hypothyroidism","renal disease","SURGICAL URGENCY","immediate non-weight-bearing","Anteroposterior and frog-lateral pelvic radiographs","pre-slip","Perthes' disease","Transient synovitis","Septic arthritis","osteomyelitis","Juvenile idiopathic arthritis","Femoral neck stress fracture","apophyseal avulsion","in-situ fixation"],
   "aliases": [
     "SCFE",
     "SUFE",
@@ -106,6 +107,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of slipped capital femoral epiphysis."
+    },
+    {
+      "id": "slipped_capital_femoral_epiphysis-slipped-capital-femoral-epiphysis-scfe-total-management-posna-aaos-bscos",
+      "title": "Slipped Capital Femoral Epiphysis (SCFE) Total Management (POSNA / AAOS / BSCOS)",
+      "page": "/kb/pathways/slipped-capital-femoral-epiphysis-scfe-total-management-posna-aaos-bscos.html"
     }
   ],
   "tables": [
@@ -408,6 +414,38 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "slipped-capital-femoral-epiphysis-fig1",
+      "type": "image",
+      "title": "Slipped Capital Femoral Epiphysis Radiology",
+      "src": "v1/kb/media/slipped-capital-femoral-epiphysis-fig1.webp",
+      "alt": "Illustration of slipped capital femoral epiphysis showing acetabulum, displaced capital femoral epiphysis, widened growth plate, and Klein line.",
+      "caption": "Radiographic diagram showing femoral head epiphyseal slip with abnormal superior Klein line. Illustration: StewardMD original.",
+      "ar": 1.3333
+    },
+    {
+      "id": "slipped-capital-femoral-epiphysis-fig2",
+      "type": "image",
+      "title": "SCFE Klein Line",
+      "src": "v1/kb/media/slipped-capital-femoral-epiphysis-fig2.webp",
+      "alt": "Pelvis radiograph showing slipped epiphysis with abnormal Klein line versus normal",
+      "caption": "Radiograph showing slipped epiphysis with abnormal Klein line. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "slipped-capital-femoral-epiphysis-fig3",
+      "type": "image",
+      "title": "Slipped Capital Femoral Epiphysis Frog-Lateral Radiograph",
+      "src": "v1/kb/media/slipped-capital-femoral-epiphysis-fig3.webp",
+      "alt": "Frog-lateral hip radiograph showing a slipped capital femoral epiphysis with a hand-drawn Klein line.",
+      "caption": "Frog-lateral hip radiograph showing posteromedial slip of the capital femoral epiphysis. A thin hand-drawn Klein line along the superior femoral neck fails to intersect the epiphysis. No labels or patient text appear in the image. Image: Mikir at English Wikipedia, Public domain, Wikimedia Commons.",
+      "ar": 1.3333,
+      "licence": "Public domain",
+      "author": "Mikir at English Wikipedia",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:SCFE_FROG_B%26W.jpg"
     }
   ]
 }

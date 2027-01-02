@@ -74,7 +74,7 @@ export async function searchPackages(env, opts) {
   const seen = {};
 
   if (isCodeLike(q)) {
-    let sql = "SELECT " + PKG_COLS + " FROM " + EXACT_JOIN + " WHERE p.treatment_code = ?";
+    let sql = "SELECT " + PKG_COLS + " FROM " + EXACT_JOIN + " WHERE upper(p.treatment_code) = upper(?)";
     const binds = [q];
     if (stateId) { sql += " AND j.id = ?"; binds.push(stateId); }
     sql += " LIMIT ?"; binds.push(limit);
@@ -207,5 +207,117 @@ export async function getPackageById(env, id) {
       "SELECT url, authority, retrieved_ts, verification_status FROM sources WHERE id = ?"
     ).bind(r.source_id).first();
   }
-  return { row: r, source: source || null };
+  const icdCodes = await getPackageIcdCodes(env, r.id, r.icd_code);
+  return { row: r, source: source || null, icd_codes: icdCodes };
+}
+
+/* ---------------- package <-> ICD crosswalk (bidirectional) ----------------
+ * package_icd_codes (functions/db/govschemes_icd_crosswalk.sql) holds every
+ * applicable ICD code per package; packages.icd_code is the legacy single
+ * text column. Reads merge both and fail safe to the legacy column when the
+ * crosswalk table has not been migrated yet. Only source-published codes are
+ * populated automatically — unmapped packages stay unmapped until a reviewed
+ * name -> ICD mapping exists; nothing here guesses a diagnosis code. */
+
+// Split a legacy icd_code field ("E11.9, I10", "E11.9; I10", "-") into clean
+// upper-case codes, placeholders dropped, duplicates removed, order kept.
+export function splitIcdCodes(raw) {
+  const parts = String(raw || "").split(/[,;/\s]+/);
+  const out = [], seen = {};
+  for (const part of parts) {
+    const code = part.trim().toUpperCase();
+    if (code.length < 2) continue;
+    if (code === "-" || code === "--" || code === "NA" || code === "N/A" ||
+        code === "NULL" || code === "XXX") continue;
+    if (!seen[code]) { seen[code] = 1; out.push(code); }
+  }
+  return out;
+}
+
+// system filter: '' (any), 'ICD-10', 'ICD-11', 'source' - anything else is no filter.
+export function normIcdSystem(s) {
+  const v = String(s || "").trim().toUpperCase();
+  if (v === "ICD-10" || v === "ICD10") return "ICD-10";
+  if (v === "ICD-11" || v === "ICD11") return "ICD-11";
+  if (v === "SOURCE") return "source";
+  return "";
+}
+
+function icdSystemFor(code) {
+  return /^[A-Z]/.test(code) ? "ICD-10" : "source";
+}
+
+// All ICD codes for one package: crosswalk rows first, then any legacy
+// icd_code values not yet migrated. Returns [{icd_system, icd_code, source,
+// confidence}]. Never throws - a missing crosswalk table degrades to legacy.
+export async function getPackageIcdCodes(env, packageId, legacyRaw) {
+  const out = [], seen = {};
+  function add(system, code, source, confidence) {
+    const key = system + "|" + code;
+    if (seen[key]) return;
+    seen[key] = 1;
+    out.push({ icd_system: system, icd_code: code, source: source, confidence: confidence });
+  }
+  if (hasDb(env) && packageId) {
+    try {
+      const rows = await runRows(env,
+        "SELECT icd_system, icd_code, source, confidence FROM package_icd_codes WHERE package_id = ? ORDER BY icd_system, icd_code",
+        [packageId]);
+      for (const r of rows) add(r.icd_system, r.icd_code, r.source, r.confidence);
+    } catch (e) { /* crosswalk not migrated yet - legacy column below still answers */ }
+  }
+  for (const code of splitIcdCodes(legacyRaw)) {
+    add(icdSystemFor(code), code, "source_published", "published");
+  }
+  return out;
+}
+
+// Reverse lookup: scheme packages applicable to an ICD code. Match rule
+// (documented, deliberate): the exact code, plus its children - codes that
+// start with "<code>." (E11 matches E11 and E11.9, not E110 or E12).
+// Crosswalk hits first, then legacy icd_code hits not yet migrated, deduped
+// by package_id. Each row carries matched_icd_code / matched_icd_system.
+export async function searchPackagesByIcd(env, opts) {
+  opts = opts || {};
+  if (!hasDb(env)) return [];
+  const code = String(opts.code || "").trim().toUpperCase();
+  if (code.length < 2) return [];
+  const system = normIcdSystem(opts.system);
+  const limit = clampLimit(opts.limit);
+  const rows = [], seen = {};
+
+  try {
+    let sql = "SELECT " + PKG_COLS + ", x.icd_code AS matched_icd_code, x.icd_system AS matched_icd_system FROM " +
+      "package_icd_codes x JOIN packages p ON p.id = x.package_id " +
+      "JOIN scheme_versions sv ON sv.id = p.scheme_version_id " +
+      "JOIN schemes s ON s.id = sv.scheme_id JOIN jurisdictions j ON j.id = s.jurisdiction_id " +
+      "WHERE (upper(x.icd_code) = upper(?) OR upper(x.icd_code) LIKE upper(?) || '.%')";
+    const binds = [code, code];
+    if (system) { sql += " AND x.icd_system = ?"; binds.push(system); }
+    sql += " ORDER BY j.name, p.treatment_name LIMIT ?";
+    binds.push(limit);
+    for (const r of await runRows(env, sql, binds)) {
+      if (!seen[r.package_id]) { seen[r.package_id] = 1; rows.push(r); }
+    }
+  } catch (e) { /* crosswalk not migrated yet - legacy query below still answers */ }
+
+  if (rows.length < limit) {
+    let sql = "SELECT " + PKG_COLS + ", upper(trim(p.icd_code)) AS matched_icd_code FROM " + EXACT_JOIN +
+      " WHERE (upper(trim(p.icd_code)) = upper(?) OR upper(trim(p.icd_code)) LIKE upper(?) || '.%' " +
+      "OR upper(p.icd_code) LIKE '%,' || upper(?) OR upper(p.icd_code) LIKE '%, ' || upper(?) " +
+      "OR upper(p.icd_code) LIKE '%;' || upper(?) OR upper(p.icd_code) LIKE '%; ' || upper(?))";
+    const binds = [code, code, code, code, code, code];
+    sql += " ORDER BY j.name, p.treatment_name LIMIT ?";
+    binds.push(limit);
+    for (const r of await runRows(env, sql, binds)) {
+      if (!seen[r.package_id]) {
+        seen[r.package_id] = 1;
+        r.matched_icd_system = icdSystemFor(code);
+        rows.push(r);
+        if (rows.length >= limit) break;
+      }
+    }
+  }
+
+  return rows.slice(0, limit);
 }

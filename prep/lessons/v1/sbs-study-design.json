@@ -3,7 +3,7 @@
  "module": "sbs-study-design",
  "subject": "ss-biostatistics",
  "title": "Study designs and epidemiological measures",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "Study design choice depends on the question. A **cohort study** starts with exposed and unexposed groups and follows them forward, so incidence and relative risk can be measured directly. A **case-control study** starts with diseased and control subjects and looks back at exposure, suiting rare diseases and long latency. It yields an **odds ratio**. A **cross-sectional study** captures a snapshot and measures prevalence, not incidence.",
@@ -106,6 +106,62 @@
       "b",
       "c",
       "keep in arm"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "The flowchart splits one randomised cohort into **intention to treat** analysis, which keeps crossovers, non adherers and dropouts in their original arms, and per protocol analysis, which excludes them. Keeping everyone preserves **randomisation** and **prognostic balance**, so the result measures real world effectiveness. Excluding them breaks randomisation and reintroduces selection bias.",
+   "say": "Follow the diagram from randomisation downward. On the left, every participant stays in the assigned arm even after crossing over, stopping the drug, or dropping out, so the groups stay balanced. That is why trial questions call it the standard primary analysis. On the right, removing those people breaks the balance and can bias the result, so it stays supportive.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/sbs-study-design-gen1.webp",
+    "alt": "Flowchart compares intention to treat analysis preserving randomisation with per protocol analysis excluding non adherers and dropouts.",
+    "caption": "Flowchart contrasting intention to treat analysis with per protocol analysis for trial dropouts, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: A **cohort** starts with exposure and follows forward, so it measures incidence and relative risk. A **case-control** starts with disease and looks back, suiting rare outcomes, and yields an odds ratio. A cross-sectional study measures prevalence, not incidence. Random allocation in a trial spreads confounders across arms. Ecological studies risk the ecological fallacy. Relative risk is exposed incidence divided by unexposed incidence. Intention-to-treat keeps dropouts in the randomised arm. Recall bias is extra memory of exposure among cases.",
+   "say": "High-yield for the exam: A cohort starts with exposure and follows forward, so it measures incidence and relative risk. A case-control starts with disease and looks back, suiting rare outcomes, and yields an odds ratio. A cross-sectional study measures prevalence, not incidence. Random allocation in a trial spreads confounders across arms. Ecological studies risk the ecological fallacy. Relative risk is exposed incidence divided by unexposed incidence. Intention-to-treat keeps dropouts in the randomised arm. Recall bias is extra memory of exposure among cases.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Cohort",
+      "Starts with exposure, measures incidence"
+     ],
+     [
+      "Case-control",
+      "Starts with disease, yields odds ratio"
+     ],
+     [
+      "Cross-sectional",
+      "Snapshot of prevalence, not incidence"
+     ],
+     [
+      "Randomised trial",
+      "Allocation balances known confounders"
+     ],
+     [
+      "Ecological fallacy",
+      "Group findings misapplied to people"
+     ],
+     [
+      "Relative risk",
+      "Exposed incidence over unexposed incidence"
+     ],
+     [
+      "Attributable risk",
+      "Exposed incidence minus unexposed incidence"
+     ],
+     [
+      "Intention-to-treat",
+      "Dropouts stay in the assigned arm"
      ]
     ]
    }

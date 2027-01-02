@@ -1,6 +1,7 @@
 {
   "id": "adnfle",
   "name": "Autosomal dominant sleep-related hypermotor epilepsy",
+  "hyTerms": ["sleep-related hypermotor epilepsy","gain-of-function variants","neuronal nicotinic acetylcholine receptor","CHRNA4","CHRNB2","CHRNA2","KCNT1","DEPDC5","GATOR1","mTOR pathway","frontal-lobe circuits","non-REM sleep","brief, stereotyped hypermotor events","parasomnia","Video-EEG","polysomnography","REM behaviour disorder","focal cortical dysplasia","carbamazepine","oxcarbazepine","quinidine","sleep deprivation","seizure diary","autosomal dominant inheritance","cortical dysplasia","sleep terrors","sleepwalking","Nocturnal panic attacks","confusional arousals"],
   "aliases": [
     "ADSHE",
     "autosomal dominant nocturnal frontal lobe epilepsy",
@@ -485,6 +486,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "adnfle-fig1",
+      "type": "image",
+      "title": "Hypermotor Epilepsy Neural Mechanism",
+      "src": "v1/kb/media/adnfle-fig1.webp",
+      "alt": "Illustration of the human brain showing frontal lobe and orbitofrontal focus with thalamocortical pathways, alongside an inset of nicotinic acetylcholine receptor hyperexcitability.",
+      "caption": "Brain diagram and receptor inset illustrating frontal epileptic focus and acetylcholine channel dysfunction. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

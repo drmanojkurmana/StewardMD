@@ -68,7 +68,17 @@
   // are RE-ENCODED through a canvas (downscaled to <=1024px), which STRIPS EXIF/GPS/timestamp metadata
   // before the image leaves the device (de-identification - AI-safety I2). In node/tests (no DOM) a
   // string passes through unchanged.
+  // FASTUP 3.6: a Blob or data URL is done off the main thread (img-worker.js via SMD_IMG.fast, same steps: 1024 px,
+  // JPEG 0.9, no white ground); an <img>, node/tests, or a worker failure take the code below.
   function toDataURL(image) {
+    var IM = (typeof window !== "undefined") ? window.SMD_IMG : null;
+    if (IM && IM.fastOn && IM.fastOn() && (typeof image === "string" || (typeof Blob !== "undefined" && image instanceof Blob))) {
+      return IM.fast(image, { maxEdge: 1024, quality: 0.9, white: false, smooth: typeof image === "string" ? "medium" : "" })
+        .then(function (r) { return r.dataUrl; }, function () { return toDataURLMain(image); });
+    }
+    return toDataURLMain(image);
+  }
+  function toDataURLMain(image) {
     var MAX = 1024;
     // encode(src): draw an ImageBitmap or <img> to a downscaled canvas + JPEG re-encode (strips EXIF/GPS).
     function encode(src) {

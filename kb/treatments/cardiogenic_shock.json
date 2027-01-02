@@ -13,10 +13,10 @@
       "line": "management",
       "regimenLabel": "Vasopressor + inotrope, cautious diuresis; treat the cause",
       "steps": [
-        "ICU; treat the cause — urgent revascularisation for ischaemic cause.",
+        "ICU; treat the cause: urgent revascularisation for ischaemic cause.",
         "Inotrope/vasopressor (e.g. noradrenaline ± dobutamine) titrated to perfusion.",
         "Cautious diuresis/fluid guided by filling status; treat arrhythmia.",
-        "Consider mechanical support (IABP/Impella/ECMO) in selected cases.",
+        "Mechanical support only in selected cases: a microaxial flow pump improved survival in STEMI-related shock (DanGer Shock), while routine VA-ECMO (ECLS-SHOCK) and routine IABP give no survival benefit; culprit-lesion-only PCI is preferred in multivessel disease.",
         "Invasive monitoring; serial lactate, urine output."
       ],
       "drugRefs": [
@@ -48,16 +48,18 @@
       "evidence": {
         "source": "Harrison 22e · ESC",
         "refs": [
-          "Harrison's Principles of Internal Medicine, 22e — Cardiogenic Shock and Pulmonary Edema",
+          "Harrison's Principles of Internal Medicine, 22e: Cardiogenic Shock and Pulmonary Edema",
           "2021 ESC Guidelines for the Diagnosis and Treatment of Acute and Chronic Heart Failure",
-          "2023 ESC Guidelines for the Management of Acute Coronary Syndromes"
+          "2023 ESC Guidelines for the Management of Acute Coronary Syndromes",
+          "Moller JE, Engstrom T, Jensen LO, et al. Microaxial flow pump or standard care in infarct-related cardiogenic shock (DanGer Shock). N Engl J Med 2024;390:1382-1393",
+          "Thiele H, Zeymer U, Akin I, et al. Extracorporeal life support in infarct-related cardiogenic shock (ECLS-SHOCK). N Engl J Med 2023;389:1286-1297"
         ]
       }
     }
   ],
   "decision": {
     "status": "red",
-    "label": "ICU — vasopressor/inotrope + treat cause"
+    "label": "ICU: vasopressor/inotrope + treat cause"
   },
   "antibioticRelevant": false,
   "confirm": "Hypotension with hypoperfusion despite adequate filling, due to pump failure (often after large MI). Raised lactate, low cardiac output, congestion.",

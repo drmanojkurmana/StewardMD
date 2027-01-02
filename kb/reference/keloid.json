@@ -1,6 +1,7 @@
 {
   "id": "keloid",
   "name": "Keloid",
+  "hyTerms": ["extends beyond the boundaries","hypertrophic scar","thick, hyalinised collagen bundles","transforming growth factor-beta","fibroblasts remain persistently activated","earlobes","presternal chest","wound tension","Intralesional corticosteroid injection","Silicone gel sheeting","pressure therapy","5-fluorouracil","cryotherapy","Pulsed-dye laser","dermatofibrosarcoma protuberans","Dermatofibroma","acne keloidalis nuchae","occipital scalp","high recurrence rate","adjuvant corticosteroid","radiotherapy","itch and pain","ear piercing","darker skin phototypes","mechanotransduction","collagen synthesis","Photographic documentation"],
   "aliases": [
     "keloid scar",
     "keloidal scar"
@@ -102,6 +103,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of keloid."
+    },
+    {
+      "id": "keloid-keloid-hypertrophic-scar-total-management-international-scar-advisory-aad-iadvl",
+      "title": "Keloid & Hypertrophic Scar Total Management (International Scar Advisory / AAD / IADVL)",
+      "page": "/kb/pathways/keloid-hypertrophic-scar-total-management-international-scar-advisory-aad-iadvl.html"
     }
   ],
   "tables": [
@@ -471,6 +477,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "keloid-fig1",
+      "type": "image",
+      "title": "Earlobe Keloid With Comparison Table",
+      "src": "v1/kb/media/keloid-fig1.webp",
+      "alt": "Close photo of earlobe keloid nodule with inset tables comparing keloid versus hypertrophic scar and listing management.",
+      "caption": "Earlobe nodule photo with tables comparing keloid, hypertrophic scar and management. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

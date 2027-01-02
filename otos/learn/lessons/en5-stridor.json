@@ -1,0 +1,240 @@
+{
+  "id": "en5-stridor",
+  "unit": "en5",
+  "level": "mbbs",
+  "minutes": 7,
+  "review": {
+    "status": "ai_drafted",
+    "verify": [
+      "Phase of stridor (inspiratory supraglottic/glottic, biphasic subglottic/upper tracheal, expiratory lower tracheal/bronchial) matches surgx/protocols/ent-stridor-airway.json",
+      "Croup therapy: oral dexamethasone for all severities, nebulised adrenaline as temporising measure in moderate/severe (Cochrane 2023 PMID 36626194, Cochrane 2013 PMID 24114291)",
+      "Epiglottitis: never examine throat with tongue depressor or distress child (docs/otos/rules-scope.md S19; surgx/protocols/ent-stridor-airway.json)"
+    ]
+  },
+  "competencies": ["EN2.10", "EN4.43"],
+  "title": {
+    "en": "Stridor and acute upper airway obstruction",
+    "hi": "स्ट्राइडर (stridor) और तीव्र ऊपरी वायुमार्ग रुकावट"
+  },
+  "idea": {
+    "en": "[[stridor]] is a noisy signal of a narrowed airway. First ask how much time you have, call senior airway help, keep the patient calm and upright, and never examine the throat of a child with suspected epiglottitis.",
+    "hi": "[[stridor]] सँकरे वायुमार्ग का शोर वाला संकेत है। पहले तय करें कि कितना समय बचा है, वरिष्ठ एयरवे मदद बुलाएँ, मरीज़ को शांत और सीधा बैठा रखें, और एपिग्लॉटाइटिस की आशंका वाले बच्चे के गले की जाँच कभी न करें।"
+  },
+  "see": {
+    "img": "learn/media/en5-stridor.webp",
+    "w": 960,
+    "h": 717,
+    "alt": {
+      "en": "Paired paediatric neck radiographs: the AP view on the left shows smooth tapered subglottic narrowing resembling a steeple (viral croup), and the lateral view on the right shows a swollen rounded epiglottis resembling a thumbprint (acute epiglottitis).",
+      "hi": "बच्चों की गर्दन के दो एक्स-रे: बाएँ AP दृश्य में सबग्लॉटिक हिस्से का नुकीला सँकरापन (स्टीपल साइन, वायरल क्रूप) दिख रहा है, और दाएँ लेटरल दृश्य में सूजा हुआ गोल एपिग्लॉटिस (थम्बप्रिंट साइन, एक्यूट एपिग्लॉटाइटिस) दिख रहा है।"
+    },
+    "caption": {
+      "en": "Classic radiograph signs: steeple sign of subglottic narrowing in viral croup (A) versus thumbprint sign of a swollen epiglottis in epiglottitis (B). Do not delay airway care for X-rays.",
+      "hi": "क्लासिक एक्स-रे संकेत: वायरल क्रूप में स्टीपल साइन (A) बनाम एपिग्लॉटाइटिस में थम्बप्रिंट साइन (B)। एक्स-रे के लिए एयरवे इलाज कभी न रोकें।"
+    },
+    "credit": "StewardMD original",
+    "hotspots": [
+      {
+        "x": 0.25,
+        "y": 0.44,
+        "label": {
+          "en": "Steeple sign (croup)",
+          "hi": "स्टीपल साइन (steeple sign)"
+        },
+        "note": {
+          "en": "Smooth symmetric narrowing of the subglottic trachea on AP film. Croup is a clinical diagnosis; imaging is only for atypical cases.",
+          "hi": "AP एक्स-रे पर सबग्लॉटिक ट्रेकिया का एक जैसा नुकीला सँकरापन। क्रूप का निदान नैदानिक होता है; एक्स-रे केवल असामान्य मामलों में लेते हैं।"
+        }
+      },
+      {
+        "x": 0.25,
+        "y": 0.38,
+        "label": {
+          "en": "Subglottic zone",
+          "hi": "सबग्लॉटिक क्षेत्र (subglottic zone)"
+        },
+        "note": {
+          "en": "Narrowest part of a child's airway inside the rigid cricoid ring, so small oedema rapidly raises resistance.",
+          "hi": "कठोर क्रिकॉइड छल्ले के भीतर बच्चे के वायुमार्ग का सबसे सँकरा हिस्सा, इसलिए थोड़ी सूजन भी हवा का प्रतिरोध तेज़ी से बढ़ाती है।"
+        }
+      },
+      {
+        "x": 0.7,
+        "y": 0.44,
+        "label": {
+          "en": "Thumbprint sign (epiglottitis)",
+          "hi": "थम्बप्रिंट साइन (thumbprint sign)"
+        },
+        "note": {
+          "en": "Markedly swollen epiglottis on lateral film. Never distress the child or send them unaccompanied to X-ray.",
+          "hi": "लेटरल एक्स-रे पर अत्यधिक सूजा हुआ एपिग्लॉटिस। बच्चे को परेशान न करें और अकेले एक्स-रे में कभी न भेजें।"
+        }
+      }
+    ]
+  },
+  "why": {
+    "steps": [
+      {
+        "en": "Match the phase of [[stridor]] to the level: inspiratory points to the supraglottis or glottis, biphasic to the subglottis or upper trachea, and expiratory wheeze or stridor to the lower trachea or bronchi.",
+        "hi": "[[stridor]] के चरण को स्तर से मिलाएँ: अंदर साँस लेते समय (inspiratory) सुप्राग्लॉटिस या ग्लॉटिस, दोनों चरणों में (biphasic) सबग्लॉटिस या ऊपरी ट्रेकिया, और छोड़ते समय (expiratory) निचली ट्रेकिया या ब्रोंकाई।"
+      },
+      {
+        "en": "Red flags mean critical narrowing: stridor at rest, drooling, muffled voice, inability to swallow saliva, tripod posture, accessory muscle use, agitation, or sudden quietening and drowsiness. A quieter stridor in a tiring patient means impending arrest, not improvement.",
+        "hi": "चेतावनी लक्षण गंभीर रुकावट बताते हैं: आराम पर स्ट्राइडर, लार टपकना, दबी आवाज़, थूक न निगल पाना, आगे झुककर बैठना (tripod posture), सहायक मांसपेशियों का उपयोग, बेचैनी, या अचानक शांत व सुस्त होना। थकते मरीज़ में आवाज़ धीमी होना सुधार नहीं, बिगड़ने का संकेत है।"
+      },
+      {
+        "en": "Falling SpO2 is a late sign in upper airway obstruction. Do not wait for desaturation before calling senior ENT and senior anaesthesia, and declare the airway emergency clearly.",
+        "hi": "ऊपरी वायुमार्ग रुकावट में गिरता SpO2 देर से आने वाला संकेत है। ऑक्सीजन गिरने का इंतज़ार न करें; तुरंत वरिष्ठ ENT और वरिष्ठ एनेस्थेटिस्ट को बुलाएँ और एयरवे आपातकाल साफ़ शब्दों में बताएँ।"
+      },
+      {
+        "en": "In children, laryngomalacia is the commonest cause of chronic inspiratory stridor starting in infancy (worse when supine or feeding, improves with age). Croup (viral laryngotracheobronchitis) presents with a barking cough and hoarse voice after a cold.",
+        "hi": "बच्चों में लैरिंजोमैलेशिया शैशवावस्था में शुरू होने वाले पुराने स्ट्राइडर का सबसे आम कारण है (पीठ के बल लेटने या दूध पीते समय बढ़ता है, उम्र के साथ सुधरता है)। क्रूप में जुकाम के बाद कुत्ते की भौंक जैसी खाँसी और बैठी आवाज़ होती है।"
+      },
+      {
+        "en": "Treat croup with a single dose of oral dexamethasone for all severities. Add nebulised adrenaline as a short-acting bridge in moderate or severe croup, and observe afterwards because rebound narrowing can occur.",
+        "hi": "क्रूप की सभी गंभीरताओं में ओरल डेक्सामेथासोन की एक खुराक दें। मध्यम या गंभीर क्रूप में नेबुलाइज़्ड एड्रेनालाईन अल्पकालिक राहत के लिए दें और असर उतरने के डर से बाद में निगरानी रखें।"
+      },
+      {
+        "en": "Acute epiglottitis (supraglottitis) causes high fever, toxic look, drooling, muffled voice and tripod posture without a barking cough. Do NOT place a tongue depressor in a child's mouth, do NOT do clinic laryngoscopy, and do NOT lay them flat; secure the airway in theatre with senior staff.",
+        "hi": "एक्यूट एपिग्लॉटाइटिस (सुप्राग्लॉटाइटिस) में तेज़ बुखार, गंभीर हालत, लार टपकना, दबी आवाज़ और आगे झुककर बैठना होता है (भौंक जैसी खाँसी नहीं)। बच्चे के मुँह में टंग डिप्रेसर न डालें, क्लिनिक में लैरिंजोस्कोपी न करें और सीधा न लिटाएँ; वरिष्ठ टीम के साथ ऑपरेशन थिएटर में वायुमार्ग सुरक्षित करें।"
+      },
+      {
+        "en": "Always keep a suspected inhaled foreign body in mind after a choking episode in a toddler. Even with a normal chest X-ray, a clear choking history needs rigid bronchoscopy.",
+        "hi": "छोटे बच्चे में गले में कुछ अटकने (choking) के इतिहास पर हमेशा श्वासनली में बाहरी वस्तु (foreign body) का संदेह रखें। छाती का एक्स-रे सामान्य होने पर भी स्पष्ट इतिहास में रिजिड ब्रोंकोस्कोपी ज़रूरी है।"
+      }
+    ],
+    "analogy": {
+      "en": "Stridor is the whistle of wind squeezing through a gap in a closing door. When the door stops whistling because nobody has the strength to push air through it, silence is an emergency.",
+      "hi": "स्ट्राइडर बंद होते दरवाज़े की झिरी से निकलती हवा की सीटी है। जब थकान के कारण हवा खींचने की ताक़त न रहे और सीटी बंद हो जाए, तो वह खामोशी आपातकाल है।"
+    }
+  },
+  "spot": [
+    {
+      "en": "An exhausted, drowsy child whose loud stridor suddenly softens is close to respiratory arrest, not getting better.",
+      "hi": "जिस थके और सुस्त बच्चे का तेज़ स्ट्राइडर अचानक धीमा हो जाए, वह ठीक नहीं हो रहा बल्कि श्वसन रुकने के क़रीब है।"
+    },
+    {
+      "en": "A child with suspected epiglottitis sitting calmly in a parent's lap with high-flow oxygen is far safer than one held down for blood tests or X-ray.",
+      "hi": "एपिग्लॉटाइटिस की आशंका वाले बच्चे को माता-पिता की गोद में शांत बैठाकर ऑक्सीजन देना, खून जाँच या एक्स-रे के लिए जबरन लिटाने से कहीं अधिक सुरक्षित है।"
+    },
+    {
+      "en": "Biphasic stridor signals fixed or tight narrowing near the cricoid or upper trachea (such as severe croup, subglottic stenosis or tracheal foreign body).",
+      "hi": "दोनों चरणों का (biphasic) स्ट्राइडर क्रिकॉइड या ऊपरी ट्रेकिया के पास सख़्त रुकावट (गंभीर क्रूप, सबग्लॉटिक स्टेनोसिस या बाहरी वस्तु) दर्शाता है।"
+    }
+  ],
+  "todo": [
+    {
+      "en": "Practise listening for inspiratory, biphasic and expiratory noises and write the level of airway narrowing beside your note.",
+      "hi": "अंदर, दोनों चरणों और बाहर की साँस की आवाज़ों में अंतर सुनने का अभ्यास करें और नोट में रुकावट का संभावित स्तर लिखें।"
+    },
+    {
+      "en": "Locate the difficult-airway trolley and front-of-neck access kit on your ward or emergency bay before your next shift.",
+      "hi": "अपनी अगली ड्यूटी से पहले वार्ड या इमरजेंसी में डिफ़िकल्ट एयरवे ट्रॉली और फ्रंट-ऑफ़-नेक किट की जगह देख लें।"
+    }
+  ],
+  "remember": {
+    "en": "Inspiratory = supraglottic/glottic, biphasic = subglottic/upper tracheal; never wait for low SpO2; never inspect the throat of a child with suspected epiglottitis; treat croup with dexamethasone.",
+    "hi": "इंस्पिरेटरी = सुप्राग्लॉटिक/ग्लॉटिक, बाइफ़ेज़िक = सबग्लॉटिक/ऊपरी ट्रेकिया; कम SpO2 का इंतज़ार न करें; एपिग्लॉटाइटिस के बच्चे का गला न जाँचें; क्रूप में डेक्सामेथासोन दें।"
+  },
+  "check": [
+    {
+      "q": {
+        "en": "A 3-year-old has high fever, drooling, muffled voice and sits leaning forward with inspiratory stridor. What must you do first?",
+        "hi": "3 वर्षीय बच्चे को तेज़ बुखार, लार टपकना, दबी आवाज़ और आगे झुककर बैठने के साथ स्ट्राइडर है। पहले क्या करना चाहिए?"
+      },
+      "o": [
+        {
+          "en": "Inspect throat with depressor",
+          "hi": "टंग डिप्रेसर से गला देखें"
+        },
+        {
+          "en": "Send child alone for X-ray",
+          "hi": "बच्चे को एक्स-रे में भेजें"
+        },
+        {
+          "en": "Keep calm; call senior team",
+          "hi": "शांत रखें; वरिष्ठ टीम बुलाएँ"
+        },
+        {
+          "en": "Lay flat and insert IV line",
+          "hi": "सीधा लिटाकर IV लाइन लगाएँ"
+        }
+      ],
+      "a": 2,
+      "why": {
+        "en": "Suspected acute epiglottitis is an immediate airway emergency: keep the child upright and calm and summon senior ENT and paediatric anaesthesia to secure the airway in theatre. Using a tongue depressor or laying the child flat can trigger instant complete obstruction.",
+        "hi": "एक्यूट एपिग्लॉटाइटिस तुरंत एयरवे आपातकाल है: बच्चे को शांत व सीधा रखकर वरिष्ठ ENT व बाल एनेस्थेटिस्ट बुलाएँ। टंग डिप्रेसर लगाना या सीधा लिटाना अचानक पूरा वायुमार्ग बंद कर सकता है।"
+      }
+    },
+    {
+      "q": {
+        "en": "Biphasic stridor points most strongly to narrowing at which airway level?",
+        "hi": "बाइफ़ेज़िक स्ट्राइडर किस वायुमार्ग स्तर पर रुकावट दर्शाता है?"
+      },
+      "o": [
+        {
+          "en": "Nasopharynx or adenoids",
+          "hi": "नैसोफ़ैरिंक्स या एडिनॉइड"
+        },
+        {
+          "en": "Supraglottic epiglottis",
+          "hi": "सुप्राग्लॉटिक एपिग्लॉटिस"
+        },
+        {
+          "en": "Subglottis or upper trachea",
+          "hi": "सबग्लॉटिस या ऊपरी ट्रेकिया"
+        },
+        {
+          "en": "Small peripheral bronchioles",
+          "hi": "छोटी परिधीय ब्रोंकिओल्स"
+        }
+      ],
+      "a": 2,
+      "why": {
+        "en": "A fixed narrowing in the subglottis or upper trachea produces noise on both inspiration and expiration. Supraglottic lesions typically cause inspiratory stridor alone.",
+        "hi": "सबग्लॉटिस या ऊपरी ट्रेकिया की सख़्त रुकावट अंदर और बाहर दोनों साँसों में आवाज़ करती है। सुप्राग्लॉटिक रुकावट आमतौर पर केवल अंदर साँस लेते समय स्ट्राइडर करती है।"
+      }
+    },
+    {
+      "q": {
+        "en": "A child with moderate croup improves quickly after nebulised adrenaline. What is the right next step?",
+        "hi": "मध्यम क्रूप वाला बच्चा नेबुलाइज़्ड एड्रेनालाईन के बाद जल्दी सुधर जाता है। अगला सही कदम क्या है?"
+      },
+      "o": [
+        {
+          "en": "Discharge straight home now",
+          "hi": "अभी तुरंत घर भेज दें"
+        },
+        {
+          "en": "Observe for rebound symptoms",
+          "hi": "दोबारा लक्षण के लिए निगरानी"
+        },
+        {
+          "en": "Give high-dose IV antibiotics",
+          "hi": "तेज़ खुराक IV एंटीबायोटिक"
+        },
+        {
+          "en": "Plan urgent rigid bronchoscopy",
+          "hi": "तुरंत रिजिड ब्रोंकोस्कोपी करें"
+        }
+      ],
+      "a": 1,
+      "why": {
+        "en": "Nebulised adrenaline is short-acting and buys time while dexamethasone works; observe the child afterwards so rebound narrowing is not missed at home. Sending the child straight home risks sudden return of stridor.",
+        "hi": "नेबुलाइज़्ड एड्रेनालाईन का असर कम समय रहता है और यह डेक्सामेथासोन के असर करने तक समय देता है; इसलिए निगरानी ज़रूरी है। तुरंत घर भेजने पर घर पर दोबारा स्ट्राइडर लौट सकता है।"
+      }
+    }
+  ],
+  "test": {
+    "mcqTopic": "airway-tracheostomy"
+  },
+  "glossary": [
+    "stridor"
+  ],
+  "sources": [
+    "StewardMD protocol surgx/protocols/ent-stridor-airway.json (NTSP 2012, DAS 2015, DAS ATI 2020).",
+    "Cochrane Review: Glucocorticoids for croup in children, 2023 (https://pubmed.ncbi.nlm.nih.gov/36626194/).",
+    "Cochrane Review: Nebulized epinephrine for croup in children, 2013 (https://pubmed.ncbi.nlm.nih.gov/24114291/).",
+    "StewardMD endoscopy rules docs/otos/rules-scope.md (S16, S19)."
+  ]
+}

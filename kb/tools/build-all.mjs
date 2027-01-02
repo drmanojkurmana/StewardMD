@@ -79,11 +79,13 @@ const tx = join(DUMP_DIR, 'engine-tx.json');
 const haveDump = existsSync(dump) && existsSync(assoc);
 const haveTx = existsSync(tx) && existsSync(dump);
 
+const haveClinicalOut = existsSync(join(ROOT, 'kb', 'dist', 'kb.clinical.js'));
+
 step('build kb.core', 'build-kb-core.mjs', [dump, assoc, VERSION], {
   reason: SKIP_CORE ? '--skip-core' : !haveDump ? `no engine dump in ${DUMP_DIR}` : '',
 });
-step('build kb.clinical', 'build-kb-clinical.mjs', [tx, dump, VERSION], {
-  reason: SKIP_CORE ? '--skip-core' : !haveTx ? `no engine tx/dump in ${DUMP_DIR}` : '',
+step('build kb.clinical', 'build-kb-clinical.mjs', haveTx ? [tx, dump, VERSION] : ['--from-kb', VERSION], {
+  reason: SKIP_CORE ? '--skip-core' : (!haveTx && !haveClinicalOut) ? `no engine tx/dump in ${DUMP_DIR}` : '',
 });
 
 // 3. Source-JSON-derived artifacts (always runnable).

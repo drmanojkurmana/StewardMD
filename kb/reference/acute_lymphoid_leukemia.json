@@ -1,6 +1,7 @@
 {
   "id": "acute_lymphoid_leukemia",
   "name": "Acute Lymphoid Leukemia",
+  "hyTerms": ["T-ALL","tumor lysis syndrome","MRD","L3 morphology","mature B-ALL","Ph-like ALL","BCR-ABL1","ETP-ALL","t(9;22)","t(4;11)","t(1;19)","intrathecal chemotherapy","cranial irradiation","imatinib","dasatinib","blinatumomab","inotuzumab ozogamicin","CAR-T cells","Allogeneic haematopoietic stem cell transplantation","rasburicase","allopurinol","mixed-phenotype acute leukemia"],
   "system": "Hematologic/Oncologic",
   "class": "non_infective",
   "chapter": 111,
@@ -76,14 +77,17 @@
       "Harrison 22e p.844",
       "Harrison 22e p.845",
       "Harrison 22e p.846",
-      "Harrison 22e p.847"
+      "Harrison 22e p.847",
+      "FDA approval of blinatumomab consolidation, Jun 2024 (E1910, Litzow et al, NEJM 2024)",
+      "FDA approval of ponatinib with chemotherapy for new Ph-positive ALL, Mar 2024 (PhALLCON)",
+      "FDA approval of obecabtagene autoleucel, Nov 2024"
     ],
     "crossLinks": [],
     "management": [
       "Multi-agent induction, consolidation, and maintenance chemotherapy as the backbone of treatment",
       "Central-nervous-system-directed prophylaxis with intrathecal chemotherapy, and cranial irradiation in selected cases, given the CNS sanctuary site",
-      "Addition of a BCR-ABL1 tyrosine kinase inhibitor such as imatinib or dasatinib for Philadelphia-chromosome-positive disease",
-      "Immunotherapy with blinatumomab, inotuzumab ozogamicin, or CAR-T cells for relapsed or refractory disease",
+      "Addition of a BCR-ABL1 tyrosine kinase inhibitor (imatinib, dasatinib or ponatinib) for Philadelphia-chromosome-positive disease, increasingly with blinatumomab in reduced-chemotherapy or chemotherapy-free regimens",
+      "Blinatumomab added to frontline consolidation for CD19-positive Ph-negative B-ALL regardless of MRD status, and blinatumomab, inotuzumab ozogamicin, or CD19 CAR-T cells (brexucabtagene autoleucel or obecabtagene autoleucel in adults, tisagenlecleucel up to age 25) for relapsed or refractory disease",
       "Allogeneic haematopoietic stem cell transplantation for high-risk or measurable-residual-disease-positive patients",
       "Tumour lysis syndrome prophylaxis with hydration and allopurinol or rasburicase, plus transfusion and antimicrobial support during cytopenias",
       "Serial measurable residual disease monitoring to guide risk stratification and treatment intensity",
@@ -121,6 +125,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of acute lymphoid leukemia."
+    },
+    {
+      "id": "acute_lymphoid_leukemia-acute-lymphoblastic-leukemia-all-total-management",
+      "title": "Acute Lymphoblastic Leukemia (ALL) Total Management",
+      "page": "/kb/pathways/acute-lymphoblastic-leukemia-all-total-management.html"
     }
   ],
   "tables": [
@@ -174,11 +183,6 @@
       "label": "Merck Manual Professional, Acute Lymphoblastic Leukemia",
       "url": "https://www.merckmanuals.com/professional/hematology-and-oncology/leukemias/acute-lymphoblastic-leukemia-all",
       "kind": "web"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table e21-3",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -465,7 +469,7 @@
           "cite": "c2"
         },
         {
-          "parameter": "Imatinib or dasatinib",
+          "parameter": "Imatinib, dasatinib or ponatinib",
           "cells": [
             {
               "text": "Philadelphia-positive ALL"
@@ -483,13 +487,13 @@
               "text": "Consolidation in Ph-negative B-ALL; relapsed or refractory disease"
             },
             {
-              "text": "3-year survival 85% vs 68% added to chemotherapy"
+              "text": "3-year survival 85% vs 68% added to chemotherapy (E1910); FDA-approved for consolidation regardless of MRD (2024)"
             }
           ],
           "cite": "c2"
         },
         {
-          "parameter": "Inotuzumab ozogamicin or CAR-T",
+          "parameter": "Inotuzumab ozogamicin or CD19 CAR-T (brexu-cel, obe-cel, tisa-cel)",
           "cells": [
             {
               "text": "Relapsed or refractory B-ALL"
@@ -733,6 +737,26 @@
           "label": "No"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "acute-lymphoid-leukemia-fig1",
+      "type": "image",
+      "title": "Acute Lymphoblastic Leukemia Features",
+      "src": "v1/kb/media/acute-lymphoid-leukemia-fig1.webp",
+      "alt": "Full body anatomical diagram showing leukemic lymphoblast bone marrow infiltration, anterior mediastinal mass, generalized lymphadenopathy, and splenomegaly, with circular cytologic insets.",
+      "caption": "Anatomical diagram and cytology showing marrow lymphoblast infiltration, mediastinal mass, and splenomegaly. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "acute-lymphoid-leukemia-fig2",
+      "type": "image",
+      "title": "Lymphoblast Morphology in Leukemia",
+      "src": "v1/kb/media/acute-lymphoid-leukemia-fig2.webp",
+      "alt": "Microscopy of dense lymphoblast sheet with high nucleocytoplasmic ratio, fine chromatin and scant agranular cytoplasm.",
+      "caption": "Lymphoblast proliferation with high nuclear ratio in leukemia. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

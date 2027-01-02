@@ -1,0 +1,114 @@
+{
+ "id": "multiple-sclerosis",
+ "title": "Multiple sclerosis",
+ "subject": "neurology",
+ "population": "Adults and children",
+ "basis": "international",
+ "aliases": [
+  "Multiple sclerosis",
+  "RRMS",
+  "PPMS",
+  "SPMS"
+ ],
+ "summary": "Suspect MS in young adults with subacute focal demyelinating episodes (painful unilateral optic neuritis, partial transverse myelitis, internuclear ophthalmoplegia, or brainstem/cerebellar deficits) disseminated in space and time on MRI, ALWAYS exclude NMOSD (anti-AQP4) and MOGAD (anti-MOG) before starting MS drugs (interferons/fingolimod WORSEN NMOSD!).",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Classic clinical attacks (develop over hours to days, last >24 hours without fever/infection): unilateral subacute optic neuritis (pain on eye movement, blurred/desaturated red vision, RAPD), partial transverse myelitis (asymmetric limb numbness/weakness, sensory level, bladder urgency, Lhermitte electric-shock sign on neck flexion), or brainstem syndrome (diplopia/INO, trigeminal neuralgia in a young adult, vertigo/ataxia).",
+    "Uhthoff phenomenon: transient worsening of old MS symptoms during heat, hot shower, exercise, or fever (NOT a true relapse!).",
+    "Phenotypes: Relapsing-Remitting MS (RRMS, ~85% at onset), Secondary Progressive MS (SPMS), Primary Progressive MS (PPMS, ~10 to 15%).",
+    "CRITICAL INDIA DIFFERENTIAL: Neuromyelitis Optica Spectrum Disorder (NMOSD, bilateral/severe optic neuritis, longitudinally extensive >=3-segment transverse myelitis [LETM], intractable hiccups/vomiting) and MOGAD are disproportionately common in South Asians!"
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Suspect MS in young adults with subacute focal demyelinating episodes (painful unilateral optic neuritis, partial transverse myelitis, internuclear ophthalmoplegia, or brainstem/cerebellar deficits) disseminated in space and time on MRI, ALWAYS exclude NMOSD (anti-AQP4) and MOGAD (anti-MOG) before starting MS drugs (interferons/fingolimod WORSEN NMOSD!); treat acute disabling relapses with high-dose IV Methylprednisolone (after excluding infection/pseudo-relapse) and start early Disease-Modifying Therapy (DMT).",
+    "Rule out a PSEUDO-RELAPSE before giving steroids: check temperature, urinalysis (occult UTI is the #1 trigger of transient MS worsening!), CBC, and CRP.",
+    "Perform focused neurological + visual acuity/RAPD exam and check bladder post-void residual if myelitis.",
+    "Order contrast MRI brain + cervical/thoracic spine AND send Serum anti-AQP4 (NMO-IgG) and anti-MOG cell-based assays in every first demyelinating event (especially severe optic neuritis or spinal cord attack!)."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "MRI brain & whole spine with gadolinium (McDonald 2017/2024 criteria): periventricular ('Dawson fingers'), juxtacortical/cortical, infratentorial, and short-segment (<3 vertebral) peripheral spinal cord lesions; gadolinium enhancement shows active dissemination in time.",
+    "Serum Anti-AQP4 IgG (NMOSD) and Anti-MOG IgG (cell-based assay), mandatory to exclude MS mimics!",
+    "Lumbar puncture (CSF): CSF-restricted Oligoclonal Bands (OCBs, substitutes for dissemination in time in McDonald criteria), IgG index, cell count (normal or mild <50 lymphocytes); exclude mimics (Vitamin B12, HIV, syphilis/VDRL, ANA, ACE, TB).",
+    "Pre-DMT screen: CBC, LFT, RFT, HBsAg/anti-HBc, anti-HCV, HIV, VZV IgG, IGRA/CXR (TB, mandatory in India!), and JC virus antibody (if Natalizumab)."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Acute Disabling Relapse (vision loss, motor weakness, ataxia, severe sensory/bladder, after excluding UTI/infection): High-dose IV Methylprednisolone 1000 mg/day x 3 to 5 days (bioequivalent high-dose oral Methylprednisolone 1000 to 1250 mg/day is an option) -> NO routine oral steroid taper needed; if severe steroid-refractory relapse (especially optic neuritis/myelitis) -> urgent Plasma Exchange (PLEX, 5 to 7 sessions).",
+    "Early High-Efficacy Disease-Modifying Therapy (DMT, neurology, start early in RRMS to prevent irreversible disability!): High-efficacy anti-CD20 (Ocrelizumab, Ofatumumab, Rituximab [widely used cost-effective off-label in India!]), Natalizumab (if JCV-), Cladribine, or oral/platform agents (Dimethyl fumarate, Fingolimod/Siponimod, Teriflunomide, Glatiramer/Interferons). PPMS -> Ocrelizumab.",
+    "Symptomatic & lifestyle care: Vitamin D3 supplementation (2000 to 4000 IU/day), strict smoking cessation (accelerates MS progression!), Baclofen/Tizanidine for spasticity, Amantadine/Modafinil for fatigue, oxybutynin/mirabegron for neurogenic bladder, and neurorehabilitation."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Hospital admission for severe acute relapse (severe myelitis/paraparesis, brainstem dysphagia/respiratory compromise, or steroid-refractory relapse needing PLEX).",
+    "Mandatory neurology referral for definitive McDonald diagnosis, NMOSD/MOGAD exclusion, and early DMT selection."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Treating a UTI-triggered pseudo-relapse with IV Methylprednisolone without checking urinalysis first (worsens sepsis!).",
+    "Starting MS drugs (Interferon-beta, Fingolimod, Natalizumab) in an undiagnosed NMOSD (anti-AQP4+) patient, causes catastrophic rebound spinal/optic relapses!",
+    "Starting Rituximab/Ocrelizumab or Fingolimod without checking Hepatitis B, latent TB (in India), and VZV immunity."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Acute disabling relapse",
+   "dose": "Methylprednisolone 1000 mg IV OD (in 100 mL NS over 1 to 2 h) x 3 to 5 days + Pantoprazole 40 mg OD (monitor blood glucose, insomnia, mood; no routine oral taper required)."
+  },
+  {
+   "name": "High-efficacy DMT examples (neurology, AFTER TB/HBV/VZV screening)",
+   "dose": "Rituximab 500 to 1000 mg IV q6mo (widely used in India) OR Ocrelizumab 300 mg IV Day 1 & 15 then 600 mg q6mo OR Ofatumumab 20 mg SC monthly OR Dimethyl fumarate 120 mg PO BID x 7 d then 240 mg BID."
+  },
+  {
+   "name": "Spasticity",
+   "dose": "Baclofen 5 mg PO TID, titrate slowly to 10 to 25 mg TID (max 80 mg/day) OR Tizanidine 2 to 4 mg PO TID."
+  },
+  {
+   "name": "Neuropathic pain / Lhermitte",
+   "dose": "Gabapentin 300 mg HS -> 300 to 600 mg TID or Pregabalin 75 to 150 mg BID."
+  },
+  {
+   "name": "Child dose",
+   "dose": "Paediatric MS (always exclude MOGAD/ADEM!) -> Acute relapse: IV Methylprednisolone 20 to 30 mg/kg/day (max 1 g) x 3 to 5 d; DMT: Fingolimod (FDA-approved >=10 yr) or Rituximab/Ocrelizumab under paediatric neurology."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Steroids and anti-CD20/fumarates need no renal adjustment; reduce Gabapentin/Pregabalin/Baclofen if CrCl <50."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "Relapse rate typically FALLS in 3rd trimester and rises postpartum! Acute relapse -> IV Methylprednisolone safe in 2nd to 3rd trimester; Glatiramer acetate/Interferons safe to continue, anti-CD20 (Rituximab/Ocrelizumab) dosed pre-pregnancy protects through gestation; STRICTLY STOP Teriflunomide (needs cholestyramine washout!), Fingolimod (rebound relapse risk!), Cladribine, and Dimethyl fumarate before conception."
+  }
+ ],
+ "sources": [
+  {
+   "org": "ECTRIMS and EAN",
+   "title": "ECTRIMS/EAN Guideline on the pharmacological treatment of people with multiple sclerosis",
+   "year": 2018,
+   "url": "https://doi.org/10.1177/1352458517751049"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

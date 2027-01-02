@@ -3,7 +3,7 @@
  "module": "oph-systemic",
  "subject": "ophthalmology",
  "title": "Ocular manifestations of systemic disease: high-yield lesson",
- "minutes": 5,
+ "minutes": 6,
  "steps": [
   {
    "tx": "Systemic disease often shows itself first in the eye. **Lens subluxation** is a classic clue. Marfan syndrome is an autosomal dominant mesodermal dysplasia, and its lens typically shifts upwards and temporally, usually bilaterally and symmetrically. Homocystinuria is autosomal recessive and displaces the lens downwards and nasally. Weil-Marchesani syndrome causes forward displacement with a small spherical lens.",
@@ -85,6 +85,62 @@
      [
       "c",
       "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "The fundus photo shows fluffy **yellow white exudates** spreading around the disc with sheathed vessels of **retinal vasculitis**. Red **intraretinal haemorrhages** dot the surrounding retina, creating the classic pizza pie mix of cheese and ketchup. In a patient with advanced **immune deficiency**, this picture marks CMV retinitis needing urgent care.",
+   "say": "This fundus photograph shows CMV retinitis, the commonest eye infection in AIDS. Yellow white necrotizing exudates spread across the retina with sheathed inflamed vessels and red intraretinal haemorrhages, giving the classic pizza pie appearance. Untreated disease progresses toward total retinal atrophy, so this pattern demands urgent treatment while cotton wool spots from microvascular ischaemia need only observation.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/oph-systemic-gen1.webp",
+    "alt": "Fundus photograph shows yellow white exudates with sheathed vessels and red haemorrhages around the disc and macula.",
+    "caption": "Fundus photo showing CMV retinitis with exudates and haemorrhages, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Systemic eye disease often names the diagnosis from lens direction alone. Marfan syndrome shifts the lens upwards and temporally. Homocystinuria shifts it downwards and nasally. Brushfield spots sit at the iris edge in Down syndrome, whereas Lisch nodules belong to neurofibromatosis. Wilson disease shows a Kayser Fleischer ring and sunflower cataract. In AIDS, CMV retinitis is the commonest ocular infection and cotton wool spots are the commonest fundus abnormality.",
+   "say": "High-yield for the exam: Systemic eye disease often names the diagnosis from lens direction alone. Marfan syndrome shifts the lens upwards and temporally. Homocystinuria shifts it downwards and nasally. Brushfield spots sit at the iris edge in Down syndrome, whereas Lisch nodules belong to neurofibromatosis. Wilson disease shows a Kayser Fleischer ring and sunflower cataract. In AIDS, CMV retinitis is the commonest ocular infection and cotton wool spots are the commonest fundus abnormality.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Marfan lens",
+      "Upwards and temporal, aortic risk"
+     ],
+     [
+      "Homocystinuria lens",
+      "Downwards and nasal, thrombosis"
+     ],
+     [
+      "Weil Marchesani",
+      "Forward small spherical lens"
+     ],
+     [
+      "Kayser Fleischer ring",
+      "Copper in Descemet membrane"
+     ],
+     [
+      "Brushfield spots",
+      "Peripheral iris spots in Down"
+     ],
+     [
+      "Lisch nodule trap",
+      "Neurofibromatosis, not Down syndrome"
+     ],
+     [
+      "CMV retinitis",
+      "Commonest eye infection in AIDS"
+     ],
+     [
+      "Kaposi sarcoma",
+      "Commonest ocular neoplasm in AIDS"
      ]
     ]
    }

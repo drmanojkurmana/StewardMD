@@ -20,6 +20,10 @@ function settingsOf(tenant) {
   try { return typeof tenant.settings === "string" ? JSON.parse(tenant.settings || "{}") : (tenant.settings || {}); } catch { return {}; }
 }
 
+/* A query or read answered 404 means the project has no Firestore database at all (a missing document is null, not an
+ * error): a service account that is there only for sign-in does not make a registry. */
+const registryExists = (env, e) => !(e && e.status === 404) && (!!(env && env.FIREBASE_SERVICE_ACCOUNT) || String((e && e.code) || "").startsWith("fs_"));
+
 async function orgForTenant(env, tenant) {
   if (!tenant || !tenant.id) return null;
   const explicit = settingsOf(tenant).wardsynq && settingsOf(tenant).wardsynq.orgId;
@@ -31,8 +35,16 @@ async function orgForTenant(env, tenant) {
     const r = await fsQuery(env, "q_orgs", { where: { field: "connectTenantId", value: String(tenant.id) }, limit: 1 });
     const d = r && r[0];
     if (d && d.fields) return Object.assign({ id: d.id }, d.fields);
-  } catch { /* no Firestore in this deployment: fall through */ }
-  try { return await getOrg(env, String(tenant.id)); } catch { return null; }
+  } catch (e) {
+    /* No Firestore in this deployment: fall through. But a registry that EXISTS and did not answer is not "no registry":
+     * without it nobody can say who the hospital has disabled, so the request fails rather than asking the other list. */
+    if (registryExists(env, e)) throw e;
+  }
+  try {
+    // An org that says it belongs to another tenant is not this one's, whatever its id is.
+    const o = await getOrg(env, String(tenant.id));
+    return o && o.connectTenantId && String(o.connectTenantId) !== String(tenant.id) ? null : o;
+  } catch (e) { if (registryExists(env, e)) throw e; return null; }
 }
 
 export { orgForTenant, authorizeOrg };

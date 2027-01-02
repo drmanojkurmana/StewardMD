@@ -1,0 +1,161 @@
+{
+  "id": "centipede_bite",
+  "name": "Centipede bite",
+  "hyTerms": [
+    "Clinical examination",
+    "Scorpion sting",
+    "Spider bite",
+    "Snake bite",
+    "Cellulitis",
+    "Ice wrapped in cloth",
+    "Wash with plenty of soap and water",
+    "Steroid cream",
+    "Wash the eye out at once",
+    "Tetanus vaccine"
+  ],
+  "aliases": [
+    "centipede sting",
+    "millipede burn"
+  ],
+  "class": "non_infective",
+  "system": "Toxicology",
+  "specialty": "Emergency Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Barish RA, Arnold T. Centipede and millipede bites. Merck Manual Professional, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Sudden pain, redness and swelling after a bite from a large centipede",
+      "Seldom lasts more than 48 hours",
+      "Millipedes do not bite, but their fluid irritates skin and eyes",
+      "Centipedes look flat with one pair of legs on each segment; millipedes are round with two",
+      "An ice pack is usually all that is needed"
+    ],
+    "pathophysiology": "The bite of a large centipede causes local pain, swelling and redness. Millipedes give off an irritating fluid instead.",
+    "additionalDifferentials": [
+      "Scorpion sting",
+      "Spider bite",
+      "Snake bite",
+      "Cellulitis"
+    ],
+    "additionalInvestigations": [
+      "Clinical examination: Enough in nearly all people"
+    ],
+    "redFlags": [
+      "Millipede fluid in the eye",
+      "Symptoms beyond 48 hours"
+    ],
+    "prognosis": "Settles within two days in most people.",
+    "pitfalls": [
+      "Calling a millipede skin reaction a bite",
+      "Forgetting the tetanus vaccine"
+    ],
+    "management": [
+      "Ice wrapped in cloth: Pain",
+      "Wash with plenty of soap and water: Millipede fluid on the skin",
+      "Steroid cream: Skin reaction",
+      "Wash the eye out at once: Millipede fluid in the eye",
+      "Tetanus vaccine: If due"
+    ],
+    "references": [
+      "Barish RA, Arnold T. Centipede and millipede bites. Merck Manual Professional, 2025. https://www.merckmanuals.com/professional/injuries-poisoning/bites-and-stings/centipede-and-millipede-bites"
+    ],
+    "crossLinks": [
+      "scorpion_sting"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Barish RA, Arnold T. Centipede and millipede bites. Merck Manual Professional, 2025",
+      "kind": "web",
+      "url": "https://www.merckmanuals.com/professional/injuries-poisoning/bites-and-stings/centipede-and-millipede-bites"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "centipede_bite-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Clinical examination",
+          "cells": [
+            {
+              "text": "Enough in nearly all people"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "centipede_bite-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Ice wrapped in cloth",
+          "cells": [
+            {
+              "text": "Pain"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Wash with plenty of soap and water",
+          "cells": [
+            {
+              "text": "Millipede fluid on the skin"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Steroid cream",
+          "cells": [
+            {
+              "text": "Skin reaction"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Wash the eye out at once",
+          "cells": [
+            {
+              "text": "Millipede fluid in the eye"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Tetanus vaccine",
+          "cells": [
+            {
+              "text": "If due"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

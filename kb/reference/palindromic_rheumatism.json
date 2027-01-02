@@ -1,6 +1,7 @@
 {
   "id": "palindromic_rheumatism",
   "name": "Palindromic rheumatism",
+  "hyTerms": ["Palindromic rheumatism","anti-cyclic citrullinated peptide antibodies","rheumatoid factor","anti-CCP antibodies","rheumatoid arthritis","neutrophil-rich synovial inflammation","without pannus formation","periarticular inflammation","self-limiting attacks","fingers, wrists and knees","periarticular soft-tissue swelling","no permanent joint damage","radiographic erosion","DMARDs","hydroxychloroquine","Colchicine","methotrexate","NSAIDs","corticosteroids","ESR, CRP","Serum urate","joint aspiration","Ultrasound during an attack","Crystal arthropathy","Familial Mediterranean fever","Systemic lupus erythematosus","Whipple disease arthropathy","calcium pyrophosphate disease","Joint radiographs","persistent synovitis"],
   "aliases": [
     "palindromic rheumatoid arthritis",
     "recurrent palindromic arthritis",
@@ -54,12 +55,13 @@
     ],
     "references": [
       "Firestein & Kelley's Textbook of Rheumatology",
-      "Oxford Textbook of Rheumatology"
+      "Oxford Textbook of Rheumatology",
+      "Yusuf IH, Foot B, Lotery AJ. Royal College of Ophthalmologists recommendations on monitoring for hydroxychloroquine and chloroquine users, 2020 revision. Eye 2021;35:1532-1537"
     ],
     "crossLinks": [],
     "management": [
       "Abort acute attacks with NSAIDs and, where needed, short courses of corticosteroids",
-      "Consider hydroxychloroquine to reduce attack frequency and possibly lower the risk of progression to rheumatoid arthritis, particularly in seropositive patients",
+      "Consider hydroxychloroquine to reduce attack frequency and possibly lower the risk of progression to rheumatoid arthritis, particularly in seropositive patients; keep hydroxychloroquine at or below 5 mg/kg actual body weight a day and arrange yearly retinal screening after 5 years of use, or after 1 year with eGFR below 60, tamoxifen or a higher dose",
       "Risk-stratify with rheumatoid factor and anti-CCP antibodies to identify those likely to progress",
       "Introduce a conventional synthetic DMARD such as methotrexate if attacks become frequent or persistent synovitis develops",
       "Regular rheumatology review to detect early conversion to rheumatoid arthritis or another connective tissue disease",
@@ -104,6 +106,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of palindromic rheumatism."
+    },
+    {
+      "id": "palindromic_rheumatism-palindromic-rheumatism-pr-total-management-eular-acr",
+      "title": "Palindromic Rheumatism (PR) Total Management (EULAR / ACR)",
+      "page": "/kb/pathways/palindromic-rheumatism-pr-total-management-eular-acr.html"
     }
   ],
   "tables": [
@@ -462,6 +469,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "palindromic-rheumatism-fig1",
+      "type": "image",
+      "title": "Palindromic rheumatism joint features",
+      "src": "v1/kb/media/palindromic-rheumatism-fig1.webp",
+      "alt": "Diagram illustrating acute episodic finger and knee arthritis with periarticular erythema, preserved articular cartilage without erosions, and progression toward rheumatoid arthritis.",
+      "caption": "Illustration demonstrating transient monoarthritis, periarticular edema, normal articular surfaces, and anti-CCP antibodies. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

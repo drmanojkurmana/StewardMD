@@ -1,6 +1,28 @@
 {
   "id": "acute_pain_management",
   "name": "Acute pain management",
+  "hyTerms": [
+    "nociceptors",
+    "dorsal horn",
+    "Peripheral and central sensitisation",
+    "hyperalgesia",
+    "multimodal approach",
+    "Opioid-sparing strategies",
+    "enhanced recovery pathways",
+    "neuraxial techniques",
+    "delayed respiratory depression",
+    "compartment syndrome",
+    "paracetamol",
+    "anti-inflammatories",
+    "ketamine",
+    "gabapentinoids",
+    "local anaesthetic infiltration",
+    "acute pain service",
+    "postsurgical pain",
+    "sedation and respiratory rate",
+    "Neuropathic pain",
+    "substance use disorders"
+  ],
   "aliases": [
     "acute postoperative pain",
     "perioperative pain control",
@@ -55,14 +77,15 @@
       "Neglecting the special needs of opioid-tolerant patients and those with substance use disorders"
     ],
     "references": [
-      "Miller's Anesthesia"
+      "Miller's Anesthesia",
+      "FDA Novel Drug Approvals for 2025: suzetrigine for moderate to severe acute pain in adults, approved 30 Jan 2025"
     ],
     "crossLinks": [],
     "management": [
       "Multimodal analgesia combining paracetamol and anti-inflammatories as the foundation",
       "Regional and neuraxial techniques for targeted analgesia within opioid-sparing enhanced-recovery pathways",
       "Opioids reserved for moderate-to-severe or breakthrough pain, titrated to effect",
-      "Adjuncts such as ketamine, gabapentinoids, or local anaesthetic infiltration for refractory or neuropathic pain",
+      "Adjuncts such as ketamine, gabapentinoids, or local anaesthetic infiltration for refractory or neuropathic pain; suzetrigine, a non-opioid NaV1.8 sodium-channel blocker, was FDA approved for moderate-to-severe acute pain in adults in Jan 2025",
       "Regular pain assessment at rest and on movement to guide titration and tailor analgesia to the procedure",
       "Vigilant monitoring for oversedation and respiratory depression, especially in the elderly, those with sleep apnoea, or on other sedatives",
       "Referral to the acute pain service for complex or poorly controlled pain"
@@ -106,6 +129,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of acute pain management."
+    },
+    {
+      "id": "acute_pain_management-acute-pain-management-multimodal-opioid-sparing-high-risk-patients-total-management-aps-asa-who-issp",
+      "title": "Acute Pain Management (Multimodal, Opioid-Sparing & High-Risk Patients) Total Management (APS / ASA / WHO / ISSP)",
+      "page": "/kb/pathways/acute-pain-management-multimodal-opioid-sparing-high-risk-patients-total-management-aps-asa-who-issp.html"
     }
   ],
   "tables": [
@@ -475,6 +503,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "acute-pain-management-fig1",
+      "type": "image",
+      "title": "Acute pain pathway targets",
+      "src": "v1/kb/media/acute-pain-management-fig1.webp",
+      "alt": "Back view of body with brain, spine and arm nerves highlighted at opioid, epidural and nerve block sites.",
+      "caption": "Posterior torso shows brainstem, spinal and peripheral analgesic targets with drugs. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

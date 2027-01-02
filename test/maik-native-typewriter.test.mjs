@@ -32,8 +32,7 @@ let pass = 0;
 const ok = (c, m) => { assert.ok(c, m); console.log("✅ " + m); pass++; };
 
 // native is not excluded from the streaming (onDelta) path
-ok(/var call = \(window\.SMD_AI\.explainGroundedStream && maikStreamOn\(\)\)/.test(home)
-  && !/explainGroundedStream && maikStreamOn\(\) && !window\.SMD_IS_NATIVE/.test(home),
+ok(/var _ask = function \(\) \{ return window\.SMD_AI\.explainGroundedStream\(pkg/.test(home),
   "home.js: native uses the explainGroundedStream (onDelta) path — no !SMD_IS_NATIVE exclusion");
 
 // native now ATTEMPTS the real upstream stream instead of short-circuiting past it

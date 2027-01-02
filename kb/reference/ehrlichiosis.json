@@ -1,6 +1,7 @@
 {
   "id": "ehrlichiosis",
   "name": "Ehrlichiosis",
+  "hyTerms": ["Ehrlichia","human monocytic ehrlichiosis","ixodid ticks","morulae","leukopenia","thrombocytopenia","elevated hepatic transaminases","meningoencephalitis","toxic-shock-like picture","doxycycline","Rifampicin","PCR for Ehrlichia DNA","indirect immunofluorescence","Rocky Mountain spotted fever","Anaplasmosis","tick-borne infection","obligate intracellular bacteria","Peripheral blood smear","Paired acute and convalescent serology","ARDS"],
   "aliases": [
     "human monocytic ehrlichiosis",
     "HME",
@@ -112,6 +113,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of ehrlichiosis."
+    },
+    {
+      "id": "ehrlichiosis-ehrlichiosis-hme-human-granulocytic-anaplasmosis-hga-total-management-cdc-idsa-aap",
+      "title": "Ehrlichiosis (HME) & Human Granulocytic Anaplasmosis (HGA) Total Management (CDC / IDSA / AAP)",
+      "page": "/kb/pathways/ehrlichiosis-hme-human-granulocytic-anaplasmosis-hga-total-management-cdc-idsa-aap.html"
     }
   ],
   "tables": [
@@ -159,11 +165,6 @@
       "id": "c1",
       "label": "Harrison's Principles of Internal Medicine / WHO",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 174-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -379,7 +380,7 @@
               "text": "Tick bite: Dermacentor andersoni, D. variabilis (United States); Amblyomma cajennense, A. aureolatum (Central/South America); Rhipicephalus sanguineus (Mexico, Brazil, United States)"
             },
             {
-              "text": "Not separately listed in the source row"
+              "text": "Not separately listed in the reference row"
             },
             {
               "text": "2 to 14"
@@ -766,7 +767,7 @@
               "text": "Coxiella burnetii"
             },
             {
-              "text": "Inhalation of aerosols of infected parturition material (sheep, dogs, others), ingestion of infected milk or other routes (rest of cell cut off in source)"
+              "text": "Inhalation of aerosols of infected parturition material (sheep, dogs, others), ingestion of infected milk or other routes (rest of cell cut off in the reference)"
             },
             {
               "text": "Worldwide"
@@ -790,7 +791,7 @@
           "cite": "c2"
         }
       ],
-      "footnote": "For Rocky Mountain spotted fever the geographic range appears merged into the transmission cell in the source (the geographic cell is blank). Source footnote (a) on lymphadenopathy is cut off at the page edge."
+      "footnote": "For Rocky Mountain spotted fever the geographic range appears merged into the transmission cell in the reference (the geographic cell is blank). Reference footnote (a) on lymphadenopathy is cut off at the page edge."
     }
   ],
   "flowcharts": [
@@ -934,6 +935,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "ehrlichiosis-fig1",
+      "type": "image",
+      "title": "Ehrlichia Morulae in Leukocyte",
+      "src": "v1/kb/media/ehrlichiosis-fig1.webp",
+      "alt": "Microscopic view of a peripheral blood smear showing a leukocyte containing dark-staining morulae, characteristic of Ehrlichia infection.",
+      "caption": "Peripheral blood smear showing Ehrlichia morulae (intracellular bacteria) within a leukocyte. Illustration: StewardMD original.",
+      "ar": 1.8349
     }
   ]
 }

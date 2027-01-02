@@ -1,6 +1,7 @@
 {
   "id": "fibrillary_glomerulonephritis",
   "name": "Fibrillary glomerulonephritis (DNAJB9)",
+  "hyTerms": ["Congo-red-negative fibrils","12 to 24 nanometres in diameter","polyclonal immunoglobulin","glomerular basement membrane","membranoproliferative injury response","progressive glomerulosclerosis","randomly arranged, non-branching fibrils","amyloid fibrils","Congo-red negative","nephrotic-range","microscopic haematuria","progressive renal impairment","smudgy polyclonal IgG","IgG4-dominant","C3","Electron microscopy","solid fibrils","microtubular deposits","immunotactoid glomerulopathy","paraproteinaemia","lymphoproliferative disorders","renin-angiotensin blockade","crescents on biopsy","thromboembolic risk","DNAJB9 immunohistochemistry","mass spectrometry","Congo-red staining","serum free light chains","Hepatitis C serology","Renal amyloidosis","Membranoproliferative glomerulonephritis","Membranous nephropathy","Diabetic glomerulosclerosis","Cryoglobulinaemic glomerulonephritis","ACE inhibitor","angiotensin receptor blocker","rituximab","corticosteroids"],
   "aliases": [
     "fibrillary GN",
     "DNAJB9-associated glomerulonephritis",
@@ -56,11 +57,13 @@
     ],
     "references": [
       "Comprehensive Clinical Nephrology",
-      "Brenner and Rector's The Kidney"
+      "Brenner and Rector's The Kidney",
+      "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease. Kidney Int 2024;105(4S):S117-S314",
+      "The EMPA-KIDNEY Collaborative Group. Empagliflozin in patients with chronic kidney disease. N Engl J Med 2023;388:117-127"
     ],
     "crossLinks": [],
     "management": [
-      "Institute renin-angiotensin system blockade with an ACE inhibitor or angiotensin receptor blocker to reduce proteinuria and control blood pressure",
+      "Institute renin-angiotensin system blockade with an ACE inhibitor or angiotensin receptor blocker to reduce proteinuria and control blood pressure, and add an SGLT2 inhibitor when eGFR is 20 or more, as for other chronic kidney disease (KDIGO 2024, EMPA-KIDNEY), though disease-specific data are limited",
       "Consider immunosuppression, commonly rituximab and sometimes corticosteroids or other agents, in progressive disease while recognising that response is inconsistent",
       "Provide supportive nephrotic care including blood pressure control, dietary sodium restriction, diuretics for oedema, lipid lowering and thromboprophylaxis",
       "Screen for and treat associated conditions such as hepatitis C, autoimmune disease, malignancy and monoclonal gammopathy",
@@ -107,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of fibrillary glomerulonephritis (dnajb9)."
+    },
+    {
+      "id": "fibrillary_glomerulonephritis-fibrillary-glomerulonephritis-fgn-total-management-kdigo-mayo-clinic-asn",
+      "title": "Fibrillary Glomerulonephritis (FGN) Total Management (KDIGO / Mayo Clinic / ASN)",
+      "page": "/kb/pathways/fibrillary-glomerulonephritis-fgn-total-management-kdigo-mayo-clinic-asn.html"
     }
   ],
   "tables": [
@@ -465,6 +473,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "fibrillary-glomerulonephritis-fig1",
+      "type": "image",
+      "title": "Fibrillary Glomerulonephritis EM",
+      "src": "v1/kb/media/fibrillary-glomerulonephritis-fig1.webp",
+      "alt": "Electron micrograph showing random straight fibrils in GBM and mesangial matrix with size inset.",
+      "caption": "EM showing random glomerular fibrils versus amyloid. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

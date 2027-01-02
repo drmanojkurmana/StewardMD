@@ -1,0 +1,85 @@
+{
+ "id": "infantile-pyloric-stenosis",
+ "title": "Pyloric stenosis (infant)",
+ "subject": "paediatrics",
+ "population": "Children",
+ "basis": "international",
+ "setting": "Emergency department, ward",
+ "aliases": [
+  "pyloric stenosis",
+  "infantile hypertrophic pyloric stenosis",
+  "hypertrophic pyloric stenosis",
+  "projectile vomiting in a baby",
+  "projectile non bilious vomiting in an infant"
+ ],
+ "summary": "Progressive, forceful, non-bilious vomiting, usually between 2 and 6 weeks of age, in a baby who may be hungry afterwards. Stop feeds, get IV access, and correct dehydration, electrolytes and acid-base before surgery. Wait for a normal bicarbonate because alkalosis raises the risk of apnoea after the operation (RCH Melbourne 2024).",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Recurrent vomiting that becomes more forceful and may be projectile, sometimes soon after a feed. It is non-bilious, and blood-stained in fewer than 10%.",
+    "Usual age is 2 to 6 weeks. It is unlikely after 12 weeks.",
+    "Look for dehydration, and weight loss or poor weight gain. Plot the weight.",
+    "Visible stomach peristalsis or an olive-shaped mass in the right upper quadrant supports the diagnosis, but both are unlikely early and are not needed to suspect it.",
+    "Risk factors include male sex, first-born, a parent who had it, preterm birth, and macrolide antibiotics after birth.",
+    "Consider urinary infection, gastroenteritis, reflux, malrotation with volvulus, and congenital adrenal hyperplasia."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Capillary or venous blood gas with electrolytes and glucose. Prolonged vomiting can give a low-chloride, low-potassium metabolic alkalosis; these changes are unlikely early on.",
+    "Abdominal ultrasound is 95% sensitive. Repeat it if the first is equivocal and you still suspect the diagnosis."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Correct fluids first, then operate",
+   "items": [
+    "Stop oral feeds and get IV access.",
+    "Put in a nasogastric tube if profuse vomiting continues after feeds are stopped.",
+    "Resuscitation, only if needed: 0.9% sodium chloride.",
+    "Deficit and maintenance: 0.9% sodium chloride with 5% glucose, using your dehydration and IV fluid guideline for volumes.",
+    "Add potassium to the IV fluids once urine output is adequate (1 to 2 mL/kg/hour).",
+    "Pyloromyotomy is the definitive treatment. It is usually delayed until dehydration, electrolytes and acid-base are corrected."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "Refer",
+   "items": [
+    "Consider discussing with the paediatric team when you suspect it.",
+    "Confirmed or strongly suspected: transfer early to a paediatric surgical centre once the first management plan is in place."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Pitfalls",
+   "items": [
+    "Ruling it out because the blood gas is normal or no mass is felt in an early case.",
+    "Operating before the bicarbonate is normal: alkalosis can cause hypoventilation or apnoea after surgery."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "0.9% sodium chloride with 5% glucose",
+   "dose": "IV for deficit and maintenance",
+   "notes": "Volumes from your dehydration and IV fluid guideline. Add potassium once urine output is 1 to 2 mL/kg/hour."
+  }
+ ],
+ "sources": [
+  {
+   "org": "Royal Children's Hospital Melbourne",
+   "title": "Clinical Practice Guideline: Pyloric stenosis",
+   "year": 2024,
+   "url": "https://www.rch.org.au/clinicalguide/guideline_index/Pyloric_stenosis/"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

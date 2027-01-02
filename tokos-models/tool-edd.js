@@ -31,7 +31,6 @@
     id: "edd", kind: "tool", group: "obstetrics", level: "mbbs", review: "ai_drafted",
     title: { en: "EDD and gestational age", hi: "प्रसव की संभावित तिथि और गर्भावस्था की अवधि" },
     sources: [
-      { label: "Naegele's rule: LMP + 7 days + 9 months (Wikipedia, Estimated date of delivery)", url: "https://en.wikipedia.org/wiki/Estimated_date_of_delivery" },
       { label: "Darwish et al. Modified Naegele's rule, cycle length correction. Med J Cairo Univ 1994;62:39-47", url: "https://applications.emro.who.int/imemrf/med_j_cairo_univ_1994_62_1_39.pdf" },
       { label: "Robinson and Fleming 1975, BJOG 82:702-710 (CRL to GA chart, BC Women's)", url: "https://www.bcwomens.ca/Pregnancy-Prenatal-Care-Site/Documents/10.2023%20FHA%20MFM%20Robinson%20CRL%20Chart.pdf" },
       { label: "ACOG Committee Opinion 700: Methods for Estimating the Due Date (Table 1, redating)", url: "https://www.acog.org/-/media/project/acog/acogorg/clinical/files/committee-opinion/articles/2017/05/methods-for-estimating-the-due-date.pdf" }

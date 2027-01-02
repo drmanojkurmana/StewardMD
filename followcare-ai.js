@@ -26,17 +26,17 @@
   function nextInterval(result, pathway, dayOffset) {
     if (!result) return { deltaHours: 24, reason: "default" };
     var esc = result.escalation, trend = result.trend;
-    if (esc === "red") return { deltaHours: 0, reason: "red — urgent, not a routine check-in" };
-    if (esc === "orange" || trend === "critical") return { deltaHours: 12, reason: "concerning — recheck within 12h" };
-    if (esc === "yellow" || trend === "declining") return { deltaHours: 24, reason: "watch — recheck tomorrow" };
+    if (esc === "red") return { deltaHours: 0, reason: "red: urgent, not a routine check-in" };
+    if (esc === "orange" || trend === "critical") return { deltaHours: 12, reason: "concerning: recheck within 12h" };
+    if (esc === "yellow" || trend === "declining") return { deltaHours: 24, reason: "watch: recheck tomorrow" };
     // stable/improving → the pathway's normal cadence (next scheduled day after this one)
     var nextDay = nextScheduledDay(pathway, dayOffset);
     if (trend === "improving" && nextDay != null) {
       // stretch: skip to the following scheduled day when clearly improving and well
       var after = nextScheduledDay(pathway, nextDay);
-      if (after != null && (result.recoveryScore || 0) >= 85) return { dayOffset: after, reason: "improving — spaced out" };
+      if (after != null && (result.recoveryScore || 0) >= 85) return { dayOffset: after, reason: "improving: spaced out" };
     }
-    return nextDay != null ? { dayOffset: nextDay, reason: "stable — normal cadence" } : { deltaHours: 24, reason: "stable" };
+    return nextDay != null ? { dayOffset: nextDay, reason: "stable: normal cadence" } : { deltaHours: 24, reason: "stable" };
   }
   function nextScheduledDay(pathway, dayOffset) {
     if (!pathway || !pathway.schedule) return null;
@@ -70,8 +70,8 @@
     switch (result && result.escalation) {
       case "red": return "Advise urgent medical evaluation now; review immediately.";
       case "orange": return "Review within 24 hours.";
-      case "yellow": return result.needsReview ? "Review — uncertain/low-confidence answers." : "Recheck tomorrow; review if not improving.";
-      default: return (result && result.trend === "improving") ? "Recovering well — continue current plan." : "Continue current plan.";
+      case "yellow": return result.needsReview ? "Review: uncertain/low-confidence answers." : "Recheck tomorrow; review if not improving.";
+      default: return (result && result.trend === "improving") ? "Recovering well: continue current plan." : "Continue current plan.";
     }
   }
   function doctorSummary(result, opts) {
@@ -102,7 +102,7 @@
     return {
       ask: { id: "meds_reason", text: "Why was the medicine not taken?", i18nKey: "fc.q.medsreason", type: "choice", options: ["forgot", "side_effects", "unavailable"] },
       reason: reason || null, action: action,
-      note: action === "side_effects" ? "Possible side effect reported — flagged for the treating team (no medicine change advised here)." : null
+      note: action === "side_effects" ? "Possible side effect reported: flagged for the treating team (no medicine change advised here)." : null
     };
   }
 

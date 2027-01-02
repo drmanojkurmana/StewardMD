@@ -3,7 +3,7 @@
  "module": "bio-mixed",
  "subject": "biochemistry",
  "title": "Biochemistry mixed rapid review: high-yield essentials",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "Biochemistry mixed review covers several high-yield facts. **Galactosaemia** from uridyl transferase deficiency causes convulsions, cataract and mental retardation, and is autosomal recessive. **Sickle cell anaemia** results from a **missense** mutation changing glutamate to valine at position 6 of the beta globin chain. Thiamine deficiency causes Wernicke-Korsakoff syndrome.",
@@ -32,6 +32,17 @@
       "Confusion, ataxia, ophthalmoplegia"
      ]
     ]
+   }
+  },
+  {
+   "tx": "The smear shows **sickled red cells** called drepanocytes with pointed ends, plus **target cells** with central pigment and a single **nucleated red cell**. The inset links this picture to cause: a missense change at beta position 6 swaps glutamate for valine. Deoxygenated tetramers then stack into long fibers, a process labeled polymerization of haemoglobin S. Spot the triad of sickle forms, target cells and nucleated cell to recall sickle cell anaemia in an exam vignette.",
+   "say": "Look at the smear first. Curved sickle cells with pointed ends sit among round red cells, with target cells showing a central dot and one larger nucleated red cell. The inset explains why. A single missense change at beta position 6 replaces glutamate with valine, so deoxygenated haemoglobin S tetramers join into stiff fibers. When a vignette shows this mix of sickle forms, target cells and a nucleated cell, name sickle cell anaemia and its single amino acid cause.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/bio-mixed-gen1.webp",
+    "alt": "Circular blood smear showing curved sickled cells plus target cells and a nucleated red cell beside a diagram of haemoglobin S fiber formation.",
+    "caption": "Sickled cells with target cells and haemoglobin S inset, Illustration: StewardMD original.",
+    "ar": 1.3393
    }
   },
   {
@@ -118,6 +129,51 @@
    "tx": "Digestion and physiology complete the review. **Enteropeptidase**, formerly enterokinase, activates trypsinogen, so its deficiency mainly reduces protein-digesting enzymes. Positive nitrogen balance occurs in growing children and pregnancy, while negative balance follows starvation and trauma. Remember that the **Feulgen reaction** stains DNA red.",
    "say": "Digestion and physiology complete the review. Enteropeptidase, formerly called enterokinase, activates trypsinogen, so its deficiency mainly reduces protein-digesting enzymes. Positive nitrogen balance occurs in growing children and pregnant women, while negative balance follows starvation and trauma. The Feulgen reaction stains DNA red.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Gluconeogenesis bypasses irreversible glycolytic steps using pyruvate carboxylase, phosphoenolpyruvate carboxykinase, fructose-1,6-bisphosphatase, and glucose-6-phosphatase. Fructose 2,6-bisphosphate is the most potent allosteric activator of phosphofructokinase-1 and inhibitor of fructose-1,6-bisphosphatase. McArdle disease results from skeletal muscle glycogen phosphorylase deficiency, causing exercise-induced muscle cramps and myoglobinuria without post-exercise blood lactate elevation. S-adenosylmethionine donates methyl groups for creatine, adrenaline, and phosphatidylcholine synthesis.",
+   "say": "Gluconeogenesis bypasses irreversible glycolytic steps using pyruvate carboxylase, phosphoenolpyruvate carboxykinase, fructose-1,6-bisphosphatase, and glucose-6-phosphatase. Fructose 2,6-bisphosphate is the most potent allosteric activator of phosphofructokinase-1 and inhibitor of fructose-1,6-bisphosphatase. McArdle disease results from skeletal muscle glycogen phosphorylase deficiency, causing exercise-induced muscle cramps and myoglobinuria without post-exercise blood lactate elevation. S-adenosylmethionine donates methyl groups for creatine, adrenaline, and phosphatidylcholine synthesis.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Key glycolytic pacemaker",
+      "Phosphofructokinase-1 allosterically activated by fructose 2,6-bisphosphate and AMP"
+     ],
+     [
+      "Rate-limiting gluconeogenesis",
+      "Fructose-1,6-bisphosphatase inhibited by AMP and fructose 2,6-bisphosphate"
+     ],
+     [
+      "Glucose-6-phosphatase location",
+      "Endoplasmic reticulum membrane of hepatocytes and renal proximal tubules"
+     ],
+     [
+      "Von Gierke disease defect",
+      "Glucose-6-phosphatase deficiency with severe fasting hypoglycaemia and hepatomegaly"
+     ],
+     [
+      "McArdle disease sign",
+      "Flat venous lactate curve following ischemic forearm exercise test"
+     ],
+     [
+      "Methyl group donor",
+      "S-adenosylmethionine formed by methionine adenosyltransferase using ATP"
+     ],
+     [
+      "Homocystinuria classic defect",
+      "Cystathionine beta-synthase deficiency requiring pyridoxine supplementation therapy"
+     ],
+     [
+      "Enteropeptidase function",
+      "Activates trypsinogen to active trypsin in duodenal mucosal brush-border"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [

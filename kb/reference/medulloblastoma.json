@@ -1,6 +1,7 @@
 {
   "id": "medulloblastoma",
   "name": "Medulloblastoma",
+  "hyTerms": ["embryonal tumour","cerebellum","granule-cell precursors","external granular layer","rhombic lip","constitutive WNT signalling","sonic-hedgehog","SHH","group 3 and group 4","frequent MYC or MYCN amplification","PTCH1","SUFU","TP53","APC mutation in WNT tumours","leptomeningeal metastases","cerebrospinal fluid","truncal ataxia","raised intracranial pressure","WNT-activated","MYC-amplified","CSF cytology","craniospinal MRI","desmoplastic/nodular","large-cell/anaplastic","maximal safe surgical resection","craniospinal radiotherapy","multi-agent chemotherapy","obstructive hydrocephalus","tonsillar herniation","posterior fossa syndrome","proton-based craniospinal irradiation","vincristine","high-dose chemotherapy with stem cell rescue","intraventricular methotrexate","Pilocytic astrocytoma"],
   "aliases": [
     "cerebellar medulloblastoma",
     "WNT-activated medulloblastoma",
@@ -116,6 +117,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of medulloblastoma."
+    },
+    {
+      "id": "medulloblastoma-medulloblastoma-total-management-decision-tree",
+      "title": "Medulloblastoma Total Management Decision Tree",
+      "page": "/kb/pathways/medulloblastoma-total-management-decision-tree.html"
     }
   ],
   "tables": [
@@ -445,6 +451,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "medulloblastoma-fig1",
+      "type": "image",
+      "title": "Medulloblastoma Pathology and Metastases",
+      "src": "v1/kb/media/medulloblastoma-fig1.webp",
+      "alt": "Sagittal view of brain and spinal cord showing cerebellar vermis mass compressing fourth ventricle with obstructive hydrocephalus and spinal drop metastases, alongside histology demonstrating small round blue cells and Homer Wright rosettes.",
+      "caption": "Sagittal head diagram and micrograph showing cerebellar tumor, drop metastases, and rosettes. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

@@ -1,6 +1,7 @@
 {
   "id": "endometrioma",
   "name": "Ovarian endometrioma",
+  "hyTerms": ["chocolate cyst","ground-glass internal echoes","unilocular cyst","dysmenorrhoea","deep dyspareunia","chronic pelvic pain","subfertility","CA-125","ovarian reserve","clear cell and endometrioid ovarian carcinoma","solid vascular nodularity","malignant transformation","solid, vascular mural nodule","acute rupture or torsion","Transvaginal ultrasound","T1 with T2 shading","Diagnostic laparoscopy","Haemorrhagic corpus luteum cyst","Mature cystic teratoma (dermoid cyst)","Tubo-ovarian abscess","combined hormonal contraceptives","GnRH analogues","laparoscopic ovarian cystectomy","assisted reproduction"],
   "aliases": [
     "chocolate cyst",
     "endometriotic cyst",
@@ -55,11 +56,13 @@
     "references": [
       "Standard gynaecology reference textbook",
       "Peer-reviewed gynaecology clinical reviews",
-      "Gynaecological oncology reference text"
+      "Gynaecological oncology reference text",
+      "Giudice LC, As-Sanie S, Arjona Ferreira JC, et al. Once daily oral relugolix combination therapy versus placebo in patients with endometriosis-associated pain (SPIRIT 1 and SPIRIT 2). Lancet 2022;399:2267-2279",
+      "Taylor HS, Giudice LC, Lessey BA, et al. Treatment of endometriosis-associated pain with elagolix, an oral GnRH antagonist. N Engl J Med 2017;377:28-40"
     ],
     "crossLinks": [],
     "management": [
-      "Offer hormonal suppression with combined hormonal contraceptives, progestogens or GnRH analogues to control associated pain, recognising this does not eliminate the cyst",
+      "Offer hormonal suppression with combined hormonal contraceptives, progestogens such as dienogest, GnRH agonists, or oral GnRH antagonists (elagolix, FDA 2018, or relugolix combination therapy, FDA 2022) to control associated pain, recognising this does not eliminate the cyst",
       "Reserve laparoscopic ovarian cystectomy for large, symptomatic, enlarging or diagnostically uncertain endometriomas",
       "Counsel on the trade-off between excisional surgery and ovarian reserve, weighing fertility implications before operating",
       "In subfertility, involve reproductive medicine and consider assisted reproduction, as surgery does not reliably improve conception",
@@ -106,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of ovarian endometrioma."
+    },
+    {
+      "id": "endometrioma-ovarian-endometrioma-total-management-eshre-2022-2024-rcog-fogsi",
+      "title": "Ovarian Endometrioma Total Management (ESHRE 2022/2024 / RCOG / FOGSI)",
+      "page": "/kb/pathways/ovarian-endometrioma-total-management-eshre-2022-2024-rcog-fogsi.html"
     }
   ],
   "tables": [
@@ -417,6 +425,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "endometrioma-fig1",
+      "type": "image",
+      "title": "Ovarian Endometrioma Ultrasound",
+      "src": "v1/kb/media/endometrioma-fig1.webp",
+      "alt": "Transvaginal ultrasound of unilocular ovarian cyst with ground glass echoes plus laparoscopic chocolate fluid inset.",
+      "caption": "Ultrasound showing ground glass ovarian cyst with laparoscopic correlation inset. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

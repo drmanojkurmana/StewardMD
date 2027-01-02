@@ -1,6 +1,7 @@
 {
   "id": "acute_chronic_pain_long_case",
   "name": "Acute Chronic Pain Long Case",
+  "hyTerms": ["SOCRATES","DN4","nociceptive","neuropathic","nociplastic","WHO ladders","paracetamol","PCA","epidural","gabapentinoid","TCA","SNRI","naloxone","CRPS","PREMs"],
   "aliases": [
     "WHO ladder neuropathic NICE",
     "Gabapentinoids TCA SNRI ketamine",
@@ -34,6 +35,31 @@
       "DN4 diaries with red-flag lists",
       "Sedation bowels with pain-team triggers",
       "Function PREMs with taper plans"
+    ],
+    "management": [
+      "Acute pain: multimodal analgesia with regular paracetamol and an NSAID, regional or local blocks, and the lowest opioid dose for the shortest time",
+      "Suzetrigine, a non-opioid sodium channel (NaV1.8) blocker, was FDA approved in Jan 2025 for moderate to severe acute pain in adults",
+      "Neuropathic pain: amitriptyline, duloxetine, gabapentin or pregabalin, switching if one fails; capsaicin or lidocaine patches for local pain",
+      "Chronic primary pain: exercise programmes, psychological therapy (CBT or ACT) and possibly an antidepressant; avoid starting opioids, gabapentinoids or paracetamol",
+      "Long-term opioids: review benefit, taper slowly where harm outweighs benefit, and offer naloxone; warn about driving",
+      "Red flags in back pain (saddle numbness, retention, weakness): urgent MRI for cauda equina"
+    ],
+    "references": [
+      "NICE NG193 chronic pain guideline 2021",
+      "NICE CG173 neuropathic pain",
+      "CDC 2022 Clinical Practice Guideline for Prescribing Opioids for Pain",
+      "FDA approval of suzetrigine, Jan 2025"
     ]
-  }
+  },
+  "figures": [
+    {
+      "id": "acute-chronic-pain-long-case-fig1",
+      "type": "image",
+      "title": "Pain Transmission Pathway Anatomy",
+      "src": "v1/kb/media/acute-chronic-pain-long-case-fig1.webp",
+      "alt": "Anatomical illustration tracing nociceptive pathways from peripheral hand nociceptors through the spinal dorsal horn and ascending spinothalamic tract to the thalamus and somatosensory cortex.",
+      "caption": "Diagram of ascending nociceptive pathways from peripheral nociceptors to the somatosensory cortex. Illustration: StewardMD original.",
+      "ar": 1.3405
+    }
+  ]
 }

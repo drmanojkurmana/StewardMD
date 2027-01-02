@@ -1,6 +1,7 @@
 {
   "id": "rickettsialpox",
   "name": "Rickettsialpox",
+  "hyTerms": ["Rickettsia akari","house-mouse mite","Liponyssoides sanguineus","papulovesicular rash","eschar","7-10 days","chickenpox","Doxycycline","self-limiting","Varicella","monkeypox","Immunohistochemistry","leucopenia","rodent and mite control","apartment block","painless papule","mouse infestation","vesicle biopsy","antipyretics","sweats"],
   "aliases": [
     "Rickettsia akari infection",
     "vesicular rickettsiosis",
@@ -103,6 +104,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of rickettsialpox."
+    },
+    {
+      "id": "rickettsialpox-trench-fever-bartonella-quintana-rickettsialpox-r-akari-total-management-idsa-cdc",
+      "title": "Trench Fever (Bartonella quintana) & Rickettsialpox (R. akari) Total Management (IDSA / CDC)",
+      "page": "/kb/pathways/trench-fever-bartonella-quintana-rickettsialpox-r-akari-total-management-idsa-cdc.html"
     }
   ],
   "tables": [
@@ -150,11 +156,6 @@
       "id": "c1",
       "label": "Mandell, Douglas and Bennett / Harrison's Principles of Internal Medicine",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 174-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -325,7 +326,7 @@
               "text": "Tick bite: Dermacentor andersoni, D. variabilis (United States); Amblyomma cajennense, A. aureolatum (Central/South America); Rhipicephalus sanguineus (Mexico, Brazil, United States)"
             },
             {
-              "text": "Not separately listed in the source row"
+              "text": "Not separately listed in the reference row"
             },
             {
               "text": "2 to 14"
@@ -712,7 +713,7 @@
               "text": "Coxiella burnetii"
             },
             {
-              "text": "Inhalation of aerosols of infected parturition material (sheep, dogs, others), ingestion of infected milk or other routes (rest of cell cut off in source)"
+              "text": "Inhalation of aerosols of infected parturition material (sheep, dogs, others), ingestion of infected milk or other routes (rest of cell cut off in the reference)"
             },
             {
               "text": "Worldwide"
@@ -736,7 +737,7 @@
           "cite": "c2"
         }
       ],
-      "footnote": "For Rocky Mountain spotted fever the geographic range appears merged into the transmission cell in the source (the geographic cell is blank). Source footnote (a) on lymphadenopathy is cut off at the page edge."
+      "footnote": "For Rocky Mountain spotted fever the geographic range appears merged into the transmission cell in the reference (the geographic cell is blank). Reference footnote (a) on lymphadenopathy is cut off at the page edge."
     }
   ],
   "flowcharts": [
@@ -869,6 +870,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "rickettsialpox-fig1",
+      "type": "image",
+      "title": "Rickettsialpox Vectors and Pathology",
+      "src": "v1/kb/media/rickettsialpox-fig1.webp",
+      "alt": "Illustration of house mouse reservoir, mite vector, patient showing primary eschar and papulovesicular rash, and skin biopsy cross section showing endothelial invasion by Rickettsia akari with lymphohistiocytic vasculitis.",
+      "caption": "Diagrams and skin histology showing mite transmission, eschar, and vasculitis. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

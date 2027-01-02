@@ -1,6 +1,7 @@
 {
   "id": "osteomalacia",
   "name": "osteomalacia",
+  "hyTerms": ["unmineralised osteoid","hydroxyapatite","vitamin D deficiency","secondary hyperparathyroidism","renal phosphate loss","Fanconi syndrome","1-alpha-hydroxylation","rickets","low phosphate","raised alkaline phosphatase","raised PTH","low 25-hydroxyvitamin D","proximal myopathy","waddling gait","difficulty rising from a chair","Looser zones","pseudofractures","calcipenic","phosphopenic","FGF23-mediated","gold standard","tetracycline double-labelling","mineralisation lag time","hungry bone","tubular reabsorption of phosphate (TmP/GFR)","intact FGF23","colecalciferol or ergocalciferol","calcium supplementation","calcitriol or alfacalcidol","burosumab","tumour-induced osteomalacia","coeliac disease"],
   "aliases": [
     "adult rickets",
     "defective bone mineralisation"
@@ -64,7 +65,7 @@
     ],
     "crossLinks": [],
     "management": [
-      "Correction of the underlying deficiency — in calcipenic disease, vitamin D repletion with colecalciferol or ergocalciferol plus calcium supplementation",
+      "Correction of the underlying deficiency: in calcipenic disease, vitamin D repletion with colecalciferol or ergocalciferol plus calcium supplementation",
       "For phosphopenic forms, phosphate supplementation with an active vitamin D metabolite such as calcitriol or alfacalcidol, and an anti-FGF23 antibody such as burosumab where FGF23-mediated wasting is confirmed",
       "Treatment of the specific cause, including a gluten-free diet in coeliac disease, active vitamin D analogues in renal impairment, and resection of a causative tumour in tumour-induced osteomalacia",
       "Symptomatic support with analgesia for bone pain and rehabilitation for proximal myopathy",
@@ -111,6 +112,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of osteomalacia."
+    },
+    {
+      "id": "osteomalacia-osteomalacia-total-management-endocrine-society-ros-iof-esi",
+      "title": "Osteomalacia Total Management (Endocrine Society / ROS / IOF / ESI)",
+      "page": "/kb/pathways/osteomalacia-total-management-endocrine-society-ros-iof-esi.html"
     }
   ],
   "tables": [
@@ -511,6 +517,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "osteomalacia-fig1",
+      "type": "image",
+      "title": "Osteomalacia Skeletal and Histological Manifestations",
+      "src": "v1/kb/media/osteomalacia-fig1.webp",
+      "alt": "Illustration of osteomalacia showing skeletal femoral bowing and medial cortical pseudofracture alongside bone histology featuring thick unmineralized osteoid seams surrounding calcified trabecular bone.",
+      "caption": "Femoral bowing, cortical pseudofracture, and bone biopsy with widened unmineralized osteoid seams. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

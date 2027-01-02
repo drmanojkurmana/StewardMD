@@ -1,6 +1,7 @@
 {
   "id": "melas_syndrome",
   "name": "MELAS syndrome",
+  "hyTerms": ["m.3243A>G","MT-TL1","mitochondrial transfer RNA for leucine","heteroplasmy","tissue threshold effect","stroke-like episodes","vascular territories","posterior (parieto-occipital) cortex","lactate doublet","ragged-red fibres","modified Gomori trichrome staining","sensorineural hearing loss","migraine-like headaches","L-arginine","coenzyme Q10","L-carnitine","sodium valproate","metformin","aminoglycosides","prolonged propofol","lactic acidosis","cardiomyopathy","cardiac conduction block","mitochondrial inheritance","MR spectroscopy"],
   "aliases": [
     "Mitochondrial encephalopathy, lactic acidosis and stroke-like episodes",
     "m.3243A>G",
@@ -108,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of melas syndrome."
+    },
+    {
+      "id": "melas_syndrome-melas-merrf-mitochondrial-syndromes-total-management-mms-newcastle-efns",
+      "title": "MELAS & MERRF Mitochondrial Syndromes Total Management (MMS / Newcastle / EFNS)",
+      "page": "/kb/pathways/melas-merrf-mitochondrial-syndromes-total-management-mms-newcastle-efns.html"
     }
   ],
   "tables": [
@@ -155,11 +161,6 @@
       "id": "c1",
       "label": "Nelson Textbook of Pediatrics / GeneReviews mitochondrial disease",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 61-5",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [

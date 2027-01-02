@@ -1,6 +1,7 @@
 {
   "id": "apeced_syndrome",
   "name": "APECED syndrome",
+  "hyTerms": ["AIRE","autoimmune regulator (AIRE) gene","medullary thymic epithelial cells","central tolerance","autoreactive T cells","chronic mucocutaneous candidiasis","autoimmune hypoparathyroidism","autoimmune adrenal (Addisonian) insufficiency","type I interferons","interleukin-17 and interleukin-22","enamel hypoplasia","keratoconjunctivitis","autosomal recessive","Adrenal crisis","hyponatraemia and hyperkalaemia","tetany, laryngospasm or seizures","Fulminant autoimmune hepatitis","squamous carcinoma","AIRE gene sequencing","Anti-interferon-omega and anti-interferon-alpha autoantibodies","Short synacthen test","21-hydroxylase","intrinsic factor","IPEX syndrome (FOXP3 deficiency)","STAT1 gain-of-function mutation","DiGeorge syndrome","alfacalcidol or calcitriol","azole antifungals"],
   "aliases": [
     "Autoimmune polyendocrinopathy-candidiasis-ectodermal dystrophy",
     "Autoimmune polyglandular syndrome type 1",
@@ -68,7 +69,7 @@
       "Lifelong glucocorticoid and mineralocorticoid replacement for autoimmune adrenal (Addisonian) insufficiency, with stress-dose escalation during illness, surgery or trauma",
       "Correct autoimmune hypoparathyroidism with activated vitamin D analogues (alfacalcidol or calcitriol) plus calcium, monitoring for hypercalciuria and nephrocalcinosis",
       "Suppress chronic mucocutaneous candidiasis with azole antifungals, rotating agents and reviewing for azole resistance",
-      "Replace further endocrine axes as they fail — levothyroxine for autoimmune hypothyroidism, insulin for autoimmune diabetes, sex-steroid replacement for gonadal failure — and treat autoimmune hepatitis with corticosteroid-based immunosuppression such as azathioprine",
+      "Replace further endocrine axes as they fail, levothyroxine for autoimmune hypothyroidism, insulin for autoimmune diabetes, sex-steroid replacement for gonadal failure, and treat autoimmune hepatitis with corticosteroid-based immunosuppression such as azathioprine",
       "Lifelong multisystem surveillance for newly emerging autoimmune components, with periodic endocrine, hepatic and haematological screening",
       "Educate the family on adrenal-crisis recognition, provide an emergency parenteral hydrocortisone kit, and surveil the oral mucosa for squamous carcinoma given chronic candidiasis",
       "Coordinate care through clinical immunology and endocrinology with dietetic and dental input",
@@ -113,6 +114,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of apeced syndrome."
+    },
+    {
+      "id": "apeced_syndrome-apeced-syndrome-aps-1-extra-endocrine-aire-genetics-immunosuppression-total-management-nih-ese",
+      "title": "APECED Syndrome (APS-1 Extra-Endocrine, AIRE Genetics & Immunosuppression) Total Management (NIH / ESE)",
+      "page": "/kb/pathways/apeced-syndrome-aps-1-extra-endocrine-aire-genetics-immunosuppression-total-management-nih-ese.html"
     }
   ],
   "tables": [
@@ -160,11 +166,6 @@
       "id": "c1",
       "label": "Williams Textbook of Endocrinology",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 351-2",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [

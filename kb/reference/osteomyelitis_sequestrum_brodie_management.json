@@ -1,6 +1,7 @@
 {
   "id": "osteomyelitis_sequestrum_brodie_management",
   "name": "Osteomyelitis Sequestrum Brodie Management",
+  "hyTerms": ["Throbbing metaphyseal pain","refused movement","acute haematogenous","culture-first","anti-staph","sickle infarcts","Salmonella","gram-neg","detached dead bone","sequestrum-involucrum-cloacae","sequestrectomy-saucerisation","sclerotic small cavities","Brodie","curettage","probe-to-bone","diabetic foot osteomyelitis","deep biopsy","Brodie Garre Cierny-Mader","Probe-bone MRI culture-first 4-6-weeks","Blood-aspirate cultures","CRP","MRI penumbra","CT sequestra","biofilm"],
   "aliases": [
     "Acute-metaphyseal sickle-Salmonella",
     "Sequestrum involucrum cloacae",
@@ -35,5 +36,35 @@
       "MRI penumbra with CT sequestra",
       "Probe-to-bone with deep biopsy"
     ]
-  }
+  },
+  "figures": [
+    {
+      "id": "osteomyelitis-sequestrum-brodie-management-fig1",
+      "type": "image",
+      "title": "Osteomyelitis Sequestrum Brodie Abscess",
+      "src": "v1/kb/media/osteomyelitis-sequestrum-brodie-management-fig1.webp",
+      "alt": "Femoral radiograph showing sequestrum within involucrum plus tibial MRI showing Brodie abscess penumbra sign.",
+      "caption": "Chronic osteomyelitis radiograph and Brodie abscess MRI findings. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "osteomyelitis-sequestrum-brodie-management-fig2",
+      "type": "image",
+      "title": "Bony sequestrum in chronic osteomyelitis",
+      "src": "v1/kb/media/osteomyelitis-sequestrum-brodie-management-fig2.webp",
+      "alt": "Radiograph of a child's proximal femur photographed from film, showing a dense sequestrum with a blue ink arrow pointing at it.",
+      "caption": "Radiograph of chronic osteomyelitis of the proximal femur in a child showing a dense sequestrum within a radiolucent cloaca. Photographed from film with visible glare and banding; a hand-drawn blue ink arrow marks the lesion. Image: Sarindam7, CC BY-SA 3.0, Wikimedia Commons.",
+      "ar": 0.75,
+      "licence": "CC BY-SA 3.0",
+      "author": "Sarindam7",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bony_sequestrum_in_a_child_femur.jpg"
+    }
+  ],
+  "algorithms": [
+    {
+      "id": "osteomyelitis_sequestrum_brodie_management-acute-chronic-osteomyelitis-total-management-idsa-oviva-india",
+      "title": "Acute & Chronic Osteomyelitis Total Management (IDSA / OVIVA / India)",
+      "page": "/kb/pathways/acute-chronic-osteomyelitis-total-management-idsa-oviva-india.html"
+    }
+  ]
 }

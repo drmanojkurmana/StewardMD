@@ -1,6 +1,7 @@
 {
   "id": "cerebral_amyloid_angiopathy",
   "name": "Cerebral amyloid angiopathy",
+  "hyTerms": ["amyloid-beta protein","lobar intracerebral haemorrhage","sparing the deep grey structures","lobar cerebral microbleeds","cortical superficial siderosis","amyloid spells","Transient focal neurological episodes","Boston criteria","cerebral amyloid angiopathy-related inflammation","oedematous white matter change","amyloid-related imaging abnormalities","anti-amyloid antibody therapies","susceptibility-weighted imaging","Amyloid PET","cerebrospinal fluid amyloid and tau markers","corticosteroids","blood pressure control","antiseizure medication","Hypertensive deep intracerebral haemorrhage","Reversible cerebral vasoconstriction syndrome","Alzheimer disease"],
   "aliases": [
     "CAA",
     "congophilic angiopathy",
@@ -107,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of cerebral amyloid angiopathy."
+    },
+    {
+      "id": "cerebral_amyloid_angiopathy-cerebral-amyloid-angiopathy-total-management-aha-asa-ich-2022-boston-criteria-v2-0",
+      "title": "Cerebral Amyloid Angiopathy Total Management (AHA/ASA ICH 2022 / Boston Criteria v2.0)",
+      "page": "/kb/pathways/cerebral-amyloid-angiopathy-total-management-aha-asa-ich-2022-boston-criteria-v2-0.html"
     }
   ],
   "tables": [
@@ -154,11 +160,6 @@
       "id": "c1",
       "label": "Bradley and Daroff Neurology in Clinical Practice",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 112-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -625,7 +626,7 @@
           "cite": "c2"
         }
       ],
-      "footnote": "Footnote letters a and b appear on the AL and AA rows in the source but their text is not printed. The Abeta row layout is as printed."
+      "footnote": "Footnote letters a and b appear on the AL and AA rows in the reference but their text is not printed. The Abeta row layout is as printed."
     }
   ],
   "flowcharts": [
@@ -758,6 +759,29 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "cerebral-amyloid-angiopathy-fig1",
+      "type": "image",
+      "title": "Cerebral amyloid angiopathy: amyloid-laden vessels",
+      "src": "v1/kb/media/cerebral-amyloid-angiopathy-fig1.webp",
+      "alt": "Amyloid-beta immunostain of cortex showing stained vessel walls and plaques in cerebral amyloid angiopathy.",
+      "caption": "Amyloid-beta stain showing amyloid-laden cortical vessels and plaques in cerebral amyloid angiopathy. Image: Nephron, CC BY-SA 3.0, Wikimedia Commons.",
+      "ar": 0.6667,
+      "licence": "CC BY-SA 3.0",
+      "author": "Nephron",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cerebral_amyloid_angiopathy_-2b-_amyloid_beta_-_intermed_mag.jpg"
+    },
+    {
+      "id": "cerebral-amyloid-angiopathy-fig2",
+      "type": "image",
+      "title": "Amyloid Angiopathy Brain MRI",
+      "src": "v1/kb/media/cerebral-amyloid-angiopathy-fig2.webp",
+      "alt": "Axial SWI brain MRI with arrows marking strictly lobar cortical microbleeds, superficial siderosis and spared basal ganglia and thalami.",
+      "caption": "Brain SWI MRI showing strictly lobar microbleeds with spared deep structures. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

@@ -1,0 +1,259 @@
+{
+  "id": "hepatitis_d",
+  "name": "Hepatitis D virus infection",
+  "hyTerms": [
+    "Total anti-HDV antibody",
+    "HDV RNA",
+    "Anti-HDV IgM",
+    "Hepatitis B markers and HBV DNA",
+    "Transient elastography",
+    "Flare of chronic hepatitis B",
+    "Acute hepatitis of another cause",
+    "Autoimmune hepatitis",
+    "Refer to a liver specialist",
+    "Peginterferon alfa",
+    "Bulevirtide",
+    "Treat hepatitis B when indicated",
+    "Liver cancer and varices surveillance",
+    "Liver transplantation"
+  ],
+  "aliases": [
+    "HDV infection",
+    "delta hepatitis",
+    "hepatitis delta",
+    "chronic hepatitis D"
+  ],
+  "class": "infective",
+  "system": "Gastroenterology / Infectious disease",
+  "specialty": "Hepatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Hepatitis Delta Infection: A Clinical Review. Seminars in Liver Disease, 2023",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Occurs only in people who have hepatitis B surface antigen, because the virus borrows its envelope from hepatitis B",
+      "Co-infection (both viruses together) clears in over 90 percent; superinfection of chronic hepatitis B becomes chronic in up to 80 percent",
+      "It raises the risk of cirrhosis 2 to 3 times and of liver cancer 3 to 6 times compared with hepatitis B alone",
+      "European and Asian-Pacific guidance advises testing everyone with hepatitis B surface antigen; American guidance was risk-based at the time of the 2023 review",
+      "Hepatitis B antiviral tablets do not act on hepatitis D"
+    ],
+    "pathophysiology": "Hepatitis D is a small circular RNA virus that multiplies in liver cells and needs hepatitis B surface antigen to assemble and spread. Liver injury is more aggressive than in hepatitis B alone, and cirrhosis can develop within about 5 years. Spread is mainly through blood.",
+    "additionalDifferentials": [
+      "Flare of chronic hepatitis B: HDV RNA negative",
+      "Acute hepatitis of another cause",
+      "Autoimmune hepatitis"
+    ],
+    "additionalInvestigations": [
+      "Total anti-HDV antibody: First test in anyone with hepatitis B surface antigen",
+      "HDV RNA: Confirms active infection and monitors treatment",
+      "Anti-HDV IgM: Appears 2 to 4 weeks after symptoms; may rise again in flares",
+      "Hepatitis B markers and HBV DNA: Defines co-infection or superinfection",
+      "Transient elastography: Preferred non-invasive fibrosis test, though it may overestimate"
+    ],
+    "redFlags": [
+      "Jaundice with confusion or raised INR",
+      "Unexplained flare in a patient with stable hepatitis B",
+      "Ascites or variceal bleeding",
+      "New liver lesion"
+    ],
+    "prognosis": "WHO regards it as the most severe form of chronic viral hepatitis: 30 to 50 percent already have cirrhosis at diagnosis, and the risk of death is about double that of hepatitis B alone.",
+    "pitfalls": [
+      "Never testing for it: only about 1 in 10 eligible patients had been tested in the cited cohorts",
+      "Assuming a low HBV DNA means quiet disease",
+      "Relying on hepatitis B tablets to treat it"
+    ],
+    "management": [
+      "Refer to a liver specialist: All patients with detectable HDV RNA",
+      "Peginterferon alfa: Off-label, usually 12 months; lasting clearance in about 20 percent and late relapse is common",
+      "Bulevirtide: Entry inhibitor given by daily injection, approved in Europe for compensated liver disease; check local availability",
+      "Treat hepatitis B when indicated: Does not clear hepatitis D",
+      "Liver cancer and varices surveillance: In cirrhosis or advanced fibrosis",
+      "Liver transplantation: For decompensated disease or selected liver cancer",
+      "Prevention: Hepatitis B vaccination prevents hepatitis D, but does not protect someone who already has hepatitis B; advise on safe injection and blood exposure"
+    ],
+    "references": [
+      "Hepatitis Delta Infection: A Clinical Review. Seminars in Liver Disease, 2023. https://pmc.ncbi.nlm.nih.gov/articles/PMC10620035/",
+      "Hepatitis D fact sheet. World Health Organization (28 July 2026). https://www.who.int/news-room/fact-sheets/detail/hepatitis-d"
+    ],
+    "crossLinks": [
+      "chronic_hepatitis",
+      "VIRAL_HEPATITIS",
+      "hepatocellular_carcinoma",
+      "decomp_cirrhosis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Hepatitis Delta Infection: A Clinical Review. Seminars in Liver Disease, 2023",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10620035/"
+    },
+    {
+      "id": "c2",
+      "label": "Hepatitis D fact sheet. World Health Organization (28 July 2026)",
+      "kind": "web",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/hepatitis-d"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "hepatitis_d-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Total anti-HDV antibody",
+          "cells": [
+            {
+              "text": "First test in anyone with hepatitis B surface antigen"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "HDV RNA",
+          "cells": [
+            {
+              "text": "Confirms active infection and monitors treatment"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Anti-HDV IgM",
+          "cells": [
+            {
+              "text": "Appears 2 to 4 weeks after symptoms; may rise again in flares"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hepatitis B markers and HBV DNA",
+          "cells": [
+            {
+              "text": "Defines co-infection or superinfection"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Transient elastography",
+          "cells": [
+            {
+              "text": "Preferred non-invasive fibrosis test, though it may overestimate"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "hepatitis_d-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Flare of chronic hepatitis B",
+          "cells": [
+            {
+              "text": "HDV RNA negative"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "hepatitis_d-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Refer to a liver specialist",
+          "cells": [
+            {
+              "text": "All patients with detectable HDV RNA"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Peginterferon alfa",
+          "cells": [
+            {
+              "text": "Off-label, usually 12 months; lasting clearance in about 20 percent and late relapse is common"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Bulevirtide",
+          "cells": [
+            {
+              "text": "Entry inhibitor given by daily injection, approved in Europe for compensated liver disease; check local availability"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Treat hepatitis B when indicated",
+          "cells": [
+            {
+              "text": "Does not clear hepatitis D"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Liver cancer and varices surveillance",
+          "cells": [
+            {
+              "text": "In cirrhosis or advanced fibrosis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Liver transplantation",
+          "cells": [
+            {
+              "text": "For decompensated disease or selected liver cancer"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Prevention",
+          "cells": [
+            {
+              "text": "Hepatitis B vaccination prevents hepatitis D, but does not protect someone who already has hepatitis B; advise on safe injection and blood exposure"
+            }
+          ],
+          "cite": "c2"
+        }
+      ]
+    }
+  ]
+}

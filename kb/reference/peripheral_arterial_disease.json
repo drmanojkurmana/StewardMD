@@ -1,6 +1,7 @@
 {
   "id": "peripheral_arterial_disease",
   "name": "Peripheral arterial disease",
+  "hyTerms": ["intermittent claudication","ankle-brachial index","Critical limb ischaemia","Acute limb ischaemia","atherosclerosis","rest pain","non-healing ulcers","gangrene","diminished or absent pulses","arterial bruits","delayed capillary refill","medial calcification","Toe-brachial index","Duplex ultrasound","CT or MR angiography","supervised walking exercise programme","cilostazol","endovascular angioplasty","surgical bypass","embolectomy","thrombolysis","antiplatelet therapy","statin therapy","smoking cessation","Lumbar spinal stenosis","neurogenic claudication","myocardial infarction","cardiovascular death"],
   "aliases": [
     "PAD",
     "peripheral vascular disease",
@@ -57,11 +58,14 @@
     ],
     "references": [
       "Harrison's Principles of Internal Medicine, 22e",
-      "ESC/ACC-AHA guidelines"
+      "ESC/ACC-AHA guidelines",
+      "2024 ESC Guidelines for the management of peripheral arterial and aortic diseases",
+      "COMPASS and VOYAGER PAD trials of rivaroxaban 2.5 mg twice daily with aspirin",
+      "STRIDE trial (Lancet 2025): semaglutide 1 mg weekly in PAD with type 2 diabetes improved maximum walking distance"
     ],
     "crossLinks": [],
     "management": [
-      "Provide cardiovascular risk reduction as the foundation with statin therapy, antiplatelet therapy and control of blood pressure and glucose, since PAD marks widespread atherosclerosis",
+      "Provide cardiovascular risk reduction as the foundation with statin therapy, antiplatelet therapy and control of blood pressure and glucose, since PAD marks widespread atherosclerosis; in symptomatic PAD without high bleeding risk, low-dose rivaroxaban 2.5 mg twice daily with aspirin reduces major cardiovascular and limb events, including after revascularisation, and in PAD with type 2 diabetes semaglutide improved walking distance",
       "Support smoking cessation as the single most important modifiable measure",
       "Prescribe a supervised walking exercise programme to improve claudication distance",
       "Offer cilostazol for symptomatic claudication where not contraindicated",
@@ -100,7 +104,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: Provide cardiovascular risk reduction as the foundation with statin therapy, antiplatelet therapy and control of blood pressure and glucose, since PAD marks widespread atherosclerosis"
+          "action": "Targeted management: Provide cardiovascular risk reduction as the foundation with statin therapy, antiplatelet therapy and control of blood pressure and glucose, since PAD marks widespread atherosclerosis; in symptomatic PAD without high bleeding risk, low-dose rivaroxaban 2.5 mg twice daily with aspirin reduces major cardiovascular and limb events, including after revascularisation, and in PAD with type 2 diabetes semaglutide improved walking distance"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -439,6 +443,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "peripheral-arterial-disease-fig1",
+      "type": "image",
+      "title": "Peripheral Arterial Disease Pathology",
+      "src": "v1/kb/media/peripheral-arterial-disease-fig1.webp",
+      "alt": "Illustration of peripheral arterial disease showing femoral and popliteal arteries, distal ischemic ulcer, and cross-section with atherosclerotic plaque stenosis.",
+      "caption": "Diagram showing arterial atherosclerosis causing luminal stenosis and distal lower extremity ischaemic ulcer. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

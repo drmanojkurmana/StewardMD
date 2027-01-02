@@ -3,7 +3,7 @@
  * Proves the flag-gated Whisper wiring in voice.js WITHOUT changing Fast Dictation:
  *   • flag OFF  ⇒ available().whisper=false, NO Fast/Clinical selector, dialog identical to before;
  *   • flag ON but no native plugin (web) ⇒ still false (Whisper is native-only);
- *   • flag ON + native plugin present ⇒ available().whisper=true, selector appears (Fast default);
+ *   • flag ON + native plugin present ⇒ available().whisper=true; no engine/tier buttons (picked for the device);
  *   • listen({engine:"clinical"}) routes to SMD_NATIVE.transcribeWhisper; when unavailable it emits
  *     "clinical-unavailable" and returns null (NEVER auto-cloud);
  *   • listen({engine:"fast"}) / no engine NEVER touch Whisper (Fast path untouched).
@@ -113,12 +113,12 @@ try {
 
   const d2 = await J(`
     SMD_VOICE.openDialog({ target: "reasoning" });
-    var modes = document.querySelector(".smdv-modes");
-    var btns = modes ? [].map.call(modes.querySelectorAll(".smdv-mode"), function(b){ return b.getAttribute("data-mode") + (b.classList.contains("on") ? ":on" : ""); }) : [];
-    return JSON.stringify({ present: !!modes, btns: btns });
+    return JSON.stringify({ modes: document.querySelectorAll(".smdv-modes,.smdv-mode").length, tiers: document.querySelectorAll(".smdv-tiers,.smdv-tier").length, lang: !!document.querySelector("#smdvLangBtn") });
   `);
-  ok(d2.present === true, "flag ON + plugin → Fast/Clinical selector appears");
-  ok(JSON.stringify(d2.btns) === JSON.stringify(["fast:on", "clinical"]), "selector shows Fast (default ON) + Clinical: " + d2.btns.join(","));
+  // Since 2026-12-16 (owner: "Remove big buttons"): no Fast/Clinical or tier buttons, the engine and
+  // model are picked for the device; one quiet language button remains.
+  ok(d2.modes === 0 && d2.tiers === 0, "flag ON + plugin → still NO Fast/Clinical or tier buttons (picked automatically)");
+  ok(d2.lang === true, "flag ON + plugin → one quiet language button");
 
   const c2 = await J(`
     window.__wCalled = null;
@@ -138,22 +138,14 @@ try {
   `);
   ok(f2.touchedWhisper === false, "listen({engine:'fast'}) with plugin present STILL never touches Whisper (Fast unchanged)");
 
-  // ===== 4) Uninstall button — appears when a model is installed, deletes via the bridge =====
-  // The SW's activate-reload can wipe the injected window stub mid-run (fires at most once per
-  // version), so retry: re-inject stub + reopen until the control renders — this converges.
-  let dmText = "", dmPresent = false;
-  for (let attempt = 0; attempt < 8 && !dmPresent; attempt++) {
-    await setup(true, true);
-    await ev(`SMD_VOICE.openDialog({ target: "reasoning" });`);
-    await sleep(350);
-    const r = await J(`var b = document.querySelector("#smdvModelMgr .smdv-model-del"); return JSON.stringify({ present: !!b, text: b ? b.textContent : "" });`);
-    if (r && r.present) { dmPresent = true; dmText = r.text; }
-  }
-  ok(dmPresent, "installed model → 'Remove Clinical model' button appears: \"" + dmText + "\"");
-  // (The button's onclick calls window.confirm(), which blocks a headless renderer — so we exercise
-  //  the bridge the button uses, directly, to prove the delete path is wired.)
+  // ===== 4) No "Remove model" button in the sheet any more: models are managed in Settings > Voice models.
+  await setup(true, true);
+  await ev(`SMD_VOICE.openDialog({ target: "reasoning" });`);
+  await sleep(350);
+  const dm = await J(`return JSON.stringify({ present: !!document.querySelector("#smdvModelMgr, .smdv-model-del") });`);
+  ok(dm.present === false, "the sheet has no 'Remove Clinical model' button (Settings keeps delete)");
   const dz = await J(`if (window.SMD_NATIVE && window.SMD_NATIVE.deleteWhisperModel) window.SMD_NATIVE.deleteWhisperModel(); return JSON.stringify({ deleted: window.__wDeleted });`);
-  ok(dz.deleted === true, "SMD_NATIVE.deleteWhisperModel() removes the downloaded model (bridge wired)");
+  ok(dz.deleted === true, "SMD_NATIVE.deleteWhisperModel() still removes the downloaded model (bridge wired)");
 
   console.log(fails === 0 ? "\nALL GREEN — MaiK Scribe Phase-C wiring test passed" : `\n${fails} FAILED`);
 } catch (e) { console.error("HARNESS ERROR:", e.message); fails++; }

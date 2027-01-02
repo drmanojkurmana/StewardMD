@@ -110,20 +110,27 @@
   }
 
   // ---- feed the app's existing surfaces ----------------------------------------------------------
-  function pushToICU(bundle) {
+  // opts: { hospitalId, patientRef, expect }. ICU decides which record this belongs to BEFORE anything
+  // is written; on a refusal nothing is written and out.error says why.
+  function pushToICU(bundle, opts) {
+    opts = opts || {};
     var out = { labs: 0, vitals: 0, imaging: 0 };
     try {
       var demo = demographics(bundle);
-      var pid = (bundle.patient && bundle.patient.id) || "";
+      var pid = (bundle.patient && bundle.patient.id) || opts.patientRef || "", hid = opts.hospitalId || "";
+      if (!(window.ICU && window.ICU.beginPatientImport)) { out.error = "The ICU dashboard is not ready yet. Try again in a moment."; return out; }
+      var gate = window.ICU.beginPatientImport({ source: "Connect EMR", hospitalId: hid, patientId: pid, name: demo.name, mrn: demo.mrn, expect: opts.expect });
+      if (!gate || !gate.ok) { out.error = (gate && gate.message) || "This patient could not be opened in ICU. Try again."; return out; }
+      if (gate.message) out.note = gate.message;
       if (window.ICU && window.ICU.ingestPatient) window.ICU.ingestPatient({ name: demo.name, sex: demo.sex, age: demo.age, mrn: demo.mrn, diagnosis: demo.diagnosis });
       var labs = labRows(bundle), vitals = vitalsFromObs(bundle);
       if ((labs.length || Object.keys(vitals).length) && window.ICU && window.ICU.ingestWardHistory) {
-        window.ICU.ingestWardHistory({ patient: { name: demo.name }, patientId: pid, source: "Connect EMR", labs: labs, vitals: Object.keys(vitals).length ? vitals : undefined });
+        window.ICU.ingestWardHistory({ patient: { name: demo.name }, patientId: pid, hospitalId: hid, source: "Connect EMR", labs: labs, vitals: Object.keys(vitals).length ? vitals : undefined });
         out.labs = labs.length; out.vitals = Object.keys(vitals).length;
       }
       var img = imagingRows(bundle);
-      if (img.length && window.ICU && window.ICU.ingestWardImaging) { window.ICU.ingestWardImaging({ patientId: pid, source: "Connect EMR", imaging: img }); out.imaging = img.length; }
-    } catch (e) {}
+      if (img.length && window.ICU && window.ICU.ingestWardImaging) { window.ICU.ingestWardImaging({ patientId: pid, hospitalId: hid, source: "Connect EMR", imaging: img }); out.imaging = img.length; }
+    } catch (e) { out.error = "Some of this patient's data could not be loaded. Try again."; }
     return out;
   }
   function sendMedsToList(bundle) {
@@ -137,9 +144,12 @@
 
   // ---- UI ----------------------------------------------------------------------------------------
   function close() { var o = document.getElementById("smdConnectPtOverlay"); if (o && o.parentNode) o.parentNode.removeChild(o); }
-  function msg(k, t) { var m = document.getElementById("cptMsg"); if (m) { m.textContent = t || ""; m.style.color = k === "err" ? "#e5484d" : k === "warn" ? "#d9a441" : "var(--slate,#9bb0c2)"; } }
+  function msg(k, t) { var m = document.getElementById("cptMsg"); if (m) { m.textContent = t || ""; m.style.color = k === "err" ? "#e5484d" : k === "warn" ? (/(^| )(v3-)?dark( |$)/.test(document.body.className) ? "#d9a441" : "#8a5a00") : "var(--slate,#9bb0c2)"; } }
 
   function open(preTenant, prePatient, preConn, preName) {
+    // The ICU dashboard and the medication list may still be lazy stubs; start loading them so a sync or
+    // "Send to med list" finds them (lazyparity1).
+    try { if (window.SMD_LAZY_BOOT && SMD_LAZY_BOOT.load) { SMD_LAZY_BOOT.load("icu"); SMD_LAZY_BOOT.load("drugs_ddi"); } } catch (e) {}
     if (!flagOn()) { tt("Connect EMR is off."); return; }
     close();
     var ov = document.createElement("div"); ov.id = "smdConnectPtOverlay";
@@ -205,6 +215,12 @@
     }).catch(function () { if (box) box.innerHTML = '<div style="font-size:12.5px;color:#e5484d">Search error.</div>'; });
   }
 
+  // icu.js may still be a lazy stub; wait for the real one so the identity check runs first.
+  function icuReady() {
+    if (window.ICU && !ICU.__lazyBoot) return Promise.resolve();
+    try { if (window.SMD_LAZY_BOOT && SMD_LAZY_BOOT.load) return Promise.resolve(SMD_LAZY_BOOT.load("icu")).then(null, function () {}); } catch (e) {}
+    return Promise.resolve();
+  }
   function doPull(connId, preName) {
     connId = (typeof connId === "string") ? connId : "";   // onclick passes an Event; only a roster auto-pull passes the connectionId string
     var tid = (document.getElementById("cptTenant") || {}).value, ref = ((document.getElementById("cptRef") || {}).value || "").trim();
@@ -212,6 +228,7 @@
     if (!ref) { msg("err", "Enter a patient reference."); return; }
     if (!C()) { msg("err", "Connect is unavailable."); return; }
     var btn = document.getElementById("cptPull"); if (btn) btn.disabled = true; msg("", "Pulling...");
+    var expect = (window.ICU && ICU.importToken) ? ICU.importToken() : undefined;   // who is open in ICU while the pull runs
     C().pullContext({ tenantId: tid, patientRef: ref, connectionId: connId || undefined }).then(function (r) {
       if (btn) btn.disabled = false;
       if (!r || !r.ok) { msg("err", "Could not pull: " + ((r && r.error) || "failed")); return; }
@@ -220,9 +237,12 @@
       // Some FHIR servers carry no Patient.name (the name lives on Encounter.subject.display, which the roster
       // already resolved). Fall back to the roster's name so an admitted patient is never "Unknown".
       if (preName && (!b.patient || !b.patient.name)) { b.patient = b.patient || {}; b.patient.name = { text: preName }; }
-      var icu = pushToICU(b);
-      msg("ok", "Loaded into ICU: " + icu.labs + " lab value(s).");
-      renderSummary(b, icu);
+      return icuReady().then(function () {
+        var icu = pushToICU(b, { hospitalId: tid, patientRef: ref, expect: expect });
+        if (icu.error) { msg("err", icu.error); return; }
+        msg("ok", "Loaded into ICU: " + icu.labs + " lab value(s)." + (icu.note ? " " + icu.note : ""));
+        renderSummary(b, icu);
+      });
     }).catch(function () { if (btn) btn.disabled = false; msg("err", "Network error."); });
   }
 
@@ -346,9 +366,9 @@
         if (p.patientFirstName && (!b.patient || !b.patient.name)) { b.patient = b.patient || {}; b.patient.name = { text: p.patientFirstName }; }
         var dem = demographics(b); if (p.bedName) dem.bed = p.bedName;
         if (!(window.ICU && ICU.addWardPatientToRoster)) { tt("Open the ICU dashboard and pick a unit first."); return false; }
-        return Promise.resolve(ICU.addWardPatientToRoster({ patient: dem, patientId: p.patientId, source: "Connect EMR", labs: labRows(b) })).then(function () {
+        return Promise.resolve(ICU.addWardPatientToRoster({ patient: dem, patientId: p.patientId, hospitalId: tenantId, source: "Connect EMR", labs: labRows(b) })).then(function () {
           tt("Added " + (dem.name ? pv("name", dem.name) : "patient") + " to " + (ICU.currentUnitLabel ? ICU.currentUnitLabel() : "the dashboard")); return true;
-        }, function () { tt("Couldn’t add — open the dashboard and choose a unit first."); return false; });
+        }, function () { tt("Couldn’t add: open the dashboard and choose a unit first."); return false; });
       });
     }
     function loadRoster(id) {

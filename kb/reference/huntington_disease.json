@@ -1,6 +1,7 @@
 {
   "id": "huntington_disease",
   "name": "Huntington disease",
+  "hyTerms": ["expanded CAG repeat","HTT gene","polyglutamine tract","huntingtin protein","toxic gain of function","medium spiny neurons","striatum","rigidity and bradykinesia","expanded CAG trinucleotide repeat","anticipation","paternal transmission","suicide risk","Predictive genetic testing","pre- and post-test counselling","atrophy of the caudate and putamen","suicidal ideation","dysphagia","aspiration risk","Juvenile-onset (Westphal) variant","seizures","striatal atrophy","acanthocytes","neuroacanthocytosis","Sydenham chorea","tardive dyskinesia","Wilson disease","Dentatorubral-pallidoluysian atrophy","VMAT2 inhibitors","tetrabenazine","deutetrabenazine","dopamine-blocking antipsychotics","antidepressants","swallowing assessment","weight loss","autosomal dominant inheritance","relentlessly progressive","aspiration pneumonia","disease-modifying therapy"],
   "aliases": [
     "HD",
     "Huntington's chorea",
@@ -55,12 +56,14 @@
     ],
     "references": [
       "Harrison's Principles of Internal Medicine, 22e",
-      "Bradley's Neurology in Clinical Practice"
+      "Bradley's Neurology in Clinical Practice",
+      "Furr Stimming E, Claassen DO, Kayson E, et al. Safety and efficacy of valbenazine for the treatment of chorea associated with Huntington's disease (KINECT-HD): a phase 3, randomised, double-blind, placebo-controlled trial. Lancet Neurol 2023;22(6):494-504"
     ],
     "crossLinks": [],
     "management": [
-      "Reduce disabling chorea with dopamine-depleting VMAT2 inhibitors such as tetrabenazine or deutetrabenazine, or with dopamine-blocking antipsychotics",
+      "Reduce disabling chorea with dopamine-depleting VMAT2 inhibitors such as tetrabenazine, deutetrabenazine or valbenazine, or with dopamine-blocking antipsychotics",
       "Treat psychiatric features on their own merits, using antidepressants for depression and antipsychotics for irritability or psychosis, with active suicide-risk monitoring",
+      "Valbenazine (FDA approved for Huntington chorea in August 2023) reduced the total maximal chorea score by 3.2 points more than placebo at 12 weeks; all VMAT2 inhibitors can worsen depression and suicidality, so screen mood before and during treatment",
       "Support cognitive decline and behaviour with structured care, and treat the rigidity and bradykinesia that predominate in juvenile and late-stage disease",
       "Provide multidisciplinary supportive care with physiotherapy, occupational and speech therapy, and swallowing assessment to reduce aspiration risk",
       "Optimise nutrition to counter weight loss, with feeding support in advanced disease",
@@ -98,7 +101,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: Reduce disabling chorea with dopamine-depleting VMAT2 inhibitors such as tetrabenazine or deutetrabenazine, or with dopamine-blocking antipsychotics"
+          "action": "Targeted management: Reduce disabling chorea with dopamine-depleting VMAT2 inhibitors such as tetrabenazine, deutetrabenazine or valbenazine, or with dopamine-blocking antipsychotics"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -106,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of huntington disease."
+    },
+    {
+      "id": "huntington_disease-huntington-disease-total-management-aan-ehdn-mds-guidelines",
+      "title": "Huntington Disease Total Management (AAN / EHDN / MDS Guidelines)",
+      "page": "/kb/pathways/huntington-disease-total-management-aan-ehdn-mds-guidelines.html"
     }
   ],
   "tables": [
@@ -135,7 +143,7 @@
         ],
         [
           "Management Strategy",
-          "Reduce disabling chorea with dopamine-depleting VMAT2 inhibitors such as tetrabenazine or deutetrabenazine, or with",
+          "Reduce disabling chorea with dopamine-depleting VMAT2 inhibitors such as tetrabenazine, deutetrabenazine or valbenazine, or with",
           "Core treatment modality"
         ],
         [
@@ -153,11 +161,6 @@
       "id": "c1",
       "label": "Harrison's Principles of Internal Medicine / Bradley's Neurology in Clinical Practice",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 61-6",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -757,6 +760,26 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "huntington-disease-fig1",
+      "type": "image",
+      "title": "Huntington Disease Neuropathology",
+      "src": "v1/kb/media/huntington-disease-fig1.webp",
+      "alt": "Coronal brain illustration demonstrating caudate nucleus atrophy and boxcar lateral ventricles alongside degenerating neurons with mutant huntingtin aggregates and GABAergic neuron loss.",
+      "caption": "Diagram showing caudate nucleus atrophy, boxcar lateral ventricles, and mutant huntingtin aggregates. Illustration: StewardMD original.",
+      "ar": 1.3333
+    },
+    {
+      "id": "huntington-disease-fig2",
+      "type": "image",
+      "title": "Huntington Disease MRI",
+      "src": "v1/kb/media/huntington-disease-fig2.webp",
+      "alt": "Axial and coronal T1 brain MRI with arrows marking bilateral caudate atrophy and boxcar frontal horns plus normal inset.",
+      "caption": "Brain MRI showing bilateral caudate atrophy and boxcar ventricles. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

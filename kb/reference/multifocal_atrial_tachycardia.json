@@ -1,6 +1,7 @@
 {
   "id": "multifocal_atrial_tachycardia",
   "name": "multifocal atrial tachycardia",
+  "hyTerms": ["at least three distinct P-wave morphologies","varying PP, PR and RR intervals","above 100 per minute","decompensated chronic obstructive pulmonary disease","isoelectric baseline","atrial fibrillation","theophylline toxicity","hypokalaemia","hypomagnesaemia","Magnesium and potassium repletion","non-dihydropyridine calcium-channel blocker","verapamil or diltiazem","Direct-current cardioversion is ineffective","enhanced automaticity","twelve-lead ECG","arterial blood gas analysis","theophylline level","echocardiography","wandering atrial pacemaker","atrioventricular nodal reentrant tachycardia"],
   "aliases": [
     "MAT",
     "chaotic atrial tachycardia"
@@ -108,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of multifocal atrial tachycardia."
+    },
+    {
+      "id": "multifocal_atrial_tachycardia-focal-multifocal-atrial-tachycardia-total-management-acc-aha-hrs-esc-svt",
+      "title": "Focal & Multifocal Atrial Tachycardia Total Management (ACC/AHA/HRS & ESC SVT)",
+      "page": "/kb/pathways/focal-multifocal-atrial-tachycardia-total-management-acc-aha-hrs-esc-svt.html"
     }
   ],
   "tables": [

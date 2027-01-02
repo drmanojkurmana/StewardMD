@@ -1,0 +1,347 @@
+{
+  "v": 1,
+  "module": "sca-aortic-disease",
+  "subject": "ss-cardiology",
+  "title": "Diseases of the Aorta: Aneurysms and Acute Syndromes",
+  "minutes": 10,
+  "steps": [
+    {
+      "tx": "The **Stanford classification** categorizes acute aortic dissections based on involvement of the ascending aorta into **Type A** involving the ascending aorta requiring emergency surgery, and **Type B** confined to the descending aorta managed medically unless acute ischemic or vascular complications develop.",
+      "say": "The Stanford classification categorizes acute aortic dissections based on involvement of the ascending aorta into Type A involving the ascending aorta requiring emergency surgery, and Type B confined to the descending aorta managed medically unless acute ischemic or vascular complications develop.",
+      "vis": {
+        "kind": "compare",
+        "left": {
+          "title": "Stanford Type A Dissection",
+          "points": [
+            "Involves ascending aorta (regardless of tear origin)",
+            "Mortality 1% to 2% per hour if untreated",
+            "Complicated by tamponade, acute AR, coronary malperfusion",
+            "Mandatory immediate open surgical replacement"
+          ]
+        },
+        "right": {
+          "title": "Stanford Type B Dissection",
+          "points": [
+            "Confined to descending aorta distal to left subclavian",
+            "Initial management is medical anti-impulse therapy",
+            "TEVAR indicated for complicated type B dissection",
+            "Lower early mortality than type A dissection"
+          ]
+        }
+      }
+    },
+    {
+      "tx": "Axial and coronal contrast views show a thin flap crossing the ascending aorta that splits flow into bright true and darker false channels. The tear sits above the valve in the ascending segment, matching **Stanford** **ascending** disease in the lesson. That label matters because ascending involvement demands emergency **surgery** rather than tablets alone to avert rupture or tamponade.",
+      "say": "The scans show an intimal flap in the ascending aorta with separate true and false lumens seen in two planes. Because the ascending segment is involved, the case fits Stanford Type A in the lesson. That distinction drives care since Type A needs emergency open repair while uncomplicated descending disease starts with medical control. Use the two views to trace the flap and name each lumen.",
+      "vis": {
+        "kind": "image",
+        "src": "v1/lessons/media/sca-aortic-disease-gen1.webp",
+        "alt": "Paired axial and coronal CT views show an ascending aortic flap separating true and false lumens.",
+        "caption": "CT shows ascending dissection flap with true and false lumens. Illustration: StewardMD original.",
+        "ar": 1.3393
+      }
+    },
+    {
+      "tx": "**Initial medical management** of acute aortic dissection targets heart rate < **60** bpm and systolic blood pressure between **100** and **120** mmHg using intravenous beta-blockers such as esmolol or labetalol to decrease aortic wall **shear stress** (dP/dt). Vasodilators are added only after heart rate control is established.",
+      "say": "Initial medical management of acute aortic dissection targets heart rate less than 60 bpm and systolic blood pressure between 100 and 120 mmHg using intravenous beta-blockers such as esmolol or labetalol to decrease aortic wall shear stress (dP/dt). Vasodilators are added only after heart rate control is established.",
+      "vis": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "id": "a",
+            "label": "Acute Aortic Dissection Confirmed on CT Angiography"
+          },
+          {
+            "id": "b",
+            "label": "Start IV Beta-Blocker (Esmolol / Labetalol): Target HR < 60 bpm"
+          },
+          {
+            "id": "c",
+            "label": "Add Vasodilator (Nitroprusside / Nicardipine): SBP 100-120 mmHg"
+          },
+          {
+            "id": "d",
+            "label": "Type A -> Emergency OR; Uncomplicated Type B -> ICU Care"
+          }
+        ],
+        "edges": [
+          [
+            "a",
+            "b",
+            "Reduce dP/dt sheer stress first"
+          ],
+          [
+            "b",
+            "c",
+            "Control blood pressure safely"
+          ],
+          [
+            "c",
+            "d",
+            "Definitive triage"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "**Intramural hematoma** arises from spontaneous rupture of aortic media **vasa vasorum** without an identifiable intimal tear on imaging, appearing on noncontrast CT as a hyperdense, crescentic thickening of the aortic wall without flow in a false lumen. Ascending aortic involvement mandates emergency surgical replacement.",
+      "say": "Intramural hematoma arises from spontaneous rupture of aortic media vasa vasorum without an identifiable intimal tear on imaging, appearing on noncontrast CT as a hyperdense, crescentic thickening of the aortic wall without flow in a false lumen. Ascending aortic involvement mandates emergency surgical replacement.",
+      "vis": {
+        "kind": "compare",
+        "left": {
+          "title": "Type A Intramural Hematoma",
+          "points": [
+            "Involves ascending aortic wall",
+            "High rate of progression to overt dissection or rupture",
+            "Emergency median sternotomy surgical replacement",
+            "Noncontrast CT is essential for visualization"
+          ]
+        },
+        "right": {
+          "title": "Type B Intramural Hematoma",
+          "points": [
+            "Confined to descending thoracic aorta",
+            "Initial medical therapy with strict blood pressure control",
+            "TEVAR indicated for progression, expansion, or pain",
+            "Serial CT surveillance at 1, 3, 6, and 12 months"
+          ]
+        }
+      }
+    },
+    {
+      "tx": "The scan shows a bright **intramural hematoma** as a smooth **hyperdense crescent** around a round aortic lumen without a visible tear. The inset confirms absent **false lumen** flow after contrast. This pattern fits bleeding from the **vasa vasorum** rather than dissection, so recognizing wall blood with no moving false channel guides urgent surgical judgment when the ascending segment is involved.",
+      "say": "The main view shows the aortic circle with a bright rim of blood in the wall and no tear flap. The small contrast inset shows no flow outside the true channel. That combination means blood within the wall itself, as when small wall vessels rupture, rather than a dissection with a moving false passage. Spotting the crescent plus absent flow explains why this case is grouped apart from classic dissection.",
+      "vis": {
+        "kind": "image",
+        "src": "v1/lessons/media/sca-aortic-disease-gen2.webp",
+        "alt": "Axial chest scan shows aortic lumen with bright wall crescent plus inset confirming no false channel flow.",
+        "caption": "Wall crescent without false flow marks wall blood Illustration: StewardMD original.",
+        "ar": 1.3393
+      }
+    },
+    {
+      "tx": "**Penetrating atherosclerotic ulcer** occurs when deep ulcerating atheromatous plaque erodes through the **internal elastic lamina** into the aortic media, typically in elderly hypertensive patients with severe vascular disease. Deep crater formation predisposes to saccular pseudoaneurysm formation or acute transmural rupture. Comprehensive clinical evaluation requires careful correlation with serial electrocardiographic tracings and hemodynamic parameters.",
+      "say": "Penetrating atherosclerotic ulcer occurs when deep ulcerating atheromatous plaque erodes through the internal elastic lamina into the aortic media, typically in elderly hypertensive patients with severe vascular disease. Deep crater formation predisposes to saccular pseudoaneurysm formation or acute transmural rupture. Comprehensive clinical evaluation requires careful correlation with serial electrocardiographic tracings and hemodynamic parameters.",
+      "vis": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "id": "a",
+            "label": "Severe Intimal Atheromatous Plaque in Elderly Smoker"
+          },
+          {
+            "id": "b",
+            "label": "Ulceration Erodes Through Internal Elastic Lamina into Media"
+          },
+          {
+            "id": "c",
+            "label": "High Risk of Saccular Aneurysm or Transmural Rupture"
+          },
+          {
+            "id": "d",
+            "label": "Endovascular Repair (TEVAR) with Stent Graft Exclusion"
+          }
+        ],
+        "edges": [
+          [
+            "a",
+            "b",
+            "Atherosclerotic erosion"
+          ],
+          [
+            "b",
+            "c",
+            "Loss of media tensile strength"
+          ],
+          [
+            "c",
+            "d",
+            "Definitive structural repair"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Elective **surgical threshold** for ascending **Thoracic aortic aneurysm** is recommended at diameter at least **5.5** cm for sporadic aneurysms, at least **5.0** cm for bicuspid aortic valve with risk factors, and at least 5.0 cm (or **4.5** cm with risk factors) for Marfan syndrome. Rapid annual expansion at least 0.5 cm warrants surgical repair.",
+      "say": "Elective surgical threshold for ascending thoracic aortic aneurysm is recommended at diameter of at least 5 point 5 cm for sporadic aneurysms, at least 5 point 0 cm for bicuspid aortic valve with risk factors, and at least 5 point 0 cm (or 4 point 5 cm with risk factors) for Marfan syndrome. Furthermore, rapid annual expansion of at least 0 point 5 cm warrants prompt surgical repair.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Etiology / Condition",
+          "Surgical Threshold (Standard)",
+          "Surgical Threshold (With Risk Factors)"
+        ],
+        "rows": [
+          [
+            "Sporadic Degenerative Aneurysm",
+            "≥  5.5 cm",
+            "≥  5.0 cm if undergoing concurrent valve surgery"
+          ],
+          [
+            "Bicuspid Aortic Valve (BAV)",
+            "≥  5.5 cm",
+            "≥  5.0 cm (family history, coarctation, growth > 0.5 cm/yr)"
+          ],
+          [
+            "Marfan Syndrome (FBN1)",
+            "≥  5.0 cm",
+            "≥  4.5 cm (family history of dissection, rapid growth)"
+          ],
+          [
+            "Loeys-Dietz Syndrome (TGFBR1/2)",
+            "≥  4.5 cm",
+            "≥  4.0 cm (aggressive arterial tortuosity)"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "**Abdominal aortic aneurysm** repair is indicated when maximum **transverse diameter** reaches at least **5.5** cm in men or at least **5.0** cm in women, or with rapid expansion exceeding **0.5** cm in **6** months or **1.0** cm in **1** year. Screening with abdominal ultrasonography is recommended for male smokers aged 65 to 75.",
+      "say": "Abdominal aortic aneurysm repair is indicated when maximum transverse diameter reaches at least 5 point 5 cm in men or at least 5 point 0 cm in women. Repair is also indicated with rapid expansion exceeding 0 point 5 cm in 6 months or 1 point 0 cm in 1 year. Screening with abdominal ultrasonography is recommended for male smokers aged 65 to 75.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Endoleak Type",
+          "Pathophysiological Mechanism",
+          "Clinical Management Strategy"
+        ],
+        "rows": [
+          [
+            "Type I (Attachment Site)",
+            "Leak at proximal (IA) or distal (IB) stent attachment",
+            "Urgent endovascular re-intervention (balloon/cuff)"
+          ],
+          [
+            "Type II (Branch Collateral)",
+            "Retrograde filling via lumbar arteries or IMA",
+            "Conservative observation unless aneurysm expands"
+          ],
+          [
+            "Type III (Graft Defect)",
+            "Fabric tear or modular component disconnection",
+            "Urgent placement of bridging extension endograft"
+          ],
+          [
+            "Type IV (Porosity)",
+            "Transudate through graft fabric pores (< 30 days)",
+            "Self-limiting; resolves with normal coagulation"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "**Thoracic endovascular aortic repair** known as **TEVAR** is the preferred treatment for complicated type B acute aortic syndromes, covering the proximal intimal tear to depressurize and remodel the false lumen. Endovascular stent grafting achieves lower perioperative morbidity than open thoracotomy. Comprehensive clinical evaluation requires careful correlation with serial electrocardiographic tracings and hemodynamic parameters.",
+      "say": "Thoracic endovascular aortic repair known as TEVAR is the preferred treatment for complicated type B acute aortic syndromes, covering the proximal intimal tear to depressurize and remodel the false lumen. Endovascular stent grafting achieves lower perioperative morbidity than open thoracotomy. Comprehensive clinical evaluation requires careful correlation with serial electrocardiographic tracings and hemodynamic parameters.",
+      "vis": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "id": "a",
+            "label": "Complicated Type B Aortic Dissection or Ruptured Ulcer"
+          },
+          {
+            "id": "b",
+            "label": "Percutaneous Femoral Arterial Delivery of Stent Endograft"
+          },
+          {
+            "id": "c",
+            "label": "Deploy TEVAR Covering Primary Proximal Intimal Tear"
+          },
+          {
+            "id": "d",
+            "label": "Depressurize False Lumen & Restore Branch Vessel Flow"
+          }
+        ],
+        "edges": [
+          [
+            "a",
+            "b",
+            "Emergency endovascular suite"
+          ],
+          [
+            "b",
+            "c",
+            "Accurate landing zone sealing"
+          ],
+          [
+            "c",
+            "d",
+            "Aortic remodeling and true lumen expansion"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Aortitis and large-vessel vasculitis predominantly comprise **Takayasu arteritis** affecting young women under **40** years causing pulseless disease, and **Giant cell arteritis** affecting adults over **50** years presenting with temporal arteritis and polymyalgia rheumatica. Systemic corticosteroids represent the primary initial therapy. Comprehensive clinical evaluation requires careful correlation with serial electrocardiographic tracings and hemodynamic parameters.",
+      "say": "Aortitis and large-vessel vasculitis predominantly comprise Takayasu arteritis affecting young women under 40 years causing pulseless disease, and Giant cell arteritis affecting adults over 50 years presenting with temporal arteritis and polymyalgia rheumatica. Systemic corticosteroids serve as the primary initial medical therapy. Comprehensive clinical evaluation requires careful correlation with serial electrocardiographic tracings and hemodynamic parameters.",
+      "vis": {
+        "kind": "compare",
+        "left": {
+          "title": "Takayasu Arteritis (Pulseless Disease)",
+          "points": [
+            "Females under 40 years of age",
+            "Granulomatous panarteritis of aortic arch and branch ostia",
+            "Upper extremity claudication, pulse deficits, asymmetric BP",
+            "Elevated inflammatory markers (ESR, CRP)"
+          ]
+        },
+        "right": {
+          "title": "Giant Cell Arteritis (Temporal Arteritis)",
+          "points": [
+            "Adults over 50 years of age (mean onset 70 years)",
+            "Temporal headache, jaw claudication, visual loss risk",
+            "Associated with polymyalgia rheumatica in 50%",
+            "High-dose systemic corticosteroids prevent permanent blindness"
+          ]
+        }
+      }
+    },
+    {
+      "tx": "**High-yield for the exam**: Stanford type A aortic dissection involves the ascending aorta and requires emergency surgical repair with graft replacement. Stanford type B dissection involves only the descending aorta and is managed medically with intravenous beta-blockers like labetalol, targeting systolic pressure under one hundred twenty and heart rate under sixty. Thoracic endovascular aortic repair is indicated for complicated type B dissections. Abdominal aortic aneurysms warrant elective repair when diameter reaches five point five centimeters in men or five in women.",
+      "say": "Stanford type A aortic dissection involves the ascending aorta and requires emergency surgical repair with graft replacement. Stanford type B dissection involves only the descending aorta and is managed medically with intravenous beta-blockers like labetalol, targeting systolic pressure under one hundred twenty and heart rate under sixty. Thoracic endovascular aortic repair is indicated for complicated type B dissections. Abdominal aortic aneurysms warrant elective repair when diameter reaches five point five centimeters in men or five in women.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Point",
+          "What the exam asks"
+        ],
+        "rows": [
+          [
+            "Stanford type A definition and management",
+            "Involves ascending aorta; emergency open surgical aortic repair"
+          ],
+          [
+            "Stanford type B definition and management",
+            "Distal to left subclavian artery; medical therapy with beta-blockers"
+          ],
+          [
+            "Acute dissection blood pressure targets",
+            "Systolic under one hundred twenty, heart rate under sixty"
+          ],
+          [
+            "First-line intravenous antihypertensive",
+            "Intravenous labetalol or esmolol before vasodilators to prevent reflex tachycardia"
+          ],
+          [
+            "Gold standard diagnostic imaging",
+            "Contrast-enhanced computed tomography angiography of chest and abdomen"
+          ],
+          [
+            "Elective abdominal aneurysm threshold",
+            "Five point five centimetres in men, five in women"
+          ],
+          [
+            "Complicated type B dissection indication",
+            "TEVAR indicated for malperfusion, rupture, rapid expansion, intractable pain"
+          ]
+        ]
+      }
+    }
+  ],
+  "quiz": [
+    "q_3f0ae0959b5a",
+    "q_cf8b3deee4f2",
+    "q_15444b7f285c"
+  ],
+  "gen": "AI"
+}

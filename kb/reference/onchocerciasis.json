@@ -1,6 +1,7 @@
 {
   "id": "onchocerciasis",
   "name": "Onchocerciasis (river blindness)",
+  "hyTerms": ["Onchocerca volvulus","Simulium blackflies","fast-flowing rivers","river blindness","onchocercomas","subcutaneous nodules","leopard skin","sclerosing keratitis","anterior uveitis","chorioretinitis","optic atrophy","Wolbachia","doxycycline","Mazzotti reaction","Skin snips","microfilariae","Slit-lamp examination","Ov-16","PCR assays","Loa loa","Ivermectin","mass drug administration","antihistamines","Streptocerciasis","Mansonella streptocerca","lymphatic filariasis","irreversible blindness","encephalopathic reactions","keratitis","pruritus"],
   "aliases": [
     "river blindness",
     "Onchocerca volvulus infection",
@@ -108,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of onchocerciasis (river blindness)."
+    },
+    {
+      "id": "onchocerciasis-onchocerciasis-river-blindness-onchocerca-volvulus-total-management-who-cdc",
+      "title": "Onchocerciasis (River Blindness: Onchocerca volvulus) Total Management (WHO / CDC)",
+      "page": "/kb/pathways/onchocerciasis-river-blindness-onchocerca-volvulus-total-management-who-cdc.html"
     }
   ],
   "tables": [
@@ -155,11 +161,6 @@
       "id": "c1",
       "label": "Manson's Tropical Diseases / WHO guidance on onchocerciasis",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 218-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -504,7 +505,7 @@
               "text": "South and Central America (Culicoides, midges); Caribbean (Simulium, blackflies)"
             },
             {
-              "text": "Not stated separately in the source row"
+              "text": "Not stated separately in the reference row"
             },
             {
               "text": "Undetermined site"
@@ -567,7 +568,7 @@
           "cite": "c2"
         }
       ],
-      "footnote": "For M. ozzardi the vector names appear inside the distribution cell in the source."
+      "footnote": "For M. ozzardi the vector names appear inside the distribution cell in the reference."
     }
   ],
   "flowcharts": [
@@ -700,6 +701,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "onchocerciasis-fig1",
+      "type": "image",
+      "title": "Onchocerciasis Clinical and Ocular Manifestations",
+      "src": "v1/kb/media/onchocerciasis-fig1.webp",
+      "alt": "Skin cutaway depicting subcutaneous onchocercoma, dermal microfilariae, and lizard skin, paired with an ocular diagram showing sclerosing keratitis, chorioretinitis, and Wolbachia endosymbionts within microfilariae.",
+      "caption": "Dermal cutaway and eye diagram showing onchocercoma, microfilariae, keratitis, and Wolbachia endosymbionts. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

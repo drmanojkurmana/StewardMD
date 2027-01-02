@@ -414,6 +414,7 @@
         _rememberVerified(true);
         _tCache = { val: false, at: Date.now(), role: "" };   // a trainee who verified full registration is a doctor now
         resyncPro();   // the cached entitlement verdict predates this verification
+        try { document.dispatchEvent(new CustomEvent("smd:clinician-verified", { detail: { status: "verified" } })); } catch (e) {}
         setTimeout(hideGate, 2600);
         return;
       }
@@ -428,6 +429,7 @@
         try { await u.getIdToken(true); } catch (e) {}
         _tCache = { val: true, at: Date.now(), role: data.role || _role };
         try { resyncPro(); } catch (e) {}
+        try { document.dispatchEvent(new CustomEvent("smd:clinician-verified", { detail: { status: "trainee_verified" } })); } catch (e) {}
         settle(true); showStatus();
         setTimeout(hideGate, 2600);
         return;
@@ -471,12 +473,12 @@
       }
       if (data.status === "rejected" && data.reason === "registration_already_claimed") {
         stopSteps();
-        setStatusMsg("error", "This registration number is already linked to another StewardMD account. If that's you, sign in with that account, or write to support@stewardmd.in.");
+        setStatusMsg("error", "This registration number is already linked to another StewardMD account. If that's you, sign in with that account, or write to Hello@MaiKnowledge.com.");
         showStatus();
         submitting = false; if (btn) { btn.disabled = false; btn.textContent = "Verify now"; } return;
       }
       stopSteps();
-      setStatusMsg("error", "We couldn't read that file. Try a clearer photo or a PDF of the full certificate, or write to support@stewardmd.in.");
+      setStatusMsg("error", "We couldn't read that file. Try a clearer photo or a PDF of the full certificate, or write to Hello@MaiKnowledge.com.");
       showStatus();
       submitting = false; if (btn) { btn.disabled = false; btn.textContent = "Verify now"; }
     } catch (e) {
@@ -651,10 +653,10 @@
         // Reload once signOut settles — but never let a slow/hanging signOut block it.
         var reloaded = false;
         function go() { if (reloaded) return; reloaded = true; try { location.reload(); } catch (e) {} }
-        // S3: off the hospital's critical-result alerts first, while the account still works (native-push.js,
-        // bounded wait; a failure is recorded there and told on the next launch).
-        var P = window.SMD_WSQ_PUSH, rel = Promise.resolve();
-        try { if (P && P.accountSignOut) rel = Promise.resolve(P.accountSignOut()).catch(function () {}); } catch (e) {}
+        // The hospital staff session and this phone's critical-result alerts first, while the account still works
+        // (hospital-auth.js, bounded wait; a failure is recorded and told on the next launch).
+        var HA = window.SMD_HOSPITAL_AUTH, P = window.SMD_WSQ_PUSH, rel = Promise.resolve();
+        try { if (HA && HA.releaseAccount) rel = HA.releaseAccount(); else if (P && P.accountSignOut) rel = Promise.resolve(P.accountSignOut()).catch(function () {}); } catch (e) {}
         rel.then(function () {
           var p = (a && a.signOut) ? a.signOut() : Promise.resolve();
           Promise.resolve(p).catch(function () {}).then(go);
@@ -700,6 +702,7 @@
           var u2 = fbUser();
           (u2 && u2.getIdToken ? u2.getIdToken(true) : Promise.resolve()).catch(function () {}).then(function () {
             resyncPro();   // owner approval landed while the app was open: refresh the cached verdict too
+            try { document.dispatchEvent(new CustomEvent("smd:clinician-verified", { detail: { status: "verified" } })); } catch (e) {}
             if (gate() && gate().dataset.mode !== "panel") hideGate();
           });
           return;

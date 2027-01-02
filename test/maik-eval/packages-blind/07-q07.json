@@ -1,0 +1,391 @@
+{
+ "package": {
+  "schema": "steward-rag-1",
+  "hospitalId": "GIMSR",
+  "patientCase": {},
+  "reasoning": {
+   "gate": null,
+   "dominantSystem": null,
+   "differential": []
+  },
+  "grounding": [
+   {
+    "diseaseId": "peptic_ulcer",
+    "name": "Peptic ulcer disease / upper GI bleed",
+    "class": "non_infective",
+    "knowledge": [
+     {
+      "section": "harrison.pearl",
+      "text": "Around two-thirds of patients with peptic ulcer disease have no abdominal pain, and up to ~87% of those with NSAID-related mucosal injury first present with a complication (bleeding, perforation, or obstruction) without any preceding symptoms (p.2522).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch.335, pp.2514-2536 (peptic ulcer disease and related disorders)"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Classic duodenal ulcer pain comes on roughly 90 minutes to 3 hours after eating and is typically eased by food or antacids; pain that wakes the patient between midnight and 3 a.m. is the most discriminating symptom and is reported by about two-thirds of duodenal ulcer patients (p.2522).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch.335, pp.2514-2536 (peptic ulcer disease and related disorders)"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Gastric ulcer pain can instead be provoked by eating, and nausea and weight loss are commoner with gastric than duodenal ulcers (p.2522).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch.335, pp.2514-2536 (peptic ulcer disease and related disorders)"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Elderly and immunosuppressed patients are less likely to have typical pain and may present directly with bleeding or perforation (pp.2522-2523).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch.335, pp.2514-2536 (peptic ulcer disease and related disorders)"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "H. pylori and NSAIDs are the dominant risk factors (US odds ratios ~3.7 and ~3.3); NSAIDs are now described as the most common cause of PUD, with only ~one-quarter of duodenal and ~one-sixth of gastric ulcers now attributable to H. pylori (pp.2518, 2520).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch.335, pp.2514-2536 (peptic ulcer disease and related disorders)"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "More than half of patients with ulcer-related haemorrhage bleed without any preceding warning signs or symptoms (p.2522).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch.335, pp.2514-2536 (peptic ulcer disease and related disorders)"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Endoscopy detects an ulcer in fewer than 30% of patients investigated for dyspepsia, reflecting how poorly symptoms predict an actual ulcer (p.2522).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch.335, pp.2514-2536 (peptic ulcer disease and related disorders)"
+      }
+     },
+     {
+      "section": "harrison.differential",
+      "text": "Functional (non-ulcer/essential) dyspepsia - the commonest cause of upper abdominal discomfort, subdivided into postprandial distress syndrome and epigastric pain syndrome; up to ~80% of patients evaluated for dyspepsia have a negative work-up (p.2523).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch.335, pp.2514-2536 (peptic ulcer disease and related disorders)"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Endoscopy is the most sensitive and specific test, allowing direct visualisation, biopsy to exclude malignancy (GU) and to test for H. pylori, and identification of a bleeding source (p.2523).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch.335, pp.2514-2536 (peptic ulcer disease and related disorders)"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Barium studies of the upper GI tract can document an ulcer but are now rarely used as a first test (p.2523).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch.335, pp.2514-2536 (peptic ulcer disease and related disorders)"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Biopsy urease tests (e.g. CLOtest, PyloriTek, Hpfast, Pronto Dry) with sensitivity/specificity >90-95% for H. pylori (p.2523).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch.335, pp.2514-2536 (peptic ulcer disease and related disorders)"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Non-invasive H. pylori tests - serology, 13C-urea breath test, and monoclonal stool antigen test; the urea breath test or monoclonal stool antigen test is preferred to document eradication, performed off antisecretory drugs for at least 7 days (serology is not useful for confirming eradication) (pp.2523, 2531).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch.335, pp.2514-2536 (peptic ulcer disease and related disorders)"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Fasting serum gastrin and gastric acid analysis, or secretin stimulation testing, in complicated or refractory ulcers to exclude Zollinger-Ellison syndrome (pp.2523, 2531-2532).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch.335, pp.2514-2536 (peptic ulcer disease and related disorders)"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Screening for surreptitious aspirin/NSAID use (blood or urine) in refractory H. pylori-negative PUD (p.2523).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch.335, pp.2514-2536 (peptic ulcer disease and related disorders)"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Multiple biopsies of any gastric ulcer at the index endoscopy, with repeat endoscopy at 8-12 weeks to document healing and re-biopsy if the ulcer persists (pp.2531-2532).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Ch.335, pp.2514-2536 (peptic ulcer disease and related disorders)"
+      }
+     },
+     {
+      "section": "management",
+      "text": "Management / how to treat Peptic ulcer disease / upper GI bleed: Active bleed: resuscitate (IV access, fluids/blood, transfuse to Hb ~70 g/L threshold); correct coagulopathy. Urgent endoscopy (within 24 h) for haemostasis; IV PPI infusion for high-risk stigmata. Test and treat H. pylori; stop NSAIDs; continue PPI. Repeat endoscopy/IR embolisation or surgery for rebleeding. Risk score (Glasgow-Blatchford/Rockall) guides admission and timing.",
+      "source": {
+       "ref": "StewardMD management protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management.investigation",
+      "text": "Investigations & monitoring: FBC, U&E, coagulation, group&save; OGD; H. pylori testing",
+      "source": {
+       "ref": "StewardMD management protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management.treatment",
+      "text": "Treatment (management) for Peptic ulcer disease / upper GI bleed: omeprazole: 80 mg IV bolus, then 8 mg/hour infusion for 72 h IV bolus then continuous infusion — Raises intragastric pH to stabilise clot and reduce rebleeding after endoscopic haemostasis of high-risk stigmata.; omeprazole: 20–40 mg PO once daily PO once daily — Continued acid suppression heals the ulcer; step down from IV once oral intake resumes and re-bleeding risk falls.; packed red blood cells: transfuse to a restrictive target (Hb ~70 g/L) IV as needed to threshold — Restrictive transfusion improves outcomes in acute upper-GI bleeding except in significant cardiovascular disease.",
+      "source": {
+       "ref": "StewardMD Drug Index / protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management",
+      "text": "Management steps (management) for Peptic ulcer disease / upper GI bleed: Active bleed: resuscitate (IV access, fluids/blood, transfuse to Hb ~70 g/L threshold); correct coagulopathy. Urgent endoscopy (within 24 h) for haemostasis; IV PPI infusion for high-risk stigmata. Test and treat H. pylori; stop NSAIDs; continue PPI. Repeat endoscopy/IR embolisation or surgery for rebleeding. Risk score (Glasgow-Blatchford/Rockall) guides admission and timing.",
+      "source": {
+       "ref": "StewardMD management protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management.treatment",
+      "text": "Treatment (adjunct) for Peptic ulcer disease / upper GI bleed: omeprazole: 20 mg PO twice daily for 7 days PO twice daily — Acid suppression enhances antibiotic efficacy in H. pylori eradication.; amoxicillin: 1 g PO twice daily for 7 days PO twice daily — Component of first-line PPI-based triple therapy for confirmed H. pylori.; clarithromycin: 500 mg PO twice daily for 7 days PO twice daily — Component of first-line PPI-based triple therapy (use metronidazole if penicillin-allergic or high clarithromycin resistance).",
+      "source": {
+       "ref": "StewardMD Drug Index / protocol",
+       "page": null
+      }
+     }
+    ],
+    "provenance": [
+     "Harrison's Principles of Internal Medicine, 22e (2025)",
+     "StewardMD management protocol",
+     "StewardMD Drug Index / protocol"
+    ],
+    "drugRefs": [],
+    "aliases": "melena melaena malena hematemesis haematemesis ugib coffee ground vomitus black stool tarry stool tarry stools"
+   }
+  ],
+  "retrieved": [
+   {
+    "chunkId": "peptic_ulcer#management.treatment#2",
+    "diseaseId": "peptic_ulcer",
+    "section": "management.treatment",
+    "text": "Treatment (adjunct) for Peptic ulcer disease / upper GI bleed: omeprazole: 20 mg PO twice daily for 7 days PO twice daily — Acid suppression enhances antibiotic efficacy in H. pylori eradication.; amoxicillin: 1 g PO twice daily for 7 days PO twice daily — Component of first-line PPI-based triple therapy for confirmed H. pylori.; clarithromycin: 500 mg PO twice daily for 7 days PO twice daily — Component of first-line PPI-based triple therapy (use metronidazole if penicillin-allergic or high clarithromycin resistance).",
+    "source": {
+     "ref": "StewardMD Drug Index / protocol",
+     "page": null
+    },
+    "score": 69.577
+   },
+   {
+    "chunkId": "peptic_ulcer#management.treatment#1",
+    "diseaseId": "peptic_ulcer",
+    "section": "management.treatment",
+    "text": "Treatment (management) for Peptic ulcer disease / upper GI bleed: omeprazole: 80 mg IV bolus, then 8 mg/hour infusion for 72 h IV bolus then continuous infusion — Raises intragastric pH to stabilise clot and reduce rebleeding after endoscopic haemostasis of high-risk stigmata.; omeprazole: 20–40 mg PO once daily PO once daily — Continued acid suppression heals the ulcer; step down from IV once oral intake resumes and re-bleeding risk falls.; packed red blood cells: transfuse to a restrictive target (Hb ~70 g/L) IV as needed to threshold — Restrictive transfusion improves outcomes in acute upper-GI bleeding except in significant cardiovascular disease.",
+    "source": {
+     "ref": "StewardMD Drug Index / protocol",
+     "page": null
+    },
+    "score": 68.257
+   },
+   {
+    "chunkId": "peptic_ulcer#management#2",
+    "diseaseId": "peptic_ulcer",
+    "section": "management",
+    "text": "Management steps (management) for Peptic ulcer disease / upper GI bleed: Active bleed: resuscitate (IV access, fluids/blood, transfuse to Hb ~70 g/L threshold); correct coagulopathy. Urgent endoscopy (within 24 h) for haemostasis; IV PPI infusion for high-risk stigmata. Test and treat H. pylori; stop NSAIDs; continue PPI. Repeat endoscopy/IR embolisation or surgery for rebleeding. Risk score (Glasgow-Blatchford/Rockall) guides admission and timing.",
+    "source": {
+     "ref": "StewardMD management protocol",
+     "page": null
+    },
+    "score": 63.828
+   },
+   {
+    "chunkId": "peptic_ulcer#management#1",
+    "diseaseId": "peptic_ulcer",
+    "section": "management",
+    "text": "Management / how to treat Peptic ulcer disease / upper GI bleed: Active bleed: resuscitate (IV access, fluids/blood, transfuse to Hb ~70 g/L threshold); correct coagulopathy. Urgent endoscopy (within 24 h) for haemostasis; IV PPI infusion for high-risk stigmata. Test and treat H. pylori; stop NSAIDs; continue PPI. Repeat endoscopy/IR embolisation or surgery for rebleeding. Risk score (Glasgow-Blatchford/Rockall) guides admission and timing.",
+    "source": {
+     "ref": "StewardMD management protocol",
+     "page": null
+    },
+    "score": 62.083
+   },
+   {
+    "chunkId": "peptic_ulcer#management.investigation#1",
+    "diseaseId": "peptic_ulcer",
+    "section": "management.investigation",
+    "text": "Investigations & monitoring: FBC, U&E, coagulation, group&save; OGD; H. pylori testing",
+    "source": {
+     "ref": "StewardMD management protocol",
+     "page": null
+    },
+    "score": 32.75
+   },
+   {
+    "chunkId": "peptic_ulcer#harrison.investigation#2",
+    "diseaseId": "peptic_ulcer",
+    "section": "harrison.investigation",
+    "text": "Barium studies of the upper GI tract can document an ulcer but are now rarely used as a first test (p.2523).",
+    "source": {
+     "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+     "page": "Harrison 22e Ch.335, pp.2514-2536 (peptic ulcer disease and related disorders)"
+    },
+    "score": 25.421
+   },
+   {
+    "chunkId": "peptic_ulcer#harrison.pitfall#2",
+    "diseaseId": "peptic_ulcer",
+    "section": "harrison.pitfall",
+    "text": "Abdominal pain has poor predictive value for an ulcer, and a normal exam or absent pain does not exclude PUD - many patients, especially the elderly or those on NSAIDs, present first with a complication (pp.2522-2523).",
+    "source": {
+     "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+     "page": "Harrison 22e Ch.335, pp.2514-2536 (peptic ulcer disease and related disorders)"
+    },
+    "score": 20.882
+   }
+  ],
+  "treatment": {
+   "diseaseId": "peptic_ulcer",
+   "precedence": [
+    "icmr",
+    "guideline",
+    "harrison"
+   ],
+   "default": {
+    "tier": "guideline",
+    "line": "management",
+    "source": null,
+    "regimenLabel": "Resuscitate + endoscopy + IV PPI infusion",
+    "steps": [
+     "Active bleed: resuscitate (IV access, fluids/blood, transfuse to Hb ~70 g/L threshold); correct coagulopathy.",
+     "Urgent endoscopy (within 24 h) for haemostasis; IV PPI infusion for high-risk stigmata.",
+     "Test and treat H. pylori; stop NSAIDs; continue PPI.",
+     "Repeat endoscopy/IR embolisation or surgery for rebleeding.",
+     "Risk score (Glasgow-Blatchford/Rockall) guides admission and timing."
+    ],
+    "drugRefs": [
+     "omeprazole",
+     "omeprazole",
+     "packed red blood cells"
+    ],
+    "dosing": [
+     {
+      "drug": "omeprazole",
+      "label": "IV PPI (high-risk stigmata post-endoscopy)",
+      "dose": "80 mg IV bolus, then 8 mg/hour infusion for 72 h",
+      "route": "IV",
+      "freq": "bolus then continuous infusion",
+      "duration": null,
+      "coverage": null,
+      "why": "Raises intragastric pH to stabilise clot and reduce rebleeding after endoscopic haemostasis of high-risk stigmata."
+     },
+     {
+      "drug": "omeprazole",
+      "label": "Oral PPI (continuation / healing)",
+      "dose": "20–40 mg PO once daily",
+      "route": "PO",
+      "freq": "once daily",
+      "duration": null,
+      "coverage": null,
+      "why": "Continued acid suppression heals the ulcer; step down from IV once oral intake resumes and re-bleeding risk falls."
+     },
+     {
+      "drug": "packed red blood cells",
+      "label": "Transfusion (restrictive threshold)",
+      "dose": "transfuse to a restrictive target (Hb ~70 g/L)",
+      "route": "IV",
+      "freq": "as needed to threshold",
+      "duration": null,
+      "coverage": null,
+      "why": "Restrictive transfusion improves outcomes in acute upper-GI bleeding except in significant cardiovascular disease."
+     }
+    ]
+   },
+   "alternatives": [
+    {
+     "tier": "guideline",
+     "line": "adjunct",
+     "drugRefs": [
+      "omeprazole",
+      "amoxicillin",
+      "clarithromycin"
+     ],
+     "dosing": [
+      {
+       "drug": "omeprazole",
+       "label": "PPI (eradication backbone)",
+       "dose": "20 mg PO twice daily for 7 days",
+       "route": "PO",
+       "freq": "twice daily",
+       "duration": null,
+       "coverage": null,
+       "why": "Acid suppression enhances antibiotic efficacy in H. pylori eradication."
+      },
+      {
+       "drug": "amoxicillin",
+       "label": "H. pylori eradication antibiotic",
+       "dose": "1 g PO twice daily for 7 days",
+       "route": "PO",
+       "freq": "twice daily",
+       "duration": null,
+       "coverage": null,
+       "why": "Component of first-line PPI-based triple therapy for confirmed H. pylori."
+      },
+      {
+       "drug": "clarithromycin",
+       "label": "H. pylori eradication antibiotic",
+       "dose": "500 mg PO twice daily for 7 days",
+       "route": "PO",
+       "freq": "twice daily",
+       "duration": null,
+       "coverage": null,
+       "why": "Component of first-line PPI-based triple therapy (use metronidazole if penicillin-allergic or high clarithromycin resistance)."
+      }
+     ]
+    }
+   ],
+   "overlay": null,
+   "overlayApplied": false,
+   "conflicts": []
+  },
+  "refs": {
+   "drug": [
+    "omeprazole",
+    "packed red blood cells",
+    "amoxicillin",
+    "clarithromycin"
+   ],
+   "calculators": [],
+   "icuProtocols": [],
+   "stewardship": []
+  },
+  "topicMatch": {
+   "matched": true,
+   "topic": "upper gi bleed varices hours",
+   "grounded": "Peptic ulcer disease / upper GI bleed"
+  },
+  "question": "Management of acute upper GI bleed from varices in the first 24 hours"
+ },
+ "depth": "concise",
+ "tier": 1,
+ "cite2": 1
+}

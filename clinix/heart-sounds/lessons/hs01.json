@@ -1,0 +1,345 @@
+{
+ "id": "hs01",
+ "code": "HS01",
+ "title": "Normal Heart Sounds and Splitting",
+ "short": "S1 S2",
+ "name": "Normal heart sounds",
+ "category": "normal",
+ "timing": "S1 at start of systole, S2 at start of diastole",
+ "pitch": "S1 lower, S2 higher",
+ "character": "Lub-dub",
+ "best_site": "S1 loudest at apex, S2 loudest at base (2nd intercostal spaces)",
+ "position": "Supine; splitting best sitting, breathing slowly",
+ "stethoscope": "Diaphragm",
+ "radiates_to": null,
+ "maneuvers": [
+  "Slow deep breathing to hear physiological splitting"
+ ],
+ "causes": [],
+ "compare_with": null,
+ "key_points": [
+  "S1: mitral/tricuspid close, systole starts, loudest at apex.",
+  "S2: aortic/pulmonary close, diastole starts, loudest at base.",
+  "Physiological split: S2 splits on inspiration only. Normal.",
+  "Fixed split = ASD. Paradoxical split = LBBB / severe AS."
+ ],
+ "key_points_easy": [
+  "S1: mitral/tricuspid close, systole starts, loudest at apex.",
+  "S2: aortic/pulmonary close, diastole starts, loudest at base.",
+  "Physiological split: S2 splits on inspiration only. Normal.",
+  "Fixed split = ASD. Paradoxical split = LBBB / severe AS."
+ ],
+ "listen_for": "S2: aortic/pulmonary close, diastole starts, loudest at base.",
+ "steps": [
+  {
+   "id": "s01",
+   "type": "text",
+   "title": "S1 and S2: lub-dub",
+   "repeat": false,
+   "body": "Every normal heartbeat makes two sounds: lub-dub. The first sound, S1, is the mitral and tricuspid valves closing. S1 marks the start of systole, when the heart squeezes. The second sound, S2, is the aortic and pulmonary valves closing. S2 marks the start of diastole, when the heart relaxes and fills. The gap between lub and dub is systole. The longer gap after dub is diastole.",
+   "body_easy": "Every normal heartbeat makes two sounds: lub-dub. The first sound, S1, is the mitral and tricuspid valves closing. S1 marks the start of systole, when the heart squeezes. The second sound, S2, is the aortic and pulmonary valves closing. S2 marks the start of diastole, when the heart relaxes and fills. The gap between lub and dub is systole. The longer gap after dub is diastole.",
+   "sentences": [
+    "Every normal heartbeat makes two sounds: lub-dub.",
+    "The first sound, S1, is the mitral and tricuspid valves closing.",
+    "S1 marks the start of systole, when the heart squeezes.",
+    "The second sound, S2, is the aortic and pulmonary valves closing.",
+    "S2 marks the start of diastole, when the heart relaxes and fills.",
+    "The gap between lub and dub is systole.",
+    "The longer gap after dub is diastole."
+   ],
+   "sentences_easy": [
+    "Every normal heartbeat makes two sounds: lub-dub.",
+    "The first sound, S1, is the mitral and tricuspid valves closing.",
+    "S1 marks the start of systole, when the heart squeezes.",
+    "The second sound, S2, is the aortic and pulmonary valves closing.",
+    "S2 marks the start of diastole, when the heart relaxes and fills.",
+    "The gap between lub and dub is systole.",
+    "The longer gap after dub is diastole."
+   ]
+  },
+  {
+   "id": "s02",
+   "type": "audio",
+   "title": "Listen 1",
+   "repeat": false,
+   "cue": "Normal heart sounds at the apex (manikin, digital stethoscope).",
+   "cue_easy": "Normal heart sounds at the apex (manikin, digital stethoscope).",
+   "listen_for": "Clear lub-dub. S1 is loudest here.",
+   "listen_for_easy": "Clear lub-dub. S1 is loudest here.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs01/clip_01.mp4",
+    "dur": 15,
+    "peaks": "0bjdc5787864466clskba566654355656434544564445455655544675565667776hmqri7a77a7544445bhpoa96535544447986633445565444565443334445444444ahooiaa7884354345biqoakkmhb8545546645533344443344444534437cc9776465afkoid97ab76564458bjob8664345643344445akppkd74444433355454565555456cimig885864334345ainaa8443334324445579864454444533344554335dcca865djnmk865764344456agqkda443442454333344335565433443553444454444434434bejli7865744354357hkma76334444444343ktzzk9786655445544433444356544adhlid786665544546bjp99943233335434533234367744554434432233333443336chlhe5746645433469ima9532455443334432343443323443344545535644355435bglge7757752334458hmba734443343444334453323324334443333333443334324bglif7767756543458emi966222344565ahkjfcab753443356433334447adb5566bdikg6555544444346dkla9743323342443334333333333543433343234444443347cilfc6667544455499hmb766533434333334343345534223323433233333334335ahjfd7856655444566gk8a94334433333332344332222223455423323344434436bfjge8868865443248elea643344333333433444544433432333333654433455545chjjf7776754433247dkf9754322345444243454455432224432333455344354348cikf7674754433436gikb7752444443544544332343344554244223344443222238bjkgf773566544336ahla95543332333324533324445543343342433324333322",
+    "markers": [],
+    "credit": "hls",
+    "looped": false
+   }
+  },
+  {
+   "id": "s03",
+   "type": "text",
+   "title": "Where each sound is loudest",
+   "repeat": false,
+   "body": "S1 is loudest at the apex, the tip of the heart. S2 is loudest at the base, in the second intercostal spaces near the top of the breastbone. Use this to identify systole: feel the carotid pulse in the neck while you listen. The carotid pulse rises with S1. Everything between S1 and S2 is systolic. Everything after S2 is diastolic.",
+   "body_easy": "S1 is loudest at the apex, the tip of the heart. S2 is loudest at the base, in the second intercostal spaces near the top of the breastbone. Use this to identify systole: feel the carotid pulse in the neck while you listen. The carotid pulse rises with S1. Everything between S1 and S2 is systolic. Everything after S2 is diastolic.",
+   "sentences": [
+    "S1 is loudest at the apex, the tip of the heart.",
+    "S2 is loudest at the base, in the second intercostal spaces near the top of the breastbone.",
+    "Use this to identify systole: feel the carotid pulse in the neck while you listen.",
+    "The carotid pulse rises with S1.",
+    "Everything between S1 and S2 is systolic.",
+    "Everything after S2 is diastolic."
+   ],
+   "sentences_easy": [
+    "S1 is loudest at the apex, the tip of the heart.",
+    "S2 is loudest at the base, in the second intercostal spaces near the top of the breastbone.",
+    "Use this to identify systole: feel the carotid pulse in the neck while you listen.",
+    "The carotid pulse rises with S1.",
+    "Everything between S1 and S2 is systolic.",
+    "Everything after S2 is diastolic."
+   ]
+  },
+  {
+   "id": "s04",
+   "type": "audio",
+   "title": "Listen 2",
+   "repeat": false,
+   "cue": "Normal heart sounds, another patient.",
+   "cue_easy": "Normal heart sounds, another patient.",
+   "listen_for": "Regular lub-dub, no murmur, no extra sounds.",
+   "listen_for_easy": "Regular lub-dub, no murmur, no extra sounds.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs01/clip_02.mp4",
+    "dur": 9.64,
+    "peaks": "000cjunri5211111111111111111112czvph6300000000000000000000000000000000000000000000009elkrg7420000000000000000004fooqf6500000000000000000000000000000000000000000000005dtnrkd4111111111111111111117nzpi7300000000000000000000000000000000000000000000005elkrk72410000000000000000019onqn6610000000000000000000000000000000000000000000005cptrqf5111111111111111111113jzvje410000000000000000000000000000000000000000000000ejlrq93310000000000000000004onoqa620000000000000000000000000000000000000000000000cjunrg5211111111111111111112czvof4300000000000000000000000000000000000000000000009ilqrg7310000000000000000004onoqf6500000000000000000000000000000000000000000000006dunrkc4111111111111111111117nzpi8300000000000000000000000000000000000000000000005elkrk7241000000000000000001eonqn66000",
+    "markers": [],
+    "credit": "uw",
+    "looped": false
+   }
+  },
+  {
+   "id": "s05",
+   "type": "text",
+   "title": "Physiological splitting of S2",
+   "repeat": false,
+   "body": "S2 is really two sounds: A2 from the aortic valve and P2 from the pulmonary valve. Normally A2 comes first. When you breathe in, more blood returns to the right heart. The right ventricle takes longer to empty, so P2 is delayed. S2 splits into two sounds on inspiration: lub, d-dub. On expiration it becomes single again. This is physiological splitting, and it is normal. Listen at the second left intercostal space with slow deep breathing.",
+   "body_easy": "S2 is really two sounds: A2 from the aortic valve and P2 from the pulmonary valve. Normally A2 comes first. When you breathe in, more blood returns to the right heart. The right ventricle takes longer to empty, so P2 is delayed. S2 splits into two sounds on inspiration: lub, d-dub. On expiration it becomes single again. This is physiological splitting, and it is normal. Listen at the second left intercostal space with slow deep breathing.",
+   "sentences": [
+    "S2 is really two sounds: A2 from the aortic valve and P2 from the pulmonary valve.",
+    "Normally A2 comes first.",
+    "When you breathe in, more blood returns to the right heart.",
+    "The right ventricle takes longer to empty, so P2 is delayed.",
+    "S2 splits into two sounds on inspiration: lub, d-dub.",
+    "On expiration it becomes single again.",
+    "This is physiological splitting, and it is normal.",
+    "Listen at the second left intercostal space with slow deep breathing."
+   ],
+   "sentences_easy": [
+    "S2 is really two sounds: A2 from the aortic valve and P2 from the pulmonary valve.",
+    "Normally A2 comes first.",
+    "When you breathe in, more blood returns to the right heart.",
+    "The right ventricle takes longer to empty, so P2 is delayed.",
+    "S2 splits into two sounds on inspiration: lub, d-dub.",
+    "On expiration it becomes single again.",
+    "This is physiological splitting, and it is normal.",
+    "Listen at the second left intercostal space with slow deep breathing."
+   ]
+  },
+  {
+   "id": "s06",
+   "type": "audio",
+   "title": "Listen 3",
+   "repeat": false,
+   "cue": "Normal sounds at the right upper sternal border, the aortic area.",
+   "cue_easy": "Normal sounds at the right upper sternal border, the aortic area.",
+   "listen_for": "S2 is louder than S1 at the base.",
+   "listen_for_easy": "S2 is louder than S1 at the base.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs01/clip_03.mp4",
+    "dur": 14.73,
+    "peaks": "012322211111111111112321222211111011101001111001111222111133322111011343331111112211011123211111111011111111111111111111111111111111111111122121111111011112232221111121111111111111111111111111111222322221112122122111111111122321111111111222111111111111111111222221112223321233211111101111111232121111111112222222112221111111111011111111111112222211111111111113211112221111111110122211111111135562332221111111122211111111111111113111111011111111111111111111111111111111111111112222111111113532222321123332222211111101111111111211111111111111455432221111111111111223211111111022221111111112111112211111111111111112332211111111111222331111111775221111111122111111111111111111111111122221111222113334332211111122211111111110011111111111111133321111122223221111211322222332111111111111111111111111111111111211111111011222321111111111111224313ccba84322111111112211111111111111111111111111222222111121111237755321111111111111111123323443443788654gkuzs85434465653322334332222344376687645444996864555542332112222231222211111211333222222323332212332222223432122111111222111111111111111111111222223333211121119ccb7334322111111111332122212212211111111111111111111112233331112111222222242111",
+    "markers": [],
+    "credit": "hls",
+    "looped": false
+   }
+  },
+  {
+   "id": "s07",
+   "type": "text",
+   "title": "Abnormal splitting",
+   "repeat": false,
+   "body": "Fixed splitting: S2 is split in both inspiration and expiration, and the gap does not change. Think atrial septal defect (ASD), a hole between the atria. Wide splitting: the gap is wide but still changes with breathing. Think right bundle branch block or pulmonary stenosis. Paradoxical (reversed) splitting: S2 splits on expiration and becomes single on inspiration. Think left bundle branch block or severe aortic stenosis. A single S2 can also be abnormal if one component is missing, for example a soft A2 in severe aortic stenosis.",
+   "body_easy": "Fixed splitting: S2 is split in both inspiration and expiration, and the gap does not change. Think atrial septal defect (ASD), a hole between the atria. Wide splitting: the gap is wide but still changes with breathing. Think right bundle branch block or pulmonary stenosis. Paradoxical (reversed) splitting: S2 splits on expiration and becomes single on inspiration. Think left bundle branch block or severe aortic stenosis. A single S2 can also be abnormal if one component is missing, for example a soft A2 in severe aortic stenosis.",
+   "sentences": [
+    "Fixed splitting: S2 is split in both inspiration and expiration, and the gap does not change.",
+    "Think atrial septal defect (ASD), a hole between the atria.",
+    "Wide splitting: the gap is wide but still changes with breathing.",
+    "Think right bundle branch block or pulmonary stenosis.",
+    "Paradoxical (reversed) splitting: S2 splits on expiration and becomes single on inspiration.",
+    "Think left bundle branch block or severe aortic stenosis.",
+    "A single S2 can also be abnormal if one component is missing, for example a soft A2 in severe aortic stenosis."
+   ],
+   "sentences_easy": [
+    "Fixed splitting: S2 is split in both inspiration and expiration, and the gap does not change.",
+    "Think atrial septal defect (ASD), a hole between the atria.",
+    "Wide splitting: the gap is wide but still changes with breathing.",
+    "Think right bundle branch block or pulmonary stenosis.",
+    "Paradoxical (reversed) splitting: S2 splits on expiration and becomes single on inspiration.",
+    "Think left bundle branch block or severe aortic stenosis.",
+    "A single S2 can also be abnormal if one component is missing, for example a soft A2 in severe aortic stenosis."
+   ]
+  },
+  {
+   "id": "s08",
+   "type": "audio",
+   "title": "Listen 4",
+   "repeat": false,
+   "cue": "Physiological splitting of S2.",
+   "cue_easy": "Physiological splitting of S2.",
+   "listen_for": "S2 splits into two sounds, d-dub, on inspiration.",
+   "listen_for_easy": "S2 splits into two sounds, d-dub, on inspiration.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs01/clip_04.mp4",
+    "dur": 14.97,
+    "peaks": "2dglprng932111111111111111exzkkoonmeccb653221111111111111111111117glmprmg832111111111111111gztkkpopldccb63322111111111111111111113agkmoqmg832111111111111114uzskkqpnfdccb63322111111111111111111115fgkoqnha33111111111111111cxzkkqopmfdcb753221111111111111111111116gkloqmf831111111111111111gztkkqppldccb64322111111111111111111113agkmoqmf822111111111111114szskkqpmfdccb6332200000000000000000000000000000004ahlmprmg732111111111111118xznkkonmeccba63322111111110111111111115fglprmg832111111111111111fxzkkpopmfdcb653221111111111111111111128gkmoqmg832111111111111111gztkkqppjdccb63312111111111111111111113agkmoqmf732111111111111117wzpkkqpmfdcbb63322111111111111111111115fgkoqmf832111111111111111exzkkqopnfdcb653221111111111111111111117gkmoqmf832111111111111111gztkkqppkdccc63312000000000000000000000000000000029hlmprmg832111111111111113gztkkoonhcccb63312111111111111111111114dglmqrmf63211111111111111bxzkkoppmfdcba63322111111111111111111114fgloqmg832111111111111111gyzkkqppnfdcb653221111111111111111111129gkmoqmf832111111111111112gztkkqppidbcb63322111111111111111111114cgklpqmf621111111111111119xzlknqpnfdcbb63322111111111111111111115fgkoqmf832111111111111111gxzkkqopmfdcc643220000000000000000000000000000000",
+    "markers": [],
+    "credit": "simtech",
+    "looped": true
+   }
+  },
+  {
+   "id": "s09",
+   "type": "text",
+   "title": "Split S1",
+   "repeat": false,
+   "body": "S1 can also split, because the mitral valve closes slightly before the tricuspid valve. A split S1 is heard best at the lower left sternal edge. It does not change with breathing. Do not confuse split S1 with an S4 gallop or an ejection click. Split S1 is two close sounds at the very start of systole.",
+   "body_easy": "S1 can also split, because the mitral valve closes slightly before the tricuspid valve. A split S1 is heard best at the lower left sternal edge. It does not change with breathing. Do not confuse split S1 with an S4 gallop or an ejection click. Split S1 is two close sounds at the very start of systole.",
+   "sentences": [
+    "S1 can also split, because the mitral valve closes slightly before the tricuspid valve.",
+    "A split S1 is heard best at the lower left sternal edge.",
+    "It does not change with breathing.",
+    "Do not confuse split S1 with an S4 gallop or an ejection click.",
+    "Split S1 is two close sounds at the very start of systole."
+   ],
+   "sentences_easy": [
+    "S1 can also split, because the mitral valve closes slightly before the tricuspid valve.",
+    "A split S1 is heard best at the lower left sternal edge.",
+    "It does not change with breathing.",
+    "Do not confuse split S1 with an S4 gallop or an ejection click.",
+    "Split S1 is two close sounds at the very start of systole."
+   ]
+  },
+  {
+   "id": "s10",
+   "type": "audio",
+   "title": "Listen 5",
+   "repeat": false,
+   "cue": "Split S2, another patient. Breathe in, split; breathe out, single.",
+   "cue_easy": "Split S2, another patient. Breathe in, split; breathe out, single.",
+   "listen_for": "Two close sounds at S2 that merge on expiration.",
+   "listen_for_easy": "Two close sounds at S2 that merge on expiration.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs01/clip_05.mp4",
+    "dur": 10.22,
+    "peaks": "01129hlmprmg832111111110011113gztkkoonhcccb63312111111111111111111114dglmqrmf63211111111111111bxzkkoppmfdcba63321111111111111111011114fgloqmg832111111111111111gyzkkqopnfdcb6533211111111111111111113aglmprmg832111111011111113jztkkppmfdccb63322111111111111111111114fgkoqpjc32111111111111111cxzkkqopnfdcb96332111111111111111111129glmpqmg832111111111111112gztkkppoidccb63322111111111111111111114bgklpqmf621111111110111119xzmknqpnfdcbb6333111111111111011111115fkmprmg832111111111111111gztkkpopmedcb64312111111111111111111113agkmoqmf822111111111111113iztkkqpnfdccb6332111111110111011111115fglprmg832111111111111111gxzkkpopmfdcb643221111111111111111111128gkloqmf832111111110111111gztkkqppjdbcb6333111111111111111111115fgloqqkd43111111111111111cxzkkpopmfdcb953321111111111111111111114fjloqmf832111111110111111gzukkqppnedcb6441",
+    "markers": [],
+    "credit": "uw",
+    "looped": false
+   }
+  },
+  {
+   "id": "s11",
+   "type": "audio",
+   "title": "Listen 6",
+   "repeat": false,
+   "cue": "Atrial septal defect: fixed splitting of S2 with a soft systolic flow murmur.",
+   "cue_easy": "Atrial septal defect: fixed splitting of S2 with a soft systolic flow murmur.",
+   "listen_for": "S2 stays split and does not change with breathing.",
+   "listen_for_easy": "S2 stays split and does not change with breathing.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs01/clip_06.mp4",
+    "dur": 14.13,
+    "peaks": "458685565554fokjliaa8333334456544552233443334668hg976569a659b6566864lieciea8543212221233222233432364efe97456873344433554cmljmha74332123312222432323322211111465667654663657423mljblj87532222334443113222233333433355aega66667895349a8574bjgfigc94422223223324322223212122345cab955655a9b77575662hif6fha852223232333333232112222467ddd97565585779983533bhlillja433322212244221222223321232458bgha7683655bbb8776663oolhoka94222442333346423222121122222467bhgb86345793579643545ohickfaa52223344467322442323332322459cgha9698accbc88985878mkilmhb8656633334213233434464433459ddb975766de9868434554lii9ppfb73222122323212244322122277cgca77656899a87444565lkmaklga833333678556a92321232224988ejd98557aa86873744454iheknme853312122233232322212222355bfa679834a6b987773544jifgmo9943222211344342233342222277bgb86688776aa64555555ikjbkmc93321221232333212212321212569cfe86364777766665674kij9kmh743313389355422323222322233377cge996455655877859759kllhnm9844334423122222222222116655aegd65667c9868a597ab6fmnjrrqc753332235643222333243122348dhnfb987a88becb788884gqnnqxp99b659968524794456ac663323358ahulga88dc6cd799a7755gspqtzwbbi822111111111111111111111111111111111111162",
+    "markers": [],
+    "credit": "vet",
+    "looped": false
+   }
+  },
+  {
+   "id": "s12",
+   "type": "audio",
+   "title": "Listen 7",
+   "repeat": false,
+   "cue": "Split first heart sound.",
+   "cue_easy": "Split first heart sound.",
+   "listen_for": "Two close sounds at the start of systole.",
+   "listen_for_easy": "Two close sounds at the start of systole.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs01/clip_07.mp4",
+    "dur": 14.64,
+    "peaks": "1bwusytnd7442211111111111127nmnnlha342211111111111111111111111112bwuurupea442211111111111117nmnmlh9241211111111111111111111111111bwtutvqnd442211111111111117nmnnlh9331211111111111111111111111111bwwuuvykd542211111111111117nnnnlhb531211111111111111111111111111apwusyzoe542211111111111115gnmnmkf7322111111111111111111111111118pwusuwpe642211111111111115gnlnnlh933210000000000000000000000000000001apwusytnd642211111111111115gnmnmkf7422111111111111111111111111118pwusrupe642211111111111115gnlnmlh9432111111111111111111111111118pwustvoe642211111111111114gnlnnlh9332111111111111111111111111113nwusvyod543211111111111112dnmnnlh9332211111111111111111111111113bwusyzof8442111111111111117nmnmlh9331211111111111111111111111111bwtuuwrhc342211111111111117nmnnlh9231200000000000000000000000000000003cwutytnd8442211111111111127nmnnlha341211111111111111111111111111bwturupfb442211111111111117nmnmlh9241211111111111111111111111111bwtutvsod442211111111111117nmnnlh9331211111111111111111111111111bwwuuvykd542211111111111117mnnnlhc5322111111111111111111111111119pwusyzoe642211111111111115gnlnmlg7322111111111111111111111111118pwusuwpe642211111111111115gnlnnlh93321000000000000000000000000000000",
+    "markers": [],
+    "credit": "simtech",
+    "looped": true
+   }
+  },
+  {
+   "id": "s13",
+   "type": "text",
+   "title": "Remember",
+   "repeat": false,
+   "body": "Remember: S1 = mitral/tricuspid close, start of systole, loudest at apex. S2 = aortic/pulmonary close, start of diastole, loudest at base. Split on inspiration = normal. Fixed split = ASD.",
+   "body_easy": "Remember: S1 = mitral/tricuspid close, start of systole, loudest at apex. S2 = aortic/pulmonary close, start of diastole, loudest at base. Split on inspiration = normal. Fixed split = ASD.",
+   "sentences": [
+    "Remember: S1 = mitral/tricuspid close, start of systole, loudest at apex.",
+    "S2 = aortic/pulmonary close, start of diastole, loudest at base.",
+    "Split on inspiration = normal.",
+    "Fixed split = ASD."
+   ],
+   "sentences_easy": [
+    "Remember: S1 = mitral/tricuspid close, start of systole, loudest at apex.",
+    "S2 = aortic/pulmonary close, start of diastole, loudest at base.",
+    "Split on inspiration = normal.",
+    "Fixed split = ASD."
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "question": "Physiological splitting of S2 is heard:",
+   "options": [
+    "On expiration",
+    "On inspiration",
+    "Only standing",
+    "Only after exercise"
+   ],
+   "answer_index": 1,
+   "answer": "On inspiration",
+   "explanation": "Inspiration delays P2, so A2 and P2 separate."
+  },
+  {
+   "question": "Fixed splitting of S2 suggests:",
+   "options": [
+    "Aortic stenosis",
+    "Atrial septal defect",
+    "Mitral stenosis",
+    "Hypertension"
+   ],
+   "answer_index": 1,
+   "answer": "Atrial septal defect",
+   "explanation": "Fixed wide split is classic for ASD."
+  },
+  {
+   "question": "S1 is loudest at:",
+   "options": [
+    "Second right intercostal space",
+    "Cardiac apex",
+    "Left sternal edge",
+    "Neck"
+   ],
+   "answer_index": 1,
+   "answer": "Cardiac apex",
+   "explanation": "S1 maximum at apex; S2 maximum at base."
+  }
+ ]
+}

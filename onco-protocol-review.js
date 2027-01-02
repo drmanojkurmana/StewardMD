@@ -377,7 +377,7 @@
 
   // J14 audit trail render.
   function renderAudit(log) {
-    var head = "<tr><th>Time</th><th>User</th><th>Action</th><th>Object / version</th><th>Source</th><th>Before &rarr; After</th></tr>";
+    var head = "<tr><th>Time</th><th>User</th><th>Action</th><th>Object / version</th><th>From</th><th>Before &rarr; After</th></tr>";
     var body = (log || []).map(function (e) {
       e = e || {};
       var ba = _s(_fmt(e.before)) + " → " + _s(_fmt(e.after));

@@ -1,4 +1,10 @@
-# Narkē (Anaesthesia)
+# Narkē (Anaesthesia), shown as **Anaesthetica**
+
+- **Respelled 2026-11-07 (owner):** "Anaesthetica" (British spelling) in the app; marketing pamphlets still say Anesthetica.
+
+- **Renamed 2026-10-27 (owner):** the user-facing name is **Anesthetica** (Hindi एनेस्थेटिका) in the app and marketing.
+  Code ids keep `narke` (flag `smd_narke`, route `stewardmd://narke`, files, `window.NARKE`), the SURGX convention.
+  Tokens bumped: `narke-loader` nrk10, `kardia-loader` krd13.
 
 - **What:** Anaesthesia learning module for MBBS and residents, the second host on the [[Specialty Engine]] after [[Tokós]].
 - **Plan:** `docs/superpowers/plans/2026-10-06-narke-anaesthesia-master-plan.md` (46 NMC AS competencies, 2018 Vol III).
@@ -51,3 +57,19 @@
 - Never put "narke" in an engine file (`test/specialty-engine.test.mjs`).
 
 - **Iso figure (2026-10-12):** see [[Iso Figures]] for the isometric equipment figure shown here, its flag `smd_iso` and tests.
+
+## Patient audio guide (flag `smd_narke_patient_audio`, default OFF)
+- **What:** bedside read-aloud for patients and parents: pick a language (en, hi, bn, ta, te, mr) and a script
+  (consent explainer for adults, fasting for children, fasting for adults); the phone reads it sentence by sentence
+  with the sentence highlighted. Listed on the Test hub (`host.registerSim({id: "patient-audio"})`) only when the flag is on.
+- **Turn on:** localStorage `smd_narke_patient_audio = "1"` (reload the app), or `?narke_audio=1` for one load.
+- **Files:** `narke-audio.js` / `narke-audio.css` (in the loader's JS/CSS lists), data `narke/guide/patient-audio.json`
+  (`review: "ai_drafted"` shows "Draft text, awaiting clinical and language review").
+- **Voice:** English goes through `window.SMD_SPEAK` (smd-speak.js), the app's one voice: the on-device Phonon 31M model,
+  with the phone voice speaking until Phonon is ready, so speech never waits (owner 2026-12-28, "we have on device TTS
+  model why not use it"). Phonon is English only (`lang: "en"`), so hi, bn, ta, te and mr keep the phone voice: native
+  `@capacitor-community/text-to-speech` in the app (the Android WebView has no speechSynthesis), else
+  `window.speechSynthesis`; `isLanguageSupported` decides the "no voice for this language" note. Pause = stop that keeps
+  the sentence. No patient text leaves the phone; SMD_SPEAK downloads the Phonon model once, as it does for every English reader.
+- **Tests:** `test/narke-audio.test.mjs`; browser `test/run-narke-audio-ui.mjs` (stubbed speechSynthesis and `SMD_PREP_VOICE=false`, so it checks routing through SMD_SPEAK, not Phonon itself; free `PORT=`, `CHROME_PORT=`).
+- **Open:** clinical review of all three scripts; native-speaker review of bn, ta, te, mr; device check of the native voice path.

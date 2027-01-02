@@ -1,0 +1,49 @@
+Integrate BOTH packs into our AI thesis engine using the crosswalk.
+Do not rename any file in either pack.
+
+Inputs:
+1. india_medical_institution_logos/ - 208 logos (800x800 PNG) in
+   01_medical_universities/ (58), 02_aiims_and_national_institutes/ (36),
+   03_medical_colleges/ (114), plus index.json.
+   NOTE: index.json does NOT contain full_name / university fields,
+   despite what the prompt inside that zip says. Ignore that prompt.
+2. guidelines-extract/ - universities/<id>.json (52 ids),
+   all-universities.json, GAPS.md. Null = the source document does
+   not say it. Never invent a value to fill a null.
+3. thesis-engine-crosswalk/institution-registry.json - THE join.
+   208 rows: full_name, university_full_name, university_city,
+   university_state, filepath (logo), guidelineId (or null),
+   guidelineFile, guidelineDegreesCovered, guidelineNote.
+
+Requirements:
+1. Load institution-registry.json as the institution registry (not the
+   logo index.json). Copy logo folders to static/assets as-is.
+2. Institution picker: searchable over full_name + name + city + state
+   + search_terms, grouped by category, logo thumbnail shown.
+   Aliases: "AIIMS Delhi" -> AIIMS New Delhi, "PGI Chandigarh" ->
+   PGIMER, "RUHS" -> Rajasthan University of Health Sciences Jaipur,
+   "MAMC" -> Maulana Azad Medical College.
+3. On selection, load guidelines-extract/universities/<guidelineId>.json
+   and drive protocol/thesis/abstract formatting from it.
+   - guidelineId null (63 institutions): show "official guidelines not
+     in pack" and fall back to manual entry. Never substitute another
+     university's rules.
+   - Check degreesCovered first: PhD-only JSONs (kgmu, ggsipu, mahe,
+     meenakshi_maher, vinayaka_vmrf, yenepoya, sri_balaji_vidyapeeth)
+     and muhs (UG/journal) must not format an MD/MS thesis.
+   - nbems / nmc / icmr have no institution row: apply nbems by degree
+     (DNB/DrNB), nmc/icmr as national defaults only where the JSON
+     actually states a rule.
+4. Title page: institution logo centred above full_name + city/state,
+   then university_full_name + university_city/state, sized by height
+   on white, never stretched. Fallback: college logo -> affiliating
+   university logo -> no logo. Never a wrong institution's logo.
+   User-uploaded logo overrides the pack.
+5. Keep a "guideline missing" + "logo missing" log of searches with
+   no match, to expand the packs later.
+6. Verify with sample title pages + formatting for: AIIMS New Delhi
+   (aiims), a KNRUHS college (knruhs, formatting mostly null - app
+   must not invent margins/font), KUHS college (kuhs, full rules),
+   GMCH Chandigarh (pu_gmch), RUHS Jaipur (guidelineId null path),
+   and a DNB candidate (nbems). Report where assets live, how the
+   join works, and the samples generated.

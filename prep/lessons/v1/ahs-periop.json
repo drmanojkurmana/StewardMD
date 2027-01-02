@@ -3,7 +3,7 @@
  "module": "ahs-periop",
  "subject": "adult-health-surgery",
  "title": "Perioperative care: principles for the exam",
- "minutes": 7,
+ "minutes": 8,
  "steps": [
   {
    "tx": "Perioperative care spans the period before, during and after surgery. Its aim is to find and treat **risk factors** early, so that complications such as acute kidney injury, venous thromboembolism and delirium are prevented rather than chased. Students should think in three phases: preoperative assessment, intraoperative safety and postoperative monitoring. Each phase has its own high-yield complications that recur in NEET-PG and INI-CET questions.",
@@ -138,6 +138,17 @@
    }
   },
   {
+   "tx": "**Malignant hyperthermia** is a pharmacogenetic emergency in which a **ryanodine receptor** defect lets volatile anaesthetics unleash uncontrolled calcium release, exactly as the channel burst shows. The flood drives rigidity with rising end tidal carbon dioxide, tachycardia and temperature. Management is to stop the trigger and give **dantrolene**, with cooling and correction of acidosis and potassium. Susceptible patients later receive non depolarising agents.",
+   "say": "The image shows a volatile anaesthetic acting on a calcium channel in the sarcoplasmic reticulum, flooding muscle fibres with calcium and causing rigidity, with an inset of rising end tidal carbon dioxide. Malignant hyperthermia is a pharmacogenetic emergency from a ryanodine receptor defect. Treatment is to stop the trigger, give dantrolene and support the patient with cooling and correction of acidosis and potassium.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/ahs-periop-gen1.webp",
+    "alt": "Calcium flooding from the sarcoplasmic reticulum into muscle fibres with labels for rigidity and rising end tidal carbon dioxide.",
+    "caption": "Anaesthetic triggered calcium release causing rigidity. Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "**Opioid-induced respiratory depression** shows drowsiness, slow breathing and pinpoint pupils, often on a patient-controlled analgesia pump. It is treated by stopping the opioid and giving **naloxone**, a competitive antagonist, while monitoring oxygenation. Reduced effective circulating volume, anaemia and surgical bleeding are separate causes of postoperative problems. Iron deficiency in a pre-admission patient needs source evaluation before elective surgery.",
    "say": "Opioid-induced respiratory depression shows drowsiness, slow breathing and pinpoint pupils, often on a patient-controlled analgesia pump. It is treated by stopping the opioid and giving naloxone, a competitive antagonist, while monitoring oxygenation. Reduced effective circulating volume, anaemia and surgical bleeding are separate causes of postoperative problems. Iron deficiency in a pre-admission patient needs source evaluation before elective surgery.",
    "vis": {
@@ -175,6 +186,51 @@
     "alt": "Flowchart showing the management of postoperative delirium, focusing on identifying and correcting reversible causes.",
     "caption": "Postoperative delirium: identify and correct reversible precipitants",
     "ar": 1.8349
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Postoperative **acute kidney injury** is often prerenal. Restore volume with a crystalloid bolus, then reassess urine output, creatinine and potassium, and stop nephrotoxins. Malignant hyperthermia is triggered by volatile anaesthetics and suxamethonium. Stop the trigger and give dantrolene, then cool and correct acidosis and potassium. Opioid respiratory depression shows drowsiness, slow breathing and pinpoint pupils. Stop the opioid and give naloxone.",
+   "say": "High-yield for the exam: Postoperative acute kidney injury is often prerenal. Restore volume with a crystalloid bolus, then reassess urine output, creatinine and potassium, and stop nephrotoxins. Malignant hyperthermia is triggered by volatile anaesthetics and suxamethonium. Stop the trigger and give dantrolene, then cool and correct acidosis and potassium. Opioid respiratory depression shows drowsiness, slow breathing and pinpoint pupils. Stop the opioid and give naloxone.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Prerenal AKI",
+      "Crystalloid bolus, then reassess"
+     ],
+     [
+      "Hyperkalaemia",
+      "Monitor potassium with renal impairment"
+     ],
+     [
+      "Malignant hyperthermia trigger",
+      "Volatiles and suxamethonium"
+     ],
+     [
+      "Dantrolene",
+      "Stop trigger, then give it"
+     ],
+     [
+      "Rising end-tidal carbon dioxide",
+      "Early malignant hyperthermia sign"
+     ],
+     [
+      "Opioid toxicity",
+      "Pinpoint pupils, slow breathing"
+     ],
+     [
+      "Naloxone",
+      "Competitive antagonist for opioids"
+     ],
+     [
+      "Postoperative delirium",
+      "Correct causes before sedation"
+     ]
+    ]
    }
   }
  ],

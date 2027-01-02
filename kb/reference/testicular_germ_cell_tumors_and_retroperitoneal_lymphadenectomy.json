@@ -1,6 +1,7 @@
 {
   "id": "testicular_germ_cell_tumors_and_retroperitoneal_lymphadenectomy",
   "name": "Testicular Germ Cell Tumors, Serum Markers, and Inguinal Orchiectomy",
+  "hyTerms": ["germ cell neoplasia in situ","GCNIS","isochromosome 12p","i12p","OCT3/4","NANOG","PLAP","embryonal carcinoma","AFP production","hCG production","Radical inguinal orchiectomy","high cord ligation","transscrotal biopsy","Pure seminomas","alpha-fetoprotein","Retroperitoneal lymph node dissection","RPLND","post-chemotherapy residual NSGCT masses","High-frequency scrotal Doppler ultrasound","lactate dehydrogenase","Contrast-enhanced computed tomography","Adenomatoid tumor"],
   "aliases": [
     "Testicular cancer",
     "Seminoma",
@@ -38,5 +39,23 @@
       "Contrast-enhanced computed tomography of chest, abdomen, and pelvis",
       "Histopathological examination of inguinal orchiectomy specimen"
     ]
-  }
+  },
+  "figures": [
+    {
+      "id": "testicular-germ-cell-tumors-and-retroperitoneal-lymphadenectomy-fig1",
+      "type": "image",
+      "title": "Testicular Seminoma Ultrasound Doppler",
+      "src": "v1/kb/media/testicular-germ-cell-tumors-and-retroperitoneal-lymphadenectomy-fig1.webp",
+      "alt": "Scrotal ultrasound panels showing homogeneous hypoechoic intratesticular mass with internal hypervascularity on Doppler.",
+      "caption": "Grayscale and color Doppler show vascular hypoechoic testicular mass. Illustration: StewardMD original.",
+      "ar": 1.3405
+    }
+  ],
+  "algorithms": [
+    {
+      "id": "testicular_germ_cell_tumors_and_retroperitoneal_lymphadenectomy-testicular-germ-cell-tumour-total-management",
+      "title": "Testicular Germ Cell Tumour Total Management",
+      "page": "/kb/pathways/testicular-germ-cell-tumour-total-management.html"
+    }
+  ]
 }

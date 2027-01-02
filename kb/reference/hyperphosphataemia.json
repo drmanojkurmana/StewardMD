@@ -1,0 +1,240 @@
+{
+  "id": "hyperphosphataemia",
+  "name": "Hyperphosphataemia",
+  "hyTerms": [
+    "Kidney function",
+    "Calcium and parathyroid hormone",
+    "Look for cell breakdown",
+    "Protein, lipids and bilirubin",
+    "Medicine review",
+    "False high result",
+    "Hypoparathyroidism",
+    "Pseudohypoparathyroidism",
+    "Vitamin A or D excess",
+    "Low-phosphate diet",
+    "Phosphate binder with meals",
+    "Dialysis",
+    "Acute rise",
+    "Treat the cause"
+  ],
+  "aliases": [
+    "hyperphosphatemia",
+    "high phosphate",
+    "raised serum phosphate"
+  ],
+  "class": "non_infective",
+  "system": "Renal / Metabolic",
+  "specialty": "Nephrology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Lewis JL. Hyperphosphatemia. MSD Manual Professional, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Serum phosphate above 1.46 mmol/L (4.5 mg/dL)",
+      "Advanced kidney disease is the usual cause",
+      "A fast rise suggests tumour lysis, rhabdomyolysis, crush injury, ketoacidosis or a phosphate enema",
+      "Most people have no symptoms; tetany comes from the low calcium that may go with it",
+      "Long-term excess hardens arteries and causes itch and bone disease"
+    ],
+    "pathophysiology": "The kidney cannot clear phosphate, or cells release it faster than it can be cleared. High phosphate raises parathyroid hormone and, with calcium, deposits in vessels and soft tissue.",
+    "additionalDifferentials": [
+      "False high result: Myeloma, high lipids, haemolysis or jaundice",
+      "Hypoparathyroidism",
+      "Pseudohypoparathyroidism",
+      "Vitamin A or D excess: High calcium"
+    ],
+    "additionalInvestigations": [
+      "Kidney function: First step",
+      "Calcium and parathyroid hormone: Low calcium; hypoparathyroidism or parathyroid hormone resistance if kidneys are normal",
+      "Look for cell breakdown: Rhabdomyolysis, crush injury or tumour lysis",
+      "Protein, lipids and bilirubin: High levels, or a haemolysed sample, can give a false result",
+      "Medicine review: Phosphate laxatives and enemas, vitamin D"
+    ],
+    "redFlags": [
+      "Tetany",
+      "Severe acute rise",
+      "Tumour lysis, rhabdomyolysis or crush injury"
+    ],
+    "prognosis": "Depends on the cause. In kidney disease, vascular calcification raises the risk of stroke and heart attack.",
+    "pitfalls": [
+      "Overlooking phosphate laxatives and enemas as the cause",
+      "Long-term aluminium binders, which can harm brain and bone in kidney failure"
+    ],
+    "management": [
+      "Low-phosphate diet: Mainstay in advanced kidney disease",
+      "Phosphate binder with meals: Sevelamer, lanthanum or an iron-based binder; calcium binders can worsen vascular calcification",
+      "Dialysis: Helps, but rarely enough without diet change",
+      "Acute rise: Intravenous saline if kidneys work, or haemodialysis when severe",
+      "Treat the cause: Tumour lysis, rhabdomyolysis or ketoacidosis"
+    ],
+    "references": [
+      "Lewis JL. Hyperphosphatemia. MSD Manual Professional, 2025. https://www.msdmanuals.com/professional/nephrology/electrolyte-disorders/hyperphosphatemia"
+    ],
+    "crossLinks": [
+      "ckd",
+      "rhabdo",
+      "dka",
+      "secondary_hyperparathyroidism",
+      "tumour_lysis_syndrome"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Lewis JL. Hyperphosphatemia. MSD Manual Professional, 2025",
+      "kind": "web",
+      "url": "https://www.msdmanuals.com/professional/nephrology/electrolyte-disorders/hyperphosphatemia"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "hyperphosphataemia-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Kidney function",
+          "cells": [
+            {
+              "text": "First step"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Calcium and parathyroid hormone",
+          "cells": [
+            {
+              "text": "Low calcium; hypoparathyroidism or parathyroid hormone resistance if kidneys are normal"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Look for cell breakdown",
+          "cells": [
+            {
+              "text": "Rhabdomyolysis, crush injury or tumour lysis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Protein, lipids and bilirubin",
+          "cells": [
+            {
+              "text": "High levels, or a haemolysed sample, can give a false result"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Medicine review",
+          "cells": [
+            {
+              "text": "Phosphate laxatives and enemas, vitamin D"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "hyperphosphataemia-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "False high result",
+          "cells": [
+            {
+              "text": "Myeloma, high lipids, haemolysis or jaundice"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Vitamin A or D excess",
+          "cells": [
+            {
+              "text": "High calcium"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "hyperphosphataemia-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Low-phosphate diet",
+          "cells": [
+            {
+              "text": "Mainstay in advanced kidney disease"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Phosphate binder with meals",
+          "cells": [
+            {
+              "text": "Sevelamer, lanthanum or an iron-based binder; calcium binders can worsen vascular calcification"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Dialysis",
+          "cells": [
+            {
+              "text": "Helps, but rarely enough without diet change"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Acute rise",
+          "cells": [
+            {
+              "text": "Intravenous saline if kidneys work, or haemodialysis when severe"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat the cause",
+          "cells": [
+            {
+              "text": "Tumour lysis, rhabdomyolysis or ketoacidosis"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

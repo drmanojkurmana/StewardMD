@@ -42,5 +42,9 @@ const t2 = researchTopic("management of DKA", HIST);
 ok(/dka/.test(t2) && !/varices/.test(t2), `question naming its own topic ignores history, even a short abbrev (got "${t2}")`);
 ok(researchTopic("which is better?", []) === "", "vague follow-up with no history -> empty topic (answer from knowledge)");
 ok(researchTopic("esophageal varices treatment", HIST).includes("varices"), "normal question uses its own keywords");
+const tEsbl = researchTopic("When did that happen", [{ q: "What is ESBL?", a: "Extended-spectrum beta-lactamases." }]);
+ok(/\besbl\b/i.test(tEsbl), `ESBL follow-up 'When did that happen' inherits ESBL (got "${tEsbl}")`);
+const tEsbl2 = researchTopic("When was it first reported in India?", [{ q: "What is ESBL?", a: "Extended-spectrum beta-lactamases." }]);
+ok(/\besbl\b/i.test(tEsbl2) && /india/i.test(tEsbl2), `anaphoric follow-up inherits ESBL + India (got "${tEsbl2}")`);
 
 console.log(`\nALL ${pass} PASS — research query is sanitized + relevance-guarded + context-aware`);

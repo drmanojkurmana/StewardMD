@@ -1,0 +1,114 @@
+{
+ "id": "multiple-myeloma",
+ "title": "Multiple myeloma",
+ "subject": "haematology-oncology",
+ "population": "Adults",
+ "basis": "international",
+ "aliases": [
+  "Multiple myeloma",
+  "Plasma cell myeloma",
+  "Myeloma",
+  "M-band myeloma"
+ ],
+ "summary": "Recognise CRAB features (hypercalcaemia, renal failure, anaemia, lytic bone lesions), stabilise emergencies immediately (IV saline + bisphosphonate/denosumab for hypercalcaemia, urgent dexamethasone + MRI for spinal cord compression, IV hydration for cast nephropathy), and confirm via SPEP/immunofixation, serum free light chains, bone marrow biopsy.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Older adults (>50 to 60 yr) with persistent bone/back pain, unexplained normocytic anaemia, elevated ESR/total protein with low albumin (reversed A:G ratio), or unexplained AKI.",
+    "SLiM-CRAB diagnostic criteria (IMWG): >=10% clonal marrow plasma cells PLUS >=1 CRAB (Calcium >11 mg/dL, Renal Cr >2 mg/dL or CrCl <40, Anaemia Hb <10 g/dL, >=1 Bone lytic lesion) OR >=1 SLiM biomarker (>=60% plasma cells, involved/uninvolved FLC ratio >=100, >1 focal MRI lesion).",
+    "Emergencies: hypercalcaemic crisis, acute spinal cord compression, hyperviscosity syndrome, and acute light-chain cast nephropathy."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Recognise CRAB features (hypercalcaemia, renal failure, anaemia, lytic bone lesions), stabilise emergencies immediately (IV saline + bisphosphonate/denosumab for hypercalcaemia, urgent dexamethasone + MRI for spinal cord compression, IV hydration for cast nephropathy), and confirm via SPEP/immunofixation, serum free light chains, bone marrow biopsy, and low-dose whole-body CT/PET-CT before oncology induction.",
+    "Check corrected serum calcium, serum creatinine/eGFR, potassium, CBC, and spinal neurological status immediately.",
+    "For hypercalcaemia (>12 mg/dL or symptomatic): infuse aggressive IV 0.9% NaCl (200 to 300 mL/h if heart/kidneys tolerate) + IV zoledronic acid (or denosumab if CrCl <30) + calcitonin if >14 mg/dL.",
+    "For back pain with leg weakness/numbness/incontinence: give IV Dexamethasone 10 to 16 mg stat and obtain EMERGENCY MRI whole spine (cord compression!).",
+    "Avoid nephrotoxins strictly (STOP all NSAIDs, aminoglycosides, and unnecessary IV iodinated contrast)."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Serum protein electrophoresis (SPEP) WITH immunofixation (SIFE), serum free light chain (sFLC) assay (kappa/lambda ratio), and 24-h urine protein electrophoresis/immunofixation (note: standard urine dipstick MISSES Bence-Jones light chains!).",
+    "Bone marrow aspirate + biopsy with FISH cytogenetics (del17p, t(4;14), t(14;16), gain 1q -> R-ISS staging).",
+    "Low-dose whole-body CT or FDG PET-CT (preferred over plain skeletal survey, which misses 30 to 40% of lytic lesions).",
+    "CBC, RFT, corrected Ca, albumin, beta-2 microglobulin, LDH."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Transplant-eligible newly diagnosed MM: Quadruplet induction (Daratumumab + Bortezomib + Lenalidomide + Dexamethasone [D-VRd] or VRd/VCd in resource-limited Indian settings) x 4 to 6 cycles -> autologous stem cell transplant (ASCT) -> lenalidomide maintenance.",
+    "Transplant-ineligible: Daratumumab + Lenalidomide + Dexamethasone (DRd) or VRd/D-VMP.",
+    "Mandatory supportive care: Bone-modifying agent (zoledronic acid or denosumab) + calcium/Vit D; acyclovir prophylaxis (mandatory on bortezomib/daratumumab to prevent zoster!); VTE prophylaxis (aspirin or LMWH/apixaban on lenalidomide/thalidomide); pneumococcal/influenza vaccines."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Immediate hospital admission for spinal cord compression, severe hypercalcaemia (>13 mg/dL or confusion), acute oliguric renal failure, hyperviscosity, or neutropenic sepsis.",
+    "Urgent haematology/medical oncology referral for all suspected or confirmed multiple myeloma."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Ruling out myeloma proteinuria because the urine dipstick is negative (dipstick detects albumin, NOT Bence-Jones light chains, order sFLC and urine electrophoresis).",
+    "Prescribing NSAIDs for myeloma back pain (precipitates acute renal failure).",
+    "Forgetting acyclovir prophylaxis with bortezomib (causes severe herpes zoster) or VTE prophylaxis with lenalidomide."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Hypercalcaemia emergency",
+   "dose": "0.9% NaCl 200 to 300 mL/h IV + Zoledronic acid 4 mg IV over 15 min (reduce/avoid if CrCl <30 -> use Denosumab 120 mg SC or Pamidronate 60 to 90 mg IV over 4 to 6 h) + Calcitonin 4 IU/kg SC/IM q12h x 48 h if severe."
+  },
+  {
+   "name": "Acute cast nephropathy / cord compression bridge (once diagnosis confirmed)",
+   "dose": "Dexamethasone 40 mg PO/IV OD x 4 days (with bortezomib-based therapy ASAP)."
+  },
+  {
+   "name": "Standard induction (haematology/oncology)",
+   "dose": "Bortezomib 1.3 mg/m2 SC Days 1, 4, 8, 11 (or weekly) + Lenalidomide 25 mg PO Days 1 to 14/21 (reduce by CrCl) + Dexamethasone 20 to 40 mg weekly (+/- Daratumumab 1,800 mg SC)."
+  },
+  {
+   "name": "Mandatory prophylaxis on bortezomib",
+   "dose": "Acyclovir 400 mg PO BID (or Valacyclovir 500 mg OD) throughout therapy."
+  },
+  {
+   "name": "Child dose",
+   "dose": "Adult malignancy (virtually never occurs in children)."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Bortezomib, dexamethasone, and daratumumab need NO renal dose adjustment (safest in myeloma kidney!); lenalidomide MUST be dose-reduced by CrCl; use denosumab (or slow pamidronate) instead of zoledronic acid if CrCl <30."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "Lenalidomide and thalidomide are SEVERELY teratogenic (strict REMS/contraception mandatory)."
+  }
+ ],
+ "sources": [
+  {
+   "org": "IMWG",
+   "title": "International Myeloma Working Group updated criteria for the diagnosis of multiple myeloma",
+   "year": 2014,
+   "url": "https://doi.org/10.1016/s1470-2045(14)70442-5"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

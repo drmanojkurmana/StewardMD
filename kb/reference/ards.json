@@ -1,6 +1,7 @@
 {
   "id": "ards",
   "name": "Acute Respiratory Distress Syndrome (ARDS)",
+  "hyTerms": ["diffuse alveolar damage","hyaline membranes","protein-rich edema fluid","type I pneumocytes","type II pneumocytes","EXUDATIVE phase","PROLIFERATIVE phase","FIBROTIC phase","intrapulmonary shunting","PaO2/FiO2 ratio","Berlin definition","bilateral opacities","low tidal volume","6 mL/kg predicted body weight","plateau pressure","<=30 cmH2O","Prone positioning","PaO2/FiO2 <150 mmHg","PaO2/FiO2 <=100 mmHg","conservative fluid strategy","extracorporeal membrane oxygenation","volutrauma","barotrauma","atelectrauma","diffuse bilateral pulmonary infiltrates","respiratory failure","sepsis and nonpulmonary organ failure","TNF-alpha","IL-1, IL-6, IL-8","pulmonary hypertension","cardiogenic pulmonary edema","echocardiography","LUNG SAFE study"],
   "system": "Critical Care",
   "class": "non_infective",
   "chapter": 312,
@@ -73,7 +74,8 @@
       "Harrison 22e p.2301",
       "Harrison 22e p.2302",
       "Harrison 22e p.2303",
-      "Harrison 22e p.2304"
+      "Harrison 22e p.2304",
+      "Qadir N et al. An update on management of adult patients with acute respiratory distress syndrome: an official ATS clinical practice guideline. Am J Respir Crit Care Med 209:24, 2024."
     ],
     "crossLinks": [
       "SEVERE_CAP",
@@ -83,11 +85,11 @@
     "management": [
       "Identify and treat the underlying trigger with antimicrobials for pneumonia and sepsis, source control, and management of aspiration, trauma or pancreatitis",
       "Deliver lung-protective mechanical ventilation with low tidal volume and limited plateau pressure, the mainstay supported by the strongest mortality evidence",
-      "Titrate PEEP and oxygenation to maintain adequate saturation while avoiding hyperoxia",
-      "Use prone positioning for moderate-to-severe hypoxaemia",
+      "Use higher rather than lower PEEP in moderate-to-severe disease, avoid prolonged recruitment manoeuvres, and titrate oxygenation while avoiding hyperoxia (ATS 2024)",
+      "Use prone positioning for more than 12 hours a day in severe ARDS",
       "Adopt a conservative fluid strategy to reduce pulmonary oedema once shock has resolved",
-      "Add neuromuscular blockade in early severe disease and refer for extracorporeal membrane oxygenation in refractory hypoxaemia at a specialist centre",
-      "Consider corticosteroids in selected patients with early moderate-to-severe disease",
+      "Add neuromuscular blockade in early severe disease and refer selected patients with severe disease for venovenous ECMO at a specialist centre (ATS 2024)",
+      "Give corticosteroids, now suggested for ARDS by ATS 2024 (conditional, moderate certainty)",
       "Provide supportive intensive-care bundle measures including venous-thromboembolism and stress-ulcer prophylaxis, nutrition and prevention of ventilator-associated complications"
     ]
   },
@@ -122,6 +124,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of acute respiratory distress syndrome (ards)."
+    },
+    {
+      "id": "ards-acute-respiratory-distress-syndrome-ards-total-management-esicm-2023-ats-2024",
+      "title": "Acute Respiratory Distress Syndrome (ARDS) Total Management (ESICM 2023 / ATS 2024)",
+      "page": "/kb/pathways/acute-respiratory-distress-syndrome-ards-total-management-esicm-2023-ats-2024.html"
     }
   ],
   "tables": [
@@ -175,16 +182,6 @@
       "label": "Merck Manual Professional, Acute Hypoxemic Respiratory Failure (ARDS)",
       "url": "https://www.merckmanuals.com/professional/critical-care-medicine/respiratory-failure-and-mechanical-ventilation/acute-hypoxemic-respiratory-failure-ahrf-ards",
       "kind": "web"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 268-2",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c4",
-      "label": "Tables PDF, Table 33-3",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -390,7 +387,7 @@
           "cite": "c1"
         }
       ],
-      "footnote": "Separating tests were not stated in the sources opened beyond echo for hydrostatic oedema."
+      "footnote": "Separating tests were not stated in the references opened beyond echo for hydrostatic oedema."
     },
     {
       "id": "ards-treatment",
@@ -813,6 +810,24 @@
       "alt": "Sequential diagram illustrating the three pathological phases of Acute Respiratory Distress Syndrome: exudative, proliferative, and fibrotic, showing key cellular and structural changes.",
       "caption": "Progression of lung injury in ARDS through exudative, proliferative, and fibrotic phases. Illustration: StewardMD original.",
       "ar": 1.8349
+    },
+    {
+      "id": "ards-fig2",
+      "type": "image",
+      "title": "Acute Respiratory Distress Syndrome Pathogenesis",
+      "src": "v1/kb/media/ards-fig2.webp",
+      "alt": "Medical illustration of ARDS pathophysiology contrasting normal alveolar architecture with diffuse alveolar damage showing hyaline membranes, endothelial injury, neutrophil extravasation, atelectasis, and non-cardiogenic pulmonary oedema.",
+      "caption": "Illustration comparing normal alveolus with diffuse alveolar damage in respiratory distress syndrome. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "ards-fig3",
+      "type": "image",
+      "title": "ARDS Chest Radiograph",
+      "src": "v1/kb/media/ards-fig3.webp",
+      "alt": "Chest radiograph showing bilateral diffuse alveolar opacities with normal heart size",
+      "caption": "Chest radiograph showing bilateral alveolar opacities, normal heart size. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

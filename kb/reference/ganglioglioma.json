@@ -1,6 +1,7 @@
 {
   "id": "ganglioglioma",
   "name": "Ganglioglioma",
+  "hyTerms": ["glioneuronal tumour","dysplastic ganglion cells","neoplastic glial component","temporal lobe","cyst with a solid mural nodule","MAP kinase signalling pathway","BRAF V600E mutation","anaplastic ganglioglioma","drug-resistant focal epilepsy","CD34 immunostaining","Ki-67/MIB-1 index","gross total resection","seizure freedom","Stereotactic radiosurgery","BRAF-targeted therapy","MEK inhibitor","Dysembryoplastic neuroepithelial tumour","Pleomorphic xanthoastrocytoma","Focal cortical dysplasia","Gangliocytoma","epilepsy protocol","Video-EEG","focal seizures","calcification"],
   "aliases": [
     "ganglioglioma",
     "glioneuronal tumour",
@@ -56,14 +57,16 @@
     ],
     "references": [
       "WHO Classification of Tumours of the Central Nervous System",
-      "Louis DN et al. The 2021 WHO Classification of Tumors of the Central Nervous System"
+      "Louis DN et al. The 2021 WHO Classification of Tumors of the Central Nervous System",
+      "FDA approval of dabrafenib with trametinib for paediatric low-grade glioma with BRAF V600E mutation, March 2023",
+      "FDA accelerated approval of tovorafenib for relapsed or refractory BRAF-altered paediatric low-grade glioma, April 2024 (FIREFLY-1)"
     ],
     "crossLinks": [],
     "management": [
       "Surgical resection of the contrast-enhancing tumor is the mainstay of treatment and is usually curative when gross total resection is achieved.",
       "Most patients need no further therapy after a complete resection; the degree of anaplasia on histology determines prognosis.",
       "Eloquent-region tumors remain resectable but are technically harder, aided by intraoperative microscope, computer-assisted navigation, and functional mapping.",
-      "Adjuvant radiotherapy is not required after gross total resection but is considered after subtotal resection, especially in eloquent locations.",
+      "Adjuvant radiotherapy is not required after gross total resection but is considered after subtotal resection, especially in eloquent locations. For BRAF-altered tumours that are unresectable or progress, BRAF-directed therapy is an option in children: dabrafenib with trametinib for BRAF V600E low-grade glioma (FDA March 2023) and tovorafenib for relapsed BRAF-altered low-grade glioma (FDA accelerated approval April 2024).",
       "Higher-grade histology generally warrants higher-intensity radiotherapy, particularly after subtotal resection.",
       "Close imaging surveillance is a reasonable alternative to immediate postoperative radiotherapy after subtotal resection, reserving treatment for radiologic progression, particularly for lower-grade tumors.",
       "Highly conformal radiotherapy techniques are preferred to limit long-term CNS toxicity given the young age of many patients.",
@@ -114,6 +117,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of ganglioglioma."
+    },
+    {
+      "id": "ganglioglioma-ganglioglioma-grade-1-anaplastic-grade-3-total-management-nccn-cns-2026",
+      "title": "Ganglioglioma (Grade 1 & Anaplastic Grade 3) Total Management (NCCN CNS 2026)",
+      "page": "/kb/pathways/ganglioglioma-grade-1-anaplastic-grade-3-total-management-nccn-cns-2026.html"
     }
   ],
   "tables": [
@@ -461,6 +469,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "ganglioglioma-fig1",
+      "type": "image",
+      "title": "Ganglioglioma: MRI & Histology",
+      "src": "v1/kb/media/ganglioglioma-fig1.webp",
+      "alt": "Composite image showing an MRI of a brain with a cystic lesion and mural nodule, alongside a micrograph of ganglioglioma histology with dysplastic neurons and glial cells.",
+      "caption": "Typical MRI shows cystic lesion with mural nodule; histology reveals dysplastic neurons and glial component. Illustration: StewardMD original.",
+      "ar": 1.8349
     }
   ]
 }

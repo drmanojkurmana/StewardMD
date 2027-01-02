@@ -3,7 +3,7 @@
  "module": "phy-acid-base",
  "subject": "physiology",
  "title": "Acid-Base Balance and Compensation",
- "minutes": 5,
+ "minutes": 6,
  "steps": [
   {
    "tx": "The body maintains a strict blood pH range of 7.35 to 7.45. **Buffer systems** including proteins, phosphate, and bicarbonate act within seconds to minimise pH fluctuations. The **respiratory system** provides compensation within minutes by modulating gas exhalation. The **renal system** offers long-term regulation over hours or days by managing hydrogen ion excretion and bicarbonate conservation.",
@@ -68,6 +68,17 @@
    }
   },
   {
+   "tx": "This panel shows the buffer the lesson calls primary. Inside the red cell, an enzyme turns carbon dioxide and water into acid that splits into hydrogen and **bicarbonate** ions. Bicarbonate leaves for the plasma while chloride enters, the swap the image names the chloride shift. At the lung, the reaction runs backward and **carbon dioxide** is breathed out, holding the twenty to one ratio that keeps **pH** steady. The inset adds medullary feedback tuning breathing to gas levels.",
+   "say": "This figure shows the main extracellular buffer at work. Inside the red cell an enzyme converts carbon dioxide and water into acid, which splits into hydrogen and bicarbonate. Bicarbonate moves out to the plasma as chloride moves in, and at the lung the process reverses so carbon dioxide is exhaled. That cycle holds the twenty to one ratio that keeps blood pH steady, with the brainstem tuning breathing as backup.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/phy-acid-base-gen1.webp",
+    "alt": "Red blood cell exchanges chloride and bicarbonate while carbon dioxide travels to the alveolus for exhalation.",
+    "caption": "Chloride shift and carbon dioxide exhalation holding pH steady. Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Metabolic acidosis involves a **primary bicarbonate deficiency**, often caused by ketone bodies or lactic acid. The body attempts **respiratory compensation** by increasing breathing to exhale excess gas. Conversely, metabolic alkalosis arises from bicarbonate excess, such as through vomiting or diuretic use, prompting decreased respiration to conserve carbonic acid. These **compensatory mechanisms** help maintain blood pH within the narrow physiological range.",
    "say": "Metabolic acidosis involves a primary bicarbonate deficiency, often caused by ketone bodies or lactic acid. The body attempts respiratory compensation by increasing breathing to exhale excess gas. Conversely, metabolic alkalosis arises from bicarbonate excess, such as through vomiting or diuretic use, prompting decreased respiration to conserve carbonic acid. These compensatory mechanisms help maintain blood pH within the narrow physiological range.",
    "vis": {
@@ -105,6 +116,47 @@
      [
       "2",
       "3"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Blood pH is held from 7.35 to 7.45, chemical buffers act in seconds, breathing changes within minutes, and the kidney adjusts hydrogen and bicarbonate over hours to days. The main extracellular buffer keeps a 20:1 bicarbonate ratio, the chloride shift moves bicarbonate out as chloride enters the red cell, and metabolic acidosis from ketones or lactic acid speeds breathing. Vomiting or diuretics raise bicarbonate and slow breathing, while high potassium blocks hydrogen secretion and causes acidosis.",
+   "say": "Blood pH is held from 7.35 to 7.45, chemical buffers act in seconds, breathing changes within minutes, and the kidney adjusts hydrogen and bicarbonate over hours to days. The main extracellular buffer keeps a 20:1 bicarbonate ratio, the chloride shift moves bicarbonate out as chloride enters the red cell, and metabolic acidosis from ketones or lactic acid speeds breathing. Vomiting or diuretics raise bicarbonate and slow breathing, while high potassium blocks hydrogen secretion and causes acidosis.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Normal blood pH",
+      "7.35 to 7.45"
+     ],
+     [
+      "Chemical buffer speed",
+      "Acts within seconds"
+     ],
+     [
+      "Respiratory compensation",
+      "Acts within minutes"
+     ],
+     [
+      "Renal compensation speed",
+      "Hours to days"
+     ],
+     [
+      "Bicarbonate buffer ratio",
+      "20:1 in healthy blood"
+     ],
+     [
+      "Metabolic acidosis cause",
+      "Ketones or lactic acid"
+     ],
+     [
+      "High potassium trap",
+      "Blocks hydrogen ion secretion"
      ]
     ]
    }

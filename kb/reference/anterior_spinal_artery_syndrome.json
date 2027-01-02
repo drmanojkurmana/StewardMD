@@ -1,6 +1,7 @@
 {
   "id": "anterior_spinal_artery_syndrome",
   "name": "Anterior spinal artery syndrome",
+  "hyTerms": ["anterior two-thirds of the spinal cord","anterior horns","corticospinal","spinothalamic tracts","artery of Adamkiewicz","paired posterior spinal arteries","dissociated sensory loss","loss of pain and temperature","preservation of proprioception","vibration and fine touch","urinary retention","neurogenic hypotension","spinal shock","flaccid, areflexic weakness","spasticity and hyperreflexia","watershed zone","mid-thoracic cord","aortic dissection","fibrocartilaginous embolism","thrombophilia","owl-eye pattern","restricted diffusion","diffusion-weighted imaging","cerebrospinal fluid drainage","blood-pressure augmentation","Guillain-Barre syndrome","Subacute combined degeneration","baclofen","venous thromboembolism prophylaxis"],
   "aliases": [
     "anterior cord syndrome",
     "ventral cord infarction",
@@ -61,7 +62,7 @@
     ],
     "crossLinks": [],
     "management": [
-      "Treat the underlying vascular cause urgently — surgical or endovascular repair of aortic dissection or aneurysm, and correct precipitating systemic hypotension to restore cord perfusion",
+      "Treat the underlying vascular cause urgently: surgical or endovascular repair of aortic dissection or aneurysm, and correct precipitating systemic hypotension to restore cord perfusion",
       "Optimise spinal cord perfusion with blood-pressure augmentation and, in the peri-aortic-surgery setting, cerebrospinal fluid drainage",
       "Direct antiplatelet or anticoagulant therapy by the underlying mechanism (atheroembolism, cardioembolic source or thrombophilia)",
       "Supportive care of the flaccid spinal-shock phase: urinary catheterisation for retention, a bowel regimen, venous thromboembolism prophylaxis and pressure-area skin care",
@@ -108,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of anterior spinal artery syndrome."
+    },
+    {
+      "id": "anterior_spinal_artery_syndrome-anterior-spinal-artery-syndrome-beck-syndrome-spinal-cord-infarction-total-management-aha-acc-aortic-aan-svs",
+      "title": "Anterior Spinal Artery Syndrome (Beck Syndrome / Spinal Cord Infarction) Total Management (AHA/ACC Aortic / AAN / SVS)",
+      "page": "/kb/pathways/anterior-spinal-artery-syndrome-beck-syndrome-spinal-cord-infarction-total-management-aha-acc-aortic-aan-svs.html"
     }
   ],
   "tables": [
@@ -155,11 +161,6 @@
       "id": "c1",
       "label": "Bradley and Daroff's Neurology in Clinical Practice",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 377-2",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -549,6 +550,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "anterior-spinal-artery-syndrome-fig1",
+      "type": "image",
+      "title": "Anterior Spinal Artery Syndrome Infarction",
+      "src": "v1/kb/media/anterior-spinal-artery-syndrome-fig1.webp",
+      "alt": "Cross-sectional spinal cord illustration demonstrating anterior spinal artery occlusion, corticospinal and spinothalamic tract infarction, spared dorsal columns, and an axial T2 MRI showing bilateral anterior horn hyperintensities.",
+      "caption": "Illustration of spinal cord infarction sparing dorsal columns with axial T2 MRI inset. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

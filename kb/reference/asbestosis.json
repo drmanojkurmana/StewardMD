@@ -1,6 +1,7 @@
 {
   "id": "asbestosis",
   "name": "Asbestosis",
+  "hyTerms": ["diffuse interstitial fibrosis","inhaled asbestos fibres","long latency of many years","Progressive exertional breathlessness","dry cough","fine bibasal end-inspiratory crackles","finger clubbing","pleural plaques","malignant pleural mesothelioma","bronchial carcinoma","Smoking multiplies the lung cancer risk","High-resolution CT","no treatment that reverses the fibrosis","occupational history","compensation implications","Haemoptysis or a new lung mass","pleural effusion","restrictive pattern with reduced gas transfer","silicosis","multiplicative lung-cancer risk","pulmonary rehabilitation","influenza and pneumococcal vaccination","long-term oxygen therapy for chronic hypoxaemia","cor pulmonale","industrial-injury compensation","leading causes of death","reactive oxygen species","progressive deposition of collagen","lower zones","shipbuilding, insulation and demolition work"],
   "aliases": [
     "asbestos-induced pulmonary fibrosis",
     "asbestos pneumoconiosis"
@@ -105,6 +106,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of asbestosis."
+    },
+    {
+      "id": "asbestosis-asbestosis-asbestos-related-interstitial-pulmonary-fibrosis-total-management-ats-ers-bts-icmr",
+      "title": "Asbestosis (Asbestos-Related Interstitial Pulmonary Fibrosis) Total Management (ATS/ERS / BTS / ICMR)",
+      "page": "/kb/pathways/asbestosis-asbestos-related-interstitial-pulmonary-fibrosis-total-management-ats-ers-bts-icmr.html"
     }
   ],
   "tables": [
@@ -152,11 +158,6 @@
       "id": "c1",
       "label": "Hunter's Diseases of Occupations / WHO",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 261-3",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -577,6 +578,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "asbestosis-fig1",
+      "type": "image",
+      "title": "Asbestosis HRCT and Histology",
+      "src": "v1/kb/media/asbestosis-fig1.webp",
+      "alt": "Axial chest HRCT with basal subpleural fibrosis and pleural plaques plus asbestos body histology inset.",
+      "caption": "HRCT basal fibrosis with pleural plaques and asbestos body histology. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

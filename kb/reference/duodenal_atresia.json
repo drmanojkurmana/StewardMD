@@ -1,6 +1,7 @@
 {
   "id": "duodenal_atresia",
   "name": "Duodenal atresia",
+  "hyTerms": ["failure of recanalisation","windsock deformity","ampulla of Vater","bilious vomiting","double-bubble sign","double bubble","Down syndrome","Polyhydramnios","gastric decompression","duodenoduodenostomy","trisomy 21","Annular pancreas","Malrotation with midgut volvulus","duodenal web or stenosis","scaphoid lower abdomen","nasogastric or orogastric decompression","Echocardiography and renal ultrasound","Upper gastrointestinal contrast study","Hypertrophic pyloric stenosis","non-bilious vomiting","parenteral feeding","genetic counselling","electrolyte or acid-base disturbance"],
   "aliases": [
     "congenital duodenal obstruction",
     "duodenal stenosis",
@@ -107,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of duodenal atresia."
+    },
+    {
+      "id": "duodenal_atresia-duodenal-jejunoileal-atresia-total-management-apsa-baps-nnf-india",
+      "title": "Duodenal & Jejunoileal Atresia Total Management (APSA / BAPS / NNF India)",
+      "page": "/kb/pathways/duodenal-jejunoileal-atresia-total-management-apsa-baps-nnf-india.html"
     }
   ],
   "tables": [
@@ -467,6 +473,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "duodenal-atresia-fig1",
+      "type": "image",
+      "title": "Duodenal Atresia Double Bubble",
+      "src": "v1/kb/media/duodenal-atresia-fig1.webp",
+      "alt": "Neonatal abdominal radiograph showing large stomach and duodenal gas bubbles with gasless distal bowel.",
+      "caption": "Neonatal radiograph showing double bubble sign with gasless distal bowel. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

@@ -1,6 +1,7 @@
 {
   "id": "amyloidosis",
   "name": "Amyloidosis",
+  "hyTerms": ["antiparallel beta-pleated-sheet conformation","10-nm fibrils","serum amyloid P component","monoclonal immunoglobulin light chains","transthyretin","serum amyloid A","Waldenstrom macroglobulinemia","Macroglossia","periorbital ('raccoon-eye') ecchymoses","acquired factor X deficiency","concentric cardiac hypertrophy","diastolic heart failure","V122I","Carpal tunnel syndrome","spinal stenosis","Achilles tendon rupture","apple-green birefringence","Congo red","voltage-mass mismatch","nephrotic-range proteinuria","atrial thrombi","free light chain ratio","kappa/lambda ratio","laser-capture microdissection with tandem mass spectrometry","delayed subendocardial gadolinium enhancement","Mayo 2004 cardiac staging system","NT-proBNP","dFLC","bortezomib and daratumumab","autologous stem-cell transplantation","tafamidis","patisiran","inotersen"],
   "system": "Hematology / Multisystem",
   "class": "non_infective",
   "chapter": 117,
@@ -78,7 +79,10 @@
     ],
     "severityClassification": "AL amyloidosis is staged primarily by the Mayo 2004 cardiac staging system (NT-proBNP and cardiac troponins), modified by European investigators to identify very-high-risk patients; the Mayo 2012 revision adds clonal burden via dFLC (difference between involved and uninvolved free light chains). A Boston University system uses BNP and troponin I. A separate renal staging system based on 24-h urine protein and eGFR predicts progression to dialysis at 2 years. ATTR cardiac involvement is graded by stage (e.g., advanced stage IIIb) and NYHA functional class (p.897).",
     "references": [
-      "Harrison 22e p.895"
+      "Harrison 22e p.895",
+      "ATTRibute-CM trial and FDA approval of acoramidis for ATTR cardiomyopathy (Nov 2024)",
+      "HELIOS-B trial and FDA approval of vutrisiran for ATTR cardiomyopathy (Mar 2025)",
+      "FDA approval of eplontersen for hereditary ATTR polyneuropathy (Dec 2023)"
     ],
     "crossLinks": [
       "myeloma",
@@ -88,7 +92,7 @@
     "management": [
       "Type the fibril precursor accurately, as AL, ATTR and other forms have completely different therapies",
       "Treat AL amyloidosis with plasma-cell-directed therapy such as bortezomib and daratumumab, with autologous stem-cell transplantation in eligible patients, to suppress the light-chain-producing clone",
-      "Treat hereditary and wild-type ATTR amyloidosis with a transthyretin stabiliser such as tafamidis or a gene-silencing agent such as patisiran or inotersen",
+      "Treat hereditary and wild-type ATTR amyloidosis with a transthyretin stabiliser such as tafamidis or acoramidis, or a gene-silencing agent: vutrisiran for cardiomyopathy (FDA approved Mar 2025), and patisiran, inotersen or eplontersen for hereditary polyneuropathy",
       "Manage amyloid heart failure with cautious diuresis and careful avoidance of agents poorly tolerated by infiltrated myocardium",
       "Correct the bleeding tendency from acquired factor X deficiency and manage autonomic and other organ complications",
       "Monitor cardiac biomarkers and serum free light chains to stage disease and track treatment response",
@@ -126,6 +130,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of amyloidosis."
+    },
+    {
+      "id": "amyloidosis-systemic-al-amyloidosis-total-management",
+      "title": "Systemic AL Amyloidosis Total Management",
+      "page": "/kb/pathways/systemic-al-amyloidosis-total-management.html"
     }
   ],
   "tables": [
@@ -179,11 +188,6 @@
       "label": "Merck Manual Professional, Amyloidosis",
       "url": "https://www.merckmanuals.com/professional/endocrine-and-metabolic-disorders/amyloidosis/amyloidosis",
       "kind": "web"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 112-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -482,7 +486,7 @@
               "text": "Relapsed or refractory AL"
             },
             {
-              "text": "No dose stated in source"
+              "text": "No dose stated in the reference"
             }
           ],
           "cite": "c2"
@@ -548,7 +552,7 @@
           "cite": "c1"
         }
       ],
-      "footnote": "No drug doses were stated in the sources opened."
+      "footnote": "No drug doses were stated in the references opened."
     }
   ],
   "flowcharts": [
@@ -697,10 +701,10 @@
     {
       "id": "amyloidosis-fig1",
       "type": "image",
-      "title": "Amyloid Congo Red Stain",
+      "title": "Amyloidosis, Congo Red stain",
       "src": "v1/kb/media/amyloidosis-fig1.webp",
-      "alt": "Microscopic image of amyloid deposits stained with Congo red, showing characteristic apple-green birefringence under polarized light.",
-      "caption": "Congo red stained amyloid deposits show apple-green birefringence under polarized light. Image: Ed Uthman from Houston, TX, USA, CC BY 2.0, Wikimedia Commons.",
+      "alt": "Tissue section stained with Congo Red under polarized light, revealing apple-green birefringence in vessel walls and connective tissue, diagnostic of amyloidosis.",
+      "caption": "Polarized light microscopy showing apple-green birefringence, consistent with amyloid. Image: Ed Uthman from Houston, TX, USA, CC BY 2.0, Wikimedia Commons.",
       "ar": 0.8751
     }
   ]

@@ -1,0 +1,136 @@
+{
+ "id": "worm-infestation-in-children",
+ "title": "Worm infestation in children",
+ "subject": "paediatrics",
+ "population": "Children",
+ "basis": "international",
+ "aliases": [
+  "Worm infestation in children",
+  "worm infestation",
+  "worms in children",
+  "deworming a child",
+  "Helminthiasis",
+  "Soil-transmitted helminths",
+  "Ascaris",
+  "Pinworm",
+  "Hookworm",
+  "Deworming"
+ ],
+ "summary": "Screen for intestinal obstruction, severe anaemia, or seizure history (neurocysticercosis) first, then treat common soil-transmitted helminths with single-dose oral albendazole (200 mg for 12 to 23 months; 400 mg for >=2 years).",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Often asymptomatic; may present with vague abdominal pain, poor appetite, pallor (hookworm iron-deficiency anaemia), or passage of adult roundworms.",
+    "Perianal nocturnal itching and disturbed sleep strongly point to Enterobius vermicularis (pinworm).",
+    "Heavy Ascaris burden can cause subacute bowel obstruction, biliary colic, or Loeffler pneumonitis (transient cough/eosinophilia).",
+    "Trichuris trichiura heavy infection causes chronic mucoid bloody diarrhoea and rectal prolapse."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Rule out surgical complications (acute abdominal distension, bilious vomiting, visible peristalsis from Ascaris bolus).",
+    "Ask specifically about seizures or focal neuro symptoms before giving albendazole/praziquantel (risk of provoking cerebral oedema in occult neurocysticercosis).",
+    "Check haemoglobin/pallor and growth centiles if hookworm or heavy helminthiasis is suspected.",
+    "Counsel family on hand hygiene, trimmed nails, wearing footwear, safe drinking water, and treating household contacts for pinworm."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Stool routine microscopy for ova and cysts (3 samples improve sensitivity; not required for routine National Deworming Day prophylaxis).",
+    "Perianal Scotch-tape (cellophane swab) test in the early morning for Enterobius.",
+    "CBC with peripheral smear (eosinophilia, microcytic hypochromic anaemia if hookworm)."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Single-dose albendazole (or mebendazole) eradicates Ascaris, hookworm, and pinworm (repeat dose at 2 weeks for pinworm to prevent autoinfection; treat entire household).",
+    "Trichuris often needs a 3-day course of albendazole or mebendazole.",
+    "Strongyloides stercoralis requires ivermectin (if >=15 kg); Taenia/Hymenolepis require praziquantel.",
+    "Correct coexisting iron-deficiency anaemia with oral iron therapy and reinforce WASH (water, sanitation, hygiene) measures."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Suspected Ascaris intestinal obstruction, intussusception, or hepatobiliary ascariasis.",
+    "Severe anaemia (Hb <7 g/dL) with cardiac decompensation, or rectal prolapse.",
+    "Seizures or focal neurological signs (evaluate for neurocysticercosis before cysticidal therapy)."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Forgetting to repeat the pinworm dose at 2 weeks and failing to treat household members, leading to persistent reinfection.",
+    "Giving albendazole to a child with active Ascaris bowel obstruction before conservative decompression (can worsen worm impaction).",
+    "Giving albendazole to a child with unexplained seizures without ruling out neurocysticercosis and starting steroids first."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Albendazole (1st-line STH/pinworm)",
+   "dose": "12 to 23 months: 200 mg PO single dose; >=24 months & adults: 400 mg PO single dose (repeat at 2 weeks for pinworm; give 400 mg OD x 3 days for Trichuris). Not for <12 months routinely."
+  },
+  {
+   "name": "Mebendazole (alternative, >=1 year)",
+   "dose": "500 mg PO single dose OR 100 mg PO BID x 3 days (Ascaris/hookworm/Trichuris); 100 mg single dose repeated at 2 weeks for pinworm."
+  },
+  {
+   "name": "Ivermectin (Strongyloides)",
+   "dose": "200 mcg/kg PO OD x 1 to 2 days (avoid in <15 kg or <5 yr)."
+  },
+  {
+   "name": "Praziquantel (Taenia/Schistosoma)",
+   "dose": "Taenia 5 to 10 mg/kg PO single dose; H. nana 25 mg/kg single dose; Schistosoma 40 to 60 mg/kg single dose."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "No routine renal dose adjustment required for albendazole, mebendazole, ivermectin, or praziquantel."
+  },
+  {
+   "name": "Pregnancy (adolescents)",
+   "dose": "Avoid albendazole/mebendazole in 1st trimester (WHO permits single-dose albendazole in 2nd/3rd trimester for endemic hookworm anaemia); avoid ivermectin."
+  }
+ ],
+ "sources": [
+  {
+   "org": "WHO",
+   "title": "Preventive chemotherapy to control soil-transmitted helminth infections in at-risk population groups",
+   "year": 2017,
+   "url": "https://www.who.int/publications/i/item/9789241550116"
+  },
+  {
+   "org": "Oxford University Press",
+   "title": "Oxford Handbook of Tropical Medicine, 5th edition",
+   "year": 2021,
+   "url": "https://academic.oup.com/book/35983"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ },
+ "figures": [
+  {
+   "id": "ascariasis-fig1",
+   "type": "image",
+   "title": "Ascaris lumbricoides life cycle",
+   "src": "v1/kb/media/ascariasis-fig1.webp",
+   "alt": "Diagram of Ascaris lumbricoides life cycle. Shows ingestion of embryonated eggs, larval migration to lungs, adult worms in small intestine, and fertilized/unfertilized eggs in feces.",
+   "caption": "Ascaris lumbricoides life cycle: human infection, larval migration, adult worms, and egg excretion. Image: Centers for Disease Control and Prevention, CC0/PD, Wikimedia Commons.",
+   "ar": 1.0884,
+   "credit": "Centers for Disease Control and Prevention",
+   "licence": "CC0/PD"
+  }
+ ]
+}

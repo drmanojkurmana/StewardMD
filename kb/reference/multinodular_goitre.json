@@ -1,6 +1,7 @@
 {
   "id": "multinodular_goitre",
   "name": "Multinodular goitre",
+  "hyTerms": ["iodine deficiency","fluctuating TSH stimulation","colloid nodules","cystic degeneration","autonomous function independent of TSH","toxic multinodular goitre","moves upward on swallowing","Pemberton sign","thoracic inlet obstruction","tracheal or oesophageal compression","stridor","dysphagia","fine-needle aspiration","hot (autonomous)","cold nodules","radionuclide uptake scan","total or near-total thyroidectomy","Radioactive iodine","carbimazole","levothyroxine replacement","haemorrhage into a cyst","Superior vena cava obstruction","recurrent laryngeal nerve injury","postoperative hypocalcaemia","thyrotoxic crisis","Graves disease","papillary or follicular"],
   "aliases": [
     "MNG",
     "nodular goitre",
@@ -58,13 +59,14 @@
     ],
     "references": [
       "Bailey & Love's Short Practice of Surgery",
-      "Sabiston Textbook of Surgery"
+      "Sabiston Textbook of Surgery",
+      "MHRA Drug Safety Update: carbimazole, increased risk of congenital malformations; strengthened advice on contraception, 18 Feb 2019"
     ],
     "crossLinks": [],
     "management": [
       "Total or near-total thyroidectomy for compressive symptoms, retrosternal extension, cosmetic concern, suspected malignancy or toxicity not controlled medically",
       "Radioactive iodine as an alternative to reduce gland volume or treat a toxic goitre in those unsuitable for surgery",
-      "Antithyroid thionamides such as carbimazole to restore euthyroidism before definitive treatment of a toxic goitre",
+      "Antithyroid thionamides such as carbimazole to restore euthyroidism before definitive treatment of a toxic goitre; carbimazole can cause malformations if taken in early pregnancy, so women who could become pregnant need effective contraception, and every patient should report sore throat or fever at once for a neutrophil count because of agranulocytosis",
       "Fine-needle aspiration cytology of dominant or sonographically suspicious nodules to exclude malignancy",
       "Lifelong levothyroxine replacement after total thyroidectomy, with monitoring of thyroid function",
       "Surveillance of a euthyroid goitre with periodic ultrasound and thyroid function tests, and preoperative airway and vocal cord assessment",
@@ -109,6 +111,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of multinodular goitre."
+    },
+    {
+      "id": "multinodular_goitre-thyroid-nodule-multinodular-goitre-total-management-ata-2015-2025-acr-ti-rads-its-india",
+      "title": "Thyroid Nodule & Multinodular Goitre Total Management (ATA 2015/2025 / ACR TI-RADS / ITS India)",
+      "page": "/kb/pathways/thyroid-nodule-multinodular-goitre-total-management-ata-2015-2025-acr-ti-rads-its-india.html"
     }
   ],
   "tables": [
@@ -458,6 +465,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "multinodular-goitre-fig1",
+      "type": "image",
+      "title": "Multinodular Goitre Thyroid Ultrasound",
+      "src": "v1/kb/media/multinodular-goitre-fig1.webp",
+      "alt": "Neck ultrasound showing enlarged multinodular thyroid with calcification, cystic areas and Pemberton inset",
+      "caption": "Transverse thyroid ultrasound showing colloid nodules and degeneration. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

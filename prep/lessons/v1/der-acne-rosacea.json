@@ -3,7 +3,7 @@
  "module": "der-acne-rosacea",
  "subject": "dermatology",
  "title": "Acne vulgaris and rosacea: pilosebaceous pathogenesis, grading, stepped topical therapy, systemic retinoids",
- "minutes": 7,
+ "minutes": 5,
  "steps": [
   {
    "tx": "**Acne vulgaris** is a chronic inflammatory disorder of the pilosebaceous unit. Four interrelated pathogenic factors drive disease: follicular hyperkeratinisation causing microcomedone formation, androgen-driven sebaceous gland hypersecretion, proliferation of Cutibacterium acnes within sebum-rich follicles, and host immune-mediated inflammation. Lesions span non-inflammatory open and closed comedones to inflammatory papules, pustules, and deep nodules.",
@@ -34,6 +34,17 @@
       "c"
      ]
     ]
+   }
+  },
+  {
+   "tx": "The image shows a magnified **pilosebaceous unit** with keratin plug labelled as **microcomedo** blocking the follicle above swollen sebaceous glands. Green clusters mark **Cutibacterium acnes** growth within sebum while surrounding dermis fills with inflammatory cells and dilated vessels. The visual joins plugging, sebum excess, bacterial growth and inflammation that together drive comedones, papules, pustules and nodules.",
+   "say": "This skin block shows acne pathogenesis in one follicle. A keratin plug forms a microcomedo, sebaceous glands release excess sebum, Cutibacterium acnes colonises the follicle, and the dermis fills with inflammation. Together these four factors produce comedones and then papules, pustules and nodules. The image helps link each visible change to its place in disease.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/der-acne-rosacea-gen1.webp",
+    "alt": "A skin block shows a plugged follicle with microcomedo, sebum filled glands, bacterial clusters and surrounding dermal inflammation.",
+    "caption": "Acne follicle pathogenesis in cross section Illustration: StewardMD original.",
+    "ar": 1.3393
    }
   },
   {
@@ -110,6 +121,51 @@
    "tx": "**Rosacea management** combines avoidance of known thermal and dietary triggers with targeted topical and systemic therapy. Mild papulopustular rosacea responds to topical ivermectin, metronidazole, or azelaic acid. Moderate-to-severe disease requires sub-antimicrobial or standard-dose oral doxycycline. Topical brimonidine provides temporary vasoconstriction for persistent facial erythema.",
    "say": "Management of rosacea requires trigger avoidance and topical ivermectin or metronidazole, stepping to oral doxycycline when severe.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Acne vulgaris needs four factors together, starting with follicular plugging that forms the microcomedone. Oral isotretinoin is the only treatment acting on all four pathogenic factors and it is a potent teratogen needing strict pregnancy prevention. Rosacea shows centrofacial flushing, telangiectasia and papules without comedones, unlike acne vulgaris.",
+   "say": "High-yield for the exam. Acne vulgaris needs four factors together, starting with follicular plugging that forms the microcomedone. Oral isotretinoin is the only treatment acting on all four pathogenic factors and it is a potent teratogen needing strict pregnancy prevention. Rosacea shows centrofacial flushing, telangiectasia and papules without comedones, unlike acne vulgaris.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "First pathogenic step",
+      "Follicular plugging forms microcomedone"
+     ],
+     [
+      "Mild comedonal acne",
+      "Topical retinoid monotherapy"
+     ],
+     [
+      "Benzoyl peroxide role",
+      "Prevents bacterial resistance"
+     ],
+     [
+      "Moderate severe acne",
+      "Oral tetracycline plus topical therapy"
+     ],
+     [
+      "Oral isotretinoin",
+      "Acts on all four factors"
+     ],
+     [
+      "Isotretinoin danger",
+      "Potent teratogen needs pregnancy prevention"
+     ],
+     [
+      "Rosacea key difference",
+      "Papules without any comedones"
+     ],
+     [
+      "Phymatous rosacea",
+      "Rhinophyma from sebaceous hyperplasia"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [],

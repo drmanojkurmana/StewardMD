@@ -1,6 +1,7 @@
 {
   "id": "primary_effusion_lymphoma",
   "name": "Primary effusion lymphoma (HHV-8)",
+  "hyTerms": ["large B-cell neoplasm","human herpesvirus 8","inhibit apoptosis","Epstein-Barr virus","plasmacytic differentiation","loss of typical B-cell antigens","plasma-cell markers","serous body cavities","lymphomatous effusions","malignant effusion","Kaposi sarcoma-associated herpesvirus","advanced HIV infection","multicentric Castleman disease","anaplastic","immunoblastic/plasmablastic","null or aberrant immunophenotype","pan-B-cell markers","CD30","CD38","CD138","HHV-8 latent nuclear antigen","extracavitary/solid variant","tamponade physiology","Respiratory compromise","antiretroviral therapy","immune reconstitution","cell block preparation","immunohistochemistry","EBV-encoded RNA","Pyothorax-associated (diffuse large B-cell) lymphoma","Plasmablastic lymphoma","mesothelioma","Burkitt lymphoma","CD20-negative","anthracycline-based combination regimen","anti-CD20 antibody","central nervous system involvement","Pneumocystis jirovecii pneumonia"],
   "aliases": [
     "PEL",
     "body cavity-based lymphoma",
@@ -115,6 +116,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of primary effusion lymphoma (hhv-8)."
+    },
+    {
+      "id": "primary_effusion_lymphoma-primary-effusion-lymphoma-pel-total-management-nccn-2026",
+      "title": "Primary Effusion Lymphoma (PEL) Total Management (NCCN 2026)",
+      "page": "/kb/pathways/primary-effusion-lymphoma-pel-total-management-nccn-2026.html"
     }
   ],
   "tables": [
@@ -495,6 +501,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "primary-effusion-lymphoma-fig1",
+      "type": "image",
+      "title": "Primary Effusion Lymphoma Pathology",
+      "src": "v1/kb/media/primary-effusion-lymphoma-fig1.webp",
+      "alt": "Thoracic cutaway showing malignant pleural and pericardial effusions without solid tumor masses alongside a fluid cytology smear demonstrating plasmablastic lymphoma cells.",
+      "caption": "Diagram and cytology showing malignant pleural and pericardial effusions without solid tumor mass. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

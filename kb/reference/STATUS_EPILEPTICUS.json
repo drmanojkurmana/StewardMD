@@ -1,6 +1,7 @@
 {
   "id": "STATUS_EPILEPTICUS",
   "name": "Status epilepticus",
+  "hyTerms": ["glutamatergic","GABAergic","excitotoxic neuronal injury","5 minutes","Non-convulsive status epilepticus","Continuous EEG monitoring","Refractory status epilepticus","hypoglycemia","hyperthermia","acidosis","meningismus","Bedside capillary glucose","Anticonvulsant drug levels","Toxicology screen","Lumbar puncture","Psychogenic non-epileptic seizures","Post-anoxic myoclonus","benzodiazepine","intravenous lorazepam","midazolam","levetiracetam","sodium valproate","fosphenytoin","propofol","thiopental","thiamine","intravenous dextrose","receptor trafficking","convulsive status epilepticus"],
   "system": "Neurology",
   "class": "non_infective",
   "chapter": null,
@@ -22,7 +23,7 @@
   "harrison": {
     "clinicalPearls": [
       "Defined operationally as a single seizure lasting beyond the time most seizures of that type would normally stop (roughly 5 minutes for convulsive seizures) or recurrent seizures without recovery of consciousness in between.",
-      "Treat convulsive status epilepticus as a time-critical emergency — earlier treatment initiation strongly predicts easier termination and better outcome.",
+      "Treat convulsive status epilepticus as a time-critical emergency: earlier treatment initiation strongly predicts easier termination and better outcome.",
       "Airway, breathing, circulation, glucose, and thiamine should be addressed simultaneously with, not after, anticonvulsant therapy.",
       "Always check a bedside glucose early; hypoglycemia is a rapidly reversible cause that mimics or precipitates status epilepticus.",
       "Non-convulsive status epilepticus should be suspected in any patient with unexplained persistent altered consciousness, especially after a convulsive seizure has been treated but the patient fails to wake up.",
@@ -54,32 +55,34 @@
       "Eclampsia in pregnancy"
     ],
     "additionalInvestigations": [
-      "Bedside capillary glucose — rapid identification of reversible hypoglycemic cause",
-      "Serum electrolytes, calcium, magnesium, renal and liver function — screen for metabolic precipitants",
-      "Anticonvulsant drug levels (if patient on prior therapy) — detect subtherapeutic levels or nonadherence",
-      "Toxicology screen — identify intoxication or withdrawal etiology",
-      "Continuous EEG monitoring — detect non-convulsive status epilepticus and confirm electrographic seizure termination",
-      "Neuroimaging (CT or MRI brain) — identify structural lesion, hemorrhage, or stroke, generally once initially stabilized",
-      "Lumbar puncture (after imaging if indicated) — evaluate for CNS infection or inflammation when fever or clinical suspicion present",
-      "Arterial blood gas and core temperature — assess for acidosis and hyperthermia from prolonged seizure activity"
+      "Bedside capillary glucose: rapid identification of reversible hypoglycemic cause",
+      "Serum electrolytes, calcium, magnesium, renal and liver function: screen for metabolic precipitants",
+      "Anticonvulsant drug levels (if patient on prior therapy): detect subtherapeutic levels or nonadherence",
+      "Toxicology screen: identify intoxication or withdrawal etiology",
+      "Continuous EEG monitoring: detect non-convulsive status epilepticus and confirm electrographic seizure termination",
+      "Neuroimaging (CT or MRI brain): identify structural lesion, hemorrhage, or stroke, generally once initially stabilized",
+      "Lumbar puncture (after imaging if indicated): evaluate for CNS infection or inflammation when fever or clinical suspicion present",
+      "Arterial blood gas and core temperature: assess for acidosis and hyperthermia from prolonged seizure activity"
     ],
     "redFlags": [
-      "Seizure activity continuing beyond the expected duration without response to initial therapy — escalate treatment promptly",
-      "Persistent unresponsiveness after convulsions have visibly stopped — evaluate for non-convulsive status epilepticus",
+      "Seizure activity continuing beyond the expected duration without response to initial therapy: escalate treatment promptly",
+      "Persistent unresponsiveness after convulsions have visibly stopped: evaluate for non-convulsive status epilepticus",
       "Hemodynamic instability, hyperthermia, or severe acidosis during prolonged seizure activity",
       "Focal neurologic signs or papilledema suggesting an acute structural intracranial process",
       "Fever with meningismus suggesting an infectious CNS cause requiring urgent antimicrobial coverage",
       "Failure to respond to first- and second-line agents, indicating refractory status epilepticus requiring ICU-level anesthetic therapy"
     ],
     "pitfalls": [
-      "Assuming convulsions have stopped means the seizure is over — non-convulsive status epilepticus can persist electrographically with only subtle clinical signs.",
+      "Assuming convulsions have stopped means the seizure is over: non-convulsive status epilepticus can persist electrographically with only subtle clinical signs.",
       "Delaying anticonvulsant administration while awaiting imaging or laboratory results, which worsens the chance of terminating the seizure.",
       "Underdosing initial therapy out of caution about respiratory depression, which increases the risk of treatment failure and need for escalation.",
       "Failing to search for and treat the underlying precipitant, allowing the episode to recur despite initial seizure control."
     ],
     "prognosis": "Outcome depends heavily on etiology, age, and duration of status before treatment, with prolonged or refractory episodes carrying substantially higher morbidity and mortality. Even with successful seizure termination, patients face risk of cognitive sequelae and recurrent epilepsy, particularly when status is due to an acute severe brain insult.",
     "references": [
-      "Harrison's Principles of Internal Medicine, 22e — Chapter on Seizures and Epilepsy (Status Epilepticus)"
+      "Harrison's Principles of Internal Medicine, 22e, Chapter on Seizures and Epilepsy (Status Epilepticus)",
+      "Kapur J et al: Randomized trial of three anticonvulsant medications for status epilepticus (ESETT). N Engl J Med 381:2103, 2019",
+      "Glauser T et al: Evidence-based guideline: treatment of convulsive status epilepticus in children and adults, report of the guideline committee of the American Epilepsy Society. Epilepsy Curr 16:48, 2016"
     ],
     "crossLinks": [
       "hyponatremia"
@@ -87,7 +90,7 @@
     "management": [
       "Secure airway, breathing and circulation, give supplemental oxygen, and treat reversible precipitants immediately with glucose-guided intravenous dextrose plus thiamine and correction of electrolyte disturbance",
       "Abort seizures with a benzodiazepine as first-line therapy, using intravenous lorazepam or intramuscular or buccal midazolam when there is no venous access",
-      "If seizures persist, load an intravenous second-line antiseizure agent such as levetiracetam, sodium valproate or fosphenytoin/phenytoin",
+      "If seizures persist, load an intravenous second-line antiseizure agent such as levetiracetam, sodium valproate or fosphenytoin/phenytoin; these worked equally well in the ESETT trial (seizures stopped in about 45% to 47% with each), so choose by comorbidity and availability",
       "For refractory status, intubate and induce anaesthesia with a continuous infusion of midazolam, propofol or thiopental titrated to seizure suppression",
       "Establish continuous EEG monitoring to confirm electrographic seizure termination and detect non-convulsive status in patients who fail to wake",
       "Investigate and treat the underlying cause with neuroimaging, drug levels, toxicology and evaluation for CNS infection while managing systemic complications such as hyperthermia and acidosis",
@@ -125,6 +128,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of status epilepticus."
+    },
+    {
+      "id": "STATUS_EPILEPTICUS-seizure-status-epilepticus-total-management-aes-esett",
+      "title": "Seizure & Status Epilepticus Total Management (AES / ESETT)",
+      "page": "/kb/pathways/seizure-status-epilepticus-total-management-aes-esett.html"
     }
   ],
   "tables": [
@@ -178,11 +186,6 @@
       "label": "Merck Manual Professional, Seizure Disorders (status epilepticus section)",
       "url": "https://www.merckmanuals.com/en-ca/professional/neurologic-disorders/seizure-disorders/seizure-disorders",
       "kind": "web"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 369-5",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -446,7 +449,7 @@
           "cite": "c2"
         }
       ],
-      "footnote": "Doses for second-line and anaesthetic agents were not stated in the source opened."
+      "footnote": "Doses for second-line and anaesthetic agents were not stated in the reference opened."
     },
     {
       "id": "STATUS_EPILEPTICUS-ddx-2",
@@ -710,6 +713,15 @@
       "alt": "Flowchart showing the time-dependent, stepwise management of convulsive status epilepticus, from initial resuscitation to refractory treatment.",
       "caption": "Time-critical algorithm for convulsive status epilepticus, guiding rapid escalation of therapy. Illustration: StewardMD original.",
       "ar": 1.8349
+    },
+    {
+      "id": "status-epilepticus-fig2",
+      "type": "image",
+      "title": "Status Epilepticus EEG Pattern",
+      "src": "v1/kb/media/status-epilepticus-fig2.webp",
+      "alt": "Multichannel EEG showing continuous generalised rhythmic spike and wave discharges without return to baseline.",
+      "caption": "EEG showing continuous generalised spike and wave discharges. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

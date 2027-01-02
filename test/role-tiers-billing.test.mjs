@@ -62,11 +62,11 @@ test("finding 12: Trainee web order needs a reviewed account", async () => {
   assert.equal(await traineeGate({}, "u1", { tier: "student" }, { getUserClaims: async () => { throw new Error("x"); } }), null);   // fail-open
 });
 
-test("finding 13: token packs keep Introductory sizes until 2026-12-26, then 10k / 40k / 100k", () => {
+test("finding 13: token packs use 6x retail markup sizes (50k / 200k / 500k MT) for ₹49 / ₹199 / ₹499", () => {
   const before = tokenPacks({}, Date.parse("2026-12-25T12:00:00+05:30"));
-  assert.deepEqual([before.boost.mt, before.plus.mt, before.power.mt], [50000, 250000, 750000]);
+  assert.deepEqual([before.boost.mt, before.plus.mt, before.power.mt], [50000, 200000, 500000]);
   const after = tokenPacks({}, Date.parse("2026-12-26T00:00:01+05:30"));
-  assert.deepEqual([after.boost.mt, after.plus.mt, after.power.mt], [10000, 40000, 100000]);
+  assert.deepEqual([after.boost.mt, after.plus.mt, after.power.mt], [50000, 200000, 500000]);
   assert.deepEqual([after.boost.amount, after.plus.amount, after.power.amount], [4900, 19900, 49900]);
   assert.equal(after.plus.regular, undefined);
   assert.equal(packsV2Active({ PACKS_V2_FROM: "2026-10-01T00:00:00Z" }, Date.parse("2026-10-02T00:00:00Z")), true);

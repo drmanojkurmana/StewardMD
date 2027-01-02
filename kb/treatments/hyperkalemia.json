@@ -15,22 +15,22 @@
       "steps": [
         "ECG changes / K ≥6.5: IV CALCIUM gluconate to stabilise the myocardium FIRST.",
         "Shift K intracellularly: IV insulin + dextrose, and nebulised salbutamol.",
-        "Remove K: stop K-raising drugs, give a potassium binder; loop diuretic if volume-replete.",
+        "Remove K: stop K-raising drugs, give a potassium binder (sodium zirconium cyclosilicate acts within hours; patiromer is slower); loop diuretic if volume-replete.",
         "Dialysis for refractory/severe hyperkalaemia or established renal failure.",
-        "Treat the cause (AKI, drugs — ACEi/ARB/K-sparing, acidosis, rhabdo); recheck K."
+        "Treat the cause (AKI, drugs: ACEi/ARB/K-sparing, acidosis, rhabdo); recheck K."
       ],
       "drugRefs": [
         {
           "composition": "calcium gluconate 10%",
           "regimenLabel": "Membrane stabilisation (FIRST if ECG changes / K⁺ ≥6.5)",
-          "dose": "10 mL of 10% IV over 5–10 min; repeat if ECG changes persist",
+          "dose": "30 mL of 10% IV over 10 min; repeat if ECG changes persist (UKKA 2023)",
           "route": "IV",
           "freq": "repeat every 5–10 min until ECG normalises",
-          "why": "Stabilises the myocardium; does NOT lower serum K⁺ — give the shift/removal steps alongside."
+          "why": "Stabilises the myocardium; does NOT lower serum K⁺: give the shift/removal steps alongside."
         },
         {
           "composition": "insulin (regular / soluble)",
-          "regimenLabel": "Intracellular shift — insulin",
+          "regimenLabel": "Intracellular shift: insulin",
           "dose": "10 units IV",
           "route": "IV",
           "freq": "once, with dextrose; recheck glucose and K⁺",
@@ -46,7 +46,7 @@
         },
         {
           "composition": "salbutamol",
-          "regimenLabel": "Intracellular shift — nebulised salbutamol",
+          "regimenLabel": "Intracellular shift: nebulised salbutamol",
           "dose": "10–20 mg nebulised",
           "route": "nebulised",
           "freq": "once, adjunct to insulin/dextrose",
@@ -64,8 +64,8 @@
       "evidence": {
         "source": "Harrison 22e · UK Renal/KDIGO",
         "refs": [
-          "Harrison's Principles of Internal Medicine, 22e — Potassium Disorders",
-          "UK Renal Association — Treatment of Acute Hyperkalaemia",
+          "Harrison's Principles of Internal Medicine, 22e: Potassium Disorders",
+          "UK Renal Association: Treatment of Acute Hyperkalaemia",
           "KDIGO guidance"
         ]
       }
@@ -90,8 +90,8 @@
   ],
   "disposition": "Admit/monitored area; nephrology if dialysis needed.",
   "references": [
-    "Harrison's Principles of Internal Medicine, 22e — Potassium Disorders",
-    "UK Renal Association — Treatment of Acute Hyperkalaemia",
+    "Harrison's Principles of Internal Medicine, 22e: Potassium Disorders",
+    "UK Renal Association: Treatment of Acute Hyperkalaemia",
     "KDIGO guidance"
   ],
   "review": {

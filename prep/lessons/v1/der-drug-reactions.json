@@ -3,7 +3,7 @@
  "module": "der-drug-reactions",
  "subject": "dermatology",
  "title": "Cutaneous adverse drug reactions: maculopapular exanthem, fixed drug eruption, DRESS, Stevens-Johnson syndrome, TEN",
- "minutes": 7,
+ "minutes": 5,
  "steps": [
   {
    "tx": "**Cutaneous adverse drug reactions** range from benign exanthems to life-threatening severe cutaneous adverse reactions (SCAR). The most common type is the **maculopapular exanthem**, appearing one to two weeks after initiating culprit drugs like aminopenicillins, sulfonamides, or anticonvulsants. Symmetrical erythematous macules and papules originate on the trunk and spread centrifugally without mucosal involvement.",
@@ -102,9 +102,65 @@
    }
   },
   {
+   "tx": "The back shows a severe drug reaction on the **Stevens-Johnson syndrome** to **Toxic Epidermal Necrolysis** spectrum. A dark necrotic centre sits within dusky target areas, and a broad sheet of detached epidermis leaves raw skin beneath. The inset shows eroded bleeding lips, since at least two mucosal surfaces are hit. Grading follows the share of detached surface area.",
+   "say": "This back shows a severe drug reaction on the Stevens-Johnson syndrome to Toxic Epidermal Necrolysis spectrum. Note the dark necrotic centre, the dusky target zones and the large sheet of peeling epidermis. The inset shows eroded bleeding lips, because these reactions strike at least two mucosal surfaces. Classify the reaction by the share of skin detached.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/der-drug-reactions-gen1.webp",
+    "alt": "The image shows a back with detached epidermis and necrotic spots plus an inset of eroded lips.",
+    "caption": "Severe drug reaction with skin detachment, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "**SCORTEN** is a validated prognostic illness severity score calculated within the first twenty-four hours of hospital admission to predict mortality in TEN. Seven independent variables are evaluated: age over forty, heart rate over one hundred and twenty, active malignancy, epidermal detachment over ten percent, serum urea over ten, glucose over fourteen, and bicarbonate under twenty.",
    "say": "SCORTEN stratifies mortality in TEN across seven physiological parameters assessed within the first twenty-four hours of admission.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Fixed drug eruption recurs at the exact same site within hours of re-exposure and heals with slate grey pigmentation. DRESS appears two to eight weeks after starting the drug with facial oedema, eosinophilia and liver involvement. SJS and TEN affect at least two mucosal surfaces with widespread epidermal detachment.",
+   "say": "High-yield for the exam. Fixed drug eruption recurs at the exact same site within hours of re-exposure and heals with slate grey pigmentation. DRESS appears two to eight weeks after starting the drug with facial oedema, eosinophilia and liver involvement. SJS and TEN affect at least two mucosal surfaces with widespread epidermal detachment.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Commonest drug reaction",
+      "Maculopapular exanthem without mucosa"
+     ],
+     [
+      "Maculopapular timing",
+      "One to two weeks after drug"
+     ],
+     [
+      "Fixed drug eruption",
+      "Recurs at same site hours"
+     ],
+     [
+      "Fixed eruption residue",
+      "Slate grey hyperpigmentation remains"
+     ],
+     [
+      "DRESS timing",
+      "Two to eight weeks latency"
+     ],
+     [
+      "DRESS systemic features",
+      "Eosinophilia facial oedema hepatitis"
+     ],
+     [
+      "SJS TEN mucosa",
+      "At least two surfaces involved"
+     ],
+     [
+      "SCORTEN timing",
+      "Calculated within first twenty four hours"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [],

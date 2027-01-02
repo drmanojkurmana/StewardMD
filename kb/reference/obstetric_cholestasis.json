@@ -1,6 +1,7 @@
 {
   "id": "obstetric_cholestasis",
   "name": "Obstetric Cholestasis",
+  "hyTerms": ["Obstetric cholestasis","hepatocellular secretion","enterohepatic circulation","progesterone","bile acid transport proteins","pruritus","arrhythmogenic","vasoconstrictive","sudden fetal death","fat-soluble vitamins","pregnancy-specific liver disorder","second half of pregnancy","worse at night","palms and soles","primary skin rash","serum bile acids","transaminases","stillbirth","preterm birth","meconium-stained liquor","timing of delivery","Ursodeoxycholic acid","prolonged clotting","fat malabsorption","oestrogen-containing contraception","pre-eclampsia","HELLP","Jaundice","right upper quadrant pain","vitamin K deficiency","cardiotocography","bilirubin","Coagulation studies","Viral hepatitis screen","liver autoantibodies","Liver ultrasound","biliary obstruction","polymorphic eruption"],
   "aliases": [
     "intrahepatic cholestasis of pregnancy",
     "ICP",
@@ -111,6 +112,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of obstetric cholestasis."
+    },
+    {
+      "id": "obstetric_cholestasis-intrahepatic-cholestasis-of-pregnancy-icp-total-management-rcog-green-top-43-2022-smfm-53-fogsi",
+      "title": "Intrahepatic Cholestasis of Pregnancy (ICP) Total Management (RCOG Green-top 43 [2022] / SMFM #53 / FOGSI)",
+      "page": "/kb/pathways/intrahepatic-cholestasis-of-pregnancy-icp-total-management-rcog-green-top-43-2022-smfm-53-fogsi.html"
     }
   ],
   "tables": [
@@ -433,6 +439,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "obstetric-cholestasis-fig1",
+      "type": "image",
+      "title": "Obstetric Cholestasis Pathophysiology and Complications",
+      "src": "v1/kb/media/obstetric-cholestasis-fig1.webp",
+      "alt": "Maternal-fetal cutaway illustration demonstrating estrogen-mediated BSEP transporter inhibition, canalicular bile plugging, maternal palmoplantar pruritus, and transplacental bile acid transfer to the fetus.",
+      "caption": "Anatomical diagrams showing canalicular transporter dysfunction, palmoplantar pruritus, and fetal bile acid transfer. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

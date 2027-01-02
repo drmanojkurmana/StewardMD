@@ -3,7 +3,7 @@
  "module": "mh-older",
  "subject": "mental-health",
  "title": "Late-life mental health: core high-yield principles",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "Late-life psychiatric presentations often have a **medical cause** that must be found first. Acute confusion with fluctuating attention is **delirium** until proven otherwise. Common triggers include infection, hyponatraemia, renal impairment, anaemia and medicines such as thiazides, SSRIs and mirtazapine. Treat the cause, and reassess cognition once the underlying problem is corrected.",
@@ -108,6 +108,17 @@
    }
   },
   {
+   "tx": "The tracing makes the lesson concrete across three chest leads. Each complex shows a prolonged **QT interval** with flattened **T waves** and prominent **U waves**, the repolarisation warning that precedes **torsades de pointes**. The header links the pattern to citalopram with coexistent low potassium and low magnesium. Check the ECG, correct the electrolytes, and review QT lengthening drugs before any dose change.",
+   "say": "Look across the three chest leads. Each complex shows a prolonged QT interval with flattened T waves and prominent U waves, the electrical warning that torsades de pointes may follow. The header links this pattern to citalopram combined with low potassium and low magnesium. That is why you check the ECG, correct the electrolytes, and review other QT prolonging drugs before any dose change, since risk rises with age and diuretic use.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/mh-older-gen1.webp",
+    "alt": "Three chest lead ECG strips show prolonged QT intervals with flattened T waves and prominent U waves.",
+    "caption": "Chest lead tracing with flattened T and prominent U waves, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Vascular depression in older adults is linked to **small vessel disease** and subcortical infarcts. Features include apathy, psychomotor slowing, executive dysfunction and gait disturbance. MRI showing white matter hyperintensities without cortical atrophy supports this. Control vascular risk factors such as hypertension and treat the depression.",
    "say": "Vascular depression in older adults is linked to small vessel disease and subcortical infarcts. Features include apathy, psychomotor slowing, executive dysfunction and gait disturbance. MRI showing white matter changes without cortical atrophy supports this. Control vascular risk factors such as hypertension and treat the depression.",
    "vis": {
@@ -195,6 +206,51 @@
       "Sleep",
       "REM sleep behaviour disorder",
       "Not typical"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Late life mental health looks for a medical cause first. Fluctuating attention is delirium until proven otherwise. Thiazides and SSRIs lower sodium without fever. Citalopram lengthens QT, worse with low potassium, low magnesium, diuretics and older age. Vascular depression brings apathy, slowing and white matter change. Dementia with Lewy bodies fluctuates, with visual hallucinations, parkinsonism and REM sleep behaviour disorder.",
+   "say": "High-yield for the exam: Late life mental health looks for a medical cause first. Fluctuating attention is delirium until proven otherwise. Thiazides and SSRIs lower sodium without fever. Citalopram lengthens QT, worse with low potassium, low magnesium, diuretics and older age. Vascular depression brings apathy, slowing and white matter change. Dementia with Lewy bodies fluctuates, with visual hallucinations, parkinsonism and REM sleep behaviour disorder.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Fluctuating attention",
+      "Delirium until cause found"
+     ],
+     [
+      "Low sodium",
+      "Thiazide or SSRI, no fever"
+     ],
+     [
+      "Citalopram",
+      "Dose related QT prolongation"
+     ],
+     [
+      "ECG warning",
+      "Flat T waves and U waves"
+     ],
+     [
+      "Vascular depression",
+      "Apathy and white matter disease"
+     ],
+     [
+      "Lewy bodies",
+      "Fluctuation, visions, parkinsonism"
+     ],
+     [
+      "REM sleep",
+      "Behaviour disorder supports Lewy bodies"
+     ],
+     [
+      "Late suicide",
+      "Ask about firearms and tablets"
      ]
     ]
    }

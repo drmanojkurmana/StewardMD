@@ -1,6 +1,7 @@
 {
   "id": "mast_cell_activation_syndrome",
   "name": "Mast cell activation syndrome",
+  "hyTerms": ["Mast cell activation syndrome","mast cell mediators","histamine","prostaglandins","leukotrienes","KIT D816V mutation","aberrant CD25 expression","mast cell degranulation","IgE-mediated allergy","vasodilatation","increased vascular permeability","smooth muscle contraction","flushing","hypotension","bronchospasm","urticaria","abdominal cramps","diarrhoea","anaphylaxis","serum tryptase","systemic mastocytosis","clonal expansion of mast cells","mast cell stabilisers","adrenaline","hypotensive collapse","organomegaly","cytopenias","N-methylhistamine","prostaglandin metabolites","Bone marrow examination","Carcinoid syndrome","Phaeochromocytoma","angioedema","H1-antihistamines","H2-antihistamines","sodium cromoglicate","leukotriene receptor antagonists","Anti-IgE therapy","omalizumab"],
   "aliases": [
     "MCAS",
     "mast cell activation disorder",
@@ -106,6 +107,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of mast cell activation syndrome."
+    },
+    {
+      "id": "mast_cell_activation_syndrome-mast-cell-activation-syndrome-mcas-total-management-aaaai-valent-consensus-2019-2024",
+      "title": "Mast Cell Activation Syndrome (MCAS) Total Management (AAAAI / Valent Consensus 2019–2024)",
+      "page": "/kb/pathways/mast-cell-activation-syndrome-mcas-total-management-aaaai-valent-consensus-2019-2024.html"
     }
   ],
   "tables": [
@@ -473,6 +479,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "mast-cell-activation-syndrome-fig1",
+      "type": "image",
+      "title": "Mast Cell Activation Pathophysiology",
+      "src": "v1/kb/media/mast-cell-activation-syndrome-fig1.webp",
+      "alt": "Medical illustration of mast cell activation syndrome showing a degranulating mast cell releasing mediators that trigger increased capillary permeability, gastrointestinal mucosal edema, and bronchial constriction.",
+      "caption": "Degranulating mast cell releasing vasoactive mediators causing capillary permeability and bronchial constriction. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

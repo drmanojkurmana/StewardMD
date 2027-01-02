@@ -1,6 +1,7 @@
 {
   "id": "spine_awake_neuromonitoring",
   "name": "Spine, Awake Craniotomy and Neuromonitoring",
+  "hyTerms": ["vena cava bleeding","TIVA preserves evoked potentials","mapped cortex resects sparing speech","Bellies free salvage","TIVA halves pause","Scalps map calm","Bladders sit drain","SSEP MEP with baselines","MAP with alert thresholds","Bladder scan with pressure","TIVA versus volatile by signals","Awake versus asleep by mapping needs","Steroids trauma by NASCIS debate"],
   "aliases": [
     "Prone Wilson venous",
     "Cord SSEP MEP",
@@ -35,5 +36,16 @@
       "MAP with alert thresholds",
       "Bladder scan with pressure"
     ]
-  }
+  },
+  "figures": [
+    {
+      "id": "spine-awake-neuromonitoring-fig1",
+      "type": "image",
+      "title": "Intraoperative Spinal Cord Neuromonitoring",
+      "src": "v1/kb/media/spine-awake-neuromonitoring-fig1.webp",
+      "alt": "Illustration of spinal cord monitoring depicting descending motor corticospinal tract and ascending sensory dorsal column pathway during pedicle screw instrumentation.",
+      "caption": "Diagram illustrating corticospinal motor and dorsal column sensory pathways monitored during screw placement. Illustration: StewardMD original.",
+      "ar": 1.3333
+    }
+  ]
 }

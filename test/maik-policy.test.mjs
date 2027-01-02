@@ -111,7 +111,8 @@ test("LOCAL mode + network ON: no cloud AI inference for ANY feature; each runs 
   assert.deepEqual(r.translateTe.recommendedModels, [], "no pack has passed the Telugu eval, so none is recommended");
   assert.match(r.transcribe.message, /Whisper/);
   assert.equal(r.vision.requiredCapabilities[0], "vision");
-  assert.equal(r.vision.recommendedModels[0].id, "maik-mxcore", "the smallest pack that can see, on this phone");
+  // Owner decision 2026-12-21: Kompact can see, so it is now the smallest pack that can see.
+  assert.equal(r.vision.recommendedModels[0].id, "clinical-kompact-v1", "the smallest pack that can see, on this phone");
   assert.equal(r.vision.cloud, true, "cloud is offered as an explicit alternative");
   assert.equal(r.summary.pack, "maik-lite");
 });
@@ -131,7 +132,8 @@ test("capability failure: Lite installed, an image question -> LOCAL_CAPABILITY_
   win.__MAIK_IMAGES = { attached: () => ["/tmp/x.jpg"], asked: () => false, markAsked() {} };
   const r = await A.explainGrounded({ question: "is this normal?" }, {});
   assert.equal(r.error, "LOCAL_CAPABILITY_REQUIRED"); assert.equal(r.feature, "vision"); assert.equal(r.currentModel, "MAiK Lite");
-  assert.equal(r.recommendedModels[0].id, "maik-mxcore"); assert.equal(r.recommendedModels[0].level, "warn", "vision on an 8 GB phone is offered with its limitation named");
+  // Owner decision 2026-12-21: Kompact can see and is the smallest seeing pack.
+  assert.equal(r.recommendedModels[0].id, "clinical-kompact-v1"); assert.equal(r.recommendedModels[0].level, "warn", "vision on an 8 GB phone is offered with its limitation named");
   assert.ok(r.recommendedModels[0].unlocks.some((u) => /image/i.test(u)));
   assert.equal(aiCloudCalls(cloud).length, 0); assert.equal(local.length, 0);
 });
@@ -167,9 +169,9 @@ test("model switching: the pinned pack is respected when it qualifies; otherwise
 test("device gating: a 6 GB phone gets no 8 GB-floor recommendation, a 12 GB phone is offered Max", async () => {
   const six = load({ device: { ramGB: 6 } });
   const r6 = await six.A.vision("data:image", "monitor");
-  assert.deepEqual(r6.recommendedModels, [], "no vision pack fits a 6 GB phone");
-  assert.ok(r6.unsuitableModels.some((x) => x.id === "maik-mxcore" && /Needs a 8 GB phone/.test(x.reasons[0])));
-  assert.match(r6.message, /not suitable for this phone/); assert.match(r6.message, /MaiK Cloud/);
+  // Owner decision 2026-12-21: Kompact (a 6 GB pack) can see, so a 6 GB phone gets it as the recommendation.
+  assert.equal(r6.recommendedModels[0].id, "clinical-kompact-v1", "Kompact fits a 6 GB phone and can see");
+  assert.ok(r6.unsuitableModels.some((x) => x.id === "maik-mxcore" && /Needs a 8 GB phone/.test(x.reasons[0])), "MxCore still needs an 8 GB phone");
   const twelve = load({ device: { ramGB: 12 } });
   const hero = twelve.E.capsHTML();
   assert.ok(hero.indexOf("Answering now") >= 0 && hero.indexOf("MAiK Lite") >= 0, "the On-this-phone card names the answering model");
@@ -180,6 +182,26 @@ test("device gating: a 6 GB phone gets no 8 GB-floor recommendation, a 12 GB pho
   assert.ok(/MAiK Max[\s\S]*Not for this phone/.test(lib8), "and refused on 8 GB, with no download button");
   assert.ok(!/data-me-upgrade="bonsai-27b"/.test(lib8));
   assert.ok(/data-me-upgrade="maik-mxcore"/.test(lib8), "MxCore can be downloaded, only on a tap");
+});
+
+// Owner decision 2026-12-21: photos go to the pack the doctor chose when it can see.
+test("chosen Kompact + projector installed: the image question runs locally on Kompact", async () => {
+  const { win, A, local, cloud } = load({ installed: ["maik-lite", "maik-mxcore", "clinical-kompact-v1"], visionReady: "clinical-kompact-v1", active: "clinical-kompact-v1" });
+  // visionReady in the harness answers for one pack; install the projector marker for Kompact too.
+  win.__MAIK_IMAGES = { attached: () => ["/tmp/x.jpg"], asked: () => false, markAsked() {} };
+  const r = await A.explainGrounded({ question: "is this normal?" }, {});
+  assert.equal(r.engine, "local"); assert.equal(local[0][1][1].pack, "clinical-kompact-v1");
+  assert.equal(aiCloudCalls(cloud).length, 0);
+});
+
+// Owner decision 2026-12-21: Kompact can see; a recommendation never starts a download by itself.
+test("no pack chosen that can see: Kompact is recommended, nothing is downloaded or run", async () => {
+  const { A, local, cloud } = load();
+  const r = await A.vision("data:image", "monitor");
+  assert.equal(r.error, "LOCAL_CAPABILITY_REQUIRED");
+  assert.equal(r.recommendedModels[0].id, "clinical-kompact-v1");
+  assert.equal(r.recommendedModels[0].installed, false, "recommendation only; the doctor taps download");
+  assert.equal(local.length, 0); assert.equal(aiCloudCalls(cloud).length, 0);
 });
 
 test("KB-only: answer kinds get the notice, structured kinds get { error: kb-only }, nothing reaches the cloud or a model", async () => {

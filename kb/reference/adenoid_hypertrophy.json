@@ -1,6 +1,7 @@
 {
   "id": "adenoid_hypertrophy",
   "name": "Adenoid hypertrophy",
+  "hyTerms": ["nasopharyngeal tonsil","Waldeyer's ring","posterior nasal choanae","Eustachian tubes","mouth breathing","middle ear ventilation","recurrent otitis media","obstructive sleep apnoea","hyponasal (blocked) voice","adenoid facies","open mouth","high-arched palate","conductive hearing loss","middle ear effusion","chronic rhinosinusitis","postnasal discharge","nasal endoscopy","lateral nasopharyngeal radiograph","adenoid pad","Adenoidectomy","grommet insertion","juvenile angiofibroma","nasopharyngeal tumour","Tympanometry and audiometry","polysomnography","Choanal atresia","Deviated nasal septum","intranasal corticosteroid","ventilation tubes","watchful waiting"],
   "aliases": [
     "enlarged adenoids",
     "adenoid enlargement",
@@ -108,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of adenoid hypertrophy."
+    },
+    {
+      "id": "adenoid_hypertrophy-adenoid-hypertrophy-total-management-aao-hns-aap-indian-pediatric-ent",
+      "title": "Adenoid Hypertrophy Total Management (AAO-HNS / AAP / Indian Pediatric ENT)",
+      "page": "/kb/pathways/adenoid-hypertrophy-total-management-aao-hns-aap-indian-pediatric-ent.html"
     }
   ],
   "tables": [
@@ -465,6 +471,26 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "adenoid-hypertrophy-fig1",
+      "type": "image",
+      "title": "Adenoid Hypertrophy Sagittal Anatomy",
+      "src": "v1/kb/media/adenoid-hypertrophy-fig1.webp",
+      "alt": "Sagittal view of a child's head showing hypertrophied adenoid tissue blocking the nasopharynx and Eustachian tube orifice, illustrating resultant obligate mouth breathing.",
+      "caption": "Sagittal head illustration showing enlarged adenoid obstructing nasopharynx and Eustachian tube orifice. Illustration: StewardMD original.",
+      "ar": 1.3333
+    },
+    {
+      "id": "adenoid-hypertrophy-fig2",
+      "type": "image",
+      "title": "Adenoid Hypertrophy Lateral Radiograph",
+      "src": "v1/kb/media/adenoid-hypertrophy-fig2.webp",
+      "alt": "Lateral skull radiograph labeled nasal cavity, adenoid pad, nasopharyngeal airway and soft palate showing narrowed airway behind enlarged adenoid.",
+      "caption": "Lateral neck radiograph showing enlarged adenoid narrowing nasopharyngeal airway. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

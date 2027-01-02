@@ -1,6 +1,7 @@
 {
   "id": "congenital_portosystemic_shunt",
   "name": "Congenital portosystemic shunt (Abernethy malformation)",
+  "hyTerms": ["portal venous system","hepatic sinusoidal metabolism","hyperammonaemia","hepatopulmonary syndrome","portopulmonary hypertension","regenerative and neoplastic liver nodules","Abernethy type 1","absent intrahepatic portal supply","type 2","side-to-side shunt","cholestasis","galactosaemia-like screening abnormalities","hepatic encephalopathy","hepatic first-pass metabolism","focal nodular hyperplasia-like lesions","hepatocellular tumours","congenital heart disease","shunt closure","surgical ligation","Hypoxaemia","Doppler ultrasound","Contrast-enhanced CT","MR angiography","Serum ammonia","bile-acid measurement","Echocardiography","Cross-sectional imaging surveillance","Acquired portosystemic collaterals","Urea-cycle","Hepatic arteriovenous malformation","endovascular embolisation","protein-modified diet","lactulose","rifaximin","Liver transplantation"],
   "aliases": [
     "Abernethy malformation",
     "congenital portosystemic shunt",
@@ -107,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of congenital portosystemic shunt (abernethy malformation)."
+    },
+    {
+      "id": "congenital_portosystemic_shunt-congenital-portosystemic-shunt-abernethy-total-management-ircpss-espghan-easl",
+      "title": "Congenital Portosystemic Shunt (Abernethy) Total Management (IRCPSS / ESPGHAN / EASL)",
+      "page": "/kb/pathways/congenital-portosystemic-shunt-abernethy-total-management-ircpss-espghan-easl.html"
     }
   ],
   "tables": [
@@ -456,6 +462,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "congenital-portosystemic-shunt-fig1",
+      "type": "image",
+      "title": "Abernethy Malformation Types",
+      "src": "v1/kb/media/congenital-portosystemic-shunt-fig1.webp",
+      "alt": "Diagram showing normal portal circulation, then Type 1 Abernethy malformation with complete portal diversion, and Type 2 with a side-to-side shunt to a systemic vein.",
+      "caption": "Illustrates congenital portosystemic shunt types: complete diversion (Type 1) and side-to-side (Type 2). Illustration: StewardMD original.",
+      "ar": 1.8349
     }
   ]
 }

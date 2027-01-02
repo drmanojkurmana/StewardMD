@@ -1,6 +1,7 @@
 {
   "id": "drug_induced_parkinsonism",
   "name": "drug induced parkinsonism",
+  "hyTerms": ["secondary parkinsonism","bradykinesia","rigidity","symmetrical postural and action tremor","metoclopramide","prochlorperazine","quetiapine","clozapine","domperidone","ondansetron","amantadine","dopamine transporter (DaT) SPECT imaging","neuroleptic malignant syndrome","tardive dyskinesia","orolingual dyskinesia","multiple system atrophy","progressive supranuclear palsy","vascular parkinsonism","normal-pressure hydrocephalus","D2 receptors","globus pallidus internus","substantia nigra pars reticulata","indirect pathway","nigrostriatal pathway","calcium-channel blockers","valproate"],
   "aliases": [
     "iatrogenic parkinsonism",
     "neuroleptic-induced parkinsonism"
@@ -57,12 +58,13 @@
     ],
     "references": [
       "Bradley and Daroff's Neurology in Clinical Practice, current edition",
-      "Fahn and Jankovic, Principles and Practice of Movement Disorders, current edition"
+      "Fahn and Jankovic, Principles and Practice of Movement Disorders, current edition",
+      "MHRA Drug Safety Update: domperidone, risks of cardiac side effects; restricted to nausea and vomiting, maximum 30 mg a day, usually up to 1 week (May 2014, Dec 2014)"
     ],
     "crossLinks": [],
     "management": [
       "Withdraw or reduce the offending dopamine-receptor-blocking or dopamine-depleting drug wherever possible, the definitive treatment, as symptoms are potentially reversible",
-      "Where an antipsychotic remains necessary, switch to a lower-risk agent such as quetiapine or clozapine, and replace metoclopramide or prochlorperazine with a non-dopaminergic antiemetic such as domperidone or ondansetron",
+      "Where an antipsychotic remains necessary, switch to a lower-risk agent such as quetiapine or clozapine, and replace metoclopramide or prochlorperazine with ondansetron or with domperidone, a dopamine antagonist that barely crosses the blood-brain barrier (in the UK and EU at most 10 mg three times daily, usually for no more than a week, and not with cardiac disease or QT-prolonging drugs)",
       "Consider an anticholinergic or amantadine for symptomatic relief while awaiting resolution, weighing adverse effects in older patients",
       "Reassess parkinsonian signs over the months following withdrawal, as recovery may be slow",
       "Investigate persistent or progressive signs with dopamine-transporter (DaT) SPECT imaging and manage as idiopathic Parkinson disease if nigrostriatal degeneration has been unmasked",
@@ -107,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of drug induced parkinsonism."
+    },
+    {
+      "id": "drug_induced_parkinsonism-drug-induced-parkinsonism-dip-total-management-mds-aan-apa",
+      "title": "Drug-Induced Parkinsonism (DIP) Total Management (MDS / AAN / APA)",
+      "page": "/kb/pathways/drug-induced-parkinsonism-dip-total-management-mds-aan-apa.html"
     }
   ],
   "tables": [
@@ -154,11 +161,6 @@
       "id": "c1",
       "label": "Bradley and Daroff's Neurology in Clinical Practice",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 372-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -501,6 +503,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "drug-induced-parkinsonism-fig1",
+      "type": "image",
+      "title": "Drug Induced Parkinsonism Features",
+      "src": "v1/kb/media/drug-induced-parkinsonism-fig1.webp",
+      "alt": "Nigrostriatal synapse with D2 blockade and normal DaTscan, elderly man with rigid shuffling gait, causative drug and management lists",
+      "caption": "D2 blockade synapse with symmetric parkinsonian features and management. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

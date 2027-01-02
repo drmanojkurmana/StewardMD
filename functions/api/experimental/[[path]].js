@@ -24,7 +24,7 @@
  */
 import * as X from "../../_experimental.js";
 import { verifyFirebaseToken, cfAccessEmail } from "../../_fbauth.js";
-import { ownerOK } from "../../_adminauth.js";
+import { ownerOK, tokenMatch } from "../../_adminauth.js";
 import { usageKv } from "../../_usage.js";
 
 const CORS_ORIGINS = ["https://localhost", "capacitor://localhost", "http://localhost", "ionic://localhost", "https://stewardmd.in", "https://www.stewardmd.in"];
@@ -40,7 +40,7 @@ function json(obj, status, request) { return new Response(JSON.stringify(obj), {
 async function authorise(request, env) {
   if (await cfAccessEmail(request, env)) return true;   // a VERIFIED Access JWT; the bare email header is forgeable
   const tok = request.headers.get("X-App-Token");
-  if (tok && (tok === env.EXPERIMENTAL_APP_TOKEN || tok === env.FUNDX_APP_TOKEN || tok === env.AI_APP_TOKEN || tok === env.GHIS_APP_TOKEN)) return true;
+  if (tokenMatch(tok || "", env.EXPERIMENTAL_APP_TOKEN) || tokenMatch(tok || "", env.FUNDX_APP_TOKEN) || tokenMatch(tok || "", env.AI_APP_TOKEN) || tokenMatch(tok || "", env.GHIS_APP_TOKEN)) return true;
   const o = request.headers.get("Origin") || "";
   return o === "https://stewardmd.in" || o === "https://www.stewardmd.in" || o === "https://localhost" || o === "capacitor://localhost" || o === "";
 }

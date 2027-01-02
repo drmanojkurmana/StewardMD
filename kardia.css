@@ -1,0 +1,335 @@
+/* Kardia: the Echo and ECG learning module on the specialty engine (specialty.css draws every shared screen).
+   This file sets Kardia's palette on its root (.krd-root) and styles the Kardia tab bar, the coming soon
+   states and the free preview lesson list. Every shared control (buttons, rows, segmented levels, Pro
+   badges, the draft footer) is the engine's own, so both themes stay consistent with Tokos and Narke.
+   Two themes from the use scene. Monitor (dark): the echo lab at the bedside, near black with the ECG
+   trace green as the one accent. Paper (light): the ECG printout, dark ink on white with a deep teal accent.
+   The host resolves the system preference and the in-app choice into body.dark (body.v3-dark on v3 screens).
+   Layer order (single source of truth; Kardia overlay < Kardia sheets < onboarding < SyncProbe):
+   the engine paints .sp-root at 880, sheets live inside that stacking context, first-run
+   onboarding sits above the sheets only while it is open, and the SyncProbe root sits
+   above both so the role sheet, its sheets, toasts and the QR scanner overlay stay in
+   front. Opening SyncProbe dismisses onboarding. Purpose: the phone as probe action
+   must never paint behind Kardia. States: loading, ready, error, offline, empty and
+   long text wrap as the engine defines; motion follows --kd-ease with reduced motion off. */
+:root {
+  --krd-z-overlay: 880;
+  --krd-z-sheet: 900;
+  --krd-z-onb: 940;
+  --krd-z-syncprobe: 960;
+}
+#smdKardia { z-index: var(--krd-z-overlay); }
+.krd-root {
+  height:auto;max-height:none;   /* .sp-root is fixed + inset:0 and so covers the whole screen; a forced 100dvh stopped short of the home-indicator strip and left it black */
+  --kd-bg: #06090b; --kd-s1: #0e1316; --kd-s2: #171e23; --kd-s3: #232c33; --kd-line: #2c353d;
+  --kd-text: #eef3f1; --kd-mut: #a3adb3; --kd-ok: #34c759; --kd-bad: #ff6961; --kd-warn: #ffc05a;
+  /* accent = the ECG trace green; text on the fill is 12.4:1 */
+  --kd-acc: #3ee07a; --kd-on-acc: #04160a; --kd-acc-soft: rgba(62, 224, 122, .14);
+  --kd-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  /* the engine's tokens */
+  --sp-bg: var(--kd-bg); --sp-s1: var(--kd-s1); --sp-s2: var(--kd-s2); --sp-s3: var(--kd-s3); --sp-line: var(--kd-line);
+  --sp-text: var(--kd-text); --sp-mut: var(--kd-mut); --sp-acc: var(--kd-acc); --sp-ok: var(--kd-ok); --sp-bad: var(--kd-bad); --sp-warn: var(--kd-warn);
+  --sp-link: #7df0a7; --sp-link-line: rgba(125, 240, 167, .45);
+  --sp-pri: var(--kd-acc); --sp-on-pri: var(--kd-on-acc); --sp-pri-hover: #6cf596; --sp-acc-soft: var(--kd-acc-soft);
+  --sp-tile-bg: #04070a; --sp-tile-fg: var(--kd-acc); --sp-plate: #000; --sp-card: var(--kd-s3); --sp-on-ok: #04210d;
+  color-scheme: dark;
+}
+body:not(.dark):not(.v3-dark) .krd-root {
+  height:auto;max-height:none;   /* .sp-root is fixed + inset:0 and so covers the whole screen; a forced 100dvh stopped short of the home-indicator strip and left it black */
+  --kd-bg: #fff; --kd-s1: #eef2f1; --kd-s2: #e2e9e7; --kd-s3: #d2dbd9; --kd-line: #cfd8d5;
+  --kd-text: #14201d; --kd-mut: #55605c; --kd-ok: #15803d; --kd-bad: #b42318; --kd-warn: #9a5b00;
+  --kd-acc: #0c6b4f; --kd-on-acc: #fff; --kd-acc-soft: rgba(12, 107, 79, .1);
+  --sp-link: var(--kd-acc); --sp-link-line: rgba(12, 107, 79, .45); --sp-pri-hover: #09573f; --sp-card: #fbfdfc; --sp-on-ok: #fff;
+  --sp-tile-bg: #f2f7f5; --sp-tile-fg: var(--kd-acc);
+  color-scheme: light;
+}
+/* Four levels do not fit a 390px segmented control (the engine's two do): the row scrolls
+   instead of clipping Sonographer off. Scoped here; specialty.css stays host-agnostic. */
+.krd-root .sp-levelrow .sp-seg { display: flex; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%); }
+.krd-root .sp-levelrow .sp-seg::-webkit-scrollbar { display: none; }
+.krd-root .sp-levelrow .sp-seg button { flex: 0 0 auto; scroll-snap-align: start; white-space: nowrap; }
+/* Same 16px gutter as the tab row above it. Never shrinks: the level row is a
+   fixed header row above .sp-scroll, like the tab row. The level note sits
+   on its own line below the segmented control so it can never be covered
+   by the picker or clipped at 390px. */
+.krd-root .sp-levelrow { flex: 0 0 auto; padding: 0 16px; flex-wrap: wrap; }
+.krd-root .sp-levelrow .sp-seg { flex: 1 1 auto; min-width: 0; }
+.krd-root .sp-levelrow > .sp-small { flex: 1 1 100%; min-width: 0; overflow-wrap: break-word; line-height: 1.45; }
+.krd-root .krd-lab-hint { position: relative; overflow-wrap: break-word; line-height: 1.5; margin-top: 0; }
+/* Kardia tab bar: five tabs, scrollable on narrow phones, one per screen reader tab.
+   Fixed header rows above the scrolling column: .sp-root is a column flex and
+   only .sp-scroll may shrink (it has min-height 0). Both rows are scroll
+   containers or hold one, so their automatic flex minimum is zero: without
+   flex:none a tall page crushes the tab row and the level row paints over the
+   lower half of the labels, worst at 390px where the tabs scroll. flex:none
+   keeps both rows at content height; overflow-y stays non-auto so a horizontal
+   scroll can never clip the labels vertically. */
+.krd-root .krd-tabs { flex: 0 0 auto; display: flex; gap: 16px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none;
+  padding: 8px 16px 12px; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity;
+  -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 28px), transparent 100%);
+  mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 28px), transparent 100%); }
+.krd-root .krd-tabs::-webkit-scrollbar { display: none; }
+.krd-root .krd-tab { flex: 0 0 auto; scroll-snap-align: start; min-width: 0; min-height: 44px; padding: 10px 9px; border: 0;
+  background: transparent; color: var(--sp-mut); font-size: 15px; font-weight: 650; white-space: nowrap;
+  border-bottom: 2px solid transparent; border-radius: 8px 8px 0 0;
+  transition: color 140ms var(--kd-ease), background-color 140ms var(--kd-ease); }
+@media (hover: hover) and (pointer: fine) {
+  .krd-root .krd-tab:hover { color: var(--sp-text); background: var(--sp-s1); }
+}
+.krd-root .krd-tab:active { color: var(--sp-text); }
+.krd-root .krd-tab[aria-selected="true"] { color: var(--sp-text); border-bottom-color: var(--sp-acc); }
+.krd-root .krd-tab .sp-pro { margin-left: 6px; }
+/* Coming soon: one honest panel per future trainer. No fake controls, no demo data. */
+.krd-root .krd-soon { text-align: left; }
+.krd-root .krd-soon-hero { display: flex; gap: 14px; align-items: center; margin: 18px 0 6px; }
+.krd-root .krd-soon-lead { display: flex; align-items: center; justify-content: center;
+  width: 56px; height: 56px; flex: 0 0 auto; border-radius: 16px;
+  background: var(--sp-tile-bg); color: var(--sp-tile-fg); }
+.krd-root .krd-soon-lead .smd-ico, .krd-root .krd-soon-lead svg { width: 30px; height: 30px; }
+.krd-root .krd-soon h2 { margin: 0; font-size: 20px; line-height: 1.25; letter-spacing: -0.01em; }
+.krd-root .krd-soon-sub { margin: 2px 0 0; color: var(--sp-mut); font-size: 14px; line-height: 1.45; }
+.krd-root .krd-soon-list { margin: 14px 0 0; padding: 0; list-style: none;
+  border-top: 1px solid var(--sp-line); }
+.krd-root .krd-soon-list li { display: flex; gap: 10px; align-items: flex-start;
+  padding: 12px 2px; border-bottom: 1px solid var(--sp-line);
+  font-size: 15px; line-height: 1.5; }
+.krd-root .krd-soon-list li .smd-ico, .krd-root .krd-soon-list li svg { width: 20px; height: 20px;
+  flex: 0 0 auto; margin-top: 2px; color: var(--sp-acc); }
+.krd-root .krd-note { display: flex; gap: 10px; align-items: flex-start; margin: 14px 0 0;
+  padding: 12px 14px; border-radius: 12px; background: var(--sp-s1);
+  font-size: 14px; line-height: 1.5; color: var(--sp-mut); }
+.krd-root .krd-note .smd-ico, .krd-root .krd-note svg { width: 20px; height: 20px; flex: 0 0 auto;
+  margin-top: 1px; color: var(--sp-acc); }
+.krd-root .krd-note b { color: var(--sp-text); font-weight: 650; }
+.krd-root .krd-err { margin: 18px 0 0; }
+/* Echo Lab (WP4). Operate mode: the sector and the score read first,
+   then the probe controls where the thumb is. All colour from the
+   Kardia tokens above; the sector canvas is dark in both themes
+   because an ultrasound screen is dark at the bedside. */
+.krd-root .krd-chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
+  padding: 10px 0 6px; -webkit-overflow-scrolling: touch; }
+.krd-root .krd-chips::-webkit-scrollbar { display: none; }
+.krd-root .krd-chip { flex: 0 0 auto; min-height: 44px; max-width: 240px; padding: 10px 14px;
+  border: 1px solid var(--sp-line); border-radius: 999px; background: var(--sp-s1);
+  color: var(--sp-text); font-size: 14px; font-weight: 600; line-height: 1.35;
+  white-space: normal; text-align: left; touch-action: manipulation;
+  transition: background-color 140ms var(--kd-ease), color 140ms var(--kd-ease); }
+.krd-root .krd-chip[aria-pressed="true"] { background: var(--sp-acc); color: var(--sp-on-pri); border-color: var(--sp-acc); }
+.krd-root .krd-chip .sp-pro { margin-left: 6px; }
+.krd-root .krd-target-name { margin-top: 12px; overflow-wrap: break-word; }
+.krd-root .krd-sector-wrap { margin-top: 8px; }
+.krd-root .krd-sector-wrap canvas, .krd-root #krdEcg { display: block; width: 100%; height: auto;
+  border-radius: 12px; border: 1px solid var(--sp-line); background: #0b1114; }
+.krd-root .krd-sim-note { min-height: 20px; margin: 6px 0 0; font-size: 13px; line-height: 1.45; color: var(--sp-mut); }
+.krd-root .krd-quality { margin-top: 10px; }
+.krd-root .krd-score-row { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.krd-root .krd-score { font-size: 34px; line-height: 1; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.krd-root .krd-score-label { font-size: 14px; color: var(--sp-mut); }
+.krd-root .krd-achieved { font-size: 14px; font-weight: 650; color: var(--sp-ok); }
+.krd-root .krd-meter { height: 10px; margin-top: 8px; border-radius: 999px; background: var(--sp-s2); overflow: hidden; }
+.krd-root .krd-meter span { display: block; height: 100%; width: 0; border-radius: 999px;
+  background: var(--sp-acc); transition: width 140ms var(--kd-ease); }
+.krd-root .krd-hints { margin: 10px 0 0; padding: 0 0 0 20px; font-size: 15px; line-height: 1.5; }
+.krd-root .krd-hints li { padding: 2px 0; overflow-wrap: break-word; }
+.krd-root .krd-comp { margin: 8px 0 0; font-size: 13px; line-height: 1.5; color: var(--sp-mut); font-variant-numeric: tabular-nums; }
+.krd-root .krd-chest-row { display: flex; gap: 10px; margin-top: 14px; align-items: stretch; }
+.krd-root .krd-chest { position: relative; flex: 1 1 auto; min-height: 132px; min-width: 0;
+  border: 1px solid var(--sp-line); border-radius: 12px; background: var(--sp-s1);
+  touch-action: none; user-select: none; -webkit-user-select: none; overflow: hidden; }
+.krd-root .krd-chest-label { position: absolute; top: 8px; left: 10px; font-size: 12px;
+  font-weight: 650; color: var(--sp-mut); text-transform: capitalize; }
+.krd-root .krd-probe-dot { position: absolute; top: 50%; left: 50%; width: 26px; height: 26px;
+  margin: -13px 0 0 -13px; border-radius: 50%; background: var(--sp-acc); }
+.krd-root .krd-probe-marker { position: absolute; top: 2px; left: 50%; width: 5px; height: 5px;
+  margin-left: -2.5px; border-radius: 50%; background: var(--sp-on-pri); }
+.krd-root .krd-strip { display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--sp-line); border-radius: 12px; background: var(--sp-s1);
+  color: var(--sp-mut); font-size: 12px; font-weight: 650; touch-action: none;
+  user-select: none; -webkit-user-select: none; }
+.krd-root .krd-strip-v { flex: 0 0 52px; min-height: 132px; }
+.krd-root .krd-strip-v span { writing-mode: vertical-rl; }
+.krd-root .krd-strip-h { margin-top: 10px; min-height: 44px; width: 100%; }
+.krd-root .krd-strip:focus-visible, .krd-root .krd-chest:focus-visible { outline: 2px solid var(--sp-acc); outline-offset: 2px; }
+.krd-root .krd-controls { display: grid; grid-template-columns: 1fr; gap: 4px; margin-top: 12px; }
+@media (min-width: 560px) {
+  .krd-root .krd-controls { grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+}
+.krd-root .krd-ctl label { display: flex; justify-content: space-between; gap: 8px;
+  font-size: 14px; font-weight: 600; line-height: 1.4; padding: 6px 0 2px; }
+.krd-root .krd-ctl-val { color: var(--sp-mut); font-variant-numeric: tabular-nums; font-weight: 500; }
+.krd-root .krd-ctl input[type="range"] { width: 100%; min-height: 44px; margin: 0; accent-color: var(--sp-acc); }
+/* Angle and knob readouts never wrap: a minus sign stranded at a line edge
+   reads as "- 180 deg". The proper minus (U+2212) has no break opportunity;
+   nowrap also pins the hyphen-minus dB readouts. Tabular figures stop the
+   label jittering as a slider moves. */
+.krd-root .krd-ctl-val { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.krd-root .krd-gyro { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 14px; }
+.krd-root .krd-gyro .sp-btn { min-height: 44px; }
+.krd-root .krd-gyro p { flex: 1 1 220px; margin: 0; }
+.krd-root .krd-knobs-head { margin-top: 14px; }
+.krd-root .krd-knobs { display: grid; grid-template-columns: 1fr; gap: 4px; margin-top: 6px;
+  padding: 10px 14px; border: 1px solid var(--sp-line); border-radius: 12px; background: var(--sp-s1); }
+@media (min-width: 560px) {
+  .krd-root .krd-knobs { grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+}
+.krd-root .krd-tee-note { margin-top: 14px; }
+.krd-root .krd-lab .sp-btn:active { transform: scale(0.97); }
+.krd-root .krd-lab .sp-btn { transition: transform 120ms var(--kd-ease), background-color 140ms var(--kd-ease); }
+/* Answered question bank: the engine fades non-picked options with opacity .5, which
+   drops their text contrast to ~1.25. Keep them de-emphasised by dimming the chrome
+   (transparent fill, dashed border) instead of the text, so option text stays at full
+   strength and contrast in both themes. */
+.krd-root .sp-answers .sp-ans[data-state="dim"] { opacity: 1; background: transparent; border-style: dashed; }
+@media (prefers-reduced-motion: reduce) {
+  .krd-root .krd-tab { transition: none; }
+  .krd-root .krd-chip, .krd-root .krd-meter span, .krd-root .krd-probe-dot, .krd-root .krd-lab .sp-btn { transition: none; }
+  .krd-root .krd-lab .sp-btn:active { transform: none; }
+}
+
+/* Answered questions: the engine dims the other options with opacity .5, which drops their text below
+   4.5:1. In Kardia they keep full opacity and use the muted text colour instead. */
+.krd-root .sp-ans[data-state="dim"] { opacity: 1; color: var(--sp-mut); }
+/* Legibility audit across every Kardia screen: no label is cut by an
+   ellipsis or a two line clamp inside Kardia, long words wrap, and
+   every horizontal strip scrolls with edge fades and snap. */
+.krd-root .sp-title b, .krd-root .sp-title span { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: break-word; }
+.krd-root .sp-row-b > span:not(.sp-small), .krd-root .ln-grow span, .krd-root .mcq-hit > span:first-child { display: block; overflow: visible; -webkit-line-clamp: unset; overflow-wrap: break-word; }
+.krd-root .krd-chips { scroll-snap-type: x proximity;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%); }
+.krd-root .krd-chip { scroll-snap-align: start; white-space: nowrap; max-width: none; overflow-wrap: normal; }
+.krd-root .krd-target-name, .krd-root #krdTargetPos { overflow-wrap: break-word; }
+.krd-root .sp-scroll { padding-bottom: env(safe-area-inset-bottom, 0px); }
+/* Echo Lab compact chrome (round 4): the level picker lives in a menu, the
+   Scan Lab fills the rest of the viewport, and the classic lab stays as a
+   fallback only while no Scan Lab has mounted. */
+.krd-root .krd-levelmenu { flex: 0 0 auto; position: relative; z-index: 6; padding: 0 16px 2px; }
+.krd-root .krd-levelmenu summary { min-height: 44px; display: flex; align-items: center; cursor: pointer;
+  font-size: 14px; font-weight: 650; color: var(--sp-text); touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.krd-root .krd-levelmenu summary:focus-visible { outline: 2px solid var(--sp-acc); outline-offset: 2px; }
+.krd-root .krd-levelmenu-panel { position: absolute; top: 100%; left: 16px; right: 16px; padding: 10px 12px;
+  border: 1px solid var(--sp-line); border-radius: 12px; background: var(--sp-s1); }
+.krd-root .krd-levelmenu-panel .sp-levelrow { padding: 0; }
+.krd-root .krd-echo-scroll { flex: 1 1 auto; min-height: 0; overflow: hidden; padding: 0 12px; display: flex; flex-direction: column; }
+.krd-root .krd-echo-col { display: flex; flex-direction: column; flex: 1 1 auto; height: 100%; min-height: 0; max-width: none; margin: 0; }
+.krd-root .krd-labswitch { flex: 0 0 auto; display: flex; padding: 4px 0 6px; }
+.krd-root .krd-labswitch .sp-seg { flex: 1 1 auto; }
+.krd-root .krd-labswitch .sp-seg button { flex: 1 1 0; min-height: 44px; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.krd-root .krd-probe-wrap { position: relative; flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; padding-bottom: env(safe-area-inset-bottom, 0px); }
+.krd-root .krd-probe-frame { flex: 1 1 auto; width: 100%; min-height: 360px; border: 0; border-radius: 12px; background: var(--sp-s1); display: block; }
+/* Angio Lab fills the tab. The simulator page inside the frame scrolls. */
+.krd-root .krd-angio-scroll { overflow: hidden; padding: 0; display: flex; flex-direction: column; }
+.krd-root .krd-angio-col, .krd-root .krd-angio-wrap { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; height: 100%; }
+.krd-root .krd-angio-wrap { position: relative; }
+.krd-root .krd-angio-frame { flex: 1 1 auto; width: 100%; height: 100%; min-height: 0; border: 0; background: var(--kd-bg); display: block; }
+/* The labs are part of Kardia, not a site in a box: full width, no side margin, and the frame sits on Kardia's own background
+   so no strip of another colour shows at the edges or under the home indicator. */
+.krd-root .krd-angio-wrap, .krd-root .krd-angio-scroll { background: var(--kd-bg); }
+.krd-root .krd-echo-scroll:has(.krd-probe-wrap) { padding: 0; }
+.krd-root .krd-probe-wrap { background: var(--kd-bg); }
+.krd-root .krd-probe-frame { background: var(--kd-bg); }
+.krd-root .krd-angio-scroll { overscroll-behavior: none; }
+.krd-root .krd-angio-status, .krd-root .krd-angio-err { position: absolute; left: 12px; right: 12px; z-index: 2; }
+.krd-root .krd-angio-status { top: 12px; margin: 0; pointer-events: none; }
+.krd-root .krd-angio-err { top: 48px; }
+.krd-root .krd-probe-bar { flex: 0 0 auto; display: flex; align-items: center; gap: 10px; padding: 0 0 10px; flex-wrap: wrap; }
+.krd-root .krd-probe-syncbtn { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; min-width: 48px; padding: 10px 16px; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.krd-root .krd-probe-syncbtn:active { transform: scale(0.97); }
+.krd-root .krd-probe-bar .krd-syncpill:empty { display: none; }
+.krd-root .krd-probe-status { position: absolute; top: 64px; left: 12px; right: 12px; margin: 0; pointer-events: none; }
+.krd-root .krd-probe-err { position: absolute; top: 92px; left: 12px; right: 12px; }
+@media (prefers-reduced-motion: reduce) {
+  .krd-root .krd-labswitch .sp-seg button { transition: none; }
+}
+.krd-root .krd-echo-col #krdScanLab { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.krd-root .krd-echo-col .ksl-wrap.ksl-wrap { height: 100%; }
+.krd-root .krd-echo-col:has(#krdScanLab .ksl-wrap) #krdLab { display: none; }
+.krd-root .krd-syncbar { flex: 0 0 auto; display: flex; align-items: center; min-height: 0; }
+.krd-root .krd-syncbar .krd-syncpill:empty { display: none; }
+
+/* One font for all of Kardia (owner 2026-10-27): Inter, with Noto Sans
+ * Devanagari for Hindi. Math symbols keep a math font. */
+.krd-root, .krd-root *, .krd-sp, .krd-sp * { font-family: 'Inter Variable', 'Noto Sans Devanagari', -apple-system, system-ui, sans-serif !important; }
+.krd-root math, .krd-root .krd-math { font-family: 'STIX Two Math', 'Cambria Math', math !important; }
+
+/* SyncProbe button in the header, beside the language button. */
+.krd-root .sp-top .krd-top-sync { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; margin-right: 8px; border: 1px solid var(--sp-line, rgba(255,255,255,.14)); border-radius: 999px; background: transparent; color: inherit; font-size: 15px; font-weight: 650; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.krd-root .sp-top .krd-top-sync:active { transform: scale(0.97); }
+.krd-root .krd-probe-bar:has(.krd-syncpill:empty) { display: none; }
+/* Phone: the Probe Lab frame is full height; this column scrolls it. */
+@media (max-width: 699px) {
+  .krd-root .krd-echo-col, .krd-root .krd-probe-wrap { flex: 0 0 auto; height: auto; min-height: 0; }
+  /* The labs fill the tab edge to edge; the frames sit on Kardia's own background so nothing shows at the edge. */
+  .krd-root .krd-probe-frame { flex: 0 0 auto; min-height: 0; width: 100%; border-radius: 0; }
+  .krd-root .krd-echo-scroll { overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+  .krd-root .krd-echo-scroll:has(.krd-probe-wrap) { padding-bottom: 0; }
+}
+
+/* Lab full screen: header and tabs go, the lab fills the screen below the status bar. */
+.krd-root.krd-fs { padding-top: env(safe-area-inset-top, 0px); }
+.krd-root.krd-fs .sp-top, .krd-root.krd-fs .krd-tabs, .krd-root.krd-fs .sp-levelrow { display: none; }
+
+
+/* Stable deep links and Teach pack: copy buttons, link lines, teach lists.
+ * Existing Kardia tokens only, no new palette. The only motion is the 120ms
+ * press feedback shared with the lab buttons, off under reduced motion. */
+.krd-root .krd-target-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.krd-root .krd-target-row .krd-target-name { flex: 1 1 auto; min-width: 0; }
+.krd-root .krd-copylink { flex: 0 0 auto; min-height: 44px; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.krd-root .krd-copylink:active { transform: scale(0.97); }
+.krd-root .krd-link { overflow-wrap: anywhere; word-break: break-word; font-size: 13px; color: var(--sp-mut); }
+.krd-root .krd-teach-objs { margin: 8px 0 0; padding-left: 20px; }
+.krd-root .krd-teach-objs li { margin: 6px 0; }
+.krd-root .krd-teach .sp-btn.sec { min-height: 44px; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+@media (prefers-reduced-motion: reduce) {
+  .krd-root .krd-copylink:active { transform: none; }
+}
+
+/* Echo Lab and AngioLAB loading (owner 2026-11-01: no "Loading ..." copy on screen). The status line stays for screen
+   readers; sighted users see one quiet iOS-style spinner in the middle of the pane until the lab is ready. */
+.krd-root .krd-probe-status, .krd-root .krd-angio-status {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.krd-root .krd-probe-wrap:has(.krd-probe-status:not([hidden]))::after,
+.krd-root .krd-angio-wrap:has(.krd-angio-status:not([hidden]))::after {
+  content: ""; position: absolute; top: 50%; left: 50%; width: 28px; height: 28px; margin: -14px 0 0 -14px; z-index: 3;
+  border-radius: 50%; border: 3px solid color-mix(in srgb, var(--kd-mut) 30%, transparent); border-top-color: var(--kd-mut);
+  animation: krdSpin 800ms linear infinite; pointer-events: none;
+}
+@keyframes krdSpin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .krd-root .krd-probe-wrap:has(.krd-probe-status:not([hidden]))::after,
+  .krd-root .krd-angio-wrap:has(.krd-angio-status:not([hidden]))::after { animation-duration: 2400ms; }
+}
+/* Text first pane: shown when 3D cannot run or a lab frame fails or is
+   slow. Existing Kardia tokens only, no new palette. Rows are 44px or
+   taller, text wraps and is never cut, press feedback is the shared
+   120ms scale, off under reduced motion. */
+.krd-root .krd-text-pane { padding: 12px 16px calc(16px + env(safe-area-inset-bottom, 0px)); overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+.krd-root .krd-angio-wrap .krd-text-pane { position: absolute; inset: 0; background: var(--kd-bg); }
+.krd-root .krd-text-list { display: flex; flex-direction: column; margin-top: 10px; border-top: 1px solid var(--sp-line); }
+.krd-root .krd-text-row { display: flex; flex-direction: column; gap: 2px; align-items: stretch; text-align: left;
+  min-height: 44px; padding: 12px 2px; border: 0; border-bottom: 1px solid var(--sp-line);
+  background: transparent; color: var(--sp-text); font-size: 15px; line-height: 1.5;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent; overflow-wrap: break-word; }
+.krd-root button.krd-text-row { cursor: pointer; transition: background-color 140ms var(--kd-ease); }
+.krd-root button.krd-text-row:active { transform: scale(0.99); }
+@media (hover: hover) and (pointer: fine) {
+  .krd-root button.krd-text-row:hover { background: var(--sp-s1); }
+}
+.krd-root .krd-text-row:focus-visible { outline: 2px solid var(--sp-acc); outline-offset: 2px; }
+.krd-root .krd-text-row b { font-weight: 650; }
+.krd-root .krd-text-pos { color: var(--sp-mut); font-size: 14px; }
+.krd-root .krd-text-see { font-size: 14px; }
+.krd-root #krdTextEchoSlot, .krd-root #krdTextAngioSlot { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+.krd-root .krd-probe-frame[hidden], .krd-root .krd-angio-frame[hidden] { display: none; }
+/* With the text pane up, the kept error box sits in flow above it, not over it. */
+.krd-root .krd-probe-wrap:has(> #krdTextEchoSlot:not([hidden])) .krd-probe-err { position: static; margin: 0 12px 8px; }
+.krd-root .krd-angio-wrap:has(> #krdTextAngioSlot:not([hidden])) .krd-angio-err { position: static; margin: 8px 12px 0; }
+@media (prefers-reduced-motion: reduce) {
+  .krd-root button.krd-text-row { transition: none; }
+  .krd-root button.krd-text-row:active { transform: none; }
+}
+.krd-root .krd-text-row .krd-link { color: var(--kd-acc); font-weight: 600; }

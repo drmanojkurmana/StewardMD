@@ -3,7 +3,7 @@
  "module": "ans-iv-agents",
  "subject": "anaesthesia",
  "title": "Intravenous induction agents in anaesthesia",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "Intravenous induction agents bring a patient from consciousness to unconsciousness quickly. Their key features are onset, duration, and effects on the heart, brain and airway. **Thiopentone** is an ultra-short acting barbiturate with rapid onset within about 30 seconds, due to high lipid solubility. It lowers cerebral metabolic rate and intracranial pressure, so it is cerebroprotective. It has no analgesic action, and it is contraindicated in acute intermittent porphyria.",
@@ -42,6 +42,17 @@
    "tx": "**Propofol** is an oily emulsion with fast onset and rapid recovery, so it is the preferred induction agent for **day care surgery**. It is highly protein bound and lipid soluble. It lowers blood pressure more than thiopentone, and it has anti-emetic and antipruritic effects. Propofol is safe in porphyria. Its egg lecithin emulsifier and soybean oil phase are formulation details.",
    "say": "Propofol is an oily emulsion with fast onset and rapid recovery, so it is the preferred induction agent for day care surgery. It is highly protein bound and lipid soluble. It lowers blood pressure more than thiopentone, and it has anti-emetic and antipruritic effects. Propofol is safe in porphyria. Its egg lecithin emulsifier and soybean oil phase are formulation details.",
    "vis": null
+  },
+  {
+   "tx": "**Propofol** is an oily **lipid emulsion** with fast onset and rapid recovery, making it the preferred induction agent for **day care surgery**. It enhances chloride influx through the **GABA-A receptor**, shown with chloride ions entering the channel. It lowers blood pressure more than thiopentone and has antiemetic effects. Remember it is safe in porphyria, unlike thiopentone.",
+   "say": "This illustration shows propofol molecules acting at the GABA A receptor where chloride ions flow through the channel, alongside a syringe of white lipid emulsion. Propofol gives fast onset with rapid recovery so it suits day care surgery. It lowers blood pressure more than thiopentone, has antiemetic and antipruritic effects, and unlike thiopentone it is safe in porphyria.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/ans-iv-agents-gen1.webp",
+    "alt": "Propofol molecules at a GABA receptor admitting chloride ions beside a syringe of white lipid emulsion with blood pressure fall shown.",
+    "caption": "Propofol lipid emulsion enhancing chloride influx at its receptor, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
   },
   {
    "tx": "**Ketamine** is a phencyclidine derivative that acts on NMDA receptors and causes **dissociative anaesthesia**. It is sympathomimetic, raising heart rate, blood pressure and cardiac output, so it suits shock and hypovolaemia. It is a bronchodilator, which suits asthmatics. However, it raises intracranial and intraocular pressure, and it causes emergence reactions and hallucinations, so avoid it in head injury and psychiatric illness.",
@@ -83,6 +94,51 @@
    "tx": "**Propofol infusion syndrome** is a rare but serious complication of prolonged high-dose propofol, causing metabolic acidosis, rhabdomyolysis and cardiac failure. **Midazolam** is a benzodiazepine used mainly for premedication and sedation, and it causes more respiratory depression and hypotension than diazepam. Choose agents by patient status, not habit.",
    "say": "Propofol infusion syndrome is a rare but serious complication of prolonged high-dose propofol, causing metabolic acidosis, rhabdomyolysis and cardiac failure. Midazolam is a benzodiazepine used mainly for premedication and sedation, and it causes more respiratory depression and hypotension than diazepam. Choose agents by patient status, not habit.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Match the induction agent to the patient. **Thiopentone** lowers intracranial pressure but is contraindicated in acute intermittent porphyria and gives no analgesia. **Propofol** suits day care surgery, drops blood pressure more than thiopentone, and is safe in porphyria. Ketamine raises heart rate and pressure, so it suits shock and asthma, but it raises intracranial pressure. Etomidate keeps the circulation stable yet suppresses the adrenal gland by blocking 11 beta-hydroxylase. Prolonged high-dose propofol can cause acidosis, rhabdomyolysis and cardiac failure.",
+   "say": "High-yield for the exam: Match the induction agent to the patient. Thiopentone lowers intracranial pressure but is contraindicated in acute intermittent porphyria and gives no analgesia. Propofol suits day care surgery, drops blood pressure more than thiopentone, and is safe in porphyria. Ketamine raises heart rate and pressure, so it suits shock and asthma, but it raises intracranial pressure. Etomidate keeps the circulation stable yet suppresses the adrenal gland by blocking 11 beta-hydroxylase. Prolonged high-dose propofol can cause acidosis, rhabdomyolysis and cardiac failure.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Thiopentone",
+      "Lowers ICP and gives no analgesia"
+     ],
+     [
+      "Porphyria",
+      "Thiopentone is contraindicated"
+     ],
+     [
+      "Propofol use",
+      "Preferred agent for day care surgery"
+     ],
+     [
+      "Propofol pressure",
+      "Lowers blood pressure more"
+     ],
+     [
+      "Ketamine use",
+      "Suits shock, asthma and children"
+     ],
+     [
+      "Ketamine avoid",
+      "Head injury and raised ICP"
+     ],
+     [
+      "Etomidate",
+      "Stable circulation, adrenal suppression"
+     ],
+     [
+      "Infusion syndrome",
+      "Acidosis, rhabdomyolysis, cardiac failure"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [

@@ -1,6 +1,7 @@
 {
   "id": "ventricular_septal_defect",
   "name": "Ventricular Septal Defect",
+  "hyTerms": ["most common congenital heart malformation","interventricular septum","left-to-right shunt","pulmonary vascular resistance","harsh holosystolic murmur","lower left sternal border","close spontaneously","feeding difficulty","failure to thrive","mid-diastolic rumble","mitral valve","Eisenmenger syndrome","Eisenmenger physiology","Echocardiography","pulmonary plethora","biventricular hypertrophy","Cardiac catheterisation","Atrioventricular septal defect","Patent ductus arteriosus","Atrial septal defect","Tetralogy of Fallot","diuretics","ACE inhibitors","transcatheter device closure","pulmonary vasodilator therapy","infective endocarditis","cyanosis","membranous or muscular"],
   "aliases": [
     "VSD",
     "ventricular septal defects"
@@ -106,6 +107,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of ventricular septal defect."
+    },
+    {
+      "id": "ventricular_septal_defect-ventricular-septal-defect-vsd-total-management-aha-acc-achd-esc-iap-cardiology",
+      "title": "Ventricular Septal Defect (VSD) Total Management (AHA/ACC ACHD / ESC / IAP Cardiology)",
+      "page": "/kb/pathways/ventricular-septal-defect-vsd-total-management-aha-acc-achd-esc-iap-cardiology.html"
     }
   ],
   "tables": [
@@ -410,6 +416,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "ventricular-septal-defect-fig1",
+      "type": "image",
+      "title": "Membranous Septal Defect Doppler",
+      "src": "v1/kb/media/ventricular-septal-defect-fig1.webp",
+      "alt": "Color Doppler echo five chamber view showing membranous septal defect with high velocity shunt jet.",
+      "caption": "Doppler echo showing membranous defect with shunt jet. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

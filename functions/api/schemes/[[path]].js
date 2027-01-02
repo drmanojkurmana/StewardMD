@@ -15,14 +15,18 @@
  *   /api/schemes/jurisdictions              -> { jurisdictions:[{id,name,type,schemes,packages}] }
  *   /api/schemes/search?q=&state=&limit=    -> { results:[...packages] }         (state = jurisdiction id)
  *   /api/schemes/compare?q=                 -> { groups:[{treatment_name_normalised, rows:[...]}] }
- *   /api/schemes/package/<id>               -> full package row + source + version_label
+ *   /api/schemes/package/<id>               -> full package row + source + version_label + icd_codes[]
+ *   /api/schemes/by-icd?code=&system=&limit= -> { results:[...packages] }  (exact ICD code + its
+ *                                            children "<code>.x"; see _schemes_repo.js)
  *   /api/schemes/schemes?state=             -> { schemes:[{id,name,authority,packages}] }        (branches within a state)
  *   /api/schemes/specialities?state=&scheme= -> { specialities:[{code,name,packages}] }           (browse categories)
  *   /api/schemes/browse?state=&scheme=&speciality=&limit=&offset=
  *                                            -> { results:[...packages], total }                  (no free text, paginated)
  */
 import * as repo from "../../_schemes_repo.js";
-import { cfAccessEmail } from "../../_fbauth.js";
+import { cfAccessEmail, verifiedClaimsFor } from "../../_fbauth.js";
+import { tokenMatch } from "../../_adminauth.js";
+import { verifyAppCheck } from "../../_appcheck.js";
 
 const json = (obj, opts) => {
   opts = opts || {};
@@ -36,13 +40,13 @@ const PUB_CACHE = "public, max-age=300";
 // Coarse app gate — same shape as functions/api/retrieve/[[path]].js: verified Cf-Access JWT, X-App-Token,
 // or an allowed/empty Origin (native app requests carry no Origin header).
 async function authorise(request, env) {
-  if (await cfAccessEmail(request, env)) return true;   // a VERIFIED Access JWT; the bare email header is forgeable
+  if (await cfAccessEmail(request, env)) return true;
   const tok = request.headers.get("X-App-Token");
-  if (env.GHIS_APP_TOKEN && tok === env.GHIS_APP_TOKEN) return true;
-  if (env.GHIS_APP_TOKEN === undefined && env.AI_APP_TOKEN && tok === env.AI_APP_TOKEN) return true;
-  const o = request.headers.get("Origin") || "";
-  // wardsynq.com's worker forwards /api/* with this Origin (wardsynq/site/_worker.js).
-  return o === "https://stewardmd.in" || o === "https://www.stewardmd.in" || o === "https://wardsynq.com" || o === "https://localhost" || o === "capacitor://localhost" || o === "";
+  if (tokenMatch(tok || "", env.GHIS_APP_TOKEN)) return true;
+  const claims = await verifiedClaimsFor(request, env).catch(() => null);
+  if (claims && claims.sub) return true;
+  if (await verifyAppCheck(request, env).catch(() => null)) return true;
+  return false; // Origin (incl. empty) never authorizes: any HTTP client can forge/omit it
 }
 
 // q trimmed, 2..80 chars; returns "" (invalid) otherwise so callers can 400 on falsy.
@@ -70,6 +74,7 @@ function formatPackageDetail(detail) {
   const out = Object.assign({}, detail.row);
   out.package_id = out.id; delete out.id;
   delete out.scheme_version_id; delete out.source_id;
+  out.icd_codes = detail.icd_codes || [];
   out.source = detail.source ? {
     url: detail.source.url || "", authority: detail.source.authority || "",
     retrieved_ts: detail.source.retrieved_ts || 0, verification_status: detail.source.verification_status || "unverified",
@@ -132,6 +137,15 @@ export async function onRequest(context) {
       const r = await repo.browsePackages(env, { jurisdictionId: stateId, schemeId, speciality, limit, offset });
       return { results: r.rows, total: r.total };
     });
+    return json(body, { cache: body.error ? "no-store" : PUB_CACHE });
+  }
+
+  if (head === "by-icd" && !parts[1]) {
+    const code = validQuery(url.searchParams.get("code"));
+    if (!code) return json({ error: "query_too_short" }, { status: 400 });
+    const system = repo.normIcdSystem(url.searchParams.get("system"));
+    const limit = repo.clampLimit(url.searchParams.get("limit"));
+    const body = await safeRead(request, env, { results: [] }, async () => ({ results: await repo.searchPackagesByIcd(env, { code, system, limit }) }));
     return json(body, { cache: body.error ? "no-store" : PUB_CACHE });
   }
 

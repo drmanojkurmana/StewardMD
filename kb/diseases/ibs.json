@@ -1,6 +1,7 @@
 {
   "id": "ibs",
   "name": "Irritable bowel syndrome",
+  "hyTerms": ["functional bowel disorder","visceral hypersensitivity","disordered brain-gut interaction","serotonin transporter (SERT) polymorphisms","mast cells","proinflammatory cytokines","IL-6","IL-1beta","TNF","TRPV1","increased intestinal permeability","leaky gut","post-infectious IBS","gut dysbiosis","Bifidobacterium","Faecalibacterium","Enterobacteriaceae","enterochromaffin-cell serotonin","bile acid malabsorption","Rome IV","recurrent abdominal pain","IBS-C","IBS-D","IBS-M","Rectal bleeding","Nocturnal diarrhoea","Steatorrhoeal stools","Fecal calprotectin","fecal lactoferrin","C-reactive protein","Colonoscopy","microscopic colitis","Hydrogen breath test","lactase deficiency","small-bowel bacterial overgrowth","Gallbladder ultrasonography","Acute intermittent porphyria","lead poisoning"],
   "class": "non_infective",
   "system": "Gastroenterology",
   "coding": {
@@ -29,7 +30,7 @@
     "reasoningTemplate": "Chronic abdominal pain with altered bowel habit and NO alarm features suggests IBS."
   },
   "redFlags": [
-    "Weight loss, bleeding or anaemia argue AGAINST IBS — investigate"
+    "Weight loss, bleeding or anaemia argue AGAINST IBS: investigate"
   ],
   "investigations": [
     {
@@ -75,7 +76,7 @@
         "Rome IV makes IBS a positive symptom-based diagnosis, not purely one of exclusion: recurrent abdominal pain on average at least 1 day/week over the prior 3 months plus at least two of being related to defecation, a change in stool frequency, or a change in stool form, with onset at least 6 months earlier.",
         "Rome IV is stricter than Rome III: it requires pain at least weekly and dropped 'discomfort' as a qualifying symptom; painless diarrhoea or constipation alone does NOT meet criteria.",
         "Abdominal pain is mandatory for the diagnosis; it is typically episodic and crampy, often worsened by eating or emotional stress and relieved by passing flatus or stool.",
-        "Subtype by predominant stool form: IBS-C (constipation), IBS-D (diarrhoea), and IBS-M (mixed) — but subtypes are unstable, with about three-quarters of patients changing subtype and ~29% switching between IBS-C and IBS-D over a year.",
+        "Subtype by predominant stool form: IBS-C (constipation), IBS-D (diarrhoea), and IBS-M (mixed), but subtypes are unstable, with about three-quarters of patients changing subtype and ~29% switching between IBS-C and IBS-D over a year.",
         "Onset is usually before age 45 and IBS is two to three times more common in women, who make up ~80% of severe cases.",
         "Symptoms commonly overlap with other functional disorders (fibromyalgia, headache, backache, genitourinary symptoms) and with functional dyspepsia, suggesting a shared, more extensive digestive disorder.",
         "Bloating and a subjective sense of excess gas are common, but most patients actually generate a normal volume of intestinal gas and instead have impaired gas transit/tolerance and proximal reflux of gas.",
@@ -190,6 +191,11 @@
         }
       ],
       "caption": "Clinical decision and evaluation pathway for irritable bowel syndrome."
+    },
+    {
+      "id": "ibs-irritable-bowel-syndrome-ibs-total-management-aga-bsg",
+      "title": "Irritable Bowel Syndrome (IBS) Total Management (AGA / BSG)",
+      "page": "/kb/pathways/irritable-bowel-syndrome-ibs-total-management-aga-bsg.html"
     }
   ],
   "tables": [
@@ -243,11 +249,6 @@
       "label": "Merck Manual Professional, Irritable Bowel Syndrome",
       "url": "https://www.merckmanuals.com/professional/gastrointestinal-disorders/irritable-bowel-syndrome-ibs/irritable-bowel-syndrome-ibs",
       "kind": "web"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 296-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -764,5 +765,16 @@
     "irritable_bowel_syndrome",
     "IBS",
     "spastic colon"
+  ],
+  "figures": [
+    {
+      "id": "ibs-fig1",
+      "type": "image",
+      "title": "Irritable Bowel Syndrome Pathophysiology",
+      "src": "v1/kb/media/ibs-fig1.webp",
+      "alt": "Medical illustration of irritable bowel syndrome demonstrating bidirectional gut-brain axis signalling, vagal pathways, enteric nervous system dysfunction, mucosal serotonin signalling, visceral hypersensitivity, and altered bowel motility.",
+      "caption": "Illustration of gut-brain axis dysregulation, altered serotonin signalling, visceral hypersensitivity, and dysmotility. Illustration: StewardMD original.",
+      "ar": 1.3405
+    }
   ]
 }

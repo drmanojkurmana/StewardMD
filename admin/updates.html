@@ -95,8 +95,8 @@
 (function(){
   var API="/api/updates", TK="smd_admin_token";
   var $=function(id){return document.getElementById(id);};
-  try{ $("tok").value=localStorage.getItem(TK)||""; }catch(e){}
-  $("saveTok").onclick=function(){ try{localStorage.setItem(TK,$("tok").value.trim());}catch(e){} load(); };
+  try{ localStorage.removeItem(TK); sessionStorage.removeItem(TK); }catch(e){}
+  $("saveTok").onclick=function(){ load(); };
   function token(){ return ($("tok").value||"").trim(); }
   function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
   function when(ts){ if(!ts)return""; var s=Math.floor((Date.now()-ts)/1000); if(s<3600)return Math.floor(s/60)+"m ago"; if(s<86400)return Math.floor(s/3600)+"h ago"; return new Date(ts).toLocaleDateString(); }

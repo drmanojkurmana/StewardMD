@@ -1,6 +1,7 @@
 {
   "id": "chronic_hepatitis",
   "name": "Chronic Hepatitis",
+  "hyTerms": ["at least 6 months","interface hepatitis","bridging necrosis","histologic activity index","METAVIR","fibrous septa","female predominance","anti-smooth-muscle antibody","ANA in a homogeneous pattern","anti-LKM1","cytochrome P450 2D6","Polyclonal hypergammaglobulinemia","Liver biopsy","plasma cells","hepatocellular rosette formation","hepatocellular carcinoma","HBsAg","HBV DNA","anti-HCV","HCV RNA","FIB-4","Enhanced Liver Fibrosis (ELF) score","nucleos(t)ide analogues","direct-acting antivirals","azathioprine","Kayser-Fleischer rings","Budd-Chiari syndrome","Alpha-1 antitrypsin deficiency","Primary biliary cholangitis","multilobular collapse"],
   "system": "Hepatology",
   "class": "non_infective",
   "chapter": 352,
@@ -91,14 +92,16 @@
       "Harrison 22e p.2685",
       "Harrison 22e p.2686",
       "Harrison 22e p.2694",
-      "Harrison 22e p.2695"
+      "Harrison 22e p.2695",
+      "WHO Guidelines for the prevention, diagnosis, care and treatment for people with chronic hepatitis B infection (Mar 2024)",
+      "FDA Novel Drug Approvals for 2026: bepirovirsen and bulevirtide for chronic hepatitis B in selected adults and chronic hepatitis delta, approved Oct and May 2026"
     ],
     "crossLinks": [
       "decomp_cirrhosis",
       "toxic_hepatitis"
     ],
     "management": [
-      "Cause-directed therapy, with nucleos(t)ide analogues for chronic hepatitis B, direct-acting antivirals for hepatitis C, and corticosteroids with azathioprine for autoimmune hepatitis",
+      "Cause-directed therapy, with nucleos(t)ide analogues for chronic hepatitis B (tenofovir or entecavir first line; WHO 2024 treats adults with significant fibrosis, or HBV DNA over 2,000 IU/mL with raised ALT, or coinfection and other risk factors), direct-acting antivirals for hepatitis C, and corticosteroids with azathioprine for autoimmune hepatitis; bepirovirsen, an antisense agent added to existing antiviral therapy in selected adults with chronic hepatitis B without cirrhosis, was FDA approved in Oct 2026, and bulevirtide for chronic hepatitis delta in May 2026",
       "Removal of the causative agent, including abstinence in alcohol-associated disease, withdrawal of the offending drug or toxin, and weight loss with metabolic control in steatotic liver disease",
       "Maintenance immunosuppression in autoimmune hepatitis with monitoring and slow taper to the lowest effective dose",
       "Surveillance for hepatocellular carcinoma and oesophageal varices in advanced fibrosis and cirrhosis using ultrasound and endoscopy",
@@ -130,7 +133,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: Cause-directed therapy, with nucleos(t)ide analogues for chronic hepatitis B, direct-acting antivirals for hepatitis C, and corticosteroids with azathioprine for autoimmune hepatitis"
+          "action": "Targeted management: Cause-directed therapy, with nucleos(t)ide analogues for chronic hepatitis B (tenofovir or entecavir first line; WHO 2024 treats adults with significant fibrosis, or HBV DNA over 2,000 IU/mL with raised ALT, or coinfection and other risk factors), direct-acting antivirals for hepatitis C, and corticosteroids with azathioprine for autoimmune hepatitis; bepirovirsen, an antisense agent added to existing antiviral therapy in selected adults with chronic hepatitis B without cirrhosis, was FDA approved in Oct 2026, and bulevirtide for chronic hepatitis delta in May 2026"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -138,6 +141,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of chronic hepatitis."
+    },
+    {
+      "id": "chronic_hepatitis-acute-viral-hepatitis-chronic-hepatitis-b-total-management",
+      "title": "Acute Viral Hepatitis & Chronic Hepatitis B Total Management",
+      "page": "/kb/pathways/acute-viral-hepatitis-chronic-hepatitis-b-total-management.html"
     }
   ],
   "tables": [
@@ -167,7 +175,7 @@
         ],
         [
           "Management Strategy",
-          "Cause-directed therapy, with nucleos(t)ide analogues for chronic hepatitis B, direct-acting antivirals for hepatitis C, and",
+          "Cause-directed therapy, with nucleos(t)ide analogues for chronic hepatitis B (tenofovir or entecavir first line; WHO 2024 treats adults with significant fibrosis, or HBV DNA over 2,000 IU/mL with raised ALT, or coinfection and other risk factors), direct-acting antivirals for hepatitis C, and",
           "Core treatment modality"
         ],
         [
@@ -187,30 +195,10 @@
       "kind": "entry"
     },
     {
-      "id": "c2",
-      "label": "Tables PDF, Table 304-5",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 306-1",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c4",
-      "label": "Tables PDF, Table 306-4",
-      "kind": "user-supplied"
-    },
-    {
       "id": "c5",
       "label": "AASLD-IDSA HCV Guidance, Simplified Treatment",
       "url": "https://www.hcvguidelines.org/treatment-naive/simplified-treatment",
       "kind": "web"
-    },
-    {
-      "id": "c6",
-      "label": "Tables PDF, DNA Viruses (p60)",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -569,7 +557,7 @@
               "text": "Chronic HBV"
             },
             {
-              "text": "IFN-alpha, PEG IFN, lamivudine, adefovir, entecavir, telbivudine, tenofovir"
+              "text": "Preferred: tenofovir disoproxil or entecavir (high barrier to resistance); tenofovir alafenamide if renal or bone risk. Older agents (lamivudine, adefovir, telbivudine) are no longer first line; PEG IFN in selected cases"
             }
           ],
           "cite": "c3"
@@ -605,7 +593,7 @@
               "text": "Hepatitis D"
             },
             {
-              "text": "Per Tables PDF"
+              "text": "Per Harrison tables"
             }
           ],
           "cite": "c3"
@@ -623,7 +611,7 @@
           "cite": "c3"
         }
       ],
-      "footnote": "Tables PDF lists PEG IFN with ribavirin, telaprevir and boceprevir for hepatitis C; these are superseded by the pangenotypic direct-acting antivirals in the AASLD-IDSA guidance. Cirrhosis presumed if FIB-4 >3.25 or elastography >12.5 kPa (AASLD-IDSA)."
+      "footnote": "Harrison table lists PEG IFN with ribavirin, telaprevir and boceprevir for hepatitis C; these are superseded by the pangenotypic direct-acting antivirals in the AASLD-IDSA guidance. Cirrhosis presumed if FIB-4 >3.25 or elastography >12.5 kPa (AASLD-IDSA)."
     },
     {
       "id": "chronic_hepatitis-diagnostic-2",
@@ -708,7 +696,7 @@
           "cite": "c6"
         }
       ],
-      "footnote": "The source marks some viruses with superscript letters whose footnote text is not on the page."
+      "footnote": "The reference marks some viruses with superscript letters whose footnote text is not on the page."
     }
   ],
   "flowcharts": [
@@ -825,6 +813,17 @@
           "label": "No"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "chronic-hepatitis-fig1",
+      "type": "image",
+      "title": "Histopathology of Chronic Hepatitis",
+      "src": "v1/kb/media/chronic-hepatitis-fig1.webp",
+      "alt": "Three-dimensional illustration of a hepatic lobule displaying portal tract inflammation, interface hepatitis extending into hepatocyte cords, and bridging fibrous bands.",
+      "caption": "Hepatic lobule model illustrating portal inflammation, interface hepatitis, and bridging fibrosis. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

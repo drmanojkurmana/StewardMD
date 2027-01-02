@@ -1,6 +1,7 @@
 {
   "id": "brucellosis",
   "name": "Brucellosis",
+  "hyTerms": ["Brucella species","B. melitensis","B. abortus","B. suis","B. canis","gram-negative","coccobacilli","facultative intracellular parasites","reticuloendothelial system","IFN-gamma/TH1 responses","granuloma formation","unpasteurized milk","soft cheeses","undulating pattern","profuse sweats","hepatosplenomegaly","acute epididymo-orchitis","Endocarditis","aortic valve","usual cause of death","Vertebral osteomyelitis","sacroiliitis","lymphocytic meningoencephalitis","Isolation of brucellae from blood","Bactec","agglutinin titers of 1:320-1:640","relative lymphocytosis","noncaseating granulomas","doxycycline","streptomycin or gentamicin","rifampicin","Tuberculosis is the most important differential"],
   "system": "Infectious Diseases",
   "class": "infective",
   "chapter": 174,
@@ -125,6 +126,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of brucellosis."
+    },
+    {
+      "id": "brucellosis-brucellosis-total-management-who-idsa-icmr",
+      "title": "Brucellosis Total Management (WHO / IDSA / ICMR)",
+      "page": "/kb/pathways/brucellosis-total-management-who-idsa-icmr.html"
     }
   ],
   "tables": [
@@ -178,11 +184,6 @@
       "label": "Merck Manual Professional, Brucellosis",
       "url": "https://www.merckmanuals.com/professional/infectious-diseases/gram-negative-bacilli/brucellosis",
       "kind": "web"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 221-2",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -486,7 +487,7 @@
           "cite": "c2"
         }
       ],
-      "footnote": "No drug doses were stated in the sources opened. Monotherapy relapses often."
+      "footnote": "No drug doses were stated in the references opened. Monotherapy relapses often."
     },
     {
       "id": "brucellosis-diagnostic-2",

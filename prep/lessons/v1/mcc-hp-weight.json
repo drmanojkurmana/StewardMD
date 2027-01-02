@@ -3,7 +3,7 @@
  "module": "mcc-hp-weight",
  "subject": "mcc-health-promotion",
  "title": "Healthy weight, diet and exercise",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "Weight management rests on a **sustained energy deficit** rather than quick fixes. Lasting change depends on **diet**, **physical activity** and **behaviour support** working together. Clinicians usually agree a **modest, gradual weight loss** target and review progress regularly, because steady, small changes are more likely to be maintained than rapid losses.",
@@ -110,9 +110,65 @@
    }
   },
   {
+   "tx": "The twelve lead tracing shows **normal sinus rhythm** with upright P waves, narrow QRS complexes and normal **PR and QT intervals**, confirmed by the magnified inset. For a **sedentary** adult with risk factors, this kind of normal resting ECG matters. When he reports no warning symptoms and the tracing is normal, **moderate activity** can usually start with no need for maximal exercise testing, while known hypertension stays under regular review.",
+   "say": "This is a normal twelve lead ECG with a lead two rhythm strip and a magnified beat inset. Each beat starts with a P wave, followed by a narrow QRS complex and a T wave, with normal PR and QT intervals. For a sedentary adult with risk factors who reports no chest pain or breathlessness on exertion, a tracing like this supports starting moderate activity without maximal exercise testing. Keep any known hypertension under regular review, but do not start drugs simply to permit exercise.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/mcc-hp-weight-gen1.webp",
+    "alt": "Twelve lead ECG shows normal sinus rhythm with an inset marking the P wave, QRS complex, T wave and intervals.",
+    "caption": "Normal sinus rhythm ECG clearing moderate activity in a sedentary adult, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Diet quality matters as much as calorie count. Emphasise **vegetables**, **fruit**, **whole grains**, **pulses** and **unsaturated fats**, and limit **refined carbohydrates**, **sugary drinks** and **ultra-processed food**. In India, reducing excess salt and oil intake also helps blood pressure and lipids, and portion-controlled home-cooked meals are an effective, affordable strategy.",
    "say": "Diet quality matters as much as calorie count. Emphasise vegetables, fruit, whole grains, pulses and unsaturated fats. Limit refined carbohydrates, sugary drinks and ultra-processed food. In India, reducing excess salt and oil intake also helps blood pressure and lipids. Portion-controlled home-cooked meals are an effective and affordable strategy.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Healthy weight, diet and exercise rest on a sustained energy deficit, not crash plans. Unsupervised very low-calorie diets risk electrolyte trouble, gallstones and muscle loss. Adults should do at least 150 minutes of moderate aerobic work weekly, plus strength work on two or more days. A sedentary adult with risks, no exertional symptoms and a normal resting ECG may start moderate activity without maximal testing. Do not start pressure drugs only to allow exercise.",
+   "say": "High-yield for the exam: Healthy weight, diet and exercise rest on a sustained energy deficit, not crash plans. Unsupervised very low-calorie diets risk electrolyte trouble, gallstones and muscle loss. Adults should do at least 150 minutes of moderate aerobic work weekly, plus strength work on two or more days. A sedentary adult with risks, no exertional symptoms and a normal resting ECG may start moderate activity without maximal testing. Do not start pressure drugs only to allow exercise.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Core idea",
+      "Sustained energy deficit, not a crash"
+     ],
+     [
+      "Three supports",
+      "Diet, activity, and behaviour help"
+     ],
+     [
+      "Crash diets",
+      "Early loss, then regain"
+     ],
+     [
+      "Very low calorie",
+      "Electrolytes, gallstones, muscle loss"
+     ],
+     [
+      "Aerobic target",
+      "At least 150 minutes weekly"
+     ],
+     [
+      "Strength work",
+      "Two or more days each week"
+     ],
+     [
+      "Normal ECG, no symptoms",
+      "Moderate activity can start"
+     ],
+     [
+      "Food quality",
+      "Vegetables, pulses, less ultra-processed food"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [],

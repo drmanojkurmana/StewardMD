@@ -18,7 +18,7 @@ four price points, and writes back **only the BRAND field**, only on an explicit
 - `rxchoice-ui.js` (`window.SMD_RXCHOICE_UI`) — the panel; the ONLY file that touches MEDAPI or DOM
 - `prescription.js` — `rxcOn()`, `openRxChoice()`, `rxcPrintSection()`, the `#rxcOpen` button
 - `opd-emr.js` — `rxcAvailable()`, `rxcButton()`, `rxcLines()`, `openRxChoice(st)`, act `rx-rxchoice`
-- `test/rxchoice-core.test.mjs` (15 tests) · `test/run-rxchoice-ui.mjs` (CDP harness, 30 checks)
+- `test/rxchoice-core.test.mjs` (20 tests) · `test/rxchoice-inline.test.mjs` · `test/run-rxchoice-ui.mjs` (CDP harness, 30 checks)
 
 ## One product truth
 RxChoice consumes **`window.MEDAPI` only** — the same Drug Database that powers the Drug Index, with
@@ -43,6 +43,20 @@ provenance-tagged `strengthKey`:
 Two products match only when the keys are **identical**, and a `comp:` key **never** matches a
 `brand:` key. A product whose strength cannot be established either way **is not shown**. That is the
 spec's "when uncertain, no substitution", enforced in code rather than promised in a comment.
+
+**No guessed strengths (audit 02-clinical-tools P0, owner-approved 2026-12-12).** An earlier
+`FDC_REGISTRY` stamped one hardcoded "standard" strength onto 21 bare Indian FDCs (Pan-D, Montair LC,
+Zerodol-P, Combiflam and kin) whenever the brand name had no numbers, and a dose-field fallback did the
+same for typed doses. Plain pantoprazole+domperidone (40mg+10mg) was read as 30mg|40mg. Both fallbacks
+are **deleted**, and `strengthsEqual` is strict identity again (it had been stripping provenance and
+ingredient names before comparing). When the prescribed strength is not explicit, `choose()` now returns
+`needsStrength:true` with `strengthGroups`: the alternatives that pass every non-strength check, grouped
+by the strength each establishes itself, labelled with provenance ("from composition" / "from brand
+name"). The doctor taps one strength (44px button, inline tray, modal and autopilot all offer it); the
+line re-resolves at exactly that key with provenance `doctor`, and the group's own source stays in the
+label. Products stating no strength join no group. Each option carries `strengthKey`/`strengthLabel`/
+`strengthProvenance`, and the audit entry records both products' strength and provenance. Explicit
+strengths (composition parentheses or numbers in the brand name) still auto-match as before.
 
 ## Eligibility (all must hold; checked in this order)
 1. same active-ingredient **set** (order-independent, so a combination never matches one ingredient)

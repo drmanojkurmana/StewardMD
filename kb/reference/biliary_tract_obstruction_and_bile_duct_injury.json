@@ -1,6 +1,7 @@
 {
   "id": "biliary_tract_obstruction_and_bile_duct_injury",
   "name": "Choledocholithiasis, Cholangitis, and Strasberg Bile Duct Injury Classification",
+  "hyTerms": ["Choledocholithiasis","Strasberg","Charcot triad","Reynolds pentad","Acute suppurative cholangitis","emergency biliary decompression","ERCP","PTBD","Roux-en-Y hepaticojejunostomy","Bismuth-Corlette","Klatskin tumor","alkaline phosphatase","biliary colic","fluctuating obstructive jaundice","common bile duct","cystic duct","Magnetic resonance cholangiopancreatography","MRCP","conjugated bilirubin","GGT","Mirizzi syndrome","Primary sclerosing cholangitis","beaded appearance","Sphincter of Oddi dysfunction"],
   "aliases": [
     "Acute cholangitis",
     "Charcot triad",
@@ -38,5 +39,16 @@
       "Serum total and conjugated bilirubin, alkaline phosphatase, and GGT levels",
       "Blood cultures to identify enteric bacteremia in acute cholangitis"
     ]
-  }
+  },
+  "figures": [
+    {
+      "id": "biliary-tract-obstruction-and-bile-duct-injury-fig1",
+      "type": "image",
+      "title": "Hilar Bile Duct Stricture",
+      "src": "v1/kb/media/biliary-tract-obstruction-and-bile-duct-injury-fig1.webp",
+      "alt": "ERCP image showing high grade common hepatic duct stricture with dilated intrahepatic radicles and normal distal bile duct.",
+      "caption": "Hepatic duct stricture with dilated intrahepatic biliary radicles. Illustration: StewardMD original.",
+      "ar": 1.3405
+    }
+  ]
 }

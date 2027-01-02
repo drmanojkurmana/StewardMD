@@ -3,7 +3,7 @@
  "module": "phy-gas-transport",
  "subject": "physiology",
  "title": "Oxygen and carbon dioxide transport",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "Oxygen travels in blood in two ways. Almost all of it, roughly 97 to 99 percent, rides on **haemoglobin**. The rest is dissolved in plasma. Each haemoglobin molecule has four haem groups, so it can carry four oxygen molecules. Dissolved oxygen follows Henry's law, so its amount rises in direct proportion to its partial pressure. Because dissolved oxygen is a small fraction, haemoglobin governs most of what the tissues receive.",
@@ -133,6 +133,17 @@
    }
   },
   {
+   "tx": "This render walks through the **chloride shift** inside a red cell. Carbon dioxide meets water under **carbonic anhydrase** to form carbonic acid, which splits into hydrogen and **bicarbonate** ions. The bicarbonate then leaves through band 3 while chloride enters, which is how plasma ends up carrying most carbon dioxide in this form.",
+   "say": "This image shows carbon dioxide entering a red cell and joining water to form carbonic acid, which then splits into hydrogen and bicarbonate ions. A membrane exchanger called band 3 pushes bicarbonate out into plasma while pulling chloride in. That swap is the chloride shift, and it explains why most carbon dioxide travels as plasma bicarbonate.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/phy-gas-transport-gen1.webp",
+    "alt": "The render shows carbon dioxide entering a red cell and bicarbonate leaving as chloride enters.",
+    "caption": "Render of a red cell converting carbon dioxide to bicarbonate with chloride exchange, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "**Carbon monoxide** binds haemoglobin with an affinity more than 200 times that of oxygen. It cuts oxygen-carrying capacity and also shifts the curve left, so tissues get less oxygen. Carboxyhaemoglobin is cherry red, which can mask cyanosis. Treatment is high-flow oxygen, and in severe cases hyperbaric oxygen. Oxygen delivery depends on cardiac output, haemoglobin level, dissolved oxygen and the affinity of haemoglobin for oxygen. Indian and US texts agree on these principles.",
    "say": "Carbon monoxide binds haemoglobin with an affinity more than 200 times that of oxygen. It cuts oxygen carrying capacity and also shifts the curve left, so tissues get less oxygen. Carboxyhaemoglobin is cherry red, which can mask cyanosis. Treatment is high flow oxygen, and in severe cases hyperbaric oxygen. Oxygen delivery depends on cardiac output, haemoglobin level, dissolved oxygen and the affinity of haemoglobin for oxygen. Indian and US texts agree on these principles.",
    "vis": {
@@ -141,6 +152,47 @@
     "alt": "Oxygen haemoglobin dissociation curves: normal sigmoid curve with P50 of 26.6 mmHg, a right shifted curve with easier oxygen release, a left shifted curve with tighter binding, and a carbon monoxide curve that is both left shifted and lowered; arterial and venous points marked.",
     "caption": "Right shift (acid, CO2, heat, 2,3-BPG) unloads oxygen; left shift and carbon monoxide trap it, so tissues are starved even at normal PaO2.",
     "ar": 1.4286
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Almost all oxygen is carried on haemoglobin, and the sigmoid dissociation curve reflects positive cooperativity between low affinity T and high affinity R states. A right shift from carbon dioxide, a fall in pH, heat or more 2,3-BPG favours unloading, while fetal haemoglobin, carbon monoxide, alkalosis and cold shift the curve left. Most carbon dioxide travels as bicarbonate by the chloride shift, and carbon monoxide both blocks haem and shifts the curve left.",
+   "say": "Almost all oxygen is carried on haemoglobin, and the sigmoid dissociation curve reflects positive cooperativity between low affinity T and high affinity R states. A right shift from carbon dioxide, a fall in pH, heat or more 2,3-BPG favours unloading, while fetal haemoglobin, carbon monoxide, alkalosis and cold shift the curve left. Most carbon dioxide travels as bicarbonate by the chloride shift, and carbon monoxide both blocks haem and shifts the curve left.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Bound oxygen",
+      "About 97 to 99 percent"
+     ],
+     [
+      "Right shift",
+      "Unloads oxygen in working tissues"
+     ],
+     [
+      "Bohr effect",
+      "Acid and carbon dioxide shift right"
+     ],
+     [
+      "Left shift",
+      "Holds oxygen more tightly on haem"
+     ],
+     [
+      "Chloride shift",
+      "Bicarbonate out and chloride in"
+     ],
+     [
+      "Haldane effect",
+      "Oxygenated blood releases more carbon dioxide"
+     ],
+     [
+      "Carbon monoxide",
+      "Affinity above 200 times oxygen"
+     ]
+    ]
    }
   }
  ],

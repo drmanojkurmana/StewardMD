@@ -1,0 +1,8 @@
+/* Neûron Bedside: the calculator (870) and protocol (140) pages sit under Neûron (880), so they are lifted while opened
+   from here, as tokos-clinic.css does. home.js sets the protocol page's z-index with !important. */
+html.nrn-lift .mc-overlay { z-index: 1300; }
+html.nrn-lift body .sbref-overlay, html.nrn-lift body.ui-v2 .sbref-overlay { z-index: 1300 !important; }
+/* four hub tabs on a phone: words only, so no label is cut */
+.nrn-root .ln-tabs4 button { padding: 0 4px; gap: 4px; min-width: 0; }
+@media (max-width: 480px) { .nrn-root .ln-tabs4 button { font-size: 14px; } .nrn-root .ln-tabs4 .smd-ico { display: none; } }
+.nrn-root .nb-steps { margin-top: 12px; max-width: 64ch; font-size: 17px; line-height: 1.5; }

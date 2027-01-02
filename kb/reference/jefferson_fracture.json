@@ -1,6 +1,7 @@
 {
   "id": "jefferson_fracture",
   "name": "Jefferson fracture (C1 burst)",
+  "hyTerms": ["C1","ring of the atlas","four-part fracture","anterior and posterior arches","axial loading","occipital condyles","lateral masses","transverse atlantal ligament","rule of Spence","lateral mass overhang","open-mouth view","odontoid peg","atlanto-dens interval","atlantoaxial articulation","Vertebral artery injury","CT or MR angiography","Hangman (C2) fracture","Odontoid (dens) fracture","Occipital condyle fracture","Atlanto-occipital dissociation","rigid collar","halo immobilisation","surgical fixation and fusion","instability","neurological injury is frequently absent","CT of the cervical spine","MRI to assess the integrity"],
   "aliases": [
     "C1 burst fracture",
     "atlas burst fracture",
@@ -104,6 +105,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of jefferson fracture (c1 burst)."
+    },
+    {
+      "id": "jefferson_fracture-jefferson-fracture-c1-atlas-burst-total-management-aans-cns-ao-spine",
+      "title": "Jefferson Fracture (C1 Atlas Burst) Total Management (AANS / CNS / AO Spine)",
+      "page": "/kb/pathways/jefferson-fracture-c1-atlas-burst-total-management-aans-cns-ao-spine.html"
     }
   ],
   "tables": [
@@ -455,6 +461,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "jefferson-fracture-fig1",
+      "type": "image",
+      "title": "Jefferson C1 Burst Fracture",
+      "src": "v1/kb/media/jefferson-fracture-fig1.webp",
+      "alt": "Open mouth X ray and axial CT showing C1 arch fractures.",
+      "caption": "Odontoid X ray and CT showing C1 burst fractures. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

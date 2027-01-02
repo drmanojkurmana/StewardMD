@@ -1,6 +1,6 @@
 {
   "id": "tb_dr_regimens",
-  "title": "Tuberculosis treatment pathways — first-line, drug-resistant, and alternative regimens",
+  "title": "Tuberculosis treatment pathways: first-line, drug-resistant, and alternative regimens",
   "primarySource": {
     "docId": "ntep_drtb_2024",
     "label": "National Guidelines for Management of Drug-Resistant TB (NTEP, Nov 2024)",
@@ -19,7 +19,7 @@
       "priority": 5
     }
   ],
-  "policyNote": "India-facing: NTEP is highest precedence; WHO is comparative/reference. Paraphrased from cited sources; verify weight-band dosing against the current NTEP release before prescribing. DST context is required before any drug-resistant regimen — never select a DR-TB regimen because 'TB' alone was chosen.",
+  "policyNote": "India-facing: NTEP is highest precedence; WHO is comparative/reference. Paraphrased from cited references; verify weight-band dosing against the current NTEP release before prescribing. DST context is required before any drug-resistant regimen: never select a DR-TB regimen because 'TB' alone was chosen.",
   "dstModel": {
     "fields": [
       {
@@ -171,7 +171,7 @@
         "longer_oral"
       ],
       "rule": "QTcF ≤450 ms (male) / ≤470 ms (female); correct hypokalaemia/hypomagnesaemia/hypocalcaemia before any QT-prolonging drug; recheck if abnormal.",
-      "missingMessage": "Baseline ECG / QTcF required — verify before selecting regimen.",
+      "missingMessage": "Baseline ECG / QTcF required: verify before selecting regimen.",
       "source": "ntep_drtb_2024 §3.3.1, Annex 4"
     },
     {
@@ -183,7 +183,7 @@
         "longer_oral"
       ],
       "rule": "Hb ≥8 g/dL, platelets ≥75,000/mm³, ANC ≥750/mm³; grade 3/4 neuropathy is a relative contraindication; add pyridoxine; monitor CBC (baseline, wk2/4/8) and neuropathy.",
-      "missingMessage": "CBC and neuropathy screen required for linezolid-containing regimens — verify before selecting.",
+      "missingMessage": "CBC and neuropathy screen required for linezolid-containing regimens: verify before selecting.",
       "source": "ntep_drtb_2024 §3.3, Table 3.2, Annex 3"
     },
     {
@@ -198,7 +198,7 @@
         "hepatotoxicity_pathway"
       ],
       "rule": "Significant liver dysfunction (AST/ALT >3×ULN or total bilirubin >2×ULN) excludes BPaLM; hepatotoxic first-line drugs need LFT monitoring.",
-      "missingMessage": "Liver function required — verify before selecting regimen.",
+      "missingMessage": "Liver function required: verify before selecting regimen.",
       "source": "ntep_drtb_2024 §3.3.1, Annex 4"
     },
     {
@@ -210,7 +210,7 @@
         "renal_pathway"
       ],
       "rule": "Serum creatinine >3×ULN is a relative contraindication to BPaLM; injectables (amikacin/streptomycin) and several drugs need renal dose review.",
-      "missingMessage": "Renal function required — verify before selecting regimen.",
+      "missingMessage": "Renal function required: verify before selecting regimen.",
       "source": "ntep_drtb_2024 §3.3, Table 3.2, §3.9.5"
     },
     {
@@ -222,7 +222,7 @@
         "longer_oral"
       ],
       "rule": "BPaLM: pregnancy restrictions apply (per current MTP notification). The Lzd-containing 9–11-mo shorter oral regimen may be used in pregnancy with monitoring. Counsel on family planning; rifampicin reduces hormonal-contraceptive efficacy.",
-      "missingMessage": "Pregnancy status required — verify before selecting regimen.",
+      "missingMessage": "Pregnancy status required: verify before selecting regimen.",
       "source": "ntep_drtb_2024 §3.3.1, §3.4.1, §3.9.1"
     },
     {
@@ -233,7 +233,7 @@
         "longer_oral"
       ],
       "rule": "Exclude significant cardiac conduction disease, uncontrolled arrhythmia, Torsade risk. Review CYP450 inducers/inhibitors, other QT-prolonging drugs, serotonergic/MAOI, myelosuppressive drugs; separate Mg-containing products from fluoroquinolone by 2h.",
-      "missingMessage": "Cardiac and interaction review required — verify before selecting regimen.",
+      "missingMessage": "Cardiac and interaction review required: verify before selecting regimen.",
       "source": "ntep_drtb_2024 Table 3.2"
     }
   ],
@@ -275,7 +275,7 @@
       ],
       "aeWatchlist": [
         "hepatotoxicity (H/R/Z)",
-        "peripheral neuropathy (H — give pyridoxine)",
+        "peripheral neuropathy (H: give pyridoxine)",
         "optic neuritis (E)",
         "hyperuricaemia (Z)"
       ],
@@ -438,7 +438,7 @@
         "culture conversion"
       ],
       "interactions": [
-        "multiple QT-prolonging agents (Bdq/Mfx/Cfz/Dlm) — cumulative QT risk",
+        "multiple QT-prolonging agents (Bdq/Mfx/Cfz/Dlm): cumulative QT risk",
         "myelosuppressive (Lzd)",
         "nephro/ototoxic (amikacin)"
       ],
@@ -651,7 +651,7 @@
       "id": "pregnancy",
       "label": "Pregnancy & lactation",
       "source": "ntep_drtb_2024 §3.9.1",
-      "guidance": "Joint obstetrician + physician management at a DR-TBC. BPaLM only if <20/<24 wk gestation AND willing for MTP (pretomanid not in lactation unless formula-feeding) — so BPaLM generally does NOT apply to pregnant/breastfeeding women. The Lzd-containing 9–11-mo shorter oral regimen is available to all pregnant women (after other eligibility); Eto-based only after 32 wk if Lzd unusable; else 18–20-mo longer oral. Counsel on contraception (OCP efficacy reduced by vomiting + DR-TB drug interactions).",
+      "guidance": "Joint obstetrician + physician management at a DR-TBC. BPaLM only if <20/<24 wk gestation AND willing for MTP (pretomanid not in lactation unless formula-feeding), so BPaLM generally does NOT apply to pregnant/breastfeeding women. The Lzd-containing 9–11-mo shorter oral regimen is available to all pregnant women (after other eligibility); Eto-based only after 32 wk if Lzd unusable; else 18–20-mo longer oral. Counsel on contraception (OCP efficacy reduced by vomiting + DR-TB drug interactions).",
       "monitoring": "Monthly CBC/Hb; USG anomaly scan 18 wk + growth scan 32 wk; more frequent ECG/electrolytes as indicated; TSH monthly if Eto and basal TSH deranged; newborn CBC + TSH if exposed to Lzd/Eto/PAS; deliver where a paediatrician is available."
     },
     {
@@ -672,7 +672,7 @@
       "id": "hiv",
       "label": "People living with HIV",
       "source": "ntep_drtb_2024 §3.9.4",
-      "guidance": "BPaLM can be given regardless of HIV status/CD4 (care if CD4 <100); manage with the ART centre. Interactions: efavirenz induces bedaquiline AND reduces pretomanid — AVOID with BPaLM (prefer dolutegravir); ritonavir raises bedaquiline (monitor QT); avoid zidovudine with linezolid (additive neuropathy + myelosuppression).",
+      "guidance": "BPaLM can be given regardless of HIV status/CD4 (care if CD4 <100); manage with the ART centre. Interactions: efavirenz induces bedaquiline AND reduces pretomanid; AVOID with BPaLM (prefer dolutegravir); ritonavir raises bedaquiline (monitor QT); avoid zidovudine with linezolid (additive neuropathy + myelosuppression).",
       "monitoring": "Joint ART-centre + DR-TBC follow-up; QT and CBC monitoring given interactions."
     },
     {
@@ -693,7 +693,7 @@
       "id": "diabetes",
       "label": "Diabetes mellitus",
       "source": "ntep_drtb_2024 §3.9.7",
-      "guidance": "Glycaemic control is harder in MDR-TB + DM (insulin often needed). Increased peripheral-neuropathy risk (exacerbated by linezolid + high-dose isoniazid) — counsel to report early; may switch to Eto-containing shorter regimen or longer regimen without linezolid. High-dose metformin + linezolid raises lactic-acidosis risk.",
+      "guidance": "Glycaemic control is harder in MDR-TB + DM (insulin often needed). Increased peripheral-neuropathy risk (exacerbated by linezolid + high-dose isoniazid): counsel to report early; may switch to Eto-containing shorter regimen or longer regimen without linezolid. High-dose metformin + linezolid raises lactic-acidosis risk.",
       "monitoring": "Blood glucose; neuropathy screening."
     },
     {
@@ -705,7 +705,7 @@
     }
   ],
   "guidelineReference": {
-    "note": "Guideline sources accessible directly from the TB syndrome. Paraphrased into structured fields above; no copyrighted text stored.",
+    "note": "Guideline references accessible directly from the TB syndrome. Paraphrased into structured fields above; no copyrighted text stored.",
     "documents": [
       {
         "docId": "ntep_drtb_2024",

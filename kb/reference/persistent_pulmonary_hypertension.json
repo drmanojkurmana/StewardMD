@@ -1,6 +1,7 @@
 {
   "id": "persistent_pulmonary_hypertension",
   "name": "persistent pulmonary hypertension",
+  "hyTerms": ["pulmonary vascular resistance","right-to-left shunting","foramen ovale","ductus arteriosus","term and near-term neonates","cyanosis and hypoxaemia","pre- to post-ductal oxygen saturation gradient","more than 5 to 10 percent","meconium aspiration syndrome","congenital diaphragmatic hernia","perinatal asphyxia","Echocardiography","Inhaled nitric oxide","sildenafil","Extracorporeal membrane oxygenation","oxygenation index","Severe labile hypoxaemia","Pre- and post-ductal pulse oximetry","tricuspid regurgitation jet","Hyperoxia test","transposition of the great arteries","group B streptococcus","gentle mechanical ventilation","Minimal handling"],
   "aliases": [
     "PPHN",
     "persistent pulmonary hypertension of the newborn",
@@ -112,6 +113,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of persistent pulmonary hypertension."
+    },
+    {
+      "id": "persistent_pulmonary_hypertension-persistent-pulmonary-hypertension-of-the-newborn-pphn-total-management-aha-ats-nnf-india-aap",
+      "title": "Persistent Pulmonary Hypertension of the Newborn (PPHN) Total Management (AHA/ATS / NNF India / AAP)",
+      "page": "/kb/pathways/persistent-pulmonary-hypertension-of-the-newborn-pphn-total-management-aha-ats-nnf-india-aap.html"
     }
   ],
   "tables": [
@@ -443,6 +449,26 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "persistent-pulmonary-hypertension-fig1",
+      "type": "image",
+      "title": "Persistent pulmonary hypertension pathophysiology",
+      "src": "v1/kb/media/persistent-pulmonary-hypertension-fig1.webp",
+      "alt": "Cardiopulmonary diagram demonstrating right-to-left shunting across PFO and PDA due to elevated pulmonary vascular resistance, with pre- and post-ductal pulse oximetry differences.",
+      "caption": "Illustration showing right-to-left cardiac shunting, pre-postductal oxygen gradient, and nitric oxide treatment. Illustration: StewardMD original.",
+      "ar": 1.3333
+    },
+    {
+      "id": "persistent-pulmonary-hypertension-fig2",
+      "type": "image",
+      "title": "Persistent pulmonary hypertension echocardiogram",
+      "src": "v1/kb/media/persistent-pulmonary-hypertension-fig2.webp",
+      "alt": "Neonatal echocardiogram with ductal shunt, dilated RV and tricuspid regurgitation",
+      "caption": "Echocardiogram showing ductal shunt, dilated RV and regurgitation. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

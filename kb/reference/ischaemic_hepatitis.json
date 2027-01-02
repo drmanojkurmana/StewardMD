@@ -1,6 +1,7 @@
 {
   "id": "ischaemic_hepatitis",
   "name": "ischaemic hepatitis",
+  "hyTerms": ["centrilobular zone 3 necrosis","acinar zone 3","shock liver","Cardiac failure with hepatic venous congestion","circulatory shock","severe hypoxaemia","massive, abrupt rise in serum transaminases","lactate dehydrogenase","ALT-to-LDH ratio","acute kidney injury","transient coagulopathy","liver biopsy","restoring haemodynamics","central venous pressure","hepatic congestion","multi-organ dysfunction","Encephalopathy","paracetamol screen","hepatic vessels","Acute Budd-Chiari syndrome","Hepatic infarction","inotropes or vasopressors","supplemental oxygen","critical care"],
   "aliases": [
     "shock liver",
     "hypoxic hepatitis"
@@ -109,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of ischaemic hepatitis."
+    },
+    {
+      "id": "ischaemic_hepatitis-ischaemic-hepatitis-shock-liver-total-management-aasld-easl-sccm",
+      "title": "Ischaemic Hepatitis (Shock Liver) Total Management (AASLD / EASL / SCCM)",
+      "page": "/kb/pathways/ischaemic-hepatitis-shock-liver-total-management-aasld-easl-sccm.html"
     }
   ],
   "tables": [
@@ -478,6 +484,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "ischaemic-hepatitis-fig1",
+      "type": "image",
+      "title": "Shock liver zone 3 necrosis",
+      "src": "v1/kb/media/ischaemic-hepatitis-fig1.webp",
+      "alt": "Illustrated hepatic lobule with central zone 3 necrosis beside line graph of transaminase peak and bilirubin rise over seven days",
+      "caption": "Hepatic lobule zone 3 necrosis with transaminase and bilirubin time course. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

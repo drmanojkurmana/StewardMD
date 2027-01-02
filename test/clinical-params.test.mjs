@@ -158,3 +158,19 @@ test("Hinglish and Tenglish time words: the old value is past, the current one i
   assert.equal(t.usable.sbp.value, 100); assert.equal(t.usable.dbp.value, 70);
   assert.equal(P.parse("creatinine 1.6 undi").usable.scr_mg_dl.value, 1.6);
 });
+test("age and sex written as \"44 male\" or \"18yr m\" are read; a count of people is not an age (phone run 2026-12-23)", () => {
+  const u = (q) => P.parse(q).usable;
+  assert.equal(u("Cockcroft-Gault for 44 male 72 kg").age_years.value, 44); assert.equal(u("Cockcroft-Gault for 44 male 72 kg").sex.value, "male");
+  assert.equal(u("crcl 18yr m 60kg cr 1.0").age_years.value, 18); assert.equal(u("crcl 18yr m 60kg cr 1.0").sex.value, "male");
+  assert.equal(u("4 male patients").age_years, undefined);
+  assert.equal(u("temp 104f").age_years, undefined);
+});
+test("lone systolic, metres height, durations are not age (phone run 2026-12-23)", () => {
+  const u = (q) => Object.fromEntries(Object.entries(P.parse(q).usable).map(([k, v]) => [k, v.value]));
+  assert.equal(u("Shock index HR 120 SBP 80").sbp, 80);
+  assert.equal(u("systolic 95 mmhg").sbp, 95);
+  assert.equal(u("BMI 80 kg 1.75 m").height_cm, 175);
+  assert.equal(u("Pack years: 20 cigarettes a day for 30 years").age_years, undefined);
+  assert.equal(u("diabetic for 10 years, 60 years old").age_years, 60);
+  assert.equal(u("bp 120/80 sbp 90").sbp, 120);
+});

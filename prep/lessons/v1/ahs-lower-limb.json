@@ -3,7 +3,7 @@
  "module": "ahs-lower-limb",
  "subject": "adult-health-surgery",
  "title": "Hip, femur and knee injuries: high-yield principles for NEET-PG and INI-CET",
- "minutes": 8,
+ "minutes": 9,
  "steps": [
   {
    "tx": "Hip and femur injuries in older adults are time-critical. A **displaced intracapsular femoral neck fracture** disrupts the blood supply to the femoral head, so **avascular necrosis** is a major risk. Surgery, usually fixation or arthroplasty, is needed promptly once the patient is medically fit. Pain on internal rotation and inability to straight-leg raise after a fall suggest hip pathology even when plain films look normal.",
@@ -37,6 +37,17 @@
       "Confirms fracture and oedema"
      ]
     ]
+   }
+  },
+  {
+   "tx": "The coronal MRI shows a dark fracture line across the left femoral neck with bright surrounding **marrow oedema** near the femoral head. This is the occult **hip fracture** pattern that plain films often miss after a fall. The lesson names **MRI** as the best next test when groin pain and inability to bear weight persist despite normal radiographs, since waiting two weeks for repeat films delays surgery.",
+   "say": "This coronal MRI of the pelvis shows a fracture line at the left femoral neck with bright oedema in the surrounding marrow. Plain radiographs can look normal in early intracapsular fractures, yet the patient still has groin pain and cannot bear weight. The lesson teaches that MRI is the best next investigation in that setting because it reveals oedema and fracture lines. Repeating plain films after two weeks is the wrong first move since it delays diagnosis and surgery.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/ahs-lower-limb-gen1.webp",
+    "alt": "The coronal pelvic MRI shows a left femoral neck fracture line with bright surrounding marrow oedema.",
+    "caption": "Left femoral neck fracture with marrow oedema on coronal MRI, Illustration: StewardMD original.",
+    "ar": 1.3393
    }
   },
   {
@@ -153,6 +164,51 @@
    "tx": "Before surgery for a hip fracture, check haemoglobin, renal function and clotting. Anaemia reduces the reserve to tolerate operative blood loss, so **crossmatched blood** should be prepared without delaying surgery. Normal creatinine and INR mean no major coagulopathy barrier. Surgery should not be postponed simply until haemoglobin normalises. Raised creatinine or potassium needs correction and monitoring first.",
    "say": "Before surgery for a hip fracture, check haemoglobin, renal function and clotting. Anaemia reduces the reserve to tolerate operative blood loss, so crossmatched blood should be prepared without delaying surgery. Normal creatinine and INR mean no major coagulopathy barrier. Surgery should not be postponed simply until haemoglobin normalises. Raised creatinine or potassium needs correction and monitoring first.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: A displaced intracapsular femoral neck fracture risks **avascular necrosis** because head blood supply is disrupted. If films are normal but the patient cannot bear weight, MRI is the best next test, not repeat films in two weeks. Gross knee instability with a cool pale foot and absent pulses means popliteal artery injury. Refer urgently for vascular review and angiography. In an obese adolescent with a limp, exclude slipped capital femoral epiphysis. Keep them non-weight-bearing and refer. Do not manipulate.",
+   "say": "High-yield for the exam: A displaced intracapsular femoral neck fracture risks avascular necrosis because head blood supply is disrupted. If films are normal but the patient cannot bear weight, MRI is the best next test, not repeat films in two weeks. Gross knee instability with a cool pale foot and absent pulses means popliteal artery injury. Refer urgently for vascular review and angiography. In an obese adolescent with a limp, exclude slipped capital femoral epiphysis. Keep them non-weight-bearing and refer. Do not manipulate.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Intracapsular neck fracture",
+      "Avascular necrosis risk"
+     ],
+     [
+      "Occult hip fracture",
+      "MRI, not films in two weeks"
+     ],
+     [
+      "Internal rotation pain",
+      "Suggests hip pathology"
+     ],
+     [
+      "Knee dislocation",
+      "Check pulses and ankle-brachial index"
+     ],
+     [
+      "Cool pale foot",
+      "Popliteal artery injury"
+     ],
+     [
+      "Intact sensation",
+      "Does not exclude vascular injury"
+     ],
+     [
+      "Slipped capital epiphysis",
+      "Non-weight-bearing, urgent referral"
+     ],
+     [
+      "ACL tear clues",
+      "Pivot, pop, rapid effusion, Lachman"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [],

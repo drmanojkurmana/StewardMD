@@ -1,6 +1,7 @@
 {
   "id": "neonatal_hemochromatosis",
   "name": "Neonatal haemochromatosis",
+  "hyTerms": ["gestational alloimmune liver disease","maternal immunoglobulin G antibodies","fetal hepatocyte antigen","complement cascade","hepatocyte injury and necrosis","extrahepatic siderosis","reticuloendothelial system","coagulopathy","hypoalbuminaemia","hypoglycaemia","intrauterine growth restriction","transferrin saturation","lip (minor salivary gland) biopsy","magnetic resonance imaging","exchange transfusion","intravenous immunoglobulin","liver transplantation","fresh frozen plasma","vitamin K","antenatal maternal intravenous immunoglobulin","tyrosinaemia","Haemophagocytic lymphohistiocytosis","Bile acid synthesis defects","Severe coagulopathy unresponsive to vitamin K","neonatal liver failure","high recurrence risk"],
   "aliases": [
     "gestational alloimmune liver disease",
     "GALD",
@@ -107,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of neonatal haemochromatosis."
+    },
+    {
+      "id": "neonatal_hemochromatosis-neonatal-haemochromatosis-gald-total-management-naspghan-aap-nnf",
+      "title": "Neonatal Haemochromatosis (GALD) Total Management (NASPGHAN / AAP / NNF)",
+      "page": "/kb/pathways/neonatal-haemochromatosis-gald-total-management-naspghan-aap-nnf.html"
     }
   ],
   "tables": [
@@ -456,6 +462,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "neonatal-hemochromatosis-fig1",
+      "type": "image",
+      "title": "Neonatal Hemochromatosis GALD Pathophysiology",
+      "src": "v1/kb/media/neonatal-hemochromatosis-fig1.webp",
+      "alt": "Illustration of transplacental maternal IgG causing hepatocyte complement injury, neonatal cirrhosis, and extrahepatic siderosis sparing the spleen, alongside a Prussian blue stained salivary gland micrograph.",
+      "caption": "Anatomical diagram and micrograph showing transplacental GALD alloantibodies, cirrhosis, and tissue siderosis. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

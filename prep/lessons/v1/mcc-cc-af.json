@@ -3,7 +3,7 @@
  "module": "mcc-cc-af",
  "subject": "mcc-chronic-care",
  "title": "Chronic atrial fibrillation: rate control, stroke prevention and shared decisions",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "**Chronic atrial fibrillation** means AF that persists long term and is managed rather than cured. The two central goals are controlling the ventricular rate and preventing cardioembolic stroke. Stroke risk is assessed with the CHA2DS2-VASc score, and an **oral anticoagulant** is usually recommended when the score signals meaningful risk in men or women. Bleeding risk is assessed in parallel, but a high bleeding score alone is not a reason to withhold anticoagulation without addressing modifiable factors.",
@@ -48,6 +48,17 @@
    }
   },
   {
+   "tx": "The strip shows **atrial fibrillation**, the rhythm you must recognise before any rate or rhythm plan. There are no **P waves**, only a wavy fibrillatory baseline between beats. The **QRS complexes** are narrow but fall at uneven gaps, the classic irregularly irregular pattern. Once this pattern is confirmed, management turns to rate control, stroke prevention and deciding if rhythm control is ever needed.",
+   "say": "Read this strip step by step. P waves are absent and the baseline between beats is a fine wavy line. The QRS beats are narrow but the gaps between them keep changing, which is the irregularly irregular pattern of atrial fibrillation. Recognising this pattern is the first move, before choosing rate control, assessing stroke risk, or considering rhythm control.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/mcc-cc-af-gen1.webp",
+    "alt": "Single lead rhythm strip showing absent P waves with a fibrillatory baseline and unevenly spaced QRS beats.",
+    "caption": "Atrial fibrillation strip with absent P waves and uneven beats, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "**Rhythm control** is considered when symptoms persist despite rate control, when AF is driving heart failure, or when a patient is young and symptomatic. In chronic AF of several years with a stable, well-controlled rate and mild left atrial enlargement, rhythm control offers limited gain. Failed antiarrhythmic drugs and procedural risks should be weighed. Catheter ablation or cardioversion is considered by specialists when a clear indication exists.",
    "say": "Rhythm control is considered when symptoms persist despite rate control, when atrial fibrillation is driving heart failure, or when a younger patient remains symptomatic. In chronic atrial fibrillation of several years with a stable, well-controlled rate and only mild left atrial enlargement, rhythm control offers limited gain. Failed antiarrhythmic drugs and procedural risks should be weighed. Catheter ablation or cardioversion is considered by specialists when a clear indication exists.",
    "vis": {
@@ -79,6 +90,47 @@
    "tx": "When a patient on an anticoagulant has **stable coronary disease** with a stent placed years earlier, adding antiplatelet therapy increases bleeding without clear ischaemic benefit. Aspirin is usually stopped once the anticoagulant is established beyond the early post-stent period. Combining aspirin with clopidogrel and an anticoagulant should be avoided in this setting. Modest alcohol intake and a low haemoglobin should prompt checks for bleeding sources, but they do not by themselves change the choice.",
    "say": "When a patient on an anticoagulant has stable coronary disease with a stent placed years earlier, adding antiplatelet therapy increases bleeding without clear ischaemic benefit. Aspirin is usually stopped once the anticoagulant is established beyond the early post-stent period. Combining aspirin with clopidogrel and an anticoagulant should be avoided in this setting. Modest alcohol intake and a low haemoglobin should prompt checks for bleeding sources, but they do not by themselves change the choice.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Chronic atrial fibrillation is managed for rate control and stroke prevention, with an oral anticoagulant when CHA2DS2 VASc risk is meaningful, not withheld for a bleeding score alone. Rate control is the default, a beta blocker is preferred when ejection fraction is reduced, and two nodal blockers together can cause dangerous bradycardia. Years after a coronary stent, aspirin is usually stopped once anticoagulation is established, and falls alone rarely justify stopping it.",
+   "say": "Chronic atrial fibrillation is managed for rate control and stroke prevention, with an oral anticoagulant when CHA2DS2 VASc risk is meaningful, not withheld for a bleeding score alone. Rate control is the default, a beta blocker is preferred when ejection fraction is reduced, and two nodal blockers together can cause dangerous bradycardia. Years after a coronary stent, aspirin is usually stopped once anticoagulation is established, and falls alone rarely justify stopping it.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Chronic AF goals",
+      "Rate control and stroke prevention"
+     ],
+     [
+      "Anticoagulation decision",
+      "Follow meaningful CHA2DS2 VASc risk"
+     ],
+     [
+      "High bleeding score",
+      "Address factors before withholding drug"
+     ],
+     [
+      "Reduced ejection fraction",
+      "Prefer a beta blocker"
+     ],
+     [
+      "Two nodal blockers",
+      "Hold them if dangerous bradycardia"
+     ],
+     [
+      "Stable longstanding AF",
+      "Rhythm control offers limited gain"
+     ],
+     [
+      "Old coronary stent",
+      "Stop aspirin once anticoagulated"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [],

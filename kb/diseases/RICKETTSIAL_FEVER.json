@@ -1,6 +1,7 @@
 {
   "id": "RICKETTSIAL_FEVER",
   "name": "Rickettsial Fever (Spotted Fever Group)",
+  "hyTerms": ["obligately intracellular gram-negative coccobacilli","vascular endothelial cells","infectious vasculitis","increased vascular permeability","noncardiogenic pulmonary edema","thrombocytopenia","tache noire","R. africae","Amblyomma","multiple eschars","non-blanching petechiae","hyponatremia","purpura fulminans","G6PD deficiency","sulfa drugs","Indirect immunofluorescence assay","punch biopsy","Ehrlichia chaffeensis","Anaplasma phagocytophilum","Brill-Zinsser disease","Coxiella burnetii","prerenal azotemia","acute tubular necrosis","R. prowazekii","R. typhi","R. rickettsii","peripheral gangrene"],
   "class": "infective",
   "system": "Tropical Fever",
   "coding": {
@@ -61,7 +62,7 @@
     ],
     "likely": [],
     "possible": [
-      "Orientia tsutsugamushi (if eschar is found on closer examination — would reclassify as scrub typhus)"
+      "Orientia tsutsugamushi (if eschar is found on closer examination: would reclassify as scrub typhus)"
     ],
     "why": "Spotted fever group rickettsioses are transmitted by ticks (rather than the chiggers/mites responsible for scrub typhus) and classically present with a generalized maculopapular or petechial rash rather than a single eschar, though clinical overlap exists and careful skin examination for an eschar should always be performed to distinguish from scrub typhus."
   },
@@ -237,6 +238,11 @@
         }
       ],
       "caption": "Clinical decision and evaluation pathway for rickettsial fever (spotted fever group)."
+    },
+    {
+      "id": "RICKETTSIAL_FEVER-rickettsial-spotted-fever-total-management-cdc-icmr-india",
+      "title": "Rickettsial (Spotted) Fever Total Management (CDC / ICMR India)",
+      "page": "/kb/pathways/rickettsial-spotted-fever-total-management-cdc-icmr-india.html"
     }
   ],
   "tables": [
@@ -296,16 +302,6 @@
       "label": "IAP Guidelines on Rickettsial Diseases in Children, Indian Pediatrics 2017",
       "url": "https://www.indianpediatrics.net/mar2017/mar-223-229.htm",
       "kind": "web"
-    },
-    {
-      "id": "c4",
-      "label": "Tables PDF, Table 174-1",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c5",
-      "label": "Tables PDF, Table 143-2",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -832,6 +828,17 @@
           "label": "No"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "rickettsial-fever-fig1",
+      "type": "image",
+      "title": "Rickettsial Spotted Fever Pathogenesis",
+      "src": "v1/kb/media/rickettsial-fever-fig1.webp",
+      "alt": "Medical illustration detailing rickettsial spotted fever progression from tick vector inoculation and endothelial cell invasion to small vessel vasculitis, microvascular leakage, and acral petechial rash on palms and soles.",
+      "caption": "Sequence diagram showing tick bite, endothelial invasion, vasculitis, vascular leakage, and petechial rash. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

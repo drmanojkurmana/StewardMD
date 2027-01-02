@@ -1,6 +1,7 @@
 {
   "id": "epidermolysis_bullosa_acquisita",
   "name": "Epidermolysis bullosa acquisita",
+  "hyTerms": ["type-VII collagen","anchoring fibrils","lamina densa","mechanobullous","scarring and milia","nail dystrophy","Salt-split skin immunofluorescence","dermal (floor) side","bullous pemphigoid","mucous membrane pemphigoid","linear IgA disease","Crohn disease","inflammatory bowel disease","ELISA for anti-type-VII collagen antibodies","linear IgG/C3","subepidermal blister","Porphyria cutanea tarda","Bullous systemic lupus erythematosus","colchicine","dapsone","rituximab","intravenous immunoglobulin","ciclosporin","azathioprine","mycophenolate mofetil"],
   "aliases": [
     "EBA",
     "acquired epidermolysis bullosa",
@@ -107,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of epidermolysis bullosa acquisita."
+    },
+    {
+      "id": "epidermolysis_bullosa_acquisita-epidermolysis-bullosa-acquisita-eba-junctional-eb-jeb-total-management-bad-eadv-debra",
+      "title": "Epidermolysis Bullosa Acquisita (EBA) & Junctional EB (JEB) Total Management (BAD / EADV / DEBRA)",
+      "page": "/kb/pathways/epidermolysis-bullosa-acquisita-eba-junctional-eb-jeb-total-management-bad-eadv-debra.html"
     }
   ],
   "tables": [
@@ -154,11 +160,6 @@
       "id": "c1",
       "label": "Rook's Textbook of Dermatology / Fitzpatrick's Dermatology",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 54-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -658,6 +659,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "epidermolysis-bullosa-acquisita-fig1",
+      "type": "image",
+      "title": "EBA: Clinical & Diagnosis",
+      "src": "v1/kb/media/epidermolysis-bullosa-acquisita-fig1.webp",
+      "alt": "Composite image showing EBA clinical features (blisters, scarring, milia, nail dystrophy) and salt-split skin immunofluorescence with IgG on dermal floor.",
+      "caption": "Clinical features and diagnostic salt-split skin immunofluorescence in Epidermolysis bullosa acquisita. Illustration: StewardMD original.",
+      "ar": 1.8349
     }
   ]
 }

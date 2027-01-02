@@ -1,6 +1,7 @@
 {
   "id": "PYODERMA_GANGRENOSUM",
   "name": "Pyoderma gangrenosum",
+  "hyTerms": ["neutrophilic dermatosis","pathergy","inflammatory bowel disease","violaceous, undermined, overhanging border","rheumatoid arthritis","hematologic malignancy","paraproteinemia","pretibial region","peristomal skin","Debridement","skin grafting","cribriform","corticosteroids","ciclosporin","TNF-alpha inhibitors","infliximab","adalimumab","tacrolimus","calcineurin inhibitor","Necrotizing fasciitis","Vasculitic ulcer","Calciphylaxis","Serum protein electrophoresis","immunofixation","Skin biopsy","sterile abscess-like tissue destruction","Ankle-brachial index","myelodysplastic disease","myeloproliferative disorder"],
   "system": "Dermatology",
   "class": "non_infective",
   "chapter": null,
@@ -18,7 +19,7 @@
   "harrison": {
     "clinicalPearls": [
       "Starts as a tender pustule or nodule that rapidly breaks down into an ulcer with a violaceous, undermined, overhanging border",
-      "Classic feature is pathergy — new or worsening ulceration at sites of minor trauma, injection, or surgical incision",
+      "Classic feature is pathergy: new or worsening ulceration at sites of minor trauma, injection, or surgical incision",
       "About half of cases are associated with an underlying systemic disease, most commonly inflammatory bowel disease, rheumatoid arthritis, or a hematologic malignancy/paraproteinemia",
       "Diagnosis is one of exclusion; there is no single confirmatory laboratory or histologic test",
       "Ulcer base often shows purulent, necrotic tissue with a boggy, undermined edge rather than a clean granulating base",
@@ -49,17 +50,17 @@
       "Ulcerated cutaneous malignancy"
     ],
     "additionalInvestigations": [
-      "Skin biopsy with histology and tissue culture — helps exclude infection and vasculitis, though PG findings are nonspecific",
-      "Tissue and blood cultures — to rule out an infectious ulcer before immunosuppression is started",
-      "Complete blood count with differential and peripheral smear — screens for underlying myeloproliferative or myelodysplastic disease",
-      "Serum protein electrophoresis/immunofixation — evaluates for paraproteinemia associated with PG",
-      "Colonoscopy or evaluation for inflammatory bowel disease — assesses for a common associated condition",
-      "ANCA, rheumatoid factor, and autoimmune serologies — helps exclude vasculitis and screens for associated rheumatologic disease",
-      "Ankle-brachial index or vascular studies — excludes arterial/venous insufficiency contributing to ulceration",
+      "Skin biopsy with histology and tissue culture: helps exclude infection and vasculitis, though PG findings are nonspecific",
+      "Tissue and blood cultures: to rule out an infectious ulcer before immunosuppression is started",
+      "Complete blood count with differential and peripheral smear: screens for underlying myeloproliferative or myelodysplastic disease",
+      "Serum protein electrophoresis/immunofixation: evaluates for paraproteinemia associated with PG",
+      "Colonoscopy or evaluation for inflammatory bowel disease: assesses for a common associated condition",
+      "ANCA, rheumatoid factor, and autoimmune serologies: helps exclude vasculitis and screens for associated rheumatologic disease",
+      "Ankle-brachial index or vascular studies: excludes arterial/venous insufficiency contributing to ulceration",
       "Coagulation/hypercoagulability workup if calciphylaxis or thrombotic ulcer is a concern"
     ],
     "redFlags": [
-      "Rapidly expanding ulcer with systemic toxicity — reconsider necrotizing infection and seek urgent surgical/infectious disease input",
+      "Rapidly expanding ulcer with systemic toxicity: reconsider necrotizing infection and seek urgent surgical/infectious disease input",
       "Worsening of the ulcer after debridement or grafting, consistent with pathergy, warrants stopping surgical intervention and escalating immunosuppression",
       "New PG lesions in a patient with known IBD may signal a disease flare requiring gastroenterology involvement",
       "Unexplained cytopenias or monoclonal gammopathy alongside PG should prompt hematologic evaluation for underlying malignancy",
@@ -73,13 +74,14 @@
     ],
     "prognosis": "Course is variable and often relapsing, particularly when an underlying systemic disease remains active; lesions can heal with characteristic cribriform (atrophic, often hyperpigmented) scarring. Prompt recognition, avoidance of unnecessary surgical intervention, and treatment of any associated systemic condition improve outcomes.",
     "references": [
-      "Harrison's Principles of Internal Medicine, 22e — Chapter on Cutaneous Manifestations of Internal Disease / Neutrophilic Dermatoses"
+      "Harrison's Principles of Internal Medicine, 22e, Chapter on Cutaneous Manifestations of Internal Disease / Neutrophilic Dermatoses",
+      "Ormerod AD, et al. Comparison of the two most commonly used treatments for pyoderma gangrenosum: results of the STOP GAP randomised controlled trial. BMJ 2015;350:h2958"
     ],
     "crossLinks": [
       "inflammatory_bowel_disease"
     ],
     "management": [
-      "Induce remission with systemic immunosuppression, using high-potency corticosteroids as first line and ciclosporin as an alternative or steroid-sparing agent",
+      "Induce remission with systemic immunosuppression, using oral prednisolone or ciclosporin, which healed ulcers equally (47% at 6 months) in the STOP GAP trial, so the choice rests on side effects and comorbidities",
       "Escalate refractory or inflammatory-bowel-disease-associated disease to TNF-alpha inhibitors such as infliximab or adalimumab",
       "Treat localised disease with potent topical or intralesional corticosteroids or a topical calcineurin inhibitor such as tacrolimus",
       "Provide meticulous moist wound care with non-adherent dressings and adequate analgesia, avoiding aggressive surgical debridement or unnecessary grafting because of pathergy",
@@ -111,7 +113,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: Induce remission with systemic immunosuppression, using high-potency corticosteroids as first line and ciclosporin as an alternative or steroid-sparing agent"
+          "action": "Targeted management: Induce remission with systemic immunosuppression, using oral prednisolone or ciclosporin, which healed ulcers equally (47% at 6 months) in the STOP GAP trial, so the choice rests on side effects and comorbidities"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -119,6 +121,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of pyoderma gangrenosum."
+    },
+    {
+      "id": "PYODERMA_GANGRENOSUM-pyoderma-gangrenosum-total-management-paracelsus-delphi-bad",
+      "title": "Pyoderma Gangrenosum Total Management (PARACELSUS / Delphi / BAD)",
+      "page": "/kb/pathways/pyoderma-gangrenosum-total-management-paracelsus-delphi-bad.html"
     }
   ],
   "tables": [
@@ -148,7 +155,7 @@
         ],
         [
           "Management Strategy",
-          "Induce remission with systemic immunosuppression, using high-potency corticosteroids as first line and ciclosporin as an",
+          "Induce remission with oral prednisolone or ciclosporin, which healed ulcers equally in the STOP GAP trial",
           "Core treatment modality"
         ],
         [
@@ -472,7 +479,7 @@
           "cite": "c2"
         }
       ],
-      "footnote": "Doses were not stated in the source opened. Antibiotics such as flucloxacillin help only with secondary infection."
+      "footnote": "Doses were not stated in the reference opened. Antibiotics such as flucloxacillin help only with secondary infection."
     }
   ],
   "flowcharts": [
@@ -633,10 +640,10 @@
     {
       "id": "pyoderma-gangrenosum-fig1",
       "type": "image",
-      "title": "Pyoderma Gangrenosum Ulcer",
+      "title": "Leg ulcer",
       "src": "v1/kb/media/pyoderma-gangrenosum-fig1.webp",
-      "alt": "Clinical image of a pyoderma gangrenosum ulcer on the lower leg, showing a violaceous, undermined, overhanging border and a purulent, necrotic base.",
-      "caption": "Classic pyoderma gangrenosum ulcer with violaceous, undermined border on the pretibial region. Image: Crohnie, CC0/PD, Wikimedia Commons.",
+      "alt": "Clinical photograph of a lower leg showing a large, irregular ulcer with a central necrotic base, purulent exudate, and erythematous, undermined borders.",
+      "caption": "Clinical photograph of a lower leg ulcer with necrotic base and undermined borders. Image: Crohnie, CC0/PD, Wikimedia Commons.",
       "ar": 1.3333
     }
   ]

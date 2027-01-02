@@ -69,12 +69,36 @@ const AASA = {
   applinks: {
     apps: [],
     details: [
-      { appID: "5QY4LUKX23.in.stewardmd.app", paths: ["/", "/i/*"] },
-      { appIDs: ["5QY4LUKX23.in.stewardmd.app"],
-        components: [{ "?": { icujoin: "?*" }, comment: "ICU/Ward unit invite link" }] }
+      {
+        appIDs: ["5QY4LUKX23.in.stewardmd.app"],
+        components: [
+          { "/": "/i/*", comment: "Short invite links" },
+          { "/": "/add/*", comment: "Colleague add links" },
+          { "?": { icujoin: "?*" }, comment: "ICU/Ward unit invite link" },
+          { "/": "/", exclude: true, comment: "Root always opens marketing site in browser" }
+        ]
+      }
     ]
   }
 };
+
+// Self-unregistering kill-switch service worker served to browsers on stewardmd.in so any phone
+// with a previously cached app shell or old SW flushes caches, unregisters itself, and reloads to /.
+const SW_KILL_JS = [
+  "self.addEventListener('install', function () { self.skipWaiting(); });",
+  "self.addEventListener('activate', function (e) {",
+  "  e.waitUntil((async function () {",
+  "    try { var ks = await caches.keys(); await Promise.all(ks.map(function (k) { return caches.delete(k); })); } catch (err) {}",
+  "    try { await self.registration.unregister(); } catch (err) {}",
+  "    try {",
+  "      var cs = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });",
+  "      for (var i = 0; i < cs.length; i++) {",
+  "        try { if (cs[i].navigate) await cs[i].navigate('/'); } catch (err) {}",
+  "      }",
+  "    } catch (err) {}",
+  "  })());",
+  "});"
+].join("\n");
 // Android App Links + credential association. sha256_cert_fingerprints lists EVERY signing cert that
 // ships the installed app: [0] = local DEBUG keystore (Pixel 9 adb builds), [1] = the Google Play
 // "App signing key" SHA-256 (Play Console → Test and release → Setup → App signing) — Play re-signs
@@ -89,16 +113,53 @@ const ASSETLINKS = [
       ] } }
 ];
 
+const ADMIN_SIGNIN_HTML = `<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>StewardMD</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#000;color:#fff;font-family:Helvetica,Inter,system-ui,sans-serif}main{text-align:center;padding:24px}h1{font-size:28px;margin:0 0 20px}button{background:#0f766e;color:#fff;border:0;border-radius:999px;padding:14px 26px;font-size:16px;cursor:pointer}#m{color:#fca5a5;min-height:20px;font-size:14px}</style></head>
+<body><main><h1>StewardMD</h1><button id="b">Sign in with Google</button><p id="m"></p></main>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"><\/script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"><\/script>
+<script>firebase.initializeApp({apiKey:"AIzaSyCaqxRQfMtq95j0J_vLj7EF4sxrN0FhO0I",authDomain:"stewardmd-498ec.firebaseapp.com",projectId:"stewardmd-498ec",storageBucket:"stewardmd-498ec.firebasestorage.app",messagingSenderId:"911280405587",appId:"1:911280405587:web:d09038e15e98d69dc79aa6"});var auth=firebase.auth();
+function go(u){if(!u)return;u.getIdToken().then(function(t){return fetch("/api/admin-session",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({idToken:t})});}).then(function(r){if(r.ok)location.reload();else{document.getElementById("m").textContent="This account does not have access.";auth.signOut();}}).catch(function(){document.getElementById("m").textContent="Sign-in failed. Try again.";});}
+auth.onAuthStateChanged(go);
+document.getElementById("b").onclick=function(){auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).then(function(c){go(c.user);}).catch(function(){document.getElementById("m").textContent="Sign-in failed. Try again.";});};
+<\/script></body></html>`;
+
 export async function onRequest(context) {
   const { request, env, next } = context;
   const url = new URL(request.url);
 
   // App-association files — public, uncached-by-gate, application/json. Must resolve before the gate.
   if (url.pathname === "/.well-known/apple-app-site-association") {
-    return new Response(JSON.stringify(AASA), { headers: { "content-type": "application/json", "cache-control": "public, max-age=3600" } });
+    return new Response(JSON.stringify(AASA), { headers: { "content-type": "application/json", "cache-control": "public, max-age=300" } });
   }
   if (url.pathname === "/.well-known/assetlinks.json") {
-    return new Response(JSON.stringify(ASSETLINKS), { headers: { "content-type": "application/json", "cache-control": "public, max-age=3600" } });
+    return new Response(JSON.stringify(ASSETLINKS), { headers: { "content-type": "application/json", "cache-control": "public, max-age=300" } });
+  }
+  if (url.pathname === "/.well-known/security.txt") {
+    return new Response(
+      "Contact: mailto:support@stewardmd.in\nExpires: 2027-12-21T00:00:00.000Z\nPreferred-Languages: en\nCanonical: https://stewardmd.in/.well-known/security.txt\n",
+      { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=3600" } }
+    );
+  }
+  if (url.pathname.startsWith("/.well-known/")) {
+    return new Response("Not found", { status: 404, headers: { "content-type": "text/plain", "cache-control": "no-store" } });
+  }
+
+  // Kill-switch for any previously cached web-app service worker on phones/browsers.
+  // Clears all Cache Storage entries, unregisters itself, and navigates open tabs to /.
+  if (/^\/(sw|service-worker|wardsynq-sw|firebase-messaging-sw)\.js$/i.test(url.pathname)) {
+    return new Response(SW_KILL_JS, {
+      status: 200,
+      headers: {
+        "content-type": "application/javascript; charset=utf-8",
+        "cache-control": "no-store, no-cache, must-revalidate, max-age=0",
+        "pragma": "no-cache",
+        "expires": "0",
+        "service-worker-allowed": "/",
+        "clear-site-data": "\"cache\""
+      }
+    });
   }
 
   // Internal source / docs / native-project files must NEVER be publicly served — Pages serves the
@@ -156,6 +217,52 @@ export async function onRequest(context) {
   const host = url.hostname.toLowerCase();
   const isPreviewHost = /\.stewardmd\.pages\.dev$/.test(host) && host !== "stewardmd.pages.dev";
 
+  // Public reference teaser pages (/ref/calculators/<id>, /ref/drugs/<slug>, /ref/antibiogram/<state>).
+  // Default OFF (404). Enabled only when env.SEO_PAGES_ON === "1", and restricted to the three
+  // narrow item prefixes so no directory listing or app asset can be scraped.
+  if (url.pathname === "/ref" || url.pathname.startsWith("/ref/")) {
+    const seoOn = String((env && env.SEO_PAGES_ON) || "") === "1";
+    const isReadMethod = request.method === "GET" || request.method === "HEAD";
+    const allowedRef = seoOn && isReadMethod && /^\/ref\/(?:calculators|drugs|antibiogram)\/[a-z0-9][a-z0-9_-]*\/?$/.test(url.pathname);
+    if (!allowedRef) {
+      return new Response("Not found", { status: 404, headers: { "content-type": "text/plain", "cache-control": "no-store" } });
+    }
+    const res = await next();
+    if (isPreviewHost && res) {
+      const h = new Headers(res.headers);
+      h.set("x-robots-tag", "noindex, nofollow");
+      return new Response(res.body, { status: res.status, statusText: res.statusText, headers: h });
+    }
+    return res;
+  }
+
+
+  // ADMIN SERVER GATE (owner 2026-12-27): no /admin/* file — shell, JS, CSS — is
+  // served until the server verifies an owner session cookie (set by
+  // /api/admin-session after ownerOK). Signed-out visitors get only a bare
+  // sign-in page: no sidebar, no control names, no admin code.
+  if (url.pathname === "/admin" || url.pathname.startsWith("/admin/")) {
+    const { ownerOK } = await import("./_adminauth.js");
+    const cookieTok = readCookie(request.headers.get("Cookie"), "smd_admin");
+    let ok = false;
+    if (cookieTok) {
+      const probe = new Request(request.url, { headers: { Authorization: "Bearer " + cookieTok } });
+      ok = await ownerOK(probe, env).catch(() => false);
+    }
+    if (ok) {
+      const res = await next();
+      const h = new Headers(res.headers);
+      h.set("cache-control", "no-store");
+      h.set("x-robots-tag", "noindex, nofollow");
+      return new Response(res.body, { status: res.status, statusText: res.statusText, headers: h });
+    }
+    const isPage = request.method === "GET" && (url.pathname === "/admin" || url.pathname === "/admin/" || /\.html$/.test(url.pathname));
+    if (isPage) {
+      return new Response(ADMIN_SIGNIN_HTML, { status: 401, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex, nofollow" } });
+    }
+    return new Response("Not found", { status: 404, headers: { "content-type": "text/plain", "cache-control": "no-store" } });
+  }
+
   const secretPath = ((env && env.SITE_ACCESS_PATH) || DEFAULT_SECRET_PATH).replace(/^\/+|\/+$/g, "");
   const token = await tokenFor(secretPath);
 
@@ -205,9 +312,17 @@ export async function onRequest(context) {
   //     the code is an opaque 80-bit handle, the record is PHI-FREE BY CONSTRUCTION (functions/
   //     _rx_store.js never writes a patient field and functions/_rx_public.js decides what may be
   //     said), it is rate-limited per IP, it runs no script at all, and it is served noindex.
-  if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/admin") ||
+  if (url.pathname.startsWith("/api/") ||
+      // /c/<slug> is the clinic's public page (functions/c/[slug].js): login-free by design, it shows
+      // only what the admin typed for that page. It must work on stewardmd.in and wardsynq.com alike;
+      // both are served by this same Pages project, so this one allow covers both hosts.
+      url.pathname.startsWith("/c/") ||
       url.pathname.startsWith("/vendor/") || url.pathname.startsWith("/followcare") ||
       url.pathname.startsWith("/pglog/v/") ||
+      // /add/<StewardMD ID>: the colleague invite link (functions/add/[id].js). Opens the app through
+      // the Universal/App Link; without the app it is a script-free store page. Carries only the
+      // inviting doctor's own ID, no patient data.
+      url.pathname.startsWith("/add/") ||
       url.pathname === "/verify" || url.pathname.startsWith("/verify/") ||
       url.pathname === "/atlas.js" || url.pathname === "/atlas.css" ||
       // The check-in sheet the STAFF OPD CONSOLE loads. "opd" is already a PUBLIC_PAGE below, but
@@ -251,6 +366,8 @@ export async function onRequest(context) {
       url.pathname === "/smd-num.js" ||
       url.pathname === "/opd-dashboard.js" ||
       url.pathname === "/opd-dashboard.css" ||
+      // iPad layouts for the OPD console (2026-11-04, vault/plans/iPad-Standards.md): layout only, no words, no PHI.
+      url.pathname === "/ipad-hospital.css" ||
       url.pathname === "/ward-labels.js" ||
       // The in-app DICOM viewer engine ward.js loads on first "View images" (no words, no PHI: parse, decode, draw).
       url.pathname === "/ward-dicom-viewer.js" ||
@@ -261,7 +378,14 @@ export async function onRequest(context) {
       // literal text instead of an icon on every one of those pages.
       /^\/assets\/fonts\/[\w.-]+\.(woff2?|ttf|otf)$/i.test(url.pathname) ||
       url.pathname.startsWith("/atlas/")) {
-    return next();
+    const res = await next();
+    if (url.pathname.startsWith("/api/") && (res.headers.get("content-type") || "").toLowerCase().includes("text/html")) {
+      return new Response(JSON.stringify({ error: "not_found" }), {
+        status: 404,
+        headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
+      });
+    }
+    return res;
   }
 
   // Legal / support pages are PUBLIC even while the app is private — App Store & Play Store review
@@ -329,8 +453,11 @@ export async function onRequest(context) {
   if (marketing && marketing.ok) {
     const h = new Headers(marketing.headers);
     h.set("content-type", "text/html; charset=utf-8");
-    h.set("cache-control", "public, max-age=300");
+    h.set("cache-control", "no-store, no-cache, must-revalidate, max-age=0");
+    h.set("pragma", "no-cache");
+    h.set("expires", "0");
     h.set("x-robots-tag", isPreviewHost ? "noindex, nofollow" : "index, follow, max-image-preview:large");
+    h.delete("access-control-allow-origin");
     return new Response(marketing.body, { status: 200, headers: h });
   }
   // Fallback only if the marketing page is somehow unavailable.

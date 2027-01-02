@@ -1,6 +1,7 @@
 {
   "id": "atrioventricular_nodal_reentrant_tachycardia",
   "name": "atrioventricular nodal reentrant tachycardia",
+  "hyTerms": ["paroxysmal supraventricular tachycardia","dual atrioventricular nodal physiology","dual AV nodal physiology","slow pathway","fast pathway","slow-fast","reentrant circuit","atrial premature beat","perinodal atrial tissue","retrograde P wave","pseudo-r' in V1","pseudo-S in the inferior leads","long RP interval","frog sign","cannon A waves","neck-pounding sensation","Vagal manoeuvres","adenosine","verapamil","synchronised cardioversion","AH interval","coronary sinus os","slow-pathway catheter ablation","accessory pathway","PJRT"],
   "aliases": [
     "AVNRT",
     "AV nodal reentry tachycardia"
@@ -57,7 +58,8 @@
     "references": [
       "Braunwald's Heart Disease: A Textbook of Cardiovascular Medicine",
       "ESC Guidelines for the management of patients with supraventricular tachycardia",
-      "Zipes Cardiac Electrophysiology: From Cell to Bedside"
+      "Zipes Cardiac Electrophysiology: From Cell to Bedside",
+      "FDA approval of etripamil nasal spray for episodes of paroxysmal supraventricular tachycardia (Dec 2025); RAPID trial, Lancet 2023;402:118-128"
     ],
     "crossLinks": [],
     "management": [
@@ -66,6 +68,7 @@
       "Offer chronic pharmacological prophylaxis with atrioventricular nodal agents such as beta-blockers or non-dihydropyridine calcium channel blockers for recurrent episodes",
       "Offer slow-pathway catheter ablation as the durable curative treatment for troublesome or recurrent AVNRT",
       "Teach patients self-administered vagal manoeuvres and reassure them of the benign nature of the arrhythmia",
+      "For selected adults with recurrent, haemodynamically tolerated episodes, self-administered intranasal etripamil (70 mg, with a second dose after 10 minutes if needed, taken while seated) is an FDA-approved option (Dec 2025) to terminate an episode outside hospital",
       "Screen for precipitants such as thyroid dysfunction and anaemia"
     ]
   },
@@ -107,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of atrioventricular nodal reentrant tachycardia."
+    },
+    {
+      "id": "atrioventricular_nodal_reentrant_tachycardia-atrioventricular-nodal-re-entrant-tachycardia-total-management-esc-acc-aha",
+      "title": "Atrioventricular Nodal Re-entrant Tachycardia Total Management (ESC / ACC / AHA)",
+      "page": "/kb/pathways/atrioventricular-nodal-re-entrant-tachycardia-total-management-esc-acc-aha.html"
     }
   ],
   "tables": [
@@ -466,6 +474,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "atrioventricular-nodal-reentrant-tachycardia-fig1",
+      "type": "image",
+      "title": "Typical AVNRT ECG Findings",
+      "src": "v1/kb/media/atrioventricular-nodal-reentrant-tachycardia-fig1.webp",
+      "alt": "Twelve lead ECG of regular narrow complex tachycardia labeled pseudo r prime in V1 and pseudo S waves in II III aVF with sinus rhythm inset.",
+      "caption": "Twelve lead ECG showing typical slow fast AVNRT with pseudo waves. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

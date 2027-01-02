@@ -1,6 +1,7 @@
 {
   "id": "hereditary_pancreatitis",
   "name": "Hereditary pancreatitis",
+  "hyTerms": ["PRSS1","cationic trypsinogen","premature intrapancreatic trypsin activation","SPINK1","pancreatic secretory trypsin inhibitor","CFTR","ductal bicarbonate and fluid secretion","exocrine insufficiency","steatorrhoea","diabetes mellitus","pancreatic adenocarcinoma","Serum amylase and lipase","magnetic resonance cholangiopancreatography","Endoscopic ultrasound","Faecal elastase","HbA1c","pancreatogenic diabetes","pancreatic enzyme replacement therapy","fat-soluble vitamin supplementation","total pancreatectomy with islet autotransplantation","smoking cessation and alcohol abstinence","pancreas divisum","Hypertriglyceridaemia-induced pancreatitis","Autoimmune pancreatitis"],
   "aliases": [
     "PRSS1",
     "cationic trypsinogen mutation",
@@ -111,6 +112,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of hereditary pancreatitis."
+    },
+    {
+      "id": "hereditary_pancreatitis-hereditary-pancreatitis-total-management-acg-hapaneu-caps",
+      "title": "Hereditary Pancreatitis Total Management (ACG / HaPanEU / CAPS)",
+      "page": "/kb/pathways/hereditary-pancreatitis-total-management-acg-hapaneu-caps.html"
     }
   ],
   "tables": [
@@ -451,6 +457,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "hereditary-pancreatitis-fig1",
+      "type": "image",
+      "title": "Hereditary Pancreatitis Pathophysiology",
+      "src": "v1/kb/media/hereditary-pancreatitis-fig1.webp",
+      "alt": "Medical illustration of acinar premature trypsin activation alongside gross pancreas pathology showing pancreatic ductal dilation, intraductal calculi, and parenchymal fibrosis.",
+      "caption": "Diagram showing acinar trypsin activation, pancreatic duct dilation, calculi, and fibrosis. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

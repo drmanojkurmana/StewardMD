@@ -1,6 +1,7 @@
 {
   "id": "toxic_multinodular_goiter",
   "name": "Toxic multinodular goitre",
+  "hyTerms": ["long-standing multinodular goitre","activating TSH-receptor mutations","suppresses pituitary TSH","apathetic","atrial fibrillation","suppressed TSH","TSH-receptor antibodies","patchy uptake with multiple hot areas","suppressed internodular tissue","diffuse uptake of Graves disease","retrosternal goitre","compressive symptoms","positional airway narrowing","iodinated contrast","amiodarone","Thyroid storm","carbimazole","Beta-blockade","total or near-total thyroidectomy","radioactive iodine","thromboembolic risk","heart failure"],
   "aliases": [
     "toxic multinodular goiter",
     "Plummer disease",
@@ -55,12 +56,13 @@
     ],
     "references": [
       "Williams Textbook of Endocrinology",
-      "WHO Classification of Endocrine and Neuroendocrine Tumours"
+      "WHO Classification of Endocrine and Neuroendocrine Tumours",
+      "MHRA Drug Safety Update: carbimazole, increased risk of congenital malformations; strengthened advice on contraception, 18 Feb 2019"
     ],
     "crossLinks": [],
     "management": [
       "Definitive treatment with radioactive iodine, or total or near-total thyroidectomy which is preferred for large, retrosternal, or compressive goitres",
-      "Render the patient euthyroid before definitive therapy with an antithyroid drug such as carbimazole",
+      "Render the patient euthyroid before definitive therapy with an antithyroid drug such as carbimazole; carbimazole can cause malformations if taken in early pregnancy, so women who could become pregnant need effective contraception, and every patient should report sore throat or fever at once for a neutrophil count because of agranulocytosis",
       "Beta-blockade to control adrenergic symptoms and to rate-control associated atrial fibrillation",
       "Assess for anticoagulation in thyrotoxic atrial fibrillation to reduce thromboembolic risk",
       "Avoid iodinated contrast and amiodarone, which can precipitate thyrotoxicosis",
@@ -106,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of toxic multinodular goitre."
+    },
+    {
+      "id": "toxic_multinodular_goiter-toxic-multinodular-goitre-toxic-thyroid-adenoma-total-management-ata-eta-its",
+      "title": "Toxic Multinodular Goitre & Toxic Thyroid Adenoma Total Management (ATA / ETA / ITS)",
+      "page": "/kb/pathways/toxic-multinodular-goitre-toxic-thyroid-adenoma-total-management-ata-eta-its.html"
     }
   ],
   "tables": [
@@ -475,6 +482,17 @@
           "cite": "c1"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "toxic-multinodular-goiter-fig1",
+      "type": "image",
+      "title": "Toxic Multinodular Goitre Scan",
+      "src": "v1/kb/media/toxic-multinodular-goiter-fig1.webp",
+      "alt": "Thyroid scintigraphy with multiple intense focal hot nodules in enlarged gland, suppressed extranodular tissue, normal scan inset.",
+      "caption": "Thyroid scintigraphy shows multiple hot autonomous nodules bilaterally. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

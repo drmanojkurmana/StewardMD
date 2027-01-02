@@ -1,6 +1,7 @@
 {
   "id": "shock_haemodynamic_long_case",
   "name": "Shock Haemodynamic Long Case",
+  "hyTerms": ["Mottled oliguric confusion","warm distributive","cold cardiogenic","obstructive distended","hypovolaemic dry","bedside echo","IVC","ScvO2","noradrenaline-first pressors","dobutamine for low output","ratio blood for bleeders","Cold-warm lactate MAP","Leg-raise fluids","blood-ratio","Lactate gases with cultures","Troponin echo with IVC scans","Haemoglobin cortisol with urine outputs"],
   "aliases": [
     "Cold-warm lactate ScvO2 MAP",
     "Noradrenaline vasoplegia dobutamine cardiogenic",
@@ -34,6 +35,31 @@
       "Lactate gases with cultures",
       "Troponin echo with IVC scans",
       "Haemoglobin cortisol with urine outputs"
+    ],
+    "management": [
+      "Classify by examination, lactate and bedside ultrasound: hypovolaemic, distributive, cardiogenic or obstructive",
+      "Septic shock: balanced crystalloid, noradrenaline to MAP about 65, add vasopressin and hydrocortisone as doses rise",
+      "Haemorrhage: control bleeding, balanced transfusion of red cells, plasma and platelets, tranexamic acid within 3 hours of trauma, permissive hypotension until bleeding is controlled",
+      "Cardiogenic: stage with SCAI, revascularise culprit vessel in MI, noradrenaline and dobutamine; consider mechanical support in selected patients",
+      "Obstructive: thrombolyse massive PE, drain tamponade, decompress tension pneumothorax",
+      "Anaphylaxis: IM adrenaline 0.5 mg repeated every 5 minutes, then IV adrenaline infusion if refractory",
+      "Use passive leg raise or pulse pressure variation before giving more fluid"
+    ],
+    "references": [
+      "Surviving Sepsis Campaign Guidelines 2026",
+      "2022 SCAI shock classification update",
+      "European guideline on management of major bleeding after trauma, 6th edition (2023)"
     ]
-  }
+  },
+  "figures": [
+    {
+      "id": "shock-haemodynamic-long-case-fig1",
+      "type": "image",
+      "title": "Shock Hemodynamic Management",
+      "src": "v1/kb/media/shock-haemodynamic-long-case-fig1.webp",
+      "alt": "Diagram comparing cold and warm shock states, showing MAP, ScvO2, and interventions like noradrenaline, dobutamine, fluids, and passive leg raise.",
+      "caption": "Key hemodynamic profiles, monitoring, and interventions in shock management. Illustration: StewardMD original.",
+      "ar": 1.8349
+    }
+  ]
 }

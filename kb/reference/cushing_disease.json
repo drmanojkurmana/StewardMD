@@ -1,6 +1,7 @@
 {
   "id": "cushing_disease",
   "name": "Cushing disease",
+  "hyTerms": ["corticotroph adenoma","anterior pituitary","cortisol negative feedback","bilateral adrenocortical hyperplasia","central fat redistribution","insulin resistance","immune suppression","high-dose dexamethasone suppression","hypercortisolism","endogenous Cushing syndrome","central obesity","rounded plethoric face","dorsocervical and supraclavicular fat pads","wide purple striae","proximal myopathy","skin thinning","osteoporosis","ACTH-dependent","late-night salivary cortisol","24-hour urinary free cortisol","low-dose dexamethasone","CRH stimulation","inferior petrosal sinus sampling","pituitary MRI","hypokalaemia","Venous thromboembolism","pseudo-Cushing states","thromboprophylaxis","Plasma ACTH","Ectopic ACTH-secreting tumours","Adrenal adenoma or carcinoma","ACTH-independent Cushing","Transsphenoidal selective adenomectomy","steroidogenesis inhibitors","metyrapone","ketoconazole","osilodrostat","pasireotide","cabergoline","Bilateral adrenalectomy"],
   "aliases": [
     "ACTH-dependent pituitary Cushing",
     "pituitary-dependent hypercortisolism",
@@ -58,13 +59,14 @@
     ],
     "references": [
       "Harrison's Principles of Internal Medicine, 22e",
-      "Endocrine Society guidelines"
+      "Endocrine Society guidelines",
+      "Fleseriu M, et al. Consensus on diagnosis and management of Cushing disease: a guideline update. Lancet Diabetes Endocrinol 2021;9:847"
     ],
     "crossLinks": [],
     "management": [
       "Transsphenoidal selective adenomectomy as first-line definitive treatment of the corticotroph adenoma",
       "Repeat pituitary surgery or pituitary radiotherapy for persistent or recurrent disease",
-      "Medical control of cortisol with steroidogenesis inhibitors such as metyrapone, ketoconazole or osilodrostat, and pituitary-directed pasireotide or cabergoline",
+      "Medical control of cortisol when surgery is delayed, not feasible or unsuccessful, with steroidogenesis inhibitors such as metyrapone, osilodrostat, levoketoconazole or ketoconazole, or pituitary-directed pasireotide or cabergoline",
       "Bilateral adrenalectomy for refractory disease, with lifelong glucocorticoid and mineralocorticoid replacement and monitoring for Nelson syndrome",
       "Perioperative and postoperative glucocorticoid cover and treatment of the resulting secondary adrenal insufficiency",
       "Manage complications including hypertension, diabetes and osteoporosis, with venous thromboprophylaxis for the raised thrombotic risk",
@@ -109,6 +111,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of cushing disease."
+    },
+    {
+      "id": "cushing_disease-cushing-syndrome-cushing-disease-total-management-pituitary-society-2021-endocrine-society",
+      "title": "Cushing Syndrome & Cushing Disease Total Management (Pituitary Society 2021 / Endocrine Society)",
+      "page": "/kb/pathways/cushing-syndrome-cushing-disease-total-management-pituitary-society-2021-endocrine-society.html"
     }
   ],
   "tables": [
@@ -458,6 +465,26 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "cushing-disease-fig1",
+      "type": "image",
+      "title": "Cushing Disease Overview",
+      "src": "v1/kb/media/cushing-disease-fig1.webp",
+      "alt": "HPA axis diagram with pituitary adenoma, patient figure with central obesity and striae, drug boxes.",
+      "caption": "Brain adrenal diagram and patient figure showing Cushing features. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "cushing-disease-fig2",
+      "type": "image",
+      "title": "Cushing Disease Pituitary MRI",
+      "src": "v1/kb/media/cushing-disease-fig2.webp",
+      "alt": "Coronal pituitary MRI showing small hypoenhancing lesion beside normal gland with deviated stalk under optic chiasm.",
+      "caption": "Coronal MRI with pituitary microadenoma and deviated stalk. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

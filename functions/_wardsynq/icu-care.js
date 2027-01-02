@@ -12,7 +12,8 @@
  * the reason. A SOFA component with no data is "not scored" and the total says it is partial. A gas
  * with no pCO2 is "not interpretable", never read as normal.
  *
- * ADVISORY. The sepsis screen prompts a human; it starts nothing and pages nobody. The Code Sepsis
+ * ADVISORY. The sepsis screen prompts a human and starts nothing; a positive one is sent to the clinicians
+ * on duty by deterioration-alerts.js, through the critical-result loop. The Code Sepsis
  * bundle is started by a clinician through migrate-resus.js, exactly as on the ED chart.
  *
  * APPEND-ONLY. Every entry is its own IcuRecord, versioned like everything else in the store. A
@@ -481,6 +482,18 @@ function latestObs(observations, code, { withinMs, nowMs } = {}) {
   return rows[0] ? { value: rows[0].value, unit: rows[0].unit || null, at: obsTime(rows[0]) } : null;
 }
 
+/** PURE. Lactate: the worst of the latest gas and the latest laboratory value in the last 4 hours, as
+ * icu.js recompute() takes the worst across sources so a stale normal cannot mask a high one. */
+function worstLactate(observations, abgs, nowMs) {
+  const cands = [];
+  const gas = (abgs || []).filter((a) => a && a.lactate != null && nowMs - Date.parse(a.at) <= FRESHNESS_MS && Date.parse(a.at) <= nowMs)
+    .sort((a, b) => Date.parse(b.at) - Date.parse(a.at))[0];
+  if (gas) cands.push({ value: gas.lactate, at: gas.at, from: "blood gas" });
+  const lab = latestObs(observations, LACTATE_CODE, { withinMs: FRESHNESS_MS, nowMs });
+  if (lab && typeof lab.value === "number" && str(lab.unit).toLowerCase() === "mmol/l") cands.push({ ...lab, from: "laboratory" });
+  return cands.sort((a, b) => b.value - a.value)[0] || null;
+}
+
 /** Everything the ICU cards show, from the record. ctx: { migration, patientId, now?, actorDeps, recordDeps } */
 async function icuChart(request, env, ctx) {
   const mig = ctx.migration;
@@ -559,14 +572,7 @@ async function icuChart(request, env, ctx) {
     abg: latestArterial, vent: vents[0] || null, map, pressors,
   });
 
-  // Lactate: the worst of the latest gas and the latest laboratory value in the last 4 hours, as
-  // icu.js recompute() takes the worst across sources so a stale normal cannot mask a high one.
-  const lacCands = [];
-  const gasLac = abgs.find((a) => a.lactate != null && nowMs - Date.parse(a.at) <= FRESHNESS_MS && Date.parse(a.at) <= nowMs);
-  if (gasLac) lacCands.push({ value: gasLac.lactate, at: gasLac.at, from: "blood gas" });
-  const labLac = latestObs(observations, LACTATE_CODE, { withinMs: FRESHNESS_MS, nowMs });
-  if (labLac && typeof labLac.value === "number" && str(labLac.unit).toLowerCase() === "mmol/l") lacCands.push({ ...labLac, from: "laboratory" });
-  const lactate = lacCands.sort((a, b) => b.value - a.value)[0] || null;
+  const lactate = worstLactate(observations, abgs, nowMs);
 
   const sepsis = sepsisScreen({ observations, patient, lactate, now: nowIso });
 
@@ -585,6 +591,6 @@ async function icuChart(request, env, ctx) {
 export {
   TYPE, KINDS, ROUND_ITEMS, VENT_MODES, ADVISORY,
   fio2Fraction, abgFrom, interpretAbg, ventFrom, sedationFrom, sedationStatus, roundFrom,
-  isVasoactive, vasopressorDose, sofaPlt, sofaBili, sofaCreat, sofaGcs, sofaResp, sofaCardio, mapFrom, sofaScore, sepsisScreen,
+  isVasoactive, vasopressorDose, sofaPlt, sofaBili, sofaCreat, sofaGcs, sofaResp, sofaCardio, mapFrom, sofaScore, sepsisScreen, worstLactate,
   recordIcu, icuChart,
 };

@@ -8,6 +8,16 @@ Whisper only; consultation audio never leaves the phone.
   On by default; off via `localStorage.setItem("smd_opd_maik","off")`.
 - `smd_opd_emr` / `smd_opd_emr_write` — gate the EMR overlay and its save buttons.
 - `smd_whisper_clinical_dictation`, `smd_voice_tiers`, `smd_voice_tier` — on-device engine + tier.
+- 2026-12-16 sheet redesign (voice.js `openDialog`): one mic, a quiet language button, one main button. No Fast/Clinical,
+  no Base/Pro/Ultimate, no remove-model row, no debug line (it is in the sheet's `data-sv` and the console).
+  `smd_voice_tier_mode` ("manual" = obey `smd_voice_tier`; else automatic by device RAM, cached in
+  `smd_voice_tier_auto`); `smd_scribe_lang` (default "en"); `smd_voice_autodl="0"` stops the background download;
+  `smd_scribe_flush="1"` turns on continuous decode in the sheet (DEFAULT OFF, unproven on a device). The wait for a
+  transcript grows with the recording (`decodeWaitMs`) and never cancels it. Auto language now decodes as "auto" when it
+  falls back to the multilingual model (native-bridge `fallbackLanguage`). Layout harness: `test/run-maik-scribe-sheet-ui.mjs`.
+  Owner same day: "Give model selection option too on other side opposite to english": a quiet model button sits
+  opposite the language button (iOS only, like Settings), Automatic / Standard / Best, saved with the same keys as
+  Settings; it reads "Auto · Best" / "Auto · Standard" when automatic.
 - `smd_scribe_live` — DEFAULT ON, localStorage only. Live-draft cadence (refineEveryChunks 2 instead
   of 8, plus an idle-speech-triggered refine); OFF restores the original ~2 min cadence byte-identically.
   Cost-guarded independently via `smd_scribe_live_mingap_ms` (default 45000) — see `gatedRefine`.
@@ -42,6 +52,20 @@ Whisper only; consultation audio never leaves the phone.
   multilingual weights that is a download, not a swap. `localStorage.setItem("smd_voice_lang_probe","1")`.
 - `smd_voice_continuous` — DEFAULT OFF, needs a device. Native `flushTranscribe` transcribes without
   stopping the mic, so no audio is lost at a chunk seam. Inert on any binary built before it.
+- `smd_voice_one` — DEFAULT ON (2026-12-26), "0" = off. One model, `one-small-q8_0` (`ggml-one-small-1-q8_0.bin`, 264.5 MB), for Auto,
+  Hindi, Telugu, Tamil and Kannada, always decoded with `en`. English picked by hand keeps `small-med2` / `turbo-med2`, which hear
+  English better. A phone uses it only once the file is there (`oneModelReady`); until then every language keeps its old route.
+  Download: by the Scribe sheet, or 15 s after a consultation ends (`prepareOneModel`), only when the phone says it is on Wi-Fi. iPhones and
+  iPads never say, so there the sheet points to Settings, Voice models instead (a native Wi-Fi check needs a new build).
+  - Measured on practice recordings as INSTALLED apps run it (30 s window, 15 s pieces), words wrong, against the live models:
+    Telugu 26.4 (35.9), Hindi 18.1 (17.2), Tamil 45.6 (95), Kannada 44.9 (115), English 16.1 (11.3, so English keeps its own).
+    The sealed exam (19.7%) was run on an earlier blend, not on this file.
+  - That earlier blend wrote Tamil and Kannada in Telugu letters: test every language (`docs/takn_test.py` on the SSD) after any blend.
+  - Cutting at pauses (new builds only): `PauseCut.java` and `PauseCut.swift` must stay the same rule. A cut comes at once at a pause
+    of .72 s after 5 s of sound, else at 15 s at the longest pause, else at the quietest moment. `voice-ambient.js` asks once a
+    second (`flushAtPause`). Older builds keep the 15 s windows.
+  - Trap: the loudness limit must stay below the speech. With steady noise or talk without gaps an earlier version put it
+    above the speech and dropped the whole piece (`steady` case in `test/whisper-pause-cut.test.mjs`).
 - `smd_voice_hi_model` — DEFAULT OFF. Hindi specialist route. FAILS CLOSED: the weights are not
   published, so `native-bridge.js` carries an empty sha256 placeholder. Publish the file, record the
   real sha256 and byte size, rebuild natively, and only then turn this on.
@@ -51,6 +75,12 @@ Whisper only; consultation audio never leaves the phone.
   The same engine inside the ward round note (`ward.js`) and a discharge summary section
   (`discharge.js`). Accept-per-note, append-only, never overwrites.
 - Server: `SCRIBE_MODEL`, `SCRIBE_CAPS` (Pro-only + time caps), `SCRIBE_SEC_DAY` / `SCRIBE_SEC_WEEK`.
+- Server quota (2026-12-12, audit 01-ai P0, ships ON): Scribe refines (`opd-scribe`/`assessment`/
+  `translate`) and MaiK Ask turns (`maik-ask-next`/`maik-ask-extract`) draw on their own daily
+  counter (`u.scribe`, `_usage.js` type `"scribe"`, env `SCRIBE_DAILY` default 60 for Pro/verified,
+  `SCRIBE_DAILY_OTHER` default 15 otherwise, enforced only under `MAIK_ENFORCE_CAPS=1` like every
+  per-user cap). OCR/image extraction stays on `ocrDaily` (10). Routing: `isScribeDailyKind` in
+  `functions/_ai_usage.js`. Tests: `test/scribe-daily-quota.test.mjs`.
 
 ## Key files
 - `opd-emr.js` — Scribe UI (`oe-vc-*`), `startVoice`/`stopVoice`, `doRefine` (LLM pass), `_applyRefine`
@@ -68,8 +98,35 @@ Whisper only; consultation audio never leaves the phone.
     machine, keyed per visit — `episodeId`/`visitId`/`ticketId`/mrn fallback chain), `askScribeConsent`,
     localStorage key `smd_scribe_consent_visits`; `recordingBanner` (sticky, every tab, not just
     Assessment's orb) with its own elapsed timer (`#oeRecTimer`, ticked by the existing `tickElapsed`).
+- **Telugu text limit (2026-12-23):** whisper.cpp stops at `n_text_ctx/2 - 4` pieces per block (220), about 8 s of Telugu.
+  `scripts/raise-whisper-text-limit.py` stores 896 instead of 448 in the model file, so no engine change is needed.
+  Weights: half vasista22/whisper-telugu-small, half that model trained further on Telugu speech (CC BY 4.0 sets from
+  `astaxmjyorewa/indic-asr-ccby`: indicvoices, kathbath, respin). Realistic 15 s blocks: 56.4% to 27.6% wrong words;
+  FLEURS single sentences 38.4% to 23.4% (iPhone settings). Do not give this file a long starting word list.
+  Upload the file BEFORE shipping the pin. Test: `test/whisper-telugu-update.test.mjs`.
+- **Short listening window (plugin, 2026-12-23):** Whisper listens to 30 s even for a 5 s sentence. A model TRAINED for it
+  can set `windowPad` (extra 20 ms steps past the speech, 64 or 160) in `WHISPER_MODELS` (`native-bridge.js`); both
+  phones then set `audio_ctx`, rounded up to 256. Never set it on an untrained model: it repeats or drops words.
+  Used by the two medical English models below. Test: `test/whisper-short-window.test.mjs`.
+- **Medical English models (2026-12-23):** English only routes to `small-med2-q8_0` (Android, smaller iPhones) or
+  `large-v3-turbo-med2-q5_0` (iPhones with 7 GB or more). Auto and the probe keep the multilingual files. Until the
+  new file is on the phone, `standIn` / `small-q8_0` is used. Off switch: `smd_voice_en_med` = "0". Mac exam, medical wrong
+  words: small 9.4% to 6.5% (iPhone), 10.9% to 6.8% (Android); Turbo 5.0%. Test: `test/voice-english-medical.test.mjs`.
+  2026-12-24: small is now `med2`, level with `med1` (6.6%, 6.7%) but writes nothing on 12 of 12 silent clips (needs PR 3245's native build). Turbo is `med2` too: 5.0% wrong words, drug names clearly wrong 13.1%, silent the same way.
+- **Hindi model (2026-12-24):** `hindi-small-q8_0` = `ggml-hindi-small-mix1-q8_0.bin`, trained on Hindi mixed with English medical
+  words. Every tier; English words come out in English letters. Off switch: `smd_voice_hi_model` = "0". Mac, Android settings, 320 real
+  clinic clips scored by sound: wrong words 75.2% to 22.6%, numbers found 49 to 297 of 369. It wrote English that was not said in 3 of 320.
+  Test: `test/voice-hindi-route.test.mjs`.
+  No model uses it yet. Test: `test/whisper-short-window.test.mjs`.
+- **Android retries (2026-12-23):** whisper.cpp decodes a block again (up to 5 times) when the text looks repetitive, and normal
+  Telugu often looks so to it: 51-86 s for a 8-12 s block on a Pixel 9. `whisper_jni.cpp` sets `entropy_thold` 1.8 and one retry
+  (`temperature_inc` 0.6). Do not remove the last retry: on noise the model then writes long made-up text. Needs a native build.
+  Test: `test/whisper-android-retry.test.mjs`.
+- **Drug-name fixer, words that are not one drug (2026-12-23):** classes/diseases/tests are in `scribe-drugfix.js` STOP list so "PCV 38%"/"beta blocker" are not replaced by one drug. Test: `test/scribe-drugfix-not-drugs.test.mjs`.
 - `voice-ambient.js` — `SMD_AMBIENT.start`, 15s rolling chunks, `detectScript` Auto re-routing.
 - `voice.js` — `SMD_VOICE.listen`, `whisperModel()` tier/language model routing, `isGarbled` guard.
+  `cutRepeats` keeps a phrase the model repeats over and over once (2 to 8 words 4+ times, or one word 6+ times);
+  phrases with a digit are never cut, because "1 1 1 1" can be a dose.
 - `functions/api/ai/_opd-scribe.js` — prompt + `sanitizeScribeOutput` (whitelist; strips Indic script
   from EMR fields, keeps `out.en` intact for the VoiceNote).
 - `local-plugins/capacitor-whisper/ios/.../WhisperEngine.swift` — stop-to-transcribe, one
@@ -374,6 +431,46 @@ spent only on success. Charged seconds = max(client `durationMs`, audio bytes / 
 floor stops a client shrinking its charge. Exhausted = 402 `stt-fallback-exhausted`, which
 `reasoning.js` keeps distinct from the Pro-upsell 402 and `voice.js` / `opd-emr.js` explain in one
 sentence. Owners exempt. Tests: `test/stt-fallback*.test.mjs`, `test/run-stt-fallback-ui.mjs`.
+
+- **No general word hint for the small medical English model (2026-12-25):** `noHint` in `WHISPER_MODELS`. It learned those words, and sending them cost about 10% of the time of every block. Exam without the hint: Android words 6.8% (6.7%), medicines clearly wrong 17.5% (17.7%); iPhone 6.3% (6.6%) and 16.5% (16.3%). Stand-in models still get the hint, and so does any screen that passes its own.
+- **Brand names for misheard medicines (2026-12-24):** `scribe-drugsuggest.js`, shown as "Check these drug names" after Stop. A word is
+  looked at only when it is not ordinary English (`data/scribe/ordinary-words.json`, words from the app's own text), not a known
+  medicine, and the text around it is prescribing. Names come from the drug database already downloaded to the phone
+  (`SMD_OFFLINEDB.query`); without that download nothing is shown. Suggest only: a pick changes the text sent for drafting, never the
+  recording. Off with `smd_scribe_clinical` = "off". Tests: `test/scribe-drugsuggest.test.mjs`, `test/opd-emr-scribe-clinical.test.mjs`.
+- **English medical words in English letters (owner 2026-12-24):** `voice-med-english.js` turns "బ్లడ్" into "blood" and "ஹார்ட்டுக்கு"
+  into "heartக்கு" in finished on-device Telugu and Tamil speech (`dropGarbled` in `voice.js`). A list of medical words written by
+  hand, so everyday words stay. Training a model to do this made it less accurate; converting afterwards costs nothing. Off switch:
+  `smd_voice_med_english` = "0". Test: `test/voice-med-english.test.mjs`.
+
+## Mai-Voice V2 Live (2026-12-30)
+A second live dictation model beside Mai-Voice Mini, for English, Hindi, Telugu, Tamil and Kannada in one file. Nothing changes until a
+doctor picks it (Settings > Voice models, the Scribe sheet, MaiK's mic, the OPD voice model list).
+- **Model:** SraVaani-1.0-live (ARTPARK, IISc; MIT), trained further by us, 4-bit, 259 MB in 19 parts plus an index at
+  `models.stewardmd.in/voice/mai-voice-v2-live-v1/`. Upload: `scripts/host-mai-voice-v2-live.sh`. Each part is checked by SHA-256 and saved in IndexedDB.
+- **Engine:** `mai-voice-v2-live.js`, our own WebGPU code. onnxruntime-web was tried first: on the processor it was too slow, on the graphics
+  chip iOS closed the page at 2,048 MB. Do not go back to it without measuring memory on a phone.
+- **Switch:** `smd_mai_voice_mini_use` holds "1" (Mini), "v2" (V2 Live) or "0", so only one is on. `SMD_VOICE.live` lists both, `livePick()` is the one in use.
+- **Shown only on 8 GB iPhones** (`autoTier() === "ultimate"`) with WebGPU. Smaller iPhones and Android are NOT tested. Widen it in `v2Api()` in
+  `voice.js` after a measured run on such a phone.
+- **If iOS closes the app for memory while it listens**, `smd_mai_voice_v2_live_busy` stays set, and the next launch turns the model off and says so.
+- **Measured inside the app on an iPhone 15 Pro (iOS 27.3), recorded clips fed in place of the microphone:** 10 of 10 clips gave the same text as the Mac;
+  5 minutes of live dictation with no error, longest gap between updates 2.5 s.
+- **Memory, same phone, one reading 40 s into dictation:** page 751 to 828 MB, against 436 to 525 MB without the model. With the graphics process it adds about 350 to 400 MB.
+  Measure signed in or with `smd_ob3d` = "0": the signed-out 3D welcome adds about 750 MB (it made the first readings, up to 1,551 MB, too high).
+- **Words wrong per 100 on our 725 practice clips, live path (letters in brackets):** English 14.4 (8.7), Hindi 14.5 (6.4), Telugu 29.8 (11.3),
+  Tamil 33.0 (11.2), Kannada 36.0 (12.4). It writes numbers as words and adds no punctuation, so doses must be read back by the doctor.
+- Not tested: a real microphone in a clinic, dictated doses. Tests: `test/mai-voice-v2-live.test.mjs`.
+
+## Mai-Voice V2.2 (2027-01-02)
+Updated weights on the same 19-part WebGPU engine (`mai-voice-v2-live.js`, display name `Mai-Voice V2.2`), published to `models.stewardmd.in/voice/mai-voice-v2.2-live-v1/` (IndexedDB `smd_mai_voice_v2_2_live_v1`, old V2.0 cache deleted after download finishes).
+- **Source checkpoint:** `v22_final_soup.pt` (`0.55:0.65` V2.1 `soup6_final` + `0.45:0.35` V2.2 spontaneous `QAT=aq4` polish).
+- **Official Race Test (same 725 clips, `[70,13]` live, `beam=4`, `lang` mask, `med_trie.json`):**
+  - `q5` (`358 MB`): EN `13.52` (`12.85` ITN) | HI `14.47` | TE `27.63` | TA `30.56` | KN `33.64` | avg `23.963` | numbers `93/130` | bleed `0`.
+  - `aq4` (`304 MB`, `v22_soupA.pt`): EN `13.40` (`12.74` ITN) | HI `14.31` | TE `27.78` | TA `31.09` | KN `33.77` | avg `24.070` (beats V2.1 `aq4` `24.164`) | numbers `93/130` | bleed `0`.
+  - `q4s` (`278 MB`): EN `13.59` (`12.93` ITN) | HI `14.81` | TE `28.59` | TA `31.05` | KN `33.77` | avg `24.360` | numbers `93/130` | bleed `0`.
+- **All modules:** `SMD_VOICE.listen()` and `SMD_AMBIENT.start()` already route MaiK Ask, MaiK Scribe sheet, OPD EMR, Ward, Discharge, CliniX, Code Blue, PG Log, Prescription, Clinical Reasoning, Specialty Kits, and Settings. `endoreport-voice.js` now also checks `SMD_VOICE.livePick()` first when a live model is picked and installed, with silent fallback to Whisper or Apple live if startup fails.
+- **Same safety guards:** off until picked, 8 GB iPhone WebGPU guard unchanged, automatic shutoff if iOS closes the app for memory. Doctors must still check every dose.
 
 ## 2027-01-02: after the scribe
 - **Evidence badges were wrong.** The server names evidence by scribe key (`cc`), the review panel by form field

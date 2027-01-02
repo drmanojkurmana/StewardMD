@@ -1,6 +1,7 @@
 {
   "id": "aspiration_pneumonitis",
   "name": "Aspiration pneumonitis",
+  "hyTerms": ["gastric contents","chemical burn of the alveolar-capillary membrane","ventilation-perfusion mismatch","secondary bacterial infection","particulate material","acute respiratory distress syndrome","hypoxaemia","diffuse crackles","tachypnoea","bronchospasm","visible gastric material in the airway","dependent lung zones","full stomach","delayed gastric emptying","bowel obstruction","gastric volume and acidity","appropriate fasting","rapid-sequence induction","cricoid pressure","cuffed tube","head-down or lateral positioning","suctioning of the airway","tracheal intubation with suction","lung-protective ventilation","Flexible bronchoscopy","bronchoalveolar lavage culture","arterial blood gas","Pulse oximetry","not indicated for pure chemical pneumonitis","Bacterial aspiration pneumonia","Pulmonary oedema","laryngospasm"],
   "aliases": [
     "Mendelson's syndrome",
     "perioperative pulmonary aspiration",
@@ -55,7 +56,8 @@
       "Assuming a normal early chest radiograph excludes significant aspiration"
     ],
     "references": [
-      "Miller's Anesthesia"
+      "Miller's Anesthesia",
+      "Kindel TL, et al. Multi-society clinical practice guidance for the safe use of glucagon-like peptide-1 receptor agonists in the perioperative period. Surg Endosc 2025;39:180-183"
     ],
     "crossLinks": [],
     "management": [
@@ -64,7 +66,7 @@
       "Flexible bronchoscopy to remove aspirated particulate material when large-airway obstruction is suspected, rather than routine lavage",
       "Avoidance of routine antibiotics and corticosteroids in pure chemical pneumonitis, reserving antibiotics for established secondary infection or grossly contaminated aspirate",
       "Close monitoring with serial oximetry, blood gases and imaging for progression to acute respiratory distress syndrome, escalating to critical care as needed",
-      "Perioperative prevention including appropriate fasting, rapid-sequence induction and aspiration precautions in high-risk patients"
+      "Perioperative prevention including appropriate fasting, rapid-sequence induction and aspiration precautions in high-risk patients; for patients on GLP-1 receptor agonists, most can continue the drug, but those with gastrointestinal symptoms or in dose escalation may need a 24-hour liquid diet, gastric ultrasound or a shared decision between rapid-sequence induction and postponement"
     ]
   },
   "review": {
@@ -105,6 +107,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of aspiration pneumonitis."
+    },
+    {
+      "id": "aspiration_pneumonitis-aspiration-pneumonia-total-management-ats-idsa",
+      "title": "Aspiration Pneumonia Total Management (ATS / IDSA)",
+      "page": "/kb/pathways/aspiration-pneumonia-total-management-ats-idsa.html"
     }
   ],
   "tables": [
@@ -152,11 +159,6 @@
       "id": "c1",
       "label": "Miller's Anesthesia / standard perioperative references",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 33-3",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -469,6 +471,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "aspiration-pneumonitis-fig1",
+      "type": "image",
+      "title": "Aspiration Pneumonitis CT",
+      "src": "v1/kb/media/aspiration-pneumonitis-fig1.webp",
+      "alt": "Axial and coronal chest CT showing bilateral gravity dependent consolidations with aspiration diagram inset.",
+      "caption": "Chest CT with gravity dependent bilateral consolidations from aspiration. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

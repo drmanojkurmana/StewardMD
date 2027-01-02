@@ -1,6 +1,7 @@
 {
   "id": "dumping_syndrome",
   "name": "Dumping syndrome",
+  "hyTerms": ["gastric reservoir and pyloric control","hyperosmolar gastric contents","vasoactive gut hormones","vasomotor symptoms","reactive hypoglycaemia","one to three hours","Early dumping","Late dumping","within about half an hour","flushing, palpitations, light-headedness","bloating, cramps, diarrhoea","rapidly absorbed carbohydrate","Oral glucose provocation test","Gastric emptying study","afferent loop obstruction","Afferent loop syndrome","dietary modification","smaller, more frequent low-carbohydrate meals","separation of solids from liquids","acarbose","somatostatin analogue","octreotide","lying down after meals","gastric or bariatric surgery","neuroglycopenic symptoms"],
   "aliases": [
     "rapid gastric emptying",
     "post-gastrectomy dumping",
@@ -106,6 +107,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of dumping syndrome."
+    },
+    {
+      "id": "dumping_syndrome-dumping-syndrome-total-management-scarpellini-2020-international-consensus-aga",
+      "title": "Dumping Syndrome Total Management (Scarpellini 2020 International Consensus / AGA)",
+      "page": "/kb/pathways/dumping-syndrome-total-management-scarpellini-2020-international-consensus-aga.html"
     }
   ],
   "tables": [
@@ -466,6 +472,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "dumping-syndrome-fig1",
+      "type": "image",
+      "title": "Dumping Syndrome Mechanism",
+      "src": "v1/kb/media/dumping-syndrome-fig1.webp",
+      "alt": "Diagram illustrating dumping syndrome, showing rapid food transit from stomach to small intestine, contrasting with normal emptying, and indicating early and late symptoms.",
+      "caption": "Rapid gastric emptying after surgery leads to early and late dumping symptoms. Illustration: StewardMD original.",
+      "ar": 1.8349
     }
   ]
 }

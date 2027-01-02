@@ -33,7 +33,7 @@ body:not(.dark):not(.v3-dark) .nrk-root { --nkx-skin: #ebe4d4; --nkx-block: rgba
 .nrk-root .nkx-fl { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
 .nrk-root .nkx-val { font-size: 15px; font-weight: 650; color: var(--sp-text); font-variant-numeric: tabular-nums; }
 .nrk-root .nkx-range { width: 100%; height: 44px; margin: 0; accent-color: var(--sp-acc); background: transparent; }
-.nrk-root .nkx-range:focus-visible, .nrk-root .nkx-select:focus-visible { outline: 2px solid var(--sp-acc); outline-offset: 2px; border-radius: 8px; }
+.nrk-root .nkx-range:focus-visible { outline: 2px solid var(--sp-acc); outline-offset: 2px; border-radius: 8px; }
 .nrk-root .nkx-select { width: 100%; min-height: 48px; border-radius: 12px; border: 1px solid var(--sp-line); background: var(--sp-s1); color: var(--sp-text); font: inherit; font-size: 16px; padding: 0 12px; }
 .nrk-root .nkx-segrow { display: grid; gap: 6px; margin: 14px 0 0; }
 .nrk-root .nkx-seg { justify-self: start; flex-wrap: wrap; }
@@ -147,19 +147,35 @@ body:not(.dark):not(.v3-dark) .nrk-root { --nkx-skin: #ebe4d4; --nkx-block: rgba
 .nrk-root .nkx-depths li { font-size: 12px; line-height: 1.25; text-align: center; padding: 7px 4px; border-radius: 8px; background: var(--sp-s1); color: var(--sp-mut); }
 .nrk-root .nkx-depths li.is-on { background: var(--sp-pri); color: var(--sp-on-pri); font-weight: 700; }
 
-/* dermatomes */
-.nrk-root .nkx-bodyrow { display: grid; grid-template-columns: minmax(0, 150px) 1fr; gap: 14px; align-items: start; }
-.nrk-root .nkx-body { display: block; width: 100%; height: auto; }
-.nrk-root .nkx-skin { fill: var(--nkx-skin); }
-.nrk-root .nkx-outline { fill: none; stroke: var(--sp-mut); stroke-width: 1.2; stroke-linejoin: round; }
-.nrk-root .nkx-blk { fill: transparent; }
-.nrk-root .nkx-blk.is-on { fill: var(--nkx-block); }
-.nrk-root .nkx-pt { fill: var(--sp-text); }
-.nrk-root .nkx-lm { stroke: var(--sp-mut); stroke-width: 1; stroke-dasharray: 2 3; }
-.nrk-root .nkx-lm.is-on { stroke: var(--sp-text); }
-.nrk-root .nkx-lvl { stroke: var(--sp-acc); stroke-width: 3; stroke-linecap: round; }
-.nrk-root .nkx-symp { stroke: var(--sp-warn); stroke-width: 1.5; stroke-dasharray: 5 3; }
-.nrk-root .nkx-bodyside .nkx-readout { margin-top: 0; }
+/* dermatomes: a shaded body on a dark card in either theme, painted on canvases (levels above the block faded, the chosen
+   level outlined); labels are HTML over the canvases, the chosen one a white pill. */
+.nrk-root .nkx-derm { margin: 4px 0 6px; padding: 14px 10px 12px; border-radius: 18px; color: #e7ebf4;
+  background: radial-gradient(ellipse at 50% 28%, #1c2742 0%, #0c1222 72%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); }
+.nrk-root .nkx-dpanes { display: flex; gap: 8px; align-items: flex-end; max-width: 480px; margin: 0 auto; }
+.nrk-root .nkx-dpane { min-width: 0; }
+.nrk-root .nkx-dfig { position: relative; }
+.nrk-root .nkx-dcv { display: block; width: 100%; height: auto; opacity: 0; transition: opacity 220ms ease; }
+.nrk-root .nkx-dcv.is-ready { opacity: 1; }
+.nrk-root .nkx-derm { font-family: 'Inter Variable', system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
+.nrk-root .nkx-dl { position: absolute; transform: translate(-50%, -50%); font-size: 9.5px; line-height: 1; font-weight: 650; letter-spacing: .02em;
+  color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, .75), 0 0 1px rgba(0, 0, 0, .6); white-space: nowrap; pointer-events: none;
+  font-feature-settings: "tnum" 1, "cv11" 1; }
+.nrk-root .nkx-dl:not(.is-on) { opacity: .7; }
+.nrk-root .nkx-dl.is-hid { display: none; }
+.nrk-root .nkx-dl.is-sel { display: block; opacity: 1; z-index: 1; font-size: 11.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px; text-shadow: none;
+  background: #fff; color: #0c1222; box-shadow: 0 2px 8px rgba(0, 0, 0, .45); }
+.nrk-root .nkx-dcap { margin: 6px 0 0; text-align: center; font-size: 13px; font-weight: 600; letter-spacing: .01em; color: rgba(231, 235, 244, .78); }
+.nrk-root .nkx-derm .nkx-segrow { margin-top: 12px; }
+.nrk-root .nkx-derm .nkx-lbl { color: rgba(231, 235, 244, .78); }
+.nrk-root .nkx-seg.nkx-fill3 { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; background: rgba(255, 255, 255, .08); }
+.nrk-root .nkx-derm .nkx-seg button { color: #dfe5f2; }
+.nrk-root .nkx-derm .nkx-seg button[aria-pressed="true"] { background: #fff; color: #0c1222; }
+.nrk-root .nkx-dkey { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 12px; margin: 10px 0 0; padding: 0; font-size: 12px; color: rgba(231, 235, 244, .78); }
+.nrk-root .nkx-dkey li { display: inline-flex; align-items: center; gap: 5px; }
+.nrk-root .nkx-dkey i { width: 10px; height: 10px; border-radius: 3px; }
+.nrk-root .nkx-dkey-off i { background: #b9a99a; }
+.nrk-root .nkx-dread { display: grid; grid-template-columns: minmax(0, 120px) 1fr; gap: 14px; align-items: start; margin-top: 10px; }
+.nrk-root .nkx-dread .nkx-readout { margin-top: 0; }
 .nrk-root .nkx-lms { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .nrk-root .nkx-lms li { display: grid; grid-template-columns: 2.6em 1fr; gap: 0 8px; font-size: 14px; color: var(--sp-mut); }
 .nrk-root .nkx-lms li .sp-small { grid-column: 2; }
@@ -208,6 +224,6 @@ body:not(.dark):not(.v3-dark) .nrk-root { --nkx-skin: #ebe4d4; --nkx-block: rgba
   @keyframes nkx-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 }
 @media (prefers-reduced-motion: reduce) {
-  .nrk-root .nkx-chip, .nrk-root .nkx-toggle, .nrk-root .nkx-icon, .nrk-root .nkx-gauge-f, .nrk-root .nkx-tube, .nrk-root .nkx-part { transition: none; }
+  .nrk-root .nkx-chip, .nrk-root .nkx-toggle, .nrk-root .nkx-icon, .nrk-root .nkx-gauge-f, .nrk-root .nkx-tube, .nrk-root .nkx-part, .nrk-root .nkx-dcv { transition: none; }
   .nrk-root .nkx-chip:active, .nrk-root .nkx-toggle:active, .nrk-root .nkx-icon:active { transform: none; }
 }

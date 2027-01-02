@@ -3,7 +3,7 @@
  "module": "psy-mixed",
  "subject": "psychiatry",
  "title": "Psychiatry mixed rapid review: high-yield concepts for NEET-PG and USMLE",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "Psychiatry exam questions often test **phobias**, **dementia** and **psychosurgery** in quick succession. A phobia is a persistent, irrational fear of a specific object or situation. Know the Greek-root names: **acrophobia** is fear of high places, **xenophobia** is fear of strangers, and **hapnophobia** is fear of touch. Blood-injection-phobia is the one phobia linked to vasovagal falls.",
@@ -86,6 +86,17 @@
    }
   },
   {
+   "tx": "The three brain scans contrast patterns the lesson lists side by side. The first shows **disproportionate ventriculomegaly** of **normal pressure hydrocephalus**, a reversible cause worth spotting early. The second shows hippocampal and cortical atrophy of **Alzheimer disease**, which is irreversible. The third shows white matter ischaemia of multi infarct **vascular dementia**. Sorting reversible from irreversible causes guides the workup before labelling decline as degenerative.",
+   "say": "These three scans show why dementia needs a reversible cause search. Enlarged ventricles out of proportion to atrophy suggest normal pressure hydrocephalus, which can improve with treatment. Hippocampal and cortical shrinkage points to Alzheimer disease, and white matter ischaemia points to vascular disease. Both of those are irreversible, so the distinction changes management.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/psy-mixed-gen1.webp",
+    "alt": "Three axial brain MRIs compare ventriculomegaly of normal pressure hydrocephalus with Alzheimer atrophy and vascular white matter ischaemia.",
+    "caption": "MRI patterns separating reversible hydrocephalus from Alzheimer and vascular dementia, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Psychosurgery and its history are frequent one-liners. **Egas Moniz** received the Nobel Prize for leucotomy, the prefrontal procedure. Jacobsen's work on lobotomy in chimpanzees led to the idea. Subcaudate tractotomy and limbic leukotomy were used for obsessive-compulsive disorder and depression. Remember that these procedures are now rarely used.",
    "say": "Psychosurgery and its history are frequent one-liners. Egas Moniz received the Nobel Prize for leucotomy, the prefrontal procedure. Jacobsen's work on lobotomy in chimpanzees led to the idea. Subcaudate tractotomy and limbic leukotomy were used for obsessive-compulsive disorder and depression. Remember that these procedures are now rarely used.",
    "vis": {
@@ -130,7 +141,48 @@
    "tx": "Finally, know the **drug and substance** facts. **Scopolamine** and barbiturates such as thiopentone are used for narcoanalysis. The most frequent emergency with LSD is the panic episode called the bad trip. Oniomania means compulsive buying, and **pyromania** is an irresistible urge to set fires. Delirium is the commonest postoperative psychiatric problem.",
    "say": "Finally, know the drug and substance facts. Scopolamine and barbiturates such as thiopentone are used for narcoanalysis. The most frequent emergency with LSD is the panic episode called the bad trip. Oniomania means compulsive buying, and pyromania is an irresistible urge to set fires. Delirium is the commonest postoperative psychiatric problem.",
    "vis": null
-  }
+  },
+    {
+      "tx": "**High-yield for the exam**: Blood injection phobia is linked to vasovagal falls, and depression is the commonest reversible cause in older adults, while Alzheimer disease is not due to many small strokes. Akathisia is treated first with propranolol, and pseudoseizures lack tongue biting, incontinence, and organised EEG seizure activity. Egas Moniz received the Nobel Prize for leucotomy, the usual LSD emergency is a bad trip, and postoperative delirium is the commonest psychiatric problem.",
+      "say": "Blood injection phobia is linked to vasovagal falls, and depression is the commonest reversible cause in older adults, while Alzheimer disease is not due to many small strokes. Akathisia is treated first with propranolol, and pseudoseizures lack tongue biting, incontinence, and organised EEG seizure activity. Egas Moniz received the Nobel Prize for leucotomy, the usual LSD emergency is a bad trip, and postoperative delirium is the commonest psychiatric problem.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Point",
+          "What the exam asks"
+        ],
+        "rows": [
+          [
+            "Blood injection phobia",
+            "Linked to vasovagal falls"
+          ],
+          [
+            "Reversible dementia",
+            "Depression commonest in older adults"
+          ],
+          [
+            "Alzheimer cause trap",
+            "Not caused by multiple small strokes"
+          ],
+          [
+            "Akathisia treatment",
+            "Propranolol first, benzhexol second"
+          ],
+          [
+            "Pseudoseizure clues",
+            "No tongue bite or organised EEG"
+          ],
+          [
+            "Egas Moniz",
+            "Nobel Prize for prefrontal leucotomy"
+          ],
+          [
+            "Narcoanalysis drugs",
+            "Scopolamine and barbiturate thiopentone"
+          ]
+        ]
+      }
+    }
  ],
  "quiz": [
   "f7c59866-e324-40ef-807a-96e202cfcc36",

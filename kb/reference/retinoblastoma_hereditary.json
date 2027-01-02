@@ -1,6 +1,7 @@
 {
   "id": "retinoblastoma_hereditary",
   "name": "Hereditary retinoblastoma",
+  "hyTerms": ["RB1","tumour-suppressor gene","germline mutation","Knudson's two-hit hypothesis","bilateral and multifocal","leukocoria","strabismus","osteosarcoma","soft-tissue sarcoma","melanoma","autosomal dominant","trilateral retinoblastoma","Pinealoblastoma","buphthalmic","Examination under anaesthesia","calcification","enucleation","tumour seeding","thermotherapy","plaque brachytherapy","chemoreduction","intra-arterial","radiation-induced second malignancies","Coats disease","Persistent fetal vasculature","Toxocariasis","cascade screening","lifelong surveillance"],
   "aliases": [
     "RB1",
     "heritable retinoblastoma",
@@ -108,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of hereditary retinoblastoma."
+    },
+    {
+      "id": "retinoblastoma_hereditary-retinoblastoma-total-management-nccn-cog-indian-aios-iap",
+      "title": "Retinoblastoma Total Management (NCCN / COG / Indian AIOS-IAP)",
+      "page": "/kb/pathways/retinoblastoma-total-management-nccn-cog-indian-aios-iap.html"
     }
   ],
   "tables": [
@@ -410,6 +416,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "retinoblastoma-hereditary-fig1",
+      "type": "image",
+      "title": "Retinoblastoma Calcified Mass",
+      "src": "v1/kb/media/retinoblastoma-hereditary-fig1.webp",
+      "alt": "Orbital CT showing calcified intraocular mass in globe near optic nerve",
+      "caption": "Orbital CT showing calcified intraocular mass. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

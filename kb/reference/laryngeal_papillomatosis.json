@@ -1,6 +1,7 @@
 {
   "id": "laryngeal_papillomatosis",
   "name": "Laryngeal papillomatosis",
+  "hyTerms": ["human papillomavirus","types 6 and 11","papillary fronds","fibrovascular cores","squamous-ciliary junction","vocal cords","maternal genital tract","Latent virus","benign neoplasm of the larynx","juvenile form","adult form","hoarseness","abnormal cry","stridor","vertical transmission","warty, exophytic lesions","tracheobronchial tree","tracheostomy","Malignant transformation","web formation","Flexible and rigid laryngoscopy","Microlaryngoscopy","HPV typing","Subglottic haemangioma","laser removal","intralesional cidofovir","systemic bevacizumab","HPV vaccination","speech-and-language therapy","iatrogenic scarring"],
   "aliases": [
     "recurrent respiratory papillomatosis",
     "RRP",
@@ -55,11 +56,12 @@
       "Overlooking airway compromise in a child presenting only with a hoarse cry"
     ],
     "references": [
-      "Dhingra, Diseases of Ear, Nose and Throat"
+      "Dhingra, Diseases of Ear, Nose and Throat",
+      "US FDA approval of zopapogene imadenovec (Papzimeos), the first immunotherapy for adults with recurrent respiratory papillomatosis, 14 August 2025 (single-arm trial: complete response 51.4%, no surgery needed in the 12 months after treatment)"
     ],
     "crossLinks": [],
     "management": [
-      "There is no curative drug, so treatment centres on repeated microlaryngoscopic or laser removal of papillomas to preserve airway patency and voice while conserving normal tissue",
+      "There is no curative drug, so treatment centres on repeated microlaryngoscopic or laser removal of papillomas to preserve airway patency and voice while conserving normal tissue; for adults needing frequent surgery, the HPV 6/11-targeted immunotherapy zopapogene imadenovec is now FDA approved (August 2025), with 51% needing no surgery in the following 12 months",
       "Consider adjuvant intralesional cidofovir or systemic bevacizumab for aggressive, multifocal, or rapidly recurring disease, and offer HPV vaccination",
       "Relieve airway obstruction urgently in children with bulky disease and stridor, avoiding tracheostomy where feasible to limit distal spread",
       "Support voice with speech-and-language therapy and minimise iatrogenic scarring during repeated procedures",
@@ -106,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of laryngeal papillomatosis."
+    },
+    {
+      "id": "laryngeal_papillomatosis-recurrent-respiratory-papillomatosis-rrp-hpv-6-11-total-management-aao-hns-ipog-rrp-task-force",
+      "title": "Recurrent Respiratory Papillomatosis (RRP: HPV 6/11) Total Management (AAO-HNS / IPOG / RRP Task Force)",
+      "page": "/kb/pathways/recurrent-respiratory-papillomatosis-rrp-hpv-6-11-total-management-aao-hns-ipog-rrp-task-force.html"
     }
   ],
   "tables": [
@@ -457,6 +464,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "laryngeal-papillomatosis-fig1",
+      "type": "image",
+      "title": "Laryngeal Papillomatosis Endoscopy",
+      "src": "v1/kb/media/laryngeal-papillomatosis-fig1.webp",
+      "alt": "Laryngoscopy showing warty papillomas across vocal folds and commissure.",
+      "caption": "Laryngoscopy showing warty vocal fold papillomas. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

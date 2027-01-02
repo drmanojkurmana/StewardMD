@@ -3,7 +3,7 @@
  "module": "mrheu-ra",
  "subject": "mrcp-rheumatology",
  "title": "Rheumatoid arthritis: recognition, serology, DMARD hierarchy",
- "minutes": 7,
+ "minutes": 5,
  "steps": [
   {
    "tx": "**Rheumatoid arthritis** presents as symmetric inflammatory polyarthritis affecting the small joints of the hands and feet, particularly MCP and PIP joints, with sparing of the distal interphalangeal joints. Prolonged morning joint stiffness exceeding thirty to sixty minutes reflects synovial inflammation. Early urgent referral within three working days of persistent synovitis prevents irreversible cartilage loss and bony erosions.",
@@ -34,6 +34,17 @@
       "c"
      ]
     ]
+   }
+  },
+  {
+   "tx": "The photo shows both hands with red swollen knuckles at the MCP and PIP levels while the fingertips look spared. This symmetric small joint pattern is classic for **rheumatoid arthritis**, which favours the **MCP and PIP joints** and spares the **distal interphalangeal joints**. Prolonged morning stiffness reflects active synovial inflammation. Persistent swelling needs urgent referral before erosions develop.",
+   "say": "Both hands show matching swelling of the knuckle and middle finger joints with normal fingertips. This symmetrical sparing pattern points to rheumatoid disease of the small hand joints. Morning stiffness lasting well over half an hour supports active inflammation, so persistent swelling should be referred urgently.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/mrheu-ra-gen1.webp",
+    "alt": "Both hands showing swollen MCP and PIP joints with spared DIP joints.",
+    "caption": "Symmetric MCP and PIP swelling with spared fingertips. Illustration: StewardMD original.",
+    "ar": 1.3393
    }
   },
   {
@@ -97,6 +108,47 @@
     "alt": "Pre-biologic screening for TNF inhibitors: latent TB testing (IGRA, chest X-ray) and viral hepatitis serology prevent fatal reactivation during immune blockade.",
     "caption": "Pre-biologic screening prevents fatal reactivation during immune blockade",
     "ar": 1.8349
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Rheumatoid arthritis is symmetric small joint disease of the MCP and PIP joints that spares the distal interphalangeal joints, with morning stiffness of thirty to sixty minutes. Refer persistent synovitis urgently within three working days. Anti-CCP antibody is highly specific and predicts erosions, but a normal early radiograph does not exclude disease. Start methotrexate with a bridging steroid and folic acid on a different day. Screen for tuberculosis and hepatitis before a TNF inhibitor.",
+   "say": "Rheumatoid arthritis is symmetric small joint disease of the MCP and PIP joints that spares the distal interphalangeal joints, with morning stiffness of thirty to sixty minutes. Refer persistent synovitis urgently within three working days. Anti-CCP antibody is highly specific and predicts erosions, but a normal early radiograph does not exclude disease. Start methotrexate with a bridging steroid and folic acid on a different day. Screen for tuberculosis and hepatitis before a TNF inhibitor.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Joint pattern",
+      "Symmetric MCP and PIP"
+     ],
+     [
+      "Spared joints",
+      "Distal interphalangeal joints"
+     ],
+     [
+      "Morning stiffness",
+      "Thirty to sixty minutes"
+     ],
+     [
+      "Referral window",
+      "Three working days"
+     ],
+     [
+      "Anti-CCP meaning",
+      "Specific, predicts erosions"
+     ],
+     [
+      "Anchor DMARD",
+      "Methotrexate plus folic acid"
+     ],
+     [
+      "Before TNF inhibitor",
+      "Screen tuberculosis and hepatitis"
+     ]
+    ]
    }
   }
  ],

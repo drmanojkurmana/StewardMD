@@ -1,6 +1,7 @@
 {
   "id": "hhv6_infection",
   "name": "HHV-6 infection (roseola/encephalitis)",
+  "hyTerms": ["betaherpesvirus","T lymphocytes","roseola infantum","exanthem subitum","febrile seizures","limbic encephalitis","haematopoietic stem-cell transplantation","amnesia","hyponatraemia","medial temporal lobe","HHV-6 DNA PCR","cerebrospinal fluid","Chromosomally integrated HHV-6","ciHHV-6","ganciclovir","foscarnet","aciclovir","DRESS","eosinophilia and systemic symptoms","Herpes simplex virus encephalitis","Electroencephalography","maculopapular rash","defervescence"],
   "aliases": [
     "human herpesvirus 6",
     "HHV-6",
@@ -108,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of hhv-6 infection (roseola/encephalitis)."
+    },
+    {
+      "id": "hhv6_infection-human-herpesvirus-6-hhv-6-infection-total-management-ecil-idsa-ast",
+      "title": "Human Herpesvirus-6 (HHV-6) Infection Total Management (ECIL / IDSA / AST)",
+      "page": "/kb/pathways/human-herpesvirus-6-hhv-6-infection-total-management-ecil-idsa-ast.html"
     }
   ],
   "tables": [
@@ -466,6 +472,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "hhv6-infection-fig1",
+      "type": "image",
+      "title": "HHV-6 Infection Clinical Features",
+      "src": "v1/kb/media/hhv6-infection-fig1.webp",
+      "alt": "Illustration of infant truncal roseola rash, viral structure, coronal brain view of limbic encephalitis, and axial MRI showing hippocampal hyperintensity.",
+      "caption": "Diagram and brain MRI showing roseola rash, enveloped herpesvirus, and medial temporal encephalitis. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

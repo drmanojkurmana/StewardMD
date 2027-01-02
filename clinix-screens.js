@@ -48,7 +48,102 @@
   function C() { try { return window.SMD_CLINIX_CONTENT || null; } catch (e) { return null; } }
   function M() { try { return window.SMD_CLINIX_MODEL || null; } catch (e) { return null; } }
   function P() { try { return window.SMD_CLINIX_PROGRESS || null; } catch (e) { return null; } }
+  // The daily habit (clinix-habit.js): Today card, study plan, spaced review. Optional: absent, every call site no-ops.
+  function HB() { try { return window.SMD_CLINIX_HABIT || null; } catch (e) { return null; } }
+  function SND() { try { return window.SMD_CLINIX_SOUNDS || null; } catch (e) { return null; } }
+  function PS() { try { return window.SMD_POCKETSTETH || null; } catch (e) { return null; } } // pocketsteth
+  function psFlagOn() { try { return !!(window.SMD_CLINIX_FLAGS && SMD_CLINIX_FLAGS.bool("smd_pocketsteth")); } catch (e) { return false; } } // pocketsteth
+  var psLoading = null; // pocketsteth
+  function loadPocketSteth() { // pocketsteth
+    if (PS()) return Promise.resolve(PS()); // pocketsteth
+    if (psLoading) return psLoading; // pocketsteth
+    psLoading = new Promise(function (res, rej) { // pocketsteth
+      var s = document.createElement("script"); // pocketsteth
+      s.src = "/pocketsteth.js?v=ps10-refw1"; // pocketsteth
+      s.async = false; // pocketsteth
+      s.onload = function () { res(PS()); }; // pocketsteth
+      s.onerror = function () { psLoading = null; rej(new Error("load pocketsteth.js")); }; // pocketsteth
+      document.head.appendChild(s); // pocketsteth
+    }); // pocketsteth
+    return psLoading; // pocketsteth
+  } // pocketsteth
   function flag(k) { try { return !!(window.SMD_CLINIX_FLAGS && SMD_CLINIX_FLAGS.bool(k)); } catch (e) { return false; } }
+  var redrawData = null, redrawPromise = null;
+  function redrawFigsOn() {
+    try {
+      if (window.SMD_IMGLIB && typeof SMD_IMGLIB.redrawFigsOn === "function") return !!SMD_IMGLIB.redrawFigsOn();
+      var q = (window.location && window.location.search ? String(window.location.search) : "").match(/[?&]redrawfigs=([^&]+)/);
+      if (q && q[1] != null) return q[1] === "1" || q[1] === "on" || q[1] === "true";
+      if (window.SMD_FLAGS && typeof SMD_FLAGS.isOn === "function") return !!SMD_FLAGS.isOn("smd_redraw_figs");
+      return !!(window.localStorage && window.localStorage.getItem("smd_redraw_figs") !== "0");
+    } catch (e) { return false; }
+  }
+  function loadRedrawLinks() {
+    if (!redrawFigsOn()) return Promise.resolve(null);
+    if (redrawData) return Promise.resolve(redrawData);
+    if (redrawPromise) return redrawPromise;
+    var p = (window.SMD_IMGLIB && typeof SMD_IMGLIB.loadRedrawLinks === "function")
+      ? SMD_IMGLIB.loadRedrawLinks()
+      : (window.SMD_CONTENT && window.SMD_CONTENT.fetchJSON
+          ? window.SMD_CONTENT.fetchJSON("/kb/imglib/redraw-figures-links.json")
+          : window.fetch("/kb/imglib/redraw-figures-links.json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }));
+    redrawPromise = Promise.resolve(p).then(function (d) { redrawData = d; return d; }).catch(function () { redrawPromise = null; return null; });
+    return redrawPromise;
+  }
+  function redrawListFor(key, bucket) {
+    var b = bucket || "clinix";
+    if (!redrawData || !redrawData[b] || !redrawData.figures || !key) return [];
+    var ids = redrawData[b][key];
+    if (!ids || !ids.length) return [];
+    return ids.map(function (fid) { return redrawData.figures[fid]; }).filter(Boolean).slice(0, 6);
+  }
+  function redrawSrcUrl(raw) {
+    var s = String(raw || "");
+    if (window.KBFigure && KBFigure.apiUrl) return KBFigure.apiUrl(s);
+    if (s.charAt(0) === "/" && window.SMD_API_BASE) return window.SMD_API_BASE + s;
+    return s;
+  }
+  function redrawFigsHtml(figs, key, bucket) {
+    if (!figs || !figs.length) return "";
+    var b = bucket || "clinix";
+    return '<div class="cx-redraw-figs" role="group" aria-label="Redrawn clinical figures">' + figs.map(function (f, i) {
+      var u = redrawSrcUrl(f.s), ar = Number(f.ar);
+      var st = (ar > 0 && isFinite(ar)) ? ' style="--cx-ar:' + ar.toFixed(4) + '"' : "";
+      var attrs = (window.KBFigure && KBFigure.imgAttrs) ? KBFigure.imgAttrs(u) : 'src="' + esc(u) + '"';
+      var capHtml = (window.KBFigure && KBFigure.redrawCaptionHtml)
+        ? KBFigure.redrawCaptionHtml(f, { captionClass: "cx-media-cap", creditClass: "cx-media-cr", extraHtml: '<span class="cx-media-src">Tap to enlarge</span>' })
+        : ('<figcaption class="smd-rfig-cap cx-media-cap"><b class="smd-rfig-t">' + esc(f.t) + "</b>" +
+          (f.c ? '<span class="smd-rfig-leg">' + esc(f.c) + "</span>" : "") +
+          '<span class="smd-rfig-cr cx-media-cr">Credits: StewardMD Original</span><span class="cx-media-src">Tap to enlarge</span></figcaption>');
+      return '<figure class="cx-media cx-redraw-fig">' +
+        '<button type="button" class="cx-redraw-btn" data-act="cx-rfig" data-rf-key="' + esc(key) + '" data-rf-bucket="' + esc(b) + '" data-i="' + i + '" aria-label="Enlarge figure: ' + esc(f.t) + '">' +
+        '<span class="cx-redraw-box"' + st + '><img class="cx-redraw-img" ' + attrs + ' alt="' + esc(f.a || f.t) + '" draggable="false" decoding="async"></span></button>' +
+        capHtml + "</figure>";
+    }).join("") + "</div>";
+  }
+  function wireRedrawSlot(host, key, bucket) {
+    if (!redrawFigsOn() || !host || !key) return [];
+    var b = bucket || "clinix";
+    var slot = host.querySelector('.cx-redraw-slot[data-rf-key="' + key + '"]');
+    var list = redrawListFor(key, b);
+    if (list.length) {
+      if (slot) {
+        slot.innerHTML = redrawFigsHtml(list, key, b);
+        if (window.KBFigure && KBFigure.wire) KBFigure.wire(slot, { selector: "img.cx-redraw-img" });
+      }
+      return list.map(function (f) { return String(f.s || "").split("/").pop(); });
+    }
+    if (!redrawData && slot) {
+      loadRedrawLinks().then(function () {
+        if (!slot.isConnected) return;
+        var resolved = redrawListFor(key, b);
+        if (!resolved.length) return;
+        slot.innerHTML = redrawFigsHtml(resolved, key, b);
+        if (window.KBFigure && KBFigure.wire) KBFigure.wire(slot, { selector: "img.cx-redraw-img" });
+      });
+    }
+    return [];
+  }
   function readMode() {
     try {
       if (typeof window !== "undefined" && window.localStorage) {
@@ -129,6 +224,7 @@
     catalog: null,
     built: null,
     skillsAll: null,          // the loaded disease bundle
+    skillQ: "", skillSys: "", // Examination skills: search text and specialty chip
     systemId: null,
     diseaseId: null,
     chapterId: null,
@@ -258,6 +354,9 @@
         ? "Diagnostic dilemmas, POCUS (BLUE, FOCUS), invasive haemodynamics and the trials behind them."
         : "NMC CBME practical syllabus: long and short cases, bedside manoeuvres and viva traps.") + "</div>";
 
+    // Today: the daily plan, streak and ticks (clinix-habit.js). Nothing when the flag is off.
+    if (HB()) html += HB().todayHtml(habitCtx());
+
     // Continue where you left off.
     if (pos && pos.diseaseId) {
       // The topic's real title from the catalog, not its id in capitals ("RHEUMATIC-HEART-DISEASE").
@@ -304,11 +403,21 @@
 
     // Practice modes & simulation
     html += '<section class="cx-sec"><div class="cx-sec-h">Practise for the exam</div><div class="cx-rows">' +
+      row("cx-practicals", "biotech", "Practicals", "Spotters, instruments, drugs, procedures") +
       row("cx-practice-osce", "assignment_turned_in", "OSCE stations", "Timed checklists, where a missed critical step fails you") +
       row("cx-practice-viva", "record_voice_over", "Viva voce", "One question at a time, harder as you get them right") +
       row("cx-chief", "military_tech", "Chief's ward round", "A strict professor's viva under exam pressure") +
       row("cx-spotter", "timer", "Spotter arena", "Name what you see, 60 seconds a round") +
       "</div></section>";
+    // Heart and lung sounds courses (clinix-sounds.js): the owner's recorded lessons, each behind its own flag.
+    var snd = SND(), hsOn = !!(snd && snd.on("heart")), rsOn = !!(snd && snd.on("lung"));
+    if (hsOn || rsOn) {
+      html += '<section class="cx-sec"><div class="cx-sec-h">Learn to listen</div><div class="cx-rows">' +
+        (hsOn ? row("cx-hs", "cardiology", "Heart sounds", sndSub("heart", "Murmurs and extra sounds, explained then heard")) : "") +
+        (rsOn ? row("cx-rs", "pulmonology", "Lung sounds", sndSub("lung", "Breath sounds, wheeze, crackles and more")) : "") +
+        (psFlagOn() ? row("cx-ps", "stethoscope", "PocketSteth", "Record heart sounds with your phone") : "") + // pocketsteth
+        "</div></section>";
+    }
     html += '<section class="cx-sec"><div class="cx-sec-h">Tools to explore</div><div class="cx-rows">' +
       row("cx-abg", "science", "ABG simulator", "Winter's formula, anion gap and mixed disorders") +
       row("cx-soundlab", "hearing", "Auscultation sound lab", "Heart and lung sounds to listen and compare") +
@@ -382,6 +491,16 @@
           "</span>" + ic("chevron_right") + "</button></section>";
     }
 
+    /* Practicals row/tile on system screen */
+    if (PRACTICALS() && PRACTICALS().hasSubject(sys.id)) {
+      html += '<section class="cx-sec"><div class="cx-sec-h">Practical exam</div><div class="cx-rows">' +
+        '<button type="button" class="cx-row" data-act="cx-practicals-system" data-id="' + esc(sys.id) + '">' +
+        '<span class="cx-row-ic">' + ic("biotech") + "</span>" +
+        '<span class="cx-row-txt"><span class="cx-row-t">Practicals</span>' +
+        '<span class="cx-row-s">Spotters, instruments, drugs, procedures</span></span>' + ic("chevron_right") + "</button>" +
+        "</div></section>";
+    }
+
     var ds = sys.diseases || [];
     // A system that is only a module (obgyn-osce) has no disease list to wait for.
     if (!ds.length && sys.module) { host.innerHTML = html; return; }
@@ -447,6 +566,76 @@
   /* The door that was missing. Skills were always teachable on their own - compileLesson() never
    * needed a disease - but the only way in was through a disease pathway, so "teach me how to
    * percuss" was unreachable. This lists every skill by what you are DOING. */
+  var SKILL_SYS = [
+    ["core", "Core"], ["general", "General"], ["cardiovascular", "Cardiovascular"], ["respiratory", "Respiratory"],
+    ["abdomen", "Abdomen"], ["neurology", "Neurology"], ["surgery", "Surgery"], ["obgyn", "Obs & Gynae"],
+    ["paediatrics", "Paediatrics"], ["anaesthesia", "Anaesthesia"]
+  ];
+  function skillSysLabel(id) { for (var i = 0; i < SKILL_SYS.length; i++) if (SKILL_SYS[i][0] === id) return SKILL_SYS[i][1]; return id ? String(id) : ""; }
+  function skillSysRank(id) { for (var i = 0; i < SKILL_SYS.length; i++) if (SKILL_SYS[i][0] === id) return i; return 99; }
+
+  function skillRowHTML(b, sk) {
+    var m = P() ? P().mastery(sk.id) : { level: "new", pct: 0 };
+    var nMedia = countRenderableMedia(b, sk);
+    return '<button type="button" class="cx-row cx-row--skill" data-act="cx-skill" data-id="' + esc(sk.id) + '">' +
+      '<span class="cx-row-ic cx-m-' + esc(m.level) + '">' + ic(masteryIcon(m.level)) + "</span>" +
+      '<span class="cx-row-txt"><span class="cx-row-t">' + esc(sk.title) + "</span>" +
+      '<span class="cx-row-s">' + esc(sk.oneLine || "") + "</span>" +
+      '<span class="cx-row-meta">' + esc(masteryLabel(m)) + (nMedia ? " &middot; " + nMedia + " visual" + (nMedia > 1 ? "s" : "") : "") + "</span></span>" +
+      (nMedia ? '<span class="cx-row-media">' + ic("play_circle") + "</span>" : "") +
+      ic("chevron_right") + "</button>";
+  }
+
+  /* The filter chips (one per specialty actually present) and the list under them. Rewritten in
+   * place on every keystroke / chip tap so the search box keeps focus and the caret. */
+  function skillsChipsHTML(groups) {
+    var counts = {}, total = 0, gi, si;
+    for (gi = 0; gi < groups.length; gi++) for (si = 0; si < groups[gi].skills.length; si++) {
+      var sy = groups[gi].skills[si].system || ""; counts[sy] = (counts[sy] || 0) + 1; total++;
+    }
+    var html = '<button type="button" class="cx-chip' + (state.skillSys ? "" : " cx-chip--on") + '" data-act="cx-skill-sys" data-id="">All ' + total + "</button>";
+    for (var i = 0; i < SKILL_SYS.length; i++) {
+      var id = SKILL_SYS[i][0]; if (!counts[id]) continue;
+      html += '<button type="button" class="cx-chip' + (state.skillSys === id ? " cx-chip--on" : "") + '" data-act="cx-skill-sys" data-id="' + id + '">' + esc(SKILL_SYS[i][1]) + " " + counts[id] + "</button>";
+    }
+    return html;
+  }
+  function skillsListHTML(b, groups) {
+    var q = String(state.skillQ || "").toLowerCase().split(/\s+/).filter(Boolean), sysF = state.skillSys || "", html = "", shown = 0;
+    for (var gi = 0; gi < groups.length; gi++) {
+      var g = groups[gi], list = [];
+      for (var si = 0; si < g.skills.length; si++) {
+        var sk = g.skills[si];
+        if (sysF && sk.system !== sysF) continue;
+        if (q.length) {
+          var hay = (sk.title + " " + (sk.oneLine || "") + " " + skillSysLabel(sk.system) + " " + g.title).toLowerCase(), ok = true;
+          for (var qi = 0; qi < q.length; qi++) if (hay.indexOf(q[qi]) < 0) { ok = false; break; }
+          if (!ok) continue;
+        }
+        list.push(sk);
+      }
+      if (!list.length) continue;
+      list.sort(function (x, y) { return skillSysRank(x.system) - skillSysRank(y.system) || String(x.title).localeCompare(String(y.title)); });
+      var multi = !sysF && list.some(function (x) { return x.system !== list[0].system; }), last = null;
+      html += '<section class="cx-sec"><div class="cx-sec-h cx-sec-h--row"><span>' + esc(g.title) + '</span><span class="cx-sec-n">' + list.length + "</span></div>" +
+        (q.length ? "" : '<div class="cx-blurb cx-blurb--tight">' + esc(g.blurb) + "</div>") + '<div class="cx-rows">';
+      for (var k = 0; k < list.length; k++) {
+        if (multi && list[k].system !== last) { last = list[k].system; html += '<div class="cx-subh">' + esc(skillSysLabel(last)) + "</div>"; }
+        html += skillRowHTML(b, list[k]); shown++;
+      }
+      html += "</div></section>";
+    }
+    if (!shown) html = emptyState("search", "No skills match", q.length ? "Try a shorter word, or clear the specialty filter." : "Nothing in this specialty yet.");
+    return html;
+  }
+  function refreshSkillsList() {
+    var b = state.skillsAll; if (!b) return;
+    var groups = C().skillGroups(b);
+    var l = document.getElementById("cxSkillList"), c = document.getElementById("cxSkillChips");
+    if (l) l.innerHTML = skillsListHTML(b, groups);
+    if (c) c.innerHTML = skillsChipsHTML(groups);
+  }
+
   function renderSkills(host) {
     var b = state.skillsAll;
     if (!b) { host.innerHTML = header("Examination skills", "Learn the technique itself") + skeleton(); return; }
@@ -463,25 +652,9 @@
     html += '<div class="cx-pathhead">' + progressBar(
       totalIds.length ? Math.round((comp.mastered / totalIds.length) * 100) : 0,
       comp.mastered + " of " + totalIds.length + " skills mastered") + "</div>";
-
-    for (gi = 0; gi < groups.length; gi++) {
-      var g = groups[gi];
-      html += '<section class="cx-sec"><div class="cx-sec-h">' + esc(g.title) + "</div>" +
-        '<div class="cx-blurb cx-blurb--tight">' + esc(g.blurb) + "</div>" + '<div class="cx-rows">';
-      for (si = 0; si < g.skills.length; si++) {
-        var sk = g.skills[si];
-        var m = P() ? P().mastery(sk.id) : { level: "new", pct: 0 };
-        var nMedia = countRenderableMedia(b, sk);
-        html += '<button type="button" class="cx-row cx-row--skill" data-act="cx-skill" data-id="' + esc(sk.id) + '">' +
-          '<span class="cx-row-ic cx-m-' + esc(m.level) + '">' + ic(masteryIcon(m.level)) + "</span>" +
-          '<span class="cx-row-txt"><span class="cx-row-t">' + esc(sk.title) + "</span>" +
-          '<span class="cx-row-s">' + esc(sk.oneLine || "") + "</span>" +
-          '<span class="cx-row-meta">' + esc(masteryLabel(m)) + (nMedia ? " &middot; " + nMedia + " visual" + (nMedia > 1 ? "s" : "") : "") + "</span></span>" +
-          (nMedia ? '<span class="cx-row-media">' + ic("play_circle") + "</span>" : "") +
-          ic("chevron_right") + "</button>";
-      }
-      html += "</div></section>";
-    }
+    html += '<div class="cx-dx-search"><input class="cx-input" id="cxSkillQ" type="search" autocomplete="off" placeholder="Search skills, e.g. percussion, cord, shock" value="' + esc(state.skillQ || "") + '"></div>' +
+      '<div class="cx-chips cx-chips--scroll" id="cxSkillChips">' + skillsChipsHTML(groups) + "</div>" +
+      '<div id="cxSkillList">' + skillsListHTML(b, groups) + "</div>";
     html += disclaimer();
     host.innerHTML = html;
   }
@@ -497,7 +670,7 @@
 
   function openSkills() {
     state.loading = true;
-    state.skillsAll = null;
+    state.skillsAll = null; state.skillQ = ""; state.skillSys = "";
     go("skills");
     C().loadAllSkills(isPro()).then(function (b) {
       state.skillsAll = b;
@@ -599,7 +772,30 @@
       html += "</div></section>";
     }
 
+    // Keep going: this topic's MCQs in PrepNucleus and Mark as learnt (clinix-habit.js).
+    if (HB()) html += HB().diseaseHtml(d.id, habitCtx());
+
+    // Owner 2027-01-02: pictures and animations always last, never above the main
+    // numbered parts. Figure card here, picture strip appended after it below.
+    if (redrawFigsOn()) html += '<div class="cx-redraw-slot" data-rf-key="' + esc(d.id) + '"></div>';
+
     host.innerHTML = html;
+    var rail = host.querySelector(".cx-rail");
+    if (window.SMD_IMGLIB && SMD_IMGLIB.strip && rail && rail.parentNode === host) {
+      if (redrawFigsOn()) {
+        loadRedrawLinks().then(function () {
+          if (!host.isConnected) return;
+          var rfOwn = wireRedrawSlot(host, d.id);
+          SMD_IMGLIB.strip(host, [d.name], {
+            skip: rfOwn.length ? function (s) { return rfOwn.indexOf(String(s).split("/").pop()) >= 0; } : null
+          });
+        });
+      } else {
+        SMD_IMGLIB.strip(host, [d.name]);
+      }
+    } else if (redrawFigsOn()) {
+      wireRedrawSlot(host, d.id);
+    }
   }
 
   /* ── screen: chapter ─────────────────────────────────────────────────────── */
@@ -670,9 +866,18 @@
     var html = header(sk.title, ctxName + " \u00b7 step " + (i + 1) + " of " + state.turns.length);
     html += '<div class="cx-lesson-prog">' + progressBar(pct) + "</div>";
     html += '<div class="cx-turn cx-turn--' + esc(t.kind) + '">' + turnHtml(t, i, sk) + "</div>";
+    if (redrawFigsOn() && (i === 0 || t.kind === "teach" || t.kind === "show")) {
+      html += '<div class="cx-redraw-slot" data-rf-key="' + esc(state.skillId) + '"></div>';
+    }
     html += lessonNav(i, t);
     html += sourceLine(sk);
     host.innerHTML = html;
+    if (redrawFigsOn() && (i === 0 || t.kind === "teach" || t.kind === "show")) {
+      wireRedrawSlot(host, state.skillId, "clinixSkills");
+    }
+    // Owner 2026-12-03: bank pictures after the paragraph of this turn they illustrate (placed by meaning, offline).
+    var turn = host.querySelector(".cx-turn");
+    if (turn && window.SMD_IMGLIB && SMD_IMGLIB.inline) SMD_IMGLIB.inline(turn, { screen: "cx", id: state.skillId });
   }
 
   function turnHtml(t, i, sk) {
@@ -867,6 +1072,10 @@
 
   /* The teaching turn. One idea per screen, short paragraphs, and a quiet "2 of 5" so the student
    * can see how much learning is left before they are asked to do anything. */
+  /* Key terms, numbers and must/never phrases in the teaching text are black bold (owner 2026-11-11, smd-hy.js).
+   * Without the helper the text is escaped exactly as before. */
+  function hy(t) { return window.SMD_HY ? window.SMD_HY.html(t) : esc(t); }
+
   function teachTurn(t) {
     var b = t.block || {};
     var html = '<div class="cx-eyebrow cx-eyebrow--learn">' + ic("school") + " Learning" +
@@ -877,15 +1086,15 @@
       // Author paragraphs are split on blank lines so long prose never arrives as one wall.
       var paras = String(b.body).split(/\n\s*\n/);
       for (var p = 0; p < paras.length; p++) {
-        if (paras[p].trim()) html += '<p class="cx-body">' + esc(paras[p].trim()) + "</p>";
+        if (paras[p].trim()) html += '<p class="cx-body">' + hy(paras[p].trim()) + "</p>";
       }
     }
     if (b.points && b.points.length) {
       html += '<ul class="cx-teach-list">';
       for (var i = 0; i < b.points.length; i++) {
         var pt = b.points[i];
-        if (typeof pt === "string") html += "<li>" + esc(pt) + "</li>";
-        else html += "<li><b>" + esc(pt.t || "") + "</b> " + esc(pt.d || "") + "</li>";
+        if (typeof pt === "string") html += "<li>" + hy(pt) + "</li>";
+        else html += "<li><b>" + esc(pt.t || "") + "</b> " + hy(pt.d || "") + "</li>";
       }
       html += "</ul>";
     }
@@ -903,21 +1112,21 @@
     if (b.analogy) {
       html += '<div class="cx-teach-analogy">' +
         '<div class="cx-teach-analogy-h">' + ic("lightbulb") + " Physical Intuition & Everyday Analogy</div>" +
-        '<p class="cx-teach-analogy-p">' + esc(b.analogy) + "</p></div>";
+        '<p class="cx-teach-analogy-p">' + hy(b.analogy) + "</p></div>";
     }
     if (b.technique && b.technique.length) {
       html += '<div class="cx-teach-technique">' +
         '<div class="cx-teach-technique-h">' + ic("pan_tool") + " Step-by-Step Bedside Technique</div>" +
         '<ol class="cx-teach-technique-steps">';
       for (var ti = 0; ti < b.technique.length; ti++) {
-        html += "<li>" + esc(b.technique[ti]) + "</li>";
+        html += "<li>" + hy(b.technique[ti]) + "</li>";
       }
       html += "</ol></div>";
     }
     if (b.sensory && (b.sensory.normal || b.sensory.abnormal)) {
       html += '<div class="cx-teach-sensory">' +
-        (b.sensory.normal ? '<div class="cx-sensory-box cx-sensory-norm"><div class="cx-sensory-h">' + ic("check_circle") + ' What Normal Feels & Sounds Like</div><p class="cx-sensory-b">' + esc(b.sensory.normal) + '</p></div>' : "") +
-        (b.sensory.abnormal ? '<div class="cx-sensory-box cx-sensory-abnorm"><div class="cx-sensory-h">' + ic("warning") + ' What Pathology Feels & Sounds Like</div><p class="cx-sensory-b">' + esc(b.sensory.abnormal) + '</p></div>' : "") +
+        (b.sensory.normal ? '<div class="cx-sensory-box cx-sensory-norm"><div class="cx-sensory-h">' + ic("check_circle") + ' What Normal Feels & Sounds Like</div><p class="cx-sensory-b">' + hy(b.sensory.normal) + '</p></div>' : "") +
+        (b.sensory.abnormal ? '<div class="cx-sensory-box cx-sensory-abnorm"><div class="cx-sensory-h">' + ic("warning") + ' What Pathology Feels & Sounds Like</div><p class="cx-sensory-b">' + hy(b.sensory.abnormal) + '</p></div>' : "") +
         '</div>';
     }
     if (b.traps && b.traps.length) {
@@ -925,12 +1134,12 @@
         '<div class="cx-teach-traps-h">' + ic("error") + " Common Rookie Traps & OSCE Pitfalls</div>" +
         '<ul class="cx-teach-traps-list">';
       for (var tri = 0; tri < b.traps.length; tri++) {
-        html += "<li>" + esc(b.traps[tri]) + "</li>";
+        html += "<li>" + hy(b.traps[tri]) + "</li>";
       }
       html += "</ul></div>";
     }
     if (b.wideTable) html += wideTableHtml(b.wideTable);
-    if (b.note) html += '<div class="cx-teach-note">' + ic("lightbulb") + "<span>" + esc(b.note) + "</span></div>";
+    if (b.note) html += '<div class="cx-teach-note">' + ic("lightbulb") + "<span>" + hy(b.note) + "</span></div>";
     return html;
   }
 
@@ -1089,7 +1298,7 @@
     var rs = M() ? M().reviewStatus(sk) : "draft";
     var reviewed = rs === "approved" || rs === "published";
     return '<div class="cx-src">' + (reviewed ? '<span class="cx-src-badge">Clinician reviewed</span> ' : "") +
-      "Source: " + esc(parts.join("; ")) + "</div>";
+      "Reference: " + esc(parts.join("; ")) + "</div>";
   }
 
   /* ── screen: OSCE station ────────────────────────────────────────────────── */
@@ -1112,17 +1321,57 @@
     return out;
   }
 
-  function renderStation(host) {
-    var st = state.station;
-    if (!st) { host.innerHTML = header("Station") + emptyState("error", "Station unavailable", "Go back and try again."); return; }
+  function renderStationIntro(st) {
+    var groups = stationGroups(st.items);
+    var pass = typeof st.passMark === "number" ? st.passMark : 50;
+    var isExam = (state.stationMode || "exam") === "exam";
 
-    if (state.stationResult) return renderStationResult(host, st);
+    var html = '<div class="cx-stick">' + header(st.title, "OSCE station") + '</div>';
+    html += '<div class="cx-station cx-station-intro">';
 
+    html += '<div class="cx-exam-mode-wrap" role="tablist" aria-label="Station mode">' +
+      '<button type="button" class="cx-exam-mode-tab' + (isExam ? " cx-exam-mode-tab--on" : "") + '" role="tab" aria-selected="' + (isExam ? "true" : "false") + '" data-act="cx-station-mode" data-mode="exam">' + ic("quiz") + '<span>Exam mode</span></button>' +
+      '<button type="button" class="cx-exam-mode-tab' + (!isExam ? " cx-exam-mode-tab--on" : "") + '" role="tab" aria-selected="' + (!isExam ? "true" : "false") + '" data-act="cx-station-mode" data-mode="checklist">' + ic("checklist") + '<span>Practice checklist</span></button>' +
+      '</div>';
+
+    html += '<div class="cx-task"><div class="cx-task-h">Your task</div>' + esc(st.task) + '</div>';
+
+    html += '<div class="cx-intro-stats">' +
+      '<div class="cx-intro-stat">' + ic("timer") + '<div class="cx-intro-stat-val">' + Math.round(st.seconds / 60) + ' min</div><div class="cx-intro-stat-lbl">Time allowed</div></div>' +
+      '<div class="cx-intro-stat">' + ic("layers") + '<div class="cx-intro-stat-val">' + groups.length + '</div><div class="cx-intro-stat-lbl">Phases</div></div>' +
+      '<div class="cx-intro-stat">' + ic("format_list_bulleted") + '<div class="cx-intro-stat-val">' + st.items.length + '</div><div class="cx-intro-stat-lbl">Steps</div></div>' +
+      '<div class="cx-intro-stat">' + ic("verified") + '<div class="cx-intro-stat-val">' + pass + '%</div><div class="cx-intro-stat-lbl">Pass mark</div></div>' +
+      '</div>';
+
+    html += '<div class="cx-intro-rules">' +
+      '<div class="cx-intro-rules-h">How marking works</div>' +
+      (isExam
+        ? '<p class="cx-intro-rules-p">Choose the next correct action at each step from five options.</p>' +
+          '<p class="cx-intro-rules-p">Missed critical safety steps or unsafe actions fail the station.</p>'
+        : '<p class="cx-intro-rules-p">Self-mark each step as you perform it at the bedside.</p>' +
+          '<p class="cx-intro-rules-p">Missed critical safety steps fail the station on their own.</p>') +
+      '</div>';
+
+    var stId = st.id || (state.stationDef && state.stationDef.id) || "";
+    if (redrawFigsOn() && stId) {
+      html += '<div class="cx-redraw-slot" data-rf-key="' + esc(stId) + '" style="padding:0"></div>';
+    }
+
+    html += '<div class="cx-nav">' +
+      '<button type="button" class="cx-btn cx-btn--primary cx-btn--lg cx-btn--full" data-act="cx-station-start">' +
+        (isExam ? "Start exam" : "Start checklist") +
+      '</button>' +
+      '</div>';
+
+    html += '</div>';
+    return html;
+  }
+
+  function renderStationChecklist(host, st) {
     var left = stationLeft(), total = st.items.length, done = 0, i;
     for (i = 0; i < total; i++) if (state.stationChecked[st.items[i].id]) done++;
     var pct = total ? Math.round((done / total) * 100) : 0;
 
-    // Header and status bar stick together, so the clock and the count stay in view down a long list.
     var html = '<div class="cx-stick">' + header(st.title, "OSCE station") +
       '<div class="cx-stbar">' +
         '<div class="cx-timer' + (left <= 30 ? " cx-timer--low" : "") + '" role="timer" aria-label="Time left">' + ic("timer") +
@@ -1153,14 +1402,222 @@
     host.innerHTML = html;
   }
 
+  function renderStationExam(host, st) {
+    var sess = state.examSession;
+    if (!sess) {
+      if (typeof window !== "undefined" && window.SMD_CLINIX_OSCE_EXAM) {
+        state.examSession = window.SMD_CLINIX_OSCE_EXAM.createSession(st, {
+          pool: (state.built && state.built.skills) || (state.skillsAll && state.skillsAll.skills),
+          attempt: state.stationAttempt || 1
+        });
+        sess = state.examSession;
+      }
+    }
+    if (!sess) {
+      host.innerHTML = header("Station") + emptyState("error", "Exam engine unavailable", "Please retry.");
+      return;
+    }
+
+    if (sess.getStateKind() === "done") {
+      finishStation();
+      return;
+    }
+
+    var left = stationLeft();
+    var phases = sess.phases;
+    var curPhase = sess.getCurrentPhase();
+    var curStep = sess.getCurrentStep();
+    var pIdx = sess.getPhaseIndex();
+    var completedCount = Object.keys(sess.getCompletedIds()).length;
+    var totalSteps = st.items.length;
+    var totalPct = totalSteps ? Math.round((completedCount / totalSteps) * 100) : 0;
+
+    var html = '<div class="cx-stick">' + header(st.title, "OSCE exam") +
+      '<div class="cx-stbar">' +
+        '<div class="cx-timer' + (left <= 30 ? " cx-timer--low" : "") + '" role="timer" aria-label="Time left">' + ic("timer") +
+          '<span class="cx-timer-t">' + fmtClock(left) + '</span></div>' +
+        '<div class="cx-stbar-prog">' +
+          '<span class="cx-stbar-n">Phase ' + (pIdx + 1) + ' of ' + phases.length + ' &middot; Step ' + (sess.getStepIndex() + 1) + ' of ' + (curPhase ? curPhase.items.length : 1) + '</span>' +
+          '<span class="cx-stbar-track" aria-hidden="true"><span class="cx-stbar-fill" style="width:' + totalPct + '%"></span></span>' +
+        '</div>' +
+      '</div></div>';
+
+    html += '<div class="cx-station cx-exam-station">';
+    html += '<div class="cx-sr" aria-live="polite" id="cxStationLive"></div>';
+
+    if (curPhase) {
+      html += '<div class="cx-exam-phase-card">';
+      html += '<div class="cx-exam-phase-badge">Phase ' + (pIdx + 1) + ' &middot; ' + esc(curPhase.title) + '</div>';
+
+      var seq = (sess.getPhaseSequences()[curPhase.skillId]) || [];
+      // While the phase is being arranged its locked sequence would show the answer, so only the tally shows.
+      var arranging = sess.getStateKind() === "arrange";
+      var seqOk = 0;
+      for (var sq = 0; sq < seq.length; sq++) if (seq[sq].isCorrect) seqOk++;
+      html += '<div class="cx-exam-seq"><div class="cx-exam-seq-h">Your sequence</div>';
+      if (arranging) {
+        html += '<div class="cx-exam-seq-empty">' + seqOk + " of " + seq.length + " steps picked right. Now put them in order from memory.</div>";
+      } else if (!seq.length) {
+        html += '<div class="cx-exam-seq-empty">Steps you choose will lock into sequence here.</div>';
+      } else {
+        html += '<ol class="cx-exam-seq-list">';
+        for (var si = 0; si < seq.length; si++) {
+          var sItem = seq[si];
+          html += '<li class="cx-exam-seq-item' + (sItem.isCorrect ? " cx-exam-seq-item--ok" : " cx-exam-seq-item--miss") + '">' +
+            '<span class="cx-exam-seq-ic">' + ic(sItem.isCorrect ? "check" : "close") + '</span>' +
+            '<span class="cx-exam-seq-t">' + esc(sItem.text) + '</span>' +
+            (!sItem.isCorrect ? '<span class="cx-crit">Missed</span>' : '') +
+            '</li>';
+        }
+        html += '</ol>';
+      }
+      html += '</div></div>';
+    }
+
+    var stateKind = sess.getStateKind();
+
+    if (stateKind === "step" || stateKind === "step_feedback") {
+      var isFeedback = stateKind === "step_feedback";
+      var lastPick = sess.getLastPickResult();
+      var opts = sess.getCurrentOptions();
+
+      html += '<div class="cx-exam-q-card">';
+      html += '<div class="cx-exam-prompt">What do you do next?</div>';
+      html += '<div class="cx-exam-opts" role="group" aria-label="Next action options">';
+
+      var letters = ["A", "B", "C", "D", "E"];
+      for (var oi = 0; oi < opts.length; oi++) {
+        var opt = opts[oi];
+        var isPicked = isFeedback && lastPick && lastPick.option && lastPick.option.text === opt.text;
+        var isCorrectOpt = opt.isCorrect === true;
+        var optCls = "cx-exam-opt";
+        if (isFeedback) {
+          if (isPicked) {
+            optCls += isCorrectOpt ? " cx-exam-opt--correct" : " cx-exam-opt--wrong";
+          } else if (isCorrectOpt) {
+            optCls += " cx-exam-opt--reveal";
+          } else {
+            optCls += " cx-exam-opt--dim";
+          }
+        }
+        html += '<button type="button" class="' + optCls + '" ' +
+          'data-act="' + (isFeedback ? "" : "cx-exam-pick") + '" ' +
+          'data-idx="' + oi + '" ' +
+          'data-id="' + esc(opt.id) + '" ' +
+          'data-correct="' + (isCorrectOpt ? "true" : "false") + '" ' +
+          (isFeedback ? 'disabled' : '') + '>' +
+          '<span class="cx-exam-opt-letter" aria-hidden="true">' + letters[oi] + '</span>' +
+          '<span class="cx-exam-opt-txt">' + esc(opt.text) + '</span>' +
+          (isFeedback && isCorrectOpt ? '<span class="cx-exam-opt-badge">' + ic("check") + 'Correct</span>' : '') +
+          (isFeedback && isPicked && !isCorrectOpt ? '<span class="cx-exam-opt-badge cx-exam-opt-badge--wrong">' + ic("close") + 'Your pick</span>' : '') +
+          '</button>';
+      }
+      html += '</div>';
+
+      if (isFeedback && lastPick) {
+        if (!lastPick.isCorrect) {
+          html += '<div class="cx-exam-feedback' + (lastPick.unsafe ? " cx-exam-feedback--unsafe" : "") + '">' +
+            ic(lastPick.unsafe ? "gpp_bad" : "info") +
+            '<div><b>' + (lastPick.unsafe ? 'Unsafe action chosen' : 'Mark lost') + '</b>' +
+            '<span>' + esc(lastPick.why || 'Incorrect step for this point in the examination.') + '</span></div>' +
+            '</div>';
+        }
+        html += '<div class="cx-nav">' +
+          '<button type="button" class="cx-btn cx-btn--primary cx-btn--full" data-act="cx-exam-next">Continue</button>' +
+          '</div>';
+      }
+
+      html += '</div>';
+    } else if (stateKind === "arrange") {
+      var aPool = sess.getArrangePool();
+      var placed = sess.getArrangePlaced();
+      var isAllPlaced = aPool.length === 0;
+
+      html += '<div class="cx-arrange-card">';
+      html += '<div class="cx-arrange-h">' + ic("low_priority") + '<span>Arrange this phase in order</span></div>';
+      html += '<p class="cx-arrange-desc">Tap steps below into the correct sequence. Tap a placed step to remove it.</p>';
+
+      html += '<div class="cx-arrange-section"><div class="cx-arrange-subh">Your sequence (' + placed.length + ' of ' + (placed.length + aPool.length) + ')</div>';
+      if (!placed.length) {
+        html += '<div class="cx-arrange-empty">Tap steps below in order to place them here.</div>';
+      } else {
+        html += '<div class="cx-arrange-placed-list">';
+        for (var pi2 = 0; pi2 < placed.length; pi2++) {
+          var pStep = placed[pi2];
+          html += '<button type="button" class="cx-arrange-item cx-arrange-item--placed" data-act="cx-arrange-remove" data-id="' + esc(pStep.id) + '">' +
+            '<span class="cx-arrange-n">' + (pi2 + 1) + '</span>' +
+            '<span class="cx-arrange-t">' + esc(pStep.text) + '</span>' +
+            '<span class="cx-arrange-act">' + ic("close") + '</span>' +
+            '</button>';
+        }
+        html += '</div>';
+      }
+      html += '</div>';
+
+      if (aPool.length) {
+        html += '<div class="cx-arrange-section"><div class="cx-arrange-subh">Available steps</div>';
+        html += '<div class="cx-arrange-pool-list">';
+        for (var pli = 0; pli < aPool.length; pli++) {
+          var aStep = aPool[pli];
+          html += '<button type="button" class="cx-arrange-item cx-arrange-item--pool" data-act="cx-arrange-place" data-id="' + esc(aStep.id) + '">' +
+            '<span class="cx-arrange-act">' + ic("add") + '</span>' +
+            '<span class="cx-arrange-t">' + esc(aStep.text) + '</span>' +
+            '</button>';
+        }
+        html += '</div></div>';
+      }
+
+      html += '<div class="cx-nav">' +
+        '<button type="button" class="cx-btn cx-btn--primary cx-btn--full" data-act="cx-arrange-confirm"' + (isAllPlaced ? '' : ' disabled') + '>Confirm order</button>' +
+        '</div>';
+      html += '</div>';
+    } else if (stateKind === "arrange_result") {
+      var arrRes = sess.getArrangeResult();
+      html += '<div class="cx-arrange-card cx-arrange-card--result">';
+      html += '<div class="cx-arrange-h">' + ic("verified") + '<span>' + esc(arrRes ? arrRes.label : "Order scored") + '</span></div>';
+      html += '<p class="cx-arrange-desc">' + (arrRes && arrRes.passed
+        ? 'Perfect sequence. All steps arranged in the correct clinical order.'
+        : 'Longest correct subsequence scored. Review the authored sequence on the result screen.') + '</p>';
+      html += '<div class="cx-nav">' +
+        '<button type="button" class="cx-btn cx-btn--primary cx-btn--full" data-act="cx-arrange-next">' +
+          (pIdx < phases.length - 1 ? 'Continue to next phase' : 'Finish exam') +
+        '</button>' +
+        '</div>';
+      html += '</div>';
+    }
+
+    html += '</div>';
+    host.innerHTML = html;
+  }
+
+  function renderStation(host) {
+    var st = state.station;
+    if (!st) { host.innerHTML = header("Station") + emptyState("error", "Station unavailable", "Go back and try again."); return; }
+
+    if (state.stationResult) return renderStationResult(host, st);
+
+    if (!state.stationStarted) {
+      host.innerHTML = renderStationIntro(st);
+      var stId = st.id || (state.stationDef && state.stationDef.id) || "";
+      if (stId) wireRedrawSlot(host, stId, "clinixStations");
+      return;
+    }
+
+    if (state.stationMode === "exam") {
+      renderStationExam(host, st);
+      return;
+    }
+
+    renderStationChecklist(host, st);
+  }
+
   function renderStationResult(host, st) {
     var r = state.stationResult, pass = typeof st.passMark === "number" ? st.passMark : 50;
+    var isExam = state.stationMode === "exam";
     var verdict = r.passed ? "Pass" : r.failedOnCritical ? "Fail on a critical step" : "Below the pass mark";
     var used = state.stationUsed || 0;
     var html = header(st.title, "Result") + '<div class="cx-station">';
 
-    // One verdict card. The colour lives on the verdict and the bar, not a full red slab, so the
-    // critical-step block below is the only filled alarm on the page.
     html += '<div class="cx-result ' + (r.passed ? "cx-result--pass" : "cx-result--fail") + '">' +
       '<div class="cx-result-v">' + ic(r.passed ? "check_circle" : "cancel") + "<span>" + verdict + "</span></div>" +
       '<div class="cx-result-row"><span class="cx-score-pct">' + r.pct + "%</span>" +
@@ -1170,49 +1627,86 @@
       '<div class="cx-result-time">' + ic("timer") + (state.stationTimeUp ? "Time ran out after " + fmtClock(st.seconds) : "Finished in " + fmtClock(used) + " of " + fmtClock(st.seconds)) + "</div>" +
       "</div>";
 
-    // A critical miss is reported as its own thing. Losing a mark and failing on safety are not the
-    // same event, and a score alone would hide the difference.
     if (r.failedOnCritical) {
+      var isUnsafe = !!r.unsafeChosen;
       html += '<div class="cx-notice cx-notice--crit">' + ic("gpp_bad") +
-        "<div><b>Critical steps missed</b><span>You would fail this station regardless of your total, because these are safety steps.</span>" +
+        "<div><b>" + (isUnsafe ? "Unsafe action chosen" : "Critical steps missed") + "</b>" +
+        "<span>You would fail this station regardless of your total, because " + (isUnsafe ? "an unsafe action was selected." : "these are safety steps.") + "</span>" +
         '<ul class="cx-critlist">';
+      if (isUnsafe && r.unsafeActions) {
+        for (var u = 0; u < r.unsafeActions.length; u++) {
+          var ua = r.unsafeActions[u];
+          html += "<li>" + esc((ua.pickedText || "Unsafe step") + (ua.why ? " (" + ua.why + ")" : "")) + "</li>";
+        }
+      }
       for (var c = 0; c < r.missedCritical.length; c++) html += "<li>" + esc(r.missedCritical[c].text) + "</li>";
       html += "</ul></div></div>";
     }
 
-    // How each phase went, from the same per-skill tallies the competency store receives.
     var groups = stationGroups(st.items), missedOther = {};
     for (var m = 0; m < r.missed.length; m++) if (!r.missed[m].critical) missedOther[r.missed[m].id] = 1;
-    if (groups.length > 1) {
+    if (groups.length > 1 || isExam) {
       html += '<div class="cx-sec-h">Step by step</div><div class="cx-phaselist">';
       for (var g = 0; g < groups.length; g++) {
         var ps = r.perSkill[groups[g].skillId] || { seen: groups[g].items.length, correct: 0 };
         var gp = ps.seen ? Math.round((ps.correct / ps.seen) * 100) : 0;
         var full = ps.correct === ps.seen;
-        // A complete phase gets a tick; only the phases with gaps carry a bar, so they stand out.
-        html += '<div class="cx-phaserow' + (full ? " cx-phaserow--full" : "") + '"><span class="cx-phaserow-t">' + esc(groups[g].title) + "</span>" +
+        var ord = r.orderScores && r.orderScores[groups[g].skillId];
+
+        html += '<div class="cx-phaserow' + (full ? " cx-phaserow--full" : "") + '">' +
+          '<div class="cx-phaserow-main">' +
+            '<span class="cx-phaserow-t">' + esc(groups[g].title) + "</span>" +
+            (isExam ? '<span class="cx-phaserow-sub">Picked right first time ' + ps.correct + ' of ' + ps.seen + (ord ? " &middot; " + esc(ord.label || ("Order: " + ord.inPlace + " of " + ord.total + " in place")) : "") + '</span>' : '') +
+          '</div>' +
           '<span class="cx-phaserow-n">' + (full ? ic("check") : "") + ps.correct + "/" + ps.seen + "</span>" +
-          (full ? "" : '<span class="cx-phaserow-bar" aria-hidden="true"><span style="width:' + gp + '%"></span></span>') + "</div>";
+          (full ? "" : '<span class="cx-phaserow-bar" aria-hidden="true"><span style="width:' + gp + '%"></span></span>') +
+          "</div>";
       }
       html += "</div>";
     }
 
-    // Everything else missed, by phase. Critical steps are already listed above, so not repeated.
-    var anyOther = false;
-    for (var k in missedOther) { anyOther = true; break; }
-    if (anyOther) {
-      html += '<div class="cx-sec-h">Other steps you missed</div><div class="cx-missgroups">';
-      for (var h = 0; h < groups.length; h++) {
-        var its = [];
-        for (var j = 0; j < groups[h].items.length; j++) if (missedOther[groups[h].items[j].id]) its.push(groups[h].items[j]);
-        if (!its.length) continue;
-        html += '<div class="cx-missgroup"><div class="cx-missgroup-h">' + esc(groups[h].title) + '</div><ul class="cx-misslist">';
-        for (var q2 = 0; q2 < its.length; q2++) html += "<li>" + esc(its[q2].text) + "</li>";
-        html += "</ul></div>";
+    if (isExam && r.missed && r.missed.length) {
+      html += '<div class="cx-sec-h">Review missed steps</div><div class="cx-review-list">';
+      for (var mi = 0; mi < r.missed.length; mi++) {
+        var mItem = r.missed[mi];
+        var ans = r.picks && r.picks[mItem.id];
+        html += '<div class="cx-review-card">' +
+          '<div class="cx-review-h">' + esc(mItem.skillTitle || "Step") + (mItem.critical ? ' <span class="cx-crit">Critical</span>' : '') + '</div>' +
+          '<div class="cx-review-step">' + esc(mItem.text) + '</div>' +
+          '<div class="cx-review-rows">' +
+            '<div class="cx-review-row cx-review-row--wrong">' +
+              '<span class="cx-review-tag cx-review-tag--wrong">Your pick</span>' +
+              '<div class="cx-review-details">' +
+                '<span class="cx-review-txt">' + esc(ans ? (ans.pickedText || "No answer recorded") : "Not attempted (time expired)") + '</span>' +
+                (ans && ans.why ? '<div class="cx-review-why">' + esc(ans.why) + '</div>' : '') +
+              '</div>' +
+            '</div>' +
+            '<div class="cx-review-row cx-review-row--ok">' +
+              '<span class="cx-review-tag cx-review-tag--ok">Correct action</span>' +
+              '<span class="cx-review-txt">' + esc(mItem.text) + '</span>' +
+            '</div>' +
+          '</div></div>';
       }
-      html += "</div>";
+      html += '</div>';
+    } else if (!isExam) {
+      var anyOther = false;
+      for (var k in missedOther) { anyOther = true; break; }
+      if (anyOther) {
+        html += '<div class="cx-sec-h">Other steps you missed</div><div class="cx-missgroups">';
+        for (var h = 0; h < groups.length; h++) {
+          var its = [];
+          for (var j = 0; j < groups[h].items.length; j++) if (missedOther[groups[h].items[j].id]) its.push(groups[h].items[j]);
+          if (!its.length) continue;
+          html += '<div class="cx-missgroup"><div class="cx-missgroup-h">' + esc(groups[h].title) + '</div><ul class="cx-misslist">';
+          for (var q2 = 0; q2 < its.length; q2++) html += "<li>" + esc(its[q2].text) + "</li>";
+          html += "</ul></div>";
+        }
+        html += "</div>";
+      } else if (!r.missed.length) {
+        html += '<div class="cx-allclear">' + ic("verified") + "<span>Every step done. Now say it out loud, in order, the way you would to an examiner.</span></div>";
+      }
     } else if (!r.missed.length) {
-      html += '<div class="cx-allclear">' + ic("verified") + "<span>Every step done. Now say it out loud, in order, the way you would to an examiner.</span></div>";
+      html += '<div class="cx-allclear">' + ic("verified") + "<span>Every step picked right first time and ordered correctly. Outstanding performance.</span></div>";
     }
 
     var qs = (state.stationDef && state.stationDef.examinerQuestions) || [];
@@ -1690,8 +2184,8 @@
       html += "</ul>";
     }
 
-    html += '<div style="margin:16px 16px 8px;"><button type="button" class="cx-btn cx-btn--primary" style="width:100%;" data-act="cx-script-gen" data-id="' + esc(cd.id || state.diseaseId || "breathlessness") + '">' +
-      ic("record_voice_over") + ' Generate Ward Round Spoken Script</button></div>';
+    html += '<div style="margin:16px 16px 8px;"><button type="button" class="cx-btn cx-btn--primary cx-present-btn" data-act="cx-script-gen" data-id="' + esc(cd.id || state.diseaseId || "breathlessness") + '">' +
+      ic("record_voice_over") + '<span>Generate ward round script</span></button></div>';
 
     html += '<div class="cx-nav"><button type="button" class="cx-btn cx-btn--ghost" data-act="cx-case-retry">Try again</button>' +
       '<button type="button" class="cx-btn cx-btn--primary" data-act="cx-back">Done</button></div>';
@@ -1909,6 +2403,7 @@
     if (r.ddx && r.ddx.shotgun) r.verdict = r.verdict === "good" ? "right-answer-thin-workup" : r.verdict;
     if (r.plan && (r.plan.harmful.length || r.plan.correct === false)) r.verdict = "incomplete";
     state.caseResult = r;
+    habitNote("case");
     if (P()) {
       // Choosing to examine a relevant finding is a real clinical decision, but tapping to reveal
       // it demonstrates neither reading nor interpreting it - no question is asked. Record null
@@ -2397,12 +2892,13 @@
 
     var html = header(p.title, p.subtitle, "cx-back");
 
-    // Action banner: Present Case to Consultant
-    html += '<div class="cx-sec"><div class="cx-notice" style="background:var(--cx-teach-soft);border:1px solid rgba(29,78,216,.2);margin-bottom:12px;">' +
-      ic("record_voice_over") + '<div><b>Present to Consultant</b>' +
-      '<span>Ready for university ward rounds or exam presentation? Generate the exact spoken script.</span></div>' +
-      '<button type="button" class="cx-btn cx-btn--primary" style="margin-top:8px;width:100%;" data-act="cx-script-gen" data-id="' + esc(p.id) + '">' +
-      ic("assignment") + ' Generate Spoken Presentation Script</button></div></div>';
+    // Action card: Present to Consultant. The text sits on top and the button runs the card's full width
+    // underneath (owner 2026-12-16: it used to squeeze in beside the text as a four-line blob).
+    html += '<div class="cx-sec"><div class="cx-present">' +
+      '<div class="cx-present-top">' + ic("record_voice_over") + '<div class="cx-present-txt"><b>Present to Consultant</b>' +
+      '<span>Ready for ward rounds or an exam presentation? Get the exact spoken script, and hear it read aloud.</span></div></div>' +
+      '<button type="button" class="cx-btn cx-btn--primary cx-present-btn" data-act="cx-script-gen" data-id="' + esc(p.id) + '">' +
+      ic("assignment") + '<span>Generate spoken script</span></button></div></div>';
 
     // Tabs
     var tabs = [
@@ -2477,7 +2973,7 @@
       var dm = layers.dontMiss || [];
       html += '<div class="cx-sec-h" style="margin-left:0;">Emergency "Don\'t Miss" Diagnoses</div>';
       for (var m = 0; m < dm.length; m++) {
-        html += '<div class="cx-pres-card" style="border-left:4px solid var(--cx-bad);">' +
+        html += '<div class="cx-pres-card" style="">' +
           '<div style="font-weight:800;font-size:16px;color:var(--cx-bad);margin-bottom:4px;">' + esc(dm[m].disease) + '</div>' +
           '<div style="font-size:13.5px;margin-bottom:6px;"><b>Clinical Clue:</b> ' + esc(dm[m].clue) + '</div>' +
           '<div style="font-size:13.5px;background:var(--cx-bad-bg);padding:8px 10px;border-radius:var(--cx-r-ctl);color:var(--cx-bad);line-height:1.45;">' +
@@ -2526,7 +3022,10 @@
     }
 
     html += '</div>';
+    // Owner 2027-01-02: figures always last, never above the main parts.
+    if (redrawFigsOn()) html += '<div class="cx-sec cx-redraw-sec"><div class="cx-redraw-slot" data-rf-key="' + esc(p.id) + '"></div></div>';
     host.innerHTML = html;
+    wireRedrawSlot(host, p.id);
   }
 
   /* ── screen: spoken case presentation script ──────────────────────────────── */
@@ -2814,7 +3313,48 @@
 
   function openScript(id) {
     state.scriptData = generateScriptForPresentation(id);
+    scriptVoiceStop();
+    try { if (window.SMD_SPEAK && SMD_SPEAK.load) SMD_SPEAK.load(); } catch (e) {}   // the voice file is ready by the Read aloud tap
     go("script");
+  }
+
+  /* Read aloud uses PrepNucleus Voice mode's reader (owner 2026-12-16): SMD_SPEAK.say(..., { natural: true }) waits for the
+     on-device Phonon voice (a first download shows "Getting the natural voice", one time, 65 MB, then it works offline),
+     shapes the text like the lessons do, and falls back to the phone's own voice only when Phonon cannot run here.
+     Nothing leaves the phone. The whole script is read, not the first 1500 characters. */
+  function scriptText(sd) {
+    var out = [];
+    if (sd && sd.sections) for (var i = 0; i < sd.sections.length; i++) out.push(String(sd.sections[i].heading || "").replace(/^\d+\.\s*/, "") + ". " + sd.sections[i].text);
+    return out.join("\n\n");
+  }
+  function scriptVoiceStop() {
+    if (!state.scriptVoice) return;
+    state.scriptVoice = null; state.scriptVoiceDl = null;
+    try { if (window.SMD_SPEAK) SMD_SPEAK.stop(); } catch (e) {}
+  }
+  function scriptVoicePaint() {
+    var root = document.getElementById("clinixRoot"); if (!root) return;
+    var btn = root.querySelector('[data-act="cx-script-read"]'), dl = root.querySelector(".cx-script-dl");
+    var on = !!state.scriptVoice, pct = state.scriptVoiceDl;
+    if (btn) { btn.setAttribute("aria-pressed", String(on)); btn.innerHTML = ic(on ? "stop_circle" : "record_voice_over") + "<span>" + (on ? "Stop reading" : "Read aloud") + "</span>"; }
+    if (dl) {
+      dl.hidden = pct == null;
+      var fill = dl.querySelector(".cx-script-dl-fill"), t = dl.querySelector(".cx-script-dl-pct");
+      if (fill) fill.style.width = Math.round((pct || 0) * 100) + "%";
+      if (t) t.textContent = Math.round((pct || 0) * 100) + "%";
+    }
+  }
+  function scriptReadToggle() {
+    var SP = window.SMD_SPEAK;
+    if (state.scriptVoice) { scriptVoiceStop(); scriptVoicePaint(); return; }
+    if (!SP) { toast("Reading aloud is not available on this device"); return; }
+    var txt = scriptText(state.scriptData); if (!txt) return;
+    var run = {}; state.scriptVoice = run; state.scriptVoiceDl = null;
+    SP.unlock();   // inside the tap: iOS lets audio start only from a tap
+    scriptVoicePaint();
+    SP.say(txt, { natural: true, rate: 0.95, onProgress: function (p) { if (state.scriptVoice !== run) return; state.scriptVoiceDl = p; scriptVoicePaint(); } })
+      .then(function () { if (state.scriptVoice === run) { state.scriptVoice = null; state.scriptVoiceDl = null; scriptVoicePaint(); } },
+        function () { if (state.scriptVoice === run) { state.scriptVoice = null; state.scriptVoiceDl = null; scriptVoicePaint(); toast("Reading aloud is not available on this device"); } });
   }
 
   function renderScript(host) {
@@ -2823,10 +3363,15 @@
 
     var html = header(sd.title, "Formal spoken presentation for examiners & ward rounds", "cx-back");
 
+    var reading = !!state.scriptVoice, pct = state.scriptVoiceDl;
     html += '<div class="cx-script-bar">' +
-      '<button type="button" class="cx-btn cx-btn--primary" style="flex:1;" data-act="cx-script-copy">' + ic("content_copy") + ' Copy Full Script</button>' +
-      '<button type="button" class="cx-btn cx-btn--ghost" style="flex:1;" data-act="cx-script-read">' + ic("record_voice_over") + ' Read Aloud</button>' +
-      '</div>';
+      '<button type="button" class="cx-btn cx-btn--primary cx-present-btn" data-act="cx-script-copy">' + ic("content_copy") + '<span>Copy script</span></button>' +
+      '<button type="button" class="cx-btn cx-btn--ghost cx-present-btn" aria-pressed="' + reading + '" data-act="cx-script-read">' + ic(reading ? "stop_circle" : "record_voice_over") + '<span>' + (reading ? "Stop reading" : "Read aloud") + '</span></button>' +
+      '</div>' +
+      // First use only: the one-time natural voice download, as in PrepNucleus Voice mode.
+      '<div class="cx-script-dl" role="status"' + (pct == null ? " hidden" : "") + '><div class="cx-script-dl-t"><b>Getting the natural voice</b>' +
+      '<span>One time, 65 MB. Reading starts when it is ready. <span class="cx-script-dl-pct">' + Math.round((pct || 0) * 100) + '%</span></span></div>' +
+      '<div class="cx-script-dl-bar"><div class="cx-script-dl-fill" style="width:' + Math.round((pct || 0) * 100) + '%"></div></div></div>';
 
     html += '<div class="cx-script-box">';
     for (var i = 0; i < sd.sections.length; i++) {
@@ -3422,6 +3967,31 @@
     var wv = host.querySelector("canvas.cx-wave"); if (wv) startWave(wv, wv.getAttribute("data-wave"));
   }
 
+  function PRACTICALS() {
+    return (typeof window !== "undefined" && window.SMD_CLINIX_PRACTICALS) || null;
+  }
+
+  function renderPracticals(host) {
+    var P = PRACTICALS();
+    if (!P) {
+      host.innerHTML = header("Practicals", "Loading practicals...") + skeleton();
+      return;
+    }
+    P.render(host, state, {
+      go: go,
+      header: header,
+      emptyState: emptyState,
+      ic: ic,
+      esc: esc,
+      haptic: haptic,
+      toast: toast,
+      locked: locked,
+      isPro: isPro,
+      repaint: repaint,
+      show: show
+    });
+  }
+
   /* ── router ──────────────────────────────────────────────────────────────── */
 
   var SCREENS = {
@@ -3430,8 +4000,52 @@
     tutor: renderTutor, case: renderCase, skills: renderSkills, sandbox: renderPhysiologySandbox,
     presentations: renderPresentations, presentation: renderPresentation, script: renderScript,
     abg: renderAbg, spotter: renderSpotter, chief: renderChief, soundlab: renderSoundLab,
-    practice: renderPractice
+    practice: renderPractice, practicals: renderPracticals,
+    hplan: function (h) { if (HB()) HB().renderPlan(h, habitCtx()); else h.innerHTML = header("Study plan"); },
+    hsetup: function (h) { if (HB()) HB().renderSetup(h, habitCtx()); else h.innerHTML = header("Study plan"); }
   };
+  // Heart sounds (hs, hsl, hsd, hsc, hsg) and Lung sounds (rs, ...): clinix-sounds.js draws them.
+  ["hs", "hsl", "hsd", "hsc", "hsg", "rs", "rsl", "rsd", "rsc", "rsg"].forEach(function (k) {
+    SCREENS[k] = function (h) { if (SND()) SND().render(k, h, sndCtx()); else h.innerHTML = header(k.charAt(0) === "h" ? "Heart sounds" : "Lung sounds"); };
+  });
+  SCREENS.ps = function (h) { if (PS()) PS().render(h, sndCtx()); else h.innerHTML = header("PocketSteth", "Loading"); }; // pocketsteth
+
+  /* What clinix-sounds.js may use from the screens. */
+  function sndCtx() {
+    return {
+      ic: ic, esc: esc, header: header, row: row, go: go, back: back, repaint: repaint, toast: toast, haptic: haptic, celebrate: celebrate,
+      top: function () { return state.stack[state.stack.length - 1] || "home"; },
+      // Back to a screen already on the stack (the course home), else open it.
+      toScreen: function (key) {
+        var i = state.stack.lastIndexOf(key);
+        if (i < 0) return go(key);
+        stopAudio(); state.stack.length = i + 1; show(key);
+      },
+      note: function (kind) { habitNote(kind, null); },
+      prepOn: function () { try { var B = window.SMD_CX_BRIDGE; return !!(B && B.on && B.on() && B.openPrep); } catch (e) { return false; } },
+      openPrep: function (id) { try { var B = window.SMD_CX_BRIDGE; return !!(B && B.openPrep(id)); } catch (e) { return false; } }
+    };
+  }
+  // A course row's second line: where the student is, once they have started.
+  function sndSub(cid, dflt) {
+    try {
+      var st = SND().store(cid), n = 0, k;
+      for (k in st.done) if (st.done[k]) n++;
+      return n ? n + (n === 1 ? " lesson done" : " lessons done") + ", listen and test your ear" : dflt;
+    } catch (e) { return dflt; }
+  }
+
+  /* What clinix-habit.js may use from the screens. */
+  function habitCtx() {
+    return {
+      state: state, catalog: state.catalog, ic: ic, esc: esc, header: header, row: row, progressBar: progressBar,
+      go: go, back: back, repaint: repaint, toast: toast, haptic: haptic, celebrate: celebrate, locked: locked, P: P,
+      openDisease: function (id, o) { state.jumpAssess = !!(o && o.assess) && !diseaseLocked(id); openDisease(id); }
+    };
+  }
+  // The topic the student is in right now (a lesson, station, case or viva inside a topic), else null.
+  function topicNow() { return state.stack.indexOf("disease") >= 0 ? state.diseaseId || null : null; }
+  function habitNote(kind, topic) { try { if (HB()) HB().note(kind, topic === undefined ? topicNow() : topic); } catch (e) {} }
 
   function host() { return document.getElementById("clinixScroll"); }
 
@@ -3509,6 +4123,7 @@
     if (!SCREENS[key]) return;
     stopAudio();
     vivaStopListening();
+    scriptVoiceStop();
     if (key !== "spotter") stopSpotterTimer();
     if (state.stack[state.stack.length - 1] !== key) state.stack.push(key);
     show(key);
@@ -3517,15 +4132,19 @@
   function repaint() { show(state.stack[state.stack.length - 1] || "home", true); }
 
   function back() {
+    if (state.stack[state.stack.length - 1] === "ps" && PS() && PS().back()) return; // pocketsteth
     stopTimer();
     stopAudio();
     stopSpotterTimer();
+    scriptVoiceStop();
     if (state.stack.length <= 1) { haptic("light"); closeMod(); return; }
+    // Opened on a topic from PrepNucleus (clinix-bridge.js): one Back from that topic returns to the question.
+    if (state.closeOnBack && state.stack.length === state.closeOnBack) { state.closeOnBack = 0; haptic("light"); closeMod(); return; }
     state.stack.pop();
     show(state.stack[state.stack.length - 1] || "home");
   }
 
-  function closeMod() { stopAudio(); vivaStopListening(); stopSpotterTimer(); try { if (window.CLINIX && CLINIX.close) CLINIX.close(); } catch (e) {} }
+  function closeMod() { stopAudio(); vivaStopListening(); stopSpotterTimer(); scriptVoiceStop(); try { if (window.CLINIX && CLINIX.close) CLINIX.close(); } catch (e) {} }
 
   /* Audio must never outlive the screen that started it. A breath sound still playing after the
    * student has moved on is disorienting and reads as a bug. */
@@ -3567,6 +4186,8 @@
 
   function stopAudio() {
     state.audioKind = null;
+    try { if (SND()) SND().stop(); } catch (e) {}
+    try { if (PS()) PS().stop(); } catch (e) {} // pocketsteth
     try { if (window.SMD_CLINIX_AUDIO) SMD_CLINIX_AUDIO.stopAll(); } catch (e) {}
   }
   function playAudio(kind) {
@@ -3665,7 +4286,15 @@
       P().completeLesson(state.skillId, state.diseaseId);
       P().savePosition({ diseaseId: state.diseaseId, chapterId: state.chapterId, skillId: state.skillId, turnIndex: 0 });
     }
+    try {
+      var dName = (state.built && state.built.disease && state.built.disease.name) || "";
+      var sTitle = (state.skill && state.skill.title) || "";
+      document.dispatchEvent(new CustomEvent("smd:clinix-completed", {
+        detail: { diseaseId: state.diseaseId, diseaseName: dName, skillId: state.skillId, skillTitle: sTitle }
+      }));
+    } catch (e) {}
     if (!celebrate("Lesson completed", (state.built && state.built.disease && state.built.disease.name) || "CliniX", "clinix-lesson:" + state.diseaseId + ":" + state.skillId)) haptic("success");
+    habitNote("lesson", state.diseaseId);
     back();
   }
 
@@ -3676,13 +4305,17 @@
     state.stationDef = null;
     for (var i = 0; i < sts.length; i++) if (sts[i].id === id) state.stationDef = sts[i];
     state.station = st;
+    state.stationMode = "exam";
+    state.stationStarted = false;
     state.stationChecked = {};
     state.stationResult = null;
     state.stationTimeUp = false;
     state.stationUsed = 0;
-    state.stationEndsAt = Date.now() + st.seconds * 1000;
+    state.stationEndsAt = 0;
+    state.examSession = null;
+    state.stationAttempt = (state.stationAttempt || 0) + 1;
+    stopTimer();
     go("station");
-    startTimer();
   }
 
   /* Surgical tick: rewrite the clock text only. Repainting the whole station once a second was
@@ -3717,10 +4350,17 @@
   function finishStation() {
     stopTimer();
     state.stationUsed = Math.min(state.station.seconds, state.station.seconds - stationLeft());
-    var checked = [];
-    for (var k in state.stationChecked) if (state.stationChecked[k]) checked.push(k);
-    var r = M().scoreStation(state.station, checked);
+    var r;
+    var isExam = (state.stationMode || "exam") === "exam" && state.examSession;
+    if (isExam) {
+      r = state.examSession.score(state.stationTimeUp);
+    } else {
+      var checked = [];
+      for (var k in state.stationChecked) if (state.stationChecked[k]) checked.push(k);
+      r = M().scoreStation(state.station, checked);
+    }
     state.stationResult = r;
+    habitNote("station");
     /* One recorded attempt per CHECKLIST ITEM, exactly like Learn and Viva record one per probe.
      *
      * This used to collapse every item for a skill into a single verdict -
@@ -3733,11 +4373,20 @@
       for (var n = 0; n < state.station.items.length; n++) {
         var it = state.station.items[n];
         if (!it.skillId) continue;
-        var got = !!state.stationChecked[it.id];
+        var got;
+        var given;
+        if (isExam) {
+          var ans = r.picks && r.picks[it.id];
+          got = !!(ans && ans.isCorrect);
+          given = ans ? (ans.pickedText || (got ? "(performed)" : "(incorrect)")) : "(not attempted)";
+        } else {
+          got = !!state.stationChecked[it.id];
+          given = got ? "(performed)" : "(not performed)";
+        }
         P().record(it.skillId, got, {
           mode: "osce",
           probe: it.label || it.text || state.station.title,
-          given: got ? "(performed)" : "(not performed)"
+          given: given
         });
       }
     }
@@ -3780,6 +4429,7 @@
     if (!cur || state.vivaState.lastAnswer) return;
     var res = M().markAnswer(cur.q.probe, given);
     state.vivaState.count++;   // answering counts now, whether or not a verdict is in yet
+    if (state.vivaState.count >= 3 && !state.vivaState.habitNoted) { state.vivaState.habitNoted = true; habitNote("viva"); }   // three answers: a viva session for the daily plan
     if (res.needsJudge && flag("smd_clinix_tutor") && window.SMD_CLINIX_TUTOR && SMD_CLINIX_TUTOR.vivaAvailable()) {
       state.vivaState.lastAnswer = { correct: null, given: given, pending: true };
       repaint();
@@ -4112,6 +4762,19 @@
 
       case "cx-close": haptic("light"); closeMod(); return;
       case "cx-back": haptic("light"); back(); return;
+      case "cx-rfig": {
+        var rfk = t.getAttribute("data-rf-key") || "", rfb = t.getAttribute("data-rf-bucket") || "clinix", rfi = parseInt(t.getAttribute("data-i"), 10) || 0;
+        var rlist = redrawListFor(rfk, rfb), ritem = rlist[rfi];
+        if (!ritem) return;
+        haptic("tap");
+        if (window.SMD_IMGLIB && SMD_IMGLIB.openList) { SMD_IMGLIB.openList(rlist, rfi); return; }
+        if (window.PREP_VIEWER && PREP_VIEWER.open) {
+          var im = t.querySelector ? t.querySelector("img") : null;
+          var rs = (im && im.currentSrc) || (im && im.getAttribute("src") && im.getAttribute("src").indexOf("data:image/gif") !== 0 && im.getAttribute("src").charAt(0) !== "#" ? im.getAttribute("src") : "") || redrawSrcUrl(ritem.s);
+          PREP_VIEWER.open({ src: rs, alt: ritem.a || ritem.t, caption: ritem.c || ritem.t, legend: ritem.c || ritem.t, isRedraw: true, from: t });
+        }
+        return;
+      }
 
       case "cx-system":
         if (locked(C() && C().systemById(state.catalog, id))) {
@@ -4125,6 +4788,7 @@
       case "cx-lesson": haptic("tap"); openLesson(id); return;
       case "cx-competency": haptic("tap"); go("competency"); return;
       case "cx-skills": haptic("tap"); openSkills(); return;
+      case "cx-skill-sys": haptic("tap"); state.skillSys = id || ""; refreshSkillsList(); return;
       case "cx-skill": haptic("tap"); openSkillLesson(id); return;
 
       case "cx-turn-next": nextTurn(); return;
@@ -4148,6 +4812,77 @@
         haptic("tap"); repaint(); return;
 
       case "cx-station": haptic("tap"); startStation(id); return;
+      case "cx-station-mode":
+        state.stationMode = t.getAttribute("data-mode") || "exam";
+        haptic("tap"); repaint(); return;
+      case "cx-station-start":
+        state.stationStarted = true;
+        state.stationEndsAt = Date.now() + (state.station ? state.station.seconds : 300) * 1000;
+        if ((state.stationMode || "exam") === "exam") {
+          if (typeof window !== "undefined" && window.SMD_CLINIX_OSCE_EXAM) {
+            state.examSession = window.SMD_CLINIX_OSCE_EXAM.createSession(state.station, {
+              pool: (state.built && state.built.skills) || (state.skillsAll && state.skillsAll.skills),
+              attempt: state.stationAttempt || 1
+            });
+          }
+        }
+        startTimer();
+        haptic("tap"); repaint(); return;
+      case "cx-exam-pick": {
+        if (!state.examSession) return;
+        var optIdx = parseInt(t.getAttribute("data-idx"), 10);
+        var res = state.examSession.pickOption(optIdx);
+        if (res) {
+          haptic(res.isCorrect ? "success" : "error");
+          repaint();
+        }
+        return;
+      }
+      case "cx-exam-next":
+        if (state.examSession) {
+          state.examSession.continueAfterFeedback();
+          if (state.examSession.getStateKind() === "done") {
+            finishStation();
+          } else {
+            haptic("tap");
+            repaint();
+          }
+        }
+        return;
+      case "cx-arrange-place":
+        if (state.examSession) {
+          state.examSession.placeArrangeItem(id);
+          haptic("tap");
+          repaint();
+        }
+        return;
+      case "cx-arrange-remove":
+        if (state.examSession) {
+          state.examSession.removeArrangeItem(id);
+          haptic("tap");
+          repaint();
+        }
+        return;
+      case "cx-arrange-confirm":
+        if (state.examSession) {
+          var arrRes = state.examSession.confirmArrange();
+          if (arrRes) {
+            haptic(arrRes.passed ? "success" : "light");
+            repaint();
+          }
+        }
+        return;
+      case "cx-arrange-next":
+        if (state.examSession) {
+          state.examSession.continueAfterArrange();
+          if (state.examSession.getStateKind() === "done") {
+            finishStation();
+          } else {
+            haptic("tap");
+            repaint();
+          }
+        }
+        return;
       case "cx-station-check":
         state.stationChecked[id] = !state.stationChecked[id];
         haptic("tap"); repaint(); return;
@@ -4350,29 +5085,7 @@
         } catch (e) { toast("Copied"); }
         haptic("tap"); return;
       }
-      case "cx-script-read": {
-        try {
-          if (window.speechSynthesis) {
-            if (window.speechSynthesis.speaking) {
-              window.speechSynthesis.cancel();
-              toast("Audio paused");
-            } else {
-              var fullTxt = "";
-              var sdat = state.scriptData;
-              if (sdat && sdat.sections) {
-                for (var sdi = 0; sdi < sdat.sections.length; sdi++) fullTxt += sdat.sections[sdi].heading + ". " + sdat.sections[sdi].text + " ";
-              }
-              var utter = new SpeechSynthesisUtterance(fullTxt.substring(0, 1500));
-              utter.rate = 0.95;
-              window.speechSynthesis.speak(utter);
-              toast("Narrating presentation script...");
-            }
-          } else {
-            toast("Speech synthesis not supported on this device");
-          }
-        } catch (e) {}
-        haptic("tap"); return;
-      }
+      case "cx-script-read": scriptReadToggle(); haptic("tap"); return;
       case "cx-abg": haptic("tap"); openAbg(); return;
       case "cx-abg-preset": {
         var pre = ABG_PRESETS[id];
@@ -4412,6 +5125,7 @@
         state.spotterIndex++;
         if (state.spotterIndex >= SPOTTER_QUESTIONS.length) {
           state.spotterDone = true;
+          habitNote("spotter", null);
         } else {
           startSpotterTimer();
         }
@@ -4430,11 +5144,36 @@
         state.chiefIndex++;
         if (state.chiefIndex >= CHIEF_QUESTIONS.length) {
           state.chiefDone = true;
+          habitNote("chief", null);
         }
         haptic("tap"); repaint(); return;
       }
       case "cx-chief-retry": openChief(); return;
       case "cx-soundlab": haptic("tap"); openSoundLab(); return;
+      case "cx-hs": case "cx-rs": haptic("tap"); if (SND()) SND().open(act === "cx-hs" ? "heart" : "lung", sndCtx()); return;
+      case "cx-ps": haptic("tap"); if (psFlagOn()) { loadPocketSteth().then(function (ps) { if (ps) ps.open(sndCtx()); }, function () { toast("Could not load PocketSteth"); }); } return; // pocketsteth
+      case "cx-practicals":
+        haptic("tap");
+        if (PRACTICALS()) PRACTICALS().setSubject(null);
+        go("practicals");
+        return;
+      case "cx-practicals-system":
+        haptic("tap");
+        if (PRACTICALS()) PRACTICALS().setSubject(id || state.systemId);
+        go("practicals");
+        return;
+      default: {
+        if (act.indexOf("cx-h-") === 0 && HB() && HB().act(act, t, habitCtx())) return;
+        if (act.indexOf("cx-snd-") === 0 && SND() && SND().act(act, t, sndCtx())) return;
+        if (act.indexOf("ps-") === 0 && PS() && PS().act(act, t, sndCtx())) return; // pocketsteth
+        var Prac = PRACTICALS();
+        if (Prac && act.indexOf("cx-prac-") === 0) {
+          if (Prac.handleAction(act, t, state, {
+            go: go, header: header, emptyState: emptyState, ic: ic, esc: esc,
+            haptic: haptic, toast: toast, locked: locked, isPro: isPro, repaint: repaint, show: show
+          })) return;
+        }
+      }
     }
   }
 
@@ -4481,6 +5220,12 @@
       state.ddxQuery = String(t.value || "");
       var rs = document.getElementById("cxDxResults");
       if (rs) rs.innerHTML = dxResultsHTML(state.casePhase === "differential");
+      return;
+    }
+    if (t && t.id === "cxSkillQ") { state.skillQ = String(t.value || ""); refreshSkillsList(); return; }
+    if (t && t.id === "cxPracSearchInput") {
+      var Prac = PRACTICALS();
+      if (Prac && Prac.onSearchInput) Prac.onSearchInput(t.value, { esc: esc, ic: ic, emptyState: emptyState });
       return;
     }
     /* The physiology sliders. A full repaint replaces the range element the student has their
@@ -4534,6 +5279,7 @@
     if (!scrollHostOf(root)) root.innerHTML = '<div class="cx-scroll" id="clinixScroll"></div>';
     init(root);
     state.stack = ["home"];
+    state.closeOnBack = 0;
     show("home");
     // Catalog loads after the first paint, so the shell appears immediately and then fills in.
     C().loadCatalog().then(function (cat) {
@@ -4543,7 +5289,7 @@
   }
 
   /* Progress is per person and must not survive into the next account on this device. */
-  function wipe() { stopAudio(); try { if (P() && P().deleteAll) P().deleteAll(); } catch (e) {} }
+  function wipe() { stopAudio(); try { if (P() && P().deleteAll) P().deleteAll(); } catch (e) {} try { if (HB()) HB().wipe(); } catch (e) {} try { if (SND()) SND().wipe(); } catch (e) {} }
   var _signoutWired = false;
   function wireSignout() {
     if (_signoutWired || typeof window === "undefined") return;
@@ -4561,6 +5307,8 @@
   var API = {
     mount: mount, go: go, back: back, wipe: wipe,
     openDisease: openDisease,   // deep links (clinix.js openDeep): the Pro lock is enforced inside it
+    // clinix.js openTopic(): a topic from PrepNucleus; closeOnBack makes one Back from it return to PrepNucleus.
+    openTopic: function (id, o) { state.closeOnBack = o && o.closeOnBack ? 2 : 0; openDisease(id); },
     SCREENS: SCREENS,
     _state: function () { return state; },
     _finishStation: finishStation,

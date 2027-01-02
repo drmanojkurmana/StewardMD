@@ -1,0 +1,117 @@
+{
+ "id": "meningitis-in-children",
+ "title": "Meningitis in children",
+ "subject": "paediatrics",
+ "population": "Children",
+ "basis": "international",
+ "aliases": [
+  "Meningitis in children",
+  "bacterial meningitis in children",
+  "meningitis in a child",
+  "childhood meningitis",
+  "Pediatric meningitis"
+ ],
+ "summary": "Stabilise ABCs, draw blood cultures, and administer IV dexamethasone plus empiric IV ceftriaxone (with vancomycin where pneumococcal resistance is high) immediately, never delay antibiotics for LP or CT.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Fever, severe headache, vomiting, photophobia, neck stiffness, and Kernig/Brudzinski signs in older children.",
+    "In infants: high-pitched cry, irritability or lethargy, poor feeding, bulging anterior fontanelle, seizures, or temperature instability.",
+    "Non-blanching petechial/purpuric rash strongly suggests Neisseria meningitidis.",
+    "Focal neurological deficits, papilloedema, or Cushing triad (bradycardia, hypertension, irregular breathing) indicate raised ICP."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Secure airway, give O2, establish IV access, check blood glucose, and treat shock (20 mL/kg isotonic crystalloid bolus) or seizures.",
+    "Draw 2 blood cultures, CBC, electrolytes, CRP, and coagulation screen.",
+    "Give IV dexamethasone immediately before or with the first antibiotic dose (children >3 months; not neonates).",
+    "Administer empiric IV ceftriaxone (or cefotaxime) plus vancomycin within 30 to 60 minutes; perform LP only if no contraindications (shock, GCS <9, focal signs, papilloedema, coagulopathy)."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Lumbar puncture (CSF cell count/differential, glucose with paired blood glucose, protein, Gram stain, culture, multiplex PCR/latex antigen).",
+    "Blood cultures (x2), CBC, serum Na/K/Ca, RFT, LFT, CRP/procalcitonin, coagulation profile.",
+    "Neuroimaging (CT/MRI brain) prior to LP only if focal deficit, papilloedema, severely depressed GCS, or immunocompromised."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Start empiric IV 3rd-generation cephalosporin + vancomycin immediately; add ampicillin if <3 months old or immunocompromised (Listeria coverage).",
+    "Tailor antibiotics and duration once CSF culture/PCR returns: N. meningitidis 5 to 7 days, H. influenzae 7 to 10 days, S. pneumoniae 10 to 14 days, Gram-negative bacilli 21 days.",
+    "Maintain isotonic maintenance IV fluids (avoid hypotonic fluids due to SIADH risk) and monitor serum sodium, head circumference (infants), and neuro status.",
+    "Arrange formal audiology testing before or soon after discharge (sensorineural hearing loss is the most common sequela)."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "All suspected cases require urgent inpatient admission; transfer to PICU if GCS <12, refractory seizures, septic shock, purpura fulminans, or signs of raised ICP/herniation.",
+    "Neurosurgical referral if subdural empyema, brain abscess, or hydrocephalus develops."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Delaying antibiotics to obtain a CT scan or perform a difficult lumbar puncture.",
+    "Using ceftriaxone in neonates (<28 days), which risks kernicterus and fatal calcium-ceftriaxone precipitation.",
+    "Forgetting post-discharge hearing assessment and close-contact chemoprophylaxis (rifampicin/ciprofloxacin/ceftriaxone) for meningococcal disease."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Empiric (>1 to 3 months)",
+   "dose": "Ceftriaxone 50 mg/kg IV q12h (100 mg/kg/day, max 2 g q12h) OR Cefotaxime 50 mg/kg IV q6h (200 mg/kg/day, max 2 g q4 to 6h) PLUS Vancomycin 15 mg/kg IV q6h (60 mg/kg/day; target trough 15 to 20 mcg/mL)."
+  },
+  {
+   "name": "Neonates / <3 months (Listeria/GBS/E. coli)",
+   "dose": "Ampicillin 75 mg/kg IV q6h (neonates 50 to 100 mg/kg q8 to 12h by postnatal age) + Cefotaxime 50 mg/kg IV q6 to 8h (avoid ceftriaxone in neonates due to bilirubin displacement/calcium precipitation)."
+  },
+  {
+   "name": "Adjunctive steroid (>3 months, bacterial suspected)",
+   "dose": "Dexamethasone 0.15 mg/kg IV q6h for 2 to 4 days (first dose just before or with 1st antibiotic)."
+  },
+  {
+   "name": "Adult dose reference",
+   "dose": "Ceftriaxone 2 g IV q12h + Vancomycin 15 to 20 mg/kg IV q8 to 12h (+ Ampicillin 2 g IV q4h if >50 yr/immunocompromised) + Dexamethasone 10 mg IV q6h x 4 days."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Ceftriaxone needs no renal adjustment; extend cefotaxime/ampicillin intervals if CrCl <30 to 50 mL/min; adjust vancomycin by trough levels."
+  },
+  {
+   "name": "Pregnancy (adolescents)",
+   "dose": "Pregnancy (adult doses; all three are safe): ceftriaxone 2 g IV q12h or cefotaxime 2 g IV q4 to 6h, plus ampicillin 2 g IV q4h empirically for Listeria (21 days if confirmed). Add vancomycin 25 mg/kg IV stat, then 15 mg/kg q8 to 12h if resistant pneumococcus is suspected. (ICMR AMRTG, 2025; NICE NG240, 2024)"
+  }
+ ],
+ "sources": [
+  {
+   "org": "WHO",
+   "title": "WHO guidelines on meningitis diagnosis, treatment and care",
+   "year": 2025,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/40393410/"
+  },
+  {
+   "org": "Elsevier",
+   "title": "Nelson Textbook of Pediatrics, 22nd edition",
+   "year": 2024,
+   "url": "https://shop.elsevier.com/books/nelson-textbook-of-pediatrics-2-volume-set/kliegman/978-0-323-88305-4"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

@@ -91,11 +91,11 @@
       reason:"Bilateral pressure-type headache without systemic or neurological red flags." },
     { id:"sah", name:"Subarachnoid hemorrhage", system:"Neurology / Vascular",
       find:{ thunderclapHeadache:55, headache:20, neckStiffness:22, alteredSensorium:18, seizure:8, ageOver50:6, fever:-6 },
-      inv:["Non-contrast CT head (urgent)","LP for xanthochromia if CT negative","CT angiography"], red:["Thunderclap headache is SAH until proven otherwise — image immediately"],
+      inv:["Non-contrast CT head (urgent)","LP for xanthochromia if CT negative","CT angiography"], red:["Thunderclap headache is SAH until proven otherwise: image immediately"],
       reason:"Sudden worst-ever headache ± meningism and reduced consciousness is classic for subarachnoid hemorrhage." },
     { id:"ischemic_stroke", name:"Acute ischemic stroke", system:"Neurology / Vascular",
       find:{ focalNeuroDeficit:46, alteredSensorium:16, ageOver50:10, hypertensionHx:8, headache:4, fever:-20, neckStiffness:-14 },
-      inv:["Non-contrast CT head (urgent)","CT/MR angiography","Glucose (stroke mimic)"], red:["Time-critical — thrombolysis/thrombectomy window"],
+      inv:["Non-contrast CT head (urgent)","CT/MR angiography","Glucose (stroke mimic)"], red:["Time-critical: thrombolysis/thrombectomy window"],
       reason:"Acute focal neurological deficit favours a vascular event; image urgently and check the stroke pathway." },
     { id:"ich", name:"Intracerebral hemorrhage", system:"Neurology / Vascular",
       find:{ focalNeuroDeficit:36, headache:24, alteredSensorium:24, hypertensionHx:16, anticoagulated:16, ageOver50:6, fever:-10 },
@@ -111,7 +111,7 @@
       reason:"Headache with visual disturbance and papilloedema in the right demographic suggests raised intracranial pressure without a mass." },
     { id:"temporal_arteritis", name:"Giant cell (temporal) arteritis", system:"Rheumatology",
       find:{ headache:28, visualDisturbance:24, ageOver50:22, polyarthralgia:8, weightLoss:8 },
-      inv:["ESR / CRP (markedly raised)","Temporal artery biopsy","Start high-dose steroids if suspected"], red:["Visual loss is an emergency — do not delay steroids"],
+      inv:["ESR / CRP (markedly raised)","Temporal artery biopsy","Start high-dose steroids if suspected"], red:["Visual loss is an emergency: do not delay steroids"],
       reason:"New headache with visual symptoms in a patient over 50 with raised inflammatory markers suggests giant cell arteritis." },
 
     /* ---- Chest pain cluster ---- */
@@ -121,7 +121,7 @@
       reason:"Pressure-type / exertional chest pain with ischaemic ECG or risk factors favours an acute coronary syndrome." },
     { id:"aortic_dissection", name:"Aortic dissection", system:"Vascular emergency",
       find:{ chestPain:30, backPain:30, thunderclapHeadache:6, hypertensionHx:18, ageOver50:8, syncope:10 },
-      inv:["CT aortogram (urgent)","BP in both arms","Control HR & BP"], red:["Tearing chest/back pain with pulse/BP differential — emergency imaging"],
+      inv:["CT aortogram (urgent)","BP in both arms","Control HR & BP"], red:["Tearing chest/back pain with pulse/BP differential: emergency imaging"],
       reason:"Severe tearing chest pain radiating to the back, especially with hypertension, raises aortic dissection." },
     { id:"pe", name:"Pulmonary embolism", system:"Pulmonary / Vascular",
       find:{ pleuriticChestPain:30, dyspnea:34, hypoxia:22, tachycardia:16, legSwellingUnilateral:18, calfTenderness:12, fever:-6 },
@@ -147,13 +147,13 @@
       reason:"Orthopnoea, raised JVP and bilateral crackles favour cardiogenic pulmonary oedema rather than infection." },
     { id:"copd_exac_ni", name:"COPD exacerbation (non-infective)", system:"Pulmonary",
       find:{ dyspnea:30, knownHeartFailure:-6, fever:-6, knownCOPD:16, increasedDyspnea:14 },
-      inv:["ABG","CXR to exclude pneumonia/pneumothorax"], red:["Distinguish infective trigger — may need antibiotics"],
+      inv:["ABG","CXR to exclude pneumonia/pneumothorax"], red:["Distinguish infective trigger: may need antibiotics"],
       reason:"Increased breathlessness in known COPD without consolidation or fever may be a non-infective exacerbation." },
 
     /* ---- Shock cluster (mimics of septic shock) ---- */
     { id:"cardiogenic_shock", name:"Cardiogenic shock", system:"Cardiology / Critical care",
       find:{ hypotension:40, raisedJVP:24, bilateralCrackles:20, ecgIschemia:30, dyspnea:12, fever:-16 },
-      inv:["ECG, troponin","Echocardiogram","Lactate"], red:["Revascularisation/inotropes — not antibiotics"], tools:["shock"],
+      inv:["ECG, troponin","Echocardiogram","Lactate"], red:["Revascularisation/inotropes, not antibiotics"], tools:["shock"],
       reason:"Hypotension with pulmonary congestion and ischaemic ECG favours a primary cardiac cause of shock." },
     { id:"hypovolemic_shock", name:"Hypovolemic / haemorrhagic shock", system:"Critical care",
       find:{ hypotension:38, tachycardia:22, melena:18, anticoagulated:8, fever:-12, hemoglobin:18, syncope:14 },
@@ -172,19 +172,19 @@
     { id:"dka", name:"Diabetic ketoacidosis", system:"Endocrine",
       find:{ ketonemia:40, polyuriaPolydipsia:28, diabetesHx:24, dyspnea:10, abdominalPain:10, alteredSensorium:10, fever:-6 },
       inv:["Venous gas","Blood & urine ketones","Glucose, electrolytes","Search for precipitant (infection)"], red:["DKA protocol; look for precipitating infection"], tools:["dka"],
-      reason:"High-anion-gap acidosis with ketonaemia in a diabetic indicates DKA — search for a precipitant." },
+      reason:"High-anion-gap acidosis with ketonaemia in a diabetic indicates DKA: search for a precipitant." },
     { id:"hypoglycemia", name:"Hypoglycemia", system:"Endocrine",
       find:{ alteredSensorium:34, diabetesHx:14, seizure:8, fever:-12, neckStiffness:-12, clinicallyImproving:16, oralIntake:10 },
-      inv:["Capillary & lab glucose","Give IV dextrose"], red:["Rapidly reversible — check glucose first in any altered patient"],
+      inv:["Capillary & lab glucose","Give IV dextrose"], red:["Rapidly reversible: check glucose first in any altered patient"],
       reason:"Altered sensorium with low glucose is rapidly reversible and must be excluded first." },
     { id:"metabolic_enceph", name:"Metabolic encephalopathy", system:"Neuro / Metabolic",
       find:{ alteredSensorium:44, asterixis:30, jaundice:10, fever:-14, neckStiffness:-16, renalImpairment:10, subacuteOnset:6 },
-      inv:["Electrolytes, glucose, calcium","Renal & liver panel, ammonia","ABG"], red:["Reversible — correct the derangement"],
+      inv:["Electrolytes, glucose, calcium","Renal & liver panel, ammonia","ABG"], red:["Reversible: correct the derangement"],
       reason:"Diffuse encephalopathy without meningism, driven by a metabolic derangement." },
     { id:"hepatic_enceph", name:"Hepatic encephalopathy", system:"Hepatology",
       find:{ alteredSensorium:36, asterixis:30, jaundice:24, ascites:18, fever:-6, neckStiffness:-10 },
       inv:["Ammonia, LFT, coagulation","Identify precipitant (SBP, GI bleed)"], red:["Look for precipitating infection (e.g. SBP)"],
-      reason:"Encephalopathy with stigmata of chronic liver disease suggests hepatic encephalopathy — seek a precipitant." },
+      reason:"Encephalopathy with stigmata of chronic liver disease suggests hepatic encephalopathy: seek a precipitant." },
     { id:"drug_intox", name:"Drug intoxication / poisoning", system:"Toxicology",
       find:{ alteredSensorium:36, drugOverdose:42, seizure:8, fever:-10, neckStiffness:-12 },
       inv:["Toxidrome assessment","Paracetamol/salicylate levels","ABG, osmolar gap"], red:["Specific antidotes where available"],
@@ -213,7 +213,7 @@
     /* ---- Abdominal cluster ---- */
     { id:"pancreatitis", name:"Acute pancreatitis", system:"Gastroenterology",
       find:{ abdominalPain:34, severeAbdominalPain:24, nauseaVomiting:18, backPain:14, fever:6 },
-      inv:["Serum lipase/amylase (>3× ULN)","CT abdomen if severe/uncertain","Ultrasound for gallstones"], red:["Assess severity (organ failure) — may need ICU"],
+      inv:["Serum lipase/amylase (>3× ULN)","CT abdomen if severe/uncertain","Ultrasound for gallstones"], red:["Assess severity (organ failure): may need ICU"],
       reason:"Severe epigastric pain radiating to the back with raised lipase indicates pancreatitis." },
     { id:"peptic_ulcer", name:"Peptic ulcer disease / upper GI bleed", system:"Gastroenterology",
       find:{ abdominalPain:24, melena:30, hematemesis:30, anticoagulated:10, fever:-10 },
@@ -225,7 +225,7 @@
       reason:"Colicky pain with distension and vomiting and absolute constipation suggests obstruction." },
     { id:"mesenteric_ischemia", name:"Acute mesenteric ischemia", system:"Vascular / GI",
       find:{ severeAbdominalPain:36, abdominalPain:18, atrialFibHx:18, ageOver50:12, raised_lactate:16, fever:-4, severePain:18, lactateElevated:10, organDysfunction:6 },
-      inv:["CT angiography (mesenteric)","Lactate","Urgent surgical/vascular review"], red:["Pain out of proportion to exam — time-critical"],
+      inv:["CT angiography (mesenteric)","Lactate","Urgent surgical/vascular review"], red:["Pain out of proportion to exam: time-critical"],
       reason:"Severe pain out of proportion to examination, especially with AF or vascular disease, suggests mesenteric ischaemia." },
     { id:"biliary_colic", name:"Biliary colic / cholelithiasis", system:"Gastroenterology",
       find:{ rightUpperQuadrantPain:44, nauseaVomiting:16, murphySign:10, fever:-12, jaundice:-6, oralIntake:8, stable:6, afebrile:6, abdominalPain:4 },
@@ -243,8 +243,8 @@
     /* ---- Endocrine / metabolic / neuro ---- */
     { id:"thyroid_storm", name:"Thyroid storm", system:"Endocrine",
       find:{ fever:18, tachycardia:24, palpitations:20, alteredSensorium:16, diarrhea:10, atrialFibHx:20, weightLoss:14, toxicAppearing:6 },
-      inv:["TFTs (TSH↓, free T4/T3↑)","ECG","Burch-Wartofsky score"], red:["Life-threatening — beta-blockade, antithyroid drugs"],
-      reason:"Fever, tachycardia and agitation with thyrotoxic features suggest thyroid storm — a non-infectious cause of fever." },
+      inv:["TFTs (TSH↓, free T4/T3↑)","ECG","Burch-Wartofsky score"], red:["Life-threatening: beta-blockade, antithyroid drugs"],
+      reason:"Fever, tachycardia and agitation with thyrotoxic features suggest thyroid storm: a non-infectious cause of fever." },
     { id:"seizure_epilepsy", name:"Seizure / epilepsy", system:"Neurology",
       find:{ seizure:44, alteredSensorium:18, fever:-8 },
       inv:["Glucose, electrolytes, calcium","EEG","Neuroimaging if first seizure/focal"], red:["Status epilepticus → emergency"],
@@ -255,42 +255,42 @@
     { id:"hypertensive_enceph", name:"Hypertensive encephalopathy / PRES", system:"Neurology / Vascular",
       find:{ alteredSensorium:34, hypertensionHx:30, headache:22, visualDisturbance:20, seizure:14, nauseaVomiting:8, focalNeuroDeficit:-6, fever:-14, neckStiffness:-12 },
       inv:["Urgent BP + fundoscopy (grade III–IV retinopathy)","CT/MRI brain to exclude haemorrhage / stroke (PRES: posterior white-matter oedema)","Renal function + urinalysis"],
-      red:["Diagnosis of exclusion — image FIRST to exclude ICH/stroke; lower BP in a controlled, gradual manner"],
+      red:["Diagnosis of exclusion: image FIRST to exclude ICH/stroke; lower BP in a controlled, gradual manner"],
       disc:["GCS","pupils/reactivity","focal deficit vs diffuse","CT/MRI result","fundoscopy"],
-      reason:"Severe hypertension with a diffuse encephalopathy (± seizures, visual disturbance) and no clear focal deficit suggests hypertensive encephalopathy / PRES — exclude haemorrhage first.",
+      reason:"Severe hypertension with a diffuse encephalopathy (± seizures, visual disturbance) and no clear focal deficit suggests hypertensive encephalopathy / PRES: exclude haemorrhage first.",
       src:{ t:"Harrison's Principles of Internal Medicine", ed:"21e", ref:"Hypertensive emergencies; PRES", rev:"2026-07", note:"Diagnosis of exclusion; neuroimaging mandatory." } },
     { id:"post_ictal", name:"Post-ictal state", system:"Neurology",
       find:{ seizure:34, alteredSensorium:26, clinicallyImproving:20, focalNeuroDeficit:8, fever:-10, neckStiffness:-12 },
       inv:["Capillary + lab glucose","Electrolytes, calcium, magnesium","Neuroimaging if first seizure / focal / head injury"],
       red:["If consciousness does NOT recover between or after seizures → exclude non-convulsive status; always check glucose"],
       disc:["seizure duration & recurrence","time since seizure","glucose","recovery trajectory (GCS trend)"],
-      reason:"Transient reduced consciousness that is recovering after a witnessed seizure suggests a post-ictal state — exclude metabolic and structural triggers.",
+      reason:"Transient reduced consciousness that is recovering after a witnessed seizure suggests a post-ictal state: exclude metabolic and structural triggers.",
       src:{ t:"Harrison's Principles of Internal Medicine", ed:"21e", ref:"Seizures & status epilepticus", rev:"2026-07", note:"Post-ictal recovery distinguishes from ongoing/non-convulsive status." } },
     { id:"status_epilepticus", name:"Convulsive status epilepticus", system:"Neurology / Emergency",
       find:{ seizure:46, alteredSensorium:24, focalNeuroDeficit:6, fever:-6 },
       inv:["ABC + capillary glucose immediately","Timed benzodiazepine per protocol","Electrolytes, calcium, magnesium, toxicology","EEG + neuroimaging once stabilised"],
-      red:["≥5 min of continuous seizures, or no recovery between seizures, is status epilepticus — a time-critical emergency"],
+      red:["≥5 min of continuous seizures, or no recovery between seizures, is status epilepticus: a time-critical emergency"],
       disc:["seizure duration","recovery between seizures","glucose","precipitant (drug/withdrawal/structural)"],
-      reason:"Continuous or repeated seizures without recovery of consciousness is convulsive status epilepticus — treat immediately.",
+      reason:"Continuous or repeated seizures without recovery of consciousness is convulsive status epilepticus: treat immediately.",
       src:{ t:"Harrison's Principles of Internal Medicine", ed:"21e", ref:"Status epilepticus", rev:"2026-07", note:"Time-critical; benzodiazepine-first per protocol." } },
     { id:"ncse", name:"Non-convulsive status epilepticus", system:"Neurology",
       find:{ alteredSensorium:34, seizure:20, focalNeuroDeficit:6, fever:-8, neckStiffness:-10 },
       inv:["Urgent EEG (diagnostic)","Glucose, electrolytes","Neuroimaging"],
-      red:["Prolonged unexplained altered sensorium (± subtle motor signs) — consider NCSE; needs urgent EEG"],
+      red:["Prolonged unexplained altered sensorium (± subtle motor signs): consider NCSE; needs urgent EEG"],
       disc:["EEG","subtle motor signs (eyelid/limb twitching)","glucose","known epilepsy"],
-      reason:"Persistent unexplained altered consciousness with subtle motor signs may be non-convulsive status epilepticus — confirm on EEG.",
+      reason:"Persistent unexplained altered consciousness with subtle motor signs may be non-convulsive status epilepticus: confirm on EEG.",
       src:{ t:"Harrison's Principles of Internal Medicine", ed:"21e", ref:"Status epilepticus (NCSE)", rev:"2026-07", note:"EEG-dependent diagnosis." } },
     { id:"cvt", name:"Cerebral venous sinus thrombosis", system:"Neurology / Vascular",
       find:{ headache:30, seizure:22, focalNeuroDeficit:20, alteredSensorium:16, papilledema:16, visualDisturbance:10, fever:-4 },
       inv:["MR venography or CT venography (diagnostic)","Thrombophilia / pregnancy / OCP history","D-dimer (supportive, not exclusionary)"],
-      red:["Headache + seizures + focal signs, especially young / peripartum / prothrombotic — image the venous sinuses"],
+      red:["Headache + seizures + focal signs, especially young / peripartum / prothrombotic: image the venous sinuses"],
       disc:["pregnancy/postpartum/OCP","prothrombotic history","CT/MR venography","fundoscopy"],
       reason:"Headache with seizures and focal deficits, especially in a prothrombotic or peripartum patient, raises cerebral venous sinus thrombosis.",
       src:{ t:"Harrison's Principles of Internal Medicine", ed:"21e", ref:"Cerebral venous thrombosis", rev:"2026-07", note:"Consider in atypical stroke/seizure with headache." } },
     { id:"uraemic_enceph", name:"Uraemic encephalopathy", system:"Neuro / Renal",
       find:{ alteredSensorium:34, renalImpairment:34, asterixis:20, seizure:8, oliguria:10, fever:-12, neckStiffness:-12 },
       inv:["Renal function + electrolytes","Consider dialysis","Exclude other metabolic causes"],
-      red:["Encephalopathy with severe renal failure — reversible with dialysis"],
+      red:["Encephalopathy with severe renal failure: reversible with dialysis"],
       disc:["urea/creatinine","urine output","other metabolic contributors","dialysis status"],
       reason:"Diffuse encephalopathy with severe renal impairment (± asterixis) suggests uraemic encephalopathy.",
       src:{ t:"Harrison's Principles of Internal Medicine", ed:"21e", ref:"Uraemic encephalopathy", rev:"2026-07", note:"Reversible; dialysis-responsive." } },
@@ -299,7 +299,7 @@
       inv:["Assess with CIWA-Ar","Glucose, Mg/K/PO4","Thiamine BEFORE glucose","Exclude head injury, infection, metabolic cause"],
       red:["Give thiamine before glucose; benzodiazepine-based protocol; watch for delirium tremens"],
       disc:["alcohol history & last drink","autonomic signs (HR/BP/tremor)","glucose","thiamine given?"],
-      reason:"Seizure with autonomic hyperactivity in alcohol dependence suggests alcohol withdrawal — give thiamine and treat per protocol.",
+      reason:"Seizure with autonomic hyperactivity in alcohol dependence suggests alcohol withdrawal: give thiamine and treat per protocol.",
       src:{ t:"Harrison's Principles of Internal Medicine", ed:"21e", ref:"Alcohol withdrawal", rev:"2026-07", note:"Thiamine before glucose to prevent Wernicke." } },
     { id:"carbamate", name:"Carbamate / cholinergic poisoning", system:"Toxicology",
       find:{ miosisSecretions:36, drugOverdose:16, alteredSensorium:12, bradycardia:10, diarrhea:14, nauseaVomiting:6 },
@@ -325,7 +325,7 @@
     { id:"crystal_arthritis", name:"Crystal arthritis (gout / pseudogout)", system:"Rheumatology",
       find:{ polyarthralgia:24, jointSwelling:30, fever:8, alcoholExcess:18 },
       inv:["Joint aspiration + polarised microscopy","Serum urate (off-attack)"], red:["Septic arthritis must be excluded by aspiration"],
-      reason:"Acute mono/oligoarticular hot joint may be crystal-induced — but exclude septic arthritis by aspiration." },
+      reason:"Acute mono/oligoarticular hot joint may be crystal-induced, but exclude septic arthritis by aspiration." },
 
     /* ---- Further Internal Medicine breadth ---- */
     { id:"sle_flare", name:"SLE / autoimmune flare", system:"Rheumatology",
@@ -346,11 +346,11 @@
       reason:"Progressive exertional dyspnoea with fine bibasal crackles and no fever points to interstitial lung disease." },
     { id:"pleural_effusion", name:"Pleural effusion", system:"Pulmonary",
       find:{ dyspnea:26, pleuriticChestPain:16, hypoxia:10, fever:-4, crepitations:12, subacuteOnset:10, weightLoss:12, coughRadio:8 },
-      inv:["CXR / thoracic ultrasound","Diagnostic pleural tap (Light's criteria)"], red:["Empyema if infected — needs drainage"],
+      inv:["CXR / thoracic ultrasound","Diagnostic pleural tap (Light's criteria)"], red:["Empyema if infected: needs drainage"],
       reason:"Breathlessness with reduced breath sounds and stony dullness suggests a pleural effusion; tap to characterise." },
     { id:"tamponade", name:"Cardiac tamponade", system:"Cardiology / Emergency",
       find:{ dyspnea:24, hypotension:30, raisedJVP:30, tachycardia:18, chestPain:8 },
-      inv:["Urgent echocardiogram","ECG (electrical alternans)"], red:["Obstructive shock — urgent pericardiocentesis"],
+      inv:["Urgent echocardiogram","ECG (electrical alternans)"], red:["Obstructive shock: urgent pericardiocentesis"],
       reason:"Hypotension with raised JVP and muffled heart sounds (Beck's triad) suggests cardiac tamponade." },
     { id:"htn_emergency", name:"Hypertensive emergency", system:"Cardiology / Neuro",
       find:{ headache:22, hypertensionHx:24, visualDisturbance:16, papilledema:18, chestPain:12, focalNeuroDeficit:10 },
@@ -366,12 +366,12 @@
       reason:"Jaundice and transaminitis after a hepatotoxic drug/overdose, without sepsis, suggests toxic hepatitis." },
     { id:"ibd_flare", name:"Inflammatory bowel disease flare", system:"Gastroenterology",
       find:{ diarrhea:26, bloodyStool:26, abdominalPain:16, weightLoss:18, fever:6, subacuteOnset:16 },
-      inv:["Stool studies (exclude infection/C. difficile)","CRP, faecal calprotectin","Endoscopy"], red:["Toxic megacolon — surgical emergency"],
+      inv:["Stool studies (exclude infection/C. difficile)","CRP, faecal calprotectin","Endoscopy"], red:["Toxic megacolon: surgical emergency"],
       reason:"Chronic bloody diarrhoea with weight loss suggests an IBD flare, but infective colitis must be excluded first." },
     { id:"ttp_hus", name:"Thrombotic microangiopathy (TTP/HUS)", system:"Hematology",
       find:{ thrombocytopenia:30, alteredSensorium:16, fever:10, focalNeuroDeficit:8, hematuria:6, mucocutaneousBleeding:12, renalImpairment:10, darkUrine:10, petechialRash:8, jaundice:6 },
-      inv:["Blood film (schistocytes)","LDH, haptoglobin, bilirubin","ADAMTS13"], red:["Haematological emergency — urgent plasma exchange"],
-      reason:"Microangiopathic haemolysis with thrombocytopenia and neurological signs suggests TTP — do not transfuse platelets reflexively." },
+      inv:["Blood film (schistocytes)","LDH, haptoglobin, bilirubin","ADAMTS13"], red:["Haematological emergency: urgent plasma exchange"],
+      reason:"Microangiopathic haemolysis with thrombocytopenia and neurological signs suggests TTP: do not transfuse platelets reflexively." },
     { id:"HLH", name:"Hemophagocytic Lymphohistiocytosis (HLH)", system:"Hematology / Immunology",
       find:{ fever:30, cytopenia:24, hepatosplenomegaly:20, splenomegaly:14, lymphadenopathy:10, organDysfunction:10, weightLoss:8, jaundice:8, nightSweats:8, mucocutaneousBleeding:8, rigors:6 },
       inv:["Ferritin (often >10,000 µg/L in adults)","Triglycerides and fibrinogen","FBC + film (≥2-lineage cytopenias)","Soluble CD25 / NK-cell activity","Bone marrow for hemophagocytosis","Trigger work-up: EBV/CMV PCR, evaluate for lymphoma / autoimmune disease"],
@@ -381,21 +381,21 @@
     /* ---- Neurology / neuromuscular ---- */
     { id:"gbs", name:"Guillain-Barré syndrome", system:"Neurology",
       find:{ ascendingWeakness:42, focalNeuroDeficit:12, dyspnea:12, fever:-8, neckStiffness:-6 },
-      inv:["Nerve conduction studies","CSF (albuminocytologic dissociation)","Serial vital capacity / NIF"], red:["Respiratory failure & autonomic instability — monitor FVC, may need ventilation"],
+      inv:["Nerve conduction studies","CSF (albuminocytologic dissociation)","Serial vital capacity / NIF"], red:["Respiratory failure & autonomic instability: monitor FVC, may need ventilation"],
       reason:"Progressive ascending weakness with areflexia and no fever suggests Guillain-Barré; watch respiratory function." },
     { id:"myasthenic_crisis", name:"Myasthenic crisis", system:"Neurology",
       find:{ dyspnea:26, visualDisturbance:18, ascendingWeakness:16, fever:-6, dysphagia:22, orthopnea:12, steroidUse:8 },
-      inv:["Serial FVC/NIF","Anti-AChR / anti-MuSK","Exclude infective trigger"], red:["Bulbar/respiratory weakness — airway support; avoid precipitating drugs"],
+      inv:["Serial FVC/NIF","Anti-AChR / anti-MuSK","Exclude infective trigger"], red:["Bulbar/respiratory weakness: airway support; avoid precipitating drugs"],
       reason:"Fatigable weakness with diplopia and respiratory compromise suggests a myasthenic crisis." },
     { id:"cord_compression", name:"Spinal cord compression", system:"Neurology / Emergency",
       find:{ backPain:28, focalNeuroDeficit:26, urinaryRetention:18, fever:-4 },
       inv:["Urgent whole-spine MRI","Neurosurgical / oncology review"], red:["Time-critical for neurological recovery; high-dose steroids if malignant"],
-      reason:"Back pain with limb weakness and bladder dysfunction is cord compression until proven otherwise — image urgently." },
+      reason:"Back pain with limb weakness and bladder dysfunction is cord compression until proven otherwise: image urgently." },
 
     /* ---- Endocrine / metabolic ---- */
     { id:"hhs", name:"Hyperosmolar hyperglycaemic state", system:"Endocrine",
       find:{ polyuriaPolydipsia:30, alteredSensorium:26, diabetesHx:22, ketonemia:-10, fever:-4 },
-      inv:["Glucose, osmolality, electrolytes","Venous gas (minimal ketosis)","Search for precipitant"], red:["Profound dehydration — careful fluid/insulin; precipitant often infection"],
+      inv:["Glucose, osmolality, electrolytes","Venous gas (minimal ketosis)","Search for precipitant"], red:["Profound dehydration: careful fluid/insulin; precipitant often infection"],
       reason:"Marked hyperglycaemia with hyperosmolar altered sensorium and minimal ketosis suggests HHS rather than DKA." },
     { id:"myxedema", name:"Myxoedema coma", system:"Endocrine",
       find:{ alteredSensorium:26, hypothermia:30, bradycardia:22, fever:-8, bradypnea:18 },
@@ -403,17 +403,17 @@
       reason:"Altered sensorium with hypothermia and bradycardia in a hypothyroid patient suggests myxoedema coma." },
     { id:"pheo", name:"Phaeochromocytoma crisis", system:"Endocrine",
       find:{ palpitations:26, headache:22, hypertensionHx:18, tachycardia:10, rash:-6, headacheSevere:26 },
-      inv:["Plasma/urine metanephrines","CT/MRI adrenals"], red:["Paroxysmal severe hypertension — alpha-blockade before beta"],
+      inv:["Plasma/urine metanephrines","CT/MRI adrenals"], red:["Paroxysmal severe hypertension: alpha-blockade before beta"],
       reason:"Episodic headache, palpitations and sweating with paroxysmal hypertension suggests a catecholamine-secreting tumour." },
     { id:"hypercalcemia", name:"Hypercalcaemia of malignancy", system:"Oncology / Metabolic",
       find:{ alteredSensorium:18, polyuriaPolydipsia:18, nauseaVomiting:12, malignancy:24, constipationOrDiarrhea:8 },
-      inv:["Corrected calcium, PTH/PTHrP","Renal function"], red:["Severe hypercalcaemia — IV fluids + bisphosphonate"],
+      inv:["Corrected calcium, PTH/PTHrP","Renal function"], red:["Severe hypercalcaemia: IV fluids + bisphosphonate"],
       reason:"'Stones, bones, groans, moans' with known malignancy suggests hypercalcaemia." },
 
     /* ---- Toxicology ---- */
     { id:"opioid_od", name:"Opioid overdose", system:"Toxicology",
       find:{ alteredSensorium:30, drugOverdose:34, bradypnea:28, fever:-8 },
-      inv:["Clinical (pinpoint pupils, ↓RR)","Trial of naloxone"], red:["Respiratory depression — naloxone + airway support"],
+      inv:["Clinical (pinpoint pupils, ↓RR)","Trial of naloxone"], red:["Respiratory depression: naloxone + airway support"],
       reason:"Reduced consciousness with depressed respiration and pinpoint pupils is opioid toxicity until proven otherwise." },
     { id:"salicylate_tox", name:"Salicylate toxicity", system:"Toxicology",
       find:{ tachypnea:24, alteredSensorium:18, drugOverdose:24, nauseaVomiting:10, fever:6 },
@@ -421,7 +421,7 @@
       reason:"Tachypnoea with a mixed respiratory alkalosis/metabolic acidosis and tinnitus suggests salicylate poisoning." },
     { id:"serotonin_nms", name:"Serotonin syndrome / NMS", system:"Toxicology / Neuro",
       find:{ fever:18, rigidity:32, alteredSensorium:18, drugOverdose:16, tachycardia:10 },
-      inv:["Medication review (serotonergics/antipsychotics)","CK, renal function","Temperature"], red:["Hyperthermia + rigidity — stop agent, cooling, supportive ICU care"],
+      inv:["Medication review (serotonergics/antipsychotics)","CK, renal function","Temperature"], red:["Hyperthermia + rigidity: stop agent, cooling, supportive ICU care"],
       reason:"Fever with rigidity/clonus and altered mental state after serotonergic or antipsychotic drugs suggests a toxidrome, not infection." },
     { id:"organophosphate", name:"Organophosphate / cholinergic poisoning", system:"Toxicology",
       find:{ miosisSecretions:38, drugOverdose:18, alteredSensorium:12, bradycardia:10, diarrhea:16, nauseaVomiting:6 },
@@ -431,47 +431,47 @@
     /* ---- Haematology / oncology ---- */
     { id:"dic", name:"Disseminated intravascular coagulation", system:"Hematology",
       find:{ mucocutaneousBleeding:32, thrombocytopenia:24, hypotension:12, fever:6, inr:22 },
-      inv:["PT/APTT, fibrinogen, D-dimer","Blood film","Treat the underlying trigger"], red:["Often secondary to sepsis/malignancy — treat the cause"],
-      reason:"Diffuse bleeding with thrombocytopenia and deranged coagulation suggests DIC — find and treat the trigger." },
+      inv:["PT/APTT, fibrinogen, D-dimer","Blood film","Treat the underlying trigger"], red:["Often secondary to sepsis/malignancy: treat the cause"],
+      reason:"Diffuse bleeding with thrombocytopenia and deranged coagulation suggests DIC: find and treat the trigger." },
     { id:"acute_leukemia", name:"Acute leukaemia", system:"Hematology / Oncology",
       find:{ mucocutaneousBleeding:20, lymphadenopathy:16, weightLoss:14, fever:12, hepatosplenomegaly:14, nightSweats:10, petechialRash:16, thrombocytopenia:12, bleedingManifestation:10, splenomegaly:4 },
       inv:["CBC + peripheral smear (blasts)","Bone marrow","Coagulation (APML risk)"], red:["Febrile neutropenia / leukostasis are emergencies"],
       reason:"Cytopenias with bleeding, infections and blasts on film suggest acute leukaemia." },
     { id:"variceal_bleed", name:"Variceal bleeding", system:"Hepatology / GI",
       find:{ hematemesis:34, melena:22, jaundice:14, ascites:10, hypotension:10 },
-      inv:["Urgent upper GI endoscopy","Crossmatch, coagulation","Vasoactive (terlipressin) + antibiotic prophylaxis"], red:["Major haemorrhage — resuscitate; antibiotics reduce mortality in cirrhotic GI bleed"],
+      inv:["Urgent upper GI endoscopy","Crossmatch, coagulation","Vasoactive (terlipressin) + antibiotic prophylaxis"], red:["Major haemorrhage: resuscitate; antibiotics reduce mortality in cirrhotic GI bleed"],
       reason:"Haematemesis/melaena in a patient with chronic liver disease suggests variceal bleeding." },
     { id:"svc_obstruction", name:"Superior vena cava obstruction", system:"Oncology / Emergency",
       find:{ facialSwelling:34, dyspnea:18, malignancy:24, cough:8, lymphadenopathy:14, dysphagia:10, weightLoss:8, coughRadio:6 },
-      inv:["CT chest with contrast","Tissue diagnosis"], red:["Airway/cerebral oedema — urgent oncology/radiotherapy"],
+      inv:["CT chest with contrast","Tissue diagnosis"], red:["Airway/cerebral oedema: urgent oncology/radiotherapy"],
       reason:"Facial/upper-body swelling with distended neck veins and dyspnoea suggests SVC obstruction, often malignant." },
 
     /* ---- Nephrology / dermatology ---- */
     { id:"aki", name:"Acute kidney injury", system:"Nephrology",
       find:{ oliguria:30, nauseaVomiting:10, legSwellingBilateral:12, alteredSensorium:8 },
       inv:["Renal function, electrolytes (K⁺)","Urinalysis, urine output","Renal ultrasound (obstruction)"], red:["Hyperkalaemia / pulmonary oedema / acidosis may need dialysis"],
-      reason:"Falling urine output with rising creatinine indicates AKI — define pre-renal / renal / post-renal and act on hyperkalaemia." },
+      reason:"Falling urine output with rising creatinine indicates AKI: define pre-renal / renal / post-renal and act on hyperkalaemia." },
     { id:"rhabdo", name:"Rhabdomyolysis", system:"Nephrology / Metabolic",
       find:{ myalgiaArthralgia:24, darkUrine:30, oliguria:14, alteredSensorium:6 },
       inv:["Creatine kinase (markedly raised)","Renal function, K⁺","Urine myoglobin"], red:["Aggressive fluids; watch hyperkalaemia and AKI"],
       reason:"Muscle pain with tea-coloured urine and very high CK indicates rhabdomyolysis with AKI risk." },
     { id:"sjs_ten", name:"Stevens-Johnson syndrome / TEN", system:"Dermatology / Emergency",
       find:{ rash:26, mucosalLesions:34, drugOverdose:14, fever:12 },
-      inv:["Stop the culprit drug","Dermatology review","SCORTEN severity"], red:["Skin detachment — manage like a burn; high mortality"],
+      inv:["Stop the culprit drug","Dermatology review","SCORTEN severity"], red:["Skin detachment: manage like a burn; high mortality"],
       reason:"Painful rash with mucosal erosions and skin detachment after a new drug suggests SJS/TEN, not cellulitis." },
 
     /* ---- Neurology (vascular / chronic / deficiency) ---- */
     { id:"tia", name:"Transient ischaemic attack", system:"Neurology / Vascular",
       find:{ focalNeuroDeficit:38, ageOver50:12, hypertensionHx:10, atrialFibHx:10, fever:-16, neckStiffness:-12, clinicallyImproving:14, stable:8 },
-      inv:["Urgent CT/MRI + carotid imaging","ECG (AF)","ABCD² risk; start antiplatelet/statin"], red:["High early stroke risk — urgent TIA clinic / admission"],
-      reason:"Transient focal neurological deficit that fully resolves suggests a TIA — high short-term stroke risk." },
+      inv:["Urgent CT/MRI + carotid imaging","ECG (AF)","ABCD² risk; start antiplatelet/statin"], red:["High early stroke risk: urgent TIA clinic / admission"],
+      reason:"Transient focal neurological deficit that fully resolves suggests a TIA: high short-term stroke risk." },
     { id:"subdural", name:"Subdural haematoma", system:"Neurology / Vascular",
       find:{ headache:22, alteredSensorium:22, focalNeuroDeficit:18, headInjury:26, anticoagulated:18, ageOver50:10, fever:-10 },
-      inv:["Non-contrast CT head","Coagulation; reverse anticoagulation","Neurosurgical review"], red:["Expanding bleed — may need evacuation"],
+      inv:["Non-contrast CT head","Coagulation; reverse anticoagulation","Neurosurgical review"], red:["Expanding bleed: may need evacuation"],
       reason:"Headache and fluctuating consciousness after a fall, especially elderly/anticoagulated, suggests a subdural haematoma." },
     { id:"wernicke", name:"Wernicke encephalopathy", system:"Neurology / Nutrition",
       find:{ alteredSensorium:24, ataxia:26, visualDisturbance:16, alcoholExcess:30, fever:-8 },
-      inv:["Clinical triad (confusion, ataxia, ophthalmoplegia)","Give IV thiamine BEFORE glucose"], red:["Reversible — treat empirically with thiamine, do not delay"],
+      inv:["Clinical triad (confusion, ataxia, ophthalmoplegia)","Give IV thiamine BEFORE glucose"], red:["Reversible: treat empirically with thiamine, do not delay"],
       reason:"Confusion, ataxia and eye signs in an alcohol-dependent or malnourished patient is Wernicke until proven otherwise." },
     { id:"ms", name:"Multiple sclerosis (relapse)", system:"Neurology",
       find:{ focalNeuroDeficit:30, visualDisturbance:24, ataxia:12, fever:-12, afebrile:12, subacuteOnset:8 },
@@ -485,17 +485,17 @@
       reason:"Symmetrical small-joint pain and swelling with morning stiffness suggests rheumatoid arthritis." },
     { id:"pmr", name:"Polymyalgia rheumatica", system:"Rheumatology",
       find:{ polyarthralgia:28, ageOver50:24, weightLoss:10, fever:4 },
-      inv:["ESR/CRP (markedly raised)","Assess for giant cell arteritis"], red:["Watch for GCA — visual symptoms need urgent steroids"],
+      inv:["ESR/CRP (markedly raised)","Assess for giant cell arteritis"], red:["Watch for GCA: visual symptoms need urgent steroids"],
       reason:"Proximal shoulder/hip girdle pain and stiffness in an older patient with high ESR suggests PMR." },
 
     /* ---- Hepatology / GI (chronic) ---- */
     { id:"decomp_cirrhosis", name:"Decompensated cirrhosis", system:"Hepatology",
       find:{ ascites:30, jaundice:24, asterixis:14, legSwellingBilateral:14, alteredSensorium:8, fever:-6 },
       inv:["LFTs, INR, ammonia","Ascitic tap (exclude SBP)","Identify decompensation trigger"], red:["Always tap ascites to exclude SBP (an infective trigger)"],
-      reason:"Ascites and jaundice with stigmata of chronic liver disease suggest decompensated cirrhosis — look for a precipitant." },
+      reason:"Ascites and jaundice with stigmata of chronic liver disease suggest decompensated cirrhosis: look for a precipitant." },
     { id:"ibs", name:"Irritable bowel syndrome", system:"Gastroenterology",
       find:{ abdominalPain:24, constipationOrDiarrhea:22, fever:-14, weightLoss:-10, bloodyStool:-12, abdominalDistension:16, abdominalDiscomfort:10, oralIntakeAdequate:8 },
-      inv:["Diagnosis of exclusion (Rome criteria)","Check alarm features absent"], red:["Weight loss, bleeding or anaemia argue AGAINST IBS — investigate"],
+      inv:["Diagnosis of exclusion (Rome criteria)","Check alarm features absent"], red:["Weight loss, bleeding or anaemia argue AGAINST IBS: investigate"],
       reason:"Chronic abdominal pain with altered bowel habit and NO alarm features suggests IBS." },
 
     /* ---- Nephrology (chronic) ---- */
@@ -519,29 +519,29 @@
       reason:"Bone pain, anaemia, renal impairment and hypercalcaemia (CRAB) in an older patient suggests myeloma." },
     { id:"lung_cancer", name:"Lung cancer", system:"Oncology / Pulmonary",
       find:{ hemoptysis:28, weightLoss:24, ageOver50:14, cough:14, lymphadenopathy:8, fever:-4, prolongedCough2Weeks:24, chestPain:8 },
-      inv:["CXR / CT chest","Bronchoscopy / biopsy","Staging imaging"], red:["Haemoptysis with weight loss in a smoker — urgent 2-week-wait pathway"],
+      inv:["CXR / CT chest","Bronchoscopy / biopsy","Staging imaging"], red:["Haemoptysis with weight loss in a smoker: urgent 2-week-wait pathway"],
       reason:"Haemoptysis and weight loss in an older smoker raise concern for bronchogenic carcinoma." },
     { id:"sarcoidosis", name:"Sarcoidosis", system:"Pulmonary / Multisystem",
       find:{ lymphadenopathy:22, dyspnea:16, polyarthralgia:14, cough:12, rash:10, fever:6, subacuteOnset:16, weightLoss:8 },
       inv:["CXR (bilateral hilar lymphadenopathy)","Serum ACE, calcium","Biopsy (non-caseating granuloma)"], red:["Exclude TB/lymphoma before steroids"],
-      reason:"Bilateral hilar lymphadenopathy with multisystem involvement suggests sarcoidosis — exclude TB/lymphoma." },
+      reason:"Bilateral hilar lymphadenopathy with multisystem involvement suggests sarcoidosis: exclude TB/lymphoma." },
 
     /* ---- Electrolyte / metabolic / functional ---- */
     { id:"hyponatremia", name:"Symptomatic hyponatraemia / SIADH", system:"Metabolic",
       find:{ alteredSensorium:24, seizure:14, nauseaVomiting:12, fever:-8, malignancy:20, ataxia:14, weightLoss:8 },
       inv:["Serum & urine osmolality, urine Na⁺","Volume status assessment"], red:["Correct slowly (osmotic demyelination risk)"],
-      reason:"Confusion or seizures with low sodium suggest symptomatic hyponatraemia — establish the mechanism before correcting." },
+      reason:"Confusion or seizures with low sodium suggest symptomatic hyponatraemia: establish the mechanism before correcting." },
     { id:"hyperkalemia", name:"Hyperkalaemia", system:"Metabolic / Nephrology",
       find:{ palpitations:18, ascendingWeakness:16, bradycardia:24, oliguria:12, renalImpairment:10 },
-      inv:["Urgent ECG (peaked T waves)","Repeat K⁺, renal function","Calcium gluconate + insulin-dextrose"], red:["Risk of fatal arrhythmia — treat empirically on ECG changes"],
-      reason:"Weakness and bradyarrhythmia with renal impairment suggest hyperkalaemia — an ECG-confirmed emergency." },
+      inv:["Urgent ECG (peaked T waves)","Repeat K⁺, renal function","Calcium gluconate + insulin-dextrose"], red:["Risk of fatal arrhythmia: treat empirically on ECG changes"],
+      reason:"Weakness and bradyarrhythmia with renal impairment suggest hyperkalaemia: an ECG-confirmed emergency." },
     { id:"panic", name:"Panic attack / anxiety", system:"Functional",
       find:{ palpitations:28, chestPain:16, dyspnea:16, fever:-16, hypoxia:-12, ecgIschemia:-12, tachypnea:10, headache:8 },
-      inv:["Diagnosis of exclusion — rule out ACS/PE first","ECG normal"], red:["Do not anchor on anxiety until cardiac/pulmonary emergencies excluded"],
-      reason:"Palpitations, chest tightness and breathlessness in a young patient with normal workup may be a panic attack — but exclude organic causes." },
+      inv:["Diagnosis of exclusion: rule out ACS/PE first","ECG normal"], red:["Do not anchor on anxiety until cardiac/pulmonary emergencies excluded"],
+      reason:"Palpitations, chest tightness and breathlessness in a young patient with normal workup may be a panic attack, but exclude organic causes." },
     { id:"angioedema_acei", name:"ACE-inhibitor / hereditary angioedema", system:"Allergy / Emergency",
       find:{ facialSwelling:34, dyspnea:18, rash:-12, fever:-8 },
-      inv:["Airway assessment","C1-esterase inhibitor / C4 if recurrent"], red:["Airway swelling — secure airway; not always histamine-mediated"],
+      inv:["Airway assessment","C1-esterase inhibitor / C4 if recurrent"], red:["Airway swelling: secure airway; not always histamine-mediated"],
       reason:"Facial/tongue swelling WITHOUT urticaria (often on an ACE inhibitor) suggests bradykinin-mediated angioedema." }
   ];
 
@@ -556,9 +556,9 @@
   function inf(fn) { return function () { try { if (window.INF) fn(window.INF); } catch (e) {} }; }
   var TOOLREG = {
     vaso:       { icon: "💉", label: "Vasopressor / infusion calculator", run: inf(function (I) { I.openDrug("noradrenaline"); }) },
-    dashboard:  { icon: "🩺", label: "ICU dashboard — MAP · lactate · urine output", run: inf(function (I) { I.openDashboard(); }) },
+    dashboard:  { icon: "🩺", label: "ICU dashboard: MAP · lactate · urine output", run: inf(function (I) { I.openDashboard(); }) },
     insulin:    { icon: "💉", label: "Insulin infusion (DKA)", run: inf(function (I) { I.openDrug("insulin"); }) },
-    ppi:        { icon: "💊", label: "PPI infusion (pantoprazole) — GI bleed", run: inf(function (I) { I.openDrug("pantoprazole"); }) },
+    ppi:        { icon: "💊", label: "PPI infusion (pantoprazole): GI bleed", run: inf(function (I) { I.openDrug("pantoprazole"); }) },
     furosemide: { icon: "💧", label: "Furosemide infusion", run: inf(function (I) { I.openDrug("furosemide"); }) },
     gtn:        { icon: "💊", label: "Nitroglycerin infusion", run: inf(function (I) { I.openDrug("nitroglycerin"); }) },
     heparin:    { icon: "🩸", label: "Heparin infusion", run: inf(function (I) { I.openDrug("heparin"); }) },
@@ -811,6 +811,8 @@
       var d0 = differential(); var top = d0.inf[0] || d0.ni[0];
       S.timeline.push({ f: LABEL[k] || k, topName: top ? top.name : null, topScore: top ? top.score : null });
     } catch (e) {}
+    var si = root && root.querySelector("#dxSearch"); if (si) si.value = "";
+    filter = "";   // recompute() re-renders the picker, which closes the list
     recompute();
   }
   // Batch add (voice / MaiK Scribe): add several confirmed finding keys, then recompute ONCE.
@@ -1090,28 +1092,38 @@
   // lossless vs the legacy literals -> byte-identical; tamper-provable as KB-driven).
   // Known display fields are assigned; the decision object's known fields are mutated
   // (any other fields preserved) so there is no field-loss risk. Idempotent.
-  var _kbClinicalApplied = false;
+  var _kbClinicalApplied = false, _kbClinicalCoreApplied = false;
   function kbApplyClinical() {
-    if (_kbClinicalApplied) return;
-    if (!(window.KB_CLINICAL && window.KB_CORE && window.SYNDROMES)) return;
-    var clin = window.KB_CLINICAL.syndromes, core = window.KB_CORE.diseases, S = window.SYNDROMES;
+    if (_kbClinicalApplied && _kbClinicalCoreApplied) return;
+    if (!(window.KB_CLINICAL && window.KB_CLINICAL.syndromes && window.SYNDROMES)) return;
+    var clin = window.KB_CLINICAL.syndromes, core = (window.KB_CORE && window.KB_CORE.diseases) || null, S = window.SYNDROMES;
     Object.keys(clin).forEach(function (id) {
-      var c = clin[id], k = core[id], s = S[id]; if (!s) return;
-      s.name = c.name; s.system = c.system;
-      s.toxicityFactors = c.toxicityFactors; s.pathogens = c.pathogens;
-      s.firstLine = c.firstLine; s.alternatives = c.alternatives;
-      s.coverageMatrix = c.coverageMatrix; s.stewardship = c.stewardship;
-      s.investigations = c.investigations; s.deescalation = c.deescalation;
-      s.references = c.references; s.regimens = c.regimens;
-      s.antibioticRelevant = c.antibioticRelevant;
-      if (!s.decision) s.decision = {};
-      s.decision.status = c.decisionStatus; s.decision.label = c.decisionLabel;
-      s.decision.reasoning = (function (kk) { return function (e) { return kbReason(kk, e); }; })(k);
+      var c = clin[id], k = core ? core[id] : null, s = S[id]; if (!s) return;
+      if (!_kbClinicalApplied) {
+        s.name = c.name; s.system = c.system;
+        s.toxicityFactors = c.toxicityFactors; s.pathogens = c.pathogens;
+        s.firstLine = c.firstLine; s.alternatives = c.alternatives;
+        s.coverageMatrix = c.coverageMatrix; s.stewardship = c.stewardship;
+        s.investigations = c.investigations; s.deescalation = c.deescalation;
+        s.references = c.references; s.regimens = c.regimens;
+        s.antibioticRelevant = c.antibioticRelevant;
+        if (!s.decision) s.decision = {};
+        s.decision.status = c.decisionStatus; s.decision.label = c.decisionLabel;
+      }
+      if (k && !_kbClinicalCoreApplied) {
+        s.decision = s.decision || {};
+        s.decision.reasoning = (function (kk) { return function (e) { return kbReason(kk, e); }; })(k);
+      }
     });
-    if (window.KB_CLINICAL.ddxNi && window.KB_CLINICAL.ddxNi.length) DDX_NI = window.KB_CLINICAL.ddxNi;
+    if (!_kbClinicalApplied) mergeKbNiV2();
     _kbClinicalApplied = true;
+    if (core) _kbClinicalCoreApplied = true;
   }
   try { kbApplyClinical(); } catch (e) {}
+  try {
+    if (window.SMD_KB_READY && window.SMD_KB_READY.then) window.SMD_KB_READY.then(function () { try { kbApplyClinical(); } catch (e) {} }, function () {});
+    if (window.addEventListener) window.addEventListener("smd-kb-ready", function () { try { kbApplyClinical(); } catch (e) {} });
+  } catch (e) {}
 
   // Bridge generic presenting symptoms to the infection ontology's specific
   // keys so a generic pick still engages the relevant syndromes (infectious
@@ -1200,6 +1212,7 @@
     _niMergedV2 = true;
   }
   function differential() {
+    kbApplyClinical();
     ensureKbV2();
     ensureKbTests();
     mergeKbNiV2();
@@ -1948,10 +1961,10 @@
     var kept = g.rule === "keep_rival" ? lead + " leads and does not need antibiotics on its own" + own + ", but " + g.whyFor + " is competitive and does: confirm or exclude it before deciding. " :
       g.rule === "keep_modifier" ? lead + " leads and does not need antibiotics on its own" + own + ", but these change that: " + g.why + ". Cover a bacterial infection empirically and reassess with cultures. " : "";
     switch (g.cls) {
-      case "very_likely": return kept + "Infection leads the differential — empiric antimicrobial therapy is appropriate. Select the diagnosis to open its stewardship recommendation.";
+      case "very_likely": return kept + "Infection leads the differential: empiric antimicrobial therapy is appropriate. Select the diagnosis to open its stewardship recommendation.";
       case "likely": return kept + (g.rule === "sepsis_phys" ? "Can't-miss: fever with shock physiology and no non-infective cause leading. Treat as sepsis until proven otherwise: blood cultures, then antibiotics within the hour, and look for the source. " : "") +
         (g.rule === "sepsis_afebrile" ? "Can't-miss: low BP with a raised lactate and confusion or fast breathing, in a patient who may not mount a fever. Possible septic shock: blood cultures, then antibiotics within the hour, and look for the source. " : "") + (g.rule === "sbp" ? "Can't-miss: spontaneous bacterial peritonitis. Cirrhosis with ascites plus fever, abdominal pain or encephalopathy: do a diagnostic paracentesis now and treat if ascitic neutrophils are 250/mm3 or more (at once if the patient is septic). " : "") +
-        "Infection is the leading consideration — empiric therapy may be warranted after cultures. Confirm before prescribing.";
+        "Infection is the leading consideration: empiric therapy may be warranted after cultures. Confirm before prescribing.";
       case "infection_no_abx": return (lead ? lead + " leads, and it does not need antibiotics. " : "") + (g.why ? g.why + " " : "") +
         "Reassess if bacterial features, sepsis or immunosuppression appear.";
       case "infection_conditional": return (lead ? lead + " leads. " : "") + "Antibiotics only if " + (g.whyFor ? g.whyFor + " criteria are" : "its criteria are") + " met" +
@@ -1962,9 +1975,9 @@
       case "rule_out_sbp": return g.painLead ? "Can't-miss: spontaneous bacterial peritonitis. Cirrhosis with ascites and abdominal pain, without fever, while " + g.painLead + " leads: do a diagnostic paracentesis now. Treat if ascitic neutrophils are 250/mm3 or more, or at once if fever, sepsis or shock develops." :
         "Can't-miss: spontaneous bacterial peritonitis. Cirrhosis with ascites and encephalopathy, without fever or abdominal pain: do a diagnostic paracentesis now. Treat if ascitic neutrophils are 250/mm3 or more, or at once if fever, abdominal pain, sepsis or shock develops.";
       case "abx_prophylaxis": return "Cirrhosis with gastrointestinal bleeding: short-course antibiotic prophylaxis is indicated (for example ceftriaxone 1 g daily for up to 7 days; Baveno VII). It lowers infection, rebleeding and mortality; it is not treatment of a diagnosed infection.";
-      case "possible": return "Infection is in the differential but not dominant — pursue targeted investigations before antibiotics.";
-      case "unlikely": return "Infection is low on the differential — antibiotics are not recommended yet. Investigate the alternatives.";
-      case "noninfective": return "A non-infectious diagnosis currently leads — antibiotics are not recommended. Address the leading diagnosis.";
+      case "possible": return "Infection is in the differential but not dominant: pursue targeted investigations before antibiotics.";
+      case "unlikely": return "Infection is low on the differential: antibiotics are not recommended yet. Investigate the alternatives.";
+      case "noninfective": return "A non-infectious diagnosis currently leads: antibiotics are not recommended. Address the leading diagnosis.";
       default: return "";
     }
   }
@@ -1992,9 +2005,9 @@
         '<div id="dxImported" class="dx-imported"></div>' +
         '<div id="dxHosp" class="dx-hosp"></div>' +
         '<div class="dx-find-wrap">' +
-          '<button id="dxSpeak" class="dx-speak" type="button" aria-label="Speak about your patient — MaiK Scribe">' + rIco("mic") + ' Speak about your patient <span class="dx-speak-tag">MaiK Scribe</span></button>' +
+          '<button id="dxSpeak" class="dx-speak" type="button" aria-label="Speak about your patient, MaiK Scribe">' + rIco("mic") + ' Speak about your patient <span class="dx-speak-tag">MaiK Scribe</span></button>' +
           '<div class="dx-search-box">' +
-            '<label class="dx-field-label" for="dxSearch">Find a symptom, sign or result</label><input id="dxSearch" class="dx-search" type="text" placeholder="Search findings, e.g. fever or dysuria" autocomplete="off" role="combobox" aria-controls="dxSearchDrop" aria-expanded="false" aria-autocomplete="list">' +
+            '<label class="dx-field-label" for="dxSearch">Find a symptom, sign or result</label><div class="dx-search-field"><input id="dxSearch" class="dx-search" type="text" placeholder="Search findings, e.g. fever or dysuria" autocomplete="off" role="combobox" aria-controls="dxSearchDrop" aria-expanded="false" aria-autocomplete="list"><button id="dxSearchClear" class="dx-search-clear" type="button" aria-label="Clear search"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor"/><path d="M6.8 6.8l6.4 6.4M13.2 6.8l-6.4 6.4" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg></button></div>' +
             '<div id="dxSearchDrop" class="dx-search-drop" role="listbox" style="display:none"></div>' +
           '</div>' +
           '<div id="dxSuggest" class="dx-suggest"></div>' +
@@ -2019,10 +2032,20 @@
     var dxSp = root.querySelector("#dxSpeak");
     if (dxSp) dxSp.addEventListener("click", function () {
       if (window.SMD_VOICE && SMD_VOICE.openDialog) SMD_VOICE.openDialog({ target: "reasoning" });
-      else if (window.SMD_VOICE === undefined) alert("Voice intake is loading — try again in a moment.");
+      else if (window.SMD_VOICE === undefined) alert("Voice intake is loading: try again in a moment.");
     });
     var si = root.querySelector("#dxSearch");
     si.addEventListener("input", function () { filter = si.value.trim().toLowerCase(); renderPicker(); });
+    // Leaving the box closes the list so "Added to this case" is visible; the typed text stays and reopens it on return.
+    function leaveSearch() { if (filter) { filter = ""; renderPicker(); } }
+    si.addEventListener("blur", leaveSearch);
+    si.addEventListener("focus", function () { var q = si.value.trim().toLowerCase(); if (q !== filter) { filter = q; renderPicker(); } });
+    // iOS can keep the input focused when the user taps elsewhere, so a tap outside closes the list too.
+    root.addEventListener("pointerdown", function (e) { if (filter && !e.target.closest(".dx-search-box")) { si.blur(); leaveSearch(); } });
+    root.querySelector("#dxSearchDrop").addEventListener("mousedown", function (e) { e.preventDefault(); });   // scrolling the list is not leaving
+    var sc = root.querySelector("#dxSearchClear");
+    sc.addEventListener("mousedown", function (e) { e.preventDefault(); });
+    sc.addEventListener("click", function () { si.value = ""; filter = ""; renderPicker(); si.focus(); });
     // Desktop-Chrome fix: stop any document/global key handler from swallowing
     // the keystrokes typed into the findings search box.
     si.addEventListener("keydown", function (e) {
@@ -2061,7 +2084,7 @@
     var banner = rf.length ? '<div class="dx-redflag">' + rIco("warn") + ' Urgent red flags for review: ' + rf.map(function (k) { return esc(lbl(k)); }).join(" · ") + '</div>' : "";
     // Acute-neuro safety cue: altered sensorium with a focal/seizure/pupil sign → image before committing.
     if (S.f.alteredSensorium && (S.f.focalNeuroDeficit || S.f.seizure || S.f.anisocoria || S.f.papilledema)) {
-      banner += '<div class="dx-redflag">' + rIco("warn") + ' Altered sensorium with a focal / seizure / pupillary sign — check glucose now and obtain urgent neuroimaging (CT/MRI) to exclude a structural or vascular emergency before diagnosing a primary infection.</div>';
+      banner += '<div class="dx-redflag">' + rIco("warn") + ' Altered sensorium with a focal / seizure / pupillary sign: check glucose now and obtain urgent neuroimaging (CT/MRI) to exclude a structural or vascular emergency before diagnosing a primary infection.</div>';
     }
     el.innerHTML = banner + keys.map(function (k) {
       return '<button class="dx-sel-chip" aria-label="Remove ' + esc(lbl(k)) + '" data-f="' + k + '">' + esc(lbl(k)) + ' ✕</button>';
@@ -2634,11 +2657,11 @@
       S.negText = true;   // round 69: findings came from a note (what it does not mention is not excluded)
       S._lastExtract = nr;
       S.started = true;
-      S.timeline.push({ f: "free-text (" + nadded + " finding" + (nadded === 1 ? "" : "s") + " extracted — review)", topName: null, topScore: null });
+      S.timeline.push({ f: "free-text (" + nadded + " finding" + (nadded === 1 ? "" : "s") + " extracted: review)", topName: null, topScore: null });
       recompute();
       var rf = (nr.redFlags || []).length;
-      var msg = nadded ? (nadded + " finding" + (nadded > 1 ? "s" : "") + " extracted — review below" + (rf ? " · ⚠ " + rf + " red flag" + (rf > 1 ? "s" : "") : "")) : "No findings recognised — rephrase or add them manually below";
-      if (nadded <= 1 && nr.incomplete) msg = "Extraction may be incomplete — review the note or add findings below.";
+      var msg = nadded ? (nadded + " finding" + (nadded > 1 ? "s" : "") + " extracted: review below" + (rf ? " · ⚠ " + rf + " red flag" + (rf > 1 ? "s" : "") : "")) : "No findings recognised: rephrase or add them manually below";
+      if (nadded <= 1 && nr.incomplete) msg = "Extraction may be incomplete: review the note or add findings below.";
       toast(msg);
       return;
     }
@@ -2673,7 +2696,7 @@
     S.started = true;
     S.timeline.push({ f: "free-text (" + added + " findings extracted)", topName: null, topScore: null });
     recompute();
-    toast(added ? (added + " finding" + (added > 1 ? "s" : "") + " extracted from the text") : "No findings recognised — try different wording or add them manually below");
+    toast(added ? (added + " finding" + (added > 1 ? "s" : "") + " extracted from the text") : "No findings recognised: try different wording or add them manually below");
   }
   function loadSessions() { try { return JSON.parse(localStorage.getItem("stewardmd_rx_sessions") || "[]"); } catch (e) { return []; } }
   function saveSession() {
@@ -2689,16 +2712,16 @@
   }
   function buildSummary() {
     var d = differential(), g = gate(d), L = [];
-    L.push("StewardMD — Clinical Reasoning summary");
+    L.push("StewardMD: Clinical Reasoning summary");
     L.push("Generated: " + new Date().toLocaleString()); L.push("");
     L.push("Findings: " + (Object.keys(S.f).map(lbl).join(", ") || "—")); L.push("");
     L.push("Infection assessment: " + GATEINFO[g.cls].t); L.push("");
     if (g.why || g.rule) { L.push(gateMsg(g)); L.push(""); }   // smd_gate_v2 only
     L.push("Infectious differential:");
-    d.inf.slice(0, 6).forEach(function (r, i) { L.push("  " + (i + 1) + ". " + r.name + " — " + r.score + "/100"); });
+    d.inf.slice(0, 6).forEach(function (r, i) { L.push("  " + (i + 1) + ". " + r.name + ": " + r.score + "/100"); });
     if (!d.inf.length) L.push("  (none)");
     L.push("Non-infectious differential:");
-    d.ni.slice(0, 6).forEach(function (r, i) { L.push("  " + (i + 1) + ". " + r.name + " — " + r.score + "/100"); });
+    d.ni.slice(0, 6).forEach(function (r, i) { L.push("  " + (i + 1) + ". " + r.name + ": " + r.score + "/100"); });
     if (!d.ni.length) L.push("  (none)");
     if (GATEINFO[g.cls].ab && g.lead && window.HOSPITAL && g.cls !== "abx_prophylaxis") {
       var pol = window.HOSPITAL.getPolicy(g.lead.id);
@@ -2715,18 +2738,18 @@
         L.push("Empiric therapy: refer to local antibiogram / policy.");
       }
     }
-    L.push(""); L.push("Decision support only — not a confirmed diagnosis. StewardMD supports, not replaces, clinical judgment.");
+    L.push(""); L.push("Decision support only, not a confirmed diagnosis. StewardMD supports, not replaces, clinical judgment.");
     return L.join("\n");
   }
   function exportSummary() {
     var txt = buildSummary();
     function fallback() {
-      try { var ta = document.createElement("textarea"); ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); toast("Summary copied"); }
+      try { var ta = document.createElement("textarea"); ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); var okc = document.execCommand("copy"); ta.remove(); if (okc) { try { window.SMD_HAPTICS && SMD_HAPTICS.success(); } catch (e0) {} } toast("Summary copied"); }
       catch (e2) { toast("Select the summary text to copy"); }
     }
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(function () { toast("Summary copied to clipboard"); }, fallback);
+        navigator.clipboard.writeText(txt).then(function () { try { window.SMD_HAPTICS && SMD_HAPTICS.success(); } catch (e0) {} toast("Summary copied to clipboard"); }, fallback);
       } else fallback();
     } catch (e) { fallback(); }
   }
@@ -2737,7 +2760,7 @@
       // Native: window.print() no-ops in WKWebView — share the summary text so the iOS
       // sheet can Save as PDF / Print. Web keeps the in-page print stylesheet path.
       if (window.SMD_IS_NATIVE && window.SMD_NATIVE) {
-        window.SMD_NATIVE.exportPdf(buildSummary(), "StewardMD — Clinical Reasoning").catch(function () { toast("Save unavailable"); });
+        window.SMD_NATIVE.exportPdf(buildSummary(), "StewardMD: Clinical Reasoning").catch(function () { toast("Save unavailable"); });
         return;
       }
       var old = document.getElementById("dxPrintArea"); if (old) old.remove();
@@ -2767,8 +2790,8 @@
         }
       } catch (e) {}
       area.innerHTML =
-        '<h2 style="font:700 17px system-ui,Segoe UI,sans-serif;margin:0 0 2px">StewardMD — Clinical Reasoning</h2>' +
-        '<div style="font:12px system-ui,sans-serif;color:#555;margin:0 0 12px">Decision support — verify against clinical judgement. Printed ' + esc(new Date().toLocaleString()) + '</div>' +
+        '<h2 style="font:700 17px system-ui,Segoe UI,sans-serif;margin:0 0 2px">StewardMD: Clinical Reasoning</h2>' +
+        '<div style="font:12px system-ui,sans-serif;color:#555;margin:0 0 12px">Decision support: verify against clinical judgement. Printed ' + esc(new Date().toLocaleString()) + '</div>' +
         (rendered
           ? '<div class="dx-print-rendered">' + rendered + '</div><hr style="margin:14px 0;border:none;border-top:1px solid #ccc">'
           : '') +
@@ -2777,22 +2800,22 @@
       var cleaned = false;
       function cleanup(){ if (cleaned) return; cleaned = true; try { area.remove(); } catch (e) {} window.removeEventListener("afterprint", cleanup); }
       window.addEventListener("afterprint", cleanup);
-      setTimeout(function () { try { window.print(); } catch (e) { toast("Print unavailable — use Export."); cleanup(); } }, 80);
+      setTimeout(function () { try { window.print(); } catch (e) { toast("Print unavailable: use Export."); cleanup(); } }, 80);
       setTimeout(cleanup, 60000);
-    } catch (e) { toast("Print unavailable — use Export."); }
+    } catch (e) { toast("Print unavailable: use Export."); }
   }
   function shareSummary() {
     var txt = buildSummary();
     // Native: navigator.share is unreliable in WKWebView — use the Capacitor share sheet.
     if (window.SMD_IS_NATIVE && window.SMD_NATIVE) {
-      window.SMD_NATIVE.share({ title: "StewardMD — Clinical Reasoning", text: txt, dialogTitle: "Share summary" }).catch(function () {});
+      window.SMD_NATIVE.share({ title: "StewardMD: Clinical Reasoning", text: txt, dialogTitle: "Share summary" }).catch(function () {});
       return;
     }
     try {
-      if (navigator.share) { navigator.share({ title: "StewardMD — Clinical Reasoning", text: txt }).catch(function () {}); return; }
+      if (navigator.share) { try { window.SMD_HAPTICS && SMD_HAPTICS.light(); } catch (e0) {} navigator.share({ title: "StewardMD: Clinical Reasoning", text: txt }).catch(function () {}); return; }
     } catch (e) {}
     exportSummary(); // fallback: copy to clipboard
-    toast("Sharing not supported here — copied instead.");
+    toast("Sharing not supported here: copied instead.");
   }
   function toast(msg) {
     var t = document.createElement("div"); t.className = "dx-toast"; t.textContent = msg; document.body.appendChild(t);
@@ -2816,7 +2839,7 @@
         '<button class="dx-adv-btn" id="dxShare">' + rIco("share") + ' Share</button>' +
       '</div>' +
       (sessions.length ? '<div class="dx-sess-h">Saved sessions</div><div class="dx-sess">' + sessions.map(function (s, i) { return '<button class="dx-sess-item" data-i="' + i + '">' + esc(s.label) + ' <span>' + esc(s.when) + '</span></button>'; }).join("") + '</div>' : '') +
-      (S.timeline.length ? '<div class="dx-tl-h">Reasoning timeline — leading diagnosis & confidence</div><div class="dx-tl">' + S.timeline.map(function (t, i) {
+      (S.timeline.length ? '<div class="dx-tl-h">Reasoning timeline: leading diagnosis & confidence</div><div class="dx-tl">' + S.timeline.map(function (t, i) {
         var arrow = "";
         if (i > 0) { var pr = S.timeline[i - 1]; if (pr && pr.topName === t.topName && t.topScore != null && pr.topScore != null) { arrow = t.topScore > pr.topScore ? ' <span class="up">▲</span>' : t.topScore < pr.topScore ? ' <span class="down">▼</span>' : ""; } }
         var lead = t.topName ? ' → ' + esc(t.topName) + (t.topScore != null ? ' <b>' + t.topScore + '/100</b>' + arrow : "") : "";
@@ -2900,12 +2923,40 @@
   var _medRe = null;
   function medRe() { if (!_medRe) _medRe = new RegExp(MED_RULES.map(function (r) { return "(" + r.re + ")"; }).join("|"), "gi"); return _medRe; }
   window.SMD_MEDFORMAT = function (t) { return medFormat(t); };   // shared with kb-protocols.js (same high-yield bolding)
+  // Proper medical symbols on screen (owner 2026-11-02): "<=40%" -> "≤40%", "IL-1beta" -> "IL-1β", "VO2" -> "VO₂",
+  // "Ca2+" -> "Ca²⁺". Display only; the stored text is unchanged.
+  var GREEK = { alpha: "α", beta: "β", gamma: "γ", delta: "δ", kappa: "κ" };
+  var SUP = { "2": "²", "3": "³" };
+  function medSym(t) {
+    return String(t)
+      .replace(/<=/g, "≤").replace(/>=/g, "≥").replace(/\+\/-/g, "±").replace(/ -> /g, " → ")
+      .replace(/\b(IL|TNF|TGF|IFN|PDGF|HIF|PPAR|RAR|HNF|NF)-(\d*)[- ]?(alpha|beta|gamma|delta|kappa)\b/g, function (m, a, n, g) { return a + "-" + n + GREEK[g]; })
+      .replace(/\b(alpha|beta|gamma|delta)(\d)\b/g, function (m, g, n) { return GREEK[g] + n; })
+      .replace(/\b(alpha|beta)[- ](blockers?|blockade|agonists?|antagonists?|adrenergic|receptors?|lactams?|lactamases?|thalassa?emia|globin|cells?|chains?)\b/g, function (m, g, w) { return GREEK[g] + "-" + w; })
+      .replace(/\b(Pa|PA|Sp|Sa|Sv|Scv|Fi|Et|P|V)?(O|CO)2(?=max\b|[^A-Za-z0-9]|$)/g, function (m, p, g) { return (p || "") + g + "₂"; })
+      .replace(/\bH2O\b/g, "H₂O")
+      .replace(/\bHCO3(-?)(?![A-Za-z0-9])/g, function (m, neg) { return "HCO₃" + (neg ? "⁻" : ""); })
+      .replace(/\b(Ca|Mg|Fe|Zn|Cu|Mn)([23])\+/g, function (m, el, n) { return el + SUP[n] + "⁺"; });
+  }
+  // The open article's own high-yield terms (hyTerms, picked per article) are highlighted first, in purple.
+  var _hyRe = null;
+  function medSetTerms(list) {
+    _hyRe = null;
+    var alts = (list || []).filter(function (t) { return t && String(t).length > 1; }).map(function (t) {
+      var x = esc(medSym(String(t)));
+      return (/^\w/.test(x) ? "\\b" : "") + x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + (/\w$/.test(x) ? "\\b" : "");
+    }).sort(function (a, b) { return b.length - a.length; });
+    if (alts.length) _hyRe = new RegExp("(" + alts.join("|") + ")|" + medRe().source, "gi");
+  }
+  window.SMD_MEDSYM = medSym;
   function medFormat(text) {
     if (text == null) return "";
-    var s = esc(stripCite(String(text)));
-    return s.replace(medRe(), function () {
-      var a = arguments;                       // [match, g1..gN, offset, string]
-      for (var i = 0; i < MED_RULES.length; i++) if (a[i + 1] != null) {
+    var s = esc(medSym(stripCite(String(text))));
+    var re = _hyRe || medRe(), sh = _hyRe ? 1 : 0;
+    return s.replace(re, function () {
+      var a = arguments;                       // [match, (hy term,) g1..gN, offset, string]
+      if (sh && a[1] != null) return '<span class="md-hi">' + a[0] + '</span>';
+      for (var i = 0; i < MED_RULES.length; i++) if (a[i + 1 + sh] != null) {
         var cls = MED_RULES[i].cls, mt = a[0], tail = "";
         // keep trailing punctuation AND any dangling connector word OUTSIDE the span
         var p1 = mt.match(/[\s,;:)]+$/); if (p1) { tail = p1[0]; mt = mt.slice(0, mt.length - p1[0].length); }
@@ -2964,7 +3015,8 @@
   // the rest as normal paragraphs — so the key statement is grasped at a glance.
   // group sentences into short ~2-sentence paragraphs (readability; no text removed)
   function paraChunks(text) {
-    var sents = String(text).match(/[^.;]*[.;]+|\S[^.;]*$/g) || [text];
+    // split only at a sentence end (full stop then a capital), never at ";" or inside "2.5"
+    var sents = String(text).replace(/([.?!])\s+(?=[A-Z(\[])/g, "$1\u0001").split("\u0001");
     var out = [], buf = [];
     sents.forEach(function (s) { s = s.trim(); if (!s) return; buf.push(s); if (buf.length >= 2) { out.push(buf.join(" ")); buf = []; } });
     if (buf.length) out.push(buf.join(" "));
@@ -2972,7 +3024,7 @@
   }
   function medLead(text) {
     var t = stripCite(text); if (!t) return "";
-    var m = t.match(/^([\s\S]{25,300}?[.;])\s+([\s\S]+)$/);
+    var m = t.match(/^([\s\S]{25,300}?\.)\s+([A-Z(][\s\S]+)$/);
     if (m) return '<p class="ev-lead">' + medFormat(m[1]) + '</p>' + paraChunks(m[2]);
     return '<p>' + medFormat(t) + '</p>';
   }
@@ -3012,6 +3064,7 @@
     if (window.SMD_KBV2_ON) sections.push({ ic: rIco("table"), title: "Tables and flowchart", html: '<div class="kbv2-slot" data-kbv2-id="' + esc(id) + '"></div>' });
     if (e.algorithms && e.algorithms.length) {
       var algHtml = e.algorithms.map(function (a) {
+        if (a.page) return '<div style="margin-bottom:12px"><strong style="display:block;margin-bottom:6px;color:#0f172a;font-size:13px">' + esc(a.title) + '</strong>' + kbrAlgoBody(a) + '</div>';
         var steps = (a.steps || []).map(function (st, idx) {
           return '<div class="kbp-flow-node' + (st.critical ? " kbp-flow-crit" : "") + '" style="margin-bottom:8px;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc">' +
             '<div style="display:flex;align-items:center;gap:6px;font-weight:700;font-size:12px;margin-bottom:4px"><span style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#0284c7;color:#fff;font-size:10px">' + (idx + 1) + '</span><span>' + esc(st.step) + '</span>' +
@@ -3074,7 +3127,7 @@
     var srcName = referenceTitle(e.source);
     var references = (e.references || []).map(referenceTitle).filter(function (name, i, all) { return name && all.indexOf(name) === i; });
     if (!references.length && srcName) references.push(srcName);
-    references = references.slice(0, 3);
+    references = references.slice(0, 8);   // Owner 2026-12-12: every reference behind an update is named at the end of the page
     return {
       _id: id, srcKey: "harrison", icon: rIco("book"),
       sourceName: srcName,
@@ -3090,9 +3143,9 @@
    * AI-drafted Harrison paraphrase; rendered at the TOP of the viewer. */
   var EXAM_PEARLS = {
     MENINGITIS: [
-      { t: "action", x: "Do not delay antibiotics for imaging or LP — give empiric ceftriaxone + vancomycin (add ampicillin if >50y or immunocompromised, for Listeria) immediately, with dexamethasone before or with the first dose." },
+      { t: "action", x: "Do not delay antibiotics for imaging or LP: give empiric ceftriaxone + vancomycin (add ampicillin if >50y or immunocompromised, for Listeria) immediately, with dexamethasone before or with the first dose." },
       { t: "exam", x: "The classic triad of fever, headache and nuchal rigidity is often incomplete, but nearly all patients have at least one of fever, neck stiffness or altered mental status." },
-      { t: "pitfall", x: "A head CT before LP is only needed for focal deficit, papilledema, new seizure, immunocompromise or reduced GCS — not for every patient." },
+      { t: "pitfall", x: "A head CT before LP is only needed for focal deficit, papilledema, new seizure, immunocompromise or reduced GCS, not for every patient." },
       { t: "dx", x: "CSF in bacterial meningitis: neutrophilic pleocytosis, high protein, low glucose (CSF/serum ratio <0.4). Send CSF Gram stain, CSF culture and CSF multiplex PCR." }
     ],
     CAP: [
@@ -3105,23 +3158,23 @@
     ],
     SEPSIS: [
       { t: "action", x: "Hour-1 bundle: blood cultures before antibiotics, broad-spectrum antibiotics, lactate, and 30 mL/kg crystalloid for hypotension or lactate ≥4." },
-      { t: "dontmiss", x: "Source control is essential — identify and drain or remove the source whenever feasible; antibiotics alone usually fail without it." },
+      { t: "dontmiss", x: "Source control is essential: identify and drain or remove the source whenever feasible; antibiotics alone usually fail without it." },
       { t: "pitfall", x: "A normal early lactate or the absence of fever does not exclude sepsis, especially in the elderly or immunocompromised." }
     ],
     SEPTIC_SHOCK: [
-      { t: "dontmiss", x: "Septic shock = sepsis needing vasopressors to keep MAP ≥65 with lactate >2 despite fluids — start norepinephrine first-line and do not delay." },
+      { t: "dontmiss", x: "Septic shock = sepsis needing vasopressors to keep MAP ≥65 with lactate >2 despite fluids: start norepinephrine first-line and do not delay." },
       { t: "action", x: "Early broad-spectrum antibiotics plus source control; reassess and de-escalate once cultures return." }
     ],
     PYELONEPHRITIS: [
       { t: "exam", x: "Flank pain with fever and pyuria suggests pyelonephritis; image with CT if there is no improvement by 48–72h to exclude obstruction or abscess." },
-      { t: "dontmiss", x: "An obstructing infected stone is a urological emergency that requires urgent drainage (stent or nephrostomy) — antibiotics alone will fail." }
+      { t: "dontmiss", x: "An obstructing infected stone is a urological emergency that requires urgent drainage (stent or nephrostomy): antibiotics alone will fail." }
     ],
     CELLULITIS: [
-      { t: "pitfall", x: "Bilateral lower-limb 'cellulitis' is usually stasis dermatitis, not infection — true cellulitis is almost always unilateral." },
-      { t: "dontmiss", x: "Pain out of proportion to examination, rapid spread, bullae, crepitus or systemic toxicity should raise necrotizing fasciitis — get urgent surgery." }
+      { t: "pitfall", x: "Bilateral lower-limb 'cellulitis' is usually stasis dermatitis, not infection: true cellulitis is almost always unilateral." },
+      { t: "dontmiss", x: "Pain out of proportion to examination, rapid spread, bullae, crepitus or systemic toxicity should raise necrotizing fasciitis: get urgent surgery." }
     ],
     NECROTIZING_FASCIITIS: [
-      { t: "dontmiss", x: "Pain out of proportion to examination is the classic early clue; the diagnosis is surgical, not radiologic — do not delay surgical exploration." },
+      { t: "dontmiss", x: "Pain out of proportion to examination is the classic early clue; the diagnosis is surgical, not radiologic: do not delay surgical exploration." },
       { t: "action", x: "Urgent surgical debridement plus broad-spectrum antibiotics (add clindamycin for toxin suppression); imaging must never delay the operating room." }
     ],
     IE: [
@@ -3130,56 +3183,56 @@
       { t: "action", x: "Take three sets of blood cultures before antibiotics, treat with prolonged IV therapy, and involve cardiac surgery early for heart failure, abscess or large vegetations." }
     ],
     DEVICE_INFECTION: [
-      { t: "dontmiss", x: "Complete device removal is recommended whenever feasible — antibiotics alone usually fail while the hardware remains." },
+      { t: "dontmiss", x: "Complete device removal is recommended whenever feasible: antibiotics alone usually fail while the hardware remains." },
       { t: "exam", x: "Persistent or relapsing Staphylococcus aureus or coagulase-negative staphylococcal bacteremia without another source suggests CIED infection." }
     ],
     CHOLANGITIS: [
-      { t: "dontmiss", x: "Charcot's triad (fever, jaundice, RUQ pain) and Reynolds' pentad point to acute cholangitis, which requires urgent biliary drainage — antibiotics alone are not enough." },
+      { t: "dontmiss", x: "Charcot's triad (fever, jaundice, RUQ pain) and Reynolds' pentad point to acute cholangitis, which requires urgent biliary drainage: antibiotics alone are not enough." },
       { t: "action", x: "Blood cultures, broad-spectrum antibiotics and source control by biliary decompression; emergent ERCP if septic shock or no response." }
     ],
     C_DIFF: [
       { t: "tip", x: "First-line is oral vancomycin or fidaxomicin; use metronidazole only if these are unavailable, and stop the inciting antibiotic." },
-      { t: "dontmiss", x: "Ileus, toxic megacolon, rising lactate or shock indicate fulminant C. difficile — get a surgical consult; do not rely on stool tests to gauge severity." },
+      { t: "dontmiss", x: "Ileus, toxic megacolon, rising lactate or shock indicate fulminant C. difficile: get a surgical consult; do not rely on stool tests to gauge severity." },
       { t: "pitfall", x: "Do not test or treat asymptomatic carriers, and do not repeat testing to confirm cure." }
     ],
     FEBRILE_NEUTROPENIA: [
-      { t: "action", x: "A medical emergency — give an empiric antipseudomonal beta-lactam (piperacillin-tazobactam or cefepime) within 1 hour of presentation." },
-      { t: "pitfall", x: "Add vancomycin only for specific indications (line infection, skin/soft-tissue, severe mucositis, instability, known MRSA) — not routinely." }
+      { t: "action", x: "A medical emergency: give an empiric antipseudomonal beta-lactam (piperacillin-tazobactam or cefepime) within 1 hour of presentation." },
+      { t: "pitfall", x: "Add vancomycin only for specific indications (line infection, skin/soft-tissue, severe mucositis, instability, known MRSA), not routinely." }
     ],
     DENGUE: [
-      { t: "dontmiss", x: "Watch for warning signs around defervescence (days 3–7): abdominal pain, persistent vomiting, mucosal bleeding, lethargy, and a rising haematocrit with falling platelets — these herald plasma leak." },
+      { t: "dontmiss", x: "Watch for warning signs around defervescence (days 3–7): abdominal pain, persistent vomiting, mucosal bleeding, lethargy, and a rising haematocrit with falling platelets; these herald plasma leak." },
       { t: "pitfall", x: "Avoid NSAIDs and intramuscular injections; the danger is plasma leakage and shock, not the platelet count itself." }
     ],
     MALARIA: [
-      { t: "dontmiss", x: "Any fever with recent travel to or residence in an endemic area is malaria until proven otherwise — do thick and thin smears (repeat if negative) or a rapid antigen test." },
-      { t: "action", x: "Severe or falciparum malaria is a medical emergency — IV artesunate is first-line." }
+      { t: "dontmiss", x: "Any fever with recent travel to or residence in an endemic area is malaria until proven otherwise: do thick and thin smears (repeat if negative) or a rapid antigen test." },
+      { t: "action", x: "Severe or falciparum malaria is a medical emergency: IV artesunate is first-line." }
     ],
     ENTERIC_FEVER: [
       { t: "exam", x: "Sustained fever with relative bradycardia, abdominal pain and altered bowel habit after endemic exposure; blood culture is the diagnostic gold standard." },
-      { t: "pitfall", x: "The Widal test is unreliable — do not diagnose or exclude typhoid on Widal alone." }
+      { t: "pitfall", x: "The Widal test is unreliable: do not diagnose or exclude typhoid on Widal alone." }
     ],
     PULMONARY_TB: [
-      { t: "dontmiss", x: "Cough for more than 2 weeks with weight loss and night sweats — send sputum for Xpert MTB/RIF (detects rifampicin resistance) and AFB, and start airborne isolation." },
+      { t: "dontmiss", x: "Cough for more than 2 weeks with weight loss and night sweats: send sputum for Xpert MTB/RIF (detects rifampicin resistance) and AFB, and start airborne isolation." },
       { t: "pitfall", x: "A normal chest X-ray does not exclude TB in HIV or immunocompromised patients." }
     ],
     SBP: [
-      { t: "dx", x: "Diagnose with an ascitic fluid PMN count ≥250/µL — perform a diagnostic paracentesis in any cirrhotic with ascites who develops fever, abdominal pain or encephalopathy." },
+      { t: "dx", x: "Diagnose with an ascitic fluid PMN count ≥250/µL: perform a diagnostic paracentesis in any cirrhotic with ascites who develops fever, abdominal pain or encephalopathy." },
       { t: "action", x: "Empiric ceftriaxone plus IV albumin (on day 1 and day 3) reduces hepatorenal syndrome and mortality." }
     ],
     dka: [
       { t: "action", x: "Fluids first, then an IV insulin infusion; replace potassium before insulin if K+ <3.3, and never stop insulin until the anion gap has closed." },
-      { t: "pitfall", x: "Do not be reassured by glucose alone — beware euglycemic DKA in patients on SGLT2 inhibitors." }
+      { t: "pitfall", x: "Do not be reassured by glucose alone: beware euglycemic DKA in patients on SGLT2 inhibitors." }
     ],
     acs: [
       { t: "action", x: "Obtain an ECG within 10 minutes; STEMI needs immediate reperfusion (PCI preferred), and give aspirin to all unless contraindicated." },
-      { t: "pitfall", x: "A normal initial troponin or ECG does not exclude ACS — serial testing is required." }
+      { t: "pitfall", x: "A normal initial troponin or ECG does not exclude ACS: serial testing is required." }
     ],
     pe: [
       { t: "exam", x: "Risk-stratify with the Wells score and an age-adjusted D-dimer; CT pulmonary angiography is the investigation of choice in most patients." },
-      { t: "dontmiss", x: "Hypotension or RV strain means high-risk PE — consider thrombolysis, and do not delay anticoagulation while awaiting imaging when probability is high." }
+      { t: "dontmiss", x: "Hypotension or RV strain means high-risk PE: consider thrombolysis, and do not delay anticoagulation while awaiting imaging when probability is high." }
     ],
     mesenteric_ischemia: [
-      { t: "dontmiss", x: "Pain out of proportion to examination with a vascular history is acute mesenteric ischaemia until proven otherwise — get urgent CT angiography." },
+      { t: "dontmiss", x: "Pain out of proportion to examination with a vascular history is acute mesenteric ischaemia until proven otherwise: get urgent CT angiography." },
       { t: "pitfall", x: "An almost normal abdominal exam and labs early on are typical and falsely reassuring; lactate rises late." }
     ],
 
@@ -3190,11 +3243,11 @@
     ],
     VAP: [
       { t: "exam", x: "Suspect with a new infiltrate plus fever, leukocytosis, purulent secretions and worsening oxygenation ≥48h after intubation." },
-      { t: "pitfall", x: "Tracheal colonisation is common — do not treat a positive aspirate without clinical/radiographic signs; aim for ~7-day courses to limit resistance." }
+      { t: "pitfall", x: "Tracheal colonisation is common: do not treat a positive aspirate without clinical/radiographic signs; aim for ~7-day courses to limit resistance." }
     ],
     ASPIRATION_PNEUMONIA: [
       { t: "exam", x: "Dependent-segment infiltrate after impaired consciousness or dysphagia; routine anaerobic cover is not needed unless there is abscess/empyema or poor dentition." },
-      { t: "pitfall", x: "Aspiration pneumonitis (acid/chemical) is not infection — antibiotics are not needed in the first 48h unless features fail to resolve." }
+      { t: "pitfall", x: "Aspiration pneumonitis (acid/chemical) is not infection: antibiotics are not needed in the first 48h unless features fail to resolve." }
     ],
     COPD_EXACERBATION: [
       { t: "action", x: "Controlled O2 (target SpO2 88–92%), inhaled bronchodilators and systemic steroids; add antibiotics when sputum is purulent or ventilatory support is needed." },
@@ -3205,43 +3258,43 @@
       { t: "pitfall", x: "Do not treat asymptomatic bacteriuria except in pregnancy or before a urologic procedure." }
     ],
     COMPLICATED_UTI: [
-      { t: "exam", x: "UTI with fever, or in men, pregnancy, catheter, obstruction or immunocompromise — culture-guided and longer course; image if no response by 48–72h." },
-      { t: "dontmiss", x: "An obstructed, infected urinary tract needs urgent drainage — antibiotics alone will fail." }
+      { t: "exam", x: "UTI with fever, or in men, pregnancy, catheter, obstruction or immunocompromise: culture-guided and longer course; image if no response by 48–72h." },
+      { t: "dontmiss", x: "An obstructed, infected urinary tract needs urgent drainage: antibiotics alone will fail." }
     ],
     CHOLECYSTITIS: [
       { t: "exam", x: "RUQ pain, fever and a positive Murphy's sign; ultrasound shows wall thickening, pericholecystic fluid and a sonographic Murphy's sign." },
       { t: "action", x: "Antibiotics plus analgesia, and early laparoscopic cholecystectomy (within ~7 days) is preferred over delayed surgery." }
     ],
     GASTROENTERITIS: [
-      { t: "tip", x: "Most acute gastroenteritis is viral and self-limited — oral rehydration is the mainstay and antibiotics are not routinely needed." },
+      { t: "tip", x: "Most acute gastroenteritis is viral and self-limited: oral rehydration is the mainstay and antibiotics are not routinely needed." },
       { t: "dontmiss", x: "In bloody diarrhoea, avoid antimotility agents and avoid empiric antibiotics if Shiga-toxin E. coli is possible (haemolytic-uraemic syndrome risk)." }
     ],
     DIABETIC_FOOT: [
-      { t: "exam", x: "Probe-to-bone, or an ulcer >2 cm or long-standing, suggests osteomyelitis — image (MRI) and take deep/bone cultures, not superficial swabs." },
+      { t: "exam", x: "Probe-to-bone, or an ulcer >2 cm or long-standing, suggests osteomyelitis: image (MRI) and take deep/bone cultures, not superficial swabs." },
       { t: "action", x: "Debridement/drainage, offloading and vascular assessment matter as much as antibiotics." }
     ],
     ERYSIPELAS: [
       { t: "exam", x: "Sharply demarcated, raised, fiery-red plaque (unlike cellulitis' ill-defined edge); usually group A Streptococcus, and penicillin is first-line." }
     ],
     BRAIN_ABSCESS: [
-      { t: "dontmiss", x: "Ring-enhancing lesion with headache, fever and focal deficit — neurosurgical aspiration gives both diagnosis and source control; avoid LP (herniation risk)." },
+      { t: "dontmiss", x: "Ring-enhancing lesion with headache, fever and focal deficit: neurosurgical aspiration gives both diagnosis and source control; avoid LP (herniation risk)." },
       { t: "action", x: "Empiric cover for streptococci, anaerobes and gram-negatives (e.g., ceftriaxone + metronidazole), then prolonged IV therapy." }
     ],
     ENCEPHALITIS: [
-      { t: "dontmiss", x: "Fever with altered mental status, seizures or focal signs — start empiric IV acyclovir immediately for possible HSV; do not wait for PCR." },
+      { t: "dontmiss", x: "Fever with altered mental status, seizures or focal signs: start empiric IV acyclovir immediately for possible HSV; do not wait for PCR." },
       { t: "dx", x: "CSF shows a lymphocytic pleocytosis; HSV PCR can be falsely negative very early (repeat), and MRI may show temporal-lobe changes in HSV." }
     ],
     CNS_TB: [
       { t: "exam", x: "Subacute meningitis with cranial-nerve palsies and basal enhancement; CSF shows lymphocytic pleocytosis, high protein and very low glucose." },
-      { t: "action", x: "Start anti-TB therapy plus adjunctive corticosteroids early — do not delay for confirmation when suspicion is high." }
+      { t: "action", x: "Start anti-TB therapy plus adjunctive corticosteroids early: do not delay for confirmation when suspicion is high." }
     ],
     VIRAL_HEPATITIS: [
       { t: "exam", x: "Acute hepatitis with markedly raised transaminases; check A/B/C/E serologies. Hepatitis E can be severe in pregnancy." },
-      { t: "dontmiss", x: "Watch for acute liver failure — coagulopathy (rising INR) and encephalopathy — and refer to a transplant centre early." }
+      { t: "dontmiss", x: "Watch for acute liver failure, coagulopathy (rising INR) and encephalopathy, and refer to a transplant centre early." }
     ],
     LEPTOSPIROSIS: [
       { t: "exam", x: "Fever with calf myalgia, conjunctival suffusion and AKI after water/soil exposure; Weil's disease = jaundice + AKI + bleeding." },
-      { t: "action", x: "Treat empirically (doxycycline, or IV penicillin/ceftriaxone if severe) — do not wait for serology." }
+      { t: "action", x: "Treat empirically (doxycycline, or IV penicillin/ceftriaxone if severe): do not wait for serology." }
     ],
     SCRUB_TYPHUS: [
       { t: "exam", x: "Acute undifferentiated fever with an eschar and regional lymphadenopathy in an endemic area." },
@@ -3253,7 +3306,7 @@
     ],
     covid19: [
       { t: "action", x: "Dexamethasone for patients needing oxygen; add an immunomodulator (e.g., tocilizumab or baricitinib) in rapidly progressing hypoxia per local protocol." },
-      { t: "pitfall", x: "Antibiotics are not routine — bacterial co-infection at presentation is uncommon; assess VTE risk and anticoagulate per protocol." }
+      { t: "pitfall", x: "Antibiotics are not routine: bacterial co-infection at presentation is uncommon; assess VTE risk and anticoagulate per protocol." }
     ],
     hiv_aids: [
       { t: "dontmiss", x: "New HIV with hypoxia and bilateral infiltrates → think PCP (start co-trimoxazole, add steroids if PaO2 is low); consider cryptococcal disease and TB in advanced disease." },
@@ -3264,15 +3317,15 @@
       { t: "pitfall", x: "Avoid fluids, and recognise the cold-and-wet (hypoperfused) patient who needs inotropes/ICU rather than diuresis alone." }
     ],
     ischemic_stroke: [
-      { t: "action", x: "Time is brain — non-contrast CT to exclude haemorrhage, then IV thrombolysis within the window and thrombectomy for large-vessel occlusion. Document last-known-well." },
+      { t: "action", x: "Time is brain: non-contrast CT to exclude haemorrhage, then IV thrombolysis within the window and thrombectomy for large-vessel occlusion. Document last-known-well." },
       { t: "pitfall", x: "Do not aggressively lower BP in acute ischaemic stroke unless thrombolysing or BP >220/120; always check glucose (a stroke mimic)." }
     ],
     ich: [
       { t: "action", x: "Reverse anticoagulation immediately, control BP (target ~140 mmHg systolic) and get neurosurgical review for posterior-fossa or large haematomas." },
-      { t: "dontmiss", x: "A rapid GCS drop or a posterior-fossa bleed signals impending herniation — urgent imaging and neurosurgery." }
+      { t: "dontmiss", x: "A rapid GCS drop or a posterior-fossa bleed signals impending herniation: urgent imaging and neurosurgery." }
     ],
     sah: [
-      { t: "exam", x: "Thunderclap (worst-ever, peaks in seconds) headache; CT is highly sensitive early — if negative and suspicion persists, do an LP for xanthochromia." },
+      { t: "exam", x: "Thunderclap (worst-ever, peaks in seconds) headache; CT is highly sensitive early: if negative and suspicion persists, do an LP for xanthochromia." },
       { t: "action", x: "Secure the aneurysm early (coil/clip), give nimodipine to prevent vasospasm, and manage in a specialist centre." }
     ],
     aki: [
@@ -3281,7 +3334,7 @@
     ],
     pancreatitis: [
       { t: "exam", x: "Diagnose with 2 of 3: typical pain, lipase >3× upper limit, or imaging. Early aggressive fluid resuscitation is the cornerstone." },
-      { t: "pitfall", x: "Do not give prophylactic antibiotics — reserve them for confirmed infected necrosis; early CT severity is unreliable in the first 72h." }
+      { t: "pitfall", x: "Do not give prophylactic antibiotics: reserve them for confirmed infected necrosis; early CT severity is unreliable in the first 72h." }
     ],
     peptic_ulcer: [
       { t: "action", x: "Resuscitate first (restrictive transfusion to Hb ~7 g/dL), IV PPI, and endoscopy within 24h; if cirrhotic, suspect varices and add a vasoactive drug plus antibiotics." },
@@ -3289,23 +3342,23 @@
     ],
     asthma_exac: [
       { t: "action", x: "Back-to-back salbutamol + ipratropium, early systemic steroids and controlled O2; add IV magnesium for severe or life-threatening attacks." },
-      { t: "dontmiss", x: "A normalising or rising CO2 during an acute asthma attack signals fatigue and impending respiratory failure — get ICU early." }
+      { t: "dontmiss", x: "A normalising or rising CO2 during an acute asthma attack signals fatigue and impending respiratory failure: get ICU early." }
     ],
     anaphylaxis: [
       { t: "action", x: "IM adrenaline 0.5 mg (1:1000) to the anterolateral thigh immediately is first-line; repeat at 5 minutes. Antihistamines and steroids are adjuncts, never the priority." },
       { t: "pitfall", x: "Do not delay adrenaline for IV access or steroids, and observe for a biphasic reaction." }
     ],
     hyperkalemia: [
-      { t: "action", x: "ECG first — with changes (peaked T waves, wide QRS), give IV calcium to stabilise the myocardium, then insulin–glucose ± salbutamol to shift K+, and remove K+ (dialysis if severe)." },
-      { t: "pitfall", x: "Calcium does not lower potassium — it protects the heart while the shifting and removal measures work." }
+      { t: "action", x: "ECG first: with changes (peaked T waves, wide QRS), give IV calcium to stabilise the myocardium, then insulin–glucose ± salbutamol to shift K+, and remove K+ (dialysis if severe)." },
+      { t: "pitfall", x: "Calcium does not lower potassium: it protects the heart while the shifting and removal measures work." }
     ],
     hyponatremia: [
       { t: "action", x: "Symptomatic (seizures/coma) → 3% hypertonic saline boluses; otherwise correct slowly (≤8–10 mmol/L per 24h)." },
-      { t: "dontmiss", x: "Over-rapid correction causes osmotic demyelination — recheck sodium frequently and cap the rate of rise." }
+      { t: "dontmiss", x: "Over-rapid correction causes osmotic demyelination: recheck sodium frequently and cap the rate of rise." }
     ],
     thyroid_storm: [
       { t: "action", x: "Beta-blocker (propranolol), then a thionamide (PTU/methimazole), then iodine at least 1h AFTER the thionamide, plus hydrocortisone; treat the trigger." },
-      { t: "pitfall", x: "Give iodine only after the thionamide — given first it fuels hormone synthesis." }
+      { t: "pitfall", x: "Give iodine only after the thionamide: given first it fuels hormone synthesis." }
     ],
     adrenal_crisis: [
       { t: "action", x: "Give IV hydrocortisone 100 mg immediately (do not wait for cortisol), with aggressive IV fluids and glucose; treat the precipitant." },
@@ -3313,11 +3366,11 @@
     ],
     gbs: [
       { t: "exam", x: "Ascending symmetric weakness with areflexia after a recent infection; CSF shows albuminocytologic dissociation (high protein, normal cell count)." },
-      { t: "dontmiss", x: "Monitor FVC and respiratory function serially — a falling FVC means impending respiratory failure; treat with IVIG or plasma exchange." }
+      { t: "dontmiss", x: "Monitor FVC and respiratory function serially: a falling FVC means impending respiratory failure; treat with IVIG or plasma exchange." }
     ],
     htn_emergency: [
-      { t: "action", x: "Hypertensive emergency = severe BP plus acute target-organ damage — lower MAP by ~10–20% in the first hour with a titratable IV agent, not a rapid normalisation." },
-      { t: "pitfall", x: "Asymptomatic severe hypertension (urgency) does not need rapid IV lowering — over-aggressive drops cause ischaemia." }
+      { t: "action", x: "Hypertensive emergency = severe BP plus acute target-organ damage: lower MAP by ~10–20% in the first hour with a titratable IV agent, not a rapid normalisation." },
+      { t: "pitfall", x: "Asymptomatic severe hypertension (urgency) does not need rapid IV lowering: over-aggressive drops cause ischaemia." }
     ]
   };
   var EV_BRIEF_META = {
@@ -3447,16 +3500,16 @@
       ".ev-bt-l{padding-top:11px;padding-right:10px}.ev-bt-l--now{color:#b3261e}",
       ".ev-tag--pitfall{background:#ffedd5;color:#9a3412}.ev-tag--tip{background:#e0f2fe;color:#075985}",
       ".ev-ul--danger li:before{background:#dc2626}.ev-ul--warn li:before{background:#ea580c}",
-      // high-yield emphasis is weight, not colour (owner 2026-09-30: bold what should be eyeballed)
-      ".md-dose,.md-drug,.md-abs,.md-key,.md-sig,.md-hi,.md-action,.md-emerg,.md-resist{font-weight:700;color:inherit}",
-      ".md-ix{font-weight:600;color:inherit}",
-      ".md-bug{font-style:italic;font-weight:600;color:inherit}",
+      // high-yield terms are BLACK BOLD only: no purple, no red, no pill (owner 2026-11-11, replaces the 2026-11-02
+      // purple/red rule). They take the paragraph's own ink, so dark mode follows.
+      ".md-dose,.md-drug,.md-key,.md-sig,.md-hi,.md-action,.md-resist,.md-ix,.md-abs,.md-emerg{font-weight:700;color:inherit}",
+      ".md-bug{font-style:italic;font-weight:700;color:inherit}",
       ".ev-wrap[data-ev-src=idsa]>.ev-top{background:linear-gradient(180deg,#f6f5ff,#eef2ff)}.ev-wrap[data-ev-src=idsa] .ev-top-sub{color:#5b21b6}.ev-wrap[data-ev-src=idsa] .ev-top-ic{color:#5b21b6}",
       ".ev-wrap[data-ev-src=sanford]>.ev-top{background:linear-gradient(180deg,#f0fdf4,#ecfdf5)}.ev-wrap[data-ev-src=sanford] .ev-top-sub{color:#047857}",
       ".ev-rx-note{color:#94a3b8;font-size:.92em}",
       ".ev-sec-in a,.ev-cite a{color:#1d4ed8;text-decoration:underline;word-break:break-word}",
       ".md-cite{font-size:.86em;color:#94a3b8}",
-      ".ev-sec-in p.ev-lead{font-weight:600;color:#0f172a;font-size:14px;line-height:1.6;background:#f6f8ff;border-left:3px solid #818cf8;border-radius:8px;padding:9px 11px;margin:2px 0 10px}",
+      ".ev-sec-in p.ev-lead{font-weight:600;color:#0f172a;font-size:14px;line-height:1.6;background:#f6f8ff;border-radius:8px;padding:9px 11px;margin:2px 0 10px}",
       ".ev-cite strong{color:#334155}",
       ".ev-cite strong svg{width:13px;height:13px;stroke:currentColor;stroke-width:1.85;fill:none;vertical-align:-.12em}",
       ".ev-sec{border:1px solid #e2e8f0;border-radius:11px;margin-bottom:8px;overflow:hidden;background:#fff}",
@@ -3531,7 +3584,7 @@
       "Mark the margin, elevate the limb and treat predisposing factors.",
       "Severe or rapidly progressive infection: broaden cover and obtain surgical evaluation." ] },
     NECROTIZING_FASCIITIS: { society: "IDSA", title: "Necrotizing Soft Tissue Infections (SSTI guideline)", year: 2014, url: "https://www.idsociety.org/practice-guideline/skin-and-soft-tissue-infections/", recs: [
-      "Urgent surgical exploration and debridement is the priority — do not delay for imaging.",
+      "Urgent surgical exploration and debridement is the priority: do not delay for imaging.",
       "Empiric broad-spectrum cover PLUS clindamycin for toxin suppression.",
       "Narrow therapy once operative findings and cultures return.",
       "Repeat debridement as needed with supportive ICU care." ] },
@@ -3547,7 +3600,7 @@
       "Image to exclude obstruction or abscess if no improvement by 48–72 hours." ] },
     COMPLICATED_UTI: { society: "IDSA", title: "Complicated Urinary Tract Infection", year: 2010, url: "https://www.idsociety.org/practice-guideline/uncomplicated-cystitis-and-pyelonephritis-uti/", recs: [
       "Always obtain a urine culture and treat based on susceptibility.",
-      "Relieve any obstruction — antibiotics alone fail an obstructed, infected tract.",
+      "Relieve any obstruction: antibiotics alone fail an obstructed, infected tract.",
       "Use a longer course than for uncomplicated cystitis.",
       "Remove or exchange an infected catheter where possible." ] },
     CYSTITIS: { society: "IDSA", title: "Acute Uncomplicated Cystitis in Women", year: 2011, url: "https://www.idsociety.org/practice-guideline/uncomplicated-cystitis-and-pyelonephritis-uti/", recs: [
@@ -3556,7 +3609,7 @@
       "A urine culture is not required for classic uncomplicated cystitis.",
       "Do not treat asymptomatic bacteriuria except in pregnancy or before urologic procedures." ] },
     CHOLANGITIS: { society: "IDSA / SIS + Tokyo Guidelines", title: "Acute Cholangitis / Complicated Intra-abdominal Infection", year: 2010, url: "https://www.idsociety.org/practice-guideline/intra-abdominal-infections/", recs: [
-      "Source control by biliary drainage (ERCP) is essential — urgently if severe.",
+      "Source control by biliary drainage (ERCP) is essential: urgently if severe.",
       "Empiric cover for enteric gram-negatives and anaerobes.",
       "Obtain blood and bile cultures and narrow on results.",
       "Tokyo severity grading guides the timing of drainage and level of care." ] },
@@ -3585,7 +3638,7 @@
     PYELONEPHRITIS: { url: "https://www.sanfordguide.com/", firstLine: [{ drug: "Ceftriaxone", dose: "1–2 g", route: "IV daily" }, { drug: "or Ciprofloxacin", dose: "500 mg", route: "PO BID", note: "outpatient, low resistance" }], notes: "Narrow on culture; image if no response by 48–72h." },
     COMPLICATED_UTI: { url: "https://www.sanfordguide.com/", firstLine: [{ drug: "Ceftriaxone", dose: "1–2 g", route: "IV daily" }, { drug: "or Piperacillin–tazobactam", dose: "4.5 g", route: "IV q8h", note: "resistant-organism risk" }], notes: "Relieve obstruction; culture-guided; longer course." },
     CYSTITIS: { url: "https://www.sanfordguide.com/", firstLine: [{ drug: "Nitrofurantoin", dose: "100 mg", route: "PO BID", dur: "5 d" }, { drug: "or Fosfomycin", dose: "3 g", route: "PO once" }], alt: [{ drug: "TMP–SMX", dose: "160/800 mg", route: "PO BID", dur: "3 d", note: "if resistance <20%" }], notes: "Avoid fluoroquinolones for simple cystitis." },
-    CHOLANGITIS: { url: "https://www.sanfordguide.com/", firstLine: [{ drug: "Piperacillin–tazobactam", dose: "4.5 g", route: "IV q6–8h" }, { drug: "or Ceftriaxone + Metronidazole", dose: "2 g / 500 mg", route: "IV" }], notes: "Biliary drainage (ERCP) is essential — antibiotics are adjunctive." },
+    CHOLANGITIS: { url: "https://www.sanfordguide.com/", firstLine: [{ drug: "Piperacillin–tazobactam", dose: "4.5 g", route: "IV q6–8h" }, { drug: "or Ceftriaxone + Metronidazole", dose: "2 g / 500 mg", route: "IV" }], notes: "Biliary drainage (ERCP) is essential: antibiotics are adjunctive." },
     DIABETIC_FOOT: { url: "https://www.sanfordguide.com/", firstLine: [{ drug: "Amoxicillin–clavulanate", dose: "875/125 mg", route: "PO BID", note: "mild" }, { drug: "or Piperacillin–tazobactam", dose: "4.5 g", route: "IV q6–8h", note: "moderate–severe" }], alt: [{ drug: "+ Vancomycin", dose: "15–20 mg/kg", route: "IV q8–12h", note: "MRSA risk" }], notes: "Combine with debridement, offloading and vascular assessment." },
     SBP: { url: "https://www.sanfordguide.com/", firstLine: [{ drug: "Ceftriaxone", dose: "2 g", route: "IV daily" }, { drug: "or Cefotaxime", dose: "2 g", route: "IV q8h" }], notes: "Add IV albumin: 1.5 g/kg on day 1 and 1 g/kg on day 3." }
   };
@@ -3607,7 +3660,7 @@
     var rxList = function (arr) {
       return (arr && arr.length) ? '<ul class="ev-ul">' + arr.map(function (r) {
         var line = [r.drug, r.dose, r.route, r.dur].filter(Boolean).join(" · ");
-        return '<li>' + medFormat(line) + (r.note ? ' <span class="ev-rx-note">— ' + esc(r.note) + '</span>' : '') + '</li>';
+        return '<li>' + medFormat(line) + (r.note ? ' <span class="ev-rx-note">' + esc(r.note) + '</span>' : '') + '</li>';
       }).join("") + '</ul>' : "";
     };
     var body = evSub("First-line", rxList(rx.firstLine)) + evSub("Alternative", rxList(rx.alt));
@@ -3616,7 +3669,7 @@
       _id: id, srcKey: "sanford", icon: rIco("pills"), sourceName: "Empiric antimicrobial therapy",
       edition: "", tag: "Regimens · Sanford-aligned", pages: "", pearls: [],
       sections: body ? [{ ic: rIco("pills"), title: "Empiric regimens", html: body }] : [], fullHTML: "",
-      cite: '<strong>' + rIco("pills") + ' Empiric regimens</strong> — standard adult dosing for decision support; <b>verify dose, route &amp; duration and adjust for renal function, allergy and local resistance.</b> ' +
+      cite: '<strong>' + rIco("pills") + ' Empiric regimens</strong>: standard adult dosing for decision support; <b>verify dose, route &amp; duration and adjust for renal function, allergy and local resistance.</b> ' +
         'Cross-check the Sanford Guide' + (rx.url ? ' (<a href="' + esc(rx.url) + '" target="_blank" rel="noopener noreferrer">sanfordguide.com</a>)' : '') + '.'
     };
   }
@@ -3687,19 +3740,19 @@
       '<div class="dx-d-row"><b>Supporting findings</b><div>' + fl(r.supporting, "sup", rIco("check")+" ") +'</div></div>' +
       (r.contra && r.contra.length ? '<div class="dx-d-row"><b>Contradictory findings</b><div>' + fl(r.contra, "con", "✕ ") + '</div></div>' : '') +
       '<div class="dx-d-row"><b>Missing / would help</b><div>' + fl(plainKeys(r.missing), "mis", "? ") + '</div></div>' +
-      (r.reason ? '<div class="dx-d-row"><b>Why this — likely because</b><div class="dx-reason">' +
-        (function () { var s = (r.supporting || []).slice(0, 3).map(lbl); return s.length ? '<b>' + esc(s.join(", ")) + '</b> ' + (s.length > 1 ? "together point here — " : "points here — ") : ""; })() +
+      (r.reason ? '<div class="dx-d-row"><b>Why this: likely because</b><div class="dx-reason">' +
+        (function () { var s = (r.supporting || []).slice(0, 3).map(lbl); return s.length ? '<b>' + esc(s.join(", ")) + '</b> ' + (s.length > 1 ? "together point here: " : "points here: ") : ""; })() +
         esc(r.reason) + '</div></div>' : '') +
       whyNot +
       (r.red && r.red.length ? '<div class="dx-d-row red"><b>Red flags</b><ul>' + r.red.map(function (x){return '<li>'+esc(x)+'</li>';}).join("") + '</ul></div>' : '') +
       (r.inv && r.inv.length ? '<div class="dx-d-row"><b>Suggested investigations</b><ul>' + r.inv.slice(0,5).map(function (x){return '<li>'+esc(x)+'</li>';}).join("") + '</ul></div>' : '') +
-      (r.disc && r.disc.length ? '<div class="dx-d-row"><b>Required next information — discriminators</b><div class="dx-disc">' + r.disc.slice(0,6).map(function (x){return '<span class="dx-disc-pill">'+esc(x)+'</span>';}).join("") + '</div></div>' : '') +
+      (r.disc && r.disc.length ? '<div class="dx-d-row"><b>Required next information: discriminators</b><div class="dx-disc">' + r.disc.slice(0,6).map(function (x){return '<span class="dx-disc-pill">'+esc(x)+'</span>';}).join("") + '</div></div>' : '') +
       (function () {
         if (!reasonV2()) return "";
         var mm = mimicsFor(r.id, r.inf); if (!mm.length) return "";
         return '<div class="dx-d-row"><b>Important mimics to exclude</b><div class="dx-reason">' +
-          (r.inf ? "Non-infectious conditions that overlap this presentation — distinguish before committing to an infective diagnosis: "
-                 : "Conditions (including infections) with an overlapping presentation — exclude before settling on this: ") +
+          (r.inf ? "Non-infectious conditions that overlap this presentation, distinguish before committing to an infective diagnosis: "
+                 : "Conditions (including infections) with an overlapping presentation, exclude before settling on this: ") +
           mm.map(esc).join(", ") + '.</div></div>';
       })() +
       (tools.length ? '<div class="dx-d-row"><b>Related bedside tools</b><div class="dx-tools">' + tools.map(function (t){return '<button class="dx-tool" data-tool="'+t+'">'+esc(TOOLREG[t].icon+" "+TOOLREG[t].label)+'</button>';}).join("") + '</div></div>' : '') +
@@ -3734,7 +3787,7 @@
       if (!parts.length) { el.style.display = "none"; return; }
       el.style.display = ""; el.innerHTML = '<strong>What changed:</strong> ' + (S.lastAdded ? 'after adding ' + esc(S.lastAdded) + ', ' : '') + parts.join("; ") + '.';
     }
-    else if (msgs.length) { el.style.display = ""; el.innerHTML = '<b>What changed</b> ' + (S.lastAdded ? 'adding <b>' + esc(S.lastAdded) + '</b> — ' : "") + msgs.slice(0, 3).map(esc).join("  ·  "); }
+    else if (msgs.length) { el.style.display = ""; el.innerHTML = '<b>What changed</b> ' + (S.lastAdded ? 'adding <b>' + esc(S.lastAdded) + '</b>: ' : "") + msgs.slice(0, 3).map(esc).join("  ·  "); }
     else el.style.display = "none";
   }
 
@@ -3751,6 +3804,8 @@
   // composite + its studies, then Hospitals — mirrors the Antibiogram source dropdown so both
   // views share one profile system (data-driven from HOSPITAL.list).
   function hospOptions(cur) {
+    // FASTUP 1.3: institutions join the list once the antibiogram is loaded; start it if it is not, redraw after.
+    try { var S0 = window.ABG_STORE; if (S0 && S0.whenNeeded && !S0.loaded()) S0.load().then(function () { try { if (window.DX && window.DX._onHospitalChange) window.DX._onHospitalChange(); } catch (e) {} }).catch(function () {}); } catch (e0) {}
     if (window.HOSPITAL && typeof window.HOSPITAL.optionsHTML === "function") return window.HOSPITAL.optionsHTML(cur);
     var list = (window.HOSPITAL && window.HOSPITAL.list) || [];
     function opt(id, label, extra) { return '<option value="' + id + '"' + (id === cur ? " selected" : "") + '>' + esc(label) + (extra || "") + '</option>'; }
@@ -3765,7 +3820,7 @@
       var c = comp[rr[0]], sts = studiesOf(rr[0]);
       if (!c && !sts.length) return;
       h += '<optgroup label="' + rr[1] + '">';
-      if (c) h += opt(c.id, (c.short || rr[1]) + " — regional composite");
+      if (c) h += opt(c.id, (c.short || rr[1]) + ": regional composite");
       sts.forEach(function (s) { h += opt(s.id, "↳ " + s.name); });
       h += '</optgroup>';
     });
@@ -3884,9 +3939,9 @@
       var h = null; ((window.HOSPITAL && window.HOSPITAL.list) || []).forEach(function (x) { if (x.id === id) h = x; });
       if (!h || h.hasPolicy || h.abg || h.abgScope || h.type === "region" || h.type === "study" || h.type === "network" || h.type === "local" || h.id === "ICMR") return;
       var name = h.name || h.short || "my hospital";
-      var go = window.confirm("StewardMD doesn't yet hold the local antimicrobial policy / antibiogram for " + name + ".\n\nWould you like to email it so we can add your hospital? This opens your mail app addressed to Support@StewardMD.in — attach your latest antibiogram PDF before sending.");
+      var go = window.confirm("StewardMD doesn't yet hold the local antimicrobial policy / antibiogram for " + name + ".\n\nWould you like to email it so we can add your hospital? This opens your mail app addressed to Hello@MaiKnowledge.com: attach your latest antibiogram PDF before sending.");
       if (!go) return;
-      var subject = "StewardMD — Local antibiogram upload (" + name + ")";
+      var subject = "StewardMD: Local antibiogram upload (" + name + ")";
       var body = "Hi StewardMD Support Team,\n\nI would like StewardMD to support my hospital's local antimicrobial policy / antibiogram.\n\nHospital: " + name + "\nCity / location: \nDepartment / unit: \n\nI have attached our latest local antibiogram / antibiotic policy PDF.\n(Please attach the PDF before sending.)\n\nThank you!";
       // Native: mailto: is not reliably handled by WKWebView — route via the share
       // sheet so the user can pick Mail. Web keeps the direct mailto navigation.
@@ -3894,7 +3949,7 @@
         window.SMD_NATIVE.share({ title: subject, text: body, dialogTitle: "Email antibiogram" }).catch(function () {});
         return;
       }
-      window.location.href = "mailto:Support@StewardMD.in?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+      window.location.href = "mailto:Hello@MaiKnowledge.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
     } catch (e) {}
   }
 
@@ -3930,21 +3985,21 @@
     if (e) {
       html = '<div class="dx-policy">' +
         '<div class="dx-policy-src">' + src + '</div>' +
-        '<div class="dx-policy-syn">Empiric therapy — ' + esc(lead.name) + '</div>' +
+        '<div class="dx-policy-syn">Empiric therapy: ' + esc(lead.name) + '</div>' +
         '<div class="dx-policy-sec"><b>Preferred</b>' + drugRows(e.preferred) + '</div>' +
         (e.alternatives && e.alternatives.length ? '<div class="dx-policy-sec"><b>Alternatives</b>' + drugRows(e.alternatives) + '</div>' : "") +
         (e.duration ? '<div class="dx-policy-line"><b>Duration:</b> ' + esc(e.duration) + '</div>' : "") +
         (e.comments ? '<div class="dx-policy-note">' + esc(e.comments) + '</div>' : "") +
         orgHTML(lead._syn) + deescHTML(lead._syn) +
         '<div class="dx-policy-refs">Secondary references: ICMR AMRSN 2024 · IDSA · Surviving Sepsis Campaign</div>' +
-        (e.table ? '<div class="dx-policy-cite">Source: GIMSR Antibiotic Policy ' + esc(e.table) + ', p.' + e.page + '</div>' : "") +
+        (e.table ? '<div class="dx-policy-cite">Reference: GIMSR Antibiotic Policy ' + esc(e.table) + ', p.' + e.page + '</div>' : "") +
         regionSuscHTML(lead) +
         '<button class="dx-select inf" data-sel="' + lead.id + '">Open full stewardship page →</button>' +
       '</div>';
     } else {
       html = '<div class="dx-policy nopol">' +
         '<div class="dx-policy-src">' + src + '</div>' +
-        '<div class="dx-policy-note"><b>ICMR national guidance (AMRSN 2024)</b> is applied as the default standard for <b>' + esc(lead.name) + '</b>' + (h.id === "ICMR" ? "" : " — no " + esc(h.short || h.name) + "-specific local entry") + '. ' +
+        '<div class="dx-policy-note"><b>ICMR national guidance (AMRSN 2024)</b> is applied as the default standard for <b>' + esc(lead.name) + '</b>' + (h.id === "ICMR" ? "" : ": no " + esc(h.short || h.name) + "-specific local entry") + '. ' +
         (h.note ? esc(h.note) + " " : "") + (h.note && /incorporates/i.test(h.note) ? '' : 'StewardMD incorporates ICMR / IDSA evidence on the full disease page; ') +
         (h.note && /incorporates/i.test(h.note) ? 'Institutional policies (e.g. GIMSR) are offered last as local options.' : 'institutional policies (e.g. GIMSR) are offered last as local options.') + '</div>' +
         regionSuscHTML(lead) +
@@ -4029,7 +4084,7 @@
     }
     if (domEl) {
       var domTags = Object.keys(S._dom || {});
-      domEl.innerHTML = domTags.length ? '<div class="dx-dom">🧭 Dominant system: <b>' + domTags.map(function (t) { return esc(TAG_LABEL[t] || t); }).join(" · ") + '</b> — shaping the differential</div>' : "";
+      domEl.innerHTML = domTags.length ? '<div class="dx-dom">🧭 Dominant system: <b>' + domTags.map(function (t) { return esc(TAG_LABEL[t] || t); }).join(" · ") + '</b>: shaping the differential</div>' : "";
     }
 
     var g = gate(d), info = GATEINFO[g.cls];
@@ -4149,28 +4204,15 @@
     if (syn[id]) {
       try {
         var vitals = {};
-        if (typeof window.SMD_restoreCase === "function") {
-          try { window.__smdDxReturn = true; } catch (e) {}   // BUG-10: remember we drilled in from Clinical Reasoning so Back can return
+        /* The case opens in the Start Case wizard (Decision step) with the findings entered here; Back returns to
+         * Clinical Reasoning. It no longer reveals the old classic page behind Home (owner 2026-10-30). */
+        if (window.ABX_WIZARD && typeof window.ABX_WIZARD.openCase === "function") {
           close();
-          window.SMD_restoreCase(S.f, id, vitals);
-          // reveal the classic stewardship output so the rendered #outputArea isn't left hidden
-          // → the "white screen" on select. Hide the v4 Home AND show the classic .shell
-          // (which is display:none until a classic case is started).
-          try { if (window.SMD_hideHome) SMD_hideHome(); } catch (e) {}
-          try { var _sh = document.querySelector(".shell"); if (_sh) _sh.style.display = "block"; } catch (e) {}
-          // bring the freshly-rendered stewardship page into view — without this the
-          // overlay closes but the output stays off-screen (the "click does nothing"
-          // bug). Mirrors the My-Cases restore path, which scrolls #outputArea.
-          try {
-            setTimeout(function () {
-              var oa = document.getElementById("outputArea");
-              if (oa && oa.innerHTML.trim()) oa.scrollIntoView({ behavior: "smooth", block: "start" });
-            }, 150);
-          } catch (e) {}
+          window.ABX_WIZARD.openCase(S.f, id, true);
           return;
         }
       } catch (e) {}
-      alert("Opening the disease page — stewardship module is loading.");
+      try { if (window.toast) window.toast("The stewardship page is still loading. Try again in a moment."); } catch (e) {}
       return;
     }
     // non-infectious -> open the management / treatment panel for this diagnosis
@@ -4285,7 +4327,8 @@
   }
 
   // Management / treatment panel for a NON-INFECTIVE working diagnosis.
-  function openMgmt(r) {
+  function openMgmt(r) { kbWhen([r && r.id], function () { openMgmt0(r); }); }
+  function openMgmt0(r) {
     var m = (window.DX_MGMT && window.DX_MGMT[r.id]) || null;
     var H = (window.KB_ENRICHMENT && window.KB_ENRICHMENT.byId && window.KB_ENRICHMENT.byId[r.id]) || null;
     var el = root.querySelector("#dxMgmt");
@@ -4302,7 +4345,7 @@
     var html = '<div class="dx-mgmt-top"><button class="dx-back" id="dxMgmtBack" type="button">' + (r.back ? "‹ " + esc(r.backLabel || "Back") : "‹ Back to differential") + '</button>' +
         '<div class="dx-reader-brand"><strong>Management</strong><span>' + esc(r.name) + '</span></div><span class="dx-reader-spacer" aria-hidden="true"></span></div>' +
       '<div class="dx-mgmt-body">' +
-        '<section class="dx-reader-hero">' + kbBannerHTML() + '<h2 class="dx-mgmt-name">' + esc(r.name) + '</h2>' +
+        '<section class="dx-reader-hero">' + kbBannerHTML() + '<h2 class="dx-mgmt-name">' + esc(r.name) + '</h2>' + kbAkaHTML(r.id) +
           '<div class="dx-mgmt-sys">' + (r.system ? esc(r.system) + ' · ' : '') + 'Non-infective</div></section>' +
         (m && m.dx ? sec("How to confirm", '<p>' + medFormat(m.dx) + '</p>') : (r.reason ? sec("Why this", '<p>' + medFormat(r.reason) + '</p>') : '')) +
         sec("Management", tx ? '<ol class="dx-mgmt-tx">' + tx.map(li).join("") + '</ol>'
@@ -4311,7 +4354,7 @@
         (ix && ix.length ? sec("Key investigations", '<ul class="dx-mgmt-ul">' + ix.slice(0, 8).map(li).join("") + '</ul>') : '') +
         (m && m.dispo ? sec("Disposition", '<p>' + medFormat(m.dispo) + '</p>') : '') +
         (red && red.length ? sec("Red flags", '<ul class="dx-mgmt-ul">' + red.map(li).join("") + '</ul>', "danger") : '') +
-        (m && m.src ? '<p class="dx-mgmt-src">Source: ' + esc(m.src) + '</p>' : '') +
+        (m && m.src ? '<p class="dx-mgmt-src">Reference: ' + esc(m.src) + '</p>' : '') +
       '</div>';
     el.innerHTML = html;
     el.classList.add("on");
@@ -4396,8 +4439,70 @@
       '<div class="kbr-scroll" tabindex="0" role="region" aria-label="' + esc(t.title || "Table") + ', scrolls sideways"><table class="kbr-tbl"' + ((t.headers || []).length >= 4 ? ' style="min-width:' + ((t.headers || []).length * 130) + 'px"' : '') + '><thead><tr>' + ths + '</tr></thead><tbody>' + trs + '</tbody></table></div>' +
       (t.caption ? '<p class="kbr-note">' + esc(t.caption) + '</p>' : '') + '</figure>';
   }
+  // A step pathway is long: it folds shut under its title and opens on a tap (owner 2026-11-05: "make this pathway collapsable").
+  // A pathway page opens in its own full-screen view (owner 2026-12-01: it did not fit inline). The page is
+  // same-origin. A StewardMD pathway page (pathway-fit.js) lays itself out for the screen: on a wide screen (iPad
+  // landscape) controls and treatment on the left and the whole tree on the right, at full size. Owner 2026-12-05:
+  // scaling the whole page down to fit the height left it tiny on the iPad, so nothing is shrunk to fit the height
+  // any more; one-column screens scroll top to bottom. "Zoom" draws the tree larger, panned in its own panel.
+  function pathView(url, title) {
+    var old = document.getElementById("smdPathView"); if (old) old.parentNode.removeChild(old);
+    var o = document.createElement("div"); o.id = "smdPathView"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", title || "Pathway");
+    o.innerHTML = '<div class="ppv-bar"><button type="button" class="ppv-back">&#8249; Back</button><span class="ppv-title">' + esc(title || "Pathway") + '</span><button type="button" class="ppv-fit" aria-pressed="false">Zoom</button></div>' +
+      '<div class="ppv-stage"><iframe class="ppv-frame" src="' + esc(url) + '" title="' + esc(title || "Pathway") + '"></iframe></div>';
+    document.body.appendChild(o);
+    var f = o.querySelector(".ppv-frame"), stage = o.querySelector(".ppv-stage"), fitBtn = o.querySelector(".ppv-fit"), zoom = false, ro = null;
+    function layout() {
+      var W = stage.clientWidth, H = stage.clientHeight, s = 1, win = null, d = null, mode = "";
+      f.style.width = W + "px"; f.style.transform = ""; f.style.marginBottom = ""; f.style.marginLeft = "";
+      try { win = f.contentWindow; d = f.contentDocument; } catch (_) {}
+      // off switch per device: smd_pathview_wide = "0" keeps every screen one column
+      var wideOk = true; try { wideOk = localStorage.getItem("smd_pathview_wide") !== "0"; } catch (_) {}
+      if (win && typeof win.__pwLayout === "function") { try { mode = win.__pwLayout({ w: wideOk ? W : 0, h: H, zoom: zoom }); } catch (_) {} }
+      o.setAttribute("data-mode", mode || "page");
+      if (mode === "wide") { f.style.height = H + "px"; stage.style.overflow = "hidden"; stage.scrollTop = 0; return; }
+      // One column: the page at the screen width (scaled down only if it is wider than the screen; Zoom keeps it at
+      // 1:1 and scrolls sideways), its full height, scrolled top to bottom in the stage.
+      try {
+        var de = d.documentElement, sw, h;
+        f.style.height = "300px";
+        sw = Math.max(W, de.scrollWidth, d.body ? d.body.scrollWidth : 0);
+        s = (zoom && !mode) ? 1 : Math.min(1, W / sw);
+        f.style.width = sw + "px";
+        h = Math.max(de.scrollHeight, d.body ? d.body.scrollHeight : 0, 1);
+        f.style.height = Math.max(h, H / s) + "px";
+        if (s < 0.999) { f.style.transform = "scale(" + s + ")"; f.style.marginBottom = (-Math.max(h, H / s) * (1 - s)) + "px"; }
+        stage.style.overflow = s < 0.999 ? "hidden auto" : "auto";
+      } catch (_) { f.style.height = H + "px"; stage.style.overflow = "auto"; }
+    }
+    function close() { if (ro) ro.disconnect(); window.removeEventListener("resize", layout); document.removeEventListener("keydown", key); if (o.parentNode) o.parentNode.removeChild(o); document.documentElement.classList.remove("ppv-open"); }
+    function key(e) { if (e.key === "Escape") close(); }
+    f.addEventListener("load", function () {
+      layout();
+      try { if (window.ResizeObserver) { ro = new ResizeObserver(layout); ro.observe(f.contentDocument.documentElement); if (f.contentDocument.body) ro.observe(f.contentDocument.body); } } catch (_) {}
+    });
+    fitBtn.addEventListener("click", function () { zoom = !zoom; fitBtn.setAttribute("aria-pressed", zoom ? "true" : "false"); fitBtn.textContent = zoom ? "Fit" : "Zoom"; layout(); });
+    o.querySelector(".ppv-back").addEventListener("click", close);
+    window.addEventListener("resize", layout); document.addEventListener("keydown", key);
+    document.documentElement.classList.add("ppv-open");
+    layout();
+  }
+  window.SMD_PATHVIEW = { open: pathView };
+  document.addEventListener("click", function (e) {
+    var b = e.target && e.target.closest && e.target.closest("[data-pv]"); if (!b) return;
+    e.preventDefault(); pathView(b.getAttribute("data-pv"), b.getAttribute("data-pv-title"));
+  });
+  function kbrPathBtn(a, label) {
+    return '<button type="button" class="kbr-fold-sum kbr-pathbtn" data-pv="' + esc(a.page) + '" data-pv-title="' + esc(a.title || "Pathway") + '" aria-label="Open ' + esc(a.title || "pathway") + ' full screen"><span>' + esc(label || a.title || "Pathway") + '</span>' + DX_CHEV + '</button>';
+  }
   function kbrAlgo(a) {
-    return '<figure class="kbr-fig"><figcaption class="kbr-cap">' + esc(a.title || "") + '</figcaption><ol class="kbr-steps">' +
+    if (a.page) return '<div class="kbr-fold kbr-fold--page">' + kbrPathBtn(a) + '</div>';
+    return '<details class="kbr-fold"><summary class="kbr-fold-sum"><span>' + esc(a.title || "Pathway") + '</span>' + DX_CHEV + '</summary>' + kbrAlgoBody(a) + '</details>';
+  }
+  function kbrAlgoBody(a) {
+    // An owner-supplied interactive pathway page (kb/pathways/*.html) is shown as-is, never re-drawn as steps.
+    if (a.page) return kbrPathBtn(a, "Open full screen");
+    return '<figure class="kbr-fig"><ol class="kbr-steps">' +
       (a.steps || []).map(function (st) {
         return '<li class="kbr-step' + (st.critical ? " kbr-step--crit" : "") + '"><b>' + esc(st.step) + '</b>' +
           (st.branch ? ' <span class="kbr-branch">' + esc(st.branch) + '</span>' : '') + '<span class="kbr-act">' + esc(st.action) + '</span></li>';
@@ -4406,9 +4511,18 @@
   var KBR_DTYPES = { ecg: "ECG", xray: "X-ray", ct: "CT", diagram: "Diagram", ultrasound: "Ultrasound" };
   function kbrDiagram(d) {
     var dsrc = String(d.src || "");
-    var media = dsrc.charAt(0) === "#"
-      ? '<svg class="kbr-media" role="img" aria-label="' + esc(d.title) + '"><use href="' + esc(dsrc) + '"></use></svg>'
-      : '<img class="kbr-media" src="' + esc(dsrc) + '" alt="' + esc(d.title) + '" loading="lazy">';
+    var media;
+    if (dsrc.charAt(0) === "#") {
+      media = '<svg class="kbr-media" role="img" aria-label="' + esc(d.title) + '"><use href="' + esc(dsrc) + '"></use></svg>';
+    } else {
+      var url = (window.KBFigure && window.KBFigure.apiUrl)
+        ? window.KBFigure.apiUrl(dsrc)
+        : ((dsrc.charAt(0) === "/" && window.SMD_API_BASE && (dsrc.indexOf("/api/") === 0 || dsrc.indexOf("/assets/") === 0))
+          ? String(window.SMD_API_BASE).replace(/\/$/, "") + dsrc
+          : dsrc);
+      var imgAttrs = (window.KBFigure && window.KBFigure.imgAttrs) ? window.KBFigure.imgAttrs(url) : ('src="' + esc(url) + '"');
+      media = '<span class="kbr-media-host smd-wm-host"><img class="kbr-media" ' + imgAttrs + ' alt="' + esc(d.title) + '" draggable="false" loading="lazy">' + (window.SMD_WM ? window.SMD_WM.html(url) : "") + '</span>';
+    }
     var ann = (d.annotations && d.annotations.length)
       ? '<dl class="kbr-ann">' + d.annotations.map(function (a) { return '<dt>' + esc(a.label) + '</dt><dd>' + esc(a.description) + '</dd>'; }).join("") + '</dl>' : '';
     return '<figure class="kbr-fig"><figcaption class="kbr-cap">' + esc(d.title) + ' <span class="kbr-kind">' + esc(KBR_DTYPES[d.type] || d.type || "") + '</span></figcaption>' +
@@ -4431,10 +4545,50 @@
      button sits under the summary. A link only; nothing else on the page changes. */
   function kbFigRow(name, mgmt, body) {
     var F = window.SMD_FIG; if (!F || !F.matchText) return "";
-    var txt = String(name || "") + " " + String(mgmt || "").replace(/<[^>]*>/g, " ") + " " + String(body || "").replace(/<[^>]*>/g, " ");
-    var ms = F.matchText(txt, 2);
+    // drug figures come from the treatment only: a mediator named in Pathophysiology (interleukin-6 in atrial myxoma) is not a drug
+    var b = String(body || ""), i = b.indexOf('id="kbr-mgmt"'), j = i < 0 ? -1 : b.indexOf("<section", i);
+    var txt = String(mgmt || "").replace(/<[^>]*>/g, " ") + " " + (i < 0 ? "" : b.slice(i, j < 0 ? b.length : j)).replace(/<[^>]*>/g, " ");
+    var ms = F.forArticle ? F.forArticle(name, txt, 2) : F.matchText(String(name || "") + " " + txt, 2);
     if (!ms.length) return "";
-    return '<div class="kbr-figrow"><span class="kbr-figlab">Interactive figures</span>' + ms.map(function (m) { return F.chipHtml(m, "kbr-figchip", "fig-open"); }).join("") + "</div>";
+    // Cards like the rest of the reader (owner 2026-12-16, "UI looks ugly"): a play tile, the title left-aligned on two lines
+    // at most, one line of what it shows, a chevron. Same data-act/data-f/data-q as chipHtml, so the click wiring is unchanged.
+    return '<section class="kbr-figrow" aria-label="Interactive figures"><h3 class="kbr-figlab">Interactive figures</h3>' + ms.map(function (m) {
+      var sub = String(m.blurb || "").replace(/\s+/g, " ").replace(/^interactive figure:\s*/i, "").trim();
+      sub = sub ? sub.charAt(0).toUpperCase() + sub.slice(1) : "Interactive figure";
+      return '<button type="button" class="kbr-figcard" data-act="fig-open" data-f="' + esc(m.id) + '" data-q="' + esc(m.query || "") + '">' +
+        '<span class="kbr-figcard-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>' +
+        '<span class="kbr-figcard-tx"><b>' + esc(m.title) + '</b><small>' + esc(sub) + '</small></span>' +
+        '<span class="kbr-figcard-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>';
+    }).join("") + "</section>";
+  }
+  /* The "Pictures and animations" row scrolls sideways; two arrow buttons beside its heading move it a card-width at a
+     time, so the pictures can always be reached even where a swipe is taken by the page (owner 2026-12-16: "Scroll
+     horizontal not working", Android). They hide when the row fits, and dim at either end. */
+  function kbStripNav(host) {
+    var box = host && host.querySelector(":scope > .igl-strip"), row = box && box.querySelector(".igl-strip-row"), h = box && box.querySelector(".igl-strip-h");
+    if (!row || !h || box.querySelector(".kbr-strip-nav")) return;
+    var head = document.createElement("div"); head.className = "kbr-strip-head";
+    h.parentNode.insertBefore(head, h); head.appendChild(h);
+    var nav = document.createElement("div"); nav.className = "kbr-strip-nav";
+    nav.innerHTML = '<button type="button" class="kbr-strip-btn" data-d="-1" aria-label="Previous pictures"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
+      '<button type="button" class="kbr-strip-btn" data-d="1" aria-label="More pictures"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
+    head.appendChild(nav);
+    var btns = nav.querySelectorAll("button");
+    function sync() {
+      var max = row.scrollWidth - row.clientWidth;
+      nav.hidden = max <= 4;
+      btns[0].disabled = row.scrollLeft <= 2;
+      btns[1].disabled = row.scrollLeft >= max - 2;
+    }
+    nav.addEventListener("click", function (ev) {
+      var b = ev.target.closest ? ev.target.closest(".kbr-strip-btn") : null; if (!b) return;
+      var card = row.querySelector(".igl-strip-it"), step = card ? card.getBoundingClientRect().width + 10 : row.clientWidth * 0.8;
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      try { row.scrollBy({ left: +b.getAttribute("data-d") * step, behavior: reduce ? "auto" : "smooth" }); } catch (e) { row.scrollLeft += +b.getAttribute("data-d") * step; }
+    });
+    row.addEventListener("scroll", sync, { passive: true });
+    if (window.ResizeObserver) { try { new ResizeObserver(sync).observe(row); } catch (e) {} }
+    sync(); setTimeout(sync, 400);
   }
   function kbReaderBodyHTML(id, H, o) {
     evEnsure();   // the bold high-yield styles and the other-source viewers' toggles
@@ -4552,10 +4706,11 @@
     // [key, text the record holds, the full section with v2 slots placed after the text]
     var secs = [
       ["causes", o.causes || "", o.causes || ""],
-      ["patho", pathoRest + put.patho, pathoRest + put.patho],
-      ["dx", dxText + put.dx + legacyTbl.dx + imaging, dxText + v2("diagnostic") + v2("flowchart-dx") + put.dx + legacyTbl.dx + imaging + v2("figures")],
+      // illustrations go to the section they show (kb-v2-loader.js figHome): a mechanism under Pathophysiology, a scan under Diagnosis
+      ["patho", pathoRest + put.patho, pathoRest + put.patho + v2("figures-patho")],
+      ["dx", dxText + put.dx + legacyTbl.dx + imaging, dxText + v2("diagnostic") + v2("flowchart-dx") + put.dx + legacyTbl.dx + imaging + v2("figures-dx")],
       ["ddx", ddxText + legacyTbl.ddx, ddxText + v2("ddx") + legacyTbl.ddx],
-      ["mgmt", (o.mgmt || "") + calcTx + put.mgmt + legacyTbl.mgmt + other, (o.mgmt || "") + calcTx + v2("treatment") + v2("flowchart") + put.mgmt + legacyTbl.mgmt + other],
+      ["mgmt", (o.mgmt || "") + calcTx + put.mgmt + legacyTbl.mgmt + other, (o.mgmt || "") + calcTx + v2("treatment") + v2("flowchart") + put.mgmt + legacyTbl.mgmt + other + v2("figures-mgmt")],
       ["protocols", protoHtml, protoHtml],
       ["prog", prog, prog],
       ["pearls", pearlsHtml, pearlsHtml],
@@ -4582,12 +4737,15 @@
     try {
       var KS = window.SMD_KBSEARCH, H = window.KB_ENRICHMENT && window.KB_ENRICHMENT.byId;
       if (!KS || !H || !H[id]) return "";
-      var idx = kbBuildIndex(), ids = idx && idx.byId ? KS.related(idx, H, id, 6) : [];
+      var idx = kbBuildIndex(), K = window.SMD_KBDATA;
+      if (idx && idx.lite && K && K.ddx) idx.ddx = K.ddx;   // FASTUP 1.1b: the build-time graph (same as the full one)
+      var ids = idx && idx.byId ? KS.related(idx, H, id, 6) : [];
       if (!ids.length) return "";
       return '<section class="dx-reader-sec kbr-sec kbr-sec--related" id="kbr-related" tabindex="-1"><h3>Related topics</h3><ul class="kbr-related">' +
         ids.map(function (rid) {
           var e = idx.byId[rid];
-          return '<li><button type="button" class="kbr-rel" data-kbrel="' + esc(rid) + '"><span>' + esc(e.name) + (e.sys ? '<small>' + esc(e.sys) + '</small>' : '') + '</span><i aria-hidden="true"></i></button></li>';
+          var aka = kbOtherLine(rid);
+          return '<li><button type="button" class="kbr-rel" data-kbrel="' + esc(rid) + '"><span>' + esc(e.name) + (aka ? '<small class="kbr-aka">' + esc(aka) + '</small>' : '') + (e.sys ? '<small>' + esc(e.sys) + '</small>' : '') + '</span><i aria-hidden="true"></i></button></li>';
         }).join("") + '</ul></section>';
     } catch (e) { return ""; }
   }
@@ -4602,7 +4760,7 @@
       if (!b || !s || !window.DX || !DX.openRef) return;
       var from = s.opts || {};
       var cur = H0() && H0()[s.id] ? H0()[s.id].name : "";
-      DX.openRef(b.getAttribute("data-kbrel"), { standalone: true, from: from.from, backLabel: "‹ " + (cur.length > 24 ? cur.slice(0, 23) + "…" : cur || "Back"), onBack: function () { DX.openRef(s.id, from); } });
+      DX.openRef(b.getAttribute("data-kbrel"), { standalone: true, from: from.from, backLabel: "‹ " + (cur && cur.length <= 11 ? cur : "Back"), onBack: function () { DX.openRef(s.id, from); } });
     });
   }
   // Section chips: scroll the reader body (never the pinned panel) and mark the section in view.
@@ -4649,16 +4807,103 @@
         if (l < row.scrollLeft + 8) row.scrollLeft = Math.max(0, l - 16);
         else if (r > row.scrollLeft + row.clientWidth - 8) row.scrollLeft = r - row.clientWidth + 16;
       }
+      coverPartial();
+    }
+    // A chip that crosses the row edge would show half a label. Cover that slice so only whole chips show.
+    function coverPartial() {
+      if (!row || !nav) return;
+      var edge = row.getBoundingClientRect().right - 1, z = 1, cover = 0, i;
+      try { z = parseFloat(getComputedStyle(document.documentElement).zoom) || 1; } catch (eZ) {}
+      for (i = 0; i < chips.length; i++) {
+        var cb = chips[i].getBoundingClientRect();
+        if (cb.left < edge && cb.right > edge + 2) { cover = Math.ceil((edge - cb.left) / z); break; }
+      }
+      nav.style.setProperty("--kbr-chip-cover", cover + "px");
     }
     body.addEventListener("scroll", function () { if (!raf) raf = requestAnimationFrame(mark); }, { passive: true });
+    if (row) row.addEventListener("scroll", function () { if (!row.__kbrRaf) row.__kbrRaf = requestAnimationFrame(function () { row.__kbrRaf = 0; coverPartial(); }); }, { passive: true });
     mark();
   }
+  var _txCache = {}, _txPending = {}, _openRefId = "";
+  function kbTxDrug(r) {
+    return {
+      drug: (r && (r.regimenLabel || r.composition || r.drug)) || "",
+      dose: (r && r.dose) || "",
+      route: (r && r.route) || "",
+      frequency: (r && (r.frequency || r.freq)) || "",
+      duration: (r && r.duration) || "",
+      why: (r && r.why) || "",
+      coverage: (r && r.coverage) || ""
+    };
+  }
+  function kbTxToRegimens(tx) {
+    if (!tx) return [];
+    var st = tx.stewardship;
+    if (st && st.regimens && st.regimens.length) {
+      return st.regimens.filter(function (g) { return g && g.drugs && g.drugs.length; });
+    }
+    if (tx.regimens && tx.regimens.length) {
+      return tx.regimens.filter(function (g) { return g && g.drugs && g.drugs.length; });
+    }
+    var recs = tx.recommendations || [], groups = [], byLabel = {};
+    for (var i = 0; i < recs.length; i++) {
+      var rec = recs[i], refs = rec && rec.drugRefs;
+      if (!refs || !refs.length) continue;
+      var line = rec.line || "empiric";
+      var label = rec.regimenLabel || (line === "alternative" ? "Alternative" : (line === "definitive" ? "Definitive" : "First-line"));
+      var mapped = refs.map(kbTxDrug).filter(function (d) { return d.drug; });
+      if (!mapped.length) continue;
+      if (!byLabel[label]) { byLabel[label] = { label: label, drugs: [] }; groups.push(byLabel[label]); }
+      Array.prototype.push.apply(byLabel[label].drugs, mapped);
+    }
+    return groups;
+  }
+  function kbTxCached(id) {
+    if (_txCache[id]) return _txCache[id];
+    var rag = window.KB_RAG && window.KB_RAG.treatments && window.KB_RAG.treatments[id];
+    if (rag) { _txCache[id] = rag; return rag; }
+    return null;
+  }
+  function kbTxFetch(id, cb) {
+    if (!id || _txPending[id] || Object.prototype.hasOwnProperty.call(_txCache, id)) return;
+    var url = "/kb/treatments/" + encodeURIComponent(id) + ".json";
+    var p = null;
+    if (window.SMD_CONTENT && window.SMD_CONTENT.fetchJSON) {
+      p = window.SMD_CONTENT.fetchJSON(url, { optional: true });
+    } else if (typeof fetch === "function") {
+      p = fetch(url).then(function (r) { return r && r.ok ? r.json() : null; }, function () { return null; });
+    }
+    if (!p || !p.then) return;
+    _txPending[id] = p;
+    p.then(function (data) {
+      delete _txPending[id];
+      _txCache[id] = data || false;
+      if (data && cb) cb(data);
+    }, function () {
+      delete _txPending[id];
+      _txCache[id] = false;
+    });
+  }
   function openDiseaseRef(id, opts) {
-    kbSaveList("recent", [id].concat(kbReadList("recent").filter(function (x) { return x !== id; })).slice(0, 12));
-    try { if (window.SMD_KU) SMD_KU.emit("read", id); } catch (e) {}   // KU: reading clinical content
+    var K = window.SMD_KBDATA, show = function () { openDiseaseRef0(id, opts); try { var m = root && root.querySelector("#dxMgmt"); if (m) m.removeAttribute("aria-busy"); } catch (e) {} };
+    // lite: its full entry and the differential graph ("Related topics") first
+    var now = !K || !K.allFull || K.allFull() || (K.isFull(id) && K.ddx);
+    if (now) { show(); return; }
+    Promise.all([K.get(id), K.loadDdx()]).then(show, show);
+    // its full entry is loading (one local file): do not leave the previous article on screen meanwhile
+    try { var rb = root && root.querySelector("#dxMgmt"); if (rb) { rb.innerHTML = ""; rb.setAttribute("aria-busy", "true"); } } catch (e) {}
+  }
+  function openDiseaseRef0(id, opts) {
+    _openRefId = id;
+    if (!(opts && opts._txRefresh)) {
+      kbSaveList("recent", [id].concat(kbReadList("recent").filter(function (x) { return x !== id; })).slice(0, 12));
+      try { if (window.SMD_KU) SMD_KU.emit("read", id); } catch (e) {}   // KU: reading clinical content
+    }
+    try { kbApplyClinical(); } catch (e) {}
     var syn = (window.SYNDROMES || {})[id];
     var ni = null; (DDX_NI || []).forEach(function (d) { if (d.id === id) ni = d; });
     var H = (window.KB_ENRICHMENT && window.KB_ENRICHMENT.byId && window.KB_ENRICHMENT.byId[id]) || null;
+    medSetTerms(H && H.hyTerms);   // this article's own key terms; kept for its lazily opened sections, replaced by the next article
     var name = (syn && syn.name) || (ni && ni.name) || (H && H.name) || id;
     var system = (syn && syn.system) || (ni && ni.system) || (H && H.system) || "";
     var inf = !!syn || !!(H && H.class === "infective");
@@ -4680,17 +4925,46 @@
         var line = [d.dose, d.route, d.frequency, d.duration ? "for " + d.duration : ""].filter(Boolean).join(", ");
         return '<li><b>' + esc(d.drug) + '</b>' + (line ? ': ' + esc(line) : '') + (d.why || d.coverage ? '<div class="dx-mgmt-why">' + medFormat(d.why || d.coverage) + '</div>' : '') + '</li>';
       };
-      var regs = (syn.regimens && syn.regimens.length) ? syn.regimens
-        : [{ label: "First-line", drugs: syn.firstLine || [] }, { label: "Alternative", drugs: syn.alternatives || [] }];
+      var regs = (syn.regimens && syn.regimens.length)
+        ? syn.regimens.filter(function (g) { return g && g.drugs && g.drugs.length; })
+        : [];
+      var txFb = null;
+      if (!regs.length) {
+        txFb = kbTxCached(id);
+        if (txFb) regs = kbTxToRegimens(txFb);
+      }
+      if (!regs.length) {
+        regs = [{ label: "First-line", drugs: syn.firstLine || [] }, { label: "Alternative", drugs: syn.alternatives || [] }]
+          .filter(function (g) { return g && g.drugs && g.drugs.length; });
+      }
+      if (!regs.length && !txFb) {
+        kbTxFetch(id, function (data) {
+          var box = root && root.querySelector("#dxMgmt");
+          if (_openRefId !== id || !box || !box.classList.contains("on")) return;
+          if (!kbTxToRegimens(data).length) return;
+          var rOpts = { _txRefresh: true };
+          if (opts) for (var ok in opts) if (Object.prototype.hasOwnProperty.call(opts, ok)) rOpts[ok] = opts[ok];
+          openDiseaseRef0(id, rOpts);
+        });
+      }
+      var synDec = syn.decision || {};
+      var decLabel = synDec.label || "", decStatus = synDec.status || "";
+      if (txFb && txFb.decision && txFb.decision.label && (!decLabel || decLabel === "Antibiotics NOT indicated")) {
+        decLabel = txFb.decision.label;
+        decStatus = txFb.decision.status || decStatus;
+      }
+      var stList = (syn.stewardship && syn.stewardship.length) ? syn.stewardship
+        : (txFb && txFb.stewardship && txFb.stewardship.framework ? txFb.stewardship.framework : []);
+      var deesc = syn.deescalation || (txFb && txFb.stewardship && txFb.stewardship.deescalation) || "";
       var P = syn.pathogens || {}, orgs = [].concat(P.veryLikely || [], P.likely || []);
       // The likely organisms are the cause of the syndrome: they open the Causes section of the reader.
       synCauses = orgs.length ? '<p><b>Likely organisms:</b> ' + esc(orgs.join(", ")) + '</p>' : '';
-      synMgmt = (syn.decision && syn.decision.label ? '<p class="dx-mgmt-decision ' + esc(syn.decision.status || "") + '"><b>' + esc(syn.decision.label) + '</b></p>' : '') +
-        regs.filter(function (g) { return g.drugs && g.drugs.length; }).map(function (g) {
+      synMgmt = (decLabel ? '<p class="dx-mgmt-decision ' + esc(decStatus) + '"><b>' + esc(decLabel) + '</b></p>' : '') +
+        regs.map(function (g) {
           return '<div class="dx-mgmt-sec">' + esc(g.label || "Regimen") + '</div><ol class="dx-mgmt-tx">' + g.drugs.map(rx).join("") + '</ol>';
         }).join("") +
-        (syn.stewardship && syn.stewardship.length ? '<div class="dx-mgmt-sec">Stewardship</div><ul class="dx-mgmt-ul">' + syn.stewardship.map(function (x) { return '<li>' + medFormat(x) + '</li>'; }).join("") + '</ul>' : '') +
-        (syn.deescalation ? '<div class="dx-mgmt-sec">De-escalation</div><p>' + medFormat(syn.deescalation) + '</p>' : '');
+        (stList && stList.length ? '<div class="dx-mgmt-sec">Stewardship</div><ul class="dx-mgmt-ul">' + stList.map(function (x) { return '<li>' + medFormat(x) + '</li>'; }).join("") + '</ul>' : '') +
+        (deesc ? '<div class="dx-mgmt-sec">De-escalation</div><p>' + medFormat(deesc) + '</p>' : '');
     }
     /* ONE management place per disease page (owner, 2026-10-01). Since 2026-10-09 it is the
      * "Management and treatment" section of the reader body (kbReaderBodyHTML), in textbook order:
@@ -4703,7 +4977,7 @@
     else {
       if (briefTx && briefTx.length) rdMgmt += '<ol class="dx-mgmt-tx">' + briefTx.map(function (x) { return '<li>' + medFormat(x) + '</li>'; }).join("") + '</ol>';
       if (dm && dm.dispo) rdMgmt += '<p><b>Disposition.</b> ' + medFormat(dm.dispo) + '</p>';
-      if (dm && dm.src) rdMgmt += '<p class="dx-mgmt-src">Source: ' + esc(dm.src) + '</p>';
+      if (dm && dm.src) rdMgmt += '<p class="dx-mgmt-src">Reference: ' + esc(dm.src) + '</p>';
       if (!refInf && dm && dm.dx) rdConfirm = '<p><b>How to confirm.</b> ' + medFormat(dm.dx) + '</p>';
       if (refInf && briefTx && dm && dm.ix && dm.ix.length) rdKeyIx = dm.ix.slice(0, 8);
     }
@@ -4718,20 +4992,96 @@
     var rd = kbReaderBodyHTML(id, H, { name: name, reason: reason, syn: syn, causes: synCauses, mgmt: rdMgmt, confirm: rdConfirm, keyIx: rdKeyIx });
 
     el.innerHTML = '<div class="dx-mgmt-top"><button class="dx-back" id="dxMgmtBack" type="button">' + backLabel + '</button>' +
-        '<div class="dx-reader-brand"><strong>Knowledge Library</strong><span>Clinical disease reference</span></div><span class="dx-reader-spacer" aria-hidden="true"></span></div>' +
-      '<div class="dx-mgmt-body">' +
-        '<section class="dx-reader-hero">' + kbBannerHTML() +
-        '<h2 class="dx-mgmt-name">' + esc(name) + '</h2>' +
-        '<div class="dx-mgmt-sys">' + (system ? esc(system) + ' · ' : '') + (inf ? "Infective" : "Non-infective") + '</div></section>' +
+        '<div class="dx-reader-brand dx-reader-brand-kb"><img class="dx-reader-logo" src="/logo.png" alt="" width="28" height="28" decoding="async"><div class="dx-reader-brandtx"><strong>Steward<b class="smd-md">MD</b></strong><span>Knowledge Base</span></div></div><span class="dx-reader-spacer dx-reader-topacts"></span></div>' +
+      '<div class="kbr-sheet" aria-hidden="true"></div>' +
+      '<div class="dx-mgmt-body"><div class="kbr-read" data-hl-key="' + esc("kb:" + id) + '">' +
+        '<section class="dx-reader-hero">' +
+        '<h2 class="dx-mgmt-name">' + esc(name) + '</h2>' + kbAkaHTML(id) +
+        '<div class="dx-reader-metarow"><div class="dx-mgmt-sys">' + (system ? esc(system) + ' · ' : '') + (inf ? "Infective" : "Non-infective") + '</div></div></section>' +
         rd.jump +
         (window.SMD_BULLETINS ? SMD_BULLETINS.html(id) : '') +   // signed practice updates (bulletins.js; flag smd_kb_bulletins, default off)
         rd.glance + kbFigRow(name, rdMgmt, rd.body) +
         '<div class="dx-reader-content">' + (rd.body || '<p class="dx-sel-empty">No reference loaded for this disease.</p>') + '</div>' +
-      '</div>';
+      '</div></div>';
     kbDedupeReader(el);
+    try { if (window.KBFigure && window.KBFigure.wire) window.KBFigure.wire(el); } catch (e) {}
     try { el.querySelectorAll("[data-act='fig-open']").forEach(function (b) { b.addEventListener("click", function () { if (window.SMD_FIG) window.SMD_FIG.openFig(b.getAttribute("data-f"), b.getAttribute("data-q"), b); }); }); } catch (e) {}
     try { kbWireJump(el); } catch (e) {}   // the chips are a convenience; never let them block the page
     try { kbWireRelated(el, id, opts); } catch (e) {}
+    // Shared pictures and animations for this topic from the one Image Library bank, minus the ones this article
+    // already shows (owner 2026-11-23: one picture bank reused by every module).
+    try {
+      var kbRead = el.querySelector(".kbr-read"), kbContent = el.querySelector(".dx-reader-content");
+      var kbShown = function (s) {
+        var f = String(s).split("/").pop();
+        return !!f && [].some.call(el.querySelectorAll("img"), function (i) {
+          var u = i.getAttribute("data-kb-src") || i.getAttribute("data-smd-rm") || i.getAttribute("src") || "";
+          return String(u).indexOf(f) >= 0;
+        });
+      };
+      var kbRedrawHome = function (f) {
+        var t = (String((f && f.t) || "") + " " + String((f && f.c) || "")).toLowerCase();
+        if (/\bmri\b|\bct\b|x-?ray|radiograph|ultraso|sonograph|echocardio|\bscan\b|\becg\b|\beeg\b|smear|biops|histolog|micrograph|endoscop|fundus|angiogra|\bpet\b|imaging/.test(t)) return "dx";
+        if (/patho(?:physiolog|genesis)|mechanism|pathway of (?:injury|disease)|life ?cycle|aetiolog|etiolog/.test(t)) return "patho";
+        if (/\btreat|manag|therap|\bdos(?:e|ing)\b|regimen|surgical|procedure/.test(t)) return "mgmt";
+        return "dx";
+      };
+      var insertKbRedraw = function () {
+        if (!window.SMD_IMGLIB || !SMD_IMGLIB.redrawFigsOn || !SMD_IMGLIB.redrawFigsOn() || !SMD_IMGLIB.redrawLinksFor) return Promise.resolve(0);
+        return SMD_IMGLIB.redrawLinksFor("kb", id).then(function (figs) {
+          if (!figs || !figs.length || el.isConnected === false || _openRefId !== id) return 0;
+          var added = 0;
+          figs.slice(0, 6).forEach(function (f) {
+            if (!f || !f.s || kbShown(f.s)) return;
+            var home = kbRedrawHome(f);
+            var sec = el.querySelector("#kbr-" + home) || el.querySelector("#kbr-dx") || el.querySelector("#kbr-mgmt") || el.querySelector("#kbr-patho");
+            if (!sec && kbContent) {
+              sec = document.createElement("section");
+              sec.className = "dx-reader-sec kbr-sec kbr-sec--dx";
+              sec.id = "kbr-dx";
+              sec.setAttribute("tabindex", "-1");
+              sec.innerHTML = "<h3>Diagnosis and investigations</h3>";
+              var rel = kbContent.querySelector("#kbr-related");
+              if (rel) kbContent.insertBefore(sec, rel); else kbContent.appendChild(sec);
+            }
+            if (!sec) return;
+            sec.hidden = false;
+            var chip = el.querySelector('.kbr-chip[data-jump="' + sec.id + '"]');
+            if (chip) chip.hidden = false;
+            var rUrl = (window.KBFigure && window.KBFigure.apiUrl) ? window.KBFigure.apiUrl(f.s) : f.s;
+            var rAttrs = (window.KBFigure && window.KBFigure.imgAttrs) ? window.KBFigure.imgAttrs(rUrl) : ('src="' + esc(rUrl) + '"');
+            var rKind = KBR_DTYPES[f.k] || f.k || "";
+            var rCap = (window.KBFigure && window.KBFigure.redrawCaptionHtml)
+              ? window.KBFigure.redrawCaptionHtml(f, { showTitle: false, captionClass: "kbr-redraw-cap", legendClass: "kbr-note smd-rfig-leg" })
+              : ('<figcaption class="smd-rfig-cap kbr-redraw-cap"><span class="smd-rfig-leg kbr-note">' + esc(f.c || f.t || "") + '</span><span class="smd-rfig-cr">Credits: StewardMD Original</span></figcaption>');
+            var html = '<figure class="kbr-fig kbr-redraw-fig"><div class="kbr-cap">' + esc(f.t || "Figure") +
+              (rKind ? ' <span class="kbr-kind">' + esc(rKind) + "</span>" : "") + "</div>" +
+              '<span class="kbr-media-host smd-wm-host"><img class="kbr-media" ' + rAttrs + ' alt="' + esc(f.a || f.t || "Figure") + '" draggable="false" loading="lazy">' +
+              (window.SMD_WM ? window.SMD_WM.html(rUrl) : "") + "</span>" + rCap + "</figure>";
+            sec.insertAdjacentHTML("beforeend", html);
+            added++;
+          });
+          if (added && window.KBFigure && window.KBFigure.wire) window.KBFigure.wire(el);
+          return added;
+        }).catch(function () { return 0; });
+      };
+      // Owner 2026-12-03: bank pictures also sit in the text, after the paragraph they illustrate (placed by meaning,
+      // offline: image-library.js inline); the strip then carries only what is not already on the page.
+      var runImgLib = function () {
+        insertKbRedraw().then(function () {
+          if (el.isConnected === false || _openRefId !== id) return;
+          var kbInline = kbContent && window.SMD_IMGLIB && SMD_IMGLIB.inline ? SMD_IMGLIB.inline(kbContent, { screen: "kb", id: id, skip: kbShown }) : Promise.resolve(0);
+          if (kbRead && window.SMD_IMGLIB && SMD_IMGLIB.strip) kbInline.then(function () { return SMD_IMGLIB.strip(kbRead, [name], { skip: kbShown, strict: id || true }); }).then(function (n) { if (n) kbStripNav(kbRead); });
+        });
+      };
+      if (window.SMD_LAZY_BOOT && SMD_LAZY_BOOT.isLazy && SMD_LAZY_BOOT.isLazy("fig_viewer") && !SMD_LAZY_BOOT.loaded("fig_viewer")) {
+        SMD_LAZY_BOOT.load("fig_viewer").then(function () {
+          if (el.isConnected !== false) runImgLib();
+        }, function () {});
+      } else {
+        runImgLib();
+      }
+    } catch (e) {}
     if (!el.__kbProtoWired) {
       el.__kbProtoWired = true;
       el.addEventListener("click", function (ev) {
@@ -4742,22 +5092,24 @@
         }
       });
     }
-    var favourite = document.createElement("button"); favourite.type = "button"; favourite.className = "dx-reader-favourite";
-    function favouritePaint() { var saved = kbReadList("favourites").indexOf(id) >= 0; favourite.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg><span>' + (saved ? "Saved" : "Save") + '</span>'; favourite.setAttribute("aria-pressed", String(saved)); favourite.setAttribute("aria-label", saved ? "Saved to favourites" : "Save to favourites"); }
+    var favourite = document.createElement("button"); favourite.type = "button"; favourite.className = "dx-reader-favourite dx-reader-star";
+    function favouritePaint() { var saved = kbReadList("favourites").indexOf(id) >= 0; favourite.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>'; favourite.classList.remove("is-err"); favourite.setAttribute("aria-pressed", String(saved)); favourite.setAttribute("aria-label", saved ? "Saved to favourites" : "Save to favourites"); }
     favouritePaint();
-    favourite.addEventListener("click", function () { var list = kbReadList("favourites"), saved = list.indexOf(id) >= 0; if (kbSaveList("favourites", saved ? list.filter(function (x) { return x !== id; }) : list.concat(id))) favouritePaint(); else favourite.textContent = "Could not save. Try again."; });
-    var heroActs = document.createElement("div"); heroActs.className = "dx-reader-acts";
-    heroActs.appendChild(favourite);
+    favourite.addEventListener("click", function () { var list = kbReadList("favourites"), saved = list.indexOf(id) >= 0; if (kbSaveList("favourites", saved ? list.filter(function (x) { return x !== id; }) : list.concat(id))) favouritePaint(); else { favourite.classList.add("is-err"); favourite.setAttribute("aria-label", "Could not save. Try again."); } });
+    // Owner layout (2026-11-11 photo): the save star sits in the header's right slot, Ask MaiK on the
+    // right of the system line, so the hero is just the name.
+    var topActs = el.querySelector(".dx-reader-topacts");
+    if (topActs) topActs.appendChild(favourite);
+    var heroActs = el.querySelector(".dx-reader-metarow");
     // "Ask MaiK" (2026-10-04): MaiK opens over this page with the disease as its topic (home.js
     // SMD_askMaikTopic). Absent when MaiK is not loaded, so it is never a dead button.
     if (typeof window.SMD_askMaikTopic === "function") {
-      var askMk = document.createElement("button"); askMk.type = "button"; askMk.className = "dx-reader-favourite dx-reader-askmaik";
-      askMk.setAttribute("aria-label", "Ask MaiK about " + name);
-      askMk.innerHTML = (window.SMD_MAIK_MARK ? window.SMD_MAIK_MARK.html("mark", { size: 20 }) : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>') + '<span>' + (window.SMD_MAIK_MARK ? window.SMD_MAIK_MARK.label("Ask MaiK") : "Ask MaiK") + '</span>';
+      var askMk = document.createElement("button"); askMk.type = "button"; askMk.className = "dx-reader-askmaik dx-reader-askorb";
+      askMk.setAttribute("aria-label", "Ask MaiK about " + name); askMk.title = "Ask MaiK";
+      askMk.innerHTML = '<span class="dx-reader-orb" aria-hidden="true"><img src="/assets/maik-logo-128.webp" alt="" width="40" height="40" decoding="async" draggable="false"></span>';   // owner 2026-11-11: the MaiK logo only, as a white 3D orb with the navy mark
       askMk.addEventListener("click", function () { try { window.SMD_askMaikTopic(id, name); } catch (e) {} });
       heroActs.appendChild(askMk);
     }
-    el.querySelector(".dx-reader-hero").appendChild(heroActs);
     el.classList.add("on"); el.scrollTop = 0;
     var bk = el.querySelector("#dxMgmtBack"); if (bk) bk.addEventListener("click", function () {
       el.classList.remove("on");
@@ -4890,7 +5242,7 @@
       var id = b.getAttribute("data-calc");
       // MEDCALC holds every calculator these chips can name; the shell's SB.calc/openCalc only knows its own short list and does nothing for the rest.
       try {
-        if (window.MEDCALC && MEDCALC.get && MEDCALC.get(id)) {
+        if (window.MEDCALC && (MEDCALC.__lazyBoot || (MEDCALC.get && MEDCALC.get(id)))) {
           MEDCALC.open(id);
           // the calculator sheet (z 870) sits under the pinned disease reader (z 900): lift it while it is open
           var mc = document.getElementById("mcOverlay");
@@ -4921,6 +5273,7 @@
       ".dx-back{color:var(--teal);border-color:var(--teal)}",
       ".dx-title{flex:1;text-align:center;font:800 16px var(--sans);color:var(--ink)}",
       ".dx-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px;max-width:1100px;margin:0 auto;width:100%;padding-bottom:calc(48px + env(safe-area-inset-bottom))}",
+      "@media(min-width:700px){.dx-body{max-width:none;margin:0;width:auto;padding-left:max(28px,env(safe-area-inset-left,0px),calc((100vw - 1100px)/2));padding-right:max(28px,env(safe-area-inset-right,0px),calc((100vw - 1100px)/2))}}",
       ".dx-discl{font:500 11.5px var(--sans);color:var(--slate-soft);background:var(--teal-soft);border-radius:10px;padding:9px 12px;margin-bottom:12px;line-height:1.5}",
       ".dx-find-wrap{margin-bottom:6px}",
       ".dx-search{width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:11px;padding:11px 14px;font:500 14px var(--sans);background:var(--panel);color:var(--ink);margin-bottom:9px}",
@@ -5000,8 +5353,6 @@
       ".dx-col-n{font-size:11px;background:var(--line);color:var(--slate);border-radius:8px;padding:1px 7px;vertical-align:middle}",
       ".dx-col{display:flex;flex-direction:column;gap:9px}",
       ".dx-card{border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden;transition:border-color .15s}",
-      ".dx-card.inf{border-left:3px solid var(--red)}",
-      ".dx-card.ni{border-left:3px solid var(--green)}",
       ".dx-card.open{border-color:var(--teal)}",
       ".dx-row-head{display:flex;align-items:center;gap:11px;padding:11px 13px;cursor:pointer}",
       ".dx-rank{width:22px;height:22px;flex:0 0 auto;border-radius:50%;font:800 12px var(--sans);display:flex;align-items:center;justify-content:center}",
@@ -5078,7 +5429,7 @@
       ".dx-sess-item{text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:8px 11px;font:600 12.5px var(--sans);color:var(--ink);cursor:pointer}",
       ".dx-sess-item span{display:block;font:500 10.5px var(--sans);color:var(--slate-soft);margin-top:2px}",
       ".dx-tl{display:flex;flex-direction:column;gap:5px}",
-      ".dx-tl-item{font:500 12px var(--sans);color:var(--slate);border-left:2px solid var(--teal);padding:4px 0 4px 10px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}",
+      ".dx-tl-item{font:500 12px var(--sans);color:var(--slate);padding:4px 0 4px 10px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}",
       ".dx-tl-item b{color:var(--ink)}",
       ".dx-tl-n{width:16px;height:16px;flex:0 0 auto;border-radius:50%;background:var(--teal);color:#fff;font:800 9.5px var(--sans);display:inline-flex;align-items:center;justify-content:center}",
       ".dx-tl-item .up{color:var(--red)}.dx-tl-item .down{color:var(--teal)}",
@@ -5536,6 +5887,114 @@
    * filters — with NO minified app.js edits. Click routes via DX.openRef / ASP.
    * ---------------------------------------------------------------------- */
   var _kbIdx = null;
+  /* FASTUP 1.1b (smd_fastup_kbsplit): until a disease's full entry is loaded, KB_ENRICHMENT.byId holds only its
+   * lite fields. A screen that shows one disease's clinical text waits for that disease first (kbWhen); the
+   * search index made from lite entries matches names, aliases and abbreviations, asks for the full text, and is
+   * rebuilt (in slices) when it arrives; the open search screens then run their query again ("smd-kb-index"). */
+  function kbWhen(ids, fn) {
+    var K = window.SMD_KBDATA;
+    if (!K || !K.when) { fn(); return true; }
+    return K.when(ids, fn);
+  }
+  /* Other names of a disease (kb/other-names.json, reviewed page by page; built into kb/dist/kb.othernames.js).
+   * Shown under the disease name everywhere the Library names a disease. Page `aliases` are search words (they mix in
+   * subtypes, genes and topics) and are never shown. Kill switch: ?kbother=0 or localStorage smd_kb_other = "0". */
+  var _kbOtherOn = (function () {
+    try { var q = (location.search.match(/[?&]kbother=([01])/) || [])[1]; if (q) return q === "1"; } catch (e) {}
+    try { return localStorage.getItem("smd_kb_other") !== "0"; } catch (e2) { return true; }
+  })();
+  function kbOther(id) {
+    var o = _kbOtherOn && window.SMD_KB_OTHER && window.SMD_KB_OTHER.byId;
+    o = o && Object.prototype.hasOwnProperty.call(o, id) ? o[id] : null;
+    return o && o.length ? o : [];
+  }
+  // One line of other names for a list row; the one a search matched comes first. "" when the disease has none.
+  function kbOtherLine(id, q) {
+    var o = kbOther(id), t = String(q || "").trim().toLowerCase();
+    if (t.length > 1) o = o.filter(function (n) { return n.toLowerCase().indexOf(t) >= 0; }).concat(o.filter(function (n) { return n.toLowerCase().indexOf(t) < 0; }));
+    return o.join("\u00a0\u00b7 ");   // the dot stays with the name before it
+  }
+  function kbIdxLite() { var K = window.SMD_KBDATA; return !!(K && K.allFull && !K.allFull()); }
+  var _srchMemo = { idx: null, map: {}, keys: [] };   // FASTUP 4.2 SMD_REASON.search memo
+  /* FASTUP 3.1 (flag smd_fastup_kbworker, default ON): the search screens (Knowledge Library, universal search, the
+   * search panel) ask kb-search-worker.js instead of scoring on this thread (85-270 ms per keystroke at 4x CPU).
+   * The worker reads the 1.1b files itself and loads the full text on the first search; this thread keeps only the
+   * lite index (for the rows it draws) and no longer loads the full text just to search. Answers arrive a moment
+   * later: a screen that asked repaints on "smd-kb-results"; a new worker index (full text in) fires "smd-kb-index".
+   * SMD_REASON.search (ICU care plans) stays synchronous and exact on this thread. Any worker failure falls back. */
+  var KBW_V = "kbw2";
+  var KBW = (function () {
+    var w = null, state = "off", gen = 0, lite = true, cache = {}, keys = [], seq = 0, waiting = {}, fullAsked = false;
+    function on() { try { return !!(window.Worker && window.SMD_FASTUP && SMD_FASTUP.on("kbworker")); } catch (e) { return false; } }
+    function ksUrl() {
+      try { var s = document.querySelector('script[src*="/kb-search.js"]'); if (s) return s.getAttribute("src"); } catch (e) {}
+      return "/kb-search.js";
+    }
+    function otherUrl() {   // the other-names file this page loaded (kb-loader.js list)
+      try { return ((window.SMD_KBL && SMD_KBL._files) || []).filter(function (u) { return /kb\.othernames\.js/.test(u); })[0] || ""; } catch (e) { return ""; }
+    }
+    function done(q, ids) {
+      var list = waiting[q]; delete waiting[q];
+      (list || []).forEach(function (fn) { try { fn(ids); } catch (e) {} });
+    }
+    function fail() {
+      state = "failed"; cache = {}; keys = [];
+      try { if (w) w.terminate(); } catch (e) {} w = null;
+      Object.keys(waiting).forEach(function (q) { done(q, null); });
+      try { window.dispatchEvent(new Event("smd-kb-index")); } catch (e2) {}
+    }
+    function onMsg(ev) {
+      var m = ev.data || {};
+      if (m.t === "ready") {
+        state = "ready"; gen = m.gen; lite = !!m.lite; cache = {}; keys = [];
+        try { window.SMD_KBW_STATE = { gen: gen, lite: lite, n: m.n, at: Date.now() }; } catch (e) {}
+        try { window.dispatchEvent(new Event("smd-kb-index")); } catch (e2) {}
+      } else if (m.t === "r") {
+        if (m.gen !== gen) { if (w) w.postMessage({ t: "q", seq: ++seq, q: m.q }); return; }   // from a replaced index: ask again
+        if (!cache[m.q]) { keys.push(m.q); if (keys.length > 60) delete cache[keys.shift()]; }
+        cache[m.q] = m.ids;
+        done(m.q, m.ids);
+        try { window.dispatchEvent(new CustomEvent("smd-kb-results", { detail: { q: m.q } })); } catch (e3) {}
+      } else if (m.t === "fail") fail();
+    }
+    function start() {
+      if (w || state !== "off" || !on()) return false;
+      var K = window.SMD_KBDATA, man = K && K.man;
+      if (!man || !man.lite || !man.buckets || !K.lite) return false;   // only over the 1.1b files, while this thread is lite
+      try { w = new Worker("/kb-search-worker.js?v=" + KBW_V); } catch (e) { state = "failed"; return false; }
+      state = "starting";
+      w.onmessage = onMsg; w.onerror = function () { fail(); };
+      w.postMessage({ t: "init", ks: ksUrl(), other: otherUrl(), dir: "/kb/dist/enrich/", lite: man.lite, buckets: man.buckets });
+      return true;
+    }
+    function wantFull() { if (w && !fullAsked) { fullAsked = true; w.postMessage({ t: "full" }); } }
+    // fn(ids | null): ids of every match, best first (null: the worker gave up)
+    function ask(q, fn) {
+      if (fn && Object.prototype.hasOwnProperty.call(cache, q)) { fn(cache[q]); return; }
+      if (!w) { if (fn) fn(null); return; }
+      wantFull();
+      if (waiting[q]) { if (fn) waiting[q].push(fn); return; }
+      waiting[q] = fn ? [fn] : [];
+      w.postMessage({ t: "q", seq: ++seq, q: q });
+    }
+    return {
+      start: start, ask: ask, wantFull: wantFull,
+      active: function () { return state === "starting" || state === "ready"; },
+      ready: function () { return state === "ready"; },
+      get: function (q) { return Object.prototype.hasOwnProperty.call(cache, q) ? cache[q] : null; },
+      state: function () { return { state: state, gen: gen, lite: lite }; }
+    };
+  })();
+  // Worker answer as this thread's entries: an array; null while the worker is still on q; undefined when the worker
+  // is not in use (the caller searches here as before).
+  function kbSearchW(q, limit) {
+    if (!KBW.ready()) return undefined;
+    var ids = KBW.get(q);
+    if (!ids) { KBW.ask(q, null); return null; }
+    var by = kbBuildIndex().byId || {}, out = [];
+    for (var i = 0; i < ids.length && (!limit || out.length < limit); i++) if (by[ids[i]]) out.push(by[ids[i]]);
+    return out;
+  }
   function kbBranch(sys) {
     var s = (sys || "").toLowerCase();
     if (/cardio|cardiac|vascular|heart/.test(s)) return "Cardiology";
@@ -5551,6 +6010,34 @@
     if (/infect|tropical|fever|viral|bacter|fungal|parasit|tubercul|hiv|sepsis|helminth|protozo|mycos|rickett/.test(s)) return "Infectious Disease";
     return "General / Other";
   }
+  /* FASTUP 3.1 (smd_fastup / smd_fastup_kbidx): build the KB search index in small slices once the KB is ready and
+   * the app is idle, so the first Library open or KB search does not block on building it (2.2 s at 4x CPU, about
+   * 0.5 s on a mid-range phone). Same index as kbBuildIndex(); if a screen needs it before this finishes, the
+   * synchronous build still runs and this result is dropped. */
+  (function () {
+    var on = false; try { on = !!(window.SMD_FASTUP && SMD_FASTUP.on("kbidx")); } catch (e) {}
+    if (!on) return;
+    function start() {
+      var KS = window.SMD_KBSEARCH, H = window.KB_ENRICHMENT && window.KB_ENRICHMENT.byId;
+      if (_kbIdx || !KS || !KS.buildIndexAsync || !H) return;
+      var t0 = Date.now();
+      var lite = kbIdxLite();
+      KS.buildIndexAsync(H, { branch: kbBranch }, function (err, arr) {
+        if (err || _kbIdx || !arr || !arr.length) return;
+        if (lite) arr.lite = true;
+        _kbIdx = arr; KS.warm(arr);
+        try { window.SMD_KBIDX_MS = Date.now() - t0; } catch (e) {}
+      });
+    }
+    function later() { setTimeout(function () { if (window.requestIdleCallback) requestIdleCallback(start, { timeout: 5000 }); else start(); }, 1500); }
+    function hook() { if (window.SMD_KB_READY && window.SMD_KB_READY.then) window.SMD_KB_READY.then(later, function () {}); else later(); }
+    try { if (window.SMD_KB_READY) hook(); else window.addEventListener("load", hook); } catch (e) {}
+  })();
+  // FASTUP 3.1: the search worker starts with the app idle once the KB is in (lite index only; full text on first search)
+  (function () {
+    function later() { setTimeout(function () { if (window.requestIdleCallback) requestIdleCallback(function () { KBW.start(); }, { timeout: 5000 }); else KBW.start(); }, 1500); }
+    try { if (window.SMD_KB_READY && window.SMD_KB_READY.then) window.SMD_KB_READY.then(later, function () {}); else window.addEventListener("load", later); } catch (e) {}
+  })();
   function kbBuildIndex() {
     if (_kbIdx && _kbIdx.length) return _kbIdx;   // never cache an empty index (KB script may still be loading)
     var H = (window.KB_ENRICHMENT && window.KB_ENRICHMENT.byId) || {};
@@ -5559,7 +6046,9 @@
     // normalise the long clinical text in idle slices. The loop below is the fallback if it did not load.
     var KS = window.SMD_KBSEARCH;
     if (KS) {
+      var lite = kbIdxLite();
       arr = KS.buildIndex(H, { branch: kbBranch });
+      if (lite) arr.lite = true;
       if (arr.length) { _kbIdx = arr; KS.warm(arr); }
       return arr;
     }
@@ -5569,14 +6058,45 @@
         d.redFlags || [], d.pitfalls || [], d.prognosis || []).join(" ");
       arr.push({ id: id, name: d.name || id, sys: d.system || "", branch: kbBranch(d.system),
         cls: d.class === "infective" ? "inf" : "ni", ref: !!d.referenceOnly,
-        text: ((d.name || "") + " " + id.replace(/_/g, " ") + " " + (d.system || "") + " " + (d.aliases || []).join(" ") + " " + know).toLowerCase() });
+        text: ((d.name || "") + " " + id.replace(/_/g, " ") + " " + (d.system || "") + " " + (d.aliases || []).concat(kbOther(id)).join(" ") + " " + know).toLowerCase() });
     }
     arr.sort(function (a, b) { return a.name < b.name ? -1 : a.name > b.name ? 1 : 0; });
     if (arr.length) _kbIdx = arr;                 // only memoise once the KB is actually present
     return arr;
   }
-  function kbSearch(q, limit) {
+  // FASTUP 1.1b: a search over the lite index asks for the full text; once it is here the index is rebuilt in
+  // slices and "smd-kb-index" tells the open search screens to run their query again (text hits are added).
+  // ui: a search screen asking. FASTUP 3.1: those leave the full text to the search worker (started now if it is not
+  // yet); the ICU care plan (SMD_REASON.search, synchronous) still loads it here.
+  function kbNeedFull(idx, ui) {
+    if (!idx || !idx.lite) return;
+    if (ui && (KBW.active() || KBW.start())) { KBW.wantFull(); return; }
+    var K = window.SMD_KBDATA; if (K && K.full) K.full();
+  }
+  (function () {
+    try {
+      window.addEventListener("smd-kb-full", function () {
+        var KS = window.SMD_KBSEARCH, H = window.KB_ENRICHMENT && window.KB_ENRICHMENT.byId;
+        if (!_kbIdx || !_kbIdx.lite) return;        // nothing built yet: the next build is the full one
+        if (!KS || !KS.buildIndexAsync || !H) { _kbIdx = null; try { window.dispatchEvent(new Event("smd-kb-index")); } catch (e0) {} return; }
+        KS.buildIndexAsync(H, { branch: kbBranch }, function (err, arr) {
+          if (err || !arr || !arr.length) { _kbIdx = null; } else { _kbIdx = arr; KS.warm(arr); }
+          try { window.dispatchEvent(new Event("smd-kb-index")); } catch (e) {}
+        });
+      });
+    } catch (e) {}
+  })();
+  // A search screen's KB hits: the worker's answer (null while it works on q: the screen repaints on
+  // "smd-kb-results"), else this thread's search as before.
+  function kbSearchUI(q, limit) {
     q = (q || "").toLowerCase().trim(); if (q.length < 2) return [];
+    var w = kbSearchW(q, limit || 40);
+    if (w !== undefined) return w;
+    return kbSearch(q, limit, true);
+  }
+  function kbSearch(q, limit, ui) {
+    q = (q || "").toLowerCase().trim(); if (q.length < 2) return [];
+    kbNeedFull(kbBuildIndex(), ui);
     if (window.SMD_KBSEARCH) return window.SMD_KBSEARCH.search(kbBuildIndex(), q, { limit: limit || 40 }).map(function (x) { return x.d; });
     var out = kbBuildIndex().filter(function (d) { return d.text.indexOf(q) >= 0; });
     out.sort(function (a, b) {
@@ -5586,8 +6106,15 @@
     return out.slice(0, limit || 40);
   }
   function kbOpen(id) {
+    // No entry id: open the Knowledge Library itself instead of an empty disease reader.
+    if (!id) { try { if (window.SB && SB.openRef) SB.openRef("syndromes"); } catch (e) {} return; }
     var library = document.getElementById("sbrefOverlay"), libraryBody = document.getElementById("sbrefBody");
     var fromLibrary = !!(library && library.classList.contains("open"));
+    // iPad landscape (ipad-knowledge.css): the library stays beside the reader as a list column; mark the open entry.
+    var docEl = document.documentElement;
+    if (fromLibrary && libraryBody && libraryBody.querySelectorAll && docEl && docEl.classList && docEl.classList.contains("smd-tablet") && window.innerWidth >= 700) {
+      try { Array.prototype.forEach.call(libraryBody.querySelectorAll(".kblib-row[data-kb]"), function (r) { if (r.getAttribute("data-kb") === String(id)) r.setAttribute("aria-current", "true"); else r.removeAttribute("aria-current"); }); } catch (e) {}
+    }
     _libReturnScroll = fromLibrary && libraryBody ? libraryBody.scrollTop : null;
     try { var bd = document.getElementById("spBackdrop"); if (bd) bd.classList.add("hidden"); } catch (e) {}
     try { var p = document.getElementById("smdSearchPanel"); if (p) p.classList.remove("open"); } catch (e) {}
@@ -5610,15 +6137,49 @@
     }
   }
   // Universal search: the KB index and opener are closure-private; expose read-only handles.
-  try { window.SMD_KB = { search: kbSearch, open: kbOpen }; } catch (e) {}
+  // searchAsync (FASTUP 3.1): Promise of the same hits; from the search worker when it runs, else at once from here
+  function kbSearchAsync(q, limit) {
+    q = (q || "").toLowerCase().trim(); if (q.length < 2) return Promise.resolve([]);
+    var w = kbSearchW(q, limit || 40);
+    if (w === undefined) return Promise.resolve(kbSearch(q, limit, true));
+    if (w) return Promise.resolve(w);
+    return new Promise(function (res) {
+      KBW.ask(q, function (ids) {
+        if (!ids) { res(kbSearch(q, limit, true)); return; }
+        res(kbSearchW(q, limit || 40) || []);
+      });
+    });
+  }
+  try { window.SMD_KB = { search: kbSearch, searchAsync: kbSearchAsync, open: kbOpen, branch: kbBranch, other: kbOther, otherLine: kbOtherLine,
+    _worker: function () { return KBW.state(); } }; } catch (e) {}
   function kbReadList(kind) { try { var list = JSON.parse(localStorage.getItem("smd_library_" + kind) || "[]"); return Array.isArray(list) ? list.filter(function (x) { return typeof x === "string"; }) : []; } catch (e) { return []; } }
   function kbSaveList(kind, list) { try { localStorage.setItem("smd_library_" + kind, JSON.stringify(list)); return true; } catch (e) { return false; } }
+  /* Your library (owner mock 2026-11-11): two list rows (icon, label, count, chevron) split by a hairline, each opens
+   * its list in place; when both lists are empty, one composed empty card instead of two empty hints. */
+  var KB_LIB_ICO = {
+    favourites: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11a1 1 0 0 1 1 1v16.2a.5.5 0 0 1-.8.4L12 17l-5.7 4.1a.5.5 0 0 1-.8-.4V4.5a1 1 0 0 1 1-1z" fill="currentColor"/></svg>',
+    recent: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3 4v4.5h4.5"/><path d="M12 7.5V12l3 2"/></svg>',
+    chev: '<svg class="kbl-chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5.5l6.5 6.5L9 18.5"/></svg>',
+    book: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 6.5C10.3 5.2 7.7 4.6 3.5 4.8v13.4c4.2-.2 6.8.4 8.5 1.8 1.7-1.4 4.3-2 8.5-1.8V4.8c-4.2-.2-6.8.4-8.5 1.7z"/><path d="M12 6.5V20"/></svg>'
+  };
+  // Every other name, under the title of a disease page. Nothing (no empty line) when there is none.
+  function kbAkaHTML(id) {
+    var o = kbOther(id);
+    return o.length ? '<p class="dx-aka"><span class="dx-aka-l">Also known as</span> ' + o.map(function (n) { return '<span class="dx-aka-n">' + esc(n) + '</span>'; }).join('<span aria-hidden="true">\u00a0\u00b7 </span><span class="dx-aka-sr">, </span>') + '</p>' : '';
+  }
   function kbPersonalHTML(entries) {
     var byId = {}; entries.forEach(function (d) { byId[d.id] = d; });
-    return '<section class="kblib-personal"><h2>Your library</h2><small>Saved on this device</small>' + ["favourites", "recent"].map(function (kind) {
-      var ids = kbReadList(kind).filter(function (id) { return !!byId[id]; });
-      return '<details' + (kind === "favourites" ? ' open' : '') + '><summary>' + (kind === "favourites" ? "Favourites" : "Recently viewed") + ' · ' + ids.length + '</summary>' + (ids.length ? ids.map(function (id) { return '<button type="button" class="kblib-row" data-kb="' + esc(id) + '">' + esc(byId[id].name) + '</button>'; }).join('') : '<p>' + (kind === "favourites" ? "Save a disease from its reference page for quick access." : "Diseases you open will appear here.") + '</p>') + '</details>';
-    }).join('') + '</section>';
+    var lists = ["favourites", "recent"].map(function (kind) { return { kind: kind, ids: kbReadList(kind).filter(function (id) { return !!byId[id]; }) }; });
+    var empty = !lists[0].ids.length && !lists[1].ids.length;
+    return '<section class="kblib-personal kbl"><h2>Your library</h2><small>Saved on this device</small><div class="kbl-rows">' + lists.map(function (l) {
+      var label = l.kind === "favourites" ? "Favourites" : "Recently viewed";
+      return '<details class="kbl-item kbl-' + l.kind + '"><summary><span class="kbl-ico">' + KB_LIB_ICO[l.kind] + '</span><span class="kbl-label">' + label + '</span>' +
+        '<span class="kbl-n" aria-label="' + l.ids.length + ' saved">' + l.ids.length + '</span>' + KB_LIB_ICO.chev + '</summary><div class="kbl-list">' +
+        (l.ids.length ? l.ids.map(function (id) { return '<button type="button" class="kblib-row" data-kb="' + esc(id) + '">' + esc(byId[id].name) + (kbOther(id).length ? '<small class="kblib-aka">' + esc(kbOtherLine(id)) + '</small>' : '') + '</button>'; }).join('')
+          : '<p>' + (l.kind === "favourites" ? "Save a disease from its reference page for quick access." : "Diseases you open will appear here.") + '</p>') + '</div></details>';
+    }).join('') + '</div>' +
+      (empty ? '<div class="kbl-empty"><span class="kbl-empty-ico">' + KB_LIB_ICO.book + '</span><strong>Your library is empty</strong><span>Diseases you open will appear here.</span></div>' : '') +
+      '</section>';
   }
   // ---- recent search history (replaces the hardcoded #spChips example chips) --------------
   var SMD_RECENT_KEY = "smd_recent_searches", SMD_RECENT_MAX = 8;
@@ -5692,14 +6253,32 @@
     window.openSearch = function () { var r = orig.apply(this, arguments); try { setTimeout(function () { wireGlobalSearch(); smdRenderRecentChips(); }, 30); } catch (e) {} return r; };
     smdRecentInjectCSS();
   }
+  // FASTUP 1.1b: when the full-text index replaces the lite one, the open search lists run their query again.
+  // FASTUP 3.1: also when the search worker answers the query a list is waiting on ("smd-kb-results").
+  function kbRerunOpenSearch(ev) {
+    var wq = ev && ev.type === "smd-kb-results" && ev.detail ? ev.detail.q : null;
+    try {
+      var inp = document.getElementById("smdSearchInput"), box = document.getElementById("spResults");
+      if (inp && box && inp.value && (wq != null ? inp.value.toLowerCase().trim() === wq : document.getElementById("smdKbSec"))) kbInjectSearch(inp.value);
+    } catch (e) {}
+    try {
+      var lib = document.getElementById("sbrefOverlay");
+      if (_libState && _libState.q && lib && lib.classList.contains("open") && document.getElementById("kblibQ") &&
+        (wq == null || _libState.q.toLowerCase().trim() === wq)) kbPaintLibrary();
+    } catch (e2) {}
+  }
+  try {
+    window.addEventListener("smd-kb-index", kbRerunOpenSearch);
+    window.addEventListener("smd-kb-results", kbRerunOpenSearch);
+  } catch (e) {}
   function kbInjectSearch(q) {
     var box = document.getElementById("spResults"); if (!box) return;
     var old = document.getElementById("smdKbSec"); if (old && old.parentNode) old.parentNode.removeChild(old);
     // Search the FULL Harrison knowledge base — ALL 444 diseases incl. the 51 infective
     // syndromes (malaria, sepsis, CAP…). No longer deduped against the native list, so
     // every disease's Harrison reference is reachable. Clicking opens the evidence viewer.
-    var hits = kbSearch(q, 30);
-    if (!hits.length) return;
+    var hits = kbSearchUI(q, 30);
+    if (!hits || !hits.length) return;   // null: the worker answers in a moment ("smd-kb-results")
     var emp = box.querySelector(".sp-empty"); if (emp) box.innerHTML = "";       // native found nothing
     var html = '<div id="smdKbSec"><div class="sp-section-label">📚 StewardMD Knowledge Base</div>' +
       hits.map(function (d) {
@@ -5707,6 +6286,7 @@
           '<span class="sp-card-icon">' + (d.cls === "inf" ? rIco("microbe") : rIco("steth")) + '</span><div>' +
           '<div class="sp-card-type">' + (d.cls === "inf" ? "Infective" : "Non-infective") + (d.ref ? " · reference" : " · diagnostic") + '</div>' +
           '<div class="sp-card-title">' + esc(d.name) + '</div></div></div>' +
+          (kbOther(d.id).length ? '<div class="sp-card-desc kblib-aka">' + esc(kbOtherLine(d.id, q)) + '</div>' : '') +
           (d.sys ? '<div class="sp-card-desc">' + esc(d.sys) + '</div>' : '') + '</div>';
       }).join("") + '</div>';
     // Prepend so the Harrison KB shows FIRST, above the legacy syndrome/drug/calc results.
@@ -5721,10 +6301,17 @@
     var orig = window.SB.openRef;
     window.SB.__smdKbWrapped = true;
     window.SB.openRef = function (tab) {
+      try {
+        if (window.SMD_LAZY_BOOT && SMD_LAZY_BOOT.isLazy) {
+          ["kb_protocols", "fig_viewer", "bulletins"].forEach(function (m) {
+            if (SMD_LAZY_BOOT.isLazy(m) && !SMD_LAZY_BOOT.loaded(m)) SMD_LAZY_BOOT.load(m).catch(function () {});
+          });
+        }
+      } catch (e) {}
       if (tab === "ilearn") { var ri = orig.call(this, "guidelines"); try { if (window.SMD_ILEARN) SMD_ILEARN.render(); } catch (e) {} return ri; }
       var r = orig.apply(this, arguments);
       if (tab === "syndromes") { try { kbRenderLibrary(); } catch (e) {} }
-      else { try { kbPolishReference(tab); } catch (e) {} }
+      else { try { kbPolishReference(tab); } catch (e) {} try { kbHeadApply(); } catch (e) {} }
       return r;
     };
     if (typeof window.SB.abgOrg === "function" && !window.SB.__smdAbgWrapped) {
@@ -5735,7 +6322,7 @@
   }
   // One banner for every Knowledge Library page: the logo mark beside the name (owner: keep the banner with logo).
   function kbBannerHTML() {
-    return '<div class="smd-kb-banner"><img class="smd-kb-logo" src="/logo.png" alt="" width="34" height="34" decoding="async"><div class="smd-kb-brand"><strong>StewardMD</strong><span>Knowledge Base</span></div></div>';
+    return '<div class="smd-kb-banner"><img class="smd-kb-logo" src="/logo.png" alt="" width="34" height="34" decoding="async"><div class="smd-kb-brand"><strong>Steward<b class="smd-md">MD</b></strong><span>Knowledge Base</span></div></div>';
   }
   window.SMD_KB_BANNER = kbBannerHTML;
   // A search field with a drawn magnifier; the input keeps its own id/class so existing handlers still bind.
@@ -5747,7 +6334,7 @@
     var spec = {
       antibiogram: { kicker: "National resistance intelligence", title: "Antibiogram", copy: "Compare ICMR AMRSN susceptibility data by organism. Your local hospital antibiogram should take priority when available.", search: "Search antibiotics" },
       aware: { kicker: "WHO stewardship framework", title: "AWaRe classification", copy: "The WHO stewardship framework. Understand Access, Watch and Reserve groups at a glance, then review the antibiotics available in StewardMD.", search: "Search classes or antibiotics" },
-      guidelines: { kicker: "Trusted clinical sources", title: "Guidelines & references", copy: "Browse official national and international guidance in one focused clinical index. Confirm the current published version before use.", search: "Search guidelines or organisations" }
+      guidelines: { kicker: "Trusted clinical references", title: "Guidelines & references", copy: "Browse official national and international guidance in one focused clinical index. Confirm the current published version before use.", search: "Search guidelines or organisations" }
     }[tab];
     var body = document.getElementById("sbrefBody"); if (!body || !spec) return;
     body.scrollTop = 0;
@@ -5770,7 +6357,7 @@
       Array.prototype.forEach.call(nodes, function (node) { var on = !q || node.textContent.toLowerCase().indexOf(q) >= 0; node.hidden = !on; if (on) shown++; });
       if (tab === "guidelines") Array.prototype.forEach.call(body.querySelectorAll(".sbref-sec"), function (sec) { var links = sec.querySelectorAll(".sbref-gl"); if (links.length) sec.hidden = !Array.prototype.some.call(links, function (link) { return !link.hidden; }); });
       var count = document.getElementById("kblibToolCount");
-      if (count) count.textContent = shown ? (q ? "Showing " : "") + shown + (tab === "antibiogram" ? " antibiotics" : tab === "aware" ? " AWaRe groups" : " guideline sources") : "No matches. Try a broader search.";
+      if (count) count.textContent = shown ? (q ? "Showing " : "") + shown + (tab === "antibiogram" ? " antibiotics" : tab === "aware" ? " AWaRe groups" : " guideline references") : "No matches. Try a broader search.";
     }
     intro.querySelector("input").addEventListener("input", paint);
     if (tab === "antibiogram") {
@@ -5802,7 +6389,7 @@
     var live = o.querySelector(".kblib-discover");
     if (!vv || !vv.height || !live) { o.style.top = o.style.bottom = o.style.height = ""; return; }
     var ih = window.innerHeight || vv.height, kb = ih - vv.height - (vv.offsetTop || 0);
-    if ((vv.offsetTop || 0) > 1 || kb > 80) { o.style.top = Math.round(vv.offsetTop || 0) + "px"; o.style.bottom = "auto"; o.style.height = Math.round(vv.height) + "px"; }
+    if ((vv.offsetTop || 0) > 1 || kb > 80) { var top = Math.round(vv.offsetTop || 0); o.style.top = top + "px"; o.style.bottom = "auto"; o.style.height = Math.max(Math.round(vv.height), ih - top) + "px"; }   // never shorter than the layout viewport: the keyboard covers the spare part, the app behind never shows
     else { o.style.top = o.style.bottom = o.style.height = ""; }
   }
   function kbBindViewport() {
@@ -5813,6 +6400,46 @@
     document.addEventListener("focusout", function () { setTimeout(f, 60); }, true);
   }
   window.SMD_kbFitViewport = kbFitViewport;
+  /* Knowledge Library header variants (owner, 2026-11-11: "Knowledge Library" title out, StewardMD Knowledge Base
+   * brand up into the bar, search up). localStorage smd_kb_head = "a" | "b" | "c"; anything else keeps today's
+   * layout. Styles in kb-head.css. a = compact (tabs, then search; no hero), b = small title with search under it,
+   * c = compact with the search pinned under the bar while the page scrolls. */
+  // Default "d" (owner's layout, 2026-11-11); "a" | "b" | "c" are the earlier variants; "0" restores the old page.
+  function kbHeadVariant() { try { var v = localStorage.getItem("smd_kb_head"); return v === "0" ? "" : /^[abcd]$/.test(v || "") ? v : "d"; } catch (e) { return "d"; } }
+  function kbHeadApply(count) {
+    var o = document.getElementById("sbrefOverlay"); if (!o) return;
+    var v = kbHeadVariant();
+    o.classList.remove("kbh", "kbh-a", "kbh-b", "kbh-c", "kbh-d");
+    if (!v) return;
+    o.classList.add("kbh", "kbh-" + v);
+    var top = o.querySelector(".sbref-top");
+    if (top && !top.querySelector(".kbh-brand")) {
+      var b = document.createElement("div"); b.className = "kbh-brand"; b.setAttribute("aria-hidden", "true");
+      b.innerHTML = '<img src="/logo.png" alt="" width="28" height="28" decoding="async"><i class="kbh-div"></i><span><strong>Steward<b class="smd-md">MD</b></strong><small>Knowledge Base</small></span>';
+      top.insertBefore(b, top.firstChild);
+    }
+    // the freshly rendered field is the one in the page; an older one may still sit in the bar (c)
+    var q = document.querySelector("#sbrefBody #kblibQ") || document.getElementById("kblibQ");
+    if (q && count && v !== "d") q.placeholder = "Search " + count + " diseases";
+    // d: search, the Try row, then "Find any disease", Your library, and the whole disease index right under it
+    // (Image Library and the branch tiles follow the index). Only on a fresh Discover render (count is passed).
+    var sec = count && document.querySelector("#sbrefBody .kblib-discover");
+    if (v === "d" && sec) {
+      var intro = sec.querySelector(".kblib-intro"), tr = sec.querySelector("#kblibTry"), per = sec.querySelector(".kblib-personal");
+      if (intro && tr) tr.parentNode.insertBefore(intro, tr.nextSibling);
+      var anchor = sec.querySelector("#kblibImgLib") || sec.querySelector("#kblibDiscovery"), head = sec.querySelector("#kblibResultsTitle");
+      head = head && head.closest(".kblib-section-heading");
+      if (per && anchor && head) [head, sec.querySelector(".kblib-refine"), sec.querySelector("#kblibCount"), sec.querySelector("#kblibGrid"), sec.querySelector("#kblibMore")]
+        .forEach(function (n) { if (n) sec.insertBefore(n, anchor); });
+    }
+    // c: the Discover search field moves into the bar, under the brand (handlers are delegated by id).
+    if (top) {
+      var box = q && q.closest(".kblib-searchbox"), old = top.querySelectorAll(".kblib-searchbox");
+      for (var i = 0; i < old.length; i++) if (old[i] !== box) old[i].parentNode.removeChild(old[i]);
+      if (v === "c" && box && box.parentNode !== top) top.appendChild(box);
+    }
+  }
+  window.SMD_kbHeadApply = kbHeadApply;
   function kbRenderLibrary() {
     kbBindViewport();
     var body = document.getElementById("sbrefBody"); if (!body) return;
@@ -5832,23 +6459,27 @@
     var tile = function (b) { return f(_libState.branch === b, "br", b, '<span class="kblib-tile-icon" aria-hidden="true">' + rIco("book") + '</span><span>' + esc(b) + '</span><small>' + seen[b].toLocaleString() + ' entries</small>'); };
     sec.innerHTML =
       '<header class="kblib-intro">' + kbBannerHTML() + '<h1>Find any disease</h1><p><strong>' + (entries.length >= 4800 ? '4,800+ diseases' : entries.length.toLocaleString() + ' disease entries') + '</strong> across ' + branches.length + ' medical branches.</p></header>' +
-      kbSearchHTML("kblibQ", "kblib-search", "Search the library", "Disease, symptom or clinical detail", _libState.q) +
+      kbSearchHTML("kblibQ", "kblib-search", "Search the library", "Disease or symptom", _libState.q) +
       '<div class="kblib-try" id="kblibTry"' + (_libState.q ? ' hidden' : '') + '><span>Try</span>' + ["Meningitis", "Sepsis", "Dengue", "DKA", "Heart failure"].map(function (q) { return '<button type="button" data-kbtry="' + q + '">' + q + '</button>'; }).join("") + '</div>' +
       kbPersonalHTML(entries) +
+      ((window.SMD_IMGLIB && window.SMD_IMGLIB.enabled()) ? '<button type="button" class="kblib-imglib" id="kblibImgLib"><span class="kblib-imglib-t">Image Library</span><small>Every captioned image in the app, by system</small></button>' : '') +
       '<div class="kblib-discovery" id="kblibDiscovery">' +
-      '<div class="kblib-section-heading"><h2>Explore a branch</h2><span>' + branches.length + ' branches</span></div><div class="kblib-tiles">' + featured.map(tile).join("") + '</div>' +
+      '<div class="kblib-section-heading"><h2>Specialties</h2><span>' + branches.length + ' branches</span></div><div class="kblib-tiles">' + featured.map(tile).join("") + '</div>' +
       '<details class="kblib-all-branches"><summary>See all medical branches</summary><div class="kblib-tiles">' + branches.filter(function (b) { return featured.indexOf(b) < 0; }).map(tile).join("") + '</div></details></div>' +
       '<div class="kblib-section-heading"><h2 id="kblibResultsTitle">Disease index</h2><button type="button" id="kblibClear" class="kblib-clear">Clear filters</button></div>' +
-      '<details class="kblib-refine"><summary>Refine by type, source or branch</summary><div class="kblib-filters">' +
+      '<details class="kblib-refine"><summary>Refine by type, collection or branch</summary><div class="kblib-filters">' +
         '<div class="kblib-grp"><span class="kblib-lbl">Type</span>' +
           f(_libState.cls === "all", "cls", "all", "All") + f(_libState.cls === "inf", "cls", "inf", 'Infective') + f(_libState.cls === "ni", "cls", "ni", 'Non-infective') + '</div>' +
-        '<div class="kblib-grp"><span class="kblib-lbl">Source</span>' +
+        '<div class="kblib-grp"><span class="kblib-lbl">Collection</span>' +
           f(_libState.src === "all", "src", "all", "All") + f(_libState.src === "dx", "src", "dx", "Diagnostic") + f(_libState.src === "ref", "src", "ref", "Reference") + '</div></div>' +
       '<div class="kblib-grp" style="margin:8px 0 4px"><span class="kblib-lbl">System</span>' +
         f(_libState.branch === "all", "br", "all", "All") +
         branches.map(function (b) { return f(_libState.branch === b, "br", b, esc(b)); }).join("") + '</div></details>' +
       '<div class="kblib-count" id="kblibCount" role="status"></div><div class="kblib-grid" id="kblibGrid"></div><button type="button" id="kblibMore" class="kblib-more">Show more diseases</button>';
+    try { kbHeadApply(entries.length >= 4800 ? "4,800+" : entries.length.toLocaleString()); } catch (e) {}
     kbWireLibrary();   // ensure the (delegated) handlers exist
+    var _iglBtn = document.getElementById("kblibImgLib");
+    if (_iglBtn) _iglBtn.addEventListener("click", function () { try { if (window.SMD_IMGLIB) window.SMD_IMGLIB.open({}); } catch (e) {} });
     kbPaintLibrary();  // fill the grid from current filters/search
     // No per-element addEventListener here: search/filter/card events are handled by ONE
     // delegated listener (kbWireLibrary) so they survive the modal re-rendering .sbref-sec.
@@ -5912,13 +6543,19 @@
       return true;
     };
     // kb-search.js ranks exact name, alias, prefix, name word, then body; it returns best first.
-    if (ksOn) scored = KS.search(all, q, { filter: keep });
-    else all.forEach(function (d) {
-      if (!keep(d)) return;
-      var s = 0;
-      if (searching) { s = kbRelevance(d, variants); if (s < 0) return; }
-      scored.push({ d: d, s: s });
-    });
+    var wHits = ksOn ? kbSearchW(q, 0) : undefined;   // FASTUP 3.1: the search worker's answer
+    if (wHits === null) return;                      // it answers in a moment ("smd-kb-results" repaints); keep the last list
+    if (wHits) scored = wHits.filter(keep).map(function (d) { return { d: d, s: 1 }; });
+    else {
+      if (searching) kbNeedFull(all, true);   // FASTUP 1.1b: text hits join when the full text arrives ("smd-kb-index")
+      if (ksOn) scored = KS.search(all, q, { filter: keep });
+      else all.forEach(function (d) {
+        if (!keep(d)) return;
+        var s = 0;
+        if (searching) { s = kbRelevance(d, variants); if (s < 0) return; }
+        scored.push({ d: d, s: s });
+      });
+    }
     // Relevance-rank when searching (title matches first, clinical-detail matches last),
     // tie-broken alphabetically; with no query keep the alphabetical index order.
     if (searching && !ksOn) scored.sort(function (a, b) { return b.s - a.s || (a.d.name < b.d.name ? -1 : a.d.name > b.d.name ? 1 : 0); });
@@ -5933,13 +6570,15 @@
       var sb = document.getElementById("sbrefBody"); if (sb) sb.scrollTop = 0;
     }
     var discovery = document.getElementById("kblibDiscovery"); if (discovery) discovery.hidden = searching || _libState.branch !== "all" || _libState.cls !== "all" || _libState.src !== "all";
-    var title = document.getElementById("kblibResultsTitle"); if (title) title.textContent = searching ? "Search results" : _libState.branch !== "all" ? _libState.branch : "Disease index";
+    var title = document.getElementById("kblibResultsTitle"); if (title) title.textContent = searching ? "Search results" : _libState.branch !== "all" ? _libState.branch : (kbHeadVariant() === "d" ? "All diseases" : "Disease index");
     var clear = document.getElementById("kblibClear"); if (clear) clear.hidden = !(_libState.q || _libState.branch !== "all" || _libState.cls !== "all" || _libState.src !== "all");
     var more = document.getElementById("kblibMore"); if (more) more.hidden = shown >= res.length;
     grid.innerHTML = res.slice(0, _libState.limit).map(function (d) {
+      var aka = kbOtherLine(d.id, _libState.q);
       return '<button class="kblib-row ' + d.cls + '" data-kb="' + d.id + '">' +
         '<div class="kblib-eye">' + (d.cls === "inf" ? "Infective" : "Non-infective") + '</div>' +
         '<div class="kblib-name">' + esc(d.name) + '</div>' +
+        (aka ? '<div class="kblib-aka">' + esc(aka) + '</div>' : '') +
         '<div class="kblib-meta"><span class="kblib-src">' + rIco(d.ref ? "book" : "flask") + (d.ref ? "Reference" : "Diagnostic") + '</span>' +
         (d.sys ? '<span class="kblib-sep">·</span><span class="kblib-sys">' + esc(d.sys) + '</span>' : '') + '</div>' +
         '</button>';
@@ -6000,10 +6639,8 @@
       ".kblib-f.on{background:#0f766e;color:#fff;border-color:#0f766e}" +
       ".kblib-count{font-size:12px;color:#475569;margin:10px 2px}" +
       ".kblib-grid{display:block;border:1px solid #e8ecf1;border-radius:14px;overflow:hidden}" +
-      ".kblib-row{position:relative;display:block;width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid #eef1f4;padding:13px 14px 14px 17px;cursor:pointer}" +
+      ".kblib-row{position:relative;display:block;width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid #eef1f4;padding:13px 14px 14px 14px;cursor:pointer}" +
       ".kblib-row:last-child{border-bottom:0}" +
-      ".kblib-row:before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:#16a34a}" +
-      ".kblib-row.inf:before{background:#dc2626}" +
       ".kblib-eye{font-weight:800;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:#15803d;margin-bottom:5px}" +
       ".kblib-row.inf .kblib-eye{color:#b91c1c}" +
       ".kblib-name{font-weight:700;font-size:15px;line-height:1.32;color:#0f172a;letter-spacing:-.005em}" +
@@ -6071,12 +6708,12 @@
     var rad = (imp.radiology || []).map(function (r) { return '<div class="dx-imp-rad"><b>' + esc2(r.name) + '</b><div>' + esc2(r.report) + '</div></div>'; }).join("");
     var cult = (imp.culture || []).map(function (c) { return '<div class="dx-imp-rad"><b>🧫 ' + esc2(c.name || "Culture") + '</b><div>' + esc2(c.detail) + '</div></div>'; }).join("");
     el.innerHTML =
-      '<div class="dx-imp-wrap"><div class="dx-imp-h">📋 Imported from Ward Sync' + (imp.patientName ? ' — ' + esc2(imp.patientName) : '') + ' <button class="dx-imp-x" id="dxImpClear" title="Clear import">✕</button></div>' +
-      (sugKeys.length ? '<div class="dx-imp-sec">💡 Findings suggested by these labs — <b>tap to confirm</b> (nothing added automatically):<div class="dx-chips" style="margin-top:6px">' + chips + '</div></div>' : '') +
+      '<div class="dx-imp-wrap"><div class="dx-imp-h">📋 Imported from Ward Sync' + (imp.patientName ? ': ' + esc2(imp.patientName) : '') + ' <button class="dx-imp-x" id="dxImpClear" title="Clear import">✕</button></div>' +
+      (sugKeys.length ? '<div class="dx-imp-sec">💡 Findings suggested by these labs, <b>tap to confirm</b> (nothing added automatically):<div class="dx-chips" style="margin-top:6px">' + chips + '</div></div>' : '') +
       (labs ? '<details class="dx-imp-sec" open><summary>🧪 Laboratory (' + (imp.labs || []).length + ')</summary><table class="dx-imp-tbl"><tbody>' + labs + '</tbody></table></details>' : '') +
       (rad ? '<details class="dx-imp-sec"><summary>🩻 Imaging</summary>' + rad + '</details>' : '') +
       (cult ? '<details class="dx-imp-sec"><summary>🧫 Culture / sensitivity</summary>' + cult + '</details>' : '') +
-      '<div class="dx-imp-note">Imported reports are clinician-reviewable context. The differential updates only from findings you confirm. Verify every value against the source.</div></div>';
+      '<div class="dx-imp-note">Imported reports are clinician-reviewable context. The differential updates only from findings you confirm. Verify every value against the original report.</div></div>';
     el.querySelectorAll("[data-impf]").forEach(function (b) { b.addEventListener("click", function () { addFinding(b.getAttribute("data-impf")); }); });
     var x = el.querySelector("#dxImpClear"); if (x) x.addEventListener("click", function () { S.imported = null; renderImported(); });
   }
@@ -6088,7 +6725,7 @@
     setTimeout(renderImported, 60);
   }
 
-  window.DX = { _nlpCtx: function () { var c = nlpCtx(); return { syn: c.syn, numeric: c.numeric || {}, v2: !!c.v2 }; }, open: open, openWorkspace: openWorkspace, close: close, reset: resetAll, importPatient: importPatient, restore: restore, addFindings: addFindings, findingCatalog: findingCatalog, _state: S, _ni: DDX_NI, _differential: differential,
+  window.DX = { _nlpCtx: function () { var c = nlpCtx(); return { syn: c.syn, numeric: c.numeric || {}, v2: !!c.v2 }; }, open: open, openWorkspace: openWorkspace, close: close, reset: resetAll, importPatient: importPatient, restore: restore, addFindings: addFindings, findingCatalog: findingCatalog, _state: S, _ni: DDX_NI, _differential: differential, _applyKbClinical: kbApplyClinical, _txToRegimens: kbTxToRegimens,
     _nextQuestions: nextQuestions,
     _differentiate: differentiate, _dxAsk: dxAskOn, _openAsk: openAsk, // smd_dx_ask
     caseLog: caseLogRead, caseLogExport: caseLogExport, caseLogClear: function () { try { localStorage.removeItem(CASE_LOG_KEY); } catch (e) {} return true; },   // smd_case_log
@@ -6218,7 +6855,21 @@
     },
     // interface-independent disease search over the KB index (name/synonym/system match) —
     // reused by the ICU "search & select diagnosis". Returns [{id,name,sys,...}].
-    search: function (q, limit) { try { return kbSearch(q, limit || 12); } catch (e) { return []; } },
+    // FASTUP 4.2: the ICU Care Plan asks for the same working diagnosis on every repaint (about 50 ms each on a
+    // phone). Same query on the same index gives the same answer, so keep the last 40 (smd_fastup_srchmemo = "0" off).
+    search: function (q, limit) {
+      try {
+        var memo = window.SMD_FASTUP && SMD_FASTUP.on("srchmemo"), key = (limit || 12) + "|" + q, hit;
+        if (memo && _srchMemo.idx === _kbIdx && _kbIdx && (hit = _srchMemo.map[key])) return hit.slice();
+        var r = kbSearch(q, limit || 12);
+        if (memo && _kbIdx) {
+          if (_srchMemo.idx !== _kbIdx) _srchMemo = { idx: _kbIdx, map: {}, keys: [] };
+          if (!_srchMemo.map[key]) { _srchMemo.keys.push(key); if (_srchMemo.keys.length > 40) delete _srchMemo.map[_srchMemo.keys.shift()]; }
+          _srchMemo.map[key] = r.slice();
+        }
+        return r;
+      } catch (e) { return []; }
+    },
     // clinical-information threshold: ≥3 findings OR ≥1 highly-discriminative OR a matched syndrome.
     thresholdMet: function (findings) {
       var f = findings || S.f, keys = Object.keys(f).filter(function (k) { return f[k]; });
@@ -6283,6 +6934,14 @@
     } catch (e) {}
     return Promise.resolve(base);
   }
+  // The native stream is an XHR, which app-check-init.js does not cover (it wraps fetch only), and /api/ai refuses a
+  // request without the token since 2026-12-22. Without this every native stream got a 403 and fell back to the
+  // whole-answer fetch: no words for 10+ s. Same 4 s wait as the fetch wrapper; no token sends it unchanged.
+  function withAppCheck(h) {
+    var ac = window.SMD_APPCHECK && window.SMD_APPCHECK.getToken;
+    if (typeof ac !== "function" || h["X-Firebase-AppCheck"]) return h;
+    return raceTimeout(ac(false), 4000, null).then(function (t) { if (t) h["X-Firebase-AppCheck"] = t; return h; });
+  }
   function aiOn() { try { var v = localStorage.getItem("smd_ai"); return v === null ? true : v === "1"; } catch (e) { return true; } }   // default ON for Pro (promo = all users); server gates non-Pro. Off only if user explicitly disabled.
   // Bound any network await so a request that NEVER settles can't hang MaiK forever. On the native
   // app, CapacitorHttp proxies fetch and does NOT honour AbortController, so the AbortController-based
@@ -6335,15 +6994,59 @@
   // (e.g. "Na 138", "pH 7.32") are never removed.
   function redactPHI(text) {
     var t = String(text == null ? "" : text);
+    var savedScientific = [];
+    t = t.replace(/\b(?:10\.\d{4,9}\/[^\s,;)"'<>\]]+|PMID[:\s]*\d{5,10})\b/gi, function (m) {
+      var trail = "";
+      if (/^10\./.test(m) && /[.)]+$/.test(m)) {
+        var stripped = m.replace(/[.)]+$/, "");
+        trail = m.slice(stripped.length);
+        m = stripped;
+      }
+      var idx = savedScientific.length;
+      savedScientific.push(m);
+      return "__SMD_SCI_REF_" + idx + "__" + trail;
+    });
     t = t.replace(/\b[\w.+-]+@[\w.-]+\.\w{2,}\b/g, "[redacted]");                                  // email
-    t = t.replace(/\b(MRN|UHID|UID|IP\s?N?o|OP\s?N?o|Reg\.?\s?No|Hosp\.?\s?No|ABHA|Aadhaar)\b\s*[:#.]?\s*\S+/gi, "$1: [redacted]");
+    t = t.replace(/\b(Registration\s*(?:Number|No\.?)|Hospital\s*(?:Number|No\.?)|Hosp\s*(?:Number|No\.?)|Reg\s*(?:Number|No\.?)|OPD\s*(?:Number|No\.?)|OP\s*(?:Number|No\.?)|IPD\s*(?:Number|No\.?)|IP\s*(?:Number|No\.?)|CR\s*(?:Number|No\.?)|UHID(?:\s*(?:Number|No\.?))?|MRN(?:\s*(?:Number|No\.?))?|UID)\b\s*[:#.]?\s*(?:(?=[A-Za-z0-9\/-]*\d)[A-Za-z0-9\/-]{3,20}\b|[\u0966-\u0D6F\/-]{3,25})/gi, "$1: [redacted]");
+    t = t.replace(/\b(Aadhar|Aadhaar(?:\s*(?:Number|No\.?))?)\b\s*[:#.]?\s*(?:\d{4}[\s-]\d{4}[\s-]\d{4}|\d{12}|[Xx*]{4}[\s-]?[Xx*]{4}[\s-]?\d{4}|(?=[A-Za-z0-9\/-]*\d)[A-Za-z0-9\/-]{3,20}\b|[\u0966-\u0D6F\/-]{3,25})/gi, "$1: [redacted]");
+    t = t.replace(/\b(ABHA(?:\s*(?:Number|No\.?))?)\b\s*[:#.]?\s*(?:\d{2}[\s-]\d{4}[\s-]\d{4}[\s-]\d{4}|\d{14}|(?=[A-Za-z0-9\/-]*\d)[A-Za-z0-9\/-]{3,20}\b|[\u0966-\u0D6F\/-]{3,25})/gi, "$1: [redacted]");
+    t = t.replace(/\b(?:\d{4}[ -]\d{4}[ -]\d{4}|[Xx*]{4}[ -]?[Xx*]{4}[ -]?\d{4}|\d{12})\b/g, function (m) {
+      var parts = m.split(/[ -]/);
+      if (parts.length === 3 && parts[0].length === 4 && parts[1].length === 4 && parts[2].length === 4) {
+        var y1 = parseInt(parts[0], 10), y2 = parseInt(parts[1], 10), y3 = parseInt(parts[2], 10);
+        if (y1 >= 1900 && y1 <= 2099 && y2 >= 1900 && y2 <= 2099 && y3 >= 1900 && y3 <= 2099) return m;
+      }
+      return "[redacted]";
+    }); // Aadhaar 4-4-4 / 12-digit / masked
     t = t.replace(/\b(Name|Patient|Pt\.?\s?Name|Father|Mother|Guardian|Husband|Wife)\b\s*[:]\s*.+/gi, "$1: [redacted]");
     t = t.replace(/\b(DOB|D\.?O\.?B|Date of Birth|Age\/Sex)\b\s*[:]?\s*\S+/gi, "$1: [redacted]");
-    t = t.replace(/(\+?\d[\d\s-]{8,}\d)/g, "[redacted]");                                          // phone / 10+ digit id runs
-    t = t.replace(/\b\d{1,2}[\/\-.]\d{1,2}[\/\-.]\d{2,4}\b/g, "[date]");                            // dd/mm/yyyy
+    t = t.replace(/(?:\(0\d{2,4}\)\s*|(?:\b0\d{2,4}[-.\s]))\d{3,4}[-.\s]?\d{3,4}\b|\b0\d{2,4}-\d{6,8}\b/g, "[redacted]"); // (STD) landlines
+    t = t.replace(/\b(?:(?:\+91|0)[-.\s]?)?[6-9]\d{4}\.\d{5}\b/g, "[redacted]");                   // dotted mobiles
+    t = t.replace(/(\+?\d[\d\s-]{8,}\d)/g, function (m) {
+      var rawDigits = m.replace(/\D/g, "");
+      if (rawDigits.length < 10) return m;
+      var parts = m.split(/[ -]/);
+      if (parts.length === 3 && parts[0].length === 4 && parts[1].length === 4 && parts[2].length === 4) {
+        var y1 = parseInt(parts[0], 10), y2 = parseInt(parts[1], 10), y3 = parseInt(parts[2], 10);
+        if (y1 >= 1900 && y1 <= 2099 && y2 >= 1900 && y2 <= 2099 && y3 >= 1900 && y3 <= 2099) return m;
+      }
+      return "[redacted]";
+    }); // phone / 10+ digit id runs
+    t = t.replace(/(^|[^0-9.])\b(?:19|20)\d{2}([\/-])(?:0?[1-9]|1[0-2])\2(?:0?[1-9]|[12]\d|3[01])\b(?![0-9.])/g, "$1[date]");                                // yyyy-mm-dd / yyyy/mm/dd
+    t = t.replace(/(^|[^0-9.])\b(?:0?[1-9]|[12]\d|3[01])([\/.\\-])(?:0?[1-9]|1[0-2])\2(?:19|20)\d{2}\b(?![0-9.])/g, "$1[date]");                       // dd/mm/yyyy, dd.mm.yyyy, dd-mm-yyyy
+    t = t.replace(/(^|[^0-9.])\b(?:0?[1-9]|[12]\d|3[01])([/.])(?:0?[1-9]|1[0-2])\2\d{2}\b(?![0-9.])/g, "$1[date]");                                   // dd/mm/yy, dd.mm.yy (2-digit year ONLY with / or .)
+    var MON = "Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?";
+    t = t.replace(new RegExp("\\b(?:0?[1-9]|[12]\\d|3[01])(?:st|nd|rd|th)?[ -]+(?:" + MON + ")[ -]+(?:(?:19|20)\\d{2}|\\d{2})\\b", "gi"), "[date]"); // dd-Mon-yyyy, ordinal
+    t = t.replace(new RegExp("\\b(?:" + MON + ")[ -]+(?:0?[1-9]|[12]\\d|3[01])(?:st|nd|rd|th)?(?:,\\s*|[ -]+)(?:(?:19|20)\\d{2}|\\d{2})\\b", "gi"), "[date]"); // Month dd, yyyy
+    t = t.replace(new RegExp("\\b(?:" + MON + ")[ -]+(?:19|20)\\d{2}\\b", "gi"), "[date]"); // Month yyyy (19xx or 20xx only)
     // Indian identifiers (ABHA Address, UPI, PAN, Indic-script digits, labelled IDs): phi-india.js,
     // additive only. Flag smd_phi_india, default ON; "0" restores the output above exactly.
     try { var PI = window.SMD_PHI_INDIA; if (PI && PI.enabled()) t = PI.apply(t); } catch (e) {}
+    if (savedScientific.length) {
+      t = t.replace(/__SMD_SCI_REF_(\d+)__/g, function (_, n) {
+        return savedScientific[parseInt(n, 10)] || "";
+      });
+    }
     return t;
   }
   window.SMD_redactPHI = redactPHI;
@@ -6656,7 +7359,7 @@
       var b = aiBase(); if (!b || !aiOn()) return Promise.resolve({ error: "ai-off" });
       if (!pkg) return Promise.resolve({ error: "no-package" });
       try { if (window.SMD_MaiK && SMD_MaiK.sourceList && !pkg.sources) pkg.sources = SMD_MaiK.sourceList(pkg); } catch (e) {}
-      var body = JSON.stringify({ package: pkg, depth: (opts && opts.depth) || "concise", tier: (opts && opts.tier) || undefined, priorLead: (opts && opts.priorLead) || undefined, regen: (opts && opts.regen) ? true : undefined, mode: (opts && opts.mode) || undefined });
+      var body = JSON.stringify({ package: pkg, depth: (opts && opts.depth) || "concise", effort: (opts && opts.effort) || undefined, tier: (opts && opts.tier) || undefined, priorLead: (opts && opts.priorLead) || undefined, regen: (opts && opts.regen) ? true : undefined, mode: (opts && opts.mode) || undefined, proof: (opts && opts.proof) ? 1 : undefined, cite2: (window.SMD_MAIK_PROOF_FLAGS && SMD_MAIK_PROOF_FLAGS.cite2On && SMD_MAIK_PROOF_FLAGS.cite2On()) ? 1 : undefined, images: (opts && opts.images && opts.images.length) ? opts.images : undefined });
       // A 429 with reason "rate" is a transient 3s throttle, NOT a usage cap — retry ONCE
       // silently after the window so a fast follow-up never surfaces "usage limit reached".
       /* A refusal of a call that went out WITHOUT the sign-in token is retried once with a fresh one
@@ -6780,9 +7483,8 @@
        *     ABANDONING the stream instead of waiting for it to die. A leaked request is survivable;
        *     a clinician staring at a spinner is not.
        *
-       * Reversible: localStorage smd_maik_native_stream="0" restores the fetch-then-replay behaviour.
+       * Streaming has no off switch (owner, 2026-12-20).
        */
-      var nativeStreamOn = (function () { try { return localStorage.getItem("smd_maik_native_stream") !== "0"; } catch (e) { return true; } })();
       // .bind(window): an unbound fetch throws "Illegal invocation" - native-bridge.js:631 binds it the same way.
       var pristine = (typeof window !== "undefined" && typeof window.CapacitorWebFetch === "function") ? window.CapacitorWebFetch.bind(window) : null;
       // `|| !pristine` restores what the block comment above still promises: with no pristine fetch
@@ -6790,14 +7492,14 @@
       // bridge. Behaviour-preserving - a null sfetch already fell back at the !sfetch check ~100
       // lines below - but it says so HERE, next to the reasoning, and stops us doing a page of
       // stream setup we are about to throw away. (test/maik-native-stream.test.mjs asserts it.)
-      if (isNative && (!nativeStreamOn || !pristine)) return fallback();
+      if (isNative && !pristine) return fallback();
       var sfetch = isNative ? pristine : ((typeof fetch === "function") ? fetch : null);
       // Remember a native stream failure for the session so we don't keep paying the probe timeout.
       // Time-boxed, NOT a session-long latch: one transient stream failure (a flaky first request,
       // a momentary CORS/WebKit hiccup) must not force EVERY later query onto the slower whole-answer
       // fetch for the whole session. We record WHEN it failed and re-probe streaming after a cooldown.
       function nsBad(set) {
-        var COOL = 180000;   // 3 min — after this, try the pristine SSE stream again
+        var COOL = 30000;   // skips a dead stream's 12 s probe on an immediate re-ask, no longer (owner, 2026-12-20)
         try {
           if (set === undefined) { var t = +sessionStorage.getItem("smd_maik_nstream_bad") || 0; return t > 0 && (Date.now() - t) < COOL; }
           if (set) sessionStorage.setItem("smd_maik_nstream_bad", String(Date.now()));
@@ -6819,7 +7521,7 @@
        * costs one short watchdog and nothing more, instead of 25 seconds. Use the PRISTINE XHR:
        * CapacitorHttp patches the global one to buffer through the native bridge.
        *
-       * Worst case is now ~4s + the normal whole-answer fetch, and it is remembered for 3 minutes
+       * Worst case is now ~4s + the normal whole-answer fetch, and it is remembered for 30 seconds
        * (nsBad) so a device where this does not stream pays the probe once, not once per question.
        */
       if (isNative) {
@@ -6848,9 +7550,9 @@
         // 12 s, not 9: the client budget must sit OUTSIDE the server's 10 s connect window, else a slow but
         // healthy first token aborted here and fallback() paid for the same answer twice (cost audit 2026-10-02).
         var NX_FIRST = 12000, NX_STALL = 14000, NX_TOTAL = 30000;   // server: connect 10s, idle 12s
-        return aiHeaders().then(function (h) {
+        return aiHeaders().then(withAppCheck).then(function (h) {
           return new Promise(function (resolve) {
-            var xhr = new XHRc(), idx = 0, acc = "", nbuf = "", sawDone = false, sawStalled = false, sawCut = false, fin = false, nt = null;
+            var xhr = new XHRc(), idx = 0, acc = "", nbuf = "", sawDone = false, sawStalled = false, sawCut = false, doneSentences = null, doneNames = null, doneProofSources = null, doneFollowups = null, sawUnsupported = null, sawTierInfo = null, sawTierNote = null, doneStrength = null, doneConflicts = null, sawCite2Proof = false, donePickedProtocols = null, donePickedConditions = null, fin = false, nt = null;
             function settle(v) { if (fin) return; fin = true; if (nt) { clearTimeout(nt); nt = null; } resolve(v); }
             // One deterministic ending: abort this request, then take the proven whole-answer fetch.
             // No second request is ever in flight at the same time.
@@ -6867,7 +7569,7 @@
                 if (ev && ev.delta) { acc += ev.delta; armx(NX_STALL); try { if (onDelta) onDelta(acc); } catch (e) {} }
                 // stalled:true means the SERVER hit its idle/total deadline and closed early, so the
                 // text is INCOMPLETE even though a done event arrived. Never surface it as an answer.
-                if (ev && ev.done) { sawDone = true; if (ev.stalled) sawStalled = true; if (ev.cutShort) sawCut = true; }
+                if (ev && ev.done) { sawDone = true; if (ev.stalled) sawStalled = true; if (ev.cutShort) sawCut = true; if (Array.isArray(ev.sentences)) doneSentences = ev.sentences; if (Array.isArray(ev.proofSources)) doneProofSources = ev.proofSources; if (Array.isArray(ev.sourceNames)) doneNames = ev.sourceNames; if (Array.isArray(ev.followups)) doneFollowups = ev.followups; if (Array.isArray(ev.unsupported)) sawUnsupported = ev.unsupported; if (ev.tierInfo) sawTierInfo = ev.tierInfo; if (ev.tierNote) sawTierNote = ev.tierNote; if (ev.cite2Proof) sawCite2Proof = true; if (Array.isArray(ev.pickedProtocols)) donePickedProtocols = ev.pickedProtocols; if (Array.isArray(ev.pickedConditions)) donePickedConditions = ev.pickedConditions; if (ev.strength && typeof ev.strength === "object") doneStrength = ev.strength; if (Array.isArray(ev.conflicts)) doneConflicts = ev.conflicts; }
               }
             }
             function drain() { var txt = xhr.responseText || ""; if (txt.length > idx) { feed(txt.slice(idx)); idx = txt.length; } }
@@ -6879,7 +7581,7 @@
               drain();
               // Only a CLEANLY completed stream may surface as the answer — a truncated clinical
               // answer must never look like a whole one. Anything else falls back to the proven fetch.
-              if (acc && sawDone && !sawStalled) { nsBad(false); settle({ text: acc, mode: "grounded-stream", sources: pkg.sources, cutShort: sawCut || undefined }); return; }
+              if (acc && sawDone && !sawStalled) { nsBad(false); settle({ text: acc, mode: "grounded-stream", sources: pkg.sources, sentences: doneSentences || undefined, proofSources: doneProofSources || undefined, sourceNames: doneNames || undefined, followups: doneFollowups || undefined, cutShort: sawCut || undefined, unsupported: sawUnsupported || undefined, tierInfo: sawTierInfo || undefined, tierNote: sawTierNote || undefined, strength: doneStrength || undefined, conflicts: doneConflicts || undefined, cite2Proof: sawCite2Proof || undefined, pickedProtocols: donePickedProtocols || undefined, pickedConditions: donePickedConditions || undefined }); return; }
               nsBad(true); settle(fallback());
             };
             xhr.onerror = function () { nsBad(true); settle(fallback()); };
@@ -6889,7 +7591,7 @@
             try { xhr.timeout = NX_TOTAL; } catch (e) {}
             armx(NX_FIRST);
             try {
-              xhr.send(JSON.stringify({ package: pkg, depth: (opts && opts.depth) || "concise", tier: (opts && opts.tier) || undefined, priorLead: (opts && opts.priorLead) || undefined, regen: (opts && opts.regen) ? true : undefined, mode: (opts && opts.mode) || undefined }));
+              xhr.send(JSON.stringify({ package: pkg, depth: (opts && opts.depth) || "concise", effort: (opts && opts.effort) || undefined, tier: (opts && opts.tier) || undefined, priorLead: (opts && opts.priorLead) || undefined, regen: (opts && opts.regen) ? true : undefined, mode: (opts && opts.mode) || undefined, proof: (opts && opts.proof) ? 1 : undefined, cite2: (window.SMD_MAIK_PROOF_FLAGS && SMD_MAIK_PROOF_FLAGS.cite2On && SMD_MAIK_PROOF_FLAGS.cite2On()) ? 1 : undefined, images: (opts && opts.images && opts.images.length) ? opts.images : undefined }));
             } catch (e) { nsBad(true); settle(fallback()); }
           });
         });
@@ -6924,11 +7626,11 @@
       });
       var attempt = aiHeaders().then(function (h) {
         var hh = Object.assign({}, h, { "Accept": "text/event-stream" });
-        return sfetch(sb + "/explain?stream=1", { method: "POST", headers: hh, body: JSON.stringify({ package: pkg, depth: (opts && opts.depth) || "concise", tier: (opts && opts.tier) || undefined, priorLead: (opts && opts.priorLead) || undefined, regen: (opts && opts.regen) ? true : undefined, mode: (opts && opts.mode) || undefined }), signal: ctrl.signal });
+        return sfetch(sb + "/explain?stream=1", { method: "POST", headers: hh, body: JSON.stringify({ package: pkg, depth: (opts && opts.depth) || "concise", effort: (opts && opts.effort) || undefined, tier: (opts && opts.tier) || undefined, priorLead: (opts && opts.priorLead) || undefined, regen: (opts && opts.regen) ? true : undefined, mode: (opts && opts.mode) || undefined, proof: (opts && opts.proof) ? 1 : undefined, cite2: (window.SMD_MAIK_PROOF_FLAGS && SMD_MAIK_PROOF_FLAGS.cite2On && SMD_MAIK_PROOF_FLAGS.cite2On()) ? 1 : undefined, images: (opts && opts.images && opts.images.length) ? opts.images : undefined }), signal: ctrl.signal });
       }).then(function (r) {
         var ct = (r.headers && r.headers.get("Content-Type")) || "";
         if (!r.ok || !r.body || ct.indexOf("text/event-stream") < 0) { done(); if (isNative) nsBad(true); return fallback(); }
-        var reader = r.body.getReader(), dec = new TextDecoder(), buf = "", acc = "", sawCut2 = false;
+        var reader = r.body.getReader(), dec = new TextDecoder(), buf = "", acc = "", sawCut2 = false, doneSentences2 = null, doneNames2 = null, doneProofSources2 = null, doneFollowups2 = null, sawUnsupported2 = null, sawTierInfo2 = null, sawTierNote2 = null, doneStrength2 = null, doneConflicts2 = null, sawCite2Proof2 = false, donePickedProtocols2 = null, donePickedConditions2 = null;
         function pump() {
           return reader.read().then(function (res) {
             if (res.done) return;
@@ -6939,7 +7641,7 @@
               if (!data) return;
               var ev; try { ev = JSON.parse(data); } catch (e) { return; }
               if (ev && ev.delta) { acc += ev.delta; arm(STALL_MS); try { if (onDelta) onDelta(acc); } catch (e) {} }
-              if (ev && ev.done) { gotDone = true; if (ev.cutShort) sawCut2 = true; }
+              if (ev && ev.done) { gotDone = true; if (ev.cutShort) sawCut2 = true; if (Array.isArray(ev.sentences)) doneSentences2 = ev.sentences; if (Array.isArray(ev.proofSources)) doneProofSources2 = ev.proofSources; if (Array.isArray(ev.sourceNames)) doneNames2 = ev.sourceNames; if (Array.isArray(ev.followups)) doneFollowups2 = ev.followups; if (Array.isArray(ev.unsupported)) sawUnsupported2 = ev.unsupported; if (ev.tierInfo) sawTierInfo2 = ev.tierInfo; if (ev.tierNote) sawTierNote2 = ev.tierNote; if (ev.cite2Proof) sawCite2Proof2 = true; if (Array.isArray(ev.pickedProtocols)) donePickedProtocols2 = ev.pickedProtocols; if (Array.isArray(ev.pickedConditions)) donePickedConditions2 = ev.pickedConditions; if (ev.strength && typeof ev.strength === "object") doneStrength2 = ev.strength; if (Array.isArray(ev.conflicts)) doneConflicts2 = ev.conflicts; }
             });
             return pump();
           });
@@ -6949,12 +7651,12 @@
         // transient streamed tokens are then replaced by the full answer). Web keeps its lenient behavior.
         return pump().then(function () {
           done();
-          if (acc && (gotDone || !isNative)) { if (isNative) nsBad(false); return { text: acc, mode: "grounded-stream", sources: pkg.sources, cutShort: sawCut2 || undefined }; }
+          if (acc && (gotDone || !isNative)) { if (isNative) nsBad(false); return { text: acc, mode: "grounded-stream", sources: pkg.sources, sentences: doneSentences2 || undefined, proofSources: doneProofSources2 || undefined, sourceNames: doneNames2 || undefined, followups: doneFollowups2 || undefined, cutShort: sawCut2 || undefined, unsupported: sawUnsupported2 || undefined, tierInfo: sawTierInfo2 || undefined, tierNote: sawTierNote2 || undefined, strength: doneStrength2 || undefined, conflicts: doneConflicts2 || undefined, cite2Proof: sawCite2Proof2 || undefined, pickedProtocols: donePickedProtocols2 || undefined, pickedConditions: donePickedConditions2 || undefined }; }
           if (isNative) nsBad(true);
           return fallback();
         }).catch(function () {
           done();
-          if (acc && gotDone) { if (isNative) nsBad(false); return { text: acc, mode: "grounded-stream", sources: pkg.sources, cutShort: sawCut2 || undefined }; }
+          if (acc && gotDone) { if (isNative) nsBad(false); return { text: acc, mode: "grounded-stream", sources: pkg.sources, sentences: doneSentences2 || undefined, proofSources: doneProofSources2 || undefined, sourceNames: doneNames2 || undefined, followups: doneFollowups2 || undefined, cutShort: sawCut2 || undefined, unsupported: sawUnsupported2 || undefined, tierInfo: sawTierInfo2 || undefined, tierNote: sawTierNote2 || undefined, strength: doneStrength2 || undefined, conflicts: doneConflicts2 || undefined, cite2Proof: sawCite2Proof2 || undefined, pickedProtocols: donePickedProtocols2 || undefined, pickedConditions: donePickedConditions2 || undefined }; }
           if (isNative) nsBad(true);
           return fallback();
         });
@@ -6996,19 +7698,52 @@
     // Research Mode (trusted medical-literature synthesis, PubMed-grounded, 2/day + cached server-side).
     // Related figures for an answered topic: GET, no model, no tokens (functions/_figures.js).
     // Returns { figures: [{ img, page, site, title }] }; never rejects, so the strip is optional.
-    figures: function (topic) {
+    // `intent` ("manage" | "workup", optional) asks for the management or the workup figure.
+    figures: function (topic, intent) {
       var b = aiBase(); if (!b || !aiOn()) return Promise.resolve({ figures: [] });
       var q = String(topic || "").slice(0, 200); if (!q) return Promise.resolve({ figures: [] });
-      var p = aiHeaders().then(function (h) { return fetch(b + "/figures?q=" + encodeURIComponent(q), { headers: h }); }).then(function (r) { return r.json(); }).catch(function () { return { figures: [] }; });
+      var it = (intent === "manage" || intent === "workup") ? "&intent=" + intent : "";
+      var p = aiHeaders().then(function (h) { return fetch(b + "/figures?q=" + encodeURIComponent(q) + it, { headers: h }); }).then(function (r) { return r.json(); }).catch(function () { return { figures: [] }; });
       return raceTimeout(p, 15000, { figures: [] });
+    },
+    cite: function (payload) {
+      var b = aiBase(); if (!b || !aiOn()) return Promise.resolve({ ok: false });
+      var pl = payload || {};
+      var ans = String(pl.answer || "").slice(0, 24000);
+      if (!ans) return Promise.resolve({ ok: false });
+      var body = JSON.stringify({
+        answer: ans,
+        question: String(pl.question || "").slice(0, 500),
+        topic: String(pl.topic || "").slice(0, 200),
+        cite2: (window.SMD_MAIK_PROOF_FLAGS && SMD_MAIK_PROOF_FLAGS.cite2On && SMD_MAIK_PROOF_FLAGS.cite2On()) ? 1 : undefined,
+        pickedProtocols: (Array.isArray(pl.pickedProtocols) && pl.pickedProtocols.length) ? pl.pickedProtocols.slice(0, 3).map(function (x) { return String(x); }) : undefined,
+        pickedConditions: (Array.isArray(pl.pickedConditions) && pl.pickedConditions.length) ? pl.pickedConditions.slice(0, 2).map(function (x) { return String(x).slice(0, 120); }) : undefined,
+        stage: (pl.stage === "first" || pl.stage === "second") ? pl.stage : undefined,
+        citeState: (pl.citeState && typeof pl.citeState === "object") ? pl.citeState : undefined,
+        package: (pl.package && typeof pl.package === "object") ? pl.package : {}
+      });
+      // The answer is already on screen, so waiting costs nothing. The server allows itself about 33 s;
+      // at 20 s the phone gave up first and showed no citations (owner screenshot, 2026-12-27).
+      function once() {
+        return aiHeaders().then(function (h) {
+          return fetch(b + "/cite", { method: "POST", headers: h, body: body });
+        }).then(function (r) {
+          return r && r.ok ? r.json() : { ok: false };
+        }).then(function (j) {
+          return (j && j.ok === true) ? j : { ok: false };
+        }).catch(function () { return { ok: false }; });
+      }
+      var p = once().then(function (j) { return j.ok ? j : once(); });
+      return raceTimeout(p, 60000, { ok: false, timeout: true });
     },
     research: function (question, mode, history) {
       var b = aiBase(); if (!b || !aiOn()) return Promise.resolve({ error: "ai-off" });
       var q = String(question || "").slice(0, 500); if (!q) return Promise.resolve({ error: "no-question" });
       var payload = { question: q }; if (mode) payload.mode = String(mode);
+      if (mode === "evidence-review" && window.SMD_MAIK_PROOF_FLAGS && SMD_MAIK_PROOF_FLAGS.evOn && SMD_MAIK_PROOF_FLAGS.evOn()) payload.evproof = 1;
       // Recent conversation turns so a short follow-up ("which is better?", "one answer") stays on the
       // topic under discussion instead of re-searching the vague follow-up text.
-      if (Array.isArray(history) && history.length) payload.history = history.slice(-4).map(function (t) { return { q: String((t && t.q) || "").slice(0, 300), a: String((t && t.a) || "").slice(0, 300) }; });
+      if (Array.isArray(history) && history.length) payload.history = history.slice(-4).map(function (t) { return { q: String((t && (t.q || t.question)) || "").slice(0, 300), a: String((t && (t.a || t.answer)) || "").slice(0, 300) }; });
       // Web research does an extra Google-grounding round-trip so it can run longer than a plain
       // explain — but it MUST still be bounded, or a stalled /research (Gemini grounding hang, flaky
       // network) leaves the "Researching the web…" bubble spinning forever. raceTimeout, not an
@@ -7023,13 +7758,20 @@
     // has the ON-DEVICE model write the answer for free instead of paying for a cloud summary.
     // Resolves { sources:[{title,url,site,snippet}] } | { error }. Not decorated/rerouted itself -
     // called directly by maik-engine.js's route(), which is what decides cloud vs on-device.
-    researchSnippets: function (question, history) {
+    researchSnippets: function (question, history, opts) {
       var b = aiBase(); if (!b || !aiOn()) return Promise.resolve({ error: "ai-off" });
       var q = String(question || "").slice(0, 500); if (!q) return Promise.resolve({ error: "no-question" });
       var payload = { question: q, snippetsOnly: true };
-      if (Array.isArray(history) && history.length) payload.history = history.slice(-4).map(function (t) { return { q: String((t && t.q) || "").slice(0, 300), a: String((t && t.a) || "").slice(0, 300) }; });
+      if (opts && opts.fetchTop) {
+        payload.fetchTop = (typeof opts.fetchTop === "number" && opts.fetchTop > 1)
+          ? Math.min(2, Math.floor(opts.fetchTop))
+          : true;
+      }
+      if (opts && Number(opts.topCount) >= 1) payload.topCount = Math.min(2, Math.floor(Number(opts.topCount)));
+      if (opts && opts.topic) payload.topic = String(opts.topic).slice(0, 200);
+      if (Array.isArray(history) && history.length) payload.history = history.slice(-4).map(function (t) { return { q: String((t && (t.q || t.question)) || "").slice(0, 300), a: String((t && (t.a || t.answer)) || "").slice(0, 300) }; });
       var p = aiHeaders().then(function (h) { return fetch(b + "/research", { method: "POST", headers: h, body: JSON.stringify(payload) }); }).then(function (r) { return r.json(); }).catch(function (e) { return { error: String(e && e.message || e) }; });
-      return raceTimeout(p, 20000, { error: "timeout" });
+      return raceTimeout(p, (opts && opts.fetchTop) ? 25000 : 20000, { error: "timeout" });
     },
     // Cloud extraction from OCR TEXT ONLY (never an image). POSTs the scrubbed text to
     // /api/ai/vision → { kind, fields }. 429/offline/off are surfaced as { error }.
@@ -7122,6 +7864,20 @@
     },
     // Crop of the original capture (normalized region, optional scale / maxLong) as a JPEG data URL, or null.
     cropImage: function (dataUrl, region) { return smdCropDataUrl(dataUrl, region); },
+    // A PDF page's own text layer (vendor/rust-pdf, read on this phone): the same on-device parser that
+    // readImageLocal runs over OCR text, with no picture and no OCR. Never uploads. Vitals are not
+    // auto-filled from flattened text, exactly as for OCR text without boxes.
+    readTextLocal: function (text, kind) {
+      var monitorKind = /^(?:monitor|vitals|all)$/.test(String(kind));
+      var lines = String(text == null ? "" : text).split(/\n+/).map(function (l) { return l.replace(/\s+/g, " ").trim(); }).filter(Boolean);
+      // The parser was written for OCR text, where PaCO₂ reads as PaCO2 and Na⁺ as Na+: fold those three marks
+      // for the parser only (the lines shown keep the PDF's own characters). Not a full NFKC fold: HCO₃ must stay
+      // HCO₃, or "Bicarbonate (HCO3-) 18" reads as 3.
+      var flat = lines.join("\n").replace(/\u2082/g, "2").replace(/\u207a/g, "+").replace(/\u207b/g, "-");
+      var f0 = parseFieldsOnDevice(flat, kind, []) || {};
+      if (kind === "all") delete f0.vitals; else if (monitorKind) f0 = {};
+      return Object.keys(f0).length ? { mode: "fields", fields: f0, lines: lines, boxes: [], source: "pdf-text" } : { mode: "lines", lines: lines, boxes: [], source: "pdf-text" };
+    },
     // Private Device OCR — device only, NEVER uploads. Native OCR (Apple Vision / ML Kit
     // bridge) → on-device field parse (labels + reading order preserved) + recognized lines
     // for tap-to-fill. Resolves { mode, fields, lines, source } | { error }.
@@ -7336,7 +8092,7 @@
     var ev = lead && lead.supporting && lead.supporting.length ? lead.supporting.slice(0, 8).map(maikEsc).join(", ") : "—";
     var tx = "—";
     if (t && t.default) tx = "[" + maikEsc(t.default.tier || "?") + "] " + maikEsc(t.default.line || "") + (t.default.drugRefs && t.default.drugRefs.length ? " · " + t.default.drugRefs.map(maikEsc).join(", ") : "");
-    var ov = (t && t.overlayApplied && t.overlay) ? '<div class="maik-kv"><span>Hospital overlay</span><b>' + maikEsc(t.overlay.hospitalId) + " (shown separately — does not replace default)</b></div>" : "";
+    var ov = (t && t.overlayApplied && t.overlay) ? '<div class="maik-kv"><span>Hospital overlay</span><b>' + maikEsc(t.overlay.hospitalId) + " (shown separately: does not replace default)</b></div>" : "";
     return '<div class="maik-det">' +
       '<div class="maik-sec-h maik-det-h">' + rIco("brain") + ' StewardMD Clinical Assessment <span class="maik-tag">Deterministic</span></div>' +
       '<div class="maik-kv"><span>Primary diagnosis</span><b>' + (lead ? maikEsc(lead.name) : "—") + "</b></div>" +
@@ -7365,7 +8121,7 @@
       closeList(); html.push('<p class="maik-c-p">' + maikEsc(ln) + "</p>");
     });
     closeList();
-    var cites = (citations && citations.length) ? '<div class="maik-cite">Sources: ' + maikEsc(citations.join("; ")) + "</div>" : "";
+    var cites = (citations && citations.length) ? '<div class="maik-cite">References: ' + maikEsc(citations.join("; ")) + "</div>" : "";
     return '<div class="maik-c-body">' + html.join("") + cites + "</div>";
   }
   function maikCSS() {
@@ -7389,6 +8145,8 @@
       ".maik-c-p{font:500 12.5px/1.55 var(--sans);color:var(--ink,#14202b);margin:4px 0}" +
       ".maik-cite{font:600 11px var(--sans);color:var(--slate,#64748b);margin-top:8px;border-top:1px solid rgba(100,116,139,0.18);padding-top:6px}" +
       ".maik-warn{font:700 11.5px var(--sans);color:#b45309;background:#fef3c7;border-radius:8px;padding:8px 10px;margin-top:10px}" +
+      ".maik-verify{margin-top:8px;font:500 12px/1.45 var(--sans,system-ui);color:#92400e;background:#fef3c7;border:1px solid #fde68a;border-radius:9px;padding:8px 11px}" +
+      "body.dark .maik-verify,body.v3-dark .maik-verify{color:#fcd34d;background:rgba(146,64,14,.18);border-color:rgba(252,211,77,.25)}" +
       ".maik-note{font:500 12.5px var(--sans);color:var(--slate,#64748b);padding:4px 0}";
     document.head.appendChild(s);
   }
@@ -7401,9 +8159,20 @@
       'style="background:var(--teal,#0e6e63);color:#fff;border:none;border-radius:8px;padding:8px 14px;font:700 12.5px var(--sans);cursor:pointer">Upgrade to Pro</button></div></div>';
   }
   function maikCompose(pkg, r) {
-    var body = (r && r.text) ? maikCommentaryHTML(r.text, r.citations)
+    var fcOn = true;
+    try { fcOn = localStorage.getItem("smd_maik_freecheck") !== "0"; } catch (e) {}
+    var fcItems = (fcOn && r && Array.isArray(r.unsupported) && r.unsupported.length)
+      ? r.unsupported.map(function (x) { return String(x == null ? "" : x).trim(); }).filter(Boolean)
+      : [];
+    var fcShown = fcItems.length > 8 ? fcItems.slice(0, 8).join(", ") + " (+" + (fcItems.length - 8) + " more)" : fcItems.join(", ");
+    var fcHTML = fcShown ? '<div class="maik-verify maik-freecheck" role="note">Not found in the cited references: ' + maikEsc(fcShown) + '. Check before use.</div>' : "";
+    var tierOn = true;
+    try { tierOn = localStorage.getItem("smd_maik_aitiers") !== "0"; } catch (e) {}
+    var tierNote = (tierOn && r && (r.tierNote || (r.tierInfo && r.tierInfo.note))) ? String(r.tierNote || r.tierInfo.note).trim() : "";
+    var tierNoteHTML = tierNote ? '<div class="maik-note maik-tiernote" role="note" style="font-size:12px;opacity:.8;margin-top:6px">' + maikEsc(tierNote) + '</div>' : "";
+    var body = (r && r.text) ? (maikCommentaryHTML(r.text, r.citations) + tierNoteHTML + fcHTML)
       : (r && r.needsPro) ? maikUpgradeHTML(r)
-      : '<div class="maik-note">' + ((r && r.error === "ai-off") ? "MaiK is off — enable AI in Settings." : "MaiK unavailable — the StewardMD assessment above stands. (" + maikEsc((r && r.error) || "no response") + ")") + "</div>";
+      : '<div class="maik-note">' + ((r && r.error === "ai-off") ? "MaiK is off: enable AI in Settings." : "MaiK unavailable: the StewardMD assessment above stands. (" + maikEsc((r && r.error) || "no response") + ")") + "</div>";
     return maikAssessmentHTML(pkg) + maikDivider() + maikHeaderHTML() + body + maikDisclaimerHTML();
   }
   // Safe Markdown → HTML for MaiK answers (headings, bold/italic, bullet + numbered
@@ -7450,7 +8219,7 @@
       // numbered sources footer. NUMERIC-only so real bracketed prose is never touched; degrades to
       // nothing when the model emits no markers.
       t = t.replace(/\[(\d{1,2}(?:\s*,\s*\d{1,2})*)\]/g, function (_, ns) {
-        return ns.split(/\s*,\s*/).map(function (n) { return '<sup class="maik-cite" data-cite="' + n + '" title="Show source ' + n + '">' + n + "</sup>"; }).join("");
+        return ns.split(/\s*,\s*/).map(function (n) { return '<sup class="maik-cite" data-cite="' + n + '" title="Show reference ' + n + '">' + n + "</sup>"; }).join("");
       });
       return t;
     }
@@ -7469,12 +8238,21 @@
         i--; // for-loop increments
         var th = head.map(function (c) { return "<th>" + inline(c) + "</th>"; }).join("");
         var tb = rows.map(function (r) { return "<tr>" + head.map(function (_, ci) { return "<td>" + inline(r[ci] || "") + "</td>"; }).join("") + "</tr>"; }).join("");
-        html.push('<div class="maik-tblwrap"><table class="maik-tbl"><thead><tr>' + th + "</tr></thead><tbody>" + tb + "</tbody></table></div>");
+        html.push('<div class="maik-tblwrap" tabindex="0" role="region" aria-label="Scrollable table"><table class="maik-tbl"><thead><tr>' + th + "</tr></thead><tbody>" + tb + "</tbody></table></div>");
         continue;
       }
       if (/^\s*#{1,6}\s+/.test(ln)) { closeL(); html.push("<div class='maik-h'>" + inline(ln.replace(/^\s*#{1,6}\s+/, "")) + "</div>"); continue; }
       if ((m = ln.match(/^\s*(?:[-*•])\s+(.*)/))) { if (lt !== "ul") { closeL(); html.push("<ul>"); lt = "ul"; } html.push("<li>" + inline(m[1]) + "</li>"); continue; }
-      if ((m = ln.match(/^\s*\d+[.)]\s+(.*)/))) { if (lt !== "ol") { closeL(); html.push("<ol>"); lt = "ol"; } html.push("<li>" + inline(m[1]) + "</li>"); continue; }
+      if ((m = ln.match(/^\s*(\d+)[.)]\s+(.*)/))) {
+        if (lt !== "ol") {
+          closeL();
+          var olStart = parseInt(m[1], 10);
+          html.push(olStart !== 1 ? '<ol start="' + olStart + '">' : "<ol>");
+          lt = "ol";
+        }
+        html.push("<li>" + inline(m[2]) + "</li>");
+        continue;
+      }
       if (!ln.trim()) { closeL(); continue; }
       closeL(); html.push("<p>" + inline(ln) + "</p>");
     }
@@ -7627,10 +8405,8 @@
   function smdLiveSelect(id) {
     var findings = (typeof window.SMD_getFindings === "function") ? window.SMD_getFindings() : {};
     try {
-      if (window.SYNDROMES && window.SYNDROMES[id] && typeof window.SMD_restoreCase === "function") window.SMD_restoreCase(findings, id, {});
-      else if (typeof window.renderOutput === "function") window.renderOutput(findings, id);
+      if (window.SYNDROMES && window.SYNDROMES[id] && window.ABX_WIZARD && window.ABX_WIZARD.openCase) window.ABX_WIZARD.openCase(findings, id, false);
     } catch (e) {}
-    setTimeout(function () { var oa = document.getElementById("outputArea"); if (oa && oa.innerHTML.trim()) oa.scrollIntoView({ behavior: "smooth", block: "start" }); }, 150);
   }
   var _liveWired = false, _liveDeb = null;
   function smdEnsureLivePanel() {
@@ -7659,7 +8435,7 @@
       '.sl-gate{display:inline-block;font:800 11px var(--sans);text-transform:uppercase;letter-spacing:.04em;border-radius:999px;padding:3px 10px;margin:8px 0 2px;background:var(--teal-soft,#e3f1ee);color:var(--teal,#0e6e63)}.sl-gate.ab{background:var(--red-bg,#fbe7e9);color:var(--red,#ab1c2c)}' +
       '.sl-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:8px}@media (max-width:560px){.sl-cols{grid-template-columns:minmax(0,1fr)}}' +
       '.sl-col-h{font:800 11px var(--sans);text-transform:uppercase;letter-spacing:.04em;color:var(--slate,#2d4356);margin:0 0 6px}.sl-col-h span{color:var(--slate-soft,#5a7184)}' +
-      '.sl-card{border:1px solid var(--line,#d7dee3);border-radius:10px;margin-bottom:7px;overflow:hidden;background:var(--paper,#f6f7f5)}.sl-card.inf{border-left:3px solid var(--red,#ab1c2c)}.sl-card.ni{border-left:3px solid var(--green,#1c7a4a)}' +
+      '.sl-card{border:1px solid var(--line,#d7dee3);border-radius:10px;margin-bottom:7px;overflow:hidden;background:var(--paper,#f6f7f5)}' +
       '.sl-head{display:flex;align-items:center;gap:8px;width:100%;background:none;border:none;cursor:pointer;padding:9px 10px;text-align:left;color:var(--ink,#14202b)}' +
       '.sl-rank{flex:0 0 auto;width:20px;height:20px;border-radius:50%;font:800 11px var(--sans);display:flex;align-items:center;justify-content:center;color:#fff}.sl-rank.inf{background:var(--red,#ab1c2c)}.sl-rank.ni{background:var(--green,#1c7a4a)}' +
       '.sl-nm{flex:1;min-width:0;font:700 13px var(--sans)}.sl-met{font:700 9px var(--sans);background:var(--teal-soft,#e3f1ee);color:var(--teal,#0e6e63);border-radius:5px;padding:1px 5px}' +
@@ -7839,7 +8615,7 @@
     (DDX_NI || []).forEach(function (d) {
       if (!d || !d.id || byId[d.id]) return;
       var syn = { id: d.id, name: d.name || d.id, system: d.system || "", nonInfective: true,
-        antibioticRelevant: false, decision: { status: "green", label: "Non-infective diagnosis — management" },
+        antibioticRelevant: false, decision: { status: "green", label: "Non-infective diagnosis: management" },
         find: d.find || {}, reason: d.reason || "", red: d.red || [], inv: d.inv || [] };
       reg.push(syn); byId[d.id] = syn;
     });
@@ -7868,12 +8644,12 @@
       '</div>' +
       (syn.reason ? '<div class="card"><div class="simple-section-label">Why this</div><p>' + esc(syn.reason) + '</p></div>' : '') +
       (tx ? '<div class="card"><div class="simple-section-label">' + rIco("pills") + ' Management / Treatment</div><ol>' + tx.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ol></div>'
-          : '<div class="card"><div class="simple-section-label">Management</div><p>Specialist-guided, non-antibiotic management — see the investigations, red flags and Harrison reference below and consult full guidelines.</p></div>') +
+          : '<div class="card"><div class="simple-section-label">Management</div><p>Specialist-guided, non-antibiotic management: see the investigations, red flags and Harrison reference below and consult full guidelines.</p></div>') +
       (function () { var b = scoreChipsBlock(syn); return b ? '<div class="card">' + b + '</div>' : ''; })() +
       (ix && ix.length ? '<div class="card"><div class="simple-section-label">Key investigations</div>' + li(ix, 8) + '</div>' : '') +
       (syn.red && syn.red.length ? '<div class="card"><div class="simple-section-label">Red flags</div>' + li(syn.red, 8) + '</div>' : '') +
       (harrisonRef(syn.id, { expanded: true }) ? '<div class="card">' + harrisonRef(syn.id, { expanded: true }) + '</div>' : '') +
-      '<div class="qa-pregnancy-note" style="margin-top:10px">' + rIco("warn") + ' Decision-support only — non-infective management aligned to standard guidelines / Harrison 22e. Verify before acting.</div>';
+      '<div class="qa-pregnancy-note" style="margin-top:10px">' + rIco("warn") + ' Decision-support only: non-infective management aligned to standard guidelines / Harrison 22e. Verify before acting.</div>';
   }
   function installMainEngineExpansion() {
     if (window.__smdEngineExpanded) return;
@@ -7907,7 +8683,7 @@
     window.renderOutput = function (e, i, a) {
       var ret, isNI = false;
       try {
-        if (i && NI.byId[i]) { isNI = true; renderNIPage(e, NI.byId[i]); }
+        if (i && NI.byId[i]) { isNI = true; var _ni = NI.byId[i]; if (!kbWhen([_ni.id], function () { try { renderNIPage(e, _ni); smdEnhanceOutput(); } catch (_) {} })) return ret; }
         else { ret = origRender(e, i, a); }
       } catch (_) { try { ret = origRender(e, i, a); } catch (__) {} }
       // gold88: turn the long results page into collapsible accordions + move the
@@ -7941,7 +8717,7 @@
       '<div style="font:600 10.5px var(--sans,system-ui);color:var(--slate-soft,#5a7184);margin-bottom:8px">AI-assisted clinical commentary</div>' +
       kv.map(function (r) { return '<div style="display:flex;justify-content:space-between;gap:10px;font:500 11.5px/1.6 var(--sans,system-ui);border-top:1px solid rgba(100,116,139,0.14);padding:3px 0"><span style="color:var(--slate-soft,#5a7184)">' + r[0] + '</span><b style="color:var(--ink,#14202b)">' + r[1] + '</b></div>'; }).join("") +
       '<div style="font:500 11px/1.55 var(--sans,system-ui);color:var(--slate-soft,#5a7184);margin-top:8px;border-top:1px solid rgba(100,116,139,0.14);padding-top:8px">' +
-        '<b style="color:var(--ink,#14202b)">About MaiK</b> — MaiK (Medical AI Knowledge) is StewardMD’s clinician-assistive AI. It provides evidence-supported clinical explanations and educational insights while StewardMD’s deterministic clinical reasoning engine remains the primary diagnostic authority. AI output is advisory and always requires clinician verification.' +
+        '<b style="color:var(--ink,#14202b)">About MaiK</b>: MaiK (Medical AI Knowledge) is StewardMD’s clinician-assistive AI. It provides evidence-supported clinical explanations and educational insights while StewardMD’s deterministic clinical reasoning engine remains the primary diagnostic authority. AI output is advisory and always requires clinician verification.' +
       '</div></div>';
   }
   function smdSettingsInject() {
@@ -7951,8 +8727,8 @@
     var st = smdLabsState();
     var rows = [
       ["reason", "Reasoning v2", "Live differential + progressive findings in the workflow"],
-      ["expanded", "📚 Expanded Harrison KB", "+268 reference diseases as candidates (auto-derived — review)"],
-      ["ai", "✨ MaiK — Medical AI Knowledge", "Advisory commentary + ICU Vision"],
+      ["expanded", "📚 Expanded Harrison KB", "+268 reference diseases as candidates (auto-derived: review)"],
+      ["ai", "✨ MaiK: Medical AI Knowledge", "Advisory commentary + ICU Vision"],
       ["ghis", "🏥 GHIS Ward Sync", "Live inpatient labs + radiology"]
     ];
     var w = document.createElement("div"); w.setAttribute("data-smd-labs", "1");
@@ -8119,7 +8895,7 @@
       if (/duration/.test(t)) return smdTxt(card.querySelector(".duration-value"));
       if (/coverage/.test(t)) { var c = card.querySelectorAll(".coverage-row, .cov-row, li").length; return c ? (c + " item" + (c > 1 ? "s" : "")) : ""; }
       if (/investigation/.test(t)) { var iv = card.querySelectorAll("li").length; return iv ? (iv + " investigation" + (iv > 1 ? "s" : "")) : ""; }
-      if (/reference|evidence/.test(t)) { var rf = card.querySelectorAll(".ev-source, .ref-item, li").length; return rf ? (rf + " source" + (rf > 1 ? "s" : "")) : ""; }
+      if (/reference|evidence/.test(t)) { var rf = card.querySelectorAll(".ev-source, .ref-item, li").length; return rf ? (rf + " reference" + (rf > 1 ? "s" : "")) : ""; }
       if (/stewardship/.test(t)) return "Stewardship rationale";
       if (/mdr risk/.test(t)) return smdTxt(card.querySelector(".tox-pill, .mdr-pill, .pill"));
       if (/interaction/.test(t)) { var di = card.querySelectorAll(".ddi-row, li").length; return di ? (di + " interaction" + (di > 1 ? "s" : "")) : ""; }
@@ -8283,7 +9059,7 @@
       crcl = Math.max(0, Math.round(crcl));
       if (crcl >= 50) return null;
       var tier = crcl < 15 ? "kidney failure / ESRD" : crcl < 30 ? "severe impairment" : "moderate impairment";
-      return { crcl: crcl, tier: tier, text: "CrCl ≈ " + crcl + " mL/min (" + tier + ") — renal dose adjustment applies; see the per-drug renal-adjust notes below." };
+      return { crcl: crcl, tier: tier, text: "CrCl ≈ " + crcl + " mL/min (" + tier + "): renal dose adjustment applies; see the per-drug renal-adjust notes below." };
     } catch (e) { return null; }
   }
 
@@ -8297,7 +9073,7 @@
         var d = ref[k];
         if (d && d.hepatic && !/^\s*no adjustment/i.test(d.hepatic)) perDrug.push({ label: d.label || k, text: d.hepatic });
       });
-      return { text: "Hepatic impairment flagged — review hepatic dosing for the recommended agents.", perDrug: perDrug };
+      return { text: "Hepatic impairment flagged: review hepatic dosing for the recommended agents.", perDrug: perDrug };
     } catch (e) { return null; }
   }
 
@@ -8312,7 +9088,7 @@
       if (!hit) return null;
       var label = QT_PROLONGERS[hit];
       return { drug: hit, label: label,
-        text: label + " prolongs the QT interval. In an elderly/cardiac patient: obtain a baseline ECG (QTc), check and replete K⁺/Mg²⁺, and prefer a non-QT-prolonging agent appropriate to the indication — e.g. doxycycline (atypical/CAP cover), amoxicillin-clavulanate, or a beta-lactam. Advisory — does not override the recommendation." };
+        text: label + " prolongs the QT interval. In an elderly/cardiac patient: obtain a baseline ECG (QTc), check and replete K⁺/Mg²⁺, and prefer a non-QT-prolonging agent appropriate to the indication; e.g. doxycycline (atypical/CAP cover), amoxicillin-clavulanate, or a beta-lactam. Advisory: does not override the recommendation." };
     } catch (e) { return null; }
   }
 
@@ -8336,7 +9112,7 @@
       ".smd-safety-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:10px;margin:0 0 12px;padding:12px;border:1px solid var(--line,#e2e8f0);border-radius:12px;background:var(--paper,#f6f7f5)}" +
       ".smd-safety-inputs label{display:flex;flex-direction:column;gap:4px;font:700 10px var(--sans,system-ui);color:var(--slate-soft,#64748b);text-transform:uppercase;letter-spacing:.05em}" +
       ".smd-safety-inputs input[type=number],.smd-safety-inputs select{width:100%;box-sizing:border-box;padding:8px 9px;border:1px solid var(--line,#d7dee3);border-radius:9px;background:var(--panel,#fff);color:var(--ink,#14202b);font:600 13.5px var(--sans,system-ui);transition:border-color .15s,box-shadow .15s}" +
-      ".smd-safety-inputs input[type=number]:focus,.smd-safety-inputs select:focus{outline:none;border-color:#d97706;box-shadow:0 0 0 3px rgba(217,119,6,.16)}" +
+      ".smd-safety-inputs input[type=number]:focus,.smd-safety-inputs select:focus{outline:none;border-color:color-mix(in srgb,var(--ink,#14202b) 32%,var(--line,#d7dee3));box-shadow:none}" +
       ".smd-safety-inputs label.chk{grid-column:1/-1;position:relative;flex-direction:row;align-items:center;gap:10px;text-transform:none;letter-spacing:0;background:var(--panel,#fff);border:1px solid var(--line,#e2e8f0);border-radius:999px;padding:7px 14px 7px 7px;cursor:pointer;transition:border-color .15s,background .15s}" +
       ".smd-safety-inputs label.chk:has(input:checked){border-color:#d97706;background:#fffbeb}" +
       ".smd-safety-inputs label.chk input{position:absolute;opacity:0;width:1px;height:1px;margin:0}" +
@@ -8394,7 +9170,7 @@
     cefta_avi:    { standard: "2.5 g IV q8h",     bands: { "Moderate impairment": "1.25 g IV q8h", "Severe impairment": "0.94 g IV q12h", "Kidney failure / ESRD": "0.94 g IV q48h (dose after HD)" } },
     cefiderocol:  { standard: "2 g IV q8h",       bands: { "Moderate impairment": "1.5 g IV q8h", "Severe impairment": "1 g IV q8h", "Kidney failure / ESRD": "0.75 g IV q12h (dose after HD)" } },
     aztreonam:    { standard: "1-2 g IV q8h",     bands: { "Severe impairment": "50% of usual dose", "Kidney failure / ESRD": "25% of usual dose" } },
-    doripenem:    { standard: "500 mg IV q8h",    bands: { "Moderate impairment": "250 mg IV q8h", "Severe impairment": "250 mg IV q12h", "Kidney failure / ESRD": "limited data — 250 mg IV q12h" } },
+    doripenem:    { standard: "500 mg IV q8h",    bands: { "Moderate impairment": "250 mg IV q8h", "Severe impairment": "250 mg IV q12h", "Kidney failure / ESRD": "limited data: 250 mg IV q12h" } },
     imipenem:     { standard: "500 mg IV q6h",    bands: { "Moderate impairment": "500 mg IV q8h", "Severe impairment": "250-500 mg IV q12h", "Kidney failure / ESRD": "250 mg IV q12h + HD (seizure risk)" } },
     ertapenem:    { standard: "1 g IV once daily", bands: { "Severe impairment": "500 mg IV once daily", "Kidney failure / ESRD": "500 mg IV once daily (supplement after HD)" } },
     ampicillin:   { standard: "1-2 g IV q6h",     bands: { "Severe impairment": "1-2 g IV q8-12h", "Kidney failure / ESRD": "1-2 g IV q12h" } },
@@ -8451,12 +9227,12 @@
   // recommended; otherwise reassure. Escalates when the patient is elderly/cardiac.
   function smdCardioLine(eff, drugs) {
     var qt = (drugs || []).filter(function (k) { return QT_PROLONGERS[k]; });
-    if (!qt.length) return { ok: true, text: "No QT-prolonging agent in this regimen — no additional QT precaution needed." };
+    if (!qt.length) return { ok: true, text: "No QT-prolonging agent in this regimen: no additional QT precaution needed." };
     var age = smdSafetyNum(eff.age), risk = (age !== null && age >= 65) || !!eff.knownCAD || !!eff.knownHeartFailure || !!eff.atrialFibHx;
     var name = QT_PROLONGERS[qt[0]];
-    var head = risk ? (name + " prolongs the QT interval — HIGHER RISK in this elderly/cardiac patient.")
-                    : (name + " prolongs the QT interval — caution if the patient is elderly or has cardiac disease/low K⁺/Mg²⁺.");
-    return { ok: false, text: head + " Obtain a baseline ECG (QTc), check and replete K⁺/Mg²⁺, and prefer a non-QT-prolonging agent appropriate to the indication — e.g. doxycycline (atypical/CAP cover), amoxicillin-clavulanate, or a beta-lactam. Advisory — does not override the recommendation." };
+    var head = risk ? (name + " prolongs the QT interval: HIGHER RISK in this elderly/cardiac patient.")
+                    : (name + " prolongs the QT interval: caution if the patient is elderly or has cardiac disease/low K⁺/Mg²⁺.");
+    return { ok: false, text: head + " Obtain a baseline ECG (QTc), check and replete K⁺/Mg²⁺, and prefer a non-QT-prolonging agent appropriate to the indication: e.g. doxycycline (atypical/CAP cover), amoxicillin-clavulanate, or a beta-lactam. Advisory: does not override the recommendation." };
   }
   // recompute + re-render the sections (inputs keep focus) from the effective patient.
   function smdSafetyRecalc() {
@@ -8470,20 +9246,20 @@
       if (crcl === null) renalHead = "enter age, weight & creatinine above for the patient's CrCl. Per-drug adjustment:";
       else {
         var tier = crcl < 15 ? "kidney failure / ESRD" : crcl < 30 ? "severe impairment" : crcl < 50 ? "moderate impairment" : "normal / mild";
-        renalHead = esc("CrCl ≈ " + crcl + " mL/min (" + tier + ") — " + (crcl < 50 ? "renal dose reduction applies." : "no renal dose reduction needed.") + " Per-drug:");
+        renalHead = esc("CrCl ≈ " + crcl + " mL/min (" + tier + "): " + (crcl < 50 ? "renal dose reduction applies." : "no renal dose reduction needed.") + " Per-drug:");
       }
       html += '<div class="smd-safety-row"><span class="smd-safety-ic">' + rIco("kidney") + '</span><div><b>Renal</b> ' + renalHead;
       if (rx.length) html += '<ul class="smd-safety-ul">' + rx.map(function (d) {
         var dose = (crcl !== null) ? smdRenalDoseFor(d.key, d.label, crcl) : null;
         var body;
-        if (dose && dose.dose) body = '<b>' + esc(dose.dose) + '</b>' + (dose.note ? " — " + esc(dose.note) : "") + (dose.draft ? ' <span class="smd-safety-draft">draft · verify locally</span>' : "");
-        else if (dose && dose.noChange) body = "usual dose — no reduction at this CrCl" + (dose.draft ? ' <span class="smd-safety-draft">draft · verify locally</span>' : "");
+        if (dose && dose.dose) body = '<b>' + esc(dose.dose) + '</b>' + (dose.note ? ": " + esc(dose.note) : "") + (dose.draft ? ' <span class="smd-safety-draft">draft · verify locally</span>' : "");
+        else if (dose && dose.noChange) body = "usual dose: no reduction at this CrCl" + (dose.draft ? ' <span class="smd-safety-draft">draft · verify locally</span>' : "");
         else body = esc(d.renal || "see product label");
         return '<li><b>' + esc(d.label) + ':</b> ' + body + '</li>';
       }).join("") + '</ul>';
       html += '</div></div>';
       // Hepatic: per-drug guidance (always); flag impairment when entered.
-      var hepHead = hep ? esc(hep.text) : "Hepatic dosing — review if hepatic impairment; per-drug guidance:";
+      var hepHead = hep ? esc(hep.text) : "Hepatic dosing: review if hepatic impairment; per-drug guidance:";
       html += '<div class="smd-safety-row"><span class="smd-safety-ic">🟠</span><div><b>Hepatic</b> ' + hepHead;
       if (rx.length) html += '<ul class="smd-safety-ul">' + rx.map(function (d) { return '<li><b>' + esc(d.label) + ':</b> ' + esc(d.hepatic || "see product label") + '</li>'; }).join("") + '</ul>';
       html += '</div></div>';
@@ -8491,7 +9267,7 @@
       html += '<div class="smd-safety-row"><span class="smd-safety-ic">' + rIco(card.ok ? "check" : "heart") + '</span><div><b>Cardiac (QT)</b> ' + esc(card.text) + '</div></div>';
       // Alternatives: the syndrome's other regimens.
       if (alts.length) html += '<div class="smd-safety-row"><span class="smd-safety-ic">🔁</span><div><b>Alternatives</b><ul class="smd-safety-ul">' +
-        alts.map(function (a) { return '<li><b>' + esc(a.drug) + '</b>' + (a.dose ? " — " + esc(a.dose) : "") + (a.duration ? " · " + esc(a.duration) : "") + (a.coverage ? '<br><span class="smd-safety-sub">' + esc(a.coverage) + '</span>' : "") + '</li>'; }).join("") + '</ul></div></div>';
+        alts.map(function (a) { return '<li><b>' + esc(a.drug) + '</b>' + (a.dose ? ": " + esc(a.dose) : "") + (a.duration ? " · " + esc(a.duration) : "") + (a.coverage ? '<br><span class="smd-safety-sub">' + esc(a.coverage) + '</span>' : "") + '</li>'; }).join("") + '</ul></div></div>';
       lines.innerHTML = html;
     } catch (e) { /* never break the page */ }
   }
@@ -8624,9 +9400,14 @@
   function smdTbLoad() {
     if (_tbData) return Promise.resolve(_tbData);
     if (_tbLoad) return _tbLoad;
+    function tbFetch(url) {
+      return (window.SMD_CONTENT && SMD_CONTENT.fetchJSON)
+        ? SMD_CONTENT.fetchJSON(url)
+        : fetch(url).then(function (r) { return r.json(); });
+    }
     _tbLoad = Promise.all([
-      fetch("/kb/treatments/tb_dr_regimens.json").then(function (r) { return r.json(); }),
-      fetch("/kb/treatments/tb_drugs.json").then(function (r) { return r.json(); })
+      tbFetch("/kb/treatments/tb_dr_regimens.json"),
+      tbFetch("/kb/treatments/tb_drugs.json")
     ]).then(function (a) { _tbData = { reg: a[0], drugs: a[1] }; return _tbData; }).catch(function () { _tbLoad = null; return null; });
     return _tbLoad;
   }
@@ -8655,7 +9436,7 @@
     var age = smdTbNum(p.age), qtc = smdTbNum(p.qtcF), hb = smdTbNum(p.hb), plt = smdTbNum(p.platelets), anc = smdTbNum(p.anc), crX = smdTbNum(p.creatinineXULN), neu = smdTbNum(p.neuropathyGrade);
     var severeEP = /cns|spinal|skeletal|bone|disseminat|miliary/i.test(String(p.site || ""));
     if (reg.id === "bpalm") {
-      if (age !== null && age < 14) return "Age < 14 years — BPaLM not indicated";
+      if (age !== null && age < 14) return "Age < 14 years: BPaLM not indicated";
       if (p.bdqResistance || p.lzdResistance || p.paResistance) return "Documented resistance to bedaquiline / linezolid / pretomanid";
       if (p.liverDysfunction) return "Significant liver dysfunction (AST/ALT > 3×ULN or bilirubin > 2×ULN)";
       if (severeEP) return "Severe extrapulmonary TB (CNS / spinal-skeletal / disseminated / miliary)";
@@ -8721,7 +9502,7 @@
     if (document.getElementById("smd-tb-css")) return;
     var st = document.createElement("style"); st.id = "smd-tb-css";
     st.textContent =
-      ".smd-tb-card{margin:0 0 14px;padding:14px 16px;border:1px solid var(--line,#e2e8f0);border-left:4px solid var(--teal,#0e6e63);border-radius:12px;background:var(--panel,#fff)}" +
+      ".smd-tb-card{margin:0 0 14px;padding:14px 16px;border:1px solid var(--line,#e2e8f0);border-radius:12px;background:var(--panel,#fff)}" +
       ".smd-tb-h{font:800 14px var(--sans,system-ui);color:var(--teal,#0e6e63);margin:0 0 3px}" +
       ".smd-tb-policy{font:600 10.5px var(--sans,system-ui);color:var(--slate-soft,#64748b);text-transform:uppercase;letter-spacing:.03em;margin:0 0 10px}" +
       ".smd-tb-inputs{display:flex;flex-wrap:wrap;gap:9px 12px;margin:0 0 10px;padding:0 0 11px;border-bottom:1px dashed var(--line,#e2e8f0)}" +
@@ -8731,7 +9512,7 @@
       ".smd-tb-state{display:inline-block;font:800 11px var(--sans,system-ui);text-transform:uppercase;letter-spacing:.03em;padding:3px 9px;border-radius:999px;margin:0 0 9px}" +
       ".smd-tb-state.ok{background:#e3f1ee;color:#0e6e63}.smd-tb-state.dr{background:#fef3c7;color:#b45309}.smd-tb-state.pend{background:#e2e8f0;color:#475569}" +
       ".smd-tb-reg{border:1px solid var(--line,#e2e8f0);border-radius:10px;padding:10px 12px;margin:0 0 8px}" +
-      ".smd-tb-reg.elig{border-left:3px solid #0e6e63}.smd-tb-reg.excl{border-left:3px solid #cbd5e1;opacity:.9}" +
+      ".smd-tb-reg.excl{opacity:.9}" +
       ".smd-tb-reg h4{font:800 13px var(--sans,system-ui);color:var(--ink,#14202b);margin:0 0 4px}" +
       ".smd-tb-why{font:500 12px/1.5 var(--sans,system-ui);color:var(--slate-soft,#64748b)}.smd-tb-why b{color:var(--ink,#14202b)}" +
       ".smd-tb-excl-why{color:#b45309}" +
@@ -8781,7 +9562,7 @@
     if (reg.interactions) rows.push(["Interactions", reg.interactions.join("; ")]);
     if (reg.aeWatchlist) rows.push(["Adverse-effect watchlist", reg.aeWatchlist.join("; ")]);
     if (reg.escalation) rows.push(["Escalation", reg.escalation]);
-    if (reg.source) rows.push(["Source", reg.source]);
+    if (reg.source) rows.push(["Reference", reg.source]);
     return '<details class="smd-tb-det"><summary>Show details</summary><ul>' + rows.map(function (r) { return '<li><b>' + esc(r[0]) + ':</b> ' + esc(r[1]) + '</li>'; }).join("") + '</ul></details>';
   }
   function smdTbRecalc() {
@@ -8818,11 +9599,11 @@
       var gd = SMD_TB.guidelines();
       if (gd.length) {
         html += '<div class="smd-tb-sec"><b>📖 Guideline reference</b><ul class="smd-tb-det" style="margin:5px 0 0;padding-left:18px">' +
-          gd.map(function (g) { return '<li class="smd-tb-src"><b>' + esc(g.title) + '</b> — ' + esc(g.body) + ' (' + esc(g.version) + (g.jurisdiction && g.jurisdiction !== "—" ? ", " + esc(g.jurisdiction) : "") + ')<br>' + esc(g.keySections || "") + '</li>'; }).join("") + '</ul></div>';
+          gd.map(function (g) { return '<li class="smd-tb-src"><b>' + esc(g.title) + '</b>: ' + esc(g.body) + ' (' + esc(g.version) + (g.jurisdiction && g.jurisdiction !== "—" ? ", " + esc(g.jurisdiction) : "") + ')<br>' + esc(g.keySections || "") + '</li>'; }).join("") + '</ul></div>';
       }
       // sources
       var srcs = SMD_TB.data().reg;
-      html += '<div class="smd-tb-sec"><b>Sources</b><div class="smd-tb-src">' + esc(srcs.primarySource.label) + (srcs.referenceSources ? " · " + srcs.referenceSources.map(function (s) { return s.label; }).join(" · ") : "") + '</div></div>';
+      html += '<div class="smd-tb-sec"><b>References</b><div class="smd-tb-src">' + esc(srcs.primarySource.label) + (srcs.referenceSources ? " · " + srcs.referenceSources.map(function (s) { return s.label; }).join(" · ") : "") + '</div></div>';
       lines.innerHTML = html;
     } catch (e) { /* never break the page */ }
   }
@@ -8853,7 +9634,7 @@
     } catch (_) {}
     var html = '<div id="smdTbCard" class="smd-tb-card">' +
       '<div class="smd-tb-h">' + rIco("lungs") + ' Tuberculosis treatment pathway</div>' +
-      '<div class="smd-tb-policy">NTEP India (primary) · WHO reference · advisory — clinician verifies</div>' +
+      '<div class="smd-tb-policy">NTEP India (primary) · WHO reference · advisory: clinician verifies</div>' +
       smdTbInputsHTML(e) +
       '<div id="smdTbLines"></div></div>';
     // Prefer slotting the workspace into the alternative-regimens location (right before the hidden
@@ -8881,21 +9662,21 @@
   // + tb_drugs.json (NTEP Nov-2024). Reversible: localStorage smd_asp_tb=0.
   function smdAspTbOn() { try { var v = localStorage.getItem("smd_asp_tb"); return v === null ? true : v === "1"; } catch (e) { return true; } }
   var SMD_ASP_TB_DRUGS = {
-    pretomanid: { label: "Pretomanid (Pa)", aware: "Reserve", cls: "Anti-TB (nitroimidazole)", spectrum: "Drug-resistant M. tuberculosis — component of BPaLM/BPaL.", mech: ["Documented pretomanid resistance (uncommon)"], adverse: ["hepatotoxicity", "peripheral neuropathy", "myelosuppression (with linezolid)"], monitoring: "Baseline + periodic LFT, CBC; neuropathy check.", renal: "Limited data — caution.", hepatic: "Discontinue for significant hepatotoxicity.", preg: "Per NTEP eligibility.", lact: "Caution (not in lactation unless formula-feeding).", contra: ["Documented Pa resistance", "Age/paediatric restrictions per NTEP"], cost: "₹₹₹", india: "NTEP (programmatic, free)", note: "Only as part of BPaLM/BPaL (≥14 y) per WHO/NTEP §3.3." },
-    moxifloxacin: { label: "Moxifloxacin (Mfx)", aware: "Watch", cls: "Fluoroquinolone (DR-TB Group A)", spectrum: "TB — Group A fluoroquinolone; retained in BPaLM even if FQ-resistant.", mech: ["gyrA / gyrB mutations (fluoroquinolone resistance)"], adverse: ["QT prolongation", "tendinopathy", "dysglycaemia", "CNS effects"], monitoring: "Baseline + periodic ECG (QTcF); electrolytes.", renal: "No major adjustment.", hepatic: "Caution.", preg: "Per DR-TB regimen risk/benefit.", lact: "Caution.", contra: ["QT-prolongation risk"], cost: "₹", india: "NTEP (programmatic)", note: "BPaLM (full course) & longer regimen; additive QT with Bdq/Cfz — monitor QTcF. Space cation/Mg products by 2 h." },
-    clofazimine: { label: "Clofazimine (Cfz)", aware: "Watch", cls: "Riminophenazine (DR-TB Group B)", spectrum: "DR-TB — shorter & longer oral regimens.", mech: [], adverse: ["skin/conjunctival pigmentation", "QT prolongation", "GI upset / ichthyosis"], monitoring: "Baseline + periodic ECG (QTcF).", renal: "No major adjustment.", hepatic: "Caution.", preg: "Per regimen risk/benefit.", lact: "Caution.", contra: ["Significant QT prolongation"], cost: "₹₹", india: "NTEP (programmatic)", note: "Component of the 9–11-mo shorter & 18–20-mo longer oral regimens; additive QT." },
-    cycloserine: { label: "Cycloserine / Terizidone (Cs)", aware: "Watch", cls: "DR-TB Group B", spectrum: "DR-TB — longer oral M/XDR regimen.", mech: [], adverse: ["psychiatric effects (depression, psychosis, suicidality)", "seizures"], monitoring: "Baseline + ongoing psychiatric/neurological assessment; give with pyridoxine.", renal: "Reduce in renal impairment (renally cleared).", hepatic: "No major adjustment.", preg: "Per regimen risk/benefit.", lact: "Caution.", contra: ["Active psychosis / seizure disorder (relative)", "Heavy alcohol use"], cost: "₹₹", india: "NTEP (programmatic)", note: "Longer oral regimen; monitor mental state; additive CNS toxicity with isoniazid/alcohol." },
-    delamanid: { label: "Delamanid (Dlm)", aware: "Reserve", cls: "Anti-TB (nitro-dihydro-imidazooxazole)", spectrum: "DR-TB — longer oral; paediatric alternative where Bdq restricted.", mech: [], adverse: ["QT prolongation"], monitoring: "Baseline + periodic ECG (QTcF); albumin, electrolytes.", renal: "Caution.", hepatic: "Caution.", preg: "Per regimen risk/benefit.", lact: "Caution.", contra: ["Significant QT prolongation", "Albumin < 2.8 g/dL (caution)"], cost: "₹₹₹", india: "NTEP (programmatic)", note: "Longer oral regimen; 100 mg BD (≥12 y), 50 mg BD (6–11 y); additive QT." },
-    ethionamide: { label: "Ethionamide / Prothionamide (Eto)", aware: "Watch", cls: "DR-TB Group C", spectrum: "DR-TB — alternative to linezolid in the shorter regimen; longer regimen.", mech: [], adverse: ["GI intolerance", "hypothyroidism", "hepatotoxicity"], monitoring: "Baseline + periodic LFT, TSH.", renal: "Caution.", hepatic: "Hepatotoxic — caution.", preg: "Avoid (teratogenic) — prefer the Lzd-containing shorter regimen in pregnancy.", lact: "Caution.", contra: ["Significant hepatic dysfunction"], cost: "₹", india: "NTEP (programmatic)", note: "Alternative to linezolid in the shorter regimen; monitor TSH (hypothyroidism)." }
+    pretomanid: { label: "Pretomanid (Pa)", aware: "Reserve", cls: "Anti-TB (nitroimidazole)", spectrum: "Drug-resistant M. tuberculosis: component of BPaLM/BPaL.", mech: ["Documented pretomanid resistance (uncommon)"], adverse: ["hepatotoxicity", "peripheral neuropathy", "myelosuppression (with linezolid)"], monitoring: "Baseline + periodic LFT, CBC; neuropathy check.", renal: "Limited data: caution.", hepatic: "Discontinue for significant hepatotoxicity.", preg: "Per NTEP eligibility.", lact: "Caution (not in lactation unless formula-feeding).", contra: ["Documented Pa resistance", "Age/paediatric restrictions per NTEP"], cost: "₹₹₹", india: "NTEP (programmatic, free)", note: "Only as part of BPaLM/BPaL (≥14 y) per WHO/NTEP §3.3." },
+    moxifloxacin: { label: "Moxifloxacin (Mfx)", aware: "Watch", cls: "Fluoroquinolone (DR-TB Group A)", spectrum: "TB: Group A fluoroquinolone; retained in BPaLM even if FQ-resistant.", mech: ["gyrA / gyrB mutations (fluoroquinolone resistance)"], adverse: ["QT prolongation", "tendinopathy", "dysglycaemia", "CNS effects"], monitoring: "Baseline + periodic ECG (QTcF); electrolytes.", renal: "No major adjustment.", hepatic: "Caution.", preg: "Per DR-TB regimen risk/benefit.", lact: "Caution.", contra: ["QT-prolongation risk"], cost: "₹", india: "NTEP (programmatic)", note: "BPaLM (full course) & longer regimen; additive QT with Bdq/Cfz: monitor QTcF. Space cation/Mg products by 2 h." },
+    clofazimine: { label: "Clofazimine (Cfz)", aware: "Watch", cls: "Riminophenazine (DR-TB Group B)", spectrum: "DR-TB: shorter & longer oral regimens.", mech: [], adverse: ["skin/conjunctival pigmentation", "QT prolongation", "GI upset / ichthyosis"], monitoring: "Baseline + periodic ECG (QTcF).", renal: "No major adjustment.", hepatic: "Caution.", preg: "Per regimen risk/benefit.", lact: "Caution.", contra: ["Significant QT prolongation"], cost: "₹₹", india: "NTEP (programmatic)", note: "Component of the 9–11-mo shorter & 18–20-mo longer oral regimens; additive QT." },
+    cycloserine: { label: "Cycloserine / Terizidone (Cs)", aware: "Watch", cls: "DR-TB Group B", spectrum: "DR-TB: longer oral M/XDR regimen.", mech: [], adverse: ["psychiatric effects (depression, psychosis, suicidality)", "seizures"], monitoring: "Baseline + ongoing psychiatric/neurological assessment; give with pyridoxine.", renal: "Reduce in renal impairment (renally cleared).", hepatic: "No major adjustment.", preg: "Per regimen risk/benefit.", lact: "Caution.", contra: ["Active psychosis / seizure disorder (relative)", "Heavy alcohol use"], cost: "₹₹", india: "NTEP (programmatic)", note: "Longer oral regimen; monitor mental state; additive CNS toxicity with isoniazid/alcohol." },
+    delamanid: { label: "Delamanid (Dlm)", aware: "Reserve", cls: "Anti-TB (nitro-dihydro-imidazooxazole)", spectrum: "DR-TB: longer oral; paediatric alternative where Bdq restricted.", mech: [], adverse: ["QT prolongation"], monitoring: "Baseline + periodic ECG (QTcF); albumin, electrolytes.", renal: "Caution.", hepatic: "Caution.", preg: "Per regimen risk/benefit.", lact: "Caution.", contra: ["Significant QT prolongation", "Albumin < 2.8 g/dL (caution)"], cost: "₹₹₹", india: "NTEP (programmatic)", note: "Longer oral regimen; 100 mg BD (≥12 y), 50 mg BD (6–11 y); additive QT." },
+    ethionamide: { label: "Ethionamide / Prothionamide (Eto)", aware: "Watch", cls: "DR-TB Group C", spectrum: "DR-TB: alternative to linezolid in the shorter regimen; longer regimen.", mech: [], adverse: ["GI intolerance", "hypothyroidism", "hepatotoxicity"], monitoring: "Baseline + periodic LFT, TSH.", renal: "Caution.", hepatic: "Hepatotoxic: caution.", preg: "Avoid (teratogenic): prefer the Lzd-containing shorter regimen in pregnancy.", lact: "Caution.", contra: ["Significant hepatic dysfunction"], cost: "₹", india: "NTEP (programmatic)", note: "Alternative to linezolid in the shorter regimen; monitor TSH (hypothyroidism)." }
   };
   var _aspTbRow = {
-    bpalm: { drugKey: "bedaquiline", regimen: "BPaLM — Bedaquiline + Pretomanid + Linezolid + Moxifloxacin", dose: "Bdq 400 mg OD ×2 wk → 200 mg 3×/wk; Pa 200 mg OD; Lzd 600 mg OD; Mfx 400 mg OD (+ pyridoxine)", route: "Oral (with food)", freq: "once daily (Bdq per schedule)", duration: "26 weeks (extendable to 39)", soR: "Strong — first choice (MDR/RR, ≥14 y)", evi: "NTEP §3.3 / WHO", src: "NTEP §3.3", rankLabel: "MDR/RR-TB · first choice", note: "First choice for MDR/RR-TB in persons ≥14 y, regardless of fluoroquinolone resistance or HIV. Baseline QTcF ≤450 ms (M)/≤470 ms (F). Not for age <14, Bdq/Lzd/Pa resistance, AST/ALT >3×ULN, or severe extrapulmonary TB (CNS/skeletal/disseminated). Full DST-driven selection in the Tuberculosis treatment pathway workspace." },
-    shorter: { drugKey: "levofloxacin", regimen: "9–11-mo shorter oral — Bedaquiline + Levofloxacin + Clofazimine + Linezolid + Pyrazinamide + Ethambutol + high-dose Isoniazid (± Ethionamide)", dose: "Weight-band per NTEP Tables 3.5–3.6", route: "Oral", freq: "daily (Bdq per schedule)", duration: "9–11 months", soR: "Strong (FQ-sensitive RR-TB)", evi: "NTEP §3.4 / WHO", src: "NTEP §3.4", rankLabel: "MDR/RR-TB · FQ-sensitive", note: "For RR-TB with fluoroquinolone susceptibility and no severe extrapulmonary / extensive disease. In ≥14 y BPaLM is preferred; the linezolid-containing version may be used in pregnancy with monitoring." },
-    longer: { drugKey: "bedaquiline", regimen: "18–20-mo longer oral (M/XDR) — Bedaquiline + Levofloxacin/Moxifloxacin + Linezolid + Clofazimine + Cycloserine (± Delamanid / Amikacin / Ethionamide / PAS / carbapenem + clavulanate per DST)", dose: "Individualised weight-band per NTEP Table 3.7 (Groups A/B/C)", route: "Oral (± injectable / carbapenem)", freq: "daily", duration: "18–20 months (Bdq ≥6 mo)", soR: "Strong (pre-XDR / XDR / severe)", evi: "NTEP §3.5 / WHO", src: "NTEP §3.5", rankLabel: "pre-XDR / XDR / severe TB", note: "For patients ineligible for BPaLM or the shorter regimen, pre-XDR/XDR, or severe extrapulmonary disease (CNS, disseminated/miliary, skeletal). Individualised per DST from Groups A/B/C — specialist / N-DR-TBC decision." },
-    hmono: { drugKey: "levofloxacin", regimen: "Isoniazid mono/poly-resistant (6 Lfx-R-E-Z) — Levofloxacin + Rifampicin + Ethambutol + Pyrazinamide", dose: "Weight-band per NTEP Table 3.8", route: "Oral", freq: "once daily", duration: "6 months (extend to 9 for extensive / extrapulmonary disease)", soR: "Strong (H-resistant, R-susceptible)", evi: "NTEP §3.6", src: "NTEP §3.6", rankLabel: "H-resistant · R-susceptible", note: "For isoniazid mono/poly-resistance with rifampicin SUSCEPTIBLE. If Lfx or Z cannot be used, substitute per NTEP Table 3.9." }
+    bpalm: { drugKey: "bedaquiline", regimen: "BPaLM: Bedaquiline + Pretomanid + Linezolid + Moxifloxacin", dose: "Bdq 400 mg OD ×2 wk → 200 mg 3×/wk; Pa 200 mg OD; Lzd 600 mg OD; Mfx 400 mg OD (+ pyridoxine)", route: "Oral (with food)", freq: "once daily (Bdq per schedule)", duration: "26 weeks (extendable to 39)", soR: "Strong: first choice (MDR/RR, ≥14 y)", evi: "NTEP §3.3 / WHO", src: "NTEP §3.3", rankLabel: "MDR/RR-TB · first choice", note: "First choice for MDR/RR-TB in persons ≥14 y, regardless of fluoroquinolone resistance or HIV. Baseline QTcF ≤450 ms (M)/≤470 ms (F). Not for age <14, Bdq/Lzd/Pa resistance, AST/ALT >3×ULN, or severe extrapulmonary TB (CNS/skeletal/disseminated). Full DST-driven selection in the Tuberculosis treatment pathway workspace." },
+    shorter: { drugKey: "levofloxacin", regimen: "9–11-mo shorter oral: Bedaquiline + Levofloxacin + Clofazimine + Linezolid + Pyrazinamide + Ethambutol + high-dose Isoniazid (± Ethionamide)", dose: "Weight-band per NTEP Tables 3.5–3.6", route: "Oral", freq: "daily (Bdq per schedule)", duration: "9–11 months", soR: "Strong (FQ-sensitive RR-TB)", evi: "NTEP §3.4 / WHO", src: "NTEP §3.4", rankLabel: "MDR/RR-TB · FQ-sensitive", note: "For RR-TB with fluoroquinolone susceptibility and no severe extrapulmonary / extensive disease. In ≥14 y BPaLM is preferred; the linezolid-containing version may be used in pregnancy with monitoring." },
+    longer: { drugKey: "bedaquiline", regimen: "18–20-mo longer oral (M/XDR): Bedaquiline + Levofloxacin/Moxifloxacin + Linezolid + Clofazimine + Cycloserine (± Delamanid / Amikacin / Ethionamide / PAS / carbapenem + clavulanate per DST)", dose: "Individualised weight-band per NTEP Table 3.7 (Groups A/B/C)", route: "Oral (± injectable / carbapenem)", freq: "daily", duration: "18–20 months (Bdq ≥6 mo)", soR: "Strong (pre-XDR / XDR / severe)", evi: "NTEP §3.5 / WHO", src: "NTEP §3.5", rankLabel: "pre-XDR / XDR / severe TB", note: "For patients ineligible for BPaLM or the shorter regimen, pre-XDR/XDR, or severe extrapulmonary disease (CNS, disseminated/miliary, skeletal). Individualised per DST from Groups A/B/C: specialist / N-DR-TBC decision." },
+    hmono: { drugKey: "levofloxacin", regimen: "Isoniazid mono/poly-resistant (6 Lfx-R-E-Z): Levofloxacin + Rifampicin + Ethambutol + Pyrazinamide", dose: "Weight-band per NTEP Table 3.8", route: "Oral", freq: "once daily", duration: "6 months (extend to 9 for extensive / extrapulmonary disease)", soR: "Strong (H-resistant, R-susceptible)", evi: "NTEP §3.6", src: "NTEP §3.6", rankLabel: "H-resistant · R-susceptible", note: "For isoniazid mono/poly-resistance with rifampicin SUSCEPTIBLE. If Lfx or Z cannot be used, substitute per NTEP Table 3.9." }
   };
-  function _aspCnsLonger() { var r = {}; for (var k in _aspTbRow.longer) r[k] = _aspTbRow.longer[k]; r.note = "CNS / severe extrapulmonary DR-TB uses the longer oral regimen — BPaLM and the 9–11-mo shorter regimen are NOT used in CNS TB. Prefer CNS-penetrating agents (linezolid, high-dose fluoroquinolone, cycloserine); avoid poorly-penetrating drugs. Continue adjunctive corticosteroids. Specialist / N-DR-TBC decision, individualised per DST."; r.rankLabel = "CNS DR-TB (longer oral)"; return r; }
-  function _aspDissLonger() { var r = {}; for (var k in _aspTbRow.longer) r[k] = _aspTbRow.longer[k]; r.note = "Disseminated / miliary DR-TB is severe extrapulmonary disease — BPaLM and the 9–11-mo shorter regimen are NOT used; use the longer oral regimen, individualised per DST (Groups A/B/C). Extend duration for CNS/skeletal involvement. Specialist / N-DR-TBC decision."; r.rankLabel = "severe/disseminated DR-TB (longer oral)"; return r; }
+  function _aspCnsLonger() { var r = {}; for (var k in _aspTbRow.longer) r[k] = _aspTbRow.longer[k]; r.note = "CNS / severe extrapulmonary DR-TB uses the longer oral regimen: BPaLM and the 9–11-mo shorter regimen are NOT used in CNS TB. Prefer CNS-penetrating agents (linezolid, high-dose fluoroquinolone, cycloserine); avoid poorly-penetrating drugs. Continue adjunctive corticosteroids. Specialist / N-DR-TBC decision, individualised per DST."; r.rankLabel = "CNS DR-TB (longer oral)"; return r; }
+  function _aspDissLonger() { var r = {}; for (var k in _aspTbRow.longer) r[k] = _aspTbRow.longer[k]; r.note = "Disseminated / miliary DR-TB is severe extrapulmonary disease: BPaLM and the 9–11-mo shorter regimen are NOT used; use the longer oral regimen, individualised per DST (Groups A/B/C). Extend duration for CNS/skeletal involvement. Specialist / N-DR-TBC decision."; r.rankLabel = "severe/disseminated DR-TB (longer oral)"; return r; }
   var SMD_ASP_TB_ALTS = {
     PULMONARY_TB: ["bpalm", "shorter", "longer", "hmono"],
     CNS_TB: ["_cns", "hmono"],

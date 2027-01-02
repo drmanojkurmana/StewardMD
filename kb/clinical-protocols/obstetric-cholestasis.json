@@ -1,0 +1,109 @@
+{
+ "id": "obstetric-cholestasis",
+ "title": "Obstetric cholestasis",
+ "subject": "obstetrics-gynaecology",
+ "population": "Pregnancy",
+ "basis": "international",
+ "aliases": [
+  "Obstetric cholestasis",
+  "Intrahepatic cholestasis of pregnancy",
+  "Cholestasis of pregnancy"
+ ],
+ "summary": "Measure non-fasting serum total bile acids and LFTs in any pregnant woman with unexplained pruritus (especially palms and soles without rash), risk-stratify stillbirth risk by peak bile acid concentration (>=100 umol/L mandates planned birth at 35 to 36 weeks), and use ursodeoxycholic acid for symptom relief.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Intense pruritus (classically worse at night and on palms and soles) developing in late 2nd or 3rd trimester WITHOUT a primary skin rash (only excoriation marks).",
+    "Diagnostic hallmark: elevated non-fasting serum total bile acids (>=19 umol/L per RCOG 2022) and/or elevated transaminases (ALT/AST).",
+    "Stillbirth risk correlates directly with peak total bile acid concentration, markedly elevated when peak bile acids reach >=100 umol/L.",
+    "Exclude viral hepatitis (A/B/C/E, Hepatitis E is critical in India!), gallstones, pre-eclampsia/HELLP, and acute fatty liver of pregnancy."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Examine skin carefully to confirm absence of primary dermatoses (PEP/PUPPP, pemphigoid gestationis, scabies, eczema).",
+    "Order non-fasting serum total bile acids, LFTs (ALT, AST, bilirubin), coagulation profile (PT/INR), and viral hepatitis screen (HBsAg, anti-HCV, IgM anti-HAV/HEV if LFTs high).",
+    "Order right upper quadrant liver ultrasound to exclude gallstones/biliary obstruction.",
+    "Repeat bile acids and LFTs weekly (or twice weekly if rising) because peak bile acid level determines delivery timing."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Non-fasting serum total bile acids (mild 19 to 39 umol/L; moderate 40 to 99 umol/L; severe >=100 umol/L).",
+    "LFTs (ALT, AST, GGT, bilirubin), PT/INR (vitamin K malabsorption), viral hepatitis serology, and RUQ liver ultrasound.",
+    "Postnatal LFT + bile acids at >=4 to 6 weeks postpartum to confirm complete resolution (otherwise investigate chronic liver disease)."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Delivery timing by PEAK total bile acid level (RCOG GTG No. 43, 2022): Mild (19 to 39 umol/L) -> planned birth by 40 weeks; Moderate (40 to 99 umol/L) -> planned birth at 38 to 39 weeks; Severe (>=100 umol/L) -> planned birth at 35 to 36 weeks with continuous intrapartum CTG monitoring.",
+    "Antenatal corticosteroids if planned birth <37 weeks.",
+    "Symptom relief: Topical aqueous menthol emollients, cool baths, and Ursodeoxycholic acid (UDCA, SMFM recommends 1st-line for maternal pruritus; RCOG notes UDCA does not provenly prevent stillbirth but helps intractable itch).",
+    "Oral Vitamin K ONLY if steatorrhoea or prolonged PT/INR; standard postnatal IM Vitamin K to newborn."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Peak total bile acids >=100 umol/L (high-risk obstetric management for planned 35 to 36 week delivery), reduced fetal movements, dark urine/jaundice, or prolonged PT/INR.",
+    "Failure of LFTs/bile acids to normalise by 6 weeks postpartum (hepatology referral)."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Assuming normal CTG or biophysical profile rules out sudden stillbirth in severe ICP (bile acids >=100 umol/L, stillbirth can occur abruptly despite a reassuring scan).",
+    "Inducing all mild ICP (bile acids <40 umol/L) prematurely at 36 to 37 weeks (unnecessary iatrogenic prematurity).",
+    "Forgetting to check Hepatitis E and pre-eclampsia/AFLP when transaminases or bilirubin are sharply elevated in India."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Ursodeoxycholic acid (UDCA)",
+   "dose": "300 mg PO BID to TID (8 to 12 mg/kg/day, max 15 to 20 mg/kg/day) for maternal pruritus."
+  },
+  {
+   "name": "Topical/adjunct itch relief",
+   "dose": "Aqueous menthol 1 to 2% cream applied PRN; Chlorphenamine 4 mg PO TID or Promethazine 25 mg PO nocte (sedating, modest benefit)."
+  },
+  {
+   "name": "Vitamin K1 (ONLY if prolonged PT or steatorrhoea)",
+   "dose": "10 mg PO OD."
+  },
+  {
+   "name": "Child dose",
+   "dose": "Standard newborn Vitamin K 1 mg IM at birth."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "UDCA requires no routine renal adjustment."
+  },
+  {
+   "name": "Pregnancy/lactation",
+   "dose": "UDCA is widely used off-label in 2nd/3rd trimester; counsel on ~60 to 90% recurrence risk in future pregnancies and avoid oestrogen-containing OCPs postpartum if cholestasis recurred."
+  }
+ ],
+ "sources": [
+  {
+   "org": "RCOG",
+   "title": "Intrahepatic cholestasis of pregnancy: Green-top Guideline No. 43 June 2022",
+   "year": 2022,
+   "url": "https://doi.org/10.1111/1471-0528.17206"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

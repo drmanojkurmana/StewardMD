@@ -1,6 +1,7 @@
 {
   "id": "polycythaemia_vera",
   "name": "Polycythaemia vera",
+  "hyTerms": ["clonal stem cell disorder","activating JAK2 mutations","red cell mass","haematocrit","blood viscosity","myeloproliferative neoplasm","JAK2 mutation","exon 12","aquagenic pruritus","erythromelalgia","plethora","low serum erythropoietin","secondary polycythaemia","arterial and venous thrombosis","acute leukaemia","venesection","cytoreduction","unusual-site thrombosis","hyperviscosity symptoms","splenomegaly","Blasts","relative polycythaemia","Full blood count","JAK2 V617F","Bone marrow examination","hypoxia","erythropoietin-secreting tumour","plasma volume contraction","Essential thrombocythaemia","primary myelofibrosis","Chronic myeloid leukaemia","Low-dose aspirin","Cytoreductive therapy","interferon","pregnancy","Ruxolitinib","JAK inhibitor","hydroxycarbamide-resistant","leukaemic transformation"],
   "aliases": [
     "polycythemia vera",
     "primary polycythaemia",
@@ -52,14 +53,18 @@
     ],
     "references": [
       "WHO classification of haematolymphoid tumours",
-      "Haematology reference texts (standard reference)"
+      "Haematology reference texts (standard reference)",
+      "CYTO-PV, Marchioli et al, NEJM 2013",
+      "FDA approval of ropeginterferon alfa-2b for PV, Nov 2021",
+      "FDA approval of rusfertide for PV, Aug 2026 (VERIFY)"
     ],
     "crossLinks": [],
     "management": [
-      "Venesection to a target haematocrit to reduce blood viscosity and thrombotic risk, the cornerstone of treatment",
+      "Venesection to a target haematocrit below 45% to reduce blood viscosity and thrombotic risk, the cornerstone of treatment",
       "Low-dose aspirin for all patients without contraindication to lower arterial and venous thrombotic risk",
-      "Cytoreductive therapy, with hydroxycarbamide first-line or interferon particularly in younger patients and pregnancy, for high-risk patients",
+      "Cytoreductive therapy for high-risk patients (age 60 or over or prior thrombosis), and increasingly for low-risk patients with high phlebotomy need or symptoms: hydroxycarbamide or ropeginterferon alfa-2b, both preferred first-line options, with interferon favoured in younger patients and pregnancy",
       "Ruxolitinib, a JAK inhibitor, for hydroxycarbamide-resistant or intolerant disease and troublesome symptoms",
+      "Rusfertide, a hepcidin mimetic given weekly by subcutaneous injection, for disease not adequately controlled on standard therapy, which removed the need for venesection in most treated patients",
       "Symptom control for aquagenic pruritus and erythromelalgia, with optimisation of cardiovascular risk factors",
       "Monitor full blood count and haematocrit and surveil for progression to myelofibrosis or leukaemic transformation",
       "Refer to haematology for pregnancy, thrombosis or evidence of disease transformation"
@@ -95,7 +100,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: Venesection to a target haematocrit to reduce blood viscosity and thrombotic risk, the cornerstone of treatment"
+          "action": "Targeted management: Venesection to a target haematocrit below 45% to reduce blood viscosity and thrombotic risk, the cornerstone of treatment"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -103,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of polycythaemia vera."
+    },
+    {
+      "id": "polycythaemia_vera-polycythaemia-vera-total-management-nccn-mpn-2025-eln-bsh",
+      "title": "Polycythaemia Vera Total Management (NCCN MPN 2025 / ELN / BSH)",
+      "page": "/kb/pathways/polycythaemia-vera-total-management-nccn-mpn-2025-eln-bsh.html"
     }
   ],
   "tables": [
@@ -132,7 +142,7 @@
         ],
         [
           "Management Strategy",
-          "Venesection to a target haematocrit to reduce blood viscosity and thrombotic risk, the cornerstone of treatment",
+          "Venesection to a target haematocrit below 45% to reduce blood viscosity and thrombotic risk, the cornerstone of treatment",
           "Core treatment modality"
         ],
         [
@@ -150,16 +160,6 @@
       "id": "c1",
       "label": "WHO haematolymphoid classification / haematology references",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 59-3",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 108-2",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -279,7 +279,7 @@
           "parameter": "Cytoreduction",
           "cells": [
             {
-              "text": "Hydroxycarbamide first-line; interferon in selected patients"
+              "text": "Hydroxycarbamide or ropeginterferon alfa-2b first-line"
             }
           ],
           "cite": "c1"
@@ -556,7 +556,7 @@
         {
           "id": "n9",
           "type": "action",
-          "text": "Hydroxycarbamide first-line cytoreduction; interferon in selected patients",
+          "text": "Hydroxycarbamide or ropeginterferon first-line cytoreduction",
           "cite": "c1"
         },
         {
@@ -640,6 +640,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "polycythaemia-vera-fig1",
+      "type": "image",
+      "title": "Polycythaemia Vera JAK2 Features",
+      "src": "v1/kb/media/polycythaemia-vera-fig1.webp",
+      "alt": "JAK2 driven marrow overproduction with plethora, thrombosis, erythromelalgia, gout and venesection plus cytoreduction plan.",
+      "caption": "JAK2 myeloproliferation with clinical features and treatment. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

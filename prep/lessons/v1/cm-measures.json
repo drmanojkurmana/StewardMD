@@ -3,7 +3,7 @@
  "module": "cm-measures",
  "subject": "community-medicine",
  "title": "Measurements of morbidity and mortality",
- "minutes": 7,
+ "minutes": 8,
  "steps": [
   {
    "tx": "Morbidity and mortality measures turn raw counts into rates so that populations can be compared. **Incidence** counts new cases over a period in a population at risk. **Prevalence** counts all existing cases, old and new, at a point or over a period. Prevalence equals incidence multiplied by mean duration of disease, so long-lasting conditions accumulate higher prevalence even when incidence is modest.",
@@ -74,6 +74,17 @@
    }
   },
   {
+   "tx": "The cutaway house turns a formula into a floor plan. One bedroom holds the **primary case** in bed while other rooms hold **susceptible contacts** marked with arrows. A banner names the **secondary attack rate** within one incubation period, meaning new cases among contacts divided by exposed contacts with the first patient excluded. An investigator interviews a resident below, reminding learners that field counting of who fell ill after exposure gives the measure.",
+   "say": "Start upstairs with the first sick person, then count the others. The primary case does not enter the fraction. Watch the healthy contacts through one incubation period and count who becomes ill. That share is the secondary attack rate, and it reflects how readily infection spreads in close contact. Household diagrams like this are the classic exam picture for the idea.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/cm-measures-gen1.webp",
+    "alt": "Cutaway house marks the first patient plus exposed contacts while an investigator interviews below.",
+    "caption": "House plan separates first patient from later contact cases Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "**Case fatality rate** is deaths divided by cases of the same disease, multiplied by 100. It reflects the killing power or severity of a disease and is best for acute infectious illnesses such as cholera or measles. It is closely linked to virulence. Its limitation is that no time period is specified, and it can vary between epidemics. Survival rate is its complement.",
    "say": "Case fatality rate is deaths divided by cases of the same disease, multiplied by 100. It reflects the killing power or severity of a disease and is best for acute infectious illnesses such as cholera or measles. It is closely linked to virulence. Its limitation is that no time period is specified, and it can vary between epidemics. Survival rate is its complement.",
    "vis": null
@@ -133,6 +144,51 @@
     "alt": "Two bathtubs. Left: a brief disease with a wide tap and wide drain keeps the water level low. Right: a chronic disease with a narrow drain lets the water rise high. Tap labelled incidence, water prevalence, drain recovery plus death.",
     "caption": "Prevalence equals incidence times duration: brief kills keep the pool low, chronic illness fills it.",
     "ar": 1.5384615384615385
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Prevalence equals incidence multiplied by mean duration of disease. Case fatality rate is deaths divided by cases, multiplied by 100, and reflects virulence. Secondary attack rate excludes the primary case from numerator and denominator. Direct standardisation applies study rates to a standard population, while standardised mortality ratio is observed divided by expected deaths.",
+   "say": "Prevalence equals incidence multiplied by mean duration of disease. Case fatality rate is deaths divided by cases, multiplied by 100, and reflects virulence. Secondary attack rate excludes the primary case from numerator and denominator. Direct standardisation applies study rates to a standard population, while standardised mortality ratio is observed divided by expected deaths.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Incidence counts",
+      "New cases in population at risk"
+     ],
+     [
+      "Prevalence counts",
+      "All existing cases old and new"
+     ],
+     [
+      "Prevalence relation",
+      "Incidence multiplied by mean disease duration"
+     ],
+     [
+      "Case fatality formula",
+      "Deaths divided by cases times 100"
+     ],
+     [
+      "Secondary attack rate",
+      "Cases among susceptible contacts, primary excluded"
+     ],
+     [
+      "Proportional mortality denominator",
+      "All deaths in the year used"
+     ],
+     [
+      "Direct standardisation",
+      "Study rates applied to standard population"
+     ],
+     [
+      "Standardised mortality ratio",
+      "Observed deaths divided by expected deaths"
+     ]
+    ]
    }
   }
  ],

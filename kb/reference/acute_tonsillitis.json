@@ -1,6 +1,7 @@
 {
   "id": "acute_tonsillitis",
   "name": "Acute tonsillitis",
+  "hyTerms": ["palatine tonsils","tonsillar crypts","jugulodigastric lymph nodes","Group A beta-haemolytic streptococcus","infectious mononucleosis","aminopenicillins","rheumatic fever","acute glomerulonephritis","tonsillectomy","Trismus","peritonsillar","deep neck abscess","rapid antigen test","monospot","heterophile antibody test","Viral pharyngitis","Diphtheria","Agranulocytosis","phenoxymethylpenicillin","macrolide"],
   "aliases": [
     "acute tonsillopharyngitis",
     "acute sore throat",
@@ -105,6 +106,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of acute tonsillitis."
+    },
+    {
+      "id": "acute_tonsillitis-acute-pharyngitis-total-management-idsa-centor-india-rhd",
+      "title": "Acute Pharyngitis Total Management (IDSA / Centor / India RHD)",
+      "page": "/kb/pathways/acute-pharyngitis-total-management-idsa-centor-india-rhd.html"
     }
   ],
   "tables": [
@@ -152,11 +158,6 @@
       "id": "c1",
       "label": "Dhingra, Diseases of Ear, Nose and Throat",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 136-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -504,7 +505,7 @@
           "cite": "c2"
         }
       ],
-      "footnote": "Source footnotes (a) on enterococci and (b) on anaerobic streptococci are not legible in the transcription."
+      "footnote": "Reference footnotes (a) on enterococci and (b) on anaerobic streptococci are not legible in the transcription."
     }
   ],
   "flowcharts": [
@@ -637,6 +638,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "acute-tonsillitis-fig1",
+      "type": "image",
+      "title": "Acute Tonsillitis Features",
+      "src": "v1/kb/media/acute-tonsillitis-fig1.webp",
+      "alt": "Clinical view of open mouth demonstrating bilateral erythematous enlarged palatine tonsils covered in purulent exudate with an oedematous uvula, accompanied by a cross-sectional illustration of tonsillar crypts.",
+      "caption": "Oropharyngeal examination showing enlarged erythematous palatine tonsils with purulent exudate and oedematous uvula. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

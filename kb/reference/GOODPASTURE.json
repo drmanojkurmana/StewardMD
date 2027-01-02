@@ -1,6 +1,7 @@
 {
   "id": "GOODPASTURE",
   "name": "Anti-GBM disease (Goodpasture)",
+  "hyTerms": ["alpha-3 chain of type IV collagen","crescentic glomerulonephritis","diffuse alveolar hemorrhage","HLA-DR15","rapidly progressive glomerulonephritis","renal-limited disease","Bimodal age distribution","hydrocarbon exposure","ANCA positivity","MPO-ANCA","immunofluorescence","oliguria","ESRD","Hemoptysis","falling hemoglobin","pulmonary-renal syndrome","Serum anti-GBM antibody titer","ELISA","ANCA serology","linear IgG","C3","dysmorphic red cells","red cell casts","Diffusing capacity for carbon monoxide","elevated DLCO","ANCA-associated vasculitis","granulomatosis with polyangiitis","microscopic polyangiitis","Lupus nephritis","plasma exchange","corticosteroids","cyclophosphamide","rituximab","dialysis","kidney transplantation"],
   "system": "Nephrology",
   "class": "non_infective",
   "chapter": null,
@@ -25,7 +26,7 @@
     "clinicalPearls": [
       "Classic triad is rapidly progressive glomerulonephritis plus alveolar hemorrhage, though renal-limited disease occurs without lung involvement",
       "Caused by circulating autoantibodies against the alpha-3 chain of type IV collagen in glomerular and alveolar basement membranes",
-      "Bimodal age distribution — young men (often smokers, with lung hemorrhage) and older adults of both sexes (often renal-limited)",
+      "Bimodal age distribution: young men (often smokers, with lung hemorrhage) and older adults of both sexes (often renal-limited)",
       "Smoking, hydrocarbon exposure, viral respiratory infection, and cocaine use are recognized triggers of alveolar hemorrhage in susceptible patients",
       "Roughly a third of patients have concurrent ANCA positivity (usually MPO-ANCA), which affects prognosis and relapse risk",
       "Renal biopsy showing linear IgG deposition along the glomerular basement membrane on immunofluorescence is the diagnostic hallmark",
@@ -53,14 +54,14 @@
       "Cocaine/levamisole-induced vasculitis"
     ],
     "additionalInvestigations": [
-      "Serum anti-GBM antibody titer (ELISA) — confirms circulating autoantibody, main serologic diagnostic test",
-      "ANCA serology (MPO/PR3) — detects dual-positive cases which alter relapse risk and monitoring",
-      "Renal biopsy with immunofluorescence — linear IgG (and often C3) along GBM confirms diagnosis and grades crescent burden for prognosis",
-      "Urinalysis with microscopy — dysmorphic red cells and red cell casts confirm glomerular bleeding",
-      "Chest imaging (chest x-ray or CT) — detects alveolar infiltrates from pulmonary hemorrhage",
-      "Diffusing capacity for carbon monoxide (DLCO) — an elevated DLCO supports active alveolar hemorrhage",
-      "Complete blood count — unexplained drop in hemoglobin can be an early clue to occult pulmonary hemorrhage",
-      "Serum creatinine and renal function trend — guides urgency of treatment and predicts recovery potential"
+      "Serum anti-GBM antibody titer (ELISA): confirms circulating autoantibody, main serologic diagnostic test",
+      "ANCA serology (MPO/PR3): detects dual-positive cases which alter relapse risk and monitoring",
+      "Renal biopsy with immunofluorescence: linear IgG (and often C3) along GBM confirms diagnosis and grades crescent burden for prognosis",
+      "Urinalysis with microscopy: dysmorphic red cells and red cell casts confirm glomerular bleeding",
+      "Chest imaging (chest x-ray or CT): detects alveolar infiltrates from pulmonary hemorrhage",
+      "Diffusing capacity for carbon monoxide (DLCO): an elevated DLCO supports active alveolar hemorrhage",
+      "Complete blood count: unexplained drop in hemoglobin can be an early clue to occult pulmonary hemorrhage",
+      "Serum creatinine and renal function trend: guides urgency of treatment and predicts recovery potential"
     ],
     "redFlags": [
       "Hemoptysis or unexplained falling hemoglobin in a patient with acute glomerulonephritis",
@@ -75,19 +76,20 @@
       "Missing renal-limited anti-GBM disease because the classic pulmonary component is absent",
       "Failing to test for concomitant ANCA, which can alter both prognosis and the duration of immunosuppressive follow-up"
     ],
-    "prognosis": "Outcomes depend heavily on renal function and the extent of crescent formation at diagnosis — patients presenting with dialysis-dependent renal failure or near-total crescents rarely recover independent kidney function, whereas earlier treatment before advanced renal failure preserves function in many cases. Pulmonary hemorrhage, when treated promptly, generally resolves without long-term sequelae, but disease recurrence and progression to end-stage renal disease remain the major long-term concerns.",
+    "prognosis": "Outcomes depend heavily on renal function and the extent of crescent formation at diagnosis: patients presenting with dialysis-dependent renal failure or near-total crescents rarely recover independent kidney function, whereas earlier treatment before advanced renal failure preserves function in many cases. Pulmonary hemorrhage, when treated promptly, generally resolves without long-term sequelae, but disease recurrence and progression to end-stage renal disease remain the major long-term concerns.",
     "references": [
-      "Harrison's Principles of Internal Medicine, 22e — Glomerular Diseases / Anti-GBM (Goodpasture) Disease chapter"
+      "Harrison's Principles of Internal Medicine, 22e, Glomerular Diseases / Anti-GBM (Goodpasture) Disease chapter",
+      "McAdoo SP, Pusey CD. Anti-glomerular basement membrane disease: treatment standard. Nephrol Dial Transplant 2026;41:42-54"
     ],
     "crossLinks": [],
     "management": [
-      "Start urgent plasma exchange to remove circulating anti-GBM antibodies, combined with corticosteroids and cyclophosphamide",
-      "Consider rituximab as an alternative or adjunct to cyclophosphamide, particularly where the latter is contraindicated",
+      "Start urgent daily plasma exchange (about 14 days, or until antibodies are suppressed) to remove circulating anti-GBM antibodies, combined with oral prednisolone tapered off by about 6 months and oral cyclophosphamide for 2 to 3 months",
+      "Keep rituximab for when cyclophosphamide is contraindicated or as an adjunct in severe or refractory disease, as evidence for first-line use is limited; imlifidase remains investigational",
       "Support life-threatening alveolar haemorrhage with oxygen, transfusion, and ventilatory support, and provide dialysis for advanced renal failure",
-      "Eliminate precipitants of pulmonary haemorrhage — enforce smoking cessation and avoid hydrocarbon and inhalational exposures",
-      "Monitor serial anti-GBM antibody titres to guide treatment duration and check ANCA status, which alters relapse risk in dual-positive patients",
+      "Eliminate precipitants of pulmonary haemorrhage: enforce smoking cessation and avoid hydrocarbon and inhalational exposures",
+      "Monitor serial anti-GBM antibody titres, restarting plasma exchange if they rebound; long-term maintenance is not routine as relapse is rare, but ANCA double-positive patients relapse like ANCA vasculitis and need maintenance therapy",
       "Escalate to intensive care for massive pulmonary haemorrhage or respiratory failure",
-      "Defer kidney transplantation until antibodies are persistently undetectable, recognising that dialysis-dependent presentation with extensive crescents rarely recovers renal function"
+      "Treat dialysis-dependent kidney disease intensively only with favourable features (fewer than 100% crescents, non-oliguria, recent dialysis start, double positivity) or alveolar haemorrhage, and defer transplantation until anti-GBM antibodies have been undetectable for at least 6 months"
     ]
   },
   "algorithms": [
@@ -113,7 +115,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: Start urgent plasma exchange to remove circulating anti-GBM antibodies, combined with corticosteroids and cyclophosphamide"
+          "action": "Targeted management: Start urgent daily plasma exchange (about 14 days, or until antibodies are suppressed) to remove circulating anti-GBM antibodies, combined with oral prednisolone tapered off by about 6 months and oral cyclophosphamide for 2 to 3 months"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -121,6 +123,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of anti-gbm disease (goodpasture)."
+    },
+    {
+      "id": "GOODPASTURE-anti-gbm-disease-goodpasture-total-management-kdigo-2021-2024",
+      "title": "Anti-GBM Disease (Goodpasture) Total Management (KDIGO 2021/2024)",
+      "page": "/kb/pathways/anti-gbm-disease-goodpasture-total-management-kdigo-2021-2024.html"
     }
   ],
   "tables": [
@@ -150,7 +157,7 @@
         ],
         [
           "Management Strategy",
-          "Start urgent plasma exchange to remove circulating anti-GBM antibodies, combined with corticosteroids and cyclophosphamide",
+          "Start urgent daily plasma exchange (about 14 days, or until antibodies are suppressed) to remove circulating anti-GBM antibodies, combined with oral prednisolone tapered off by about 6 months and oral cyclophosphamide for 2 to 3 months",
           "Core treatment modality"
         ],
         [
@@ -174,11 +181,6 @@
       "label": "Merck Manual Professional, Anti-GBM Disease",
       "url": "https://www.merckmanuals.com/professional/pulmonary-disorders/diffuse-alveolar-hemorrhage-and-pulmonary-renal-syndrome/anti-glomerular-basement-membrane-anti-gbm-disease",
       "kind": "web"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 315-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -1126,6 +1128,15 @@
       "alt": "Diagram showing anti-GBM antibodies attacking glomerular and alveolar basement membranes, leading to kidney and lung damage, with an inset of linear IgG deposition on immunofluorescence.",
       "caption": "Autoantibodies target GBM and alveolar BM, causing linear IgG deposition, glomerulonephritis, and hemorrhage. Illustration: StewardMD original.",
       "ar": 1.8349
+    },
+    {
+      "id": "goodpasture-fig2",
+      "type": "image",
+      "title": "Goodpasture Linear IgG Staining",
+      "src": "v1/kb/media/goodpasture-fig2.webp",
+      "alt": "Green fluorescent glomerulus with smooth linear capillary wall staining plus linear versus granular inset.",
+      "caption": "Immunofluorescence shows linear IgG along glomerular basement membrane. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

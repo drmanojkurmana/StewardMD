@@ -1,6 +1,7 @@
 {
   "id": "langerhans_cell_histiocytosis",
   "name": "Langerhans Cell Histiocytosis",
+  "hyTerms": ["Langerhans cell histiocytosis","myeloid neoplasm","MAPK/ERK signalling pathway","BRAF V600E","CD1a","langerin","eosinophils","granulomatous infiltrates","lytic bone lesions","seborrhoeic dermatitis","Diabetes insipidus","CD207","Birbeck granules","electron microscopy","Risk organ involvement","Ewing sarcoma","Neuroblastoma","haemophagocytic lymphohistiocytosis","juvenile xanthogranuloma","curettage","intralesional corticosteroid","vinblastine","prednisolone","vemurafenib","dabrafenib","MEK inhibitors","desmopressin","petechial rash","Polyuria and polydipsia","Skeletal imaging survey"],
   "aliases": [
     "LCH",
     "histiocytosis X",
@@ -58,13 +59,15 @@
       "Failing to assess for risk-organ involvement, which changes treatment intensity and prognosis"
     ],
     "references": [
-      "Nelson Textbook of Pediatrics, 22e"
+      "Nelson Textbook of Pediatrics, 22e",
+      "ASCO Post. FDA approves oral MEK inhibitor cobimetinib for histiocytic neoplasms. December 2022"
     ],
     "crossLinks": [],
     "management": [
       "Treat isolated single-system bone lesions with local measures such as observation, curettage or intralesional corticosteroid",
       "Treat multisystem or multifocal disease with systemic chemotherapy, standardly vinblastine combined with a corticosteroid such as prednisolone",
       "Use targeted MAPK-pathway inhibitors - BRAF inhibitors such as vemurafenib or dabrafenib, or MEK inhibitors - for BRAF V600E-mutated or refractory disease",
+      "In adults, the MEK inhibitor cobimetinib is FDA approved for histiocytic neoplasms including LCH (2022), based on a phase 2 trial",
       "Manage endocrine sequelae, notably desmopressin for diabetes insipidus and replacement of other deficient pituitary hormones",
       "Assess and monitor risk organs (liver, spleen and bone marrow) to identify high-risk disease and guide salvage therapy",
       "Provide long-term surveillance for late sequelae including endocrinopathy, neurodegenerative CNS involvement and pulmonary disease, with smoking cessation for pulmonary disease",
@@ -109,6 +112,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of langerhans cell histiocytosis."
+    },
+    {
+      "id": "langerhans_cell_histiocytosis-langerhans-cell-histiocytosis-lch-total-management",
+      "title": "Langerhans Cell Histiocytosis (LCH) Total Management",
+      "page": "/kb/pathways/langerhans-cell-histiocytosis-lch-total-management.html"
     }
   ],
   "tables": [
@@ -469,6 +477,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "langerhans-cell-histiocytosis-fig1",
+      "type": "image",
+      "title": "Skull Langerhans Cell Histiocytosis",
+      "src": "v1/kb/media/langerhans-cell-histiocytosis-fig1.webp",
+      "alt": "Lateral skull radiograph shows large punched out occipital osteolytic lesion with beveled edges and central button sequestrum.",
+      "caption": "Skull radiograph shows punched out osteolytic lesion with sequestrum. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

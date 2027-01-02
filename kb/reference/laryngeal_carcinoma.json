@@ -1,6 +1,7 @@
 {
  "id": "laryngeal_carcinoma",
  "name": "Carcinoma of the Larynx",
+ "hyTerms": ["Tobacco field change","squamous carcinogenesis","vibratory cord epithelium","cartilage barriers","Hoarseness over 3 weeks","Glottic","supraglottic","bilateral neck","Cord fixation","deep invasion","Chemoradiation","salvage laryngectomy","stroboscopy","Chest CT","second primary","chronic laryngitis"],
  "aliases": [
   "Glottic cancer",
   "Supraglottic cancer",
@@ -35,5 +36,23 @@
    "Chest CT for second primary in smokers",
    "Speech swallow, nutrition and thyroid baseline"
   ]
- }
+ },
+ "figures": [
+  {
+   "id": "laryngeal-carcinoma-fig1",
+   "type": "image",
+   "title": "Glottic Carcinoma Laryngoscopy and Nodes",
+   "src": "v1/kb/media/laryngeal-carcinoma-fig1.webp",
+   "alt": "Fiberopic laryngoscopy view of ulcerated glottic tumor with fixed cord plus neck diagram of lymph node levels.",
+   "caption": "Laryngoscopy shows ulcerative glottic mass; diagram maps laryngeal subsites and nodal levels. Illustration: StewardMD original.",
+   "ar": 1.3405
+  }
+ ],
+ "algorithms": [
+  {
+   "id": "laryngeal_carcinoma-head-neck-cancer-hnscc-total-management-decision-tree",
+   "title": "Head & Neck Cancer (HNSCC) Total Management Decision Tree",
+   "page": "/kb/pathways/head-neck-cancer-hnscc-total-management-decision-tree.html"
+  }
+ ]
 }

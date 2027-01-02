@@ -13,11 +13,12 @@
       "line": "management",
       "regimenLabel": "IVIG (or plasma exchange) + supportive/respiratory monitoring",
       "steps": [
-        "ADMIT — monitor respiratory function (serial FVC) and autonomic status closely.",
+        "ADMIT: monitor respiratory function (serial FVC) and autonomic status closely.",
         "IVIG 0.4 g/kg/day ×5 days OR plasma exchange (equivalent efficacy).",
         "ICU + ventilation if FVC falling, bulbar weakness or autonomic instability.",
         "VTE prophylaxis, pain control, physiotherapy, pressure-area care.",
-        "Do NOT give corticosteroids (ineffective in GBS)."
+        "Do NOT give corticosteroids (ineffective in GBS).",
+        "Give only one standard IVIG course; a second early course adds thrombotic risk without benefit, even when the prognosis is poor (EAN/PNS 2023)."
       ],
       "drugRefs": [
         {
@@ -27,14 +28,15 @@
           "route": "IV",
           "freq": "once daily",
           "duration": "5 days (total 2 g/kg)",
-          "why": "First-line immunotherapy — equivalent efficacy to plasma exchange and usually more practical. Corticosteroids are ineffective and should not be used."
+          "why": "First-line immunotherapy: equivalent efficacy to plasma exchange and usually more practical. Corticosteroids are ineffective and should not be used."
         }
       ],
       "evidence": {
         "source": "Harrison 22e",
         "refs": [
-          "Harrison's Principles of Internal Medicine, 22e — Guillain-Barré Syndrome",
-          "AAN Practice Parameter — Immunotherapy for Guillain-Barré Syndrome"
+          "Harrison's Principles of Internal Medicine, 22e: Guillain-Barré Syndrome",
+          "AAN Practice Parameter: Immunotherapy for Guillain-Barré Syndrome",
+          "van Doorn PA, Van den Bergh PYK, Hadden RDM, et al. European Academy of Neurology/Peripheral Nerve Society guideline on diagnosis and treatment of Guillain-Barre syndrome. J Peripher Nerv Syst 2023;28:535-563"
         ]
       }
     },
@@ -55,7 +57,8 @@
       "evidence": {
         "source": "Harrison 22e",
         "refs": [
-          "Harrison's Principles of Internal Medicine, 22e — Guillain-Barré Syndrome"
+          "Harrison's Principles of Internal Medicine, 22e: Guillain-Barré Syndrome",
+          "van Doorn PA, Van den Bergh PYK, Hadden RDM, et al. European Academy of Neurology/Peripheral Nerve Society guideline on diagnosis and treatment of Guillain-Barre syndrome. J Peripher Nerv Syst 2023;28:535-563"
         ]
       }
     }

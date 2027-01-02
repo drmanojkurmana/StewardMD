@@ -1,6 +1,7 @@
 {
   "id": "gestational_trophoblastic_neoplasia",
   "name": "Gestational trophoblastic neoplasia",
+  "hyTerms": ["Invasive mole","molar villi penetrating the myometrium","frankly malignant trophoblast without villi","intermediate trophoblast","epithelioid trophoblastic tumours","beta-hCG in proportion to tumour burden","tendency to haemorrhage","lungs, brain, and liver","placental site trophoblastic tumour","beta-hCG criteria","plateau or rise","FIGO anatomical stage","modified WHO prognostic score","Low-risk disease","high-risk disease","single-agent methotrexate-based chemotherapy","folinic acid rescue","multi-agent regimens","EMA/CO regimen","treated primarily with surgery","Pelvic ultrasound with Doppler","Chest imaging for pulmonary metastases","New intrauterine or ectopic pregnancy","Uterine arteriovenous malformation","false-positive hCG","Biopsying a highly vascular uterine tumour","major haemorrhage","hysterectomy","serial quantitative beta-hCG","reliable contraception throughout follow-up","specialist trophoblastic centre"],
   "aliases": [
     "GTN",
     "persistent trophoblastic disease",
@@ -58,13 +59,15 @@
     "references": [
       "Williams Obstetrics",
       "RCOG guidance on gestational trophoblastic disease",
-      "FIGO staging and prognostic scoring for gestational trophoblastic neoplasia"
+      "FIGO staging and prognostic scoring for gestational trophoblastic neoplasia",
+      "Ngan HYS, et al. Diagnosis and management of gestational trophoblastic disease: 2021 update. Int J Gynaecol Obstet 2021;155(Suppl 1):86-93",
+      "You B, et al. Avelumab in patients with gestational trophoblastic tumors resistant to monochemotherapy (TROPHIMMUN). J Clin Oncol 2020;38:3129-3137"
     ],
     "crossLinks": [],
     "management": [
       "Risk-stratify with the FIGO anatomical stage and modified WHO prognostic score to guide treatment intensity",
       "Treat low-risk disease with single-agent methotrexate-based chemotherapy with folinic acid rescue",
-      "Treat high-risk disease with multi-agent chemotherapy such as the EMA/CO regimen",
+      "Treat high-risk disease with multi-agent chemotherapy such as the EMA/CO regimen, and consider immune checkpoint inhibitors such as pembrolizumab or avelumab for chemoresistant or relapsed disease, which induce durable remissions in a substantial proportion",
       "Consider surgery, including hysterectomy, for chemoresistant placental site or epithelioid tumours and for control of haemorrhage",
       "Monitor treatment response and detect relapse with serial quantitative beta-hCG",
       "Stage with chest, brain, and abdominopelvic imaging to direct risk-adapted therapy",
@@ -109,6 +112,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of gestational trophoblastic neoplasia."
+    },
+    {
+      "id": "gestational_trophoblastic_neoplasia-gestational-trophoblastic-neoplasia-gtn-total-management",
+      "title": "Gestational Trophoblastic Neoplasia (GTN) Total Management",
+      "page": "/kb/pathways/gestational-trophoblastic-neoplasia-gtn-total-management.html"
     }
   ],
   "tables": [

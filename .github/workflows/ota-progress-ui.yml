@@ -1,0 +1,36 @@
+name: OTA download card UI
+# Owner's iPhone, 2026-12-17: the Software update card sat at "97%, about 3 s left" for 30+ minutes on a 294.6 MB update.
+# This runs test/run-ota-progress-ui.mjs in a real headless Chrome with a fake updater plugin: the card, the estimate that
+# runs out ("Still downloading"), one shared download for the same version, and the error card with Try again.
+on:
+  pull_request:
+    branches: [main]
+    paths: ['native-ota.js', 'sidebar-redesign.js', 'test/run-ota-progress-ui.mjs', '.github/workflows/ota-progress-ui.yml']
+  push:
+    branches: [main]
+    paths: ['native-ota.js', 'test/run-ota-progress-ui.mjs', '.github/workflows/ota-progress-ui.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CHROME: /usr/bin/google-chrome
+      CHROME_FLAGS: --no-sandbox --disable-dev-shm-usage
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Download card in a real browser
+        run: mkdir -p test-output/ota-progress && SHOTS=test-output/ota-progress node test/run-ota-progress-ui.mjs
+      - name: Small copies of the pictures in the log
+        if: always()
+        run: node test/print-shots.mjs test-output/ota-progress 'otp-'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ota-progress-screens
+          path: test-output/ota-progress/
+          if-no-files-found: ignore

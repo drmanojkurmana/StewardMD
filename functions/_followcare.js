@@ -476,19 +476,208 @@ function rank(e) { return e === "red" ? 3 : e === "orange" ? 2 : e === "yellow" 
 // ---- doctor → hospital binding (tenant authority) ---------------------------------------
 // The enrolling doctor's hospital is resolved SERVER-SIDE from this uid-keyed binding, never trusted from
 // the request body — otherwise a doctor could enroll patients under (and pollute the stats of) any hospital
-// id they typed. P1: the doctor sets their own affiliation (self-service). P2 hardening: gate this behind an
-// approved hospital-membership (tie into /api/hospital-request approval) before it counts as authoritative.
+// id they typed.
+//
+// Membership (security fix, 2026-12-12, ships ON): binding alone no longer grants a hospital. A uid may
+// bind only when it is (a) the hospital's owner/admin, (b) holds a membership an owner/admin granted, or
+// (c) creates a brand-new hospital id (and becomes its owner). Reads of a hospital's settings need any
+// membership; writes need owner/admin. Platform owners (adminAuth) bypass in the route layer.
+//
+// Records: fc_hospitals/{hospitalId} gains ownerUid + claimedMs on the first verified claim;
+// fc_hospital_members/{hospitalId}__{uid} holds { hospitalId, uid, role, grantedBy, createdMs, active }
+// with role "owner" | "admin" | "member". The claim write is precondition-guarded (create-if-absent, or
+// patch only the exact doc version read), so two racing claimants cannot both win.
+//
+// One-time backfill for hospitals bound before this fix: on first touch (bind, settings read/write, or a
+// grant attempt) an UNCLAIMED hospital is claimed from its pre-existing records. The claimant with the
+// earliest activity — min(fc_doctors.updatedMs, earliest fc_episodes.createdMs for that doctor) — becomes
+// owner; every other pre-existing binder/episode doctor gets a "member" row, so existing bound doctors
+// keep working (enroll + settings read) and the owner can promote them. A uid with no pre-existing record
+// at an unclaimed legacy hospital gets hospital_forbidden until the owner grants it.
+export function validHospitalId(id) {
+  const s = String(id || "").trim();
+  return (/^[A-Za-z0-9_.~:-]{1,128}$/.test(s) && s.indexOf("..") === -1) ? s : "";
+}
+function memberPath(hospitalId, uid) {
+  return "fc_hospital_members/" + hospitalId + "__" + String(uid).replace(/[^A-Za-z0-9_-]/g, "_");
+}
+export function canReadHospital(role) { return role === "owner" || role === "admin" || role === "member"; }
+export function canWriteHospitalSettings(role) { return role === "owner" || role === "admin"; }
+
 export async function resolveDoctorHospital(env, uid) {
   const d = await fsGet(env, "fc_doctors/" + String(uid));
   if (!d || !d.fields || !d.fields.hospitalId) return null;
   return { hospitalId: d.fields.hospitalId, hospitalName: d.fields.hospitalName || "" };
 }
+// The caller's verified role at a hospital, or null. Pure read: ownerUid on the hospital doc, else the
+// membership row. Never infers authority from the fc_doctors binding alone.
+export async function hospitalRole(env, hospitalId, uid) {
+  const hid = validHospitalId(hospitalId);
+  if (!hid || !uid) return null;
+  const m = await fsGet(env, memberPath(hid, uid));
+  if (m && m.fields && m.fields.active !== false) {
+    const r = m.fields.role;
+    if (r === "owner" || r === "admin" || r === "member") return r;
+  }
+  const h = await fsGet(env, "fc_hospitals/" + hid);
+  if (h && h.fields && h.fields.ownerUid && String(h.fields.ownerUid) === String(uid)) return "owner";
+  return null;
+}
+// Claim-or-backfill an unclaimed hospital. allowCreate=true (doctor binding to a new id) lets the trigger
+// become owner of a brand-new hospital. allowCreate=false (settings read/write, grants) only backfills a
+// legacy hospital that already has claimant records, so merely asking for another hospital's settings
+// cannot claim a fresh id. Returns the trigger's role, or null when the trigger may not claim.
+async function tryClaimOrBackfill(env, hospitalId, hospitalName, triggerUid, allowCreate) {
+  const path = "fc_hospitals/" + hospitalId;
+  const doc = await fsGet(env, path);
+  const fields = (doc && doc.fields) || {};
+  if (fields.ownerUid) return null;                       // already claimed by someone else
+  const firstSeen = new Map();                            // uid -> earliest activity ms
+  const note = function (u, ms) {
+    if (!u) return;
+    const t = Number(ms) || 0;
+    if (!firstSeen.has(u) || t < firstSeen.get(u)) firstSeen.set(u, t);
+  };
+  (await fsQuery(env, "fc_doctors", { where: { field: "hospitalId", value: hospitalId }, limit: 500 }))
+    .forEach(function (d) { note(d.id, d.fields && d.fields.updatedMs); });
+  (await fsQuery(env, "fc_episodes", { where: { field: "hospitalId", value: hospitalId }, limit: 500 }))
+    .forEach(function (d) { note(d.fields && d.fields.doctorUid, d.fields && d.fields.createdMs); });
+  const claimants = Array.from(firstSeen.keys()).sort(function (a, b) { return (firstSeen.get(a) - firstSeen.get(b)) || (String(a) < String(b) ? -1 : 1); });
+  const now = Date.now();
+  const name = String(hospitalName || "").slice(0, 160);
+  if (!claimants.length) {
+    if (!allowCreate) return null;
+    try {
+      await fsCommit(env, [
+        doc
+          ? wUpdate(env, path, Object.assign({ ownerUid: triggerUid, claimedMs: now, updatedMs: now }, name ? { name } : {}), { updateTime: doc.updateTime })
+          : wCreate(env, path, { ownerUid: triggerUid, name, claimedMs: now, createdMs: now, updatedMs: now }),
+        wUpdate(env, memberPath(hospitalId, triggerUid), { hospitalId, uid: triggerUid, role: "owner", grantedBy: triggerUid, createdMs: now, active: true }),
+      ]);
+    } catch (e) {
+      if (e && e.code === "precondition") return hospitalRole(env, hospitalId, triggerUid);   // lost the race; re-read
+      throw e;
+    }
+    return "owner";
+  }
+  if (claimants.indexOf(triggerUid) === -1) return null;  // stranger at a legacy hospital
+  const writes = [
+    doc
+      ? wUpdate(env, path, Object.assign({ ownerUid: claimants[0], claimedMs: now, backfilled: true, updatedMs: now }, name ? { name } : {}), { updateTime: doc.updateTime })
+      : wCreate(env, path, { ownerUid: claimants[0], name: name || fields.name || "", claimedMs: now, createdMs: now, backfilled: true, updatedMs: now }),
+  ];
+  claimants.forEach(function (u, i) {
+    writes.push(wUpdate(env, memberPath(hospitalId, u), { hospitalId, uid: u, role: i === 0 ? "owner" : "member", grantedBy: "backfill", createdMs: now, active: true }));
+  });
+  try { await fsCommit(env, writes); }
+  catch (e) {
+    if (e && e.code === "precondition") return hospitalRole(env, hospitalId, triggerUid);     // lost the race; re-read
+    throw e;
+  }
+  return triggerUid === claimants[0] ? "owner" : "member";
+}
+// Verified role for settings/binding decisions: stored role, else a one-time legacy backfill when the
+// caller is a pre-existing claimant. This is the ONLY lazy write on a read path, and it runs at most once
+// per hospital (the claim precondition makes later attempts no-ops).
+export async function resolveHospitalRole(env, hospitalId, uid) {
+  const hid = validHospitalId(hospitalId);
+  if (!hid || !uid) return null;
+  const role = await hospitalRole(env, hid, uid);
+  if (role) return role;
+  return tryClaimOrBackfill(env, hid, "", uid, false);
+}
 export async function setDoctorHospital(env, uid, info) {
-  const hospitalId = String((info && info.hospitalId) || "").trim();
-  if (!hospitalId) return { ok: false, error: "missing_hospitalId" };
-  await fsCommit(env, [wUpdate(env, "fc_doctors/" + String(uid), { hospitalId, hospitalName: (info.hospitalName || "").slice(0, 160), updatedMs: Date.now() })]);
+  const hospitalId = validHospitalId(info && info.hospitalId);
+  if (!hospitalId) return { ok: false, error: (info && info.hospitalId) ? "invalid_hospitalId" : "missing_hospitalId" };
+  const hospitalName = String((info && info.hospitalName) || "").slice(0, 160);
+  let role = await hospitalRole(env, hospitalId, uid);
+  if (!role) role = await tryClaimOrBackfill(env, hospitalId, hospitalName, uid, true);
+  if (!role) {
+    await audit(env, { hospitalId, actor: "doctor:" + uid, action: "hospital_bind_denied" });
+    return { ok: false, error: "hospital_forbidden" };
+  }
+  await fsCommit(env, [wUpdate(env, "fc_doctors/" + String(uid), { hospitalId, hospitalName, updatedMs: Date.now() })]);
   await audit(env, { hospitalId, actor: "doctor:" + uid, action: "set_hospital" });
-  return { ok: true, hospitalId, hospitalName: info.hospitalName || "" };
+  return { ok: true, hospitalId, hospitalName, role };
+}
+// Grant (or change) a membership. Only the hospital owner may grant "admin"; an admin may grant "member"
+// only; a plain member may grant nobody. The hospital owner themselves can never be demoted through this
+// path (mirrors the OPD staff console's owner protection). opts.platformOwner (adminAuth, route layer)
+// bypasses the role check.
+export async function grantHospitalMembership(env, hospitalId, actorUid, memberUid, roleWanted, opts) {
+  const hid = validHospitalId(hospitalId);
+  const target = String(memberUid || "").trim();
+  if (!hid || !target) return { ok: false, error: "missing_member" };
+  if (roleWanted !== "member" && roleWanted !== "admin") return { ok: false, error: "invalid_role" };
+  const h = await fsGet(env, "fc_hospitals/" + hid);
+  if (h && h.fields && h.fields.ownerUid && String(h.fields.ownerUid) === target) return { ok: false, error: "owner_protected" };
+  if (!(opts && opts.platformOwner)) {
+    const actorRole = await resolveHospitalRole(env, hid, actorUid);
+    if (!canWriteHospitalSettings(actorRole)) return { ok: false, error: "hospital_forbidden" };
+    if (actorRole === "admin" && roleWanted !== "member") return { ok: false, error: "hospital_forbidden" };
+  }
+  const now = Date.now();
+  const fields = { hospitalId: hid, uid: target, role: roleWanted, grantedBy: String(actorUid || "platform-owner"), createdMs: now, active: true };
+  // A grant resolved from a sign-in email (route layer) carries that email/name so the members list
+  // can show them without another lookup. A plain uid grant leaves both unset; the route enriches.
+  if (opts && opts.memberEmail) fields.memberEmail = String(opts.memberEmail).trim().toLowerCase().slice(0, 160);
+  if (opts && opts.memberName) fields.memberName = String(opts.memberName).slice(0, 160);
+  await fsCommit(env, [wUpdate(env, memberPath(hid, target), fields)]);
+  await audit(env, { hospitalId: hid, actor: "doctor:" + actorUid, action: "hospital_member_grant", meta: { memberUid: target, role: roleWanted } });
+  return { ok: true, hospitalId: hid, memberUid: target, role: roleWanted };
+}
+// Members of a hospital, for its owner/admin. Same authority as a grant (owner/admin, or the platform
+// owner); a plain member gets hospital_forbidden and the app shows no management UI at all. Stored
+// memberEmail/memberName come back when the grant carried them; the route fills name/email from the
+// Firebase account for rows that have neither. The hospital owner is always listed, even if an old
+// hospital doc never got an owner member row.
+export async function listHospitalMembers(env, hospitalId, actorUid, opts) {
+  const hid = validHospitalId(hospitalId);
+  if (!hid) return { ok: false, error: hospitalId ? "invalid_hospitalId" : "missing_hospitalId" };
+  const actorRole = (opts && opts.platformOwner) ? "owner" : await resolveHospitalRole(env, hid, actorUid);
+  if (!canWriteHospitalSettings(actorRole)) return { ok: false, error: "hospital_forbidden" };
+  const rows = await fsQuery(env, "fc_hospital_members", { where: { field: "hospitalId", value: hid }, limit: 500 });
+  const members = rows.map(function (d) {
+    const f = d.fields || {};
+    const uid = String(f.uid || String(d.id || "").slice(hid.length + 2));
+    return {
+      uid, role: f.role || "member", active: f.active !== false,
+      name: f.memberName || "", email: f.memberEmail || "",
+    };
+  });
+  const h = await fsGet(env, "fc_hospitals/" + hid);
+  const ownerUid = h && h.fields && h.fields.ownerUid ? String(h.fields.ownerUid) : "";
+  if (ownerUid && !members.some(function (m) { return m.uid === ownerUid; })) {
+    members.push({ uid: ownerUid, role: "owner", active: true, name: "", email: "" });
+  }
+  const rankRole = function (r) { return r === "owner" ? 0 : (r === "admin" ? 1 : 2); };
+  members.sort(function (a, b) {
+    return (rankRole(a.role) - rankRole(b.role)) || String(a.name || a.email || a.uid).localeCompare(String(b.name || b.email || b.uid));
+  });
+  return { ok: true, hospitalId: hid, yourRole: actorRole, members };
+}
+// Remove a doctor: the member row stays but active becomes false, so hospitalRole and every settings
+// check stop honouring it (the fc_doctors binding alone grants nothing). The hospital owner can never
+// be removed, not even by the platform owner. An admin may remove plain members only, never another
+// admin; the owner may remove admins and members.
+export async function revokeHospitalMembership(env, hospitalId, actorUid, memberUid, opts) {
+  const hid = validHospitalId(hospitalId);
+  const target = String(memberUid || "").trim();
+  if (!hid || !target) return { ok: false, error: "missing_member" };
+  const h = await fsGet(env, "fc_hospitals/" + hid);
+  if (h && h.fields && h.fields.ownerUid && String(h.fields.ownerUid) === target) return { ok: false, error: "owner_protected" };
+  const m = await fsGet(env, memberPath(hid, target));
+  if (!m || !m.fields) return { ok: false, error: "not_found" };
+  if (m.fields.role === "owner") return { ok: false, error: "owner_protected" };
+  if (!(opts && opts.platformOwner)) {
+    const actorRole = await resolveHospitalRole(env, hid, actorUid);
+    if (!canWriteHospitalSettings(actorRole)) return { ok: false, error: "hospital_forbidden" };
+    if (actorRole === "admin" && m.fields.role !== "member") return { ok: false, error: "hospital_forbidden" };
+  }
+  const now = Date.now();
+  await fsCommit(env, [wUpdate(env, memberPath(hid, target), { active: false, revokedBy: String(actorUid || "platform-owner"), revokedMs: now })]);
+  await audit(env, { hospitalId: hid, actor: "doctor:" + actorUid, action: "hospital_member_revoke", meta: { memberUid: target } });
+  return { ok: true, hospitalId: hid, memberUid: target, active: false };
 }
 
 // Clinician acknowledges an episode: clears the peak escalation back to the current level and un-sticks the

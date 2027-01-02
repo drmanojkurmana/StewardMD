@@ -3,7 +3,7 @@
  "module": "pat-tumour-biology",
  "subject": "pathology",
  "title": "Nomenclature, characteristics and spread of tumours",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "A **neoplasm** is an abnormal new growth whose proliferation is not matched by the normal stimuli. Tumours are named by their cell of origin: a smooth muscle tumour is a leiomyoma when benign and a leiomyosarcoma when malignant. Benign tumours usually take the suffix **oma**, while malignant epithelial tumours are **carcinomas** and malignant mesenchymal tumours are **sarcomas**. Exceptions such as melanoma, seminoma, lymphoma and hepatoma are malignant despite the suffix.",
@@ -60,6 +60,17 @@
       "Pleomorphism and atypical mitoses"
      ]
     }
+   }
+  },
+  {
+   "tx": "The field contrasts chaotic **Anaplasia** on the left, with crowded pleomorphic cells and no glands, against orderly **Differentiation** on the right with round uniform glands. Anaplasia means lost structural and functional maturity and flags malignancy, while **dysplasia** is disorderly but non neoplastic change that may precede cancer. Metaplasia instead is a reversible switch of one adult cell type to another.",
+   "say": "This histology field contrasts anaplasia on the left, with crowded pleomorphic cells and no gland formation, against differentiated glands on the right with orderly round lumens. Anaplasia is loss of differentiation and marks malignancy, while dysplasia is disorderly non neoplastic change that can precede cancer.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/pat-tumour-biology-gen1.webp",
+    "alt": "Glandular histology contrasts pleomorphic anaplastic cells with orderly differentiated glands.",
+    "caption": "Anaplasia beside differentiated glands. Illustration: StewardMD original.",
+    "ar": 1.3393
    }
   },
   {
@@ -140,6 +151,51 @@
    "tx": "Benign developmental lesions are classed by tissue location. A **hamartoma** is normal tissue in a normal site, such as a skin birthmark. A **choristoma** is normal tissue in an abnormal site, such as pancreatic tissue in the duodenum, so ectopic rest of normal tissue is a choristoma. A **teratoma** contains tissue from all three germ layers and arises from totipotent cells, mainly in gonads. Mature teratomas are benign and immature teratomas are malignant.",
    "say": "Benign developmental lesions are classed by tissue location. A hamartoma is normal tissue in a normal site, such as a skin birthmark. A choristoma is normal tissue in an abnormal site, such as pancreatic tissue in the duodenum, so ectopic rest of normal tissue is a choristoma. A teratoma contains tissue from all three germ layers and arises from totipotent cells, mainly in gonads. Mature teratomas are benign and immature teratomas are malignant.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Benign tumours usually end in oma, but melanoma, seminoma, lymphoma, and hepatoma are malignant. Carcinomas are malignant epithelial tumours and sarcomas are malignant mesenchymal tumours. **Anaplasia** is lost differentiation and marks malignancy. **Carcinoma in situ** is full thickness atypia with an intact basement membrane. Carcinomas spread mainly by lymphatics. Sarcomas spread mainly in blood, more often by veins. A hamartoma is normal tissue in a normal site. A choristoma is normal tissue in the wrong site.",
+   "say": "High-yield for the exam: Benign tumours usually end in oma, but melanoma, seminoma, lymphoma, and hepatoma are malignant. Carcinomas are malignant epithelial tumours and sarcomas are malignant mesenchymal tumours. Anaplasia is lost differentiation and marks malignancy. Carcinoma in situ is full thickness atypia with an intact basement membrane. Carcinomas spread mainly by lymphatics. Sarcomas spread mainly in blood, more often by veins. A hamartoma is normal tissue in a normal site. A choristoma is normal tissue in the wrong site.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Leiomyoma",
+      "Benign smooth muscle tumour"
+     ],
+     [
+      "Leiomyosarcoma",
+      "Malignant smooth muscle tumour"
+     ],
+     [
+      "Malignant oma names",
+      "Melanoma, seminoma, lymphoma, hepatoma"
+     ],
+     [
+      "Dysplasia",
+      "Disorderly epithelium, not yet invasion"
+     ],
+     [
+      "Metaplasia",
+      "Reversible switch of adult cell type"
+     ],
+     [
+      "Invasion",
+      "Basement membrane breach or dermal nests"
+     ],
+     [
+      "Sentinel node",
+      "First node draining the tumour"
+     ],
+     [
+      "Teratoma",
+      "Three germ layers, mature or immature"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [

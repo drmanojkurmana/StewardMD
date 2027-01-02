@@ -1,6 +1,7 @@
 {
   "id": "pancreas_divisum",
   "name": "Pancreas divisum",
+  "hyTerms": ["Pancreas divisum","dorsal and ventral pancreatic ducts","accessory (Santorini) duct","minor papilla","major papilla","main (Wirsung) duct","raised intraductal pressure","minor papilla stenosis","most common congenital pancreatic ductal variant","incidental finding","idiopathic recurrent acute pancreatitis","secretin stimulation","MRCP","secretin-enhanced","dorsal duct crossing the bile duct","minor papilla sphincterotomy","CFTR and SPINK1 variants","post-ERCP pancreatitis","Sphincter of Oddi dysfunction","Microlithiasis","PRSS1","Fasting triglycerides and calcium","Serum amylase and lipase","Endoscopic ultrasound","exocrine insufficiency","steatorrhoea","Alcohol and smoking cessation","pancreatic enzyme replacement"],
   "aliases": [
     "dorsal duct dominance",
     "dominant dorsal duct anomaly"
@@ -106,6 +107,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of pancreas divisum."
+    },
+    {
+      "id": "pancreas_divisum-groove-pancreatitis-pancreas-divisum-total-management-acg-esge-iap",
+      "title": "Groove Pancreatitis & Pancreas Divisum Total Management (ACG / ESGE / IAP)",
+      "page": "/kb/pathways/groove-pancreatitis-pancreas-divisum-total-management-acg-esge-iap.html"
     }
   ],
   "tables": [
@@ -476,6 +482,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "pancreas-divisum-fig1",
+      "type": "image",
+      "title": "Pancreas divisum ductal anatomy",
+      "src": "v1/kb/media/pancreas-divisum-fig1.webp",
+      "alt": "Anatomical depiction of pancreas divisum with the dorsal duct emptying into the minor duodenal papilla, and an MRCP showing the crossing duct sign.",
+      "caption": "Anatomical illustration showing dorsal duct draining via minor papilla and MRCP findings. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

@@ -1,6 +1,7 @@
 {
   "id": "cerebellar_ataxia",
   "name": "Cerebellar ataxia",
+  "hyTerms": ["intention tremor","dysdiadochokinesia","dysmetria on finger-nose and heel-shin testing","scanning dysarthria","wide-based unsteady gait","positive Romberg","sensory ataxia","brainstem compression","obstructive hydrocephalus","cerebellar stroke or haemorrhage","Paraneoplastic antibody panel","subacute cerebellar degeneration","vitamin B12 and E","posterior fossa decompression","vermis","Nystagmus","thiamine","genetic counselling","falls prevention","Cerebrospinal fluid analysis","focusing on the posterior fossa","toxic drug levels such as anticonvulsants"],
   "aliases": [
     "cerebellar syndrome",
     "ataxia",
@@ -106,6 +107,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of cerebellar ataxia."
+    },
+    {
+      "id": "cerebellar_ataxia-cerebellar-ataxia-total-management-aan-ataxia-uk-ean-guidelines",
+      "title": "Cerebellar Ataxia Total Management (AAN / Ataxia UK / EAN Guidelines)",
+      "page": "/kb/pathways/cerebellar-ataxia-total-management-aan-ataxia-uk-ean-guidelines.html"
     }
   ],
   "tables": [
@@ -153,11 +159,6 @@
       "id": "c1",
       "label": "Harrison's Principles of Internal Medicine / Bradley's Neurology in Clinical Practice",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 24-2",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [

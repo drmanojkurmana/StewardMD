@@ -1,6 +1,7 @@
 {
   "id": "essential_fatty_acid_deficiency",
   "name": "Essential fatty acid deficiency",
+  "hyTerms": ["Linoleic acid","alpha-linolenic acid","eicosatrienoic (Mead) acid","prostaglandins, thromboxanes and leukotrienes","acylceramides","epidermal permeability barrier","transepidermal water loss","triene-to-tetraene ratio","Holman index","fat-free parenteral nutrition","fat malabsorption","dry, scaly dermatitis","alopecia","poor wound healing","cystic fibrosis","short bowel syndrome","cholestatic liver disease","intravenous lipid emulsion","Plasma fatty acid profile","faecal fat","acrodermatitis enteropathica","Topical application of linoleic-acid-rich vegetable oils"],
   "aliases": [
     "EFAD"
   ],
@@ -22,7 +23,7 @@
       "Predisposing conditions include cystic fibrosis, short bowel syndrome, cholestatic liver disease and very-low-fat diets.",
       "The deficiency is readily corrected by enteral or intravenous lipid, and in some settings by topical linoleic-acid-rich oils."
     ],
-    "pathophysiology": "Linoleic acid (an omega-6 fatty acid) and alpha-linolenic acid (an omega-3 fatty acid) are the obligatory precursors of the longer-chain polyunsaturated fatty acids arachidonic, eicosapentaenoic and docosahexaenoic acid, and hence of the eicosanoids — prostaglandins, thromboxanes and leukotrienes — that regulate inflammation, vascular tone and platelet function. Linoleic acid is also incorporated into the acylceramides that maintain the epidermal permeability barrier, so its absence yields a defective stratum corneum with increased transepidermal water loss and the characteristic dermatitis. When essential fatty acids are scarce, the desaturation and elongation machinery instead diverts oleic acid towards eicosatrienoic (Mead) acid, so the ratio of this triene to the tetraene arachidonic acid rises, forming the basis of the diagnostic Holman index. The functional consequences extend beyond skin to impaired growth, immune competence and, in the developing infant, neurodevelopment.",
+    "pathophysiology": "Linoleic acid (an omega-6 fatty acid) and alpha-linolenic acid (an omega-3 fatty acid) are the obligatory precursors of the longer-chain polyunsaturated fatty acids arachidonic, eicosapentaenoic and docosahexaenoic acid, and hence of the eicosanoids, prostaglandins, thromboxanes and leukotrienes, that regulate inflammation, vascular tone and platelet function. Linoleic acid is also incorporated into the acylceramides that maintain the epidermal permeability barrier, so its absence yields a defective stratum corneum with increased transepidermal water loss and the characteristic dermatitis. When essential fatty acids are scarce, the desaturation and elongation machinery instead diverts oleic acid towards eicosatrienoic (Mead) acid, so the ratio of this triene to the tetraene arachidonic acid rises, forming the basis of the diagnostic Holman index. The functional consequences extend beyond skin to impaired growth, immune competence and, in the developing infant, neurodevelopment.",
     "additionalDifferentials": [
       "Zinc deficiency and acrodermatitis enteropathica",
       "Biotin deficiency",
@@ -104,6 +105,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of essential fatty acid deficiency."
+    },
+    {
+      "id": "essential_fatty_acid_deficiency-vitamin-e-deficiency-essential-fatty-acid-deficiency-total-management-espen-aspen-genereviews",
+      "title": "Vitamin E Deficiency & Essential Fatty Acid Deficiency Total Management (ESPEN / ASPEN / GeneReviews)",
+      "page": "/kb/pathways/vitamin-e-deficiency-essential-fatty-acid-deficiency-total-management-espen-aspen-genereviews.html"
     }
   ],
   "tables": [

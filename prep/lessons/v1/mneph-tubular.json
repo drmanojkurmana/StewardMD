@@ -3,7 +3,7 @@
  "module": "mneph-tubular",
  "subject": "mrcp-nephrology",
  "title": "Tubulointerstitial and renal tubular disorders",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "Renal tubular disorders arise when the **tubule** cannot reabsorb or secrete solutes correctly. The proximal tubule reabsorbs most filtered glucose, phosphate, bicarbonate and amino acids. The distal nephron and collecting duct fine-tune acid, potassium and water handling. Recognising the pattern of losses in blood and urine points to the site of the defect.",
@@ -119,6 +119,17 @@
    "vis": null
   },
   {
+   "tx": "The image shows **interstitial** oedema with a dense infiltrate rich in **eosinophils** around the tubules, while the glomerulus looks spared. Inflammatory cells enter tubular walls as **tubulitis** and white cells collect inside lumens as casts. This pattern matches immune injury to the spaces between tubules rather than the filter itself. Stopping the trigger drug matters most, with steroids considered when injury is severe.",
+   "say": "Look at the spaces between the tubules. They are swollen and packed with pink inflammatory cells, many of them eosinophils, while the filtering ball of capillaries nearby looks normal. Cells push into the tubule walls and gather inside the channels as white cell casts. That combination points to drug induced immune injury of the interstitium. The key move is to stop the trigger drug, with steroids considered when kidney injury is marked.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/mneph-tubular-gen1.webp",
+    "alt": "Stained kidney tissue showing swollen interstitium packed with eosinophils and inflamed tubules beside a normal glomerulus.",
+    "caption": "Kidney section showing inflamed interstitium and tubules with a spared glomerulus, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Cystinuria is an inherited defect of **dibasic amino acid** transport in the proximal tubule. Cystine is poorly soluble at urinary pH, forming recurrent stones. Hexagonal crystals and a positive cyanide-nitroprusside test support the diagnosis. Manage with high fluid intake, urinary alkalinisation and, where needed, thiol-based chelation.",
    "say": "Cystinuria is an inherited defect of dibasic amino acid transport in the proximal tubule. Cystine is poorly soluble at urinary pH, forming recurrent stones. Hexagonal crystals and a positive cyanide-nitroprusside test support the diagnosis. Manage with high fluid intake, urinary alkalinisation and, where needed, thiol-based chelation.",
    "vis": {
@@ -127,6 +138,47 @@
     "alt": "Microscopic image displaying hexagonal cystine crystals found in urine sediment, indicative of cystinuria.",
     "caption": "Hexagonal cystine crystals in urine. Image: J3D3, CC BY-SA 4.0, Wikimedia Commons.",
     "ar": 1
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Distal type 1 renal tubular acidosis leaves urine pH above 5.5 with hypokalaemia and calcium phosphate stones, classically in primary Sjogren's syndrome. Gitelman syndrome has low urinary calcium, low magnesium and normal blood pressure. Liddle syndrome causes hypertension with suppressed aldosterone. Lithium nephrogenic diabetes insipidus shows little change after desmopressin. Interstitial nephritis often lacks fever, rash and eosinophilia, so stop the trigger drug if white cell casts and sterile pyuria are present.",
+   "say": "Distal type 1 renal tubular acidosis leaves urine pH above 5.5 with hypokalaemia and calcium phosphate stones, classically in primary Sjogren's syndrome. Gitelman syndrome has low urinary calcium, low magnesium and normal blood pressure. Liddle syndrome causes hypertension with suppressed aldosterone. Lithium nephrogenic diabetes insipidus shows little change after desmopressin. Interstitial nephritis often lacks fever, rash and eosinophilia, so stop the trigger drug if white cell casts and sterile pyuria are present.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Distal type 1",
+      "Urine pH above 5.5"
+     ],
+     [
+      "Associated stones",
+      "Calcium phosphate, nephrocalcinosis"
+     ],
+     [
+      "Classic disease",
+      "Primary Sjogren's syndrome"
+     ],
+     [
+      "Gitelman pattern",
+      "Low calcium, low magnesium"
+     ],
+     [
+      "Blood pressure",
+      "Normal, unlike Liddle"
+     ],
+     [
+      "Desmopressin test",
+      "Little change if nephrogenic"
+     ],
+     [
+      "Interstitial nephritis",
+      "Stop the offending drug"
+     ]
+    ]
    }
   }
  ],

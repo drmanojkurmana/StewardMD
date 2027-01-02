@@ -1,6 +1,7 @@
 {
   "id": "meniscal_tear",
   "name": "Meniscal tear",
+  "hyTerms": ["fibrocartilaginous shock absorbers","bucket-handle","outer third is vascularised","twisting injury","locked knee","McMurray","Thessaly tests","peripheral (red) zone","exercise therapy","arthroscopic meniscectomy","haemarthrosis","septic arthritis","ACL rupture","Weight-bearing radiographs","MRI of the knee","Osteoarthritis of the knee","Patellofemoral pain syndrome","Discoid meniscus","Arthroscopic repair","partial meniscectomy"],
   "aliases": [
     "torn meniscus",
     "bucket-handle meniscal tear",
@@ -103,6 +104,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of meniscal tear."
+    },
+    {
+      "id": "meniscal_tear-meniscal-tear-total-management-aaos-2024-esska-isakos",
+      "title": "Meniscal Tear Total Management (AAOS 2024 / ESSKA / ISAKOS)",
+      "page": "/kb/pathways/meniscal-tear-total-management-aaos-2024-esska-isakos.html"
     }
   ],
   "tables": [
@@ -443,6 +449,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "meniscal-tear-fig1",
+      "type": "image",
+      "title": "Bucket Handle Meniscal Tear",
+      "src": "v1/kb/media/meniscal-tear-fig1.webp",
+      "alt": "Sagittal knee MRI showing displaced bucket handle meniscal fragment with double PCL sign.",
+      "caption": "Sagittal MRI showing bucket handle meniscal tear. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

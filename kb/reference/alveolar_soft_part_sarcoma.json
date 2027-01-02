@@ -1,6 +1,7 @@
 {
   "id": "alveolar_soft_part_sarcoma",
   "name": "Alveolar soft part sarcoma",
+  "hyTerms": ["ASPSCR1","TFE3","ASPSCR1-TFE3 gene fusion","MET signalling","angiogenic pathways","organoid nests","sinusoidal vascular channels","alveolar pattern","haematogenous spread","lungs, bone and brain","nuclear TFE3 expression","PAS-positive intracytoplasmic crystalline material","flow voids","tyrosine kinase inhibitors","checkpoint blockade","renal cell carcinoma","Paraganglioma","Cytotoxic chemotherapy is not effective","painless and slow-growing","vascular septa"],
   "aliases": [
     "ASPS",
     "ASPSCR1-TFE3 fusion sarcoma",
@@ -54,7 +55,8 @@
     ],
     "references": [
       "WHO Classification of Tumours: Soft Tissue and Bone Tumours",
-      "Enzinger and Weiss's Soft Tissue Tumors"
+      "Enzinger and Weiss's Soft Tissue Tumors",
+      "FDA approval of atezolizumab for adult and paediatric patients aged 2 years and older with unresectable or metastatic alveolar soft part sarcoma, December 2022"
     ],
     "crossLinks": [],
     "management": [
@@ -64,7 +66,7 @@
       "Cytotoxic chemotherapy is not effective in ASPS and should not be relied upon as a systemic treatment line",
       "Antiangiogenic tyrosine kinase inhibitors are the current standard-of-care systemic option for advanced disease, reflecting HIF1-alpha and VEGF driven pro-angiogenic signalling from the ASPSCR1-TFE3 fusion",
       "MET-directed therapy has also been explored given ASPS tumours express MET kinase, with some reported disease control",
-      "Immune checkpoint blockade has shown durable responses in ASPS, one of the few sarcoma subtypes where checkpoint inhibition has demonstrated clear benefit",
+      "Immune checkpoint blockade has shown durable responses in ASPS, and atezolizumab is FDA approved for unresectable or metastatic ASPS from age 2 (December 2022), one of the few sarcoma subtypes where checkpoint inhibition has demonstrated clear benefit",
       "Combining an antiangiogenic tyrosine kinase inhibitor with checkpoint blockade has been reported to improve response rate over either approach alone",
       "Consider clinical trial enrollment at any point in the advanced-disease pathway given the rarity of ASPS and the evolving targeted/immune treatment landscape",
       "First line for advanced or metastatic disease is an antiangiogenic tyrosine kinase inhibitor, alone or combined with checkpoint blockade, rather than cytotoxic chemotherapy",
@@ -112,6 +114,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of alveolar soft part sarcoma."
+    },
+    {
+      "id": "alveolar_soft_part_sarcoma-soft-tissue-sarcoma-gist-total-management-decision-tree",
+      "title": "Soft Tissue Sarcoma & GIST Total Management Decision Tree",
+      "page": "/kb/pathways/soft-tissue-sarcoma-gist-total-management-decision-tree.html"
     }
   ],
   "tables": [
@@ -517,6 +524,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "alveolar-soft-part-sarcoma-fig1",
+      "type": "image",
+      "title": "Alveolar Soft Part Sarcoma Pathology",
+      "src": "v1/kb/media/alveolar-soft-part-sarcoma-fig1.webp",
+      "alt": "Medical illustration of a deep vascular thigh sarcoma with histopathologic inset showing pseudoalveolar nests, sinusoidal capillaries, and diagnostic rhomboid crystals.",
+      "caption": "Illustration of thigh sarcoma and histopathology showing pseudoalveolar nests with rhomboid crystals. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

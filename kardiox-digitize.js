@@ -159,9 +159,49 @@
       return createImageBitmap(src).then(draw);
     return Promise.resolve(draw(src));
   }
-  function digitize(src, opts) { return toImageData(src).then(function (img) { return digitizeImageData(img, opts); }); }
+  function digitizeHere(src, opts) { return toImageData(src).then(function (img) { return digitizeImageData(img, opts); }); }
+  /* FASTUP 3.8 (flag smd_fastup_ecgworker, default ON): on the main thread a Blob is digitised in
+   * kardiox-digitize-worker.js (this same file, its own thread), so the screen does not freeze for the pixel work.
+   * The digitiser's own errors come back as the same Error (message, code, stage); if the worker itself cannot run,
+   * it is done here as before. In node/tests and inside the worker this is digitizeHere(). */
+  var ECGW_V = "ecgw1", _ew = null, _ewDead = false, _ewSeq = 0, _ewWait = {};
+  function workerOn(src) {
+    try {
+      if (typeof document === "undefined" || _ewDead || typeof Worker === "undefined" || typeof OffscreenCanvas === "undefined" || typeof createImageBitmap !== "function") return false;
+      if (typeof Blob === "undefined" || !(src instanceof Blob)) return false;
+      return !!(window.SMD_FASTUP && window.SMD_FASTUP.on("ecgworker"));
+    } catch (e) { return false; }
+  }
+  function selfUrl() {
+    try { var s = document.querySelector('script[src*="/kardiox-digitize.js"]'); if (s) return new URL(s.getAttribute("src"), location.href).href; } catch (e) {}
+    return new URL("/kardiox-digitize.js", location.href).href;
+  }
+  function digitize(src, opts) {
+    if (!workerOn(src)) return digitizeHere(src, opts);
+    return new Promise(function (resolve, reject) {
+      var id = ++_ewSeq, here = function () { digitizeHere(src, opts).then(resolve, reject); };
+      var timer = setTimeout(function () { if (_ewWait[id]) { delete _ewWait[id]; here(); } }, 30000);
+      _ewWait[id] = function (m) {
+        clearTimeout(timer);
+        if (m.ok) return resolve(m.dig);
+        if (m.thrown) { var e = new Error(m.err.message); if (m.err.code) e.code = m.err.code; if (m.err.stage) e.stage = m.err.stage; return reject(e); }
+        here();
+      };
+      try {
+        if (!_ew) {
+          _ew = new Worker("/kardiox-digitize-worker.js?v=" + ECGW_V);
+          _ew.onmessage = function (ev) { var m = ev.data || {}, cb = _ewWait[m.id]; delete _ewWait[m.id]; if (cb) cb(m); };
+          _ew.onerror = function () {
+            _ewDead = true; try { _ew.terminate(); } catch (e) {} _ew = null;
+            var w = _ewWait; _ewWait = {}; Object.keys(w).forEach(function (k) { w[k]({ ok: false, err: { message: "worker" } }); });
+          };
+        }
+        _ew.postMessage({ id: id, src: src, opts: opts || null, url: selfUrl() });
+      } catch (e) { clearTimeout(timer); delete _ewWait[id]; here(); }
+    });
+  }
 
-  var API = { digitize: digitize, digitizeImageData: digitizeImageData,
+  var API = { digitize: digitize, digitizeHere: digitizeHere, digitizeImageData: digitizeImageData,
               _diag: { detectLayout: detectLayout, estimatePxPerMm: estimatePxPerMm, extractTrace: extractTrace, toGrayInk: toGrayInk } };
   if (typeof module !== "undefined" && module.exports) module.exports = API;
   if (typeof window !== "undefined") window.SMD_KARDIOX_DIGITIZE = API;

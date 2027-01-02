@@ -1,6 +1,7 @@
 {
   "id": "transfusion_associated_circulatory_overload",
   "name": "Transfusion-associated circulatory overload (TACO)",
+  "hyTerms": ["hydrostatic pulmonary oedema","cardiogenic pulmonary oedema","Raised jugular venous pressure","Natriuretic peptide levels are typically elevated","acute dyspnoea","hypoxaemia","hypertension","positive fluid balance","cardiac or renal impairment","diuretics","sit the patient upright","single-unit prescribing","prophylactic diuretics","upper-lobe blood diversion","cardiomegaly","Echocardiography","filling pressures","loop diuretics","continuous positive airway pressure","Transfusion-related acute lung injury","Rapid infusion rates","pulmonary capillary hydrostatic pressure","cardiac strain","non-invasive ventilation","renal disease"],
   "aliases": [
     "TACO",
     "Transfusion-associated circulatory overload",
@@ -109,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of transfusion-associated circulatory overload (taco)."
+    },
+    {
+      "id": "transfusion_associated_circulatory_overload-transfusion-associated-circulatory-overload-taco-total-management-isbt-aabb-shot",
+      "title": "Transfusion-Associated Circulatory Overload (TACO) Total Management (ISBT / AABB / SHOT)",
+      "page": "/kb/pathways/transfusion-associated-circulatory-overload-taco-total-management-isbt-aabb-shot.html"
     }
   ],
   "tables": [
@@ -460,6 +466,17 @@
           "cite": "c1"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "transfusion-associated-circulatory-overload-fig1",
+      "type": "image",
+      "title": "Transfusion Circulatory Overload Radiograph",
+      "src": "v1/kb/media/transfusion-associated-circulatory-overload-fig1.webp",
+      "alt": "Chest radiograph shows enlarged heart, bat wing oedema, Kerley B lines and pleural effusions.",
+      "caption": "Chest radiograph shows cardiogenic oedema with cardiomegaly and effusions. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

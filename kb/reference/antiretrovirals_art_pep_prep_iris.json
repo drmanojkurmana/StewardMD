@@ -1,6 +1,7 @@
 {
   "id": "antiretrovirals_art_pep_prep_iris",
   "name": "Antiretrovirals: ART Classes, PEP, PrEP and IRIS",
+  "hyTerms": ["Reverse transcriptase chain termination","integrase strand blockade","CCR5 antagonism","rifampicin induction halves levels","doubled dolutegravir","HLA screens abacavir","Efavirenz dreams, atazanavir yellows","TAF FTC dolutegravir first","PEP 72h 28d","PrEP 2-1-1","HLA-B*5701 before abacavir","Viral load with CD4","TAF spares","Renal with STI on PrEP","Abacavir versus tenofovir","Efavirenz versus dolutegravir","PEP versus PrEP","proviral reservoirs"],
   "aliases": [
     "NRTI backbones and HLA",
     "NNRTI dreams, PI jaundice, INSTI weight",
@@ -35,5 +36,23 @@
       "Viral load with CD4 on ART",
       "Renal with STI on PrEP"
     ]
-  }
+  },
+  "figures": [
+    {
+      "id": "antiretrovirals-art-pep-prep-iris-fig1",
+      "type": "image",
+      "title": "Sites of Antiretroviral Drug Action",
+      "src": "v1/kb/media/antiretrovirals-art-pep-prep-iris-fig1.webp",
+      "alt": "Illustration of a host cell showing HIV life cycle stages and sites where fusion, reverse transcriptase, integrase, and protease inhibitors act.",
+      "caption": "Diagram of cellular HIV replication steps targeted by antiretroviral drug classes. Illustration: StewardMD original.",
+      "ar": 1.3333
+    }
+  ],
+  "algorithms": [
+    {
+      "id": "antiretrovirals_art_pep_prep_iris-antiretrovirals-art-classes-pep-prep-and-iris-total-management-who-dhhs-naco",
+      "title": "Antiretrovirals: ART Classes, PEP, PrEP and IRIS Total Management (WHO / DHHS / NACO)",
+      "page": "/kb/pathways/antiretrovirals-art-classes-pep-prep-and-iris-total-management-who-dhhs-naco.html"
+    }
+  ]
 }

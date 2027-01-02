@@ -3,7 +3,7 @@
  "module": "obg-gtd",
  "subject": "obstetrics-gynaecology",
  "title": "Gestational trophoblastic disease: hydatidiform mole, choriocarcinoma and WHO scoring",
- "minutes": 6,
+ "minutes": 5,
  "steps": [
   {
    "tx": "**Gestational trophoblastic disease** encompasses a spectrum of proliferative disorders derived from placental trophoblast. Benign forms comprise complete and partial hydatidiform moles, while malignant gestational trophoblastic neoplasia includes invasive mole, choriocarcinoma, placental site trophoblastic tumor, and epithelioid trophoblastic tumor. Marked autonomous production of beta-hCG serves as both a sensitive clinical biomarker and monitoring tool.",
@@ -75,6 +75,17 @@
    }
   },
   {
+   "tx": "The scan fills an enlarged uterus with mixed bright echoes and small dark vesicular spaces in a classic **snowstorm pattern**, with no fetal parts seen. This appearance fits a complete **hydatidiform mole**. Very high **beta hCG** from active trophoblast can also swell both ovaries into multilocular theca lutein cysts, so size above dates plus bleeding should prompt urgent review.",
+   "say": "The womb looks enlarged and is packed with grainy tissue dotted with countless tiny dark bubbles, like a storm of small cysts, and no baby parts appear. That bubbly fill matches a complete molar pregnancy where abnormal placenta grows without a fetus. High pregnancy hormone can also balloon both ovaries into multi chambered cysts, so a womb larger than dates with bleeding needs fast specialist review.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/obg-gtd-gen1.webp",
+    "alt": "Womb scan showing an enlarged cavity packed with bubbly cystic tissue and swollen cystic ovaries on both sides.",
+    "caption": "Ultrasound showing a bubbly molar cavity without fetal parts plus swollen cystic ovaries, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "The definitive management for hydatidiform mole is prompt **suction curettage** under simultaneous intravenous oxytocin infusion. Following evacuation, rigorous post-molar surveillance is mandatory to detect malignant gestational trophoblastic neoplasia. Quantitative serum beta-hCG levels must be monitored weekly until three consecutive weekly values are normal, followed by monthly determinations for six months while maintaining reliable contraception.",
    "say": "Treatment for molar pregnancy is suction curettage under oxytocin infusion. Following evacuation, weekly beta-hCG levels are monitored until normal for three weeks, then monthly for six months while the patient uses reliable contraception.",
    "vis": {
@@ -114,6 +125,47 @@
       "Placental site trophoblastic",
       "Chemoresistant / Surgical hysterectomy",
       "Stage-dependent"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: A complete mole shows a snowstorm ultrasound pattern with no fetal parts and very high hCG. Bleeding, size above dates, hyperemesis and preeclampsia before 20 weeks are classic clues. Suction curettage with oxytocin is definitive evacuation. Follow hCG weekly until 3 normal values, then monthly for 6 months. Scores 0 to 6 get single agent methotrexate. Scores 7 or more need multi agent chemotherapy.",
+   "say": "A complete mole shows a snowstorm ultrasound pattern with no fetal parts and very high hCG. Bleeding, size above dates, hyperemesis and preeclampsia before 20 weeks are classic clues. Suction curettage with oxytocin is definitive evacuation. Follow hCG weekly until 3 normal values, then monthly for 6 months. Scores 0 to 6 get single agent methotrexate. Scores 7 or more need multi agent chemotherapy.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Complete mole scan",
+      "Snowstorm pattern, vesicles, no fetal parts"
+     ],
+     [
+      "Classic presentation",
+      "Bleeding, size above dates, hyperemesis, early preeclampsia"
+     ],
+     [
+      "Early preeclampsia clue",
+      "Preeclampsia before 20 weeks suggests mole"
+     ],
+     [
+      "Definitive evacuation",
+      "Suction curettage under oxytocin infusion"
+     ],
+     [
+      "hCG surveillance",
+      "Weekly until 3 normal, monthly 6 months"
+     ],
+     [
+      "Low risk neoplasia",
+      "Score 0 to 6, single agent methotrexate"
+     ],
+     [
+      "High risk neoplasia",
+      "Score 7 or more, multi agent chemotherapy"
      ]
     ]
    }

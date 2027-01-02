@@ -1,6 +1,7 @@
 {
   "id": "central_neurocytoma",
   "name": "Central neurocytoma",
+  "hyTerms": ["septum pellucidum","foramen of Monro","uniform round cells","synaptophysin","oligodendroglioma","CNS WHO grade 2","lateral ventricles","obstructive hydrocephalus","raised intracranial pressure","fibrillary neuropil-like background","calcification","microcystic change","IDH mutation","1p/19q codeletion","Retained ATRX","Ki-67/MIB-1 proliferation index","Gross total resection","external ventricular drain","endoscopic third ventriculostomy","Stereotactic radiosurgery","adjuvant radiotherapy","Intraventricular haemorrhage","Contrast-enhanced brain MRI","Subependymal giant cell astrocytoma","Ependymoma","Intraventricular meningioma"],
   "aliases": [
     "central neurocytoma",
     "intraventricular neurocytoma",
@@ -114,6 +115,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of central neurocytoma."
+    },
+    {
+      "id": "central_neurocytoma-central-neurocytoma-total-management-who-cns5-nccn-eano-cns-guidelines",
+      "title": "Central Neurocytoma Total Management (WHO CNS5 / NCCN / EANO CNS Guidelines)",
+      "page": "/kb/pathways/central-neurocytoma-total-management-who-cns5-nccn-eano-cns-guidelines.html"
     }
   ],
   "tables": [
@@ -453,10 +459,10 @@
     {
       "id": "central-neurocytoma-fig1",
       "type": "image",
-      "title": "Central Neurocytoma: MRI & Histology",
+      "title": "Coronal brain MRI with mass",
       "src": "v1/kb/media/central-neurocytoma-fig1.webp",
-      "alt": "Coronal MRI showing an intraventricular mass causing hydrocephalus, with an inset of histology showing uniform round cells and positive synaptophysin stain.",
-      "caption": "Intraventricular tumor causing hydrocephalus, with characteristic histology and synaptophysin positivity. Image: Flymangas, CC BY-SA 3.0, Wikimedia Commons.",
+      "alt": "Coronal post-contrast T1 MRI of brain showing a large, heterogeneously enhancing intraventricular mass.",
+      "caption": "Coronal post-contrast T1 MRI showing a large intraventricular enhancing mass. Image: Flymangas, CC BY-SA 3.0, Wikimedia Commons.",
       "ar": 1.4025
     }
   ]

@@ -242,7 +242,8 @@ test("pipeline: journal + FDA items become updates and Review Desk candidates; a
     assert.equal(r2.new, 0);
 
     const { listCandidates } = await import("../functions/_bulletins_repo.js");
-    const cands = await listCandidates(env, Date.now() - 90 * 86400000, 50);
+    // Fixed window from the fixtures (Sept 2026) so the test does not expire 90 days after they were written.
+    const cands = await listCandidates(env, Date.parse("2026-08-01T00:00:00Z"), 50);
     assert.ok(cands.some((c) => c.id && c.type === "drug_approval") && cands.some((c) => c.type === firstPubmed.type), "new items are Review Desk candidates");
     assert.equal(D._db.prepare("SELECT count(*) AS n FROM bulletins").get().n, 0, "nothing is published to a disease page automatically");
   } finally { restore(); }

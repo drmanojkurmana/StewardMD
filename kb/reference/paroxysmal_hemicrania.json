@@ -1,6 +1,46 @@
 {
   "id": "paroxysmal_hemicrania",
   "name": "Paroxysmal hemicrania",
+  "hyTerms": [
+    "trigeminal autonomic cephalalgias",
+    "trigeminovascular system",
+    "cranial parasympathetic reflex",
+    "posterior hypothalamus",
+    "sphenopalatine ganglion",
+    "lacrimation",
+    "nasal congestion",
+    "prostaglandin-mediated vascular tone",
+    "intracranial pressure",
+    "strictly unilateral",
+    "orbital, supraorbital or temporal pain",
+    "two to thirty minutes",
+    "more than five times a day",
+    "ipsilateral cranial autonomic features",
+    "tearing",
+    "conjunctival redness",
+    "rhinorrhoea",
+    "eyelid oedema",
+    "ptosis",
+    "miosis",
+    "cluster headache",
+    "female predominance",
+    "SUNCT/SUNA",
+    "absolute indometacin response",
+    "gastroprotection",
+    "episodic",
+    "chronic",
+    "papilloedema",
+    "structural lesion",
+    "pituitary or posterior fossa lesion",
+    "headache diary",
+    "MRI brain",
+    "pituitary and cavernous sinus views",
+    "medication-overuse headache",
+    "Hemicrania continua",
+    "Trigeminal neuralgia",
+    "Primary stabbing headache",
+    "proton-pump inhibitor"
+  ],
   "aliases": [
     "PH",
     "chronic paroxysmal hemicrania",
@@ -56,7 +96,8 @@
     ],
     "references": [
       "International Classification of Headache Disorders, 3rd edition (ICHD-3)",
-      "The Headaches (Olesen et al.)"
+      "The Headaches (Olesen et al.)",
+      "MHRA Drug Safety Update: topiramate (Topamax), new safety measures including a pregnancy prevention programme, 20 Jun 2024"
     ],
     "crossLinks": [
       "hemicrania_continua",
@@ -65,7 +106,7 @@
     "management": [
       "Treat with indometacin, which produces a complete and lasting response and serves as both the diagnostic test and the definitive therapy",
       "Co-prescribe gastric protection with a proton-pump inhibitor during indometacin therapy",
-      "For patients intolerant of indometacin, trial alternatives such as other COX inhibitors, topiramate or verapamil",
+      "For patients intolerant of indometacin, trial alternatives such as other COX inhibitors, topiramate or verapamil; topiramate is contraindicated in pregnancy for headache prevention, and anyone who could become pregnant needs highly effective contraception under the pregnancy prevention programme",
       "Exclude a symptomatic secondary cause with MRI brain including dedicated pituitary and cavernous sinus views",
       "Titrate to the lowest effective indometacin dose and attempt periodic withdrawal in the episodic form to detect remission",
       "Monitor for gastrointestinal and renal adverse effects during prolonged indometacin use"
@@ -109,6 +150,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of paroxysmal hemicrania."
+    },
+    {
+      "id": "paroxysmal_hemicrania-paroxysmal-hemicrania-ph-hemicrania-continua-hc-total-management-ihs-aan-ean",
+      "title": "Paroxysmal Hemicrania (PH) & Hemicrania Continua (HC) Total Management (IHS / AAN / EAN)",
+      "page": "/kb/pathways/paroxysmal-hemicrania-ph-hemicrania-continua-hc-total-management-ihs-aan-ean.html"
     }
   ],
   "tables": [
@@ -447,6 +493,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "paroxysmal-hemicrania-fig1",
+      "type": "image",
+      "title": "Paroxysmal Hemicrania Features Treatment",
+      "src": "v1/kb/media/paroxysmal-hemicrania-fig1.webp",
+      "alt": "Trigeminal autonomic reflex arc diagram, hemifacial autonomic signs, attack frequency box, and indomethacin hallmark panel",
+      "caption": "Hemicrania reflex arc, autonomic features, indomethacin response. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

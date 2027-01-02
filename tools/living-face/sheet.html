@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/specialty.css"><style>body{margin:0;font-family:system-ui,sans-serif;background:#111}.sp-root{position:absolute;left:0;top:0;width:390px;height:844px;display:flex;flex-direction:column}#r .le-stage{height:420px!important;min-height:0}#o{position:absolute;left:0;top:0;z-index:99999}</style><body><div class="sp-root" id="r"></div><canvas id="o"></canvas>
+<script>
+// Many moments in one picture. ?k=n &who=arjun &cols=3 &js=["...","..."]
+(function(){var q=new URLSearchParams(location.search),st={},I={ACTIONS:{},leave:function(){var f=st.onLeave;st.onLeave=null;if(f)f();},paint:function(h){document.getElementById("r").innerHTML=h;},top:function(b,t,s,r){return '<div class="sp-top"></div>';},langBtn:function(){return "";},lang:function(){return "en";}};
+var L={add:function(l){L.list.push(l)},list:[],s:function(k){return "x"},record:function(){},toLabs:function(){}},h={_internal:I,_st:st,_labs:L};window.NEURON=h;})();
+</script><script src="/living-exam.js"></script><script>
+(async function(){var q=new URLSearchParams(location.search),E=LIVING_EXAM,js=JSON.parse(q.get("js")),cols=+q.get("cols")||3;E.open("n");var T=E.test,DO=T.DO,U=T.U(),t0=Date.now();if(q.get("who"))U.who=q.get("who");while(!(U.ready||U.err)&&Date.now()-t0<80000)await new Promise(r=>setTimeout(r,60));console.log("ready",Date.now()-t0,U.err||"");T.stop();
+var S=T.S(),real=S.draw,skip=false;S.draw=function(f,c,l){l.dpr=2;if(skip&&U.camN)return U.camN;return real.call(S,f,c,l)};
+function step(sec){skip=!!U.camN;var n=Math.max(1,Math.round(sec*14));for(var i=0;i<n;i++)T.step(1/14);skip=false;}
+var o=document.getElementById("o"),a=document.querySelector(".le-cv"),b=document.querySelector(".le-ov"),W=a.clientWidth*2,H=a.clientHeight*2,crop=q.get("crop")?q.get("crop").split(",").map(Number):[0,0,1,1],w=W*crop[2],h=H*crop[3],rows=Math.ceil(js.length/cols);o.width=w*cols;o.height=h*rows;o.style.width=innerWidth+"px";o.style.height=innerWidth*o.height/o.width+"px";var g=o.getContext("2d");g.font="600 26px system-ui";
+console.log("size",a.clientWidth,a.clientHeight,a.width,b.width,b.height,W,H);window.onerror=window.onunhandledrejection=function(){document.title="ERR"};
+for(var i=0;i<js.length;i++){try{(new Function("DO","U","step","set",js[i]))(DO,U,step,function(id,s,v){DO.mode("explore");DO.sign(id);if(s)DO.side(s);if(v)DO.sev(v);step(.6)});U.t=Math.max(U.t,1);U.nextB=U.t+9;U.ex.blink=0;step(.05);U.f.dirty=true;U.f.moving=false;U.dirty=true;T.step(1/200);}catch(e){console.log(js[i],e.stack)}T.stop();var x=(i%cols)*w,y=Math.floor(i/cols)*h;g.drawImage(a,W*crop[0],H*crop[1],w,h,x,y,w,h);g.drawImage(b,b.width*crop[0],b.height*crop[1],b.width*crop[2],b.height*crop[3],x,y,w,h);g.fillStyle="#fff";g.fillText((U.sign+" "+U.side+" "+(U.said||"")).slice(0,60),x+12,y+h-14);}
+document.getElementById("r").style.visibility="hidden";document.title="ready";})();
+</script>

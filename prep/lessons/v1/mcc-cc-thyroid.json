@@ -3,7 +3,7 @@
  "module": "mcc-cc-thyroid",
  "subject": "mcc-chronic-care",
  "title": "Thyroid disease: essentials for exams",
- "minutes": 7,
+ "minutes": 8,
  "steps": [
   {
    "tx": "Thyroid disease is a common exam topic, and most cases fall into **hypothyroidism**, **hyperthyroidism** or a **thyroid nodule**. The thyroid secretes T4 and T3 under the control of TSH from the pituitary. **TSH** is the single most useful screening test, and free T4 confirms the picture. Always read the two together, because the pattern tells you whether the disorder is primary, central or subclinical. In India, iodised salt has reduced iodine deficiency but has not eliminated it.",
@@ -119,6 +119,17 @@
    }
   },
   {
+   "tx": "The scan shows a **hypoechoic** nodule that is taller than wide with punctate **microcalcifications**, set against a normal **TSH**. Because the gland still functions normally, malignancy must be weighed. Irregular margins with such suspicious ultrasound signs call for fine needle aspiration cytology, which decides whether surgery is needed.",
+   "say": "This thyroid ultrasound shows a dark hypoechoic nodule that is taller than wide with tiny bright microcalcifications, while TSH is normal. A normal TSH means the nodule is not overactive, so cancer must still be considered. Nodules with irregular margins and these suspicious signs need fine needle aspiration cytology to guide whether surgery is required.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/mcc-cc-thyroid-gen1.webp",
+    "alt": "Grayscale thyroid ultrasound showing a hypoechoic taller than wide nodule with punctate microcalcifications and normal TSH.",
+    "caption": "Suspicious thyroid nodule with hypoechogenicity, taller than wide shape and microcalcifications. Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Thyroid hormone demand rises in pregnancy, so women on **levothyroxine** often need a higher dose early on. Targets should be **trimester-specific** rather than the non-pregnant range. In Graves disease, **propylthiouracil** is preferred in the first trimester because of its teratogenic profile, and carbimazole is used thereafter. Radioiodine is avoided in pregnancy. Transient hCG-driven gestational thyrotoxicosis is self-limiting and differs from Graves disease.",
    "say": "Thyroid hormone demand rises in pregnancy, so women on levothyroxine often need a higher dose early on. Targets should be trimester-specific rather than the non-pregnant range. In Graves disease, propylthiouracil is preferred in the first trimester because of its teratogenic profile, and carbimazole is used thereafter. Radioiodine is avoided in pregnancy. Transient hCG-driven gestational thyrotoxicosis is self-limiting and differs from Graves disease.",
    "vis": {
@@ -145,6 +156,47 @@
    "tx": "Graves orbitopathy causes gritty eyes, proptosis and limited upgaze. **Smoking** is a major modifiable risk factor that worsens orbital inflammation and reduces treatment response, so cessation support is essential. Long-term **lithium** can cause hypothyroidism, so TSH should be checked periodically. Overt hypothyroidism should always be corrected with levothyroxine, and steroid-responsive **Hashimoto encephalopathy** is a diagnosis of exclusion.",
    "say": "Graves orbitopathy causes gritty eyes, proptosis and limited upgaze. Smoking is a major modifiable risk factor that worsens orbital inflammation and reduces treatment response, so cessation support is essential. Long-term lithium can cause hypothyroidism, so TSH should be checked periodically. Overt hypothyroidism should always be corrected with levothyroxine. Steroid-responsive Hashimoto encephalopathy is a diagnosis of exclusion.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: TSH read with free T4 separates subclinical hypothyroidism, overt primary hypothyroidism and central hypothyroidism, and levothyroxine is the treatment for overt disease. Graves disease is caused by TSH receptor stimulating antibodies and is treated first with carbimazole, while a nodule with normal TSH plus irregular margins or microcalcifications needs fine needle aspiration. In pregnancy the levothyroxine dose often rises, propylthiouracil is preferred for Graves disease in the first trimester, and smoking worsens orbitopathy.",
+   "say": "TSH read with free T4 separates subclinical hypothyroidism, overt primary hypothyroidism and central hypothyroidism, and levothyroxine is the treatment for overt disease. Graves disease is caused by TSH receptor stimulating antibodies and is treated first with carbimazole, while a nodule with normal TSH plus irregular margins or microcalcifications needs fine needle aspiration. In pregnancy the levothyroxine dose often rises, propylthiouracil is preferred for Graves disease in the first trimester, and smoking worsens orbitopathy.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Best screening test",
+      "TSH read with free T4"
+     ],
+     [
+      "Overt primary hypothyroidism",
+      "Raised TSH and low free T4"
+     ],
+     [
+      "Central hypothyroidism pattern",
+      "TSH low or inappropriately normal"
+     ],
+     [
+      "Graves disease treatment",
+      "Carbimazole blocks hormone synthesis"
+     ],
+     [
+      "Suspicious thyroid nodule",
+      "Irregular margins and microcalcifications"
+     ],
+     [
+      "Graves disease in pregnancy",
+      "Propylthiouracil in the first trimester"
+     ],
+     [
+      "Graves orbitopathy risk",
+      "Smoking worsens orbital inflammation"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [],

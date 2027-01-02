@@ -1,6 +1,7 @@
 {
   "id": "single_organ_vasculitis",
   "name": "Single-organ vasculitis",
+  "hyTerms": ["leukocytoclastic","granulomatous","necrotising","immune-complex-mediated","cell-mediated","diagnosis of exclusion","isolated cutaneous small-vessel vasculitis","isolated aortitis","isolated peripheral nerve vasculitis","ANCA","ANA","complement","Tissue biopsy","Inflammatory markers","mononeuropathy","Aortic dilatation","dissection","ANCA-associated vasculitis","paraneoplastic vasculitis","Drug-induced vasculitis","colchicine","dapsone","methotrexate","azathioprine","corticosteroids","surgical repair","neuropathic pain","systemic conversion","unifocal","multifocal"],
   "aliases": [
     "Single-organ vasculitis",
     "Isolated vasculitis",
@@ -487,6 +488,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "single-organ-vasculitis-fig1",
+      "type": "image",
+      "title": "Single-Organ Vasculitis Vascular Pathology",
+      "src": "v1/kb/media/single-organ-vasculitis-fig1.webp",
+      "alt": "Arterial cross section demonstrating vasculitis features: transmural inflammatory infiltrate, fibrinoid necrosis of tunica media, disrupted elastic lamina, and occlusive thrombus.",
+      "caption": "Diagram showing transmural inflammatory infiltrate, fibrinoid necrosis, disrupted elastic lamina, and luminal thrombus. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

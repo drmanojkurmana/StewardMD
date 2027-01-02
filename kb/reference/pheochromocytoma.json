@@ -1,6 +1,7 @@
 {
   "id": "pheochromocytoma",
   "name": "Pheochromocytoma",
+  "hyTerms": ["chromaffin cells","norepinephrine, epinephrine, dopamine","episodic palpitations, headache, and profuse sweating","rule of tens","Plasma free metanephrines","O-methylated metabolites","below 10 Hounsfield units","Zellballen","chromogranin and synaptophysin","S-100","SDHB","MEN 2, VHL, NF1","paraganglioma syndromes","RET","TMEM127, MAX","Adrenal gland Scaled Score (PASS)","Adrenal Pheochromocytoma and Paraganglioma (GAPP)","24-hour urinary fractionated metanephrines","68Ga-DOTATATE PET/CT","18F-DOPA PET/CT","123I/131I-MIBG scintigraphy","phenoxybenzamine or doxazosin","high-sodium diet","laparoscopic or cortical-sparing adrenalectomy","phentolamine or sodium nitroprusside"],
   "system": "Endocrine",
   "class": "non_infective",
   "chapter": 399,
@@ -87,7 +88,9 @@
       "Harrison 22e p.3075",
       "Harrison 22e p.3076",
       "Harrison 22e p.3077",
-      "Harrison 22e p.3078"
+      "Harrison 22e p.3078",
+      "Lenders JW et al: Pheochromocytoma and paraganglioma: an Endocrine Society clinical practice guideline. J Clin Endocrinol Metab 99:1915, 2014",
+      "US Food and Drug Administration: FDA approves belzutifan for pheochromocytoma or paraganglioma, May 2025"
     ],
     "crossLinks": [],
     "management": [
@@ -97,7 +100,7 @@
       "Management of hypertensive crises with short-acting intravenous agents such as phentolamine or sodium nitroprusside",
       "Germline genetic testing for susceptibility genes including SDHx, VHL, RET and NF1, with counselling and cascade family screening given the high heritable proportion",
       "Lifelong biochemical surveillance with plasma or urinary metanephrines and imaging for recurrent, multifocal and metastatic disease",
-      "For metastatic disease, systemic therapy with MIBG radionuclide therapy, chemotherapy or peptide receptor radionuclide therapy within multidisciplinary endocrine and oncology care"
+      "For metastatic disease, systemic therapy with MIBG radionuclide therapy, chemotherapy, peptide receptor radionuclide therapy or the oral HIF-2 alpha inhibitor belzutifan (FDA May 2025 for unresectable or metastatic disease from age 12; response rate 26% in LITESPARK-015) within multidisciplinary endocrine and oncology care"
     ]
   },
   "algorithms": [
@@ -131,6 +134,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of pheochromocytoma."
+    },
+    {
+      "id": "pheochromocytoma-pheochromocytoma-paraganglioma-ppgl-total-management",
+      "title": "Pheochromocytoma & Paraganglioma (PPGL) Total Management",
+      "page": "/kb/pathways/pheochromocytoma-paraganglioma-ppgl-total-management.html"
     }
   ],
   "tables": [
@@ -668,6 +676,35 @@
           "label": "Yes"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "pheochromocytoma-fig1",
+      "type": "image",
+      "title": "Pheochromocytoma Pathology and Catecholamine Synthesis",
+      "src": "v1/kb/media/pheochromocytoma-fig1.webp",
+      "alt": "Medical diagram showing adrenal medulla pheochromocytoma cutaway, Zellballen pattern histology, catecholamine synthesis and degradation pathway, and clinical triad features.",
+      "caption": "Diagram of adrenal pheochromocytoma pathology, catecholamine synthesis pathways, and clinical manifestations. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "pheochromocytoma-fig2",
+      "type": "image",
+      "title": "Phaeochromocytoma Catecholamine Excess",
+      "src": "v1/kb/media/pheochromocytoma-fig2.webp",
+      "alt": "Cut adrenal tumour, catecholamine metabolism diagrams, headache sweating triad patient, vessel alpha receptors, cardiac beta receptors.",
+      "caption": "Adrenal medulla tumour, paroxysmal triad, alpha then beta blockade. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "pheochromocytoma-fig3",
+      "type": "image",
+      "title": "Pheochromocytoma Adrenal Mass",
+      "src": "v1/kb/media/pheochromocytoma-fig3.webp",
+      "alt": "CT and T2 MRI showing heterogeneous adrenal mass with bright signal",
+      "caption": "CT and MRI showing heterogeneous bright adrenal mass. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

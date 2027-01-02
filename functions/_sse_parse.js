@@ -28,7 +28,49 @@ function frameJson(frame) {
  * chunk (earlier chunks may carry partial counts; the caller keeps the last one it sees). */
 export function sseFrameUsage(frame) {
   const j = frameJson(frame);
-  return (j && j.usageMetadata) || null;
+  if (j && j.usageMetadata) return j.usageMetadata;
+  // OpenAI-format stream (Runware): usage rides the last chunk when stream_options.include_usage is set.
+  const u = j && j.usage;
+  if (!u) return null;
+  const out = { promptTokenCount: u.prompt_tokens || 0, candidatesTokenCount: u.completion_tokens || 0,
+           thoughtsTokenCount: (u.completion_tokens_details && u.completion_tokens_details.reasoning_tokens) || 0,
+           totalTokenCount: u.total_tokens || 0 };
+  const cached = u.prompt_tokens_details && u.prompt_tokens_details.cached_tokens;
+  if (cached) out.cachedContentTokenCount = cached;
+  return out;
+}
+
+/* Hidden reasoning text in one OpenAI-format frame (delta.reasoning_content / delta.reasoning), or "".
+ * Never shown to the user — sseFrameText above returns content only — but a reasoning delta is a
+ * life sign: a thinking model streams reasoning before its first content token, and the first-token
+ * guard must not abort it for silence it is not keeping. */
+export function sseFrameReasoning(frame) {
+  const j = frameJson(frame);
+  if (!j || !Array.isArray(j.choices)) return "";
+  const d = j.choices[0] && j.choices[0].delta;
+  if (!d) return "";
+  if (typeof d.reasoning_content === "string" && d.reasoning_content) return d.reasoning_content;
+  if (typeof d.reasoning === "string" && d.reasoning) return d.reasoning;
+  return "";
+}
+
+export function sseFrameFinish(frame) {
+  const j = frameJson(frame);
+  if (!j) return "";
+  if (Array.isArray(j.choices) && j.choices[0] && j.choices[0].finish_reason) return String(j.choices[0].finish_reason);
+  if (Array.isArray(j.candidates) && j.candidates[0] && j.candidates[0].finishReason) return String(j.candidates[0].finishReason);
+  return "";
+}
+
+export function sseFrameError(frame) {
+  const j = frameJson(frame);
+  if (!j || typeof j !== "object") return null;
+  if (j.error) return { message: String(j.error.message || j.error.code || j.error) };
+  if (Array.isArray(j.errors) && j.errors.length) {
+    const e = j.errors[0] || {};
+    return { message: String(e.message || e.code || "runware error") };
+  }
+  return null;
 }
 
 /* Extract the generated text from one Gemini SSE frame. Returns "" for keep-alives, comments,
@@ -43,6 +85,11 @@ export function sseFrameText(frame) {
   if (!data || data === "[DONE]") return "";
   let j;
   try { j = JSON.parse(data); } catch (e) { return ""; }
+  // OpenAI-format chunk (Runware): choices[0].delta.content. reasoning_content is never shown.
+  if (j && Array.isArray(j.choices)) {
+    const d = j.choices[0] && j.choices[0].delta;
+    return d && typeof d.content === "string" ? d.content : "";
+  }
   const cand = j.candidates && j.candidates[0];
   const parts = cand && cand.content && cand.content.parts;
   return parts ? parts.map((p) => p.text || "").join("") : "";

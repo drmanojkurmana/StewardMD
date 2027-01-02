@@ -1,6 +1,7 @@
 {
   "id": "lymphocytic_colitis",
   "name": "Lymphocytic colitis",
+  "hyTerms": ["microscopic colitis","intraepithelial lymphocytes","subepithelial collagen band","chronic watery, non-bloody diarrhoea","nocturnal symptoms","normal-appearing mucosa","coeliac disease","autoimmune thyroid disease","proton-pump inhibitors","non-steroidal anti-inflammatory drugs","Budesonide","loperamide","bile-acid sequestrants","Bile acid diarrhoea","Collagenous colitis","no increased colorectal cancer risk","Stool studies","segmental biopsies","chronic inflammation of the lamina propria","Thyroid function tests"],
   "aliases": [
     "microscopic colitis, lymphocytic type",
     "lymphocytic type microscopic colitis"
@@ -53,14 +54,16 @@
     ],
     "references": [
       "Sleisenger and Fordtran's Gastrointestinal and Liver Disease",
-      "British Society of Gastroenterology guidance on microscopic colitis"
+      "British Society of Gastroenterology guidance on microscopic colitis",
+      "Miehlke S et al: European guidelines on microscopic colitis: United European Gastroenterology and European Microscopic Colitis Group statements and recommendations. United European Gastroenterol J 9:13, 2021",
+      "Nguyen GC et al: American Gastroenterological Association Institute guideline on the medical management of microscopic colitis. Gastroenterology 150:242, 2016"
     ],
     "crossLinks": [],
     "management": [
       "Oral budesonide as first-line therapy to induce remission",
-      "Withdraw implicated drugs such as non-steroidal anti-inflammatory drugs, proton-pump inhibitors and other culprit agents",
+      "Withdraw drugs whose start matches symptom onset, such as non-steroidal anti-inflammatory drugs, proton-pump inhibitors and SSRIs",
       "Antidiarrhoeal agents such as loperamide for mild symptoms, with bile-acid sequestrants where bile-acid malabsorption contributes",
-      "Escalate refractory or steroid-dependent disease to immunomodulators or biologic therapy",
+      "Use low-dose budesonide maintenance for relapsing disease, and escalate budesonide-refractory disease to thiopurines, anti-TNF drugs or vedolizumab; mesalazine, probiotics and systemic prednisolone are not recommended",
       "Screen for and treat associated coeliac disease with a gluten-free diet, and associated autoimmune thyroid disease",
       "Reassure regarding the benign course with no increased colorectal cancer risk, and re-treat relapses with repeat budesonide courses"
     ]
@@ -103,6 +106,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of lymphocytic colitis."
+    },
+    {
+      "id": "lymphocytic_colitis-lymphocytic-colitis-total-management-ueg-emcg-2021-aga-bsg",
+      "title": "Lymphocytic Colitis Total Management (UEG-EMCG 2021 / AGA / BSG)",
+      "page": "/kb/pathways/lymphocytic-colitis-total-management-ueg-emcg-2021-aga-bsg.html"
     }
   ],
   "tables": [
@@ -278,7 +286,7 @@
           "parameter": "Withdraw culprit drugs",
           "cells": [
             {
-              "text": "NSAIDs, proton-pump inhibitors and other agents"
+              "text": "NSAIDs, proton-pump inhibitors and SSRIs whose start matches symptom onset"
             }
           ],
           "cite": "c1"
@@ -296,7 +304,7 @@
           "parameter": "Refractory disease",
           "cells": [
             {
-              "text": "Immunomodulators or biologic therapy"
+              "text": "Thiopurine, anti-TNF or vedolizumab after budesonide failure; not mesalazine"
             }
           ],
           "cite": "c1"
@@ -454,6 +462,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "lymphocytic-colitis-fig1",
+      "type": "image",
+      "title": "Lymphocytic Colitis Endoscopic and Histology",
+      "src": "v1/kb/media/lymphocytic-colitis-fig1.webp",
+      "alt": "Normal endoscopic colon appearance accompanied by a mucosal biopsy block diagram showing increased surface intraepithelial lymphocytes, lamina propria infiltrate, and normal collagen band.",
+      "caption": "Normal colonoscopy view and colonic mucosal block showing intraepithelial lymphocytes and normal collagen. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

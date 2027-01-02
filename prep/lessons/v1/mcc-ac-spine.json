@@ -3,7 +3,7 @@
  "module": "mcc-ac-spine",
  "subject": "mcc-acute-care",
  "title": "C-spine rule and cauda equina",
- "minutes": 7,
+ "minutes": 8,
  "steps": [
   {
    "tx": "The **Canadian C-spine rule** decides who needs imaging after neck trauma. High-risk factors include age 65 or older, dangerous mechanism such as a fall from a height of one metre or five stairs, and paraesthesia in the limbs. Any high-risk factor mandates imaging, usually CT in the emergency setting. A normal GCS does not exclude a fracture in older patients.",
@@ -116,6 +116,17 @@
    }
   },
   {
+   "tx": "The spinal scan shows a **rim enhancing collection** pressing on the cord, the abscess pattern of a **spinal epidural abscess**. Fever with worsening back pain and a fresh neurological deficit completes the classic trio, often in diabetes. **Staphylococcus aureus** leads the causes, and contrast MRI maps the pus while vancomycin plus ceftriaxone cover pending cultures.",
+   "say": "This lengthwise spine scan shows a dark pocket with a bright rim squashing the cord from behind, the look of infection collected outside the dura. Patients typically report fever with back pain that keeps worsening plus new weakness or numbness, often with diabetes in the background. The usual germ is Staphylococcus aureus. Contrast MRI defines the pocket while blood cultures incubate and strong antibiotics cover the wait.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/mcc-ac-spine-gen1.webp",
+    "alt": "Sagittal spinal MRI shows a rim enhancing collection compressing the cord.",
+    "caption": "Rim enhancing spinal collection pressing on the cord Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Cauda equina syndrome is a **surgical emergency** caused by compression of the lumbosacral nerve roots below the spinal cord tip. Presentations include **saddle anaesthesia**, new **urinary retention** or incontinence, bilateral leg symptoms and reduced anal tone. Suspected cases need urgent MRI and same-day spinal surgery review, because delay risks permanent bladder and bowel dysfunction.",
    "say": "Cauda equina syndrome is a surgical emergency caused by compression of the lumbosacral nerve roots below the spinal cord tip. Presentations include saddle anaesthesia, new urinary retention or incontinence, bilateral leg symptoms and reduced anal tone. Suspected cases need urgent MRI and same-day spinal surgery review, because delay risks permanent bladder and bowel dysfunction.",
    "vis": {
@@ -130,6 +141,51 @@
    "tx": "In a patient with **cauda equina compression** and retention, emergency decompression is the priority. Anaemia or coagulation results do not delay surgery. Oral steroids, repeat imaging or outpatient review are wrong. Early decompression gives the best chance of bladder, bowel and sexual recovery, so the timing matters more than the exact extent of the lesion.",
    "say": "In a patient with cauda equina compression and retention, emergency decompression is the priority. Anaemia or coagulation results do not delay surgery. Oral steroids, repeat imaging or outpatient review are wrong. Early decompression gives the best chance of bladder, bowel and sexual recovery, so timing matters more than the exact extent of the lesion.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: C-spine rule and cauda equina decisions cannot wait. Image after neck trauma if age is 65 or older, the mechanism is dangerous, or limbs tingle. Alert low-risk patients who turn 45 degrees each way may skip imaging. Cauda equina causes saddle anaesthesia, retention and bilateral leg symptoms. Arrange urgent MRI and decompress the same day. Spinal epidural abscess adds fever and deficit, usually Staphylococcus aureus. Cover with vancomycin plus ceftriaxone.",
+   "say": "High-yield for the exam: C-spine rule and cauda equina decisions cannot wait. Image after neck trauma if age is 65 or older, the mechanism is dangerous, or limbs tingle. Alert low-risk patients who turn 45 degrees each way may skip imaging. Cauda equina causes saddle anaesthesia, retention and bilateral leg symptoms. Arrange urgent MRI and decompress the same day. Spinal epidural abscess adds fever and deficit, usually Staphylococcus aureus. Cover with vancomycin plus ceftriaxone.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Age 65 or older",
+      "Imaging is required"
+     ],
+     [
+      "Dangerous mechanism",
+      "Fall of one metre or five stairs"
+     ],
+     [
+      "Limb tingling",
+      "High risk, obtain imaging"
+     ],
+     [
+      "Safe rotation",
+      "45 degrees each way if low risk"
+     ],
+     [
+      "Cauda equina",
+      "Saddle numbness plus retention"
+     ],
+     [
+      "Surgery timing",
+      "Same day, do not delay for bloods"
+     ],
+     [
+      "Epidural abscess",
+      "Fever, back pain, new deficit"
+     ],
+     [
+      "Usual germ",
+      "Staphylococcus aureus"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [],

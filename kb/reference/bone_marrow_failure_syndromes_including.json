@@ -1,6 +1,7 @@
 {
   "id": "bone_marrow_failure_syndromes_including",
   "name": "Bone Marrow Failure Syndromes Including Aplastic Anemia and Myelodysplasia",
+  "hyTerms": ["CD34+ early hematopoietic cells","interferon-gamma","Fas","PNH clones","Fanconi anemia","FANCA","telomere biology disorders","DKC1","TERT","Diamond-Blackfan","Shwachman-Diamond","biphasic","thumb/radial anomalies","dyskeratosis congenita","reticular hyperpigmentation","GATA2 deficiency","PNH clone","parvovirus B19","giant pronormoblasts","erythrocyte P antigen","transient aplastic crisis","20% marrow blasts","5q deletion MDS","SF3B1","ring sideroblasts","absolute neutrophil count <500/uL","platelet count <20,000/uL","alloimmunization","HLA typing","Glucocorticoids are not effective primary therapy","Revised International Prognostic Scoring System (IPSS-R)","IPSS-M","diepoxybutane","mitomycin C","VEXAS syndrome","UBA1","thymoma","allogeneic haematopoietic stem cell transplantation","antithymocyte globulin","ciclosporin"],
   "system": "Hematologic",
   "class": "non_infective",
   "chapter": 107,
@@ -117,14 +118,16 @@
       "Harrison 22e p.815",
       "Harrison 22e p.816",
       "Harrison 22e p.817",
-      "Harrison 22e p.818"
+      "Harrison 22e p.818",
+      "US FDA approval of luspatercept as first-line treatment of anaemia in lower-risk MDS, 28 August 2023 (COMMANDS trial)",
+      "US FDA approval of imetelstat for low to intermediate-1 risk MDS with transfusion-dependent anaemia, June 2024"
     ],
     "crossLinks": [],
     "management": [
       "For severe acquired aplastic anaemia, allogeneic haematopoietic stem cell transplantation in younger patients with a matched donor, or immunosuppressive therapy with antithymocyte globulin and ciclosporin, increasingly combined with the thrombopoietin-receptor agonist eltrombopag",
       "Transfusion support with red cells and platelets using leucodepleted and irradiated products, with iron chelation for transfusional iron overload",
       "Infection prevention and prompt treatment of neutropenic sepsis with broad-spectrum antibiotics and antifungal cover",
-      "For myelodysplastic syndromes, risk-adapted treatment with erythropoiesis-stimulating agents and lenalidomide (especially del(5q)) in lower-risk disease, and hypomethylating agents such as azacitidine or decitabine, or transplantation, in higher-risk disease",
+      "For myelodysplastic syndromes, risk-adapted treatment with erythropoiesis-stimulating agents, luspatercept (FDA first-line August 2023, COMMANDS), imetelstat (FDA June 2024 for transfusion-dependent disease) and lenalidomide (especially del(5q)) in lower-risk disease, and hypomethylating agents such as azacitidine or decitabine, or transplantation, in higher-risk disease",
       "For inherited bone marrow failure syndromes, tailored transplant conditioning with avoidance of excess radiation and alkylating agents, and androgens in selected cases",
       "Monitor blood counts, transfusion needs, PNH clone size and cytogenetics for clonal evolution to myelodysplasia or leukaemia",
       "Genetic counselling and family and donor screening where an inherited syndrome or germline predisposition is identified"
@@ -209,11 +212,6 @@
       "id": "c1",
       "label": "Harrison 22e, p.808-818",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 107-3",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -446,7 +444,7 @@
           "parameter": "Myelodysplastic syndromes",
           "cells": [
             {
-              "text": "Erythropoiesis-stimulating agents and lenalidomide (especially del(5q)) in lower-risk disease; azacitidine, decitabine or transplant in higher-risk disease"
+              "text": "Erythropoiesis-stimulating agents, luspatercept, imetelstat and lenalidomide (especially del(5q)) in lower-risk disease; azacitidine, decitabine or transplant in higher-risk disease"
             },
             {
               "text": "Risk-adapted"
@@ -659,6 +657,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "bone-marrow-failure-syndromes-including-fig1",
+      "type": "image",
+      "title": "Inherited Bone Marrow Failure Syndromes",
+      "src": "v1/kb/media/bone-marrow-failure-syndromes-including-fig1.webp",
+      "alt": "Illustration displaying a femur with hypocellular fatty marrow histology alongside an upper extremity demonstrating a radial ray deficiency and absent thumb.",
+      "caption": "Diagram showing hypocellular fatty bone marrow and upper limb radial ray defect. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

@@ -1,6 +1,7 @@
 {
   "id": "junctional_epidermolysis_bullosa",
   "name": "Junctional epidermolysis bullosa",
+  "hyTerms": ["hemidesmosomes","anchoring filaments","lamina lucida","lamina densa","Laminin-332","collagen XVII","bullous pemphigoid antigen 180","LAMA3","LAMB3","LAMC2","COL17A1","Dental enamel hypoplasia","exuberant granulation tissue","perioral and perinasal granulation tissue","immunofluorescence antigen mapping","Transmission electron microscopy","autosomal recessive","junctional level of cleavage","staphylococcal scalded skin syndrome","Aplasia cutis congenita","Epidermolysis bullosa simplex","Dystrophic epidermolysis bullosa","non-adherent dressings","laryngeal and tracheal granulation tissue","Failure to thrive","high infant mortality","enamel defects"],
   "aliases": [
     "JEB",
     "laminin-332 deficiency",
@@ -60,11 +61,12 @@
     ],
     "references": [
       "Rook's Textbook of Dermatology",
-      "Fitzpatrick's Dermatology in General Medicine"
+      "Fitzpatrick's Dermatology in General Medicine",
+      "DEBRA of America, approved EB treatments: beremagene geperpavec (Vyjuvek, 2023, dystrophic EB), birch triterpenes gel (Filsuvez, 2023, junctional and dystrophic EB from 6 months), prademagene zamikeracel (Zevaskyn, 2025, recessive dystrophic EB)"
     ],
     "crossLinks": [],
     "management": [
-      "Provide meticulous atraumatic wound care with non-adherent dressings, blister lancing and protection of fragile skin from shearing",
+      "Provide meticulous atraumatic wound care with non-adherent dressings, blister lancing and protection of fragile skin from shearing; birch triterpene gel (Filsuvez, FDA 2023) is approved for wounds in junctional EB from 6 months",
       "Prevent and treat wound and systemic infection with surveillance swabs, topical antiseptics and culture-directed antibiotics",
       "Give aggressive nutritional support and correct anaemia and micronutrient deficiencies to sustain growth and healing",
       "Monitor and protect the airway for laryngeal and tracheal granulation tissue and involvement",
@@ -111,6 +113,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of junctional epidermolysis bullosa."
+    },
+    {
+      "id": "junctional_epidermolysis_bullosa-epidermolysis-bullosa-acquisita-eba-junctional-eb-jeb-total-management-bad-eadv-debra",
+      "title": "Epidermolysis Bullosa Acquisita (EBA) & Junctional EB (JEB) Total Management (BAD / EADV / DEBRA)",
+      "page": "/kb/pathways/epidermolysis-bullosa-acquisita-eba-junctional-eb-jeb-total-management-bad-eadv-debra.html"
     }
   ],
   "tables": [
@@ -140,7 +147,7 @@
         ],
         [
           "Management Strategy",
-          "Provide meticulous atraumatic wound care with non-adherent dressings, blister lancing and protection of fragile skin from shearing",
+          "Provide meticulous atraumatic wound care with non-adherent dressings, blister lancing and protection of fragile skin from shearing; birch triterpene gel (Filsuvez, FDA 2023) is approved for wounds in junctional EB from 6 months",
           "Core treatment modality"
         ],
         [
@@ -471,6 +478,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "junctional-epidermolysis-bullosa-fig1",
+      "type": "image",
+      "title": "Junctional Epidermolysis Bullosa Ultrastructure",
+      "src": "v1/kb/media/junctional-epidermolysis-bullosa-fig1.webp",
+      "alt": "Ultrastructural skin illustration showing basal keratinocytes, hemidesmosomes, and a blister split occurring within the lamina lucida above the lamina densa.",
+      "caption": "Cutaway diagram of epidermal-dermal junction displaying cleavage plane within the lamina lucida. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

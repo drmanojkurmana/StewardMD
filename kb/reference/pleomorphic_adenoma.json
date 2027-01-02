@@ -1,6 +1,7 @@
 {
   "id": "pleomorphic_adenoma",
   "name": "Pleomorphic adenoma",
+  "hyTerms": ["myoepithelial cell","HMGA2","chondromyxoid","incomplete pseudocapsule","satellite nodules","commonest salivary gland neoplasm","superficial lobe","biphasic","hyaline stroma","8q12","12q","CTNNB1-PLAG1","simple enucleation","superficial or partial parotidectomy","facial nerve preservation","Fine-needle aspiration cytology","metachromatic fibrillary matrix","malignant transformation","carcinoma ex pleomorphic adenoma","dumbbell-shaped mass","medial displacement of the tonsil","Facial nerve weakness or palsy","Fixation to skin or deep tissues","cervical lymphadenopathy","tumour spillage","multinodular recurrence","Ultrasound","T2-hyperintense","Warthin tumour","Basal cell adenoma","Myoepithelioma","Adenoid cystic carcinoma","Mucoepidermoid carcinoma","Schwannoma of the facial nerve","capsular rupture","adjuvant radiotherapy"],
   "aliases": [
     "Benign mixed tumour",
     "Mixed tumour of salivary gland"
@@ -110,6 +111,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of pleomorphic adenoma."
+    },
+    {
+      "id": "pleomorphic_adenoma-pleomorphic-adenoma-warthin-tumour-total-management-aao-hns-asco-nccn-bahno",
+      "title": "Pleomorphic Adenoma & Warthin Tumour Total Management (AAO-HNS / ASCO / NCCN / BAHNO)",
+      "page": "/kb/pathways/pleomorphic-adenoma-warthin-tumour-total-management-aao-hns-asco-nccn-bahno.html"
     }
   ],
   "tables": [
@@ -441,6 +447,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "pleomorphic-adenoma-fig1",
+      "type": "image",
+      "title": "Parotid Pleomorphic Adenoma MRI",
+      "src": "v1/kb/media/pleomorphic-adenoma-fig1.webp",
+      "alt": "Axial T2 and contrast MRI show lobulated T2 bright superficial parotid mass",
+      "caption": "Axial MRI of lobulated parotid mass with surgical guidance. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

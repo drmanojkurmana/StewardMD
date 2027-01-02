@@ -1,6 +1,7 @@
 {
   "id": "peritonsillar_abscess",
   "name": "Peritonsillar abscess",
+  "hyTerms": ["peritonsillar space","acute tonsillitis","Weber","trismus","muffled hot-potato voice","drooling","foul breath","bulging, congested soft palate","uvula","Needle aspiration","incision and drainage","penicillin with metronidazole","co-amoxiclav","interval tonsillectomy","Contrast CT of the neck","parapharyngeal space","deep neck infection","airway obstruction","airway compromise","stridor","Infectious mononucleosis","Parapharyngeal or retropharyngeal abscess","Epiglottitis","Systemic sepsis","corticosteroid"],
   "aliases": [
     "quinsy",
     "peritonsillar cellulitis progressing to abscess"
@@ -104,6 +105,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of peritonsillar abscess."
+    },
+    {
+      "id": "peritonsillar_abscess-peritonsillar-abscess-quinsy-total-management-aao-hns-idsa-ent-uk",
+      "title": "Peritonsillar Abscess (Quinsy) Total Management (AAO-HNS / IDSA / ENT-UK)",
+      "page": "/kb/pathways/peritonsillar-abscess-quinsy-total-management-aao-hns-idsa-ent-uk.html"
     }
   ],
   "tables": [
@@ -455,6 +461,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "peritonsillar-abscess-fig1",
+      "type": "image",
+      "title": "Peritonsillar Abscess Oral Findings",
+      "src": "v1/kb/media/peritonsillar-abscess-fig1.webp",
+      "alt": "Open mouth photograph with congested bulging soft palate, contralaterally deviated oedematous uvula and inferomedial tonsil displacement",
+      "caption": "Intraoral photo showing bulging palate and displaced tonsil. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

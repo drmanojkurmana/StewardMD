@@ -1,6 +1,7 @@
 {
   "id": "DEVICE_INFECTION",
   "name": "Device-Related Infection (CIED / Vascular Catheter)",
+  "hyTerms": ["avascular foreign surface","generator pocket","intravascular leads","CIED-IE","skin flora","coagulase-negative staphylococci","valvular infection","implanted defibrillators","cardiac resynchronization devices","permanent pacemakers","Staphylococcus aureus bacteremia","coagulase-negative staphylococcal bacteremia","Relapse of bloodstream infection","pyogenic collection","Lead vegetation >2 cm","pulmonary embolism","TEE","complete hardware removal","Transesophageal echocardiography","vegetations","blood culture sets","FDG-PET/CT","monomicrobial S. aureus bacteremia","vertebral osteomyelitis","suppressive therapy"],
   "class": "infective",
   "system": "Cardiovascular",
   "coding": {
@@ -162,7 +163,7 @@
     ],
     [
       "lit",
-      ") raises concern for device-related infection. Source control (device removal/exchange where feasible) is as important as antibiotics — antibiotics alone frequently fail to clear infection while the device remains in place, particularly for biofilm-forming organisms."
+      ") raises concern for device-related infection. Source control (device removal/exchange where feasible) is as important as antibiotics: antibiotics alone frequently fail to clear infection while the device remains in place, particularly for biofilm-forming organisms."
     ]
   ],
   "enrichment": {
@@ -259,6 +260,11 @@
         }
       ],
       "caption": "Clinical decision and evaluation pathway for device-related infection (cied / vascular catheter)."
+    },
+    {
+      "id": "DEVICE_INFECTION-device-related-infection-clabsi-pji-cied-total-management-idsa",
+      "title": "Device-Related Infection (CLABSI / PJI / CIED) Total Management (IDSA)",
+      "page": "/kb/pathways/device-related-infection-clabsi-pji-cied-total-management-idsa.html"
     }
   ],
   "tables": [
@@ -880,6 +886,26 @@
           "label": "No"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "device-infection-fig1",
+      "type": "image",
+      "title": "Device Related Pacemaker Line Infection",
+      "src": "v1/kb/media/device-infection-fig1.webp",
+      "alt": "Torso with pacemaker and central line, biofilm stages, pathogen and management table.",
+      "caption": "Pacemaker and central line infection sites with biofilm stages. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "device-infection-fig2",
+      "type": "image",
+      "title": "Pacemaker Lead Vegetations on Echocardiography",
+      "src": "v1/kb/media/device-infection-fig2.webp",
+      "alt": "Echocardiogram of right heart showing bright pacemaker lead through tricuspid valve with attached oscillating vegetations in right atrium.",
+      "caption": "Transoesophageal echocardiogram showing oscillating vegetations attached to pacemaker lead. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

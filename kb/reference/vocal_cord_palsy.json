@@ -1,6 +1,7 @@
 {
   "id": "vocal_cord_palsy",
   "name": "Vocal cord palsy",
+  "hyTerms": ["recurrent laryngeal nerves","loops under the aortic arch","residual muscle tone","breathy, weak voice","cords may sit near the midline","thyroid surgery","mediastinal or lung disease","injection or medialisation","medialisation thyroplasty","Injection medialisation","tracheostomy","silent aspiration","poor glottic closure","cricoarytenoid joint fixation","skull base to chest","laryngeal electromyography","aspiration precautions","cordotomy","arytenoidectomy","skull base or brainstem lesion","Myasthenia gravis affecting laryngeal muscles","Post-intubation laryngeal injury","vagus and recurrent laryngeal nerve","Laryngeal carcinoma restricting cord movement"],
   "aliases": [
     "vocal fold paralysis",
     "recurrent laryngeal nerve palsy",
@@ -105,6 +106,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of vocal cord palsy."
+    },
+    {
+      "id": "vocal_cord_palsy-vocal-cord-paralysis-total-management-aao-hns",
+      "title": "Vocal Cord Paralysis Total Management (AAO-HNS)",
+      "page": "/kb/pathways/vocal-cord-paralysis-total-management-aao-hns.html"
     }
   ],
   "tables": [
@@ -371,6 +377,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "vocal-cord-palsy-fig1",
+      "type": "image",
+      "title": "Vocal Cord Palsy Laryngoscopy",
+      "src": "v1/kb/media/vocal-cord-palsy-fig1.webp",
+      "alt": "Laryngoscopy shows immobile paramedian cord beside vagus nerve and lung tumour diagram.",
+      "caption": "Laryngoscopy shows immobile cord with vagal nerve tumour diagram. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

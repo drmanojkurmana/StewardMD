@@ -1,0 +1,126 @@
+{
+ "id": "mesenteric-ischaemia",
+ "title": "Mesenteric ischaemia",
+ "subject": "gastroenterology",
+ "population": "Adults",
+ "basis": "international",
+ "aliases": [
+  "Mesenteric ischaemia",
+  "Acute mesenteric ischaemia",
+  "Bowel ischaemia",
+  "SMA embolism",
+  "Mesenteric venous thrombosis",
+  "Ischaemic colitis"
+ ],
+ "summary": "Suspect acute mesenteric ischaemia immediately in any older patient (especially with atrial fibrillation, recent MI, or vascular disease) presenting with sudden severe abdominal pain 'out of proportion to physical exam'.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Classic acute arterial embolism/thrombosis (SMA): Sudden, excruciating, poorly localised central abdominal pain OUT OF PROPORTION to a initially soft, non-tender abdomen, often accompanied by forceful vomiting or watery/bloody diarrhoea ('gut emptying').",
+    "High-risk profile: Atrial fibrillation (especially subtherapeutic/missed anticoagulation), LV thrombus, severe atherosclerosis, low-flow shock/vasopressors (NOMI), or hypercoagulable state/cirrhosis (mesenteric venous thrombosis).",
+    "Late ominous signs (indicate transmural bowel infarction, mortality >70%): peritoneal rigidity, abdominal distension, shock, lactic acidosis, and bloody stools.",
+    "Chronic mesenteric ischaemia: postprandial pain 30 to 60 min after meals ('intestinal angina'), fear of eating (sitophobia), and marked weight loss."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Suspect acute mesenteric ischaemia immediately in any older patient (especially with atrial fibrillation, recent MI, or vascular disease) presenting with sudden severe abdominal pain 'out of proportion to physical exam'; obtain a biphasic CT angiography (CTA) urgently, resuscitate with IV fluids, start IV unfractionated heparin and broad-spectrum antibiotics, and involve vascular/general surgery immediately.",
+    "Keep NBM, insert 2 large-bore IV lines, resuscitate with balanced crystalloids (avoid aggressive vasoconstrictors like high-dose phenylephrine if possible), and insert NG tube + Foley catheter.",
+    "Order an IMMEDIATE biphasic CT angiography (CTA) of abdomen/pelvis (arterial + portal venous phases), do NOT delay for serum creatinine if AMI is suspected (mortality of missed AMI far exceeds contrast risk).",
+    "Start therapeutic IV Unfractionated Heparin immediately (unless active major haemorrhage) and broad-spectrum IV antibiotics covering Gram-negatives and anaerobes.",
+    "Call general surgery and vascular/interventional radiology immediately, every hour of delay sharply increases bowel necrosis and mortality."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Biphasic CT Angiography (CTA) abdomen/pelvis (gold standard, >93% sensitivity): SMA filling defect/occlusion, bowel wall thickening or thinning, absent mucosal enhancement, pneumatosis intestinalis, or portal venous gas.",
+    "Arterial/venous blood gas + serum lactate (NOTE: normal early lactate does NOT exclude AMI!), CBC (marked leukocytosis), D-dimer (sensitive but non-specific), coags, RFT, LFT, blood group & crossmatch, and 12-lead ECG (atrial fibrillation)."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Peritonitis, bowel necrosis, or haemodynamic instability: Immediate emergency laparotomy (revascularisation via embolectomy/bypass + resection of frankly necrotic bowel + planned 'second-look' laparotomy at 24 to 48 hours to preserve borderline bowel).",
+    "Arterial occlusion WITHOUT peritonitis/infarction: Urgent endovascular revascularisation (aspiration thrombectomy, catheter-directed thrombolysis, angioplasty/stenting) or open surgical embolectomy.",
+    "Mesenteric venous thrombosis (MVT) without peritonitis: Immediate therapeutic systemic anticoagulation (IV UFH -> LMWH/warfarin/DOAC) often suffices without surgery.",
+    "Non-occlusive mesenteric ischaemia (NOMI): Reverse underlying low-flow shock/heart failure, optimise volume/cardiac output, reduce vasopressors; consider intra-arterial papaverine."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Immediate ICU/HDU admission and emergency vascular + general surgery activation for ALL suspected acute mesenteric ischaemia.",
+    "Elective vascular surgery referral for chronic mesenteric ischaemia ('intestinal angina')."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Ruling out acute mesenteric ischaemia because the abdomen is soft or initial serum lactate is normal, both are normal early when bowel is still salvageable.",
+    "Delaying CT angiography to wait for serum creatinine results or ordering a non-contrast CT (cannot visualise mesenteric vessels).",
+    "Failing to start immediate IV heparin and antibiotics once AMI is suspected."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Immediate anticoagulation",
+   "dose": "Unfractionated Heparin 80 units/kg IV bolus (max 5000 to 10,000 U) then 18 units/kg/h IV infusion (target aPTT 1.5 to 2.5x control; easily reversible for surgery)."
+  },
+  {
+   "name": "Broad-spectrum IV antibiotics (gut translocation/perforation)",
+   "dose": "Piperacillin-Tazobactam 4.5 g IV q6 to 8h OR Ceftriaxone 2 g IV OD + Metronidazole 500 mg IV q8h (or Meropenem 1 g IV q8h if septic shock/ESBL risk)."
+  },
+  {
+   "name": "Analgesia",
+   "dose": "Fentanyl 50 to 100 mcg IV or Morphine 2 to 5 mg IV titrated."
+  },
+  {
+   "name": "Child dose",
+   "dose": "Very rare in children (consider midgut volvulus or necrotising enterocolitis instead)."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "UFH needs no renal dose adjustment (preferred over LMWH in AKI); adjust piperacillin-tazobactam/meropenem if CrCl <30 to 40; do NOT withhold CTA solely for elevated creatinine in suspected AMI."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "Extremely rare; UFH and ceftriaxone/metronidazole are safe; emergency surgery/revascularisation takes priority for maternal survival."
+  }
+ ],
+ "sources": [
+  {
+   "org": "WSES",
+   "title": "Acute mesenteric ischemia: updated guidelines of the World Society of Emergency Surgery",
+   "year": 2022,
+   "url": "https://doi.org/10.1186/s13017-022-00443-x"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ },
+ "figures": [
+  {
+   "id": "chronic-mesenteric-ischaemia-fig2",
+   "type": "image",
+   "title": "Chronic superior mesenteric artery stenosis",
+   "src": "v1/kb/media/chronic-mesenteric-ischaemia-fig2.webp",
+   "alt": "Sagittal CT angiogram of the upper abdomen with a red arrow pointing at the narrowed origin of the superior mesenteric artery.",
+   "caption": "CT angiogram in chronic mesenteric ischaemia showing stenosis of the superior mesenteric artery origin with meandering mesenteric collaterals. A red arrow marks the stenosis and an [AL] orientation label is retained. Image: Omar Oda, CC BY 2.0, Wikimedia Commons.",
+   "ar": 1.4085,
+   "credit": "Omar Oda",
+   "licence": "CC BY 2.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stenosis_of_the_superior_mesenteric_artery.jpg"
+  }
+ ]
+}

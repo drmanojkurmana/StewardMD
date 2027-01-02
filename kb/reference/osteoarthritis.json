@@ -1,6 +1,7 @@
 {
   "id": "osteoarthritis",
   "name": "Osteoarthritis",
+  "hyTerms": ["hyaline articular cartilage","subchondral bony plate","marginal osteophyte outgrowth","type 2 collagen","aggrecan","MMPs","ADAMTS-5","BMP-2","TGF-beta","VEGF","GDF5","Heberden's nodes","Bouchard's nodes","loss of internal rotation","Morning stiffness","brief (<30 min)","first MTP joint","DIP joints","thumb base","joint-space narrowing","Osteophytes","white count >1000/uL","Topical non-steroidal anti-inflammatory drugs","duloxetine","Intra-articular corticosteroid injection","joint replacement","WOMAC index","hyaluronic acid","lubricin"],
   "system": "Rheumatology",
   "class": "non_infective",
   "chapter": 383,
@@ -60,7 +61,8 @@
     ],
     "severityClassification": "Harrison's chapter 383 does not present a single formal grading scale; OA is characterized clinically along a spectrum from early, episodic activity-related pain with brief morning stiffness to advanced/end-stage disease with continuous and nocturnal pain. The chapter references the WOMAC index as a patient-reported outcome measure of pain, stiffness, and function (Harrison 22e p.2952).",
     "references": [
-      "Harrison 22e p.2949"
+      "Harrison 22e p.2949",
+      "National Institute for Health and Care Excellence. Osteoarthritis in over 16s: diagnosis and management (NG226). 2022"
     ],
     "crossLinks": [
       "rheumatoid",
@@ -68,7 +70,7 @@
     ],
     "management": [
       "Core non-pharmacological management with patient education, individualised exercise including muscle strengthening and aerobic activity, and weight loss in the overweight",
-      "Topical non-steroidal anti-inflammatory drugs first-line, with oral NSAIDs at the lowest effective dose, adjunctive analgesia and consideration of duloxetine for persistent pain",
+      "Topical non-steroidal anti-inflammatory drugs first-line for knee osteoarthritis, then oral NSAIDs at the lowest effective dose for the shortest time with gastroprotection; do not routinely offer paracetamol or weak opioids, and avoid strong opioids, which give little benefit and carry long-term harm",
       "Intra-articular corticosteroid injection for painful flares of the affected joint",
       "Physical adjuncts such as walking aids, appropriate footwear and braces to offload and support symptomatic joints",
       "Referral for joint replacement or other surgery in end-stage disease with refractory pain and functional limitation",
@@ -106,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of osteoarthritis."
+    },
+    {
+      "id": "osteoarthritis-osteoarthritis-total-management-acr-af-2019-oarsi-2019-nice-ng226-ioa-india",
+      "title": "Osteoarthritis Total Management (ACR/AF 2019 / OARSI 2019 / NICE NG226 / IOA India)",
+      "page": "/kb/pathways/osteoarthritis-total-management-acr-af-2019-oarsi-2019-nice-ng226-ioa-india.html"
     }
   ],
   "tables": [
@@ -653,6 +660,24 @@
       "alt": "Composite image showing common OA joint involvement, Heberden's and Bouchard's nodes in hands, and a diagram of joint pathology with cartilage loss and osteophytes.",
       "caption": "Commonly affected joints, hand nodes, and pathological changes in OA. Illustration: StewardMD original.",
       "ar": 1.8349
+    },
+    {
+      "id": "osteoarthritis-fig2",
+      "type": "image",
+      "title": "Osteoarthritis and Rheumatoid Arthritis Pathology",
+      "src": "v1/kb/media/osteoarthritis-fig2.webp",
+      "alt": "Medical illustration comparing osteoarthritis cartilage loss, osteophytes, and eburnation against rheumatoid arthritis inflammatory pannus and erosions, including distinctive DIP and MCP hand deformities.",
+      "caption": "Illustration comparing knee joint pathology and hand joint distribution patterns. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "osteoarthritis-fig3",
+      "type": "image",
+      "title": "Knee Osteoarthritis Signs",
+      "src": "v1/kb/media/osteoarthritis-fig3.webp",
+      "alt": "Knee radiograph showing joint narrowing, osteophytes, sclerosis and cysts",
+      "caption": "Radiograph showing knee narrowing, osteophytes, sclerosis, cysts. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

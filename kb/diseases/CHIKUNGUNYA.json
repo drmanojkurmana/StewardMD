@@ -1,6 +1,7 @@
 {
   "id": "CHIKUNGUNYA",
   "name": "Chikungunya",
+  "hyTerms": ["arthropod-borne alphavirus","Togaviridae","Aedes mosquitoes","arthralgia","osteoarthritis","HLA-B27","cryoglobulins","saddleback pattern","Migratory polyarthritis","periarticular swelling","frank effusions","defervescence","bullous","petechiae","epistaxis","viral hemorrhagic fever","dengue coinfection","chronic, sometimes disabling arthritis","maternal-fetal transmission","intrapartum","fetal death","live-attenuated chikungunya vaccine","immunocompromised persons","Cardiorespiratory, neurologic, renal, or ocular complications","vertical transmission"],
   "class": "infective",
   "system": "Tropical Fever",
   "coding": {
@@ -64,7 +65,7 @@
     },
     {
       "test": "Dengue NS1/serology (concurrent testing)",
-      "why": "Co-circulation with dengue is common and clinical distinction is imperfect — concurrent testing avoids missing dengue, which has different monitoring needs."
+      "why": "Co-circulation with dengue is common and clinical distinction is imperfect: concurrent testing avoids missing dengue, which has different monitoring needs."
     },
     {
       "test": "CBC",
@@ -100,7 +101,7 @@
   },
   "reason": [
     "lit",
-    "Fever with severe, often symmetric, small-joint polyarthralgia (the hallmark feature distinguishing chikungunya from dengue) is consistent with chikungunya virus infection — another Aedes-transmitted viral illness. Antibiotics have no role. Management is supportive, focused on analgesia, since joint symptoms can persist for weeks to months after the acute febrile illness resolves."
+    "Fever with severe, often symmetric, small-joint polyarthralgia (the hallmark feature distinguishing chikungunya from dengue) is consistent with chikungunya virus infection: another Aedes-transmitted viral illness. Antibiotics have no role. Management is supportive, focused on analgesia, since joint symptoms can persist for weeks to months after the acute febrile illness resolves."
   ],
   "enrichment": {
     "harrison": {
@@ -180,6 +181,11 @@
         }
       ],
       "caption": "Clinical decision and evaluation pathway for chikungunya."
+    },
+    {
+      "id": "CHIKUNGUNYA-chikungunya-total-management-who-2025-nvbdcp-india",
+      "title": "Chikungunya Total Management (WHO 2025 / NVBDCP India)",
+      "page": "/kb/pathways/chikungunya-total-management-who-2025-nvbdcp-india.html"
     }
   ],
   "tables": [
@@ -675,6 +681,26 @@
           "label": "No"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "chikungunya-fig1",
+      "type": "image",
+      "title": "Chikungunya Transmission and Arthritis",
+      "src": "v1/kb/media/chikungunya-fig1.webp",
+      "alt": "Feeding mosquito and viremia flowchart, synovial joint inflammation diagram, bent posture figure with painful joints, diagnostic timeline.",
+      "caption": "Mosquito bite diagram, inflamed joint closeup, stooped patient, and timeline. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "chikungunya-fig2",
+      "type": "image",
+      "title": "Chikungunya Hand Arthritis",
+      "src": "v1/kb/media/chikungunya-fig2.webp",
+      "alt": "Hand radiographs show symmetric periarticular soft tissue swelling and tenosynovitis with preserved joint spaces and no erosions.",
+      "caption": "Radiograph shows symmetric hand swelling without bone erosions. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

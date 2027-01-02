@@ -1,6 +1,7 @@
 {
   "id": "disorders_of_the_neurohypophysis",
   "name": "Disorders of the Neurohypophysis",
+  "hyTerms": ["AVP deficiency","AVP resistance","IgG4 hypophysitis","AVP-neurophysin II mutations","aquaporin-2","lithium","AVPR2/AQP2 mutations","Primary polydipsia","Hypodipsic/adipsic hypernatremia","SIAD","arginine vasopressin","oxytocin","paraventricular and supraoptic nuclei","anteromedial hypothalamic osmoreceptors","plasma osmolality of ~275 mosmol/L","sodium ~135 meq/L","Nausea/emetic stimuli","glucocorticoid deficiency","V2 receptors","collecting-duct principal cells","24-h urine volume",">40-50 mL/kg",">3 L/d","Copeptin",">21.4 pmol/L",">4.9 pmol/L","plasma sodium >=150 mmol/L","hypertonic saline","posterior pituitary bright spot","placental N-terminal aminopeptidase","DDAVP","cerebral edema","water deprivation test","Secondary adrenal insufficiency","Desmopressin","thiazide diuretics","amiloride","NSAIDs","rhabdomyolysis","acute renal failure"],
   "system": "Endocrine",
   "class": "non_infective",
   "chapter": 393,
@@ -197,11 +198,6 @@
       "label": "Merck Manual Professional, Hyponatremia",
       "url": "https://www.merckmanuals.com/professional/endocrine-and-metabolic-disorders/electrolyte-disorders/hyponatremia",
       "kind": "web"
-    },
-    {
-      "id": "c4",
-      "label": "Tables PDF, Drugs causing SIADH",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -728,6 +724,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "disorders-of-the-neurohypophysis-fig1",
+      "type": "image",
+      "title": "AVP Physiology",
+      "src": "v1/kb/media/disorders-of-the-neurohypophysis-fig1.webp",
+      "alt": "Diagram illustrating AVP synthesis in hypothalamus, release from neurohypophysis, and its action on kidney collecting duct principal cells via V2 receptors and aquaporin-2 to reabsorb water.",
+      "caption": "AVP synthesis, release, and action in kidney for water balance. Illustration: StewardMD original.",
+      "ar": 1.8349
     }
   ]
 }

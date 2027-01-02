@@ -1,0 +1,264 @@
+{
+  "id": "hypertensive_encephalopathy",
+  "name": "Hypertensive encephalopathy and malignant hypertension",
+  "hyTerms": [
+    "Fundoscopy",
+    "CT or MRI brain",
+    "Creatinine, electrolytes and urine dipstick",
+    "Blood count, film and clotting",
+    "Pregnancy test",
+    "Tests for secondary hypertension",
+    "Ischaemic or haemorrhagic stroke",
+    "Eclampsia",
+    "Thrombotic thrombocytopenic purpura",
+    "Severe raised pressure without organ damage",
+    "Encephalitis or status epilepticus",
+    "High-dependency care with arterial pressure monitoring",
+    "Intravenous labetalol, or nicardipine if asthmatic",
+    "Malignant hypertension without other organ damage"
+  ],
+  "aliases": [
+    "malignant hypertension",
+    "accelerated hypertension",
+    "hypertensive emergency with encephalopathy"
+  ],
+  "class": "non_infective",
+  "system": "Cardiovascular / Neurology",
+  "specialty": "General Medicine / Cardiology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Kulkarni S et al. Management of hypertensive crisis: British and Irish Hypertension Society position document. Journal of Human Hypertension, 2022",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Very high blood pressure with headache, vomiting, confusion, seizures or visual change from brain swelling",
+      "Malignant hypertension means severe pressure (diastolic usually 120 mmHg or more) with retinal haemorrhages, exudates or disc swelling in both eyes",
+      "Look at the fundus in every patient with suspected malignant hypertension",
+      "Exclude stroke and intracranial haemorrhage by imaging first",
+      "Lower the pressure in a controlled way: too fast causes stroke, blindness and heart or kidney injury"
+    ],
+    "pathophysiology": "When pressure exceeds the limit of brain autoregulation, vessels leak and the brain swells, often at the back (PRES). In malignant hypertension small arteries develop fibrinoid necrosis, damaging eye, kidney and blood cells. Long-standing hypertension shifts the safe range upwards.",
+    "additionalDifferentials": [
+      "Ischaemic or haemorrhagic stroke: Focal signs; imaging",
+      "Eclampsia: Pregnancy",
+      "Thrombotic thrombocytopenic purpura",
+      "Severe raised pressure without organ damage",
+      "Encephalitis or status epilepticus"
+    ],
+    "additionalInvestigations": [
+      "Fundoscopy: Haemorrhages, cotton-wool spots or papilloedema",
+      "CT or MRI brain: Excludes bleeding and stroke; MRI may show PRES",
+      "Creatinine, electrolytes and urine dipstick: Kidney injury, blood or protein",
+      "Blood count, film and clotting: Microangiopathic haemolysis or DIC",
+      "Pregnancy test: Eclampsia changes treatment",
+      "Tests for secondary hypertension: Once stable"
+    ],
+    "redFlags": [
+      "Seizure or falling consciousness",
+      "Visual loss",
+      "Kidney injury or haemolysis",
+      "Pregnancy"
+    ],
+    "prognosis": "Symptoms usually ease as pressure is lowered safely. Untreated malignant hypertension damages kidneys, eyes, brain and heart.",
+    "pitfalls": [
+      "Using short-acting nifedipine, including under the tongue",
+      "Bringing pressure to normal within hours",
+      "Skipping fundoscopy",
+      "Starting an ACE inhibitor in the acute phase"
+    ],
+    "management": [
+      "High-dependency care with arterial pressure monitoring: For encephalopathy",
+      "Intravenous labetalol, or nicardipine if asthmatic: Lower mean pressure by no more than 20 to 25 percent over several hours",
+      "Malignant hypertension without other organ damage: Oral treatment (amlodipine, long-acting nifedipine or a beta-blocker): below 200/120 in 24 hours, below 160/100 in a week",
+      "Treat seizures and pain: Alongside pressure control",
+      "Look for a secondary cause: Kidney disease, renal artery stenosis, adrenal disease and drugs",
+      "Long-term treatment and follow-up: Target below 140/90 within 6 to 12 weeks"
+    ],
+    "references": [
+      "Kulkarni S et al. Management of hypertensive crisis: British and Irish Hypertension Society position document. Journal of Human Hypertension, 2022. https://pmc.ncbi.nlm.nih.gov/articles/PMC10539169/"
+    ],
+    "crossLinks": [
+      "posterior_reversible_encephalopathy_syndrome",
+      "primary_hypertension",
+      "htn_emergency",
+      "eclampsia",
+      "hypertensive_heart_disease"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Kulkarni S et al. Management of hypertensive crisis: British and Irish Hypertension Society position document. Journal of Human Hypertension, 2022",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10539169/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "hypertensive_encephalopathy-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Fundoscopy",
+          "cells": [
+            {
+              "text": "Haemorrhages, cotton-wool spots or papilloedema"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CT or MRI brain",
+          "cells": [
+            {
+              "text": "Excludes bleeding and stroke; MRI may show PRES"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Creatinine, electrolytes and urine dipstick",
+          "cells": [
+            {
+              "text": "Kidney injury, blood or protein"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood count, film and clotting",
+          "cells": [
+            {
+              "text": "Microangiopathic haemolysis or DIC"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Pregnancy test",
+          "cells": [
+            {
+              "text": "Eclampsia changes treatment"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Tests for secondary hypertension",
+          "cells": [
+            {
+              "text": "Once stable"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "hypertensive_encephalopathy-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Ischaemic or haemorrhagic stroke",
+          "cells": [
+            {
+              "text": "Focal signs; imaging"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Eclampsia",
+          "cells": [
+            {
+              "text": "Pregnancy"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "hypertensive_encephalopathy-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "High-dependency care with arterial pressure monitoring",
+          "cells": [
+            {
+              "text": "For encephalopathy"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Intravenous labetalol, or nicardipine if asthmatic",
+          "cells": [
+            {
+              "text": "Lower mean pressure by no more than 20 to 25 percent over several hours"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Malignant hypertension without other organ damage",
+          "cells": [
+            {
+              "text": "Oral treatment (amlodipine, long-acting nifedipine or a beta-blocker): below 200/120 in 24 hours, below 160/100 in a week"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat seizures and pain",
+          "cells": [
+            {
+              "text": "Alongside pressure control"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Look for a secondary cause",
+          "cells": [
+            {
+              "text": "Kidney disease, renal artery stenosis, adrenal disease and drugs"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Long-term treatment and follow-up",
+          "cells": [
+            {
+              "text": "Target below 140/90 within 6 to 12 weeks"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

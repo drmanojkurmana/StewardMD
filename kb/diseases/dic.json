@@ -1,6 +1,7 @@
 {
   "id": "dic",
   "name": "Disseminated intravascular coagulation",
+  "hyTerms": ["uncontrolled thrombin generation","tissue factor expression","neutrophil extracellular trap formation","polyphosphates","thrombo-inflammation","microvascular occlusion","red cell fragmentation/hemolysis","secondary hyperfibrinolysis","Purpura fulminans","protein C pathway deficiency","ARDS","abruptio placentae","amniotic fluid embolism","acute promyelocytic leukemia","petechiae","ecchymoses","Chronic (low-grade, compensated) DIC","giant hemangioma","FDP/d-dimer","thrombocytopenia","ISTH overt-DIC score","d-Dimer assays","Platelets >100x10^9/L","non-overt/low-grade DIC","overt DIC","schistocytes","Fibrin degradation products","ADAMTS13","TTP","Vitamin K deficiency"],
   "class": "non_infective",
   "system": "Hematology",
   "coding": {
@@ -24,10 +25,10 @@
       "mucocutaneousBleeding",
       "thrombocytopenia"
     ],
-    "reasoningTemplate": "Diffuse bleeding with thrombocytopenia and deranged coagulation suggests DIC — find and treat the trigger."
+    "reasoningTemplate": "Diffuse bleeding with thrombocytopenia and deranged coagulation suggests DIC: find and treat the trigger."
   },
   "redFlags": [
-    "Often secondary to sepsis/malignancy — treat the cause"
+    "Often secondary to sepsis/malignancy: treat the cause"
   ],
   "investigations": [
     {
@@ -83,8 +84,8 @@
       ],
       "pathophysiology": "DIC arises from uncontrolled thrombin generation triggered by multiple mechanisms, with simultaneous disruption of physiologic anticoagulant pathways and abnormal fibrinolysis. In sepsis and trauma, activation of inflammatory pathways increases tissue factor expression, activates neutrophils and monocytes with cytokine release and neutrophil extracellular trap formation, and releases polyphosphates that cross-talk with the coagulation system (thrombo-inflammation); endothelial damage causes loss of native antithrombotic properties. The result is systemic fibrin deposition in small and mid-size vessels causing microvascular occlusion, ischemic organ damage, and red cell fragmentation/hemolysis. Sustained activation consumes platelets and clotting factors, producing systemic bleeding that is aggravated by secondary hyperfibrinolysis in late stages. Purpura fulminans is a severe form of DIC with extensive cutaneous thrombosis, predominantly in young children after viral or bacterial infection, especially with inherited or acquired protein C pathway deficiency (p.976).",
       "additionalDifferentials": [
-        "Severe liver disease (thrombocytopenia from sequestration/portal hypertension/hypersplenism, decreased factor and natural-anticoagulant synthesis, elevated d-dimer) — distinguished because liver-disease parameters do not change rapidly, unlike DIC (p.977).",
-        "Immune thrombotic thrombocytopenic purpura (TTP) — acute thrombocytopenia, red cell fragmentation, multiorgan failure, but identified by ADAMTS13 inhibitor (p.977).",
+        "Severe liver disease (thrombocytopenia from sequestration/portal hypertension/hypersplenism, decreased factor and natural-anticoagulant synthesis, elevated d-dimer): distinguished because liver-disease parameters do not change rapidly, unlike DIC (p.977).",
+        "Immune thrombotic thrombocytopenic purpura (TTP): acute thrombocytopenia, red cell fragmentation, multiorgan failure, but identified by ADAMTS13 inhibitor (p.977).",
         "Vitamin K deficiency (isolated PT prolongation as earliest finding) (p.977-978)."
       ],
       "infectionMimics": [
@@ -105,16 +106,16 @@
       ],
       "redFlags": [
         "Hemodynamic instability and shock are common in acute DIC; mortality ranges from 30% to over 80% (p.977).",
-        "Purpura fulminans — extensive skin thrombosis, especially in children post-infection or with protein C pathway deficiency (p.976).",
+        "Purpura fulminans: extensive skin thrombosis, especially in children post-infection or with protein C pathway deficiency (p.976).",
         "Bleeding into the CNS, lung, or GI tract (p.977).",
         "Rapidly deteriorating coagulation parameters in a critically ill patient (p.977)."
       ],
       "prognosis": "Morbidity and mortality in DIC are primarily driven by the underlying disease; acute DIC carries mortality ranging from 30% to greater than 80%. Many patients with overt DIC are critically ill and require intensive care (p.977).",
       "pitfalls": [
-        "Distinguishing DIC from severe liver disease is challenging and requires serial laboratory measurements — both share thrombocytopenia, reduced factor synthesis, and elevated d-dimer, but liver-disease values do not change rapidly (p.977).",
+        "Distinguishing DIC from severe liver disease is challenging and requires serial laboratory measurements: both share thrombocytopenia, reduced factor synthesis, and elevated d-dimer, but liver-disease values do not change rapidly (p.977).",
         "The ISTH overt-DIC scoring tool is not validated for pregnant patients; a separate tool exists for pregnancy (p.977).",
         "d-Dimer assays are not standardized and have differing normal ranges; degree of increase must be interpreted against the local laboratory range (p.977).",
-        "A single low score does not exclude evolving DIC — a non-overt score (<5) should be repeated every 1-2 days (p.977)."
+        "A single low score does not exclude evolving DIC: a non-overt score (<5) should be repeated every 1-2 days (p.977)."
       ],
       "severityClassification": "ISTH overt-DIC score: Platelets >100x10^9/L = 0, 50-100 = 1, <50 = 2; d-dimer normal = 0, moderate increase = 2, severe increase = 3; PT prolongation <3 s = 0, 3-6 s = 1, >6 s = 2; fibrinogen >1 g/L = 0, <1 g/L = 1. Total <5 = non-overt/low-grade DIC (repeat in 1-2 days); >5 = overt DIC (repeat labs daily). Not for use in pregnant patients (p.977).",
       "references": [
@@ -164,6 +165,11 @@
         }
       ],
       "caption": "Clinical decision and evaluation pathway for disseminated intravascular coagulation."
+    },
+    {
+      "id": "dic-disseminated-intravascular-coagulation-dic-total-management-isth-bsh",
+      "title": "Disseminated Intravascular Coagulation (DIC) Total Management (ISTH / BSH)",
+      "page": "/kb/pathways/disseminated-intravascular-coagulation-dic-total-management-isth-bsh.html"
     }
   ],
   "tables": [
@@ -223,16 +229,6 @@
       "label": "Practical-Haemostasis.com, ISTH overt DIC score (Taylor et al, Thromb Haemost 2001)",
       "url": "https://practical-haemostasis.com/Clinical%20Prediction%20Scores/Formulae%20code%20and%20formulae/Formulae/DIC/isth_dic_score.html",
       "kind": "web"
-    },
-    {
-      "id": "c4",
-      "label": "Tables PDF, Table 113-2",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c5",
-      "label": "Tables PDF, Table 143-2",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -329,7 +325,7 @@
             {
               "text": "<1.0",
               "op": "<",
-              "value": 1.0
+              "value": 1
             },
             {
               "text": "1"
@@ -539,7 +535,7 @@
           "cite": "c2"
         },
         {
-          "parameter": "Component response (Tables PDF)",
+          "parameter": "Component response",
           "cells": [
             {
               "text": "Platelet unit raises count 5000 to 10,000/uL; FFP raises factors about 2%"
@@ -790,5 +786,25 @@
     "DIC",
     "consumptive coagulopathy",
     "defibrination syndrome"
+  ],
+  "figures": [
+    {
+      "id": "dic-fig1",
+      "type": "image",
+      "title": "Disseminated Intravascular Coagulation Mechanism",
+      "src": "v1/kb/media/dic-fig1.webp",
+      "alt": "Medical illustration of disseminated intravascular coagulation showing tissue factor triggering microvascular thrombi, shearing of erythrocytes into schistocytes, platelet and clotting factor consumption, and bleeding.",
+      "caption": "Illustration of microvascular thrombosis, schistocyte formation, and consumption coagulopathy bleeding. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "dic-fig2",
+      "type": "image",
+      "title": "Disseminated Intravascular Coagulation",
+      "src": "v1/kb/media/dic-fig2.webp",
+      "alt": "Vessel with fibrin microthrombi, schistocytes, multiorgan failure icons, bleeding skin block, coagulation consumption cascade, lab panel.",
+      "caption": "Microvascular fibrin thrombi, schistocytes, consumptive bleeding, laboratory profile. Illustration: StewardMD original.",
+      "ar": 1.3405
+    }
   ]
 }

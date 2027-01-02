@@ -6,9 +6,10 @@ import { test, mock } from "node:test";
 import assert from "node:assert/strict";
 
 const docs = new Map();
+let unreadable = "";
 mock.module("../functions/_fbfirestore.js", {
   namedExports: {
-    fsGet: async (_e, path) => { const d = docs.get(path); return d ? { fields: { ...d.fields }, updateTime: d.updateTime } : null; },
+    fsGet: async (_e, path) => { if (path === unreadable) throw new Error("fs_get_failed"); const d = docs.get(path); return d ? { fields: { ...d.fields }, updateTime: d.updateTime } : null; },
     fsQuery: async (_e, coll, q) => {
       const ws = [].concat(q.where);
       return [...docs.entries()].filter(([p, d]) => p.startsWith(coll + "/") && ws.every((w) => d.fields[w.field] === w.value)).map(([p, d]) => ({ id: p.split("/")[1], fields: d.fields }));
@@ -72,4 +73,14 @@ test("the shift report groups today by tender with a reconcilable invoice list",
   const sp = rep.invoices.find((v) => v.paidMethod === "split");
   assert.deepEqual(sp.split, { cash: 6000, upi: 20000 });
   assert.ok(sp.shortId, "each row carries a short bill id for drawer reconciliation");
+});
+
+test("a refund whose bill cannot be read refunds nothing, so it can be tried again", async () => {
+  docs.clear(); seedInvoice("invR", 26000);
+  await BILL.payInvoice(ENV, "o1", "invR", "upi", "cashier1");
+  docs.get("q_orders/ord-invR").fields.invoiceId = "invR";
+  unreadable = "q_invoices/invR";
+  try { assert.equal((await BILL.refundOrder(ENV, "o1", "ord-invR", "not done", "cashier1")).error, "bill_unreadable"); } finally { unreadable = ""; }
+  assert.equal(docs.get("q_orders/ord-invR").fields.status, "paid");
+  assert.equal((await BILL.refundOrder(ENV, "o1", "ord-invR", "not done", "cashier1")).ok, true);
 });

@@ -1,0 +1,113 @@
+{
+ "id": "iron-poisoning",
+ "title": "Iron poisoning",
+ "subject": "toxicology",
+ "population": "Adults and children",
+ "basis": "international",
+ "aliases": [
+  "Ferrous sulphate overdose",
+  "Accidental paediatric iron ingestion"
+ ],
+ "summary": "Always calculate the ingested dose in mg/kg of ELEMENTAL iron (not total salt weight, >40 mg/kg is moderately toxic, >60 mg/kg potentially lethal); activated charcoal does NOT bind iron (use whole-bowel irrigation for radiopaque tablets on X-ray), resuscitate GI fluid losses aggressively, and start IV Deferoxamine immediately for systemic toxicity, metabolic acidosis.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Classic 5 clinical stages: Stage 1 (0 to 6 h): severe vomiting, abdominal pain, haematemesis, bloody diarrhoea; Stage 2 (6 to 24 h): deceptive 'latent/apparent improvement' phase (still hypovolaemic/acidotic!); Stage 3 (12 to 48 h): shock, high-anion-gap lactic acidosis, acute hepatic necrosis, coagulopathy, AKI, coma; Stage 4 (2 to 5 d): fulminant liver failure; Stage 5 (2 to 6 wk): gastric outlet/pyloric stricture.",
+    "Elemental iron content: Ferrous sulphate heptahydrate 20% (300 mg = 60 mg); dried ferrous sulphate about 32% (200 mg = about 65 mg; verify on label); Ferrous fumarate 33% (180 mg = 60 mg); Ferrous gluconate 12% (500 mg = 60 mg). (WHO eLENA; UK SmPC Ferrous Sulfate 200mg.)",
+    "Toxicity thresholds (elemental iron): <20 mg/kg asymptomatic; 20 to 40 mg/kg mild GI; 40 to 60 mg/kg moderate systemic; >60 mg/kg severe/potentially fatal."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Always calculate the ingested dose in mg/kg of ELEMENTAL iron (not total salt weight, >40 mg/kg is moderately toxic, >60 mg/kg potentially lethal); activated charcoal does NOT bind iron (use whole-bowel irrigation for radiopaque tablets on X-ray), resuscitate GI fluid losses aggressively, and start IV Deferoxamine immediately for systemic toxicity, metabolic acidosis, or 4 to 6 h serum iron >500 mcg/dL.",
+    "Calculate the exact maximum possible mg/kg of ELEMENTAL iron ingested and verify formulation (adult prenatal/iron tablets look like candy to toddlers!).",
+    "Establish IV access and aggressively resuscitate GI fluid/blood losses with isotonic crystalloids (0.9% NaCl 20 mL/kg boluses).",
+    "Order a plain abdominal X-ray (radiopaque iron pills visible in stomach/bowel guide whole-bowel irrigation, note: liquid/chewable iron may not show).",
+    "Draw a 4 to 6 hour post-ingestion serum iron level (peak level), VBG/lactate, CBC, electrolytes, LFT, glucose, and coags, DO NOT wait for serum iron level to start IV Deferoxamine if the patient is in shock, acidotic, or has severe persistent GI bleeding."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Peak serum iron level at 4 to 6 hours post-ingestion (<300 mcg/dL minimal; 300 to 500 mcg/dL moderate; >500 mcg/dL severe systemic toxicity, do NOT rely on TIBC!).",
+    "Abdominal X-ray (KUB) for radiopaque tablets/concretions.",
+    "VBG/lactate (high-anion-gap metabolic acidosis), blood glucose, CBC (WBC >15,000 + glucose >150 mg/dL correlates with severe toxicity), LFT, RFT, PT/INR, and blood type & crossmatch."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "GI decontamination: Activated charcoal does NOT bind iron! Perform Whole-Bowel Irrigation (WBI) with Polyethylene Glycol (PEG-ELS) via NG tube if large numbers of radiopaque tablets are seen beyond the pylorus (requires intact/protected airway and no ileus/perforation).",
+    "Chelation therapy (IV Deferoxamine): Indicated for severe symptoms (shock, lethargy, persistent vomiting/haematemesis), high-anion-gap metabolic acidosis, peak serum iron >500 mcg/dL (or >350 to 500 mcg/dL with symptoms), or large radiopaque pill burden. Urine turns 'vin rose' (pink-orange) when ferrioxamine is excreted.",
+    "Supportive ICU care: Correct coagulopathy (Vitamin K/FFP), hypoglycaemia, hepatic failure, and ARDS; limit deferoxamine infusion duration to <=24 hours when possible (prolonged infusions >24 to 48 h risk ARDS and Yersinia enterocolitica sepsis)."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Immediate ICU/PICU admission for elemental iron ingestion >40 mg/kg, persistent vomiting/GI bleeding, metabolic acidosis, shock, altered mental status, or 4 to 6 h serum iron >350 to 500 mcg/dL.",
+    "Safe to discharge only if asymptomatic at 6 hours post-ingestion with normal labs and no radiopaque pills (psychiatry consult if intentional)."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Giving activated charcoal for iron poisoning (charcoal does NOT adsorb iron and causes vomiting/aspiration).",
+    "Discharging a child during Stage 2 (6 to 24 h 'latent improvement') when vomiting briefly stops just before hepatic necrosis and shock erupt.",
+    "Calculating dose from total ferrous sulphate salt weight instead of ELEMENTAL iron (20% for ferrous sulphate)."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Antidote (chelation)",
+   "dose": "Deferoxamine mesylate 15 mg/kg/h IV continuous infusion (start slowly at 5 mg/kg/h for 15 to 30 min to avoid hypotension/flushing, then increase to 15 mg/kg/h; typical max 6 g/day; stop once acidosis resolves, clinically well, and urine colour clears, usually <=24 h)."
+  },
+  {
+   "name": "Whole-Bowel Irrigation (if radiopaque tablets on KUB, protected airway)",
+   "dose": "PEG-ELS (polyethylene glycol electrolyte solution) via NG tube, Adults/adolescents 1.5 to 2 L/h; Children 9 mo to 6 yr: 500 mL/h (25 to 40 mL/kg/h); 6 to 12 yr: 1000 mL/h until rectal effluent is clear and repeat X-ray is clear."
+  },
+  {
+   "name": "Antiemetic",
+   "dose": "Ondansetron 0.15 mg/kg IV (adult 4 to 8 mg IV) to facilitate WBI."
+  },
+  {
+   "name": "Child dose",
+   "dose": "Most accidental poisonings occur in children <6 yr (maternal prenatal iron pills); weight-based Deferoxamine 15 mg/kg/h IV and WBI above."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Ferrioxamine complex is renally cleared, in anuric AKI, combine Deferoxamine with Haemodialysis to clear the chelated iron complex."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "Iron overdose is dangerous to mother and fetus; Deferoxamine IS indicated and safe in pregnancy for severe maternal iron toxicity (maternal survival protects fetus)."
+  }
+ ],
+ "sources": [
+  {
+   "org": "McGraw Hill",
+   "title": "Goldfrank's Toxicologic Emergencies, 11th edition",
+   "year": 2019,
+   "url": "https://accessemergencymedicine.mhmedical.com/book.aspx?bookID=2569"
+  },
+  {
+   "org": "Elsevier",
+   "title": "Nelson Textbook of Pediatrics, 22nd edition",
+   "year": 2024,
+   "url": "https://shop.elsevier.com/books/nelson-textbook-of-pediatrics-2-volume-set/kliegman/978-0-323-88305-4"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

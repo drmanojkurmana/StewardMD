@@ -1,0 +1,169 @@
+{
+ "id": "ne1-root-or-nerve",
+ "unit": "ne1",
+ "level": "mbbs",
+ "minutes": 5,
+ "review": {
+  "status": "ai_drafted",
+  "verify": [
+   "Same root, different nerve: test both."
+  ]
+ },
+ "competencies": [],
+ "title": {
+  "en": "Root, plexus or nerve?",
+  "hi": "Root, plexus या nerve?"
+ },
+ "idea": {
+  "en": "Test two muscles that share a root but not a nerve. If only one is weak, it is the nerve.",
+  "hi": "ऐसी दो मांसपेशियाँ जाँचें जिनका root एक हो पर nerve अलग। अगर एक ही कमज़ोर है तो वह nerve है।"
+ },
+ "see": {
+  "diagram": "diagrams/ne1-root-or-nerve.svg",
+  "w": 320,
+  "h": 300,
+  "alt": {
+   "en": "The brachial plexus on the patient's left: roots C5 to T1 joining and dividing into five named nerves.",
+   "hi": "मरीज़ के बाईं ओर का brachial plexus: C5 से T1 के root जुड़कर पाँच nerve बनाते हैं।"
+  },
+  "caption": {
+   "en": "Roots enter on the left, are shuffled in the plexus, and leave as nerves on the right.",
+   "hi": "Root बाईं ओर से आते हैं, plexus में मिलते हैं, और दाईं ओर nerve बनकर निकलते हैं।"
+  },
+  "credit": "Original drawing, Neûron (MAIKNOWLEDGE LLP)",
+  "hotspots": [
+   {
+    "x": 0.11,
+    "y": 0.5,
+    "label": {
+     "en": "Roots",
+     "hi": "Root"
+    },
+    "note": {
+     "en": "One root feeds many nerves. The skin loss is a strip, and one jerk may go.",
+     "hi": "एक root कई nerve को जाता है। त्वचा का नुकसान पट्टी जैसा, और एक jerk जा सकता है।"
+    }
+   },
+   {
+    "x": 0.52,
+    "y": 0.5,
+    "label": {
+     "en": "Plexus",
+     "hi": "Plexus"
+    },
+    "note": {
+     "en": "Several roots and several nerves are hit together.",
+     "hi": "कई root और कई nerve एक साथ प्रभावित।"
+    }
+   },
+   {
+    "x": 0.9,
+    "y": 0.6,
+    "label": {
+     "en": "Nerves",
+     "hi": "Nerve"
+    },
+    "note": {
+     "en": "One nerve carries many roots. Weakness stops at the edge of that nerve.",
+     "hi": "एक nerve में कई root होते हैं। कमज़ोरी उसी nerve की सीमा पर रुक जाती है।"
+    }
+   }
+  ]
+ },
+ "why": {
+  "steps": [
+   {
+    "en": "The radial nerve in the arm lifts the wrist and fingers. The branch to the triceps has already left above the spiral groove.",
+    "hi": "बाँह में radial nerve कलाई और उँगलियाँ उठाती है। Triceps की शाखा spiral groove के ऊपर ही निकल चुकी है।"
+   },
+   {
+    "en": "So a wrist drop with a strong triceps is the radial nerve. With a weak triceps and a lost triceps jerk, think of the C7 root.",
+    "hi": "इसलिए मज़बूत triceps के साथ wrist drop radial nerve है। Triceps कमज़ोर और उसका jerk कम हो तो C7 root सोचें।"
+   },
+   {
+    "en": "In the hand, the ulnar nerve spreads the fingers and the median nerve lifts the thumb. Both use T1. If both fail, look at the lower plexus.",
+    "hi": "हाथ में ulnar nerve उँगलियाँ फैलाती है और median nerve अँगूठा उठाती है। दोनों T1 से चलती हैं। दोनों न चलें तो निचला plexus देखें।"
+   }
+  ],
+  "analogy": {
+   "en": "Roots are ingredients and nerves are dishes. One bad ingredient spoils a little of many dishes.",
+   "hi": "Root सामग्री हैं और nerve पकवान। एक ख़राब सामग्री कई पकवानों को थोड़ा-थोड़ा बिगाड़ती है।"
+  }
+ },
+ "spot": [
+  {
+   "en": "Hold the wrist straight before you test the grip in a wrist drop. A dropped wrist makes any grip feel weak.",
+   "hi": "Wrist drop में पकड़ जाँचने से पहले कलाई सीधी पकड़ें। झुकी कलाई में हर पकड़ कमज़ोर लगती है।"
+  }
+ ],
+ "todo": [
+  {
+   "en": "Cut the radial nerve and then the C7 root. Compare Straighten the elbow.",
+   "hi": "पहले radial nerve, फिर C7 root काटें। कोहनी सीधी करना की तुलना करें।"
+  }
+ ],
+ "remember": {
+  "en": "Same root, different nerve: test both.",
+  "hi": "एक root, अलग nerve: दोनों जाँचें।"
+ },
+ "check": [
+  {
+   "q": {
+    "en": "Wrist drop with a normal triceps and triceps jerk. Where?",
+    "hi": "Triceps और उसका jerk सामान्य, पर wrist drop। कहाँ?"
+   },
+   "o": [
+    {
+     "en": "C7 root",
+     "hi": "C7 root"
+    },
+    {
+     "en": "Radial nerve in the spiral groove",
+     "hi": "Spiral groove में radial nerve"
+    },
+    {
+     "en": "Left cortex",
+     "hi": "बायाँ cortex"
+    }
+   ],
+   "a": 1,
+   "why": {
+    "en": "The triceps branch leaves above the groove.",
+    "hi": "Triceps की शाखा groove के ऊपर निकलती है।"
+   }
+  },
+  {
+   "q": {
+    "en": "The fingers do not spread, the little finger is numb, and the thumb lifts well. Which nerve?",
+    "hi": "उँगलियाँ नहीं फैलतीं, छोटी उँगली सुन्न है, और अँगूठा ठीक उठता है। कौन सी nerve?"
+   },
+   "o": [
+    {
+     "en": "Ulnar",
+     "hi": "Ulnar"
+    },
+    {
+     "en": "Median",
+     "hi": "Median"
+    },
+    {
+     "en": "Radial",
+     "hi": "Radial"
+    }
+   ],
+   "a": 0,
+   "why": {
+    "en": "Lifting the thumb is the median nerve's job, so the median and T1 are fine.",
+    "hi": "अँगूठा उठाना median nerve का काम है, इसलिए median और T1 ठीक हैं।"
+   }
+  }
+ ],
+ "test": {
+  "clinic": "lesion"
+ },
+ "glossary": [],
+ "sources": [
+  "Wrist Drop. StatPearls, NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK532993/",
+  "Klumpke Palsy. StatPearls, NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK531500/"
+ ]
+}

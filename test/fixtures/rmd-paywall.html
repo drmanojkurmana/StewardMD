@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ResearchMD plans sheet fixture</title></head>
+<body style="margin:0;background:#f8f1e4">
+<script>
+/* Synthetic plans (paise), the same shape GET /api/research/v1/plans returns. No real account data. */
+window.__bought = null;
+window.SMD_RESEARCH = { api: { request: function (m, p) {
+  if (p === "/v1/plans") return Promise.resolve({ on: true, holding: [], previewAvailable: false, papers: [],
+    plans: { starter: { amount: 39900, months: 1, credits: 2, shortOnly: true, mt: 150000, label: "Starter" },
+      researcher: { amount: 49900, months: 1, credits: 2, mt: 250000, label: "Researcher" },
+      publisher: { amount: 87900, months: 1, credits: 10, mt: 600000, label: "Publisher" },
+      thesis: { amount: 299900, months: 12, credits: 0, thesis: 1, mt: 1000000, once: true, label: "Thesis pass" } } });
+  return Promise.reject(new Error("unexpected " + p));
+} } };
+window.SMD_PRO = { buy: function (b) { window.__bought = b; }, everydayFor: function (d) { return d < 20 ? "a vada pav" : "a cold drink"; } };
+</script>
+<script src="/research-paywall.js"></script>
+</body></html>

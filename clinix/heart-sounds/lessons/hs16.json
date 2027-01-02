@@ -1,0 +1,155 @@
+{
+ "id": "hs16",
+ "code": "HS16",
+ "title": "Atrial Septal Defect (ASD)",
+ "short": "ASD",
+ "name": "Atrial septal defect",
+ "category": "congenital",
+ "timing": "Ejection systolic flow murmur; fixed split S2",
+ "pitch": "Soft, medium",
+ "character": "Soft pulmonary flow murmur + fixed wide split S2",
+ "best_site": "Second left intercostal space (pulmonary area)",
+ "position": "Supine, slow breathing",
+ "stethoscope": "Diaphragm",
+ "radiates_to": null,
+ "maneuvers": [
+  "Slow deep breathing: split does not change"
+ ],
+ "causes": [],
+ "compare_with": null,
+ "key_points": [
+  "Hole between atria, left-to-right shunt.",
+  "Soft ejection systolic flow murmur, pulmonary area.",
+  "Wide FIXED split S2: does not change with breathing.",
+  "Murmur is flow, not the hole itself."
+ ],
+ "key_points_easy": [
+  "Hole between atria, left-to-right shunt.",
+  "Soft ejection systolic flow murmur, pulmonary area.",
+  "Wide FIXED split S2: does not change with breathing.",
+  "Murmur is flow, not the hole itself."
+ ],
+ "listen_for": "Soft ejection systolic flow murmur, pulmonary area.",
+ "steps": [
+  {
+   "id": "s01",
+   "type": "text",
+   "title": "What it is",
+   "repeat": false,
+   "body": "An atrial septal defect is a hole in the wall between the two atria. Blood shunts from left atrium to right atrium. The hole itself makes no murmur, because pressure difference is small. The murmur comes from extra blood flowing through the pulmonary valve.",
+   "body_easy": "An atrial septal defect is a hole in the wall between the two atria. Blood shunts from left atrium to right atrium. The hole itself makes no murmur, because pressure difference is small. The murmur comes from extra blood flowing through the pulmonary valve.",
+   "sentences": [
+    "An atrial septal defect is a hole in the wall between the two atria.",
+    "Blood shunts from left atrium to right atrium.",
+    "The hole itself makes no murmur, because pressure difference is small.",
+    "The murmur comes from extra blood flowing through the pulmonary valve."
+   ],
+   "sentences_easy": [
+    "An atrial septal defect is a hole in the wall between the two atria.",
+    "Blood shunts from left atrium to right atrium.",
+    "The hole itself makes no murmur, because pressure difference is small.",
+    "The murmur comes from extra blood flowing through the pulmonary valve."
+   ]
+  },
+  {
+   "id": "s02",
+   "type": "audio",
+   "title": "Listen 1",
+   "repeat": false,
+   "cue": "Atrial septal defect.",
+   "cue_easy": "Atrial septal defect.",
+   "listen_for": "Soft systolic flow murmur with fixed split S2.",
+   "listen_for_easy": "Soft systolic flow murmur with fixed split S2.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs16/clip_01.mp4",
+    "dur": 14.13,
+    "peaks": "458685565554fokjliaa8333334456544552233443334668hg976569a659b6566864lieciea8543212221233222233432364efe97456873344433554cmljmha74332123312222432323322211111465667654663657423mljblj87532222334443113222233333433355aega66667895349a8574bjgfigc94422223223324322223212122345cab955655a9b77575662hif6fha852223232333333232112222467ddd97565585779983533bhlillja433322212244221222223321232458bgha7683655bbb8776663oolhoka94222442333346423222121122222467bhgb86345793579643545ohickfaa52223344467322442323332322459cgha9698accbc88985878mkilmhb8656633334213233434464433459ddb975766de9868434554lii9ppfb73222122323212244322122277cgca77656899a87444565lkmaklga833333678556a92321232224988ejd98557aa86873744454iheknme853312122233232322212222355bfa679834a6b987773544jifgmo9943222211344342233342222277bgb86688776aa64555555ikjbkmc93321221232333212212321212569cfe86364777766665674kij9kmh743313389355422323222322233377cge996455655877859759kllhnm9844334423122222222222116655aegd65667c9868a597ab6fmnjrrqc753332235643222333243122348dhnfb987a88becb788884gqnnqxp99b659968524794456ac663323358ahulga88dc6cd799a7755gspqtzwbbi822111111111111111111111111111111111111162",
+    "markers": [],
+    "credit": "vet",
+    "looped": false
+   }
+  },
+  {
+   "id": "s03",
+   "type": "text",
+   "title": "What you hear",
+   "repeat": false,
+   "body": "Two findings matter. First, a soft ejection systolic murmur at the second left intercostal space, from increased flow across a normal pulmonary valve. Second, and most important, wide fixed splitting of S2. S2 is split in inspiration and expiration, and the gap never changes. This fixed split is the classic sign of ASD.",
+   "body_easy": "Two findings matter. First, a soft ejection systolic murmur at the second left intercostal space, from increased flow across a normal pulmonary valve. Second, and most important, wide fixed splitting of S2. S2 is split in inspiration and expiration, and the gap never changes. This fixed split is the classic sign of ASD.",
+   "sentences": [
+    "Two findings matter.",
+    "First, a soft ejection systolic murmur at the second left intercostal space, from increased flow across a normal pulmonary valve.",
+    "Second, and most important, wide fixed splitting of S2.",
+    "S2 is split in inspiration and expiration, and the gap never changes.",
+    "This fixed split is the classic sign of ASD."
+   ],
+   "sentences_easy": [
+    "Two findings matter.",
+    "First, a soft ejection systolic murmur at the second left intercostal space, from increased flow across a normal pulmonary valve.",
+    "Second, and most important, wide fixed splitting of S2.",
+    "S2 is split in inspiration and expiration, and the gap never changes.",
+    "This fixed split is the classic sign of ASD."
+   ]
+  },
+  {
+   "id": "s04",
+   "type": "audio",
+   "title": "Listen 2",
+   "repeat": false,
+   "cue": "ASD, another patient.",
+   "cue_easy": "ASD, another patient.",
+   "listen_for": "Ejection murmur at pulmonary area, split S2 that does not vary.",
+   "listen_for_easy": "Ejection murmur at pulmonary area, split S2 that does not vary.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs16/clip_02.mp4",
+    "dur": 10.21,
+    "peaks": "00232323333232333amrigolgmunusupvkldg73324bmveczxn8abdddbbcdab773323232333232335gqrilolimvoupuvsklgc43344euvejzxn7bdcedbbdaab763323233223333338mrmfooljruusumvklig843348ivj9kznf7bdaedbcdab774333223323332333amrilolgmvnusuqvklge43324cuveezxn8abdddbbcdab673323232323232336hroiloljmuttluvkklga43344fvvekznm7bdaedbbdaab763323233223333338mrmfomimrvusumvklfg843348ivjcrzna9bdddbbcdab774323223323232333dmrilolhmumururvklge43344euveezxn8bbdddbbcdab773323232323232336hroiloljmuusluvklkga43343ivkekznf7bdaddbcd9ab763323233333323338mrmgomgmuvusuovklfg83334bmvjcszn8abdddb9cdab774323223323232334dmrilolhmuoupurvklge43344euveezxn7badddbbdcab763323233323332337mroiloljqvustuvklkg843345ivjdkznf7bdaedbcd9bb76332323323232334amrifolgmumtsupvkleg73324boveczxn8abdedbbcdab774323232333232335gqrilolimvoupuvrklgb43344euvekzxn7bdcedbbdaab760",
+    "markers": [],
+    "credit": "uw",
+    "looped": false
+   }
+  },
+  {
+   "id": "s05",
+   "type": "text",
+   "title": "Remember",
+   "repeat": false,
+   "body": "Remember: ASD = fixed wide split S2 plus soft pulmonary flow murmur. Fixed split is the key.",
+   "body_easy": "Remember: ASD = fixed wide split S2 plus soft pulmonary flow murmur. Fixed split is the key.",
+   "sentences": [
+    "Remember: ASD = fixed wide split S2 plus soft pulmonary flow murmur.",
+    "Fixed split is the key."
+   ],
+   "sentences_easy": [
+    "Remember: ASD = fixed wide split S2 plus soft pulmonary flow murmur.",
+    "Fixed split is the key."
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "question": "The classic sign of ASD is:",
+   "options": [
+    "Continuous murmur",
+    "Fixed wide split S2",
+    "Opening snap",
+    "Holosystolic murmur"
+   ],
+   "answer_index": 1,
+   "answer": "Fixed wide split S2",
+   "explanation": "Fixed splitting is pathognomonic."
+  },
+  {
+   "question": "ASD murmur comes from:",
+   "options": [
+    "Flow through the hole",
+    "Extra flow across pulmonary valve",
+    "Mitral regurgitation",
+    "Aortic stenosis"
+   ],
+   "answer_index": 1,
+   "answer": "Extra flow across pulmonary valve",
+   "explanation": "Increased pulmonary flow makes the murmur."
+  }
+ ]
+}

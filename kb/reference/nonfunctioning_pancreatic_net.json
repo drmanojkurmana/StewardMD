@@ -1,6 +1,7 @@
 {
   "id": "nonfunctioning_pancreatic_net",
   "name": "Non-functioning pancreatic neuroendocrine tumour",
+  "hyTerms": ["neuroendocrine cells of the pancreatic islets","regional lymph nodes","multiple endocrine neoplasia type 1","multifocal disease","obstructive jaundice","a palpable mass","chromogranin A","pancreatic polypeptide","Somatostatin-receptor imaging","proliferative indices","somatostatin analogues","duodenal obstruction","Hepatic or extensive nodal metastases","poorly differentiated histology","Gastrointestinal haemorrhage","pancreatic adenocarcinoma","contrast-enhanced computed tomography","magnetic resonance imaging","Endoscopic ultrasound with tissue sampling","gallium DOTATATE positron emission tomography","proliferative markers","insulinoma","gastrinoma","Pancreatic ductal adenocarcinoma","Solid pseudopapillary neoplasm of the pancreas","Pancreatic cystic neoplasm","Autoimmune or focal chronic pancreatitis","enucleation","formal pancreatectomy","active surveillance","octreotide","lanreotide","mTOR inhibitor","everolimus","tyrosine kinase inhibitor","sunitinib","peptide-receptor radionuclide therapy","lutetium-labelled DOTATATE"],
   "aliases": [
     "non-functioning pancreatic NET",
     "non-secretory islet cell tumour",
@@ -59,14 +60,16 @@
     ],
     "references": [
       "Williams Textbook of Endocrinology",
-      "DeGroot's Endocrinology"
+      "DeGroot's Endocrinology",
+      "US FDA approval of cabozantinib for previously treated, well-differentiated pancreatic and extra-pancreatic neuroendocrine tumours, age 12 and over, 26 March 2025 (CABINET: pNET median PFS 13.8 vs 3.3 months)",
+      "Singh S, Halperin D, Myrehaug S, et al. [177Lu]Lu-DOTA-TATE plus long-acting octreotide versus high-dose long-acting octreotide for first-line treatment of advanced grade 2 or 3 gastroenteropancreatic neuroendocrine tumours (NETTER-2). Lancet 2024;403:2807-2817"
     ],
     "crossLinks": [],
     "management": [
       "Resect localised tumours surgically by enucleation or formal pancreatectomy, while small low-grade incidental tumours may be followed with active surveillance",
       "Use somatostatin analogues such as octreotide or lanreotide for antiproliferative control of advanced, well-differentiated, somatostatin-receptor-positive disease",
-      "Offer molecular targeted therapy — the mTOR inhibitor everolimus or the tyrosine kinase inhibitor sunitinib — for progressive advanced tumours",
-      "Consider peptide-receptor radionuclide therapy with lutetium-labelled DOTATATE for somatostatin-receptor-positive metastatic disease",
+      "Offer molecular targeted therapy for progressive advanced tumours: the mTOR inhibitor everolimus, the tyrosine kinase inhibitor sunitinib, or cabozantinib after prior treatment (FDA March 2025, CABINET: median progression-free survival 13.8 versus 3.3 months)",
+      "Consider peptide-receptor radionuclide therapy with lutetium-labelled DOTATATE for somatostatin-receptor-positive metastatic disease, including first line with octreotide for newly diagnosed grade 2 or 3 tumours (Ki-67 10 to 55%), where NETTER-2 showed median progression-free survival of 22.8 versus 8.5 months",
       "Treat high-grade or poorly differentiated carcinoma with platinum-based chemotherapy, and use liver-directed approaches for hepatic metastases",
       "Monitor with chromogranin A and serial cross-sectional and somatostatin-receptor imaging to track grade-based behaviour",
       "Screen for multiple endocrine neoplasia type 1 and offer genetic counselling and family screening where hereditary disease is suspected",
@@ -111,6 +114,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of non-functioning pancreatic neuroendocrine tumour."
+    },
+    {
+      "id": "nonfunctioning_pancreatic_net-gi-neuroendocrine-tumours-gep-net-total-management",
+      "title": "GI Neuroendocrine Tumours (GEP-NET) Total Management",
+      "page": "/kb/pathways/gi-neuroendocrine-tumours-gep-net-total-management.html"
     }
   ],
   "tables": [
@@ -415,6 +423,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "nonfunctioning-pancreatic-net-fig1",
+      "type": "image",
+      "title": "Pancreatic Neuroendocrine Tumour Pathology",
+      "src": "v1/kb/media/nonfunctioning-pancreatic-net-fig1.webp",
+      "alt": "Illustration of a nonfunctioning pancreatic neuroendocrine tumour showing a hypervascular head mass compressing the common bile duct, alongside histopathology of nested trabecular cell ribbons.",
+      "caption": "Hypervascular mass compressing bile duct with biopsy demonstrating trabecular cell ribbons. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

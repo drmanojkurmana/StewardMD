@@ -1,6 +1,7 @@
 {
   "id": "tetralogy_of_fallot",
   "name": "Tetralogy of Fallot",
+  "hyTerms": ["ventricular septal defect","overriding aorta","right ventricular outflow tract obstruction","right ventricular hypertrophy","pink Fallot","systolic ejection murmur","left upper sternal border","hypercyanotic spell","knees to the chest","boot-shaped heart","squatting","Blalock-Taussig","prostaglandin infusion","phenylephrine","beta-blocker","pulmonary regurgitation","pulmonary valve replacement","22q11.2 deletion","right-to-left","ductus arteriosus","infundibular septum","infundibulum","Echocardiography","right axis deviation","Transposition of the great arteries","duct-dependent lesion"],
   "aliases": [
     "TOF",
     "ToF"
@@ -61,7 +62,7 @@
     ],
     "crossLinks": [],
     "management": [
-      "Complete surgical repair — closure of the ventricular septal defect and relief of right ventricular outflow tract obstruction — is the definitive treatment, with a palliative systemic-to-pulmonary (Blalock-Taussig) shunt in neonates unsuitable for early repair",
+      "Complete surgical repair, closure of the ventricular septal defect and relief of right ventricular outflow tract obstruction, is the definitive treatment, with a palliative systemic-to-pulmonary (Blalock-Taussig) shunt in neonates unsuitable for early repair",
       "In duct-dependent presentation maintain ductal patency with a prostaglandin infusion until intervention",
       "Abort a hypercyanotic spell by placing the child knee-to-chest, giving oxygen, opioid sedation and fluids, and a vasopressor (phenylephrine) or beta-blocker to raise systemic resistance and relax the infundibulum, correcting any metabolic acidosis",
       "Prophylactic beta-blockade may reduce infundibular spasm and the frequency of spells while awaiting repair",
@@ -109,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of tetralogy of fallot."
+    },
+    {
+      "id": "tetralogy_of_fallot-tetralogy-of-fallot-tof-total-management-aha-acc-achd-esc-2020-iap-india",
+      "title": "Tetralogy of Fallot (TOF) Total Management (AHA/ACC ACHD / ESC 2020 / IAP India)",
+      "page": "/kb/pathways/tetralogy-of-fallot-tof-total-management-aha-acc-achd-esc-2020-iap-india.html"
     }
   ],
   "tables": [
@@ -440,6 +446,26 @@
           "cite": "c1"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "tetralogy-of-fallot-fig1",
+      "type": "image",
+      "title": "Tetralogy of Fallot Anatomy",
+      "src": "v1/kb/media/tetralogy-of-fallot-fig1.webp",
+      "alt": "Medical illustration of tetralogy of Fallot showing pulmonary infundibular stenosis, ventricular septal defect, overriding aorta, right ventricular hypertrophy, chest radiograph with boot-shaped heart, and child squatting.",
+      "caption": "Illustration of four cardinal cardiac defects, boot-shaped heart radiograph, and squatting. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "tetralogy-of-fallot-fig2",
+      "type": "image",
+      "title": "Tetralogy of Fallot Echo",
+      "src": "v1/kb/media/tetralogy-of-fallot-fig2.webp",
+      "alt": "Echocardiogram showing overriding aorta, malaligned septal defect, and thickened right ventricular wall.",
+      "caption": "Echo showing overriding aorta, septal defect, ventricular hypertrophy. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

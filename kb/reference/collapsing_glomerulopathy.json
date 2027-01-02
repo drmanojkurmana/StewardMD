@@ -1,6 +1,7 @@
 {
   "id": "collapsing_glomerulopathy",
   "name": "Collapsing glomerulopathy",
+  "hyTerms": ["podocytopathy","hyperplastic cap","glomerular basement membrane","APOL1 high-risk variants","interferon","massive proteinuria","microcyst formation","podocyte hyperplasia and hypertrophy","microcystic tubular dilatation","African ancestry","HIV","parvovirus B19","HIV-associated nephropathy","pamidronate","dedifferentiated proliferative phenotype","antiretroviral therapy","hypoalbuminaemia","bisphosphonates","Renal biopsy","tubular microcysts","APOL1 genotyping","focal segmental glomerulosclerosis","Thrombotic microangiopathy","Crescentic glomerulonephritis","Renin-angiotensin system blockade","ACE inhibitor","angiotensin-receptor blocker"],
   "aliases": [
     "collapsing FSGS",
     "collapsing variant of focal segmental glomerulosclerosis",
@@ -154,11 +155,6 @@
       "id": "c1",
       "label": "Comprehensive Clinical Nephrology / Brenner and Rector's The Kidney",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 283-5",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -499,6 +495,20 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "collapsing-glomerulopathy-fig1",
+      "type": "image",
+      "title": "Collapsing glomerulopathy histology",
+      "src": "v1/kb/media/collapsing-glomerulopathy-fig1.webp",
+      "alt": "PAS and silver stained renal biopsy showing global collapse of the glomerular capillary tuft with hyperplasia of overlying podocytes.",
+      "caption": "Renal biopsy showing global collapse of the glomerular capillary tuft with hyperplasia of overlying podocytes. Image: Nephron, CC BY-SA 3.0, Wikimedia Commons.",
+      "ar": 1.5019,
+      "licence": "CC BY-SA 3.0",
+      "author": "Nephron",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Collapsing_glomerulopathy_-_intermed_mag.jpg"
     }
   ]
 }

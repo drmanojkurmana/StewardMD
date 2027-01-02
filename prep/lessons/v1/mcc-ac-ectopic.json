@@ -3,7 +3,7 @@
  "module": "mcc-ac-ectopic",
  "subject": "mcc-acute-care",
  "title": "Ruptured ectopic pregnancy: recognition and urgent management",
- "minutes": 5,
+ "minutes": 6,
  "steps": [
   {
    "tx": "A **ruptured ectopic pregnancy** is a pregnancy implanted outside the uterine cavity, most often in the fallopian tube, that has torn through the tubal wall. Trophoblast invades the tube, erodes vessels and bleeds into the peritoneal cavity. Think of it whenever a woman of reproductive age has pain, a missed period and collapse.",
@@ -95,6 +95,17 @@
    }
   },
   {
+   "tx": "This scan shows an empty uterus ringed by echogenic free fluid, the **haemoperitoneum** that with no intrauterine pregnancy strongly suggests **rupture**. Bedside ultrasound is the key first line test when the patient is unstable. If she is stable with a pregnancy of unknown location, serial **serum hCG** with repeat ultrasound separates viable, failing and ectopic pregnancies.",
+   "say": "Study the grainy ultrasound with its empty uterine cavity and the surrounding fluid collection. Free fluid with no contents inside the womb strongly points to rupture, which is why bedside scanning leads in unstable patients. When the patient is stable and the pregnancy location is still unknown, repeated scans with serial blood hCG tests sort viable from failing and ectopic pregnancies.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/mcc-ac-ectopic-gen1.webp",
+    "alt": "Grayscale pelvic ultrasound showing an empty uterus surrounded by echogenic free fluid of haemoperitoneum.",
+    "caption": "Empty uterus with pelvic free fluid suggesting ruptured ectopic pregnancy. Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Management depends on haemodynamic status. A patient in shock needs **resuscitation** with intravenous fluids and blood, then urgent surgery to stop the bleeding, usually laparoscopic salpingectomy. Methotrexate is reserved for stable, unruptured cases with low hCG and no fetal cardiac activity, not for ongoing haemorrhage.",
    "say": "Management depends on haemodynamic status. A patient in shock needs resuscitation with intravenous fluids and blood, then urgent surgery to stop the bleeding, usually laparoscopic salpingectomy. Methotrexate is reserved for stable, unruptured cases with low hCG and no fetal cardiac activity, not for ongoing haemorrhage.",
    "vis": {
@@ -123,6 +134,47 @@
    "tx": "Rh-negative women with a suspected ectopic pregnancy need **anti-D immunoglobulin** to prevent alloimmunisation, since fetal or trophoblastic red cells can enter the maternal circulation. Consent is needed for surgery, but in an emergency where the patient lacks capacity, treatment may proceed under the emergency exception of implied consent.",
    "say": "Rh-negative women with a suspected ectopic pregnancy need anti-D immunoglobulin to prevent alloimmunisation, since fetal or trophoblastic red cells can enter the maternal circulation. Consent is needed for surgery, but in an emergency where the patient lacks capacity, treatment may proceed under the emergency exception of implied consent.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: A ruptured ectopic pregnancy is usually a tubal implantation that has bled into the peritoneal cavity, so pain with a missed period and collapse in reproductive age is ectopic until excluded. Shoulder tip pain, shock, an empty uterus, and free fluid on bedside ultrasound call for resuscitation and urgent surgery, most often laparoscopic salpingectomy. Methotrexate is only for stable unruptured pregnancies, and Rh negative women need anti D immunoglobulin.",
+   "say": "A ruptured ectopic pregnancy is usually a tubal implantation that has bled into the peritoneal cavity, so pain with a missed period and collapse in reproductive age is ectopic until excluded. Shoulder tip pain, shock, an empty uterus, and free fluid on bedside ultrasound call for resuscitation and urgent surgery, most often laparoscopic salpingectomy. Methotrexate is only for stable unruptured pregnancies, and Rh negative women need anti D immunoglobulin.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Usual implant site",
+      "The fallopian tube"
+     ],
+     [
+      "Shoulder tip pain",
+      "Haemoperitoneum irritates diaphragm"
+     ],
+     [
+      "Unstable first scan",
+      "Bedside ultrasound"
+     ],
+     [
+      "Rupture ultrasound",
+      "Free fluid and empty uterus"
+     ],
+     [
+      "Stable unknown site",
+      "Serial serum hCG"
+     ],
+     [
+      "Shock surgery",
+      "Usually laparoscopic salpingectomy"
+     ],
+     [
+      "Rh negative woman",
+      "Needs anti D immunoglobulin"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [],

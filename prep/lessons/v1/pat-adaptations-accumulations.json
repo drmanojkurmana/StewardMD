@@ -3,7 +3,7 @@
  "module": "pat-adaptations-accumulations",
  "subject": "pathology",
  "title": "Cellular adaptations, accumulations, pigments and calcification",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "Cells respond to stress by **adaptation**, a reversible change in size, number or type. The four main adaptations are hypertrophy, hyperplasia, atrophy and metaplasia. Hypertrophy means cells enlarge without dividing. Hyperplasia means cells increase in number. Atrophy means cells shrink, often from reduced workload or nutrition. Metaplasia means one mature cell type is replaced by another, usually because chronic irritation has reprogrammed stem cells.",
@@ -76,6 +76,17 @@
    }
   },
   {
+   "tx": "The heart muscle shows ageing changes at high power. Brown **lipofuscin** granules cluster near nuclei, the **wear and tear pigment** left from **autophagic vacuoles**. The fibres look thinned and vacuolated, matching cardiac myocyte atrophy. This pattern marks ageing or wasted muscle rather than iron overload.",
+   "say": "The heart muscle shows ageing changes at high power. Brown lipofuscin granules cluster near the nuclei, the wear and tear pigment left from autophagic vacuoles. The fibres look thinned and vacuolated, matching cardiac myocyte atrophy. This pattern marks ageing or wasted muscle rather than iron overload.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/pat-adaptations-accumulations-gen1.webp",
+    "alt": "Heart muscle under the microscope shows brown lipofuscin granules near nuclei with thinned vacuolated fibres.",
+    "caption": "Cardiac lipofuscin granules with atrophic vacuolated fibres. Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "**Cellular ageing** involves progressive loss of cell function. Telomeres shorten at each division, and the enzyme **telomerase** helps maintain them. **Progeria** describes premature ageing syndromes. Werner syndrome, also called adult progeria, is autosomal recessive and linked to defective DNA repair. Sirtuins are NAD-dependent deacetylases that reduce apoptosis and improve insulin sensitivity, and calorie restriction raises their activity.",
    "say": "Cellular ageing involves progressive loss of cell function. Telomeres shorten at each division, and the enzyme telomerase helps maintain them. Progeria describes premature ageing syndromes. Werner syndrome, also called adult progeria, is autosomal recessive and linked to defective DNA repair. Sirtuins are NAD-dependent deacetylases that reduce apoptosis and improve insulin sensitivity, and calorie restriction raises their activity.",
    "vis": null
@@ -84,6 +95,51 @@
    "tx": "Remember the exam pointers. Metaplasia is reversible and is not the same as dysplasia, which is disordered growth and can be premalignant. **Barrett oesophagus** is intestinal metaplasia of the lower oesophagus caused by chronic gastro-oesophageal reflux, and it raises the risk of adenocarcinoma. **Hyaline change** is a nonspecific pink, glassy appearance, as in Mallory bodies in alcoholic hepatitis. Vitamin A deficiency causes squamous metaplasia of the conjunctiva, leading to xerophthalmia.",
    "say": "Remember the exam pointers. Metaplasia is reversible and is not the same as dysplasia, which is disordered growth and can be premalignant. Barrett oesophagus is intestinal metaplasia of the lower oesophagus caused by chronic gastro-oesophageal reflux, and it raises the risk of adenocarcinoma. Hyaline change is a nonspecific pink, glassy appearance, as in Mallory bodies in alcoholic hepatitis. Vitamin A deficiency causes squamous metaplasia of the conjunctiva, leading to xerophthalmia.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Cellular adaptations are hypertrophy, hyperplasia, atrophy and metaplasia. Metaplasia replaces one adult cell type and is reversible, unlike dysplasia. Steatosis is triglyceride in hepatocytes. Lipofuscin is harmless brown pigment and browns the ageing heart. Haemosiderin, not lipofuscin, stains with Prussian blue. Barrett oesophagus is reflux metaplasia that can become adenocarcinoma. Hyaline change is pink and glassy, as in Mallory bodies.",
+   "say": "High-yield for the exam: Cellular adaptations are hypertrophy, hyperplasia, atrophy and metaplasia. Metaplasia replaces one adult cell type and is reversible, unlike dysplasia. Steatosis is triglyceride in hepatocytes. Lipofuscin is harmless brown pigment and browns the ageing heart. Haemosiderin, not lipofuscin, stains with Prussian blue. Barrett oesophagus is reflux metaplasia that can become adenocarcinoma. Hyaline change is pink and glassy, as in Mallory bodies.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Hypertrophy",
+      "Bigger cells, no extra cells"
+     ],
+     [
+      "Hyperplasia",
+      "More cells, as in liver regrowth"
+     ],
+     [
+      "Atrophy",
+      "Smaller cells from less workload"
+     ],
+     [
+      "Metaplasia",
+      "One mature type replaces another"
+     ],
+     [
+      "Dysplasia contrast",
+      "Disordered growth, can be premalignant"
+     ],
+     [
+      "Fatty liver",
+      "Triglyceride inside hepatocytes"
+     ],
+     [
+      "Lipofuscin",
+      "Wear and tear pigment, brown heart"
+     ],
+     [
+      "Barrett oesophagus",
+      "Intestinal metaplasia from reflux"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [

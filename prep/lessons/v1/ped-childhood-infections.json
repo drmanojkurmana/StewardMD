@@ -3,7 +3,7 @@
  "module": "ped-childhood-infections",
  "subject": "paediatrics",
  "title": "Common childhood infections: high-yield essentials",
- "minutes": 5,
+ "minutes": 6,
  "steps": [
   {
    "tx": "**Diphtheria** is caused by toxin-producing Corynebacterium diphtheriae. The grey pseudomembrane on the tonsils and pharynx is the classic sign. The commonest cause of death is **diphtheritic myocarditis**, which appears 2 to 40 days after pharyngitis onset. Myocarditis presents with a thready pulse, indistinct heart sounds and ST-T wave changes on ECG.",
@@ -32,6 +32,17 @@
       "2 to 40 days after pharyngitis"
      ]
     ]
+   }
+  },
+  {
+   "tx": "The open throat is coated by a dirty grey **pseudomembrane** spread across tonsils and pharynx, with a fresh bleeding point where it was disturbed. Forcible removal makes it bleed, unlike a simple exudate. This is **diphtheria** from toxin producing organisms. The lesson warns that **myocarditis** is the commonest killer, striking days to weeks after the sore throat with weak pulse and ECG changes.",
+   "say": "This throat shows a thick grey coating stuck to the tonsils and back wall, with a spot of bleeding where it was touched. That adherent membrane that bleeds when scraped is the hallmark of diphtheria. Do not confuse it with pus that wipes away easily. The greatest danger comes later, when toxin injures the heart muscle and causes a weak pulse and abnormal ECG. Watch every such child for cardiac signs in the weeks after the sore throat.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/ped-childhood-infections-gen1.webp",
+    "alt": "Open mouth shows a grey adherent pharyngeal membrane with a bleeding point.",
+    "caption": "Grey adherent diphtheria pseudomembrane that bleeds when disturbed, Illustration: StewardMD original.",
+    "ar": 1.3393
    }
   },
   {
@@ -92,6 +103,51 @@
    "tx": "**Paediatric HIV** care starts with preventing mother to child transmission. Zidovudine to the mother and infant, and single-dose nevirapine, reduce transmission substantially. Routine HIV ELISA in a newborn is unreliable because maternal IgG antibodies cross the placenta. In developing countries, WHO advises breastfeeding for six months followed by rapid weaning, and **cotrimoxazole prophylaxis** protects against Pneumocystis pneumonia.",
    "say": "Paediatric HIV care starts with preventing mother to child transmission. Zidovudine given to the mother and infant, and single dose nevirapine, reduce transmission substantially. Routine HIV ELISA in a newborn is unreliable because maternal antibodies cross the placenta. In developing countries, WHO advises breastfeeding for six months followed by rapid weaning, and cotrimoxazole prophylaxis protects against Pneumocystis pneumonia.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Childhood infections in this lesson centre on diphtheria, pertussis, poliomyelitis, and paediatric HIV. Diphtheria shows a grey tonsillar pseudomembrane that bleeds when scraped, and myocarditis is the commonest cause of death. Pertussis is most infectious in the catarrhal stage, the sample is a nasopharyngeal swab, and azithromycin is preferred at every age. Poliomyelitis causes acute flaccid paralysis with sensation preserved, often in quadriceps. Newborn HIV ELISA is unreliable because maternal IgG crosses the placenta.",
+   "say": "High-yield for the exam: Childhood infections in this lesson centre on diphtheria, pertussis, poliomyelitis, and paediatric HIV. Diphtheria shows a grey tonsillar pseudomembrane that bleeds when scraped, and myocarditis is the commonest cause of death. Pertussis is most infectious in the catarrhal stage, the sample is a nasopharyngeal swab, and azithromycin is preferred at every age. Poliomyelitis causes acute flaccid paralysis with sensation preserved, often in quadriceps. Newborn HIV ELISA is unreliable because maternal IgG crosses the placenta.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Diphtheria sign",
+      "Grey membrane bleeds if scraped"
+     ],
+     [
+      "Diphtheria death",
+      "Myocarditis is the commonest killer"
+     ],
+     [
+      "Pertussis stage",
+      "Catarrhal stage spreads most"
+     ],
+     [
+      "Pertussis sample",
+      "Nasopharyngeal swab"
+     ],
+     [
+      "Pertussis drug",
+      "Azithromycin at every age"
+     ],
+     [
+      "Polio pattern",
+      "Flaccid paralysis, sensation spared"
+     ],
+     [
+      "Polio muscle",
+      "Quadriceps is affected most"
+     ],
+     [
+      "HIV ELISA trap",
+      "Newborn test shows maternal IgG"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [

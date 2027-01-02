@@ -1,0 +1,42 @@
+name: Neuron UI
+on:
+  pull_request:
+    branches: [main]
+    paths: ['neuron*', 'neuron/**', 'neuron-models/**', 'otos*.css', 'specialty*', 'home.js', 'swipe-back.js', 'index.html', 'review-desk.js', 'test/run-neuron-*.mjs', 'test/otos-harness.mjs', '.github/workflows/neuron-ui.yml']
+  push:
+    branches: [main]
+    paths: ['neuron*', 'neuron/**', 'neuron-models/**', 'otos*.css', 'specialty*', 'home.js', 'swipe-back.js', 'index.html', 'review-desk.js', 'test/run-neuron-*.mjs', 'test/otos-harness.mjs', '.github/workflows/neuron-ui.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CHROME: /usr/bin/google-chrome
+      SHOTS: test-output/neuron
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Neûron in the real app
+        run: node test/run-neuron-lesion-ui.mjs
+      - name: Stroke Lab
+        if: always()
+        run: node test/run-neuron-stroke-ui.mjs
+      - name: EEG Lab
+        if: always()
+        run: node test/run-neuron-eeg-ui.mjs
+      - name: Nerve Lab
+        if: always()
+        run: node test/run-neuron-nerve-ui.mjs
+      - name: Question bank and bedside tab
+        if: always()
+        run: node test/run-neuron-bank-bedside-ui.mjs
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: neuron-screens
+          path: test-output/neuron/*.png
+          if-no-files-found: ignore

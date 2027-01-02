@@ -3,7 +3,7 @@
  "module": "phm-glaucoma",
  "subject": "pharmacology",
  "title": "Ocular pharmacology and drugs for glaucoma",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "Glaucoma lowering drugs work by reducing **intraocular pressure**, which is set by aqueous humour production and outflow. Drugs act either by cutting aqueous production, or by improving outflow through the **trabecular meshwork** or the **uveoscleral pathway**. Knowing the site of action of each class is the key to answering most exam questions.",
@@ -81,6 +81,17 @@
    }
   },
   {
+   "tx": "The close up eye shows a darkened iris and long lashes, with twice printed once daily dosing and an inset of **uveoscleral outflow**. It matches **latanoprost**, the once daily first line drug that raises outflow through that pathway. Iris pigmentation and **eyelash growth** are the visible clues to recall. Link each label to the drug class in viva answers.",
+   "say": "Use the eye photo to fix latanoprost in memory. It is a first line drug given once daily that increases uveoscleral outflow, shown in the inset. The darkened iris and long lashes are the visible side effects to spot in questions. When a glaucoma case mentions once daily dosing with these eye changes, choose the prostaglandin analogue.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/phm-glaucoma-gen1.webp",
+    "alt": "The photo shows a close up eye with darkened iris and long lashes beside an outflow inset.",
+    "caption": "Close up of an eye with darkened iris and long lashes and an outflow inset, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "**Dorzolamide** is a topical **carbonic anhydrase inhibitor** that lowers intraocular pressure by about 20 percent. It is used as an add-on to beta blockers or prostaglandin analogues. **Acetazolamide** is the systemic version and is the oral or intravenous choice in acute angle closure. Brinzolamide is a similar drug that acts non-competitively and reversibly on carbonic anhydrase II.",
    "say": "Dorzolamide is a topical carbonic anhydrase inhibitor that lowers intraocular pressure by about 20 percent. It is used as an add-on to beta blockers or prostaglandin analogues. Acetazolamide is the systemic version and is the oral or intravenous choice in acute angle closure. Brinzolamide is a similar drug that acts non-competitively and reversibly on carbonic anhydrase II.",
    "vis": null
@@ -123,7 +134,48 @@
      ]
     ]
    }
-  }
+  },
+    {
+      "tx": "**High-yield for the exam**: Timolol is the prototype non selective ocular beta blocker that cuts aqueous production and is avoided in asthma, while betaxolol is the beta 1 selective choice in those patients. Latanoprost is a first line prostaglandin analogue that raises uveoscleral outflow once daily and darkens the iris and lengthens lashes. Acute angle closure is treated first with intravenous mannitol plus acetazolamide, then pilocarpine, then iridotomy, and alpha 2 agonists must not be used under two years.",
+      "say": "Timolol is the prototype non selective ocular beta blocker that cuts aqueous production and is avoided in asthma, while betaxolol is the beta 1 selective choice in those patients. Latanoprost is a first line prostaglandin analogue that raises uveoscleral outflow once daily and darkens the iris and lengthens lashes. Acute angle closure is treated first with intravenous mannitol plus acetazolamide, then pilocarpine, then iridotomy, and alpha 2 agonists must not be used under two years.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Point",
+          "What the exam asks"
+        ],
+        "rows": [
+          [
+            "Timolol caution",
+            "Avoided because of bronchospasm"
+          ],
+          [
+            "Asthma safe blocker",
+            "Betaxolol is beta 1 selective"
+          ],
+          [
+            "Latanoprost action",
+            "Increases uveoscleral outflow"
+          ],
+          [
+            "Latanoprost side effects",
+            "Iris pigmentation and hypertrichosis"
+          ],
+          [
+            "Acute first line",
+            "Intravenous mannitol with acetazolamide"
+          ],
+          [
+            "After pressure control",
+            "Pilocarpine then laser iridotomy"
+          ],
+          [
+            "Brimonidine age limit",
+            "Avoid under two years"
+          ]
+        ]
+      }
+    }
  ],
  "quiz": [
   "c3b5753f-e4d7-4b40-83f1-11eefe2627e1",

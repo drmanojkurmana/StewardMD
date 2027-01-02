@@ -1,6 +1,7 @@
 {
   "id": "intracranial_neoplasms_craniotomy_and_glioblastoma",
   "name": "Intracranial Neoplasms, Glioblastoma, Meningioma, and Awake Craniotomy",
+  "hyTerms": ["pseudopalisading necrosis","microvascular endothelial proliferation","gray-white junction","arachnoid cap cells","dural tail","extra-axial masses","Stupp protocol","temozolomide","neuronavigation","awake mapping","IDH1/2 mutation","1p/19q codeletion","MGMT promoter methylation","elevated choline","N-acetylaspartate","diffusion tensor tractography","Functional MRI","gadolinium","corpus callosum","VEGF","TP53","cerebral herniation","Brain metastases","Meningiomas","Glioblastoma"],
   "aliases": [
     "Brain tumor",
     "Glioblastoma",
@@ -38,5 +39,32 @@
       "Functional MRI (fMRI) and diffusion tensor tractography for eloquent cortical mapping",
       "Molecular neuropathology (IDH1/2 mutation, 1p/19q codeletion, MGMT promoter methylation)"
     ]
-  }
+  },
+  "figures": [
+    {
+      "id": "intracranial-neoplasms-craniotomy-and-glioblastoma-fig1",
+      "type": "image",
+      "title": "Awake Craniotomy Procedure",
+      "src": "v1/kb/media/intracranial-neoplasms-craniotomy-and-glioblastoma-fig1.webp",
+      "alt": "Illustration of an awake craniotomy showing an awake patient, brain mapping with electrical stimulation, and neuronavigation.",
+      "caption": "Awake craniotomy with brain mapping for maximal safe resection. Illustration: StewardMD original.",
+      "ar": 1.8349
+    },
+    {
+      "id": "intracranial-neoplasms-craniotomy-and-glioblastoma-fig2",
+      "type": "image",
+      "title": "Glioblastoma MRI Findings",
+      "src": "v1/kb/media/intracranial-neoplasms-craniotomy-and-glioblastoma-fig2.webp",
+      "alt": "Paired axial brain MRI with arrows marking ring enhancing necrotic right frontal mass, vasogenic oedema and midline shift.",
+      "caption": "Brain MRI showing ring enhancing necrotic mass with oedema. Illustration: StewardMD original.",
+      "ar": 1.3405
+    }
+  ],
+  "algorithms": [
+    {
+      "id": "intracranial_neoplasms_craniotomy_and_glioblastoma-glioblastoma-adult-glioma-total-management-decision-tree",
+      "title": "Glioblastoma & Adult Glioma Total Management Decision Tree",
+      "page": "/kb/pathways/glioblastoma-adult-glioma-total-management-decision-tree.html"
+    }
+  ]
 }

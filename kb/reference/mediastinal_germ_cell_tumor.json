@@ -1,6 +1,7 @@
 {
   "id": "mediastinal_germ_cell_tumor",
   "name": "Mediastinal germ cell tumour",
+  "hyTerms": ["primordial germ cells","embryonic migration along the midline","yolk sac tumour","embryonal carcinoma","choriocarcinoma","alpha-fetoprotein","beta-human chorionic gonadotrophin","lactate dehydrogenase","Klinefelter syndrome","extra X chromosome","anterior mediastinum","young men","seminomatous and non-seminomatous types","normal alpha-fetoprotein","karyotype","Testicular examination and scrotal ultrasound","Superior vena caval obstruction","bleomycin, etoposide and cisplatin","Sperm banking and fertility counselling","Surgical resection of residual masses"],
   "aliases": [
     "primary mediastinal germ cell tumour",
     "mediastinal seminoma",
@@ -105,6 +106,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of mediastinal germ cell tumour."
+    },
+    {
+      "id": "mediastinal_germ_cell_tumor-primary-mediastinal-germ-cell-tumour-pm-gct-total-management-nccn-2026",
+      "title": "Primary Mediastinal Germ Cell Tumour (PM-GCT) Total Management (NCCN 2026)",
+      "page": "/kb/pathways/primary-mediastinal-germ-cell-tumour-pm-gct-total-management-nccn-2026.html"
     }
   ],
   "tables": [
@@ -416,6 +422,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "mediastinal-germ-cell-tumor-fig1",
+      "type": "image",
+      "title": "Mediastinal Germ Cell Tumor Pathology",
+      "src": "v1/kb/media/mediastinal-germ-cell-tumor-fig1.webp",
+      "alt": "Illustration of anterior mediastinal mass causing superior vena cava compression, alongside histological micrographs depicting seminoma clear cells, non-seminomatous yolk sac tumor with Schiller-Duval body, and elevated serum markers.",
+      "caption": "Anatomical diagram and micrographs showing mediastinal mass, vascular compression, and tumor histology. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

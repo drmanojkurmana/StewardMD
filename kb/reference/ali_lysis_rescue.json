@@ -1,6 +1,7 @@
 {
   "id": "ali_lysis_rescue",
   "name": "Acute Limb Ischaemia Lysis and Rescue",
+  "hyTerms": ["Rutherford","Park inside clots","Brains forbid lysis","Calves swell","Angiographic checks","Fibrinogen","Pressures for compartments","Lysis versus embolectomy","Salvage versus amputate","Stop versus continue by fibrinogen"],
   "aliases": [
     "Rutherford sorting",
     "Intrathrombus drips",
@@ -46,6 +47,13 @@
       "alt": "Composite image showing Rutherford classification for acute limb ischaemia severity, an intrathrombus lysis catheter targeting a clot, and a swollen calf indicating reperfusion injury.",
       "caption": "Acute Limb Ischaemia: Rutherford classification, intrathrombus lysis, and reperfusion injury. Illustration: StewardMD original.",
       "ar": 1.8349
+    }
+  ],
+  "algorithms": [
+    {
+      "id": "ali_lysis_rescue-acute-limb-ischaemia-ali-total-management-2024-esc-esvs",
+      "title": "Acute Limb Ischaemia (ALI) Total Management (2024 ESC / ESVS)",
+      "page": "/kb/pathways/acute-limb-ischaemia-ali-total-management-2024-esc-esvs.html"
     }
   ]
 }

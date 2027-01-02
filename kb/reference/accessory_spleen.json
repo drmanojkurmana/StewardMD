@@ -1,6 +1,7 @@
 {
   "id": "accessory_spleen",
   "name": "Accessory spleen",
+  "hyTerms": ["splenic primordia","dorsal mesogastrium","splenic artery","haematological disease after splenectomy","splenic hilum","pancreatic tail neoplasm","immune thrombocytopenia","hereditary spherocytosis","neuroendocrine tumour","technetium-labelled heat-damaged red cell","sulphur colloid scintigraphy","SPECT/CT","superparamagnetic iron oxide MRI","torsion","Howell-Jolly bodies","splenosis","polysplenia","heterotaxy","adrenal nodule","completion splenectomy","encapsulated organisms"],
   "aliases": [
     "splenunculus",
     "supernumerary spleen",
@@ -108,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of accessory spleen."
+    },
+    {
+      "id": "accessory_spleen-accessory-spleen-splenunculus-total-management-ash-bsh-sages",
+      "title": "Accessory Spleen (Splenunculus) Total Management (ASH / BSH / SAGES)",
+      "page": "/kb/pathways/accessory-spleen-splenunculus-total-management-ash-bsh-sages.html"
     }
   ],
   "tables": [
@@ -462,6 +468,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "accessory-spleen-fig1",
+      "type": "image",
+      "title": "Accessory Spleen Anatomic Locations",
+      "src": "v1/kb/media/accessory-spleen-fig1.webp",
+      "alt": "Anatomical illustration of the stomach, pancreas, and spleen highlighting accessory spleens situated along the splenic artery and near the splenic hilum and pancreatic tail.",
+      "caption": "Diagram of spleen and pancreas showing accessory spleens near the splenic hilum. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

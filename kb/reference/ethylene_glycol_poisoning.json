@@ -1,6 +1,7 @@
 {
   "id": "ethylene_glycol_poisoning",
   "name": "Ethylene glycol poisoning",
+  "hyTerms": ["alcohol dehydrogenase","glycoaldehyde","glycolic acid","oxalic acid","high anion-gap metabolic acidosis","calcium oxalate crystals","acute kidney injury","osmolal gap","antifreeze and coolants","Fomepizole","ethanol is an alternative","thiamine and pyridoxine","Haemodialysis","Urine microscopy","QT prolongation","tetany","raised osmolal gap","anion gap","intoxication-like phase","sodium bicarbonate"],
   "aliases": [
     "antifreeze poisoning",
     "ethylene glycol toxicity",
@@ -55,12 +56,13 @@
     ],
     "references": [
       "Harrison's Principles of Internal Medicine, 22e",
-      "WHO/national toxicology guidance"
+      "WHO/national toxicology guidance",
+      "Ghannoum M, Gosselin S, Hoffman RS, et al. Extracorporeal treatment for ethylene glycol poisoning: systematic review and recommendations from the EXTRIP workgroup. Crit Care. 2023;27:56."
     ],
     "crossLinks": [],
     "management": [
       "Fomepizole, an alcohol dehydrogenase inhibitor, as the antidote of choice to block formation of toxic acids, with ethanol as an alternative where it is unavailable",
-      "Haemodialysis to remove ethylene glycol and its metabolites and correct acidosis in severe poisoning or established renal failure",
+      "Intermittent haemodialysis (continuous kidney replacement therapy if unavailable) when ethylene glycol is above 50 mmol/L or the osmolal gap is above 50 (on fomepizole or ethanol), the anion gap is above 27 mmol/L (consider at 23 to 27), or there is coma, seizures or acute kidney injury; stop once the anion gap is below 18 mmol/L, and give extra fomepizole or ethanol during dialysis because it is removed (EXTRIP 2023)",
       "Intravenous sodium bicarbonate to correct the high anion-gap metabolic acidosis",
       "Cofactor therapy with thiamine and pyridoxine to divert metabolism toward non-toxic products",
       "Cautious calcium replacement for symptomatic hypocalcaemia, with ECG monitoring of the QT interval",
@@ -105,6 +107,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of ethylene glycol poisoning."
+    },
+    {
+      "id": "ethylene_glycol_poisoning-ethylene-glycol-poisoning-total-management-extrip-2023-aact-acmt",
+      "title": "Ethylene Glycol Poisoning Total Management (EXTRIP 2023 / AACT / ACMT)",
+      "page": "/kb/pathways/ethylene-glycol-poisoning-total-management-extrip-2023-aact-acmt.html"
     }
   ],
   "tables": [
@@ -242,7 +249,7 @@
           "parameter": "Haemodialysis",
           "cells": [
             {
-              "text": "Severe poisoning or established renal failure; removes ethylene glycol and metabolites"
+              "text": "EXTRIP 2023: level above 50 mmol/L or osmolal gap above 50, anion gap above 27, or coma, seizures or AKI; stop when anion gap below 18"
             }
           ],
           "cite": "c1"
@@ -349,7 +356,7 @@
         {
           "id": "n10",
           "type": "action",
-          "text": "Haemodialysis for severe acidosis or renal failure",
+          "text": "Haemodialysis by EXTRIP criteria: high level or gaps, coma, seizures or AKI",
           "cite": "c1"
         },
         {
@@ -427,6 +434,20 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "ethylene-glycol-poisoning-fig1",
+      "type": "image",
+      "title": "Calcium oxalate crystals in urine",
+      "src": "v1/kb/media/ethylene-glycol-poisoning-fig1.webp",
+      "alt": "Microscope view of clear oval urine crystals clumped together.",
+      "caption": "Brightfield urine microscopy photograph showing a cluster of translucent oval calcium oxalate monohydrate crystals.",
+      "ar": 1.3333,
+      "licence": "CC BY-SA 4.0",
+      "author": "Ajay Kumar Chaurasiya",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Calcium_Oxalate_Monohydrate_Crystals_in_Urine_Microscopy.jpg"
     }
   ]
 }

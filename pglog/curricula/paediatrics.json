@@ -24,7 +24,7 @@
       "mandatoryForExam": false,
       "id": "pd_research_methodology_6m",
       "kind": "certification",
-      "label": "Research Methodology course — an NMC recognized course, within six months of the batch commencing",
+      "label": "Research Methodology course: an NMC recognized course, within six months of the batch commencing",
       "dueByMonths": 6,
       "requiresEvidence": true,
       "match": {
@@ -41,7 +41,7 @@
       "mandatoryForExam": true,
       "id": "pd_exam_dissemination",
       "kind": "research",
-      "label": "At least one presentation at a national/state level conference — or, if not presented at national level, one paper published/accepted in an indexed journal",
+      "label": "At least one presentation at a national/state level conference, or, if not presented at national level, one paper published/accepted in an indexed journal",
       "anyOf": [
         {
           "subtype": "conference_paper"
@@ -54,7 +54,7 @@
       "match": {
         "subtype": "conference_paper"
       },
-      "clause": "Summative assessment — essential pre-requisites",
+      "clause": "Summative assessment: essential pre-requisites",
       "quote": "At least one if not two presentation(s) at national/state level conference. If not presented at national level, alternatively, one research paper should be published / accepted in an indexed journal. (It is suggested that the local or University Review committee assess the work sent for publication).",
       "note": "The Paediatrics wording differs materially from the other 2022-revised curricula: the floor is ONE (not two), STATE level counts, and the publication is an ALTERNATIVE, not an additional requirement. Evaluated as a real OR."
     },
@@ -67,7 +67,7 @@
       "kind": "meta",
       "label": "Log book of work done submitted, incl. rotation postings, departmental presentations and internal assessment reports",
       "engine": "report:portfolio",
-      "clause": "Summative assessment — essential pre-requisites",
+      "clause": "Summative assessment: essential pre-requisites",
       "quote": "Log book of work done during the training period including rotation postings, departmental presentations, and internal assessment reports should be submitted."
     },
     {
@@ -84,10 +84,10 @@
       },
       "clause": "Other aspects",
       "quote": "The Postgraduate trainees should undergo training in Basic Cardiac Life Support (BCLS), Neonatal Resuscitation, Advanced Pediatric Life Support and Adult Advanced Cardiac Life Support (ACLS).",
-      "note": "WIDER than PGMER-2023 5.2(xi)(c) (BCLS + ACLS only) — paediatrics adds NRP and APLS."
+      "note": "WIDER than PGMER-2023 5.2(xi)(c) (BCLS + ACLS only): paediatrics adds NRP and APLS."
     }
   ],
   "procedures": [],
   "proceduresNote": "No procedure counts in the MD Paediatrics guidelines.",
-  "disclaimer": "Requirements are traced to the NMC source named above. A requirement with target null is one the source mandates WITHOUT giving a number — it is counted, never scored against an invented target. This pack does not certify compliance; see NMC_PG_LOGBOOK_REQUIREMENTS.md."
+  "disclaimer": "Requirements are traced to the NMC source named above. A requirement with target null is one the source mandates WITHOUT giving a number: it is counted, never scored against an invented target. This pack does not certify compliance; see NMC_PG_LOGBOOK_REQUIREMENTS.md."
 }

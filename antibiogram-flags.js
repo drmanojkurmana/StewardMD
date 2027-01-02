@@ -21,7 +21,9 @@
   var DEFS = {
     smd_abg_v2: { type: "bool", def: true, query: "abg2", desc: "Antibiogram screen v2 (validated Indian antibiograms by specimen and setting, pooled views, sources census, own-hospital import). DEFAULT ON. Force off per device with ?abg2=0; the previous view then reads the same validated data." },
     smd_abg_pro: { type: "bool", def: true, query: "abgpro", desc: "Antibiogram screen redesign (quiet theme, three tabs, Sources beside the exports). DEFAULT ON. Force off per device with ?abgpro=0 for the previous look." },
-    smd_abg_data: { type: "bool", def: true, query: "abgdata", desc: "Validated antibiogram data in decision support (stewardship console, syndrome reasoning, antibiotic choice). DEFAULT ON. Force off per device with ?abgdata=0; these then use the built-in ICMR 2024 national summary, as before the rebuild." }
+    smd_abg_data: { type: "bool", def: true, query: "abgdata", desc: "Validated antibiogram data in decision support (stewardship console, syndrome reasoning, antibiotic choice). DEFAULT ON. Force off per device with ?abgdata=0; these then use the built-in ICMR 2024 national summary, as before the rebuild." },
+    smd_abg_compass: { type: "bool", def: true, query: "compass", desc: "BugCompass tab in Antibiogram (interactive antibiotic cart battle and warrior army ranking). DEFAULT ON. Force off per device with ?compass=0." },
+    smd_bc_rx: { type: "bool", def: true, query: "bcrx", desc: "BugCompass Start war prescription (doses, cost, and ICU/WardSynQ link). DEFAULT ON. Force off per device with ?bcrx=0." }
   };
 
   function raw(key) {

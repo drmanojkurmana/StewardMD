@@ -1,6 +1,7 @@
 {
   "id": "glanders",
   "name": "Glanders",
+  "hyTerms": ["Burkholderia mallei","Gram-negative bacillus","facultative intracellular Gram-negative bacterium","solipeds","horses, mules, donkeys","septicaemic form","Burkholderia pseudomallei","melioidosis","biothreat agent","regional lymphadenitis","metastatic abscesses","Gram-negative bacilli","Molecular identification and PCR","Blood cultures","ceftazidime","meropenem","co-trimoxazole","doxycycline","Surgical drainage of abscesses","biosafety containment","post-exposure prophylaxis","Cutaneous anthrax","Tularaemia","Sporotrichosis","frequently fatal"],
   "aliases": [
     "Burkholderia mallei infection",
     "equinia",
@@ -157,11 +158,6 @@
       "id": "c1",
       "label": "Mandell, Douglas and Bennett / Harrison's Principles of Internal Medicine",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 221-2",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -502,6 +498,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "glanders-fig1",
+      "type": "image",
+      "title": "Glanders: Clinical Manifestations",
+      "src": "v1/kb/media/glanders-fig1.webp",
+      "alt": "A composite image showing a localized skin ulceration, a mucosal lesion, and a deep abscess, illustrating the varied clinical presentations of human Glanders caused by Burkholderia mallei.",
+      "caption": "Key clinical features of Glanders include skin and mucosal ulcers, and deep abscesses. Illustration: StewardMD original.",
+      "ar": 1.8349
     }
   ]
 }

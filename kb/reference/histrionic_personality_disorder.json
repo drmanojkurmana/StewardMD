@@ -1,0 +1,209 @@
+{
+  "id": "histrionic_personality_disorder",
+  "name": "Histrionic personality disorder",
+  "hyTerms": [
+    "Clinical interview",
+    "At least five of eight features",
+    "Look for coexisting illness",
+    "Narcissistic personality disorder",
+    "Borderline personality disorder",
+    "Dependent personality disorder",
+    "Somatic symptom disorder",
+    "Psychodynamic psychotherapy",
+    "Cognitive behavioural therapy or medicine",
+    "Treat coexisting depression"
+  ],
+  "aliases": [
+    "HPD personality",
+    "hysterical personality"
+  ],
+  "class": "non_infective",
+  "system": "Psychiatry",
+  "specialty": "Psychiatry",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Zimmerman M. Histrionic personality disorder. MSD Manual Professional, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Lasting pattern of strong, shallow emotion and need for attention",
+      "Uncomfortable when not the centre of attention, and may use looks or flirting to gain it",
+      "Easily influenced, and sees relationships as closer than they are",
+      "Affects under 2 percent of people, with little difference between men and women",
+      "Often comes to medical care with physical symptoms"
+    ],
+    "pathophysiology": "The cause is not known. Attention from others props up self-esteem.",
+    "additionalDifferentials": [
+      "Narcissistic personality disorder: Wants admiration, not just attention",
+      "Borderline personality disorder: Sees self as bad and feels emotion intensely",
+      "Dependent personality disorder: Shy, anxious and submissive",
+      "Somatic symptom disorder: May coexist"
+    ],
+    "additionalInvestigations": [
+      "Clinical interview: Long-standing pattern that began by early adulthood",
+      "At least five of eight features: Need to be the centre, provocative behaviour, shallow shifting emotion, use of looks, vague speech, drama, suggestibility and overrating closeness",
+      "Look for coexisting illness: Somatic symptom disorder, depression and other personality disorders"
+    ],
+    "redFlags": [
+      "Depression when attention is lost",
+      "Physical symptoms that still need a proper check"
+    ],
+    "prognosis": "Little is known about long-term results. Many personality disorders ease with age.",
+    "pitfalls": [
+      "Dismissing physical illness as drama",
+      "Labelling women more readily than men"
+    ],
+    "management": [
+      "Psychodynamic psychotherapy: Main approach; helps the person use words instead of drama",
+      "Cognitive behavioural therapy or medicine: Limited evidence",
+      "Treat coexisting depression: When present"
+    ],
+    "references": [
+      "Zimmerman M. Histrionic personality disorder. MSD Manual Professional, 2026. https://www.msdmanuals.com/professional/psychiatric-disorders/personality-disorders/histrionic-personality-disorder-hpd"
+    ],
+    "crossLinks": [
+      "personality_disorders",
+      "borderline_personality_disorder"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Zimmerman M. Histrionic personality disorder. MSD Manual Professional, 2026",
+      "kind": "web",
+      "url": "https://www.msdmanuals.com/professional/psychiatric-disorders/personality-disorders/histrionic-personality-disorder-hpd"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "histrionic_personality_disorder-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Clinical interview",
+          "cells": [
+            {
+              "text": "Long-standing pattern that began by early adulthood"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "At least five of eight features",
+          "cells": [
+            {
+              "text": "Need to be the centre, provocative behaviour, shallow shifting emotion, use of looks, vague speech, drama, suggestibility and overrating closeness"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Look for coexisting illness",
+          "cells": [
+            {
+              "text": "Somatic symptom disorder, depression and other personality disorders"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "histrionic_personality_disorder-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Narcissistic personality disorder",
+          "cells": [
+            {
+              "text": "Wants admiration, not just attention"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Borderline personality disorder",
+          "cells": [
+            {
+              "text": "Sees self as bad and feels emotion intensely"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Dependent personality disorder",
+          "cells": [
+            {
+              "text": "Shy, anxious and submissive"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Somatic symptom disorder",
+          "cells": [
+            {
+              "text": "May coexist"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "histrionic_personality_disorder-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Psychodynamic psychotherapy",
+          "cells": [
+            {
+              "text": "Main approach; helps the person use words instead of drama"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cognitive behavioural therapy or medicine",
+          "cells": [
+            {
+              "text": "Limited evidence"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat coexisting depression",
+          "cells": [
+            {
+              "text": "When present"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

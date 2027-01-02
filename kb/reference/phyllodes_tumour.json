@@ -1,6 +1,7 @@
 {
   "id": "phyllodes_tumour",
   "name": "Phyllodes tumour",
+  "hyTerms": ["fibroepithelial neoplasms","leaf-like","leaf-like fronds","hypercellular stroma","MED12 mutations","TERT promoter mutations","stromal overgrowth","benign, borderline or malignant","stromal cellularity","mitotic rate","tumour margin","fourth to fifth decade","cellular fibroepithelial lesion","Wide local excision","clear margin","Axillary node dissection","haematogenous","lung and bone","sarcomatous overgrowth","liposarcoma","Triple assessment","core needle biopsy","CD34","Ki-67","mastectomy","adjuvant radiotherapy","sarcoma-type chemotherapy"],
   "aliases": [
     "Cystosarcoma phyllodes",
     "Phylloides tumour",
@@ -118,6 +119,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of phyllodes tumour."
+    },
+    {
+      "id": "phyllodes_tumour-phyllodes-tumour-of-the-breast-benign-borderline-malignant-total-management-nccn-esmo",
+      "title": "Phyllodes Tumour of the Breast (Benign / Borderline / Malignant) Total Management (NCCN / ESMO)",
+      "page": "/kb/pathways/phyllodes-tumour-of-the-breast-benign-borderline-malignant-total-management-nccn-esmo.html"
     }
   ],
   "tables": [
@@ -496,6 +502,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "phyllodes-tumour-fig1",
+      "type": "image",
+      "title": "Phyllodes Tumour Breast Imaging",
+      "src": "v1/kb/media/phyllodes-tumour-fig1.webp",
+      "alt": "Breast ultrasound, mammogram and histology show lobulated mass with leaflike stromal fronds",
+      "caption": "Breast ultrasound, mammogram and biphasic stromal histology of mass. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

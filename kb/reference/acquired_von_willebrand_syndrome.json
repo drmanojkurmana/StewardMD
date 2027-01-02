@@ -1,6 +1,7 @@
 {
   "id": "acquired_von_willebrand_syndrome",
   "name": "Acquired von Willebrand syndrome",
+  "hyTerms": ["high shear stress","ADAMTS13","mucocutaneous bleeding","angiodysplasia","aortic stenosis","Heyde syndrome","von Willebrand factor activity","high-molecular-weight multimers","Factor VIII activity","paraprotein","Acquired haemophilia A","valve replacement","desmopressin","tranexamic acid","Intravenous immunoglobulin","epistaxis","myeloproliferative neoplasms","platelet adhesion","electrophoresis","immunofixation"],
   "aliases": [
     "AVWS",
     "acquired von Willebrand disease",
@@ -59,7 +60,7 @@
     ],
     "crossLinks": [],
     "management": [
-      "Treat the underlying cause — valve replacement for severe aortic stenosis (Heyde syndrome), or control of a myeloproliferative, lymphoproliferative or plasma-cell disorder",
+      "Treat the underlying cause: valve replacement for severe aortic stenosis (Heyde syndrome), or control of a myeloproliferative, lymphoproliferative or plasma-cell disorder",
       "Manage acute bleeding with desmopressin, von Willebrand factor/factor VIII concentrates, and antifibrinolytics such as tranexamic acid for mucosal bleeding",
       "Intravenous immunoglobulin for antibody-mediated disease, particularly where there is an associated paraprotein",
       "Address gastrointestinal angiodysplasia bleeding, which may respond to correcting the multimer defect",
@@ -105,6 +106,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of acquired von willebrand syndrome."
+    },
+    {
+      "id": "acquired_von_willebrand_syndrome-acquired-von-willebrand-syndrome-avws-total-management-ash-isth-bsh",
+      "title": "Acquired von Willebrand Syndrome (AvWS) Total Management (ASH / ISTH / BSH)",
+      "page": "/kb/pathways/acquired-von-willebrand-syndrome-avws-total-management-ash-isth-bsh.html"
     }
   ],
   "tables": [
@@ -152,16 +158,6 @@
       "id": "c1",
       "label": "Williams Hematology",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 115-2",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 58-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -483,7 +479,7 @@
           "cite": "c2"
         }
       ],
-      "footnote": "Footnotes a and b are referenced in the source but their text is not printed. Arrows in the source were read as increased or decreased, and a doubled arrow as marked."
+      "footnote": "Footnotes a and b are marked in the reference but their text is not printed. Arrows in the reference were read as increased or decreased, and a doubled arrow as marked."
     },
     {
       "id": "acquired_von_willebrand_syndrome-diagnostic-2",
@@ -663,6 +659,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "acquired-von-willebrand-syndrome-fig1",
+      "type": "image",
+      "title": "Acquired von Willebrand Syndrome",
+      "src": "v1/kb/media/acquired-von-willebrand-syndrome-fig1.webp",
+      "alt": "Diagram illustrating high shear stress from aortic valve stenosis causing von Willebrand factor multimer cleavage and failure of platelet adhesion to subendothelial collagen.",
+      "caption": "Cardiac and vascular illustration showing aortic stenosis, shear multimer cleavage, and impaired adhesion. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

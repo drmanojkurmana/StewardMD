@@ -1,6 +1,7 @@
 {
   "id": "prostate_intraepithelial_neoplasia",
   "name": "Prostatic intraepithelial neoplasia",
+  "hyTerms": ["basal cell layer","nuclear enlargement","prominent nucleoli","high-grade PIN (HGPIN)","prostatic adenocarcinoma","peripheral zone","atypical small acinar proliferation (ASAP)","Multifocal or extensive HGPIN","p63","AMACR","high-molecular-weight cytokeratin","Multiparametric MRI","targeted rebiopsy","PSA monitoring","Atypical adenomatous hyperplasia (adenosis)","Basal cell hyperplasia","Invasive prostatic adenocarcinoma","low-grade PIN","pre-existing prostatic ducts and acini","number of cores involved"],
   "aliases": [
     "prostatic intraepithelial neoplasia",
     "PIN",
@@ -108,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of prostatic intraepithelial neoplasia."
+    },
+    {
+      "id": "prostate_intraepithelial_neoplasia-prostatic-intraepithelial-neoplasia-hgpin-asap-total-management-nccn-2025-2026-aua-eau-2025",
+      "title": "Prostatic Intraepithelial Neoplasia (HGPIN & ASAP) Total Management (NCCN 2025/2026 / AUA / EAU 2025)",
+      "page": "/kb/pathways/prostatic-intraepithelial-neoplasia-hgpin-asap-total-management-nccn-2025-2026-aua-eau-2025.html"
     }
   ],
   "tables": [
@@ -455,6 +461,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "prostate-intraepithelial-neoplasia-fig1",
+      "type": "image",
+      "title": "High Grade Prostatic Neoplasia",
+      "src": "v1/kb/media/prostate-intraepithelial-neoplasia-fig1.webp",
+      "alt": "Microscopic H and E section of prostatic gland with inset immunostain plus labels.",
+      "caption": "Prostatic gland histology with atypical epithelium and immunostain inset. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

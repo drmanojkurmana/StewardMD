@@ -24,7 +24,7 @@ const cases = [
   ["no plugin", {}, "Not supported", "smdaw-off"],
   ["unsupported", { supported: false, paired: true }, "Not supported", "smdaw-off"],
   ["no watch", { supported: true, paired: false }, "No watch paired", "smdaw-off"],
-  ["paired, no app", { supported: true, paired: true }, "Paired — app not installed", "smdaw-off"],
+  ["paired, no app", { supported: true, paired: true }, "Paired: app not installed", "smdaw-off"],
   ["installed, asleep", { supported: true, paired: true, watchAppInstalled: true, reachable: false }, "Not connected", "smdaw-warn"],
   ["installed, live", { supported: true, paired: true, watchAppInstalled: true, reachable: true }, "Connected", "smdaw-ok"]
 ];

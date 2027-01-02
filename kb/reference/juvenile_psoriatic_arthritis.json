@@ -1,6 +1,7 @@
 {
   "id": "juvenile_psoriatic_arthritis",
   "name": "Juvenile psoriatic arthritis",
+  "hyTerms": ["dactylitis","sausage digit","nail pitting","onycholysis","enthesitis","synovitis","tenosynovial inflammation","tumour necrosis factor","interleukin-23/interleukin-17 axis","ILAR system","first-degree relative with psoriasis","Chronic anterior uveitis","antinuclear-antibody-positive children","HLA-B27","Slit-lamp ophthalmology assessment","Methotrexate","TNF inhibitors","IL-17/IL-23-axis biologics (secukinumab is FDA approved for juvenile psoriatic arthritis from age 2, December 2021)","Intra-articular corticosteroid injections","sacroiliac involvement","erosive arthritis","enthesitis-related arthritis","erythrocyte sedimentation rate","C-reactive protein"],
   "aliases": [
     "juvenile PsA",
     "psoriatic JIA",
@@ -59,13 +60,14 @@
     "references": [
       "Textbook of Pediatric Rheumatology",
       "ILAR classification of juvenile idiopathic arthritis",
-      "Consensus guidance on juvenile psoriatic arthritis"
+      "Consensus guidance on juvenile psoriatic arthritis",
+      "FDA approval of secukinumab for juvenile psoriatic arthritis in patients aged 2 years and older, 22 Dec 2021 (Novartis release)"
     ],
     "crossLinks": [],
     "management": [
       "Intra-articular corticosteroid injections for active oligoarticular disease, with NSAIDs for symptomatic joint and entheseal relief",
       "Methotrexate as first-line disease-modifying therapy for persistent or polyarticular disease and for dactylitis",
-      "Escalate to TNF inhibitors or IL-17/IL-23-axis biologics for methotrexate-refractory joint, axial or skin disease",
+      "Escalate to TNF inhibitors or IL-17/IL-23-axis biologics (secukinumab is FDA approved for juvenile psoriatic arthritis from age 2, December 2021) for methotrexate-refractory joint, axial or skin disease",
       "Treat cutaneous psoriasis and nail disease with topical therapy in coordination with dermatology",
       "Undertake regular slit-lamp uveitis surveillance, particularly in younger antinuclear-antibody-positive children",
       "Provide physiotherapy and occupational therapy to preserve joint range and function",
@@ -110,6 +112,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of juvenile psoriatic arthritis."
+    },
+    {
+      "id": "juvenile_psoriatic_arthritis-juvenile-psoriatic-arthritis-jpsa-total-management-acr-2019-2021-jia-carra-pres",
+      "title": "Juvenile Psoriatic Arthritis (JPsA) Total Management (ACR 2019/2021 JIA / CARRA / PReS)",
+      "page": "/kb/pathways/juvenile-psoriatic-arthritis-jpsa-total-management-acr-2019-2021-jia-carra-pres.html"
     }
   ],
   "tables": [
@@ -157,11 +164,6 @@
       "id": "c1",
       "label": "Textbook of Pediatric Rheumatology / ILAR & PRINTO criteria",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 315-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -1038,6 +1040,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "juvenile-psoriatic-arthritis-fig1",
+      "type": "image",
+      "title": "Juvenile Psoriatic Arthritis Clinical Features",
+      "src": "v1/kb/media/juvenile-psoriatic-arthritis-fig1.webp",
+      "alt": "Diagram of a child hand showing sausage dactylitis of the index finger, PIP joint synovitis, nail pitting, and an erythematous scaly psoriatic plaque.",
+      "caption": "Illustration of pediatric hand demonstrating dactylitis, synovitis, nail pitting, and psoriatic plaque. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

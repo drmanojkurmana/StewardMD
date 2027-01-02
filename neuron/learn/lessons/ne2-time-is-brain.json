@@ -1,0 +1,186 @@
+{
+ "id": "ne2-time-is-brain",
+ "unit": "ne2",
+ "level": "mbbs",
+ "minutes": 5,
+ "review": {
+  "status": "ai_drafted",
+  "verify": [
+   "Clock starts at last known well; capillary glucose is the one required test before the clot drug."
+  ]
+ },
+ "competencies": [],
+ "title": {
+  "en": "Time is brain: the first clock",
+  "hi": "समय ही दिमाग है: पहली घड़ी"
+ },
+ "idea": {
+  "en": "The stroke clock starts at last known well. Check glucose before anything delays treatment.",
+  "hi": "स्ट्रोक की घड़ी अंतिम सामान्य समय से चलती है। किसी भी देरी से पहले शुगर जाँचें।"
+ },
+ "see": {
+  "diagram": "diagrams/ne2-time-is-brain.svg",
+  "w": 320,
+  "h": 300,
+  "alt": {
+   "en": "Horizontal timeline from last known well through 4.5 h, 9 h and 24 h with a glucose droplet marker at arrival.",
+   "hi": "अंतिम सामान्य समय से 4.5, 9 और 24 घंटे की क्षैतिज समय-रेखा, आगमन पर शुगर का निशान।"
+  },
+  "caption": {
+   "en": "Last known well anchors every window. Do not confuse arrival time or wake-up time with onset.",
+   "hi": "अंतिम सामान्य समय हर समय-सीमा तय करता है। आने या जागने के समय को शुरुआत न मानें।"
+  },
+  "credit": "Original drawing, Neûron (MAIKNOWLEDGE LLP)",
+  "hotspots": [
+   {
+    "x": 0.16,
+    "y": 0.45,
+    "label": {
+     "en": "Last known well",
+     "hi": "अंतिम सामान्य समय"
+    },
+    "note": {
+     "en": "When the patient was truly normal, never when symptoms were first spotted.",
+     "hi": "जब मरीज़ वास्तव में सामान्य थे, जब लक्षण देखे गए तब नहीं।"
+    }
+   },
+   {
+    "x": 0.42,
+    "y": 0.45,
+    "label": {
+     "en": "4.5 h window",
+     "hi": "4.5 घंटे की सीमा"
+    },
+    "note": {
+     "en": "Standard clot-drug window for a disabling deficit after CT excludes bleed.",
+     "hi": "CT में खून न होने पर गंभीर कमी के लिए सामान्य थक्के की दवा का समय।"
+    }
+   },
+   {
+    "x": 0.68,
+    "y": 0.45,
+    "label": {
+     "en": "9 h mismatch",
+     "hi": "9 घंटे mismatch"
+    },
+    "note": {
+     "en": "Extended clot-drug window only when imaging shows salvageable tissue.",
+     "hi": "केवल जब imaging बचने लायक ऊतक दिखाए।"
+    }
+   },
+   {
+    "x": 0.88,
+    "y": 0.45,
+    "label": {
+     "en": "24 h LVO",
+     "hi": "24 घंटे LVO"
+    },
+    "note": {
+     "en": "Thrombectomy window for eligible large vessel occlusions.",
+     "hi": "योग्य बड़ी नस की रुकावट के लिए thrombectomy समय।"
+    }
+   }
+  ]
+ },
+ "why": {
+  "steps": [
+   {
+    "en": "Ask one question first: when was the patient last seen completely normal? For a wake-up stroke, that is when they went to sleep.",
+    "hi": "पहले एक सवाल पूछें: मरीज़ को आखिरी बार पूरी तरह सामान्य कब देखा गया? Wake-up स्ट्रोक में यह सोने का समय है।"
+   },
+   {
+    "en": "Check capillary glucose at once. Low blood sugar can copy hemiparesis and slurred speech, and it clears fast once treated.",
+    "hi": "तुरंत शुगर जाँचें। कम शुगर एक ओर कमज़ोरी और लड़खड़ाती बोली की नकल कर सकती है और ठीक होते ही मिट जाती है।"
+   },
+   {
+    "en": "Do not wait for routine blood counts, ECG or troponin before scanning or giving the clot drug unless a blood thinner or bleeding disorder is suspected.",
+    "hi": "जब तक खून पतला करने की दवा या रक्तस्राव बीमारी का शक न हो, सामान्य खून जाँच, ECG या troponin के लिए scan या दवा न रोकें।"
+   }
+  ],
+  "analogy": {
+   "en": "A leaking pipe floods a floor faster every minute. Checking the shut-off valve first prevents mopping the wrong room.",
+   "hi": "टूटता पाइप हर मिनट फर्श भरता है। पहले सही वाल्व जाँचना गलत कमरे में पोंछा लगाने से बचाता है।"
+  }
+ },
+ "spot": [
+  {
+   "en": "A diabetic patient who skipped a meal and arrives sweaty with weak arm needs a fingerstick glucose before the drug tray.",
+   "hi": "खाना छोड़कर आया diabetes मरीज़ जिसे पसीना और कमज़ोर हाथ हो, दवा से पहले शुगर जाँच मांगता है।"
+  },
+  {
+   "en": "Record the exact clock time in the note so the next team never guesses.",
+   "hi": "नोट में सही घड़ी का समय लिखें ताकि अगली टीम अनुमान न लगाए।"
+  }
+ ],
+ "todo": [
+  {
+   "en": "Open Stroke Lab case 5 and see how checking one number stops a major error.",
+   "hi": "Stroke Lab का केस 5 खोलें और देखें कि एक संख्या बड़ी गलती कैसे रोकती है।"
+  }
+ ],
+ "remember": {
+  "en": "Last known well starts the clock. Glucose is the one test that comes before the clot drug.",
+  "hi": "अंतिम सामान्य समय घड़ी शुरू करता है। थक्के की दवा से पहले शुगर एकमात्र ज़रूरी जाँच है।"
+ },
+ "check": [
+  {
+   "q": {
+    "en": "A patient went to sleep normal at 11 pm and woke weak at 6 am. What is last known well?",
+    "hi": "मरीज़ रात 11 बजे सामान्य सोए और सुबह 6 बजे कमज़ोर जागे। अंतिम सामान्य समय क्या है?"
+   },
+   "o": [
+    {
+     "en": "11 pm",
+     "hi": "रात 11 बजे"
+    },
+    {
+     "en": "6 am",
+     "hi": "सुबह 6 बजे"
+    },
+    {
+     "en": "Hospital arrival time",
+     "hi": "अस्पताल पहुँचने का समय"
+    }
+   ],
+   "a": 0,
+   "why": {
+    "en": "Always use the last time the patient was known to be normal.",
+    "hi": "हमेशा आखिरी बार सामान्य दिखने का समय लें।"
+   }
+  },
+  {
+   "q": {
+    "en": "Which blood test is required before giving the clot drug when no blood thinner is suspected?",
+    "hi": "जब खून पतला करने की दवा का शक न हो तो थक्के की दवा से पहले कौन सी जाँच ज़रूरी है?"
+   },
+   "o": [
+    {
+     "en": "Troponin",
+     "hi": "Troponin"
+    },
+    {
+     "en": "D-dimer",
+     "hi": "D-dimer"
+    },
+    {
+     "en": "Capillary glucose",
+     "hi": "ब्लड शुगर"
+    }
+   ],
+   "a": 2,
+   "why": {
+    "en": "Only glucose is required so hypoglycaemia is not treated as stroke.",
+    "hi": "केवल शुगर ज़रूरी है ताकि कम शुगर को स्ट्रोक न मानें।"
+   }
+  }
+ ],
+ "test": {
+  "clinic": "stroke"
+ },
+ "glossary": [],
+ "sources": [
+  "2026 Guideline for the Early Management of Patients With Acute Ischemic Stroke. AHA/ASA, https://www.ahajournals.org/doi/10.1161/STR.0000000000000513",
+  "Stroke and transient ischaemic attack in over 16s (NG128). NICE, https://www.nice.org.uk/guidance/ng128/chapter/recommendations",
+  "Acute Ischemic Stroke. StatPearls, NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK499997/"
+ ]
+}

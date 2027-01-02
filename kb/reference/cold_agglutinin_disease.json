@@ -1,6 +1,7 @@
 {
   "id": "cold_agglutinin_disease",
   "name": "Cold agglutinin disease",
+  "hyTerms": ["IgM autoantibodies","I antigen","complement","extravascular clearance by the liver","intravascular haemolysis","autoimmune haemolytic anaemia","acrocyanosis","direct antiglobulin test","C3d","mean cell volume","clonal low-grade B-cell lymphoproliferative disorder","Mycoplasma pneumoniae","Epstein-Barr virus","lymphoma","cold avoidance","rituximab-based therapy","Haemoglobinuria","thermal amplitude","Serum protein electrophoresis","Cryoglobulinaemia","Microangiopathic haemolytic anaemia","Raynaud phenomenon","sutimlimab","anti-C1s antibody","bendamustine","fludarabine","splenectomy","corticosteroids","in-line blood warmer","folic acid"],
   "aliases": [
     "CAD",
     "cold agglutinin syndrome",
@@ -56,13 +57,14 @@
     ],
     "references": [
       "Williams Hematology",
-      "WHO Classification of Haematolymphoid Tumours"
+      "WHO Classification of Haematolymphoid Tumours",
+      "Roth A et al: Sutimlimab in cold agglutinin disease (CARDINAL). N Engl J Med 384:1323, 2021"
     ],
     "crossLinks": [],
     "management": [
       "Cold avoidance and keeping the extremities, head and core warm is the mainstay for mild disease, since haemolysis and agglutination are temperature-driven",
       "For symptomatic disease, rituximab-based therapy, alone or with bendamustine or fludarabine, targets the underlying clonal B-cell lymphoproliferation",
-      "Complement inhibition with the anti-C1s antibody sutimlimab blocks classical-pathway haemolysis in severe or refractory disease",
+      "Complement inhibition with the anti-C1s antibody sutimlimab (FDA February 2022, to reduce transfusion need) blocks classical-pathway haemolysis in severe or refractory disease",
       "Avoid corticosteroids and splenectomy, which are typically ineffective because clearance is complement-mediated and hepatic rather than splenic; give folic acid to support erythropoiesis",
       "Transfuse when necessary through an in-line blood warmer while keeping the patient warm",
       "Treat the underlying cause in secondary cold agglutinin syndrome, whether Mycoplasma pneumoniae, Epstein-Barr virus or lymphoma",
@@ -108,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of cold agglutinin disease."
+    },
+    {
+      "id": "cold_agglutinin_disease-cold-agglutinin-disease-cad-total-management-first-int-aiha-consensus-berentsen-2024-bsh",
+      "title": "Cold Agglutinin Disease (CAD) Total Management (First Int. AIHA Consensus / Berentsen 2024 / BSH)",
+      "page": "/kb/pathways/cold-agglutinin-disease-cad-total-management-first-int-aiha-consensus-berentsen-2024-bsh.html"
     }
   ],
   "tables": [
@@ -155,11 +162,6 @@
       "id": "c1",
       "label": "Williams Hematology / WHO classification of haematolymphoid tumours",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 106-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -328,7 +330,7 @@
           "cite": "c2"
         }
       ],
-      "footnote": "The source table carries an asterisk whose footnote text is not printed."
+      "footnote": "The reference table carries an asterisk whose footnote text is not printed."
     }
   ],
   "flowcharts": [
@@ -461,6 +463,29 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "cold-agglutinin-disease-fig1",
+      "type": "image",
+      "title": "Red cell agglutination in cold agglutinin disease",
+      "src": "v1/kb/media/cold-agglutinin-disease-fig1.webp",
+      "alt": "Peripheral blood smear showing prominent irregular clumps of agglutinated red blood cells.",
+      "caption": "Blood smear showing prominent irregular clumps of agglutinated red blood cells that disperse on warming. Image: Prof. Erhabor Osaro, CC BY-SA 4.0, Wikimedia Commons.",
+      "ar": 1.25,
+      "licence": "CC BY-SA 4.0",
+      "author": "Prof. Erhabor Osaro",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Red_cell_agglutination.jpg"
+    },
+    {
+      "id": "cold-agglutinin-disease-fig2",
+      "type": "image",
+      "title": "Cold Agglutinin Disease Blood Smear",
+      "src": "v1/kb/media/cold-agglutinin-disease-fig2.webp",
+      "alt": "Microscopy field of clumped red cells with spherocytes beside inset of blue digits and diagram of pentameric IgM fixing complement.",
+      "caption": "Smear showing red cell autoagglutination with acrocyanosis photo and IgM complement diagram. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

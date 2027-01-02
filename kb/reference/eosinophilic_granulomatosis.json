@@ -1,6 +1,7 @@
 {
   "id": "eosinophilic_granulomatosis",
   "name": "Eosinophilic granulomatosis with polyangiitis",
+  "hyTerms": ["necrotising vasculitis","extravascular eosinophilic granulomas","interleukin-5","anti-neutrophil cytoplasmic antibodies","anti-myeloperoxidase","adult-onset, frequently difficult-to-control asthma","allergic phase with asthma and rhinosinusitis","mononeuritis multiplex","asymmetric sensorimotor deficits","myocarditis, heart failure","leading cause of death","anti-MPO/p-ANCA","glomerulonephritis","purpura","eosinophilic myocarditis","Rapidly progressive glomerulonephritis","alveolar haemorrhage","Gastrointestinal ischaemia","leukotriene-receptor antagonists","mepolizumab","cyclophosphamide or rituximab","azathioprine","Nerve conduction studies","troponin","cardiac MRI","Chronic eosinophilic pneumonia"],
   "aliases": [
     "Churg-Strauss",
     "Churg-Strauss syndrome",
@@ -61,13 +62,14 @@
     ],
     "references": [
       "Harrison's Principles of Internal Medicine, 22e",
-      "Middleton's Allergy: Principles and Practice"
+      "Middleton's Allergy: Principles and Practice",
+      "FDA approval of benralizumab for eosinophilic granulomatosis with polyangiitis, Sep 2024"
     ],
     "crossLinks": [],
     "management": [
       "Systemic corticosteroids as the cornerstone of treatment to induce remission",
       "Add cyclophosphamide or rituximab for organ-threatening vasculitis affecting the heart, kidneys, nerves or gut",
-      "Anti-IL-5 biologic mepolizumab for relapsing or refractory non-organ-threatening disease, to reduce steroid dependence and control asthma",
+      "Anti-IL-5 biologic mepolizumab, or the anti-IL-5 receptor antibody benralizumab 30 mg every 4 weeks (non-inferior to mepolizumab for remission, with more patients stopping steroids), for relapsing or refractory non-organ-threatening disease, to reduce steroid dependence and control asthma",
       "Maintenance immunosuppression with azathioprine, methotrexate or rituximab after remission is achieved",
       "Optimise control of the underlying asthma and rhinosinusitis with inhaled therapy",
       "Cardiac assessment and treatment of eosinophilic myocarditis and heart failure, with plasma exchange and renal support for severe glomerulonephritis",
@@ -112,6 +114,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of eosinophilic granulomatosis with polyangiitis."
+    },
+    {
+      "id": "eosinophilic_granulomatosis-eosinophilic-granulomatosis-with-polyangiitis-egpa-total-management-acr-vf-2021-eular-2023-ira",
+      "title": "Eosinophilic Granulomatosis with Polyangiitis (EGPA) Total Management (ACR/VF 2021 / EULAR 2023 / IRA)",
+      "page": "/kb/pathways/eosinophilic-granulomatosis-with-polyangiitis-egpa-total-management-acr-vf-2021-eular-2023-ira.html"
     }
   ],
   "tables": [
@@ -287,7 +294,7 @@
           "parameter": "Mepolizumab",
           "cells": [
             {
-              "text": "Relapsing or refractory non-organ-threatening disease; reduces steroid dependence and controls asthma"
+              "text": "Relapsing or refractory non-organ-threatening disease; benralizumab is an alternative; reduces steroid dependence and controls asthma"
             }
           ],
           "cite": "c1"
@@ -472,6 +479,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "eosinophilic-granulomatosis-fig1",
+      "type": "image",
+      "title": "Eosinophilic Granulomatosis with Polyangiitis",
+      "src": "v1/kb/media/eosinophilic-granulomatosis-fig1.webp",
+      "alt": "Medical illustration showing sinonasal cavity, bronchial constriction within the lung, and a cross section of a small blood vessel showing necrotizing vasculitis, eosinophil infiltration, and extravascular granuloma.",
+      "caption": "Diagram of bronchial constriction, necrotizing vasculitis with eosinophils, and extravascular granuloma. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

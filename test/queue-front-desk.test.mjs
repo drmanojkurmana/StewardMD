@@ -90,7 +90,9 @@ test("routing only offers rooms that actually have a doctor", () => {
 });
 
 test("signing out clears the staff session", () => {
-  assert.match(SRC, /cmd === "staffout"[\s\S]{0,140}setStaffTok\(""\)/);
+  // The whole of it (alerts, the open ward, the remembered hospital) is driven in staff-session-signout.test.mjs.
+  assert.match(SRC, /cmd === "staffout"[\s\S]{0,140}staffOut\(\)/);
+  assert.match(SRC, /function staffOut\(\)[\s\S]{0,700}setStaffTok\(""\)/);
 });
 
 test("the module still loads and exposes its API", () => {

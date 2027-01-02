@@ -1,6 +1,7 @@
 {
   "id": "sigmoid_volvulus",
   "name": "Sigmoid volvulus",
+  "hyTerms": ["closed-loop large bowel obstruction","narrow mesenteric pedicle","coffee-bean","inverted-U sign","whirl sign","absolute constipation","gross abdominal distension","colicky pain","flatus tube","flexible sigmoidoscopy","Hartmann's procedure","faeculent peritonitis","gangrene","perforation","ischaemia","Caecal volvulus","Pseudo-obstruction","(Ogilvie's syndrome)","Obstructing colorectal carcinoma","elective sigmoid resection","Emergency laparotomy","lactate","free gas","endoscopic decompression","mucosal viability"],
   "aliases": [
     "volvulus of the sigmoid colon",
     "sigmoid colon volvulus"
@@ -103,6 +104,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of sigmoid volvulus."
+    },
+    {
+      "id": "sigmoid_volvulus-sigmoid-volvulus-total-management-wses-2023-ascrs-2021",
+      "title": "Sigmoid Volvulus Total Management (WSES 2023 / ASCRS 2021)",
+      "page": "/kb/pathways/sigmoid-volvulus-total-management-wses-2023-ascrs-2021.html"
     }
   ],
   "tables": [
@@ -416,6 +422,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "sigmoid-volvulus-fig1",
+      "type": "image",
+      "title": "Sigmoid Volvulus Signs",
+      "src": "v1/kb/media/sigmoid-volvulus-fig1.webp",
+      "alt": "Abdominal radiograph showing coffee bean dilated sigmoid loop with central cleft",
+      "caption": "Radiograph showing coffee bean loop with central cleft. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

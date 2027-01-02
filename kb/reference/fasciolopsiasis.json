@@ -1,6 +1,7 @@
 {
   "id": "fasciolopsiasis",
   "name": "Fasciolopsiasis (Fasciolopsis buski)",
+  "hyTerms": ["Fasciolopsis buski","large trematode","freshwater snails","aquatic vegetation","Cercariae","metacercariae","pigs","excyst in the duodenum","ulceration and haemorrhage","toxic and allergic reaction","giant intestinal fluke","largest fluke to infect humans","South and Southeast Asia","water caltrop","water chestnut","water spinach","epigastric pain","diarrhoea alternating with constipation","Very heavy worm burdens","intestinal obstruction","toxic-allergic state","facial and peripheral oedema","large operculated eggs","Praziquantel","treatment of choice","ascites","growth failure","Severe anaemia","protein depletion","biliary tract","Stool microscopy","concentration techniques","egg morphometry","eosinophilia","Serum albumin","Abdominal imaging","Fascioliasis","Fasciola hepatica","heterophyiasis","metagonimiasis"],
   "aliases": [
     "Fasciolopsis buski infection",
     "giant intestinal fluke infection",
@@ -105,6 +106,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of fasciolopsiasis (fasciolopsis buski)."
+    },
+    {
+      "id": "fasciolopsiasis-fascioliasis-fasciolopsiasis-total-management-who-cdc-idsa",
+      "title": "Fascioliasis & Fasciolopsiasis Total Management (WHO / CDC / IDSA)",
+      "page": "/kb/pathways/fascioliasis-fasciolopsiasis-total-management-who-cdc-idsa.html"
     }
   ],
   "tables": [
@@ -152,11 +158,6 @@
       "id": "c1",
       "label": "Manson's Tropical Diseases / Mandell",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 219-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -678,6 +679,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "fasciolopsiasis-fig1",
+      "type": "image",
+      "title": "Fasciolopsis buski life cycle",
+      "src": "v1/kb/media/fasciolopsiasis-fig1.webp",
+      "alt": "A diagram illustrating the life cycle of Fasciolopsis buski, showing eggs, larval stages in snails, metacercariae on plants, and infection in humans and pigs.",
+      "caption": "Life cycle of Fasciolopsis buski, showing human and pig hosts, and snail intermediate host. Image: CDC, CC0/PD, Wikimedia Commons.",
+      "ar": 1.2713
     }
   ]
 }

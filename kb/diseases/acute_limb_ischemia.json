@@ -22,10 +22,10 @@
       "severePain",
       "legSwellingUnilateral"
     ],
-    "reasoningTemplate": "Sudden severe limb pain in a patient with an embolic source (atrial fibrillation) or peripheral arterial disease indicates acute limb ischaemia — a time-critical vascular emergency (the 6 Ps)."
+    "reasoningTemplate": "Sudden severe limb pain in a patient with an embolic source (atrial fibrillation) or peripheral arterial disease indicates acute limb ischaemia: a time-critical vascular emergency (the 6 Ps)."
   },
   "redFlags": [
-    "Time-critical — irreversible tissue loss within ~6 h; pain, pallor, pulselessness, paraesthesia, paralysis, poikilothermia",
+    "Time-critical: irreversible tissue loss within ~6 h; pain, pallor, pulselessness, paraesthesia, paralysis, poikilothermia",
     "Paralysis/anaesthesia (Rutherford IIb→III) → immediate revascularisation or the limb is lost",
     "Systemic anticoagulate immediately unless contraindicated; urgent vascular referral"
   ],
@@ -59,7 +59,7 @@
   "version": 1,
   "contentHash": null,
   "references": [
-    "Harrison 22e — Vascular Diseases of the Extremities"
+    "Harrison 22e: Vascular Diseases of the Extremities"
   ],
   "provenanceNote": "Recall Tier-4 (Group B) new diagnosable entity. AI-drafted; PENDING clinician sign-off. Uses only existing governed finding keys (no vocabulary change).",
   "algorithms": [
@@ -93,6 +93,11 @@
         }
       ],
       "caption": "Clinical decision and evaluation pathway for acute limb ischaemia."
+    },
+    {
+      "id": "acute_limb_ischemia-acute-limb-ischaemia-ali-total-management-2024-esc-esvs",
+      "title": "Acute Limb Ischaemia (ALI) Total Management (2024 ESC / ESVS)",
+      "page": "/kb/pathways/acute-limb-ischaemia-ali-total-management-2024-esc-esvs.html"
     }
   ],
   "tables": [
@@ -569,6 +574,17 @@
           "label": "No"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "acute-limb-ischemia-fig1",
+      "type": "image",
+      "title": "Acute Limb Ischaemia Pathophysiology",
+      "src": "v1/kb/media/acute-limb-ischemia-fig1.webp",
+      "alt": "Medical illustration of acute lower limb ischaemia showing an embolic occlusion of the femoral artery with propagating stagnant thrombus, absent distal arterial perfusion, muscle ischaemia, and a pale foot.",
+      "caption": "Illustration of femoral arterial embolic occlusion causing distal hypoperfusion and lower limb ischaemia. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

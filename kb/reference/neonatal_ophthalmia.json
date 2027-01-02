@@ -1,6 +1,7 @@
 {
   "id": "neonatal_ophthalmia",
   "name": "Ophthalmia neonatorum",
+  "hyTerms": ["Ophthalmia neonatorum","Neisseria gonorrhoeae","Chlamydia trachomatis","vaginal delivery","intact corneal epithelium","corneal ulceration","obligate intracellular organism","afebrile pneumonitis","first month of life","infected birth canal","hyperacute, profuse purulent discharge","corneal ulceration, perforation, and blindness","mucopurulent discharge","chlamydial pneumonitis","Gram stain","nucleic acid amplification testing","third-generation cephalosporin","ceftriaxone","saline irrigation","systemic macrolide therapy","Corneal haze","Gram-negative intracellular diplococci","chocolate agar","antimicrobial susceptibility testing","herpes simplex virus","Chemical conjunctivitis","Congenital nasolacrimal duct obstruction","dacryocystitis","cefotaxime","oral erythromycin","azithromycin","systemic aciclovir","neonatal ocular prophylaxis","corneal perforation","permanent blindness"],
   "aliases": [
     "ophthalmia neonatorum",
     "neonatal conjunctivitis",
@@ -113,6 +114,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of ophthalmia neonatorum."
+    },
+    {
+      "id": "neonatal_ophthalmia-ophthalmia-neonatorum-total-management-cdc-sti-2021-aap-who",
+      "title": "Ophthalmia Neonatorum Total Management (CDC STI 2021 / AAP / WHO)",
+      "page": "/kb/pathways/ophthalmia-neonatorum-total-management-cdc-sti-2021-aap-who.html"
     }
   ],
   "tables": [
@@ -471,6 +477,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "neonatal-ophthalmia-fig1",
+      "type": "image",
+      "title": "Ophthalmia Neonatorum Clinical Findings",
+      "src": "v1/kb/media/neonatal-ophthalmia-fig1.webp",
+      "alt": "External and sagittal illustrations of neonatal conjunctivitis with chemosis and purulent exudate, accompanied by micrographs of intracellular Neisseria gonorrhoeae diplococci and Chlamydia trachomatis epithelial inclusions.",
+      "caption": "Ocular diagram and micrographs showing neonatal conjunctivitis, gonococcal diplococci, and chlamydial inclusions. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

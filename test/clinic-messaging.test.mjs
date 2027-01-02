@@ -381,7 +381,7 @@ test("an exhausted allowance pauses the messages without marking the stage, so a
   const notify = src("functions/_queue_notify.js");
   // The refusal returns BEFORE the stage/bool marking block, exactly like the no-phone case.
   const at = notify.indexOf('return { skipped: true, reason: "quota-exhausted" };', notify.indexOf("export async function notifyTicket"));
-  const marks = notify.indexOf("patch.n_stage = stageNum");
+  const marks = notify.indexOf("patch.n_stage = ");
   assert.ok(at > 0 && at < marks, "the skip must precede the stage marking");
 });
 

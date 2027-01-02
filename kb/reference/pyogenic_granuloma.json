@@ -1,0 +1,199 @@
+{
+  "id": "pyogenic_granuloma",
+  "name": "Pyogenic granuloma",
+  "hyTerms": [
+    "Histology of the removed lesion",
+    "Amelanotic melanoma",
+    "Basal or squamous cell carcinoma",
+    "Skin metastasis, including renal cell carcinoma",
+    "Glomus tumour",
+    "Haemangioma",
+    "Viral wart",
+    "Surgical excision",
+    "Curettage with electrodesiccation",
+    "Laser treatment",
+    "Injection treatment such as polidocanol",
+    "Topical timolol"
+  ],
+  "aliases": [
+    "lobular capillary haemangioma",
+    "lobular capillary hemangioma",
+    "granuloma gravidarum",
+    "pregnancy tumour"
+  ],
+  "class": "non_infective",
+  "system": "Dermatology",
+  "specialty": "Dermatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Pyogenic Granuloma Diagnosis and Management: A Practical Review. Plastic and Reconstructive Surgery Global Open, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Common benign overgrowth of small blood vessels in skin or mucosa; it is neither infected nor a granuloma",
+      "Typically a small bright red lump that ulcerates and bleeds easily",
+      "Head and neck, mouth, gums and digits are common sites, and it is more frequent in pregnancy",
+      "Several cancers can look identical, including amelanotic melanoma, so send the specimen for histology",
+      "Surgical excision has the highest single-session success, about 96 percent in pooled data"
+    ],
+    "pathophysiology": "The cause is unknown. Local injury, irritation and the hormonal changes of pregnancy are associated. Histology shows lobules of proliferating capillaries with plump endothelial cells.",
+    "additionalDifferentials": [
+      "Amelanotic melanoma: Can look identical; histology decides",
+      "Basal or squamous cell carcinoma: Histology decides",
+      "Skin metastasis, including renal cell carcinoma",
+      "Glomus tumour",
+      "Haemangioma",
+      "Viral wart"
+    ],
+    "additionalInvestigations": [
+      "Histology of the removed lesion: Lobular capillary proliferation; excludes cancer"
+    ],
+    "redFlags": [
+      "Pigment at the edge, atypical site or fast regrowth after treatment: biopsy to exclude melanoma",
+      "Known internal cancer with a new vascular nodule",
+      "Bleeding that does not stop with pressure"
+    ],
+    "prognosis": "Benign. The usual problems are bleeding, ulceration, infection and appearance. Less invasive treatments may need to be repeated.",
+    "pitfalls": [
+      "Destroying the lesion without sending tissue",
+      "Treating it as an infection with antibiotics"
+    ],
+    "management": [
+      "Surgical excision: Highest single-session resolution",
+      "Curettage with electrodesiccation: 97 percent resolution against 63 percent for cryotherapy in one cited comparison",
+      "Laser treatment: Results vary by laser type",
+      "Injection treatment such as polidocanol: About 73 percent resolution",
+      "Topical timolol: Option for delicate sites; 77.5 percent in eye-related lesions"
+    ],
+    "references": [
+      "Pyogenic Granuloma Diagnosis and Management: A Practical Review. Plastic and Reconstructive Surgery Global Open, 2024. https://pmc.ncbi.nlm.nih.gov/articles/PMC11398770/"
+    ],
+    "crossLinks": [
+      "melanoma",
+      "squamous_cell_carcinoma_skin",
+      "glomus_tumour"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Pyogenic Granuloma Diagnosis and Management: A Practical Review. Plastic and Reconstructive Surgery Global Open, 2024",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11398770/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "pyogenic_granuloma-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Histology of the removed lesion",
+          "cells": [
+            {
+              "text": "Lobular capillary proliferation; excludes cancer"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "pyogenic_granuloma-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Amelanotic melanoma",
+          "cells": [
+            {
+              "text": "Can look identical; histology decides"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Basal or squamous cell carcinoma",
+          "cells": [
+            {
+              "text": "Histology decides"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "pyogenic_granuloma-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Surgical excision",
+          "cells": [
+            {
+              "text": "Highest single-session resolution"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Curettage with electrodesiccation",
+          "cells": [
+            {
+              "text": "97 percent resolution against 63 percent for cryotherapy in one cited comparison"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Laser treatment",
+          "cells": [
+            {
+              "text": "Results vary by laser type"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Injection treatment such as polidocanol",
+          "cells": [
+            {
+              "text": "About 73 percent resolution"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Topical timolol",
+          "cells": [
+            {
+              "text": "Option for delicate sites; 77.5 percent in eye-related lesions"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

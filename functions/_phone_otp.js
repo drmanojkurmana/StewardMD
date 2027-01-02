@@ -105,7 +105,7 @@ async function viaSms(env, phone, code, name) {
 }
 async function viaWhatsApp(env, phone, code, name) {
   if (!waConfigured(env)) return { ok: false, skipped: true, reason: "not_configured" };
-  return sendWhatsApp(whatsappEnv(env), { toE164: phone, body: otpText(code), vars: { name: name || "Doctor", link: code, text: otpText(code) } });
+  return sendWhatsApp(whatsappEnv(env), { toE164: phone, body: otpText(code), vars: { name: name || "Doctor", link: code, text: otpText(code) }, wa: { key: "otp", slots: [code] } });
 }
 
 // -> { ok, channel: "whatsapp"|"sms"|null, fellBack?, reason? }. Never throws.
@@ -144,7 +144,8 @@ function nowS() { return Math.floor(Date.now() / 1000); }
 function gen6() { const a = new Uint32Array(1); crypto.getRandomValues(a); return String(a[0] % 1000000).padStart(6, "0"); }
 
 // deps: { store, deliver(phone, code, name, channel) -> deliverOtp result, defaultCc?,
-//         checkOwner?(phone) -> { ok } | { ok:false, error:"phone-in-use" } }
+//         checkOwner?(phone) -> { ok } | { ok:false, error:"phone-in-use" },
+//         count?(key, windowSec) -> exact count including this one, or null; release?(key) }
 export async function phoneStart(who, body, deps) {
   const store = deps.store;
   const phone = normalizePhone(body && body.phone, deps.defaultCc);
@@ -178,11 +179,28 @@ export async function phoneStart(who, body, deps) {
   // and keeps its wrong-guess count, so a resend is not a fresh set of guesses at the same code.
   const reuse = !!(existing && existing.phone === phone && existing.exp > nowS() && existing.code);
   const code = reuse ? existing.code : gen6();
+  /* Exact reservations before anything is sent: the KV checks above read stale under simultaneous requests. */
+  const held = [];
+  const giveBack = async () => { if (deps.release) for (const k of held) await deps.release(k); };
+  const take = async (key, windowSec, max) => {
+    if (!deps.count) return true;
+    const n = await deps.count(key, windowSec);
+    if (n === null || n === undefined) return true;   // no database: the KV checks above still apply
+    if (n > max) return false;
+    held.push(key);
+    return true;
+  };
+  if (!(await take("phone-gap:" + who.uid, RESEND_THROTTLE, 1))) return { ok: false, error: "too-soon", retryAfter: RESEND_THROTTLE, status: 429 };
+  if (!(await take("phone-acct:" + who.uid, SEND_WINDOW, WA_MAX + SMS_MAX))) { await giveBack(); return { ok: false, error: "send-cap", left, retryAfter: SEND_WINDOW, status: 429 }; }
+  if (asked === "sms" && !(await take("phone-sms:" + who.uid, SEND_WINDOW, SMS_MAX))) { await giveBack(); return { ok: false, error: "sms-used", left, status: 429 }; }
+  if (!(await take("phone-num:" + (await phoneHash(phone)), 86400, DAILY_CAP))) { await giveBack(); return { ok: false, error: "daily-cap", status: 429 }; }
   const rec = { code, phone, exp: nowS() + TTL, tries: reuse ? (existing.tries || 0) : 0, sentAt: nowS() };
   try { await store.put(otpKey(who.uid), JSON.stringify(rec), { expirationTtl: TTL }); } catch (e) { return { ok: false, error: "store-failed", status: 500 }; }
   try { await store.put(ck, String(cap + 1), { expirationTtl: 86400 }); } catch (e) {}
   const d = await deps.deliver(phone, code, who.name || "", channel);
   if (!d || !d.ok) {
+    // Nothing arrived: the wait and the account budget are returned; the number's daily count stays, as before.
+    if (deps.release) for (const k of held) if (!k.startsWith("phone-num:")) await deps.release(k);
     // Nothing arrived: no 30 s throttle on the retry ("Try SMS instead" must work at once), and the
     // account budget is not spent. The code stays so a late-arriving message still verifies.
     rec.sentAt = 0;
@@ -196,7 +214,7 @@ export async function phoneStart(who, body, deps) {
   return { ok: true, sent: true, channel: d.channel, fellBack: !!d.fellBack, ttl: TTL, to: maskPhone(phone), left: sendsLeft(s2) };
 }
 
-// deps: { store, bind?(phone) -> { ok } | { ok:false, error }, onVerified(phone) }
+// deps: { store, bind?(phone) -> { ok } | { ok:false, error }, onVerified(phone), tooMany?(rec) }
 // bind runs after the code matches and BEFORE onVerified (claim + lifecycle stamp, best-effort):
 // a refusal there means the number was taken by another live account since phone-start.
 export async function phoneVerify(who, body, deps) {
@@ -208,6 +226,8 @@ export async function phoneVerify(who, body, deps) {
   if (!rec) return { ok: false, error: "expired", status: 400 };
   if (rec.exp && nowS() > rec.exp) { try { await store.delete(key); } catch (e) {} return { ok: false, error: "expired", status: 400 }; }
   if ((rec.tries || 0) >= MAX_TRIES) { try { await store.delete(key); } catch (e) {} return { ok: false, error: "locked", status: 429 }; }
+  // An exact guess count (the caller's atomic counter): rec.tries alone is a stale read under a burst.
+  if (deps.tooMany && (await deps.tooMany(rec))) { try { await store.delete(key); } catch (e) {} return { ok: false, error: "locked", status: 429 }; }
   if (String(rec.code) !== code) {
     rec.tries = (rec.tries || 0) + 1;
     // The MAX_TRIES-th wrong guess burns the code at once (no "0 tries left" limbo).

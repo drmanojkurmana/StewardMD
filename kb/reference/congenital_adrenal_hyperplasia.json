@@ -1,6 +1,7 @@
 {
   "id": "congenital_adrenal_hyperplasia",
   "name": "Congenital Adrenal Hyperplasia",
+  "hyTerms": ["ACTH","androgen excess","virilisation","salt-wasting form","aldosterone synthesis","hyperkalaemia","volume depletion","17-hydroxyprogesterone","autosomal recessive","21-hydroxylase deficiency","ambiguous genitalia","salt-wasting crisis","hyponatraemia","metabolic acidosis","non-classic (late-onset) form","premature pubarche","hirsutism","menstrual irregularity","Newborn screening","glucocorticoid replacement","mineralocorticoid replacement","salt supplementation","stress steroid cover","adrenal crisis","Hypoglycaemia","Plasma renin activity","CYP21A2 gene","11-beta-hydroxylase","3-beta-hydroxysteroid dehydrogenase deficiency","hydrocortisone","fludrocortisone","bone age"],
   "aliases": [
     "CAH",
     "21-hydroxylase deficiency",
@@ -57,7 +58,8 @@
       "Misattributing a neonatal collapse to sepsis or pyloric stenosis without checking electrolytes and adrenal steroids"
     ],
     "references": [
-      "Nelson Textbook of Pediatrics, 22e"
+      "Nelson Textbook of Pediatrics, 22e",
+      "FDA approval of crinecerfont (Crenessity) for classic CAH, age 4 and over, as an add-on to glucocorticoids, Dec 13 2024"
     ],
     "crossLinks": [],
     "management": [
@@ -65,7 +67,7 @@
       "Add mineralocorticoid replacement with fludrocortisone plus sodium chloride supplementation in the salt-wasting form",
       "Treat salt-wasting adrenal crisis urgently with intravenous saline, glucose, parenteral hydrocortisone and correction of hyperkalaemia",
       "Educate on sick-day rules, provide an emergency steroid card and injectable hydrocortisone, and increase glucocorticoid cover during illness and surgery",
-      "Monitor growth, bone age and androgen markers such as 17-hydroxyprogesterone and androstenedione to balance over- and under-treatment",
+      "Monitor growth, bone age and androgen markers such as 17-hydroxyprogesterone and androstenedione to balance over- and under-treatment; in classic CAH from age 4, the CRF1 receptor antagonist crinecerfont (FDA Dec 2024) can be added to lower androgens and allow a smaller glucocorticoid dose",
       "Coordinate multidisciplinary care with paediatric endocrinology, surgery for genital reconstruction where indicated, and psychological support",
       "Offer genetic counselling and family screening given autosomal recessive CYP21A2 inheritance"
     ]
@@ -108,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of congenital adrenal hyperplasia."
+    },
+    {
+      "id": "congenital_adrenal_hyperplasia-congenital-adrenal-hyperplasia-21-hydroxylase-deficiency-total-management-endocrine-society-iap",
+      "title": "Congenital Adrenal Hyperplasia (21-Hydroxylase Deficiency) Total Management (Endocrine Society / IAP)",
+      "page": "/kb/pathways/congenital-adrenal-hyperplasia-21-hydroxylase-deficiency-total-management-endocrine-society-iap.html"
     }
   ],
   "tables": [
@@ -155,11 +162,6 @@
       "id": "c1",
       "label": "Nelson Textbook of Pediatrics",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 315-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [

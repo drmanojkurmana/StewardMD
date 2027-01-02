@@ -1,6 +1,7 @@
 {
   "id": "retinoblastoma",
   "name": "Retinoblastoma",
+  "hyTerms": ["RB1 tumour suppressor gene","two-hit hypothesis","second somatic hit","G1-S checkpoint","Leukocoria","white pupillary reflex","Strabismus","bilateral and multifocal tumours","osteosarcoma","tumour seeding","transpupillary thermotherapy","plaque brachytherapy","chemoreduction","ophthalmic-artery chemotherapy","vitreous seeding","enucleation","external beam radiotherapy","trilateral (pineal) disease","95 percent","Coats disease","Toxocariasis","ocular larva migrans","Retinopathy of prematurity","Congenital cataract","RB1 genetic testing","multidisciplinary team","fellow eye"],
   "aliases": [
     "RB",
     "retinal blastoma"
@@ -105,6 +106,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of retinoblastoma."
+    },
+    {
+      "id": "retinoblastoma-retinoblastoma-total-management-nccn-cog-indian-aios-iap",
+      "title": "Retinoblastoma Total Management (NCCN / COG / Indian AIOS-IAP)",
+      "page": "/kb/pathways/retinoblastoma-total-management-nccn-cog-indian-aios-iap.html"
     }
   ],
   "tables": [
@@ -416,6 +422,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "retinoblastoma-fig1",
+      "type": "image",
+      "title": "Retinoblastoma Manifestations and Pathology",
+      "src": "v1/kb/media/retinoblastoma-fig1.webp",
+      "alt": "Cross section of globe showing calcified intraocular tumor with vitreous seeding and optic nerve invasion, accompanied by a clinical photograph showing leukocoria and a histology inset showing Flexner-Wintersteiner rosettes.",
+      "caption": "Ocular diagram, photograph, and histology showing calcified mass, leukocoria, and rosettes. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

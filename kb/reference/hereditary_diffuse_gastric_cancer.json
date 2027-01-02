@@ -1,6 +1,7 @@
 {
   "id": "hereditary_diffuse_gastric_cancer",
   "name": "Hereditary diffuse gastric cancer",
+  "hyTerms": ["CDH1","E-cadherin","calcium-dependent cell-cell adhesion","signet-ring cells","diffuse, poorly cohesive growth pattern","CTNNA1","autosomal dominant pattern","lobular breast cancer","random biopsies","risk-reducing total gastrectomy","prophylactic total gastrectomy","surveillance gastroscopy","foci of early signet-ring cell carcinoma","Iron-deficiency anaemia","Germline CDH1 sequencing and deletion/duplication analysis","multiple systematic biopsies","Breast MRI surveillance","Lynch syndrome","Familial adenomatous polyposis","Juvenile polyposis syndrome","Peutz-Jeghers syndrome","vitamin B12, iron, calcium","small frequent meals","cleft lip-palate history","platinum-based doublet"],
   "aliases": [
     "HDGC",
     "CDH1",
@@ -114,6 +115,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of hereditary diffuse gastric cancer."
+    },
+    {
+      "id": "hereditary_diffuse_gastric_cancer-hereditary-diffuse-gastric-cancer-hdgc-cdh1-ctnna1-total-management-igclc-2020-2025-nccn-2025-2026",
+      "title": "Hereditary Diffuse Gastric Cancer (HDGC: CDH1 / CTNNA1) Total Management (IGCLC 2020/2025 / NCCN 2025/2026)",
+      "page": "/kb/pathways/hereditary-diffuse-gastric-cancer-hdgc-cdh1-ctnna1-total-management-igclc-2020-2025-nccn-2025-2026.html"
     }
   ],
   "tables": [
@@ -443,6 +449,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "hereditary-diffuse-gastric-cancer-fig1",
+      "type": "image",
+      "title": "Hereditary Diffuse Gastric Cancer",
+      "src": "v1/kb/media/hereditary-diffuse-gastric-cancer-fig1.webp",
+      "alt": "Medical illustration of gastric wall thickening from linitis plastica paired with a histological micrograph displaying infiltrating signet-ring cells with loss of E-cadherin.",
+      "caption": "Diagram and micrograph showing linitis plastica and signet-ring cell gastric adenocarcinoma. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

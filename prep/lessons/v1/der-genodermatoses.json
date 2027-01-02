@@ -3,7 +3,7 @@
  "module": "der-genodermatoses",
  "subject": "dermatology",
  "title": "Genodermatoses: Key High-Yield Lessons for NEET-PG",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "Genodermatoses are inherited skin disorders, and several are favourite exam topics. **Tuberous sclerosis** is autosomal dominant and follows Vogt's triad of epilepsy, intellectual disability and facial angiofibromas (adenoma sebaceum). Skin clues include ash-leaf macules, shagreen patches and Koenen's periungual fibromas.",
@@ -64,6 +64,17 @@
    }
   },
   {
+   "tx": "The trunk and axilla display the skin trio of **Neurofibromatosis type 1**. Flat brown **cafe-au-lait macules** lie beside soft pink **cutaneous neurofibromas**, with fine **axillary freckling** in the underarm hollow. The lesson pairs these signs with Lisch nodules for diagnosis. Seeing all three together should prompt recall of the chromosome seventeen gene.",
+   "say": "Look at the trunk and armpit in this photo. Flat brown cafe au lait macules sit beside soft pink cutaneous neurofibromas, with fine freckling in the axilla. Together with Lisch nodules of the eye, these signs diagnose neurofibromatosis type 1, linked to the chromosome seventeen gene. Learn this visual trio because examiners test it often.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/der-genodermatoses-gen1.webp",
+    "alt": "The image shows brown macules, pink nodules and axillary freckling on the trunk and underarm.",
+    "caption": "Neurofibromatosis skin lesions on the trunk, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "**Incontinentia pigmenti** is X-linked dominant and is lethal in males in utero, so it affects females. Lesions follow Blaschko lines and pass through four stages: vesicular, verrucous, hyperpigmented and atrophic. **Epidermal nevus** is verrucous and shows perinuclear vacuolation in the spinous and granular layers. **Darier disease** is autosomal dominant and shows suprabasal acantholysis with dyskeratosis.",
    "say": "Incontinentia pigmenti is X-linked dominant and is lethal in males in utero, so it mainly affects females. Lesions follow Blaschko lines and pass through four stages: vesicular, verrucous, hyperpigmented and atrophic. Verrucous epidermal nevus shows perinuclear vacuolation in the spinous and granular layers. Darier disease is autosomal dominant and shows suprabasal acantholysis with dyskeratosis.",
    "vis": {
@@ -112,6 +123,51 @@
    "tx": "**Hailey-Hailey disease** is benign familial chronic pemphigus, an autosomal dominant condition with flexural erosions and suprabasal acantholysis. **Muir-Torre syndrome** shows multiple sebaceous tumours as a marker of internal malignancy. **Acrodermatitis enteropathica** is autosomal recessive with low zinc absorption and needs lifelong zinc supplementation.",
    "say": "Hailey-Hailey disease is benign familial chronic pemphigus, an autosomal dominant condition with flexural erosions and suprabasal acantholysis. Muir-Torre syndrome shows multiple sebaceous tumours as a marker of internal malignancy. Acrodermatitis enteropathica is autosomal recessive with low zinc absorption and needs lifelong zinc supplementation.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Tuberous sclerosis is autosomal dominant with ash leaf macules, facial angiofibromas, shagreen patches and periungual fibromas. Neurofibromatosis type 1 maps to chromosome 17 with cafe au lait spots, axillary freckling and Lisch nodules, while type 2 gives bilateral vestibular schwannomas. Ichthyosis vulgaris lacks filaggrin and spares flexures. Dystrophic epidermolysis bullosa follows COL7A1 mutation affecting type seven collagen.",
+   "say": "High-yield for the exam: Tuberous sclerosis is autosomal dominant with ash leaf macules, facial angiofibromas, shagreen patches and periungual fibromas. Neurofibromatosis type 1 maps to chromosome 17 with cafe au lait spots, axillary freckling and Lisch nodules, while type 2 gives bilateral vestibular schwannomas. Ichthyosis vulgaris lacks filaggrin and spares flexures. Dystrophic epidermolysis bullosa follows COL7A1 mutation affecting type seven collagen.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Tuberous sclerosis inheritance",
+      "Autosomal dominant, Vogt triad classic"
+     ],
+     [
+      "Tuberous sclerosis macule",
+      "Ash leaf pale macule early"
+     ],
+     [
+      "Neurofibromatosis type 1 gene",
+      "NF1 on chromosome 17"
+     ],
+     [
+      "Crowe sign meaning",
+      "Axillary freckling in neurofibromatosis one"
+     ],
+     [
+      "Neurofibromatosis type 2 tumour",
+      "Bilateral vestibular schwannomas develop"
+     ],
+     [
+      "Ichthyosis vulgaris defect",
+      "Filaggrin reduced, granular layer absent"
+     ],
+     [
+      "X linked ichthyosis defect",
+      "Steroid sulfatase deficiency in males"
+     ],
+     [
+      "Dystrophic bullosa gene",
+      "COL7A1 encoding type seven collagen"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [

@@ -1,0 +1,114 @@
+{
+ "id": "acromegaly",
+ "title": "Acromegaly",
+ "subject": "endocrinology",
+ "population": "Adults and children",
+ "basis": "international",
+ "aliases": [
+  "Acromegaly",
+  "Growth hormone excess",
+  "GH-secreting pituitary adenoma",
+  "Gigantism"
+ ],
+ "summary": "Screen with age- and sex-matched serum IGF-1 (never random GH), confirm with an oral glucose tolerance test showing failure of GH suppression, localise the pituitary adenoma on contrast MRI sella, and refer for first-line transsphenoidal surgical resection while screening for cardiac, sleep apnoea, diabetes, and colonic complications.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Insidious coarsening of facial features (frontal bossing, prognathism, widened nose, macroglossia, tooth spacing) and enlarged hands/feet (increasing ring/shoe size; compare with old photos).",
+    "Hyperhidrosis (oily sweaty skin), skin tags, carpal tunnel syndrome, osteoarthritis, snoring/obstructive sleep apnoea, hypertension, and new/worsening diabetes.",
+    "Visual field cuts (bitemporal hemianopia) and headaches from macroadenoma (>70% are >=10 mm at diagnosis).",
+    "In children/adolescents before epiphyseal fusion: rapid linear overgrowth (pituitary gigantism)."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Order age- and sex-adjusted serum IGF-1 as the initial screening test (random GH is pulsatile and unreliable).",
+    "Screen for urgent mass-effect signs (visual field defects, cranial nerve palsies) and severe comorbidities (hypertension, diabetes, cardiomyopathy, severe OSA).",
+    "Refer to endocrinology for confirmatory 75 g OGTT with GH suppression and contrast MRI pituitary."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Screening: Serum IGF-1 (age/sex-matched).",
+    "Confirmation: 75 g Oral Glucose Tolerance Test (OGTT) with GH at 0, 30, 60, 90, 120 min (failure of GH nadir to suppress <0.4 to 1.0 ng/mL confirms acromegaly).",
+    "Contrast MRI pituitary (sella protocol), formal visual fields, full anterior pituitary hormone panel (prolactin, cortisol, TSH/fT4, LH/FSH/testosterone).",
+    "Comorbidity screening: HbA1c, lipid panel, echocardiogram, sleep study (OSA), and baseline colonoscopy (elevated colonic polyp/cancer risk)."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "First-line curative therapy: Transsphenoidal surgical resection by an experienced pituitary neurosurgeon (achieves remission in ~80% microadenomas, ~50% macroadenomas).",
+    "Medical therapy (persistent disease post-surgery or surgically unfit): 1st-line first-generation somatostatin receptor ligands (octreotide LAR or lanreotide Autogel); 2nd-line pegvisomant (GH-receptor antagonist), pasireotide LAR, or cabergoline (for mild IGF-1 elevation <1.5 to 2x ULN).",
+    "Stereotactic radiosurgery/radiotherapy reserved for residual tumour uncontrolled by surgery and drugs (slow onset; high hypopituitarism risk).",
+    "Manage hypertension, diabetes, OSA, and heart failure aggressively."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Acute vision loss or thunderclap headache (pituitary apoplexy, emergency IV hydrocortisone + neurosurgery).",
+    "ALL suspected or confirmed acromegaly cases require specialist endocrinology + high-volume pituitary neurosurgery MDT referral."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Ruling out acromegaly with a single random serum GH level (pulsatile secretion makes random GH useless).",
+    "Using serum GH to monitor pegvisomant therapy (pegvisomant blocks GH receptors and raises GH, monitor IGF-1 only).",
+    "Forgetting baseline colonoscopy and echocardiography/OSA screening after diagnosis."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Octreotide LAR (1st-line medical, specialist)",
+   "dose": "20 mg deep IM (gluteal) every 28 days, titrate to 10 to 30 mg (max 40 mg) q28d based on IGF-1/GH (monitor for gallstones and mild hyperglycaemia)."
+  },
+  {
+   "name": "Lanreotide Autogel (1st-line medical, specialist)",
+   "dose": "90 mg deep SC every 28 days, titrate 60 to 120 mg q28d."
+  },
+  {
+   "name": "Pegvisomant (2nd-line / refractory)",
+   "dose": "10 to 30 mg SC daily (monitor IGF-1 ONLY, GH rises; check LFTs)."
+  },
+  {
+   "name": "Cabergoline (adjunct for mild residual IGF-1 elevation)",
+   "dose": "0.5 to 1 mg PO twice weekly."
+  },
+  {
+   "name": "Child dose (gigantism)",
+   "dose": "Transsphenoidal surgery + pediatric endocrinology-guided octreotide LAR/pegvisomant."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "No routine adjustment for octreotide/lanreotide/pegvisomant; monitor closely in dialysis."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "Stop somatostatin analogues and pegvisomant upon pregnancy confirmation; monitor visual fields each trimester (IGF-1 naturally rises in pregnancy)."
+  }
+ ],
+ "sources": [
+  {
+   "org": "Nat Rev Endocrinol",
+   "title": "Consensus on acromegaly therapeutic outcomes: an update",
+   "year": 2025,
+   "url": "https://doi.org/10.1038/s41574-025-01148-2"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

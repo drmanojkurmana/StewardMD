@@ -3,7 +3,7 @@
  "module": "sid-ast-resistance",
  "subject": "ss-infectious-diseases",
  "title": "Antimicrobial susceptibility testing and resistance mechanisms",
- "minutes": 6,
+ "minutes": 8,
  "steps": [
   {
    "tx": "**Minimum inhibitory concentration** (MIC) is the lowest concentration of an antibiotic that stops visible growth of an organism after overnight incubation. In broth microdilution, the endpoint is the well that is clear or shows only slight haze. Susceptibility testing needs a standardised inoculum, and the **0.5 McFarland** standard is the usual turbidity target for disk diffusion and MIC preparation. Suspension should be diluted within 15 minutes of preparation.",
@@ -108,6 +108,17 @@
    }
   },
   {
+   "tx": "The split panel shows MRSA on one side, where the **mecA** gene builds an altered **PBP2a** enzyme that keeps stitching the wall while beta-lactam drugs fail. On the other side, enterococci use the **vanA** cluster to swap wall tips to D-Ala-D-Lac, so vancomycin cannot grip its target. The lesson pairs these two gene driven escapes, so one picture teaches wall building that ignores drugs and a target that changed shape.",
+   "say": "This two sided molecular view contrasts MRSA with vancomycin resistant enterococci. On the left, the SCCmec cassette carries mecA, which makes PBP2a, an altered wall building enzyme with low affinity for beta-lactams, so cross linking continues while those drugs fail. On the right, the vanA operon switches wall precursors from D-Ala-D-Ala to D-Ala-D-Lac, so vancomycin loses its grip. One side shows a replacement builder, the other a replaced target. Remember mecA with PBP2a for MRSA, and vanA with the D-Lac switch for VRE.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/sid-ast-resistance-gen1.webp",
+    "alt": "Split view shows MRSA wall building by PBP2a beside VRE target switch blocking vancomycin.",
+    "caption": "MRSA replacement builder beside VRE switched target, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Other mechanisms include **efflux pumps** such as MexXY in Pseudomonas, **porin loss** that reduces drug entry in Gram-negatives, and target modification such as rpoB changes causing rifampicin resistance in tuberculosis. Fluoroquinolone resistance without gyrase mutations suggests reduced permeability or efflux. **Adaptive resistance** is transient and reverses when the drug is removed.",
    "say": "Other mechanisms include efflux pumps such as MexXY in Pseudomonas, porin loss that reduces drug entry in Gram-negatives, and target modification such as rpoB changes causing rifampicin resistance in tuberculosis. Fluoroquinolone resistance without gyrase mutations suggests reduced permeability or efflux. Adaptive resistance is transient and reverses when the drug is removed.",
    "vis": null
@@ -116,6 +127,47 @@
    "tx": "For **quality control**, persistent errors mean patient results should be withheld until the cause is fixed. Internal QC shows system performance but cannot guarantee every isolate result, so external proficiency testing and clinical correlation still matter. Pre-analytical problems such as poor specimen quality, mixed colonies or excessive agar depth can produce invalid endpoints.",
    "say": "For quality control, persistent errors mean patient results should be withheld until the cause is fixed. Internal QC shows system performance but cannot guarantee every isolate result, so external proficiency testing and clinical correlation still matter. Pre-analytical problems such as poor specimen quality, mixed colonies or excessive agar depth can produce invalid endpoints.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Antimicrobial susceptibility questions test MIC breakpoints, ESBL and carbapenemase mechanisms, and MRSA resistance genetics. MIC represents the lowest antimicrobial concentration preventing visible bacterial growth. Extended-spectrum beta-lactamases hydrolyze penicillins and cephalosporins, overcome by carbapenems. MRSA resistance stems from mecA gene encoding PBP2a with low beta-lactam affinity.",
+   "say": "High-yield for the exam: Antimicrobial susceptibility questions test MIC breakpoints, ESBL and carbapenemase mechanisms, and MRSA resistance genetics. MIC represents the lowest antimicrobial concentration preventing visible bacterial growth. Extended-spectrum beta-lactamases hydrolyze penicillins and cephalosporins, overcome by carbapenems. MRSA resistance stems from mecA gene encoding PBP2a with low beta-lactam affinity.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "MIC definition",
+      "Lowest drug concentration inhibiting visible bacterial growth after incubation"
+     ],
+     [
+      "Clinical breakpoint",
+      "Threshold defining susceptible, intermediate, or resistant organism categories"
+     ],
+     [
+      "ESBL mechanism",
+      "Hydrolyzes third-generation cephalosporins; carbapenems are drug of choice"
+     ],
+     [
+      "KPC carbapenemase",
+      "Serine beta-lactamase; inhibited by ceftazidime-avibactam combination"
+     ],
+     [
+      "NDM metallo-enzyme",
+      "Zinc-dependent beta-lactamase; requires aztreonam combined with ceftazidime-avibactam"
+     ],
+     [
+      "MRSA mecA gene",
+      "Encodes altered PBP2a with poor affinity for beta-lactam antibiotics"
+     ],
+     [
+      "D-zone test",
+      "Detects inducible clindamycin resistance in erythromycin-resistant staphylococci"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [

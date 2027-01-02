@@ -3,7 +3,7 @@
  "module": "mcc-hp-hivprep",
  "subject": "mcc-health-promotion",
  "title": "HIV prevention: PrEP and PEP",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "**Pre-exposure prophylaxis**, or PrEP, is offered to HIV-negative people at ongoing risk so they take **antiretrovirals** before any exposure. In India, the national programme supports daily **tenofovir disoproxil with emtricitabine** as the usual combination. Confirm HIV-negative status before starting, and repeat HIV testing at regular intervals while on treatment. Protection depends on taking the tablet every day.",
@@ -33,6 +33,17 @@
       "Do not stop abruptly; refer for HBV care"
      ]
     ]
+   }
+  },
+  {
+   "tx": "The image shows a **glomerulus** leading into a **proximal tubule** where tenofovir causes **mitochondrial injury** to tubular cells. Damaged cells shed debris into the lumen as function falls. The inset graph shows **creatinine** rising while eGFR falls, the pattern to watch on PrEP. Repeat a transient rise before acting, and review the regimen when decline persists. Hepatitis B coinfection needs care since stopping treatment can trigger a flare.",
+   "say": "This image shows the kidney filter, the glomerulus, leading into the proximal tubule, where tenofovir can injure mitochondria in tubular cells. The inset graph shows creatinine rising while eGFR falls. That is the pattern to watch in a person taking PrEP. Repeat a transient creatinine rise before changing anything. If the fall in kidney function persists, review the regimen. Take extra care with hepatitis B coinfection, since both drugs treat hepatitis B and stopping them suddenly can trigger a flare.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/mcc-hp-hivprep-gen1.webp",
+    "alt": "The illustration shows a glomerulus and proximal tubule with injured mitochondria plus a graph of rising creatinine and falling eGFR.",
+    "caption": "Tenofovir related tubular injury with creatinine rise, Illustration: StewardMD original.",
+    "ar": 1.3393
    }
   },
   {
@@ -115,6 +126,51 @@
      ]
     }
    }
+  },
+  {
+   "tx": "**High-yield for the exam**: **PrEP** uses daily tenofovir disoproxil with emtricitabine in HIV-negative people at ongoing risk. Confirm a negative HIV test first, and monitor creatinine because tenofovir can injure the proximal tubule. Do not stop abruptly if hepatitis B is present. **PEP** should start as early as possible, and the first dose must not wait for test results. Fever and rash on PrEP need an HIV RNA viral load. An undetectable load for at least six months prevents sexual transmission.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Who gets PrEP",
+      "HIV-negative people at ongoing risk"
+     ],
+     [
+      "Usual PrEP drugs",
+      "Daily tenofovir with emtricitabine"
+     ],
+     [
+      "Before starting",
+      "Confirm HIV-negative status"
+     ],
+     [
+      "Tenofovir kidney risk",
+      "Check creatinine and urinalysis"
+     ],
+     [
+      "Hepatitis B on PrEP",
+      "Do not stop the drugs abruptly"
+     ],
+     [
+      "PEP timing",
+      "Start early, do not wait for tests"
+     ],
+     [
+      "Acute HIV on PrEP",
+      "Order HIV RNA if antibody negative"
+     ],
+     [
+      "Undetectable on ART",
+      "No sexual transmission after six months"
+     ]
+    ]
+   },
+   "say": "High-yield for the exam: PrEP uses daily tenofovir disoproxil with emtricitabine in HIV-negative people at ongoing risk. Confirm a negative HIV test first, and monitor creatinine because tenofovir can injure the proximal tubule. Do not stop abruptly if hepatitis B is present. PEP should start as early as possible, and the first dose must not wait for test results. Fever and rash on PrEP need an HIV RNA viral load. An undetectable load for at least six months prevents sexual transmission."
   }
  ],
  "quiz": [],

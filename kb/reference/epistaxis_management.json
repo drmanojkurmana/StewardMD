@@ -1,6 +1,7 @@
 {
  "id": "epistaxis_management",
  "name": "Epistaxis",
+ "hyTerms": ["Superficial septal plexus vessels","Pinch soft nose leaning forward","Never cauterise both septal sides simultaneously","Posterior packs","toxic shock","SPA ligation","refractory posterior bleeds","Nasendoscopy after first aid control","coagulation and group and hold","CT angiography or angiography","Anterior versus posterior bleed","HHT telangiectasia","Juvenile angiofibroma in adolescent male"],
  "aliases": [
   "Epistaxis",
   "Kiesselbach plexus",
@@ -35,5 +36,23 @@
    "Full blood count, coagulation and group and hold when severe",
    "CT angiography or angiography for refractory cases"
   ]
- }
+ },
+ "figures": [
+  {
+   "id": "epistaxis-management-fig1",
+   "type": "image",
+   "title": "Epistaxis Sites and Management",
+   "src": "v1/kb/media/epistaxis-management-fig1.webp",
+   "alt": "Sagittal illustration of nasal arterial supply with first aid and anterior packing and cautery insets.",
+   "caption": "Illustration of nasal blood supply with first aid and packing insets. Illustration: StewardMD original.",
+   "ar": 1.3405
+  }
+ ],
+ "algorithms": [
+  {
+   "id": "epistaxis_management-acute-epistaxis-total-management-aao-hns-2020-clinical-practice-guideline",
+   "title": "Acute Epistaxis Total Management (AAO-HNS 2020 Clinical Practice Guideline)",
+   "page": "/kb/pathways/acute-epistaxis-total-management-aao-hns-2020-clinical-practice-guideline.html"
+  }
+ ]
 }

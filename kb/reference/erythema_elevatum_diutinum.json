@@ -1,6 +1,7 @@
 {
   "id": "erythema_elevatum_diutinum",
   "name": "Erythema elevatum diutinum",
+  "hyTerms": ["chronic, localised leukocytoclastic vasculitis","immune-complex deposition","leukocytoclasis and fibrin deposition","dermal fibrosis","extensor surfaces and joints","dorsal hands, elbows, knees, and ankles","IgA monoclonal gammopathy","HIV infection","haematological disease","neutrophilic leukocytoclastic vasculitis","Dapsone","glucose-6-phosphate dehydrogenase","Serum protein electrophoresis and immunofixation","HIV testing","Granuloma annulare","Sweet syndrome","Rheumatoid nodules","Bacillary angiomatosis","Kaposi sarcoma","Dapsone as first-line therapy","colchicine, niacinamide","Surgical excision","relapse on dapsone withdrawal"],
   "aliases": [
     "EED",
     "chronic fibrosing leukocytoclastic vasculitis",
@@ -105,6 +106,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of erythema elevatum diutinum."
+    },
+    {
+      "id": "erythema_elevatum_diutinum-erythema-elevatum-diutinum-eed-erythema-gyratum-repens-egr-total-management-aad-bad-nccn",
+      "title": "Erythema Elevatum Diutinum (EED) & Erythema Gyratum Repens (EGR) Total Management (AAD / BAD / NCCN)",
+      "page": "/kb/pathways/erythema-elevatum-diutinum-eed-erythema-gyratum-repens-egr-total-management-aad-bad-nccn.html"
     }
   ],
   "tables": [
@@ -456,6 +462,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "erythema-elevatum-diutinum-fig1",
+      "type": "image",
+      "title": "EED: Clinical & Histology",
+      "src": "v1/kb/media/erythema-elevatum-diutinum-fig1.webp",
+      "alt": "Clinical image shows red-brown to violaceous papules, plaques, and nodules on extensor surfaces. Histology shows neutrophilic leukocytoclastic vasculitis and dermal fibrosis.",
+      "caption": "Clinical appearance and evolving histology of Erythema elevatum diutinum. Illustration: StewardMD original.",
+      "ar": 1.8349
     }
   ]
 }

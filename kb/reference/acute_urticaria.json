@@ -1,6 +1,7 @@
 {
   "id": "acute_urticaria",
   "name": "Acute urticaria",
+  "hyTerms": ["cutaneous mast cells","basophils","histamine","vasodilatation","vascular permeability","weals","angio-oedema","pruritus","IgE-mediated","direct mast-cell activation","anaphylaxis","adrenaline","Non-sedating antihistamines","second-generation non-sedating H1 antihistamine","oral corticosteroid","intramuscular adrenaline","urticarial vasculitis","bradykinin-mediated angio-oedema","Mastocytosis","Erythema multiforme","less than six weeks","resolving within a day","Airway compromise","wheeze","hypotension","tongue or throat","bruising","clinical diagnosis","culprit drug"],
   "aliases": [
     "acute hives",
     "acute wheals"
@@ -51,15 +52,16 @@
     ],
     "references": [
       "Allergy reference texts (standard reference)",
-      "Urticaria clinical guidelines (standard reference)"
+      "Urticaria clinical guidelines (standard reference)",
+      "Zuberbier T, et al. The international EAACI/GA2LEN/EuroGuiDerm/APAAACI guideline for the definition, classification, diagnosis, and management of urticaria. Allergy 2022;77(3):734-766"
     ],
     "crossLinks": [],
     "management": [
       "Identify and remove the precipitant where one is apparent, such as a culprit drug, food or infection",
-      "Give a second-generation non-sedating H1 antihistamine as first-line treatment, up-dosing within recommended limits if the response is inadequate",
-      "Add a short course of oral corticosteroid for severe or extensive flares",
+      "Give a standard-dose second-generation non-sedating H1 antihistamine as first-line treatment until the weals settle, then stop; avoid first-generation sedating antihistamines, and keep up-dosing (up to fourfold) for persistent or chronic disease",
+      "Reserve a very short course of oral corticosteroid (3 to 5 days) for severe or very distressing flares, after weighing side effects",
       "Recognise accompanying anaphylaxis and treat immediately with intramuscular adrenaline and supportive resuscitation",
-      "Reassure that the condition is usually self-limiting and avoid extensive investigation in typical cases",
+      "Reassure that the condition is usually self-limiting; no investigations are needed for typical acute spontaneous urticaria unless history points to a specific trigger such as a food or drug allergy",
       "Reassess and refer to allergy or dermatology if weals persist beyond six weeks or if painful, bruising or long-lasting lesions suggest urticarial vasculitis"
     ]
   },
@@ -101,6 +103,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of acute urticaria."
+    },
+    {
+      "id": "acute_urticaria-acute-urticaria-total-management-eaaci-ga2len-euroguiderm-apaaaci-2022-2025-iadvl-india",
+      "title": "Acute Urticaria Total Management (EAACI/GA²LEN/EuroGuiDerm/APAAACI 2022–2025 / IADVL India)",
+      "page": "/kb/pathways/acute-urticaria-total-management-eaaci-ga2len-euroguiderm-apaaaci-2022-2025-iadvl-india.html"
     }
   ],
   "tables": [
@@ -281,7 +288,7 @@
           "parameter": "Short course of oral corticosteroid",
           "cells": [
             {
-              "text": "Severe or extensive flares"
+              "text": "Severe or very distressing flares only, for 3 to 5 days"
             },
             {
               "text": "Short course only"
@@ -385,7 +392,7 @@
         {
           "id": "n9",
           "type": "action",
-          "text": "Short oral corticosteroid for severe or extensive flares",
+          "text": "Very short oral corticosteroid course (3 to 5 days) only for severe or very distressing flares",
           "cite": "c1"
         },
         {
@@ -458,6 +465,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "acute-urticaria-fig1",
+      "type": "image",
+      "title": "Acute Urticaria Skin Histopathology",
+      "src": "v1/kb/media/acute-urticaria-fig1.webp",
+      "alt": "Cutaway skin diagram illustrating mast cell degranulation with histamine release, leading to microvascular vasodilation, dermal edema, and a raised erythematous wheal.",
+      "caption": "Skin block illustration showing mast cell degranulation, capillary vasodilation, and dermal edema. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

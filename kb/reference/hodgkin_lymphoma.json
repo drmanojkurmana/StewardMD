@@ -1,6 +1,7 @@
 {
   "id": "hodgkin_lymphoma",
   "name": "Hodgkin's Lymphoma",
+  "hyTerms": ["Reed-Sternberg","B-cell origin","polyclonal inflammatory infiltrate","PD-L1","chromosome 9p24.1","Epstein-Barr virus","latent membrane protein 1","LMP-1","classical HL","nodular lymphocyte-predominant HL","NLPHL","CD15 and CD30","PAX-5","nontender palpable lymphadenopathy","mediastinal adenopathy","B symptoms","Pel-Ebstein fever","fever of unknown origin","pruritus","Ann Arbor staging system","PET/CT","Erythrocyte sedimentation rate","ABVD","escalated BEACOPP","brentuximab vedotin","anti-CD30 antibody-drug conjugate","PD-1 checkpoint inhibitors","autologous stem-cell transplantation","bleomycin pulmonary injury","anthracycline cardiotoxicity","secondary malignancies","International Prognostic Score","L&H cells"],
   "system": "Oncology / Hematology",
   "class": "non_infective",
   "chapter": 114,
@@ -75,14 +76,16 @@
     ],
     "severityClassification": "Ann Arbor Staging System: Stage I = single lymph node region or lymphoid structure (e.g., spleen, thymus, Waldeyer's ring); Stage II = two or more node regions on the same side of the diaphragm (mediastinum counts as one site; bilaterally involved hilar nodes constitute stage II); Stage III = node regions/lymphoid structures on both sides of the diaphragm (III1 limited to spleen, splenic hilar, celiac, or portal nodes; III2 adds paraaortic, iliac, or mesenteric nodes); Stage IV = extranodal involvement beyond 'E', more than one extranodal deposit at any location, or any liver/bone marrow involvement. Suffix A = no symptoms; B = unexplained weight loss >10% over 6 months, persistent/recurrent fever >38°C in the previous month, or recurrent drenching night sweats in the previous month; E = localized solitary extralymphatic involvement (excluding liver and bone marrow). Patients are further grouped clinically as early-stage (I/II) versus advanced-stage (III/IV), with early-stage subclassified favorable vs unfavorable and advanced-stage risk-scored by the International Prognostic Score (p.869).",
     "references": [
-      "Harrison 22e p.868-871"
+      "Harrison 22e p.868-871",
+      "S1826, Herrera et al, NEJM 2024",
+      "HD21, Borchmann et al, Lancet 2024"
     ],
     "crossLinks": [
       "non_hodgkin_lymphoma"
     ],
     "management": [
-      "Deliver stage-adapted combination chemotherapy such as ABVD, adding involved-site radiotherapy in early-stage disease",
-      "Use PET-adapted response assessment to guide de-escalation or intensification, such as escalated BEACOPP in advanced disease",
+      "Deliver stage-adapted therapy: abbreviated ABVD or AVD with or without involved-site radiotherapy in early-stage disease; nivolumab-AVD for advanced stage (preferred over BV-AVD and ABVD), or PET-guided BrECADD in fit adults under 60 where the European approach is used",
+      "Use interim PET to guide de-escalation (drop bleomycin, shorten therapy, omit radiotherapy) or intensification; BrECADD has replaced escalated BEACOPP as the intensive option",
       "Treat relapsed or refractory disease with brentuximab vedotin, the anti-CD30 antibody-drug conjugate, and PD-1 checkpoint inhibitors, consolidated with autologous stem-cell transplantation",
       "Provide supportive care with antiemetics, infection and growth-factor support, and fertility-preservation counselling before gonadotoxic therapy",
       "Monitor for and manage treatment toxicities, including bleomycin pulmonary injury, anthracycline cardiotoxicity and secondary malignancy",
@@ -113,7 +116,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: Deliver stage-adapted combination chemotherapy such as ABVD, adding involved-site radiotherapy in early-stage disease"
+          "action": "Targeted management: Deliver stage-adapted therapy: abbreviated ABVD or AVD with or without involved-site radiotherapy in early-stage disease; nivolumab-AVD for advanced stage (preferred over BV-AVD and ABVD), or PET-guided BrECADD in fit adults under 60 where the European approach is used"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -121,6 +124,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of hodgkin's lymphoma."
+    },
+    {
+      "id": "hodgkin_lymphoma-hodgkin-lymphoma-total-management-decision-tree",
+      "title": "Hodgkin Lymphoma Total Management Decision Tree",
+      "page": "/kb/pathways/hodgkin-lymphoma-total-management-decision-tree.html"
     }
   ],
   "tables": [
@@ -150,7 +158,7 @@
         ],
         [
           "Management Strategy",
-          "Deliver stage-adapted combination chemotherapy such as ABVD, adding involved-site radiotherapy in early-stage disease",
+          "Deliver stage-adapted therapy: abbreviated ABVD or AVD with or without involved-site radiotherapy in early-stage disease; nivolumab-AVD for advanced stage (preferred over BV-AVD and ABVD), or PET-guided BrECADD in fit adults under 60 where the European approach is used",
           "Core treatment modality"
         ],
         [
@@ -174,16 +182,6 @@
       "label": "Merck Manual Professional, Hodgkin Lymphoma",
       "kind": "web",
       "url": "https://www.merckmanuals.com/professional/hematology-and-oncology/lymphomas/hodgkin-lymphoma"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table e21-3",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c4",
-      "label": "Tables PDF, Table 59-3",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -423,7 +421,7 @@
               "text": "Advanced stage III to IV"
             },
             {
-              "text": "{{hy:Nivolumab-AVD poised to become standard}}"
+              "text": "{{hy:Nivolumab-AVD now preferred: better PFS than BV-AVD (S1826)}}"
             }
           ],
           "cite": "c2"
@@ -441,13 +439,13 @@
           "cite": "c2"
         },
         {
-          "parameter": "Escalated BEACOPP",
+          "parameter": "BrECADD (replaces escalated BEACOPP)",
           "cells": [
             {
               "text": "Advanced or PET-positive disease"
             },
             {
-              "text": "More toxicity; no survival gain over standard in some studies"
+              "text": "PET-guided, 4 to 6 cycles; better PFS and less toxicity than eBEACOPP (HD21)"
             }
           ],
           "cite": "c1"
@@ -501,7 +499,7 @@
           "cite": "c2"
         }
       ],
-      "footnote": "Cure rates differ by source: Harrison gives over 85% overall; Merck gives 85 to 90% for limited stage and 75 to 80% for advanced stage. Both kept."
+      "footnote": "Cure rates differ between references: Harrison gives over 85% overall; Merck gives 85 to 90% for limited stage and 75 to 80% for advanced stage. Both kept."
     },
     {
       "id": "hodgkin_lymphoma-diagnostic-2",
@@ -732,7 +730,7 @@
         {
           "id": "n8",
           "type": "action",
-          "text": "Advanced: score IPS, start nivolumab-AVD, BV-AVD or ABVD",
+          "text": "Advanced: score IPS, start nivolumab-AVD (preferred), BrECADD, BV-AVD or ABVD",
           "cite": "c2"
         },
         {
@@ -812,11 +810,20 @@
     {
       "id": "hodgkin-lymphoma-fig1",
       "type": "image",
-      "title": "Reed-Sternberg Cell",
+      "title": "Hodgkin's Lymphoma Histology",
       "src": "v1/kb/media/hodgkin-lymphoma-fig1.webp",
-      "alt": "Histology image showing a large Reed-Sternberg cell with a bilobed nucleus and abundant cytoplasm, surrounded by inflammatory cells.",
-      "caption": "Diagnostic Reed-Sternberg cell with bilobed nucleus and abundant cytoplasm in Hodgkin lymphoma. Image: Mark ong, CC BY-SA 4.0, Wikimedia Commons.",
+      "alt": "H&E stained histology showing mixed inflammatory infiltrate, including lymphocytes, eosinophils, and characteristic atypical Reed-Sternberg cells.",
+      "caption": "H&E stain showing Reed-Sternberg cells in mixed inflammatory infiltrate. Image: Mark ong, CC BY-SA 4.0, Wikimedia Commons.",
       "ar": 1.3464
+    },
+    {
+      "id": "hodgkin-lymphoma-fig2",
+      "type": "image",
+      "title": "Hodgkin Lymphoma Reed Sternberg Pathology",
+      "src": "v1/kb/media/hodgkin-lymphoma-fig2.webp",
+      "alt": "Medical illustration detailing classic owl-eye Reed-Sternberg cell with CD15 and CD30 expression surrounded by reactive inflammatory infiltrate, alongside contiguous lymphatic anatomical dissemination and Ann Arbor staging.",
+      "caption": "Diagram of binucleated Reed-Sternberg cell microenvironment, contiguous nodal spread, and staging. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

@@ -1,6 +1,7 @@
 {
   "id": "poisoning_antidotes_long_case",
   "name": "Poisoning Antidotes Long Case",
+  "hyTerms": ["Toxidrome","pupils","bowels","ABCs","bedside glucose","ECG","paracetamol","Rumack","NAC","methanol","fomepizole","charcoal","lavage","dialysis","flumazenil","TCA","osmolal gap","salicylate","gases","cholinesterase","drug levels","pregnancy screens","Sepsis","stroke","DKA","encephalitis","ketones","CSF","Cholinergic","anticholinergic","opioid","secretions","nomogram Done"],
   "aliases": [
     "Toxidromes cholinergic anticholinergic sympatho",
     "Paracetamol Rumack nomogram NAC",
@@ -34,6 +35,30 @@
       "Timed paracetamol with salicylate gases",
       "Osmolal gaps with cholinesterase",
       "ECG drug levels with pregnancy screens"
+    ],
+    "management": [
+      "Assess ABC, check glucose, identify the toxidrome and get an ECG",
+      "Activated charcoal within 1 hour for significant ingestions when airway is safe",
+      "Paracetamol: NAC by timed level and nomogram, or straight away for staggered or late presentation",
+      "Methanol and ethylene glycol: fomepizole or ethanol, and haemodialysis for severe cases",
+      "Organophosphate: atropine titrated to dry chest; TCA: sodium bicarbonate for wide QRS",
+      "Opioids: naloxone titrated; benzodiazepines: supportive care, avoid flumazenil in mixed overdose",
+      "Digoxin: Fab fragments; contact the poisons service"
+    ],
+    "references": [
+      "National Poisons Information Service TOXBASE",
+      "EXTRIP recommendations on extracorporeal treatment"
     ]
-  }
+  },
+  "figures": [
+    {
+      "id": "poisoning-antidotes-long-case-fig1",
+      "type": "image",
+      "title": "Neuromuscular Junction Synaptic Transmission",
+      "src": "v1/kb/media/poisoning-antidotes-long-case-fig1.webp",
+      "alt": "Synaptic diagram showing presynaptic nerve terminal containing vesicles, synaptic cleft with acetylcholinesterase, and postsynaptic receptors.",
+      "caption": "Diagram depicting presynaptic terminal, synaptic vesicles, cleft, acetylcholinesterase, and postsynaptic receptors. Illustration: StewardMD original.",
+      "ar": 1.3333
+    }
+  ]
 }

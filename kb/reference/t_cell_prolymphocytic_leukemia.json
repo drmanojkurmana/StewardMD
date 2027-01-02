@@ -1,6 +1,33 @@
 {
   "id": "t_cell_prolymphocytic_leukemia",
   "name": "T-cell prolymphocytic leukaemia",
+  "hyTerms": [
+    "TCL1",
+    "chromosome 14",
+    "T-cell receptor",
+    "AKT signalling",
+    "ATM gene",
+    "chromosome 11",
+    "ataxia-telangiectasia",
+    "hepatosplenomegaly",
+    "generalised lymphadenopathy",
+    "Skin infiltration",
+    "serous effusions",
+    "cytoplasmic blebbing",
+    "CD4",
+    "CD8",
+    "alemtuzumab",
+    "anti-CD52",
+    "Allogeneic haematopoietic stem cell transplantation",
+    "Pneumocystis",
+    "cytomegalovirus",
+    "BCL2 inhibition",
+    "Flow cytometry immunophenotyping",
+    "T-cell receptor gene rearrangement",
+    "Bone marrow examination",
+    "Sezary syndrome",
+    "increased prolymphocytes"
+  ],
   "aliases": [
     "T-PLL",
     "prolymphocytic leukaemia T-cell type",
@@ -55,7 +82,8 @@
     ],
     "references": [
       "Williams Hematology",
-      "WHO Classification of Haematolymphoid Tumours"
+      "WHO Classification of Haematolymphoid Tumours",
+      "Staber PB et al: Consensus criteria for diagnosis, staging, and treatment response assessment of T-cell prolymphocytic leukemia. Blood 134:1132, 2019"
     ],
     "crossLinks": [],
     "management": [
@@ -106,6 +134,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of t-cell prolymphocytic leukaemia."
+    },
+    {
+      "id": "t_cell_prolymphocytic_leukemia-t-cell-prolymphocytic-leukaemia-t-pll-total-management-nccn-2026",
+      "title": "T-Cell Prolymphocytic Leukaemia (T-PLL) Total Management (NCCN 2026)",
+      "page": "/kb/pathways/t-cell-prolymphocytic-leukaemia-t-pll-total-management-nccn-2026.html"
     }
   ],
   "tables": [
@@ -466,6 +499,17 @@
           "cite": "c1"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "t-cell-prolymphocytic-leukemia-fig1",
+      "type": "image",
+      "title": "T Cell Prolymphocytic Leukaemia",
+      "src": "v1/kb/media/t-cell-prolymphocytic-leukemia-fig1.webp",
+      "alt": "Chromosome TCL1 rearrangement, blood film with prolymphocytes, organomegaly diagram and alemtuzumab therapy.",
+      "caption": "TCL1 genetics, blood film morphology and alemtuzumab therapy. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

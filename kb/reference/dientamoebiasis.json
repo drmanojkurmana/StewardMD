@@ -1,6 +1,7 @@
 {
   "id": "dientamoebiasis",
   "name": "Dientamoeba fragilis infection",
+  "hyTerms": ["Dientamoeba fragilis","flagellate protozoan","large intestine","tissue invasion","trophozoite","Enterobius vermicularis","pinworm","chronic non-bloody diarrhoea","abdominal pain","bloating","Peripheral eosinophilia","eosinophilic response","two nuclei","prompt fixation","permanent stained smears","molecular PCR","wet-mount microscopy","Metronidazole","paromomycin","iodoquinol","Perianal tape test","Full blood count","Giardiasis","Blastocystis infection","Irritable bowel syndrome","Inflammatory bowel disease","Weight loss","growth faltering","Bloody diarrhoea","concurrent pinworm infection","trichomonad-related flagellate","fragile trophozoite"],
   "aliases": [
     "dientamoebiasis",
     "Dientamoeba fragilis",
@@ -105,6 +106,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of dientamoeba fragilis infection."
+    },
+    {
+      "id": "dientamoebiasis-dientamoeba-fragilis-infection-total-management-cdc-idsa-aap",
+      "title": "Dientamoeba fragilis Infection Total Management (CDC / IDSA / AAP)",
+      "page": "/kb/pathways/dientamoeba-fragilis-infection-total-management-cdc-idsa-aap.html"
     }
   ],
   "tables": [
@@ -456,6 +462,26 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "dientamoebiasis-fig1",
+      "type": "image",
+      "title": "Dientamoeba fragilis Trophozoite & Pinworm",
+      "src": "v1/kb/media/dientamoebiasis-fig1.webp",
+      "alt": "Microscopic image showing a Dientamoeba fragilis trophozoite with two nuclei, alongside an Enterobius vermicularis egg, illustrating their co-transmission.",
+      "caption": "Dientamoeba fragilis trophozoite (stained) and associated Enterobius vermicularis egg. Illustration: StewardMD original.",
+      "ar": 1.8349
+    },
+    {
+      "id": "dientamoebiasis-fig2",
+      "type": "image",
+      "title": "Dientamoebiasis Stool Microscopy",
+      "src": "v1/kb/media/dientamoebiasis-fig2.webp",
+      "alt": "Stool microscopy showing binucleated trophozoites with fragmented karyosomes and nuclei lacking peripheral chromatin.",
+      "caption": "Stool smear with Dientamoeba trophozoites and fragmented karyosomes. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

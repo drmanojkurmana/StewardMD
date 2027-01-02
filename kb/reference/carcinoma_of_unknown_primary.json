@@ -1,6 +1,7 @@
 {
   "id": "carcinoma_of_unknown_primary",
   "name": "Carcinoma of Unknown Primary",
+  "hyTerms": ["biopsy-proven malignancy","3-5% of all malignancies","adenocarcinoma","squamous cell carcinoma","CK7 and CK20","TTF-1 nuclear staining","TP53 (about 55%)","KRAS (about 20%)","CDKN2A (about 19%)","ARID1A (about 11%)","MSI-high","tumor mutational burden","NTRK fusion-positive tumors","excisional or core needle biopsy","18-FDG-PET","Culine model","Raghav nomogram","elevated serum LDH","Peritoneal carcinomatosis","isolated axillary adenopathy","blastic bone-only metastases","elevated PSA","Empirical platinum-based combination chemotherapy","about 6-10 months","neutrophil-lymphocyte ratio"],
   "system": "Oncology / Hematology",
   "class": "non_infective",
   "chapter": 97,
@@ -77,7 +78,8 @@
       "Harrison 22e p.732",
       "Harrison 22e p.733",
       "Harrison 22e p.734",
-      "Harrison 22e p.735"
+      "Harrison 22e p.735",
+      "Kramer A, et al. Molecularly guided therapy versus chemotherapy after disease control in unfavourable cancer of unknown primary (CUPISCO): an open-label, randomised, phase 2 study. Lancet 2024"
     ],
     "crossLinks": [],
     "management": [
@@ -86,6 +88,7 @@
       "Site-directed therapy for favourable presentations, such as neck dissection and radiotherapy for cervical squamous nodal disease",
       "Empirical platinum-based combination chemotherapy for the unfavourable disseminated adenocarcinoma majority",
       "Consideration of immunotherapy or molecularly targeted agents where actionable biomarkers are identified",
+      "Comprehensive genomic profiling for unfavourable non-squamous disease: in the CUPISCO randomised trial, switching to molecularly guided therapy after disease control on 3 cycles of platinum chemotherapy improved progression-free survival compared with continuing chemotherapy (median 6.1 vs 4.4 months, HR 0.72)",
       "Palliative and supportive care with symptom control, given the generally poor prognosis of disseminated disease",
       "Multidisciplinary oncology review integrating pathology, imaging and treatment decisions"
     ]
@@ -121,6 +124,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of carcinoma of unknown primary."
+    },
+    {
+      "id": "carcinoma_of_unknown_primary-carcinoma-of-unknown-primary-cup-total-management",
+      "title": "Carcinoma of Unknown Primary (CUP) Total Management",
+      "page": "/kb/pathways/carcinoma-of-unknown-primary-cup-total-management.html"
     }
   ],
   "tables": [

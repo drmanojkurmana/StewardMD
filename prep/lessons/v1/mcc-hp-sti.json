@@ -3,7 +3,7 @@
  "module": "mcc-hp-sti",
  "subject": "mcc-health-promotion",
  "title": "STI screening: who to test, where, and what to do with results",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "Routine **STI screening** aims to find infections early, often before symptoms, so that treatment and partner notification can prevent complications and onward spread. Screening is driven by sexual behaviour, such as new or multiple partners and inconsistent condom use, and by pregnancy status. Testing should be offered confidentially and without judgement to every sexually active person.",
@@ -77,6 +77,17 @@
    }
   },
   {
+   "tx": "The rendering opens a **CD4 cell** to show viral RNA meeting a bulky blocked enzyme. Daily oral **emtricitabine tenofovir** sits on the enzyme so the RNA to DNA step cannot proceed. This is **pre exposure prophylaxis** for people at ongoing HIV risk. Before starting, confirm HIV negative status with normal creatinine and renal function, then continue regular HIV testing and renal monitoring.",
+   "say": "This rendering shows how PrEP works inside a CD4 cell. The drug molecules sit on HIV reverse transcriptase, the enzyme that would copy viral RNA into DNA, so that step is blocked and infection cannot take hold. Daily oral emtricitabine tenofovir suits people at ongoing risk of HIV. Before starting, confirm the person is HIV negative with normal renal function, review interacting medicines, and keep up regular HIV testing and renal checks afterwards.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/mcc-hp-sti-gen1.webp",
+    "alt": "Rendered CD4 cell interior shows PrEP drug molecules blocking HIV reverse transcriptase above viral RNA.",
+    "caption": "PrEP blocking HIV reverse transcriptase inside a CD4 cell, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "In **chlamydia** infection, treatment depends on pregnancy and allergy status. Pregnant women are given azithromycin, because tetracyclines and fluoroquinolones are avoided in pregnancy. Non-pregnant adults without allergy can receive a recommended oral antibiotic even if asymptomatic. Treat partners and retest after a few months because reinfection is common. Negative syphilis serology means no syphilis treatment is needed.",
    "say": "In chlamydia infection, treatment depends on pregnancy and allergy status. Pregnant women are given azithromycin, because tetracyclines and fluoroquinolones are avoided in pregnancy. Non-pregnant adults without allergy can receive a recommended oral antibiotic even if asymptomatic. Treat partners and retest after a few months because reinfection is common. A negative syphilis serology means no syphilis treatment is needed.",
    "vis": {
@@ -91,6 +102,47 @@
    "tx": "In pregnancy, screen for **hepatitis B surface antigen**, which shows current infection, whether acute or chronic. Detecting it allows planning to prevent perinatal transmission. Syphilis and HIV screens are also done at the first antenatal visit. In men, a positive chlamydia NAAT at any site must be treated, and extragenital sites should be tested when exposure is present.",
    "say": "In pregnancy, screen for hepatitis B surface antigen, which shows current infection, whether acute or chronic. Detecting it allows planning to prevent perinatal transmission. Syphilis and HIV screens are also done at the first antenatal visit. In men, a positive chlamydia test at any site must be treated, and extragenital sites should be tested when exposure is present.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Offer confidential STI screening to every sexually active person, guided by partners, condom use and pregnancy. Confirm a reactive RPR with a treponemal test before treating syphilis, and reserve lumbar puncture for neurological or ocular features. Start daily emtricitabine tenofovir as PrEP only after confirming HIV negative status and normal renal function, and treat chlamydia in pregnancy with azithromycin rather than tetracyclines or fluoroquinolones.",
+   "say": "Offer confidential STI screening to every sexually active person, guided by partners, condom use and pregnancy. Confirm a reactive RPR with a treponemal test before treating syphilis, and reserve lumbar puncture for neurological or ocular features. Start daily emtricitabine tenofovir as PrEP only after confirming HIV negative status and normal renal function, and treat chlamydia in pregnancy with azithromycin rather than tetracyclines or fluoroquinolones.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Who is offered testing",
+      "Every sexually active person"
+     ],
+     [
+      "Reactive RPR",
+      "Confirm with a treponemal test"
+     ],
+     [
+      "Lumbar puncture",
+      "Only for neuro or eye disease"
+     ],
+     [
+      "PrEP regimen",
+      "Daily oral emtricitabine tenofovir"
+     ],
+     [
+      "Before PrEP",
+      "HIV negative and normal kidneys"
+     ],
+     [
+      "Post exposure prophylaxis",
+      "Start ideally within 72 hours"
+     ],
+     [
+      "Pregnant chlamydia",
+      "Azithromycin not a tetracycline"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [],

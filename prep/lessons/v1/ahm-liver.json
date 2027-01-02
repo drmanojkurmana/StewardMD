@@ -3,7 +3,7 @@
  "module": "ahm-liver",
  "subject": "adult-health-medicine",
  "title": "Jaundice and liver disease: a practical approach",
- "minutes": 7,
+ "minutes": 8,
  "steps": [
   {
    "tx": "Jaundice reflects raised **bilirubin** in the blood, usually becoming visible in the sclerae before the skin. Bilirubin is classed as **unconjugated** or **conjugated**, and this split steers the work-up. Unconjugated rises suggest overproduction, haemolysis or impaired hepatic uptake and conjugation, whereas conjugated rises suggest impaired excretion. Establish which fraction dominates before selecting investigations.",
@@ -99,6 +99,17 @@
    }
   },
   {
+   "tx": "The fluoroscopy frame shows a duodenoscope in position with contrast outlining the **common bile duct** and a dark filling defect from a lodged **gallstone**. Such obstruction explains jaundice with fever and pain in **cholangitis**, where Charcot triad points to infection behind a blocked duct. The lesson orders blood cultures with antibiotics first, then urgent drainage by ERCP, since drugs alone cannot clear the blockage.",
+   "say": "This contrast study taken during ERCP shows the scope in the duodenum and dye filling the common bile duct around a dark stone. A blocked duct like this traps infection upstream and produces the fever, pain and jaundice of cholangitis. The lesson teaches that blood cultures and antibiotics come first, but definitive care needs urgent drainage of the duct, usually by ERCP. Antibiotics alone do not relieve the obstruction, so sepsis persists until the duct is cleared.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/ahm-liver-gen1.webp",
+    "alt": "The fluoroscopic view shows a duodenoscope beside a contrast filled bile duct containing a dark stone.",
+    "caption": "Contrast filled bile duct with a dark stone seen during ERCP, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "**Primary biliary cholangitis** is an autoimmune destruction of small intrahepatic bile ducts, typically in middle-aged women. It presents with fatigue and pruritus, raised alkaline phosphatase and positive anti-mitochondrial antibodies. Ultrasound shows no duct dilatation. **Ursodeoxycholic acid** is the first-line drug, replacing toxic bile acids and slowing progression. Pruritus and fatigue are managed symptomatically.",
    "say": "Primary biliary cholangitis is an autoimmune destruction of small intrahepatic bile ducts, typically in middle-aged women. It presents with fatigue and pruritus, raised alkaline phosphatase and positive anti-mitochondrial antibodies. Ultrasound shows no duct dilatation. Ursodeoxycholic acid is the first-line drug, replacing toxic bile acids and slowing progression. Pruritus and fatigue are managed symptomatically.",
    "vis": null
@@ -118,7 +129,48 @@
    "tx": "**Hepatic encephalopathy** is a brain dysfunction caused by liver failure, most often in cirrhosis. Look for sleep reversal, confusion, drowsiness and **asterixis**. Actively search for triggers including infection, gastrointestinal bleeding, constipation, dehydration and electrolyte upset. **Lactulose** is the mainstay of treatment, acidifying colonic contents so that ammonia is trapped and expelled. Treat the precipitant alongside it.",
    "say": "Hepatic encephalopathy is a brain dysfunction caused by liver failure, most often in cirrhosis. Look for sleep reversal, confusion, drowsiness and asterixis. Actively search for triggers including infection, gastrointestinal bleeding, constipation, dehydration and electrolyte upset. Lactulose is the mainstay of treatment, acidifying colonic contents so that ammonia is trapped and expelled. Treat the precipitant alongside it.",
    "vis": null
-  }
+  },
+    {
+      "tx": "**High-yield for the exam**: Jaundice is raised bilirubin, seen in the sclerae first, and the unconjugated or conjugated fraction separates overproduction or conjugation failure from impaired excretion. Gilbert syndrome is a benign unconjugated rise with normal liver tests, so reassure after excluding haemolysis. Cholangitis, with fever, pain, and jaundice, needs cultures, antibiotics, and urgent drainage, ursodeoxycholic acid treats primary biliary cholangitis, early acetylcysteine limits paracetamol injury, and lactulose treats encephalopathy while the trigger is corrected.",
+      "say": "Jaundice is raised bilirubin, seen in the sclerae first, and the unconjugated or conjugated fraction separates overproduction or conjugation failure from impaired excretion. Gilbert syndrome is a benign unconjugated rise with normal liver tests, so reassure after excluding haemolysis. Cholangitis, with fever, pain, and jaundice, needs cultures, antibiotics, and urgent drainage, ursodeoxycholic acid treats primary biliary cholangitis, early acetylcysteine limits paracetamol injury, and lactulose treats encephalopathy while the trigger is corrected.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Point",
+          "What the exam asks"
+        ],
+        "rows": [
+          [
+            "Visible jaundice",
+            "Sclerae stain before the skin"
+          ],
+          [
+            "Unconjugated rise",
+            "Haemolysis or impaired conjugation"
+          ],
+          [
+            "Gilbert syndrome",
+            "Benign rise with normal enzymes"
+          ],
+          [
+            "Cholangitis care",
+            "Antibiotics, then urgent duct drainage"
+          ],
+          [
+            "Primary biliary",
+            "Ursodeoxycholic acid is first line"
+          ],
+          [
+            "Paracetamol injury",
+            "Acetylcysteine is most useful early"
+          ],
+          [
+            "Hepatic encephalopathy",
+            "Lactulose plus treat the precipitant"
+          ]
+        ]
+      }
+    }
  ],
  "quiz": [],
  "src": [],

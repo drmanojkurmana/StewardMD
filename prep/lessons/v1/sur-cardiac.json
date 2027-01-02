@@ -43,6 +43,28 @@
    }
   },
   {
+   "tx": "The image shows a **coronary** angiogram with tight narrowing of the distal left main stem and disease reaching the proximal left anterior descending artery. Labels mark high **SYNTAX** anatomical complexity. The inset shows a **bypass** plan with internal mammary artery to the front wall vessel and vein graft elsewhere. It explains why complex left main disease favors surgery chosen by the Heart Team.",
+   "say": "The angiogram shows severe distal left main narrowing spreading into the proximal left anterior descending artery, which the labels call high SYNTAX complexity. The inset pairs this anatomy with a bypass plan using mammary artery to the front wall and vein graft elsewhere. This is the pattern where the Heart Team favors bypass surgery over stenting.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/sur-cardiac-gen1.webp",
+    "alt": "The angiogram shows distal left main narrowing with proximal vessel disease plus a bypass graft inset.",
+    "caption": "Angiogram of left main disease shown as Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
+   "tx": "This figure assembles the three decisions of cardiac surgery. Coronary disease is bypassed with mammary artery to the front wall and vein grafts elsewhere, chosen for lasting **graft patency**. Valve disease offers a **mechanical prosthesis** with lifelong anticoagulation or a tissue prosthesis that wears over the years. The bypass circuit drains venous blood through an oxygenator and pump before returning it to the aorta.",
+   "say": "Start with the bypass panel and name each graft and its target vessel. Then compare the two valve options across durability and blood thinner burden. Trace the bypass circuit in order from venous drainage to aortic return and state the INR target shown.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/sur-cardiac-fig1.webp",
+    "alt": "Coronary bypass grafts from mammary artery and saphenous vein, mechanical and bioprosthetic valve comparison and the cardiopulmonary bypass circuit.",
+    "caption": "CABG grafts, mechanical versus bioprosthetic valves and bypass circuit. The drawing shows the INR target; heparin dosing and protamine reversal are in the bypass text. Illustration: StewardMD.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Conduit selection determines long-term graft **patency** following coronary bypass surgery. The left internal mammary artery anastomosed to the left anterior descending coronary artery represents the undisputed gold standard conduit, demonstrating ten-year patency rates exceeding ninety percent and conferring significant long-term survival advantage. Supplemental arterial conduits include the radial artery, which achieves higher patency than saphenous veins when target stenosis exceeds seventy percent. Autologous great saphenous veins remain widely utilized for multivessel grafting.",
    "say": "The left internal mammary artery grafted to the left anterior descending artery is the gold standard conduit, providing ninety percent ten-year patency. Supplemental conduits include the radial artery and autologous great saphenous vein.",
    "vis": {
@@ -137,7 +159,48 @@
      ]
     }
    }
-  }
+  },
+    {
+      "tx": "**High-yield for the exam**: Coronary bypass is favored for significant left main stenosis, three vessel disease with proximal left anterior descending involvement, or two vessel disease in diabetic patients with impaired ventricular function. The left internal mammary artery to the front wall artery is the gold standard conduit, with ten year patency exceeding ninety percent. Aortic stenosis surgery follows angina, syncope, or heart failure, and cardiopulmonary bypass needs heparin before arrest and protamine after separation.",
+      "say": "Coronary bypass is favored for significant left main stenosis, three vessel disease with proximal left anterior descending involvement, or two vessel disease in diabetic patients with impaired ventricular function. The left internal mammary artery to the front wall artery is the gold standard conduit, with ten year patency exceeding ninety percent. Aortic stenosis surgery follows angina, syncope, or heart failure, and cardiopulmonary bypass needs heparin before arrest and protamine after separation.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Point",
+          "What the exam asks"
+        ],
+        "rows": [
+          [
+            "Left main bypass",
+            "Stenosis exceeding fifty percent"
+          ],
+          [
+            "Three vessel pattern",
+            "Proximal left anterior descending involvement"
+          ],
+          [
+            "Diabetic two vessel",
+            "Impaired ventricular function favors bypass"
+          ],
+          [
+            "Best arterial conduit",
+            "Left internal mammary to front wall"
+          ],
+          [
+            "Long term patency",
+            "Exceeds ninety percent at ten years"
+          ],
+          [
+            "Aortic stenosis signs",
+            "Angina, syncope, or heart failure"
+          ],
+          [
+            "Bypass drug sequence",
+            "Heparin before bypass, protamine after"
+          ]
+        ]
+      }
+    }
  ],
  "v": 1,
  "gen": "AI",

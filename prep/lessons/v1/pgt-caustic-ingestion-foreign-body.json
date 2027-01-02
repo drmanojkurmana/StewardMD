@@ -1,0 +1,280 @@
+{
+  "gen": "AI",
+  "id": "pgt-caustic-ingestion-foreign-body",
+  "module": "pgt-gi-nutrition",
+  "quiz": [],
+  "steps": [
+    {
+      "say": "An esophageal button battery is one of the truest emergencies in pediatric practice. Within just two hours, the battery discharges an electrical current that hydrolyses tissue fluids, generates caustic hydroxide ions, and causes deep liquefactive necrosis that can erode into the aorta with fatal hemorrhage.",
+      "tx": "Recognise the **button battery emergency** in the esophagus. Impacted button batteries generate an electrical current that hydrolyzes tissue fluid, producing concentrated sodium hydroxide at the negative pole (anode). Liquefactive necrosis begins within 15 minutes, with full-thickness esophageal perforation and catastrophic aorto-esophageal fistula formation occurring within 2 hours.",
+      "vis": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "id": "a",
+            "label": "Battery lodges in esophageal lumen"
+          },
+          {
+            "id": "b",
+            "label": "Hydroxide generation at anode pole"
+          },
+          {
+            "id": "c",
+            "label": "Liquefactive necrosis within 2 hours"
+          },
+          {
+            "id": "d",
+            "label": "Aorto-esophageal fistula risk (fatal)"
+          }
+        ],
+        "edges": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "c"
+          ],
+          [
+            "c",
+            "d"
+          ]
+        ]
+      }
+    },
+    {
+      "say": "Give honey or sucralfate right away while rushing the child to the hospital. Ten millilitres of honey every ten minutes coats the mucosa and buffers the alkaline battery discharge, significantly reducing burn depth. Never give honey to infants under twelve months due to infant botulism risk.",
+      "tx": "Provide **honey administration mitigation** as immediate pre-hospital first aid for battery ingestion in children older than 1 year. Administering 10 mL of commercial honey (or sucralfate suspension) every 10 minutes for up to 6 doses buffers the local alkaline environment and coats mucosal tissue, dramatically limiting deep mural necrosis before urgent endoscopic retrieval.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Intervention",
+          "Dosing Protocol",
+          "Mechanism and Caveat"
+        ],
+        "rows": [
+          [
+            "Honey (age > 1 yr)",
+            "10 mL every 10 minutes (up to 6 doses)",
+            "Buffers alkali discharge; avoid in < 12 months"
+          ],
+          [
+            "Sucralfate suspension",
+            "10 mL every 10 minutes",
+            "Protective mucosal coating if honey unavailable"
+          ]
+        ]
+      }
+    },
+    {
+      "say": "You should arrange diagnostic endoscopy between twelve and twenty four hours after caustic ingestion. Scoping too early before twelve hours misses the full extent of tissue injury, while waiting beyond forty eight hours risks perforating the necrotic, weakened esophageal wall.",
+      "tx": "Adhere to the **timing of endoscopy in caustic injury**. Diagnostic upper endoscopy should be performed between 12 to 24 hours post-ingestion. Scoping within the first 12 hours underestimates injury depth as tissue demarcation is incomplete, whereas endoscopy beyond 48 hours is hazardous because mucosal sloughing leaves a thin, friable esophageal wall vulnerable to iatrogenic perforation.",
+      "vis": {
+        "kind": "image",
+        "src": "v1/kb/media/gastrointestinal-endoscopy-fig1.webp",
+        "alt": "Gastroscope pathway with mucosal views from oesophagus to duodenum.",
+        "caption": "Endoscopy grades the caustic injury directly. Credit: StewardMD."
+      }
+    },
+    {
+      "say": "Grade the mucosal damage on endoscopy using the Zargar classification. Grade one shows simple redness, and grade two a shows superficial ulcers without stricture risk. But deep circumferential ulcers in grade two b and black necrotic mucosa in grade three lead to strictures in up to one hundred percent of survivors.",
+      "tx": "Apply the **Zargar endoscopic grading** system to forecast esophageal stricture development. Grade 1 features edema and erythema, while Grade 2a displays superficial non-circumferential ulcerations, both healing without strictures. In contrast, Grade 2b (deep or circumferential ulcers) carries a 70-100% stricture risk, and Grade 3 (transmural necrosis with black or grey-brown slough) carries near 100% stricture rates and high perforation risk.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Zargar Grade",
+          "Endoscopic Appearance",
+          "Stricture Sequelae Risk"
+        ],
+        "rows": [
+          [
+            "Grade 1",
+            "Edema and mucosal erythema",
+            "0% stricture risk"
+          ],
+          [
+            "Grade 2a",
+            "Superficial non-circumferential ulcers",
+            "< 5% stricture risk"
+          ],
+          [
+            "Grade 2b",
+            "Deep, discrete or circumferential ulcers",
+            "70-100% stricture formation"
+          ],
+          [
+            "Grade 3",
+            "Extensive transmural necrosis and black slough",
+            "Approaching 100% stricture risk"
+          ]
+        ]
+      }
+    },
+    {
+      "say": "Do not give systemic steroids to prevent esophageal strictures after caustic ingestion. High quality randomized trials prove that steroids fail to prevent cicatricial stricture formation and only increase infectious complications. Reserve steroids solely for relieving acute upper airway edema.",
+      "tx": "Recognise the **steroid contraindication in caustic burns**. Systemic corticosteroids do not prevent esophageal stricture formation following accidental caustic ingestion. Multiple clinical trials confirm that steroid administration offers no cicatricial benefit while significantly increasing the danger of bacterial mediastinitis, sepsis, and occult perforation. Steroids are indicated strictly for accompanying laryngeal or airway compromise.",
+      "vis": {
+        "kind": "compare",
+        "left": {
+          "title": "Evidence-Based Management",
+          "points": [
+            "Supportive IV hydration and analgesia",
+            "Acid suppression with PPI",
+            "Endoscopic dilation of mature strictures"
+          ]
+        },
+        "right": {
+          "title": "Ineffective or Harmful Practices",
+          "points": [
+            "Routine systemic steroids (no stricture prevention)",
+            "Gastric lavage or induced emesis (re-exposure burn)",
+            "Blind chemical neutralization (thermal injury)"
+          ]
+        }
+      }
+    },
+    {
+      "say": "Swallowing more than one magnet requires immediate surgical or endoscopic intervention. When two magnets or a magnet and metal attract across different bowel loops, the trapped intestinal wall suffers pressure necrosis, leading to internal fistulas, perforation, and acute peritonitis.",
+      "tx": "Treat **multiple magnet ingestion** as an acute abdominal emergency. When multiple magnets, or a single magnet ingested alongside a ferromagnetic metal object, pass beyond the stomach, magnetic attraction across adjacent intestinal loops compresses the intervening bowel wall. This produces ischemic necrosis, intestinal perforation, enterocutaneous or enteroenteric fistulae, and acute peritonitis requiring urgent retrieval.",
+      "vis": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "id": "a",
+            "label": "Ingestion of multiple high-powered magnets"
+          },
+          {
+            "id": "b",
+            "label": "Magnets attract across adjacent bowel loops"
+          },
+          {
+            "id": "c",
+            "label": "Ischemic pressure necrosis of trapped wall"
+          },
+          {
+            "id": "d",
+            "label": "Transmural perforation and fistula formation"
+          }
+        ],
+        "edges": [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "b",
+            "c"
+          ],
+          [
+            "c",
+            "d"
+          ]
+        ]
+      }
+    },
+    {
+      "say": "If a healthy child swallows a smooth coin that gets stuck in the upper oesophagus, you can observe for twelve to twenty four hours if there are no symptoms. Many coins pass spontaneously into the stomach, avoiding an invasive endoscopic extraction under general anesthesia.",
+      "tx": "Execute prudent **coin management in esophagus**. In an asymptomatic child with an unwitnessed or recent coin ingestion located in the upper or mid-esophagus, watchful waiting for 12-24 hours is safe and appropriate. Up to 30% of such coins traverse the lower esophageal sphincter spontaneously into the stomach, sparing the patient invasive endoscopic or Foley catheter extraction.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Clinical Presentation",
+          "Management Strategy"
+        ],
+        "rows": [
+          [
+            "Asymptomatic child, smooth coin",
+            "Observe for 12-24 hours; repeat radiograph prior to any intervention"
+          ],
+          [
+            "Symptomatic child (stridor, drooling)",
+            "Immediate urgent endoscopic extraction"
+          ],
+          [
+            "Button battery on radiograph (halo sign)",
+            "Immediate emergent endoscopy without observation"
+          ]
+        ]
+      }
+    },
+    {
+      "say": "When an older child presents with progressive difficulty swallowing solids and liquids, think of achalasia. High resolution manometry confirms the diagnosis by showing absent peristalsis in the body and failed relaxation of the lower sphincter, with barium swallow revealing the classic birds beak sign.",
+      "tx": "Identify the **pediatric achalasia hallmark** through motor testing. Achalasia is a neurodegenerative disorder of the myenteric plexus resulting in impaired lower esophageal sphincter (LES) relaxation and aperistalsis of the esophageal body. High-resolution manometry is the gold standard showing integrated relaxation pressure (IRP) elevation, while barium esophagogram demonstrates distal tapering known as the bird's beak sign.",
+      "vis": {
+        "kind": "compare",
+        "left": {
+          "title": "High-Resolution Manometry",
+          "points": [
+            "Incomplete LES relaxation (elevated IRP)",
+            "Complete aperistalsis across esophageal body",
+            "Classification into Chicago Types I, II, or III"
+          ]
+        },
+        "right": {
+          "title": "Barium Esophagogram",
+          "points": [
+            "Dilated, tortuous proximal esophageal body",
+            "Smooth symmetric distal tapering",
+            "Classic bird's beak narrowing at GE junction"
+          ]
+        }
+      }
+    },
+    {
+      "tx": "When a child cannot swallow comfortably, this is the study that separates spasm from structure. The barium column halts above a smooth tapered narrowing, the **bird beak sign** of achalasia, where a sphincter that never relaxes strangles the oesophagus from below. Manometry confirms what the silhouette suggests, showing failed lower sphincter relaxation with absent peristalsis along the body. In a lesson on caustic injury the contrast matters: achalasia narrows smoothly and symmetrically, while corrosive strictures run long, irregular and scarred by their chemical history.",
+      "say": "A dilated oesophagus with smooth bird beak taper and failed sphincter relaxation defines achalasia on barium and manometry.",
+      "vis": {
+        "kind": "image",
+        "src": "v1/lessons/media/need-s81-pgt-caustic-ingestion-foreign-body.webp",
+        "alt": "Labelled barium esophagogram or high-resolution manometry panel showing a dilated oesophagus with smooth bird-beak taper and failed lower sphincter relaxation in achalasia",
+        "caption": "Labelled barium esophagogram or high-resolution manometry panel showing a dilated oesophagus with smooth bird-beak taper and failed lower sphincter relaxation in achalasia. Illustration: StewardMD original.",
+        "ar": 1.3393
+      }
+    },
+    {
+      "tx": "**High-yield for the exam**: Button batteries in the esophagus cause liquefactive necrosis within fifteen minutes and perforation within two hours. Immediate honey administration mitigates injury in children over one year old. Urgent endoscopy within twelve to twenty-four hours is indicated for symptomatic caustic ingestion. Avoid emetics, gastric lavage, and neutralizing agents. Ingested multiple magnets require emergency removal due to pressure necrosis and intestinal perforation.",
+      "say": "Button batteries in the esophagus cause liquefactive necrosis within fifteen minutes and perforation within two hours. Immediate honey administration mitigates injury in children over one year old. Urgent endoscopy within twelve to twenty-four hours is indicated for symptomatic caustic ingestion. Avoid emetics, gastric lavage, and neutralizing agents. Ingested multiple magnets require emergency removal due to pressure necrosis and intestinal perforation.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Point",
+          "What the exam asks"
+        ],
+        "rows": [
+          [
+            "Button battery mechanism",
+            "Liquefactive necrosis from hydroxide at negative pole"
+          ],
+          [
+            "Button battery critical timing",
+            "Necrosis in fifteen minutes, perforation in two hours"
+          ],
+          [
+            "Battery prehospital first aid",
+            "Honey ten millilitres every ten minutes over age one"
+          ],
+          [
+            "Caustic endoscopy timing",
+            "Perform within twelve to twenty-four hours of ingestion"
+          ],
+          [
+            "Contraindicated caustic interventions",
+            "Emetics, gastric lavage, and acid alkali neutralization"
+          ],
+          [
+            "Multiple magnets danger",
+            "Pressure necrosis, volvulus, and bowel perforation risk"
+          ],
+          [
+            "Coin radiographic sign",
+            "Round face on AP view indicates esophageal location"
+          ]
+        ]
+      }
+    }
+  ],
+  "subject": "ss-paediatric-gastroenterology",
+  "title": "Caustic Ingestion and Esophageal Foreign Bodies",
+  "v": 1
+}

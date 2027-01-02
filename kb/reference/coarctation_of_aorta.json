@@ -1,6 +1,7 @@
 {
   "id": "coarctation_of_aorta",
   "name": "Coarctation of the Aorta",
+  "hyTerms": ["upper-body hypertension","left ventricular pressure overload","ductus arteriosus","metabolic acidosis","collateral arterial channels","left subclavian artery","femoral pulses","blood pressure gradient","duct-dependent","prostaglandin infusion","bicuspid aortic valve","Turner syndrome","rib notching","figure-3 aortic contour","Echocardiography","MR angiography","recoarctation","Interrupted aortic arch","Hypoplastic left heart syndrome","Critical aortic stenosis","prostaglandin E1","balloon angioplasty","aortic aneurysm","end-to-end anastomosis","subclavian flap"],
   "aliases": [
     "CoA",
     "Coarctation of the aorta",
@@ -110,6 +111,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of coarctation of the aorta."
+    },
+    {
+      "id": "coarctation_of_aorta-coarctation-of-the-aorta-total-management-aha-acc-esc-achd",
+      "title": "Coarctation of the Aorta Total Management (AHA / ACC / ESC ACHD)",
+      "page": "/kb/pathways/coarctation-of-the-aorta-total-management-aha-acc-esc-achd.html"
     }
   ],
   "tables": [
@@ -457,6 +463,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "coarctation-of-aorta-fig1",
+      "type": "image",
+      "title": "Coarctation Chest Signs",
+      "src": "v1/kb/media/coarctation-of-aorta-fig1.webp",
+      "alt": "Chest radiograph showing aortic figure 3 sign and inferior rib notching",
+      "caption": "Radiograph showing figure 3 aorta and rib notching. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

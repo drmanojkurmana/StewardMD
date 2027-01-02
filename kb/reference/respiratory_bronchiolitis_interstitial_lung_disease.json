@@ -1,6 +1,7 @@
 {
   "id": "respiratory_bronchiolitis_interstitial_lung_disease",
   "name": "Respiratory bronchiolitis interstitial lung disease",
+  "hyTerms": ["pigment-laden macrophages","bronchiolocentric inflammation","tobacco","desquamative interstitial pneumonia","current or heavy former smokers","breathlessness and cough","finger clubbing","centrilobular nodules","ground-glass opacity","bronchial wall thickening","centrilobular emphysema","pigmented 'smoker's' macrophages","golden-brown pigmented macrophages","Smoking cessation","Corticosteroids","mixed obstructive-restrictive pattern","reduced transfer factor","honeycombing","hypoxaemia","Langerhans cell histiocytosis","HRCT thorax","Pulmonary function tests","Bronchoalveolar lavage","Six-minute walk test","oximetry","pulmonary rehabilitation","nicotine replacement","multidisciplinary team"],
   "aliases": [
     "RB-ILD",
     "Smoking-related interstitial lung disease"
@@ -105,6 +106,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of respiratory bronchiolitis interstitial lung disease."
+    },
+    {
+      "id": "respiratory_bronchiolitis_interstitial_lung_disease-desquamative-respiratory-bronchiolitis-ild-total-management-ats-ers-smoking-related-ild",
+      "title": "Desquamative & Respiratory Bronchiolitis ILD Total Management (ATS / ERS Smoking-Related ILD)",
+      "page": "/kb/pathways/desquamative-respiratory-bronchiolitis-ild-total-management-ats-ers-smoking-related-ild.html"
     }
   ],
   "tables": [
@@ -366,6 +372,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "respiratory-bronchiolitis-interstitial-lung-disease-fig1",
+      "type": "image",
+      "title": "Respiratory Bronchiolitis Lung Disease",
+      "src": "v1/kb/media/respiratory-bronchiolitis-interstitial-lung-disease-fig1.webp",
+      "alt": "Chest CT with ground glass nodules beside histology of pigmented macrophages.",
+      "caption": "Chest CT with ground glass nodules and matching histology. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

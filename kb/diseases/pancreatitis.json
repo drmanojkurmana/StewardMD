@@ -1,6 +1,7 @@
 {
   "id": "pancreatitis",
   "name": "Acute pancreatitis",
+  "hyTerms": ["autodigestion","trypsin","cathepsin B","chymotrypsinogen","proelastase","phospholipase A2","bradykinin","necrotizing pancreatitis","PRSS1","SPINK1","CFTR","CTRC","CASR","CLDN2","lipase/amylase >=3x ULN","ALT >3x ULN","Abdominal ultrasound","Persistent organ failure (>48 h)","hematocrit >44%","rising BUN","Cullen's sign","Grey Turner's sign","Modified Marshall organ-failure signs","BISAP score >=3","APACHE II >=8","Ascending cholangitis","hypertriglyceridaemic pancreatitis","Revised Atlanta classification","pseudocyst","walled-off necrosis","WON","MRCP"],
   "class": "non_infective",
   "system": "Gastroenterology",
   "coding": {
@@ -26,7 +27,7 @@
     "reasoningTemplate": "Severe epigastric pain radiating to the back with raised lipase indicates pancreatitis."
   },
   "redFlags": [
-    "Assess severity (organ failure) — may need ICU"
+    "Assess severity (organ failure): may need ICU"
   ],
   "investigations": [
     {
@@ -190,6 +191,11 @@
         }
       ],
       "caption": "Clinical decision and evaluation pathway for acute pancreatitis."
+    },
+    {
+      "id": "pancreatitis-acute-pancreatitis-total-management-acg-2024-waterfall",
+      "title": "Acute Pancreatitis Total Management (ACG 2024 / WATERFALL)",
+      "page": "/kb/pathways/acute-pancreatitis-total-management-acg-2024-waterfall.html"
     }
   ],
   "tables": [
@@ -243,16 +249,6 @@
       "label": "Merck Manual Professional, Acute Pancreatitis",
       "kind": "web",
       "url": "https://www.merckmanuals.com/professional/gastrointestinal-disorders/pancreatitis/acute-pancreatitis"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 313-3",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c4",
-      "label": "Tables PDF, Table 33-3",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -994,6 +990,35 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "pancreatitis-fig1",
+      "type": "image",
+      "title": "Acute Pancreatitis Pathophysiology",
+      "src": "v1/kb/media/pancreatitis-fig1.webp",
+      "alt": "Medical illustration of acute gallstone pancreatitis showing an impacted ampullary calculus causing ductal hypertension, acinar cell injury with premature trypsinogen activation, parenchymal oedema, autodigestion, and peripancreatic saponification.",
+      "caption": "Illustration of ampullary obstruction causing premature trypsin activation, parenchymal autodigestion, and fat necrosis. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "pancreatitis-fig2",
+      "type": "image",
+      "title": "Acute Pancreatitis Trypsinogen Activation Cascade",
+      "src": "v1/kb/media/pancreatitis-fig2.webp",
+      "alt": "Pathophysiological diagram illustrating acinar cell injury and lysosomal cathepsin B activation of trypsinogen to trypsin, overwhelming SPINK1 and releasing elastase, phospholipase A2, and kallikrein causing tissue necrosis.",
+      "caption": "Diagram of premature acinar trypsinogen activation triggering autodigestion, vascular injury, and necrosis. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "pancreatitis-fig3",
+      "type": "image",
+      "title": "Necrotizing Pancreatitis CT",
+      "src": "v1/kb/media/pancreatitis-fig3.webp",
+      "alt": "Abdominal CT showing swollen pancreas with nonenhancing necrosis, fluid and stranding",
+      "caption": "CT showing swollen pancreas with necrosis, fluid and stranding. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

@@ -1,6 +1,7 @@
 {
   "id": "hangman_fracture",
   "name": "Hangman fracture (C2 traumatic spondylolisthesis)",
+  "hyTerms": ["pars interarticularis","Hyperextension combined with axial compression","axis bilaterally","flexion-distraction force","C2-3 intervertebral disc","anterior translation and angulation","traumatic spondylolisthesis","C2 on C3","hyperextension with axial loading","hyperextension-distraction","Levine-Edwards classification","facet dislocation","Vertebral artery injury","transverse foramina","rigid collar or orthosis","halo immobilisation","surgical fixation","disco-ligamentous disruption at C2-3","CT of the cervical spine","CT or MR angiography","Odontoid (dens) fracture","Jefferson (C1 burst) fracture","Atlantoaxial rotatory subluxation","anterior C2-3 fusion","posterior fixation","antithrombotic therapy","bony union","spinal cord is often spared"],
   "aliases": [
     "traumatic spondylolisthesis of the axis",
     "bilateral C2 pars interarticularis fracture",
@@ -105,6 +106,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of hangman fracture (c2 traumatic spondylolisthesis)."
+    },
+    {
+      "id": "hangman_fracture-hangman-s-fracture-c2-traumatic-spondylolisthesis-total-management-aans-cns-ao-spine",
+      "title": "Hangman's Fracture (C2 Traumatic Spondylolisthesis) Total Management (AANS / CNS / AO Spine)",
+      "page": "/kb/pathways/hangman-s-fracture-c2-traumatic-spondylolisthesis-total-management-aans-cns-ao-spine.html"
     }
   ],
   "tables": [
@@ -405,6 +411,29 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "hangman-fracture-fig1",
+      "type": "image",
+      "title": "Hangman C2 Pars Fracture",
+      "src": "v1/kb/media/hangman-fracture-fig1.webp",
+      "alt": "Lateral radiograph and sagittal CT showing C2 pars fractures with anterior translation",
+      "caption": "Radiograph and CT of bilateral C2 pars fracture with displacement. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "hangman-fracture-fig2",
+      "type": "image",
+      "title": "Hangman fracture of C2",
+      "src": "v1/kb/media/hangman-fracture-fig2.webp",
+      "alt": "Paired lateral cervical radiographs, plain and annotated with coloured outlines and C1 to C4 labels, showing the fractured C2 pars.",
+      "caption": "Lateral cervical radiographs in Hangman fracture, plain and annotated, showing bilateral C2 pars fractures with anterior subluxation of C2 on C3. Coloured outlines and C1 to C4 labels name each vertebra on the annotated panel. Image: Lucien Monfils, CC BY-SA 3.0, Wikimedia Commons.",
+      "ar": 1.432,
+      "licence": "CC BY-SA 3.0",
+      "author": "Lucien Monfils",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hangman%27s_fracture.JPG"
     }
   ]
 }

@@ -1,6 +1,7 @@
 {
   "id": "murine_typhus",
   "name": "Murine (endemic) typhus",
+  "hyTerms": ["Rickettsia typhi","obligate intracellular bacterium","rat-flea-rat cycle","flea faeces","vascular endothelial cells","small-vessel vasculitis","rat flea","Xenopsylla cheopis","incubation of roughly 1-2 weeks","faint and macular","starting on the trunk","Doxycycline is the treatment of choice","meningoencephalitis","acute respiratory distress syndrome","thrombocytopenia","transaminitis","hyponatraemia","Indirect immunofluorescence antibody serology","Epidemic (louse-borne) typhus","Spotted fever group rickettsioses","Leptospirosis","rapid defervescence"],
   "aliases": [
     "endemic typhus",
     "flea-borne typhus",
@@ -109,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of murine (endemic) typhus."
+    },
+    {
+      "id": "murine_typhus-murine-endemic-typhus-rickettsia-typhi-total-management-cdc-idsa-icmr-india",
+      "title": "Murine (Endemic) Typhus (Rickettsia typhi) Total Management (CDC / IDSA / ICMR India)",
+      "page": "/kb/pathways/murine-endemic-typhus-rickettsia-typhi-total-management-cdc-idsa-icmr-india.html"
     }
   ],
   "tables": [
@@ -156,11 +162,6 @@
       "id": "c1",
       "label": "Mandell, Douglas and Bennett / Harrison's Principles of Internal Medicine",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 174-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -358,7 +359,7 @@
               "text": "Tick bite: Dermacentor andersoni, D. variabilis (United States); Amblyomma cajennense, A. aureolatum (Central/South America); Rhipicephalus sanguineus (Mexico, Brazil, United States)"
             },
             {
-              "text": "Not separately listed in the source row"
+              "text": "Not separately listed in the reference row"
             },
             {
               "text": "2 to 14"
@@ -745,7 +746,7 @@
               "text": "Coxiella burnetii"
             },
             {
-              "text": "Inhalation of aerosols of infected parturition material (sheep, dogs, others), ingestion of infected milk or other routes (rest of cell cut off in source)"
+              "text": "Inhalation of aerosols of infected parturition material (sheep, dogs, others), ingestion of infected milk or other routes (rest of cell cut off in the reference)"
             },
             {
               "text": "Worldwide"
@@ -769,7 +770,7 @@
           "cite": "c2"
         }
       ],
-      "footnote": "For Rocky Mountain spotted fever the geographic range appears merged into the transmission cell in the source (the geographic cell is blank). Source footnote (a) on lymphadenopathy is cut off at the page edge."
+      "footnote": "For Rocky Mountain spotted fever the geographic range appears merged into the transmission cell in the reference (the geographic cell is blank). Reference footnote (a) on lymphadenopathy is cut off at the page edge."
     }
   ],
   "flowcharts": [
@@ -913,6 +914,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "murine-typhus-fig1",
+      "type": "image",
+      "title": "Murine Typhus Pathogenesis and Rash",
+      "src": "v1/kb/media/murine-typhus-fig1.webp",
+      "alt": "Diagram of murine typhus transmission via flea feces from rat reservoir, truncal maculopapular rash with palm and sole sparing, and endothelial infection with perivascular typhus nodule.",
+      "caption": "Vector illustration, rash distribution, and vessel diagram showing rickettsial infection and typhus nodule. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

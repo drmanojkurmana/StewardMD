@@ -326,9 +326,10 @@ export async function requestHealthInformation(env, deps, req) {
 const unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0)); // local; no new deps
 
 // deps = { db, r2, secrets, gateway, now }. `hipKeyMaterial = { dhPublicKey, nonce }` (both base64) is the
-// HIP's half of the Fidelius exchange for THIS transfer session; `sessionStatus` is passed through verbatim to
-// the hiNotify receipt. Returns { decrypted:string[], acked:boolean }.
-export async function consumeTransfer(env, deps, { transactionId, hipKeyMaterial, sessionStatus }) {
+// HIP's half of the Fidelius exchange for THIS transfer session; the hiNotify receipt reports the real
+// computed `outcome` (`TRANSFERRED` or `PARTIAL`), never a caller-supplied/hardcoded status.
+// Returns { decrypted:string[], acked:boolean, advanced:boolean, outcome?:string }.
+export async function consumeTransfer(env, deps, { transactionId, hipKeyMaterial }) {
   // (1) Join precondition. A push that landed BEFORE on-request (no correlated txn yet), or a buffer already
   //     deleted by a prior winning ack, is NOT ready → a clean no-op that leaves the buffer exactly as-is.
   const { ready, entries, txn } = await tryJoin(deps.db, deps.r2, env, transactionId);
@@ -369,6 +370,10 @@ export async function consumeTransfer(env, deps, { transactionId, hipKeyMaterial
   }
   const outcome = failures === 0 ? "TRANSFERRED" : decrypted.length > 0 ? "PARTIAL" : "FAILED";
 
+  // Fail closed when EVERY entry failed Fidelius decryption: never claim the single-use ack, delete the
+  // R2 buffer, or notify/terminalise the transaction on an undecryptable push.
+  if (decrypted.length === 0) return { decrypted: [], acked: false, advanced: false, outcome };
+
   // (4) Exactly-once finalisation (R8). The D1 CAS is the SOLE arbiter — NO read-then-write. Only the caller
   //     that flips ack_claimed 0→1 finalises. A LOST CAS (already-claimed retry) returns a pure no-op with an
   //     EMPTY decrypted set — a non-winner must NEVER receive re-decrypted PHI (the plaintext it decrypted above
@@ -391,7 +396,7 @@ export async function consumeTransfer(env, deps, { transactionId, hipKeyMaterial
   // CARRY-FORWARD: advanceStatus is request_id-keyed but we hold only transactionId — use txn.request_id.
   const advance = await advanceStatus(deps.db, txn.request_id, "RECEIVING", outcome, deps.now);
   await deleteBuffered(deps.r2, transactionId);
-  await deps.gateway.post("hiNotify", { transactionId, sessionStatus });
+  await deps.gateway.post("hiNotify", { transactionId, sessionStatus: outcome });
 
   // STAGE-6 T3 (receipt-delivery marker): the hiNotify RETURNED SUCCESSFULLY → stamp notify_confirmed so this txn
   // is never re-notified by a reconcile pass. A throw ABOVE (advance/delete/notify) skips this stamp, leaving
@@ -402,5 +407,5 @@ export async function consumeTransfer(env, deps, { transactionId, hipKeyMaterial
 
   // SURFACE (never swallow) a stale advance: a winner whose advanceStatus is a {ok:false} no-op (the txn was
   // not in RECEIVING) is an anomaly — an acked-but-non-terminal txn — flagged to the caller via `advanced:false`.
-  return { decrypted, acked: true, advanced: advance.ok === true };
+  return { decrypted, acked: true, advanced: advance.ok === true, outcome };
 }

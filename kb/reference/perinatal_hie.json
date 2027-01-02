@@ -1,6 +1,7 @@
 {
   "id": "perinatal_hie",
   "name": "Perinatal Hypoxic-Ischaemic Encephalopathy",
+  "hyTerms": ["delayed (secondary) phase of energy failure","excitotoxic glutamate release","therapeutic hypothermia","Sarnat stages","low Apgar scores","umbilical cord arterial pH","metabolic acidosis","amplitude-integrated EEG","cerebral palsy","phenobarbital","multi-organ dysfunction","whole-body or selective head cooling","cellular depolarisation","calcium influx","mitochondrial dysfunction","oxidative stress","fetal distress","need for resuscitation","Deep coma, absent brainstem reflexes","flaccid tone","base deficit","Inborn errors of metabolism","Intracranial haemorrhage","normal oxygenation, ventilation, perfusion","avoid hyperthermia","structured neurodevelopmental follow-up"],
   "aliases": [
     "HIE",
     "hypoxic-ischemic encephalopathy",
@@ -431,6 +432,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "perinatal-hie-fig1",
+      "type": "image",
+      "title": "Perinatal hypoxic-ischemic encephalopathy patterns",
+      "src": "v1/kb/media/perinatal-hie-fig1.webp",
+      "alt": "Brain coronal sections comparing term neonate parasagittal watershed and basal ganglia necrosis with preterm periventricular leukomalacia, plus neonatal therapeutic cooling.",
+      "caption": "Illustration comparing term watershed and deep nuclear injury against preterm periventricular leukomalacia. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

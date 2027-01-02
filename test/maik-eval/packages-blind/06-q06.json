@@ -1,0 +1,283 @@
+{
+ "package": {
+  "schema": "steward-rag-1",
+  "hospitalId": "GIMSR",
+  "patientCase": {},
+  "reasoning": {
+   "gate": null,
+   "dominantSystem": null,
+   "differential": []
+  },
+  "grounding": [
+   {
+    "diseaseId": "diabetes_mellitus",
+    "name": "Diabetes Mellitus",
+    "class": "non_infective",
+    "knowledge": [
+     {
+      "section": "harrison.pearl",
+      "text": "DM is a group of metabolic disorders sharing the phenotype of hyperglycemia; it is defined as the level of glycemia at which a diabetes-specific complication (e.g., retinopathy) occurs, not as a deviation from a population mean (p.3195, 3197).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": "Harrison 22e p.3195"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Diagnostic criteria (any one, confirmed by repeat testing on a different day unless unequivocal hyperglycemia/acute metabolic decompensation): HbA1c >=6.5% (>=48 mmol/mol); fasting plasma glucose (FPG) >=7.0 mmol/L (126 mg/dL, fasting = no calories >=8 h); 2-h plasma glucose >=11.1 mmol/L (200 mg/dL) on a 75-g OGTT; or a random plasma glucose >=11.1 mmol/L (200 mg/dL) PLUS classic symptoms (polyuria, polydipsia, weight loss) (p.3197).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": "Harrison 22e p.3195"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Prediabetes (each identifies different individuals via different biologic mechanisms): HbA1c 5.7-6.4%; impaired fasting glucose (IFG) FPG 5.6-6.9 mmol/L (100-125 mg/dL) per ADA; impaired glucose tolerance (IGT) 2-h glucose 7.8-11.0 mmol/L (140-199 mg/dL). WHO defines IFG as FPG >6.1 mmol/L (110 mg/dL). All three confer increased risk of type 2 DM and cardiovascular disease (p.3197).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": "Harrison 22e p.3195"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Type 1 DM = autoimmune beta cell destruction with insulin deficiency; 25-50% present with DKA; ~40% of new type 1 DM now has onset after age 30 and is often initially misdiagnosed as type 2. Islet cell autoantibodies (ICAs: insulin, GAD, IA-2, ZnT8) are present in >85% at new onset and define a 3-stage model: stage 1 = >=2 autoantibodies + normoglycemia, stage 2 = autoimmunity + dysglycemia, stage 3 = overt hyperglycemia (p.3199-3201).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": "Harrison 22e p.3195"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Type 2 DM = heterogeneous: insulin resistance + impaired insulin secretion + increased hepatic glucose production; >=80% of patients are obese (central/visceral). Insulin resistance usually precedes the secretory defect, but diabetes appears only once secretion becomes inadequate for the degree of resistance (p.3195, 3201-3202).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": "Harrison 22e p.3195"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Type 2 DM may be asymptomatic for up to a decade before diagnosis, so some patients already have diabetes-specific complications at the time of diagnosis (p.3198, 3221).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": "Harrison 22e p.3195"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "HbA1c can be misleading with hemoglobinopathies and varies by ancestry; OGTT is reserved mainly for pregnancy/GDM and cystic fibrosis-related diabetes screening, not routine care (p.3197).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": "Harrison 22e p.3195"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Symptoms of hyperglycemia: polyuria, polydipsia, weight loss, fatigue, weakness, blurred vision (lens water-content change, resolves with control), recurrent superficial infections (vaginitis, fungal skin infections), slow wound healing (p.3203).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": "Harrison 22e p.3195"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "HbA1c (lab method NGSP-aligned to DCCT reference) for diagnosis and monitoring; affected by hemoglobinopathies and ancestry (p.3196-3197)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": "Harrison 22e p.3195"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Fasting plasma glucose and 75-g OGTT (OGTT mainly for pregnancy/GDM and CF-related diabetes screening) (p.3197)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": "Harrison 22e p.3195"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Islet cell autoantibodies (GAD, IA-2, ZnT8, insulin) to classify type 1 vs type 2 and identify presymptomatic type 1 DM (p.3200-3201, 3204)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": "Harrison 22e p.3195"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "C-peptide as a marker of endogenous insulin secretion (distinguishes endogenous vs exogenous insulin) (p.3198)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": "Harrison 22e p.3195"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Spot urinary albumin-to-creatinine ratio (UACR) plus estimated GFR annually for nephropathy (screen 5 y after type 1 onset and at type 2 diagnosis); albuminuria = UACR >30 mg/g, severe >300 mg/g (p.3224)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": "Harrison 22e p.3195"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Annual dilated retinal exam (or retinal photography) - nondilated primary-care exams are inadequate (p.3224)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": "Harrison 22e p.3195"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Annual foot exam with 10-g monofilament, 128-Hz vibration, ankle reflexes, pedal pulses; annual DSPN screening for LOPS (p.3204, 3226)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": "Harrison 22e p.3195"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "In DKA/HHS: serum/plasma beta-hydroxybutyrate (preferred over nitroprusside which detects acetoacetate), glucose, electrolytes with corrected sodium, anion gap, bicarbonate, BUN/creatinine (p.3216)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": "Harrison 22e p.3195"
+      }
+     },
+     {
+      "section": "management",
+      "text": "Type 1 diabetes: lifelong insulin replacement with basal-bolus regimens or an insulin pump, carbohydrate counting and structured glucose monitoring",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": "Harrison 22e p.3195"
+      }
+     },
+     {
+      "section": "management",
+      "text": "Type 2 diabetes: lifestyle modification with diet, weight loss and physical activity, metformin first-line, adding SGLT2 inhibitors or GLP-1 receptor agonists especially where cardiovascular or renal disease coexists; once-weekly basal insulins (insulin icodec, FDA Mar 2026, and insulin efsitora alfa, FDA Sep 2026) are options for adults with type 2 diabetes who need basal insulin",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": "Harrison 22e p.3195"
+      }
+     },
+     {
+      "section": "management",
+      "text": "Individualised glycaemic targets guided by HbA1c and continuous or capillary glucose monitoring with time-in-range",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": "Harrison 22e p.3195"
+      }
+     },
+     {
+      "section": "management",
+      "text": "Structured patient education and self-management support with hypoglycaemia avoidance",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": "Harrison 22e p.3195"
+      }
+     },
+     {
+      "section": "management",
+      "text": "Cardiovascular risk reduction through blood-pressure control, statin therapy and smoking cessation",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": "Harrison 22e p.3195"
+      }
+     },
+     {
+      "section": "management",
+      "text": "Regular complication surveillance with dilated retinal examination, urinary albumin-to-creatinine ratio and eGFR, and foot and neuropathy screening",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": "Harrison 22e p.3195"
+      }
+     },
+     {
+      "section": "management",
+      "text": "Multidisciplinary care involving diabetes specialist nurses, dietitians, podiatry and ophthalmology",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": "Harrison 22e p.3195"
+      }
+     },
+     {
+      "section": "management",
+      "text": "Escalate to insulin or specialist input for uncontrolled hyperglycaemia or acute metabolic decompensation",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": "Harrison 22e p.3195"
+      }
+     },
+     {
+      "section": "management",
+      "text": "Management / how to treat Diabetes Mellitus: LIFESTYLE + METFORMIN first-line for T2DM; titrate to individualised HbA1c (~7%). Add SGLT2i or GLP-1 RA early if ASCVD, HF or CKD – organ protection trumps glucose. INSULIN mandatory in T1DM (basal–bolus); use in T2DM if very high HbA1c or symptomatic/catabolic. Screen + treat complications: annual retinal/foot/urine ACR; statin + BP and RAAS control. Teach hypoglycaemia; relax targets in frail/elderly; DKA/HHS – IV fluids + insulin urgently.",
+      "source": {
+       "ref": "StewardMD management protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management.investigation",
+      "text": "Investigations & monitoring: HbA1c; Fasting plasma glucose ± OGTT; Fasting lipid profile; Renal function + urine albumin:creatinine ratio; Dilated fundoscopy + foot/neuropathy exam (C-peptide/GAD antibodies if type unclear)",
+      "source": {
+       "ref": "StewardMD management protocol",
+       "page": null
+      }
+     }
+    ],
+    "provenance": [
+     "Harrison's Principles of Internal Medicine, 22e",
+     "StewardMD management protocol"
+    ],
+    "drugRefs": [],
+    "aliases": ""
+   }
+  ],
+  "retrieved": [],
+  "treatment": null,
+  "refs": {
+   "drug": [],
+   "calculators": [],
+   "icuProtocols": [],
+   "stewardship": []
+  },
+  "topicMatch": {
+   "matched": true,
+   "topic": "sglt2 inhibitor diabetes egfr benefit limits sick day rules",
+   "grounded": "Diabetes Mellitus"
+  },
+  "question": "SGLT2 inhibitor in type 2 diabetes with eGFR 25: benefit, limits and sick-day rules",
+  "protocol": {
+   "id": "gestational-diabetes",
+   "title": "Gestational diabetes mellitus (GDM): India DIPSI pathway",
+   "summary": "Test every pregnant woman with a single-step 75 g oral glucose load, fasting or not; GDM if the 2-hour plasma glucose is 140 mg/dL (7.8 mmol/L) or more. Start MNT and exercise for 2 weeks, then add insulin (any gestation) or metformin (from 20 weeks) if 2-hour PPBS stays 120 mg/dL (6.7 mmol/L) or more.",
+   "lines": [
+    "Human premix insulin 30/70: Start 4, 6 or 8 units SC 30 minutes before breakfast (PPBS 120 to 160, 160 to 200, above 200 mg/dL); adjust by 2 units every 3rd day; split with a pre-dinner dose if FBS is raised. MoHFW first-choice drug. Refer if more than 20 units/day. Use 40 IU/mL vials with 40 IU syringes.",
+    "Metformin: 500 mg orally twice daily with meals, titrate to maximum 2 g/day. Only from 20 weeks. Add insulin if targets not met. GI upset common.",
+    "Oral glucose (hypoglycaemia): 15 to 20 g glucose in water; repeat if still below 70 mg/dL after 15 minutes, then a snack. Women on insulin should keep glucose or sugar at home.",
+    "Dexamethasone (if preterm birth expected): 6 mg IM every 12 hours for 4 doses. 24 to 34 weeks. Expect hyperglycaemia for about 72 hours; increase monitoring and insulin.",
+    "Universal testing: at the first antenatal contact (as early as possible) and again at 24 to 28 weeks if the first test is negative, at least 4 weeks apart. If first seen after 28 weeks, test once at first contact.",
+    "Method: 75 g glucose dissolved in about 300 mL water, drunk within 5 to 10 minutes, whether fasting or not and irrespective of the last meal. Measure plasma glucose at 2 hours (plasma-calibrated glucometer acceptable). If she vomits within 30 minutes, repeat the next day.",
+    "GDM: 2-hour plasma glucose 140 mg/dL (7.8 mmol/L) or more.",
+    "Some laboratories use IADPSG/WHO 2013 fasting OGTT criteria (fasting 92, 1-hour 180, 2-hour 153 mg/dL; 5.1, 10.0, 8.5 mmol/L). Use one system consistently; this protocol follows the national DIPSI criterion.",
+    "Fasting glucose 126 mg/dL (7.0 mmol/L) or more, or 2-hour 200 mg/dL (11.1 mmol/L) or more, suggests diabetes predating pregnancy: manage as pre-existing diabetes with specialist input.",
+    "PPBS below 120 mg/dL (6.7 mmol/L): continue MNT and exercise; repeat FBS and PPBS at least monthly in the second and third trimesters, or as the treating doctor advises.",
+    "Targets: fasting below 95 mg/dL (5.3 mmol/L) and 2-hour post-meal below 120 mg/dL (6.7 mmol/L); ADA 2026 also accepts 1-hour post-meal below 140 mg/dL (7.8 mmol/L).",
+    "PPBS 120 mg/dL or more after 2 weeks of MNT: add insulin or metformin to MNT.",
+    "Metformin may be used from 20 weeks if MNT fails: 500 mg twice daily with meals, titrated to a maximum of 2 g/day. If targets are not met at the maximum dose, add insulin. It crosses the placenta and long-term offspring data are limited (ADA 2026).",
+    "MoHFW insulin start: human premix 30/70 subcutaneously 30 minutes before breakfast: 4 units if PPBS 120 to 160 mg/dL, 6 units if 160 to 200 mg/dL, 8 units if above 200 mg/dL.",
+    "Titrate every 3rd day on FBS and PPBS: add 2 units pre-breakfast if PPBS is raised, and give 2 units pre-dinner if FBS is raised, until FBS is below 95 mg/dL and PPBS below 120 mg/dL.",
+    "Refer to a higher centre if insulin exceeds 20 units/day, metformin needs more than 2 g/day, FBS is above 150 or PPBS above 250 mg/dL on treatment, PPBS is above 200 mg/dL at any time, hypoglycaemia occurs more than once a day, or insulin is refused.",
+    "Hypoglycaemia (below 70 mg/dL, 3.9 mmol/L): 15 to 20 g glucose (about 3 teaspoons of glucose powder) in water, rest, recheck, then a snack. Every woman on insulin should keep glucose or sugar at home.",
+    "FBS and 2-hour PPBS every 3rd day while adjusting insulin (twice weekly while adjusting metformin), then at least monthly once stable.",
+    "If preterm birth is expected at 24 to 34 weeks, give dexamethasone 6 mg IM 12-hourly for 4 doses and monitor glucose closely for the next 72 hours, increasing insulin as needed.",
+    "Well controlled (PPBS below 120 mg/dL): institutional birth at the local facility. Routine delivery before 39 weeks is not recommended; induce at or after 39 weeks if not delivered spontaneously.",
+    "Poor control, insulin above 20 units/day, or other complications: refer at 34 to 36 weeks to a CEmOC centre; earlier birth is individualised for poor control, hypertension or previous stillbirth.",
+    "Vaginal birth is preferred. Consider elective caesarean at 39 weeks if estimated fetal weight is above 4 kg (shoulder dystocia risk).",
+    "Newborn: breastfeed within the first hour; check glucose at 1 hour and then before feeds every 4 hours until 4 stable values. Glucose below 45 mg/dL is hypoglycaemia: breastfeed immediately and follow the neonatal hypoglycaemia protocol.",
+    "Counsel about the high lifetime risk of type 2 diabetes (about 50 to 60%), early testing in any future pregnancy, and healthy lifestyle for the child."
+   ]
+  }
+ },
+ "depth": "concise",
+ "tier": 1,
+ "cite2": 1
+}

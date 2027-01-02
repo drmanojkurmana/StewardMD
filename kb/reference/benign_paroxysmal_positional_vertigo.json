@@ -1,6 +1,7 @@
 {
   "id": "benign_paroxysmal_positional_vertigo",
   "name": "benign paroxysmal positional vertigo",
+  "hyTerms": ["Otoconia","calcium carbonate crystals","utricular macula","posterior canal","canalithiasis","cupulolithiasis","Dix-Hallpike manoeuvre","upbeating torsional nystagmus","crescendo-decrescendo","fatigability","supine roll","geotropic","apogeotropic","Epley","Semont","Lempert (barbecue) roll","Gufoni manoeuvre","Brandt-Daroff exercises","vitamin D","osteopenia","vestibular neuritis","Menière's disease","Frenzel goggles","downbeat","posterior fossa"],
   "aliases": [
     "BPPV",
     "Benign paroxysmal positional vertigo",
@@ -25,9 +26,9 @@
       "Canalithiasis (free-floating debris within the canal) and cupulolithiasis (debris adherent to the cupula) generate different nystagmus latencies and durations and guide the choice of repositioning manoeuvre.",
       "Treatment is with canalith repositioning: the Epley or Semont manoeuvre for the posterior canal, and the Lempert (barbecue) roll or Gufoni manoeuvre for the horizontal canal; medication has little role.",
       "Secondary BPPV follows head trauma, vestibular neuritis, prolonged recumbency, inner-ear surgery, and ageing, and is associated with reduced vitamin D and osteopenia; these cases recur more often.",
-      "The direction and plane of the nystagmus localise the affected canal — posterior (upbeat-torsional), horizontal (geotropic or apogeotropic), and the rare anterior canal (predominantly downbeat)."
+      "The direction and plane of the nystagmus localise the affected canal: posterior (upbeat-torsional), horizontal (geotropic or apogeotropic), and the rare anterior canal (predominantly downbeat)."
     ],
-    "pathophysiology": "Otoconia — calcium carbonate crystals normally embedded in the utricular macula — become dislodged and migrate into one of the semicircular canals, most often the gravity-dependent posterior canal. In canalithiasis the free-floating particles move under gravity when the head is repositioned, dragging endolymph and deflecting the cupula abnormally, which generates a transient sensation of rotation and a characteristic nystagmus with latency and fatigability. In cupulolithiasis the particles adhere to the cupula itself, rendering it gravity-sensitive and producing a more immediate and persistent deflection. The resulting inappropriate canal signal conflicts with the otolith and visual inputs, giving rise to vertigo. Degeneration and demineralisation of otoconia with age, trauma, ischaemia, and other inner-ear disease predispose to their detachment.",
+    "pathophysiology": "Otoconia, calcium carbonate crystals normally embedded in the utricular macula, become dislodged and migrate into one of the semicircular canals, most often the gravity-dependent posterior canal. In canalithiasis the free-floating particles move under gravity when the head is repositioned, dragging endolymph and deflecting the cupula abnormally, which generates a transient sensation of rotation and a characteristic nystagmus with latency and fatigability. In cupulolithiasis the particles adhere to the cupula itself, rendering it gravity-sensitive and producing a more immediate and persistent deflection. The resulting inappropriate canal signal conflicts with the otolith and visual inputs, giving rise to vertigo. Degeneration and demineralisation of otoconia with age, trauma, ischaemia, and other inner-ear disease predispose to their detachment.",
     "additionalDifferentials": [
       "central positional vertigo or nystagmus from posterior fossa or craniocervical junction lesions",
       "vestibular migraine with positional features",
@@ -114,6 +115,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of benign paroxysmal positional vertigo."
+    },
+    {
+      "id": "benign_paroxysmal_positional_vertigo-acute-vertigo-bppv-total-management-aao-hns-grace-3-2023",
+      "title": "Acute Vertigo & BPPV Total Management (AAO-HNS / GRACE-3 2023)",
+      "page": "/kb/pathways/acute-vertigo-bppv-total-management-aao-hns-grace-3-2023.html"
     }
   ],
   "tables": [
@@ -161,11 +167,6 @@
       "id": "c1",
       "label": "AAO-HNS clinical practice guideline and Barany Society diagnostic criteria for BPPV",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 21-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -463,7 +464,7 @@
           "cite": "c2"
         }
       ],
-      "footnote": "The source prints footnote markers a and b but no footnote text."
+      "footnote": "The reference prints footnote markers a and b but no footnote text."
     }
   ],
   "flowcharts": [
@@ -590,6 +591,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "benign-paroxysmal-positional-vertigo-fig1",
+      "type": "image",
+      "title": "BPPV Dix-Hallpike and Epley",
+      "src": "v1/kb/media/benign-paroxysmal-positional-vertigo-fig1.webp",
+      "alt": "Inner ear canalithiasis diagram plus Dix-Hallpike test and four step Epley repositioning manoeuvre with nystagmus inset.",
+      "caption": "Canalithiasis of posterior canal with Dix-Hallpike and Epley manoeuvre. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

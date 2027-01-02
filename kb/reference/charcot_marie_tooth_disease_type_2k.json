@@ -1,6 +1,7 @@
 {
   "id": "charcot_marie_tooth_disease_type_2k",
   "name": "Charcot-Marie-Tooth disease type 2K",
+  "hyTerms": ["GDAP1","ganglioside-induced differentiation-associated protein 1","outer mitochondrial membrane","mitochondrial fission","CMT4A","Vocal cord paresis","diaphragmatic weakness","stridor","hoarse or weak voice","nocturnal hypoventilation","non-invasive ventilation","Laryngoscopy","Respiratory function assessment","sitting and supine pulmonary function testing","scoliosis","vincristine","dominant-negative or haploinsufficient effect","mitochondrial trafficking","calcium homeostasis","MFN2","consanguinity","ankle-foot orthoses"],
   "aliases": [
     "CMT2K",
     "GDAP1"
@@ -479,6 +480,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "charcot-marie-tooth-disease-type-2k-fig1",
+      "type": "image",
+      "title": "CMT2K: Clinical Features",
+      "src": "v1/kb/media/charcot-marie-tooth-disease-type-2k-fig1.webp",
+      "alt": "Clinical image showing pes cavus, hammer toes, and intrinsic hand muscle wasting, typical features of Charcot-Marie-Tooth disease type 2K.",
+      "caption": "Characteristic foot deformity and hand wasting in Charcot-Marie-Tooth disease type 2K. Illustration: StewardMD original.",
+      "ar": 1.8349
     }
   ]
 }

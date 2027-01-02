@@ -3,7 +3,7 @@
  "module": "sid-infection-control",
  "subject": "ss-infectious-diseases",
  "title": "Infection prevention and control practices",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "**Standard precautions** apply to every patient, every time, because any person may carry an infectious agent. They cover hand hygiene, gloves, gowns, masks, eye protection and safe handling of sharps. Hand hygiene is the single most effective measure. The WHO five moments are before patient contact, before aseptic procedures, after body fluid exposure, after patient contact, and after touching the patient's surroundings.",
@@ -114,6 +114,17 @@
    }
   },
   {
+   "tx": "The cutaway shows an airborne infection isolation room built around **negative pressure** with inward airflow and self latching doors kept closed. Ceiling air passes through **HEPA filtration** with at least twelve air changes each hour, and staff wear fit tested respirators at the bedside. The inset applies the **Spaulding classification** to critical items that enter sterile tissue or vessels and therefore require sterilisation. Closed doors and a rest period before reuse keep the system intact.",
+   "say": "Read the room from door to ceiling. Self latching doors stay closed so air flows inward under negative pressure, and exhaust passes through a HEPA filter with at least twelve air changes each hour. Staff use fit tested respirators inside. The side panel sorts surgical tools, catheters and implants as critical items that need sterilisation, which is how the Spaulding scheme guides reprocessing.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/sid-infection-control-gen1.webp",
+    "alt": "The cutaway shows an isolation room with inward airflow plus HEPA filter and a critical items inset.",
+    "caption": "Cutaway of isolation room with airflow control and sterilisation inset, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "**Spaulding classification** guides cleaning and sterilisation of equipment. Critical items enter sterile tissue or the vascular system and need sterilisation. Semi-critical items touch mucous membranes and need at least high-level disinfection. Non-critical items touch only intact skin and need low-level disinfection or cleaning. **Cohorting** groups patients with the same organism together, and MDRO screening and colonisation pressure guide where resources go.",
    "say": "Spaulding classification guides cleaning and sterilisation of equipment. Critical items enter sterile tissue or the vascular system and need sterilisation. Semi-critical items touch mucous membranes and need at least high-level disinfection. Non-critical items touch only intact skin and need low-level disinfection or cleaning. Cohorting groups patients with the same organism together, and MDRO screening and colonisation pressure guide where resources go.",
    "vis": {
@@ -138,6 +149,47 @@
       "Non-critical",
       "Blood pressure cuff",
       "Low-level disinfection"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Infection prevention questions test standard versus transmission-based precautions, airborne isolation requirements, and hand hygiene indications. Standard precautions apply universally to all patient encounters. Airborne precautions require negative pressure ventilation and N95 respirators for tuberculosis, measles, and varicella. Contact precautions with dedicated equipment prevent spread of Clostridioides difficile and multidrug-resistant pathogens.",
+   "say": "High-yield for the exam: Infection prevention questions test standard versus transmission-based precautions, airborne isolation requirements, and hand hygiene indications. Standard precautions apply universally to all patient encounters. Airborne precautions require negative pressure ventilation and N95 respirators for tuberculosis, measles, and varicella. Contact precautions with dedicated equipment prevent spread of Clostridioides difficile and multidrug-resistant pathogens.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Airborne precautions",
+      "N95 respirator and negative-pressure room for TB, measles, varicella"
+     ],
+     [
+      "Droplet precautions",
+      "Surgical mask within 2 meters for influenza, pertussis, meningococcus"
+     ],
+     [
+      "Contact precautions",
+      "Gown and gloves for MRSA, VRE, and C. difficile"
+     ],
+     [
+      "C. difficile hand hygiene",
+      "Soap and water wash; alcohol rub does not kill spores"
+     ],
+     [
+      "Needlestick injury",
+      "Immediate washing; baseline viral serologies; urgent HIV post-exposure prophylaxis"
+     ],
+     [
+      "CLABSI prevention",
+      "Maximal sterile barriers and chlorhexidine skin prep at insertion"
+     ],
+     [
+      "Catheter-associated UTI",
+      "Remove urinary catheters promptly when no longer clinically indicated"
      ]
     ]
    }

@@ -12,7 +12,7 @@ calculators, guided clinical workflow, imaging import, alerts, Lab Watch.
 - `icu.js` — the dashboard (INF/ICU merged; `INF.openDashboard` aliased to `ICU.open`)
 - `clinical-vocab.js` (`SMD_VOCAB`) — reusable engine-safe finding vocab (documentation-only chips)
 - unit registry: `UNIT_REGISTRY`/`SMD_UNITS` + `fmtLab` + `unitSystem` pref
-- collab: `icu-collab.js` (Firestore rounds/tasks/timeline/notifs)
+- collab: `icu-collab.js` (Firestore rounds/tasks/timeline/notifs) + `icu-crypto.js` (at-rest AES-256-GCM encryption for shared patient PHI) + `functions/_icu_crypto.js` + `functions/api/icu/[[path]].js` (`POST /api/icu/group-key`)
 
 ## Sub-features / branches
 - Guided Clinical Workflow (findings→working dx→Deep Review) — LIVE, flag `smd_icu_dxflow`
@@ -75,7 +75,11 @@ calculators, guided clinical workflow, imaging import, alerts, Lab Watch.
   Gotcha: label changes can move `monitorRegion`, invalidating crop caches; run without --cached-only
   (and in foreground chunks on the 8 GB Mac: background runs get killed for low memory).
 - Imaging import + correlation — Phase 1 shipped (`smd_icu_imaging`); phases 2–4 pending
-- ICU v2 redesign + collab — `feat/icu-v2-redesign` BUILT, flags `smd_icu_v2`/`smd_icu_groups` OFF, NOT deployed (owner must deploy rules+indexes, emulator + 2-device test)
+- ICU v2 + collab — v2 is the only dashboard (`icuV2On()` always true). Group mode `smd_icu_groups` defaults ON in
+  BOTH `icu.js` and `icu-collab.js` (only "0" = solo). Settings switch = `grpSetMode()`, in place, no reload
+  (2026-10-28; it used to `location.reload()` the whole app). `grpStopAll()` is the one teardown for every shared-unit
+  listener/timer. Test: `test/run-icu-grptoggle.mjs`.
+- ICU collab at-rest encryption (2026-12-12, `secicu`, ships ON with no flag) — `icu-crypto.js` loads before `icu-collab.js` in `index.html` (and is copied into `www/` by `scripts/build-www.sh`). Shared patient PHI (`name`, `dx`, `bed`, `state`) is encrypted on-device with AES-256-GCM (`eg1:...`) using the per-group key from `POST /api/icu/group-key` (membership-gated, derived from `ICU_GROUP_KEY_SECRET`), failing closed on writes if the key is unavailable. Readers accept both encrypted and legacy plaintext docs; opening a group or patient safely migrates plaintext docs by writing `enc` first (confirming the write) before deleting plaintext fields (`FieldValue.delete()`), preserving `expiresAt` and `severity`. When a doc has BOTH `enc` and plaintext fields, plaintext is newest (an older-bundle device saved over a stale `enc`): readers show the plaintext values, and migration re-encrypts FROM the plaintext before stripping it (the old `enc` is never decrypted and trusted). `upsertPatient` on the new client encrypts first and sends only delete sentinels for `name`/`dx`/`bed`/`state`, never plaintext values. Deploy requirement: `ICU_GROUP_KEY_SECRET` must be set as a Cloudflare Pages secret. Tests: `test/icu-collab-encrypt.test.mjs`, `test/icu-crypto.test.mjs`, `test/run-icu-encrypt-ui.mjs`.
 - Alert-safety fix — `fix/icu-alert-safety` committed NOT pushed
 - Lab Watch — needs Google/Apple sign-in for 24/7
 
@@ -87,6 +91,32 @@ radii `--r:12 / --r-sm:10 / --r-xs:8 / --r-pill`, `--sh` (1px hairline) + `--sh-
 Rules of the system: hairlines separate (not shadows); status colour is reserved for status (a stable
 bed tile is neutral); header chrome is FLAT `--primary2`, never a gradient; numbers use tabular
 figures; selection is colour + weight, press is brightness. See [[Decisions]] (2026-08-22).
+**UI floor (2026-10-29, impeccable / ui-ux-pro-max / no-slop-ui / antislop-ui pass; test `test/run-icu-ui-floor.mjs`):**
+- `--fill` is the teal under white text; `--primary` is teal TEXT. Dark: text #4CC2B0, fill #1F7A6E (Refined Look
+  split), set by `html body:is(.dark,.v3-dark) :is(#icuRoot,...)` so it outranks `redesign-system.css`, which maps
+  `--primary` to the app-wide dark #2f9184 (4.0:1 as text, 3.9:1 under white). `--danger-fill` likewise for badges.
+  Never colour text with `--primary2` (a dark fill in dark mode).
+- Buttons are SOLID `--fill`, never a gradient.
+- Every control is >= 46 CSS px (= 44pt after home.js's 0.95 small-phone shrink). Specific selectors that set their
+  own `min-height` (tabs, chips, segments) must say 46px too, or they win over the floor.
+- Type floor 11px; no tracked uppercase anywhere in `injectCSS()` (print styles excepted).
+- Icons are drawn (`ico()`), never text glyphs: Rounds checkboxes are `.icu-rcb` + `ico("check")`, edit is `ico("edit")`.
+
+**Overview layout C (default since 2026-10-29; `smd_icu_ov` = a | b | c, "0" = the previous Overview):** alerts open the
+page as one hairline panel (`ovAlertsPanel`: severity as a word column, grouped by system, critical groups first), then
+vitals, then the rest; on a tablet (>= 900px) two panes, clinical state left and plan right, with the 820px cap lifted.
+Empty ventilator/ABG collapse to one "Add" line; scores waiting for data fold into one expandable line; Trends and Lab
+Watch are plain rows; the Overview/Rounds sub-chips are hidden (both are top tabs). Composition lives in `renderBody`.
+**No coloured stripes anywhere** (board cards, attention cards, alert rows, status bars, header counts): severity is a
+coloured word, label or icon. Tiles colour only the abnormal value (no tinted fill; normal is ink). Section labels are
+ink headings without icons; secondary card actions are teal text actions. Guarded by `test/run-icu-ui-floor.mjs`.
+
+**Never `text-transform:uppercase` a clinical label.** Labels are authored in clinical case (pH, PaCO₂, SpO₂, FiO₂,
+HCO₃⁻); uppercase turned them into "PH", "PACO₂", "SPO₂". Tile labels (`.icu-vc .vl`), board vital keys
+(`.icu-v2-vk`) and header chips (`.icu-v2-mv-k`) are sentence/clinical case since 2026-10-28.
+Floating buttons: camera `#icuSnap` and Lab Watch `#icuWatch` (48px icon button above it in v2); `#icuRoot.icu-has-fab`
+gives `.icu-scroll` 150px bottom room so the last card clears both. The swipe "Remove" action is
+`visibility:hidden` until a swipe starts (`.sw-on`), or it bleeds through each card's rounded corner as a red arc.
 
 ## Calculators
 CAM-ICU was added 2026-09-19 (`calculators.js`, id `camicu`), the one ICU score the file lacked. It
@@ -96,7 +126,22 @@ could assess is the false reassurance the instrument exists to prevent. Distinct
 CAM (`cam`, Neurology, Inouye 1990), which needs a patient who can be interviewed; both stay
 reachable from `MEDCALC.find`. Test: `test/camicu.test.mjs`.
 
+Scores panel suggestions (2026-12-27): besides the working-diagnosis chips from `CALC_LINKS.forText`, `renderScoresPanel` in icu.js now suggests `peep_decremental` whenever the ventilator PEEP is above 0 and `pim3` for a patient under 16. They are suggestions only, never auto-scored: PIM3 needs admission fields ICU state does not hold. ARDS diagnoses also suggest the PEEP trial; diabetes or hyperglycaemia suggests `basal_titration` in ward and diagnosis views only; icu.js filters it out because it is a ward protocol, not for IV insulin in ICU.
+
 ## Gotchas
+- **iPad unit board is a grid (2026-11-04, `ipad-hospital.css`).** On `html.smd-tablet` at 700 px and wider the board's
+  `.icu-v2-swipe` rows are grid items (2 columns portrait, 3 from 1100 px); every other child of `.icu-v2-board` spans the
+  row. A new board child that should be full width needs nothing; one that should sit in the grid must be a `.icu-v2-swipe`.
+  The patient workspace stays full screen (it is a task with its own tabs; Overview layout C is its two-pane iPad form).
+- **Background repaints never run under a focused text field (2026-10-29).** `paint()` rebuilds `#icuRoot`, which
+  replaces the field being typed in, so iOS closed the keyboard after one letter (and the round-note composer lost the
+  text). Anything not caused by a tap goes through `paintPassive()`: the state subscriber, `paintLive`, the scroll
+  flush, the task heartbeat and the `if (ICU.isOpen())` callbacks. It holds the repaint while `typingInRoot()` and
+  lands it on `focusout` (`flushTypingPaint`) or on the next control tap (`onClick` blurs the field). New async code:
+  call `paintPassive()`, not `paint()`. Test: `test/run-icu-typing-focus.mjs`.
+- **Severity sorts use `rankOf(map, k)`, never `map[k] || 9`.** Critical's rank is 0 (falsy), so the old idiom sorted
+  CRITICAL patients to the BOTTOM of the unit board (solo and group) and crit alerts below warnings. Fixed 2026-10-28;
+  test `test/run-icu-board-order.mjs`.
 - Chips feed the engine with NO rebaseline (icu.js only).
 - SW-warmup flakiness in headless tests (warmup protocol).
 - **Always read current vitals via `mergedVitals(_raw.vitals)`, never `latestVitals()`.**
@@ -117,3 +162,12 @@ reachable from `MEDCALC.find`. Test: `test/camicu.test.mjs`.
   `icu-autoscores.js` already forward-fills (NEWS2 was never affected).
   Regression test: `test/run-icu-livestatus-merge.mjs`.
 Deps: [[Scan-Meds and Drug Index]] · [[Medical Knowledge Base]] · [[FollowCare]] (discharge). See [[Roadmap]].
+
+## PDF import through the Rust reader (2026-12-20)
+`handleImportFile` / `snapPdf` read a PDF with `vendor/rust-pdf/rust-pdf.js` (`readForOcr`, up to 6 pages for
+"all"): text pages go to `SMD_AI.readTextLocal` (on-device parser, no chooser, nothing uploaded), scan pages hand
+their own JPEG to the engine chooser / OCR, anything else is drawn by pdf.js. `pdfjsImport` is the old whole-PDF
+path and the fallback (Rust off: `smd_rust_pdf=0`, missing or failed). Text-only PDFs get their review thumbnail
+drawn after the sheet opens (`addPdfThumbLater`). See Decisions 2026-12-20.
+
+See also [[Accessories]] (added 2026-12-27) for the Watch, AirPods, Pencil, camera and timeline tools that open from this module.

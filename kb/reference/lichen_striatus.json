@@ -1,6 +1,7 @@
 {
   "id": "lichen_striatus",
   "name": "Lichen striatus",
+  "hyTerms": ["lines of Blaschko","Blaschko-linear distribution","post-zygotic","mosaic","flat-topped papules","Post-inflammatory hypopigmentation","onycholysis","Wood's lamp","Dermoscopy","ILVEN","Inflammatory linear verrucous epidermal naevus","Linear porokeratosis","Blaschkitis","self-limiting linear inflammatory dermatosis","peri-adnexal infiltrate","spongiotic","lichenoid","Most common in children","nail dystrophy","splitting"],
   "aliases": [
     "lichen striatus",
     "linear lichenoid dermatosis",
@@ -104,6 +105,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of lichen striatus."
+    },
+    {
+      "id": "lichen_striatus-lichen-striatus-total-management-aad-bad-pediatric-dermatology-iadvl",
+      "title": "Lichen Striatus Total Management (AAD / BAD / Pediatric Dermatology / IADVL)",
+      "page": "/kb/pathways/lichen-striatus-total-management-aad-bad-pediatric-dermatology-iadvl.html"
     }
   ],
   "tables": [
@@ -455,6 +461,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "lichen-striatus-fig1",
+      "type": "image",
+      "title": "Lichen Striatus Morphology and Histopathology",
+      "src": "v1/kb/media/lichen-striatus-fig1.webp",
+      "alt": "Illustration of an arm showing flat-topped papules along Blaschko lines, accompanied by a skin block demonstrating interface dermatitis and perieccrine lymphocytic infiltrates.",
+      "caption": "Diagram of Blaschkoid linear papules and skin section showing eccrine gland infiltrate. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

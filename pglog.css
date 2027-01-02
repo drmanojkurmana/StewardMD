@@ -108,7 +108,7 @@ html.pgl-lock, html.pgl-lock body { overflow: hidden; }
 #pglogRoot .pgl-prov[data-src="unspecified"] { color: var(--pgl-faint); background: transparent; border: 1px dotted var(--pgl-line); font-weight: 600; font-style: italic; }
 #pglogRoot .pgl-clause { font-family: var(--pgl-mono); font-size: 10.5px; color: var(--pgl-faint); }
 #pglogRoot .pgl-quote {
-  margin: 8px 0 0; padding: 8px 10px; border-left: 3px solid var(--pgl-line);
+  margin: 8px 0 0; padding: 8px 10px; 
   background: var(--pgl-surface-2); border-radius: 0 8px 8px 0;
   font-size: 12px; line-height: 1.5; color: var(--pgl-muted);
 }
@@ -194,7 +194,7 @@ html.pgl-lock, html.pgl-lock body { overflow: hidden; }
 #pglogRoot select { background-image: none; }
 #pglogRoot textarea { min-height: 86px; resize: vertical; line-height: 1.45; }
 #pglogRoot input:focus, #pglogRoot select:focus, #pglogRoot textarea:focus {
-  outline: 2px solid color-mix(in srgb, var(--pgl-primary) 45%, transparent); outline-offset: 1px; border-color: var(--pgl-primary);
+  outline: none; box-shadow: none; border-color: color-mix(in srgb, var(--pgl-ink) 32%, var(--pgl-line));
 }
 #pglogRoot .pgl-err { color: var(--pgl-bad); font-size: 12px; font-weight: 600; margin-top: 4px; }
 #pglogRoot .pgl-field.bad input, #pglogRoot .pgl-field.bad select, #pglogRoot .pgl-field.bad textarea { border-color: var(--pgl-bad); }
@@ -314,7 +314,7 @@ html.pgl-lock, html.pgl-lock body { overflow: hidden; }
 @media print { #pglogRoot .pgl-qr { break-inside: avoid; } }
 
 /* ── audit trail ──────────────────────────────────────────────────────────── */
-#pglogRoot .pgl-audit { list-style: none; margin: 8px 0 0; padding: 0 0 0 16px; border-left: 2px solid var(--pgl-line); }
+#pglogRoot .pgl-audit { list-style: none; margin: 8px 0 0; padding: 0 0 0 16px;  }
 #pglogRoot .pgl-audit li { position: relative; padding: 0 0 12px; font-size: 12.5px; }
 #pglogRoot .pgl-audit li::before { content: ""; position: absolute; left: -21px; top: 5px;
   width: 8px; height: 8px; border-radius: 50%; background: var(--pgl-faint); }
@@ -520,3 +520,9 @@ body.ui-v2 #pglogRoot .pgl-btn.ghost { color: var(--pgl-ink) !important; }
 #pglogRoot .pgl-datepick.on { background: var(--pgl-ink-hue); border-color: var(--pgl-ink-hue); color: #fff; }
 #pglogRoot .pgl-datepick { font: 600 13px var(--pgl-sans); }
 #pglogRoot .pgl-qsec .pgl-datepick, #pglogRoot .pgl-datepick span { font-size: 13px; font-weight: 600; }
+
+/* iPad: scroller spans the screen, readable column centred by gutters. */
+@media (min-width: 700px) {
+  #pglogRoot .pgl-scroll { padding-left: max(28px, env(safe-area-inset-left, 0px), calc((100vw - 960px) / 2)); padding-right: max(28px, env(safe-area-inset-right, 0px), calc((100vw - 960px) / 2)); }
+  #pglogRoot .pgl-wrap { max-width: none; }
+}

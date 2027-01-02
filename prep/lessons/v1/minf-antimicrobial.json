@@ -3,7 +3,7 @@
  "module": "minf-antimicrobial",
  "subject": "mrcp-infectious-diseases",
  "title": "Antimicrobial stewardship and prescribing",
- "minutes": 7,
+ "minutes": 8,
  "steps": [
   {
    "tx": "**Antimicrobial stewardship** means using antibiotics in the way that gives the best outcome for the patient while limiting harm and **antimicrobial resistance**. Its core aims are the right drug, right dose, right route and the shortest effective course. Stewardship applies in primary care, hospitals and the community, not only on wards. Teams monitor prescribing and feed information back to individual prescribers so variation can be explained and addressed.",
@@ -81,6 +81,17 @@
    }
   },
   {
+   "tx": "The bedside scene captures the correct order for suspected sepsis. Cultures are drawn **before the first dose**, then prompt antibiotics start without delay in a deteriorating patient. Later review uses results to **narrow**, stop or continue the drug and to switch from **intravenous** to oral once improving. This sequence protects the patient while limiting resistance and waste.",
+   "say": "The bedside scene captures the correct order for suspected sepsis. Cultures are drawn before the first antibiotic dose, then prompt antibiotics start without delay in a deteriorating patient. Later review uses the results to narrow, stop or continue the drug and to switch from intravenous to oral treatment once the patient is improving. This sequence protects the patient while limiting resistance and waste.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/minf-antimicrobial-gen1.webp",
+    "alt": "Nurse draws blood cultures at the bedside beside a hanging intravenous antibiotic bag and a monitor with review labels.",
+    "caption": "Bedside cultures before antibiotics with later stewardship review. Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "**Antimicrobial stewardship teams** should have defined core members. NICE names an antimicrobial pharmacist and a medical microbiologist as core members. Other professionals, such as infection prevention staff or clinicians from relevant specialties, are co-opted according to the care setting and the antimicrobial issue. Teams support prescribing review, education, formulary advice and feedback to prescribers across all settings.",
    "say": "Antimicrobial stewardship teams should have defined core members. NICE names an antimicrobial pharmacist and a medical microbiologist as core members. Other professionals are co-opted according to the care setting and the antimicrobial issue. Teams support prescribing review, education, formulary advice and feedback to prescribers across all settings.",
    "vis": {
@@ -124,6 +135,47 @@
    "tx": "Stewardship also covers **pack sizes and supply**. Supply antibiotics in pack sizes matching local and national guideline course lengths to reduce surplus stock and waste. Prescribers should choose the narrowest effective agent, use the correct dose and route, and switch oral once the patient is improving. Always document the reasoning behind a decision, including when no antibiotic is prescribed.",
    "say": "Stewardship also covers pack sizes and supply. Supply antibiotics in pack sizes matching local and national guideline course lengths to reduce surplus stock and waste. Prescribers should choose the narrowest effective agent, use the correct dose and route, and switch oral once the patient is improving. Always document the reasoning behind a decision, including when no antibiotic is prescribed.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Antimicrobial stewardship uses the right drug, dose and route for the shortest effective course. Sore throat, mild cough and coryza are usually viral, so offer self care or a delayed prescription instead of immediate antibiotics. In hospital, culture before the first dose unless delay would harm a septic patient. Review later to narrow, stop or switch to oral. Core members are an antimicrobial pharmacist and a medical microbiologist.",
+   "say": "High-yield for the exam: Antimicrobial stewardship uses the right drug, dose and route for the shortest effective course. Sore throat, mild cough and coryza are usually viral, so offer self care or a delayed prescription instead of immediate antibiotics. In hospital, culture before the first dose unless delay would harm a septic patient. Review later to narrow, stop or switch to oral. Core members are an antimicrobial pharmacist and a medical microbiologist.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Core aim",
+      "Right drug, dose, route, duration"
+     ],
+     [
+      "Viral illness",
+      "Avoid immediate antibiotics"
+     ],
+     [
+      "Instead offer",
+      "Self care or delayed prescription"
+     ],
+     [
+      "Hospital sequence",
+      "Cultures before the first dose"
+     ],
+     [
+      "Do not delay",
+      "Antibiotics if septic now"
+     ],
+     [
+      "Result review",
+      "Narrow, stop, or oral switch"
+     ],
+     [
+      "Core members",
+      "Pharmacist and microbiologist"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [],

@@ -1,6 +1,7 @@
 {
   "id": "latent_tuberculosis",
   "name": "Latent tuberculosis infection",
+  "hyTerms": ["Mycobacterium tuberculosis","cell-mediated immune response","granulomas","memory T-cell response","LTBI","reactivation into active tuberculosis","tuberculin skin test","interferon-gamma release assays","organ transplantation","anti-TNF therapy","silicosis","TB preventive treatment","NTEP","household contacts of pulmonary TB","End TB strategy","monotherapy of active disease","chest radiography","BCG vaccination","Non-tuberculous mycobacterial sensitisation","Old healed tuberculosis","rifampicin","rifapentine","isoniazid monotherapy","drug-induced hepatotoxicity","multidrug treatment","Sputum evaluation","HIV testing","dormant bacilli"],
   "aliases": [
     "LTBI",
     "latent TB",
@@ -57,11 +58,12 @@
     ],
     "references": [
       "Harrison's Principles of Internal Medicine, 22e",
-      "WHO/NTEP guidelines"
+      "WHO/NTEP guidelines",
+      "WHO consolidated guidelines on tuberculosis, Module 1: prevention, TB preventive treatment, 2nd edition (2024): 6H, 9H, 3HP, 1HP, 3HR, 4R and 6Lfx"
     ],
     "crossLinks": [],
     "management": [
-      "Give TB preventive treatment using a rifamycin-based short-course regimen (rifampicin or rifapentine with isoniazid) or isoniazid monotherapy to reduce progression to active disease",
+      "Give TB preventive treatment using a rifamycin-based short-course regimen (3 months of weekly rifapentine with isoniazid, 1 month of daily rifapentine with isoniazid, 3 months of daily rifampicin with isoniazid, or 4 months of daily rifampicin) or 6 to 9 months of isoniazid, and 6 months of levofloxacin for contacts of MDR or rifampicin-resistant TB to reduce progression to active disease",
       "Exclude active tuberculosis by symptom screening and chest radiography before starting preventive treatment",
       "Test for and treat HIV, and assess other reactivation risks such as anti-TNF therapy, transplantation, silicosis, and diabetes that heighten the need for preventive treatment",
       "Monitor adherence and watch for drug-induced hepatotoxicity during the treatment course, with liver-function checks in those at risk",
@@ -99,7 +101,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: Give TB preventive treatment using a rifamycin-based short-course regimen (rifampicin or rifapentine with isoniazid) or isoniazid monotherapy to reduce progression to active disease"
+          "action": "Targeted management: Give TB preventive treatment using a rifamycin-based short-course regimen (3 months of weekly rifapentine with isoniazid, 1 month of daily rifapentine with isoniazid, 3 months of daily rifampicin with isoniazid, or 4 months of daily rifampicin) or 6 to 9 months of isoniazid, and 6 months of levofloxacin for contacts of MDR or rifampicin-resistant TB to reduce progression to active disease"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -107,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of latent tuberculosis infection."
+    },
+    {
+      "id": "latent_tuberculosis-latent-tuberculosis-infection-ltbi-tpt-total-management-who-2024-ntep-india-cdc",
+      "title": "Latent Tuberculosis Infection (LTBI / TPT) Total Management (WHO 2024 / NTEP India / CDC)",
+      "page": "/kb/pathways/latent-tuberculosis-infection-ltbi-tpt-total-management-who-2024-ntep-india-cdc.html"
     }
   ],
   "tables": [
@@ -136,7 +143,7 @@
         ],
         [
           "Management Strategy",
-          "Give TB preventive treatment using a rifamycin-based short-course regimen (rifampicin or rifapentine with isoniazid) or isoniazid",
+          "Short rifamycin-based TB preventive treatment, or isoniazid; levofloxacin for MDR contacts",
           "Core treatment modality"
         ],
         [
@@ -154,16 +161,6 @@
       "id": "c1",
       "label": "Harrison's Principles of Internal Medicine / WHO / India NTEP",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 165-1",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 165-5",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -283,7 +280,7 @@
           "parameter": "Rifamycin-based short-course regimen",
           "cells": [
             {
-              "text": "Rifampicin or rifapentine with isoniazid; or isoniazid monotherapy"
+              "text": "3HP, 1HP, 3HR or 4R; or 6 to 9 months isoniazid; 6 months levofloxacin for MDR-TB contacts"
             }
           ],
           "cite": "c1"
@@ -462,7 +459,7 @@
           "cite": "c2"
         }
       ],
-      "footnote": "HIV, silicosis, renal failure, diabetes, IV drug use, immunosuppressive treatment, gastrectomy, jejunoileal bypass and transplantation are grouped under comorbidity in the source. Footnote (a) on the risk measure is not legible."
+      "footnote": "HIV, silicosis, renal failure, diabetes, IV drug use, immunosuppressive treatment, gastrectomy, jejunoileal bypass and transplantation are grouped under comorbidity in the reference. Footnote (a) on the risk measure is not legible."
     },
     {
       "id": "latent_tuberculosis-diagnostic-3",
@@ -678,10 +675,10 @@
     {
       "id": "latent-tuberculosis-fig1",
       "type": "image",
-      "title": "Latent TB: Reactivation Risk",
+      "title": "Tuberculosis infection progression diagram",
       "src": "v1/kb/media/latent-tuberculosis-fig1.webp",
-      "alt": "A conceptual diagram showing the progression from M. tuberculosis exposure to latent TB infection, and then to active TB via reactivation. Risk factors like HIV and immunosuppression are shown increasing reactivation risk. Diagnostic tests and preventive treatment are also indicated.",
-      "caption": "Diagram illustrating latent TB infection, its risk of reactivation, and influencing factors. Image: Wenping Gong and Xueqiong Wu, CC BY 4.0, Wikimedia Commons.",
+      "alt": "Diagram showing airborne M. tuberculosis transmission, initial pulmonary alveolar infection, immune cell activation, granuloma formation with various immune cells, and progression to active TB, latent TB, or recovery.",
+      "caption": "Diagram illustrating M. tuberculosis airborne transmission, granuloma formation, and infection outcomes. Image: Wenping Gong and Xueqiong Wu, CC BY 4.0, Wikimedia Commons.",
       "ar": 0.8511
     }
   ]

@@ -3,7 +3,7 @@
  "module": "der-viral-parasitic",
  "subject": "plab-dermatology",
  "title": "Viral dermatoses and ectoparasitic infestations: herpes, scabies, molluscum",
- "minutes": 7,
+ "minutes": 5,
  "steps": [
   {
    "tx": "**Herpes zoster** results from reactivation of latent varicella-zoster virus within sensory dorsal root or cranial nerve ganglia. Patients present with dermatomal prodromal burning pain, followed by grouped erythematous vesicles in a unilateral, non-crossing dermatomal distribution. Commencing oral aciclovir or valaciclovir within seventy-two hours of rash onset accelerates healing and reduces postherpetic neuralgia.",
@@ -100,9 +100,65 @@
    }
   },
   {
+   "tx": "**Scabies infestation** follows the mite **Sarcoptes scabiei**, and the hand shows its calling cards. Linear **burrows** snake across the finger web spaces beside red papules, matching the intense nocturnal itch labelled. The inset confirms the culprit mite seen by microscopy. Suspect it when several contacts itch alike, and treat all household and sexual contacts together so reinfestation cannot recur.",
+   "say": "Follow the pale linear burrows between the fingers with their red papules. Night time itching plus these web space tracks points to scabies. The round inset confirms the mite itself. Remember to check and manage all close contacts together so the infestation does not bounce back.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/der-viral-parasitic-gen1.webp",
+    "alt": "Itchy hand with linear burrows and red papules between the fingers plus a circular inset of the mite.",
+    "caption": "Finger web burrows and papules with mite inset in scabies infestation. Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "**Management of scabies** requires five percent permethrin dermal cream applied thoroughly to the entire body from the neck down, including the scalp and face in infants and elderly individuals. The cream is left on for eight to twelve hours before washing off, and the entire application is repeated after seven days to eradicate newly hatched nymphs.",
    "say": "Apply permethrin 5% cream from neck down for eight to twelve hours, repeating after seven days. Wash bed linen at high temperatures.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Herpes zoster gives grouped vesicles in one dermatome and antivirals work best when started early. Vesicles on the nasal tip warn of eye involvement and need urgent eye review. Eczema herpeticum is an emergency needing systemic aciclovir. Scabies causes nocturnal itch and finger web burrows, and contacts must be treated together with permethrin.",
+   "say": "High-yield for the exam. Herpes zoster gives grouped vesicles in one dermatome and antivirals work best when started early. Vesicles on the nasal tip warn of eye involvement and need urgent eye review. Eczema herpeticum is an emergency needing systemic aciclovir. Scabies causes nocturnal itch and finger web burrows, and contacts must be treated together with permethrin.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Herpes zoster pattern",
+      "Unilateral grouped vesicles in one dermatome"
+     ],
+     [
+      "Zoster treatment window",
+      "Oral antiviral started within seventy two hours"
+     ],
+     [
+      "Hutchinson sign",
+      "Nasal tip vesicles warn of eye disease"
+     ],
+     [
+      "Eczema herpeticum lesions",
+      "Monomorphic punched out umbilicated vesicles"
+     ],
+     [
+      "Eczema herpeticum action",
+      "Immediate systemic aciclovir, emergency care"
+     ],
+     [
+      "Scabies hallmark",
+      "Nocturnal itch with finger web burrows"
+     ],
+     [
+      "Scabies dermoscopy",
+      "Delta wing jet sign of mite"
+     ],
+     [
+      "Scabies control",
+      "Permethrin for patient and all contacts"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [

@@ -160,7 +160,7 @@ public class WhisperPlugin extends Plugin {
         }
         lastLanguage = call.getString("language", "auto");
         lastPrompt = call.getString("initialPrompt", "");
-        engine.start(installed.path);
+        engine.start(installed.path, call.getInt("windowPad", 0));
         call.resolve(new JSObject().put("ok", true));
     }
 
@@ -193,6 +193,17 @@ public class WhisperPlugin extends Plugin {
     @PluginMethod
     public void flushTranscribe(PluginCall call) {
         engine.flushAndTranscribe(lastLanguage, lastPrompt);
+        call.resolve(new JSObject().put("ok", true));
+    }
+
+    /** Like flushTranscribe, but only up to a pause, and only when there is one. Safe to call every second. */
+    @PluginMethod
+    public void flushAtPause(PluginCall call) {
+        // Milliseconds in, 30 ms frames out. Kept sane whatever is sent: 1 s or more, and the longest piece above the shortest.
+        int lo = Math.min(PauseCut.HI - 33, Math.max(33, (call.getInt("minMs", PauseCut.LO * 30) + 29) / 30));
+        int hi = Math.min(PauseCut.HI, Math.max(lo + 33, call.getInt("maxMs", PauseCut.HI * 30) / 30));
+        int pause = Math.max(PauseCut.MIN_PAUSE, call.getInt("pauseMs", PauseCut.LONG_PAUSE * 30) / 30);
+        engine.flushAtPause(lastLanguage, lastPrompt, lo, hi, pause);
         call.resolve(new JSObject().put("ok", true));
     }
 }

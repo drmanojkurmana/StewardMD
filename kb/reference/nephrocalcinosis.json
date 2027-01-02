@@ -1,6 +1,7 @@
 {
   "id": "nephrocalcinosis",
   "name": "Nephrocalcinosis",
+  "hyTerms": ["deposition of calcium","medulla","distal renal tubular acidosis","hypocitraturia","calcium phosphate precipitation","medullary sponge kidney","hypercalcaemia","hyperoxaluria","acute cortical necrosis","dystrophic calcification","calcium salts","renal parenchyma","hyperparathyroidism","hypervitaminosis D","sarcoidosis","milk-alkali syndrome","primary hyperoxaluria","chronic glomerulonephritis","severe pyelonephritis","echogenic medullary pyramids","hyperchloraemic metabolic acidosis","inappropriately alkaline urine","alkali replacement","24-hour urine calcium","potassium citrate","pyridoxine","liver and kidney transplantation","parathyroidectomy","corticosteroids for sarcoidosis","chronic kidney disease","Superimposed stones causing obstruction","angiotensin-converting enzyme"],
   "aliases": [
     "renal calcinosis",
     "medullary nephrocalcinosis",
@@ -109,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of nephrocalcinosis."
+    },
+    {
+      "id": "nephrocalcinosis-nephrocalcinosis-total-management-kdigo-aua-erknet-inherited-tubulopathies",
+      "title": "Nephrocalcinosis Total Management (KDIGO / AUA / ERKNet Inherited Tubulopathies)",
+      "page": "/kb/pathways/nephrocalcinosis-total-management-kdigo-aua-erknet-inherited-tubulopathies.html"
     }
   ],
   "tables": [
@@ -449,6 +455,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "nephrocalcinosis-fig1",
+      "type": "image",
+      "title": "Bilateral Medullary Nephrocalcinosis",
+      "src": "v1/kb/media/nephrocalcinosis-fig1.webp",
+      "alt": "Abdominal radiograph showing dense calcifications in renal pyramids of both right and left kidneys.",
+      "caption": "Abdominal radiograph showing bilateral medullary calcifications. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

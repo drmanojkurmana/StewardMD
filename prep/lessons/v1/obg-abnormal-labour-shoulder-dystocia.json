@@ -1,0 +1,255 @@
+{
+ "v": 1,
+ "module": "obg-abnormal-labour",
+ "subject": "obstetrics-gynaecology",
+ "title": "Shoulder Dystocia, McRoberts and Prolonged Labour",
+ "minutes": 6,
+ "gen": "AI",
+ "quiz": [],
+ "steps": [
+  {
+   "tx": "Impaction of the anterior shoulder behind the pubic symphysis after head delivery is **shoulder dystocia**. The head retracts against the perineum in the turtle sign. It is unpredictable in most cases, so drills matter more than prediction. It complicates under one percent of vaginal births, and half occur in babies under 4 kilograms.",
+   "say": "Shoulder dystocia impacts the anterior shoulder and drills matter more than prediction.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/kb/media/shoulder-dystocia-fig1.webp",
+    "alt": "Shoulder dystocia management.",
+    "caption": "Shoulder dystocia. [Credit: StewardMD]",
+    "ar": 1.5
+   }
+  },
+  {
+   "tx": "Hyperflexing the mothers thighs onto her abdomen, flattening the sacrum, is the **McRoberts manoeuvre**. Combined with suprapubic pressure it frees half to two thirds of cases. It is always the first manoeuvre, with help summoned simultaneously. Suprapubic pressure is applied downward and lateral, never fundal pressure, which wedges the shoulder tighter.",
+   "say": "McRoberts hyperflexes thighs and frees most shoulder dystocia with suprapubic pressure.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "n0",
+      "label": "Help summoned"
+     },
+     {
+      "id": "n1",
+      "label": "McRoberts position"
+     },
+     {
+      "id": "n2",
+      "label": "Suprapubic pressure"
+     },
+     {
+      "id": "n3",
+      "label": "Most release here"
+     }
+    ],
+    "edges": [
+     [
+      "n0",
+      "n1"
+     ],
+     [
+      "n1",
+      "n2"
+     ],
+     [
+      "n2",
+      "n3"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Internal rotational manoeuvres and delivery of the posterior arm follow failed McRoberts in the **HELPERR sequence**. Help, evaluate episiotomy, legs, pressure, enter, extract, roll organises the drill. Each step has thirty seconds before moving on. Thirty seconds per manoeuvre keeps the drill moving; most babies deliver within five minutes of the head.",
+   "say": "The HELPERR sequence organises shoulder dystocia steps after McRoberts fails.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Letter",
+     "Step"
+    ],
+    "rows": [
+     [
+      "H",
+      "Help"
+     ],
+     [
+      "E",
+      "Evaluate episiotomy"
+     ],
+     [
+      "L",
+      "Legs McRoberts"
+     ],
+     [
+      "P",
+      "Pressure suprapubic"
+     ],
+     [
+      "E",
+      "Enter internal"
+     ],
+     [
+      "R",
+      "Remove posterior arm"
+     ],
+     [
+      "R",
+      "Roll over"
+     ]
+    ]
+   }
+  },
+  {
+    "tx": "If McRoberts fails, the drill moves to internal rotation or delivery of the posterior arm. **Erb-Duchenne palsy** from C5 and C6 leaves the waiter tip: shoulder adducted, elbow extended, forearm pronated, wrist flexed. Each HELPERR step is given about thirty seconds. The majority of babies are free within five minutes after the head is born. The posture is the stretch injury that can follow that obstruction.",
+    "say": "If McRoberts fails, the drill moves to internal rotation or delivery of the posterior arm. Erb-Duchenne palsy from C5 and C6 leaves the waiter tip: shoulder adducted, elbow extended, forearm pronated, wrist flexed. Each HELPERR step is given about thirty seconds. The majority of babies are free within five minutes after the head is born. The posture is the stretch injury that can follow that obstruction.",
+    "vis": {
+      "kind": "image",
+      "src": "v1/lessons/media/need-m562-obg-abnormal-labour-shoulder-dystocia.webp",
+      "alt": "Neonate with the waiter-tip arm posture of Erb-Duchenne palsy after shoulder dystocia",
+      "caption": "A newborn shows the waiter-tip posture, with the shoulder adducted, the elbow extended, the forearm pronated, and the wrist flexed. Illustration: StewardMD original.",
+      "ar": 1.3393
+    }
+  },
+  {
+   "tx": "The nerve injury feared after shoulder dystocia is written on the newborn arm. A **brachial plexus injury** leaves the arm limp in a waiter tip posture when upper roots are stretched, and most such lesions recover over weeks to months. Documenting which movements are absent, and whether a Horner sign is present, grades severity from the first day. Early physiotherapy referral protects joints while everyone waits honestly for recovery.",
+   "say": "Upper brachial plexus injury leaves a limp waiter tip arm after shoulder dystocia. Most recover, and early physiotherapy protects the joints meanwhile.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/need-m614-obg-abnormal-labour-shoulder-dystocia.webp",
+    "alt": "Image of a newborn brachial plexus injury with the arm held in waiter tip posture.",
+    "caption": "A newborn arm hangs in the waiter tip posture after brachial plexus stretch injury. Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
+   "tx": "Brachial plexus stretch injury, usually Erb palsy, is the feared fetal complication, termed **plexus injury**. Most recover within months, a minority persist. Documentation of manoeuvres and timings protects baby follow up and staff equally. Erb palsy affects C5 and C6, giving the waiter tip arm posture most parents first notice.",
+   "say": "Plexus injury stretches the brachial plexus and most Erb palsies recover in months.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/kb/media/gestational-diabetes-mellitus-fig1.webp",
+    "alt": "Macrosomia predisposing to dystocia.",
+    "caption": "Dystocia risk. [Credit: StewardMD]",
+    "ar": 1.5
+   }
+  },
+  {
+   "tx": "Last resort measures include cleidotomy, symphysiotomy and the Zavanelli manoeuvre under **salvage procedures**. Symphysiotomy retains a real role where caesarean is unavailable or unsafe. These are rehearsed conceptually even where rarely used. Zavanelli replaces the head under anaesthesia and delivers by caesarean, reported in small series with good outcomes when quick.",
+   "say": "Salvage procedures include symphysiotomy, which retains a role where caesarean is unsafe.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Standard sequence",
+     "points": [
+      "McRoberts and pressure",
+      "Internal manoeuvres",
+      "Posterior arm"
+     ]
+    },
+    "right": {
+     "title": "Salvage",
+     "points": [
+      "Cleidotomy",
+      "Symphysiotomy",
+      "Zavanelli"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Labour exceeding expected duration by stage defines **prolonged labour** variably. First stage prolongation splits into latent and active problems with different responses. Second stage limits differ for first and subsequent births and epidural use. Active first stage slower than one centimetre per two hours after 6 centimetres is the modern arrest definition many units use.",
+   "say": "Prolonged labour definitions split latent and active problems with different responses.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Stage",
+     "Prolonged beyond"
+    ],
+    "rows": [
+     [
+      "Active first",
+      "Partograph action line"
+     ],
+     [
+      "Second, first baby",
+      "About 2 to 3 hours"
+     ],
+     [
+      "Second, multipara",
+      "About 1 to 2 hours"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Delivery of the shoulders is not the end of the emergency. The vagina and cervix are inspected for tears, and the uterus is checked for bleeding that a manoeuvre can leave behind. The neonatologist examines the baby for a brachial plexus palsy and a broken clavicle before anyone tells the parents the child is unharmed. **Shoulder dystocia** documentation the same day names McRoberts, suprapubic pressure or an internal rotation, in the order they were used, and the parents hear that sequence in plain words.",
+   "say": "After shoulder dystocia the birth canal is inspected, the baby is examined for plexus injury and clavicle fracture, and the parents are told which manoeuvres were used. The note is written the same day.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/need-m563-obg-abnormal-labour-shoulder-dystocia.webp",
+    "alt": "Flowchart of care after shoulder dystocia: inspection of the birth canal, examination of the baby, and a talk with the parents.",
+    "caption": "After the shoulders deliver, the path inspects the mother for injury, has the baby examined, and sets a debrief with the parents. Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
+   "tx": "Inadequate contractions are the commonest correctable cause of slow labour, treated by **oxytocin augmentation**. Amniotomy precedes it and progress is reassessed in four hours. Hyperstimulation is watched for with continuous monitoring. Four to five strong contractions in ten minutes is the target; more is hyperstimulation and the infusion is halved or stopped.",
+   "say": "Oxytocin augmentation corrects inadequate contractions after amniotomy with four hour review.",
+   "vis": {
+    "kind": "image",
+    "src": "clinix/media/practicals/obg-drug-oxytocin.webp",
+    "alt": "Oxytocin augmentation.",
+    "caption": "Oxytocin. [Credit: StewardMD]",
+    "ar": 1.5
+   }
+  },
+  {
+   "tx": "The three Ps framework sorts slow labour into powers, passenger and passage causes, taught as **powers passenger passage**. Each demands different correction, from oxytocin to rotation to caesarean. Systematic sorting prevents reflex caesareans for fixable powers problems. A deflexed head is a passenger problem that oxytocin cannot fix, which is why examination precedes augmentation.",
+   "say": "Powers, passenger and passage sorting prevents reflex caesareans for fixable contraction problems.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "n0",
+      "label": "Powers assessed"
+     },
+     {
+      "id": "n1",
+      "label": "Passenger position checked"
+     },
+     {
+      "id": "n2",
+      "label": "Passage pelvis judged"
+     },
+     {
+      "id": "n3",
+      "label": "Correct cause treated"
+     }
+    ],
+    "edges": [
+     [
+      "n0",
+      "n1"
+     ],
+     [
+      "n1",
+      "n2"
+     ],
+     [
+      "n2",
+      "n3"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "After dystocia, debriefing parents and staff plus physiotherapy referral completes care, termed **post event care**. Shoulder dystocia recurs in about one in ten next deliveries. The next birth plan is documented before discharge. Recurrence risk of about 10 percent earns a consultant led plan, often offering elective caesarean.",
+   "say": "Post event care debriefs dystocia and documents the next birth plan before discharge.",
+   "vis": {
+    "kind": "image",
+    "src": "clinix/media/skills/skill-exam-obg-labour_abdomen.webp",
+    "alt": "Shoulder dystocia debrief context.",
+    "caption": "Dystocia care. [Credit: StewardMD]",
+    "ar": 1.5
+   }
+  }
+ ]
+}

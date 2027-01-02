@@ -1,6 +1,7 @@
 {
   "id": "drug_induced_pemphigus",
   "name": "Drug-induced pemphigus",
+  "hyTerms": ["acantholysis","desmoglein 1","desmoglein 3","penicillamine","captopril","flaccid bullae","flaccid blisters","Nikolsky sign","intraepidermal acantholysis","direct immunofluorescence","intercellular IgG","Indirect immunofluorescence","pemphigus foliaceus-like pattern","paraneoplastic pemphigus","Bullous pemphigoid","Linear IgA bullous dermatosis","Stevens-Johnson syndrome","toxic epidermal necrolysis","azathioprine","mycophenolate mofetil","rituximab","systemic corticosteroids","keratinocytes","desmosomal proteins","Thiol-containing drugs"],
   "aliases": [
     "drug-triggered pemphigus",
     "penicillamine-induced pemphigus",
@@ -108,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of drug-induced pemphigus."
+    },
+    {
+      "id": "drug_induced_pemphigus-drug-induced-pemphigus-total-management-eadv-bad-iadvl",
+      "title": "Drug-Induced Pemphigus Total Management (EADV / BAD / IADVL)",
+      "page": "/kb/pathways/drug-induced-pemphigus-total-management-eadv-bad-iadvl.html"
     }
   ],
   "tables": [
@@ -155,11 +161,6 @@
       "id": "c1",
       "label": "Rook's Textbook of Dermatology / Harrison's Principles of Internal Medicine",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 54-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -641,6 +642,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "drug-induced-pemphigus-fig1",
+      "type": "image",
+      "title": "Drug Induced Pemphigus",
+      "src": "v1/kb/media/drug-induced-pemphigus-fig1.webp",
+      "alt": "Back covered in blisters and erosions with histology and immunofluorescence insets.",
+      "caption": "Clinical photo of pemphigus blisters with histology and DIF insets. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

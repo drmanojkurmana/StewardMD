@@ -30,7 +30,7 @@ test("the KB disease id is captured in send(), BEFORE the on-device engine strip
 });
 
 test("the chip renders only when a REAL KB page exists behind it", () => {
-  const i = HOME.indexOf('data-kb-more="');
+  const i = HOME.indexOf('class="maik-kbmore" data-kb-more="');   // the KB card, not an "Or did you mean" chip
   assert.ok(i > 0, "the chip exists");
   const block = HOME.slice(Math.max(0, i - 900), i + 400);
   assert.match(block, /if \(_kbOk\)/, "guarded on an openable page, not merely on having an id");

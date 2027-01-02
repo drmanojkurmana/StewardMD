@@ -1,6 +1,7 @@
 {
   "id": "cysticercosis",
   "name": "Cysticercosis",
+  "hyTerms": ["Taenia solium eggs","oncospheres","cysticerci","Faecal-oral spread","tapeworm carrier","undercooked pork","painless nodules","Ocular cysticercosis","neurocysticercosis","New-onset seizures","raised intracranial pressure","hydrocephalus","cerebrospinal fluid diversion","albendazole","praziquantel","corticosteroids","antiepileptic drugs","niclosamide","EITB","CT or MRI","Ophthalmological examination","Stool examination for Taenia eggs","Tuberculoma","hydatid disease"],
   "aliases": [
     "Taenia solium larval infection",
     "tissue cysticercosis",
@@ -111,6 +112,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of cysticercosis."
+    },
+    {
+      "id": "cysticercosis-neurocysticercosis-taenia-solium-total-management-idsa-astmh-who-icmr",
+      "title": "Neurocysticercosis (Taenia solium) Total Management (IDSA / ASTMH / WHO / ICMR)",
+      "page": "/kb/pathways/neurocysticercosis-taenia-solium-total-management-idsa-astmh-who-icmr.html"
     }
   ],
   "tables": [
@@ -158,16 +164,6 @@
       "id": "c1",
       "label": "Harrison's Principles of Internal Medicine / WHO / India national programmes",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 189-13",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 220-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -450,7 +446,7 @@
           "cite": "c3"
         }
       ],
-      "footnote": "Footnote a of the source table is not shown on the page."
+      "footnote": "Footnote a of the reference table is not shown on the page."
     }
   ],
   "flowcharts": [
@@ -583,6 +579,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "cysticercosis-fig1",
+      "type": "image",
+      "title": "Taenia solium Life Cycle",
+      "src": "v1/kb/media/cysticercosis-fig1.webp",
+      "alt": "A diagram illustrating the Taenia solium life cycle, detailing human infection with cysticercosis from egg ingestion and common cyst locations.",
+      "caption": "Taenia solium life cycle showing human cysticercosis from egg ingestion. Image: Unknown, CC0/PD, Wikimedia Commons.",
+      "ar": 1.3133
     }
   ]
 }

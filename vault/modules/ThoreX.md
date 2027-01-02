@@ -15,3 +15,5 @@ Chest X-ray support. "Explain & correlate" server proxy.
 `thorex/llm` is a **text** endpoint called once **per kind** — capping it at 10/day would break a single X-ray's multi-part explanation. The X-ray **upload cap** belongs at the IMAGE-analysis entry (on-device, like [[KardiQ X]]). `AI_MODULES.thorex` + `AI_LIMIT_THOREX` are ready for whenever that's wired — see [[Roadmap]].
 
 Deps: [[Infra]] (Groq) · [[AI Control Center]].
+
+- **Home close (2026-12-16):** the landing close X sits top right after the gear (CSS `order` on `[data-act="tx-close"]`).

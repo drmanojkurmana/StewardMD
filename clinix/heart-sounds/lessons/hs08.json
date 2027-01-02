@@ -1,0 +1,599 @@
+{
+ "id": "hs08",
+ "code": "HS08",
+ "title": "Third Heart Sound (S3)",
+ "short": "S3",
+ "name": "Third heart sound",
+ "category": "Extra heart sound",
+ "timing": "Early diastole, shortly after S2",
+ "pitch": "Low-pitched",
+ "character": "Faint; creates a gallop (triple rhythm)",
+ "best_site": "Cardiac apex",
+ "position": "Left lateral",
+ "stethoscope": "Bell, held lightly",
+ "radiates_to": "Localised at the apex",
+ "maneuvers": [
+  "Mild exercise (a few sit-ups) increases loudness"
+ ],
+ "causes": [],
+ "compare_with": null,
+ "key_points": [
+  "Extra sound in early diastole, shortly after S2; low-pitched, bell at apex, left lateral.",
+  "Can be normal under age 40; over 40, suspect left ventricular failure.",
+  "Often decreased ejection fraction: may be the earliest clue to heart failure.",
+  "Also in volume overload (MR, VSD), where it need not mean ventricular failure.",
+  "Mnemonic: Kentucky, S2-S3 interval matches the last two syllables.",
+  "S1+S2+S3 triple rhythm = ventricular gallop."
+ ],
+ "key_points_easy": [
+  "S3: extra sound shortly after S2. Think Kentucky.",
+  "Under 40 can be normal. Over 40: suspect heart failure.",
+  "Bell at apex, left side.",
+  "S1-S2-S3 gallop = ventricular gallop."
+ ],
+ "listen_for": "An extra low thud shortly after S2: Ken-tuck-y rhythm.",
+ "steps": [
+  {
+   "id": "s01",
+   "type": "text",
+   "title": "What it is",
+   "repeat": false,
+   "body": "Third heart sound. The third heart sound is an extra heart sound that occurs in early diastole shortly after the second heart sound. This sound may occur as a normal physiologic variant in children or adults under the age of 40. It is a low-pitched sound that requires the use of the bell of the stethoscope held lightly at the cardiac apex with the patient in the left lateral position.",
+   "body_easy": "The third heart sound is also called S3. It is an extra heart sound. It comes in early diastole, shortly after the second heart sound (S2). Diastole is when the heart relaxes and fills. In children and adults under 40, S3 can be normal. S3 is low-pitched and soft. Use the bell of the stethoscope. Hold it lightly on the apex (tip of the heart). Ask the patient to lie on the left side (left lateral position).",
+   "sentences": [
+    "Third heart sound.",
+    "The third heart sound is an extra heart sound that occurs in early diastole shortly after the second heart sound.",
+    "This sound may occur as a normal physiologic variant in children or adults under the age of 40.",
+    "It is a low-pitched sound that requires the use of the bell of the stethoscope held lightly at the cardiac apex with the patient in the left lateral position."
+   ],
+   "sentences_easy": [
+    "The third heart sound is also called S3.",
+    "It is an extra heart sound.",
+    "It comes in early diastole, shortly after the second heart sound (S2).",
+    "Diastole is when the heart relaxes and fills.",
+    "In children and adults under 40, S3 can be normal.",
+    "S3 is low-pitched and soft.",
+    "Use the bell of the stethoscope.",
+    "Hold it lightly on the apex (tip of the heart).",
+    "Ask the patient to lie on the left side (left lateral position)."
+   ]
+  },
+  {
+   "id": "s02",
+   "type": "audio",
+   "title": "Listen",
+   "repeat": false,
+   "cue": "Listen to a third heart sound. I will begin with three normal beats and then add the third heart sound.",
+   "cue_easy": "Now listen to the third heart sound. First, 3 normal beats. Then the third heart sound starts. Notice the extra sound.",
+   "listen_for": "An extra low thud shortly after S2: Ken-tuck-y rhythm.",
+   "listen_for_easy": "An extra low thud shortly after S2: Ken-tuck-y rhythm.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs08/step_02_hs08_clip_01.mp4",
+    "dur": 18.94,
+    "peaks": "00000000000000000000000000017lxzn775324221111000000000012crqb6441110000000000010000000000000015hvzta75333221111000000000012crqb644111000000000000000000000000003dszsc64333212111000000000012crqb64421100000000000000000000000013dtzsc65344212111000000000012evvd76521127d711110000000000000000013dtzsc74334211111000000000012evvd75521148d71111010000000000000013dtzsc65333212111000000000012evvf76521116d71111010000000000000002alxzl645432221110000000000017qvn77521116db311111000000000000000017lxzl665334221111000000000012fvvc75411159d411111000000000000000017lxzl674344221111000000000014qvp87531116ad41111100000000000000017lxzm774424221111000000000012evvd75411149d51111100000000000000000000013dtzsc65333212111000000000012evvd75521138d711110000000000000000015gtzsb64334221111000000000012evvd75421149d61111110000000000000013dtztc75333212111000000000012evvd76421137d71111010000000000000002cpxzk645332221110000000000117qvn76521116d8211110000000000000000017lxzl575333221111000000000013nvsa75411169d411111000000000000000017lxzl775333221111000000000016qvn77521116dd31111100000000000000017lxzl565333221111000000000013lvtb75411168d41111100000000000000000013dtztc75333212111000000000012evvd76421138d71111000000000000000016kxzr875433221111000000000012evvd75511149d51111000000000000000013dtzsc65333222111000000000012evvd75521148d71111110000000000000002dqyzj655342221110000000000117qvn76521116d721111100000000000000018lxzl765332211111000000000017qvn77521116dc31111000000000000000016kxzq865334221111000000000012evvd75511149d5111100000000000",
+    "markers": [
+     {
+      "at": 2.95,
+      "label": "Extra sound starts about here",
+      "approx": true
+     }
+    ],
+    "credit": "own",
+    "looped": false
+   }
+  },
+  {
+   "id": "s03",
+   "type": "text",
+   "title": "Over 40: think heart failure",
+   "repeat": false,
+   "body": "When a third heart sound occurs in patients over the age of 40, left ventricular failure should be suspected. Patients with an audible third heart sound usually have a decreased ejection fraction. In fact, a third heart sound may be the earliest clue to heart failure. This sound occurs in patients with dilated cardiomyopathy, end-stage ischemic heart disease, and valvular heart disease.",
+   "body_easy": "Age matters here. If a patient over 40 has an S3, suspect left ventricular failure. This means the left ventricle is weak and cannot pump well. These patients usually have a decreased ejection fraction. Ejection fraction is the percentage of blood the ventricle pushes out with each beat. S3 may be the earliest clue to heart failure. You may hear it before other signs appear. Causes include dilated cardiomyopathy (a weak, enlarged heart), end-stage ischemic heart disease, and valvular heart disease (valve problems).",
+   "sentences": [
+    "When a third heart sound occurs in patients over the age of 40, left ventricular failure should be suspected.",
+    "Patients with an audible third heart sound usually have a decreased ejection fraction.",
+    "In fact, a third heart sound may be the earliest clue to heart failure.",
+    "This sound occurs in patients with dilated cardiomyopathy, end-stage ischemic heart disease, and valvular heart disease."
+   ],
+   "sentences_easy": [
+    "Age matters here.",
+    "If a patient over 40 has an S3, suspect left ventricular failure.",
+    "This means the left ventricle is weak and cannot pump well.",
+    "These patients usually have a decreased ejection fraction.",
+    "Ejection fraction is the percentage of blood the ventricle pushes out with each beat.",
+    "S3 may be the earliest clue to heart failure.",
+    "You may hear it before other signs appear.",
+    "Causes include dilated cardiomyopathy (a weak, enlarged heart), end-stage ischemic heart disease, and valvular heart disease (valve problems)."
+   ]
+  },
+  {
+   "id": "s04",
+   "type": "audio",
+   "title": "Listen",
+   "repeat": false,
+   "cue": "An extra low thud shortly after S2: Ken-tuck-y rhythm.",
+   "cue_easy": "An extra low thud shortly after S2: Ken-tuck-y rhythm.",
+   "listen_for": "An extra low thud shortly after S2: Ken-tuck-y rhythm.",
+   "listen_for_easy": "An extra low thud shortly after S2: Ken-tuck-y rhythm.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs08/step_04_hs08_clip_02.mp4",
+    "dur": 19.48,
+    "peaks": "0112212433531000000000000000000000000000000016iwzsa65333221111000000000012crqb6441110000000000010000000000000013dtztc65333222111100000000012crqb644211000000000000000000000000003dtzsc75333212111000000000012crqb65421100000000000000000000000013dtzsc65334212111000000000012euvk76521116d711110100000000000000013dtzsc65334211111000000000012evvd76521127d71111010000000000000013dtzsc75333222111000000000012dtvl76521116d811110000000000000000017lxzl765333221111000000000017qvn77521116dd311111000000000000000016kwzr975434221111000000000012evvd75511149d511111000000000000000017lxzl575334221111000000000012jvub75411169d41111100000000000000016jwzsa75333211111000000000012evvd75521149d51111000000000000000000000013dtzsc75343212111000000000012evvd76521127d711110100000000000000013dtztc75334222111000000000012evvd75521148d71111010000000000000013dtztc65333212111000000000012evvg76521116d71111000000000000000001alxzl655332221111000000000017qvn77521116dc321110000000000000000017lxzl775423221111000000000012evvc75511159d511110000000000000000017lxzl665333221111000000000014qvp87541116ad41111100000000000000017lxzn765323211111000000000012evvd75511149d51111000000000000000000013dsztc75333212111000000000012evvf76421116d71111010000000000000015guztb75333221111000000000012evvd75521149d61111110000000000000013dtzsc65333212111000000000012evvd76521138d71111000000000000000002blxzl745332221111000000000117qvn76521116db31111100000000000000017lxzl665343221111000000000016qvn77531106dd31111100000000000000015guztb75333211111000000000012evvd75521149d611111000000000000000000000000000000000000",
+    "markers": [],
+    "credit": "own",
+    "looped": false
+   }
+  },
+  {
+   "id": "s05",
+   "type": "text",
+   "title": "Volume overload and Kentucky",
+   "repeat": false,
+   "body": "A third heart sound can also occur in volume overload states, such as mitral regurgitation or ventricular septal defect. In this instance, the third heart sound does not necessarily signify ventricular failure. A popular mnemonic device to recall the timing of the third heart sound is the word Kentucky. The timing interval between the second and third syllable of Kentucky mimics the timing interval between the second and the third heart sound.",
+   "body_easy": "S3 can also happen when there is too much fluid volume in the circulation. Examples are mitral regurgitation and ventricular septal defect (a hole between the two ventricles). In these cases, S3 does not always mean the ventricle has failed. To remember the timing, say the word Kentucky. The gap between -tuck- and -y is like the gap between S2 and S3. Ken-tuck-y = S1-S2-S3.",
+   "sentences": [
+    "A third heart sound can also occur in volume overload states, such as mitral regurgitation or ventricular septal defect.",
+    "In this instance, the third heart sound does not necessarily signify ventricular failure.",
+    "A popular mnemonic device to recall the timing of the third heart sound is the word Kentucky.",
+    "The timing interval between the second and third syllable of Kentucky mimics the timing interval between the second and the third heart sound."
+   ],
+   "sentences_easy": [
+    "S3 can also happen when there is too much fluid volume in the circulation.",
+    "Examples are mitral regurgitation and ventricular septal defect (a hole between the two ventricles).",
+    "In these cases, S3 does not always mean the ventricle has failed.",
+    "To remember the timing, say the word Kentucky.",
+    "The gap between -tuck- and -y is like the gap between S2 and S3.",
+    "Ken-tuck-y = S1-S2-S3."
+   ]
+  },
+  {
+   "id": "s06",
+   "type": "audio",
+   "title": "Listen",
+   "repeat": false,
+   "cue": "An extra low thud shortly after S2: Ken-tuck-y rhythm.",
+   "cue_easy": "An extra low thud shortly after S2: Ken-tuck-y rhythm.",
+   "listen_for": "An extra low thud shortly after S2: Ken-tuck-y rhythm.",
+   "listen_for_easy": "An extra low thud shortly after S2: Ken-tuck-y rhythm.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs08/step_06_hs08_clip_03.mp4",
+    "dur": 19.3,
+    "peaks": "00000000000000000000000000000016jwzs975334221111000000000012crqb6441110000000000010000000000000013dtzsc75333222111000000000012crqb644111000000000000000000000000003dtzsc75333212111000000000012crqb65421100000000000000000000000013dtztc74333222111000000000012euvj76521116d711110100000000000000013dtzsc75334212111000000000012evvd76421137d71111010000000000000013dtztc75334222111000000000012dtvl76521116d711110100000000000000017lxzl765333221111000000000017qvn77521116dd311111000000000000000016kxzr965333221111000000000012evvd75411149d511111000000000000000017lxzl575333221111000000000012kvub75411169d41111100000000000000016jwzs975333221111000000000012evvd75511149d51111100000000000000000000013dtztc74333212111000000000012evvd76521127d711110100000000000000013dszsc65333212111000000000012evvd75521148d71111010000000000000013dtzsc65343212111000000000012evvf76421116d71111000000000000000001alxzl655332221111000000000017qvn77521106db311111000000000000000017lxzl675333221111000000000012fvvc75511159d411111000000000000000017lxzl665333221111000000000014qvp87541116ad41111000000000000000017lxzn765323221111000000000012evvd75411149d51111100000000000000000013dtztc74334212111000000000012evvf76521116d71111010000000000000015guzsb65433222111000000000012evvd75521148d61111100000000000000013dtzsc65333212111000000000012evvd75521137d71111010000000000000002blxzl644332221111000000000117qvn76521116db31111100000000000000017lxzl665333221111000000000016qvn77531116dd32111100000000000000015guzsb75433221111000000000012evvd75521149d611111000000000000000000000000000000000000",
+    "markers": [],
+    "credit": "own",
+    "looped": false
+   }
+  },
+  {
+   "id": "s07",
+   "type": "text",
+   "title": "Faint: how to hear it",
+   "repeat": false,
+   "body": "The third heart sound is normally faint and is heard best at the cardiac apex with the patient in the left lateral position. This position brings the heart closer to the chest wall and thus improves the chances of hearing a faint third heart sound. The third heart sound is thought to originate in the ventricular wall. It can be increased in loudness by having the patient perform mild exercise such as a few sit-ups.",
+   "body_easy": "S3 is normally very soft. It is easy to miss. Hear it best at the apex, with the patient on the left side. This position brings the heart closer to the chest wall. A faint S3 becomes easier to hear. S3 is thought to come from the wall of the ventricle. To make it louder, ask the patient to do mild exercise, like a few sit-ups.",
+   "sentences": [
+    "The third heart sound is normally faint and is heard best at the cardiac apex with the patient in the left lateral position.",
+    "This position brings the heart closer to the chest wall and thus improves the chances of hearing a faint third heart sound.",
+    "The third heart sound is thought to originate in the ventricular wall.",
+    "It can be increased in loudness by having the patient perform mild exercise such as a few sit-ups."
+   ],
+   "sentences_easy": [
+    "S3 is normally very soft.",
+    "It is easy to miss.",
+    "Hear it best at the apex, with the patient on the left side.",
+    "This position brings the heart closer to the chest wall.",
+    "A faint S3 becomes easier to hear.",
+    "S3 is thought to come from the wall of the ventricle.",
+    "To make it louder, ask the patient to do mild exercise, like a few sit-ups."
+   ]
+  },
+  {
+   "id": "s08",
+   "type": "audio",
+   "title": "Listen",
+   "repeat": false,
+   "cue": "An extra low thud shortly after S2: Ken-tuck-y rhythm.",
+   "cue_easy": "An extra low thud shortly after S2: Ken-tuck-y rhythm.",
+   "listen_for": "An extra low thud shortly after S2: Ken-tuck-y rhythm.",
+   "listen_for_easy": "An extra low thud shortly after S2: Ken-tuck-y rhythm.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs08/step_08_hs08_clip_04.mp4",
+    "dur": 19.4,
+    "peaks": "0011354343324100000000000000000000000000000017lxzl765333221111000000000016mrk66421100000000000000000000000000017lxzl674333221111000000000013mrm7643110000000000000000000000000007lxzl665334221111000000000012erqa64411100000000000000000000000016lxzq875333221111000000000012evvd75511149d511111000000000000000017lxzl565333221111000000000013mvta75411169d41111100000000000000016kxzr975333221111000000000012evvd75511149d51111100000000000000013dtzsc75333212111000000000012evvi76421116d711110100000000000000001alxzl755332221110000000000017qvn77521116dc31111100000000000000002drzzi655332221110000000000117qvn76521116d721111100000000000000019lxzl655332221111000000000017qvn77521116dc31111000000000000000000000017lxzl675333221111000000000012hvvc75411159d411111000000000000000017lxzl675343221111000000000014qvn77531116bd41111000000000000000017lxzl675324221111000000000012evvc75411159d41111000000000000000013dtzsc75333212111000000000012evvd76421127d711110100000000000000002coxzk644332221110000000000117qvn76521116d821111100000000000000002dtzvc754342221110000000000119qvn76521116d72111100000000000000002cnxzl745332221111000000000117qvn76521116da21111100000000000000000017lxzl665333221111000000000012fvvc75411159d41111100000000000000017lxzl665333221111000000000017qvn77521116dd31111100000000000000017lxzl575333221111000000000013ovs975411168d41111100000000000000013dtzsc65343212111000000000012evvd76521137d71111010000000000000013dtzsc65343212111000000000012duvk76521116d711110000000000000000017lxzl765333221111000000000017qvn77521106dd311111000000000000000000000000000000",
+    "markers": [],
+    "credit": "own",
+    "looped": false
+   }
+  },
+  {
+   "id": "s09",
+   "type": "text",
+   "title": "Recap",
+   "repeat": false,
+   "body": "To recap, a third heart sound is a low-pitched, early diastolic sound heard best at the cardiac apex using the bell of the stethoscope with the patient in the left lateral position. Although it can be a normal finding in younger patients, in those over the age of 40, this sound usually indicates heart failure.",
+   "body_easy": "Remember: S3 = a low-pitched, early diastolic sound, shortly after S2. Hear it with the bell at the apex, patient on the left side. Under 40, it can be normal. Over 40, it usually means heart failure.",
+   "sentences": [
+    "To recap, a third heart sound is a low-pitched, early diastolic sound heard best at the cardiac apex using the bell of the stethoscope with the patient in the left lateral position.",
+    "Although it can be a normal finding in younger patients, in those over the age of 40, this sound usually indicates heart failure."
+   ],
+   "sentences_easy": [
+    "Remember: S3 = a low-pitched, early diastolic sound, shortly after S2.",
+    "Hear it with the bell at the apex, patient on the left side.",
+    "Under 40, it can be normal.",
+    "Over 40, it usually means heart failure."
+   ]
+  },
+  {
+   "id": "s10",
+   "type": "audio",
+   "title": "Listen",
+   "repeat": false,
+   "cue": "Listen once again to a patient with a third heart sound.",
+   "cue_easy": "Listen again to a third heart sound.",
+   "listen_for": "An extra low thud shortly after S2: Ken-tuck-y rhythm.",
+   "listen_for_easy": "An extra low thud shortly after S2: Ken-tuck-y rhythm.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs08/step_10_hs08_clip_05.mp4",
+    "dur": 19.23,
+    "peaks": "0000000000000000000000017lxzl675334221111000000000012frqa6441100000000000010000000000000016kwzr965333211111000000000012crqb644110000000000000000000000000004etzsb75333211111000000000012crqb64411100000000000000000000000002dqyzj755332221110000000000117qvn76521116d721111100000000000000012dtzsc75433221111000000000011brvm76521116d72111100000000000000001coxzk645342221110000000000117qvn76521116d821111100000000000000017lxzl575333211111000000000012kvub75411169d411110000000000000000013dtzsc75343212111000000000012evvd75521148d711110100000000000000015hvzsa75333221111000000000012evvd75521149d61111110000000000000013dtzsc75333212111000000000012evvd75521138d71111010000000000000000000002dtzxd754332221110000000000118qvn76521116d721111100000000000000013dszsc75333212111000000000012evvi76521116d71111010000000000000002dszyf654332221110000000000117qvn76521116d721111000000000000000017lxzl675333221111000000000014qvp87531116bd411111000000000000000014ftzsb75333222111000000000012evvd75521149d611111100000000000000016kwzq875433211111000000000012evvd75511148d51111100000000000000013etzsb75343222111000000000012evvd75521148d61111110000000000000000002dszyf754332221110000000000117qvn76521116d72111110000000000000013dsztc65333212111000000000012evvd76521127d71111010000000000000012dtzsc65333212111000000000012dtvl76521116d711110000000000000000017lxzl675333221111000000000015qvn77531116cd31111100000000000000017lxzl665333221111000000000012gvvc75411158d41111100000000000000013dtzsc65333212111000000000012evvd76521127d7111100000000000000000000000000000000000000",
+    "markers": [],
+    "credit": "own",
+    "looped": false
+   }
+  },
+  {
+   "id": "s11",
+   "type": "text",
+   "title": "Ventricular gallop",
+   "repeat": false,
+   "body": "When a third heart sound is added to a normal first and second heart sound, a triple rhythm is created. This triple rhythm is called a gallop because it mimics the sound of a horse galloping. In the case of a third heart sound, this is called a ventricular gallop.",
+   "body_easy": "Now put the sounds together: S1, then S2, then S3. Three sounds make a triple rhythm. This rhythm is called a gallop, because it sounds like a horse galloping. When the extra sound is S3, doctors call it a ventricular gallop.",
+   "sentences": [
+    "When a third heart sound is added to a normal first and second heart sound, a triple rhythm is created.",
+    "This triple rhythm is called a gallop because it mimics the sound of a horse galloping.",
+    "In the case of a third heart sound, this is called a ventricular gallop."
+   ],
+   "sentences_easy": [
+    "Now put the sounds together: S1, then S2, then S3.",
+    "Three sounds make a triple rhythm.",
+    "This rhythm is called a gallop, because it sounds like a horse galloping.",
+    "When the extra sound is S3, doctors call it a ventricular gallop."
+   ]
+  },
+  {
+   "id": "s12",
+   "type": "text",
+   "title": "More patients: same sound, different recordings",
+   "repeat": false,
+   "body": "Now listen to the same finding in other patients. Learn the sound itself, not one recording. Each clip is a different patient or recording.",
+   "body_easy": "Now listen to the same finding in other patients. Learn the sound itself, not one recording. Each clip is a different patient or recording.",
+   "sentences": [
+    "Now listen to the same finding in other patients.",
+    "Learn the sound itself, not one recording.",
+    "Each clip is a different patient or recording."
+   ],
+   "sentences_easy": [
+    "Now listen to the same finding in other patients.",
+    "Learn the sound itself, not one recording.",
+    "Each clip is a different patient or recording."
+   ]
+  },
+  {
+   "id": "s13",
+   "type": "audio",
+   "title": "More patients 1",
+   "repeat": false,
+   "cue": "S3 gallop, another patient.",
+   "cue_easy": "S3 gallop, another patient.",
+   "listen_for": "Extra sound after S2: Ken-tuck-y.",
+   "listen_for_easy": "Extra sound after S2: Ken-tuck-y.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs08/clip_06.mp4",
+    "dur": 9.48,
+    "peaks": "0012austtqke8442211111111111117nnkjiga5312ewznojhgd543211111111111111111111aurvsspib442211111111111117nnkkigc6322btzmokhgd644111111111111111111118muvrsskd541211011011111115gnikjig93315mzvokhgdb54311111111111111111113iuvrsskd5442211111111111117nnkjig92312ezvokhfgd64411111111111111111111aurvssqjc342211111111111116knkkiie7322btzmokhgd644211111111111111111118muvrsskd542211011011111113enkkjig93315ezvokhgfc64311111111111111111112duvssskd6442211111111111117nnkjig93312ezwomhggd63411111111111111111111ausvrsrkd442211111111111115gnikjif8332btzmokhgd744211011111111111111118muvrsskd542211111011111112bnnkjig93314ezvokhgfd64411111111111111111112auvvsskd8442211111111111117nnkjig94312ezzooihgd64411111111111111111111auuvrsskd442211111011111115gnikjig9332atzmokhgd951",
+    "markers": [],
+    "credit": "uw",
+    "looped": false
+   }
+  },
+  {
+   "id": "s14",
+   "type": "audio",
+   "title": "More patients 2",
+   "repeat": false,
+   "cue": "S3 example.",
+   "cue_easy": "S3 example.",
+   "listen_for": "Low early diastolic extra sound.",
+   "listen_for_easy": "Low early diastolic extra sound.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs08/clip_07.mp4",
+    "dur": 16.17,
+    "peaks": "5pqutrqjc342211111111111115gnikjif8332atzmokhgd753221111111111113euvrsskd5442211111111111117nnkjig93312ezvomhggd633221111111111118muvrsskd542211111111111113fnjkjig93325hzvokhgec53321111111111111aurvssqib442211111111111117mnkkihd7322btzmokhgd643221111111111114juvrsrkd5432111111111111118nnkjig92312ezvokhggd543211111111111119ouvrsskd541211111111111116gnikjig93327rzsokhgdb53322111111111112autvssmga4421000000000000000000000000000000atuttrqjc542211111111111115gnikjig9332atznokhgd953222111111111113auvvsske8442211111111111117nnkjig94312eyzooihgd643221111111111118muvrsskd543211111111111112bnnkjig93324ezvokhggd53321111111111111ausvrsrkc442211111111111115gnikjif8322btzmokhgd753222111111111113duvssrkd6442211111111111118nnkjig93311ezvomhggd543221111111111118muvrsskd542211111111111113fnjkjig93315gzvokhgec53322111111111111aurvssqjc44210000000000000000000000000000008luttrqjc542211111111111115gnikjig93325ozuokhgdb53322111111111111ausvssohb442211111111111117nnkkigc6322btzmojhgd643221111111111116luvrsskd5432111111111111127nnkjig92312ezvokhggd54322111111111111atuvrsskd541211111111111115gnikjig93329tzookhgd953322111111111112auuvsrkf8442211111111111118nnkjig95311eyzooihgd543221111111111118muvrsskd542211111111111112annkjig93314ezvokhggd53322111111111111autvrsskd4421000000000000000000000000000000",
+    "markers": [],
+    "credit": "simtech",
+    "looped": true
+   }
+  },
+  {
+   "id": "s15",
+   "type": "audio",
+   "title": "More patients 3",
+   "repeat": false,
+   "cue": "S3 at the apex (manikin).",
+   "cue_easy": "S3 at the apex (manikin).",
+   "listen_for": "S3 after S2 at the apex.",
+   "listen_for_easy": "S3 after S2 at the apex.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs08/clip_08.mp4",
+    "dur": 15,
+    "peaks": "037855545548bnnyh9a86578dc35537777756656446578654465754435368756gprq975535445446cjyd4336547aa8778776325624423774456754345444455345alonf63455557775dkvb44578779aa6555445775465766454565667996654667ba6jmofb6854788545dkri656669ad7db748a98985667543579ac898323425775459a8inng84776764455bgrl864456768979954555565533779bca87466332555544456fjlk978887434444ags965654678ea8885343345355644357786754465434654534elon968766656569dltc99623388hhd964354345544444546663585578543333459lkja74646665444bhp8588466777a8644229abca876466657778888666654569846lotk67555677767alpm6555cb77cdbba6499555566545784366246877634566669flnn955667525555ahqb3555649ca52432335645656444378763233344447764357flonc94244323246ciub6467867adc874565333553553444575455557874557753dnqndc7858985554ckvg8456659aaa667653445532345687777764344433324554ehpoh956444333449kvl64553358ab75456643555643344445654466545577aa9757knoka55453666455jju95667799hh85577753652476859ba752443798533566546gmnoc54445643245dkwe4454349ac84676545677534555554244443333665544454elsob73433466535bjwc69ba867abd5324554335433255665345423553687655339knrhb6655354355ckyi5633446aba75554545675434234444454345675564344577goojb3555234544chzt83445677dd4444444422333442456543334323232323336hgd",
+    "markers": [],
+    "credit": "hls",
+    "looped": false
+   }
+  },
+  {
+   "id": "s16",
+   "type": "audio",
+   "title": "More patients 4",
+   "repeat": false,
+   "cue": "Innocent murmur with S3.",
+   "cue_easy": "Innocent murmur with S3.",
+   "listen_for": "Soft systolic murmur plus S3 gallop.",
+   "listen_for_easy": "Soft systolic murmur plus S3 gallop.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs08/clip_09.mp4",
+    "dur": 14.04,
+    "peaks": "011322232221123322333458urpicdd649addded8665324321229dcc75632218ac9622221111222322221222223232233433332232422223223222333359hxvuhbc6abdfhhcaa7765233232bmjiid9a4325bda6414424311112112221221112213222222211122222211222121223247jyvrngih97cdbddaba86554222222aeff96533427bc9522112332112111111122113412221121111121111122112223132559vuqmnbc657afgdb6785453323233ddbba7753336885332433221222211222213322211211122211222222111112569trrgf9b6769bcca7665432111116dcad9565224aea53232213221211221122121122211221111211121221222337hrqrkbec867cca889885532232235cdda555522357873312112212121222322222132211122222222211123246attlqbda98bbcdca886444444311emhgeea84236ba7432221122222223232222321133221323256hxukmggd779cffedb84445333211akedea543235bb86332224422222212112221221222221122222221222233249myrzsfkgc8bdfeeeda65534234228idfba86533379a8524322212322223113222333332332232233356ivzpmcde769cecdcb98434332222eogifbb9433bdda5332323212222212122212112221222222349kwsqkejf88888bccaa75443323329haca8642334cd9522212222222121111121112211222112122112212222347ksmrocgca7888679aa64332333228c8b75543223577663211111111111111111111111111111111111125ggc543323221",
+    "markers": [],
+    "credit": "vet",
+    "looped": false
+   }
+  },
+  {
+   "id": "s17",
+   "type": "text",
+   "title": "What it is",
+   "repeat": true,
+   "body": "The third heart sound is an extra heart sound that occurs in early diastole shortly after the second heart sound. This sound may occur as a normal physiologic variant in children or adults under the age of 40. It is a low-pitched sound that requires the use of the bell of the stethoscope held lightly at the cardiac apex with the patient in the left lateral position.",
+   "body_easy": "The third heart sound is also called S3. It is an extra heart sound. It comes in early diastole, shortly after the second heart sound (S2). Diastole is when the heart relaxes and fills. In children and adults under 40, S3 can be normal. S3 is low-pitched and soft. Use the bell of the stethoscope. Hold it lightly on the apex (tip of the heart). Ask the patient to lie on the left side (left lateral position).",
+   "sentences": [
+    "The third heart sound is an extra heart sound that occurs in early diastole shortly after the second heart sound.",
+    "This sound may occur as a normal physiologic variant in children or adults under the age of 40.",
+    "It is a low-pitched sound that requires the use of the bell of the stethoscope held lightly at the cardiac apex with the patient in the left lateral position."
+   ],
+   "sentences_easy": [
+    "The third heart sound is also called S3.",
+    "It is an extra heart sound.",
+    "It comes in early diastole, shortly after the second heart sound (S2).",
+    "Diastole is when the heart relaxes and fills.",
+    "In children and adults under 40, S3 can be normal.",
+    "S3 is low-pitched and soft.",
+    "Use the bell of the stethoscope.",
+    "Hold it lightly on the apex (tip of the heart).",
+    "Ask the patient to lie on the left side (left lateral position)."
+   ]
+  },
+  {
+   "id": "s18",
+   "type": "audio",
+   "title": "Listen",
+   "repeat": true,
+   "cue": "Listen to a third heart sound. I will begin with three normal beats and then add the third heart sound.",
+   "cue_easy": "Now listen to the third heart sound. First, 3 normal beats. Then the third heart sound starts. Notice the extra sound.",
+   "listen_for": "An extra low thud shortly after S2: Ken-tuck-y rhythm.",
+   "listen_for_easy": "An extra low thud shortly after S2: Ken-tuck-y rhythm.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs08/step_13_hs08_clip_06.mp4",
+    "dur": 18.88,
+    "peaks": "00000000000000000000000000003dtztc75333212111000000000011cqrh6542110000000000001000000000000012dtzxe754432221110000000000116mrk654201000000000000000000000000001coxzk645332221110000000000116mrk654211000000000000000000000000017lxzl765332221111000000000017qvn77521106dd31111100000000000000002cnxzl745432211110000000000117qvn76521116d921111100000000000000017lxzl765333221111000000000017qvn77521106dd31111100000000000000016iwzsa65334221111000000000012evvd75521149d511111100000000000000013dszsc75333212111000000000012evvi76521116d711110100000000000000013dtzsc64333212111000000000012evvd76421138d71111010000000000000013dtztc75334212111000000000012evvj76521116d71111010000000000000000000002blxzl745442221111000000000117qvn76521116db31111100000000000000002dszzg755332221110000000000117qvn76521116d72111110000000000000001alxzl655332221111000000000017qvn77521116dc31111000000000000000017lxzo775333221111000000000012evvd75511149d411111000000000000000013dtzsc75333212111000000000012evvd76521127d711110100000000000000013dtzsc65334222111000000000012evvd75521148d71111010000000000000013dtzsc65333212111000000000012evvd76521127d71111000000000000000000001alxzl755332221111000000000017qvn77521106db3111110000000000000012dtzsc65333222111000000000011csvm76521116d71111010000000000000002dpyzk744332221110000000000117qvn76521116d821111100000000000000017lxzl765423221111000000000012evvd75411159d41111100000000000000015guzsb75334221111000000000012evvd75521149d61111110000000000000012dtzsc75333222111000000000011csvm76521116d71211000000",
+    "markers": [
+     {
+      "at": 2.95,
+      "label": "Extra sound starts about here",
+      "approx": true
+     }
+    ],
+    "credit": "own",
+    "looped": false
+   }
+  },
+  {
+   "id": "s19",
+   "type": "text",
+   "title": "Over 40: think heart failure",
+   "repeat": true,
+   "body": "When a third heart sound occurs in patients over the age of 40, left ventricular failure should be suspected. Patients with an audible third heart sound usually have a decreased ejection fraction. In fact, a third heart sound may be the earliest clue to heart failure. This sound occurs in patients with dilated cardiomyopathy, end-stage ischemic heart disease, and valvular heart disease.",
+   "body_easy": "Age matters here. If a patient over 40 has an S3, suspect left ventricular failure. This means the left ventricle is weak and cannot pump well. These patients usually have a decreased ejection fraction. Ejection fraction is the percentage of blood the ventricle pushes out with each beat. S3 may be the earliest clue to heart failure. You may hear it before other signs appear. Causes include dilated cardiomyopathy (a weak, enlarged heart), end-stage ischemic heart disease, and valvular heart disease (valve problems).",
+   "sentences": [
+    "When a third heart sound occurs in patients over the age of 40, left ventricular failure should be suspected.",
+    "Patients with an audible third heart sound usually have a decreased ejection fraction.",
+    "In fact, a third heart sound may be the earliest clue to heart failure.",
+    "This sound occurs in patients with dilated cardiomyopathy, end-stage ischemic heart disease, and valvular heart disease."
+   ],
+   "sentences_easy": [
+    "Age matters here.",
+    "If a patient over 40 has an S3, suspect left ventricular failure.",
+    "This means the left ventricle is weak and cannot pump well.",
+    "These patients usually have a decreased ejection fraction.",
+    "Ejection fraction is the percentage of blood the ventricle pushes out with each beat.",
+    "S3 may be the earliest clue to heart failure.",
+    "You may hear it before other signs appear.",
+    "Causes include dilated cardiomyopathy (a weak, enlarged heart), end-stage ischemic heart disease, and valvular heart disease (valve problems)."
+   ]
+  },
+  {
+   "id": "s20",
+   "type": "audio",
+   "title": "Listen",
+   "repeat": true,
+   "cue": "An extra low thud shortly after S2: Ken-tuck-y rhythm.",
+   "cue_easy": "An extra low thud shortly after S2: Ken-tuck-y rhythm.",
+   "listen_for": "An extra low thud shortly after S2: Ken-tuck-y rhythm.",
+   "listen_for_easy": "An extra low thud shortly after S2: Ken-tuck-y rhythm.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs08/step_15_hs08_clip_07.mp4",
+    "dur": 19.53,
+    "peaks": "01112221343351000000000000000000000000000000003dtzsc75343212111000000000012crqb6542110000000000001000000000000013dtzsc64333211111000000000011cqrg654201000000000000000000000000002dtzwd754432221110000000000117mrk65520100000000000000000000000002cnxzl745342221110000000000117qvn76521116d921111100000000000000002dszwd654342221110000000000118qvn76521116d72111110000000000000002blxzl745342221110000000000117qvn76521116da21111000000000000000017lxzl664333221111000000000012gvvc75511159d511111000000000000000013dtzsc75333212111000000000012evvd75521138d711110000000000000000014ftzsb65333222111000000000012evvd75421149d61111110000000000000013dtzsc64333212111000000000012evvd76521137d71111010000000000000000000002dszzg754332221110000000000117qvn76521116d721111000000000000000013dtztc64333222111000000000012duvl76521116d71111010000000000000002drzzi655432221110000000000117qvn76521116d721111000000000000000017lxzl675333211111000000000013ovs975411169d411111000000000000000013dtztc65333222111000000000012evvd75521148d711110100000000000000016jwzs965333221111000000000012evvd75411149d51111100000000000000013dtzsc65333222111000000000012evvd75421148d71111000000000000000000002drzzi755332221110000000000117qvn76521116d72111110000000000000013dtzsc75333212111000000000012evvd76521127d71111010000000000000012dtztc75434222111000000000011aqvn76521116d711111000000000000000017lxzl665333221111000000000013pvq87541116ad41111100000000000000017lwzn775323221111000000000012evvd75511149d51111000000000000000013dtzsc74333212111000000000012evvd76521126d711110100000000000000000000000000000000000000",
+    "markers": [],
+    "credit": "own",
+    "looped": false
+   }
+  },
+  {
+   "id": "s21",
+   "type": "text",
+   "title": "Volume overload and Kentucky",
+   "repeat": true,
+   "body": "A third heart sound can also occur in volume overload states, such as mitral regurgitation or ventricular septal defect. In this instance, the third heart sound does not necessarily signify ventricular failure. A popular mnemonic device to recall the timing of the third heart sound is the word Kentucky. The timing interval between the second and third syllable of Kentucky mimics the timing interval between the second and the third heart sound.",
+   "body_easy": "S3 can also happen when there is too much fluid volume in the circulation. Examples are mitral regurgitation and ventricular septal defect (a hole between the two ventricles). In these cases, S3 does not always mean the ventricle has failed. To remember the timing, say the word Kentucky. The gap between -tuck- and -y is like the gap between S2 and S3. Ken-tuck-y = S1-S2-S3.",
+   "sentences": [
+    "A third heart sound can also occur in volume overload states, such as mitral regurgitation or ventricular septal defect.",
+    "In this instance, the third heart sound does not necessarily signify ventricular failure.",
+    "A popular mnemonic device to recall the timing of the third heart sound is the word Kentucky.",
+    "The timing interval between the second and third syllable of Kentucky mimics the timing interval between the second and the third heart sound."
+   ],
+   "sentences_easy": [
+    "S3 can also happen when there is too much fluid volume in the circulation.",
+    "Examples are mitral regurgitation and ventricular septal defect (a hole between the two ventricles).",
+    "In these cases, S3 does not always mean the ventricle has failed.",
+    "To remember the timing, say the word Kentucky.",
+    "The gap between -tuck- and -y is like the gap between S2 and S3.",
+    "Ken-tuck-y = S1-S2-S3."
+   ]
+  },
+  {
+   "id": "s22",
+   "type": "audio",
+   "title": "Listen",
+   "repeat": true,
+   "cue": "An extra low thud shortly after S2: Ken-tuck-y rhythm.",
+   "cue_easy": "An extra low thud shortly after S2: Ken-tuck-y rhythm.",
+   "listen_for": "An extra low thud shortly after S2: Ken-tuck-y rhythm.",
+   "listen_for_easy": "An extra low thud shortly after S2: Ken-tuck-y rhythm.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs08/step_17_hs08_clip_08.mp4",
+    "dur": 19.25,
+    "peaks": "000000000000000000000000000015iwzsa75333221111000000000012crqb6441110000000000010000000000000013dtzsc75334211111000000000012crqb644211000000000000000000000000003dtzsc65333212111000000000012crqb65420100000000000000000000000013dtzsc75333222111000000000012duvk76521116d712110100000000000000013dtzsc75333212111000000000012evvd76521127d71111000000000000000012dtzsc65333222111000000000012dtvl76521116d711110000000000000000017lxzl765433221111000000000016qvn77521116dd311111000000000000000016kwzs965433221111000000000012evvd75511149d511111000000000000000017lxzl675333221111000000000012jvuc75411169d41111100000000000000016iwzsa65333221111000000000012evvd75521149d51111110000000000000000000013dtzsc65334211111000000000012evve76521116d711110100000000000000013dtztc75333212111000000000012evvd75521148d71111010000000000000013dtztc65333212111000000000012evvg76521116d711110000000000000000019lxzl755332221111000000000017qvn77521116dc311110000000000000000017lxzl765423221111000000000012evvd75511159d411111000000000000000017lxzl674344221111000000000013pvq875411169d41111100000000000000017lxzo865333221111000000000012evvd75511149d51111000000000000000000013dtzsc75333212111000000000012evvg76521116d71111010000000000000015gtzsb65334221111000000000012evvd75521149d61111110000000000000013dtztc75333212111000000000012evvd76521137d71111000000000000000001alwzl745332211111000000000117qvn76521116db31111100000000000000017lxzl665343221111000000000015qvn77531116cd31111000000000000000015guzsb75333221111000000000012evvd75421149d6111100000000000000000000000000000000000",
+    "markers": [],
+    "credit": "own",
+    "looped": false
+   }
+  },
+  {
+   "id": "s23",
+   "type": "text",
+   "title": "Faint: how to hear it",
+   "repeat": true,
+   "body": "The third heart sound is normally faint and is heard best at the cardiac apex with the patient in the left lateral position. This position brings the heart closer to the chest wall and thus improves the chances of hearing a faint third heart sound. The third heart sound is thought to originate in the ventricular wall. It can be increased in loudness by having the patient perform mild exercise such as a few sit-ups.",
+   "body_easy": "S3 is normally very soft. It is easy to miss. Hear it best at the apex, with the patient on the left side. This position brings the heart closer to the chest wall. A faint S3 becomes easier to hear. S3 is thought to come from the wall of the ventricle. To make it louder, ask the patient to do mild exercise, like a few sit-ups.",
+   "sentences": [
+    "The third heart sound is normally faint and is heard best at the cardiac apex with the patient in the left lateral position.",
+    "This position brings the heart closer to the chest wall and thus improves the chances of hearing a faint third heart sound.",
+    "The third heart sound is thought to originate in the ventricular wall.",
+    "It can be increased in loudness by having the patient perform mild exercise such as a few sit-ups."
+   ],
+   "sentences_easy": [
+    "S3 is normally very soft.",
+    "It is easy to miss.",
+    "Hear it best at the apex, with the patient on the left side.",
+    "This position brings the heart closer to the chest wall.",
+    "A faint S3 becomes easier to hear.",
+    "S3 is thought to come from the wall of the ventricle.",
+    "To make it louder, ask the patient to do mild exercise, like a few sit-ups."
+   ]
+  },
+  {
+   "id": "s24",
+   "type": "audio",
+   "title": "Listen",
+   "repeat": true,
+   "cue": "An extra low thud shortly after S2: Ken-tuck-y rhythm.",
+   "cue_easy": "An extra low thud shortly after S2: Ken-tuck-y rhythm.",
+   "listen_for": "An extra low thud shortly after S2: Ken-tuck-y rhythm.",
+   "listen_for_easy": "An extra low thud shortly after S2: Ken-tuck-y rhythm.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs08/step_19_hs08_clip_09.mp4",
+    "dur": 19.48,
+    "peaks": "00111354343334100000000000000000000000000000017lxzl665333221111000000000012drqa6441100000000000000000000000000016jwzs965333221111000000000012crqb644111000000000000000000000000003eszsc75333222111000000000012crqb64411100000000000000000000000013dtzsc75343212111000000000012evvd75521138d711110100000000000000015guztb74333221111000000000012evvd75521149d61111100000000000000013dtztc75333212111000000000012evvd76521138d71111000000000000000002dpyzj645332221110000000000117qvn76521116d8211111000000000000000017lwzl565333221111000000000013ovs975411169d411110000000000000000017lwzl765333221111000000000016qvn77531116dd31111100000000000000017lxzl575333221111000000000013mvta75411169d41111100000000000000000000014etzsb75443221111000000000012evvd75521148d611111100000000000000016kxzr965333221111000000000012evvd75511149d51211100000000000000013dtzsc75333222111000000000012evvd75521148d71111010000000000000012dszxe754332221110000000000117qvn76521116d8211111000000000000000017lxzl674333221111000000000015qvn77531116cd311111000000000000000019lxzl755332211111000000000017qvn77521116dc31111000000000000000017lxzl665343221111000000000014qvn77531116bd41111100000000000000000013dtztc65334222111000000000012evvd75521148d71211110000000000000017lxzl665333221111000000000012hvvc75411159d41111100000000000000015ivzsa75333221111000000000012evvd75521149d51111000000000000000002dtzvc654332221110000000000119qvn76521116d72111110000000000000002cmxzl745332221110000000000117qvn76521116da21111000000000000000017lxzl675334221111000000000012hvuc75411158d41111100000000000000000000000000000000000",
+    "markers": [],
+    "credit": "own",
+    "looped": false
+   }
+  },
+  {
+   "id": "s25",
+   "type": "text",
+   "title": "Recap",
+   "repeat": true,
+   "body": "In summary, a third heart sound is a low-pitched, early diastolic sound heard best at the cardiac apex using the bell of the stethoscope with the patient in the left lateral position. Although it can be a normal finding in younger patients, in those over the age of 40, this sound usually indicates heart failure.",
+   "body_easy": "Remember: S3 = a low-pitched, early diastolic sound, shortly after S2. Hear it with the bell at the apex, patient on the left side. Under 40, it can be normal. Over 40, it usually means heart failure.",
+   "sentences": [
+    "In summary, a third heart sound is a low-pitched, early diastolic sound heard best at the cardiac apex using the bell of the stethoscope with the patient in the left lateral position.",
+    "Although it can be a normal finding in younger patients, in those over the age of 40, this sound usually indicates heart failure."
+   ],
+   "sentences_easy": [
+    "Remember: S3 = a low-pitched, early diastolic sound, shortly after S2.",
+    "Hear it with the bell at the apex, patient on the left side.",
+    "Under 40, it can be normal.",
+    "Over 40, it usually means heart failure."
+   ]
+  },
+  {
+   "id": "s26",
+   "type": "audio",
+   "title": "Listen",
+   "repeat": true,
+   "cue": "Listen once again to a patient with a third heart sound.",
+   "cue_easy": "Listen again to a third heart sound.",
+   "listen_for": "An extra low thud shortly after S2: Ken-tuck-y rhythm.",
+   "listen_for_easy": "An extra low thud shortly after S2: Ken-tuck-y rhythm.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs08/step_21_hs08_clip_10.mp4",
+    "dur": 19.28,
+    "peaks": "0111100000000000000000000017lxzl665333221111000000000012erqa6441100000000000010000000000000016jwzs965333221111000000000012crqb644111000000000000000000000000004etzsc65333222111000000000012crqb64411100000000000000000000000002dpyzj745332221110000000000117qvn76521116d821111100000000000000012dtztc75434222111000000000011brvm76521116d72111010000000000000002coxzk744332221110000000000117qvn76521116d921111100000000000000017lxzl665334221111000000000012jvub75411169d411110000000000000000013dtzsc65333212111000000000012evvd75521148d711110100000000000000015hvzsa74433211111000000000012evvd75521149d61111100000000000000013dtzsc75333212111000000000012evvd75521138d71111010000000000000000000002dszxe754342221110000000000117qvn76521116d721111100000000000000013dtztc65333212111000000000012evvj76521116d71111010000000000000002dszyg655332221110000000000117qvn76521116d721111000000000000000017lxzl665333221111000000000014qvp87541116ad411111000000000000000014etzsb65333222111000000000012evvd75521149d611111100000000000000016kxzr875334221111000000000012evvd75511149d51111100000000000000013dtzsc75343222111000000000012evvd75521148d71111000000000000000000002dszyg754342221110000000000117qvn76521116d72111110000000000000013dtzsc65333212111000000000012evvd76521127d71111010000000000000012dtzsc75333221111000000000012ctvm76521116d711110100000000000000017lxzl665343221111000000000014qvn77531116bd41111000000000000000017lxzl675333221111000000000012fvvc75411159d51111100000000000000013dtztc65333212111000000000012evvd76521127d71111010000000000000000000000000000000000000",
+    "markers": [],
+    "credit": "own",
+    "looped": false
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "question": "An S3 in a patient over 40 usually indicates:",
+   "options": [
+    "Normal variant",
+    "Left ventricular failure",
+    "Hypertension",
+    "Aortic stenosis"
+   ],
+   "answer_index": 1,
+   "answer": "Left ventricular failure",
+   "explanation": "Under 40 it can be physiological; over 40 suspect LV failure, often with decreased ejection fraction."
+  },
+  {
+   "question": "The mnemonic for S3 timing is:",
+   "options": [
+    "Tennessee",
+    "Kentucky",
+    "Gallop",
+    "Opening snap"
+   ],
+   "answer_index": 1,
+   "answer": "Kentucky",
+   "explanation": "Kentucky: the interval between the 2nd and 3rd syllables mimics S2 to S3."
+  },
+  {
+   "question": "How is an S3 best heard?",
+   "options": [
+    "Diaphragm at the base",
+    "Bell lightly at the apex, left lateral position",
+    "Diaphragm at the left sternal edge",
+    "Bell at the second right space"
+   ],
+   "answer_index": 1,
+   "answer": "Bell lightly at the apex, left lateral position",
+   "explanation": "Low-pitched and faint: bell held lightly at the apex, patient in left lateral position."
+  }
+ ]
+}

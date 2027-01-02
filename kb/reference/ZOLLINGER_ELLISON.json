@@ -1,6 +1,7 @@
 {
   "id": "ZOLLINGER_ELLISON",
   "name": "Zollinger-Ellison syndrome (gastrinoma)",
+  "hyTerms": ["gastrin-secreting neuroendocrine tumor","gastrinoma","gastric acid hypersecretion","peptic ulceration","secretory diarrhea","MEN1","gastrinoma triangle","proton pump inhibitors","Gastric pH measurement","DOTATATE PET","hepatic metastases","Secretin stimulation test","Upper endoscopy","Endoscopic ultrasound","parathyroid hormone","prolactin","Helicobacter pylori","Antral G-cell hyperplasia","VIPoma","carcinoid syndrome","surgical resection","hyperparathyroidism","somatostatin analogues","octreotide","lanreotide","peptide-receptor radionuclide therapy","everolimus","sunitinib","cytotoxic chemotherapy","Fasting serum gastrin"],
   "system": "Gastroenterology",
   "class": "non_infective",
   "chapter": null,
@@ -23,7 +24,7 @@
     "clinicalPearls": [
       "Suspect ZES in patients with severe, recurrent, or refractory peptic ulcers, ulcers in unusual locations (distal duodenum, jejunum), or ulcers with prominent diarrhea that improves with acid suppression.",
       "Chronic secretory diarrhea plus peptic ulcer disease is a classic combination that should prompt gastrin testing.",
-      "About 20-30% of gastrinomas occur as part of MEN1 (multiple endocrine neoplasia type 1) — screen for hyperparathyroidism and pituitary tumors.",
+      "About 20-30% of gastrinomas occur as part of MEN1 (multiple endocrine neoplasia type 1): screen for hyperparathyroidism and pituitary tumors.",
       "Most gastrinomas arise within the 'gastrinoma triangle' bounded by the cystic duct, junction of the pancreatic head/neck, and duodenal junction.",
       "Fasting serum gastrin should be measured off proton pump inhibitors when clinically feasible, since acid suppression can falsely elevate gastrin.",
       "A markedly elevated fasting gastrin with an inappropriately low gastric pH strongly supports the diagnosis.",
@@ -50,14 +51,14 @@
       "Antral G-cell hyperplasia"
     ],
     "additionalInvestigations": [
-      "Fasting serum gastrin — markedly elevated levels raise suspicion for gastrinoma",
-      "Gastric pH measurement — low pH with high gastrin confirms inappropriate acid-driven hypergastrinemia",
-      "Secretin stimulation test — paradoxical rise in gastrin supports the diagnosis when basal levels are equivocal",
-      "Upper endoscopy — assesses ulcer burden, location, and mucosal complications",
-      "Somatostatin-receptor imaging (e.g., DOTATATE PET/CT) — preferred for primary tumor and metastasis localization",
-      "Cross-sectional imaging (CT or MRI abdomen) — evaluates tumor size, local invasion, and hepatic metastases",
-      "Endoscopic ultrasound — useful for detecting small pancreatic/duodenal lesions",
-      "Serum calcium and parathyroid hormone, prolactin — screen for coexisting MEN1"
+      "Fasting serum gastrin: markedly elevated levels raise suspicion for gastrinoma",
+      "Gastric pH measurement: low pH with high gastrin confirms inappropriate acid-driven hypergastrinemia",
+      "Secretin stimulation test: paradoxical rise in gastrin supports the diagnosis when basal levels are equivocal",
+      "Upper endoscopy: assesses ulcer burden, location, and mucosal complications",
+      "Somatostatin-receptor imaging (e.g., DOTATATE PET/CT): preferred for primary tumor and metastasis localization",
+      "Cross-sectional imaging (CT or MRI abdomen): evaluates tumor size, local invasion, and hepatic metastases",
+      "Endoscopic ultrasound: useful for detecting small pancreatic/duodenal lesions",
+      "Serum calcium and parathyroid hormone, prolactin: screen for coexisting MEN1"
     ],
     "redFlags": [
       "Multiple or recurrent ulcers despite adequate acid-suppressive therapy",
@@ -75,15 +76,17 @@
     ],
     "prognosis": "Prognosis depends primarily on tumor biology and extent of disease at diagnosis; localized, resectable gastrinomas carry a favorable long-term outlook, while metastatic disease (especially hepatic spread) is associated with reduced survival. Effective acid suppression has greatly reduced ulcer-related morbidity, shifting long-term outcome toward tumor-related factors.",
     "references": [
-      "Harrison's Principles of Internal Medicine, 22e — Chapter on Neuroendocrine Tumors of the Gastrointestinal Tract and Pancreas (Zollinger-Ellison Syndrome)"
+      "Harrison's Principles of Internal Medicine, 22e, Chapter on Neuroendocrine Tumors of the Gastrointestinal Tract and Pancreas (Zollinger-Ellison Syndrome)",
+      "US FDA. FDA approves cabozantinib for adults and paediatric patients 12 years and older with pNET and epNET (CABINET trial), 26 March 2025",
+      "Hofland J, et al. European Neuroendocrine Tumor Society 2023 guidance paper for functioning pancreatic neuroendocrine tumour syndromes. J Neuroendocrinol 2023;35(8):e13318"
     ],
     "crossLinks": [],
     "management": [
-      "Control acid hypersecretion with proton pump inhibitors, the mainstay of symptom and ulcer management, titrated to abolish acid-related symptoms",
+      "Control acid hypersecretion with high-dose proton pump inhibitors, such as omeprazole 60 mg daily (80 to 120 mg in MEN1), titrated to abolish acid-related symptoms, and take care with any diagnostic PPI withdrawal because of rebound hypersecretion",
       "Localise the gastrinoma with somatostatin-receptor PET/CT, cross-sectional imaging and endoscopic ultrasound, and offer surgical resection, which is potentially curative in localised sporadic disease",
       "Screen for MEN1 with its hyperparathyroidism and pituitary tumours and, when present, treat the hyperparathyroidism first, as correcting hypercalcaemia reduces the gastrin drive",
-      "For unresectable or metastatic disease, use somatostatin analogues such as octreotide or lanreotide to control secretion and tumour growth, with peptide-receptor radionuclide therapy, everolimus, sunitinib or cytotoxic chemotherapy for progression",
-      "Continue lifelong acid suppression in patients not rendered disease-free and monitor for ulcer complications endoscopically",
+      "For unresectable or metastatic disease, use somatostatin analogues such as octreotide or lanreotide to control secretion and tumour growth, with peptide-receptor radionuclide therapy, everolimus, sunitinib, cabozantinib (FDA-approved March 2025 for previously treated well-differentiated pancreatic NETs, median progression-free survival 13.8 vs 3.3 months in CABINET) or cytotoxic chemotherapy for progression",
+      "Continue PPIs for at least 3 to 6 months after curative resection and lifelong in patients not rendered disease-free, monitoring for ulcer complications endoscopically",
       "Surveil with serial fasting gastrin measurement and imaging for recurrence or metastatic progression",
       "Offer genetic counselling and MEN1 mutation testing with family screening when hereditary disease is confirmed"
     ]
@@ -111,7 +114,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: Control acid hypersecretion with proton pump inhibitors, the mainstay of symptom and ulcer management, titrated to abolish acid-related symptoms"
+          "action": "Targeted management: Control acid hypersecretion with high-dose proton pump inhibitors, such as omeprazole 60 mg daily (80 to 120 mg in MEN1), titrated to abolish acid-related symptoms, and take care with any diagnostic PPI withdrawal because of rebound hypersecretion"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -119,6 +122,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of zollinger-ellison syndrome (gastrinoma)."
+    },
+    {
+      "id": "ZOLLINGER_ELLISON-gi-neuroendocrine-tumours-gep-net-total-management",
+      "title": "GI Neuroendocrine Tumours (GEP-NET) Total Management",
+      "page": "/kb/pathways/gi-neuroendocrine-tumours-gep-net-total-management.html"
     }
   ],
   "tables": [
@@ -148,7 +156,7 @@
         ],
         [
           "Management Strategy",
-          "Control acid hypersecretion with proton pump inhibitors, the mainstay of symptom and ulcer management, titrated to abolish",
+          "High-dose PPI, such as omeprazole 60 mg daily (80 to 120 mg in MEN1)",
           "Core treatment modality"
         ],
         [
@@ -172,11 +180,6 @@
       "label": "Merck Manual Professional, Gastrinoma",
       "url": "https://www.merckmanuals.com/professional/oncology/gastrointestinal-and-pancreatic-neuroendocrine-tumors-nets/gastrinoma",
       "kind": "web"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 294-6",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -840,6 +843,15 @@
       "alt": "An anatomical diagram of the upper abdomen showing the gastrinoma triangle, highlighting common gastrinoma locations in the duodenum and pancreas, and potential metastases to lymph nodes and liver.",
       "caption": "Common gastrinoma locations within the gastrinoma triangle and metastatic sites. Illustration: StewardMD original.",
       "ar": 1.8349
+    },
+    {
+      "id": "zollinger-ellison-fig2",
+      "type": "image",
+      "title": "Gastrinoma PET CT Scan",
+      "src": "v1/kb/media/zollinger-ellison-fig2.webp",
+      "alt": "Coronal Ga DOTATATE PET and fused PET CT showing intensely avid gastrinoma in Passaro triangle near pancreatic head.",
+      "caption": "Ga DOTATATE PET CT shows avid duodenal gastrinoma. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

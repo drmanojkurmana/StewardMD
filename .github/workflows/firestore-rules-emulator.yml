@@ -1,0 +1,31 @@
+name: Firestore rules — emulator tests
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - firestore.rules
+      - test/firestore-rules/**
+      - .github/workflows/firestore-rules-emulator.yml
+
+jobs:
+  firestore-rules:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Install rules test dependencies and run Firestore emulator suite
+        run: |
+          cd test/firestore-rules
+          npm init -y >/dev/null
+          npm i --no-audit --no-fund @firebase/rules-unit-testing@^3 firebase@^10
+          printf '{ "emulators": { "firestore": { "port": 8080 }, "ui": { "enabled": false } } }\n' > firebase.json
+          npx --yes firebase-tools emulators:exec --only firestore --project demo-stewardmd "node rules.test.mjs"

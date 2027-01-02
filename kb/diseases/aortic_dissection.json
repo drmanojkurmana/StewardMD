@@ -1,6 +1,7 @@
 {
   "id": "aortic_dissection",
   "name": "Aortic dissection",
+  "hyTerms": ["tear of the intima","ligamentum arteriosum","elastic lamellar plates","false lumen","medial degeneration","intramural hematoma","vasa vasorum","intimal flap","penetrating atherosclerotic ulcer","Systemic hypertension","widened superior mediastinum","Stanford type A or B classification","DeBakey","aortic regurgitation murmur","bounding pulses","wide pulse pressure","Pulse deficit","cardiac tamponade","Acute neurologic deficit","spinal cord ischemia","Acute pulmonary edema","anticoagulant/thrombolytic therapy","serosanguineous","Transthoracic echocardiography","Transesophageal echocardiography","CT (with contrast)","MRI","Acute myocardial infarction","Pulmonary embolism","Pericarditis","Marfan syndrome"],
   "class": "non_infective",
   "system": "Vascular emergency",
   "coding": {
@@ -28,7 +29,7 @@
     "reasoningTemplate": "Severe tearing chest pain radiating to the back, especially with hypertension, raises aortic dissection."
   },
   "redFlags": [
-    "Tearing chest/back pain with pulse/BP differential — emergency imaging"
+    "Tearing chest/back pain with pulse/BP differential: emergency imaging"
   ],
   "investigations": [
     {
@@ -95,29 +96,29 @@
         "Aortic rupture (Harrison 22e p.2168)"
       ],
       "additionalInvestigations": [
-        "CT (with contrast) — most commonly used given proximity of scanners to emergency rooms and rapidity; sensitivity and specificity >90% for the intimal flap and extent (Harrison 22e p.2169)",
-        "MRI — highly accurate for intimal flap, extent, intramural hemorrhage and penetrating ulcers; sensitivity and specificity >90% (Harrison 22e p.2169)",
-        "Transesophageal echocardiography — ~98% sensitivity and ~90% specificity for ascending and descending dissection (but not the arch); also assesses aortic regurgitation and pericardial effusion (Harrison 22e p.2169)",
-        "Transthoracic echocardiography — rapid bedside test, overall sensitivity 60-85% (>80% for proximal ascending dissection), less useful for arch and descending aorta (Harrison 22e p.2169)",
-        "Chest x-ray — may show widened superior mediastinum and/or pleural effusion (Harrison 22e p.2169)",
-        "ECG — to look for ischemia and help differentiate from MI (Harrison 22e p.2169)"
+        "CT (with contrast): most commonly used given proximity of scanners to emergency rooms and rapidity; sensitivity and specificity >90% for the intimal flap and extent (Harrison 22e p.2169)",
+        "MRI: highly accurate for intimal flap, extent, intramural hemorrhage and penetrating ulcers; sensitivity and specificity >90% (Harrison 22e p.2169)",
+        "Transesophageal echocardiography: ~98% sensitivity and ~90% specificity for ascending and descending dissection (but not the arch); also assesses aortic regurgitation and pericardial effusion (Harrison 22e p.2169)",
+        "Transthoracic echocardiography: rapid bedside test, overall sensitivity 60-85% (>80% for proximal ascending dissection), less useful for arch and descending aorta (Harrison 22e p.2169)",
+        "Chest x-ray: may show widened superior mediastinum and/or pleural effusion (Harrison 22e p.2169)",
+        "ECG: to look for ischemia and help differentiate from MI (Harrison 22e p.2169)"
       ],
       "redFlags": [
         "Sudden, very severe tearing chest or interscapular back pain with diaphoresis, especially when it migrates (Harrison 22e p.2169)",
-        "New aortic regurgitation murmur (bounding pulses, wide pulse pressure, diastolic murmur along the right sternal border) in a patient with chest pain — common (>50%) in proximal dissection (Harrison 22e p.2169)",
+        "New aortic regurgitation murmur (bounding pulses, wide pulse pressure, diastolic murmur along the right sternal border) in a patient with chest pain: common (>50%) in proximal dissection (Harrison 22e p.2169)",
         "Pulse deficit or loss of pulses (Harrison 22e p.2169)",
         "Hypotension with hemopericardium / cardiac tamponade signs (suggests retrograde type A dissection) (Harrison 22e p.2169)",
-        "Acute neurologic deficit — hemiplegia/hemianesthesia (carotid involvement) or paraplegia (spinal cord ischemia) (Harrison 22e p.2169)",
+        "Acute neurologic deficit: hemiplegia/hemianesthesia (carotid involvement) or paraplegia (spinal cord ischemia) (Harrison 22e p.2169)",
         "Acute pulmonary edema (Harrison 22e p.2169, p.107)",
         "Falling hematocrit with hypotension and pleural effusion (suggests rupture) (Harrison 22e p.2169)"
       ],
       "prognosis": "In-hospital mortality after surgical treatment of dissection is reported at about 15-25%; for medically treated uncomplicated type B dissection it is about 12%. Major perioperative causes of death and morbidity include myocardial infarction, paraplegia, renal failure, tamponade, hemorrhage, and sepsis. With careful follow-up the long-term outlook after discharge is generally good, with roughly 60% 10-year survival; patients with Marfan syndrome are at high risk for post-dissection complications (Harrison 22e p.2170).",
       "pitfalls": [
-        "Aortic dissection is a classic disease that is misdiagnosed as acute myocardial infarction — a dangerous error because anticoagulant/thrombolytic therapy for presumed MI can be catastrophic (Harrison 22e p.102, p.2169).",
+        "Aortic dissection is a classic disease that is misdiagnosed as acute myocardial infarction: a dangerous error because anticoagulant/thrombolytic therapy for presumed MI can be catastrophic (Harrison 22e p.102, p.2169).",
         "A left pleural effusion in dissection is usually serosanguineous and does not by itself indicate rupture unless there is accompanying hypotension and a falling hematocrit (Harrison 22e p.2169).",
         "Transthoracic echocardiography is insensitive for arch and descending dissections, so a negative TTE does not exclude dissection (Harrison 22e p.2169)."
       ],
-      "severityClassification": "Stanford classification: type A involves the ascending aorta (proximal dissection) regardless of tear site or distal extension; type B is limited to the arch and/or descending aorta (distal dissection). DeBakey classification: type I — intimal tear in ascending aorta with propagation to arch, descending and possibly abdominal aorta; type II — limited to the ascending aorta; type III — tear in the descending aorta with distal propagation. Stanford A/B is more practical for management since DeBakey I and II are managed similarly (Harrison 22e p.2168).",
+      "severityClassification": "Stanford classification: type A involves the ascending aorta (proximal dissection) regardless of tear site or distal extension; type B is limited to the arch and/or descending aorta (distal dissection). DeBakey classification: type I; intimal tear in ascending aorta with propagation to arch, descending and possibly abdominal aorta; type II: limited to the ascending aorta; type III: tear in the descending aorta with distal propagation. Stanford A/B is more practical for management since DeBakey I and II are managed similarly (Harrison 22e p.2168).",
       "references": [
         "Harrison 22e p.2168",
         "Harrison 22e p.2169",
@@ -170,6 +171,11 @@
         }
       ],
       "caption": "Clinical decision and evaluation pathway for aortic dissection."
+    },
+    {
+      "id": "aortic_dissection-acute-aortic-dissection-total-management-2024-esc-2022-acc-aha",
+      "title": "Acute Aortic Dissection Total Management (2024 ESC / 2022 ACC-AHA)",
+      "page": "/kb/pathways/acute-aortic-dissection-total-management-2024-esc-2022-acc-aha.html"
     }
   ],
   "tables": [
@@ -245,11 +251,6 @@
       "label": "Merck Manual Professional, Aortic Dissection",
       "url": "https://www.merckmanuals.com/professional/cardiovascular-disorders/diseases-of-the-aorta-and-its-branches/aortic-dissection",
       "kind": "web"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 247-10",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -834,6 +835,26 @@
           "label": "No"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "aortic-dissection-fig1",
+      "type": "image",
+      "title": "Aortic Dissection Pathophysiology",
+      "src": "v1/kb/media/aortic-dissection-fig1.webp",
+      "alt": "Medical illustration of aortic dissection showing an ascending aortic intimal tear propagating through the tunica media, separating the true and false lumina by an intimal flap, with Stanford classification insets.",
+      "caption": "Illustration showing ascending aortic intimal tear, true and false lumina, and Stanford classifications. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "aortic-dissection-fig2",
+      "type": "image",
+      "title": "Aortic Dissection Classification",
+      "src": "v1/kb/media/aortic-dissection-fig2.webp",
+      "alt": "Cutaway heart showing intimal tear, true and false lumens, three aortic classification diagrams with surgical versus medical management.",
+      "caption": "Dissecting aorta with true false lumens, Stanford DeBakey classification diagrams. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

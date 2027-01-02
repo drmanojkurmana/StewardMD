@@ -1,6 +1,7 @@
 {
   "id": "alcohol_withdrawal",
   "name": "Alcohol withdrawal syndrome",
+  "hyTerms": ["gamma-aminobutyric acid","NMDA receptor","central nervous system hyperexcitability","generalised tonic-clonic","Alcoholic hallucinosis","clear sensorium","Delirium tremens","clouded consciousness","autonomic hyperactivity","benzodiazepine-based regimens","symptom-triggered","Give thiamine before or with glucose","Wernicke encephalopathy","ophthalmoplegia","ataxia","chlordiazepoxide","diazepam","lorazepam","magnesium","phosphate","Hepatic encephalopathy","Thyroid storm"],
   "aliases": [
     "alcohol withdrawal",
     "delirium tremens",
@@ -58,11 +59,12 @@
     ],
     "references": [
       "Kaplan & Sadock's Synopsis of Psychiatry",
-      "DSM-5-TR"
+      "DSM-5-TR",
+      "The ASAM clinical practice guideline on alcohol withdrawal management. J Addict Med 14(3S):1, 2020."
     ],
     "crossLinks": [],
     "management": [
-      "Benzodiazepine-based therapy such as chlordiazepoxide, diazepam or lorazepam, often symptom-triggered using a validated withdrawal scale",
+      "Benzodiazepine-based therapy such as chlordiazepoxide, diazepam or lorazepam, symptom-triggered by CIWA-Ar in preference to fixed dosing; phenobarbital is an alternative for severe withdrawal in experienced hands, and carbamazepine or gabapentin only for mild to moderate withdrawal when benzodiazepines are contraindicated (ASAM 2020)",
       "Parenteral thiamine given before glucose to prevent and treat Wernicke encephalopathy",
       "Correct fluid and electrolyte deficits including magnesium, phosphate and potassium",
       "Supportive care in a calm, monitored environment with attention to hydration and orientation",
@@ -101,7 +103,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: Benzodiazepine-based therapy such as chlordiazepoxide, diazepam or lorazepam, often symptom-triggered using a validated withdrawal scale"
+          "action": "Targeted management: Benzodiazepine-based therapy such as chlordiazepoxide, diazepam or lorazepam, symptom-triggered by CIWA-Ar in preference to fixed dosing; phenobarbital is an alternative for severe withdrawal in experienced hands, and carbamazepine or gabapentin only for mild to moderate withdrawal when benzodiazepines are contraindicated (ASAM 2020)"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -109,6 +111,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of alcohol withdrawal syndrome."
+    },
+    {
+      "id": "alcohol_withdrawal-delirium-tremens-alcohol-withdrawal-total-management-asam",
+      "title": "Delirium Tremens & Alcohol Withdrawal Total Management (ASAM)",
+      "page": "/kb/pathways/delirium-tremens-alcohol-withdrawal-total-management-asam.html"
     }
   ],
   "tables": [
@@ -138,7 +145,7 @@
         ],
         [
           "Management Strategy",
-          "Benzodiazepine-based therapy such as chlordiazepoxide, diazepam or lorazepam, often symptom-triggered using a validated",
+          "Symptom-triggered benzodiazepines by CIWA-Ar first line; phenobarbital for severe withdrawal (ASAM 2020)",
           "Core treatment modality"
         ],
         [
@@ -490,6 +497,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "alcohol-withdrawal-fig1",
+      "type": "image",
+      "title": "Alcohol Withdrawal Pathophysiology",
+      "src": "v1/kb/media/alcohol-withdrawal-fig1.webp",
+      "alt": "Illustration of alcohol withdrawal neurobiology featuring upregulated excitatory glutamate receptors and downregulated inhibitory receptors, producing clinical autonomic hyperactivity, tachycardia, and coarse hand tremor.",
+      "caption": "Synaptic receptor imbalance leading to autonomic hyperactivity and coarse hand tremor. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

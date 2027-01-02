@@ -1,6 +1,7 @@
 {
   "id": "lichen_planus_pemphigoides",
   "name": "Lichen planus pemphigoides",
+  "hyTerms": ["epitope spreading","BP180","type XVII collagen","NC16A domain","tense subepidermal blisters","complement activation","eosinophils","hemidesmosomal attachment","normal-appearing skin","bullous lichen planus","linear IgG and C3","basement membrane zone","fibrinogen band","cytoid bodies","collagen XVII","Salt-split skin","blister roof","epidermal (roof) side","checkpoint inhibitor","paraneoplastic pemphigus","Epidermolysis bullosa acquisita","Erythema multiforme","rituximab","omalizumab","nicotinamide","dapsone","mycophenolate mofetil"],
   "aliases": [
     "LPP"
   ],
@@ -109,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of lichen planus pemphigoides."
+    },
+    {
+      "id": "lichen_planus_pemphigoides-lichen-planus-pemphigoides-lpp-lichenoid-drug-eruption-lde-total-management-bad-aad-eadv",
+      "title": "Lichen Planus Pemphigoides (LPP) & Lichenoid Drug Eruption (LDE) Total Management (BAD / AAD / EADV)",
+      "page": "/kb/pathways/lichen-planus-pemphigoides-lpp-lichenoid-drug-eruption-lde-total-management-bad-aad-eadv.html"
     }
   ],
   "tables": [
@@ -487,6 +493,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "lichen-planus-pemphigoides-fig1",
+      "type": "image",
+      "title": "Lichen Planus Pemphigoides Features",
+      "src": "v1/kb/media/lichen-planus-pemphigoides-fig1.webp",
+      "alt": "Diagram of an arm displaying violaceous papules and tense bullae, alongside a skin cross section showing a subepidermal blister above a band-like lichenoid infiltrate.",
+      "caption": "Illustration of forearm violaceous papules, tense bullae, and subepidermal split histology. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

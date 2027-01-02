@@ -1,0 +1,254 @@
+{
+  "id": "en5-larynx-anatomy",
+  "unit": "en5",
+  "level": "mbbs",
+  "minutes": 7,
+  "review": {
+    "status": "ai_drafted",
+    "verify": [
+      "RLN supplies all intrinsic laryngeal muscles except cricothyroid (external branch of SLN); PCA is the sole abductor",
+      "Sensation: internal branch of SLN above vocal folds, RLN below vocal folds",
+      "Vocal fold resting positions: paramedian ~1 to 1.5 mm, intermediate (cadaveric) ~3.5 mm (docs/otos/rules-scope.md S10)",
+      "Left RLN longer course around aortic arch vs right RLN around right subclavian artery"
+    ]
+  },
+  "competencies": ["EN1.1"],
+  "title": {
+    "en": "Anatomy and nerves of the larynx",
+    "hi": "लैरिंक्स (larynx) की शारीरिक रचना और तंत्रिकाएँ"
+  },
+  "idea": {
+    "en": "The larynx is a cartilaginous valve guarding the airway and making voice. The recurrent laryngeal nerve (RLN) drives every intrinsic muscle except cricothyroid, and posterior cricoarytenoid alone pulls the vocal folds apart.",
+    "hi": "लैरिंक्स (larynx) कार्टिलेज से बना एक वाल्व है जो वायुमार्ग की रक्षा करता है और आवाज़ बनाता है। रिकरेंट लैरिंजियल तंत्रिका (RLN) क्रिकोथायरॉइड को छोड़कर सभी आंतरिक मांसपेशियों को चलाती है, और अकेली पोस्टीरियर क्रिकोएरीटेनॉइड मांसपेशी स्वर रज्जुओं को खोलती है।"
+  },
+  "see": {
+    "img": "learn/media/en5-larynx-anatomy.webp",
+    "w": 960,
+    "h": 717,
+    "alt": {
+      "en": "Front view of the larynx, thyroid gland, trachea and aortic arch showing the vagus nerves giving off the recurrent laryngeal nerves (right under the subclavian artery, left under the aortic arch), alongside two circular views showing unilateral and bilateral vocal fold paralysis.",
+      "hi": "लैरिंक्स, थायरॉइड ग्रंथि, श्वासनली और एऑर्टिक आर्च का सामने से दृश्य, जिसमें वेगस तंत्रिका से निकलती रिकरेंट लैरिंजियल तंत्रिकाएँ (दाईं सबक्लेवियन धमनी के नीचे, बाईं एऑर्टिक आर्च के नीचे) दिख रही हैं, साथ में एकतरफ़ा और दोनों ओर के वोकल फ़ोल्ड पैरालिसिस के दो गोल चित्र हैं।"
+    },
+    "caption": {
+      "en": "The longer loop of the left recurrent laryngeal nerve under the aortic arch explains why left vocal fold palsy is more common than right.",
+      "hi": "एऑर्टिक आर्च के नीचे बाईं रिकरेंट लैरिंजियल तंत्रिका का लंबा मार्ग बताता है कि बाईं ओर वोकल फ़ोल्ड पैरालिसिस दाईं की तुलना में अधिक आम क्यों है।"
+    },
+    "credit": "StewardMD original",
+    "hotspots": [
+      {
+        "x": 0.205,
+        "y": 0.45,
+        "label": {
+          "en": "Vagus nerve (CN X)",
+          "hi": "वेगस तंत्रिका (CN X)"
+        },
+        "note": {
+          "en": "Descends inside the carotid sheath and supplies both the superior and recurrent laryngeal nerves.",
+          "hi": "कैरोटिड शीथ के भीतर नीचे उतरती है और सुपीरियर तथा रिकरेंट दोनों लैरिंजियल तंत्रिकाएँ देती है।"
+        }
+      },
+      {
+        "x": 0.355,
+        "y": 0.71,
+        "label": {
+          "en": "Left RLN loop",
+          "hi": "बाईं RLN का घुमाव (loop)"
+        },
+        "note": {
+          "en": "Hooks below the aortic arch and climbs back in the tracheoesophageal groove. Lung, mediastinal or oesophageal tumours can injure it.",
+          "hi": "एऑर्टिक आर्च के नीचे घूमकर ट्रेकियोइसोफ़ैजियल खाँचे में ऊपर जाती है। फेफड़े, मीडियास्टिनम या ग्रासनली के ट्यूमर इसे क्षति पहुँचा सकते हैं।"
+        }
+      },
+      {
+        "x": 0.76,
+        "y": 0.41,
+        "label": {
+          "en": "Arytenoid cartilage",
+          "hi": "एरीटेनॉइड कार्टिलेज (arytenoid)"
+        },
+        "note": {
+          "en": "Paired pyramid cartilages on the cricoid rim. Their rocking and gliding open and close the vocal folds.",
+          "hi": "क्रिकॉइड के ऊपर स्थित जोड़ीदार पिरामिड कार्टिलेज। इनके घूमने और खिसकने से स्वर रज्जु खुलते और बंद होते हैं।"
+        }
+      },
+      {
+        "x": 0.72,
+        "y": 0.74,
+        "label": {
+          "en": "Narrow glottic chink",
+          "hi": "सँकरा ग्लॉटिक मार्ग (glottic chink)"
+        },
+        "note": {
+          "en": "In bilateral RLN palsy both folds sit near the midline. Voice can sound nearly normal while breathing becomes dangerously tight.",
+          "hi": "दोनों ओर RLN पैरालिसिस में दोनों स्वर रज्जु मध्य रेखा के पास रहते हैं। आवाज़ ठीक लग सकती है पर साँस का रास्ता ख़तरनाक रूप से सँकरा हो जाता है।"
+        }
+      }
+    ]
+  },
+  "why": {
+    "steps": [
+      {
+        "en": "Three unpaired cartilages (thyroid, cricoid and epiglottis) and three paired cartilages (arytenoid, corniculate and cuneiform) form the skeleton. The cricoid is the only complete cartilaginous ring in the entire airway.",
+        "hi": "तीन अकेले कार्टिलेज (थायरॉइड, क्रिकॉइड और एपिग्लॉटिस) और तीन जोड़ीदार कार्टिलेज (एरीटेनॉइड, कॉर्निक्युलेट और क्यूनिफ़ॉर्म) इसका ढाँचा बनाते हैं। क्रिकॉइड पूरे वायुमार्ग का एकमात्र पूर्ण कार्टिलेज छल्ला है।"
+      },
+      {
+        "en": "The larynx has three subsites: supraglottis (above the vocal folds, rich lymphatics), glottis (the true vocal folds, sparse lymphatics) and subglottis (below the folds to the lower border of the cricoid).",
+        "hi": "लैरिंक्स के तीन भाग हैं: सुप्राग्लॉटिस (स्वर रज्जुओं के ऊपर, भरपूर लिम्फ़ेटिक्स), ग्लॉटिस (सच्चे स्वर रज्जु, बहुत कम लिम्फ़ेटिक्स) और सबग्लॉटिस (रज्जुओं के नीचे से क्रिकॉइड के निचले किनारे तक)।"
+      },
+      {
+        "en": "Between the lower border of the thyroid cartilage and the upper border of the cricoid sits the [[cricothyroid-membrane]], the landmark for emergency front-of-neck airway access.",
+        "hi": "थायरॉइड कार्टिलेज के निचले किनारे और क्रिकॉइड के ऊपरी किनारे के बीच [[cricothyroid-membrane]] होती है, जो आपातकालीन फ्रंट-ऑफ़-नेक एयरवे का निशान है।"
+      },
+      {
+        "en": "The recurrent laryngeal nerve (RLN) supplies all intrinsic muscles except cricothyroid. Posterior cricoarytenoid is the sole abductor that opens the glottis for breathing. The external branch of the superior laryngeal nerve (SLN) supplies cricothyroid, which tenses and lengthens the fold for higher pitch.",
+        "hi": "रिकरेंट लैरिंजियल तंत्रिका (RLN) क्रिकोथायरॉइड को छोड़कर सभी आंतरिक मांसपेशियों को चलाती है। पोस्टीरियर क्रिकोएरीटेनॉइड साँस के लिए ग्लॉटिस खोलने वाली एकमात्र एबडक्टर मांसपेशी है। सुपीरियर लैरिंजियल तंत्रिका (SLN) की बाहरी शाखा क्रिकोथायरॉइड को सप्लाई करती है, जो ऊँचे स्वर के लिए रज्जु को तानती है।"
+      },
+      {
+        "en": "Sensory supply splits at the vocal folds: the internal branch of the SLN supplies sensation above the folds, and the RLN supplies sensation below them.",
+        "hi": "संवेदी सप्लाई स्वर रज्जुओं पर बँटती है: SLN की आंतरिक शाखा रज्जुओं के ऊपर की संवेदना और RLN नीचे की संवेदना देती है।"
+      },
+      {
+        "en": "The left RLN loops beneath the aortic arch and has a longer path through the chest than the right RLN (which loops beneath the right subclavian artery), making left vocal fold palsy more frequent.",
+        "hi": "बाईं RLN एऑर्टिक आर्च के नीचे घूमती है और छाती में इसका रास्ता दाईं RLN (जो दाईं सबक्लेवियन धमनी के नीचे घूमती है) से लंबा होता है, इसलिए बाईं ओर पैरालिसिस अधिक आम है।"
+      },
+      {
+        "en": "Unilateral RLN palsy leaves the fold paramedian (about 1 to 1.5 mm from midline): breathy voice, usually safe airway. Bilateral RLN palsy leaves both folds near the midline with a narrow airway and [[stridor]]. Combined RLN and SLN (high vagal) palsy leaves the fold intermediate (cadaveric, about 3.5 mm) with marked breathiness and aspiration risk.",
+        "hi": "एकतरफ़ा RLN पैरालिसिस में रज्जु पैरामीडियन (मध्य रेखा से लगभग 1 से 1.5 mm) रहती है: साँस भरी आवाज़, पर वायुमार्ग प्रायः सुरक्षित। दोनों ओर RLN पैरालिसिस में दोनों रज्जु मध्य रेखा के पास आकर सँकरा मार्ग और [[stridor]] बनाती हैं। RLN और SLN दोनों (हाई वेगस) क्षति में रज्जु इंटरमीडिएट (कैडेवेरिक, लगभग 3.5 mm) स्थिति में रहती है, जिसमें भारी आवाज़ और एस्पिरेशन का जोखिम रहता है।"
+      }
+    ],
+    "analogy": {
+      "en": "Picture two curtains drawn across a doorway: several muscles pull them shut to speak, only one muscle on each side (posterior cricoarytenoid) pulls them open to breathe, and cricothyroid stretches them tight to hit a high note.",
+      "hi": "दरवाज़े पर लगे दो पर्दों की कल्पना करें: बोलने के लिए कई मांसपेशियाँ उन्हें बंद करती हैं, साँस के लिए हर ओर केवल एक मांसपेशी (पोस्टीरियर क्रिकोएरीटेनॉइड) उन्हें खोलती है, और ऊँचे सुर के लिए क्रिकोथायरॉइड उन्हें कसती है।"
+    }
+  },
+  "spot": [
+    {
+      "en": "After thyroid surgery, a patient with a good voice and noisy inspiratory breathing may have bilateral RLN palsy, not a harmless sore throat.",
+      "hi": "थायरॉइड सर्जरी के बाद ठीक आवाज़ पर तेज़ अंदर आती साँस की आवाज़ दोनों ओर की RLN क्षति हो सकती है, साधारण गले की खराश नहीं।"
+    },
+    {
+      "en": "A singer who loses high notes after thyroidectomy may have injury to the external branch of the superior laryngeal nerve even when gross fold movement looks normal.",
+      "hi": "थायरॉइडेक्टॉमी के बाद ऊँचे स्वर खो देने वाले गायक में सुपीरियर लैरिंजियल तंत्रिका की बाहरी शाखा की चोट हो सकती है, भले रज्जु की सामान्य गति ठीक दिखे।"
+    },
+    {
+      "en": "Unexplained left vocal fold palsy requires imaging from the skull base down to the aortic arch to rule out lung, oesophageal or mediastinal malignancy.",
+      "hi": "अज्ञात कारण वाली बाईं वोकल फ़ोल्ड पैरालिसिस में फेफड़े, ग्रासनली या मीडियास्टिनम के कैंसर को देखने के लिए खोपड़ी के आधार से एऑर्टिक आर्च तक इमेजिंग ज़रूरी है।"
+    }
+  ],
+  "todo": [
+    {
+      "en": "Palpate your own thyroid notch, cricothyroid membrane and cricoid ring in order from above downward.",
+      "hi": "ऊपर से नीचे के क्रम में अपने गले पर थायरॉइड नॉच, क्रिकोथायरॉइड झिल्ली और क्रिकॉइड छल्ला पहचानें।"
+    },
+    {
+      "en": "In a post-thyroidectomy patient on the ward, check voice quality, pitch range and noisy breathing together.",
+      "hi": "वार्ड में थायरॉइडेक्टॉमी के बाद के मरीज़ में आवाज़ की गुणवत्ता, स्वर की ऊँचाई और साँस की आवाज़ एक साथ जाँचें।"
+    }
+  ],
+  "remember": {
+    "en": "Cricoid is the only complete ring; RLN powers all intrinsic muscles except cricothyroid (external SLN); posterior cricoarytenoid is the sole abductor; bilateral RLN palsy risks stridor despite a fair voice.",
+    "hi": "क्रिकॉइड एकमात्र पूर्ण छल्ला है; RLN क्रिकोथायरॉइड (बाहरी SLN) को छोड़कर सभी आंतरिक मांसपेशियाँ चलाती है; पोस्टीरियर क्रिकोएरीटेनॉइड एकमात्र एबडक्टर है; दोनों ओर RLN पैरालिसिस में ठीक आवाज़ के बावजूद स्ट्राइडर का ख़तरा रहता है।"
+  },
+  "check": [
+    {
+      "q": {
+        "en": "Which intrinsic laryngeal muscle is the sole abductor of the vocal folds?",
+        "hi": "स्वर रज्जुओं की एकमात्र एबडक्टर आंतरिक मांसपेशी कौन-सी है?"
+      },
+      "o": [
+        {
+          "en": "Lateral cricoarytenoid",
+          "hi": "लेटरल क्रिकोएरीटेनॉइड"
+        },
+        {
+          "en": "Posterior cricoarytenoid",
+          "hi": "पोस्टीरियर क्रिकोएरीटेनॉइड"
+        },
+        {
+          "en": "Transverse interarytenoid",
+          "hi": "ट्रांसवर्स इंटरएरीटेनॉइड"
+        },
+        {
+          "en": "Cricothyroid muscle",
+          "hi": "क्रिकोथायरॉइड मांसपेशी"
+        }
+      ],
+      "a": 1,
+      "why": {
+        "en": "Posterior cricoarytenoid rotates the arytenoids outward to open the glottis for breathing. Lateral cricoarytenoid is a strong adductor that closes the membranous folds.",
+        "hi": "पोस्टीरियर क्रिकोएरीटेनॉइड साँस लेने के लिए एरीटेनॉइड को बाहर घुमाकर ग्लॉटिस खोलती है। लेटरल क्रिकोएरीटेनॉइड रज्जुओं को बंद करने वाली मांसपेशी है।"
+      }
+    },
+    {
+      "q": {
+        "en": "Which nerve provides motor supply to the cricothyroid muscle?",
+        "hi": "क्रिकोथायरॉइड मांसपेशी को मोटर सप्लाई कौन-सी तंत्रिका देती है?"
+      },
+      "o": [
+        {
+          "en": "External superior laryngeal",
+          "hi": "बाहरी सुपीरियर लैरिंजियल"
+        },
+        {
+          "en": "Internal superior laryngeal",
+          "hi": "आंतरिक सुपीरियर लैरिंजियल"
+        },
+        {
+          "en": "Recurrent laryngeal nerve",
+          "hi": "रिकरेंट लैरिंजियल तंत्रिका"
+        },
+        {
+          "en": "Glossopharyngeal nerve",
+          "hi": "ग्लॉसोफ़ैरिंजियल तंत्रिका"
+        }
+      ],
+      "a": 0,
+      "why": {
+        "en": "The external branch of the superior laryngeal nerve supplies the cricothyroid muscle (pitch tensor). Its internal branch is sensory above the vocal folds, not motor.",
+        "hi": "सुपीरियर लैरिंजियल तंत्रिका की बाहरी शाखा क्रिकोथायरॉइड मांसपेशी को चलाती है। इसकी आंतरिक शाखा केवल स्वर रज्जुओं के ऊपर संवेदी है।"
+      }
+    },
+    {
+      "q": {
+        "en": "After total thyroidectomy, a patient has clear speech yet develops sudden inspiratory stridor. Which nerve injury fits best?",
+        "hi": "टोटल थायरॉइडेक्टॉमी के बाद मरीज़ की आवाज़ साफ़ है पर अचानक अंदर आती साँस में स्ट्राइडर शुरू हो जाता है। कौन-सी तंत्रिका चोट सबसे ठीक बैठती है?"
+      },
+      "o": [
+        {
+          "en": "Unilateral external SLN palsy",
+          "hi": "एकतरफ़ा बाहरी SLN पैरालिसिस"
+        },
+        {
+          "en": "Unilateral RLN nerve palsy",
+          "hi": "एकतरफ़ा RLN पैरालिसिस"
+        },
+        {
+          "en": "Bilateral RLN nerve palsy",
+          "hi": "दोनों ओर RLN पैरालिसिस"
+        },
+        {
+          "en": "Unilateral internal SLN palsy",
+          "hi": "एकतरफ़ा आंतरिक SLN पैरालिसिस"
+        }
+      ],
+      "a": 2,
+      "why": {
+        "en": "Bilateral RLN palsy leaves both vocal folds close to the midline: voice can sound good because the folds meet, while the airway chink is dangerously narrow. Unilateral RLN palsy causes a breathy voice with a usually safe airway.",
+        "hi": "दोनों ओर RLN पैरालिसिस में दोनों रज्जु मध्य रेखा के पास रहती हैं, इसलिए आवाज़ ठीक लग सकती है पर वायुमार्ग बहुत सँकरा हो जाता है। एकतरफ़ा RLN पैरालिसिस में आवाज़ साँस भरी होती है और वायुमार्ग आमतौर पर सुरक्षित रहता है।"
+      }
+    }
+  ],
+  "test": {
+    "mcqTopic": "larynx-voice"
+  },
+  "glossary": [
+    "cricothyroid-membrane",
+    "stridor"
+  ],
+  "sources": [
+    "Dhingra PL, Dhingra S. Diseases of Ear, Nose and Throat & Head and Neck Surgery, 8th edition (Elsevier), Anatomy of Larynx.",
+    "Watkinson JC, Clarke RW (eds). Scott-Brown's Otorhinolaryngology and Head and Neck Surgery, 8th edition (CRC Press), Anatomy of the Larynx.",
+    "AAO-HNSF Clinical Practice Guideline: Hoarseness (Dysphonia) (Update). Otolaryngol Head Neck Surg 2018;158(1_suppl):S1-S42 (https://pubmed.ncbi.nlm.nih.gov/29494321/).",
+    "StewardMD endoscopy rules docs/otos/rules-scope.md (S10 to S12)."
+  ]
+}

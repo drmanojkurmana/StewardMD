@@ -1,0 +1,282 @@
+{
+  "id": "amaurosis_fugax",
+  "name": "Amaurosis fugax (transient monocular visual loss)",
+  "hyTerms": [
+    "Dilated eye examination",
+    "Carotid imaging",
+    "ECG and echocardiogram",
+    "ESR and CRP",
+    "MRI brain",
+    "Antiphospholipid tests",
+    "Giant cell arteritis",
+    "Retinal migraine or vasospasm",
+    "Papilloedema or optic disc disease",
+    "Angle closure or hyphaema",
+    "Occipital TIA, migraine aura or seizure",
+    "Uhthoff phenomenon",
+    "Same-day TIA or stroke assessment",
+    "Stroke prevention"
+  ],
+  "aliases": [
+    "transient monocular blindness",
+    "transient monocular vision loss",
+    "TMVL",
+    "retinal TIA",
+    "fleeting blindness"
+  ],
+  "class": "non_infective",
+  "system": "Neurology / Ophthalmology",
+  "specialty": "Stroke Medicine / Ophthalmology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Update on the evaluation of transient vision loss. Clinical Ophthalmology, 2016",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Sudden painless loss of sight in one eye that recovers, typically within 1 to 10 minutes",
+      "Treat it as a transient ischaemic attack until shown otherwise; stroke risk is highest in the first week",
+      "A curtain coming down or lifting favours an embolus from the carotid artery",
+      "Ask about headache, jaw pain and scalp tenderness in older patients: giant cell arteritis can begin this way",
+      "Cover each eye: a homonymous field loss is often mistaken for loss in one eye"
+    ],
+    "pathophysiology": "An embolus from the carotid artery or heart briefly blocks the retinal circulation. Low flow beyond a tight carotid stenosis, inflamed arteries in giant cell arteritis and vessel spasm can do the same.",
+    "additionalDifferentials": [
+      "Giant cell arteritis: Older patient with headache or raised markers",
+      "Retinal migraine or vasospasm: Diagnosis of exclusion; true cases are rare",
+      "Papilloedema or optic disc disease",
+      "Angle closure or hyphaema",
+      "Occipital TIA, migraine aura or seizure: Both eyes affected",
+      "Uhthoff phenomenon: Blur with heat in demyelination"
+    ],
+    "additionalInvestigations": [
+      "Dilated eye examination: Emboli, retinal haemorrhage, swollen disc or other eye disease",
+      "Carotid imaging: Doppler, CT or MR angiography, done urgently",
+      "ECG and echocardiogram: Atrial fibrillation or cardiac embolus",
+      "ESR and CRP: For giant cell arteritis in older patients",
+      "MRI brain: Silent infarcts in about a quarter",
+      "Antiphospholipid tests: Only for recurrent unexplained episodes or a history of clots"
+    ],
+    "redFlags": [
+      "Any episode within the last 7 days",
+      "Headache or jaw pain over age 50",
+      "Persistent visual loss: retinal artery occlusion",
+      "Weakness or speech disturbance"
+    ],
+    "prognosis": "Stroke risk is lower than after a brain TIA but rises with carotid stenosis and retinal changes. Early surgery for a severe stenosis prevents far more strokes than delayed surgery.",
+    "pitfalls": [
+      "Delayed referral because vision came back",
+      "Labelling it retinal migraine without vascular tests",
+      "Missing giant cell arteritis"
+    ],
+    "management": [
+      "Same-day TIA or stroke assessment: Admit if recent or high risk",
+      "Stroke prevention: As for other transient ischaemic attacks",
+      "Carotid endarterectomy: Within 2 weeks for suitable patients with more than 70 percent stenosis and other risk factors",
+      "Anticoagulation: For atrial fibrillation",
+      "Urgent steroid treatment: If giant cell arteritis is likely",
+      "Calcium channel blocker: For proven vasospasm; avoid triptans"
+    ],
+    "references": [
+      "Update on the evaluation of transient vision loss. Clinical Ophthalmology, 2016. https://pmc.ncbi.nlm.nih.gov/articles/PMC4755435/"
+    ],
+    "crossLinks": [
+      "carotid_artery_stenosis",
+      "central_retinal_artery_occlusion",
+      "arteritic_anterior_ischaemic_optic_neuropathy"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Update on the evaluation of transient vision loss. Clinical Ophthalmology, 2016",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4755435/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "amaurosis_fugax-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Dilated eye examination",
+          "cells": [
+            {
+              "text": "Emboli, retinal haemorrhage, swollen disc or other eye disease"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Carotid imaging",
+          "cells": [
+            {
+              "text": "Doppler, CT or MR angiography, done urgently"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "ECG and echocardiogram",
+          "cells": [
+            {
+              "text": "Atrial fibrillation or cardiac embolus"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "ESR and CRP",
+          "cells": [
+            {
+              "text": "For giant cell arteritis in older patients"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MRI brain",
+          "cells": [
+            {
+              "text": "Silent infarcts in about a quarter"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antiphospholipid tests",
+          "cells": [
+            {
+              "text": "Only for recurrent unexplained episodes or a history of clots"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "amaurosis_fugax-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Giant cell arteritis",
+          "cells": [
+            {
+              "text": "Older patient with headache or raised markers"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Retinal migraine or vasospasm",
+          "cells": [
+            {
+              "text": "Diagnosis of exclusion; true cases are rare"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Occipital TIA, migraine aura or seizure",
+          "cells": [
+            {
+              "text": "Both eyes affected"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Uhthoff phenomenon",
+          "cells": [
+            {
+              "text": "Blur with heat in demyelination"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "amaurosis_fugax-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Same-day TIA or stroke assessment",
+          "cells": [
+            {
+              "text": "Admit if recent or high risk"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Stroke prevention",
+          "cells": [
+            {
+              "text": "As for other transient ischaemic attacks"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Carotid endarterectomy",
+          "cells": [
+            {
+              "text": "Within 2 weeks for suitable patients with more than 70 percent stenosis and other risk factors"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Anticoagulation",
+          "cells": [
+            {
+              "text": "For atrial fibrillation"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Urgent steroid treatment",
+          "cells": [
+            {
+              "text": "If giant cell arteritis is likely"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Calcium channel blocker",
+          "cells": [
+            {
+              "text": "For proven vasospasm; avoid triptans"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

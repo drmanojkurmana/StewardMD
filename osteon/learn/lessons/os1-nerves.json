@@ -1,0 +1,124 @@
+{
+ "id": "os1-nerves",
+ "unit": "os1",
+ "level": "mbbs",
+ "minutes": 4,
+ "review": "ai_drafted",
+ "title": {
+  "en": "Test the nerve before you touch the limb",
+  "hi": "हाथ लगाने से पहले नस जाँचें"
+ },
+ "idea": {
+  "en": "A nerve lost after a reduction is yours. A nerve lost before it is the injury's.",
+  "hi": "बिठाने के बाद गई नस आपके नाम। पहले गई नस चोट के नाम।"
+ },
+ "see": {
+  "img": "films/humerusshaft.webp",
+  "alt": {
+   "en": "The shaft of the humerus is broken and the lower piece has tilted",
+   "hi": "Humerus बीच से टूटा है और निचला टुकड़ा झुका है"
+  },
+  "caption": {
+   "en": "The radial nerve runs against this bone",
+   "hi": "Radial नस इसी हड्डी से सटकर जाती है"
+  },
+  "credit": "Drawn from BodyParts3D, © The Database Center for Life Science, CC BY 4.0",
+  "hotspots": [
+   {
+    "x": 0.59,
+    "y": 0.48,
+    "label": {
+     "en": "Break",
+     "hi": "फ्रैक्चर"
+    },
+    "note": {
+     "en": "The nerve is trapped or stretched here.",
+     "hi": "नस यहाँ दबती या खिंचती है।"
+    }
+   }
+  ]
+ },
+ "why": {
+  "steps": [
+   {
+    "en": "Rock tests the median nerve. Paper tests the radial.",
+    "hi": "पत्थर median नस जाँचता है। काग़ज़ radial।"
+   },
+   {
+    "en": "Scissors tests the ulnar. The OK sign tests the anterior interosseous.",
+    "hi": "कैंची ulnar। OK का निशान anterior interosseous।"
+   },
+   {
+    "en": "In the leg: lift the foot and big toe, then push down.",
+    "hi": "पैर में: पंजा और अँगूठा ऊपर उठाएँ, फिर नीचे दबाएँ।"
+   },
+   {
+    "en": "Add one spot of skin for each nerve.",
+    "hi": "हर नस के लिए त्वचा की एक जगह छूकर जाँचें।"
+   },
+   {
+    "en": "Write it with the time. Test again after every reduction and cast.",
+    "hi": "समय के साथ लिखें। हर बार बिठाने और प्लास्टर के बाद फिर जाँचें।"
+   }
+  ],
+  "analogy": {
+   "en": "Check the wiring before and after you move the wall.",
+   "hi": "दीवार हिलाने से पहले और बाद में तार जाँचें।"
+  }
+ },
+ "spot": [
+  {
+   "en": "Children play rock, paper, scissors even when scared.",
+   "hi": "डरे हुए बच्चे भी पत्थर-काग़ज़-कैंची खेल लेते हैं।"
+  },
+  {
+   "en": "A cast that hides the thumb hides the nerve.",
+   "hi": "जो प्लास्टर अँगूठा ढकता है, वह नस भी छिपाता है।"
+  }
+ ],
+ "todo": [
+  {
+   "en": "Do the four hand signs on yourself, naming each nerve.",
+   "hi": "चारों निशान खुद बनाएँ और हर नस का नाम लें।"
+  }
+ ],
+ "remember": {
+  "en": "Rock, paper, scissors, OK.",
+  "hi": "पत्थर, काग़ज़, कैंची, OK।"
+ },
+ "check": [
+  {
+   "q": {
+    "en": "After a humerus shaft break the patient cannot lift the wrist. Which nerve?",
+    "hi": "Humerus टूटने के बाद मरीज़ कलाई नहीं उठा पा रहा। कौन सी नस?"
+   },
+   "o": [
+    {
+     "en": "Ulnar",
+     "hi": "Ulnar"
+    },
+    {
+     "en": "Radial",
+     "hi": "Radial"
+    },
+    {
+     "en": "Median",
+     "hi": "Median"
+    }
+   ],
+   "a": 1,
+   "why": {
+    "en": "The radial nerve lies on the back of the humerus and lifts the wrist.",
+    "hi": "Radial नस humerus के पीछे सटी है और कलाई उठाती है।"
+   }
+  }
+ ],
+ "test": {
+  "mcqTopic": "ort-nerve-injuries"
+ },
+ "glossary": [],
+ "sources": [
+  "UMEM pearl: Quick nerve tests for the injured hand, https://umem.org/educational_pearls/3606",
+  "StatPearls: Humeral shaft fractures, https://www.ncbi.nlm.nih.gov/books/NBK448074/"
+ ]
+}

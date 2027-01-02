@@ -1,6 +1,7 @@
 {
   "id": "paraganglioma",
   "name": "Paraganglioma",
+  "hyTerms": ["neural crest-derived","chromaffin or glomus cells","autonomic paraganglia","catecholamines","adrenergic syndrome","local mass effect","germline mutations","succinate dehydrogenase complex genes","pseudohypoxic state","hypoxia-inducible factors","Neuroendocrine tumour","extra-adrenal paraganglia","carotid body","cranial nerve palsies","pulsatile tinnitus","phaeochromocytoma","SDHB, SDHD, SDHC","SDHB mutations","malignant (metastatic) disease","noradrenaline","dopamine","Somatostatin receptor PET","alpha-adrenergic blockade","beta-blockade","hypertensive crisis","catecholamine-induced cardiomyopathy","unopposed alpha vasoconstriction","methoxytyramine","SDHx","SDHB immunohistochemistry","phenoxybenzamine","doxazosin","volume expansion","radionuclide therapy","I-131 MIBG","lutetium-177 DOTATATE peptide receptor therapy","Cascade genetic testing"],
   "aliases": [
     "extra-adrenal phaeochromocytoma",
     "glomus tumour (head and neck paraganglioma)",
@@ -60,13 +61,14 @@
     "references": [
       "Williams Textbook of Endocrinology",
       "Endocrine Society Clinical Practice Guideline on phaeochromocytoma and paraganglioma",
-      "WHO Classification of Tumours: Endocrine and Neuroendocrine Tumours"
+      "WHO Classification of Tumours: Endocrine and Neuroendocrine Tumours",
+      "FDA approval of belzutifan for locally advanced, unresectable or metastatic pheochromocytoma or paraganglioma in patients aged 12 years and older, 14 May 2025 (LITESPARK-015)"
     ],
     "crossLinks": [],
     "management": [
       "Complete surgical resection is the definitive treatment for localised paraganglioma",
       "For catecholamine-secreting tumours, preoperative alpha-adrenergic blockade with phenoxybenzamine or doxazosin followed by beta-blockade, together with volume expansion, before any surgery or intervention",
-      "Systemic treatment of metastatic disease with radionuclide therapy such as I-131 MIBG or lutetium-177 DOTATATE peptide receptor therapy, cytotoxic chemotherapy or external-beam radiotherapy",
+      "Systemic treatment of metastatic disease with the oral HIF-2 alpha inhibitor belzutifan (FDA approved May 2025 for locally advanced, unresectable or metastatic disease from age 12), radionuclide therapy such as I-131 MIBG or lutetium-177 DOTATATE peptide receptor therapy, cytotoxic chemotherapy or external-beam radiotherapy",
       "Germline genetic testing across the SDHx and extended panel with genetic counselling, recommended in essentially all patients",
       "Lifelong biochemical and imaging surveillance for multifocal, recurrent and metastatic disease, particularly with SDHB mutations",
       "Cascade genetic testing and screening of at-risk relatives",
@@ -111,6 +113,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of paraganglioma."
+    },
+    {
+      "id": "paraganglioma-pheochromocytoma-paraganglioma-ppgl-total-management",
+      "title": "Pheochromocytoma & Paraganglioma (PPGL) Total Management",
+      "page": "/kb/pathways/pheochromocytoma-paraganglioma-ppgl-total-management.html"
     }
   ],
   "tables": [
@@ -446,6 +453,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "paraganglioma-fig1",
+      "type": "image",
+      "title": "Extra Adrenal Paraganglioma Imaging",
+      "src": "v1/kb/media/paraganglioma-fig1.webp",
+      "alt": "Abdominal CT and DOTATATE PET showing para aortic mass plus neck diagram of glomus tumors.",
+      "caption": "Para aortic paraganglioma on CT and DOTATATE with neck diagram. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

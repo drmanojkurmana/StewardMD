@@ -167,8 +167,10 @@
   function signOutInstead() {
     try { localStorage.removeItem(K_LASTUNLOCK); } catch (e) {}
     try { var b = document.getElementById("sessionSignOut"); if (b) { b.click(); return; } } catch (e) {}
+    var rel = null, go = function () { location.reload(); };
+    try { if (window.SMD_HOSPITAL_AUTH && SMD_HOSPITAL_AUTH.releaseAccount) rel = SMD_HOSPITAL_AUTH.releaseAccount(); } catch (e) {}
     try { localStorage.removeItem("stewardmd_account"); } catch (e) {}
-    location.reload();
+    if (rel) rel.then(go, go); else go();
   }
 
   // ---- shared overlay shell ----
@@ -249,20 +251,21 @@
       }
       var rows = opt("pin", "keypad", "Set a PIN", "A 4–6 digit code, works on any device");
       if (bioAvailable) rows += opt("biometric", "fingerprint", "Face ID / Touch ID", "Fastest, no code to remember");
-      if (!isInstitutional) rows += opt("none", "warn", "No lock, open automatically", "Anyone with this phone opens your patient data. Personal devices only.");
+      rows += opt("none", "warn", "No lock, open automatically", "Anyone with this phone opens your patient data. Your choice, change it any time from Account.");
       el.innerHTML =
         '<div class="smdal-card">' +
           '<div class="smdal-h">Lock StewardMD</div>' +
-          '<div class="smdal-sub">Choose how to open the app on this device.' + (isInstitutional ? " Your profile has a hospital on file, so a PIN or Face ID/Touch ID is required." : " You can change this later from Account.") + '</div>' +
+          '<div class="smdal-sub">Choose how to open the app on this device.' + (isInstitutional ? " A PIN or Face ID/Touch ID is recommended on a hospital device. It is your choice, and you can change it later from Account." : " This is optional. You can change it later from Account.") + '</div>' +
           '<div class="smdal-opts">' + rows + '</div>' +
           // grace is the same own-risk class as "no lock": personal devices only, off by default
-          (isInstitutional ? "" : '<label class="smdal-chk"><input type="checkbox" id="salGrace"' + (graceOn() ? " checked" : "") + '><span>Don\'t ask again if I reopen the app within 2 hours</span></label>') +
-          (_fromManage ? '<button class="smdal-ghost" id="salKeep">' + (configured() ? "Keep current setting" : "Not now") + '</button>' : "") +
+          ('<label class="smdal-chk"><input type="checkbox" id="salGrace"' + (graceOn() ? " checked" : "") + '><span>Don\'t ask again if I reopen the app within 2 hours</span></label>') +
+          '<button class="smdal-ghost" id="salKeep">' + (configured() ? "Keep current setting" : "Skip, no lock for now") + '</button>' +
         '</div>';
       var g = el.querySelector("#salGrace");
       if (g) g.onchange = function () { lset(K_GRACE, g.checked ? "2h" : "0"); };
       var keep = el.querySelector("#salKeep");
-      if (keep) keep.onclick = closeOverlay;
+      // Optional (owner 2026-10-30): skipping the first-run chooser settles on "no lock" so it is not asked at every boot.
+      if (keep) keep.onclick = function () { if (!_fromManage && !configured()) lset(K_METHOD, "none"); closeOverlay(); };
       el.onclick = function (e) {
         var b = e.target.closest && e.target.closest("[data-m]"); if (!b) return;
         var m = b.getAttribute("data-m");
@@ -460,14 +463,25 @@
   // provider signed them in, at boot and on every later sign-in (SMD_ACCOUNT.onChange). Waits
   // until the app actually owns the screen (no sign-in / intro / verify gate, no boot splash, no
   // first-run profile form, which hands over via promptSetup() itself), then insists: the
-  // first-run chooser has no close. Institutional rule uses the profile's hospital.
+  // first-run chooser can be skipped (optional since 2026-10-30). Institutional rule uses the profile's hospital.
   var _ensuring = false;
   function screenBusy() {
     try {
       var EA = window.SMD_EMAIL_AUTH || {};
       if (EA.gateUp && EA.gateUp()) return true;
       if (EA.flowOpen && EA.flowOpen()) return true;
-      return !!document.getElementById("smdBootSplash");
+      if (document.getElementById("smdBootSplash")) return true;
+      /* Onboarding order (owner 2026-11-27, docs/research/ONBOARDING_ORDER.md option 3B): offer the
+       * lock chooser only after the first screen is up and nothing else (ResearchMD, a sheet, the
+       * tour) is open. Unlocking an existing lock is untouched. smd_onb_legacy="1" restores the old order. */
+      var legacy = false; try { legacy = localStorage.getItem("smd_onb_legacy") === "1"; } catch (e2) {}
+      var O = window.SMD_PROFILE_SETUP && window.SMD_PROFILE_SETUP._onb;
+      if (!legacy && O) {
+        if (!O.firstScreen()) return true;
+        var busy = false; try { busy = O.busy(); } catch (e3) {}
+        if (busy && !document.getElementById("smdApplock")) return true;
+      }
+      return false;
     } catch (e) { return false; }
   }
   function ensureSetup() {
@@ -479,7 +493,7 @@
         if (configured() || document.getElementById("smdApplock")) { _ensuring = false; return; }
         var p = window.SMD_ACCOUNT && window.SMD_ACCOUNT.profile && window.SMD_ACCOUNT.profile();
         if (!p || !p.signedIn || p.isGuest) { _ensuring = false; return; }
-        if (screenBusy()) { if (++tries < 240) setTimeout(tick, 500); else _ensuring = false; return; }
+        if (screenBusy()) { if (++tries < 720) setTimeout(tick, 500); else _ensuring = false; return; }   // up to 6 min, then next app open
       } catch (e) { _ensuring = false; return; }
       _ensuring = false;
       var EA = window.SMD_EMAIL_AUTH, uid = null;
@@ -502,6 +516,20 @@
     promptSetup: promptSetup,
     manage: manage,
     grace: graceOn,
+    // Re-check the person at a sensitive step (signing an endoscopy report). Uses the method they set for the app
+    // lock: biometrics, or their PIN (same attempt limits as the lock screen). Resolves { ok, code, text }.
+    // No method set: { ok:false, code:"no-method" } so the caller refuses; it never passes without a check.
+    confirmIdentity: function (reason, pin) {
+      var m = method();
+      if (m === "biometric") return verifyBiometric(reason || "Confirm it is you");
+      if (m !== "pin") return Promise.resolve({ ok: false, code: "no-method", text: "Set an app lock (PIN or Face ID) in Settings first." });
+      var wait = blockedMs();
+      if (wait) return Promise.resolve({ ok: false, code: "blocked", text: "Too many wrong PINs. Try again in " + Math.ceil(wait / 60000) + " min." });
+      return verifyPin(String(pin || "")).then(function (ok) {
+        if (ok) { clearFails(); return { ok: true }; }
+        recordFail(); return { ok: false, code: "wrong-pin", text: "Wrong PIN. Try again." };
+      });
+    },
     _relockDue: relockDue, // test seam
   };
 })();

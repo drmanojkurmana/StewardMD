@@ -3,7 +3,7 @@
  "module": "rad-interventional",
  "subject": "radiology",
  "title": "Interventional radiology: core techniques and high-yield facts",
- "minutes": 7,
+ "minutes": 8,
  "steps": [
   {
    "tx": "Interventional radiology uses **image guidance** such as fluoroscopy, ultrasound and CT to treat disease through needles and catheters rather than open surgery. Most procedures start with **Seldinger technique**, in which a needle enters a vessel, a guidewire passes through it, and a sheath or catheter is then advanced over the wire. Knowing this sequence helps you answer questions on access routes and complications.",
@@ -103,6 +103,17 @@
    }
   },
   {
+   "tx": "The image shows a catheter inside the **renal artery** with alternating widening and narrowing labelled **beading** and thin **stenosis webs** giving a pile of plates look along the vessel into the kidney. The lesson identifies this pattern as **fibromuscular dysplasia**, seen mainly in young women and often involving renal and carotid arteries, distinct from corkscrew collaterals, Takayasu changes and Lyre sign.",
+   "say": "Look at the angiogram. Dye fills the renal artery where a catheter tip sits, and the vessel shows repeated bulges separated by narrow webs like beads on a string. The lesson teaches that this beaded pattern points to fibromuscular dysplasia of young women, typically of renal and carotid vessels, and helps separate it from other classic patterns that suggest different vascular diseases.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/rad-interventional-gen1.webp",
+    "alt": "Angiogram showing a catheter in the renal artery with beaded widening and narrow webs along the vessel.",
+    "caption": "Catheter angiogram showing beaded renal artery with narrow webs, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Embolisation agents are picked according to how long the blockage should last. **Temporary** agents such as Gelfoam and thrombin dissolve or resorb, whereas **permanent** agents such as embospheres and detachable coils remain in place. Uterine artery embolisation suits intramural fibroids under 7 cm, heavy menstrual bleeding and uterine AVMs. In tuberculosis with massive haemoptysis, the **bronchial artery** is the usual culprit and should be assessed first.",
    "say": "Embolisation agents are picked according to how long the blockage should last. Temporary agents such as Gelfoam and thrombin dissolve or resorb, whereas permanent agents such as embospheres and detachable coils remain in place. Uterine artery embolisation suits intramural fibroids under 7 centimetres, heavy menstrual bleeding and uterine AVMs. In tuberculosis with massive haemoptysis, the bronchial artery is the usual culprit and should be assessed first.",
    "vis": {
@@ -146,6 +157,51 @@
    "tx": "Image-guided procedures carry specific risks. Fine-needle biopsy of a **pheochromocytoma** is contraindicated because it can trigger a catastrophic hypertensive crisis, so the tumour should be identified before any adrenal lesion is aspirated. A pulmonary artery catheter advanced too far can cause pulmonary infarction and haemoptysis, so it must be withdrawn. Vertebroplasty uses polymethyl methacrylate cement for osteoporotic or malignant compression fractures.",
    "say": "Image-guided procedures carry specific risks. Fine-needle biopsy of a pheochromocytoma is contraindicated because it can trigger a catastrophic hypertensive crisis, so the tumour should be identified before any adrenal lesion is aspirated. A pulmonary artery catheter advanced too far can cause pulmonary infarction and haemoptysis, so it must be withdrawn. Vertebroplasty uses polymethyl methacrylate cement for osteoporotic or malignant compression fractures.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Most interventional procedures use Seldinger access: needle, wire, then catheter. Cerebral angiography prefers the transfemoral route, and four vessel digital subtraction angiography investigates subarachnoid haemorrhage. Fibromuscular dysplasia looks beaded in young women. Gelfoam is temporary and coils are permanent. Pheochromocytoma must not be biopsied with a fine needle because of hypertensive crisis. PAIR suits selected hydatid cysts only.",
+   "say": "High-yield for the exam: Most interventional procedures use Seldinger access: needle, wire, then catheter. Cerebral angiography prefers the transfemoral route, and four vessel digital subtraction angiography investigates subarachnoid haemorrhage. Fibromuscular dysplasia looks beaded in young women. Gelfoam is temporary and coils are permanent. Pheochromocytoma must not be biopsied with a fine needle because of hypertensive crisis. PAIR suits selected hydatid cysts only.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Seldinger order",
+      "Needle, wire, then sheath"
+     ],
+     [
+      "Cerebral access",
+      "Transfemoral preferred"
+     ],
+     [
+      "SAH cause",
+      "Four vessel DSA"
+     ],
+     [
+      "Fibromuscular dysplasia",
+      "String of beads, young women"
+     ],
+     [
+      "Buerger sign",
+      "Corkscrew wrist and ankle"
+     ],
+     [
+      "Lyre sign",
+      "Splayed carotids, body tumour"
+     ],
+     [
+      "TB haemoptysis",
+      "Check bronchial artery first"
+     ],
+     [
+      "Adrenal biopsy ban",
+      "Pheochromocytoma crisis risk"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [

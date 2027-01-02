@@ -3,7 +3,7 @@
  "module": "sva-arterial",
  "subject": "surgery",
  "title": "Arterial disease and aneurysms: CLTI, ALI, AAA, carotid and mesenteric",
- "minutes": 8,
+ "minutes": 6,
  "steps": [
   {
    "tx": "**Claudication** (**calf** cramp on walking relieved by rest, **ABPI** below 0.9 confirms PAD, **toe pressures** diabetics calcified, **duplex** maps stenoses, **supervised exercise** first-line claudication walks further, **smoking cessation** statin antiplatelet risk cuts, **WIfI** grades wound ischaemia infection, **CLTI** rest pain ulcer gangrene) with **runs** (**treadmill** distances tracks, **toe** waveforms screens) measures; **train** (exercise programmes) builds. Legs warn.",
@@ -19,6 +19,17 @@
    "tx": "**Aneurysm** (**ultrasound** screening men 65 smokes, **5.5 cm** repair men ESVS SVS, **growth** fast sacs earlier, **EVAR** frail hostile abdomens stent grafts, **open** young fit durable, **EVAR-1** early wins late converge, **rupture** hypotensive permissive balloon control, **surveillance** endoleak hunts) with **sizes** (**CT** necks angles, **sac** diameters tracks) measures; **fix** (elective before rupture) saves. Aortas swell.",
    "say": "One-off ultrasound screens older smoking men while five-point-five centimetres triggers repair, stents for frail and open for fit. Sizes save.",
    "vis": null
+  },
+  {
+   "tx": "This coronal scan shows a **5.5 cm infrarenal aneurysm**, the diameter that triggers repair in men. A single **ultrasound scan** finds these silent swellings in men over 65 who smoke, long before rupture. Frail patients usually receive **EVAR** stent grafts while fit young patients gain the most durable result from open tube grafts. Rapid growth on surveillance also forces earlier action, and every repair needs lifelong follow up.",
+   "say": "This coronal scan shows a 5.5 cm infrarenal aneurysm, the diameter that triggers repair in men. A single ultrasound scan finds these silent swellings in men over 65 who smoke, long before rupture. Frail patients usually receive EVAR stent grafts while fit young patients gain the most durable result from open tube grafts. Rapid growth on surveillance also forces earlier action, and every repair needs lifelong follow up.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/sva-arterial-gen1.webp",
+    "alt": "Coronal CT angiogram shows an infrarenal aneurysm at repair threshold beside EVAR stent graft and open tube graft repair diagrams.",
+    "caption": "Infrarenal aneurysm at repair threshold with two repair options, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
   },
   {
    "tx": "**Ischaemia** (**sudden** painful pale pulseless cold numb, **Rutherford** viable threatened irreversible grades, **heparin** immediate clot halts, **embolectomy** Fogarty atrial fibrillation, **thrombolysis** graft thrombosis lyses, **fasciotomy** reperfusion swelling frees, **amputation** insensate rigor mortis) with **finds** (**echo** cardiac sources, **angiography** cutoffs menisci) sources; **rush** (six-hour muscle) hurries. Limbs pale.",
@@ -40,6 +51,51 @@
    "tx": "**Mesenteric** (**pain** food fear weight loss chronic, **two-vessel** disease angioplasty stents, **acute** embolic AF pain out of proportion lactate, **NOMI** low flow resuscitate papaverine class, **Buerger** young smokers stop or lose limbs, **Raynaud** white blue red vasospasm calcium class, **outlet** neurogenic thoracic rib resects) with **flows** (**CTA** flaps emboli, **tonometry** doubt resolves) probes; **feed** (bowel rest TPN bridges) rests. Guts ache.",
    "say": "Food-fear pain with two-vessel disease stents while out-of-proportion acute pain rushes embolectomy, and Buerger quits smoke. Bowels warn.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Arterial disease and aneurysms present as calf claudication relieved by rest, confirmed when ABPI is below 0.9. Supervised walking is first-line care, with smoking cessation, a statin, and an antiplatelet drug. When a good vein exists, bypass outperforms angioplasty for limb-threatening disease. Repair an infrarenal aneurysm at 5.5 cm in men, using EVAR for frail patients and open repair for the fit. Symptomatic carotid narrowing near seventy percent needs prompt endarterectomy. Sudden pale pulseless pain gets immediate heparin.",
+   "say": "High-yield for the exam: Arterial disease and aneurysms present as calf claudication relieved by rest, confirmed when ABPI is below 0.9. Supervised walking is first-line care, with smoking cessation, a statin, and an antiplatelet drug. When a good vein exists, bypass outperforms angioplasty for limb-threatening disease. Repair an infrarenal aneurysm at 5.5 cm in men, using EVAR for frail patients and open repair for the fit. Symptomatic carotid narrowing near seventy percent needs prompt endarterectomy. Sudden pale pulseless pain gets immediate heparin.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Claudication proof",
+      "Calf pain with ABPI below 0.9"
+     ],
+     [
+      "First treatment",
+      "Supervised exercise plus risk drugs"
+     ],
+     [
+      "Bypass choice",
+      "Good vein beats angioplasty"
+     ],
+     [
+      "Aneurysm trigger",
+      "Repair men at 5.5 cm"
+     ],
+     [
+      "Frail aorta",
+      "EVAR stent graft"
+     ],
+     [
+      "Fit aorta",
+      "Open repair is more durable"
+     ],
+     [
+      "Carotid cutoff",
+      "Symptomatic narrowing near seventy percent"
+     ],
+     [
+      "Acute limb",
+      "Immediate heparin, then clear the clot"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [

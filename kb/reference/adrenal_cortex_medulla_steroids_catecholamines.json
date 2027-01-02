@@ -1,6 +1,7 @@
 {
   "id": "adrenal_cortex_medulla_steroids_catecholamines",
   "name": "Adrenal Cortex Medulla Steroids and Catecholamines",
+  "hyTerms": ["GFR","salt","sugar","sex","Conn","hypertensive","hypokalaemic","Cushing","moon","striae","dexamethasone","Phaeo","paroxysms","alpha first","Aldosterone renin ratio","potassium","Overnight dexamethasone","ACTH","Metanephrines","MIBG","Conn versus secondary","renin direction","Cushing pituitary versus ectopic","suppression","Phaeo versus anxiety"],
   "aliases": [
     "GFR zones glomerulosa fasciculata",
     "Aldosterone RAAS potassium",
@@ -35,5 +36,16 @@
       "Overnight dexamethasone with ACTH MRI",
       "Metanephrines with MIBG CT"
     ]
-  }
+  },
+  "figures": [
+    {
+      "id": "adrenal-cortex-medulla-steroids-catecholamines-fig1",
+      "type": "image",
+      "title": "Adrenal Gland Zonation and Hormones",
+      "src": "v1/kb/media/adrenal-cortex-medulla-steroids-catecholamines-fig1.webp",
+      "alt": "Histological 3D cross section of the adrenal gland illustrating the capsule, zona glomerulosa, zona fasciculata, zona reticularis, and medulla with their respective secretory hormones.",
+      "caption": "Block diagram showing adrenal cortex histological zones, secreted hormones, and central medulla. Illustration: StewardMD original.",
+      "ar": 1.3405
+    }
+  ]
 }

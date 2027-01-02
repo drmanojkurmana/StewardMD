@@ -1,6 +1,7 @@
 {
   "id": "leprosy",
   "name": "Leprosy (Hansen's Disease)",
+  "hyTerms": ["Mycobacterium leprae","acid-fast, rod-shaped bacterium","Schwann cells","Ridley-Jopling spectrum","epithelioid/giant-cell granulomas","lepra cells","globi","phenolic glycolipid PGL-1","M. lepromatosis","diffuse leprosy of Lucio and Latapi","hypopigmented or erythematous skin lesion","loss/impairment of sensation","bacteriologic index","multidrug therapy","rifampin, dapsone, and clofazimine","paucibacillary disease","multibacillary disease","Type 1 (reversal) reaction","erythema nodosum leprosum (ENL)","silent neuritis","Lucio's phenomenon","corneal anaesthesia","lagophthalmos","Slit-skin smear","Lepromin (Mitsuda) skin test","Semmes-Weinstein monofilament","glucose-6-phosphate dehydrogenase deficiency","Eye-Hand-Foot (EHF) score"],
   "system": "Infectious Diseases",
   "class": "infective",
   "chapter": 184,
@@ -72,16 +73,17 @@
     ],
     "severityClassification": "Ridley-Jopling classification (1962) defines five overlapping categories along the immunologic spectrum: tuberculoid (TT), borderline tuberculoid (BT), mid-borderline (BB), borderline lepromatous (BL), and lepromatous (LL), with indeterminate leprosy (IL) as an early form; immunologic resistance is strongest at TT and weakest at LL, with TT and LL relatively stable and BT/BB/BL unstable. For operational/treatment purposes the WHO simplified classification is used: paucibacillary disease = negative slit-skin smears at all sites (or, on clinical criteria, one to five skin lesions and no/only one involved nerve), and multibacillary disease = positive smear at any site (or six or more lesions and/or more than one involved nerve). The WHO disability grading system scores eyes, hands, and feet (grades 0-2), summed into the Eye-Hand-Foot (EHF) score as an overall impairment indicator (p.1405-1406).",
     "references": [
-      "Harrison 22e p.1404"
+      "Harrison 22e p.1404",
+      "World Health Organization: Guidelines for the diagnosis, treatment and prevention of leprosy. WHO Regional Office for South-East Asia, 2018"
     ],
     "crossLinks": [],
     "management": [
-      "WHO multidrug therapy combining rifampicin, dapsone and clofazimine, tailored to paucibacillary versus multibacillary classification",
+      "WHO multidrug therapy with the same three drugs, rifampicin, dapsone and clofazimine, for all patients, given for 6 months in paucibacillary and 12 months in multibacillary disease (WHO 2018)",
       "Prompt treatment of lepra reactions: corticosteroids for type 1 (reversal) reactions and neuritis, and corticosteroids, clofazimine or thalidomide for type 2 erythema nodosum leprosum",
       "Regular nerve-function assessment with sensory and motor testing, and corticosteroids for acute neuritis to prevent nerve damage and disability",
       "Protection of anaesthetic hands and feet with footwear, wound and ulcer care, and ophthalmic review for ocular involvement",
       "Physiotherapy, occupational therapy and reconstructive surgery for established deformity and disability",
-      "Contact tracing, examination of household contacts and single-dose rifampicin post-exposure prophylaxis",
+      "Contact tracing, examination of household contacts and single-dose rifampicin post-exposure prophylaxis for adult and child contacts over 2 years, with second-line regimens (clarithromycin, minocycline or a quinolone with clofazimine) for rifampicin-resistant disease",
       "Screen for glucose-6-phosphate dehydrogenase deficiency before dapsone and monitor for drug-induced haemolysis and other toxicity"
     ]
   },
@@ -108,7 +110,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: WHO multidrug therapy combining rifampicin, dapsone and clofazimine, tailored to paucibacillary versus multibacillary classification"
+          "action": "Targeted management: WHO multidrug therapy with the same three drugs, rifampicin, dapsone and clofazimine, for all patients, given for 6 months in paucibacillary and 12 months in multibacillary disease (WHO 2018)"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -116,6 +118,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of leprosy (hansen's disease)."
+    },
+    {
+      "id": "leprosy-leprosy-hansen-disease-total-management-who-2018-nlep-india-2025-uniform-3-drug-mdt",
+      "title": "Leprosy (Hansen Disease) Total Management (WHO 2018 / NLEP India 2025 Uniform 3-Drug MDT)",
+      "page": "/kb/pathways/leprosy-hansen-disease-total-management-who-2018-nlep-india-2025-uniform-3-drug-mdt.html"
     }
   ],
   "tables": [
@@ -145,7 +152,7 @@
         ],
         [
           "Management Strategy",
-          "WHO multidrug therapy combining rifampicin, dapsone and clofazimine, tailored to paucibacillary versus multibacillary",
+          "Rifampicin, dapsone and clofazimine for all, 6 months paucibacillary or 12 months multibacillary (WHO 2018)",
           "Core treatment modality"
         ],
         [
@@ -668,11 +675,20 @@
     {
       "id": "leprosy-fig1",
       "type": "image",
-      "title": "Leprosy: Clinical & Microscopic Features",
+      "title": "Lepromatous Leprosy Histology",
       "src": "v1/kb/media/leprosy-fig1.webp",
-      "alt": "Composite image showing a hypopigmented skin lesion, thickened peripheral nerve, acid-fast bacilli from a slit-skin smear, and erythema nodosum leprosum.",
-      "caption": "Key clinical signs, nerve involvement, and M. leprae on smear. Image: SB Lucas, CC0/PD, Wikimedia Commons.",
+      "alt": "Histology with H&E stain showing foamy macrophages, some with granular material, in connective tissue.",
+      "caption": "H&E stain shows foamy macrophages with intracellular bacilli. Image: SB Lucas, CC0/PD, Wikimedia Commons.",
       "ar": 1.5484
+    },
+    {
+      "id": "leprosy-fig2",
+      "type": "image",
+      "title": "Leprosy Ridley-Jopling Spectrum",
+      "src": "v1/kb/media/leprosy-fig2.webp",
+      "alt": "Immunity spectrum bar, granuloma versus foamy macrophage histology, hypopigmented plaques, leonine facies, claw hand foot drop.",
+      "caption": "Tuberculoid versus lepromatous poles, histology, skin neurology. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

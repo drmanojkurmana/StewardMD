@@ -1,6 +1,7 @@
 {
   "id": "cardiovascular_collapse_cardiac_arrest_and",
   "name": "Cardiovascular Collapse, Cardiac Arrest, and Sudden Cardiac Death",
+  "hyTerms": ["ventricular fibrillation","polymorphic VT","pulseless electrical activity","asystole","Coronary artery disease","Wolff-Parkinson-White","long QT","Brugada","catecholaminergic polymorphic VT","chain of survival","return of spontaneous circulation","shockable rhythms","Gasping (agonal) respirations","no longer than 10 seconds","Depressed left ventricular function","LVEF","targeted temperature management","cardioverter-defibrillator","Arterial blood gas","Serum electrolytes","Cardiac MRI","epinephrine challenge","sodium-channel-blocker challenge","burst suppression","status myoclonus","absent pupillary light reflex","Commotio cordis","Tension pneumothorax","Cardiac tamponade","Massive pulmonary embolism","adrenaline"],
   "system": "cardiovascular",
   "class": "non_infective",
   "chapter": 317,
@@ -145,6 +146,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of cardiovascular collapse, cardiac arrest, and sudden cardiac death."
+    },
+    {
+      "id": "cardiovascular_collapse_cardiac_arrest_and-cardiovascular-collapse-cardiac-arrest-sudden-cardiac-death-scd-prevention-total-management-esc-2022-va-scd-acc-aha",
+      "title": "Cardiovascular Collapse, Cardiac Arrest & Sudden Cardiac Death (SCD) Prevention Total Management (ESC 2022 VA/SCD / ACC/AHA)",
+      "page": "/kb/pathways/cardiovascular-collapse-cardiac-arrest-sudden-cardiac-death-scd-prevention-total-management-esc-2022-va-scd-acc-aha.html"
     }
   ],
   "tables": [
@@ -702,6 +708,17 @@
           "label": "No"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "cardiovascular-collapse-cardiac-arrest-and-fig1",
+      "type": "image",
+      "title": "Pathophysiology of Cardiac Arrest",
+      "src": "v1/kb/media/cardiovascular-collapse-cardiac-arrest-and-fig1.webp",
+      "alt": "Medical illustration of a heart with coronary artery thrombosis and chaotic myocardial conduction, accompanied by electrocardiogram strips of ventricular fibrillation and asystole.",
+      "caption": "Heart with coronary thrombosis and chaotic activity alongside ventricular fibrillation and asystole strips. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

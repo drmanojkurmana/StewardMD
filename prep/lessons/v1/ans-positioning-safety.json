@@ -3,7 +3,7 @@
  "module": "ans-positioning-safety",
  "subject": "anaesthesia",
  "title": "Patient positioning and operating room safety",
- "minutes": 5,
+ "minutes": 6,
  "steps": [
   {
    "tx": "Patient position changes **vital capacity** and lung mechanics. In **Trendelenburg** (head down), abdominal viscera push the diaphragm cephalad, so vital capacity, functional residual capacity, total lung volume and lung compliance all fall. Respiratory rate is not affected. Trendelenburg also keeps a left ventricular air bubble away from coronary ostia in air embolism, and it can raise intraocular and intracranial pressure.",
@@ -82,6 +82,17 @@
    }
   },
   {
+   "tx": "The **sitting position** suits posterior fossa surgery and cervical laminectomy, reducing bleeding and improving venous drainage. Its most serious risk is **venous air embolism** as air enters open dural sinuses above the heart. **Precordial Doppler** is the most practical early monitor. Treat by flooding the field, lowering the head, stopping nitrous oxide and supporting circulation.",
+   "say": "This lateral illustration shows a seated patient with air bubbles entering open dural venous sinuses above the heart and travelling toward the heart, with a precordial Doppler probe on the chest. The sitting position is used for posterior fossa and cervical spine surgery but venous air embolism is its most serious risk. Precordial Doppler gives the earliest practical warning, and treatment includes flooding the field with saline, lowering the head and supporting the circulation.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/ans-positioning-safety-gen1.webp",
+    "alt": "Seated surgical patient with air bubbles rising through neck veins toward the heart and a precordial Doppler probe on the chest.",
+    "caption": "Seated position showing air embolism path with Doppler monitoring, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "In **venous air embolism**, precordial Doppler is the most practical early monitor, though transoesophageal echocardiography is more sensitive. Treatment includes flooding the surgical site with saline, rescue head-down or left lateral positioning, stopping nitrous oxide and giving inotropic support. Quadriplegia results from cervical spine ischaemia when the neck is over-flexed, so keep at least two finger-breadths between chin and neck.",
    "say": "In venous air embolism, precordial Doppler is the most practical early monitor, though transoesophageal echocardiography is more sensitive. Treatment includes flooding the surgical site with saline, rescue head-down or left lateral positioning, and inotropic support. Keep at least two finger-breadths between chin and neck to prevent quadriplegia.",
    "vis": null
@@ -100,6 +111,51 @@
     "alt": "Diagram showing a patient in beach chair position, illustrating the correct cerebral pressure transducer zeroing at the external auditory meatus versus the incorrect arm cuff level.",
     "caption": "Beach chair position: correct cerebral pressure transducer zeroing",
     "ar": 1.8349
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Lithotomy position carries high risk of common peroneal nerve injury from compression against the lateral stirrup bar, causing foot drop. Ulnar nerve neuropathy is the most frequent closed-claim perioperative nerve injury, caused by direct compression in the cubital tunnel when the forearm is pronated. Prone positioning requires careful eye padding to avoid direct pressure on the globe, which causes central retinal artery occlusion or ischemic optic neuropathy. Trendelenburg positioning increases intracranial and intraocular pressures.",
+   "say": "Lithotomy position carries high risk of common peroneal nerve injury from compression against the lateral stirrup bar, causing foot drop. Ulnar nerve neuropathy is the most frequent closed-claim perioperative nerve injury, caused by direct compression in the cubital tunnel when the forearm is pronated. Prone positioning requires careful eye padding to avoid direct pressure on the globe, which causes central retinal artery occlusion or ischemic optic neuropathy. Trendelenburg positioning increases intracranial and intraocular pressures.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Lithotomy nerve injury site",
+      "Common peroneal nerve compressed against lateral stirrup bar"
+     ],
+     [
+      "Most common perioperative neuropathy",
+      "Ulnar nerve injury from cubital tunnel compression"
+     ],
+     [
+      "Arm board positioning rule",
+      "Abduction limited under 90 degrees to prevent brachial plexus stretch"
+     ],
+     [
+      "Forearm positioning in supine",
+      "Supination or neutral position protects the ulnar nerve"
+     ],
+     [
+      "Prone postoperative visual loss",
+      "Ischemic optic neuropathy and central retinal artery compression"
+     ],
+     [
+      "Trendelenburg respiratory impact",
+      "Decreases functional residual capacity by cephalad diaphragm push"
+     ],
+     [
+      "Venous air embolism position",
+      "Sitting craniotomy carries highest risk of venous air embolism"
+     ],
+     [
+      "Air embolism rescue position",
+      "Durant position: left lateral decubitus with Trendelenburg"
+     ]
+    ]
    }
   }
  ],

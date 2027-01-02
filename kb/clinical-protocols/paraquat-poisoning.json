@@ -1,0 +1,110 @@
+{
+ "id": "paraquat-poisoning",
+ "title": "Paraquat poisoning",
+ "subject": "toxicology",
+ "population": "Adults and children",
+ "basis": "international",
+ "aliases": [
+  "Paraquat herbicide poisoning",
+  "Gramoxone poisoning",
+  "Bipyridylium herbicide"
+ ],
+ "summary": "STRICTLY AVOID supplemental oxygen unless SpO2 falls below 88 to 90% (oxygen accelerates fatal pulmonary free-radical fibrosis), decontaminate early with activated charcoal or Fuller's earth, and provide aggressive supportive/renal care with early prognosis counselling.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Common agricultural herbicide self-poisoning in rural India (Gramoxone, 24% liquid); even 10 to 20 mL (>20 to 40 mg/kg) of 20% solution is frequently lethal.",
+    "Early phase (0 to 24 h): painful corrosive oropharyngeal/oesophageal burns ('paraquat tongue', yellowish-white slough), dysphagia, vomiting, and abdominal pain.",
+    "Intermediate phase (1 to 5 days): oliguric acute kidney injury (AKI), hepatocellular jaundice, metabolic acidosis, and multi-organ failure.",
+    "Late phase (5 to 21 days): progressive irreversible pulmonary fibrosis and refractory hypoxaemia."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "DO NOT administer routine supplemental oxygen! Give low-flow oxygen ONLY if SpO2 <88 to 90% (or PaO2 <50 to 55 mmHg) for comfort, as hyperoxia accelerates paraquat-induced lung destruction.",
+    "Remove contaminated clothing and wash skin/eyes copiously with water (wear gloves/PPE).",
+    "If presenting within 1 to 2 hours with protected airway: give activated charcoal (1 g/kg, max 50 to 100 g PO) or Fuller's earth / bentonite clay immediately. Avoid blind gastric lavage (risk of oesophageal perforation).",
+    "Establish IV access, start isotonic IV fluids to maintain brisk urine output, and give IV analgesia/antiemetics."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Urine sodium dithionite test (alkalinised urine + sodium dithionite turns blue/navy if paraquat present, confirms ingestion and gauges severity).",
+    "Baseline and daily RFT (creatinine/urea, rapid rise predicts mortality), LFT, CBC, ABG/lactate, electrolytes, and chest X-ray (repeat only if dyspnoeic).",
+    "Do NOT perform routine early upper GI endoscopy unless perforation/stricture suspected (high perforation risk)."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "No proven curative antidote; mortality is >50 to 70% for moderate-large ingestions.",
+    "Early GI adsorption (activated charcoal/Fuller's earth within 1 to 2 h) and careful IV fluid resuscitation without fluid overload.",
+    "Immunosuppression (IV methylprednisolone + cyclophosphamide) and IV N-acetylcysteine / Vitamin C / Vitamin E are widely used in Asian/Indian centres, though large RCTs show uncertain mortality benefit, follow institutional toxicology protocol.",
+    "Early haemoperfusion (charcoal hemoperfusion within 2 to 4 h of ingestion, if available) or haemodialysis for established AKI.",
+    "Early honest prognosis discussion and palliative comfort care (opioids + oxygen) if severe refractory respiratory failure develops."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "ALL suspected paraquat ingestions require immediate hospital admission (ICU if >10 mL ingested, corrosive burns, AKI, or acidosis) and MLC documentation.",
+    "Early nephrology referral for AKI/haemoperfusion and mandatory psychiatry evaluation prior to discharge for survivors."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Putting the patient on high-flow oxygen in the ED when SpO2 is 92 to 96% (directly accelerates lethal pulmonary fibrosis).",
+    "Passing a blind nasogastric tube for forceful gastric lavage after corrosive ingestion (risks oesophageal perforation).",
+    "Reassuring the family on Day 1 because the chest X-ray and lungs sound clear, pulmonary fibrosis often kills on Days 7 to 14."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "GI decontamination (<1 to 2 h, awake/protected airway)",
+   "dose": "Activated charcoal 50 to 100 g PO once (child 1 g/kg) OR Fuller's earth 100 to 150 g in 1 L water PO."
+  },
+  {
+   "name": "Supportive analgesia/mucosal care",
+   "dose": "Paracetamol 1 g IV q6 to 8h + IV Morphine/Fentanyl titrated for corrosive pain + Pantoprazole 40 mg IV OD + Ondansetron 4 mg IV q8h."
+  },
+  {
+   "name": "Optional antioxidant/immunosuppressive protocol (unproven; NOT routinely recommended internationally, institutional discretion only)",
+   "dose": "Cochrane 2021 found steroids + cyclophosphamide are unlikely to reduce short-term or 3-month mortality (infection risk uncertain). Where used locally: N-acetylcysteine 150 mg/kg IV over 1 h, then 50 mg/kg over 4 h, then 100 mg/kg over 16 h (or 300 mg/kg/day); +/- Methylprednisolone 1 g IV OD x 3 days + Cyclophosphamide 15 mg/kg IV OD x 2 days. (Core care remains early GI decontamination, IV hydration, avoiding supplemental O2 unless SpO2 <88-90%, and palliative care for fulminant ingestion.)"
+  },
+  {
+   "name": "Child dose",
+   "dose": "Activated charcoal 1 g/kg PO; strictly avoid routine oxygen unless SpO2 <85 to 88%."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "AKI is expected, avoid nephrotoxins and initiate renal replacement therapy early for fluid overload/hyperkalaemia/acidosis."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "Supportive care; avoid cyclophosphamide in pregnancy."
+  }
+ ],
+ "sources": [
+  {
+   "org": "McGraw Hill",
+   "title": "Goldfrank's Toxicologic Emergencies, 11th edition",
+   "year": 2019,
+   "url": "https://accessemergencymedicine.mhmedical.com/book.aspx?bookID=2569"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

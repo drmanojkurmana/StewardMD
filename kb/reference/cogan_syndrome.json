@@ -1,6 +1,7 @@
 {
   "id": "cogan_syndrome",
   "name": "Cogan syndrome",
+  "hyTerms": ["autoimmune vasculitis","interstitial keratitis","corneal stroma","vestibular apparatus","large-vessel vasculitis","vertigo","aortitis","aortic regurgitation","photophobia","scleritis","uveitis","Meniere disease","sensorineural hearing loss","tinnitus","syphilis","systemic corticosteroids","topical corticosteroids","cycloplegics","methotrexate","azathioprine","ciclosporin","mycophenolate","cyclophosphamide","TNF inhibitors","tocilizumab","rituximab","Cochlear implantation","Slit-lamp examination","Audiometry","Susac syndrome","Granulomatosis with polyangiitis","Sarcoidosis","Autoimmune inner ear disease"],
   "aliases": [
     "Cogan's syndrome",
     "interstitial keratitis with audiovestibular dysfunction",
@@ -108,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of cogan syndrome."
+    },
+    {
+      "id": "cogan_syndrome-cogan-syndrome-oculo-audiovestibular-vasculitis-total-management-aao-hns-aao-acr",
+      "title": "Cogan Syndrome (Oculo-Audiovestibular Vasculitis) Total Management (AAO-HNS / AAO / ACR)",
+      "page": "/kb/pathways/cogan-syndrome-oculo-audiovestibular-vasculitis-total-management-aao-hns-aao-acr.html"
     }
   ],
   "tables": [
@@ -448,6 +454,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "cogan-syndrome-fig1",
+      "type": "image",
+      "title": "Cogan Syndrome: Key Manifestations",
+      "src": "v1/kb/media/cogan-syndrome-fig1.webp",
+      "alt": "A composite diagram showing inflamed eye structures (cornea, sclera, uvea), inner ear damage, and aortitis with aortic valve involvement, representing Cogan syndrome.",
+      "caption": "Ocular, audiovestibular, and systemic vasculitic features of Cogan syndrome. Illustration: StewardMD original.",
+      "ar": 1.8349
     }
   ]
 }

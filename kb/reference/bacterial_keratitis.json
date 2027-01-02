@@ -1,6 +1,7 @@
 {
   "id": "bacterial_keratitis",
   "name": "Bacterial keratitis",
+  "hyTerms": ["corneal epithelial barrier","stromal necrosis","descemetocele formation","painful red eye","photophobia","corneal infiltrate","epithelial defect","stains with fluorescein","hypopyon","Contact lens wear","Pseudomonas","Staphylococci and Streptococci","Corneal scraping","Gram stain and culture","fluoroquinolone monotherapy","fortified aminoglycoside plus cephalosporin","corneal thinning","impending perforation","Acanthamoeba","pain out of proportion to signs","cycloplegic drop","corneal glue","emergency keratoplasty","dendritic","Slit-lamp examination"],
   "aliases": [
     "microbial keratitis",
     "bacterial corneal ulcer",
@@ -41,7 +42,7 @@
       "Confocal microscopy or specialised staining if Acanthamoeba or fungal infection is suspected"
     ],
     "redFlags": [
-      "Sight-threatening — central or large ulcers can scar the visual axis or perforate the cornea",
+      "Sight-threatening: central or large ulcers can scar the visual axis or perforate the cornea",
       "Rapid progression, especially in a contact lens wearer, suggesting Pseudomonas",
       "Hypopyon, corneal thinning, or descemetocele indicating impending perforation",
       "Worsening despite treatment raising suspicion of fungal or Acanthamoeba infection"
@@ -55,14 +56,15 @@
     ],
     "references": [
       "Parsons' Diseases of the Eye",
-      "Kanski's Clinical Ophthalmology"
+      "Kanski's Clinical Ophthalmology",
+      "Srinivasan M, et al. Corticosteroids for bacterial keratitis: the Steroids for Corneal Ulcers Trial (SCUT). Arch Ophthalmol 2012;130:143-150"
     ],
     "crossLinks": [],
     "management": [
       "Take a corneal scrape for Gram stain and culture, then start intensive topical broad-spectrum antibiotics such as fluoroquinolone monotherapy or fortified aminoglycoside plus cephalosporin",
       "Administer drops very frequently including overnight in significant ulcers, tapering according to clinical response and culture sensitivities",
       "Stop contact lens wear immediately and send the lens and case for culture",
-      "Provide analgesia and a cycloplegic drop for pain and ciliary spasm, and withhold topical corticosteroids until infection is controlled",
+      "Provide analgesia and a cycloplegic drop for pain and ciliary spasm; adjunctive topical corticosteroid gave no overall visual benefit in SCUT, so if used at all it is started only after at least 48 hours of effective antibiotic for culture-proven bacterial ulcers, mainly in severe central ulcers under specialist care",
       "Monitor infiltrate size, epithelial healing and corneal thinning closely, watching for descemetocele formation and perforation",
       "Escalate to tissue adhesive, corneal glue or emergency keratoplasty for impending or actual perforation",
       "Refer for specialist microscopy and tailored therapy when Acanthamoeba or fungal keratitis is suspected, particularly in unresponsive contact-lens-related disease"
@@ -106,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of bacterial keratitis."
+    },
+    {
+      "id": "bacterial_keratitis-infectious-corneal-ulcer-microbial-keratitis-total-management-aao-indian-aios",
+      "title": "Infectious Corneal Ulcer (Microbial Keratitis) Total Management (AAO / Indian AIOS)",
+      "page": "/kb/pathways/infectious-corneal-ulcer-microbial-keratitis-total-management-aao-indian-aios.html"
     }
   ],
   "tables": [
@@ -468,6 +475,29 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "bacterial-keratitis-fig1",
+      "type": "image",
+      "title": "Clinical Signs of Bacterial Keratitis",
+      "src": "v1/kb/media/bacterial-keratitis-fig1.webp",
+      "alt": "Illustration of an eye with bacterial keratitis displaying a central corneal ulcer with stromal infiltrate, intense ciliary injection, and an anterior chamber hypopyon.",
+      "caption": "Anterior segment illustration showing corneal ulceration, stromal infiltrate, ciliary injection, and hypopyon. Illustration: StewardMD original.",
+      "ar": 1.3333
+    },
+    {
+      "id": "bacterial-keratitis-fig2",
+      "type": "image",
+      "title": "Bacterial Keratitis Fluorescein Staining on Eye Photograph",
+      "src": "v1/kb/media/bacterial-keratitis-fig2.webp",
+      "alt": "Close-up eye photograph showing green fluorescein staining of a central corneal defect with red injected conjunctiva.",
+      "caption": "Close-up photograph of the eye shows bright green fluorescein staining of a central corneal epithelial defect with surrounding corneal haze. The surrounding conjunctiva is markedly injected. A kept thin black arrow points to the stained defect. Image: MohdHaneef01, CC BY 4.0, Wikimedia Commons.",
+      "ar": 1.0582,
+      "licence": "CC BY 4.0",
+      "author": "MohdHaneef01",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fluorescein-Stained_Central_Corneal_Epithelial_Defect_in_Infective_Keratitis.jpg"
     }
   ]
 }

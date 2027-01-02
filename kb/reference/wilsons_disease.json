@@ -1,6 +1,40 @@
 {
   "id": "wilsons_disease",
   "name": "Wilson's Disease",
+  "hyTerms": [
+    "ATP7B",
+    "P-type copper-transporting ATPase",
+    "biliary excretion",
+    "basal ganglia",
+    "caudate, putamen",
+    "striatum",
+    "astrogliosis",
+    "Kayser-Fleischer ring",
+    "Descemet's membrane",
+    "sunflower cataract",
+    "Fanconi",
+    "hemolytic anemia",
+    "wing-beating",
+    "risus sardonicus",
+    "dystonia",
+    "ceruloplasmin",
+    ">100 ug/24 h",
+    "hepatic copper",
+    ">200 ug per gram dry weight",
+    "Leipzig scoring system",
+    "64Cu incorporation into ceruloplasmin",
+    "H1069Q",
+    "M645R",
+    "R778L",
+    "globus pallidus",
+    "substantia nigra",
+    "red nucleus",
+    "penicillamine",
+    "trientine",
+    "Zinc salts",
+    "Coombs-negative haemolysis",
+    "liver transplantation"
+  ],
   "system": "Hepatology / Neurology",
   "class": "non_infective",
   "chapter": 427,
@@ -63,12 +97,14 @@
       "Kayser-Fleischer rings are absent in about one-third of patients with hepatic presentations, so their absence does not rule out WD (p.3339).",
       "In patients with neurologic presentations, penicillamine treatment can induce paradoxical worsening of neurologic status (p.3340)."
     ],
-    "severityClassification": "No single graded severity scale is given in the source; diagnosis is formalized using a combination of clinical, biochemical, and molecular features, collated by the Leipzig scoring system (2001, endorsed by EASL). Disease is broadly staged as presymptomatic/early symptomatic versus advanced; advanced or medically unresponsive hepatic disease is the indication for liver transplantation (p.3339-3340).",
+    "severityClassification": "No single graded severity scale is given in the reference; diagnosis is formalized using a combination of clinical, biochemical, and molecular features, collated by the Leipzig scoring system (2001, endorsed by EASL). Disease is broadly staged as presymptomatic/early symptomatic versus advanced; advanced or medically unresponsive hepatic disease is the indication for liver transplantation (p.3339-3340).",
     "references": [
       "Harrison 22e p.3338",
       "Harrison 22e p.3339",
       "Harrison 22e p.3340",
-      "Harrison 22e p.3518"
+      "Harrison 22e p.3518",
+      "European Association for the Study of the Liver, European Reference Network: EASL-ERN clinical practice guidelines on Wilson's disease. J Hepatol, 2025",
+      "Schilsky ML et al: A multidisciplinary approach to the diagnosis and management of Wilson disease: 2022 practice guidance of the American Association for the Study of Liver Diseases. Hepatology 77:1428, 2023"
     ],
     "crossLinks": [
       "movement_disorders",
@@ -78,7 +114,7 @@
       "Copper chelation with penicillamine or trientine to mobilise and enhance urinary excretion of accumulated copper in symptomatic disease",
       "Zinc salts to block intestinal copper absorption, used for maintenance and in pre-symptomatic or stable patients",
       "Dietary copper restriction avoiding shellfish, liver, nuts, chocolate and mushrooms",
-      "Regular monitoring of serum and urinary copper, liver function and full blood count, with vigilance for paradoxical early neurological worsening when starting chelation",
+      "Regular monitoring of urinary copper and exchangeable copper (relative exchangeable copper also aids diagnosis, EASL-ERN 2025), liver function and full blood count, with vigilance for paradoxical early neurological worsening when starting chelation",
       "Liver transplantation for fulminant hepatic failure or decompensated cirrhosis, which is also corrective of the metabolic defect",
       "Symptomatic support for neurological, psychiatric and haemolytic manifestations, with lifelong treatment adherence emphasised",
       "Screening of first-degree relatives and genetic counselling given autosomal recessive inheritance, with urgent escalation for acute liver failure or Coombs-negative haemolysis"
@@ -115,6 +151,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of wilson's disease."
+    },
+    {
+      "id": "wilsons_disease-wilson-disease-total-management-aasld-2022-easl-inasl-india",
+      "title": "Wilson Disease Total Management (AASLD 2022 / EASL / INASL India)",
+      "page": "/kb/pathways/wilson-disease-total-management-aasld-2022-easl-inasl-india.html"
     }
   ],
   "tables": [
@@ -168,16 +209,6 @@
       "label": "Merck Manual Professional, Wilson Disease",
       "kind": "web",
       "url": "https://www.merckmanuals.com/professional/nutritional-disorders/mineral-deficiency-and-toxicity/wilson-disease"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 360-2",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c4",
-      "label": "Tables PDF, Table 360-3",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -586,7 +617,7 @@
           "cite": "c3"
         }
       ],
-      "footnote": "(a) Zinc acetate is supplied as Galzin (Gate Pharmaceutical). Adult dose for all indications is 50 mg elemental zinc three times daily, each dose at least 1 h apart from food and drinks other than water, and at least 1 h apart from trientine or penicillamine doses. Footnotes b and c are cut off in the source image."
+      "footnote": "(a) Zinc acetate is supplied as Galzin (Gate Pharmaceutical). Adult dose for all indications is 50 mg elemental zinc three times daily, each dose at least 1 h apart from food and drinks other than water, and at least 1 h apart from trientine or penicillamine doses. Footnotes b and c are cut off in the original image."
     },
     {
       "id": "wilsons_disease-diagnostic-2",
@@ -808,6 +839,17 @@
           "label": "No"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "wilsons-disease-fig1",
+      "type": "image",
+      "title": "Wilson disease copper",
+      "src": "v1/kb/media/wilsons-disease-fig1.webp",
+      "alt": "Eye with brown ring, lumpy liver, stained brain section and bile duct diagram with cell inset.",
+      "caption": "Eye ring, cirrhotic liver, basal ganglia decay show copper overload. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

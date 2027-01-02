@@ -3,7 +3,7 @@
  "module": "mic-culture-identification",
  "subject": "microbiology",
  "title": "Culture media and bacterial identification: choosing the right medium",
- "minutes": 5,
+ "minutes": 6,
  "steps": [
   {
    "tx": "A **culture medium** is a liquid or solid preparation that supports growth of microorganisms. Basal (simple) media, such as nutrient agar and peptone water, contain no added ingredients. Special media add extra material to support fastidious organisms or to bring out characteristics. Know the four functional classes, because exam questions test them directly.",
@@ -74,9 +74,61 @@
    }
   },
   {
+   "tx": "The photograph shows a split selective plate that sorts bacteria by colour. On one side pink **lactose fermenters** grow as bright colonies, while the other side holds pale **colourless colonies** of **non fermenters**. This is the MacConkey pattern from the lesson, where bile salts suppress Gram positive growth so only Gram negative rods declare themselves. Read the colour first, then name the group.",
+   "say": "Look at the split plate. One side grows bright pink colonies, the lactose fermenters, while the other side holds pale colourless colonies, the non fermenters. This colour split is the MacConkey pattern. Bile salts suppress Gram positive organisms, so the plate selects Gram negative rods and the colour declares which group each colony belongs to. Read the colour first, then name the group.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/mic-culture-identification-gen1.webp",
+    "alt": "Split agar plate shows bright pink colonies on one side and pale colourless colonies on the other.",
+    "caption": "Split plate contrasting pink and colourless colonies, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "**Lowenstein-Jensen medium** is an egg-based selective medium used for Mycobacterium tuberculosis. **Loeffler serum slope** is an enriched medium for Corynebacterium diphtheriae and contains horse serum and glucose, not sheep blood. **Thayer-Martin agar** is selective for Neisseria gonorrhoeae. For Haemophilus ducreyi, chocolate agar enriched with IsoVitaleX is the medium of choice.",
    "say": "Lowenstein-Jensen medium is an egg-based selective medium used for Mycobacterium tuberculosis. Loeffler serum slope is an enriched medium for Corynebacterium diphtheriae, and it contains horse serum and glucose, not sheep blood. Thayer-Martin agar is selective for Neisseria gonorrhoeae. For Haemophilus ducreyi, chocolate agar enriched with IsoVitaleX is the medium of choice.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: MacConkey agar is selective and differential: bile salts suppress Gram positives, lactose fermenters turn pink, and non fermenters stay pale. Blood agar is enriched, and chocolate agar is heated blood agar for Haemophilus and Neisseria. Lowenstein Jensen medium grows Mycobacterium tuberculosis. Selenite F enriches Salmonella, and alkaline peptone water enriches Vibrio cholerae.",
+   "say": "MacConkey agar is selective and differential. Bile salts suppress Gram positives, lactose fermenters turn pink, and non fermenters stay pale. Blood agar is enriched, and chocolate agar is heated blood agar for Haemophilus and Neisseria. Lowenstein Jensen medium grows Mycobacterium tuberculosis. Selenite F enriches Salmonella, and alkaline peptone water enriches Vibrio cholerae.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "MacConkey pink colonies",
+      "Lactose fermenters like Escherichia coli"
+     ],
+     [
+      "MacConkey pale colonies",
+      "Non fermenters like Salmonella and Shigella"
+     ],
+     [
+      "Chocolate agar",
+      "Heated blood agar for Haemophilus and Neisseria"
+     ],
+     [
+      "Lowenstein Jensen medium",
+      "Egg based selective medium for tuberculosis"
+     ],
+     [
+      "Thayer Martin agar",
+      "Selective medium for Neisseria gonorrhoeae"
+     ],
+     [
+      "Selenite F broth",
+      "Enrichment for Salmonella and Shigella"
+     ],
+     [
+      "TCBS agar",
+      "Selective plate for Vibrio cholerae"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [

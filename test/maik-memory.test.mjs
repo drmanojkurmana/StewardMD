@@ -84,3 +84,16 @@ test("offline: the 8K window keeps the 4K history budget (2 turns) until measure
   assert.equal((big.match(/^Doctor:/gm) || []).length, 2);
   assert.equal(big, small, "same bytes at 4K and 8K");
 });
+
+test("a drug dose card is a chat turn: the next question is about that drug", () => {
+  // iPhone, 2026-12-18: "Dose of enoxaparin for DVT treatment", then "and in kidney failure" answered levothyroxine.
+  const fn = H.slice(H.indexOf("function maikDoseCard("), H.indexOf("function maikDrugAskCard("));
+  const run = new Function("drug", "question", "turns",
+    "var _maikTopic = null, _maikBodyHTML, body = {}, MK = {};" +
+    "function maikEscH(s) { return String(s); } function bubble() {} function scroll() {} function maikSaveThread() {} function maikV2() { return true; }" +
+    "function maikRememberTurn(q, t) { turns.push({ q: q, t: t }); }" + fn + "maikDoseCard(drug, question); return _maikTopic;");
+  const turns = [];
+  const topic = run({ generic: "Enoxaparin", dose: "1 mg/kg SC q12h", notes: "Reduce if CrCl <30" }, "Dose of enoxaparin for DVT treatment", turns);
+  assert.equal(topic.topic, "Enoxaparin"); assert.equal(topic.lastDrug, "Enoxaparin");
+  assert.equal(turns.length, 1); assert.match(turns[0].t, /Enoxaparin: 1 mg\/kg SC q12h\nReduce if CrCl <30/);
+});

@@ -1,6 +1,7 @@
 {
   "id": "parathyroid_carcinoma",
   "name": "Parathyroid carcinoma",
+  "hyTerms": ["parathyroid chief cells","parathyroid hormone","severe hypercalcaemia","bone resorption","renal calcium reabsorption","vitamin D-mediated intestinal calcium absorption","CDC73 (HRPT2) tumour-suppressor gene","germline mutations","hyperparathyroidism-jaw tumour syndrome","atypical adenoma","invasion of the capsule or vessels","invasion of adjacent structures","primary hyperparathyroidism","palpable neck mass","renal stones","bone disease","capsular or vascular invasion","complete en-bloc resection","capsular rupture","tumour spillage","calcimimetics","hypercalcaemic crisis","hoarseness","distant metastasis","tumour seeding","intact PTH","nephrolithiasis","nephrocalcinosis","sestamibi","4D-CT localisation","CDC73 (HRPT2) germline testing","Atypical parathyroid adenoma","Parathyroid hyperplasia","Familial hypocalciuric hypercalcaemia","Malignancy-associated hypercalcaemia","PTH-related peptide","Tertiary hyperparathyroidism","saline rehydration"],
   "aliases": [
     "parathyroid cancer",
     "carcinoma of parathyroid gland",
@@ -106,6 +107,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of parathyroid carcinoma."
+    },
+    {
+      "id": "parathyroid_carcinoma-parathyroid-carcinoma-total-management-nccn-aaes-endocrine-society",
+      "title": "Parathyroid Carcinoma Total Management (NCCN / AAES / Endocrine Society)",
+      "page": "/kb/pathways/parathyroid-carcinoma-total-management-nccn-aaes-endocrine-society.html"
     }
   ],
   "tables": [
@@ -453,6 +459,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "parathyroid-carcinoma-fig1",
+      "type": "image",
+      "title": "Parathyroid Carcinoma Imaging Clues",
+      "src": "v1/kb/media/parathyroid-carcinoma-fig1.webp",
+      "alt": "Neck ultrasound shows large parathyroid mass plus hand and jaw radiographs of bone disease",
+      "caption": "Neck ultrasound of infiltrative parathyroid mass with skeletal radiographs. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

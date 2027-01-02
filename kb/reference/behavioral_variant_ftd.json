@@ -1,6 +1,7 @@
 {
   "id": "behavioral_variant_ftd",
   "name": "Behavioural variant frontotemporal dementia",
+  "hyTerms": ["advance care planning","amyloid PET biomarkers","amyotrophic lateral sclerosis","apathy or inertia","atypical antipsychotics","behavioural disinhibition","C9orf72","carbohydrate craving and overeating","collateral history","episodic memory and visuospatial skills","Executive dysfunction","frontal and anterior temporal atrophy","frontal and anterior temporal lobes","frontotemporal hypometabolism","FUS","GRN","hexanucleotide expansion in C9orf72","loss of empathy","loss of insight","MAPT","motor neurone disease","salience networks","SSRIs","stereotyped or compulsive behaviours","tau or TDP-43 protein","von Economo cells"],
   "aliases": [
     "bvFTD",
     "behavioural variant FTD",
@@ -108,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of behavioural variant frontotemporal dementia."
+    },
+    {
+      "id": "behavioral_variant_ftd-behavioural-variant-frontotemporal-dementia-bvftd-total-management-aan-ean-ftdc",
+      "title": "Behavioural Variant Frontotemporal Dementia (bvFTD) Total Management (AAN / EAN / FTDC)",
+      "page": "/kb/pathways/behavioural-variant-frontotemporal-dementia-bvftd-total-management-aan-ean-ftdc.html"
     }
   ],
   "tables": [
@@ -155,11 +161,6 @@
       "id": "c1",
       "label": "Bradley and Daroff Neurology in Clinical Practice",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 371-4",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -496,7 +497,7 @@
           "cite": "c2"
         }
       ],
-      "footnote": "Source abbreviations: CBD, cortical basal degeneration; MND, motor neuron disease; PSP, progressive supranuclear palsy."
+      "footnote": "Reference abbreviations: CBD, cortical basal degeneration; MND, motor neuron disease; PSP, progressive supranuclear palsy."
     }
   ],
   "flowcharts": [
@@ -623,6 +624,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "behavioral-variant-ftd-fig1",
+      "type": "image",
+      "title": "Behavioral Variant Frontotemporal Dementia",
+      "src": "v1/kb/media/behavioral-variant-ftd-fig1.webp",
+      "alt": "Brain illustrations, clinical icons, MRI inset, Pick body and TDP43 histology panels.",
+      "caption": "Brain atrophy diagrams, clinical criteria icons, histology and MRI. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

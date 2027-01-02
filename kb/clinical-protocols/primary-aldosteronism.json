@@ -1,0 +1,125 @@
+{
+ "id": "primary-aldosteronism",
+ "title": "Primary aldosteronism",
+ "subject": "endocrinology",
+ "population": "Adults",
+ "basis": "international",
+ "aliases": [
+  "Primary aldosteronism",
+  "Conn syndrome",
+  "Hyperaldosteronism",
+  "Aldosterone-producing adenoma",
+  "Bilateral adrenal hyperplasia"
+ ],
+ "summary": "Screen for primary aldosteronism (the #1 curable cause of secondary hypertension, 5 to 10% of all HTN, ~20% of resistant HTN!) using morning Plasma Aldosterone-to-Renin Ratio (ARR) even when serum potassium is NORMAL (most PA patients are normokalaemic!).",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Resistant hypertension (BP uncontrolled on >=3 drugs including a diuretic), severe HTN (>=150 to 160/100 mmHg), hypertension in a young adult (<40 yr), HTN + adrenal incidentaloma, or HTN + obstructive sleep apnoea/atrial fibrillation.",
+    "Spontaneous or diuretic-induced HYPOKALAEMIA (muscle weakness, cramps, nocturia/polyuria) with mild metabolic alkalosis, CRITICAL: >60 to 70% of primary aldosteronism patients have NORMAL serum potassium!",
+    "Disproportionately high cardiovascular risk (stroke, LVH, atrial fibrillation, CKD) compared to essential hypertension at the exact same blood pressure."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Screen for primary aldosteronism (the #1 curable cause of secondary hypertension, 5 to 10% of all HTN, ~20% of resistant HTN!) using morning Plasma Aldosterone-to-Renin Ratio (ARR) even when serum potassium is NORMAL (most PA patients are normokalaemic!); after biochemical confirmation, distinguish unilateral aldosterone-producing adenoma (curable by laparoscopic adrenalectomy) from bilateral adrenal hyperplasia (treated with Spironolactone or Eplerenone).",
+    "Correct hypokalaemia FIRST before drawing an Aldosterone-to-Renin Ratio (low K+ suppresses aldosterone secretion and causes false-negative ARR!).",
+    "Check interfering medications: MUST stop Spironolactone/Eplerenone/Amiloride for 4 to 6 weeks before ARR; for tight BP control during testing, switch temporarily to non-interfering drugs (Verapamil SR, Prazosin/Doxazosin, Hydralazine).",
+    "Draw morning (8 to 10 AM) upright (seated 5 to 15 min after being up >=2 h) Plasma Aldosterone Concentration (PAC) and Plasma Renin Activity (PRA) or Direct Renin Concentration (DRC) on unrestricted dietary salt."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "1st-line Screen: Morning Plasma Aldosterone-to-Renin Ratio (ARR), positive when PAC >=10 to 15 ng/dL, suppressed renin (PRA <1.0 ng/mL/h or low DRC), AND ARR >20 to 30 (ng/dL per ng/mL/h). (Note: spontaneous hypokalaemia + suppressed renin + PAC >20 ng/dL is diagnostic without confirmatory testing!).",
+    "Confirmatory testing (endocrinology, if borderline): Seated IV Saline Infusion Test (2 L 0.9% NaCl over 4 h, PAC fails to suppress <5 to 10 ng/dL), Oral Salt Loading Test, or Captopril Challenge.",
+    "Subtype localisation (ONLY after biochemical confirmation!): Adrenal CT scan (excludes adrenocortical carcinoma >4 cm) PLUS Adrenal Venous Sampling (AVS, gold standard to prove unilateral vs bilateral aldosterone excess before surgery in patients >=35 years, because adrenal incidentalomas on CT are common and misleading!)."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Unilateral Aldosterone-Producing Adenoma (Conn's, confirmed by AVS or age <35 yr with classic solitary >1 cm adenoma + severe hypokalaemia): Laparoscopic unilateral adrenalectomy (cures hypokalaemia in ~100% and cures/markedly improves HTN in ~80 to 90%).",
+    "Bilateral Adrenal Hyperplasia (most common subtype, ~60%) or non-surgical candidates: Lifelong Mineralocorticoid Receptor Antagonist (MRA), Spironolactone (1st-line) OR Eplerenone (if gynaecomastia/breast tenderness/sexual side effects on spironolactone), titrated to normalise K+, control BP, AND ideally unsuppress renin! Pair with low-sodium diet (<2 g/day)."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Immediate admission ONLY for severe hypokalaemic paralysis/arrhythmia (K+ <2.5 mEq/L) or hypertensive emergency.",
+    "Endocrinology referral for confirmatory testing, adrenal CT, Adrenal Venous Sampling (AVS), and surgical vs lifelong MRA management."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Ruling out primary aldosteronism because serum potassium is normal (>60% of cases are normokalaemic!).",
+    "Sending a patient >35 years directly to adrenalectomy based on CT alone without Adrenal Venous Sampling (CT misclassifies unilateral vs bilateral PA in ~30 to 40% of older adults!).",
+    "Continuing Spironolactone in a pregnant woman (anti-androgenic risk to male fetus)."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "1st-line Medical Therapy (Bilateral PA / pre-op)",
+   "dose": "Spironolactone 12.5 to 25 mg PO OD initially, titrate every 2 to 4 weeks up to 50 to 100 mg/day (max 200 to 400 mg/d; monitor K+ and creatinine 1 to 2 wk after each dose change; warn men of dose-dependent gynaecomastia)."
+  },
+  {
+   "name": "2nd-line MRA (anti-androgen-free, if gynaecomastia/menstrual irregularity)",
+   "dose": "Eplerenone 25 mg PO BID, titrate up to 50 mg PO BID (shorter half-life, give BID!)."
+  },
+  {
+   "name": "Alternative K+-sparing (if MRA intolerant)",
+   "dose": "Amiloride 5 to 10 mg PO OD to BID."
+  },
+  {
+   "name": "BP control during ARR diagnostic washout (minimal renin/aldosterone interference)",
+   "dose": "Verapamil SR 120 to 240 mg OD, Prazosin 1 to 5 mg BID, or Hydralazine 25 to 50 mg BID."
+  },
+  {
+   "name": "Child dose",
+   "dose": "Rare in children (consider familial hyperaldosteronism Type I, glucocorticoid-remediable aldosteronism [GRA], treat with low-dose dexamethasone/amiloride)."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Use Spironolactone/Eplerenone VERY cautiously if eGFR 30 to 45 (check K+ within 1 week) and AVOID if eGFR <30 or K+ >5.0 to 5.2 mEq/L."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "STOP Spironolactone immediately (anti-androgenic, can feminise male fetus!). Use Eplerenone (cautiously if severe) or Amiloride + Labetalol/Nifedipine/Methyldopa + KCl supplementation."
+  }
+ ],
+ "sources": [
+  {
+   "org": "Endocrine Society",
+   "title": "The Management of Primary Aldosteronism: Case Detection, Diagnosis, and Treatment: An Endocrine Society Clinical Practice Guideline",
+   "year": 2016,
+   "url": "https://doi.org/10.1210/jc.2015-4061"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ },
+ "figures": [
+  {
+   "id": "primary-aldosteronism-fig1",
+   "type": "image",
+   "title": "Primary Aldosteronism Subtypes & Effects",
+   "src": "v1/kb/media/primary-aldosteronism-fig1.webp",
+   "alt": "Diagram showing a unilateral adrenal adenoma and bilateral adrenal hyperplasia, leading to aldosterone excess, sodium retention, potassium wasting, hypertension, and damage to the heart and kidneys.",
+   "caption": "Unilateral adenoma or bilateral hyperplasia lead to aldosterone excess, causing hypertension and organ damage. Illustration: StewardMD original.",
+   "ar": 1.8349,
+   "credit": "StewardMD",
+   "licence": "StewardMD original"
+  }
+ ]
+}

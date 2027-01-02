@@ -187,7 +187,7 @@
       '<meta name="viewport" content="width=device-width, initial-scale=1">' +
       '<title>StewardMD - SknX educational skin report</title><style>' + BRAND_CSS + '</style></head><body>' +
       '<div class="sknx-pdf-page">' +
-        '<div class="sknx-pdf-hdr"><div class="sknx-pdf-brand">StewardMD</div><div class="sknx-pdf-tag">SknX AI - Educational Skin Report</div></div>' +
+        '<div class="sknx-pdf-hdr"><div class="sknx-pdf-brand">Steward<span style="color:#0f9d8a">MD</span></div><div class="sknx-pdf-tag">SknX AI - Educational Skin Report</div></div>' +
         '<div class="sknx-pdf-rule"></div>' +
         html(reportPayload) +
       '</div></body></html>';
@@ -201,7 +201,7 @@
         var name = filename + ".html";
         P.Filesystem.writeFile({ path: name, data: docHtml, directory: "CACHE", encoding: "utf8" })
           .then(function () { return P.Filesystem.getUri({ path: name, directory: "CACHE" }); })
-          .then(function (r) { return P.Share.share({ title: "StewardMD - SknX educational skin report", files: [r.uri], dialogTitle: "Save as PDF / Print / Share" }); })
+          .then(function (r) { try { window.SMD_HAPTICS && SMD_HAPTICS.light(); } catch (e0) {} return P.Share.share({ title: "StewardMD - SknX educational skin report", files: [r.uri], dialogTitle: "Save as PDF / Print / Share" }); })
           .catch(function () {});
         return;
       }

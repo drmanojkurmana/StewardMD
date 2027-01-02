@@ -1,6 +1,7 @@
 {
   "id": "aortoiliac_stenting_inflow",
   "name": "Aortoiliac Stenting and Inflow",
+  "hyTerms": ["Focal iliac disease","kissing forks","precise ostia","inflow durable","Focal stents first","Kiss diseased forks","Preserve hypogastrics","ABI for proof","Duplex for patency","Completion runs for forks","Endovascular versus bypass by focality","Balloon versus self-expanding by mouth","Stage versus single by kidneys","Walk with tablets","preserved pelvises","Focal iliac disease stents first"],
   "aliases": [
     "TASC grading",
     "Kissing stents",
@@ -46,6 +47,13 @@
       "alt": "Diagram of aortoiliac stenting showing kissing stents at the bifurcation, preserving hypogastric arteries for TASC lesions.",
       "caption": "Aortoiliac stenting with kissing stents, preserving hypogastrics for TASC lesions. Illustration: StewardMD original.",
       "ar": 1.8349
+    }
+  ],
+  "algorithms": [
+    {
+      "id": "aortoiliac_stenting_inflow-aortoiliac-stenting-and-inflow-total-management-acc-aha-pad-2024-esc-esvs",
+      "title": "Aortoiliac Stenting and Inflow Total Management (ACC/AHA PAD 2024 / ESC / ESVS)",
+      "page": "/kb/pathways/aortoiliac-stenting-and-inflow-total-management-acc-aha-pad-2024-esc-esvs.html"
     }
   ]
 }

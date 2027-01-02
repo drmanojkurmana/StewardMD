@@ -83,7 +83,7 @@
       '<label class="mkp-f"><span>Route</span><select data-mk-drug="route" data-mk-i="' + i + '">' + opt(ROUTES, d.route) + "</select></label>" +
       '<label class="mkp-f"><span>Days of cycle</span><input data-mk-drug="days" data-mk-i="' + i + '" value="' + esc(d.days) + '" placeholder="1  or  1,8,15"></label>' +
       '<label class="mkp-f"><span>Frequency</span><input data-mk-drug="frequency" data-mk-i="' + i + '" value="' + esc(d.frequency) + '" placeholder="once / BID"></label>' +
-      '<label class="mkp-f mkp-wide"><span>Notes</span><input data-mk-drug="notes" data-mk-i="' + i + '" value="' + esc(d.notes) + '" placeholder="premed, infusion time, source..."></label>' +
+      '<label class="mkp-f mkp-wide"><span>Notes</span><input data-mk-drug="notes" data-mk-i="' + i + '" value="' + esc(d.notes) + '" placeholder="premed, infusion time, reference..."></label>' +
       (exDose(d) ? '<div class="mkp-exdose">' + ms("calculate") + esc(exDose(d)) + "</div>" : "") +
       "</div>";
   }

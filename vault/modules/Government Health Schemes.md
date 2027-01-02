@@ -368,3 +368,88 @@ Deps: [[Decisions]]
   The import needs re-parsing; D1 not fixed yet.
 - MaiK's scheme vocabulary (aarogyasri -> `andhra-pradesh/ap-ntr-vaidya-seva` + `telangana/telangana-aarogyasri`,
   pmjay -> `central`, cmchis -> `tamil-nadu`, mjpjay -> `maharashtra` with 0 packages) lives in `edge-router.js` SCHEMES.
+
+## iPad (2026-11-04, iPad standards pass)
+- On `html.smd-tablet` at 1000 px and wider, a package tapped in a Browse package list or in Search results opens in a
+  pane beside the list (`openDetailSplit` in `govschemes.js`, root class `.gs-split`, layout in `ipad-clinical.css`).
+  `renderList` / `renderBrowseBody` clear the split, so changing level or tab returns to the full-width list. Phones
+  and narrow Split View keep the push to the detail screen.
+
+## 2026-11 look (flag `smd_ref_ui2`, default ON, 2026-11-10)
+- Shared with [[ICD Search]]: `ref-ui.js` (`window.SMD_REFUI`: flag, search field with clear button, composed
+  empty/error block with Try again, loading rows, copy) and `ref-ui.css` (every rule scoped to `.r2`, which
+  `open()` toggles on `#gsOverlay` on each open). Same system as the OPD queue's new screen: one emerald, green-tinted
+  greys, the iPhone's own face, surfaces 24 / controls 14 / tags 8, 44px targets, tokens only below the palette block.
+- **Kill switch:** `?refui=0` or `localStorage smd_ref_ui2=0` brings back the earlier screen untouched (its markup
+  branches and `govschemes.css` are still there). If `ref-ui.js` is missing from the bundle the module falls back by itself.
+- New here: states, schemes and categories are grouped lists, package rows lead with name then amount + tier (tier is still always shown, "tier not stated" when missing), "Showing 40 of 85 packages" line, Try again on a failed load, long detail values sit under their label. Fixed for both looks: the breadcrumb showed an empty last crumb at the scheme level (now "Scheme"). No API or data change.
+- Tests: `test/ref-ui.test.mjs` (flag, helpers), `test/run-ref-ui.mjs` + `test/ref-ui-harness.html` (headless
+  Chrome, every state of both screens, flag off, 320/390, light/dark; CI `.github/workflows/ref-ui.yml`).
+  Reference screenshots: `docs/ref-ui/screens/`. **Not yet seen on a phone.**
+
+## 2027-01-01 — AP re-export, Telangana absurd prices, empty-field display
+- Owner: Scheme Search on his phone did not have AP code M5.14, and Telangana
+  General Medicine rows all showed ₹23,00,38,00,88,00,10,350. Fresh export from
+  the official portal (drntrvaidyaseva.ap.gov.in/asri_proceduresearch) is 3,713
+  rows and was verified **identical row-for-row to the existing repo seed**,
+  M5.14 included (CARDIOLOGY, Medical management of Atrial Fibrillation, IP,
+  ₹15,000) — so live D1 does not match the repo seed. Fix in PR (not merged at
+  time of writing): `functions/db/govschemes_replace_ap_2027-01-01.sql` deletes
+  every AP scheme_version, then the regenerated seed (version_label
+  `2027-01-01 portal export`, source URL recorded, `verified`) re-inserts all
+  3,713; `.github/workflows/govschemes-d1-update.yml` runs both against remote
+  D1 on merge to main (production environment, same Cloudflare token as the
+  Worker deploy — its D1 scope is unconfirmed) and verifies AP count / M5.14 /
+  zero absurd amounts. Ingester now has deterministic IDs and rejects
+  ≥₹1-crore amounts and duplicate natural keys. Exact code search is now
+  case-insensitive (`upper(treatment_code) = upper(?)`).
+- Telangana absurd amounts (the 2026-10-04 concatenated-digits defect, now seen
+  live on the owner's phone): the replace SQL zeroes every
+  `package_amount`/`rider_amount` ≥ ₹1 crore in all jurisdictions, so the UI
+  says "Amount not stated"; `govschemes.js` `inr()` also refuses ≥₹1 crore
+  (same rule as MaiK). Parser/ingester guards added so concatenation cannot
+  recur (`parse_telangana_rtf.py` rejects multi-token/>7-digit amount fields;
+  `ingest_telangana.py` drops+reports ≥₹1-crore rows). **True Telangana prices
+  are still not fixed and were not guessed** — they need a clean re-parse of
+  the owner-supplied source RTF, which is not in the repo.
+- Empty-field display (owner, Telangana M2.16.2A detail): ICD code `-`, rate
+  tier "not stated" and pre-authorisation "Not required" were circled. Those
+  are absent in the Telangana source (native `-` placeholder, single price so
+  no tier, `preauth_required` never set by importers) — not hidden data, and
+  no ICD codes/tiers were invented. UI now hides empty/placeholder fields
+  (`-`, `--`, `NA`, `N/A`, `null`), shows rate tier / pre-authorisation only
+  when actually stated, drops empty Codes / Amount & stay / Reference
+  sections, and falls back package_name → treatment_code → "Unnamed package"
+  for blank treatment names. The replace SQL also blanks stored `-`/`NA`
+  placeholders in icd/ichi/package code, treatment type and pre/post
+  investigation. "Amount not stated" is kept — that one is honest.
+- Phone proof pending: merged ≠ live. After merge + workflow success (+ OTA
+  for the `govschemes.js` display fixes), owner checks M5.14 and a Telangana
+  package on his phone.
+- ICD crosswalk (owner, same day: "every scheme should have all applicable ICD
+  codes and vice versa"): new `package_icd_codes` table in the govschemes D1
+  (`functions/db/govschemes_icd_crosswalk.sql`, run by the same workflow),
+  populated only from source-published `packages.icd_code` values (multi-code
+  fields split; placeholders never migrate). Package detail returns
+  `icd_codes[]` and shows them as chips; `GET /api/schemes/by-icd?code=&system=`
+  (exact code + children `<code>.x`) and ICD code detail's `scheme_packages[]`
+  give the reverse direction. **Audit counts (repo seeds, 2027-01-01): 28,755
+  rows across 13 `data/govschemes/sql/*.sql` seeds hold zero real ICD codes
+  (Kerala 2,206 all `XXX`, rest blank); AP 3,713 has no ICD column.** So most
+  packages are unmapped until a clinically reviewed name → ICD-10 mapping is
+  built — that mapping is the next step, not auto-guessed here, and no screen
+  claims a package is mapped when it is not.
+- Telangana tier amounts solved (official portal checked 2027-01-01,
+  rajivaarogyasri.telangana.gov.in Current Procedures): medical rows publish
+  `Routine Ward-2300 HDU-3800 ICU without Ventilator-8800 ICU with
+  Ventilator-10350` as one amount field — that concatenation IS
+  23003800880010350 (183 rows share the string; M2.30A/M2.11A/M2.22A/M2.16.2A
+  verified). Parser now parses that pattern explicitly (package_amount =
+  Routine Ward base, rate_tier = full breakdown, amount_raw preserved; other
+  multi-number amounts still rejected), and the replace SQL repairs the exact
+  known value in live D1 before zeroing any other absurd amount. Official
+  current tables hold 1,561 priced entries (Surgical 1,059 + Medical 502) vs
+  1,867 rows from the older owner RTF in D1 — full Telangana re-import from
+  the official tables is pending an extraction route (no Excel export on the
+  portal; browser extraction could not capture the complete table), so the
+  exact-repair + guards ship first and true full replacement follows.

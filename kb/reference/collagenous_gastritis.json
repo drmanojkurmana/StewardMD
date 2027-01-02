@@ -1,6 +1,7 @@
 {
   "id": "collagenous_gastritis",
   "name": "Collagenous gastritis",
+  "hyTerms": ["subepithelial collagen","lamina propria","subepithelial fibroblast sheath","collagenous colitis","iron-deficiency anaemia","subepithelial collagen band","nodular or mosaic mucosa","coeliac disease","duodenal sampling","coeliac serology","dilated capillaries","acid suppression","corticosteroids","intravenous iron","failure to thrive","Upper gastrointestinal endoscopy","special stains","Full blood count","iron studies","Helicobacter pylori testing","collagenous sprue","Lymphocytic gastritis","Autoimmune (atrophic) gastritis","Amyloidosis","proton-pump inhibitor","budesonide","gluten-free diet"],
   "aliases": [
     "collagenous gastropathy"
   ],
@@ -103,6 +104,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of collagenous gastritis."
+    },
+    {
+      "id": "collagenous_gastritis-lymphocytic-collagenous-gastritis-total-management-acg-esge-naspghan",
+      "title": "Lymphocytic & Collagenous Gastritis Total Management (ACG / ESGE / NASPGHAN)",
+      "page": "/kb/pathways/lymphocytic-collagenous-gastritis-total-management-acg-esge-naspghan.html"
     }
   ],
   "tables": [
@@ -434,6 +440,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "collagenous-gastritis-fig1",
+      "type": "image",
+      "title": "Collagenous Gastritis: Histology & Endoscopy",
+      "src": "v1/kb/media/collagenous-gastritis-fig1.webp",
+      "alt": "Histological image of gastric mucosa with thickened subepithelial collagen band and inflammatory infiltrate, alongside an endoscopic view of nodular gastric mucosa.",
+      "caption": "Histology shows thickened collagen band; endoscopy may reveal nodular mucosa. Illustration: StewardMD original.",
+      "ar": 1.8349
     }
   ]
 }

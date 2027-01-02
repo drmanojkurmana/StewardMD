@@ -343,7 +343,8 @@
     if (!pairs.length && topic.subject && topic.module) pairs = [{ s: topic.subject, m: topic.module }];
     H.loadMany(pairs, H.stepMsg).then(function (lists) {
       var items = [];
-      lists.forEach(function (l) { (l.items || []).forEach(function (it) { items.push(it); }); });
+      // Flagged (image missing, wrong key) or held items never enter a chapter, the same rule as every other test.
+      lists.forEach(function (l) { (l.items || []).forEach(function (it) { if (it && !it.hold && !(it.flags && it.flags.length)) items.push(it); }); });
       var ty = typeOf(topic);
       var matched = matchConcepts(outline, items, ty);
       var weak = null;
@@ -382,7 +383,7 @@
       else H.run(list, "study", title);
     }, function () {
       H.stack().pop();
-      H.paint(H.bar(escH(NUCLEUS360.name), escH(topic.title), "back") + '<div class="pn-body"><p class="pn-err" role="alert">Questions need a connection. Check the connection and try again.</p><button type="button" class="pn-btn" data-act="back">Back</button></div>');
+      H.paint(H.bar(escH(NUCLEUS360.name), escH(topic.title), "back") + '<div class="pn-body"><p class="pn-err" role="alert">' + (G.PREP_BANK_MSG || String)("Questions need a connection. Check the connection and try again.") + '</p><button type="button" class="pn-btn" data-act="back">Back</button></div>');
     });
   }
   function openOutline(topic) {
@@ -509,7 +510,7 @@
     });
     H.push(function () {
       H.paint(H.bar(escH(NUCLEUS360.name + " summary"), escH(topic.title), "back") + '<div class="pn-body"><section class="pn-panel"><p class="pn-t2eb">' + escH(NUCLEUS360.tagline) + "</p>" +
-        '<ul class="pn-t2dl">' + per.map(function (p) { return "<li><b>" + escH(p.title) + "</b> — " + escH(p.conf ? p.conf : "not attempted") + (p.revise ? " · revise" : " · done") + "</li>"; }).join("") + "</ul></section>" +
+        '<ul class="pn-t2dl">' + per.map(function (p) { return "<li><b>" + escH(p.title) + "</b>: " + escH(p.conf ? p.conf : "not attempted") + (p.revise ? " · revise" : " · done") + "</li>"; }).join("") + "</ul></section>" +
         '<h2 class="pn-sec">One-page revision list</h2><section class="pn-panel"><ul class="pn-t2dl">' + lines.map(function (l) { return "<li>" + escH(l) + "</li>"; }).join("") + "</ul></section>" +
         '<p class="pn-mut pn-small">Shared from ' + escH(NUCLEUS360.name + ": " + NUCLEUS360.tagline) + ".</p></div>");
     });

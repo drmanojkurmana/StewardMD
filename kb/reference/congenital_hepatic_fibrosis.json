@@ -1,6 +1,7 @@
 {
   "id": "congenital_hepatic_fibrosis",
   "name": "Congenital hepatic fibrosis",
+  "hyTerms": ["ductal plate malformation","ectatic bile ductules","dense portal fibrosis","presinusoidal portal hypertension","synthetic function","ciliopathy","PKHD1","fibrocystin","renal cystic disease","Caroli disease","autosomal recessive polycystic kidney disease","splenomegaly","variceal bleeding","cholangitis","combined liver-kidney transplantation","Haematemesis","melaena","hypersplenism","cirrhosis","oesophageal varices","Magnetic resonance cholangiopancreatography","Liver biopsy","Upper gastrointestinal endoscopy","Genetic testing","Caroli syndrome","Non-cirrhotic (idiopathic) portal hypertension","Schistosomal periportal fibrosis","Autosomal dominant polycystic liver disease","Portal vein thrombosis","band ligation","non-selective beta-blockers","terlipressin","octreotide","TIPS","liver transplantation"],
   "aliases": [
     "CHF",
     "ductal plate malformation",
@@ -108,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of congenital hepatic fibrosis."
+    },
+    {
+      "id": "congenital_hepatic_fibrosis-congenital-hepatic-fibrosis-total-management-aasld-easl-naspghan",
+      "title": "Congenital Hepatic Fibrosis Total Management (AASLD / EASL / NASPGHAN)",
+      "page": "/kb/pathways/congenital-hepatic-fibrosis-total-management-aasld-easl-naspghan.html"
     }
   ],
   "tables": [
@@ -457,6 +463,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "congenital-hepatic-fibrosis-fig1",
+      "type": "image",
+      "title": "Congenital Hepatic Fibrosis",
+      "src": "v1/kb/media/congenital-hepatic-fibrosis-fig1.webp",
+      "alt": "Illustration showing liver histology with periportal fibrosis and abnormal bile ductules, alongside a diagram of splenomegaly and esophageal varices.",
+      "caption": "Histology and clinical features of congenital hepatic fibrosis. Illustration: StewardMD original.",
+      "ar": 1.8349
     }
   ]
 }

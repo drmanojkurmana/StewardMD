@@ -1,5 +1,5 @@
 {
- "module": "bio-transcription-splicing",
+ "module": "bio-transcription",
  "subject": "biochemistry",
  "title": "RNA transcription, post-transcriptional processing, and spliceosome defects",
  "minutes": 6,
@@ -90,7 +90,7 @@
    }
   },
   {
-   "tx": "Primary pre-mRNA undergoes 5-prime 7-methylguanosine capping and 3-prime polyadenylation in the nucleus. The spliceosome then excises non-coding introns at invariant splice junctions prior to export. Primary mRNA transcripts undergo essential post-transcriptional modifications within the nucleus prior to export. A 7-methylguanosine cap is added to the 5-prime end to ensure ribonuclease protection and ribosome recognition.",
+   "tx": "Primary pre-mRNA undergoes 5-prime 7-methylguanosine capping and 3-prime polyadenylation in the nucleus. The spliceosome then excises non-coding introns at invariant splice junctions prior to export. Primary mRNA transcripts undergo essential **post-transcriptional** modifications within the nucleus prior to export. A 7-methylguanosine cap is added to the 5-prime end to ensure ribonuclease protection and ribosome recognition.",
    "say": "Primary pre-mRNA undergoes 5-prime 7-methylguanosine capping and 3-prime polyadenylation in the nucleus. The spliceosome then excises non-coding introns at invariant splice junctions prior to export. Primary mRNA transcripts undergo essential post-transcriptional modifications within the nucleus prior to export. A 7-methylguanosine cap is added to the 5-prime end to ensure ribonuclease protection and ribosome recognition.",
    "vis": {
     "kind": "image",
@@ -177,6 +177,62 @@
      [
       "t4",
       "t5"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Skipping of exon 7 in **SMN2** leaves motor neurons short of functional SMN protein in spinal muscular atrophy. The lower panel shows antisense drug **nusinersen** binding ISS-N1 in intron 7, displacing hnRNP A1 repression so the **spliceosome** with U1 and U2 retains exon 7. Restored full length transcript yields functional SMN protein, and the upper panel links that molecular correction to rescued motor neuron supply.",
+   "say": "Start at SMN2 pre mRNA with exons 6 7 and 8, then find nusinersen bound at ISS N1 in intron 7 blocking the repressor. With the silencer displaced the spliceosome keeps exon 7 and full length SMN protein returns. Follow the arrow to the rescued motor neuron showing restored protein supply in spinal muscular atrophy.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/bio-transcription-splicing-gen1.webp",
+    "alt": "Spliceosome with U1 and U2 on SMN2 pre mRNA exons while nusinersen binds ISS N1 in intron 7 and a rescued motor neuron produces SMN protein.",
+    "caption": "SMN2 splicing correction by nusinersen restoring exon 7 and rescuing motor neurons. Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Eukaryotic pre-mRNA splicing is catalyzed by the spliceosome, composed of U1, U2, U4, U5, and U6 small nuclear ribonucleoproteins. Splicing removes introns defined by conserved 5' GU donor and 3' AG acceptor dinucleotide boundaries. The 2' hydroxyl of the branch site adenosine attacks the 5' donor splice site, generating a characteristic lariat intermediate. Systemic lupus erythematosus features anti-Smith autoantibodies directed against spliceosomal snRNPs. Spinal muscular atrophy treatments utilize antisense oligonucleotides like nusinersen to modulate exon splicing.",
+   "say": "High-yield for the exam: Eukaryotic pre-mRNA splicing is catalyzed by the spliceosome, composed of U1, U2, U4, U5, and U6 small nuclear ribonucleoproteins. Splicing removes introns defined by conserved 5' GU donor and 3' AG acceptor dinucleotide boundaries. The 2' hydroxyl of the branch site adenosine attacks the 5' donor splice site, generating a characteristic lariat intermediate. Systemic lupus erythematosus features anti-Smith autoantibodies directed against spliceosomal snRNPs. Spinal muscular atrophy treatments utilize antisense oligonucleotides like nusinersen to modulate exon splicing.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Conserved intron splice junctions",
+      "5' GU splice donor site and 3' AG splice acceptor site"
+     ],
+     [
+      "Branch point nucleophile",
+      "Adenosine 2' hydroxyl group forming 2'-5' phosphodiester bond lariat"
+     ],
+     [
+      "U1 snRNP function",
+      "Base pairs specifically with conserved 5' splice donor consensus sequence"
+     ],
+     [
+      "U2 snRNP function",
+      "Binds branch point sequence, activating the branch site adenosine"
+     ],
+     [
+      "Anti-Smith (anti-Sm) antibody",
+      "Highly specific serological marker for SLE directed against core snRNP proteins"
+     ],
+     [
+      "Anti-U1 RNP antibody",
+      "Highly specific diagnostic marker for mixed connective tissue disease"
+     ],
+     [
+      "Beta-thalassemia splice site mutation",
+      "Mutations disrupting splice junctions cause aberrant splicing and beta-globin loss"
+     ],
+     [
+      "Nusinersen (Spinraza) mechanism",
+      "Antisense oligonucleotide promoting exon 7 inclusion in SMN2 mRNA transcripts"
      ]
     ]
    }

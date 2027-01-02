@@ -1,6 +1,7 @@
 {
   "id": "familial_adenomatous_polyposis",
   "name": "Familial adenomatous polyposis",
+  "hyTerms": ["germline loss-of-function variant in APC","tumour-suppressor gene","Wnt signalling pathway","beta-catenin accumulation","crypt-cell proliferation","adenoma-carcinoma sequence","autosomal dominant","de novo","colorectal adenomas","colorectal cancer","attenuated phenotype","duodenal and periampullary adenomas","gastric fundic gland polyps","desmoid tumours","osteomas","Risk-reducing colectomy","MUTYH-associated","cascade testing","Germline APC sequencing","side-viewing duodenoscopy","Thyroid ultrasound","Lynch syndrome","Serrated polyposis syndrome","Polymerase proofreading-associated polyposis","Juvenile polyposis syndrome","Peutz-Jeghers syndrome","restorative proctocolectomy","sulindac","COX-2 inhibitor","papillary thyroid carcinoma","Turcot syndrome","ages 10 to 12 years","APC protein truncation testing"],
   "aliases": [
     "APC",
     "FAP",
@@ -114,6 +115,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of familial adenomatous polyposis."
+    },
+    {
+      "id": "familial_adenomatous_polyposis-familial-adenomatous-polyposis-total-management-acg-nccn-bsg",
+      "title": "Familial Adenomatous Polyposis Total Management (ACG / NCCN / BSG)",
+      "page": "/kb/pathways/familial-adenomatous-polyposis-total-management-acg-nccn-bsg.html"
     }
   ],
   "tables": [
@@ -454,6 +460,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "familial-adenomatous-polyposis-fig1",
+      "type": "image",
+      "title": "FAP: Clinical & Pathological Features",
+      "src": "v1/kb/media/familial-adenomatous-polyposis-fig1.webp",
+      "alt": "A composite image showing multiple colorectal polyps on colonoscopy, microscopic view of an adenoma, and funduscopic image of congenital hypertrophy of the retinal pigment epithelium (CHRPE) in FAP.",
+      "caption": "Key clinical and pathological manifestations of Familial Adenomatous Polyposis (FAP) across organ systems. Illustration: StewardMD original.",
+      "ar": 1.8349
     }
   ]
 }

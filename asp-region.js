@@ -54,7 +54,7 @@
       h += '</div>';
     }
     h += '<div id="aspRegionBody" aria-live="polite">' + bodyHTML() + '</div>';
-    h += '<div style="margin-top:10px;font:500 10.5px/1.45 system-ui;color:var(--slate-soft,#64748b)">% <b>resistant</b> (red = worse), with isolates tested. A, W, R = WHO AWaRe group. Figures from fewer than 30 isolates are marked. ICMR national guidance remains the baseline; check your own hospital antibiogram. Tap a value for its source.</div>';
+    h += '<div style="margin-top:10px;font:500 10.5px/1.45 system-ui;color:var(--slate-soft,#64748b)">% <b>resistant</b> (red = worse), with isolates tested. A, W, R = WHO AWaRe group. Figures from fewer than 30 isolates are marked. ICMR national guidance remains the baseline; check your own hospital antibiogram. Tap a value for its reference.</div>';
     h += '<button type="button" onclick="ASP._abgOpenFull()" style="margin-top:8px;border:1px solid var(--line,#e2e8f0);background:none;border-radius:9px;padding:8px 10px;font:700 12px system-ui;color:var(--tl,#0f766e);cursor:pointer">Open the full antibiogram</button>';
     return h + '</div>';
   }
@@ -77,10 +77,10 @@
     var t = st.table(info.scope, strat.spec, strat.set), rows = st.orgRows(t, org, strat.cohort);
     var name = info.borrowed ? "ICMR (National)" : (info.prof.label || info.prof.name);
     var head = info.borrowed ? '<div style="font:600 11.5px/1.4 system-ui;color:#B45309;margin-bottom:6px">No antibiogram is held for ' + esc(info.prof.name) + '; ICMR national figures are shown.</div>' : "";
-    if (!rows.length) return head + note('<i>' + esc(org) + '</i>: no ' + (strat.only ? esc(strat.only.map(function (x) { return SPEC[x] || x; }).join(" or ")) + ' ' : '') + 'data in <b>' + esc(name) + '</b>' + (strat.only ? ' (for meningitis only CSF figures, read with meningitis breakpoints, apply)' : '') + '. Choose another source above, or open the full antibiogram.');
+    if (!rows.length) return head + note('<i>' + esc(org) + '</i>: no ' + (strat.only ? esc(strat.only.map(function (x) { return SPEC[x] || x; }).join(" or ")) + ' ' : '') + 'data in <b>' + esc(name) + '</b>' + (strat.only ? ' (for meningitis only CSF figures, read with meningitis breakpoints, apply)' : '') + '. Choose another reference above, or open the full antibiogram.');
     var want = ctx.spec[0], fb = "";
-    if (want && !strat.specMatch) fb = "This source has no " + (SPEC[want] || want) + " figures; the figures for " + (SPEC[strat.spec] || strat.spec) + " are shown instead" + (strat.spec === "all" ? " (they include urine isolates)" : "") + ". ";
-    else if (strat.wantSet && strat.wantSet !== "all" && !strat.setMatch) fb = "This source has no figures for " + (SET[strat.wantSet] || strat.wantSet) + "; the figures for " + (SET[strat.set] || strat.set) + " are shown instead. ";
+    if (want && !strat.specMatch) fb = "This reference has no " + (SPEC[want] || want) + " figures; the figures for " + (SPEC[strat.spec] || strat.spec) + " are shown instead" + (strat.spec === "all" ? " (they include urine isolates)" : "") + ". ";
+    else if (strat.wantSet && strat.wantSet !== "all" && !strat.setMatch) fb = "This reference has no figures for " + (SET[strat.wantSet] || strat.wantSet) + "; the figures for " + (SET[strat.set] || strat.set) + " are shown instead. ";
     // A pooled answer can come from another stratum drug by drug (a figure from fewer than 3
     // institutions here, a pooled one a step further out). The console asks the same function
     // reasoning does, so the two never disagree; such figures carry their own stratum.
@@ -212,7 +212,14 @@
 
   function install() {
     var origOpen = window.ASP.open;
-    window.ASP.open = function (synId) { _syn = synId; var r = origOpen.apply(window.ASP, arguments); enhance(synId); return r; };
+    window.ASP.open = function (synId) {
+      var a = arguments;
+      function go() { _syn = synId; var r = origOpen.apply(window.ASP, a); enhance(synId); return r; }
+      // FASTUP 1.3: with the antibiogram not loaded yet, wait for it (behind the loader) so the advice and the
+      // profile list are the ones the clinician gets with it loaded.
+      var st = S(); if (st && st.whenNeeded && !st.loaded()) { st.whenNeeded(go); return; }
+      return go();
+    };
     if (typeof window.ASP.openSyn === "function") {
       var origSyn = window.ASP.openSyn;
       window.ASP.openSyn = function () { var r = origSyn.apply(window.ASP, arguments); enhance(_syn); return r; };

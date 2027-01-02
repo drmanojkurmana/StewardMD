@@ -1,6 +1,7 @@
 {
   "id": "rheumatic_mitral_stenosis",
   "name": "Rheumatic mitral stenosis",
+  "hyTerms": ["commissural fusion","chordal shortening","left atrial pressure","pulmonary congestion","pulmonary hypertension","right heart strain","atrial fibrillation","left atrial thrombus","systemic embolism","loud first heart sound","opening snap","mid-diastolic rumble","apex","haemoptysis","exertional breathlessness","balloon valvuloplasty","vitamin K antagonist","beta-blockers","transoesophageal echocardiography","valve area and gradient","Cor triatriatum","Left atrial myxoma","pulmonary oedema","secondary antibiotic prophylaxis"],
   "aliases": [
     "mitral stenosis"
   ],
@@ -50,12 +51,13 @@
     ],
     "references": [
       "Valvular heart disease guidelines (standard reference)",
-      "Braunwald's Heart Disease"
+      "Braunwald's Heart Disease",
+      "Connolly SJ et al. Rivaroxaban in rheumatic heart disease-associated atrial fibrillation (INVICTUS). N Engl J Med 2022;387:978-988"
     ],
     "crossLinks": [],
     "management": [
       "Relieve congestive symptoms with diuretics and control the ventricular rate in atrial fibrillation with beta-blockers or other rate-limiting agents",
-      "Anticoagulate with a vitamin K antagonist for atrial fibrillation or left atrial thrombus",
+      "Anticoagulate with a vitamin K antagonist for atrial fibrillation or left atrial thrombus; do not substitute rivaroxaban, which caused more strokes and deaths than a vitamin K antagonist in rheumatic atrial fibrillation (INVICTUS)",
       "Refer for percutaneous balloon mitral valvuloplasty in suitable patients with favourable valve morphology",
       "Proceed to surgical mitral valve repair or replacement when valvuloplasty is unsuitable or the valve is heavily diseased",
       "Continue secondary antibiotic prophylaxis against recurrent rheumatic fever",
@@ -101,6 +103,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of rheumatic mitral stenosis."
+    },
+    {
+      "id": "rheumatic_mitral_stenosis-mitral-stenosis-total-management-acc-aha-2020-esc-2021-csi-india-rheumatic-ms",
+      "title": "Mitral Stenosis Total Management (ACC/AHA 2020 / ESC 2021 / CSI India Rheumatic MS)",
+      "page": "/kb/pathways/mitral-stenosis-total-management-acc-aha-2020-esc-2021-csi-india-rheumatic-ms.html"
     }
   ],
   "tables": [
@@ -450,6 +457,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "rheumatic-mitral-stenosis-fig1",
+      "type": "image",
+      "title": "Mitral stenosis chest radiograph",
+      "src": "v1/kb/media/rheumatic-mitral-stenosis-fig1.webp",
+      "alt": "Chest radiograph showing splayed carina, straightened border and atrial enlargement",
+      "caption": "Radiograph showing splayed carina and left atrial enlargement. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

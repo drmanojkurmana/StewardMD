@@ -247,6 +247,7 @@ default (ON) is what you get.
 | Flag | Def | Why |
 |---|---|---|
 | `smd_specialty_kits` | **ON** | The OPD EMR Specialty tab, the Home "Specialty Kits" tile and its sheet. Additive and write-safe: a kit only appends text to the assessment the doctor then saves, and is disabled until the assessment has loaded. Content `ai_drafted` pending clinical review, shown on every kit. Force off per device with `?kits=0`. See [[Specialty Kits]]. |
+| `smd_kits_compact` | **ON** | Compact kit screen (2026-11-12): one-row header (title, star for my specialty, Documents), one-line save note instead of the amber box, sticky tool title carrying the live result (`SUMS` in `specialty-kits.js`, tap to jump to the full result), kit bar flush with the bottom edge, chip-row edge fade, labelled empty burns selects, legal line 11px. Layout only, no clinical or write change. `?kitsui=0` or localStorage `smd_kits_compact=0` restores the earlier layout. Recovery tag `kits-ui-pre-compact`. See [[Specialty Kits]]. |
 | `smd_clinical_docs` | **ON** | The Home "Documents" tile and the kit Documents button ([[Clinical Documents]]). Additive; nothing is stored. Force off with `?docs=0`. |
 | `smd_review_desk` | **ON** | The Review Desk ([[Review Desk]]). Its Home tile is defOn false (reviewers add it). Local only. Force off with `?review=0`. |
 | `smd_kits_share` | **ON** | [[Colleagues]]: referrals, handovers, case rooms, hospital kit versions, kit history, review sync, and the Home "Colleagues" tile. Server route also defaults on (env `KITS_SHARE_ON=0` is its kill switch). Off per device with `smd_kits_share = "0"` or `?share=0`. |
@@ -258,7 +259,12 @@ default (ON) is what you get.
 | `smd_dose_calc` | **ON** | [[Dose Calculator]]. Owner 2026-09-28: monograph doses are verified, so the calculator ships on. Off per device with `smd_dose_calc = "0"` or `?dosecalc=0`. |
 | `smd_prep` | **ON** | [[PrepNucleus]] exam prep. Owner 2026-10-06: "Merge deploy on for all as app still not published for public." Off per device: `?prep=0` or `smd_prep = "0"`. |
 | `smd_prep_arena` | **ON** | PrepNucleus Arena (battles, daily/weekly events, boards, social). Same owner decision. Off: `?arena=0` or `smd_prep_arena = "0"`. |
-| `smd_prep_pro_enforce` | OFF | PrepNucleus free-tier limits and paywall. Stays OFF until a real payment test (owner). |
+| `smd_prep_pro_enforce` | **ON** | PrepNucleus free-tier limits and paywall. Owner 2026-12-04: "Turn ON now" (before a real payment test; risk noted in [[decisions/Decisions]]). Kill switch per device: `smd_prep_pro_enforce = "0"`. |
+| `smd_prep_sound` | OFF | PrepNucleus Sound (focus ambience + provider handoff). Requires `smd_prep`. Opt-in per device: `smd_prep_sound = "1"` or `?sound=1`; off leaves PrepNucleus unchanged. `smd_prep_sound_spotify` (mini-player) is reserved for job rs-spotify. See [[PrepNucleus-Sound]]. |
+| `smd_prep_focus` | OFF | PrepNucleus Focus (timer, Pomodoro, stopwatch, app blocking via native `SmdFocus`). Requires `smd_prep`. Opt-in: `smd_prep_focus = "1"` or `?focus=1`; off keeps the Play Focus room. See [[plans/PrepNucleus-Focus]]. |
+| `smd_onboard_story` | OFF | Onboarding particle story (`onboard-story.js`): clinician track after the welcome role picker, prep track on the first PrepNucleus open. Once per device per track (`smd_story_seen_<track>`). Opt-in: `smd_onboard_story = "1"` or `?story=1` (also replays). Off: welcome and PrepNucleus onboarding as before. Figures: NEET-PG 2025 2,30,114 appeared (NBEMS), 52,244 PG seats (NMC, Nov 2025); refresh each exam year in `STATS`. |
+| `smd_prep_medigram` | OFF | PrepReels (MediGram) short study feed. Requires `smd_prep`. Opt-in: `smd_prep_medigram = "1"` or `?medigram=1`; off leaves PrepNucleus unchanged and no PrepReels file loads. Sub-flags: `smd_prep_medigram_study` (default ON with parent), `smd_prep_medigram_discovery` OFF, `smd_prep_medigram_break` OFF, `smd_prep_medigram_youtube` ON (cleared CliniX videos via the https shim; `"0"` turns videos off). See [[PrepNucleus-MediGram]]. |
+| `smd_study` | **ON** | [[Study Studio]] (PDFs, notebooks, scans, pen) as the NoteBook tab in PrepNucleus (was "Study" until 2026-11-27). Requires `smd_prep`. Owner 2026-11-15: on for all while the app is not public. Off per device: `smd_study = "0"` or `?study=0`. |
 | `smd_neo` | **ON** (Beta) | [[Neonatal]]. Owner 2026-10-01: "Make it default on for everyone under beta label" (was OFF 2026-09-30). Content ai_drafted with Draft badges; licences not cleared (see the Decisions entry). Off per device: Experimental toggle, `?neo=0` or `smd_neo = "0"`. Per-tool `smd_neo_<dose\|prep\|inf\|fluids\|growth\|bili\|scores\|ref\|proc\|tdm>` default ON under the master; `"0"` pulls one tool. |
 
 ### Insulin  <sub>3 ON · 0 OFF</sub>
@@ -379,7 +385,7 @@ Set in Cloudflare (env or the billing-cfg KV, which wins). These are not `localS
 | `VERIFY_NAME_ONLY_MATCH` | **OFF** | Auto-verify a certificate whose registration NUMBER could not be read but whose NAME could, when the register returns exactly ONE agreeing row (council-narrowed). A loosening of the rule, so the owner turns it on; `_verify_match.js` `uniqueNameMatch`, added 2026-09-02. Everything else in that change (core-first queries, D1 on empty, initials, 0.5 confidence floor) is unconditional. |
 | `VERIFIED_PRO_DAYS` | `7` | Length of the free Pro window a doctor earns by verifying. |
 | `UNVERIFIED_PURGE_ON` | **ON** | **DESTRUCTIVE, ARMED 2026-08-27 (owner).** The 7-day unverified-account sweep acts. Set `0` for report-only. Warning emails send either way. |
-| `UNVERIFIED_PURGE_HARD_DELETE` | **ON** | **IRREVERSIBLE, ARMED 2026-08-27 (owner).** Deletes the Firebase user, after `purgeUserData()` removes their cases, verification record, budget cache and Firestore profile/directory entry. Set `0` to *disable* the account instead (reversible). |
+| `UNVERIFIED_PURGE_HARD_DELETE` | **ON** | **IRREVERSIBLE, ARMED 2026-08-27 (owner).** Deletes the Firebase user, after `purgeUserData()` removes their cases, verification record, budget cache, Firestore profile/directory entry, and (since 2026-12-07) their PREP_ARENA_DB rows: MaiK history backup, PrepNucleus sync, own decks, Arena, social and play. Set `0` to *disable* the account instead (reversible). |
 | `AI_BUDGET_ON` | **ON** | Per-tier AI allowances (`_aibudget.js`). Default ON since 2026-08-27, so verification is worth something: unverified **0**, verified-not-Pro 5k, Pro 1M, physician 3M. Set `0` for the legacy flat caps. `BUDGET_FREE_TOKENS` / `BUDGET_PRO_TOKENS` / `BUDGET_PROMAX_TOKENS` tune each rung. |
 | `UNVERIFIED_PURGE_DAYS` | `7` | Age at which an unverified account is removed. |
 | `UNVERIFIED_WARN_DAYS` | `5` | Age at which the single warning email goes out. Nobody is removed who was never warned. |
@@ -475,3 +481,58 @@ regulatory claim, `NMC_PG_LOGBOOK_REQUIREMENTS.md`.
 |---|---|---|
 | `smd_privacy_mode_enabled` (localStorage) | enabled (anything but `"0"`) | Kill switch: `"0"` removes the home-header toggle and forces privacy mode off. |
 | `smd_privacy_mode` (sessionStorage) | absent = off | The mode itself, `"1"` while on. Session only, never synced. |
+
+## Added by hand 2026-11-27 (no `*-flags.js` registry; read in `data/clinical-index.js` and Settings)
+
+| Flag | Def | Why |
+|---|---|---|
+| `smd_drug_drafts` | OFF | Shows the 126 StewardMD-authored draft drug monographs (`data/authored/`) for catalogue molecules with no US/Canadian/EU label. Owner's clinical call to turn on after review. See [[Scan-Meds and Drug Index]]. |
+| `smd_mono_plus` | **ON** | Richer drug page (`drug-mono-plus.js`, 2026-12-13): boxed-warning card and header badges, jump chips + tap-to-fold sections, Strengths, Before-the-first-dose checklist, infusion steps, lab calendar, Save + Recently viewed, Check interactions button. Off per device with `smd_mono_plus = "0"` or `?monoplus=0`; off renders the page exactly as before. See [[Scan-Meds and Drug Index]]. |
+
+## WhatsApp Share, added 2026-12-09 (`washare-flags.js`)
+
+| Flag | Def | Why |
+|---|---|---|
+| `smd_wa_share` | OFF | Master switch for WhatsApp send on Rx pad, OPD EMR, Clinical Documents, Colleagues, and Settings (`?washare=1`). Zero StewardMD server traffic; colleague mode de-identifies via `SMD_redactPHI` + `stripIdentifiers`. See [[WhatsApp Share]]. |
+| `smd_wa_share_footer` | **ON** | Appends `'Sent via StewardMD'` in the WhatsApp footer (`?washarefoot=0`, toggleable in Settings when `smd_wa_share` is ON). |
+
+## Lazy Boot, added 2026-12-12 (`lazy-boot.js`)
+
+| Flag | Def | Why |
+|---|---|---|
+| `smd_lazy_boot` | OFF | Defers 39 module script blocks (241 scripts) in `index.html` until first open (`?lazyboot=1` / `?smd_lazy_boot=1`). Default OFF while owner tests on phone; per-module kill switch `smd_lazy_boot_<name>="0"` (`?lazyboot_<name>=0`) restores eager load for any single module. See [[Lazy Boot]]. |
+
+## App Store 2.1 decisions (owner, 2026-12-26)
+- iOS only: `smd_fundx`, `smd_kardiox`, `smd_thorex`, `smd_sknx` are always off (AI readers, not clinically validated). ECG lessons (`smd_kardiox_learn`) stay. No access codes on iOS.
+- iOS only: `smd_neo` is held back until the newborn dose review PDF is signed.
+- Approved to stay on: OPD queue, OPD write-back, oncology treatment planner, FollowCare AI summary.
+- PocketSteth stays in CliniX as a learning tool. The word "Beta" is not used in the app; unvalidated tools say "Not yet clinically validated".
+- `smd_ai_cloud_ok1`: cloud AI permission ("1" allowed, "0" declined, unset asks).
+- Prices, and PrepNucleus Pro on its own or inside the Trainee plan: to be decided separately.
+
+## Accessory features, added 2026-12-27
+
+Registry: `accessory-flags.js`. See [[Accessories]]. `"0"` in localStorage turns any of them off.
+
+| Flag | State | What it does |
+|---|---|---|
+| `smd_code_team` | **ON** | Code Blue team: one lead phone, others join with a code and a role, one merged log |
+| `smd_code_prompts` | OFF | Role prompts in a real code (drills always have them) |
+| `smd_code_fatigue` | OFF | Drills only: "consider switching" when the rate falls or turns uneven |
+| `smd_watch_shift` | **ON** | Watch and phone counters, timers, voice notes, pulse practice, hand hygiene |
+| `smd_duty_wrapped` | **ON** | The doctor's own steps, floors and highest heart rate for a duty |
+| `smd_head_motion` | OFF | AirPods nods and shakes in SURGX and EndoScribe |
+| `smd_otos_live` | OFF | Live vertigo coach and crystal model from one AirPod |
+| `smd_pencil_tests` | **ON** | Drawing tests in Psychē |
+| `smd_neuron_exam` | **ON** | Cranial nerve kit in Neûron |
+| `smd_vibration_foot` | OFF | Research: foot vibration from the phone |
+| `smd_eye_exam` | **ON** | Acuity, near, colour dots and letter contrast on a measured screen |
+| `smd_pupil` | OFF | Research: pupil light response |
+| `smd_burn_paint` | **ON** | Painted burn chart |
+| `smd_wound_lidar` | OFF | Research: wound area on iPhone Pro |
+| `smd_ecg_calipers` | **ON** | ECG calipers on a photo or PDF |
+| `smd_time_machine` | **ON** | 72-hour ICU timeline |
+| `smd_alarm_listen` | OFF | Research: alarm sounds, testers only |
+| `smd_glasses` | OFF | Research: photo from glasses, testers only |
+
+The OFF ones wait for a device test, a specialist or a CDSCO answer. Turning one on for doctors needs the owner's word.

@@ -1,6 +1,7 @@
 {
   "id": "posterior_cruciate_ligament_injury",
   "name": "Posterior cruciate ligament injury",
+  "hyTerms": ["primary restraint to posterior tibial translation","posteriorly directed force","dashboard injury","fall onto a flexed knee","plantarflexed foot","posterior drawer test","posterior sag","90 degrees of flexion","quadriceps rehabilitation","posterolateral corner injury","rotatory instability","reduced knee dislocation","popliteal artery injury","Common peroneal nerve palsy","patellofemoral and medial compartment osteoarthritis","MRI of the knee","Stress radiographs","Examination under anaesthesia","Anterior cruciate ligament injury","Meniscal tear","dynamic posterior cruciate brace","protected weight-bearing","surgical reconstruction","quadriceps-strengthening rehabilitation programme","vascular assessment for popliteal artery injury","posterior tibial sag","Posterior tibial subluxation","dial test","multiligament injury","hyperflexion"],
   "aliases": [
     "PCL tear",
     "PCL rupture",
@@ -103,6 +104,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of posterior cruciate ligament injury."
+    },
+    {
+      "id": "posterior_cruciate_ligament_injury-posterior-cruciate-ligament-pcl-injury-total-management-aaos-esska-aossm",
+      "title": "Posterior Cruciate Ligament (PCL) Injury Total Management (AAOS / ESSKA / AOSSM)",
+      "page": "/kb/pathways/posterior-cruciate-ligament-pcl-injury-total-management-aaos-esska-aossm.html"
     }
   ],
   "tables": [
@@ -481,6 +487,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "posterior-cruciate-ligament-injury-fig1",
+      "type": "image",
+      "title": "Posterior Cruciate Ligament Injury",
+      "src": "v1/kb/media/posterior-cruciate-ligament-injury-fig1.webp",
+      "alt": "Sagittal knee MRI shows disrupted PCL with mechanism and drawer test diagrams",
+      "caption": "Sagittal MRI of disrupted PCL with mechanism diagrams. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

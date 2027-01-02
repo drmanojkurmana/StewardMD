@@ -3,7 +3,7 @@
  "module": "obg-diabetes-pregnancy",
  "subject": "obstetrics-gynaecology",
  "title": "Gestational diabetes mellitus: diagnostic criteria, glycemic targets and maternal thyroid dysfunction",
- "minutes": 6,
+ "minutes": 5,
  "steps": [
   {
    "tx": "**Gestational diabetes mellitus** represents carbohydrate intolerance resulting in hyperglycemia with onset or first recognition during pregnancy. The underlying pathophysiology involves physiological insulin resistance driven by placental secretion of human placental lactogen, maternal cortisol, progesterone, and placental growth hormone. Resistance peaks between twenty-four and twenty-eight weeks gestation, overwhelming inadequate maternal pancreatic beta-cell reserve.",
@@ -109,6 +109,17 @@
    }
   },
   {
+   "tx": "The scan shows an oversized **macrosomic fetus** floating in excess fluid, or **polyhydramnios**. Extra maternal glucose drives fetal pancreatic growth and **hyperinsulinemia**, which builds shoulder fat and risks shoulder dystocia at birth. After delivery watch the newborn for low glucose and breathing difficulty, since excess insulin blocks lung maturity signals.",
+   "say": "The scan shows an oversized fetus floating in excess amniotic fluid. Extra maternal glucose drives growth of the fetal pancreas and excess insulin, which builds shoulder fat and risks shoulder dystocia at birth. After delivery, watch the newborn for low glucose and breathing difficulty, since excess insulin blocks the signals for lung maturity.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/obg-diabetes-pregnancy-gen1.webp",
+    "alt": "Fetal ultrasound shows a large fetus with excess amniotic fluid plus insets of pancreatic growth and shoulder dystocia risk.",
+    "caption": "Macrosomic fetus with polyhydramnios from maternal hyperglycaemia. Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Maternal **thyroid dysfunction** during pregnancy profoundly influences obstetric outcomes and fetal neurocognitive development. Overt maternal hypothyroidism increases miscarriage, preeclampsia, and low birthweight risks. Because the fetus relies entirely on transplacental maternal thyroxine until twelve to fourteen weeks gestation, pre-existing levothyroxine requirements increase by thirty to fifty percent immediately following conception, targeting first-trimester TSH below 2.5 mIU/L.",
    "say": "Thyroid disorders affect obstetric health and fetal brain development. The fetus depends on maternal thyroxine in early pregnancy, so women taking levothyroxine require a thirty to fifty percent dose increase once pregnant, targeting a first-trimester TSH below 2.5.",
    "vis": {
@@ -117,6 +128,51 @@
     "alt": "Diagram illustrating maternal thyroid hormone transfer across the placenta to support early fetal neurocognitive development.",
     "caption": "Maternal thyroid function and fetal neurocognitive development",
     "ar": 1.8349
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: **Gestational diabetes** is first recognized in pregnancy. Placental hormones drive insulin resistance that peaks between twenty-four and twenty-eight weeks. **DIPSI** gives 75 g glucose regardless of last meal. GDM is diagnosed if the two-hour glucose is 140 mg/dL or higher. IADPSG confirms GDM from any one of fasting 92, one-hour 180, or two-hour 153 mg/dL. Glycemic targets are fasting under 95, one-hour under 140, and two-hour under 120. Macrosomia and shoulder dystocia follow fetal hyperinsulinemia. Raise levothyroxine thirty to fifty percent, aiming first-trimester TSH below 2.5.",
+   "say": "High-yield for the exam: Gestational diabetes is first recognized in pregnancy. Placental hormones drive insulin resistance that peaks between twenty-four and twenty-eight weeks. DIPSI gives 75 g glucose regardless of last meal. GDM is diagnosed if the two-hour glucose is 140 mg/dL or higher. IADPSG confirms GDM from any one of fasting 92, one-hour 180, or two-hour 153 mg/dL. Glycemic targets are fasting under 95, one-hour under 140, and two-hour under 120. Macrosomia and shoulder dystocia follow fetal hyperinsulinemia. Raise levothyroxine thirty to fifty percent, aiming first-trimester TSH below 2.5.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Resistance peak",
+      "Twenty-four to twenty-eight weeks"
+     ],
+     [
+      "DIPSI test",
+      "75 g glucose, any meal time"
+     ],
+     [
+      "DIPSI diagnosis",
+      "Two-hour glucose 140 or higher"
+     ],
+     [
+      "IADPSG fasting",
+      "92 mg/dL or higher"
+     ],
+     [
+      "IADPSG one-hour",
+      "180 mg/dL or higher"
+     ],
+     [
+      "IADPSG two-hour",
+      "153 mg/dL or higher"
+     ],
+     [
+      "Macrosomia driver",
+      "Fetal hyperinsulinemia, shoulder fat"
+     ],
+     [
+      "Thyroid dose",
+      "Rise thirty to fifty percent"
+     ]
+    ]
    }
   }
  ],

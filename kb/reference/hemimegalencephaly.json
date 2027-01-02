@@ -1,0 +1,192 @@
+{
+  "id": "hemimegalencephaly",
+  "name": "Hemimegalencephaly",
+  "hyTerms": [
+    "MRI of the brain",
+    "EEG with video",
+    "Examination of the skin",
+    "FDG-PET",
+    "Tuberous sclerosis",
+    "Sturge-Weber syndrome",
+    "Rasmussen encephalitis",
+    "Other malformation of the cortex",
+    "Early referral to an epilepsy surgery centre",
+    "Antiseizure medicines",
+    "Hemispherotomy",
+    "Watch for hydrocephalus"
+  ],
+  "aliases": [
+    "unilateral megalencephaly",
+    "one-sided brain enlargement"
+  ],
+  "class": "non_infective",
+  "system": "Neurology / Paediatrics",
+  "specialty": "Paediatric Neurology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Pepi C, et al. Hemispherotomy in infants with hemimegalencephaly. Brain Sciences, 2022",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "One half of the brain is enlarged and wrongly formed from birth",
+      "Seizures in up to 93 percent, mostly before 6 months of age, and soon resistant to medicines",
+      "Weakness of the opposite side of the body and delayed development",
+      "MRI shows it",
+      "Surgery to disconnect the abnormal half should be considered early"
+    ],
+    "pathophysiology": "A gene change in some brain cells only (mTOR pathway, such as AKT3, PIK3CA or MTOR) makes them multiply and migrate wrongly. It can occur alone or with a skin and nerve syndrome.",
+    "additionalDifferentials": [
+      "Tuberous sclerosis",
+      "Sturge-Weber syndrome",
+      "Rasmussen encephalitis",
+      "Other malformation of the cortex"
+    ],
+    "additionalInvestigations": [
+      "MRI of the brain: Large hemisphere, thick cortex, abnormal folds and a misshapen ventricle",
+      "EEG with video: Abnormal activity over the affected half",
+      "Examination of the skin: Linked syndromes",
+      "FDG-PET: Checks whether the other half is healthy"
+    ],
+    "redFlags": [
+      "Seizures that do not stop",
+      "Delayed development",
+      "Water on the brain after surgery"
+    ],
+    "prognosis": "Seizure freedom after surgery ranges from 50 to 90 percent in reports. Most children still have moderate or severe learning disability.",
+    "pitfalls": [
+      "Trying one medicine after another and delaying surgical referral",
+      "Missing small changes in the other half"
+    ],
+    "management": [
+      "Early referral to an epilepsy surgery centre: Every infant with resistant seizures",
+      "Antiseizure medicines: From diagnosis, but often not enough",
+      "Hemispherotomy: Disconnects the abnormal half",
+      "Watch for hydrocephalus: After surgery"
+    ],
+    "references": [
+      "Pepi C, et al. Hemispherotomy in infants with hemimegalencephaly. Brain Sciences, 2022. https://pmc.ncbi.nlm.nih.gov/articles/PMC9856354",
+      "Lew SM. Hemispherectomy in the treatment of seizures: a review. Translational Pediatrics, 2014. https://pmc.ncbi.nlm.nih.gov/articles/PMC4729844"
+    ],
+    "crossLinks": [
+      "tuberous_sclerosis_complex",
+      "epidermal_nevus_syndrome"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Pepi C, et al. Hemispherotomy in infants with hemimegalencephaly. Brain Sciences, 2022",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9856354"
+    },
+    {
+      "id": "c2",
+      "label": "Lew SM. Hemispherectomy in the treatment of seizures: a review. Translational Pediatrics, 2014",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4729844"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "hemimegalencephaly-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "MRI of the brain",
+          "cells": [
+            {
+              "text": "Large hemisphere, thick cortex, abnormal folds and a misshapen ventricle"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "EEG with video",
+          "cells": [
+            {
+              "text": "Abnormal activity over the affected half"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Examination of the skin",
+          "cells": [
+            {
+              "text": "Linked syndromes"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "FDG-PET",
+          "cells": [
+            {
+              "text": "Checks whether the other half is healthy"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "hemimegalencephaly-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Early referral to an epilepsy surgery centre",
+          "cells": [
+            {
+              "text": "Every infant with resistant seizures"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antiseizure medicines",
+          "cells": [
+            {
+              "text": "From diagnosis, but often not enough"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hemispherotomy",
+          "cells": [
+            {
+              "text": "Disconnects the abnormal half"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Watch for hydrocephalus",
+          "cells": [
+            {
+              "text": "After surgery"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

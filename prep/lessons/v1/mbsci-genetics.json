@@ -3,7 +3,7 @@
  "module": "mbsci-genetics",
  "subject": "mrcp-basic-science",
  "title": "Molecular basis of inherited disease: patterns of inheritance and mechanisms",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "Most inherited disease follows a **Mendelian pattern**: autosomal dominant, autosomal recessive, or X-linked. Autosomal dominant conditions affect heterozygotes in every generation and often reflect a loss-of-function or gain-of-function protein effect. Autosomal recessive disease needs two defective alleles, so carriers are usually unaffected. X-linked recessive disease affects mostly males, who carry one X chromosome, and it passes from carrier mothers to sons while affected fathers pass it to all daughters.",
@@ -113,9 +113,65 @@
    "vis": null
   },
   {
+   "tx": "The fundus shows white tumour masses of **retinoblastoma** with a white pupillary reflex called leukocoria. Disease follows Knudson two hit loss of the **RB1** tumour suppressor gene. A **germline** change sits in every cell, then a second **somatic** change in one retinal cell removes the remaining normal copy. Both copies inactive lets the tumour grow, which explains early onset bilateral disease.",
+   "say": "Look at the white retinal masses and the white pupil. Retinoblastoma arises when both copies of the RB1 tumour suppressor gene are lost in a retinal cell. A child who inherits one faulty copy carries it in every cell, so only one further acquired change is needed to start a tumour. That is why inherited disease appears early and often in both eyes. A second acquired change completing the pair is the key exam idea.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/mbsci-genetics-gen1.webp",
+    "alt": "Fundus with white retinoblastoma masses and leukocoria beside a two hit RB1 gene diagram.",
+    "caption": "Diagram of retinoblastoma fundus masses with Knudson two hit RB1 loss, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "In practical prescribing, **TPMT** testing is done before starting azathioprine in patients with inflammatory bowel disease. Low enzyme activity shunts the drug towards toxic metabolites, risking severe myelosuppression. Genotype or enzyme testing identifies patients who need dose reduction or an alternative drug before treatment begins.",
    "say": "In practical prescribing, TPMT testing is done before starting azathioprine in patients with inflammatory bowel disease. Low enzyme activity shunts the drug towards toxic metabolites, risking severe myelosuppression. Genotype or enzyme testing identifies patients who need dose reduction or an alternative drug before treatment begins.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Inherited disease patterns follow Mendelian rules. Dominant disease affects heterozygotes each generation. Recessive disease needs two faulty alleles. X-linked recessive disease affects mostly males and does not pass from father to son. Mitochondrial DNA comes from the oocyte, so men do not transmit it. Heteroplasmy explains variable severity. Repeat expansion causes anticipation. At 15q11-q13, paternal loss causes Prader-Willi and maternal UBE3A loss causes Angelman. Test TPMT before azathioprine.",
+   "say": "High-yield for the exam: Inherited disease patterns follow Mendelian rules. Dominant disease affects heterozygotes each generation. Recessive disease needs two faulty alleles. X-linked recessive disease affects mostly males and does not pass from father to son. Mitochondrial DNA comes from the oocyte, so men do not transmit it. Heteroplasmy explains variable severity. Repeat expansion causes anticipation. At 15q11-q13, paternal loss causes Prader-Willi and maternal UBE3A loss causes Angelman. Test TPMT before azathioprine.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Dominant pattern",
+      "Heterozygotes, every generation"
+     ],
+     [
+      "Recessive pattern",
+      "Two alleles, carriers usually well"
+     ],
+     [
+      "X-linked recessive",
+      "Mostly males, no father to son"
+     ],
+     [
+      "Mitochondrial DNA",
+      "From the oocyte, men do not pass it"
+     ],
+     [
+      "Heteroplasmy",
+      "Mixed copies, variable severity"
+     ],
+     [
+      "Anticipation",
+      "Earlier, worse disease in later generations"
+     ],
+     [
+      "15q11-q13",
+      "Paternal loss Prader-Willi, maternal Angelman"
+     ],
+     [
+      "TPMT",
+      "Test before azathioprine"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [],

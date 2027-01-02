@@ -1,6 +1,7 @@
 {
   "id": "myelodysplastic_syndrome",
   "name": "Myelodysplastic syndrome",
+  "hyTerms": ["clonal growth advantage","RNA splicing","epigenetic regulation","excessive apoptosis","acute myeloid leukaemia","therapy-related MDS","adverse cytogenetics","ineffective haematopoiesis","normocellular or hypercellular","neutropenia","thrombocytopenia","intramedullary apoptosis","morphological dysplasia","blast percentage","ring sideroblasts","SF3B1","erythropoiesis-stimulating agents","iron chelation","isolated 5q deletion","lenalidomide","hypomethylating agents","allogeneic stem cell transplant","excess blasts","pancytopenia","B12 or folate deficiency","copper deficiency","iron overload","reticulocytes","Bone marrow aspirate and trephine","next-generation sequencing","Serum erythropoietin","Flow cytometry","PNH clone testing","Aplastic anaemia","megaloblastic dysplasia","CMML","Paroxysmal nocturnal haemoglobinuria","azacitidine"],
   "aliases": [
     "MDS",
     "myelodysplasia",
@@ -57,12 +58,15 @@
       "Missing the transition to acute leukaemia by not repeating marrow assessment when counts deteriorate"
     ],
     "references": [
-      "Harrison's Principles of Internal Medicine, 22e"
+      "Harrison's Principles of Internal Medicine, 22e",
+      "IPSS-M, Bernard et al, NEJM Evidence 2022",
+      "FDA approval of luspatercept first line in lower-risk MDS, Aug 2023 (COMMANDS)",
+      "FDA approval of imetelstat, Jun 2024 (IMerge)"
     ],
     "crossLinks": [],
     "management": [
-      "Risk-stratify with a validated prognostic scoring system that weights blast count, cytogenetics and depth of cytopenias to guide treatment intensity",
-      "Support lower-risk disease with red-cell transfusions and erythropoiesis-stimulating agents to improve symptomatic anaemia",
+      "Risk-stratify with IPSS-M, which adds somatic gene mutations (for example TP53, SF3B1, FLT3) to blast count, cytogenetics and depth of cytopenias, in preference to IPSS-R when sequencing is available, to guide treatment intensity",
+      "Treat anaemia in lower-risk disease with erythropoiesis-stimulating agents or first-line luspatercept (especially with ring sideroblasts or SF3B1 mutation), then imetelstat for transfusion dependence after or unsuitable for these, with red-cell transfusion as needed",
       "Use lenalidomide for transfusion-dependent disease with an isolated 5q deletion, which responds well",
       "Offer hypomethylating agents such as azacitidine or decitabine for higher-risk disease unsuitable for transplantation",
       "Proceed to allogeneic haematopoietic stem cell transplantation as the only curative option in eligible higher-risk patients",
@@ -101,7 +105,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: Risk-stratify with a validated prognostic scoring system that weights blast count, cytogenetics and depth of cytopenias to guide treatment intensity"
+          "action": "Targeted management: Risk-stratify with IPSS-M, which adds somatic gene mutations (for example TP53, SF3B1, FLT3) to blast count, cytogenetics and depth of cytopenias, in preference to IPSS-R when sequencing is available, to guide treatment intensity"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -109,6 +113,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of myelodysplastic syndrome."
+    },
+    {
+      "id": "myelodysplastic_syndrome-mds-mpn-pv-et-mf-total-management-decision-tree",
+      "title": "MDS & MPN (PV, ET, MF) Total Management Decision Tree",
+      "page": "/kb/pathways/mds-mpn-pv-et-mf-total-management-decision-tree.html"
     }
   ],
   "tables": [
@@ -138,7 +147,7 @@
         ],
         [
           "Management Strategy",
-          "Risk-stratify with a validated prognostic scoring system that weights blast count, cytogenetics and depth of cytopenias to guide",
+          "Risk-stratify with IPSS-M where sequencing is available to guide treatment intensity",
           "Core treatment modality"
         ],
         [
@@ -284,7 +293,7 @@
           "parameter": "Risk stratification",
           "cells": [
             {
-              "text": "Validated scoring system weighting blast count, cytogenetics and depth of cytopenias"
+              "text": "IPSS-M (adds gene mutations to blasts, cytogenetics and cytopenias); IPSS-R if no sequencing"
             }
           ],
           "cite": "c1"
@@ -293,7 +302,7 @@
           "parameter": "Lower-risk supportive care",
           "cells": [
             {
-              "text": "Red-cell transfusions and erythropoiesis-stimulating agents for symptomatic anaemia"
+              "text": "Erythropoiesis-stimulating agents or luspatercept first; imetelstat later; transfusion as needed"
             }
           ],
           "cite": "c1"
@@ -406,7 +415,7 @@
         {
           "id": "n8",
           "type": "action",
-          "text": "Red-cell transfusions and erythropoiesis-stimulating agents for lower-risk disease",
+          "text": "ESA or luspatercept, then imetelstat, for lower-risk anaemia",
           "cite": "c1"
         },
         {
@@ -496,6 +505,26 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "myelodysplastic-syndrome-fig1",
+      "type": "image",
+      "title": "Myelodysplastic Syndrome Dysplastic Cell Lineages",
+      "src": "v1/kb/media/myelodysplastic-syndrome-fig1.webp",
+      "alt": "Cytological illustration of myelodysplastic syndrome featuring a ring sideroblast, bilobed dysplastic neutrophil, hypolobated micromegakaryocyte, and an immature myeloblast.",
+      "caption": "Bone marrow aspirate cells showing ring sideroblast, dysplastic neutrophil, micromegakaryocyte, and myeloblast. Illustration: StewardMD original.",
+      "ar": 1.3333
+    },
+    {
+      "id": "myelodysplastic-syndrome-fig2",
+      "type": "image",
+      "title": "Ring Sideroblasts in Myelodysplasia",
+      "src": "v1/kb/media/myelodysplastic-syndrome-fig2.webp",
+      "alt": "Prussian blue marrow aspirate shows erythroid precursors with perinuclear blue iron granules encircling nuclei as ring sideroblasts.",
+      "caption": "Marrow aspirate shows ring sideroblasts around erythroid nuclei. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

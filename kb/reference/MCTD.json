@@ -1,6 +1,7 @@
 {
   "id": "MCTD",
   "name": "Mixed connective tissue disease",
+  "hyTerms": ["overlap autoimmune connective tissue disorder","U1-RNP component of the spliceosome","intimal proliferation","pulmonary arterial hypertension","Puffy, swollen ('sausage') fingers","Raynaud phenomenon","anti-U1-ribonucleoprotein (anti-U1-RNP) antibody","leading cause of death","Esophageal dysmotility","sclerodermoid features","glucocorticoids","right heart strain","proteinuria","hematuria","digital ischemia","active myositis","aspiration risk","extractable nuclear antigen panel","Creatine kinase","aldolase","diffusion capacity (DLCO)","interstitial lung disease","Transthoracic echocardiogram","High-resolution chest CT","Esophageal manometry","barium swallow","methotrexate","azathioprine","mycophenolate","hydroxychloroquine","calcium channel blockers","endothelin receptor antagonists","phosphodiesterase-5 inhibitors","prostacyclin analogues","proton pump inhibitors"],
   "system": "Rheumatology",
   "class": "non_infective",
   "chapter": null,
@@ -51,14 +52,14 @@
       "Primary Raynaud phenomenon with isolated ANA positivity"
     ],
     "additionalInvestigations": [
-      "ANA with reflex extractable nuclear antigen panel — screens for anti-U1-RNP, the defining autoantibody",
-      "Anti-U1-RNP antibody titer — confirms diagnosis when present in high titer, typically without anti-Sm or anti-dsDNA",
-      "Creatine kinase and aldolase — assess for accompanying myositis",
-      "Pulmonary function tests with diffusion capacity (DLCO) — detect early interstitial lung disease or pulmonary vascular involvement",
-      "Transthoracic echocardiogram — screen for pulmonary arterial hypertension, a major prognostic driver",
-      "High-resolution chest CT — evaluate for interstitial lung disease",
-      "Esophageal manometry or barium swallow — assess for dysmotility seen in sclerodermoid overlap",
-      "Urinalysis and renal function panel — screen for renal involvement, which is less common but clinically important"
+      "ANA with reflex extractable nuclear antigen panel: screens for anti-U1-RNP, the defining autoantibody",
+      "Anti-U1-RNP antibody titer: confirms diagnosis when present in high titer, typically without anti-Sm or anti-dsDNA",
+      "Creatine kinase and aldolase: assess for accompanying myositis",
+      "Pulmonary function tests with diffusion capacity (DLCO): detect early interstitial lung disease or pulmonary vascular involvement",
+      "Transthoracic echocardiogram: screen for pulmonary arterial hypertension, a major prognostic driver",
+      "High-resolution chest CT: evaluate for interstitial lung disease",
+      "Esophageal manometry or barium swallow: assess for dysmotility seen in sclerodermoid overlap",
+      "Urinalysis and renal function panel: screen for renal involvement, which is less common but clinically important"
     ],
     "redFlags": [
       "New dyspnea on exertion or signs of right heart strain suggesting evolving pulmonary arterial hypertension",
@@ -75,7 +76,7 @@
     ],
     "prognosis": "Overall prognosis is generally better than diffuse systemic sclerosis but variable, with outcomes largely determined by the degree of pulmonary vascular and interstitial lung involvement. Pulmonary arterial hypertension is the most significant predictor of mortality, making regular cardiopulmonary surveillance essential.",
     "references": [
-      "Harrison's Principles of Internal Medicine, 22e — Chapter on Mixed Connective Tissue Disease and Overlap Syndromes (Section on Disorders of Immune-Mediated Injury)"
+      "Harrison's Principles of Internal Medicine, 22e: Chapter on Mixed Connective Tissue Disease and Overlap Syndromes (Section on Disorders of Immune-Mediated Injury)"
     ],
     "crossLinks": [
       "systemic_sclerosis"
@@ -84,7 +85,7 @@
       "Tailor immunosuppression to the dominant manifestation, using corticosteroids with methotrexate, azathioprine, or mycophenolate for arthritis, myositis, and inflammatory features",
       "Add hydroxychloroquine for lupus-like cutaneous and articular disease",
       "Manage Raynaud phenomenon with cold avoidance and calcium channel blockers, escalating to other vasodilators for digital ischaemia",
-      "Treat pulmonary arterial hypertension with targeted vasodilators — endothelin receptor antagonists, phosphodiesterase-5 inhibitors, or prostacyclin analogues",
+      "Treat pulmonary arterial hypertension with targeted vasodilators: endothelin receptor antagonists, phosphodiesterase-5 inhibitors, or prostacyclin analogues",
       "Control oesophageal dysmotility and reflux with proton pump inhibitors and prokinetics, and treat interstitial lung disease with immunosuppression such as mycophenolate",
       "Screen periodically with echocardiography and pulmonary function testing for pulmonary arterial hypertension and interstitial lung disease, the main drivers of mortality",
       "Refer to rheumatology for coordinated long-term management"
@@ -121,6 +122,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of mixed connective tissue disease."
+    },
+    {
+      "id": "MCTD-mixed-connective-tissue-disease-mctd-total-management-eular-acr-ira",
+      "title": "Mixed Connective Tissue Disease (MCTD) Total Management (EULAR / ACR / IRA)",
+      "page": "/kb/pathways/mixed-connective-tissue-disease-mctd-total-management-eular-acr-ira.html"
     }
   ],
   "tables": [
@@ -174,11 +180,6 @@
       "label": "Merck Manual Professional, Mixed Connective Tissue Disease",
       "url": "https://www.merckmanuals.com/professional/musculoskeletal-and-connective-tissue-disorders/systemic-rheumatic-diseases/mixed-connective-tissue-disease-mctd",
       "kind": "web"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 331-4",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [

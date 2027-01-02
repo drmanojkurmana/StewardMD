@@ -1,0 +1,279 @@
+{
+  "id": "posterior_reversible_encephalopathy_syndrome",
+  "name": "Posterior reversible encephalopathy syndrome",
+  "hyTerms": [
+    "MRI with FLAIR, diffusion and gradient imaging",
+    "CT head",
+    "MR angiography",
+    "Blood pressure, creatinine and urine protein",
+    "Pregnancy test or obstetric history",
+    "EEG",
+    "Ischaemic stroke",
+    "Encephalitis",
+    "Cerebral vasculitis",
+    "Metabolic or toxic encephalopathy",
+    "Control blood pressure gradually",
+    "Stop or reduce the trigger",
+    "Treat seizures",
+    "Magnesium sulfate and obstetric care"
+  ],
+  "aliases": [
+    "PRES",
+    "reversible posterior leukoencephalopathy syndrome",
+    "RPLS"
+  ],
+  "class": "non_infective",
+  "system": "Nervous system / Neurology",
+  "specialty": "Neurology / Critical Care",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Posterior reversible encephalopathy syndrome (PRES): a narrative review. International Journal of Emergency Medicine, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Sudden seizures, headache, confusion or visual disturbance with swelling mainly in the parieto-occipital white matter",
+      "Seizures occur in 60 to 90 percent",
+      "Main settings are severe hypertension, kidney disease, eclampsia, autoimmune disease, sepsis, transplantation and chemotherapy or calcineurin inhibitors",
+      "MRI is the key test; diffusion is usually preserved, unlike in acute infarction",
+      "Despite its name it is not always posterior and not always reversible"
+    ],
+    "pathophysiology": "Blood-brain barrier failure lets fluid leak into the brain. It is attributed to blood pressure above the range of cerebral autoregulation, or to endothelial injury from inflammation, pre-eclampsia or drugs. The posterior circulation is the most vulnerable.",
+    "additionalDifferentials": [
+      "Ischaemic stroke: Restricted diffusion in an arterial territory",
+      "Encephalitis: Grey matter or hippocampal involvement, fever and CSF inflammation",
+      "Cerebral vasculitis: Vessel wall abnormality",
+      "Metabolic or toxic encephalopathy: Diffuse pattern without focal posterior oedema"
+    ],
+    "additionalInvestigations": [
+      "MRI with FLAIR, diffusion and gradient imaging: Symmetrical vasogenic oedema, mostly parieto-occipital, with preserved diffusion",
+      "CT head: Can be normal or underestimate disease",
+      "MR angiography: Normal or mild reversible narrowing",
+      "Blood pressure, creatinine and urine protein: Identify the trigger",
+      "Pregnancy test or obstetric history: Eclampsia",
+      "EEG: When consciousness does not recover after a seizure"
+    ],
+    "redFlags": [
+      "Status epilepticus",
+      "Falling consciousness",
+      "Pregnancy or recent delivery",
+      "Haemorrhage or infarction on imaging"
+    ],
+    "prognosis": "Most recover, often within a week, but the cited series report death in 10 to 19 percent and lasting deficit or scan change in up to 40 percent. Recurrence is about 4 percent, usually when the trigger returns. Long-term epilepsy is uncommon.",
+    "pitfalls": [
+      "Lowering blood pressure abruptly",
+      "Continuing the offending drug",
+      "Assuming full recovery without follow-up imaging"
+    ],
+    "management": [
+      "Control blood pressure gradually: Intravenous labetalol or nicardipine; avoid a sudden fall",
+      "Stop or reduce the trigger: Calcineurin inhibitor, chemotherapy or other drug, with specialist advice",
+      "Treat seizures: Most people can stop antiseizure medicine after recovery",
+      "Magnesium sulfate and obstetric care: In eclampsia; avoid ACE inhibitors in pregnancy",
+      "Intensive care: Needed in up to 70 percent",
+      "Repeat MRI: Confirms resolution"
+    ],
+    "references": [
+      "Posterior reversible encephalopathy syndrome (PRES): a narrative review. International Journal of Emergency Medicine, 2026. https://pmc.ncbi.nlm.nih.gov/articles/PMC12922249/"
+    ],
+    "crossLinks": [
+      "htn_emergency",
+      "hypertensive_disorders_preeclampsia_eclampsia_hellp",
+      "seizure_epilepsy",
+      "ckd"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Posterior reversible encephalopathy syndrome (PRES): a narrative review. International Journal of Emergency Medicine, 2026",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12922249/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "posterior_reversible_encephalopathy_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "MRI with FLAIR, diffusion and gradient imaging",
+          "cells": [
+            {
+              "text": "Symmetrical vasogenic oedema, mostly parieto-occipital, with preserved diffusion"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CT head",
+          "cells": [
+            {
+              "text": "Can be normal or underestimate disease"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MR angiography",
+          "cells": [
+            {
+              "text": "Normal or mild reversible narrowing"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood pressure, creatinine and urine protein",
+          "cells": [
+            {
+              "text": "Identify the trigger"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Pregnancy test or obstetric history",
+          "cells": [
+            {
+              "text": "Eclampsia"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "EEG",
+          "cells": [
+            {
+              "text": "When consciousness does not recover after a seizure"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "posterior_reversible_encephalopathy_syndrome-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Ischaemic stroke",
+          "cells": [
+            {
+              "text": "Restricted diffusion in an arterial territory"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Encephalitis",
+          "cells": [
+            {
+              "text": "Grey matter or hippocampal involvement, fever and CSF inflammation"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cerebral vasculitis",
+          "cells": [
+            {
+              "text": "Vessel wall abnormality"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Metabolic or toxic encephalopathy",
+          "cells": [
+            {
+              "text": "Diffuse pattern without focal posterior oedema"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "posterior_reversible_encephalopathy_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Control blood pressure gradually",
+          "cells": [
+            {
+              "text": "Intravenous labetalol or nicardipine; avoid a sudden fall"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Stop or reduce the trigger",
+          "cells": [
+            {
+              "text": "Calcineurin inhibitor, chemotherapy or other drug, with specialist advice"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat seizures",
+          "cells": [
+            {
+              "text": "Most people can stop antiseizure medicine after recovery"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Magnesium sulfate and obstetric care",
+          "cells": [
+            {
+              "text": "In eclampsia; avoid ACE inhibitors in pregnancy"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Intensive care",
+          "cells": [
+            {
+              "text": "Needed in up to 70 percent"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Repeat MRI",
+          "cells": [
+            {
+              "text": "Confirms resolution"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

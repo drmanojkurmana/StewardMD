@@ -1,6 +1,7 @@
 {
   "id": "giardiasis",
   "name": "Giardiasis",
+  "hyTerms": ["Giardia cysts","trophozoites","ventral adhesive disc","duodenal and jejunal mucosa","villous shortening","brush-border enzymes","malabsorptive, non-inflammatory diarrhoea","faecal-oral spread","foul-smelling greasy diarrhoea","bloating","flatulence","weight loss","fat and lactose malabsorption","stool antigen and PCR","cyst excretion is intermittent","single negative stool sample","nitroimidazole antiprotozoal","metronidazole or tinidazole","nitazoxanide or albendazole","immunoglobulin deficiency","coeliac disease","tropical sprue","Cryptosporidiosis","growth faltering","Duodenal aspirate or biopsy","temporary lactose avoidance","sanitation is poor"],
   "aliases": [
     "Giardia lamblia infection",
     "Giardia intestinalis infection",
@@ -111,6 +112,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of giardiasis."
+    },
+    {
+      "id": "giardiasis-giardiasis-total-management-cdc-idsa-icmr",
+      "title": "Giardiasis Total Management (CDC / IDSA / ICMR)",
+      "page": "/kb/pathways/giardiasis-total-management-cdc-idsa-icmr.html"
     }
   ],
   "tables": [
@@ -158,11 +164,6 @@
       "id": "c1",
       "label": "Harrison's Principles of Internal Medicine / WHO / India national programmes",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 215-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -428,7 +429,7 @@
           "cite": "c2"
         }
       ],
-      "footnote": "Source footnote (a) on stool O+P (ova and parasites) is not shown. A blank source cell is shown here as Not listed."
+      "footnote": "Reference footnote (a) on stool O+P (ova and parasites) is not shown. A blank reference cell is shown here as Not listed."
     }
   ],
   "flowcharts": [
@@ -561,6 +562,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "giardiasis-fig1",
+      "type": "image",
+      "title": "Giardiasis: Microscopic & Clinical",
+      "src": "v1/kb/media/giardiasis-fig1.webp",
+      "alt": "Composite image showing Giardia cysts and trophozoites, faecal-oral transmission, and a child with stunting.",
+      "caption": "Giardia cysts/trophozoites, transmission, and clinical effects like stunting. Illustration: StewardMD original.",
+      "ar": 1.8349
     }
   ]
 }

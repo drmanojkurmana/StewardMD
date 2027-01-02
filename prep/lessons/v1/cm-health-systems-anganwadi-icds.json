@@ -1,0 +1,214 @@
+{
+ "v": 1,
+ "id": "cm-health-systems-anganwadi-icds",
+ "subject": "community-medicine",
+ "module": "cm-nutrition-programmes",
+ "title": "ICDS and the Anganwadi: Six Services, Growth Monitoring and Poshan",
+ "minutes": 8,
+ "gen": "AI",
+ "steps": [
+  {
+   "title": "ICDS: the world's largest childcare web",
+   "tx": "**Integrated Child Development Services** (1975) delivers early childhood care through Anganwadi centres covering roughly 400 to 800 population in plains norms (300 to 800 in difficult areas in revised patterns), targeting children under six, pregnant and lactating mothers and adolescent girls. It sits in women and child development, not the health ministry, the administrative fact behind every convergence question.",
+   "say": "Since 1975, one centre per few hundred people, run by women and child development, not health. Children under six, mothers and adolescent girls enter its register. Convergence questions start from that ministry split.",
+   "vis": {
+    "kind": "table",
+    "cols": ["Feature", "Design"],
+    "rows": [
+     ["Launched", "1975, among world's largest childcare programmes"],
+     ["Centre norm", "About 400 to 800 population"],
+     ["Beneficiaries", "Under-six children, mothers, adolescent girls"],
+     ["Ministry", "Women and child development"]
+    ]
+   }
+  },
+  {
+   "title": "Six services in one courtyard",
+   "tx": "The **six ICDS services** are supplementary nutrition, immunisation (with health department), health check-ups, referral services, nutrition and health education, and non-formal preschool education. Only nutrition and preschool education are the Anganwadi worker's own delivery; the rest arrive through convergence with the health system on VHSND and clinic days.",
+   "say": "Six services, two truly hers. Food and preschool education she delivers; immunisation, check-ups and referral arrive through health convergence. Stems test which services are direct and which are shared.",
+   "vis": {
+    "kind": "table",
+    "cols": ["Service", "Delivered by"],
+    "rows": [
+     ["Supplementary nutrition", "Anganwadi worker directly"],
+     ["Preschool education", "Anganwadi worker directly"],
+     ["Immunisation", "Health system at centre or VHSND"],
+     ["Health check-up and referral", "ANM and medical officer convergence"]
+    ]
+   }
+  },
+  {
+   "title": "Supplementary nutrition norms",
+   "tx": "**Supplementary feeding** provides about 500 kilocalories and 12 to 15 grams protein daily to children 6 months to 6 years for 300 days a year, and about 600 kilocalories with 18 to 20 grams protein to pregnant and lactating mothers, with double rations for severely underweight children in current norms (hot cooked meals or take-home rations by state model).",
+   "say": "Numbers feed children: five hundred calories and twelve to fifteen grams protein, three hundred days yearly; mothers six hundred. Severely underweight children draw double. Hot meals or take-home rations vary by state model.",
+   "vis": {
+    "kind": "table",
+    "cols": ["Beneficiary", "Daily supplement target"],
+    "rows": [
+     ["Child 6 months to 6 years", "About 500 kcal, 12 to 15 g protein"],
+     ["Pregnant or lactating mother", "About 600 kcal, 18 to 20 g protein"],
+     ["Severely underweight child", "Double ration, about 800 kcal pattern"]
+    ]
+   }
+  },
+  {
+   "title": "Growth monitoring: weighing with meaning",
+   "tx": "**Growth monitoring** weighs under-fives monthly (birth to 3 years most intensively), plotting weight-for-age on road-to-health charts with green, yellow and red zones under WHO standards. A flattening curve triggers counselling before the zone changes; growth faltering, not static low weight, is the actionable signal. ICDS registers historically ran to eleven-plus books per worker.",
+   "say": "Weigh, plot, act on flattening. Monthly weights on zoned charts; a flattening line triggers counselling before colour changes. Faltering direction beats static position as the action signal.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {"id": "a", "label": "Monthly weighing under five"},
+     {"id": "b", "label": "Point plotted on growth chart"},
+     {"id": "c", "label": "Curve direction read"},
+     {"id": "d", "label": "Counselling, ration or referral follows"}
+    ],
+    "edges": [["a", "b"], ["b", "c"], ["c", "d"]]
+   }
+  },
+  {
+   "tx": "**Growth monitoring** weighs children under five years every month, most intensively from birth to three years, and plots weight for age on a road to health chart. Green, yellow, and red zones follow World Health Organization standards. A curve that flattens should trigger counselling before the plotted point changes zone. Growth faltering, meaning the direction of the line, is the actionable signal, not a single low weight that stays parallel to the chart. Older ICDS registers ran past eleven books for one worker.",
+   "say": "Under fives are weighed monthly, most often before age three, and weight for age is plotted in green, yellow, and red. A flattening line should prompt counselling before the colour changes. Direction of growth matters more than one low point that tracks the curve.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/need-n454-cm-health-systems-anganwadi-icds.webp",
+    "alt": "An Anganwadi worker weighs a young child and plots the weight on a growth chart banded green, yellow, and red.",
+    "caption": "A child's weight is plotted on a road to health chart divided into green, yellow, and red zones. Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
+   "title": "Poshan Abhiyaan and the malnutrition mission",
+   "tx": "**Poshan Abhiyaan** (2018) layered a mission over ICDS: convergence across ministries, real-time growth monitoring technology, and annual targets (stunting reduction of 2 percent per year in its original arithmetic), with Poshan Maah and Pakhwada community mobilisations. Malnutrition's multisector causes (food, care, water, infection) are the mission's explicit logic model.",
+   "say": "A 2018 mission layered convergence over the old web. Technology-tracked growth, cross-ministry targets, community mobilisation months. Food, care, water and infection together form its stated logic model.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "ICDS alone historically",
+     "points": ["Food supplement centred", "Single ministry delivery", "Register-heavy monitoring"]
+    },
+    "right": {
+     "title": "Poshan mission layer",
+     "points": ["Multi-ministry convergence", "Digital growth tracking", "Community mobilisation campaigns"]
+    }
+   }
+  },
+  {
+   "title": "Underweight, stunting, wasting: three failures",
+   "tx": "**Anthropometric failures** separate cleanly: underweight is low weight-for-age (composite), stunting low height-for-age (chronic), wasting low weight-for-height (acute). NFHS-5 put Indian under-five stunting near 35.5 percent, wasting near 19.3 and underweight near 32.1 in round teaching figures. Each index accuses a different time scale of deprivation.",
+   "say": "Three indices, three clocks. Weight-for-age composite, height-for-age chronic, weight-for-height acute. Indian figures sit near thirty five, nineteen and thirty two percent. Time scale decides which index accuses.",
+   "vis": {
+    "kind": "table",
+    "cols": ["Index", "Measures", "Time meaning"],
+    "rows": [
+     ["Underweight (WAZ)", "Weight for age", "Composite acute plus chronic"],
+     ["Stunting (HAZ)", "Height for age", "Chronic deprivation"],
+     ["Wasting (WHZ)", "Weight for height", "Acute deprivation"]
+    ]
+   }
+  },
+  {
+   "title": "Severe acute malnutrition pathway",
+   "tx": "**Severe acute malnutrition** (weight-for-height below minus 3 SD, mid-upper arm circumference under 11.5 cm, or nutritional oedema) with appetite and no complications manages at community level with medical nutrition therapy per protocol; complications or failed appetite go to nutrition rehabilitation centres for stabilised feeding phases. MUAC tapes put the diagnosis in mothers' hands in family-led screening models.",
+   "say": "Arm tapes diagnose in seconds. Under eleven point five centimetres, severe wasting or oedema enters protocol care; complications go to rehabilitation centres. Mothers themselves screen in family-led models.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {"id": "a", "label": "MUAC under 11.5 cm or oedema"},
+     {"id": "b", "label": "Appetite and complication check"},
+     {"id": "c", "label": "Community therapy if uncomplicated"},
+     {"id": "d", "label": "Rehabilitation centre if complicated"}
+    ],
+    "edges": [["a", "b"], ["b", "c"], ["b", "d"]]
+   }
+  },
+  {
+   "tx": "**Severe acute malnutrition** is weight for height below minus three standard deviations, mid upper arm circumference under 11.5 centimetres, or nutritional oedema. A child who still has appetite and no medical complications can be managed in the community with medical nutrition therapy on protocol. Failed appetite or complications mean a nutrition rehabilitation centre and its stabilisation feeding phases. Colour tapes put the same measurement in a mother's hands during family led screening.",
+   "say": "Severe acute malnutrition means weight for height below minus three deviations, arm circumference under 11.5 centimetres, or oedema. Appetite and no complications allow community nutrition therapy. A child who will not eat, or who is ill, goes to a rehabilitation centre. Mothers can read the tape.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/need-n455-cm-health-systems-anganwadi-icds.webp",
+    "alt": "A mid upper arm circumference tape around a child's arm reads in the red zone below 11.5 centimetres.",
+    "caption": "A mid upper arm tape on a child falls in the red segment below 11.5 centimetres. Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
+   "title": "Anganwadi worker: training, registers, overload",
+   "tx": "The **Anganwadi worker** is a local woman with job and refresher training, maintaining registers from household survey to growth charts and stock, assisted by a helper for cooking and child handling. Workload expansion (surveys, digital entry, scheme enrolment drives) against honorarium status mirrors the ASHA tension and appears in the same examination essays.",
+   "say": "Local woman, expanding ledger. A dozen registers, digital entry, scheme drives, helper beside her, honorarium not salary. Her overload essay writes parallel to the ASHA one.",
+   "vis": {
+    "kind": "table",
+    "cols": ["Element", "Reality"],
+    "rows": [
+     ["Selection", "Woman from the local community"],
+     ["Payment", "Honorarium, not full salary"],
+     ["Records", "Survey, beneficiary, growth, stock registers"],
+     ["Assistant", "Anganwadi helper for cooking and care"]
+    ]
+   }
+  },
+  {
+   "title": "Convergence in action: VHSND again",
+   "tx": "**Convergence** becomes physical on village health and nutrition days: her platform hosts ANM immunisation and antenatal care while she supplies beneficiary lists, nutrition demonstration and growth data. Joint microplans (health plus ICDS) with shared due lists are the measurable output. Where convergence fails, the same child is weighed hungry beside a vaccine she never receives.",
+   "say": "Convergence is a shared list, not a slogan. Her platform and lists, health's vaccines and clinics, one due list. Failure looks like a weighed hungry child beside an unreached vaccine.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Converged day",
+     "points": ["Shared due list used", "Immunisation plus growth plus ANC", "Absentees traced jointly"]
+    },
+    "right": {
+     "title": "Parallel silos",
+     "points": ["Separate lists and dates", "Child weighed but not vaccinated", "Data never reconciled"]
+    }
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: ICDS began in 1975 under Women and Child Development, not Health. An Anganwadi covers 400 to 800 people in plains. A child from 6 months to 6 years gets about 500 kcal and 12 to 15 g protein daily for 300 days. A flattening growth curve means growth faltering. It needs counselling before the zone changes.",
+   "say": "High-yield for the exam. ICDS began in 1975 under Women and Child Development, not Health. An Anganwadi covers 400 to 800 people in plains. A child from 6 months to 6 years gets about 500 kilocalories and 12 to 15 grams protein daily for 300 days. A flattening growth curve means growth faltering. It needs counselling before the zone changes.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "ICDS launch and ministry",
+      "1975, Women and Child Development"
+     ],
+     [
+      "Anganwadi population in plains",
+      "400 to 800 people"
+     ],
+     [
+      "Services delivered directly",
+      "Supplementary nutrition and preschool education"
+     ],
+     [
+      "Child supplement each day",
+      "About 500 kcal, 12 to 15 g protein"
+     ],
+     [
+      "Mother supplement each day",
+      "About 600 kcal, 18 to 20 g protein"
+     ],
+     [
+      "Growth faltering signal",
+      "Flattening curve before zone changes"
+     ],
+     [
+      "Severe acute malnutrition cut off",
+      "MUAC under 11.5 cm or oedema"
+     ],
+     [
+      "Stunting meaning",
+      "Low height for age, chronic deprivation"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": []
+}

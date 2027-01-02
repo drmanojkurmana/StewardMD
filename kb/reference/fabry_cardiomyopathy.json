@@ -1,6 +1,7 @@
 {
   "id": "fabry_cardiomyopathy",
   "name": "fabry cardiomyopathy",
+  "hyTerms": ["alpha-galactosidase A","globotriaosylceramide","replacement fibrosis","basal inferolateral wall","concentric left ventricular hypertrophy","diastolic dysfunction","X-linked lysosomal storage disorder","sarcomeric hypertrophic cardiomyopathy","X-inactivation","low or low-normal T1","Late gadolinium enhancement","acroparaesthesiae","angiokeratomata","hypohidrosis","cornea verticillata","proteinuric renal disease","early stroke","GLA gene analysis","plasma lyso-Gb3","Enzyme replacement therapy","oral chaperone therapy","sustained ventricular arrhythmia","high-grade atrioventricular block","GLA gene sequencing","native T1 mapping","strain imaging","cardiac amyloidosis","PRKAG2","Danon disease","agalsidase alfa","migalastat","amenable GLA missense mutations","renin-angiotensin blockade","implantable defibrillator","cascade family screening"],
   "aliases": [
     "Anderson-Fabry cardiac disease",
     "alpha-galactosidase A deficiency cardiomyopathy"
@@ -60,11 +61,12 @@
     "references": [
       "Braunwald's Heart Disease: A Textbook of Cardiovascular Medicine",
       "ESC Guidelines on cardiomyopathies",
-      "Expert consensus recommendations on the diagnosis and management of Fabry disease"
+      "Expert consensus recommendations on the diagnosis and management of Fabry disease",
+      "FDA approval of pegunigalsidase alfa (Elfabrio) for adults with Fabry disease, May 2023 (FDA Drug Trials Snapshot: Elfabrio)"
     ],
     "crossLinks": [],
     "management": [
-      "Disease-specific enzyme replacement therapy with recombinant alpha-galactosidase A (agalsidase alfa or beta), ideally started before significant replacement fibrosis develops",
+      "Disease-specific enzyme replacement therapy with recombinant alpha-galactosidase A (agalsidase alfa or beta, or the PEGylated pegunigalsidase alfa, FDA approved May 2023), ideally started before significant replacement fibrosis develops",
       "Oral pharmacological chaperone therapy (migalastat) for patients with amenable GLA missense mutations",
       "Standard heart-failure therapy for diastolic and later systolic dysfunction, using renin-angiotensin blockade and other guideline-directed agents, with caution over rate-limiting drugs given conduction disease",
       "Manage arrhythmia and conduction disease: pacing for atrioventricular block or bradyarrhythmia and an implantable defibrillator where arrhythmic risk is high, with anticoagulation for atrial fibrillation",
@@ -103,7 +105,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: Disease-specific enzyme replacement therapy with recombinant alpha-galactosidase A (agalsidase alfa or beta), ideally started before significant replacement fibrosis develops"
+          "action": "Targeted management: Disease-specific enzyme replacement therapy with recombinant alpha-galactosidase A (agalsidase alfa or beta, or the PEGylated pegunigalsidase alfa, FDA approved May 2023), ideally started before significant replacement fibrosis develops"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -111,6 +113,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of fabry cardiomyopathy."
+    },
+    {
+      "id": "fabry_cardiomyopathy-fabry-disease-total-management-european-fabry-working-group-acmg",
+      "title": "Fabry Disease Total Management (European Fabry Working Group / ACMG)",
+      "page": "/kb/pathways/fabry-disease-total-management-european-fabry-working-group-acmg.html"
     }
   ],
   "tables": [
@@ -140,7 +147,7 @@
         ],
         [
           "Management Strategy",
-          "Disease-specific enzyme replacement therapy with recombinant alpha-galactosidase A (agalsidase alfa or beta), ideally started",
+          "Disease-specific enzyme replacement therapy with recombinant alpha-galactosidase A (agalsidase alfa or beta, or the PEGylated pegunigalsidase alfa, FDA approved May 2023), ideally started",
           "Core treatment modality"
         ],
         [
@@ -245,7 +252,7 @@
       ],
       "rows": [
         {
-          "parameter": "Enzyme replacement (agalsidase alfa or beta)",
+          "parameter": "Enzyme replacement (agalsidase alfa or beta, or the PEGylated pegunigalsidase alfa, FDA approved May 2023)",
           "cells": [
             {
               "text": "Ideally started before significant replacement fibrosis"

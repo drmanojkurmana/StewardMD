@@ -1,6 +1,7 @@
 {
   "id": "amyloidosis_autoinflammatory_long_case",
   "name": "Amyloidosis Autoinflammatory Long Case",
+  "hyTerms": ["Misfolded fibrils","nephrotic oedema","waxy purpura","carpal tunnels","daratumumab","lifelong colchicine","quotidian salmon rashes","ferritin","Macroglossia","Congo typing with light-chains marrow","Clone-directed AL light-chains","Cardiac rupture","factor-X traps","SAP scans","MEFV","pathergy","AL versus AA versus ATTR","FMF versus Still versus TRAPS","serositis","Urine protein","echo MRI","infection screens","Still-mimics","CRAB"],
   "aliases": [
     "Macroglossia periorbital carpal nephrotic",
     "Congo apple-green fibrils SAP typing",
@@ -34,6 +35,31 @@
       "Congo typing with light-chains marrow",
       "Urine protein echo MRI with SAP scans",
       "MEFV ferritin with infection screens"
+    ],
+    "management": [
+      "Type the amyloid by mass spectrometry before treatment",
+      "AL amyloidosis: daratumumab with cyclophosphamide, bortezomib and dexamethasone (ANDROMEDA); transplant in selected patients",
+      "ATTR cardiomyopathy: tafamidis, acoramidis or vutrisiran",
+      "AA amyloidosis: control the underlying inflammation",
+      "FMF: lifelong colchicine; IL-1 blockade (anakinra, canakinumab) for resistance",
+      "Adult-onset Still disease: IL-1 blockade early; watch for macrophage activation syndrome"
+    ],
+    "references": [
+      "International Society of Amyloidosis guidance on amyloid typing",
+      "ANDROMEDA trial (NEJM 2021)",
+      "EULAR/PReS 2024 recommendations for Still disease",
+      "EULAR 2016 FMF recommendations"
     ]
-  }
+  },
+  "figures": [
+    {
+      "id": "amyloidosis-autoinflammatory-long-case-fig1",
+      "type": "image",
+      "title": "Autoinflammatory Secondary Amyloidosis",
+      "src": "v1/kb/media/amyloidosis-autoinflammatory-long-case-fig1.webp",
+      "alt": "Illustration of autoinflammatory AA amyloidosis depicting leukocyte inflammasome activation, hepatic serum amyloid A synthesis, renal glomerular amyloid deposition, and lower extremity cutaneous erythema.",
+      "caption": "Inflammasome activation driving hepatic SAA synthesis, renal amyloid deposition, and lower extremity erythema. Illustration: StewardMD original.",
+      "ar": 1.3333
+    }
+  ]
 }

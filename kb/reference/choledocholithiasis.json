@@ -1,6 +1,7 @@
 {
   "id": "choledocholithiasis",
   "name": "Choledocholithiasis",
+  "hyTerms": ["cholesterol or mixed stones","pigment stones","biliary stasis","conjugated hyperbilirubinaemia","cholestatic (obstructive) pattern","alkaline phosphatase","gamma-GT","Charcot triad","Reynolds pentad","gallstone pancreatitis","ascending cholangitis","biliary sepsis","MRCP","endoscopic ultrasound","ERCP with sphincterotomy and stone extraction","cholecystectomy","mechanical lithotripsy","electrohydraulic lithotripsy","biliary sphincterotomy","Intraoperative cholangiography","Blood cultures","extrahepatic biliary obstruction","dilated above the stone","pale stools","dark urine","Septic shock","coagulopathy","Malignant biliary obstruction","laparoscopic bile-duct exploration"],
   "aliases": [
     "common bile duct stones",
     "CBD stones",
@@ -58,13 +59,15 @@
     ],
     "references": [
       "Bailey & Love's Short Practice of Surgery",
-      "Sabiston Textbook of Surgery"
+      "Sabiston Textbook of Surgery",
+      "Buxbaum JL, Abbas Fehmi SM, Sultan S, et al. ASGE guideline on the role of endoscopy in the evaluation and management of choledocholithiasis. Gastrointest Endosc 2019;89(6):1075-1105. doi:10.1016/j.gie.2018.10.001"
     ],
     "crossLinks": [],
     "management": [
       "Clear the duct endoscopically with ERCP, biliary sphincterotomy and stone extraction as the mainstay of treatment",
       "Perform cholecystectomy to remove the gallbladder source of stones, either after endoscopic clearance or with combined laparoscopic bile-duct exploration",
       "Use mechanical lithotripsy or cholangioscopy-guided laser or electrohydraulic lithotripsy for large or impacted stones",
+      "ASGE 2019: at intermediate risk of duct stones (about 10% to 50%), confirm with EUS or MRCP before ERCP; for large stones, sphincterotomy plus large-balloon papillary dilation is preferred over sphincterotomy alone (clearance 97% vs 91%, less mechanical lithotripsy), with cholangioscopy-guided lithotripsy an equal alternative",
       "Treat ascending cholangitis urgently with broad-spectrum antibiotics and emergency biliary decompression and drainage",
       "Manage associated gallstone pancreatitis with supportive care and early biliary decompression when obstruction persists",
       "Monitor liver function to confirm resolution of the cholestatic pattern and adequate duct clearance"
@@ -108,6 +111,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of choledocholithiasis."
+    },
+    {
+      "id": "choledocholithiasis-choledocholithiasis-total-management-asge-2019-esge-tg18",
+      "title": "Choledocholithiasis Total Management (ASGE 2019 / ESGE / TG18)",
+      "page": "/kb/pathways/choledocholithiasis-total-management-asge-2019-esge-tg18.html"
     }
   ],
   "tables": [
@@ -458,6 +466,29 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "choledocholithiasis-fig1",
+      "type": "image",
+      "title": "Choledocholithiasis on MRCP",
+      "src": "v1/kb/media/choledocholithiasis-fig1.webp",
+      "alt": "MRCP shows dilated bile duct and intrahepatic ducts with distal round signal void calculus and gallbladder stones.",
+      "caption": "MRCP shows dilated bile duct with distal calculus. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "choledocholithiasis-fig2",
+      "type": "image",
+      "title": "Choledocholithiasis on MRCP",
+      "src": "v1/kb/media/choledocholithiasis-fig2.webp",
+      "alt": "MRCP image of the biliary tree showing a dilated common bile duct with low-signal filling defects of stones.",
+      "caption": "Projection MRCP image shows the biliary tree with a dilated common bile duct containing low-signal filling defects consistent with stones. Kept red arrows with small letter labels a to d sit on the black background and point toward duct structures. No patient text or markers overlap the ducts. Image: Hellerhoff, CC BY-SA 3.0, Wikimedia Commons.",
+      "ar": 1.081,
+      "licence": "CC BY-SA 3.0",
+      "author": "Hellerhoff",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:MRCP_Choledocholithiasis.jpg"
     }
   ]
 }

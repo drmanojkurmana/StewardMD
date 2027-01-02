@@ -8,6 +8,7 @@
  */
 import { isRole, can, capsFor, CAPS as ROLE_CAP_NAMES } from "./_queue_roles.js";
 import { orgProfile, memberProfile } from "./_region_in.js";
+import { normalizePublicPage } from "./_public_page.js";
 const STAFF_ADMIN_CAP = ROLE_CAP_NAMES.STAFF_ADMIN;
 
 export const OPD_ORG_VERSION = "1.0";
@@ -156,7 +157,7 @@ export function org(o = {}) {
            wardsynq: wardsynqConfig(o.wardsynq), security: securityConfig(o.security),
            /* Country-specific identifiers (India: GSTIN, HFR facility id). Shaped by the region adapter,
             * which returns {} for any other region, so the core model never names a national field. */
-           regionProfile: orgProfile(o.regionProfile, REGION), createdAt: Number(o.createdAt) || 0 };
+           regionProfile: orgProfile(o.regionProfile, REGION), publicPage: normalizePublicPage(o.publicPage), createdAt: Number(o.createdAt) || 0 };
 }
 
 /* The number a patient calls, printed in SMS as the DLT callback number (the {#cbn#} slot of "contact us
@@ -519,7 +520,9 @@ export function authorizeOrgAccess(orgDoc, membershipDoc, actorId, orgId, cap, t
   if (!orgDoc || String(orgDoc.id) !== String(orgId)) return { ok: false, reason: "org_not_found" };
   if (isOwnerOfOrg(orgDoc, actorId)) return { ok: true, role: "admin", owner: true };
   const m = membershipDoc;
-  if (!canAccessOrg(m, orgId)) return { ok: false, reason: "not_a_member" };
+  /* `disabled`: this hospital knows them and has ended their access, which is not the same as never having heard of
+   * them. A caller with a second membership list (actor.js) must not let that list answer instead. */
+  if (!canAccessOrg(m, orgId)) return { ok: false, reason: "not_a_member", ...(m && !m.active && String(m.orgId) === String(orgId) ? { disabled: true } : {}) };
   // The capability travels with the refusal so the message can say what was actually refused.
   // Without it every refusal in the product had to guess, and the one hardcoded guess was wrong.
   if (cap && !can(m.role, cap)) return { ok: false, reason: "forbidden", role: m.role, cap };

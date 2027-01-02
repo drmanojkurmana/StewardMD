@@ -1,0 +1,254 @@
+/* kardia-syncprobe.css - SyncProbe pairing and session screens.
+   Every colour comes from the Kardia tokens in kardia.css (.krd-root); this file
+   only lays out the SyncProbe sheet, pill, banner, glyph and diagnostics. The scan
+   sector stays dark in both themes, like the Echo Lab sector. */
+.krd-sp { position: fixed; inset: 0; z-index: var(--krd-z-syncprobe, 960); pointer-events: none; background: transparent !important; }
+.krd-sp[hidden] { display: none !important; }
+.krd-sp button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+/* The SyncProbe root is .krd-root, not the engine .sp-root, so the sheet
+   carries its own button styles from the Kardia tokens. Labels are 17px
+   on 50px targets; the primary action uses the accent fill. */
+.krd-sp-sheet .sp-btn {
+  min-height: 50px; height: auto; box-sizing: border-box;
+  padding: 12px 20px; border: 0; border-radius: 14px;
+  font-size: 17px; line-height: 1.25; font-weight: 650; letter-spacing: -0.005em;
+  text-align: center; cursor: pointer;
+  transition: transform 120ms var(--kd-ease), background-color 140ms var(--kd-ease);
+}
+.krd-sp-sheet .sp-btn.pri { background: var(--sp-pri); color: var(--sp-on-pri); }
+.krd-sp-sheet .sp-btn.sec { background: var(--sp-s2); color: var(--sp-text); }
+.krd-sp-sheet .sp-btn[disabled] { background: var(--sp-s2); color: var(--sp-mut); cursor: default; }
+.krd-sp-sheet .sp-btn:active { transform: scale(0.97); }
+.krd-sp-sheet .sp-wide { width: 100%; }
+.krd-sp-sheet .sp-h2 { font-size: 20px; line-height: 1.25; font-weight: 700; color: var(--kd-text); }
+.krd-sp-sheet .sp-h3 { font-size: 15px; line-height: 1.4; font-weight: 650; color: var(--kd-text); }
+.krd-sp-sheet .sp-small { font-size: 15px; line-height: 1.5; color: var(--sp-mut); overflow-wrap: break-word; }
+.krd-sp-error { margin-top: 12px; padding: 14px; border: 1px solid var(--sp-line); border-radius: 12px; background: var(--sp-s1); }
+.krd-sp-error p { margin: 0; font-size: 16px; line-height: 1.5; color: var(--kd-text); overflow-wrap: break-word; }
+/* Backdrop dims the Kardia screen behind (about 40 percent black); it
+   must never hide it, so the root and scrim stay transparent black only. */
+.krd-sp-scrim { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.4); pointer-events: auto; }
+.krd-sp-sheet {
+  position: absolute; left: 0; right: 0; bottom: 0; max-height: 92dvh;
+  overflow-y: auto; overscroll-behavior: contain;
+  background: var(--kd-bg); color: var(--kd-text);
+  border-top: 1px solid var(--sp-line); border-radius: 16px 16px 0 0;
+  padding: 6px 20px calc(20px + env(safe-area-inset-bottom, 0px));
+  pointer-events: auto;
+  animation: krd-sp-rise 200ms var(--kd-ease);
+}
+@keyframes krd-sp-rise { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+.krd-sp-grip { width: 40px; height: 4px; margin: 6px auto 4px; border-radius: 999px; background: var(--sp-line); }
+.krd-sp-sheet .sp-h2 { margin: 8px 0 4px; letter-spacing: -0.01em; }
+.krd-sp-col { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+.krd-sp-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.krd-sp-row .sp-btn { flex: 1 1 140px; min-height: 50px; }
+.krd-sp-col .sp-btn { min-height: 50px; touch-action: manipulation; }
+.krd-sp-hint { margin: 0 0 4px; }
+.krd-sp-link { margin: 14px 0 0; text-align: center; }
+.krd-sp-minilink {
+  border: 0; background: none; padding: 12px; min-height: 44px;
+  color: var(--sp-link); font-size: 15px; font-weight: 600; text-decoration: underline;
+  text-underline-offset: 3px; touch-action: manipulation;
+}
+.krd-sp-qrwrap {
+  display: flex; justify-content: center; margin: 12px 0 4px;
+  padding: 18px; border: 1px solid var(--sp-line); border-radius: 12px; background: #fff;
+}
+.krd-sp-qrwrap canvas { display: block; border-radius: 4px; max-width: 100%; height: auto; }
+.krd-sp-codelabel { margin: 12px 0 0; text-align: center; }
+.krd-sp-scanicon { width: 20px; height: 20px; flex: 0 0 auto; }
+.krd-sp-sheet .sp-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.krd-sp-sheet .sp-btn:focus-visible { outline: 2px solid var(--sp-acc); outline-offset: 2px; }
+.krd-sp-or { display: flex; align-items: center; gap: 10px; margin: 14px 0 2px; text-align: center; }
+.krd-sp-or::before, .krd-sp-or::after { content: ""; flex: 1 1 auto; height: 1px; background: var(--sp-line); }
+.krd-sp-code {
+  margin: 10px 0 0; text-align: center;
+  font-size: 34px; line-height: 1.2; font-weight: 700; letter-spacing: 0.14em;
+  font-variant-numeric: tabular-nums; overflow-wrap: break-word;
+}
+.krd-sp-state { margin: 12px 0 0; font-size: 17px; font-weight: 650; line-height: 1.4; }
+.krd-sp-confirm {
+  margin-top: 12px; padding: 14px; border: 1px solid var(--sp-line); border-radius: 12px;
+  background: var(--sp-s1);
+}
+.krd-sp-confirmno {
+  margin: 6px 0 12px; text-align: center;
+  font-size: 44px; line-height: 1.1; font-weight: 700; letter-spacing: 0.12em;
+  font-variant-numeric: tabular-nums;
+}
+.krd-sp-note { margin: 12px 0 0; padding: 12px 14px; border-radius: 12px; background: var(--sp-s1); }
+.krd-sp-note p { margin: 0; font-size: 15px; line-height: 1.5; }
+.krd-sp-note b { font-weight: 650; }
+.krd-sp-join { margin-top: 16px; border-top: 1px solid var(--sp-line); padding-top: 12px; }
+.krd-sp-join .sp-btn { margin-top: 10px; min-height: 50px; }
+.krd-sp-field { display: block; margin: 12px 0 4px; font-size: 14px; font-weight: 600; }
+.krd-sp-field span { color: var(--sp-mut); font-weight: 500; font-variant-numeric: tabular-nums; }
+.krd-sp-input {
+  width: 100%; min-height: 44px; padding: 10px 12px; box-sizing: border-box;
+  border: 1px solid var(--sp-line); border-radius: 10px;
+  background: var(--sp-s1); color: var(--sp-text); font-size: 16px; letter-spacing: 0.08em;
+}
+.krd-sp-input:focus, .krd-sp-input:focus-visible { outline: none; box-shadow: none; border-color: color-mix(in srgb, var(--sp-text) 32%, var(--sp-line)); }
+.krd-sp-minilink:focus-visible, .krd-sp-pill:focus-visible { outline: 2px solid var(--sp-acc); outline-offset: 2px; }
+.krd-sp-errline { color: var(--sp-bad); margin: 8px 0 0; }
+.krd-sp-diag { margin: 10px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--sp-line); }
+.krd-sp-diag li {
+  display: flex; justify-content: space-between; gap: 12px; align-items: baseline;
+  padding: 12px 2px; border-bottom: 1px solid var(--sp-line);
+  font-size: 15px; line-height: 1.45; min-height: 44px;
+}
+.krd-sp-diag li span:first-child { color: var(--sp-mut); }
+.krd-sp-diag li span:last-child { text-align: right; font-variant-numeric: tabular-nums; overflow-wrap: break-word; }
+.krd-sp-ok { color: var(--sp-ok); font-weight: 650; }
+.krd-sp-mut { color: var(--sp-mut); }
+/* Connection pill on the Echo Lab screen. */
+.krd-syncpill:empty { display: none; }
+.krd-sp-pill {
+  position: relative;
+  display: inline-flex; align-items: center; gap: 8px; margin-left: 8px;
+  /* 48px, not 44: the app is scaled down at phone widths, so a 44px
+   * box measures under 44px on screen. 48 keeps the real hit area at
+   * or above 44px after that scaling (and in plain CSS px too). */
+  min-width: 48px; min-height: 48px; box-sizing: border-box;
+  padding: 10px 14px; vertical-align: middle;
+  border: 1px solid var(--sp-line); border-radius: 999px;
+  background: var(--sp-s1); color: var(--sp-text);
+  font-size: 14px; font-weight: 650; white-space: nowrap; touch-action: manipulation;
+  transition: background-color 140ms var(--kd-ease);
+}
+/* Hit area stays at least 44 by 44 px even if the visual pill shrinks. */
+.krd-sp-pill::after {
+  content: ""; position: absolute; left: 50%; top: 50%;
+  width: max(100%, 48px); height: max(100%, 48px);
+  transform: translate(-50%, -50%);
+}
+.krd-sp-pill.lost { border-color: var(--sp-warn); }
+.krd-sp-bars { display: inline-flex; align-items: flex-end; gap: 2px; }
+.krd-sp-bar { width: 3px; border-radius: 1px; background: var(--sp-line); }
+.krd-sp-bar:nth-child(1) { height: 5px; } .krd-sp-bar:nth-child(2) { height: 8px; }
+.krd-sp-bar:nth-child(3) { height: 11px; } .krd-sp-bar:nth-child(4) { height: 14px; }
+.krd-sp-bar.on { background: var(--sp-acc); }
+/* Paired display: touch controls stay in place, disabled, with a plain note. */
+.krd-sp-paired-note {
+  margin: 12px 0 0; padding: 12px 14px; border: 1px solid var(--sp-line); border-radius: 12px;
+  background: var(--sp-s1); font-size: 15px; line-height: 1.5;
+}
+.krd-lab.krd-sp-paired #krdChest, .krd-lab.krd-sp-paired #krdTiltStrip, .krd-lab.krd-sp-paired #krdRockStrip {
+  pointer-events: none; opacity: 0.55;
+}
+.krd-lab.krd-sp-paired input[type="range"]:disabled { opacity: 0.55; }
+/* Lost-link banner: Echo Lab and the probe screen share it. */
+.krd-sp-lost {
+  margin: 12px 0 0; padding: 12px 14px; border: 1px solid var(--sp-warn); border-radius: 12px;
+  background: var(--sp-s1);
+  animation: krd-sp-fade 200ms var(--kd-ease);
+}
+@keyframes krd-sp-fade { from { opacity: 0; } to { opacity: 1; } }
+.krd-sp-lost p { margin: 0; font-size: 15px; line-height: 1.5; }
+.krd-sp-lost b { font-weight: 650; }
+.krd-sp-lost .krd-sp-row { margin-top: 10px; }
+/* Probe orientation glyph: a simple probe that tilts with the phone. */
+.krd-sp-glyphwrap { display: flex; justify-content: center; margin: 14px 0 4px; }
+.krd-sp-glyph { width: 72px; height: 108px; }
+.krd-sp-glyph-tilt { transform-origin: 32px 60px; transition: transform 140ms var(--kd-ease); }
+.krd-sp-glyph-body { fill: var(--sp-s2); stroke: var(--sp-acc); stroke-width: 2; }
+.krd-sp-glyph-head { fill: var(--sp-acc); }
+.krd-sp-glyph-marker { fill: var(--sp-on-pri); }
+.krd-sp-posedesc { text-align: center; font-variant-numeric: tabular-nums; }
+.krd-sp-statusrow { display: flex; gap: 10px; align-items: center; margin-top: 8px; }
+.krd-sp-statusrow p { margin: 0; }
+.krd-sp-dot { width: 10px; height: 10px; flex: 0 0 auto; border-radius: 50%; background: var(--sp-ok); }
+.krd-sp input[type="range"] { width: 100%; min-height: 44px; margin: 0; accent-color: var(--sp-acc); }
+/* iPad: the sheet centres and stops stretching; diagnostics read in two columns. */
+@media (min-width: 700px) {
+  .krd-sp-sheet { left: 50%; right: auto; bottom: 24px; width: min(560px, calc(100vw - 48px)); transform: translateX(-50%);
+    border: 1px solid var(--sp-line); border-radius: 16px; max-height: calc(92dvh - 48px); }
+  @keyframes krd-sp-rise { from { transform: translate(-50%, 24px); opacity: 0; } to { transform: translate(-50%, 0); opacity: 1; } }
+  .krd-sp-diag { display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .krd-sp-sheet, .krd-sp-lost { animation: none; }
+  .krd-sp-glyph-tilt { transition: none; }
+  .krd-sp-pill { transition: none; }
+}
+/* Touch probe pad and depth steps: one thumb, 48px targets, transform only. */
+.krd-sp-pad {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  min-height: 132px; margin-top: 12px; border: 1px solid var(--sp-line); border-radius: 14px;
+  background: var(--sp-s1); color: var(--sp-mut); touch-action: none; user-select: none; -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.krd-sp-pad:focus-visible { outline: 2px solid var(--sp-acc); outline-offset: 2px; }
+.krd-sp-pad-dot {
+  position: absolute; width: 30px; height: 30px; border-radius: 50%;
+  background: var(--sp-acc); opacity: 0.85; pointer-events: none;
+  transition: transform 100ms var(--kd-ease);
+}
+.krd-sp-pad-label { font-size: 14px; font-weight: 650; pointer-events: none; }
+/* Motion mode: big probe on a chest pad; drag it to move the probe. */
+.krd-sp-pad-big { min-height: 300px; margin-top: 8px; overflow: hidden; }
+.krd-sp-pad-hint { position: absolute; top: 10px; left: 14px; font-size: 13px; }
+.krd-sp-pad-probe { position: absolute; width: 104px; height: 152px; pointer-events: none; transition: transform 90ms var(--kd-ease); }
+.krd-sp-pad-probe .krd-sp-glyph { width: 104px; height: 152px; }
+@media (prefers-reduced-motion: reduce) { .krd-sp-pad-probe { transition: none; } }
+.krd-sp-depthrow { align-items: center; }
+.krd-sp-depthlabel { flex: 1 1 auto; margin: 0; }
+.krd-sp-step { min-width: 48px; min-height: 48px; flex: 0 0 auto; touch-action: manipulation; }
+@media (prefers-reduced-motion: reduce) {
+  .krd-sp-pad-dot { transition: none; }
+  .krd-sp-syncbtn { transition: none; }
+}
+/* Nearby discovery and one tap join. */
+.krd-sp-nearby { margin-top: 12px; }
+.krd-sp-nearbyitem { margin-top: 8px; min-height: 48px; justify-content: flex-start; text-align: left; overflow-wrap: break-word; }
+.krd-sp-qrwrap canvas { min-width: 240px; min-height: 240px; }
+.krd-sp-errline .krd-sp-minilink { padding: 6px 4px; min-height: 44px; display: inline-flex; align-items: center; }
+#krdSpExpiry { text-align: center; margin: 8px 0 0; font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) {
+  .krd-sp-sheet .sp-btn { transition: none; }
+  .krd-sp-sheet .sp-btn:active { transform: none; }
+}
+
+/* Live probe view (probe phone, motion mode): fills the screen. */
+.krd-sp-sheet.krd-sp-sheet-live { top: env(safe-area-inset-top, 0px); max-height: none; display: flex; flex-direction: column; gap: 10px; border-radius: 16px 16px 0 0; }
+.krd-sp-sheet-live .sp-h2 { margin: 0; }
+.krd-sp-sheet-live .krd-sp-statusrow { flex-wrap: wrap; column-gap: 8px; }
+.krd-sp-live-sub { margin: 0; }
+.krd-sp-chest {
+  position: relative; flex: 1 1 auto; min-height: 260px; display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--sp-line); border-radius: 20px; background: var(--sp-s1); overflow: hidden;
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+}
+.krd-sp-chest:focus-visible { outline: 2px solid var(--sp-acc); outline-offset: 2px; }
+.krd-sp-chest-map { position: absolute; inset: 8px; width: calc(100% - 16px); height: calc(100% - 16px); pointer-events: none; }
+.krd-sp-chest-sternum { stroke: var(--sp-line); stroke-width: 6; stroke-linecap: round; fill: none; }
+.krd-sp-chest-rib { stroke: var(--sp-line); stroke-width: 3; stroke-linecap: round; fill: none; opacity: 0.8; }
+.krd-sp-live-probe { width: 128px; height: 176px; }
+.krd-sp-probe { width: 128px; height: 176px; overflow: visible; }
+.krd-sp-probe g { transition: transform 90ms var(--kd-ease); transform-box: view-box; transform-origin: 0 0; }
+.krd-sp-probe-contact { fill: #000; opacity: 0.28; }
+.krd-sp-probe-face { fill: var(--sp-s2); stroke: var(--sp-acc); stroke-width: 2; }
+.krd-sp-probe-lens { fill: var(--sp-acc); opacity: 0.55; }
+.krd-sp-probe-collar { fill: var(--sp-s2); stroke: var(--sp-line); stroke-width: 2; }
+.krd-sp-probe-grip { fill: var(--kd-text); opacity: 0.92; }
+.krd-sp-probe-cable { fill: var(--sp-mut); }
+.krd-sp-probe-marker { fill: var(--sp-acc); stroke: var(--kd-bg); stroke-width: 2; }
+.krd-sp-live-row { display: flex; align-items: center; gap: 10px; }
+.krd-sp-live-row .krd-sp-live-btn { flex: 1 1 0; min-height: 56px; }
+.krd-sp-live-depth { min-width: 64px; text-align: center; font-size: 17px; font-weight: 650; color: var(--kd-text); font-variant-numeric: tabular-nums; }
+.krd-sp-sheet-live .krd-sp-link { margin: 0; text-align: center; display: flex; justify-content: center; gap: 24px; }
+@media (prefers-reduced-motion: reduce) { .krd-sp-probe g { transition: none; } }
+/* First sheet steps, demo and class script. Kardia tokens only. */
+.krd-sp-steps { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.krd-sp-steps li { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 15px; line-height: 1.45; color: var(--kd-text); }
+.krd-sp-stepnum { flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; background: var(--sp-acc); color: var(--sp-on-pri); display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.krd-sp-stepicon { flex: 0 0 auto; width: 20px; height: 20px; color: var(--sp-acc); }
+.krd-sp-demo-caption { margin: 14px 0 0; font-size: 17px; line-height: 1.5; font-weight: 650; color: var(--kd-text); min-height: 51px; }
+.krd-sp-demo-track { margin-top: 10px; height: 6px; border-radius: 999px; background: var(--sp-line); overflow: hidden; }
+.krd-sp-demo-bar { display: block; height: 100%; background: var(--sp-acc); transform: scaleX(0); transform-origin: left center; }
+.krd-sp-class { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.krd-sp-class li { display: flex; gap: 10px; font-size: 15px; line-height: 1.55; color: var(--kd-text); }
+.krd-sp-class-at { flex: 0 0 auto; font-variant-numeric: tabular-nums; font-weight: 700; color: var(--sp-acc); }
+.krd-sp-note { margin: 14px 0 0; font-size: 13px; line-height: 1.5; color: var(--sp-mut); }
+@media (prefers-reduced-motion: reduce) { .krd-sp-demo-bar { transition: none; } }

@@ -3,7 +3,7 @@
  "module": "mcc-hp-diabetes-screen",
  "subject": "mcc-health-promotion",
  "title": "Diabetes screening: who to test, how, and what the results mean",
- "minutes": 5,
+ "minutes": 6,
  "steps": [
   {
    "tx": "Screening aims to detect **type 2 diabetes** and **prediabetes** before complications develop. Routine testing is usually offered to adults with risk factors such as obesity, family history, inactivity and ethnic background. Common tests include **HbA1c** and **fasting plasma glucose**, while an **oral glucose tolerance test** is reserved for selected cases. Pregnancy brings its own screening point in mid-pregnancy, when **gestational diabetes** is usually sought.",
@@ -114,6 +114,58 @@
       "Neuropathy",
       "Foot examination",
       "At diagnosis then yearly"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "The fundus photo shows **microaneurysms** as tiny red dots, **dot blot haemorrhages** as larger round bleeds and yellow **hard exudates** ringing the macula. These are the face of **diabetic retinopathy**, which is often already present when type 2 diabetes is diagnosed. That is why a dilated retinal examination is essential at diagnosis even without visual symptoms, with foot, kidney and lipid review arranged alongside.",
+   "say": "This fundus photograph shows diabetic retinopathy. The tiny red microaneurysms, the larger round dot blot haemorrhages and the yellow hard exudates clustered near the macula are all visible. Retinopathy like this is often already present when type 2 diabetes is first diagnosed, even in people with no visual symptoms. That is why every newly diagnosed person needs a dilated retinal examination at once, alongside foot checks, kidney and urine albumin testing and lipid review.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/mcc-hp-diabetes-screen-gen1.webp",
+    "alt": "Fundus photograph shows microaneurysms with dot blot haemorrhages and yellow hard exudates near the macula.",
+    "caption": "Diabetic retinopathy changes seen on dilated retinal examination, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Screen adults with obesity, family history, inactivity or relevant ethnic background for type 2 diabetes and prediabetes using HbA1c or fasting plasma glucose. A clearly raised random plasma glucose plus classic hyperglycaemia symptoms can diagnose diabetes, but asymptomatic abnormal results need confirmation. Prediabetes is managed first with lifestyle change, and newly diagnosed type 2 diabetes needs immediate dilated retinal examination because retinopathy may already be present.",
+   "say": "Screen adults with obesity, family history, inactivity or relevant ethnic background for type 2 diabetes and prediabetes using HbA1c or fasting plasma glucose. A clearly raised random plasma glucose plus classic hyperglycaemia symptoms can diagnose diabetes, but asymptomatic abnormal results need confirmation. Prediabetes is managed first with lifestyle change, and newly diagnosed type 2 diabetes needs immediate dilated retinal examination because retinopathy may already be present.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Who is offered testing",
+      "Adults with recognised risk factors"
+     ],
+     [
+      "Usual blood tests",
+      "HbA1c or fasting glucose"
+     ],
+     [
+      "Gestational diabetes",
+      "Sought during mid pregnancy"
+     ],
+     [
+      "Classic hyperglycaemia symptoms",
+      "Raised random glucose can diagnose"
+     ],
+     [
+      "No symptoms present",
+      "Abnormal results need confirmation"
+     ],
+     [
+      "Prediabetes first step",
+      "Lifestyle change before metformin"
+     ],
+     [
+      "New type 2 diabetes",
+      "Dilated retinal exam at once"
      ]
     ]
    }

@@ -1,6 +1,7 @@
 {
   "id": "acute_interstitial_pneumonia",
   "name": "Acute interstitial pneumonia",
+  "hyTerms": ["diffuse alveolar damage","alveolar-capillary membrane","hyaline membranes","Hamman-Rich syndrome","viral-like prodrome","hypoxaemic respiratory failure","HRCT","ground-glass opacity","consolidation","traction bronchiectasis","lung-protective ventilation","Bronchoalveolar lavage","Surgical lung biopsy","Arterial blood gas","idiopathic pulmonary fibrosis","Acute eosinophilic pneumonia","Diffuse alveolar haemorrhage","Cardiogenic pulmonary oedema","systemic corticosteroids","extracorporeal membrane oxygenation","lung transplantation"],
   "aliases": [
     "AIP",
     "Hamman-Rich syndrome"
@@ -108,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of acute interstitial pneumonia."
+    },
+    {
+      "id": "acute_interstitial_pneumonia-acute-interstitial-pneumonia-hamman-rich-syndrome-idiopathic-dad-total-management-ats-ers-sccm",
+      "title": "Acute Interstitial Pneumonia (Hamman-Rich Syndrome / Idiopathic DAD) Total Management (ATS / ERS / SCCM)",
+      "page": "/kb/pathways/acute-interstitial-pneumonia-hamman-rich-syndrome-idiopathic-dad-total-management-ats-ers-sccm.html"
     }
   ],
   "tables": [
@@ -513,10 +519,10 @@
     {
       "id": "acute-interstitial-pneumonia-fig1",
       "type": "image",
-      "title": "AIP: HRCT & Histology",
+      "title": "Acute Interstitial Pneumonia Histology",
       "src": "v1/kb/media/acute-interstitial-pneumonia-fig1.webp",
-      "alt": "Composite image of HRCT scan showing bilateral ground-glass opacity and consolidation, and histology slide showing diffuse alveolar damage with hyaline membranes in acute interstitial pneumonia.",
-      "caption": "HRCT shows ground-glass opacity and consolidation; histology shows diffuse alveolar damage. Image: Nephron, CC BY-SA 3.0, Wikimedia Commons.",
+      "alt": "H&E stained lung biopsy showing diffuse alveolar damage, hyaline membranes, interstitial inflammation, and intra-alveolar hemorrhage.",
+      "caption": "H&E stained lung biopsy showing diffuse alveolar damage with hyaline membranes. Image: Nephron, CC BY-SA 3.0, Wikimedia Commons.",
       "ar": 1.5
     }
   ]

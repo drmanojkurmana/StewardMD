@@ -3,7 +3,7 @@
  "module": "phy-pain",
  "subject": "physiology",
  "title": "Pain and temperature: nociceptors, fibres, and modulation",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "Pain is an unpleasant sensory and emotional experience linked to actual or potential tissue damage. **Nociception** is the unconscious neural activity triggered by a harmful stimulus at sensory receptors. **Free nerve endings** act as the pain receptors in skin, periosteum, arterial walls and joint surfaces. Brain parenchyma, liver parenchyma and lung alveoli lack pain receptors, which is why brain tissue can be touched without pain.",
@@ -103,6 +103,17 @@
    }
   },
   {
+   "tx": "The dorsal horn scene shows a thick myelinated fibre meeting a pain path. Activity in large **A beta fibres** excites an enkephalin releasing interneuron inside the **substantia gelatinosa**. That interneuron damps the pain terminal before it can fire the projection cell, so the **gate control** label reads closed. This is why rubbing, massage and TENS ease pain. Touch input shuts the gate on incoming hurt.",
+   "say": "This is gate control in the dorsal horn. Large A beta touch fibres switch on enkephalin interneurons in the substantia gelatinosa. Those cells suppress the pain terminal, so the projection neuron fires less. That is why rubbing or TENS relieves pain. Link touch input to a closed pain gate.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/phy-pain-gen1.webp",
+    "alt": "Dorsal horn showing touch fibre activating an interneuron that closes pain transmission.",
+    "caption": "Gate control of pain in the dorsal horn, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "The descending analgesia system has three parts: the **periaqueductal grey** and periventricular area of the midbrain and upper pons, the **raphe magnus nucleus** in the lower pons and upper medulla, and a dorsal horn pain inhibitory complex. Raphe neurons release serotonin, which activates enkephalin interneurons. Endogenous opioids such as beta endorphin, enkephalins and dynorphin act on these pathways, and stress induced analgesia follows the same route.",
    "say": "The descending analgesia system has three parts: the periaqueductal grey and periventricular area of the midbrain and upper pons, the raphe magnus nucleus in the lower pons and upper medulla, and a dorsal horn pain inhibitory complex. Raphe neurons release serotonin, which activates enkephalin interneurons. Endogenous opioids such as beta endorphin, enkephalins and dynorphin act on these pathways, and stress induced analgesia follows the same route.",
    "vis": {
@@ -137,6 +148,51 @@
      [
       "d",
       "x"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Pain uses free nerve endings. Fast sharp pain travels on A delta fibres and slow burning pain on C fibres. Visceral pain is mostly C fibre pain in the lateral spinothalamic tract. Prostaglandins and substance P sensitise nociceptors. Hyperalgesia exaggerates a painful stimulus. Allodynia is pain from a nonpainful one. A beta fibres close a gate in the substantia gelatinosa. Raphe serotonin drives descending analgesia.",
+   "say": "High-yield for the exam: Pain uses free nerve endings. Fast sharp pain travels on A delta fibres and slow burning pain on C fibres. Visceral pain is mostly C fibre pain in the lateral spinothalamic tract. Prostaglandins and substance P sensitise nociceptors. Hyperalgesia exaggerates a painful stimulus. Allodynia is pain from a nonpainful one. A beta fibres close a gate in the substantia gelatinosa. Raphe serotonin drives descending analgesia.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Fast pain fibre",
+      "A delta, sharp, localised"
+     ],
+     [
+      "Slow pain fibre",
+      "C fibre, dull, burning"
+     ],
+     [
+      "Visceral pain",
+      "Mostly poorly localised C fibres"
+     ],
+     [
+      "Ascending tract",
+      "Lateral spinothalamic tract"
+     ],
+     [
+      "Sensitisers",
+      "Prostaglandins and substance P"
+     ],
+     [
+      "Allodynia",
+      "Nonpainful stimulus felt as pain"
+     ],
+     [
+      "Gate control",
+      "A beta fibres close the gate"
+     ],
+     [
+      "Descending path",
+      "Periaqueductal grey to raphe"
      ]
     ]
    }

@@ -1,6 +1,7 @@
 {
   "id": "beta_thalassemia",
   "name": "Beta Thalassaemia",
+  "hyTerms": ["beta-globin gene","ineffective erythropoiesis","extramedullary haematopoiesis","microcytic hypochromic anaemia","anisopoikilocytosis","target cells","nucleated red cells","Haemoglobin electrophoresis","HbF","HbA2","iron chelation","deferoxamine","deferasirox","deferiprone","frontal bossing","maxillary overgrowth","haematopoietic stem cell transplantation","hypersplenism","cardiac/hepatic MRI","low MCV and MCH","serum ferritin","luspatercept","autosomal recessive inheritance","hepatosplenomegaly","fetal haemoglobin","Genetic counselling","Folic acid supplementation","diabetes","hypothyroidism","Sickle cell disease"],
   "aliases": [
     "beta-thalassaemia major",
     "Cooley anaemia",
@@ -59,7 +60,9 @@
       "Overlooking endocrine complications such as hypothyroidism, diabetes, and delayed puberty"
     ],
     "references": [
-      "Nelson Textbook of Pediatrics, 22e"
+      "Nelson Textbook of Pediatrics, 22e",
+      "FDA approval of mitapivat for anaemia in alpha or beta thalassaemia, Dec 2025",
+      "FDA approval of exa-cel for transfusion-dependent beta thalassaemia, Jan 2024, extended to age 2 in Jul 2026"
     ],
     "crossLinks": [],
     "management": [
@@ -67,7 +70,7 @@
       "Iron chelation therapy (deferoxamine, deferasirox or deferiprone) to prevent transfusional iron overload",
       "Folic acid supplementation, with splenectomy considered for hypersplenism or rising transfusion needs, alongside pre-splenectomy vaccination and post-splenectomy antibiotic prophylaxis",
       "Monitoring of iron burden with serum ferritin and cardiac and hepatic iron assessment by MRI, plus endocrine, cardiac and hepatic surveillance",
-      "Allogeneic haematopoietic stem cell transplantation as a curative option in selected patients, with luspatercept and gene therapy as emerging alternatives",
+      "Allogeneic haematopoietic stem cell transplantation as a curative option in selected patients, with luspatercept to cut transfusion needs, oral mitapivat for anaemia in adults, and exa-cel gene therapy for transfusion-dependent disease as further options",
       "Haematology-led multidisciplinary care with cardiology, hepatology and endocrinology input for iron-related complications",
       "Genetic counselling with carrier and antenatal screening for the family given autosomal recessive inheritance"
     ]
@@ -110,6 +113,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of beta thalassaemia."
+    },
+    {
+      "id": "beta_thalassemia-beta-thalassaemia-total-management-tif-2021-2025-bsh-indian-thalassaemia-society",
+      "title": "Beta Thalassaemia Total Management (TIF 2021/2025 / BSH / Indian Thalassaemia Society)",
+      "page": "/kb/pathways/beta-thalassaemia-total-management-tif-2021-2025-bsh-indian-thalassaemia-society.html"
     }
   ],
   "tables": [
@@ -157,16 +165,6 @@
       "id": "c1",
       "label": "Nelson Textbook of Pediatrics, 22e",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 103-4",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Acquired Iron Overload (p39)",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -338,7 +336,7 @@
               "text": "Allogeneic haematopoietic stem cell transplantation in selected patients"
             },
             {
-              "text": "Luspatercept and gene therapy are emerging alternatives"
+              "text": "Luspatercept cuts transfusion needs; oral mitapivat (Dec 2025) treats anaemia in adults, with liver monitoring; exa-cel gene therapy from age 2"
             }
           ],
           "cite": "c1"
@@ -639,6 +637,26 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "beta-thalassemia-fig2",
+      "type": "image",
+      "title": "Beta Thalassemia Pathophysiology and Complications",
+      "src": "v1/kb/media/beta-thalassemia-fig2.webp",
+      "alt": "Medical illustration detailing beta globin mutation causing excess alpha globin precipitation, erythroblast apoptosis, severe microcytic anemia, extramedullary hematopoiesis with skeletal changes, and transfusion-induced iron overload.",
+      "caption": "Diagram showing globin imbalance, ineffective erythropoiesis, marrow expansion, and secondary hemosiderosis. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "beta-thalassemia-fig3",
+      "type": "image",
+      "title": "Thalassemia Smear Skull",
+      "src": "v1/kb/media/beta-thalassemia-fig3.webp",
+      "alt": "Blood smear showing microcytic target cells plus skull radiograph with hair on end striations",
+      "caption": "Smear showing target cells and skull hair on end change. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

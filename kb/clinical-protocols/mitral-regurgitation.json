@@ -1,0 +1,125 @@
+{
+ "id": "mitral-regurgitation",
+ "title": "Mitral regurgitation",
+ "subject": "cardiology",
+ "population": "Adults and children",
+ "basis": "international",
+ "aliases": [
+  "Mitral regurgitation",
+  "mitral incompetence",
+  "Mitral valve prolapse with MR"
+ ],
+ "summary": "Differentiate acute severe MR (cardiogenic shock/pulmonary oedema requiring emergency afterload reduction and urgent surgery) from chronic primary vs secondary MR; refer chronic severe primary MR for surgical valve repair BEFORE LVEF drops below 60% or LVESD reaches 40 mm.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Acute severe MR (papillary muscle rupture post-MI, endocarditis, chordal rupture): sudden flash pulmonary oedema, hypotension/cardiogenic shock, often with a soft or absent murmur.",
+    "Chronic primary MR (myxomatous/MVP, RHD, endocarditis): long asymptomatic phase, then exertional dyspnoea, fatigue, orthopnoea, and AF; blowing holosystolic murmur at apex radiating to axilla with displaced hyperdynamic apex beat.",
+    "Chronic secondary (functional) MR: structurally normal leaflets pulled apart by dilated LV (ischaemic/dilated cardiomyopathy) or dilated LA (AF)."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "If acute severe MR with pulmonary oedema/shock: give O2/NIV, IV loop diuretic, IV vasodilator (nitroprusside/nitroglycerin if BP permits), consider IABP, and summon cardiothoracic surgery urgently.",
+    "Order transthoracic echocardiogram (TTE) to distinguish primary vs secondary MR, grade severity (EROA >=0.4 cm2, regurgitant volume >=60 mL = severe), and measure LVEF and LVESD.",
+    "Check 12-lead ECG (AF, ischaemia) and blood cultures if fever/suspected infective endocarditis."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Transthoracic echocardiogram (quantify MR severity, valve anatomy/repairability, LVEF, LVESD, PASP); TEE for pre-surgical/TEER planning or suspected endocarditis.",
+    "12-lead ECG and chest X-ray (cardiomegaly, LA enlargement, pulmonary congestion).",
+    "Coronary angiography (pre-op or to evaluate ischaemic secondary MR) and BNP/NT-proBNP."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Acute severe MR: Emergency afterload reduction + diuresis + urgent surgical valve repair/replacement (do NOT delay for medical stabilisation alone).",
+    "Chronic primary severe MR: No drug reverses primary MR (treat HTN/AF/congestion only); refer for mitral valve repair (preferred over replacement) when symptomatic OR asymptomatic with LVEF <=60%, LVESD >=40 mm, new AF, or PASP >50 mmHg.",
+    "Chronic secondary MR: Guideline-directed medical therapy (GDMT) for HFrEF first (ARNI/ACEi, beta-blocker, MRA, SGLT2i, loop diuretics) + CRT if indicated; consider transcatheter edge-to-edge repair (M-TEER/MitraClip) if severe symptomatic MR persists despite optimal GDMT (COAPT criteria)."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Emergency admission/cardiothoracic surgery for acute severe MR, papillary muscle rupture, or infective endocarditis with heart failure.",
+    "Prompt cardiology/surgical referral for chronic severe primary MR once symptomatic, LVEF <=60%, LVESD >=40 mm, or new AF."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Waiting until LVEF falls below 50% in chronic primary MR, because MR unloads the LV into the low-pressure LA, LVEF <=60% ALREADY represents LV systolic dysfunction.",
+    "Assuming absence of a loud murmur rules out acute severe MR in post-MI cardiogenic shock (rapid LA-LV pressure equalisation makes the murmur soft or silent).",
+    "Using vasodilators to delay surgery in symptomatic severe primary MR."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Acute MR (BP >90 to 100 mmHg)",
+   "dose": "Furosemide 40 to 80 mg IV + Glyceryl trinitrate (NTG) 10 to 200 mcg/min IV or Sodium nitroprusside 0.3 to 3 mcg/kg/min IV (avoid beta-blockers in acute decompensated shock)."
+  },
+  {
+   "name": "Chronic secondary MR (HFrEF GDMT)",
+   "dose": "Sacubitril/Valsartan 49/51->97/103 mg PO BID (or Ramipril 2.5 to 10 mg OD) + Bisoprolol 2.5 to 10 mg OD (or Metoprolol succinate 25 to 200 mg OD) + Spironolactone 25 to 50 mg OD + Empagliflozin/Dapagliflozin 10 mg OD."
+  },
+  {
+   "name": "AF anticoagulation (non-rheumatic MR)",
+   "dose": "Apixaban 5 mg PO BID (or Rivaroxaban 20 mg OD / Warfarin INR 2 to 3)."
+  },
+  {
+   "name": "Child dose",
+   "dose": "Rheumatic MR, benzathine penicillin G prophylaxis + furosemide 1 mg/kg/dose + enalapril 0.1 to 0.5 mg/kg/day."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Adjust SGLT2i/MRA/ARNI/DOACs by eGFR and serum K+."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "Chronic mild-moderate MR is well tolerated; avoid ACEi/ARB/ARNI/MRA/SGLT2i (use hydralazine + nitrates + loop diuretics/beta-blocker if congestion)."
+  }
+ ],
+ "sources": [
+  {
+   "org": "ESC and EACTS",
+   "title": "2025 ESC/EACTS Guidelines for the management of valvular heart disease",
+   "year": 2025,
+   "url": "https://doi.org/10.1093/eurheartj/ehaf194"
+  },
+  {
+   "org": "McGraw Hill",
+   "title": "Harrison's Principles of Internal Medicine, 21st edition",
+   "year": 2022,
+   "url": "https://accessmedicine.mhmedical.com/book.aspx?bookid=3095"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ },
+ "figures": [
+  {
+   "id": "mitral-regurgitation-fig1",
+   "type": "image",
+   "title": "Mitral Regurgitation Pathophysiology and Murmur",
+   "src": "v1/kb/media/mitral-regurgitation-fig1.webp",
+   "alt": "Cross section of heart showing mitral valve prolapse, ruptured chordae tendineae, and eccentric left ventricular hypertrophy, alongside color Doppler echocardiography showing regurgitation and a phonocardiogram of a holosystolic murmur.",
+   "caption": "Cardiac diagram, Doppler echocardiogram, and phonocardiogram showing mitral prolapse, regurgitant jet, and murmur. Illustration: StewardMD original.",
+   "ar": 1.3333,
+   "credit": "StewardMD",
+   "licence": "StewardMD original"
+  }
+ ]
+}

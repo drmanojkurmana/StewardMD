@@ -1,6 +1,7 @@
 {
   "id": "anthrax",
   "name": "Anthrax",
+  "hyTerms": ["Bacillus anthracis","poly-D-glutamic acid capsule","Protective antigen","lethal factor","oedema factor","cyclic AMP","black eschar","painless papule","widened mediastinum","haemorrhagic lymphadenitis","bioterrorism","ciprofloxacin","doxycycline","protein-synthesis inhibitor","antitoxin","anthrax immune globulin","pleural effusions","Gram stain and culture","PCR","zoonosis of herbivores","contaminated animal products","anthrax meningoencephalitis","Necrotising fasciitis","Tularaemia","Plague","post-exposure antibacterial prophylaxis","Drainage of pleural effusions"],
   "aliases": [
     "Bacillus anthracis infection",
     "cutaneous anthrax",
@@ -67,7 +68,7 @@
     "crossLinks": [],
     "management": [
       "Prompt antibacterial therapy with a fluoroquinolone such as ciprofloxacin or with doxycycline, using combination intravenous regimens that include a protein-synthesis inhibitor for systemic disease",
-      "Add antitoxin therapy — a monoclonal anti-protective-antigen agent or anthrax immune globulin — for inhalational, gastrointestinal or meningeal forms",
+      "Add antitoxin therapy, a monoclonal anti-protective-antigen agent or anthrax immune globulin, for inhalational, gastrointestinal or meningeal forms",
       "Intensive supportive care for toxaemic shock and vascular leak, with fluid resuscitation, vasopressors and organ support",
       "Drainage of pleural effusions and other haemorrhagic collections to remove toxin and relieve compromise",
       "Extend the antibacterial course with central nervous system-penetrating agents where meningitis is present",
@@ -112,6 +113,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of anthrax."
+    },
+    {
+      "id": "anthrax-anthrax-total-management-cdc-2023-who-icmr",
+      "title": "Anthrax Total Management (CDC 2023 / WHO / ICMR)",
+      "page": "/kb/pathways/anthrax-total-management-cdc-2023-who-icmr.html"
     }
   ],
   "tables": [
@@ -159,11 +165,6 @@
       "id": "c1",
       "label": "Harrison's Principles of Internal Medicine / WHO / India national programmes",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 221-2",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [

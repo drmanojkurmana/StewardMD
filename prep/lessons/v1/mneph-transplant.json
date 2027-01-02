@@ -40,6 +40,17 @@
    }
   },
   {
+   "tx": "The cell diagram traces **tacrolimus** action from drug to gene. Tacrolimus first grips the **FKBP12** protein, and the paired complex then blocks **calcineurin**. With calcineurin silenced, **NFAT** stays phosphorylated in the cytoplasm instead of entering the nucleus, so IL 2 transcription switches off and T cell activation falls. This single chain explains both the benefit after kidney transplant and why trough monitoring matters when toxicity threatens.",
+   "say": "This cell diagram shows how tacrolimus suppresses immunity. The drug grips FKBP12 and the paired complex blocks calcineurin. NFAT then stays phosphorylated in the cytoplasm instead of entering the nucleus, so IL 2 transcription switches off and T cell activation falls. That single chain from drug to gene explains graft protection after kidney transplant and why dose related toxicity needs trough checks.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/mneph-transplant-gen1.webp",
+    "alt": "A cellular diagram shows tacrolimus binding FKBP12 to block calcineurin, holding phosphorylated NFAT in the cytoplasm and switching IL 2 transcription off.",
+    "caption": "Tacrolimus blocking calcineurin to silence IL 2 production, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Calcineurin inhibitor **nephrotoxicity** is dose related. It causes afferent arteriolar vasoconstriction through raised thromboxane and endothelin and reduced nitric oxide, lowering glomerular filtration. A creatinine rise with a high trough and no proteinuria points to this acute haemodynamic effect. Management is trough checking and dose reduction, not stopping the drug abruptly. Chronic toxicity adds interstitial fibrosis and arteriolar hyalinosis.",
    "say": "Calcineurin inhibitor nephrotoxicity is dose related. It causes afferent arteriolar vasoconstriction through raised thromboxane and endothelin, and reduced nitric oxide. This lowers glomerular filtration. A creatinine rise with a high trough and no proteinuria points to this acute haemodynamic effect. Management is trough checking and dose reduction, not stopping the drug abruptly. Chronic toxicity adds interstitial fibrosis and arteriolar hyalinosis.",
    "vis": null
@@ -150,6 +161,51 @@
      [
       "EBV-related lymphoma",
       "Reduce immunosuppression, consider rituximab"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: **Tacrolimus** blocks calcineurin so NFAT stays cytoplasmic and interleukin-2 falls. Calcineurin inhibitor nephrotoxicity is a creatinine rise with a high trough and no proteinuria. Reduce the dose, do not stop abruptly. BK nephropathy mimics rejection: plasma viraemia, decoy cells, and SV40 positive biopsy. Cut immunosuppression, often mycophenolate first, not pulsed steroids. Hyperacute rejection is minutes to hours from preformed antibodies and is irreversible. Antibody-mediated rejection shows C4d in peritubular capillaries.",
+   "say": "High-yield for the exam: Tacrolimus blocks calcineurin so NFAT stays cytoplasmic and interleukin-2 falls. Calcineurin inhibitor nephrotoxicity is a creatinine rise with a high trough and no proteinuria. Reduce the dose, do not stop abruptly. BK nephropathy mimics rejection: plasma viraemia, decoy cells, and SV40 positive biopsy. Cut immunosuppression, often mycophenolate first, not pulsed steroids. Hyperacute rejection is minutes to hours from preformed antibodies and is irreversible. Antibody-mediated rejection shows C4d in peritubular capillaries.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Tacrolimus target",
+      "Calcineurin, so IL-2 transcription falls"
+     ],
+     [
+      "Mycophenolate",
+      "Blocks IMP dehydrogenase"
+     ],
+     [
+      "CNI toxicity clue",
+      "High trough and no proteinuria"
+     ],
+     [
+      "CNI management",
+      "Check trough, reduce the dose"
+     ],
+     [
+      "BK nephropathy",
+      "Viraemia, decoy cells, SV40 biopsy"
+     ],
+     [
+      "BK treatment",
+      "Reduce immunosuppression, not steroids"
+     ],
+     [
+      "Hyperacute rejection",
+      "Minutes to hours, then irreversible"
+     ],
+     [
+      "Antibody-mediated",
+      "C4d in peritubular capillaries"
      ]
     ]
    }

@@ -1,6 +1,7 @@
 {
   "id": "retrograde_ejaculation",
   "name": "Retrograde ejaculation",
+  "hyTerms": ["bladder neck","internal urethral sphincter","antegrade ejaculate","post-orgasmic urine","sperm in a post-orgasmic urine specimen","diabetic autonomic neuropathy","retroperitoneal lymph-node dissection","alpha-adrenergic blocking drugs","transurethral","pseudoephedrine","imipramine","alpha-agonist","sympathomimetic","HbA1c","intrauterine insemination","IVF with ICSI","alkalinised","anejaculation","Failure of seminal emission","Ejaculatory duct obstruction","seminal vesicles","Hypogonadism","assisted reproduction","glycaemic control","male-factor infertility","low-volume ejaculate"],
   "aliases": [
     "backward ejaculation",
     "retrograde ejaculation into the bladder",
@@ -57,11 +58,12 @@
     "references": [
       "Campbell-Walsh-Wein Urology",
       "European Association of Urology guidelines on sexual and reproductive health",
-      "WHO laboratory manual for the examination and processing of human semen"
+      "WHO laboratory manual for the examination and processing of human semen",
+      "European Medicines Agency. Pseudoephedrine-containing medicines: measures to minimise the risk of posterior reversible encephalopathy syndrome and reversible cerebral vasoconstriction syndrome, February 2024"
     ],
     "crossLinks": [],
     "management": [
-      "Restore bladder-neck closure pharmacologically with sympathomimetic or alpha-adrenergic agonist agents such as pseudoephedrine or imipramine, most effective when the cause is neuropathic",
+      "Restore bladder-neck closure pharmacologically with sympathomimetic or alpha-adrenergic agonist agents such as pseudoephedrine or imipramine, most effective when the cause is neuropathic; avoid pseudoephedrine in severe or uncontrolled hypertension or kidney disease because of rare posterior reversible encephalopathy and reversible cerebral vasoconstriction syndromes (EMA 2024)",
       "Withdraw or substitute causative drugs, particularly alpha-adrenergic blockers, where feasible",
       "Optimise glycaemic control in diabetic autonomic neuropathy to limit progression",
       "When medical therapy fails, harvest sperm from alkalinised, appropriately prepared post-orgasmic urine for assisted reproduction",
@@ -99,7 +101,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: Restore bladder-neck closure pharmacologically with sympathomimetic or alpha-adrenergic agonist agents such as pseudoephedrine or imipramine, most effective when the cause is neuropathic"
+          "action": "Targeted management: Restore bladder-neck closure pharmacologically with sympathomimetic or alpha-adrenergic agonist agents such as pseudoephedrine or imipramine, most effective when the cause is neuropathic; avoid pseudoephedrine in severe or uncontrolled hypertension or kidney disease because of rare posterior reversible encephalopathy and reversible cerebral vasoconstriction syndromes (EMA 2024)"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -107,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of retrograde ejaculation."
+    },
+    {
+      "id": "retrograde_ejaculation-retrograde-ejaculation-re-total-management-aua-asrm-eau",
+      "title": "Retrograde Ejaculation (RE) Total Management (AUA / ASRM / EAU)",
+      "page": "/kb/pathways/retrograde-ejaculation-re-total-management-aua-asrm-eau.html"
     }
   ],
   "tables": [

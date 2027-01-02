@@ -1,6 +1,7 @@
 {
   "id": "kyasanur_forest_disease",
   "name": "Kyasanur Forest disease",
+  "hyTerms": ["RNA flavivirus","hard ticks","monkeys","amplifying hosts","epizootics","increased vascular permeability","meningoencephalitis","flaviviral haemorrhagic fever","Karnataka","Western Ghats","Haemaphysalis ticks","conjunctival injection","haemorrhagic phase","thrombocytopenia","biphasic course","afebrile interval","leukopenia","raised transaminases","RT-PCR for KFD viral RNA","IgM and IgG serology","biosafety precautions","Crimean-Congo haemorrhagic fever","Severe dengue","Leptospirosis","Severe malaria","Scrub typhus","fresh frozen plasma","KFD vaccine","case-fatality rate"],
   "aliases": [
     "KFD",
     "monkey fever",
@@ -112,6 +113,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of kyasanur forest disease."
+    },
+    {
+      "id": "kyasanur_forest_disease-kyasanur-forest-disease-kfd-monkey-fever-total-management-ncdc-icmr-niv-pune",
+      "title": "Kyasanur Forest Disease (KFD: 'Monkey Fever') Total Management (NCDC / ICMR / NIV Pune)",
+      "page": "/kb/pathways/kyasanur-forest-disease-kfd-monkey-fever-total-management-ncdc-icmr-niv-pune.html"
     }
   ],
   "tables": [
@@ -159,11 +165,6 @@
       "id": "c1",
       "label": "Harrison's Principles of Internal Medicine / WHO",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 196-4",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -568,7 +569,7 @@
           "cite": "c2"
         }
       ],
-      "footnote": "Source footnote (a) on the Rift Valley fever case-infection ratio is not shown."
+      "footnote": "Reference footnote (a) on the Rift Valley fever case-infection ratio is not shown."
     }
   ],
   "flowcharts": [
@@ -712,6 +713,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "kyasanur-forest-disease-fig1",
+      "type": "image",
+      "title": "Kyasanur Forest Disease Features",
+      "src": "v1/kb/media/kyasanur-forest-disease-fig1.webp",
+      "alt": "Illustration showing a Haemaphysalis tick vector, a flavivirus virion diagram, clinical palatal petechiae, and abdominal hepatosplenomegaly.",
+      "caption": "Diagram of tick vector, flavivirus virion, palatal petechiae, and hepatosplenomegaly. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

@@ -1,0 +1,582 @@
+{
+  "id": "abvmu",
+  "shortName": "ABVMU",
+  "name": "Atal Bihari Vajpayee Medical University UP",
+  "cityState": "Lucknow, Uttar Pradesh",
+  "registrarAddress": null,
+  "degreesCovered": [
+    "MD",
+    "MS",
+    "DM",
+    "MCh"
+  ],
+  "sourceFiles": [
+    "ABVMU_Thesis_Guidelines.pdf",
+    "ABVMU_Protocol_Guidelines.pdf",
+    "ABVMU_Dissertation_DM_MCh_Guidelines.pdf"
+  ],
+  "documentYearOrCircular": null,
+  "protocol": {
+    "submissionDeadline": null,
+    "wordOrPageLimit": "about 10 pages for the content except cover pages & appendices",
+    "requiredSectionsInOrder": [
+      "Main Cover Page (Annexure-I)",
+      "Outer Cover",
+      "Title Page (1st Inner page) (Annexure-II)",
+      "Declaration by the student (Annexure-III)",
+      "Certificate by Supervisor/ Co-supervisor(s) (Annexure-IV)",
+      "Table of Content",
+      "Abbreviations",
+      "Introduction: Background of Study",
+      "Introduction: Need and Justification of Study",
+      "Introduction: Research Problem Statement",
+      "Introduction: Objectives",
+      "Introduction: Operational Definitions",
+      "Introduction: Hypothesis/ Assumptions",
+      "Introduction: Delimitations",
+      "Review of Literature",
+      "Methodology: Research Design",
+      "Methodology: Research Setting",
+      "Methodology: Target Population (As Applicable)",
+      "Methodology: Inclusion and exclusion criteria for sample selection",
+      "Methodology: Sample size calculation",
+      "Methodology: Variables",
+      "Methodology: Procedure for Data Collection",
+      "Methodology: Data Management",
+      "Methodology: Ethical Considerations",
+      "Reference (Vancouver style, in order referred in text)",
+      "Annexures: Patient information sheet and informed consent (In Hindi & English)"
+    ],
+    "referenceCountLimit": null,
+    "requiredForms": [
+      "Declaration by the student (Annexure-III)",
+      "Certificate by Guide (Appendix IV)",
+      "Patient information sheet and informed consent (In Hindi & English)"
+    ],
+    "signatoriesRequired": [
+      "Student (declaration)",
+      "Guide",
+      "Co-Guide",
+      "Head of Department (countersigned, with official stamp)",
+      "Principal (forwarded by, with official stamp)"
+    ],
+    "copiesRequired": 1
+  },
+  "thesis": {
+    "submissionDeadline": null,
+    "pageLimit": {
+      "min": null,
+      "max": null,
+      "excludes": null
+    },
+    "frontMatterInOrder": [
+      "Cover page",
+      "Title page with Guide and Co-Guide signatures",
+      "Declaration by Student",
+      "Certificate by the Guide",
+      "Endorsement by Head of Department & Forwarded by the Principal",
+      "Acknowledgment",
+      "List of Abbreviations Used (alphabetical order)",
+      "Abstract",
+      "Table of Contents",
+      "List of Tables",
+      "List of Figures",
+      "List of Appendices"
+    ],
+    "certificateWordingVerbatim": {
+      "declaration": "I, [Candidate], hereby declare that the dissertation entitled \"[Title]\" is a bonafide work carried out by me under the supervision of Dr./ Mr./ Ms. [Guide] (Guide/ Co- Guide) at Atal Bihari Vajpayee Medical University, UP, Lucknow. I further declare that to the best of my knowledge the dissertation proposal does not contain any part of any work which has been submitted for the award of any degree either in any college or university",
+      "guideCertificate": "This is to certify that the dissertation entitled \"[Title]\" is a bonafide work done by Dr. [Candidate] in partial fulfillment of requirement for the award of MD/MS degree of the Atal Bihari Vajpayee Medical University, UP, Lucknow under the guidance of undersigned. She /He has carried out the work at [College Name] College.",
+      "hodCertificate": "This is to certify that the dissertation entitled [Title] is a bonafide research work done by [Candidate] under the guidance of [Guide]. Signature (Head of Department) Official Stamp with Name",
+      "principalCertificate": "Forwarded by: Signature [Principal] [Official Stamp]",
+      "copyright": null,
+      "plagiarism": null
+    },
+    "bodyChaptersInOrder": [
+      "I Introduction (Background of the study; Need of study; Statement of problem)",
+      "II Aim & Objectives",
+      "II Review of literature [chapter number duplicated as II in document]",
+      "III Methodology / Materials & Method (Study/ Research Design; Sample Selection: Inclusion Criterion, Exclusion Criterion; Sampling including Sample Size Calculation; Study Method/ Tools; Ethical considerations - Attach Institutional Ethical Clearance Certificate; Pilot study; Validity and Reliability; Data collection procedure; Plan for Data Analysis)",
+      "IV Results",
+      "V Discussion - Analysis and Interpretation and Discussion",
+      "VI Conclusion and recommendation",
+      "VII References",
+      "VIII Annexures",
+      "Bibliography (Vancouver Style: In order of appearance)"
+    ],
+    "annexuresInOrder": [
+      "Ethical Approval",
+      "Informed Consent Form and Patient Information Sheet (Hindi/English)",
+      "Data Collection Tool/Form",
+      "Data Sheet/Master Chart",
+      "Plagiarism report showing less than 15% (Preferably from Ithinticate / Turnitin)",
+      "Any Other"
+    ],
+    "plagiarismLimitPercent": 15,
+    "plagiarismToolNamed": "Ithinticate / Turnitin (preferably) [spelled Ithinticate in document]",
+    "copiesRequired": 1,
+    "softCopyFormat": "01 Soft Copy in .pdf format in Pen Drive (plus 01 Hard Copy; summary printed separately and submitted with dissertation)",
+    "bindingType": null,
+    "coverColour": "MD/MS: White Background with Black Printing. DM/MCh differs: Black Background with Sliver [sic] embossed printing",
+    "spineText": "Side of dissertation should contain Name, degree and year"
+  },
+  "abstract": {
+    "required": null,
+    "wordLimit": 300,
+    "fileFormat": null,
+    "headingsInOrder": [
+      "Introduction",
+      "Objectives",
+      "Methods",
+      "Results",
+      "Conclusion",
+      "Keywords (Minimum 5 upto Max. 10, separated by semicolon)"
+    ],
+    "font": null,
+    "fontSizePt": null,
+    "headingSizePt": null,
+    "lineSpacing": null,
+    "marginsInch": null,
+    "authorAffiliationRule": null
+  },
+  "formatting": {
+    "paperSize": "A4 (plain white bond paper, minimum 85 gm)",
+    "font": "Arial",
+    "bodyFontSizePt": 12,
+    "chapterHeadingSizePt": 14,
+    "subHeadingSizePt": 12,
+    "lineSpacing": 2,
+    "marginsInch": {
+      "left": 1.5,
+      "right": 1.0,
+      "top": 1.0,
+      "bottom": 1.0
+    },
+    "pageNumbering": "Roman numerals on preliminary pages (up to first page of text), Arabic numerals on text pages; numbers placed on the centre of the page, consistently; all pages numbered including plates, tables, diagrams, maps",
+    "pageBorder": null,
+    "printSides": "one side only",
+    "citationStyle": "Vancouver Style, in order of appearance",
+    "tableFigureNumberingRule": "Stated for synopsis/protocol only (thesis document silent): tables and figures carry Arabic numbers separately, consecutively throughout in order placed in text; table title at top, figure title at bottom"
+  },
+  "coverPage": {
+    "linesInOrderVerbatim": [
+      "[Title]",
+      "[Colored Logo size: 4.5cm]",
+      "A dissertation submitted to the",
+      "Atal Bihari Vajpayee Medical University UP, Lucknow",
+      "In partial fulfillment of the requirement for the degree",
+      "[Name of Degree]",
+      "BY",
+      "[Candidate]",
+      "[College Name]",
+      "[2023]"
+    ],
+    "logoPlacement": "Colored logo, size 4.5cm, below the dissertation title on cover page and inner title page",
+    "suggestedAppCoverStyle": "single_crest"
+  },
+  "ethicsConsent": {
+    "consentLanguagesRequired": [
+      "Hindi",
+      "English"
+    ],
+    "witnessCount": null,
+    "ctriRequiredWhen": "Synopsis guide certificate: trial will be registered at CTRI for enrolling participants (if applicable), after IEC ethical approval",
+    "iecFormsNamed": [
+      "Institutional Ethical Clearance Certificate (attach in Methodology)",
+      "Ethical Approval (Appendix item 1)"
+    ]
+  },
+  "evidence": [
+    {
+      "field": "name",
+      "value": "Atal Bihari Vajpayee Medical University UP",
+      "file": "ABVMU_Thesis_Guidelines.pdf",
+      "page": 1,
+      "quote": "Atal Bihari Vajpayee Medical University UP, Lucknow"
+    },
+    {
+      "field": "degreesCovered",
+      "value": "MD, MS",
+      "file": "ABVMU_Thesis_Guidelines.pdf",
+      "page": 1,
+      "quote": "Guidelines for Submission of Dissertation for MD/ MS"
+    },
+    {
+      "field": "degreesCovered",
+      "value": "DM, MCh (separate dissertation guidelines)",
+      "file": "ABVMU_Dissertation_DM_MCh_Guidelines.pdf",
+      "page": 3,
+      "quote": "Guidelines for Submission of Dissertation for DM/ MCh"
+    },
+    {
+      "field": "protocol.requiredSectionsInOrder",
+      "value": "Preliminary pages list",
+      "file": "ABVMU_Protocol_Guidelines.pdf",
+      "page": 1,
+      "quote": "1. Main Cover Page: A sample format enclosed as Annexure-I"
+    },
+    {
+      "field": "protocol.requiredSectionsInOrder",
+      "value": "Introduction subsections",
+      "file": "ABVMU_Protocol_Guidelines.pdf",
+      "page": 1,
+      "quote": "1. Background of Study 2. Need and Justification of Study 3. Research Problem Statement 4. Objectives"
+    },
+    {
+      "field": "protocol.requiredSectionsInOrder",
+      "value": "Review of Literature; Methodology items",
+      "file": "ABVMU_Protocol_Guidelines.pdf",
+      "page": 2,
+      "quote": "1. Research Design 2. Research Setting: A brief description about research setting"
+    },
+    {
+      "field": "protocol.requiredSectionsInOrder",
+      "value": "Ethical Considerations; Reference Vancouver",
+      "file": "ABVMU_Protocol_Guidelines.pdf",
+      "page": 2,
+      "quote": "9. Ethical Considerations"
+    },
+    {
+      "field": "protocol.requiredSectionsInOrder",
+      "value": "Annexures consent Hindi and English",
+      "file": "ABVMU_Protocol_Guidelines.pdf",
+      "page": 3,
+      "quote": "i. Patient information sheet and informed consent (In Hindi & English)"
+    },
+    {
+      "field": "protocol.wordOrPageLimit",
+      "value": "about 10 pages except cover pages & appendices",
+      "file": "ABVMU_Protocol_Guidelines.pdf",
+      "page": 3,
+      "quote": "ideally it would be about 10 pages for the content except cover pages & appendices"
+    },
+    {
+      "field": "protocol.copiesRequired",
+      "value": 1,
+      "file": "ABVMU_Protocol_Guidelines.pdf",
+      "page": 4,
+      "quote": "One (01) hard copy and one (01) soft copy in .pdf format in Pen Drive"
+    },
+    {
+      "field": "protocol.signatoriesRequired",
+      "value": "Guide, Co-Guide, HOD countersign, Principal forwarded",
+      "file": "ABVMU_Protocol_Guidelines.pdf",
+      "page": 8,
+      "quote": "Countersigned by: Head of Department Signature with official stamp"
+    },
+    {
+      "field": "protocol.requiredForms",
+      "value": "Declaration by the student Annexure-III",
+      "file": "ABVMU_Protocol_Guidelines.pdf",
+      "page": 1,
+      "quote": "4. Declaration by the student: A sample format is enclosed as Annexure-III"
+    },
+    {
+      "field": "notes.protocolFormatting",
+      "value": "Synopsis differs from thesis: Times New Roman 12, 1.5 spacing, A4 executive bond, spiral binding with transparency front/back",
+      "file": "ABVMU_Protocol_Guidelines.pdf",
+      "page": 3,
+      "quote": "1.5 spaced throughout the manuscript of proposal"
+    },
+    {
+      "field": "notes.protocolFormatting",
+      "value": "Synopsis font Times New Roman 12; section title 14 bold caps",
+      "file": "ABVMU_Protocol_Guidelines.pdf",
+      "page": 3,
+      "quote": "14 point-Bold caps for section title [Introduction, Literature Review & Methodology etc]"
+    },
+    {
+      "field": "notes.protocolFormatting",
+      "value": "Synopsis outer cover spiral binding transparency",
+      "file": "ABVMU_Protocol_Guidelines.pdf",
+      "page": 4,
+      "quote": "Printed on A4 executive bond with Transparency at front and back with spiral binding"
+    },
+    {
+      "field": "thesis.frontMatterInOrder",
+      "value": "Declaration by Student",
+      "file": "ABVMU_Thesis_Guidelines.pdf",
+      "page": 4,
+      "quote": "DECLARATION BY STUDENT"
+    },
+    {
+      "field": "thesis.frontMatterInOrder",
+      "value": "Certificate by the Guide",
+      "file": "ABVMU_Thesis_Guidelines.pdf",
+      "page": 5,
+      "quote": "CERTIFICATE BY THE GUIDE"
+    },
+    {
+      "field": "thesis.frontMatterInOrder",
+      "value": "Endorsement HOD and forwarded by Principal",
+      "file": "ABVMU_Thesis_Guidelines.pdf",
+      "page": 6,
+      "quote": "ENDORSEMENT BY HEAD OF DEPARTMENT & FORWARDED BY THE PRINCIPAL"
+    },
+    {
+      "field": "thesis.frontMatterInOrder",
+      "value": "Acknowledgment; abbreviations; abstract; contents lists",
+      "file": "ABVMU_Thesis_Guidelines.pdf",
+      "page": 8,
+      "quote": "LIST OF ABBREVIATIONS USED [In alphabetical order]"
+    },
+    {
+      "field": "thesis.certificateWordingVerbatim.declaration",
+      "value": "Declaration wording",
+      "file": "ABVMU_Thesis_Guidelines.pdf",
+      "page": 4,
+      "quote": "hereby declare that the dissertation entitled"
+    },
+    {
+      "field": "thesis.certificateWordingVerbatim.declaration",
+      "value": "Declaration second sentence",
+      "file": "ABVMU_Thesis_Guidelines.pdf",
+      "page": 4,
+      "quote": "dissertation proposal does not contain any part of any work which has been submitted for the award of any degree"
+    },
+    {
+      "field": "thesis.certificateWordingVerbatim.guideCertificate",
+      "value": "Guide certificate MD/MS",
+      "file": "ABVMU_Thesis_Guidelines.pdf",
+      "page": 5,
+      "quote": "in partial fulfillment of requirement for the award of MD/MS degree of the Atal Bihari Vajpayee Medical University"
+    },
+    {
+      "field": "thesis.certificateWordingVerbatim.hodCertificate",
+      "value": "HOD endorsement wording",
+      "file": "ABVMU_Thesis_Guidelines.pdf",
+      "page": 6,
+      "quote": "This is to certify that the dissertation entitled [TYPE DISSERTATION TITLE HERE] is a bonafide research work"
+    },
+    {
+      "field": "thesis.certificateWordingVerbatim.principalCertificate",
+      "value": "Forwarded by Principal",
+      "file": "ABVMU_Thesis_Guidelines.pdf",
+      "page": 6,
+      "quote": "Forwarded by: Signature [Principal] [Official Stamp]"
+    },
+    {
+      "field": "thesis.bodyChaptersInOrder",
+      "value": "Chapters I-VIII as listed, II duplicated",
+      "file": "ABVMU_Thesis_Guidelines.pdf",
+      "page": 14,
+      "quote": "I Introduction Background of the study Need of study Statement of problem II Aim & Objectives II Review of literature"
+    },
+    {
+      "field": "thesis.bodyChaptersInOrder",
+      "value": "Methodology sub-items incl ethical clearance certificate",
+      "file": "ABVMU_Thesis_Guidelines.pdf",
+      "page": 14,
+      "quote": "Ethical considerations (Attach Institutional Ethical Clearance Certificate) Pilot study Validity and Reliability"
+    },
+    {
+      "field": "thesis.annexuresInOrder",
+      "value": "Appendix items 1-5",
+      "file": "ABVMU_Thesis_Guidelines.pdf",
+      "page": 16,
+      "quote": "1. Ethical Approval 2. Informed Consent Form and Patient Information Sheet (Hindi/English) 3. Data Collection Tool/Form"
+    },
+    {
+      "field": "thesis.plagiarismLimitPercent",
+      "value": "less than 15%",
+      "file": "ABVMU_Thesis_Guidelines.pdf",
+      "page": 16,
+      "quote": "5. Plagiarism report showing less than 15% (Preferably from Ithinticate / Turnitin)"
+    },
+    {
+      "field": "thesis.plagiarismToolNamed",
+      "value": "Ithinticate / Turnitin preferably",
+      "file": "ABVMU_Thesis_Guidelines.pdf",
+      "page": 16,
+      "quote": "Plagiarism report showing less than 15% (Preferably from Ithinticate / Turnitin)"
+    },
+    {
+      "field": "thesis.copiesRequired",
+      "value": 1,
+      "file": "ABVMU_Thesis_Guidelines.pdf",
+      "page": 1,
+      "quote": "Number of copies to be submitted: 01 Hard Copy 01 Soft Copy in .pdf format in Pen Drive"
+    },
+    {
+      "field": "thesis.softCopyFormat",
+      "value": ".pdf in Pen Drive; summary separate",
+      "file": "ABVMU_Thesis_Guidelines.pdf",
+      "page": 1,
+      "quote": "Summary: to be printed separately and submitted with dissertation"
+    },
+    {
+      "field": "thesis.coverColour",
+      "value": "MD/MS white background black printing",
+      "file": "ABVMU_Thesis_Guidelines.pdf",
+      "page": 1,
+      "quote": "Outer Cover: MD/ MS:- White Background with Black Printing"
+    },
+    {
+      "field": "thesis.coverColour",
+      "value": "DM/MCh differs: black background silver embossed",
+      "file": "ABVMU_Dissertation_DM_MCh_Guidelines.pdf",
+      "page": 3,
+      "quote": "Outer Cover: DM/MCh:- Black Background with Sliver embossed printing"
+    },
+    {
+      "field": "thesis.spineText",
+      "value": "Side contains name, degree, year",
+      "file": "ABVMU_Thesis_Guidelines.pdf",
+      "page": 1,
+      "quote": "Side of dissertation should contain Name, degree and year"
+    },
+    {
+      "field": "abstract.wordLimit",
+      "value": "200-300 words max",
+      "file": "ABVMU_Thesis_Guidelines.pdf",
+      "page": 9,
+      "quote": "[Type your Abstract here (Max. 200-300 words)]"
+    },
+    {
+      "field": "abstract.headingsInOrder",
+      "value": "Introduction Objectives Methods Results Conclusion Keywords",
+      "file": "ABVMU_Thesis_Guidelines.pdf",
+      "page": 9,
+      "quote": "Introduction Objectives Methods Results Conclusion Keywords"
+    },
+    {
+      "field": "abstract.headingsInOrder",
+      "value": "Keywords 5-10 semicolon separated",
+      "file": "ABVMU_Thesis_Guidelines.pdf",
+      "page": 9,
+      "quote": "[Minimum 5 upto Max. 10 (Each keyword should be separated by semicolon)]"
+    },
+    {
+      "field": "formatting.paperSize",
+      "value": "A4 bond minimum 85 gm",
+      "file": "ABVMU_Thesis_Guidelines.pdf",
+      "page": 1,
+      "quote": "plain white (unlined in any way) bond paper, minimum 85 gm and A4 in size"
+    },
+    {
+      "field": "formatting.printSides",
+      "value": "one side only",
+      "file": "ABVMU_Thesis_Guidelines.pdf",
+      "page": 1,
+      "quote": "Paper: Use only one side of high- quality, plain white (unlined in any way) bond paper"
+    },
+    {
+      "field": "formatting.font",
+      "value": "Arial 12 text, titles 14 bold, subtitles 12 bold",
+      "file": "ABVMU_Thesis_Guidelines.pdf",
+      "page": 1,
+      "quote": "Select fonts type Arial and size of 12 points for text. The size of the titles should be 14 and Bold"
+    },
+    {
+      "field": "formatting.subHeadingSizePt",
+      "value": 12,
+      "file": "ABVMU_Thesis_Guidelines.pdf",
+      "page": 1,
+      "quote": "the size of subtitles should be 12 and Bold"
+    },
+    {
+      "field": "formatting.lineSpacing",
+      "value": "double spacing",
+      "file": "ABVMU_Thesis_Guidelines.pdf",
+      "page": 1,
+      "quote": "Spacing: Use double spacing except for long quotations, footnotes, and endnotes, which are single-spaced"
+    },
+    {
+      "field": "formatting.marginsInch",
+      "value": "left 1.5, other margins 1.0",
+      "file": "ABVMU_Thesis_Guidelines.pdf",
+      "page": 1,
+      "quote": "the left-hand margin must be 1.5\". Other margins should be 1.0\""
+    },
+    {
+      "field": "formatting.pageNumbering",
+      "value": "Roman preliminary, Arabic text, centre",
+      "file": "ABVMU_Thesis_Guidelines.pdf",
+      "page": 1,
+      "quote": "Roman numerals should be used on the preliminary pages (pages up to the first page of text) and Arabic numerals"
+    },
+    {
+      "field": "formatting.citationStyle",
+      "value": "Vancouver in order of appearance",
+      "file": "ABVMU_Thesis_Guidelines.pdf",
+      "page": 15,
+      "quote": "[According to Vancouver Style: In order of appearance]"
+    },
+    {
+      "field": "formatting.tableFigureNumberingRule",
+      "value": "Synopsis: Arabic separately consecutively; table title top, figure bottom",
+      "file": "ABVMU_Protocol_Guidelines.pdf",
+      "page": 3,
+      "quote": "Each table and figures/ illustrations should carry Arabic numbers separately; and number them consecutively throughout"
+    },
+    {
+      "field": "coverPage.linesInOrderVerbatim",
+      "value": "Cover lines MD/MS",
+      "file": "ABVMU_Thesis_Guidelines.pdf",
+      "page": 2,
+      "quote": "A dissertation submitted to the Atal Bihari Vajpayee Medical University UP, Lucknow In partial fulfillment of the requirement for the degree"
+    },
+    {
+      "field": "coverPage.logoPlacement",
+      "value": "Colored logo 4.5cm below title",
+      "file": "ABVMU_Thesis_Guidelines.pdf",
+      "page": 2,
+      "quote": "[Colored Logo size: 4.5cm]"
+    },
+    {
+      "field": "coverPage.suggestedAppCoverStyle",
+      "value": "single_crest: one colored logo on cover",
+      "file": "ABVMU_Thesis_Guidelines.pdf",
+      "page": 2,
+      "quote": "[Colored Logo size: 4.5cm]"
+    },
+    {
+      "field": "ethicsConsent.consentLanguagesRequired",
+      "value": "Hindi/English",
+      "file": "ABVMU_Thesis_Guidelines.pdf",
+      "page": 16,
+      "quote": "Informed Consent Form and Patient Information Sheet (Hindi/English)"
+    },
+    {
+      "field": "ethicsConsent.ctriRequiredWhen",
+      "value": "CTRI if applicable, IEC approval (synopsis certificate)",
+      "file": "ABVMU_Protocol_Guidelines.pdf",
+      "page": 8,
+      "quote": "Proposal will be submitted for the ethical approval from the Institutional Ethics Committee (IEC) and trial will be registered at CTRI"
+    },
+    {
+      "field": "ethicsConsent.iecFormsNamed",
+      "value": "Institutional Ethical Clearance Certificate",
+      "file": "ABVMU_Thesis_Guidelines.pdf",
+      "page": 14,
+      "quote": "(Attach Institutional Ethical Clearance Certificate)"
+    },
+    {
+      "field": "notes.dmMchDifferences",
+      "value": "DM/MCh otherwise identical format to MD/MS: Arial 12, double spacing, same chapters/abstract/plagiarism; only cover colour and degree wording differ in text layer",
+      "file": "ABVMU_Dissertation_DM_MCh_Guidelines.pdf",
+      "page": 3,
+      "quote": "Select fonts type Arial and size of 12 points for text"
+    },
+    {
+      "field": "notes.dmMchDifferences",
+      "value": "DM/MCh guide certificate degree wording",
+      "file": "ABVMU_Dissertation_DM_MCh_Guidelines.pdf",
+      "page": 7,
+      "quote": "in partial fulfillment of requirement for the award of DM/MCh degree of the Atal Bihari Vajpayee Medical University"
+    },
+    {
+      "field": "formatting.bodyFontSizePt",
+      "value": 12,
+      "file": "ABVMU_Thesis_Guidelines.pdf",
+      "page": 1,
+      "quote": "Select fonts type Arial and size of 12 points for text. The size of the titles should be 14 and Bold"
+    },
+    {
+      "field": "formatting.chapterHeadingSizePt",
+      "value": 14,
+      "file": "ABVMU_Thesis_Guidelines.pdf",
+      "page": 1,
+      "quote": "Select fonts type Arial and size of 12 points for text. The size of the titles should be 14 and Bold"
+    }
+  ]
+}

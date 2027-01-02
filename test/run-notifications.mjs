@@ -56,7 +56,8 @@ try {
     window.__ts = Date.now();
     window.fetch = function(u, o){
       if (String(u).indexOf('/api/updates') === 0) {
-        var payload = { enabled:true, items:[{ id:'x1', title:'FDA approves TESTDRUG for MDR sepsis', body:'Verified summary.', category:'approval', importance:'high', source:'FDA', url:'https://example.org', ts: window.__ts }] };
+        var md = 'A recent trial investigated **testdrug** for preventing sepsis in household contacts exposed to an infected individual over a long period of time.\\n\\n**Prophylaxis Efficacy:**\\n* A 5-day course significantly reduced the risk of developing sepsis in every subgroup.\\n• **Safety:** well tolerated.';
+        var payload = { enabled:true, items:[{ id:'x1', title:'FDA approves TESTDRUG for MDR sepsis', body: md.slice(0, 240), summary: md, category:'approval', importance:'high', source:'FDA', url:'https://example.org', ts: window.__ts }] };
         return Promise.resolve(new Response(JSON.stringify(payload), { status:200, headers:{'Content-Type':'application/json'} }));
       }
       return _f.apply(window, arguments);
@@ -71,6 +72,20 @@ try {
   ok(await ev(`var o=document.getElementById('ntfOverlay'); return !!(o && o.classList.contains('on'));`), "clicking bell opens the notifications panel");
   ok(await ev(`var o=document.getElementById('ntfOverlay'); return !!(o && /FDA approves TESTDRUG/.test(o.textContent));`), "panel shows the stubbed medical update");
   ok(await ev(`var o=document.getElementById('ntfOverlay'); return !!(o && /Important/.test(o.textContent));`), "high-importance item flagged 'Important'");
+
+  // Notifications tab (2026-12-16): clean text, never cut mid-word, "Reference" link, row opens the update
+  await ev(`document.querySelector('#ntfOverlay .ntf-tab[data-tab="notices"]').click(); return 1;`);
+  for (let i = 0; i < 20; i++) { await sleep(150); if (await ev(`return !!document.querySelector('#ntfNotices .mu-row');`)) break; }
+  const lead = await ev(`var p=document.querySelector('#ntfNotices .mu-lead'); return p ? p.textContent : '';`);
+  ok(!!lead && !/\*\*/.test(lead) && !/(^|\s)[*•]\s/.test(lead), "Notifications preview has no markdown marks: " + JSON.stringify(lead));
+  ok(/[.!?\u2026]$/.test(lead), "Notifications preview ends on a sentence or an ellipsis, not mid-word");
+  ok(await ev(`var a=document.querySelector('#ntfNotices .mu-srclink'); return !!(a && a.textContent==='Reference');`), "card link reads Reference");
+  ok(await ev(`return !/Read source/.test(document.getElementById('ntfOverlay').textContent);`), "no 'Read source' left");
+  await ev(`document.querySelector('#ntfNotices .mu-row[data-uid] .mu-title').click(); return 1;`);
+  await sleep(500);
+  ok(await ev(`var d=document.getElementById('ntfDetail'); return !!(d && d.classList.contains('on'));`), "tapping a Notifications row opens the update");
+  await ev(`var c=document.getElementById('dtClose'); if (c) c.click(); return 1;`); await sleep(300);
+  await ev(`document.querySelector('#ntfOverlay .ntf-tab[data-tab="updates"]').click(); return 1;`);
 
   // opening marks seen → badge cleared
   ok(await ev(`return !document.getElementById('v3BellBtn').classList.contains('has-unread');`), "unread badge cleared after opening");

@@ -1,6 +1,7 @@
 {
   "id": "septic_bursitis",
   "name": "Septic bursitis",
+  "hyTerms": ["olecranon and prepatellar bursae","Staphylococcus aureus","beta-haemolytic streptococci","bursal fluid aspiration","passive joint movement","antistaphylococcal antibiotics","surgical bursectomy","bursal fluid","Gram stain","crystal analysis","Blood cultures","bursal collection","incision and drainage","culture and sensitivity","spreading cellulitis","systemic sepsis","Crystal-induced (gout or pseudogout) bursitis","Traumatic or haemorrhagic bursitis","Septic arthritis of the adjacent joint","Injecting corticosteroid","predisposing occupational trauma","reaccumulation","loculated collections","abscess formation"],
   "aliases": [
     "infective bursitis",
     "infected bursa",
@@ -111,6 +112,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of septic bursitis."
+    },
+    {
+      "id": "septic_bursitis-septic-bursitis-olecranon-prepatellar-total-management-idsa-aaos-bmj",
+      "title": "Septic Bursitis (Olecranon / Prepatellar) Total Management (IDSA / AAOS / BMJ)",
+      "page": "/kb/pathways/septic-bursitis-olecranon-prepatellar-total-management-idsa-aaos-bmj.html"
     }
   ],
   "tables": [
@@ -451,6 +457,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "septic-bursitis-fig1",
+      "type": "image",
+      "title": "Septic Bursitis Anatomy",
+      "src": "v1/kb/media/septic-bursitis-fig1.webp",
+      "alt": "Medical illustration depicting distended purulent olecranon bursa with spared humeroulnar joint space, prepatellar bursitis with syringe needle aspiration, and microscopy inset revealing gram-positive Staphylococcus aureus clusters and neutrophils.",
+      "caption": "Illustration showing purulent olecranon and prepatellar bursitis with synovial fluid microscopy. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

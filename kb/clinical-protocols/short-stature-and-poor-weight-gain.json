@@ -1,0 +1,117 @@
+{
+ "id": "short-stature-and-poor-weight-gain",
+ "title": "Short stature and poor weight gain",
+ "subject": "paediatrics",
+ "population": "Children",
+ "basis": "international",
+ "aliases": [
+  "Short stature and poor weight gain",
+  "short stature",
+  "poor weight gain",
+  "Failure to thrive",
+  "Growth faltering",
+  "Stunting"
+ ],
+ "summary": "Plot accurate serial height/length, weight, and head circumference on WHO (0 to 5 yr) or IAP (5 to 18 yr) growth charts to separate weight-first faltering (nutrition/malabsorption/chronic illness) from height-first faltering (endocrine/genetic), calculate mid-parental height and growth velocity, and rule out coeliac disease, hypothyroidism, and severe acute malnutrition.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Short stature: Height/length <3rd percentile (-2 SD) for age and sex, OR height velocity <5 cm/year (prepubertal, age 4 to 10 yr), OR crossing >=2 major percentile channels downward.",
+    "Poor weight gain (FTT): Weight-for-age or weight-for-height <3rd percentile (-2 SD) or crossing >=2 major weight percentiles downward; Severe Acute Malnutrition (SAM): weight-for-height <-3 SD, MUAC <11.5 cm (6 to 59 mo), or bilateral pitting oedema.",
+    "Normal variants (normal growth velocity): Familial short stature (bone age = chronological age, fits mid-parental height) and Constitutional delay of growth & puberty (bone age delayed = height age, delayed puberty, catches up).",
+    "Pathological clues: Weight falls first -> inadequate intake, coeliac disease, TB, CHD, renal/GI disease; Height falls while weight preserved/high -> hypothyroidism, GH deficiency, Cushing syndrome; Disproportionate limbs/dysmorphism -> skeletal dysplasia, Turner syndrome (check karyotype in EVERY girl with unexplained short stature)."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Measure accurately (supine length <2 yr; standing stadiometer >=2 yr; calibrated scale; MUAC in 6 to 59 mo) and plot against WHO/IAP charts + calculate Mid-Parental Height (Boys: [F+M+13]/2; Girls: [F+M-13]/2).",
+    "Screen immediately for SAM red flags (oedema, MUAC <11.5 cm, poor appetite, hypothermia, hypoglycaemia, severe dehydration/infection -> WHO 10-step inpatient stabilisation).",
+    "Take a detailed 24-hour dietary recall, feeding/breastfeeding history, stool history (chronic diarrhoea/steatorrhoea), and psychosocial/neglect screen.",
+    "Check pubertal stage (Tanner), body proportions (upper:lower segment ratio), and dysmorphic features."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "1st-line screening panel for pathological short stature/FTT: CBC, ESR/CRP, RFT (creatinine, electrolytes, venous bicarbonate for RTA), LFT, serum Ca/PO4/ALP (rickets), TSH & free T4, urinalysis, and stool routine/microscopy.",
+    "Coeliac serology (Serum IgA tTG + total IgA), mandatory even without diarrhoea.",
+    "Left hand & wrist X-ray for Bone Age (Greulich-Pyle).",
+    "Karyotype in ALL girls with unexplained short stature (to exclude Turner syndrome, even without classic web neck).",
+    "2nd-line (endocrinology): IGF-1, IGFBP-3, GH stimulation tests, pituitary MRI (if GH deficiency), sweat chloride (cystic fibrosis), TB workup (Mantoux/CXR) if chronic cough/contact."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Normal variants (familial/constitutional): Reassurance, optimal nutrition, and height velocity tracking every 6 months.",
+    "Nutritional FTT / mild-moderate undernutrition: Calorie- and protein-dense home diet (catch-up needs ~120 to 150% of age-expected kcal/kg/day), micronutrient correction (iron, zinc, vitamin D/A), and feeding coaching; uncomplicated SAM -> Ready-to-Use Therapeutic Food (RUTF) + amoxicillin.",
+    "Specific underlying causes: Levothyroxine for hypothyroidism, strict lifelong gluten-free diet for coeliac disease, alkali therapy for RTA, recombinant human GH (somatropin) under paediatric endocrinology for confirmed GHD, Turner syndrome, CKD, or SGA without catch-up."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Immediate inpatient admission (NRC/paediatric ward) for complicated SAM (bilateral oedema, failed appetite test, hypoglycaemia, hypothermia, severe anaemia, infection) or suspected child neglect.",
+    "Paediatric endocrinology referral for height <-2.5 to -3 SD, height velocity <4 to 5 cm/yr, delayed bone age with low IGF-1, Turner syndrome, or suspected pituitary/endocrine disorder."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Missing Turner syndrome by failing to order a karyotype in a short girl with no obvious dysmorphic features.",
+    "Ordering random GH levels (GH is pulsatile, random levels are useless; screen with IGF-1/IGFBP-3 and refer for formal stimulation testing).",
+    "Giving IV fluids or high-protein feeds rapidly on Day 1 in complicated SAM (causes fatal fluid overload/heart failure and refeeding syndrome, follow WHO F-75 then F-100 protocol)."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Hypothyroidism",
+   "dose": "Levothyroxine 2 to 5 mcg/kg/day PO OD (higher 10 to 15 mcg/kg/day in neonates/infants), titrated to normal free T4/TSH."
+  },
+  {
+   "name": "Iron deficiency (if confirmed)",
+   "dose": "Elemental iron 3 to 6 mg/kg/day PO div OD to BID x 3 months."
+  },
+  {
+   "name": "Uncomplicated SAM (6 to 59 mo, outpatient)",
+   "dose": "Amoxicillin 80 to 90 mg/kg/day PO div BID x 5 to 7 d + RUTF (175 to 200 kcal/kg/day) + Vitamin A (single high dose unless oedema) + Folic acid 5 mg Day 1 then 1 mg/day."
+  },
+  {
+   "name": "Confirmed GH deficiency (paediatric endocrinology)",
+   "dose": "Somatropin 0.025 to 0.035 mg/kg/day (0.16 to 0.24 mg/kg/week) SC nightly."
+  },
+  {
+   "name": "Child dose",
+   "dose": "Exclusively paediatric evaluation; never prescribe GH without confirmed endocrine indication and open epiphyses."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "In CKD-related growth failure, optimize nutrition, metabolic acidosis, and renal osteodystrophy first; GH dose 0.045 to 0.05 mg/kg/day SC."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "Not applicable (paediatric)."
+  }
+ ],
+ "sources": [
+  {
+   "org": "Indian Academy of Pediatrics",
+   "title": "Revised Indian Academy of Pediatrics 2015 growth charts for height, weight and body mass index for 5-18-year-old Indian children",
+   "year": 2015,
+   "url": "https://doi.org/10.4103/2230-8210.159028"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

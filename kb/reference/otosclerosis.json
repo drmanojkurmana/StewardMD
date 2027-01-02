@@ -1,6 +1,7 @@
 {
   "id": "otosclerosis",
   "name": "Otosclerosis",
+  "hyTerms": ["fissula ante fenestram","paracusis Willisii","Schwartze sign","pink flush over the promontory","negative Rinne","Van der Hoeve syndrome","osteogenesis imperfecta","sodium fluoride","bisphosphonate","stapedectomy/stapedotomy with a prosthesis","dead ear","autosomal dominant pattern with incomplete penetrance","slowly progressive bilateral conductive hearing loss","Carhart notch dip","absent stapedial reflexes","Speech audiometry","High-resolution CT of the temporal bone","advanced cochlear (retrofenestral) otosclerosis","hormonal influence","worsens during pregnancy"],
   "aliases": [
     "otospongiosis",
     "stapedial otosclerosis"
@@ -104,6 +105,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of otosclerosis."
+    },
+    {
+      "id": "otosclerosis-otosclerosis-total-management-aao-hns-international-otosclerosis-consensus",
+      "title": "Otosclerosis Total Management (AAO-HNS / International Otosclerosis Consensus)",
+      "page": "/kb/pathways/otosclerosis-total-management-aao-hns-international-otosclerosis-consensus.html"
     }
   ],
   "tables": [
@@ -465,6 +471,26 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "otosclerosis-fig1",
+      "type": "image",
+      "title": "Otosclerosis Ossicular Chain Anatomy",
+      "src": "v1/kb/media/otosclerosis-fig1.webp",
+      "alt": "Illustration of otosclerosis displaying malleus, incus, stapes crura, and abnormal otosclerotic bone growth adjacent to the cochlea.",
+      "caption": "Diagram showing otosclerotic bone remodeling fixating stapes crura at the cochlea. Illustration: StewardMD original.",
+      "ar": 1.3333
+    },
+    {
+      "id": "otosclerosis-fig2",
+      "type": "image",
+      "title": "Otosclerosis Pure Tone Audiogram",
+      "src": "v1/kb/media/otosclerosis-fig2.webp",
+      "alt": "Pure tone audiogram chart plotting air and bone conduction thresholds with marked gap and dip at 2 kHz.",
+      "caption": "Pure tone audiogram showing conductive loss with air bone gap and Carhart notch. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

@@ -1,6 +1,7 @@
 {
   "id": "ataxic_disorders",
   "name": "Ataxic Disorders",
+  "hyTerms": ["spinocerebellar tracts","frontopontocerebellar pathway","expanded CAG triplet repeats","polyglutamine tracts","beta-pleated aggregates","ubiquitin-proteasome protein-turnover system","neuronal apoptosis","anticipation","expanded GAA repeat","frataxin gene","mitochondrial iron accumulation","iron-sulfur cluster enzymes","lateral corticospinal tracts","dorsal root ganglia","scanning (unclear) speech","blurred vision from nystagmus","positive Romberg sign","methyl mercury","paraneoplastic cerebellar degeneration","most common inherited ataxia","extensor plantar responses","pes cavus and scoliosis","genotype, not phenotype","Retinal pigmentary degeneration","blue-yellow color blindness","myokymia","CACNA1A mutations","familial hemiplegic migraine","meningovascular syphilis/tabes dorsalis","hypertrophic cardiomyopathy, conduction defects","anti-Yo, anti-PQ calcium channel","posterior fossa hematoma","cardiac involvement occurs in about 90%","age of death around 35 years","Machado-Joseph disease type I"],
   "system": "Nervous system (cerebellum and spinocerebellar pathways)",
   "class": "non_infective",
   "chapter": 450,
@@ -140,6 +141,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of ataxic disorders."
+    },
+    {
+      "id": "ataxic_disorders-ataxic-disorders-acute-subacute-chronic-hereditary-sporadic-total-management-aan-ean-ataxia-uk",
+      "title": "Ataxic Disorders (Acute, Subacute & Chronic Hereditary/Sporadic) Total Management (AAN / EAN / Ataxia UK)",
+      "page": "/kb/pathways/ataxic-disorders-acute-subacute-chronic-hereditary-sporadic-total-management-aan-ean-ataxia-uk.html"
     }
   ],
   "tables": [
@@ -193,16 +199,6 @@
       "label": "Merck Manual Professional, Cerebellar Disorders",
       "url": "https://www.merckmanuals.com/professional/neurologic-disorders/movement-and-cerebellar-disorders/cerebellar-disorders",
       "kind": "web"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 366-1",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c4",
-      "label": "Tables PDF, Table 61-6",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -441,7 +437,7 @@
           "cite": "c1"
         }
       ],
-      "footnote": "Tables PDF Table 24-2 compares cerebellar, sensory and frontal gait disorders; its cell text is not in the inventory."
+      "footnote": "Harrison Table 24-2 compares cerebellar, sensory and frontal gait disorders; its cell text is not in the inventory."
     },
     {
       "id": "ataxic_disorders-treatment",
@@ -538,7 +534,7 @@
           "cite": "c1"
         }
       ],
-      "footnote": "No drug doses were stated in the sources opened."
+      "footnote": "No drug doses were stated in the references opened."
     },
     {
       "id": "ataxic_disorders-diagnostic-2",
@@ -970,6 +966,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "ataxic-disorders-fig1",
+      "type": "image",
+      "title": "Cerebellar and Sensory Ataxia Pathways",
+      "src": "v1/kb/media/ataxic-disorders-fig1.webp",
+      "alt": "Medical illustration contrasting midline vermis and cerebellar hemisphere lesions against sensory ataxia from dorsal column and peripheral nerve damage, highlighting gait abnormalities and Romberg sign differences.",
+      "caption": "Diagram comparing cerebellar and dorsal column lesion sites and clinical features. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

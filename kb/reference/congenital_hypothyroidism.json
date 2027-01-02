@@ -1,6 +1,7 @@
 {
   "id": "congenital_hypothyroidism",
   "name": "Congenital hypothyroidism",
+  "hyTerms": ["brain growth","myelination","failure of thyroid gland development","dyshormonogenesis","hypothalamic-pituitary (central) dysfunction","maternal thyroid hormone crosses the placenta","permanent neurological injury","preventable causes of intellectual disability","newborn screening","thyroid dysgenesis","aplasia","hypoplasia","ectopic gland","iodine deficiency","prolonged jaundice","large fontanelle","macroglossia","umbilical hernia","hypotonia","hoarse cry","heel-prick sample","raised TSH with low T4","primary hypothyroidism","levothyroxine","hypothermia","central hypothyroidism","free T4","radionuclide scan","Knee radiograph","bone age","Transient neonatal hypothyroidism","maternal antithyroid drugs","Down syndrome","soya feeds","iron","calcium"],
   "aliases": [
     "CH",
     "neonatal hypothyroidism",
@@ -54,11 +55,12 @@
       "Missing central hypothyroidism when screening is TSH-based only"
     ],
     "references": [
-      "Nelson Textbook of Pediatrics, 22e"
+      "Nelson Textbook of Pediatrics, 22e",
+      "van Trotsenburg P et al: Congenital hypothyroidism: a 2020 to 2021 consensus guidelines update, an ENDO-European Reference Network initiative endorsed by the European Society for Pediatric Endocrinology and the European Society for Endocrinology. Thyroid 31:387, 2021"
     ],
     "crossLinks": [],
     "management": [
-      "Start levothyroxine replacement as early as possible after a positive newborn screen to preserve neurodevelopment",
+      "Start levothyroxine replacement as early as possible after a positive newborn screen, and within the first 2 weeks of life, at 10 to 15 micrograms per kg daily as the 2020 ESPE-ENDO consensus advises, to preserve neurodevelopment",
       "Give crushed levothyroxine in a little water or breast milk, separated from soya feeds, iron and calcium that impair absorption",
       "Monitor TSH and free thyroxine regularly and titrate the dose to growth and requirements",
       "Developmental surveillance and hearing assessment to detect and address any deficits early",
@@ -97,7 +99,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: Start levothyroxine replacement as early as possible after a positive newborn screen to preserve neurodevelopment"
+          "action": "Targeted management: Start levothyroxine replacement as early as possible after a positive newborn screen, and within the first 2 weeks of life, at 10 to 15 micrograms per kg daily as the 2020 ESPE-ENDO consensus advises, to preserve neurodevelopment"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -105,6 +107,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of congenital hypothyroidism."
+    },
+    {
+      "id": "congenital_hypothyroidism-congenital-hypothyroidism-total-management-aap-2023-espe-ispae-india",
+      "title": "Congenital Hypothyroidism Total Management (AAP 2023 / ESPE / ISPAE India)",
+      "page": "/kb/pathways/congenital-hypothyroidism-total-management-aap-2023-espe-ispae-india.html"
     }
   ],
   "tables": [
@@ -134,7 +141,7 @@
         ],
         [
           "Management Strategy",
-          "Start levothyroxine replacement as early as possible after a positive newborn screen to preserve neurodevelopment",
+          "Start levothyroxine replacement as early as possible after a positive newborn screen, and within the first 2 weeks of life, at 10 to 15 micrograms per kg daily as the 2020 ESPE-ENDO consensus advises, to preserve neurodevelopment",
           "Core treatment modality"
         ],
         [
@@ -445,6 +452,26 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "congenital-hypothyroidism-fig1",
+      "type": "image",
+      "title": "Infant with Congenital Hypothyroidism",
+      "src": "v1/kb/media/congenital-hypothyroidism-fig1.webp",
+      "alt": "A drawing of an infant with macroglossia, umbilical hernia, large fontanelle, and a lethargic, hypotonic appearance, characteristic of congenital hypothyroidism.",
+      "caption": "An infant exhibiting classic clinical features of congenital hypothyroidism. Illustration: StewardMD original.",
+      "ar": 1.8349
+    },
+    {
+      "id": "congenital-hypothyroidism-fig2",
+      "type": "image",
+      "title": "Hypothyroid Bone Age Delay",
+      "src": "v1/kb/media/congenital-hypothyroidism-fig2.webp",
+      "alt": "Knee radiograph showing absent femoral and tibial epiphyses beside normal infant inset",
+      "caption": "Knee radiograph showing absent epiphyses versus normal infant. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

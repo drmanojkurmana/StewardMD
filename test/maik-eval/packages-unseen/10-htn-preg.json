@@ -1,0 +1,31 @@
+{
+ "package": {
+  "schema": "steward-rag-1",
+  "hospitalId": "GIMSR",
+  "patientCase": {},
+  "reasoning": {
+   "gate": null,
+   "dominantSystem": null,
+   "differential": []
+  },
+  "grounding": [],
+  "retrieved": [],
+  "treatment": null,
+  "refs": {
+   "drug": [],
+   "calculators": [],
+   "icuProtocols": [],
+   "stewardship": []
+  },
+  "topicMatch": {
+   "matched": false,
+   "mode": "none",
+   "topic": "bp",
+   "nearest": null
+  },
+  "question": "BP 170/112 at 34 weeks, what to give"
+ },
+ "depth": "concise",
+ "tier": 1,
+ "cite2": 1
+}

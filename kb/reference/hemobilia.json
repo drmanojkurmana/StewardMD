@@ -1,6 +1,7 @@
 {
   "id": "hemobilia",
   "name": "Haemobilia",
+  "hyTerms": ["Quincke triad","right upper quadrant pain","arteriobiliary fistula","pseudoaneurysm","transcatheter embolisation","Catheter hepatic angiography","transarterial embolisation","ampulla of Vater","blood issuing from the ampulla","ERCP","clot extraction and stenting","Haemosuccus pancreaticus","Aortoenteric fistula","Choledocholithiasis","percutaneous biliary drainage","cholecystectomy","blunt hepatic trauma","hepatic artery aneurysm","vessel ligation or hepatic resection","Liver function tests","arterial-phase angiography","obstructive jaundice","biliary colic","melaena or haematemesis"],
   "aliases": [
     "hemobilia",
     "biliary tract haemorrhage"
@@ -104,6 +105,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of haemobilia."
+    },
+    {
+      "id": "hemobilia-haemobilia-total-management-wses-sir-asge",
+      "title": "Haemobilia Total Management (WSES / SIR / ASGE)",
+      "page": "/kb/pathways/haemobilia-total-management-wses-sir-asge.html"
     }
   ],
   "tables": [
@@ -444,6 +450,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "hemobilia-fig1",
+      "type": "image",
+      "title": "Hemobilia Pathophysiology and Hepatobiliary Anatomy",
+      "src": "v1/kb/media/hemobilia-fig1.webp",
+      "alt": "Medical illustration showing an arteriobiliary fistula between the hepatic artery and bile duct, with intraductal blood clots draining through the ampulla of Vater into the duodenum.",
+      "caption": "Arteriobiliary fistula causing intraductal blood clotting and ampullary bleeding into the duodenum. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

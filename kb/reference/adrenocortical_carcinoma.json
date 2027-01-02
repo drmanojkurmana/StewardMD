@@ -1,6 +1,32 @@
 {
   "id": "adrenocortical_carcinoma",
   "name": "Adrenocortical carcinoma",
+  "hyTerms": [
+    "IGF-2",
+    "TP53",
+    "Wnt/beta-catenin signalling",
+    "Cushing syndrome combined with virilisation",
+    "virilisation",
+    "high unenhanced CT attenuation",
+    "slow contrast washout",
+    "Weiss criteria",
+    "atypical mitoses",
+    "capsular invasion",
+    "necrosis",
+    "Li-Fraumeni",
+    "Beckwith-Wiedemann",
+    "Lynch syndrome",
+    "tumour thrombus",
+    "tumour seeding",
+    "metanephrines",
+    "FDG-PET",
+    "Ki-67 proliferation index",
+    "open en bloc surgical resection",
+    "mitotane",
+    "etoposide, doxorubicin and cisplatin",
+    "steroidogenesis inhibitors",
+    "Phaeochromocytoma"
+  ],
   "aliases": [
     "ACC",
     "adrenal cortical carcinoma",
@@ -56,12 +82,13 @@
     ],
     "references": [
       "Williams Textbook of Endocrinology",
-      "European consensus guidance on management of adrenocortical carcinoma"
+      "European consensus guidance on management of adrenocortical carcinoma",
+      "Terzolo M et al. Adjuvant mitotane versus surveillance in low-grade, localised adrenocortical carcinoma (ADIUVO): a randomised controlled trial. Lancet Diabetes Endocrinol, 2023."
     ],
     "crossLinks": [],
     "management": [
       "Pursue complete open en bloc surgical resection at a specialist centre as the only potentially curative treatment",
-      "Offer adjuvant mitotane, an adrenolytic agent, after resection to reduce recurrence in high-risk disease",
+      "Offer adjuvant mitotane, an adrenolytic agent, after resection to reduce recurrence in high-risk disease; after complete resection of stage I to III tumours with Ki-67 of 10% or less, the ADIUVO trial found no recurrence benefit, so surveillance suits these patients",
       "Treat advanced or metastatic disease with mitotane combined with cytotoxic chemotherapy using etoposide, doxorubicin and cisplatin",
       "Control hormone excess with steroidogenesis inhibitors and provide glucocorticoid replacement to cover mitotane-induced adrenal insufficiency",
       "Exclude phaeochromocytoma with metanephrines before any intervention",
@@ -107,6 +134,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of adrenocortical carcinoma."
+    },
+    {
+      "id": "adrenocortical_carcinoma-adrenocortical-carcinoma-acc-total-management-nccn-2026-ese-ensat",
+      "title": "Adrenocortical Carcinoma (ACC) Total Management (NCCN 2026 / ESE-ENSAT)",
+      "page": "/kb/pathways/adrenocortical-carcinoma-acc-total-management-nccn-2026-ese-ensat.html"
     }
   ],
   "tables": [
@@ -485,6 +517,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "adrenocortical-carcinoma-fig1",
+      "type": "image",
+      "title": "Invasive adrenocortical carcinoma",
+      "src": "v1/kb/media/adrenocortical-carcinoma-fig1.webp",
+      "alt": "Huge yellow necrotic adrenal mass over kidney with tumor thrombus in opened vena cava.",
+      "caption": "Large adrenal tumor invades renal vein and vena cava; histology inset. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

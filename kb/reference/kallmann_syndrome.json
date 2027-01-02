@@ -1,6 +1,7 @@
 {
   "id": "kallmann_syndrome",
   "name": "Kallmann syndrome (hypogonadotropic hypogonadism + anosmia)",
+  "hyTerms": ["congenital hypogonadotropic hypogonadism","anosmia","hyposmia","defective embryonic migration","gonadotropin-releasing hormone","olfactory placode","olfactory nerve fibres","ANOS1","FGFR1","absent or incomplete puberty","cleft lip or palate","dental agenesis","unilateral renal agenesis","Synkinesia","mirror movements","olfactory bulb hypoplasia","luteinising hormone","follicle-stimulating hormone","gonadotropin therapy","pulsatile GnRH","testosterone","oestrogen-progestogen","bone mineral density","Constitutional delay of growth and puberty","Normosmic congenital hypogonadotropic hypogonadism"],
   "aliases": [
     "Kallmann syndrome",
     "congenital hypogonadotropic hypogonadism with anosmia",
@@ -105,6 +106,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of kallmann syndrome (hypogonadotropic hypogonadism + anosmia)."
+    },
+    {
+      "id": "kallmann_syndrome-kallmann-syndrome-congenital-hypogonadotropic-hypogonadism-anosmia-total-management-endocrine-society-european-chh-consensus",
+      "title": "Kallmann Syndrome (Congenital Hypogonadotropic Hypogonadism + Anosmia) Total Management (Endocrine Society / European CHH Consensus)",
+      "page": "/kb/pathways/kallmann-syndrome-congenital-hypogonadotropic-hypogonadism-anosmia-total-management-endocrine-society-european-chh-consensus.html"
     }
   ],
   "tables": [
@@ -456,6 +462,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "kallmann-syndrome-fig1",
+      "type": "image",
+      "title": "Kallmann Syndrome Olfactory Aplasia",
+      "src": "v1/kb/media/kallmann-syndrome-fig1.webp",
+      "alt": "Coronal brain MRI comparing absent olfactory sulci and bulbs in Kallmann syndrome with normal control inset.",
+      "caption": "Coronal MRI shows absent olfactory sulci and bulbs. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

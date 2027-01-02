@@ -1,5 +1,5 @@
 {
- "module": "bio-aging-cellular-senescence",
+ "module": "bio-dna-replication-repair",
  "subject": "biochemistry",
  "title": "Biochemical aging: telomere dynamics, sirtuins, and cellular senescence",
  "minutes": 6,
@@ -43,7 +43,7 @@
    }
   },
   {
-   "tx": "Failure to replicate the lagging strand end leads to progressive telomere attrition with each cell cycle. Unmasked DNA ends trigger growth arrest and irreversible cellular senescence. Replicative aging in somatic cells is bounded by the Hayflick limit, governed by progressive telomere attrition.",
+   "tx": "Failure to replicate the lagging strand end leads to progressive telomere attrition with each cell cycle. Unmasked **DNA** ends trigger growth arrest and irreversible cellular senescence. Replicative aging in somatic cells is bounded by the Hayflick limit, governed by progressive telomere attrition.",
    "say": "Failure to replicate the lagging strand end leads to progressive telomere attrition with each cell cycle. Unmasked DNA ends trigger growth arrest and irreversible cellular senescence. Replicative aging in somatic cells is bounded by the Hayflick limit, governed by progressive telomere attrition.",
    "vis": {
     "kind": "image",
@@ -135,6 +135,17 @@
    }
   },
   {
+   "tx": "The rendering shows a swollen translucent senescent cell releasing **SASP** signals such as IL 6 while nearby matrix fibers fray and break apart. Inside, the nucleus holds tangled DNA and labeled mitochondria sit in the cytoplasm. A **SIRT1** pathway using NAD marks p53 and points onward to support mitochondrial renewal. Lasting cell cycle exit plus secreted inflammatory signals explains why **senescence** spreads tissue dysfunction to neighbors.",
+   "say": "Look at the senescent cell pumping out SASP cytokines and matrix enzymes while nearby fibers fragment. Inside, SIRT1 uses NAD to modify p53 and support mitochondrial health through its downstream regulator. Remember that senescence means a lasting exit from division plus an inflammatory secretome that harms surrounding tissue. That dual pattern explains why persistent nondividing cells drive chronic tissue injury.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/bio-aging-cellular-senescence-gen1.webp",
+    "alt": "A translucent senescent cell releases SASP signals beside fragmenting matrix while SIRT1 acts on p53 near mitochondria.",
+    "caption": "Senescent cell releasing inflammatory signals that damage surrounding matrix Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Inherited defects in telomere maintenance cause premature **aging** syndromes termed telomeropathies. Dyskeratosis congenita arises from mutations in DKC1 (dyskerin), TERT, or TERC, presenting with the clinical triad of reticular skin pigmentation, oral leukoplakia, and nail dystrophy, complicated by bone marrow failure and idiopathic pulmonary fibrosis. Werner syndrome, caused by mutations in the WRN RecQ DNA helicase, causes rapid accelerated aging, bilateral cataracts, atherosclerosis, and osteoporosis starting in adolescence.",
    "say": "Telomeropathies cause premature aging syndromes. Dyskeratosis congenita manifests with oral leukoplakia, nail dystrophy, and fatal bone marrow failure. Werner syndrome, a RecQ helicase defect, produces rapid adult-onset progeria and premature atherosclerosis.",
    "vis": {
@@ -177,6 +188,51 @@
      [
       "w4",
       "w5"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Cellular senescence and the Hayflick limit are dictated by progressive telomere attrition across successive somatic divisions. Telomeres consist of tandem hexanucleotide TTAGGG repeats protected by the shelterin complex. Somatic cells lack telomerase activity, whereas germ cells and malignant neoplasms express the ribonucleoprotein reverse transcriptase TERT. Sirtuins function as NAD-dependent protein deacetylases promoting longevity. Senescent cells express senescence-associated beta-galactosidase and arrest permanently via p16 and p21.",
+   "say": "High-yield for the exam. Cellular senescence and the Hayflick limit are dictated by progressive telomere attrition across successive somatic divisions. Telomeres consist of tandem hexanucleotide TTAGGG repeats protected by the shelterin complex. Somatic cells lack telomerase activity, whereas germ cells and malignant neoplasms express the ribonucleoprotein reverse transcriptase TERT. Sirtuins function as NAD-dependent protein deacetylases promoting longevity. Senescent cells express senescence-associated beta-galactosidase and arrest permanently via p16 and p21.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Human telomeric hexamer repeat",
+      "Tandem repetition of TTAGGG sequence capping eukaryotic chromosome ends"
+     ],
+     [
+      "Telomerase catalytic component",
+      "Human telomerase reverse transcriptase TERT using internal RNA template"
+     ],
+     [
+      "Shelterin protective complex",
+      "Six-protein complex preventing DNA damage response at chromosome ends"
+     ],
+     [
+      "End-replication limitation cause",
+      "Removal of terminal RNA primers on lagging strand during replication"
+     ],
+     [
+      "Sirtuin obligatory cofactor",
+      "Nicotinamide adenine dinucleotide NAD+ required for deacetylation enzymatic activity"
+     ],
+     [
+      "Senescence biomarker enzyme",
+      "Senescence-associated beta-galactosidase activity detected at acidic pH six"
+     ],
+     [
+      "Senescent cell cycle inhibitors",
+      "Upregulation of cyclin-dependent kinase inhibitors p16INK4a and p21CIP1"
+     ],
+     [
+      "Senescence secretory phenotype",
+      "Secretion of inflammatory cytokines, chemokines, and extracellular matrix remodeling proteases"
      ]
     ]
    }

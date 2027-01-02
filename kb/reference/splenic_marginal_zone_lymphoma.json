@@ -1,6 +1,7 @@
 {
   "id": "splenic_marginal_zone_lymphoma",
   "name": "Splenic marginal zone lymphoma",
+  "hyTerms": ["Splenic marginal zone lymphoma","post-germinal-centre memory B cell","hepatitis C virus infection","antiviral therapy","splenic white pulp","red pulp","splenic hilar nodes","intrasinusoidal pattern","bone marrow","NOTCH2","NF-kappaB","splenomegaly","villous lymphocytes on the blood film","autoimmune haemolytic anaemia","immune thrombocytopenia","paraprotein","CD20-positive B cell","cyclin D1","intrasinusoidal infiltration","B symptoms","lactate dehydrogenase","hairy cell leukaemia","chronic lymphocytic leukaemia","Hepatitis C virus serology","Direct antiglobulin test","rituximab","ibrutinib","TP53 abnormalities","transformation to aggressive lymphoma"],
   "aliases": [
     "SMZL",
     "splenic lymphoma with villous lymphocytes",
@@ -58,7 +59,8 @@
     ],
     "references": [
       "WHO Classification of Haematolymphoid Tumours",
-      "British Society for Haematology guidance on marginal zone lymphomas"
+      "British Society for Haematology guidance on marginal zone lymphomas",
+      "FDA approval of lisocabtagene maraleucel for relapsed or refractory marginal zone lymphoma (Dec 2025)"
     ],
     "crossLinks": [],
     "management": [
@@ -71,7 +73,7 @@
       "Single-agent anti-CD20 antibody therapy (rituximab) can improve splenomegaly and cytopenias in most patients.",
       "Relapse options include retreatment with an anti-CD20 antibody, alkylating agents, and purine analogs combined with an anti-CD20 antibody.",
       "A Bruton tyrosine kinase inhibitor (ibrutinib) is also an option at relapse.",
-      "More broadly for marginal zone lymphomas as a group, Bruton tyrosine kinase inhibitors and PI3K-pathway inhibitors have shown activity in relapsed disease, and CD19-directed CAR T-cell therapy is being explored in later lines; these are extrapolated from marginal zone lymphoma biology rather than splenic-specific evidence.",
+      "More broadly for marginal zone lymphomas as a group, Bruton tyrosine kinase inhibitors and PI3K-pathway inhibitors have shown activity in relapsed disease, and the CD19-directed CAR T-cell therapy lisocabtagene maraleucel is FDA approved (Dec 2025) for marginal zone lymphoma after at least two prior lines; these are extrapolated from marginal zone lymphoma biology rather than splenic-specific evidence.",
       "Monitor blood counts and clinical status (spleen size, cytopenias, constitutional symptoms) for disease progression.",
       "Watch for signs of histologic transformation to a more aggressive lymphoma, such as rapid change in nodal or splenic size, new B symptoms, or a rising lactate dehydrogenase.",
       "Refer to haemato-oncology for diagnostic confirmation, hepatitis C testing and hepatology coordination if positive, and decisions between splenectomy, splenic radiotherapy, or systemic therapy.",
@@ -116,6 +118,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of splenic marginal zone lymphoma."
+    },
+    {
+      "id": "splenic_marginal_zone_lymphoma-marginal-zone-lymphoma-malt-splenic-nodal-total-management-nccn-2026",
+      "title": "Marginal Zone Lymphoma (MALT / Splenic / Nodal) Total Management (NCCN 2026)",
+      "page": "/kb/pathways/marginal-zone-lymphoma-malt-splenic-nodal-total-management-nccn-2026.html"
     }
   ],
   "tables": [
@@ -465,6 +472,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "splenic-marginal-zone-lymphoma-fig1",
+      "type": "image",
+      "title": "Splenic Marginal Zone Lymphoma Findings",
+      "src": "v1/kb/media/splenic-marginal-zone-lymphoma-fig1.webp",
+      "alt": "Illustration of massive splenomegaly with micronodular white pulp expansion, peripheral blood smear displaying villous lymphocytes, and splenic histology demonstrating biphasic targetoid marginal zone pattern with immunophenotype markers.",
+      "caption": "Gross spleen specimen, blood smear, and histology showing marginal zone lymphoma. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

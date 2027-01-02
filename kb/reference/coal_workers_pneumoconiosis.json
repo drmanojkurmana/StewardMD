@@ -1,6 +1,7 @@
 {
   "id": "coal_workers_pneumoconiosis",
   "name": "Coal workers' pneumoconiosis",
+  "hyTerms": ["coal dust","coal macules","fibroblast activation","fibrotic nodules","progressive massive fibrosis","focal emphysema","silica","Simple pneumoconiosis","upper-zone nodular opacities","conglomerate masses","Caplan syndrome","rheumatoid arthritis","dust-laden macrophage","centrilobular","Haemoptysis","ILO classification","High-resolution CT","Spirometry","Diffusing capacity for carbon monoxide","Silicosis","mixed-dust pneumoconiosis","Pulmonary tuberculosis","Sarcoidosis","Rheumatoid lung nodules","bronchodilators","pulmonary rehabilitation","Long-term oxygen therapy","cor pulmonale","respiratory failure"],
   "aliases": [
     "CWP",
     "black lung disease",
@@ -56,7 +57,8 @@
     ],
     "references": [
       "Murray & Nadel's Textbook of Respiratory Medicine",
-      "Parkes' Occupational Lung Disorders"
+      "Parkes' Occupational Lung Disorders",
+      "Flaherty KR, Wells AU, Cottin V, et al. Nintedanib in progressive fibrosing interstitial lung diseases (INBUILD). N Engl J Med 2019;381:1718-1727; US FDA approval for chronic fibrosing ILD with a progressive phenotype, March 2020"
     ],
     "crossLinks": [],
     "management": [
@@ -65,7 +67,7 @@
       "Symptomatic treatment of airflow limitation with inhaled bronchodilators and enrolment in pulmonary rehabilitation.",
       "Long-term oxygen therapy for chronic hypoxaemia and respiratory failure.",
       "Influenza and pneumococcal vaccination with prompt treatment of respiratory infections.",
-      "Radiological surveillance for progressive massive fibrosis, with tuberculosis testing where masses cavitate or grow rapidly.",
+      "Radiological surveillance for progressive massive fibrosis, with tuberculosis testing where masses cavitate or grow rapidly; where fibrosis keeps progressing, nintedanib, licensed for progressive fibrosing ILD of any cause (INBUILD, FDA March 2020), may slow lung-function decline, though pneumoconiosis-specific data are limited.",
       "Monitoring for and management of complications such as respiratory failure and cor pulmonale.",
       "Occupational health referral and support with disablement compensation claims."
     ]
@@ -108,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of coal workers' pneumoconiosis."
+    },
+    {
+      "id": "coal_workers_pneumoconiosis-silicosis-coal-workers-pneumoconiosis-cwp-total-management-ats-ers-icmr-nioh-ilo",
+      "title": "Silicosis & Coal Workers' Pneumoconiosis (CWP) Total Management (ATS / ERS / ICMR-NIOH / ILO)",
+      "page": "/kb/pathways/silicosis-coal-workers-pneumoconiosis-cwp-total-management-ats-ers-icmr-nioh-ilo.html"
     }
   ],
   "tables": [
@@ -455,6 +462,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "coal-workers-pneumoconiosis-fig1",
+      "type": "image",
+      "title": "Severe Coal Workers' Pneumoconiosis",
+      "src": "v1/kb/media/coal-workers-pneumoconiosis-fig1.webp",
+      "alt": "Gross pathology specimen of a human lung, showing extensive black discoloration from coal dust (anthracosis) and a large, greyish conglomerate mass, indicative of severe coal workers' pneumoconiosis.",
+      "caption": "Gross pathology of lung with extensive anthracosis and conglomerate mass. Image: Yale Rosen from USA, CC BY-SA 2.0, Wikimedia Commons.",
+      "ar": 1.165
     }
   ]
 }

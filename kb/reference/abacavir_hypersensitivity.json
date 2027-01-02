@@ -1,6 +1,7 @@
 {
   "id": "abacavir_hypersensitivity",
   "name": "Abacavir hypersensitivity (HLA-B*57:01)",
+  "hyTerms": ["HLA-B*57:01","antigen-binding groove","altered peptide display","cytotoxic CD8 T cells","antiretroviral","fever","rash","HLA-B*57:01 screening","Rechallenge","cardiovascular collapse","fatal hypotension","HLA-B*57:01 genotyping","eosinophil count","Patch testing","Immune reconstitution inflammatory syndrome","DRESS syndrome","discontinuation of abacavir","fixed-dose combination","multiorgan hypersensitivity reaction","fluid resuscitation"],
   "aliases": [
     "abacavir hypersensitivity reaction",
     "AHR",
@@ -108,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of abacavir hypersensitivity (hla-b*57:01)."
+    },
+    {
+      "id": "abacavir_hypersensitivity-abacavir-hypersensitivity-reaction-abc-hsr-total-management-dhhs-eacs-who-naco-india",
+      "title": "Abacavir Hypersensitivity Reaction (ABC-HSR) Total Management (DHHS / EACS / WHO / NACO India)",
+      "page": "/kb/pathways/abacavir-hypersensitivity-reaction-abc-hsr-total-management-dhhs-eacs-who-naco-india.html"
     }
   ],
   "tables": [
@@ -155,11 +161,6 @@
       "id": "c1",
       "label": "Harrison's Principles of Internal Medicine / Goldfrank's Toxicologic Emergencies",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 315-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -1005,6 +1006,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "abacavir-hypersensitivity-fig1",
+      "type": "image",
+      "title": "Abacavir Hypersensitivity Mechanism",
+      "src": "v1/kb/media/abacavir-hypersensitivity-fig1.webp",
+      "alt": "Medical illustration showing an abacavir molecule bound within the peptide binding groove of an antigen presenting cell, interacting with a cytotoxic lymphocyte via an altered self peptide.",
+      "caption": "Diagram of abacavir binding HLA groove presenting altered peptide to cytotoxic lymphocyte. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

@@ -1,6 +1,7 @@
 {
   "id": "juvenile_sjogren_syndrome",
   "name": "Juvenile Sjogren syndrome",
+  "hyTerms": ["lymphocytic infiltration of exocrine glands","salivary and lacrimal glands","anti-Ro/SSA","anti-La/SSB","type I interferon signalling","B-cell hyperactivity","hypergammaglobulinaemia","Recurrent bilateral parotid gland swelling","parotitis","sicca","arthralgia","renal tubular acidosis","cytopenias","antinuclear antibody","rheumatoid factor","polyclonal hypergammaglobulinaemia","B-cell lymphoma","Schirmer test","ocular surface staining","Salivary gland ultrasound","minor salivary gland biopsy","IgG4-related disease","Systemic lupus erythematosus","hydroxychloroquine","rituximab","alkali replacement","sialogogues","dental caries prevention","Epstein-Barr virus","myelopathy"],
   "aliases": [
     "childhood Sjogren syndrome",
     "paediatric Sjogren syndrome",
@@ -158,16 +159,6 @@
       "id": "c1",
       "label": "Textbook of Pediatric Rheumatology / ILAR & PRINTO criteria",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 315-1",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 331-4",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -1188,6 +1179,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "juvenile-sjogren-syndrome-fig1",
+      "type": "image",
+      "title": "Juvenile Sjogren Syndrome Features",
+      "src": "v1/kb/media/juvenile-sjogren-syndrome-fig1.webp",
+      "alt": "Illustration of a child face showing parotid gland enlargement and lacrimal gland location, accompanied by a histological inset showing periductal lymphocytic infiltrates.",
+      "caption": "Diagram of parotid enlargement, lacrimal gland, and salivary gland lymphocytic focus. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

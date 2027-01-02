@@ -1,6 +1,29 @@
 {
   "id": "systemic_sclerosis_limited",
   "name": "Limited cutaneous systemic sclerosis (CREST)",
+  "hyTerms": [
+    "CREST",
+    "Calcinosis",
+    "oEsophageal dysmotility",
+    "Sclerodactyly",
+    "Telangiectasia",
+    "Anticentromere antibodies",
+    "Pulmonary arterial hypertension",
+    "Digital pitting scars",
+    "telangiectasia over the face and hands",
+    "Right heart catheterisation",
+    "Nailfold capillaroscopy",
+    "diffusing capacity",
+    "Transthoracic echocardiography",
+    "prostacyclin analogues",
+    "pulmonary vasodilator therapy",
+    "ischaemic ulcers",
+    "Raynaud phenomenon",
+    "Primary Raynaud phenomenon",
+    "renal crisis",
+    "ACE-inhibitor",
+    "longstanding Raynaud phenomenon"
+  ],
   "aliases": [
     "CREST syndrome",
     "limited scleroderma",
@@ -57,12 +80,15 @@
     ],
     "references": [
       "Kelley & Firestein's Textbook of Rheumatology",
-      "EULAR recommendations for the treatment of systemic sclerosis"
+      "EULAR recommendations for the treatment of systemic sclerosis",
+      "Johnson SR, Bernstein EJ, Bolster MB, et al. 2023 ACR/CHEST Guideline for the Treatment of Interstitial Lung Disease in People with Systemic Autoimmune Rheumatic Diseases. Arthritis Care Res 2024;76(8):1051-1069",
+      "US FDA approval of nintedanib for systemic sclerosis-associated interstitial lung disease (SENSCIS), September 2019"
     ],
     "crossLinks": [],
     "management": [
       "Vasodilator therapy for Raynaud phenomenon and digital ulcers, using calcium channel blockers, phosphodiesterase-5 inhibitors, and endothelin receptor antagonists or prostacyclin analogues",
       "Targeted pulmonary vasodilator therapy for pulmonary arterial hypertension, the leading disease-specific cause of late death",
+      "Screen for and treat interstitial lung disease: mycophenolate is the usual first choice, with tocilizumab, rituximab, nintedanib or cyclophosphamide as alternatives, and glucocorticoids are avoided as first-line ILD therapy (ACR/CHEST 2023); nintedanib (FDA 2019) and tocilizumab (FDA 2021) are licensed for SSc-ILD",
       "Proton pump inhibitors and prokinetics for oesophageal dysmotility and reflux",
       "Regular echocardiographic and pulmonary function surveillance to detect pulmonary arterial hypertension before it becomes symptomatic",
       "Management of calcinosis, telangiectasia and digital ischaemia, with wound care for ischaemic ulcers",
@@ -108,6 +134,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of limited cutaneous systemic sclerosis (crest)."
+    },
+    {
+      "id": "systemic_sclerosis_limited-systemic-sclerosis-scleroderma-total-management-eular-2023-2025-acr-ats-ild-ira",
+      "title": "Systemic Sclerosis (Scleroderma) Total Management (EULAR 2023/2025 / ACR / ATS-ILD / IRA)",
+      "page": "/kb/pathways/systemic-sclerosis-scleroderma-total-management-eular-2023-2025-acr-ats-ild-ira.html"
     }
   ],
   "tables": [
@@ -459,6 +490,17 @@
           "cite": "c1"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "systemic-sclerosis-limited-fig1",
+      "type": "image",
+      "title": "Limited Systemic Sclerosis Syndrome",
+      "src": "v1/kb/media/systemic-sclerosis-limited-fig1.webp",
+      "alt": "Illustration of hands showing triphasic Raynaud color change, sclerodactyly, telangiectasia and positive anticentromere immunofluorescence pattern.",
+      "caption": "Hands with Raynaud pallor, skin thickening, telangiectasia and centromere serology. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

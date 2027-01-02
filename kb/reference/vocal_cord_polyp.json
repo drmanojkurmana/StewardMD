@@ -1,6 +1,7 @@
 {
   "id": "vocal_cord_polyp",
   "name": "Vocal fold polyp",
+  "hyTerms": ["superficial lamina propria","Reinke's space","mucosal wave","glottic closure","mid-membranous vocal fold","phonotrauma","hoarseness","breathiness","vocal fatigue","haemorrhagic","translucent and gelatinous","Vocal fold nodules","Videostroboscopy","incomplete glottic closure","laryngopharyngeal reflux","Smoking","microlaryngeal surgical excision","vocal ligament","voice rest","Impaired vocal fold mobility","Cervical lymphadenopathy","Flexible fibreoptic laryngoscopy","Histological examination","Reinke oedema","Intracordal vocal fold cyst","Laryngeal papilloma","Early glottic carcinoma","Voice therapy","smoking cessation","antireflux measures","speech and language therapist"],
   "aliases": [
     "vocal cord polyp",
     "phonotraumatic polyp",
@@ -104,6 +105,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of vocal fold polyp."
+    },
+    {
+      "id": "vocal_cord_polyp-vocal-cord-nodules-polyps-benign-phonotraumatic-lesions-total-management-aao-hns-2018-hoarseness-guideline",
+      "title": "Vocal Cord Nodules & Polyps (Benign Phonotraumatic Lesions) Total Management (AAO-HNS 2018 Hoarseness Guideline)",
+      "page": "/kb/pathways/vocal-cord-nodules-polyps-benign-phonotraumatic-lesions-total-management-aao-hns-2018-hoarseness-guideline.html"
     }
   ],
   "tables": [
@@ -379,6 +385,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "vocal-cord-polyp-fig1",
+      "type": "image",
+      "title": "Vocal Fold Polyp Endoscopy",
+      "src": "v1/kb/media/vocal-cord-polyp-fig1.webp",
+      "alt": "Laryngoscopy showing red polyp on left vocal fold with normal opposite fold and anterior commissure.",
+      "caption": "Endoscopy showing polyp on one vocal fold. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

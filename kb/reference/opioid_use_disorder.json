@@ -1,6 +1,37 @@
 {
   "id": "opioid_use_disorder",
   "name": "Opioid use disorder",
+  "hyTerms": [
+    "mu-opioid receptors",
+    "dopaminergic reward signalling",
+    "Tolerance",
+    "physical dependence",
+    "rebound noradrenergic overactivity",
+    "locus coeruleus",
+    "pinpoint pupils",
+    "respiratory depression",
+    "cause of death",
+    "dilated pupils",
+    "piloerection",
+    "Opioid agonist therapy",
+    "methadone",
+    "buprenorphine",
+    "naltrexone",
+    "Take-home overdose-reversal medication",
+    "endocarditis",
+    "blood-borne virus transmission",
+    "loss of tolerance",
+    "detoxification",
+    "Urine toxicology",
+    "standardised scale",
+    "prescription monitoring data",
+    "hypoglycaemia",
+    "opioid antagonist",
+    "craving",
+    "Suicidal ideation",
+    "polysubstance use",
+    "retention in care"
+  ],
   "aliases": [
     "OUD",
     "opioid dependence",
@@ -56,14 +87,17 @@
     ],
     "references": [
       "Kaplan & Sadock's Synopsis of Psychiatry",
-      "DSM-5-TR"
+      "DSM-5-TR",
+      "FDA approval of weekly and monthly extended-release buprenorphine injection for moderate to severe opioid use disorder, given by a healthcare provider (May 2023)",
+      "Substance Abuse and Mental Health Services Administration: Medications for the treatment of opioid use disorder, final rule (42 CFR Part 8). Federal Register 89:7528, 2024"
     ],
     "crossLinks": [],
     "management": [
-      "Offer opioid agonist therapy with a long-acting agent such as methadone or buprenorphine as the cornerstone of treatment, substantially reducing mortality and illicit use",
+      "Offer opioid agonist therapy with a long-acting agent such as methadone or buprenorphine (sublingual, or weekly or monthly extended-release injection given in a clinic) as the cornerstone of treatment, substantially reducing mortality and illicit use",
       "Consider antagonist therapy with naltrexone for motivated, fully detoxified patients",
       "Provide structured psychosocial support, counselling and relapse-prevention alongside pharmacotherapy",
-      "Supply take-home opioid antagonist and harm-reduction measures to the patient and, where appropriate, their family",
+      "In the US, the 2024 federal opioid treatment programme rule allows methadone take-home doses from the first week of treatment where safe, and allows buprenorphine to be started after an audio-only or video telehealth assessment",
+      "Supply take-home opioid antagonist (naloxone nasal spray has been available without a prescription in the US since March 2023) and harm-reduction measures to the patient and, where appropriate, their family",
       "Screen for and treat blood-borne viruses and injection-related infection",
       "Identify and manage comorbid psychiatric disorders and assess suicide risk",
       "Maintain long-term maintenance treatment with attention to retention in care and social stability, which improve prognosis"
@@ -99,7 +133,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: Offer opioid agonist therapy with a long-acting agent such as methadone or buprenorphine as the cornerstone of treatment, substantially reducing mortality and illicit use"
+          "action": "Targeted management: Offer opioid agonist therapy with a long-acting agent such as methadone or buprenorphine (sublingual, or weekly or monthly extended-release injection given in a clinic) as the cornerstone of treatment, substantially reducing mortality and illicit use"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -107,6 +141,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of opioid use disorder."
+    },
+    {
+      "id": "opioid_use_disorder-opioid-use-disorder-oud-total-management-asam-2020-who-nddtc-aiims-india",
+      "title": "Opioid Use Disorder (OUD) Total Management (ASAM 2020 / WHO / NDDTC-AIIMS India)",
+      "page": "/kb/pathways/opioid-use-disorder-oud-total-management-asam-2020-who-nddtc-aiims-india.html"
     }
   ],
   "tables": [
@@ -136,7 +175,7 @@
         ],
         [
           "Management Strategy",
-          "Offer opioid agonist therapy with a long-acting agent such as methadone or buprenorphine as the cornerstone of treatment,",
+          "Offer opioid agonist therapy with a long-acting agent such as methadone or buprenorphine (sublingual, or weekly or monthly extended-release injection given in a clinic) as the cornerstone of treatment,",
           "Core treatment modality"
         ],
         [
@@ -277,7 +316,7 @@
               "text": "1"
             },
             {
-              "text": "Methadone or buprenorphine as the cornerstone; reduces mortality and illicit use"
+              "text": "Methadone or buprenorphine (including weekly or monthly injection) as the cornerstone; reduces mortality and illicit use"
             }
           ],
           "cite": "c1"
@@ -498,6 +537,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "opioid-use-disorder-fig1",
+      "type": "image",
+      "title": "Opioid Use Disorder Treatment",
+      "src": "v1/kb/media/opioid-use-disorder-fig1.webp",
+      "alt": "Brain reward and locus coeruleus tolerance insets, six withdrawal symptom icons, and five drug boxes from buprenorphine to clonidine",
+      "caption": "Opioid reward, withdrawal, and treatment drug mechanisms. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

@@ -3,7 +3,7 @@
  "module": "mcc-hp-adultimm",
  "subject": "mcc-health-promotion",
  "title": "Adult immunisation: key principles for exams",
- "minutes": 7,
+ "minutes": 8,
  "steps": [
   {
    "tx": "Adult immunisation builds on the **schedule** that applies to each person, using their age, medical conditions, occupation, travel plans and past vaccines. Before any vaccine, check for a **contraindication**, such as a severe allergy to a component or moderate to severe acute illness. Mild illness alone is not usually a reason to defer. Records matter, so document each dose and the date.",
@@ -99,6 +99,17 @@
    }
   },
   {
+   "tx": "The photo shows a deep dirt flecked cut on the sole, the classic **tetanus prone wound** needing urgent cleaning. Gloved hands wash out and trim the damaged edges, the **wound care** that must come first. Labels note the added need for **toxoid vaccine** plus **immune globulin** when past doses are unknown or fewer than three. This combined local and immune response is the exam point for soil contaminated injury.",
+   "say": "A deep dirty cut on the sole counts as tetanus prone, so care starts with thorough washing and trimming of dead tissue. When the vaccine history is unknown or fewer than three doses were given, both toxoid vaccine and tetanus immune globulin are needed. With three or more past doses, a booster depends on years since the last one. Clean first, then cover immunity.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/mcc-hp-adultimm-gen1.webp",
+    "alt": "Photo of a deep soil flecked sole wound being washed and trimmed with vaccine and immune globulin indicated.",
+    "caption": "Photo of tetanus prone sole wound undergoing cleaning with immune cover indicated, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Rabies exposure from an unvaccinated person needs wound washing, **rabies immune globulin** infiltrated around the wound, and vaccine. Those with a completed pre-exposure or post-exposure series need only two vaccine doses, on day 0 and day 3, with no immune globulin. Pre-exposure vaccination does not remove the need for post-exposure care. Wound washing with soap and water is always the first step.",
    "say": "Rabies exposure from an unvaccinated person needs wound washing, rabies immune globulin infiltrated around the wound, and vaccine. People with a completed pre-exposure or post-exposure series need only two vaccine doses, on day 0 and day 3, with no immune globulin. Pre-exposure vaccination does not remove the need for post-exposure care. Wound washing with soap and water is always the first step.",
    "vis": {
@@ -113,6 +124,51 @@
    "tx": "Travel vaccines follow the destination and timing. Hajj pilgrims need a **quadrivalent meningococcal ACWY** vaccine, given at least 10 days before arrival. Hepatitis A vaccine should be given before travel, with a booster later. **Yellow fever** certificates are valid for life after a single dose, so no booster is needed. Pregnant travellers needing yellow fever vaccine are assessed individually.",
    "say": "Travel vaccines follow the destination and timing. Hajj pilgrims need a quadrivalent meningococcal ACWY vaccine, given at least 10 days before arrival. Hepatitis A vaccine should be given before travel, with a booster later. Yellow fever certificates are valid for life after a single dose, so no booster is needed. Pregnant travellers who need yellow fever vaccine are assessed individually.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Avoid **live vaccines** in pregnancy and significant immunosuppression. Inactivated and recombinant vaccines are generally safe, and live vaccines given on different days need at least 28 days apart. Recombinant zoster vaccine is two doses, 2 to 6 months apart. A tetanus-prone wound with unknown or fewer than 3 doses needs toxoid plus immune globulin. Unvaccinated rabies exposure needs wound washing, immune globulin, and vaccine. Hajj pilgrims need meningococcal ACWY at least 10 days before arrival.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Live vaccines",
+      "Avoid in pregnancy and immunosuppression"
+     ],
+     [
+      "Split live doses",
+      "Separate by at least 28 days"
+     ],
+     [
+      "Recombinant zoster",
+      "Two doses, 2 to 6 months apart"
+     ],
+     [
+      "Tetanus-prone, under 3",
+      "Toxoid plus immune globulin"
+     ],
+     [
+      "Clean minor wound",
+      "Booster if last dose over 10 years"
+     ],
+     [
+      "Rabies, no prior vaccine",
+      "Wash, globulin around wound, vaccine"
+     ],
+     [
+      "Completed rabies series",
+      "Vaccine on day 0 and day 3 only"
+     ],
+     [
+      "Hajj pilgrims",
+      "Meningococcal ACWY at least 10 days before"
+     ]
+    ]
+   },
+   "say": "High-yield for the exam: Avoid live vaccines in pregnancy and significant immunosuppression. Inactivated and recombinant vaccines are generally safe, and live vaccines given on different days need at least 28 days apart. Recombinant zoster vaccine is two doses, 2 to 6 months apart. A tetanus-prone wound with unknown or fewer than 3 doses needs toxoid plus immune globulin. Unvaccinated rabies exposure needs wound washing, immune globulin, and vaccine. Hajj pilgrims need meningococcal ACWY at least 10 days before arrival."
   }
  ],
  "quiz": [

@@ -1,0 +1,118 @@
+{
+ "id": "childhood-tuberculosis",
+ "title": "Childhood tuberculosis",
+ "subject": "paediatrics",
+ "population": "Children",
+ "basis": "india",
+ "aliases": [
+  "Childhood tuberculosis",
+  "tuberculosis in children",
+  "tb in children",
+  "Paediatric TB",
+  "Pediatric TB",
+  "Child TB",
+  "Primary complex",
+  "Pulmonary TB in children"
+ ],
+ "summary": "Weigh the child accurately, obtain sputum/gastric aspirate/stool for Xpert MTB/RIF while ruling out TB meningitis or miliary disease, and treat drug-susceptible TB with daily NTEP dispersible weight-band FDCs (2HRZE/4HRE) plus pyridoxine.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Persistent fever >2 weeks, unremitting cough >2 weeks, or documented weight loss / failure to gain weight over 3 months.",
+    "Known household contact with an infectious pulmonary TB case within the past 2 years.",
+    "Painless matted cervical lymphadenopathy, pleural effusion, or persistent pneumonia unresponsive to standard antibiotics.",
+    "Red flags for severe TB: lethargy, seizures, cranial nerve palsy (TBM), gibbus (spinal TB), or respiratory distress (miliary/airway compression)."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Screen immediately for CNS signs (altered sensorium, neck stiffness, bulging fontanelle) and hypoxia/severe malnutrition.",
+    "Record exact baseline weight (and repeat monthly) to prescribe the correct NTEP pediatric weight band.",
+    "Collect respiratory specimen (induced sputum, early-morning gastric aspirate, or stool) for Xpert MTB/RIF before starting ATT.",
+    "Test for HIV and evaluate all household contacts (especially <5 years for TB preventive therapy)."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Xpert MTB/RIF Ultra / TrueNat on induced sputum, gastric aspirate, stool, or lymph node FNAC.",
+    "Chest X-ray (PA/AP and lateral for hilar/mediastinal lymphadenopathy, miliary shadows, cavitation).",
+    "Tuberculin skin test (Mantoux 2 TU PPD) or IGRA as supportive evidence (negative does not exclude TB).",
+    "HIV test, baseline weight/height Z-scores; LFT only if symptomatic or underlying liver disease."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Treat drug-susceptible pulmonary/most extrapulmonary childhood TB with 6 months daily oral ATT: 2HRZE intensive phase + 4HRE continuation phase under NTEP (extend CP to 7 to 10 months for CNS/osteoarticular TB).",
+    "Use child-friendly dispersible FDC tablets dissolved in clean water; adjust tablet count upward as child gains weight.",
+    "Provide pyridoxine 10 mg/day and aggressive nutritional rehabilitation.",
+    "Manage confirmed or contact-based DR-TB at a Nodal/District DR-TB Centre (N/DDR-TBC)."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Suspected TB meningitis, miliary TB, pericardial effusion, or airway-compressing mediastinal nodes.",
+    "Severe acute malnutrition (SAM), severe respiratory distress, or drug-induced hepatitis.",
+    "Suspected/confirmed drug-resistant TB or failure to gain weight/improve after 2 months of ATT."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Relying on serologic TB blood tests (banned in India) or withholding treatment solely because Mantoux/Xpert is negative in a classic clinical-radiological case.",
+    "Forgetting to step up the weight band as the child gains weight during therapy.",
+    "Omitting ethambutol in children out of outdated fear of optic neuritis, at 15 to 25 mg/kg/day it is safe and standard in NTEP."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Daily pediatric mg/kg targets",
+   "dose": "Isoniazid 7 to 15 mg/kg (max 300 mg), Rifampicin 10 to 20 mg/kg (max 600 mg), Pyrazinamide 30 to 40 mg/kg (max 2,000 mg), Ethambutol 15 to 25 mg/kg (max 1,500 mg) PO OD."
+  },
+  {
+   "name": "NTEP Dispersible FDC weight bands (P = HRZ 50/75/150 DT in IP or HR 50/75 DT in CP; E = Ethambutol 100 mg tab; A = Adult FDC)",
+   "dose": "4 to 7 kg = 1P+1E; 8 to 11 kg = 2P+2E; 12 to 15 kg = 3P+3E; 16 to 24 kg = 4P+4E; 25 to 29 kg = 3P+3E+1A; 30 to 39 kg = 2P+2E+2A; >39 kg = adult bands."
+  },
+  {
+   "name": "Pyridoxine",
+   "dose": "10 mg PO OD throughout treatment."
+  },
+  {
+   "name": "Kidney disease (CrCl <30 mL/min)",
+   "dose": "Keep H and R daily; adjust Z and E to 3 times/week with pediatric nephrology oversight."
+  },
+  {
+   "name": "Pregnancy (adolescents)",
+   "dose": "Standard 2HRZE/4HRE + pyridoxine is safe; avoid streptomycin and ethionamide."
+  }
+ ],
+ "sources": [
+  {
+   "org": "WHO",
+   "title": "Consolidated guidelines on tuberculosis. Module 5: management of tuberculosis in children and adolescents",
+   "year": 2022,
+   "url": "https://apps.who.int/iris/handle/10665/352522"
+  },
+  {
+   "org": "Elsevier",
+   "title": "Nelson Textbook of Pediatrics, 22nd edition",
+   "year": 2024,
+   "url": "https://shop.elsevier.com/books/nelson-textbook-of-pediatrics-2-volume-set/kliegman/978-0-323-88305-4"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

@@ -1,6 +1,7 @@
 {
   "id": "cardiac_sarcoidosis",
   "name": "Cardiac sarcoidosis",
+  "hyTerms": ["non-caseating epithelioid granulomas","basal interventricular septum","late gadolinium enhancement","FDG-PET","Endomyocardial biopsy","high-grade atrioventricular block","cardioverter-defibrillator","corticosteroids","methotrexate","azathioprine","Giant cell myocarditis","re-entry circuits","sudden cardiac death","complete heart block","septal thinning","ventricular tachyarrhythmias","scar-related circuits","guideline-directed medical therapy","Extracardiac sarcoidosis","patchy distribution","conduction block","heart failure","catheter ablation","dietary preparation"],
   "aliases": [
     "myocardial sarcoidosis",
     "sarcoid heart disease",
@@ -56,12 +57,13 @@
     ],
     "references": [
       "HRS expert consensus statement on arrhythmias associated with cardiac sarcoidosis",
-      "Braunwald's Heart Disease: A Textbook of Cardiovascular Medicine"
+      "Braunwald's Heart Disease: A Textbook of Cardiovascular Medicine",
+      "Sharma R, et al. Management of cardiac sarcoidosis: a clinical consensus statement of the HFA, EACVI and EHRA of the ESC. Eur Heart J 2024;45:2697-2726"
     ],
     "crossLinks": [],
     "management": [
-      "Suppress granulomatous inflammation with corticosteroids as first-line therapy, adding steroid-sparing agents such as methotrexate or azathioprine for maintenance or relapse",
-      "Implant a cardioverter-defibrillator for ventricular arrhythmia or high sudden-death risk, and pace for high-grade atrioventricular block",
+      "Suppress granulomatous inflammation with corticosteroids as first-line therapy, starting a steroid-sparing agent such as methotrexate or azathioprine early to limit long-term steroid exposure (ESC 2024)",
+      "Implant a cardioverter-defibrillator after sustained ventricular tachycardia or fibrillation or with LVEF below 35% despite heart failure therapy, weighing extensive late gadolinium enhancement, right ventricular involvement and FDG uptake; where pacing is needed for advanced atrioventricular block, prefer an ICD over a pacemaker (ESC 2024)",
       "Treat ventricular tachyarrhythmias with antiarrhythmic drugs and catheter ablation of scar-related circuits where refractory",
       "Manage heart failure with guideline-directed medical therapy",
       "Guide immunosuppression by mapping active inflammation on FDG-PET and scar on late-gadolinium cardiac magnetic resonance, with serial monitoring",
@@ -99,7 +101,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: Suppress granulomatous inflammation with corticosteroids as first-line therapy, adding steroid-sparing agents such as methotrexate or azathioprine for maintenance or relapse"
+          "action": "Targeted management: Suppress granulomatous inflammation with corticosteroids as first-line therapy, starting a steroid-sparing agent such as methotrexate or azathioprine early to limit long-term steroid exposure (ESC 2024)"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -107,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of cardiac sarcoidosis."
+    },
+    {
+      "id": "cardiac_sarcoidosis-neurosarcoidosis-cardiac-sarcoidosis-total-management-ers-2021-aha-2024-hrs",
+      "title": "Neurosarcoidosis & Cardiac Sarcoidosis Total Management (ERS 2021 / AHA 2024 / HRS)",
+      "page": "/kb/pathways/neurosarcoidosis-cardiac-sarcoidosis-total-management-ers-2021-aha-2024-hrs.html"
     }
   ],
   "tables": [
@@ -136,7 +143,7 @@
         ],
         [
           "Management Strategy",
-          "Suppress granulomatous inflammation with corticosteroids as first-line therapy, adding steroid-sparing agents such as",
+          "Corticosteroids first, with an early steroid-sparing agent",
           "Core treatment modality"
         ],
         [
@@ -162,14 +169,64 @@
       "kind": "diagnostic",
       "title": "Diagnostic investigations in cardiac sarcoidosis",
       "rowHeader": "Criterion",
-      "columns": ["What it shows"],
+      "columns": [
+        "What it shows"
+      ],
       "rows": [
-        {"parameter": "Cardiac MRI with late gadolinium enhancement", "cells": [{"text": "Patchy scar in a non-coronary distribution"}], "cite": "c1"},
-        {"parameter": "FDG-PET after dietary preparation", "cells": [{"text": "Active myocardial inflammation"}], "cite": "c1"},
-        {"parameter": "12-lead ECG and ambulatory monitoring", "cells": [{"text": "Conduction block and ventricular arrhythmia"}], "cite": "c1"},
-        {"parameter": "Echocardiography", "cells": [{"text": "Ventricular function, regional wall abnormality and septal thinning"}], "cite": "c1"},
-        {"parameter": "Extracardiac assessment", "cells": [{"text": "Chest imaging and accessible-site biopsy"}], "cite": "c1"},
-        {"parameter": "Endomyocardial biopsy", "cells": [{"text": "Selected cases; limited sensitivity because involvement is patchy"}], "cite": "c1"}
+        {
+          "parameter": "Cardiac MRI with late gadolinium enhancement",
+          "cells": [
+            {
+              "text": "Patchy scar in a non-coronary distribution"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "FDG-PET after dietary preparation",
+          "cells": [
+            {
+              "text": "Active myocardial inflammation"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "12-lead ECG and ambulatory monitoring",
+          "cells": [
+            {
+              "text": "Conduction block and ventricular arrhythmia"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Echocardiography",
+          "cells": [
+            {
+              "text": "Ventricular function, regional wall abnormality and septal thinning"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Extracardiac assessment",
+          "cells": [
+            {
+              "text": "Chest imaging and accessible-site biopsy"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Endomyocardial biopsy",
+          "cells": [
+            {
+              "text": "Selected cases; limited sensitivity because involvement is patchy"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     },
     {
@@ -177,16 +234,107 @@
       "kind": "treatment",
       "title": "Management options in cardiac sarcoidosis",
       "rowHeader": "Option",
-      "columns": ["Step", "Notes"],
+      "columns": [
+        "Step",
+        "Notes"
+      ],
       "rows": [
-        {"parameter": "Corticosteroids", "cells": [{"text": "First-line suppression of granulomatous inflammation"}, {"text": "Active disease"}], "cite": "c1"},
-        {"parameter": "Steroid-sparing agents", "cells": [{"text": "Methotrexate or azathioprine for maintenance or relapse"}, {"text": "Maintenance"}], "cite": "c1"},
-        {"parameter": "Implantable cardioverter-defibrillator", "cells": [{"text": "Ventricular arrhythmia or high sudden-death risk"}, {"text": "Protection"}], "cite": "c1"},
-        {"parameter": "Pacing", "cells": [{"text": "High-grade atrioventricular block"}, {"text": "Conduction disease"}], "cite": "c1"},
-        {"parameter": "Ventricular tachyarrhythmia", "cells": [{"text": "Antiarrhythmic drugs and catheter ablation of scar-related circuits where refractory"}, {"text": "Refractory"}], "cite": "c1"},
-        {"parameter": "Heart failure", "cells": [{"text": "Guideline-directed medical therapy"}, {"text": "Ongoing"}], "cite": "c1"},
-        {"parameter": "Immunosuppression guidance", "cells": [{"text": "FDG-PET for active inflammation and late-gadolinium MRI for scar, with serial monitoring"}, {"text": "Ongoing"}], "cite": "c1"},
-        {"parameter": "Extracardiac and advanced care", "cells": [{"text": "Assess extracardiac disease; combined cardiology and respiratory care; transplantation evaluation in end-stage disease"}, {"text": "Multidisciplinary"}], "cite": "c1"}
+        {
+          "parameter": "Corticosteroids",
+          "cells": [
+            {
+              "text": "First-line suppression of granulomatous inflammation"
+            },
+            {
+              "text": "Active disease"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Steroid-sparing agents",
+          "cells": [
+            {
+              "text": "Methotrexate or azathioprine for maintenance or relapse"
+            },
+            {
+              "text": "Maintenance"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Implantable cardioverter-defibrillator",
+          "cells": [
+            {
+              "text": "Ventricular arrhythmia or high sudden-death risk"
+            },
+            {
+              "text": "Protection"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Pacing",
+          "cells": [
+            {
+              "text": "High-grade atrioventricular block"
+            },
+            {
+              "text": "Conduction disease"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ventricular tachyarrhythmia",
+          "cells": [
+            {
+              "text": "Antiarrhythmic drugs and catheter ablation of scar-related circuits where refractory"
+            },
+            {
+              "text": "Refractory"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Heart failure",
+          "cells": [
+            {
+              "text": "Guideline-directed medical therapy"
+            },
+            {
+              "text": "Ongoing"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Immunosuppression guidance",
+          "cells": [
+            {
+              "text": "FDG-PET for active inflammation and late-gadolinium MRI for scar, with serial monitoring"
+            },
+            {
+              "text": "Ongoing"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Extracardiac and advanced care",
+          "cells": [
+            {
+              "text": "Assess extracardiac disease; combined cardiology and respiratory care; transplantation evaluation in end-stage disease"
+            },
+            {
+              "text": "Multidisciplinary"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     }
   ],
@@ -196,25 +344,108 @@
       "title": "Diagnosis and management of cardiac sarcoidosis",
       "start": "n1",
       "nodes": [
-        {"id": "n1", "type": "start", "text": "Unexplained high-grade heart block, ventricular arrhythmia or new heart failure in a younger adult", "cite": "c1"},
-        {"id": "n2", "type": "decision", "text": "Red flag: sustained ventricular tachycardia, aborted sudden death, or syncope?", "cite": "c1"},
-        {"id": "n3", "type": "action", "text": "Escalate: urgent device assessment and arrhythmia management; cardiology review", "cite": "c1"},
-        {"id": "n4", "type": "action", "text": "Cardiac MRI with late gadolinium enhancement; FDG-PET; ECG and ambulatory monitoring; extracardiac screen", "cite": "c1"},
-        {"id": "n5", "type": "decision", "text": "Patchy non-coronary scar or active inflammation on imaging?", "cite": "c1"},
-        {"id": "n6", "type": "action", "text": "Corticosteroids with steroid-sparing agents; ICD or pacing as indicated", "cite": "c1"},
-        {"id": "n7", "type": "action", "text": "Consider giant cell myocarditis, idiopathic cardiomyopathy or arrhythmogenic cardiomyopathy", "cite": "c1"},
-        {"id": "n8", "type": "outcome", "text": "Patchy involvement may be underestimated; treatment guided by imaging and device need", "cite": "c1"}
+        {
+          "id": "n1",
+          "type": "start",
+          "text": "Unexplained high-grade heart block, ventricular arrhythmia or new heart failure in a younger adult",
+          "cite": "c1"
+        },
+        {
+          "id": "n2",
+          "type": "decision",
+          "text": "Red flag: sustained ventricular tachycardia, aborted sudden death, or syncope?",
+          "cite": "c1"
+        },
+        {
+          "id": "n3",
+          "type": "action",
+          "text": "Escalate: urgent device assessment and arrhythmia management; cardiology review",
+          "cite": "c1"
+        },
+        {
+          "id": "n4",
+          "type": "action",
+          "text": "Cardiac MRI with late gadolinium enhancement; FDG-PET; ECG and ambulatory monitoring; extracardiac screen",
+          "cite": "c1"
+        },
+        {
+          "id": "n5",
+          "type": "decision",
+          "text": "Patchy non-coronary scar or active inflammation on imaging?",
+          "cite": "c1"
+        },
+        {
+          "id": "n6",
+          "type": "action",
+          "text": "Corticosteroids with steroid-sparing agents; ICD or pacing as indicated",
+          "cite": "c1"
+        },
+        {
+          "id": "n7",
+          "type": "action",
+          "text": "Consider giant cell myocarditis, idiopathic cardiomyopathy or arrhythmogenic cardiomyopathy",
+          "cite": "c1"
+        },
+        {
+          "id": "n8",
+          "type": "outcome",
+          "text": "Patchy involvement may be underestimated; treatment guided by imaging and device need",
+          "cite": "c1"
+        }
       ],
       "edges": [
-        {"from": "n1", "to": "n2", "label": "Next"},
-        {"from": "n2", "to": "n3", "label": "Yes"},
-        {"from": "n2", "to": "n4", "label": "No"},
-        {"from": "n3", "to": "n4", "label": "Next"},
-        {"from": "n4", "to": "n5", "label": "Next"},
-        {"from": "n5", "to": "n6", "label": "Yes"},
-        {"from": "n5", "to": "n7", "label": "No"},
-        {"from": "n6", "to": "n8", "label": "Next"}
+        {
+          "from": "n1",
+          "to": "n2",
+          "label": "Next"
+        },
+        {
+          "from": "n2",
+          "to": "n3",
+          "label": "Yes"
+        },
+        {
+          "from": "n2",
+          "to": "n4",
+          "label": "No"
+        },
+        {
+          "from": "n3",
+          "to": "n4",
+          "label": "Next"
+        },
+        {
+          "from": "n4",
+          "to": "n5",
+          "label": "Next"
+        },
+        {
+          "from": "n5",
+          "to": "n6",
+          "label": "Yes"
+        },
+        {
+          "from": "n5",
+          "to": "n7",
+          "label": "No"
+        },
+        {
+          "from": "n6",
+          "to": "n8",
+          "label": "Next"
+        }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "cardiac-sarcoidosis-fig1",
+      "type": "image",
+      "title": "Cardiac Sarcoidosis MRI Findings",
+      "src": "v1/kb/media/cardiac-sarcoidosis-fig1.webp",
+      "alt": "Side by side PSIR LGE and T2 STIR cardiac MRI with basal septal thinning, patchy enhancement and T2 myocardial oedema labeled.",
+      "caption": "Cardiac MRI showing basal septal thinning, enhancement and myocardial oedema. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

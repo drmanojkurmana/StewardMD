@@ -1,6 +1,7 @@
 {
   "id": "gnathostomiasis",
   "name": "Gnathostomiasis",
+  "hyTerms": ["Gnathostoma spinigerum","third-stage Gnathostoma larvae","undercooked freshwater fish","accidental hosts","eosinophil-rich inflammation","migratory subcutaneous swellings","eosinophilic meningitis","radiculomyelitis","Peripheral eosinophilia","eels, frogs, poultry or snakes","Southeast Asia","Thailand","albendazole","ivermectin","corticosteroids","xanthochromic","Cerebrospinal fluid examination","Cutaneous larva migrans","Loiasis","Calabar swellings","Sparganosis","angiostrongyliasis","panniculitis","Gnathostoma-specific serology","returning travellers","surgically extract"],
   "aliases": [
     "Gnathostoma spinigerum infection",
     "larva migrans profundus",
@@ -109,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of gnathostomiasis."
+    },
+    {
+      "id": "gnathostomiasis-gnathostomiasis-sparganosis-total-management-cdc-who-idsa",
+      "title": "Gnathostomiasis & Sparganosis Total Management (CDC / WHO / IDSA)",
+      "page": "/kb/pathways/gnathostomiasis-sparganosis-total-management-cdc-who-idsa.html"
     }
   ],
   "tables": [
@@ -458,6 +464,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "gnathostomiasis-fig1",
+      "type": "image",
+      "title": "Gnathostomiasis: Larva Migration",
+      "src": "v1/kb/media/gnathostomiasis-fig1.webp",
+      "alt": "Diagram showing a Gnathostoma larva migrating within the subcutaneous tissue, causing a visible, erythematous, migratory swelling on the skin surface.",
+      "caption": "Subcutaneous larva migration causes characteristic migratory swelling. Illustration: StewardMD original.",
+      "ar": 1.8349
     }
   ]
 }

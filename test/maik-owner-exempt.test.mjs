@@ -62,9 +62,9 @@ test("the owner check is started in PARALLEL, so the fix costs no wall time", ()
 });
 
 test("appending the parameter cannot break existing callers", () => {
-  // Several tests call gateAndCount with the shorter signature; ownerExempt must be last and optional.
-  assert.match(AIU, /gateAndCount\(env, store, moduleId, doctorId, subscription, now, email, waitUntil, ownerExempt(, deferRecord)?\)/,
-    "ownerExempt must be the LAST parameter so shorter calls still work");
+  // Several tests call gateAndCount with the shorter signature; ownerExempt + optional tail params remain last.
+  assert.match(AIU, /gateAndCount\(env, store, moduleId, doctorId, subscription, now, email, waitUntil, ownerExempt(, deferRecord(, uid)?)?\)/,
+    "ownerExempt must stay after waitUntil so shorter calls still work");
 });
 
 /* Behaviour, not just source shape: trip the project-wide breaker and ask checkQuota itself. */

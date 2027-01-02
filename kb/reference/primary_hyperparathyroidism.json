@@ -1,6 +1,7 @@
 {
   "id": "primary_hyperparathyroidism",
   "name": "Primary hyperparathyroidism",
+  "hyTerms": ["parathyroid hormone","benign adenoma","bone resorption","renal tubular calcium reabsorption","cortical bone loss","hypercalciuria","elevated or inappropriately normal","single parathyroid adenoma","four-gland hyperplasia","distal radius","nephrolithiasis","nephrocalcinosis","Familial hypocalciuric hypercalcaemia","low urinary calcium excretion","Parathyroidectomy","palpable neck mass","parathyroid carcinoma","Acute kidney injury","vitamin D deficiency","intact PTH","25-hydroxyvitamin D","24-hour urinary calcium","Bone mineral density","distal one-third radius","Malignancy-associated hypercalcaemia","PTH-related peptide","bony metastases","Tertiary hyperparathyroidism","chronic kidney disease","Granulomatous disease","Thiazide diuretic","lithium","Calcimimetic therapy","cinacalcet","hypercalcaemic crisis","intravenous isotonic saline rehydration","calcitonin","intravenous bisphosphonate","multiple endocrine neoplasia"],
   "aliases": [
     "PHPT",
     "primary HPT",
@@ -56,11 +57,12 @@
     ],
     "references": [
       "Harrison's Principles of Internal Medicine, 22e",
-      "Endocrine Society guidelines"
+      "Endocrine Society guidelines",
+      "Bilezikian JP et al: Evaluation and management of primary hyperparathyroidism: summary statement and guidelines from the Fifth International Workshop. J Bone Miner Res 37:2293, 2022"
     ],
     "crossLinks": [],
     "management": [
-      "Parathyroidectomy as the curative treatment for symptomatic disease and for asymptomatic patients meeting operative criteria, guided by preoperative localisation imaging",
+      "Parathyroidectomy as the curative treatment for symptomatic disease and for asymptomatic patients meeting the 2022 Fifth International Workshop criteria (serum calcium more than 1 mg/dL above normal, a T-score of minus 2.5 or lower or a vertebral fracture, eGFR below 60, high urinary calcium, kidney stones or nephrocalcinosis, or age under 50), guided by preoperative localisation imaging",
       "Calcimimetic therapy such as cinacalcet to control hypercalcaemia in those unsuitable for or awaiting surgery",
       "Antiresorptive therapy with a bisphosphonate to protect cortical bone density, with judicious correction of coexisting vitamin D deficiency",
       "Adequate hydration and avoidance of aggravating factors such as thiazide diuretics, lithium and immobilisation",
@@ -99,7 +101,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: Parathyroidectomy as the curative treatment for symptomatic disease and for asymptomatic patients meeting operative criteria, guided by preoperative localisation imaging"
+          "action": "Targeted management: Parathyroidectomy as the curative treatment for symptomatic disease and for asymptomatic patients meeting the 2022 Fifth International Workshop criteria (serum calcium more than 1 mg/dL above normal, a T-score of minus 2.5 or lower or a vertebral fracture, eGFR below 60, high urinary calcium, kidney stones or nephrocalcinosis, or age under 50), guided by preoperative localisation imaging"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -107,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of primary hyperparathyroidism."
+    },
+    {
+      "id": "primary_hyperparathyroidism-primary-hyperparathyroidism-phpt-total-management-5th-intl-workshop-2022-nice-ng132-aaes",
+      "title": "Primary Hyperparathyroidism (PHPT) Total Management (5th Intl Workshop 2022 / NICE NG132 / AAES)",
+      "page": "/kb/pathways/primary-hyperparathyroidism-phpt-total-management-5th-intl-workshop-2022-nice-ng132-aaes.html"
     }
   ],
   "tables": [
@@ -136,7 +143,7 @@
         ],
         [
           "Management Strategy",
-          "Parathyroidectomy as the curative treatment for symptomatic disease and for asymptomatic patients meeting operative criteria,",
+          "Parathyroidectomy for symptomatic disease or when 2022 workshop criteria are met",
           "Core treatment modality"
         ],
         [
@@ -154,11 +161,6 @@
       "id": "c1",
       "label": "Harrison's Principles of Internal Medicine / Endocrine Society",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 353-2",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -513,6 +515,26 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "primary-hyperparathyroidism-fig1",
+      "type": "image",
+      "title": "Primary Hyperparathyroidism Clinical Manifestations",
+      "src": "v1/kb/media/primary-hyperparathyroidism-fig1.webp",
+      "alt": "Illustration showing parathyroid adenoma on thyroid gland, bone with cortical resorption and brown tumour, and a kidney containing a calculus.",
+      "caption": "Diagram illustrating parathyroid adenoma, cortical subperiosteal resorption, brown tumour, and renal calculus. Illustration: StewardMD original.",
+      "ar": 1.3333
+    },
+    {
+      "id": "primary-hyperparathyroidism-fig2",
+      "type": "image",
+      "title": "Primary Hyperparathyroidism Pathology and Manifestations",
+      "src": "v1/kb/media/primary-hyperparathyroidism-fig2.webp",
+      "alt": "Medical illustration of primary hyperparathyroidism demonstrating parathyroid adenoma, hypercalcemia, bone osteoclast activation, renal nephrolithiasis, peptic ulceration, and neuropsychiatric signs.",
+      "caption": "Illustration of parathyroid adenoma, target organ actions, and clinical tetrad. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

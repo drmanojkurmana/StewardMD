@@ -3,7 +3,7 @@
  "module": "mopht-systemic",
  "subject": "mrcp-ophthalmology",
  "title": "Systemic disease and the eye: high-yield patterns for MRCP and PG exams",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "Many **systemic diseases** first declare themselves in the eye. Recognising the pattern lets you act fast. Painful unilateral red eye with photophobia suggests **anterior uveitis**, which links strongly to HLA-B27 spondyloarthritis. Sudden painless visual loss in an older patient with headache and jaw pain is **giant cell arteritis** until proven otherwise. Check ESR and CRP at once.",
@@ -79,6 +79,17 @@
    }
   },
   {
+   "tx": "The arterial section shows **multinucleated giant cells** crowding a thickened wall with a **fragmented elastic lamina** and a nearly closed **narrowed lumen**. This is the vessel wall injury behind **giant cell arteritis**, the emergency behind sudden painless visual loss in older patients. Because the fellow eye can fail within days, start high dose steroids at once without waiting for biopsy.",
+   "say": "This histology shows giant cell arteritis: large multinucleated giant cells within the arterial wall, a broken elastic layer and a lumen narrowed almost shut. This is the disease behind sudden painless blindness in an older person with headache or jaw pain. Treat it as an emergency and start high dose steroids immediately, arranging the artery biopsy afterwards since it stays informative for days.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/mopht-systemic-gen1.webp",
+    "alt": "Arterial histology shows multinucleated giant cells with a fragmented elastic lamina and narrowed lumen.",
+    "caption": "Giant cell arteritis histology with giant cells and narrowed lumen, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "**Ocular myasthenia** gives fatigable ptosis and diplopia with normal pupils and no limb weakness. The ice pack test is supportive. Acetylcholine receptor antibodies help confirm the diagnosis, but seronegative cases exist. In **Graves thyroid eye disease**, the active phase needs immunosuppression, typically intravenous methylprednisolone, and smoking cessation.",
    "say": "Ocular myasthenia gives fatigable ptosis and diplopia with normal pupils and no limb weakness. The ice pack test is supportive. Acetylcholine receptor antibodies help confirm the diagnosis, but seronegative cases exist. In Graves thyroid eye disease, the active phase needs immunosuppression, typically intravenous methylprednisolone, and smoking cessation.",
    "vis": {
@@ -123,6 +134,51 @@
    "tx": "In **granulomatosis with polyangiitis**, scleritis may be necrotising and is a warning sign of systemic vasculitis. Severe organ involvement needs high-dose corticosteroids with a cytotoxic agent or rituximab, with renal and ophthalmology teams involved. For **diabetic macular oedema** with central involvement, NICE recommends anti-VEGF first-line, with laser or steroid as alternatives.",
    "say": "In granulomatosis with polyangiitis, scleritis may be necrotising and is a warning sign of systemic vasculitis. Severe organ involvement needs high-dose corticosteroids with a cytotoxic agent or rituximab, with renal and ophthalmology teams involved. For diabetic macular oedema with central involvement, NICE recommends anti-VEGF first-line, with laser or steroid as alternatives.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Sudden painless visual loss with headache and jaw pain is **giant cell arteritis**. Start high-dose prednisolone at once. Do not wait for temporal artery biopsy, which stays useful for days to weeks. Painful red eye with photophobia suggests anterior uveitis linked to HLA-B27. Ethambutol causes red-green loss and central scotomas with a normal early fundus. Hydroxychloroquine damages the parafovea on OCT. Stop it if toxicity is suspected. Malignant hypertension with papilloedema needs controlled pressure reduction over hours to days.",
+   "say": "High-yield for the exam: Sudden painless visual loss with headache and jaw pain is giant cell arteritis. Start high-dose prednisolone at once. Do not wait for temporal artery biopsy, which stays useful for days to weeks. Painful red eye with photophobia suggests anterior uveitis linked to HLA-B27. Ethambutol causes red-green loss and central scotomas with a normal early fundus. Hydroxychloroquine damages the parafovea on OCT. Stop it if toxicity is suspected. Malignant hypertension with papilloedema needs controlled pressure reduction over hours to days.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Anterior uveitis",
+      "Painful red eye, linked to HLA-B27"
+     ],
+     [
+      "Giant cell arteritis",
+      "Sudden painless loss with jaw pain"
+     ],
+     [
+      "Steroids in arteritis",
+      "Start before the biopsy result"
+     ],
+     [
+      "Biopsy timing",
+      "Still useful for days to weeks"
+     ],
+     [
+      "Fellow eye",
+      "Can fail within days if delayed"
+     ],
+     [
+      "Ethambutol",
+      "Red-green loss and central scotoma"
+     ],
+     [
+      "Hydroxychloroquine",
+      "Parafoveal damage seen on OCT"
+     ],
+     [
+      "Malignant hypertension",
+      "Lower pressure over hours to days"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [],

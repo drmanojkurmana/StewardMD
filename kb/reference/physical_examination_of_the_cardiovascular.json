@@ -1,6 +1,7 @@
 {
   "id": "physical_examination_of_the_cardiovascular",
   "name": "Physical Examination of the Cardiovascular System",
+  "hyTerms": ["jugular venous pressure","internal jugular vein","angle of Louis","cannon a wave","atrioventricular dissociation","atrial fibrillation","Kussmaul's sign","constrictive pericarditis","Pulsus parvus et tardus","water-hammer pulse","Pulsus paradoxus","pericardial tamponade","Fixed splitting of S2","secundum atrial septal defect","reversed (paradoxical) splitting","left bundle branch block","mitral valve prolapse click-murmur complex","squatting","Janeway lesions","Osler's nodes","splinter hemorrhages","ankle-brachial index","superior vena cava syndrome","Differential cyanosis","patent ductus","Homans' sign","white coat hypertension","masked hypertension","Pulsus alternans","T-wave alternans","third heart sound","pericardial knock","bisferiens pulse"],
   "system": "Cardiovascular",
   "class": "non_infective",
   "chapter": 246,
@@ -185,11 +186,6 @@
       "label": "Merck Manual Professional, Cardiovascular Examination",
       "kind": "web",
       "url": "https://www.merckmanuals.com/professional/cardiovascular-disorders/approach-to-the-cardiac-patient/cardiovascular-examination"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 247-2",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -335,7 +331,7 @@
           "cite": "c1"
         }
       ],
-      "footnote": "Sources differ: the entry gives an abnormal interarm difference over 10 mmHg and JVP over 4.5 cm above the sternal angle; Merck calls up to 15 mmHg interarm difference normal and gives 4 cm as the upper limit of JVP."
+      "footnote": "References differ: the entry gives an abnormal interarm difference over 10 mmHg and JVP over 4.5 cm above the sternal angle; Merck calls up to 15 mmHg interarm difference normal and gives 4 cm as the upper limit of JVP."
     },
     {
       "id": "physical_examination_of_the_cardiovascular-ddx",
@@ -680,6 +676,17 @@
           "label": "No"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "physical-examination-of-the-cardiovascular-fig1",
+      "type": "image",
+      "title": "Cardiovascular Auscultation Surface Landmarks",
+      "src": "v1/kb/media/physical-examination-of-the-cardiovascular-fig1.webp",
+      "alt": "Diagram of thoracic ribcage and heart showing auscultation sites: aortic area, pulmonary area, Erb point, tricuspid area, and mitral area.",
+      "caption": "Anatomic diagram depicting aortic, pulmonary, Erb point, tricuspid, and mitral auscultation areas. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

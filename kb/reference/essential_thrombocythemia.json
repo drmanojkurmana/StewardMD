@@ -1,6 +1,7 @@
 {
   "id": "essential_thrombocythemia",
   "name": "Essential thrombocythaemia",
+  "hyTerms": ["JAK-STAT signalling pathway","JAK2 V617F","CALR","MPL mutations","megakaryocyte proliferation","acquired von Willebrand syndrome","myeloproliferative neoplasm","erythromelalgia (burning red extremities)","low-dose aspirin","hydroxyurea","hydroxycarbamide","interferon-alfa","anagrelide","transformation to myelofibrosis","acute leukaemia","BCR-ABL1 testing","chronic myeloid leukaemia","enlarged, clustered megakaryocytes","splanchnic vein thrombosis","Post-splenectomy thrombocytosis","acquired von Willebrand factor deficiency","microvascular ischaemia"],
   "aliases": [
     "ET",
     "essential thrombocythaemia",
@@ -58,12 +59,13 @@
       "Failing to reassess for transformation when the blood picture changes"
     ],
     "references": [
-      "Harrison's Principles of Internal Medicine, 22e"
+      "Harrison's Principles of Internal Medicine, 22e",
+      "FDA approval of ropeginterferon alfa-2b for essential thrombocythaemia, Aug 2026 (SURPASS ET)"
     ],
     "crossLinks": [],
     "management": [
       "Low-dose aspirin for vasomotor and microvascular symptoms and thrombosis prevention, provided acquired von Willebrand syndrome is excluded",
-      "Risk-adapted platelet-lowering cytoreduction, using hydroxycarbamide first-line with interferon-alfa or anagrelide as alternatives, guided by age, prior thrombosis and JAK2 status",
+      "Risk-adapted platelet-lowering cytoreduction, using hydroxycarbamide first-line with ropeginterferon alfa-2b (approved for ET in 2026 after outperforming anagrelide in SURPASS ET), other interferon-alfa preparations or anagrelide as alternatives, guided by age, prior thrombosis and JAK2 status",
       "Modify thrombotic risk factors such as smoking, hypertension and hyperlipidaemia",
       "Suspend antiplatelet therapy and manage the acquired von Willebrand syndrome when bleeding occurs at very high counts",
       "Serial monitoring of the full blood count and surveillance for progression to myelofibrosis or acute leukaemia",
@@ -108,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of essential thrombocythaemia."
+    },
+    {
+      "id": "essential_thrombocythemia-essential-thrombocythaemia-et-total-management-nccn-2025-eln-bsh",
+      "title": "Essential Thrombocythaemia (ET) Total Management (NCCN 2025 / ELN / BSH)",
+      "page": "/kb/pathways/essential-thrombocythaemia-et-total-management-nccn-2025-eln-bsh.html"
     }
   ],
   "tables": [
@@ -155,11 +162,6 @@
       "id": "c1",
       "label": "Harrison's Principles of Internal Medicine",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 108-5",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -279,7 +281,7 @@
           "parameter": "Risk-adapted cytoreduction",
           "cells": [
             {
-              "text": "Hydroxycarbamide first-line; interferon-alfa or anagrelide as alternatives"
+              "text": "Hydroxycarbamide first-line; ropeginterferon alfa-2b (Aug 2026) or anagrelide as alternatives"
             }
           ],
           "cite": "c1"
@@ -583,6 +585,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "essential-thrombocythemia-fig1",
+      "type": "image",
+      "title": "Essential Thrombocythemia Overview",
+      "src": "v1/kb/media/essential-thrombocythemia-fig1.webp",
+      "alt": "Receptor signaling diagram, megakaryocyte marrow and blood smears, thrombosis and bleeding panels.",
+      "caption": "Mutation signaling model, marrow biopsy, blood smear and complications. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

@@ -3,7 +3,7 @@
  "module": "minf-hiv",
  "subject": "mrcp-infectious-diseases",
  "title": "HIV and opportunistic infections: key principles for exams",
- "minutes": 5,
+ "minutes": 6,
  "steps": [
   {
    "tx": "Low CD4 counts raise the risk of **cryptococcal meningitis**, which often presents quietly. Screening with a **serum cryptococcal antigen** test in patients with CD4 below 100 cells per microlitre can reveal subclinical infection early. A positive result should prompt lumbar puncture, with opening pressure measured and CSF antigen or fungal culture sent before treatment starts.",
@@ -42,6 +42,17 @@
       "d"
      ]
     ]
+   }
+  },
+  {
+   "tx": "The microscopy shows round **yeast cells** with wide clear **capsule halos** on India ink, including one narrow based **budding** form. This is **Cryptococcus**, the quiet meningitis of advanced HIV when CD4 falls below 100. A positive serum cryptococcal antigen screen should prompt lumbar puncture with opening pressure and CSF testing before treatment begins.",
+   "say": "India ink microscopy reveals Cryptococcus as round yeast cells ringed by clear capsule halos, with narrow based budding visible. This fungus causes a quiet meningitis in advanced HIV, typically when CD4 drops below 100. Screening blood for cryptococcal antigen catches silent infection early. A positive screen calls for lumbar puncture with opening pressure measurement and spinal fluid testing before therapy.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/minf-hiv-gen1.webp",
+    "alt": "India ink microscopy shows round budding yeast cells with clear capsule halos of Cryptococcus.",
+    "caption": "Cryptococcal budding yeast with capsule halos on India ink, Illustration: StewardMD original.",
+    "ar": 1.3393
    }
   },
   {
@@ -86,6 +97,51 @@
    "tx": "**Rifampicin** is a potent enzyme inducer that lowers levels of many antiretrovirals. With dolutegravir, the dose is given twice daily while on rifampicin, and rifampicin is not reduced. Hepatitis B coinfection needs tenofovir or emtricitabine, as they are active against both viruses.",
    "say": "Rifampicin is a potent enzyme inducer that lowers levels of many antiretrovirals. With dolutegravir, the dose is given twice daily while on rifampicin, and rifampicin is not reduced. Hepatitis B coinfection needs tenofovir or emtricitabine, as they are active against both viruses.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Screen for cryptococcal antigen when **CD4** is below 100. A positive test needs lumbar puncture, opening pressure and CSF testing before treatment. Raised pressure is lowered first by repeated lumbar punctures. Induction is liposomal amphotericin with flucytosine, then fluconazole. **Pneumocystis pneumonia** brings dry cough, exertional breathlessness and perihilar opacities. Start high-dose co-trimoxazole, and add steroids if oxygenation is badly impaired. In immune reconstitution, continue antiretroviral and anti-infective treatment. On rifampicin, give dolutegravir twice daily and do not cut the rifampicin dose.",
+   "say": "High-yield for the exam: Screen for cryptococcal antigen when CD4 is below 100. A positive test needs lumbar puncture, opening pressure and CSF testing before treatment. Raised pressure is lowered first by repeated lumbar punctures. Induction is liposomal amphotericin with flucytosine, then fluconazole. Pneumocystis pneumonia brings dry cough, exertional breathlessness and perihilar opacities. Start high-dose co-trimoxazole, and add steroids if oxygenation is badly impaired. In immune reconstitution, continue antiretroviral and anti-infective treatment. On rifampicin, give dolutegravir twice daily and do not cut the rifampicin dose.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Cryptococcal screen",
+      "Serum antigen if CD4 below 100"
+     ],
+     [
+      "Positive antigen",
+      "Lumbar puncture before treatment starts"
+     ],
+     [
+      "High pressure",
+      "Repeated punctures before considering shunt"
+     ],
+     [
+      "Induction drugs",
+      "Liposomal amphotericin plus flucytosine"
+     ],
+     [
+      "Pneumocystis clues",
+      "Dry cough, hypoxaemia, perihilar opacities"
+     ],
+     [
+      "Pneumocystis treatment",
+      "High-dose co-trimoxazole, steroids if hypoxaemic"
+     ],
+     [
+      "IRIS response",
+      "Continue both treatments, steroids if severe"
+     ],
+     [
+      "Rifampicin interaction",
+      "Dolutegravir twice daily, rifampicin unchanged"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [],

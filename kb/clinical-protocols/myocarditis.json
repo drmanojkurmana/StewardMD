@@ -1,0 +1,110 @@
+{
+ "id": "myocarditis",
+ "title": "Myocarditis",
+ "subject": "cardiology",
+ "population": "Adults and children",
+ "basis": "international",
+ "aliases": [
+  "Myocarditis",
+  "Acute myocarditis",
+  "Viral myocarditis",
+  "Fulminant myocarditis"
+ ],
+ "summary": "Admit for continuous telemetry and urgent echocardiography, exclude acute coronary syndrome, manage heart failure and arrhythmias supportively (avoiding NSAIDs unless pure pericarditis with preserved EF), and mandate strict exercise restriction for 3 to 6 months to prevent sudden arrhythmic death.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Often follows a viral respiratory/GI prodrome by 1 to 2 weeks (enterovirus, adenovirus, parvovirus B19, SARS-CoV-2, dengue, influenza) or drugs/immune checkpoint inhibitors/autoimmune disease.",
+    "Presents as acute chest pain mimicking STEMI/NSTEMI, new-onset heart failure/cardiogenic shock (fulminant myocarditis), or palpitations/syncope/complete heart block.",
+    "Elevated high-sensitivity troponin (often markedly high) and diffuse ST-T changes or conduction block on ECG with normal coronary arteries.",
+    "Red flags for giant-cell or eosinophilic myocarditis: rapid shock, refractory ventricular arrhythmias, or high-grade AV block."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Place on continuous ECG telemetry immediately (risk of sudden VT/VF or complete heart block).",
+    "Obtain 12-lead ECG, high-sensitivity troponin, BNP, CBC (check eosinophils), CRP/ESR, and urgent bedside echocardiogram.",
+    "Exclude obstructive coronary artery disease (CT coronary angiography or invasive angiography) when presenting as acute coronary syndrome.",
+    "Stabilise fulminant cardiogenic shock early in ICU (vasopressors/inotropes and early referral to a centre with VA-ECMO/mechanical circulatory support)."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Cardiac MRI with Lake Louise criteria (gold standard non-invasive diagnosis: myocardial oedema on T2 + non-ischaemic subepicardial/mid-wall late gadolinium enhancement).",
+    "Serial high-sensitivity troponin, BNP/NT-proBNP, 12-lead ECG, and transthoracic echocardiogram.",
+    "Endomyocardial biopsy (EMB) reserved for fulminant myocarditis, cardiogenic shock, refractory VT/AV block, suspected giant-cell/eosinophilic/ICI myocarditis, or failure to improve in 1 to 2 weeks."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Supportive HF therapy: Standard HFrEF GDMT (ACEi/ARB/ARNI, beta-blocker once euvolaemic/stable, MRA, SGLT2i, loop diuretics) if LVEF is reduced.",
+    "Avoid NSAIDs in isolated/predominant myocarditis with LV dysfunction (animal data show worsened myocardial injury); if myopericarditis with preserved LVEF and prominent pericarditic pain, short-term NSAID + colchicine may be used cautiously.",
+    "Routine empiric steroids/IVIG are NOT indicated for uncomplicated viral myocarditis; high-dose IV corticosteroids (methylprednisolone 500 to 1,000 mg/day x 3 days) ARE lifesaving for immune checkpoint inhibitor (ICI) myocarditis, giant-cell, eosinophilic, or cardiac sarcoidosis.",
+    "Strict abstinence from competitive sports and vigorous exercise for 3 to 6 months until troponin, echo, ECG/Holter, and MRI normalise."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Admit ALL suspected acute myocarditis cases for telemetry and echocardiography.",
+    "Immediate ICU/tertiary transfer (with VA-ECMO capability) for hypotension/shock, LVEF <40%, rising lactate, sustained VT, high-grade AV block, or suspected ICI/giant-cell myocarditis."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Letting a young patient return to gym/sports after chest pain resolves (exercise during active myocardial inflammation triggers fatal ventricular fibrillation).",
+    "Prescribing high-dose NSAIDs for myocarditis with reduced LVEF.",
+    "Delaying high-dose IV methylprednisolone in suspected immune checkpoint inhibitor (anti-PD-1/PD-L1/CTLA-4) myocarditis (carries 30 to 50% mortality)."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Reduced LVEF (once stable)",
+   "dose": "Ramipril 2.5 to 10 mg PO OD (or Sacubitril/Valsartan) + Bisoprolol 1.25 to 10 mg PO OD + Spironolactone 25 mg OD + Empagliflozin/Dapagliflozin 10 mg OD + Furosemide PRN."
+  },
+  {
+   "name": "Immune-mediated / ICI / Giant-cell / Eosinophilic myocarditis (specialist-directed)",
+   "dose": "Methylprednisolone 500 to 1,000 mg IV OD x 3 days, then Prednisolone 1 mg/kg/day PO slow taper."
+  },
+  {
+   "name": "Myopericarditis with normal LVEF (pain relief)",
+   "dose": "Colchicine 0.5 mg PO BID (>70 kg; 0.5 mg OD if <=70 kg) x 3 months + cautious short-term Ibuprofen/Aspirin."
+  },
+  {
+   "name": "Child dose",
+   "dose": "Supportive PICU care (milrinone/epinephrine, diuretics); pediatric centres frequently use IVIG 2 g/kg IV over 24 to 48 h in acute pediatric myocarditis."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Adjust colchicine (avoid if CrCl <30), ACEi, and MRA by eGFR/K+."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "Manage in cardio-obstetrics ICU; avoid ACEi/ARB/MRA/SGLT2i/NSAIDs."
+  }
+ ],
+ "sources": [
+  {
+   "org": "ACC",
+   "title": "2024 ACC Expert Consensus Decision Pathway on Strategies and Criteria for the Diagnosis and Management of Myocarditis: A Report of the American College of Cardiology Solution Set Oversight Committee",
+   "year": 2025,
+   "url": "https://doi.org/10.1016/j.jacc.2024.10.080"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

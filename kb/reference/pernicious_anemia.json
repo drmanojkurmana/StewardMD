@@ -1,6 +1,7 @@
 {
   "id": "pernicious_anemia",
   "name": "Pernicious anaemia",
+  "hyTerms": ["autoimmune destruction of the gastric mucosa","parietal cells","atrophic gastritis","intrinsic factor","vitamin B12","terminal ileum","megaloblastic maturation","ineffective erythropoiesis","macrocytic anaemia","subacute combined degeneration","dorsal columns","corticospinal tracts","hypersegmented neutrophils","oval macrocytes","raised mean cell volume","Intrinsic-factor antibodies","parietal-cell antibodies","gastric carcinoma","carcinoid tumours","vitiligo","type 1 diabetes","hydroxocobalamin","lifelong maintenance injections","reticulocytosis","Pancytopenia","raised lactate dehydrogenase"],
   "aliases": [
     "Addison-Biermer anaemia",
     "autoimmune B12 deficiency",
@@ -56,7 +57,8 @@
     ],
     "references": [
       "Williams Hematology",
-      "AABB Technical Manual"
+      "AABB Technical Manual",
+      "Shah SC, et al. AGA clinical practice update on the diagnosis and management of atrophic gastritis: expert review. Gastroenterology 2021;161:1325-1332"
     ],
     "crossLinks": [],
     "management": [
@@ -64,7 +66,7 @@
       "Consider high-dose oral cobalamin for maintenance in selected, stable patients",
       "Correct coexisting folate and iron deficiency, and monitor for hypokalaemia during the early haematological response",
       "Assess for subacute combined degeneration and treat promptly, as delayed replacement leaves residual neurological deficits",
-      "Undertake endoscopic evaluation and surveillance for gastric carcinoma and carcinoid, given the underlying autoimmune atrophic gastritis",
+      "Arrange upper endoscopy with mapping biopsies at diagnosis if none is recent, to look for type 1 gastric neuroendocrine tumours and neoplasia, test for and eradicate Helicobacter pylori, and set any later surveillance interval case by case, as the best interval is not established (AGA 2021)",
       "Screen for associated autoimmune disease such as thyroid disorder, vitiligo and type 1 diabetes",
       "Monitor the haematological response with reticulocytosis and a normalising full blood count to confirm adequate replacement"
     ]
@@ -154,16 +156,6 @@
       "id": "c1",
       "label": "Williams Hematology / AABB technical manual",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 105-1",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table e37-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -319,7 +311,7 @@
           "parameter": "Cobalamin deficiency or abnormal cobalamin metabolism",
           "cells": [
             {
-              "text": "See Tables 105-3 and 105-4 of the source"
+              "text": "See Tables 105-3 and 105-4 of the reference"
             }
           ],
           "cite": "c2"
@@ -328,7 +320,7 @@
           "parameter": "Folate deficiency or abnormal folate metabolism",
           "cells": [
             {
-              "text": "See Table 105-5 of the source"
+              "text": "See Table 105-5 of the reference"
             }
           ],
           "cite": "c2"
@@ -608,6 +600,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "pernicious-anemia-fig1",
+      "type": "image",
+      "title": "Pernicious Anaemia Gastric Pathology",
+      "src": "v1/kb/media/pernicious-anemia-fig1.webp",
+      "alt": "Autoimmune gastric atrophy with antibody targets plus anaemia, glossitis, cord degeneration triad and B12 treatment.",
+      "caption": "Autoimmune gastritis with anaemia glossitis degeneration triad. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

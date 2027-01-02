@@ -1,0 +1,238 @@
+{
+  "id": "vertebral_compression_fracture",
+  "name": "Vertebral compression fracture",
+  "hyTerms": [
+    "Neurological examination",
+    "Side-view spine radiograph",
+    "MRI",
+    "Bone density scan",
+    "Blood tests for myeloma, infection and other bone disease",
+    "Cancer in the spine",
+    "Myeloma",
+    "Infection of the spine",
+    "Muscle strain or arthritis",
+    "Early movement with pain relief",
+    "Calcitonin",
+    "Physiotherapy with back-strengthening exercise",
+    "Brace",
+    "Cement injection (vertebroplasty or kyphoplasty)"
+  ],
+  "aliases": [
+    "osteoporotic spine fracture",
+    "wedge fracture",
+    "collapsed vertebra",
+    "crush fracture of the spine"
+  ],
+  "class": "non_infective",
+  "system": "Orthopaedics / Endocrine",
+  "specialty": "Orthopaedics / General Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "McCarthy J, Davis A. Diagnosis and management of vertebral compression fractures. American Family Physician, 2016",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Sudden back pain after bending, lifting or coughing in an older person",
+      "The commonest complication of osteoporosis",
+      "More than two thirds cause no clear symptoms and are found by chance",
+      "Loss of height and a stoop are late signs",
+      "One fracture raises the risk of another about five times, so treat the osteoporosis"
+    ],
+    "pathophysiology": "Weak bone at the front of the vertebra gives way under normal load and forms a wedge.",
+    "additionalDifferentials": [
+      "Cancer in the spine: MRI; past cancer",
+      "Myeloma",
+      "Infection of the spine",
+      "Muscle strain or arthritis"
+    ],
+    "additionalInvestigations": [
+      "Neurological examination: Every patient",
+      "Side-view spine radiograph: Height lost by 20 percent or 4 mm; wedge shape",
+      "MRI: Age of the fracture, cancer or pressure on the cord",
+      "Bone density scan: Soon after diagnosis",
+      "Blood tests for myeloma, infection and other bone disease: If suspected"
+    ],
+    "redFlags": [
+      "Signs of pressure on the spinal cord",
+      "Suspected cancer or infection",
+      "Pain that does not improve"
+    ],
+    "prognosis": "Over half have enough relief by 3 months without an operation. Death rate is a little higher than in others of the same age.",
+    "pitfalls": [
+      "Long bed rest",
+      "Treating the pain and forgetting the osteoporosis"
+    ],
+    "management": [
+      "Early movement with pain relief: Everyone",
+      "Calcitonin: Short-term pain relief, up to 4 weeks",
+      "Physiotherapy with back-strengthening exercise: As pain allows",
+      "Brace: Limited evidence",
+      "Cement injection (vertebroplasty or kyphoplasty): Severe pain after at least 3 weeks; benefit debated",
+      "Treat osteoporosis and prevent falls: Everyone"
+    ],
+    "references": [
+      "McCarthy J, Davis A. Diagnosis and management of vertebral compression fractures. American Family Physician, 2016. https://www.aafp.org/pubs/afp/issues/2016/0701/p44.html"
+    ],
+    "crossLinks": [
+      "osteoporosis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "McCarthy J, Davis A. Diagnosis and management of vertebral compression fractures. American Family Physician, 2016",
+      "kind": "web",
+      "url": "https://www.aafp.org/pubs/afp/issues/2016/0701/p44.html"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "vertebral_compression_fracture-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Neurological examination",
+          "cells": [
+            {
+              "text": "Every patient"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Side-view spine radiograph",
+          "cells": [
+            {
+              "text": "Height lost by 20 percent or 4 mm; wedge shape"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MRI",
+          "cells": [
+            {
+              "text": "Age of the fracture, cancer or pressure on the cord"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Bone density scan",
+          "cells": [
+            {
+              "text": "Soon after diagnosis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood tests for myeloma, infection and other bone disease",
+          "cells": [
+            {
+              "text": "If suspected"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "vertebral_compression_fracture-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Cancer in the spine",
+          "cells": [
+            {
+              "text": "MRI; past cancer"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "vertebral_compression_fracture-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Early movement with pain relief",
+          "cells": [
+            {
+              "text": "Everyone"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Calcitonin",
+          "cells": [
+            {
+              "text": "Short-term pain relief, up to 4 weeks"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Physiotherapy with back-strengthening exercise",
+          "cells": [
+            {
+              "text": "As pain allows"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Brace",
+          "cells": [
+            {
+              "text": "Limited evidence"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cement injection (vertebroplasty or kyphoplasty)",
+          "cells": [
+            {
+              "text": "Severe pain after at least 3 weeks; benefit debated"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat osteoporosis and prevent falls",
+          "cells": [
+            {
+              "text": "Everyone"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

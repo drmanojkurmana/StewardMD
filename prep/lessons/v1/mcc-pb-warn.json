@@ -3,7 +3,7 @@
  "module": "mcc-pb-warn",
  "subject": "mcc-professional-behaviours",
  "title": "Duty to warn and protect",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "A **duty to protect** arises when a patient poses a serious threat of violence to an identifiable person. Confidentiality is the default, and clinicians may breach it only in narrow circumstances. The aim is to protect the potential victim while disclosing no more than necessary. Clinicians should act on concrete information, not on vague feelings or general distress. This topic is high yield for NEET-PG, INI-CET and FMGE because viva questions and MCQs test when disclosure is justified.",
@@ -42,6 +42,17 @@
       "No timeframe given"
      ]
     ]
+   }
+  },
+  {
+   "tx": "The office photo shows a clinician reviewing a threat form marked with an **identifiable victim**, a **fixed plan** and **access to a weapon**. These features, with clear imminence, justify breaching confidentiality to protect the person at risk. Disclose only the **minimum necessary** detail to the potential victim and police, then document each step. Vague threats without a target call for assessment and follow up instead.",
+   "say": "This office photo shows a clinician reviewing a threat form marked with an identifiable victim, a fixed plan, and access to a weapon. These features, with clear imminence, justify breaching confidentiality to protect the person at risk. Disclose only the minimum necessary detail to the potential victim and to police, then document each step. Vague threats without a target call for assessment and close follow up instead.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/mcc-pb-warn-gen1.webp",
+    "alt": "The office photo shows a clinician reviewing a threat form marked for victim, plan, weapon access and limited disclosure.",
+    "caption": "Threat review weighing disclosure against confidentiality, Illustration: StewardMD original.",
+    "ar": 1.3393
    }
   },
   {
@@ -131,6 +142,51 @@
       "Applies regardless of parental consent"
      ]
     }
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Duty to warn and protect appears when a patient threatens serious violence to an identifiable person. Breach is justified by a named victim, a fixed plan, weapon access and clear imminence. A vague remark with no target needs assessment and follow-up, not disclosure. If you disclose, tell the potential victim and police only the minimum necessary, then document. In India, follow institutional policy and seek legal advice. Suspected child abuse is separate and must be reported even if parents object.",
+   "say": "High-yield for the exam: Duty to warn and protect appears when a patient threatens serious violence to an identifiable person. Breach is justified by a named victim, a fixed plan, weapon access and clear imminence. A vague remark with no target needs assessment and follow-up, not disclosure. If you disclose, tell the potential victim and police only the minimum necessary, then document. In India, follow institutional policy and seek legal advice. Suspected child abuse is separate and must be reported even if parents object.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Trigger",
+      "Serious threat to an identifiable person"
+     ],
+     [
+      "Default",
+      "Keep confidentiality"
+     ],
+     [
+      "Favours disclosure",
+      "Named victim, plan, weapon, soon"
+     ],
+     [
+      "Vague threat",
+      "Assess and follow up, do not breach"
+     ],
+     [
+      "How much",
+      "Minimum necessary detail only"
+     ],
+     [
+      "Who is told",
+      "Potential victim and police"
+     ],
+     [
+      "India",
+      "Follow policy and seek legal advice"
+     ],
+     [
+      "Child abuse",
+      "Report even if parents object"
+     ]
+    ]
    }
   }
  ],

@@ -1,6 +1,7 @@
 {
   "id": "aki",
   "name": "Acute kidney injury",
+  "hyTerms": ["renin-angiotensin-aldosterone system","afferent arteriolar dilatation","efferent arteriolar constriction","bilateral renal artery stenosis","acute tubular necrosis","RBC casts","renal biopsy","renal osteodystrophy","Oliguria","anuria","renal vein thrombosis","myeloma cast nephropathy","cortical necrosis","dysmorphic red cells","refractory hyperkalaemia","severe metabolic acidosis","retroperitoneal fibrosis","eosinophiluria","FENa","rhabdomyolysis","hepatorenal syndrome","KDIGO","WBC casts","BUN/creatinine ratio","Furosemide (MAG3) renogram","Cystatin C","anti-GBM","ANCA","acanthocytes","haemolytic-uraemic syndrome","thrombotic thrombocytopenic purpura"],
   "class": "non_infective",
   "system": "Nephrology",
   "coding": {
@@ -22,7 +23,7 @@
       "nauseaVomiting",
       "oliguria"
     ],
-    "reasoningTemplate": "Falling urine output with rising creatinine indicates AKI — define pre-renal / renal / post-renal and act on hyperkalaemia."
+    "reasoningTemplate": "Falling urine output with rising creatinine indicates AKI: define pre-renal / renal / post-renal and act on hyperkalaemia."
   },
   "redFlags": [
     "Hyperkalaemia / pulmonary oedema / acidosis may need dialysis"
@@ -181,6 +182,11 @@
         }
       ],
       "caption": "Clinical decision and evaluation pathway for acute kidney injury."
+    },
+    {
+      "id": "aki-acute-kidney-injury-aki-total-management-kdigo",
+      "title": "Acute Kidney Injury (AKI) Total Management (KDIGO)",
+      "page": "/kb/pathways/acute-kidney-injury-aki-total-management-kdigo.html"
     }
   ],
   "tables": [
@@ -239,31 +245,6 @@
       "label": "Merck Manual Professional, Acute Kidney Injury",
       "url": "https://www.merckmanuals.com/professional/genitourinary-disorders/acute-kidney-injury/acute-kidney-injury-aki",
       "kind": "web"
-    },
-    {
-      "id": "c4",
-      "label": "Tables PDF, Table 352-3",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c5",
-      "label": "Tables PDF, Table 47-4",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c6",
-      "label": "Tables PDF, Table 285-3",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c7",
-      "label": "Tables PDF, Table 44-2",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c8",
-      "label": "Tables PDF, Table 285-2",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -643,7 +624,7 @@
               "text": "Hyperkalaemia"
             },
             {
-              "text": "10 mL of 10% calcium gluconate IV, 50 g dextrose and 5 to 10 units insulin"
+              "text": "30 mL of 10% calcium gluconate IV over 10 min (UKKA 2023), 50 g dextrose and 5 to 10 units insulin"
             }
           ],
           "cite": "c3"
@@ -1119,6 +1100,26 @@
           "label": "No"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "aki-fig1",
+      "type": "image",
+      "title": "Acute Kidney Injury Pathophysiology",
+      "src": "v1/kb/media/aki-fig1.webp",
+      "alt": "Medical illustration of acute kidney injury categorised into prerenal hypoperfusion, intrinsic renal tubular necrosis with cellular cast formation, and postrenal ureteric obstruction causing hydronephrosis.",
+      "caption": "Illustration showing prerenal hypoperfusion, intrinsic acute tubular necrosis, and obstructive hydronephrosis. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "aki-fig2",
+      "type": "image",
+      "title": "Acute Tubular Necrosis Pathophysiology",
+      "src": "v1/kb/media/aki-fig2.webp",
+      "alt": "Diagram of renal tubule displaying loss of brush border, necrosis and sloughing of epithelial cells, backleak of filtrate, and tubular obstruction by muddy brown casts.",
+      "caption": "Illustration showing tubular epithelial sloughing, basement membrane denudation, and granular cast formation. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

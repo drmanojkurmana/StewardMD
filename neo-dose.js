@@ -186,7 +186,8 @@
     h += '<div class="nh-row"><div class="nh-lbl">Paediatric dose (not neonatal)</div>';
     h += '<div class="nh-work">These are child doses from the owner register. They are not doses for newborns.</div>';
     if (!P.length) h += '<div class="nh-work">No paediatric dose on file.</div>';
-    P.forEach(function (p) { h += '<div class="nh-answer"><div class="nh-lbl" style="color:var(--nh-mut)">' + esc(p.label || "Paediatric dose") + '</div><div style="font:600 15px var(--nh-f)">' + esc(p.quote) + "</div>" + A.srcLine(doc, p) + "</div>"; });
+    /* Licence fix (licneo): show the own-words `text`, never the register quote verbatim. */
+    P.forEach(function (p) { h += '<div class="nh-answer"><div class="nh-lbl" style="color:var(--nh-mut)">' + esc(p.label || "Paediatric dose") + '</div><div style="font:600 15px var(--nh-f)">' + esc(p.text || "Our own-words summary of this reference is being prepared.") + "</div>" + A.srcLine(doc, p) + "</div>"; });
     return h + "</div>";
   }
 
@@ -204,12 +205,12 @@
     r.regimens.forEach(function (R, ri) {
       if (!R.hits.length && !R.unknown.length && R.eligible && !R.noMatch) return;
       var title = [R.indication, R.route].filter(Boolean).join(" · ") || "Dose";
-      if (!R.eligible) { h += '<div class="nh-row"><div class="nh-lbl">' + esc(title) + "</div>" + A.note("Not for this baby: the source only covers " + R.why.charAt(0).toLowerCase() + R.why.slice(1) + ".", "bad") + A.srcLine(doc, R.rg) + "</div>"; return; }
-      if (R.noMatch) { h += '<div class="nh-row"><div class="nh-lbl">' + esc(title) + "</div>" + A.note("None of this source's doses fits this baby. " + NO_DOSE, "bad") + "<details><summary>Doses in the source</summary>" + (R.rg.bands || []).map(function (b) { return '<div class="nh-work">' + esc((b.label ? b.label + ": " : "") + (condText(b.when) || "all babies")) + "</div>"; }).join("") + "</details></div>"; return; }
+      if (!R.eligible) { h += '<div class="nh-row"><div class="nh-lbl">' + esc(title) + "</div>" + A.note("Not for this baby: the reference only covers " + R.why.charAt(0).toLowerCase() + R.why.slice(1) + ".", "bad") + A.srcLine(doc, R.rg) + "</div>"; return; }
+      if (R.noMatch) { h += '<div class="nh-row"><div class="nh-lbl">' + esc(title) + "</div>" + A.note("None of this reference's doses fits this baby. " + NO_DOSE, "bad") + "<details><summary>Doses in the reference</summary>" + (R.rg.bands || []).map(function (b) { return '<div class="nh-work">' + esc((b.label ? b.label + ": " : "") + (condText(b.when) || "all babies")) + "</div>"; }).join("") + "</details></div>"; return; }
       h += '<div class="nh-row"><div class="nh-lbl">' + esc(title) + "</div>";
-      if (R.scope && R.scope !== "neonatal") h += A.note("The source gives this dose for infants or children including newborns. It is not a newborn-only dose.", "info");
+      if (R.scope && R.scope !== "neonatal") h += A.note("The reference gives this dose for infants or children including newborns. It is not a newborn-only dose.", "info");
       if (R.rg.when && R.rg.src) h += '<div class="nh-work">Only for: ' + esc(condText(R.rg.when)) + "</div>" + A.srcLine(doc, R.rg);
-      if (R.overlap) h += A.note("More than one dose in the source fits this baby. Both are shown: choose using the source.");
+      if (R.overlap) h += A.note("More than one dose in the reference fits this baby. Both are shown: choose using the reference.");
       R.hits.forEach(function (hit, hi) {
         var b = hit.band, a = hit.amt;
         h += '<div class="nh-answer">' + (b.label ? '<div class="nh-lbl" style="color:var(--nh-mut)">' + esc(b.label) + "</div>" : "");
@@ -222,10 +223,10 @@
           var main = a.perTime ? amtText(a.perTime, a.unit) + " per " + (a.rate === "min" ? "minute" : "hour") : a.total ? amtText(a.perDose, a.unit) + " total" : a.perDose ? amtText(a.perDose, a.unit) + " per dose" : amtText(a.daily, a.unit) + " per day";
           h += '<div class="nh-val">' + esc(main) + "</div>";
           if (when(b)) h += '<div style="font:600 14px var(--nh-f)">' + esc(when(b).charAt(0).toUpperCase() + when(b).slice(1)) + "</div>";
-          if (a.capped) h += A.note("Capped at the source's maximum.");
+          if (a.capped) h += A.note("Capped at the reference's maximum.");
           lines.push((R.indication ? R.indication + ": " : "") + (b.label ? b.label + ": " : "") + "Dose: " + main + (when(b) ? ", " + when(b) : "") + " (" + a.working + ")");
         }
-        h += '<div class="nh-work">For: ' + esc(hit.cond || "all newborns in this source") + "</div></div>";
+        h += '<div class="nh-work">For: ' + esc(hit.cond || "all newborns in this reference") + "</div></div>";
         if (!a.needsWeight && !a.textOnly) {
           h += "<details><summary>How this was worked out</summary>" + '<div class="nh-work">' + esc(a.working) + "</div>" +
             (a.daily && a.perDose ? '<div class="nh-work">' + esc(amtText(a.daily, a.unit) + " a day, split into " + a.perDose.n + " doses") + "</div>" : "") +
@@ -294,7 +295,7 @@
   function resultHtml(A, e, d) {
     var esc = A.esc, h = "", lines = [];
     h += '<div class="nh-row"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><b style="font:700 19px var(--nh-f)">' + esc(e.name) + "</b>" + chip(e.status) + (e.band ? A.badge(e.band._doc) : "") + "</div>" + (e.cls ? '<div class="nh-work">' + esc(e.cls) + "</div>" : "") + "</div>";
-    if (e.band && e.band.neonatal_status === "none") { h += blockHtml(e.band, d, { noHeader: true }); lines = [e.band.neonatal_note.en].concat((e.band.paediatric || []).map(function (p) { return "Paediatric (not neonatal): " + p.label + ": " + p.quote; })); }
+    if (e.band && e.band.neonatal_status === "none") { h += blockHtml(e.band, d, { noHeader: true }); lines = [e.band.neonatal_note.en].concat((e.band.paediatric || []).map(function (p) { return "Paediatric (not neonatal): " + p.label + ": " + (p.text || "Our own-words summary of this reference is being prepared."); })); }
     else if (e.band) { h += blockHtml(e.band, d, { noHeader: true }); lines = lines.concat((blockHtml.last && blockHtml.last._lines) || []); }
     else if (e.neoRows) h += monoHtml(e, d, lines);
     if (!e.band && !e.neoRows) h += '<div class="nh-note bad">' + esc(NO_DOSE) + " Adult and child doses are not shown for newborns.</div>";
@@ -304,26 +305,32 @@
     A.setSheet("dose", { title: e.name + " (newborn dose)", tag: "Neonatal dose", lines: ["Baby: " + (G.SMD_NEO ? G.SMD_NEO.summary() : "")].concat(lines.length ? lines : [NO_DOSE]) });
     return h;
   }
+  var lastDoseCtx = null;
+  function doseListHtml(A, E, counts, q, rawQ) {
+    var list;
+    if (q) { var starts = [], has = []; E.forEach(function (x) { var i = x._q.indexOf(q); if (i === 0) starts.push(x); else if (i > 0) has.push(x); }); list = starts.concat(has); }
+    else list = E.filter(function (x) { return x.status === "calc" || x.status === "nosafety"; });
+    return '<div class="nh-work">' + E.length.toLocaleString("en-IN") + " drugs. " + counts.calc + " have a worked-out newborn dose, " + counts.mono + " more have a newborn dose in our monograph. Others show what is known, or say there is no newborn dose.</div>" +
+      (!E.length ? A.noData("drugs") : q && !list.length ? '<div class="nh-none">No drug called "' + A.esc(rawQ) + '" in the app. No neonatal dose on file. Do not extrapolate from adult or child doses.</div>' :
+      (!q ? '<div class="nh-sec">Common newborn drugs</div>' : "") +
+      '<div class="nh-list">' + list.slice(0, 80).map(function (x) { return '<button type="button" class="nh-li" data-neo-drug="' + A.esc(x.key) + '"><span>' + A.esc(x.name) + (x.band && x.band.highAlert ? " <small>high-alert</small>" : "") + "<br><small>" + A.esc(x.cls) + "</small></span>" + chip(x.status) + "</button>"; }).join("") + "</div>" + (list.length > 80 ? '<div class="nh-work">Showing 80 of ' + list.length + ". Type more letters to narrow.</div>" : ""));
+  }
   function screen(el, A, opts) {
     if (opts && opts.drug) { S.id = opts.drug; opts.drug = null; }
+    lastDoseCtx = A;
     el.innerHTML = '<section class="nh-card"><div class="nh-none">Loading drugs…</div></section>';
     load().then(function () {
       var d = A.neo(), E = entries(), e = S.id ? entryFor(S.id) : null;
       if (S.id && !e) { S.q = S.id; S.id = null; }   // named from elsewhere but not in the app: say so for that name
       if (e) {
-        el.innerHTML = '<section class="nh-card" aria-live="polite"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3>Newborn dose</h3><button type="button" class="nh-btn" data-neo-change="1">Another drug</button></div>' + resultHtml(A, e, d) + A.actionsHtml("dose") + '<div class="nh-foot">Beta. Check against the source before you prescribe.</div></section>';
+        el.innerHTML = '<section class="nh-card" aria-live="polite"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3>Newborn dose</h3><button type="button" class="nh-btn" data-neo-change="1">Another drug</button></div>' + resultHtml(A, e, d) + A.actionsHtml("dose") + '<div class="nh-foot">AI-drafted. Check against the reference before you prescribe.</div></section>';
         if (e.band) wireGuards(el, e.band, d);
         return;
       }
-      var q = S.q.toLowerCase().trim(), list;
-      if (q) { var starts = [], has = []; E.forEach(function (x) { var i = x._q.indexOf(q); if (i === 0) starts.push(x); else if (i > 0) has.push(x); }); list = starts.concat(has); }
-      else list = E.filter(function (x) { return x.status === "calc" || x.status === "nosafety"; });
+      var q = S.q.toLowerCase().trim();
       var counts = { calc: 0, mono: 0 }; E.forEach(function (x) { if (counts[x.status] != null) counts[x.status]++; });
       el.innerHTML = '<section class="nh-card"><h3>Find a drug ' + A.badge((ALL[0] && ALL[0]._doc) || null) + '</h3><input type="search" data-neo-q="1" placeholder="Search any drug, e.g. ampicillin" value="' + A.esc(S.q) + '" aria-label="Search any drug" autocomplete="off">' +
-        '<div class="nh-work">' + E.length.toLocaleString("en-IN") + " drugs. " + counts.calc + " have a worked-out newborn dose, " + counts.mono + " more have a newborn dose in our monograph. Others show what is known, or say there is no newborn dose.</div>" +
-        (!E.length ? A.noData("drugs") : q && !list.length ? '<div class="nh-none">No drug called "' + A.esc(S.q) + '" in the app. No neonatal dose on file. Do not extrapolate from adult or child doses.</div>' :
-        (!q ? '<div class="nh-sec">Common newborn drugs</div>' : "") +
-        '<div class="nh-list">' + list.slice(0, 80).map(function (x) { return '<button type="button" class="nh-li" data-neo-drug="' + A.esc(x.key) + '"><span>' + A.esc(x.name) + (x.band && x.band.highAlert ? " <small>high-alert</small>" : "") + "<br><small>" + A.esc(x.cls) + "</small></span>" + chip(x.status) + "</button>"; }).join("") + "</div>" + (list.length > 80 ? '<div class="nh-work">Showing 80 of ' + list.length + ". Type more letters to narrow.</div>" : "")) + "</section>";
+        '<div data-neo-dose-out="1">' + doseListHtml(A, E, counts, q, S.q) + "</div></section>";
     }, function () { el.innerHTML = '<section class="nh-card">' + A.noData("drugs") + "</section>"; });
   }
   G.document.addEventListener("click", function (e) {
@@ -338,7 +345,15 @@
   }, false);
   G.document.addEventListener("input", function (e) {
     var t = e.target; if (!t || !t.getAttribute || !t.getAttribute("data-neo-q")) return;
-    S.q = t.value; var pos = t.selectionStart; hub().api.go("dose"); var n = G.document.querySelector("[data-neo-q]"); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (x) {} }
+    S.q = t.value;
+    var out = G.document.querySelector("#neoHub [data-neo-dose-out]");
+    if (out && lastDoseCtx && ALL) {
+      var E = entries(), counts = { calc: 0, mono: 0 };
+      E.forEach(function (x) { if (counts[x.status] != null) counts[x.status]++; });
+      out.innerHTML = doseListHtml(lastDoseCtx, E, counts, S.q.toLowerCase().trim(), S.q);
+      return;
+    }
+    var pos = t.selectionStart; hub().api.go("dose"); var n = G.document.querySelector("[data-neo-q]"); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (x) {} }
   }, false);
 
   G.SMD_NEO_DOSE = { engine: ENGINE, load: load, find: find, on: on, blockHtml: blockHtml, wireGuards: wireGuards, statementsFor: statementsFor, stmtHtml: stmtHtml, entries: entries, NO_DOSE: NO_DOSE, paedHtml: paedHtml, loaded: function () { return !!ALL; } };

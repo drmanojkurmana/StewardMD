@@ -357,17 +357,21 @@ test("skipping the type is remembered as a preference", () => {
   UI._set.dxSkipped = false;
 });
 
-test("mode tabs carry correct tab semantics and a roving tabindex", () => {
+test("calculator has no double tabs; Change sheet lists every mode grouped", () => {
   reset();
-  st.group = "now"; st.mode = "correction";
+  st.group = "now"; st.mode = "correction"; st.changeOpen = false;
   const html = B.calc();
-  assert.ok(html.includes('role="tablist"'));
-  assert.ok(html.includes('id="insTab-correction"'));
-  assert.ok(html.includes('aria-controls="insInputs"'));
-  assert.ok(/id="insTab-correction"[^>]*aria-selected="true"[^>]*tabindex="0"/.test(html),
-    "the selected tab is focusable");
-  assert.ok(/id="insTab-scale"[^>]*tabindex="-1"/.test(html), "unselected tabs are skipped by Tab");
-  assert.ok(!html.includes('aria-pressed'), "role=tab must not use aria-pressed");
+  assert.ok(!html.includes('role="tablist"'), "group+mode tablists removed");
+  assert.ok(html.includes("Change calculator"));
+  assert.ok(html.includes("AI-assisted."));
+  st.changeOpen = true; st.changeQ = "";
+  const sheet = B.changeSheet();
+  for (const m of B.allModes()) assert.ok(sheet.includes('data-mode="' + m.id + '"'), m.id + " reachable in Change sheet");
+  for (const g of B.groups()) assert.ok(sheet.includes(g.label), g.label + " group heading");
+  st.changeQ = "weekly";
+  assert.ok(B.changeSheet().includes('data-mode="weekly"'));
+  assert.ok(!B.changeSheet().includes('data-mode="dka"'), "search filters sheet");
+  st.changeOpen = false; st.changeQ = "";
 });
 
 /* ASK MaiK HAS A KILL SWITCH. askAvailable() used to check only that window.INSULIN_ASK existed, so

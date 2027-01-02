@@ -45,6 +45,10 @@
    * costs at most `ms`, never the native signed-in hang). */
   window.SMD_IDTOKEN_REFRESH = function (ms) {
     var u = fbUser();
+    /* One sign-in (smd-sso.js, owner 2026-12-19): right after the app opens, Firebase has not yet restored the saved
+     * session, so "no user" here did not mean signed out. Wait for the restore (bounded by ms) instead of answering
+     * null, which every module used to show as "Sign in". */
+    if ((!u || !u.getIdToken) && window.SMD_SSO && SMD_SSO.token) return SMD_SSO.token({ force: true, wait: ms || 4000 });
     if (!u || !u.getIdToken) return Promise.resolve(null);
     return new Promise(function (resolve) {
       var done = false, t = setTimeout(function () { if (!done) { done = true; resolve(null); } }, ms || 4000);
@@ -58,6 +62,18 @@
     });
   };
   window.SMD_DEVICEID = function () { return _dev; };
+  // smd-sso.js hands every token it fetches to this cache, and empties it when the account changes.
+  function jwtExpMs(t) {
+    try {
+      var p = String(t).split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+      while (p.length % 4) p += "=";
+      var exp = JSON.parse(atob(p)).exp;
+      return exp ? exp * 1000 : 0;
+    } catch (e) { return 0; }
+  }
+  window.SMD_IDTOKEN_SET = function (t) { if (t) applyToken(t, jwtExpMs(t)); };
+  window.SMD_IDTOKEN_CLEAR = function () { _tok = null; _tokExp = 0; };
+  try { if (window.SMD_SSO && SMD_SSO.onChange) SMD_SSO.onChange(function () { idle(refreshToken); }); } catch (e) {}
   // Prime on sign-in changes + once at boot; refresh the token before it expires.
   try { if (window.SMD_ACCOUNT && SMD_ACCOUNT.onChange) SMD_ACCOUNT.onChange(function () { idle(refreshToken); }); } catch (e) {}
   try {

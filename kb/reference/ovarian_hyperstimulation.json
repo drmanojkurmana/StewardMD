@@ -1,6 +1,7 @@
 {
   "id": "ovarian_hyperstimulation",
   "name": "Ovarian Hyperstimulation Syndrome",
+  "hyTerms": ["Ovarian hyperstimulation syndrome","controlled ovarian stimulation","vascular endothelial growth factor","GnRH antagonist protocol","GnRH agonist trigger","freezing all embryos","cabergoline","haemoconcentration","hypercoagulable state","tense ascites","late OHSS","endogenous hCG","polycystic ovary syndrome","anti-Mullerian hormone","high oestradiol","low-molecular-weight heparin thromboprophylaxis","ultrasound-guided paracentesis","venous thromboembolism","atypical thrombosis","judicious fluid replacement","avoiding NSAIDs"],
   "aliases": [
     "OHSS",
     "Ovarian hyperstimulation syndrome",
@@ -111,6 +112,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of ovarian hyperstimulation syndrome."
+    },
+    {
+      "id": "ovarian_hyperstimulation-ovarian-hyperstimulation-syndrome-ohss-total-management-asrm-2024-rcog-gtg-5-eshre",
+      "title": "Ovarian Hyperstimulation Syndrome (OHSS) Total Management (ASRM 2024 / RCOG GTG 5 / ESHRE)",
+      "page": "/kb/pathways/ovarian-hyperstimulation-syndrome-ohss-total-management-asrm-2024-rcog-gtg-5-eshre.html"
     }
   ],
   "tables": [
@@ -481,6 +487,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "ovarian-hyperstimulation-fig1",
+      "type": "image",
+      "title": "Ovarian hyperstimulation syndrome pathophysiology",
+      "src": "v1/kb/media/ovarian-hyperstimulation-fig1.webp",
+      "alt": "Medical illustration depicting enlarged multicystic ovaries with ascites, ultrasound demonstrating spoke-wheel sign, and microscopic view of capillary hyperpermeability causing hemoconcentration.",
+      "caption": "Diagram showing enlarged multicystic ovaries, third-space fluid accumulation, and ultrasound findings. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

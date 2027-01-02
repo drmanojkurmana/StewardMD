@@ -1,6 +1,7 @@
 {
   "id": "cutaneous_angiosarcoma",
   "name": "Cutaneous angiosarcoma",
+  "hyTerms": ["endothelial-cell origin","anastomosing vascular channels","Stewart-Treves syndrome","axillary node clearance","amplification of the MYC oncogene","CD31","ERG","subclinical spread","local recurrence","haematogenous metastasis","bruise-like violaceous patch","post-irradiation angiosarcoma","chronically lymphoedematous limbs","D2-40","MYC amplification","Wide surgical excision","radiotherapy","pulmonary metastasis","Incisional biopsy","Mapping biopsies","Amelanotic or nodular melanoma","Kaposi sarcoma","Atypical fibroxanthoma / pleomorphic dermal sarcoma","Wide surgical resection","anthracycline-based chemotherapy","taxanes","Antiangiogenic tyrosine kinase inhibitors","VEGF-pathway-directed agents","KDR mutation","MYC/FLT4 amplification","propranolol","metronomic vinblastine-based chemotherapy","Immune checkpoint blockade","PD-1 plus CTLA-4 antibody combinations","tumor mutational burden","greater tumor depth","larger tumor size","sarcoma multidisciplinary team"],
   "aliases": [
     "angiosarcoma of skin",
     "cutaneous malignant haemangioendothelioma",
@@ -115,6 +116,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of cutaneous angiosarcoma."
+    },
+    {
+      "id": "cutaneous_angiosarcoma-soft-tissue-sarcoma-gist-total-management-decision-tree",
+      "title": "Soft Tissue Sarcoma & GIST Total Management Decision Tree",
+      "page": "/kb/pathways/soft-tissue-sarcoma-gist-total-management-decision-tree.html"
     }
   ],
   "tables": [
@@ -464,6 +470,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "cutaneous-angiosarcoma-fig1",
+      "type": "image",
+      "title": "Cutaneous Angiosarcoma Features",
+      "src": "v1/kb/media/cutaneous-angiosarcoma-fig1.webp",
+      "alt": "Composite image showing a violaceous scalp lesion, a vascular tumour on a lymphoedematous limb, and angiosarcoma histology with CD31 stain.",
+      "caption": "Clinical presentations and characteristic histology of cutaneous angiosarcoma. Illustration: StewardMD original.",
+      "ar": 1.8349
     }
   ]
 }

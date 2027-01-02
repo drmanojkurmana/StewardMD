@@ -1,6 +1,7 @@
 {
   "id": "CHOLECYSTITIS",
   "name": "Acute Cholecystitis",
+  "hyTerms": ["obstruction of the cystic duct","lysolecithin","phospholipase","Murphy's sign","inspiratory arrest","empyema","gram-negative sepsis","free perforation","generalized peritonitis","emphysematous cholecystitis","acalculous disease","CBD stone","Leptospira","Salmonella","Vibrio cholerae","Ultrasound","gallbladder wall thickening","pericholecystic fluid","Radionuclide (HIDA/DISIDA) biliary scan","cystic-duct obstruction","leukocytosis","left shift","pneumobilia","gallstone ileus","Choledocholithiasis","Mirizzi's syndrome","emergency cholecystectomy"],
   "class": "infective",
   "system": "Hepatobiliary",
   "coding": {
@@ -57,7 +58,7 @@
     ],
     "likely": [
       "Enterococcus species",
-      "Anaerobes (Bacteroides) — more relevant in severe/gangrenous cholecystitis"
+      "Anaerobes (Bacteroides): more relevant in severe/gangrenous cholecystitis"
     ],
     "possible": [],
     "why": "Acute cholecystitis pathogens reflect the same enteric flora seen in other biliary tract infections, dominated by gram-negative Enterobacteriaceae, with anaerobes becoming more relevant in more severe, necrotizing presentations."
@@ -66,7 +67,7 @@
   "investigations": [
     {
       "test": "Abdominal ultrasound",
-      "why": "First-line imaging — gallstones, gallbladder wall thickening, and pericholecystic fluid support the diagnosis."
+      "why": "First-line imaging: gallstones, gallbladder wall thickening, and pericholecystic fluid support the diagnosis."
     },
     {
       "test": "Liver function tests",
@@ -109,7 +110,7 @@
   },
   "reason": [
     "lit",
-    "Right upper quadrant pain with a positive Murphy's sign and fever, in the absence of jaundice, is consistent with acute cholecystitis (typically calculous). Antibiotics should be started alongside surgical consultation for cholecystectomy (early laparoscopic cholecystectomy is the definitive treatment in most cases) — antibiotics are an adjunct to, not a substitute for, source control."
+    "Right upper quadrant pain with a positive Murphy's sign and fever, in the absence of jaundice, is consistent with acute cholecystitis (typically calculous). Antibiotics should be started alongside surgical consultation for cholecystectomy (early laparoscopic cholecystectomy is the definitive treatment in most cases): antibiotics are an adjunct to, not a substitute for, source control."
   ],
   "enrichment": {
     "harrison": {
@@ -225,6 +226,11 @@
         }
       ],
       "caption": "Clinical decision and evaluation pathway for acute cholecystitis."
+    },
+    {
+      "id": "CHOLECYSTITIS-acute-cholecystitis-cholangitis-total-management-tokyo-tg18",
+      "title": "Acute Cholecystitis & Cholangitis Total Management (Tokyo TG18)",
+      "page": "/kb/pathways/acute-cholecystitis-cholangitis-total-management-tokyo-tg18.html"
     }
   ],
   "tables": [
@@ -822,6 +828,17 @@
           "label": "No"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "cholecystitis-fig1",
+      "type": "image",
+      "title": "Acute Calculous Cholecystitis Pathogenesis",
+      "src": "v1/kb/media/cholecystitis-fig1.webp",
+      "alt": "Gallbladder cutaway showing neck stone, cystic duct obstruction steps, Murphy sign box, ultrasound inset, complications list.",
+      "caption": "Cutaway gallbladder with impacted stone, inflammation sequence, ultrasound and complication panels. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

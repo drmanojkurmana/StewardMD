@@ -98,7 +98,8 @@ export async function answerCacheKey(sha256hex, env, o) {
   const tier = Number(o.tier) || 0;
   const parts = [ver, q, String(o.depth || "std"), String(o.audience || "any"), String(o.model || "def")]
     .concat(tier ? ["t" + tier] : []).concat(o.kb ? [String(o.kb)] : [])
-    .concat(o.doctor && String(o.doctor).trim() ? ["dr:" + normQ(o.doctor)] : []).join("|");
+    .concat(o.doctor && String(o.doctor).trim() ? ["dr:" + normQ(o.doctor)] : [])
+    .concat(o.proof ? ["p1"] : []).join("|");
   return PREFIX + (await sha256hex(parts));
 }
 

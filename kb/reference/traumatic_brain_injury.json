@@ -1,6 +1,38 @@
 {
   "id": "traumatic_brain_injury",
   "name": "Traumatic brain injury",
+  "hyTerms": [
+    "Glasgow Coma Scale",
+    "prevent secondary brain injury",
+    "hypoxia and hypotension",
+    "cerebral perfusion pressure",
+    "Unequal or fixed dilated pupils",
+    "expanding mass lesion",
+    "impending herniation",
+    "Cushing's response",
+    "hypertension with bradycardia",
+    "raised intracranial pressure",
+    "extradural and subdural haematomas",
+    "concomitant injuries",
+    "extracranial bleeding",
+    "head-of-bed elevation",
+    "hypercarbia",
+    "drop of two or more points",
+    "uncal herniation",
+    "urgent decompression",
+    "New focal neurological deficit",
+    "extracranial haemorrhage",
+    "Non-contrast CT head",
+    "Cervical spine imaging",
+    "Blood glucose and coagulation studies",
+    "Invasive intracranial pressure monitoring",
+    "hypertonic saline or mannitol",
+    "Reverse anticoagulation",
+    "antiseizure prophylaxis",
+    "early post-traumatic seizures",
+    "neurocritical care and trauma team",
+    "multidisciplinary neurorehabilitation"
+  ],
   "aliases": [
     "TBI",
     "head injury",
@@ -56,14 +88,15 @@
     ],
     "references": [
       "ATLS (Advanced Trauma Life Support)",
-      "Harrison's Principles of Internal Medicine, 22e"
+      "Harrison's Principles of Internal Medicine, 22e",
+      "CRASH-3 trial collaborators. Effects of tranexamic acid on death, disability, vascular occlusive events and other morbidities in patients with acute traumatic brain injury (CRASH-3). Lancet 2019;394:1713-1723"
     ],
     "crossLinks": [],
     "management": [
       "Prevent secondary brain injury by maintaining oxygenation and blood pressure, avoiding hypoxia and hypotension",
       "Optimise cerebral perfusion pressure and control raised intracranial pressure with head-of-bed elevation, sedation and analgesia, and osmotherapy using hypertonic saline or mannitol",
       "Obtain urgent non-contrast CT head and refer for neurosurgical evacuation of surgically accessible lesions such as extradural and subdural haematomas",
-      "Reverse anticoagulation, correct coagulopathy and give antiseizure prophylaxis to reduce early post-traumatic seizures",
+      "Reverse anticoagulation, correct coagulopathy and give antiseizure prophylaxis to reduce early post-traumatic seizures, and give tranexamic acid within 3 hours of injury in mild to moderate injury, which reduced head-injury death in CRASH-3",
       "Institute invasive intracranial pressure monitoring in selected severe injuries and manage within a neurocritical care and trauma team",
       "Repeat imaging and reassess if the Glasgow Coma Scale deteriorates or bleeding may progress, watching for pupillary change and the Cushing response",
       "Arrange multidisciplinary neurorehabilitation for surviving patients"
@@ -107,6 +140,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of traumatic brain injury."
+    },
+    {
+      "id": "traumatic_brain_injury-traumatic-brain-injury-tbi-total-management-btf-4th-ed-sibicc-atls-10th-ed-nsi",
+      "title": "Traumatic Brain Injury (TBI) Total Management (BTF 4th Ed / SIBICC / ATLS 10th Ed / NSI)",
+      "page": "/kb/pathways/traumatic-brain-injury-tbi-total-management-btf-4th-ed-sibicc-atls-10th-ed-nsi.html"
     }
   ],
   "tables": [
@@ -467,6 +505,17 @@
           "cite": "c1"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "traumatic-brain-injury-fig1",
+      "type": "image",
+      "title": "Traumatic brain injury",
+      "src": "v1/kb/media/traumatic-brain-injury-fig1.webp",
+      "alt": "Cross section of skull with clots on both sides squeezing brain past midline, CT inset.",
+      "caption": "Coronal head shows epi and subdural blood, shift, contusion, herniation. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

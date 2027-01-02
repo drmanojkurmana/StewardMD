@@ -1,6 +1,7 @@
 {
   "id": "thyroid_orbitopathy",
   "name": "Thyroid eye disease",
+  "hyTerms": ["thyrotropin receptor","orbital fibroblasts","glycosaminoglycans","proptosis","exophthalmos","restrictive myopathy","diplopia","lid lag","eyelid retraction","tendon-sparing muscle enlargement","fusiform muscle enlargement","orbital apex","dysthyroid optic neuropathy","corneal exposure","exposure keratopathy","Graves disease","smoking cessation","relative afferent pupillary defect","dyschromatopsia","exophthalmometry","thyrotropin-receptor antibodies","intravenous glucocorticoids","orbital decompression","orbital radiotherapy","teprotumumab","IGF-1 receptor antibody","selenium","Choroidal folds","disc swelling"],
   "aliases": [
     "Graves ophthalmopathy",
     "TAO",
@@ -61,12 +62,13 @@
     ],
     "references": [
       "Kanski's Clinical Ophthalmology",
-      "Shields' Textbook of Glaucoma"
+      "Shields' Textbook of Glaucoma",
+      "FDA Novel Drug Approvals for 2026: veligrotug for thyroid eye disease, approved Jun 2026"
     ],
     "crossLinks": [],
     "management": [
       "Advise smoking cessation and restore stable euthyroidism, as smoking worsens severity and reduces treatment response",
-      "Treat active moderate-to-severe orbitopathy with immunosuppression, principally intravenous glucocorticoids, with orbital radiotherapy, rituximab or the IGF-1 receptor antibody teprotumumab as further options",
+      "Treat active moderate-to-severe orbitopathy with immunosuppression, principally intravenous glucocorticoids, with orbital radiotherapy, rituximab or the IGF-1 receptor antibody teprotumumab as further options; veligrotug, a second IGF-1 receptor antibody, was FDA approved for thyroid eye disease in Jun 2026",
       "Protect the ocular surface with lubricants and manage diplopia with prisms, considering selenium in mild disease",
       "Grade disease activity and severity and monitor visual acuity, colour vision and pupillary responses to detect dysthyroid optic neuropathy",
       "Treat sight-threatening optic neuropathy urgently with high-dose intravenous glucocorticoids and surgical orbital decompression when needed",
@@ -112,6 +114,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of thyroid eye disease."
+    },
+    {
+      "id": "thyroid_orbitopathy-thyroid-eye-disease-graves-orbitopathy-total-management-eugogo-2021-ata-eta-2022",
+      "title": "Thyroid Eye Disease (Graves Orbitopathy) Total Management (EUGOGO 2021 / ATA-ETA 2022)",
+      "page": "/kb/pathways/thyroid-eye-disease-graves-orbitopathy-total-management-eugogo-2021-ata-eta-2022.html"
     }
   ],
   "tables": [

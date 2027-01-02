@@ -1,6 +1,7 @@
 {
   "id": "common_viral_respiratory_infections_other",
   "name": "Common Viral Respiratory Infections, Other Than COVID-19",
+  "hyTerms": ["bronchiolitis","croup","secondary staphylococcal and streptococcal bacterial superinfection","rhinosinusitis","RSV","Human metapneumovirus","3 Cs","Koplik's spots","herpangina","enterovirus A71","acute flaccid myelitis","enterovirus D68","pharyngoconjunctival fever","Acute bronchitis","RT-PCR","immune senescence","airborne precautions","small-particle aerosol","respiratory failure","EBV tonsillar swelling","avian influenza H5N1/H7N9","MERS-CoV","HSV stomatitis","Rapid antigen detection","Viral culture","Chest radiograph","Pulse oximetry","neuraminidase inhibitor","ribavirin","corticosteroids","nebulised adrenaline","vitamin A","monoclonal antibody prophylaxis"],
   "system": "Respiratory",
   "class": "infective",
   "chapter": 204,
@@ -134,6 +135,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of common viral respiratory infections, other than covid-19."
+    },
+    {
+      "id": "common_viral_respiratory_infections_other-urti-common-cold-total-management-nice-cdc-icmr",
+      "title": "URTI (Common Cold) Total Management (NICE / CDC / ICMR)",
+      "page": "/kb/pathways/urti-common-cold-total-management-nice-cdc-icmr.html"
     }
   ],
   "tables": [
@@ -637,6 +643,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "common-viral-respiratory-infections-other-fig1",
+      "type": "image",
+      "title": "Koplik's Spots",
+      "src": "v1/kb/media/common-viral-respiratory-infections-other-fig1.webp",
+      "alt": "Close-up of buccal mucosa showing small, white spots on an erythematous base, indicative of Koplik's spots.",
+      "caption": "Small white spots on buccal mucosa, characteristic of measles. Image: CDC, CC0/PD, Wikimedia Commons.",
+      "ar": 1.4497
     }
   ]
 }

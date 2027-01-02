@@ -2,7 +2,7 @@
  "module": "sur-burns",
  "subject": "surgery",
  "title": "Burn resuscitation, inhalation injury, escharotomy indications, and topical wound care",
- "minutes": 6,
+ "minutes": 5,
  "refs": [
   "Sabiston Textbook of Surgery 22nd ed",
   "American Burn Association Guidelines"
@@ -45,6 +45,17 @@
       "Requires surgical excision & graft"
      ]
     ]
+   }
+  },
+  {
+   "tx": "The skin block stacks four zones side by side: red **first degree** redness confined to the **epidermis**, a blistered superficial partial burn, a mottled deep partial burn reaching the **dermis**, and a leathery full thickness eschar. Pain and blisters flag shallow injury while pale painless eschar marks deep loss. The lesson uses this depth ladder to predict healing, since shallow burns resurface alone and full thickness wounds need excision with graft cover.",
+   "say": "This skin block shows burn depth from left to right, starting with redness only, then blisters, then a pale mottled base, ending in dark leathery dead skin. Shallower burns hurt and blister while the deepest ones feel nothing because nerves are destroyed. Depth decides healing, with full thickness loss needing surgery and grafting.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/sur-burns-gen1.webp",
+    "alt": "Skin block showing burn zones from surface redness through blisters to full thickness eschar.",
+    "caption": "Burn depth ladder from redness to full thickness eschar, Illustration: StewardMD original.",
+    "ar": 1.3393
    }
   },
   {
@@ -135,6 +146,51 @@
       "Hydrogen cyanide",
       "Inhibits cytochrome c oxidase in complex IV",
       "Hydroxocobalamin intravenous infusion"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Burn classification uses depth. First degree is red epidermis only. Partial thickness blisters and hurts. Full thickness eschar is leathery and numb and needs grafting. Parkland fluid is 4 mL per kilogram per percent for burns over 20 percent. Give half in the first 8 hours. Target adult urine of 0.5 mL per kilogram hourly. Escharotomy is for pressure over 30 mmHg or lost Doppler signals. Inhalation injury needs early intubation. Carbon monoxide needs 100 percent oxygen.",
+   "say": "High-yield for the exam: Burn classification uses depth. First degree is red epidermis only. Partial thickness blisters and hurts. Full thickness eschar is leathery and numb and needs grafting. Parkland fluid is 4 mL per kilogram per percent for burns over 20 percent. Give half in the first 8 hours. Target adult urine of 0.5 mL per kilogram hourly. Escharotomy is for pressure over 30 mmHg or lost Doppler signals. Inhalation injury needs early intubation. Carbon monoxide needs 100 percent oxygen.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "First degree",
+      "Red epidermis, no blister"
+     ],
+     [
+      "Partial",
+      "Blisters and pain"
+     ],
+     [
+      "Full thickness",
+      "Leathery, painless, graft"
+     ],
+     [
+      "Parkland",
+      "4 mL per kg per percent"
+     ],
+     [
+      "Big burn",
+      "Over 20 percent area"
+     ],
+     [
+      "Timing",
+      "Half in first 8 hours"
+     ],
+     [
+      "Urine",
+      "0.5 mL per kg hourly"
+     ],
+     [
+      "Escharotomy",
+      "Pressure over 30 mmHg"
      ]
     ]
    }

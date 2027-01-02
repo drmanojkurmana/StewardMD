@@ -140,7 +140,8 @@
 /* Blanket visible-focus for every interactive control in the module (buttons, [role=button], chips,
    tiles, links, inputs) — a11y requires a visible focus ring on all controls. */
 #thorexRoot button:focus-visible, #thorexRoot [role="button"]:focus-visible, #thorexRoot a:focus-visible,
-#thorexRoot [tabindex]:focus-visible, #thorexRoot input:focus-visible, #thorexRoot select:focus-visible {
+#thorexRoot [tabindex]:not(input:not([type="checkbox"], [type="radio"], [type="range"]), textarea, select, [contenteditable]):focus-visible,
+#thorexRoot input:is([type="checkbox"], [type="radio"], [type="range"]):focus-visible {
   outline: 2px solid var(--tx-primary); outline-offset: 2px; border-radius: 6px;
 }
 

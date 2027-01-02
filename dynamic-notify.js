@@ -25,7 +25,7 @@
   "use strict";
 
   /* ---- pure helpers (exported on a test seam, no DOM) ---- */
-  var K = 420, C = 31;                        // spring stiffness / damping: slightly underdamped, the goo wobbles once
+  var K = 420, C = 38;                        // near-critically damped: no wobble (clinical toasts must not bounce)
   var DT = 1 / 240;                           // fixed physics substep
 
   // Semi-implicit Euler, one substep. Unit mass.
@@ -42,7 +42,7 @@
     return Math.min(6500, Math.max(2600, n * 55));
   }
 
-  // "Title — body" (native-push.js fallback shape), "Title\nbody", or one line (title only).
+  // "Title\nbody" (native-push.js fallback shape), older "Title — body", or one line (title only).
   function splitText(text) {
     var s = String(text == null ? "" : text).trim();
     var nl = s.indexOf("\n");
@@ -207,7 +207,7 @@
       var a = o.accent || ACCENT[o.symbol];
       lead = '<div style="width:38px;height:38px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;' +
         'background:' + a + '26;color:' + a + '"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
-        'stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">' + ICON[o.symbol] + "</svg></div>";
+        'stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"' + (o.symbol === "success" ? ' data-smd-success-draw="1"' : '') + '>' + ICON[o.symbol] + "</svg></div>";
     }
     var t = o.title ? '<div style="font:600 15px/1.3 ' + FONT + ';letter-spacing:-0.01em;color:#fff;overflow:hidden;' +
       'display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2">' + esc(o.title) + "</div>" : "";
@@ -221,12 +221,13 @@
   var REVEAL = "cubic-bezier(.2,.8,.2,1)";
   function revealIn(node, delay) {
     if (still()) { node.style.transition = "opacity 180ms linear"; node.style.opacity = "1"; return; }
-    node.style.transition = "opacity 380ms " + REVEAL + " " + delay + "ms,filter 460ms " + REVEAL + " " + delay + "ms,transform 520ms " + REVEAL + " " + delay + "ms";
-    node.style.opacity = "1"; node.style.filter = "blur(0px)"; node.style.transform = "translateY(0) scale(1)";
+    node.style.transition = "opacity 240ms " + REVEAL + " " + delay + "ms,transform 300ms " + REVEAL + " " + delay + "ms";
+    node.style.opacity = "1"; node.style.transform = "translateY(0) scale(1)";
+    setTimeout(function () { node.style.willChange = ""; }, delay + 340);
   }
   function hiddenStyle(node) {
     node.style.opacity = "0";
-    if (!still()) { node.style.filter = "blur(10px)"; node.style.transform = "translateY(-10px) scale(.94)"; }
+    if (!still()) { node.style.transform = "translateY(-8px) scale(.96)"; }
   }
 
   /* ---- lifecycle ---- */
@@ -272,7 +273,7 @@
         S.px = p.x; S.py = p.y + 2; S.pw = PILL_W * 0.7; S.ph = PILL_H * 0.85;
         S.cx = p.x; S.cy = p.y; S.cw = PILL_W; S.ch = PILL_H;
         keys.forEach(function (k) { V[k] = 0; });
-        V.ch = 900; V.cw = 600;                      // initial kick: it springs out, not eases out
+        V.ch = 420; V.cw = 280;                      // gentle kick, no overshoot wobble
         paint();
       }
       svg.style.transition = "opacity 120ms linear"; svg.style.opacity = "1";
@@ -285,7 +286,7 @@
       layer.style.pointerEvents = "auto";
       layer.setAttribute("aria-label", o.title + (o.message ? ". " + o.message : ""));
       void node.offsetWidth;
-      revealIn(node, S.ch > PILL_H + 4 ? 40 : 110);   // morphing from an open card: reveal sooner
+      revealIn(node, S.ch > PILL_H + 4 ? 30 : 60);   // morphing from an open card: reveal sooner
       live.textContent = ""; live.textContent = o.title + (o.message ? ". " + o.message : "");
       if (opts.haptic) { try { var H = window.SMD_HAPTICS; if (H && H.light) H.light(); } catch (e) {} }
       // Sound (soft, off unless the doctor enabled it in Settings): a bell for pushes, a note for outcomes.
@@ -300,9 +301,9 @@
   function retire(it) {
     clearTimeout(it.timer);
     var n = it.node;
-    n.style.transition = "opacity 140ms linear" + (still() ? "" : ",filter 160ms linear,transform 180ms " + REVEAL);
+    n.style.transition = "opacity 140ms linear" + (still() ? "" : ",transform 160ms " + REVEAL);
     n.style.opacity = "0";
-    if (!still()) { n.style.filter = "blur(8px)"; n.style.transform = "translateY(-6px) scale(.97)"; }
+    if (!still()) { n.style.transform = "translateY(-6px) scale(.98)"; }
     setTimeout(function () { if (n.parentNode) n.parentNode.removeChild(n); }, 220);
   }
 

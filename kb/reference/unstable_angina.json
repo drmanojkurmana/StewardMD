@@ -155,11 +155,6 @@
       "id": "c1",
       "label": "Harrison's Principles of Internal Medicine / ESC and ACC-AHA guidelines",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 244-3",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -395,7 +390,7 @@
           "cite": "c2"
         }
       ],
-      "footnote": "The asterisk footnote text is not shown on the source page."
+      "footnote": "The asterisk footnote text is not shown on the reference page."
     }
   ],
   "flowcharts": [
@@ -528,6 +523,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "unstable-angina-fig1",
+      "type": "image",
+      "title": "Unstable Angina ECG Troponin",
+      "src": "v1/kb/media/unstable-angina-fig1.webp",
+      "alt": "Twelve lead ECG shows anterior ST depression with normal serial troponins and culprit plaque diagram.",
+      "caption": "ECG shows anterior ischaemia with normal troponin and plaque thrombus. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

@@ -1,6 +1,7 @@
 {
   "id": "anti_hu_paraneoplastic_syndrome",
   "name": "Anti-Hu Paraneoplastic Syndrome",
+  "hyTerms": ["HuD, HuC and Hel-N1","RNA-binding proteins","messenger RNA stability","small cell lung carcinoma","neuroblastoma","cytotoxic CD8 T lymphocytes","activated microglia","dorsal root ganglionopathy","sensory ataxia and pseudoathetosis","chronic intestinal pseudo-obstruction","orthostatic hypotension","pupillary abnormalities","brainstem encephalitis","urinary catecholamine metabolites","MIBG imaging","reduced or absent sensory action potentials","lymphocytic pleocytosis","Platinum-based chemotherapy-induced sensory neuronopathy","Vitamin B6 toxicity","interleukin-6-directed antibody","Tocilizumab","Cardiac dysautonomia","bowel perforation"],
   "aliases": [
     "ANNA-1 syndrome",
     "Anti-Hu associated encephalomyelitis",
@@ -72,7 +73,7 @@
       "Start acute immunotherapy without waiting for antibody results once infection is excluded; first line is corticosteroid therapy (intravenous methylprednisolone or oral prednisone-class agents), with intravenous immunoglobulin and plasma exchange as alternative or add-on first-line options.",
       "Set realistic expectations: because the T-cell-mediated neuronal injury is largely irreversible, immunotherapy aims for stabilisation rather than reversal of established deficits.",
       "For non-responders to first-line therapy, consider second-line steroid-sparing/immunosuppressive agents such as rituximab, azathioprine, mycophenolate mofetil, or cyclophosphamide.",
-      "Tocilizumab (an interleukin-6-directed antibody) may be considered for rituximab-refractory disease, per general autoimmune-encephalitis practice rather than this disease's specific reference source.",
+      "Tocilizumab (an interleukin-6-directed antibody) may be considered for rituximab-refractory disease, per general autoimmune-encephalitis practice rather than this disease's specific reference.",
       "Provide symptomatic pain treatment and rehabilitation for neuropathic pain and sensory ataxia from sensory neuronopathy.",
       "Provide supportive and prokinetic management for autonomic failure (orthostatic hypotension, chronic intestinal pseudo-obstruction), with proactive monitoring given the risk of malnutrition and bowel perforation.",
       "Use antiseizure medication for encephalitic seizures and supportive neuropsychiatric care for behavioural or cognitive symptoms.",
@@ -119,6 +120,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of anti-hu paraneoplastic syndrome."
+    },
+    {
+      "id": "anti_hu_paraneoplastic_syndrome-anti-hu-paraneoplastic-syndrome-sensory-neuronopathy-gi-pseudo-obstruction-total-management-pns-care-2021-nccn",
+      "title": "Anti-Hu Paraneoplastic Syndrome (Sensory Neuronopathy & GI Pseudo-Obstruction) Total Management (PNS-Care 2021 / NCCN)",
+      "page": "/kb/pathways/anti-hu-paraneoplastic-syndrome-sensory-neuronopathy-gi-pseudo-obstruction-total-management-pns-care-2021-nccn.html"
     }
   ],
   "tables": [
@@ -166,11 +172,6 @@
       "id": "c1",
       "label": "Neuro-immunology references",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 366-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -640,7 +641,7 @@
           "cite": "c2"
         }
       ],
-      "footnote": "Chapter cross-references in the source are omitted."
+      "footnote": "Chapter cross-references in the reference are omitted."
     }
   ],
   "flowcharts": [

@@ -36,9 +36,40 @@
   // camelCase context object. Accept both so either style fires the rule.
   var CONTEXT_ALIASES = {
     renal_impairment: ["renal_impairment", "renalImpairment"],
+    severe_renal_impairment: ["severe_renal_impairment", "severeRenalImpairment"],
     prolonged_qtc: ["prolonged_qtc", "prolongedQtc", "prolongedQTc"],
-    hyperkalaemia: ["hyperkalaemia", "hyperkalemia", "hyperKalaemia"]
+    hyperkalaemia: ["hyperkalaemia", "hyperkalemia", "hyperKalaemia"],
+    hypokalaemia: ["hypokalaemia", "hypokalemia"],
+    pregnancy: ["pregnancy", "pregnant"],
+    elderly: ["elderly"],
+    paediatric: ["paediatric", "pediatric"],
+    severe_hepatic_impairment: ["severe_hepatic_impairment", "severeHepaticImpairment"]
   };
+
+  // Derive context flags from measured values (dose-gate fields) so callers can
+  // pass { age, egfr, potassium, magnesium, qtcMs, pregnancy, hepatic } and the
+  // context rules actually fire. Thresholds are label-standard cut-offs.
+  function deriveContext(context) {
+    var c = {}, k;
+    if (context) for (k in context) if (Object.prototype.hasOwnProperty.call(context, k)) c[k] = context[k];
+    function num(v) { var n = Number(v); return (v === "" || v == null || !isFinite(n)) ? null : n; }
+    var egfr = num(c.egfr != null ? c.egfr : c.eGFR), age = num(c.age),
+        pot = num(c.potassium != null ? c.potassium : c.k), mag = num(c.magnesium),
+        qtc = num(c.qtcMs != null ? c.qtcMs : c.qtc);
+    if (egfr != null && egfr < 60) c.renal_impairment = true;
+    if (egfr != null && egfr < 30) c.severe_renal_impairment = true;
+    if (pot != null && pot > 5.0) c.hyperkalaemia = true;
+    if ((pot != null && pot < 3.5) || (mag != null && mag < 0.7)) c.hypokalaemia = true;
+    if (qtc != null && qtc >= 470) c.prolonged_qtc = true;
+    if (age != null && age >= 75) c.elderly = true;
+    if (age != null && age < 18) c.paediatric = true;
+    if (c.pregnancy === "yes" || c.pregnancy === true) c.pregnancy = true;
+    if (c.hepatic === "severe") c.severe_hepatic_impairment = true;
+    c._assessed = { age: age != null, egfr: egfr != null, potassium: pot != null,
+      qtc: qtc != null, pregnancy: c.pregnancy === true || c.pregnancy === "no",
+      hepatic: !!c.hepatic };
+    return c;
+  }
 
   function contextFlagOn(context, value) {
     if (!context) return false;
@@ -56,6 +87,16 @@
     injection: 1, inj: 1, vial: 1, vials: 1, ampoule: 1, ampule: 1, amp: 1, infusion: 1, syrup: 1, syp: 1,
     suspension: 1, susp: 1, solution: 1, soln: 1, drops: 1, drop: 1, ointment: 1, oint: 1, cream: 1, gel: 1,
     lotion: 1, sachet: 1, powder: 1, suppository: 1, pessary: 1, inhaler: 1, nebulisation: 1 };
+
+  // "Sacubitril / Valsartan" was read as one unknown drug, so an ACE inhibitor with it raised no alert (2026-12-25). "mg/ml" is not a combination.
+  var COMBO = /\s*\+\s*|\s+\/\s+/;
+  var ALIAS = { "pethidine": "meperidine", "rifampicin": "rifampin", "sodium valproate": "valproic acid", "valproate": "valproic acid", "valproate sodium": "valproic acid", "divalproex": "valproic acid", "divalproex sodium": "valproic acid",
+    "ethinylestradiol": "ethinyl estradiol", "ethinyloestradiol": "ethinyl estradiol", "methylthioninium chloride": "methylene blue", "salbutamol": "albuterol", "frusemide": "furosemide", "lignocaine": "lidocaine",
+    "aciclovir": "acyclovir", "acetaminophen": "paracetamol", "adrenaline": "epinephrine",
+    "norethisterone": "norethindrone", "ciclosporin": "cyclosporine", "amoxycillin": "amoxicillin",
+    "co-trimoxazole": "trimethoprim + sulfamethoxazole", "cotrimoxazole": "trimethoprim + sulfamethoxazole",
+    "glyceryl trinitrate": "nitroglycerin", "gtn": "nitroglycerin", "st. john's wort": "st john's wort",
+    "hypericum": "st john's wort", "sodium valproate": "valproic acid", "glibenclamide": "glyburide", "thyroxine": "levothyroxine", "phenobarbitone": "phenobarbital", "dabigatran etexilate": "dabigatran", "ergotamine tartrate": "ergotamine", "6-mercaptopurine": "mercaptopurine" };
 
   // Reduce ONE active-ingredient token to its bare name: drop parenthetical groups,
   // strength+unit tokens, and standalone formulation words. Mirrors medlist.js's
@@ -81,14 +122,47 @@
     var generic = med.generic.trim().toLowerCase();
     if (!generic) return null;
 
-    var ingredients = generic.split("+").map(normIngredient).filter(Boolean);
+    var ingredients = generic.split(COMBO).map(normIngredient).filter(Boolean);
     if (!ingredients.length) return null;
+    generic = ingredients.join(" + ");
+    // The table is in US names; the app's lists are Indian and British. An alias is used only when the table lacks the name itself.
+    ingredients = ingredients.map(function (x) { return !drugClasses[x] && ALIAS[x] || x; });
+    // Salt stripping IN THE ENGINE (every caller benefits, not just typed entry):
+    // "metoprolol succinate" / "diclofenac sodium" / "warfarin sodium" must match
+    // the base generic. Only strip when the base is a known generic, so true salt
+    // drugs (ferrous sulfate, calcium carbonate, lithium carbonate) stay intact.
+    var SALTS = { hydrochloride:1, dihydrochloride:1, hydrobromide:1, sodium:1, potassium:1,
+      calcium:1, magnesium:1, succinate:1, tartrate:1, fumarate:1, maleate:1, mesylate:1,
+      besylate:1, besilate:1, phosphate:1, sulfate:1, sulphate:1, nitrate:1, acetate:1,
+      valerate:1, dipropionate:1, propionate:1, furoate:1, pamoate:1, oxalate:1, citrate:1,
+      tosylate:1, etexilate:1, hyclate:1, trihydrate:1, monohydrate:1, hemihydrate:1,
+      decanoate:1, enanthate:1, cypionate:1, undecanoate:1, bromide:1, chloride:1,
+      bisulfate:1, bisulphate:1, orotate:1, arginine:1, lysine:1, tromethamine:1, meglumine:1, edisylate:1 };
+    var genericsSet = normalizeMed._generics || {};
+    var saltOriginals = {};
+    ingredients = ingredients.map(function (x) {
+      var words = x.split(" ");
+      while (words.length > 1 && SALTS[words[words.length - 1]]) {
+        words.pop();
+        var base = words.join(" ");
+        // Never strip to an element name: calcium carbonate / potassium
+        // chloride / ferrous sulfate are the drug, not a salt of "calcium".
+        if (["calcium","potassium","sodium","magnesium","iron","ferrous","lithium","zinc"].indexOf(base) !== -1) break;
+        if (drugClasses[base] || genericsSet[base]) {
+          var resolved = ALIAS[base] || base;
+          saltOriginals[resolved] = x; // merge full-name classes too (partial tags)
+          return resolved;
+        }
+      }
+      return x;
+    });
     generic = ingredients.join(" + ");
 
     var classes = [];
     for (var i = 0; i < ingredients.length; i++) {
       var ing = ingredients[i];
-      var ingClasses = drugClasses[ing];
+      var ingClasses = (drugClasses[ing] || []).concat(
+        saltOriginals[ing] ? (drugClasses[saltOriginals[ing]] || []) : []);
       if (Array.isArray(ingClasses)) {
         for (var j = 0; j < ingClasses.length; j++) {
           var c = ingClasses[j];
@@ -104,6 +178,19 @@
       }
     }
 
+    // Route matters: a topical NSAID/steroid or inhaled steroid must not fire
+    // systemic rules at full severity. Ophthalmic beta-blockers keep their tag
+    // (systemic absorption is clinically real).
+    var routeUp = String(med.route || med.form || "").toUpperCase();
+    if (/TOP|CREAM|OINT|GEL|LOTION/.test(routeUp)) {
+      classes = classes.filter(function (c) {
+        return ["nsaid","systemic_corticosteroid","qt_prolonging","qt_known","qt_possible"].indexOf(c) === -1;
+      });
+      if (classes.indexOf("topical_agent") === -1) classes.push("topical_agent");
+    }
+    if (/INH|NEB|INHAL/.test(routeUp)) {
+      classes = classes.filter(function (c) { return c !== "systemic_corticosteroid"; });
+    }
     return {
       generic: generic,
       ingredients: ingredients,
@@ -193,7 +280,12 @@
   };
 
   function checkInteractions(meds, context) {
+    context = deriveContext(context);
     var IR = window.INTERACTION_RULES || {};
+    if (!normalizeMed._generics) {
+      normalizeMed._generics = {};
+      (IR.generics || []).forEach(function (g) { normalizeMed._generics[g] = 1; });
+    }
     var drugClasses = IR.drugClasses || {};
     var rules = IR.rules || [];
     var sourceTitles = buildSourceTitles(IR);
@@ -207,7 +299,11 @@
         datasetVersion: (IR.version || "") + (IR.generated ? " (" + IR.generated + ")" : ""),
         submittedCount: 0, reviewedCount: 0, classifiedCount: 0,
         unclassified: [], unchecked: [], noRuleCoverage: [],
-        datasetAvailable: rules.length > 0, scope: "limited_curated_screen"
+        datasetAvailable: rules.length > 0, scope: "limited_curated_screen",
+        firingRules: rules.length,
+        genericsListed: (IR.coverage && IR.coverage.genericsListed) || (IR.generics || []).length,
+        classifiedGenerics: (IR.coverage && IR.coverage.classifiedGenerics) || null,
+        contextAssessed: context._assessed || {}
       }
     };
 
@@ -263,6 +359,7 @@
           generic: n.generic,
           ingredients: n.ingredients,
           classes: n.classes,
+          strength: n.strength, unit: n.unit, route: n.route,
           products: []
         };
         dedupedNorm.push(seenKeys[key]);
@@ -275,17 +372,66 @@
     result.coverage.classifiedCount = dedupedNorm.length - result.coverage.unclassified.length;
     if (dedupedNorm.length === 0) return result;
 
+    var SEV_RANK = { contraindicated: 5, major: 4, moderate: 3, minor: 2, monitor: 1 };
     function push(rule, indices) {
-      // allDistinct already prevents a product matching itself. Shared ingredients
-      // between distinct products must not hide their other interacting ingredients.
       var finding = makeFinding(rule, dedupedNorm, indices, sourceTitles);
-      var bucket = SEVERITY_BUCKET[rule.severity] || "monitor";
-      if (finding.clinicalGroup) {
-        var pairKey = finding.drugs.slice().sort().join("|");
-        var existing = result[bucket].filter(function (f) { return f.clinicalGroup === finding.clinicalGroup && f.drugs.slice().sort().join("|") === pairKey; })[0];
+      // Context escalation (e.g. colchicine + inhibitor is major, but
+      // contraindicated with renal/hepatic impairment).
+      if (rule.escalateIfContext && rule.escalateIfContext.flags.some(function (f) { return contextFlagOn(context, f); })) {
+        finding.severity = rule.escalateIfContext.severity;
+      }
+      // Route escalation (oral midazolam + strong CYP3A4 inhibitor).
+      if (rule.routeEscalate) {
+        var routes = indices.map(function (i) { return String(dedupedNorm[i].route || "").toLowerCase(); });
+        if (routes.some(function (r) { return rule.routeEscalate.routes.indexOf(r) !== -1; })) {
+          finding.severity = rule.routeEscalate.severity;
+        }
+      }
+      // Dose caps (simvastatin 20 mg with amlodipine etc.): above cap = major,
+      // at/below cap = minor note, dose unknown = keep rule severity + prompt.
+      if (rule.doseCap) {
+        var doseMg = null;
+        indices.forEach(function (i) {
+          var m = dedupedNorm[i];
+          if (m.ingredients.indexOf(rule.doseCap.generic) !== -1 && m.strength != null) {
+            var v = Number(m.strength);
+            if (isFinite(v)) doseMg = String(m.unit || "mg").toLowerCase() === "g" ? v * 1000 : v;
+          }
+        });
+        if (doseMg != null && doseMg > rule.doseCap.maxMg) {
+          finding.severity = "major";
+          finding.effect += " Current dose " + doseMg + " mg exceeds the " + rule.doseCap.maxMg + " mg cap.";
+        } else if (doseMg != null) {
+          finding.severity = "minor";
+          finding.effect += " Current dose " + doseMg + " mg is within the " + rule.doseCap.maxMg + " mg cap.";
+        } else {
+          finding.action += " Confirm the " + rule.doseCap.generic + " dose is at or below " + rule.doseCap.maxMg + " mg daily.";
+        }
+      }
+      var bucket = SEVERITY_BUCKET[finding.severity] || "monitor";
+      // One card per drug pair per mechanism family, across severity buckets:
+      // keep the highest severity, merge rule ids/sources into it.
+      var pairKey = finding.drugs.slice().sort().join("|");
+      var buckets = ["critical","major","moderate","minor","monitor"];
+      for (var b = 0; b < buckets.length; b++) {
+        var existing = result[buckets[b]].filter(function (f) {
+          return f.clinicalGroup && finding.clinicalGroup &&
+                 f.clinicalGroup === finding.clinicalGroup &&
+                 f.drugs.slice().sort().join("|") === pairKey;
+        })[0];
         if (existing) {
-          existing.ruleIds.push(finding.ruleId);
-          finding.sourceUrls.forEach(function (url) { if (existing.sourceUrls.indexOf(url) === -1) existing.sourceUrls.push(url); });
+          if ((SEV_RANK[finding.severity] || 0) > (SEV_RANK[existing.severity] || 0)) {
+            // upgrade in place: move to the higher bucket with the richer text
+            result[buckets[b]].splice(result[buckets[b]].indexOf(existing), 1);
+            finding.ruleIds = existing.ruleIds.concat(finding.ruleIds);
+            existing.sourceUrls.forEach(function (url) { if (finding.sourceUrls.indexOf(url) === -1) finding.sourceUrls.push(url); });
+            result[bucket].push(finding);
+            if (rule.type === "duplicate_generic" || rule.type === "duplicate_class") result.duplicates.push(finding);
+            if (rule.type === "combination") result.combinations.push(finding);
+          } else {
+            existing.ruleIds.push(finding.ruleId);
+            finding.sourceUrls.forEach(function (url) { if (existing.sourceUrls.indexOf(url) === -1) existing.sourceUrls.push(url); });
+          }
           return;
         }
       }
@@ -374,7 +520,7 @@
         drugs: products,
         severity: "moderate",
         mechanism: "The same active ingredient (" + ing + ") is present in more than one of the listed medicines, including a combination product.",
-        effect: "Therapeutic duplication — unintended double dosing of " + ing + " and additive adverse-effect risk.",
+        effect: "Therapeutic duplication: unintended double dosing of " + ing + " and additive adverse-effect risk.",
         action: "Confirm this is intended; consolidate to a single source of " + ing + " at the intended total dose.",
         monitoring: "Reconcile the medication list and remove the duplicate source.",
         source: "",
@@ -385,6 +531,31 @@
       result.duplicates.push(finding);
     });
 
+    // Suppress generic duplicate-class cards already explained by a specific
+    // finding for the same drugs (tramadol+SSRI must not show serotonin +
+    // duplicate-serotonergic + duplicate-QT as three major cards).
+    ["critical","major","moderate","minor","monitor"].forEach(function (b) {
+      result[b] = result[b].filter(function (f) {
+        if (f.ruleType !== "duplicate_class") return true;
+        var key = f.drugs.slice().sort().join("|");
+        var specific = ["critical","major","moderate"].some(function (b2) {
+          return result[b2].some(function (g) {
+            return g !== f && g.ruleType !== "duplicate_class" &&
+                   g.drugs.slice().sort().join("|") === key &&
+                   (g.clinicalGroup === f.clinicalGroup ||
+                    ["qt","serotonin","cns-sedation"].indexOf(f.clinicalGroup) !== -1);
+          });
+        });
+        return !specific;
+      });
+    });
+    result.duplicates = result.duplicates.filter(function (f) {
+      return ["critical","major","moderate","minor","monitor"].some(function (b) { return result[b].indexOf(f) !== -1; });
+    });
+    // Sort each bucket: contraindicated first within critical, then by drug names.
+    ["critical","major","moderate","minor","monitor"].forEach(function (b) {
+      result[b].sort(function (a, c) { return a.drugs.join().localeCompare(c.drugs.join()); });
+    });
     return result;
   }
 

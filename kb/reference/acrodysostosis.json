@@ -1,6 +1,7 @@
 {
   "id": "acrodysostosis",
   "name": "Acrodysostosis",
+  "hyTerms": ["PRKAR1A","PDE4D","cyclic-AMP/protein-kinase-A (PKA) signalling pathway","G-protein-coupled receptors","parathyroid hormone","brachydactyly","cone-shaped epiphyses","short stature","pseudohypoparathyroidism","GNAS","mid-face with a small upturned nose","multiple hormone resistance","intellectual disability","thyrotropin","gonadotropins","Albright hereditary osteodystrophy","Skeletal survey","calcitriol","calcium","levothyroxine","geleophysic and acromicric dysplasia","Trichorhinophalangeal syndrome"],
   "aliases": [
     "acrodysostosis with hormone resistance",
     "ACRDYS1 (PRKAR1A)",
@@ -62,7 +63,7 @@
     ],
     "crossLinks": [],
     "management": [
-      "Treat hormone resistance as it emerges — active vitamin D (calcitriol) and calcium for parathyroid hormone resistance, and levothyroxine for thyrotropin resistance",
+      "Treat hormone resistance as it emerges: active vitamin D (calcitriol) and calcium for parathyroid hormone resistance, and levothyroxine for thyrotropin resistance",
       "Periodic endocrine surveillance of calcium, phosphate, parathyroid hormone and thyroid function",
       "Orthopaedic and hand-surgery assessment for brachydactyly and skeletal deformity",
       "Developmental and educational support, particularly in the PDE4D form associated with intellectual disability",
@@ -108,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of acrodysostosis."
+    },
+    {
+      "id": "acrodysostosis-acrodysostosis-prkar1a-type-1-pde4d-type-2-total-management-international-consensus-espe-endocrine-society",
+      "title": "Acrodysostosis (PRKAR1A Type 1 / PDE4D Type 2) Total Management (International Consensus / ESPE / Endocrine Society)",
+      "page": "/kb/pathways/acrodysostosis-prkar1a-type-1-pde4d-type-2-total-management-international-consensus-espe-endocrine-society.html"
     }
   ],
   "tables": [
@@ -474,6 +480,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "acrodysostosis-fig1",
+      "type": "image",
+      "title": "Acrodysostosis Skeletal Abnormalities",
+      "src": "v1/kb/media/acrodysostosis-fig1.webp",
+      "alt": "Medical illustration of a skull and hand paired with a radiograph showing midface hypoplasia, short metacarpals, severe brachydactyly, and cone shaped epiphyses.",
+      "caption": "Illustration and radiograph demonstrating midface hypoplasia, severe brachydactyly, and cone-shaped epiphyses. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

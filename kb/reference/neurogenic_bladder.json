@@ -1,6 +1,7 @@
 {
   "id": "neurogenic_bladder",
   "name": "Neurogenic bladder",
+  "hyTerms": ["pontine micturition centre","detrusor-sphincter dyssynergia","detrusor overactivity","Upper motor neuron","flaccid bladder","Clean intermittent catheterisation","Video-urodynamics","hydronephrosis","Post-void residual measurement","antimuscarinic agents","intradetrusor botulinum toxin","mirabegron","beta-3 adrenoceptor agonist","augmentation cystoplasty","sacral neuromodulation","Autonomic dysreflexia","cauda equina","spinal cord injury","multiple sclerosis","spina bifida","retention and overflow","upper urinary tracts","alpha-blockers","Urosepsis","rising creatinine"],
   "aliases": [
     "neuropathic bladder",
     "neurogenic lower urinary tract dysfunction",
@@ -110,6 +111,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of neurogenic bladder."
+    },
+    {
+      "id": "neurogenic_bladder-neurogenic-bladder-total-management-aua-sufu-eau",
+      "title": "Neurogenic Bladder Total Management (AUA / SUFU / EAU)",
+      "page": "/kb/pathways/neurogenic-bladder-total-management-aua-sufu-eau.html"
     }
   ],
   "tables": [
@@ -450,6 +456,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "neurogenic-bladder-fig1",
+      "type": "image",
+      "title": "Neurogenic Bladder Urodynamics Diagram",
+      "src": "v1/kb/media/neurogenic-bladder-fig1.webp",
+      "alt": "Spinal lesion level diagram with urodynamic pressure flow traces, EMG, and fluoroscopic reflux inset.",
+      "caption": "Neurogenic bladder lesion levels with urodynamic traces and fluoroscopy. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

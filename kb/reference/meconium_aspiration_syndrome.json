@@ -1,6 +1,7 @@
 {
   "id": "meconium_aspiration_syndrome",
   "name": "Meconium Aspiration Syndrome",
+  "hyTerms": ["meconium-stained amniotic fluid","ball-valve effect","chemical pneumonitis","inactivation of surfactant","ventilation-perfusion mismatch","Persistent pulmonary hypertension of the newborn","right-to-left shunting","barrel-shaped, hyperinflated chest","tachypnoea and recession","patchy or coarse infiltrates","pneumothorax","pneumomediastinum","inhaled nitric oxide","extracorporeal membrane oxygenation","pre- and post-ductal","Echocardiography","post-term infants","fetal distress"],
   "aliases": [
     "MAS",
     "meconium aspiration"
@@ -107,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of meconium aspiration syndrome."
+    },
+    {
+      "id": "meconium_aspiration_syndrome-meconium-aspiration-syndrome-total-management-nrp-8th-ed-nnf-india-iap",
+      "title": "Meconium Aspiration Syndrome Total Management (NRP 8th Ed / NNF India / IAP)",
+      "page": "/kb/pathways/meconium-aspiration-syndrome-total-management-nrp-8th-ed-nnf-india-iap.html"
     }
   ],
   "tables": [
@@ -447,6 +453,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "meconium-aspiration-syndrome-fig1",
+      "type": "image",
+      "title": "Meconium Aspiration Syndrome Pathophysiology",
+      "src": "v1/kb/media/meconium-aspiration-syndrome-fig1.webp",
+      "alt": "Illustration of neonatal lungs in meconium aspiration syndrome showing green meconium obstructing airways, resulting in areas of patchy atelectasis, compensatory ball-valve hyperinflation, and severe chemical pneumonitis.",
+      "caption": "Neonatal lungs showing meconium plugging, patchy atelectasis, ball-valve hyperinflation, and chemical pneumonitis. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

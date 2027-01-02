@@ -101,6 +101,10 @@ choice (Research only when `smd_maik_research` is on). The button is not rendere
 MaiK can also reach these pages by name: "pneumonia" or "open pneumonia" in MaiK gives a card listing the
 pneumonia pages (see [[StewardMD Edge]]). Headless check: `test/run-kb-nav-askmaik-ui.mjs`.
 
+## Disease reader card (2026-11-03)
+
+The reading text sits on one raised white sheet (solid fill, 1px border, contact shadow plus a diffuse shadow, faint top edge). The page behind it, including the header, keeps a soft mint-to-lavender wash. The Library control is an outlined pill. Section chips stay white, with the active chip in soft lavender. Presentation only: search, filters, chips, save, Ask MaiK, red flags, figures and the reader body are unchanged.
+
 ## Disease reader: phone fit and textbook order (2026-10-09, branch kb-reader-mobile-flow)
 
 - **Overflow root cause:** `.dx-mgmt-body` is a grid with an implicit `auto` column and grid items at
@@ -116,6 +120,10 @@ pneumonia pages (see [[StewardMD Edge]]). Headless check: `test/run-kb-nav-askma
   flowchart-dx, foot); kb-v2-loader.js renders each kind into its slot from the one cached bucket and
   hides a slot-only section that comes back empty. A slot without a kind (differential-card Know more)
   still renders everything. Legacy tables/algorithms/diagrams are placed by title/content.
+- **No "Tables PDF" source (owner 2026-11-27):** the internal working source is never named. Its citations were
+  removed from `kb/diseases` and `kb/reference` (929 labels; text mentions reworded to "Harrison Table N" or "Harrison tables")
+  and `kb/dist/v2` rebuilt (`node kb/tools/build-kb-v2.mjs`); `render()` in kb-v2-loader.js also skips any citation
+  label starting "Tables PDF", so a stale bucket cannot show it. Bucket token `kbv24-nopdf`.
 - The reader no longer shows the "Know more" Harrison panel; IDSA/Sanford viewers sit in Management.
 - Tests: `node test/run-kb-reader-mobile-ui.mjs` (390/360, zoom 0.95 and 1, order, homes, chips, dark, ?kbv2=0).
 
@@ -130,3 +138,144 @@ pneumonia pages (see [[StewardMD Edge]]). Headless check: `test/run-kb-nav-askma
 - Related topics: `kbRelatedHTML()` at the end of `kbReaderBodyHTML` (no jump chip). `related()` picks 3 to 6: crossLinks, diseases that list each other in their differentials (parsed from additionalDifferentials and the two mimic lists), one-way differential links, then same system and class. Back from a related page returns to the page you came from (`opts.onBack`, `opts.backLabel`).
 - The Protocols tab search (kb-protocols.js) uses the same spelling normaliser and a typo fallback when nothing matches.
 - Tests: `test/kb-search.test.mjs` (79 query to top-result cases + ranking, related, speed) and `node test/run-kb-search-ui.mjs`.
+
+## Image Library (2026-11-04)
+
+The Library home carries an "Image Library" entry opening the shared central image bank ([[Image Library]], flag `smd_imglib` default ON): every captioned image in the app by system, including the Library figures. Built by `tools/build-image-library.mjs` into `kb/dist/imglib/`.
+
+## iPad (2026-11-04, vault/plans/iPad-Standards.md)
+- All iPad rules live in `ipad-knowledge.css` (scoped `html.smd-tablet` + `min-width: 700px`); module CSS untouched.
+- `#sbrefBody` is a size container (`container: kblib`), so the library grids (disease index 2/3 across, guidelines and
+  protocol rows 2/3 across, iLearn 3 across) follow the column width, not the viewport.
+- Landscape (1,000 px and wider): a disease opened from Syndromes opens beside the library. The library shrinks to a
+  380 px list column (phone layout via the container queries) and `#dxOverlay` / `#dxMgmt` start at 380 px. The open
+  row gets `aria-current` from `kbOpen` (tablet only). Back ("Library") closes the reader.
+- Protocol reader at 1,000 px container width and wider: the section list is a sticky left column.
+- `SMD_KB.open()` with no id now opens the Syndromes tab instead of an empty reader (that empty card was what the
+  `kb-library` screen of `test/run-ipad-layout-ui.mjs` measured).
+
+## Reader header and hero (owner photo, 2026-11-11)
+The disease reader's header now carries the StewardMD Knowledge Base mark (logo + "StewardMD / Knowledge
+Base", `.dx-reader-brand-kb`) in place of "Knowledge Library / Clinical disease reference", so the banner is no
+longer repeated in the hero. Save is an icon-only star (`.dx-reader-star`, aria-label carries the state) in the
+header's right slot (`.dx-reader-topacts`). Ask MaiK sits on the right of the system line
+(`.dx-reader-metarow`) as the MaiK logo only, a white 3D orb with the navy mark (`.dx-reader-askorb`, owner "White one"; not the teal bottom-nav
+tab; aria-label "Ask MaiK about <disease>"). The hero is just the name. The Management page (`openMgmt`) and the library tabs keep
+`kbBannerHTML()`. Code: `reasoning.js` reader render; CSS block at the end of `knowledge-library.css`.
+Guard: `test/run-library-discover-ui.mjs`. The red-flags side bar is gone app-wide (see Decisions 2026-11-11).
+
+## Header variants (2026-11-11, flag `smd_kb_head`, default "d")
+
+Owner marked up the Discover screen: drop the "Knowledge Library" bar title, put the StewardMD Knowledge Base brand
+in the bar, move the search up. Three variants, picked with localStorage `smd_kb_head` (`a` | `b` | `c`; anything else
+keeps today's layout). All three: brand (logo + StewardMD / Knowledge Base) is the bar title on every library tab, the
+old title stays for screen readers, the in-page banner and the "Search the library" label go, the placeholder reads
+"Search 4,770 diseases" (live count).
+- **a, compact:** tabs, then search; the "Find any disease" hero is removed.
+- **b, title + search:** tabs, a 28 px "Find any disease" with the count line, search right under it.
+- **c, search in the bar:** the Discover search field moves into the bar under the brand (iOS large-title search
+  style), tabs and content scroll below; on other tabs the bar has no search.
+Code: `kbHeadApply` in `reasoning.js` (called after Discover renders and after each tab), styles `kb-head.css`.
+Test: `test/run-kb-head-ui.mjs`. Theme unchanged. Owner to pick one; then make it the default and drop the others.
+
+## Your library rows (2026-11-11, owner mock)
+
+`kbPersonalHTML` (reasoning.js): "Your library" / "Saved on this device", then two `<details>` rows (filled bookmark
+for Favourites, history clock for Recently viewed, in `--kl-accent`; label; count; chevron that turns 90 degrees when
+open) split by a hairline. A row opens its list in place. When both lists are empty, one grey rounded card (book icon,
+"Your library is empty", "Diseases you open will appear here.") replaces the two empty hints. Both rows start closed.
+Styles: end of `knowledge-library.css` (`.kbl-*`). Test: `test/run-kb-yourlib-ui.mjs` (light + dark, empty and filled).
+
+**Default "d" (owner's own layout, later the same day; `smd_kb_head` unset = d, `"0"` = the old page, a/b/c still
+selectable):** bar = logo, a thin divider, StewardMD / Knowledge Base, close. Then tabs, a hairline, "Search the
+library" heading + the search field (original placeholder), the Try chips on ONE line that swipes sideways, "Find any
+disease" with the count line, Your library (icon rows), and the whole disease list ("All diseases", refine, 40 at a
+time, Show more) right under it; Image Library and the branch tiles come after the list. `kbHeadApply` moves the nodes
+after each Discover render; search mode still hides everything but the results.
+
+## Pathway viewer on the iPad (2026-12-05)
+`kb/pathways/*.html` pages open full screen in `pathView` (`reasoning.js`). The viewer hands the page its screen size
+through `window.__pwLayout` (`kb/pathways/pathway-fit.js`). On a tablet (either way up) the page fits everything on one
+screen: `solve()` picks the arrangement (`html.pw-wide`, plus `pw-span` or `pw-stack` in portrait), sets the grid columns
+inline and a CSS `zoom` on the control deck's children and the summary card (and Compare's children), re-run on every
+change inside `.widget-container` (MutationObserver, one solve per frame). `data-pw-fit` on `<html>` = "text zoom, tree
+scale". Phones: one column, scrolled. `pw-zoom` = Zoom button. Off switch `smd_pathview_wide = "0"`.
+Gotchas: the app zooms the whole document 1.15x on an iPad, so frame CSS px are bigger on screen (the test multiplies it
+in). `.compare-table-wrap` is a scroll box, so in fit mode Compare's children are `flex:none` or the panel never reports
+overflow. Bump `pathway-fit.js?v=` / `pathway-theme.css?v=` in all 2,280 pages when either changes.
+Test: `node test/run-pathway-view-ui.mjs`.
+
+## Pathway pages: shared runtime in the app bundle (2026-12-06)
+Every `kb/pathways/*.html` repeats the same inline runtime (an 88 KB `<style id="lumi-runtime">`, a 40 KB
+`<script id="lumi-a11y-normalizer">` and five smaller blocks): 333 of 420 MB. `scripts/build-www.sh` runs
+`tools/pathways-share.mjs` on the www copy only: any `<style>`/`<script>` block of 1 KB+ that is byte-identical in 3+
+pages goes to `www/kb/pathways/_shared/<sha1-12>.css|js` (UTF-8 BOM) and the page gets a `<link>`/`<script src>` at the
+same spot. App bundle 420 -> 87 MB on the phone, 80 -> 23 MB compressed. Repo pages stay as authored; new imports are
+shared automatically; the hash in the name busts caches when the runtime changes. Off switch `SMD_PATHWAYS_SHARE=0`.
+Skipped: blocks inside `<!-- -->`, module/JSON scripts, anything with `src`.
+Test: `node test/run-pathways-share-ui.mjs` (60 pages, original vs shared: DOM after scripts, pixel screenshot,
+`__pwLayout`, page errors), plus `WWW=1 node test/run-pathway-view-ui.mjs` on the built bundle.
+
+## FASTUP 3.1 search worker (2026-12-07)
+Typed searches go to `kb-search-worker.js` (flag `smd_fastup_kbworker`, default ON): Library repaints on `smd-kb-results`, universal search awaits `SMD_KB.searchAsync`. The main thread holds only the lite index while searching. Details and numbers: `vault/plans/FASTUP.md` (3.1). Test: `test/run-fastup-kbworker-ui.mjs`.
+
+## Image Library entry steps aside while searching (2026-12-07)
+On a phone with the keyboard up (390x430) the Image Library button pushed the first Discover result below the fold.
+It now hides while a query is typed (`image-library.css`, `.kblib-searching`), like "Your library". Its base rule is
+`#sbrefBody .kblib-imglib{display:flex}` (an ID), so a hide rule must carry `#sbrefBody` too.
+Test harness note: `run-kb-live-search-ui.mjs` on Linux Chrome needs `--hide-scrollbars` (a classic 15 px scrollbar
+breaks the iPad centring check; phones and iPads use overlay scrollbars).
+
+## Disease page tidy: figure cards, picture row, chips, relevance (2026-12-16, branch claude/project-thread-9bfg6j)
+Owner screenshot (Android, AITL page): "Fix UI looks ugly. And Scroll horizontal not working."
+- **Interactive figures** (reasoning.js `kbFigRow`) are cards: play tile, left-aligned title (2 lines max), one line from the
+  registry blurb, chevron. Same `data-act="fig-open"` wiring. Styles at the end of knowledge-library.css.
+- **Figure relevance** (fig-viewer.js `forArticle`): a drug figure needs a named drug, or its class term said 3+ times.
+  "Corticosteroids" said twice in passing on the AITL page linked both steroid figures. `matchText` now returns `named`.
+- **Picture relevance** (image-library.js `related(phrases, max, strict)`, KB reader passes `strict: id`): when the page's
+  last word is a topic ending ("lymphoma", "pneumonia"), parent top-up keys must end in it, a one-word side topic
+  ("diffuse") is dropped, and a picture naming another kind of that head ("Hepatosplenic T-cell lymphoma" on AITL) is left
+  off (`foreignHead`, spelling- and accent-tolerant). Pictures of the page's own full-name topic, or filed under the page's
+  id (`ka`), always stay. Other modules' strips are unchanged. Checked over ~2,600 disease names: wrong-kind pictures drop,
+  pages left with no picture went 464 -> 468.
+- **Sideways scroll**: not reproduced (no device in the session). Likely cause: `.dx-mgmt-body` had `touch-action: pan-y`
+  (reasoning-workspace.css); an engine that intersects touch-action up the tree refuses a sideways pan on the picture row
+  inside it. The reader now sets `pan-x pan-y` on its scroller (overflow-x hidden + `overscroll-behavior-x: none`, so the
+  page itself still cannot move sideways), and `kbStripNav` adds prev/next arrow buttons beside the heading as a sure way
+  through the row. If a swipe still fails on a phone, check the live WebView's computed touch-action on `.igl-strip-row`.
+- **Section chips**: visible pill 34 px inside the 44 px tap area, 13.5 px text.
+
+## Missing-disease project (2027-01-02, branch `kb-missing-diseases-1`)
+
+- Why pages were missing: the library was built from textbook topic lists and was never compared with a disease registry.
+  `kb/manifest` coverage counts only 484 diseases, so the gap was not visible.
+- Compared by name and exact synonym with MONDO (release 2026-12-01, CC BY 4.0, which carries Orphanet, OMIM and ICD
+  links). About 6,300 standalone terms still have no page; this is an upper limit, because some will merge.
+- 42 pages added, all `ai_drafted`. Their `citations` list only references that were opened for that page.
+- 272 more pages added on 2 Jan 2027 (batches two and three), same rules, all `ai_drafted` and not clinician-reviewed.
+- After adding pages, rebuild: `build-kb-enrichment.mjs`, `build-disease-ids.mjs`, `scripts/build-kb-table-index.mjs`,
+  `scripts/build-maik-source-names.mjs`, then bump the KB tokens in kb-loader.js, kb-v2-loader.js and dutypack-core.js.
+- Gotcha: a full `build-kb-v2.mjs` run changes 366 existing entries, because `kb/dist/v2` was edited after its last build
+  (commit b5198a2c, reference wording). Only the new entries were added to the buckets.
+- The two enrichment bundles are 23.0 and 21.7 MB against a 25 MiB limit, about 1,300 more pages of this size.
+  A third part, or on-demand loading, is needed before then.
+- `kb.disease-docs.json` and `kb.disease-vectors.ndjson` (MaiK meaning search) were not rebuilt; they need the embedding service.
+
+## Other names under every disease (2027-01-02)
+
+Each disease shows its other names (synonyms, eponyms, abbreviations) as a quiet subtitle: under the name in the index
+(two lines at most), in search results, recently viewed and related topics, and in full as "Also known as" under the title
+of the disease page. A disease with none has no line at all.
+
+- Source of truth: `kb/other-names.json` (`names` by disease id, plus `none`: reviewed, has no other name). Build and check
+  with `node kb/tools/build-other-names.mjs` (writes `kb/dist/kb.othernames.js`, about 320 KB, loaded by `kb-loader.js`
+  before the enrichment). The script prints disease pages nobody has reviewed yet; they show nothing until someone does.
+- A page's `aliases` are search words. They mix in subtypes, genes, treatments and topic headings, so they are never shown.
+- Rule for a name: it means the same disease. No subtypes, broader groups, genes, organisms, treatments or title repeats.
+- Every stored alias was read page by page against MONDO, HPO and Disease Ontology; common infections and emergencies also
+  against MedlinePlus, CDC and the MSD Manual. No clinician has reviewed the list.
+- The names are searchable on the main thread and in the worker (`kb-search.js` `buildEntry`, worker `init.other`). An alias
+  that starts with the query no longer ranks an entry below its own name.
+- Kill switch: `?kbother=0` or `localStorage smd_kb_other = "0"`. Bump `?v=othN` in `kb-loader.js` and `kbOtherVer` in
+  `dutypack-core.js` together when the names change.
+- Tests: `test/kb-other-names.test.mjs`, `test/run-kb-othernames-ui.mjs` (built bundle).

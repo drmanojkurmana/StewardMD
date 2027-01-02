@@ -1,6 +1,7 @@
 {
   "id": "osteochondroma",
   "name": "Osteochondroma",
+  "hyTerms": ["cartilage-capped bony projection","perichondrial ring of Ranvier","endochondral ossification","corticomedullary continuity","EXT1","EXT2","heparan sulfate biosynthesis","hereditary multiple exostoses","most common benign bone tumour","metaphysis of long bones","pedunculated (stalked)","sessile (broad-based)","popliteal pseudoaneurysm","1.5 to 2 cm","secondary peripheral chondrosarcoma","autosomal dominant","short stature","forearm deformity","Parosteal osteosarcoma","Nora lesion","Genetic counselling"],
   "aliases": [
     "Osteocartilaginous exostosis",
     "Exostosis"
@@ -64,7 +65,7 @@
       "Observation of asymptomatic solitary lesions, which need no active treatment",
       "Marginal surgical excision including the cartilage cap for lesions causing mechanical impingement, deformity, bursa formation or fracture of the stalk",
       "Urgent vascular surgical referral for complications such as popliteal pseudoaneurysm or neurovascular compression",
-      "Surveillance for malignant transformation — growth after skeletal maturity, new pain or a thickened cartilage cap — with excision and orthopaedic oncology referral if secondary chondrosarcoma is suspected",
+      "Surveillance for malignant transformation, growth after skeletal maturity, new pain or a thickened cartilage cap, with excision and orthopaedic oncology referral if secondary chondrosarcoma is suspected",
       "Recognition of hereditary multiple exostoses with correction of forearm and limb deformities and treatment of symptomatic lesions",
       "Genetic counselling and family assessment for hereditary multiple exostoses caused by EXT1 or EXT2 mutations, given its higher malignant risk"
     ]
@@ -107,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of osteochondroma."
+    },
+    {
+      "id": "osteochondroma-osteochondroma-enchondroma-total-management-aaos-msts-esmo-nccn",
+      "title": "Osteochondroma & Enchondroma Total Management (AAOS / MSTS / ESMO / NCCN)",
+      "page": "/kb/pathways/osteochondroma-enchondroma-total-management-aaos-msts-esmo-nccn.html"
     }
   ],
   "tables": [
@@ -477,6 +483,20 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "osteochondroma-fig1",
+      "type": "image",
+      "title": "Pedunculated Osteochondroma on Knee Radiographs",
+      "src": "v1/kb/media/osteochondroma-fig1.webp",
+      "alt": "Three-panel composite of knee imaging showing a bony stalk arising from the medial distal femur.",
+      "caption": "Three-panel composite shows a pedunculated osteochondroma arising from the medial femoral condyle, with the stalk pointing away from the knee joint. The middle and right panels are frontal and lateral radiographs showing cortical and medullary continuity with the host femur, while the left panel is a matching MR slice. No overlying labels or markers are present. Image: Hellerhoff, CC BY-SA 4.0, Wikimedia Commons.",
+      "ar": 2.4793,
+      "licence": "CC BY-SA 4.0",
+      "author": "Hellerhoff",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kartilaginaere_Exostose_medial_am_Femurcondylus_19M_-_MR_PDW_FS_und_Roentgen_in_2_Ebenen_-_001.jpg"
     }
   ]
 }

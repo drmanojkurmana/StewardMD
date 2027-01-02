@@ -1,6 +1,7 @@
 {
   "id": "cor_pulmonale_chronic",
   "name": "Chronic cor pulmonale",
+  "hyTerms": ["pulmonary vascular resistance","Alveolar hypoxia","pulmonary arteriolar vasoconstriction","vascular remodelling","chronic thromboembolism","hypertrophy","dilatation","systemic venous congestion","Right ventricular enlargement","Chronic obstructive pulmonary disease","interstitial lung disease","chronic thromboembolic disease","obesity hypoventilation","sleep-disordered breathing","right heart failure","raised jugular venous pressure","left parasternal heave","tricuspid regurgitant murmur","Echocardiography","long-term oxygen therapy","pulmonary vasodilators","Syncope","preload","Pulmonary function tests","arterial blood gas analysis","CT pulmonary angiography","Right heart catheterisation","pulmonary venous hypertension","Pulmonary arterial hypertension","Constrictive pericarditis","Restrictive cardiomyopathy","pulmonary endarterectomy","non-invasive ventilation","smoking cessation"],
   "aliases": [
     "cor pulmonale",
     "chronic pulmonary heart disease",
@@ -105,6 +106,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of chronic cor pulmonale."
+    },
+    {
+      "id": "cor_pulmonale_chronic-cor-pulmonale-total-management-esc-ers-2022-gold-2025-ats",
+      "title": "Cor Pulmonale Total Management (ESC/ERS 2022 / GOLD 2025 / ATS)",
+      "page": "/kb/pathways/cor-pulmonale-total-management-esc-ers-2022-gold-2025-ats.html"
     }
   ],
   "tables": [
@@ -152,11 +158,6 @@
       "id": "c1",
       "label": "Braunwald's Heart Disease",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 234-7",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [

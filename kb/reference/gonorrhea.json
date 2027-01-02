@@ -1,6 +1,7 @@
 {
   "id": "gonorrhea",
   "name": "Gonorrhea",
+  "hyTerms": ["gram-negative intracellular monococci and diplococci","Nucleic acid amplification tests","Disseminated gonococcal infection","arthritis-dermatitis syndrome","tenosynovitis","polyarthralgias","PorB.1A strains","PorB.1B strains","Lipooligosaccharide (LOS)","sialylation of LOS","IgA1 protease","Opacity-associated protein (Opa)","CEACAM receptors","terminal complement components (C5-C9)","eculizumab","Ceftriaxone is the recommended first-line agent","doxycycline","Azithromycin","Gonococcal meningitis","Gonococcal endocarditis","Ophthalmia neonatorum","corneal ulceration may progress to perforation","Pelvic inflammatory disease","tuboovarian abscess","bartholinitis","epididymitis","2-7 day incubation","retested at 3 months","Total hemolytic complement activity assay","modified Thayer-Martin"],
   "system": "Infectious Diseases",
   "class": "infective",
   "chapter": 161,
@@ -77,11 +78,12 @@
     "references": [
       "Ram S, Rice PA. Gonococcal Infections. In: Harrison's Principles of Internal Medicine, 22nd ed., Chapter 161, pp. 1253-1260.",
       "Holmes KK et al: Disseminated gonococcal infection. Ann Intern Med 74:979, 1971.",
-      "CDC Gonorrhea Treatment Recommendations 2020 and 2021 Sexually Transmitted Infections (STI) Treatment Guidelines."
+      "CDC Gonorrhea Treatment Recommendations 2020 and 2021 Sexually Transmitted Infections (STI) Treatment Guidelines.",
+      "FDA approval of two oral drugs for uncomplicated urogenital gonorrhoea, Dec 2025: zoliflodacin single 3 g dose, and gepotidacin two doses 10 to 12 hours apart for patients with few other options"
     ],
     "crossLinks": [],
     "management": [
-      "Give first-line antimicrobial therapy with intramuscular ceftriaxone for uncomplicated urogenital, rectal or pharyngeal infection",
+      "Give first-line antimicrobial therapy with intramuscular ceftriaxone for uncomplicated urogenital, rectal or pharyngeal infection; for urogenital infection where ceftriaxone cannot be used, the oral agents zoliflodacin (single dose) or gepotidacin (two doses, when other choices are few) were approved in Dec 2025 from age 12",
       "Treat presumptively for co-existing Chlamydia trachomatis where co-infection has not been excluded",
       "Manage disseminated gonococcal infection and complicated disease such as pelvic inflammatory disease, epididymitis and septic arthritis with parenteral ceftriaxone and appropriate inpatient care",
       "Ensure partner notification, testing and treatment, advising abstinence until therapy is completed and symptoms have resolved",
@@ -112,7 +114,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: Give first-line antimicrobial therapy with intramuscular ceftriaxone for uncomplicated urogenital, rectal or pharyngeal infection"
+          "action": "Targeted management: Give first-line antimicrobial therapy with intramuscular ceftriaxone for uncomplicated urogenital, rectal or pharyngeal infection; for urogenital infection where ceftriaxone cannot be used, the oral agents zoliflodacin (single dose) or gepotidacin (two doses, when other choices are few) were approved in Dec 2025 from age 12"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -120,6 +122,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of gonorrhea."
+    },
+    {
+      "id": "gonorrhea-gonorrhoea-uncomplicated-pharyngeal-dgi-amr-total-management-cdc-2021-sti-who-naco-india",
+      "title": "Gonorrhoea (Uncomplicated, Pharyngeal, DGI & AMR) Total Management (CDC 2021 STI / WHO / NACO India)",
+      "page": "/kb/pathways/gonorrhoea-uncomplicated-pharyngeal-dgi-amr-total-management-cdc-2021-sti-who-naco-india.html"
     }
   ],
   "tables": [
@@ -149,7 +156,7 @@
         ],
         [
           "Management Strategy",
-          "Give first-line antimicrobial therapy with intramuscular ceftriaxone for uncomplicated urogenital, rectal or pharyngeal infection",
+          "Give first-line antimicrobial therapy with intramuscular ceftriaxone for uncomplicated urogenital, rectal or pharyngeal infection; for urogenital infection where ceftriaxone cannot be used, the oral agents zoliflodacin (single dose) or gepotidacin (two doses, when other choices are few) were approved in Dec 2025 from age 12",
           "Core treatment modality"
         ],
         [
@@ -403,7 +410,7 @@
       "rowHeader": "Option",
       "columns": [
         "When to use",
-        "Regimen as stated by source"
+        "Regimen as stated by the reference"
       ],
       "rows": [
         {
@@ -678,6 +685,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "gonorrhea-fig1",
+      "type": "image",
+      "title": "Gram stain of N. gonorrhoeae",
+      "src": "v1/kb/media/gonorrhea-fig1.webp",
+      "alt": "Microscopic view of Gram-stained urethral exudate showing Gram-negative diplococci inside and outside neutrophils, indicative of Neisseria gonorrhoeae.",
+      "caption": "Gram-negative diplococci within neutrophils from a urethral exudate. Image: Dr Graham Beards, CC BY-SA 4.0, Wikimedia Commons.",
+      "ar": 1.5434
     }
   ]
 }

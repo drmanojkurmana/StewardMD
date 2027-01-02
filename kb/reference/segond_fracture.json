@@ -1,6 +1,7 @@
 {
   "id": "segond_fracture",
   "name": "Segond fracture",
+  "hyTerms": ["internal rotation and varus loading","anterolateral capsuloligamentous complex","anterior cruciate ligament rupture","pathognomonic of","meniscal injury","reverse Segond","PCL and medial meniscal injury","MRI of the knee","Locked knee","posterolateral corner involvement","arcuate fracture","AP view","Lachman and pivot-shift examination","anterior instability","Tibial plateau fracture","non-operatively","reconstruction in active or unstable patients","avulsion fracture off the lateral margin","protected weight-bearing"],
   "aliases": [
     "lateral capsular avulsion fracture",
     "lateral tibial rim avulsion",
@@ -101,6 +102,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of segond fracture."
+    },
+    {
+      "id": "segond_fracture-segond-fracture-lateral-capsular-all-avulsion-acl-injury-total-management-aaos-2022-aossm",
+      "title": "Segond Fracture (Lateral Capsular / ALL Avulsion & ACL Injury) Total Management (AAOS 2022 / AOSSM)",
+      "page": "/kb/pathways/segond-fracture-lateral-capsular-all-avulsion-acl-injury-total-management-aaos-2022-aossm.html"
     }
   ],
   "tables": [
@@ -432,6 +438,20 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "segond-fracture-fig1",
+      "type": "image",
+      "title": "Segond fracture of the proximal tibia",
+      "src": "v1/kb/media/segond-fracture-fig1.webp",
+      "alt": "Frontal knee X-ray with a small bone fragment avulsed off the outer edge of the upper tibia, circled in red.",
+      "caption": "Frontal knee radiograph showing a small avulsion fragment off the lateral margin of the proximal tibia just below the joint line, marked by a red oval.",
+      "ar": 0.9265,
+      "licence": "Public domain",
+      "author": "Ellisbjohns",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:SegondFracture.JPG"
     }
   ]
 }

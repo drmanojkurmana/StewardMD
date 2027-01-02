@@ -1,6 +1,7 @@
 {
   "id": "pulmonary_hypertension",
   "name": "Pulmonary Hypertension",
+  "hyTerms": ["apoptosis resistance","plexogenic remodelling","in-situ thrombosis","pulmonary vascular resistance","right ventricular-pulmonary arterial uncoupling","BMPR2","TBX4","SOX17","EIF2AK4","pulmonary veno-occlusive disease","right heart catheterisation","chronic thromboembolic PH","agitated-saline (bubble) study","notched continuous-wave Doppler waveform","precapillary PH","isolated postcapillary PH","combined pre-/postcapillary PH","PVR >2.0 Wood units","diffusing capacity for carbon monoxide","NT-proBNP","Vasoreactivity testing","fall in mPAP by >=10 mmHg","surgical pulmonary endarterectomy","ventilation-perfusion (V/Q) scanning","Syncope or presyncope","right ventricular failure","6-minute walk distance","peak VO2 <15 mL/kg/min","Eisenmenger's syndrome","portopulmonary hypertension","endothelin receptor antagonists","phosphodiesterase-5 inhibitors","guanylate cyclase stimulators","prostacyclin pathway agents","balloon pulmonary angioplasty","riociguat"],
   "system": "Cardiology / Pulmonary",
   "class": "non_infective",
   "chapter": 294,
@@ -87,7 +88,8 @@
     ],
     "severityClassification": "World Symposium on Pulmonary Hypertension (WSPH) clinical classification (revised 2018) into 5 groups: Group 1 - pulmonary arterial hypertension (PAH: idiopathic, heritable, drug/toxin-associated, or associated with connective tissue disease, HIV, portal hypertension, congenital heart disease, schistosomiasis; plus PVOD/PCH and persistent PH of the newborn); Group 2 - PH associated with left heart disease (HFpEF, HFrEF, valvular, congenital/acquired postcapillary); Group 3 - PH associated with lung disease and/or hypoxia (obstructive, restrictive, mixed, hypoventilation, high-altitude hypoxia, developmental); Group 4 - PH associated with pulmonary artery obstruction (CTEPH and other obstructions); Group 5 - PH with unclear/multifactorial mechanisms (haematological, systemic, metabolic, chronic renal failure +/- haemodialysis, pulmonary tumour thrombotic microangiopathy, fibrosing mediastinitis). Hemodynamic categorisation by RHC: precapillary, isolated postcapillary, and combined pre-/postcapillary PH. (Table 294-1, p.2191)",
     "references": [
-      "Harrison 22e p.2185"
+      "Harrison 22e p.2185",
+      "FDA approval of sotatercept for adults with PAH, Mar 26 2024 (STELLAR, added to background therapy)"
     ],
     "crossLinks": [
       "heart_failure",
@@ -98,7 +100,7 @@
     ],
     "management": [
       "Classify by WHO group at a specialist centre, since treatment is group-specific and targeted PAH drugs can be harmful in left heart and lung disease",
-      "For Group 1 pulmonary arterial hypertension, use targeted therapy with endothelin receptor antagonists, phosphodiesterase-5 inhibitors or guanylate cyclase stimulators and prostacyclin pathway agents, reserving calcium channel blockers for vasoreactive responders",
+      "For Group 1 pulmonary arterial hypertension, use targeted therapy with endothelin receptor antagonists, phosphodiesterase-5 inhibitors or guanylate cyclase stimulators and prostacyclin pathway agents, reserving calcium channel blockers for vasoreactive responders, adding the activin signalling inhibitor sotatercept in adults not at goal on background therapy",
       "For Group 2, optimise the underlying left heart disease rather than giving PAH-specific drugs",
       "For Group 3, treat the underlying lung disease and hypoxaemia with long-term oxygen and address sleep-disordered breathing",
       "For Group 4 chronic thromboembolic disease, provide lifelong anticoagulation with pulmonary endarterectomy, balloon pulmonary angioplasty or riociguat",
@@ -137,6 +139,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of pulmonary hypertension."
+    },
+    {
+      "id": "pulmonary_hypertension-pulmonary-hypertension-total-management-esc-ers-2022-wsph-2024-csi",
+      "title": "Pulmonary Hypertension Total Management (ESC/ERS 2022 / WSPH 2024 / CSI)",
+      "page": "/kb/pathways/pulmonary-hypertension-total-management-esc-ers-2022-wsph-2024-csi.html"
     }
   ],
   "tables": [
@@ -190,11 +197,6 @@
       "label": "Rev Esp Cardiol 2023, 2022 ESC/ERS hemodynamic definitions",
       "kind": "web",
       "url": "https://www.revespcardiol.org/en-impact-of-the-revised-hemodynamic-defini-articulo-S1885585723000142"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 234-7",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -692,10 +694,10 @@
     {
       "id": "pulmonary-hypertension-fig1",
       "type": "image",
-      "title": "PAH Arteriolar Remodeling",
+      "title": "Plexiform Lesion in Lung",
       "src": "v1/kb/media/pulmonary-hypertension-fig1.webp",
-      "alt": "Diagram comparing a normal pulmonary arteriole to one with pulmonary arterial hypertension, showing thickened walls, narrowed lumen, and plexiform lesions.",
-      "caption": "Pathological remodeling of pulmonary arterioles in pulmonary arterial hypertension. Image: Yale Rosen from USA, CC BY-SA 2.0, Wikimedia Commons.",
+      "alt": "Lung histology with EVG stain shows a pulmonary arteriole with severe intimal proliferation, medial hypertrophy, and a plexiform lesion. Alveolar spaces contain hemosiderin-laden macrophages.",
+      "caption": "Lung histology shows plexiform lesion, intimal proliferation, medial hypertrophy in pulmonary hypertension. Image: Yale Rosen from USA, CC BY-SA 2.0, Wikimedia Commons.",
       "ar": 1.5094
     }
   ]

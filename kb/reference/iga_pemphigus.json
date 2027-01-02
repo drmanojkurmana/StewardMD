@@ -1,6 +1,7 @@
 {
   "id": "iga_pemphigus",
   "name": "IgA pemphigus",
+  "hyTerms": ["IgA autoantibodies","subcorneal pustular dermatosis type","intraepidermal neutrophilic type","neutrophils","sterile pustules","acantholysis","dapsone","IgA intercellular antibodies","autoimmune blistering disease","flaccid vesicles","annular or herpetiform patterns","central crusting","subcorneal pustular dermatosis (SPD) type","intraepidermal neutrophilic (IEN) type","Direct immunofluorescence","intercellular IgA deposition","monoclonal gammopathy","inflammatory bowel disease","pustular psoriasis","Indirect immunofluorescence","anti-desmocollin-1","Serum protein electrophoresis","Subcorneal pustular dermatosis (Sneddon-Wilkinson)","Pemphigus foliaceus","Dermatitis herpetiformis","linear IgA bullous dermatosis","Acute generalised exanthematous pustulosis","Bullous impetigo","acitretin","colchicine","sulfapyridine","G6PD deficiency","haemolysis","methaemoglobinaemia"],
   "aliases": [
     "intraepidermal IgA pustulosis",
     "subcorneal pustular dermatosis-type IgA pemphigus",
@@ -107,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of iga pemphigus."
+    },
+    {
+      "id": "iga_pemphigus-iga-pemphigus-total-management-eadv-aad-rare-bullous-consensus",
+      "title": "IgA Pemphigus Total Management (EADV / AAD / Rare Bullous Consensus)",
+      "page": "/kb/pathways/iga-pemphigus-total-management-eadv-aad-rare-bullous-consensus.html"
     }
   ],
   "tables": [
@@ -154,11 +160,6 @@
       "id": "c1",
       "label": "Rook's Textbook of Dermatology / Fitzpatrick's Dermatology",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 54-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -649,6 +650,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "iga-pemphigus-fig1",
+      "type": "image",
+      "title": "IgA Pemphigus Clinical Pathology",
+      "src": "v1/kb/media/iga-pemphigus-fig1.webp",
+      "alt": "Illustration of trunk with annular pustular plaques and hypopyon flaccid blisters alongside histology of a subcorneal pustule and direct immunofluorescence demonstrating intercellular IgA.",
+      "caption": "Diagram, histology, and immunofluorescence showing pustular plaques, hypopyon blisters, and intercellular IgA. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

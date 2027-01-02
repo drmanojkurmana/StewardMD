@@ -3,7 +3,7 @@
  "module": "ahs-anorectal",
  "subject": "adult-health-surgery",
  "title": "Anorectal disorders: fissure, haemorrhoids, abscess and fistula",
- "minutes": 7,
+ "minutes": 8,
  "steps": [
   {
    "tx": "Anal **fissure** is a tear in the anoderm, most often posterior midline. Classic features are sharp pain on defecation, bright red blood on paper and constipation with hard stools. Chronic fissure is usually present beyond six weeks. Painful spasm of the **internal anal sphincter** reduces blood flow to the ulcer, so it fails to heal. First-line care is fibre, fluid and stool softeners, with sitz baths and avoidance of straining.",
@@ -108,6 +108,17 @@
    }
   },
   {
+   "tx": "The endoscopic view shows two swollen purple **vascular cushions** bulging above the dentate line of the anal canal. These are **internal haemorrhoids**, which classically cause painless bright red bleeding on straining. The lesson grades them by prolapse and treats persistent grade two disease with **rubber band ligation**, which makes the cushion slough while fibre and fluid remain the base of care.",
+   "say": "The camera looks at the anal canal where two purple cushions bulge above the dentate line. These swollen vascular cushions are internal haemorrhoids, and their typical symptom is painless bright red bleeding. The lesson grades internal piles by how they prolapse and reduce. Disease that persists despite fibre and fluid is treated with rubber band ligation, which fixes the mucosa as the banded tissue sloughs.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/ahs-anorectal-gen1.webp",
+    "alt": "The endoscopic view shows two swollen purple cushions bulging above the dentate line of the anal canal.",
+    "caption": "Swollen anal cushions above the dentate line seen on endoscopy, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Bleeding from the back passage is not always haemorrhoidal. Adults in middle age or later, or anyone with **iron deficiency anaemia**, should be presumed to have colonic bleeding until shown otherwise. Low haemoglobin, small red cells and low **ferritin** point to chronic blood loss. **Colonoscopy** surveys the entire colon for neoplasia, a major cause. Visible haemorrhoids cannot account for the anaemia.",
    "say": "Bleeding from the back passage is not always haemorrhoidal. Adults in middle age or later, or anyone with iron deficiency anaemia, should be presumed to have colonic bleeding until shown otherwise. Low haemoglobin, small red cells and low ferritin point to chronic blood loss. Colonoscopy surveys the entire colon for neoplasia, which is a major cause. Visible haemorrhoids cannot account for the anaemia.",
    "vis": {
@@ -145,6 +156,51 @@
    "tx": "Exam synthesis: a **posterior midline fissure** usually responds to conservative care such as stool softeners, bulk and topical agents, so start there. An **anorectal abscess** needs drainage. **Grade II haemorrhoids** are typically treated with band ligation. **Iron deficiency** in this setting warrants colonoscopy. A **Crohn fistula** requires MRI mapping to define its course. If pain blocks examination, plan an examination under anaesthesia.",
    "say": "For exams, remember this quick summary. A posterior midline fissure usually responds to conservative care such as stool softeners, bulk and topical agents, so start there. An anorectal abscess needs drainage. Grade two haemorrhoids are typically treated with band ligation. Iron deficiency in this setting warrants colonoscopy. A Crohn fistula requires MRI mapping to define its course. If pain blocks examination, plan an examination under anaesthesia.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Anal fissure is usually posterior midline, with pain and bright blood, kept open by internal sphincter spasm. Start with fibre, fluid, and softeners. An anorectal abscess needs drainage, not antibiotics alone. Internal haemorrhoids are graded by prolapse, and persistent grade II disease is banded. Iron deficiency with rectal bleeding needs colonoscopy, because piles do not explain anaemia. Map a Crohn fistula with pelvic MRI, and control active disease medically before surgery.",
+   "say": "High-yield for the exam: Anal fissure is usually posterior midline, with pain and bright blood, kept open by internal sphincter spasm. Start with fibre, fluid, and softeners. An anorectal abscess needs drainage, not antibiotics alone. Internal haemorrhoids are graded by prolapse, and persistent grade II disease is banded. Iron deficiency with rectal bleeding needs colonoscopy, because piles do not explain anaemia. Map a Crohn fistula with pelvic MRI, and control active disease medically before surgery.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Fissure site",
+      "Posterior midline anoderm tear"
+     ],
+     [
+      "Why chronic",
+      "Internal sphincter spasm cuts blood flow"
+     ],
+     [
+      "First fissure care",
+      "Fibre, fluid, and softeners"
+     ],
+     [
+      "Abscess",
+      "Incision and drainage, not antibiotics alone"
+     ],
+     [
+      "Grade II piles",
+      "Prolapse that reduces itself"
+     ],
+     [
+      "Band ligation",
+      "For persistent grade II disease"
+     ],
+     [
+      "Low ferritin",
+      "Colonoscopy, not blame the piles"
+     ],
+     [
+      "Crohn tract",
+      "MRI fistula protocol before surgery"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [],

@@ -3,7 +3,7 @@
  "module": "mic-clostridia-anaerobes",
  "subject": "microbiology",
  "title": "Clostridia, non-sporing anaerobes and actinomycetes",
- "minutes": 5,
+ "minutes": 6,
  "steps": [
   {
    "tx": "Clostridia are **Gram-positive, spore-forming, obligate anaerobes**. Most are motile, but **Clostridium perfringens** and one tetanus type are non-motile. The big exam toxin-producers are C. perfringens, C. tetani, and C. botulinum. Learn each organism by its disease and its toxin, because the same toxin family can act in opposite ways.",
@@ -65,6 +65,17 @@
    }
   },
   {
+   "tx": "The micrograph shows purple **Gram positive** rods with round **terminal spores** giving the classic drumstick shape of Clostridium tetani, an obligate anaerobe. The inset traces retrograde axonal transport to the cord, where **tetanospasmin** cleaves SNARE protein and blocks inhibitory **glycine** and GABA release onto motor neurons, producing spastic paralysis rather than the flaccid weakness of botulism.",
+   "say": "This image pairs the organism with its mechanism. The purple rods carry round terminal spores like drumsticks, marking Clostridium tetani, an obligate anaerobe. The inset follows the toxin travelling back along the axon to spinal interneurons, where it stops inhibitory glycine and GABA release, leaving motor neurons overactive with spastic paralysis, the opposite of the flaccid weakness seen in botulism.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/mic-clostridia-anaerobes-gen1.webp",
+    "alt": "Microscope view shows purple rods with round terminal drumstick spores beside a spinal cord inset of toxin blocking inhibitory transmitter release.",
+    "caption": "Purple rods with terminal drumstick spores and an inset showing toxin blockade of inhibitory transmitter release causing spastic paralysis, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "**Botulism** causes symmetric descending flaccid paralysis, starting with diplopia, dysarthria and dysphagia. **Infant botulism** gives floppiness and constipation, and honey is the classic food link. The toxin is produced inside the organism and released on death and autolysis, and it is heat labile. Bacteroides fragilis is a frequent anaerobe whose LPS is much less potent than endotoxin, so shock is unusual.",
    "say": "Botulism causes symmetric descending flaccid paralysis, starting with diplopia, dysarthria and dysphagia. Infant botulism gives floppiness and constipation, and honey is the classic food link. The toxin is heat labile, though spores are very heat resistant. Bacteroides fragilis is a common anaerobe whose lipopolysaccharide is much less potent than endotoxin, so shock is unusual.",
    "vis": null
@@ -112,6 +123,51 @@
     "alt": "Composite image showing macroscopic yellow sulphur granules in pus, microscopic view of branching bacterial filaments, and a comparison with fungal hyphae in eumycotic mycetoma.",
     "caption": "Actinomyces: Sulphur granules with branching filaments, distinguishing bacterial from fungal mycetoma",
     "ar": 1.8349
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Clostridia are Gram positive spore forming obligate anaerobes. Perfringens is non motile, and alpha toxin lecithinase causes gas gangrene. Tetani shows drumstick spores. Tetanospasmin blocks glycine and GABA, so paralysis is spastic. Botulinum toxin blocks acetylcholine, so paralysis is flaccid, and honey is tied to infant disease. Actinomyces is an anaerobic mouth bacterium with sulphur granules, treated with penicillin. Nocardia is aerobic and modified acid fast, treated with cotrimoxazole.",
+   "say": "High-yield for the exam: Clostridia are Gram positive spore forming obligate anaerobes. Perfringens is non motile, and alpha toxin lecithinase causes gas gangrene. Tetani shows drumstick spores. Tetanospasmin blocks glycine and GABA, so paralysis is spastic. Botulinum toxin blocks acetylcholine, so paralysis is flaccid, and honey is tied to infant disease. Actinomyces is an anaerobic mouth bacterium with sulphur granules, treated with penicillin. Nocardia is aerobic and modified acid fast, treated with cotrimoxazole.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Group traits",
+      "Gram positive spore forming anaerobes"
+     ],
+     [
+      "Perfringens motility",
+      "Non motile, unlike most clostridia"
+     ],
+     [
+      "Gas gangrene toxin",
+      "Alpha toxin lecithinase"
+     ],
+     [
+      "Tetanus shape",
+      "Terminal drumstick spores"
+     ],
+     [
+      "Tetanus action",
+      "Blocks glycine and GABA"
+     ],
+     [
+      "Botulism action",
+      "Blocks acetylcholine release"
+     ],
+     [
+      "Actinomyces clue",
+      "Sulphur granules, give penicillin"
+     ],
+     [
+      "Nocardia contrast",
+      "Aerobic, modified acid fast"
+     ]
+    ]
    }
   }
  ],

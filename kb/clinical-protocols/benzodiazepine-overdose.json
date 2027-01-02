@@ -1,0 +1,113 @@
+{
+ "id": "benzodiazepine-overdose",
+ "title": "Benzodiazepine overdose",
+ "subject": "toxicology",
+ "population": "Adults and children",
+ "basis": "international",
+ "aliases": [
+  "benzodiazepine poisoning",
+  "BZD overdose",
+  "Sedative-hypnotic overdose"
+ ],
+ "summary": "Isolated oral benzodiazepine overdose is rarely fatal if the airway is protected, manage primarily with supportive care (ABCDE, oxygen, airway positioning/intubation if apnoeic, and IV fluids), ALWAYS screen for lethal co-ingestants (opioids, alcohol, paracetamol, TCAs), and AVOID routine Flumazenil because it precipitates refractory seizures and arrhythmias in chronic users or mixed overdoses.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "CNS depression: slurred speech, ataxia, drowsiness, lethargy, stupor, hyporeflexia, and normal or slightly constricted (mid-size) pupils.",
+    "Isolated oral BZD overdose rarely causes deep coma or severe respiratory arrest, if the patient has pinpoint pupils, severe apnoea (<8/min), hypotension, or widened QRS (>100 ms), suspect CO-INGESTION (opioids, alcohol, TCAs, barbiturates, or Z-drugs).",
+    "Elderly patients, children, IV bolus administration, or co-ingestion with opioids/alcohol carry high risk of respiratory depression and aspiration."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Assess ABCDE immediately: protect airway (recovery position, chin-lift/jaw-thrust, suction, early endotracheal intubation if GCS <=8 or unable to protect airway/hypoventilating) and give supplemental O2.",
+    "Check bedside capillary blood glucose STAT (exclude hypoglycaemia) and perform a 12-lead ECG (check QRS >100 ms and QTc for TCA/antipsychotic co-ingestion).",
+    "If respiratory depression or miosis is present, give IV/IN Naloxone empirically for possible opioid co-ingestion.",
+    "Do NOT give routine Flumazenil in unknown or mixed adult overdoses or in chronic BZD users."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Capillary blood glucose, pulse oximetry + end-tidal CO2 / VBG (detect hypercapnic respiratory acidosis).",
+    "12-lead ECG (screen for QRS/QTc prolongation from co-ingested TCAs/drugs).",
+    "Serum Paracetamol (acetaminophen) level (mandatory in all intentional self-harm overdoses!), serum ethanol, electrolytes, RFT, and urine beta-hCG in females of reproductive age."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Mainstay: Supportive airway and ventilatory care + continuous pulse oximetry/cardiac monitoring until alert and walking safely (usually 6 to 24 hours depending on half-life).",
+    "GI decontamination: Activated charcoal (1 g/kg, max 50 g PO) is generally NOT recommended in isolated BZD overdose (risk of aspiration outweighs minimal benefit) UNLESS early (<1 h) life-threatening co-ingestant with a protected airway.",
+    "Flumazenil (competitive GABA-A antagonist): STRICTLY RESERVED for iatrogenic procedural oversedation OR confirmed accidental isolated BZD ingestion in a BZD-naive child with normal ECG and NO seizure history/co-ingestant. Watch for resedation after 45 to 60 min (flumazenil half-life is shorter than most BZDs)."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "ICU/HDU admission for respiratory depression, hypercapnia, airway compromise/intubation, persistent GCS <12, or toxic co-ingestants.",
+    "Mandatory psychiatry/self-harm risk assessment before discharge in ALL intentional overdoses."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Giving Flumazenil routinely in an adult intentional overdose, can trigger fatal status epilepticus or ventricular arrhythmias if chronic BZD user or co-ingested TCA/bupropion/tramadol.",
+    "Failing to check serum paracetamol and ECG in an intentional overdose.",
+    "Discharging a patient early after flumazenil reversal without 2+ hours observation (resedation and apnoea recur as flumazenil wears off)."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Empiric opioid reversal (if respiratory depression/miosis)",
+   "dose": "Naloxone 0.4 to 2 mg IV/IM/IN (start 0.04 to 0.4 mg IV in opioid-dependent patients), repeat q2 to 3min PRN."
+  },
+  {
+   "name": "Flumazenil (RESTRICTED, ONLY iatrogenic oversedation or confirmed isolated naive paediatric ingestion; NEVER if chronic BZD use, epilepsy, or TCA/mixed overdose!)",
+   "dose": "Adults 0.2 mg IV over 30 sec, repeat 0.3 mg then 0.5 mg q1min up to max 3 mg; monitor >=2 h for resedation."
+  },
+  {
+   "name": "Hypotension",
+   "dose": "0.9% NaCl 500 to 1000 mL IV bolus."
+  },
+  {
+   "name": "Child dose",
+   "dose": "Supportive airway care; Flumazenil (ONLY confirmed isolated accidental naive BZD ingestion with normal ECG) 0.01 mg/kg IV (max 0.2 mg/dose) over 15 to 30 sec, repeat q1min up to 0.05 mg/kg (max 1 mg)."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Prolonged sedation with active renal metabolites (e.g., midazolam/diazepam); supportive care."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "Supportive airway/oxygenation to prevent maternal/fetal hypoxia; avoid flumazenil unless life-threatening iatrogenic oversedation."
+  }
+ ],
+ "sources": [
+  {
+   "org": "McGraw Hill",
+   "title": "Goldfrank's Toxicologic Emergencies, 11th edition",
+   "year": 2019,
+   "url": "https://accessemergencymedicine.mhmedical.com/book.aspx?bookID=2569"
+  },
+  {
+   "org": "Wolters Kluwer",
+   "title": "The Washington Manual of Critical Care, 4th edition",
+   "year": 2024,
+   "url": "https://shop.lww.com/The-Washington-Manual-of-Critical-Care/p/9781975215453"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

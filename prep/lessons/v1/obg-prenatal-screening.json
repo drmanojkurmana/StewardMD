@@ -3,7 +3,7 @@
  "module": "obg-prenatal-screening",
  "subject": "obstetrics-gynaecology",
  "title": "Prenatal screening and diagnosis",
- "minutes": 7,
+ "minutes": 8,
  "steps": [
   {
    "tx": "**Screening** identifies pregnancies at higher risk of a condition; it does not give a diagnosis. **Diagnostic tests** such as amniocentesis, chorionic villus sampling and cordocentesis give a definite karyotype or genetic result but carry a small risk of fetal loss. A positive screen is therefore followed by a diagnostic test. Women aged 35 or older are a standard group offered screening.",
@@ -37,6 +37,17 @@
       "MSAFP, uE3, hCG, inhibin A"
      ]
     ]
+   }
+  },
+  {
+   "tx": "The first trimester ultrasound shows calipers marking the **nuchal translucency** fluid space behind the fetal neck. A dotted line measures the **crown rump length** to confirm dating, and the **nasal bone** is also labelled. Together with maternal serum markers, increased translucency helps screen for **Down syndrome** and directs further testing.",
+   "say": "This ultrasound shows first trimester screening measurements. Calipers mark the nuchal translucency, the thin fluid space behind the fetal neck, while a dotted line measures crown rump length for accurate dating. The nasal bone is visible nearby. Combined with serum PAPP A and beta hCG, nuchal translucency screens for Down syndrome, and a positive screen leads on to diagnostic testing.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/obg-prenatal-screening-gen1.webp",
+    "alt": "First trimester ultrasound marks nuchal translucency calipers, crown rump length and the nasal bone.",
+    "caption": "Ultrasound showing first trimester nuchal translucency screening markers, Illustration: StewardMD original.",
+    "ar": 1.3393
    }
   },
   {
@@ -82,6 +93,47 @@
    "tx": "Women with a previous pregnancy affected by **trisomy 21** are considered high risk, so they should be offered a **diagnostic test** such as amniocentesis rather than a **screening test**. **Nuchal translucency** is measured in the first trimester, when the crown rump length falls within the recommended range, and measurement must follow set standards. Most screening markers produce a **false positive** result in a minority of pregnancies, so counselling should clarify what a positive result does and does not mean.",
    "say": "Women with a previous pregnancy affected by trisomy 21 are considered high risk, so they should be offered a diagnostic test, such as amniocentesis, rather than a screening test. Nuchal translucency is measured in the first trimester, when the crown rump length falls within the recommended range, and measurement must follow set standards. Most screening markers give a false positive result in a minority of pregnancies, so counselling should clarify what a positive result does and does not mean.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Screening identifies higher risk and never diagnoses. First trimester screening at 11 to 14 weeks combines nuchal translucency with PAPP-A and beta hCG. Nuchal translucency above 3 millimetres is significant. NIPT uses cell free fetal DNA from 10 weeks but positives need amniocentesis or CVS confirmation. The anomaly scan is at 18 to 20 weeks.",
+   "say": "Screening identifies higher risk and never diagnoses. First trimester screening at 11 to 14 weeks combines nuchal translucency with PAPP-A and beta hCG. Nuchal translucency above 3 millimetres is significant. NIPT uses cell free fetal DNA from 10 weeks but positives need amniocentesis or CVS confirmation. The anomaly scan is at 18 to 20 weeks.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Screening versus diagnosis",
+      "Screening stratifies risk, diagnostic tests confirm karyotype"
+     ],
+     [
+      "Combined test timing",
+      "11 to 14 weeks with nuchal translucency"
+     ],
+     [
+      "Down syndrome serum pattern",
+      "PAPP-A falls while beta hCG rises"
+     ],
+     [
+      "Quadruple test addition",
+      "Inhibin A added to triple test markers"
+     ],
+     [
+      "Raised maternal serum AFP",
+      "Open neural tube and abdominal wall defects"
+     ],
+     [
+      "NIPT timing and limit",
+      "From 10 weeks, positive needs invasive confirmation"
+     ],
+     [
+      "Anomaly scan timing",
+      "18 to 20 weeks for structural defects"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [

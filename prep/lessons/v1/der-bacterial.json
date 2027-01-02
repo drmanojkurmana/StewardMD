@@ -3,7 +3,7 @@
  "module": "der-bacterial",
  "subject": "dermatology",
  "title": "Bacterial pyodermas: impetigo, folliculitis, erysipelas, cellulitis, necrotising fasciitis",
- "minutes": 7,
+ "minutes": 5,
  "steps": [
   {
    "tx": "**Bacterial pyodermas** are primary skin infections predominantly caused by Staphylococcus aureus and Streptococcus pyogenes. Impetigo presents in non-bullous form with characteristic golden-yellow honey-coloured crusts around the mouth and nose, or in bullous form mediated by staphylococcal exfoliative toxin A targeting desmoglein 1. Topical antiseptics or mupirocin manage localized non-bullous disease, whereas extensive lesions require oral flucloxacillin.",
@@ -28,6 +28,17 @@
       "Systemic oral antibiotic indicated"
      ]
     }
+   }
+  },
+  {
+   "tx": "The close view of the mouth shows classic non bullous **impetigo**. Thick golden **honey coloured crusts** cluster around the upper lip, with small red satellite lesions scattered on the cheeks. The face and perioral skin are the usual sites. Localised disease of this kind is managed with topical antiseptics or mupirocin, while widespread lesions need oral therapy.",
+   "say": "Look at the golden crusts around the mouth with small red satellite spots on the cheeks. This is non bullous impetigo of the face and perioral skin. Localised patches are managed with topical antiseptics or mupirocin, and extensive disease needs an oral antibiotic. Spot the honey coloured crusts and the perioral site to name impetigo in the exam.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/der-bacterial-gen1.webp",
+    "alt": "The image shows golden crusts around a child mouth with small red satellite lesions on the cheeks.",
+    "caption": "Perioral impetigo with honey coloured crusts, Illustration: StewardMD original.",
+    "ar": 1.3393
    }
   },
   {
@@ -110,6 +121,47 @@
    "tx": "**Ecthyma** is a deep ulcerative pyoderma penetrating through the full thickness of the epidermis into the dermis. Lesions present as 'punched-out' ulcers covered by thick hard adherent crusts, healing with permanent scar formation. Predisposing factors include poor hygiene, malnutrition, and minor trauma, managed with crust softening and systemic anti-staphylococcal therapy.",
    "say": "Ecthyma produces deep punched-out dermal ulcers with thick adherent crusts that heal with permanent scarring.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Non bullous impetigo shows honey coloured crusts, while bullous impetigo follows exfoliative toxin A against desmoglein 1. Erysipelas is sharply demarcated in the upper dermis, and cellulitis is ill defined in deep dermis and fat. Carbuncle in diabetics needs drainage plus systemic antibiotics. Necrotising fasciitis with pain out of proportion needs urgent radical debridement.",
+   "say": "Non bullous impetigo shows honey coloured crusts, while bullous impetigo follows exfoliative toxin A against desmoglein 1. Erysipelas is sharply demarcated in the upper dermis, and cellulitis is ill defined in deep dermis and fat. Carbuncle in diabetics needs drainage plus systemic antibiotics. Necrotising fasciitis with pain out of proportion needs urgent radical debridement.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Non bullous impetigo sign",
+      "Golden honey coloured crusts around mouth nose"
+     ],
+     [
+      "Bullous impetigo mechanism",
+      "Exfoliative toxin A targets desmoglein one protein"
+     ],
+     [
+      "Erysipelas classic features",
+      "Raised sharply demarcated plaque with abrupt fever"
+     ],
+     [
+      "Cellulitis classic features",
+      "Ill defined margins in deep dermis fat"
+     ],
+     [
+      "Carbuncle typical setting",
+      "Posterior neck or back in diabetic patients"
+     ],
+     [
+      "Necrotising fasciitis clue",
+      "Pain out of proportion needs urgent debridement"
+     ],
+     [
+      "Ecthyma healing pattern",
+      "Punched out ulcers heal with permanent scarring"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [],

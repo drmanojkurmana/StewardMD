@@ -1,0 +1,51 @@
+{
+ "package": {
+  "schema": "steward-rag-1",
+  "hospitalId": "GIMSR",
+  "patientCase": {},
+  "reasoning": {
+   "gate": null,
+   "dominantSystem": null,
+   "differential": []
+  },
+  "grounding": [],
+  "retrieved": [],
+  "treatment": null,
+  "refs": {
+   "drug": [],
+   "calculators": [],
+   "icuProtocols": [],
+   "stewardship": []
+  },
+  "topicMatch": {
+   "matched": false,
+   "mode": "none",
+   "topic": "morphine naloxone",
+   "nearest": null
+  },
+  "question": "morphine overdose naloxone dose",
+  "protocol": {
+   "id": "opioid-overdose",
+   "title": "Opioid overdose (adult)",
+   "summary": "Support ventilation first, then give naloxone titrated to adequate breathing rather than full wakefulness (0.04 to 0.4 mg IV increments in hospital, or 0.4 to 2 mg IM, IV, SC or intranasal). Start an infusion at two-thirds of the effective reversal dose per hour if toxicity recurs, and observe until fully recovered.",
+   "lines": [
+    "Naloxone (IV titration): 0.04 to 0.4 mg IV every 2 to 3 minutes, doubling if no response. Titrate to breathing; reassess the diagnosis after 10 mg cumulative.",
+    "Naloxone (IM or SC): 0.4 to 2 mg, repeat every 2 to 3 minutes. 0.4 to 0.8 mg is usually effective (WHO).",
+    "Naloxone (intranasal): 1 mg in each nostril (1 mg/mL with atomiser) or 3 to 4 mg spray in one nostril; repeat every 2 to 3 minutes. Community and prehospital use.",
+    "Naloxone (infusion): Two-thirds of the effective cumulative bolus dose per hour IV, titrated. Recurrent toxicity, long-acting or extended-release opioids, buprenorphine.",
+    "Check capillary glucose and treat hypoglycaemia (below 70 mg/dL (3.9 mmol/L)).",
+    "Hospital, breathing but hypoventilating, or likely opioid-dependent: start 0.04 mg IV (up to 0.4 mg) and double the dose every 2 to 3 minutes if there is no response.",
+    "Apnoeic or peri-arrest, or no IV access: 0.4 mg IV, or 0.4 to 2 mg IM or SC, repeated every 2 to 3 minutes. In most patients 0.4 to 0.8 mg is effective (WHO); initial doses above 0.8 mg are more likely to precipitate withdrawal.",
+    "Intranasal: 1 mg (1 mL of 1 mg/mL with an atomiser) into each nostril, or a 3 to 4 mg nasal spray into one nostril; repeat every 2 to 3 minutes, alternating nostrils.",
+    "No response after a cumulative 10 mg: opioid toxicity is unlikely to be the main cause; reassess for other causes.",
+    "Infusion if two or more boluses are needed, or after large amounts of short-acting or any long-acting or extended-release opioid: start at two-thirds of the effective (cumulative) bolus dose per hour and titrate to breathing and mental status.",
+    "Observe until fully recovered: at least 2 hours after the last naloxone dose after short-acting opioids such as heroin (WHO), and considerably longer after methadone, extended-release preparations, buprenorphine, fentanyl patches, or when an infusion has been needed.",
+    "Discharge only when fully awake, breathing normally on room air, walking, and at least 2 hours after the last naloxone dose for short-acting opioids; longer for long-acting opioids.",
+    "Large IV boluses (for example 2 mg) to a breathing opioid-dependent patient, causing violent withdrawal and aspiration."
+   ]
+  }
+ },
+ "depth": "concise",
+ "tier": 1,
+ "cite2": 1
+}

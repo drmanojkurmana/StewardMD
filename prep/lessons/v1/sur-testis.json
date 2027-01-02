@@ -82,6 +82,17 @@
    }
   },
   {
+   "tx": "After orchiectomy, falling markers prove the tumour is gone and rising markers betray residual disease. **AFP** decays slowly with a half life of five to seven days, while **beta hCG** plunges far faster on the graph. **LDH** mirrors overall tumour bulk rather than a specific cell type. Track each curve against its expected half life: any plateau or rise after surgery demands staging scans and further therapy.",
+   "say": "After orchiectomy, falling markers prove the tumour is gone and rising markers betray residual disease. AFP decays slowly with a half life of five to seven days, while beta hCG plunges far faster on the graph. LDH mirrors overall tumour bulk rather than a specific cell type. Track each curve against its expected half life, since any plateau or rise after surgery demands staging scans and further therapy.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/sur-testis-gen1.webp",
+    "alt": "Semilog graph plots falling AFP, beta hCG and LDH curves across thirty days after radical inguinal orchiectomy.",
+    "caption": "Marker decay curves staging disease after orchiectomy, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "A painless, firm intratesticular mass that does not **transilluminate** warrants immediate high-frequency Doppler ultrasonography. If an intratesticular vascular lesion is confirmed, radical inguinal orchiectomy with high ligation of the spermatic cord at the internal inguinal ring is mandatory. Transscrotal biopsy or scrotal orchiectomy is strictly contraindicated because violating the scrotal wall disrupts native retroperitoneal lymphatic drainage, predisposing to aberrant tumor dissemination into superficial inguinal lymph nodes.",
    "say": "Any firm intratesticular mass requires prompt scrotal Doppler ultrasound. Radical inguinal orchiectomy with high cord ligation is mandatory. Scrotal incision or needle biopsy is strictly prohibited to avoid altering lymphatic drainage.",
    "vis": {
@@ -116,7 +127,7 @@
    }
   },
   {
-   "tx": "Radical inguinal orchiectomy with high cord clamping at the internal inguinal ring. A painless, firm intratesticular mass that does not transilluminate warrants immediate high-frequency Doppler ultrasonography. If an intratesticular vascular lesion is confirmed, radical inguinal orchiectomy with high ligation of the spermatic cord at the internal inguinal ring is mandatory.",
+   "tx": "Radical inguinal **orchiectomy** with high cord clamping at the internal inguinal ring. A painless, firm intratesticular mass that does not transilluminate warrants immediate high-frequency Doppler ultrasonography. If an intratesticular vascular lesion is confirmed, radical inguinal orchiectomy with high ligation of the spermatic cord at the internal inguinal ring is mandatory.",
    "say": "Radical inguinal orchiectomy with high cord clamping at the internal inguinal ring. A painless, firm intratesticular mass that does not transilluminate warrants immediate high-frequency Doppler ultrasonography. If an intratesticular vascular lesion is confirmed, radical inguinal orchiectomy with high ligation of the spermatic cord at the internal inguinal ring is mandatory.",
    "vis": {
     "kind": "image",
@@ -147,6 +158,51 @@
       "Resect post-chemo residual masses > 1 cm"
      ]
     }
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Testicular germ-cell tumours are the commonest solid cancer in young men. Cryptorchidism raises risk after orchidopexy. Pure seminoma makes no AFP. Yolk-sac tumour raises AFP and choriocarcinoma raises beta-hCG. A solid intratesticular mass needs radical inguinal orchiectomy with high cord ligation, never a trans-scrotal biopsy. Right testis drains to interaortocaval nodes and left to para-aortic nodes. Non-seminoma still over 1 cm after chemotherapy needs retroperitoneal dissection.",
+   "say": "High-yield for the exam: Testicular germ-cell tumours are the commonest solid cancer in young men. Cryptorchidism raises risk after orchidopexy. Pure seminoma makes no AFP. Yolk-sac tumour raises AFP and choriocarcinoma raises beta-hCG. A solid intratesticular mass needs radical inguinal orchiectomy with high cord ligation, never a trans-scrotal biopsy. Right testis drains to interaortocaval nodes and left to para-aortic nodes. Non-seminoma still over 1 cm after chemotherapy needs retroperitoneal dissection.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Population",
+      "Commonest solid cancer in young men"
+     ],
+     [
+      "Cryptorchidism",
+      "Risk stays high after orchidopexy"
+     ],
+     [
+      "Pure seminoma",
+      "AFP stays normal"
+     ],
+     [
+      "Yolk sac",
+      "AFP rises, Schiller-Duval bodies"
+     ],
+     [
+      "Choriocarcinoma",
+      "Very high beta-hCG"
+     ],
+     [
+      "Operation",
+      "Radical inguinal orchiectomy, high ligation"
+     ],
+     [
+      "Forbidden route",
+      "No trans-scrotal biopsy"
+     ],
+     [
+      "Post-chemo mass",
+      "Non-seminoma over 1 cm needs RPLND"
+     ]
+    ]
    }
   }
  ],

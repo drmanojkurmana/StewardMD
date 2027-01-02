@@ -61,10 +61,10 @@
 
   /* ---------- errors (6.0): { error, reason, retryAfter? } -> one short message ---------- */
   var MSG = {
-    "bad-input": "The source could not be used. Try a shorter or cleaner piece of text.",
+    "bad-input": "The material could not be used. Try a shorter or cleaner piece of text.",
     "sign-in": "Sign in to make a deck. Your decks are kept on this phone and in your account.",
     "needs-plan": "Making decks is not part of your plan.",
-    "too-large": "This source is too large for one deck. Pick fewer pages.",
+    "too-large": "This material is too large for one deck. Pick fewer pages.",
     "rate": "Too many requests at once. Wait a few seconds and try again.",
     "circuit-breaker": "Deck making is paused for today. Please try again tomorrow.",
     "daily-calls": "You have reached today's limit for making questions. Try again tomorrow.",
@@ -77,7 +77,7 @@
     "ai-timeout": "The question writer took too long. Try again.",
     "offline": "No connection. Check the internet and try again.",
     "storage": "The phone storage is full, so the deck could not be saved. Free some space and try again.",
-    "deck-not-started": "The source for this deck is gone from this phone, so no more questions can be added. What you made is safe: practise it below.",
+    "deck-not-started": "The material for this deck is gone from this phone, so no more questions can be added. What you made is safe: practise it below.",
     "unknown": "Something went wrong. Try again."
   };
   var BY_STATUS = { 400: "bad-input", 401: "sign-in", 402: "needs-plan", 413: "too-large", 429: "rate", 502: "ai-failed", 504: "ai-timeout" };
@@ -180,8 +180,9 @@
   function deckStats(m, store, today) {
     var n = DK.questionCount(m), pg = deckProgress(store, m.id, today), md = (store && store.mod && store.mod["deck-" + m.id]) || null;
     var t = md ? +md.t || 0 : 0, ok = md ? +md.ok || 0 : 0;
-    var max = m && m.qgen ? QGEN_MAX : DECK_MAX;   // a MaiK module (prep-qgen.js) holds up to 30
-    return { n: n, max: max, answered: Math.min(pg.answered, n), due: pg.due, cardsDue: pg.cardsDue, acc: t ? Math.round(ok * 100 / t) : null, attempts: t, full: n >= max };
+    var imp = !!(m && m.source && m.source.type === "import");   // an imported module (prep-import.js) is as big as the file
+    var max = imp ? Math.max(1, n) : m && m.qgen ? QGEN_MAX : DECK_MAX;   // a MaiK module (prep-qgen.js) holds up to 30
+    return { n: n, max: max, answered: Math.min(pg.answered, n), due: pg.due, cardsDue: pg.cardsDue, acc: t ? Math.round(ok * 100 / t) : null, attempts: t, full: !imp && n >= max, imp: imp };
   }
   /* A deck cut off mid-round, or a MaiK module short of its asked count: "Partly made, N of M, tap to finish" for
      Your decks, else "". n is the questions in the deck now. */
@@ -237,6 +238,8 @@
     return true;
   }
   var PROVS = { AI: 1, LIC: 1, SMD: 1, USR: 1, PUB: 1 };
+  // The source ref kept on every item and card. std (only for a deck made from Study Studio) is that document's id, so the page can be opened.
+  function srcRef(ctx, p, h, sn) { var r = { doc: ctx.doc, name: ctx.name, p: p, h: h, sn: sn }; if (ctx.std) r.std = ctx.std; return r; }
   /* A reviewed item (6.4) -> the stored item for the shared runner, or null when it is not a usable question. */
   function toStored(it, f, deckId, ctx) {
     if (!it || typeof it.q !== "string" || !it.q.trim() || !it.o || it.o.length !== 4) return null;
@@ -249,14 +252,14 @@
       id: typeof it.id === "string" && it.id ? it.id : "q_" + DK.sha12(deckId + fid + norm(it.q)),
       q: it.q, o: it.o.slice(0, 4), a: a, exp: String(it.exp || (r && r[a]) || ""), t: (f && f.sec) || it.t || "sec-0",
       d: it.d === 1 || it.d === 3 ? it.d : 2, r: r, kp: it.kp ? String(it.kp) : "", et: it.et && it.et.length === 4 ? it.et : null, cog: it.cog || null, fid: fid,
-      src: { doc: ctx.doc, name: ctx.name, p: f ? f.p : [], h: f ? f.h : "", sn: f ? f.sn : [] },
+      src: srcRef(ctx, f ? f.p : [], f ? f.h : "", f ? f.sn : []),
       prov: PROVS[it.prov] ? it.prov : "USR", gen: "AI", ex: [ctx.exam], pv: it.pv || ctx.pv || PV, mv: it.mv || ctx.model || MODEL,
       rv: it.rv || null, deckId: deckId, _s: "deck", _m: "deck-" + deckId
     };
   }
   // One flashcard per fact (6.5): front = the fact's question, back = the fact.
   function toCard(f, deckId, ctx) {
-    return { id: "c_" + DK.sha12(deckId + f.id), fid: f.id, front: f.cq, back: f.ft, src: { doc: ctx.doc, name: ctx.name, p: f.p, h: f.h, sn: f.sn }, prov: "AI", deckId: deckId };
+    return { id: "c_" + DK.sha12(deckId + f.id), fid: f.id, front: f.cq, back: f.ft, src: srcRef(ctx, f.p, f.h, f.sn), prov: "AI", deckId: deckId };
   }
   // Gate 12 on the phone: token Jaccard >= 0.6 against the stems already saved in the deck.
   function tokens(s) { var o = {}; (norm(s).match(/[a-z0-9]{3,}/g) || []).forEach(function (w) { o[w] = 1; }); return o; }
@@ -374,7 +377,7 @@
     if (unused) return { op: "batch" };
     return null;
   }
-  var PHASE = { imcq: "Writing questions on your images", facts: "Finding the key facts in your source", mcq: "Writing questions", solve: "Checking each answer blind", review: "Reviewing each question", regen: "Rewriting the questions that failed a check", batch: "Writing questions" };
+  var PHASE = { imcq: "Writing questions on your images", facts: "Finding the key facts in your material", mcq: "Writing questions", solve: "Checking each answer blind", review: "Reviewing each question", regen: "Rewriting the questions that failed a check", batch: "Writing questions" };
 
   // The server's code-gate names (mcq "rejected") as the reason handed back in avoid.
   var GATE_WHY = { g1: "it did not have exactly four options", g2: "the key was repeated as a distractor", g3: "two options were the same",
@@ -675,7 +678,7 @@
      settings (exam, difficulty, name, the own-material check) and "Make 10 questions". cs holds them across screens. */
   var cs = { kind: "paste", text: "", title: "", own: false, pdf: null, sel: [], anchor: 0, rangeOn: false, pgMsg: "", spec: "", exam: null, diff: "mix",
     err: "", busy: "", pending: null, imgs: null, imgOn: {}, pendingImg: null };
-  var job = null, jobResult = null, profiles = {}, note = "", restoredOnce = false;   // note: what the reader could not read as text (readNote)
+  var job = null, jobResult = null, profiles = {}, note = "", restoredOnce = false, restoreHooked = false;   // note: what the reader could not read as text (readNote)
 
   function readCaps() { try { return JSON.parse(G.localStorage.getItem(CAPS_KEY) || "null"); } catch (e) { return null; } }
   function writeCaps(c) { try { G.localStorage.setItem(CAPS_KEY, JSON.stringify(c)); } catch (e) {} }
@@ -739,12 +742,15 @@
   function renderDecks(host) {
     var esc = host.esc, cl = capsNow();
     host.paint(host.bar("Your decks", "Questions and cards from your PDF or notes", "back") + '<div class="pn-body" id="pcDecksView"><div id="pcHb"></div>' +
-      '<button type="button" class="pn-btn pri" data-act="c-new">' + host.ico("plus") + " Make a deck</button>" +
+      // Two ways in, side by side (owner 2026-12-07): make questions from your PDF or notes, or bring in MCQs you already have.
+      '<div class="pc-mk2"><button type="button" class="pn-btn pri" data-act="c-new">' + host.ico("plus") + " Make a deck</button>" +
+      (G.PREP_IMPORT ? '<button type="button" class="pn-btn" data-act="g-imp">' + host.ico("dl") + " Import MCQs</button>" : "") + "</div>" +
       (cl ? '<p class="pn-mut pn-small pc-capl" id="pcCapLine">' + esc(cl) + "</p>" : "") +
       (job && !jobResult ? '<button type="button" class="pn-mod pc-live" data-act="c-prog"><span class="pc-pulse" aria-hidden="true"></span><span class="pn-mb"><b>Making questions for ' + esc(job.m.title) + "</b><small>" + job.round.accepted + " of " + job.round.target + " ready. Show progress</small></span>" + host.ico("chev") + "</button>" : "") +
       '<div id="pcDecks" class="pc-decks" aria-busy="true"><div class="pc-skel" aria-hidden="true"></div><div class="pc-skel" aria-hidden="true"></div><p class="pn-load" role="status">Loading your decks…</p></div>' +
       '<p class="pn-note" id="pcKeep">' + esc(keepNote()) + "</p></div>");
     fillDecks(host);
+    if (DK.onRestore && !restoreHooked) { restoreHooked = true; DK.onRestore(function () { if (onTop("#pcDecksView", host)) fillDecks(host); }); }
     // Decks missing on this phone come back from its files, then from the account (once a session, after sign-in).
     if (!restoredOnce) {
       restoredOnce = true;
@@ -779,6 +785,8 @@
     var bits = [host.fmt(st.n) + " of " + st.max + " questions"];
     if (st.acc != null) bits.push(st.acc + "% correct");
     if (st.due) bits.push(host.fmt(st.due) + " due");
+    var wh = DK.where ? DK.where(m.id) : null;   // signed in only: where this deck lives
+    if (wh) bits.push(wh === "acct" ? "In your account" : wh === "wait" ? "Syncs next month" : "On this phone only");
     var tag = busy ? "Making" : paused ? "Paused" : m.cost && m.cost.stopped && m.cost.stopped !== "deck-full" ? stopWord(m.cost.stopped) : "";
     var pl = !busy && partlyLine(m, st.n);   // a partly made deck or module says so, with how to finish it
     var frac = st.n ? Math.min(1, st.answered / st.n) : 0;
@@ -805,7 +813,8 @@
       if (tb) tb.innerHTML = "<h1>" + esc(m.title) + "</h1><p>" + esc(examLabel(m.exam)) + (m.diff && m.diff !== "mix" ? " · " + esc(diffLabel(m.diff)) : "") + "</p>";
       var frac = st.n ? Math.min(1, st.answered / st.n) : 0;
       var more;
-      if (mk) more = st.full ? '<p class="pc-morel"><b>All ' + st.max + ' questions made.</b> Create another module for more.</p>' :
+      if (st.imp) more = '<p class="pc-morel">Imported module with ' + st.n + ' questions. Import another file for more.</p>';
+      else if (mk) more = st.full ? '<p class="pc-morel"><b>All ' + st.max + ' questions made.</b> Create another module for more.</p>' :
         G.PREP_QGEN && G.PREP_QGEN.canCreate() ? '<button type="button" class="pn-btn pri" data-act="g-more" data-d="' + id + '">' + host.ico("plus") + " Make " + Math.min(10, st.max - st.n) + " more questions</button>" +
           '<p class="pn-mut pn-small">' + st.n + " of " + st.max + " in this module.</p>" : '<p class="pc-morel">' + st.n + " of " + st.max + " questions. More can be added when MaiK modules are available.</p>";
       else if (st.full) more = '<p class="pc-morel"><b>All ' + st.max + ' questions made.</b> Make a new deck from the next chapter for more.</p>';
@@ -814,7 +823,7 @@
         '<p class="pn-mut pn-small">' + m.run.accepted + " of " + m.run.target + " were ready when it paused. It picks up where it stopped.</p>";
       else if (canMore) more = '<button type="button" class="pn-btn pri" data-act="c-more" data-d="' + id + '">' + host.ico("plus") + " Make " + roundTarget(st.n) + " more questions</button>" +
         '<p class="pn-mut pn-small" id="pcMoreLine">' + st.n + " of " + st.max + " in this deck. Uses " + mtLine(mtEstimate(m)) + ".</p>";
-      else more = '<p class="pc-morel">' + (m.noSrc ? "Every saved fact of this deck has a question. To add more, make a deck again from the same pages." : "Every part of this source has been used. Make a new deck from more material.") + "</p>";
+      else more = '<p class="pc-morel">' + (m.noSrc ? "Every saved fact of this deck has a question. To add more, make a deck again from the same pages." : "Every part of this material has been used. Make a new deck from more material.") + "</p>";
       v.innerHTML = '<section class="pn-panel pc-dhero" aria-label="Progress">' +
         '<p class="pc-dfig"><b class="pn-big">' + host.fmt(st.n) + '</b><span class="pn-mut">of ' + st.max + " questions</span></p>" +
         '<span class="pn-prog pc-bar" aria-hidden="true"><i style="transform:scaleX(' + frac.toFixed(3) + ')"></i></span>' +
@@ -838,7 +847,7 @@
 
   /* ---------- Make a deck: steps ---------- */
   function steps(host, at) {
-    var list = cs.kind === "pdf" ? ["Source", "Pages", "Settings"] : ["Source", "Settings"];
+    var list = cs.kind === "pdf" ? ["Material", "Pages", "Settings"] : ["Material", "Settings"];
     return '<ol class="pc-steps" aria-label="Step ' + (at + 1) + " of " + list.length + '">' + list.map(function (n, i) {
       return '<li class="' + (i < at ? "done" : i === at ? "on" : "") + '"' + (i === at ? ' aria-current="step"' : "") + "><span>" + (i < at ? host.ico("check") : i + 1) + "</span>" + n + "</li>";
     }).join("") + "</ol>";
@@ -860,7 +869,7 @@
       (cs.pdf && !cs.busy ? '<button type="button" class="pn-mod" data-act="c-pages"><span class="pn-mb"><b>' + esc(cs.pdf.name) + "</b><small>" + host.fmt(cs.pdf.pages) + " pages · " + cs.sel.length + " chosen</small></span>" + host.ico("chev") + "</button>" : "") +
       '<p class="pn-mut pn-small">' + (SR.canOcr() ? "Scanned pages are read on this phone, up to " + SR.OCR_PAGE_CAP + " in one deck. Nothing is uploaded for this." : "Scanned pages are read only in the StewardMD phone app. Here, only PDFs with real text work.") + "</p>";
     host.paint(host.bar("Make a deck", "", "back") + '<div class="pn-body" id="pcCreateView">' + steps(host, 0) +
-      '<div class="pn-wrap pc-seg" role="group" aria-label="Source">' + chip("paste", "Paste notes") + chip("pdf", "PDF") + "</div>" + src +
+      '<div class="pn-wrap pc-seg" role="group" aria-label="Material">' + chip("paste", "Paste notes") + chip("pdf", "PDF") + "</div>" + src +
       (cs.err ? '<p class="pn-err" role="alert" id="pcErr" tabindex="-1">' + esc(cs.err) + "</p>" : "") + "</div>", cs.err ? "#pcErr" : null);
     var r = host.root();
     if (!r) return;
@@ -1153,17 +1162,18 @@
       var id = deckIdFor({ uid: u && u.uid, sha: sha, exam: exam, profileV: prof.v || 1, pv: PV, model: MODEL });
       return DK.getDeck(id).then(function (old) {
         resetCreate(host); cs.pending = null;
-        if (old) { host.toast("You already have a deck from this source. Adding questions to it."); return startMore(host, old.id, true, src.imgs); }
+        if (old) { host.toast("You already have a deck from this material. Adding questions to it."); return startMore(host, old.id, true, src.imgs); }
         var m = DK.newManifest({ id: id, title: title, exam: exam, profileV: prof.v || 1, pv: PV, model: MODEL, source: { type: src.kind, name: src.name, pages: SR.pageSpan(src.pages), sha: sha } });
         m.diff = diff;
         if (src.ocr) m.source.ocr = src.ocr;
+        if (src.study) m.source.std = src.study;
         if (src.skipped) m.source.skipped = src.skipped;
         if (src.pages && src.pages.length) m.source.sel = SR.selSpec(src.pages);
         start(host, newJob({ m: m, sents: doc.sents, sections: doc.sections, facts: [], items: [], saved: false, target: TARGET, profile: prof, ctx: ctxOf(m), imgs: src.imgs }), true);
       });
     }).then(null, function () { createError(host, MSG.storage); });
   }
-  function ctxOf(m) { return { doc: m.source.sha.slice(0, 12), name: m.source.name || m.title, exam: m.exam, pv: m.pv, model: m.model }; }
+  function ctxOf(m) { return { doc: m.source.sha.slice(0, 12), name: m.source.name || m.title, std: m.source.std || "", exam: m.exam, pv: m.pv, model: m.model }; }
   /* "Make 10 more" and "Continue": the deck's sentences (when this phone has them), facts and questions, its images
      still waiting, and the round saved in the manifest when one was cut off. */
   function startMore(host, deckId, fromCreate, imgs) {
@@ -1199,6 +1209,28 @@
     });
   }
 
+  /* Study Studio (study.js, row A7) hands over the text of the pages the student chose: o = { id (the Study Studio document id),
+     name, title, pages: [{ p, lines: [{ tx, size, ocr? }] }] }. From here it is the same flow as a PDF picked in this module:
+     the sign-in check, the personal-details check (review), the caps, the job. Every item keeps src.std = o.id so srcLink can open that page. */
+  function fromStudy(host, o) {
+    if (job && !jobResult) return host.toast("A deck is being made. Wait for it to finish first.");
+    if (!user()) return host.toast(MSG["sign-in"]);
+    var fc = SR.fitChars(o.pages, SR.CHARS_CAP), pages = fc.pages.map(function (x) { return x.p; }), note0 = "";
+    var chk = SR.capCheck(SR.docFromPdfPages(fc.pages.map(function (x) { return { p: x.p, ocr: !!x.ocr, lines: x.lines }; }), o.title), pages.length);
+    if (chk.error) return host.toast(chk.error);
+    if (fc.dropped) note0 = "Using " + pages.length + " of the " + o.pages.length + " pages: the text was too long for one deck.";
+    resetCreate(host);
+    review(host, { kind: "pdf", raw: fc.pages, title: o.title || "", name: o.name || "", pages: pages, scanned: [], ocr: fc.pages.filter(function (x) { return x.ocr; }).length, skipped: 0, note: note0, study: o.id });
+  }
+  /* The button on a card or an answered question made from a Study Studio document: opens that page. Empty for any other item,
+     and when Study Studio is off. No page number in the text (emoji-icons.js rewrites "page N"). */
+  function srcLink(it) {
+    var s = it && it.src, S = G.STUDY;
+    if (!s || !s.std || !S || !S.on()) return "";
+    var e = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+    return '<button type="button" class="pn-btn sm" data-act="st-src" data-doc="' + e(s.std) + '" data-p="' + (+(s.p && s.p[0]) || 1) + '">Open in NoteBook</button>';
+  }
+
   /* ---------- progress: real counts only (questions that passed every check), no made-up percentage ---------- */
   var STAGES = [["facts", "Finding the key facts"], ["mcq", "Writing questions"], ["solve", "Checking each answer"], ["review", "Reviewing each question"]];
   function stageOf(ph) { return ph === "regen" || ph === "batch" ? "mcq" : ph; }
@@ -1232,7 +1264,7 @@
         (res.mt ? '<p class="pn-mut pn-small" id="pcMt">Used ' + fmtN(res.mt) + " MaiK Tokens" + (job.wallet && job.wallet.costCapOn && job.wallet.balanceMt != null ? ", " + fmtN(job.wallet.balanceMt) + " left in your account" : "") + ".</p>" : "") +
         (b.caps ? '<p class="pn-mut pn-small" id="pcCaps">' + esc(b.caps) + "</p>" : "") + "</section>" +
         (note ? '<p class="pn-mut pn-small" id="pcNote">' + esc(note) + "</p>" : "") +
-        (res.ok ? '<p class="pn-mut">' + (res.stopped ? "Stopped. What was made is saved." : res.full ? "This deck now has all its " + DECK_MAX + " questions. Make a new deck from the next chapter for more." : n ? "Saved on this phone" + (user() ? " and in your account." : ".") : res.more ? "No question passed the checks this time. Try again for 10 more." : "Every part of this source has been used. Make a new deck from more material.") + "</p>" :
+        (res.ok ? '<p class="pn-mut">' + (res.stopped ? "Stopped. What was made is saved." : res.full ? "This deck now has all its " + DECK_MAX + " questions. Make a new deck from the next chapter for more." : n ? "Saved on this phone" + (user() ? " and in your account." : ".") : res.more ? "No question passed the checks this time. Try again for 10 more." : "Every part of this material has been used. Make a new deck from more material.") + "</p>" :
           '<p class="pn-err" role="alert" id="pcErr" tabindex="-1">' + esc(res.message) + "</p>") +
         (has ? '<button type="button" class="pn-btn pri" data-act="c-prac" data-d="' + id + '">' + host.ico("play") + " Practise this deck</button>" : "") +
         (!res.ok && res.retry ? '<button type="button" class="pn-btn" data-act="c-resume">Try again</button>' :
@@ -1359,5 +1391,5 @@
     if (a === "c-imgskip") return imagesChosen(host, false);
   }
 
-  G.PREP_C = { act: act, cfg: cfg, _pure: PURE, _cs: cs, _job: function () { return { job: job, result: jobResult }; }, _pg: pg };
+  G.PREP_C = { act: act, cfg: cfg, fromStudy: fromStudy, srcLink: srcLink, _pure: PURE, _cs: cs, _job: function () { return { job: job, result: jobResult }; }, _pg: pg };
 })(typeof window !== "undefined" ? window : this);

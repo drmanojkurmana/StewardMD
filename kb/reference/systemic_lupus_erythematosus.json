@@ -1,6 +1,7 @@
 {
   "id": "systemic_lupus_erythematosus",
   "name": "Systemic Lupus Erythematosus",
+  "hyTerms": ["type 1 interferon","Anti-dsDNA","anti-Sm","Jaccoud-like deformities","malar 'butterfly' rash","nasolabial folds","anti-Ro/SSA","discoid lesions","Libman-Sacks endocarditis","congenital heart block","nonerosive polyarthritis","lupus nephritis","urine protein-to-creatinine ratio","ISN/RPS","SLEDAI","Hydroxychloroquine","belimumab","anifrolumab","rituximab","mycophenolate","Antiphospholipid antibodies","lupus anticoagulant","dilute Russell viper venom time","falling C3/C4","type 2 lupus","brain fog","rhupus","Avascular (osteo)necrosis","Diffuse alveolar hemorrhage","1:80","neonatal lupus"],
   "system": "Immune-Mediated / Rheumatologic (multisystem)",
   "class": "non_infective",
   "chapter": 368,
@@ -101,14 +102,15 @@
       "Harrison 22e p.2832",
       "Harrison 22e p.2833",
       "Harrison 22e p.2835",
-      "Harrison 22e p.2836"
+      "Harrison 22e p.2836",
+      "FDA approval of obinutuzumab for lupus nephritis, Oct 2025 (REGENCY)"
     ],
     "crossLinks": [],
     "management": [
       "Hydroxychloroquine as background therapy for essentially all patients to reduce flares and organ damage",
       "Glucocorticoids for active disease, tapered to the lowest effective dose, with steroid-sparing immunosuppression",
       "Immunosuppressants such as mycophenolate, azathioprine or cyclophosphamide for major organ involvement including lupus nephritis",
-      "Biologic therapy with belimumab, anifrolumab, or rituximab for refractory or severe disease",
+      "Biologic therapy with belimumab, anifrolumab, or rituximab for refractory or severe disease, and for lupus nephritis add-on belimumab, voclosporin or the anti-CD20 antibody obinutuzumab to standard induction",
       "Photoprotection, cardiovascular risk reduction, bone protection, and vaccination given infection and accelerated atherosclerotic risk",
       "Monitoring of disease activity with anti-dsDNA titres, complement levels and renal parameters to detect flares and impending nephritis",
       "Antiplatelet or anticoagulant therapy where antiphospholipid antibodies confer thrombotic risk, with pre-conception planning and pregnancy co-management",
@@ -146,6 +148,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of systemic lupus erythematosus."
+    },
+    {
+      "id": "systemic_lupus_erythematosus-sle-systemic-vasculitis-total-management-2025-acr-eular",
+      "title": "SLE & Systemic Vasculitis Total Management (2025 ACR / EULAR)",
+      "page": "/kb/pathways/sle-systemic-vasculitis-total-management-2025-acr-eular.html"
     }
   ],
   "tables": [
@@ -199,26 +206,6 @@
       "label": "Merck Manual Professional, Systemic Lupus Erythematosus",
       "kind": "web",
       "url": "https://www.merckmanuals.com/professional/musculoskeletal-and-connective-tissue-disorders/autoimmune-rheumatic-disorders/systemic-lupus-erythematosus-sle"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 331-4",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c4",
-      "label": "Tables PDF, Table 331-2",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c5",
-      "label": "Tables PDF, Table 315-1",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c6",
-      "label": "Tables PDF, Table 319-3",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -557,7 +544,7 @@
               "text": "Add-on for nephritis or active disease"
             },
             {
-              "text": "Voclosporin 23.7 mg twice daily with mycophenolate"
+              "text": "Voclosporin 23.7 mg twice daily with mycophenolate; obinutuzumab is a further add-on option for nephritis"
             }
           ],
           "cite": "c2"
@@ -1433,6 +1420,38 @@
           "label": "No"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "systemic-lupus-erythematosus-fig1",
+      "type": "image",
+      "title": "SLE Malar Rash",
+      "src": "v1/kb/media/systemic-lupus-erythematosus-fig1.webp",
+      "alt": "Clinical photo of a patient's face with a red, butterfly-shaped rash on cheeks and nose, characteristic of Systemic Lupus Erythematosus (SLE), notably sparing the nasolabial folds.",
+      "caption": "Classic 'butterfly' rash of SLE, sparing nasolabial folds, a key diagnostic cutaneous sign. Illustration: StewardMD original.",
+      "ar": 1.8349
+    },
+    {
+      "id": "systemic-lupus-erythematosus-fig2",
+      "type": "image",
+      "title": "Systemic Lupus Erythematosus Clinical Manifestations",
+      "src": "v1/kb/media/systemic-lupus-erythematosus-fig2.webp",
+      "alt": "Medical illustration detailing systemic lupus erythematosus autoimmune mechanisms, characteristic autoantibody panel, and multisystem pathology including malar rash, serositis, Libman-Sacks endocarditis, and wire-loop lupus nephritis.",
+      "caption": "Diagram of multisystem clinical manifestations, diagnostic autoantibodies, and immune complex pathogenesis. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "systemic-lupus-erythematosus-fig3",
+      "type": "image",
+      "title": "Lupus nephritis glomeruli on light microscopy",
+      "src": "v1/kb/media/systemic-lupus-erythematosus-fig3.webp",
+      "alt": "Light micrograph of kidney tissue showing enlarged hypercellular glomeruli with thickened capillary walls typical of diffuse proliferative lupus nephritis.",
+      "caption": "Light micrograph of kidney cortex showing enlarged hypercellular glomeruli with thickened capillary walls among surrounding tubules, consistent with diffuse proliferative lupus nephritis. This image shows light microscopy only and includes no immunofluorescence companion frame. Image: Nephron, CC BY-SA 3.0, Wikimedia Commons.",
+      "ar": 1.5,
+      "licence": "CC BY-SA 3.0",
+      "author": "Nephron",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Diffuse_proliferative_lupus_nephritis_-_high_mag.jpg"
     }
   ]
 }

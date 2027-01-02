@@ -1,6 +1,7 @@
 {
   "id": "angiomatoid_fibrous_histiocytoma",
   "name": "Angiomatoid fibrous histiocytoma",
+  "hyTerms": ["EWSR1-CREB1","EWSR1-ATF1","FUS-ATF1","EWSR1 rearrangement","pseudoangiomatous haemorrhagic spaces","fibrous pseudocapsule","lymphoid cuff","superficial soft tissue of the extremities","children and young adults","fever, anaemia, weight loss","cytokine-mediated","desmin, EMA, CD68 and CD99","CD31, ERG","lymph nodes and lung","Complete surgical excision with clear margins","rarely metastasising","Ewing sarcoma","clear cell sarcoma","FISH or molecular testing","MRI"],
   "aliases": [
     "AFH",
     "angiomatoid malignant fibrous histiocytoma",
@@ -116,6 +117,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of angiomatoid fibrous histiocytoma."
+    },
+    {
+      "id": "angiomatoid_fibrous_histiocytoma-angiomatoid-fibrous-histiocytoma-afh-total-management-who-esmo-cog-soft-tissue",
+      "title": "Angiomatoid Fibrous Histiocytoma (AFH) Total Management (WHO / ESMO / COG Soft Tissue)",
+      "page": "/kb/pathways/angiomatoid-fibrous-histiocytoma-afh-total-management-who-esmo-cog-soft-tissue.html"
     }
   ],
   "tables": [
@@ -481,10 +487,10 @@
     {
       "id": "angiomatoid-fibrous-histiocytoma-fig1",
       "type": "image",
-      "title": "AFH Classic Histology",
+      "title": "Angiomatoid fibrous histiocytoma",
       "src": "v1/kb/media/angiomatoid-fibrous-histiocytoma-fig1.webp",
-      "alt": "Histology of Angiomatoid fibrous histiocytoma with nodules of cells, blood-filled spaces, fibrous pseudocapsule, and lymphoid cuff.",
-      "caption": "Microscopic view of Angiomatoid fibrous histiocytoma showing characteristic features. Image: Nephron, CC BY-SA 3.0, Wikimedia Commons.",
+      "alt": "Histopathology with H&E stain showing a nodular tumor with cellular proliferation, prominent fibrous septa, areas of hemorrhage, and hemosiderin deposition.",
+      "caption": "H&E stain showing nodular cellular proliferation, hemorrhage, and hemosiderin. Image: Nephron, CC BY-SA 3.0, Wikimedia Commons.",
       "ar": 1.5
     }
   ]

@@ -1,6 +1,33 @@
 {
   "id": "systemic_sclerosis_diffuse",
   "name": "Diffuse cutaneous systemic sclerosis",
+  "hyTerms": [
+    "transforming growth factor beta",
+    "fibroblast-to-myofibroblast transformation",
+    "anti-topoisomerase I",
+    "anti-Scl-70",
+    "anti-RNA polymerase III",
+    "scleroderma renal crisis",
+    "interstitial lung disease",
+    "Raynaud phenomenon",
+    "Tendon friction rubs",
+    "modified Rodnan skin score",
+    "forced vital capacity",
+    "diffusing capacity",
+    "Nailfold capillaroscopy",
+    "High-resolution CT",
+    "mycophenolate",
+    "cyclophosphamide",
+    "rituximab",
+    "tocilizumab",
+    "nintedanib",
+    "ACE-inhibitor",
+    "calcium channel blockers",
+    "phosphodiesterase-5 inhibitors",
+    "endothelin receptor antagonists",
+    "autologous haematopoietic stem cell transplantation",
+    "Digital gangrene"
+  ],
   "aliases": [
     "diffuse scleroderma",
     "dcSSc",
@@ -58,11 +85,12 @@
     ],
     "references": [
       "Kelley & Firestein's Textbook of Rheumatology",
-      "EULAR recommendations for the treatment of systemic sclerosis"
+      "EULAR recommendations for the treatment of systemic sclerosis",
+      "FDA approval of nerandomilast (Jascayd) for progressive pulmonary fibrosis, 19 Dec 2025 (FIBRONEER-ILD: slower FVC decline at 52 weeks)"
     ],
     "crossLinks": [],
     "management": [
-      "Immunosuppression to control rapidly progressive skin and interstitial lung disease with mycophenolate, cyclophosphamide, rituximab or tocilizumab, adding nintedanib for progressive pulmonary fibrosis",
+      "Immunosuppression to control rapidly progressive skin and interstitial lung disease with mycophenolate, cyclophosphamide, rituximab or tocilizumab, adding nintedanib, or nerandomilast (FDA approved December 2025), for progressive pulmonary fibrosis",
       "Early ACE-inhibitor treatment for scleroderma renal crisis, and avoidance of high-dose corticosteroids given their role in precipitating it",
       "Vasodilators for Raynaud phenomenon and digital ulcers, including calcium channel blockers, phosphodiesterase-5 inhibitors and endothelin receptor antagonists",
       "Proton pump inhibitors and prokinetics for oesophageal and gastrointestinal dysmotility",
@@ -101,7 +129,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: Immunosuppression to control rapidly progressive skin and interstitial lung disease with mycophenolate, cyclophosphamide, rituximab or tocilizumab, adding nintedanib for progressive pulmonary fibrosis"
+          "action": "Targeted management: Immunosuppression to control rapidly progressive skin and interstitial lung disease with mycophenolate, cyclophosphamide, rituximab or tocilizumab, adding nintedanib, or nerandomilast (FDA approved December 2025), for progressive pulmonary fibrosis"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -109,6 +137,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of diffuse cutaneous systemic sclerosis."
+    },
+    {
+      "id": "systemic_sclerosis_diffuse-systemic-sclerosis-scleroderma-total-management-eular-2023-2025-acr-ats-ild-ira",
+      "title": "Systemic Sclerosis (Scleroderma) Total Management (EULAR 2023/2025 / ACR / ATS-ILD / IRA)",
+      "page": "/kb/pathways/systemic-sclerosis-scleroderma-total-management-eular-2023-2025-acr-ats-ild-ira.html"
     }
   ],
   "tables": [
@@ -469,6 +502,17 @@
           "cite": "c1"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "systemic-sclerosis-diffuse-fig1",
+      "type": "image",
+      "title": "Diffuse Systemic Sclerosis Features",
+      "src": "v1/kb/media/systemic-sclerosis-diffuse-fig1.webp",
+      "alt": "Realistic illustration of a woman showing facial skin tightening, hand ulcers, lung fibrosis, renal crisis and cardiac involvement.",
+      "caption": "Woman with mask facies, skin thickening, ulcers, fibrosis and organ involvement. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

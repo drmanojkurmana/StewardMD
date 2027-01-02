@@ -43,9 +43,10 @@ try {
   await ev(`localStorage.clear(); FIXTURE.open(); return 1;`);
   ok(await until(`return !!document.querySelector('#smdFixture [data-act=pick][data-t=learn]');`), "first open asks Learn or Test");
   ok(await ev(`return !!document.querySelector('#smdFixture .sp-draft');`) === true, "draft footer on the screen");
-  await ev(`document.querySelector('[data-act=setlang][data-l=hi]').click(); return 1;`);
-  ok(await ev(`return document.getElementById('smdFixture').getAttribute('lang') === 'hi' && /फ़िक्स्चर/.test(document.querySelector('.ln-h1').textContent);`) === true, "language choice on first run switches to Hindi");
-  await ev(`document.querySelector('[data-act=setlang][data-l=en]').click(); document.querySelector('[data-act=pick][data-t=learn]').click(); return 1;`);
+  ok(await ev(`return document.querySelectorAll('#smdFixture [data-act=setlang], #smdFixture .ln-langrow').length === 0 && document.querySelectorAll('#smdFixture [data-act=lang]').length === 1;`) === true, "only the top-right language button, no English/Hindi row");
+  await ev(`document.querySelector('#smdFixture [data-act=lang]').click(); return 1;`);
+  ok(await ev(`return document.getElementById('smdFixture').getAttribute('lang') === 'hi' && /फ़िक्स्चर/.test(document.querySelector('.ln-h1').textContent);`) === true, "top-right language toggle on first run switches to Hindi, no duplicate English/Hindi buttons");
+  await ev(`document.querySelector('#smdFixture [data-act=lang]').click(); document.querySelector('[data-act=pick][data-t=learn]').click(); return 1;`);
   ok(await until(`return document.querySelectorAll('.ln-unit').length === 2 && !!document.querySelector('.ln-start');`), "Learn home: start card and two units");
   ok(await ev(`return !!document.querySelector('.ex-home [data-act=exopen]') && !!document.querySelector('[data-act=lnglossary]') && !!document.querySelector('[data-act=read][data-r=notes]') && !!document.querySelector('[data-act=tools]');`) === true, "Explore, glossary, notes and calculators on the Learn home");
   // lesson: every step, the check, done

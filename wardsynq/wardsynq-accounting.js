@@ -40,6 +40,11 @@ const DEFAULT_CHART = Object.freeze([
   { code: "5000", name: "Discounts allowed", type: "expense" },
   { code: "5100", name: "Bad debts written off", type: "expense" },
   { code: "5200", name: "Cost of medicines sold", type: "expense" },
+  { code: "5300", name: "Rent", type: "expense" },
+  { code: "5310", name: "Electricity, water and internet", type: "expense" },
+  { code: "5320", name: "Salaries and wages", type: "expense" },
+  { code: "5330", name: "Clinic supplies", type: "expense" },
+  { code: "5390", name: "Other expenses", type: "expense" },
 ]);
 
 function account(input) {
@@ -116,7 +121,7 @@ function closePeriod(period, entries, chart, closedPeriods) {
 const INCOME_FOR = { consultation: "4000", inpatient: "4100", pharmacy: "4200", lab: "4300", imaging: "4300" };
 /**
  * PURE. The entry a billing event implies, or null for events the books do not record.
- * event: { kind: "invoice_posted"|"payment"|"refund"|"discount"|"write_off"|"deposit", amountPaise, date,
+ * event: { kind: "invoice_posted"|"payment"|"refund"|"credit_note"|"discount"|"write_off"|"deposit", amountPaise, date,
  *          method?, category?, payer?: "patient"|"insurance", id }
  */
 function entryForBillingEvent(ev) {
@@ -128,6 +133,8 @@ function entryForBillingEvent(ev) {
     case "payment": return { date, memo: "Payment " + ev.id, source: src, lines: [{ account: cashOrBank, debit: amt }, { account: receivable, credit: amt }] };
     case "deposit": return { date, memo: "Deposit " + ev.id, source: src, lines: [{ account: cashOrBank, debit: amt }, { account: "2100", credit: amt }] };
     case "refund": return { date, memo: "Refund " + ev.id, source: src, lines: [{ account: receivable, debit: amt }, { account: cashOrBank, credit: amt }] };
+    // Money back moves cash only (refund); a service that was never given also takes back its income (credit_note).
+    case "credit_note": return { date, memo: "Credit note " + ev.id, source: src, lines: [{ account: INCOME_FOR[ev.category] || "4000", debit: amt }, { account: receivable, credit: amt }] };
     case "discount": return { date, memo: "Discount " + ev.id, source: src, lines: [{ account: "5000", debit: amt }, { account: receivable, credit: amt }] };
     case "write_off": return { date, memo: "Write-off " + ev.id, source: src, lines: [{ account: "5100", debit: amt }, { account: receivable, credit: amt }] };
     default: return null;

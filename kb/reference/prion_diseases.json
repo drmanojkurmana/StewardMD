@@ -1,6 +1,7 @@
 {
   "id": "prion_diseases",
   "name": "Prion Diseases (CJD)",
+  "hyTerms": ["prions","misfolded PrPSc","self-propagation","beta-sheet","amyloid fibrils","amyloid plaques","kuru","PrP gene","rapidly progressive dementia","RPD","focal cortical signs","diffuse rigidity","startle-sensitive myoclonus","death less than 1 year","akinetic-mute state","MRI diffusion-weighted imaging","restricted diffusion","cortical ribbon","basal ganglia","diffusion/FLAIR MRI","periodic complexes","subacute progressive ataxia","contaminated human growth hormone","Cortical ribboning","autoimmune/paraneoplastic encephalitis","Hashimoto's encephalopathy","CNS vasculitis","CBD","DLB","sporadic","Gerstmann-Straussler-Scheinker disease","GSS","fatal insomnia","iatrogenic","scrapie","bovine spongiform encephalopathy","BSE","chronic wasting disease"],
   "system": "Neurology",
   "class": "non_infective",
   "chapter": 449,
@@ -121,6 +122,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of prion diseases (cjd)."
+    },
+    {
+      "id": "prion_diseases-prion-diseases-creutzfeldt-jakob-disease-cjd-total-management-cdc-who-aan-uk-ncjdrsu",
+      "title": "Prion Diseases (Creutzfeldt-Jakob Disease: CJD) Total Management (CDC / WHO / AAN / UK NCJDRSU)",
+      "page": "/kb/pathways/prion-diseases-creutzfeldt-jakob-disease-cjd-total-management-cdc-who-aan-uk-ncjdrsu.html"
     }
   ],
   "tables": [
@@ -174,11 +180,6 @@
       "label": "CDC, CJD Diagnostic Criteria",
       "kind": "web",
       "url": "https://www.cdc.gov/creutzfeldt-jakob/hcp/clinical-overview/diagnosis.html"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 371-4",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -565,6 +566,29 @@
           "label": "No"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "prion-diseases-fig1",
+      "type": "image",
+      "title": "Creutzfeldt-Jakob Disease Pathology",
+      "src": "v1/kb/media/prion-diseases-fig1.webp",
+      "alt": "Illustration of prion protein misfolding alongside axial brain MRI showing cortical ribboning and a histological micrograph demonstrating spongiform vacuolation and amyloid plaques.",
+      "caption": "Diagram, MRI, and micrograph showing beta-sheet prions, cortical ribboning, spongiform vacuoles, and plaques. Illustration: StewardMD original.",
+      "ar": 1.3333
+    },
+    {
+      "id": "prion-diseases-fig2",
+      "type": "image",
+      "title": "Periodic sharp-wave complexes in CJD",
+      "src": "v1/kb/media/prion-diseases-fig2.webp",
+      "alt": "EEG showing periodic generalised sharp-wave complexes",
+      "caption": "EEG showing periodic generalised sharp wave complexes recurring about once per second in Creutzfeldt Jakob disease. Image: Kotta et al., CC BY 2.0, Wikimedia Commons.",
+      "ar": 1.2842,
+      "licence": "CC BY 2.0",
+      "author": "Kotta et al.",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eeg_CJD.jpg"
     }
   ]
 }

@@ -112,6 +112,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of yellow fever."
+    },
+    {
+      "id": "yellow_fever-yellow-fever-total-management-who-paho-cdc-indian-port-health-ihr",
+      "title": "Yellow Fever Total Management (WHO / PAHO / CDC / Indian Port Health IHR)",
+      "page": "/kb/pathways/yellow-fever-total-management-who-paho-cdc-indian-port-health-ihr.html"
     }
   ],
   "tables": [
@@ -159,11 +164,6 @@
       "id": "c1",
       "label": "Harrison's Principles of Internal Medicine / WHO / India national programmes",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 196-4",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -469,7 +469,7 @@
           "cite": "c2"
         }
       ],
-      "footnote": "Source footnote (a) on the Rift Valley fever case-infection ratio is not shown."
+      "footnote": "Reference footnote (a) on the Rift Valley fever case-infection ratio is not shown."
     }
   ],
   "flowcharts": [
@@ -591,6 +591,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "yellow-fever-fig1",
+      "type": "image",
+      "title": "Yellow Fever Pathology",
+      "src": "v1/kb/media/yellow-fever-fig1.webp",
+      "alt": "Medical illustration of yellow fever showing an Aedes mosquito vector, jaundiced liver and kidney, and liver histopathology demonstrating characteristic midzonal hepatocellular necrosis and apoptotic eosinophilic Councilman bodies.",
+      "caption": "Aedes mosquito, jaundiced liver, and hepatic histology showing midzonal necrosis with Councilman body. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

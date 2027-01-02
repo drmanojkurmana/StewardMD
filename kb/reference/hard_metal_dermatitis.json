@@ -1,6 +1,32 @@
 {
   "id": "hard_metal_dermatitis",
   "name": "hard metal dermatitis",
+  "hyTerms": [
+    "tungsten carbide",
+    "cobalt binder",
+    "type IV",
+    "wet-grinding coolants",
+    "Langerhans cells",
+    "spongiotic eczematous inflammation",
+    "irritant contact dermatitis",
+    "stratum corneum barrier",
+    "hand and forearm eczema",
+    "diamond polishers",
+    "cobalt-containing wheels",
+    "allergic contact dermatitis to cobalt",
+    "nickel and sometimes chromate sensitivity",
+    "hard metal lung disease",
+    "occupational asthma",
+    "Patch testing to cobalt chloride",
+    "nickel sulfate",
+    "potassium dichromate",
+    "cobalt avoidance and substitution",
+    "coolant hygiene",
+    "pompholyx (dyshidrotic eczema)",
+    "contact urticaria",
+    "topical corticosteroids",
+    "giant-cell interstitial pneumonitis"
+  ],
   "aliases": [
     "cobalt-tungsten carbide dermatitis",
     "tungsten carbide worker dermatitis"
@@ -23,7 +49,7 @@
       "Patch testing to cobalt chloride, nickel sulfate and potassium dichromate is central to diagnosis; workplace and glove assessment complements it.",
       "Management combines cobalt avoidance and substitution, improved coolant hygiene, appropriate gloves and barrier care, and treatment of the eczema."
     ],
-    "pathophysiology": "Hard metal dermatitis is predominantly a delayed-type (type IV) hypersensitivity to cobalt. Cobalt ions released from the alloy — especially when wet-grinding coolants leach metal from tools — penetrate the epidermis and bind host proteins to form haptens that are processed by Langerhans cells and presented to T lymphocytes; on re-exposure a sensitised T-cell response produces spongiotic eczematous inflammation. Superimposed irritant contact dermatitis is common, driven by coolants, solvents, abrasive dusts and repetitive wet work that damage the stratum corneum barrier, enhance penetration of allergens and lower the threshold for both irritant and allergic reactions. Frequent co-sensitisation to nickel and chromium reflects shared exposures and possibly cross-reactivity. Inhaled cobalt-tungsten carbide particles can additionally provoke immunologically mediated interstitial lung disease and asthma through separate respiratory mechanisms.",
+    "pathophysiology": "Hard metal dermatitis is predominantly a delayed-type (type IV) hypersensitivity to cobalt. Cobalt ions released from the alloy, especially when wet-grinding coolants leach metal from tools, penetrate the epidermis and bind host proteins to form haptens that are processed by Langerhans cells and presented to T lymphocytes; on re-exposure a sensitised T-cell response produces spongiotic eczematous inflammation. Superimposed irritant contact dermatitis is common, driven by coolants, solvents, abrasive dusts and repetitive wet work that damage the stratum corneum barrier, enhance penetration of allergens and lower the threshold for both irritant and allergic reactions. Frequent co-sensitisation to nickel and chromium reflects shared exposures and possibly cross-reactivity. Inhaled cobalt-tungsten carbide particles can additionally provoke immunologically mediated interstitial lung disease and asthma through separate respiratory mechanisms.",
     "additionalDifferentials": [
       "irritant contact dermatitis from coolants and wet work",
       "allergic contact dermatitis to nickel or chromate",
@@ -468,6 +494,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "hard-metal-dermatitis-fig1",
+      "type": "image",
+      "title": "Hard Metal Dermatitis Overview",
+      "src": "v1/kb/media/hard-metal-dermatitis-fig1.webp",
+      "alt": "Illustration of grinding exposure, cobalt immune mechanism inset, facial and hand eczema distribution, patch testing, and lung disease panels",
+      "caption": "Illustration of hard metal dermatitis exposure, lesions, and associations. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

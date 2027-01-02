@@ -1,6 +1,7 @@
 {
   "id": "ERYTHEMA_NODOSUM",
   "name": "Erythema nodosum",
+  "hyTerms": ["delayed-type hypersensitivity reaction","subcutaneous fat septae","septal panniculitis","circulating immune complexes","multinucleated giant cells","without primary vasculitis","tender, erythematous, non-ulcerating nodules","bilateral pretibial surfaces","without ulcerating or scarring","arthralgia","arthritis of ankles/knees","post-streptococcal","vasculitic panniculitis","tuberculosis","inflammatory bowel disease","sarcoidosis","lymphoma","nodular vasculitis/erythema induratum","Löfgren syndrome","bilateral hilar adenopathy and arthritis","deep incisional biopsy","Throat culture","antistreptolysin O titer","ESR/CRP","Tuberculin skin test","interferon-gamma release assay","Pregnancy test","lobular panniculitis","Superficial thrombophlebitis","Polyarteritis nodosa","Sweet syndrome","non-steroidal anti-inflammatory drugs","compression stockings","potassium iodide","colchicine","systemic corticosteroids"],
   "system": "Dermatology",
   "class": "non_infective",
   "chapter": null,
@@ -51,14 +52,14 @@
       "Malignancy-associated panniculitis (rare, e.g., lymphoma)"
     ],
     "additionalInvestigations": [
-      "Throat culture and antistreptolysin O titer — screen for antecedent streptococcal infection, the most common identifiable trigger",
-      "Chest radiograph — evaluate for hilar lymphadenopathy suggesting sarcoidosis or for findings of tuberculosis",
-      "Complete blood count and inflammatory markers (ESR/CRP) — assess systemic inflammatory activity, often markedly elevated",
-      "Stool studies or IBD-directed workup if gastrointestinal symptoms present — assess for inflammatory bowel disease",
-      "Tuberculin skin test or interferon-gamma release assay — evaluate for underlying tuberculosis, especially in endemic regions",
-      "Medication history review — identify possible drug-induced etiology",
-      "Skin biopsy (deep incisional, including subcutaneous fat) — confirms septal panniculitis when diagnosis is uncertain or lesions are atypical",
-      "Pregnancy test in women of childbearing age — pregnancy is a recognized trigger"
+      "Throat culture and antistreptolysin O titer: screen for antecedent streptococcal infection, the most common identifiable trigger",
+      "Chest radiograph: evaluate for hilar lymphadenopathy suggesting sarcoidosis or for findings of tuberculosis",
+      "Complete blood count and inflammatory markers (ESR/CRP): assess systemic inflammatory activity, often markedly elevated",
+      "Stool studies or IBD-directed workup if gastrointestinal symptoms present: assess for inflammatory bowel disease",
+      "Tuberculin skin test or interferon-gamma release assay: evaluate for underlying tuberculosis, especially in endemic regions",
+      "Medication history review: identify possible drug-induced etiology",
+      "Skin biopsy (deep incisional, including subcutaneous fat): confirms septal panniculitis when diagnosis is uncertain or lesions are atypical",
+      "Pregnancy test in women of childbearing age: pregnancy is a recognized trigger"
     ],
     "redFlags": [
       "Ulcerating, unilateral, or persistent nodules beyond 6-8 weeks, suggesting an alternative diagnosis such as nodular vasculitis or vasculitic panniculitis",
@@ -75,14 +76,14 @@
     ],
     "prognosis": "Erythema nodosum is typically self-limited, with lesions resolving spontaneously over 3-6 weeks without scarring, though it may recur if the underlying trigger persists or recurs. Prognosis is generally excellent and closely tied to management of any identified underlying condition.",
     "references": [
-      "Harrison's Principles of Internal Medicine, 22e — Chapter on Skin Manifestations of Internal Disease (Panniculitis/Erythema Nodosum)"
+      "Harrison's Principles of Internal Medicine, 22e: Chapter on Skin Manifestations of Internal Disease (Panniculitis/Erythema Nodosum)"
     ],
     "crossLinks": [
       "sarcoidosis",
       "inflammatory_bowel_disease"
     ],
     "management": [
-      "Identify and treat the underlying trigger — antecedent streptococcal infection, a culprit drug, tuberculosis, sarcoidosis, or inflammatory bowel disease",
+      "Identify and treat the underlying trigger: antecedent streptococcal infection, a culprit drug, tuberculosis, sarcoidosis, or inflammatory bowel disease",
       "Relieve symptoms with rest, leg elevation, and non-steroidal anti-inflammatory drugs for pain and inflammation",
       "Use compression stockings to reduce lower-limb discomfort and swelling",
       "For persistent or refractory lesions, consider potassium iodide or colchicine once infection has been excluded",
@@ -121,6 +122,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of erythema nodosum."
+    },
+    {
+      "id": "ERYTHEMA_NODOSUM-erythema-nodosum-total-management-aad-bad-indian-tb-leprosy-context",
+      "title": "Erythema Nodosum Total Management (AAD / BAD / Indian TB & Leprosy Context)",
+      "page": "/kb/pathways/erythema-nodosum-total-management-aad-bad-indian-tb-leprosy-context.html"
     }
   ],
   "tables": [
@@ -441,7 +447,7 @@
               "text": "Pain and inflammation"
             },
             {
-              "text": "No dose in source"
+              "text": "No dose in the reference"
             }
           ],
           "cite": "c2"
@@ -627,6 +633,15 @@
       "alt": "Clinical image showing multiple tender, erythematous to violaceous, non-ulcerating nodules on the bilateral pretibial surfaces of a patient's legs.",
       "caption": "Tender, erythematous, non-ulcerating pretibial nodules, bilateral and symmetric. Illustration: StewardMD original.",
       "ar": 1.8349
+    },
+    {
+      "id": "erythema-nodosum-fig2",
+      "type": "image",
+      "title": "Erythema Nodosum Histology",
+      "src": "v1/kb/media/erythema-nodosum-fig2.webp",
+      "alt": "Skin histology showing septal inflammatory infiltrate between fat lobules under dermis",
+      "caption": "Histology showing septal panniculitis with inflammatory infiltrate. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

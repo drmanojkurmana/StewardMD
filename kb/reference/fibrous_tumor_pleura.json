@@ -1,6 +1,7 @@
 {
   "id": "fibrous_tumor_pleura",
   "name": "Solitary fibrous tumour of the pleura",
+  "hyTerms": ["CD34-positive fibroblast-like mesenchymal cells","submesothelial pleura","intrachromosomal NAB2-STAT6 gene fusion","nuclear STAT6 immunopositivity","pedunculated mass","high mitotic activity","necrosis","infiltrative growth","insulin-like growth factor","refractory hypoglycaemia","Doege-Potter syndrome","mesenchymal tumour","visceral pleura","diffuse malignant mesothelioma","asbestos exposure","pedunculated pleural-based mass","hypertrophic osteoarthropathy","nuclear STAT6 expression","Complete surgical resection","prolonged imaging follow-up","Recurrent symptomatic hypoglycaemia","high mitotic count","Contrast-enhanced CT of the thorax","MRI","pedunculated stalk","PET-CT","Blood glucose monitoring","Malignant pleural mesothelioma","Peripheral bronchial carcinoma","Pleural metastasis","Neurogenic tumour","fibrous plaque","pleural sarcomas","clear margins","glucose support","STAT6 and CD34 immunohistochemistry","Radiotherapy","systemic therapy","Long-term imaging surveillance"],
   "aliases": [
     "SFTP",
     "benign fibrous mesothelioma",
@@ -106,6 +107,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of solitary fibrous tumour of the pleura."
+    },
+    {
+      "id": "fibrous_tumor_pleura-solitary-fibrous-tumour-sft-total-management-nccn-2025-2026-esmo-soft-tissue-sarcoma",
+      "title": "Solitary Fibrous Tumour (SFT) Total Management (NCCN 2025/2026 / ESMO Soft Tissue Sarcoma)",
+      "page": "/kb/pathways/solitary-fibrous-tumour-sft-total-management-nccn-2025-2026-esmo-soft-tissue-sarcoma.html"
     }
   ],
   "tables": [
@@ -446,6 +452,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "fibrous-tumor-pleura-fig1",
+      "type": "image",
+      "title": "SFTP: Imaging and Histology",
+      "src": "v1/kb/media/fibrous-tumor-pleura-fig1.webp",
+      "alt": "A composite image showing a CT scan of the chest with a well-defined, pleural-based mass, and an inset of immunohistochemistry demonstrating nuclear STAT6 expression.",
+      "caption": "CT shows a well-defined pleural mass; histology reveals nuclear STAT6 expression. Illustration: StewardMD original.",
+      "ar": 1.8349
     }
   ]
 }

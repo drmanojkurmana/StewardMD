@@ -1,6 +1,7 @@
 {
   "id": "large_medium_vessel_vasculitis_long_case",
   "name": "Large Medium Vessel Vasculitis Long Case",
+  "hyTerms": ["Granulomatous large-vessel inflammation","temporal arteritis","Takayasu stenoses","PAN","hep-B aneurysms","Kawasaki","coronary aneurysms","GCA","IVIG","strawberry","Temporal biopsy halo","ESR CRP","Angiography stenosis maps","four-limb pulses","Atherosclerosis","fibromuscular"],
   "aliases": [
     "Jaw scalp temporal beaded steroids-blind",
     "Pulseless young claudicant bruits stenosis",
@@ -34,6 +35,29 @@
       "Temporal biopsy halo with ESR CRP",
       "Angiography stenosis maps with four-limb pulses",
       "Hep-B Kawasaki echo with TB screens"
+    ],
+    "management": [
+      "Suspected GCA: start prednisolone 40 to 60 mg at once (IV methylprednisolone for visual loss), then confirm with temporal artery ultrasound or biopsy",
+      "Spare steroids with tocilizumab, or upadacitinib (FDA Apr 2025), or methotrexate",
+      "Takayasu: steroids with methotrexate, tocilizumab or a TNF inhibitor; revascularise when quiescent",
+      "Polyarteritis nodosa: steroids and cyclophosphamide; with hepatitis B, antivirals and plasma exchange",
+      "Kawasaki: IVIG 2 g/kg within 10 days with aspirin; echo for coronary aneurysms"
+    ],
+    "references": [
+      "2021 ACR/VF Guideline for Giant Cell Arteritis and Takayasu Arteritis",
+      "EULAR 2018 recommendations for large vessel vasculitis",
+      "FDA approval of upadacitinib for GCA, Apr 2025"
     ]
-  }
+  },
+  "figures": [
+    {
+      "id": "large-medium-vessel-vasculitis-long-case-fig1",
+      "type": "image",
+      "title": "Large and Medium Vessel Vasculitis",
+      "src": "v1/kb/media/large-medium-vessel-vasculitis-long-case-fig1.webp",
+      "alt": "Illustration comparing large-vessel vasculitis showing aortic arch stenosis with fragmented elastic lamina against medium-vessel vasculitis demonstrating segmental fibrinoid necrosis and beaded arterial microaneurysms.",
+      "caption": "Aortic arch stenosis with elastic lamina fragmentation and medium-artery beaded microaneurysms. Illustration: StewardMD original.",
+      "ar": 1.3333
+    }
+  ]
 }

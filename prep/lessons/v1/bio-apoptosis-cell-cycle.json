@@ -1,5 +1,5 @@
 {
- "module": "bio-apoptosis-cell-cycle",
+ "module": "bio-gene-regulation",
  "subject": "biochemistry",
  "title": "Cellular homeostasis: apoptosis cascades, caspases, and cell cycle checkpoints",
  "minutes": 6,
@@ -90,7 +90,7 @@
    }
   },
   {
-   "tx": "Intracellular stress triggers BH3-only sensors to activate Bax and Bak in the mitochondrial membrane. Released cytochrome c forms the apoptosome to activate caspase-9 and downstream executioner caspases. The intrinsic mitochondrial pathway is regulated by the balance between pro-apoptotic and anti-apoptotic Bcl-2 family proteins.",
+   "tx": "Intracellular stress triggers BH3-only sensors to activate Bax and Bak in the mitochondrial membrane. Released cytochrome c forms the apoptosome to activate caspase-9 and downstream executioner **caspases**. The intrinsic mitochondrial pathway is regulated by the balance between pro-apoptotic and anti-apoptotic Bcl-2 family proteins.",
    "say": "Intracellular stress triggers BH3-only sensors to activate Bax and Bak in the mitochondrial membrane. Released cytochrome c forms the apoptosome to activate caspase-9 and downstream executioner caspases. The intrinsic mitochondrial pathway is regulated by the balance between pro-apoptotic and anti-apoptotic Bcl-2 family proteins.",
    "vis": {
     "kind": "image",
@@ -177,6 +177,62 @@
      [
       "k4",
       "k5"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "The image traces DNA damage signalling through p53 to p21, which blocks Cyclin D CDK4/6 complexes to impose G1 arrest, while phosphorylated pRb releases E2F to drive S phase genes. When breaks appear, the **p53** suppressor raises **p21**, which inhibits the cyclin complexes and holds the cell at the G1 boundary for repair. Without this brake, freed **E2F** switches on the genes for S phase entry.",
+   "say": "DNA breaks activate p53, which raises p21 to block the cyclin complexes that would otherwise phosphorylate pRb. Unphosphorylated pRb keeps E2F held back, so the cell arrests at the G1 boundary for repair. Once pRb is phosphorylated, freed E2F turns on genes needed for S phase.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/bio-apoptosis-cell-cycle-gen1.webp",
+    "alt": "Damaged DNA signals through p53 and p21 to block cyclin complexes and arrest the cell in G1.",
+    "caption": "p53 and p21 signalling imposing G1 arrest on the cell cycle, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: The intrinsic mitochondrial apoptosis pathway is regulated by Bcl-2 family proteins, culminating in cytochrome c release and apoptosome-mediated activation of initiator caspase-9. The extrinsic pathway is activated by death receptors Fas and TNF receptor 1 via caspase-8. Executioner caspases 3 and 6 cleave structural proteins. The G1-S checkpoint is governed by p53 and retinoblastoma protein.",
+   "say": "High-yield for the exam: The intrinsic mitochondrial apoptosis pathway is regulated by Bcl-2 family proteins, culminating in cytochrome c release and apoptosome-mediated activation of initiator caspase-9. The extrinsic pathway is activated by death receptors Fas and TNF receptor 1 via caspase-8. Executioner caspases 3 and 6 cleave structural proteins. The G1-S checkpoint is governed by p53 and retinoblastoma protein.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Pro-apoptotic proteins",
+      "Bax and Bak form oligomeric pores in outer mitochondrial membrane"
+     ],
+     [
+      "Anti-apoptotic proteins",
+      "Bcl-2, Bcl-xL, and Mcl-1 prevent cytochrome c release"
+     ],
+     [
+      "Apoptosome assembly",
+      "Cytochrome c binds Apaf-1 and procaspase-9 in presence of dATP"
+     ],
+     [
+      "Extrinsic death receptors",
+      "Fas (CD95) and TNFR1 recruit FADD adaptor, activating caspase-8"
+     ],
+     [
+      "Executioner caspases",
+      "Caspase-3, caspase-6, and caspase-7 execute terminal DNA and protein cleavage"
+     ],
+     [
+      "p53 molecular action",
+      "Induces p21 to inhibit cyclin-CDK complexes, arresting cells at G1-S boundary"
+     ],
+     [
+      "Retinoblastoma function",
+      "Hypophosphorylated active Rb binds E2F transcription factor, halting cell cycle progression"
+     ],
+     [
+      "DNA laddering pattern",
+      "Endonuclease cleavage into internucleosomal 180 to 200 base pair fragments"
      ]
     ]
    }

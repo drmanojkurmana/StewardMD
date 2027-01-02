@@ -1,6 +1,7 @@
 {
   "id": "adhesive_capsulitis",
   "name": "Adhesive capsulitis (frozen shoulder)",
+  "hyTerms": ["glenohumeral joint capsule","rotator interval","coracohumeral ligament","global restriction","Loss of passive external rotation","freezing phase","frozen phase","thawing phase","diabetes mellitus","thyroid dysfunction","self-limiting","corticosteroid injection","hydrodilatation","manipulation under anaesthesia","arthroscopic capsular release","axillary view","Rotator cuff tear","Subacromial impingement","Glenohumeral osteoarthritis","Calcific tendinitis","Locked posterior shoulder dislocation","Cervical radiculopathy","reduced joint volume"],
   "aliases": [
     "frozen shoulder",
     "periarthritis of the shoulder",
@@ -107,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of adhesive capsulitis (frozen shoulder)."
+    },
+    {
+      "id": "adhesive_capsulitis-frozen-shoulder-adhesive-capsulitis-total-management-aaos-uk-frost-lancet-nice",
+      "title": "Frozen Shoulder (Adhesive Capsulitis) Total Management (AAOS / UK FROST Lancet / NICE)",
+      "page": "/kb/pathways/frozen-shoulder-adhesive-capsulitis-total-management-aaos-uk-frost-lancet-nice.html"
     }
   ],
   "tables": [
@@ -464,6 +470,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "adhesive-capsulitis-fig1",
+      "type": "image",
+      "title": "Adhesive Capsulitis Glenohumeral Pathology",
+      "src": "v1/kb/media/adhesive-capsulitis-fig1.webp",
+      "alt": "Anatomical cutaway of a glenohumeral joint showing a fibrotic, thickened joint capsule with contracture of the coracohumeral ligament, scarred rotator interval, and obliterated axillary recess.",
+      "caption": "Shoulder joint illustration showing capsule thickening, rotator interval fibrosis, and obliterated axillary recess. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

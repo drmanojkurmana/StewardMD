@@ -1,6 +1,7 @@
 {
   "id": "ipmn",
   "name": "Intraductal papillary mucinous neoplasm",
+  "hyTerms": ["mucin-secreting columnar epithelium","main-duct, branch-duct, or mixed type","fish-mouth papilla","patulous, mucin-extruding ampulla","enhancing mural nodule","main pancreatic duct dilatation","Obstructive jaundice","worrisome features","high-risk stigmata","CA 19-9","MRI with MRCP","Endoscopic ultrasound with fine-needle aspiration","Cyst fluid CEA","KRAS and GNAS mutations","Mucinous cystic neoplasm","Serous cystadenoma","Pancreatic pseudocyst","pancreaticoduodenectomy or distal pancreatectomy","pancreatic enzyme replacement","abrupt duct calibre change","adenoma-to-carcinoma sequence"],
   "aliases": [
     "IPMN",
     "branch-duct IPMN",
@@ -62,11 +63,12 @@
     "references": [
       "Sleisenger and Fordtran's Gastrointestinal and Liver Disease",
       "International (Fukuoka/Kyoto) consensus guidelines on IPMN of the pancreas",
-      "European evidence-based guidelines on pancreatic cystic neoplasms"
+      "European evidence-based guidelines on pancreatic cystic neoplasms",
+      "Ohtsuka T, et al. International evidence-based Kyoto guidelines for the management of intraductal papillary mucinous neoplasm of the pancreas. Pancreatology 2024;24:255-270"
     ],
     "crossLinks": [],
     "management": [
-      "Stratify risk using worrisome features and high-risk stigmata to decide between surveillance and resection",
+      "Stratify risk using worrisome features and high-risk stigmata to decide between surveillance and resection, following the 2024 Kyoto guidelines, which add rapid cyst growth of 2.5 mm or more a year and a newly raised CA19-9 as worrisome features and allow surveillance to stop in stable small branch-duct lesions in older or frail patients",
       "Surveil branch-duct lesions without worrisome features with serial MRI/MRCP and endoscopic ultrasound",
       "Resect main-duct, mixed-type and high-risk lesions surgically by pancreaticoduodenectomy or distal pancreatectomy given their malignant potential",
       "Characterise indeterminate lesions with endoscopic ultrasound and fine-needle aspiration for cyst fluid analysis and mural nodule assessment",
@@ -113,6 +115,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of intraductal papillary mucinous neoplasm."
+    },
+    {
+      "id": "ipmn-intraductal-papillary-mucinous-neoplasm-ipmn-total-management-kyoto-2024-acg-aga-nccn",
+      "title": "Intraductal Papillary Mucinous Neoplasm (IPMN) Total Management (Kyoto 2024 / ACG / AGA / NCCN)",
+      "page": "/kb/pathways/intraductal-papillary-mucinous-neoplasm-ipmn-total-management-kyoto-2024-acg-aga-nccn.html"
     }
   ],
   "tables": [
@@ -142,7 +149,7 @@
         ],
         [
           "Management Strategy",
-          "Stratify risk using worrisome features and high-risk stigmata to decide between surveillance and resection",
+          "Stratify risk using worrisome features and high-risk stigmata to decide between surveillance and resection, following the 2024 Kyoto guidelines, which add rapid cyst growth of 2.5 mm or more a year and a newly raised CA19-9 as worrisome features and allow surveillance to stop in stable small branch-duct lesions in older or frail patients",
           "Core treatment modality"
         ],
         [
@@ -462,6 +469,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "ipmn-fig1",
+      "type": "image",
+      "title": "Intraductal Papillary Mucinous Neoplasm Pathology",
+      "src": "v1/kb/media/ipmn-fig1.webp",
+      "alt": "Diagram of the pancreas showing main duct dilation, papillary mural projections, and branch cysts, alongside an endoscopic view of mucin extruding from the ampulla.",
+      "caption": "Cutaway diagram of pancreatic ducts with papillary projections and endoscopic mucin extrusion. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

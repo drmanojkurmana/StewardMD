@@ -3,7 +3,7 @@
  "module": "mcc-ac-asthma",
  "subject": "mcc-acute-care",
  "title": "Severe asthma: recognition and acute management",
- "minutes": 5,
+ "minutes": 6,
  "steps": [
   {
    "tx": "Severe asthma exacerbation is a **medical emergency** that does not settle with initial bronchodilators. Grade severity first using speech, respiratory rate, heart rate, SpO2 on air and peak expiratory flow (PEF). Severe features include inability to speak in full sentences, SpO2 below 92% on air, respiratory rate above 30 per minute, a quiet chest, and PEF or FEV1 below 50% of predicted. A **quiet chest** with poor air entry is a warning sign of worsening obstruction, not improvement.",
@@ -37,6 +37,17 @@
       "Below 92%"
      ]
     ]
+   }
+  },
+  {
+   "tx": "The pair contrasts a wide open normal bronchus with an asthmatic one choked by swollen lining, tight muscle and a **mucus plug** that leaves only a slit of **lumen**. This **obstruction** explains why air entry falls as attacks worsen. A quiet chest with poor air entry therefore warns of severe disease, alongside broken speech, fast breathing and low oxygen readings.",
+   "say": "Two airway cross sections sit side by side. On the left the healthy tube is wide and clear, while on the right the asthmatic tube is swollen, its muscle clamped tight, with sticky mucus blocking almost the whole opening. That shrinking airway is why less air moves in a bad attack. When the chest goes quiet because little air enters, the patient is getting worse, not better, and severity scores using speech, breathing rate and oxygen confirm it.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/mcc-ac-asthma-gen1.webp",
+    "alt": "Paired bronchial cross sections compare a wide normal lumen with a swollen mucus plugged asthmatic airway.",
+    "caption": "Normal bronchus beside constricted mucus plugged asthmatic bronchus Illustration: StewardMD original.",
+    "ar": 1.3393
    }
   },
   {
@@ -93,6 +104,51 @@
    "tx": "A **raised PaCO2** in asthma signals near-fatal disease, not recovery, and needs ICU care and possible ventilation. Admit any life-threatening or near-fatal feature. Before discharge, complete the steroid course, start or step up ICS-containing controller therapy, check inhaler technique, give a written action plan, and review in 2 to 7 days. Address red flags for fatal asthma, such as prior intubation, poor adherence and psychosocial problems.",
    "say": "A raised carbon dioxide level in asthma signals near-fatal disease, not recovery, and needs intensive care and possible ventilation. Admit any life-threatening or near-fatal feature. Before discharge, complete the steroid course, start or step up inhaled corticosteroid controller therapy, check inhaler technique, give a written action plan, and review in 2 to 7 days. Address red flags for fatal asthma, such as prior intubation, poor adherence and psychosocial problems.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Grade severe asthma before treatment escalates. Inability to speak in full sentences, saturation below 92% on air, respiratory rate above 30, a **quiet chest**, and peak flow below 50% of predicted mark severe disease. A quiet chest means worsening obstruction, not recovery. A raised **PaCO2** is near-fatal and needs intensive care. Give oxygen only if saturation is below 92%, aiming for 92 to 95%. Start oral prednisolone 40 to 50 mg within the first hour. Review in 2 to 7 days after discharge.",
+   "say": "High-yield for the exam: Grade severe asthma before treatment escalates. Inability to speak in full sentences, saturation below 92% on air, respiratory rate above 30, a quiet chest, and peak flow below 50% of predicted mark severe disease. A quiet chest means worsening obstruction, not recovery. A raised PaCO2 is near-fatal and needs intensive care. Give oxygen only if saturation is below 92%, aiming for 92 to 95%. Start oral prednisolone 40 to 50 mg within the first hour. Review in 2 to 7 days after discharge.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Severe speech",
+      "Cannot complete full sentences"
+     ],
+     [
+      "Severe oxygen",
+      "Saturation below 92% on air"
+     ],
+     [
+      "Severe rate",
+      "Above 30 breaths per minute"
+     ],
+     [
+      "Quiet chest",
+      "Worsening obstruction, not recovery"
+     ],
+     [
+      "Life-threatening",
+      "Drowsy, exhausted or silent chest"
+     ],
+     [
+      "Oxygen rule",
+      "Give only if below 92%"
+     ],
+     [
+      "Early steroid",
+      "Prednisolone in the first hour"
+     ],
+     [
+      "Raised PaCO2",
+      "Near-fatal, arrange intensive care"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [],

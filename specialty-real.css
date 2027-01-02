@@ -1,0 +1,39 @@
+/* Specialty engine: the real picture button and frame (specialty-real.js). It reads the --sp-* tokens only, so each module keeps
+   its own colours. The hidden drawing keeps its space, so the figure keeps its height; it grows only when the words need more. */
+.sp-root .sr { margin: 12px 0 0; }
+.sp-root .sr.slim { max-width: 460px; margin-left: auto; margin-right: auto; }
+.sp-root .sr-bar { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-bottom: 4px; }
+/* 50px, because the app draws its pages at 0.9 on the smallest phones: still 44 there. */
+.sp-root .sr-btn { min-height: 50px; min-width: 116px; padding: 0 16px; border: 1px solid var(--sp-line); border-radius: 12px; background: var(--sp-s1); color: var(--sp-text); font-size: 15px; font-weight: 600; transition: transform 140ms var(--sp-ease), background-color 160ms ease; -webkit-user-select: none; user-select: none; }
+.sp-root .sr-btn:active, .sp-root .sr-step:active { transform: scale(.97); background: var(--sp-s2); }
+.sp-root .sr-nav { display: flex; align-items: center; margin-right: auto; }
+.sp-root .sr:not(.on) .sr-nav { visibility: hidden; }
+.sp-root .sr-step { width: 50px; height: 50px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 12px; background: none; color: var(--sp-text); transition: transform 140ms var(--sp-ease), background-color 160ms ease; }
+.sp-root .sr-step.back svg { transform: rotate(180deg); }
+.sp-root .sr-n { min-width: 44px; text-align: center; font-size: 14px; color: var(--sp-mut); white-space: nowrap; font-variant-numeric: tabular-nums; }
+/* Both views share one grid cell. A figure's own top margin would leave a gap under the button. */
+.sp-root .sr-box { display: grid; grid-template-columns: minmax(0, 1fr); container-type: inline-size; }
+.sp-root .sr-drawn, .sp-root .sr-real { grid-area: 1 / 1; min-width: 0; }
+.sp-root .sr-drawn > :first-child { margin-top: 0; }
+.sp-root .sr-drawn > .sp-seg:not(:first-child) { margin-top: 12px; }
+.sp-root .sr.on:not(.keep) .sr-drawn { visibility: hidden; }
+.sp-root .sr:not(.on) .sr-real { display: none; }
+.sp-root .sr-real { display: flex; flex-direction: column; }
+.sp-root .sr.keep .sr-real { grid-area: 1 / 1; margin-bottom: 20px; } .sp-root .sr.keep .sr-drawn { grid-area: 2 / 1; }
+.sp-root .sr-frame { position: relative; flex: 1 1 220px; min-height: 220px; max-height: max(220px, calc(100cqw * var(--sr-r))); border-radius: 14px; overflow: hidden; background: var(--sp-s1); }
+.sp-root .sr.keep .sr-frame { flex: 0 0 auto; height: min(calc(100cqw * var(--sr-r)), 60vh); }
+.sp-root .sr-open { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; } .sp-root .sr-open:focus-visible { outline-offset: -3px; }
+.sp-root .sr-m { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; transition: opacity 160ms ease; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+.sp-root .sr-frame:not([data-state="ok"]) .sr-m { opacity: 0; }
+.sp-root .sr-wait, .sp-root .sr-err { position: absolute; inset: 0; display: none; margin: 0; padding: 16px; text-align: center; font-size: 15px; line-height: 1.5; color: var(--sp-mut); }
+.sp-root [data-state="wait"] > .sr-wait, .sp-root [data-state="err"] > .sr-err { display: grid; place-content: center; justify-items: center; gap: 12px; } .sp-root [data-state="err"] > .sr-open { display: none; }
+.sp-root .sr-err p { margin: 0; color: var(--sp-text); max-width: 34ch; }
+.sp-root .sr-cap { flex: 0 0 auto; padding-top: 8px; font-size: 15px; line-height: 1.5; color: var(--sp-text); } .sp-root .sr-cap p { margin: 0 0 4px; max-width: 64ch; text-wrap: pretty; overflow-wrap: anywhere; }
+.sp-root .sr-side { font-weight: 600; } .sp-root .sr-cap .sr-tap, .sp-root .sr-cap .sr-cred { font-size: 13px; color: var(--sp-mut); }
+.sp-root .sr-cred a { display: flex; width: fit-content; align-items: center; min-height: 50px; padding: 0 8px; margin: 0 -8px; color: var(--sp-link); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--sp-link-line); }
+/* No tap line while there is nothing to tap. */
+.sp-root .sr-frame:not([data-state="ok"]) + .sr-cap .sr-tap { visibility: hidden; }
+.sp-root .sr-zoom.pre { transform: none; } /* a scale would spoil the size the zoom stage measures */
+.sp-root .sp-zcap.sr-cap { padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); max-height: 34vh; overflow-y: auto; }
+@media (hover: hover) and (pointer: fine) { .sp-root .sr-btn:hover, .sp-root .sr-step:hover { background: var(--sp-s2); } }
+@media (prefers-reduced-motion: reduce) { .sp-root .sr-btn:active, .sp-root .sr-step:active { transform: none; } }

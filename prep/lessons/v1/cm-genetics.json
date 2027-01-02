@@ -3,7 +3,7 @@
  "module": "cm-genetics",
  "subject": "community-medicine",
  "title": "Genetics and public health: core principles for NEET-PG and INI-CET",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "**Population genetics** studies the genetic composition of populations and the factors that change inherited trait frequencies. The central principle is the **Hardy-Weinberg law**, which states that allele frequencies stay constant from generation to generation when no disturbing forces act. It assumes a large, static population with random mating, no mutation, no natural selection, and no net migration. Real human populations rarely meet these conditions.",
@@ -106,6 +106,62 @@
      [
       "c",
       "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "The photo shows heel prick sampling onto a **Guthrie card**, with drying **blood spots** filling the printed circles. The laboratory measures phenylalanine to detect **phenylketonuria** soon after birth, when treatment can prevent harm. Carrier screening before pregnancy and counselling after an affected birth complete the community genetics plan in the lesson.",
+   "say": "The photo shows newborn screening in action. A small heel prick supplies blood drops that fill the circles on a Guthrie filter card. After drying, the spots are tested for raised phenylalanine to detect phenylketonuria early. Carrier screening before pregnancy and counselling after an affected birth complete the community genetics package described in the lesson.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/cm-genetics-gen1.webp",
+    "alt": "Gloved hands collect a heel blood drop from a newborn onto a filter card with drying spots.",
+    "caption": "Newborn heel sampling onto a filter card Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Hardy Weinberg equilibrium keeps allele frequencies constant in a large randomly mating population with no mutation, selection or migration. Consanguineous marriage raises autosomal recessive disorders such as phenylketonuria but does not raise dominant traits. Prospective counselling screens carriers before pregnancy, retrospective counselling follows an affected birth, and the Guthrie heel prick test detects phenylketonuria in newborns.",
+   "say": "High-yield for the exam: Hardy Weinberg equilibrium keeps allele frequencies constant in a large randomly mating population with no mutation, selection or migration. Consanguineous marriage raises autosomal recessive disorders such as phenylketonuria but does not raise dominant traits. Prospective counselling screens carriers before pregnancy, retrospective counselling follows an affected birth, and the Guthrie heel prick test detects phenylketonuria in newborns.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Hardy Weinberg condition",
+      "Random mating, no mutation, selection or migration"
+     ],
+     [
+      "Founder effect meaning",
+      "Small settler group carries limited gene variants"
+     ],
+     [
+      "Heterozygote advantage example",
+      "Sickle cell trait persists despite malaria pressure"
+     ],
+     [
+      "Eugenics term coined by",
+      "Sir Francis Galton coined eugenics"
+     ],
+     [
+      "Euthenics meaning",
+      "Improve environment so genotype expresses well"
+     ],
+     [
+      "Consanguinity effect",
+      "Raises recessive and polygenic disorders"
+     ],
+     [
+      "Both carriers recessive risk",
+      "One in four offspring affected"
+     ],
+     [
+      "Guthrie test detects",
+      "Raised blood phenylalanine in phenylketonuria"
      ]
     ]
    }

@@ -40,6 +40,17 @@
    }
   },
   {
+   "tx": "The film shows **mature small lymphocytes** with dense **clumped chromatin** scattered among red cells, plus pale smeared **smudge cells** left when fragile cells break during spreading. This pattern supports **chronic lymphocytic leukaemia** in an adult, where the count runs high and markers confirm lineage. Spotting smudge cells should prompt full counts and immunophenotyping rather than reassurance.",
+   "say": "Look at the small mature lymphocytes with clumped chromatin and the pale smudge cells among the red cells. This is the classic blood film of chronic lymphocytic leukaemia. When you see it, order a full lymphocyte count and marker studies to confirm the diagnosis.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/pat-non-hodgkin-lymphoma-gen1.webp",
+    "alt": "Blood film showing mature small lymphocytes with clumped chromatin and pale smudge cells among red cells.",
+    "caption": "Blood film of chronic lymphocytic leukaemia showing small lymphocytes and smudge cells, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Translocations define several entities. **t(14;18)** places BCL2 next to the IGH locus in follicular lymphoma, blocking apoptosis. **t(11;14)** juxtaposes cyclin D1 with IGH in **mantle cell lymphoma**, which is CD5 positive and CD23 negative. **t(8;14)** moves **c-MYC** to IGH in Burkitt lymphoma, the commonest translocation in that disease at about 80 percent.",
    "say": "Translocations define several entities. T(14;18) places BCL2 next to the IGH locus in follicular lymphoma, blocking apoptosis. T(11;14) juxtaposes cyclin D1 with IGH in mantle cell lymphoma, which is CD5 positive and CD23 negative. T(8;14) moves c-MYC to IGH in Burkitt lymphoma, the commonest translocation in that disease at about 80 percent.",
    "vis": {
@@ -112,6 +123,51 @@
       "TRAP positive"
      ]
     }
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Non Hodgkin lymphoma grade sets prognosis. Diffuse large B cell lymphoma is the commonest aggressive type. Chronic lymphocytic leukaemia shows lymphocytes above 5000, smudge cells, and CD5 with CD23. Follicular lymphoma has t(14;18) and BCL2. Mantle cell lymphoma has t(11;14), cyclin D1, and CD5 without CD23. Burkitt lymphoma has t(8;14), a starry sky, and no BCL2. Early gastric MALT lymphoma from Helicobacter is treated with antibiotics.",
+   "say": "High-yield for the exam: Non Hodgkin lymphoma grade sets prognosis. Diffuse large B cell lymphoma is the commonest aggressive type. Chronic lymphocytic leukaemia shows lymphocytes above 5000, smudge cells, and CD5 with CD23. Follicular lymphoma has t(14;18) and BCL2. Mantle cell lymphoma has t(11;14), cyclin D1, and CD5 without CD23. Burkitt lymphoma has t(8;14), a starry sky, and no BCL2. Early gastric MALT lymphoma from Helicobacter is treated with antibiotics.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Aggressive leader",
+      "Diffuse large B cell lymphoma"
+     ],
+     [
+      "Extranodal site",
+      "Gastrointestinal tract, stomach often"
+     ],
+     [
+      "CLL count",
+      "Lymphocytes above 5000"
+     ],
+     [
+      "CLL film and marks",
+      "Smudge cells, CD5 and CD23"
+     ],
+     [
+      "Follicular gene",
+      "t(14;18) activates BCL2"
+     ],
+     [
+      "Mantle marks",
+      "t(11;14), cyclin D1, CD23 negative"
+     ],
+     [
+      "Burkitt pattern",
+      "Starry sky, t(8;14), no BCL2"
+     ],
+     [
+      "MALT first step",
+      "Antibiotics for early Helicobacter disease"
+     ]
+    ]
    }
   }
  ],

@@ -1,6 +1,7 @@
 {
   "id": "peripheral_arterial_disease_and_acute_limb_ischemia",
   "name": "Peripheral Arterial Disease, Acute Limb Ischemia, and Revascularization",
+  "hyTerms": ["atherosclerotic plaque","embolic occlusion","plaque rupture and thrombosis","skeletal muscle ischemia","Ankle-brachial index < 0.9","< 0.5 indicates severe disease","ankle pressure < 50 mmHg","CLTI","6 Ps","Poikilothermia","Pulselessness","motor paralysis","emergency revascularization","IV heparin bolus","four-compartment calf fasciotomy","myonecrosis","toe pressures","Arterial duplex ultrasonography","Computed tomography angiography (CTA)","Digital subtraction angiography (DSA)","Neurogenic claudication","lumbar spinal canal stenosis","phlegmasia cerulea dolens","Acute compartment syndrome","Diabetic peripheral sensory neuropathy","abdominal aorta and lower extremities"],
   "aliases": [
     "PAD",
     "Intermittent claudication",
@@ -38,5 +39,23 @@
       "Computed tomography angiography (CTA) of the abdominal aorta and lower extremities",
       "Digital subtraction angiography (DSA) with catheter intervention"
     ]
-  }
+  },
+  "figures": [
+    {
+      "id": "peripheral-arterial-disease-and-acute-limb-ischemia-fig1",
+      "type": "image",
+      "title": "Acute limb ischemia ultrasound",
+      "src": "v1/kb/media/peripheral-arterial-disease-and-acute-limb-ischemia-fig1.webp",
+      "alt": "Duplex ultrasound panels showing abrupt occlusion, absent distal flow and dampened waveform",
+      "caption": "Doppler ultrasound showing arterial occlusion and dampened waveform. Illustration: StewardMD original.",
+      "ar": 1.3405
+    }
+  ],
+  "algorithms": [
+    {
+      "id": "peripheral_arterial_disease_and_acute_limb_ischemia-acute-limb-ischaemia-ali-total-management-2024-esc-esvs",
+      "title": "Acute Limb Ischaemia (ALI) Total Management (2024 ESC / ESVS)",
+      "page": "/kb/pathways/acute-limb-ischaemia-ali-total-management-2024-esc-esvs.html"
+    }
+  ]
 }

@@ -1,6 +1,7 @@
 {
   "id": "arteriovenous_malformation_brain",
   "name": "Cerebral arteriovenous malformation",
+  "hyTerms": ["abnormal tangle (nidus) of vessels","Antiepileptic drug therapy","associated flow-related aneurysm","associated aneurysms","bypassing the normal capillary network","Cavernous malformation","CT and CT angiography","Digital subtraction angiography","Dural arteriovenous fistula","endovascular embolisation","feeding arteries, nidus, and draining veins","intracerebral, intraventricular, or subarachnoid","intracranial haemorrhage","microsurgical resection","MRI and MR angiography","Multimodal treatment in complex lesions","neurosurgical evacuation of significant haematoma","nidus of abnormal channels","raised intracranial pressure","Spetzler-Martin grade","steal effect and venous hypertension","stereotactic radiosurgery","Surveillance angiography to confirm complete obliteration","vascular steal","venous drainage pattern"],
   "aliases": [
     "AVM",
     "brain AVM",
@@ -106,6 +107,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of cerebral arteriovenous malformation."
+    },
+    {
+      "id": "arteriovenous_malformation_brain-cerebral-arteriovenous-malformation-bavm-total-management-aha-asa-aruba-eano",
+      "title": "Cerebral Arteriovenous Malformation (bAVM) Total Management (AHA/ASA / ARUBA / EANO)",
+      "page": "/kb/pathways/cerebral-arteriovenous-malformation-bavm-total-management-aha-asa-aruba-eano.html"
     }
   ],
   "tables": [
@@ -436,10 +442,10 @@
     {
       "id": "arteriovenous-malformation-brain-fig1",
       "type": "image",
-      "title": "Cerebral Arteriovenous Malformation",
+      "title": "Cerebral Angiogram: Arteriovenous Malformation",
       "src": "v1/kb/media/arteriovenous-malformation-brain-fig1.webp",
-      "alt": "Illustration of a cerebral arteriovenous malformation (AVM) showing feeding arteries, a tangled nidus, and draining veins within the brain.",
-      "caption": "Diagram showing abnormal artery-vein connection via a nidus. Image: This illustration was made by ( User:Royonx ) and released under the l, CC BY-SA 3.0, Wikimedia Commons.",
+      "alt": "Lateral cerebral angiogram revealing a large cerebral arteriovenous malformation (AVM) with a prominent nidus, dilated feeding arteries, and enlarged, tortuous draining veins, including a large venous varix.",
+      "caption": "Lateral cerebral angiogram showing a large arteriovenous malformation with prominent nidus and draining veins. Image: This illustration was made by ( User:Royonx ) and released under the l, CC BY-SA 3.0, Wikimedia Commons.",
       "ar": 1.3333
     }
   ]

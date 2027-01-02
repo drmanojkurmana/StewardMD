@@ -68,14 +68,35 @@ project(':capgo-capacitor-updater').projectDir = new File('../node_modules/@capg
 include ':stewardmd-capacitor-capture-guard'
 project(':stewardmd-capacitor-capture-guard').projectDir = new File('../local-plugins/capacitor-capture-guard/android')
 
+include ':stewardmd-capacitor-iap'
+project(':stewardmd-capacitor-iap').projectDir = new File('../local-plugins/capacitor-iap/android')
+
+include ':stewardmd-capacitor-kardia-ble'
+project(':stewardmd-capacitor-kardia-ble').projectDir = new File('../local-plugins/capacitor-kardia-ble/android')
+
 include ':stewardmd-capacitor-llama'
 project(':stewardmd-capacitor-llama').projectDir = new File('../local-plugins/capacitor-llama/android')
 
-include ':stewardmd-capacitor-needle'
-project(':stewardmd-capacitor-needle').projectDir = new File('../local-plugins/capacitor-needle/android')
+include ':stewardmd-capacitor-maik-book'
+project(':stewardmd-capacitor-maik-book').projectDir = new File('../local-plugins/capacitor-maik-book/android')
+
+include ':stewardmd-capacitor-pocketsteth'
+project(':stewardmd-capacitor-pocketsteth').projectDir = new File('../local-plugins/capacitor-pocketsteth/android')
+
+include ':stewardmd-capacitor-prep-sound'
+project(':stewardmd-capacitor-prep-sound').projectDir = new File('../local-plugins/capacitor-prep-sound/android')
 
 include ':stewardmd-capacitor-prep-widgets'
 project(':stewardmd-capacitor-prep-widgets').projectDir = new File('../local-plugins/capacitor-prep-widgets/android')
+
+include ':stewardmd-capacitor-spotify-remote'
+project(':stewardmd-capacitor-spotify-remote').projectDir = new File('../local-plugins/capacitor-spotify-remote/android')
+
+include ':stewardmd-capacitor-doc-scan'
+project(':stewardmd-capacitor-doc-scan').projectDir = new File('../local-plugins/capacitor-doc-scan/android')
+
+include ':stewardmd-capacitor-endo-capture'
+project(':stewardmd-capacitor-endo-capture').projectDir = new File('../local-plugins/capacitor-endo-capture/android')
 
 include ':stewardmd-capacitor-vision-ocr'
 project(':stewardmd-capacitor-vision-ocr').projectDir = new File('../local-plugins/capacitor-vision-ocr/android')

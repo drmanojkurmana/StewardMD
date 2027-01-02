@@ -77,6 +77,7 @@ regimens count as International in the OPD filter (NCCN-based).
 1. Write/edit `kb/clinical-protocols/<id>.json` per the schema in the build script header.
 2. `node scripts/build-clinical-protocols.mjs` (rewrites `index.json`, `CONTENT_V` in
    `kb-protocols.js` and the `kb-protocols.js?v=` token in `index.html`).
+   Then add the illness names to `kb/cards/protocols.json` by hand: without them MaiK's chat route never finds the page.
 3. `node --test test/kb-clinical-protocols.test.mjs` and `node test/run-kb-protocols-ui.mjs`.
 4. Native: `build-www` copies `kb/clinical-protocols/*.json` (step 5 of `scripts/build-www.sh`).
 

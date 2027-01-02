@@ -1,6 +1,7 @@
 {
   "id": "mog_antibody_disease",
   "name": "MOG antibody-associated disease (MOGAD)",
+  "hyTerms": ["immunoglobulin G antibodies","myelin oligodendrocyte glycoprotein","oligodendrocyte surface","inflammatory demyelination","optic nerves","spinal cord","cerebral white matter","deep grey structures","aquaporin-4 disease","astrocytes are relatively spared","multiple sclerosis","aquaporin-4-positive neuromyelitis optica","optic neuritis","bilateral with marked disc swelling","transverse myelitis","acute disseminated encephalomyelitis","ADEM","aquaporin-4 antibody negative","steroid-responsive","relapse on steroid withdrawal","longitudinally extensive anterior optic nerve involvement","perineural enhancement","live cell-based assay","low-positive titres","high-dose corticosteroids","intravenous immunoglobulin","plasma exchange","Longitudinally extensive myelitis","sphincter or respiratory compromise","Serum MOG-IgG","Optical coherence tomography","visual evoked potentials","oligoclonal bands","Neurosarcoidosis","Susac syndrome","high-dose intravenous corticosteroids","maintenance immunotherapy","rituximab","mycophenolate mofetil","azathioprine"],
   "aliases": [
     "MOGAD",
     "myelin oligodendrocyte glycoprotein antibody disease",
@@ -109,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of mog antibody-associated disease (mogad)."
+    },
+    {
+      "id": "mog_antibody_disease-mog-antibody-associated-disease-mogad-total-management-international-mogad-panel-2023-aan-ean",
+      "title": "MOG Antibody-Associated Disease (MOGAD) Total Management (International MOGAD Panel 2023 / AAN / EAN)",
+      "page": "/kb/pathways/mog-antibody-associated-disease-mogad-total-management-international-mogad-panel-2023-aan-ean.html"
     }
   ],
   "tables": [
@@ -438,6 +444,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "mog-antibody-disease-fig1",
+      "type": "image",
+      "title": "MOG Antibody Disease Pathogenesis",
+      "src": "v1/kb/media/mog-antibody-disease-fig1.webp",
+      "alt": "Illustration of MOG antibody disease depicting autoantibodies attacking outer myelin produced by an oligodendrocyte, alongside anatomical representations of optic neuritis and transverse myelitis.",
+      "caption": "Oligodendrocyte myelin autoantibodies causing optic neuritis and extensive transverse myelitis. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

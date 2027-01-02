@@ -3,7 +3,7 @@
  "module": "ort-neuromuscular",
  "subject": "orthopaedics",
  "title": "Neuromuscular disorders in orthopaedics",
- "minutes": 7,
+ "minutes": 8,
  "steps": [
   {
    "tx": "Neuromuscular disorders cause **muscle imbalance**, which produces predictable deformities. Muscle power is graded from 0 to 5. Grade 3 means the joint moves against gravity but not against resistance, and grade 4 means it moves against gravity and some resistance. Limbs that can move against gravity but not against force are therefore grade 3. Recognising the grade pattern helps predict the deformity.",
@@ -129,9 +129,61 @@
    }
   },
   {
+   "tx": "The boy demonstrates the classic climb. With weak hips he pushes his hands up his knees to stand, the **Gowers sign** of proximal weakness. The calves look enlarged from **calf pseudohypertrophy**, where muscle is replaced by fatty and fibrous tissue. This pattern in a boy points to **Duchenne dystrophy** from a dystrophin gene defect.",
+   "say": "The boy demonstrates the classic climb. With weak hips he pushes his hands up his knees to stand, the Gowers sign of proximal weakness. The calves look enlarged from pseudohypertrophy, where muscle is replaced by fatty and fibrous tissue. This pattern in a boy points to Duchenne dystrophy from a dystrophin gene defect.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/ort-neuromuscular-gen1.webp",
+    "alt": "Boy pushes his hands up his knees to stand while enlarged calves show pseudohypertrophy.",
+    "caption": "Gowers climb with calf pseudohypertrophy in Duchenne dystrophy. Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "**Charcot's neuropathic joint** is a progressive destructive arthropathy from loss of pain and proprioception. Diabetes mellitus is the most common cause in current practice, followed by tabes dorsalis, syringomyelia, leprosy and myelomeningocele. The classic presentation is a painless, swollen joint, often the ankle, with loose bodies and fragmentation on X-ray. Treatment includes bracing or casting, debridement and arthrodesis, while arthroplasty is least preferred at the ankle.",
    "say": "Charcot's neuropathic joint is a progressive destructive arthropathy from loss of pain and proprioception. Diabetes mellitus is the most common cause in current practice, followed by tabes dorsalis, syringomyelia, leprosy and myelomeningocele. The classic presentation is a painless, swollen joint, often the ankle, with loose bodies and fragmentation on X-ray. Treatment includes bracing or casting, debridement and arthrodesis, while arthroplasty is least preferred at the ankle.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Muscle grade 3 moves against gravity but not resistance, and grade 4 moves against some resistance. Duchenne dystrophy is X-linked recessive from a dystrophin defect on Xp21, with Gowers sign and calf pseudohypertrophy. Diabetes is now the commonest cause of a Charcot neuropathic joint. Tendon transfers wait until about five years of age.",
+   "say": "Muscle grade 3 moves against gravity but not resistance, and grade 4 moves against some resistance. Duchenne dystrophy is X-linked recessive from a dystrophin defect on Xp21, with Gowers sign and calf pseudohypertrophy. Diabetes is now the commonest cause of a Charcot neuropathic joint. Tendon transfers wait until about five years of age.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Grade 3 power",
+      "Moves against gravity, not resistance"
+     ],
+     [
+      "Grade 4 power",
+      "Moves against gravity and some resistance"
+     ],
+     [
+      "Duchenne gene defect",
+      "Dystrophin gene on Xp21, X-linked recessive"
+     ],
+     [
+      "Gowers sign",
+      "Hands climb thighs to stand up"
+     ],
+     [
+      "Calf pseudohypertrophy",
+      "Fatty fibrous replacement enlarges calves"
+     ],
+     [
+      "Commonest Charcot cause",
+      "Diabetes mellitus in current practice"
+     ],
+     [
+      "Tendon transfer timing",
+      "After about five years of age"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [

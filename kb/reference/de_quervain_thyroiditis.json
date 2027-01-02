@@ -1,6 +1,7 @@
 {
   "id": "de_quervain_thyroiditis",
   "name": "De Quervain thyroiditis",
+  "hyTerms": ["painful subacute thyroiditis","viral upper respiratory infection","tender, firm goitre","neck pain","triphasic course","thyrotoxicosis","hypothyroidism","ESR/CRP","markedly raised","Radioactive iodine uptake","low during the thyrotoxic phase","granulomatous infiltrate","beta-blockade","corticosteroids for severe pain","antithyroid drugs","levothyroxine","permanent hypothyroidism","Suppurative (infective) thyroiditis","Graves disease","Silent and postpartum thyroiditis","Riedel thyroiditis","Thyroid function tests","Thyroid ultrasound"],
   "aliases": [
     "subacute granulomatous thyroiditis",
     "subacute painful thyroiditis"
@@ -51,16 +52,17 @@
     ],
     "references": [
       "Endocrinology reference texts (standard reference)",
-      "Thyroid disease guidelines (standard reference)"
+      "Thyroid disease guidelines (standard reference)",
+      "Martinez Quintero B, Yazbeck C, Sweeney LB. Thyroiditis: evaluation and treatment. Am Fam Physician 2021;104(6):609-617"
     ],
     "crossLinks": [],
     "management": [
-      "Relieve pain with non-steroidal anti-inflammatory drugs, escalating to systemic corticosteroids for severe or unremitting pain",
+      "Relieve pain with NSAIDs first (for example ibuprofen 1,200 to 3,200 mg daily in divided doses), moving to prednisone 15 to 40 mg daily, tapered by 5 mg every 2 weeks, if pain is severe or NSAIDs have not worked after about 4 days",
       "Control thyrotoxic symptoms during the initial phase with beta-blockade",
       "Avoid antithyroid drugs and radioiodine, as the thyrotoxicosis is destructive rather than from hormone overproduction",
       "Support the patient through the hypothyroid phase with levothyroxine if symptomatic, usually only temporarily",
       "Monitor thyroid function through the triphasic course and at follow-up to detect persistent hypothyroidism",
-      "Reassure that most patients recover normal thyroid function and that recurrence is uncommon"
+      "Reassure that most patients recover normal thyroid function; about 5 to 15% develop permanent hypothyroidism and 1 to 4% have a recurrence"
     ]
   },
   "review": {
@@ -93,7 +95,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: Relieve pain with non-steroidal anti-inflammatory drugs, escalating to systemic corticosteroids for severe or unremitting pain"
+          "action": "Targeted management: Relieve pain with NSAIDs first (for example ibuprofen 1,200 to 3,200 mg daily in divided doses), moving to prednisone 15 to 40 mg daily, tapered by 5 mg every 2 weeks, if pain is severe or NSAIDs have not worked after about 4 days"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -101,6 +103,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of de quervain thyroiditis."
+    },
+    {
+      "id": "de_quervain_thyroiditis-de-quervain-subacute-granulomatous-thyroiditis-total-management-ata-nice-esi",
+      "title": "De Quervain (Subacute Granulomatous) Thyroiditis Total Management (ATA / NICE / ESI)",
+      "page": "/kb/pathways/de-quervain-subacute-granulomatous-thyroiditis-total-management-ata-nice-esi.html"
     }
   ],
   "tables": [
@@ -130,7 +137,7 @@
         ],
         [
           "Management Strategy",
-          "Relieve pain with non-steroidal anti-inflammatory drugs, escalating to systemic corticosteroids for severe or unremitting pain",
+          "Relieve pain with NSAIDs first (for example ibuprofen 1,200 to 3,200 mg daily in divided doses), moving to prednisone 15 to 40 mg daily, tapered by 5 mg every 2 weeks, if pain is severe or NSAIDs have not worked after about 4 days",
           "Core treatment modality"
         ],
         [
@@ -434,6 +441,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "de-quervain-thyroiditis-fig1",
+      "type": "image",
+      "title": "De Quervain Thyroid Scan",
+      "src": "v1/kb/media/de-quervain-thyroiditis-fig1.webp",
+      "alt": "Nuclear thyroid scan showing absent thyroid uptake with dashed outline, preserved salivary uptake, normal inset comparison.",
+      "caption": "Thyroid scan with absent uptake in subacute thyroiditis. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

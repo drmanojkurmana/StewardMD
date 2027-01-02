@@ -1,6 +1,7 @@
 {
   "id": "tropheryma_endocarditis",
   "name": "Tropheryma whipplei endocarditis",
+  "hyTerms": ["Tropheryma whipplei","blood-culture-negative endocarditis","culture-negative","foamy macrophages","periodic acid-Schiff-positive material","previously normal valves","valvular vegetations","valvular destruction","heart failure","without fever","diarrhoea, weight loss, and arthralgia","PAS staining","PCR for Tropheryma whipplei","transoesophageal echocardiography","Multiple sets of blood cultures","co-trimoxazole","ceftriaxone","doxycycline combined with hydroxychloroquine","valve surgery","central nervous system involvement","neurological Whipple disease","Cerebrospinal fluid PCR","Coxiella burnetii","Bartonella species","Non-bacterial thrombotic (marantic) endocarditis","Libman-Sacks endocarditis","Embolic phenomena","sterile blood cultures"],
   "aliases": [
     "Tropheryma whipplei endocarditis",
     "Whipple endocarditis",
@@ -56,12 +57,13 @@
     ],
     "references": [
       "Mandell, Douglas and Bennett's Principles and Practice of Infectious Diseases",
-      "UpToDate: Whipple disease and Tropheryma whipplei infection"
+      "UpToDate: Whipple disease and Tropheryma whipplei infection",
+      "Yusuf IH, Foot B, Lotery AJ. Royal College of Ophthalmologists recommendations on monitoring for hydroxychloroquine and chloroquine users, 2020 revision. Eye 2021;35:1532-1537"
     ],
     "crossLinks": [],
     "management": [
       "Give prolonged antibiotic therapy, typically induction with a parenteral agent such as ceftriaxone followed by long-term oral co-trimoxazole",
-      "Consider doxycycline combined with hydroxychloroquine as an alternative prolonged regimen with good tissue penetration",
+      "Consider doxycycline combined with hydroxychloroquine as an alternative prolonged regimen with good tissue penetration; keep hydroxychloroquine at or below 5 mg/kg actual body weight a day and arrange yearly retinal screening after 5 years of use, or after 1 year with eGFR below 60, tamoxifen or a higher dose",
       "Refer for valve surgery where there is significant valvular destruction, heart failure or persistent infection",
       "Ensure the regimen penetrates the central nervous system and assess cerebrospinal fluid given the risk of neurological Whipple disease",
       "Manage heart failure medically alongside definitive antimicrobial treatment",
@@ -467,6 +469,17 @@
           "cite": "c1"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "tropheryma-endocarditis-fig1",
+      "type": "image",
+      "title": "Tropheryma Whipplei Endocarditis Valvular Histopathology",
+      "src": "v1/kb/media/tropheryma-endocarditis-fig1.webp",
+      "alt": "Cutaway diagram of the heart showing aortic valve vegetations and leaflet fibrosis, accompanied by a histological view of foamy macrophages containing PAS-positive Tropheryma whipplei bacilli.",
+      "caption": "Cardiac cutaway and micrograph showing aortic valve vegetations and PAS-positive foamy macrophages. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

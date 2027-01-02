@@ -3,7 +3,7 @@
  "module": "wh-hypertension",
  "subject": "womens-health",
  "title": "Hypertensive disorders in pregnancy",
- "minutes": 5,
+ "minutes": 6,
  "steps": [
   {
    "tx": "Hypertensive disorders in pregnancy start with clear definitions. **Gestational hypertension** is new raised blood pressure arising after the midpoint of pregnancy, without proteinuria or organ involvement. **Pre-eclampsia** adds proteinuria or end-organ dysfunction, such as low platelets, raised creatinine or abnormal liver enzymes. Diagnosis rests on repeated readings taken several hours apart, unless blood pressure is severe.",
@@ -37,6 +37,17 @@
       "May be raised"
      ]
     ]
+   }
+  },
+  {
+   "tx": "This figure follows pregnancy hypertension from placenta to delivery. Faulty placentation releases signals that injure vessels and produce the spectrum from gestational rise through **pre-eclampsia** to fits and liver rupture. **Magnesium sulfate** guards against seizures while pressure drugs buy time, and delivery remains the only cure once the mother is stable.",
+   "say": "Trace the placental pathway to rising pressure and name each stop on the spectrum. State the severe features that force admission and the two drug groups that protect mother and prolong pregnancy. Explain why delivery timing replaces dose escalation once stability returns.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/wh-hypertension-fig1.webp",
+    "alt": "Placental ischaemia pathway, gestational hypertension to eclampsia and HELLP spectrum, risk based prophylaxis, magnesium sulfate and timed delivery.",
+    "caption": "Hypertension in pregnancy: spectrum, prophylaxis, magnesium and delivery.",
+    "ar": 1.3393
    }
   },
   {
@@ -121,6 +132,17 @@
    }
   },
   {
+   "tx": "The placenta diagram marks **labetalol** and **nifedipine** as safe options that protect perfusion, while **ACE inhibitors** and receptor blockers are marked stop. The lesson gives the reason: those stopped drugs risk fetal renal harm with low fluid and poor kidney growth. Reviewing the regimen as soon as pregnancy is confirmed keeps pressure controlled without exposing the fetus.",
+   "say": "For chronic hypertension in pregnancy, labetalol and nifedipine are the usual first line choices because they control pressure while protecting placental perfusion. ACE inhibitors and angiotensin receptor blockers must be stopped as they can injure fetal kidneys and lower amniotic fluid. The image pairs each choice with its fetal effect. Check the drug list promptly once pregnancy is known instead of delaying review.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/wh-hypertension-gen1.webp",
+    "alt": "The placenta diagram shows safe pressure drugs alongside stopped drugs linked to fetal kidney harm.",
+    "caption": "Safe and stopped pressure drugs in pregnancy with fetal effects, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Pre-eclampsia can present or worsen after birth, so blood pressure must be checked for at least six weeks postpartum. Women with pre-eclampsia have a higher lifetime risk of cardiovascular disease. Advise a GP **cardiovascular risk assessment**, covering blood pressure, lipids, glucose, weight and smoking. Early risk modification reduces future stroke, heart disease and diabetes.",
    "say": "Pre-eclampsia can present or worsen after birth, so blood pressure must be checked for at least six weeks postpartum. Women with pre-eclampsia have a higher lifetime risk of cardiovascular disease. Advise a GP cardiovascular risk assessment, covering blood pressure, lipids, glucose, weight and smoking. Early risk modification reduces future stroke, heart disease and diabetes.",
    "vis": {
@@ -141,6 +163,51 @@
       "Advise weight and smoking support"
      ]
     }
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Hypertensive disorders in pregnancy split gestational hypertension from pre-eclampsia. Gestational hypertension is new raised pressure after mid-pregnancy without proteinuria or organ injury. Pre-eclampsia adds protein or end-organ harm such as low platelets, a raised creatinine, or abnormal liver enzymes. Severe blood pressure or headache, visual change, or epigastric pain needs prompt labetalol or nifedipine, plus magnesium sulfate to prevent fits. Stop ACE inhibitors and receptor blockers. Recheck pressure for at least six weeks after birth.",
+   "say": "High-yield for the exam: Hypertensive disorders in pregnancy split gestational hypertension from pre-eclampsia. Gestational hypertension is new raised pressure after mid-pregnancy without proteinuria or organ injury. Pre-eclampsia adds protein or end-organ harm such as low platelets, a raised creatinine, or abnormal liver enzymes. Severe blood pressure or headache, visual change, or epigastric pain needs prompt labetalol or nifedipine, plus magnesium sulfate to prevent fits. Stop ACE inhibitors and receptor blockers. Recheck pressure for at least six weeks after birth.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Gestational definition",
+      "New pressure after mid-pregnancy"
+     ],
+     [
+      "Not pre-eclampsia yet",
+      "No protein and no organ injury"
+     ],
+     [
+      "Pre-eclampsia add-on",
+      "Proteinuria or organ dysfunction"
+     ],
+     [
+      "Organ examples",
+      "Low platelets, creatinine, liver enzymes"
+     ],
+     [
+      "Severe symptoms",
+      "Headache, visual change, epigastric pain"
+     ],
+     [
+      "Pressure drugs",
+      "Prompt labetalol or nifedipine"
+     ],
+     [
+      "Fit prevention",
+      "Magnesium sulfate if severe"
+     ],
+     [
+      "After birth",
+      "Recheck pressure for six weeks"
+     ]
+    ]
    }
   }
  ],

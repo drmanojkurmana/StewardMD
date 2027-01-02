@@ -6,7 +6,9 @@
  *
  * node --test --experimental-test-module-mocks test/wardsynq-backup-schedule-routes.test.mjs
  */
-import { as, seed, H, ENV, T, ORG_ID, OTHER, ADMIN, NURSE, HR, OTHER_ADMIN, writesNow, withFetch } from "./wardsynq-connectors-harness.mjs";
+import { as, seed as seedRaw, H, ENV, T, ORG_ID, OTHER, ADMIN, NURSE, HR, OTHER_ADMIN, writesNow, withFetch } from "./wardsynq-connectors-harness.mjs";
+import { resetRateMemory } from "../functions/_wardsynq/rate-limit.js";
+const seed = (...a) => { resetRateMemory(); return seedRaw(...a); };
 import { test } from "node:test";
 import assert from "node:assert/strict";
 

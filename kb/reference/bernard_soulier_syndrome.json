@@ -1,6 +1,7 @@
 {
   "id": "bernard_soulier_syndrome",
   "name": "Bernard-Soulier syndrome (GP Ib-IX-V)",
+  "hyTerms": ["GP1BA","GP1BB","GP9","glycoprotein Ib-IX-V complex","von Willebrand factor","high shear","large (giant) platelets","mucocutaneous bleeding tendency","mild thrombocytopenia","autosomal recessive","absent agglutination to ristocetin","not corrected by adding normal plasma","Glanzmann thrombasthenia","flow cytometry","antifibrinolytics","desmopressin","platelet transfusion","alloimmunisation","immune thrombocytopenia","MYH9-related disease","tranexamic acid","recombinant activated factor VII","leucodepleted HLA-matched units","platelet clumping","megakaryocyte"],
   "aliases": [
     "BSS",
     "GP1BA",
@@ -111,6 +112,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of bernard-soulier syndrome (gp ib-ix-v)."
+    },
+    {
+      "id": "bernard_soulier_syndrome-bernard-soulier-syndrome-gp-ib-ix-v-giant-platelet-disorder-total-management-isth-bsh-wfh",
+      "title": "Bernard-Soulier Syndrome (GP Ib-IX-V Giant Platelet Disorder) Total Management (ISTH / BSH / WFH)",
+      "page": "/kb/pathways/bernard-soulier-syndrome-gp-ib-ix-v-giant-platelet-disorder-total-management-isth-bsh-wfh.html"
     }
   ],
   "tables": [
@@ -158,11 +164,6 @@
       "id": "c1",
       "label": "Postgraduate Haematology / Oxford Textbook of Medicine",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 58-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -541,6 +542,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "bernard-soulier-syndrome-fig1",
+      "type": "image",
+      "title": "Bernard Soulier Platelet Defect",
+      "src": "v1/kb/media/bernard-soulier-syndrome-fig1.webp",
+      "alt": "Vessel shows giant platelet failing vWF adhesion, blood film with macrothrombocytopenia, LTA traces absent ristocetin response.",
+      "caption": "Giant platelet adhesion defect, smear, aggregometry tracings. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

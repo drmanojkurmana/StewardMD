@@ -475,14 +475,14 @@ async function leaveRecovery(request, env, ctx) {
   if (outcome !== "home") {
     const mrn = ((current.identifiers || []).find((i) => i && i.system === "opd-mrn") || {}).value;
     moved = stay
-      ? await transferPatient(request, env, { ...ctx, encounterId: stay.id, ward, bed: bed || null, reason: reason || "left recovery", movedAt: at, emergencyOverride: false })
+      ? await transferPatient(request, env, { ...ctx, encounterId: stay.id, ward, bed: bed || null, reason: reason || "left recovery", movedAt: at, emergencyOverride: false, statedClass: outcome === "unit" ? cls : null })
       : await admitPatient(request, env, { ...ctx, admission: { mrn, ward, bed: bed || undefined, class: cls, admittedAt: at, reason: reason || undefined }, emergencyOverride: false });
     if (!moved.ok) return { ...moved, recoveryEncounterId: encounterId };   // the bed's own refusal; the patient stays in recovery
   }
 
   const closed = Encounter({ ...current, status: FINISHED, periodEnd: at, source: { system: "wardsynq-native", sourceId: `pacu-exit:${current.id}` } });
   closed.disposition = outcome === "home" ? "home" : "admitted";
-  closed.recoveryExit = { outcome, encounterId: moved ? moved.encounterId : null, ward: ward || null, bed: bed || null, class: moved ? (stay ? stay.class : cls) : null, by: resolved.actor.id, at };
+  closed.recoveryExit = { outcome, encounterId: moved ? moved.encounterId : null, ward: ward || null, bed: bed || null, class: moved ? (moved.stayClass || (stay ? stay.class : cls)) : null, by: resolved.actor.id, at };
   if (reason) closed.dispositionReason = reason;
   try {
     const out = await svc.put(closed, { expectedVersion: current.version, idempotencyKey: ctx.idempotencyKey ? `${ctx.idempotencyKey}:pacu-close` : null });

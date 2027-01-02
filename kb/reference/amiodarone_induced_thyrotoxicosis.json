@@ -1,6 +1,7 @@
 {
   "id": "amiodarone_induced_thyrotoxicosis",
   "name": "Amiodarone-induced thyrotoxicosis",
+  "hyTerms": ["Jod-Basedow phenomenon","destructive thyroiditis","multinodular goitre","Graves disease","long half-life","Colour-flow Doppler","increased vascularity","free triiodothyronine","thyroid storm","carbimazole","potassium perchlorate","prednisolone","beta-blocker","total thyroidectomy","radioiodine","TSH-receptor","interleukin-6","antithyroid drugs","glucocorticoids","lipophilic"],
   "aliases": [
     "AIT",
     "amiodarone-induced thyrotoxicosis",
@@ -56,12 +57,13 @@
     ],
     "references": [
       "Williams Textbook of Endocrinology",
-      "Thyroid society guidance on amiodarone and thyroid dysfunction"
+      "Thyroid society guidance on amiodarone and thyroid dysfunction",
+      "MHRA Drug Safety Update: carbimazole, increased risk of congenital malformations; strengthened advice on contraception, 18 Feb 2019"
     ],
     "crossLinks": [],
     "management": [
       "Distinguish type 1 from type 2 disease using colour-flow Doppler and clinical features, as this determines therapy",
-      "Treat type 1 iodine-induced excess synthesis with antithyroid drugs such as carbimazole, sometimes with potassium perchlorate to block further iodine uptake",
+      "Treat type 1 iodine-induced excess synthesis with antithyroid drugs such as carbimazole, sometimes with potassium perchlorate to block further iodine uptake; carbimazole can cause malformations if taken in early pregnancy, so women who could become pregnant need effective contraception, and every patient should report sore throat or fever at once for a neutrophil count because of agranulocytosis",
       "Treat type 2 destructive thyroiditis with oral glucocorticoids such as prednisolone",
       "Use combined antithyroid drug and glucocorticoid therapy for mixed or indeterminate cases",
       "Control adrenergic symptoms with a beta-blocker where not contraindicated by the underlying cardiac disease",
@@ -108,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of amiodarone-induced thyrotoxicosis."
+    },
+    {
+      "id": "amiodarone_induced_thyrotoxicosis-amiodarone-induced-thyrotoxicosis-ait-type-1-vs-type-2-total-management-eta-2018-ata",
+      "title": "Amiodarone-Induced Thyrotoxicosis (AIT Type 1 vs Type 2) Total Management (ETA 2018 / ATA)",
+      "page": "/kb/pathways/amiodarone-induced-thyrotoxicosis-ait-type-1-vs-type-2-total-management-eta-2018-ata.html"
     }
   ],
   "tables": [
@@ -155,11 +162,6 @@
       "id": "c1",
       "label": "Williams Textbook of Endocrinology / thyroid society guidance",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 233-4",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -673,6 +675,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "amiodarone-induced-thyrotoxicosis-fig1",
+      "type": "image",
+      "title": "Amiodarone-Induced Thyrotoxicosis Subtypes",
+      "src": "v1/kb/media/amiodarone-induced-thyrotoxicosis-fig1.webp",
+      "alt": "Medical illustration and Doppler ultrasound comparison showing hypervascular goiter in type 1 versus follicular destruction and absent vascularity in type 2 amiodarone thyrotoxicosis.",
+      "caption": "Illustration comparing hypervascular goitre of type 1 with destructive thyroiditis of type 2. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

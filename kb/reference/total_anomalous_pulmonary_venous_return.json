@@ -1,6 +1,7 @@
 {
   "id": "total_anomalous_pulmonary_venous_return",
   "name": "Total anomalous pulmonary venous return",
+  "hyTerms": ["connect to the left atrium","patent foramen ovale","atrial septal defect","obligatory right-to-left shunt","supracardiac, cardiac, infracardiac and mixed","infracardiac type","critically cyanotic neonate","pulmonary oedema","pulmonary hypertension","profound cyanosis","pulmonary overcirculation","right heart volume loading","surgical emergency","not relieved by prostaglandin","duct-dependent lesions","pulmonary venous confluence","pulmonary vein stenosis","snowman contour","right ventricular hypertrophy","pulmonary venous obstruction","diuretics","extracorporeal membrane oxygenation","restrictive atrial communication","echocardiographic follow-up"],
   "aliases": [
     "TAPVR",
     "TAPVC",
@@ -107,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of total anomalous pulmonary venous return."
+    },
+    {
+      "id": "total_anomalous_pulmonary_venous_return-total-anomalous-pulmonary-venous-return-tapvr-total-management-aha-acc-sts-iap",
+      "title": "Total Anomalous Pulmonary Venous Return (TAPVR) Total Management (AHA / ACC / STS / IAP)",
+      "page": "/kb/pathways/total-anomalous-pulmonary-venous-return-tapvr-total-management-aha-acc-sts-iap.html"
     }
   ],
   "tables": [
@@ -467,6 +473,17 @@
           "cite": "c1"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "total-anomalous-pulmonary-venous-return-fig1",
+      "type": "image",
+      "title": "Anomalous Pulmonary Venous Return Imaging",
+      "src": "v1/kb/media/total-anomalous-pulmonary-venous-return-fig1.webp",
+      "alt": "Chest CT angiogram shows anomalous venous confluence, plus chest radiograph and Doppler echo insets.",
+      "caption": "CT angiogram shows anomalous pulmonary venous confluence and drainage. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

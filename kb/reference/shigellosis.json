@@ -1,6 +1,7 @@
 {
   "id": "shigellosis",
   "name": "Shigellosis",
+  "hyTerms": ["type III secretion system","M cells","actin-based motility","Shiga toxin","globotriaosylceramide","hemolytic-uremic syndrome","tenesmus","bloody, mucopurulent stools","very low infectious dose","100 CFU","acid resistance","fecal-oral","S. dysenteriae type 1","S. flexneri","S. sonnei","Reactive arthritis","HLA-B27-positive","toxic megacolon","rectal prolapse","Stool culture is the gold standard","buffered glycerol saline","Cary-Blair","non-lactose-fermenting colonies","H2S-negative","nonmotile","fluoroquinolone or azithromycin","Avoid antimotility agents","transverse colon dilation","thumbprinting","loss of haustra"],
   "system": "Infectious Diseases",
   "class": "infective",
   "chapter": 172,
@@ -126,6 +127,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of shigellosis."
+    },
+    {
+      "id": "shigellosis-shigellosis-bacillary-dysentery-xdr-shigella-total-management-who-idsa-cdc-2023-iap-india",
+      "title": "Shigellosis (Bacillary Dysentery & XDR Shigella) Total Management (WHO / IDSA / CDC 2023 / IAP India)",
+      "page": "/kb/pathways/shigellosis-bacillary-dysentery-xdr-shigella-total-management-who-idsa-cdc-2023-iap-india.html"
     }
   ],
   "tables": [
@@ -179,11 +185,6 @@
       "label": "Merck Manual Professional, Shigellosis",
       "kind": "web",
       "url": "https://www.merckmanuals.com/professional/infectious-diseases/gram-negative-bacilli/shigellosis"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 128-4",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -560,6 +561,17 @@
           "label": "No"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "shigellosis-fig1",
+      "type": "image",
+      "title": "Shigellosis Pathogenesis and Pathology",
+      "src": "v1/kb/media/shigellosis-fig1.webp",
+      "alt": "Medical illustration showing M-cell transcytosis, basolateral enterocyte invasion with actin comet tails, Shiga toxin ribosomal inactivation, microvascular endothelial injury causing hemolytic uremic syndrome, and colonic mucosal ulceration with crypt abscesses.",
+      "caption": "Illustration depicting enterocyte invasion, Shiga toxin ribosomal inhibition, and colonic ulceration. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

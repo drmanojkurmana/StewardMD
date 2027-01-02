@@ -1,6 +1,7 @@
 {
   "id": "oesophageal_web",
   "name": "oesophageal web",
+  "hyTerms": ["squamous epithelium and lamina propria","anterior wall","cervical (upper) oesophagus","cricopharyngeus","solid-food dysphagia","Plummer-Vinson","Paterson-Brown-Kelly","iron-deficiency anaemia","middle-aged women","Barium swallow","lateral views","Schatzki rings","bougie dilatation","through-the-scope balloon","squamous cell carcinoma","upper aerodigestive squamous cell carcinoma","iron studies","ferritin","transferrin saturation","eosinophilic oesophagitis","epidermolysis bullosa","cricopharyngeal bar","iron replacement","coeliac disease"],
   "aliases": [
     "Oesophageal web",
     "Plummer-Vinson web",
@@ -69,7 +70,7 @@
       "Mechanical disruption of the web by endoscopic through-the-scope balloon or bougie dilatation, which is usually curative",
       "Correct underlying iron deficiency with iron replacement, central to Plummer-Vinson (Paterson-Brown-Kelly) syndrome",
       "Investigate and treat the source of iron deficiency, including occult gastrointestinal blood loss and coeliac disease",
-      "Treat any contributing mucosal disease — reflux with acid suppression, eosinophilic oesophagitis, or a mucocutaneous blistering disorder",
+      "Treat any contributing mucosal disease: reflux with acid suppression, eosinophilic oesophagitis, or a mucocutaneous blistering disorder",
       "Dietary advice for dysphagia with careful chewing and adequate fluids around dilatation",
       "Follow-up for symptom recurrence, which may require repeat dilatation",
       "In Plummer-Vinson syndrome, maintain awareness of the heightened long-term risk of upper aerodigestive squamous cell carcinoma with appropriate surveillance"
@@ -113,6 +114,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of oesophageal web."
+    },
+    {
+      "id": "oesophageal_web-schatzki-ring-oesophageal-web-total-management-acg-asge-bsg",
+      "title": "Schatzki Ring & Oesophageal Web Total Management (ACG / ASGE / BSG)",
+      "page": "/kb/pathways/schatzki-ring-oesophageal-web-total-management-acg-asge-bsg.html"
     }
   ],
   "tables": [
@@ -484,6 +490,20 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "oesophageal-web-fig1",
+      "type": "image",
+      "title": "Oesophageal web on barium swallow",
+      "src": "v1/kb/media/oesophageal-web-fig1.webp",
+      "alt": "Lateral barium swallow showing a thin shelf-like radiolucent web projecting from the anterior cervical oesophagus.",
+      "caption": "Lateral barium swallow showing a thin shelf-like radiolucent web projecting from the anterior cervical oesophagus. Image: Jto410, CC BY-SA 4.0, Wikimedia Commons.",
+      "ar": 0.6896,
+      "licence": "CC BY-SA 4.0",
+      "author": "Jto410",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Web114.jpg"
     }
   ]
 }

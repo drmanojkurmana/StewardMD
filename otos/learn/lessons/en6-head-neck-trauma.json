@@ -1,0 +1,257 @@
+{
+  "id": "en6-head-neck-trauma",
+  "unit": "en6",
+  "level": "mbbs",
+  "minutes": 7,
+  "review": {
+    "status": "ai_drafted",
+    "verify": [
+      "Penetrating neck zones: Zone I clavicle/sternal notch to cricoid, Zone II cricoid to angle of mandible, Zone III angle of mandible to skull base; modern haemodynamically stable patients without hard signs receive multidetector CT angiography (no-zone approach)",
+      "Schaefer-Fuhrman grades I to V for laryngotracheal trauma; avoid blind endotracheal intubation through a disrupted larynx",
+      "Le Fort I, II, III all involve the pterygoid plates; mandible fracture signs including inferior alveolar nerve numbness",
+      "Temporal bone fractures: otic-capsule-sparing (~90 to 95%, CHL more common, facial palsy ~6%) vs otic-capsule-violating (~5 to 10%, high SNHL and ~30 to 50% facial palsy risk); CSF leak confirmed by beta-2 transferrin"
+    ]
+  },
+  "competencies": ["EN4.30"],
+  "title": {
+    "en": "Head and neck trauma: airway, bleeding, bones",
+    "hi": "सिर और गर्दन की चोट: वायुमार्ग, रक्तस्राव और हड्डियाँ"
+  },
+  "idea": {
+    "en": "Airway with cervical-spine control and bleeding control always precede scans. After stabilisation, map the injury: neck zone, laryngeal framework, Le Fort midface, mandible, temporal bone and cerebrospinal fluid leak.",
+    "hi": "स्कैन से पहले हमेशा सर्वाइकल स्पाइन की सुरक्षा के साथ वायुमार्ग और रक्तस्राव पर नियंत्रण आता है। स्थिति स्थिर होने के बाद चोट पहचानें: गर्दन का ज़ोन, लैरिंक्स, Le Fort मध्य चेहरा, निचला जबड़ा, टेम्पोरल अस्थि और CSF रिसाव।"
+  },
+  "see": {
+    "img": "learn/media/en6-head-neck-trauma.webp",
+    "w": 960,
+    "h": 720,
+    "alt": {
+      "en": "Anterior 3D illustration of a realistic adult skull without text on a dark slate-teal background, showing the three Le Fort midface fracture levels as thin coloured hairline cracks: a teal horizontal line above the upper teeth (Le Fort I), an amber pyramidal line crossing the nasal bridge, medial orbits and lower orbital rims (Le Fort II), and a coral line across the nasal bridge, orbits and outer orbital rims (Le Fort III). The mandible is intact.",
+      "hi": "गहरे स्लेट-टील पृष्ठभूमि पर बिना पाठ का यथार्थवादी वयस्क खोपड़ी का सामने से 3D चित्र, जिसमें तीनों Le Fort मध्य-चेहरा फ्रैक्चर स्तर पतली रंगीन दरारों से दिखे हैं: ऊपरी दाँतों के ऊपर हरी-नीली क्षैतिज रेखा (Le Fort I), नाक पुल व निचले ऑर्बिट किनारे से जाती पीली-नारंगी पिरामिड रेखा (Le Fort II), और नाक पुल, ऑर्बिट व बाहरी ऑर्बिट किनारों से जाती कोरल रेखा (Le Fort III)। निचला जबड़ा (mandible) सुरक्षित है।"
+    },
+    "caption": {
+      "en": "Anterior skull view showing Le Fort I (teal), Le Fort II (amber) and Le Fort III (coral) fracture levels, with an intact mandible.",
+      "hi": "खोपड़ी का सामने का दृश्य: Le Fort I (हरा-नीला), Le Fort II (पीला-नारंगी) और Le Fort III (कोरल) फ्रैक्चर स्तर, और सुरक्षित निचला जबड़ा।"
+    },
+    "credit": "StewardMD original",
+    "hotspots": [
+      {
+        "x": 0.415,
+        "y": 0.648,
+        "label": {
+          "en": "Le Fort I (floating palate)",
+          "hi": "Le Fort I (तैरता तालु)"
+        },
+        "note": {
+          "en": "Horizontal fracture above the maxillary tooth roots; the palate and upper teeth move independently of the nose and midface. All Le Fort patterns also cross the pterygoid plates behind.",
+          "hi": "ऊपरी दाँतों की जड़ों के ऊपर क्षैतिज फ्रैक्चर; तालु और ऊपरी दाँत नाक से अलग हिलते हैं। सभी Le Fort फ्रैक्चर पीछे टेरिगॉइड प्लेट (pterygoid plates) को भी पार करते हैं।"
+        }
+      },
+      {
+        "x": 0.41,
+        "y": 0.538,
+        "label": {
+          "en": "Le Fort II (pyramidal)",
+          "hi": "Le Fort II (पिरामिड फ्रैक्चर)"
+        },
+        "note": {
+          "en": "Crosses the nasal bridge, medial orbital wall and infraorbital rim; check infraorbital cheek numbness and dental occlusion.",
+          "hi": "नाक पुल, ऑर्बिट की भीतरी दीवार और निचले किनारे से गुज़रता है; गाल का सुन्नपन और दाँतों का जुड़ाव जाँचें।"
+        }
+      },
+      {
+        "x": 0.655,
+        "y": 0.42,
+        "label": {
+          "en": "Le Fort III (craniofacial disjunction)",
+          "hi": "Le Fort III (पूरा चेहरा अलग)"
+        },
+        "note": {
+          "en": "Runs across the nasal bridge, orbits and outer orbital rims (and back through the zygomatic arches) to separate the face from the skull base; high airway and CSF leak risk.",
+          "hi": "नाक पुल, ऑर्बिट और बाहरी ऑर्बिट किनारों (तथा पीछे ज़ाइगोमैटिक आर्च) के पार पूरा चेहरा खोपड़ी से अलग होता है; वायुमार्ग और CSF रिसाव का बड़ा ख़तरा रहता है।"
+        }
+      },
+      {
+        "x": 0.5,
+        "y": 0.855,
+        "label": {
+          "en": "Intact mandible",
+          "hi": "सुरक्षित निचला जबड़ा (mandible)"
+        },
+        "note": {
+          "en": "The lower jaw is intact here. In trauma, always check dental occlusion, trismus and lower-lip numbness because mandible fractures are often bilateral.",
+          "hi": "यहाँ निचला जबड़ा साबुत है। चोट में हमेशा दाँतों का मेल, मुँह खुलने में दिक्कत और निचले होंठ का सुन्नपन जाँचें क्योंकि जबड़े के फ्रैक्चर अक्सर दो जगह होते हैं।"
+        }
+      }
+    ]
+  },
+  "why": {
+    "steps": [
+      {
+        "en": "Begin with ABCDE and cervical-spine immobilisation. Severe facial bleeding and expanding neck haematomas close the airway quickly, so sit an alert patient forward if breathing is hard, suction blood cleanly and secure the airway early with senior ENT and anaesthesia help.",
+        "hi": "शुरुआत ABCDE और सर्वाइकल स्पाइन सुरक्षा से करें। चेहरे से भारी रक्तस्राव और गर्दन की बढ़ती सूजन वायुमार्ग तेज़ी से बंद कर सकती है; होश में मरीज़ को साँस लेने में दिक्कत हो तो आगे बैठाएँ, खून साफ़ करें और वरिष्ठ सहायता से वायुमार्ग जल्दी सुरक्षित करें।"
+      },
+      {
+        "en": "Penetrating neck wounds breach the platysma and are mapped into three zones: Zone I (clavicles and sternal notch to cricoid), Zone II (cricoid to angle of mandible) and Zone III (angle of mandible to skull base). Hard signs (active pulsatile bleeding, expanding haematoma, bruit or thrill, stridor, bubbling air from wound, focal neurology or haemodynamic instability) mandate immediate surgical exploration, not waiting for scans.",
+        "hi": "प्लेटिज़्मा पार करने वाले गर्दन के घाव तीन ज़ोन में बँटते हैं: ज़ोन I (हंसली से क्रिकॉइड), ज़ोन II (क्रिकॉइड से जबड़े के कोण तक) और ज़ोन III (जबड़े के कोण से खोपड़ी के आधार तक)। कठिन संकेत (तेज़ धड़कता रक्तस्राव, बढ़ता हीमेटोमा, स्ट्राइडर, घाव से हवा के बुलबुले या अस्थिर BP) होने पर स्कैन का इंतज़ार किए बिना सीधे ऑपरेशन थिएटर ले जाएँ।"
+      },
+      {
+        "en": "In a haemodynamically stable patient without hard signs, modern trauma teams use a no-zone approach: multidetector CT angiography of the neck regardless of zone to detect hidden carotid, vertebral or aerodigestive injuries rather than exploring every Zone II wound routinely.",
+        "hi": "स्थिर मरीज़ में जहाँ कठिन संकेत न हों, आजकल ज़ोन देखे बिना (no-zone approach) गर्दन का CT एंजियोग्राफी कराया जाता है ताकि छिपी वाहिका या श्वास-खाद्य नली की चोट पकड़ी जा सके।"
+      },
+      {
+        "en": "Suspect laryngotracheal injury after blunt dashboard or clothesline neck blows when you see hoarseness, stridor, neck bruising, tenderness, subcutaneous emphysema or loss of thyroid cartilage contour. Do not force a blind endotracheal tube through a fractured larynx (Schaefer-Fuhrman grades I to V: grade III adds exposed cartilage/displaced fracture, grade V is complete separation). Use senior awake fibreoptic intubation or tracheostomy, then CT and early repair.",
+        "hi": "गर्दन पर तेज़ चोट के बाद बैठी आवाज़, स्ट्राइडर, सूजन, त्वचा के नीचे हवा की चरचराहट या थायरॉइड उभार गायब हो तो लैरिंक्स की चोट मानें। टूटे लैरिंक्स में कभी बिना देखे ट्यूब न धकेलें। वरिष्ठ टीम से सुरक्षित वायुमार्ग (जागते हुए स्कोप या ट्रेकियोस्टोमी) बनाएँ, फिर CT और समय पर मरम्मत कराएँ।"
+      },
+      {
+        "en": "[[en6-le-fort]] fractures all involve the pterygoid plates: Le Fort I is horizontal above the tooth roots (floating palate); Le Fort II is pyramidal through the nasal bridge and infraorbital rims; Le Fort III is craniofacial disjunction separating the whole face from the skull base. Check teeth occlusion, infraorbital numbness and vision (nasal bone fracture reduction and orbital blowout CT are covered in the nasal trauma lesson).",
+        "hi": "सभी [[en6-le-fort]] फ्रैक्चर में टेरिगॉइड प्लेट (pterygoid plates) ज़रूर टूटती हैं: Le Fort I दाँतों के ऊपर क्षैतिज, Le Fort II नाक पुल व ऑर्बिट किनारे से पिरामिड आकार, और Le Fort III पूरे चेहरे को खोपड़ी के आधार से अलग करता है। दाँतों का मेल (occlusion), चेहरे का सुन्नपन और दृष्टि ज़रूर जाँचें (नाक हड्डी व ऑर्बिट ब्लोआउट पिछले नाक चोट पाठ में हैं)।"
+      },
+      {
+        "en": "Mandible fractures are often bilateral (ring-bone rule: look for a second break such as body plus opposite condyle). Signs are malocclusion, trismus, gum bleeding, a palpable step, and lower-lip numbness from inferior alveolar nerve injury. Anterior bilateral fractures let the tongue fall back and threaten the airway; confirm with CT or panoramic radiograph and refer for fixation.",
+        "hi": "निचला जबड़ा (mandible) एक गोल हड्डी जैसा व्यवहार करता है, इसलिए अक्सर दो जगह से टूटता है (जैसे एक तरफ़ बॉडी और दूसरी ओर कोंडाइल)। इसमें दाँत ठीक नहीं मिलते, मुँह खुलने में दिक्कत, मसूड़ों से खून और निचले होंठ का सुन्नपन मिलता है। आगे के दोनों ओर के फ्रैक्चर में जीभ पीछे गिरकर वायुमार्ग रोक सकती है।"
+      },
+      {
+        "en": "Temporal bone fractures follow high-energy skull blows (Battle sign, haemotympanum, ear bleeding, hearing loss, vertigo, facial palsy). Modern classification separates otic-capsule-sparing (90 to 95%, mostly conductive loss, facial palsy around 6%) from otic-capsule-violating (5 to 10%, high risk of severe sensorineural loss and roughly 30 to 50% facial palsy). Urgent high-resolution CT maps the facial nerve canal and inner ear.",
+        "hi": "टेम्पोरल अस्थि फ्रैक्चर में कान के पीछे नीलापन (Battle sign), पर्दे के पीछे खून, बहरापन, चक्कर और चेहरे की कमज़ोरी मिलती है। आधुनिक वर्गीकरण में otic-capsule-sparing (90 से 95%, अधिकतर कंडक्टिव बहरापन, लगभग 6% चेहरे का पक्षाघात) और otic-capsule-violating (5 से 10%, गंभीर नर्व बहरापन और लगभग 30 से 50% चेहरे का पक्षाघात) होते हैं; इनकी पुष्टि हाई-रेज़ोल्यूशन CT से होती है।"
+      },
+      {
+        "en": "A [[en6-csf-leak]] presents as clear watery ear or nose fluid after skull base or temporal bone trauma (confirm with beta-2 transferrin, not glucose dipsticks). Nurse head-up, forbid nose blowing, coughing against a closed mouth or tight packing, never pass a blind nasogastric tube, and monitor closely for meningitis.",
+        "hi": "[[en6-csf-leak]] खोपड़ी या टेम्पोरल चोट के बाद कान या नाक से साफ़ पानी जैसा रिसाव है (पुष्टि बीटा-2 ट्रांसफ़रिन से करें, शुगर स्ट्रिप से नहीं)। सिर ऊँचा रखें, नाक ज़ोर से साफ़ न करने दें, कसकर पैकिंग या बिना देखे नाक की ट्यूब न डालें, और मेनिन्जाइटिस के लक्षणों पर नज़र रखें।"
+      }
+    ],
+    "analogy": {
+      "en": "Treat head and neck trauma like a structural emergency after a quake: keep the exit corridor open (airway), turn off burst mains (bleeding), and only then inspect which floors and walls (neck zones, midface, jaw, temporal bone) cracked.",
+      "hi": "सिर-गर्दन की चोट भूकंप के बाद बचाव कार्य जैसी है: पहले निकास द्वार खुला रखें (वायुमार्ग), टूटी पाइप लाइन बंद करें (रक्तस्राव), और फिर देखें कि कौन-सी दीवारें और मंज़िलें (गर्दन ज़ोन, मध्य चेहरा, जबड़ा, टेम्पोरल अस्थि) टूटी हैं।"
+    }
+  },
+  "spot": [
+    {
+      "en": "Expanding neck haematoma, pulsatile bleeding, stridor or bubbling air from a penetrating neck wound goes straight to theatre, not to the CT scanner.",
+      "hi": "गर्दन के घाव में बढ़ती सूजन, धड़कता खून, स्ट्राइडर या हवा के बुलबुले दिखें तो CT का इंतज़ार नहीं, सीधे ऑपरेशन थिएटर भेजें।"
+    },
+    {
+      "en": "A mobile upper jaw with lengthened face and malocclusion after road trauma marks a Le Fort fracture; check vision and CSF leak alongside airway safety.",
+      "hi": "दुर्घटना के बाद हिलता हुआ ऊपरी जबड़ा और दाँतों का गलत मेल Le Fort फ्रैक्चर बताता है; इसमें वायुमार्ग के साथ दृष्टि और CSF रिसाव भी जाँचें।"
+    },
+    {
+      "en": "Never pack a leaking ear or nose tightly or insert a nasal airway in suspected skull base fracture with clear watery fluid.",
+      "hi": "संदिग्ध खोपड़ी के आधार के फ्रैक्चर और साफ़ पानी जैसे रिसाव में कान या नाक कसकर पैक न करें और नाक से ट्यूब या एयरवे न डालें।"
+    }
+  ],
+  "todo": [
+    {
+      "en": "Practise tracing Zone I, II and III landmarks (sternal notch, cricoid, angle of mandible, skull base) on a partner and naming the major vessels in each.",
+      "hi": "साथी पर गर्दन के निशान (स्टर्नल नॉच, क्रिकॉइड, जबड़े का कोण, खोपड़ी का आधार) देखकर ज़ोन I, II और III और उनकी मुख्य वाहिकाएँ बोलकर दोहराएँ।"
+    },
+    {
+      "en": "On every facial-trauma clerking sheet, document airway status, vision and eye movements, facial nerve function, dental occlusion and lower-lip sensation.",
+      "hi": "हर चेहरे की चोट के केस में वायुमार्ग, दृष्टि व आँखों की गति, फेशियल नर्व, दाँतों का मेल और निचले होंठ की संवेदना लिखना न भूलें।"
+    }
+  ],
+  "remember": {
+    "en": "ABCDE first; hard neck signs go to theatre, stable neck wounds get CTA; never blind-intubate a broken larynx; all Le Fort fractures cross the pterygoid plates; otic-capsule-violating fractures carry highest SNHL and facial palsy risk; CSF leak = head up, no tight pack, no blind NG tube.",
+    "hi": "पहले ABCDE; कठिन गर्दन संकेत सीधे थिएटर, स्थिर घाव में CTA; टूटे लैरिंक्स में अंधेरे में ट्यूब न डालें; सभी Le Fort में टेरिगॉइड प्लेट टूटती है; otic-capsule-violating फ्रैक्चर में SNHL व चेहरे के पक्षाघात का सबसे अधिक ख़तरा; CSF रिसाव में सिर ऊपर और बिना पैकिंग या NG ट्यूब के रखें।"
+  },
+  "check": [
+    {
+      "q": {
+        "en": "A 28-year-old arrives with a stab wound in Zone II, an expanding haematoma and noisy breathing. What is the correct immediate step?",
+        "hi": "28 वर्षीय मरीज़ के ज़ोन II में चाकू का घाव, बढ़ता हीमेटोमा और शोर वाली साँस है। सही तुरंत कदम क्या है?"
+      },
+      "o": [
+        {
+          "en": "CT angiography before theatre",
+          "hi": "थिएटर से पहले CT एंजियोग्राफी"
+        },
+        {
+          "en": "Urgent theatre exploration",
+          "hi": "तुरंत ऑपरेशन थिएटर में जाँच"
+        },
+        {
+          "en": "Digital exploration in casualty",
+          "hi": "इमरजेंसी में उँगली से घाव जाँच"
+        },
+        {
+          "en": "Four-hour ward observation",
+          "hi": "वार्ड में 4 घंटे की निगरानी"
+        }
+      ],
+      "a": 1,
+      "why": {
+        "en": "Expanding haematoma and stridor are hard signs of major vascular and airway injury requiring immediate surgical exploration with secured airway. CT angiography (the nearest distractor, reserved for stable patients without hard signs) delays life-saving control, and probing a neck wound risks dislodging clot.",
+        "hi": "बढ़ता हीमेटोमा और स्ट्राइडर बड़ी वाहिका व वायुमार्ग चोट के कठिन संकेत हैं और तुरंत सर्जरी माँगते हैं। CT एंजियोग्राफी स्थिर मरीज़ों के लिए है और इसमें देरी घातक हो सकती है; घाव में उँगली डालने से जमा थक्का हट सकता है।"
+      }
+    },
+    {
+      "q": {
+        "en": "Which structure is fractured in all three Le Fort midface fracture patterns (I, II and III)?",
+        "hi": "तीनों Le Fort मध्य-चेहरा फ्रैक्चर (I, II और III) में कौन-सी हड्डी ज़रूर टूटती है?"
+      },
+      "o": [
+        {
+          "en": "Pterygoid plates of sphenoid",
+          "hi": "स्फ़ीनॉइड की टेरिगॉइड प्लेट"
+        },
+        {
+          "en": "Mandibular condylar neck",
+          "hi": "निचले जबड़े की कोंडाइल गर्दन"
+        },
+        {
+          "en": "Zygomatic arch laterally",
+          "hi": "बग़ल की ज़ाइगोमैटिक आर्च"
+        },
+        {
+          "en": "Nasal frontal suture line",
+          "hi": "नाक व माथे की जोड़ रेखा"
+        }
+      ],
+      "a": 0,
+      "why": {
+        "en": "Involvement of the pterygoid plates of the sphenoid bone defines every Le Fort fracture because they anchor the midface posteriorly. The zygomatic arch and nasofrontal suture (closest distractors) are involved in higher Le Fort patterns (III, and II/III for the nasal bridge) but not in Le Fort I.",
+        "hi": "स्फ़ीनॉइड की टेरिगॉइड प्लेट तीनों Le Fort फ्रैक्चर में टूटती है क्योंकि यह मध्य चेहरे को पीछे से जोड़ती है। ज़ाइगोमैटिक आर्च और नाक-माथे की जोड़ रेखा Le Fort I में शामिल नहीं होते।"
+      }
+    },
+    {
+      "q": {
+        "en": "Compared with otic-capsule-sparing temporal bone fractures, otic-capsule-violating fractures carry a much higher risk of which pair?",
+        "hi": "otic-capsule-sparing की तुलना में otic-capsule-violating टेम्पोरल अस्थि फ्रैक्चर में किस जोड़ी का ख़तरा बहुत अधिक है?"
+      },
+      "o": [
+        {
+          "en": "Conductive loss and earwax plug",
+          "hi": "कंडक्टिव बहरापन और वैक्स जमाव"
+        },
+        {
+          "en": "Sensorineural loss and facial palsy",
+          "hi": "सेंसोरिन्यूरल हानि और चेहरे का पक्षाघात"
+        },
+        {
+          "en": "External canal boil and tinnitus",
+          "hi": "बाहरी कान का फोड़ा और टिनिटस"
+        },
+        {
+          "en": "Otitis externa and nasal polyps",
+          "hi": "ओटाइटिस एक्सटर्ना और नेज़ल पॉलिप"
+        }
+      ],
+      "a": 1,
+      "why": {
+        "en": "Fractures violating the otic capsule directly damage the cochlea/vestibule and frequently cross the facial nerve canal, causing severe sensorineural hearing loss and roughly 30 to 50% facial palsy risk (plus CSF leak). Conductive hearing loss (the closest hearing distractor) predominates in otic-capsule-sparing fractures.",
+        "hi": "otic-capsule-violating फ्रैक्चर सीधे कॉक्लिया और चेहरे की नस को नुकसान पहुँचाते हैं, जिससे गंभीर सेंसोरिन्यूरल बहरापन और लगभग 30 से 50% चेहरे के पक्षाघात का ख़तरा रहता है। कंडक्टिव बहरापन अधिकतर otic-capsule-sparing फ्रैक्चर में होता है।"
+      }
+    }
+  ],
+  "test": {
+    "mcqTopic": "general"
+  },
+  "glossary": ["en6-le-fort", "en6-csf-leak"],
+  "sources": [
+    "Madsen AS, Bruce JL, Oosthuizen GV, et al. Correlation between the level of the external wound and the internal injury in penetrating neck injury does not favour an initial zonal management approach. BJS Open 2020. https://pubmed.ncbi.nlm.nih.gov/32525254/",
+    "Schroeder JW, et al. ACR Appropriateness Criteria: Penetrating Neck Injury. J Am Coll Radiol 2017. https://pubmed.ncbi.nlm.nih.gov/29101988/",
+    "Sutton AE, Lewison CS. Laryngotracheal Trauma. StatPearls (2026). https://pubmed.ncbi.nlm.nih.gov/29763191/",
+    "Gharooni-Dowrani B, Jenzer AC. Maxillary Fracture. StatPearls (2026). https://pubmed.ncbi.nlm.nih.gov/32965833/",
+    "Ostrowska M, Sisily Joseph A, et al. Delayed Hearing Recovery After Transverse Temporal Bone Fracture with Otic Capsule Violation. Indian J Otolaryngol Head Neck Surg 2024. https://pubmed.ncbi.nlm.nih.gov/38440600/",
+    "Dahiya R, Keller JD, Litofsky NS, et al. Temporal bone fractures: otic capsule sparing versus otic capsule violating clinical and radiographic considerations. J Trauma 1999. https://pubmed.ncbi.nlm.nih.gov/10608536/"
+  ]
+}

@@ -1,6 +1,7 @@
 {
   "id": "pulmonary_alveolar_proteinosis",
   "name": "Pulmonary alveolar proteinosis",
+  "hyTerms": ["granulocyte-macrophage colony-stimulating factor","GM-CSF","alveolar macrophage maturation","surfactant clearance","anti-GM-CSF autoantibodies","lipoproteinaceous material","anti-GM-CSF autoantibody","haematological malignancy","inhaled dusts such as silica","GM-CSF receptor","clinico-radiological dissociation","crazy paving","ground-glass opacity","interlobular septal thickening","geographical distribution","milky","periodic acid-Schiff","PAS","Whole-lung lavage","Nocardia","mycobacteria","pulmonary fibrosis","Serum anti-GM-CSF autoantibody titre","transfer factor","Serum lactate dehydrogenase","Pneumocystis jirovecii pneumonia","lipoid pneumonia","Rituximab","plasma exchange","Lung transplantation"],
   "aliases": [
     "PAP",
     "Alveolar proteinosis",
@@ -57,12 +58,13 @@
     ],
     "references": [
       "Murray & Nadel's Textbook of Respiratory Medicine",
-      "European Respiratory Society guidance on pulmonary alveolar proteinosis"
+      "European Respiratory Society guidance on pulmonary alveolar proteinosis",
+      "Trapnell BC, et al. Phase 3 trial of inhaled molgramostim in autoimmune pulmonary alveolar proteinosis (IMPALA-2). N Engl J Med 2025 (August 21/28 issue)"
     ],
     "crossLinks": [],
     "management": [
       "Whole-lung lavage as the mainstay for symptomatic disease, physically clearing accumulated surfactant material and improving gas exchange",
-      "Inhaled or subcutaneous GM-CSF augmentation therapy for autoimmune, anti-GM-CSF antibody-positive disease",
+      "Inhaled or subcutaneous GM-CSF augmentation therapy for autoimmune, anti-GM-CSF antibody-positive disease: inhaled molgramostim 300 micrograms daily improved gas transfer over placebo at 24 weeks in the phase 3 IMPALA-2 trial (DLCO up 9.8 versus 3.8 percentage points) and was still under FDA review in late 2026, so sargramostim is used off label where it is not available",
       "Rituximab or plasma exchange for refractory autoimmune disease",
       "Identify and treat the underlying cause in secondary disease, such as haematological malignancy, inhaled dust exposure, immunodeficiency or infection",
       "Supportive oxygen and prompt treatment of superimposed opportunistic infection such as Nocardia",
@@ -108,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of pulmonary alveolar proteinosis."
+    },
+    {
+      "id": "pulmonary_alveolar_proteinosis-pulmonary-alveolar-proteinosis-pap-total-management-ers-2024-pap-guidelines",
+      "title": "Pulmonary Alveolar Proteinosis (PAP) Total Management (ERS 2024 PAP Guidelines)",
+      "page": "/kb/pathways/pulmonary-alveolar-proteinosis-pap-total-management-ers-2024-pap-guidelines.html"
     }
   ],
   "tables": [
@@ -452,6 +459,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "pulmonary-alveolar-proteinosis-fig1",
+      "type": "image",
+      "title": "Pulmonary Alveolar Proteinosis Features",
+      "src": "v1/kb/media/pulmonary-alveolar-proteinosis-fig1.webp",
+      "alt": "High-resolution chest CT showing crazy-paving pattern, alveolar diagram depicting anti-GM-CSF autoantibodies with surfactant accumulation, and bronchoalveolar lavage bottle with milky fluid beside PAS-positive lipoproteinaceous material histology.",
+      "caption": "Chest CT, alveolar diagram, and histology showing crazy-paving and lipoproteinaceous fluid. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

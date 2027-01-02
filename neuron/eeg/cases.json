@@ -1,0 +1,3014 @@
+{
+ "v": 1,
+ "review": "ai_drafted",
+ "cases": [
+  {
+   "id": "e-01",
+   "level": "mbbs",
+   "sex": "f",
+   "age": 24,
+   "hook": {
+    "en": "One brief faint in a hot queue",
+    "hi": "गर्म कतार में एक बार चक्कर आकर गिरना"
+   },
+   "story": {
+    "en": "She stood for forty minutes in a crowded bus queue, felt warm and greyed out, and slumped for five seconds. She woke alert and has had no events before. Her examination is normal.",
+    "hi": "भीड़ वाली बस कतार में चालीस मिनट खड़ी रहीं, गर्मी लगी, आँखों के आगे अँधेरा आया और पाँच सेकंड के लिए गिर गईं। तुरंत होश में आ गईं। पहले कभी ऐसा नहीं हुआ। जाँच सामान्य है।"
+   },
+   "state": "awake",
+   "trace": {
+    "seed": 101,
+    "sec": 30,
+    "bg": {
+     "pdrHz": 10,
+     "pdrUv": 45,
+     "betaUv": 10,
+     "thetaUv": 8,
+     "deltaUv": 4,
+     "gain": 1
+    },
+    "events": [
+     {
+      "type": "eyesclosed",
+      "t": 6,
+      "dur": 18,
+      "focus": "gen",
+      "hz": 10,
+      "uv": 45
+     },
+     {
+      "type": "blink",
+      "t": 2.1,
+      "dur": 0.4,
+      "focus": "Fp1",
+      "hz": 0,
+      "uv": 90
+     },
+     {
+      "type": "blink",
+      "t": 26.4,
+      "dur": 0.4,
+      "focus": "Fp1",
+      "hz": 0,
+      "uv": 85
+     }
+    ]
+   },
+   "ask": {
+    "mark": null,
+    "q": {
+     "en": "What does this awake trace show?",
+     "hi": "यह जागती अवस्था का EEG क्या दिखाता है?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "Posterior alpha slowing indicating encephalopathy",
+       "hi": "पिछले भाग में alpha धीमापन जो encephalopathy बताता है"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "A 10 Hz rhythm over the occipital leads with eyes closed is expected in a healthy adult.",
+       "hi": "आँखें बंद होने पर पीछे 10 Hz की rhythm स्वस्थ वयस्क में सामान्य है।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "Normal awake rhythm that attenuates when eyes open",
+       "hi": "सामान्य जागृत rhythm जो आँखें खुलने पर घटती है"
+      },
+      "correct": true,
+      "feedback": {
+       "en": "A symmetric 10 Hz posterior dominant rhythm appears at 6 s when eyes close and drops when eyes open at 24 s. Two normal blinks sit in front.",
+       "hi": "6 s पर आँखें बंद होने पर पीछे दोनों ओर बराबर 10 Hz की rhythm आती है और 24 s पर आँखें खुलने पर घटती है। सामने दो सामान्य blink हैं।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "Occipital focal seizure starting at 6 seconds",
+       "hi": "6 सेकंड पर पीछे से शुरू होता focal दौरा"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "The rhythm holds steady at 10 Hz without evolving in frequency or spreading forward.",
+       "hi": "यह rhythm 10 Hz पर स्थिर रहती है, न गति बदलती है न आगे फैलती है।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "Bifrontal spike waves from the anterior head",
+       "hi": "सिर के अगले भाग से आती bifrontal spike waves"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "The smooth frontal waves at 2 s and 26 s are ordinary eye blinks during eyes-open segments.",
+       "hi": "2 s और 26 s पर आगे की नरम तरंगें आँखें खुली होने पर सामान्य blink हैं।"
+      }
+     }
+    ]
+   },
+   "montage": "banana",
+   "why": {
+    "en": "An adult awake background shows a symmetric 8.5 to 12 Hz posterior dominant rhythm best seen over O1 and O2 with eyes closed. It attenuates promptly on eye opening, while low-amplitude beta sits in front.",
+    "hi": "स्वस्थ जागते वयस्क में आँखें बंद रखने पर O1 और O2 के ऊपर दोनों ओर बराबर 8.5 से 12 Hz की posterior dominant rhythm दिखती है। आँखें खुलते ही यह घट जाती है, और आगे हल्का beta रहता है।"
+   },
+   "trap": {
+    "en": "A normal EEG does not rule out epilepsy, and a brief standing faint with warning is far more often syncope. Always read the story beside the trace.",
+    "hi": "सामान्य EEG epilepsy को खारिज नहीं करता, और खड़े रहने पर चेतावनी के साथ छोटा बेहोश होना ज़्यादातर syncope होता है। हमेशा इतिहास को trace के साथ पढ़ें।"
+   },
+   "lesson": "ne3-normal-eeg",
+   "sources": [
+    {
+     "label": "Normal EEG Waveforms. StatPearls, NCBI Bookshelf",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK539805/"
+    },
+    {
+     "label": "Electroencephalography (EEG): An Introductory Text and Atlas. AES, NCBI Bookshelf",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK390349/"
+    }
+   ],
+   "review": "ai_drafted"
+  },
+  {
+   "id": "e-02",
+   "level": "mbbs",
+   "sex": "m",
+   "age": 19,
+   "hook": {
+    "en": "A quiet nap during a routine trace",
+    "hi": "सामान्य जांच के दौरान हल्की नींद"
+   },
+   "story": {
+    "en": "He fell asleep twenty minutes into a routine daytime recording requested for headaches. No jerking or stiffening occurred during the nap.",
+    "hi": "सिरदर्द के लिए किए जा रहे दिन के सामान्य EEG में वे बीस मिनट बाद सो गए। नींद के दौरान कोई झटका या अकड़न नहीं हुई।"
+   },
+   "state": "asleep",
+   "trace": {
+    "seed": 102,
+    "sec": 30,
+    "bg": {
+     "pdrHz": null,
+     "pdrUv": 0,
+     "betaUv": 4,
+     "thetaUv": 13,
+     "deltaUv": 6,
+     "gain": 1
+    },
+    "events": [
+     {
+      "type": "vertex",
+      "t": 5.5,
+      "dur": 0.6,
+      "focus": "Cz",
+      "hz": 0,
+      "uv": 130
+     },
+     {
+      "type": "spindle",
+      "t": 10.5,
+      "dur": 1.3,
+      "focus": "Cz",
+      "hz": 13,
+      "uv": 75
+     },
+     {
+      "type": "kcomplex",
+      "t": 16.5,
+      "dur": 1.0,
+      "focus": "Fz",
+      "hz": 0,
+      "uv": 220
+     },
+     {
+      "type": "spindle",
+      "t": 18.0,
+      "dur": 1.2,
+      "focus": "Cz",
+      "hz": 13,
+      "uv": 75
+     },
+     {
+      "type": "spindle",
+      "t": 25.0,
+      "dur": 1.1,
+      "focus": "Cz",
+      "hz": 12.5,
+      "uv": 75
+     }
+    ]
+   },
+   "ask": {
+    "mark": null,
+    "q": {
+     "en": "How should you read these central bursts and large diphasic waves?",
+     "hi": "इन central bursts और बड़ी diphasic तरंगों को कैसे पढ़ेंगे?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "Normal stage N2 sleep with spindles and a K-complex",
+       "hi": "spindles और K-complex के साथ सामान्य stage N2 नींद"
+      },
+      "correct": true,
+      "feedback": {
+       "en": "The theta background, vertex sharp wave at 5.5 s, 13 Hz central spindles and K-complex at 16.5 s define normal stage N2 sleep.",
+       "hi": "theta पृष्ठभूमि, 5.5 s पर vertex sharp wave, 13 Hz के central spindles और 16.5 s पर K-complex सामान्य stage N2 नींद बताते हैं।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "Generalised spike-and-wave bursts",
+       "hi": "सामान्यीकृत spike-and-wave bursts"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "A K-complex is broad and smooth, often followed by a spindle, rather than a brief sharp spike under 70 ms.",
+       "hi": "K-complex चौड़ा और नरम होता है और अक्सर इसके पीछे spindle आता है, न कि 70 ms से छोटा तेज़ spike।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "Brief midline focal seizure",
+       "hi": "मध्य रेखा का छोटा focal दौरा"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Spindles stay steady at 12 to 14 Hz for about a second and wax and wane symmetrically.",
+       "hi": "spindles लगभग एक सेकंड तक 12 से 14 Hz पर स्थिर रहते हैं और दोनों ओर बराबर बढ़कर घटते हैं।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "Electrode artefact at the vertex",
+       "hi": "vertex पर electrode artefact"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "These waves have a smooth, broad field across the central and frontocentral electrodes.",
+       "hi": "इन तरंगों का फैलाव central और frontocentral electrodes पर नरम और चौड़ा है।"
+      }
+     }
+    ]
+   },
+   "montage": "banana",
+   "why": {
+    "en": "When a patient enters stage N2 sleep, the posterior alpha drops out, theta fills the background, and normal sleep markers appear: symmetric 12 to 14 Hz spindles over the frontocentral midline and broad biphasic K-complexes.",
+    "hi": "stage N2 नींद में पीछे की alpha गायब हो जाती है, theta पृष्ठभूमि भरता है, और नींद के सामान्य चिह्न आते हैं: frontocentral मध्य में बराबर 12 से 14 Hz spindles और चौड़े K-complex।"
+   },
+   "trap": {
+    "en": "Beginners often mistake vertex sharp waves or K-complexes for epileptiform spikes. Check their broad shape, midline symmetry and link to drowsiness or spindles.",
+    "hi": "नए विद्यार्थी अक्सर vertex sharp waves या K-complex को epileptiform spike समझ लेते हैं। उनकी चौड़ी आकृति, मध्य समरूपता और spindles से जुड़ाव देखें।"
+   },
+   "lesson": "ne3-normal-eeg",
+   "sources": [
+    {
+     "label": "Normal EEG Waveforms. StatPearls, NCBI Bookshelf",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK539805/"
+    },
+    {
+     "label": "Electroencephalography (EEG): An Introductory Text and Atlas. AES, NCBI Bookshelf",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK390349/"
+    }
+   ],
+   "review": "ai_drafted"
+  },
+  {
+   "id": "e-03",
+   "level": "mbbs",
+   "sex": "f",
+   "age": 28,
+   "hook": {
+    "en": "Nervous during her first recording",
+    "hi": "पहली जांच में घबराहट"
+   },
+   "story": {
+    "en": "She is anxious about the paste and electrodes during her recording for episodic dizziness. She sits awake with her eyes open and keeps looking up at the ceiling light.",
+    "hi": "चक्कर की जांच के लिए paste और electrodes लगवाकर वह थोड़ी चिंतित हैं। वह जाग रही हैं, आँखें खुली हैं और बार-बार छत की लाइट की ओर देखती हैं।"
+   },
+   "state": "awake",
+   "trace": {
+    "seed": 103,
+    "sec": 30,
+    "bg": {
+     "pdrHz": 9.5,
+     "pdrUv": 4,
+     "betaUv": 12,
+     "thetaUv": 8,
+     "deltaUv": 4,
+     "gain": 1
+    },
+    "events": [
+     {
+      "type": "blink",
+      "t": 3.0,
+      "dur": 0.4,
+      "focus": "Fp1",
+      "hz": 0,
+      "uv": 130
+     },
+     {
+      "type": "blink",
+      "t": 6.5,
+      "dur": 0.4,
+      "focus": "Fp1",
+      "hz": 0,
+      "uv": 140
+     },
+     {
+      "type": "blink",
+      "t": 11.2,
+      "dur": 0.4,
+      "focus": "Fp1",
+      "hz": 0,
+      "uv": 125
+     },
+     {
+      "type": "blink",
+      "t": 16.0,
+      "dur": 0.4,
+      "focus": "Fp1",
+      "hz": 0,
+      "uv": 135
+     },
+     {
+      "type": "blink",
+      "t": 22.4,
+      "dur": 0.4,
+      "focus": "Fp1",
+      "hz": 0,
+      "uv": 130
+     }
+    ]
+   },
+   "ask": {
+    "mark": {
+     "t0": 3,
+     "t1": 22.8,
+     "focus": "Fp1"
+    },
+    "q": {
+     "en": "What causes the large downward waves at Fp1 and Fp2?",
+     "hi": "Fp1 और Fp2 पर इन बड़ी नीचे जाती तरंगों का क्या कारण है?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "Frontal lobe delta slowing from a mass",
+       "hi": "ट्यूमर के कारण frontal lobe का delta धीमापन"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "A structural lesion produces irregular persistent slowing, while these waves are brief, stereotypic and strictly frontopolar.",
+       "hi": "संरचनात्मक लीज़न से लगातार अनियमित धीमापन होता है; ये तरंगें छोटी, एक जैसी और सिर्फ़ आगे तक सीमित हैं।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "Bifrontal spike-and-wave discharges",
+       "hi": "दोनों आगे के भागों से spike-and-wave"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "The deflections are downward (positive at Fp1 and Fp2) with a smooth rounded slope, rather than sharp upward spikes.",
+       "hi": "ये तरंगें Fp1 और Fp2 पर नीचे की ओर (positive) और गोल हैं, न कि ऊपर जाती नुकीली spikes।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "Eye blink artefact from the corneal dipole",
+       "hi": "आँख के dipole से बना blink artefact"
+      },
+      "correct": true,
+      "feedback": {
+       "en": "During a blink the positively charged cornea turns up under Fp1 and Fp2, giving a symmetric downward deflection that fades rapidly backward.",
+       "hi": "पलक झपकने पर positive cornea ऊपर मुड़ता है, जिससे Fp1 और Fp2 पर दोनों ओर बराबर नीचे की तरंग बनती है और पीछे तेज़ी से घट जाती है।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "Sweat artefact from high scalp moisture",
+       "hi": "पसीने के कारण बना sweat artefact"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Sweat causes slow drifting waves lasting several seconds, whereas each blink takes under half a second.",
+       "hi": "पसीना कई सेकंड तक झूलती धीमी तरंगें बनाता है, जबकि हर blink आधे सेकंड से छोटा होता है।"
+      }
+     }
+    ]
+   },
+   "montage": "banana",
+   "why": {
+    "en": "Each eyeball acts as a dipole with the cornea positive and the retina negative. When the eyes blink, the positive cornea swings toward Fp1 and Fp2, producing a symmetric downward (positive) deflection in the longitudinal bipolar montage that drops off sharply past F3 and F4.",
+    "hi": "हर आँख एक dipole है जहाँ cornea positive और retina negative होती है। पलक झपकते समय positive cornea Fp1 और Fp2 की ओर मुड़ता है, जिससे सामने बराबर नीचे जाती तरंग आती है जो F3 और F4 के बाद तेज़ी से घट जाती है।"
+   },
+   "trap": {
+    "en": "Frequent blinks can mimic frontal intermittent rhythmic delta activity. Always check the polarity, rapid front-to-back fall-off and eye movement channel or video.",
+    "hi": "बार-बार होने वाले blinks frontal rhythmic delta जैसे दिख सकते हैं। दिशा, पीछे की ओर तेज़ गिरावट और वीडियो या आँख के channel की जांच करें।"
+   },
+   "lesson": "ne3-artefacts",
+   "sources": [
+    {
+     "label": "Normal EEG Waveforms. StatPearls, NCBI Bookshelf",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK539805/"
+    },
+    {
+     "label": "Electroencephalography (EEG): An Introductory Text and Atlas. AES, NCBI Bookshelf",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK390349/"
+    }
+   ],
+   "review": "ai_drafted"
+  },
+  {
+   "id": "e-04",
+   "level": "mbbs",
+   "sex": "m",
+   "age": 36,
+   "hook": {
+    "en": "Years of headache, cannot sit still",
+    "hi": "सालों से सिरदर्द, शांत बैठना मुश्किल"
+   },
+   "story": {
+    "en": "He has had headaches for years and finds it hard to sit still. He answers questions clearly throughout the recording.",
+    "hi": "उन्हें कई साल से सिरदर्द है और शांत बैठना मुश्किल लगता है। पूरी जांच के दौरान वे साफ़ जवाब देते रहे।"
+   },
+   "state": "awake",
+   "trace": {
+    "seed": 104,
+    "sec": 30,
+    "bg": {
+     "pdrHz": 10,
+     "pdrUv": 38,
+     "betaUv": 10,
+     "thetaUv": 8,
+     "deltaUv": 4,
+     "gain": 1
+    },
+    "events": [
+     {
+      "type": "muscle",
+      "t": 7.0,
+      "dur": 10.0,
+      "focus": "gen",
+      "hz": 0,
+      "uv": 40
+     },
+     {
+      "type": "muscle",
+      "t": 22.0,
+      "dur": 4.0,
+      "focus": "T3",
+      "hz": 0,
+      "uv": 40
+     }
+    ]
+   },
+   "ask": {
+    "mark": {
+     "t0": 7,
+     "t1": 26,
+     "focus": "T3"
+    },
+    "q": {
+     "en": "What is creating the dense high-frequency activity between 7 and 17 seconds?",
+     "hi": "7 से 17 सेकंड के बीच यह घनी तेज़ गतिविधि किस वजह से है?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "Status epilepticus beginning in the temporal lobe",
+       "hi": "temporal lobe में शुरू होता status epilepticus"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "He answers clearly throughout, and this noisy band lacks rhythmic evolution or slowing.",
+       "hi": "वह पूरी जांच में साफ़ बात करते रहे, और इसमें कोई क्रमबद्ध बदलाव या धीमापन नहीं है।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "Drug-induced beta activity from sedation",
+       "hi": "नींद की दवा से बढ़ी beta activity"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Drug beta is smoother, rhythmic and maximal frontally, whereas jaw muscle activity is spiky, irregular and heaviest over the temporal and frontopolar edges.",
+       "hi": "दवा की beta तरंगें आगे की ओर ज़्यादा और चिकनी होती हैं, जबकि जबड़े की मांसपेशियों का शोर कनपटी पर खुरदरा और अनियमित होता है।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "Electrode pops across the whole scalp",
+       "hi": "पूरे सिर पर electrode pops"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "An electrode pop hits a single channel with a sudden jump, unlike this continuous broad burst.",
+       "hi": "electrode pop सिर्फ़ एक electrode पर अचानक उछाल लाता है, ऐसा लगातार चौड़ा शोर नहीं।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "Muscle (EMG) artefact from scalp and jaw tension",
+       "hi": "सिर और जबड़े के तनाव से बना muscle (EMG) artefact"
+      },
+      "correct": true,
+      "feedback": {
+       "en": "Scalp and temporalis muscle contraction produces sharp, chaotic high-frequency spikes that dominate the outer temporal and frontopolar channels.",
+       "hi": "सिर और जबड़े की मांसपेशियों का खिंचाव बाहरी कनपटी व सामने के channels में तेज़ और अनियमित काँटेदार शोर बनाता है।"
+      }
+     }
+    ]
+   },
+   "montage": "banana",
+   "why": {
+    "en": "Contracting the temporalis and frontalis muscles adds very brief, jagged high-frequency spikes over the outer ring of electrodes (F7, T3, F8, T4, Fp1, Fp2). The midline stays relatively clear.",
+    "hi": "जबड़े और माथे की मांसपेशियों के कसने से बाहरी घेरे के electrodes (F7, T3, F8, T4, Fp1, Fp2) पर बहुत छोटी व खुरदरी तेज़ spikes आती हैं, जबकि मध्य रेखा अपेक्षाकृत साफ़ रहती है।"
+   },
+   "trap": {
+    "en": "Heavy muscle noise can hide real spikes underneath, and beginners sometimes misread a burst of jaw clenching as a seizure. Never judge a trace with heavy EMG alone; relax the jaw and check the midline.",
+    "hi": "ज़्यादा muscle noise असली spikes को छुपा सकता है, और कई बार इसे दौरा समझ लिया जाता है। जबड़ा ढीला करवाकर दोबारा देखें और मध्य channels जांचें।"
+   },
+   "lesson": "ne3-artefacts",
+   "sources": [
+    {
+     "label": "Electroencephalography (EEG): An Introductory Text and Atlas. AES, NCBI Bookshelf",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK390349/"
+    },
+    {
+     "label": "EEG Abnormal Waveforms. StatPearls, NCBI Bookshelf",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK557655/"
+    }
+   ],
+   "review": "ai_drafted"
+  },
+  {
+   "id": "e-05",
+   "level": "mbbs",
+   "sex": "f",
+   "age": 41,
+   "hook": {
+    "en": "Numbness that comes and goes",
+    "hi": "आता-जाता सुन्नपन"
+   },
+   "story": {
+    "en": "She is having an outpatient recording for numbness that comes and goes. She sat quietly and felt completely normal throughout.",
+    "hi": "बार-बार आने-जाने वाले सुन्नपन की जांच के लिए उनका OPD में EEG हो रहा है। वे पूरे समय शांत बैठी रहीं और बिल्कुल सामान्य महसूस करती रहीं।"
+   },
+   "state": "awake",
+   "trace": {
+    "seed": 105,
+    "sec": 30,
+    "bg": {
+     "pdrHz": 10,
+     "pdrUv": 28,
+     "betaUv": 10,
+     "thetaUv": 8,
+     "deltaUv": 4,
+     "gain": 1
+    },
+    "events": [
+     {
+      "type": "pop",
+      "t": 11.0,
+      "dur": 0.6,
+      "focus": "F4",
+      "hz": 0,
+      "uv": 160
+     },
+     {
+      "type": "pop",
+      "t": 19.5,
+      "dur": 0.6,
+      "focus": "F4",
+      "hz": 0,
+      "uv": 145
+     }
+    ]
+   },
+   "ask": {
+    "mark": {
+     "t0": 11,
+     "t1": 20.1,
+     "focus": "F4"
+    },
+    "q": {
+     "en": "What best explains the sudden jumps in this record?",
+     "hi": "इस record में अचानक आए उछालों का सबसे सही कारण क्या है?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "It is an electrode pop confined to F4 with no field",
+       "hi": "यह बिना फैलाव वाला सिर्फ़ F4 पर सीमित electrode pop है"
+      },
+      "correct": true,
+      "feedback": {
+       "en": "A single sudden vertical step followed by a smooth exponential decay appears only at F4, with zero spread to Fp2, C4 or Fz.",
+       "hi": "यह अचानक खड़ा उछाल और धीमा उतार सिर्फ़ F4 में दिखता है, और Fp2, C4 या Fz में इसका कोई फैलाव नहीं है।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "It is a focal epileptiform spike from the right motor strip",
+       "hi": "यह दाईं motor strip से आती focal spike है"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "True brain spikes have a surrounding electrical field that fades gradually into nearby electrodes.",
+       "hi": "दिमाग की असली spike का क्षेत्र आसपास के electrodes में धीरे-धीरे घटता हुआ दिखता है।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "It is an eye blink reflected into the right chain",
+       "hi": "यह दाईं chain में आया eye blink है"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Blinks affect both Fp1 and Fp2 together and are maximal at the front poles, not strictly at F4.",
+       "hi": "blink दोनों Fp1 और Fp2 में एक साथ आगे सबसे ज़्यादा दिखता है, सिर्फ़ F4 पर नहीं।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "It is a cardiac QRS artefact from a neck vessel",
+       "hi": "यह गर्दन की नस से आता cardiac QRS artefact है"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "ECG artefact repeats regularly at heart rate across many channels, rather than jumping twice 8.5 seconds apart at one contact.",
+       "hi": "ECG artefact दिल की धड़कन के साथ नियमित रूप से कई channels में आता है, एक contact पर दो बार नहीं।"
+      }
+     }
+    ]
+   },
+   "montage": "average",
+   "why": {
+    "en": "A loose or drying electrode causes an abrupt change in contact impedance, producing a sharp vertical jump and exponential return strictly in channels containing that electrode. In the average montage only F4 shows it.",
+    "hi": "ढीले या सूखे electrode से अचानक संपर्क बदलता है, जिससे केवल उसी electrode वाले channels में तीखा उछाल और ढलवाँ वापसी आती है। average montage में यह केवल F4 में दिखता है।"
+   },
+   "trap": {
+    "en": "In a bipolar montage a single bad electrode produces equal and opposite deflections in the two adjacent channels, looking just like a phase reversal. Always check the neighbouring chains and the average montage for a physiological field.",
+    "hi": "bipolar montage में एक ख़राब electrode दो पास के channels में उलटी तरंगें बना देता है, जो phase reversal जैसी लगती हैं। असली फैलाव देखने के लिए पड़ोसी chains और average montage ज़रूर जांचें।"
+   },
+   "lesson": "ne3-artefacts",
+   "sources": [
+    {
+     "label": "Electroencephalography (EEG): An Introductory Text and Atlas. AES, NCBI Bookshelf",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK390349/"
+    },
+    {
+     "label": "EEG Abnormal Waveforms. StatPearls, NCBI Bookshelf",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK557655/"
+    }
+   ],
+   "review": "ai_drafted"
+  },
+  {
+   "id": "e-06",
+   "level": "mbbs",
+   "sex": "m",
+   "age": 11,
+   "hook": {
+    "en": "A schoolboy blowing at a pinwheel",
+    "hi": "फिरकी पर फूँक मारता स्कूली बच्चा"
+   },
+   "story": {
+    "en": "A schoolboy is having a routine EEG. As asked, he blows steadily at a pinwheel for three minutes and keeps following commands.",
+    "hi": "एक स्कूली बच्चे का सामान्य EEG हो रहा है। कहने पर वह तीन मिनट तक फिरकी पर लगातार फूँक मारता है और निर्देश मानता रहता है।"
+   },
+   "state": "awake",
+   "trace": {
+    "seed": 106,
+    "sec": 30,
+    "bg": {
+     "pdrHz": 9.5,
+     "pdrUv": 42,
+     "betaUv": 10,
+     "thetaUv": 12,
+     "deltaUv": 6,
+     "gain": 1
+    },
+    "events": [
+     {
+      "type": "hyperventilation",
+      "t": 6.0,
+      "dur": 16.0,
+      "focus": "gen",
+      "hz": 3.0,
+      "uv": 75
+     }
+    ]
+   },
+   "ask": {
+    "mark": null,
+    "q": {
+     "en": "How do you read the change in this record during the test?",
+     "hi": "परीक्षण के दौरान इस record में आए बदलाव को कैसे समझेंगे?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "Childhood absence seizure provoked by breathing",
+       "hi": "साँस से शुरू हुआ childhood absence दौरा"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "No spikes accompany the slow waves, and the boy kept following commands throughout.",
+       "hi": "इन धीमी तरंगों के साथ कोई spike नहीं है, और बच्चा पूरे समय निर्देश मानता रहा।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "Normal hyperventilation build-up in a child",
+       "hi": "बच्चे में सामान्य hyperventilation build-up"
+      },
+      "correct": true,
+      "feedback": {
+       "en": "Symmetric high-amplitude sinusoidal 3 Hz delta without spikes is a normal physiological response to hypocapnia in children and resolves quickly afterwards.",
+       "hi": "बिना spike के दोनों ओर बराबर ऊँची 3 Hz delta तरंगें बच्चों में कम CO2 के कारण सामान्य प्रतिक्रिया हैं और बाद में जल्दी ठीक हो जाती हैं।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "Severe metabolic encephalopathy",
+       "hi": "गंभीर metabolic encephalopathy"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "He is fully awake and the normal 9.5 Hz alpha returns promptly before and after the build-up.",
+       "hi": "वह पूरी तरह जाग रहा है और इस हिस्से के आगे-पीछे सामान्य 9.5 Hz alpha दिख रहा है।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "Electrode sweat artefact across the midline",
+       "hi": "मध्य रेखा पर पसीने का artefact"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Sweat drifts irregularly below 0.5 Hz, whereas this is a crisp, rhythmic 3 Hz cerebral build-up.",
+       "hi": "पसीने की तरंगें 0.5 Hz से धीमी और अनियमित झूलती हैं, जबकि यह साफ़ 3 Hz की rhythm है।"
+      }
+     }
+    ]
+   },
+   "montage": "banana",
+   "why": {
+    "en": "Overbreathing blows off carbon dioxide, causing cerebral blood vessels to narrow briefly. In healthy children and young adults this creates symmetric, smooth, high-amplitude theta and delta waves (build-up) that vanish within a minute or two of normal breathing.",
+    "hi": "तेज़ साँस से CO2 घटती है और दिमाग की नसें थोड़ी सिकुड़ती हैं। स्वस्थ बच्चों व युवाओं में इससे बिना spike के बराबर व ऊँची theta-delta तरंगें बनती हैं, जो सामान्य साँस लेने पर जल्द गायब हो जाती हैं।"
+   },
+   "trap": {
+    "en": "High-voltage 3 Hz delta can startle a beginner into calling absence epilepsy. Always look for accompanying spikes and check whether the child stayed responsive.",
+    "hi": "ऊँची 3 Hz delta तरंगें देखकर नए लोग इसे absence epilepsy मान लेते हैं। हमेशा spike की मौजूदगी और बच्चे की चेतना जाँचें।"
+   },
+   "lesson": "ne3-normal-eeg",
+   "sources": [
+    {
+     "label": "Normal EEG Waveforms. StatPearls, NCBI Bookshelf",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK539805/"
+    },
+    {
+     "label": "Electroencephalography (EEG): An Introductory Text and Atlas. AES, NCBI Bookshelf",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK390349/"
+    }
+   ],
+   "review": "ai_drafted"
+  },
+  {
+   "id": "e-07",
+   "level": "mbbs",
+   "sex": "f",
+   "age": 8,
+   "hook": {
+    "en": "Pauses mid-sentence and stares blankly",
+    "hi": "वाक्य के बीच रुककर खाली घूरना"
+   },
+   "story": {
+    "en": "Her teacher reports brief 10-second pauses many times a day where she stops counting and blinks slightly, then resumes right where she left off. Overbreathing triggered an episode in the clinic.",
+    "hi": "टीचर बताती हैं कि वह दिन में कई बार दस सेकंड के लिए गिनती रोककर खाली घूरती है और फिर वहीं से आगे बढ़ती है। जांच के दौरान तेज़ साँस लेने पर ऐसा एक पल आ गया।"
+   },
+   "state": "awake",
+   "trace": {
+    "seed": 107,
+    "sec": 30,
+    "bg": {
+     "pdrHz": 9,
+     "pdrUv": 42,
+     "betaUv": 8,
+     "thetaUv": 10,
+     "deltaUv": 4,
+     "gain": 1
+    },
+    "events": [
+     {
+      "type": "spikewave",
+      "t": 10.0,
+      "dur": 11.0,
+      "focus": "gen",
+      "hz": 3.0,
+      "uv": 400
+     }
+    ]
+   },
+   "ask": {
+    "mark": {
+     "t0": 10.0,
+     "t1": 21.0,
+     "focus": "gen"
+    },
+    "q": {
+     "en": "What is the abnormality between 10 and 21 seconds?",
+     "hi": "10 से 21 सेकंड के बीच क्या असामान्यता है?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "Generalised 3 Hz spike-and-wave burst",
+       "hi": "सामान्यीकृत 3 Hz spike-and-wave burst"
+      },
+      "correct": true,
+      "feedback": {
+       "en": "Abrupt onset and offset of regular, symmetric 3 Hz spike-and-wave discharges, largest in front, is the signature of typical absence seizures.",
+       "hi": "अचानक शुरू होकर अचानक ख़त्म होती बराबर 3 Hz spike-and-wave तरंगें, जो आगे सबसे बड़ी हैं, typical absence दौरे की पहचान हैं।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "Normal hyperventilation slowing",
+       "hi": "सामान्य hyperventilation धीमापन"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Each slow wave is tightly coupled to a sharp spike, and the patient froze clinically.",
+       "hi": "हर धीमी तरंग के साथ एक तीखा spike जुड़ा है और बच्ची उस समय रुक गई थी।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "Left temporal focal seizure",
+       "hi": "बाएँ temporal lobe का focal दौरा"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "This burst jumps in symmetrically over both hemispheres at once and does not evolve down in frequency.",
+       "hi": "यह दोनों hemispheres में एक साथ बराबर शुरू होता है और इसकी गति बदलकर धीमी नहीं होती।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "Triphasic waves of liver failure",
+       "hi": "लिवर फेल होने की triphasic waves"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Triphasic waves are blunt, slower (about 1.5 to 2 Hz) and show an anterior-to-posterior lag on an abnormal slow background.",
+       "hi": "triphasic waves कुंद और धीमी (लगभग 1.5 से 2 Hz) होती हैं और धीमी पृष्ठभूमि पर आगे से पीछे देरी से चलती हैं।"
+      }
+     }
+    ]
+   },
+   "montage": "banana",
+   "why": {
+    "en": "Typical absence seizures produce an abrupt burst of generalised, frontally maximal 3 Hz spike-and-wave discharges on a normal background, stopping just as abruptly with no postictal slowing.",
+    "hi": "typical absence दौरे में सामान्य पृष्ठभूमि पर अचानक दोनों ओर बराबर, आगे सबसे बड़ी 3 Hz spike-and-wave तरंगें आती हैं और बिना बाद के धीमेपन के अचानक रुक जाती हैं।"
+   },
+   "trap": {
+    "en": "Unlike a temporal lobe lapse, an absence attack starts and stops instantly with no aura and no confusion afterwards. Never confuse it with plain hyperventilation build-up.",
+    "hi": "temporal lobe के रुकने के उलट, absence दौरा बिना aura और बिना बाद की उलझन के तुरंत शुरू और बंद होता है। इसे सामान्य तेज़ साँस वाले धीमेपन से न मिलाएँ।"
+   },
+   "lesson": "ne3-seizure-or-not",
+   "sources": [
+    {
+     "label": "Absence Seizure. StatPearls, NCBI Bookshelf",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK499867/"
+    },
+    {
+     "label": "EEG Abnormal Waveforms. StatPearls, NCBI Bookshelf",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK557655/"
+    }
+   ],
+   "review": "ai_drafted"
+  },
+  {
+   "id": "e-08",
+   "level": "mbbs",
+   "sex": "m",
+   "age": 17,
+   "hook": {
+    "en": "Drops his morning tea cup after a late night",
+    "hi": "देर रात जागने के बाद सुबह चाय का कप छूट जाता है"
+   },
+   "story": {
+    "en": "A teenager presents after one convulsion following exam week. On direct questioning, both arms often jerk briefly in the first hour after waking, making him spill tea.",
+    "hi": "परीक्षा वाले हफ़्ते में कम सोने के बाद एक बड़े झटके के बाद आया किशोर। पूछने पर पता चला कि जागने के पहले घंटे में दोनों हाथों में अक्सर हल्का झटका लगता है और चाय गिर जाती है।"
+   },
+   "state": "awake",
+   "trace": {
+    "seed": 108,
+    "sec": 30,
+    "bg": {
+     "pdrHz": 10,
+     "pdrUv": 40,
+     "betaUv": 10,
+     "thetaUv": 8,
+     "deltaUv": 4,
+     "gain": 1
+    },
+    "events": [
+     {
+      "type": "polyspike",
+      "t": 10.0,
+      "dur": 2.5,
+      "focus": "gen",
+      "hz": 4.0,
+      "uv": 380
+     },
+     {
+      "type": "polyspike",
+      "t": 21.0,
+      "dur": 2.0,
+      "focus": "gen",
+      "hz": 4.5,
+      "uv": 380
+     }
+    ]
+   },
+   "ask": {
+    "mark": {
+     "t0": 10,
+     "t1": 23,
+     "focus": "gen"
+    },
+    "q": {
+     "en": "Which pattern matches this teenager's morning arm jerks?",
+     "hi": "इस किशोर के सुबह के झटकों से कौन सा pattern मेल खाता है?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "Right temporal sharp waves",
+       "hi": "दाएँ temporal की sharp waves"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "These bursts are bilateral, frontally dominant and simultaneous, with no focal phase reversal.",
+       "hi": "ये bursts दोनों ओर बराबर व आगे की तरफ़ एक साथ आते हैं, कोई एक तरफ़ का phase reversal नहीं है।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "Burst suppression pattern",
+       "hi": "burst suppression pattern"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Between the bursts sits a completely normal awake 10 Hz background, not flat suppression.",
+       "hi": "bursts के बीच पूरी तरह सामान्य जागृत 10 Hz पृष्ठभूमि है, सपाट रेखा नहीं।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "Generalised 4 Hz polyspike-and-wave bursts",
+       "hi": "सामान्यीकृत 4 Hz polyspike-and-wave bursts"
+      },
+      "correct": true,
+      "feedback": {
+       "en": "Brief clusters of multiple spikes followed by a slow wave at 4 to 6 Hz on a normal background typify juvenile myoclonic epilepsy.",
+       "hi": "सामान्य पृष्ठभूमि पर 4 से 6 Hz की कई spikes और फिर धीमी तरंग वाले छोटे bursts juvenile myoclonic epilepsy की पहचान हैं।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "Normal sleep spindles",
+       "hi": "सामान्य sleep spindles"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Spindles are smooth 12 to 14 Hz central sine waves during sleep, not high-amplitude sharp polyspikes.",
+       "hi": "spindles नींद में 12 से 14 Hz की नरम central तरंगें होती हैं, न कि ऊँची तीखी polyspikes।"
+      }
+     }
+    ]
+   },
+   "montage": "banana",
+   "why": {
+    "en": "Juvenile myoclonic epilepsy typically shows a normal background interrupted by brief, generalised 4 to 6 Hz polyspike-and-wave discharges, strongest frontally. Sleep deprivation and morning waking bring them out.",
+    "hi": "juvenile myoclonic epilepsy में सामान्य पृष्ठभूमि के बीच आगे सबसे मज़बूत, छोटे 4 से 6 Hz polyspike-and-wave bursts आते हैं। कम नींद और सुबह जागने पर ये ज़्यादा दिखते हैं।"
+   },
+   "trap": {
+    "en": "Patients rarely mention morning clumsiness unless asked directly. Missing the generalised pattern leads to choosing drugs that can worsen myoclonic jerks.",
+    "hi": "सीधे पूछे बिना मरीज़ सुबह हाथ से चीज़ें गिरने की बात नहीं बताते। सामान्यीकृत pattern चूकने से ऐसी दवा चुनी जा सकती है जो झटके बढ़ा दे।"
+   },
+   "lesson": "ne3-seizure-or-not",
+   "sources": [
+    {
+     "label": "Juvenile Myoclonic Epilepsy. StatPearls, NCBI Bookshelf",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK537109/"
+    },
+    {
+     "label": "EEG Abnormal Waveforms. StatPearls, NCBI Bookshelf",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK557655/"
+    }
+   ],
+   "review": "ai_drafted"
+  },
+  {
+   "id": "e-09",
+   "level": "mbbs",
+   "sex": "f",
+   "age": 32,
+   "hook": {
+    "en": "Rising stomach feeling before blank stares",
+    "hi": "खाली घूरने से पहले पेट से ऊपर उठता एहसास"
+   },
+   "story": {
+    "en": "For two years she has brief episodes starting with a strange rising feeling in her stomach, followed by lip smacking and one minute of confusion. She is alert and well during this recording.",
+    "hi": "दो साल से उन्हें छोटे दौरे आते हैं जो पेट में ऊपर उठते अजीब एहसास से शुरू होते हैं, फिर होंठ चटकाना और एक मिनट की उलझन रहती है। जांच के समय वे पूरी तरह ठीक हैं।"
+   },
+   "state": "awake",
+   "trace": {
+    "seed": 109,
+    "sec": 30,
+    "bg": {
+     "pdrHz": 9.5,
+     "pdrUv": 28,
+     "betaUv": 10,
+     "thetaUv": 8,
+     "deltaUv": 4,
+     "gain": 1
+    },
+    "events": [
+     {
+      "type": "sharp",
+      "t": 8.2,
+      "dur": 0.4,
+      "focus": "T3",
+      "hz": 0,
+      "uv": 140
+     },
+     {
+      "type": "sharp",
+      "t": 18.6,
+      "dur": 0.4,
+      "focus": "T3",
+      "hz": 0,
+      "uv": 135
+     },
+     {
+      "type": "sharp",
+      "t": 25.4,
+      "dur": 0.4,
+      "focus": "T3",
+      "hz": 0,
+      "uv": 145
+     }
+    ]
+   },
+   "ask": {
+    "mark": {
+     "t0": 8.2,
+     "t1": 25.8,
+     "focus": "T3"
+    },
+    "q": {
+     "en": "Where do the brief waves that stand out from the background come from?",
+     "hi": "पृष्ठभूमि से अलग दिखती छोटी तरंगें कहाँ से आ रही हैं?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "Right frontal lobe (F4)",
+       "hi": "दायाँ frontal lobe (F4)"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "The right-sided chains remain quiet. The deflections peak on the left temporal chain.",
+       "hi": "दाईं ओर की chains शांत हैं। तरंगें बाईं temporal chain पर सबसे बड़ी हैं।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "Generalised frontocentral origin",
+       "hi": "सामान्यीकृत frontocentral उत्पत्ति"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Only the left temporal leads and their neighbours show the discharge.",
+       "hi": "केवल बाएँ temporal leads और पास के electrodes में यह discharge दिख रहा है।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "Left mid-temporal region (T3) with phase reversal",
+       "hi": "phase reversal के साथ बायाँ मध्य temporal क्षेत्र (T3)"
+      },
+      "correct": true,
+      "feedback": {
+       "en": "In F7-T3 the wave points down and in T3-T5 it points up. That meeting of tips locates the negative peak at the shared electrode T3.",
+       "hi": "F7-T3 में तरंग नीचे और T3-T5 में ऊपर जाती है। दोनों की नोक मिलना बताता है कि negative peak साझा electrode T3 पर है।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "Single electrode pop with no field",
+       "hi": "बिना फैलाव वाला एक electrode pop"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Nearby F7, T5 and C3 pick up a smaller copy of the wave, confirming a true brain field.",
+       "hi": "पास के F7, T5 और C3 में भी हल्का असर दिखता है, जो दिमाग के असली क्षेत्र की पुष्टि करता है।"
+      }
+     }
+    ]
+   },
+   "montage": "banana",
+   "why": {
+    "en": "Because the screen draws negative upward, a negative sharp wave at T3 makes F7-T3 go down and T3-T5 go up (phase reversal). A smaller field reaches F7, T5 and C3, separating a brain wave from an artefact.",
+    "hi": "स्क्रीन negative ऊपर बनाती है, इसलिए T3 पर negative sharp wave होने से F7-T3 नीचे और T3-T5 ऊपर जाता है (phase reversal)। F7, T5 व C3 तक फैला छोटा क्षेत्र इसे artefact से अलग करता है।"
+   },
+   "trap": {
+    "en": "Phase reversal shows where the maximum negative signal sits on the scalp, not always whether the wave is epileptic. Always confirm its sharp shape, aftergoing slow wave and spread into neighbours.",
+    "hi": "phase reversal केवल सबसे बड़ा negative बिंदु बताता है, यह नहीं कि तरंग ज़रूर मिरगी की है। हमेशा उसकी तीखी आकृति, बाद की धीमी तरंग और पड़ोसी electrodes में फैलाव देखें।"
+   },
+   "lesson": "ner3-montages",
+   "sources": [
+    {
+     "label": "Mesial Temporal Lobe Epilepsy. StatPearls, NCBI Bookshelf",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK554432/"
+    },
+    {
+     "label": "EEG Abnormal Waveforms. StatPearls, NCBI Bookshelf",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK557655/"
+    }
+   ],
+   "review": "ai_drafted"
+  },
+  {
+   "id": "e-10",
+   "level": "mbbs",
+   "sex": "m",
+   "age": 38,
+   "hook": {
+    "en": "Stops talking and rubs his coat sleeve",
+    "hi": "बोलते-बोलते रुककर कोट की आस्तीन मसलने लगते हैं"
+   },
+   "story": {
+    "en": "During inpatient monitoring he suddenly fell silent, stared ahead and repeatedly picked at his sleeve. He remained confused for three minutes afterwards.",
+    "hi": "वार्ड में निगरानी के दौरान वे अचानक चुप होकर सामने घूरने लगे और बार-बार आस्तीन नोंचने लगे। इसके बाद वे तीन मिनट तक भ्रमित रहे।"
+   },
+   "state": "awake",
+   "trace": {
+    "seed": 110,
+    "sec": 36,
+    "bg": {
+     "pdrHz": 9.5,
+     "pdrUv": 22,
+     "betaUv": 10,
+     "thetaUv": 8,
+     "deltaUv": 4,
+     "gain": 1
+    },
+    "events": [
+     {
+      "type": "seizure",
+      "t": 6.0,
+      "dur": 24.0,
+      "focus": "T3",
+      "hz": 8.0,
+      "hz2": 3.0,
+      "uv": 110
+     }
+    ]
+   },
+   "ask": {
+    "mark": {
+     "t0": 6.0,
+     "t1": 30.0,
+     "focus": "T3"
+    },
+    "q": {
+     "en": "How does the activity during this event behave?",
+     "hi": "इस घटना के दौरान EEG की गतिविधि कैसे चलती है?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "It stays at one fixed rate over a single lead",
+       "hi": "यह एक ही lead पर स्थिर गति से चलता है"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Fixed rate without change points against evolution. Here the frequency clearly drops and the field spreads.",
+       "hi": "बिना बदलाव वाली स्थिर गति दौरे के पक्ष में नहीं जाती। यहाँ गति साफ़ घटती है और क्षेत्र फैलता है।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "It evolves from faster to slower, grows taller and spreads from T3",
+       "hi": "यह T3 से शुरू होकर तेज़ से धीमा होता है, ऊँचा होता है और फैलता है"
+      },
+      "correct": true,
+      "feedback": {
+       "en": "A focal electrographic seizure starts low-amplitude at 8 Hz over T3, slows smoothly toward 3 Hz, increases in amplitude and spreads outward.",
+       "hi": "focal electrographic दौरा T3 पर कम ऊँचाई और 8 Hz से शुरू होकर 3 Hz तक धीमा होता है, ऊँचाई बढ़ती है और बाहर फैलता है।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "It is symmetric bifrontal muscle tension",
+       "hi": "यह दोनों आगे के भागों में बराबर muscle तनाव है"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Muscle noise is chaotic and high-frequency; this discharge is rhythmic, smooth and clearly left temporal.",
+       "hi": "muscle शोर अनियमित व बहुत तेज़ होता है; यह तरंग क्रमबद्ध और साफ़ बाएँ temporal में है।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "It is an isolated interictal sharp wave",
+       "hi": "यह अकेली interictal sharp wave है"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "An interictal sharp wave lasts under 200 ms, whereas this evolving discharge continues for 24 seconds.",
+       "hi": "interictal sharp wave 200 ms से छोटी होती है, जबकि यह बदलती गतिविधि 24 सेकंड तक चलती है।"
+      }
+     }
+    ]
+   },
+   "montage": "banana",
+   "why": {
+    "en": "The hallmark of an electrographic seizure is evolution in space, rate and shape. Here a left temporal rhythm begins small and fast (8 Hz), builds in voltage, slows towards 3 Hz and recruits nearby electrodes over 24 seconds.",
+    "hi": "electrographic दौरे की मुख्य पहचान जगह, गति और आकृति में बदलाव (evolution) है। यहाँ बाएँ temporal से 8 Hz की छोटी तरंग 24 सेकंड में ऊँची होकर 3 Hz तक धीमी होती है और आसपास फैलती है।"
+   },
+   "trap": {
+    "en": "A focal seizure with impaired awareness is often quiet and easy to miss. Do not confuse it with an absence attack, which jumps in generalised at 3 Hz without evolving.",
+    "hi": "impaired awareness वाला focal दौरा अक्सर शांत रहता है और छूट सकता है। इसे absence दौरे से न मिलाएँ, जो बिना बदलाव के एक साथ 3 Hz पर शुरू होता है।"
+   },
+   "lesson": "ne3-seizure-or-not",
+   "sources": [
+    {
+     "label": "Mesial Temporal Lobe Epilepsy. StatPearls, NCBI Bookshelf",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK554432/"
+    },
+    {
+     "label": "ACNS Standardized Critical Care EEG Terminology: 2021 Version. PubMed",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/33475321/"
+    }
+   ],
+   "review": "ai_drafted"
+  },
+  {
+   "id": "e-11",
+   "level": "mbbs",
+   "sex": "m",
+   "age": 26,
+   "hook": {
+    "en": "Cry, stiffness and shaking in the bay",
+    "hi": "इमरजेंसी में चीख, अकड़न और पूरे शरीर के झटके"
+   },
+   "story": {
+    "en": "A man with known epilepsy missed his medicines for three days. During observation he cried out, stiffened and then had rhythmic shaking of all four limbs.",
+    "hi": "मिरगी से ग्रस्त एक युवक ने तीन दिन से दवा नहीं ली थी। निगरानी के दौरान वह चीख पड़े, पूरा शरीर अकड़ गया और फिर चारों हाथ-पैरों में झटके आने लगे।"
+   },
+   "state": "awake",
+   "trace": {
+    "seed": 111,
+    "sec": 40,
+    "bg": {
+     "pdrHz": 9.5,
+     "pdrUv": 35,
+     "betaUv": 10,
+     "thetaUv": 8,
+     "deltaUv": 4,
+     "gain": 1
+    },
+    "events": [
+     {
+      "type": "seizure",
+      "t": 8.0,
+      "dur": 26.0,
+      "focus": "gen",
+      "hz": 12.0,
+      "hz2": 2.5,
+      "uv": 270
+     },
+     {
+      "type": "muscle",
+      "t": 9.0,
+      "dur": 8.0,
+      "focus": "gen",
+      "hz": 0,
+      "uv": 25
+     }
+    ]
+   },
+   "ask": {
+    "mark": {
+     "t0": 8.0,
+     "t1": 34.0,
+     "focus": "gen"
+    },
+    "q": {
+     "en": "What does this generalised evolving trace represent?",
+     "hi": "यह दोनों ओर फैलता और बदलता trace क्या दिखाता है?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "Typical childhood absence seizure",
+       "hi": "सामान्य childhood absence दौरा"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Absence stays steady at 3 Hz spike-and-wave without a tonic fast phase or limb convulsions.",
+       "hi": "absence 3 Hz spike-and-wave पर स्थिर रहता है और उसमें तेज़ अकड़न वाला भाग नहीं होता।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "Diffuse beta activity from benzodiazepines",
+       "hi": "benzodiazepines से बढ़ी beta activity"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Drug beta stays steady near 20 Hz and never grows huge while slowing down to 2.5 Hz.",
+       "hi": "दवा की beta 20 Hz के पास स्थिर रहती है और ऊँची होकर 2.5 Hz तक धीमी नहीं होती।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "Generalised tonic-clonic seizure onset with tonic muscle noise",
+       "hi": "muscle शोर के साथ सामान्यीकृत tonic-clonic दौरे की शुरुआत"
+      },
+      "correct": true,
+      "feedback": {
+       "en": "The generalised fast rhythmic recruiting phase (with early tonic EMG overlay) grows in voltage and slows steadily toward 2.5 Hz clonic bursts.",
+       "hi": "सामान्यीकृत तेज़ लयबद्ध शुरुआत (ऊपर से tonic EMG के साथ) ऊँचाई बढ़ाती है और धीमी होकर 2.5 Hz के clonic झटकों में बदलती है।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "Pure shivering artefact with normal background",
+       "hi": "सामान्य पृष्ठभूमि पर सिर्फ़ काँपने का artefact"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Shivering adds irregular muscle bursts without a background-replacing rhythmic cerebral discharge evolving from 12 to 2.5 Hz.",
+       "hi": "काँपने से अनियमित muscle शोर आता है, न कि पृष्ठभूमि को दबाकर 12 से 2.5 Hz तक बदलती दिमागी तरंग।"
+      }
+     }
+    ]
+   },
+   "montage": "banana",
+   "why": {
+    "en": "A generalised tonic-clonic seizure typically starts with low-voltage fast generalised recruiting activity obscured by tonic muscle artefact, then builds in amplitude and slows progressively through theta into slower clonic bursts before settling into postictal suppression or slowing.",
+    "hi": "सामान्यीकृत tonic-clonic दौरा तेज़ सामान्यीकृत लयबद्ध गतिविधि और tonic muscle शोर से शुरू होता है, फिर ऊँचा होता जाता है और धीमा होकर clonic तरंगों में बदलता है।"
+   },
+   "trap": {
+    "en": "Clinically, time the seizure from onset right away. Heavy muscle artefact during convulsions can mask the underlying EEG, so look for the steady frequency drop across the midline too.",
+    "hi": "क्लीनिकली दौरे की शुरुआत से समय गिनना ज़रूरी है। झटकों के दौरान तेज़ muscle शोर trace को छुपा सकता है, इसलिए मध्य रेखा में गति का धीमा होना भी देखें।"
+   },
+   "lesson": "ne3-status-steps",
+   "sources": [
+    {
+     "label": "EEG Abnormal Waveforms. StatPearls, NCBI Bookshelf",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK557655/"
+    },
+    {
+     "label": "Status Epilepticus. StatPearls, NCBI Bookshelf",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK430686/"
+    }
+   ],
+   "review": "ai_drafted"
+  },
+  {
+   "id": "e-12",
+   "level": "mbbs",
+   "sex": "f",
+   "age": 72,
+   "hook": {
+    "en": "Confused and drowsy with a urine infection",
+    "hi": "पेशाब के संक्रमण के साथ भ्रम और सुस्ती"
+   },
+   "story": {
+    "en": "Admitted with fever, low sodium and fluctuating drowsiness. She opens her eyes to voice but cannot give the month. She has no focal weakness or shaking.",
+    "hi": "बुखार, कम sodium और बदलती सुस्ती के साथ भर्ती। आवाज़ पर आँखें खोलती हैं पर महीना नहीं बता पातीं। कोई एक तरफ़ की कमज़ोरी या झटके नहीं हैं।"
+   },
+   "state": "drowsy",
+   "trace": {
+    "seed": 112,
+    "sec": 30,
+    "bg": {
+     "pdrHz": null,
+     "pdrUv": 0,
+     "betaUv": 4,
+     "thetaUv": 22,
+     "deltaUv": 30,
+     "gain": 1
+    },
+    "events": [
+     {
+      "type": "slow",
+      "t": 2.0,
+      "dur": 26.0,
+      "focus": "gen",
+      "hz": 2.0,
+      "uv": 38
+     }
+    ]
+   },
+   "ask": {
+    "mark": {
+     "t0": 0,
+     "t1": 30,
+     "focus": "gen"
+    },
+    "q": {
+     "en": "What does this diffuse slow record tell you?",
+     "hi": "यह पूरे सिर पर धीमा trace क्या बताता है?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "A specific diagnosis of hepatic encephalopathy",
+       "hi": "पक्के तौर पर hepatic encephalopathy"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Diffuse slowing is non-specific and can come from infection, low sodium, drugs, uraemia or liver failure.",
+       "hi": "पूरे सिर का धीमापन किसी एक बीमारी के लिए खास नहीं है; यह संक्रमण, कम sodium, दवा, किडनी या लिवर से हो सकता है।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "Left hemispheric focal infarction",
+       "hi": "बाएँ hemisphere का focal infarction"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Both hemispheres show the same continuous slow activity without focal asymmetry.",
+       "hi": "दोनों hemispheres में एक जैसा धीमापन है, कोई एक तरफ़ का फ़र्क़ नहीं है।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "Diffuse encephalopathy with loss of the normal posterior rhythm",
+       "hi": "सामान्य पिछली rhythm के बिना diffuse encephalopathy"
+      },
+      "correct": true,
+      "feedback": {
+       "en": "Symmetric theta and delta slowing replacing the posterior dominant rhythm reflects widespread cerebral dysfunction without telling the exact cause.",
+       "hi": "पिछली सामान्य rhythm की जगह दोनों ओर बराबर theta-delta धीमापन पूरे दिमाग के सुस्त पड़ने को दिखाता है, पर सटीक कारण नहीं बताता।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "Normal stage N2 sleep",
+       "hi": "सामान्य stage N2 नींद"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "There are no sleep spindles or K-complexes, and the patient is confused while awake to voice.",
+       "hi": "इसमें sleep spindles या K-complex नहीं हैं और मरीज़ जागने पर भी भ्रमित है।"
+      }
+     }
+    ]
+   },
+   "montage": "banana",
+   "why": {
+    "en": "Diffuse polymorphic theta and delta slowing with absent posterior dominant rhythm is the commonest EEG sign of toxic, metabolic or septic encephalopathy. It tells you how severely brain function is affected, never the single cause.",
+    "hi": "पिछली सामान्य rhythm का जाना और दोनों ओर फैला हुआ theta-delta धीमापन toxic, metabolic या septic encephalopathy का सबसे आम संकेत है। यह गंभीरता बताता है, सटीक कारण नहीं।"
+   },
+   "trap": {
+    "en": "Do not mistake diffuse slowing for a specific syndrome or for normal deep sleep. Also remember to look carefully for subtle evolving seizures or periodic discharges riding on top.",
+    "hi": "फैले हुए धीमेपन को किसी एक बीमारी की पहचान या गहरी नींद न मानें। यह भी देखें कि इसके ऊपर कोई छुपे हुए दौरे या periodic discharges तो नहीं चल रहे।"
+   },
+   "lesson": "ne3-what-eeg-shows",
+   "sources": [
+    {
+     "label": "EEG Abnormal Waveforms. StatPearls, NCBI Bookshelf",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK557655/"
+    },
+    {
+     "label": "ACNS Standardized Critical Care EEG Terminology: 2021 Version. PubMed",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/33475321/"
+    }
+   ],
+   "review": "ai_drafted"
+  },
+  {
+   "id": "e-13",
+   "level": "resident",
+   "sex": "m",
+   "age": 54,
+   "hook": {
+    "en": "Still unresponsive after the shaking stopped",
+    "hi": "झटके रुकने के बाद भी होश नहीं लौटा"
+   },
+   "story": {
+    "en": "He had a convulsion an hour ago and received rescue sedation. His limbs are now completely still, yet he does not open his eyes or follow commands.",
+    "hi": "एक घंटे पहले उन्हें झटके आए थे और बचाव के लिए दवा दी गई। अब हाथ-पैर बिल्कुल शांत हैं, लेकिन वे न आँखें खोल रहे हैं न निर्देश मान रहे हैं।"
+   },
+   "state": "coma",
+   "trace": {
+    "seed": 113,
+    "sec": 45,
+    "bg": {
+     "pdrHz": null,
+     "pdrUv": 0,
+     "betaUv": 4,
+     "thetaUv": 12,
+     "deltaUv": 15,
+     "gain": 1
+    },
+    "events": [
+     {
+      "type": "seizure",
+      "t": 4.0,
+      "dur": 38.0,
+      "focus": "gen",
+      "hz": 6.5,
+      "hz2": 2.6,
+      "uv": 260
+     }
+    ]
+   },
+   "ask": {
+    "mark": {
+     "t0": 4.0,
+     "t1": 42.0,
+     "focus": "gen"
+    },
+    "q": {
+     "en": "What does this record show?",
+     "hi": "यह record क्या दिखाता है?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "Ongoing evolving electrographic seizure in a patient who has not woken since the convulsion",
+       "hi": "झटकों के बाद से होश न आए मरीज़ में लगातार बदलता electrographic दौरा"
+      },
+      "correct": true,
+      "feedback": {
+       "en": "With the limbs still, the EEG shows a seizure is still running. He has not woken for an hour, so treat as non-convulsive status and confirm the duration on continuous EEG.",
+       "hi": "हाथ-पैर शांत हैं, पर EEG में दौरा अब भी चल रहा है। एक घंटे से होश नहीं आया, इसलिए non-convulsive status मानकर इलाज करें और लगातार EEG पर अवधि की पुष्टि करें।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "Simple postictal recovery slowing",
+       "hi": "दौरे के बाद का साधारण धीमापन"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Postictal slowing is low, irregular and gradually improves, whereas this discharge is high-amplitude, rhythmic and above 2.5 Hz.",
+       "hi": "दौरे के बाद का धीमापन कम ऊँचा और अनियमित होता है, जबकि यह ऊँची, क्रमबद्ध और 2.5 Hz से तेज़ गतिविधि है।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "Deep anaesthetic burst suppression",
+       "hi": "गहरे एनेस्थीसिया वाला burst suppression"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "There are no flat suppression intervals here; epileptiform activity runs without stopping.",
+       "hi": "यहाँ कोई सपाट विराम नहीं है; दौरे की गतिविधि लगातार चल रही है।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "Alpha coma after cardiac arrest",
+       "hi": "cardiac arrest के बाद का alpha coma"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Alpha coma holds steady around 8 to 12 Hz without evolving down toward 2.6 Hz.",
+       "hi": "alpha coma बिना गति बदले 8 से 12 Hz पर स्थिर रहता है, 2.6 Hz तक धीमा नहीं होता।"
+      }
+     }
+    ]
+   },
+   "montage": "banana",
+   "why": {
+    "en": "Under the 2021 ACNS terminology, electrographic status epilepticus is continuous epileptiform activity faster than 2.5 Hz, or evolving activity, lasting 10 minutes or more (or occupying at least 20% of an hour). When a patient fails to wake up after convulsions stop, only EEG detects non-convulsive status.",
+    "hi": "ACNS 2021 परिभाषा के अनुसार 2.5 Hz से तेज़ या बदलती (evolving) दौरे की गतिविधि 10 मिनट या अधिक (या 1 घंटे में कम से कम 20%) चलना electrographic status है। झटके रुकने पर होश न लौटे तो यही जाँच इसे पकड़ती है।"
+   },
+   "trap": {
+    "en": "Never assume a silent patient after a convulsion is merely resting or sedated. Stopping the movements does not prove the brain seizures have stopped. This clip is 45 s long; in practice confirm duration on continuous recording.",
+    "hi": "झटके रुकने के बाद शांत मरीज़ को केवल सोया हुआ या दवा के असर में न मानें। शरीर का शांत होना यह साबित नहीं करता कि दिमागी दौरा बंद हो गया है। यह clip 45 सेकंड का है; व्यवहार में लगातार रिकॉर्डिंग पर समय देखें।"
+   },
+   "lesson": "ner3-icu-eeg",
+   "sources": [
+    {
+     "label": "ACNS Standardized Critical Care EEG Terminology: 2021 Version. PubMed",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/33475321/"
+    },
+    {
+     "label": "Status Epilepticus. StatPearls, NCBI Bookshelf",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK430686/"
+    }
+   ],
+   "review": "ai_drafted"
+  },
+  {
+   "id": "e-14",
+   "level": "resident",
+   "sex": "f",
+   "age": 0.6,
+   "hook": {
+    "en": "Brief forward bends in clusters after waking",
+    "hi": "जागने के बाद गुच्छों में शरीर आगे झुकता है"
+   },
+   "story": {
+    "en": "A seven-month-old girl has stopped smiling and lost head control over three weeks. She has clusters of brief jackknife bends soon after waking.",
+    "hi": "सात महीने की बच्ची ने तीन हफ़्ते से मुस्कुराना बंद कर दिया और गर्दन संभालना छूट गया। जागने के थोड़ी देर बाद शरीर के आगे झुकने के छोटे-छोटे झटके गुच्छों में आते हैं।"
+   },
+   "state": "awake",
+   "trace": {
+    "seed": 114,
+    "sec": 30,
+    "bg": {
+     "pdrHz": null,
+     "pdrUv": 0,
+     "betaUv": 5,
+     "thetaUv": 20,
+     "deltaUv": 25,
+     "gain": 1
+    },
+    "events": [
+     {
+      "type": "hyps",
+      "t": 0.5,
+      "dur": 29.0,
+      "focus": "gen",
+      "hz": 1.5,
+      "uv": 100
+     }
+    ]
+   },
+   "ask": {
+    "mark": {
+     "t0": 0,
+     "t1": 30,
+     "focus": "gen"
+    },
+    "q": {
+     "en": "What is this chaotic high-amplitude infant trace?",
+     "hi": "शिशु का यह अस्त-व्यस्त ऊँचा trace क्या कहलाता है?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "Hypsarrhythmia",
+       "hi": "Hypsarrhythmia"
+      },
+      "correct": true,
+      "feedback": {
+       "en": "Very high-voltage, chaotic, asynchronous slow waves with multifocal spikes across all channels define hypsarrhythmia in infantile epileptic spasms syndrome.",
+       "hi": "सभी channels में बहुत ऊँची, अस्त-व्यस्त और असंगत धीमी तरंगें व multifocal spikes शिशु spasms syndrome में hypsarrhythmia दिखाती हैं।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "Normal infant sleep slowing",
+       "hi": "शिशु की सामान्य नींद का धीमापन"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Normal sleep is symmetric and organised without chaotic multifocal spikes or developmental regression.",
+       "hi": "सामान्य नींद बराबर और व्यवस्थित होती है; उसमें जगह-जगह से आती अस्त-व्यस्त spikes और विकास का नुकसान नहीं होता।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "Regular 3 Hz absence spike-and-wave",
+       "hi": "नियमित 3 Hz absence spike-and-wave"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Absence is rhythmic, organised and symmetric at 3 Hz in older children, never asynchronous chaos in an infant.",
+       "hi": "absence बड़े बच्चों में 3 Hz पर नियमित और बराबर होता है, शिशु में ऐसा बिखराव नहीं।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "Severe electrode pop artefact",
+       "hi": "कई electrodes के pop artefact"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Every channel shows continuous high-amplitude slow waves mixed with true spikes, matching the clinical spasms.",
+       "hi": "हर channel में लगातार ऊँची धीमी तरंगों के साथ असली spikes हैं, जो क्लिनिकल झटकों से मेल खाती हैं।"
+      }
+     }
+    ]
+   },
+   "montage": "banana",
+   "why": {
+    "en": "Hypsarrhythmia is a severely disordered interictal background made of very high-amplitude asynchronous delta waves mixed with shifting multifocal spikes and sharp waves. It pairs with clustered infantile spasms and developmental regression.",
+    "hi": "hypsarrhythmia में पृष्ठभूमि पूरी तरह बिखर जाती है: बहुत ऊँची, असंगत delta तरंगें और बदलती multifocal spikes दिखती हैं। यह शिशु spasms और विकास में गिरावट से जुड़ा है।"
+   },
+   "trap": {
+    "en": "Clustered spasms are easily dismissed as colic or reflux. Early recognition and urgent specialist referral matter because delay worsens developmental outcome.",
+    "hi": "शिशु के इन झटकों को अक्सर पेट दर्द या reflux समझकर टाल दिया जाता है। जल्दी पहचान और विशेषज्ञ को भेजना ज़रूरी है क्योंकि देरी से विकास पर बुरा असर पड़ता है।"
+   },
+   "lesson": "ne3-seizure-or-not",
+   "sources": [
+    {
+     "label": "Infantile Epileptic Spasms Syndrome (West Syndrome). StatPearls, NCBI Bookshelf",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK537251/"
+    },
+    {
+     "label": "EEG Abnormal Waveforms. StatPearls, NCBI Bookshelf",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK557655/"
+    }
+   ],
+   "review": "ai_drafted"
+  },
+  {
+   "id": "e-15",
+   "level": "resident",
+   "sex": "m",
+   "age": 61,
+   "hook": {
+    "en": "Two weeks of headache and a clumsy left hand",
+    "hi": "दो हफ़्ते से सिरदर्द और बाएँ हाथ में अनाड़ीपन"
+   },
+   "story": {
+    "en": "He presented with two weeks of dull headache and mild clumsiness of his left hand. He is alert during the trace.",
+    "hi": "उन्हें दो हफ़्ते से हल्का सिरदर्द और बाएँ हाथ में थोड़ा अनाड़ीपन है। जांच के समय वे पूरी तरह जाग रहे हैं।"
+   },
+   "state": "awake",
+   "trace": {
+    "seed": 115,
+    "sec": 30,
+    "bg": {
+     "pdrHz": 9.5,
+     "pdrUv": 36,
+     "betaUv": 10,
+     "thetaUv": 8,
+     "deltaUv": 4,
+     "gain": 1
+    },
+    "events": [
+     {
+      "type": "slow",
+      "t": 2.0,
+      "dur": 26.0,
+      "focus": "T4",
+      "hz": 1.8,
+      "uv": 95
+     }
+    ]
+   },
+   "ask": {
+    "mark": {
+     "t0": 2,
+     "t1": 28,
+     "focus": "T4"
+    },
+    "q": {
+     "en": "What does this record suggest?",
+     "hi": "यह record किस ओर संकेत करता है?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "Normal sleep drowsiness",
+       "hi": "सामान्य नींद की सुस्ती"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Sleep slowing is bilateral and symmetric, whereas this activity is heavily asymmetric over the right temporal region.",
+       "hi": "नींद का धीमापन दोनों ओर बराबर होता है, जबकि यह केवल दाएँ temporal क्षेत्र में है।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "An underlying structural lesion in the right hemisphere",
+       "hi": "दाएँ hemisphere में संभावित संरचनात्मक लीज़न"
+      },
+      "correct": true,
+      "feedback": {
+       "en": "Persistent focal delta over T4 indicates local white-matter or cortical dysfunction, such as stroke, tumour, abscess or postictal change, and warrants brain imaging.",
+       "hi": "T4 पर लगातार बना रहने वाला delta धीमापन स्ट्रोक, ट्यूमर, फोड़े या दौरे के बाद की स्थानीय खराबी बताता है और brain imaging की मांग करता है।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "Left temporal interictal focus",
+       "hi": "बाएँ temporal का interictal focus"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Remember odd numbers are left and even numbers are right: T4 sits on the patient's right, matching the left-hand clumsiness.",
+       "hi": "विषम संख्याएँ बाईं ओर और सम संख्याएँ दाईं ओर होती हैं: T4 मरीज़ के दाएँ है, जो बाएँ हाथ के अनाड़ीपन से मेल खाता है।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "Benign hyperventilation build-up",
+       "hi": "सामान्य hyperventilation build-up"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Hyperventilation slowing is generalised, synchronous and clears once normal breathing resumes.",
+       "hi": "hyperventilation का धीमापन दोनों ओर एक साथ होता है और साँस सामान्य होने पर खत्म हो जाता है।"
+      }
+     }
+    ]
+   },
+   "montage": "banana",
+   "why": {
+    "en": "Persistent focal polymorphic delta waves reflect localised cortical or subcortical white-matter injury (tumour, infarct, bleed, abscess or focal postictal state). Even-numbered electrodes mark the patient's right hemisphere.",
+    "hi": "लगातार एक जगह बने polymorphic delta तरंगें ट्यूमर, स्ट्रोक, खून, फोड़े या दौरे के बाद की स्थानीय चोट बताती हैं। सम संख्या (even) के electrodes मरीज़ का दायाँ भाग दर्शाते हैं।"
+   },
+   "trap": {
+    "en": "Do not confuse odd and even electrodes: T4 is right, T3 is left. Focal slowing tells you there is a local problem and triggers imaging, though it does not name the pathology alone.",
+    "hi": "विषम और सम संख्या में भ्रमित न हों: T4 दायाँ है, T3 बायाँ। यह धीमापन स्थानीय गड़बड़ी दिखाकर imaging की सलाह देता है, पर अकेले बीमारी का नाम नहीं बताता।"
+   },
+   "lesson": "ner3-montages",
+   "sources": [
+    {
+     "label": "EEG Abnormal Waveforms. StatPearls, NCBI Bookshelf",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK557655/"
+    },
+    {
+     "label": "Electroencephalography (EEG): An Introductory Text and Atlas. AES, NCBI Bookshelf",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK390349/"
+    }
+   ],
+   "review": "ai_drafted"
+  },
+  {
+   "id": "e-16",
+   "level": "resident",
+   "sex": "m",
+   "age": 58,
+   "hook": {
+    "en": "Flapping hands and growing confusion",
+    "hi": "हाथों में फड़फड़ाहट और बढ़ता भ्रम"
+   },
+   "story": {
+    "en": "A man with cirrhosis presents with worsening confusion and asterixis. He withdraws to pain and shows no convulsive jerking.",
+    "hi": "cirrhosis से ग्रस्त व्यक्ति बढ़ते भ्रम और हाथों के फड़फड़ाने (asterixis) के साथ आए हैं। दर्द पर हाथ हटाते हैं और कोई दौरे वाले झटके नहीं हैं।"
+   },
+   "state": "drowsy",
+   "trace": {
+    "seed": 116,
+    "sec": 30,
+    "bg": {
+     "pdrHz": null,
+     "pdrUv": 0,
+     "betaUv": 4,
+     "thetaUv": 8,
+     "deltaUv": 10,
+     "gain": 1
+    },
+    "events": [
+     {
+      "type": "triphasic",
+      "t": 4.0,
+      "dur": 24.0,
+      "focus": "gen",
+      "hz": 1.8,
+      "uv": 200
+     }
+    ]
+   },
+   "ask": {
+    "mark": {
+     "t0": 4,
+     "t1": 28,
+     "focus": "gen"
+    },
+    "q": {
+     "en": "What does this record show?",
+     "hi": "यह record क्या दिखाता है?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "Typical 3 Hz absence spike-and-wave",
+       "hi": "सामान्य 3 Hz absence spike-and-wave"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Absence occurs at 3 Hz on a normal awake background with crisp spikes, not 1.8 Hz blunt waves on a slow background.",
+       "hi": "absence सामान्य पृष्ठभूमि पर 3 Hz की तीखी spike के साथ आता है, धीमी पृष्ठभूमि पर 1.8 Hz की कुंद तरंगों जैसा नहीं।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "Burst suppression",
+       "hi": "burst suppression"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "The waves repeat steadily every half-second with no long flat gaps between them.",
+       "hi": "यहाँ तरंगें हर आधे सेकंड में लगातार आती हैं, बीच में कोई लंबा सपाट विराम नहीं है।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "Normal K-complexes of sleep",
+       "hi": "नींद के सामान्य K-complexes"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "K-complexes are sporadic and paired with spindles, never continuous regular repeating complexes at 1.8 Hz.",
+       "hi": "K-complexes कभी-कभी आते हैं और spindles के साथ होते हैं, लगातार 1.8 Hz पर नहीं दोहराते।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "Triphasic waves (GPDs with triphasic morphology)",
+       "hi": "Triphasic waves (triphasic आकृति वाले GPDs)"
+      },
+      "correct": true,
+      "feedback": {
+       "en": "Broad three-phase waves (small negative, large positive, slow negative) repeating around 1.8 Hz with an anterior-to-posterior lag fit metabolic encephalopathy, though ACNS 2021 notes they can overlap with NCSE.",
+       "hi": "लगभग 1.8 Hz पर आगे से पीछे हल्की देरी के साथ चलने वाली तीन हिस्सों की कुंद तरंगें metabolic encephalopathy में मिलती हैं; ACNS 2021 बताता है कि ये NCSE से मिलती-जुलती हो सकती हैं।"
+      }
+     }
+    ]
+   },
+   "montage": "banana",
+   "why": {
+    "en": "Classic triphasic waves have three phases (small upward negative, large downward positive, slow upward negative), sit on a slow background at roughly 1.5 to 2 Hz, and peak slightly earlier in front than in back. ACNS 2021 groups them as generalised periodic discharges (GPDs) with triphasic morphology.",
+    "hi": "triphasic waves में तीन भाग होते हैं (छोटा negative, बड़ा positive, धीमा negative)। ये धीमी पृष्ठभूमि पर लगभग 1.5 से 2 Hz पर आगे से पीछे थोड़ी देरी से दिखती हैं। ACNS 2021 इन्हें triphasic आकृति वाले GPDs में रखता है।"
+   },
+   "trap": {
+    "en": "Triphasic waves are NOT proof of liver failure alone; kidney injury, drugs and even non-convulsive status epilepticus can look identical. Always check the metabolic panel and, when unsure, consider a cautious trial with EEG monitoring.",
+    "hi": "triphasic waves केवल लिवर फेल होने का प्रमाण नहीं हैं; किडनी की समस्या, दवाएँ और non-convulsive status भी ऐसे दिख सकते हैं। हमेशा खून की जाँच देखें और शक हो तो EEG निगरानी के साथ आगे बढ़ें।"
+   },
+   "lesson": "ner3-periodic",
+   "sources": [
+    {
+     "label": "ACNS Standardized Critical Care EEG Terminology: 2021 Version. PubMed",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/33475321/"
+    },
+    {
+     "label": "EEG Abnormal Waveforms. StatPearls, NCBI Bookshelf",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK557655/"
+    }
+   ],
+   "review": "ai_drafted"
+  },
+  {
+   "id": "e-17",
+   "level": "resident",
+   "sex": "f",
+   "age": 46,
+   "hook": {
+    "en": "Fever, odd behaviour and one seizure",
+    "hi": "बुखार, बदला व्यवहार और एक दौरा"
+   },
+   "story": {
+    "en": "Admitted with three days of fever, behavioural change and one focal seizure. She is drowsy and has mild right-sided weakness.",
+    "hi": "तीन दिन के बुखार, व्यवहार में बदलाव और एक focal दौरे के साथ भर्ती। वे सुस्त हैं और दाईं ओर हल्की कमज़ोरी है।"
+   },
+   "state": "drowsy",
+   "trace": {
+    "seed": 117,
+    "sec": 30,
+    "bg": {
+     "pdrHz": null,
+     "pdrUv": 0,
+     "betaUv": 4,
+     "thetaUv": 8,
+     "deltaUv": 10,
+     "gain": 1
+    },
+    "events": [
+     {
+      "type": "lpd",
+      "t": 2.0,
+      "dur": 26.0,
+      "focus": "L",
+      "hz": 1.0,
+      "uv": 200
+     }
+    ]
+   },
+   "ask": {
+    "mark": {
+     "t0": 2,
+     "t1": 28,
+     "focus": "L"
+    },
+    "q": {
+     "en": "Using ACNS 2021 terminology, what does this record show?",
+     "hi": "ACNS 2021 शब्दावली में यह record क्या दिखाता है?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "Generalised periodic discharges (GPDs)",
+       "hi": "Generalised periodic discharges (GPDs)"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "The discharges are strongly lateralised to the left hemisphere rather than symmetric bilaterally.",
+       "hi": "ये discharges दोनों ओर बराबर होने के बजाय साफ़ बाएँ hemisphere में ज़्यादा हैं।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "Lateralised periodic discharges (LPDs) on the left",
+       "hi": "बाईं ओर Lateralised periodic discharges (LPDs)"
+      },
+      "correct": true,
+      "feedback": {
+       "en": "Sharp discharges repeating at about 1 Hz over the left hemisphere with slight timing jitter define left-sided LPDs, seen in acute focal brain injury such as herpes encephalitis, stroke or tumour.",
+       "hi": "लगभग 1 Hz पर हल्के समय-अंतराल के साथ बाएँ hemisphere में दोहराते तीखे discharges बाईं ओर के LPDs हैं, जो herpes encephalitis, स्ट्रोक या ट्यूमर जैसी नई चोट में दिखते हैं।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "Electrode pop at T3",
+       "hi": "T3 पर electrode pop"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "The discharges involve the entire left hemisphere with a broad physiological field, not a single defective contact.",
+       "hi": "ये discharges पूरे बाएँ hemisphere में फैले हैं, एक खराब electrode तक सीमित नहीं।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "Normal ECG contamination",
+       "hi": "सामान्य ECG का शोर"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "ECG waveforms are narrower, perfectly regular across both sides and locked to the heart monitor.",
+       "hi": "ECG तरंगें ज़्यादा पतली, दोनों ओर बिल्कुल नियमित और धड़कन से जुड़ी होती हैं।"
+      }
+     }
+    ]
+   },
+   "montage": "banana",
+   "why": {
+    "en": "ACNS 2021 names unilateral or strongly asymmetric repeating discharges with a definable interdischarge interval as lateralised periodic discharges (LPDs). At 1 Hz with fever and confusion, think urgently of HSV encephalitis, alongside acute stroke, abscess or tumour. LPDs carry a high risk of seizures.",
+    "hi": "ACNS 2021 एक ओर या स्पष्ट असमान दोहराते discharges को lateralised periodic discharges (LPDs) कहता है। बुखार व भ्रम के साथ 1 Hz पर दिखने पर HSV encephalitis, स्ट्रोक, फोड़े या ट्यूमर को तुरंत सोचें। इनमें दौरों का खतरा बहुत ज़्यादा होता है।"
+   },
+   "trap": {
+    "en": "Steady 1 Hz LPDs without evolution do not meet seizure criteria. Above 1 Hz, or with added fast activity or fluctuation, they move onto the ictal-interictal continuum. They still signal acute injury and high seizure risk.",
+    "hi": "बिना बदलाव के 1 Hz पर स्थिर LPDs दौरे की परिभाषा पूरी नहीं करते। 1 Hz से तेज़ होने पर, या साथ में तेज़ गतिविधि या उतार-चढ़ाव होने पर, ये ictal-interictal continuum में आते हैं। फिर भी ये नई चोट और दौरों का बड़ा जोखिम दिखाते हैं।"
+   },
+   "lesson": "ner3-periodic",
+   "sources": [
+    {
+     "label": "ACNS Standardized Critical Care EEG Terminology: 2021 Version. PubMed",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/33475321/"
+    },
+    {
+     "label": "EEG Abnormal Waveforms. StatPearls, NCBI Bookshelf",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK557655/"
+    }
+   ],
+   "review": "ai_drafted"
+  },
+  {
+   "id": "e-18",
+   "level": "resident",
+   "sex": "m",
+   "age": 65,
+   "hook": {
+    "en": "Still in coma two days after cardiac arrest",
+    "hi": "cardiac arrest के दो दिन बाद भी कोमा में"
+   },
+   "story": {
+    "en": "Two days after a cardiac arrest he remains comatose with intermittent subtle facial twitches. His temperature is normal and sedation has been held.",
+    "hi": "cardiac arrest के दो दिन बाद भी वह कोमा में हैं और चेहरे पर कभी-कभी हल्के झटके आते हैं। तापमान सामान्य है और नींद की दवा बंद है।"
+   },
+   "state": "coma",
+   "trace": {
+    "seed": 118,
+    "sec": 30,
+    "bg": {
+     "pdrHz": null,
+     "pdrUv": 0,
+     "betaUv": 2,
+     "thetaUv": 4,
+     "deltaUv": 5,
+     "gain": 1
+    },
+    "events": [
+     {
+      "type": "gpd",
+      "t": 2.0,
+      "dur": 26.0,
+      "focus": "gen",
+      "hz": 1.0,
+      "uv": 250
+     }
+    ]
+   },
+   "ask": {
+    "mark": {
+     "t0": 2,
+     "t1": 28,
+     "focus": "gen"
+    },
+    "q": {
+     "en": "How do you classify this pattern under ACNS 2021 terminology?",
+     "hi": "ACNS 2021 शब्दावली में इस pattern को क्या कहेंगे?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "Lateralised periodic discharges (LPDs)",
+       "hi": "Lateralised periodic discharges (LPDs)"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "The discharges are bilateral, synchronous and equal over both hemispheres.",
+       "hi": "ये discharges दोनों hemispheres में एक साथ और बराबर हैं।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "Normal sleep vertex waves",
+       "hi": "सामान्य नींद की vertex waves"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Vertex waves are rare, limited to the midline and occur in healthy drowsy sleep, not continuously every second in coma.",
+       "hi": "vertex waves कभी-कभार मध्य रेखा पर नींद में आती हैं, कोमा में हर सेकंड लगातार नहीं।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "Generalised periodic discharges (GPDs)",
+       "hi": "Generalised periodic discharges (GPDs)"
+      },
+      "correct": true,
+      "feedback": {
+       "en": "Bilateral, symmetric repeating discharges at about 1 Hz separated by an attenuated background are generalised periodic discharges (GPDs), seen in severe diffuse injury such as hypoxic-ischaemic encephalopathy.",
+       "hi": "दबी हुई पृष्ठभूमि पर लगभग 1 Hz में दोनों ओर बराबर दोहराते discharges GPDs हैं, जो hypoxic-ischaemic या गंभीर diffuse चोट में मिलते हैं।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "Benign hyperventilation build-up",
+       "hi": "सामान्य hyperventilation build-up"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "This patient is comatose with an attenuated background between sharp repeating discharges.",
+       "hi": "यह मरीज़ कोमा में है और दोहराते तीखे discharges के बीच पृष्ठभूमि बहुत दबी हुई है।"
+      }
+     }
+    ]
+   },
+   "montage": "banana",
+   "why": {
+    "en": "Generalised periodic discharges (GPDs) repeat synchronously over both hemispheres at regular or nearly regular intervals separated by a quiet or slow background. They indicate severe diffuse cerebral dysfunction (anoxia, sepsis, toxicity, metabolic failure) and carry an increased risk of seizures.",
+    "hi": "GPDs दोनों hemispheres में एक साथ लगभग नियमित अंतराल पर दोहराते हैं और उनके बीच पृष्ठभूमि दबी या धीमी होती है। ये गंभीर diffuse दिमागी चोट दिखाते हैं और इनमें दौरों का खतरा रहता है।"
+   },
+   "trap": {
+    "en": "In ACNS 2021, do not equate GPDs at 1 Hz with definite status epilepticus unless accompanied by higher rate (>2.5 Hz), evolution, or clear clinical/EEG response to treatment. Always weigh sedation, temperature and clinical exam before judging outcome.",
+    "hi": "ACNS 2021 में 1 Hz पर GPDs को केवल देखकर status न मानें, जब तक गति 2.5 Hz से अधिक न हो, बदलाव न दिखे, या इलाज से सुधार न हो। नतीजा तय करने से पहले दवा, तापमान और जाँच देखें।"
+   },
+   "lesson": "ner3-periodic",
+   "sources": [
+    {
+     "label": "ACNS Standardized Critical Care EEG Terminology: 2021 Version. PubMed",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/33475321/"
+    },
+    {
+     "label": "EEG Abnormal Waveforms. StatPearls, NCBI Bookshelf",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK557655/"
+    }
+   ],
+   "review": "ai_drafted"
+  },
+  {
+   "id": "e-19",
+   "level": "resident",
+   "sex": "f",
+   "age": 49,
+   "hook": {
+    "en": "On an anaesthetic infusion in the ICU",
+    "hi": "ICU में एनेस्थीसिया infusion पर"
+   },
+   "story": {
+    "en": "She is intubated in the ICU after refractory status epilepticus and is receiving a continuous anaesthetic infusion to control seizures.",
+    "hi": "refractory status epilepticus के बाद वे ICU में ventilator पर हैं और दौरे रोकने के लिए लगातार एनेस्थीसिया infusion चल रहा है।"
+   },
+   "state": "sedated",
+   "trace": {
+    "seed": 119,
+    "sec": 36,
+    "bg": {
+     "pdrHz": null,
+     "pdrUv": 0,
+     "betaUv": 2,
+     "thetaUv": 6,
+     "deltaUv": 8,
+     "gain": 1
+    },
+    "events": [
+     {
+      "type": "burstsup",
+      "t": 1.0,
+      "dur": 34.0,
+      "focus": "gen",
+      "hz": 0,
+      "gapSec": 6.0,
+      "uv": 70
+     }
+    ]
+   },
+   "ask": {
+    "mark": {
+     "t0": 1,
+     "t1": 35,
+     "focus": "gen"
+    },
+    "q": {
+     "en": "What does this record show?",
+     "hi": "यह record क्या दिखाता है?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "Generalised periodic discharges",
+       "hi": "Generalised periodic discharges"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Periodic discharges are brief single waveforms, whereas here multi-wave bursts lasting 1.5 seconds alternate with 6 seconds of suppression.",
+       "hi": "periodic discharges एक छोटी तरंग होते हैं, जबकि यहाँ 1.5 सेकंड के कई तरंगों वाले bursts 6 सेकंड के सपाट विराम से बदलते हैं।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "Normal stage N2 sleep with spindles",
+       "hi": "spindles के साथ सामान्य stage N2 नींद"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Normal sleep never has flat suppressed gaps lasting several seconds between bursts.",
+       "hi": "सामान्य नींद में bursts के बीच कई सेकंड के सपाट विराम कभी नहीं होते।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "Electrocerebral inactivity",
+       "hi": "Electrocerebral inactivity"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Clear high-amplitude cerebral bursts return every few seconds, so the trace is discontinuous rather than flat.",
+       "hi": "हर कुछ सेकंड में ऊँचे दिमागी bursts लौटते हैं, इसलिए यह लगातार सपाट नहीं है।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "Burst suppression",
+       "hi": "Burst suppression"
+      },
+      "correct": true,
+      "feedback": {
+       "en": "Alternating high-amplitude bursts and suppressed intervals covering over half the record define burst suppression. Always check whether it is drug-induced or due to severe brain injury.",
+       "hi": "आधे से ज़्यादा हिस्से में सपाट विराम और ऊँचे bursts का क्रम burst suppression कहलाता है। हमेशा देखें कि यह दवा से है या गंभीर दिमागी चोट से।"
+      }
+     }
+    ]
+   },
+   "montage": "banana",
+   "why": {
+    "en": "In ACNS 2021 terminology, burst suppression describes a discontinuous trace where more than 50% of the recording is suppressed (very low amplitude) alternating with bursts of activity. It is deliberately produced by anaesthetic infusions for refractory status, or occurs spontaneously in severe hypoxic injury or hypothermia.",
+    "hi": "ACNS 2021 के अनुसार burst suppression में 50% से अधिक हिस्सा बहुत दबा (सपाट) रहता है और बीच-बीच में bursts आते हैं। यह refractory status के इलाज में दवा से बनाया जाता है, या गंभीर hypoxia व hypothermia में दिखता है।"
+   },
+   "trap": {
+    "en": "Never give a bleak prognosis from burst suppression without first excluding anaesthetic infusions, sedatives and hypothermia.",
+    "hi": "नींद की दवाओं, एनेस्थीसिया और hypothermia को हटाए बिना केवल burst suppression देखकर खराब नतीजे का फैसला कभी न करें।"
+   },
+   "lesson": "ner3-icu-eeg",
+   "sources": [
+    {
+     "label": "ACNS Standardized Critical Care EEG Terminology: 2021 Version. PubMed",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/33475321/"
+    },
+    {
+     "label": "EEG Abnormal Waveforms. StatPearls, NCBI Bookshelf",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK557655/"
+    }
+   ],
+   "review": "ai_drafted"
+  },
+  {
+   "id": "e-20",
+   "level": "resident",
+   "sex": "m",
+   "age": 68,
+   "hook": {
+    "en": "Coma after a prolonged cardiac arrest",
+    "hi": "लंबे cardiac arrest के बाद कोमा"
+   },
+   "story": {
+    "en": "He has been comatose in the ICU since a prolonged cardiac arrest, and a routine standard-montage EEG was recorded. Clinical exam and confounders have not yet been reviewed.",
+    "hi": "लंबे cardiac arrest के बाद से वे ICU में कोमा में हैं और सामान्य montage पर एक EEG किया गया है। अभी पूरी क्लीनिकल जाँच और confounders की समीक्षा नहीं हुई है।"
+   },
+   "state": "coma",
+   "trace": {
+    "seed": 120,
+    "sec": 30,
+    "bg": {
+     "pdrHz": null,
+     "pdrUv": 0,
+     "betaUv": 0,
+     "thetaUv": 0,
+     "deltaUv": 0,
+     "gain": 1
+    },
+    "events": [
+     {
+      "type": "flat",
+      "t": 0.0,
+      "dur": 30.0,
+      "focus": "gen",
+      "hz": 0,
+      "uv": 0
+     }
+    ]
+   },
+   "ask": {
+    "mark": {
+     "t0": 0,
+     "t1": 30,
+     "focus": "gen"
+    },
+    "q": {
+     "en": "What is the safest and most accurate interpretation of this flat trace?",
+     "hi": "इस सपाट trace की सबसे सुरक्षित और सही व्याख्या क्या है?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "Brain death is confirmed from this trace alone",
+       "hi": "केवल इस trace से brain death पक्की हो जाती है"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Brain death is a clinical diagnosis and is never judged from a single EEG trace, especially without excluding drugs, hypothermia and technical settings.",
+       "hi": "brain death एक क्लीनिकल निदान है और कभी भी अकेले एक EEG trace से तय नहीं किया जाता, खासकर दवा, hypothermia व तकनीकी जाँच के बिना।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "Diffuse suppression / electrocerebral inactivity pattern; brain death cannot be judged from one trace",
+       "hi": "गहरी suppression / electrocerebral inactivity pattern; एक trace से brain death तय नहीं होता"
+      },
+      "correct": true,
+      "feedback": {
+       "en": "This trace shows severe background suppression consistent with an electrocerebral inactivity pattern. Brain death requires full clinical criteria, exclusion of confounders, and strict technical standards if EEG is used as an ancillary test.",
+       "hi": "यह trace गहरी suppression यानी electrocerebral inactivity pattern दिखाता है। brain death के लिए पूरी क्लीनिकल जाँच, confounders हटाना और तकनीकी मानक ज़रूरी हैं।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "Normal low-voltage awake EEG",
+       "hi": "सामान्य कम वोल्टेज वाला जागृत EEG"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "A low-voltage awake trace still shows reactive beta and faint alpha above 10 microvolts in a conscious person.",
+       "hi": "कम वोल्टेज वाला जागृत EEG होश वाले मरीज़ में दिखता है और उसमें हल्की प्रतिक्रियाशील beta-alpha गतिविधि होती है।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "Unrecognised burst suppression",
+       "hi": "अनदेखा रह गया burst suppression"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "No bursts appear anywhere during the 30 seconds; only tiny residual instrument noise remains.",
+       "hi": "पूरे 30 सेकंड में कहीं कोई burst नहीं है; सिर्फ़ उपकरण का बारीक शोर बाकी है।"
+      }
+     }
+    ]
+   },
+   "montage": "average",
+   "why": {
+    "en": "A near-flat record showing only tiny noise suggests generalised suppression or an electrocerebral inactivity pattern. Brain death is NOT judged from one trace here: it requires irreversible coma, absent brainstem reflexes, apnoea testing, exclusion of sedatives, metabolic failure and hypothermia, and strict technical recording criteria (long inter-electrode distance, high sensitivity, long duration) when EEG is used as an ancillary test.",
+    "hi": "लगभग सपाट trace गहरी suppression या electrocerebral inactivity pattern दिखाता है। यहाँ एक trace से brain death का फैसला नहीं किया जाता। इसके लिए पूरी क्लीनिकल जाँच, brainstem reflexes की अनुपस्थिति, apnoea test, दवा व hypothermia हटाना, और सहायक जाँच होने पर सख्त तकनीकी मानक ज़रूरी हैं।"
+   },
+   "trap": {
+    "en": "A low-gain display, scalp swelling, sedative infusions or hypothermia can make living brain activity look completely flat. Always check sensitivity and confounders first.",
+    "hi": "कम gain, सिर की सूजन, नींद की दवा या hypothermia भी जीवित दिमाग के trace को सपाट दिखा सकते हैं। हमेशा sensitivity और confounders पहले जांचें।"
+   },
+   "lesson": "ner3-icu-eeg",
+   "sources": [
+    {
+     "label": "Brain Death. StatPearls, NCBI Bookshelf",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK538159/"
+    },
+    {
+     "label": "ACNS Standardized Critical Care EEG Terminology: 2021 Version. PubMed",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/33475321/"
+    }
+   ],
+   "review": "ai_drafted"
+  },
+  {
+   "id": "e-21",
+   "level": "resident",
+   "sex": "f",
+   "age": 63,
+   "hook": {
+    "en": "No response after a cardiac arrest",
+    "hi": "cardiac arrest के बाद कोई प्रतिक्रिया नहीं"
+   },
+   "story": {
+    "en": "She had a witnessed out-of-hospital cardiac arrest and remains deeply comatose with no response to voice or painful stimulation. The trace does not change when she is called loudly or given a painful stimulus.",
+    "hi": "अस्पताल के बाहर cardiac arrest के बाद से वे गहरे कोमा में हैं और आवाज़ या दर्द पर कोई प्रतिक्रिया नहीं देतीं। ज़ोर से पुकारने या दर्द देने पर भी trace नहीं बदलता।"
+   },
+   "state": "coma",
+   "trace": {
+    "seed": 121,
+    "sec": 30,
+    "bg": {
+     "pdrHz": null,
+     "pdrUv": 0,
+     "betaUv": 2,
+     "thetaUv": 6,
+     "deltaUv": 6,
+     "gain": 1
+    },
+    "events": [
+     {
+      "type": "alphacoma",
+      "t": 0,
+      "dur": 29.5,
+      "focus": "gen",
+      "hz": 9.0,
+      "uv": 35
+     }
+    ]
+   },
+   "ask": {
+    "mark": {
+     "t0": 0,
+     "t1": 30,
+     "focus": "gen"
+    },
+    "q": {
+     "en": "Why is this 9 Hz rhythm ominous in a comatose patient?",
+     "hi": "कोमा के मरीज़ में यह 9 Hz rhythm गंभीर संकेत क्यों है?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "It shows the patient is secretly awake and locked-in",
+       "hi": "यह दिखाता है कि मरीज़ असल में जाग रहा है और locked-in है"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "In locked-in syndrome the alpha stays posterior and reacts normally to eye opening, whereas here it spreads diffusely and frontally with no reactivity.",
+       "hi": "locked-in syndrome में alpha पीछे रहता है और आँख खुलने पर घटता है, जबकि यहाँ यह आगे तक फैला है और प्रतिक्रिया नहीं देता।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "It is a normal awake background",
+       "hi": "यह सामान्य जागृत पृष्ठभूमि है"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "A normal alpha rhythm lives over the back of the head and blocks on stimulation, unlike this frontally prominent unreactive trace.",
+       "hi": "सामान्य alpha सिर के पिछले हिस्से में रहता है और उद्दीपन पर घटता है, जबकि यह आगे तक फैला और बेअसर है।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "Alpha coma: diffuse, frontally prominent unreactive alpha",
+       "hi": "Alpha coma: आगे की ओर ज़्यादा और प्रतिक्रियाहीन फैला alpha"
+      },
+      "correct": true,
+      "feedback": {
+       "en": "Diffuse unreactive 8 to 12 Hz activity that dominates anteriorly rather than posteriorly defines alpha coma, which after cardiac arrest carries a poor prognosis.",
+       "hi": "पीछे के बजाय आगे तक फैली प्रतिक्रियाहीन 8 से 12 Hz rhythm alpha coma है, जो cardiac arrest के बाद खराब नतीजे से जुड़ी है।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "Benign sleep spindle run",
+       "hi": "सामान्य sleep spindle का गुच्छा"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Spindles run at 12 to 14 Hz for about one second, not continuously at 9 Hz for the entire recording.",
+       "hi": "spindles 12 से 14 Hz पर लगभग एक सेकंड चलते हैं, पूरी रिकॉर्डिंग में 9 Hz पर लगातार नहीं।"
+      }
+     }
+    ]
+   },
+   "montage": "banana",
+   "why": {
+    "en": "Alpha coma shows monotonous, diffuse, often frontally maximal 8 to 12 Hz activity that fails to change with stimulation. Unlike normal posterior alpha, it reflects severe brainstem or diffuse hypoxic injury, though sedative overdose can rarely mimic it.",
+    "hi": "alpha coma में एकरस, फैली हुई और अक्सर आगे ज़्यादा 8 से 12 Hz गतिविधि होती है जो उद्दीपन पर नहीं बदलती। यह गंभीर brainstem या hypoxic चोट दिखाता है, हालांकि कभी-कभी दवा का असर भी ऐसा दिख सकता है।"
+   },
+   "trap": {
+    "en": "Seeing 9 Hz waves on a screen can lull you into calling it awake. Always compare the front-to-back distribution, test reactivity, and rule out sedative overdose or locked-in syndrome.",
+    "hi": "स्क्रीन पर 9 Hz देखकर इसे जागता हुआ न समझें। हमेशा आगे-पीछे का फैलाव देखें, प्रतिक्रिया जाँचें, और दवा का असर या locked-in syndrome खारिज करें।"
+   },
+   "lesson": "ner3-icu-eeg",
+   "sources": [
+    {
+     "label": "ACNS Standardized Critical Care EEG Terminology: 2021 Version. PubMed",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/33475321/"
+    },
+    {
+     "label": "EEG Abnormal Waveforms. StatPearls, NCBI Bookshelf",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK557655/"
+    }
+   ],
+   "review": "ai_drafted"
+  },
+  {
+   "id": "e-22",
+   "level": "resident",
+   "sex": "m",
+   "age": 8,
+   "hook": {
+    "en": "Night-time face twitching and drooling in a bright boy",
+    "hi": "होशियार बच्चे में रात को चेहरे का खिंचाव और लार बहना"
+   },
+   "story": {
+    "en": "An otherwise healthy eight-year-old boy woke twice at night with left-sided mouth twitching, gurgling and drooling for one minute while staying aware. Development and school work are normal.",
+    "hi": "एक स्वस्थ आठ वर्षीय बच्चा रात में दो बार जागा; एक मिनट तक मुँह का बायाँ हिस्सा खिंचता रहा और लार निकली, पर वह होश में रहा। पढ़ाई और विकास बिल्कुल सामान्य हैं।"
+   },
+   "state": "asleep",
+   "trace": {
+    "seed": 122,
+    "sec": 30,
+    "bg": {
+     "pdrHz": null,
+     "pdrUv": 0,
+     "betaUv": 4,
+     "thetaUv": 9,
+     "deltaUv": 6,
+     "gain": 1
+    },
+    "events": [
+     {
+      "type": "sharp",
+      "t": 9.5,
+      "dur": 0.4,
+      "focus": "C4",
+      "hz": 0,
+      "uv": 200
+     },
+     {
+      "type": "sharp",
+      "t": 14.5,
+      "dur": 0.4,
+      "focus": "C4",
+      "hz": 0,
+      "uv": 200
+     },
+     {
+      "type": "sharp",
+      "t": 20.0,
+      "dur": 0.4,
+      "focus": "C4",
+      "hz": 0,
+      "uv": 200
+     },
+     {
+      "type": "sharp",
+      "t": 25.0,
+      "dur": 0.4,
+      "focus": "C4",
+      "hz": 0,
+      "uv": 200
+     }
+    ]
+   },
+   "ask": {
+    "mark": {
+     "t0": 9.5,
+     "t1": 25.4,
+     "focus": "C4"
+    },
+    "q": {
+     "en": "Which childhood syndrome fits this record and story?",
+     "hi": "यह record और कहानी बचपन के किस syndrome से मेल खाते हैं?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "Self-limited epilepsy with centrotemporal spikes (SeLECTS)",
+       "hi": "Self-limited epilepsy with centrotemporal spikes (SeLECTS)"
+      },
+      "correct": true,
+      "feedback": {
+       "en": "High-amplitude stereotyped right centrotemporal (C4) sharp waves activated by sleep on a normal background, paired with nocturnal facial twitching, fit SeLECTS (formerly benign rolandic epilepsy).",
+       "hi": "सामान्य पृष्ठभूमि पर नींद में बढ़ने वाली दाईं centrotemporal (C4) sharp waves और रात को चेहरे का खिंचाव SeLECTS (पुरानी benign rolandic epilepsy) की पहचान हैं।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "Infantile spasms with hypsarrhythmia",
+       "hi": "hypsarrhythmia के साथ शिशु spasms"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "He is eight years old with normal development and a well-organised background containing focal sharp waves.",
+       "hi": "बच्चा आठ साल का है, विकास सामान्य है और पृष्ठभूमि व्यवस्थित है, केवल focal sharp waves हैं।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "Childhood absence epilepsy",
+       "hi": "Childhood absence epilepsy"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Absence produces generalised 3 Hz spike-and-wave bursts rather than unilateral centrotemporal sharp waves.",
+       "hi": "absence में सामान्यीकृत 3 Hz spike-and-wave आता है, एक तरफ़ की centrotemporal sharp waves नहीं।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "Lateralised periodic discharges from HSV encephalitis",
+       "hi": "HSV encephalitis से बने LPDs"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "He is well with no fever or encephalopathy, and the spikes repeat sparsely every 5 seconds rather than periodically at 1 Hz.",
+       "hi": "बच्चे को बुखार या भ्रम नहीं है और spikes 1 Hz के बजाय हर 5 सेकंड में आती हैं।"
+      }
+     }
+    ]
+   },
+   "montage": "transverse",
+   "why": {
+    "en": "Self-limited epilepsy with centrotemporal spikes (SeLECTS, formerly benign rolandic) shows stereotyped high-amplitude sharp waves over C3/T3 or C4/T4 that increase sharply in sleep on an otherwise normal background. A transverse montage displays the central-to-mid-temporal field clearly.",
+    "hi": "SeLECTS में सामान्य पृष्ठभूमि पर C3/T3 या C4/T4 के ऊपर एक जैसी ऊँची sharp waves आती हैं जो नींद में काफ़ी बढ़ जाती हैं। transverse montage इनका central से mid-temporal फैलाव साफ़ दिखाता है।"
+   },
+   "trap": {
+    "en": "Centrotemporal spikes look alarmingly large on paper, yet most children outgrow the syndrome by adolescence. Not every dramatic spike means a severe progressive epilepsy.",
+    "hi": "कागज़ पर ये spikes काफ़ी बड़ी दिखकर डरा सकती हैं, लेकिन ज़्यादातर बच्चे किशोरावस्था तक इससे ठीक हो जाते हैं। हर बड़ी spike गंभीर बढ़ती बीमारी नहीं होती।"
+   },
+   "lesson": "ner3-montages",
+   "sources": [
+    {
+     "label": "Self-Limited Epilepsy with Centrotemporal Spikes (SeLECTS). StatPearls, NCBI Bookshelf",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK534845/"
+    },
+    {
+     "label": "EEG Abnormal Waveforms. StatPearls, NCBI Bookshelf",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK557655/"
+    }
+   ],
+   "review": "ai_drafted"
+  },
+  {
+   "id": "e-23",
+   "level": "resident",
+   "sex": "f",
+   "age": 34,
+   "hook": {
+    "en": "Drowsy after emergency sedation",
+    "hi": "आपात नींद की दवा के बाद सुस्ती"
+   },
+   "story": {
+    "en": "She received a benzodiazepine for acute agitation two hours before this recording. She is drowsy, breathing comfortably and shows no limb shaking.",
+    "hi": "रिकॉर्डिंग से दो घंटे पहले बेचैनी के लिए उन्हें benzodiazepine दी गई थी। वे सुस्त हैं, साँस आराम से ले रही हैं और कोई झटके नहीं हैं।"
+   },
+   "state": "sedated",
+   "trace": {
+    "seed": 123,
+    "sec": 30,
+    "bg": {
+     "pdrHz": null,
+     "pdrUv": 0,
+     "betaUv": 22,
+     "thetaUv": 12,
+     "deltaUv": 6,
+     "gain": 1
+    },
+    "events": [
+     {
+      "type": "beta",
+      "t": 1.0,
+      "dur": 28.0,
+      "focus": "gen",
+      "hz": 20.0,
+      "uv": 30
+     }
+    ]
+   },
+   "ask": {
+    "mark": {
+     "t0": 0,
+     "t1": 30,
+     "focus": "gen"
+    },
+    "q": {
+     "en": "What explains this widespread 20 Hz rhythmic fast activity?",
+     "hi": "इस फैली हुई 20 Hz लयबद्ध तेज़ गतिविधि का क्या कारण है?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "Generalised tonic seizure",
+       "hi": "सामान्यीकृत tonic दौरा"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Tonic seizures build up quickly, recruit lower frequencies and are paired with clinical stiffening.",
+       "hi": "tonic दौरा तेज़ी से बढ़कर धीमी गति की ओर जाता है और इसमें शरीर अकड़ता है।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "Drug-induced beta activity from benzodiazepines",
+       "hi": "benzodiazepines से बढ़ी drug-induced beta activity"
+      },
+      "correct": true,
+      "feedback": {
+       "en": "Benzodiazepines and barbiturates produce abundant, symmetric, rhythmic 15 to 25 Hz beta activity without evolving or causing jerks.",
+       "hi": "benzodiazepines और barbiturates बिना बदलाव या झटकों के दोनों ओर बराबर, लयबद्ध 15 से 25 Hz beta बढ़ाते हैं।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "Temporal muscle (EMG) artefact",
+       "hi": "temporal muscle (EMG) artefact"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "EMG is jagged, chaotic and heaviest over the jaw and temples, whereas this 20 Hz rhythm is smooth, sinusoidal and symmetric across the head.",
+       "hi": "EMG खुरदरा और कनपटी पर ज़्यादा होता है, जबकि यह 20 Hz rhythm चिकनी व पूरे सिर पर बराबर है।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "Hypsarrhythmia",
+       "hi": "Hypsarrhythmia"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Hypsarrhythmia is chaotic high-amplitude slow waves with multifocal spikes in infants.",
+       "hi": "hypsarrhythmia शिशुओं में ऊँची अस्त-व्यस्त धीमी तरंगों और multifocal spikes से बनता है।"
+      }
+     }
+    ]
+   },
+   "montage": "average",
+   "why": {
+    "en": "Sedatives that act on GABA receptors (benzodiazepines, barbiturates, sometimes propofol) strongly boost symmetric, rhythmic 15 to 25 Hz beta activity, especially frontocentrally. It is an expected drug effect and does not signal a seizure.",
+    "hi": "GABA पर काम करने वाली दवाएँ (benzodiazepines, barbiturates) दोनों ओर बराबर, लयबद्ध 15 से 25 Hz beta बढ़ाती हैं। यह दवा का सामान्य असर है, दौरा नहीं।"
+   },
+   "trap": {
+    "en": "Always check the medication chart before reading an inpatient EEG. Mistaking beta buzz for a fast seizure leads to adding even more sedatives, making the pattern even stronger.",
+    "hi": "अस्पताल का EEG पढ़ने से पहले हमेशा दवा चार्ट देखें। beta को तेज़ दौरा समझकर और दवा देने से यह pattern और बढ़ जाता है।"
+   },
+   "lesson": "ner3-icu-eeg",
+   "sources": [
+    {
+     "label": "Normal EEG Waveforms. StatPearls, NCBI Bookshelf",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK539805/"
+    },
+    {
+     "label": "Electroencephalography (EEG): An Introductory Text and Atlas. AES, NCBI Bookshelf",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK390349/"
+    }
+   ],
+   "review": "ai_drafted"
+  },
+  {
+   "id": "e-24",
+   "level": "resident",
+   "sex": "f",
+   "age": 15,
+   "hook": {
+    "en": "One convulsion while gaming late at night",
+    "hi": "देर रात गेम खेलते समय एक बड़ा दौरा"
+   },
+   "story": {
+    "en": "A teenager had one convulsion while playing a bright flickering video game late at night. Intermittent photic stimulation was performed during her routine EEG.",
+    "hi": "देर रात चमकता वीडियो गेम खेलते समय एक किशोरी को बड़ा झटका आया था। सामान्य EEG के दौरान तेज़ चमकती रोशनी (photic stimulation) का परीक्षण किया गया।"
+   },
+   "state": "awake",
+   "trace": {
+    "seed": 124,
+    "sec": 30,
+    "bg": {
+     "pdrHz": 10,
+     "pdrUv": 15,
+     "betaUv": 10,
+     "thetaUv": 8,
+     "deltaUv": 4,
+     "gain": 1
+    },
+    "events": [
+     {
+      "type": "photic",
+      "t": 8.0,
+      "dur": 12.0,
+      "focus": "gen",
+      "hz": 14.0,
+      "uv": 30
+     },
+     {
+      "type": "spikewave",
+      "t": 14.0,
+      "dur": 6.0,
+      "focus": "gen",
+      "hz": 3.5,
+      "uv": 400
+     }
+    ]
+   },
+   "ask": {
+    "mark": {
+     "t0": 14.0,
+     "t1": 20.0,
+     "focus": "gen"
+    },
+    "q": {
+     "en": "How do you distinguish the response starting at 14 seconds from normal photic driving?",
+     "hi": "14 सेकंड पर शुरू हुई प्रतिक्रिया को सामान्य photic driving से कैसे अलग करेंगे?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "Normal driving adds occipital waves matched to the flash rate; at 14 s a generalised spike-and-wave burst emerges",
+       "hi": "सामान्य driving में पीछे flash की गति की तरंगें आती हैं; 14 s पर सामान्यीकृत spike-and-wave burst निकला"
+      },
+      "correct": true,
+      "feedback": {
+       "en": "From 8 to 14 s normal posterior photic driving follows 14 Hz at O1 and O2. At 14 s a photoparoxysmal response breaks out with frontally dominant generalised 3.5 Hz spike-and-wave.",
+       "hi": "8 से 14 s तक O1 और O2 पर सामान्य 14 Hz photic driving चलती है। 14 s पर आगे की ओर मज़बूत सामान्यीकृत 3.5 Hz spike-and-wave burst यानी photoparoxysmal response शुरू होता है।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "Both segments are harmless photic driving",
+       "hi": "दोनों हिस्से सुरक्षित photic driving हैं"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "High-amplitude generalised spike-and-wave discharges spreading past the visual cortex are abnormal and reflect photosensitivity.",
+       "hi": "visual cortex से आगे फैलती ऊँची सामान्यीकृत spike-and-wave तरंगें असामान्य हैं और photosensitivity दिखाती हैं।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "Eye blink artefact triggered by squinting",
+       "hi": "आँख सिकोड़ने से बना eye blink artefact"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Blinks are isolated rounded downward deflections at Fp1 and Fp2, not rhythmic 3.5 Hz spike-and-wave discharges.",
+       "hi": "blinks Fp1 और Fp2 पर अलग-अलग गोल नीचे जाती तरंगें होती हैं, क्रमबद्ध 3.5 Hz spike-and-wave नहीं।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "Right temporal focal onset seizure",
+       "hi": "दाएँ temporal से शुरू focal दौरा"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "The burst is symmetric across both hemispheres with no focal onset or temporal phase reversal.",
+       "hi": "यह burst दोनों hemispheres में बराबर है; कोई एक तरफ़ की शुरुआत या temporal phase reversal नहीं है।"
+      }
+     }
+    ]
+   },
+   "montage": "banana",
+   "why": {
+    "en": "Normal photic driving creates smooth posterior waves locked to the flash rate (or its harmonics) over O1 and O2. A photoparoxysmal response adds true spike-and-wave or polyspike-and-wave discharges that spread beyond the occipital region and is strongly associated with idiopathic generalised epilepsies such as juvenile myoclonic epilepsy.",
+    "hi": "सामान्य photic driving में O1 और O2 पर flash की गति से मिलती चिकनी तरंगें आती हैं। photoparoxysmal response में असली spike-and-wave या polyspike तरंगें पीछे से आगे फैलती हैं और यह idiopathic generalised epilepsy में दिखती है।"
+   },
+   "trap": {
+    "en": "Do not confuse harmless occipital photic driving with a photoparoxysmal response, and stop the strobe immediately if a generalised burst builds up so you do not provoke a convulsion.",
+    "hi": "सामान्य occipital photic driving को photoparoxysmal response न समझें। सामान्यीकृत burst बढ़ते ही चमकती रोशनी तुरंत बंद करें ताकि बड़ा दौरा न भड़क जाए।"
+   },
+   "lesson": "ne3-seizure-or-not",
+   "sources": [
+    {
+     "label": "Juvenile Myoclonic Epilepsy. StatPearls, NCBI Bookshelf",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK537109/"
+    },
+    {
+     "label": "EEG Abnormal Waveforms. StatPearls, NCBI Bookshelf",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK557655/"
+    }
+   ],
+   "review": "ai_drafted"
+  }
+ ]
+}

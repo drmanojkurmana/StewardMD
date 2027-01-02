@@ -1,0 +1,141 @@
+{
+  "id": "suddenloss", "kind": "drill", "level": "mbbs", "review": "ai_drafted", "timeLimitSec": 420,
+  "title": { "en": "Sudden sensorineural hearing loss drill", "hi": "अचानक बहरापन (sudden sensorineural hearing loss) ड्रिल" },
+  "scenario": {
+    "en": "A 46-year-old man with type 2 diabetes (HbA1c 8.4%) wakes up with sudden deafness in his right ear 36 hours ago. He reports aural fullness and buzzing tinnitus, with no ear pain or discharge. Mild brief vertigo occurs on turning his head, though he walks unaided with no diplopia or facial weakness. Teaching scenario, not a real patient.",
+    "hi": "46 वर्षीय पुरुष (टाइप 2 डायबिटीज़, HbA1c 8.4%) 36 घंटे पहले सुबह जागने पर दाएँ कान से अचानक कम सुनने (sudden hearing loss) की शिकायत लेकर आया है। कान भरा हुआ लगता है और सीटी/गूँज (tinnitus) है, दर्द या रिसाव नहीं है। सिर घुमाने पर हल्का चक्कर आता है पर वह बिना सहारे चल रहा है; दोहरा दिखना या चेहरे की कमज़ोरी नहीं है। यह शिक्षण परिदृश्य है, असली मरीज़ नहीं।"
+  },
+  "sources": [
+    { "label": "StewardMD Clinical Protocols: Sudden hearing loss", "path": "kb/clinical-protocols/sudden-hearing-loss.json" },
+    { "label": "Chandrasekhar SS, et al. AAO-HNSF Clinical Practice Guideline: Sudden Hearing Loss (Update). Otolaryngol Head Neck Surg 2019", "url": "https://pubmed.ncbi.nlm.nih.gov/31369359/" },
+    { "label": "StewardMD SURGX protocol: Sudden sensorineural hearing loss and acute facial palsy", "document": true }
+  ],
+  "stages": [
+    {
+      "id": "otoscopy", "src": 1, "timeSec": 30,
+      "prompt": {
+        "en": "He feels his right ear is blocked since waking 36 hours ago. What is the first bedside step?",
+        "hi": "36 घंटे पहले जागने से उसे दायाँ कान बंद लग रहा है। पहला बिस्तर/क्लीनिक कदम क्या है?"
+      },
+      "options": [
+        { "id": "a", "correct": false, "next": "decongestant",
+          "text": { "en": "Treat as Eustachian tube dysfunction with nasal decongestants and review in three weeks.", "hi": "यूस्टेशियन ट्यूब की रुकावट मानकर नाक की दवा दें और तीन हफ्ते बाद बुलाएँ।" },
+          "feedback": { "en": "Dismissing sudden hearing loss as a cold misses the 14-day steroid treatment window.", "hi": "अचानक बहरेपन को जुकाम मान लेने से 14 दिन की स्टेरॉइड समय-सीमा निकल जाती है।" } },
+        { "id": "b", "correct": true, "critical": true, "next": "tuningfork",
+          "text": { "en": "Examine both ears with an otoscope and perform 512 Hz Weber and Rinne tuning-fork tests.", "hi": "दोनों कानों की ओटोस्कोपी (otoscopy) करें और 512 Hz ट्यूनिंग फ़ॉर्क से Weber व Rinne परीक्षण करें।" },
+          "feedback": { "en": "Otoscopy rules out wax, effusion or perforation; tuning forks separate conductive from sensorineural loss in a minute.", "hi": "ओटोस्कोपी मैल, पानी या छेद को अलग करती है; ट्यूनिंग फ़ॉर्क एक मिनट में कंडक्टिव व सेंसोरीन्यूरल हानि पहचान लेता है।" } },
+        { "id": "c", "correct": false, "next": "decongestant",
+          "text": { "en": "Arrange routine wax syringing immediately before checking the ear canal with a headlight.", "hi": "कान के पर्दे को देखे बिना तुरंत मैल साफ करने के लिए सिरिंजिंग कर दें।" },
+          "feedback": { "en": "Never syringe an ear blindly without otoscopy; if it is sensorineural loss or a perforation, syringing delays care or causes harm.", "hi": "ओटोस्कोपी के बिना कभी सिरिंजिंग न करें; पर्दा फटा होने या सेंसोरीन्यूरल हानि में इससे नुकसान या देरी होती है।" } }
+      ]
+    },
+    {
+      "id": "decongestant", "src": 0, "timeSec": 30,
+      "prompt": {
+        "en": "He returns 3 weeks later with no hearing gain after decongestants. How do you reset assessment?",
+        "hi": "तीन हफ्ते बाद दवा लेने के बावजूद सुनना नहीं सुधरा। अब सही जाँच की शुरुआत कैसे करेंगे?"
+      },
+      "options": [
+        { "id": "a", "correct": false, "next": "tuningfork",
+          "text": { "en": "Switch to a second decongestant spray and oral antihistamine for another month.", "hi": "दूसरा डीकन्जेस्टेंट स्प्रे और एंटीहिस्टामिन एक महीने और देकर देखें।" },
+          "feedback": { "en": "Decongestants do not treat sudden sensorineural hearing loss. Immediate differentiation and ENT care are needed.", "hi": "डीकन्जेस्टेंट अचानक सेंसोरीन्यूरल बहरेपन का इलाज नहीं करते। तुरंत अंतर कर ENT को दिखाएँ।" } },
+        { "id": "b", "correct": true, "next": "tuningfork",
+          "text": { "en": "Do otoscopy, 512 Hz tuning forks and urgent ENT referral for audiometry and salvage review.", "hi": "ओटोस्कोपी, 512 Hz ट्यूनिंग फ़ॉर्क करें और ऑडियोमेट्री व साल्वेज इलाज के लिए तुरंत ENT भेजें।" },
+          "feedback": { "en": "Late, but right. Between 2 and 6 weeks, salvage intratympanic steroids may still be offered after ENT confirmation.", "hi": "देर से, पर सही। 2 से 6 हफ्तों के बीच ENT पुष्टि के बाद साल्वेज इंट्राटिम्पैनिक स्टेरॉइड पर विचार हो सकता है।" } },
+        { "id": "c", "correct": false, "next": "tuningfork",
+          "text": { "en": "Order a non-contrast CT head and reassure him that sudden unilateral deafness is harmless.", "hi": "नॉन-कंट्रास्ट CT सिर कराएँ और समझाएँ कि एक कान का अचानक बहरापन हानिरहित है।" },
+          "feedback": { "en": "Routine CT head is not indicated for SSNHL; it needs audiometry and MRI IAC, not reassurance.", "hi": "SSNHL में सामान्य CT सिर नहीं चाहिए; ऑडियोमेट्री और MRI IAC ज़रूरी हैं।" } }
+      ]
+    },
+    {
+      "id": "tuningfork", "src": 0, "timeSec": 35,
+      "prompt": {
+        "en": "Otoscopy is normal. Weber lateralises to the left (good) ear; Rinne is positive bilaterally. Meaning?",
+        "hi": "ओटोस्कोपी सामान्य है। Weber बाएँ (अच्छे) कान की ओर जाता है और Rinne दोनों तरफ़ पॉज़िटिव (AC > BC) है। अर्थ?"
+      },
+      "options": [
+        { "id": "a", "correct": false, "next": "stroke",
+          "text": { "en": "Right conductive hearing loss from middle-ear effusion; start nasal steroids and review later.", "hi": "दाएँ कान में कंडक्टिव हानि (मध्य कान में पानी); नेज़ल स्टेरॉइड देकर बाद में बुलाएँ।" },
+          "feedback": { "en": "Conductive loss lateralises Weber to the affected ear and yields a negative Rinne (BC > AC).", "hi": "कंडक्टिव हानि में Weber खराब कान की ओर जाता है और Rinne नेगेटिव होता है।" } },
+        { "id": "b", "correct": false, "next": "stroke",
+          "text": { "en": "Normal bilateral hearing; symptoms reflect stress and ear fullness without cochlea loss.", "hi": "दोनों कानों की सुनने की क्षमता सामान्य है; केवल तनाव और भारीपन है।" },
+          "feedback": { "en": "Weber lateralising away from the deaf ear with bilateral positive Rinne points directly to right sensorineural loss.", "hi": "Weber का अच्छे कान की ओर जाना और दोनों ओर पॉज़िटिव Rinne दाएँ सेंसोरीन्यूरल बहरेपन का सीधा संकेत है।" } },
+        { "id": "c", "correct": true, "critical": true, "next": "stroke",
+          "text": { "en": "Right sudden sensorineural hearing loss (SSNHL): treat as an urgent otological emergency.", "hi": "दाएँ कान में अचानक सेंसोरीन्यूरल बहरापन (SSNHL): इसे तत्काल कान की आपात स्थिति मानें।" },
+          "feedback": { "en": "Urgent pure-tone audiometry confirms >=30 dB loss across >=3 consecutive frequencies within 72 hours.", "hi": "तत्काल प्योर-टोन ऑडियोमेट्री 72 घंटे में लगातार >=3 फ़्रीक्वेंसी पर >=30 dB की गिरावट पक्की करती है।" } }
+      ]
+    },
+    {
+      "id": "stroke", "src": 2, "timeSec": 40,
+      "prompt": {
+        "en": "Which finding would redirect this patient immediately to the emergency stroke pathway instead?",
+        "hi": "कौन सा लक्षण इस मरीज़ को सामान्य ENT मार्ग से हटाकर तुरंत आपात स्ट्रोक मार्ग पर भेजेगा?"
+      },
+      "options": [
+        { "id": "a", "correct": true, "critical": true, "next": "steroids",
+          "text": { "en": "Severe vertigo with ataxia, diplopia, facial numbness or weakness, dysarthria or dysphagia.", "hi": "गंभीर चक्कर के साथ चलने में लड़खड़ाहट (ataxia), दोहरा दिखना, चेहरे की सुन्नता/कमज़ोरी या बोलने/निगलने में दिक्कत।" },
+          "feedback": { "en": "These suggest posterior circulation (AICA) stroke. Do not treat as routine idiopathic SSNHL; send immediately for stroke imaging.", "hi": "ये पोस्टीरियर सर्कुलेशन (AICA) स्ट्रोक दिखाते हैं। इसे सामान्य SSNHL न मानें; तुरंत स्ट्रोक जाँच कराएँ।" } },
+        { "id": "b", "correct": false, "next": "steroids",
+          "text": { "en": "Mild ear fullness and high-pitched buzzing tinnitus in the same ear without gait change.", "hi": "बिना चाल बिगड़े उसी कान में हल्का भारीपन और पतली सीटी की आवाज़।" },
+          "feedback": { "en": "Tinnitus and aural fullness are very common in idiopathic SSNHL and do not by themselves mean stroke.", "hi": "कान में गूँज और भारीपन सामान्य SSNHL में आम हैं और अकेले स्ट्रोक नहीं बताते।" } },
+        { "id": "c", "correct": false, "next": "steroids",
+          "text": { "en": "Noticing the hearing drop right after waking up in the morning without headache or weakness.", "hi": "बिना सिरदर्द या कमज़ोरी के सुबह जागते ही कम सुनना महसूस होना।" },
+          "feedback": { "en": "Many idiopathic SSNHL patients first notice the loss on waking. Look specifically for focal neurological signs.", "hi": "कई SSNHL मरीज़ सुबह जागने पर पहली बार इसे नोटिस करते हैं। खासकर न्यूरोलॉजिकल संकेतों को देखें।" } }
+      ]
+    },
+    {
+      "id": "steroids", "src": 1, "timeSec": 45,
+      "prompt": {
+        "en": "No stroke signs. He has type 2 diabetes (HbA1c 8.4%). What is the right initial therapy plan?",
+        "hi": "स्ट्रोक का संकेत नहीं है। उसे टाइप 2 डायबिटीज़ (HbA1c 8.4%) है। शुरुआती इलाज की सही योजना?"
+      },
+      "options": [
+        { "id": "a", "correct": false, "next": "avoid",
+          "text": { "en": "Withhold all corticosteroids permanently until pure-tone audiometry arrives in four weeks.", "hi": "चार हफ्ते बाद ऑडियोमेट्री रिपोर्ट आने तक कोई भी स्टेरॉइड शुरू न करें।" },
+          "feedback": { "en": "Waiting weeks misses the optimal 14-day initial steroid window. Arrange urgent audiometry and start care promptly.", "hi": "हफ्तों इंतज़ार करने से 14 दिन की मुख्य स्टेरॉइड समय-सीमा निकल जाती है।" } },
+        { "id": "b", "correct": true, "critical": true, "next": "avoid",
+          "text": { "en": "Oral prednisolone 1 mg/kg/day (max 60 mg) with glucose watch, or primary IT steroid via ENT.", "hi": "ब्लड शुगर निगरानी के साथ prednisolone 1 mg/kg/day (max 60 mg), या ENT से प्राथमिक इंट्राटिम्पैनिक स्टेरॉइड।" },
+          "feedback": { "en": "AAO-HNSF 2019 allows systemic steroids (10 to 14 days) within 2 weeks after shared decision-making; intratympanic dexamethasone avoids systemic glucose spikes if uncontrolled.", "hi": "AAO-HNSF 2019 दो हफ्ते के भीतर सिस्टेमिक स्टेरॉइड (10 से 14 दिन) की अनुमति देता है; अनियंत्रित शुगर में इंट्राटिम्पैनिक स्टेरॉइड सुरक्षित विकल्प है।" } },
+        { "id": "c", "correct": false, "next": "avoid",
+          "text": { "en": "High-dose oral steroids without monitoring blood glucose or offering gastric protection.", "hi": "शुगर की निगरानी और पेट की सुरक्षा के बिना हाई-डोज़ ओरल स्टेरॉइड लिख दें।" },
+          "feedback": { "en": "In diabetes, unmonitored high-dose prednisolone risks dangerous hyperglycaemia. Monitor capillary glucose strictly and consider gastroprotection.", "hi": "डायबिटीज़ में बिना निगरानी हाई-डोज़ स्टेरॉइड शुगर को खतरनाक बढ़ा सकता है। निगरानी और पेट सुरक्षा ज़रूरी हैं।" } }
+      ]
+    },
+    {
+      "id": "avoid", "src": 1, "timeSec": 35,
+      "prompt": {
+        "en": "A colleague suggests adding extra empiric drugs for idiopathic SSNHL. What does the guideline say?",
+        "hi": "एक सहकर्मी सामान्य SSNHL में अतिरिक्त दवाएँ जोड़ने का सुझाव देते हैं। गाइडलाइन क्या कहती है?"
+      },
+      "options": [
+        { "id": "a", "correct": false, "next": "mri_salvage",
+          "text": { "en": "Prescribe routine oral valaciclovir plus pentoxifylline for every case of sudden loss.", "hi": "हर अचानक बहरेपन में नियमित रूप से valaciclovir और pentoxifylline दें।" },
+          "feedback": { "en": "Routine antivirals and vasodilators show no proven hearing benefit and add cost and side effects.", "hi": "एंटीवायरल और वैसोडाइलेटर का कोई प्रमाणित लाभ नहीं है और ये दुष्प्रभाव बढ़ाते हैं।" } },
+        { "id": "b", "correct": false, "next": "mri_salvage",
+          "text": { "en": "Add empiric broad-spectrum oral antibiotics and ginkgo biloba for 14 days as standard.", "hi": "नियमित इलाज के रूप में 14 दिन की एंटीबायोटिक और ginkgo biloba जोड़ दें।" },
+          "feedback": { "en": "Antibiotics and antioxidants like ginkgo have no routine role in idiopathic SSNHL.", "hi": "अज्ञात कारण वाले SSNHL में एंटीबायोटिक और एंटीऑक्सीडेंट की नियमित भूमिका नहीं है।" } },
+        { "id": "c", "correct": true, "next": "mri_salvage",
+          "text": { "en": "Do not routinely prescribe antivirals, vasodilators, thrombolytics, antioxidants or antibiotics.", "hi": "नियमित रूप से एंटीवायरल, वैसोडाइलेटर, थ्रॉम्बोलाइटिक, एंटीऑक्सीडेंट या एंटीबायोटिक न दें।" },
+          "feedback": { "en": "AAO-HNSF 2019 advises against these routine agents because evidence does not support their benefit.", "hi": "AAO-HNSF 2019 प्रमाण के अभाव में इन दवाओं को नियमित देने के खिलाफ सलाह देता है।" } }
+      ]
+    },
+    {
+      "id": "mri_salvage", "src": 1, "timeSec": 40,
+      "prompt": {
+        "en": "At 3 weeks, audiometry shows incomplete recovery after initial steroids. Two mandatory actions?",
+        "hi": "3 हफ्ते पर शुरुआती स्टेरॉइड के बाद भी सुनना पूरा नहीं लौटा। दो अनिवार्य कदम कौन से हैं?"
+      },
+      "options": [
+        { "id": "a", "correct": false, "next": "end",
+          "text": { "en": "Reassure him recovery continues slowly and skip imaging unless symptoms worsen later.", "hi": "उसे समझाएँ कि सुधार धीरे-धीरे होगा और लक्षण बढ़ने तक कोई स्कैन न कराएँ।" },
+          "feedback": { "en": "Skipping MRI misses retrocochlear causes, and waiting past 6 weeks loses the salvage steroid window.", "hi": "MRI छोड़ने से रेट्रोकोक्लियर ट्यूमर छूट सकता है और 6 हफ्ते बाद साल्वेज समय निकल जाता है।" } },
+        { "id": "b", "correct": true, "critical": true, "next": "end",
+          "text": { "en": "Offer salvage intratympanic steroid (2 to 6 weeks) and order MRI IAC to rule out schwannoma.", "hi": "साल्वेज इंट्राटिम्पैनिक स्टेरॉइड (2 से 6 हफ्ते) दें और schwannoma जाँचने के लिए MRI IAC कराएँ।" },
+          "feedback": { "en": "MRI of the internal auditory canals (or ABR) is needed for retrocochlear pathology even if hearing recovers. Follow up audiograms and discuss rehabilitation if loss persists.", "hi": "सुनना लौट आने पर भी रेट्रोकोक्लियर कारण जाँचने हेतु MRI IAC (या ABR) ज़रूरी है। बाद में ऑडियोमेट्री दोहराएँ।" } },
+        { "id": "c", "correct": false, "next": "end",
+          "text": { "en": "Order broad autoimmune blood panels and non-contrast CT temporal bone instead of MRI.", "hi": "MRI के बजाय विस्तृत ऑटोइम्यून ब्लड जाँच और नॉन-कंट्रास्ट CT टेम्पोरल बोन कराएँ।" },
+          "feedback": { "en": "Routine broad labs and head/temporal CT are not recommended for typical unilateral SSNHL. MRI IAC is the gold standard.", "hi": "सामान्य एकतरफ़ा SSNHL में विस्तृत ब्लड जाँच या CT नहीं, MRI IAC सही जाँच है।" } }
+      ]
+    }
+  ]
+}

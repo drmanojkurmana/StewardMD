@@ -1,6 +1,7 @@
 {
   "id": "urinary_tract_infections_cystitis_prostati",
   "name": "Urinary Tract Infections: Cystitis, Prostatitis, and Pyelonephritis",
+  "hyTerms": ["ascending infection","E. coli","type 1 pili","P fimbriae","P blood-group antigen","asymptomatic bacteriuria","dysuria, frequency, and urgency","suprapubic discomfort","gross hematuria","costovertebral angle pain","Staphylococcus saprophyticus","S. aureus","Salmonella","concomitant bacteremia","Acute bacterial prostatitis","chronic bacterial prostatitis","Chronic pelvic pain syndrome","bladder outlet obstruction","Emphysematous pyelonephritis","papillary necrosis","obstructive uropathy","rapidly rising serum creatinine","intraparenchymal renal abscess","Xanthogranulomatous pyelonephritis","nitrofurantoin","trimethoprim","fosfomycin","pivmecillinam","fluoroquinolone","cephalosporin","leukocyte esterase","Chlamydia trachomatis","Trichomonas vaginalis","vaginal lactobacilli","biofilm formation"],
   "system": "Genitourinary",
   "class": "infective",
   "chapter": 140,
@@ -90,13 +91,15 @@
       "Harrison 22e p.1089",
       "Harrison 22e p.1090",
       "Harrison 22e p.1091",
-      "Harrison 22e p.1092"
+      "Harrison 22e p.1092",
+      "FDA approval of gepotidacin (Blujepa), a first-in-class oral antibiotic for uncomplicated UTI in women and girls 12 and over, Mar 2025",
+      "FDA Novel Drug Approvals for 2026: tebipenem and cefepime-zidebactam for complicated urinary tract infection including pyelonephritis, approved Jun and May 2026"
     ],
     "crossLinks": [],
     "management": [
       "Do not treat asymptomatic bacteriuria except in pregnancy and before urological procedures that breach the mucosa",
-      "Treat uncomplicated cystitis with a short course of a first-line oral agent such as nitrofurantoin, trimethoprim, fosfomycin or pivmecillinam, guided by local resistance",
-      "Treat acute pyelonephritis with a fluoroquinolone or a cephalosporin, using intravenous therapy in systemically unwell patients and de-escalating to culture-directed treatment",
+      "Treat uncomplicated cystitis with a short course of a first-line oral agent such as nitrofurantoin, trimethoprim, fosfomycin or pivmecillinam, guided by local resistance, with the new oral agent gepotidacin (FDA Mar 2025) kept for resistant organisms",
+      "Treat acute pyelonephritis with a fluoroquinolone or a cephalosporin, using intravenous therapy in systemically unwell patients and de-escalating to culture-directed treatment; for complicated infection including pyelonephritis, the oral carbapenem tebipenem (FDA Jun 2026) is kept for resistant organisms where oral choices are limited, and intravenous cefepime-zidebactam (FDA May 2026) covers designated susceptible organisms",
       "Treat prostatitis with a prolonged course of a prostate-penetrating agent such as a fluoroquinolone or trimethoprim",
       "Achieve source control by relieving obstruction, removing or exchanging catheters, and draining any renal or prostatic abscess",
       "Investigate men and complicated or recurrent infection with imaging, and reduce recurrence with behavioural measures, antibiotic prophylaxis and vaginal oestrogen in postmenopausal women",
@@ -134,6 +137,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of urinary tract infections: cystitis, prostatitis, and pyelonephritis."
+    },
+    {
+      "id": "urinary_tract_infections_cystitis_prostati-urinary-tract-infection-cystitis-to-pyelonephritis-total-management",
+      "title": "Urinary Tract Infection (Cystitis to Pyelonephritis) Total Management",
+      "page": "/kb/pathways/urinary-tract-infection-cystitis-to-pyelonephritis-total-management.html"
     }
   ],
   "tables": [
@@ -528,7 +536,7 @@
           "cite": "c2"
         }
       ],
-      "footnote": "Merck lists nitrofurantoin as contraindicated with CrCl under 60 mL/min. Prostatitis durations were not in the sources opened."
+      "footnote": "Merck lists nitrofurantoin as contraindicated with CrCl under 60 mL/min. Prostatitis durations were not in the references opened."
     }
   ],
   "flowcharts": [

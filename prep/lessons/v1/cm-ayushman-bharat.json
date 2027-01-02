@@ -3,7 +3,7 @@
  "module": "cm-ayushman-bharat",
  "subject": "community-medicine",
  "title": "Ayushman Bharat: primary care close, hospital care without ruin",
- "minutes": 7,
+ "minutes": 5,
  "steps": [
   {
    "tx": "**Two arms** carry one promise. Health and Wellness Centres bring comprehensive primary care near home: prevention, screening, maternal and child care and chronic follow up. Pradhan Mantri Jan Arogya Yojana protects eligible families when hospitalisation strikes, with cashless cover of five lakh rupees per family per year for defined packages in empanelled hospitals.",
@@ -90,9 +90,61 @@
    }
   },
   {
+   "tx": "**Screening** earns its value only when the loop is closed. A high reading at the wellness centre must be **confirmed on repeat checks**, then entered in the register, treated by protocol and followed across years, with **referral** when thresholds or complications require it. The same cycle covers diabetes, common cancers and maternal risk, since a lone unrecorded value changes nothing.",
+   "say": "This photo shows the screening loop in action as a health worker rechecks blood pressure at a crowded clinic desk with registers open. Confirm raised readings with repeat checks, record the patient, treat by protocol, follow up over years and refer when needed. The same loop covers diabetes, common cancers and maternal risk.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/cm-ayushman-bharat-gen1.webp",
+    "alt": "Health worker measuring a seated woman's blood pressure at a clinic desk with open registers.",
+    "caption": "Closing the screening loop with confirmed repeat blood pressure checks. Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "**Trust** is protected by audit. Defined packages, claim review, medical audit and grievance systems with penalties keep funds flowing to honest care. Teams explain entitlement freely and never charge for facilitation. When families believe the card will work, they come early, and early care is cheaper, kinder and far more often curative.",
    "say": "Audit and grievances protect honest care. Explain entitlement freely and bring families early, when care cures most.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Ayushman Bharat has two arms. Health and Wellness Centres give comprehensive primary care near home. PM-JAY gives eligible families five lakh rupees per family per year for cashless hospital care. Covered packages in empanelled hospitals need no extra charge.",
+   "say": "High-yield for the exam. Ayushman Bharat has two arms. Health and Wellness Centres give comprehensive primary care near home. PM-JAY gives eligible families five lakh rupees per family per year for cashless hospital care. Covered packages in empanelled hospitals need no extra charge.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Two arms",
+      "Wellness Centres and PM-JAY"
+     ],
+     [
+      "PM-JAY cover",
+      "Five lakh per family yearly"
+     ],
+     [
+      "Beneficiary premium",
+      "No premium for covered care"
+     ],
+     [
+      "Eligibility",
+      "National deprivation, occupational lists"
+     ],
+     [
+      "Empanelled hospitals",
+      "Cashless defined packages only"
+     ],
+     [
+      "Portability",
+      "Entitlement usable away from home"
+     ],
+     [
+      "Screening loop",
+      "Confirm, register, treat, follow"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [

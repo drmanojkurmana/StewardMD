@@ -1,6 +1,7 @@
 {
   "id": "fibromyalgia",
   "name": "Fibromyalgia",
+  "hyTerms": ["altered afferent pain processing","impaired descending noxious inhibitory control","hyperalgesia","allodynia","functional MRI","catastrophizing","chronic widespread musculoskeletal pain","unrefreshing sleep","fibro fog","tender-point exam","2016 criteria","Widespread Pain Index","Symptom Severity Score","WPI >=7 and SSS >=5","WPI 4-6 and SSS >=9","chronic overlapping pain conditions","myalgic encephalitis/chronic fatigue syndrome","temporomandibular disorder","irritable bowel syndrome","interstitial cystitis/painful bladder syndrome","small-fiber neuropathy","posttraumatic stress disorder","ESR or CRP","thyroid-stimulating hormone","ANA","anti-SSA/anti-SSB","rheumatoid factor","anti-CCP","creatine phosphokinase","Polymyalgia rheumatica","systemic lupus erythematosus","Sjogren's syndrome","graded aerobic and strengthening exercise","cognitive behavioural therapy","tricyclic agents","amitriptyline","serotonin-noradrenaline reuptake inhibitors","duloxetine"],
   "system": "Musculoskeletal / Rheumatologic",
   "class": "non_infective",
   "chapter": 385,
@@ -82,12 +83,13 @@
     "references": [
       "Harrison 22e p.2963",
       "Harrison 22e p.2964",
-      "Harrison 22e p.2965"
+      "Harrison 22e p.2965",
+      "Macfarlane GJ et al: EULAR revised recommendations for the management of fibromyalgia. Ann Rheum Dis 76:318, 2017"
     ],
     "crossLinks": [],
     "management": [
       "Ground care in patient education and a partnership-based, self-management approach",
-      "Prescribe graded aerobic and strengthening exercise as the core non-pharmacological intervention",
+      "Prescribe graded aerobic and strengthening exercise as the core non-pharmacological intervention, the only treatment given a strong recommendation in the EULAR 2016 recommendations",
       "Offer cognitive behavioural therapy and address sleep, mood and psychosocial contributors",
       "Use centrally acting pharmacotherapy such as tricyclic agents like amitriptyline, serotonin-noradrenaline reuptake inhibitors like duloxetine, or gabapentinoids like pregabalin, while avoiding opioids",
       "Identify and treat peripheral pain generators and comorbid conditions that perpetuate central sensitisation",
@@ -126,6 +128,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of fibromyalgia."
+    },
+    {
+      "id": "fibromyalgia-fibromyalgia-total-management-eular-2017-nice-ng193-acr-canadian-guidelines",
+      "title": "Fibromyalgia Total Management (EULAR 2017 / NICE NG193 / ACR / Canadian Guidelines)",
+      "page": "/kb/pathways/fibromyalgia-total-management-eular-2017-nice-ng193-acr-canadian-guidelines.html"
     }
   ],
   "tables": [
@@ -175,25 +182,10 @@
       "kind": "entry"
     },
     {
-      "id": "c2",
-      "label": "Tables PDF, Table 335-3",
-      "kind": "user-supplied"
-    },
-    {
       "id": "c3",
       "label": "Merck Manual Professional, Fibromyalgia",
       "url": "https://www.merckmanuals.com/professional/musculoskeletal-and-connective-tissue-disorders/bursa,-muscle,-and-tendon-disorders/fibromyalgia",
       "kind": "web"
-    },
-    {
-      "id": "c4",
-      "label": "Tables PDF, Table 387-3",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c5",
-      "label": "Tables PDF, Table 11-2",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -681,6 +673,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "fibromyalgia-fig1",
+      "type": "image",
+      "title": "Fibromyalgia Central Sensitization",
+      "src": "v1/kb/media/fibromyalgia-fig1.webp",
+      "alt": "Medical illustration of fibromyalgia showing thalamic pain processing, descending inhibition tracts, spinal dorsal horn sensitization, and tender point distribution on a posterior skeletal figure.",
+      "caption": "Diagram of central pain pathways, descending inhibition, and characteristic bilateral tender points. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

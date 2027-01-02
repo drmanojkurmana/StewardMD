@@ -1,0 +1,262 @@
+{
+  "id": "enr2-sleep-apnoea",
+  "unit": "enr2",
+  "level": "resident",
+  "minutes": 7,
+  "review": {
+    "status": "ai_drafted",
+    "verify": [
+      "AHI thresholds: mild 5 to <15, moderate 15 to <30, severe >=30 (AASM 2017)",
+      "STOP-Bang score bands (0 to 2 low, 3 to 4 intermediate, 5 to 8 high) and CPAP adherence benchmark (>=4 h/night on 70% of nights)",
+      "No routine diagnosis from questionnaires alone; PSG preferred over HSAT in cardiopulmonary/opioid/hypoventilation patients (kb/clinical-protocols/obstructive-sleep-apnoea.json)"
+    ]
+  },
+  "competencies": ["EN4.29"],
+  "title": {
+    "en": "Obstructive sleep apnoea: ENT assessment and management",
+    "hi": "ऑब्सट्रक्टिव स्लीप एप्निया: ENT मूल्यांकन और प्रबंधन"
+  },
+  "idea": {
+    "en": "Screen with STOP-Bang, but confirm OSA with polysomnography or a home sleep apnoea test and grade it by [[enr2-ahi]]. CPAP or APAP is first-line in adults; adenotonsillectomy leads in children with big tonsils and adenoids.",
+    "hi": "STOP-Bang से स्क्रीनिंग करें, लेकिन पुष्टि पॉलीसोम्नोग्राफ़ी या होम स्लीप टेस्ट से कर [[enr2-ahi]] नापें। वयस्कों में CPAP या APAP पहला इलाज है; बड़े टॉन्सिल-एडिनॉइड वाले बच्चों में एडिनोटॉन्सिल्लेक्टॉमी मुख्य है।"
+  },
+  "see": {
+    "img": "learn/media/enr2-sleep-apnoea.webp",
+    "w": 960,
+    "h": 720,
+    "alt": {
+      "en": "Midline sagittal cutaway of a supine adult head and neck resting on a contoured pillow with the face pointing upward, showing the open nasal cavity above, the soft palate drooping posteriorly toward the pharyngeal wall to severely narrow the retropalatal airway, the tongue base falling back to narrow the retroglossal airway, the epiglottis below, and the open larynx and trachea continuing toward the chest.",
+      "hi": "तकिए पर चित्त (supine) लेटे वयस्क के सिर और गर्दन का सैजिटल दृश्य (sagittal cutaway): ऊपर खुली नाक की नली, पीछे लटकता नरम तालु (soft palate) जो retropalatal रास्ते को बहुत संकरा करता है, पीछे खिसका जीभ का आधार (tongue base) जो retroglossal रास्ता दबाता है, नीचे epiglottis और आगे खुला स्वरयंत्र (larynx) व श्वासनली (trachea)।"
+    },
+    "caption": {
+      "en": "Supine sagittal upper airway showing gravitational posterior shift of the soft palate and tongue base, causing severe retropalatal and retroglossal narrowing.",
+      "hi": "चित्त (supine) अवस्था में गुरुत्वाकर्षण से नरम तालु और जीभ के आधार का पीछे खिसकना, जिससे retropalatal व retroglossal वायुमार्ग गंभीर रूप से संकरा हो जाता है।"
+    },
+    "credit": "Original, MAIKNOWLEDGE LLP",
+    "hotspots": [
+      {
+        "x": 0.44,
+        "y": 0.3,
+        "label": {
+          "en": "Nasal cavity",
+          "hi": "नाक की नली (Nasal cavity)"
+        },
+        "note": {
+          "en": "Airway remains patent anteriorly through the nasal passages, though septal deviation or turbinate hypertrophy increases upstream resistance.",
+          "hi": "नाक का मार्ग खुला रहता है, पर टेढ़ा septum या सूजे turbinates आगे के वायुमार्ग में रुकावट बढ़ा सकते हैं।"
+        }
+      },
+      {
+        "x": 0.53,
+        "y": 0.49,
+        "label": {
+          "en": "Soft palate",
+          "hi": "नरम तालु (Soft palate)"
+        },
+        "note": {
+          "en": "Droops backward during sleep toward the posterior pharyngeal wall, narrowing the retropalatal airway to a thin slit.",
+          "hi": "नींद में पीछे की दीवार की ओर गिरकर retropalatal वायुमार्ग को बहुत पतली दरार तक संकरा कर देता है।"
+        }
+      },
+      {
+        "x": 0.61,
+        "y": 0.48,
+        "label": {
+          "en": "Tongue base",
+          "hi": "जीभ का आधार (Tongue base)"
+        },
+        "note": {
+          "en": "Loss of pharyngeal muscle tone lets the tongue base fall back, narrowing the retroglossal airway behind it.",
+          "hi": "मांसपेशियों का तनाव घटने से जीभ का पिछला हिस्सा पीछे खिसककर retroglossal जगह को संकरा करता है।"
+        }
+      },
+      {
+        "x": 0.6,
+        "y": 0.54,
+        "label": {
+          "en": "Posterior pharyngeal wall",
+          "hi": "पिछली ग्रसनी दीवार"
+        },
+        "note": {
+          "en": "Rigid wall backed by the cervical vertebrae. The collapsing soft palate and tongue base meet against it during apnoeic episodes.",
+          "hi": "गर्दन की हड्डियों से टिकी स्थिर दीवार। Apnoea के दौरान नरम तालु और जीभ का आधार इसी से सटकर वायुमार्ग रोकते हैं।"
+        }
+      },
+      {
+        "x": 0.67,
+        "y": 0.51,
+        "label": {
+          "en": "Epiglottis",
+          "hi": "Epiglottis"
+        },
+        "note": {
+          "en": "Sits immediately below the tongue base and guards the laryngeal inlet leading to the trachea.",
+          "hi": "जीभ के आधार के ठीक नीचे स्थित पत्ता-नुमा भाग, जो श्वासनली (trachea) के प्रवेश की रक्षा करता है।"
+        }
+      }
+    ]
+  },
+  "why": {
+    "steps": [
+      {
+        "en": "Upper airway collapse during sleep causes loud habitual snoring, witnessed apnoeas, choking arousals, morning headache, nocturia and daytime sleepiness. Untreated moderate-to-severe OSA links with resistant hypertension, atrial fibrillation, stroke and road crashes.",
+        "hi": "नींद में ऊपरी वायुमार्ग के सिकुड़ने से तेज़ खर्राटे, साँस रुकना, घुटकर जागना, सुबह सिरदर्द और दिन में नींद आती है। बिना इलाज यह ज़िद्दी उच्च BP, एट्रियल फ़िब्रिलेशन, स्ट्रोक और दुर्घटनाएँ बढ़ाता है।"
+      },
+      {
+        "en": "Screen with STOP-Bang (1 point each: Snoring, Tiredness, Observed apnoea, high Pressure, BMI >35, Age >50, Neck >40 cm, male Gender): 0 to 2 low, 3 to 4 intermediate, 5 to 8 high risk. Never diagnose OSA from questionnaires alone.",
+        "hi": "STOP-Bang स्कोर से स्क्रीनिंग करें (खर्राटे, थकान, देखी गई रुकावट, उच्च BP, BMI >35, उम्र >50, गर्दन >40 cm, पुरुष): 0 से 2 कम, 3 से 4 मध्यम, 5 से 8 उच्च। केवल प्रश्नावली से निदान न करें।"
+      },
+      {
+        "en": "Confirm with a sleep study: home sleep apnoea test (HSAT) suits uncomplicated adults at high pretest risk; use in-laboratory polysomnography (PSG) for significant cardiorespiratory disease, neuromuscular weakness, opioid use, suspected hypoventilation, stroke or a negative/inconclusive HSAT.",
+        "hi": "पुष्टि स्लीप स्टडी से करें: साधारण उच्च-जोखिम वयस्क में होम स्लीप टेस्ट (HSAT); हृदय/फेफड़े रोग, न्यूरोमस्कुलर कमज़ोरी, ओपिऑइड, हाइपोवेंटिलेशन, स्ट्रोक या नेगेटिव HSAT में लैब पॉलीसोम्नोग्राफ़ी (PSG) कराएँ।"
+      },
+      {
+        "en": "Grade adult severity by [[enr2-ahi]]: mild 5 to under 15, moderate 15 to under 30, severe 30 or more events per hour. Check serum bicarbonate if obesity hypoventilation is suspected (BMI 30 or more); 27 mmol/L or higher prompts an arterial blood gas.",
+        "hi": "वयस्क गंभीरता [[enr2-ahi]] से बाँटें: हल्का 5 से <15, मध्यम 15 से <30, गंभीर 30 या अधिक प्रति घंटे। BMI 30 या अधिक में बाइकार्बोनेट जाँचें; 27 mmol/L या अधिक पर ABG कराएँ।"
+      },
+      {
+        "en": "ENT examination maps the level of narrowing: nasal septum/turbinates/polyps (fixing nasal blockage improves CPAP tolerance), Brodsky tonsil grade (0 to 4), Friedman tongue position, retrognathia and flexible endoscopy or drug-induced sleep endoscopy (DISE) when planning surgery.",
+        "hi": "ENT जाँच में रुकावट का स्तर खोजें: सेप्टम/टर्बिनेट/पॉलिप (नाक खुलने से CPAP आसान होता है), ब्रोड्स्की टॉन्सिल ग्रेड (0 से 4), जीभ की स्थिति, छोटा जबड़ा और सर्जरी से पहले फ्लेक्सिबल या स्लीप एंडोस्कोपी (DISE)।"
+      },
+      {
+        "en": "First-line adult therapy is nightly CPAP or auto-titrating PAP (APAP) with early mask troubleshooting (adherence benchmark: >=4 hours/night on 70% of nights), weight loss and evening alcohol/sedative avoidance. Alternatives for PAP intolerance include custom mandibular advancement devices, upper airway surgery or hypoglossal nerve stimulation (selected BMI <40).",
+        "hi": "वयस्कों में पहला इलाज रोज़ाना CPAP या APAP है (लक्ष्य: 70% रातों में >=4 घंटे), साथ में वज़न घटाना व शाम की शराब/नींद की दवा बंद करना। असहनीय होने पर मैंडिब्युलर एडवांसमेंट डिवाइस, सर्जरी या हाइपोग्लॉसल नर्व स्टिमुलेशन।"
+      },
+      {
+        "en": "Paediatric OSA differs: adenotonsillar hypertrophy is the commonest cause and adenotonsillectomy is first-line, with perioperative monitoring for high-risk children (severe OSA, under 3 years, obesity, craniofacial syndromes). Always advise sleepy adults not to drive until controlled, and flag high-risk OSA before any surgery.",
+        "hi": "बच्चों में सबसे आम कारण बड़े एडिनॉइड-टॉन्सिल हैं और एडिनोटॉन्सिल्लेक्टॉमी पहला इलाज है (उच्च-जोखिम बच्चों में ऑपरेशन के बाद निगरानी ज़रूरी)। नींद से पीड़ित वयस्कों को नियंत्रण तक गाड़ी न चलाने की सलाह दें।"
+      }
+    ],
+    "analogy": {
+      "en": "CPAP acts like a quiet pneumatic splint holding a soft collapsible tent open from the inside all night long.",
+      "hi": "CPAP हवा के हल्के सहारे की तरह है जो पूरी रात मुलायम रास्ते को अंदर से खुला रखता है।"
+    }
+  },
+  "spot": [
+    {
+      "en": "Giving oxygen alone for nocturnal desaturation without treating obstruction can worsen hypercapnia in obesity hypoventilation.",
+      "hi": "रुकावट का इलाज किए बिना केवल ऑक्सीजन देना ओबेसिटी हाइपोवेंटिलेशन में CO2 बढ़ा सकता है।"
+    },
+    {
+      "en": "Avoid sedatives, benzodiazepines and excess opioids in untreated OSA, especially right after surgery.",
+      "hi": "बिना इलाज OSA में नींद की दवा और अधिक ओपिऑइड से बचें, ख़ासकर सर्जरी के तुरंत बाद।"
+    },
+    {
+      "en": "Ask every adult with OSA about drowsy driving or near-misses and record your driving advice in the notes.",
+      "hi": "हर OSA वयस्क से गाड़ी चलाते समय नींद आने के बारे में पूछें और सलाह नोट्स में दर्ज करें।"
+    }
+  ],
+  "todo": [
+    {
+      "en": "Score STOP-Bang and Brodsky tonsil grade on your next three snoring patients in ENT clinic.",
+      "hi": "ENT क्लिनिक में खर्राटे वाले अगले तीन मरीज़ों का STOP-Bang और ब्रोड्स्की टॉन्सिल ग्रेड रिकॉर्ड करें।"
+    },
+    {
+      "en": "Inspect a CPAP download report (usage hours, residual AHI, mask leak) in the sleep clinic.",
+      "hi": "स्लीप क्लिनिक में CPAP रिपोर्ट (उपयोग घंटे, बचा हुआ AHI और मास्क लीक) पढ़ना सीखें।"
+    }
+  ],
+  "remember": {
+    "en": "STOP-Bang screens, sleep study confirms (PSG if comorbid). AHI: 5 to 14 mild, 15 to 29 moderate, >=30 severe. Adults = CPAP/APAP first; children = adenotonsillectomy first.",
+    "hi": "STOP-Bang सिर्फ़ स्क्रीनिंग है, पुष्टि स्लीप स्टडी से। AHI: 5 से 14 हल्का, 15 से 29 मध्यम, >=30 गंभीर। वयस्क = CPAP/APAP पहले; बच्चे = एडिनोटॉन्सिल्लेक्टॉमी पहले।"
+  },
+  "check": [
+    {
+      "q": {
+        "en": "A patient with heart failure and chronic opioid use has suspected OSA. Which diagnostic test should you order?",
+        "hi": "हार्ट फ़ेलियर और नियमित ओपिऑइड लेने वाले मरीज़ में संदिग्ध OSA की पुष्टि के लिए कौन सी जाँच चुनेंगे?"
+      },
+      "o": [
+        {
+          "en": "STOP-Bang questionnaire only",
+          "hi": "केवल STOP-Bang प्रश्नावली"
+        },
+        {
+          "en": "Home sleep apnoea test",
+          "hi": "होम स्लीप एप्निया टेस्ट"
+        },
+        {
+          "en": "In-lab polysomnography",
+          "hi": "इन-लैब पॉलीसोम्नोग्राफ़ी"
+        },
+        {
+          "en": "Lateral soft-tissue X-ray",
+          "hi": "लैटरल गर्दन एक्स-रे"
+        }
+      ],
+      "a": 2,
+      "why": {
+        "en": "Heart failure and chronic opioid use risk central sleep apnoea and hypoventilation, so AASM recommends in-lab PSG over HSAT. Questionnaires alone cannot diagnose OSA.",
+        "hi": "हार्ट फ़ेलियर और ओपिऑइड में सेंट्रल एप्निया व हाइपोवेंटिलेशन का ख़तरा रहता है, इसलिए HSAT की बजाय इन-लैब PSG ज़रूरी है।"
+      }
+    },
+    {
+      "q": {
+        "en": "Which AHI range defines severe obstructive sleep apnoea in adults?",
+        "hi": "वयस्कों में कौन सा AHI स्तर गंभीर ऑब्सट्रक्टिव स्लीप एप्निया बताता है?"
+      },
+      "o": [
+        {
+          "en": "AHI 5 to 14 events/hour",
+          "hi": "AHI 5 से 14 प्रति घंटा"
+        },
+        {
+          "en": "AHI 15 to 29 events/hour",
+          "hi": "AHI 15 से 29 प्रति घंटा"
+        },
+        {
+          "en": "AHI 30 or more/hour",
+          "hi": "AHI 30 या ज़्यादा/घंटा"
+        },
+        {
+          "en": "AHI under 5 events/hour",
+          "hi": "AHI 5 से कम प्रति घंटा"
+        }
+      ],
+      "a": 2,
+      "why": {
+        "en": "Adult severity is mild 5 to under 15, moderate 15 to under 30, and severe 30 or more events per hour. Under 5 is normal in adults.",
+        "hi": "वयस्कों में 5 से कम सामान्य, 5 से <15 हल्का, 15 से <30 मध्यम और 30 या अधिक गंभीर है।"
+      }
+    },
+    {
+      "q": {
+        "en": "What is the widely used adherence benchmark for confirming adequate CPAP therapy use?",
+        "hi": "पर्याप्त CPAP उपयोग तय करने का आम मानक क्या है?"
+      },
+      "o": [
+        {
+          "en": "1 hour on 50% of nights",
+          "hi": "50% रातों में 1 घंटा"
+        },
+        {
+          "en": "2 hours on 50% of nights",
+          "hi": "50% रातों में 2 घंटे"
+        },
+        {
+          "en": "4 hours on 70% of nights",
+          "hi": "70% रातों में 4 घंटे"
+        },
+        {
+          "en": "8 hours on 100% of nights",
+          "hi": "100% रातों में 8 घंटे"
+        }
+      ],
+      "a": 2,
+      "why": {
+        "en": "At least 4 hours a night on 70% of nights is the standard benchmark checked during early CPAP review alongside residual AHI and mask leak.",
+        "hi": "70% रातों में कम से कम 4 घंटे उपयोग आम मानक है, जिसे बचे हुए AHI और मास्क लीक के साथ देखा जाता है।"
+      }
+    }
+  ],
+  "test": {
+    "mcqTopic": "airway-tracheostomy"
+  },
+  "glossary": [
+    "enr2-ahi"
+  ],
+  "sources": [
+    "StewardMD protocol kb/clinical-protocols/obstructive-sleep-apnoea.json (AASM Diagnostic Testing 2017, https://jcsm.aasm.org/doi/10.5664/jcsm.6506; AASM PAP Therapy 2019, https://pmc.ncbi.nlm.nih.gov/articles/PMC6374094/).",
+    "Scott-Brown's Otorhinolaryngology, 8th edition: Snoring and obstructive sleep apnoea."
+  ]
+}

@@ -1,0 +1,104 @@
+{
+ "id": "solitary-lung-nodule",
+ "title": "Solitary lung nodule",
+ "subject": "respiratory",
+ "population": "Adults",
+ "basis": "international",
+ "aliases": [
+  "Solitary lung nodule",
+  "Solitary pulmonary nodule",
+  "IPN",
+  "Indeterminate pulmonary nodule",
+  "Coin lesion"
+ ],
+ "summary": "Compare immediately with any prior chest imaging to assess 2-year stability, then stratify malignancy risk by nodule size, morphology, and smoking history using Fleischner/BTS criteria before ordering PET-CT or biopsy.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Usually asymptomatic and found incidentally on chest X-ray or CT chest as a single well-defined opacity <=3 cm surrounded by normal lung.",
+    "Malignancy clues: age >50 years, heavy smoking, upper-lobe location, spiculated margins, diameter >8 mm, or part-solid ground-glass appearance.",
+    "Benign clues: age <35 years, non-smoker, concentric/popcorn/diffuse calcification, macroscopic fat (hamartoma), or unchanged size for >=2 years.",
+    "In India, tuberculoma and healed granuloma are frequent benign mimics of primary lung cancer."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Retrieve all prior chest X-rays or CT scans immediately, a solid nodule unchanged in volume/diameter for >=2 years needs no further workup.",
+    "Take a focused risk history: smoking pack-years, prior malignancy, occupational exposures (asbestos, silica), and TB/endemic fungal history.",
+    "Order a thin-section (<=1.5 mm) non-contrast chest CT if the nodule was first seen on a plain chest radiograph.",
+    "Confirm benign calcification patterns or typical perifissural lymph node morphology to avoid unnecessary follow-up."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Thin-section non-contrast CT chest (low-dose protocol) for exact average diameter, volume, and density (solid vs subsolid).",
+    "Risk calculators (Brock model for >=8 mm nodules; Herder model after PET-CT).",
+    "FDG PET-CT for solid nodules >8 mm with moderate malignancy probability (note: active TB granulomas can be FDG-avid in India).",
+    "CT-guided transthoracic biopsy, navigational/EBUS bronchoscopy, or surgical VATS excision for high-risk or growing nodules."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "No empirical drug therapy is indicated unless active infection (such as TB) is microbiologically or histologically proven.",
+    "Solid nodule <6 mm (Fleischner 2017): no routine follow-up in low-risk adults; optional 12-month CT in high-risk smokers.",
+    "Solid nodule 6 to 8 mm: repeat low-dose CT at 6 to 12 months, then consider 18 to 24 months (high-risk: repeat at both 6 to 12 and 18 to 24 months).",
+    "Solid nodule >8 mm: choose among 3-month CT, FDG PET-CT, or tissue sampling based on clinical probability; subsolid/ground-glass nodules require longer surveillance (up to 5 years).",
+    "Counsel strongly on smoking cessation at every visit.",
+    "No routine pharmacotherapy for indeterminate nodules.",
+    "Do not give empiric antitubercular therapy without microbiological/histological proof unless strongly supported by specialist multidisciplinary review."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Nodule >8 mm, documented growth (volume increase >=25%), or spiculated/part-solid lesion with solid component >=6 mm (refer to pulmonology/thoracic oncology MDT).",
+    "Haemoptysis, post-obstructive pneumonia, superior vena cava obstruction, or paraneoplastic symptoms.",
+    "History of extrathoracic malignancy (Fleischner incidental guidelines do not apply, evaluate for metastasis)."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Ordering PET-CT for nodules <8 mm or pure ground-glass lesions where sensitivity is poor.",
+    "Starting empiric ATT for a suspicious spiculated nodule in an older smoker, causing dangerous delay in lung cancer resection.",
+    "Forgetting to check old radiographs before scheduling invasive biopsy."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Child dose",
+   "dose": "Not applicable (Fleischner applies to age >=35 years; BTS >=18 years)."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Surveillance CT chest is performed without IV contrast, so no renal adjustment or contrast risk."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "Defer non-urgent CT/PET-CT until postpartum unless high clinical suspicion of aggressive malignancy warrants shielded low-dose imaging."
+  }
+ ],
+ "sources": [
+  {
+   "org": "Fleischner Society",
+   "title": "Guidelines for Management of Incidental Pulmonary Nodules Detected on CT Images: From the Fleischner Society 2017",
+   "year": 2017,
+   "url": "https://doi.org/10.1148/radiol.2017161659"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

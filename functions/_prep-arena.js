@@ -66,17 +66,25 @@ const ymdOf = (t) => new Date(t + IST).toISOString().slice(0, 10).replace(/-/g, 
 const istAt = (ymd, h, m) => Date.UTC(+ymd.slice(0, 4), +ymd.slice(4, 6) - 1, +ymd.slice(6, 8), h, m) - IST;
 export const EVENT_ID_RE = /^(daily|weekly)-(neet-pg|neet-ss|usmle|fmge)-(\d{8})$/;
 
-/* The event with this id, or null. Daily 20:00-20:20 IST, 20 Q, 20 min; weekly Sunday 11:00-14:00 IST (longer window for FMGE),
+/* The Daily (owner 2026-12-13): from DAILY_V2_FROM the daily is open to every signed-in student from 19:00 to 23:00
+ * IST; each entry still has its own 20 min clock. Earlier ids keep the old 20:00-20:20 sprint, so stored rows and their
+ * boards do not move. */
+export const DAILY_V2_FROM = "20261214";
+export const DAILY_OPEN_H = 19, DAILY_CLOSE_H = 23;
+export const dailyV2 = (ymd) => String(ymd) >= DAILY_V2_FROM;
+
+/* The event with this id, or null. Daily 20:00-20:20 IST (19:00-23:00 from DAILY_V2_FROM), 20 Q, 20 min; weekly Sunday 11:00-14:00 IST (longer window for FMGE),
  * matching exam format: NEET-SS 150 Q / 150 min in 3 locked sections (50 Q / 50 min), FMGE 300 Q / 300 min in 2 parts
  * x 3 sections (50 Q / 50 min), NEET-PG 100 Q / 120 min, USMLE 100 Q / 120 min. Deterministic: the same id always gives the same row. */
 export function eventFromId(id) {
   const m = EVENT_ID_RE.exec(String(id || ""));
   if (!m) return null;
-  const [, kind, exam, ymd] = m, start = kind === "daily" ? istAt(ymd, 20, 0) : istAt(ymd, 11, 0);
+  const [, kind, exam, ymd] = m, start = kind === "daily" ? istAt(ymd, dailyV2(ymd) ? DAILY_OPEN_H : 20, 0) : istAt(ymd, 11, 0);
   if (!Number.isFinite(start) || ymdOf(start) !== ymd) return null;               // 20261332 and friends
   if (kind === "weekly" && new Date(start + IST).getUTCDay() !== 0) return null;   // Sundays only
   if (kind === "daily") {
-    return { id, kind, exam, starts_at: start, ends_at: start + 20 * 60e3, n: 20, secs: 1200, seed: "v1:" + id };
+    const end = dailyV2(ymd) ? istAt(ymd, DAILY_CLOSE_H, 0) : start + 20 * 60e3;
+    return { id, kind, exam, starts_at: start, ends_at: end, n: 20, secs: 1200, seed: "v1:" + id };
   }
   if (exam === "neet-ss") {
     const sections = [
@@ -112,6 +120,34 @@ export function scheduleFor(exam, now) {
   }
   return out;
 }
+/* The Daily's answers as stored: one pick per drawn item in draw order, -1 for blank. ans is { itemId: optionIndex }. */
+export function picksOf(items, ans) {
+  return items.map((it) => { const k = ans && Object.prototype.hasOwnProperty.call(ans, it.id) ? ans[it.id] : -1; return Number.isInteger(k) && k >= 0 && k < it.o.length ? k : -1; });
+}
+/* After the close: rows = [{ score, ms, picks: [..] | null }] of every submitted entry; mine = the caller's { score, ms }
+ * or null. -> { takers, mean, me: { rank, pct } | null, missed: [{ i, right, of }] } where pct = the share of the other
+ * takers the caller beat (ties to the faster entry), and missed = the 3 items fewest got right (blank counts as wrong). */
+export function dailyResult(rows, items, mine) {
+  const takers = rows.length;
+  const mean = takers ? Math.round(rows.reduce((a, r) => a + (Number(r.score) || 0), 0) / takers * 10) / 10 : 0;
+  let me = null;
+  if (mine) {
+    let better = 0, worse = 0;
+    for (const r of rows) {
+      if (r.score > mine.score || (r.score === mine.score && r.ms < mine.ms)) better++;
+      else if (r.score < mine.score || (r.score === mine.score && r.ms > mine.ms)) worse++;
+    }
+    me = { rank: better + 1, pct: takers > 1 ? Math.round(100 * worse / (takers - 1)) : 100 };
+  }
+  const right = items.map(() => 0); let counted = 0;
+  for (const r of rows) {
+    if (!Array.isArray(r.picks) || r.picks.length !== items.length) continue;
+    counted++;
+    r.picks.forEach((k, i) => { if (k === items[i].a) right[i]++; });
+  }
+  const missed = counted ? items.map((it, i) => ({ i, right: right[i], of: counted })).sort((a, b) => a.right - b.right || a.i - b.i).slice(0, 3) : [];
+  return { takers, mean, me, missed };
+}
 // The last moment a submit counts: the entry's own clock or the window, whichever ends first, plus 60 s grace.
 export function submitDeadline(ev, startedAt) { return Math.min(startedAt + ev.secs * 1000, ev.ends_at) + EVENT_GRACE_MS; }
 
@@ -121,6 +157,14 @@ const _cache = new Map();
  * version, so they are cached per isolate (bounded). Missing or broken files read as null.
  * Reads v5 by default (v16 for ss-radiology) with fallback to v1 for test harnesses and backward compatibility. */
 export function bankFrom(r2, defaultVer = "v5") {
+  // One R2 object by its full key, parsed and cached for the isolate (versioned and overlay files never change in place).
+  const readKey = async (key) => {
+    if (_cache.has(key)) return _cache.get(key);
+    let v = null;
+    try { const o = r2 && (await r2.get(key)); v = o ? JSON.parse(await (o.text ? o.text() : new Response(o.body).text())) : null; } catch (e) { v = null; }
+    if (v) { if (_cache.size > CACHE_MAX) _cache.clear(); _cache.set(key, v); }
+    return v;
+  };
   const read = async (subject, path) => {
     const prefVer = subject === "ss-radiology" ? "v16" : defaultVer;
     const cacheKey = `${prefVer}:${subject}/${path}`;
@@ -133,7 +177,7 @@ export function bankFrom(r2, defaultVer = "v5") {
       }
       v = o ? JSON.parse(await (o.text ? o.text() : new Response(o.body).text())) : null;
     } catch (e) { v = null; }
-    if (v) { if (_cache.size > 400) _cache.clear(); _cache.set(cacheKey, v); }
+    if (v) { if (_cache.size > CACHE_MAX) _cache.clear(); _cache.set(cacheKey, v); }
     return v;
   };
   // The exam's prebuilt arena pool (tools/prep-arena-pool.mjs): questions from the overlays too, for subjects whose
@@ -144,12 +188,70 @@ export function bankFrom(r2, defaultVer = "v5") {
     if (_cache.has(ck)) return _cache.get(ck);
     let v = null;
     try { const o = r2 && (await r2.get(`prep-bank/arena/pool-${exam}.json`)); v = o ? JSON.parse(await (o.text ? o.text() : new Response(o.body).text())) : null; } catch (e) { v = null; }
-    if (v) { if (_cache.size > 400) _cache.clear(); _cache.set(ck, v); }
+    if (v) { if (_cache.size > CACHE_MAX) _cache.clear(); _cache.set(ck, v); }
     return v;
   };
-  return { index: (s) => read(s, "index.json"), module: (s, file) => (/^mcq\/[a-z0-9-]{2,80}\.json$/.test(file) ? read(s, file) : Promise.resolve(null)), pool };
+  // A QBank overlay file, the extra questions a module shows in the app (prep.js loadOverlay): prep-bank/overlay/<set>/<subject>/<module>.json.
+  const overlay = (set, sid, mid) => (OV_SET_RE.test(String(set)) && OV_SID_RE.test(String(sid)) && OV_MID_RE.test(String(mid)) ? readKey(`prep-bank/overlay/${set}/${sid}/${mid}.json`) : Promise.resolve(null));
+  /* The MaiK overlay manifest's counts ({ set: { subject: { module: n } } }), the waves published after the app's
+   * overlay-counts.json was built (prep.js loadMaikManifest): pointer overlay/maik/index.json (re-read every 5 minutes,
+   * its cache time) -> manifest-<hash>.json (immutable). {} when there is none. */
+  const maikCounts = async () => {
+    if (_maik && Date.now() - _maik.at < 300e3) return _maik.counts;
+    let counts = {};
+    try {
+      const o = r2 && (await r2.get("prep-bank/overlay/maik/index.json"));
+      const ptr = o ? JSON.parse(await (o.text ? o.text() : new Response(o.body).text())) : null;
+      if (ptr && /^manifest-[0-9a-f]{8,16}\.json$/.test(String(ptr.manifest || ""))) {
+        const m = await readKey("prep-bank/overlay/maik/" + ptr.manifest);
+        if (m && m.counts && typeof m.counts === "object") counts = m.counts;
+      } else if (ptr && ptr.counts && typeof ptr.counts === "object") counts = ptr.counts;
+    } catch (e) { counts = (_maik && _maik.counts) || {}; }
+    _maik = { at: Date.now(), counts };
+    return counts;
+  };
+  return { index: (s) => read(s, "index.json"), module: (s, file) => (/^mcq\/[a-z0-9-]{2,80}\.json$/.test(file) ? read(s, file) : Promise.resolve(null)), pool, overlay, maikCounts };
 }
-const usable = (it) => !!it && !(it.flags && it.flags.length) && Array.isArray(it.o) && it.o.length === 4 && Number.isInteger(it.a) && it.a >= 0 && it.a < 4 && typeof it.id === "string";
+// Module files can be large (a few hundred KB with explanations); a Durable Object keeps this cache for hours, so it stays small.
+const CACHE_MAX = 240;
+let _maik = null;
+const OV_SET_RE = /^[a-z0-9]{2,24}$/, OV_SID_RE = /^[a-z0-9-]{2,60}$/, OV_MID_RE = /^[a-z0-9-]{2,80}$/;
+
+/* ---------- the QBank (owner 2026-12-16: "Use qbank questions in 1vs1 battle") ----------
+ * A QBank module in the app is its bank file plus the overlay files the subject lists (prep.js loadModuleSingle:
+ * mergeOverlay, first id wins), with the owner's corrections on top (/api/prep/fix). qbankCounts merges the app's
+ * overlay-counts.json "sets" with the MaiK manifest counts the same way the app does (a manifest set replaces the
+ * file's copy of that set), so the battle reads exactly the files the QBank reads. */
+export function qbankCounts(base, extra) {
+  const out = {};
+  for (const src of [base, extra]) if (src && typeof src === "object") for (const set of Object.keys(src)) if (src[set] && typeof src[set] === "object") out[set] = src[set];
+  return out;
+}
+// ovSetsFor(ovc, sid, mid) -> [[set, n]] of the overlay sets that add questions to this module, in a stable order.
+export function ovSetsFor(ovc, sid, mid) {
+  const out = [];
+  for (const set of Object.keys(ovc || {}).sort()) { const n = Number(ovc[set] && ovc[set][sid] && ovc[set][sid][mid]) || 0; if (n > 0) out.push([set, n]); }
+  return out;
+}
+/* A correction from the Review Desk, on a copy (cached files are shared). Same rules as applyQuestionFix in
+ * functions/_prepfix.js and applyFix in prep.js (kept in step by test/prep-arena-qbank.test.mjs). */
+export function withFix(it, fx) {
+  if (!it || !fx) return it;
+  const c = { ...it };
+  if (fx.q != null) c.q = fx.q;
+  if (fx.o) { c.o = fx.o.slice(); c.a = fx.a; c.r = null; c.x = null; }
+  else if (fx.a != null) { c.a = fx.a; c.r = null; c.x = null; }
+  if (fx.exp != null) { c.exp = fx.exp; c.r = null; c.x = null; }
+  if (fx.kp != null) c.kp = fx.kp;
+  if (fx.img) { c.img = fx.img.slice(); c.imgPlace = fx.imgPlace === "exp" ? "exp" : "stem"; }
+  c._fx = fx.ts || 1;
+  return c;
+}
+// A battle shows the stem and options only, so a question that carries a picture (stem or explanation) is left out.
+const textOnly = (it) => !ASSESS.hasImage(it) && !(it.x && it.x.img);
+// needsImage: a stem pointing at a picture the item does not carry can never be answered (owner 2026-11-19); the app
+// flags these img-missing on load, but bank and pool items reach the server unflagged.
+const usable = (it) => !!it && !(it.flags && it.flags.length) && Array.isArray(it.o) && it.o.length === 4 && Number.isInteger(it.a) && it.a >= 0 && it.a < 4 && typeof it.id === "string" && !ASSESS.needsImage(it);
 // prep.js poolFor: flagged items out; for USMLE, vignettes when a module has at least 5.
 function poolFor(items, exam) {
   const ok = (items || []).filter(usable);
@@ -208,18 +310,53 @@ function diverseOrder(items, rnd) {
   return out;
 }
 
+/* expOf(it) -> the item's stored explanation, trimmed for a battle room ({ exp, x, r, kp }, only the fields it has), or
+ * undefined. Sent only in the round's "r" message (after the round closes), so Revenge shows it under the answer
+ * instead of "No explanation is stored". Capped so a room's storage stays small (7 items). */
+const cut = (v, n) => String(v == null ? "" : v).slice(0, n);
+export function expOf(it) {
+  if (!it) return undefined;
+  const e = {};
+  if (it.exp && String(it.exp).trim()) e.exp = cut(it.exp, 4000);
+  if (it.x && typeof it.x === "object" && typeof it.x.key === "string" && it.x.key.trim()) {
+    const x = { key: cut(it.x.key, 1500) };
+    if (it.x.notes) x.notes = cut(it.x.notes, 4000);
+    if (it.x.pearl) x.pearl = cut(it.x.pearl, 600);
+    if (it.x.others && typeof it.x.others === "object") { x.others = {}; for (const k of Object.keys(it.x.others).slice(0, 6)) x.others[k] = cut(it.x.others[k], 800); }
+    e.x = x;
+  }
+  if (Array.isArray(it.r) && it.r.length === (it.o || []).length) e.r = it.r.map((v) => cut(v, 800));
+  if (it.kp && String(it.kp).trim()) e.kp = cut(it.kp, 600);
+  return Object.keys(e).length ? e : undefined;
+}
+
 /* drawItems(bank, exam, n, seed) -> [{id, q, o, a, s, m}], at most n, deterministic for a seed and bank version.
  * Spread like MOCKS: every subject with questions gets one (subjects in seeded order, so a short draw does not always
  * favour the same subjects), the rest in proportion to question counts; inside a subject, up to half as many modules
  * as slots, items round-robin across them, each module pool concept-ordered and the final set interleaved so Arena
- * sets cover the topic map. Flagged (disputed key) items never appear. */
-export async function drawItems(bank, exam, n, seed) {
+ * sets cover the topic map. Flagged (disputed key) items never appear.
+ * opts { qbank: true, ovc, fixes }: draw from the QBank as the app shows it (Arena battles, owner 2026-12-16): modules
+ * count and read their overlay files too (ovc from qbankCounts), fixes(moduleId) -> { q: { itemId: fix } } applies the
+ * owner's corrections, and questions that carry a picture stay out. Without opts the draw is the bank files alone
+ * (daily sprints and grand tests, unchanged). */
+export async function drawItems(bank, exam, n, seed, opts) {
+  const qb = !!(opts && opts.qbank), ovc = (qb && opts.ovc) || {}, fixes = (qb && opts.fixes) || null;
   const rnd = mulberry32(seedFrom(String(seed)));
   const subs = [];
   for (const s of SUBJECTS[exam] || []) {
     const ix = await bank.index(s);
-    const mods = ((ix && ix.topics) || []).filter((t) => countFor(t, exam) > 0 && t.file);
-    const total = mods.reduce((a, t) => a + countFor(t, exam), 0);
+    let mods;
+    if (!qb) mods = ((ix && ix.topics) || []).filter((t) => countFor(t, exam) > 0 && t.file).map((t) => ({ id: t.id, file: t.file, ov: [], n: countFor(t, exam) }));
+    else {
+      // QBank: every module row the subject shows, counted as the app counts it (bank questions plus overlay questions).
+      mods = [];
+      for (const t of (ix && ix.topics) || []) {
+        if (!t || !OV_MID_RE.test(String(t.id || ""))) continue;
+        const bn = t.file ? countFor(t, exam) : 0, ov = ovSetsFor(ovc, s, t.id), on = ov.reduce((a, x) => a + x[1], 0);
+        if (bn + on > 0) mods.push({ id: t.id, file: bn > 0 ? t.file : null, ov: ov.map((x) => x[0]), n: bn + on });
+      }
+    }
+    const total = mods.reduce((a, t) => a + t.n, 0);
     if (total) subs.push({ s, mods, total });
   }
   shuffle(subs, rnd);
@@ -234,24 +371,40 @@ export async function drawItems(bank, exam, n, seed) {
     if (!x.k) continue;
     const mods = shuffle(x.mods.slice(), rnd).slice(0, Math.max(1, Math.ceil(x.k / 2)));
     const pools = [];
-    for (const t of mods) { const f = await bank.module(x.s, t.file); const p = diverseOrder(poolFor(f && f.items, exam), rnd); if (p.length) pools.push({ m: t.id, p }); }
+    for (const t of mods) { const p = diverseOrder(await moduleItems(bank, x.s, t, exam, qb, fixes), rnd); if (p.length) pools.push({ m: t.id, p }); }
     for (let got = 0, j = 0, dry = 0; got < x.k && pools.length && dry < pools.length; j = (j + 1) % pools.length) {
       const pl = pools[j], it = pl.p.shift();
       if (!it) { dry++; continue; }
       dry = 0;
       if (seen.has(it.id)) continue;
       seen.add(it.id); got++;
-      out.push({ id: it.id, q: String(it.q || ""), o: it.o.map(String), a: it.a, s: x.s, m: pl.m });
+      out.push({ id: it.id, q: String(it.q || ""), o: it.o.map(String), a: it.a, s: x.s, m: pl.m, e: expOf(it) });
     }
   }
   return diverseOrder(out, rnd);
+}
+
+/* moduleItems -> the module's usable questions. Bank draw: its bank file. QBank draw: the bank file and its overlay files
+ * merged like the app (first id wins), the owner's corrections applied, text-only questions kept. */
+async function moduleItems(bank, sid, t, exam, qb, fixes) {
+  if (!qb) { const f = await bank.module(sid, t.file); return poolFor(f && f.items, exam); }
+  const lists = [];
+  if (t.file) { const f = await bank.module(sid, t.file); lists.push((f && f.items) || []); }
+  for (const set of t.ov) { const f = bank.overlay ? await bank.overlay(set, sid, t.id) : null; lists.push((f && f.items) || []); }
+  const seen = new Set();
+  let items = [];
+  for (const l of lists) for (const it of l) if (it && typeof it.id === "string" && !seen.has(it.id)) { seen.add(it.id); items.push(it); }
+  let fx = null;
+  if (fixes) { try { fx = await fixes(t.id); } catch (e) { fx = null; } }
+  if (fx && fx.q) items = items.map((it) => (fx.q[it.id] ? withFix(it, fx.q[it.id]) : it));
+  return poolFor(items, exam).filter(textOnly);
 }
 
 /* drawFromPool(bank, exam, n, seed) -> n questions from the exam's prebuilt pool, spread across its subjects, in a
  * seeded order; [] when there is no pool or it holds fewer than n usable questions. Items are { id, q, o, a, s, m }. */
 export async function drawFromPool(bank, exam, n, seed) {
   const pool = bank && bank.pool ? await bank.pool(exam) : null;
-  const items = pool && Array.isArray(pool.items) ? pool.items.filter((it) => it && it.q && Array.isArray(it.o) && it.o.length === 4 && Number.isInteger(it.a) && it.a >= 0 && it.a < 4) : [];
+  const items = pool && Array.isArray(pool.items) ? pool.items.filter((it) => it && it.q && Array.isArray(it.o) && it.o.length === 4 && Number.isInteger(it.a) && it.a >= 0 && it.a < 4 && !ASSESS.needsImage(it)) : [];
   if (items.length < n) return [];
   const rnd = mulberry32(seedFrom("pool:" + String(seed)));
   const bySubject = new Map();
@@ -261,7 +414,7 @@ export async function drawFromPool(bank, exam, n, seed) {
   const out = [], seen = new Set();
   for (let round = 0; out.length < n && round < n * 4; round++) {
     const k = subjects[round % subjects.length], q = bySubject.get(k);
-    while (q.length) { const it = q.shift(); if (!seen.has(it.id)) { seen.add(it.id); out.push({ id: it.id, q: String(it.q), o: it.o.map(String), a: it.a, s: it.s, m: it.m }); break; } }
+    while (q.length) { const it = q.shift(); if (!seen.has(it.id)) { seen.add(it.id); out.push({ id: it.id, q: String(it.q), o: it.o.map(String), a: it.a, s: it.s, m: it.m, e: expOf(it) }); break; } }
     if (subjects.every((x) => !bySubject.get(x).length)) break;
   }
   return out.length >= n ? out.slice(0, n) : [];

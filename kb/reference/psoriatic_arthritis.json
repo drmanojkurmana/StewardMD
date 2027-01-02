@@ -1,6 +1,7 @@
 {
   "id": "psoriatic_arthritis",
   "name": "Psoriatic arthritis",
+  "hyTerms": ["seronegative spondyloarthropathy","TNF","IL-23/IL-17","Enthesitis","HLA-B27","asymmetric oligoarthritis","arthritis mutilans","sausage digit","dactylitis","pitting","onycholysis","rheumatoid factor","anti-CCP antibodies","pencil-in-cup","new bone formation","uveitis","inflammatory bowel disease","NSAIDs","methotrexate","leflunomide","sulfasalazine","JAK inhibitors","apremilast","treat-to-target","minimal disease activity"],
   "aliases": [
     "PsA",
     "arthritis psoriatica",
@@ -57,13 +58,15 @@
     ],
     "references": [
       "Harrison's Principles of Internal Medicine, 22e",
-      "ACR/EULAR guidelines"
+      "ACR/EULAR guidelines",
+      "Gossec L et al: EULAR recommendations for the management of psoriatic arthritis with pharmacological therapies: 2023 update. Ann Rheum Dis 83:706, 2024",
+      "FDA approval of bimekizumab for psoriatic arthritis and axial spondyloarthritis, September 2024"
     ],
     "crossLinks": [],
     "management": [
       "NSAIDs and local corticosteroid injections for symptom relief in mild peripheral or entheseal disease",
       "Conventional synthetic DMARDs such as methotrexate, leflunomide or sulfasalazine for persistent peripheral arthritis",
-      "Biologic therapy targeting tumour necrosis factor, interleukin-17 or interleukin-23, or targeted synthetic agents such as JAK inhibitors or apremilast, for inadequate response or predominant axial and entheseal disease",
+      "Biologic therapy targeting tumour necrosis factor, interleukin-17 (including bimekizumab, which blocks IL-17A and IL-17F, FDA September 2024) or interleukin-23, or targeted synthetic agents such as JAK inhibitors or apremilast, for inadequate response or predominant axial and entheseal disease",
       "Adopt a treat-to-target approach aiming for minimal disease activity, with regular assessment of joints, entheses, dactylitis and skin",
       "Physiotherapy, occupational therapy and exercise to preserve joint function, with orthopaedic referral for arthritis mutilans",
       "Coordinate skin and joint care with dermatology and manage cardiovascular and metabolic comorbidity",
@@ -108,6 +111,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of psoriatic arthritis."
+    },
+    {
+      "id": "psoriatic_arthritis-psoriatic-arthritis-psa-total-management-eular-2023-grappa-2021-acr-npf",
+      "title": "Psoriatic Arthritis (PsA) Total Management (EULAR 2023 / GRAPPA 2021 / ACR-NPF)",
+      "page": "/kb/pathways/psoriatic-arthritis-psa-total-management-eular-2023-grappa-2021-acr-npf.html"
     }
   ],
   "tables": [
@@ -155,11 +163,6 @@
       "id": "c1",
       "label": "Harrison's Principles of Internal Medicine / ACR-EULAR",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 315-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [

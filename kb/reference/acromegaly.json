@@ -1,6 +1,7 @@
 {
   "id": "acromegaly",
   "name": "Acromegaly",
+  "hyTerms": ["somatotroph pituitary adenoma","growth hormone","ectopic GH","GHRH","insulin-like growth factor 1","IGF-1","gigantism","optic chiasm","frontal bossing","prognathism","interdental spacing","carpal tunnel syndrome","obstructive sleep apnoea","colonic polyps","oral glucose load","pituitary MRI","Transsphenoidal surgical resection","pituitary apoplexy","acromegalic cardiomyopathy","Oral glucose tolerance test","somatostatin analogues","octreotide","lanreotide","pasireotide","pegvisomant","cabergoline","Pituitary radiotherapy","Pachydermoperiostosis"],
   "aliases": [
     "growth hormone excess",
     "GH excess",
@@ -56,15 +57,16 @@
     ],
     "references": [
       "Harrison's Principles of Internal Medicine, 22e",
-      "Endocrine Society guidelines"
+      "Endocrine Society guidelines",
+      "FDA approval of paltusotine (Palsonify), once-daily oral treatment for adults with acromegaly after inadequate response to surgery or when surgery is not an option, Sep 2025"
     ],
     "crossLinks": [],
     "management": [
       "Transsphenoidal surgical resection of the somatotroph adenoma as first-line treatment",
-      "Medical therapy for residual or unresectable disease — somatostatin analogues (octreotide, lanreotide, pasireotide), the growth hormone receptor antagonist pegvisomant, and dopamine agonists such as cabergoline",
+      "Medical therapy for residual or unresectable disease: somatostatin analogues (octreotide, lanreotide, pasireotide, or oral options such as octreotide capsules and the once-daily paltusotine, FDA Sep 2025), the growth hormone receptor antagonist pegvisomant, and dopamine agonists such as cabergoline",
       "Pituitary radiotherapy for disease persisting after surgery and medical therapy",
       "Biochemical monitoring with IGF-1 and glucose-suppressed growth hormone, plus pituitary MRI and formal visual-field assessment",
-      "Manage systemic complications — hypertension, glucose intolerance, obstructive sleep apnoea and cardiomyopathy — and undertake colonoscopic surveillance",
+      "Manage systemic complications, hypertension, glucose intolerance, obstructive sleep apnoea and cardiomyopathy, and undertake colonoscopic surveillance",
       "Replace deficient anterior pituitary hormones where hypopituitarism develops"
     ]
   },
@@ -106,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of acromegaly."
+    },
+    {
+      "id": "acromegaly-acromegaly-total-management-acromegaly-consensus-2024-pituitary-society-endocrine-society",
+      "title": "Acromegaly Total Management (Acromegaly Consensus 2024 / Pituitary Society / Endocrine Society)",
+      "page": "/kb/pathways/acromegaly-total-management-acromegaly-consensus-2024-pituitary-society-endocrine-society.html"
     }
   ],
   "tables": [
@@ -474,6 +481,35 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "acromegaly-fig1",
+      "type": "image",
+      "title": "Acromegaly Clinical Features",
+      "src": "v1/kb/media/acromegaly-fig1.webp",
+      "alt": "Medical illustration of acromegaly demonstrating a pituitary adenoma in sagittal brain view, accompanied by facial features of frontal bossing, mandibular prognathism, and an enlarged spade-like hand.",
+      "caption": "Diagram showing pituitary adenoma, frontal bossing, mandibular prognathism, and spade-like hand. Illustration: StewardMD original.",
+      "ar": 1.3333
+    },
+    {
+      "id": "acromegaly-fig2",
+      "type": "image",
+      "title": "Acromegaly GH IGF-1 Axis",
+      "src": "v1/kb/media/acromegaly-fig2.webp",
+      "alt": "Sagittal brain showing pituitary macroadenoma compressing optic chiasm, GH IGF-1 axis diagram, liver, coarse facies, spade hands, visceromegaly, drug sites.",
+      "caption": "Pituitary macroadenoma compressing optic chiasm, GH hypersecretion, systemic clinical features. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "acromegaly-fig3",
+      "type": "image",
+      "title": "Pituitary Macroadenoma MRI",
+      "src": "v1/kb/media/acromegaly-fig3.webp",
+      "alt": "Coronal and sagittal contrast MRI showing large pituitary macroadenoma compressing optic chiasm with suprasellar extension",
+      "caption": "Contrast MRI showing pituitary macroadenoma compressing optic chiasm. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

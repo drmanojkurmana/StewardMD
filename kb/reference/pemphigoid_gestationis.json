@@ -1,6 +1,7 @@
 {
   "id": "pemphigoid_gestationis",
   "name": "Pemphigoid gestationis",
+  "hyTerms": ["BP180 (collagen XVII)","hemidesmosome","dermo-epidermal junction","placental/amniotic basement-membrane antigens","tense subepidermal blisters","Because IgG crosses the placenta","peripartum flares","oestrogen exposure","second or third trimester","intensely pruritic urticarial plaques","around the umbilicus","tense blisters","linear C3 (with or without IgG)","basement membrane zone","Transplacental antibody transfer","self-limiting","prematurity and small-for-gestational-age infants","Severe flare at delivery","combined oral contraceptive pill","Fetal growth restriction","placental insufficiency","Neonatal blistering","Polymorphic eruption of pregnancy (PUPPP)","herpes gestationis","Perilesional biopsy for direct immunofluorescence","subepidermal blister with eosinophils","ELISA for anti-BP180 antibodies","Bullous pemphigoid","prednisolone","azathioprine or ciclosporin","intravenous immunoglobulin","rituximab","Avoid oestrogen-containing contraception"],
   "aliases": [
     "herpes gestationis",
     "gestational pemphigoid",
@@ -107,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of pemphigoid gestationis."
+    },
+    {
+      "id": "pemphigoid_gestationis-polymorphic-eruption-of-pregnancy-pep-puppp-pemphigoid-gestationis-pg-total-management-aad-bad-rcog-iadvl",
+      "title": "Polymorphic Eruption of Pregnancy (PEP/PUPPP) & Pemphigoid Gestationis (PG) Total Management (AAD / BAD / RCOG / IADVL)",
+      "page": "/kb/pathways/polymorphic-eruption-of-pregnancy-pep-puppp-pemphigoid-gestationis-pg-total-management-aad-bad-rcog-iadvl.html"
     }
   ],
   "tables": [
@@ -154,11 +160,6 @@
       "id": "c1",
       "label": "Rook's Textbook of Dermatology / Fitzpatrick's Dermatology",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 54-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -597,6 +598,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "pemphigoid-gestationis-fig1",
+      "type": "image",
+      "title": "Pemphigoid gestationis clinical immunopathology",
+      "src": "v1/kb/media/pemphigoid-gestationis-fig1.webp",
+      "alt": "Depiction of periumbilical tense blisters and urticarial plaques on a gravid abdomen, with skin histology of subepidermal blistering and linear immunofluorescence.",
+      "caption": "Illustration showing periumbilical bullae, subepidermal blister with eosinophils, and basement membrane C3. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

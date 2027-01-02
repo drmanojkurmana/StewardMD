@@ -1,0 +1,239 @@
+{
+  "id": "mesial_temporal_lobe_epilepsy",
+  "name": "Temporal lobe epilepsy (mesial temporal sclerosis)",
+  "hyTerms": [
+    "Seizure description",
+    "EEG",
+    "MRI with epilepsy protocol",
+    "PET and video EEG",
+    "Memory testing",
+    "Functional (psychogenic) seizures",
+    "Panic attack",
+    "Absence seizures",
+    "Syncope",
+    "Autoimmune encephalitis",
+    "Antiseizure medicine",
+    "Refer to an epilepsy centre",
+    "Temporal lobe surgery",
+    "Laser, radiosurgery or stimulation"
+  ],
+  "aliases": [
+    "temporal lobe epilepsy",
+    "mesial temporal lobe epilepsy",
+    "hippocampal sclerosis epilepsy",
+    "MTLE"
+  ],
+  "class": "non_infective",
+  "system": "Neurology",
+  "specialty": "Neurology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Villamizar-Torres D et al. Mesial temporal sclerosis and epilepsy: a narrative review. Acta Epileptologica, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Focal epilepsy from the inner temporal lobe, often with a scarred hippocampus, that frequently resists drugs",
+      "A rising feeling in the stomach, fear or deja vu comes first, then staring, lip smacking and fumbling for 1 to 2 minutes",
+      "Confusion follows the seizure",
+      "A long febrile seizure, brain infection, head injury or birth injury in early life is a common background",
+      "Surgery stops seizures in well over half of chosen patients, so refer early"
+    ],
+    "pathophysiology": "Early injury kills hippocampal nerve cells. New abnormal connections then form circuits that keep firing and cause further damage.",
+    "additionalDifferentials": [
+      "Functional (psychogenic) seizures: EEG normal during the event",
+      "Panic attack",
+      "Absence seizures",
+      "Syncope",
+      "Autoimmune encephalitis: A possible cause"
+    ],
+    "additionalInvestigations": [
+      "Seizure description: Aura, staring, automatic movements, then confusion",
+      "EEG: Sharp waves over the front temporal region",
+      "MRI with epilepsy protocol: Small bright hippocampus; normal in 15 to 30 percent",
+      "PET and video EEG: Before surgery",
+      "Memory testing: Before surgery"
+    ],
+    "redFlags": [
+      "Seizure over 5 minutes or repeated without recovery",
+      "Seizures that go on in spite of treatment",
+      "New memory trouble after surgery"
+    ],
+    "prognosis": "Many have drug-resistant seizures. In trials, 58 to 72 percent were seizure free after surgery against 8 to 23 percent on medicine alone.",
+    "pitfalls": [
+      "Late diagnosis and referral",
+      "Reading a routine MRI as normal without an epilepsy protocol"
+    ],
+    "management": [
+      "Antiseizure medicine: First step; choose for focal seizures",
+      "Refer to an epilepsy centre: When seizures go on in spite of medicine",
+      "Temporal lobe surgery: Best chance of control in suitable patients; can affect verbal memory and field of vision",
+      "Laser, radiosurgery or stimulation: Options when surgery is not suitable",
+      "Explain surgery risks: Memory and visual field"
+    ],
+    "references": [
+      "Villamizar-Torres D et al. Mesial temporal sclerosis and epilepsy: a narrative review. Acta Epileptologica, 2024. https://aepi.biomedcentral.com/articles/10.1186/s42494-024-00172-5"
+    ],
+    "crossLinks": [
+      "seizure_epilepsy",
+      "functional_seizures"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Villamizar-Torres D et al. Mesial temporal sclerosis and epilepsy: a narrative review. Acta Epileptologica, 2024",
+      "kind": "web",
+      "url": "https://aepi.biomedcentral.com/articles/10.1186/s42494-024-00172-5"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "mesial_temporal_lobe_epilepsy-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Seizure description",
+          "cells": [
+            {
+              "text": "Aura, staring, automatic movements, then confusion"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "EEG",
+          "cells": [
+            {
+              "text": "Sharp waves over the front temporal region"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MRI with epilepsy protocol",
+          "cells": [
+            {
+              "text": "Small bright hippocampus; normal in 15 to 30 percent"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "PET and video EEG",
+          "cells": [
+            {
+              "text": "Before surgery"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Memory testing",
+          "cells": [
+            {
+              "text": "Before surgery"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "mesial_temporal_lobe_epilepsy-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Functional (psychogenic) seizures",
+          "cells": [
+            {
+              "text": "EEG normal during the event"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Autoimmune encephalitis",
+          "cells": [
+            {
+              "text": "A possible cause"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "mesial_temporal_lobe_epilepsy-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Antiseizure medicine",
+          "cells": [
+            {
+              "text": "First step; choose for focal seizures"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Refer to an epilepsy centre",
+          "cells": [
+            {
+              "text": "When seizures go on in spite of medicine"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Temporal lobe surgery",
+          "cells": [
+            {
+              "text": "Best chance of control in suitable patients; can affect verbal memory and field of vision"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Laser, radiosurgery or stimulation",
+          "cells": [
+            {
+              "text": "Options when surgery is not suitable"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Explain surgery risks",
+          "cells": [
+            {
+              "text": "Memory and visual field"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 {
   "id": "mumps",
   "name": "Mumps",
+  "hyTerms": ["mumps virus","single-stranded negative-sense enveloped RNA paramyxovirus","only known natural reservoir","respiratory droplets or saliva","Incubation averages 16-18 days","after onset of parotitis","5 days after onset","viremia lasting ~3-5 days","para- or postinfectious demyelinating process","unilateral involvement","one-third of cases","angle of the mandible","low-grade fever, malaise, myalgia","Buccal swabs are the best specimens","massaged for 30 s","Orchitis","Aseptic meningitis","Encephalitis","Sensorineural hearing loss","Oophoritis","Pancreatitis","Supraglottic edema","Guillain-Barre syndrome","RT-PCR","Mumps-specific IgM","fourfold rise","lipase is needed to distinguish","MMR vaccine","droplet precautions","CSF pleocytosis"],
   "system": "Infectious Diseases",
   "class": "infective",
   "chapter": 213,
@@ -102,7 +103,7 @@
       "Mumps reinfection and recurrent infection can occur and may be more common than previously thought (p.1648).",
       "MMR vaccine has NOT been shown to prevent illness or alter severity in persons already infected and is NOT recommended as postexposure prophylaxis; mumps immune globulin is also NOT recommended for postexposure prophylaxis or treatment (p.1649)."
     ],
-    "severityClassification": "No formal severity classification in the source. Spectrum ranges from asymptomatic infection (~20% of unvaccinated) through classic self-limited parotitis to complicated disease (orchitis, oophoritis, pancreatitis, hearing loss, aseptic meningitis, encephalitis); subclinical CNS involvement (CSF pleocytosis) occurs in up to 55% of patients.",
+    "severityClassification": "No formal severity classification in the reference. Spectrum ranges from asymptomatic infection (~20% of unvaccinated) through classic self-limited parotitis to complicated disease (orchitis, oophoritis, pancreatitis, hearing loss, aseptic meningitis, encephalitis); subclinical CNS involvement (CSF pleocytosis) occurs in up to 55% of patients.",
     "references": [
       "Harrison 22e p.1646-1649"
     ],
@@ -147,6 +148,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of mumps."
+    },
+    {
+      "id": "mumps-mumps-parotitis-complications-total-management-cdc-who-iap-india",
+      "title": "Mumps (Parotitis & Complications) Total Management (CDC / WHO / IAP India)",
+      "page": "/kb/pathways/mumps-parotitis-complications-total-management-cdc-who-iap-india.html"
     }
   ],
   "tables": [
@@ -639,11 +645,20 @@
     {
       "id": "mumps-fig1",
       "type": "image",
-      "title": "Mumps Parotitis",
+      "title": "Child with parotitis",
       "src": "v1/kb/media/mumps-fig1.webp",
-      "alt": "A clinical illustration of a person with mumps, showing characteristic bilateral swelling of the parotid glands, obliterating the space between the earlobe and angle of the mandible.",
-      "caption": "Characteristic bilateral parotid gland swelling in mumps. Image: Photo Credit: Content Providers: CDC/NIP/Barbara Rice, CC0/PD, Wikimedia Commons.",
+      "alt": "Clinical photograph of a child's right side of the face and neck, showing significant, firm-appearing swelling of the right parotid gland, consistent with parotitis.",
+      "caption": "Clinical photograph of child with unilateral parotid gland swelling. Image: Photo Credit: Content Providers: CDC/NIP/Barbara Rice, CC0/PD, Wikimedia Commons.",
       "ar": 0.9958
+    },
+    {
+      "id": "mumps-fig2",
+      "type": "image",
+      "title": "Mumps Parotitis Ultrasound",
+      "src": "v1/kb/media/mumps-fig2.webp",
+      "alt": "Parotid ultrasound shows diffusely enlarged hypoechoic heterogeneous gland with marked hypervascularity on color Doppler panel.",
+      "caption": "Ultrasound shows enlarged heterogeneous hypervascular parotid gland. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

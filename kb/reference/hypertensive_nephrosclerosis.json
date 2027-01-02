@@ -1,0 +1,249 @@
+{
+  "id": "hypertensive_nephrosclerosis",
+  "name": "Hypertensive nephrosclerosis",
+  "hyTerms": [
+    "Creatinine, eGFR and electrolytes",
+    "Urinalysis and protein",
+    "Renal ultrasound",
+    "Fundus and ECG or echocardiogram",
+    "Kidney biopsy",
+    "Diabetic kidney disease",
+    "Glomerulonephritis",
+    "Renal artery stenosis",
+    "Primary kidney disease causing the hypertension",
+    "Blood pressure control",
+    "ACE inhibitor or ARB",
+    "Calcium channel blocker or thiazide",
+    "Lifestyle",
+    "Kidney disease care"
+  ],
+  "aliases": [
+    "hypertensive nephropathy",
+    "hypertensive kidney disease",
+    "benign nephrosclerosis",
+    "hypertensive arteriolar nephrosclerosis"
+  ],
+  "class": "non_infective",
+  "system": "Nephrology",
+  "specialty": "Nephrology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Zhang Z. Hypertensive arteriolar nephrosclerosis. MSD Manual Professional, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Slow kidney damage from years of poorly controlled high blood pressure",
+      "High blood pressure comes first, and kidney disease follows",
+      "Urine has few cells, with protein usually under 1 g a day but now and then much higher",
+      "Only a small share reach kidney failure, but it is a common diagnosis in those who do",
+      "Look for other organ damage in the eye and heart to support it"
+    ],
+    "pathophysiology": "Long-standing pressure thickens and scars small kidney arteries, so filters and tubules slowly die.",
+    "additionalDifferentials": [
+      "Diabetic kidney disease: May coexist",
+      "Glomerulonephritis: Blood cells or casts in urine",
+      "Renal artery stenosis",
+      "Primary kidney disease causing the hypertension: Protein came before high pressure"
+    ],
+    "additionalInvestigations": [
+      "Creatinine, eGFR and electrolytes: Slow decline",
+      "Urinalysis and protein: Few cells; low protein",
+      "Renal ultrasound: Kidneys may be small; excludes other causes",
+      "Fundus and ECG or echocardiogram: Retinal change and thick left ventricle support it",
+      "Kidney biopsy: Only if the picture does not fit"
+    ],
+    "redFlags": [
+      "Fast fall in kidney function",
+      "Blood or cell casts in urine",
+      "Signs of a hypertensive emergency"
+    ],
+    "prognosis": "Depends on blood pressure control and how much kidney function is left.",
+    "pitfalls": [
+      "Accepting the label when the kidney disease came before the high blood pressure",
+      "Leaving pressure above target"
+    ],
+    "management": [
+      "Blood pressure control: About 120 to 130 systolic and below 80 diastolic for most",
+      "ACE inhibitor or ARB: Preferred if protein is present",
+      "Calcium channel blocker or thiazide: Also first line; most need more than one drug",
+      "Lifestyle: Less salt, weight loss and exercise",
+      "Kidney disease care: Follow-up and planning as function falls"
+    ],
+    "references": [
+      "Zhang Z. Hypertensive arteriolar nephrosclerosis. MSD Manual Professional, 2025. https://www.msdmanuals.com/professional/nephrology/renovascular-disorders/hypertensive-arteriolar-nephrosclerosis"
+    ],
+    "crossLinks": [
+      "ckd",
+      "primary_hypertension",
+      "hypertensive_heart_disease",
+      "hypertensive_encephalopathy"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Zhang Z. Hypertensive arteriolar nephrosclerosis. MSD Manual Professional, 2025",
+      "kind": "web",
+      "url": "https://www.msdmanuals.com/professional/nephrology/renovascular-disorders/hypertensive-arteriolar-nephrosclerosis"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "hypertensive_nephrosclerosis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Creatinine, eGFR and electrolytes",
+          "cells": [
+            {
+              "text": "Slow decline"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Urinalysis and protein",
+          "cells": [
+            {
+              "text": "Few cells; low protein"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Renal ultrasound",
+          "cells": [
+            {
+              "text": "Kidneys may be small; excludes other causes"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Fundus and ECG or echocardiogram",
+          "cells": [
+            {
+              "text": "Retinal change and thick left ventricle support it"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Kidney biopsy",
+          "cells": [
+            {
+              "text": "Only if the picture does not fit"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "hypertensive_nephrosclerosis-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Diabetic kidney disease",
+          "cells": [
+            {
+              "text": "May coexist"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Glomerulonephritis",
+          "cells": [
+            {
+              "text": "Blood cells or casts in urine"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Primary kidney disease causing the hypertension",
+          "cells": [
+            {
+              "text": "Protein came before high pressure"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "hypertensive_nephrosclerosis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Blood pressure control",
+          "cells": [
+            {
+              "text": "About 120 to 130 systolic and below 80 diastolic for most"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "ACE inhibitor or ARB",
+          "cells": [
+            {
+              "text": "Preferred if protein is present"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Calcium channel blocker or thiazide",
+          "cells": [
+            {
+              "text": "Also first line; most need more than one drug"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Lifestyle",
+          "cells": [
+            {
+              "text": "Less salt, weight loss and exercise"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Kidney disease care",
+          "cells": [
+            {
+              "text": "Follow-up and planning as function falls"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

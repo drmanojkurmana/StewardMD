@@ -3,7 +3,7 @@
  "module": "wh-urogyn",
  "subject": "womens-health",
  "title": "Prolapse and incontinence: key principles for exams",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "Pelvic organ prolapse is descent of the pelvic organs into or through the vagina. It often presents as a vaginal bulge, dragging discomfort or difficulty emptying the bladder or bowel. Stage describes how far the organ descends. **Stress urinary incontinence** is leakage on coughing, sneezing or lifting, caused by urethral sphincter weakness rather than bladder overactivity. Always ask about both together, because each can hide the other.",
@@ -56,6 +56,17 @@
    }
   },
   {
+   "tx": "The paired scans show both kidneys swollen with dark dilated **pelves** and branching **calyces** full of held back urine. The diagrams link this to a fallen womb that kinks the tubes and blocks flow, with weak stream and raised **creatinine** as clues. It matters because lasting back pressure can scar the kidneys, so release comes before any routine pessary plan.",
+   "say": "Both kidney scans show dilated collecting spaces from urine held back by a severe prolapse that kinks the ureters. Weak stream with raised creatinine marks this as obstructive uropathy. The lesson is urgency, because ongoing back pressure harms filtration and needs prompt release before routine prolapse care.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/wh-urogyn-gen1.webp",
+    "alt": "Paired kidney scans show bilateral swelling linked to prolapse blockage and urgent release.",
+    "caption": "Prolapse with blocked kidneys shown as Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "A **pessary** is a removable device placed in the vagina to support prolapsed organs. It suits women who decline surgery, have high anaesthetic risk or want a device they can remove. Before surgery for anterior prolapse, reduce the prolapse and test for occult **stress incontinence**, because a cystocele can hide urethral sphincter weakness. Urodynamic studies with the prolapse reduced answer this.",
    "say": "A pessary is a removable device placed in the vagina to support prolapsed organs. It suits women who decline surgery, have high anaesthetic risk or want a device they can remove. Before surgery for anterior prolapse, reduce the prolapse and test for occult stress incontinence, because a cystocele can hide urethral sphincter weakness. Urodynamic studies with the prolapse reduced answer this.",
    "vis": {
@@ -93,6 +104,51 @@
    "tx": "Recurrent or failed continence surgery needs a clear plan. **Urodynamic studies** with pressure-flow measurement separate stress leakage from detrusor overactivity or obstruction. Raised creatinine with anaemia and a poor stream in a woman with advanced prolapse calls for renal imaging, such as ultrasound, before deciding on surgery. Ultrasound detects dilatation without iodinated contrast and is a sensible first step.",
    "say": "Recurrent or failed continence surgery needs a clear plan. Urodynamic studies with pressure-flow measurement separate stress leakage from detrusor overactivity or obstruction. Raised creatinine with anaemia and a poor stream in a woman with advanced prolapse calls for renal imaging, such as ultrasound, before deciding on surgery. Ultrasound detects dilatation without iodinated contrast and is a sensible first step.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Prolapse and incontinence should be asked about together because each can hide the other. Stress leakage on cough, sneeze, or lift comes from urethral sphincter weakness, not bladder overactivity. Stage 3 prolapse with a weak stream, raised creatinine, and bilateral hydronephrosis is obstructive uropathy and needs decompression before a pessary. A removable pessary suits women who decline an operation. Reduce anterior prolapse and test for hidden stress leakage before repair. Continuous watery loss with high vaginal fluid creatinine suggests a vesicovaginal fistula.",
+   "say": "High-yield for the exam: Prolapse and incontinence should be asked about together because each can hide the other. Stress leakage on cough, sneeze, or lift comes from urethral sphincter weakness, not bladder overactivity. Stage 3 prolapse with a weak stream, raised creatinine, and bilateral hydronephrosis is obstructive uropathy and needs decompression before a pessary. A removable pessary suits women who decline an operation. Reduce anterior prolapse and test for hidden stress leakage before repair. Continuous watery loss with high vaginal fluid creatinine suggests a vesicovaginal fistula.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Stress trigger",
+      "Leak on cough, sneeze, or lift"
+     ],
+     [
+      "Stress mechanism",
+      "Weak urethral sphincter"
+     ],
+     [
+      "Not overactivity",
+      "Stress leak is not detrusor spasm"
+     ],
+     [
+      "Obstructive stage",
+      "Stage 3 prolapse with hydronephrosis"
+     ],
+     [
+      "Decompress first",
+      "Release kidneys before a pessary"
+     ],
+     [
+      "Pessary use",
+      "For women declining surgery"
+     ],
+     [
+      "Hidden leak",
+      "Reduce prolapse, then retest stress"
+     ],
+     [
+      "Fistula hint",
+      "High creatinine in vaginal fluid"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [],

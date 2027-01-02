@@ -1,0 +1,210 @@
+{
+  "id": "diffuse_panbronchiolitis",
+  "name": "Diffuse panbronchiolitis",
+  "hyTerms": [
+    "High-resolution CT",
+    "Chest radiograph",
+    "Spirometry",
+    "Sputum culture",
+    "Lung biopsy",
+    "Bronchiectasis of another cause",
+    "Cystic fibrosis",
+    "Chronic bronchitis",
+    "Asthma",
+    "Infective bronchiolitis, including tuberculosis",
+    "Long-term low-dose macrolide",
+    "Review at weeks to months",
+    "Treat infections"
+  ],
+  "aliases": [
+    "DPB",
+    "panbronchiolitis"
+  ],
+  "class": "non_infective",
+  "system": "Respiratory",
+  "specialty": "Respiratory Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Diffuse panbronchiolitis: not just an Asian disease: Australian case series and review of the literature. Biomedical Imaging and Intervention Journal, 2009",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Chronic cough with plenty of sputum, breathlessness and long-standing sinusitis, usually from about age 40",
+      "First recognised in Japan, but reported on every continent",
+      "Two-thirds of patients are non-smokers",
+      "CT shows tiny centrilobular nodules and tree-in-bud pattern, mainly in the lower lungs",
+      "Long-term low-dose macrolide changes the course of the disease"
+    ],
+    "pathophysiology": "Chronic inflammation with lymphocytes, plasma cells and foamy macrophages fills the walls of the respiratory bronchioles and spares most alveoli. Inherited factors (HLA-Bw54 and HLA-A11) and the environment both seem to contribute. Bronchiectasis follows.",
+    "additionalDifferentials": [
+      "Bronchiectasis of another cause",
+      "Cystic fibrosis",
+      "Chronic bronchitis",
+      "Asthma: A frequent first label",
+      "Infective bronchiolitis, including tuberculosis"
+    ],
+    "additionalInvestigations": [
+      "High-resolution CT: Centrilobular nodules, tree-in-bud, air trapping and later dilated bronchi",
+      "Chest radiograph: Small nodules in the lower zones with overinflated lungs",
+      "Spirometry: Obstructive or mixed pattern; may be normal early",
+      "Sputum culture: Identifies infecting organisms",
+      "Lung biopsy: Typical bronchiolar lesion, but seldom needed when CT and macrolide response fit"
+    ],
+    "redFlags": [
+      "Falling oxygen levels",
+      "Signs of right heart strain",
+      "Coughing blood"
+    ],
+    "prognosis": "Without treatment it can progress to respiratory failure and cor pulmonale, with death within 5 years in up to 20 percent in the cited series. Early macrolide treatment usually brings marked improvement.",
+    "pitfalls": [
+      "Treating for asthma for years",
+      "Giving short antibiotic courses only",
+      "Believing it occurs only in East Asia"
+    ],
+    "management": [
+      "Long-term low-dose macrolide: Erythromycin is the best studied; works by reducing inflammation rather than killing bacteria",
+      "Review at weeks to months: Check symptoms, lung function and CT",
+      "Treat infections: Guided by sputum culture"
+    ],
+    "references": [
+      "Diffuse panbronchiolitis: not just an Asian disease: Australian case series and review of the literature. Biomedical Imaging and Intervention Journal, 2009. https://pmc.ncbi.nlm.nih.gov/articles/PMC3097723/"
+    ],
+    "crossLinks": [
+      "bronchiectasis",
+      "cystic_fibrosis",
+      "bronchiolitis_obliterans",
+      "chronic_rhinosinusitis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Diffuse panbronchiolitis: not just an Asian disease: Australian case series and review of the literature. Biomedical Imaging and Intervention Journal, 2009",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3097723/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "diffuse_panbronchiolitis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "High-resolution CT",
+          "cells": [
+            {
+              "text": "Centrilobular nodules, tree-in-bud, air trapping and later dilated bronchi"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Chest radiograph",
+          "cells": [
+            {
+              "text": "Small nodules in the lower zones with overinflated lungs"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Spirometry",
+          "cells": [
+            {
+              "text": "Obstructive or mixed pattern; may be normal early"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Sputum culture",
+          "cells": [
+            {
+              "text": "Identifies infecting organisms"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Lung biopsy",
+          "cells": [
+            {
+              "text": "Typical bronchiolar lesion, but seldom needed when CT and macrolide response fit"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "diffuse_panbronchiolitis-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Asthma",
+          "cells": [
+            {
+              "text": "A frequent first label"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "diffuse_panbronchiolitis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Long-term low-dose macrolide",
+          "cells": [
+            {
+              "text": "Erythromycin is the best studied; works by reducing inflammation rather than killing bacteria"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Review at weeks to months",
+          "cells": [
+            {
+              "text": "Check symptoms, lung function and CT"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat infections",
+          "cells": [
+            {
+              "text": "Guided by sputum culture"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

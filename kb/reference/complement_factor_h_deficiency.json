@@ -1,6 +1,7 @@
 {
   "id": "complement_factor_h_deficiency",
   "name": "Complement factor H deficiency",
+  "hyTerms": ["regulators-of-complement-activation gene cluster","alternative pathway amplification loop","short consensus repeats","factor I-mediated cleavage of C3b","alternative pathway C3 convertase (C3bBb)","membrane attack complex","atypical haemolytic uraemic syndrome","C3 glomerulopathy","low C3 with a normal C4","invasive meningococcal disease","CFHR1/CFHR3 deletion","dense deposit disease","C3 glomerulonephritis","glomerular basement membrane","Y402H","age-related macular degeneration","thrombotic microangiopathy","microangiopathic haemolytic anaemia","thrombocytopenia","Rapidly progressive glomerulonephritis","nephrotic-range proteinuria","CFH gene sequencing","Anti-factor H autoantibody","AP50","membrane cofactor protein/CD46","thrombomodulin","Shiga toxin-associated (typical) haemolytic uraemic syndrome","Thrombotic thrombocytopenic purpura","C5 inhibitor","eculizumab","ravulizumab","plasma exchange"],
   "aliases": [
     "CFH deficiency",
     "CFH-associated complement dysregulation",
@@ -62,7 +63,8 @@
     "references": [
       "Clinical immunology reference texts",
       "National complement deficiency and atypical haemolytic uraemic syndrome guidance",
-      "GeneReviews, University of Washington, Seattle"
+      "GeneReviews, University of Washington, Seattle",
+      "US FDA approvals for C3 glomerulopathy: iptacopan (March 2025) and pegcetacoplan (July 2025)"
     ],
     "crossLinks": [],
     "management": [
@@ -70,7 +72,7 @@
       "Treat atypical haemolytic uraemic syndrome with a terminal complement C5 inhibitor such as eculizumab or ravulizumab, supported by plasma exchange or infusion and renal replacement therapy as needed",
       "Cover meningococcal risk before and during C5-inhibitor therapy with vaccination and antibiotic prophylaxis",
       "Manage the antibody-mediated form with immunosuppression and plasma exchange to remove the anti-factor H autoantibody",
-      "Treat C3 glomerulopathy with complement-directed and immunosuppressive therapy alongside supportive management of proteinuria and renal function",
+      "Treat C3 glomerulopathy with complement-directed therapy (licensed options are iptacopan, FDA 2025 for adults, and pegcetacoplan, FDA 2025 from age 12) and immunosuppression alongside supportive management of proteinuria and renal function",
       "Plan renal transplantation, where kidney failure supervenes, with anti-complement prophylaxis given the high recurrence risk",
       "Provide genetic counselling and family screening, and manage through a nephrology and complement specialist multidisciplinary team"
     ]
@@ -160,11 +162,6 @@
       "id": "c1",
       "label": "Clinical immunology references",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 314-17",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [

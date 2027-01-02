@@ -1,6 +1,7 @@
 {
   "id": "follicular_bronchiolitis",
   "name": "Follicular bronchiolitis",
+  "hyTerms": ["bronchus-associated lymphoid tissue","BALT","germinal centres","lymphocytic interstitial pneumonia","LIP","rheumatoid arthritis","Sjögren syndrome","common variable immunodeficiency","paediatric HIV infection","centrilobular and peribronchial nodules","ground-glass opacity","mosaic attenuation","reduced gas transfer","B-cell clonality studies","marginal-zone (MALT) lymphoma","immunoglobulin replacement","Bronchoalveolar lavage","Diffuse panbronchiolitis","Hypersensitivity pneumonitis","bronchodilators","pulmonary rehabilitation"],
   "aliases": [
     "Hyperplasia of bronchus-associated lymphoid tissue",
     "BALT hyperplasia"
@@ -62,7 +63,7 @@
     ],
     "crossLinks": [],
     "management": [
-      "Treat the underlying associated disorder — immunoglobulin replacement for common variable immunodeficiency, antiretroviral therapy in HIV, and disease control of rheumatoid arthritis or Sjögren syndrome",
+      "Treat the underlying associated disorder: immunoglobulin replacement for common variable immunodeficiency, antiretroviral therapy in HIV, and disease control of rheumatoid arthritis or Sjögren syndrome",
       "Suppress the lymphoid proliferation with corticosteroids, adding a steroid-sparing immunosuppressant or an immunomodulatory macrolide in progressive or symptomatic disease",
       "Provide symptomatic airway therapy with bronchodilators for airflow obstruction and pulmonary rehabilitation",
       "Give infection prophylaxis and prompt antimicrobial treatment where an underlying immunodeficiency predisposes to recurrent infection",
@@ -467,6 +468,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "follicular-bronchiolitis-fig1",
+      "type": "image",
+      "title": "Follicular Bronchiolitis: Histology & CT",
+      "src": "v1/kb/media/follicular-bronchiolitis-fig1.webp",
+      "alt": "Microscopic image showing lymphoid follicles compressing an airway, alongside a CT scan displaying centrilobular nodules and ground-glass opacity in the lungs.",
+      "caption": "Histology shows reactive lymphoid follicles; HRCT reveals nodules, ground-glass, mosaic attenuation. Illustration: StewardMD original.",
+      "ar": 1.8349
     }
   ]
 }

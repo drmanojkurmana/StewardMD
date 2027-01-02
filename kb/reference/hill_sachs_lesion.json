@@ -1,6 +1,7 @@
 {
   "id": "hill_sachs_lesion",
   "name": "Hill-Sachs lesion",
+  "hyTerms": ["posterolateral humeral head","compression (impaction) fracture","anterior glenoid rim","anterior dislocation","Bankart lesion","bipolar bone loss","engaging lesion","abduction and external rotation","glenoid track","off-track lesion","reverse Hill-Sachs","anteromedial head","posterior dislocation","seizures","electric shock","Stryker notch","CT with three-dimensional reconstruction","MR arthrography","Examination under anaesthesia","bony Bankart lesions","remplissage","posterior capsule","infraspinatus","Latarjet coracoid transfer","glenoid bone loss","seizure disorder"],
   "aliases": [
     "humeral head impaction fracture",
     "posterolateral humeral head defect",
@@ -103,6 +104,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of hill-sachs lesion."
+    },
+    {
+      "id": "hill_sachs_lesion-glenohumeral-instability-hill-sachs-lesion-total-management-aaos-esska-ases",
+      "title": "Glenohumeral Instability & Hill-Sachs Lesion Total Management (AAOS / ESSKA / ASES)",
+      "page": "/kb/pathways/glenohumeral-instability-hill-sachs-lesion-total-management-aaos-esska-ases.html"
     }
   ],
   "tables": [
@@ -443,6 +449,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "hill-sachs-lesion-fig1",
+      "type": "image",
+      "title": "Hill Sachs Defect",
+      "src": "v1/kb/media/hill-sachs-lesion-fig1.webp",
+      "alt": "Shoulder radiograph showing posterolateral humeral head defect near greater tuberosity",
+      "caption": "Shoulder film showing Hill Sachs humeral head defect. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

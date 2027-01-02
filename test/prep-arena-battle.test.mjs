@@ -1,6 +1,6 @@
 /* PrepNucleus Arena battle core (prep-arena-worker/src/core.js): protocol validation, matchmaking, the queue rate
  * limit and the battle state machine, driven by a fake clock. What must hold: junk frames are rejected; players pair by
- * nearest rating, widen after 15 s and get "nobody" at 30 s; 7 rounds of 20 s with 10 + speed points; late answers are
+ * nearest rating, widen after 15 s and get "nobody" at 30 s; 7 rounds of 50 s (owner 2026-12-16, was 20) with 10 + speed points; late answers are
  * ignored; a 10 s disconnect forfeits; the key reaches a client only in the round result; Elo K=24 at the end.
  *
  * node --test --experimental-test-module-mocks --experimental-sqlite test/prep-arena-battle.test.mjs
@@ -53,17 +53,17 @@ const to = (out, side) => out.filter((o) => o.to === side).map((o) => o.msg);
 // Run the clock forward through every wake-up until `until`, collecting messages.
 function run(s, until, clock) { const out = []; for (let t = C.wakeAt(s); t !== null && t <= until; t = C.wakeAt(s)) { clock.now = t; out.push(...C.battleEvent(s, { type: "tick" }, t)); } clock.now = Math.max(clock.now, until); return out; }
 
-test("battle: match, 7 rounds of 20 s, speed points, key only in the round result, Elo at the end", () => {
+test("battle: match, 7 rounds of 50 s, speed points, key only in the round result, Elo at the end", () => {
   const clock = { now: 0 }, s = mk();
   const m = C.battleEvent(s, { type: "start" }, 0);
-  assert.deepEqual(to(m, 0), [{ t: "match", id: "m1", opp: { name: "Bilal", rating: 1200 }, n: 7, secs: 20 }]);
+  assert.deepEqual(to(m, 0), [{ t: "match", id: "m1", opp: { name: "Bilal", rating: 1200 }, n: 7, secs: 50 }]);
   assert.equal(C.wakeAt(s), C.LEAD_MS);
   const all = [];
   for (let i = 0; i < 7; i++) {
     const q = run(s, C.wakeAt(s), clock);
     const qa = to(q, 0)[0];
     assert.deepEqual(Object.keys(qa).sort(), ["deadline", "i", "o", "q", "t"], "no key in a question");
-    assert.equal(qa.deadline, clock.now + 20000);
+    assert.equal(qa.deadline, clock.now + 50000);
     const t0 = clock.now;
     // a answers right at once (20 pts); b answers wrong after 5 s (0) in even rounds, right after 15 s in odd ones
     assert.deepEqual(C.battleEvent(s, { type: "answer", side: 0, i, k: ITEMS[i].a }, t0), []);
@@ -73,13 +73,13 @@ test("battle: match, 7 rounds of 20 s, speed points, key only in the round resul
     const ra = to(r, 0)[0], rb = to(r, 1)[0];
     assert.equal(ra.t, "r"); assert.equal(ra.a, ITEMS[i].a);
     assert.deepEqual(ra.you, { k: ITEMS[i].a, pts: 20 });
-    assert.equal(rb.you.pts, i % 2 ? 13 : 0, "10 + round(10 * 5/20)");
+    assert.equal(rb.you.pts, i % 2 ? 17 : 0, "10 + round(10 * 35/50)");
     assert.deepEqual(rb.score, [ra.score[1], ra.score[0]], "each side sees its own score first");
   }
   const end = all.filter((o) => o.msg.t === "end");
   assert.equal(end.length, 2);
-  assert.deepEqual(to(end, 0)[0], { t: "end", score: [140, 39], result: "win", rating: { before: 1200, after: 1212 } });
-  assert.deepEqual(to(end, 1)[0], { t: "end", score: [39, 140], result: "loss", rating: { before: 1200, after: 1188 } });
+  assert.deepEqual(to(end, 0)[0], { t: "end", score: [140, 51], result: "win", rating: { before: 1200, after: 1212 } });
+  assert.deepEqual(to(end, 1)[0], { t: "end", score: [51, 140], result: "loss", rating: { before: 1200, after: 1188 } });
   assert.equal(s.phase, "end"); assert.equal(C.wakeAt(s), null);
   assert.deepEqual(C.battleEvent(s, { type: "answer", side: 0, i: 6, k: 0 }, clock.now), [], "nothing after the end");
 });
@@ -145,9 +145,11 @@ test("battle: both gone is a draw; an even score is a draw", () => {
 });
 
 test("points: 10 + up to 10 for speed, linear in time left; wrong is 0", () => {
-  assert.equal(C.points(true, 0, 20000), 20);
-  assert.equal(C.points(true, 10000, 20000), 15);
-  assert.equal(C.points(true, 20000, 20000), 10);
-  assert.equal(C.points(true, 25000, 20000), 10);
-  assert.equal(C.points(false, 0, 20000), 0);
+  assert.equal(C.ROUND_SECS, 50, "50 seconds a question");
+  assert.equal(C.points(true, 0, 50000), 20);
+  assert.equal(C.points(true, 25000, 50000), 15);
+  assert.equal(C.points(true, 50000, 50000), 10);
+  assert.equal(C.points(true, 55000, 50000), 10);
+  assert.equal(C.points(false, 0, 50000), 0);
+  assert.equal(C.points(true, 10000, 20000, 20), 15, "an explicit round length still works");
 });

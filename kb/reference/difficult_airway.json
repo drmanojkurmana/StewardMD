@@ -1,6 +1,7 @@
 {
   "id": "difficult_airway",
   "name": "Difficult airway",
+  "hyTerms": ["limited neck extension","restricted mouth opening","airway oedema","loss of muscle tone","hypoxaemia","bradycardia","hypoxic brain injury","cardiac arrest","oxygenation rather than intubation","mask ventilation","supraglottic device placement","laryngoscopy","surgical airway access","Mallampati class","thyromental distance","neck mobility","prognathism","Preoxygenation","apnoeic oxygenation","safe apnoea time","face mask","supraglottic devices","can't-intubate-can't-oxygenate","front-of-neck access","cricothyroidotomy","awake technique","flexible bronchoscope","spontaneous ventilation","airway reflexes","Progressive desaturation","Nasendoscopy","flexible airway endoscopy","Capnography","airway alerts","Laryngospasm","Bronchospasm","anaphylaxis","angioedema","Oesophageal intubation","awake tracheal intubation"],
   "aliases": [
     "difficult intubation",
     "difficult mask ventilation",
@@ -56,12 +57,14 @@
       "Failing to document the difficulty and alert the patient for future anaesthetics"
     ],
     "references": [
-      "Miller's Anesthesia"
+      "Miller's Anesthesia",
+      "Ahmad I, et al. Difficult Airway Society 2025 guidelines for management of unanticipated difficult tracheal intubation in adults. Br J Anaesth 2025 (published online 7 November 2025)"
     ],
     "crossLinks": [],
     "management": [
-      "Optimise oxygenation throughout with preoxygenation and apnoeic oxygenation to extend safe apnoea time",
+      "Optimise oxygenation throughout with head-up positioning, preoxygenation and apnoeic oxygenation, including high-flow nasal oxygen, to extend safe apnoea time",
       "Formulate a structured, time-limited airway plan with pre-defined backup steps and clear failure criteria before induction",
+      "Use a videolaryngoscope as the first-line device for tracheal intubation where available, as the DAS 2025 guideline advises, limiting attempts and moving promptly to the next plan",
       "For an anticipated difficult airway, consider awake tracheal intubation with flexible endoscopy while spontaneous ventilation is preserved",
       "When intubation fails, prioritise oxygenation using a face mask or supraglottic airway device rather than repeated laryngoscopy attempts",
       "Declare and act on a can't-intubate-can't-oxygenate emergency with immediate front-of-neck access by cricothyroidotomy",
@@ -99,7 +102,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: Optimise oxygenation throughout with preoxygenation and apnoeic oxygenation to extend safe apnoea time"
+          "action": "Targeted management: Optimise oxygenation throughout with head-up positioning, preoxygenation and apnoeic oxygenation, including high-flow nasal oxygen, to extend safe apnoea time"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -107,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of difficult airway."
+    },
+    {
+      "id": "difficult_airway-difficult-airway-total-management-asa-2022-das-aidaa-india",
+      "title": "Difficult Airway Total Management (ASA 2022 / DAS / AIDAA India)",
+      "page": "/kb/pathways/difficult-airway-total-management-asa-2022-das-aidaa-india.html"
     }
   ],
   "tables": [
@@ -136,7 +144,7 @@
         ],
         [
           "Management Strategy",
-          "Optimise oxygenation throughout with preoxygenation and apnoeic oxygenation to extend safe apnoea time",
+          "Optimise oxygenation throughout with head-up positioning, preoxygenation and apnoeic oxygenation, including high-flow nasal oxygen, to extend safe apnoea time",
           "Core treatment modality"
         ],
         [
@@ -467,6 +475,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "difficult-airway-fig1",
+      "type": "image",
+      "title": "Difficult Airway Anatomical Features",
+      "src": "v1/kb/media/difficult-airway-fig1.webp",
+      "alt": "Sagittal medical illustration of the head and neck during direct laryngoscopy showing airway obstruction by a large tongue, an overhanging epiglottis, and an anterior glottis.",
+      "caption": "Sagittal head cross section showing laryngoscope obstructed by macroglossia and overhanging epiglottis. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

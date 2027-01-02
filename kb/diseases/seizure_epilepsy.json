@@ -1,6 +1,7 @@
 {
   "id": "seizure_epilepsy",
   "name": "Seizure / epilepsy",
+  "hyTerms": ["paroxysmal depolarization shift","voltage-gated sodium channels","NMDA-receptor activation","3-Hz spike-and-wave discharges","absence seizures","T-type calcium channels","epileptogenesis","channelopathies","focal","bilateral tonic-clonic seizure","Generalized convulsive status epilepticus","beyond 5 minutes","benzodiazepine","nonconvulsive status epilepticus","nocturnal seizure","serum prolactin","autoimmune/antibody-mediated encephalitis","Atonic","drop attack","psychogenic nonepileptic seizures","convulsive syncope","Todd's paralysis","childhood absence epilepsy","ILAE 2017","Lumbar puncture","MRI preferred over CT","activating procedures","Continuous video-EEG telemetry","Genetic testing","sudden unexpected death in epilepsy","SUDEP","complex febrile seizures"],
   "class": "non_infective",
   "system": "Neurology",
   "coding": {
@@ -197,6 +198,11 @@
         }
       ],
       "caption": "Clinical decision and evaluation pathway for seizure / epilepsy."
+    },
+    {
+      "id": "seizure_epilepsy-seizure-status-epilepticus-total-management-aes-esett",
+      "title": "Seizure & Status Epilepticus Total Management (AES / ESETT)",
+      "page": "/kb/pathways/seizure-status-epilepticus-total-management-aes-esett.html"
     }
   ],
   "tables": [
@@ -256,16 +262,6 @@
       "label": "American Epilepsy Society, Convulsive status epilepticus guideline 2016",
       "url": "https://aesnet.org/clinical-care/clinical-guidance/guideline-prolonged-seizures",
       "kind": "web"
-    },
-    {
-      "id": "c4",
-      "label": "Tables PDF, Table 369-5",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c5",
-      "label": "Tables PDF, Table 369-3",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -802,6 +798,38 @@
           "label": "No"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "seizure-epilepsy-fig1",
+      "type": "image",
+      "title": "Epileptic Seizure Pathophysiology",
+      "src": "v1/kb/media/seizure-epilepsy-fig1.webp",
+      "alt": "Medical illustration of seizure pathophysiology showing an epileptogenic focus driven by glutamate excitation and impaired GABA inhibition, propagating via thalamocortical circuits with corresponding electroencephalogram spike-and-wave discharges.",
+      "caption": "Illustration of epileptogenic focus hypersynchrony, thalamocortical spread, and spike-wave discharges. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "seizure-epilepsy-fig2",
+      "type": "image",
+      "title": "Antiepileptic Drugs Synapse Sites",
+      "src": "v1/kb/media/seizure-epilepsy-fig2.webp",
+      "alt": "Glutamatergic and GABAergic terminals showing sodium, calcium, SV2A, GABA and receptor drug sites",
+      "caption": "Antiepileptic drug targets across excitatory glutamate and inhibitory GABA synapses. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "seizure-epilepsy-fig3",
+      "type": "image",
+      "title": "Absence seizure EEG",
+      "src": "v1/kb/media/seizure-epilepsy-fig3.webp",
+      "alt": "EEG with generalised spike-and-wave discharges",
+      "caption": "EEG showing generalised bursts of spike and wave discharges across all leads, consistent with genetic generalised epilepsy; cropped illegible channel label fragments remain at the extreme left edge. Image: Bromfield EB et al., CC BY-SA 4.0, Wikimedia Commons.",
+      "ar": 1.2903,
+      "licence": "CC BY-SA 4.0",
+      "author": "Bromfield EB et al.",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:EEG_Absence_seizure.png"
     }
   ]
 }

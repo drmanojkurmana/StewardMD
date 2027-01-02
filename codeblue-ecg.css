@@ -70,12 +70,12 @@ body.dark .cbecg{
 }
 .cbecg-x:active{transform:scale(.97);}
 .cbecg-x:focus-visible,.cbecg-btn:focus-visible,.cbecg-tab:focus-visible,
-.cbecg-sel:focus-visible,.cbecg-dot:focus-visible,.cbecg-line:focus-visible,
+.cbecg-dot:focus-visible,.cbecg-line:focus-visible,
 .cbecg-flash:focus-visible,.cbecg-opt:focus-within{
   outline:2px solid var(--cb-fill); outline-offset:2px;
 }
 body.dark .cbecg-x:focus-visible,body.dark .cbecg-btn:focus-visible,
-body.dark .cbecg-tab:focus-visible,body.dark .cbecg-sel:focus-visible,
+body.dark .cbecg-tab:focus-visible,
 body.dark .cbecg-dot:focus-visible,body.dark .cbecg-line:focus-visible,
 body.dark .cbecg-flash:focus-visible,body.dark .cbecg-opt:focus-within{outline-color:var(--cb-fill);}
 .cbecg-dis,.cbecg-edu{font-size:12.5px; color:var(--cb-mut); margin:0 0 6px;}

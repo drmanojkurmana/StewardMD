@@ -21,10 +21,10 @@
  *
  * No node: imports: this runs on Cloudflare Pages/Workers (Web APIs only).
  */
-import { loginWithRecipe, putSession, getSession, dropSession } from "./session.js";
+import { loginWithRecipe, validateRecipeUrls, putSession, getSession, dropSession } from "./session.js";
 import { adapterReq } from "./http.js";
 import { markDrift } from "./activation.js";
-import { getDeployment, getVersion } from "./store.js";
+import { getDeployment, getVersion, deploymentOrigins, findJobByCandidateVersion, OnboardError } from "./store.js";
 
 export const RESOURCES = Object.freeze([
   "patients",
@@ -269,29 +269,67 @@ export async function resolveActiveAdapter(db, tenantId, deploymentId) {
   return { version, deployment };
 }
 
+function parseRecipe(raw) {
+  if (!raw) return null;
+  let r = raw;
+  if (typeof r === "string") {
+    try { r = JSON.parse(r); } catch { return null; }
+  }
+  return r && typeof r === "object" && Array.isArray(r.steps) && r.steps.length ? r : null;
+}
+
 /**
  * Tier 2 lookup: the login recipe for a deployment. The recipe is hospital-level and shared
- * (every doctor replays the same choreography with their own credentials). Stored alongside the
- * adapter when present; otherwise the caller passes it explicitly (tests, first login).
+ * (every doctor replays the same choreography with their own credentials). Stored on the
+ * deployment or its active version's discovery job phone_state when present; otherwise null.
  */
 export async function loadRecipeForDeployment(db, tenantId, deploymentId) {
-  void db; void tenantId; void deploymentId;
-  return null; // no recipe column in the current schema: the caller supplies the recipe
+  if (!db || !tenantId || !deploymentId) return null;
+  let dep = null;
+  try { dep = await getDeployment(db, tenantId, deploymentId); } catch { return null; }
+  const direct = parseRecipe(dep && dep.recipe);
+  if (direct) return direct;
+  if (dep && dep.active_version_id) {
+    try {
+      const version = await getVersion(db, tenantId, dep.active_version_id);
+      if (version && version.lifecycle === "ACTIVE") {
+        const job = await findJobByCandidateVersion(db, tenantId, version.id);
+        if (job && job.phone_state) {
+          const ps = typeof job.phone_state === "string" ? JSON.parse(job.phone_state) : job.phone_state;
+          const stored = parseRecipe(ps && (ps.loginRecipe || ps.recipe));
+          if (stored) return stored;
+        }
+      }
+    } catch { /* ignore malformed phone_state */ }
+  }
+  return null;
 }
 
 /**
  * Tier 3 login: replay the hospital recipe with the doctor's own id+password, mint a token, and
  * store ONLY the cookie jar (+csrf/origin) in KV with sliding TTL. The password is never stored.
+ * Prefers the deployment's stored recipe when one exists; every recipe origin and step URL must
+ * pass public-HTTPS SSRF checks and match the deployment's stored origins allow-list.
  */
-export async function loginRun(env, { deploymentId, userId, password, recipe } = {}, { fetchImpl = fetch, token = null } = {}) {
-  const rec = recipe || await loadRecipeForDeployment(env && env.CONNECT_DB, null, deploymentId);
+export async function loginRun(env, { deploymentId, userId, password, recipe } = {}, { fetchImpl = fetch, token = null, db = null, tenantId = null, allowedOrigins = null } = {}) {
+  const connDb = db || (env && env.CONNECT_DB) || null;
+  let origins = Array.isArray(allowedOrigins) ? allowedOrigins : null;
+  if (!origins && connDb && tenantId && deploymentId) {
+    try {
+      const dep = await getDeployment(connDb, tenantId, deploymentId);
+      origins = deploymentOrigins(dep);
+    } catch { /* deployment lookup failure surfaces via missing origins/recipe or caller */ }
+  }
+  const stored = await loadRecipeForDeployment(connDb, tenantId, deploymentId);
+  const rec = stored || recipe;
   if (!rec) { const e = new Error("no_login_recipe"); e.code = "no_login_recipe"; throw e; }
+  validateRecipeUrls(rec, origins);
   if (!userId || !password) { const e = new Error("bad_credentials"); e.code = "bad_credentials"; throw e; }
-  const sess = await loginWithRecipe({ recipe: rec, userId, password, fetchImpl });
+  const sess = await loginWithRecipe({ recipe: rec, userId, password, fetchImpl, allowedOrigins: origins });
   const tok = token || newToken();
   await putSession(env, tok, {
     cookie: sess.cookie, csrf: sess.csrf || "", referer: sess.referer || "/",
-    origin: rec.origin, deploymentId: deploymentId || null, doctorName: sess.doctorName || "",
+    origin: new URL(rec.origin).origin, deploymentId: deploymentId || null, doctorName: sess.doctorName || "",
   });
   return { ok: true, token: tok, doctorName: sess.doctorName || "" };
 }
@@ -314,17 +352,19 @@ export async function statusRun(env, token) {
  * via markDrift and never falls back to scraping.
  */
 export async function dataRun(env, { deploymentId, resource, token, params } = {}, opts = {}) {
-  const { fetchImpl = fetch, adapter = null, db = null, tenantId = null, versionId = null } = opts;
+  const { fetchImpl = fetch, adapter = null, db = null, tenantId = null, versionId = null, allowedOrigins = null } = opts;
   if (!RESOURCES.includes(resource)) return { status: 404, body: { error: "not_found" } };
   const sess = await getSession(env, token);
   if (!sess) return { status: 401, body: { error: "login_required" } };
 
   let active = adapter;
   let activeVersionId = versionId;
-  if (!active && db && tenantId && deploymentId) {
+  let origins = Array.isArray(allowedOrigins) ? allowedOrigins : null;
+  if (db && tenantId && deploymentId) {
     try {
       const found = await resolveActiveAdapter(db, tenantId, deploymentId);
-      if (found && found.version) {
+      if (found && found.deployment && !origins) origins = deploymentOrigins(found.deployment);
+      if (!active && found && found.version) {
         activeVersionId = found.version.id;
         // The replay map rides on the discovery job's phone_state; the version row itself
         // carries only the content hash + capabilities (never inlined, per schema).
@@ -340,8 +380,9 @@ export async function dataRun(env, { deploymentId, resource, token, params } = {
 
   let r;
   try {
-    r = await adapterReq({ origin, session: sess, method: req.method, path: req.path, body: req.body || null, extra: req.extra || {}, fetchImpl });
-  } catch {
+    r = await adapterReq({ origin, session: sess, method: req.method, path: req.path, body: req.body || null, extra: req.extra || {}, fetchImpl, allowedOrigins: origins });
+  } catch (e) {
+    if (e instanceof OnboardError) throw e;
     return { status: 502, body: { error: "hospital_unreachable" } };
   }
   if (!r || r.unauth) {

@@ -1,6 +1,7 @@
 {
   "id": "hypertensive_retinopathy",
   "name": "Hypertensive retinopathy",
+  "hyTerms": ["reactive arteriolar vasoconstriction","arteriolosclerosis","medial hyperplasia","intimal thickening","inner blood-retinal barrier","hard exudates","precapillary arteriolar occlusion","cotton-wool spots","accelerated (malignant) hypertension","fibrinoid necrosis","optic nerve head","hypertensive emergency","Keith-Wagener-Barker classification","arteriovenous nipping","Gunn sign","Salus sign","venous deflection","flame haemorrhages","macular star","optic disc swelling","copper-wiring","silver-wiring","end-organ damage","hypertensive encephalopathy","stroke","Bilateral disc oedema","raised intracranial pressure","papilloedema","ambulatory monitoring","Dilated fundus examination","HbA1c","Renal function tests","urinalysis","Lipid profile","Optical coherence tomography","macular oedema","Diabetic retinopathy","Radiation retinopathy"],
   "aliases": [
     "HTN retinopathy",
     "hypertensive fundus changes",
@@ -106,6 +107,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of hypertensive retinopathy."
+    },
+    {
+      "id": "hypertensive_retinopathy-hypertensive-retinopathy-total-management-esc-esh-2024-acc-aha-aao",
+      "title": "Hypertensive Retinopathy Total Management (ESC/ESH 2024 / ACC/AHA / AAO)",
+      "page": "/kb/pathways/hypertensive-retinopathy-total-management-esc-esh-2024-acc-aha-aao.html"
     }
   ],
   "tables": [
@@ -153,11 +159,6 @@
       "id": "c1",
       "label": "Kanski's Clinical Ophthalmology / Ryan's Retina",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 247-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -523,6 +524,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "hypertensive-retinopathy-fig1",
+      "type": "image",
+      "title": "Hypertensive Retinopathy Fundus",
+      "src": "v1/kb/media/hypertensive-retinopathy-fig1.webp",
+      "alt": "Fundus photo showing disc swelling, flame hemorrhages, cotton wool spots and macular star",
+      "caption": "Fundus showing disc edema, hemorrhages, cotton wool spots, macular star. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

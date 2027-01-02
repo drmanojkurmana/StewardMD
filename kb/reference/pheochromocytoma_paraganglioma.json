@@ -1,6 +1,7 @@
 {
   "id": "pheochromocytoma_paraganglioma",
   "name": "Pheochromocytoma and paraganglioma",
+  "hyTerms": ["pheochromocytoma","paraganglioma","chromaffin","catecholamines","noradrenaline","adrenaline","dopamine","episodic headache, palpitations, and sweating","fractionated metanephrines","24-hour urinary fractionated metanephrines","MIBG","somatostatin-receptor","MEN2","von Hippel-Lindau","neurofibromatosis type 1","SDHx","RET","VHL","NF1","alpha-adrenergic blockade","phenoxybenzamine","doxazosin","beta-blockade","unopposed alpha vasoconstriction","laparoscopic adrenalectomy","sodium nitroprusside","phentolamine","catecholamine cardiomyopathy"],
   "aliases": [
     "phaeochromocytoma",
     "PPGL",
@@ -59,7 +60,9 @@
     ],
     "references": [
       "Harrison's Principles of Internal Medicine, 22e",
-      "Endocrine Society guidelines"
+      "Endocrine Society guidelines",
+      "FDA approval of belzutifan for pheochromocytoma and paraganglioma (May 2025)",
+      "Manufacturer notice ending production of iobenguane I-131 (Azedra), 2023"
     ],
     "crossLinks": [],
     "management": [
@@ -67,7 +70,7 @@
       "Preoperative preparation with alpha-adrenergic blockade (phenoxybenzamine or doxazosin) first, adding beta-blockade only after adequate alpha-blockade to avoid unopposed alpha vasoconstriction",
       "Liberalise salt and fluid intake preoperatively to counter catecholamine-induced volume contraction and prevent post-resection hypotension",
       "Manage hypertensive crises with intravenous phentolamine or sodium nitroprusside, and never give a beta-blocker before alpha-blockade",
-      "Treat unresectable or metastatic disease with radiolabelled MIBG therapy, combination chemotherapy, somatostatin analogues or tyrosine kinase inhibitors",
+      "Treat unresectable or metastatic disease with the oral HIF-2 alpha inhibitor belzutifan (FDA approved May 2025 from age 12; watch for anaemia and hypoxia, and avoid in pregnancy), radiolabelled MIBG therapy where still available, combination chemotherapy, somatostatin analogues or tyrosine kinase inhibitors; high-specific-activity I-131 MIBG (Azedra) has been discontinued in the US",
       "Lifelong biochemical surveillance with plasma or urinary fractionated metanephrines for recurrence and metachronous tumours",
       "Offer germline genetic testing (RET, VHL, NF1, SDHx) with cascade screening and syndrome-specific surveillance of at-risk relatives",
       "Coordinate care across endocrinology, endocrine surgery and specialist anaesthesia, and assess for catecholamine cardiomyopathy"
@@ -111,6 +114,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of pheochromocytoma and paraganglioma."
+    },
+    {
+      "id": "pheochromocytoma_paraganglioma-pheochromocytoma-paraganglioma-ppgl-total-management",
+      "title": "Pheochromocytoma & Paraganglioma (PPGL) Total Management",
+      "page": "/kb/pathways/pheochromocytoma-paraganglioma-ppgl-total-management.html"
     }
   ],
   "tables": [
@@ -304,7 +312,7 @@
           "parameter": "Unresectable or metastatic disease",
           "cells": [
             {
-              "text": "Radiolabelled MIBG therapy, combination chemotherapy or somatostatin analogues"
+              "text": "Belzutifan, radiolabelled MIBG therapy where available, combination chemotherapy or somatostatin analogues"
             }
           ],
           "cite": "c1"
@@ -480,6 +488,29 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "pheochromocytoma-paraganglioma-fig1",
+      "type": "image",
+      "title": "Pheochromocytoma and Paraganglioma Pathology",
+      "src": "v1/kb/media/pheochromocytoma-paraganglioma-fig1.webp",
+      "alt": "Illustration of an adrenal pheochromocytoma and abdominal sympathetic paraganglioma alongside microscopic Zellballen neuroendocrine nests.",
+      "caption": "Diagram showing adrenal pheochromocytoma, aortic sympathetic paraganglioma, and histologic Zellballen nests. Illustration: StewardMD original.",
+      "ar": 1.3333
+    },
+    {
+      "id": "pheochromocytoma-paraganglioma-fig2",
+      "type": "image",
+      "title": "MIBG scintigraphy in pheochromocytoma",
+      "src": "v1/kb/media/pheochromocytoma-paraganglioma-fig2.webp",
+      "alt": "Annotated whole-body iodine-123 MIBG scintigraphy with SPECT-CT fusion showing intense focal uptake in the right adrenal fossa.",
+      "caption": "Annotated iodine-123 MIBG scintigraphy with SPECT-CT fusion showing intense focal uptake in the right adrenal fossa. Image: Arıcan P. et al., CC BY 4.0, Wikimedia Commons.",
+      "ar": 1.7857,
+      "licence": "CC BY 4.0",
+      "author": "Arıcan P. et al. 2017A Family with Von Hippel-Lindau Syndrome: The Findings of Indium-111 Somatostatin Receptor Scintigraphy, Iodine-123 Metaiodobenzylguanidine Scintigraphy and Single Photon Emission Computerized Tomography.",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pheocromocitoma-MIBG.jpg"
     }
   ]
 }

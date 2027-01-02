@@ -1,6 +1,7 @@
 {
   "id": "tamponade",
   "name": "Cardiac tamponade",
+  "hyTerms": ["intrapericardial pressure","right ventricle","interventricular dependence","pulsus paradoxus","hypotension","raised jugular venous pressure","quiet/muffled heart sounds","Korotkoff sounds","sinus tachycardia","low QRS voltage","total electrical alternans","P-QRS-T alternation","repolarization (ST-T/U-wave) alternans","Echocardiography","initial test of choice","cardiac rupture","procedural perforation","aortic dissection into the pericardium","immediate fluid drainage","atrial fibrillation","malignant tamponade","friction rub","Pericardiocentesis","Pericardial fluid cytology","Pericardial/epicardial biopsy","pericardioscopy","Chest CT","CMR","adenosine deaminase","lysozyme","IFN-gamma","Constrictive pericarditis","Acute right ventricular dysfunction","tuberculous pericarditis","post-drainage low cardiac output syndrome"],
   "class": "non_infective",
   "system": "Cardiology / Emergency",
   "coding": {
@@ -26,7 +27,7 @@
     "reasoningTemplate": "Hypotension with raised JVP and muffled heart sounds (Beck's triad) suggests cardiac tamponade."
   },
   "redFlags": [
-    "Obstructive shock — urgent pericardiocentesis"
+    "Obstructive shock: urgent pericardiocentesis"
   ],
   "investigations": [
     {
@@ -165,6 +166,11 @@
         }
       ],
       "caption": "Clinical decision and evaluation pathway for cardiac tamponade."
+    },
+    {
+      "id": "tamponade-cardiac-tamponade-total-management-2025-esc-pericardial-guidelines",
+      "title": "Cardiac Tamponade Total Management (2025 ESC Pericardial Guidelines)",
+      "page": "/kb/pathways/cardiac-tamponade-total-management-2025-esc-pericardial-guidelines.html"
     }
   ],
   "tables": [
@@ -214,20 +220,10 @@
       "kind": "entry"
     },
     {
-      "id": "c2",
-      "label": "Tables PDF, Table 239-2",
-      "kind": "user-supplied"
-    },
-    {
       "id": "c3",
       "label": "Merck Manual Professional, Pericarditis (cardiac tamponade section)",
       "url": "https://www.merckmanuals.com/professional/cardiovascular-disorders/pericarditis/pericarditis",
       "kind": "web"
-    },
-    {
-      "id": "c4",
-      "label": "Tables PDF, Table 230-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -766,5 +762,25 @@
     "cardiac_tamponade",
     "pericardial tamponade",
     "acute cardiac compression"
+  ],
+  "figures": [
+    {
+      "id": "tamponade-fig1",
+      "type": "image",
+      "title": "Cardiac Tamponade Pathophysiology",
+      "src": "v1/kb/media/tamponade-fig1.webp",
+      "alt": "Medical illustration of acute cardiac tamponade showing tense pericardial fluid accumulation compressing cardiac chambers, diastolic collapse of the right atrium and ventricle, interventricular septal flattening, pulsus paradoxus, and electrocardiographic electrical alternans.",
+      "caption": "Illustration of tense pericardial effusion causing chamber collapse, diastolic impairment, and electrical alternans. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "tamponade-fig2",
+      "type": "image",
+      "title": "Tamponade Echo Signs",
+      "src": "v1/kb/media/tamponade-fig2.webp",
+      "alt": "Echo showing large pericardial effusion with RV diastolic collapse",
+      "caption": "Echo showing large effusion with RV diastolic collapse. Illustration: StewardMD original.",
+      "ar": 1.3405
+    }
   ]
 }

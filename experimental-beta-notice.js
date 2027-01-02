@@ -34,10 +34,10 @@
     s.textContent =
       ".smd-beta-ov{position:fixed;inset:0;z-index:99999;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.45)}" +
       ".smd-beta-sh{width:100%;max-width:520px;box-sizing:border-box;background:#fff;color:#111;border-radius:18px 18px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));font:400 14px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}" +
-      ".smd-beta-chip{display:inline-block;font:800 10px/1 inherit;letter-spacing:.08em;padding:5px 8px;border-radius:999px;background:#ffd27a;color:#7a4a00;margin-bottom:10px}" +
-      ".smd-beta-h{font:700 17px/1.3 inherit;margin:0 0 6px}" +
+      ".smd-beta-chip{display:inline-block;font-family:inherit;font-weight:800;font-size:10px;line-height:1;letter-spacing:.08em;padding:5px 8px;border-radius:999px;background:#ffd27a;color:#7a4a00;margin-bottom:10px}" +
+      ".smd-beta-h{font-family:inherit;font-weight:700;font-size:17px;line-height:1.3;margin:0 0 6px}" +
       ".smd-beta-p{margin:0 0 16px;color:#3a3a3a}" +
-      ".smd-beta-b{width:100%;padding:13px;border:0;border-radius:12px;background:#111;color:#fff;font:600 15px inherit;cursor:pointer}" +
+      ".smd-beta-b{width:100%;padding:13px;border:0;border-radius:12px;background:#111;color:#fff;font-family:inherit;font-weight:600;font-size:15px;cursor:pointer}" +
       "@media (prefers-color-scheme:dark){.smd-beta-sh{background:#161819;color:#f2f2f2}.smd-beta-p{color:#c9c9c9}.smd-beta-b{background:#f2f2f2;color:#111}}";
     document.head.appendChild(s);
   }
@@ -53,10 +53,10 @@
       ov.className = "smd-beta-ov";
       ov.setAttribute("role", "dialog");
       ov.setAttribute("aria-modal", "true");
-      ov.setAttribute("aria-label", c.name + " beta notice");
+      ov.setAttribute("aria-label", c.name + " notice");
       ov.innerHTML = '<div class="smd-beta-sh">' +
-        '<span class="smd-beta-chip">BETA</span>' +
-        '<p class="smd-beta-h">' + c.name + ' is in beta</p>' +
+        '<span class="smd-beta-chip">Under evaluation</span>' +
+        '<p class="smd-beta-h">' + c.name + ' is not yet clinically validated</p>' +
         '<p class="smd-beta-p">' + c.line + '</p>' +
         '<button type="button" class="smd-beta-b">I understand, continue</button></div>';
       var go = function () { try { ov.remove(); } catch (e) {} next(); };
@@ -79,9 +79,9 @@
   // Wrap what already exists; for anything defined later (a lazily loaded module), intercept the
   // assignment so the notice cannot be bypassed by load order.
   Object.keys(COPY).forEach(function (key) {
-    if (window[key]) { wrap(window[key], key); return; }
+    if (window[key] && !window[key].__lazyBoot) { wrap(window[key], key); return; }
     try {
-      var held;
+      var held = window[key];
       Object.defineProperty(window, key, {
         configurable: true,
         get: function () { return held; },

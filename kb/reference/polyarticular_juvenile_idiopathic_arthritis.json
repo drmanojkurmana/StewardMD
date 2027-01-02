@@ -1,6 +1,7 @@
 {
   "id": "polyarticular_juvenile_idiopathic_arthritis",
   "name": "Polyarticular juvenile idiopathic arthritis",
+  "hyTerms": ["Polyarticular juvenile idiopathic arthritis","autoimmune synovitis","T cells","B cells","pannus","rheumatoid-factor-positive","Fc portion of immunoglobulin G","citrullinated proteins","seronegative subtype","ILAR system","rheumatoid-factor-negative","symmetrical small-joint involvement","rheumatoid nodules","Anti-citrullinated peptide antibodies","Cervical spine","temporomandibular joint","neck stiffness","micrognathia","airway difficulties","Chronic anterior uveitis","slit-lamp surveillance","antinuclear-antibody-positive","methotrexate","TNF inhibition","biologics","cytopenias","malignancy","Rheumatoid factor","Antinuclear antibody","erythrocyte sedimentation rate","C-reactive protein","ultrasound","MRI","Systemic lupus erythematosus","mixed connective tissue disease","Acute rheumatic fever","parvovirus B19","tumour necrosis factor inhibitors","corticosteroids","Non-steroidal anti-inflammatory drugs"],
   "aliases": [
     "polyarticular JIA",
     "poly JIA",
@@ -60,12 +61,14 @@
     "references": [
       "Textbook of Pediatric Rheumatology",
       "ILAR classification of juvenile idiopathic arthritis",
-      "ACR/PRINTO treatment recommendations for polyarticular JIA"
+      "ACR/PRINTO treatment recommendations for polyarticular JIA",
+      "Ringold S et al. 2019 American College of Rheumatology/Arthritis Foundation guideline for the treatment of juvenile idiopathic arthritis: therapeutic approaches for non-systemic polyarthritis, sacroiliitis, and enthesitis. Arthritis Care Res 2019;71:717-734",
+      "FDA approval of tofacitinib for polyarticular course JIA (Sep 2020) and of upadacitinib for polyarticular JIA in patients aged 2 years and older (2024)"
     ],
     "crossLinks": [],
     "management": [
       "Early aggressive disease-modifying therapy with methotrexate as first-line, aiming for remission and prevention of erosions",
-      "Escalate to biologic disease-modifying drugs such as tumour necrosis factor inhibitors for inadequate response, especially in rheumatoid-factor-positive erosive disease",
+      "Escalate to biologic disease-modifying drugs such as tumour necrosis factor inhibitors, abatacept or tocilizumab, or a JAK inhibitor (tofacitinib, FDA 2020; upadacitinib, FDA 2024, both from age 2), for inadequate response, especially in rheumatoid-factor-positive erosive disease (ACR 2019)",
       "Intra-articular and short courses of corticosteroids for flares, minimising long-term systemic steroid exposure",
       "Non-steroidal anti-inflammatory drugs for symptomatic relief of pain and stiffness",
       "Regular slit-lamp screening for chronic anterior uveitis, particularly in antinuclear-antibody-positive children",
@@ -112,6 +115,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of polyarticular juvenile idiopathic arthritis."
+    },
+    {
+      "id": "polyarticular_juvenile_idiopathic_arthritis-oligoarticular-polyarticular-juvenile-idiopathic-arthritis-jia-total-management-acr-2019-2021-eular-pres-iap-india",
+      "title": "Oligoarticular & Polyarticular Juvenile Idiopathic Arthritis (JIA) Total Management (ACR 2019/2021 / EULAR-PReS / IAP India)",
+      "page": "/kb/pathways/oligoarticular-polyarticular-juvenile-idiopathic-arthritis-jia-total-management-acr-2019-2021-eular-pres-iap-india.html"
     }
   ],
   "tables": [
@@ -481,6 +489,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "polyarticular-juvenile-idiopathic-arthritis-fig1",
+      "type": "image",
+      "title": "Polyarticular juvenile idiopathic arthritis manifestations",
+      "src": "v1/kb/media/polyarticular-juvenile-idiopathic-arthritis-fig1.webp",
+      "alt": "Skeletal illustration showing symmetric polyarthritis affecting multiple joints, with insets demonstrating TMJ arthritis causing micrognathia, cervical spine ankylosis, chronic anterior uveitis, and synovial pannus eroding articular cartilage.",
+      "caption": "Diagram showing symmetric polyarthritis, micrognathia, cervical ankylosis, anterior uveitis, and synovial pannus. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

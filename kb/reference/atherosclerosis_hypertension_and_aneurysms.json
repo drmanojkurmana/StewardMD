@@ -1,50 +1,58 @@
 {
- "id": "atherosclerosis_hypertension_and_aneurysms",
- "name": "Atherosclerosis, Hypertension and Aneurysms",
- "aliases": [
-  "Atherosclerosis",
-  "Abdominal aortic aneurysm",
-  "Aortic dissection",
-  "Fatty streak"
- ],
- "class": "non_infective",
- "system": "Pathology",
- "specialty": "Pathology",
- "referenceOnly": true,
- "review": {
-  "status": "ai_drafted"
- },
- "reference": {
-  "source": "Robbins Basic Pathology 9th Edition (topic map; text rewritten, no verbatim copy)",
-  "sourceEdition": "9th edition topic map (2026-10-13)",
-  "pages": null,
-  "clinicalPearls": [
-   "Thin cap plus large lipid core plus inflammation means vulnerable plaque",
-   "Most myocardial infarctions arise from rupture of previously non severe plaques",
-   "Infrarenal abdominal aneurysm rupture risk climbs with diameter",
-   "Dissection is medial splitting, not simple dilation"
+  "id": "atherosclerosis_hypertension_and_aneurysms",
+  "name": "Atherosclerosis, Hypertension and Aneurysms",
+  "hyTerms": ["Retained oxidised LDL","intimal inflammation","smooth muscle cells","Matrix degrading enzymes","fibrous cap","necrotic cores","mechanical stress","thrombosis","Medial degeneration","aneurysm or dissection","vulnerable plaque","large lipid core","non severe plaques","Infrarenal abdominal aneurysm","rupture risk climbs with diameter","Dissection is medial splitting","Ultrasound diameter surveillance","CT angiography","Lipid profile","global risk scoring","Stable versus vulnerable plaque","True versus false aneurysm","Hyaline versus hyperplastic arteriolosclerosis"],
+  "aliases": [
+    "Atherosclerosis",
+    "Abdominal aortic aneurysm",
+    "Aortic dissection",
+    "Fatty streak"
   ],
-  "pathophysiology": "Retained oxidised LDL drives intimal inflammation where macrophages, T cells and smooth muscle cells build and remodel plaque. Matrix degrading enzymes from macrophages thin the fibrous cap while necrotic cores expand, until mechanical stress ruptures the cap and thrombosis follows. Medial degeneration from hypertension, atherosclerosis or connective tissue defects weakens the aorta toward aneurysm or dissection.",
-  "additionalDifferentials": [
-   "Stable versus vulnerable plaque",
-   "True versus false aneurysm versus dissection",
-   "Hyaline versus hyperplastic arteriolosclerosis"
+  "class": "non_infective",
+  "system": "Pathology",
+  "specialty": "Pathology",
+  "referenceOnly": true,
+  "review": {
+    "status": "ai_drafted"
+  },
+  "reference": {
+    "source": "Robbins Basic Pathology 9th Edition (topic map; text rewritten, no verbatim copy)",
+    "sourceEdition": "9th edition topic map (2026-10-13)",
+    "pages": null,
+    "clinicalPearls": [
+      "Thin cap plus large lipid core plus inflammation means vulnerable plaque",
+      "Most myocardial infarctions arise from rupture of previously non severe plaques",
+      "Infrarenal abdominal aneurysm rupture risk climbs with diameter",
+      "Dissection is medial splitting, not simple dilation"
+    ],
+    "pathophysiology": "Retained oxidised LDL drives intimal inflammation where macrophages, T cells and smooth muscle cells build and remodel plaque. Matrix degrading enzymes from macrophages thin the fibrous cap while necrotic cores expand, until mechanical stress ruptures the cap and thrombosis follows. Medial degeneration from hypertension, atherosclerosis or connective tissue defects weakens the aorta toward aneurysm or dissection.",
+    "additionalDifferentials": [
+      "Stable versus vulnerable plaque",
+      "True versus false aneurysm versus dissection",
+      "Hyaline versus hyperplastic arteriolosclerosis"
+    ],
+    "additionalInvestigations": [
+      "Ultrasound diameter surveillance for abdominal aneurysm",
+      "CT angiography for dissection and rupture assessment",
+      "Lipid profile and global risk scoring for prevention"
+    ]
+  },
+  "figures": [
+    {
+      "id": "atherosclerosis-hypertension-and-aneurysms-fig1",
+      "type": "image",
+      "title": "Abdominal Aortic Aneurysm CT",
+      "src": "v1/kb/media/atherosclerosis-hypertension-and-aneurysms-fig1.webp",
+      "alt": "Axial contrast CT abdomen showing a dilated abdominal aorta, measured at 38.3 mm and 48.5 mm, consistent with an aneurysm.",
+      "caption": "Axial CT shows abdominal aortic aneurysm measuring 48.5 mm. Image: James Heilman, MD, CC BY-SA 3.0, Wikimedia Commons.",
+      "ar": 1.4545
+    }
   ],
-  "additionalInvestigations": [
-   "Ultrasound diameter surveillance for abdominal aneurysm",
-   "CT angiography for dissection and rupture assessment",
-   "Lipid profile and global risk scoring for prevention"
+  "algorithms": [
+    {
+      "id": "atherosclerosis_hypertension_and_aneurysms-hypertension-total-management-2025-aha-acc",
+      "title": "Hypertension Total Management (2025 AHA/ACC)",
+      "page": "/kb/pathways/hypertension-total-management-2025-aha-acc.html"
+    }
   ]
- },
- "figures": [
-  {
-   "id": "atherosclerosis-hypertension-and-aneurysms-fig1",
-   "type": "image",
-   "title": "Atherosclerosis, Aneurysm, Dissection Pathology",
-   "src": "v1/kb/media/atherosclerosis-hypertension-and-aneurysms-fig1.webp",
-   "alt": "Diagram showing a vulnerable atherosclerotic plaque, an infrarenal abdominal aortic aneurysm, and an aortic dissection with medial splitting.",
-   "caption": "Key pathologies: vulnerable plaque, infrarenal aneurysm, and aortic dissection. Image: James Heilman, MD, CC BY-SA 3.0, Wikimedia Commons.",
-   "ar": 1.4545
-  }
- ]
 }

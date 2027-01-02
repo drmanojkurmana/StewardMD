@@ -1,0 +1,484 @@
+{
+  "id": "jss_mysuru",
+  "shortName": "JSS University Mysuru",
+  "name": "Jagadguru Sri Shivaratreeshwara University",
+  "cityState": "Mysuru, Karnataka",
+  "registrarAddress": "The Registrar, Jagadguru Sri Shivaratreeshwara University, Sri Shivarathreeshwara Nagara, Mysuru - 570015, Karnataka, India",
+  "degreesCovered": [
+    "MD",
+    "MS",
+    "PhD",
+    "M.Phil"
+  ],
+  "sourceFiles": [
+    "JSS_Dissertation_Guidelines.pdf",
+    "JSS_PhD_Thesis_Formatting_Guidelines.pdf"
+  ],
+  "documentYearOrCircular": "PG Medical Education Regulations and Curriculum 2016 (MD/MS); PhD thesis formatting and anti-plagiarism guidelines (anti-plagiarism from January 2016)",
+  "protocol": {
+    "submissionDeadline": "MD/MS synopsis within 6 months from commencement of course (Hospital Administration thesis protocol within 4 to 5 months of joining)",
+    "wordOrPageLimit": null,
+    "requiredSectionsInOrder": [],
+    "referenceCountLimit": null,
+    "requiredForms": [
+      "Synopsis in prescribed proforma (MD/MS)"
+    ],
+    "signatoriesRequired": [],
+    "copiesRequired": null
+  },
+  "thesis": {
+    "submissionDeadline": "MD/MS: 6 months before final/university examination; PhD: 3 soft-bound copies within 3 months of synopsis submission, final hard-bound within 1 month of viva voce",
+    "pageLimit": {
+      "min": 50,
+      "max": 150,
+      "excludes": "MD/MS regulation 10.6: references, tables, questionnaires and other annexure (conflict: Hospital Administration dissertation section states 50-80 pages including certificates, references, tables and annexure)"
+    },
+    "frontMatterInOrder": [
+      "Dedication",
+      "Certificates",
+      "Authentication",
+      "Acknowledgements"
+    ],
+    "certificateWordingVerbatim": {
+      "declaration": "PhD only: I declare that the thesis entitled \"[Title]\" submitted by me for the degree of Doctor of Philosophy (PhD) is the record of work carried out by me during the period from ____ to ____ under the guidance of [Guide] and has not formed the basis for the award of any Degree, Diploma, Associateship, Fellowship, Titles in this University or any other University or other similar institution of Higher Learning.",
+      "guideCertificate": "PhD only: I/We certify that the thesis entitled \"[Title]\" submitted for the degree of Doctor of Philosophy (PhD) by [Candidate] is the record of research work carried out by him/her during the period from ____ to ____ under my/our guidance and supervision, and that this work has not formed the basis for the award of any Degree, Diploma, Associateship, Fellowship or other Titles in this University or any other University or institution of Higher Learning.",
+      "hodCertificate": "PhD only: I certify that the thesis entitled [Title] submitted for the degree of Doctor of Philosophy (PhD) is the record of research work carried out by [Candidate] during the period from ____ to ____ under the guidance and supervision of [Guide] in partial fulfillment of for the award of Doctor of Philosophy in the faculty of ____ and that this work was carried out by him in the department of ____ (include department and name of the institution/college).",
+      "principalCertificate": null,
+      "copyright": null,
+      "plagiarism": "PhD/M.Phil only: It is certified that PhD/ M.Phil thesis titled [Title] by [Candidate] has been subjected to anti-plagiarism check. We undertake the following: a. The research work submitted is original. b. No sentence, table, paragraph or section has been copied verbatim from any other resource unless it is placed under quotation marks and duly referenced. c. There is no fabrication of data or results which have been compiled. d. There is no falsification by manipulating research materials, equipment or processes. e. The thesis has been checked using Anti plagiarism web tool \"TURNITIN\" and found within limits as per the anti plagiarism guidelines of JSS University, Mysuru. f. Similarity index of the thesis is as follows: % Similarity index / Total continuous words"
+    },
+    "bodyChaptersInOrder": [
+      "Introduction",
+      "Aims or Objectives of study",
+      "Review of Literature",
+      "Material and Methods",
+      "Results",
+      "Discussion",
+      "Conclusion",
+      "Summary",
+      "References",
+      "Tables",
+      "Annexure",
+      "Proof of Paper presentation and publication"
+    ],
+    "annexuresInOrder": [
+      "Tables",
+      "Annexure",
+      "Proof of Paper presentation and publication"
+    ],
+    "plagiarismLimitPercent": 20,
+    "plagiarismToolNamed": "Turnitin (PhD/M.Phil only)",
+    "copiesRequired": 4,
+    "softCopyFormat": "PhD only: soft copy in CD ROM with hard-bound final thesis (UGC Shodhganga/INFLIBNET)",
+    "bindingType": "MD/MS: bound properly, spiral binding should be avoided; PhD: hard non-flexible cover/fine grain book cloth/PVC coated/water and crush proof wax coated material for hard binding, flexible wax-coated paper for soft binding",
+    "coverColour": "PhD only, Medical: Maroon with white font (Pharmacy olive green, Dentistry black, Life Sciences navy blue, Biomedical Sciences/MBA grey)",
+    "spineText": "PhD only: PhD Thesis, name of candidate, register number, title, month, year; title, degree name, year of submission and scholar name embossed/printed on spine and cover"
+  },
+  "abstract": {
+    "required": true,
+    "wordLimit": 500,
+    "fileFormat": null,
+    "headingsInOrder": [
+      "Background",
+      "Objective",
+      "Methods",
+      "Results",
+      "Conclusion"
+    ],
+    "font": "Arial (PhD abstract only)",
+    "fontSizePt": 11,
+    "headingSizePt": 12,
+    "lineSpacing": null,
+    "marginsInch": {
+      "left": 1.5,
+      "right": 1.0,
+      "top": 1.0,
+      "bottom": 1.0
+    },
+    "authorAffiliationRule": null
+  },
+  "formatting": {
+    "paperSize": "A4 (MD/MS 8.27 x 11.69 inches; PhD 80-100 gsm executive bond)",
+    "font": "Arial (PhD only; MD/MS font not stated)",
+    "bodyFontSizePt": 11,
+    "chapterHeadingSizePt": 12,
+    "subHeadingSizePt": 11,
+    "lineSpacing": "MD/MS: double; PhD: single (paragraphs separated by 1.5 space)",
+    "marginsInch": {
+      "left": 1.5,
+      "right": 1.0,
+      "top": 1.0,
+      "bottom": 1.0
+    },
+    "pageNumbering": "PhD only: consecutive from abstract; roman numerals on preliminary pages, Arabic on text pages, centred at bottom about 0.75 inch above edge",
+    "pageBorder": null,
+    "printSides": "MD/MS: one side of paper; PhD: both sides",
+    "citationStyle": "Vancouver (MD/MS bibliography in Vancouver system only; PhD references Vancouver style)",
+    "tableFigureNumberingRule": "PhD only: Table/Figure written in full with number (e.g. Table 7, Figure 9); table headings at top, figure captions at bottom"
+  },
+  "coverPage": {
+    "linesInOrderVerbatim": [
+      "PhD only title page: [Title]",
+      "Thesis submitted in Partial Fulfillment of the Degree of Doctor of Philosophy (PhD)",
+      "By [Candidate]",
+      "[Register number]",
+      "[Name of the Department]",
+      "[Name of the Institution]",
+      "[Address of the institution]",
+      "[Month and Year]"
+    ],
+    "logoPlacement": null,
+    "suggestedAppCoverStyle": null
+  },
+  "ethicsConsent": {
+    "consentLanguagesRequired": [],
+    "witnessCount": null,
+    "ctriRequiredWhen": null,
+    "iecFormsNamed": []
+  },
+  "evidence": [
+    {
+      "field": "name",
+      "value": "Jagadguru Sri Shivaratre... University, Mysuru",
+      "file": "JSS_Dissertation_Guidelines.pdf",
+      "page": 1,
+      "quote": "JAGADGURU SRI SHIVARATREESHWARA UNIVERSITY MYSURU"
+    },
+    {
+      "field": "cityState",
+      "value": "Mysuru, Karnataka",
+      "file": "JSS_Dissertation_Guidelines.pdf",
+      "page": 2,
+      "quote": "SRI SHIVARATHREESHWARA NAGARA MYSORE 570015 KARNATAKA, INDIA"
+    },
+    {
+      "field": "registrarAddress",
+      "value": "Registrar, Sri Shivarathreeshwara Nagara, Mysuru - 570015",
+      "file": "JSS_Dissertation_Guidelines.pdf",
+      "page": 3,
+      "quote": "THE REGISTRAR JAGADGURU SRI SHIVARATREESHWARA UNIVERSITY SRI SHIVARATHREESHWARA NAGARA MYSURU - 570015"
+    },
+    {
+      "field": "documentYearOrCircular",
+      "value": "2016 PG regulations",
+      "file": "JSS_Dissertation_Guidelines.pdf",
+      "page": 1,
+      "quote": "POST GRADUATE DEGREE COURSES 2016 HOSPITAL ADMINISTRATION"
+    },
+    {
+      "field": "degreesCovered",
+      "value": "MD/MS",
+      "file": "JSS_Dissertation_Guidelines.pdf",
+      "page": 8,
+      "quote": "Every candidate pursuing MD/MS degree course is required to carry out work on a selected research project"
+    },
+    {
+      "field": "degreesCovered",
+      "value": "PhD/M.Phil (plagiarism/formatting only)",
+      "file": "JSS_PhD_Thesis_Formatting_Guidelines.pdf",
+      "page": 6,
+      "quote": "The Ph.D / M.Phil candidates shall subject the thesis for anti plagiarism check using anti plagiarism web tool \"Turnitin\""
+    },
+    {
+      "field": "protocol.submissionDeadline",
+      "value": "MD/MS synopsis within 6 months from commencement",
+      "file": "JSS_Dissertation_Guidelines.pdf",
+      "page": 8,
+      "quote": "a synopsis containing particulars of proposed dissertation work within six months from the date of commencement of the course"
+    },
+    {
+      "field": "protocol.submissionDeadline",
+      "value": "Hospital Administration protocol within 4 to 5 months of joining",
+      "file": "JSS_Dissertation_Guidelines.pdf",
+      "page": 34,
+      "quote": "Thesis Protocol is to be submitted within four to five months of date of joining."
+    },
+    {
+      "field": "protocol.requiredForms",
+      "value": "Synopsis in prescribed proforma",
+      "file": "JSS_Dissertation_Guidelines.pdf",
+      "page": 8,
+      "quote": "submit to the Controller of Examinations of the University in the prescribed proforma, a synopsis"
+    },
+    {
+      "field": "thesis.submissionDeadline",
+      "value": "MD/MS 6 months before final examination",
+      "file": "JSS_Dissertation_Guidelines.pdf",
+      "page": 9,
+      "quote": "Four copies of dissertation thus prepared shall be submitted to the Controller of Examinations, six months before final examination"
+    },
+    {
+      "field": "thesis.submissionDeadline",
+      "value": "PhD soft-bound within 3 months of synopsis",
+      "file": "JSS_PhD_Thesis_Formatting_Guidelines.pdf",
+      "page": 4,
+      "quote": "submit three copies of soft bound thesis as per the guidelines to Controller of Examinations within 3 months of the date of submission of synopsis"
+    },
+    {
+      "field": "thesis.submissionDeadline",
+      "value": "PhD hard-bound within 1 month of viva voce",
+      "file": "JSS_PhD_Thesis_Formatting_Guidelines.pdf",
+      "page": 4,
+      "quote": "submit the final hard bound thesis as per the guidelines within one months of viva voce examination to Controller of Examinations"
+    },
+    {
+      "field": "thesis.pageLimit",
+      "value": "MD/MS 50-150 pages excluding references/tables/questionnaires/annexure",
+      "file": "JSS_Dissertation_Guidelines.pdf",
+      "page": 9,
+      "quote": "written text of dissertation shall be not less than 50 pages and shall not exceed 150 pages excluding references, tables, questionnaires and other annexure"
+    },
+    {
+      "field": "thesis.pageLimit",
+      "value": "CONFLICT Hospital Administration: 50-80 pages including certificates/references/tables/annexure",
+      "file": "JSS_Dissertation_Guidelines.pdf",
+      "page": 37,
+      "quote": "written text of dissertation shall be not less than 50 pages and shall not exceed 80 pages including certificates, references, tables"
+    },
+    {
+      "field": "thesis.frontMatterInOrder",
+      "value": "Dedication, certificates, authentication, acknowledgements",
+      "file": "JSS_Dissertation_Guidelines.pdf",
+      "page": 36,
+      "quote": "dissertation should be written under the following headings apart from dedication, certificates, authentication & acknowledgements"
+    },
+    {
+      "field": "thesis.bodyChaptersInOrder",
+      "value": "Introduction to Proof of Paper presentation and publication",
+      "file": "JSS_Dissertation_Guidelines.pdf",
+      "page": 8,
+      "quote": "a) Introduction b) Aims or Objectives of study c) Review of Literature d) Material and Methods e) Results f) Discussion"
+    },
+    {
+      "field": "thesis.bodyChaptersInOrder",
+      "value": "Conclusion, Summary, References, Tables, Annexure, Proof",
+      "file": "JSS_Dissertation_Guidelines.pdf",
+      "page": 8,
+      "quote": "g) Conclusion h) Summary i) References j) Tables k) Annexure l) Proof of Paper presentation and publication"
+    },
+    {
+      "field": "thesis.copiesRequired",
+      "value": "4 copies MD/MS",
+      "file": "JSS_Dissertation_Guidelines.pdf",
+      "page": 9,
+      "quote": "Four copies of dissertation thus prepared shall be submitted to the Controller of Examinations"
+    },
+    {
+      "field": "thesis.bindingType",
+      "value": "MD/MS bound properly, spiral avoided",
+      "file": "JSS_Dissertation_Guidelines.pdf",
+      "page": 9,
+      "quote": "bound properly. Spiral binding should be avoided."
+    },
+    {
+      "field": "thesis.bindingType",
+      "value": "PhD hard/soft cover materials",
+      "file": "JSS_PhD_Thesis_Formatting_Guidelines.pdf",
+      "page": 3,
+      "quote": "Hard non-flexible cover / fine grain book cloth/ PVC coated /water & crush proof wax coated binding material shall be used for hard cover binding"
+    },
+    {
+      "field": "thesis.coverColour",
+      "value": "PhD Medical maroon, white font",
+      "file": "JSS_PhD_Thesis_Formatting_Guidelines.pdf",
+      "page": 4,
+      "quote": "I. Medical : Maroon - Font color: White"
+    },
+    {
+      "field": "thesis.spineText",
+      "value": "PhD spine format",
+      "file": "JSS_PhD_Thesis_Formatting_Guidelines.pdf",
+      "page": 12,
+      "quote": "FORMAT FOR PRINTING ON THE SPINE OF PhD THESIS PhD Thesis (Name of the candidate) (Register No) (Title) (Month) (Year)"
+    },
+    {
+      "field": "thesis.softCopyFormat",
+      "value": "PhD CD ROM",
+      "file": "JSS_PhD_Thesis_Formatting_Guidelines.pdf",
+      "page": 5,
+      "quote": "A Soft copy in CD ROM shall be submitted along with hard bound final thesis copy"
+    },
+    {
+      "field": "thesis.plagiarismLimitPercent",
+      "value": "20% PhD/M.Phil only",
+      "file": "JSS_PhD_Thesis_Formatting_Guidelines.pdf",
+      "page": 6,
+      "quote": "Thesis/Dissertation PhD / M.Phil % Permitted Similarity index 20%"
+    },
+    {
+      "field": "thesis.plagiarismToolNamed",
+      "value": "Turnitin PhD/M.Phil only",
+      "file": "JSS_PhD_Thesis_Formatting_Guidelines.pdf",
+      "page": 6,
+      "quote": "subject the thesis for anti plagiarism check using anti plagiarism web tool \"Turnitin\""
+    },
+    {
+      "field": "thesis.certificateWordingVerbatim.declaration",
+      "value": "PhD declaration verbatim in JSON",
+      "file": "JSS_PhD_Thesis_Formatting_Guidelines.pdf",
+      "page": 14,
+      "quote": "I declare that the thesis entitled submitted by me for the degree of Doctor of Philosophy (PhD) is the record of work carried out by me"
+    },
+    {
+      "field": "thesis.certificateWordingVerbatim.guideCertificate",
+      "value": "PhD guide certificate verbatim in JSON",
+      "file": "JSS_PhD_Thesis_Formatting_Guidelines.pdf",
+      "page": 15,
+      "quote": "I/We certify that the thesis entitled submitted for the degree of Doctor of Philosophy (PhD) by Mr./Ms."
+    },
+    {
+      "field": "thesis.certificateWordingVerbatim.hodCertificate",
+      "value": "PhD HOD/institution certificate verbatim in JSON",
+      "file": "JSS_PhD_Thesis_Formatting_Guidelines.pdf",
+      "page": 16,
+      "quote": "CERTIFICATE FROM THE HEAD OF THE INSITUTION/DEPARTMENT I certify that the thesis entitled submitted for the degree of Doctor of Philosophy (PhD)"
+    },
+    {
+      "field": "thesis.certificateWordingVerbatim.plagiarism",
+      "value": "PhD/M.Phil anti-plagiarism certificate verbatim in JSON",
+      "file": "JSS_PhD_Thesis_Formatting_Guidelines.pdf",
+      "page": 19,
+      "quote": "It is certified that PhD/ M.Phil thesis titled by has been subjected to anti-plagiarism check"
+    },
+    {
+      "field": "abstract.required",
+      "value": "PhD structured abstract required (MD/MS abstract not stated)",
+      "file": "JSS_PhD_Thesis_Formatting_Guidelines.pdf",
+      "page": 3,
+      "quote": "Abstract - (Structured Abstract : Annexure-9) i) Structured Abstract with subtitles : Introduction, Objective, Methodology, Results and Conclusion"
+    },
+    {
+      "field": "abstract.wordLimit",
+      "value": "500 words PhD",
+      "file": "JSS_PhD_Thesis_Formatting_Guidelines.pdf",
+      "page": 3,
+      "quote": "Not exceeding 500 words. iii) 06 key words below the abstract."
+    },
+    {
+      "field": "abstract.headingsInOrder",
+      "value": "Background, Objective, Methods, Results, Conclusion (Annexure-9)",
+      "file": "JSS_PhD_Thesis_Formatting_Guidelines.pdf",
+      "page": 20,
+      "quote": "BACKGROUND - (Font Arial size 12, Bold and uppercase)"
+    },
+    {
+      "field": "abstract.font",
+      "value": "Arial 11 paragraph, 12 heading (PhD)",
+      "file": "JSS_PhD_Thesis_Formatting_Guidelines.pdf",
+      "page": 20,
+      "quote": "OBJECTIVE - (Font Arial, size 12, Bold, and uppercase) Paragraph Arial, size 11"
+    },
+    {
+      "field": "abstract.marginsInch",
+      "value": "Left 38mm, right 25mm (PhD abstract diagram)",
+      "file": "JSS_PhD_Thesis_Formatting_Guidelines.pdf",
+      "page": 20,
+      "quote": "38mm Paragraph Arial, size 11: Provide a description of the research design 25mm"
+    },
+    {
+      "field": "formatting.paperSize",
+      "value": "A4 MD/MS",
+      "file": "JSS_Dissertation_Guidelines.pdf",
+      "page": 9,
+      "quote": "double line spacing on one side of paper (A4 size, 8.27\" x 11.69\")"
+    },
+    {
+      "field": "formatting.paperSize",
+      "value": "A4 80-100gsm both sides PhD",
+      "file": "JSS_PhD_Thesis_Formatting_Guidelines.pdf",
+      "page": 1,
+      "quote": "80 - 100gsm A4 size executive bond paper with printing on both sides."
+    },
+    {
+      "field": "formatting.printSides",
+      "value": "MD/MS one side; PhD both sides",
+      "file": "JSS_Dissertation_Guidelines.pdf",
+      "page": 9,
+      "quote": "neatly typed in double line spacing on one side of paper (A4 size"
+    },
+    {
+      "field": "formatting.lineSpacing",
+      "value": "MD/MS double",
+      "file": "JSS_Dissertation_Guidelines.pdf",
+      "page": 9,
+      "quote": "It should be neatly typed in double line spacing on one side of paper"
+    },
+    {
+      "field": "formatting.lineSpacing",
+      "value": "PhD single, paragraphs 1.5 space",
+      "file": "JSS_PhD_Thesis_Formatting_Guidelines.pdf",
+      "page": 1,
+      "quote": "single column with single spacing used between the lines. Paragraphs should be separated by 1.5 space."
+    },
+    {
+      "field": "formatting.marginsInch",
+      "value": "PhD left 1.5 inch, other margins 1.0 inch",
+      "file": "JSS_PhD_Thesis_Formatting_Guidelines.pdf",
+      "page": 1,
+      "quote": "Margins at the binding (left) edge must be 1.5'' (38 mm) and other margins 1.0'' (25 mm)."
+    },
+    {
+      "field": "formatting.font",
+      "value": "Arial 11 running text PhD only",
+      "file": "JSS_PhD_Thesis_Formatting_Guidelines.pdf",
+      "page": 1,
+      "quote": "Font style shall be Arial with font size 11 for running text"
+    },
+    {
+      "field": "formatting.chapterHeadingSizePt",
+      "value": "Title 12 bold PhD",
+      "file": "JSS_PhD_Thesis_Formatting_Guidelines.pdf",
+      "page": 1,
+      "quote": "a). Title - font size 12 / Bold/ Numerical : 1,2,3,4"
+    },
+    {
+      "field": "formatting.subHeadingSizePt",
+      "value": "Subtitle 11 PhD",
+      "file": "JSS_PhD_Thesis_Formatting_Guidelines.pdf",
+      "page": 1,
+      "quote": "b). Subtitle - font size 11 / Alphabetic : a, b, c, d"
+    },
+    {
+      "field": "formatting.pageNumbering",
+      "value": "PhD roman preliminary, Arabic text, centred bottom",
+      "file": "JSS_PhD_Thesis_Formatting_Guidelines.pdf",
+      "page": 2,
+      "quote": "Roman numerals are used on the preliminary pages (up to the first page of text) and Arabic numerals are used on the text pages"
+    },
+    {
+      "field": "formatting.citationStyle",
+      "value": "Vancouver MD/MS",
+      "file": "JSS_Dissertation_Guidelines.pdf",
+      "page": 37,
+      "quote": "Bibliography (in Vancouver system only)"
+    },
+    {
+      "field": "formatting.citationStyle",
+      "value": "Vancouver PhD",
+      "file": "JSS_PhD_Thesis_Formatting_Guidelines.pdf",
+      "page": 3,
+      "quote": "References (Vancouver styles)- Annexure -10"
+    },
+    {
+      "field": "formatting.tableFigureNumberingRule",
+      "value": "PhD Table/Figure in full",
+      "file": "JSS_PhD_Thesis_Formatting_Guidelines.pdf",
+      "page": 2,
+      "quote": "The word Table shall be written in full (not abbreviated) (e.g., Table 7)."
+    },
+    {
+      "field": "coverPage.linesInOrderVerbatim",
+      "value": "PhD title page lines in JSON",
+      "file": "JSS_PhD_Thesis_Formatting_Guidelines.pdf",
+      "page": 11,
+      "quote": "TITLE OF THE THESIS Thesis submitted in Partial Fulfillment of the Degree of Doctor of Philosophy (PhD)"
+    },
+    {
+      "field": "formatting.bodyFontSizePt",
+      "value": 11,
+      "file": "JSS_PhD_Thesis_Formatting_Guidelines.pdf",
+      "page": 1,
+      "quote": "Font style shall be Arial with font size 11 for running text"
+    }
+  ]
+}

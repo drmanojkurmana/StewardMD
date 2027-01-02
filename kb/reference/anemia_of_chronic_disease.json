@@ -1,6 +1,7 @@
 {
   "id": "anemia_of_chronic_disease",
   "name": "Anaemia of chronic disease",
+  "hyTerms": ["interleukin-6","hepcidin","ferroportin","functional iron restriction","erythropoietin response","normocytic and normochromic","mildly microcytic","Ferritin is normal or raised","transferrin saturation is low","low ferritin","coexisting true iron deficiency","C-reactive protein","Reticulocyte count","inappropriately low","Transferrin saturation and iron studies","total iron-binding capacity","chronic infection, inflammation and malignancy","underlying disorder","Erythropoiesis-stimulating agents","chronic kidney disease","Intravenous iron","hepcidin-driven absorption blockade","red cell transfusion","Myelodysplastic syndrome","Thalassaemia trait","Anaemia of chronic kidney disease","erythropoietin deficiency"],
   "aliases": [
     "anaemia of inflammation",
     "ACD",
@@ -105,6 +106,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of anaemia of chronic disease."
+    },
+    {
+      "id": "anemia_of_chronic_disease-anaemia-of-chronic-disease-inflammation-total-management-kdigo-ash-esmo-who",
+      "title": "Anaemia of Chronic Disease (Inflammation) Total Management (KDIGO / ASH / ESMO / WHO)",
+      "page": "/kb/pathways/anaemia-of-chronic-disease-inflammation-total-management-kdigo-ash-esmo-who.html"
     }
   ],
   "tables": [
@@ -152,21 +158,6 @@
       "id": "c1",
       "label": "Williams Hematology / AABB technical manual",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 103-4",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 103-6",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c4",
-      "label": "Tables PDF, Table 280-5",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -225,7 +216,7 @@
           "cite": "c1"
         }
       ],
-      "footnote": "Source states no numeric thresholds; cells use the source wording."
+      "footnote": "The reference states no numeric thresholds; cells use the reference wording."
     },
     {
       "id": "anemia_of_chronic_disease-ddx",
@@ -589,7 +580,7 @@
           "cite": "c3"
         }
       ],
-      "footnote": "MCV, mean corpuscular volume; SI, serum iron; TIBC, total iron-binding capacity. The ferritin unit prints as ?g/L in the source and is read as ug/L."
+      "footnote": "MCV, mean corpuscular volume; SI, serum iron; TIBC, total iron-binding capacity. The ferritin unit prints as ?g/L in the reference and is read as ug/L."
     },
     {
       "id": "anemia_of_chronic_disease-diagnostic-2",
@@ -814,6 +805,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "anemia-of-chronic-disease-fig1",
+      "type": "image",
+      "title": "Anemia of Chronic Disease Pathogenesis",
+      "src": "v1/kb/media/anemia-of-chronic-disease-fig1.webp",
+      "alt": "Illustration of anaemia of chronic disease: inflammatory cytokines stimulate hepatic hepcidin production, internalizing enterocyte and macrophage ferroportin channels, trapping intracellular iron and restricting bone marrow erythropoiesis.",
+      "caption": "Hepatic hepcidin-mediated ferroportin inhibition causing macrophage iron trapping and restricted erythropoiesis. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

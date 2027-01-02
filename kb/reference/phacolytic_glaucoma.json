@@ -1,6 +1,7 @@
 {
   "id": "phacolytic_glaucoma",
   "name": "phacolytic glaucoma",
+  "hyTerms": ["hypermature or morgagnian cataract","high-molecular-weight lens proteins","trabecular meshwork","calcium oxalate","pseudohypopyon","iridescent, floating particles","open angle","macrophage response","very high intraocular pressure","corneal oedema","Gonioscopy","Aqueous aspirate cytology","protein-laden macrophages","prompt cataract extraction","beta-blockers, alpha-agonists and carbonic anhydrase inhibitors","systemic acetazolamide","hyperosmotic agents","Topical corticosteroids","B-scan ultrasonography","intraocular pressure measurement","phacomorphic glaucoma","lens particle glaucoma","endophthalmitis","capsular rupture"],
   "aliases": [
     "lens protein glaucoma",
     "phacolytic open-angle glaucoma"
@@ -110,6 +111,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of phacolytic glaucoma."
+    },
+    {
+      "id": "phacolytic_glaucoma-phacomorphic-phacolytic-glaucoma-total-management-aao-aios",
+      "title": "Phacomorphic & Phacolytic Glaucoma Total Management (AAO / AIOS)",
+      "page": "/kb/pathways/phacomorphic-phacolytic-glaucoma-total-management-aao-aios.html"
     }
   ],
   "tables": [
@@ -479,6 +485,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "phacolytic-glaucoma-fig1",
+      "type": "image",
+      "title": "Phacolytic glaucoma pathophysiology and gonioscopy",
+      "src": "v1/kb/media/phacolytic-glaucoma-fig1.webp",
+      "alt": "Anterior chamber cross section illustrating high-molecular-weight lens protein escaping an intact hypermature cataract capsule, engulfed by macrophages that obstruct the open trabecular meshwork.",
+      "caption": "Illustration showing Morgagnian cataract leaking protein, macrophage trabecular obstruction, and elevated intraocular pressure. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

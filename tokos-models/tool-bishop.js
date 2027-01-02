@@ -17,7 +17,6 @@
     id: "bishop", kind: "tool", group: "obstetrics", level: "mbbs", review: "ai_drafted",
     title: { en: "Bishop score", hi: "बिशप स्कोर" },
     sources: [
-      { label: "Bishop EH. Pelvic scoring for elective induction. Obstet Gynecol 1964;24:266-8 (table as reproduced in Wikipedia, Bishop score)", url: "https://en.wikipedia.org/wiki/Bishop_score" },
       { label: "Bishop table reproduced in the Ayder Referral Hospital induction study, PMC7147044", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7147044/" },
       { label: "NICE NG207 Inducing labour, 2021, 1.4 (Bishop score 6 or less: dinoprostone or mechanical method; more than 6: amniotomy and oxytocin)", url: "https://www.nice.org.uk/guidance/ng207" },
       { label: "Modifiers (+1 pre-eclampsia, +1 each prior vaginal delivery; -1 postdates, nulliparity, PPROM), FPnotebook Bishop Score", url: "https://fpnotebook.com/OB/Exam/BshpScr.htm" }

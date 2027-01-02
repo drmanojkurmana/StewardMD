@@ -1,0 +1,247 @@
+{
+ "v": 1,
+ "module": "obg-anatomy-development",
+ "subject": "obstetrics-gynaecology",
+ "title": "Levator Ani and Mullerian Anomalies",
+ "minutes": 6,
+ "gen": "AI",
+ "quiz": [],
+ "steps": [
+  {
+   "tx": "The broad muscular sling forming the main pelvic floor is the **levator ani**. Puborectalis, pubococcygeus and iliococcygeus parts cradle the pelvic organs and maintain continence angles. Obstetric avulsion of its pubic attachments explains many prolapses. Avulsion affects roughly one in five women after a first vaginal birth and is commoner after forceps.",
+   "say": "Levator ani slings the pelvic floor and its obstetric avulsion explains many prolapses.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/ana-pelvis-perineum-s1.webp",
+    "alt": "Superior and coronal views of the female pelvic diaphragm showing levator ani (puborectalis, pubococcygeus, iliococcygeus) and coccygeus pierced by urethra, vagina, and anal canal.",
+    "caption": "Superior and coronal views of the female pelvic diaphragm showing levator ani (puborectalis, pubococcygeus, iliococcygeus) and coccygeus pierced by urethra, vagina, and anal canal. Pelvic diaphragm (levator ani and coccygeus) and pelvic floor hiatuses.",
+    "ar": 1.3333
+   }
+  },
+  {
+   "tx": "Failure of Mullerian duct fusion or resorption producing uterine malformations forms **Mullerian anomalies**. They range from septate uterus to absent uterus with functioning ovaries. Renal anomalies accompany them in about a third of cases. The levator is the muscle group, and naming puborectalis, pubococcygeus and iliococcygeus separately earns examination marks.",
+   "say": "Mullerian anomalies range from septate uterus to absent uterus with renal associations.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Defect",
+     "Result"
+    ],
+    "rows": [
+     [
+      "No development",
+      "Absent uterus"
+     ],
+     [
+      "No fusion",
+      "Bicornuate, didelphys"
+     ],
+     [
+      "No resorption",
+      "Septate uterus"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "The sling maintaining the anorectal angle for faecal continence is **puborectalis**. Its relaxation permits defecation, its tonic contraction prevents leakage at rest. Levator assessment includes testing this muscle specifically. On digital palpation its strength is graded on the Oxford scale from zero to five.",
+   "say": "Puborectalis maintains the anorectal angle for continence by tonic contraction.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "n0",
+      "label": "Tonic contraction"
+     },
+     {
+      "id": "n1",
+      "label": "Angle maintained"
+     },
+     {
+      "id": "n2",
+      "label": "Continence preserved"
+     },
+     {
+      "id": "n3",
+      "label": "Relaxation permits defecation"
+     }
+    ],
+    "edges": [
+     [
+      "n0",
+      "n1"
+     ],
+     [
+      "n1",
+      "n2"
+     ],
+     [
+      "n2",
+      "n3"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "The pelvic diaphragm is three muscles with three jobs. Iliococcygeus and **pubococcygeus** make the sheet from the pubis and the fascia over obturator internus back to the coccyx. Puborectalis is the separate sling that keeps the anorectal angle. On vaginal examination the finger turns backward and the woman is asked to squeeze. The squeeze felt is puborectalis, scored on the modified Oxford scale from no contraction to a strong hold against resistance. A squeeze missing on one side raises the question of avulsion from the pubic bone.",
+   "say": "Pubococcygeus and iliococcygeus form the sheet of the pelvic floor, and puborectalis is the sling at the anorectal junction. The examining finger feels that sling squeeze and grades it on the Oxford scale.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/need-m574-obg-anatomy-development-levator-ani.webp",
+    "alt": "Female pelvic floor showing pubococcygeus, puborectalis and iliococcygeus, with a finger palpating the sling.",
+    "caption": "The levator ani is labelled as pubococcygeus, puborectalis and iliococcygeus, with a finger on puborectalis during examination. Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
+   "tx": "Imaging levator avulsion by ultrasound or MRI predicts prolapse recurrence after surgery, termed **levator assessment**. Bilateral avulsion roughly doubles recurrence risk. It increasingly informs choice between vaginal and abdominal repair routes. Tomographic ultrasound slices at the plane of minimal hiatal dimensions show the avulsion best.",
+   "say": "Levator assessment predicts prolapse recurrence and informs repair route choice.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/kb/media/anorectal-abscess-fig1.webp",
+    "alt": "Pelvic floor anatomy context.",
+    "caption": "Pelvic floor context. [Credit: StewardMD]",
+    "ar": 1.5
+   }
+  },
+  {
+   "tx": "The gap in levator ani where urethra, vagina and rectum pass through is the **urogenital hiatus**. Enlargement of this gap, called ballooning, correlates with prolapse severity. It is measured on imaging at rest and on strain. Hiatal area over 25 square centimetres on Valsalva counts as severe ballooning in imaging studies.",
+   "say": "The urogenital hiatus enlarges with prolapse severity on imaging.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Normal hiatus",
+     "points": [
+      "Organs supported",
+      "No descent"
+     ]
+    },
+    "right": {
+     "title": "Ballooned hiatus",
+     "points": [
+      "Gap enlarged",
+      "Prolapse descends"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Supervised exercises strengthening levator function treat early prolapse and incontinence as **pelvic floor training**. Supervised programmes outperform leaflet instructions substantially in trials. A third of women cannot contract correctly without teaching. Three months of supervised training is the trial standard before judging whether surgery is needed.",
+   "say": "Pelvic floor training needs supervision because a third cannot contract correctly alone.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Element",
+     "Programme"
+    ],
+    "rows": [
+     [
+      "Supervision",
+      "Physiotherapist taught"
+     ],
+     [
+      "Duration",
+      "Three months minimum"
+     ],
+     [
+      "Benefit",
+      "Early prolapse, incontinence"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Denervation of levator during vaginal delivery contributes to later prolapse beyond direct tearing, called **neurogenic injury**. Pudendal stretch during long second stages is the underlying mechanism. This explains prolapse in women without visible tears. Pudendal nerve terminal motor latency lengthens after long second stages, providing the test evidence for this injury.",
+   "say": "Neurogenic levator injury from pudendal stretch explains prolapse without visible tears.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "n0",
+      "label": "Long second stage"
+     },
+     {
+      "id": "n1",
+      "label": "Pudendal nerve stretched"
+     },
+     {
+      "id": "n2",
+      "label": "Muscle weakened silently"
+     },
+     {
+      "id": "n3",
+      "label": "Late prolapse"
+     }
+    ],
+    "edges": [
+     [
+      "n0",
+      "n1"
+     ],
+     [
+      "n1",
+      "n2"
+     ],
+     [
+      "n2",
+      "n3"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "The stage on that chart does not tell the whole story of why the prolapse happened. Denervation of the levator ani during vaginal birth contributes to later descent beyond any direct tear, and this is **neurogenic injury**. Stretch of the pudendal nerve in a long second stage is the mechanism. It explains prolapse in women who have no visible laceration. Pudendal nerve terminal motor latency lengthens after a prolonged second stage, and that delay is the test evidence.",
+   "say": "Pudendal stretch during a long second stage denervates the levator ani. This neurogenic injury accounts for later prolapse even when no tear was seen. Prolonged pushing lengthens pudendal terminal motor latency, which is the measurable evidence of the nerve damage.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/need-m575-obg-anatomy-development-levator-ani.webp",
+    "alt": "A flowchart uses Pelvic Organ Prolapse Quantification stage to choose conservative care or surgical pelvic floor reconstruction.",
+    "caption": "Lower stages are directed toward non operative measures, and higher stages toward reconstruction, using the POP Q examination as the branch point. Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
+   "tx": "Staging systems earn their keep only when they change what happens next. **Classification guided care** in prolapse means the grade and compartment decide between pessary, pelvic floor training and a named operation, rather than one default repair for everyone. Mild descent with few symptoms rarely needs surgery at all. Recording the classification at every visit also makes deterioration measurable instead of a matter of competing impressions years apart.",
+   "say": "Prolapse grade and compartment should choose between pessary, exercises and surgery. Recording the classification makes later deterioration measurable.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/need-m625-obg-anatomy-development-levator-ani.webp",
+    "alt": "Image showing prolapse classification guiding choice of treatment.",
+    "caption": "Prolapse stages are shown matched to pessary, exercise and surgical options. Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
+   "tx": "Mullerian anomaly classification by American and European systems guides surgery, termed **classification guided care**. Septate uteri are resected hysteroscopically; bicornuate rarely need unification surgery. Correct typing prevents operations on the wrong anomaly. The ESHRE and ESGE system grades septa by wall thickness ratios, replacing vague descriptive terms.",
+   "say": "Classification guided care resects septate uteri but rarely unifies bicornuate ones.",
+   "vis": {
+    "kind": "image",
+    "src": "clinix/media/skills/skill-exam-obg-preg_prep_inspect.webp",
+    "alt": "Mullerian anomaly assessment.",
+    "caption": "Anomaly assessment. [Credit: StewardMD]",
+    "ar": 1.5
+   }
+  },
+  {
+   "tx": "Obstructed anomalies present at puberty with pain and amenorrhoea, needing **adolescent presentation awareness**. Imperforate hymen and transverse septum trap menstrual blood as haematocolpos. Timely drainage preserves fertility completely in these girls. A bluish bulging membrane with a pelvic mass above it in a 13 year old is imperforate hymen until disproved.",
+   "say": "Obstructed Mullerian anomalies present at puberty and timely drainage preserves fertility.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Haematocolpos",
+     "points": [
+      "Cyclic pain, no flow",
+      "Bluish hymen or septum"
+     ]
+    },
+    "right": {
+     "title": "MRKH",
+     "points": [
+      "No pain, normal hormones",
+      "Absent uterus"
+     ]
+    }
+   }
+  }
+ ]
+}

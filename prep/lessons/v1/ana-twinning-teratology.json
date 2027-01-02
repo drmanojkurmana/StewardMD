@@ -3,7 +3,7 @@
  "module": "ana-twinning-teratology",
  "subject": "anatomy",
  "title": "Twinning, teratogens and congenital anomalies",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "Development in the uterus has three phases. The **germinal phase** runs from day 0 to about week 3, the **embryonic period** runs from week 4 to week 8 and is the period of organogenesis, and the fetal phase runs from about week 8 to term. Organogenesis is therefore most vulnerable in weeks 4 to 8, when the main organ systems form from the three germinal layers.",
@@ -74,6 +74,17 @@
    }
   },
   {
+   "tx": "The embryo carries glowing colour bands along the head to tail axis with small **forelimb** and hindlimb buds bulging at matching levels. These bands mark **HOX gene** patterning, which assigns each segment its identity along the body. The lesson dates the forelimb bud near day 26 and the **hindlimb bud** near day 28, with limbs most open to teratogens between weeks four and seven.",
+   "say": "This embryo render paints HOX expression as colour bands running from head to tail, with the forelimb and hindlimb buds sprouting at their set levels. Position along the axis is assigned by HOX genes, so misexpression can shift where a limb forms. The lesson teaches that the forelimb bud appears around day 26 and the hindlimb bud around day 28. The limbs are most vulnerable to teratogens between weeks four and seven, inside the organogenesis window.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/ana-twinning-teratology-gen1.webp",
+    "alt": "The embryo render shows colour HOX bands along the head to tail axis beside the forelimb and hindlimb buds.",
+    "caption": "Embryo with HOX bands setting limb bud positions, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Anomalies are classed by mechanism. A **malformation** is an intrinsic developmental defect giving a primary structural error. A **deformation** is an extrinsic force acting on a normally formed structure. A **disruption** is secondary damage to a normally developing organ, as in amniotic band syndrome. A **sequence** is a cluster of anomalies from one primary event.",
    "say": "Anomalies are classed by mechanism. A malformation is an intrinsic developmental defect giving a primary structural error. A deformation is an abnormal development caused by an extrinsic force. A disruption is secondary damage to a normally developing organ, as in amniotic band syndrome. A sequence is a cluster of anomalies arising from one primary event.",
    "vis": {
@@ -124,6 +135,51 @@
       "Intermingled cell lines"
      ]
     }
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Dizygotic fraternal twins always develop with separate dichorionic diamniotic placentas. In monozygotic identical twins, embryonic splitting within day three produces dichorionic diamniotic twinning. Splitting between days four and eight yields monochorionic diamniotic twinning, the most frequent variety. Splitting between days eight and twelve produces monochorionic monoamniotic twins, vulnerable to umbilical cord entanglement. Splitting after day twelve causes conjoined twins. Thalidomide causes phocomelia limb reduction, while isotretinoin induces severe craniofacial and aortic arch malformations.",
+   "say": "Dizygotic fraternal twins always develop with separate dichorionic diamniotic placentas. In monozygotic identical twins, embryonic splitting within day three produces dichorionic diamniotic twinning. Splitting between days four and eight yields monochorionic diamniotic twinning, the most frequent variety. Splitting between days eight and twelve produces monochorionic monoamniotic twins, vulnerable to umbilical cord entanglement. Splitting after day twelve causes conjoined twins. Thalidomide causes phocomelia limb reduction, while isotretinoin induces severe craniofacial and aortic arch malformations.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Dichorionic diamniotic timing",
+      "Splitting during morula stage before day three"
+     ],
+     [
+      "Monochorionic diamniotic timing",
+      "Splitting of inner cell mass between days 4 and 8"
+     ],
+     [
+      "Monochorionic monoamniotic timing",
+      "Splitting of embryonic disc between days 8 and 12"
+     ],
+     [
+      "Conjoined twinning timing",
+      "Incomplete embryonic disc cleavage after day twelve"
+     ],
+     [
+      "Twin-twin transfusion syndrome",
+      "Unbalanced deep arteriovenous anastomoses in monochorionic placentas"
+     ],
+     [
+      "Thalidomide teratogenic defect",
+      "Phocomelia and amelia limb bud arrest at weeks 4-8"
+     ],
+     [
+      "Isotretinoin embryopathy",
+      "Microtia, thymic aplasia, cleft palate, neural crest defects"
+     ],
+     [
+      "Warfarin teratogenic hallmark",
+      "Nasal hypoplasia and stippled epiphyses chondrodysplasia punctata"
+     ]
+    ]
    }
   }
  ],

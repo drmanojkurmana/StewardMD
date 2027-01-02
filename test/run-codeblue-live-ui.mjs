@@ -332,7 +332,7 @@ try {
   ok(await ev(`return document.querySelectorAll('${CBL} [data-state="flowchart"] .cbl-node').length >= 5;`) === true, "flowchart has nodes");
   ok(await ev(`return document.querySelectorAll('${CBL} [data-state="flowchart"] .cbl-node .cbl-gsrc').length === 0;`) === true, "flowchart nodes carry no repeated citation");
   ok(await ev(`return document.querySelectorAll('${CBL} [data-state="flowchart"] .cbl-flowsrc').length === 1;`) === true, "flowchart shows its source once");
-  ok(await ev(`return document.querySelector('${CBL} [data-state="flowchart"] .cbl-flowsrc').textContent === "Source: AHA 2020 adult cardiac arrest algorithm";`) === true, "flowchart source footnote text");
+  ok(await ev(`return document.querySelector('${CBL} [data-state="flowchart"] .cbl-flowsrc').textContent === "Reference: AHA 2020 adult cardiac arrest algorithm";`) === true, "flowchart source footnote text");
   ok(await ev(`return document.querySelector('${CBL} [data-state="flowchart"]').textContent.indexOf("Non-shockable rhythm.") >= 0;`) === true, "flowchart writes Non-shockable with a hyphen");
   ok(await ev(`return document.querySelector('${CBL} [data-state="flowchart"]').textContent.indexOf("Non shockable") < 0;`) === true, "no unhyphenated Non shockable label");
   ok(await ev(`return !document.querySelector('${CBL} [data-state="reference-grid"] .cbl-refprompts');`) === true, "no duplicated prompts inside reference tiles");
@@ -417,7 +417,9 @@ try {
   await click(`${CBL} [data-act="tile-pause"]`);
   ok(await until(`return document.querySelector('${CBL} .cbl-due').getAttribute("data-level") === "paused";`, 5000), "paused: strip shows Paused with word");
   await shot("paused", true);
+  await sleep(1600);
   await click(`${CBL} [data-act="tile-pause"]`);
+  ok(await ev(`var e=CodeBlueLive._rt.session().events, a=e.filter(function(x){return x.kind==="pauseStart"}).pop(), b=e.filter(function(x){return x.kind==="resume"}).pop(); var d=b.elapsed-a.elapsed; return d>=1.4&&d<=3.5;`) === true, "a phone pause has its real length");
   ok(await until(`return document.querySelector('${CBL} .cbl-due').getAttribute("data-level") === "running";`, 5000), "resume from pause");
 
   await ev(`CodeBlueLive._rt.setElapsed(120); return 1;`);

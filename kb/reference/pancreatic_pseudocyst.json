@@ -1,6 +1,7 @@
 {
   "id": "pancreatic_pseudocyst",
   "name": "Pancreatic pseudocyst",
+  "hyTerms": ["without a true epithelial lining","fibrous and granulation tissue","around four weeks to mature","high amylase within aspirated fluid","cystgastrostomy or cystduodenostomy","pseudoaneurysm","Contrast-enhanced CT of the abdomen","Endoscopic ultrasound with fluid aspiration","MRCP or ERP","Serum amylase and lipase","Acute peripancreatic fluid collection","walled-off necrosis","Cystic pancreatic neoplasm","intraductal papillary mucinous neoplasm","Endoscopic ultrasound-guided transmural drainage","Endoscopic transpapillary drainage","pancreatic duct stenting","angiographic embolisation","palpable epigastric mass","early satiety","ruptures into the peritoneum","erodes into a vessel","gastrointestinal bleeding","Fever, rigors, and systemic sepsis","gastric outlet or biliary obstruction"],
   "aliases": [
     "pseudocyst of the pancreas",
     "pancreatic fluid collection",
@@ -107,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of pancreatic pseudocyst."
+    },
+    {
+      "id": "pancreatic_pseudocyst-pancreatic-pseudocyst-total-management-acg-2024-esge-aga",
+      "title": "Pancreatic Pseudocyst Total Management (ACG 2024 / ESGE / AGA)",
+      "page": "/kb/pathways/pancreatic-pseudocyst-total-management-acg-2024-esge-aga.html"
     }
   ],
   "tables": [
@@ -456,6 +462,29 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "pancreatic-pseudocyst-fig1",
+      "type": "image",
+      "title": "Pancreatic Pseudocyst CT",
+      "src": "v1/kb/media/pancreatic-pseudocyst-fig1.webp",
+      "alt": "Axial abdominal CT showing round walled fluid collection near pancreatic body compressing the stomach.",
+      "caption": "Abdominal CT showing walled peripancreatic fluid collection. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "pancreatic-pseudocyst-fig2",
+      "type": "image",
+      "title": "Pancreatic pseudocyst on coronal contrast CT",
+      "src": "v1/kb/media/pancreatic-pseudocyst-fig2.webp",
+      "alt": "Coronal contrast CT showing a large well-defined fluid collection in the lesser sac compressing the stomach.",
+      "caption": "Coronal contrast CT shows a large well-defined fluid collection occupying the lesser sac with a thin mature wall, compressing the adjacent stomach. Small ECG electrode dots are visible on the skin surface at the upper image edges. Image: JasonRobertYoungMD, CC BY-SA 4.0, Wikimedia Commons.",
+      "ar": 0.7889,
+      "licence": "CC BY-SA 4.0",
+      "author": "JasonRobertYoungMD",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pancreatic_Pseudocyst.PNG"
     }
   ]
 }

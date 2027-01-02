@@ -1,0 +1,264 @@
+{
+  "id": "enr2-endoscopic-sinus-anatomy",
+  "unit": "enr2",
+  "level": "resident",
+  "minutes": 8,
+  "review": {
+    "status": "ai_drafted",
+    "verify": [
+      "Keros classification depth: type I 1 to 3 mm, type II 4 to 7 mm, type III 8 to 16 mm",
+      "CLOSE preoperative CT checklist (Cribriform plate/Keros, Lamina papyracea, Onodi cell, Sphenoid pneumatisation, Ethmoidal arteries)",
+      "Three-pass nasal endoscopy sequence (docs/otos/rules-scope.md S2)"
+    ]
+  },
+  "competencies": ["EN3.2"],
+  "title": {
+    "en": "Endoscopic sinus anatomy and CT checklist",
+    "hi": "एंडोस्कोपिक साइनस रचना और CT चेकलिस्ट"
+  },
+  "idea": {
+    "en": "Safe endoscopic sinus surgery starts on the coronal CT before the first incision. Read the skull base ([[enr2-keros]]), orbit, [[enr2-onodi]], sphenoid wall and ethmoidal arteries every time.",
+    "hi": "सुरक्षित एंडोस्कोपिक साइनस सर्जरी पहले चीरे से पहले कोरोनल CT पर शुरू होती है। हर बार खोपड़ी के आधार ([[enr2-keros]]), आँख की दीवार, [[enr2-onodi]], स्फीनॉइड और एथमॉइडल धमनियों को जाँचें।"
+  },
+  "see": {
+    "img": "learn/media/enr2-endoscopic-sinus-anatomy.webp",
+    "w": 960,
+    "h": 717,
+    "alt": {
+      "en": "Coronal CT scan of the paranasal sinuses showing the opacified ethmoid air cells, nasal septum, bilateral maxillary sinus mucosal thickening, lamina papyracea and the ostiomeatal complex.",
+      "hi": "पैरानेज़ल साइनस का कोरोनल CT स्कैन जिसमें भरे हुए एथमॉइड एयर सेल्स, नाक का सेप्टम, दोनों मैक्सिलरी साइनस की मोटी झिल्ली, लैमिना पैपिरेसिया और ऑस्टियोमीटल कॉम्प्लेक्स दिख रहे हैं।"
+    },
+    "caption": {
+      "en": "Preoperative coronal sinus CT showing the nasal septum, ethmoid cells, lamina papyracea, maxillary sinuses and ostiomeatal complex.",
+      "hi": "सर्जरी से पहले कोरोनल साइनस CT जिसमें सेप्टम, एथमॉइड कोशिकाएँ, लैमिना पैपिरेसिया, मैक्सिलरी साइनस और ऑस्टियोमीटल कॉम्प्लेक्स दिखते हैं।"
+    },
+    "credit": "StewardMD original",
+    "hotspots": [
+      {
+        "x": 0.44,
+        "y": 0.35,
+        "label": {
+          "en": "Ethmoid air cells",
+          "hi": "एथमॉइड वायु कोशिकाएँ"
+        },
+        "note": {
+          "en": "Check the height and symmetry of the ethmoid roof (fovea ethmoidalis) on both sides before opening cells.",
+          "hi": "कोशिकाएँ खोलने से पहले दोनों तरफ़ एथमॉइड छत की ऊँचाई और समानता जाँचें।"
+        }
+      },
+      {
+        "x": 0.5,
+        "y": 0.58,
+        "label": {
+          "en": "Nasal septum",
+          "hi": "नाक का सेप्टम"
+        },
+        "note": {
+          "en": "Significant deviation narrows endoscopic access to the middle meatus and may need septoplasty first.",
+          "hi": "ज़्यादा टेढ़ापन मिडिल मीएटस तक पहुँच संकरा करता है; पहले सेप्टोप्लास्टी लग सकती है।"
+        }
+      },
+      {
+        "x": 0.59,
+        "y": 0.52,
+        "label": {
+          "en": "Ostiomeatal complex",
+          "hi": "ऑस्टियोमीटल कॉम्प्लेक्स"
+        },
+        "note": {
+          "en": "Uncinate process, ethmoid infundibulum and maxillary ostium form the main target of functional surgery.",
+          "hi": "अनसिनेट प्रोसेस, एथमॉइड इन्फंडिबुलम और मैक्सिलरी ओस्टियम सर्जरी के मुख्य लक्ष्य होते हैं।"
+        }
+      },
+      {
+        "x": 0.29,
+        "y": 0.68,
+        "label": {
+          "en": "Maxillary sinus",
+          "hi": "मैक्सिलरी साइनस"
+        },
+        "note": {
+          "en": "Look for a Haller cell (infraorbital ethmoid cell) narrowing its natural drainage opening.",
+          "hi": "प्राकृतिक मुख को संकरा करने वाले हैलर सेल (infraorbital ethmoid cell) की जाँच करें।"
+        }
+      },
+      {
+        "x": 0.58,
+        "y": 0.34,
+        "label": {
+          "en": "Lamina papyracea",
+          "hi": "लैमिना पैपिरेसिया"
+        },
+        "note": {
+          "en": "Paper-thin medial orbital wall. Any dehiscence here risks orbital fat or medial rectus injury during ethmoidectomy.",
+          "hi": "आँख की कागज़ जैसी पतली भीतरी दीवार। यहाँ किसी दरार से सर्जरी में चर्बी या मीडियल रेक्टस चोटिल हो सकती है।"
+        }
+      }
+    ]
+  },
+  "why": {
+    "steps": [
+      {
+        "en": "Use the three-pass diagnostic endoscopy before planning surgery: pass 1 along the floor to the choana and nasopharynx; pass 2 medial to the middle turbinate to the superior meatus and sphenoethmoidal recess; pass 3 laterally under the middle turbinate into the middle meatus.",
+        "hi": "सर्जरी से पहले तीन-पास एंडोस्कोपी करें: पास 1 फर्श से कोएना और नेज़ोफ़ेरिंग्स; पास 2 मिडिल टर्बिनेट के भीतर से सुपीरियर मीएटस और स्फीनोएथमॉइडल रिसेस; पास 3 मिडिल टर्बिनेट के नीचे मिडिल मीएटस में।"
+      },
+      {
+        "en": "Read the middle turbinate attachments: front to skull base, middle (basal lamella) sloping to the lamina papyracea to separate anterior from posterior ethmoid cells, and posterior curving onto the lateral wall at the crista ethmoidalis (landmark for the sphenopalatine artery).",
+        "hi": "मिडिल टर्बिनेट के जुड़ाव पढ़ें: आगे खोपड़ी के आधार से, बीच की बेसल लैमेला (basal lamella) लैमिना पैपिरेसिया तक जो आगे और पीछे के एथमॉइड बाँटती है, और पीछे क्रिस्टा एथमॉइडलिस (स्फीनोपैलेटाइन धमनी का निशान) पर।"
+      },
+      {
+        "en": "Run the CLOSE checklist on every coronal and axial CT before theatre: Cribriform plate and [[enr2-keros]] depth, Lamina papyracea, [[enr2-onodi]] cell, Sphenoid pneumatisation and carotid/optic wall dehiscence, and Ethmoidal arteries.",
+        "hi": "हर कोरोनल और एक्सियल CT पर थिएटर से पहले CLOSE जाँच करें: Cribriform प्लेट व [[enr2-keros]] गहराई, Lamina papyracea, [[enr2-onodi]], Sphenoid फैलाव व कैरोटिड/ऑप्टिक दीवार, और Ethmoidal धमनियाँ।"
+      },
+      {
+        "en": "Grade olfactory fossa depth by [[enr2-keros]]: type I (1 to 3 mm), type II (4 to 7 mm, commonest) and type III (8 to 16 mm, long thin lateral lamella at highest risk of iatrogenic CSF leak). Always check right-to-left asymmetry.",
+        "hi": "[[enr2-keros]] से ऑलफ़ैक्टरी फ़ॉसा गहराई नापें: टाइप I (1 से 3 mm), टाइप II (4 से 7 mm, सबसे आम) और टाइप III (8 से 16 mm, सबसे ज़्यादा CSF रिसाव ख़तरा)। दोनों ओर असमानता ज़रूर देखें।"
+      },
+      {
+        "en": "Key ethmoid variants change dissection: agger nasi cell (anterior to frontal recess, most constant), Haller cell (infraorbital, narrows maxillary ostium), concha bullosa (pneumatised middle turbinate) and [[enr2-onodi]] (posterior ethmoid cell overhanging the sphenoid, cradling the optic nerve).",
+        "hi": "महत्वपूर्ण एथमॉइड रूपांतर: एगर नेज़ाई (फ्रंटल रिसेस के आगे), हैलर सेल (आँख के फर्श के नीचे, मैक्सिलरी मुख सँकरा करे), कॉन्का बुलोसा (फूला मिडिल टर्बिनेट) और [[enr2-onodi]] (स्फीनॉइड के ऊपर, ऑप्टिक नर्व के पास)।"
+      },
+      {
+        "en": "Find the anterior ethmoidal artery on coronal CT as a small nipple or beak along the medial orbital roof. When it hangs below the skull base on a mesentery inside an air cell, powered or biting instruments can retract it into the orbit causing a retrobulbar haematoma.",
+        "hi": "कोरोनल CT पर आँख की भीतरी छत पर एंटीरियर एथमॉइडल धमनी की नोक (beak) देखें। जब यह खोपड़ी के आधार से नीचे झूलती है तो कटकर आँख में घुसकर रेट्रोबल्बर हीमेटोमा कर सकती है।"
+      },
+      {
+        "en": "Inside the sphenoid sinus, verify sellar vs presellar vs conchal pneumatisation and watch for bony dehiscence over the internal carotid artery or optic nerve; never pull hard on intersinus septa that insert directly onto the carotid canal.",
+        "hi": "स्फीनॉइड साइनस में सेलार, प्रीसेलार या कॉन्कल बनावट देखें और कैरोटिड धमनी व ऑप्टिक नर्व की खुली दीवार पहचानें; कैरोटिड कैनाल से जुड़ी भीतरी दीवार को ज़ोर से कभी न तोड़ें।"
+      }
+    ],
+    "analogy": {
+      "en": "Reading the sinus CT beforehand is flying with a terrain map; entering the posterior ethmoid without checking for an Onodi cell is flying into fog around power lines.",
+      "hi": "पहले से साइनस CT पढ़ना नक्शा देखकर उड़ने जैसा है; ओनोडी सेल जाँचे बिना पीछे एथमॉइड में जाना धुंध में बिजली के तारों के बीच उड़ना है।"
+    }
+  },
+  "spot": [
+    {
+      "en": "A low, asymmetric fovea ethmoidalis on the right side is the classic trap for a CSF leak during right ethmoidectomy.",
+      "hi": "एक ओर नीची, असमान एथमॉइड छत सर्जरी में CSF रिसाव का सबसे आम जाल है।"
+    },
+    {
+      "en": "If the anterior ethmoidal artery is seen hanging below the skull base in a well-pneumatised supraorbital cell, slow down and stay inferior.",
+      "hi": "अगर एंटीरियर एथमॉइडल धमनी खोपड़ी के आधार से नीचे लटकती दिखे तो धीमे हों और नीचे की ओर रहें।"
+    },
+    {
+      "en": "Stay low and medial when entering the sphenoid sinus to avoid the optic nerve and carotid artery sitting superolaterally.",
+      "hi": "स्फीनॉइड साइनस में प्रवेश करते समय नीचे और भीतर रहें ताकि ऊपर-बाहर की ऑप्टिक नर्व और कैरोटिड सुरक्षित रहें।"
+    }
+  ],
+  "todo": [
+    {
+      "en": "Complete a written CLOSE checklist on three preoperative coronal sinus CTs before assisting in your next FESS list.",
+      "hi": "अगली FESS सूची में सहायता से पहले तीन कोरोनल साइनस CT पर लिखित CLOSE चेकलिस्ट भरें।"
+    },
+    {
+      "en": "Locate the crista ethmoidalis and basal lamella on a cadaver, trainer or supervised rigid nasal endoscopy video.",
+      "hi": "निरीक्षण में रिजिड नेज़ल एंडोस्कोपी या मॉडल पर क्रिस्टा एथमॉइडलिस और बेसल लैमेला पहचानें।"
+    }
+  ],
+  "remember": {
+    "en": "Run CLOSE before every sinus operation: Cribriform (Keros I to III), Lamina papyracea, Onodi cell (optic nerve), Sphenoid walls and Ethmoidal arteries.",
+    "hi": "हर साइनस सर्जरी से पहले CLOSE जाँचें: क्रिब्रिफ़ॉर्म (Keros I से III), लैमिना पैपिरेसिया, ओनोडी सेल (ऑप्टिक नर्व), स्फीनॉइड दीवार और एथमॉइडल धमनियाँ।"
+  },
+  "check": [
+    {
+      "q": {
+        "en": "Which Keros type carries the highest risk of CSF leak during endoscopic ethmoidectomy?",
+        "hi": "एंडोस्कोपिक एथमॉइडेक्टोमी में किस केरोस टाइप में CSF रिसाव का सबसे ज़्यादा ख़तरा है?"
+      },
+      "o": [
+        {
+          "en": "Type I with 1 to 3 mm depth",
+          "hi": "टाइप I (1 से 3 mm गहराई)"
+        },
+        {
+          "en": "Type II with 4 to 7 mm depth",
+          "hi": "टाइप II (4 से 7 mm गहराई)"
+        },
+        {
+          "en": "Type III with 8 to 16 mm",
+          "hi": "टाइप III (8 से 16 mm गहराई)"
+        },
+        {
+          "en": "All types carry equal risk",
+          "hi": "सभी टाइप में बराबर ख़तरा"
+        }
+      ],
+      "a": 2,
+      "why": {
+        "en": "Keros type III has a tall, thin lateral lamella (8 to 16 mm) that is easily breached. Type II is commonest but carries lower risk than type III.",
+        "hi": "केरोस टाइप III में लंबी पतली लैटरल लैमेला (8 से 16 mm) होती है जो आसानी से टूट सकती है। टाइप II सबसे आम है पर जोखिम टाइप III से कम है।"
+      }
+    },
+    {
+      "q": {
+        "en": "Which structure is at direct risk inside a large Onodi (sphenoethmoidal) cell?",
+        "hi": "बड़े ओनोडी सेल (स्फीनोएथमॉइडल सेल) के अंदर कौन सी संरचना सीधे ख़तरे में होती है?"
+      },
+      "o": [
+        {
+          "en": "The nasolacrimal duct",
+          "hi": "नेज़ोलैक्रिमल डक्ट"
+        },
+        {
+          "en": "The optic nerve canal",
+          "hi": "ऑप्टिक नर्व कैनाल"
+        },
+        {
+          "en": "The infraorbital nerve",
+          "hi": "इंफ्राऑर्बिटल नर्व"
+        },
+        {
+          "en": "The greater palatine",
+          "hi": "ग्रेटर पैलेटाइन धमनी"
+        }
+      ],
+      "a": 1,
+      "why": {
+        "en": "An Onodi cell lies superolateral to the sphenoid, placing the optic nerve (and sometimes carotid) in its wall. The infraorbital nerve instead relates to Haller cells and the maxillary roof.",
+        "hi": "ओनोडी सेल स्फीनॉइड के ऊपर-बाहर होता है, जिससे ऑप्टिक नर्व (और कभी कैरोटिड) इसकी दीवार में आती है। इंफ्राऑर्बिटल नर्व हैलर सेल व मैक्सिलरी छत के पास होती है।"
+      }
+    },
+    {
+      "q": {
+        "en": "Which middle turbinate attachment separates the anterior and posterior ethmoid air cells?",
+        "hi": "मिडिल टर्बिनेट का कौन सा जुड़ाव आगे और पीछे के एथमॉइड एयर सेल्स को अलग करता है?"
+      },
+      "o": [
+        {
+          "en": "The uncinate process",
+          "hi": "अनसिनेट प्रोसेस"
+        },
+        {
+          "en": "The vertical lamella",
+          "hi": "वर्टिकल लैमेला"
+        },
+        {
+          "en": "The basal lamella",
+          "hi": "बेसल लैमेला"
+        },
+        {
+          "en": "The ethmoid bulla",
+          "hi": "एथमॉइड बुल्ला"
+        }
+      ],
+      "a": 2,
+      "why": {
+        "en": "The coronal middle portion (basal or ground lamella) attaches to the lamina papyracea and divides anterior from posterior ethmoids. The uncinate process sits anterior to the hiatus semilunaris.",
+        "hi": "बीच का कोरोनल हिस्सा (बेसल लैमेला) लैमिना पैपिरेसिया से जुड़कर आगे और पीछे के एथमॉइड बाँटता है। अनसिनेट प्रोसेस हायटस सेमील्युनैरिस के आगे रहता है।"
+      }
+    }
+  ],
+  "test": {
+    "mcqTopic": "nose-sinuses"
+  },
+  "glossary": [
+    "enr2-keros",
+    "enr2-onodi"
+  ],
+  "sources": [
+    "Keros P. On the practical value of differences in the level of the lamina cribrosa of the ethmoid. Z Laryngol Rhinol Otol 1962;41:809-813.",
+    "Wormald PJ. Endoscopic Sinus Surgery: Anatomy, Three-Dimensional Reconstruction, and Surgical Technique, 4th edition.",
+    "Otos endoscopy rules (docs/otos/rules-scope.md, S2)."
+  ]
+}

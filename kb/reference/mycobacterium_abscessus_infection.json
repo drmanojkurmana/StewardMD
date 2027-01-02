@@ -1,6 +1,7 @@
 {
   "id": "mycobacterium_abscessus_infection",
   "name": "Mycobacterium abscessus infection",
+  "hyTerms": ["rapidly growing mycobacterium","bronchiectasis","cystic fibrosis","granulomatous inflammation","direct inoculation","draining sinuses","biofilm formation","erm(41)","disseminated disease","abscessus","massiliense","bolletii","health-care-associated outbreaks","chronic pulmonary disease","catheter placement","Inducible macrolide resistance","prolonged incubation","macrolide-based therapy","Surgical resection","debridement","lung-transplantation candidacy","Catheter-related bloodstream infection","rpoB","hsp65 sequencing","Extended drug-susceptibility testing","High-resolution CT","nodular-bronchiectatic","cavitary disease","M. chelonae","M. fortuitum","Mycobacterium avium complex","Nocardiosis","multidrug therapy","amikacin","tigecycline","imipenem","cefoxitin","azithromycin"],
   "aliases": [
     "M. abscessus infection",
     "Mycobacterium abscessus complex infection",
@@ -109,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of mycobacterium abscessus infection."
+    },
+    {
+      "id": "mycobacterium_abscessus_infection-mycobacterium-abscessus-m-fortuitum-rgm-total-management-ats-ers-escmid-idsa-2020",
+      "title": "Mycobacterium abscessus & M. fortuitum (RGM) Total Management (ATS/ERS/ESCMID/IDSA 2020)",
+      "page": "/kb/pathways/mycobacterium-abscessus-m-fortuitum-rgm-total-management-ats-ers-escmid-idsa-2020.html"
     }
   ],
   "tables": [
@@ -476,6 +482,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "mycobacterium-abscessus-infection-fig1",
+      "type": "image",
+      "title": "Mycobacterium Abscessus Infection Features",
+      "src": "v1/kb/media/mycobacterium-abscessus-infection-fig1.webp",
+      "alt": "Illustration of pulmonary cavitation and surgical site infection alongside microbiological insets showing acid-fast bacilli, smooth and rough colony morphotypes, serpentine cording, and inducible erm41 macrolide resistance.",
+      "caption": "Torso diagram, cultures, and micrographs showing cavitary lung lesion, surgical abscess, and bacilli. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

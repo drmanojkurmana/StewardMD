@@ -1,6 +1,7 @@
 {
   "id": "merkel_cell_carcinoma",
   "name": "Merkel cell carcinoma",
+  "hyTerms": ["Merkel-cell polyomavirus","AEIOU","violaceous or red nodule","small round blue cells","salt-and-pepper chromatin","cytokeratin 20 (paranuclear dot)","TTF-1","sentinel lymph node biopsy","wide local excision","Mohs micrographic surgery","retinoblastoma protein signalling","tumour mutational burden","adjuvant radiotherapy","In-transit cutaneous satellite lesions","Metastatic small-cell lung carcinoma","Basal cell carcinoma","Amelanotic melanoma","Ewing sarcoma","PD-1 or PD-L1","completion lymph node dissection","nodal radiotherapy","radiosensitivity","transplant recipient"],
   "aliases": [
     "MCC",
     "cutaneous neuroendocrine carcinoma",
@@ -59,7 +60,8 @@
     ],
     "references": [
       "Rook's Textbook of Dermatology",
-      "WHO Classification of Skin Tumours"
+      "WHO Classification of Skin Tumours",
+      "FDA accelerated approval of retifanlimab for Merkel cell carcinoma (Mar 2023)"
     ],
     "crossLinks": [],
     "management": [
@@ -71,7 +73,7 @@
       "Offer adjuvant nodal radiotherapy to patients who decline or are not candidates for sentinel node biopsy.",
       "Consider adjuvant radiotherapy to the primary site for tumors at significant risk of local recurrence or with positive margins, reflecting the tumor's radiosensitivity.",
       "Reserve radiation alone, without surgery, for patients who are not surgical candidates, recognizing it controls the site less reliably and carries a higher risk of distant recurrence than complete resection.",
-      "Use PD-1 or PD-L1 checkpoint immunotherapy as first-line, standard-of-care systemic treatment for metastatic or unresectable disease, with better response rates in treatment-naive patients.",
+      "Use PD-1 or PD-L1 checkpoint immunotherapy (avelumab, pembrolizumab or retifanlimab) as first-line, standard-of-care systemic treatment for metastatic or unresectable disease, with better response rates in treatment-naive patients.",
       "Reserve cytotoxic chemotherapy, using regimens modeled on small-cell lung carcinoma treatment, mainly for palliation in patients not eligible for or who have progressed on checkpoint immunotherapy, since it has not shown a survival benefit.",
       "Consider neoadjuvant checkpoint immunotherapy before surgery for resectable disease as an investigational approach with promising early pathologic response data, pending larger comparative trials.",
       "Follow up with skin and lymph node exams every few months for the first two to three years, spacing out to annual or semiannual visits thereafter given the high recurrence risk.",
@@ -117,6 +119,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of merkel cell carcinoma."
+    },
+    {
+      "id": "merkel_cell_carcinoma-merkel-cell-carcinoma-mcc-total-management",
+      "title": "Merkel Cell Carcinoma (MCC) Total Management",
+      "page": "/kb/pathways/merkel-cell-carcinoma-mcc-total-management.html"
     }
   ],
   "tables": [
@@ -464,6 +471,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "merkel-cell-carcinoma-fig1",
+      "type": "image",
+      "title": "Merkel Cell Carcinoma Histopathology",
+      "src": "v1/kb/media/merkel-cell-carcinoma-fig1.webp",
+      "alt": "Skin diagram showing red-violaceous dermal nodule alongside micrographs depicting dermal sheets of neuroendocrine tumor cells, perinuclear dot-like CK20 staining, and electron-dense neurosecretory granules.",
+      "caption": "Skin cross section and micrographs showing violaceous nodule, neuroendocrine sheets, and CK20 dot. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

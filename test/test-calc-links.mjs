@@ -6,6 +6,7 @@ const document = {
   getElementById: () => null, addEventListener() {}, body: { appendChild() {} }
 };
 new Function("window", "document", src("../calculators.js"))(window, document);
+new Function("window", "document", src("../calculators-ext.js"))(window, document);
 new Function("window", "document", src("../calc-links.js"))(window, document);
 const CL = window.CALC_LINKS, ids = new Set(window.MEDCALC._calcs.map(c => c.id));
 let fail = 0;
@@ -21,6 +22,9 @@ ok(CL.forDisease("acute_pancreatitis").length <= 6, "capped at 6");
 // keyword fallback by name when id unknown
 ok(CL.forText("severe acute pancreatitis").includes("bisap"), "forText pancreatitis -> bisap");
 ok(CL.forText("community acquired pneumonia").includes("curb65"), "forText pneumonia -> curb65");
+ok(CL.forText("severe ARDS on ventilator").includes("peep_decremental"), "forText ARDS -> peep_decremental");
+ok(CL.forText("type 2 diabetes mellitus with hyperglycaemia").includes("basal_titration"), "forText T2DM -> basal_titration");
+ok(!CL.forText("diabetic ketoacidosis").includes("basal_titration"), "DKA does not suggest basal titration");
 ok(CL.forDisease("____nope____", "").length === 0, "unknown id + no name -> []");
 // chipsHTML returns a data-calc button per id, empty string for none
 ok(/data-calc="bisap"/.test(CL.chipsHTML(["bisap"])), "chipsHTML has data-calc");

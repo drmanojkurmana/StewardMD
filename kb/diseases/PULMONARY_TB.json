@@ -1,6 +1,7 @@
 {
   "id": "PULMONARY_TB",
   "name": "Pulmonary Tuberculosis",
+  "hyTerms": ["acid-fast bacillus","mycolic-acid-rich cell wall","airborne droplet nuclei","alveolar macrophages","ESX-1/RD1 secretion system","caseous (cheese-like) necrosis","Rasmussen's aneurysm","choroidal tubercles","tuberculous meningitis","rifampin resistance","Xpert MTB/RIF Ultra","AFB smear","mycobacterial culture","LF-LAM","MDR-TB","isoniazid","pre-XDR","fluoroquinolone resistance","XDR-TB","bedaquiline","linezolid","Line probe assays","rpoB","katG","inhA","MGIT","Lowenstein-Jensen","Tuberculin skin test","IFN-gamma release assays","ESAT-6/CFP-10","aspergilloma","post-TB lung disease"],
   "class": "infective",
   "system": "Respiratory / Tuberculosis",
   "coding": {
@@ -75,7 +76,7 @@
     },
     {
       "test": "CBNAAT / Xpert MTB-RIF (or equivalent rapid molecular test)",
-      "why": "Provides faster diagnosis than culture and simultaneously detects rifampicin resistance, directly informing regimen choice — should be prioritized where available."
+      "why": "Provides faster diagnosis than culture and simultaneously detects rifampicin resistance, directly informing regimen choice: should be prioritized where available."
     },
     {
       "test": "Sputum culture (liquid or solid media)",
@@ -148,7 +149,7 @@
     ],
     [
       "lit",
-      " in this setting raises significant suspicion for pulmonary tuberculosis. This is NOT a syndrome to treat empirically with antitubercular therapy on clinical suspicion alone — microbiological confirmation (sputum smear/CBNAAT/culture) should be obtained first, since incorrect or premature ATT carries significant consequences (drug toxicity, resistance, delayed correct diagnosis)."
+      " in this setting raises significant suspicion for pulmonary tuberculosis. This is NOT a syndrome to treat empirically with antitubercular therapy on clinical suspicion alone: microbiological confirmation (sputum smear/CBNAAT/culture) should be obtained first, since incorrect or premature ATT carries significant consequences (drug toxicity, resistance, delayed correct diagnosis)."
     ]
   ],
   "enrichment": {
@@ -279,6 +280,11 @@
         }
       ],
       "caption": "Clinical decision and evaluation pathway for pulmonary tuberculosis."
+    },
+    {
+      "id": "PULMONARY_TB-pulmonary-tuberculosis-total-management-who-2025-ntep",
+      "title": "Pulmonary Tuberculosis Total Management (WHO 2025 / NTEP)",
+      "page": "/kb/pathways/pulmonary-tuberculosis-total-management-who-2025-ntep.html"
     }
   ],
   "tables": [
@@ -332,36 +338,6 @@
       "label": "CDC, Treatment for TB Disease",
       "url": "https://www.cdc.gov/tb/hcp/treatment/tuberculosis-disease.html",
       "kind": "web"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 168-2",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c4",
-      "label": "Tables PDF, Table 165-1",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c5",
-      "label": "Tables PDF, Table 165-5",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c6",
-      "label": "Tables PDF, Table 120-1",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c7",
-      "label": "Tables PDF, Table 258-2",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c8",
-      "label": "Tables PDF, Table 189-11",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -575,7 +551,7 @@
           "cite": "c4"
         }
       ],
-      "footnote": "Risk-factor rows rephrase the owner's Tables PDF, Table 165-1."
+      "footnote": "Risk-factor rows rephrase Harrison Table 165-1."
     },
     {
       "id": "PULMONARY_TB-ddx",
@@ -769,7 +745,7 @@
           "cite": "c2"
         }
       ],
-      "footnote": "Drug-resistant rows follow the owner's Tables PDF, Table 168-2, an older scheme that included injectables; current WHO all-oral MDR regimens (for example bedaquiline-based) were not reviewed here. CDC gives no milligram doses on the page opened."
+      "footnote": "Drug-resistant rows follow Harrison Table 168-2, an older scheme that included injectables; current WHO all-oral MDR regimens (for example bedaquiline-based) were not reviewed here. CDC gives no milligram doses on the page opened."
     },
     {
       "id": "PULMONARY_TB-diagnostic-2",
@@ -1426,6 +1402,35 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "pulmonary-tb-fig1",
+      "type": "image",
+      "title": "Pulmonary Tuberculosis Lesions and Histology",
+      "src": "v1/kb/media/pulmonary-tb-fig1.webp",
+      "alt": "Medical illustration of lung cutaway displaying an apical reactivation cavity, Ghon focus, and hilar lymphadenopathy, accompanied by microscopic inset showing caseous necrosis, Langhans giant cells, and mycobacteria.",
+      "caption": "Diagram of pulmonary tuberculosis apical cavity, Ghon focus, and caseating granuloma histology. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "pulmonary-tb-fig2",
+      "type": "image",
+      "title": "Primary and Postprimary Tuberculosis Pathology",
+      "src": "v1/kb/media/pulmonary-tb-fig2.webp",
+      "alt": "Medical diagram contrasting primary pulmonary tuberculosis showing subpleural Ghon focus and hilar lymphadenopathy with reactivation disease featuring apical fibrocaseous cavitation and bronchial spread.",
+      "caption": "Illustration comparing primary Ghon complex with postprimary apical cavitation and bronchopneumonia. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "pulmonary-tb-fig3",
+      "type": "image",
+      "title": "Pulmonary TB Cavity",
+      "src": "v1/kb/media/pulmonary-tb-fig3.webp",
+      "alt": "Chest radiograph showing right upper lobe cavity with infiltrates and fibrosis",
+      "caption": "Radiograph showing upper lobe cavity with infiltrates, fibrosis. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

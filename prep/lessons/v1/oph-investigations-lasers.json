@@ -3,7 +3,7 @@
  "module": "oph-investigations-lasers",
  "subject": "ophthalmology",
  "title": "Ophthalmic investigations and lasers",
- "minutes": 7,
+ "minutes": 8,
  "steps": [
   {
    "tx": "**Direct ophthalmoscopy** views the central fundus with a magnification of about 15 times, using a self-illuminated instrument held close to the patient's eye. It gives an erect, virtual image and a small field of about 2 disc diameters. It cannot see the far periphery, and it works poorly through hazy media. Its strength is the posterior pole, optic disc and macula.",
@@ -66,6 +66,17 @@
    "vis": null
   },
   {
+   "tx": "The upper panel is a **B scan** of an eye with opaque media. Grainy echoes fill the vitreous cavity, marking **vitreous haemorrhage**, while a bright curved membrane marks **retinal detachment**. The lesson names B scan as the investigation of choice when optics fail. The lower trace is **A scan biometry**, which measures axial length for intraocular lens power calculation before cataract surgery.",
+   "say": "The top image is an ultrasound of the eye taken when the media are too cloudy for direct viewing. Cloudlike echoes in the vitreous indicate bleeding, and the bright curved line is a detached retina. Ultrasound is the preferred test in this setting. The bottom trace measures the length of the eyeball, which the surgeon needs to choose the correct lens power for cataract surgery. Slit lamp examination remains the way to check lens position.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/oph-investigations-lasers-gen1.webp",
+    "alt": "Ocular ultrasound shows vitreous echoes of haemorrhage plus a bright detached retinal membrane above an axial length trace.",
+    "caption": "B scan showing vitreous haemorrhage and retinal detachment with biometry trace, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Corneal measurements each have a specific tool. A **keratometer** measures corneal curvature and astigmatism, which matters for contact lenses and intraocular lens power. A **pachymeter** measures corneal thickness, important before refractive surgery and in keratoconus screening. A **specular microscope** counts **endothelial cells**, with a normal density of about 3000 cells per square millimetre in young adults, falling with age.",
    "say": "Corneal measurements each have a specific tool. A keratometer measures corneal curvature and astigmatism, which matters for contact lenses and intraocular lens power. A pachymeter measures corneal thickness, important before refractive surgery and in keratoconus screening. A specular microscope counts endothelial cells, with a normal density of about three thousand cells per square millimetre in young adults, falling with age.",
    "vis": {
@@ -119,6 +130,51 @@
      [
       "Diode",
       "Cycloablation, photocoagulation"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Ophthalmic investigations use direct ophthalmoscopy at about 15 times for the posterior pole only. A +20 D indirect lens reaches the ora through haze. From 20 to 25 cm, media opacities darken the red reflex. Choose B scan when blood hides the retina, and A scan for axial length. Specular counts are about 3000 cells in youth. Nd:YAG photodisruption at 1064 nm opens capsule or makes an iridotomy.",
+   "say": "High-yield for the exam: Ophthalmic investigations use direct ophthalmoscopy at about 15 times for the posterior pole only. A +20 D indirect lens reaches the ora through haze. From 20 to 25 cm, media opacities darken the red reflex. Choose B scan when blood hides the retina, and A scan for axial length. Specular counts are about 3000 cells in youth. Nd:YAG photodisruption at 1064 nm opens capsule or makes an iridotomy.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Direct view",
+      "Erect, virtual, about 15 times"
+     ],
+     [
+      "Direct field",
+      "About 2 disc diameters"
+     ],
+     [
+      "Indirect lens",
+      "About +20 D, real inverted image"
+     ],
+     [
+      "Peripheral reach",
+      "To the ora serrata"
+     ],
+     [
+      "Opaque media",
+      "B scan, not the direct scope"
+     ],
+     [
+      "Lens power",
+      "A scan axial length"
+     ],
+     [
+      "Young cell count",
+      "About 3000 per square millimetre"
+     ],
+     [
+      "1064 nm laser",
+      "Capsulotomy or peripheral iridotomy"
      ]
     ]
    }

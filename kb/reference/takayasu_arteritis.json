@@ -1,6 +1,7 @@
 {
   "id": "takayasu_arteritis",
   "name": "Takayasu arteritis",
+  "hyTerms": ["granulomatous large-vessel vasculitis","T cells","giant cells","vasa vasorum","intimal proliferation","aneurysm formation","young women under 40","diminished or absent peripheral pulses","blood pressure asymmetry","vascular bruits","limb claudication","Renovascular involvement","secondary hypertension","subclavian stenosis","MR or CT angiography","FDG-PET","ESR and CRP","Giant cell arteritis","Fibromuscular dysplasia","glucocorticoids","methotrexate","tocilizumab","TNF inhibitor","antiplatelet therapy","aortic regurgitation"],
   "aliases": [
     "TAK",
     "pulseless disease",
@@ -58,16 +59,17 @@
     ],
     "references": [
       "Harrison's Principles of Internal Medicine, 22e",
-      "ACR/EULAR guidelines"
+      "ACR/EULAR guidelines",
+      "Maz M, et al. 2021 American College of Rheumatology/Vasculitis Foundation guideline for the management of giant cell arteritis and Takayasu arteritis. Arthritis Rheumatol 2021. doi:10.1002/art.41774"
     ],
     "crossLinks": [],
     "management": [
       "Induce remission with systemic glucocorticoids as first-line therapy for active large-vessel inflammation",
-      "Add a steroid-sparing agent such as methotrexate, azathioprine or mycophenolate to maintain remission and limit corticosteroid toxicity",
-      "Reserve biologic therapy with tocilizumab or a TNF inhibitor for relapsing or refractory disease",
+      "Start a non-glucocorticoid immunosuppressant alongside glucocorticoids from the outset of active disease, usually methotrexate (azathioprine or a TNF inhibitor are alternatives), to maintain remission and limit corticosteroid toxicity",
+      "For refractory or relapsing disease add a TNF inhibitor, preferred over tocilizumab, which remains an alternative when a TNF inhibitor fails or is contraindicated; escalate immunosuppression rather than operate for worsening ischaemia during treatment",
       "Control renovascular and systemic hypertension, measuring pressure in an unaffected limb to avoid underestimation from subclavian stenosis",
       "Monitor disease activity with serial inflammatory markers and cross-sectional vascular imaging (MR or CT angiography, or PET), recognising markers may be normal despite progression",
-      "Use antiplatelet therapy for ischaemic complications and manage cardiovascular risk factors",
+      "Add aspirin or another antiplatelet drug for active disease with critical cranial or vertebrobasilar involvement, and manage cardiovascular risk factors",
       "Defer revascularisation by angioplasty or bypass for critical stenoses to periods of disease quiescence, coordinated with vascular surgery",
       "Manage through a rheumatology-led multidisciplinary team with vascular surgery and cardiology input"
     ]
@@ -110,6 +112,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of takayasu arteritis."
+    },
+    {
+      "id": "takayasu_arteritis-takayasu-arteritis-total-management-eular-2018-2023-acr-vf-2021-ira",
+      "title": "Takayasu Arteritis Total Management (EULAR 2018/2023 / ACR-VF 2021 / IRA)",
+      "page": "/kb/pathways/takayasu-arteritis-total-management-eular-2018-2023-acr-vf-2021-ira.html"
     }
   ],
   "tables": [
@@ -443,6 +450,15 @@
       "alt": "Anatomical diagram of the aorta and its major branches, highlighting common sites of Takayasu arteritis pathology such as stenosis, occlusion, aneurysm, and wall thickening in the aortic arch, subclavian, carotid, and renal arteries.",
       "caption": "Typical vascular lesions in Takayasu arteritis, including stenosis, occlusion, and aneurysm. Illustration: StewardMD original.",
       "ar": 1.8349
+    },
+    {
+      "id": "takayasu-arteritis-fig2",
+      "type": "image",
+      "title": "Subclavian Stenosis With Collaterals",
+      "src": "v1/kb/media/takayasu-arteritis-fig2.webp",
+      "alt": "Catheter angiogram of aortic arch showing stenosed left subclavian artery and tortuous collateral vessel.",
+      "caption": "Angiogram showing subclavian stenosis with collateral flow. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

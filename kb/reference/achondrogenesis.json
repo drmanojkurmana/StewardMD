@@ -1,6 +1,7 @@
 {
   "id": "achondrogenesis",
   "name": "Achondrogenesis",
+  "hyTerms": ["micromelia","endochondral ossification","TRIP11","Type 1A","Houston-Harris","SLC26A2","Type 1B","Fraccaro","COL2A1","Type 2","Langer-Saldino","type II collagen","pulmonary hypoplasia","Hydrops fetalis","absent ossification of the vertebral bodies","hypochondrogenesis","spondyloepiphyseal dysplasia","Thanatophoric dysplasia","Osteogenesis imperfecta type II","Hypophosphatasia","gonadal mosaicism","palliative care"],
   "aliases": [
     "achondrogenesis type 1A (TRIP11)",
     "achondrogenesis type 1B (SLC26A2)",
@@ -106,6 +107,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of achondrogenesis."
+    },
+    {
+      "id": "achondrogenesis-achondrogenesis-types-1a-1b-2-total-management-isds-acog-perinatal-palliative-consensus",
+      "title": "Achondrogenesis (Types 1A, 1B & 2) Total Management (ISDS / ACOG / Perinatal Palliative Consensus)",
+      "page": "/kb/pathways/achondrogenesis-types-1a-1b-2-total-management-isds-acog-perinatal-palliative-consensus.html"
     }
   ],
   "tables": [
@@ -460,6 +466,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "achondrogenesis-fig1",
+      "type": "image",
+      "title": "Achondrogenesis Skeletal Dysplasia Features",
+      "src": "v1/kb/media/achondrogenesis-fig1.webp",
+      "alt": "Medical illustration of a neonate with achondrogenesis displaying severe micromelia, unossified vertebrae, short ribs, and metaphyseal flaring, alongside a histological inset of defective cartilage matrix.",
+      "caption": "Illustration of neonatal skeleton with severe micromelia and defective cartilage matrix histology. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
- "module": "bio-nutrition-energy",
+ "module": "bio-nutrition-integration",
  "subject": "biochemistry",
  "title": "Nutritional bioenergetics: energy expenditure, nitrogen balance, and protein-energy malnutrition",
  "minutes": 6,
@@ -129,7 +129,18 @@
    }
   },
   {
-   "tx": "Kwashiorkor stems from selective dietary protein deficiency despite calories, producing hypoalbuminaemia and pitting oedema. Marasmus results from global caloric starvation with somatic wasting and no oedema. Protein-energy malnutrition manifests as two distinct clinical syndromes. Kwashiorkor results from selective dietary protein deficiency despite adequate caloric intake, typically when a child is weaned onto a carbohydrate-rich starch gruel.",
+   "tx": "The photo shows a child with **pitting oedema** that keeps a thumb pit on the shin, peeling **flaky paint rash** across the lower legs, and sparse **thin hair** in the scalp inset. These three signs point to kwashiorkor, where low protein with enough calories lowers albumin and fluid leaks into tissue. Spotting the trio helps separate kwashiorkor from wasted marasmus without oedema.",
+   "say": "This photo shows kwashiorkor in a child. Pressing the shin leaves a pit, so fluid has leaked from low albumin. The legs show peeling paint like rash and the scalp inset shows thin sparse hair. Together these signs mean protein lack with preserved calories, unlike marasmus where the child is wasted with no swelling.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/bio-nutrition-energy-gen1.webp",
+    "alt": "Child legs show a thumb pit of oedema on one shin plus peeling paint rash on the lower legs with a scalp inset of thin sparse hair.",
+    "caption": "Swollen legs with pitting oedema plus peeling rash and thin hair inset, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
+   "tx": "Kwashiorkor stems from selective dietary protein deficiency despite calories, producing hypoalbuminaemia and pitting oedema. Marasmus results from global caloric starvation with somatic wasting and no oedema. **Protein-energy** malnutrition manifests as two distinct clinical syndromes. Kwashiorkor results from selective dietary protein deficiency despite adequate caloric intake, typically when a child is weaned onto a carbohydrate-rich starch gruel.",
    "say": "Kwashiorkor stems from selective dietary protein deficiency despite calories, producing hypoalbuminaemia and pitting oedema. Marasmus results from global caloric starvation with somatic wasting and no oedema. Protein-energy malnutrition manifests as two distinct clinical syndromes. Kwashiorkor results from selective dietary protein deficiency despite adequate caloric intake, typically when a child is weaned onto a carbohydrate-rich starch gruel.",
    "vis": {
     "kind": "image",
@@ -182,6 +193,51 @@
      [
       "r4",
       "r5"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Energy yields are four kilocalories per gram for carbohydrates and proteins, nine for lipids, and seven for alcohol. Basal metabolic rate reflects the obligatory energy expenditure of resting postabsorptive bodily functions, heavily governed by thyroid hormones and lean muscle mass. Marasmus results from severe calorie and protein deficiency, showing generalized somatic wasting. Kwashiorkor results from selective protein malnutrition despite adequate calories, presenting with edema, hepatomegaly, and flaky-paint dermatitis.",
+   "say": "High-yield for the exam: Energy yields are four kilocalories per gram for carbohydrates and proteins, nine for lipids, and seven for alcohol. Basal metabolic rate reflects the obligatory energy expenditure of resting postabsorptive bodily functions, heavily governed by thyroid hormones and lean muscle mass. Marasmus results from severe calorie and protein deficiency, showing generalized somatic wasting. Kwashiorkor results from selective protein malnutrition despite adequate calories, presenting with edema, hepatomegaly, and flaky-paint dermatitis.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Nutrient caloric density",
+      "Lipids 9 kcal/g, alcohol 7 kcal/g, carbohydrates and protein 4 kcal/g"
+     ],
+     [
+      "Respiratory quotient values",
+      "Carbohydrates 1.0, proteins 0.8, triacylglycerols 0.7, mixed diet 0.85"
+     ],
+     [
+      "Kwashiorkor primary mechanism",
+      "Severe hypoalbuminaemia due to protein malnutrition causing third-space pitting edema"
+     ],
+     [
+      "Kwashiorkor skin and hair changes",
+      "Flaky-paint dermatitis, flag sign in hair, and enlarged fatty liver"
+     ],
+     [
+      "Marasmus presentation",
+      "Severe generalized muscle wasting and loss of subcutaneous fat without edema"
+     ],
+     [
+      "Refeeding syndrome trigger",
+      "Carbohydrate feeding triggers insulin surge, driving phosphate and potassium intracellularly"
+     ],
+     [
+      "Refeeding electrolyte hallmark",
+      "Severe hypophosphataemia causing cardiac arrhythmia, respiratory failure, and rhabdomyolysis"
+     ],
+     [
+      "Nitrogen balance equilibrium",
+      "Grams nitrogen intake equals grams urinary urea nitrogen plus four"
      ]
     ]
    }

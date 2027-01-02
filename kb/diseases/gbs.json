@@ -1,6 +1,7 @@
 {
   "id": "gbs",
   "name": "Guillain-Barré syndrome",
+  "hyTerms": ["molecular mimicry","gangliosides","nodes of Ranvier","AIDP","membrane-attack-complex formation","conduction block","flaccid paralysis","axonal degeneration","AMAN","AMSAN","anti-GD1a antibodies","Campylobacter jejuni","rubbery legs","Facial diparesis","Miller Fisher syndrome","anti-GQ1b antibodies","Autonomic instability","Corticosteroids","IVIg","plasmapheresis","Acute flaccid myelitis","Brighton Collaboration case definitions","cytoalbuminologic dissociation","CSF pleocytosis","prolonged F-wave","anti-GM1","neurofilament light chains","CIDP"],
   "class": "non_infective",
   "system": "Neurology",
   "coding": {
@@ -26,7 +27,7 @@
     "reasoningTemplate": "Progressive ascending weakness with areflexia and no fever suggests Guillain-Barré; watch respiratory function."
   },
   "redFlags": [
-    "Respiratory failure & autonomic instability — monitor FVC, may need ventilation"
+    "Respiratory failure & autonomic instability: monitor FVC, may need ventilation"
   ],
   "investigations": [
     {
@@ -109,7 +110,7 @@
       "redFlags": [
         "Rapid tempo of progression and severe weakness on admission, plus facial and/or bulbar weakness in the first week, predict the need for mechanical ventilation (up to ~30% of patients require ventilatory support) (p.3617).",
         "Bulbar weakness with difficulty handling secretions threatens the airway (p.3617).",
-        "Autonomic instability — wide blood pressure swings, postural hypotension, and cardiac dysrhythmias — can be fatal and may occur even when limb weakness is otherwise mild (p.3617).",
+        "Autonomic instability, wide blood pressure swings, postural hypotension, and cardiac dysrhythmias, can be fatal and may occur even when limb weakness is otherwise mild (p.3617).",
         "Presence of fever or constitutional symptoms at onset casts doubt on the diagnosis and should prompt reconsideration (p.3617).",
         "Prominent or early bladder dysfunction, or a sensory level, should raise suspicion for spinal cord disease rather than GBS (p.3617)."
       ],
@@ -170,6 +171,11 @@
         }
       ],
       "caption": "Clinical decision and evaluation pathway for guillain-barré syndrome."
+    },
+    {
+      "id": "gbs-guillain-barre-syndrome-myasthenic-crisis-total-management",
+      "title": "Guillain-Barré Syndrome & Myasthenic Crisis Total Management",
+      "page": "/kb/pathways/guillain-barre-syndrome-myasthenic-crisis-total-management.html"
     }
   ],
   "tables": [
@@ -245,26 +251,6 @@
       "label": "Merck Manual Professional, Guillain-Barre Syndrome",
       "url": "https://www.merckmanuals.com/professional/neurologic-disorders/peripheral-nervous-system-and-motor-unit-disorders/guillain-barr%C3%A9-syndrome-gbs",
       "kind": "web"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 387-1",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c4",
-      "label": "Tables PDF, Table 189-13",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c5",
-      "label": "Tables PDF, Table 384-3",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c6",
-      "label": "Tables PDF, Table 385-3",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -1086,6 +1072,26 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "gbs-fig1",
+      "type": "image",
+      "title": "Guillain-Barré Syndrome Pathophysiology",
+      "src": "v1/kb/media/gbs-fig1.webp",
+      "alt": "Medical illustration of Guillain-Barré syndrome showing post-infectious molecular mimicry producing autoantibodies that direct macrophage myelin stripping from peripheral Schwann cells, causing severe action potential conduction block.",
+      "caption": "Illustration of autoantibody-mediated macrophage myelin stripping and peripheral conduction block. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "gbs-fig2",
+      "type": "image",
+      "title": "Guillain Barre Syndrome Molecular Mimicry",
+      "src": "v1/kb/media/gbs-fig2.webp",
+      "alt": "Illustration of Campylobacter jejuni lipooligosaccharide cross-reactivity with peripheral nerve GM1 gangliosides, driving antibody binding, complement activation, macrophage-mediated myelin stripping, and ascending flaccid paralysis.",
+      "caption": "Diagram of Campylobacter enteritis triggering anti-ganglioside antibodies and peripheral nerve demyelination. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

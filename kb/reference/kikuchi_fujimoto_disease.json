@@ -1,6 +1,7 @@
 {
   "id": "kikuchi_fujimoto_disease",
   "name": "Kikuchi-Fujimoto disease",
+  "hyTerms": ["Kikuchi-Fujimoto disease","histiocytic necrotising lymphadenitis","paracortical zones of coagulative necrosis","plasmacytoid dendritic cells","CD8-positive T lymphocytes","karyorrhectic (apoptotic) debris","paucity of neutrophils and plasma cells","systemic lupus erythematosus","cervical lymphadenopathy","young women of Asian descent","tender posterior cervical lymphadenopathy","maculopapular rash","Leucopenia with atypical lymphocytes","lymphoma","tuberculous lymphadenitis","lupus lymphadenopathy","excisional lymph node biopsy","paracortical necrosis","absence of neutrophils","corticosteroids","aseptic meningitis","fine-needle aspiration","karyorrhexis","lactate dehydrogenase","antinuclear antibody","Hodgkin and non-Hodgkin","infectious mononucleosis","Metastatic carcinoma to cervical nodes","Adult-onset Still disease","non-steroidal anti-inflammatory drugs","antipyretics","hydroxychloroquine"],
   "aliases": [
     "histiocytic necrotising lymphadenitis",
     "Kikuchi disease",
@@ -57,13 +58,14 @@
     ],
     "references": [
       "Firestein & Kelley's Textbook of Rheumatology",
-      "Harrison's Principles of Internal Medicine"
+      "Harrison's Principles of Internal Medicine",
+      "Yusuf IH, Foot B, Lotery AJ. Royal College of Ophthalmologists recommendations on monitoring for hydroxychloroquine and chloroquine users, 2020 revision. Eye 2021;35:1532-1537"
     ],
     "crossLinks": [],
     "management": [
       "Reassurance and observation, since the necrotising lymphadenitis is benign and self-limiting, resolving over weeks to months",
       "Symptomatic relief with non-steroidal anti-inflammatory drugs and antipyretics for fever and tender lymphadenopathy",
-      "A course of corticosteroids for severe, persistent or systemic disease, with hydroxychloroquine considered for refractory or recurrent cases",
+      "A course of corticosteroids for severe, persistent or systemic disease, with hydroxychloroquine considered for refractory or recurrent cases; keep hydroxychloroquine at or below 5 mg/kg actual body weight a day and arrange yearly retinal screening after 5 years of use, or after 1 year with eGFR below 60, tamoxifen or a higher dose",
       "Confirm the diagnosis on excisional biopsy and exclude the key mimics, lymphoma and tuberculous lymphadenitis, before settling on conservative care",
       "Screen for and monitor associated systemic lupus erythematosus with antinuclear antibody and clinical review, as it may precede, coincide with or follow the lymphadenitis",
       "Rheumatology or haematology referral where diagnosis is uncertain or the course is atypical",
@@ -108,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of kikuchi-fujimoto disease."
+    },
+    {
+      "id": "kikuchi_fujimoto_disease-kikuchi-fujimoto-disease-total-management-ash-bsh-indian-consensus",
+      "title": "Kikuchi-Fujimoto Disease Total Management (ASH / BSH / Indian Consensus)",
+      "page": "/kb/pathways/kikuchi-fujimoto-disease-total-management-ash-bsh-indian-consensus.html"
     }
   ],
   "tables": [
@@ -504,6 +511,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "kikuchi-fujimoto-disease-fig1",
+      "type": "image",
+      "title": "Kikuchi-Fujimoto Disease Lymphadenopathy and Histology",
+      "src": "v1/kb/media/kikuchi-fujimoto-disease-fig1.webp",
+      "alt": "Cutaway neck illustration demonstrating cervical lymphadenopathy alongside a histological circular inset showing paracortical necrosis, karyorrhectic debris, and crescentic histiocytes.",
+      "caption": "Diagram of cervical lymphadenopathy and lymph node histology demonstrating paracortical necrotizing lymphadenitis. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

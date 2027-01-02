@@ -3,7 +3,7 @@
  "module": "oph-mixed",
  "subject": "ophthalmology",
  "title": "Ophthalmology mixed rapid review: high-yield anchors",
- "minutes": 5,
+ "minutes": 6,
  "steps": [
   {
    "tx": "Mixed ophthalmology questions reward quick recall of **anatomy** and **classic signs**. Start with the lacrimal drainage system. The nasolacrimal duct opens into the inferior meatus through the **valve of Hasner**, and the duct runs about 1.8 cm. Sphenoid and posterior ethmoid sinuses open into the superior meatus, while frontal, maxillary and anterior ethmoid sinuses open into the middle meatus. Topical antiglaucoma drops such as timolol and pilocarpine most often block the **superior canaliculus**.",
@@ -47,6 +47,17 @@
    "vis": null
   },
   {
+   "tx": "The photograph shows a lower lid nodule with a shiny **pearly rolled margin** crossed by fine surface vessels, called **telangiectasia**, and a crusted ulcer at its centre. This is the classic face of **basal cell carcinoma**, the commonest lid malignancy and a lower lid favourite. The lesson stresses that it rarely spreads to distant sites. Surgical excision is the mainstay, with Mohs micrographic surgery preserving surrounding anatomy.",
+   "say": "This close up shows a nodule on the lower eyelid. The edge is raised, pale and rolled, with tiny visible blood vessels, and the center is ulcerated and crusted. That combination is typical of basal cell carcinoma, the most common malignant tumor of the eyelid, usually found on the lower lid. It very rarely spreads elsewhere. Treatment is surgical removal, often with a tissue sparing Mohs technique that protects nearby structures.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/oph-mixed-gen1.webp",
+    "alt": "A lower eyelid nodule shows a pearly rolled vascular margin with a central ulcerated crater.",
+    "caption": "Lower lid basal cell carcinoma with pearly margin and ulcerated centre, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Several classic signs are worth memorising. **Charles Bonnet syndrome** causes well-formed visual hallucinations in people with significant vision loss, with preserved insight and normal cognition. **Leber hereditary optic neuropathy** follows **maternal, mitochondrial inheritance** and causes sudden, painless loss of vision in one eye. **Bitemporal hemianopia** points towards a **chiasmal lesion**. **Terson syndrome** pairs subarachnoid haemorrhage with vitreous haemorrhage.",
    "say": "Several classic signs are worth memorising. Charles Bonnet syndrome causes well-formed visual hallucinations in people with significant vision loss, with preserved insight and normal cognition. Leber hereditary optic neuropathy follows maternal, mitochondrial inheritance and causes sudden, painless loss of vision in one eye. Bitemporal hemianopia points towards a chiasmal lesion. Terson syndrome pairs subarachnoid haemorrhage with vitreous haemorrhage.",
    "vis": {
@@ -71,6 +82,47 @@
      [
       "Terson syndrome",
       "Subarachnoid haemorrhage with vitreous haemorrhage"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Basal cell carcinoma is the commonest lid malignancy, favouring the lower lid and rarely metastasising. Blow-out fracture involves the orbital floor with enophthalmos and diplopia. The sclera is thinnest just behind the rectus insertions at about 0.3 millimetres. Leber optic neuropathy follows maternal mitochondrial inheritance. Charles Bonnet hallucinations keep preserved insight.",
+   "say": "Basal cell carcinoma is the commonest lid malignancy, favouring the lower lid and rarely metastasising. Blow-out fracture involves the orbital floor with enophthalmos and diplopia. The sclera is thinnest just behind the rectus insertions at about 0.3 millimetres. Leber optic neuropathy follows maternal mitochondrial inheritance. Charles Bonnet hallucinations keep preserved insight.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Commonest lid malignancy",
+      "Basal cell carcinoma, lower lid, rarely metastasises"
+     ],
+     [
+      "BCC classic appearance",
+      "Pearly rolled margin, telangiectasia, central ulcer"
+     ],
+     [
+      "Blow-out fracture signs",
+      "Floor fracture, enophthalmos, diplopia, intact rim"
+     ],
+     [
+      "Thinnest sclera site",
+      "0.3 millimetres just behind rectus insertions"
+     ],
+     [
+      "Commonest adult orbital malignancy",
+      "B-cell non-Hodgkin lymphoma of orbit"
+     ],
+     [
+      "Leber optic neuropathy",
+      "Maternal mitochondrial inheritance, painless sudden loss"
+     ],
+     [
+      "Charles Bonnet syndrome",
+      "Formed hallucinations, vision loss, insight preserved"
      ]
     ]
    }

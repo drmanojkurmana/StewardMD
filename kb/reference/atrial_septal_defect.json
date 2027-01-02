@@ -1,6 +1,7 @@
 {
   "id": "atrial_septal_defect",
   "name": "Atrial Septal Defect",
+  "hyTerms": ["left-to-right shunt","secundum type","fossa ovalis","fixedly split second heart sound","splitting of the second heart sound","systolic ejection murmur","left upper sternal border","mid-diastolic rumble","lower left sternal border","tricuspid valve","pulmonary valve","right ventricular volume overload","right heart enlargement","patent foramen ovale","transcatheter device occlusion","surgical repair","pulmonary hypertension","Eisenmenger physiology","paradoxical embolism","atrial arrhythmias","anomalous pulmonary venous drainage","primum type","right axis deviation","rsR' pattern","Cardiac catheterisation","pulmonary vascular resistance","increased pulmonary vascular markings","cardiomegaly","diuretics"],
   "aliases": [
     "ASD",
     "atrial septal defects"
@@ -56,14 +57,15 @@
       "Overlooking associated anomalous pulmonary venous drainage"
     ],
     "references": [
-      "Nelson Textbook of Pediatrics, 22e"
+      "Nelson Textbook of Pediatrics, 22e",
+      "Baumgartner H et al: 2020 ESC guidelines for the management of adult congenital heart disease. Eur Heart J 42:563, 2021"
     ],
     "crossLinks": [],
     "management": [
       "Close a haemodynamically significant defect causing right heart volume overload, using transcatheter device occlusion for a suitable secundum defect and surgical repair for other morphologies",
       "Observe small defects and those in infancy, allowing for possible spontaneous closure, and time intervention before irreversible pulmonary vascular disease develops",
       "Relieve symptoms of heart failure with diuretics where present",
-      "Assess pulmonary vascular resistance when pulmonary hypertension is suspected and avoid closure once Eisenmenger physiology has developed",
+      "Measure pulmonary vascular resistance by catheter when pulmonary hypertension is suspected: with a significant shunt, close when PVR is under 3 Wood units and consider closure at 3 to 5; above 5, give targeted pulmonary arterial hypertension therapy first and consider fenestrated closure only if PVR falls below 5, and do not close once Eisenmenger physiology has developed",
       "Monitor for atrial arrhythmias and progressive pulmonary hypertension over long-term follow-up",
       "Provide ongoing paediatric and, later, adult congenital cardiology surveillance"
     ]
@@ -106,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of atrial septal defect."
+    },
+    {
+      "id": "atrial_septal_defect-atrial-septal-defect-total-management-aha-acc-esc-achd",
+      "title": "Atrial Septal Defect Total Management (AHA / ACC / ESC ACHD)",
+      "page": "/kb/pathways/atrial-septal-defect-total-management-aha-acc-esc-achd.html"
     }
   ],
   "tables": [
@@ -294,7 +301,7 @@
               "text": "Assess resistance when pulmonary hypertension is suspected"
             },
             {
-              "text": "Avoid closure once Eisenmenger physiology has developed"
+              "text": "Close if PVR under 3 WU, consider at 3 to 5; above 5, treat PAH first; never close in Eisenmenger physiology"
             }
           ],
           "cite": "c1"

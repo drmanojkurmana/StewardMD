@@ -1,6 +1,7 @@
 {
   "id": "japanese_encephalitis",
   "name": "Japanese encephalitis",
+  "hyTerms": ["single-stranded RNA flavivirus","Culex mosquitoes","pigs and water birds","dead-end hosts","blood-brain barrier","thalamus, basal ganglia, brainstem","mosquito-borne flavivirus","Culex species","amplifying hosts","acute encephalitis syndrome","rice-growing and pig-rearing regions","fever, headache and altered sensorium","Parkinsonian movement disorder","masked facies","no specific antiviral therapy","seizure control","raised intracranial pressure","Japanese encephalitis vaccination","bilateral thalamic lesions","JEV-specific IgM","capture ELISA","lymphocytic pleocytosis","bilateral thalamic and basal ganglia","Herpes simplex encephalitis","Cerebral malaria","Status epilepticus","airway protection and ventilation"],
   "aliases": [
     "JE",
     "Japanese B encephalitis",
@@ -112,6 +113,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of japanese encephalitis."
+    },
+    {
+      "id": "japanese_encephalitis-japanese-encephalitis-total-management-who-ncvbdc-iap",
+      "title": "Japanese Encephalitis Total Management (WHO / NCVBDC / IAP)",
+      "page": "/kb/pathways/japanese-encephalitis-total-management-who-ncvbdc-iap.html"
     }
   ],
   "tables": [
@@ -472,6 +478,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "japanese-encephalitis-fig1",
+      "type": "image",
+      "title": "Japanese Encephalitis Neuroimaging and Vector",
+      "src": "v1/kb/media/japanese-encephalitis-fig1.webp",
+      "alt": "Brain cross section illustrating bilateral thalamic and basal ganglia lesions, an axial MRI scan showing bilateral thalamic hyperintensities, and an illustrated Culex mosquito vector.",
+      "caption": "Brain cross section showing thalamic lesions, axial T2 MRI hyperintensities, and Culex. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

@@ -166,3 +166,91 @@ CREATE TABLE IF NOT EXISTS prep_item_stats (
 );
 CREATE INDEX IF NOT EXISTS prep_item_stats_exam ON prep_item_stats (exam, n DESC);
 
+
+-- PrepNucleus test rank (migrations/0006_prep_rank.sql)
+CREATE TABLE IF NOT EXISTS prep_score_hist (
+  k TEXT NOT NULL,
+  bin INTEGER NOT NULL,
+  n INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (k, bin)
+);
+
+-- PrepNucleus play (migrations/0007_prep_play.sql)
+CREATE TABLE IF NOT EXISTS play_focus (
+  uidh TEXT PRIMARY KEY,
+  at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS play_focus_at ON play_focus (at);
+CREATE TABLE IF NOT EXISTS play_spot (
+  day TEXT NOT NULL,
+  uidh TEXT NOT NULL,
+  ok INTEGER NOT NULL,
+  ms INTEGER NOT NULL,
+  at INTEGER NOT NULL,
+  PRIMARY KEY (day, uidh)
+);
+CREATE TABLE IF NOT EXISTS play_mn (
+  id TEXT PRIMARY KEY,
+  item TEXT NOT NULL,
+  uidh TEXT NOT NULL,
+  text TEXT NOT NULL,
+  up INTEGER NOT NULL DEFAULT 0,
+  rep INTEGER NOT NULL DEFAULT 0,
+  hidden INTEGER NOT NULL DEFAULT 0,
+  at INTEGER NOT NULL,
+  day TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS play_mn_item ON play_mn (item, hidden, up DESC);
+CREATE INDEX IF NOT EXISTS play_mn_uidh ON play_mn (uidh, day);
+CREATE TABLE IF NOT EXISTS play_mn_vote (
+  mn TEXT NOT NULL,
+  uidh TEXT NOT NULL,
+  up INTEGER NOT NULL,
+  PRIMARY KEY (mn, uidh)
+);
+CREATE TABLE IF NOT EXISTS play_mn_report (
+  mn TEXT NOT NULL,
+  uidh TEXT NOT NULL,
+  at INTEGER NOT NULL,
+  PRIMARY KEY (mn, uidh)
+);
+
+-- PrepReels shares (migrations/0008_shares.sql)
+CREATE TABLE IF NOT EXISTS social_shares (id INTEGER PRIMARY KEY AUTOINCREMENT, from_uidh TEXT NOT NULL, to_uidh TEXT NOT NULL, ref TEXT NOT NULL, at INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS social_shares_to ON social_shares (to_uidh, at);
+
+-- PrepNucleus College Cohort weekly leaderboards (migrations/0011_prep_cohort.sql)
+CREATE TABLE IF NOT EXISTS cohort_batches (
+  id TEXT PRIMARY KEY,
+  college_key TEXT NOT NULL,
+  college TEXT NOT NULL,
+  state_key TEXT NOT NULL DEFAULT '',
+  state TEXT NOT NULL DEFAULT '',
+  batch_year TEXT NOT NULL,
+  label TEXT NOT NULL,
+  code TEXT NOT NULL UNIQUE,
+  admin_uidh TEXT,
+  created_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS cohort_batches_college ON cohort_batches (college_key, batch_year);
+CREATE INDEX IF NOT EXISTS cohort_batches_code ON cohort_batches (code);
+
+CREATE TABLE IF NOT EXISTS cohort_members (
+  uidh TEXT PRIMARY KEY,
+  batch_id TEXT NOT NULL,
+  display_name TEXT NOT NULL,
+  hidden INTEGER NOT NULL DEFAULT 0,
+  joined_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS cohort_members_batch ON cohort_members (batch_id, hidden);
+
+CREATE TABLE IF NOT EXISTS cohort_daily (
+  uidh TEXT NOT NULL,
+  day TEXT NOT NULL,
+  answered INTEGER NOT NULL DEFAULT 0,
+  correct INTEGER NOT NULL DEFAULT 0,
+  updated_at INTEGER NOT NULL,
+  PRIMARY KEY (uidh, day)
+);
+CREATE INDEX IF NOT EXISTS cohort_daily_day ON cohort_daily (day, uidh);

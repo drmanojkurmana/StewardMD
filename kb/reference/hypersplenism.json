@@ -1,0 +1,199 @@
+{
+  "id": "hypersplenism",
+  "name": "Hypersplenism",
+  "hyTerms": [
+    "Blood count and film",
+    "Reticulocyte count",
+    "Abdominal ultrasound",
+    "Search for the cause",
+    "Bone marrow failure",
+    "Leukaemia or lymphoma",
+    "Immune thrombocytopenia",
+    "Haemolytic anaemia",
+    "Treat the underlying disease",
+    "Splenectomy",
+    "Splenic ablation",
+    "Vaccines before splenectomy",
+    "After splenectomy"
+  ],
+  "aliases": [
+    "overactive spleen",
+    "splenic sequestration cytopenia"
+  ],
+  "class": "non_infective",
+  "system": "Haematology",
+  "specialty": "Haematology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Jacob HS. Hypersplenism. MSD Manual Professional, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Low blood counts caused by a large spleen",
+      "It is secondary, so always look for the cause of the large spleen",
+      "Platelets are usually 50 to 100 and white cells 2.5 to 4 (x 10^9/L), often without symptoms",
+      "The larger the spleen, the lower the counts",
+      "The spleen protects against serious bacterial infection, so it is kept whenever possible"
+    ],
+    "pathophysiology": "A large spleen filters out and destroys more red cells, white cells and platelets. The marrow works harder to replace them.",
+    "additionalDifferentials": [
+      "Bone marrow failure",
+      "Leukaemia or lymphoma",
+      "Immune thrombocytopenia",
+      "Haemolytic anaemia"
+    ],
+    "additionalInvestigations": [
+      "Blood count and film: Mild falls in one or more cell lines; occasional teardrop cells or spherocytes",
+      "Reticulocyte count: Raised if red cells are being destroyed",
+      "Abdominal ultrasound: Sometimes needed",
+      "Search for the cause: Any cause of a large spleen, such as portal hypertension, blood disease or Gaucher disease"
+    ],
+    "redFlags": [
+      "Bleeding",
+      "Severe fall in all counts",
+      "Ruptured spleen with bleeding",
+      "Fever after splenectomy"
+    ],
+    "prognosis": "Follows the underlying disease. Mild counts often need no treatment.",
+    "pitfalls": [
+      "Removing the spleen when the underlying disease could be treated",
+      "Splenectomy without vaccination first"
+    ],
+    "management": [
+      "Treat the underlying disease: First step",
+      "Splenectomy: When it is the only serious problem, or for severe bleeding, severe low counts with a massive spleen, or spherocytosis and some thalassaemia",
+      "Splenic ablation: Alternative in some centres",
+      "Vaccines before splenectomy: Pneumococcus, meningococcus, Haemophilus influenzae, influenza and COVID-19",
+      "After splenectomy: Daily preventive antibiotic is often used; any fever needs urgent review"
+    ],
+    "references": [
+      "Jacob HS. Hypersplenism. MSD Manual Professional, 2024. https://www.msdmanuals.com/professional/hematology-and-oncology/spleen-disorders/hypersplenism"
+    ],
+    "crossLinks": [
+      "portal_hypertension",
+      "gaucher_disease",
+      "hereditary_spherocytosis",
+      "hairy_cell_leukemia"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Jacob HS. Hypersplenism. MSD Manual Professional, 2024",
+      "kind": "web",
+      "url": "https://www.msdmanuals.com/professional/hematology-and-oncology/spleen-disorders/hypersplenism"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "hypersplenism-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Blood count and film",
+          "cells": [
+            {
+              "text": "Mild falls in one or more cell lines; occasional teardrop cells or spherocytes"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Reticulocyte count",
+          "cells": [
+            {
+              "text": "Raised if red cells are being destroyed"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Abdominal ultrasound",
+          "cells": [
+            {
+              "text": "Sometimes needed"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Search for the cause",
+          "cells": [
+            {
+              "text": "Any cause of a large spleen, such as portal hypertension, blood disease or Gaucher disease"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "hypersplenism-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Treat the underlying disease",
+          "cells": [
+            {
+              "text": "First step"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Splenectomy",
+          "cells": [
+            {
+              "text": "When it is the only serious problem, or for severe bleeding, severe low counts with a massive spleen, or spherocytosis and some thalassaemia"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Splenic ablation",
+          "cells": [
+            {
+              "text": "Alternative in some centres"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Vaccines before splenectomy",
+          "cells": [
+            {
+              "text": "Pneumococcus, meningococcus, Haemophilus influenzae, influenza and COVID-19"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "After splenectomy",
+          "cells": [
+            {
+              "text": "Daily preventive antibiotic is often used; any fever needs urgent review"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

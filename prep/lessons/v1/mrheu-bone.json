@@ -3,7 +3,7 @@
  "module": "mrheu-bone",
  "subject": "mrcp-rheumatology",
  "title": "Metabolic bone disease: osteoporosis, osteomalacia, Paget disease",
- "minutes": 7,
+ "minutes": 5,
  "steps": [
   {
    "tx": "**Osteoporosis** is characterized by low bone mineral density and microarchitectural deterioration leading to increased bone fragility and susceptibility to low-trauma fractures. Dual-energy X-ray absorptiometry measures bone mineral density at the lumbar spine and femoral neck. A T-score of minus two point five standard deviations or below establishes the diagnosis of osteoporosis.",
@@ -34,6 +34,17 @@
       "c"
      ]
     ]
+   }
+  },
+  {
+   "tx": "The lateral spine radiograph shows reduced bone density with a thinned cortex and a collapsed **wedge vertebra**. These are the plain film clues to **osteoporosis**, a state of low **bone mineral density** with weak microarchitecture. Weak bone breaks after low trauma. Diagnosis is confirmed by measuring density at the lumbar spine and femoral neck.",
+   "say": "This side view of the spine shows pale, thin bone with a vertebra crushed into a wedge shape. Such collapse after minor stress points to fragile osteoporotic bone. Formal diagnosis uses a density scan of the spine and hip, and a very low score confirms the condition.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/mrheu-bone-gen1.webp",
+    "alt": "Lateral spine radiograph showing a wedge vertebra with thinned cortex and reduced bone density.",
+    "caption": "Osteoporotic spine with wedge deformity and thin cortex. Illustration: StewardMD original.",
+    "ar": 1.3393
    }
   },
   {
@@ -105,6 +116,51 @@
    "tx": "**Treatment of Paget disease** is indicated for bone pain, involvement of weight-bearing bones, skull lesions risking cranial nerve compression, or hypercalcaemia. A single intravenous infusion of zoledronic acid is the first-line therapy of choice, inducing rapid, sustained biochemical remission and suppressing accelerated bone turnover.",
    "say": "Intravenous zoledronic acid induces long-term remission in Paget disease of bone, relieving bone pain and halting deformity.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: **Osteoporosis** is low bone density with fragility fractures, confirmed by a T-score of minus two point five or below. Take oral bisphosphonates fasting, upright, with water, for thirty minutes, to avoid oesophagitis. Do not stop denosumab abruptly. Osteomalacia is failed mineralisation from vitamin D deficiency: bone pain, waddling gait, low phosphate, high alkaline phosphatase, and Looser zones. Paget disease has isolated high alkaline phosphatase with normal calcium and phosphate. One zoledronic acid infusion is first-line treatment.",
+   "say": "High-yield for the exam: Osteoporosis is low bone density with fragility fractures, confirmed by a T-score of minus two point five or below. Take oral bisphosphonates fasting, upright, with water, for thirty minutes, to avoid oesophagitis. Do not stop denosumab abruptly. Osteomalacia is failed mineralisation from vitamin D deficiency: bone pain, waddling gait, low phosphate, high alkaline phosphatase, and Looser zones. Paget disease has isolated high alkaline phosphatase with normal calcium and phosphate. One zoledronic acid infusion is first-line treatment.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Osteoporosis diagnosis",
+      "T-score minus two point five or below"
+     ],
+     [
+      "Plain film clue",
+      "Wedge vertebra with a thin cortex"
+     ],
+     [
+      "Oral bisphosphonate",
+      "Fasting, upright, with plain water"
+     ],
+     [
+      "Upright time",
+      "Thirty minutes, to avoid oesophagitis"
+     ],
+     [
+      "Denosumab",
+      "Do not discontinue it abruptly"
+     ],
+     [
+      "Osteomalacia labs",
+      "Low phosphate, high ALP and PTH"
+     ],
+     [
+      "Paget labs",
+      "High ALP with normal calcium"
+     ],
+     [
+      "Paget treatment",
+      "One infusion of zoledronic acid"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [

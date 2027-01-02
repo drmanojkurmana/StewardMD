@@ -1,6 +1,7 @@
 {
   "id": "silicosis",
   "name": "Silicosis",
+  "hyTerms": ["crystalline silica","alveoli","macrophages","inflammasome","reactive oxygen species","fibroblasts","collagen","silicotic nodules","progressive massive fibrosis","silicoproteinosis","exertional dyspnoea","upper-zone nodular opacities","eggshell calcification","hilar lymph nodes","silicotuberculosis","tuberculosis","lung cancer","cor pulmonale","respiratory failure","haemoptysis","cavitation","engineered-stone work","sandblasting","quarrying","High-resolution CT","Pulmonary function testing","bronchodilators","pulmonary rehabilitation","supplemental oxygen","lung transplantation"],
   "aliases": [
     "silicosis",
     "silica pneumoconiosis",
@@ -55,11 +56,12 @@
     ],
     "references": [
       "Harrison's Principles of Internal Medicine, 22e",
-      "GOLD/ATS guidelines"
+      "GOLD/ATS guidelines",
+      "Flaherty KR, Wells AU, Cottin V, et al. Nintedanib in progressive fibrosing interstitial lung diseases (INBUILD). N Engl J Med 2019;381:1718-1727; US FDA approval for chronic fibrosing ILD with a progressive phenotype, March 2020"
     ],
     "crossLinks": [],
     "management": [
-      "Immediate and permanent removal from crystalline silica exposure with dust control and respiratory protection, as there is no therapy that reverses the fibrosis",
+      "Immediate and permanent removal from crystalline silica exposure with dust control and respiratory protection, as there is no therapy that reverses the fibrosis; where fibrosis keeps progressing, the antifibrotic nintedanib, licensed for progressive fibrosing ILD of any cause (INBUILD, FDA March 2020), may slow lung-function decline, though silicosis-specific data are limited",
       "Smoking cessation and vaccination against influenza and pneumococcus to limit respiratory decline and infection",
       "Active screening for and treatment of tuberculosis, including latent infection, given the heightened silicotuberculosis risk",
       "Supportive respiratory care with bronchodilators, pulmonary rehabilitation and supplemental oxygen for hypoxaemia",
@@ -106,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of silicosis."
+    },
+    {
+      "id": "silicosis-silicosis-coal-workers-pneumoconiosis-cwp-total-management-ats-ers-icmr-nioh-ilo",
+      "title": "Silicosis & Coal Workers' Pneumoconiosis (CWP) Total Management (ATS / ERS / ICMR-NIOH / ILO)",
+      "page": "/kb/pathways/silicosis-coal-workers-pneumoconiosis-cwp-total-management-ats-ers-icmr-nioh-ilo.html"
     }
   ],
   "tables": [
@@ -457,6 +464,26 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "silicosis-fig1",
+      "type": "image",
+      "title": "Silicosis Pulmonary Pathology",
+      "src": "v1/kb/media/silicosis-fig1.webp",
+      "alt": "Medical illustration showing upper-lobe silicotic nodules, progressive massive fibrosis, apical cavitary silicotuberculosis, eggshell hilar lymph node calcification, concentric whorled collagenous nodules on histology, and birefringent silica particles under polarization.",
+      "caption": "Gross lung cutaway, CT, whorled fibrotic histology, and birefringent silica crystals. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "silicosis-fig2",
+      "type": "image",
+      "title": "Silicosis Eggshell Node Calcification",
+      "src": "v1/kb/media/silicosis-fig2.webp",
+      "alt": "Chest radiograph showing upper zone silicotic nodules and eggshell calcified hilar nodes with magnified inset.",
+      "caption": "Chest radiograph showing silicotic nodules and eggshell nodes. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

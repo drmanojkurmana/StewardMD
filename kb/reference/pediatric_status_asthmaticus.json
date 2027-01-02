@@ -1,6 +1,7 @@
 {
   "id": "pediatric_status_asthmaticus",
   "name": "Pediatric Status Asthmaticus",
+  "hyTerms": ["Silent chest with poor air entry","rising carbon dioxide","short-acting beta-agonists","inhaled ipratropium","systemic corticosteroids","intravenous magnesium sulfate","intravenous beta-agonist","intravenous aminophylline","ventilation-perfusion mismatch","respiratory acidosis","dynamic hyperinflation","bronchial smooth muscle constriction","mucus plugging","air trapping and barotrauma","hypokalaemia","Peak expiratory flow","pneumothorax","silent chest","Foreign body aspiration","Anaphylaxis with bronchospasm","Vocal cord dysfunction","accessory muscle use","oxygen saturation","continuous nebulised bronchodilator","written asthma action plan"],
   "aliases": [
     "status asthmaticus",
     "acute severe asthma",
@@ -57,7 +58,8 @@
       "Discharging without addressing triggers, inhaler technique, and an action plan"
     ],
     "references": [
-      "Nelson Textbook of Pediatrics, 22e"
+      "Nelson Textbook of Pediatrics, 22e",
+      "BTS, NICE and SIGN. Asthma: diagnosis, monitoring and chronic asthma management (NICE NG245, SIGN 245), Nov 2024"
     ],
     "crossLinks": [],
     "management": [
@@ -67,7 +69,7 @@
       "Recognise impending respiratory failure such as a silent chest, exhaustion or a rising carbon dioxide and provide respiratory support with non-invasive ventilation or intubation and mechanical ventilation in intensive care",
       "Monitor continuously with pulse oximetry and clinical scoring, checking blood gases in deteriorating children and electrolytes for beta-agonist-induced hypokalaemia",
       "Investigate for complications such as pneumothorax or consolidation when suspected",
-      "Before discharge, optimise inhaler technique, provide a written asthma action plan and arrange follow-up to prevent recurrence"
+      "Before discharge, optimise inhaler technique, provide a written asthma action plan and arrange follow-up to prevent recurrence; an attack needing oral steroids means asthma is uncontrolled, so step up the preventer (for ages 5 to 11, paediatric low-dose MART with an ICS-formoterol inhaler, off-label under 12, or an added leukotriene antagonist or ICS/LABA if MART is not manageable)"
     ]
   },
   "review": {
@@ -108,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of pediatric status asthmaticus."
+    },
+    {
+      "id": "pediatric_status_asthmaticus-paediatric-status-asthmaticus-total-management-gina-2024-iap-bts-sign-pals",
+      "title": "Paediatric Status Asthmaticus Total Management (GINA 2024 / IAP / BTS-SIGN / PALS)",
+      "page": "/kb/pathways/paediatric-status-asthmaticus-total-management-gina-2024-iap-bts-sign-pals.html"
     }
   ],
   "tables": [
@@ -425,6 +432,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "pediatric-status-asthmaticus-fig1",
+      "type": "image",
+      "title": "Pediatric status asthmaticus pathophysiology",
+      "src": "v1/kb/media/pediatric-status-asthmaticus-fig1.webp",
+      "alt": "Anatomical diagram of pediatric thorax showing hyperinflated lungs and depressed diaphragm, with cross section of an occluded, inflamed, and bronchospastic airway.",
+      "caption": "Illustration showing hyperinflated lungs, flattened diaphragm, smooth muscle spasm, and bronchial mucus. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

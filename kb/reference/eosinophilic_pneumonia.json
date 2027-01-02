@@ -1,6 +1,7 @@
 {
   "id": "eosinophilic_pneumonia",
   "name": "Eosinophilic pneumonia",
+  "hyTerms": ["IL-5","acute respiratory distress syndrome","recent onset of cigarette smoking","new inhalational exposures","bronchoalveolar lavage","raised eosinophil proportion","photographic-negative of pulmonary oedema","upper-zone consolidation","blood eosinophilia","allergic bronchopulmonary aspergillosis","eosinophilic granulomatosis with polyangiitis","Churg-Strauss","Loffler","High-resolution CT of the chest","Serum IgE","ANCA to assess for vasculitis","Systemic corticosteroids as the mainstay","supplemental oxygen and ventilatory support","hypoxaemic respiratory failure","Cryptogenic organizing pneumonia","dramatic clinical and radiographic improvement","relapse when steroids are tapered","Strongyloides cover"],
   "aliases": [
     "acute eosinophilic pneumonia",
     "AEP",
@@ -457,6 +458,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "eosinophilic-pneumonia-fig1",
+      "type": "image",
+      "title": "Eosinophilic Pneumonia: Imaging & Histology",
+      "src": "v1/kb/media/eosinophilic-pneumonia-fig1.webp",
+      "alt": "A composite image showing a chest CT scan with peripheral upper-zone consolidation and a lung biopsy histology slide with abundant eosinophilic infiltration.",
+      "caption": "Characteristic CT shows upper-zone consolidation; histology reveals eosinophilic infiltration. Illustration: StewardMD original.",
+      "ar": 1.8349
     }
   ]
 }

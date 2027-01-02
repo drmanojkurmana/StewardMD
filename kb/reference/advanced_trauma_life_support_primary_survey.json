@@ -1,6 +1,7 @@
 {
   "id": "advanced_trauma_life_support_primary_survey",
   "name": "Advanced Trauma Life Support: Primary Survey and Thoracic Emergencies",
+  "hyTerms": ["Primary survey priority ABCDE","Airway with C-spine stabilization","Circulation with hemorrhage control","Tension pneumothorax","one-way valve air leak","tracheal deviation","absent breath sounds","immediate decompression","never delay for CXR","Cardiac tamponade","Beck triad","hypotension","jugular venous distension","muffled heart sounds","E-FAST","pericardial fluid","Morison pouch","splenorenal recess","suprapubic pouch","subxiphoid pericardium","bilateral pleural sliding","positive abdominal FAST","exploratory laparotomy","Focused Assessment with Sonography for Trauma","pan-scan","Massive hemothorax","Flail chest with pulmonary contusion","electromechanical dissociation"],
   "aliases": [
     "ATLS",
     "Primary survey",
@@ -37,5 +38,23 @@
       "Portable supine chest radiograph and pelvic radiograph in resuscitation bay",
       "Contrast-enhanced whole-body CT (pan-scan) once hemodynamically stable"
     ]
-  }
+  },
+  "figures": [
+    {
+      "id": "advanced-trauma-life-support-primary-survey-fig1",
+      "type": "image",
+      "title": "Trauma Primary Survey Interventions",
+      "src": "v1/kb/media/advanced-trauma-life-support-primary-survey-fig1.webp",
+      "alt": "Illustration of a supine trauma patient receiving primary survey interventions including secured endotracheal airway, cervical spine collar, needle chest decompression, and peripheral intravenous access for hemorrhage control.",
+      "caption": "Supine trauma patient undergoing endotracheal intubation, cervical collar placement, thoracostomy, and intravenous access. Illustration: StewardMD original.",
+      "ar": 1.3333
+    }
+  ],
+  "algorithms": [
+    {
+      "id": "advanced_trauma_life_support_primary_survey-atls-primary-survey-thoracic-emergencies-total-management-atls-10th-ed",
+      "title": "ATLS: Primary Survey & Thoracic Emergencies Total Management (ATLS 10th Ed)",
+      "page": "/kb/pathways/atls-primary-survey-thoracic-emergencies-total-management-atls-10th-ed.html"
+    }
+  ]
 }

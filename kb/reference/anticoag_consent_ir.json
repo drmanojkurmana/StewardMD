@@ -1,6 +1,7 @@
 {
   "id": "anticoag_consent_ir",
   "name": "Anticoagulation and Consent",
+  "hyTerms": ["Pause by risk","Bridge valves only","Name material risks","Record everything","Montgomery","Drug charts for holds","Signed notes for consent","Registers for stents","Pause versus bridge by valve","Continue versus hold by risk","Treat versus wait by choice","valves bridge","Montgomery names risks","records protect"],
   "aliases": [
     "Drug holds",
     "Bridging",
@@ -46,6 +47,13 @@
       "alt": "Flowchart showing steps for managing anticoagulation, including drug holds, bridging, and consent, for interventional radiology procedures.",
       "caption": "Decision pathway for anticoagulation holds and bridging in interventional radiology. Illustration: StewardMD original.",
       "ar": 1.8349
+    }
+  ],
+  "algorithms": [
+    {
+      "id": "anticoag_consent_ir-anticoagulation-and-consent-total-management-acc-aha-esc-chest-bsh",
+      "title": "Anticoagulation and Consent Total Management (ACC/AHA / ESC / CHEST / BSH)",
+      "page": "/kb/pathways/anticoagulation-and-consent-total-management-acc-aha-esc-chest-bsh.html"
     }
   ]
 }

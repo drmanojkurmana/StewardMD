@@ -1,6 +1,7 @@
 {
   "id": "acute_retinal_necrosis",
   "name": "Acute retinal necrosis",
+  "hyTerms": ["varicella-zoster","herpes simplex virus","necrotising retinitis","occlusive vasculitis","rhegmatogenous detachment","vitreous inflammation","floaters","retinal arteritis","Aqueous or vitreous sampling","viral PCR","Cytomegalovirus retinitis","Progressive outer retinal necrosis","Toxoplasma retinochoroiditis","aciclovir","valaciclovir","famciclovir","foscarnet","ganciclovir","systemic corticosteroid","laser retinopexy","vitreoretinal surgery"],
   "aliases": [
     "ARN",
     "herpetic necrotising retinitis",
@@ -105,6 +106,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of acute retinal necrosis."
+    },
+    {
+      "id": "acute_retinal_necrosis-acute-retinal-necrosis-total-management-aao",
+      "title": "Acute Retinal Necrosis Total Management (AAO)",
+      "page": "/kb/pathways/acute-retinal-necrosis-total-management-aao.html"
     }
   ],
   "tables": [
@@ -462,6 +468,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "acute-retinal-necrosis-fig1",
+      "type": "image",
+      "title": "Acute Retinal Necrosis Ocular Pathology",
+      "src": "v1/kb/media/acute-retinal-necrosis-fig1.webp",
+      "alt": "Ocular cutaway illustration showing confluent peripheral retinal necrosis, occlusive arteritis, vitreous inflammation, optic disc edema, and secondary rhegmatogenous retinal detachment.",
+      "caption": "Cutaway ocular diagram showing peripheral retinal necrosis, occlusive arteritis, and rhegmatogenous detachment. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

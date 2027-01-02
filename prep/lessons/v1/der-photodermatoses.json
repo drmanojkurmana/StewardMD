@@ -3,7 +3,7 @@
  "module": "der-photodermatoses",
  "subject": "dermatology",
  "title": "Photodermatoses and photosensitivity: polymorphous light eruption, solar urticaria, porphyria cutanea tarda",
- "minutes": 7,
+ "minutes": 5,
  "steps": [
   {
    "tx": "**Photodermatoses** comprise cutaneous disorders triggered or aggravated by ultraviolet (UV) or visible radiation. The most prevalent idiopathic photodermatosis is **polymorphous light eruption (PMLE)**, a delayed-type hypersensitivity reaction to sunlight. Symptoms typically emerge within hours to days of initial spring or summer sun exposure, presenting as intensely pruritic erythematous papules, papulovesicles, or plaques on exposed skin.",
@@ -73,6 +73,17 @@
    }
   },
   {
+   "tx": "The dorsal hands show fragile skin with tense **bullae**, erosions and crusts typical of **porphyria cutanea tarda**. This most common porphyria follows deficient hepatic **uroporphyrinogen decarboxylase** activity, so minor sun or trauma raises blisters that rupture and scar. Screen for triggers such as **hepatitis C**, alcohol excess, iron overload and estrogens. Confirm with raised urinary porphyrins and coral urine fluorescence under Wood light.",
+   "say": "Study both dorsal hands with their tense blisters, erosions and crusts. Fragile skin that blisters after minor sun or knocks points to porphyria cutanea tarda. Check for triggers like hepatitis C and alcohol excess. Confirm with urine porphyrins and the coral fluorescence seen under Wood light.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/der-photodermatoses-gen1.webp",
+    "alt": "Both dorsal hands covered with tense clear and blood filled bullae plus crusted erosions and scars.",
+    "caption": "Tense bullae, erosions and crusts on dorsal hands in porphyria cutanea tarda. Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "**Diagnostic markers in PCT** include screening for precipitating factors: hepatitis C virus infection, alcohol excess, haemochromatosis (HFE mutations), and exogenous estrogens. Diagnosis is confirmed by elevated urinary and plasma uroporphyrins and hepta-carboxyl porphyrins. Urine exhibits striking coral-red or pink-orange fluorescence under Wood light. Therapeutic phlebotomy and low-dose chloroquine accelerate remission.",
    "say": "Diagnosis of PCT shows coral-red urine fluorescence under Wood lamp. Treatment utilizes therapeutic phlebotomy and chloroquine.",
    "vis": {
@@ -110,6 +121,51 @@
    "tx": "**Drug-induced photosensitivity** divides into phototoxicity and photoallergy. Phototoxicity is non-immunological, dose-dependent, and resembles exaggerated sunburn within hours of exposure to drugs like doxycycline, amiodarone, or thiazides. Photoallergy represents cell-mediated hypersensitivity, requiring prior sensitization, manifesting with eczematous dermatitis spreading beyond light-exposed skin.",
    "say": "Drug photosensitivity includes dose-dependent phototoxic exaggerated sunburn and cell-mediated photoallergic eczematous dermatitis.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Polymorphous light eruption itches hours to days after spring sunlight and reflects delayed hypersensitivity. Solar urticaria raises wheals within minutes and settles within one to two hours in shade. Porphyria cutanea tarda lacks uroporphyrinogen decarboxylase and blisters fragile dorsal hands. Its urine fluoresces coral red under Wood lamp light.",
+   "say": "High-yield for the exam: Polymorphous light eruption itches hours to days after spring sunlight and reflects delayed hypersensitivity. Solar urticaria raises wheals within minutes and settles within one to two hours in shade. Porphyria cutanea tarda lacks uroporphyrinogen decarboxylase and blisters fragile dorsal hands. Its urine fluoresces coral red under Wood lamp light.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Commonest idiopathic photodermatosis",
+      "Polymorphous light eruption in spring sunlight"
+     ],
+     [
+      "Polymorphous eruption timing",
+      "Hours to days after sun exposure"
+     ],
+     [
+      "Solar urticaria timing",
+      "Wheals within minutes, fading in hours"
+     ],
+     [
+      "Porphyria cutanea tarda enzyme",
+      "Uroporphyrinogen decarboxylase deficiency in liver"
+     ],
+     [
+      "Porphyria skin picture",
+      "Fragile dorsal hands with blisters and milia"
+     ],
+     [
+      "Porphyria urine test",
+      "Coral red fluorescence under Wood lamp"
+     ],
+     [
+      "Porphyria trigger screen",
+      "Hepatitis C, alcohol, iron overload, estrogens"
+     ],
+     [
+      "Phototoxic drug reaction",
+      "Dose dependent exaggerated sunburn within hours"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [],

@@ -47,12 +47,14 @@
     return s;
   }
   function saveStore(ls, s, key) { saveJSON(ls, key, s); }
-  // tab: "learn" | "test", unset until the first-run choice; lang: "en" | "hi"; level: "mbbs" | "resident".
+  // tab: "learn" | "test" | "clinic" | "bedside" | "tests" | "bones" (homes a host registers with host.registerHome), unset until the
+  // first-run choice; lang: "en" | "hi"; level: "mbbs" | "resident". A tab whose home is not registered or is switched
+  // off falls back to Test in renderHub.
   function loadPrefs(ls, key) {
     var p = loadJSON(ls, key, null) || {};
     if (p.level !== "resident") p.level = "mbbs";
     if (p.lang !== "hi") p.lang = "en";
-    if (p.tab !== "learn" && p.tab !== "test") delete p.tab;
+    if (p.tab !== "learn" && p.tab !== "test" && p.tab !== "clinic" && p.tab !== "bedside" && p.tab !== "tests" && p.tab !== "bones") delete p.tab;
     return p;
   }
   function firstRun(prefs) { return !prefs.tab; }
@@ -106,7 +108,7 @@
       return v;
     }
     if (!l || typeof l !== "object") return ["lesson: not an object"];
-    if (typeof l.id !== "string" || !/^[a-z0-9-]+$/.test(l.id)) e.push("id: lowercase letters, digits and hyphens");
+    if (typeof l.id !== "string" || !/^[a-z0-9_-]+$/.test(l.id)) e.push("id: lowercase letters, digits, hyphens and underscores");
     if (typeof l.unit !== "string" || !l.unit) e.push("unit: missing");
     if (l.level !== "mbbs" && l.level !== "resident") e.push("level: mbbs or resident");
     if (!(l.minutes > 0)) e.push("minutes: a positive number");
@@ -115,7 +117,7 @@
     if (!s || typeof s !== "object") e.push("see: missing");
     else {
       if (!s.img && !s.diagram) e.push("see: needs img or diagram");
-      if (s.diagram && !/^diagrams\/[a-z0-9-]+\.svg$/.test(s.diagram)) e.push("see.diagram: diagrams/<name>.svg");
+      if (s.diagram && !/^diagrams\/[a-z0-9_-]+\.svg$/.test(s.diagram)) e.push("see.diagram: diagrams/<name>.svg");
       if (s.diagram && !(s.w > 0 && s.h > 0)) e.push("see.w, see.h: the diagram's viewBox width and height");
       if (s.deckItem && (typeof s.deckItem.deck !== "string" || s.deckItem.id == null)) e.push("see.deckItem: {deck, id}");
       // see.more: extra pictures from the image library, shown under the main one (alt, caption, credit from credits.json)

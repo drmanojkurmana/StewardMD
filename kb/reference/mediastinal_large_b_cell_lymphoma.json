@@ -1,6 +1,7 @@
 {
   "id": "mediastinal_large_b_cell_lymphoma",
   "name": "Primary mediastinal large B-cell lymphoma",
+  "hyTerms": ["thymic medullary B cell","classic Hodgkin lymphoma","9p24","JAK-STAT signalling","PD-L1 and PD-L2","NF-kappaB","compartmentalising fibrosis","young adults","bulky anterior mediastinal mass","superior vena cava obstruction","CD20-positive","CD23 and CD30","JAK2 and PD-L1/PD-L2 loci","anti-CD20 targeted therapy","PD-1 checkpoint blockade","PET-CT","residual mediastinal mass","Core or surgical biopsy","lactate dehydrogenase","Grey zone lymphoma","Dose-adjusted EPOCH combined with rituximab","CHOP based chemoimmunotherapy plus radiotherapy","axicabtagene ciloleucel","lisocabtagene maraleucel","pembrolizumab","brentuximab","autologous stem cell transplant"],
   "aliases": [
     "PMBCL",
     "PMBL",
@@ -58,7 +59,8 @@
     ],
     "references": [
       "WHO Classification of Haematolymphoid Tumours",
-      "British Society for Haematology guidance on aggressive B-cell lymphomas"
+      "British Society for Haematology guidance on aggressive B-cell lymphomas",
+      "US Food and Drug Administration. Boxed warning for T-cell malignancies after BCMA- or CD19-directed autologous CAR T-cell therapies, April 2024"
     ],
     "crossLinks": [],
     "management": [
@@ -69,7 +71,7 @@
       "Omission of radiotherapy after dose-adjusted EPOCH-R is generally guided by response-adapted PET assessment showing complete metabolic response rather than applied automatically",
       "Radiotherapy remains an option and can be used to salvage incomplete responses or localized relapses",
       "Relapsed or refractory disease carries a poor prognosis, and second-line chemotherapy often fails to bridge patients to autologous stem cell transplant",
-      "CD19 directed CAR T-cell therapy, including axicabtagene ciloleucel and lisocabtagene maraleucel, is an approved option for relapsed or refractory disease",
+      "CD19 directed CAR T-cell therapy, including axicabtagene ciloleucel and lisocabtagene maraleucel, is an approved option for relapsed or refractory disease, with lifelong monitoring for secondary T-cell malignancies, which carry an FDA boxed warning since April 2024",
       "The anti-PD-1 antibody pembrolizumab can produce a meaningful response rate with durable responses in relapsed or refractory disease, though complete responses are uncommon",
       "The anti-CD30 antibody-drug conjugate brentuximab has low single agent activity, but combining PD-1 blockade with CD30-directed therapy has shown higher response rates in single-arm data",
       "PET-CT is used for staging and for end-of-treatment response assessment to distinguish residual fibrosis from active disease in the common residual mediastinal mass",
@@ -116,6 +118,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of primary mediastinal large b-cell lymphoma."
+    },
+    {
+      "id": "mediastinal_large_b_cell_lymphoma-primary-mediastinal-large-b-cell-lymphoma-pmbcl-total-management-nccn-2026-ielsg37",
+      "title": "Primary Mediastinal Large B-Cell Lymphoma (PMBCL) Total Management (NCCN 2026: IELSG37)",
+      "page": "/kb/pathways/primary-mediastinal-large-b-cell-lymphoma-pmbcl-total-management-nccn-2026-ielsg37.html"
     }
   ],
   "tables": [
@@ -474,6 +481,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "mediastinal-large-b-cell-lymphoma-fig1",
+      "type": "image",
+      "title": "Primary Mediastinal Large B-Cell Lymphoma",
+      "src": "v1/kb/media/mediastinal-large-b-cell-lymphoma-fig1.webp",
+      "alt": "Diagram of bulky thymic mediastinal mass causing superior vena cava obstruction and collateral venous distension, paired with a histology inset showing large clear B-cells, compartmentalizing fibrosis, and CD20 CD23 positivity.",
+      "caption": "Anatomical diagram and micrograph showing mediastinal mass, venous compression, and lymphoma histology. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

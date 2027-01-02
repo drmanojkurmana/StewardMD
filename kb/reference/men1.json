@@ -1,6 +1,7 @@
 {
   "id": "men1",
   "name": "Multiple endocrine neoplasia type 1",
+  "hyTerms": ["menin","nuclear tumour suppressor","three Ps","parathyroid glands","anterior pituitary","pancreatic islets","Primary hyperparathyroidism","multigland parathyroid hyperplasia","hypercalcaemia","Duodenopancreatic neuroendocrine tumours","gastrinomas","Zollinger-Ellison syndrome","insulinomas","prolactinomas","foregut carcinoids","angiofibromas","collagenomas","subtotal or total parathyroidectomy","proton pump inhibitors","somatostatin analogues","dopamine agonists","cabergoline","trans-sphenoidal surgery","MEN1 sequencing","fasting gastrin","somatostatin receptor imaging","Pituitary MRI","MEN4 (CDKN1B-related) syndrome","Von Hippel-Lindau disease"],
   "aliases": [
     "MEN type 1",
     "MEN1",
@@ -108,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of multiple endocrine neoplasia type 1."
+    },
+    {
+      "id": "men1-multiple-endocrine-neoplasia-men1-men2a-men2b-men4-total-management-endocrine-society-ata-nccn",
+      "title": "Multiple Endocrine Neoplasia (MEN1, MEN2A, MEN2B & MEN4) Total Management (Endocrine Society / ATA / NCCN)",
+      "page": "/kb/pathways/multiple-endocrine-neoplasia-men1-men2a-men2b-men4-total-management-endocrine-society-ata-nccn.html"
     }
   ],
   "tables": [
@@ -448,6 +454,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "men1-fig1",
+      "type": "image",
+      "title": "Multiple Endocrine Neoplasia Type 1",
+      "src": "v1/kb/media/men1-fig1.webp",
+      "alt": "Illustration of the human body depicting manifestations of MEN1, including pituitary adenoma, four-gland parathyroid hyperplasia, pancreatic neuroendocrine tumor, duodenal gastrinoma, and peptic ulceration.",
+      "caption": "Anatomical diagram showing pituitary, parathyroid, pancreatic, and duodenal lesions in MEN1. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

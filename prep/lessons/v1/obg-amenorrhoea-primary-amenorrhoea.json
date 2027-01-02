@@ -1,0 +1,310 @@
+{
+ "v": 1,
+ "module": "obg-amenorrhoea",
+ "subject": "obstetrics-gynaecology",
+ "title": "Primary and Secondary Amenorrhoea and Turner Syndrome",
+ "minutes": 6,
+ "gen": "AI",
+ "quiz": [],
+ "steps": [
+  {
+   "tx": "No menstruation by fifteen years with secondary characters, or thirteen without, defines **primary amenorrhoea**. Causes divide by breast development and uterus presence into a memorable grid. Most have a specific, often treatable diagnosis. Breasts present with no uterus points to MRKH or androgen insensitivity; breasts absent splits ovarian from central causes.",
+   "say": "Primary amenorrhoea is no menstruation by fifteen with secondary characters.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Breasts",
+     "Uterus",
+     "Think"
+    ],
+    "rows": [
+     [
+      "Present",
+      "Present",
+      "Outflow or axis"
+     ],
+     [
+      "Present",
+      "Absent",
+      "MRKH or AIS"
+     ],
+     [
+      "Absent",
+      "Present",
+      "Gonadal or axis failure"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Cessation of periods for three to six months after established cycles is **secondary amenorrhoea**. Pregnancy is always excluded first, then thyroid, prolactin and PCOS dominate causes. Hypothalamic suppression from weight and stress is common. Three months is the cut off after previously regular cycles, six months after irregular ones.",
+   "say": "Secondary amenorrhoea excludes pregnancy first, then thyroid, prolactin and PCOS.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "n0",
+      "label": "Pregnancy excluded"
+     },
+     {
+      "id": "n1",
+      "label": "TSH and prolactin"
+     },
+     {
+      "id": "n2",
+      "label": "Androgens assessed"
+     },
+     {
+      "id": "n3",
+      "label": "Cause treated"
+     }
+    ],
+    "edges": [
+     [
+      "n0",
+      "n1"
+     ],
+     [
+      "n1",
+      "n2"
+     ],
+     [
+      "n2",
+      "n3"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Bleeding after progestogen in an oestrogen primed woman proves a patent outflow and some oestrogen, the **progesterone challenge test**. No bleed means low oestrogen or outflow block, separated by an oestrogen plus progestogen cycle. It is now largely replaced by direct hormone panels.",
+   "say": "The progesterone challenge test proves outflow patency and oestrogen presence by bleeding.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Bleed follows",
+     "points": [
+      "Oestrogen present",
+      "Outflow patent",
+      "Anovulation likely"
+     ]
+    },
+    "right": {
+     "title": "No bleed",
+     "points": [
+      "Low oestrogen or block",
+      "Further testing"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Streak ovaries from a missing X chromosome causing short stature and amenorrhoea form **Turner syndrome**. Forty five X is the classic karyotype, with mosaics milder. Oestrogen replacement induces puberty and protects bone and heart. Cardiac echo at diagnosis looks for coarctation and bicuspid aortic valve, found in about a third.",
+   "say": "Turner syndrome with forty five X causes short stature and streak ovaries.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/kb/media/amenorrhoea-primary-secondary-turner-asherman-fig1.webp",
+    "alt": "Turner and Asherman syndromes.",
+    "caption": "Turner syndrome. [Credit: StewardMD]",
+    "ar": 1.5
+   }
+  },
+  {
+   "tx": "Webbed neck, wide carrying angle and coarctation accompany the Turner phenotype as **somatic features**. Cardiac screening is lifelong because aortic dilatation can dissect. Growth hormone in childhood adds adult height. Wide spaced nipples and a short fourth metacarpal add to the examination list candidates recite.",
+   "say": "Turner somatic features need lifelong cardiac screening for aortic dilatation.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "System",
+     "Feature"
+    ],
+    "rows": [
+     [
+      "Neck",
+      "Webbed"
+     ],
+     [
+      "Heart",
+      "Coarctation, bicuspid valve"
+     ],
+     [
+      "Kidney",
+      "Horseshoe"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Hypergonadotropic failure with high FSH separates ovarian causes from hypothalamic low FSH patterns, termed **gonadotropin sorting**. One blood test halves the differential instantly. It is the pivotal investigation in amenorrhoea. An FSH above 25 international units per litre on two samples points firmly to ovarian insufficiency.",
+   "say": "Gonadotropin sorting by FSH halves the amenorrhoea differential instantly.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "n0",
+      "label": "FSH measured"
+     },
+     {
+      "id": "n1",
+      "label": "High means ovarian failure"
+     },
+     {
+      "id": "n2",
+      "label": "Low means hypothalamic pituitary"
+     },
+     {
+      "id": "n3",
+      "label": "Normal means outflow or PCOS"
+     }
+    ],
+    "edges": [
+     [
+      "n0",
+      "n1"
+     ],
+     [
+      "n1",
+      "n2"
+     ],
+     [
+      "n2",
+      "n3"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "A young woman with ovarian failure may still ovulate on a good month. **POI fluctuation** means hormone levels and follicle activity swing unpredictably in premature ovarian insufficiency, especially early in its course. One normal FSH reading can therefore falsely reassure. Repeat testing and honest counselling hold both truths together: reserve is severely reduced, yet spontaneous pregnancy occasionally happens and contraception is still needed when pregnancy is not wanted.",
+   "say": "Hormones fluctuate in premature ovarian insufficiency, so one normal FSH can falsely reassure. Reserve is low, yet occasional ovulation still occurs.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/need-m604-obg-amenorrhoea-primary-amenorrhoea.webp",
+    "alt": "Image showing fluctuating hormone activity in premature ovarian insufficiency.",
+    "caption": "Hormone levels are shown rising and falling unpredictably in premature ovarian insufficiency. Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
+   "tx": "Hormones that refuse to sit still tell a different story from hormones that have simply failed. In **premature ovarian insufficiency**, FSH and oestradiol fluctuate month to month because residual follicles fire unpredictably before the ovary finally quiets. One reassuring oestradiol value therefore never excludes the diagnosis. This intermittency explains occasional spontaneous ovulation and pregnancy years after presentation, and it is why counselling avoids promising either fertility or its permanent loss.",
+   "say": "In premature ovarian insufficiency, FSH and oestradiol fluctuate as residual follicles fire unpredictably. One normal value never excludes the diagnosis.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/need-m569-obg-amenorrhoea-primary-amenorrhoea.webp",
+    "alt": "Endocrine chart showing fluctuating serum FSH and oestradiol levels in premature ovarian insufficiency.",
+    "caption": "FSH and oestradiol lines swing month to month as residual ovarian activity comes and goes. Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
+   "tx": "Premature ovarian insufficiency before forty affects one percent and may fluctuate, unlike menopause, as **POI fluctuation**. Occasional ovulation and even pregnancy occur in five to ten percent. Bone and cardiovascular protection need oestrogen to fifty one. Oestrogen is continued until the average menopause age, about 51, then reviewed like ordinary hormone therapy.",
+   "say": "Premature ovarian insufficiency fluctuates, with occasional ovulation unlike menopause.",
+   "vis": {
+    "kind": "image",
+    "src": "clinix/media/skills/skill-exam-obg-preg_prep_inspect.webp",
+    "alt": "Amenorrhoea assessment.",
+    "caption": "Amenorrhoea workup. [Credit: StewardMD]",
+    "ar": 1.5
+   }
+  },
+  {
+   "tx": "Absent breast development with absent uterus points to gonadal agenesis variants needing **karyotype first**. Swyer syndrome with forty six XY streak gonads carries gonadoblastoma risk. Gonadectomy follows diagnosis in Y bearing dysgenesis. Swyer gonads are streaks that can turn malignant early, so removal follows diagnosis rather than waiting for puberty.",
+   "say": "Karyotype first in absent breasts and uterus because Y bearing dysgenesis risks gonadoblastoma.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "46 XY dysgenesis",
+     "points": [
+      "Gonadectomy indicated",
+      "Tumour risk"
+     ]
+    },
+    "right": {
+     "title": "45 X Turner",
+     "points": [
+      "No Y, no gonadectomy",
+      "Oestrogen replacement"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Outflow causes with normal hormones include imperforate hymen, septum and MRKH, grouped as **Mullerian outflow causes**. Examination and imaging, not bloods, diagnose them. Each has a distinct surgical remedy covered earlier. A transverse vaginal septum traps blood higher than an imperforate hymen, and the perineum looks normal between them.",
+   "say": "Mullerian outflow causes have normal hormones and imaging diagnoses.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "n0",
+      "label": "Hormones normal"
+     },
+     {
+      "id": "n1",
+      "label": "Examination and MRI"
+     },
+     {
+      "id": "n2",
+      "label": "Outflow cause typed"
+     },
+     {
+      "id": "n3",
+      "label": "Surgery planned"
+     }
+    ],
+    "edges": [
+     [
+      "n0",
+      "n1"
+     ],
+     [
+      "n1",
+      "n2"
+     ],
+     [
+      "n2",
+      "n3"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Primary amenorrhoea means no periods by 15 years with secondary characters, or 13 years without them. Breasts present with absent uterus means MRKH or androgen insensitivity. Turner syndrome is 45,X with streak ovaries, short stature and coarctation risk. FSH above 25 on two samples indicates ovarian insufficiency. Premature ovarian insufficiency occurs before 40 and needs oestrogen until about 51.",
+   "say": "Primary amenorrhoea means no periods by 15 years with secondary characters, or 13 years without them. Breasts present with absent uterus means MRKH or androgen insensitivity. Turner syndrome is 45,X with streak ovaries, short stature and coarctation risk. FSH above 25 on two samples indicates ovarian insufficiency. Premature ovarian insufficiency occurs before 40 and needs oestrogen until about 51.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Primary amenorrhoea age",
+      "15 years with characters, 13 without"
+     ],
+     [
+      "Secondary amenorrhoea cutoff",
+      "Three months regular, six months irregular cycles"
+     ],
+     [
+      "Breasts present, uterus absent",
+      "MRKH or androgen insensitivity syndrome"
+     ],
+     [
+      "Turner karyotype",
+      "45,X streak ovaries, short stature"
+     ],
+     [
+      "Turner cardiac lesions",
+      "Coarctation and bicuspid aortic valve"
+     ],
+     [
+      "Ovarian insufficiency FSH",
+      "Above 25 IU per litre, two samples"
+     ],
+     [
+      "POI definition",
+      "Ovarian insufficiency before age 40"
+     ]
+    ]
+   }
+  }
+ ]
+}

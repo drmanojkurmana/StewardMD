@@ -1,6 +1,7 @@
 {
   "id": "poststreptococcal_glomerulonephritis",
   "name": "Post-streptococcal Glomerulonephritis",
+  "hyTerms": ["nephritogenic strains","group A beta-haemolytic streptococcus","immune-complex-mediated glomerular injury","nephritis-associated plasmin receptor","streptococcal pyrogenic exotoxin B","alternative pathway","endocapillary proliferation","neutrophil infiltration","acute nephritic syndrome","5 and 12 years","1-2 weeks after pharyngitis","3-6 weeks after skin infection","cola- or tea-coloured urine","oedema, hypertension","Complement C3","6-8 weeks","ASO or anti-DNase B","salt and fluid restriction","Loop diuretics","hypertensive encephalopathy","Pulmonary oedema","oliguria or anuria","nephrotic-range proteinuria","red cell casts","dysmorphic red cells","rapidly progressive glomerulonephritis","penicillin","macrolide","calcium-channel blockers","paediatric nephrology"],
   "aliases": [
     "PSGN",
     "acute post-streptococcal glomerulonephritis",
@@ -109,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of post-streptococcal glomerulonephritis."
+    },
+    {
+      "id": "poststreptococcal_glomerulonephritis-acute-glomerulonephritis-agn-rpgn-total-management-kdigo",
+      "title": "Acute Glomerulonephritis (AGN / RPGN) Total Management (KDIGO)",
+      "page": "/kb/pathways/acute-glomerulonephritis-agn-rpgn-total-management-kdigo.html"
     }
   ],
   "tables": [
@@ -505,6 +511,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "poststreptococcal-glomerulonephritis-fig1",
+      "type": "image",
+      "title": "Poststreptococcal Glomerulonephritis Pathology",
+      "src": "v1/kb/media/poststreptococcal-glomerulonephritis-fig1.webp",
+      "alt": "Glomerular capillary diagram depicting subepithelial immune deposits, basement membrane, podocyte foot processes, endothelial cells, and intracapillary neutrophils.",
+      "caption": "Diagram showing subepithelial humps, glomerular basement membrane, podocytes, and luminal neutrophil infiltrate. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

@@ -139,18 +139,20 @@
    * Sizes are exact (Hugging Face API, 2026-09-21). MaiK Lite (1.7B) and the 27B Bonsai packs
    * (different backbone vocabularies) carry none. */
   var DRAFT_GEMMA3 = { name: "gemma-3-270m-it-Q8_0.gguf", url: HF + "/unsloth/gemma-3-270m-it-GGUF/resolve/main/gemma-3-270m-it-Q8_0.gguf?download=true", bytes: 291546144 };
-  /* StewardMD Edge engine (owner, 2026-10-04): FunctionGemma 270M Q8_0, the picker behind the
-   * smd_edge_engine "functiongemma" choice (edge-router.js autoEngine). Not a MaiK pack: kept out of
-   * PACKS so it never shows in the model library or becomes the answering pack; pack(EDGE_FG_ID)
-   * resolves it so ensure/installed/pathFor/remove work unchanged. ggml-org revision pinned; the sha256
-   * is the one test/native-host/run.sh pins, re-hashed from a complete local copy on 2026-10-04.
-   * Gemma Terms of Use (as for the MedGemma packs): fetched from Hugging Face, never re-hosted. */
-  var EDGE_FG_ID = "edge-functiongemma";
-  var EDGE_FG = { label: "FunctionGemma (Edge)", actual: "FunctionGemma 270M Q8_0 (StewardMD Edge picker)", edge: true,
-    files: [{ name: "functiongemma-270m-it-q8_0.gguf",
-      url: HF + "/ggml-org/functiongemma-270m-it-GGUF/resolve/2566ce14aedfc14fdd0de955ba67346425e67126/functiongemma-270m-it-q8_0.gguf?download=true",
-      bytes: 291557792, sha256: "83940d4dd9676710856f43523bed096164a595a96f6b34771610a03937de5270" }] };
+  /* RETIRED (owner, 2026-11-22: "remove Needle ... edge completely, keep EmbeddingGemma 2"): the
+   * StewardMD Edge FunctionGemma picker. Phones that downloaded it get the 291 MB file and its markers
+   * removed once at startup (purgeRetired); nothing else references it. */
+  var RETIRED = [{ id: "edge-functiongemma", name: "functiongemma-270m-it-q8_0.gguf" }];
+  var KEY_RETIRED = "smd_maik_retired_v1";
   var DRAFT_QWEN3 = { name: "Qwen3-0.6B-Q8_0.gguf", url: HF + "/Qwen/Qwen3-0.6B-GGUF/resolve/main/Qwen3-0.6B-Q8_0.gguf?download=true", bytes: 639446688 };
+  /* The MedGemma 1.5 4B vision projector, shared by every pack built on that base (MxCore, MAiK
+   * Clinical, MAiK Neural, Clinical Kompact V1). One object, so the file can never drift between packs. */
+  var MEDGEMMA_VISION = {
+    name: "mmproj-medgemma-1.5-4b-F16.gguf",
+    url: HF + "/unsloth/medgemma-1.5-4b-it-GGUF/resolve/main/mmproj-F16.gguf?download=true",
+    bytes: 851252224,
+    sha256: "f45f0f750587494e8f976d952cb396dfaa3158662120e2f9c224fc11f3882c83"
+  };
 
   /* ON-PHONE SEARCH PACK (owner, 2026-10-16): EmbeddingGemma 2, NOT a chat model.
    *
@@ -196,11 +198,20 @@
    * URLs are pinned to a Hugging Face COMMIT, not "main", so a file can never change under its hash.
    * Weights sha256 = the HF lfs oid; every small file was downloaded at that commit and hashed
    * (2026-09-28). tokenizer.json's own hash matched its lfs oid, which checks the method.
-   * Only MAiK Prime has an MLX build: the 8.62 GB MAiK Max 2 one was dropped by the owner. */
+   * MAiK Prime, MAiK Clinical and MAiK Clinical Compact have MLX builds; the 8.62 GB MAiK Max 2 one was dropped by the owner. */
   var MLX_TB8 = HF + "/prism-ml/Ternary-Bonsai-8B-mlx-2bit/resolve/9260b24298e4211e804663e9f519962cf59f34be/";
+  var MLX_CLINICAL = R2 + "/clinical-mlx-4bit/";
   function mlxF(base, prefix, file, bytes, sha) {
     return { file: file, name: prefix + "--" + file, url: base + file + "?download=true", bytes: bytes, sha256: sha };
   }
+  var MLX_CLINICAL_FILES = [
+    mlxF(MLX_CLINICAL, "clinical-mlx", "config.json", 12059, "097334177be47b904d8435158c0177ef6132c199812d58fb550540009307e4ff"),
+    mlxF(MLX_CLINICAL, "clinical-mlx", "tokenizer.json", 33384567, "daab2354f8a74e70d70b4d1f804939b68a8c9624dd06cb7858e52dd8970e9726"),
+    mlxF(MLX_CLINICAL, "clinical-mlx", "tokenizer_config.json", 753, "7061e5e809451014f0d11647e8d3c5d5e526f763a02228a2476abf6e66e56f8f"),
+    mlxF(MLX_CLINICAL, "clinical-mlx", "chat_template.jinja", 1638, "42245274a9e05c6a52192104f7ef21575c5bf2f60e8506af3874cbed669dd150"),
+    mlxF(MLX_CLINICAL, "clinical-mlx", "model.safetensors.index.json", 65938, "2238c19de63910f2f9d9bb8ca874bc57a686e9f0da392597dbfd43a4d32dba6b"),
+    mlxF(MLX_CLINICAL, "clinical-mlx", "model.safetensors", 2641460867, "5620b4d172163c7caeb3034c7c1afb607a906763a0b5a3b2014e216752d3e105")
+  ];
   var PACKS = {
     /* FLAGSHIP: StewardMD's OWN model (weights replaced 2026-08-31; the pack previously pointed at
      * the upstream MedPsy 1.7B base). This is our LoRA fine-tune of that base, trained on the
@@ -278,12 +289,132 @@
       }],
       // Vision is a SEPARATE, optional download. The base pack stays 2.49 GB so a clinician who only
       // wants text answers never pays for the projector.
-      vision: {
-        name: "mmproj-medgemma-1.5-4b-F16.gguf",
-        url: HF + "/unsloth/medgemma-1.5-4b-it-GGUF/resolve/main/mmproj-F16.gguf?download=true",
-        bytes: 851252224,    // exact, HuggingFace paths-info
-        sha256: "f45f0f750587494e8f976d952cb396dfaa3158662120e2f9c224fc11f3882c83"
-      }
+      vision: MEDGEMMA_VISION,   // shared MedGemma projector (see MEDGEMMA_VISION above)
+    },
+    /* MAiK Clinical (2026-11-30): StewardMD's own fine-tune of MedGemma 1.5 4B (plan v2.4 stage 5, checkpoint 544 of run full2,
+     * LoRA merged into the base, GGUF with a medical importance matrix). Clean benchmark 63.8% vs base 62.2% (p=0.001), no
+     * significant loss on any test; ruler lookup-off 57.0 vs base 56.0. Like every 4B model it still makes confident closed-book
+     * slips (2026-11-30 smoke test: wrong malaria first-line, wrong mitral INR range), so answers stay grounded and checked against
+     * the Knowledge Base exactly as for MxCore. Weights are ours, so they live on OUR R2 bucket (models.stewardmd.in), never HF.
+     * Vision: the fine-tune never touched the vision tower, so the base MedGemma projector is reused unchanged.
+     * A Q4_K_M build for 6 GB phones is already on R2 (maik/maik-medgemma-ck544-Q4_K_M.gguf, 2489894048 bytes, sha256
+     * 8d0513aebfa2901d2241ae17dc6b2737bd6819d11a3e651c0368711d1cfd153b) and is offered TEXT-ONLY as maik-clinical-compact: with a projector, being 928 bytes smaller than
+     * MxCore it would silently become every user's "smallest pack that can see" (test/maik-policy.test.mjs). */
+    "maik-clinical": {
+      label: "MAiK Clinical",
+      actual: "MaiK Clinical 4B (StewardMD fine-tune of MedGemma 1.5 4B, Q5_K_M)",
+      draft: DRAFT_GEMMA3,
+      tier: 1,
+      own: true,
+      note: "StewardMD's own fine-tune of MedGemma 1.5 4B. Higher exam accuracy than MxCore, answers checked against the Knowledge Base. Testing build.",
+      guide: {
+        speed: 2, medical: 3, general: 1,
+        bestFor: "Clinical and exam questions when you want the most accurate 4B pack.",
+        why: "MedGemma 1.5 4B tuned by StewardMD on exam reasoning and guideline passages, held at higher precision.",
+        pick: "Testing build: compare it with MxCore on your own questions. Expect 30 to 50 seconds per answer. Check figures against the Knowledge Base."
+      },
+      nCtx: 4096,
+      nPredict: 512,
+      files: [{
+        name: "maik-medgemma-ck544-Q5_K_M.gguf",
+        url: R2 + "/maik-medgemma-ck544-Q5_K_M.gguf",
+        bytes: 2829698208,   // exact
+        sha256: "d972947ac9fa887065a4fa8a40a900655d12b49f773d052f8951caa7ab053753"   // VERIFIED against the complete file before upload
+      }],
+      vision: MEDGEMMA_VISION,
+      /* MLX build for iPhone (flag smd_maik_mlx): same ck544 weights, MLX mixed_4_6 + 8-bit embeddings,
+       * text-only (vision questions stay on llama.cpp). Hosted on our R2 bucket (models.stewardmd.in). */
+      mlx: MLX_CLINICAL_FILES,
+      mlxSlower: true   // iPhone 15 Pro 2026-12-02: MLX 40 tok/s prefill + 2.7 tok/s vs llama.cpp 114 + 5.0; stays on llama.cpp
+    },
+    /* MAiK Clinical Compact: the same fine-tune at Q4_K_M, TEXT-ONLY on purpose. With a projector it would be 928 bytes smaller
+     * than MxCore and silently become every user's "smallest pack that can see" (test/maik-policy.test.mjs). Faster option. */
+    "maik-clinical-compact": {
+      label: "MAiK Clinical Compact",
+      actual: "MaiK Clinical 4B (StewardMD fine-tune of MedGemma 1.5 4B, Q4_K_M)",
+      draft: DRAFT_GEMMA3,
+      tier: 1,
+      own: true,
+      note: "MAiK Clinical at Q4: smaller and faster, slightly more numeric slips, text only. Checked against the Knowledge Base. Testing build.",
+      guide: {
+        speed: 3, medical: 3, general: 1,
+        bestFor: "MAiK Clinical when you want quicker answers or have less memory.",
+        why: "The same StewardMD fine-tune stored at Q4, so it loads and answers faster.",
+        pick: "Testing build: choose this for speed. Text only; use MAiK Clinical or MxCore to read photos."
+      },
+      nCtx: 4096,
+      nPredict: 512,
+      files: [{
+        name: "maik-medgemma-ck544-Q4_K_M.gguf",
+        url: R2 + "/maik-medgemma-ck544-Q4_K_M.gguf",
+        bytes: 2489894048,   // exact
+        sha256: "8d0513aebfa2901d2241ae17dc6b2737bd6819d11a3e651c0368711d1cfd153b"   // VERIFIED against the public download
+      }],
+      /* Same ck544 weights as MAiK Clinical: shares MLX_CLINICAL_FILES and Clinical's sub-pack IDs so one download serves both. */
+      mlx: MLX_CLINICAL_FILES,
+      mlxSlower: true   // measured slower than llama.cpp on iPhone 15 Pro (see maik-clinical)
+      // f16 KV tried 2026-12-02 (A/B v875): 2.3 tok/s decode vs 5.0 on q8 KV, so q8 (the default) stays.
+    },
+    /* Clinical Kompact V1 (owner, 2026-12-16): ck544 plus GRPO reasoning rounds and a round on answering FROM supplied book notes
+     * (run grpo-rag-full). Mac tests of this Q4 file: 539 guideline questions WITH notes 77.6% vs 69.9% for the same model before
+     * the notes round (p=3e-5); 933 clean questions without notes 68.4 vs 68.5 (tie). A separate pack, so nobody's Compact
+     * download is replaced. Reads photos and PDFs with the shared MedGemma projector (owner, 2026-12-21). No MLX: the published MLX files are ck544 weights. */
+    "clinical-kompact-v1": {
+      label: "Clinical Kompact V1",
+      actual: "Clinical Kompact V1 4B (StewardMD fine-tune of MedGemma 1.5 4B, Q4_K_M)",
+      draft: DRAFT_GEMMA3,
+      tier: 1,
+      own: true,
+      outline: true,   // named headings after the question (maik-local.js outlineFor)
+      note: "StewardMD's newest 4B fine-tune, trained to answer from the Knowledge Base. Reads photos and PDFs with the vision download. Checked against the Knowledge Base. Testing build.",
+      guide: {
+        speed: 3, medical: 3, general: 1,
+        bestFor: "Guideline and treatment questions answered from the Knowledge Base, plus reading a photo or PDF of a report.",
+        why: "Same size as MAiK Clinical Compact, with extra training on reading reference notes and answering from them. It can also read photos and PDFs.",
+        pick: "Testing build: compare it with MAiK Clinical Compact on your own questions. It reads photos and PDFs. Check figures against the Knowledge Base."
+      },
+      nCtx: 4096,
+      nPredict: 512,
+      files: [{
+        // Round 3 (owner yes 2026-12-22): same phone file name so the retrain path replaces it in place. Rollback: safety round at clinical-kompact-v1-safety-Q4_K_M.gguf (sha a455e875...).
+        name: "clinical-kompact-v1-Q4_K_M.gguf",
+        url: R2 + "/clinical-kompact-v1-safety3-Q4_K_M.gguf",
+        bytes: 2489894048,   // exact
+        sha256: "eec0688494851e1e16cb40df384eb3fb31912964d83c00fa3eceb3c116384a97"
+      }],
+      vision: MEDGEMMA_VISION
+    },
+    /* MaiK Clinical 2 (owner, 2026-12-04): Google's MedGemma 2 E4B (Gemma 4, released 2026-12-03), NOT a
+     * StewardMD fine-tune, so own:false and no StewardMD badge. Labs: a 5.6 GB opt-in download.
+     * Measured on the shipped llama.cpp b11696 (macOS slice, Q4_K_M, 4096 ctx): loads, 23.6 tok/s on an M-class
+     * Mac (Compact 26.9), phys_footprint peak 415 MB (weights are mmapped, as for Compact). The b11696 chat
+     * template code does not know Gemma 4, so chatFormat "gemma4" makes maik-local.js write the turns itself.
+     * Text only for now: the vision projector (mmproj, 560 MB) is untested on device. */
+    "maik-clinical-2": {
+      label: "MaiK Clinical 2",
+      actual: "Google MedGemma 2 E4B (Gemma 4), Q4_K_M, not fine-tuned by StewardMD",
+      labs: true,
+      tier: 9,   // after every existing pack: a Labs download, never the recommended pick
+      chatFormat: "gemma4",
+      note: "Google's newest open medical model, not yet trained on StewardMD data. Checked against the Knowledge Base. Labs build, text only.",
+      guide: {
+        speed: 2, medical: 3, general: 2,
+        bestFor: "Trying Google's newest medical model on this phone.",
+        why: "Trained by Google to answer from supplied references and cite them, which is how MaiK uses the Knowledge Base.",
+        pick: "Labs: a 5.6 GB download. Text only. MAiK Clinical Compact stays the tested choice."
+      },
+      nCtx: 4096,
+      nPredict: 512,
+      // ponytail: what the memory gate counts instead of the 5.6 GB file (mmapped weights are not in the
+      // jetsam footprint; measured peak 0.42 GB on the Mac). 3 GB is deliberate headroom; retune from the
+      // phone's diagnostics line.
+      loadBytes: 3e9,
+      files: [{
+        name: "medgemma-2-E4B-it-Q4_K_M.gguf",
+        url: HF + "/ggml-org/medgemma-2-E4B-it-GGUF/resolve/d0468cf62617bbcdb51df0e5b82733c3b9d1fe19/medgemma-2-E4B-it-Q4_K_M.gguf",
+        bytes: 5648984352,   // exact (Hugging Face LFS size)
+        sha256: "05504e11c3876b474142ef414604e72b179eb4e826f68887b9be90b7265c470d"   // Hugging Face LFS oid
+      }]
     },
     "maik-neural": {
       // LABS (audit T27, 2026-09-25): still downloadable, shown under the picker's collapsed "Labs"
@@ -311,12 +442,7 @@
       // Same weights as MxCore at higher precision, so the SAME projector from the same repo applies.
       // Deliberately not shared by reference: each pack states its own file so a future divergence
       // cannot silently point one tier at the wrong projector.
-      vision: {
-        name: "mmproj-medgemma-1.5-4b-F16.gguf",
-        url: HF + "/unsloth/medgemma-1.5-4b-it-GGUF/resolve/main/mmproj-F16.gguf?download=true",
-        bytes: 851252224,
-        sha256: "f45f0f750587494e8f976d952cb396dfaa3158662120e2f9c224fc11f3882c83"
-      }
+      vision: MEDGEMMA_VISION,
     },
     "maik-horizon": {
       // LABS (audit T27, 2026-09-25): still downloadable, shown under the picker's collapsed "Labs"
@@ -570,6 +696,10 @@
   var CAPS = {
     "maik-lite":         { medical: true,  kb: true,  json: 2, reasoning: 1, ramGB: 6,  kvGBat4k: 0.47, lang: [] },
     "maik-mxcore":       { medical: true,  kb: true,  json: 2, reasoning: 2, ramGB: 8,  kvGBat4k: 0.55, lang: [] },
+    "maik-clinical":     { medical: true,  kb: true,  json: 2, reasoning: 2, ramGB: 8,  kvGBat4k: 0.55, lang: [] },
+    "maik-clinical-compact": { medical: true, kb: true, json: 2, reasoning: 2, ramGB: 6, kvGBat4k: 0.55, lang: [] },
+    "clinical-kompact-v1": { medical: true, kb: true, json: 2, reasoning: 2, ramGB: 6, kvGBat4k: 0.55, lang: [] },
+    "maik-clinical-2":   { medical: true,  kb: true,  json: 2, reasoning: 2, ramGB: 8,  kvGBat4k: 0.40, lang: [] },
     "maik-neural":       { medical: true,  kb: true,  json: 2, reasoning: 2, ramGB: 8,  kvGBat4k: 0.55, lang: [] },
     "maik-horizon":      { medical: false, kb: true,  json: 2, reasoning: 2, ramGB: 8,  kvGBat4k: 0.55, lang: [],
                            warn8: "On an 8 GB phone this pack needs the increased-memory entitlement and is unloaded whenever you switch apps." },
@@ -796,13 +926,23 @@
   }
   /** The Labs switch. Off leaves any downloaded MLX files in place (Remove deletes them). */
   function setMlxEnabled(on) { if (on) lset(MLX_FLAG, "1"); else lrem(MLX_FLAG); return mlxEnabled(); }
+  /** Canonical pack id whose MLX sub-packs ("<owner>#mlx:<file>") hold install/download state.
+   *  Packs sharing the same MLX file array (Clinical and Clinical Compact) resolve to the first pack
+   *  so one download is shared on disk and in localStorage without pulling 2.6 GB twice. */
+  function mlxOwnerId(id) {
+    var base = baseIdOf(id), p = PACKS[base];
+    if (!p || !p.mlx) return base;
+    var ks = Object.keys(PACKS);
+    for (var i = 0; i < ks.length; i++) if (PACKS[ks[i]].mlx === p.mlx) return ks[i];
+    return base;
+  }
   function mlxFiles(id) { var p = PACKS[baseIdOf(id)]; return (p && p.mlx) || []; }
   function hasMlx(id) { return mlxFiles(id).length > 0; }
   /** One sub-pack id per MLX file, weights LAST so the small files are in place before the long one. */
   function mlxIdsOf(id) {
-    var base = baseIdOf(id);
-    return mlxFiles(base).slice().sort(function (a, b) { return (a.bytes || 0) - (b.bytes || 0); })
-      .map(function (f) { return base + MLX_MARK + f.file; });
+    var owner = mlxOwnerId(id);
+    return mlxFiles(owner).slice().sort(function (a, b) { return (a.bytes || 0) - (b.bytes || 0); })
+      .map(function (f) { return owner + MLX_MARK + f.file; });
   }
   /** The weights sub-pack: the one that takes the time, so the UI shows its progress. */
   function mlxMainIdOf(id) { var ids = mlxIdsOf(id); return ids.length ? ids[ids.length - 1] : ""; }
@@ -814,18 +954,18 @@
   /** MLX answers for this pack only when the flag is on, on iOS, and every file is verified on disk. */
   function mlxReady(id) { return mlxEnabled() && hasMlx(id) && mlxInstalledCached(id); }
   /** Download every missing MLX file, one after another through the ordinary queue. */
-  var _mlxBusy = {};   // base id -> true while ensureMlx() is walking its files
+  var _mlxBusy = {};   // owner id -> true while ensureMlx() is walking its files
   function ensureMlx(id) {
-    var base = baseIdOf(id);
-    if (!hasMlx(base)) return Promise.reject(new Error("no MLX build for: " + id));
-    if (_mlxBusy[base]) return Promise.reject(new Error("already downloading"));
-    _mlxBusy[base] = true;
-    var done = function () { delete _mlxBusy[base]; emit(mlxMainIdOf(base)); };
-    return mlxIdsOf(base).reduce(function (chain, sid) {
+    var owner = mlxOwnerId(id);
+    if (!hasMlx(owner)) return Promise.reject(new Error("no MLX build for: " + id));
+    if (_mlxBusy[owner]) return Promise.reject(new Error("already downloading"));
+    _mlxBusy[owner] = true;
+    var done = function () { delete _mlxBusy[owner]; emit(mlxMainIdOf(owner)); };
+    return mlxIdsOf(owner).reduce(function (chain, sid) {
       return chain.then(function () { return installedCached(sid) ? null : ensure(sid, null); });
     }, Promise.resolve()).then(function () { done(); return { installed: true }; }, function (e) { done(); throw e; });
   }
-  function mlxBusy(id) { return !!_mlxBusy[baseIdOf(id)]; }
+  function mlxBusy(id) { return !!_mlxBusy[mlxOwnerId(id)]; }
   function removeMlx(id) {
     return mlxIdsOf(id).reduce(function (chain, sid) {
       return chain.then(function () { return remove(sid).catch(function () {}); });
@@ -833,10 +973,10 @@
   }
   /** { files: { "config.json": "/abs/path", ... } } for the capacitor-mlx plugin's load(). */
   function mlxPaths(id) {
-    var base = baseIdOf(id), out = {};
-    return mlxFiles(base).reduce(function (chain, f) {
+    var owner = mlxOwnerId(id), out = {};
+    return mlxFiles(owner).reduce(function (chain, f) {
       return chain.then(function () {
-        return pathFor(base + MLX_MARK + f.file).then(function (p) {
+        return pathFor(owner + MLX_MARK + f.file).then(function (p) {
           if (!p) throw new Error("MLX file missing: " + f.file);
           out[f.file] = p;
         });
@@ -865,7 +1005,6 @@
       return { label: baseM.label + " iPhone engine", actual: baseM.actual + " (MLX " + want + ")", tier: baseM.tier,
                files: [mf], mlxOf: baseIdOf(id) };
     }
-    if (id === EDGE_FG_ID) return EDGE_FG;
     if (id === EMBED_ID) return EMBED_PACK;   // search pack: same machinery, never a chat model
     var p = PACKS[id]; if (!p) throw new Error("unknown pack: " + id); return p;
   }
@@ -922,10 +1061,11 @@
     // one, and if it is not adopted here the UI reports it as absent and offers to start a second.
     var ids = Object.keys(PACKS);
     Object.keys(PACKS).forEach(function (b) { if (PACKS[b].vision) ids.push(b + VISION_SUFFIX); });
-    ids.push(EDGE_FG_ID);
     ids.push(EMBED_ID);   // the 210 MB search pack resumes the same way a chat pack does
     // MLX files too, but only where MLX is on: with the flag off nothing ever started one.
-    if (mlxEnabled()) Object.keys(PACKS).forEach(function (b) { ids = ids.concat(mlxIdsOf(b)); });
+    if (mlxEnabled()) Object.keys(PACKS).forEach(function (b) {
+      mlxIdsOf(b).forEach(function (sid) { if (ids.indexOf(sid) < 0) ids.push(sid); });
+    });
     return ids.reduce(function (chain, id) {
       return chain.then(function (found) {
         if (_state[id] && _state[id].downloading) return found;
@@ -1517,6 +1657,19 @@
     }, Promise.resolve());
   }
 
+  /** Once per phone: delete retired model files and their install/download markers. */
+  function purgeRetired() {
+    if (!isNative() || lget(KEY_RETIRED) === "1") return Promise.resolve(false);
+    var F = fs(), L = llama();
+    return RETIRED.reduce(function (chain, r) {
+      return chain.then(function () {
+        lrem(MARK_PREFIX + r.id); lrem(SHA_PREFIX + r.id); lrem(KEY_DLID + r.id);
+        if (L && L.modelDelete) return L.modelDelete({ name: r.name }).catch(function () {});
+        if (F) return F.deleteFile({ path: relPath(r.name), directory: DIR }).catch(function () {});
+      });
+    }, Promise.resolve()).then(function () { lset(KEY_RETIRED, "1"); return true; }, function () { return false; });
+  }
+
   var API = {
     PACKS: PACKS, GUIDE_INTRO: GUIDE_INTRO, DEVICE_WARNING: DEVICE_WARNING, DEVICE_SUPPORTED: DEVICE_SUPPORTED,
     EMBED_ID: EMBED_ID, isEmbed: isEmbed, embedIds: embedIds, pack: pack,
@@ -1527,7 +1680,7 @@
     mlxMainIdOf: mlxMainIdOf, isMlxId: isMlxId, mlxBytes: mlxBytes, mlxInstalledCached: mlxInstalledCached,
     mlxReady: mlxReady, ensureMlx: ensureMlx, mlxBusy: mlxBusy, removeMlx: removeMlx, mlxPaths: mlxPaths,
     activeId: activeId, queuedIds: queuedIds, SUBDIR: SUBDIR, CHUNK_BYTES: CHUNK_BYTES, CHUNK_TRIES: CHUNK_TRIES, KEY_ACTIVE: KEY_ACTIVE,
-    totalBytes: totalBytes, sizeLabel: sizeLabel, EDGE_FG_ID: EDGE_FG_ID,
+    totalBytes: totalBytes, sizeLabel: sizeLabel, purgeRetired: purgeRetired, RETIRED: RETIRED,
     installed: installed, installedCached: installedCached,
     packIds: packIds, ensure: ensure, ensureChunked: ensureChunked, remove: remove, cancel: cancel, pathFor: pathFor,
     state: state, subscribe: subscribe,
@@ -1544,6 +1697,7 @@
     window.SMD_MAIK_MODELS = API;
     // Deferred so it never competes with first paint.
     try { if (typeof setTimeout === "function") setTimeout(function () { resumeUiForBackgroundDownloads(); }, 3000); } catch (e) {}
+    try { if (typeof setTimeout === "function") setTimeout(function () { purgeRetired(); }, 6000); } catch (e) {}
     // A first device snapshot for the capability matcher, after the plugin bridge is up.
     try { if (typeof setTimeout === "function") setTimeout(function () { refreshDevice().catch(function () {}); }, 1500); } catch (e) {}
   }

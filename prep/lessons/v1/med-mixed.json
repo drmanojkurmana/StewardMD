@@ -3,12 +3,23 @@
  "module": "med-mixed",
  "subject": "medicine",
  "title": "Mixed practice: high-yield medicine review",
- "minutes": 5,
+ "minutes": 6,
  "steps": [
   {
    "tx": "Gallbladder carcinoma is linked to several **risk factors** worth committing to memory. Chief among them are **gallstones** exceeding 3 cm, a calcified **porcelain gallbladder**, and an anomalous pancreaticobiliary junction. Choledochal cysts, adenomatous polyps, primary sclerosing cholangitis, obesity and chronic **Salmonella typhi** carriage also raise the risk. Oral contraceptives have no established link.",
    "say": "Gallbladder carcinoma is linked to several risk factors worth committing to memory. Chief among them are gallstones exceeding 3 cm, a calcified porcelain gallbladder, and an anomalous pancreaticobiliary junction. Choledochal cysts, adenomatous polyps, primary sclerosing cholangitis, obesity and chronic Salmonella typhi carriage also raise the risk. Oral contraceptives have no established link.",
    "vis": null
+  },
+  {
+   "tx": "The cut gallbladder shows a calcified **porcelain gallbladder** wall holding a large stone beside a small mucosal cancer focus. The labels link chronic **gallstones** and wall calcification to **carcinoma** risk. Remember large stones and porcelain wall as exam worthy **risk factors**, since chronic carriage and cysts also raise risk and pills have no link.",
+   "say": "The cut gallbladder shows a calcified porcelain wall holding a large stone beside a small mucosal cancer focus. Labels link chronic gallstones and wall calcification to carcinoma risk. Remember large stones and porcelain wall as exam worthy risk factors, since chronic carriage and cysts also raise risk.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/med-mixed-gen1.webp",
+    "alt": "The image shows a cut gallbladder with a calcified wall and large stone beside a small cancer focus.",
+    "caption": "Cut gallbladder showing porcelain wall and large stone with early cancer focus, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
   },
   {
    "tx": "A chronic smoker with haemoptysis and a normal chest X-ray still needs imaging. The next best step is **high resolution CT**, which detects small or central lesions missed on plain film. Bronchoscopy follows if CT shows an endobronchial or central abnormality.",
@@ -69,6 +80,51 @@
    "tx": "For cancer pain that persists long term, the **oral route** is preferred for analgesics. It is reliable, convenient and easy to dose. Parenteral routes are reserved for patients who cannot swallow. In Wernicke's encephalopathy, **thiamine** deficiency damages the mammillary bodies and dorsomedial thalamic nuclei.",
    "say": "For cancer pain that persists long term, the oral route is preferred for analgesics. It is reliable, convenient and easy to dose. Parenteral routes are reserved for patients who cannot swallow. In Wernicke's encephalopathy, thiamine deficiency damages the mammillary bodies and dorsomedial thalamic nuclei.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Gallbladder cancer risk rises with stones larger than three centimetres, porcelain gallbladder and anomalous pancreaticobiliary junction, but not oral contraceptives. A smoker with haemoptysis and normal chest film still needs high resolution CT next. Contrast anaphylactoid reaction needs epinephrine first. Primary sclerosing cholangitis associates most strongly with ulcerative colitis and favours males.",
+   "say": "High-yield for the exam: Gallbladder cancer risk rises with stones larger than three centimetres, porcelain gallbladder and anomalous pancreaticobiliary junction, but not oral contraceptives. A smoker with haemoptysis and normal chest film still needs high resolution CT next. Contrast anaphylactoid reaction needs epinephrine first. Primary sclerosing cholangitis associates most strongly with ulcerative colitis and favours males.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Large gallstone risk threshold",
+      "Stones exceeding three centimetres raise risk"
+     ],
+     [
+      "Porcelain gallbladder meaning",
+      "Calcified wall linked to carcinoma risk"
+     ],
+     [
+      "Non risk factor trap",
+      "Oral contraceptives have no established link"
+     ],
+     [
+      "Haemoptysis normal film next",
+      "High resolution CT detects missed lesions"
+     ],
+     [
+      "Contrast reaction first drug",
+      "Epinephrine first for anaphylactoid reaction"
+     ],
+     [
+      "Beta blocker warning here",
+      "Beta blockers blunt adrenaline response"
+     ],
+     [
+      "Sclerosing cholangitis association",
+      "Ulcerative colitis is strongest association"
+     ],
+     [
+      "Long term cancer pain route",
+      "Oral route preferred for analgesics"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [

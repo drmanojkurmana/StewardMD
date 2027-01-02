@@ -1,0 +1,311 @@
+{
+  "v": 1,
+  "module": "phy-tubular",
+  "subject": "physiology",
+  "title": "Free Water Clearance, Micturition Reflex, and Cystometrogram",
+  "minutes": 6,
+  "steps": [
+    {
+      "tx": "Quantification of the renal ability to excrete or conserve solute-free water relative to plasma is determined by calculating **free water clearance**. Free water clearance represents the volume of solute-free water cleared from blood plasma per unit time, calculated as total urine flow rate minus osmolar clearance.",
+      "say": "Free water clearance measures the volume of solute-free water excreted or retained by the kidneys each minute.",
+      "vis": {
+        "kind": "compare",
+        "left": {
+          "title": "Osmolar Clearance (Cosm)",
+          "points": [
+            "Formula: Cosm = (Uosm × V) / Posm",
+            "Volume of plasma cleared of total osmoles per minute",
+            "Averages ~2 to 3 mL/min under resting solute intake",
+            "Increases during high solute loading and osmotic diuresis"
+          ]
+        },
+        "right": {
+          "title": "Free Water Clearance (CH2O)",
+          "points": [
+            "Formula: CH2O = V - Cosm",
+            "Represents solute-free water excretion",
+            "Positive in water diuresis (hypo-osmolar urine)",
+            "Negative in antidiuresis (hyperosmolar urine)"
+          ]
+        }
+      }
+    },
+    {
+      "tx": "When circulating antidiuretic hormone levels are suppressed by acute water loading, the kidneys produce dilute urine with osmolality far below plasma. Under these conditions, the calculation yields a **positive free water clearance**, demonstrating that the nephron is actively eliminating excess solute-free water to defend systemic plasma tonicity.",
+      "say": "A positive free water clearance occurs during water diuresis when dilute urine removes excess water from the body.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Hydration State",
+          "Urine Osmolality (Uosm)",
+          "Urine Flow Rate (V)",
+          "Free Water Clearance (CH2O)"
+        ],
+        "rows": [
+          [
+            "Acute Water Diuresis",
+            "50 to 100 mOsm/kg",
+            "High (10 to 15 mL/min)",
+            "Positive (+8 to +12 mL/min)"
+          ],
+          [
+            "Isosthenuria",
+            "~300 mOsm/kg (equals plasma)",
+            "Normal (~1 mL/min)",
+            "Zero (0 mL/min)"
+          ],
+          [
+            "Dehydration (Antidiuresis)",
+            "800 to 1200 mOsm/kg",
+            "Low (0.5 mL/min)",
+            "Negative (-1.0 to -1.5 mL/min)"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Conversely, during dehydration or hyperosmolar stress, high levels of antidiuretic hormone trigger concentrated urine production with osmolality up to twelve hundred milliosmoles per kilogram. Here, free water clearance becomes negative, termed **negative free water clearance**, indicating conservation of solute-free water within the hypertonic medullary interstitium.",
+      "say": "Negative free water clearance reflects water conservation during dehydration, returning pure water back into blood.",
+      "vis": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "id": "dehyd",
+            "label": "Systemic Dehydration: Plasma Osmolality Rises Above 290 mOsm/kg"
+          },
+          {
+            "id": "adh",
+            "label": "Hypothalamic Osmoreceptors Trigger Posterior Pituitary ADH Secretion"
+          },
+          {
+            "id": "aqp2",
+            "label": "Aquaporin-2 Channels Insert into Medullary Collecting Duct Apical Membrane"
+          },
+          {
+            "id": "reabs",
+            "label": "Free Water Reabsorbed into Interstitium: Yields Hyperosmolar Urine (Negative CH2O)"
+          }
+        ],
+        "edges": [
+          [
+            "dehyd",
+            "adh"
+          ],
+          [
+            "adh",
+            "aqp2"
+          ],
+          [
+            "aqp2",
+            "reabs"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "During dehydration or a hyperosmolar stress, antidiuretic hormone rises and the kidney can concentrate urine to about twelve hundred milliosmoles per kilogram. Free water clearance then becomes negative. **Negative free water clearance** means solute free water is being conserved inside the hypertonic medullary interstitium instead of excreted. The collecting duct lets water leave the tubular fluid, plasma concentration is defended, and the urine that remains is small in volume and very concentrated. Impaired excretion of free water is this negative value, not a failure to concentrate.",
+      "say": "With dehydration, antidiuretic hormone can raise urine osmolality to about twelve hundred milliosmoles per kilogram. Free water clearance turns negative because solute free water is kept in the hypertonic medulla and returned toward the blood rather than excreted.",
+      "vis": {
+        "kind": "image",
+        "src": "v1/lessons/media/need-m1023-phy-tubular-free-water-clearance.webp",
+        "alt": "A medullary diagram shows concentrated urine leaving the collecting duct while solute free water is retained in the interstitium.",
+        "caption": "Tubular fluid becomes highly concentrated as pure water is pulled back into the hypertonic medulla rather than lost in the urine. Illustration: StewardMD original.",
+        "ar": 1.3393
+      }
+    },
+    {
+      "tx": "Clinical administration of loop or thiazide diuretics impairs the urinary concentrating and diluting capacity of the kidney. Loop diuretics abolish the corticomedullary osmotic gradient, while thiazides inhibit distal diluting segments, causing **impaired free water clearance** that predisposes patients to life-threatening hyponatremia.",
+      "say": "Diuretics disrupt renal concentrating and diluting mechanisms, preventing normal free water clearance and risking electrolyte collapse.",
+      "vis": {
+        "kind": "image",
+        "src": "v1/kb/media/diuretics-antidiuretics-fig1.webp",
+        "alt": "Diuretic classes and nephron transport targets",
+        "caption": "Nephron transport sites of loop, thiazide, and potassium-sparing diuretics in fluid regulation."
+      }
+    },
+    {
+      "tx": "Storage and elimination of urine is coordinated by the spinal **micturition reflex**. As urine collects inside the bladder lumen, progressive passive distension stretches mechanosensory receptors within the detrusor muscle wall, sending afferent sensory signals through pelvic splanchnic nerves to the sacral spinal cord segments S2 through S4.",
+      "say": "Bladder distension activates sensory stretch receptors that send afferent signals through pelvic nerves to sacral spinal segments.",
+      "vis": {
+        "kind": "flow",
+        "nodes": [
+          {
+            "id": "distend",
+            "label": "Bladder Fills to ~300 to 400 mL: Detrusor Muscle Wall Stretches"
+          },
+          {
+            "id": "pelvic_aff",
+            "label": "Pelvic Nerve Afferents Transmit Sensory Signals to Sacral Cord (S2-S4)"
+          },
+          {
+            "id": "pmc",
+            "label": "Signals Ascend to Pontine Micturition Center (Barrington Nucleus)"
+          },
+          {
+            "id": "parasymp",
+            "label": "Parasympathetic Efferents Contract Detrusor and Relax Internal Urethral Sphincter"
+          }
+        ],
+        "edges": [
+          [
+            "distend",
+            "pelvic_aff"
+          ],
+          [
+            "pelvic_aff",
+            "pmc"
+          ],
+          [
+            "pmc",
+            "parasymp"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "Voluntary control over voiding is mediated by higher cortical and brainstem centers, specifically the **pontine micturition centre**, or Barrington nucleus. Cortical pathways from the medial frontal lobes tonically inhibit this pontine center until social conditions are appropriate, allowing conscious relaxation of the voluntary external urethral sphincter.",
+      "say": "The pontine micturition centre coordinates voiding, held under tonic voluntary inhibition by the frontal cerebral cortex.",
+      "vis": {
+        "kind": "compare",
+        "left": {
+          "title": "Internal Urethral Sphincter",
+          "points": [
+            "Smooth muscle at bladder neck (involuntary)",
+            "Sympathetic innervation via hypogastric nerve (L1-L2)",
+            "Alpha-1 adrenergic receptors maintain contraction during filling",
+            "Inhibited by parasympathetic pelvic outflow during voiding"
+          ]
+        },
+        "right": {
+          "title": "External Urethral Sphincter",
+          "points": [
+            "Striated voluntary muscle of urogenital diaphragm",
+            "Somatic motor innervation via pudendal nerve (S2-S4)",
+            "Nicotinic cholinergic receptors maintain voluntary continence",
+            "Relaxed consciously under voluntary corticospinal control"
+          ]
+        }
+      }
+    },
+    {
+      "tx": "Urodynamic assessment of bladder wall compliance and neuromuscular integrity is performed using a **cystometrogram**. By slowly infusing sterile saline while recording intravesical pressure, the tracing plots four characteristic phases: initial pressure rise, flat compliance plateau during filling, micturition threshold, and active voiding contraction waves.",
+      "say": "A cystometrogram plots intravesical pressure during filling, demonstrating detrusor compliance and contraction thresholds.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Cystometrogram Phase",
+          "Volume Range",
+          "Pressure Characteristics",
+          "Physiological Mechanism"
+        ],
+        "rows": [
+          [
+            "Phase Ia (Initial Rise)",
+            "0 to 50 mL",
+            "Rises to ~10 cm H2O",
+            "Initial resting resting wall tension"
+          ],
+          [
+            "Phase Ib (Tonus Limb)",
+            "50 to 400 mL",
+            "Flat plateau (<15 cm H2O)",
+            "Exceptional smooth muscle compliance and Laplace adaptation"
+          ],
+          [
+            "Phase II (Micturition Threshold)",
+            "350 to 450 mL",
+            "Steep upward bend",
+            "Activation of stretch receptors triggers micturition reflex"
+          ],
+          [
+            "Phase III (Voiding Contraction)",
+            "At voiding",
+            "Spikes to 50 to 100 cm H2O",
+            "Active parasympathetic detrusor contraction waves"
+          ]
+        ]
+      }
+    },
+    {
+      "tx": "A **cystometrogram** records intravesical pressure while sterile saline is infused slowly. The normal trace has four phases: an initial pressure rise, a long flat plateau while the bladder fills compliantly, a micturition threshold, and the contraction of voiding. After a suprasacral cord injury, descending inhibition is lost. The plateau shortens or vanishes, the detrusor becomes hyperreflexic, and involuntary voiding contractions appear at low volume. That tracing is the uninhibited neurogenic bladder.",
+      "say": "Slow saline filling plots bladder pressure in four normal phases: a small initial rise, a flat compliant plateau, a threshold, and a voiding contraction. Suprasacral cord injury removes descending inhibition. The plateau collapses, the detrusor fires too readily, and voiding contractions occur at low volume. That pattern is the uninhibited neurogenic bladder.",
+      "vis": {
+        "kind": "image",
+        "src": "v1/lessons/media/need-n71-phy-tubular-free-water-clearance.webp",
+        "alt": "A cystometrogram after suprasacral cord injury showing a hyperreflexic detrusor and involuntary voiding at low volume.",
+        "caption": "The tracing loses its compliant plateau, and uninhibited detrusor contractions empty the bladder without voluntary control. Illustration: StewardMD original.",
+        "ar": 1.3393
+      }
+    },
+    {
+      "tx": "A bladder that empties whenever it fills, with no permission asked, follows upper motor neuron injury. An **uninhibited neurogenic bladder** loses cortical restraint after stroke or in multiple sclerosis, so detrusor contractions fire at low volumes with urgency and incontinence while sphincter coordination survives. Cystometry shows the small capacity and early contractions plainly. Antimuscarinic drugs and timed voiding rebuild a workable routine around the reflex that remains.",
+      "say": "Upper motor neuron lesions release the bladder from cortical restraint, causing low volume urgency contractions. Timed voiding and antimuscarinics rebuild routine.",
+      "vis": {
+        "kind": "image",
+        "src": "v1/lessons/media/need-m1024-phy-tubular-free-water-clearance.webp",
+        "alt": "Image showing an uninhibited neurogenic bladder contracting at low filling volumes.",
+        "caption": "A small bladder is shown contracting early during filling on a pressure trace. Illustration: StewardMD original.",
+        "ar": 1.3393
+      }
+    },
+    {
+      "tx": "Spinal cord transection above the sacral level acutely produces spinal shock with a flaccid, overflow-incontinent atonic bladder. After weeks, automaticity returns, producing an **uninhibited neurogenic bladder** characterized by involuntary hyperreflexic detrusor contractions at low volumes and loss of coordinated voluntary sphincter control.",
+      "say": "Spinal cord lesions produce an uninhibited neurogenic bladder, causing involuntary contractions and detrusor-sphincter dyssynergia.",
+      "vis": {
+        "kind": "image",
+        "src": "v1/lessons/media/need-n71-phy-tubular-free-water-clearance.webp",
+        "alt": "Uninhibited neurogenic bladder after suprasacral cord injury with hyperreflexic detrusor and involuntary voiding on cystometrogram",
+        "caption": "Uninhibited neurogenic bladder after suprasacral cord injury with hyperreflexic detrusor and involuntary voiding on cystometrogram. Illustration: StewardMD original.",
+        "ar": 1.3393
+      }
+    },
+  {
+   "tx": "**High-yield for the exam**: Free water clearance is urine flow minus osmolar clearance. It is positive when dilute urine removes water and negative when antidiuretic hormone concentrates urine toward 1200 mOsm/kg. Zero clearance is isosthenuria. Loop and thiazide diuretics impair this handling and favour hyponatraemia. Micturition afferents run in pelvic nerves to S2 through S4, under the pontine centre. A normal cystometrogram keeps a flat plateau. Suprasacral injury yields an uninhibited neurogenic bladder.",
+   "say": "High-yield for the exam: Free water clearance is urine flow minus osmolar clearance. It is positive when dilute urine removes water and negative when antidiuretic hormone concentrates urine toward 1200 mOsm/kg. Zero clearance is isosthenuria. Loop and thiazide diuretics impair this handling and favour hyponatraemia. Micturition afferents run in pelvic nerves to S2 through S4, under the pontine centre. A normal cystometrogram keeps a flat plateau. Suprasacral injury yields an uninhibited neurogenic bladder.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Clearance formula",
+      "Urine flow minus osmolar clearance"
+     ],
+     [
+      "Positive clearance",
+      "Dilute urine, water diuresis"
+     ],
+     [
+      "Negative clearance",
+      "ADH saves free water"
+     ],
+     [
+      "Max concentration",
+      "Urine toward 1200 mOsm/kg"
+     ],
+     [
+      "Spinal segments",
+      "Pelvic nerves, S2 to S4"
+     ],
+     [
+      "Cystometrogram",
+      "Long flat compliance plateau"
+     ],
+     [
+      "Cord injury bladder",
+      "Uninhibited low volume voiding"
+     ],
+     [
+      "Diuretic risk",
+      "Impaired clearance, hyponatraemia"
+     ]
+    ]
+   }
+  }
+  ],
+  "quiz": [],
+  "gen": "AI",
+  "src": []
+}

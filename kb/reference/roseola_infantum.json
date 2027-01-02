@@ -1,6 +1,7 @@
 {
   "id": "roseola_infantum",
   "name": "Roseola infantum",
+  "hyTerms": ["human herpesvirus 6B","HHV-7","viraemia","exanthem","human herpesvirus 6","defervescence","rose-pink macules or maculopapules","non-pruritic","Febrile seizures","lifelong latency","bacterial sepsis","simple brief febrile convulsion","encephalitis","HHV-6 PCR","CSF studies","Measles","Rubella","Scarlet fever","Erythema infectiosum","fifth disease","Drug hypersensitivity eruption","paracetamol","ganciclovir","foscarnet"],
   "aliases": [
     "sixth disease",
     "exanthem subitum",
@@ -109,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of roseola infantum."
+    },
+    {
+      "id": "roseola_infantum-roseola-infantum-exanthem-subitum-hhv-6-total-management-aap-iap-india",
+      "title": "Roseola Infantum (Exanthem Subitum / HHV-6) Total Management (AAP / IAP India)",
+      "page": "/kb/pathways/roseola-infantum-exanthem-subitum-hhv-6-total-management-aap-iap-india.html"
     }
   ],
   "tables": [
@@ -375,6 +381,26 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "roseola-infantum-fig1",
+      "type": "image",
+      "title": "Roseola Infantum Clinical Manifestations",
+      "src": "v1/kb/media/roseola-infantum-fig1.webp",
+      "alt": "Medical diagram presenting a biphasic fever timeline with post-defervescence rash, child with rose-pink maculopapular trunk rash sparing the face, and oral cavity inset showing soft palate Nagayama spots.",
+      "caption": "Illustration showing clinical fever curve, trunk maculopapular rash, and soft palate Nagayama spots. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "roseola-infantum-fig2",
+      "type": "image",
+      "title": "Roseola Trunk Rash in Infant",
+      "src": "v1/kb/media/roseola-infantum-fig2.webp",
+      "alt": "Infant trunk with scattered discrete rose pink macules and papules, one with pale halo.",
+      "caption": "Trunk photograph shows diffuse rose pink macules and papules. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

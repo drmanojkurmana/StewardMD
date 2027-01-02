@@ -1,6 +1,7 @@
 {
   "id": "granuloma_inguinale",
   "name": "Granuloma inguinale",
+  "hyTerms": ["Klebsiella granulomatis","Donovan bodies","beefy-red ulcer","pseudobubo","Giemsa or Wright stain","azithromycin","doxycycline","co-trimoxazole","Haemophilus ducreyi","Lymphogranuloma venereum","re-epithelialised","genital lymphoedema","crush smear","Calymmatobacterium granulomatis","ulcerogranulomatous","mononuclear phagocytes","friable granulation-tissue base","bleeds readily on contact","malignant transformation","aminoglycoside"],
   "aliases": [
     "donovanosis",
     "Klebsiella granulomatis",
@@ -111,6 +112,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of granuloma inguinale."
+    },
+    {
+      "id": "granuloma_inguinale-granuloma-inguinale-donovanosis-total-management-cdc-sti-2021-who-naco-india",
+      "title": "Granuloma Inguinale (Donovanosis) Total Management (CDC STI 2021 / WHO / NACO India)",
+      "page": "/kb/pathways/granuloma-inguinale-donovanosis-total-management-cdc-sti-2021-who-naco-india.html"
     }
   ],
   "tables": [
@@ -158,11 +164,6 @@
       "id": "c1",
       "label": "Mandell / BASHH-CDC STI guidance",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 130-7",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -699,6 +700,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "granuloma-inguinale-fig1",
+      "type": "image",
+      "title": "Beefy-red genital ulcer",
+      "src": "v1/kb/media/granuloma-inguinale-fig1.webp",
+      "alt": "A close-up photograph of a beefy-red, friable genital ulcer, characteristic of granuloma inguinale.",
+      "caption": "Close-up of a beefy-red genital ulcer with a friable granulation-tissue base. Image: Unknown, CC BY-SA 3.0, Wikimedia Commons.",
+      "ar": 1.3398
     }
   ]
 }

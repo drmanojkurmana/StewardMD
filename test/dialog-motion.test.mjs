@@ -38,6 +38,6 @@ ok(offObs.length === 0, "kill-switch (smd_dialog_motion=0) fully no-ops — no o
 
 // static shape guards so the families/guards can't silently regress
 ok(/prefers-reduced-motion/.test(SRC) && /window\.Motion/.test(SRC), "respects reduced-motion + uses window.Motion (enhancement-only)");
-ok(/translateY\(100%\)/.test(SRC) && /scale\(0\.94\)/.test(SRC), "bottom-sheet slide + modal scale springs defined");
+ok(/translateY\(100%\)/.test(SRC) && /scale\(0\.96\)/.test(SRC), "bottom-sheet slide + modal scale springs defined");
 
 console.log(`\nALL ${pass} PASS — dialog-motion loads, wires the observer, and fails safe`);

@@ -1,6 +1,7 @@
 {
   "id": "bk_virus_nephropathy",
   "name": "BK polyomavirus nephropathy",
+  "hyTerms": ["BK polyomavirus","viraemia","viruria","tubular epithelial cells","tubular atrophy","interstitial fibrosis","acute rejection","allograft dysfunction","first year after transplantation","serum creatinine","decoy cells","ground-glass viral inclusions","plasma BK virus DNA","allograft biopsy","SV40 large T antigen","reduction of immunosuppression","Ureteric stenosis","calcineurin inhibitors","antiproliferative agents","intravenous immunoglobulin","leflunomide","cidofovir","Cytomegalovirus nephritis","Calcineurin inhibitor nephrotoxicity"],
   "aliases": [
     "BK virus nephropathy",
     "BKVN",
@@ -56,14 +57,15 @@
     ],
     "references": [
       "Mandell, Douglas and Bennett's Principles and Practice of Infectious Diseases",
-      "UpToDate: BK polyomavirus-associated nephropathy in kidney transplantation"
+      "UpToDate: BK polyomavirus-associated nephropathy in kidney transplantation",
+      "Kotton CN, Kamar N, Wojciechowski D, et al. The Second International Consensus Guidelines on the Management of BK Polyomavirus in Kidney Transplantation. Transplantation 2024;108(9):1834-1866. doi:10.1097/TP.0000000000004976"
     ],
     "crossLinks": [],
     "management": [
-      "Reduction of net immunosuppression — lowering calcineurin-inhibitor and antiproliferative agent exposure — as the primary intervention to enable immune clearance of the virus",
-      "Guide therapy by quantitative plasma BK virus DNA surveillance, intervening at viraemia before nephropathy becomes established",
+      "Reduction of net immunosuppression, lowering antiproliferative and calcineurin-inhibitor exposure in predefined steps, as the primary intervention to enable immune clearance of the virus",
+      "Guide therapy by plasma BK virus DNA screening (monthly to month 9, then every 3 months to 2 years), reducing immunosuppression when loads stay above 1000 copies/mL for over 2 weeks (probable nephropathy) or exceed 10,000 copies/mL (presumptive nephropathy)",
       "Confirm and stage disease with allograft biopsy and SV40 large T antigen immunostaining, distinguishing nephropathy from concurrent acute rejection",
-      "Consider adjunctive agents such as intravenous immunoglobulin, leflunomide or cidofovir where reduction of immunosuppression alone fails, acknowledging limited evidence",
+      "Current evidence does not support intravenous immunoglobulin, leflunomide, cidofovir or fluoroquinolones; offer a clinical trial where reduction of immunosuppression alone fails",
       "Relieve ureteric stenosis or obstruction where it complicates infection",
       "Manage under transplant nephrology with serial graft-function monitoring, balancing viral control against rejection risk"
     ]
@@ -106,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of bk polyomavirus nephropathy."
+    },
+    {
+      "id": "bk_virus_nephropathy-bk-polyomavirus-nephropathy-bkpyvan-kidney-transplant-total-management-tts-2024-international-consensus-kdigo-ast",
+      "title": "BK Polyomavirus Nephropathy (BKPyVAN, Kidney Transplant) Total Management (TTS 2024 International Consensus / KDIGO / AST)",
+      "page": "/kb/pathways/bk-polyomavirus-nephropathy-bkpyvan-kidney-transplant-total-management-tts-2024-international-consensus-kdigo-ast.html"
     }
   ],
   "tables": [
@@ -161,14 +168,64 @@
       "kind": "diagnostic",
       "title": "Diagnostic tests in BK polyomavirus nephropathy",
       "rowHeader": "Criterion",
-      "columns": ["What it shows"],
+      "columns": [
+        "What it shows"
+      ],
       "rows": [
-        {"parameter": "Quantitative plasma BK virus DNA PCR", "cells": [{"text": "Viraemia; correlates with nephropathy better than urinary load alone"}], "cite": "c1"},
-        {"parameter": "Urine BK virus DNA and cytology", "cells": [{"text": "Decoy cells; sensitive but not specific for invasive nephropathy"}], "cite": "c1"},
-        {"parameter": "Allograft biopsy with SV40 large T antigen immunostaining", "cells": [{"text": "Viral cytopathic change in tubular cells; confirms the diagnosis"}], "cite": "c1"},
-        {"parameter": "Serum creatinine and eGFR", "cells": [{"text": "Rising creatinine, often asymptomatic"}], "cite": "c1"},
-        {"parameter": "Net immunosuppression and drug levels", "cells": [{"text": "Calcineurin inhibitor and antiproliferative exposure"}], "cite": "c1"},
-        {"parameter": "Urinary tract imaging", "cells": [{"text": "Ureteric stenosis or obstruction"}], "cite": "c1"}
+        {
+          "parameter": "Quantitative plasma BK virus DNA PCR",
+          "cells": [
+            {
+              "text": "Viraemia; correlates with nephropathy better than urinary load alone"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Urine BK virus DNA and cytology",
+          "cells": [
+            {
+              "text": "Decoy cells; sensitive but not specific for invasive nephropathy"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Allograft biopsy with SV40 large T antigen immunostaining",
+          "cells": [
+            {
+              "text": "Viral cytopathic change in tubular cells; confirms the diagnosis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Serum creatinine and eGFR",
+          "cells": [
+            {
+              "text": "Rising creatinine, often asymptomatic"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Net immunosuppression and drug levels",
+          "cells": [
+            {
+              "text": "Calcineurin inhibitor and antiproliferative exposure"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Urinary tract imaging",
+          "cells": [
+            {
+              "text": "Ureteric stenosis or obstruction"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     },
     {
@@ -176,10 +233,28 @@
       "kind": "ddx",
       "title": "Look-alike causes of graft dysfunction",
       "rowHeader": "Condition",
-      "columns": ["Key distinguishing feature"],
+      "columns": [
+        "Key distinguishing feature"
+      ],
       "rows": [
-        {"parameter": "Acute cellular allograft rejection", "cells": [{"text": "Histology overlaps; SV40 large T antigen immunostaining confirms BK infection"}], "cite": "c1"},
-        {"parameter": "Obstructive uropathy or ureteric stenosis", "cells": [{"text": "Excluded by urinary tract imaging"}], "cite": "c1"}
+        {
+          "parameter": "Acute cellular allograft rejection",
+          "cells": [
+            {
+              "text": "Histology overlaps; SV40 large T antigen immunostaining confirms BK infection"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Obstructive uropathy or ureteric stenosis",
+          "cells": [
+            {
+              "text": "Excluded by urinary tract imaging"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     },
     {
@@ -187,14 +262,83 @@
       "kind": "treatment",
       "title": "Management options in BK polyomavirus nephropathy",
       "rowHeader": "Option",
-      "columns": ["Step", "Notes"],
+      "columns": [
+        "Step",
+        "Notes"
+      ],
       "rows": [
-        {"parameter": "Reduce net immunosuppression", "cells": [{"text": "Lower calcineurin inhibitor and antiproliferative exposure"}, {"text": "Primary intervention; allows immune clearance of the virus"}], "cite": "c1"},
-        {"parameter": "Viraemia-guided surveillance", "cells": [{"text": "Quantitative plasma BK DNA; intervene at viraemia"}, {"text": "Before nephropathy becomes established"}], "cite": "c1"},
-        {"parameter": "Biopsy confirmation", "cells": [{"text": "Allograft biopsy with SV40 large T antigen immunostaining"}, {"text": "Separates nephropathy from acute rejection"}], "cite": "c1"},
-        {"parameter": "Adjunctive agents", "cells": [{"text": "Intravenous immunoglobulin, leflunomide or cidofovir where reduction alone fails"}, {"text": "Limited evidence"}], "cite": "c1"},
-        {"parameter": "Ureteric stenosis", "cells": [{"text": "Relieve stenosis or obstruction where it complicates infection"}, {"text": "Obstructive complication"}], "cite": "c1"},
-        {"parameter": "Graft monitoring", "cells": [{"text": "Serial graft-function monitoring under transplant nephrology"}, {"text": "Balances viral control against rejection risk"}], "cite": "c1"}
+        {
+          "parameter": "Reduce net immunosuppression",
+          "cells": [
+            {
+              "text": "Lower calcineurin inhibitor and antiproliferative exposure"
+            },
+            {
+              "text": "Primary intervention; allows immune clearance of the virus"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Viraemia-guided surveillance",
+          "cells": [
+            {
+              "text": "Quantitative plasma BK DNA; intervene at viraemia"
+            },
+            {
+              "text": "Before nephropathy becomes established"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Biopsy confirmation",
+          "cells": [
+            {
+              "text": "Allograft biopsy with SV40 large T antigen immunostaining"
+            },
+            {
+              "text": "Separates nephropathy from acute rejection"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Adjunctive agents",
+          "cells": [
+            {
+              "text": "Not supported by current evidence (IVIG, leflunomide, cidofovir, fluoroquinolones); offer a trial where reduction alone fails"
+            },
+            {
+              "text": "Limited evidence"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ureteric stenosis",
+          "cells": [
+            {
+              "text": "Relieve stenosis or obstruction where it complicates infection"
+            },
+            {
+              "text": "Obstructive complication"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Graft monitoring",
+          "cells": [
+            {
+              "text": "Serial graft-function monitoring under transplant nephrology"
+            },
+            {
+              "text": "Balances viral control against rejection risk"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     }
   ],
@@ -204,32 +348,140 @@
       "title": "Diagnosis and management of BK polyomavirus nephropathy",
       "start": "n1",
       "nodes": [
-        {"id": "n1", "type": "start", "text": "Rising serum creatinine in a kidney transplant recipient, often in the first year", "cite": "c1"},
-        {"id": "n2", "type": "decision", "text": "Red flag: high BK viraemia, ureteric obstruction, or biopsy conflict with rejection?", "cite": "c1"},
-        {"id": "n3", "type": "action", "text": "Escalate: transplant nephrology; relieve obstruction; biopsy to stage the disease", "cite": "c1"},
-        {"id": "n4", "type": "action", "text": "Quantitative plasma BK DNA PCR; urine BK DNA and cytology for decoy cells", "cite": "c1"},
-        {"id": "n5", "type": "action", "text": "Allograft biopsy with SV40 large T antigen immunostaining", "cite": "c1"},
-        {"id": "n6", "type": "decision", "text": "BK nephropathy confirmed on biopsy rather than rejection?", "cite": "c1"},
-        {"id": "n7", "type": "action", "text": "Reduce calcineurin inhibitor and antiproliferative exposure; serial BK DNA", "cite": "c1"},
-        {"id": "n8", "type": "outcome", "text": "No: pursue acute rejection or another graft cause as indicated", "cite": "c1"},
-        {"id": "n9", "type": "decision", "text": "Viral load falls and creatinine stabilises?", "cite": "c1"},
-        {"id": "n10", "type": "outcome", "text": "Graft often preserved; continue viraemia surveillance", "cite": "c1"},
-        {"id": "n11", "type": "action", "text": "Consider IVIG, leflunomide or cidofovir where reduction fails; evidence is limited", "cite": "c1"},
-        {"id": "n12", "type": "outcome", "text": "Established fibrosis may still progress to graft failure", "cite": "c1"}
+        {
+          "id": "n1",
+          "type": "start",
+          "text": "Rising serum creatinine in a kidney transplant recipient, often in the first year",
+          "cite": "c1"
+        },
+        {
+          "id": "n2",
+          "type": "decision",
+          "text": "Red flag: high BK viraemia, ureteric obstruction, or biopsy conflict with rejection?",
+          "cite": "c1"
+        },
+        {
+          "id": "n3",
+          "type": "action",
+          "text": "Escalate: transplant nephrology; relieve obstruction; biopsy to stage the disease",
+          "cite": "c1"
+        },
+        {
+          "id": "n4",
+          "type": "action",
+          "text": "Quantitative plasma BK DNA PCR; urine BK DNA and cytology for decoy cells",
+          "cite": "c1"
+        },
+        {
+          "id": "n5",
+          "type": "action",
+          "text": "Allograft biopsy with SV40 large T antigen immunostaining",
+          "cite": "c1"
+        },
+        {
+          "id": "n6",
+          "type": "decision",
+          "text": "BK nephropathy confirmed on biopsy rather than rejection?",
+          "cite": "c1"
+        },
+        {
+          "id": "n7",
+          "type": "action",
+          "text": "Reduce calcineurin inhibitor and antiproliferative exposure; serial BK DNA",
+          "cite": "c1"
+        },
+        {
+          "id": "n8",
+          "type": "outcome",
+          "text": "No: pursue acute rejection or another graft cause as indicated",
+          "cite": "c1"
+        },
+        {
+          "id": "n9",
+          "type": "decision",
+          "text": "Viral load falls and creatinine stabilises?",
+          "cite": "c1"
+        },
+        {
+          "id": "n10",
+          "type": "outcome",
+          "text": "Graft often preserved; continue viraemia surveillance",
+          "cite": "c1"
+        },
+        {
+          "id": "n11",
+          "type": "action",
+          "text": "If reduction fails, consider a clinical trial; IVIG, leflunomide and cidofovir are not supported",
+          "cite": "c1"
+        },
+        {
+          "id": "n12",
+          "type": "outcome",
+          "text": "Established fibrosis may still progress to graft failure",
+          "cite": "c1"
+        }
       ],
       "edges": [
-        {"from": "n1", "to": "n2", "label": "Next"},
-        {"from": "n2", "to": "n3", "label": "Yes"},
-        {"from": "n2", "to": "n4", "label": "No"},
-        {"from": "n3", "to": "n5", "label": "Next"},
-        {"from": "n4", "to": "n5", "label": "Next"},
-        {"from": "n5", "to": "n6", "label": "Next"},
-        {"from": "n6", "to": "n7", "label": "Yes"},
-        {"from": "n6", "to": "n8", "label": "No"},
-        {"from": "n7", "to": "n9", "label": "Next"},
-        {"from": "n9", "to": "n10", "label": "Yes"},
-        {"from": "n9", "to": "n11", "label": "No"},
-        {"from": "n11", "to": "n12", "label": "Next"}
+        {
+          "from": "n1",
+          "to": "n2",
+          "label": "Next"
+        },
+        {
+          "from": "n2",
+          "to": "n3",
+          "label": "Yes"
+        },
+        {
+          "from": "n2",
+          "to": "n4",
+          "label": "No"
+        },
+        {
+          "from": "n3",
+          "to": "n5",
+          "label": "Next"
+        },
+        {
+          "from": "n4",
+          "to": "n5",
+          "label": "Next"
+        },
+        {
+          "from": "n5",
+          "to": "n6",
+          "label": "Next"
+        },
+        {
+          "from": "n6",
+          "to": "n7",
+          "label": "Yes"
+        },
+        {
+          "from": "n6",
+          "to": "n8",
+          "label": "No"
+        },
+        {
+          "from": "n7",
+          "to": "n9",
+          "label": "Next"
+        },
+        {
+          "from": "n9",
+          "to": "n10",
+          "label": "Yes"
+        },
+        {
+          "from": "n9",
+          "to": "n11",
+          "label": "No"
+        },
+        {
+          "from": "n11",
+          "to": "n12",
+          "label": "Next"
+        }
       ]
     }
   ],

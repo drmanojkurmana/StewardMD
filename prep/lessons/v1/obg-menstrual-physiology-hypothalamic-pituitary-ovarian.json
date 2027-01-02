@@ -1,0 +1,271 @@
+{
+ "v": 1,
+ "module": "obg-menstrual-physiology",
+ "subject": "obstetrics-gynaecology",
+ "title": "The HPO Axis, Pulsatile GnRH, FSH and the LH Surge",
+ "minutes": 6,
+ "gen": "AI",
+ "quiz": [],
+ "steps": [
+  {
+   "tx": "The hormonal cascade from hypothalamus through pituitary to ovary governing reproduction is the **hypothalamic-pituitary-ovarian axis**. Feedback loops at each level tune the cycle precisely. Disruption at any level produces amenorrhoea or irregular bleeding. Slow GnRH pulses favour FSH release, fast pulses favour LH, which is how one hormone steers two outputs.",
+   "say": "The HPO axis cascades from hypothalamus to ovary with feedback at each level.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/kb/media/menstrual-cycle-reproductive-hormones-fig1.webp",
+    "alt": "Menstrual cycle physiology and phases.",
+    "caption": "Cycle physiology. [Credit: StewardMD]",
+    "ar": 1.5
+   }
+  },
+  {
+   "tx": "Gonadotropin releasing hormone must arrive in pulses every hour or so to work, a rule of **pulsatile GnRH**. Continuous exposure paradoxically suppresses the pituitary, exploited by GnRH analogue drugs. Pulse frequency itself encodes FSH versus LH preference. GnRH analogues exploit this by first flaring, then shutting the pituitary down within two weeks.",
+   "say": "Pulsatile GnRH works hourly, while continuous exposure suppresses the pituitary.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Pulse pattern",
+     "Favours"
+    ],
+    "rows": [
+     [
+      "Fast",
+      "LH"
+     ],
+     [
+      "Slow",
+      "FSH"
+     ],
+     [
+      "Continuous",
+      "Suppression"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "The pituitary hormone recruiting the follicle cohort each cycle is **FSH**. Follicle stimulating hormone rises in the early follicular phase as inhibin and oestrogen fall. The follicle with most FSH receptors becomes dominant. The dominant follicle reaches 18 to 24 millimetres before rupture, growing about two millimetres a day.",
+   "say": "FSH recruits the follicle cohort, and the best receptor endowed follicle dominates.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "n0",
+      "label": "FSH rises early"
+     },
+     {
+      "id": "n1",
+      "label": "Cohort recruited"
+     },
+     {
+      "id": "n2",
+      "label": "One follicle dominates"
+     },
+     {
+      "id": "n3",
+      "label": "Others undergo atresia"
+     }
+    ],
+    "edges": [
+     [
+      "n0",
+      "n1"
+     ],
+     [
+      "n1",
+      "n2"
+     ],
+     [
+      "n2",
+      "n3"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "One hormone spike per month turns a growing follicle into a released egg. The **LH surge** is triggered when sustained high oestradiol switches feedback from negative to positive, and ovulation follows roughly a day and a half later. Home predictor kits detect this surge in urine, which is why they forecast fertile days rather than confirm ovulation afterwards. A mid luteal progesterone remains the test that proves an egg actually left.",
+   "say": "The LH surge follows sustained high oestradiol switching feedback positive, with ovulation about thirty six hours later. Predictor kits detect this surge.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/need-m933-obg-menstrual-physiology-hypothalamic-pituitary-ovarian.webp",
+    "alt": "Chart showing the midcycle LH surge triggering ovulation.",
+    "caption": "A sharp LH peak is shown at midcycle just before follicular rupture. Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
+   "tx": "Sustained high oestrogen switching feedback to positive triggers the midcycle **LH surge**. Luteinising hormone then resumes meiosis and ruptures the follicle within about thirty six hours. Urine kits detect this surge for fertility timing. Kits turn positive 12 to 36 hours before ovulation, timing intercourse for the fertile window.",
+   "say": "The LH surge follows sustained high oestrogen and ruptures the follicle in thirty six hours.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/kb/media/female-cycle-ovarian-hormones-menopause-fig1.webp",
+    "alt": "Ovarian hormones across the cycle.",
+    "caption": "Ovarian hormones. [Credit: StewardMD]",
+    "ar": 1.5
+   }
+  },
+  {
+   "tx": "Negative feedback dominates most of the cycle, with oestrogen and inhibin restraining FSH, termed **feedback control**. Only the late follicular oestrogen peak flips the sign briefly. This single positive window times ovulation exactly. Inhibin B from the small cohort is the signal that trims FSH so only one follicle survives.",
+   "say": "Feedback control restrains FSH except for the brief positive window timing ovulation.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Negative feedback",
+     "points": [
+      "Most of cycle",
+      "FSH restrained"
+     ]
+    },
+    "right": {
+     "title": "Positive feedback",
+     "points": [
+      "Late follicular",
+      "LH surge triggered"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Kisspeptin neurons integrate metabolic and seasonal signals into GnRH pulses, acting as the **pulse generator**. Leptin deficiency from low weight silences them, explaining athletic amenorrhoea. Their discovery redefined axis physiology. Energy intake under about 30 kilocalories per kilogram of fat free mass silences the generator in athletes.",
+   "say": "Kisspeptin neurons generate GnRH pulses and fall silent with low leptin.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Signal",
+     "Effect on axis"
+    ],
+    "rows": [
+     [
+      "Low leptin",
+      "Suppression"
+     ],
+     [
+      "Stress cortisol",
+      "Suppression"
+     ],
+     [
+      "Adequate energy",
+      "Normal pulses"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "Prolactin suppresses GnRH pulsatility, linking breastfeeding and prolactinoma amenorrhoea by one **prolactin brake**. Dopamine tonically restrains prolactin, so stalk damage raises it. Restoring dopamine agonism restores cycles. Dopamine agonist treatment restores ovulation in most prolactinoma patients within weeks of prolactin normalising.",
+   "say": "The prolactin brake suppresses GnRH, linking lactation and prolactinoma amenorrhoea.",
+   "vis": {
+    "kind": "image",
+    "src": "clinix/media/practicals/obg-drug-cabergoline.webp",
+    "alt": "Cabergoline restoring dopamine restraint.",
+    "caption": "Dopamine restraint. [Credit: StewardMD]",
+    "ar": 1.5
+   }
+  },
+  {
+   "tx": "Thyroid and adrenal disorders disturb the axis secondarily, so screening them belongs to every cycle workup, called **axis screening**. TSH, prolactin and androgens are the minimum blood panel. Treating the gland often restores ovulation alone. Androgen excess points instead to polycystic ovaries or, when severe and fast, an androgen secreting tumour.",
+   "say": "Axis screening checks thyroid, prolactin and androgens in every cycle workup.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "n0",
+      "label": "Cycle disturbed"
+     },
+     {
+      "id": "n1",
+      "label": "TSH prolactin androgens"
+     },
+     {
+      "id": "n2",
+      "label": "Gland treated"
+     },
+     {
+      "id": "n3",
+      "label": "Ovulation restores"
+     }
+    ],
+    "edges": [
+     [
+      "n0",
+      "n1"
+     ],
+     [
+      "n1",
+      "n2"
+     ],
+     [
+      "n2",
+      "n3"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "The years before the final period have their own physiology and their own symptoms. The **menopausal transition** brings variable cycle length, surging then falling oestradiol, and vasomotor symptoms that can start while periods continue. Judging it by one hormone level misleads, because values swing widely week to week. Age and cycle pattern make the diagnosis in most women over forty five, and blood tests are reserved for younger or atypical presentations.",
+   "say": "The menopausal transition shows variable cycles and swinging hormones before periods stop. Age and pattern diagnose it better than one blood level.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/need-m934-obg-menstrual-physiology-hypothalamic-pituitary-ovarian.webp",
+    "alt": "Image showing hormone variability across the menopausal transition.",
+    "caption": "Fluctuating oestradiol and rising FSH lines are shown across the menopausal transition. Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
+   "tx": "Ageing depletes follicles until inhibin falls and FSH climbs permanently at the **menopausal transition**. Cycles shorten then lengthen with anovulatory gaps. The same axis, starved of follicles, explains every perimenopausal symptom pattern. Hot flushes come from a narrowed thermoneutral zone as oestrogen falls, not from the high FSH itself.",
+   "say": "The menopausal transition climbs FSH permanently as follicles deplete.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/kb/media/menstrual-cycle-reproductive-hormones-fig1.webp",
+    "alt": "Axis ageing and menopause transition.",
+    "caption": "Axis ageing. [Credit: StewardMD]",
+    "ar": 1.5
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: The hypothalamic pituitary ovarian axis needs pulsatile GnRH. Fast pulses favour LH and slow pulses favour FSH. Continuous exposure suppresses the pituitary. A dominant follicle reaches about 18 to 24 millimetres. Ovulation follows the LH surge by about 36 hours. Kits are positive 12 to 36 hours earlier, but mid luteal progesterone proves ovulation. Low energy silences kisspeptin, and prolactin also brakes GnRH.",
+   "say": "High-yield for the exam: The hypothalamic pituitary ovarian axis needs pulsatile GnRH. Fast pulses favour LH and slow pulses favour FSH. Continuous exposure suppresses the pituitary. A dominant follicle reaches about 18 to 24 millimetres. Ovulation follows the LH surge by about 36 hours. Kits are positive 12 to 36 hours earlier, but mid luteal progesterone proves ovulation. Low energy silences kisspeptin, and prolactin also brakes GnRH.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Fast pulses",
+      "Favour LH release"
+     ],
+     [
+      "Slow pulses",
+      "Favour FSH release"
+     ],
+     [
+      "Continuous GnRH",
+      "Pituitary shuts down"
+     ],
+     [
+      "Ripe follicle",
+      "About 18 to 24 mm"
+     ],
+     [
+      "Surge to egg",
+      "About 36 hours"
+     ],
+     [
+      "Kit window",
+      "Positive 12 to 36 hours prior"
+     ],
+     [
+      "Proof",
+      "Mid luteal progesterone"
+     ],
+     [
+      "Quiet axis",
+      "Low energy or high prolactin"
+     ]
+    ]
+   }
+  }
+ ]
+}

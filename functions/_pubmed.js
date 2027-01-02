@@ -83,7 +83,7 @@ export async function ncbiFetch(url, init, env) {
   return r;
 }
 
-function params(env) {
+export function params(env) {
   const p = "&tool=stewardmd&email=" + encodeURIComponent((env && env.NCBI_EMAIL) || "support@stewardmd.in");
   return (env && env.NCBI_API_KEY) ? p + "&api_key=" + encodeURIComponent(env.NCBI_API_KEY) : p;
 }

@@ -1,6 +1,7 @@
 {
   "id": "malaria_severe_long_case",
   "name": "Malaria Severe Long Case",
+  "hyTerms": ["splenomegaly","applique rings","cerebral coma","blackwater","algid shock","ARDS","artesunate","ACT","primaquine","vivax liver","accole","Fluid-wary","nets","resistance","Thick-thin smears","RDT antigens","Parasite counts","lactate","G6PD screens","Haemolysis","retinal checks","kala-azar","babesia","rK39","tetrads","schizonts","meningitis","eclampsia","CSF"],
   "aliases": [
     "Tertian quotidian periodicity splenomegaly",
     "Falciparum applique accole blackwater",
@@ -34,6 +35,16 @@
       "Thick-thin smears with RDT antigens",
       "Parasite counts lactate with G6PD screens",
       "Haemolysis renal with retinal checks"
+    ],
+    "management": [
+      "Severe falciparum: IV artesunate 2.4 mg/kg at 0, 12 and 24 hours then daily, then a full course of an artemisinin combination",
+      "Uncomplicated falciparum: artemether-lumefantrine or another ACT",
+      "Vivax and ovale: ACT or chloroquine, then primaquine or tafenoquine for radical cure after G6PD testing",
+      "Watch for hypoglycaemia; give fluids cautiously; check for post-artesunate haemolysis",
+      "Prevention: nets, chemoprevention, and RTS,S or R21 vaccines for children in endemic areas"
+    ],
+    "references": [
+      "WHO Guidelines for malaria 2025"
     ]
   }
 }

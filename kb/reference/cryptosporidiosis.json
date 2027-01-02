@@ -1,6 +1,7 @@
 {
   "id": "cryptosporidiosis",
   "name": "Cryptosporidiosis",
+  "hyTerms": ["Cryptosporidium oocysts","sporozoites","apical surface of intestinal epithelial cells","intracellular but extracytoplasmic compartment","watery, non-bloody diarrhoea","cellular immune response","T-cell immunity","high-volume chronic diarrhoea","malabsorption","biliary and respiratory epithelium","Cryptosporidium species","faecal-orally","very low infectious dose","waterborne outbreaks","resistant to routine chlorination","malnutrition","growth faltering","sclerosing cholangitis","antiretroviral therapy","modified acid-fast staining of stool","antigen detection","PCR","routine microscopy","antiprotozoal drug","advanced HIV/AIDS","cholestasis suggesting biliary involvement","Modified acid-fast (Kinyoun) staining of stool","CD4 count assessment","cholangiopathy","giardiasis","cyclosporiasis","microsporidiosis","Oral or intravenous rehydration","electrolyte correction","Nitazoxanide","endoscopic intervention","boiling or filtering water"],
   "aliases": [
     "Cryptosporidium infection",
     "crypto",
@@ -110,6 +111,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of cryptosporidiosis."
+    },
+    {
+      "id": "cryptosporidiosis-cryptosporidiosis-total-management-cdc-idsa-nih-oi",
+      "title": "Cryptosporidiosis Total Management (CDC / IDSA / NIH OI)",
+      "page": "/kb/pathways/cryptosporidiosis-total-management-cdc-idsa-nih-oi.html"
     }
   ],
   "tables": [
@@ -157,16 +163,6 @@
       "id": "c1",
       "label": "Harrison's Principles of Internal Medicine / WHO / India national programmes",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 215-1",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 221-2",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -432,7 +428,7 @@
           "cite": "c2"
         }
       ],
-      "footnote": "Source footnote (a) on stool O+P (ova and parasites) is not shown. A blank source cell is shown here as Not listed."
+      "footnote": "Reference footnote (a) on stool O+P (ova and parasites) is not shown. A blank reference cell is shown here as Not listed."
     },
     {
       "id": "cryptosporidiosis-diagnostic-3",
@@ -603,6 +599,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "cryptosporidiosis-fig1",
+      "type": "image",
+      "title": "Cryptosporidium oocysts",
+      "src": "v1/kb/media/cryptosporidiosis-fig1.webp",
+      "alt": "Photomicrograph of Cryptosporidium oocysts in a stool sample, stained with modified acid-fast technique. Oocysts appear as small, round, red structures against a light background.",
+      "caption": "Modified acid-fast stain showing Cryptosporidium oocysts in a stool sample. Image: CDC, CC0/PD, Wikimedia Commons.",
+      "ar": 0.9804
     }
   ]
 }

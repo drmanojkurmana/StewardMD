@@ -1,0 +1,30 @@
+/* Neûron EEG Lab. The trace leads; settings sit under it. Amber is the learner's mark, green the true stretch. */
+.nrn-root .ne-story { font-size: 16px; line-height: 1.5; margin: 12px 0; max-width: 68ch; text-wrap: pretty; }
+.nrn-root .ne-note { font-size: 13px; line-height: 1.5; color: var(--sp-mut); margin: 16px 0 0; max-width: 68ch; }
+.nrn-root .ne-trace { display: block; width: calc(100% + 16px); margin: 0 -8px; border-radius: 10px; touch-action: pan-y; cursor: crosshair; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.nrn-root .ne-trace:focus-visible { outline: 2px solid var(--sp-acc); outline-offset: 2px; }
+.nrn-root .ne-nav { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.nrn-root .ne-step { flex: 0 0 50px; height: 50px; display: grid; place-items: center; border: 0; border-radius: 12px; background: var(--sp-s1); color: var(--sp-text); touch-action: manipulation; }
+.nrn-root .ne-step:active { transform: scale(.96); } .nrn-root .ne-step:disabled { opacity: .4; } .nrn-root .ne-step svg { width: 20px; height: 20px; } .nrn-root #nePrev svg { transform: rotate(180deg); }
+.nrn-root .ne-ov { position: relative; flex: 1 1 auto; min-width: 0; height: 50px; }
+.nrn-root .ne-ov::before { content: ""; position: absolute; left: 0; right: 0; top: 17px; height: 16px; border-radius: 4px; background: var(--sp-s2); }
+.nrn-root #neTicks { position: absolute; inset: 17px 0; pointer-events: none; z-index: 1; } .nrn-root #neTicks i { position: absolute; top: 0; bottom: 0; }
+.nrn-root #neTicks .t { background: var(--sp-ok); opacity: .55; border-radius: 2px; } .nrn-root #neTicks .m { width: 3px; margin-left: -1px; top: -5px; bottom: -5px; background: var(--sp-acc); }
+.nrn-root #neOv { -webkit-appearance: none; appearance: none; position: absolute; inset: 0; width: 100%; height: 50px; margin: 0; background: none; cursor: grab; touch-action: pan-y; }
+.nrn-root #neOv::-webkit-slider-runnable-track { height: 50px; background: none; } .nrn-root #neOv::-moz-range-track { height: 50px; background: none; }
+.nrn-root #neOv::-webkit-slider-thumb { -webkit-appearance: none; box-sizing: border-box; width: var(--ne-w, 40px); height: 50px; border: 17px solid transparent; border-width: 17px 0; border-radius: 0; background: var(--sp-text) padding-box; opacity: .35; }
+.nrn-root #neOv::-moz-range-thumb { width: var(--ne-w, 40px); height: 16px; border: 0; border-radius: 4px; background: var(--sp-text); opacity: .35; }
+.nrn-root #neOv:focus-visible { outline: 2px solid var(--sp-acc); outline-offset: 0; border-radius: 6px; }
+.nrn-root .ne-page { margin: 0; text-align: center; font-size: 13px; color: var(--sp-mut); font-variant-numeric: tabular-nums; }
+.nrn-root .ne-mark { margin-top: 12px; } .nrn-root .ne-hint { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.4; } .nrn-root .ne-hint.warn { color: var(--sp-acc); }
+.nrn-root .ne-marked { display: flex; align-items: center; justify-content: space-between; gap: 12px; } .nrn-root .ne-marked p { margin: 0; display: grid; gap: 2px; } .nrn-root .ne-marked b { font-size: 16px; font-variant-numeric: tabular-nums; } .nrn-root .ne-marked p span { font-size: 13px; color: var(--sp-mut); line-height: 1.4; } .nrn-root .ne-marked .sp-btn { flex: 0 0 auto; min-height: 50px; font-size: 14px; padding: 0 14px; }
+.nrn-root .ne-lab, .nrn-root .ne-f > span { font-size: 13px; font-weight: 600; color: var(--sp-mut); margin: 12px 0 4px; } .nrn-root .ne-f > span { margin: 0; }
+.nrn-root .ne-mark .ol-seg { margin-top: 0; max-width: 480px; } .nrn-root .ne-mark .ol-seg button { flex: 1 1 0; } .nrn-root .ne-mark .ol-seg button, .nrn-root .ne-mont .ol-seg button { min-height: 50px; }
+.nrn-root .ne-ticks { list-style: none; margin: 0; padding: 0; } .nrn-root .ne-ticks li { display: flex; gap: 8px; align-items: center; padding: 4px 0; font-size: 16px; line-height: 1.4; } .nrn-root .ne-ticks svg { flex: 0 0 20px; width: 20px; height: 20px; } .nrn-root .ne-ticks .ok svg { color: var(--sp-ok); } .nrn-root .ne-ticks .no svg { color: var(--sp-bad); }
+.nrn-root .ne-set { display: grid; gap: 12px; margin-top: 20px; } .nrn-root .ne-f { display: grid; gap: 4px; min-width: 0; align-content: start; } .nrn-root .ne-fs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.nrn-root .ne-f select { width: 100%; min-width: 0; height: 50px; padding: 0 10px; border: 1px solid var(--sp-line); border-radius: 10px; background: var(--sp-s1); color: var(--sp-text); font: inherit; font-size: 16px; } .nrn-root .ne-f select:focus-visible { outline: 2px solid var(--sp-acc); outline-offset: 2px; }
+.nrn-root .ne-set .ol-seg { margin-top: 0; } .nrn-root .ne-mont .ol-seg button { flex: 1 1 0; min-width: 0; padding: 0 6px; }
+@media (min-width: 760px) { .nrn-root .ne-fs { grid-template-columns: repeat(4, minmax(0, 1fr)); } .nrn-root .ne-mont { max-width: 480px; } .nrn-root .ne-story { font-size: 17px; } }
+@media (min-width: 1000px) { .nrn-root .ne-set { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); } }
+.nrn-root .ne-btns .sp-btn { min-height: 50px; } /* the app shows its pages at 90 percent on a 320 px phone */
+.nrn-root .ne-none { margin-top: 8px; }

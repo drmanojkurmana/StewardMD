@@ -1,6 +1,7 @@
 {
   "id": "adhd",
   "name": "Attention-deficit/hyperactivity disorder",
+  "hyTerms": ["dopaminergic and noradrenergic signalling","fronto-striatal","fronto-cerebellar","executive function","response inhibition","inattention","hyperactivity-impulsivity","predominantly inattentive","predominantly hyperactive-impulsive","distractibility","disorganisation","forgetfulness","Standardised rating scales","behavioural parent training","stimulants are first-line","methylphenidate","amfetamine-based agents","atomoxetine","guanfacine","blood pressure","heart rate","Cardiac symptoms","sudden death","growth suppression","Oppositional defiant disorder","conduct disorder","obstructive sleep apnoea","Thyroid dysfunction","learning disorders"],
   "aliases": [
     "ADHD",
     "attention deficit hyperactivity disorder",
@@ -59,13 +60,14 @@
     ],
     "references": [
       "Kaplan & Sadock's Synopsis of Psychiatry",
-      "DSM-5-TR"
+      "DSM-5-TR",
+      "FDA Novel Drug Approvals for 2026: centanafadine for ADHD, approved Jul 2026"
     ],
     "crossLinks": [],
     "management": [
       "Combine behavioural and educational interventions such as behavioural parent training, classroom accommodations and psychoeducation as the foundation of management",
       "Offer stimulant pharmacotherapy (methylphenidate or amfetamine-based agents) as first-line drug treatment",
-      "Use non-stimulant options such as atomoxetine or guanfacine where stimulants are unsuitable, ineffective or poorly tolerated",
+      "Use non-stimulant options such as atomoxetine or guanfacine where stimulants are unsuitable, ineffective or poorly tolerated, or the non-stimulant centanafadine, which blocks reuptake of noradrenaline, dopamine and serotonin (FDA Jul 2026)",
       "Perform baseline cardiovascular assessment before starting a stimulant and monitor growth, heart rate and blood pressure during treatment",
       "Screen for and treat comorbid mood, anxiety, sleep and learning disorders",
       "Coordinate care across education, psychology and specialist paediatric or psychiatric services",
@@ -110,6 +112,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of attention-deficit/hyperactivity disorder."
+    },
+    {
+      "id": "adhd-adhd-total-management-aap-2019-nice-ng87-caddra-ips-india",
+      "title": "ADHD Total Management (AAP 2019 / NICE NG87 / CADDRA / IPS India)",
+      "page": "/kb/pathways/adhd-total-management-aap-2019-nice-ng87-caddra-ips-india.html"
     }
   ],
   "tables": [
@@ -479,6 +486,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "adhd-fig1",
+      "type": "image",
+      "title": "ADHD Frontostriatal Neural Pathways",
+      "src": "v1/kb/media/adhd-fig1.webp",
+      "alt": "Medical illustration of a sagittal brain highlighting prefrontal cortex, anterior cingulate cortex, striatum, and norepinephrine pathways, paired with a synaptic inset illustrating dopamine signaling.",
+      "caption": "Brain illustration showing frontostriatal circuits and catecholamine synaptic transmission in ADHD. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

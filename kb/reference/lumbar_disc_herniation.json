@@ -1,6 +1,7 @@
 {
   "id": "lumbar_disc_herniation",
   "name": "Lumbar disc herniation",
+  "hyTerms": ["nucleus pulposus","annulus fibrosus","radicular pain","Posterolateral herniations","traversing root","far-lateral (foraminal) herniations","exiting root","Chemical radiculitis","L4/5 and L5/S1","sciatica","straight-leg-raise (Lasegue) test","crossed straight-leg-raise","absent ankle jerk","weak great-toe dorsiflexion","Valsalva manoeuvre","MRI of the lumbar spine","microdiscectomy","cauda equina syndrome","Saddle anaesthesia","foot drop","epidural or transforaminal corticosteroid injection","gabapentinoids","amitriptyline","neurogenic claudication"],
   "aliases": [
     "prolapsed intervertebral disc",
     "slipped disc",
@@ -110,6 +111,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of lumbar disc herniation."
+    },
+    {
+      "id": "lumbar_disc_herniation-lumbar-disc-herniation-sciatica-total-management-nass-sport",
+      "title": "Lumbar Disc Herniation (Sciatica) Total Management (NASS / SPORT)",
+      "page": "/kb/pathways/lumbar-disc-herniation-sciatica-total-management-nass-sport.html"
     }
   ],
   "tables": [
@@ -461,6 +467,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "lumbar-disc-herniation-fig1",
+      "type": "image",
+      "title": "Lumbar Disc Herniation MRI",
+      "src": "v1/kb/media/lumbar-disc-herniation-fig1.webp",
+      "alt": "Lumbar MRI sagittal and axial views showing parent disc, herniated nucleus compressing thecal sac and nerve root.",
+      "caption": "Lumbar MRI showing disc herniation compressing thecal sac and root. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

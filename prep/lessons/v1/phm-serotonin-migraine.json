@@ -3,7 +3,7 @@
  "module": "phm-serotonin-migraine",
  "subject": "pharmacology",
  "title": "Serotonin, ergot alkaloids and antimigraine drugs",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "Serotonin (5-HT) acts through four receptor families: 5-HT1, 5-HT2, 5-HT3 and 5-HT4. All except 5-HT3 are **G protein coupled**. The 5-HT3 receptor is a **ligand gated cation channel**, and it mediates the emetic reflex. Know which receptor does what, because exam questions ask it directly. 5-HT1 receptors mostly act as autoreceptors that inhibit serotonin release.",
@@ -71,6 +71,17 @@
    }
   },
   {
+   "tx": "These blackened fingertips show **ergotism**, the gangrene that chronic ergot overuse can cause. Labels mark pale **ischaemic** skin, tight **vasospasm** upstream, and a sharp line of demarcated dead tissue. It explains why ergots are banned in peripheral vascular disease and pregnancy, where sustained vessel tightening risks exactly this outcome.",
+   "say": "This hand shows black dead fingertips with a sharp border where healthy skin meets gangrene, plus pale ischaemic zones from tight vasospasm. It is the classic picture of ergotism after chronic ergot overuse. It shows why ergots must be avoided in peripheral vascular disease and pregnancy, where prolonged vessel tightening can destroy tissue.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/phm-serotonin-migraine-gen1.webp",
+    "alt": "The photo shows a hand with black gangrenous fingertips and pale ischaemic skin from vasospasm.",
+    "caption": "Hand photo showing demarcated fingertip gangrene from sustained vasospasm, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Prophylaxis is considered when attacks are more than two or three per month. **Propranolol** is the most commonly used agent. Flunarizine, topiramate, amitriptyline and valproate are also options. Drugs with intrinsic sympathomimetic activity, such as pindolol, are ineffective. Sumatriptan is never used for prophylaxis.",
    "say": "Prophylaxis is considered when attacks are more than two or three per month. Propranolol is the most commonly used agent. Flunarizine, topiramate, amitriptyline and valproate are also options. Drugs with intrinsic sympathomimetic activity, such as pindolol, are ineffective. Sumatriptan is never used for prophylaxis.",
    "vis": {
@@ -108,6 +119,51 @@
    "tx": "Know the serotonergic antagonists. **Ondansetron** is a 5-HT3 antagonist used for chemotherapy induced vomiting. **Ketanserin** is a selective 5-HT2 antagonist. **Methysergide** and **cyproheptadine** block 5-HT2 receptors and are used in carcinoid syndrome. Methysergide causes fibrosis, so it should not be given continuously beyond six months. Serotonin syndrome, from excess serotonergic drugs, causes agitation, tremor and hyperthermia.",
    "say": "Know the serotonergic antagonists. Ondansetron is a 5-HT3 antagonist used for chemotherapy induced vomiting. Ketanserin is a selective 5-HT2 antagonist. Methysergide and cyproheptadine block 5-HT2 receptors and are used in carcinoid syndrome. Methysergide causes fibrosis, so it should not be given continuously beyond six months. Serotonin syndrome, from excess serotonergic drugs, causes agitation, tremor and hyperthermia.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Serotonin migraine pharmacology hinges on receptor class. Every family except 5-HT3 is G protein coupled. The 5-HT3 receptor is a ligand gated cation channel that drives vomiting and is blocked by ondansetron. Sumatriptan, a 5-HT1B/1D agonist, aborts attacks but can spasm coronary arteries. Ergots from Claviceps purpurea cause gangrene and are barred in pregnancy. Propranolol is the usual preventer. Methysergide fibrosis limits continuous courses to six months.",
+   "say": "High-yield for the exam: Serotonin migraine pharmacology hinges on receptor class. Every family except 5-HT3 is G protein coupled. The 5-HT3 receptor is a ligand gated cation channel that drives vomiting and is blocked by ondansetron. Sumatriptan, a 5-HT1B/1D agonist, aborts attacks but can spasm coronary arteries. Ergots from Claviceps purpurea cause gangrene and are barred in pregnancy. Propranolol is the usual preventer. Methysergide fibrosis limits continuous courses to six months.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "5-HT3 channel",
+      "Ligand gated, causes emesis"
+     ],
+     [
+      "Ondansetron",
+      "5-HT3 antagonist for vomiting"
+     ],
+     [
+      "Sumatriptan",
+      "5-HT1B/1D acute agonist"
+     ],
+     [
+      "Heart disease",
+      "Triptans risk coronary spasm"
+     ],
+     [
+      "Ergotism",
+      "Chronic use, fingertip gangrene"
+     ],
+     [
+      "Prevention",
+      "Propranolol, never sumatriptan"
+     ],
+     [
+      "Methysergide",
+      "Fibrosis if used past six months"
+     ],
+     [
+      "Lasmiditan",
+      "5-HT1F, no vasoconstriction"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [

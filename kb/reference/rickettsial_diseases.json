@@ -1,6 +1,7 @@
 {
   "id": "rickettsial_diseases",
   "name": "Rickettsial Diseases",
+  "hyTerms": ["obligately intracellular","gram-negative coccobacilli","vascular endothelial cells","vascular permeability","thrombocytopenia","hyponatremia","Rocky Mountain spotted fever","palm/sole involvement","tache noire","Brill-Zinsser disease","R. prowazekii","R. rickettsii","Orientia tsutsugamushi","R. conorii","R. typhi","Q fever","Coxiella burnetii","doxycycline","hydroxychloroquine","morulae","E. chaffeensis","A. phagocytophilum","G6PD deficiency","culture-negative endocarditis","meningoencephalitis","scrub typhus","African tick-bite fever","R. africae","transesophageal echocardiography","FDG-PET/CT","phase I IgG"],
   "system": "Infectious / Multisystem (vasculotropic)",
   "class": "infective",
   "chapter": 192,
@@ -158,6 +159,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of rickettsial diseases."
+    },
+    {
+      "id": "rickettsial_diseases-scrub-typhus-total-management-ncdc-icmr-intrest",
+      "title": "Scrub Typhus Total Management (NCDC / ICMR / INTREST)",
+      "page": "/kb/pathways/scrub-typhus-total-management-ncdc-icmr-intrest.html"
     }
   ],
   "tables": [
@@ -205,11 +211,6 @@
       "id": "c1",
       "label": "Harrison's Principles of Internal Medicine, 22e",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 174-1",
-      "kind": "user-supplied"
     },
     {
       "id": "c3",
@@ -737,6 +738,17 @@
           "label": "No"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "rickettsial-diseases-fig1",
+      "type": "image",
+      "title": "Rickettsial Disease Visual Clues",
+      "src": "v1/kb/media/rickettsial-diseases-fig1.webp",
+      "alt": "Two panels: A shows a dark, crusted eschar on skin. B shows a microscopic blood smear with intracytoplasmic morulae inside a white blood cell.",
+      "caption": "Eschar (tache noire) and intracytoplasmic morulae are important diagnostic clues. Illustration: StewardMD original.",
+      "ar": 1.8349
     }
   ]
 }

@@ -1,6 +1,7 @@
 {
   "id": "hand_foot_mouth_disease",
   "name": "Hand, foot and mouth disease",
+  "hyTerms": ["Coxsackievirus A16","Enterovirus 71","vesicular rash","oral vesicles","buttocks","faecal-oral","vesicle fluid","brainstem encephalitis","aseptic meningitis","acute flaccid paralysis","neurogenic pulmonary oedema","myoclonic jerks","Herpetic gingivostomatitis","Herpangina","Varicella","Erythema multiforme","Enterovirus PCR","CSF examination","dehydration","hand hygiene","exclusion from childcare"],
   "aliases": [
     "HFMD",
     "coxsackievirus exanthem",
@@ -109,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of hand, foot and mouth disease."
+    },
+    {
+      "id": "hand_foot_mouth_disease-hand-foot-mouth-disease-total-management-who-wpro-iap-icmr",
+      "title": "Hand, Foot & Mouth Disease Total Management (WHO WPRO / IAP / ICMR)",
+      "page": "/kb/pathways/hand-foot-mouth-disease-total-management-who-wpro-iap-icmr.html"
     }
   ],
   "tables": [
@@ -156,11 +162,6 @@
       "id": "c1",
       "label": "Harrison's Principles of Internal Medicine / WHO / India national programmes",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 191-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -569,6 +570,29 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "hand-foot-mouth-disease-fig1",
+      "type": "image",
+      "title": "Hand Foot Mouth Disease Manifestations",
+      "src": "v1/kb/media/hand-foot-mouth-disease-fig1.webp",
+      "alt": "Medical illustration showing oval grey white vesicles with erythematous halos on the palm and sole, alongside painful aphthous ulcerations on the tongue and oral mucosa.",
+      "caption": "Palmar and plantar grey vesicles with halos and oral mucosal erosions. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "hand-foot-mouth-disease-fig2",
+      "type": "image",
+      "title": "Palmar rash in hand foot mouth disease",
+      "src": "v1/kb/media/hand-foot-mouth-disease-fig2.webp",
+      "alt": "Both palms showing discrete small greyish-white vesicles and papules with erythematous halos.",
+      "caption": "Both palms showing discrete small greyish-white vesicles and papules of hand foot mouth disease. Image: James Heilman, MD, CC BY-SA 3.0, Wikimedia Commons.",
+      "ar": 1.5564,
+      "licence": "CC BY-SA 3.0",
+      "author": "James Heilman, MD",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Characteristic_rash_of_hand,_foot,_and_mouth_disease,_on_two_humans_hands.jpg"
     }
   ]
 }

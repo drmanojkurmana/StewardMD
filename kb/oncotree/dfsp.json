@@ -130,7 +130,7 @@
       "options": [
         {
           "id": "continue",
-          "label": "Diagnostic Workup Reviewed — Proceed to Resectability Staging",
+          "label": "Diagnostic Workup Reviewed: Proceed to Resectability Staging",
           "setsValue": null
         }
       ]
@@ -162,7 +162,7 @@
       "options": [
         {
           "id": "continue",
-          "label": "Diagnostic Workup Reviewed — Proceed to Resectability Staging",
+          "label": "Diagnostic Workup Reviewed: Proceed to Resectability Staging",
           "setsValue": null
         }
       ]
@@ -194,7 +194,7 @@
       "options": [
         {
           "id": "continue",
-          "label": "Diagnostic Workup Reviewed — Proceed to Resectability Staging",
+          "label": "Diagnostic Workup Reviewed: Proceed to Resectability Staging",
           "setsValue": null
         }
       ]
@@ -226,7 +226,7 @@
       "options": [
         {
           "id": "continue",
-          "label": "Diagnostic Workup Reviewed — Proceed to Resectability Staging",
+          "label": "Diagnostic Workup Reviewed: Proceed to Resectability Staging",
           "setsValue": null
         }
       ]
@@ -254,7 +254,7 @@
       "options": [
         {
           "id": "resectable",
-          "label": "Resectable — proceed to definitive surgery",
+          "label": "Resectable: proceed to definitive surgery",
           "sets": {
             "resectability": "resectable"
           },
@@ -264,7 +264,7 @@
         },
         {
           "id": "borderline",
-          "label": "Borderline-resectable or unresectable — needs downstaging",
+          "label": "Borderline-resectable or unresectable: needs downstaging",
           "sets": {
             "resectability": "borderline"
           },
@@ -297,7 +297,7 @@
       "options": [
         {
           "id": "resectable",
-          "label": "Localized resectable — proceed to wide surgery",
+          "label": "Localized resectable: proceed to wide surgery",
           "sets": {
             "resectability": "resectable"
           },
@@ -307,7 +307,7 @@
         },
         {
           "id": "unresectable",
-          "label": "Unresectable or metastatic — systemic therapy pathway",
+          "label": "Unresectable or metastatic: systemic therapy pathway",
           "sets": {
             "resectability": "unresectable"
           },
@@ -340,7 +340,7 @@
       "options": [
         {
           "id": "neoadjuvant",
-          "label": "Borderline-resectable — neoadjuvant downstaging intent",
+          "label": "Borderline-resectable: neoadjuvant downstaging intent",
           "sets": {
             "intent": "neoadjuvant"
           },
@@ -350,7 +350,7 @@
         },
         {
           "id": "palliative",
-          "label": "Unresectable or metastatic — palliative disease-control intent",
+          "label": "Unresectable or metastatic: palliative disease-control intent",
           "sets": {
             "intent": "palliative"
           },
@@ -383,7 +383,7 @@
       "options": [
         {
           "id": "resectable",
-          "label": "Re-resectable — proceed to definitive surgery",
+          "label": "Re-resectable: proceed to definitive surgery",
           "sets": {
             "resectability": "resectable"
           },
@@ -393,7 +393,7 @@
         },
         {
           "id": "unresectable",
-          "label": "Unresectable or metastatic recurrence — systemic pathway",
+          "label": "Unresectable or metastatic recurrence: systemic pathway",
           "sets": {
             "resectability": "unresectable"
           },

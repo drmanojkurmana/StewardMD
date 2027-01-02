@@ -1,6 +1,7 @@
 {
   "id": "tricuspid_valve_disease",
   "name": "Tricuspid Valve Disease",
+  "hyTerms": ["mean diastolic gradient","about 4 mmHg","systemic venous congestion","Carvallo's sign","inspiratory accentuation of the holosystolic murmur","lower left sternal border","Valsalva strain","c-v waves with rapid y descent","loss of the x descent","can 'ventricularize' the RA waveform","presystolic pulsations of an enlarged liver","peaked P waves in lead II","right atrial enlargement","tricuspid valve area of 1 cm2","pressure half-time of 190 ms","hepatic vein systolic flow reversal",">40 mm","'atrial functional' tricuspid regurgitation","cardiac implantable electronic device (CIED) leads","leaflet entrapment or perforation","mask the hemodynamic and clinical features","balloon valvuloplasty","bioprosthesis","secondary antibiotic prophylaxis with penicillin","rheumatic in origin"],
   "system": "Cardiovascular",
   "class": "non_infective",
   "chapter": 277,
@@ -75,7 +76,9 @@
       "Harrison 22e p.2059",
       "Harrison 22e p.2060",
       "Harrison 22e p.2061",
-      "Harrison 22e p.2062"
+      "Harrison 22e p.2062",
+      "Sorajja P et al. Transcatheter repair for patients with tricuspid regurgitation (TRILUMINATE Pivotal). N Engl J Med 2023;388:1833-1842",
+      "FDA approvals of transcatheter tricuspid valve replacement (Feb 2024) and tricuspid edge-to-edge repair (Apr 2024)"
     ],
     "crossLinks": [],
     "management": [
@@ -83,7 +86,7 @@
       "Correct significant tricuspid stenosis with balloon valvuloplasty or surgical repair or replacement, typically undertaken at the time of mitral valve surgery",
       "For functional regurgitation, address the driving pulmonary hypertension and left-sided heart disease and relieve congestion with diuretics",
       "Provide rate or rhythm control and anticoagulation for atrial fibrillation, which can itself generate atrial functional regurgitation through annular remodelling",
-      "Offer surgical annuloplasty, repair or valve replacement for severe disease, with a bioprosthesis often preferred in the tricuspid position, and consider transcatheter intervention in selected high-risk patients",
+      "Offer surgical annuloplasty, repair or valve replacement for severe disease, with a bioprosthesis often preferred in the tricuspid position, and consider transcatheter edge-to-edge repair or transcatheter valve replacement (both FDA-approved in 2024) in selected high-risk patients",
       "Give secondary antibiotic prophylaxis with penicillin for rheumatic disease and address endocarditis prophylaxis considerations",
       "Undertake serial echocardiographic surveillance of valve gradient, regurgitation severity, right ventricular function and exercise tolerance, managing decisions through a heart valve team"
     ]
@@ -119,6 +122,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of tricuspid valve disease."
+    },
+    {
+      "id": "tricuspid_valve_disease-tricuspid-regurgitation-tr-total-management-esc-eacts-2021-2025-acc-aha",
+      "title": "Tricuspid Regurgitation (TR) Total Management (ESC/EACTS 2021–2025 / ACC-AHA)",
+      "page": "/kb/pathways/tricuspid-regurgitation-tr-total-management-esc-eacts-2021-2025-acc-aha.html"
     }
   ],
   "tables": [
@@ -633,6 +641,17 @@
           "label": "No"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "tricuspid-valve-disease-fig1",
+      "type": "image",
+      "title": "Tricuspid Valve Regurgitation Anatomy",
+      "src": "v1/kb/media/tricuspid-valve-disease-fig1.webp",
+      "alt": "Cross-sectional illustration of the right heart showing dilated tricuspid valve leaflets, chordae tendineae, and a regurgitant jet flowing retrogradely into the right atrium.",
+      "caption": "Diagram illustrating tricuspid valve leaflets, chordae tendineae, and regurgitant jet into right atrium. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

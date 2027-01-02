@@ -1,6 +1,35 @@
 {
   "id": "agenesis_corpus_callosum",
   "name": "Agenesis of the corpus callosum",
+  "hyTerms": [
+    "Probst bundles",
+    "colpocephaly",
+    "sunburst sign",
+    "high-riding third ventricle",
+    "parallel lateral ventricles",
+    "Aicardi syndrome",
+    "chorioretinal lacunae",
+    "infantile spasms",
+    "Holoprosencephaly",
+    "Septo-optic dysplasia",
+    "Interhemispheric cyst",
+    "Chromosomal microarray",
+    "exome sequencing",
+    "Prenatal ultrasound",
+    "foetal MRI",
+    "Brain MRI",
+    "Ophthalmological examination",
+    "antiseizure medication",
+    "genetic counselling",
+    "developmental delay",
+    "interhemispheric transfer",
+    "isolated agenesis",
+    "complete or partial agenesis",
+    "midline glial structures",
+    "colpocephaly with hydrocephalus",
+    "callosal dysgenesis",
+    "corpus callosum"
+  ],
   "aliases": [
     "ACC",
     "callosal agenesis",
@@ -109,6 +138,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of agenesis of the corpus callosum."
+    },
+    {
+      "id": "agenesis_corpus_callosum-agenesis-of-the-corpus-callosum-total-management-smfm-child-neurology",
+      "title": "Agenesis of the Corpus Callosum Total Management (SMFM / Child Neurology)",
+      "page": "/kb/pathways/agenesis-of-the-corpus-callosum-total-management-smfm-child-neurology.html"
     }
   ],
   "tables": [
@@ -499,6 +533,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "agenesis-corpus-callosum-fig1",
+      "type": "image",
+      "title": "Corpus callosum agenesis",
+      "src": "v1/kb/media/agenesis-corpus-callosum-fig1.webp",
+      "alt": "Side and front brain sections missing the corpus callosum with MRI inset of wide ventricles.",
+      "caption": "Sagittal and coronal brain show absent callosum, Probst bundles, colpocephaly. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

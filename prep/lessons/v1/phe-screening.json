@@ -52,6 +52,17 @@
    }
   },
   {
+   "tx": "The colonoscopy frame shows an ulcerated colorectal tumour beside a smaller **adenoma** polyp while forceps take a biopsy, the payoff of investigating **human haemoglobin** detected by faecal testing. Bleeding may come from cancer or adenoma, and normal examination or blood count never excludes neoplasia. **Colonoscopy** views the whole colon and permits biopsy or polypectomy in the same sitting, so a positive test always proceeds to it.",
+   "say": "This colonoscopy frame shows an ulcerated colorectal tumour beside a smaller adenoma while forceps sample the lesion. Faecal testing detects human haemoglobin signalling gut bleeding from cancer or adenomas, and normal examination or blood count does not exclude neoplasia. Colonoscopy views the whole colon with biopsy or polypectomy.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/phe-screening-gen1.webp",
+    "alt": "Endoscopic view shows an ulcerated colorectal tumour with an adjacent adenoma being biopsied.",
+    "caption": "Colonoscopy biopsies tumour beside adenoma. Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Screen-detected **rheumatic heart disease** in a child with no symptoms still warrants **secondary prophylaxis** against recurrent infection. The condition follows **group A streptococcal** infection, with the immune system mistakenly attacking heart tissue through molecular mimicry. Each new bout risks another episode of rheumatic fever and further valve damage. Long-term preventive antibiotic cover is therefore indicated, and feeling well does not remove the need for it.",
    "say": "A child whose screening has detected rheumatic heart disease still needs secondary prophylaxis to prevent recurrent infection, even with no symptoms. This condition follows group A streptococcal infection, because the immune system mistakenly attacks heart tissue through molecular mimicry. Every new bout carries a risk of another episode of rheumatic fever and further valve damage. Long-term preventive antibiotic cover is therefore indicated, and feeling well does not remove that need.",
    "vis": {
@@ -105,6 +116,47 @@
    "tx": "Raised transferrin saturation and ferritin, together with arthropathy, bronzed skin and hepatomegaly, point towards **haemochromatosis**. The confirmatory step is **HFE gene testing**, looking for the common variant in the HFE gene. The mutation reduces hepcidin signalling, so intestinal iron absorption rises and iron builds up in the liver, pancreas, joints and skin. Venesection should follow confirmation, not precede it.",
    "say": "High transferrin saturation and ferritin, plus joint pain, bronzed skin and an enlarged liver, suggest haemochromatosis. Next, genetic testing of the HFE gene confirms the diagnosis, focusing on the common variant. This change weakens hepcidin signalling, so the gut absorbs more iron, which then accumulates in the liver, pancreas, joints and skin. Only after confirmation should venesection begin.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Population screening detects asymptomatic early disease according to Wilson and Jungner criteria. Fecal immunochemical testing detects human hemoglobin in stool without dietary restrictions, and positive tests mandate diagnostic colonoscopy. Screen-detected rheumatic heart disease requires secondary penicillin prophylaxis even without symptoms. Inactivated vaccines are safe during pregnancy, while live attenuated vaccines are contraindicated. Hereditary hemochromatosis presents with elevated transferrin saturation and ferritin.",
+   "say": "Population screening detects asymptomatic early disease according to Wilson and Jungner criteria. Fecal immunochemical testing detects human hemoglobin in stool without dietary restrictions, and positive tests mandate diagnostic colonoscopy. Screen-detected rheumatic heart disease requires secondary penicillin prophylaxis even without symptoms. Inactivated vaccines are safe during pregnancy, while live attenuated vaccines are contraindicated. Hereditary hemochromatosis presents with elevated transferrin saturation and ferritin.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Wilson and Jungner screening criteria",
+      "Important health problem, recognizable latent stage, accepted treatment"
+     ],
+     [
+      "Colorectal screening modality",
+      "Fecal immunochemical test biennial; positive requires optical colonoscopy"
+     ],
+     [
+      "FIT test advantage over gFOBT",
+      "Specific for human lower gastrointestinal globin, no diet limits"
+     ],
+     [
+      "Asymptomatic rheumatic carditis action",
+      "Intramuscular benzathine penicillin G secondary prophylaxis every 3-4 weeks"
+     ],
+     [
+      "Vaccination rules in pregnancy",
+      "Inactivated influenza and pertussis safe; live vaccines contraindicated"
+     ],
+     [
+      "Hereditary hemochromatosis screening",
+      "Fasting transferrin saturation exceeding forty-five percent and ferritin"
+     ],
+     [
+      "Iron deficiency in pregnancy hallmark",
+      "Microcytic hypochromic anemia with serum ferritin under thirty"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [],

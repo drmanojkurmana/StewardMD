@@ -394,7 +394,7 @@
       alertHtml +
       '<div class="mka-review-h">' + (summary.asked || 0) + " question" + (summary.asked === 1 ? "" : "s") + " asked · " + n + " field" + (n === 1 ? "" : "s") + " to add</div>" +
       (summary.transcript
-        ? '<div class="mka-review-sub">Transcript — edit anything MaiK misheard</div>' +
+        ? '<div class="mka-review-sub">Transcript: edit anything MaiK misheard</div>' +
           '<textarea class="mka-tx" id="mkaTx" rows="8" aria-label="Interview transcript">' + esc(summary.transcript) + "</textarea>"
         : "") +
       (rows ? '<div class="mka-review-sub">Add to the record</div><ul class="mka-findings">' + rows + "</ul>"

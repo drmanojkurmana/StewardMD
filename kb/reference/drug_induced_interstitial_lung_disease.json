@@ -1,6 +1,7 @@
 {
   "id": "drug_induced_interstitial_lung_disease",
   "name": "Drug-induced interstitial lung disease",
+  "hyTerms": ["organising pneumonia","non-specific interstitial pneumonia","diffuse alveolar damage","eosinophilic pneumonia","hypersensitivity-like pneumonitis","amiodarone","methotrexate","nitrofurantoin","bleomycin","immune checkpoint inhibitors","Checkpoint-inhibitor pneumonitis","High-resolution CT","Bronchoalveolar lavage","Pulmonary function tests","diffusing capacity","Lung biopsy","phospholipid accumulation","oxidant-mediated damage","direct cytotoxicity","established fibrosis","high-attenuation liver and lung deposits","mycophenolate","infliximab","systemic corticosteroids","supplemental oxygen","Radiation pneumonitis","Diffuse alveolar haemorrhage","acute hypersensitivity reaction"],
   "aliases": [
     "drug-induced ILD",
     "drug-induced pneumonitis",
@@ -109,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of drug-induced interstitial lung disease."
+    },
+    {
+      "id": "drug_induced_interstitial_lung_disease-drug-induced-interstitial-lung-disease-diild-total-management-ats-fleischner-2021-asco-nccn",
+      "title": "Drug-Induced Interstitial Lung Disease (DIILD) Total Management (ATS / Fleischner 2021 / ASCO-NCCN)",
+      "page": "/kb/pathways/drug-induced-interstitial-lung-disease-diild-total-management-ats-fleischner-2021-asco-nccn.html"
     }
   ],
   "tables": [
@@ -156,11 +162,6 @@
       "id": "c1",
       "label": "Respiratory Medicine reference texts and pneumotox literature",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 261-3",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -620,6 +621,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "drug-induced-interstitial-lung-disease-fig1",
+      "type": "image",
+      "title": "Drug-induced ILD Patterns",
+      "src": "v1/kb/media/drug-induced-interstitial-lung-disease-fig1.webp",
+      "alt": "Two-panel image. CT scan shows high-attenuation lung deposits from amiodarone. Histology shows organizing pneumonia, representing varied drug-induced ILD patterns.",
+      "caption": "CT shows amiodarone toxicity; histology shows varied interstitial patterns. Illustration: StewardMD original.",
+      "ar": 1.8349
     }
   ]
 }

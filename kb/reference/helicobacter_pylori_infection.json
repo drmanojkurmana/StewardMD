@@ -1,6 +1,7 @@
 {
   "id": "helicobacter_pylori_infection",
   "name": "Helicobacter pylori Infection",
+  "hyTerms": ["flagellated gastric bacterium","chronic mucosal inflammation","flagellin epitope","tetra-acylated LPS","BabA and SabA","GM1 ganglioside","carcinogenic nitrites","dietary nitrates","gastritis-to-cancer sequence","peptic ulcer disease","gastric adenocarcinoma","intestinal subtype","gastric MALT lymphoma","NSAID use","gastroduodenal ulcers","test-and-treat","urea breath testing","fecal (stool) antigen","bleeding ulcers","rebleeding rates","first-degree relative","early-stage gastric cancer","t(11;18) translocation","stool antigen test","clarithromycin-based triple therapy","bismuth-based quadruple therapy","high clarithromycin resistance","levofloxacin-containing therapy","proton pump inhibitor"],
   "system": "Infectious Diseases",
   "class": "infective",
   "chapter": 168,
@@ -50,14 +51,15 @@
     "references": [
       "Harrison's Principles of Internal Medicine, 22e, Chapter 168 (Helicobacter pylori Infections), p.1298.",
       "Choi IJ et al: Helicobacter pylori and prevention of gastric cancer. N Engl J Med.",
-      "Choi IJ et al: Family history of gastric cancer and Helicobacter pylori treatment."
+      "Choi IJ et al: Family history of gastric cancer and Helicobacter pylori treatment.",
+      "Chey WD et al: ACG clinical guideline: treatment of Helicobacter pylori infection. Am J Gastroenterol 119:1730, 2024"
     ],
     "crossLinks": [
       "peptic_ulcer"
     ],
     "management": [
-      "First-line eradication with a proton pump inhibitor plus two antibiotics (clarithromycin-based triple therapy with amoxicillin or metronidazole), reserving bismuth-based quadruple therapy for areas of high clarithromycin resistance or after failure",
-      "Guide antibiotic selection by local resistance patterns and susceptibility testing, using salvage regimens such as levofloxacin-containing therapy for persistent infection",
+      "First-line eradication with optimised bismuth quadruple therapy for 14 days when antibiotic susceptibility is unknown, as the ACG 2024 guideline advises; rifabutin triple therapy or vonoprazan with amoxicillin are alternatives, and clarithromycin-based triple therapy is used only when the strain is known to be clarithromycin-sensitive",
+      "Guide antibiotic selection by local resistance patterns and susceptibility testing, using rifabutin triple therapy after failed bismuth quadruple therapy, and levofloxacin-containing salvage only for strains known to be sensitive",
       "Continue acid suppression with a proton pump inhibitor to promote healing of any associated peptic ulcer",
       "Use eradication as first-line treatment for gastric MALT lymphoma, referring to haematology-oncology for radiotherapy or systemic therapy if t(11;18)-positive or non-responsive",
       "Confirm cure after therapy with a urea breath test or stool antigen test, having stopped the proton pump inhibitor, rather than relying on serology",
@@ -87,7 +89,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: First-line eradication with a proton pump inhibitor plus two antibiotics (clarithromycin-based triple therapy with amoxicillin or metronidazole), reserving bismuth-based quadruple therapy for areas of high"
+          "action": "Targeted management: First-line eradication with optimised bismuth quadruple therapy for 14 days when antibiotic susceptibility is unknown, as the ACG 2024 guideline advises; rifabutin triple therapy or vonoprazan with amoxicillin are alternatives, and clarithromycin-based triple therapy is used only when the strain is known to be clarithromycin-sensitive"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -95,6 +97,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of helicobacter pylori infection."
+    },
+    {
+      "id": "helicobacter_pylori_infection-helicobacter-pylori-total-management-acg-2024-maastricht-vi-isg-india",
+      "title": "Helicobacter pylori Total Management (ACG 2024 / Maastricht VI / ISG India)",
+      "page": "/kb/pathways/helicobacter-pylori-total-management-acg-2024-maastricht-vi-isg-india.html"
     }
   ],
   "tables": [
@@ -124,7 +131,7 @@
         ],
         [
           "Management Strategy",
-          "First-line eradication with a proton pump inhibitor plus two antibiotics (clarithromycin-based triple therapy with amoxicillin or",
+          "Bismuth quadruple therapy for 14 days first line (ACG 2024); clarithromycin triple only if susceptible",
           "Core treatment modality"
         ],
         [
@@ -148,16 +155,6 @@
       "label": "ACG Clinical Guideline: Treatment of H. pylori Infection 2024 (Evidence-Based GI summary)",
       "kind": "web",
       "url": "https://gi.org/journals-publications/ebgi/schoenfeld_sep2024/"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 151-2",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c4",
-      "label": "Tables PDF, Table 293-2",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -357,7 +354,7 @@
       "rowHeader": "Option",
       "columns": [
         "When to use",
-        "Regimen as stated by source"
+        "Regimen as stated by the reference"
       ],
       "rows": [
         {
@@ -445,7 +442,7 @@
           "cite": "c1"
         }
       ],
-      "footnote": "The Tables PDF (Harrison Table 151-2) lists clarithromycin triple therapy first; ACG 2024 advises against empiric clarithromycin regimens because resistance cuts eradication to about 30%, and prefers bismuth quadruple therapy. Both kept. The Tables PDF prints levofloxacin 500 mg qid, which is likely a print error, so the dose is omitted. Do not substitute doxycycline for tetracycline."
+      "footnote": "Harrison Table 151-2 lists clarithromycin triple therapy first; ACG 2024 advises against empiric clarithromycin regimens because resistance cuts eradication to about 30%, and prefers bismuth quadruple therapy. Both kept. The Harrison tables print levofloxacin 500 mg qid, which is likely a print error, so the dose is omitted. Do not substitute doxycycline for tetracycline."
     },
     {
       "id": "helicobacter_pylori_infection-diagnostic-2",

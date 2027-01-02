@@ -3,7 +3,7 @@
  "module": "sgm-gu-cancers",
  "subject": "ss-general-medicine",
  "title": "Genitourinary Cancers: Prostate, Kidney, Bladder and Testis",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "Prostate-specific antigen is a **prostate-specific** but not cancer-specific marker. Benign conditions such as **benign prostatic hyperplasia** and prostatitis can raise it. After a radical prostatectomy, PSA should become undetectable; any detectable level suggests residual or recurrent disease. Digital rectal examination findings alone are not diagnostic.",
@@ -75,6 +75,17 @@
    }
   },
   {
+   "tx": "The micrograph shows nests of pale **clear cells** with empty looking cytoplasm divided by a **delicate vasculature** of thin vessels. That lacy vascular network is typical of **clear cell carcinoma** of the kidney. The circular inset shows tumour pushing into the **renal vein**, a classic route of spread that raises stage and shapes the surgical plan.",
+   "say": "This slide shows nests of pale clear cells broken up by a fine network of small vessels, the classic look of clear cell kidney cancer. The inset shows tumour entering the renal vein, which is a well known path of spread for this tumour and an important factor in staging and surgery.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/sgm-gu-cancers-gen1.webp",
+    "alt": "Microscope slide shows nests of clear cells with delicate vessels and an inset of renal vein invasion.",
+    "caption": "Histology showing clear cells with fine vessels and vein invasion, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Management of small renal masses depends on size, age and comorbidity. Masses under 4 cm in frail elderly patients may be placed on **active surveillance**, while partial nephrectomy preserves function in T1a disease. Radical nephrectomy removes the kidney, perirenal fat, adrenal and regional nodes. Open radical nephrectomy remains the standard for locally advanced T3 and T4 tumours. Adjuvant sunitinib has shown no survival benefit.",
    "say": "Management of small renal masses depends on size, age and comorbidity. Masses under four centimetres in frail elderly patients may be placed on active surveillance, while partial nephrectomy preserves function in T1a disease. Radical nephrectomy removes the kidney, perirenal fat, adrenal and regional nodes. Open radical nephrectomy remains the standard for locally advanced T3 and T4 tumours. Adjuvant sunitinib has shown no survival benefit.",
    "vis": {
@@ -112,6 +123,47 @@
     "alt": "Diagram illustrating intravesical BCG instillation into the bladder via a catheter for non-muscle invasive bladder cancer.",
     "caption": "Intravesical BCG instillation for high-risk non-muscle invasive bladder cancer",
     "ar": 1.8349
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Genitourinary oncology questions test PSA screening interpretation, renal cell carcinoma staging, non-muscle invasive bladder cancer management, and testicular tumor markers. Clear cell renal carcinoma originates from proximal tubular epithelium. Elevated alpha-fetoprotein confirms non-seminomatous testicular germ cell tumor, never pure seminoma.",
+   "say": "High-yield for the exam: Genitourinary oncology questions test PSA screening interpretation, renal cell carcinoma staging, non-muscle invasive bladder cancer management, and testicular tumor markers. Clear cell renal carcinoma originates from proximal tubular epithelium. Elevated alpha-fetoprotein confirms non-seminomatous testicular germ cell tumor, never pure seminoma.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "PSA interpretation",
+      "Prostate specific not cancer specific; age and velocity matter"
+     ],
+     [
+      "Gleason scoring",
+      "Grade groups 1 to 5 based on glandular architectural patterns"
+     ],
+     [
+      "Renal cell histology",
+      "Clear cell is most common; proximal convoluted tubule origin"
+     ],
+     [
+      "VHL mutation",
+      "Chromosome 3p deletion drives clear cell renal carcinoma"
+     ],
+     [
+      "Bladder cancer",
+      "Urothelial carcinoma; muscle invasion into detrusor guides cystectomy"
+     ],
+     [
+      "BCG intravesical",
+      "Standard therapy for high-risk non-muscle invasive bladder cancer"
+     ],
+     [
+      "Testicular markers",
+      "AFP elevated in non-seminoma; normal in pure seminoma"
+     ]
+    ]
    }
   }
  ],

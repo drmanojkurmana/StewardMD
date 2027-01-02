@@ -3,7 +3,7 @@
  "module": "ent-pharynx-anatomy",
  "subject": "ent",
  "title": "Anatomy of the pharynx and oral cavity",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "The pharynx is a muscular tube behind the nose, mouth and larynx. It is divided into **nasopharynx**, **oropharynx** and **hypopharynx** (laryngopharynx). The nasopharynx lies above the soft palate and its cavity always stays open. Its lining is ciliated columnar epithelium, while the oropharynx and hypopharynx are lined by stratified squamous epithelium.",
@@ -64,6 +64,17 @@
    }
   },
   {
+   "tx": "The sagittal view places the ring of lymphoid tissue around the throat entrance so you can see each member in position. The **pharyngeal tonsil** sits high in the nasopharynx, the tubal tonsils near the tube opening, the **palatine tonsils** between the pillars, and the lingual tonsils at the tongue base. Together this **Waldeyer ring** guards the entry to the airway and food passage. Recall which nodes lie outside the ring when tested.",
+   "say": "This side view shows the ring of lymphoid tissue around the throat opening. The adenoid sits high at the back of the nose area, small tubal tonsils sit near the tube opening, the palatine tonsils sit at the side of the mouth part, and lingual tonsils sit at the tongue base. Together they guard the entrance, and nearby neck nodes outside the group do not belong to it.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/ent-pharynx-anatomy-gen1.webp",
+    "alt": "Sagittal head view labels the pharyngeal, tubal, palatine and lingual tonsils forming a ring around the throat.",
+    "caption": "Waldeyer ring with its four tonsil groups in position, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "The **fossa of Rosenmuller** lies behind the torus tubarius, the elevation around the pharyngeal opening of the Eustachian tube. This fossa is the commonest site of nasopharyngeal carcinoma. The **Passavant ridge** is formed when the upper palatopharyngeus fibres fuse with superior constrictor fibres; it rises on the posterior wall when the soft palate elevates.",
    "say": "The fossa of Rosenmuller lies behind the torus tubarius, the elevation around the pharyngeal opening of the Eustachian tube. This fossa is the commonest site of nasopharyngeal carcinoma. The Passavant ridge is formed when the upper palatopharyngeus fibres fuse with superior constrictor fibres, and it rises on the posterior wall when the soft palate elevates.",
    "vis": {
@@ -117,6 +128,51 @@
    "tx": "The **parapharyngeal space** is a pyramidal space lateral to the pharynx, also called the lateral pharyngeal space. It holds the carotid vessels, the jugular vein, the last four cranial nerves and the sympathetic chain. The **retropharyngeal space**, the space of Gillette, lies behind the pharynx and is the danger space of the neck. Its nodes include the node of Rouviere at the atlas level.",
    "say": "The parapharyngeal space is a pyramidal space lateral to the pharynx, also called the lateral pharyngeal space. It holds the carotid vessels, the jugular vein, the last four cranial nerves and the sympathetic chain. The retropharyngeal space, the space of Gillette, lies behind the pharynx and is the danger space of the neck. Its nodes include the node of Rouviere at the atlas level.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Waldeyer ring includes pharyngeal, tubal, palatine and lingual tonsils but excludes submandibular nodes. Fossa of Rosenmuller is the commonest site of nasopharyngeal carcinoma. Killian dehiscence between thyropharyngeus and cricopharyngeus is the commonest site of pharyngeal pouch. Retropharyngeal space of Gillette contains the node of Rouviere.",
+   "say": "Waldeyer ring includes pharyngeal, tubal, palatine and lingual tonsils but excludes submandibular nodes. Fossa of Rosenmuller is the commonest site of nasopharyngeal carcinoma. Killian dehiscence between thyropharyngeus and cricopharyngeus is the commonest site of pharyngeal pouch. Retropharyngeal space of Gillette contains the node of Rouviere.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Waldeyer ring members",
+      "Pharyngeal, tubal, palatine and lingual tonsils"
+     ],
+     [
+      "Excluded from ring",
+      "Submandibular nodes not part of Waldeyer ring"
+     ],
+     [
+      "Nasopharynx lining",
+      "Ciliated columnar epithelium above soft palate"
+     ],
+     [
+      "Commonest NPC site",
+      "Fossa of Rosenmuller behind torus tubarius"
+     ],
+     [
+      "Killian dehiscence gap",
+      "Between thyropharyngeus and cricopharyngeus fibres"
+     ],
+     [
+      "Pharyngeal pouch site",
+      "Herniation through Killian dehiscence weak triangle"
+     ],
+     [
+      "Retropharyngeal node name",
+      "Node of Rouviere at atlas level"
+     ],
+     [
+      "Passavant ridge formed",
+      "Palatopharyngeus fused with superior constrictor fibres"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [

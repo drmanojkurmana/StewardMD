@@ -1,6 +1,7 @@
 {
   "id": "chronic_mountain_sickness",
   "name": "Chronic mountain sickness",
+  "hyTerms": ["long-term high-altitude residents","accentuated hypoxaemia","excessive erythropoietin-mediated red-cell production","severe polycythaemia","blood viscosity","hypoxic pulmonary vasoconstriction","vascular remodelling","pulmonary hypertension","right heart failure","excessive erythrocytosis","severe hypoxaemia","cor pulmonale","Descent to lower altitude","phlebotomy","respiratory stimulants","sleep apnoea","Full blood count","arterial blood gas","Echocardiography","Polycythaemia vera","Isovolaemic venesection","acetazolamide","Supplemental oxygen"],
   "aliases": [
     "Monge disease",
     "chronic high-altitude polycythaemia"
@@ -102,6 +103,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of chronic mountain sickness."
+    },
+    {
+      "id": "chronic_mountain_sickness-high-altitude-cerebral-oedema-hace-chronic-mountain-sickness-total-management-wms-2024-ismm",
+      "title": "High-Altitude Cerebral Oedema (HACE) & Chronic Mountain Sickness Total Management (WMS 2024 / ISMM)",
+      "page": "/kb/pathways/high-altitude-cerebral-oedema-hace-chronic-mountain-sickness-total-management-wms-2024-ismm.html"
     }
   ],
   "tables": [
@@ -149,11 +155,6 @@
       "id": "c1",
       "label": "High-altitude medicine references",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 108-2",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -552,6 +553,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "chronic-mountain-sickness-fig1",
+      "type": "image",
+      "title": "Blood Smear: Chronic Mountain Sickness",
+      "src": "v1/kb/media/chronic-mountain-sickness-fig1.webp",
+      "alt": "Microscopic image of a peripheral blood smear from a patient with chronic mountain sickness, revealing a dense field of red blood cells characteristic of severe polycythemia and high hematocrit.",
+      "caption": "Peripheral blood smear showing marked erythrocytosis, a hallmark of chronic mountain sickness. Illustration: StewardMD original.",
+      "ar": 1.8349
     }
   ]
 }

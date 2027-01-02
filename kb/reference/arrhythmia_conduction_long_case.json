@@ -1,6 +1,7 @@
 {
   "id": "arrhythmia_conduction_long_case",
   "name": "Arrhythmia Conduction Long Case",
+  "hyTerms": ["Irregularly irregular AF","CHA2DS2 HAS-BLED DOAC","Adenosine 6 vagal first","PR Wenkebach Mobitz pace","ECG with Holter echo TFT","CHA2DS2 HAS-BLED with echo LA","Lyme with drugs electrolytes magnesium","AF versus flutter versus SVT","Wenkebach versus Mobitz II","vasovagal by prodrome and injury","cannon frogging","blocks lengthen dropping dissociating"],
   "aliases": [
     "Palpitation regular irregular sudden",
     "AF stroke CHA2DS2 anticoagulate",
@@ -34,6 +35,32 @@
       "ECG with Holter echo TFT",
       "CHA2DS2 HAS-BLED with echo LA",
       "Lyme with drugs electrolytes magnesium"
+    ],
+    "management": [
+      "AF: follow AF-CARE: treat comorbidities, avoid stroke, reduce symptoms, evaluate dynamically (2024 ESC AF guideline)",
+      "Anticoagulate by CHA2DS2-VA score 2 or more (consider at 1), preferring a DOAC over warfarin except in mechanical valves or moderate to severe mitral stenosis",
+      "Early rhythm control within a year of diagnosis, with catheter ablation first line in paroxysmal AF and in heart failure with reduced EF",
+      "Rate control with beta-blocker, diltiazem or digoxin, targeting rest rate below 110 initially",
+      "SVT: vagal manoeuvres then adenosine 6, 12, 18 mg; ablation for recurrence",
+      "Unstable tachycardia: synchronised DC cardioversion",
+      "Mobitz II, complete heart block or symptomatic bradycardia: atropine, then pacing; conduction system pacing is an option",
+      "Check electrolytes, thyroid and drugs that prolong QT"
+    ],
+    "references": [
+      "2024 ESC Guidelines for the management of atrial fibrillation",
+      "2023 ACC/AHA/ACCP/HRS Guideline for the Diagnosis and Management of Atrial Fibrillation",
+      "2021 ESC Guidelines on cardiac pacing"
     ]
-  }
+  },
+  "figures": [
+    {
+      "id": "arrhythmia-conduction-long-case-fig1",
+      "type": "image",
+      "title": "Cardiac Conduction System and Reentry",
+      "src": "v1/kb/media/arrhythmia-conduction-long-case-fig1.webp",
+      "alt": "Cutaway illustration of the heart displaying the sinoatrial node, atrioventricular node, bundle branches, Purkinje fibers, and an active ventricular reentry loop.",
+      "caption": "Cardiac cross section illustrating the conduction system pathways and a ventricular reentry circuit. Illustration: StewardMD original.",
+      "ar": 1.3333
+    }
+  ]
 }

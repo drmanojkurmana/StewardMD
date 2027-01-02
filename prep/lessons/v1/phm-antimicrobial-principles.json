@@ -3,7 +3,7 @@
  "module": "phm-antimicrobial-principles",
  "subject": "pharmacology",
  "title": "General principles of antimicrobial therapy",
- "minutes": 5,
+ "minutes": 6,
  "steps": [
   {
    "tx": "Combining drugs can be synergistic or antagonistic. Combining a **bactericidal** drug with a **bacteriostatic** drug is usually antagonistic, because cidal agents work best on rapidly dividing organisms and static agents slow that division. For example, ampicillin with chloramphenicol is a poor pairing. Useful synergy is seen with combinations such as trimethoprim with sulfamethoxazole, and rifampicin with doxycycline in brucellosis. Combination therapy is also used to prevent resistance emerging during treatment of tuberculosis.",
@@ -50,6 +50,17 @@
    }
   },
   {
+   "tx": "This render shows **enzyme inactivation**, a major resistance route in this lesson. The blue **beta lactamase** snaps open the beta lactam ring of intact penicillin, leaving inactive penicilloic acid that cannot hit its target. Below, the mesh of the cell wall and its **penicillin binding proteins** remind you that altered targets and blocked entry are the other escape routes.",
+   "say": "This image shows a blue beta lactamase enzyme breaking the beta lactam ring of penicillin, which leaves an inactive product. Once the ring is open, the drug cannot block the penicillin binding proteins that build the cell wall. Remember that bacteria also resist drugs by changing the target, reducing entry through porins, or pumping the drug out.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/phm-antimicrobial-principles-gen1.webp",
+    "alt": "The render shows a blue beta lactamase enzyme cleaving intact penicillin above the peptidoglycan cell wall.",
+    "caption": "Render of beta lactamase cleaving penicillin above the bacterial wall, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "**Chemoprophylaxis** prevents infection in exposed contacts. Rifampicin is the drug of choice for meningococcal meningitis contacts. In AIDS patients with Mycobacterium avium complex, once-weekly azithromycin can give prophylaxis against bacteraemia, replacing daily clarithromycin. Prophylaxis for surgical site infection should be given so that tissue levels are high at incision, ideally within 30 to 60 minutes before incision. The **Jarisch-Herxheimer reaction** follows penicillin in syphilis, with fever, myalgia and lesion flare lasting 12 to 72 hours; it is managed with aspirin and sedation and does not need the drug stopped.",
    "say": "Chemoprophylaxis prevents infection in exposed contacts. Rifampicin is the drug of choice for meningococcal meningitis contacts. In AIDS patients with Mycobacterium avium complex, once-weekly azithromycin can give prophylaxis against bacteraemia, replacing daily clarithromycin. Surgical prophylaxis should give high tissue levels at incision, ideally within 30 to 60 minutes before incision. The Jarisch-Herxheimer reaction follows penicillin in syphilis, with fever, myalgia and lesion flare lasting 12 to 72 hours. It is managed with aspirin and sedation and does not need the drug stopped.",
    "vis": null
@@ -63,6 +74,51 @@
     "alt": "Diagram showing broad-spectrum antibiotics disrupting normal flora, leading to opportunistic pathogen overgrowth and superinfection.",
     "caption": "Antibiotics disrupt normal flora, causing superinfection",
     "ar": 1.8349
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: A bactericidal drug plus a bacteriostatic drug is usually antagonistic, as with ampicillin and chloramphenicol. Useful synergy includes trimethoprim with sulfamethoxazole. Resistance routes are enzyme inactivation, an altered target or porin, and efflux. Extended spectrum beta lactamase producers spare carbapenems. Rifampicin is prophylaxis for meningococcal contacts. Give surgical prophylaxis so tissue levels are high within 30 to 60 minutes before incision. The Jarisch-Herxheimer reaction after penicillin in syphilis lasts 12 to 72 hours and does not require stopping the drug. Broad therapy can cause superinfection.",
+   "say": "High-yield for the exam: A bactericidal drug plus a bacteriostatic drug is usually antagonistic, as with ampicillin and chloramphenicol. Useful synergy includes trimethoprim with sulfamethoxazole. Resistance routes are enzyme inactivation, an altered target or porin, and efflux. Extended spectrum beta lactamase producers spare carbapenems. Rifampicin is prophylaxis for meningococcal contacts. Give surgical prophylaxis so tissue levels are high within 30 to 60 minutes before incision. The Jarisch-Herxheimer reaction after penicillin in syphilis lasts 12 to 72 hours and does not require stopping the drug. Broad therapy can cause superinfection.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Cidal plus static",
+      "Usually antagonistic pairing"
+     ],
+     [
+      "Poor example",
+      "Ampicillin with chloramphenicol"
+     ],
+     [
+      "Useful synergy",
+      "Trimethoprim with sulfamethoxazole"
+     ],
+     [
+      "Resistance routes",
+      "Enzyme, target or porin, efflux"
+     ],
+     [
+      "ESBL gap",
+      "Spares carbapenems, hits many cephalosporins"
+     ],
+     [
+      "Meningococcus contacts",
+      "Rifampicin is the drug of choice"
+     ],
+     [
+      "Surgical timing",
+      "High levels 30 to 60 minutes prior"
+     ],
+     [
+      "Jarisch-Herxheimer",
+      "Fever after penicillin, do not stop"
+     ]
+    ]
    }
   }
  ],

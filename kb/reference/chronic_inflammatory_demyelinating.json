@@ -1,6 +1,7 @@
 {
   "id": "chronic_inflammatory_demyelinating",
   "name": "Chronic inflammatory demyelinating polyradiculoneuropathy",
+  "hyTerms": ["onion-bulb formation","endoneurial vessels","neurofascin","contactin","proximal and distal weakness","reduced or absent reflexes","conduction block","temporal dispersion","prolonged distal latencies","albuminocytological dissociation","corticosteroids","intravenous immunoglobulin","plasma exchange","multifocal (Lewis-Sumner)","monoclonal gammopathy","Guillain-Barre syndrome","at least two months","Charcot-Marie-Tooth disease","anti-MAG","POEMS syndrome","Nodal/paranodal antibody testing","neurofascin-155","contactin-1","CASPR1","MRI of nerve roots and plexus","Nerve conduction studies","cerebrospinal fluid protein","rituximab","subcutaneous administration","secondary axonal loss"],
   "aliases": [
     "CIDP",
     "Chronic inflammatory demyelinating polyradiculoneuropathy (CIDP)",
@@ -59,12 +60,13 @@
     ],
     "references": [
       "Harrison's Principles of Internal Medicine, 22e",
-      "Bradley's Neurology in Clinical Practice"
+      "Bradley's Neurology in Clinical Practice",
+      "FDA approval of efgartigimod alfa and hyaluronidase for CIDP, Jun 2024"
     ],
     "crossLinks": [],
     "management": [
       "First-line immunotherapy with corticosteroids, intravenous immunoglobulin or plasma exchange",
-      "Maintenance immunoglobulin, including subcutaneous administration, or steroid-sparing immunosuppressants for relapsing or chronic disease",
+      "Maintenance immunoglobulin, including subcutaneous administration, the weekly subcutaneous FcRn blocker efgartigimod (approved for adults in 2024), or steroid-sparing immunosuppressants for relapsing or chronic disease",
       "Treatment tailored for nodal and paranodal antibody-associated disease with rituximab, since these cases respond poorly to immunoglobulin",
       "Physiotherapy, occupational therapy and orthoses to maintain function and manage residual deficits",
       "Monitoring of response and disability with serial nerve conduction studies to detect relapse and secondary axonal loss",
@@ -156,16 +158,6 @@
       "id": "c1",
       "label": "Harrison's Principles of Internal Medicine / Bradley's Neurology in Clinical Practice",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 189-13",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 384-3",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -289,7 +281,7 @@
           "parameter": "Maintenance therapy",
           "cells": [
             {
-              "text": "Maintenance immunoglobulin, including subcutaneous, or steroid-sparing immunosuppressants"
+              "text": "Maintenance immunoglobulin, including subcutaneous, efgartigimod, or steroid-sparing immunosuppressants"
             },
             {
               "text": "Relapsing or chronic disease"
@@ -591,7 +583,7 @@
           "cite": "c3"
         }
       ],
-      "footnote": "CB in the source means conduction block."
+      "footnote": "CB in the reference means conduction block."
     }
   ],
   "flowcharts": [
@@ -724,6 +716,26 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "chronic-inflammatory-demyelinating-fig1",
+      "type": "image",
+      "title": "Demyelination in CIDP",
+      "src": "v1/kb/media/chronic-inflammatory-demyelinating-fig1.webp",
+      "alt": "Diagram comparing normal myelinated nerve to demyelinated nerve, showing conduction block, slowed conduction, and temporal dispersion in CIDP.",
+      "caption": "Demyelination causes conduction block, slowing, and temporal dispersion in CIDP. Illustration: StewardMD original.",
+      "ar": 1.8349
+    },
+    {
+      "id": "chronic-inflammatory-demyelinating-fig2",
+      "type": "image",
+      "title": "CIDP Lumbosacral Spine MRI",
+      "src": "v1/kb/media/chronic-inflammatory-demyelinating-fig2.webp",
+      "alt": "Sagittal and axial lumbosacral MRI showing smooth hypertrophy and enhancement of cauda equina roots in thecal sac.",
+      "caption": "Sagittal and axial MRI showing thickened enhancing cauda equina nerve roots. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

@@ -1,6 +1,7 @@
 {
   "id": "posterior_uveitis",
   "name": "Posterior uveitis",
+  "hyTerms": ["choroid and overlying retina","outer blood-retinal barrier","chorioretinal scarring","neovascularisation","painless blurred vision","floaters","vitritis","chorioretinal lesions","vascular sheathing","Vitreous haze grading","Toxoplasma retinochoroiditis","old pigmented scar","white-dot syndromes","sympathetic ophthalmia","cystoid macular oedema","retinal detachment","choroidal neovascular membranes","optic nerve involvement","intraocular lymphoma","masquerade lymphoma","Optical coherence tomography","Fundus fluorescein and indocyanine green angiography","pyrimethamine with sulfadiazine","co-trimoxazole","valganciclovir or aciclovir","steroid-sparing immunosuppression","methotrexate","mycophenolate","azathioprine","biologic anti-TNF agent","latent tuberculosis","Behcet disease"],
   "aliases": [
     "choroiditis",
     "chorioretinitis",
@@ -56,13 +57,14 @@
     ],
     "references": [
       "Parsons' Diseases of the Eye",
-      "Kanski's Clinical Ophthalmology"
+      "Kanski's Clinical Ophthalmology",
+      "Jaffe GJ et al. Adalimumab in patients with active noninfectious uveitis (VISUAL I). N Engl J Med 2016;375:932-943; FDA approval of adalimumab for non-infectious intermediate, posterior and panuveitis, 2016"
     ],
     "crossLinks": [],
     "management": [
       "Establish whether the cause is infective or immune-mediated first, since immunosuppression can worsen an untreated infection",
       "Treat infective causes with targeted antimicrobials: anti-toxoplasma therapy such as pyrimethamine with sulfadiazine or co-trimoxazole for toxoplasma retinochoroiditis, antivirals such as valganciclovir or aciclovir for viral retinitis, and appropriate antibiotics for syphilitic or tuberculous disease",
-      "Treat non-infective immune-mediated disease with systemic corticosteroids, adding steroid-sparing immunosuppression such as methotrexate, mycophenolate or azathioprine, or a biologic anti-TNF agent for sarcoidosis or Behcet disease",
+      "Treat non-infective immune-mediated disease with systemic corticosteroids, adding steroid-sparing immunosuppression such as methotrexate, mycophenolate or azathioprine, or a biologic anti-TNF agent for sarcoidosis or Behcet disease, with adalimumab the licensed anti-TNF agent for non-infectious posterior uveitis (VISUAL trials)",
       "Use local corticosteroid therapy by periocular or intravitreal route as an adjunct, only after infection is excluded or covered",
       "Detect and treat macular oedema and inflammatory complications, monitoring activity with vitreous haze grading and optical coherence tomography",
       "Screen for and cover latent tuberculosis and syphilis before initiating immunosuppression",
@@ -107,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of posterior uveitis."
+    },
+    {
+      "id": "posterior_uveitis-posterior-uveitis-pars-planitis-total-management-aao-sun-cots-aios",
+      "title": "Posterior Uveitis & Pars Planitis Total Management (AAO / SUN / COTS / AIOS)",
+      "page": "/kb/pathways/posterior-uveitis-pars-planitis-total-management-aao-sun-cots-aios.html"
     }
   ],
   "tables": [
@@ -503,6 +510,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "posterior-uveitis-fig1",
+      "type": "image",
+      "title": "Posterior Uveitis Fundoscopic Findings",
+      "src": "v1/kb/media/posterior-uveitis-fig1.webp",
+      "alt": "Fundoscopic illustration of posterior uveitis displaying optic disc, retinal vessels, active creamy retinochoroiditis, pigmented scar, and vitreous haze.",
+      "caption": "Fundus diagram demonstrating active retinochoroiditis lesion, adjacent pigmented scar, and vitreous haze. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

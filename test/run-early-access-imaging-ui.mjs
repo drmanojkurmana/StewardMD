@@ -92,7 +92,8 @@ try {
     if (tier === "pro") ok(h.pro === true, "[pro] isProSync() true (Pro verdict seeded)");
     const acts = await tileActs();
     ok(MODS.every((m) => acts.indexOf(m.act) < 0), `[${label}] no imaging tile on Home (${MODS.map((m) => m.act).filter((a) => acts.indexOf(a) >= 0).join(",") || "none"})`);
-    ok(acts.indexOf("kxlearn") >= 0, `[${label}] Learn ECG tile IS on Home`);
+    ok(acts.indexOf("kardia") < 0 && acts.filter((a) => a === "kxlearn" || a === "kardiox").length === 1, `[${label}] exactly one KardiQ X tile on Home, no separate Kardia tile`);
+    ok(acts.indexOf("kxlearn") >= 0, `[${label}] KardiQ X Learn tile IS on Home`);
     for (const m of MODS) {
       await closeAll();
       // Straight to the gate the tile would use; SknX gates inside its own open().
@@ -127,6 +128,7 @@ try {
     ok(h.txEnt !== "free" && h.sxEnt !== "free", `[${tier}] entitlements read paid: thorex=${h.txEnt} sknx=${h.sxEnt}`);
     const acts = await tileActs();
     ok(MODS.every((m) => acts.indexOf(m.act) >= 0), `[${tier}] all four imaging tiles on Home`);
+    ok(acts.indexOf("kardia") < 0 && acts.filter((a) => a === "kxlearn" || a === "kardiox").length === 1, `[${tier}] exactly one KardiQ X tile on Home, no separate Kardia tile`);
     const beta = await J(`var out = {}; ${JSON.stringify(MODS.map((m) => m.act))}.forEach(function(a){ var b = document.querySelector('#rnavToolsGrid .rnav-tile[data-act="' + a + '"]'); out[a] = b ? !!b.querySelector(".rnav-tile-beta") : null; }); return JSON.stringify(out);`);
     ok(MODS.every((m) => beta[m.act] === true), `[${tier}] every rendered imaging tile carries the BETA chip ${JSON.stringify(beta)}`);
     for (const m of MODS) {
@@ -198,15 +200,25 @@ try {
     await until(`return document.fonts ? document.fonts.status === "loaded" : true;`, 40, 150);
     const icw = await J(`var i = document.querySelector('#rnavToolsGrid .rnav-tile[data-act="kxlearn"] .rds-icon'), c = document.querySelector('#rnavToolsGrid .rnav-tile[data-act="clinix"] .rds-icon, #rnavToolsGrid .rnav-tile[data-act="dictate"] .rds-icon');
       return JSON.stringify({ w: i ? i.getBoundingClientRect().width : -1, ref: c ? c.getBoundingClientRect().width : -1, tt: (document.querySelector('#rnavToolsGrid .rnav-tile[data-act="kxlearn"] .rnav-tile-tt')||{}).textContent });`);
-    ok(icw.tt === "Learn ECG" && icw.w > 0 && icw.w < 48, `[learn] Learn ECG tile icon renders as a glyph (width ${icw.w}px, reference ${icw.ref}px)`);
+    ok(icw.tt === "KardiQ X" && icw.w > 0 && icw.w < 48, `[learn] KardiQ X tile icon renders as a glyph (width ${icw.w}px, reference ${icw.ref}px)`);
     const via = await tapTile("kxlearn");
-    ok(via.via === "tile", `[learn] Learn ECG tile tapped on the rendered Home grid`);
+    ok(via.via === "tile", `[learn] KardiQ X tile tapped on the rendered Home grid`);
     const opened = await until(`return !!document.querySelector("#kardioxRoot.kx-open") && !!document.querySelector("#kxScroll .kx-lib-title");`, 80, 150);
-    ok(opened, `[learn] Learn ECG opens with smd_kardiox off and no code`);
+    ok(opened, `[learn] KardiQ X Learn opens with smd_kardiox off and no code`);
     const rows = await until(`return document.querySelectorAll('#kxScroll [data-act="kxnav:lesson"]').length > 50;`, 120, 250);
     const lib = await J(`return JSON.stringify({ title: (document.querySelector("#kxScroll .kx-lib-title")||{}).textContent, rows: document.querySelectorAll('#kxScroll [data-act="kxnav:lesson"]').length, cta: !!document.querySelector('#kardioxRoot [data-act="kardiox-add"]'), notice: !!document.querySelector(".smd-beta-ov"), gate: !!document.querySelector("#xaGate.on"), learnOnly: SMD_KARDIOX_ROUTER.isLearnOnly() });`);
-    ok(rows && lib.title === "Learn ECG" && lib.rows > 50, `[learn] atlas library rendered (${lib.rows} lessons listed)`);
+    ok(rows && lib.title === "KardiQ X Learn" && lib.rows > 50, `[learn] atlas library rendered (${lib.rows} lessons listed)`);
     ok(!lib.cta && !lib.gate && lib.learnOnly, `[learn] learn-only: no Analyze CTA, no access gate`);
+    const krdTabsPresent = await J(`return JSON.stringify(["learn","cases","echo","angio","practice","calc"].map(function(t){ return !!document.querySelector('#kxScroll [data-act="kx-kardia"][data-tab="' + t + '"]'); }));`);
+    ok(Array.isArray(krdTabsPresent) && krdTabsPresent.every(Boolean), `[learn] KardiQ X Learn renders all 6 Kardia entries (lessons, cases, ProbeLab, AngioLAB, MCQs, calculators)`);
+    await ev(`document.querySelector('#kxScroll [data-act="kx-kardia"][data-tab="practice"]').click(); return 1;`);
+    const krdOpened = await until(`return !!(window.KARDIA && KARDIA.isOpen && KARDIA.isOpen() && document.querySelector('#smdKardia [data-act="kbank"]'));`, 80, 200);
+    const krdState = await J(`return JSON.stringify({ krdOpen: !!(window.KARDIA && KARDIA.isOpen()), kxOpen: !!document.querySelector("#kardioxRoot.kx-open"), hasMcq: !!document.querySelector('#smdKardia [data-act="kbank"]') });`);
+    ok(krdOpened && krdState.krdOpen && !krdState.kxOpen && krdState.hasMcq, `[learn] tapping MCQs & drills inside KardiQ X Learn opens Kardia Practice/MCQ bank`);
+    await ev(`KARDIA.close(); return 1;`);
+    await sleep(250);
+    const restoredKx = await ev(`return !!document.querySelector("#kardioxRoot.kx-open");`);
+    ok(restoredKx, `[learn] closing Kardia returns to KardiQ X Learn`);
     await ev(`document.querySelector('#kxScroll [data-act="kxnav:lesson"]').click(); return 1;`);
     const lesson = await until(`return SMD_KARDIOX_ROUTER.isLearnOnly() && !document.querySelector("#kxScroll .kx-lib-title") && (document.getElementById("kxScroll").textContent || "").length > 200;`, 40, 150);
     ok(lesson, `[learn] a lesson opens`);
@@ -227,6 +239,16 @@ try {
     const rp = await J(`return JSON.stringify({ same: document.getElementById("kxScroll").innerHTML === ${JSON.stringify(before)}, gate: !!document.querySelector("#xaGate.on") });`);
     ok(rp.same && rp.gate, `[learn] runPipeline (ECG AI) refused in learn-only mode`);
     ok(!(await ev(`return !!document.querySelector("#kardioxRoot .kx-cta");`)), `[learn] AI landing never rendered`);
+    await closeAll();
+    // Old bare Kardia entry point redirects into KardiQ X; stewardmd://kardia/<kind>/<id> deep links keep working.
+    await ev(`SMD_openRoute("kardia"); return 1;`);
+    const redir = await until(`return !!document.querySelector("#kardioxRoot.kx-open");`, 40, 150);
+    ok(redir, `[learn] SMD_openRoute("kardia") redirects into KardiQ X`);
+    await closeAll();
+    await ev(`SMD_openRoute("kardia", { deep: { kind: "calc", id: "lv-ef" } }); return 1;`);
+    const deepOk = await until(`return !!(window.KARDIA && KARDIA.isOpen() && window.KARDIA_CALC && KARDIA_CALC._state && KARDIA_CALC._state.cur === "lv-ef");`, 60, 150);
+    ok(deepOk, `[learn] stewardmd://kardia/calc/lv-ef deep link still lands on LV EF calculator`);
+    await ev(`try{KARDIA.close()}catch(e){} return 1;`);
     await closeAll();
 
     // Kill switch: localStorage smd_kardiox_learn=0 hides the tile and makes openLearn() a no-op.

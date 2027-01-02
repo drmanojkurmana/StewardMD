@@ -23,7 +23,7 @@ const MODULES = [
 test("every module's RESULT disclaimer says beta and in active development", () => {
   MODULES.forEach((m) => {
     const src = read(m.file);
-    assert.match(src, /Beta, in active development\./i, m.name + " result label missing");
+    assert.match(src, /Not yet clinically validated\./i, m.name + " result label missing");
     assert.match(src, /may not perform to the mark/i, m.name + " performance caveat missing");
   });
 });
@@ -33,7 +33,7 @@ test("the result label is not wrapped in an entitlement / access-code condition"
   MODULES.forEach((m) => {
     const src = read(m.file);
     src.split("\n").forEach((line, i) => {
-      if (!/Beta, in active development/i.test(line)) return;
+      if (!/Not yet clinically validated/i.test(line)) return;
       assert.ok(!/SMD_XACCESS|xaToken|isActiveCached|tierFor\(|v2beta|physicianpro/.test(line),
         m.name + ":" + (i + 1) + " beta label is gated by entitlement: " + line.trim());
     });
@@ -61,7 +61,7 @@ test("the notice script is loaded by index.html after the four modules", () => {
   const at = html.indexOf("experimental-beta-notice.js");
   assert.ok(at > 0, "experimental-beta-notice.js is not loaded by index.html");
   ["fundx.js", "thorex.js", "sknx.js", "kardiox-screens.js"].forEach((f) => {
-    const m = html.indexOf('src="/' + f);
+    const m = html.indexOf('"/' + f + "?v="); // a tag or a smd_lazy_boot block entry
     assert.ok(m > 0 && m < at, f + " must load before the beta notice");
   });
 });
@@ -80,13 +80,10 @@ test("the home tile carries a persistent BETA badge on every path", () => {
   assert.ok(!/SMD_XACCESS|tierSync|physicianpro/.test(chip), "BETA chip is entitlement-gated: " + chip);
 });
 
-test("Physician Pro paywall copy still says the imaging AI is in beta", () => {
+test("paywall TIER_BLURB does not sell or advertise unvalidated imaging AI", () => {
   const pw = read("pro-paywall.js");
-  // #1138 rebuilt the sheet, so several maps now carry a physicianpro: key (benefit, spend,
-  // per-day note, blurb). The beta status belongs to the FEATURE blurb - find that map, not the
-  // first physicianpro: line in the file.
-  const blurb = pw.slice(pw.indexOf("var TIER_BLURB"));
-  const line = blurb.split("\n").find((l) => l.trim().startsWith("physicianpro:"));
-  assert.ok(line, "physicianpro paywall blurb not found");
-  assert.match(line, /in beta/i, "paywall sells early access without saying beta: " + line.trim());
+  const start = pw.indexOf("var TIER_BLURB");
+  const blurb = pw.slice(start, pw.indexOf("};", start) + 2).replace(/\/\/.*$/gm, "");
+  assert.ok(start > 0 && blurb.length > 20, "TIER_BLURB block found");
+  assert.ok(!/ThoreX|KardiQ\s*X|SknX|FundX|imaging\s+AI/i.test(blurb), "paywall blurb must not advertise imaging AI: " + blurb);
 });

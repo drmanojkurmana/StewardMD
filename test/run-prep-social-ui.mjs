@@ -180,7 +180,7 @@ try {
   await ev(`PREP._host.rerender(); return 1;`);
   await click("#smdPrep [data-act=s-chyes][data-v=RIN42]");
   ok(await until(`var w=window.__ws[window.__ws.length-1]; return !!w && /room=RIN42/.test(w.url);`, 5000) && S.bodies["challenge/accept"].room === "RIN42", "accepting an incoming challenge opens room RIN42");
-  await ev(`var w=window.__ws[window.__ws.length-1]; w.emit({t:"match",opp:{name:"Meera Krishnan",rating:1240},n:7,secs:20,id:"b9"}); return 1;`);
+  await ev(`var w=window.__ws[window.__ws.length-1]; w.emit({t:"match",opp:{name:"Meera Krishnan",rating:1240},n:7,secs:50,id:"b9"}); return 1;`);
   ok(await until(`return /Matched/.test(document.querySelector("#smdPrep .pn-body").textContent) && /Meera Krishnan/.test(document.querySelector("#smdPrep .pn-body").textContent);`, 3000), "the friend battle matches like any battle");
   await ev(`var w=window.__ws[window.__ws.length-1]; w.emit({t:"end",result:"win",score:[64,51],rating:{before:1240,after:1256}}); return 1;`);
   ok(await until(`return /You won/.test(document.querySelector("#smdPrep .pn-body").textContent) && !document.querySelector("#smdPrep [data-act=a-again]");`, 3000), "friend battle end: no public Play again");

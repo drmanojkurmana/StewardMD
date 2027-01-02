@@ -164,8 +164,8 @@ export function validateKit(k, fileId, refs) {
     if (!isStr(s.org) || !isStr(s.title) || !Number.isInteger(s.year) || !/^https:\/\/\S+\.\S+/.test(s.url || "")) e.push(`${tag}.sources[${i}]: org, title, integer year and https url required`);
   });
   const r = k.review;
-  if (!r || ["ai_drafted", "reviewed", "approved"].indexOf(r.status) < 0 || !/^\d{4}-\d{2}-\d{2}$/.test(r.compiled || "")) e.push(`${tag}: review { status, compiled } required`);
-  else if (r.status !== "ai_drafted" && !isStr(r.reviewer)) e.push(`${tag}: a ${r.status} kit must name its reviewer`);
+  if (!r || ["ai_drafted", "pending_owner_review", "reviewed", "approved"].indexOf(r.status) < 0 || !/^\d{4}-\d{2}-\d{2}$/.test(r.compiled || "")) e.push(`${tag}: review { status, compiled } required`);
+  else if (r.status !== "ai_drafted" && r.status !== "pending_owner_review" && !isStr(r.reviewer)) e.push(`${tag}: a ${r.status} kit must name its reviewer`);
   (function walk(v, path) {
     if (typeof v === "string") { e.push(...textErrors(`${tag}${path}`, v)); return; }
     if (Array.isArray(v)) { v.forEach((x, i) => walk(x, `${path}[${i}]`)); return; }
@@ -206,6 +206,105 @@ export function buildBundle(kits, data) {
   return { schema: 1, version: hash, groups, kits, data };
 }
 
+export function renderLaDosesJs(table) {
+  if (!table || !Array.isArray(table.drugs)) throw new Error("data-la-doses.json missing drugs[]");
+  const json = JSON.stringify(table, null, 2);
+  const ver = createHash("sha256").update(json).digest("hex").slice(0, 12);
+  return [
+    "/* Generated from kb/specialty-kits/src/data-la-doses.json by scripts/build-specialty-kits.mjs. Do not edit by hand. */",
+    "(function (root, factory) {",
+    "  var api = factory();",
+    "  if (typeof module === \"object\" && module.exports) module.exports = api;",
+    "  root.SMD_LA_DOSES = api;",
+    "})(typeof window !== \"undefined\" ? window : (typeof globalThis !== \"undefined\" ? globalThis : this), function () {",
+    "  \"use strict\";",
+    "  var VERSION = " + JSON.stringify(ver) + ";",
+    "  var TABLE = " + json.replace(/\n/g, "\n  ") + ";",
+    "",
+    "  function findDrugIn(table, idOrLabel) {",
+    "    if (!table || !table.drugs || idOrLabel == null) return null;",
+    "    var q = String(idOrLabel).toLowerCase(), i, d;",
+    "    for (i = 0; i < table.drugs.length; i++) {",
+    "      d = table.drugs[i];",
+    "      if (String(d.id || \"\").toLowerCase() === q || String(d.label || \"\").toLowerCase() === q) return d;",
+    "    }",
+    "    return null;",
+    "  }",
+    "",
+    "  function round1(x) { return Math.round(x * 10) / 10; }",
+    "",
+    "  function sourceTextFor(table, drug, prep) {",
+    "    var src = table && table.source && table.source[0];",
+    "    var fallback = src ? (src.org ? src.org + (src.year ? \" (\" + src.year + \")\" : \"\") : (src.title || \"\")) : \"\";",
+    "    return (prep && prep.ref) || (drug && drug.ref) || fallback;",
+    "  }",
+    "",
+    "  function calcForTable(table, opts) {",
+    "    if (!table || !opts) return null;",
+    "    var drug = findDrugIn(table, opts.drug || opts.drugId || opts.id || opts.label);",
+    "    var wRaw = opts.weightKg != null ? opts.weightKg : opts.weight;",
+    "    if (wRaw === \"\" || wRaw == null) return null;",
+    "    var w0 = Number(wRaw);",
+    "    if (!drug || !isFinite(w0) || w0 <= 0) return null;",
+    "    var wantAdr = opts.withAdrenaline === true || opts.prep === \"withAdrenaline\" || opts.prep === \"adr\" || opts.prep === \"With adrenaline\";",
+    "    var withA = !!wantAdr && !!drug.withAdrenaline;",
+    "    var p = withA ? drug.withAdrenaline : drug.plain;",
+    "    if (!p) return null;",
+    "    var rule = table.weightRule || {};",
+    "    var capKg = rule.weightCapKg != null ? Number(rule.weightCapKg) : null;",
+    "    var w = (capKg != null && capKg > 0 && w0 > capKg) ? capKg : w0;",
+    "    var wCapped = capKg != null && capKg > 0 && w0 > capKg;",
+    "    var byWt = p.mgPerKg != null ? p.mgPerKg * w : null;",
+    "    var rawMg = byWt == null ? p.maxMg : (p.maxMg != null ? Math.min(byWt, p.maxMg) : byWt);",
+    "    if (rawMg == null) return null;",
+    "    var mg = round1(rawMg);",
+    "    var capped = byWt != null && p.maxMg != null && byWt > p.maxMg;",
+    "    var pct = null;",
+    "    if (opts.strengthPct != null && String(opts.strengthPct).replace(/%/g, \"\").trim() !== \"\") {",
+    "      var nPct = Number(String(opts.strengthPct).replace(/%/g, \"\").trim());",
+    "      if (isFinite(nPct) && nPct > 0) pct = nPct;",
+    "    } else if (opts.mgPerMl != null && opts.mgPerMl !== \"\") {",
+    "      var nConc = Number(opts.mgPerMl);",
+    "      if (isFinite(nConc) && nConc > 0) pct = nConc / 10;",
+    "    }",
+    "    if (pct != null && opts.strictStrength && (drug.strengths || []).indexOf(pct) < 0) pct = null;",
+    "    var mgPerMl = opts.mgPerMl != null && isFinite(Number(opts.mgPerMl)) && Number(opts.mgPerMl) > 0",
+    "      ? Number(opts.mgPerMl)",
+    "      : (pct != null ? pct * 10 : null);",
+    "    var ml = mgPerMl ? round1(mg / mgPerMl) : null;",
+    "    return {",
+    "      drug: drug,",
+    "      withA: withA,",
+    "      prepKey: withA ? \"withAdrenaline\" : \"plain\",",
+    "      p: p,",
+    "      w: w,",
+    "      w0: w0,",
+    "      wCapped: wCapped,",
+    "      weightCapKg: capKg,",
+    "      mg: mg,",
+    "      capped: capped,",
+    "      pct: pct,",
+    "      mgPerMl: mgPerMl,",
+    "      ml: ml,",
+    "      source: sourceTextFor(table, drug, p)",
+    "    };",
+    "  }",
+    "",
+    "  return {",
+    "    version: VERSION,",
+    "    table: TABLE,",
+    "    weightRule: TABLE.weightRule,",
+    "    drugs: TABLE.drugs,",
+    "    findDrug: function (idOrLabel) { return findDrugIn(TABLE, idOrLabel); },",
+    "    sourceText: function (drug, prep) { return sourceTextFor(TABLE, drug, prep); },",
+    "    calc: function (opts) { return calcForTable(TABLE, opts); },",
+    "    calcForTable: calcForTable",
+    "  };",
+    "});",
+    ""
+  ].join("\n");
+}
+
 function main() {
   const check = process.argv.includes("--check"), validateOnly = process.argv.includes("--validate");
   if (validateOnly) {
@@ -229,14 +328,20 @@ function main() {
   const bundle = buildBundle(kits, data);
   const text = JSON.stringify(bundle) + "\n";
   const cur = existsSync(OUT) ? readFileSync(OUT, "utf8") : "";
-  const drift = syncVersions(bundle.version, { write: !check });
+  const laOut = join(dirname(HTML_FILE), "la-doses.js");
+  const laText = renderLaDosesJs(data["la-doses"]);
+  const curLa = existsSync(laOut) ? readFileSync(laOut, "utf8") : "";
+  const laV = createHash("sha256").update(laText).digest("hex").slice(0, 12);
+  const drift = syncVersions(bundle.version, { write: !check, laVersion: laV });
   if (check) {
     if (cur !== text) drift.unshift("kits.json");
+    if (curLa !== laText) drift.unshift("la-doses.js");
     if (drift.length) { console.error("Stale: " + drift.join(", ") + ". Run: node scripts/build-specialty-kits.mjs"); process.exit(1); }
     console.log(`OK: ${kits.length} kits (v ${bundle.version})`); return;
   }
   if (cur !== text) writeFileSync(OUT, text);
-  console.log(`Wrote kits.json: ${kits.length} kits (v ${bundle.version})` + (drift.length ? `; synced ${drift.join(", ")}` : ""));
+  if (curLa !== laText) writeFileSync(laOut, laText);
+  console.log(`Wrote kits.json: ${kits.length} kits (v ${bundle.version}), la-doses.js (${laV})` + (drift.length ? `; synced ${drift.join(", ")}` : ""));
 }
 
 /** Hash of the WHO growth tables file (GROWTH_V), so a rebuilt table changes its fetch URL. */
@@ -248,7 +353,7 @@ export function growthVersion() {
  * Token = "<code version>.<content hash>": bump the code part by hand when specialty-kits.js changes;
  * the build owns the hash part so a content-only change also changes the script URL (the service
  * worker caches by full URL). Returns what drifted. */
-export function syncVersions(kitsVersion, { write }) {
+export function syncVersions(kitsVersion, { write, laVersion } = {}) {
   const drift = [], growthV = growthVersion();
   if (existsSync(JS_FILE)) {
     const js = readFileSync(JS_FILE, "utf8");
@@ -258,8 +363,9 @@ export function syncVersions(kitsVersion, { write }) {
   if (existsSync(HTML_FILE)) {
     const html = readFileSync(HTML_FILE, "utf8");
     const token = createHash("sha256").update(kitsVersion + "/" + growthV).digest("hex").slice(0, 10);
-    const next = html.replace(/(specialty-kits\.js\?v=[^".]*)\.[^"]*/, `$1.${token}`);
-    if (next !== html) { drift.push("index.html specialty-kits.js ?v= token"); if (write) writeFileSync(HTML_FILE, next); }
+    let next = html.replace(/(specialty-kits\.js\?v=[^".]*)\.[^"]*/, `$1.${token}`);
+    if (laVersion) next = next.replace(/(la-doses\.js\?v=)[^"]*/, `$1${laVersion}`);
+    if (next !== html) { drift.push("index.html specialty-kits.js / la-doses.js ?v= token"); if (write) writeFileSync(HTML_FILE, next); }
   }
   return drift;
 }

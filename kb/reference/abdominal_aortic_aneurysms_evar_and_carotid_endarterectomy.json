@@ -1,6 +1,7 @@
 {
   "id": "abdominal_aortic_aneurysms_evar_and_carotid_endarterectomy",
   "name": "Abdominal Aortic Aneurysms, Rupture, EVAR, and Carotid Endarterectomy",
+  "hyTerms": ["matrix metalloproteinases","MMP-2","MMP-9","medial elastic lamellae","Laplace law","aortic diameter >= 3.0 cm","5.5 cm in men","5.0 cm in women","pulsatile abdominal mass","Type I endoleak","Carotid endarterectomy","internal carotid stenosis >= 70%","Abdominal ultrasound","CTA","Duplex ultrasound","peak systolic velocity","echocardiography","Acute diverticulitis","Acute pancreatitis","spinal stenosis"],
   "aliases": [
     "AAA",
     "Ruptured aortic aneurysm",
@@ -38,5 +39,35 @@
       "Duplex ultrasound of carotid arteries with peak systolic velocity measurement",
       "Preoperative cardiac risk assessment with echocardiography"
     ]
-  }
+  },
+  "figures": [
+    {
+      "id": "abdominal-aortic-aneurysms-evar-and-carotid-endarterectomy-fig1",
+      "type": "image",
+      "title": "Aortic EVAR and Carotid Endarterectomy",
+      "src": "v1/kb/media/abdominal-aortic-aneurysms-evar-and-carotid-endarterectomy-fig1.webp",
+      "alt": "Medical illustration comparing endovascular repair of an abdominal aortic aneurysm using a bifurcated stent-graft with a carotid endarterectomy showing arteriotomy, shunt placement, and atherosclerotic plaque removal.",
+      "caption": "Surgical illustrations showing EVAR bifurcated stent-graft placement and open carotid endarterectomy with plaque. Illustration: StewardMD original.",
+      "ar": 1.3333
+    },
+    {
+      "id": "abdominal-aortic-aneurysms-evar-and-carotid-endarterectomy-fig2",
+      "type": "image",
+      "title": "Infrarenal abdominal aortic aneurysm on CT",
+      "src": "v1/kb/media/abdominal-aortic-aneurysms-evar-and-carotid-endarterectomy-fig2.webp",
+      "alt": "Axial contrast CT of the abdomen showing a bright aneurysmal aortic lumen with green caliper measurements and crosshairs.",
+      "caption": "Contrast-enhanced CT in infrarenal abdominal aortic aneurysm showing a dilated aortic lumen with mural thrombus. Green caliper measurement readouts and crosshairs overlie the aorta and adjacent anatomy. Image: James Heilman, MD, CC BY-SA 3.0, Wikimedia Commons.",
+      "ar": 1.4545,
+      "licence": "CC BY-SA 3.0",
+      "author": "James Heilman, MD",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Contrast-enhanced_CT_scan_demonstrating_abdominal_aortic_aneurysm.jpg"
+    }
+  ],
+  "algorithms": [
+    {
+      "id": "abdominal_aortic_aneurysms_evar_and_carotid_endarterectomy-ruptured-abdominal-aortic-aneurysm-aaa-total-management-2024-esc-svs",
+      "title": "Ruptured Abdominal Aortic Aneurysm (AAA) Total Management (2024 ESC / SVS)",
+      "page": "/kb/pathways/ruptured-abdominal-aortic-aneurysm-aaa-total-management-2024-esc-svs.html"
+    }
+  ]
 }

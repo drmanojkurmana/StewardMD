@@ -3,7 +3,7 @@
  "module": "ana-vessels-lymphatics",
  "subject": "anatomy",
  "title": "Blood vessels and lymphatics of the head and neck",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "The **common carotid artery** ends at the upper border of the thyroid cartilage, about the level of C3 or C4, by dividing into internal and external carotid arteries. The external carotid lies anterior to the internal carotid and has eight branches grouped as anterior, posterior, medial and terminal. The internal carotid has no branches in the neck, which is a frequent exam point.",
@@ -95,6 +95,17 @@
    }
   },
   {
+   "tx": "The **vertebral artery** rises from the subclavian artery and climbs through the transverse foramina of the upper six cervical vertebrae before entering the skull through the **foramen magnum**. The rendering traces this red vessel past labelled C1 to C6 with an inset of **subclavian steal**, where a proximal block reverses flow down one vertebral artery to feed the arm.",
+   "say": "The main artery to the back of the brain branches from the vessel under the collarbone and threads up through bony tunnels in the neck bones before entering the skull base. The model follows it past each marked neck level, with a small inset showing how a blockage near its origin can pull blood backward down the same vessel to supply the arm. That reversal explains dizzy spells when the arm works hard.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/ana-vessels-lymphatics-gen1.webp",
+    "alt": "Skull and neck model traces the vertebral artery through neck tunnels with a steal flow inset.",
+    "caption": "Vertebral artery course through neck tunnels with steal inset, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "The **internal jugular vein** is the main venous drainage of the brain and neck. It begins at the jugular foramen as the continuation of the sigmoid sinus and joins the subclavian vein behind the sternal end of the clavicle to form the brachiocephalic vein. Its surface marking runs from a point medial to the ear lobule to the medial end of the clavicle. The **external jugular vein** is formed by the posterior auricular vein and the posterior division of the retromandibular vein, and drains into the subclavian vein.",
    "say": "The internal jugular vein is the main venous drainage of the brain and neck. It begins at the jugular foramen as the continuation of the sigmoid sinus and joins the subclavian vein behind the sternal end of the clavicle to form the brachiocephalic vein. Its surface marking runs from a point medial to the ear lobule to the medial end of the clavicle. The external jugular vein is formed by the posterior auricular vein and the posterior division of the retromandibular vein.",
    "vis": {
@@ -160,6 +171,51 @@
      [
       "VII",
       "Superior mediastinal"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: The common carotid artery bifurcates into internal and external carotid arteries at the upper border of the thyroid cartilage at C4 vertebral level. The carotid sinus at the bifurcation functions as a baroreceptor innervated by the sinus nerve of Hering from CN IX, whereas the carotid body detects arterial hypoxemia. The internal jugular vein leaves through the jugular foramen, joined by the subclavian vein to form the brachiocephalic vein. Deep cervical lymph nodes align along the internal jugular vein.",
+   "say": "The common carotid artery bifurcates into internal and external carotid arteries at the upper border of the thyroid cartilage at C4 vertebral level. The carotid sinus at the bifurcation functions as a baroreceptor innervated by the sinus nerve of Hering from CN IX, whereas the carotid body detects arterial hypoxemia. The internal jugular vein leaves through the jugular foramen, joined by the subclavian vein to form the brachiocephalic vein. Deep cervical lymph nodes align along the internal jugular vein.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Carotid bifurcation level",
+      "C4 vertebral level at upper border thyroid cartilage"
+     ],
+     [
+      "Carotid sinus receptor type",
+      "Baroreceptor sensing arterial wall stretch via CN IX"
+     ],
+     [
+      "Carotid body receptor type",
+      "Chemoreceptor sensing hypoxia, hypercapnia, and acidosis"
+     ],
+     [
+      "Jugular foramen transmission",
+      "Internal jugular vein, CN IX, CN X, CN XI"
+     ],
+     [
+      "Thoracic duct terminus side",
+      "Empties into junction of left IJV and subclavian"
+     ],
+     [
+      "Right lymphatic duct drainage",
+      "Right side of head, neck, thorax, and right arm"
+     ],
+     [
+      "Virchow node metastasis",
+      "Left supraclavicular node enlargement from gastric malignancy"
+     ],
+     [
+      "External carotid anterior branches",
+      "Superior thyroid, lingual, and facial arteries"
      ]
     ]
    }

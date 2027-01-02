@@ -1,0 +1,118 @@
+{
+ "id": "chronic-hypertension-in-pregnancy",
+ "title": "Chronic hypertension in pregnancy",
+ "subject": "obstetrics-gynaecology",
+ "population": "Pregnancy",
+ "basis": "international",
+ "aliases": [
+  "Chronic hypertension in pregnancy",
+  "CHTN in pregnancy",
+  "Pre-existing hypertension in pregnancy"
+ ],
+ "summary": "Stop teratogenic drugs (ACEi/ARB/statins) immediately, treat to a target BP <140/90 mmHg with labetalol or nifedipine ER (per CHAP trial), and start low-dose aspirin at 12 to 16 weeks to prevent superimposed pre-eclampsia.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "BP >=140/90 mmHg documented before pregnancy or before 20 weeks' gestation (confirmed on >=2 occasions >=4 hours apart).",
+    "Usually asymptomatic unless severe hypertension (>=160/110 mmHg) or superimposed pre-eclampsia develops.",
+    "Red flags for superimposed pre-eclampsia: new/worsening proteinuria, headache, visual blurring, epigastric/RUQ pain, platelets <100,000/uL, Cr >1.1 mg/dL, or transaminases >=2x ULN.",
+    "Carries elevated risk of fetal growth restriction, placental abruption, and preterm birth."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Verify BP with a properly sized cuff after 5 minutes of seated rest; if >=160/110 mmHg, treat urgently within 30 to 60 minutes.",
+    "Immediately discontinue ACE inhibitors, ARBs, direct renin inhibitors, and mineralocorticoid receptor antagonists.",
+    "Screen for baseline target-organ damage (urine protein:creatinine ratio, serum creatinine, LFT, platelets, ECG).",
+    "Initiate or adjust pregnancy-safe antihypertensive therapy targeting BP <140/90 mmHg."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Baseline CBC (platelets), serum creatinine, electrolytes, LFT (AST/ALT), uric acid, and urine protein:creatinine ratio (or 24-h urine protein).",
+    "Baseline 12-lead ECG (and echocardiogram if long-standing or severe hypertension).",
+    "Serial obstetric growth ultrasounds (every 4 weeks from 28 weeks) and umbilical artery Doppler if FGR suspected."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Maintain BP <140/90 mmHg throughout pregnancy using oral labetalol, extended-release nifedipine, or methyldopa (avoid over-lowering below 110/70 mmHg).",
+    "Start low-dose aspirin (75 to 150 mg PO nocte; ACOG 81 mg, India/FIGO 75 to 150 mg) between 12 and 16 weeks until 36 weeks to reduce superimposed pre-eclampsia.",
+    "Encourage home BP monitoring and educate on warning signs of pre-eclampsia.",
+    "Plan delivery at 38 to 39 weeks for uncomplicated controlled chronic hypertension (earlier if superimposed pre-eclampsia or FGR)."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Severe hypertension (>=160/110 mmHg) persisting >15 minutes.",
+    "Any clinical or laboratory sign of superimposed pre-eclampsia, HELLP syndrome, or placental abruption.",
+    "Fetal growth restriction, oligohydramnios, abnormal umbilical Doppler, or end-organ disease (CKD, LVH)."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Leaving a pregnant patient on ACEi/ARB/telmisartan/losartan (causes fetal renal dysplasia and oligohydramnios).",
+    "Using sublingual nifedipine, which causes precipitous hypotension and fetal distress.",
+    "Delaying treatment of mild chronic HTN (140 to 159/90 to 109 mmHg), CHAP trial proved targeting <140/90 improves maternal/fetal outcomes without increasing SGA."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Labetalol (1st-line)",
+   "dose": "Start 100 to 200 mg PO BID; titrate q2 to 3 days up to max 2,400 mg/day in 2 to 3 divided doses (avoid in asthma, heart block, bradycardia)."
+  },
+  {
+   "name": "Nifedipine ER (1st-line)",
+   "dose": "Start 30 to 60 mg PO OD; max 120 mg/day (never give sublingual nifedipine)."
+  },
+  {
+   "name": "Methyldopa (alternative)",
+   "dose": "Start 250 mg PO BID to TID; max 3,000 mg/day in 2 to 4 divided doses (avoid in depression)."
+  },
+  {
+   "name": "Acute severe HTN (>=160/110 mmHg)",
+   "dose": "Labetalol 20 mg IV (then 40 mg, 80 mg q10 to 20 min, max 300 mg) OR Nifedipine IR 10 to 20 mg PO q20 min OR Hydralazine 5 to 10 mg IV q20 min."
+  },
+  {
+   "name": "Prophylaxis",
+   "dose": "Aspirin 75 to 150 mg PO OD (at bedtime) from 12 to 16 weeks to 36 weeks."
+  },
+  {
+   "name": "Child dose",
+   "dose": "Not applicable."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Labetalol and nifedipine require no routine renal dose reduction; avoid thiazides in advanced CKD; monitor Cr closely."
+  },
+  {
+   "name": "Pregnancy/lactation",
+   "dose": "Labetalol, nifedipine, and methyldopa are safe in pregnancy and breastfeeding; strictly avoid ACEi/ARBs in pregnancy (enalapril/captopril are safe postpartum if needed)."
+  }
+ ],
+ "sources": [
+  {
+   "org": "N Engl J Med",
+   "title": "Treatment for Mild Chronic Hypertension during Pregnancy",
+   "year": 2022,
+   "url": "https://doi.org/10.1056/nejmoa2201295"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

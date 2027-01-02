@@ -1,6 +1,7 @@
 {
   "id": "gas_gangrene",
   "name": "Gas Gangrene (Clostridial Myonecrosis)",
+  "hyTerms": ["C. perfringens","C. septicum","C. novyi","C. tertium","alpha toxin","theta toxin","perfringolysin","phospholipase C","sphingomyelinase activity","platelet gpIIb/IIIa","excruciating pain","foul-smelling wound","serosanguineous discharge","gas bubbles","brawny edema","bluish to maroon-colored fluid","out of proportion to physical findings","feeling of impending doom","several inches per hour","radical amputation","ABSENCE of inflammatory cells","paucity of leukocytes","hematogenous seeding","gastrointestinal portal of entry","colonic malignancy","penicillin with clindamycin","hyperbaric oxygen therapy","surgical debridement","intravascular hemolysis"],
   "system": "Infectious Diseases",
   "class": "infective",
   "chapter": 159,
@@ -114,6 +115,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of gas gangrene (clostridial myonecrosis)."
+    },
+    {
+      "id": "gas_gangrene-gas-gangrene-clostridial-myonecrosis-total-management-idsa-wses-uhms",
+      "title": "Gas Gangrene (Clostridial Myonecrosis) Total Management (IDSA / WSES / UHMS)",
+      "page": "/kb/pathways/gas-gangrene-clostridial-myonecrosis-total-management-idsa-wses-uhms.html"
     }
   ],
   "tables": [
@@ -482,7 +488,7 @@
           "cite": "c1"
         }
       ],
-      "footnote": "Mortality: Merck gives 40% or more with treatment; Harrison gives over 50% once bacteraemic and 67 to 100% for spontaneous disease in adults. Doses not stated in the opened sources."
+      "footnote": "Mortality: Merck gives 40% or more with treatment; Harrison gives over 50% once bacteraemic and 67 to 100% for spontaneous disease in adults. Doses not stated in the opened references."
     }
   ],
   "flowcharts": [
@@ -615,6 +621,17 @@
           "label": "No"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "gas-gangrene-fig1",
+      "type": "image",
+      "title": "Gas Gangrene: Clinical & Microscopic",
+      "src": "v1/kb/media/gas-gangrene-fig1.webp",
+      "alt": "Composite image showing a limb with gas gangrene (brawny edema, hemorrhagic bullae), a Gram stain with large gram-positive rods, and gas on CT.",
+      "caption": "Macroscopic signs, Gram stain, and imaging features of clostridial myonecrosis. Illustration: StewardMD original.",
+      "ar": 1.8349
     }
   ]
 }

@@ -1,6 +1,7 @@
 {
   "id": "congenital_pneumonia",
   "name": "Congenital Pneumonia",
+  "hyTerms": ["transplacental spread","maternal bloodstream infection","ascending colonisation","chorioamnionitis","aspiration of infected amniotic fluid","exudate","impaired gas exchange","surfactant function","bacteraemia","systemic sepsis","early-onset neonatal sepsis","Group B streptococcus","Escherichia coli","Listeria","surfactant deficiency","prolonged membrane rupture","diffuse or patchy opacities","respiratory distress syndrome","empirical antibiotics","septic shock","Apnoea","Persistent pulmonary hypertension","meningitis","Chest radiograph","Blood culture","C-reactive protein","Pulse oximetry","Lumbar puncture","Transient tachypnoea of the newborn","Meconium aspiration syndrome","ampicillin plus an aminoglycoside","aciclovir","neonatal herpes","CPAP","mechanical ventilation","gestational age"],
   "aliases": [
     "neonatal pneumonia",
     "intrauterine pneumonia",
@@ -107,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of congenital pneumonia."
+    },
+    {
+      "id": "congenital_pneumonia-congenital-early-onset-neonatal-pneumonia-total-management-nnf-india-aap-nice-ng195",
+      "title": "Congenital (Early-Onset Neonatal) Pneumonia Total Management (NNF India / AAP / NICE NG195)",
+      "page": "/kb/pathways/congenital-early-onset-neonatal-pneumonia-total-management-nnf-india-aap-nice-ng195.html"
     }
   ],
   "tables": [
@@ -456,6 +462,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "congenital-pneumonia-fig1",
+      "type": "image",
+      "title": "Neonatal Chest X-ray",
+      "src": "v1/kb/media/congenital-pneumonia-fig1.webp",
+      "alt": "A frontal chest X-ray of a neonate showing diffuse, granular opacities throughout both lung fields, indicative of pneumonia. Medical lines are also visible.",
+      "caption": "Neonatal chest X-ray showing diffuse opacities, consistent with congenital pneumonia. Image: Mikael Häggström , M.D., CC0/PD, Wikimedia Commons.",
+      "ar": 1.1699
     }
   ]
 }

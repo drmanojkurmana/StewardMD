@@ -1,6 +1,7 @@
 {
   "id": "angioplasty_and_stents",
   "name": "Angioplasty and Stents",
+  "hyTerms": ["dissection and recoil","iliac disease","coated-balloon first","carotid stents","high surgical risk","CORAL","ASTRAL","renal atherosclerosis stays medical","duplex","Iliac stents, SFA balloons first","Coated balloons leave no metal","Protection for carotid stents","Duplex velocities for restenosis","Ankle-brachial index for success","CTA for stent fracture and runoff","stent fracture","Carotid stent versus endarterectomy","Restenosis versus progression","SFA balloons first"],
   "aliases": [
     "Balloon angioplasty",
     "Drug-coated balloons",
@@ -46,6 +47,13 @@
       "alt": "Diagram illustrating the angioplasty procedure, from arterial stenosis to balloon dilation and stent deployment, with an optional view of in-stent restenosis.",
       "caption": "Sequential steps of angioplasty and stent placement, including potential in-stent restenosis. Illustration: StewardMD original.",
       "ar": 1.8349
+    }
+  ],
+  "algorithms": [
+    {
+      "id": "angioplasty_and_stents-coronary-angioplasty-stents-pci-total-management-acc-aha-scai-esc-2024",
+      "title": "Coronary Angioplasty & Stents (PCI) Total Management (ACC/AHA/SCAI / ESC 2024)",
+      "page": "/kb/pathways/coronary-angioplasty-stents-pci-total-management-acc-aha-scai-esc-2024.html"
     }
   ]
 }

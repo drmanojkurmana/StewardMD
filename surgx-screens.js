@@ -40,6 +40,25 @@
     });
   }
   function attr(s) { return esc(s).replace(/\s/g, " "); }
+  // Step text gets the Knowledge Library's high-yield bolding (reasoning.js medFormat, which escapes; plain esc() if it is
+  // not loaded), then the surgical points its medical rules miss: measurements, safety gates, a capital NOT.
+  var SGX_BOLD = new RegExp([
+    "\\b\\d+(?:[.,]\\d+)?(?:\\s*(?:to|-|\\u2013)\\s*\\d+(?:[.,]\\d+)?)?\\s*(?:mm|cm|mmHg|cmH2O|degrees?|\\u00b0|hours?|minutes?|mins?|mL|ml)\\b",
+    "\\bwithin the (?:first )?hour\\b", "\\bunder (?:direct )?vision\\b",
+    "\\bbefore (?:the )?(?:incision|induction|knife|draping|diathermy|closure|entry|tilting|every tilt|touching the target|applying anything|dividing anything|clipping|cutting|the patient (?:is asleep|leaves theatre))\\b",
+    "\\baloud\\b", "\\bnever events?\\b", "\\b(?:stops?|halts?) the (?:closure|operation)\\b", "\\bany discrepancy\\b", "\\btwo[- ]person\\b",
+    "\\b(?:convert(?:ing)? to (?:open|laparotomy)|call(?:ing)? for (?:senior )?help|senior help|stop and)\\b", "\\bcritical view of safety\\b"
+  ].join("|"), "gi");
+  function rich(s) {
+    var f = window.SMD_MEDFORMAT, h;
+    try { h = typeof f === "function" ? f(s) : esc(s); } catch (e) { h = esc(s); }
+    var depth = 0;   // only text outside an existing highlight span, never inside a tag
+    return h.split(/(<[^>]+>)/).map(function (part) {
+      if (part.charAt(0) === "<") { if (/^<span\b/.test(part)) depth++; else if (/^<\/span>/.test(part) && depth) depth--; return part; }
+      if (depth) return part;
+      return part.replace(SGX_BOLD, '<span class="md-key">$&</span>').replace(/\bNOT\b/g, '<span class="md-key">NOT</span>');
+    }).join("");
+  }
   // Privacy mode (privacy-mode.js): wrap a patient identifier so it can be masked on screen; plain esc() without it.
   function phi(kind, v, html) { var P = window.SMD_PRIVACY_MODE; return P ? P.wrap(kind, v, html) : (html == null ? esc(v) : html); }
   function phiIn(kind, text, v) { var P = window.SMD_PRIVACY_MODE; return P && v ? P.wrapIn(kind, text, v) : esc(text); }
@@ -47,6 +66,18 @@
     try {
       if (flag("smd_surgx_haptics") && window.SMD_HAPTICS && SMD_HAPTICS[k]) SMD_HAPTICS[k]();
     } catch (e) {}
+  }
+
+  /* Custom mic glyph, SF Symbols mic.fill proportions (capsule head, arc cradle, stem):
+   * drawn SVG, no emoji/Material. Listening: same button becomes a clean solid orb in place. */
+  function micSVG(cls) {
+    return '<svg class="sgx-micglyph ' + (cls || "") + '" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+      '<rect x="9" y="2.4" width="6" height="11.2" rx="3" fill="currentColor"/>' +
+      '<path d="M5.6 10.6a6.4 6.4 0 0 0 12.8 0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>' +
+      '<path d="M12 17.4v3.1M8.8 20.9h6.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>';
+  }
+  function orbHTML() {
+    return '<span class="sgx-orb" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>';
   }
   function toast(m) {
     try { if (window.toast) return window.toast(m); } catch (e) {}
@@ -72,8 +103,13 @@
     evList: null, evQuery: "",
     // cases
     caseList: null, kase: null, caseAnswers: null, caseIdx: 0, caseLevel: "",
+    // specialty browsing, shared by protocols / procedures / cases so a surgeon who picks
+    // "Urology" once sees urology in every section
+    catalog: null, spec: "", find: "",
     // notes
-    noteIndex: null, note: null, noteSchema: null, noteType: "", noteTemplate: ""
+    noteIndex: null, note: null, noteSchema: null, noteType: "", noteTemplate: "",
+    // full-screen clip or picture (fsOpen), and whether turning the phone sideways opened it
+    fs: null, fsAuto: false
   };
 
   function route() { return state.stack[state.stack.length - 1] || "home"; }
@@ -102,20 +138,25 @@
     var right = opts.right || "";
     // The eyebrow must not simply repeat the title. "Acute abdomen / Acute abdomen" is what
     // category-as-subtitle produces for a protocol whose name IS its category.
-    if (sub && String(sub).toLowerCase() === String(title).toLowerCase()) sub = "";
+    // Section numbers ("02", "03 · Endocrine") were a kicker above the title: the sequence carries no
+    // information a surgeon needs here (2026-11-05 anti-slop pass). Keep only the words, shown UNDER
+    // the title as a quiet subtitle, never as an eyebrow above it.
+    sub = String(sub || "").replace(/^\s*0\d\s*(·\s*)?/, "").trim();
+    if (sub) sub = sub.charAt(0).toUpperCase() + sub.slice(1);   // content data is often lower case ("endocrine")
+    if (sub && sub.toLowerCase() === String(title).toLowerCase()) sub = "";
     // titleless: the screen below already carries the wordmark. On HOME the hero sits directly under
     // this bar, so printing SURGX in both stacked the same title twice (reported from internal
     // testing: "Remove this....keep it as clinix"). The bar is kept for its close button; the overlay
     // and that button both still name SURGX for screen readers.
     return '<div class="sgx-head' + (opts.titleless ? " sgx-head-bare" : "") + '">' + lead +
       (opts.titleless ? '<div class="sgx-htitle"></div>' :
-      '<div class="sgx-htitle">' + (sub ? '<span class="sgx-hsub">' + esc(sub) + "</span>" : "") +
-      (opts.rawTitle || esc(title)) + "</div>") +
+      '<div class="sgx-htitle">' + (opts.rawTitle || esc(title)) +
+      (sub ? '<span class="sgx-hsub">' + esc(sub) + "</span>" : "") + "</div>") +
       right +
       (isHome ? "" : '<button class="sgx-hbtn sgx-close" data-sgx="close" aria-label="Close SURGX">' + ic("close") + "</button>") +
       "</div>";
   }
-  function wrap(inner) { return '<div class="sgx-wrap">' + inner + "</div>"; }
+  function wrap(inner, cls) { return '<div class="sgx-wrap' + (cls ? " " + cls : "") + '">' + inner + "</div>"; }
   function loading() { return '<div class="sgx-skel"><i></i><i></i><i></i></div>'; }
   function emptyState(icon, title, sub, action) {
     return '<div class="sgx-state"><div class="ic">' + ic(icon) + "</div>" +
@@ -130,6 +171,41 @@
   function paint(html) {
     if (!state.host) return;
     state.host.innerHTML = html;
+    livelyCounts();
+  }
+
+  /* Lively hub (owner 2026-12-20): count-up lands EXACT on the live catalog
+     count already rendered as text; reduced motion / no rAF = final value.
+     Hub only - protocol steps, doses and the Audio Scribe orb never animate. */
+  function livelyCounts() {
+    if (!state.host || routeHead() !== "home") return;
+    var els = state.host.querySelectorAll("[data-sgx-count]");
+    if (!els.length) return;
+    var reduce = false;
+    try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+    [].forEach.call(els, function (el) {
+      var end = parseInt(el.getAttribute("data-sgx-count"), 10) || 0;
+      var bar = el.parentNode && el.parentNode.querySelector(".sgx-statbar i");
+      var share = bar ? parseFloat(bar.getAttribute("data-sgx-share")) || 0 : 0;
+      if (reduce || !window.requestAnimationFrame) {
+        el.textContent = String(end);
+        if (bar) bar.style.width = share + "%";
+        return;
+      }
+      var t0 = null;
+      function step(ts) {
+        if (!t0) t0 = ts;
+        var k = Math.min(1, (ts - t0) / 900);
+        var e = 1 - Math.pow(1 - k, 3);
+        el.textContent = String(Math.round(end * e));
+        if (bar) bar.style.width = (share * e) + "%";
+        if (k < 1 && el.isConnected) requestAnimationFrame(step);
+        else { el.textContent = String(end); if (bar) bar.style.width = share + "%"; }
+      }
+      el.textContent = "0";
+      if (bar) bar.style.width = "0%";
+      requestAnimationFrame(step);
+    });
   }
 
   /* ── calculator deep links (reuse, never duplicate) ──────────────────────── */
@@ -161,6 +237,59 @@
 
   /* ── media (licence gate applied by surgx-content.js) ────────────────────── */
 
+  /* Full screen is the app's own: Capacitor's Android WebView cancels the YouTube player's fullscreen request
+   * (BridgeWebChromeClient.onShowCustomView hides the custom view at once), so its button does nothing there.
+   * Our button sits over the player's own bottom-right fullscreen button and pins the clip or picture to the
+   * whole screen with CSS, turned sideways while the phone is upright. The exit button is labelled "Back..."
+   * so swipe-back.js's hardware/gesture back presses it first and the steps stay where they were. */
+  var FS_SVG = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+  var FSX_SVG = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
+  var FS_BTN = '<button type="button" class="sgx-fs" data-sgx="fs" aria-label="Full screen">' + FS_SVG + "</button>";
+
+  function fsStatusBar(hide) {
+    try { var SB = window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.StatusBar; if (SB) { if (hide) SB.hide(); else SB.show(); } } catch (e) {}
+  }
+  function fsSize() {
+    var box = state.fs; if (!box) return;
+    var z = 1; try { z = parseFloat(getComputedStyle(document.documentElement).zoom) || 1; } catch (e) {}
+    box.style.setProperty("--sgx-fs-w", (window.innerHeight / z) + "px");
+    box.style.setProperty("--sgx-fs-h", (window.innerWidth / z) + "px");
+  }
+  function fsOpen(box, auto) {
+    if (!box || state.fs) return;
+    state.fs = box; state.fsAuto = !!auto;
+    box.classList.add("sgx-fs-on"); fsSize();
+    var b = box.querySelector(".sgx-fs");
+    if (b) { b.setAttribute("data-sgx", "fsx"); b.setAttribute("aria-label", "Back to steps"); b.innerHTML = FSX_SVG; }
+    fsStatusBar(true);
+  }
+  function fsClose() {
+    var box = state.fs; state.fs = null; state.fsAuto = false;
+    if (!box) return false;
+    box.classList.remove("sgx-fs-on");
+    var b = box.querySelector(".sgx-fs");
+    if (b) { b.setAttribute("data-sgx", "fs"); b.setAttribute("aria-label", "Full screen"); b.innerHTML = FS_SVG; }
+    fsStatusBar(false);
+    return true;
+  }
+  // Auto full screen: turning a phone sideways on a procedure fills the screen with the clip most in view;
+  // turning it back upright returns to the steps. Phones only (a landscape tablet is a normal reading position).
+  function fsOrient() {
+    try {
+      if (!state.root || !window.SURGX || !SURGX.isOpen()) return;
+      var land = window.innerWidth > window.innerHeight && window.innerHeight < 520;
+      fsSize();
+      if (!land) { if (state.fsAuto) fsClose(); return; }
+      if (state.fs || routeHead() !== "procedure") return;
+      var best = null, bestA = 0, H = window.innerHeight;
+      [].forEach.call(state.root.querySelectorAll(".sgx-embed"), function (el) {
+        var r = el.getBoundingClientRect(), a = Math.max(0, Math.min(r.bottom, H) - Math.max(r.top, 0));
+        if (a > bestA) { bestA = a; best = el; }
+      });
+      if (best) fsOpen(best, true);
+    } catch (e) {}
+  }
+
   function mediaBlock(registry, id) {
     var cc = C(); if (!cc) return "";
     var m = cc.media(registry, id);
@@ -172,11 +301,17 @@
     }
     var body = "";
     if (m.inline && DIA()) body = DIA().get(m.diagramId) || "";
-    else if (m.src) body = '<img src="' + attr(m.src) + '" alt="' + attr(m.caption) + '" loading="lazy">';
+    else if (m.src) body = '<div class="sgx-pic"><img src="' + attr(m.src) + '" alt="' + attr(m.caption) + '" loading="lazy">' + FS_BTN + "</div>";
+    // YouTube rejects capacitor://localhost as an origin, so play through the https shim CliniX uses (ids allow-listed there).
+    else if (m.kind === "embed" && m.embeddable) {
+      body = '<div class="sgx-embed"><iframe src="https://stewardmd.in/_site/yt?v=' + attr(m.videoId) + (m.start ? "&start=" + m.start : "") + (m.end ? "&end=" + m.end : "") + '" title="' + attr(m.title) +
+        '" loading="lazy" allowfullscreen allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"></iframe>' + FS_BTN + "</div>" +
+        '<div class="cap"><b>' + esc(m.title) + "</b></div>";
+    }
     if (!body) return "";
     return '<div class="sgx-media">' + body +
       '<div class="cap">' + esc(m.caption) + "</div>" +
-      '<div class="attr">' + esc(m.attribution) + (m.licence ? " · " + esc(m.licence) : "") + "</div></div>";
+      '<div class="attr">' + esc(m.attribution) + (m.licence && m.licence !== m.attribution ? " · " + esc(m.licence) : "") + "</div></div>";
   }
 
   /* ── citations ───────────────────────────────────────────────────────────── */
@@ -186,7 +321,7 @@
     var txt = ev.citation(src);
     if (!txt) return "";
     var url = src.url && /^https?:\/\//i.test(src.url) ? src.url : "";
-    return '<span class="cite">' + ic("menu_book") + " <b>Source:</b> " +
+    return '<span class="cite">' + ic("menu_book") + " <b>Reference:</b> " +
       (url ? '<a href="' + attr(url) + '" target="_blank" rel="noopener noreferrer">' + esc(txt) + "</a>" : esc(txt)) +
       "</span>";
   }
@@ -207,7 +342,7 @@
       var c = ev.currency(compiled, todayISO());
       if (c.count) {
         var yrs = c.oldest === c.newest ? String(c.oldest) : (c.oldest + " to " + c.newest);
-        pills.push('<span class="sgx-pill">' + ic("verified") + " Sources " + esc(yrs) + "</span>");
+        pills.push('<span class="sgx-pill">' + ic("verified") + " References " + esc(yrs) + "</span>");
       }
       if (c.overdue) {
         // The one fact that earns a full banner: a guideline reference past its own review date is
@@ -228,54 +363,87 @@
 
   var SECTIONS = [
     { n: "01", id: "notes", act: "notes", tt: "Notes", sb: "Operative, pre-op, post-op, progress and discharge documentation", icon: "clinical_notes" },
-    { n: "02", id: "protocols", act: "protocols", tt: "Protocols", sb: "Trauma, surgical emergencies and peri-operative pathways", icon: "emergency" },
-    { n: "03", id: "procedures", act: "procedures", tt: "Procedures", sb: "Step-by-step operative reference and structures at risk", icon: "content_cut" },
-    { n: "04", id: "evidence", act: "evidence", tt: "Evidence", sb: "Guidelines, sources and the reasoning behind them", icon: "menu_book" },
+    { n: "02", id: "protocols", act: "protocols", tt: "Protocols", sb: "Emergencies and pathways across every surgical specialty", icon: "emergency" },
+    { n: "03", id: "procedures", act: "procedures", tt: "Procedures", sb: "Step-by-step operative reference, by specialty", icon: "content_cut" },
+    { n: "04", id: "evidence", act: "evidence", tt: "Evidence", sb: "Guidelines, references and the reasoning behind them", icon: "menu_book" },
     { n: "05", id: "cases", act: "cases", tt: "Cases", sb: "Interactive surgical reasoning with a senior surgeon's questions", icon: "psychology" }
   ];
 
   function screenHome() {
     var st = ST();
     var notesAccess = ENT() ? ENT().notesAccess() : "off";
+    ensureCatalog();
+    var raw = (state.catalog && state.catalog.raw) || {};
+    function cnt(list) { return Array.isArray(list) ? list.length : null; }
+    var counts = {
+      protocols: cnt(raw.protocols), procedures: cnt(raw.procedures),
+      cases: cnt(raw.cases), specialties: cnt(raw.specialties)
+    };
+    var notesN = null;
+    try { if (st && st.listNotes) notesN = st.listNotes().length; } catch (e) {}
+    var meta = { notes: notesN, protocols: counts.protocols, procedures: counts.procedures, cases: counts.cases };
+    var delay = 0;
+    function liv() { delay += 45; return ' sgx-liv" style="--sgx-d:' + delay + 'ms"'; }
     var rows = SECTIONS.map(function (s) {
       var locked = "";
-      var disabled = "";
       if (s.id === "notes") {
         if (notesAccess === "off") return "";
         if (notesAccess === "verify_required") locked = '<span class="lock">Verify</span>';
       }
-      return '<button class="sgx-sec" data-sgx="go" data-r="' + attr(s.act) + '"' + disabled + '>' +
-        '<span class="n">' + s.n + "</span>" +
+      var n = meta[s.id];
+      var metaHTML = (n === null || n === undefined) ? "" :
+        '<span class="sgx-secmeta">' + n + "</span>";
+      return '<button class="sgx-sec' + liv() + ' data-sgx="go" data-r="' + attr(s.act) + '">' +
+        '<span class="ico">' + ic(s.icon) + "</span>" +
         '<span class="tx"><span class="tt">' + esc(s.tt) + '</span><span class="sb">' + esc(s.sb) + "</span></span>" +
-        locked +
-        '<span class="go">' + ic("chevron_right") + "</span></button>";
+        metaHTML + locked +
+        '<span class="sgx-godisc" aria-hidden="true">\u2197</span></button>';
     }).join("");
 
     var recents = st ? st.recents() : [];
     var recentHTML = "";
     if (recents.length) {
-      recentHTML = '<div class="sgx-seclabel">Recent</div>' + recents.map(function (r) {
-        return '<button class="sgx-row" data-sgx="go" data-r="' + attr(r.kind + "/" + r.id) + '">' +
+      recentHTML = '<div class="sgx-seclabel">Recent</div><div class="sgx-secs">' + recents.map(function (r) {
+        return '<button class="sgx-sec' + liv() + ' data-sgx="go" data-r="' + attr(r.kind + "/" + r.id) + '">' +
           '<span class="tx"><span class="tt">' + esc(r.title) + '</span><span class="sb">' + esc(r.kind) + "</span></span>" +
-          '<span class="go">' + ic("chevron_right") + "</span></button>";
-      }).join("");
+          '<span class="sgx-godisc" aria-hidden="true">\u2197</span></button>';
+      }).join("") + "</div>";
     }
 
-    return head("SURGX", "", { titleless: true }) +
-      '<div class="sgx-hero">' +
-      // The owner-supplied monogram, forced white against the hero gradient (the PNG is
-      // alpha-masked, so brightness(0) invert(1) yields clean white). The wordmark below stays LIVE
-      // TEXT rather than part of the image, so it scales with Dynamic Type and stays selectable -
-      // mark over wordmark is the supplied lockup either way.
-      '<img class="sgx-hero-logo" src="/surgx-logo.png" alt="" aria-hidden="true">' +
-      '<div class="sgx-hero-mark">SURG<sup>x</sup></div>' +
-      '<div class="sgx-hero-tag">Surgical Intelligence</div>' +
-      '<div class="sgx-hero-note">Decision support for clinicians. Educational content is reference material, ' +
-      "not patient-specific advice. Everything here carries its source.</div></div>" +
-      wrap('<div class="sgx-seclabel">Sections</div>' + rows + recentHTML +
-        '<div class="sgx-disclaim">Calculators, drug data, the antibiogram and MaiK are the app\'s own; SURGX links ' +
-        "into them rather than keeping copies. Surgical protocol logic is shared with the Surgery workspace, so " +
-        "there is exactly one version of it.</div>");
+    /* Lively hub (owner 2026-12-20, Tokos pilot family): light sans headline,
+       italic-serif last word, stagger fade+rise, count-up of LIVE catalog
+       counts only (never hard-coded, lands exact), grouped rows with \u2197
+       discs. Colours are the existing theatre-green tokens; the Audio Scribe
+       clean orb, protocol steps and doses are untouched. */
+    var stats = [
+      { n: counts.protocols, label: "Protocols" },
+      { n: counts.procedures, label: "Procedures" },
+      { n: counts.cases, label: "Cases" }
+    ];
+    var maxN = Math.max.apply(null, stats.map(function (x) { return x.n || 0; }).concat([1]));
+    var statHTML = '<div class="sgx-stats">' + stats.map(function (x) {
+      if (x.n === null) return '<div class="sgx-stat' + liv() + '><span class="sgx-statn">\u2026</span>' +
+        '<span class="sgx-statl">' + x.label + '</span><span class="sgx-statbar"><i data-sgx-share="0"></i></span></div>';
+      var share = Math.round((x.n / maxN) * 100);
+      return '<div class="sgx-stat' + liv() + '><span class="sgx-statn" data-sgx-count="' + x.n + '">' + x.n + "</span>" +
+        '<span class="sgx-statl">' + x.label + '</span>' +
+        '<span class="sgx-statbar"><i data-sgx-share="' + share + '" style="width:' + share + '%"></i></span></div>';
+    }).join("") + "</div>";
+    var specMeta = counts.specialties === null ? "" :
+      '<span class="sgx-secmeta">' + counts.specialties + " specialties</span>";
+
+    return '<div class="sgx-hero sgx-liv-hero">' +
+      '<button class="sgx-hbtn sgx-close sgx-hero-close" data-sgx="close" aria-label="Close SURGX">' + ic("close") + "</button>" +
+      '<div class="sgx-hero-mark sgx-liv" style="--sgx-d:0ms"><span class="sgx-hero-logo" aria-hidden="true"></span><span>SURG<sup>x</sup></span></div>' +
+      '<div class="sgx-hero-eyebrow sgx-liv" style="--sgx-d:45ms">Surgical Intelligence</div>' +
+      '<h1 class="sgx-hero-head sgx-liv" style="--sgx-d:90ms">Operate with <em>clarity.</em></h1>' +
+      '<div class="sgx-hero-tag sgx-liv" style="--sgx-d:135ms">Notes, protocols and procedures for the surgical team.</div></div>' +
+      wrap(statHTML +
+        '<div class="sgx-seclabel sgx-seclabel-row"><span>Sections</span>' + specMeta + '</div><div class="sgx-secs">' + rows + "</div>" + recentHTML +
+        '<div class="sgx-disclaim">Decision support for clinicians. Educational content is reference material, not ' +
+        "patient-specific advice, and everything here carries its reference. Calculators, drug data, the antibiogram and " +
+        "MaiK are the app's own; SURGX links into them rather than keeping copies. Surgical protocol logic is shared " +
+        "with the Surgery workspace, so there is exactly one version of it.</div>");
   }
 
   /* ═══════════════════════════════════════════════════════════════════════════
@@ -286,6 +454,81 @@
     trauma: "Trauma", resuscitation: "Shock and resuscitation", abdomen: "Acute abdomen",
     infection: "Surgical infection", perioperative: "Peri-operative", surgical_emergency: "Surgical emergency"
   };
+
+
+  /* ── specialty browsing ──────────────────────────────────────────────────── */
+
+  // Titles come from manifest.specialties / manifest.categories so new content needs no code
+  // change; these are only the fallback for an old cached manifest.
+  var SPEC_FALLBACK = { general: "General and GI surgery", trauma: "Trauma", periop: "Peri-operative care" };
+  function ensureCatalog() {
+    if (state.catalog) return;
+    var cc = C(); if (!cc) return;
+    state.catalog = { specialties: [], categories: [] };
+    cc.loadCatalog().then(function (cat) {
+      state.catalog = { specialties: (cat && cat.specialties) || [], categories: (cat && cat.categories) || [], raw: cat || {} };
+      var h0 = routeHead(); if (h0 === "evidence") render();
+      var h = routeHead();
+      if (h === "home" || h === "protocols" || h === "procedures" || h === "cases" || h === "protocol") render();
+    });
+  }
+  function specTitle(id) {
+    var list = (state.catalog && state.catalog.specialties) || [];
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i].title;
+    return SPEC_FALLBACK[id] || id;
+  }
+  function catTitle(id) {
+    var list = (state.catalog && state.catalog.categories) || [];
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i].title;
+    return CAT_TITLES[id] || id;
+  }
+  // A human title for a protocol or procedure id. Falls back to the id made readable, never a raw slug.
+  function itemTitle(kind, id) {
+    var raw = (state.catalog && state.catalog.raw) || {}, list = raw[kind === "protocol" ? "protocols" : "procedures"] || [];
+    for (var i = 0; i < list.length; i++) if (list[i].id === id && list[i].title) return list[i].title;
+    (state.protoIndex || []).forEach(function (p) { if (p.id === id && p.title) id = "\u0000" + p.title; });
+    if (id.charAt(0) === "\u0000") return id.slice(1);
+    var t = String(id).replace(/[-_]+/g, " ");
+    return t.charAt(0).toUpperCase() + t.slice(1);
+  }
+  function specOf(x) { return (x && x.specialty) || "general"; }
+  // Order follows manifest.specialties, then anything unlisted, so the chip row is stable.
+  function specOrder(list) {
+    var seen = {}, out = [];
+    ((state.catalog && state.catalog.specialties) || []).forEach(function (s) {
+      if (list.some(function (x) { return specOf(x) === s.id; })) { seen[s.id] = 1; out.push(s.id); }
+    });
+    list.forEach(function (x) { var k = specOf(x); if (!seen[k]) { seen[k] = 1; out.push(k); } });
+    return out;
+  }
+  function matchesFind(x) {
+    var q = String(state.find || "").trim().toLowerCase();
+    if (!q) return true;
+    var hay = [x.title, x.subtitle, x.system, specTitle(specOf(x))].concat(x.aliases || []).join(" ").toLowerCase();
+    return q.split(/\s+/).every(function (w) { return hay.indexOf(w) >= 0; });
+  }
+  function browseFilter(list) {
+    return list.filter(function (x) { return (!state.spec || specOf(x) === state.spec) && matchesFind(x); });
+  }
+  // Search box + specialty chips. Hidden for a single-specialty list, where it would be noise.
+  function browseBar(list, what) {
+    var order = specOrder(list);
+    var chips = order.length > 1 ? '<div class="sgx-spec" role="tablist" aria-label="Specialty">' +
+      '<button class="sgx-chip' + (!state.spec ? " on" : "") + '" data-sgx="spec" data-id="">All</button>' +
+      order.map(function (k) {
+        return '<button class="sgx-chip' + (state.spec === k ? " on" : "") + '" data-sgx="spec" data-id="' + attr(k) + '">' + esc(specTitle(k)) + "</button>";
+      }).join("") + "</div>" : "";
+    return '<input class="sgx-find" id="sgxFind" type="search" autocomplete="off" placeholder="Search ' + attr(what) +
+      '" aria-label="Search ' + attr(what) + '" value="' + attr(state.find) + '">' + chips;
+  }
+  function rowsBySpec(list, rowFn) {
+    var shown = browseFilter(list);
+    if (!shown.length) return '<div class="sgx-empty">Nothing matches. Clear the search or pick another specialty.</div>';
+    return specOrder(shown).map(function (k) {
+      return '<div class="sgx-seclabel">' + esc(specTitle(k)) + "</div>" +
+        shown.filter(function (x) { return specOf(x) === k; }).map(rowFn).join("");
+    }).join("");
+  }
 
   function screenProtocols() {
     if (state.protoIndex === null) {
@@ -301,25 +544,32 @@
       return head("Protocols", "02") +
         emptyState("emergency", "No protocols available", "Protocols could not be loaded. Check your connection and try again.");
     }
-    var groups = {}, order = [];
-    state.protoIndex.forEach(function (p) {
-      var c = p.category || "surgical_emergency";
-      if (!groups[c]) { groups[c] = []; order.push(c); }
-      groups[c].push(p);
-    });
-    var html = order.map(function (c) {
-      return '<div class="sgx-seclabel">' + esc(CAT_TITLES[c] || c) + "</div>" +
-        groups[c].map(function (p) {
-          return '<button class="sgx-row" data-sgx="go" data-r="protocol/' + attr(p.id) + '">' +
-            '<span class="tx"><span class="tt">' + esc(p.title) + "</span>" +
-            (p.subtitle ? '<span class="sb">' + esc(p.subtitle) + "</span>" : "") + "</span>" +
-            '<span class="go">' + ic("chevron_right") + "</span></button>";
-        }).join("");
-    }).join("");
+    ensureCatalog();
+    function protoRow(p) {
+      return '<button class="sgx-row" data-sgx="go" data-r="protocol/' + attr(p.id) + '">' +
+        '<span class="tx"><span class="tt">' + esc(p.title) + "</span>" +
+        (p.subtitle ? '<span class="sb">' + esc(p.subtitle) + "</span>" : "") + "</span>" +
+        '<span class="go">' + ic("chevron_right") + "</span></button>";
+    }
+    var html;
+    if (state.spec) {
+      // One specialty: group by clinical category inside it, as before.
+      var shown = browseFilter(state.protoIndex), groups = {}, order = [];
+      shown.forEach(function (p) {
+        var c = p.category || "surgical_emergency";
+        if (!groups[c]) { groups[c] = []; order.push(c); }
+        groups[c].push(p);
+      });
+      html = shown.length ? order.map(function (c) {
+        return '<div class="sgx-seclabel">' + esc(catTitle(c)) + "</div>" + groups[c].map(protoRow).join("");
+      }).join("") : '<div class="sgx-empty">Nothing matches. Clear the search or pick another specialty.</div>';
+    } else {
+      html = rowsBySpec(state.protoIndex, protoRow);
+    }
     return head("Protocols", "02") + wrap(
-      '<div class="sgx-banner info">' + ic("bolt") +
+      '<div class="sgx-banner info">' + ic("info") +
       " Red flags and immediate actions are always at the top. Interactive protocols recalculate as you tick findings.</div>" +
-      html);
+      browseBar(state.protoIndex, "protocols") + html);
   }
 
   function screenProtocol() {
@@ -403,7 +653,8 @@
       "</div>";
     body += '<div class="sgx-disclaim">' + esc(p.disclaimer) + "</div>";
 
-    return head(p.title, "02 · " + (CAT_TITLES[p.category] || "Protocol")) + wrap(body);
+    ensureCatalog();
+    return head(p.title, "02 · " + (catTitle(p.category) || "Protocol")) + wrap(body);
   }
 
   function bandBody(p, b) {
@@ -459,7 +710,7 @@
   function sourcesCard(sources) {
     if (!sources || !sources.length) return "";
     var ev = EV();
-    return '<div class="sgx-card"><h4>Sources</h4>' + sources.map(function (s) {
+    return '<div class="sgx-card"><h4>Guideline references</h4>' + sources.map(function (s) {
       var txt = ev ? ev.citation(s) : (s.org + " · " + s.title);
       var url = s.url && /^https?:\/\//i.test(s.url) ? s.url : "";
       return '<div class="sgx-item"><span class="txt">' +
@@ -489,16 +740,17 @@
       return head("Procedures", "03") +
         emptyState("surgical", "No procedures available", "Procedures could not be loaded. Check your connection and try again.");
     }
-    var rows = state.procList.map(function (p) {
+    ensureCatalog();
+    var rows = rowsBySpec(state.procList, function (p) {
       return '<button class="sgx-row" data-sgx="go" data-r="procedure/' + attr(p.id) + '">' +
         '<span class="tx"><span class="tt">' + esc(p.title) + "</span>" +
         '<span class="sb">' + esc(p.subtitle || p.system || "") + (p.estMinutes ? " · about " + p.estMinutes + " min" : "") + "</span></span>" +
         '<span class="go">' + ic("chevron_right") + "</span></button>";
-    }).join("");
+    });
     return head("Procedures", "03") + wrap(
       '<div class="sgx-banner info">' + ic("school") +
       " Educational reference. These pages describe operations; they do not make decisions about a particular patient.</div>" +
-      rows);
+      browseBar(state.procList, "procedures") + rows);
   }
 
   function screenProcedure() {
@@ -527,6 +779,30 @@
     return renderProcedure(state.proc);
   }
 
+
+  /* Operative book reference for the steps (owner 2026-12-25). Shown at the TOP of the Steps
+   * tab, not buried under Sources: the guideline sources below cover indications/management,
+   * this names the operative textbook the technique is verified against, with provenance. */
+  function operativeRefCard(p) {
+    var r = p.operativeReference;
+    if (!r || !r.title) return "";
+    /* Owner 2026-12-25: full book name (never short form) + ALL guideline/source
+     * full names for this procedure + bracket status. */
+    var line = r.title + (r.edition ? ", " + r.edition : "") + (r.chapter ? " — " + r.chapter : "");
+    var guides = (p.sources || []).map(function (s) {
+      var g = [s.org, s.title].filter(Boolean).join(" — ");
+      return g + (s.year ? " (" + s.year + ")" : "");
+    }).filter(Boolean);
+    var status = r.verified ? "[Verified against reference]" : "[Draft — to be verified]";
+    return '<div class="sgx-card"><h4>Reference</h4>' +
+      '<div class="sgx-item"><span class="txt">' + ic("menu_book") + " " + esc(line) +
+      (r.also ? '<span class="cite">Also: ' + esc(r.also) + "</span>" : "") +
+      (guides.length ? '<span class="cite">Guidelines: ' + esc(guides.join("; ")) + "</span>" : "") +
+      '<span class="cite">' + esc(status) + "</span>" +
+      '<span class="cite">Verify technique against this reference and local operative policy before relying on it.</span>' +
+      "</span></div></div>";
+  }
+
   function renderProcedure(p) {
     var tabs = p.chapters.filter(function (c) {
       return c.lines.length || c.steps.length || c.media.length;
@@ -539,17 +815,33 @@
     tabs.forEach(function (c) { if (c.id === state.procTab) active = c; });
     if (!active) { active = tabs[0]; state.procTab = active.id; }
 
-    var tabBar = '<div class="sgx-tabs">' + tabs.map(function (c) {
-      return '<button class="sgx-tab' + (c.id === active.id ? " on" : "") + '" data-sgx="tab" data-id="' + attr(c.id) + '">' +
-        esc(c.title) + "</button>";
-    }).join("") + "</div>";
+    /* Owner 2026-11-21: "no one understands these buttons and leaves without using steps or the other tabs".
+     * The sections are now numbered, bordered buttons that wrap (none hidden off-screen), Steps is
+     * highlighted with its count, and every section ends with a Next button that walks to the following one. */
+    var stepsCh = null, ai = 0;
+    tabs.forEach(function (c, i) { if (c.id === "steps") stepsCh = c; if (c.id === active.id) ai = i; });
+    var tabBar = '<nav class="sgx-secnav" aria-label="Sections of this procedure">' + tabs.map(function (c, i) {
+      var isSteps = c.id === "steps";
+      return '<button class="sgx-secbtn' + (c.id === active.id ? " on" : "") + (isSteps ? " steps" : "") + '" data-sgx="tab" data-id="' + attr(c.id) + '"' +
+        (c.id === active.id ? ' aria-current="true"' : "") + '><span class="n">' + (i + 1) + "</span>" + esc(c.title) +
+        (isSteps && c.steps.length ? '<span class="ct">' + c.steps.length + "</span>" : "") + "</button>";
+    }).join("") + "</nav>";
+    var next = tabs[ai + 1] || null;
+    var nextBtn = next
+      ? '<button class="sgx-nextsec" data-sgx="tab" data-id="' + attr(next.id) + '"><span>Next: ' + esc(next.title) +
+        (next.id === "steps" && next.steps.length ? " (" + next.steps.length + ")" : "") + '</span>' + ic("arrow_forward") + "</button>"
+      : "";
+    var toSteps = (stepsCh && active.id !== "steps" && ai === 0)
+      ? '<button class="sgx-tosteps" data-sgx="tab" data-id="steps">' + ic("format_list_numbered") + " Go to the " + stepsCh.steps.length + " operative steps</button>"
+      : "";
 
     var body = "";
     body += metaStrip(p, '<span class="sgx-pill">' + ic("school") + " Educational reference</span>");
 
     if (active.id === "steps") {
+      body += operativeRefCard(p);
       body += '<div class="sgx-card">' + (active.steps.length
-        ? active.steps.map(renderStep).join("")
+        ? active.steps.map(function (s) { return renderStep(s, p.__built && p.__built.media); }).join("")
         : '<div class="sgx-empty">No steps are listed for this procedure.</div>') + "</div>";
     } else {
       body += '<div class="sgx-card"><h4>' + esc(active.title) + "</h4>" +
@@ -563,22 +855,38 @@
     active.media.forEach(function (mid) {
       body += mediaBlock(p.__built ? p.__built.media : null, mid);
     });
+    body += nextBtn + toSteps;
 
     body += calcChips(p.calcs);
     body += sourcesCard(p.sources);
     body += '<div class="sgx-disclaim">' + esc(p.disclaimer) + "</div>";
+    // Shared pictures and animations for this operation (filled after paint from SMD_IMGLIB, first
+    // section only). Owner 2027-01-02: pictures always last, never above the main parts.
+    if (ai === 0) body += '<div class="sgx-related" id="sgxRelated"></div>';
 
-    return head(p.title, "03 · " + esc(p.system || "Procedure")) + tabBar + wrap(body);
+    return head(p.title, "03 · " + (p.system || "Procedure")) + tabBar + wrap(body);
   }
 
-  function renderStep(s) {
+  /* The action that opens a "how" line reads in bold, the way an operative atlas sets it: the lead
+   * clause up to the first comma, colon or semicolon, only when it is short and something follows. */
+  var HOW_NOT_VERB = /^(at|in|on|if|for|with|the|a|an|once|when|after|before|under|through|from|to|as|by|while|where|only|each|every|both|no|do|this|that|it|its|one|two|three|first|then|now|and|or|but|all|any|always|never)$/i;
+  function howLine(l) {
+    l = String(l || "");
+    var m = /^([^,;:.]{3,48})([,;:][\s\S]+)$/.exec(l);
+    if (m) return '<b class="lead">' + rich(m[1]) + "</b>" + rich(m[2]);
+    var v = /^([A-Z][a-z]+)\s+([\s\S]+)$/.exec(l);   // otherwise the opening imperative verb, as an atlas sets it
+    return v && !HOW_NOT_VERB.test(v[1]) ? '<b class="lead">' + esc(v[1]) + "</b> " + rich(v[2]) : rich(l);
+  }
+
+  function renderStep(s, registry) {
     var h = '<div class="sgx-step' + (s.critical ? " crit" : "") + '"><div class="n">' + s.n + "</div><div class=\"b\">" +
       '<div class="t">' + esc(s.title) + (s.critical ? " " + ic("priority_high") : "") + "</div>" +
-      '<div class="w">' + esc(s.why) + "</div>";
-    if (s.how.length) h += "<ul>" + s.how.map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("") + "</ul>";
-    if (s.emphasis) h += '<div class="w" style="margin-top:7px;font-weight:600">' + esc(s.emphasis) + "</div>";
-    if (s.structuresAtRisk.length) h += '<div class="risk">' + ic("warning") + " At risk: " + esc(s.structuresAtRisk.join(" · ")) + "</div>";
-    if (s.pitfalls.length) h += '<div class="pit">' + ic("error") + " " + esc(s.pitfalls.join(" · ")) + "</div>";
+      '<div class="w">' + rich(s.why) + "</div>";
+    if (s.how.length) h += '<ol class="how">' + s.how.map(function (l) { return "<li>" + howLine(l) + "</li>"; }).join("") + "</ol>";
+    if (s.emphasis) h += '<div class="emph">' + esc(s.emphasis) + "</div>";
+    if (s.structuresAtRisk.length) h += '<div class="risk"><span class="lb">' + ic("warning") + " At risk</span>" + esc(s.structuresAtRisk.join(" · ")) + "</div>";
+    if (s.pitfalls.length) h += '<div class="pit"><span class="lb">' + ic("error") + " Pitfall</span>" + esc(s.pitfalls.join(" · ")) + "</div>";
+    if (flag("smd_surgx_step_images")) s.media.forEach(function (mid) { h += mediaBlock(registry, mid); });
     return h + "</div></div>";
   }
 
@@ -618,7 +926,7 @@
 
     return head("Evidence", "04") + wrap(search +
       '<div class="sgx-banner info">' + ic("edit_note") +
-      " Every entry is our own explanation of what a source says and why it matters, with a pointer to the " +
+      " Every entry is our own explanation of what a reference says and why it matters, with a pointer to the " +
       "authoritative document. We do not reproduce guideline text, tables or figures.</div>" + rows);
   }
 
@@ -638,22 +946,25 @@
       "</div>" +
       '<div class="own">StewardMD summary · not reproduced guideline text</div></div>';
 
+    ensureCatalog();
     var links = "";
-    (rec.protocolRefs || []).forEach(function (pid) {
-      links += '<button class="sgx-chip" data-sgx="go" data-r="protocol/' + attr(pid) + '">' + ic("emergency") + " " + esc(pid) + "</button>";
-    });
-    (rec.procedureRefs || []).forEach(function (pid) {
-      links += '<button class="sgx-chip" data-sgx="go" data-r="procedure/' + attr(pid) + '">' + ic("content_cut") + " " + esc(pid) + "</button>";
-    });
-    if (links) body += '<div class="sgx-card"><h4>Used by</h4><div class="sgx-chips">' + links + "</div></div>";
+    function linkRow(kind, id) {
+      return '<button class="sgx-row" data-sgx="go" data-r="' + kind + "/" + attr(id) + '">' +
+        '<span class="tx"><span class="tt">' + esc(itemTitle(kind, id)) + '</span><span class="sb">' +
+        (kind === "protocol" ? "Protocol" : "Operation") + "</span></span>" +
+        '<span class="go">' + ic("chevron_right") + "</span></button>";
+    }
+    (rec.protocolRefs || []).forEach(function (pid) { links += linkRow("protocol", pid); });
+    (rec.procedureRefs || []).forEach(function (pid) { links += linkRow("procedure", pid); });
+    if (links) body += '<div class="sgx-seclabel">Used by</div>' + links;
 
     body += '<div class="sgx-card"><h4>Go further</h4>' +
       '<div class="sgx-disclaim" style="border:none;margin:0;padding:0 0 10px">A live literature review uses one of your two ' +
-      "daily MaiK Evidence Review credits and returns cited sources. It is never run automatically.</div>" +
+      "daily MaiK Evidence Review credits and returns cited references. It is never run automatically.</div>" +
       '<button class="sgx-btn wide" data-sgx="lit" data-q="' + attr(rec.title) + '">' + ic("search") +
       " Review current literature</button><div id=\"sgxLit\"></div></div>";
 
-    body += '<div class="sgx-disclaim">Evidence changes. Check the date on the source before relying on it, and prefer ' +
+    body += '<div class="sgx-disclaim">Evidence changes. Check the date on the reference before relying on it, and prefer ' +
       "your local policy where one exists.</div>";
 
     return head(rec.title, "04 · Evidence") + wrap(body);
@@ -692,7 +1003,7 @@
       if (!r.ok) {
         var msg = r.reason === "quota"
           ? (r.message || "You have used today's evidence reviews. This resets at midnight.")
-          : "Literature review is unavailable right now. The sources above still apply.";
+          : "Literature review is unavailable right now. The references above still apply.";
         hostEl.innerHTML = '<div class="sgx-banner warn">' + ic("info") + " " + esc(msg) + "</div>";
         return;
       }
@@ -704,7 +1015,7 @@
       hostEl.innerHTML = '<div class="sgx-banner info">' + ic("auto_awesome") +
         " MaiK Evidence Review · trusted literature, verify independently" + (r.cached ? " · cached" : "") + "</div>" +
         '<div class="sgx-md">' + mdLite(r.text) + "</div>" +
-        (srcs ? '<div class="sgx-card" style="margin-top:10px"><h4>Sources</h4><ol style="margin:0;padding-left:18px;font:500 12.5px/1.6 var(--sgx-sans)">' + srcs + "</ol></div>" : "");
+        (srcs ? '<div class="sgx-card" style="margin-top:10px"><h4>References</h4><ol style="margin:0;padding-left:18px;font:500 12.5px/1.6 var(--sgx-sans)">' + srcs + "</ol></div>" : "");
     });
   }
 
@@ -739,15 +1050,17 @@
     }).join("");
 
     var st = ST();
-    var rows = state.caseList.filter(function (c) {
+    ensureCatalog();
+    var atLevel = state.caseList.filter(function (c) {
       return !c.levels || c.levels.indexOf(lv) >= 0;
-    }).map(function (c) {
+    });
+    var rows = atLevel.length ? browseBar(atLevel, "cases") + rowsBySpec(atLevel, function (c) {
       var prev = st ? st.caseResult(c.id) : null;
       return '<button class="sgx-row" data-sgx="go" data-r="case/' + attr(c.id) + '">' +
         '<span class="tx"><span class="tt">' + esc(c.title) + "</span>" +
         '<span class="sb">' + esc(c.subtitle || "") + (prev ? " · attempted" : "") + "</span></span>" +
         '<span class="go">' + ic("chevron_right") + "</span></button>";
-    }).join("");
+    }) : "";
 
     return head("Cases", "05") + wrap(
       '<div class="sgx-banner sim">' + ic("science") + " Simulation. Not real patients.</div>" +
@@ -835,7 +1148,7 @@
     if (k.vitals) {
       var vs = "";
       for (var key in k.vitals) if (Object.prototype.hasOwnProperty.call(k.vitals, key)) {
-        vs += '<span class="sgx-vital">' + esc(key) + " " + esc(k.vitals[key]) + "</span>";
+        vs += '<span class="sgx-vital"><span class="k">' + esc(key) + "</span>" + esc(k.vitals[key]) + "</span>";
       }
       if (vs) body += '<div class="sgx-vitals">' + vs + "</div>";
     }
@@ -882,7 +1195,8 @@
   }
 
   function renderDecision(d, picked, k) {
-    var h = '<div class="sgx-card"><h4>' + esc(d.phase) + " · question " + d.n + "</h4>" +
+    var ph = String(d.phase || "");
+    var h = '<div class="sgx-card"><h4>' + esc(ph.charAt(0).toUpperCase() + ph.slice(1)) + " · question " + d.n + "</h4>" +
       '<div style="font:650 14.5px/1.5 var(--sgx-sans);margin-bottom:10px">' + esc(d.prompt) + "</div>";
     if (!picked && d.hint) {
       h += '<div class="sgx-banner info" style="margin-bottom:10px">' + ic("lightbulb") + " " + esc(d.hint) + "</div>";
@@ -1103,6 +1417,119 @@
    * local or cloud (or refuses with a named reason). applyExtraction() in surgx-model.js is the
    * ONLY path from a model's output into a note: schema, never-AI-fillable, confirmed-field and
    * numeric guards, in that order. Everything that survives is amber until the surgeon confirms it. */
+
+  /* Audio Scribe (owner 2026-12-20): speak the note, the EXISTING on-device voice model
+   * (SMD_VOICE engine:"clinical" = Whisper, model chosen/downloaded by voice.js, Settings >
+   * Voice models) transcribes on the phone, then the existing Structure-with-MaiK path fills
+   * the rows. Audio never leaves the device for transcription; the transcript is editable
+   * before/after structuring, and applyExtraction's guards are unchanged. Per-field mics
+   * dictate straight into one row as provenance "voice" (confirm still required). */
+  var scribe = { on: false, target: null, base: "", committed: "", t0: 0, timer: null, cancelled: false, stopping: false };
+  function scribeLang() { try { var l = localStorage.getItem("smd_scribe_lang"); return (l === "hi" || l === "te" || l === "auto") ? l : "en"; } catch (e) { return "en"; } }
+  function scribeEl() {
+    if (!scribe.target) return null;
+    return scribe.target === "__dictation" ? document.getElementById("sgxDictation") : document.getElementById("sgxF-" + scribe.target);
+  }
+  function scribeJoin(a, b) { a = String(a || "").trim(); b = String(b || "").trim(); return a && b ? a + " " + b : (a || b); }
+  function scribePaint(status) {
+    var btn = document.querySelector('[data-sgx="scribemain"]');
+    if (btn) { btn.classList.toggle("rec", scribe.on); btn.setAttribute("aria-pressed", scribe.on ? "true" : "false"); btn.setAttribute("aria-label", scribe.on ? "Stop dictation" : "Start Audio Scribe dictation"); }
+    var st = document.getElementById("sgxScribeStatus"); if (st && status != null) st.textContent = status;
+    var cancel = document.querySelector('[data-sgx="scribecancel"]'); if (cancel) cancel.hidden = !scribe.on;
+    [].forEach.call(document.querySelectorAll('[data-sgx="fieldmic"]'), function (b) {
+      var mine = scribe.on && b.getAttribute("data-k") === scribe.target;
+      b.classList.toggle("rec", mine); b.setAttribute("aria-pressed", mine ? "true" : "false");
+    });
+  }
+  function scribeTick() {
+    var el = document.getElementById("sgxScribeTimer"); if (!el) return;
+    var sec = Math.max(0, Math.floor((Date.now() - scribe.t0) / 1000));
+    el.textContent = Math.floor(sec / 60) + ":" + ("0" + (sec % 60)).slice(-2);
+  }
+  function scribeSet(text) {
+    var el = scribeEl(); if (el) { el.value = text; el.scrollTop = el.scrollHeight; }
+    if (scribe.target === "__dictation" && state.note) state.note.dictation = text;
+    else if (scribe.target && state.note) { state.note.values[scribe.target] = text; }
+  }
+  function scribeFinish(autoStructure) {
+    var target = scribe.target, wasCancelled = scribe.cancelled;
+    if (scribe.timer) { clearInterval(scribe.timer); scribe.timer = null; }
+    scribe.on = false; scribe.stopping = false; scribe.target = null; scribe.cancelled = false;
+    if (!state.note) return;
+    if (wasCancelled) { render(); return; }
+    if (target && target !== "__dictation") {
+      if (String(state.note.values[target] || "").trim()) state.note.provenance[target] = "voice";
+      render(); return;
+    }
+    render();
+    if (autoStructure && String(state.note.dictation || "").trim()) structureNote();
+  }
+  function scribeError(code) {
+    var msg = {
+      "clinical-unavailable": "On-device voice is not ready on this phone. Download the voice model in Settings > Voice models, or type instead.",
+      "mic-denied": "Microphone permission is off. Allow microphone access for StewardMD in Settings, or type instead.",
+      "model-missing": "The voice model needs to download first. Settings > Voice models, or tap the mic again on Wi-Fi.",
+      "model-corrupted": "The voice model needs to download again. Settings > Voice models.",
+      "model-download-failed": "The voice model did not download. Tap the mic to try again on Wi-Fi, or type.",
+      "insufficient-storage": "Not enough storage for the voice model. Free space, or type instead.",
+      "low-memory": "This phone is low on memory for on-device dictation. Close other apps, or type instead."
+    }[code] || "Dictation stopped. Your text so far is kept. Tap the mic to continue, or type.";
+    if (state.note) state.note.structureNote = msg;
+    toast(msg);
+    scribeFinish(false);
+  }
+  function startScribe(target) {
+    if (!state.note || state.note.finalized) return;
+    if (scribe.on) { if (scribe.target === target) stopScribe(false); else toast("Dictation is already running. Tap the mic to stop it first."); return; }
+    var V = window.SMD_VOICE;
+    if (!(V && V.listen && V.available && V.available().whisper)) {
+      var msg = "On-device voice is not part of this app build. Download the voice model in Settings > Voice models, or type instead.";
+      state.note.structureNote = msg; toast(msg); render(); return;
+    }
+    var el = target === "__dictation" ? document.getElementById("sgxDictation") : document.getElementById("sgxF-" + target);
+    scribe.on = true; scribe.target = target; scribe.cancelled = false; scribe.stopping = false;
+    scribe.base = el ? String(el.value || "") : ""; scribe.committed = ""; scribe.t0 = Date.now();
+    haptic("light");
+    scribePaint("Preparing on-device voice…"); scribeTick();
+    scribe.timer = setInterval(scribeTick, 500);
+    var handle = V.listen({
+      engine: "clinical", language: scribeLang(),
+      initialPrompt: "Surgical operative note dictation in Indian English. Terms include general anaesthesia, spinal anaesthesia, supine, lithotomy, incision, findings, gallbladder, appendix, hernia, sutured, drain, blood loss, specimen, post-operative instructions.",
+      onPartial: function (t) { if (scribe.on && !scribe.cancelled) scribeSet(scribeJoin(scribeJoin(scribe.base, scribe.committed), t)); },
+      onFlush: function (t) { if (scribe.on && !scribe.cancelled) { scribe.committed = scribeJoin(scribe.committed, t); scribeSet(scribeJoin(scribe.base, scribe.committed)); } },
+      onFinal: function (t) {
+        if (scribe.cancelled) return;
+        if (t) scribe.committed = scribeJoin(scribe.committed, t);
+        scribeSet(scribeJoin(scribe.base, scribe.committed));
+        scribeFinish(target === "__dictation");
+      },
+      onError: function (e) { if (!scribe.cancelled) scribeError(String(e || "")); },
+      onDownloadProgress: function (v) { scribePaint("Downloading voice model… " + Math.round((v || 0) * 100) + "% (first use, on Wi-Fi)"); },
+      onState: function (st) {
+        if (!scribe.on) return;
+        if (st === "listening" || st === "recording") scribePaint("Listening… speak the note, tap mic to stop");
+        else if (st === "transcribing") scribePaint("Transcribing on this device…");
+        else if (st === "preparing" || st === "downloading") scribePaint("Preparing on-device voice…");
+      }
+    });
+    if (!handle && scribe.on) { /* onError already fired */ }
+  }
+  function stopScribe(cancel) {
+    if (!scribe.on) return;
+    if (cancel) {
+      scribe.cancelled = true;
+      scribeSet(scribe.base);
+      try { window.SMD_VOICE.stop(); } catch (e) {}
+      scribeFinish(false);
+      return;
+    }
+    scribe.stopping = true;
+    scribePaint("Transcribing on this device…");
+    try { window.SMD_VOICE.stop(); } catch (e) { scribeFinish(scribe.target === "__dictation"); }
+    // If the engine never sends a final (older build), do not strand the UI in recording state.
+    setTimeout(function () { if (scribe.on && scribe.stopping) scribeFinish(scribe.target === "__dictation"); }, 20000);
+  }
+
   function structureNote() {
     var n = state.note, schema = state.noteSchema, mm = M();
     if (!n || !schema || !mm || !mm.applyExtraction) return;
@@ -1124,11 +1551,15 @@
       var res = mm.applyExtraction(schema.sections, n.values, n.provenance, r.fields || {}, text, "ai");
       n.values = res.values; n.provenance = res.provenance;
       n.audit = n.audit || []; n.audit.push({ a: "structure", applied: res.applied.map(function (x) { return x.k; }), rejected: res.rejected.length, engine: r.engine || "cloud" });
-      var parts = [res.applied.length + " field" + (res.applied.length === 1 ? "" : "s") + " filled from your dictation, amber until you confirm each"];
+      state.justFilled = {}; res.applied.forEach(function (x, i) { state.justFilled[x.k] = i + 1; });
+      var labelOf = {}; (schema.sections || []).forEach(function (sec) { (sec.fields || []).forEach(function (f) { labelOf[f.k] = f.label || f.k; }); });
+      var parts = [res.applied.length + " field" + (res.applied.length === 1 ? "" : "s") + " filled from your dictation" +
+        (res.applied.length ? " (" + res.applied.map(function (x) { return labelOf[x.k] || x.k; }).join(", ") + ")" : "") +
+        ", amber until you confirm each"];
       if (res.fabricated.length) parts.push(res.fabricated.length + " dropped for a number you did not say");
       if ((r.dropped || []).length) parts.push(r.dropped.length + " not allowed for AI");
       n.structureNote = parts.join(". ") + ".";
-      haptic("light"); render();
+      haptic(res.applied.length ? "success" : "warning"); render();
     }, function () { if (state.note === n) { n.structureNote = "Could not structure this dictation."; render(); } });
   }
 
@@ -1378,19 +1809,33 @@
     var comp = mm.noteCompleteness(schema.sections, n.values, n.provenance);
 
     var body = "";
-    if (n.finalized) {
-      body += '<div class="sgx-banner info">' + ic("verified") + " Finalised" +
-        (n.finalizedAt ? " on " + esc(n.finalizedAt) : "") + ". Editing reopens it as a draft.</div>";
-    } else {
-      body += '<div class="sgx-banner warn">' + ic("edit_note") +
-        " DRAFT. Nothing here is a record until you confirm every required field and finalise it.</div>";
-    }
-    body += '<div class="sgx-banner info">' + ic("palette") +
-      " Green is yours. Amber is generated structure you have not confirmed. Red is required and missing.</div>";
+    body += '<div class="sgx-notetitle"><h2>' + esc(schema.title) + '</h2><p>' +
+      (n.finalized ? "Finalised" + (n.finalizedAt ? " on " + esc(n.finalizedAt) : "") + ". Editing reopens it as a draft."
+        : "Draft. Nothing here is a record until you confirm every required field and finalise it.") + "</p>" +
+      '<div class="sgx-legend" aria-label="Field colours">' +
+      '<span><i class="dot ok"></i>Yours</span><span><i class="dot ai"></i>Generated, unconfirmed</span><span><i class="dot bad"></i>Required, missing</span></div></div>';
 
     body += '<div class="sgx-fld"><label for="sgxNoteLabel">Note label (no patient identifiers)</label>' +
       '<input id="sgxNoteLabel" type="text" data-sgx-label value="' + attr(n.label) + '" placeholder="e.g. Bed 12 lap chole"></div>';
 
+    if (!n.finalized) {
+      // Audio Scribe first (owner 2026-12-20): speak once, rows fill. Text kept on the note.
+      body += '<div class="sgx-card sgx-dictcard">' +
+        '<div class="sgx-dict-head"><h4>Audio Scribe</h4><span class="sgx-ondevice">' + ic("lock") + ' On-device voice</span></div>' +
+        '<p class="sgx-dict-note">Tap the mic and speak the note. It is transcribed on this phone, then MaiK fills the rows below. ' +
+        'MaiK only decides which field each thing you said belongs in. It never adds a fact, and a field with a number you did not say is dropped, not corrected.</p>' +
+        '<div class="sgx-microw">' +
+          '<button type="button" class="sgx-mic" data-sgx="scribemain" aria-pressed="false" aria-label="Start Audio Scribe dictation">' + micSVG() + orbHTML() + '</button>' +
+          '<span class="sgx-micmeta"><span id="sgxScribeStatus" role="status">Tap mic and speak. Rows fill automatically.</span>' +
+          '<span id="sgxScribeTimer" class="sgx-mictimer"></span></span>' +
+          '<button type="button" class="sgx-btn sgx-miccancel" data-sgx="scribecancel" hidden>Cancel</button>' +
+        '</div>' +
+        '<label class="sgx-dict-label" for="sgxDictation">Transcript (editable)</label>' +
+        '<textarea id="sgxDictation" class="sgx-dict-text" rows="5" placeholder="e.g. Under GA, supine, right subcostal incision. Findings: ...">' + esc(n.dictation || "") + '</textarea>' +
+        '<div class="sgx-btnrow"><button class="sgx-btn pri wide" data-sgx="notestructure">' + ic("auto_awesome") + " Structure with MaiK · fill all rows</button></div>" +
+        (n.structureNote ? '<div class="sgx-struct-note" role="status">' + esc(n.structureNote) + "</div>" : "") +
+        "</div>";
+    }
     schema.sections.forEach(function (sec) {
       body += '<div class="sgx-notesec"><div class="h">' + esc(sec.title) + "</div>" +
         (sec.note ? '<div class="n">' + esc(sec.note) + "</div>" : "");
@@ -1400,18 +1845,7 @@
       body += "</div>";
     });
 
-    if (!n.finalized) {
-      // Dictation -> fields (2026-09-11). Until now the server's "surgx-note" structuring had no
-      // client caller at all. The text is kept on the note so a re-render does not lose it.
-      body += '<div class="sgx-card"><h4>Dictation</h4>' +
-        '<div class="n">Type or paste what you did. MaiK only decides which field each thing you said belongs in. It never adds a fact, ' +
-        'and a field with a number you did not say is dropped, not corrected.</div>' +
-        '<textarea id="sgxDictation" rows="4" placeholder="e.g. Under GA, supine, right subcostal incision. Findings: ...">' + esc(n.dictation || "") + '</textarea>' +
-        '<div class="sgx-btnrow"><button class="sgx-btn" data-sgx="notestructure">' + ic("auto_awesome") + " Structure with MaiK</button></div>" +
-        (n.structureNote ? '<div class="n">' + esc(n.structureNote) + "</div>" : "") +
-        "</div>";
-    }
-    body += '<div class="sgx-card"><h4>Preview</h4><pre class="sgx-pre" id="sgxNotePreview">' +
+    body += '<div class="sgx-card sgx-previewcard"><h4>Preview</h4><pre class="sgx-pre" id="sgxNotePreview">' +
       esc(mm.renderNoteText(schema.sections, n.values, n.provenance, {
         title: schema.title, finalized: n.finalized, finalizedBy: n.finalizedBy, finalizedAt: n.finalizedAt
       })) + "</pre>" +
@@ -1441,7 +1875,8 @@
     var jumpTo = (comp.missing[0] || comp.unconfirmed[0] || {}).k || "";
     var sticky = '<div class="sgx-sticky"><div class="stat' + cls + '"' +
       (jumpTo ? ' data-sgx="notejump" data-k="' + attr(jumpTo) + '" role="button" tabindex="0" style="cursor:pointer;text-decoration:underline"' : "") +
-      ">" + stat + " · " + comp.filled + " of " + comp.total + " filled</div>" +
+      ">" + stat + '<span class="sub">' + comp.filled + " of " + comp.total + " filled" + '</span><span class="sgx-prog" aria-hidden="true"><i style="width:' +
+      (comp.total ? Math.round(comp.filled * 100 / comp.total) : 0) + '%"></i></span></div>' +
       '<button class="sgx-btn" data-sgx="notesave">' + ic("save") + " Save</button>" +
       (n.finalized
         ? '<button class="sgx-btn" data-sgx="noteunfinal">Reopen</button>'
@@ -1450,7 +1885,7 @@
           (isArmed("notefinal", "") ? ic("warning") + " Tap again to finalise" : "Finalise") + "</button>") +
       "</div>";
 
-    return head(schema.title, "01 · " + (n.finalized ? "Finalised" : "Draft")) + wrap(body) + sticky;
+    return head(schema.title, "01 · " + (n.finalized ? "Finalised" : "Draft"), { titleless: true }) + wrap(body, "sgx-notewrap") + sticky;
   }
 
   function renderField(f, n) {
@@ -1461,14 +1896,25 @@
     var cls = pv ? " is-" + pv : "";
     var provLabel = { clinician: "yours", voice: "dictated", ai: "generated", missing: "missing" }[pv] || "";
 
-    var h = '<div class="sgx-fld' + cls + '" data-fk="' + attr(f.k) + '">' +
+    var h = '<div class="sgx-fld' + cls + (state.justFilled && state.justFilled[f.k] ? " just-filled" : "") + '" data-fk="' + attr(f.k) + '"' +
+      ">" +
       '<label for="sgxF-' + attr(f.k) + '">' + esc(f.label) +
       (f.required ? ' <span class="req" title="Required">*</span>' : "") +
-      (f.aiFillable === false ? " " + ic("lock") : "") +
+      (f.aiFillable === false && f.type !== "choice" ? " " + ic("lock") : "") +
       (provLabel ? '<span class="sgx-prov ' + pv + '">' + provLabel + "</span>" : "") +
+      (f.type !== "choice" && !(state.note && state.note.finalized)
+        ? '<button type="button" class="sgx-fieldmic" data-sgx="fieldmic" data-k="' + attr(f.k) + '" aria-pressed="false" aria-label="Dictate into ' + attr(f.label) + '">' + micSVG("sm") + orbHTML() + "</button>" : "") +
       "</label>";
     if (f.help) h += '<div class="help">' + esc(f.help) + "</div>";
-    if (f.type === "text") {
+    if (f.type === "choice" && f.options && f.options.length) {
+      // Tap targets, one per option. The value is a plain string, so the note text, completeness
+      // and provenance treat it exactly like a typed field; a tap is the clinician's own act.
+      h += '<div class="sgx-choice" role="radiogroup" id="sgxF-' + attr(f.k) + '">' + f.options.map(function (o) {
+        var on = v === o;
+        return '<button type="button" class="sgx-chip' + (on ? " on" : "") + '" role="radio" aria-checked="' + (on ? "true" : "false") +
+          '" data-sgx="choice" data-k="' + attr(f.k) + '" data-v="' + attr(o) + '">' + esc(o) + "</button>";
+      }).join("") + "</div>";
+    } else if (f.type === "text") {
       h += '<input id="sgxF-' + attr(f.k) + '" type="text" data-sgx-field="' + attr(f.k) + '"' + (f.k === "patientRef" ? " data-phi-input" : "") + ' value="' + attr(v) +
         '" placeholder="' + attr(f.ph) + '">';
     } else {
@@ -1477,7 +1923,9 @@
     }
     // Confirmation is an explicit act. A dictated or generated field that reads correctly is still
     // not a field the surgeon has put their name to, and an operative note is signed.
-    if (v.trim() && pv !== "clinician") {
+    if (f.type === "choice") {
+      // A tap IS the confirmation; there is no separate Confirm step for a choice.
+    } else if (v.trim() && pv !== "clinician") {
       h += '<button class="sgx-confirm" data-sgx="confirm" data-k="' + attr(f.k) + '">' + ic("check") + " Confirm as mine</button>";
     } else if (v.trim() && pv === "clinician") {
       h += '<button class="sgx-confirm done" data-sgx="confirm" data-k="' + attr(f.k) + '" disabled>' + ic("check_circle") + " Confirmed</button>";
@@ -1513,7 +1961,18 @@
      render + events
      ═══════════════════════════════════════════════════════════════════════ */
 
+  /* One shared picture bank (owner 2026-11-23): the Image Library's pictures and animations for this operation's topic. */
+  function relatedPictures(r) {
+    var box = r === "procedure" && document.getElementById("sgxRelated"), p = state.proc;
+    var names = p && p.title ? [p.title].concat(p.aliases || []) : [];
+    // Owner 2026-12-03: every chapter also gets the bank pictures its lines illustrate, placed after that line.
+    var cards = r === "procedure" && p && p.id && window.SMD_IMGLIB && window.SMD_IMGLIB.inline && document.querySelector(".sgx-wrap");
+    if (cards) window.SMD_IMGLIB.inline(cards, { screen: "sgx", id: p.id });
+    if (!box || !names.length || !window.SMD_IMGLIB || !window.SMD_IMGLIB.strip) return;
+    window.SMD_IMGLIB.strip(box, names);
+  }
   function render() {
+    fsClose();
     var r = routeHead();
     var html;
     switch (r) {
@@ -1530,8 +1989,32 @@
       case "note": html = screenNote(); break;
       default: html = screenHome();
     }
+    if (html && r === "note" && tabletSplit()) html = noteSplit(html, routeArg());
     if (html) paint(html);
+    relatedPictures(r);
     try { if (ST()) ST().setLastSection(r); } catch (e) {}
+  }
+
+  /* iPad, landscape regular width (vault/plans/iPad-Standards.md rule 2): an open note sits beside
+   * the list of notes on this device, the selected one highlighted, instead of a full-screen push.
+   * Phones and Split View never take this path. It reads the same listNotes() the Notes screen
+   * shows; nothing is saved, loaded or changed here. */
+  function tabletSplit() {
+    try { return document.documentElement.classList.contains("smd-tablet") && window.innerWidth >= 1000; } catch (e) { return false; }
+  }
+  function noteSplit(html, currentId) {
+    var st = ST(), ns = NS(), list;
+    if (!st || !ns) return html;
+    try { list = st.listNotes(); } catch (e) { return html; }
+    var rows = list.length ? list.map(function (n) {
+      var t = ns.SCHEMAS[n.type], on = n.id === currentId;
+      return '<button class="sgx-row' + (on ? " on" : "") + '" data-sgx="noteswap" data-r="note/' + attr(n.id) + '"' + (on ? ' aria-current="true"' : "") + ">" +
+        '<span class="tx"><span class="tt">' + esc(n.label || (t ? t.title : "Note")) + "</span>" +
+        '<span class="sb">' + esc(t ? t.title : n.type) + " · " + (n.finalized ? "finalised" : "draft") + "</span></span></button>";
+    }).join("") : '<div class="sgx-empty">No saved notes on this device yet.</div>';
+    return '<div class="sgx-split"><aside class="sgx-split-list" aria-label="Notes on this device">' +
+      '<div class="sgx-seclabel">On this device</div>' + rows + "</aside>" +
+      '<div class="sgx-split-main">' + html + "</div></div>";
   }
 
   /* Live field editing without a re-render: repainting the whole screen on every keystroke would
@@ -1580,7 +2063,22 @@
 
       if (act === "close") { haptic("light"); if (window.SURGX) window.SURGX.close(); return; }
       if (act === "back") { haptic("light"); back(); return; }
+      if (act === "fs") { haptic("light"); fsOpen(t.parentNode); return; }
+      if (act === "fsx") { haptic("light"); fsClose(); return; }
       if (act === "go") { haptic("light"); go(t.getAttribute("data-r")); return; }
+      // iPad split: picking another note from the side list swaps the detail in place (no deeper stack).
+      if (act === "noteswap") {
+        haptic("light");
+        var dest = t.getAttribute("data-r"), cur = state.note;
+        var go2 = function () { replace(dest); try { state.host.scrollTop = 0; } catch (e) {} };
+        // Notes save only on Save, so the open draft is saved first (silently, as the hand-offs below do):
+        // one tap on the side list must never drop what was typed. A finalised note is not re-saved; a new
+        // note with nothing typed is not saved. If the save fails, the switch does not happen.
+        var typed = cur && cur.values && Object.keys(cur.values).some(function (k) { return String(cur.values[k] || "").trim(); });
+        if (cur && !cur.finalized && !cur.__failed && !cur.__loadingFor && (cur.id || typed)) { saveNote(true).then(function (ok) { if (ok) go2(); }); }
+        else go2();
+        return;
+      }
       if (act === "retry") { state.protoIndex = null; state.procList = null; state.evList = null; state.caseList = null; render(); return; }
 
       if (act === "calc") { openCalc(t.getAttribute("data-id")); return; }
@@ -1713,9 +2211,10 @@
       }
 
       // procedures
-      if (act === "tab") { state.procTab = t.getAttribute("data-id"); render(); try { state.host.scrollTop = 0; } catch (er) {} return; }
+      if (act === "tab") { state.procTab = t.getAttribute("data-id"); render(); try { state.host.scrollTop = 0; } catch (er) {} try { var sOn = state.host.querySelector(".sgx-secbtn.on"); if (sOn && sOn.parentNode) sOn.parentNode.scrollLeft = Math.max(0, sOn.offsetLeft - 16); } catch (er2) {} return; }
 
       // cases
+      if (act === "spec") { state.spec = t.getAttribute("data-id") || ""; haptic("light"); render(); return; }
       if (act === "level") { state.caseLevel = t.getAttribute("data-id"); state.kase = null; render(); return; }
       if (act === "answer") {
         var dp = t.getAttribute("data-dp"), opt = t.getAttribute("data-opt");
@@ -1743,6 +2242,19 @@
       }
       if (act === "mknote") { createNote(t.getAttribute("data-t"), t.getAttribute("data-tpl")); return; }
       if (act === "notestructure") { structureNote(); return; }
+      if (act === "scribemain") { startScribe("__dictation"); return; }
+      if (act === "scribecancel") { stopScribe(true); return; }
+      if (act === "fieldmic") { startScribe(t.getAttribute("data-k")); return; }
+      if (act === "choice") {
+        if (!state.note || state.note.finalized) return;
+        var ck = t.getAttribute("data-k"), cv = t.getAttribute("data-v");
+        // Tapping the selected option again clears it, so a mis-tap is undoable without a reset.
+        if (state.note.values[ck] === cv) { state.note.values[ck] = ""; state.note.provenance[ck] = "missing"; }
+        else { state.note.values[ck] = cv; state.note.provenance[ck] = "clinician"; }
+        haptic("light");
+        render();
+        return;
+      }
       if (act === "confirm") {
         var fk = t.getAttribute("data-k");
         if (!state.note) return;
@@ -2023,7 +2535,7 @@
         var txt = noteText();
         try {
           if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(txt).then(function () { toast("Copied"); }, function () { toast("Could not copy"); });
+            navigator.clipboard.writeText(txt).then(function () { try { window.SMD_HAPTICS && SMD_HAPTICS.success(); } catch (e0) {} toast("Copied"); }, function () { toast("Could not copy"); });
             return;
           }
         } catch (er) {}
@@ -2034,7 +2546,7 @@
         var txt2 = noteText();
         if (!state.note.finalized) { toast("Finalise the note before sharing it"); return; }
         try {
-          if (navigator.share) { navigator.share({ text: txt2 }); return; }
+          if (navigator.share) { try { window.SMD_HAPTICS && SMD_HAPTICS.light(); } catch (e0) {} navigator.share({ text: txt2 }); return; }
         } catch (er) {}
         toast("Sharing is unavailable on this device");
         return;
@@ -2061,6 +2573,17 @@
       var el = e.target;
       if (el && el.getAttribute && el.getAttribute("data-sgx-field") != null) { onFieldInput(el); return; }
       if (el && el.hasAttribute && el.hasAttribute("data-sgx-label")) { if (state.note) state.note.label = el.value; return; }
+      if (el && el.id === "sgxFind") {
+        state.find = el.value;
+        clearTimeout(rootEl.__fT);
+        rootEl.__fT = setTimeout(function () {
+          var pos = el.selectionStart;
+          render();
+          var again = state.root.querySelector("#sgxFind");
+          if (again) { again.focus(); try { again.setSelectionRange(pos, pos); } catch (er) {} }
+        }, 220);
+        return;
+      }
       if (el && el.id === "sgxEvQ") {
         state.evQuery = el.value;
         clearTimeout(rootEl.__evT);
@@ -2086,13 +2609,16 @@
       rootEl.innerHTML = '<div class="sgx-scroll" id="surgxScroll"></div>';
       state.host = rootEl.querySelector("#surgxScroll");
     }
-    if (!_wired) { wire(rootEl); _wired = true; }
+    if (!_wired) {
+      wire(rootEl); _wired = true;
+      try { window.addEventListener("resize", fsOrient); window.addEventListener("orientationchange", function () { setTimeout(fsOrient, 300); }); } catch (e) {}
+    }
     state.stack = ["home"];
     if (deepRoute && /^[a-z]+(\/[A-Za-z0-9_.-]+)?$/.test(deepRoute)) state.stack.push(deepRoute);
     render();
   }
 
-  function onClose() { /* state is intentionally retained so reopening returns you to context */ }
+  function onClose() { fsClose(); /* other state is intentionally retained so reopening returns you to context */ }
 
   // _mdLite is exposed for the same reason _state is: the evidence-review renderer is a small parser
   // and needs a runnable check (test/run-surgx-md-ui.mjs). It is pure and reads no state.

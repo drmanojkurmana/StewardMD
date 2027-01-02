@@ -3,7 +3,7 @@
  "module": "ahm-gib",
  "subject": "adult-health-medicine",
  "title": "GI bleeding: grading, resuscitation and restarting antithrombotics",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "Every GI bleed starts with **resuscitation**. Classify the bleed as upper (within reach of a gastroscope), colonic, or small bowel, using haematemesis, melaena, haematochezia or a positive nasogastric aspirate. Severe bleeding means persistent bleeding in the first 24 hours, need for transfusion, a haematocrit fall above 20 percent, or rebleeding after 24 hours of stability. Score upper bleeds with the **Glasgow-Blatchford score**. A score of 0 to 1 allows early outpatient endoscopy.",
@@ -111,6 +111,17 @@
    }
   },
   {
+   "tx": "The scan shows active contrast extravasation marked as an **embolisation** target in an unstable bleed. A **shock index** above 1 after resuscitation means instability and calls for urgent **CT angiography**, then embolisation when positive. Stable cases instead follow the Oakland score toward admission or outpatient colonoscopy. In a shocked patient with haematochezia, always exclude an upper source first.",
+   "say": "The CT shows active bleeding marked as an embolisation target, with a note that the shock index is above 1. The shock index is heart rate divided by systolic pressure, and a value above 1 after resuscitation means an unstable bleed that needs CT angiography and then embolisation when positive. Stable patients are scored with the Oakland score for admission or outpatient care, and an upper source must be excluded in a shocked patient with haematochezia.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/ahm-gib-gen1.webp",
+    "alt": "Axial abdominal contrast CT with arrows marking a shock index above 1 and active extravasation as an embolisation target.",
+    "caption": "Active bleed on abdominal CT marked for embolisation. Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Before any **non-urgent endoscopy**, sort the planned procedure by **bleeding risk**. Low-risk examinations such as gastroscopy and colonoscopy usually go ahead on single or dual antiplatelets. The **DOAC** is held on the day of the procedure, and warfarin needs an **INR** within the therapeutic range. High-risk work, including **polypectomy**, **sphincterotomy** and **variceal ligation**, needs a planned hold. Urgent life-saving endoscopy should not wait for drug washout.",
    "say": "Before any non-urgent endoscopy, sort the planned procedure by bleeding risk. Low-risk examinations, such as gastroscopy and colonoscopy, usually go ahead on single or dual antiplatelets. Hold the DOAC for the day of the procedure, and check that warfarin gives an INR within the therapeutic range. High-risk work, including polypectomy, sphincterotomy and variceal ligation, needs a planned hold. Warfarin is stopped five days beforehand, with the INR confirmed under 1.5. Urgent life-saving endoscopy should not wait for antithrombotic washout. Anticoagulation is generally resumed after the procedure, not abandoned.",
    "vis": {
@@ -140,6 +151,51 @@
       "Aspirin alone",
       "Continue",
       "Not needed"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Every GI bleed starts with resuscitation. Score upper bleeds with the **Glasgow-Blatchford score**. A score of 0 to 1 allows early outpatient endoscopy. A shock index above 1 after resuscitation means an unstable bleed needing CT angiography, then embolisation. An Oakland score of 8 or less can go home. Continue aspirin for secondary prevention and stop it for primary prevention. Reverse warfarin only for severe bleeding, because vitamin K does not give rapid haemostasis. Platelet transfusion is not routine.",
+   "say": "High-yield for the exam: Every GI bleed starts with resuscitation. Score upper bleeds with the Glasgow-Blatchford score. A score of 0 to 1 allows early outpatient endoscopy. A shock index above 1 after resuscitation means an unstable bleed needing CT angiography, then embolisation. An Oakland score of 8 or less can go home. Continue aspirin for secondary prevention and stop it for primary prevention. Reverse warfarin only for severe bleeding, because vitamin K does not give rapid haemostasis. Platelet transfusion is not routine.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Glasgow-Blatchford 0 to 1",
+      "Early outpatient endoscopy"
+     ],
+     [
+      "Shock index above 1",
+      "CT angiography then embolisation"
+     ],
+     [
+      "Oakland 8 or less",
+      "Home with outpatient colonoscopy"
+     ],
+     [
+      "Oakland above 8",
+      "Admit the stable patient"
+     ],
+     [
+      "Secondary prevention aspirin",
+      "Continue it"
+     ],
+     [
+      "Primary prevention aspirin",
+      "Stop it"
+     ],
+     [
+      "Warfarin reversal",
+      "Vitamin K is not rapid"
+     ],
+     [
+      "Platelet transfusion",
+      "Not routine in this bleed"
      ]
     ]
    }

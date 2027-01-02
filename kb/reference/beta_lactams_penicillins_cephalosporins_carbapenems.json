@@ -1,6 +1,7 @@
 {
  "id": "beta_lactams_penicillins_cephalosporins_carbapenems",
  "name": "Beta-Lactams: Penicillins, Cephalosporins and Carbapenems",
+ "hyTerms": ["PBP acylation","peptidoglycan crosslinking","beta-lactamases","EBV amoxicillin rash","Cefazolin","ceftriaxone meninges","ceftaroline MRSA","Ertapenem","pseudomonas","Cross reactivity 2 percent","Cultures before first dose","Skin testing","anaphylaxis labels","Bilirubin","Meropenem","neutropenia"],
  "aliases": [
   "Penicillin families and rashes",
   "Cephalosporin generations",
@@ -35,5 +36,23 @@
    "Skin testing in anaphylaxis labels",
    "Bilirubin with gallbladder in ceftriaxone neonates"
   ]
- }
+ },
+ "figures": [
+  {
+   "id": "beta-lactams-penicillins-cephalosporins-carbapenems-fig1",
+   "type": "image",
+   "title": "Beta Lactam Action Spectrum",
+   "src": "v1/kb/media/beta-lactams-penicillins-cephalosporins-carbapenems-fig1.webp",
+   "alt": "Bacterial wall diagram showing beta lactam acylation of PBP, lysis, plus spectrum and allergy boxes",
+   "caption": "Bacterial wall diagram of beta lactam action and spectrum. Illustration: StewardMD original.",
+   "ar": 1.3405
+  }
+ ],
+ "algorithms": [
+  {
+   "id": "beta_lactams_penicillins_cephalosporins_carbapenems-beta-lactams-penicillins-cephalosporins-carbapenems-antimicrobial-stewardship-clinical-management-idsa-icmr-eucast",
+   "title": "Beta-Lactams (Penicillins, Cephalosporins & Carbapenems) Antimicrobial Stewardship & Clinical Management (IDSA / ICMR / EUCAST)",
+   "page": "/kb/pathways/beta-lactams-penicillins-cephalosporins-carbapenems-antimicrobial-stewardship-clinical-management-idsa-icmr-eucast.html"
+  }
+ ]
 }

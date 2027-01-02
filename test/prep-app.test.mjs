@@ -143,7 +143,7 @@ test("overlay releases: a new folder per release, the earlier folders' cached co
   assert.deepEqual(P.oldOverlays("medcov2"), ["medcov"]);
   assert.deepEqual(P.oldOverlays("medcov4"), ["medcov", "medcov2", "medcov3"]);
   assert.deepEqual(P.oldOverlays("medcov"), []); assert.deepEqual(P.oldOverlays("radnotes"), []);
-  assert.match(read("prep.js"), /medicine: \["medcov4", "maik1", "maiktopic1", "ck2", "gap1013a", "gap1013b", "gap1013c", "gap1013e"(, "maiknuc\d+")*\], anaesthesia: \["gap1013a", "gap1013c"(, "maiknuc\d+")*\], pathology: \["maik1", "maiktopic1", "maikbook2"\], pharmacology: \["maik1", "maiktopic1", "gap1013d", "gap1013e"\], "ss-pulmonology": \["medcov4", "maik29", "maikfill4", "maikfill7"(, "maik(?:ss|nuc)\d+")*\], "ss-cardiology": \["maik29", "maikfill1"(, "maik(?:ss|nuc)\d+")*\], "ss-critical-care": \["maik29", "maikfill2"(, "maik(?:ss|nuc)\d+")*\], "ss-endocrinology": \["maik29", "maik30", "maikfill4", "maikfill8", "maikfill9"(, "maik(?:ss|nuc)\d+")*\], "ss-nephrology": \["maik29", "maikfill2", "maikss281"(, "maik(?:ss|nuc)\d+")*\]/, "maikfill0-9 join the SS subjects (maik29/maik30 intact)");
+  assert.match(read("prep.js"), /medicine: \["medcov4", "maik1", "maiktopic1", "ck2", "gap1013a", "gap1013b", "gap1013c", "gap1013e"(, "maiknuc\d+")*\], anaesthesia: \["gap1013a", "gap1013c"(, "maiknuc\d+")*\], pathology: \["maik1", "maiktopic1", "maikbook2"(, "maiknuc\d+")*\], pharmacology: \["maik1", "maiktopic1", "gap1013d", "gap1013e"(, "maiknuc\d+")*\], "ss-pulmonology": \["medcov4", "maik29", "maikfill4", "maikfill7"(, "maik(?:ss|nuc)\d+")*\], "ss-cardiology": \["maik29", "maikfill1"(, "maik(?:ss|nuc)\d+")*\], "ss-critical-care": \["maik29", "maikfill2"(, "maik(?:ss|nuc)\d+")*\], "ss-endocrinology": \["maik29", "maik30", "maikfill4", "maikfill8", "maikfill9"(, "maik(?:ss|nuc)\d+")*\], "ss-nephrology": \["maik29", "maikfill2", "maikss281"(, "maik(?:ss|nuc)\d+")*\]/, "maikfill0-9 join the SS subjects (maik29/maik30 intact)");
   assert.match(read("prep.js"), /"ss-endocrinology": \["maik29", "maik30", "maikfill4", "maikfill8", "maikfill9"(, "maik(?:ss|nuc)\d+")*\]/, "maik30 wires sen-monogenic-diabetes (maikfill4/8/9 join)");
   assert.match(read("prep.js"), /"ss-infectious-diseases": \["maiktopic1", "maik26", "maikfill0", "maikfill2", "maikss280"(, "maik(?:ss|nuc)\d+")*\]/, "maikfill0 wires the pilot modules");
   assert.match(read("prep.js"), /"mcc-chronic-care": \["maik23", "maik24", "maik27", "maikfill1", "maikfill7"(, "maiknuc\d+")*\]/, "maikfill1/maikfill7 wire mcc-chronic-care");
@@ -190,12 +190,50 @@ test("loader: ON by default (owner 2026-10-06); smd_prep=0 or ?prep=0 turns it o
 });
 
 test("loader: first open injects the stylesheet and scripts in order at one token", () => {
-  const on = loaderIn("?prep=1", {});
+  const on = loaderIn("?prep=1&spotify=0&study=0&medigram=0", {});   // the base list; Spotify, Study Studio and PrepReels are covered below
   on.win.PREP.open();
   const L = on.win.PREP_LOADER;
   assert.deepEqual(on.added.map((e) => e.href || e.src), [...L.CSS, ...L.JS].map((f) => "/" + f + "?v=" + L.V));
   assert.ok(on.added.filter((e) => e.tag === "script").every((e) => e.async === false));
   assert.ok(L.JS.indexOf("specialty-core.js") < L.JS.indexOf("prep.js"));
+});
+
+test("loader: PrepReels is ON by default (owner 2026-11-17); ?medigram=0 keeps its files from loading", () => {
+  const on = loaderIn("?prep=1&spotify=0&study=0", {});
+  on.win.PREP.open();
+  const got = on.added.map((e) => e.href || e.src);
+  assert.ok(got.some((u) => /\/prep-medigram\.js\?/.test(u)) && got.some((u) => /\/prep-medigram\.css\?/.test(u)), "PrepReels files load by default");
+  const off = loaderIn("?prep=1&spotify=0&study=0&medigram=0", {});
+  off.win.PREP.open();
+  assert.ok(!off.added.some((e) => /prep-medigram/.test(e.href || e.src || "")), "no PrepReels files when off");
+  const storedOff = loaderIn("?prep=1&spotify=0&study=0", { smd_prep_medigram: "0" });
+  storedOff.win.PREP.open();
+  assert.ok(!storedOff.added.some((e) => /prep-medigram/.test(e.href || e.src || "")), "stored 0 turns it off");
+});
+
+test("loader: Study Studio is ON by default (owner 2026-11-15); ?study=0 keeps its files from loading", () => {
+  const on = loaderIn("?prep=1&spotify=0", {});
+  on.win.PREP.open();
+  const got = on.added.map((e) => e.href || e.src);
+  assert.ok(got.some((u) => /\/study\.js\?/.test(u)) && got.some((u) => /\/study\.css\?/.test(u)));
+  const off = loaderIn("?prep=1&spotify=0&study=0", {});
+  off.win.PREP.open();
+  assert.ok(!off.added.some((e) => /\/study\./.test(e.href || e.src || "")));
+});
+
+test("loader: Spotify is OFF by default (owner 2026-11-11); ?spotify=1 or the Settings switch loads it", () => {
+  const off = loaderIn("?prep=1", {});
+  off.win.PREP.open();
+  assert.ok(!off.added.some((e) => /prep-sound/.test(e.href || e.src || "")), "no Spotify files by default");
+  const on = loaderIn("?prep=1&spotify=1", {});
+  on.win.PREP.open();
+  const got = on.added.map((e) => e.href || e.src);
+  assert.ok(got.some((u) => /\/prep-sound-spotify\.js\?/.test(u)) && got.some((u) => /\/prep-sound-player\.js\?/.test(u)));
+  assert.match(read("prep-loader.js"), /getItem\("smd_prep_sound_spotify"\) === "1"/);
+  assert.match(read("prep-loader.js"), /function loadSpotify\(\)/);
+  const plan = read("prep-plan.js");
+  assert.match(plan, /data-act="p-spotify" data-v="1"/);
+  assert.match(plan, /G\.PREP_LOADER\.loadSpotify\(\)/);
 });
 
 test("wiring: index.html boots only the loader, at the loader's token; home, back and the bundle know PrepNucleus", () => {
@@ -320,6 +358,12 @@ test("arena local stats: 30 day row oldest first, accuracy by subject weakest fi
   const acc = AR.accuracyBySubject({ "ana-a": { t: 10, ok: 9 }, "ana-b": { t: 10, ok: 3 }, "phy-a": { t: 4, ok: 1 }, "x-1": { t: 0, ok: 0 }, "zz": { t: 3, ok: 3 } },
     (m) => ({ ana: "anatomy", phy: "physiology" })[m.split("-")[0]] || null);
   assert.deepEqual(acc.map((x) => [x.sid, x.t, x.ok, x.pct]), [["physiology", 4, 1, 25], ["anatomy", 20, 12, 60]]);
+});
+
+test("battle timer: 50 seconds a question by default (owner 2026-12-16), the server's secs win when sent", () => {
+  assert.equal(AR.battleNew().secs, 50);
+  assert.equal(AR.battleStep(AR.battleNew(), { t: "match", id: "m", opp: { name: "R", rating: 1200 }, n: 7 }, 0).secs, 50, "no secs in the match message");
+  assert.equal(AR.battleStep(AR.battleNew(), { t: "match", id: "m", opp: { name: "R", rating: 1200 }, n: 7, secs: 50 }, 0).secs, 50);
 });
 
 test("battle state machine: queue, match, rounds, end; busy, slow, nobody, resume, forfeit; bad messages ignored", () => {
@@ -499,8 +543,9 @@ test("image credit chip, sheet, and menu screen wiring", () => {
   const J = read("prep.js");
   const Y = read("prep-pyq.js");
   const C = read("prep.css");
-  assert.match(Y, /pn-img-credit-chip/, "prep-pyq renders credit chip when credit or licence is present");
-  assert.match(C, /\.pn-img-credit-chip/, "prep.css contains credit chip styles");
+  assert.match(Y, /pn-img-credit-foot/, "prep-pyq renders the credit footer when credit or licence is present");
+  assert.doesNotMatch(Y.slice(Y.indexOf("function figure"), Y.indexOf("function creditFoot")), /img-credit/, "the credit is not rendered with the question image (answered only)");
+  assert.match(C, /\.pn-img-credit-foot[^{]*\{[^}]*\}[\s\S]*font-size: 10px/, "prep.css sets the credit footer to 10px");
   assert.match(C, /\.pn-credit-sheet/, "prep.css contains credit sheet styles");
   assert.match(J, /openCreditSheet/, "prep.js defines openCreditSheet");
   assert.match(J, /closeCreditSheet/, "prep.js defines closeCreditSheet");
@@ -509,3 +554,34 @@ test("image credit chip, sheet, and menu screen wiring", () => {
   assert.match(J, /if \(closeCreditSheet\(\)\) return true;/, "back() closes credit sheet first");
 });
 
+// Owner 2026-12-19: "create mcqs" from MaiK opened the wrong module. Real module list, the words a doctor types.
+test("findModule on the real list: spelling, short forms and a shared general word", () => {
+  const tax = JSON.parse(read("prep/taxonomy.json"));
+  const mbbs = tax.branches[0].subjects, all = tax.branches.flatMap((b) => b.subjects);
+  const title = (q, list = mbbs) => { const h = P.findModule(list, q); if (!h) return null; if (!h.module) return "subject " + h.subject;
+    const sb = list.find((x) => x.id === h.subject); return sb.id + ": " + sb.sections.flatMap((c) => c.modules).find((m) => m.id === h.module).name.en; };
+  for (const [q, want] of [["acute leukemia", /^medicine: Acute leukaemias/], ["heart failure", /^medicine: Heart failure/], ["stroke", /^medicine: Stroke/], ["diabetes", /^medicine: Diabetes/], ["tb", /^medicine: Tuberculosis/],
+    ["MI", /^medicine: Acute coronary/], ["renal failure", /^medicine: Acute kidney/], ["anemia", /^medicine: .*anaemia/], ["pharmacology", /^subject pharmacology$/], ["beta blockers", /^pharmacology: Beta/]]) assert.match(String(title(q)), want, q);
+  assert.equal(title("medical oncology", all), "subject ss-medical-oncology");
+  assert.equal(title("acute disease"), null, "general words alone pick nothing");
+});
+
+test("findModule on the real list: common chat topics land on their own module (iPhone 2026-12-23)", () => {
+  const tax = JSON.parse(read("prep/taxonomy.json"));
+  const mbbs = tax.branches[0].subjects;
+  const title = (q) => { const h = P.findModule(mbbs, q); if (!h) return null; if (!h.module) return "subject " + h.subject;
+    const sb = mbbs.find((x) => x.id === h.subject); return sb.id + ": " + sb.sections.flatMap((c) => c.modules).find((m) => m.id === h.module).name.en; };
+  assert.match(String(title("hypertension")), /^medicine: Systemic hypertension/, "not cirrhosis and portal hypertension");
+  assert.match(String(title("rheumatic fever")), /^medicine: Valvular and rheumatic/, "not rheumatoid arthritis");
+  assert.match(String(title("appendicitis")), /^surgery: Appendix/);
+  assert.match(String(title("preeclampsia")), /^obstetrics-gynaecology: Hypertensive disorders/);
+  assert.equal(title("cardiology"), "subject medicine", "a section named outright opens its subject");
+  assert.match(String(title("heart failure")), /^medicine: Heart failure/);
+});
+
+test("findModule: generic words (examination, findings, spectrum) never pick the module alone (iPhone 2026-12-23)", () => {
+  const subs = [{ id: "medicine", name: { en: "Medicine" }, sections: [{ id: "s1", name: { en: "Neurology" }, modules: [{ id: "neuro-exam", name: { en: "Neurological examination" } }] },
+    { id: "s2", name: { en: "Electrolytes" }, modules: [{ id: "k", name: { en: "Potassium disorders and hyperkalaemia" } }] }] }];
+  assert.deepEqual(P.findModule(subs, "ecg findings in hyperkalaemia"), { subject: "medicine", module: "k" });
+  assert.equal(P.findModule(subs, "abdominal examination"), null);
+});

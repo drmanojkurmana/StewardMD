@@ -1,0 +1,135 @@
+{
+ "id": "os1-describe",
+ "unit": "os1",
+ "level": "mbbs",
+ "minutes": 4,
+ "review": "ai_drafted",
+ "title": {
+  "en": "Say what you see on an X-ray",
+  "hi": "एक्स-रे पर जो दिखे उसे कहना"
+ },
+ "idea": {
+  "en": "Every fracture can be told over the phone in one sentence.",
+  "hi": "हर फ्रैक्चर को फ़ोन पर एक वाक्य में बताया जा सकता है।"
+ },
+ "see": {
+  "img": "films/colles.webp",
+  "alt": {
+   "en": "Two wrist films: the broken end of the radius has shifted and tilted back",
+   "hi": "कलाई की दो फ़िल्में: radius का टूटा सिरा खिसका और पीछे झुका है"
+  },
+  "caption": {
+   "en": "A break at the lower end of the radius, two views",
+   "hi": "Radius के निचले सिरे का फ्रैक्चर, दो व्यू"
+  },
+  "credit": "Drawn from BodyParts3D, © The Database Center for Life Science, CC BY 4.0",
+  "hotspots": [
+   {
+    "x": 0.23,
+    "y": 0.46,
+    "label": {
+     "en": "Front view",
+     "hi": "सामने का व्यू"
+    },
+    "note": {
+     "en": "Look for shortening and tilt to the thumb side.",
+     "hi": "छोटा होना और अंगूठे की ओर झुकाव देखें।"
+    }
+   },
+   {
+    "x": 0.72,
+    "y": 0.42,
+    "label": {
+     "en": "Side view",
+     "hi": "बगल का व्यू"
+    },
+    "note": {
+     "en": "The end has tilted towards the back of the hand.",
+     "hi": "सिरा हाथ की पीठ की ओर झुका है।"
+    }
+   }
+  ]
+ },
+ "why": {
+  "steps": [
+   {
+    "en": "Check the name, side and date first.",
+    "hi": "पहले नाम, तरफ़ और तारीख देखें।"
+   },
+   {
+    "en": "Two views, two joints. One view hides half of all shifts.",
+    "hi": "दो व्यू, दो जोड़। एक व्यू आधी बात छिपाता है।"
+   },
+   {
+    "en": "Say the bone, the place and the pattern: across, slanting, spiral, in pieces.",
+    "hi": "हड्डी, जगह और पैटर्न बताएँ: आड़ा, तिरछा, सर्पिल, टुकड़ों में।"
+   },
+   {
+    "en": "Then how the far piece moved: shifted, tilted, turned, shortened.",
+    "hi": "फिर दूर का टुकड़ा कैसे हिला: खिसका, झुका, घूमा, छोटा हुआ।"
+   },
+   {
+    "en": "End with two words: open or closed, into the joint or not.",
+    "hi": "अंत में: खुला या बंद, जोड़ में गया या नहीं।"
+   }
+  ],
+  "analogy": {
+   "en": "Like giving directions: the place first, then which way it turned.",
+   "hi": "जैसे रास्ता बताना: पहले जगह, फिर किस ओर मुड़ा।"
+  }
+ },
+ "spot": [
+  {
+   "en": "We always describe where the far piece went.",
+   "hi": "हम हमेशा दूर वाले टुकड़े की दिशा बताते हैं।"
+  },
+  {
+   "en": "A fat pad at the elbow can be the only sign.",
+   "hi": "कोहनी पर fat pad ही अकेला संकेत हो सकता है।"
+  }
+ ],
+ "todo": [
+  {
+   "en": "Describe one X-ray aloud today in one sentence, then let a senior correct it.",
+   "hi": "आज एक एक्स-रे एक वाक्य में बोलकर बताएँ, फिर सीनियर से सुधरवाएँ।"
+  }
+ ],
+ "remember": {
+  "en": "Bone, place, pattern, shift, skin, joint.",
+  "hi": "हड्डी, जगह, पैटर्न, खिसकना, त्वचा, जोड़।"
+ },
+ "check": [
+  {
+   "q": {
+    "en": "A film shows the lower radius with its end tilted to the back. What is the tilt called?",
+    "hi": "फ़िल्म में radius का निचला सिरा पीछे झुका है। इसे क्या कहते हैं?"
+   },
+   "o": [
+    {
+     "en": "Dorsal tilt",
+     "hi": "Dorsal tilt"
+    },
+    {
+     "en": "Volar tilt",
+     "hi": "Volar tilt"
+    },
+    {
+     "en": "Rotation",
+     "hi": "Rotation"
+    }
+   ],
+   "a": 0,
+   "why": {
+    "en": "Back of the hand is dorsal. This is the Colles pattern.",
+    "hi": "हाथ की पीठ dorsal है। यह Colles पैटर्न है।"
+   }
+  }
+ ],
+ "test": {
+  "mcqTopic": "ort-fracture-principles"
+ },
+ "glossary": [],
+ "sources": [
+  "ICMR Standard Treatment Workflow: Fracture distal end radius, https://icmr.gov.in/icmrobject/uploads/STWs/1726645316_3_fracture_distal_end_radius.pdf"
+ ]
+}

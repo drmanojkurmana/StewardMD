@@ -1,0 +1,265 @@
+{
+  "id": "cutaneous_tuberculosis",
+  "name": "Cutaneous tuberculosis",
+  "hyTerms": [
+    "Skin biopsy",
+    "Ziehl-Neelsen stain, PCR and culture",
+    "Tuberculin skin test or interferon-gamma release assay",
+    "Chest radiograph and other imaging",
+    "HIV test",
+    "Leprosy",
+    "Sarcoidosis",
+    "Atypical mycobacterial infection",
+    "Viral wart",
+    "Syphilis or Crohn disease",
+    "Combination anti-tuberculosis treatment",
+    "Drug-resistant disease",
+    "Screen for internal tuberculosis and HIV",
+    "Surgery"
+  ],
+  "aliases": [
+    "skin tuberculosis",
+    "lupus vulgaris",
+    "scrofuloderma",
+    "tuberculosis verrucosa cutis",
+    "TB of the skin",
+    "orificial tuberculosis"
+  ],
+  "class": "infective",
+  "system": "Dermatology / Infectious disease",
+  "specialty": "Dermatology / Infectious Diseases",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Cutaneous tuberculosis. DermNet (modified 26 August 2024)",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Several different skin patterns, set by the route of infection and the strength of immunity",
+      "Lupus vulgaris: slowly spreading reddish-brown plaque with apple-jelly nodules; cancer can develop in the scar 25 to 30 years later in up to 10 percent",
+      "Scrofuloderma: painless lump over an infected node or bone, often at the neck, that breaks down into sinuses",
+      "Tuberculosis verrucosa cutis: wart-like growth on hands, elbows, knees, feet or buttocks",
+      "Look for tuberculosis elsewhere, especially in scrofuloderma, orificial, gummatous and miliary forms",
+      "Treat with full combination therapy, not one drug"
+    ],
+    "pathophysiology": "Mycobacterium tuberculosis reaches skin by direct inoculation, by spread from an underlying node or bone, or through the blood. The immune response shapes which pattern develops, and HIV infection or leukaemia can allow latent disease to reactivate. BCG vaccine can occasionally cause similar lesions.",
+    "additionalDifferentials": [
+      "Leprosy: Considered when lupus vulgaris is suspected",
+      "Sarcoidosis: Considered when lupus vulgaris is suspected",
+      "Atypical mycobacterial infection: Culture or PCR separates it",
+      "Viral wart: Resembles tuberculosis verrucosa cutis",
+      "Syphilis or Crohn disease: Considered in orificial ulcers"
+    ],
+    "additionalInvestigations": [
+      "Skin biopsy: Caseating epithelioid granulomas; bacilli may be very scarce",
+      "Ziehl-Neelsen stain, PCR and culture: Identify the organism and its drug sensitivity",
+      "Tuberculin skin test or interferon-gamma release assay: Evidence of infection, not proof of active disease",
+      "Chest radiograph and other imaging: Internal disease",
+      "HIV test"
+    ],
+    "redFlags": [
+      "Widespread lesions in an unwell patient, suggesting miliary disease",
+      "Mouth or perianal ulcers with weight loss or cough",
+      "A new lump or ulcer in an old lupus vulgaris scar",
+      "Previous tuberculosis treatment or contact with resistant disease"
+    ],
+    "prognosis": "Usually cured by adequate multidrug treatment, though some lesions heal slowly and scar. Miliary disease can be fatal. Untreated lupus vulgaris generally progresses.",
+    "pitfalls": [
+      "Excluding tuberculosis because no bacilli are seen",
+      "Treating with a single drug",
+      "Giving BCG to a patient on a TNF-alpha inhibitor",
+      "Excising the lesion without drug treatment"
+    ],
+    "management": [
+      "Combination anti-tuberculosis treatment: Isoniazid, rifampicin, pyrazinamide and ethambutol, usually about 6 months in total",
+      "Drug-resistant disease: Specialist regimen; notify under national rules",
+      "Screen for internal tuberculosis and HIV: Before or as treatment starts",
+      "Surgery: Occasionally for localised lupus vulgaris or scrofuloderma, or to repair scarring",
+      "Long-term review of scars: For skin cancer after lupus vulgaris"
+    ],
+    "references": [
+      "Cutaneous tuberculosis. DermNet (modified 26 August 2024). https://dermnetnz.org/topics/cutaneous-tuberculosis"
+    ],
+    "crossLinks": [
+      "PULMONARY_TB",
+      "DISSEMINATED_TB",
+      "leprosy",
+      "sarcoidosis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Cutaneous tuberculosis. DermNet (modified 26 August 2024)",
+      "kind": "web",
+      "url": "https://dermnetnz.org/topics/cutaneous-tuberculosis"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "cutaneous_tuberculosis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Skin biopsy",
+          "cells": [
+            {
+              "text": "Caseating epithelioid granulomas; bacilli may be very scarce"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ziehl-Neelsen stain, PCR and culture",
+          "cells": [
+            {
+              "text": "Identify the organism and its drug sensitivity"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Tuberculin skin test or interferon-gamma release assay",
+          "cells": [
+            {
+              "text": "Evidence of infection, not proof of active disease"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Chest radiograph and other imaging",
+          "cells": [
+            {
+              "text": "Internal disease"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "cutaneous_tuberculosis-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Leprosy",
+          "cells": [
+            {
+              "text": "Considered when lupus vulgaris is suspected"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Sarcoidosis",
+          "cells": [
+            {
+              "text": "Considered when lupus vulgaris is suspected"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Atypical mycobacterial infection",
+          "cells": [
+            {
+              "text": "Culture or PCR separates it"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Viral wart",
+          "cells": [
+            {
+              "text": "Resembles tuberculosis verrucosa cutis"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Syphilis or Crohn disease",
+          "cells": [
+            {
+              "text": "Considered in orificial ulcers"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "cutaneous_tuberculosis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Combination anti-tuberculosis treatment",
+          "cells": [
+            {
+              "text": "Isoniazid, rifampicin, pyrazinamide and ethambutol, usually about 6 months in total"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Drug-resistant disease",
+          "cells": [
+            {
+              "text": "Specialist regimen; notify under national rules"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Screen for internal tuberculosis and HIV",
+          "cells": [
+            {
+              "text": "Before or as treatment starts"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Surgery",
+          "cells": [
+            {
+              "text": "Occasionally for localised lupus vulgaris or scrofuloderma, or to repair scarring"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Long-term review of scars",
+          "cells": [
+            {
+              "text": "For skin cancer after lupus vulgaris"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

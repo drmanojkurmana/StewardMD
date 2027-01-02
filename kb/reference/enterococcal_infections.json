@@ -1,6 +1,7 @@
 {
   "id": "enterococcal_infections",
   "name": "Enterococcal Infections",
+  "hyTerms": ["E. faecalis","E. faecium","VRE","vanA/vanB","RegIIIgamma","hemolysin/cytolysin","gelatinase","serine proteases","aggregation substance","Ace/Acm","Esp","Gls24","AsrR","PBP5","CRISPR-Cas","clade A","PYR hydrolysis","esculin in 40% bile salts","6.5% salt","central line-associated bacteremia","transcatheter aortic valve implantation (TAVI)","Osler's nodes","Roth's spots","DENOVA","ampicillin plus ceftriaxone","linezolid or daptomycin","high-level aminoglycoside resistance","Strongyloides stercoralis hyperinfection syndrome","Blautia producta","NF-kappaB","16S rRNA"],
   "system": "Infectious Diseases (multisystem)",
   "class": "infective",
   "chapter": 154,
@@ -127,6 +128,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of enterococcal infections."
+    },
+    {
+      "id": "enterococcal_infections-enterococcal-infections-e-faecalis-e-faecium-vre-total-management-idsa-aha-esc",
+      "title": "Enterococcal Infections (E. faecalis / E. faecium / VRE) Total Management (IDSA / AHA / ESC)",
+      "page": "/kb/pathways/enterococcal-infections-e-faecalis-e-faecium-vre-total-management-idsa-aha-esc.html"
     }
   ],
   "tables": [
@@ -180,11 +186,6 @@
       "label": "Merck Manual Professional, Enterococcal Infections",
       "url": "https://www.merckmanuals.com/professional/infectious-diseases/gram-positive-cocci/enterococcal-infections",
       "kind": "web"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 136-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -467,7 +468,7 @@
           "cite": "c1"
         }
       ],
-      "footnote": "Cephalosporins alone lack reliable enterococcal activity. Trimethoprim-sulfamethoxazole may fail despite in vitro susceptibility. Doses are not stated in the cited sources."
+      "footnote": "Cephalosporins alone lack reliable enterococcal activity. Trimethoprim-sulfamethoxazole may fail despite in vitro susceptibility. Doses are not stated in the cited references."
     },
     {
       "id": "enterococcal_infections-diagnostic-2",
@@ -601,7 +602,7 @@
           "cite": "c3"
         }
       ],
-      "footnote": "Source footnotes (a) on enterococci and (b) on anaerobic streptococci are not legible in the transcription."
+      "footnote": "Reference footnotes (a) on enterococci and (b) on anaerobic streptococci are not legible in the transcription."
     }
   ],
   "flowcharts": [

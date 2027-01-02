@@ -1,0 +1,817 @@
+[
+ {
+  "slug": "bronchiolitis",
+  "file": "01-bronchiolitis.json",
+  "question": "6 month old bronchiolitis, oxygen kab dena hai",
+  "cite2": 1,
+  "depth": "concise",
+  "tier": 1,
+  "matched": [
+   {
+    "diseaseId": "bronchiolitis",
+    "name": "Bronchiolitis",
+    "sections": [
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "management",
+     "management",
+     "management",
+     "management",
+     "management",
+     "management",
+     "management"
+    ],
+    "knowledgeCount": 20,
+    "drugRefs": [],
+    "aliases": ""
+   }
+  ],
+  "hasTreatment": false,
+  "treatmentDefault": null,
+  "hasProtocol": true,
+  "protocolTitle": "Bronchiolitis (India, IAP)",
+  "protocolId": "bronchiolitis-india",
+  "protocolLineCount": 17,
+  "protocolLines": [
+   "Oxygen: To keep SpO2 at or above 90% (over 6 weeks) or 92% (under 6 weeks or comorbidity). CPAP or high-flow nasal cannula for impending respiratory failure.",
+   "Nebulised adrenaline (1:1000): 0.1 to 0.3 mL/kg per dose. Rescue only; inconsistent, short-lived benefit.",
+   "Palivizumab (prophylaxis): 15 mg/kg IM every 30 days during the RSV season, up to 5 doses. High-risk infants under 12 months; no role in acute illness.",
+   "Fever (usually below 39°C) in about 30%; poor feeding and vomiting typically after 3 to 5 days. Apnoea may be the only sign under 6 weeks.",
+   "RSV causes most cases (30 to 70% in Indian studies); rhinovirus, parainfluenza, adenovirus, metapneumovirus and bocavirus also cause it.",
+   "Think of pneumonia if fever is above 39°C with persistent focal crackles, and episodic viral wheeze if there is wheeze without crackles or recurrent episodes."
+  ],
+  "refsDrug": [],
+  "refsStewardship": 0,
+  "retrievedCount": 3,
+  "retrievedSections": [
+   "bronchiolitis#harrison.pitfall",
+   "bronchiolitis#harrison.redFlag",
+   "bronchiolitis#management"
+  ],
+  "topicMatch": {
+   "matched": true,
+   "topic": "bronchiolitis oxygen kab dena hai",
+   "grounded": "Bronchiolitis"
+  }
+ },
+ {
+  "slug": "cellulitis",
+  "file": "02-cellulitis.json",
+  "question": "cellulitis leg, outpatient antibiotic and days",
+  "cite2": 1,
+  "depth": "concise",
+  "tier": 1,
+  "matched": [
+   {
+    "diseaseId": "CELLULITIS",
+    "name": "Cellulitis",
+    "sections": [
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.differential",
+     "harrison.differential",
+     "harrison.differential",
+     "harrison.investigation",
+     "harrison.investigation",
+     "management.treatment",
+     "management.treatment",
+     "management.treatment",
+     "management.stewardship",
+     "management.stewardship"
+    ],
+    "knowledgeCount": 15,
+    "drugRefs": [],
+    "aliases": ""
+   }
+  ],
+  "hasTreatment": true,
+  "treatmentDefault": {
+   "line": "empiric",
+   "dosing": [
+    {
+     "drug": "cefazolin or cephalexin",
+     "label": "Cefazolin (IV) or Cephalexin (oral, mild)",
+     "dose": "Cefazolin 1-2 g IV q8h or Cephalexin 500 mg PO q6h",
+     "route": "IV or Oral depending on severity",
+     "freq": "as above",
+     "duration": "5-7 days (extend if slow response)",
+     "coverage": null,
+     "why": "First-generation cephalosporins reliably cover streptococci and methicillin-susceptible S. aureus, the dominant pathogens in non-purulent cellulitis."
+    }
+   ],
+   "steps": [],
+   "source": ""
+  },
+  "hasProtocol": true,
+  "protocolTitle": "Cellulitis, erysipelas and skin abscess (adult)",
+  "protocolId": "cellulitis-skin-soft-tissue",
+  "protocolLineCount": 17,
+  "protocolLines": [
+   "Cephalexin: 500 mg orally every 6 hours. Mild non-purulent cellulitis; MSSA.",
+   "Amoxicillin-clavulanate: 625 mg (500/125 mg) orally every 8 hours. ICMR 2022 option; facial cellulitis, bites.",
+   "Cefazolin: 1 g IV every 8 hours. Moderate cellulitis; MSSA.",
+   "Clindamycin: 300 to 450 mg orally every 6 to 8 hours; 600 mg IV every 8 hours (600 to 900 mg in necrotising infection). Penicillin allergy; toxin suppression. C. difficile risk; check local streptococcal and staphylococcal resistance.",
+   "Co-trimoxazole: 1 to 2 double-strength (160/800 mg) tablets orally twice daily. MRSA; purulent infection. Weak streptococcal cover.",
+   "Doxycycline: 100 mg orally twice daily. MRSA. Avoid in pregnancy."
+  ],
+  "refsDrug": [
+   "cefazolin or cephalexin",
+   "clindamycin",
+   "trimethoprim-sulfamethoxazole or doxycycline"
+  ],
+  "refsStewardship": 1,
+  "retrievedCount": 6,
+  "retrievedSections": [
+   "CELLULITIS#management.stewardship",
+   "CELLULITIS#management.treatment",
+   "CELLULITIS#harrison.nonInfectiousMimic",
+   "CELLULITIS#harrison.pearl",
+   "CELLULITIS#management.treatment",
+   "CELLULITIS#management.treatment"
+  ],
+  "topicMatch": {
+   "matched": true,
+   "topic": "cellulitis leg outpatient antibiotic days",
+   "grounded": "Cellulitis"
+  }
+ },
+ {
+  "slug": "aki",
+  "file": "03-aki.json",
+  "question": "creatinine 1 to 3.2 in two days, how to approach",
+  "cite2": 1,
+  "depth": "concise",
+  "tier": 1,
+  "matched": [],
+  "hasTreatment": false,
+  "treatmentDefault": null,
+  "hasProtocol": true,
+  "protocolTitle": "Acute kidney injury (adult)",
+  "protocolId": "acute-kidney-injury",
+  "protocolLineCount": 0,
+  "protocolLines": [],
+  "refsDrug": [],
+  "refsStewardship": 0,
+  "retrievedCount": 0,
+  "retrievedSections": [],
+  "topicMatch": {
+   "matched": false,
+   "mode": "none",
+   "topic": "creatinine two days",
+   "nearest": null
+  }
+ },
+ {
+  "slug": "vertigo",
+  "file": "04-vertigo.json",
+  "question": "sudden vertigo with hearing normal, how to tell stroke from neuritis",
+  "cite2": 1,
+  "depth": "concise",
+  "tier": 1,
+  "matched": [
+   {
+    "diseaseId": "ischemic_stroke",
+    "name": "Acute ischemic stroke",
+    "sections": [
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "management",
+     "management.investigation",
+     "management.treatment",
+     "management",
+     "management.treatment"
+    ],
+    "knowledgeCount": 21,
+    "drugRefs": [],
+    "aliases": "stroke cva hemiparesis thrombolysis"
+   }
+  ],
+  "hasTreatment": true,
+  "treatmentDefault": {
+   "line": "management",
+   "dosing": [
+    {
+     "drug": "alteplase",
+     "label": "IV thrombolysis",
+     "dose": "0.9 mg/kg (max 90 mg): 10% as bolus, remainder over 60 min",
+     "route": "IV",
+     "freq": "single treatment course",
+     "duration": null,
+     "coverage": null,
+     "why": "Reperfuses ischaemic tissue within the licensed window (typically ≤4.5 h) once haemorrhage is excluded."
+    },
+    {
+     "drug": "tenecteplase",
+     "label": "IV thrombolysis (alternative)",
+     "dose": "0.25 mg/kg (max 25 mg) as a single IV bolus",
+     "route": "IV",
+     "freq": "single bolus",
+     "duration": null,
+     "coverage": null,
+     "why": "Single-bolus thrombolytic alternative to alteplase, especially where thrombectomy is planned."
+    }
+   ],
+   "steps": [
+    "TIME-CRITICAL: activate stroke pathway, non-contrast CT immediately.",
+    "IV thrombolysis if within window and no contraindication: tenecteplase 0.25 mg/kg single bolus (FDA approved for stroke in March 2025) or alteplase.",
+    "Mechanical thrombectomy for large-vessel occlusion up to 24 h in selected patients, including those with a large ischaemic core (SELECT2, ANGEL-ASPECT).",
+    "Aspirin 300 mg once haemorrhage excluded (delay 24 h after thrombolysis).",
+    "Admit to stroke unit; permissive hypertension, glucose/temperature control, swallow screen, early secondary prevention."
+   ],
+   "source": ""
+  },
+  "hasProtocol": true,
+  "protocolTitle": "Acute ischaemic stroke: thrombolysis and thrombectomy",
+  "protocolId": "acute-ischaemic-stroke",
+  "protocolLineCount": 25,
+  "protocolLines": [
+   "Tenecteplase: 0.25 mg/kg IV single bolus over 5 to 10 seconds (max 25 mg). Within 4.5 hours, or extended window with imaging selection. Stroke dose only: never use the STEMI weight-band dose (30 to 50 mg).",
+   "Alteplase: 0.9 mg/kg IV (max 90 mg): 10% as bolus over 1 minute, remaining 90% infused over 60 minutes. Children 28 days to 18 years: 0.9 mg/kg may be considered (AHA/ASA 2026).",
+   "Labetalol: 10 to 20 mg IV over 1 to 2 minutes, may repeat once; or 10 mg IV then infusion 2 to 8 mg/min. To bring BP below 185/110 mmHg before, and below 180/105 mmHg after, reperfusion. Avoid in asthma, heart block, bradycardia.",
+   "Nicardipine: 5 mg/h IV infusion, increase by 2.5 mg/h every 5 to 15 minutes, max 15 mg/h. Alternative to labetalol; availability varies in India.",
+   "Aspirin: 300 mg orally, rectally or by NG tube within 24 to 48 hours, then 75 to 150 mg daily. After thrombolysis start after the 24-hour scan. NICE continues 300 mg daily for 2 weeks.",
+   "Clopidogrel (with aspirin): 300 to 600 mg orally loading, then 75 mg daily for 21 days. Minor non-cardioembolic stroke not thrombolysed; then single antiplatelet."
+  ],
+  "refsDrug": [
+   "alteplase",
+   "tenecteplase",
+   "aspirin"
+  ],
+  "refsStewardship": 0,
+  "retrievedCount": 0,
+  "retrievedSections": [],
+  "topicMatch": {
+   "matched": true,
+   "topic": "sudden vertigo hearing normal stroke neuritis",
+   "grounded": "Acute ischemic stroke"
+  }
+ },
+ {
+  "slug": "pph",
+  "file": "05-pph.json",
+  "question": "pph after normal delivery, drugs in order with dose",
+  "cite2": 1,
+  "depth": "concise",
+  "tier": 1,
+  "matched": [],
+  "hasTreatment": false,
+  "treatmentDefault": null,
+  "hasProtocol": false,
+  "protocolTitle": "",
+  "protocolId": "",
+  "protocolLineCount": 0,
+  "protocolLines": [],
+  "refsDrug": [],
+  "refsStewardship": 0,
+  "retrievedCount": 0,
+  "retrievedSections": [],
+  "topicMatch": {
+   "matched": false,
+   "mode": "none",
+   "topic": "pph normal delivery order",
+   "nearest": null
+  }
+ },
+ {
+  "slug": "malaria",
+  "file": "06-malaria.json",
+  "question": "falciparum malaria, pregnant second trimester",
+  "cite2": 1,
+  "depth": "concise",
+  "tier": 1,
+  "matched": [
+   {
+    "diseaseId": "MALARIA",
+    "name": "Malaria",
+    "sections": [
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "management.treatment",
+     "management.treatment",
+     "management.treatment",
+     "management.treatment",
+     "management.stewardship",
+     "management.stewardship"
+    ],
+    "knowledgeCount": 22,
+    "drugRefs": [],
+    "aliases": ""
+   }
+  ],
+  "hasTreatment": true,
+  "treatmentDefault": {
+   "line": "empiric",
+   "dosing": [
+    {
+     "drug": "artesunate + sulfadoxine-pyrimethamine",
+     "label": "Artesunate + Sulfadoxine-Pyrimethamine (AS+SP) for 3 days",
+     "dose": "Artesunate 4 mg/kg/day x 3 d (adult >=15 y: 200 mg/day) + Sulfadoxine 25 mg/kg + Pyrimethamine 1.25 mg/kg single dose Day 1 (adult >=15 y: 1500 mg + 75 mg)",
+     "route": "Oral",
+     "freq": "AS once daily x 3 d; SP single dose Day 1",
+     "duration": "3 days",
+     "coverage": null,
+     "why": "NCVBDC first-line ACT for uncomplicated P. falciparum outside North-Eastern states. SP is contraindicated in infants <5 months (use alternative ACT). Oral artemisinin monotherapy is banned in India."
+    },
+    {
+     "drug": "primaquine",
+     "label": "Primaquine (single gametocytocidal dose on Day 2)",
+     "dose": "0.75 mg/kg (adult >=15 y: 45 mg)",
+     "route": "Oral",
+     "freq": "single dose on Day 2",
+     "duration": "1 day (single dose)",
+     "coverage": null,
+     "why": "Kills P. falciparum gametocytes to block transmission. Contraindicated in pregnancy, infants <1 year, lactating women (NCVBDC MPHW 2025), and known G6PD deficiency."
+    }
+   ],
+   "steps": [],
+   "source": ""
+  },
+  "hasProtocol": true,
+  "protocolTitle": "Malaria: uncomplicated and severe (India)",
+  "protocolId": "malaria",
+  "protocolLineCount": 20,
+  "protocolLines": [
+   "Chloroquine (150 mg base tablets): 25 mg base/kg over 3 days: 10 mg/kg day 1, 10 mg/kg day 2, 5 mg/kg day 3. Tablets on days 1, 2, 3 by age: under 1 year 0.5, 0.5, 0.25; 1 to 4 years 1, 1, 0.5; 5 to 8 years 2, 2, 1; 9 to 14 years 3, 3, 1.5; 15 years and over 4, 4, 2.",
+   "Primaquine (radical cure, vivax or mixed): 0.25 mg/kg orally once daily for 14 days, supervised. Daily dose by age: under 1 year nil; 1 to 4 years 2.5 mg; 5 to 8 years 5 mg; 9 to 14 years 10 mg; 15 years and over 15 mg. Not in pregnancy, lactation or G6PD deficiency.",
+   "Primaquine (falciparum, gametocytocidal): 0.75 mg/kg orally, single dose on day 2. By age: 1 to 4 years 7.5 mg; 5 to 8 years 15 mg; 9 to 14 years 30 mg; 15 years and over 45 mg. Not under 1 year or in pregnancy. WHO uses 0.25 mg/kg; follow national policy.",
+   "ACT-SP (artesunate plus sulfadoxine-pyrimethamine): Artesunate 4 mg/kg once daily for 3 days plus sulfadoxine 25 mg/kg and pyrimethamine 1.25 mg/kg on day 1. Age packs (artesunate daily; SP day 1): 0 to 1 year 25 mg, 250 plus 12.5 mg; 1 to 4 years 50 mg, 500 plus 25 mg; 5 to 8 years 100 mg, 750 plus 37.5 mg; 9 to 14 years 150 mg, 1000 plus 50 mg; 15 years and over 200 mg, 1500 plus 75 mg. Not under 5 months.",
+   "Artemether-lumefantrine (ACT-AL, 20/120 mg tablets): Twice daily for 3 days (6 doses; first two doses 8 hours apart): 5 to 14 kg 1 tablet, 15 to 24 kg 2 tablets, 25 to 34 kg 3 tablets, over 34 kg 4 tablets per dose. North-Eastern states and mixed infections. Take with fatty food or milk. Not under 5 kg in national policy.",
+   "Artesunate injection: 2.4 mg/kg IV (or IM) at 0, 12 and 24 hours, then once daily; 3 mg/kg per dose in children under 20 kg. Minimum 24 hours parenteral, then full oral ACT course. Monitor Hb for delayed haemolysis."
+  ],
+  "refsDrug": [
+   "artesunate + sulfadoxine-pyrimethamine",
+   "primaquine",
+   "artemether-lumefantrine",
+   "chloroquine",
+   "artesunate",
+   "quinine"
+  ],
+  "refsStewardship": 1,
+  "retrievedCount": 0,
+  "retrievedSections": [],
+  "topicMatch": {
+   "matched": true,
+   "topic": "falciparum malaria pregnant trimester",
+   "grounded": "Malaria"
+  }
+ },
+ {
+  "slug": "stroke",
+  "file": "07-stroke.json",
+  "question": "stroke 3 hours, BP 200/110, thrombolysis possible?",
+  "cite2": 1,
+  "depth": "concise",
+  "tier": 1,
+  "matched": [
+   {
+    "diseaseId": "thrombolysis_and_thrombectomy",
+    "name": "Thrombolysis and Thrombectomy",
+    "sections": [
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.differential",
+     "harrison.differential",
+     "harrison.differential",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation"
+    ],
+    "knowledgeCount": 10,
+    "drugRefs": [],
+    "aliases": ""
+   }
+  ],
+  "hasTreatment": false,
+  "treatmentDefault": null,
+  "hasProtocol": true,
+  "protocolTitle": "Acute ischaemic stroke: thrombolysis and thrombectomy",
+  "protocolId": "acute-ischaemic-stroke",
+  "protocolLineCount": 25,
+  "protocolLines": [
+   "Tenecteplase: 0.25 mg/kg IV single bolus over 5 to 10 seconds (max 25 mg). Within 4.5 hours, or extended window with imaging selection. Stroke dose only: never use the STEMI weight-band dose (30 to 50 mg).",
+   "Alteplase: 0.9 mg/kg IV (max 90 mg): 10% as bolus over 1 minute, remaining 90% infused over 60 minutes. Children 28 days to 18 years: 0.9 mg/kg may be considered (AHA/ASA 2026).",
+   "Labetalol: 10 to 20 mg IV over 1 to 2 minutes, may repeat once; or 10 mg IV then infusion 2 to 8 mg/min. To bring BP below 185/110 mmHg before, and below 180/105 mmHg after, reperfusion. Avoid in asthma, heart block, bradycardia.",
+   "Nicardipine: 5 mg/h IV infusion, increase by 2.5 mg/h every 5 to 15 minutes, max 15 mg/h. Alternative to labetalol; availability varies in India.",
+   "Aspirin: 300 mg orally, rectally or by NG tube within 24 to 48 hours, then 75 to 150 mg daily. After thrombolysis start after the 24-hour scan. NICE continues 300 mg daily for 2 weeks.",
+   "Clopidogrel (with aspirin): 300 to 600 mg orally loading, then 75 mg daily for 21 days. Minor non-cardioembolic stroke not thrombolysed; then single antiplatelet."
+  ],
+  "refsDrug": [],
+  "refsStewardship": 0,
+  "retrievedCount": 0,
+  "retrievedSections": [],
+  "topicMatch": {
+   "matched": true,
+   "topic": "stroke hours bp thrombolysis possible",
+   "grounded": "Thrombolysis and Thrombectomy"
+  }
+ },
+ {
+  "slug": "neutropenia",
+  "file": "08-neutropenia.json",
+  "question": "febrile neutropenia first antibiotic",
+  "cite2": 1,
+  "depth": "concise",
+  "tier": 1,
+  "matched": [
+   {
+    "diseaseId": "FEBRILE_NEUTROPENIA",
+    "name": "Febrile Neutropenia",
+    "sections": [
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.redFlag",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "management.treatment",
+     "management.treatment",
+     "management.treatment",
+     "management.stewardship",
+     "management.stewardship"
+    ],
+    "knowledgeCount": 16,
+    "drugRefs": [],
+    "aliases": "neutropenia neutropenic"
+   }
+  ],
+  "hasTreatment": true,
+  "treatmentDefault": {
+   "line": "empiric",
+   "dosing": [
+    {
+     "drug": "piperacillin-tazobactam",
+     "label": "Piperacillin-tazobactam",
+     "dose": "4.5 g",
+     "route": "IV",
+     "freq": "every 6-8 hours (extended infusion preferred)",
+     "duration": "Until afebrile and ANC recovering (typically ≥48h afebrile and ANC >500)",
+     "coverage": null,
+     "why": "Antipseudomonal beta-lactam monotherapy is standard first-line empiric therapy for febrile neutropenia per IDSA guidelines, providing reliable coverage of the most dangerous gram-negative pathogens."
+    }
+   ],
+   "steps": [],
+   "source": ""
+  },
+  "hasProtocol": true,
+  "protocolTitle": "Febrile neutropenia (adult)",
+  "protocolId": "febrile-neutropenia",
+  "protocolLineCount": 19,
+  "protocolLines": [
+   "Cefepime: 2 g IV every 8 hours. Anti-pseudomonal monotherapy; renal adjustment; no anaerobic cover.",
+   "Piperacillin-tazobactam: 4.5 g IV every 6 hours. Anti-pseudomonal monotherapy; ICMR pairs it with amikacin.",
+   "Meropenem: 1 g IV every 8 hours. Septic shock or ESBL risk; renal adjustment.",
+   "Amikacin: 15 mg/kg IV once daily. ICMR combination partner; monitor levels, renal function and hearing.",
+   "Vancomycin: 15 to 20 mg/kg IV every 8 to 12 hours (loading 20 to 35 mg/kg in critical illness). Specific indications only; AUC or trough guided; stop at 48 to 72 hours if not needed.",
+   "Ciprofloxacin plus amoxicillin-clavulanate: Ciprofloxacin 750 mg orally twice daily plus amoxicillin-clavulanate 500/125 mg orally three times daily. Low-risk outpatients not on fluoroquinolone prophylaxis."
+  ],
+  "refsDrug": [
+   "piperacillin-tazobactam",
+   "cefepime or meropenem",
+   "add vancomycin"
+  ],
+  "refsStewardship": 1,
+  "retrievedCount": 8,
+  "retrievedSections": [
+   "FEBRILE_NEUTROPENIA#management.treatment",
+   "FEBRILE_NEUTROPENIA#management.stewardship",
+   "FEBRILE_NEUTROPENIA#harrison.pathophysiology",
+   "FEBRILE_NEUTROPENIA#management.stewardship",
+   "FEBRILE_NEUTROPENIA#management.treatment",
+   "FEBRILE_NEUTROPENIA#management.treatment",
+   "FEBRILE_NEUTROPENIA#harrison.pearl",
+   "FEBRILE_NEUTROPENIA#harrison.investigation"
+  ],
+  "topicMatch": {
+   "matched": true,
+   "topic": "febrile neutropenia antibiotic",
+   "grounded": "Febrile Neutropenia"
+  }
+ },
+ {
+  "slug": "opioid",
+  "file": "09-opioid.json",
+  "question": "morphine overdose naloxone dose",
+  "cite2": 1,
+  "depth": "concise",
+  "tier": 1,
+  "matched": [],
+  "hasTreatment": false,
+  "treatmentDefault": null,
+  "hasProtocol": true,
+  "protocolTitle": "Opioid overdose (adult)",
+  "protocolId": "opioid-overdose",
+  "protocolLineCount": 13,
+  "protocolLines": [
+   "Naloxone (IV titration): 0.04 to 0.4 mg IV every 2 to 3 minutes, doubling if no response. Titrate to breathing; reassess the diagnosis after 10 mg cumulative.",
+   "Naloxone (IM or SC): 0.4 to 2 mg, repeat every 2 to 3 minutes. 0.4 to 0.8 mg is usually effective (WHO).",
+   "Naloxone (intranasal): 1 mg in each nostril (1 mg/mL with atomiser) or 3 to 4 mg spray in one nostril; repeat every 2 to 3 minutes. Community and prehospital use.",
+   "Naloxone (infusion): Two-thirds of the effective cumulative bolus dose per hour IV, titrated. Recurrent toxicity, long-acting or extended-release opioids, buprenorphine.",
+   "Check capillary glucose and treat hypoglycaemia (below 70 mg/dL (3.9 mmol/L)).",
+   "Hospital, breathing but hypoventilating, or likely opioid-dependent: start 0.04 mg IV (up to 0.4 mg) and double the dose every 2 to 3 minutes if there is no response."
+  ],
+  "refsDrug": [],
+  "refsStewardship": 0,
+  "retrievedCount": 0,
+  "retrievedSections": [],
+  "topicMatch": {
+   "matched": false,
+   "mode": "none",
+   "topic": "morphine naloxone",
+   "nearest": null
+  }
+ },
+ {
+  "slug": "scabies",
+  "file": "10-scabies.json",
+  "question": "scabies in whole family, khujli bahut hai",
+  "cite2": 1,
+  "depth": "concise",
+  "tier": 1,
+  "matched": [
+   {
+    "diseaseId": "scabies",
+    "name": "Scabies",
+    "sections": [
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "management",
+     "management",
+     "management",
+     "management",
+     "management",
+     "management",
+     "management"
+    ],
+    "knowledgeCount": 20,
+    "drugRefs": [],
+    "aliases": ""
+   }
+  ],
+  "hasTreatment": false,
+  "treatmentDefault": null,
+  "hasProtocol": true,
+  "protocolTitle": "Scabies, including crusted scabies",
+  "protocolId": "scabies",
+  "protocolLineCount": 11,
+  "protocolLines": [
+   "Permethrin 5% cream: Apply to the whole body (up to 30 g for an adult), leave 8 to 12 hours, then wash off; repeat after 7 to 14 days. First line from 2 months of age; safe in pregnancy and breastfeeding.",
+   "Ivermectin (oral): 200 mcg/kg orally with food as 2 doses 1 week apart; crusted scabies: days 1, 2 and 8 (plus 9 and 15, or 9, 15, 22 and 29 if severe). Labelled not for children under 15 kg or pregnancy. May raise INR with warfarin.",
+   "Benzyl benzoate 25% lotion: Adults: apply to the whole body at night on 2 consecutive nights, repeat after 7 days. Irritant. Dilute for children and further for infants. Alternative topical for crusted scabies.",
+   "Precipitated sulphur 6 to 10% ointment: Apply to the whole body on 3 successive nights. Option for infants under 2 months and pregnancy; messy with an odour.",
+   "Permethrin 5% cream (first line; from 2 months of age; safe in pregnancy and breastfeeding): apply at night to cool, dry skin of the whole body, wash off after 8 to 12 hours, and repeat after 7 to 14 days.",
+   "Oral ivermectin 200 mcg/kg with food, 2 doses 1 week apart (IUSTI; CDC 7 to 14 days): useful for institutions, extensive disease or when topical treatment is impractical. Labelled not for children under 15 kg or pregnancy."
+  ],
+  "refsDrug": [],
+  "refsStewardship": 0,
+  "retrievedCount": 7,
+  "retrievedSections": [
+   "scabies#harrison.pathophysiology",
+   "scabies#harrison.pearl",
+   "scabies#harrison.investigation",
+   "scabies#harrison.pearl",
+   "scabies#harrison.pearl",
+   "scabies#harrison.pitfall",
+   "scabies#harrison.redFlag"
+  ],
+  "topicMatch": {
+   "matched": true,
+   "topic": "scabies whole family khujli bahut hai",
+   "grounded": "Scabies"
+  }
+ },
+ {
+  "slug": "hyponatremia",
+  "file": "11-hyponatremia.json",
+  "question": "sodium 112 with seizure",
+  "cite2": 1,
+  "depth": "concise",
+  "tier": 1,
+  "matched": [
+   {
+    "diseaseId": "seizure_epilepsy",
+    "name": "Seizure / epilepsy",
+    "sections": [
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.pearl",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "harrison.investigation",
+     "management",
+     "management.investigation",
+     "management.treatment",
+     "management"
+    ],
+    "knowledgeCount": 20,
+    "drugRefs": [],
+    "aliases": "seizure epilepsy convulsion"
+   }
+  ],
+  "hasTreatment": true,
+  "treatmentDefault": {
+   "line": "management",
+   "dosing": [
+    {
+     "drug": "lorazepam",
+     "label": "First-line benzodiazepine (SE)",
+     "dose": "4 mg IV, repeat once after 5–10 min if seizure continues",
+     "route": "IV",
+     "freq": "may repeat once",
+     "duration": null,
+     "coverage": null,
+     "why": "First-line abortive therapy for status epilepticus. If no IV access, use IM midazolam."
+    },
+    {
+     "drug": "midazolam",
+     "label": "Benzodiazepine (no IV access)",
+     "dose": "10 mg IM (buccal/IM)",
+     "route": "IM / buccal",
+     "freq": "once",
+     "duration": null,
+     "coverage": null,
+     "why": "Alternative first-line when IV access is not immediately available."
+    },
+    {
+     "drug": "levetiracetam",
+     "label": "Second-line AED",
+     "dose": "60 mg/kg IV (max ~4.5 g)",
+     "route": "IV",
+     "freq": "once, over 10–15 min",
+     "duration": null,
+     "coverage": null,
+     "why": "Second-line control after benzodiazepines; well tolerated with few interactions."
+    },
+    {
+     "drug": "sodium valproate",
+     "label": "Second-line AED (alternative)",
+     "dose": "40 mg/kg IV (max ~3 g)",
+     "route": "IV",
+     "freq": "once",
+     "duration": null,
+     "coverage": null,
+     "why": "Alternative second-line agent; avoid in pregnancy and hepatic disease."
+    },
+    {
+     "drug": "phenytoin / fosphenytoin",
+     "label": "Second-line AED (alternative)",
+     "dose": "phenytoin 20 mg/kg IV (fosphenytoin 20 mg PE/kg) at ≤50 mg/min with cardiac monitoring",
+     "route": "IV",
+     "freq": "once, loading",
+     "duration": null,
+     "coverage": null,
+     "why": "Alternative second-line; requires cardiac/BP monitoring during loading."
+    },
+    {
+     "drug": "propofol",
+     "label": "Refractory status (anaesthetic infusion, ICU)",
+     "dose": "titrated infusion under intubation",
+     "route": "IV infusion",
+     "freq": "continuous, ICU",
+     "duration": null,
+     "coverage": null,
+     "why": "For refractory status epilepticus requiring intubation and burst-suppression; midazolam infusion is an alternative."
+    }
+   ],
+   "steps": [
+    "Status epilepticus: protect airway, O2, glucose; IV lorazepam (or IM midazolam), repeat once.",
+    "Second-line: IV levetiracetam, valproate or phenytoin/fosphenytoin.",
+    "Refractory status → ICU, intubation, anaesthetic infusion (propofol/midazolam).",
+    "Correct provoking causes (hypoglycaemia, hyponatraemia, alcohol, drugs, infection).",
+    "First unprovoked seizure: usually no drug; start AED if high recurrence risk / abnormal EEG-MRI; neurology referral, driving advice."
+   ],
+   "source": ""
+  },
+  "hasProtocol": true,
+  "protocolTitle": "Epilepsy: long-term management (adult)",
+  "protocolId": "epilepsy-long-term-management",
+  "protocolLineCount": 12,
+  "protocolLines": [
+   "Lamotrigine: Monotherapy: 25 mg once daily for 2 weeks, then 50 mg once daily for 2 weeks, then increase by up to 50 to 100 mg every 1 to 2 weeks; usual 100 to 200 mg daily (some need up to 500 mg). With valproate: 25 mg on alternate days for 2 weeks, 25 mg daily for 2 weeks, then by 25 to 50 mg every 1 to 2 weeks to 100 to 200 mg daily. With enzyme inducers and no valproate: start 50 mg daily. Stop at any rash.",
+   "Levetiracetam: 500 mg twice daily (or 250 mg twice daily for 2 weeks first); adjust by 250 to 500 mg twice daily every 2 to 4 weeks; max 1500 mg twice daily. CrCl 50 to 79: 500 to 1000 mg twice daily; 30 to 49: 250 to 750 mg twice daily; below 30: 250 to 500 mg twice daily. Irritability, low mood.",
+   "Carbamazepine: 100 to 200 mg once or twice daily, increased slowly; usual 800 to 1200 mg daily in divided doses (up to 2000 mg in some). Enzyme inducer; hyponatraemia; rash and SJS (HLA-B*1502). Target level about 4 to 12 mg/L.",
+   "Sodium valproate: 600 mg daily, increased by 200 mg every 3 days; usual 1000 to 2000 mg daily (20 to 30 mg/kg/day); max 2500 mg daily. Do not start under 55 unless 2 specialists agree (MHRA). Pregnancy Prevention Programme. Hepatotoxicity, pancreatitis, weight gain, tremor; raises lamotrigine levels.",
+   "Midazolam (buccal): 10 mg buccally for a seizure lasting 5 minutes or more (adult). Rescue medicine within an individual emergency plan; call emergency services if the seizure continues.",
+   "Epilepsy: 2 unprovoked seizures more than 24 hours apart, 1 unprovoked seizure with a recurrence risk of 60% or more, or an epilepsy syndrome (ILAE). For a single seizure see First unprovoked seizure (adult)."
+  ],
+  "refsDrug": [
+   "lorazepam",
+   "midazolam",
+   "levetiracetam",
+   "sodium valproate",
+   "phenytoin / fosphenytoin",
+   "propofol"
+  ],
+  "refsStewardship": 0,
+  "retrievedCount": 7,
+  "retrievedSections": [
+   "seizure_epilepsy#harrison.pathophysiology",
+   "seizure_epilepsy#management.treatment",
+   "seizure_epilepsy#harrison.pearl",
+   "seizure_epilepsy#harrison.pearl",
+   "seizure_epilepsy#harrison.pearl",
+   "seizure_epilepsy#harrison.pearl",
+   "seizure_epilepsy#management"
+  ],
+  "topicMatch": {
+   "matched": true,
+   "topic": "sodium seizure",
+   "grounded": "Seizure / epilepsy"
+  }
+ },
+ {
+  "slug": "depression",
+  "file": "12-depression.json",
+  "question": "starting an SSRI in a 70 year old on aspirin",
+  "cite2": 1,
+  "depth": "concise",
+  "tier": 1,
+  "matched": [],
+  "hasTreatment": false,
+  "treatmentDefault": null,
+  "hasProtocol": false,
+  "protocolTitle": "",
+  "protocolId": "",
+  "protocolLineCount": 0,
+  "protocolLines": [],
+  "refsDrug": [],
+  "refsStewardship": 0,
+  "retrievedCount": 0,
+  "retrievedSections": [],
+  "topicMatch": {
+   "matched": false,
+   "mode": "none",
+   "topic": "starting ssri aspirin",
+   "nearest": null
+  }
+ }
+]

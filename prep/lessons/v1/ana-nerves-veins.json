@@ -3,7 +3,7 @@
  "module": "ana-nerves-veins",
  "subject": "anatomy",
  "title": "Nerve lesions, veins and lymphatics of the lower limb",
- "minutes": 7,
+ "minutes": 8,
  "steps": [
   {
    "tx": "The **common peroneal nerve** is the smaller terminal branch of the sciatic nerve (L4 to S2). It winds around the neck of the fibula, so it is easily injured there by fracture, tight plaster or a lathi blow to the lateral knee. Its paralysis causes **foot drop**, loss of eversion and loss of toe extension, with a high stepping gait. Ankle jerk remains intact in this lesion.",
@@ -106,6 +106,17 @@
    }
   },
   {
+   "tx": "The dissection traces the **great saphenous vein** from the foot past the medial malleolus up to the **saphenous opening**, where it drains into the femoral vein. It starts at the medial end of the dorsal venous arch and passes in front of the malleolus, as the ankle label shows. The **small saphenous vein** instead runs behind the lateral malleolus toward the popliteal vein. Perforator valves pass flow only from superficial to deep, and failure gives varicose veins.",
+   "say": "The illustration traces the great saphenous vein from the foot, past the medial malleolus, up the leg to the saphenous opening where it joins the femoral vein. It starts at the medial end of the dorsal venous arch. The small saphenous vein runs behind the lateral malleolus and ends in the popliteal vein. Perforators link superficial and deep veins with valves that pass flow only inward, and incompetent valves cause varicose veins.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/ana-nerves-veins-gen1.webp",
+    "alt": "Medial view of a dissected right leg tracing the great saphenous vein from the foot to the saphenous opening.",
+    "caption": "Great saphenous vein course from foot to femoral vein. Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "A **Trendelenburg test** checks valve competence in the saphenofemoral junction. The limb is elevated to empty the veins, a tourniquet is applied high on the thigh, and the patient stands. Rapid refilling of the varicose veins indicates incompetent saphenofemoral valves. The superficial inguinal nodes drain the scrotum, penis, buttocks and lower anal canal. Below the pectineal line, the lymph drains to the **superficial inguinal nodes**.",
    "say": "A Trendelenburg test checks valve competence at the saphenofemoral junction. The limb is elevated to empty the veins, a tourniquet is applied high on the thigh, and the patient stands. Rapid refilling of the varicose veins suggests incompetent saphenofemoral valves. Below the pectineal line, lymph drains to the superficial inguinal nodes, which also receive lymph from the scrotum, penis and buttocks.",
    "vis": null
@@ -114,6 +125,51 @@
    "tx": "The **sural nerve** runs with the small saphenous vein and supplies the back of the lower leg and the lateral foot. Its injury, for example during harvesting of the lesser saphenous vein for grafting, causes lateral leg and foot numbness without foot drop. The great saphenous vein is the usual bypass conduit for coronary, femoral or brachial artery surgery and is reversed so its valves do not obstruct arterial flow.",
    "say": "The sural nerve runs with the small saphenous vein and supplies the back of the lower leg and the lateral foot. Its injury, for example during harvesting of the lesser saphenous vein for grafting, causes numbness of the lateral leg and foot without foot drop. The great saphenous vein is the usual bypass conduit and is reversed so its valves do not obstruct arterial flow.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Great saphenous vein originates from medial marginal vein of foot, ascends anterior to medial malleolus, and traverses saphenous opening to drain into femoral vein. It is accompanied along leg by saphenous nerve, which risk injury during vein cutdown. Small saphenous vein accompanies sural nerve, terminating in popliteal vein. Obturator nerve supplies hip adductors; inflammation of hip joint refers pain to medial knee.",
+   "say": "High-yield for the exam: Great saphenous vein originates from medial marginal vein of foot, ascends anterior to medial malleolus, and traverses saphenous opening to drain into femoral vein. It is accompanied along leg by saphenous nerve, which risk injury during vein cutdown. Small saphenous vein accompanies sural nerve, terminating in popliteal vein. Obturator nerve supplies hip adductors; inflammation of hip joint refers pain to medial knee.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Great saphenous landmark",
+      "Passes 1 cm anterior to medial malleolus at ankle"
+     ],
+     [
+      "Saphenous nerve relation",
+      "Travels with great saphenous vein along medial leg"
+     ],
+     [
+      "Great saphenous termination",
+      "Drains into femoral vein 3 cm below inguinal ligament"
+     ],
+     [
+      "Small saphenous termination",
+      "Drains into popliteal vein in popliteal fossa"
+     ],
+     [
+      "Sural nerve relation",
+      "Travels with small saphenous vein behind lateral malleolus"
+     ],
+     [
+      "Deep vein thrombosis danger",
+      "Thrombi in femoral or popliteal veins causing pulmonary embolism"
+     ],
+     [
+      "Obturator referred pain",
+      "Shared innervation causes hip pathology to present as knee pain"
+     ],
+     [
+      "Trendelenburg test for veins",
+      "Differentiates saphenofemoral junction incompetence from perforator valve failure"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [

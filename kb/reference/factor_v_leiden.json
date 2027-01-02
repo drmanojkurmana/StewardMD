@@ -1,6 +1,7 @@
 {
   "id": "factor_v_leiden",
   "name": "Factor V Leiden",
+  "hyTerms": ["guanine-to-adenine substitution","arginine residue","factor Va","thrombin generation","gain of prothrombotic function","venous thrombosis","most common inherited thrombophilia","factor V gene","Heterozygotes","venous thromboembolism","homozygotes","oestrogen use","pregnancy complications","functional activated protein C resistance assay","genetic testing","unusual site","acquired activated protein C resistance","Prothrombin G20210A variant","Protein C or protein S deficiency","Antithrombin deficiency","Antiphospholipid syndrome","primary prophylactic anticoagulation","low-molecular-weight heparin","direct oral anticoagulant","warfarin","Situational thromboprophylaxis","peripartum period","oestrogen-containing contraception","hormone replacement therapy","Genetic counselling"],
   "aliases": [
     "FVL",
     "activated protein C resistance",
@@ -104,6 +105,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of factor v leiden."
+    },
+    {
+      "id": "factor_v_leiden-factor-v-leiden-fvl-prothrombin-g20210a-total-management-ash-bsh-acog",
+      "title": "Factor V Leiden (FVL) & Prothrombin G20210A Total Management (ASH / BSH / ACOG)",
+      "page": "/kb/pathways/factor-v-leiden-fvl-prothrombin-g20210a-total-management-ash-bsh-acog.html"
     }
   ],
   "tables": [
@@ -151,16 +157,6 @@
       "id": "c1",
       "label": "Harrison's Principles of Internal Medicine / AABB Technical Manual",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 347-6",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 58-3",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [

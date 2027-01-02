@@ -1,6 +1,7 @@
 {
   "id": "lambert_eaton",
   "name": "Lambert-Eaton myasthenic syndrome",
+  "hyTerms": ["LEMS","IgG autoantibodies","P/Q-type voltage-gated calcium channels","presynaptic motor nerve terminal","acetylcholine","post-exercise facilitation","dry mouth","erectile dysfunction","small-cell lung cancer","Repetitive nerve stimulation","compound muscle action potential","decrement at low frequency","increment at high frequency","SOX1 antibodies","Single-fibre electromyography","Myasthenia gravis","Botulism","amifampridine","3,4-diaminopyridine","pyridostigmine","intravenous immunoglobulin","plasma exchange","rituximab","FDG-PET","cholinergic autonomic failure","Guillain-Barre syndrome","azathioprine"],
   "aliases": [
     "Eaton-Lambert syndrome",
     "LEMS",
@@ -111,6 +112,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of lambert-eaton myasthenic syndrome."
+    },
+    {
+      "id": "lambert_eaton-lambert-eaton-myasthenic-syndrome-lems-total-management-aan-ean-efns",
+      "title": "Lambert-Eaton Myasthenic Syndrome (LEMS) Total Management (AAN / EAN / EFNS)",
+      "page": "/kb/pathways/lambert-eaton-myasthenic-syndrome-lems-total-management-aan-ean-efns.html"
     }
   ],
   "tables": [
@@ -158,11 +164,6 @@
       "id": "c1",
       "label": "Harrison's Principles of Internal Medicine / Bradley's Neurology in Clinical Practice",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 22-2",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -543,6 +544,15 @@
       "alt": "Diagram showing repetitive nerve stimulation (RNS) in Lambert-Eaton myasthenic syndrome (LEMS), with a low baseline compound muscle action potential (CMAP) that decrements at low frequency stimulation and shows a marked increment at high frequency stimulation or after exercise.",
       "caption": "Characteristic RNS shows low baseline CMAP, decrement at low frequency, and marked increment. Illustration: StewardMD original.",
       "ar": 1.8349
+    },
+    {
+      "id": "lambert-eaton-fig2",
+      "type": "image",
+      "title": "Hilar Mass Chest CT",
+      "src": "v1/kb/media/lambert-eaton-fig2.webp",
+      "alt": "Axial chest CT in mediastinal and lung windows showing spiculated right hilar mass with bulky mediastinal lymphadenopathy.",
+      "caption": "Chest CT showing spiculated hilar mass with mediastinal lymphadenopathy. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

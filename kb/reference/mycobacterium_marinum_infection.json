@@ -1,6 +1,7 @@
 {
   "id": "mycobacterium_marinum_infection",
   "name": "Mycobacterium marinum infection (fish-tank granuloma)",
+  "hyTerms": ["Mycobacterium marinum","inoculation","core body temperature","cooler superficial tissues","granulomatous inflammatory response","ascending (sporotrichoid) nodules","tenosynovitis","osteomyelitis","photochromogenic mycobacterium","30 degrees Celsius","distal extremities","swimming-pool granuloma","papulonodular or verrucous lesion","sporotrichoid pattern","sporotrichosis","septic arthritis","bursitis","mycobacterial culture","lower temperature","macrolide-based combination antimicrobial therapy","surgical debridement","ESAT-6 and CFP-10 antigens","interferon-gamma release assay","Skin biopsy","histopathology","Acid-fast staining","line-probe assay","gene sequencing","Cutaneous leishmaniasis","Nocardiosis","Cutaneous tuberculosis","lupus vulgaris","tuberculosis verrucosa cutis","clarithromycin","ethambutol","rifampicin","doxycycline"],
   "aliases": [
     "fish-tank granuloma",
     "swimming-pool granuloma",
@@ -108,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of mycobacterium marinum infection (fish-tank granuloma)."
+    },
+    {
+      "id": "mycobacterium_marinum_infection-mycobacterium-marinum-m-kansasii-infection-total-management-ats-ers-escmid-idsa-2020",
+      "title": "Mycobacterium marinum & M. kansasii Infection Total Management (ATS / ERS / ESCMID / IDSA 2020)",
+      "page": "/kb/pathways/mycobacterium-marinum-m-kansasii-infection-total-management-ats-ers-escmid-idsa-2020.html"
     }
   ],
   "tables": [
@@ -466,6 +472,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "mycobacterium-marinum-infection-fig1",
+      "type": "image",
+      "title": "Mycobacterium Marinum Infection Pathology",
+      "src": "v1/kb/media/mycobacterium-marinum-infection-fig1.webp",
+      "alt": "Anatomical dissection of upper extremity showing primary digital verrucous nodule with ascending sporotrichoid lymphatic spread and flexor tenosynovitis, alongside photochromogenic culture and micrograph of dermal tuberculoid granuloma.",
+      "caption": "Upper extremity dissection, culture, and micrograph showing sporotrichoid nodules, tenosynovitis, and tuberculoid granuloma. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

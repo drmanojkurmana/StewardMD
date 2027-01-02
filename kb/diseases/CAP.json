@@ -1,6 +1,7 @@
 {
   "id": "CAP",
   "name": "Community Acquired Pneumonia (non-severe)",
+  "hyTerms": ["microaspiration","S. pneumoniae","P. aeruginosa","IL-6","TNF","intrapulmonary shunting","bronchopneumonia pattern","lobar pattern","beta-lactams","necrotizing pneumonia","community-associated MRSA","Aspiration pneumonia","Chlamydia psittaci","Septic shock","invasive mechanical ventilation","Room-air oxygen saturation <92%","Respiratory rate >=30 breaths/min","Multilobar infiltrates","procalcitonin","Pneumonia Severity Index","CURB-65","Urea >7 mmol/L","PaO2/FiO2 <=250","BUN >=20 mg/dL","leukopenia <4000/uL","thrombocytopenia <100,000/uL","hypothermia <36 degrees C","Legionella urinary antigen tests","serogroup 1","Multiplex respiratory PCR","C-reactive protein"],
   "class": "infective",
   "system": "Respiratory",
   "coding": {
@@ -281,6 +282,11 @@
         }
       ],
       "caption": "Clinical decision and evaluation pathway for community acquired pneumonia (non-severe)."
+    },
+    {
+      "id": "CAP-community-acquired-pneumonia-cap-total-management",
+      "title": "Community-Acquired Pneumonia (CAP) Total Management",
+      "page": "/kb/pathways/community-acquired-pneumonia-cap-total-management.html"
     }
   ],
   "tables": [
@@ -361,21 +367,6 @@
       "label": "ATS/IDSA guideline, Community-acquired pneumonia in adults, 2019",
       "url": "https://academic.oup.com/ajrccm/article/200/7/e45/8496962",
       "kind": "web"
-    },
-    {
-      "id": "c5",
-      "label": "Tables PDF, Table 257-2",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c6",
-      "label": "Tables PDF, Table 257-4",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c7",
-      "label": "Tables PDF, Table 147-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -734,7 +725,7 @@
           "cite": "c2"
         }
       ],
-      "footnote": "Tables PDF Table 257-4 (older guidance) lists a macrolide or doxycycline first for healthy outpatients; ATS/IDSA 2019 prefers amoxicillin and allows a macrolide only where pneumococcal macrolide resistance is <25%. The PDF defines high-level resistance as MIC >16 ug/mL in 25% of isolates. Vancomycin dose also differs between sources. Follow-up chest imaging: ATS/IDSA recommend against routine imaging, Harrison suggests a film about 4 to 6 weeks after hospitalisation."
+      "footnote": "Harrison Table 257-4 (older guidance) lists a macrolide or doxycycline first for healthy outpatients; ATS/IDSA 2019 prefers amoxicillin and allows a macrolide only where pneumococcal macrolide resistance is <25%. The PDF defines high-level resistance as MIC >16 ug/mL in 25% of isolates. Vancomycin dose also differs between sources. Follow-up chest imaging: ATS/IDSA recommend against routine imaging, Harrison suggests a film about 4 to 6 weeks after hospitalisation."
     },
     {
       "id": "CAP-treatment-2",
@@ -1075,6 +1066,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "cap-fig1",
+      "type": "image",
+      "title": "Community Acquired Pneumonia Pathology",
+      "src": "v1/kb/media/cap-fig1.webp",
+      "alt": "Medical infographic detailing lobar, broncho, and interstitial pneumonia distributions, microscopic stages from alveolar congestion to resolution, lobar consolidation with air bronchograms on chest radiograph, and CURB-65 severity scores.",
+      "caption": "Diagram of pneumonia patterns, alveolar hepatization stages, chest radiograph, and CURB-65 criteria. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

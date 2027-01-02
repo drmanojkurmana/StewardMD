@@ -1,6 +1,7 @@
 {
   "id": "pigmented_villonodular_synovitis",
   "name": "Pigmented villonodular synovitis (tenosynovial giant cell tumour)",
+  "hyTerms": ["tenosynovial giant cell tumour","CSF1","colony-stimulating factor 1","haemosiderin-laden macrophages","multinucleated giant cells","foam cells","Recurrent microhaemorrhage","blooming","gradient-echo sequences","monoarticular","recurrent effusions","serosanguineous or brown (haemosiderin-stained) joint fluid","MRI is the investigation of choice","surgical synovectomy","pexidartinib","CSF1R-directed therapy","radiosynovectomy","external-beam radiotherapy","joint arthroplasty","subchondral bone","juxta-articular bony erosions","localised (nodular) and diffuse forms","young to middle-aged adults","affecting the knee","malignant transformation","synovial chondromatosis","Haemophilic arthropathy"],
   "aliases": [
     "PVNS",
     "tenosynovial giant cell tumour",
@@ -56,12 +57,14 @@
     ],
     "references": [
       "Firestein & Kelley's Textbook of Rheumatology",
-      "WHO Classification of Tumours: Soft Tissue and Bone"
+      "WHO Classification of Tumours: Soft Tissue and Bone",
+      "FDA Novel Drug Approvals for 2025: vimseltinib for symptomatic tenosynovial giant cell tumour, approved 14 Feb 2025",
+      "FDA Novel Drug Approvals for 2026: pimicotinib for symptomatic tenosynovial giant cell tumour, approved 13 Nov 2026"
     ],
     "crossLinks": [],
     "management": [
       "Undertake surgical synovectomy as the mainstay, with arthroscopic excision for localised nodular disease and open or combined complete synovectomy for the diffuse form",
-      "Consider CSF1R-directed systemic therapy such as pexidartinib for advanced, recurrent or unresectable diffuse disease, exploiting the underlying CSF1 overexpression",
+      "Consider CSF1R-directed systemic therapy for advanced, recurrent or unresectable diffuse disease where surgery would cause severe morbidity, exploiting the underlying CSF1 overexpression: vimseltinib (FDA Feb 2025) or pimicotinib (FDA Nov 2026), or pexidartinib, which carries a boxed warning for serious liver injury",
       "Use adjuvant radiosynovectomy or external-beam radiotherapy to reduce recurrence after incomplete resection of diffuse disease",
       "Provide physiotherapy to restore range of motion and joint function postoperatively",
       "Consider joint arthroplasty for end-stage cartilage and subchondral bone destruction",
@@ -107,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of pigmented villonodular synovitis (tenosynovial giant cell tumour)."
+    },
+    {
+      "id": "pigmented_villonodular_synovitis-synovial-chondromatosis-pvns-total-management-aaos-nccn-soft-tissue",
+      "title": "Synovial Chondromatosis & PVNS Total Management (AAOS / NCCN Soft Tissue)",
+      "page": "/kb/pathways/synovial-chondromatosis-pvns-total-management-aaos-nccn-soft-tissue.html"
     }
   ],
   "tables": [
@@ -429,6 +437,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "pigmented-villonodular-synovitis-fig1",
+      "type": "image",
+      "title": "Pigmented villonodular synovitis pathology",
+      "src": "v1/kb/media/pigmented-villonodular-synovitis-fig1.webp",
+      "alt": "Knee joint showing rusty villonodular synovium and bone erosions, accompanied by MRI blooming artifact and histology of osteoclast-like giant cells with foamy histiocytes.",
+      "caption": "Illustration showing villonodular synovium, MRI blooming artifact, bone erosions, and histiocytic giant cells. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

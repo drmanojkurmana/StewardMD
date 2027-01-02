@@ -1,6 +1,7 @@
 {
   "id": "chronic_thromboembolic_pulmonary_hypertension",
   "name": "Chronic thromboembolic pulmonary hypertension",
+  "hyTerms": ["group 4 pulmonary hypertension","pre-capillary form","potentially curable by surgery","incomplete resolution of pulmonary emboli","fibrotic material","webs, bands, and stenoses","small-vessel arteriopathy","pulmonary vascular resistance","right ventricle","progressive exertional breathlessness","right heart failure","ventilation-perfusion scan","mismatched perfusion defects","CT pulmonary angiography","therapeutic anticoagulation","right heart catheterisation","Lifelong anticoagulation","Pulmonary endarterectomy","treatment of choice","Balloon pulmonary angioplasty","riociguat","soluble guanylate cyclase stimulator","pre-capillary haemodynamics","Pulmonary angiography","Transthoracic echocardiography","right ventricular function","Thrombophilia and antiphospholipid antibody screening","six-minute walk distance","Syncope or presyncope on exertion","bronchial collaterals"],
   "aliases": [
     "CTEPH",
     "group 4 pulmonary hypertension",
@@ -57,13 +58,15 @@
     ],
     "references": [
       "ESC/ERS Guidelines for the Diagnosis and Treatment of Pulmonary Hypertension",
-      "Nunn's Applied Respiratory Physiology"
+      "Nunn's Applied Respiratory Physiology",
+      "Humbert M et al. 2022 ESC/ERS Guidelines for the diagnosis and treatment of pulmonary hypertension. Eur Heart J 43:3618, 2022."
     ],
     "crossLinks": [],
     "management": [
       "Lifelong therapeutic anticoagulation as the baseline treatment for all patients",
       "Pulmonary endarterectomy as the treatment of choice and potential cure for operable proximal fibrotic obstruction",
       "Balloon pulmonary angioplasty for inoperable, distal or residual disease",
+      "Plan treatment as a multimodal approach combining surgery, balloon angioplasty and pulmonary hypertension drugs, decided by an expert CTEPH team (ESC/ERS 2022)",
       "Targeted medical therapy with the soluble guanylate cyclase stimulator riociguat for inoperable or persistent pulmonary hypertension",
       "Mandatory assessment at an experienced centre to determine operability",
       "Management of right heart failure with diuretics and supplemental oxygen for hypoxaemia",
@@ -109,6 +112,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of chronic thromboembolic pulmonary hypertension."
+    },
+    {
+      "id": "chronic_thromboembolic_pulmonary_hypertension-chronic-thromboembolic-pulmonary-hypertension-cteph-total-management-esc-ers-2022",
+      "title": "Chronic Thromboembolic Pulmonary Hypertension (CTEPH) Total Management (ESC/ERS 2022)",
+      "page": "/kb/pathways/chronic-thromboembolic-pulmonary-hypertension-cteph-total-management-esc-ers-2022.html"
     }
   ],
   "tables": [
@@ -456,6 +464,29 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "chronic-thromboembolic-pulmonary-hypertension-fig1",
+      "type": "image",
+      "title": "CTEPH Pathology",
+      "src": "v1/kb/media/chronic-thromboembolic-pulmonary-hypertension-fig1.webp",
+      "alt": "Diagram illustrating organized fibrotic thrombus obstructing a pulmonary artery lumen in CTEPH, causing right ventricular hypertrophy.",
+      "caption": "Organized thrombus obstructing pulmonary arteries, leading to right heart strain. Illustration: StewardMD original.",
+      "ar": 1.8349
+    },
+    {
+      "id": "chronic-thromboembolic-pulmonary-hypertension-fig2",
+      "type": "image",
+      "title": "Pulmonary embolism CTPA",
+      "src": "v1/kb/media/chronic-thromboembolic-pulmonary-hypertension-fig2.webp",
+      "alt": "CT pulmonary angiogram showing filling defects in the main pulmonary arteries",
+      "caption": "Axial CT pulmonary angiogram showing filling defects of the principal pulmonary arteries indicated by kept white teaching arrows, consistent with acute on chronic embolism. Image: Walter Serra et al., CC BY 2.0, Wikimedia Commons.",
+      "ar": 1.3761,
+      "licence": "CC BY 2.0",
+      "author": "Walter Serra et al.",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pulmonary_embolism.jpg"
     }
   ]
 }

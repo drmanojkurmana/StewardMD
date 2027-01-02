@@ -1,0 +1,403 @@
+{
+ "package": {
+  "schema": "steward-rag-1",
+  "hospitalId": "GIMSR",
+  "patientCase": {},
+  "reasoning": {
+   "gate": null,
+   "dominantSystem": null,
+   "differential": []
+  },
+  "grounding": [
+   {
+    "diseaseId": "seizure_epilepsy",
+    "name": "Seizure / epilepsy",
+    "class": "non_infective",
+    "knowledge": [
+     {
+      "section": "harrison.pearl",
+      "text": "A seizure is a transient event from abnormal excessive or synchronous neuronal activity; epilepsy is the distinct condition of recurrent unprovoked seizures from a chronic underlying process. A single seizure, or seizures due to a correctable/avoidable cause, is not by itself epilepsy (p.3408).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e, Chapter 436 (Seizures and Epilepsy), p.3408-3428"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Operationally, epilepsy is defined as two or more unprovoked seizures, though a single seizure with clinical or EEG features portending high recurrence risk can establish the diagnosis (p.3408-3409).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e, Chapter 436 (Seizures and Epilepsy), p.3408-3428"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Seizures are fundamentally classified as focal (network limited to one hemisphere; often structural) versus generalized (rapidly engaging both hemispheres) versus unknown onset; the older terms 'partial', 'simple/complex partial' are no longer used (p.3409).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e, Chapter 436 (Seizures and Epilepsy), p.3408-3428"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Focal seizures are subclassified by awareness (intact vs impaired) and onset (motor vs nonmotor); a focal seizure can evolve to a bilateral tonic-clonic seizure (formerly 'secondary generalization') (p.3409).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e, Chapter 436 (Seizures and Epilepsy), p.3408-3428"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Distinguishing a focal seizure that evolves to generalized from a primary generalized tonic-clonic seizure is critical but difficult, because bystanders emphasize the dramatic convulsive phase and overlook the subtle focal onset; a careful history for a preceding aura or focal features, and EEG, are needed because evaluation and treatment differ substantially (p.3410).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e, Chapter 436 (Seizures and Epilepsy), p.3408-3428"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Status epilepticus is continuous seizures, or repetitive discrete seizures with impaired consciousness between them; for generalized convulsive status epilepticus the practical operational threshold is seizures lasting beyond 5 minutes (older definitions used 15-30 min) (p.3425).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e, Chapter 436 (Seizures and Epilepsy), p.3408-3428"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Generalized convulsive status epilepticus (GCSE) is a medical emergency: prolonged seizures cause cardiorespiratory dysfunction, hyperthermia, and metabolic derangements that can produce irreversible CNS injury (p.3425-3426).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e, Chapter 436 (Seizures and Epilepsy), p.3408-3428"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Treatment principle for status epilepticus is an escalating sequence beginning with a benzodiazepine, followed by an IV antiseizure drug, with anesthetic agents for refractory cases - alongside attention to airway, oxygenation, glucose, and reversible metabolic causes (no doses given here) (p.3426).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e, Chapter 436 (Seizures and Epilepsy), p.3408-3428"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Complete blood count, magnesium, liver and renal function tests, and urinalysis in addition to glucose/electrolytes/calcium to find metabolic causes (p.3416)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e, Chapter 436 (Seizures and Epilepsy), p.3408-3428"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Toxicology screen of blood and urine, especially when no clear precipitant is identified (p.3417)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e, Chapter 436 (Seizures and Epilepsy), p.3408-3428"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Lumbar puncture when meningitis/encephalitis is suspected; mandatory in all HIV-infected patients even without signs of infection (p.3417)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e, Chapter 436 (Seizures and Epilepsy), p.3408-3428"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Serum and CSF autoantibody testing when epilepsy onset is fulminant or accompanied by psychiatric/cognitive disturbance (autoimmune/paraneoplastic encephalitis) (p.3417)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e, Chapter 436 (Seizures and Epilepsy), p.3408-3428"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "MRI preferred over CT for detecting structural lesions; CT performed emergently when MRI is not immediately available or when a mass/infection is suspected (p.3417-3418)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e, Chapter 436 (Seizures and Epilepsy), p.3408-3428"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Interictal and ictal EEG, with activating procedures (hyperventilation, photic stimulation, sleep, sleep deprivation); a normal routine interictal EEG does NOT exclude epilepsy - it is normal in 50-80% of known epileptics initially (p.3416-3417)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e, Chapter 436 (Seizures and Epilepsy), p.3408-3428"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Continuous video-EEG telemetry for poorly characterized events or seizures that are difficult to control, and to distinguish epileptic from psychogenic events (p.3417, p.3419)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e, Chapter 436 (Seizures and Epilepsy), p.3408-3428"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Genetic testing in infants/children with suspected genetic epilepsy syndromes, and selected older patients with an undiagnosed early-life epilepsy syndrome (p.3418)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e, Chapter 436 (Seizures and Epilepsy), p.3408-3428"
+      }
+     },
+     {
+      "section": "management",
+      "text": "Management / how to treat Seizure / epilepsy: Status epilepticus: protect airway, O2, glucose; IV lorazepam (or IM midazolam), repeat once. Second-line: IV levetiracetam, valproate or phenytoin/fosphenytoin. Refractory status → ICU, intubation, anaesthetic infusion (propofol/midazolam). Correct provoking causes (hypoglycaemia, hyponatraemia, alcohol, drugs, infection). First unprovoked seizure: usually no drug; start AED if high recurrence risk / abnormal EEG-MRI; neurology referral, driving advice.",
+      "source": {
+       "ref": "StewardMD management protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management.investigation",
+      "text": "Investigations & monitoring: Glucose, electrolytes, Ca/Mg; CT/MRI brain, EEG; Drug levels/toxicology",
+      "source": {
+       "ref": "StewardMD management protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management.treatment",
+      "text": "Treatment (management) for Seizure / epilepsy: lorazepam: 4 mg IV, repeat once after 5–10 min if seizure continues IV may repeat once — First-line abortive therapy for status epilepticus. If no IV access, use IM midazolam.; midazolam: 10 mg IM (buccal/IM) IM / buccal once — Alternative first-line when IV access is not immediately available.; levetiracetam: 60 mg/kg IV (max ~4.5 g) IV once, over 10–15 min — Second-line control after benzodiazepines; well tolerated with few interactions.; sodium valproate: 40 mg/kg IV (max ~3 g) IV once — Alternative second-line agent; avoid in pregnancy and hepatic disease.; phenytoin / fosphenytoin: phenytoin 20 mg/kg IV (fosphenytoin 20 mg PE/kg) at ≤50 mg/min with cardiac monitoring IV once, loading — Alternative second-line; requires cardiac/BP monitoring during loading.; propofol: titrated infusion under intubation IV infusion continuous, ICU — For refractory status epilepticus requiring intubation and burst-suppression; midazolam infusion is an alternative.",
+      "source": {
+       "ref": "StewardMD Drug Index / protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management",
+      "text": "Management steps (management) for Seizure / epilepsy: Status epilepticus: protect airway, O2, glucose; IV lorazepam (or IM midazolam), repeat once. Second-line: IV levetiracetam, valproate or phenytoin/fosphenytoin. Refractory status → ICU, intubation, anaesthetic infusion (propofol/midazolam). Correct provoking causes (hypoglycaemia, hyponatraemia, alcohol, drugs, infection). First unprovoked seizure: usually no drug; start AED if high recurrence risk / abnormal EEG-MRI; neurology referral, driving advice.",
+      "source": {
+       "ref": "StewardMD management protocol",
+       "page": null
+      }
+     }
+    ],
+    "provenance": [
+     "Harrison's Principles of Internal Medicine, 22e (2025)",
+     "StewardMD management protocol",
+     "StewardMD Drug Index / protocol"
+    ],
+    "drugRefs": [],
+    "aliases": "seizure epilepsy convulsion"
+   }
+  ],
+  "retrieved": [
+   {
+    "chunkId": "seizure_epilepsy#harrison.pathophysiology#1",
+    "diseaseId": "seizure_epilepsy",
+    "section": "harrison.pathophysiology",
+    "text": "A seizure reflects a shift in the normal balance between excitation and inhibition in the CNS. At the cellular level the hallmark of focal seizure activity is the electrographic spike, generated by near-simultaneous bursting (the 'paroxysmal depolarization shift') of local excitatory neurons - a prolonged membrane depolarization driven by calcium influx that opens voltage-gated sodium channels, followed by a GABA- or potassium-mediated hyperpolarizing afterpotential. Surrounding inhibition normally limits spread; when recruitment overwhelms it (via rising extracellular potassium, presynaptic calcium accumulation with enhanced transmitter release, NMDA-receptor activation, and ephaptic effects), activity propagates through local cortical and long commissural pathways (e.g., corpus callosum). Generalized 3-Hz spike-and-wave discharges of absence seizures arise from thalamocortical oscillatory circuits involving GABA-B receptors, T-type calcium channels, and potassium channels. Many causes converge on three interacting factor classes: endogenous (genetic/developmental seizure-threshold) factors, epileptogenic factors (CNS injury such as severe penetrating head trauma, stroke, infection, or neurodegeneration that, over months to years, transforms a normal network into a chronically hyperexcitable one - 'epileptogenesis'), and precipitating factors (sleep deprivation, stress, hormonal change, toxins, certain drugs, photic stimulation). Many inherited epilepsies are channelopathies due to ion-channel mutations (p.3411-3415).",
+    "source": {
+     "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+     "page": "Harrison 22e, Chapter 436 (Seizures and Epilepsy), p.3408-3428"
+    },
+    "score": 20.508
+   },
+   {
+    "chunkId": "seizure_epilepsy#management.treatment#1",
+    "diseaseId": "seizure_epilepsy",
+    "section": "management.treatment",
+    "text": "Treatment (management) for Seizure / epilepsy: lorazepam: 4 mg IV, repeat once after 5–10 min if seizure continues IV may repeat once — First-line abortive therapy for status epilepticus. If no IV access, use IM midazolam.; midazolam: 10 mg IM (buccal/IM) IM / buccal once — Alternative first-line when IV access is not immediately available.; levetiracetam: 60 mg/kg IV (max ~4.5 g) IV once, over 10–15 min — Second-line control after benzodiazepines; well tolerated with few interactions.; sodium valproate: 40 mg/kg IV (max ~3 g) IV once — Alternative second-line agent; avoid in pregnancy and hepatic disease.; phenytoin / fosphenytoin: phenytoin 20 mg/kg IV (fosphenytoin 20 mg PE/kg) at ≤50 mg/min with cardiac monitoring IV once, loading — Alternative second-line; requires cardiac/BP monitoring during loading.; propofol: titrated infusion under intubation IV infusion continuous, ICU — For refractory status epilepticus requiring intubation and burst-suppression; midazolam infusion is an alternative.",
+    "source": {
+     "ref": "StewardMD Drug Index / protocol",
+     "page": null
+    },
+    "score": 19.216
+   },
+   {
+    "chunkId": "seizure_epilepsy#harrison.pearl#1",
+    "diseaseId": "seizure_epilepsy",
+    "section": "harrison.pearl",
+    "text": "A seizure is a transient event from abnormal excessive or synchronous neuronal activity; epilepsy is the distinct condition of recurrent unprovoked seizures from a chronic underlying process. A single seizure, or seizures due to a correctable/avoidable cause, is not by itself epilepsy (p.3408).",
+    "source": {
+     "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+     "page": "Harrison 22e, Chapter 436 (Seizures and Epilepsy), p.3408-3428"
+    },
+    "score": 13.824
+   },
+   {
+    "chunkId": "seizure_epilepsy#harrison.pearl#11",
+    "diseaseId": "seizure_epilepsy",
+    "section": "harrison.pearl",
+    "text": "An apparently unprovoked first seizure carries a recurrence risk estimated at roughly 31-71% in the first 12 months; accepted risk factors favoring treatment are prior brain insult (stroke/trauma), epileptiform EEG, a significant imaging abnormality, or a nocturnal seizure (p.3420).",
+    "source": {
+     "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+     "page": "Harrison 22e, Chapter 436 (Seizures and Epilepsy), p.3408-3428"
+    },
+    "score": 13.824
+   },
+   {
+    "chunkId": "seizure_epilepsy#harrison.pearl#4",
+    "diseaseId": "seizure_epilepsy",
+    "section": "harrison.pearl",
+    "text": "Focal seizures are subclassified by awareness (intact vs impaired) and onset (motor vs nonmotor); a focal seizure can evolve to a bilateral tonic-clonic seizure (formerly 'secondary generalization') (p.3409).",
+    "source": {
+     "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+     "page": "Harrison 22e, Chapter 436 (Seizures and Epilepsy), p.3408-3428"
+    },
+    "score": 13.824
+   },
+   {
+    "chunkId": "seizure_epilepsy#harrison.pearl#5",
+    "diseaseId": "seizure_epilepsy",
+    "section": "harrison.pearl",
+    "text": "Distinguishing a focal seizure that evolves to generalized from a primary generalized tonic-clonic seizure is critical but difficult, because bystanders emphasize the dramatic convulsive phase and overlook the subtle focal onset; a careful history for a preceding aura or focal features, and EEG, are needed because evaluation and treatment differ substantially (p.3410).",
+    "source": {
+     "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+     "page": "Harrison 22e, Chapter 436 (Seizures and Epilepsy), p.3408-3428"
+    },
+    "score": 13.824
+   },
+   {
+    "chunkId": "seizure_epilepsy#management#1",
+    "diseaseId": "seizure_epilepsy",
+    "section": "management",
+    "text": "Management / how to treat Seizure / epilepsy: Status epilepticus: protect airway, O2, glucose; IV lorazepam (or IM midazolam), repeat once. Second-line: IV levetiracetam, valproate or phenytoin/fosphenytoin. Refractory status → ICU, intubation, anaesthetic infusion (propofol/midazolam). Correct provoking causes (hypoglycaemia, hyponatraemia, alcohol, drugs, infection). First unprovoked seizure: usually no drug; start AED if high recurrence risk / abnormal EEG-MRI; neurology referral, driving advice.",
+    "source": {
+     "ref": "StewardMD management protocol",
+     "page": null
+    },
+    "score": 13.824
+   }
+  ],
+  "treatment": {
+   "diseaseId": "seizure_epilepsy",
+   "precedence": [
+    "icmr",
+    "guideline",
+    "harrison"
+   ],
+   "default": {
+    "tier": "guideline",
+    "line": "management",
+    "source": null,
+    "regimenLabel": "Status epilepticus ladder + first-seizure management",
+    "steps": [
+     "Status epilepticus: protect airway, O2, glucose; IV lorazepam (or IM midazolam), repeat once.",
+     "Second-line: IV levetiracetam, valproate or phenytoin/fosphenytoin.",
+     "Refractory status → ICU, intubation, anaesthetic infusion (propofol/midazolam).",
+     "Correct provoking causes (hypoglycaemia, hyponatraemia, alcohol, drugs, infection).",
+     "First unprovoked seizure: usually no drug; start AED if high recurrence risk / abnormal EEG-MRI; neurology referral, driving advice."
+    ],
+    "drugRefs": [
+     "lorazepam",
+     "midazolam",
+     "levetiracetam",
+     "sodium valproate",
+     "phenytoin / fosphenytoin",
+     "propofol"
+    ],
+    "dosing": [
+     {
+      "drug": "lorazepam",
+      "label": "First-line benzodiazepine (SE)",
+      "dose": "4 mg IV, repeat once after 5–10 min if seizure continues",
+      "route": "IV",
+      "freq": "may repeat once",
+      "duration": null,
+      "coverage": null,
+      "why": "First-line abortive therapy for status epilepticus. If no IV access, use IM midazolam."
+     },
+     {
+      "drug": "midazolam",
+      "label": "Benzodiazepine (no IV access)",
+      "dose": "10 mg IM (buccal/IM)",
+      "route": "IM / buccal",
+      "freq": "once",
+      "duration": null,
+      "coverage": null,
+      "why": "Alternative first-line when IV access is not immediately available."
+     },
+     {
+      "drug": "levetiracetam",
+      "label": "Second-line AED",
+      "dose": "60 mg/kg IV (max ~4.5 g)",
+      "route": "IV",
+      "freq": "once, over 10–15 min",
+      "duration": null,
+      "coverage": null,
+      "why": "Second-line control after benzodiazepines; well tolerated with few interactions."
+     },
+     {
+      "drug": "sodium valproate",
+      "label": "Second-line AED (alternative)",
+      "dose": "40 mg/kg IV (max ~3 g)",
+      "route": "IV",
+      "freq": "once",
+      "duration": null,
+      "coverage": null,
+      "why": "Alternative second-line agent; avoid in pregnancy and hepatic disease."
+     },
+     {
+      "drug": "phenytoin / fosphenytoin",
+      "label": "Second-line AED (alternative)",
+      "dose": "phenytoin 20 mg/kg IV (fosphenytoin 20 mg PE/kg) at ≤50 mg/min with cardiac monitoring",
+      "route": "IV",
+      "freq": "once, loading",
+      "duration": null,
+      "coverage": null,
+      "why": "Alternative second-line; requires cardiac/BP monitoring during loading."
+     },
+     {
+      "drug": "propofol",
+      "label": "Refractory status (anaesthetic infusion, ICU)",
+      "dose": "titrated infusion under intubation",
+      "route": "IV infusion",
+      "freq": "continuous, ICU",
+      "duration": null,
+      "coverage": null,
+      "why": "For refractory status epilepticus requiring intubation and burst-suppression; midazolam infusion is an alternative."
+     }
+    ]
+   },
+   "alternatives": [],
+   "overlay": null,
+   "overlayApplied": false,
+   "conflicts": []
+  },
+  "refs": {
+   "drug": [
+    "lorazepam",
+    "midazolam",
+    "levetiracetam",
+    "sodium valproate",
+    "phenytoin / fosphenytoin",
+    "propofol"
+   ],
+   "calculators": [],
+   "icuProtocols": [],
+   "stewardship": []
+  },
+  "topicMatch": {
+   "matched": true,
+   "topic": "sodium seizure",
+   "grounded": "Seizure / epilepsy"
+  },
+  "question": "sodium 112 with seizure",
+  "protocol": {
+   "id": "epilepsy-long-term-management",
+   "title": "Epilepsy: long-term management (adult)",
+   "summary": "Classify the seizure type, use one antiseizure medication chosen for that type (lamotrigine or levetiracetam first for most adults), do not start valproate under 55 unless two specialists agree, counsel on SUDEP, driving, contraception and pregnancy, and refer early if two drugs fail.",
+   "lines": [
+    "Lamotrigine: Monotherapy: 25 mg once daily for 2 weeks, then 50 mg once daily for 2 weeks, then increase by up to 50 to 100 mg every 1 to 2 weeks; usual 100 to 200 mg daily (some need up to 500 mg). With valproate: 25 mg on alternate days for 2 weeks, 25 mg daily for 2 weeks, then by 25 to 50 mg every 1 to 2 weeks to 100 to 200 mg daily. With enzyme inducers and no valproate: start 50 mg daily. Stop at any rash.",
+    "Levetiracetam: 500 mg twice daily (or 250 mg twice daily for 2 weeks first); adjust by 250 to 500 mg twice daily every 2 to 4 weeks; max 1500 mg twice daily. CrCl 50 to 79: 500 to 1000 mg twice daily; 30 to 49: 250 to 750 mg twice daily; below 30: 250 to 500 mg twice daily. Irritability, low mood.",
+    "Carbamazepine: 100 to 200 mg once or twice daily, increased slowly; usual 800 to 1200 mg daily in divided doses (up to 2000 mg in some). Enzyme inducer; hyponatraemia; rash and SJS (HLA-B*1502). Target level about 4 to 12 mg/L.",
+    "Sodium valproate: 600 mg daily, increased by 200 mg every 3 days; usual 1000 to 2000 mg daily (20 to 30 mg/kg/day); max 2500 mg daily. Do not start under 55 unless 2 specialists agree (MHRA). Pregnancy Prevention Programme. Hepatotoxicity, pancreatitis, weight gain, tremor; raises lamotrigine levels.",
+    "Midazolam (buccal): 10 mg buccally for a seizure lasting 5 minutes or more (adult). Rescue medicine within an individual emergency plan; call emergency services if the seizure continues.",
+    "Epilepsy: 2 unprovoked seizures more than 24 hours apart, 1 unprovoked seizure with a recurrence risk of 60% or more, or an epilepsy syndrome (ILAE). For a single seizure see First unprovoked seizure (adult).",
+    "Generalised tonic-clonic seizures and idiopathic generalised epilepsy: lamotrigine, levetiracetam or sodium valproate. Valproate is the most effective, but follow the MHRA restrictions below.",
+    "Start folic acid before conception in women taking antiseizure drugs who could become pregnant; 5 mg daily has been standard UK advice but the optimal dose is debated, so follow local specialist guidance. Encourage breastfeeding.",
+    "Review at least yearly, and more often with drug-resistant epilepsy, learning disability, high SUDEP risk, serious comorbidity, or valproate or topiramate in a woman who could become pregnant.",
+    "Drug levels are not routine. Check them for uncontrolled seizures, suspected toxicity or non-adherence, pregnancy and renal failure. Carbamazepine usually needs about 4 to 12 mg/L.",
+    "Give a written emergency plan: a seizure lasting 5 minutes or more, or clusters, need a rescue benzodiazepine (buccal midazolam 10 mg in adults) and emergency care; see Convulsive status epilepticus.",
+    "Stopping: after 2 years seizure-free, make an individual recurrence-risk assessment. Taper one drug at a time, usually over at least 3 months (longer for benzodiazepines and barbiturates). If seizures recur, reverse the last reduction and seek advice."
+   ]
+  }
+ },
+ "depth": "concise",
+ "tier": 1,
+ "cite2": 1
+}

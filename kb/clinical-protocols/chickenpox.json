@@ -1,0 +1,127 @@
+{
+ "id": "chickenpox",
+ "title": "Chickenpox",
+ "subject": "infectious-disease",
+ "population": "Adults and children",
+ "basis": "international",
+ "aliases": [
+  "Chickenpox",
+  "Varicella",
+  "Varicella-zoster"
+ ],
+ "summary": "Isolate the patient until all lesions crust over, start oral acyclovir/valacyclovir within 24 hours of rash onset for adults, adolescents (>=12 yr), pregnant women, and high-risk hosts, and give IV acyclovir immediately for pneumonia, encephalitis, or immunocompromised patients.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Prodrome of fever and malaise (1 to 2 days) followed by intensely pruritic centripetal rash (trunk/face first, spreading outward).",
+    "Hallmark pleomorphic rash: macules, papules, clear vesicles ('dewdrop on a rose petal'), pustules, and crusts present simultaneously.",
+    "Adults, pregnant women, neonates, and immunocompromised patients have far higher risk of varicella pneumonia, hepatitis, encephalitis, and secondary bacterial cellulitis/necrotising fasciitis."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Place on airborne + contact isolation until every lesion has crusted (usually 5 to 7 days); strictly keep away from pregnant women, neonates, and immunocompromised people.",
+    "Screen for complications: tachypnoea/cough/hypoxia (varicella pneumonia), ataxia/confusion (encephalitis), or spreading skin erythema/pain (Group A Strep superinfection).",
+    "Determine antiviral eligibility immediately, oral therapy works best if started within 24 hours of rash onset.",
+    "Avoid aspirin (Reye syndrome) and use caution with NSAIDs (associated with severe GAS skin infections); use paracetamol for fever."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Clinical diagnosis in typical cases; no routine lab tests in healthy children.",
+    "If severe/immunocompromised/pregnant: vesicular fluid VZV PCR, CBC, LFT, RFT, and chest X-ray if any respiratory symptoms."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Healthy children <12 years (uncomplicated): Supportive care, paracetamol, calamine/oatmeal baths, trimmed nails, oral antihistamine for itch; routine antivirals not needed unless chronic skin/lung disease or household secondary case.",
+    "Adults, adolescents >=12 years, chronic cutaneous/pulmonary disease, or chronic steroid/salicylate users: Oral acyclovir or valacyclovir within 24 h of rash onset.",
+    "Immunocompromised, neonates, pregnant women with severe disease/pneumonia, or CNS/disseminated varicella: Immediate IV acyclovir.",
+    "Post-exposure prophylaxis (non-immune pregnant/immunocompromised/neonates): VZIG within 10 days (or oral acyclovir days 7 to 14 if VZIG unavailable); healthy non-immune >=12 mo: varicella vaccine within 3 to 5 days."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Any respiratory symptoms (cough, dyspnoea, hypoxia), neurological signs (ataxia, confusion, seizures), haemorrhagic vesicles, or secondary cellulitis/sepsis.",
+    "Immunocompromised patients, neonates (<28 days, especially if maternal rash 5 days before to 2 days after delivery), and pregnant women with severe rash or pulmonary symptoms."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Giving aspirin (risk of Reye syndrome) or routine ibuprofen (linked to necrotising GAS superinfection) for fever.",
+    "Withholding oral/IV acyclovir in a pregnant woman with varicella, maternal varicella pneumonia carries high mortality.",
+    "Infusing IV acyclovir rapidly without IV hydration (causes obstructive crystalline nephropathy)."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Adult oral (within 24 h of rash)",
+   "dose": "Acyclovir 800 mg PO 5 times/day x 5 to 7 days OR Valacyclovir 1 g PO TDS x 7 days."
+  },
+  {
+   "name": "Severe / immunocompromised / pneumonia / encephalitis (IV)",
+   "dose": "Acyclovir 10 mg/kg IV q8h (infused over 1 h with adequate IV hydration) x 7 to 10 days."
+  },
+  {
+   "name": "Child oral (if indicated, >=2 yr)",
+   "dose": "Acyclovir 20 mg/kg/dose (max 800 mg) PO QID x 5 days. Child IV (severe/immunocompromised): 10 mg/kg (or 500 mg/m2) IV q8h x 7 to 10 days."
+  },
+  {
+   "name": "Symptom relief",
+   "dose": "Paracetamol 500 to 1,000 mg PO q6h PRN (child 15 mg/kg/dose); Cetirizine 10 mg PO OD (child 2.5 to 5 mg) for pruritus."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Adjust acyclovir/valacyclovir by CrCl (CrCl 10 to 25: acyclovir 800 mg PO q8h; CrCl <10: 800 mg PO q12h; IV acyclovir normally 10 mg/kg q8h, reduced to 10 mg/kg q12h if CrCl >25 to 50, 10 mg/kg q24h if CrCl >10 to 25, and 5 mg/kg q24h if CrCl <=10 mL/min/1.73 m2, infused over 1 hour with adequate hydration to prevent crystal nephropathy). (Aciclovir 800 mg UK SmPC; FDA Acyclovir IV Label, DailyMed.)"
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "Oral acyclovir 800 mg 5x/day x 7 days (if presenting within 24 h, especially >20 wk gestation); IV acyclovir 10 mg/kg q8h immediately if any respiratory/severe symptoms."
+  }
+ ],
+ "sources": [
+  {
+   "org": "RCOG",
+   "title": "Chickenpox in Pregnancy (Green-top Guideline No. 13)",
+   "year": 2015,
+   "url": "https://www.rcog.org.uk/guidance/browse-all-guidance/green-top-guidelines/chickenpox-in-pregnancy-green-top-guideline-no-13/"
+  },
+  {
+   "org": "McGraw Hill",
+   "title": "Harrison's Principles of Internal Medicine, 21st edition",
+   "year": 2022,
+   "url": "https://accessmedicine.mhmedical.com/book.aspx?bookid=3095"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ },
+ "figures": [
+  {
+   "id": "varicella-zoster-fig2",
+   "type": "image",
+   "title": "Tzanck smear in varicella zoster",
+   "src": "v1/kb/media/varicella-zoster-fig2.webp",
+   "alt": "Giemsa-stained Tzanck smear from a vesicle base showing multinucleated giant cells with nuclear molding.",
+   "caption": "Giemsa-stained Tzanck smear from a vesicle base showing multinucleated giant cells with nuclear molding. Image: Ajay Kumar Chaurasiya, CC BY-SA 4.0, Wikimedia Commons.",
+   "ar": 1.3333,
+   "credit": "Ajay Kumar Chaurasiya",
+   "licence": "CC BY-SA 4.0",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tzanck_smear_positive_picture_of_Giemsa_stained_smear_of_ulcer_miroscopy.jpg"
+  }
+ ]
+}

@@ -1,0 +1,2288 @@
+{
+ "v": 1,
+ "review": "ai_drafted",
+ "cases": [
+  {
+   "id": "n-01",
+   "level": "mbbs",
+   "sex": "f",
+   "age": 34,
+   "side": "R",
+   "hook": {
+    "en": "Occasional ache after typing",
+    "hi": "टाइप करने के बाद कभी-कभी दर्द"
+   },
+   "story": {
+    "en": "A bank clerk has mild right wrist ache after long workdays. She has no numbness, no night waking and full hand strength. Her hand feels warm during testing.",
+    "hi": "एक बैंक क्लर्क को लंबे काम के बाद दाईं कलाई में हल्का दर्द होता है। सुन्नपन नहीं है, रात में नींद नहीं खुलती और हाथ की ताकत पूरी है। जाँच के दौरान हाथ गर्म है।"
+   },
+   "skinC": 33,
+   "studies": [
+    {
+     "kind": "motor",
+     "nerve": "median",
+     "side": "R",
+     "distMm": 220,
+     "dml": 3.4,
+     "ampDist": 8.6,
+     "ampProx": 8.2,
+     "proxLat": 7.4,
+     "durDist": 5.4,
+     "durProx": 5.7,
+     "f": 26.8
+    },
+    {
+     "kind": "motor",
+     "nerve": "ulnar",
+     "side": "R",
+     "distMm": 220,
+     "dml": 2.8,
+     "ampDist": 10.4,
+     "ampProx": 10.0,
+     "proxLat": 6.6,
+     "durDist": 5.2,
+     "durProx": 5.5,
+     "f": 27.4
+    },
+    {
+     "kind": "sensory",
+     "nerve": "median",
+     "side": "R",
+     "distMm": 140,
+     "onset": 2.5,
+     "peak": 3.2,
+     "uv": 34
+    },
+    {
+     "kind": "sensory",
+     "nerve": "ulnar",
+     "side": "R",
+     "distMm": 140,
+     "onset": 2.4,
+     "peak": 3.0,
+     "uv": 26
+    }
+   ],
+   "ask": {
+    "q": {
+     "en": "What does this nerve study show?",
+     "hi": "यह nerve study क्या दिखाती है?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "Normal study",
+       "hi": "सामान्य जाँच"
+      },
+      "correct": true,
+      "feedback": {
+       "en": "Every latency, amplitude and motor speed is inside the adult reference limits, the sensory speeds are brisk, and the skin is warm.",
+       "hi": "हर latency, amplitude और motor speed सामान्य सीमा के भीतर है, sensory speed तेज़ है, और त्वचा गर्म है।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "Mild carpal tunnel syndrome",
+       "hi": "हल्का carpal tunnel syndrome"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "The median sensory peak is 3.2 ms and the motor distal latency is 3.4 ms. Both are well within normal.",
+       "hi": "Median sensory peak 3.2 ms और motor distal latency 3.4 ms हैं। दोनों पूरी तरह सामान्य हैं।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "Early axonal polyneuropathy",
+       "hi": "शुरुआती axonal polyneuropathy"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "All CMAP and SNAP amplitudes are healthy and symmetrical between median and ulnar nerves.",
+       "hi": "सभी CMAP और SNAP amplitudes सामान्य हैं।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "Conduction block in the forearm",
+       "hi": "अग्रबाहु में conduction block"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Proximal amplitudes fall by only 4 to 5%, which is expected from normal distance spread.",
+       "hi": "Proximal amplitude केवल 4 से 5% घटता है, जो दूरी के साथ सामान्य है।"
+      }
+     }
+    ],
+    "pattern": "normal"
+   },
+   "why": {
+    "en": "Distal latencies are brisk (median 3.4 ms, ulnar 2.8 ms). Motor speeds are 55.0 and 57.9 m/s, sensory speeds are 56.0 and 58.3 m/s, and amplitudes are strong with minimal drop along the forearm.",
+    "hi": "Distal latencies ठीक हैं (median 3.4 ms, ulnar 2.8 ms)। Motor speed 55.0 और 57.9 m/s है, sensory speed 56.0 और 58.3 m/s है, और amplitudes अच्छे हैं।"
+   },
+   "trap": {
+    "en": "Forgetting to check skin temperature first. Always read the temperature before calling a study normal or slow.",
+    "hi": "पहले त्वचा का तापमान न देखना। रिपोर्ट सामान्य या धीमी बोलने से पहले हमेशा तापमान देखें।"
+   },
+   "lesson": "ne4-how-nerves-carry",
+   "sources": [
+    {
+     "label": "Chen S, et al. AANEM Normative Data Task Force. Muscle & Nerve 2016",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/27238640/"
+    },
+    {
+     "label": "Nerve Conduction Studies and Electromyography. StatPearls, NCBI Bookshelf",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK611987/"
+    }
+   ],
+   "review": "ai_drafted"
+  },
+  {
+   "id": "n-02",
+   "level": "mbbs",
+   "sex": "f",
+   "age": 42,
+   "side": "R",
+   "hook": {
+    "en": "Shakes her right hand awake at night",
+    "hi": "रात में दायाँ हाथ झटककर जागती हैं"
+   },
+   "story": {
+    "en": "For five months she wakes at 3 am with tingling in her right thumb, index and middle fingers. Shaking the hand helps. Her thumb muscles look full and grip is strong.",
+    "hi": "पाँच महीने से रात 3 बजे दाएँ अँगूठे, तर्जनी और मध्यमा में झुनझुनी से जाग जाती हैं। हाथ झटकने से आराम मिलता है। अँगूठे की मांसपेशी पूरी है और पकड़ मज़बूत है।"
+   },
+   "skinC": 33,
+   "studies": [
+    {
+     "kind": "motor",
+     "nerve": "median",
+     "side": "R",
+     "distMm": 220,
+     "dml": 4.9,
+     "ampDist": 7.8,
+     "ampProx": 7.4,
+     "proxLat": 9.0,
+     "durDist": 5.5,
+     "durProx": 5.8,
+     "f": 29.2
+    },
+    {
+     "kind": "motor",
+     "nerve": "ulnar",
+     "side": "R",
+     "distMm": 220,
+     "dml": 2.9,
+     "ampDist": 10.2,
+     "ampProx": 9.8,
+     "proxLat": 6.8,
+     "durDist": 5.2,
+     "durProx": 5.4,
+     "f": 27.8
+    },
+    {
+     "kind": "sensory",
+     "nerve": "median",
+     "side": "R",
+     "distMm": 140,
+     "onset": 3.8,
+     "peak": 4.6,
+     "uv": 16
+    },
+    {
+     "kind": "sensory",
+     "nerve": "ulnar",
+     "side": "R",
+     "distMm": 140,
+     "onset": 2.4,
+     "peak": 3.1,
+     "uv": 24
+    }
+   ],
+   "ask": {
+    "q": {
+     "en": "What is the best fit for these findings?",
+     "hi": "इन परिणामों के लिए सबसे सही निष्कर्ष क्या है?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "Mild to moderate focal slowing at the wrist (carpal tunnel)",
+       "hi": "कलाई पर हल्की से मध्यम focal slowing (carpal tunnel)"
+      },
+      "correct": true,
+      "feedback": {
+       "en": "Median sensory and motor distal latencies are prolonged across the wrist while amplitudes and forearm speed stay normal, and ulnar studies are normal.",
+       "hi": "कलाई के पार median sensory और motor latencies बढ़ी हैं, जबकि amplitudes और अग्रबाहु की speed सामान्य हैं। Ulnar जाँच सामान्य है।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "Severe median axon loss",
+       "hi": "गंभीर median axon loss"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "The median CMAP is 7.8 mV and the SNAP is 16 uV. Both axon pools are preserved.",
+       "hi": "Median CMAP 7.8 mV और SNAP 16 uV हैं। Axons अभी बचे हैं।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "Diffuse axonal polyneuropathy",
+       "hi": "फैली हुई axonal polyneuropathy"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "The ulnar nerve in the same hand is completely normal, so this is a focal median problem.",
+       "hi": "उसी हाथ की ulnar nerve पूरी तरह सामान्य है, इसलिए यह स्थानीय median समस्या है।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "C6 radiculopathy",
+       "hi": "C6 radiculopathy"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "A root lesion sits proximal to the dorsal root ganglion, so the sensory SNAP stays normal. Here the median SNAP is delayed.",
+       "hi": "Root का लीज़न dorsal root ganglion से पहले होता है, इसलिए sensory SNAP सामान्य रहता है। यहाँ median SNAP धीमा है।"
+      }
+     }
+    ],
+    "pattern": "entrapment"
+   },
+   "why": {
+    "en": "Focal pressure under the flexor retinaculum damages myelin first. The median sensory peak is delayed (4.6 ms, speed 36.8 m/s) and the motor distal latency is prolonged (4.9 ms), while the forearm speed stays normal (53.7 m/s). Ulnar studies act as the normal internal control.",
+    "hi": "Flexor retinaculum के नीचे दबाव पहले myelin को नुकसान पहुँचाता है। Median sensory peak देर से आता है (4.6 ms, speed 36.8 m/s) और motor distal latency बढ़ी है (4.9 ms), जबकि अग्रबाहु की speed सामान्य है (53.7 m/s)। Ulnar जाँच सामान्य तुलना के रूप में काम करती है।"
+   },
+   "trap": {
+    "en": "Calling it cervical radiculopathy. Root lesions keep sensory potentials normal because the nerve cell body lies outside the spinal canal.",
+    "hi": "इसे cervical radiculopathy समझना। Root के लीज़न में sensory potential सामान्य रहता है।"
+   },
+   "lesson": "ne4-carpal-tunnel",
+   "sources": [
+    {
+     "label": "Carpal Tunnel Syndrome. StatPearls, NCBI Bookshelf",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK448179/"
+    },
+    {
+     "label": "Nerve Conduction Studies and Electromyography. StatPearls, NCBI Bookshelf",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK611987/"
+    }
+   ],
+   "review": "ai_drafted"
+  },
+  {
+   "id": "n-03",
+   "level": "mbbs",
+   "sex": "f",
+   "age": 61,
+   "side": "L",
+   "hook": {
+    "en": "Drops cups and the thumb base looks flat",
+    "hi": "कप हाथ से छूटते हैं और अँगूठे की जड़ चपटी है"
+   },
+   "story": {
+    "en": "Her left fingers have been numb for two years. Night pain used to wake her, but now the pain is less and she drops small coins. The base of her left thumb is flat.",
+    "hi": "दो साल से बाएँ हाथ की उँगलियाँ सुन्न हैं। पहले रात में दर्द से जागती थीं, अब दर्द कम है पर सिक्के छूट जाते हैं। बाएँ अँगूठे की जड़ चपटी हो गई है।"
+   },
+   "skinC": 33,
+   "studies": [
+    {
+     "kind": "motor",
+     "nerve": "median",
+     "side": "L",
+     "distMm": 220,
+     "dml": 7.4,
+     "ampDist": 1.8,
+     "ampProx": 1.6,
+     "proxLat": 12.2,
+     "durDist": 6.4,
+     "durProx": 6.8,
+     "f": 34.0
+    },
+    {
+     "kind": "motor",
+     "nerve": "ulnar",
+     "side": "L",
+     "distMm": 220,
+     "dml": 3.0,
+     "ampDist": 9.8,
+     "ampProx": 9.4,
+     "proxLat": 6.9,
+     "durDist": 5.3,
+     "durProx": 5.6,
+     "f": 28.1
+    },
+    {
+     "kind": "sensory",
+     "nerve": "median",
+     "side": "L",
+     "distMm": 140,
+     "onset": null,
+     "peak": null,
+     "uv": 0
+    },
+    {
+     "kind": "sensory",
+     "nerve": "ulnar",
+     "side": "L",
+     "distMm": 140,
+     "onset": 2.5,
+     "peak": 3.2,
+     "uv": 22
+    }
+   ],
+   "ask": {
+    "q": {
+     "en": "What does the loss of the median SNAP and low CMAP mean?",
+     "hi": "Median SNAP का गायब होना और कम CMAP क्या दर्शाते हैं?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "Severe wrist entrapment with secondary axonal loss",
+       "hi": "कलाई पर गंभीर दबाव और उसके साथ axonal loss"
+      },
+      "correct": true,
+      "feedback": {
+       "en": "The absent SNAP and small CMAP (1.8 mV) with a very long DML (7.4 ms) mark severe compression that has moved past myelin loss into axon death.",
+       "hi": "गायब SNAP, छोटा CMAP (1.8 mV) और बहुत लंबी DML (7.4 ms) दिखाते हैं कि गंभीर दबाव अब axons को भी नुकसान पहुँचा चुका है।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "Mild purely demyelinating entrapment",
+       "hi": "केवल हल्का demyelinating दबाव"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "In mild disease, amplitudes stay normal. A flat thumb muscle and 1.8 mV CMAP mean axons have been lost.",
+       "hi": "हल्की बीमारी में amplitudes सामान्य रहते हैं। अँगूठे की मांसपेशी सूखना और 1.8 mV CMAP axon loss दिखाते हैं।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "Forearm median conduction block",
+       "hi": "अग्रबाहु में median conduction block"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Distal (1.8 mV) and proximal (1.6 mV) amplitudes are nearly equal. The main lesion is at the wrist.",
+       "hi": "Distal (1.8 mV) और proximal (1.6 mV) amplitudes लगभग बराबर हैं। मुख्य समस्या कलाई पर है।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "Motor neuron disease",
+       "hi": "Motor neuron disease"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Motor neuron disease spares sensory nerves. Here the median SNAP is absent and the ulnar nerve is spared.",
+       "hi": "Motor neuron disease में sensory जाँच सामान्य रहती है। यहाँ median SNAP गायब है।"
+      }
+     }
+    ],
+    "pattern": "entrapment"
+   },
+   "why": {
+    "en": "Chronic tight compression at the wrist first slows myelin, then kills axons. Once pain fades and the thenar eminence flattens, an absent median SNAP and low CMAP (1.8 mV) warn that recovery needs timely decompression. Slight forearm slowing (45.8 m/s) happens backward from severe distal axon loss.",
+    "hi": "कलाई पर लंबे दबाव से पहले myelin और फिर axons को नुकसान होता है। दर्द कम होना लेकिन अँगूठे की जड़ चपटी होना और SNAP का गायब होना गंभीर अवस्था का संकेत है। अग्रबाहु की हल्की धीमी speed (45.8 m/s) दूरस्थ गंभीर axon loss का असर है।"
+   },
+   "trap": {
+    "en": "Being reassured because night pain improved. Less pain with a flat thenar muscle means fewer living fibres, not healing.",
+    "hi": "रात का दर्द कम होने से निश्चिंत होना। चपटी मांसपेशी के साथ दर्द कम होना ठीक होने नहीं, बल्कि fibres घटने का संकेत है।"
+   },
+   "lesson": "ne4-carpal-tunnel",
+   "sources": [
+    {
+     "label": "Carpal Tunnel Syndrome. StatPearls, NCBI Bookshelf",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK448179/"
+    }
+   ],
+   "review": "ai_drafted"
+  },
+  {
+   "id": "n-04",
+   "level": "mbbs",
+   "sex": "m",
+   "age": 59,
+   "side": "R",
+   "hook": {
+    "en": "Burning feet for three years",
+    "hi": "तीन साल से पैरों में जलन"
+   },
+   "story": {
+    "en": "He has had type 2 diabetes for twelve years. Both feet burn at night and feel as if he walks on cotton wool. Ankle jerks are absent. Hands feel fine.",
+    "hi": "उन्हें बारह साल से type 2 diabetes है। रात में दोनों पैरों में जलन रहती है और चलने पर रुई जैसा अहसास होता है। टखनों के jerk नहीं हैं। हाथ ठीक हैं।"
+   },
+   "skinC": 32,
+   "studies": [
+    {
+     "kind": "sensory",
+     "nerve": "sural",
+     "side": "R",
+     "distMm": 140,
+     "onset": null,
+     "peak": null,
+     "uv": 0
+    },
+    {
+     "kind": "motor",
+     "nerve": "peroneal",
+     "side": "R",
+     "distMm": 340,
+     "dml": 5.6,
+     "ampDist": 0.8,
+     "ampProx": 0.7,
+     "proxLat": 14.3,
+     "durDist": 5.6,
+     "durProx": 5.9,
+     "f": 55.2
+    },
+    {
+     "kind": "motor",
+     "nerve": "tibial",
+     "side": "R",
+     "distMm": 380,
+     "dml": 5.3,
+     "ampDist": 2.1,
+     "ampProx": 1.8,
+     "proxLat": 14.8,
+     "durDist": 5.7,
+     "durProx": 6.1,
+     "f": 56.0
+    },
+    {
+     "kind": "sensory",
+     "nerve": "radial",
+     "side": "R",
+     "distMm": 100,
+     "onset": 1.9,
+     "peak": 2.5,
+     "uv": 16
+    },
+    {
+     "kind": "motor",
+     "nerve": "median",
+     "side": "R",
+     "distMm": 220,
+     "dml": 3.7,
+     "ampDist": 7.6,
+     "ampProx": 7.2,
+     "proxLat": 7.9,
+     "durDist": 5.4,
+     "durProx": 5.7,
+     "f": 28.0
+    }
+   ],
+   "ask": {
+    "q": {
+     "en": "Which pattern fits this patient best?",
+     "hi": "इस मरीज़ में कौन सा pattern सबसे सही है?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "Length-dependent axonal polyneuropathy",
+       "hi": "Length-dependent axonal polyneuropathy"
+      },
+      "correct": true,
+      "feedback": {
+       "en": "Leg amplitudes are absent or low (sural 0 uV, peroneal 0.8 mV, tibial 2.1 mV) while conduction velocities stay above lower limits and the arms are spared.",
+       "hi": "पैरों के amplitudes गायब या कम हैं (sural 0 uV, peroneal 0.8 mV, tibial 2.1 mV), जबकि conduction speed सामान्य सीमा के ऊपर है और हाथ बचे हैं।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "Acquired demyelinating polyneuropathy",
+       "hi": "Demyelinating polyneuropathy"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Distal latencies are normal and calculated speeds are 39.1 m/s (peroneal) and 40.0 m/s (tibial), both above lower limits. There is no dispersion.",
+       "hi": "Distal latencies सामान्य हैं और speeds 39.1 m/s व 40.0 m/s हैं। Dispersion नहीं है।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "Focal peroneal palsy at the fibular head",
+       "hi": "Fibular head पर peroneal palsy"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Both sural and tibial nerves are also affected, and there is no amplitude drop across the knee.",
+       "hi": "Sural और tibial nerves भी प्रभावित हैं, और घुटने के पार कोई अचानक amplitude drop नहीं है।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "Pure motor neuropathy",
+       "hi": "केवल motor neuropathy"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "The sural sensory potential is absent, matching his stocking numbness and burning.",
+       "hi": "Sural sensory potential गायब है, जो सुन्नपन और जलन से मेल खाता है।"
+      }
+     }
+    ],
+    "pattern": "axonal"
+   },
+   "why": {
+    "en": "The longest nerves fail first. Sural SNAP is lost and peroneal and tibial CMAPs are small, while the radial and median nerves in the arm remain normal. Conduction speed stays near normal (39 to 40 m/s) because the surviving axons still carry a fast myelin sheath.",
+    "hi": "सबसे लंबी nerves पहले प्रभावित होती हैं। Sural SNAP चला गया और peroneal व tibial CMAP छोटे हैं, जबकि हाथ की nerves ठीक हैं। बचे हुए axons पर myelin मौजूद रहता है, इसलिए speed लगभग सामान्य रहती है (39 से 40 m/s)।"
+   },
+   "trap": {
+    "en": "Expecting a slow speed in every neuropathy. Axonal loss shrinks the wave height; speed drops only a little.",
+    "hi": "हर neuropathy में धीमी speed की उम्मीद करना। Axonal loss में wave की ऊँचाई घटती है, speed बहुत कम बदलती है।"
+   },
+   "lesson": "ne4-axon-or-myelin",
+   "sources": [
+    {
+     "label": "Diabetic Peripheral Neuropathy. StatPearls, NCBI Bookshelf",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK442009/"
+    }
+   ],
+   "review": "ai_drafted"
+  },
+  {
+   "id": "n-05",
+   "level": "mbbs",
+   "sex": "m",
+   "age": 29,
+   "side": "R",
+   "hook": {
+    "en": "Weak legs climbing upward over ten days",
+    "hi": "दस दिन में पैरों से ऊपर बढ़ती कमज़ोरी"
+   },
+   "story": {
+    "en": "Two weeks after a sore throat his feet tingled and his knees buckled. By day 10 he cannot stand alone and his arms feel heavy. All tendon jerks are absent.",
+    "hi": "गले की ख़राश के दो हफ़्ते बाद पैरों में झुनझुनी हुई और घुटने जवाब देने लगे। दिन 10 तक वे अकेले खड़े नहीं हो सकते और हाथ भारी लगते हैं। सभी tendon jerks गायब हैं।"
+   },
+   "skinC": 33,
+   "studies": [
+    {
+     "kind": "motor",
+     "nerve": "median",
+     "side": "R",
+     "distMm": 220,
+     "dml": 7.4,
+     "ampDist": 5.6,
+     "ampProx": 3.4,
+     "proxLat": 14.4,
+     "durDist": 6.4,
+     "durProx": 9.8,
+     "f": 44.5
+    },
+    {
+     "kind": "motor",
+     "nerve": "peroneal",
+     "side": "R",
+     "distMm": 340,
+     "dml": 9.2,
+     "ampDist": 2.4,
+     "ampProx": 1.4,
+     "proxLat": 22.3,
+     "durDist": 6.8,
+     "durProx": 10.6,
+     "f": null
+    },
+    {
+     "kind": "motor",
+     "nerve": "tibial",
+     "side": "R",
+     "distMm": 380,
+     "dml": 8.8,
+     "ampDist": 4.9,
+     "ampProx": 2.8,
+     "proxLat": 24.0,
+     "durDist": 6.6,
+     "durProx": 10.2,
+     "f": 72.0
+    },
+    {
+     "kind": "sensory",
+     "nerve": "median",
+     "side": "R",
+     "distMm": 140,
+     "onset": null,
+     "peak": null,
+     "uv": 0
+    },
+    {
+     "kind": "sensory",
+     "nerve": "sural",
+     "side": "R",
+     "distMm": 140,
+     "onset": 2.9,
+     "peak": 3.6,
+     "uv": 14
+    }
+   ],
+   "ask": {
+    "q": {
+     "en": "What is the nerve conduction pattern?",
+     "hi": "यहाँ कौन सा nerve conduction pattern है?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "Acute demyelinating polyneuropathy with sural sparing",
+       "hi": "Acute demyelinating polyneuropathy (sural sparing के साथ)"
+      },
+      "correct": true,
+      "feedback": {
+       "en": "Very long distal latencies, slow speeds (25 to 31 m/s), absent or prolonged F-waves, temporal dispersion on proximal stimulation and a normal sural SNAP with an absent median SNAP fit acute demyelinating GBS (AIDP).",
+       "hi": "बहुत लंबी distal latencies, धीमी speeds (25 से 31 m/s), लंबी/गायब F-waves, temporal dispersion और सामान्य sural के साथ गायब median SNAP acute demyelinating GBS (AIDP) से मेल खाते हैं।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "Axonal GBS (AMAN)",
+       "hi": "Axonal GBS (AMAN)"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "In AMAN, latencies and conduction speeds stay normal while CMAPs drop sharply. Here speeds are 25 to 31 m/s with wide dispersion.",
+       "hi": "AMAN में latencies और speeds सामान्य रहती हैं, केवल CMAP छोटे होते हैं। यहाँ speeds 25 से 31 m/s हैं।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "Diabetic axonal polyneuropathy",
+       "hi": "Diabetic axonal polyneuropathy"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Diabetic neuropathy takes the sural nerve first and progresses slowly over years, not ten days.",
+       "hi": "Diabetic neuropathy में सबसे पहले sural nerve खराब होती है और यह सालों में बढ़ती है, दस दिन में नहीं।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "Chronic inflammatory demyelinating polyneuropathy (CIDP)",
+       "hi": "CIDP"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "The waveform looks demyelinating, but the illness is 10 days old. CIDP requires progression beyond 8 weeks.",
+       "hi": "Wave demyelinating दिखती है, पर बीमारी 10 दिन पुरानी है। CIDP के लिए 8 हफ़्ते से ज़्यादा समय चाहिए।"
+      }
+     }
+    ],
+    "pattern": "demyelinating"
+   },
+   "why": {
+    "en": "In AIDP, patchy myelin damage slows conduction sharply (median 31.4 m/s, peroneal 26.0 m/s, tibial 25.0 m/s), stretches distal latencies and spreads out the proximal wave (temporal dispersion, duration widening by over 50%). Sural sparing (normal sural SNAP while median SNAP is lost) is a classic clue that points away from length-dependent neuropathy.",
+    "hi": "AIDP में myelin के नुकसान से speed बहुत घट जाती है (median 31.4 m/s, peroneal 26.0 m/s, tibial 25.0 m/s), distal latency बढ़ जाती है और proximal wave चौड़ी हो जाती है (temporal dispersion)। Sural का बचना जबकि median sensory गायब हो, एक ख़ास संकेत है।"
+   },
+   "trap": {
+    "en": "Relying on day-3 nerve studies to rule out GBS. Early studies can be normal or show only delayed F-waves. Repeat in a week if clinical suspicion is high.",
+    "hi": "तीसरे दिन की सामान्य जाँच से GBS नकार देना। शुरुआत में जाँच सामान्य या केवल F-wave देरी दिखा सकती है।"
+   },
+   "lesson": "ne4-gbs-bedside",
+   "sources": [
+    {
+     "label": "Guillain-Barré Syndrome. StatPearls, NCBI Bookshelf",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK532254/"
+    },
+    {
+     "label": "Leonhard SE, et al. Diagnosis and management of Guillain-Barré syndrome in ten steps. Nat Rev Neurol 2019",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6821638/"
+    }
+   ],
+   "review": "ai_drafted"
+  },
+  {
+   "id": "n-06",
+   "level": "mbbs",
+   "sex": "m",
+   "age": 32,
+   "side": "R",
+   "hook": {
+    "en": "Woke with a floppy right wrist",
+    "hi": "दाईं कलाई ढीली होने के साथ जागे"
+   },
+   "story": {
+    "en": "He fell asleep deeply on a wooden chair with his right upper arm draped over the back rest. On waking he cannot lift his wrist or fingers, but he can straighten his elbow normally. Tested on day 12.",
+    "hi": "वे लकड़ी की कुर्सी पर दाईं बाँह पीछे लटकाकर गहरी नींद सो गए। जागने पर कलाई और उँगलियाँ नहीं उठतीं, पर कोहनी सामान्य सीधी होती है। दिन 12 पर जाँच हुई।"
+   },
+   "skinC": 33,
+   "studies": [
+    {
+     "kind": "motor",
+     "nerve": "radial",
+     "side": "R",
+     "distMm": 120,
+     "dml": 3.2,
+     "ampDist": 5.2,
+     "ampProx": 1.4,
+     "proxLat": 6.4,
+     "durDist": 5.8,
+     "durProx": 6.1,
+     "f": null
+    },
+    {
+     "kind": "sensory",
+     "nerve": "radial",
+     "side": "R",
+     "distMm": 100,
+     "onset": 1.8,
+     "peak": 2.4,
+     "uv": 24
+    },
+    {
+     "kind": "motor",
+     "nerve": "median",
+     "side": "R",
+     "distMm": 220,
+     "dml": 3.5,
+     "ampDist": 8.4,
+     "ampProx": 8.0,
+     "proxLat": 7.6,
+     "durDist": 5.3,
+     "durProx": 5.6,
+     "f": 27.2
+    },
+    {
+     "kind": "sensory",
+     "nerve": "median",
+     "side": "R",
+     "distMm": 140,
+     "onset": 2.5,
+     "peak": 3.2,
+     "uv": 30
+    }
+   ],
+   "ask": {
+    "q": {
+     "en": "What does the radial motor drop across the spiral groove tell you?",
+     "hi": "Spiral groove के पार radial motor में यह गिरावट क्या बताती है?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "Focal conduction block (neurapraxia) with good outlook",
+       "hi": "Focal conduction block (neurapraxia), अच्छी उम्मीद के साथ"
+      },
+      "correct": true,
+      "feedback": {
+       "en": "Stimulating below the arm injury gives a full 5.2 mV response, while stimulating above gives 1.4 mV (73% drop) with almost no spread (5%). The axons below are alive, and the radial SNAP is intact.",
+       "hi": "चोट के नीचे से 5.2 mV मिलता है और ऊपर से 1.4 mV (73% गिरावट), बिना खास फैलाव (5%) के। नीचे के axons जीवित हैं और radial SNAP ठीक है।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "Complete axonal transection",
+       "hi": "पूरी तरह कटी हुई नर्व (axonotmesis/neurotmesis)"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "By day 12 after axon death, Wallerian degeneration would wipe out the distal CMAP and radial SNAP. Both are normal here.",
+       "hi": "दिन 12 तक Wallerian degeneration से नीचे का CMAP और radial SNAP बहुत कम या गायब हो जाते। यहाँ दोनों ठीक हैं।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "Posterior interosseous nerve palsy at the elbow",
+       "hi": "कोहनी पर posterior interosseous nerve palsy"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Wrist extension is lost and the block sits at the spiral groove, above the posterior interosseous branch.",
+       "hi": "यहाँ कलाई भी गिर गई है और block spiral groove पर है, जो PIN शाखा से ऊपर है।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "Acute C7 radiculopathy",
+       "hi": "Acute C7 radiculopathy"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "A C7 root lesion would not cause a 73% motor conduction block across the upper arm spiral groove.",
+       "hi": "C7 root के लीज़न में ऊपरी बाँह के spiral groove के पार 73% motor conduction block नहीं मिलता।"
+      }
+     }
+    ],
+    "pattern": "block"
+   },
+   "why": {
+    "en": "Direct pressure against the humerus causes focal myelin loss at the spiral groove. At day 12, Wallerian degeneration would already have dropped a severed nerve's distal response. Seeing a large distal CMAP (5.2 mV) with a sharp drop above the groove (1.4 mV, minimal spread) and a normal radial SNAP means the axons are intact and recovery is usually fast.",
+    "hi": "Humerus पर सीधे दबाव से spiral groove में myelin का नुकसान होता है। दिन 12 पर बड़ा distal CMAP (5.2 mV), ऊपर 1.4 mV की गिरावट और सामान्य radial SNAP बताते हैं कि axons जीवित हैं और सुधार आमतौर पर अच्छा होता है।"
+   },
+   "trap": {
+    "en": "Testing too early (days 1 to 3). Before Wallerian degeneration finishes (about 7 to 10 days for motor), even a cut nerve looks like a conduction block.",
+    "hi": "बहुत जल्दी जाँच करना (दिन 1 से 3)। Wallerian degeneration पूरा होने से पहले (लगभग 7 से 10 दिन) कटी हुई नर्व भी conduction block जैसी दिखती है।"
+   },
+   "lesson": "ne4-axon-or-myelin",
+   "sources": [
+    {
+     "label": "Wrist Drop. StatPearls, NCBI Bookshelf",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK532993/"
+    },
+    {
+     "label": "Anatomy, Shoulder and Upper Limb, Radial Nerve. StatPearls, NCBI Bookshelf",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK534840/"
+    }
+   ],
+   "review": "ai_drafted"
+  },
+  {
+   "id": "n-07",
+   "level": "mbbs",
+   "sex": "f",
+   "age": 26,
+   "side": "R",
+   "hook": {
+    "en": "Drooping eyelids by evening",
+    "hi": "शाम तक पलकें झुक जाती हैं"
+   },
+   "story": {
+    "en": "She feels strong when she wakes up. By evening her lids droop, she sees double and chewing gets tiring. Pupils are equal and jerks are normal.",
+    "hi": "सुबह उठते समय वे मज़बूत महसूस करती हैं। शाम तक पलकें झुकने लगती हैं, दोहरा दिखता है और चबाने में थकान होती है। पुतलियाँ बराबर और jerk सामान्य हैं।"
+   },
+   "skinC": 33,
+   "studies": [
+    {
+     "kind": "motor",
+     "nerve": "median",
+     "side": "R",
+     "distMm": 220,
+     "dml": 3.4,
+     "ampDist": 6.8,
+     "ampProx": 6.5,
+     "proxLat": 7.5,
+     "durDist": 5.4,
+     "durProx": 5.7,
+     "f": 26.5
+    },
+    {
+     "kind": "sensory",
+     "nerve": "median",
+     "side": "R",
+     "distMm": 140,
+     "onset": 2.4,
+     "peak": 3.1,
+     "uv": 32
+    },
+    {
+     "kind": "rns",
+     "nerve": "median",
+     "side": "R",
+     "hz": 3,
+     "amps": [
+      6.8,
+      5.9,
+      5.3,
+      4.9,
+      5.0,
+      5.3,
+      5.6,
+      5.7,
+      5.8,
+      5.8
+     ],
+     "after": null
+    }
+   ],
+   "ask": {
+    "q": {
+     "en": "What does the 3 Hz repetitive nerve stimulation show?",
+     "hi": "3 Hz repetitive nerve stimulation क्या दिखाता है?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "Postsynaptic neuromuscular junction defect (myasthenia pattern)",
+       "hi": "Postsynaptic neuromuscular junction गड़बड़ी (myasthenia pattern)"
+      },
+      "correct": true,
+      "feedback": {
+       "en": "Baseline CMAP is normal (6.8 mV), routine sensory and motor studies are normal, and 3 Hz stimulation produces a 28% decrement by the 4th wave with a U-shaped partial recovery.",
+       "hi": "Baseline CMAP सामान्य (6.8 mV) है, सामान्य sensory व motor जाँच ठीक है, और 3 Hz पर चौथी wave तक 28% decrement के बाद हल्का U-आकार सुधार दिखता है।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "Presynaptic neuromuscular junction defect (Lambert-Eaton pattern)",
+       "hi": "Presynaptic neuromuscular junction गड़बड़ी (Lambert-Eaton pattern)"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Lambert-Eaton starts with very small baseline CMAPs that grow sharply after brief exercise. Here baseline CMAP is normal.",
+       "hi": "Lambert-Eaton में baseline CMAP बहुत छोटा होता है और कसरत के बाद तेज़ी से बढ़ता है। यहाँ baseline सामान्य है।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "Demyelinating polyneuropathy",
+       "hi": "Demyelinating polyneuropathy"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Distal latency is 3.4 ms and forearm speed is 53.7 m/s. Myelin is completely intact.",
+       "hi": "Distal latency 3.4 ms और speed 53.7 m/s है। Myelin सामान्य है।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "Axonal motor neuropathy",
+       "hi": "Axonal motor neuropathy"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Resting CMAP is healthy at 6.8 mV. The fall only appears on repeated firing.",
+       "hi": "Resting CMAP 6.8 mV है, जो सामान्य है। गिरावट केवल बार-बार उत्तेजना पर आती है।"
+      }
+     }
+    ],
+    "pattern": "nmj-post"
+   },
+   "why": {
+    "en": "At 3 Hz, each pulse releases slightly less acetylcholine than the first. Healthy junctions have a wide safety margin, so the muscle wave stays flat. In myasthenia gravis, fewer working receptors leave no margin, so the wave drops by more than 10% between the 1st and 4th pulse (here 28%), then climbs slightly as mobilisation catches up.",
+    "hi": "3 Hz पर हर अगली उत्तेजना थोड़ा कम acetylcholine छोड़ती है। सामान्य junction में सुरक्षा काफ़ी होती है, पर myasthenia gravis में कम receptors होने से चौथी wave तक ऊँचाई 10% से ज़्यादा घट जाती है (यहाँ 28%), फिर हल्का सुधार आता है।"
+   },
+   "trap": {
+    "en": "Assuming a normal RNS rules out myasthenia. Hand muscles can be normal, especially in ocular disease. Proximal nerves or single-fibre EMG are more sensitive.",
+    "hi": "सामान्य RNS से myasthenia नकार देना। ख़ासकर ocular बीमारी में हाथ की मांसपेशी सामान्य रह सकती है।"
+   },
+   "lesson": "ne4-weak-by-evening",
+   "sources": [
+    {
+     "label": "Myasthenia Gravis. StatPearls, NCBI Bookshelf",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK559331/"
+    },
+    {
+     "label": "Bedside and laboratory diagnostic testing in myasthenia. J Neurol 2022",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9119875/"
+    }
+   ],
+   "review": "ai_drafted"
+  },
+  {
+   "id": "n-08",
+   "level": "resident",
+   "sex": "m",
+   "age": 48,
+   "side": "L",
+   "hook": {
+    "en": "Little finger tingling and clumsy pinch",
+    "hi": "छोटी उँगली में झुनझुनी और कमज़ोर चुटकी"
+   },
+   "story": {
+    "en": "He repairs watches at a workbench. Over six months his left ring and little fingers have gone numb and buttoning a shirt feels awkward.",
+    "hi": "वे मेज़ पर बैठकर घड़ियाँ ठीक करते हैं। छह महीने से बाईं अनामिका और छोटी उँगली सुन्न हैं और बटन लगाने में दिक़्क़त होती है।"
+   },
+   "skinC": 33,
+   "studies": [
+    {
+     "kind": "motor",
+     "nerve": "ulnar",
+     "side": "L",
+     "distMm": 320,
+     "dml": 3.1,
+     "ampDist": 8.8,
+     "ampProx": 5.2,
+     "proxLat": 11.4,
+     "durDist": 5.4,
+     "durProx": 5.9,
+     "f": 32.8
+    },
+    {
+     "kind": "motor",
+     "nerve": "median",
+     "side": "L",
+     "distMm": 220,
+     "dml": 3.5,
+     "ampDist": 8.2,
+     "ampProx": 7.9,
+     "proxLat": 7.6,
+     "durDist": 5.3,
+     "durProx": 5.5,
+     "f": 27.6
+    },
+    {
+     "kind": "sensory",
+     "nerve": "ulnar",
+     "side": "L",
+     "distMm": 140,
+     "onset": 2.9,
+     "peak": 3.6,
+     "uv": 6
+    },
+    {
+     "kind": "sensory",
+     "nerve": "median",
+     "side": "L",
+     "distMm": 140,
+     "onset": 2.5,
+     "peak": 3.2,
+     "uv": 28
+    }
+   ],
+   "ask": {
+    "q": {
+     "en": "Where is the lesion?",
+     "hi": "लीज़न कहाँ है?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "Ulnar nerve at the elbow (cubital tunnel)",
+       "hi": "कोहनी पर ulnar nerve (cubital tunnel)"
+      },
+      "correct": true,
+      "feedback": {
+       "en": "Wrist DML is normal (3.1 ms), yet the segment up to above the elbow slows to 38.6 m/s with a 41% amplitude drop (minimal spread), and the ulnar SNAP is low (6 uV).",
+       "hi": "कलाई पर DML सामान्य (3.1 ms) है, पर ऊपर की segment में speed 38.6 m/s रह जाती है और amplitude 41% गिरता है। Ulnar SNAP भी कम (6 uV) है।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "Ulnar nerve at the wrist (Guyon canal)",
+       "hi": "कलाई पर ulnar nerve (Guyon canal)"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Guyon canal compression prolongs the wrist DML above 3.7 ms and leaves the elbow segment intact. Here DML is 3.1 ms.",
+       "hi": "Guyon canal में दबाव कलाई की DML को 3.7 ms से ऊपर बढ़ा देता है। यहाँ DML 3.1 ms सामान्य है।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "C8 radiculopathy",
+       "hi": "C8 radiculopathy"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "A C8 root lesion keeps the ulnar SNAP normal and causes no focal slowing across the elbow.",
+       "hi": "C8 root के लीज़न में ulnar SNAP सामान्य रहता है और कोहनी के पार धीमापन नहीं होता।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "Lower trunk brachial plexopathy",
+       "hi": "Lower trunk brachial plexopathy"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "A lower trunk lesion would lower the median CMAP (C8-T1 APB) as well. Here median motor is normal.",
+       "hi": "Lower trunk लीज़न में median CMAP (APB) भी गिरता है। यहाँ वह सामान्य है।"
+      }
+     }
+    ],
+    "pattern": "entrapment"
+   },
+   "why": {
+    "en": "Normal ulnar DML at the wrist clears Guyon canal, while reduced speed across the elbow segment (38.6 m/s) and a 41% proximal drop localise the injury to the elbow. A low ulnar SNAP (6 uV) confirms postganglionic axonal involvement and spares the median nerve.",
+    "hi": "कलाई की सामान्य DML Guyon canal को साफ़ करती है, जबकि कोहनी के पार धीमी speed (38.6 m/s) और 41% गिरावट लीज़न को कोहनी पर दिखाती है। कम ulnar SNAP (6 uV) postganglionic नुकसान की पुष्टि करता है।"
+   },
+   "trap": {
+    "en": "Measuring with the arm straight underestimates ulnar length and gives a falsely slow speed. Keep the elbow flexed at 70 to 90 degrees.",
+    "hi": "सीधी कोहनी पर नापने से ulnar की लंबाई कम आती है और speed झूठी धीमी निकलती है। कोहनी 70 से 90 डिग्री मोड़कर रखें।"
+   },
+   "lesson": "ner4-conduction-block",
+   "sources": [
+    {
+     "label": "Ulnar Nerve Entrapment. StatPearls, NCBI Bookshelf",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK555929/"
+    },
+    {
+     "label": "Chen S, et al. AANEM Normative Data Task Force. Muscle & Nerve 2016",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/27238640/"
+    }
+   ],
+   "review": "ai_drafted"
+  },
+  {
+   "id": "n-09",
+   "level": "resident",
+   "sex": "m",
+   "age": 38,
+   "side": "L",
+   "hook": {
+    "en": "Left foot slaps the floor after squatting",
+    "hi": "उकड़ूँ बैठने के बाद बायाँ पंजा ज़मीन पर पड़ता है"
+   },
+   "story": {
+    "en": "After painting low walls for two days in a deep squat, his left foot began to slap the floor. He cannot lift the toes or turn the foot out. Turning the foot in is strong. Tested two weeks later.",
+    "hi": "दो दिन उकड़ूँ बैठकर दीवार पेंट करने के बाद बायाँ पंजा ज़मीन पर थप्पड़ जैसी आवाज़ करता है। उँगलियाँ उठती नहीं और पंजा बाहर नहीं मुड़ता। अंदर मोड़ने की ताकत पूरी है। दो हफ़्ते बाद जाँच हुई।"
+   },
+   "skinC": 32,
+   "studies": [
+    {
+     "kind": "motor",
+     "nerve": "peroneal",
+     "side": "L",
+     "distMm": 360,
+     "dml": 4.5,
+     "ampDist": 4.2,
+     "ampProx": 1.4,
+     "proxLat": 15.8,
+     "durDist": 5.6,
+     "durProx": 6.0,
+     "f": null
+    },
+    {
+     "kind": "motor",
+     "nerve": "tibial",
+     "side": "L",
+     "distMm": 380,
+     "dml": 4.4,
+     "ampDist": 8.6,
+     "ampProx": 8.0,
+     "proxLat": 12.6,
+     "durDist": 5.5,
+     "durProx": 5.9,
+     "f": 48.0
+    },
+    {
+     "kind": "sensory",
+     "nerve": "sural",
+     "side": "L",
+     "distMm": 140,
+     "onset": 3.0,
+     "peak": 3.7,
+     "uv": 12
+    }
+   ],
+   "ask": {
+    "q": {
+     "en": "How do you separate this from an L5 radiculopathy?",
+     "hi": "इसे L5 radiculopathy से कैसे अलग करेंगे?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "Peroneal block and slowing across the fibular head with strong inversion",
+       "hi": "Fibular head पर peroneal block/धीमापन और सामान्य inversion"
+      },
+      "correct": true,
+      "feedback": {
+       "en": "A 67% amplitude drop with minimal spread (7%) and slowing to 31.9 m/s localises the lesion to the fibular head, while intact foot inversion (tibial L5) rules out a pure L5 root lesion.",
+       "hi": "कम फैलाव (7%) के साथ 67% amplitude drop और 31.9 m/s की धीमी speed लीज़न को fibular head पर दिखाती है, और मज़बूत inversion (tibial L5) L5 root से अलग करता है।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "Absent sural SNAP confirms L5 radiculopathy",
+       "hi": "गायब sural SNAP L5 radiculopathy सिद्ध करता है"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "The sural nerve is S1 (and is normal here anyway at 12 uV). It does not test L5 or the fibular head.",
+       "hi": "Sural nerve S1 की होती है और यहाँ सामान्य (12 uV) है।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "Low tibial CMAP points to the sciatic nerve",
+       "hi": "कम tibial CMAP sciatic nerve की ओर इशारा करता है"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Tibial CMAP is completely normal at 8.6 mV, with a normal F-wave of 48.0 ms.",
+       "hi": "Tibial CMAP 8.6 mV और F-wave 48.0 ms सामान्य हैं।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "Uniform slowing means generalised demyelinating neuropathy",
+       "hi": "एकसमान धीमापन सामान्य demyelinating neuropathy दिखाता है"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "The tibial nerve is completely normal. Only the peroneal nerve shows slowing and block.",
+       "hi": "Tibial nerve पूरी तरह सामान्य है। केवल peroneal nerve में गड़बड़ी है।"
+      }
+     }
+    ],
+    "pattern": "block"
+   },
+   "why": {
+    "en": "The common peroneal nerve wraps tightly around the fibular neck with little padding. Prolonged squatting compresses it, creating focal conduction block (67% drop, only 7% spread) and slowing (31.9 m/s). Clinical check of ankle inversion (tibial nerve, L5) and hip abduction helps separate it from L5 root disease.",
+    "hi": "Common peroneal nerve बिना ज़्यादा गद्दी के fibular neck के चारों ओर घूमती है। लंबे उकड़ूँ बैठने से वहाँ focal conduction block (67% गिरावट, 7% फैलाव) और धीमापन (31.9 m/s) होता है। Inversion (tibial, L5) मज़बूत रहना इसे L5 root से अलग करता है।"
+   },
+   "trap": {
+    "en": "Forgetting to check inversion at the bedside. Foot drop plus weak inversion means look higher than the fibular head (L5 root or sciatic nerve).",
+    "hi": "बेडसाइड पर inversion न जाँचना। Foot drop के साथ कमज़ोर inversion हो तो fibular head से ऊपर (L5 root या sciatic nerve) सोचें।"
+   },
+   "lesson": "ner4-conduction-block",
+   "sources": [
+    {
+     "label": "Peroneal Nerve Injury. StatPearls, NCBI Bookshelf",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK549859/"
+    }
+   ],
+   "review": "ai_drafted"
+  },
+  {
+   "id": "n-10",
+   "level": "resident",
+   "sex": "m",
+   "age": 24,
+   "side": "R",
+   "hook": {
+    "en": "Sudden pure motor weakness after diarrhoea",
+    "hi": "दस्त के बाद अचानक केवल motor कमज़ोरी"
+   },
+   "story": {
+    "en": "Ten days after bloody diarrhoea, he developed rapid symmetric weakness of legs then arms over five days. He has no tingling and feels pinprick normally. His speech is quiet.",
+    "hi": "खूनी दस्त के दस दिन बाद पाँच दिन में पहले पैरों और फिर हाथों में तेज़ सममित कमज़ोरी आई। झुनझुनी नहीं है और सुई की संवेदना सामान्य है। आवाज़ धीमी है।"
+   },
+   "skinC": 33,
+   "studies": [
+    {
+     "kind": "motor",
+     "nerve": "median",
+     "side": "R",
+     "distMm": 220,
+     "dml": 3.9,
+     "ampDist": 1.6,
+     "ampProx": 1.5,
+     "proxLat": 8.1,
+     "durDist": 5.3,
+     "durProx": 5.6,
+     "f": 29.0
+    },
+    {
+     "kind": "motor",
+     "nerve": "ulnar",
+     "side": "R",
+     "distMm": 220,
+     "dml": 3.1,
+     "ampDist": 2.2,
+     "ampProx": 2.0,
+     "proxLat": 7.2,
+     "durDist": 5.2,
+     "durProx": 5.5,
+     "f": 29.8
+    },
+    {
+     "kind": "motor",
+     "nerve": "peroneal",
+     "side": "R",
+     "distMm": 340,
+     "dml": 5.1,
+     "ampDist": 0.4,
+     "ampProx": 0.4,
+     "proxLat": 13.6,
+     "durDist": 5.4,
+     "durProx": 5.7,
+     "f": null
+    },
+    {
+     "kind": "motor",
+     "nerve": "tibial",
+     "side": "R",
+     "distMm": 380,
+     "dml": 5.0,
+     "ampDist": 0.9,
+     "ampProx": 0.8,
+     "proxLat": 14.2,
+     "durDist": 5.5,
+     "durProx": 5.8,
+     "f": 53.0
+    },
+    {
+     "kind": "sensory",
+     "nerve": "median",
+     "side": "R",
+     "distMm": 140,
+     "onset": 2.6,
+     "peak": 3.3,
+     "uv": 28
+    },
+    {
+     "kind": "sensory",
+     "nerve": "sural",
+     "side": "R",
+     "distMm": 140,
+     "onset": 3.0,
+     "peak": 3.7,
+     "uv": 15
+    }
+   ],
+   "ask": {
+    "q": {
+     "en": "Which GBS subtype does this study show?",
+     "hi": "यह जाँच GBS का कौन सा प्रकार दिखाती है?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "Acute motor axonal neuropathy (AMAN)",
+       "hi": "Acute motor axonal neuropathy (AMAN)"
+      },
+      "correct": true,
+      "feedback": {
+       "en": "Severely reduced CMAPs across four motor nerves with normal DML, normal conduction speeds, no dispersion and completely normal sensory SNAPs fit AMAN.",
+       "hi": "चारों motor nerves में बहुत छोटे CMAP, सामान्य DML व speed, कोई dispersion नहीं और सामान्य sensory SNAPs AMAN से मेल खाते हैं।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "Acute inflammatory demyelinating polyneuropathy (AIDP)",
+       "hi": "AIDP (demyelinating GBS)"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "AIDP prolongs distal latencies, slows speeds and disperses the waves. Here speeds are 40 to 54 m/s and latencies are normal.",
+       "hi": "AIDP में latencies बढ़ती हैं, speeds घटती हैं और waves फैलती हैं। यहाँ ये सामान्य हैं।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "Acute motor-sensory axonal neuropathy (AMSAN)",
+       "hi": "AMSAN"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Both median (28 uV) and sural (15 uV) sensory potentials are normal. AMSAN drops sensory SNAPs as well.",
+       "hi": "Median (28 uV) और sural (15 uV) दोनों SNAP सामान्य हैं। AMSAN में sensory SNAP भी घटते हैं।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "Myasthenic crisis",
+       "hi": "Myasthenic crisis"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Postsynaptic myasthenia keeps resting CMAPs normal. Four motor nerves at 0.4 to 2.2 mV after diarrhoea point to AMAN.",
+       "hi": "Myasthenia में resting CMAP सामान्य रहते हैं। दस्त के बाद 0.4 से 2.2 mV CMAP AMAN दिखाता है।"
+      }
+     }
+    ],
+    "pattern": "axonal"
+   },
+   "why": {
+    "en": "Antibodies after Campylobacter jejuni diarrhoea attack motor axons at the nodes of Ranvier. Distal CMAPs collapse while sensory nerves, distal latencies and conduction speeds stay normal.",
+    "hi": "Campylobacter jejuni के दस्त के बाद बनी antibodies nodes of Ranvier पर motor axons पर हमला करती हैं। Distal CMAP बहुत छोटे हो जाते हैं, जबकि sensory nerves, distal latencies और speeds सामान्य रहती हैं।"
+   },
+   "trap": {
+    "en": "Assuming GBS always shows demyelination or slow speeds. AMAN is common in India and Asia and can even show brisk reflexes during recovery.",
+    "hi": "यह मान लेना कि GBS हमेशा demyelinating ही होता है। भारत और एशिया में AMAN आम है और इसमें recovery पर तेज़ jerk भी मिल सकते हैं।"
+   },
+   "lesson": "ne4-gbs-bedside",
+   "sources": [
+    {
+     "label": "Leonhard SE, et al. Diagnosis and management of Guillain-Barré syndrome in ten steps. Nat Rev Neurol 2019",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6821638/"
+    },
+    {
+     "label": "EAN/PNS Guideline on diagnosis and treatment of Guillain-Barré syndrome. Eur J Neurol 2023",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/37814552/"
+    }
+   ],
+   "review": "ai_drafted"
+  },
+  {
+   "id": "n-11",
+   "level": "resident",
+   "sex": "f",
+   "age": 46,
+   "side": "R",
+   "hook": {
+    "en": "Stairs and jars getting harder for three months",
+    "hi": "तीन महीने से सीढ़ियाँ चढ़ना और ढक्कन खोलना कठिन"
+   },
+   "story": {
+    "en": "Over fourteen weeks she has grown steadily weaker in both shoulders, hips, hands and feet, with tingling toes. Every tendon reflex is absent.",
+    "hi": "चौदह हफ़्ते में दोनों कंधों, कूल्हों, हाथों और पैरों में लगातार कमज़ोरी बढ़ी है और उँगलियों में झुनझुनी है। सभी tendon reflexes गायब हैं।"
+   },
+   "skinC": 33,
+   "studies": [
+    {
+     "kind": "motor",
+     "nerve": "median",
+     "side": "R",
+     "distMm": 220,
+     "dml": 8.2,
+     "ampDist": 5.4,
+     "ampProx": 2.8,
+     "proxLat": 16.4,
+     "durDist": 6.2,
+     "durProx": 10.4,
+     "f": 48.5
+    },
+    {
+     "kind": "motor",
+     "nerve": "ulnar",
+     "side": "R",
+     "distMm": 220,
+     "dml": 6.4,
+     "ampDist": 6.2,
+     "ampProx": 3.4,
+     "proxLat": 13.9,
+     "durDist": 6.0,
+     "durProx": 9.8,
+     "f": 46.2
+    },
+    {
+     "kind": "motor",
+     "nerve": "tibial",
+     "side": "R",
+     "distMm": 380,
+     "dml": 9.6,
+     "ampDist": 3.2,
+     "ampProx": 1.6,
+     "proxLat": 24.6,
+     "durDist": 6.8,
+     "durProx": 11.0,
+     "f": 76.0
+    },
+    {
+     "kind": "sensory",
+     "nerve": "median",
+     "side": "R",
+     "distMm": 140,
+     "onset": null,
+     "peak": null,
+     "uv": 0
+    },
+    {
+     "kind": "sensory",
+     "nerve": "sural",
+     "side": "R",
+     "distMm": 140,
+     "onset": 3.1,
+     "peak": 3.8,
+     "uv": 12
+    }
+   ],
+   "ask": {
+    "q": {
+     "en": "What diagnosis best joins the timeline and the traces?",
+     "hi": "समय और जाँच दोनों को कौन सा निदान सबसे अच्छी तरह जोड़ता है?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "Chronic inflammatory demyelinating polyneuropathy (CIDP)",
+       "hi": "CIDP (chronic inflammatory demyelinating polyneuropathy)"
+      },
+      "correct": true,
+      "feedback": {
+       "en": "Proximal and distal symmetric weakness with areflexia progressing past 8 weeks, plus marked slowing (25 to 29 m/s), long DMLs, prolonged F-waves and temporal dispersion (>60% spread), defines CIDP.",
+       "hi": "8 हफ़्ते से अधिक बढ़ती सममित proximal व distal कमज़ोरी, areflexia, बहुत धीमी speed (25 से 29 m/s), लंबी DML/F-wave और 60% से अधिक temporal dispersion CIDP की पहचान हैं।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "Guillain-Barré syndrome",
+       "hi": "Guillain-Barré syndrome"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "GBS reaches its worst point within 4 weeks. Progression over 14 weeks means CIDP.",
+       "hi": "GBS 4 हफ़्ते के भीतर चरम पर पहुँच जाता है। 14 हफ़्ते तक लगातार बढ़ना CIDP है।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "Multifocal motor neuropathy",
+       "hi": "Multifocal motor neuropathy"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "MMN is asymmetric, pure motor and preserves sensory potentials. Here weakness is symmetric and median SNAP is absent.",
+       "hi": "MMN असममित व केवल motor होता है और SNAP सामान्य रहते हैं। यहाँ कमज़ोरी सममित है और median SNAP गायब है।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "Diabetic axonal polyneuropathy",
+       "hi": "Diabetic axonal polyneuropathy"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Speeds of 25 to 29 m/s and 62 to 68% duration widening mark acquired demyelination, not axonal dying back.",
+       "hi": "25 से 29 m/s की speed और 62 से 68% फैलाव acquired demyelination दिखाते हैं।"
+      }
+     }
+    ],
+    "pattern": "demyelinating"
+   },
+   "why": {
+    "en": "An acquired demyelinating neuropathy gives patchy slowing, long F-waves and temporal dispersion (proximal duration grows 62 to 68%). The clock separates AIDP (nadir under 4 weeks) from CIDP (progression beyond 8 weeks).",
+    "hi": "Acquired demyelinating neuropathy में असमान धीमापन, लंबी F-wave और temporal dispersion (proximal चौड़ाई 62 से 68% बढ़ी) मिलते हैं। समय AIDP (4 हफ़्ते से कम) को CIDP (8 हफ़्ते से अधिक) से अलग करता है।"
+   },
+   "trap": {
+    "en": "Treating CIDP like a fixed chronic neuropathy. Unlike inherited neuropathies, CIDP is patchy, shows dispersion and responds to immune treatment.",
+    "hi": "CIDP को स्थायी आनुवंशिक neuropathy समझकर छोड़ देना। CIDP में असमान धीमापन व dispersion होता है और यह इलाज योग्य है।"
+   },
+   "lesson": "ner4-conduction-block",
+   "sources": [
+    {
+     "label": "EAN/PNS Guideline on diagnosis and treatment of CIDP (2nd revision). J Peripher Nerv Syst 2021",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/34085743/"
+    }
+   ],
+   "review": "ai_drafted"
+  },
+  {
+   "id": "n-12",
+   "level": "resident",
+   "sex": "m",
+   "age": 44,
+   "side": "R",
+   "hook": {
+    "en": "Right grip failing slowly with full sensation",
+    "hi": "पूरी संवेदना के साथ दाईं पकड़ धीरे-धीरे कमज़ोर"
+   },
+   "story": {
+    "en": "Over two years his right index and middle fingers and thumb have grown very weak, with mild left wrist extension weakness too. He has zero numbness. The hand looks less wasted than the weakness would suggest.",
+    "hi": "दो साल में दाईं तर्जनी, मध्यमा और अँगूठा बहुत कमज़ोर हो गए हैं, और बाईं कलाई भी हल्की कमज़ोर है। सुन्नपन बिल्कुल नहीं है। कमज़ोरी के मुकाबले हाथ कम पतला है।"
+   },
+   "skinC": 33,
+   "studies": [
+    {
+     "kind": "motor",
+     "nerve": "median",
+     "side": "R",
+     "distMm": 220,
+     "dml": 3.6,
+     "ampDist": 7.2,
+     "ampProx": 2.1,
+     "proxLat": 7.9,
+     "durDist": 5.5,
+     "durProx": 6.1,
+     "f": 31.4
+    },
+    {
+     "kind": "motor",
+     "nerve": "ulnar",
+     "side": "R",
+     "distMm": 220,
+     "dml": 3.0,
+     "ampDist": 9.6,
+     "ampProx": 4.1,
+     "proxLat": 7.0,
+     "durDist": 5.2,
+     "durProx": 5.6,
+     "f": 30.8
+    },
+    {
+     "kind": "sensory",
+     "nerve": "median",
+     "side": "R",
+     "distMm": 140,
+     "onset": 2.5,
+     "peak": 3.2,
+     "uv": 30
+    },
+    {
+     "kind": "sensory",
+     "nerve": "ulnar",
+     "side": "R",
+     "distMm": 140,
+     "onset": 2.5,
+     "peak": 3.1,
+     "uv": 24
+    }
+   ],
+   "ask": {
+    "q": {
+     "en": "What distinguishes this treatable disease from motor neuron disease?",
+     "hi": "यह इलाज योग्य बीमारी motor neuron disease से कैसे अलग होती है?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "Multifocal motor conduction blocks with intact sensory potentials",
+       "hi": "सामान्य sensory potentials के साथ multifocal motor conduction blocks"
+      },
+      "correct": true,
+      "feedback": {
+       "en": "Both median (71% drop, 11% spread) and ulnar (57% drop, 8% spread) show definite conduction block outside common entrapment sites, with completely normal SNAPs.",
+       "hi": "Median (71% गिरावट, 11% फैलाव) और ulnar (57% गिरावट, 8% फैलाव) दोनों में सामान्य दबाव स्थलों से बाहर conduction block है, और SNAP पूरी तरह सामान्य हैं।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "Marked temporal dispersion in sensory nerves",
+       "hi": "Sensory nerves में भारी temporal dispersion"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Sensory potentials are completely normal in amplitude, latency and shape.",
+       "hi": "Sensory potentials हर लिहाज़ से सामान्य हैं।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "Symmetric distal latency prolongation across the wrists",
+       "hi": "दोनों कलाइयों पर सममित बढ़ी DML"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "DML is normal in both median (3.6 ms) and ulnar (3.0 ms). The blocks lie in the forearm segments.",
+       "hi": "DML दोनों में सामान्य है (median 3.6 ms, ulnar 3.0 ms)। Block अग्रबाहु में हैं।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "Reduced baseline CMAPs that grow after exercise",
+       "hi": "छोटे baseline CMAP जो कसरत के बाद बढ़ते हैं"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Distal CMAPs are normal (7.2 and 9.6 mV). That pattern belongs to Lambert-Eaton syndrome.",
+       "hi": "Distal CMAP सामान्य हैं (7.2 व 9.6 mV)। वह pattern Lambert-Eaton का होता है।"
+      }
+     }
+    ],
+    "pattern": "block"
+   },
+   "why": {
+    "en": "Multifocal motor neuropathy (MMN) causes asymmetric pure motor weakness and closely mimics ALS. Finding definite motor conduction blocks outside entrapment sites (here 71% in median and 57% in ulnar forearms, with narrow spread) while sensory studies stay completely normal flags a treatable immune neuropathy.",
+    "hi": "Multifocal motor neuropathy (MMN) में असममित केवल motor कमज़ोरी होती है और यह ALS जैसा दिखता है। सामान्य दबाव स्थलों से बाहर conduction block (यहाँ median में 71% और ulnar में 57% गिरावट, कम फैलाव) और सामान्य sensory जाँच इसे एक इलाज योग्य बीमारी बनाती है।"
+   },
+   "trap": {
+    "en": "Labelling asymmetric painless hand weakness as ALS without hunting for proximal motor conduction blocks. Never miss a treatable mimic.",
+    "hi": "असममित दर्द-रहित हाथ की कमज़ोरी को conduction block खोजे बिना ALS कह देना।"
+   },
+   "lesson": "ner4-conduction-block",
+   "sources": [
+    {
+     "label": "Multifocal Motor Neuropathy. StatPearls, NCBI Bookshelf",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK554524/"
+    }
+   ],
+   "review": "ai_drafted"
+  },
+  {
+   "id": "n-13",
+   "level": "resident",
+   "sex": "m",
+   "age": 63,
+   "side": "L",
+   "hook": {
+    "en": "Wasting hand with twitching and brisk jerks",
+    "hi": "सूखता हाथ, फड़कन और तेज़ jerk"
+   },
+   "story": {
+    "en": "For ten months his left hand has grown thinner and weaker, and now his right calf cramps and twitches. Feeling is completely normal. His left biceps jerk is brisk despite wasting in the same arm.",
+    "hi": "दस महीने से बायाँ हाथ पतला और कमज़ोर हो रहा है, और अब दाईं पिंडली में ऐंठन व फड़कन है। संवेदना पूरी सामान्य है। हाथ सूखने के बावजूद बायाँ biceps jerk तेज़ है।"
+   },
+   "skinC": 33,
+   "studies": [
+    {
+     "kind": "motor",
+     "nerve": "median",
+     "side": "L",
+     "distMm": 220,
+     "dml": 4.2,
+     "ampDist": 1.8,
+     "ampProx": 1.7,
+     "proxLat": 9.0,
+     "durDist": 5.8,
+     "durProx": 6.0,
+     "f": 31.2
+    },
+    {
+     "kind": "motor",
+     "nerve": "ulnar",
+     "side": "L",
+     "distMm": 220,
+     "dml": 3.4,
+     "ampDist": 3.2,
+     "ampProx": 3.0,
+     "proxLat": 7.8,
+     "durDist": 5.5,
+     "durProx": 5.8,
+     "f": 31.5
+    },
+    {
+     "kind": "motor",
+     "nerve": "peroneal",
+     "side": "L",
+     "distMm": 340,
+     "dml": 5.6,
+     "ampDist": 0.7,
+     "ampProx": 0.6,
+     "proxLat": 14.3,
+     "durDist": 5.6,
+     "durProx": 5.9,
+     "f": 55.4
+    },
+    {
+     "kind": "sensory",
+     "nerve": "median",
+     "side": "L",
+     "distMm": 140,
+     "onset": 2.6,
+     "peak": 3.3,
+     "uv": 28
+    },
+    {
+     "kind": "sensory",
+     "nerve": "ulnar",
+     "side": "L",
+     "distMm": 140,
+     "onset": 2.5,
+     "peak": 3.2,
+     "uv": 22
+    },
+    {
+     "kind": "sensory",
+     "nerve": "sural",
+     "side": "L",
+     "distMm": 140,
+     "onset": 3.0,
+     "peak": 3.7,
+     "uv": 14
+    }
+   ],
+   "ask": {
+    "q": {
+     "en": "Which pattern fits the nerve study?",
+     "hi": "यहाँ कौन सा pattern बैठता है?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "Anterior horn cell / motor neuron disease pattern",
+       "hi": "Anterior horn cell / motor neuron disease pattern"
+      },
+      "correct": true,
+      "feedback": {
+       "en": "Widespread low CMAPs with no conduction block, normal DMLs, near-normal speeds and completely normal sensory SNAPs match anterior horn cell loss.",
+       "hi": "बिना conduction block के छोटे CMAP, सामान्य DML, लगभग सामान्य speed और पूरी तरह सामान्य sensory SNAPs anterior horn cell के नुकसान से मेल खाते हैं।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "Multifocal motor neuropathy",
+       "hi": "Multifocal motor neuropathy"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "There is no amplitude drop between distal and proximal sites (median 1.8 to 1.7 mV, ulnar 3.2 to 3.0 mV).",
+       "hi": "Distal और proximal के बीच कोई गिरावट नहीं है (median 1.8 से 1.7 mV, ulnar 3.2 से 3.0 mV)।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "Sensorimotor axonal polyneuropathy",
+       "hi": "Sensorimotor axonal polyneuropathy"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Median, ulnar and sural sensory potentials are all completely normal.",
+       "hi": "Median, ulnar और sural तीनों sensory potentials सामान्य हैं।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "CIDP",
+       "hi": "CIDP"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "DMLs are normal and there is no temporal dispersion or severe slowing. The slight median slowing (45.8 m/s) comes only from losing the largest motor axons.",
+       "hi": "DML सामान्य हैं और कोई dispersion या भारी धीमापन नहीं है। Median की हल्की कमी (45.8 m/s) सबसे बड़े axons खोने से आई है।"
+      }
+     }
+    ],
+    "pattern": "motor-neuron"
+   },
+   "why": {
+    "en": "Motor neuron disease kills anterior horn cells while sparing sensory ganglia and myelin. So CMAPs shrink broadly, conduction blocks are absent, sensory SNAPs stay completely normal, and conduction speed drops only mildly (median 45.8 m/s here) once the fastest fibres disappear. Needle EMG confirms active and chronic denervation across multiple regions.",
+    "hi": "Motor neuron disease anterior horn cells को नुकसान पहुँचाती है और sensory ganglia व myelin बचे रहते हैं। इसलिए CMAP छोटे होते हैं, block नहीं होता, SNAP सामान्य रहते हैं और speed केवल थोड़ी गिरती है (median 45.8 m/s)।"
+   },
+   "trap": {
+    "en": "Calling mild slowing (45.8 m/s) with a tiny CMAP (1.8 mV) demyelination. Severe axon loss alone can trim conduction speed slightly.",
+    "hi": "बहुत छोटे CMAP (1.8 mV) के साथ हल्की धीमी speed (45.8 m/s) को demyelination मान लेना। भारी axon loss से भी speed थोड़ी कम होती है।"
+   },
+   "lesson": "ne4-axon-or-myelin",
+   "sources": [
+    {
+     "label": "Amyotrophic Lateral Sclerosis. StatPearls, NCBI Bookshelf",
+     "url": "https://www.ncbi.nlm.nih.gov/books/NBK556151/"
+    }
+   ],
+   "review": "ai_drafted"
+  },
+  {
+   "id": "n-14",
+   "level": "resident",
+   "sex": "m",
+   "age": 62,
+   "side": "R",
+   "hook": {
+    "en": "Heavy thighs and a dry mouth",
+    "hi": "भारी जाँघें और सूखा मुँह"
+   },
+   "story": {
+    "en": "A forty-pack-year smoker reports three months of difficulty rising from a chair and persistent dry mouth. Knee jerks are absent at rest, then return after he straightens both knees hard for ten seconds.",
+    "hi": "वे forty-pack-year के धूम्रपान करने वाले हैं। तीन महीने से कुर्सी से उठने में दिक़्क़त और मुँह सूखा रहता है। आराम में घुटनों के jerk गायब हैं, पर दस सेकंड तक दोनों घुटने ज़ोर से सीधे करने के बाद लौट आते हैं।"
+   },
+   "skinC": 33,
+   "studies": [
+    {
+     "kind": "motor",
+     "nerve": "ulnar",
+     "side": "R",
+     "distMm": 220,
+     "dml": 3.1,
+     "ampDist": 1.6,
+     "ampProx": 1.5,
+     "proxLat": 7.1,
+     "durDist": 5.3,
+     "durProx": 5.5,
+     "f": 28.4
+    },
+    {
+     "kind": "motor",
+     "nerve": "peroneal",
+     "side": "R",
+     "distMm": 340,
+     "dml": 5.0,
+     "ampDist": 0.6,
+     "ampProx": 0.5,
+     "proxLat": 13.1,
+     "durDist": 5.4,
+     "durProx": 5.6,
+     "f": 52.0
+    },
+    {
+     "kind": "sensory",
+     "nerve": "ulnar",
+     "side": "R",
+     "distMm": 140,
+     "onset": 2.6,
+     "peak": 3.2,
+     "uv": 22
+    },
+    {
+     "kind": "rns",
+     "nerve": "ulnar",
+     "side": "R",
+     "hz": 3,
+     "amps": [
+      1.6,
+      1.3,
+      1.2,
+      1.1,
+      1.2,
+      1.3,
+      1.3,
+      1.4,
+      1.4,
+      1.4
+     ],
+     "after": [
+      4.8,
+      4.6,
+      4.3,
+      4.1,
+      4.0
+     ]
+    }
+   ],
+   "ask": {
+    "q": {
+     "en": "What explains both the tiny resting CMAP and the jump after exercise?",
+     "hi": "आराम में बहुत छोटा CMAP और कसरत के बाद उछाल क्या समझाता है?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "Presynaptic neuromuscular junction defect (Lambert-Eaton)",
+       "hi": "Presynaptic neuromuscular junction गड़बड़ी (Lambert-Eaton)"
+      },
+      "correct": true,
+      "feedback": {
+       "en": "Baseline CMAPs are low (ulnar 1.6 mV, peroneal 0.6 mV), 3 Hz decrements by 31%, and brief exercise raises the ulnar CMAP to 4.8 mV (+200%).",
+       "hi": "Baseline CMAP छोटे हैं (ulnar 1.6 mV, peroneal 0.6 mV), 3 Hz पर 31% decrement है और छोटी कसरत के बाद ulnar CMAP 4.8 mV (+200%) हो जाता है।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "Postsynaptic defect (myasthenia gravis)",
+       "hi": "Postsynaptic गड़बड़ी (myasthenia gravis)"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Myasthenia keeps baseline CMAPs normal and never shows a 200% post-exercise jump.",
+       "hi": "Myasthenia में baseline CMAP सामान्य होता है और कसरत के बाद 200% उछाल नहीं आता।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "Pure motor axonal neuropathy",
+       "hi": "केवल motor axonal neuropathy"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Dead axons cannot triple their amplitude after ten seconds of voluntary contraction.",
+       "hi": "मरे हुए axons दस सेकंड की कसरत से अपनी ऊँचाई तीन गुना नहीं कर सकते।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "Acute inflammatory demyelinating neuropathy",
+       "hi": "Demyelinating neuropathy"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Latencies and conduction speeds (55.0 m/s ulnar, 42.0 m/s peroneal) are normal.",
+       "hi": "Latencies और speeds (ulnar 55.0 m/s, peroneal 42.0 m/s) सामान्य हैं।"
+      }
+     }
+    ],
+    "pattern": "nmj-pre"
+   },
+   "why": {
+    "en": "Antibodies against presynaptic voltage-gated calcium channels limit acetylcholine release at rest, producing small CMAPs and weak jerks. Brief exercise (or high-frequency stimulation) loads calcium into the nerve ending and triples the wave (+200% increment). Because about half of cases are paraneoplastic, search carefully for small-cell lung cancer.",
+    "hi": "Presynaptic calcium channels के खिलाफ antibodies आराम में acetylcholine कम छोड़ती हैं, जिससे CMAP बहुत छोटे होते हैं। थोड़ी कसरत से nerve के सिरे में calcium भर जाता है और wave तीन गुना (+200%) हो जाती है। लगभग आधे मामलों में small-cell lung cancer जुड़ा होता है, इसलिए इसकी जाँच ज़रूरी है।"
+   },
+   "trap": {
+    "en": "Skipping brief exercise whenever baseline CMAPs are low. Every low-amplitude motor study without obvious neuropathy deserves a 10-second exercise retest.",
+    "hi": "छोटे baseline CMAP मिलने पर 10 सेकंड की कसरत के बाद दोबारा न जाँचना।"
+   },
+   "lesson": "ner4-rns",
+   "sources": [
+    {
+     "label": "Titulaer MJ, Lang B, Verschuuren JJ. Lambert-Eaton myasthenic syndrome. Lancet Neurol 2011",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/22094130/"
+    },
+    {
+     "label": "Lipka AF, et al. Lowering the cutoff value for increment in LEMS. Muscle & Nerve 2020",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/32291768/"
+    }
+   ],
+   "review": "ai_drafted"
+  },
+  {
+   "id": "n-15",
+   "level": "resident",
+   "sex": "f",
+   "age": 30,
+   "side": "R",
+   "hook": {
+    "en": "Tested straight after a winter motorbike ride",
+    "hi": "सर्दी में मोटरसाइकिल से आते ही जाँच"
+   },
+   "story": {
+    "en": "She rode a motorbike in January morning fog with thin cotton gloves and went straight into the testing room for mild wrist ache. No weakness, no numbness on exam.",
+    "hi": "वे जनवरी की धुँध में पतले दस्तानों में मोटरसाइकिल चलाकर आईं और कलाई के हल्के दर्द की जाँच में सीधे बैठ गईं। जाँच में कोई कमज़ोरी या सुन्नपन नहीं है।"
+   },
+   "skinC": 25,
+   "studies": [
+    {
+     "kind": "motor",
+     "nerve": "median",
+     "side": "R",
+     "distMm": 220,
+     "dml": 5.2,
+     "ampDist": 11.4,
+     "ampProx": 10.9,
+     "proxLat": 11.0,
+     "durDist": 8.6,
+     "durProx": 9.0,
+     "f": 36.2
+    },
+    {
+     "kind": "motor",
+     "nerve": "ulnar",
+     "side": "R",
+     "distMm": 220,
+     "dml": 4.5,
+     "ampDist": 13.2,
+     "ampProx": 12.8,
+     "proxLat": 10.0,
+     "durDist": 8.4,
+     "durProx": 8.8,
+     "f": 35.8
+    },
+    {
+     "kind": "sensory",
+     "nerve": "median",
+     "side": "R",
+     "distMm": 140,
+     "onset": 3.6,
+     "peak": 4.6,
+     "uv": 48
+    }
+   ],
+   "ask": {
+    "q": {
+     "en": "What is the most important next step?",
+     "hi": "सबसे ज़रूरी अगला कदम क्या है?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "Warm the hand above 32 C and repeat the study",
+       "hi": "हाथ को 32 C से ऊपर गर्म कर जाँच दोहराएँ"
+      },
+      "correct": true,
+      "feedback": {
+       "en": "Skin temperature is 25 C. Cold slows sodium channels, prolonging latencies and slowing speeds while making every wave taller and wider (median SNAP 48 uV, motor duration 8.6 ms).",
+       "hi": "त्वचा का तापमान 25 C है। ठंड sodium channels को धीमा करती है, जिससे latencies लंबी व speeds धीमी हो जाती हैं और waves ऊँची व चौड़ी हो जाती हैं (SNAP 48 uV, अवधि 8.6 ms)।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "Diagnose acquired demyelinating polyneuropathy",
+       "hi": "Demyelinating polyneuropathy का निदान करें"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Uniform slowing with unusually tall, broad potentials at 25 C is classic cooling, not demyelination.",
+       "hi": "25 C पर एकसमान धीमापन और बहुत ऊँची, चौड़ी waves ठंड का असर हैं, demyelination नहीं।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "Book urgent carpal tunnel release",
+       "hi": "तुरंत carpal tunnel सर्जरी तय करें"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Both median and ulnar nerves are equally slowed because the whole hand is cold.",
+       "hi": "पूरा हाथ ठंडा है, इसलिए median और ulnar दोनों बराबर धीमी हैं।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "Apply a fixed formula and keep the report",
+       "hi": "फॉर्मूला लगाकर यही रिपोर्ट रख लें"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Guidelines favour warming the limb directly over guessing with correction formulas.",
+       "hi": "गाइडलाइन अनुमानित फॉर्मूला लगाने की बजाय हाथ गर्म कर दोबारा जाँच करने की सलाह देती है।"
+      }
+     }
+    ],
+    "pattern": "cold"
+   },
+   "why": {
+    "en": "Conduction velocity falls by roughly 2 m/s for every 1 C drop below normal. Because cold delays sodium channel closing, the wave stays open longer, producing tall, broad CMAPs and SNAPs alongside prolonged latencies. Always warm the upper limb above 32 C and lower limb above 31 C before interpreting slow results.",
+    "hi": "हर 1 C ठंडक पर speed लगभग 2 m/s गिरती है। ठंड में sodium channels देर से बंद होते हैं, इसलिए waves ऊँची और चौड़ी दिखती हैं। धीमे परिणामों को मानने से पहले हाथ को 32 C और पैर को 31 C से ऊपर गर्म करें।"
+   },
+   "trap": {
+    "en": "Reading numbers without glancing at skinC. Cold hands mimic both carpal tunnel syndrome and demyelinating neuropathy, and can even hide an RNS decrement.",
+    "hi": "Skin temperature देखे बिना नंबर पढ़ना। ठंडा हाथ carpal tunnel और demyelinating neuropathy दोनों की नक़ल कर सकता है।"
+   },
+   "lesson": "ner4-pitfalls",
+   "sources": [
+    {
+     "label": "Denys EH. AAEM Minimonograph #14: The influence of temperature in clinical neurophysiology. Muscle & Nerve 1991",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/1656252/"
+    },
+    {
+     "label": "Chen S, et al. AANEM Normative Data Task Force. Muscle & Nerve 2016",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/27238640/"
+    }
+   ],
+   "review": "ai_drafted"
+  },
+  {
+   "id": "n-16",
+   "level": "resident",
+   "sex": "m",
+   "age": 36,
+   "side": "R",
+   "hook": {
+    "en": "A healthy volunteer with a puzzling forearm study",
+    "hi": "स्वस्थ स्वयंसेवक, पर अग्रबाहु की उलझाने वाली जाँच"
+   },
+   "story": {
+    "en": "A healthy volunteer undergoes a routine right arm nerve study. Strength, reflexes and feeling are all normal. Look closely at both distal and proximal amplitudes.",
+    "hi": "एक स्वस्थ स्वयंसेवक के दाएँ हाथ की सामान्य nerve जाँच हो रही है। ताकत, jerk और संवेदना सब सामान्य हैं। Distal और proximal amplitudes को ध्यान से देखें।"
+   },
+   "skinC": 33,
+   "studies": [
+    {
+     "kind": "motor",
+     "nerve": "median",
+     "side": "R",
+     "distMm": 220,
+     "dml": 3.4,
+     "ampDist": 6.4,
+     "ampProx": 9.2,
+     "proxLat": 7.4,
+     "durDist": 5.3,
+     "durProx": 5.6,
+     "f": 27.0
+    },
+    {
+     "kind": "motor",
+     "nerve": "ulnar",
+     "side": "R",
+     "distMm": 220,
+     "dml": 2.9,
+     "ampDist": 10.4,
+     "ampProx": 7.2,
+     "proxLat": 6.8,
+     "durDist": 5.2,
+     "durProx": 5.5,
+     "f": 27.5
+    },
+    {
+     "kind": "sensory",
+     "nerve": "median",
+     "side": "R",
+     "distMm": 140,
+     "onset": 2.5,
+     "peak": 3.2,
+     "uv": 32
+    },
+    {
+     "kind": "sensory",
+     "nerve": "ulnar",
+     "side": "R",
+     "distMm": 140,
+     "onset": 2.4,
+     "peak": 3.1,
+     "uv": 24
+    }
+   ],
+   "ask": {
+    "q": {
+     "en": "Why is the median wave larger at the elbow while the ulnar wave drops along the forearm?",
+     "hi": "कोहनी पर median wave बड़ी और अग्रबाहु में ulnar wave छोटी क्यों है?"
+    },
+    "options": [
+     {
+      "id": "a",
+      "text": {
+       "en": "Martin-Gruber anastomosis (normal variant crossover)",
+       "hi": "Martin-Gruber anastomosis (सामान्य जन्मजात जोड़)"
+      },
+      "correct": true,
+      "feedback": {
+       "en": "Motor fibres cross from median to ulnar in the forearm. Median elbow stimulation excites extra hand fibres (6.4 to 9.2 mV), while ulnar wrist stimulation captures those same crossed fibres that ulnar elbow stimulation missed (10.4 to 7.2 mV).",
+       "hi": "Motor fibres अग्रबाहु में median से ulnar में चले जाते हैं। कोहनी पर median उत्तेजना अतिरिक्त fibres चलाती है (6.4 से 9.2 mV), जबकि कलाई पर ulnar उत्तेजना वही अतिरिक्त fibres पकड़ती है (10.4 से 7.2 mV)।"
+      }
+     },
+     {
+      "id": "b",
+      "text": {
+       "en": "Ulnar conduction block in the forearm (MMN)",
+       "hi": "अग्रबाहु में ulnar conduction block (MMN)"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "An isolated ulnar drop mirrors the median amplitude jump (about 3 mV). Checking median elbow stimulation reveals the crossover before calling MMN.",
+       "hi": "Ulnar की गिरावट median के उछाल (लगभग 3 mV) का उल्टा हिस्सा है। MMN कहने से पहले यह जोड़ जाँचना ज़रूरी है।"
+      }
+     },
+     {
+      "id": "c",
+      "text": {
+       "en": "Submaximal median stimulation at the wrist",
+       "hi": "कलाई पर median की अधूरी उत्तेजना"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Always recheck wrist stimulation intensity, yet submaximal median stimulation cannot explain the matching 31% drop in the ulnar nerve.",
+       "hi": "अधूरी उत्तेजना भी जाँचनी चाहिए, पर वह ulnar nerve की बराबर 31% गिरावट नहीं समझा सकती।"
+      }
+     },
+     {
+      "id": "d",
+      "text": {
+       "en": "Early carpal tunnel syndrome",
+       "hi": "शुरुआती carpal tunnel syndrome"
+      },
+      "correct": false,
+      "feedback": {
+       "en": "Median DML (3.4 ms) and sensory peak (3.2 ms) are completely normal.",
+       "hi": "Median DML (3.4 ms) और sensory peak (3.2 ms) पूरी तरह सामान्य हैं।"
+      }
+     }
+    ],
+    "pattern": "anomaly"
+   },
+   "why": {
+    "en": "In about 15 to 20% of people, motor fibres leave the median nerve (often via the anterior interosseous branch) in the proximal forearm and join the ulnar nerve to supply intrinsic hand muscles. It causes two classic mirror signs: median CMAP grows at the elbow (6.4 to 9.2 mV), and ulnar CMAP drops between wrist and below-elbow (10.4 to 7.2 mV), mimicking a forearm conduction block. To confirm it, record from the little finger side of the hand (ADM) or the first dorsal interosseous while stimulating the median nerve: a response at the elbow that is absent or much smaller at the wrist shows the crossover.",
+    "hi": "लगभग 15 से 20% लोगों में कुछ motor fibres अग्रबाहु में median nerve से निकलकर ulnar nerve में जुड़ जाते हैं। इससे दो उल्टे संकेत मिलते हैं: कोहनी पर median CMAP बढ़ जाता है (6.4 से 9.2 mV) और ulnar CMAP कलाई से ऊपर घटता है (10.4 से 7.2 mV), जो conduction block जैसा दिखता है। पुष्टि के लिए ADM या first dorsal interosseous से रिकॉर्ड करते हुए median nerve को उत्तेजित करें: कोहनी पर wave मिले और कलाई पर न मिले या बहुत छोटी हो, तो यह जोड़ साबित होता है।"
+   },
+   "trap": {
+    "en": "Diagnosing ulnar conduction block (or MMN) without checking for a matching jump in the median nerve when stimulating the elbow.",
+    "hi": "कोहनी पर median में बराबर उछाल देखे बिना ulnar conduction block या MMN कह देना।"
+   },
+   "lesson": "ner4-pitfalls",
+   "sources": [
+    {
+     "label": "Leis AA, et al. Martin-Gruber anastomosis: a pitfall when common variants coexist. Muscle & Nerve 2010",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/19882647/"
+    },
+    {
+     "label": "Sur A, et al. Prevalence of Martin-Gruber Anastomosis: An Electrophysiological Study. Neurol India 2021",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/34507418/"
+    }
+   ],
+   "review": "ai_drafted"
+  }
+ ]
+}

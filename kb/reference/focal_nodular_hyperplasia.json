@@ -1,6 +1,7 @@
 {
   "id": "focal_nodular_hyperplasia",
   "name": "Focal nodular hyperplasia",
+  "hyTerms": ["central fibrous scar","spoke-wheel vascular pattern","hepatobiliary phase","Hepatobiliary contrast-enhanced MRI","arterial-phase enhancement","hepatocellular adenoma","fibrolamellar carcinoma","Alpha-fetoprotein","Contrast-enhanced ultrasound","second most common benign liver tumour","anomalous dystrophic artery","malformed ductules","fibrous septa","malignant transformation","oral-contraceptive cessation","conservative observation","Haemangioma","Regenerative nodule","Liver function tests","Percutaneous biopsy"],
   "aliases": [
     "FNH",
     "focal nodular hyperplasia of the liver"
@@ -104,6 +105,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of focal nodular hyperplasia."
+    },
+    {
+      "id": "focal_nodular_hyperplasia-hepatic-haemangioma-focal-nodular-hyperplasia-fnh-total-management-acg-2024-easl",
+      "title": "Hepatic Haemangioma & Focal Nodular Hyperplasia (FNH) Total Management (ACG 2024 / EASL)",
+      "page": "/kb/pathways/hepatic-haemangioma-focal-nodular-hyperplasia-fnh-total-management-acg-2024-easl.html"
     }
   ],
   "tables": [
@@ -453,6 +459,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "focal-nodular-hyperplasia-fig1",
+      "type": "image",
+      "title": "FNH: Imaging Characteristics",
+      "src": "v1/kb/media/focal-nodular-hyperplasia-fig1.webp",
+      "alt": "Multi-panel image showing focal nodular hyperplasia in the liver on contrast-enhanced MRI or CT, highlighting the central stellate scar, spoke-wheel pattern, and contrast retention.",
+      "caption": "Characteristic imaging features of FNH on contrast-enhanced CT or MRI. Illustration: StewardMD original.",
+      "ar": 1.8349
     }
   ]
 }

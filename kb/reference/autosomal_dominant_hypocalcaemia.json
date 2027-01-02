@@ -1,6 +1,7 @@
 {
   "id": "autosomal_dominant_hypocalcaemia",
   "name": "Autosomal Dominant Hypocalcaemia",
+  "hyTerms": ["calcium-sensing receptor gene","CASR","GNA11","Galpha-11","thick ascending limb","hypercalciuria","hypomagnesaemia","nephrocalcinosis","familial hypocalciuric hypercalcaemia","gain-of-function","loss-of-function","inappropriately low","parathyroid hormone","carpopedal spasm","tetany","basal ganglia calcification","cataract","calcilytics","Prolonged QT interval","laryngospasm","calcium-to-creatinine ratio","Intact parathyroid hormone","corrected QT interval","calcitriol","alfacalcidol","thiazide diuretic","intravenous calcium gluconate","recombinant parathyroid hormone"],
   "aliases": [
     "ADH",
     "ADH type 1",
@@ -66,7 +67,8 @@
     "references": [
       "Endocrinology reference texts",
       "Clinical genetics references",
-      "Consensus guidance on hypoparathyroidism and disorders of calcium homeostasis"
+      "Consensus guidance on hypoparathyroidism and disorders of calcium homeostasis",
+      "CALIBRATE phase 3 trial of encaleret versus standard of care in autosomal dominant hypocalcaemia type 1 (NCT05680818); FDA accepted the new drug application in 2026 with a target action date of 8 May 2027"
     ],
     "crossLinks": [],
     "management": [
@@ -74,7 +76,7 @@
       "Use restrained supplementation with oral calcium and an active vitamin D analogue such as calcitriol or alfacalcidol at the lowest dose that controls symptoms",
       "Add a thiazide diuretic with dietary sodium restriction to curb urinary calcium loss and protect the kidneys from nephrocalcinosis",
       "For acute tetany, carpopedal spasm, laryngospasm or seizures, give intravenous calcium gluconate under cardiac monitoring",
-      "Consider recombinant parathyroid hormone, and emerging calcium-sensing receptor antagonists (calcilytics) under specialist care, when conventional therapy fails or aggravates hypercalciuria",
+      "Consider recombinant parathyroid hormone under specialist care when conventional therapy fails or aggravates hypercalciuria; the oral calcilytic encaleret normalised both blood and urine calcium in 75.6% of patients in the phase 3 CALIBRATE trial and has an FDA decision due in May 2027",
       "Monitor serum and urinary calcium, magnesium and renal function with periodic renal ultrasound for nephrocalcinosis and stones",
       "Offer genetic counselling and biochemical CASR/GNA11 screening of relatives, with endocrinology and nephrology co-management"
     ]
@@ -117,6 +119,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of autosomal dominant hypocalcaemia."
+    },
+    {
+      "id": "autosomal_dominant_hypocalcaemia-autosomal-dominant-hypocalcaemia-adh1-casr-adh2-gna11-total-management-endocrine-society-ese",
+      "title": "Autosomal Dominant Hypocalcaemia (ADH1 CASR / ADH2 GNA11) Total Management (Endocrine Society / ESE)",
+      "page": "/kb/pathways/autosomal-dominant-hypocalcaemia-adh1-casr-adh2-gna11-total-management-endocrine-society-ese.html"
     }
   ],
   "tables": [

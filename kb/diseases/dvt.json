@@ -1,6 +1,7 @@
 {
   "id": "dvt",
   "name": "Deep vein thrombosis",
+  "hyTerms": ["Virchow's triad","venous stasis","endothelial injury","hypercoagulability","neutrophil extracellular traps","factor V Leiden","prothrombin gene mutation","antiphospholipid syndrome","paradoxical (arterial) embolism","charley horse","phlegmasia cerulea dolens","May-Thurner syndrome","PICC lines","Superficial vein thrombosis","Baker's cyst","Wells clinical prediction rule","d-dimer","IVC filters","Warfarin","DOAC","compression ultrasound imaging","Loss of vein compressibility","MR venography","Contrast phlebography","Postthrombotic syndrome","chronic venous insufficiency","graduated compression stockings","Post-VTE Functional Status scale"],
   "class": "non_infective",
   "system": "Vascular",
   "coding": {
@@ -172,6 +173,11 @@
         }
       ],
       "caption": "Clinical decision and evaluation pathway for deep vein thrombosis."
+    },
+    {
+      "id": "dvt-deep-vein-thrombosis-dvt-total-management-ash-chest-esc",
+      "title": "Deep Vein Thrombosis (DVT) Total Management (ASH / CHEST / ESC)",
+      "page": "/kb/pathways/deep-vein-thrombosis-dvt-total-management-ash-chest-esc.html"
     }
   ],
   "tables": [
@@ -225,36 +231,6 @@
       "label": "Merck Manual Professional, Deep Venous Thrombosis",
       "url": "https://www.merckmanuals.com/professional/cardiovascular-disorders/peripheral-venous-disorders/deep-venous-thrombosis-dvt",
       "kind": "web"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 347-6",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c4",
-      "label": "Tables PDF, Table 118-9",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c5",
-      "label": "Tables PDF, Table 58-3",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c6",
-      "label": "Tables PDF, Table 118-5",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c7",
-      "label": "Tables PDF, Table 118-7",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c8",
-      "label": "Tables PDF, Table 118-6",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -1276,6 +1252,26 @@
           "label": "No"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "dvt-fig1",
+      "type": "image",
+      "title": "Deep Vein Thrombosis Pathophysiology",
+      "src": "v1/kb/media/dvt-fig1.webp",
+      "alt": "Medical illustration of deep vein thrombosis illustrating Virchow triad of endothelial injury, venous stasis, and hypercoagulability causing a layered fibrin thrombus behind a venous valve and unilateral leg swelling.",
+      "caption": "Illustration of Virchow triad causing venous valvular thrombosis and lower limb oedema. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "dvt-fig2",
+      "type": "image",
+      "title": "Virchows Triad Deep Vein Thrombosis",
+      "src": "v1/kb/media/dvt-fig2.webp",
+      "alt": "Illustration of Virchows triad risk factors showing endothelial damage, venous stasis, and hypercoagulable states interacting to promote intravenous thrombus formation within deep venous valve pockets.",
+      "caption": "Diagram illustrating endothelial injury, venous stasis, and hypercoagulability causing deep vein thrombosis. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

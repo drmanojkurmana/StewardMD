@@ -3,7 +3,7 @@
  "module": "mrheu-myositis",
  "subject": "mrcp-rheumatology",
  "title": "Autoimmune myositis, systemic sclerosis, Sjogren syndrome",
- "minutes": 7,
+ "minutes": 5,
  "steps": [
   {
    "tx": "**Idiopathic inflammatory myopathies** encompass polymyositis and dermatomyositis, characterized by progressive, symmetric proximal muscle weakness affecting shoulder and pelvic girdles. Patients report difficulty rising from low chairs, climbing stairs and lifting arms above head height. Serum creatine kinase is markedly elevated, accompanied by high transaminases reflecting ongoing striated muscle necrosis.",
@@ -60,6 +60,17 @@
    }
   },
   {
+   "tx": "The photo shows **Gottron papules** as rough reddened patches over the dorsal knuckles of both hands, marked by arrows. The inset shows **heliotrope rash** as violet colored swelling around the eyes. These are hallmark skin signs of **dermatomyositis** that can precede muscle weakness. In an adult with new onset disease, these signs should prompt **malignancy screening** for hidden internal cancer.",
+   "say": "This image shows the two classic skin signs of dermatomyositis. Gottron papules are reddened scaly patches over the knuckles on the back of the hands. The heliotrope rash is violet colored swelling around the eyes, shown in the inset. Recognize these signs early because they can appear before muscle weakness, and in adults new dermatomyositis should trigger screening for hidden internal cancer.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/mrheu-myositis-gen1.webp",
+    "alt": "Both hands show reddened scaly Gottron papules over the dorsal knuckles with an inset of violet periorbital heliotrope rash around the eyes.",
+    "caption": "Classic dermatomyositis skin signs in a labelled clinical photo, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "**Antisynthetase syndrome** is defined by autoantibodies directed against aminoacyl-tRNA synthetases, most frequently anti-Jo-1. Patients present with inflammatory myositis, rapidly progressive fibrosing interstitial lung disease, Raynaud phenomenon, non-erosive inflammatory polyarthritis, and hyperkeratotic fissuring of the palmar and lateral finger pads termed mechanic's hands.",
    "say": "Anti-Jo-1 antibody defines antisynthetase syndrome, linking myositis with interstitial lung disease and mechanic's hands.",
    "vis": {
@@ -98,6 +109,51 @@
    "tx": "**Sjogren syndrome** is chronic autoimmune exocrinopathy leading to lymphocytic destruction of lacrimal and salivary glands. Hallmark symptoms are keratoconjunctivitis sicca causing gritty dry eyes and xerostomia causing dry mouth. Serology demonstrates anti-Ro and anti-La antibodies. Patients carry an elevated lifetime risk of developing B-cell non-Hodgkin lymphoma.",
    "say": "Sjogren syndrome causes dry eyes and dry mouth with anti-Ro and anti-La antibodies. Monitor for B-cell lymphoma development.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Autoimmune myositis causes proximal weakness and high creatine kinase. Dermatomyositis adds Gottron papules and heliotrope rash, and new adult disease needs cancer screening. Anti Jo 1 defines antisynthetase syndrome with lung fibrosis and mechanic hands. Limited systemic sclerosis carries anti centromere antibody. Diffuse disease carries anti topoisomerase I, and scleroderma renal crisis needs an ACE inhibitor at once. Sjogren syndrome pairs dry eyes with anti Ro, anti La and lymphoma risk.",
+   "say": "High-yield for the exam: Autoimmune myositis causes proximal weakness and high creatine kinase. Dermatomyositis adds Gottron papules and heliotrope rash, and new adult disease needs cancer screening. Anti Jo 1 defines antisynthetase syndrome with lung fibrosis and mechanic hands. Limited systemic sclerosis carries anti centromere antibody. Diffuse disease carries anti topoisomerase I, and scleroderma renal crisis needs an ACE inhibitor at once. Sjogren syndrome pairs dry eyes with anti Ro, anti La and lymphoma risk.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Weakness pattern",
+      "Symmetric proximal, high creatine kinase"
+     ],
+     [
+      "Gottron papules",
+      "Scaly lesions over the knuckles"
+     ],
+     [
+      "Heliotrope rash",
+      "Violet swelling around the eyes"
+     ],
+     [
+      "New adult disease",
+      "Screen for occult malignancy"
+     ],
+     [
+      "Anti Jo 1",
+      "Myositis, lung fibrosis, mechanic hands"
+     ],
+     [
+      "Limited sclerosis",
+      "Anti centromere and CREST features"
+     ],
+     [
+      "Renal crisis",
+      "Diffuse disease, start ACE inhibitor"
+     ],
+     [
+      "Sjogren risk",
+      "Anti Ro, anti La, then lymphoma"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [

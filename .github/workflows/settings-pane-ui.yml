@@ -1,0 +1,44 @@
+name: Settings iPad pane and classic look UI
+# Owner 2026-12-17: "Fix setting page to look classic premium abd non vibe coded and all should open by side".
+# Runs test/run-settings-pane-ui.mjs in a real headless Chrome as an iPad and as a phone, light and dark, and keeps
+# pictures of main next to the branch for the PR (small copies are printed into the log as well).
+on:
+  pull_request:
+    branches: [main]
+    paths: ['home.js', 'settings-v2.css', 'sidebar-redesign.js', 'index.html', 'test/run-settings-pane-ui.mjs', 'test/print-shots.mjs', '.github/workflows/settings-pane-ui.yml']
+  push:
+    branches: [main]
+    paths: ['settings-v2.css', 'sidebar-redesign.js', 'test/run-settings-pane-ui.mjs', '.github/workflows/settings-pane-ui.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      CHROME: /usr/bin/google-chrome
+      CHROME_FLAGS: --no-sandbox --disable-dev-shm-usage
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Every Settings row opens beside the list on iPad
+        run: SMALL_SHOTS=1 SHOT_DIR=test-output/settings-pane node test/run-settings-pane-ui.mjs
+      - uses: actions/checkout@v4
+        if: always() && github.event_name == 'pull_request'
+        with:
+          ref: main
+          path: before-main
+      - name: Before pictures (main)
+        if: always() && github.event_name == 'pull_request'
+        run: SMALL_SHOTS=1 BEFORE_ROOT="$PWD/before-main" SHOT_DIR=test-output/settings-pane node test/run-settings-pane-ui.mjs
+      - name: Small copies of the key pictures in the log
+        if: always()
+        run: node test/print-shots.mjs test-output/settings-pane '(ipad-1180x820-(light|dark)-(settings|scrolled|appearance|experimental|profile|notifications-notifprefs)|phone-393x852-(light|dark)-(settings|scrolled|general|notifications))\.jpg$'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: settings-pane-screens
+          path: test-output/settings-pane/
+          if-no-files-found: ignore

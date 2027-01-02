@@ -1,6 +1,7 @@
 {
   "id": "heritable_disorders_of_connective_tissue",
   "name": "Heritable Disorders of Connective Tissue",
+  "hyTerms": ["Gly-X-Y motif","lysyl-oxidase cross-links","COL1A1/COL1A2","blue sclerae","dentinogenesis imperfecta","basilar invagination","hypermineralized","quantitative backscattered electron imaging","Null COL1A1 mutations","in-utero fractures and perinatal death","atrophic/papyraceous scarring","joint hypermobility","13 clinical types","Vascular EDS","COL3A1","sigmoid colon perforation","uterine rupture in the third trimester","COL5A1/COL5A2","hypermobile EDS","clinical diagnosis of exclusion","ectopia lentis","dilation at the sinuses of Valsalva","fibrillin-1 (FBN1)","TGF-beta signaling","MMP-2/MMP-9","Loeys-Dietz syndrome","bifid uvula","arterial tortuosity","gain-of-function FGFR3 mutation","aortic dissection","Wormian skull bones","Slit-lamp ophthalmologic examination","revised Ghent nosology","bisphosphonate therapy","intramedullary rodding"],
   "system": "Musculoskeletal / Genetic (multisystem connective tissue)",
   "class": "non_infective",
   "chapter": 425,
@@ -452,7 +453,7 @@
             {
               "text": "{{hy:Adult root above 5.0 cm, or above 4.5 cm with high-risk features}}",
               "op": ">",
-              "value": 5.0
+              "value": 5
             },
             {
               "text": "Tissues friable; operate in experienced centres"
@@ -637,6 +638,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "heritable-disorders-of-connective-tissue-fig1",
+      "type": "image",
+      "title": "Heritable Connective Tissue Disorders Manifestations",
+      "src": "v1/kb/media/heritable-disorders-of-connective-tissue-fig1.webp",
+      "alt": "Medical illustration of heritable connective tissue disorders featuring aortic root dilatation, ocular lens subluxation, cutaneous skin hyperextensibility, and fragmented fibrillin microfibrils.",
+      "caption": "Illustration showing aortic root dilatation, lens subluxation, skin hyperextensibility, and fragmented fibrillin. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

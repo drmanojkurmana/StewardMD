@@ -1,6 +1,7 @@
 {
   "id": "neonatal_rds",
   "name": "Neonatal Respiratory Distress Syndrome",
+  "hyTerms": ["type II pneumocytes","pulmonary surfactant","alveolar surface tension","progressive diffuse atelectasis","ventilation-perfusion mismatch","right-to-left shunting","pulmonary vascular resistance","hyaline membranes","below about 28 weeks","tachypnoea","grunting","nasal flaring","intercostal and subcostal recession","diffuse fine reticulogranular","ground-glass","air bronchograms","low lung volumes","Antenatal maternal corticosteroids","Exogenous surfactant replacement","nasal continuous positive airway pressure","functional residual capacity","spontaneous diuresis","tension pneumothorax","retinopathy of prematurity","bronchopulmonary dysplasia","patent ductus arteriosus","group B streptococcus","Meconium aspiration syndrome","Persistent pulmonary hypertension of the newborn","caffeine to aid respiratory drive"],
   "aliases": [
     "hyaline membrane disease",
     "RDS",
@@ -58,11 +59,12 @@
       "Not administering antenatal corticosteroids when preterm birth is anticipated"
     ],
     "references": [
-      "Nelson Textbook of Pediatrics, 22e"
+      "Nelson Textbook of Pediatrics, 22e",
+      "Sweet DG, Carnielli VP, Greisen G, et al. European Consensus Guidelines on the Management of Respiratory Distress Syndrome: 2022 Update. Neonatology 2023;120:3-23"
     ],
     "crossLinks": [],
     "management": [
-      "Give exogenous surfactant replacement into the airway as a cornerstone of treatment to reduce alveolar surface tension",
+      "Give exogenous surfactant replacement into the airway as a cornerstone of treatment to reduce alveolar surface tension, preferably by less invasive surfactant administration (LISA) through a thin catheter to a spontaneously breathing baby on CPAP, as recommended by the 2022 European consensus",
       "Support oxygenation with early nasal continuous positive airway pressure, escalating to mechanical ventilation and supplemental oxygen as needed",
       "Promote antenatal maternal corticosteroids before anticipated preterm delivery to accelerate lung maturation and reduce severity",
       "Provide supportive neonatal care with thermoregulation, fluid and nutritional support, and caffeine to aid respiratory drive",
@@ -108,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of neonatal respiratory distress syndrome."
+    },
+    {
+      "id": "neonatal_rds-neonatal-respiratory-distress-syndrome-rds-total-management-european-consensus-2022-nnf-india-iap",
+      "title": "Neonatal Respiratory Distress Syndrome (RDS) Total Management (European Consensus 2022 / NNF India / IAP)",
+      "page": "/kb/pathways/neonatal-respiratory-distress-syndrome-rds-total-management-european-consensus-2022-nnf-india-iap.html"
     }
   ],
   "tables": [
@@ -137,7 +144,7 @@
         ],
         [
           "Management Strategy",
-          "Give exogenous surfactant replacement into the airway as a cornerstone of treatment to reduce alveolar surface tension",
+          "Give exogenous surfactant replacement into the airway as a cornerstone of treatment to reduce alveolar surface tension, preferably by less invasive surfactant administration (LISA) through a thin catheter to a spontaneously breathing baby on CPAP, as recommended by the 2022 European consensus",
           "Core treatment modality"
         ],
         [

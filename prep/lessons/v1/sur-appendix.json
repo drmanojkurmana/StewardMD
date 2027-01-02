@@ -114,7 +114,7 @@
    }
   },
   {
-   "tx": "Laparoscopic appendectomy showing appendicular artery and Endoloop base ligation. Laparoscopic appendectomy is the gold standard surgical intervention for acute appendicitis, offering lower surgical site infection rates, decreased postoperative pain, and faster recovery compared to open laparotomy. Three-port technique establishes pneumoperitoneum.",
+   "tx": "Laparoscopic appendectomy showing appendicular artery and Endoloop base ligation. Laparoscopic appendectomy is the gold standard surgical intervention for acute **appendicitis**, offering lower surgical site infection rates, decreased postoperative pain, and faster recovery compared to open laparotomy. Three-port technique establishes pneumoperitoneum.",
    "say": "Laparoscopic appendectomy showing appendicular artery and Endoloop base ligation. Laparoscopic appendectomy is the gold standard surgical intervention for acute appendicitis, offering lower surgical site infection rates, decreased postoperative pain, and faster recovery compared to open laparotomy. Three-port technique establishes pneumoperitoneum.",
    "vis": {
     "kind": "image",
@@ -157,7 +157,48 @@
      ]
     ]
    }
-  }
+  },
+    {
+      "tx": "**High-yield for the exam**: Appendicitis begins with obstruction, then periumbilical pain shifts to the right lower quadrant once parietal peritoneum is irritated. An Alvarado score of 7 or greater means high probability, and computed tomography looks for an appendix wider than 6 mm. Laparoscopic removal divides the appendicular artery and ligates the base flush with the cecum, a tip carcinoid under 1 cm needs only appendectomy, and a tumour over 2 cm or at the base needs right hemicolectomy.",
+      "say": "Appendicitis begins with obstruction, then periumbilical pain shifts to the right lower quadrant once parietal peritoneum is irritated. An Alvarado score of 7 or greater means high probability, and computed tomography looks for an appendix wider than 6 mm. Laparoscopic removal divides the appendicular artery and ligates the base flush with the cecum, a tip carcinoid under 1 cm needs only appendectomy, and a tumour over 2 cm or at the base needs right hemicolectomy.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Point",
+          "What the exam asks"
+        ],
+        "rows": [
+          [
+            "Why it starts",
+            "Fecalith or lymphoid hyperplasia"
+          ],
+          [
+            "How pain moves",
+            "Umbilicus then right lower quadrant"
+          ],
+          [
+            "Alvarado cutoff",
+            "Score of 7 or greater"
+          ],
+          [
+            "CT confirmation",
+            "Wider than 6 mm with stranding"
+          ],
+          [
+            "Appendicular artery",
+            "Branch of the ileocolic artery"
+          ],
+          [
+            "Small tip carcinoid",
+            "Appendectomy alone is curative"
+          ],
+          [
+            "Large or base tumour",
+            "Formal right hemicolectomy"
+          ]
+        ]
+      }
+    }
  ],
  "v": 1,
  "gen": "AI",

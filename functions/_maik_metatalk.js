@@ -111,8 +111,14 @@ export function scrubMetaTalk(text) {
 /* Streaming scrub: holds back the unfinished line and emits whole scrubbed lines; flush() at the end.
  * ponytail: line granularity, so a live paragraph appears when its line ends; sentence-level release
  * if live streaming becomes the default and that delay is noticed. */
-export function metaTalkStream() {
+export function metaTalkStream(opts) {
   let buf = "";
+  const dropFu = !!(opts && opts.stripFollowup);
+  const cleanLine = (l) => {
+    let x = dropFu ? String(l || "").replace(/@@\s*FOLLOWUP:[\s\S]*?(?:@@|$)/gi, "") : l;
+    if (dropFu && x !== l && !x.trim()) return "";
+    return scrubLine(x);
+  };
   return {
     push(delta) {
       buf += String(delta || "");
@@ -121,9 +127,9 @@ export function metaTalkStream() {
       const lines = buf.slice(0, i).split("\n");
       buf = buf.slice(i + 1);
       let out = "";
-      for (const l of lines) { const s = scrubLine(l); if (s !== "" || l === "") out += s + "\n"; }
+      for (const l of lines) { const s = cleanLine(l); if (s !== "" || l === "") out += s + "\n"; }
       return out;
     },
-    flush() { const t = buf; buf = ""; return t ? scrubLine(t) : ""; }
+    flush() { const t = buf; buf = ""; return t ? cleanLine(t) : ""; }
   };
 }

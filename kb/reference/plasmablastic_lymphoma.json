@@ -1,6 +1,7 @@
 {
   "id": "plasmablastic_lymphoma",
   "name": "Plasmablastic lymphoma",
+  "hyTerms": ["plasmablast stage","Epstein-Barr virus-driven proliferation","MYC oncogene","oral cavity or jaw","HIV-positive patient","immunodeficiency","CD20 and PAX5","CD138, CD38, and MUM1/IRF4","MYC rearrangement","EBV-encoded RNA","In situ hybridisation","CD4 count and viral load","dose-adjusted EPOCH-type approach","CD20-negative","antiretroviral therapy","Pneumocystis jirovecii pneumonia","tumor lysis risk","Deauville scale","cerebrospinal fluid examination","extramedullary plasmacytoma","Burkitt lymphoma","Primary effusion lymphoma","HHV-8-positive diffuse large B-cell lymphoma"],
   "aliases": [
     "PBL",
     "plasmablastic lymphoma of the oral cavity",
@@ -115,6 +116,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of plasmablastic lymphoma."
+    },
+    {
+      "id": "plasmablastic_lymphoma-plasmablastic-lymphoma-pbl-total-management-nccn-2026",
+      "title": "Plasmablastic Lymphoma (PBL) Total Management (NCCN 2026)",
+      "page": "/kb/pathways/plasmablastic-lymphoma-pbl-total-management-nccn-2026.html"
     }
   ],
   "tables": [
@@ -493,6 +499,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "plasmablastic-lymphoma-fig1",
+      "type": "image",
+      "title": "Plasmablastic lymphoma pathology and immunohistochemistry",
+      "src": "v1/kb/media/plasmablastic-lymphoma-fig1.webp",
+      "alt": "Exophytic oral cavity mass with histology showing plasmablasts with prominent central nucleoli, CD138 and MUM1 immunoreactivity, EBV positivity, and MYC translocation.",
+      "caption": "Illustration showing gingival plasmablastic mass, immunophenotypic profile, EBV positivity, and MYC rearrangement. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

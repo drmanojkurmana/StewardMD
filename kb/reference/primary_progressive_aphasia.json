@@ -1,6 +1,7 @@
 {
   "id": "primary_progressive_aphasia",
   "name": "Primary progressive aphasia",
+  "hyTerms": ["neurodegenerative syndromes","perisylvian and temporal cortical networks","non-fluent/agrammatic","semantic variants","frontotemporal lobar degeneration","TDP-43 protein aggregation","logopenic variant","Alzheimer disease pathology","amyloid plaques","tau tangles","speech production","grammar","single-word comprehension","word retrieval and repetition","asymmetrical, often left-predominant, focal atrophy","hypometabolism","cerebrospinal fluid biomarkers","corticobasal or progressive supranuclear palsy syndromes","Rapid progression","atypical parkinsonian syndromes","Alzheimer biomarkers","Detailed speech and language assessment","MRI of the brain","FDG-PET","Amyloid PET","cerebrospinal fluid amyloid and tau markers","Neuropsychological testing","Genetic testing","Behavioural variant frontotemporal dementia","Vascular cognitive impairment","Corticobasal syndrome","Creutzfeldt-Jakob disease","rapidly progressive dementias","speech and language therapy","augmentative aids","cholinesterase inhibitor","psychotropic agents","Occupational therapy"],
   "aliases": [
     "PPA",
     "progressive language-predominant dementia",
@@ -56,12 +57,14 @@
     ],
     "references": [
       "Bradley and Daroff Neurology in Clinical Practice",
-      "Adams and Victor's Principles of Neurology"
+      "Adams and Victor's Principles of Neurology",
+      "van Dyck CH, et al. Lecanemab in early Alzheimer's disease (Clarity AD). N Engl J Med 2023;388:9-21",
+      "Sims JR, et al. Donanemab in early symptomatic Alzheimer disease (TRAILBLAZER-ALZ 2). JAMA 2023;330:512-527"
     ],
     "crossLinks": [],
     "management": [
       "Individualised speech and language therapy tailored to the aphasia variant, with communication strategies and augmentative aids as the mainstay of care",
-      "Determination of the underlying pathology to guide symptomatic drug therapy, including a trial of a cholinesterase inhibitor where Alzheimer pathology underlies the logopenic variant",
+      "Determination of the underlying pathology to guide symptomatic drug therapy, including a trial of a cholinesterase inhibitor where Alzheimer pathology underlies the logopenic variant, and assessment for an amyloid-directed antibody (lecanemab or donanemab) when amyloid is confirmed and the stage is mild, whereas the semantic and nonfluent variants usually reflect TDP-43 or tau pathology and do not benefit",
       "Non-pharmacological management of behavioural and neuropsychiatric symptoms as first line, with cautious and limited use of psychotropic agents",
       "Occupational therapy for daily activities, plus monitoring of swallowing and nutrition and attention to safety as the disease advances",
       "Carer education, psychological support and early advance care planning",
@@ -108,6 +111,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of primary progressive aphasia."
+    },
+    {
+      "id": "primary_progressive_aphasia-primary-progressive-aphasia-ppa-semantic-dementia-total-management-aan-ean-gorno-tempini",
+      "title": "Primary Progressive Aphasia (PPA) & Semantic Dementia Total Management (AAN / EAN / Gorno-Tempini)",
+      "page": "/kb/pathways/primary-progressive-aphasia-ppa-semantic-dementia-total-management-aan-ean-gorno-tempini.html"
     }
   ],
   "tables": [

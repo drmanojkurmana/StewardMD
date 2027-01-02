@@ -1,6 +1,7 @@
 {
   "id": "meningococcal_disease",
   "name": "Meningococcal Disease",
+  "hyTerms": ["N. meningitidis","polysaccharide capsule","endotoxin","purpura fulminans","bacterial meningitis","meningococcal septicemia","nonblanching petechial or purpuric rash","Terminal complement component (C5-9)","properdin","factor D deficiency","eculizumab","Waterhouse-Friderichsen syndrome","Glasgow Meningococcal Septicaemia Prognostic Score","Blood culture","Real-time PCR","Lumbar puncture","Gram stain","ceftriaxone","cefotaxime","benzylpenicillin","rifampicin","ciprofloxacin","chemoprophylaxis","disseminated intravascular coagulation","Henoch-Schonlein purpura","capillary leak","nasopharyngeal colonization","total hemolytic complement activity"],
   "system": "Infectious Diseases",
   "class": "infective",
   "chapter": 160,
@@ -124,6 +125,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of meningococcal disease."
+    },
+    {
+      "id": "meningococcal_disease-invasive-meningococcal-disease-meningitis-meningococcaemia-total-management-nice-ng240-2024-idsa-who",
+      "title": "Invasive Meningococcal Disease (Meningitis & Meningococcaemia) Total Management (NICE NG240 2024 / IDSA / WHO)",
+      "page": "/kb/pathways/invasive-meningococcal-disease-meningitis-meningococcaemia-total-management-nice-ng240-2024-idsa-who.html"
     }
   ],
   "tables": [
@@ -183,16 +189,6 @@
       "label": "CDC Surveillance Manual, Chapter 8: Meningococcal Disease",
       "kind": "web",
       "url": "https://www.cdc.gov/surv-manual/php/table-of-contents/chapter-8-meningococcal-disease.html"
-    },
-    {
-      "id": "c4",
-      "label": "Tables PDF, Table 143-2",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c5",
-      "label": "Tables PDF, Table 381-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -685,6 +681,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "meningococcal-disease-fig1",
+      "type": "image",
+      "title": "Meningococcal Disease Features and Pathology",
+      "src": "v1/kb/media/meningococcal-disease-fig1.webp",
+      "alt": "Illustration depicting clinical manifestations of Neisseria meningitidis infection including purulent leptomeningitis, cutaneous purpuric rash, Waterhouse-Friderichsen adrenal hemorrhage, and a CSF Gram stain inset showing encapsulated gram-negative diplococci inside neutrophils.",
+      "caption": "Diagram and Gram stain showing purulent leptomeningitis, purpura, adrenal hemorrhage, and diplococci. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

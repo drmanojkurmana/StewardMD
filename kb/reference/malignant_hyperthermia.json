@@ -1,6 +1,7 @@
 {
   "id": "malignant_hyperthermia",
   "name": "Malignant hyperthermia",
+  "hyTerms": ["ryanodine receptor","RYR1","sarcoplasmic reticulum","volatile agents","succinylcholine","lactic acidosis","hyperkalaemia","myoglobinaemia","rhabdomyolysis","pharmacogenetic hypermetabolic crisis","volatile anaesthetics","depolarising neuromuscular blockers","end-tidal carbon dioxide","tachycardia","mixed acidosis","Masseter or generalised muscle rigidity","hyperthermia","high-flow oxygen","trigger-free anaesthetic","active cooling","myoglobinuric renal injury","in-vitro contracture (caffeine-halothane) test","genetic testing","creatine kinase","Continuous capnography","core temperature monitoring","Arterial blood gas","Inadequate anaesthesia","Sepsis","Thyroid storm","phaeochromocytoma crisis","Neuroleptic malignant syndrome","serotonin syndrome","intravenous dantrolene","calcium channel blockers","metabolic acidosis","recrudescence","lifelong trigger avoidance"],
   "aliases": [
     "MH",
     "malignant hyperpyrexia",
@@ -107,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of malignant hyperthermia."
+    },
+    {
+      "id": "malignant_hyperthermia-malignant-hyperthermia-crisis-total-management-mhaus-esaic-aagbi",
+      "title": "Malignant Hyperthermia Crisis Total Management (MHAUS / ESAIC / AAGBI)",
+      "page": "/kb/pathways/malignant-hyperthermia-crisis-total-management-mhaus-esaic-aagbi.html"
     }
   ],
   "tables": [
@@ -154,11 +160,6 @@
       "id": "c1",
       "label": "Miller's Anesthesia / standard perioperative references",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Drug-Induced Hyperthermia (p3)",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -492,6 +493,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "malignant-hyperthermia-fig1",
+      "type": "image",
+      "title": "Malignant Hyperthermia Mechanism",
+      "src": "v1/kb/media/malignant-hyperthermia-fig1.webp",
+      "alt": "Anesthesia monitor with high ETCO2 and tachycardia beside RYR1 calcium release diagram and muscle fiber.",
+      "caption": "Illustration of malignant hyperthermia triggers, RYR1 mechanism and monitor signs. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

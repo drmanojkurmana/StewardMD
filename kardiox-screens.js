@@ -117,12 +117,26 @@
     ];
     var DEFAULT_TRACE = "0,20 9,20 13,16 17,20 21,23 24,6 27,29 30,20 39,20 45,13 51,20 60,20";
   
-    var TILES = [
-      { act: "kardiox-learn",   icon: "school",  ic2: "",                    title: "Learn ECG",      sub: '<span data-hook="learn-total">100</span> core cases' },
-      { act: "kardiox-daily",   icon: "bolt",    ic2: " kx-tile-ic--cardiac", title: "Daily Challenge", sub: 'Streak · <span data-hook="streak">12</span> days' },
-      { act: "kardiox-history", icon: "history", ic2: "",                    title: "History",        sub: '<span data-hook="history">24</span> ECGs' },
-      { act: "kardiox-quiz",    icon: "quiz",    ic2: "",                    title: "Quiz Mode",      sub: "Test yourself" }
+    /* Unslop home (kxliv2): all 11 tools on home, grouped. ECG tools reuse landing
+       acts; echo and lab tools reuse render08 kx-kardia delegation (data-tab), no new
+       routing. Counts are the real ones already stated in render08. */
+    var TOOL_GROUPS = [
+      { label: "ECG tools", tools: [
+        { act: "kardiox-learn",   icon: "school",  title: "Learn ECG atlas", sub: '<span data-hook="learn-total">100</span> ECGs, echo and cases' },
+        { act: "kardiox-daily",   icon: "today",   title: "Daily challenge", sub: '<span data-hook="streak">12</span> day streak' },
+        { act: "kardiox-quiz",    icon: "quiz",    title: "Quiz mode",       sub: "Practice questions" },
+        { act: "kardiox-history", icon: "history", title: "History",         sub: '<span data-hook="history">24</span> saved ECGs' }
+      ]},
+      { label: "Echo, labs and cases", tools: [
+        { act: "kx-kardia", tab: "learn",    icon: "menu_book",     title: "Echo and POCUS lessons", sub: "88 lessons and teach pack" },
+        { act: "kx-kardia", tab: "cases",    icon: "folder_open",   title: "Patient cases",          sub: "30 whole patient cases" },
+        { act: "kx-kardia", tab: "echo",     icon: "monitor_heart", title: "ProbeLab",               sub: "Interactive 3D echo lab" },
+        { act: "kx-kardia", tab: "angio",    icon: "vital_signs",   title: "AngioLAB",               sub: "Coronary angiography views" },
+        { act: "kx-kardia", tab: "practice", icon: "quiz",          title: "MCQs and drills",        sub: "Question bank and drills" },
+        { act: "kx-kardia", tab: "calc",     icon: "calculate",     title: "Echo calculators",       sub: "74 calculators and pathways" }
+      ]}
     ];
+    var TOOL_COUNT = 1 + TOOL_GROUPS.reduce(function (n, g) { return n + g.tools.length; }, 0);
   
     function esc(s) {
       return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -155,38 +169,58 @@
         '<div class="kx-empty">' +
           '<span class="kx-empty-ic" aria-hidden="true">' + ic("monitor_heart") + "</span>" +
           '<b class="kx-empty-title">No analyses yet</b>' +
-          '<span class="kx-empty-sub">Analyze an ECG to see it here.</span>' +
+          '<span class="kx-empty-sub">Analyze an ECG to see it here</span>' +
         "</div>";
     }
   
     var header = "" +
-      '<header class="kx-land-head">' +
+      '<header class="kx-land-head kx-u2-head">' +
         '<button class="kx-land-close" type="button" data-act="kardiox-close" aria-label="Close KardiQ X">' + ic("close") + "</button>" +
         '<div class="kx-land-titles">' +
-          '<div class="kx-land-title">KardiQ X<span> AI</span></div>' +
-          '<div class="kx-land-sub">ECG interpretation &amp; learning</div>' +
+          '<div class="kx-land-title">KardiQ X AI</div>' +
+          '<div class="kx-land-sub">ECG analysis, echo lessons and cases</div>' +
         "</div>" +
         '<button class="kx-land-gear" type="button" data-act="kardiox-settings" aria-label="KardiQ X settings">' + ic("settings") + "</button>" +
       "</header>";
   
+    /* Signature moment: an ECG paper strip. Grid + static trace, never animated. */
     var cta = "" +
-      '<button class="kx-cta" type="button" data-act="kardiox-add">' +
-        '<span class="kx-cta-ic" aria-hidden="true">' + ic("add_a_photo") + "</span>" +
-        '<span class="kx-cta-txt">' +
-          '<b class="kx-cta-title">Analyze an ECG</b>' +
-          '<span class="kx-cta-sub">Camera, photo, file or PDF</span>' +
+      '<button class="kx-cta kx-u2-cta" type="button" data-act="kardiox-add" aria-label="Analyze an ECG from camera, photo, file or PDF">' +
+        '<span class="kx-u2-cta-top">' +
+          '<span class="kx-cta-txt">' +
+            '<b class="kx-cta-title">Analyze an ECG</b>' +
+            '<span class="kx-cta-sub">Camera, photo, file or PDF</span>' +
+          "</span>" +
+          '<span class="kx-cta-go" aria-hidden="true">' + ic("arrow_forward") + "</span>" +
         "</span>" +
-        '<span class="kx-cta-go" aria-hidden="true">' + ic("arrow_forward") + "</span>" +
+        '<span class="kx-u2-paper" aria-hidden="true">' +
+          '<svg viewBox="0 0 320 48" preserveAspectRatio="none">' +
+            '<defs><pattern id="kxU2Grid" width="8" height="8" patternUnits="userSpaceOnUse">' +
+              '<path class="kx-u2-grid-s" d="M8 0H0V8" fill="none"/>' +
+            '</pattern><pattern id="kxU2GridL" width="40" height="40" patternUnits="userSpaceOnUse">' +
+              '<path class="kx-u2-grid-l" d="M40 0H0V40" fill="none"/>' +
+            "</pattern></defs>" +
+            '<rect width="320" height="48" fill="url(#kxU2Grid)"/>' +
+            '<rect width="320" height="48" fill="url(#kxU2GridL)"/>' +
+            '<polyline class="kx-u2-trace" points="0,28 36,28 46,22 56,28 68,32 76,8 84,40 92,28 128,28 140,20 152,28 188,28 198,22 208,28 220,32 228,8 236,40 244,28 280,28 292,20 304,28 320,28"/>' +
+          "</svg>" +
+        "</span>" +
+        '<span class="kx-u2-meta"><span>25 mm/s \u00b7 10 mm/mV</span><span>Sample trace</span></span>' +
       "</button>";
   
-    var grid = '<div class="kx-grid">' + TILES.map(function (t) {
-      return "" +
-        '<button class="kx-tile" type="button" data-act="' + t.act + '">' +
-          '<span class="kx-tile-ic' + t.ic2 + '" aria-hidden="true">' + ic(t.icon) + "</span>" +
-          '<span class="kx-tile-title">' + t.title + "</span>" +
-          '<span class="kx-tile-sub">' + t.sub + "</span>" +
-        "</button>";
-    }).join("") + "</div>";
+    var stats = '<div class="kx-u2-stats">' + TOOL_COUNT + " tools \u00b7 88 echo lessons \u00b7 30 cases \u00b7 74 calculators</div>";
+
+    var grid = TOOL_GROUPS.map(function (g) {
+      return '<div class="kx-u2-group">' + g.label + "</div>" +
+        '<div class="kx-u2-rows">' + g.tools.map(function (t) {
+          return '<button class="kx-u2-row" type="button" data-act="' + t.act + '"' +
+            (t.tab ? ' data-tab="' + t.tab + '"' : "") + ">" +
+            '<span class="kx-u2-ic" aria-hidden="true">' + ic(t.icon) + "</span>" +
+            '<span class="kx-u2-body"><span class="kx-u2-t">' + t.title + "</span>" +
+            '<span class="kx-u2-s">' + t.sub + "</span></span>" +
+            '<span class="kx-u2-go" aria-hidden="true">' + ic("chevron_right") + "</span></button>";
+        }).join("") + "</div>";
+    }).join("");
   
     var secHead = "" +
       '<div class="kx-sec-head">' +
@@ -199,7 +233,7 @@
     var foot = '<div class="kx-foot">' + ic("verified_user") + "ECGs stay on your device</div>";
   
     host.innerHTML = header +
-      '<div class="kx-landing">' + cta + grid + secHead + recent + foot + "</div>";
+      '<div class="kx-landing kx-u2">' + cta + stats + grid + secHead + recent + foot + "</div>";
   
     /* ── Async hydration (providers are async; render is sync). Only overwrite when data is present so
           the handoff-exact defaults survive in mock/preview; live-empty shows a real empty state. ── */
@@ -272,10 +306,10 @@
         '<div class="kx-src-body">' +
   
           // Dashed drop-zone (drag target on iPad; sources below are the tap actions).
-          '<div class="kx-drop" role="group" aria-label="Drop an ECG here. Drag and drop on iPad, or choose a source below.">' +
+          '<div class="kx-drop" role="group" aria-label="Drop an ECG here. Drag and drop on iPad, or choose an option below.">' +
             '<span class="kx-drop-ic">' + ic('upload_file') + '</span>' +
             '<b class="kx-drop-title">Drop an ECG here</b>' +
-            '<span class="kx-drop-sub">Drag &amp; drop on iPad, or choose a source below</span>' +
+            '<span class="kx-drop-sub">Drag &amp; drop on iPad, or choose an option below</span>' +
           '</div>' +
   
           // 2x2 source cards.
@@ -662,7 +696,7 @@
           '</div>' +
           '<div class="kx-rpt-empty">' + ic("monitor_heart") +
             '<div class="kx-rpt-empty-t">This doesn’t look like an ECG</div>' +
-            '<div class="kx-rpt-empty-s">' + esc(a.clinicalInterpretation || "Upload a clear photo of a printed 12-lead ECG — the pink/red grid should fill the frame.") + '</div>' +
+            '<div class="kx-rpt-empty-s">' + esc(a.clinicalInterpretation || "Upload a clear photo of a printed 12-lead ECG: the pink/red grid should fill the frame.") + '</div>' +
           '</div>' +
         '</div>';
       wire(host, ctx);
@@ -819,11 +853,11 @@
     // Model Lab (beta): experimental candidate-19 shown ALONGSIDE production for allowed users only.
     var cmp = a.compare19;
     var compareHtml = (cmp && cmp.prod && cmp.candidate) ?
-      section("science", "Model Lab · experimental (beta)") +
+      section("science", "Model Lab · experimental") +
       '<div class="kx-mlab">' +
         '<div class="kx-mlab-row"><span class="kx-mlab-k">Production</span><b>' + esc(cmp.prod.top) + '</b><span class="kx-mlab-c kx-data">' + Math.round((cmp.prod.conf || 0) * 100) + '%</span></div>' +
         '<div class="kx-mlab-row"><span class="kx-mlab-k">Candidate</span><b>' + esc(cmp.candidate.top) + '</b><span class="kx-mlab-c kx-data">' + Math.round((cmp.candidate.conf || 0) * 100) + '%</span></div>' +
-        '<div class="kx-mlab-note">' + (cmp.agree ? 'Both models agree.' : 'Models disagree — the production reading above is authoritative.') + ' Candidate is an unvalidated experimental model; not for diagnosis.</div>' +
+        '<div class="kx-mlab-note">' + (cmp.agree ? 'Both models agree.' : 'Models disagree: the production reading above is authoritative.') + ' Candidate is an unvalidated experimental model; not for diagnosis.</div>' +
       '</div>' : '';
 
     // DEV: on-device (canvas + ONNX) vs cloud parity, with a running agreement tally (flag smd_kardiox_parity).
@@ -832,7 +866,7 @@
       '<div class="kx-mlab">' +
         '<div class="kx-mlab-row"><span class="kx-mlab-k">Cloud</span><b>' + esc(par.cloud) + '</b></div>' +
         '<div class="kx-mlab-row"><span class="kx-mlab-k">On-device</span><b>' + esc(par.onDevice) + '</b><span class="kx-mlab-c kx-data">' + (par.agree ? 'match' : 'differ') + '</span></div>' +
-        '<div class="kx-mlab-note">Running agreement ' + (par.tally ? par.tally.agree + '/' + par.tally.total : '') + (par.agreementPct != null ? ' (' + par.agreementPct + '%)' : '') + '. On-device runs fully offline — no upload.</div>' +
+        '<div class="kx-mlab-note">Running agreement ' + (par.tally ? par.tally.agree + '/' + par.tally.total : '') + (par.agreementPct != null ? ' (' + par.agreementPct + '%)' : '') + '. On-device runs fully offline: no upload.</div>' +
       '</div>') : '';
 
     var body =
@@ -863,7 +897,7 @@
           '<button class="kx-btn kx-btn-primary" type="button" data-act="kxnav:export">' + ic("picture_as_pdf") + 'Export</button>' +
           '<button class="kx-btn kx-btn-secondary" type="button" data-act="kxnav:compare">' + ic("compare_arrows") + 'Compare</button>' +
         '</div>' +
-        '<div class="kx-disc">' + ic("info") + 'Beta, in active development. It may not perform to the mark, so check every result yourself. AI-generated, advisory only. Not a diagnosis; confirm clinically. Not liable for any clinical decision or outcome.</div>' +
+        '<div class="kx-disc">' + ic("info") + 'Not yet clinically validated. It may not perform to the mark, so check every result yourself. AI-generated, advisory only. Not a diagnosis; confirm clinically. Not liable for any clinical decision or outcome.</div>' +
       '</div>';
   
     host.innerHTML = head + body;
@@ -1466,12 +1500,12 @@
       + '</button>'
       + '<button type="button" class="kx-settings-row" data-act="kx-toggle-learned" role="switch" aria-checked="' + (onLearned ? 'true' : 'false') + '">'
         + '<span class="kx-sr-ic">' + ic('biotech') + '</span>'
-        + '<span class="kx-sr-body"><b class="kx-sr-title">Learned digitiser (beta)</b><span class="kx-sr-sub">On-device nnU-Net (Core ML). Validation stage: reports lead segmentation.</span></span>'
+        + '<span class="kx-sr-body"><b class="kx-sr-title">Learned digitiser</b><span class="kx-sr-sub">On-device nnU-Net (Core ML). Validation stage: reports lead segmentation.</span></span>'
         + '<span class="kx-sr-toggle' + (onLearned ? ' kx-on' : '') + '" aria-hidden="true"><span class="kx-sr-knob"></span></span>'
       + '</button>'
       + '<button type="button" class="kx-settings-row" data-act="kx-toggle-odimage" role="switch" aria-checked="' + (onOdImg ? 'true' : 'false') + '">'
         + '<span class="kx-sr-ic">' + ic('phonelink_lock') + '</span>'
-        + '<span class="kx-sr-body"><b class="kx-sr-title">On-device image model (no upload)</b><span class="kx-sr-sub">Run the 19-class + MI models on THIS phone — the ECG photo never leaves the device. Downloads ~86MB once.</span></span>'
+        + '<span class="kx-sr-body"><b class="kx-sr-title">On-device image model (no upload)</b><span class="kx-sr-sub">Run the 19-class + MI models on THIS phone: the ECG photo never leaves the device. Downloads ~86MB once.</span></span>'
         + '<span class="kx-sr-toggle' + (onOdImg ? ' kx-on' : '') + '" aria-hidden="true"><span class="kx-sr-knob"></span></span>'
       + '</button>'
       + '<button type="button" class="kx-settings-row" data-act="kx-toggle-parity" role="switch" aria-checked="' + (onParity ? 'true' : 'false') + '">'
@@ -1529,7 +1563,7 @@
           + '</button>'
           + '<button type="button" class="kx-settings-row" data-act="kx-toggle-pdf" role="switch" aria-checked="' + (onPdf ? 'true' : 'false') + '">'
             + '<span class="kx-sr-ic">' + ic('picture_as_pdf') + '</span>'
-            + '<span class="kx-sr-body"><b class="kx-sr-title">Import ECG PDF</b><span class="kx-sr-sub">Read a digital ECG PDF (Apple Watch / 12-lead export) — exact signal, highest trust.</span></span>'
+            + '<span class="kx-sr-body"><b class="kx-sr-title">Import ECG PDF</b><span class="kx-sr-sub">Read a digital ECG PDF (Apple Watch / 12-lead export): exact signal, highest trust.</span></span>'
             + '<span class="kx-sr-toggle' + (onPdf ? ' kx-on' : '') + '" aria-hidden="true"><span class="kx-sr-knob"></span></span>'
           + '</button>'
           + odRow
@@ -1721,7 +1755,7 @@
     host.innerHTML =
       '<div class="kx-lib-head">' +
         '<button type="button" class="kx-lib-back" data-act="kxnav:back" aria-label="Back"><span class="msr">arrow_back</span></button>' +
-        '<div class="kx-lib-title">Learn ECG</div>' +
+        '<div class="kx-lib-title">KardiQ X Learn</div>' +
         '<button type="button" class="kx-lib-bm" aria-label="Bookmarks" aria-pressed="false"><span class="msr">bookmark</span></button>' +
       '</div>' +
       '<div class="kx-lib-body"><div class="kx-lib-empty">Loading library…</div></div>';
@@ -1751,10 +1785,46 @@
     var frac = total ? Math.max(0, Math.min(1, mastered / total)) : 0;
     var off = C * (1 - frac);
   
+    var kardiaCards = '' +
+      '<div class="kx-lib-group">Echo, labs &amp; cardiology cases</div>' +
+      '<div class="kx-krd-grid" role="group" aria-label="Echo, labs and cardiology cases">' +
+        '<button type="button" class="kx-krd-card" data-act="kx-kardia" data-tab="learn">' +
+          '<span class="kx-krd-ic" aria-hidden="true"><span class="msr">menu_book</span></span>' +
+          '<span class="kx-krd-t">Echo &amp; POCUS lessons</span>' +
+          '<span class="kx-krd-s">88 lessons and teach pack</span>' +
+        '</button>' +
+        '<button type="button" class="kx-krd-card" data-act="kx-kardia" data-tab="cases">' +
+          '<span class="kx-krd-ic" aria-hidden="true"><span class="msr">folder_open</span></span>' +
+          '<span class="kx-krd-t">Patient cases</span>' +
+          '<span class="kx-krd-s">30 whole patient cases</span>' +
+        '</button>' +
+        '<button type="button" class="kx-krd-card" data-act="kx-kardia" data-tab="echo">' +
+          '<span class="kx-krd-ic" aria-hidden="true"><span class="msr">monitor_heart</span></span>' +
+          '<span class="kx-krd-t">ProbeLab</span>' +
+          '<span class="kx-krd-s">Interactive 3D echo lab</span>' +
+        '</button>' +
+        '<button type="button" class="kx-krd-card" data-act="kx-kardia" data-tab="angio">' +
+          '<span class="kx-krd-ic" aria-hidden="true"><span class="msr">vital_signs</span></span>' +
+          '<span class="kx-krd-t">AngioLAB</span>' +
+          '<span class="kx-krd-s">Coronary angiography views</span>' +
+        '</button>' +
+        '<button type="button" class="kx-krd-card" data-act="kx-kardia" data-tab="practice">' +
+          '<span class="kx-krd-ic" aria-hidden="true"><span class="msr">quiz</span></span>' +
+          '<span class="kx-krd-t">MCQs &amp; drills</span>' +
+          '<span class="kx-krd-s">Question bank and drills</span>' +
+        '</button>' +
+        '<button type="button" class="kx-krd-card" data-act="kx-kardia" data-tab="calc">' +
+          '<span class="kx-krd-ic" aria-hidden="true"><span class="msr">calculate</span></span>' +
+          '<span class="kx-krd-t">Echo calculators</span>' +
+          '<span class="kx-krd-s">74 calculators and pathways</span>' +
+        '</button>' +
+      '</div>' +
+      '<div class="kx-lib-group">ECG atlas &amp; quiz</div>';
+
     host.innerHTML =
       '<div class="kx-lib-head">' +
         '<button type="button" class="kx-lib-back" data-act="kxnav:back" aria-label="Back"><span class="msr">arrow_back</span></button>' +
-        '<div class="kx-lib-title">Learn ECG</div>' +
+        '<div class="kx-lib-title">KardiQ X Learn</div>' +
         '<button type="button" class="kx-lib-bm" aria-label="Bookmarks" aria-pressed="false"><span class="msr">bookmark</span></button>' +
       '</div>' +
       '<div class="kx-lib-body">' +
@@ -1772,6 +1842,7 @@
             '<div class="kx-lib-streak"><span class="msr fill kx-lib-flame">local_fire_department</span>' + streak + '-day streak</div>' +
           '</div>' +
         '</div>' +
+        kardiaCards +
         '<label class="kx-lib-search"><span class="msr">search</span>' +
           '<input type="search" id="kxLibSearch" autocomplete="off" placeholder="Search ' + total + ' ECGs…" aria-label="Search ' + total + ' ECGs"></label>' +
         '<div class="kx-lib-chips" id="kxLibChips" role="group" aria-label="Filter by tier">' +
@@ -1960,8 +2031,8 @@
       var img = kxImg(vm && (vm.ecgImage || vm.ecgImageUrl));
       if (img) {
         return '<figure class="kx-ecg kx-lesson-strip kx-lesson-strip--img">' +
-          '<img class="kx-lesson-ecg-img" src="' + esc(img) + '" alt="' + esc((vm.title || 'ECG') + ' — example tracing') + '" loading="lazy">' +
-          '<figcaption class="kx-lesson-ecg-cap">Example ECG — illustrative</figcaption>' +
+          '<img class="kx-lesson-ecg-img" src="' + esc(img) + '" alt="' + esc((vm.title || 'ECG') + ': example tracing') + '" loading="lazy">' +
+          '<figcaption class="kx-lesson-ecg-cap">Example ECG: illustrative</figcaption>' +
         '</figure>';
       }
       var pts = (vm && vm.ecgStrip) ? vm.ecgStrip : DEFAULT_STRIP;   // per-diagnosis strip; default only pre-hydration
@@ -1978,14 +2049,16 @@
       '</figure>';
     }
     // Content-enrichment helpers — reuse existing lesson CSS classes; each renders nothing when empty.
-    function pill(label, text) { return text ? ('<div class="kx-lesson-label">' + esc(label) + '</div><p class="kx-lesson-overview">' + esc(text) + '</p>') : ''; }
+    // Key terms, numbers and must/never phrases in lesson text are black bold (owner 2026-11-11, smd-hy.js).
+    function hy(t) { return (typeof window !== 'undefined' && window.SMD_HY) ? window.SMD_HY.html(t) : esc(t); }
+    function pill(label, text) { return text ? ('<div class="kx-lesson-label">' + esc(label) + '</div><p class="kx-lesson-overview">' + hy(text) + '</p>') : ''; }
     function listBlock(label, items, icon) {
       if (!items || !items.length) return '';
       return '<div class="kx-lesson-label">' + esc(label) + '</div><div class="kx-lesson-crit-list">' +
-        items.map(function (c) { return '<div class="kx-lesson-crit"><span class="kx-lesson-crit-ic">' + ic(icon || 'chevron_right') + '</span><span>' + esc(c) + '</span></div>'; }).join('') + '</div>';
+        items.map(function (c) { return '<div class="kx-lesson-crit"><span class="kx-lesson-crit-ic">' + ic(icon || 'chevron_right') + '</span><span>' + hy(c) + '</span></div>'; }).join('') + '</div>';
     }
     function emergencyNote(vm) {
-      return vm.emergency ? ('<div class="kx-lesson-note kx-lesson-note--pitfall"><div class="kx-lesson-note-hd">' + ic('emergency') + '<b>Emergency considerations</b></div><span>' + esc(vm.emergency) + '</span></div>') : '';
+      return vm.emergency ? ('<div class="kx-lesson-note kx-lesson-note--pitfall"><div class="kx-lesson-note-hd">' + ic('emergency') + '<b>Emergency considerations</b></div><span>' + hy(vm.emergency) + '</span></div>') : '';
     }
   
     function tagsHtml(vm) {
@@ -2015,13 +2088,13 @@
       if (vm.pearl) {
         out += '<div class="kx-lesson-note kx-lesson-note--pearl">' +
           '<div class="kx-lesson-note-hd">' + ic('lightbulb') + '<b>Clinical pearl</b></div>' +
-          '<span>' + esc(vm.pearl) + '</span>' +
+          '<span>' + hy(vm.pearl) + '</span>' +
         '</div>';
       }
       if (vm.pitfall) {
         out += '<div class="kx-lesson-note kx-lesson-note--pitfall">' +
           '<div class="kx-lesson-note-hd">' + ic('error') + '<b>Common pitfall</b></div>' +
-          '<span>' + esc(vm.pitfall) + '</span>' +
+          '<span>' + hy(vm.pitfall) + '</span>' +
         '</div>';
       }
       return out;
@@ -2168,7 +2241,18 @@
     };
     var DESIGN_STEM = '<svg viewBox="0 0 320 90" width="100%" preserveAspectRatio="none" focusable="false"><defs><pattern id="kxqz1" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M8 0H0V8" fill="none" stroke="#f6d3d3" stroke-width="1"></path></pattern></defs><rect width="320" height="90" fill="url(#kxqz1)"></rect><polyline points="0,52 20,52 26,20 32,72 38,52 60,52 80,52 86,20 92,72 98,52 120,52 140,52 146,20 152,72 158,52 180,52 200,52 206,20 212,72 218,52 240,52 260,52 266,20 272,72 278,52 300,52 320,52" fill="none" stroke="#161616" stroke-width="1.6"></polyline></svg>';
   
-    var state = { questions: [DESIGN_Q], isDesign: true, stem: null, i: 0, selected: null, submitted: false, correct: 0, items: [], isDaily: false };
+    /* Option shuffle (p1shuffle phase 3): one seed per quiz session, so a question keeps its
+       order across repaints and a new quiz reshuffles. prep-shuffle.js loads in index.html
+       before this file; without it (or with smd_prep_shuffle=0) questions render as stored. */
+    var shufSeed = "kx:" + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36);
+    function shufList(list){
+      try {
+        var S = (typeof window !== "undefined" ? window.PREP_SHUFFLE : null);
+        if (!S || !S.enabled || !S.enabled() || !S.shuffleQuizQuestions) return list;
+        return S.shuffleQuizQuestions(list, shufSeed);
+      } catch (e) { return list; }
+    }
+    var state = { questions: shufList([DESIGN_Q]), isDesign: true, stem: null, i: 0, selected: null, submitted: false, correct: 0, items: [], isDaily: false };
   
     // ── helpers ────────────────────────────────────────────────────────────────
     var icon = (typeof ic === 'function') ? ic : function(n){ return '<span class="msr">' + n + '</span>'; };
@@ -2329,7 +2413,7 @@
     paint();
     resolveQuiz().then(function(res){
       if (res && res.questions && res.questions.length){
-        state.questions = res.questions;
+        state.questions = shufList(res.questions);
         state.isDesign = !!res.isDesign;
         state.stem = res.stem || null;
         state.isDaily = !!res.isDaily;
@@ -2783,7 +2867,24 @@
    * access gate (KARDIOX.unlockAi), so the AI interpretation stays behind its code. */
   var LEARN_SCREENS = { library: 1, lesson: 1, quiz: 1, flashcards: 1, daily: 1, privacy: 1 };
   var LEARN_ACTS = { "kardiox-close": 1, "kardiox-back": 1, "kxnav:back": 1, "kx-back": 1, "back": 1, "kardiox-learn": 1,
-    "kardiox-daily": 1, "kardiox-quiz": 1, "kxnav:quiz": 1, "kardiox-dailyquiz": 1, "kxnav:lesson": 1, "kxnav:privacy": 1 };
+    "kardiox-daily": 1, "kardiox-quiz": 1, "kxnav:quiz": 1, "kardiox-dailyquiz": 1, "kxnav:lesson": 1, "kxnav:privacy": 1,
+    "kx-kardia": 1 };
+  function openKardiaTab(tab) {
+    if (typeof window === "undefined" || !window.KARDIA || !KARDIA.open) { toast("Cardiology learning is unavailable."); return; }
+    var r = document.getElementById("kardioxRoot");
+    if (r) r.classList.remove("kx-open");
+    document.documentElement.classList.remove("kx-lock");
+    var restored = false;
+    function restore() {
+      if (restored) return; restored = true;
+      var r2 = document.getElementById("kardioxRoot");
+      if (r2) r2.classList.add("kx-open");
+      document.documentElement.classList.add("kx-lock");
+    }
+    var ok = false;
+    try { ok = KARDIA.open({ tab: tab || "learn", onClose: restore }); } catch (e) { ok = false; }
+    if (ok === false) restore();
+  }
   function aiLocked() {
     toast("ECG AI interpretation is a beta that needs an access code. Learn ECG stays open to you.");
     try { if (window.KARDIOX && KARDIOX.unlockAi) KARDIOX.unlockAi(); } catch (e) {}
@@ -2816,16 +2917,16 @@
       ["Vent. rate", m.ventRateBpm!=null?m.ventRateBpm+" bpm":"—"], ["Rhythm", m.rhythm&&m.rhythm!=="-"?m.rhythm:"—"],
       ["PR", m.prMs!=null?m.prMs+" ms":"—"], ["QRS", m.qrsMs!=null?m.qrsMs+" ms":"—"],
       ["QTc", m.qtcMs!=null?m.qtcMs+" ms":"—"], ["Axis", m.axisDeg!=null?m.axisDeg+"°":"—"]];
-    var find = (a.findings||[]).map(function(f){return "<li>"+e(f.title)+(f.detail?" — "+e(f.detail):"")+"</li>";}).join("");
-    var diff = (a.differentials||[]).map(function(d){return "<li>"+e(d.label)+" — "+Math.round((d.probability||0)*100)+"%</li>";}).join("");
+    var find = (a.findings||[]).map(function(f){return "<li>"+e(f.title)+(f.detail?": "+e(f.detail):"")+"</li>";}).join("");
+    var diff = (a.differentials||[]).map(function(d){return "<li>"+e(d.label)+": "+Math.round((d.probability||0)*100)+"%</li>";}).join("");
     var frag = document.createElement("div");
-    frag.innerHTML = "<h2>KardiQ X AI — ECG Report</h2><table style='border-collapse:collapse'>"+
+    frag.innerHTML = "<h2>KardiQ X AI: ECG Report</h2><table style='border-collapse:collapse'>"+
       rows.map(function(r){return "<tr><td style='padding:2px 10px 2px 0'><b>"+e(r[0])+"</b></td><td>"+e(r[1])+"</td></tr>";}).join("")+"</table>"+
       (find?"<h3>Findings</h3><ul>"+find+"</ul>":"")+(diff?"<h3>Differentials</h3><ul>"+diff+"</ul>":"")+
       "<h3>Clinical interpretation</h3><p>"+e(a.clinicalInterpretation||"")+"</p>"+
       (a.physicianNote?"<h3>Physician note</h3><p>"+e(a.physicianNote)+"</p>":"")+
-      "<p style='color:#888;font-size:12px'>AI decision support — not a diagnosis. Confirm clinically.</p>";
-    var title = "KardiQ X — ECG " + (a.verdict||"report");
+      "<p style='color:#888;font-size:12px'>AI decision support, not a diagnosis. Confirm clinically.</p>";
+    var title = "KardiQ X: ECG " + (a.verdict||"report");
     try {
       if (window.SMD_IS_NATIVE && window.SMD_NATIVE && window.SMD_NATIVE.saveHtmlFile) { window.SMD_NATIVE.saveHtmlFile(frag, title, "KardiQ-X-ECG-report").catch(function(){ toast("Export unavailable."); }); return; }
       if (window.SMD_NATIVE && window.SMD_NATIVE.exportPdf) { window.SMD_NATIVE.exportPdf(frag.innerText || "", title); return; }
@@ -2909,20 +3010,20 @@
     Promise.resolve(P.ecgStore.deleteAll()).then(function () { toast("Local ECGs cleared."); state.analysis = null; show("settings"); }).catch(function () { toast("Couldn't clear ECGs."); });
   }
   function toggleConfidence() { try { var F = window.SMD_KARDIOX_FLAGS; if (F) { F.set("smd_kardiox_confidence", !F.bool("smd_kardiox_confidence")); toast("Confidence display " + (F.bool("smd_kardiox_confidence") ? "on" : "off") + "."); show("settings"); } } catch (e) {} }
-  function toggleAcs() { try { var F = window.SMD_KARDIOX_FLAGS; if (!F) return; var on = !F.bool("smd_kardiox_acs"); F.set("smd_kardiox_acs", on); toast(on ? "Clinical context on — open an ECG result and tap Add clinical context." : "Clinical context off."); show("settings"); } catch (e) {} }
-  function toggleFeedback() { try { var F = window.SMD_KARDIOX_FLAGS; if (!F) return; var on = !F.bool("smd_kardiox_feedback"); F.set("smd_kardiox_feedback", on); toast(on ? "Thanks — a Confirm/Correct card will appear on results (consent-gated)." : "Model-improvement feedback off."); show("settings"); } catch (e) {} }
-  function togglePdf() { try { var F = window.SMD_KARDIOX_FLAGS; if (!F) return; var on = !F.bool("smd_kardiox_pdf"); F.set("smd_kardiox_pdf", on); toast(on ? "ECG PDF import on — use the Import ECG PDF button." : "ECG PDF import off."); show("settings"); } catch (e) {} }
+  function toggleAcs() { try { var F = window.SMD_KARDIOX_FLAGS; if (!F) return; var on = !F.bool("smd_kardiox_acs"); F.set("smd_kardiox_acs", on); toast(on ? "Clinical context on: open an ECG result and tap Add clinical context." : "Clinical context off."); show("settings"); } catch (e) {} }
+  function toggleFeedback() { try { var F = window.SMD_KARDIOX_FLAGS; if (!F) return; var on = !F.bool("smd_kardiox_feedback"); F.set("smd_kardiox_feedback", on); toast(on ? "Thanks: a Confirm/Correct card will appear on results (consent-gated)." : "Model-improvement feedback off."); show("settings"); } catch (e) {} }
+  function togglePdf() { try { var F = window.SMD_KARDIOX_FLAGS; if (!F) return; var on = !F.bool("smd_kardiox_pdf"); F.set("smd_kardiox_pdf", on); toast(on ? "ECG PDF import on: use the Import ECG PDF button." : "ECG PDF import off."); show("settings"); } catch (e) {} }
   function toggleOdImage() { try { var F = window.SMD_KARDIOX_FLAGS; if (!F) return; var on = !F.bool("smd_kardiox_ondevice_image"); F.set("smd_kardiox_ondevice_image", on);
     try { var P = window.SMD_KARDIOX_PROVIDERS; if (P && P.use && P.liveProviders) P.use(P.liveProviders()); } catch (e) {}   // rebuild so chooseAnalyzer picks the on-device path
-    toast(on ? "On-device image model ON — ECGs analysed on this phone, no upload (first run downloads ~86MB)." : "On-device image model off — using the India cloud."); show("settings"); } catch (e) {} }
-  function toggleParity() { try { var F = window.SMD_KARDIOX_FLAGS; if (!F) return; var on = !F.bool("smd_kardiox_parity"); F.set("smd_kardiox_parity", on); toast(on ? "On-device parity check ON — analyse an ECG to see on-device vs cloud agreement." : "Parity check off."); show("settings"); } catch (e) {} }
+    toast(on ? "On-device image model ON: ECGs analysed on this phone, no upload (first run downloads ~86MB)." : "On-device image model off: using the India cloud."); show("settings"); } catch (e) {} }
+  function toggleParity() { try { var F = window.SMD_KARDIOX_FLAGS; if (!F) return; var on = !F.bool("smd_kardiox_parity"); F.set("smd_kardiox_parity", on); toast(on ? "On-device parity check ON: analyse an ECG to see on-device vs cloud agreement." : "Parity check off."); show("settings"); } catch (e) {} }
   function toggleOndevice() {
     try {
       var F = window.SMD_KARDIOX_FLAGS; if (!F) return;
       var on = !F.bool("smd_kardiox_ondevice"); F.set("smd_kardiox_ondevice", on);
       var PR = window.SMD_KARDIOX_PROVIDERS, installed = PR && PR.ondeviceInstalled && PR.ondeviceInstalled();
       if (PR && PR.checkModels) PR.checkModels();                      // rebuild the active assembly for the new flag
-      toast(on ? (installed ? "On-device analysis on (offline)." : "On-device on — download the model above to use it.") : "On-device analysis off (using server).");
+      toast(on ? (installed ? "On-device analysis on (offline)." : "On-device on: download the model above to use it.") : "On-device analysis off (using server).");
       show("settings");
     } catch (e) {}
   }
@@ -2931,7 +3032,7 @@
       var F = window.SMD_KARDIOX_FLAGS; if (!F) return;
       var on = !F.bool("smd_kardiox_learned"); F.set("smd_kardiox_learned", on);
       try { var PR = window.SMD_KARDIOX_PROVIDERS; if (PR && PR.checkModels) PR.checkModels(); } catch (e) {}
-      toast(on ? "Learned digitiser ON (beta) — analyse an ECG to test segmentation." : "Learned digitiser off.");
+      toast(on ? "Learned digitiser ON: analyse an ECG to test segmentation." : "Learned digitiser off.");
       show("settings");
     } catch (e) {}
   }
@@ -3000,6 +3101,7 @@
       case "kardiox-back": case "kxnav:back": case "kx-back": case "back": haptic("light"); back(); return;
       case "kardiox-add": haptic("light"); go("source"); return;
       case "kardiox-learn": haptic("light"); go("library"); return;
+      case "kx-kardia": haptic("light"); openKardiaTab(t.getAttribute("data-tab") || "learn"); return;
       case "kardiox-daily": go("daily"); return;
       case "kardiox-quiz": state.quizIntent = "practice"; state.quizLessonId = null; go("quiz"); return;
       case "kxnav:quiz": state.quizIntent = "lesson"; state.quizLessonId = state.lessonId || null; go("quiz"); return;   // the lesson's own "Take the quiz" CTA

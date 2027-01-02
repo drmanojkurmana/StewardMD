@@ -456,6 +456,10 @@
       '<div class="tabs" role="tablist">' + tabs.map(function (t) { return '<button type="button" role="tab" data-tab="' + t[0] + '" aria-selected="' + (t[0] === method) + '">' + esc(t[1]) + "</button>"; }).join("") + "</div>" +
       '<div id="loginForm">' + form + '</div><div id="loginMsg"></div>' +
       '<p class="foot">' + esc(T(null, "site.shell.login.footer", "Clinical operating system and EMR. Clinical content in this build is not yet signed off by a hospital committee.")) + '</p>' +
+      // The published pages (scripts/build-wardsynq-site.sh copies them) and the company they name. There is no web page
+      // that resets a password: email-auth.js in the app does it, and an admin sets a staff PIN in the Admin Center.
+      '<p class="foot" id="loginHelp">' + esc(method === "account" ? T(null, "site.shell.login.forgotAccount", "Forgot your password? Open the StewardMD app, tap Continue with email, then Forgot password.") : T(null, "site.shell.login.forgotStaff", "Forgot your PIN or password? Ask your hospital admin to set a new one.")) + '</p>' +
+      '<p class="foot" id="loginLegal"><a href="/privacy">' + esc(T(null, "site.shell.login.privacy", "Privacy policy")) + '</a> &middot; <a href="/terms">' + esc(T(null, "site.shell.login.terms", "Terms of use")) + '</a> &middot; <a href="/support">' + esc(T(null, "site.shell.login.support", "Support")) + '</a><br>' + esc(T(null, "site.shell.login.company", "Operated by {company}.", { company: "MAIKNOWLEDGE LLP (LLPIN ADA-6560), Visakhapatnam, Andhra Pradesh, India" })) + '</p>' +
       "</div></div>";
     var msg = function (t, cls) { $("loginMsg").innerHTML = t ? '<div class="msg ' + (cls || "err") + '">' + esc(t) + "</div>" : ""; };
     el.querySelectorAll("[data-tab]").forEach(function (b) { b.onclick = function () { st._loginTab = b.getAttribute("data-tab"); render("login"); }; });

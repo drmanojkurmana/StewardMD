@@ -43,7 +43,7 @@
    }
   },
   {
-   "tx": "Benign prostatic hyperplasia in transition zone vs carcinoma in peripheral zone. Benign prostatic hyperplasia arises within the periurethral transition zone of the prostate gland under the permissive endocrine influence of dihydrotestosterone, synthesized locally by 5-alpha reductase type 2. Progressive nodular hyperplasia compresses the prostatic urethra, producing bladder outlet obstruction and lower urinary tract symptoms.",
+   "tx": "Benign prostatic **hyperplasia** in transition zone vs carcinoma in peripheral zone. Benign prostatic hyperplasia arises within the periurethral transition zone of the prostate gland under the permissive endocrine influence of dihydrotestosterone, synthesized locally by 5-alpha reductase type 2. Progressive nodular hyperplasia compresses the prostatic urethra, producing bladder outlet obstruction and lower urinary tract symptoms.",
    "say": "Benign prostatic hyperplasia in transition zone vs carcinoma in peripheral zone. Benign prostatic hyperplasia arises within the periurethral transition zone of the prostate gland under the permissive endocrine influence of dihydrotestosterone, synthesized locally by 5-alpha reductase type 2. Progressive nodular hyperplasia compresses the prostatic urethra, producing bladder outlet obstruction and lower urinary tract symptoms.",
    "vis": {
     "kind": "image",
@@ -132,6 +132,17 @@
    }
   },
   {
+   "tx": "The triptych moves from neat **discrete glands** in pattern 3 to fused sieve like spaces in **pattern 4** and then to solid sheets in **pattern 5**. The lesson adds the two commonest patterns into Grade Groups, where Group 1 behaves gently and Group 5 behaves aggressively. Seeing architecture fail step by step shows why higher patterns drive risk and push management toward definitive treatment.",
+   "say": "Prostate grading rests on gland architecture, not single cells. Pattern 3 keeps separate glands, pattern 4 fuses them into sieve like sheets, and pattern 5 grows as solid cords. The two commonest patterns are added into Grade Groups 1 through 5. Group 1 suits surveillance while Group 5 signals very high risk disease. Use this ladder to link what you see under the microscope to prognosis.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/sur-prostate-gen1.webp",
+    "alt": "The triptych shows prostate pattern 3 as discrete glands, pattern 4 as fused sieve like glands, and pattern 5 as solid cords.",
+    "caption": "Gleason patterns 3, 4 and 5 showing loss of gland form, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Management of localized prostate cancer encompasses active **surveillance** for low-risk disease, robotic-assisted radical prostatectomy, or external beam radiation with concurrent androgen deprivation therapy. Radical prostatectomy removes the prostate, seminal vesicles, and ampullae of the vasa deferentia, with bilateral pelvic lymphadenectomy for intermediate- and high-risk tumors. For symptomatic BPH refractory to medical alpha-blocker and 5-alpha reductase inhibitor therapy, transurethral resection of the prostate remains the definitive endoscopic benchmark.",
    "say": "Localized prostate cancer is managed with active surveillance, robotic radical prostatectomy, or external beam radiotherapy with androgen deprivation. Refractory BPH is treated definitively with transurethral resection of the prostate.",
    "vis": {
@@ -152,6 +163,51 @@
       "Preserves peripheral zone and outer capsule"
      ]
     }
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Prostate hyperplasia grows in the transition zone and obstructs early. Carcinoma grows in the peripheral zone in about seventy percent and stays silent. PSA above four nanograms per millilitre, or free-to-total ratio under fifteen percent, needs further tests. Gleason 3 plus 3 is Grade Group 1 and may be watched. Gleason 9 or 10 is Grade Group 5. Localised cancer is removed or irradiated. Refractory benign disease is resected transurethrally.",
+   "say": "High-yield for the exam: Prostate hyperplasia grows in the transition zone and obstructs early. Carcinoma grows in the peripheral zone in about seventy percent and stays silent. PSA above four nanograms per millilitre, or free-to-total ratio under fifteen percent, needs further tests. Gleason 3 plus 3 is Grade Group 1 and may be watched. Gleason 9 or 10 is Grade Group 5. Localised cancer is removed or irradiated. Refractory benign disease is resected transurethrally.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "BPH zone",
+      "Transition zone around the urethra"
+     ],
+     [
+      "Cancer zone",
+      "Peripheral zone in about seventy percent"
+     ],
+     [
+      "PSA trigger",
+      "Above four nanograms per millilitre"
+     ],
+     [
+      "Free ratio",
+      "Under fifteen percent is more worrying"
+     ],
+     [
+      "Grade Group 1",
+      "Gleason 3 plus 3, may watch"
+     ],
+     [
+      "Grade Group 5",
+      "Gleason 9 or 10, very high risk"
+     ],
+     [
+      "Local cancer",
+      "Surgery or radiotherapy"
+     ],
+     [
+      "Refractory BPH",
+      "Transurethral resection of adenoma"
+     ]
+    ]
    }
   }
  ],

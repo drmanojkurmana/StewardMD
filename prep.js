@@ -16,6 +16,9 @@
    Flag: smd_prep (default OFF; "1" or ?prep=1 turns it on, "0" off). Pure helpers load under node for tests. */
 (function (G) {
   "use strict";
+  /* Credits sit behind one small "Image attribution and license" line (smd-attrib.js, owner 2026-12-16). */
+  function attribLine(info) { return G.SMD_ATTRIB ? G.SMD_ATTRIB.link(info) : ""; }
+
 
   /* ================= pure ================= */
   var EXAMS = [
@@ -37,7 +40,7 @@
   function examOf(id) { for (var i = 0; i < EXAMS.length; i++) if (EXAMS[i].id === id) return EXAMS[i]; return EXAMS[0]; }
   // mt: mistakes { itemId: [subject, module, tag, ts, preview] }, removed when the item is next answered right.
   // goal: new questions a day for the daily plan. mh: finished mocks, newest last, at most 20 ({ ts, label, marks, max, n }).
-  function emptyStore() { return { v: 1, cards: {}, conf: {}, days: {}, mod: {}, bm: {}, bmx: {}, bmt: {}, bma: {}, rep: {}, exam: "neet-pg", last: null, dl: {}, hid: { ids: {}, ts: 0 }, mt: {}, goal: 30, mh: [], ls: {}, lsp: { r: 1, au: 0 }, pl: null, pt: null, ra: [], ask: null, cel: null, ml: null, ps: {} }; }
+  function emptyStore() { return { v: 1, cards: {}, conf: {}, days: {}, mod: {}, bm: {}, bmx: {}, bmt: {}, bma: {}, rep: {}, exam: "neet-pg", last: null, dl: {}, hid: { ids: {}, ts: 0 }, mt: {}, goal: 30, mh: [], ls: {}, lsp: { r: 1, au: 0 }, pl: null, pt: null, ra: [], ask: null, cel: null, ml: null, ps: {}, dn: {} }; }
   function deckKey(moduleId) { return "p:" + moduleId; }
   /* Universal-search question status (runFind/paintQ): the finished state never keeps the pn-load
      skeleton styling. finished is true only when every subject answered; retry is true when at least
@@ -188,6 +191,9 @@
      items vh: true; markLevels sets d 4 on those at load time (the files are not rewritten). levelOf reads either. */
   function levelOf(it) { return it.vh === true || it.d === 4 ? 4 : it.d === 1 || it.d === 3 ? it.d : 2; }
   function markLevels(items) { (items || []).forEach(function (it) { if (it && it.vh === true) it.d = 4; }); return items; }
+  // A stem that reads a picture the item does not carry ("The radiograph of skull is suggestive of") is flagged, so no
+  // test, practice or Nucleus360 set shows an unanswerable question (owner 2026-11-08). Run after fixes: a fix can add the image.
+  function flagNoImage(items) { (items || []).forEach(function (it) { if (ASSESS && ASSESS.fourOptions) ASSESS.fourOptions(it); if (ASSESS && ASSESS.needsImage && ASSESS.needsImage(it) && !(it.flags && it.flags.indexOf("img-missing") >= 0)) it.flags = (it.flags || []).concat("img-missing"); }); return items; }
   function shuffle(a, rnd) { rnd = rnd || Math.random; for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
   // Custom module: n questions from the given items, optionally one difficulty, spread across modules and,
   // since topic-diverse selection, across concepts too: each module pool is concept-ordered first, then round-robin
@@ -411,17 +417,53 @@
   }
   // Best module for a typed topic ("brachial plexus", "lymphoma"): word overlap with module, section and subject
   // names; ties go to the earlier module. null when nothing matches.
+  /* A typed topic to its module. American and British spellings read the same ("leukemia" = "leukaemia"), short forms are
+     spelled out, and a shared general word ("acute", "medical") is never enough on its own: "medical oncology" opened
+     Forensic Medicine and "acute leukemia" opened Acute inflammation (owner 2026-12-19). A clinical subject wins a near
+     tie over a basic one unless the subject is named. Naming a whole subject gives { subject, module: null }. */
+  var FM_SHORT = { mi: "acute coronary syndromes", "myocardial infarction": "acute coronary syndromes", "heart attack": "acute coronary syndromes", "renal failure": "kidney injury disease", "kidney failure": "kidney injury disease", anemia: "anemia microcytic", tb: "tuberculosis", dka: "diabetic ketoacidosis dka", ckd: "chronic kidney disease", aki: "acute kidney injury", copd: "chronic obstructive pulmonary disease", acs: "acute coronary syndromes",
+    sle: "lupus", uti: "urinary tract infection", dvt: "venous thromboembolism", pe: "pulmonary embolism", dm: "diabetes", htn: "systemic hypertension", pph: "postpartum haemorrhage", aml: "acute myeloid leukaemia", cll: "chronic lymphocytic leukaemia",
+    cml: "chronic myeloid leukaemia", ra: "rheumatoid arthritis", ca: "cancer", obg: "obstetrics gynaecology", ent: "ent", ortho: "orthopaedics", pharma: "pharmacology", gynae: "gynaecology", peds: "paediatrics",
+    hypertension: "systemic hypertension", "rheumatic fever": "valvular rheumatic heart", "rheumatic heart disease": "valvular rheumatic heart", appendicitis: "appendix", preeclampsia: "hypertensive pregnancy", "pre eclampsia": "hypertensive pregnancy", eclampsia: "hypertensive pregnancy",
+    hypokalemia: "potassium", hyperkalemia: "potassium", hyponatremia: "sodium", hypernatremia: "sodium", hypocalcemia: "calcium", hypercalcemia: "calcium" };
+  var FM_WEAK = /^(?:acut|chroni|diseas|disorder|syndrom|manageme|treatmen|medic|clinic|drug|approac|patien|diagnos|basic|advance|disease|general|and|the|with|for|from|examinat|spectru|finding|question|feature|sign|overview|review|types?)/
+  var FM_BASIC = /^(?:anatomy|physiology|biochemistry|pathology|pharmacology|microbiology|community-medicine|forensic-medicine)$/;
+  function fmNorm(t) { return String(t || "").toLowerCase().replace(/ae|\u00e6/g, "e").replace(/oe|\u0153/g, "e").replace(/tumour/g, "tumor").replace(/[^a-z0-9]+/g, " ").trim(); }
+  function fmWords(q) {
+    var seen = {}, out = [];
+    fmNorm(Object.prototype.hasOwnProperty.call(FM_SHORT, fmNorm(q)) ? FM_SHORT[fmNorm(q)] : q).split(" ").map(function (w) { return Object.prototype.hasOwnProperty.call(FM_SHORT, w) ? fmNorm(FM_SHORT[w]) : w; }).join(" ").split(" ").forEach(function (w) {
+      if (w.length > 4) w = w.replace(/(?:ies|es|s|y|a|ic)$/, "");
+      if (w.length >= 3 && !seen[w]) { seen[w] = 1; out.push(w); }
+    });
+    return out;
+  }
   function findModule(subjects, query) {
-    var q = String(query || "").toLowerCase().match(/[a-z0-9]+/g) || [], best = null, bestS = 0;
+    var q = fmWords(query), qn = fmNorm(query), strong = q.filter(function (w) { return !FM_WEAK.test(w); }), best = null, bestS = 0, whole = null, df = {}, rows = [];
     if (!q.length) return null;
     subjects.forEach(function (sb) {
-      sb.sections.forEach(function (sec) {
-        sec.modules.forEach(function (m) {
-          var mt = (m.name.en || "").toLowerCase(), ct = (sec.name.en + " " + sb.name.en).toLowerCase(), sc = 0;
-          q.forEach(function (w) { if (w.length < 3) return; if (new RegExp("\\b" + w).test(mt)) sc += 3; else if (new RegExp("\\b" + w).test(ct)) sc += 1; });
-          if (sc > bestS) { bestS = sc; best = { subject: sb.id, module: m.id }; }
-        });
+      var sn = fmNorm(sb.name.en);
+      if (!whole && (sn === qn || sn === qn + " ss" || sn === fmNorm(FM_SHORT[qn]))) whole = { subject: sb.id, module: null };
+      sb.sections.forEach(function (sec) { sec.modules.forEach(function (m) { rows.push({ s: sb.id, m: m.id, t: " " + fmNorm(m.name.en), c: " " + fmNorm(sec.name.en) + " " + sn, sn: " " + sn }); }); });
+    });
+    // A section named outright ("cardiology"): its subject, before a superspeciality of the same name in another branch.
+    if (!whole) subjects.some(function (sb) { return sb.sections.some(function (sec) { if (fmNorm(sec.name.en) === qn) { whole = { subject: sb.id, module: null, sec: true }; return true; } return false; }); });
+    if (whole) return whole;
+    if (!strong.length) return null;
+    strong.forEach(function (w) { df[w] = rows.filter(function (r) { return r.t.indexOf(" " + w) >= 0; }).length; });
+    // The rarest strong word carries the topic: a module without it in the title or section is not this topic.
+    var known = strong.filter(function (w) { return df[w]; }), key = known.sort(function (a, b) { return df[a] - df[b]; })[0];
+    rows.forEach(function (r) {
+      var sc = 0, hit = 0, named = false;
+      q.forEach(function (w) {
+        var weak = FM_WEAK.test(w);
+        if (r.t.indexOf(" " + w) >= 0) { sc += weak ? 1 : 3; if (!weak) hit++; } else if (r.c.indexOf(" " + w) >= 0) { sc += weak ? 0.3 : 1; if (!weak) hit++; }
+        if (!weak && r.sn.indexOf(" " + w) >= 0) named = true;
       });
+      if (!hit || hit < strong.length / 2 || (key && r.t.indexOf(" " + key) < 0 && r.c.indexOf(" " + key) < 0)) return;
+      if (r.t.indexOf(" " + q[0]) === 0) sc += 1;               // the title opens with the topic
+      sc += 1 / r.t.split(" ").length;                           // and says little else
+      if (FM_BASIC.test(r.s) && !named) sc -= 1.5;
+      if (sc > bestS) { bestS = sc; best = Object.defineProperties({ subject: r.s, module: r.m }, { hits: { value: hit }, missing: { value: strong.length - known.length } }); }
     });
     return best;
   }
@@ -513,6 +555,20 @@
     return r;
   }
   function reviewDefault(sp) { return sp.wrong.length ? "wrong" : "all"; }
+  /* doneRun(r) -> true when a finished set counts as done for its tick: a test (exam mode) once submitted; a practice set
+     once every question still in it was answered or ran out of time. Withdrawn placeholders (_gone) are left out. */
+  function doneRun(r) {
+    if (!r || !r.items || !r.items.length) return false;
+    if (r.mode === "exam") return true;
+    for (var i = 0; i < r.items.length; i++) if (!(r.items[i] && r.items[i]._gone) && !(r.ans[i] >= 0) && !(r.qc && r.qc.out && r.qc.out[i])) return false;
+    return true;
+  }
+  // When a set was last done (ms), or 0. Read by the lists that draw a done tick.
+  function doneAt(key) { var s = load(); return (s.dn && key && s.dn[key]) || 0; }
+  // The done tick drawn at the end of a row (before its chevron): a filled check, read as "Done".
+  // A lesson counts as read once its last step was reached (store.ls[key].done, prep-lessons.js).
+  function lessonRead(key) { var s = load(); return !!(s.ls && key && s.ls[key] && s.ls[key].done); }
+  function doneTick(on) { return on ? '<span class="pn-donetk" role="img" aria-label="Done">' + ico("check") + "</span>" : ""; }
   /* Saved practice sets (owner 2026-10-09): every set made in the practice setup sheet or as a custom module is kept
      7 days from creation, as item ids and answers only (never item bodies), in the synced store map s.ps (prep-sync
      MAPS). Entry: { t title, k kind, md mode, c created, x expires, f finished, m ["subject|module"], q [[module index,
@@ -529,6 +585,8 @@
       if (out && out[i]) o.push(q.length);
       var x = ans && ans[i] != null ? ans[i] : -1;
       if (x >= 0 && x === it.a) ok++;
+      // Answers are kept in stored order (unmapped from the shown order); openSet shuffles afresh and maps back.
+      if (x >= 0 && it._shuf) x = it._shuf[x] != null ? it._shuf[x] : x;
       q.push([mi[k], String(it.id)]); a.push(x);
     });
     if (!q.length) return null;
@@ -567,6 +625,9 @@
      become tags. Old MedMCQA explanations use "*" as an inline bullet ("*Corkscrew ... *Represents ..."): legacyExp
      turns two or more of those into list lines and drops a lone leading one. */
   function escH(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  /* Strip per-user bank watermark zero-width marks (server embeds them in explanations). Use for TTS,
+   * search/figure matching and any compare; leave them in the HTML render so copy-paste still carries the mark. */
+  function stripWmMarks(s) { return String(s == null ? "" : s).replace(/[\u200b\u200c\u200d\u2060\ufeff]/g, ""); }
   function inlineMd(s) { return escH(s).replace(/\*\*(?=\S)([^*]*?\S)\*\*/g, "<b>$1</b>").replace(/\*/g, ""); }
   function cellsOf(l) { return l.trim().replace(/^\|/, "").replace(/\|\s*$/, "").split("|").map(function (c) { return c.trim(); }); }
   var TBL_SEP = /^\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/;
@@ -728,8 +789,61 @@
   var BM_PAGE = 50, BM_FILES = 12, BM_FRESH_MS = 7 * 864e5;
   var BM_TAGS = [["hy", "High Yield", 168], ["dif", "Difficult", 212], ["rm", "Repeated Mistake", 16], ["mr", "Must Revise", 4]];
   var BM_NOTE_MAX = 500;
-  var PURE = { dayHash: dayHash, selfShare: selfShare, buildSearch: buildSearch, searchFile: searchFile, pickLine: pickLine, setSubject: setSubject, mileSnap: mileSnap, milestone: milestone, noteCele: noteCele, levelN: levelN, xpOfStore: xpOfStore, streakMile: streakMile, EXAMS: EXAMS, examOf: examOf, emptyStore: emptyStore, deckKey: deckKey, usable: usable, qualBlocked: qualBlocked, isOutdated: isOutdated, poolFor: poolFor, progressByModule: progressByModule, findQStatus: findQStatus,
-    statusOf: statusOf, stars: stars, countFor: countFor, ovFor: ovFor, normStem: normStem, unionItems: unionItems, xgroupsFor: xgroupsFor, xgroupById: xgroupById, xlistRow: xlistRow, solveNext: solveNext, filterModules: filterModules, customDraw: customDraw, oldOverlays: oldOverlays, levelOf: levelOf, markLevels: markLevels, shuffle: shuffle, fmtTime: fmtTime, qcNew: qcNew, qcPause: qcPause, qcShow: qcShow, qcLeft: qcLeft, qcTick: qcTick, qcNext: qcNext, qcStep: qcStep, qcLevel: qcLevel, qcAfter: qcAfter, qcStats: qcStats, QC_GAP: QC_GAP, reviewSplit: reviewSplit, reviewDefault: reviewDefault, psPack: psPack, psPurge: psPurge, psCap: psCap, psList: psList, psDaysLeft: psDaysLeft, psUnpack: psUnpack, PS_DAYS: PS_DAYS, PS_MAX: PS_MAX,
+  function resultVerdict(pct) {
+    var p = Number(pct) || 0;
+    if (p >= 100) return "Perfect set";
+    if (p >= 80) return "Strong set";
+    if (p >= 50) return "Getting there";
+    return "Worth a second pass";
+  }
+  function xpBand(xp) {
+    var x = Math.max(0, Number(xp) || 0), n = levelN(x), lo = 50 * n * (n - 1), hi = 50 * (n + 1) * n;
+    return { lv: n, rank: rankOf(n), xp: x, lo: lo, hi: hi, p: hi > lo ? Math.max(0, Math.min(1, (x - lo) / (hi - lo))) : 0 };
+  }
+  function resultReward(xp0, xp1, streak) {
+    var hasXp = xp0 != null && xp1 != null && !isNaN(xp0) && !isNaN(xp1);
+    var earned = hasXp ? Math.max(0, Math.round(Number(xp1) - Number(xp0))) : 0;
+    var b0 = hasXp ? xpBand(xp0) : null, b1 = hasXp ? xpBand(xp1) : null;
+    var sk = streak > 0 ? Math.floor(streak) : 0;
+    if (!hasXp && !sk) return null;
+    return { hasXp: hasXp, earned: earned, b0: b0, b1: b1, leveledUp: !!(b0 && b1 && b1.lv > b0.lv), streak: sk };
+  }
+  function ringTiming(n) {
+    var count = Math.max(0, Math.floor(Number(n) || 0));
+    if (!count) return { n: 0, stepMs: 0, segMs: 0, ringMs: 0 };
+    if (count === 1) return { n: 1, stepMs: 0, segMs: 260, ringMs: 260 };
+    var segMs = 160, span = Math.min(70 * (count - 1), 1040);
+    return { n: count, stepMs: span / (count - 1), segMs: segMs, ringMs: Math.round(span + segMs) };
+  }
+  function ringLayout(items, ans) {
+    var list = items || [], n = list.length, t = ringTiming(n);
+    var cx = 90, cy = 90, r = 74, C = 2 * Math.PI * r;
+    var strokeW = n <= 30 ? 10 : n <= 80 ? 9 : 8;
+    var cap = n <= 30 ? "round" : "butt";
+    var segments = [];
+    if (n === 1) {
+      var st0 = !ans || ans[0] < 0 ? "skip" : ans[0] === list[0].a ? "ok" : "no";
+      segments.push({ i: 0, st: st0, d: "M 90 16 A 74 74 0 1 1 89.9 16" });
+    } else if (n >= 2) {
+      var slotAngle = 360 / n, slotLen = C / n, visGap = Math.min(6, slotLen * 0.30);
+      var arcLen = cap === "round" ? Math.max(1.5, slotLen - visGap - strokeW) : Math.max(1.2, slotLen - visGap);
+      var trimDeg = ((slotLen - arcLen) / 2) / C * 360;
+      for (var i = 0; i < n; i++) {
+        var a0 = -90 + i * slotAngle + trimDeg, a1 = -90 + (i + 1) * slotAngle - trimDeg;
+        if (a1 <= a0) { a0 = -90 + i * slotAngle + slotAngle * 0.15; a1 = -90 + (i + 1) * slotAngle - slotAngle * 0.15; }
+        var r0 = a0 * Math.PI / 180, r1 = a1 * Math.PI / 180;
+        var x0 = +(cx + r * Math.cos(r0)).toFixed(2), y0 = +(cy + r * Math.sin(r0)).toFixed(2);
+        var x1 = +(cx + r * Math.cos(r1)).toFixed(2), y1 = +(cy + r * Math.sin(r1)).toFixed(2);
+        var large = (a1 - a0) > 180 ? 1 : 0;
+        var a = ans ? ans[i] : -1;
+        var st1 = a < 0 ? "skip" : a === list[i].a ? "ok" : "no";
+        segments.push({ i: i, st: st1, d: "M " + x0 + " " + y0 + " A " + r + " " + r + " 0 " + large + " 1 " + x1 + " " + y1 });
+      }
+    }
+    return { n: n, cap: cap, strokeW: strokeW, segments: segments, stepMs: t.stepMs, segMs: t.segMs, ringMs: t.ringMs };
+  }
+  var PURE = { dayHash: dayHash, selfShare: selfShare, resultVerdict: resultVerdict, xpBand: xpBand, resultReward: resultReward, ringTiming: ringTiming, ringLayout: ringLayout, buildSearch: buildSearch, searchFile: searchFile, pickLine: pickLine, setSubject: setSubject, mileSnap: mileSnap, milestone: milestone, noteCele: noteCele, levelN: levelN, xpOfStore: xpOfStore, streakMile: streakMile, EXAMS: EXAMS, examOf: examOf, emptyStore: emptyStore, deckKey: deckKey, usable: usable, qualBlocked: qualBlocked, isOutdated: isOutdated, poolFor: poolFor, progressByModule: progressByModule, findQStatus: findQStatus,
+    statusOf: statusOf, stars: stars, countFor: countFor, ovFor: ovFor, normStem: normStem, unionItems: unionItems, xgroupsFor: xgroupsFor, xgroupById: xgroupById, xlistRow: xlistRow, solveNext: solveNext, filterModules: filterModules, customDraw: customDraw, oldOverlays: oldOverlays, levelOf: levelOf, markLevels: markLevels, shuffle: shuffle, fmtTime: fmtTime, qcNew: qcNew, qcPause: qcPause, qcShow: qcShow, qcLeft: qcLeft, qcTick: qcTick, qcNext: qcNext, qcStep: qcStep, qcLevel: qcLevel, qcAfter: qcAfter, qcStats: qcStats, QC_GAP: QC_GAP, reviewSplit: reviewSplit, reviewDefault: reviewDefault, doneRun: doneRun, psPack: psPack, psPurge: psPurge, psCap: psCap, psList: psList, psDaysLeft: psDaysLeft, psUnpack: psUnpack, PS_DAYS: PS_DAYS, PS_MAX: PS_MAX,
     targetDifficulty: targetDifficulty, adaptiveNew: adaptiveNew, conceptKeyOf: conceptKeyOf, conceptKeys: conceptKeys, diversePick: diversePick, diverseOrder: diverseOrder,
     weakModules: weakModules, planToday: planToday, MISTAKE_TAGS: MISTAKE_TAGS, mistakeCounts: mistakeCounts,
     MOCKS: MOCKS, mockOf: mockOf, mockModules: mockModules, scoreMock: scoreMock, findModule: findModule,
@@ -744,7 +858,7 @@
 
   /* ================= browser ================= */
   var D = G.document, C = G.SPECIALTY_CORE;
-  var STATIC = G.SMD_PREP_BASE || "/prep/", API = G.SMD_PREP_BANK_API || "/api/prep/bank/", FLAG_API = G.SMD_PREP_FLAG_API || "/api/prep/flag", VER = G.SMD_PREP_BANK_VER || "v5", PYQ_VER = G.SMD_PREP_PYQ_VER || "v5";
+  var STATIC = G.SMD_PREP_BASE || "/prep/", API = G.SMD_PREP_BANK_API || "/api/prep/bank/", FLAG_API = G.SMD_PREP_FLAG_API || "/api/prep/flag", AX_API = G.SMD_PREP_AX_API || "/api/prep/explain", VER = G.SMD_PREP_BANK_VER || "v5", PYQ_VER = G.SMD_PREP_PYQ_VER || "v5";
   var HID_TTL = 6 * 3600e3;
   var KEY = "smd_prep_v1", SESSION = 20;
   var st = { open: false, stack: [], tax: null, ix: {}, mem: {}, store: null, run: null, timer: 0, prevOverflow: "", prevFocus: null, sub: null, filter: "all" };
@@ -786,9 +900,16 @@
     if (!s.ps || typeof s.ps !== "object") s.ps = {};
     // Saved practice sets expire 7 days after they were made: gone on the first load after that.
     if (psPurge(s.ps, Date.now()).length) { st.store = s; save(); }
+    // The study streak is shared with CliniX (clinix-bridge.js): specialty-core.js streak() also counts store.xdays, the
+    // CliniX study days. A getter, not a field: never saved, never synced, and absent (prep-only streak) without the bridge.
+    try { if (G.SMD_CX_BRIDGE && G.SMD_CX_BRIDGE.xdays && !Object.getOwnPropertyDescriptor(s, "xdays")) Object.defineProperty(s, "xdays", { get: function () { return G.SMD_CX_BRIDGE.xdays(); }, enumerable: false, configurable: true }); } catch (e) {}
     return (st.store = s);
   }
-  function save() { try { G.localStorage.setItem(KEY, JSON.stringify(st.store)); } catch (e) { toast("Progress could not be saved: the device storage is full."); } }
+  function save() {
+    try { G.localStorage.setItem(KEY, JSON.stringify(st.store)); } catch (e) { toast("Progress could not be saved: the device storage is full."); }
+    // CliniX shows the same streak: it reads PrepNucleus's study days from this mirror (clinix-bridge.js).
+    try { if (G.SMD_STUDY && G.SMD_STUDY.prepSaved) G.SMD_STUDY.prepSaved(st.store); } catch (e) {}
+  }
 
   /* ---------- data ---------- */
   function isBankUrl(u) {
@@ -800,6 +921,9 @@
   function getJSON(url) {
     if (G.PREP_BANK_CLIENT && G.PREP_BANK_CLIENT.fetchBankJSON && isBankUrl(url)) {
       return G.PREP_BANK_CLIENT.fetchBankJSON(url);
+    }
+    if (G.SMD_CONTENT && G.SMD_CONTENT.fetchJSON) {
+      return G.SMD_CONTENT.fetchJSON(url, { cache: "no-cache" });
     }
     return G.fetch(url, { cache: "no-cache" }).then(function (r) { if (!r.ok) { var e = new Error("HTTP " + r.status); e.status = r.status; throw e; } return r.json(); });
   }
@@ -821,7 +945,7 @@
         for (var sKey in st_maikCounts) { ovc[sKey] = st_maikCounts[sKey]; }
       }
       (ix.topics || []).forEach(function (t) { var n = ovFor(ovc, sets, sid, t.id); if (n) t.ov = n; });
-      return (st.ix[sid] = ix);
+      return addedModules(sid, ix).then(function () { return (st.ix[sid] = ix); });
     }, function () { return (st.ix[sid] = { id: sid, topics: [], counts: { total: 0 } }); });
   }
   /* Crosslist groups (prep/taxonomy/crosslist.json): fetched once a session like the taxonomy and kept in
@@ -861,6 +985,18 @@
     });
   }
   // A subject's index, with its cross-listed rows: the same counts the subject screen, the hub and search draw.
+  /* Modules the owner created while publishing (Author > Publish > new module): no bank file, no index row, no taxonomy entry.
+     /api/prep/fix?ix=1 lists them as nm { subject: [{ id, title, n }] }; each becomes a topic row in group "added" with its
+     published questions as the count. A slow or failed ask adds nothing (the next session tries again). */
+  function addedModules(sid, ix) {
+    return raceTo(fixIndex().then(function () { return ((load().fxix || {}).nm || {})[sid] || []; }), 2000, []).then(function (list) {
+      (list || []).forEach(function (m) {
+        if (!m || !m.id || !m.n || (ix.topics || []).some(function (t) { return t.id === m.id; })) return;
+        (ix.topics = ix.topics || []).push({ id: m.id, title: { en: String(m.title || m.id) }, group: "added", count: m.n, all: m.n, d1: 0, d2: m.n, d3: 0, usmle: 0, size: "m", added: 1 });
+      });
+      return ix;
+    }, function () { return ix; });
+  }
   function loadIndex(sid) {
     if (st.ix[sid] && st.ix[sid]._xl) return Promise.resolve(st.ix[sid]);
     if (st.ixP && st.ixP[sid]) return st.ixP[sid];
@@ -987,7 +1123,7 @@
      { topic, set, v, items }, immutable once uploaded. A file is cached for good under its path, so a changed release
      goes to a new folder (medcov4, radnotes3 and radmax7 now, de-identified figures 2026-10-10; the earlier folders' copies are removed) and the folder named here moves with it.
      Only subjects listed here are asked for; a module without a file (404) or offline without a copy adds nothing. */
-  var OVERLAYS = G.SMD_PREP_OVERLAYS || { anatomy: ["maikpearl1", "maikbook1", "maiknuc2"], radiology: ["radnotes3", "radmax7", "maiktopic1", "maikir", "maikir2", "maiknuc2"], medicine: ["medcov4", "maik1", "maiktopic1", "ck2", "gap1013a", "gap1013b", "gap1013c", "gap1013e", "maiknuc2"], anaesthesia: ["gap1013a", "gap1013c", "maiknuc2"], pathology: ["maik1", "maiktopic1", "maikbook2"], pharmacology: ["maik1", "maiktopic1", "gap1013d", "gap1013e"], "ss-pulmonology": ["medcov4", "maik29", "maikfill4", "maikfill7", "maikss415", "maikss416", "maikss417", "maikss418", "maikss419", "maikss420", "maikss421", "maikss422", "maikss423", "maikss424", "maikss425", "maikss426", "maikss427", "maiknuc5"], "ss-cardiology": ["maik29", "maikfill1", "maikss347", "maikss348", "maikss349", "maikss350", "maikss351", "maikss352", "maikss353", "maiknuc3"], "ss-critical-care": ["maik29", "maikfill2", "maikss354", "maikss355", "maikss356", "maikss357", "maikss358", "maikss359", "maikss360", "maikss361", "maikss362", "maiknuc2", "maiknuc5"], "ss-endocrinology": ["maik29", "maik30", "maikfill4", "maikfill8", "maikfill9", "maikss302", "maikss303", "maikss304", "maikss305", "maikss306", "maikss307", "maikss308", "maikss309", "maikss310", "maikss311", "maikss312", "maikss313", "maikss314", "maikss315", "maikss316", "maikss317", "maikss318", "maikss363", "maikss364", "maiknuc2", "maiknuc4"], "ss-nephrology": ["maik29", "maikfill2", "maikss281", "maiknuc4"], "adult-health-medicine": ["maik20", "maikfill2", "maiknuc6", "maiknuc7"], "adult-health-surgery": ["maik20", "maik21", "maikfill4", "maikfill8", "maikfill9", "maiknuc7"], "child-health": ["maik21", "maik22", "maik28", "maik29", "maikfill6", "maiknuc7"], "womens-health": ["maik21", "maikfill3", "maikfill7", "maiknuc7"], "mental-health": ["maik22", "maik28", "maikfill5", "maiknuc7"], "population-health-and-ethics": ["maik22", "maikfill5", "maiknuc7"], "mcc-acute-care": ["maik23", "maik27", "maikfill3", "maikfill8", "maikfill9", "maiknuc6", "maiknuc7", "maiknuc8"], "mcc-chronic-care": ["maik23", "maik24", "maik27", "maikfill1", "maikfill7", "maiknuc13"], "mcc-health-promotion": ["maik24", "maik25", "maik27", "maikfill4", "maikfill7", "maiknuc8"], "mcc-professional-behaviours": ["maik25", "maik27", "maikfill1", "maikfill7", "maiknuc8"], "community-medicine": ["maiktopic1", "ck2", "gap1013e", "maiknuc1", "maiknuc2"], paediatrics: ["maiktopic1", "ck2", "gap1013c", "gap1013e", "maiknuc2"], surgery: ["maiktopic1", "ck2", "gap1013c", "maikbook1", "maiknuc2"], "ss-biostatistics": ["maiktopic1", "maikss433", "maikss434", "maikss435", "maikss436", "maikss437", "maikss438", "maiknuc5"], "ss-surgical-oncology": ["maikss4", "maikss88", "maikss211", "maikss212", "maikss213", "maikss214", "maikss215", "maikss216", "maikss217", "maiknuc10"], "ss-neurosurgery": ["maikss3", "maikss272", "maiknuc10"], "ss-urology": ["maikss2", "maikss273", "maikss274", "maiknuc10"], "ss-general-surgery": ["maikss1", "maiknuc10"], "ss-paediatric-surgery": ["maikss6", "maikss34", "maikss85", "maikss86", "maikss254", "maikss255", "maikss256", "maikss257", "maikss258"], "ss-plastic-surgery": ["maikss7", "maikss33", "maikss83", "maikss84", "maikss259", "maikss260", "maikss261", "maikss262", "maikss263", "maiknuc10"], "ss-vascular-surgery": ["maikss8", "maikss32", "maikss81", "maikss82", "maikss246", "maikss247", "maikss248", "maikss249", "maikss250", "maikss275", "maikss276", "maikss278", "maiknuc10"], "ss-neonatology": ["maikss9", "maikss49", "maikss50", "maikss96", "maikss390", "maikss391", "maikss392", "maikss442"], "ss-paediatric-cardiology": ["maikss10", "maikss37", "maikss38", "maikss90", "maikss399", "maikss400"], "ss-paediatric-neurology": ["maikss11", "maikss39", "maikss40", "maikss91", "maikss409", "maikss410", "maikss445", "maiknuc10"], "ss-paediatric-nephrology": ["maikss12", "maikss41", "maikss42", "maikss92", "maikss407", "maikss408", "maiknuc10"], "ss-paediatric-gastroenterology": ["maikss13", "maikss43", "maikss44", "maikss93", "maikss403", "maikss404", "maiknuc10"], "ss-paediatric-hepatology": ["maikss14", "maikss45", "maikss46", "maikss94", "maikss405", "maikss406", "maikss444", "maiknuc10"], "ss-paediatric-oncology": ["maikss15", "maikss47", "maikss48", "maikss95", "maikss411", "maikss412", "maikss446", "maikss447", "maiknuc10"], "ss-paediatric-critical-care": ["maikss16", "maikss35", "maikss36", "maikss89", "maikss401", "maikss402", "maikss443", "maiknuc10", "maiknuc11"], "ss-gynaecological-oncology": ["maikss17", "maikss69", "maikss77", "maikss367", "maikss368", "maikss439"], "ss-reproductive-medicine": ["maikss18", "maikss70", "maikss78", "maikss428", "maikss429", "maikss449", "maiknuc11"], "ss-hand-surgery": ["maikss19", "maikss71", "maikss79", "maikss264", "maikss265", "maikss266", "maikss267", "maikss268", "maikss269", "maikss270", "maikss271", "maiknuc11"], "ss-paediatric-orthopaedics": ["maikss20", "maikss72", "maikss80", "maikss413", "maikss414", "maikss448", "maiknuc11"], "ss-cardiac-anaesthesia": ["maikss21", "maikss65", "maikss73", "maikss300", "maikss301", "maikss346", "maiknuc11"], "ss-neuroanaesthesia": ["maikss22", "maikss66", "maikss74", "maikss393", "maikss394", "maiknuc11"], "ss-transplant-anaesthesia": ["maikss23", "maikss67", "maikss75", "maikss342", "maikss343", "maikss430", "maikss431", "maiknuc11"], "ss-paediatric-anaesthesia": ["maikss24", "maikss68", "maikss76", "maikss97", "maikss340", "maikss341", "maikss397", "maikss398", "maiknuc11"], "ss-head-neck-surgery": ["maikss25", "maikss63", "maikss64", "maikss100", "maikss376", "maikss377", "maikss440", "maiknuc11"], "ss-onco-pathology": ["maikss26", "maikss61", "maikss62", "maikss99", "maikss395", "maikss396", "maiknuc11"], "ss-virology": ["maikss27", "maikss59", "maikss60", "maikss98", "maikss344", "maikss345", "maikss432", "maiknuc11"], "ss-clinical-pharmacology": ["maikss28", "maikss51", "maikss52", "maikss101", "maikss105", "maikss106", "maikss107", "maiknuc11"], "ss-geriatric-mental-health": ["maikss29", "maikss53", "maikss54", "maikss102", "maikss108", "maikss109", "maikss110", "maiknuc11"], "ss-child-adolescent-psychiatry": ["maikss30", "maikss55", "maikss56", "maikss103", "maikss111", "maikss112", "maikss277"], "ss-ctvs": ["maikss5", "maikss31", "maikss57", "maikss58", "maikss87", "maikss104", "maikss251", "maikss252", "maikss253", "maiknuc10"], ophthalmology: ["maiktopic1", "maiknuc2"], biochemistry: ["maiktopic1", "maikbook1"], "ss-infectious-diseases": ["maiktopic1", "maik26", "maikfill0", "maikfill2", "maikss280", "maiknuc4", "maiknuc5"], "ss-medical-oncology": ["maik26", "maikfill6", "maiknuc4", "maiknuc5", "iniss1"], "ss-rheumatology-immunology": ["maik26", "maikfill6", "maikss279", "maiknuc4", "maiknuc5"], microbiology: ["maiktopic1"], "obstetrics-gynaecology": ["maiktopic1", "ck2", "gap1013b", "gap1013c", "maikbook2", "maiknuc2"], psychiatry: ["ck2", "gap1013f", "maiknuc2"], dermatology: ["gap1013f", "maikbook2", "maiknuc2"], physiology: ["maiktopic1", "maikbook1", "maiknuc2"], "mrcp-basic-science": ["maik18", "maik19", "maiknuc10"], "mrcp-cardiology": ["maik18", "maik19", "maikimg10", "maiknuc8"], "mrcp-dermatology": ["maik18", "maik19", "maikimg10", "maiknuc10"], "mrcp-endocrinology": ["maik18", "maik19", "maikimg10", "maiknuc9"], "mrcp-gastroenterology": ["maik18", "maik19", "maikimg10", "maiknuc8", "maiknuc9"], "mrcp-geriatrics": ["maik18", "maik19", "maiknuc2", "maiknuc7", "maiknuc10"], "mrcp-haematology-oncology": ["maik18", "maik19", "maikimg10", "maiknuc10"], "mrcp-infectious-diseases": ["maik18", "maik19", "maiknuc5", "maiknuc10"], "mrcp-nephrology": ["maik18", "maik19", "maikimg10", "maiknuc9"], "mrcp-neurology": ["maik18", "maik19", "maikimg10", "maikfill6", "maiknuc8", "maiknuc9"], "mrcp-ophthalmology": ["maik18", "maik19", "maiknuc10"], "mrcp-pharmacology": ["maik18", "maik19", "gap1013d", "gap1013e", "maiknuc6", "maiknuc10"], "mrcp-psychiatry": ["maik18", "maik19", "maiknuc10"], "mrcp-respiratory": ["maik18", "maik19", "maikimg10", "maiknuc8"], "mrcp-rheumatology": ["maik18", "maik19", "maikimg10", "gap1013f", "maiknuc5", "maiknuc8", "maiknuc9", "maiknuc10"], "mrcp-statistics": ["maik18", "maik19", "maiknuc10"], "plab-biochemistry": ["maikfill1", "maiknuc13"], "plab-dermatology": ["maikfill1", "maikfill7", "gap1013f", "maiknuc13"], "mrcs-radiology": ["maikfill2", "maiknuc6"], "plab-physiology": ["maikfill3", "maikfill8", "maiknuc6"], "plab-psychiatry": ["maikfill4", "maikfill8", "maikfill9", "gap1013f", "maiknuc6"], "ss-general-medicine": ["maikfill5", "maiknuc2", "maiknuc3"], "mrcs-anaesthesia": ["maikfill6", "maiknuc6"], "mrcs-medicine": ["maikfill6", "maiknuc6"], "mrcs-pharmacology": ["maikfill6", "maiknuc6"], "plab-pharmacology": ["maikfill6", "maiknuc6"], "plab-radiology": ["maikfill6", "maiknuc6"], "ss-neurology": ["maikfill6", "maikss282", "maikss283", "maiknuc3", "maiknuc4", "maiknuc12"], "ss-gastroenterology": ["maikss319", "maikss320", "maikss321", "maikss322", "maikss323", "maikss324", "maikss325", "maikss326", "maikss327", "maikss328", "maikss329", "maikss365", "maikss366", "maiknuc2", "maiknuc4"], "ss-haematology": ["maikss330", "maikss331", "maikss332", "maikss333", "maikss334", "maikss335", "maikss336", "maikss337", "maikss338", "maikss339", "maikss369", "maikss370", "maikss371", "maikss372", "maikss373", "maikss374", "maikss375", "maiknuc4"], "ss-hepatology": ["maikss378", "maikss379", "maikss380", "maikss381", "maikss382", "maikss383", "maikss384", "maikss385", "maikss386", "maikss387", "maikss388", "maikss389", "maikss441", "maiknuc4"], "anatomy": ["maiknuc1"], "biochemistry": ["maiknuc1"], "forensic-medicine": ["maiknuc1"], "medicine": ["maiknuc1"], "microbiology": ["maiknuc1"], "paediatrics": ["maiknuc1"], "pathology": ["maiknuc1"], "pharmacology": ["maiknuc1"], "physiology": ["maiknuc1"], "ent": ["maiknuc2"], "orthopaedics": ["maiknuc2"], "mrcs-anatomy": ["maiknuc6"], "mrcs-orthopaedics": ["maiknuc6"], "mrcs-surgery": ["maiknuc6"], "plab-anaesthesia": ["maiknuc6"], "plab-anatomy": ["maiknuc6"], "plab-community-medicine": ["maiknuc6"], "plab-medicine": ["maiknuc6"], "plab-microbiology": ["maiknuc6"], "plab-ophthalmology": ["maiknuc6"], "plab-pathology": ["maiknuc6"], "plab-surgery": ["maiknuc6"], "ss-radiology": ["maiknuc14"]};
+  var OVERLAYS = G.SMD_PREP_OVERLAYS || { anatomy: ["maikpearl1", "maikbook1", "maiknuc2", "maiknuc1"], radiology: ["radnotes3", "radmax7", "maiktopic1", "maikir", "maikir2", "maiknuc2"], medicine: ["medcov4", "maik1", "maiktopic1", "ck2", "gap1013a", "gap1013b", "gap1013c", "gap1013e", "maiknuc2", "maiknuc1"], anaesthesia: ["gap1013a", "gap1013c", "maiknuc2"], pathology: ["maik1", "maiktopic1", "maikbook2", "maiknuc1"], pharmacology: ["maik1", "maiktopic1", "gap1013d", "gap1013e", "maiknuc1"], "ss-pulmonology": ["medcov4", "maik29", "maikfill4", "maikfill7", "maikss415", "maikss416", "maikss417", "maikss418", "maikss419", "maikss420", "maikss421", "maikss422", "maikss423", "maikss424", "maikss425", "maikss426", "maikss427", "maiknuc5"], "ss-cardiology": ["maik29", "maikfill1", "maikss347", "maikss348", "maikss349", "maikss350", "maikss351", "maikss352", "maikss353", "maiknuc3"], "ss-critical-care": ["maik29", "maikfill2", "maikss354", "maikss355", "maikss356", "maikss357", "maikss358", "maikss359", "maikss360", "maikss361", "maikss362", "maiknuc2", "maiknuc5"], "ss-endocrinology": ["maik29", "maik30", "maikfill4", "maikfill8", "maikfill9", "maikss302", "maikss303", "maikss304", "maikss305", "maikss306", "maikss307", "maikss308", "maikss309", "maikss310", "maikss311", "maikss312", "maikss313", "maikss314", "maikss315", "maikss316", "maikss317", "maikss318", "maikss363", "maikss364", "maiknuc2", "maiknuc4"], "ss-nephrology": ["maik29", "maikfill2", "maikss281", "maiknuc4"], "adult-health-medicine": ["maik20", "maikfill2", "maiknuc6", "maiknuc7"], "adult-health-surgery": ["maik20", "maik21", "maikfill4", "maikfill8", "maikfill9", "maiknuc7"], "child-health": ["maik21", "maik22", "maik28", "maik29", "maikfill6", "maiknuc7"], "womens-health": ["maik21", "maikfill3", "maikfill7", "maiknuc7"], "mental-health": ["maik22", "maik28", "maikfill5", "maiknuc7"], "population-health-and-ethics": ["maik22", "maikfill5", "maiknuc7"], "mcc-acute-care": ["maik23", "maik27", "maikfill3", "maikfill8", "maikfill9", "maiknuc6", "maiknuc7", "maiknuc8"], "mcc-chronic-care": ["maik23", "maik24", "maik27", "maikfill1", "maikfill7", "maiknuc13"], "mcc-health-promotion": ["maik24", "maik25", "maik27", "maikfill4", "maikfill7", "maiknuc8"], "mcc-professional-behaviours": ["maik25", "maik27", "maikfill1", "maikfill7", "maiknuc8"], "community-medicine": ["maiktopic1", "ck2", "gap1013e", "maiknuc1", "maiknuc2"], paediatrics: ["maiktopic1", "ck2", "gap1013c", "gap1013e", "maiknuc2", "maiknuc1"], surgery: ["maiktopic1", "ck2", "gap1013c", "maikbook1", "maiknuc2"], "ss-biostatistics": ["maiktopic1", "maikss433", "maikss434", "maikss435", "maikss436", "maikss437", "maikss438", "maiknuc5"], "ss-surgical-oncology": ["maikss4", "maikss88", "maikss211", "maikss212", "maikss213", "maikss214", "maikss215", "maikss216", "maikss217", "maiknuc10"], "ss-neurosurgery": ["maikss3", "maikss272", "maiknuc10"], "ss-urology": ["maikss2", "maikss273", "maikss274", "maiknuc10"], "ss-general-surgery": ["maikss1", "maiknuc10"], "ss-paediatric-surgery": ["maikss6", "maikss34", "maikss85", "maikss86", "maikss254", "maikss255", "maikss256", "maikss257", "maikss258"], "ss-plastic-surgery": ["maikss7", "maikss33", "maikss83", "maikss84", "maikss259", "maikss260", "maikss261", "maikss262", "maikss263", "maiknuc10"], "ss-vascular-surgery": ["maikss8", "maikss32", "maikss81", "maikss82", "maikss246", "maikss247", "maikss248", "maikss249", "maikss250", "maikss275", "maikss276", "maikss278", "maiknuc10"], "ss-neonatology": ["maikss9", "maikss49", "maikss50", "maikss96", "maikss390", "maikss391", "maikss392", "maikss442"], "ss-paediatric-cardiology": ["maikss10", "maikss37", "maikss38", "maikss90", "maikss399", "maikss400"], "ss-paediatric-neurology": ["maikss11", "maikss39", "maikss40", "maikss91", "maikss409", "maikss410", "maikss445", "maiknuc10"], "ss-paediatric-nephrology": ["maikss12", "maikss41", "maikss42", "maikss92", "maikss407", "maikss408", "maiknuc10"], "ss-paediatric-gastroenterology": ["maikss13", "maikss43", "maikss44", "maikss93", "maikss403", "maikss404", "maiknuc10"], "ss-paediatric-hepatology": ["maikss14", "maikss45", "maikss46", "maikss94", "maikss405", "maikss406", "maikss444", "maiknuc10"], "ss-paediatric-oncology": ["maikss15", "maikss47", "maikss48", "maikss95", "maikss411", "maikss412", "maikss446", "maikss447", "maiknuc10"], "ss-paediatric-critical-care": ["maikss16", "maikss35", "maikss36", "maikss89", "maikss401", "maikss402", "maikss443", "maiknuc10", "maiknuc11"], "ss-gynaecological-oncology": ["maikss17", "maikss69", "maikss77", "maikss367", "maikss368", "maikss439"], "ss-reproductive-medicine": ["maikss18", "maikss70", "maikss78", "maikss428", "maikss429", "maikss449", "maiknuc11"], "ss-hand-surgery": ["maikss19", "maikss71", "maikss79", "maikss264", "maikss265", "maikss266", "maikss267", "maikss268", "maikss269", "maikss270", "maikss271", "maiknuc11"], "ss-paediatric-orthopaedics": ["maikss20", "maikss72", "maikss80", "maikss413", "maikss414", "maikss448", "maiknuc11"], "ss-cardiac-anaesthesia": ["maikss21", "maikss65", "maikss73", "maikss300", "maikss301", "maikss346", "maiknuc11"], "ss-neuroanaesthesia": ["maikss22", "maikss66", "maikss74", "maikss393", "maikss394", "maiknuc11"], "ss-transplant-anaesthesia": ["maikss23", "maikss67", "maikss75", "maikss342", "maikss343", "maikss430", "maikss431", "maiknuc11"], "ss-paediatric-anaesthesia": ["maikss24", "maikss68", "maikss76", "maikss97", "maikss340", "maikss341", "maikss397", "maikss398", "maiknuc11"], "ss-head-neck-surgery": ["maikss25", "maikss63", "maikss64", "maikss100", "maikss376", "maikss377", "maikss440", "maiknuc11"], "ss-onco-pathology": ["maikss26", "maikss61", "maikss62", "maikss99", "maikss395", "maikss396", "maiknuc11"], "ss-virology": ["maikss27", "maikss59", "maikss60", "maikss98", "maikss344", "maikss345", "maikss432", "maiknuc11"], "ss-clinical-pharmacology": ["maikss28", "maikss51", "maikss52", "maikss101", "maikss105", "maikss106", "maikss107", "maiknuc11"], "ss-geriatric-mental-health": ["maikss29", "maikss53", "maikss54", "maikss102", "maikss108", "maikss109", "maikss110", "maiknuc11"], "ss-child-adolescent-psychiatry": ["maikss30", "maikss55", "maikss56", "maikss103", "maikss111", "maikss112", "maikss277"], "ss-ctvs": ["maikss5", "maikss31", "maikss57", "maikss58", "maikss87", "maikss104", "maikss251", "maikss252", "maikss253", "maiknuc10"], ophthalmology: ["maiktopic1", "maiknuc2"], biochemistry: ["maiktopic1", "maikbook1", "maiknuc1"], "ss-infectious-diseases": ["maiktopic1", "maik26", "maikfill0", "maikfill2", "maikss280", "maiknuc4", "maiknuc5"], "ss-medical-oncology": ["maik26", "maikfill6", "maiknuc4", "maiknuc5", "iniss1"], "ss-rheumatology-immunology": ["maik26", "maikfill6", "maikss279", "maiknuc4", "maiknuc5"], microbiology: ["maiktopic1", "maiknuc1"], "obstetrics-gynaecology": ["maiktopic1", "ck2", "gap1013b", "gap1013c", "maiknuc2"], psychiatry: ["ck2", "gap1013f", "maiknuc2"], dermatology: ["gap1013f", "maikbook2", "maiknuc2"], physiology: ["maiktopic1", "maikbook1", "maiknuc2", "maiknuc1"], "mrcp-basic-science": ["maik18", "maik19", "maiknuc10"], "mrcp-cardiology": ["maik18", "maik19", "maikimg10", "maiknuc8"], "mrcp-dermatology": ["maik18", "maik19", "maikimg10", "maiknuc10"], "mrcp-endocrinology": ["maik18", "maik19", "maikimg10", "maiknuc9"], "mrcp-gastroenterology": ["maik18", "maik19", "maikimg10", "maiknuc8", "maiknuc9"], "mrcp-geriatrics": ["maik18", "maik19", "maiknuc2", "maiknuc7", "maiknuc10"], "mrcp-haematology-oncology": ["maik18", "maik19", "maikimg10", "maiknuc10"], "mrcp-infectious-diseases": ["maik18", "maik19", "maiknuc5", "maiknuc10"], "mrcp-nephrology": ["maik18", "maik19", "maikimg10", "maiknuc9"], "mrcp-neurology": ["maik18", "maik19", "maikimg10", "maikfill6", "maiknuc8", "maiknuc9"], "mrcp-ophthalmology": ["maik18", "maik19", "maiknuc10"], "mrcp-pharmacology": ["maik18", "maik19", "gap1013d", "gap1013e", "maiknuc6", "maiknuc10"], "mrcp-psychiatry": ["maik18", "maik19", "maiknuc10"], "mrcp-respiratory": ["maik18", "maik19", "maikimg10", "maiknuc8"], "mrcp-rheumatology": ["maik18", "maik19", "maikimg10", "gap1013f", "maiknuc5", "maiknuc8", "maiknuc9", "maiknuc10"], "mrcp-statistics": ["maik18", "maik19", "maiknuc10"], "plab-biochemistry": ["maikfill1", "maiknuc13"], "plab-dermatology": ["maikfill1", "maikfill7", "gap1013f", "maiknuc13"], "mrcs-radiology": ["maikfill2", "maiknuc6"], "plab-physiology": ["maikfill3", "maikfill8", "maiknuc6"], "plab-psychiatry": ["maikfill4", "maikfill8", "maikfill9", "gap1013f", "maiknuc6"], "ss-general-medicine": ["maikfill5", "maiknuc2", "maiknuc3"], "mrcs-anaesthesia": ["maikfill6", "maiknuc6"], "mrcs-medicine": ["maikfill6", "maiknuc6"], "mrcs-pharmacology": ["maikfill6", "maiknuc6"], "plab-pharmacology": ["maikfill6", "maiknuc6"], "plab-radiology": ["maikfill6", "maiknuc6"], "ss-neurology": ["maikfill6", "maikss282", "maikss283", "maiknuc3", "maiknuc4", "maiknuc12"], "ss-gastroenterology": ["maikss319", "maikss320", "maikss321", "maikss322", "maikss323", "maikss324", "maikss325", "maikss326", "maikss327", "maikss328", "maikss329", "maikss365", "maikss366", "maiknuc2", "maiknuc4"], "ss-haematology": ["maikss330", "maikss331", "maikss332", "maikss333", "maikss334", "maikss335", "maikss336", "maikss337", "maikss338", "maikss339", "maikss369", "maikss370", "maikss371", "maikss372", "maikss373", "maikss374", "maikss375", "maiknuc4"], "ss-hepatology": ["maikss378", "maikss379", "maikss380", "maikss381", "maikss382", "maikss383", "maikss384", "maikss385", "maikss386", "maikss387", "maikss388", "maikss389", "maikss441", "maiknuc4"], "forensic-medicine": ["maiknuc1"], "ent": ["maiknuc2"], "orthopaedics": ["maiknuc2"], "mrcs-anatomy": ["maiknuc6"], "mrcs-orthopaedics": ["maiknuc6"], "mrcs-surgery": ["maiknuc6"], "plab-anaesthesia": ["maiknuc6"], "plab-anatomy": ["maiknuc6"], "plab-community-medicine": ["maiknuc6"], "plab-medicine": ["maiknuc6"], "plab-microbiology": ["maiknuc6"], "plab-ophthalmology": ["maiknuc6"], "plab-pathology": ["maiknuc6"], "plab-surgery": ["maiknuc6"], "ss-radiology": ["maiknuc14"]};
 
   /* MaiK overlays: generic discovery of published waves (maik1, maik2, ...) so later waves need NO app code changes.
      Pointer: overlay/maik/index.json (Cache-Control: max-age=300) -> manifest: "manifest-<hash>.json" (immutable, cached in IndexedDB).
@@ -1059,7 +1195,8 @@
     if (st.mem[k]) return Promise.resolve(st.mem[k]);
     var bankErr = null, miss = { n: 0 };
     return Promise.all([loadBank(sid, mid).then(null, function (e) { bankErr = e; return []; }), loadOverlay(sid, mid, miss)]).then(function (r) {
-      if (bankErr && !r[1].length) throw bankErr;
+      var addedMod = (topicOf(sid, mid) || {}).added;   // an owner-created module has no bank file: its questions are the published ones
+      if (bankErr && !r[1].length && !addedMod) throw bankErr;
       var items = markLevels(mergeOverlay(r[0], r[1]));
       items.forEach(function (it) { it._s = sid; it._m = mid; });
       // Corrections by owners and registered signers (functions/_prepfix.js) ride on top of the bank and overlay text.
@@ -1073,8 +1210,11 @@
             var c = JSON.parse(JSON.stringify(n)); c._s = sid; c._m = mid; c._pub = 1; items.push(c);
           });
         }
-        if (!bankErr && !miss.n) st.mem[k] = items;   // offline overlay miss: ask again next time
-        return items;
+        flagNoImage(items);
+        return holdBlocked(items, sid).then(function () {
+          if ((!bankErr || addedMod) && !miss.n) st.mem[k] = items;   // offline overlay miss: ask again next time
+          return items;
+        });
       });
     });
   }
@@ -1091,7 +1231,7 @@
     st.fxIxP = G.fetch(FIX_API + "?ix=1").then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
       st.fxIxP = null;
       if (!j || !j.mods) return last;
-      s.fxix = { mods: j.mods, ts: Date.now() }; save(); return j.mods;
+      s.fxix = { mods: j.mods, nm: j.nm || {}, ts: Date.now() }; save(); return j.mods;
     }, function () { st.fxIxP = null; return last; });
     return st.fxIxP;
   }
@@ -1141,9 +1281,16 @@
       var bankU = unionItems(banks), items = markLevels(unionItems([bankU].concat(ovs)));
       if (!items.length && bankErr) throw bankErr;
       items.forEach(function (it) { it._s = sid; it._m = g.id; });
-      if (!bankErr && !miss.n) st.mem[k] = items;   // offline overlay miss: ask again next time
-      writeBackXCounts(g, bankU, unionItems(ovs));
-      return items;
+      // Fixes are stored per member module and can add the image a question needs, so apply them before flagging.
+      return Promise.all((g.members || []).map(function (m) { return fixesFor(m[1]); })).then(function (fxs) {
+        fxs.forEach(function (fx) { items.forEach(function (it) { if (fx.q && fx.q[it.id]) applyFix(it, fx.q[it.id]); }); });
+        flagNoImage(items);
+        return holdBlocked(items, sid).then(function () {
+          if (!bankErr && !miss.n) st.mem[k] = items;   // offline overlay miss: ask again next time
+          writeBackXCounts(g, bankU, unionItems(ovs));
+          return items;
+        });
+      });
     });
   }
   // The exact union counts of a group just read, written to every loaded member subject's row: bank items and
@@ -1183,6 +1330,13 @@
   // Item-quality sidecar (tools/prep-quality.mjs): quality/index.json names the current per-subject files
   // (short cache); each subject file is immutable and cached like module files, so tests stay filtered
   // offline. Absent = {} (every visible item stays eligible, as before the sidecar existed).
+  /* Quality-blocked items (requires_review / rejected / retired, disputed key) are held at load, so every pool that reads
+     loadModule (practice, plans, custom, boss and play modes) skips them, not only the tests that pass the sidecar. */
+  function holdBlocked(items, sid) {
+    return loadQuality([sid]).then(function (q) {
+      (items || []).forEach(function (it) { if (it && !it.hold && qualBlocked(q[it.id])) it.hold = "quality"; });
+    }, function () {});
+  }
   function loadQuality(subs) {
     if (!st.qualIxP) st.qualIxP = getJSON(API + "quality/index.json").then(function (ix) { return ix && ix.subjects ? ix : null; }, function () { return null; });
     return st.qualIxP.then(function (ix) {
@@ -1238,13 +1392,14 @@
   var ICON = {
     lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
     menu: '<path d="M4 7h16M4 12h16M4 17h11"/>', back: '<path d="M15 18l-6-6 6-6"/>', close: '<path d="M18 6L6 18M6 6l12 12"/>', chev: '<path d="M9 6l6 6-6 6"/>', info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/>',
+    dots: '<path d="M12 5v.01M12 12v.01M12 19v.01" stroke-width="3"/>',
     bm: '<path d="M6 3h12v18l-6-4-6 4z"/>', plus: '<path d="M12 5v14M5 12h14"/>', star: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
     flag: '<path d="M5 21V4h11l-1.5 4L16 12H5"/>', play: '<path d="M7 5l12 7-12 7z"/>', clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
     dl: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>', search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>', next: '<path d="M5 12h14M13 6l6 6-6 6"/>', check: '<path d="M5 12l5 5 9-10"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>',
     grid: '<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>',
     deck: '<rect x="4" y="6" width="13" height="15" rx="2"/><path d="M8 3h10a2 2 0 0 1 2 2v12"/>', target: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 12h.01"/>',
     tag: '<path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82zM7 7h.01"/>',
-    stats: '<path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/>', bolt: '<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>', cal: '<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+    stats: '<path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/>', bolt: '<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>', share: '<path d="M12 3v12M8 7l4-4 4 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/>', cal: '<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
     versus: '<path d="M4 4l8 8M4 4v4M4 4h4M20 4l-8 8M20 4v4M20 4h-4M7 17l-3 3M17 17l3 3M9 15l-2 2M15 15l2 2"/>', trophy: '<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M9 21h6M10 17h4"/>',
     off: '<path d="M3 3l18 18M8.5 8.6A9 9 0 0 0 5 11M2 8a14 14 0 0 1 4-2.4M16 11.5a9 9 0 0 1 3 1.5M10.7 5.1A14 14 0 0 1 22 8M8.5 15a5 5 0 0 1 6.5-.5M12 19h.01"/>',
     user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>', book: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5M8 7h7M8 11h5"/>',
@@ -1313,7 +1468,10 @@
     var tHtml = isPN
       ? '<h1 class="pn-t-brand"><img class="pn-bar-logo pn-lg-l" src="/prep/art/logo-mark-prussian-96.webp" alt="" width="24" height="24" decoding="async"><img class="pn-bar-logo pn-lg-d" src="/prep/art/logo-mark-amber-96.webp" alt="" width="24" height="24" decoding="async"><span>' + title + "</span></h1>"
       : "<h1>" + title + "</h1>";
-    return '<header class="pn-bar' + (isPN ? " pn-bar-brand" : "") + '"><button type="button" class="pn-ib" data-act="' + (left || "back") + '" aria-label="' + (left === "close" ? "Close PrepNucleus" : "Back") + '">' + ico(left === "close" ? "close" : "back") + "</button>" +
+    var lb = '<button type="button" class="pn-ib" data-act="' + (left || "back") + '" aria-label="' + (left === "close" ? "Close PrepNucleus" : "Back") + '">' + ico(left === "close" ? "close" : "back") + "</button>";
+    // Close sits on the right, beside search (owner 2026-11-29); Back stays on the left.
+    if (left === "close") return '<header class="pn-bar' + (isPN ? " pn-bar-brand" : "") + '"><div class="pn-t">' + tHtml + (sub ? "<p>" + sub + "</p>" : "") + "</div>" + (right || "") + lb + "</header>";
+    return '<header class="pn-bar' + (isPN ? " pn-bar-brand" : "") + '">' + lb +
       '<div class="pn-t">' + tHtml + (sub ? "<p>" + sub + "</p>" : "") + "</div>" + (right || '<span class="pn-ib-sp"></span>') + "</header>";
   }
   // Round 4: a navigation (push, back, a tab) marks the next paint so prep-motion.js can play the shared-axis slide or
@@ -1408,12 +1566,14 @@
     else if (!live || live.d === 0) y = st.pk && st.pk.key === key ? oldY : 0;
     // A screen restored by back that first paints a short loading state: its next paint still goes to the kept place.
     if (st.want && st.want.key === key && Date.now() - st.want.t < 2000 && (!live || live.d === 0)) y = Math.max(y, st.want.y);
-    var ghost = null;
-    if (old && live && live.d !== 0 && !st.navKey) {
+    var ghost = null, SMM0 = G.SMD_MOTION && G.SMD_MOTION.on() ? G.SMD_MOTION : null;
+    // A tab or segment (nav 0) tapped to the right or left of the current one pages sideways (Motion 3).
+    var pg = old && live && live.d === 0 && !st.navKey && SMM0 && SMM0.tabDir ? SMM0.tabDir() : 0;
+    if (old && live && (live.d !== 0 || pg) && !st.navKey) {
       // Outside the overlay (so the new screen's text, ids and queries are the only ones in #smdPrep), fixed over the
       // body's place, in the overlay's styles. Sizes in CSS px: the app may zoom html (text size), so divide by it.
       var ob = old.getBoundingClientRect(), z = (old.offsetWidth ? ob.width / old.offsetWidth : 1) || 1;
-      ghost = D.createElement("div"); ghost.className = "pn-root pn-ghost"; ghost.setAttribute("aria-hidden", "true"); ghost.inert = true;
+      ghost = D.createElement("div"); ghost.className = "pn-root pn-ghost"; ghost.setAttribute("aria-hidden", "true"); ghost.setAttribute("data-no-motion", ""); ghost.inert = true;
       ghost.style.cssText = "left:" + (ob.left / z) + "px;top:" + (ob.top / z) + "px;width:" + (ob.width / z) + "px;height:" + (ob.height / z) + "px";
       old.parentNode.removeChild(old);
       Array.prototype.forEach.call(old.querySelectorAll("[id]"), function (n) { n.removeAttribute("id"); });
@@ -1423,6 +1583,7 @@
     // The same screen again (an answer, a tag, a filter, a toggle): patch it, so the body and every inner scroller keep
     // their place without being set back, and a pressed control stays the same node. A new screen is built afresh.
     var inPlace = !ghost && old && st.pk && st.pk.key === key && st.pk.fn === top && (!live || live.d === 0), keep = inPlace ? D.activeElement : null;
+    if (!inPlace) clearResultFx();
     if (inPlace) patchHtml(root, html); else root.innerHTML = html;
     var nb = bodyOf(root);
     // Patched: its scroll position never changed (and is not read here: no forced layout). Unless a screen restored by
@@ -1436,19 +1597,75 @@
     st.pk = { key: key, depth: st.stack.length, fn: top };
     if (ghost) {
       D.body.appendChild(ghost); old.scrollTop = oldY;
-      var gx = live.d > 0 ? -18 : 18, ga = null;
-      try { ga = ghost.animate([{ opacity: 1, transform: "translateX(0px)" }, { opacity: 0, transform: "translateX(" + (reducedMo() ? 0 : gx) + "px)" }], { duration: reducedMo() ? 140 : 200, easing: "cubic-bezier(.23, 1, .32, 1)", fill: "forwards" }); } catch (e) {}
+      var gx = live.d > 0 ? -18 : 18, ga = null, SMM = G.SMD_MOTION && G.SMD_MOTION.on() ? G.SMD_MOTION : null;
+      // Motion 3 (smd-motion.js): the leaving screen drifts a third of the way and fades under a push; on a pop it
+      // slides off to the right over the screen coming back, with a soft edge shadow (iOS).
+      var tabFade = false;
+      try { tabFade = pg && !(G.localStorage && G.localStorage.getItem("smd_tab_fade") === "0"); } catch (e) { tabFade = !!pg; }
+      if (tabFade) { ghost.style.background = "var(--pn-bg)"; try { ga = ghost.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: "cubic-bezier(.22, 1, .36, 1)", fill: "forwards" }); } catch (e) {} }
+      else if (SMM) { ghost.style.background = "var(--pn-bg)"; ga = pg ? SMM.page(null, ghost, pg)[0] : SMM.push(null, ghost, live.d)[0]; }
+      else try { ga = ghost.animate([{ opacity: 1, transform: "translateX(0px)" }, { opacity: 0, transform: "translateX(" + (reducedMo() ? 0 : gx) + "px)" }], { duration: reducedMo() ? 140 : 200, easing: "cubic-bezier(.23, 1, .32, 1)", fill: "forwards" }); } catch (e) {}
       var drop = function () { if (ghost && ghost.parentNode) ghost.parentNode.removeChild(ghost); ghost = null; };
       if (ga) ga.onfinish = drop;
-      G.setTimeout(drop, 450);
+      G.setTimeout(drop, SMM ? 900 : 450);
     }
-    if (live && G.PREP_MOTION && G.PREP_MOTION.nav) { try { G.PREP_MOTION.nav(root, live.d); } catch (e) {} }
+    if (live && G.PREP_MOTION && G.PREP_MOTION.nav) { try { G.PREP_MOTION.nav(root, live.d, pg); } catch (e) {} }
     // A patched screen keeps the focus where it was (the control just pressed is the same node).
     var f = focusSel ? root.querySelector(focusSel) : inPlace && keep && keep !== D.body && root.contains(keep) ? null : root.querySelector(".pn-bar .pn-ib");
     try { if (f) f.focus({ preventScroll: true }); } catch (e) {}
     lessonZoomToViewer();
     try { if (G.PREP_TIDE) G.PREP_TIDE.sync(root); } catch (e) {}
     try { if (G.PREP_NAV) G.PREP_NAV.sync(root); } catch (e) {}   // the floating tab bar (prep-nav.js)
+    try { tableFit(root); } catch (e) {}
+    try { wireRedrawDom(root); } catch (e) {}
+    // MaiK buddy (prep-buddy.js): stands in the corner of a practice set only, gone on every other screen.
+    try { if (G.PREP_BUDDY) G.PREP_BUDDY.sync(top === renderRun ? st.run : null, HOST); } catch (e) {}
+  }
+  /* Tables (lesson steps, explanations): one that nearly fits is tightened until it does; one that is really wider
+     scrolls sideways, fades the edge that has more, and nudges once when first on screen so nobody has to guess. */
+  function tableFit(scope) {
+    var ws = scope.querySelectorAll(".pn-vtbl, .pn-xt, .pn-pearl-tablewrap");
+    for (var i = 0; i < ws.length; i++) tableOne(ws[i]);
+  }
+  function tableEdges(w) {
+    var max = w.scrollWidth - w.clientWidth;
+    w.classList.toggle("pn-more-l", w.scrollLeft > 2);
+    w.classList.toggle("pn-more-r", w.scrollLeft < max - 2);
+  }
+  function tableOne(w) {
+    var cw = w.clientWidth;
+    if (!cw) return;
+    w.classList.remove("pn-tight", "pn-ovf");
+    if (w.scrollWidth - cw > 1) { w.classList.add("pn-tight"); if (w.scrollWidth - cw > 1) w.classList.remove("pn-tight"); }
+    if (w.scrollWidth - cw <= 1) { w.classList.remove("pn-more-l", "pn-more-r"); return; }
+    w.classList.add("pn-ovf");
+    tableEdges(w);
+    if (!w.__pnT) {
+      w.__pnT = { stop: false, done: false };
+      w.addEventListener("scroll", function () { tableEdges(w); }, { passive: true });
+      w.addEventListener("pointerdown", function () { w.__pnT.stop = true; }, { passive: true });
+    }
+    var t = w.__pnT;
+    if (t.done || reducedMo()) return;
+    var go = function () {
+      if (t.done || t.stop || w.scrollLeft > 0) return;
+      t.done = true;
+      var dist = Math.min(44, w.scrollWidth - w.clientWidth), t0 = null;
+      var step = function (now) {
+        if (t.stop) return;
+        if (t0 === null) t0 = now;
+        var p = Math.min(1, (now - t0) / 1100);
+        w.scrollLeft = dist * Math.sin(Math.PI * p) * (1 - 0.25 * p);
+        if (p < 1) G.requestAnimationFrame(step); else w.scrollLeft = 0;
+      };
+      G.requestAnimationFrame(step);
+    };
+    if (G.IntersectionObserver) {
+      var io = new G.IntersectionObserver(function (es) {
+        if (es[0] && es[0].isIntersecting && es[0].intersectionRatio >= 0.6) { io.disconnect(); G.setTimeout(go, 350); }
+      }, { threshold: [0.6] });
+      io.observe(w);
+    } else G.setTimeout(go, 600);
   }
   function reducedMo() { try { return G.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; } }
   // A screen that fills in after its paint (a list read from storage) is not yet tall enough for the kept position:
@@ -1479,7 +1696,13 @@
   function rerender() { var v = st.stack[st.stack.length - 1]; if (v) v(); }
   function back() {
     if (!st.open) return false;
+    if (G.PREP_STARTUP && G.PREP_STARTUP._active && G.PREP_STARTUP._active()) { G.PREP_STARTUP.skip(); return true; }
     if (closeCreditSheet()) return true;   // an image credit sheet closes first
+    if (G.PREP_TOOLS && G.PREP_TOOLS.back()) return true;   // a note or reset sheet (prep-tools.js) closes first
+    if (G.PREP_FOCUS && G.PREP_FOCUS.back()) return true;   // a Focus sheet (prep-focus.js) first
+    if (G.PREP_PLAY && G.PREP_PLAY.back()) return true;   // a play sheet or the feed's own state (prep-play.js) first
+    if (G.PREP_SOUND && G.PREP_SOUND.back()) return true;   // the Sound sheet (prep-sound.js) closes first
+    if (G.PREP_MEDIGRAM && G.PREP_MEDIGRAM.back()) return true;   // PrepReels (prep-medigram.js): release the player first
     if (G.PREP_VIEWER && G.PREP_VIEWER.close()) return true;   // an enlarged image (prep-viewer.js) closes first
     if (G.PREP_REASON && G.PREP_REASON.back && G.PREP_REASON.back()) return true;   // Know more sheet closes first
     if (G.PREP_IDS && G.PREP_IDS.back()) return true;   // the share sheet (prep-ids.js) closes first
@@ -1488,6 +1711,9 @@
     if (G.PREP_SETUP && G.PREP_SETUP.back()) return true;   // the practice setup sheet (prep-setup.js)
     // Arena: a sheet closes first; a live battle asks before it is left.
     if (G.PREP_ARENA && G.PREP_ARENA.back && G.PREP_ARENA.back()) return true;
+    if (G.PREP_GOAL && G.PREP_GOAL.back && G.PREP_GOAL.back()) return true;
+    if (G.PREP_COHORT && G.PREP_COHORT.back && G.PREP_COHORT.back()) return true;
+    if (G.STUDY && G.STUDY.back()) return true;
     if (G.PREP_FLASH && G.PREP_FLASH.back()) return true;
     // Lessons: a zoomed image closes first; leaving the reader stops the narration.
     if (G.PREP_LESSONS && G.PREP_LESSONS.back()) return true;
@@ -1497,6 +1723,7 @@
     if (G.PREP_RAD && G.PREP_RAD.back()) return true;
     // Plan: a readiness or settings sheet closes first; onboarding steps back.
     if (G.PREP_PLAN && G.PREP_PLAN.back()) return true;
+    if (G.PREP_MASCOT_PACK && G.PREP_MASCOT_PACK.back()) return true;
     if (st.run && st.run.t2 && !st.run.done) {
       // Tests 2: the test is saved; leaving keeps it for Resume on Tests. A locked section's clock keeps running (the rule
       // in prep-assess.js), so the confirm says so.
@@ -1513,7 +1740,22 @@
   function open(opts) {
     // A shared ID (deep link stewardmd://prep/<ID>) while PrepNucleus is already open: open it over the current screen.
     // Still loading (the taxonomy): kept for the first screen, which opens it.
-    if (st.open) { if (opts && opts.id && G.PREP_IDS) { if (st.tax && st.stack.length) G.PREP_IDS.open(String(opts.id), HOST); else st.pendId = String(opts.id); } return true; }
+    if (st.open) { if (opts && opts.id && G.PREP_IDS) { if (st.tax && st.stack.length) G.PREP_IDS.open(String(opts.id), HOST); else st.pendId = String(opts.id); }
+      // A quiz asked for from the chat on top of it ("10 questions on lymphoma"): straight to that module, unless a set is running.
+      else if (opts && opts.pyq && !opts.query && st.tax && st.stack.length && G.PREP_PYQ) G.PREP_PYQ.act("y-home", { getAttribute: function () { return null; } }, HOST);
+      else if (opts && opts.query && st.tax && st.stack.length) { if (st.run && !st.run.done) toast("Finish or leave this set first, then ask again."); else openQuery(opts); }
+      // "My mistakes" or a lesson, asked from the chat on top of it: these did nothing while PrepNucleus was open (owner 2026-12-25).
+      else if (opts && (opts.mode === "mistakes" || (opts.lesson && opts.lesson.s && G.PREP_LESSONS && G.PREP_LESSONS.openAt)) && st.tax && st.stack.length) {
+        if (st.run && !st.run.done) toast("Finish or leave this set first, then ask again.");
+        else if (opts.mode === "mistakes") { st.stack = [renderHome]; mf.tag = "all"; push(renderMistakes); }
+        else openLessonAt(opts.lesson);
+      }
+      return true; }
+    var play = false;
+    try { play = !!(G.PREP_STARTUP && G.PREP_STARTUP.willPlay && G.PREP_STARTUP.willPlay(opts) && !G.PREP_STARTUP._active()); } catch (e) {}
+    try { if (G.PREP_STARTUP && G.PREP_STARTUP.noteOpen) G.PREP_STARTUP.noteOpen(); } catch (e) {}
+    try { if (G.PREP_METRICS) G.PREP_METRICS.opened(HOST); } catch (e) {}
+    try { if (play) G.PREP_STARTUP.play({ opts: opts }); } catch (e) {}
     load();
     st.prevFocus = D.activeElement; st.prevOverflow = D.body.style.overflow;
     root = D.createElement("div"); root.id = "smdPrep"; root.className = "pn-root";
@@ -1523,7 +1765,18 @@
     try { if (G.PREP_MOTION) G.PREP_MOTION.attach(root); } catch (e) {}
     try { if (G.PREP_TIDE) G.PREP_TIDE.attach(root); } catch (e) {}
     try { if (G.PREP_NAV) G.PREP_NAV.attach(root, HOST); } catch (e) {}
+    // The lesson voice (Phonon 31M) loads the moment PrepNucleus opens, so a lesson's Play speaks at once (owner 2026-11-14).
+    try { if (G.PREP_LESSONS && G.PREP_LESSONS.warmVoice) G.PREP_LESSONS.warmVoice(); } catch (e) {}
     root.addEventListener("click", onClick);
+    root.addEventListener("contextmenu", function (e) {
+      var t = e && e.target;
+      if (t && (t.tagName === "IMG" || (t.closest && t.closest(".pn-rfig, .pn-vimg, .pn-zoom")))) e.preventDefault();
+    });
+    root.addEventListener("error", function (e) {
+      var t = e && e.target;
+      if (t && t.tagName === "IMG" && G.PREP_BANK_CLIENT && G.PREP_BANK_CLIENT.resignImg) G.PREP_BANK_CLIENT.resignImg(t);
+    }, true);
+    try { if (G.PREP_BANK_CLIENT && G.PREP_BANK_CLIENT.ensureSession) { var ep = G.PREP_BANK_CLIENT.ensureSession(); if (ep && ep.catch) ep.catch(function () {}); } } catch (e) {}
     bindSheetDrag();
     // A sheet over the runner (Ask MaiK, share, the Pro limit) stops the per-question clock; closing it starts it again.
     try { new G.MutationObserver(function () { var r = st.run; if (r && r.qc && r.qc.used && !r.done) { syncClock(r); tlSync(r); } }).observe(root, { childList: true }); } catch (e) {}
@@ -1545,45 +1798,86 @@
     if (G.PREP_QGEN) G.PREP_QGEN.refresh(HOST);
     root.innerHTML = '<div class="pn-load" role="status">Loading PrepNucleus…</div>';
     st.pendId = opts && opts.id ? String(opts.id) : null;
-    loadTax().then(function () {
+    st.openP = loadTax().then(function () {
       var pid = st.pendId; st.pendId = null;
       if (pid && G.PREP_IDS) { push(renderHome); G.PREP_IDS.open(pid, HOST); }
       else if (opts && opts.subject && subjectById(opts.subject)) { st.stack = [renderHome]; push(function () { renderSubject(opts.subject); }); if (opts.module) push(function () { renderModule(opts.subject, opts.module); }); }
+      // A lesson at one step (the Image Library's "Open the lesson"): home, its subject, then the lesson. Back walks out.
+      else if (opts && opts.lesson && opts.lesson.s && G.PREP_LESSONS && G.PREP_LESSONS.openAt) {
+        openLessonAt(opts.lesson);
+      }
       else if (opts && opts.mode === "mistakes") { st.stack = [renderHome]; mf.tag = "all"; push(renderMistakes); }
       else if (opts && opts.mode === "plan") { st.stack = [renderHome]; renderHome(); startPlan(); }
+      else if (opts && opts.pyq && !opts.query && G.PREP_PYQ) { st.stack = [renderHome]; G.PREP_PYQ.act("y-home", { getAttribute: function () { return null; } }, HOST); }
       else if (opts && opts.query) openQuery(opts);
       // A friends or boards nudge (server push, prep-nudges.js): home, then that tab.
       else if (opts && opts.social && G.PrepSocial) { push(renderHome); G.PrepSocial.open(String(opts.social)); }
+      // Play (prep-play.js): a widget, watch or notification link straight into quick fire, the spot or the feed.
+      else if (opts && opts.play && G.PREP_PLAY) { push(renderHome); G.PREP_PLAY.open(String(opts.play), HOST); }
+      else if (opts && opts.daily && G.PREP_ARENA && G.PREP_ARENA.openDaily) { push(renderHome); G.PREP_ARENA.openDaily(HOST); }
       // First plain open: onboarding (prep-plan.js), skippable. SMD_PREP_ONBOARD = false (UI tests) skips it.
-      else if (G.PREP_PLAN && G.SMD_PREP_ONBOARD !== false && G.PREP_PLAN.needsOnboard(load())) push(function () { G.PREP_PLAN.onboard(HOST); });
+      else if (G.PREP_PLAN && G.SMD_PREP_ONBOARD !== false && G.PREP_PLAN.needsOnboard(load())) {
+        push(function () { G.PREP_PLAN.onboard(HOST); });
+        // The particle story (onboard-story.js, flag smd_onboard_story) plays over it once; the plan steps wait underneath.
+        // Not under the v2 first open (prep-ob2.js): its own welcome screen is the opener.
+        if (G.SMD_STORY && G.SMD_STORY.enabled() && !G.SMD_STORY.seen("prep") && !(G.PREP_OB2 && G.PREP_OB2.on())) G.SMD_STORY.play("prep");
+      }
       else push(renderHome);
     }, function () { paint(bar("PrepNucleus", "", "close") + '<div class="pn-body"><p class="pn-err" role="alert">PrepNucleus did not load. Check the connection and try again.</p><button type="button" class="pn-btn" data-act="retry">Try again</button></div>'); });
     return true;
+  }
+  function openLessonAt(lz) {
+    st.stack = [renderHome];
+    if (subjectById(lz.s)) push(function () { renderSubject(lz.s); });
+    G.PREP_LESSONS.openAt(lz.s, lz.m, HOST, lz.key, lz.step);
   }
   // Edge "start_mcq" (e.g. "10 questions on lymphoma"): the best-matching module of the current exam's subjects,
   // else of any subject; practice (or a timed test with mode "exam") of n questions, at most 50.
   function openQuery(opts) {
     var s = load(), hit = findModule(subjectsOf(s.exam), opts.query), all = [];
-    if (!hit) { (st.tax ? st.tax.branches : []).forEach(function (b) { all = all.concat(b.subjects); }); hit = findModule(all, opts.query); }
+    // Outside the exam's own subjects when nothing there matches, or when a whole subject is named ("medical oncology").
+    if (!hit || hit.module) { (st.tax ? st.tax.branches : []).forEach(function (b) { all = all.concat(b.subjects); }); var any = findModule(all, opts.query); if (!hit || (any && !any.module && !any.sec)) hit = any;
+      // A weak match in the exam's own courses loses to a fuller one elsewhere: on NEET-SS "biostatistics sensitivity" opened
+      // Gynaecological Oncology and "abdominal examination" a neurology module (iPhone 2026-12-23).
+      else if (any && any.module && hit.module && (any.hits > hit.hits || (any.hits === hit.hits && hit.missing > any.missing))) hit = any; }
     st.stack = [renderHome];
     if (!hit) { push(renderHome); return toast("No module matches \u201c" + String(opts.query).slice(0, 60) + "\u201d. Pick one from the list."); }
+    if (!hit.module) {   // a whole subject: its module list, and the practice sheet when a count or a test was asked for
+      push(function () { renderSubject(hit.subject); });
+      if (setupOn() && (opts.n || opts.mode === "exam")) setupSubject(hit.subject, { n: Number(opts.n) || 0, mode: opts.mode === "exam" ? "exam" : "study" });
+      return;
+    }
     loadIndex(hit.subject).then(function () {
       var n = Math.max(1, Math.min(50, Number(opts.n) || SESSION)), md = opts.mode === "exam" ? "exam" : "study";
       push(function () { renderSubject(hit.subject); });
       // With the mode sheet the deep link opens the module and the sheet, set to the asked count and mode.
+      // "PYQs on diabetes": the module with its PYQ panel showing, not a fresh practice set.
+      if (opts.pyq && G.PREP_PYQ && G.PREP_PYQ._st) { G.PREP_PYQ._st.mf[hit.module] = "pyq"; return push(function () { renderModule(hit.subject, hit.module); }); }
       if (setupOn()) return openModule(hit.subject, hit.module, { n: n, mode: md });
       push(function () { renderModule(hit.subject, hit.module); });
       startModule(hit.subject, hit.module, md, n);
     });
   }
   function close() {
+    try { if (G.PREP_STARTUP && G.PREP_STARTUP.abort) G.PREP_STARTUP.abort(); } catch (e) {}
     stopTimer();
+    clearResultFx();
+    try { if (G.PREP_TOOLS) G.PREP_TOOLS.flush(); } catch (e) {}
+    try { if (G.PREP_PLAY) G.PREP_PLAY.leave(); } catch (e) {}
+    try { if (G.PREP_FOCUS) G.PREP_FOCUS.leave(); } catch (e) {}
+    try { if (G.PREP_BUDDY) G.PREP_BUDDY.leave(); } catch (e) {}
+    try { if (G.PREP_SOUND) G.PREP_SOUND.leave(); } catch (e) {}
+    try { if (G.PREP_MEDIGRAM) G.PREP_MEDIGRAM.leave(); } catch (e) {}
     try { if (G.PREP_ARENA && G.PREP_ARENA.leave) G.PREP_ARENA.leave(); } catch (e) {}
+    try { if (G.PREP_COHORT && G.PREP_COHORT.leave) G.PREP_COHORT.leave(); } catch (e) {}
+    try { if (G.PREP_METRICS) G.PREP_METRICS.closed(); } catch (e) {}
+    try { if (G.PREP_GOAL) G.PREP_GOAL.leave(); } catch (e) {}
     try { if (G.PREP_LESSONS) G.PREP_LESSONS.leave(); } catch (e) {}
     try { if (G.PREP_PYQ) G.PREP_PYQ.leave(); } catch (e) {}
     try { if (G.PREP_RAD) G.PREP_RAD.leave(); } catch (e) {}
     try { if (G.PREP_PLAN) G.PREP_PLAN.leave(); } catch (e) {}
     try { if (G.PREP_FLASH) G.PREP_FLASH.leave(); } catch (e) {}
+    try { if (G.STUDY) G.STUDY.leave(); } catch (e) {}
     try { if (G.PREP_SETUP) G.PREP_SETUP.leave(); } catch (e) {}
     try { if (G.PREP_ASK) G.PREP_ASK.leave(); } catch (e) {}
     try { if (G.PREP_IDS) G.PREP_IDS.leave(); } catch (e) {}
@@ -1702,6 +1996,54 @@
     if (grouped.length && G.PREP_ASK) h += askBtn("kyAsk", "Ask MaiK about my " + K.NAME + " pattern", "").replace("pa-ask", "pa-ask ky-ask");
     return h + "</section>";
   }
+  /* IQoach on home (owner 2026-11-29: the full section ate the screen and nobody understood it). A compact card in one
+     of three looks, chosen by localStorage smd_ky_home ("a", "b", "c"; anything else keeps the full section). The
+     mark's three rising bars stand for the three groups. A tap opens the full IQoach screen (renderKy). */
+  // Owner picked "b", the rising bars (2026-11-29): the default. "full" brings the old section back; "a" and "c" stay.
+  function kyLook() { try { var v = G.localStorage.getItem("smd_ky_home"); if (v === "full") return ""; return v === "a" || v === "c" ? v : "b"; } catch (e) { return "b"; } }
+  function coachHomeHtml() {
+    var look = kyLook(), CO = G.PREP_COACH;
+    if (!look || !CO) return coachSecHtml("home");
+    var K = CO.KYIQ, s = load(), exam = coachExam(s), td = today(), psubs = planSubjects();
+    var view = coachView(s, exam), due = CO.dueToday(s, td).coach;
+    if (psubs && psubs.length) {
+      var keep = {}; psubs.forEach(function (sb) { keep[sb.id] = 1; });
+      due = due.filter(function (t) { var sid = String(t || "").split("|")[0]; return !sid || !!keep[sid]; });
+    }
+    var n = { reread: 0, revise: 0, ready: 0, fresh: 0 };
+    view.topics.forEach(function (x) { if (n[x.group] != null) n[x.group]++; });
+    var grouped = n.reread + n.revise + n.ready, nd = due.length;
+    var dueTxt = nd ? nd + " due today" : "Nothing due today";
+    var hint = grouped ? "What to revise next, from your own answers" : "Answer " + K.MIN_N + " questions on a topic and IQoach sorts it for you";
+    var lbl = esc(K.NAME) + ". " + dueTxt + ". Read again " + n.reread + ", just revise " + n.revise + ", exam ready " + n.ready + ". Open IQoach";
+    var open = '<button type="button" class="ky-home ky-' + look + '" data-act="kyOpen" aria-label="' + lbl + '">';
+    // The mark on its own deep tile in both themes: the bright version reads, and it is the card's face (owner: "that's a really cool icon").
+    function tile(px) { return '<span class="ky-mt" style="width:' + px + "px;height:" + px + 'px"><img src="/prep/art/knowyouriq-mark-80.webp" srcset="/prep/art/knowyouriq-mark-80.webp 1x, /prep/art/knowyouriq-mark-120.webp 2x" alt="" width="' + Math.round(px * 0.86) + '" height="' + Math.round(px * 0.86) + '" decoding="async"></span>'; }
+    if (look === "c") {
+      var line = nd ? dueTxt : grouped ? n.reread + " to read again · " + n.ready + " exam ready" : hint;
+      if (!nd && n.fresh) line += " · " + n.fresh + " topic" + (n.fresh === 1 ? "" : "s") + " need " + K.MIN_N + " answers";
+      return open + tile(48) + '<span class="ky-hb"><b>' + esc(K.NAME) + "</b><small>" + esc(line) + "</small></span>" + ico("chev").replace("<svg", '<svg class="ky-hc"') + "</button>";
+    }
+    var head = tile(look === "a" ? 56 : 52) + '<span class="ky-hb"><b>' + esc(K.NAME) + "</b><small>" + esc(hint) + "</small></span>" +
+      '<span class="ky-due-b' + (nd ? " on" : "") + '">' + (nd ? "<b>" + nd + "</b> due" : "None due") + "</span>";
+    if (look === "a") {
+      return open + '<span class="ky-hh">' + head + '</span><span class="ky-cts">' +
+        [["reread", "Read again"], ["revise", "Just revise"], ["ready", "Exam ready"]].map(function (g) {
+          return '<span class="ky-ct ky-g-' + g[0] + '"><b>' + n[g[0]] + "</b>" + g[1] + "</span>";
+        }).join("") + "</span></button>";
+    }
+    // b: the counts as the mark's three rising bars (grey, gold, grey), height by share, the label under each.
+    var mx = Math.max(1, n.reread, n.revise, n.ready);
+    return open + '<span class="ky-hh">' + head + '</span><span class="ky-bars">' +
+      [["reread", "Read again", 14], ["revise", "Just revise", 20], ["ready", "Exam ready", 26]].map(function (g) {
+        var h = Math.round(g[2] + 36 * n[g[0]] / mx);
+        return '<span class="ky-bar ky-g-' + g[0] + '"><i style="height:' + h + 'px"></i><b>' + n[g[0]] + "</b><small>" + g[1] + "</small></span>";
+      }).join("") + "</span>" + (n.fresh ? '<span class="ky-fr">' + n.fresh + " more topic" + (n.fresh === 1 ? " needs " : "s need ") + K.MIN_N + " answers first</span>" : "") + "</button>";
+  }
+  function renderKy() {
+    var K = G.PREP_COACH && G.PREP_COACH.KYIQ;
+    paint(bar(K ? esc(K.NAME) : "IQoach", K ? esc(K.TAGLINE) : "", "back") + '<div class="pn-body pn-ky">' + coachSecHtml("home") + "</div>");
+  }
   /* coachResultHtml(r): this run's confidence outcomes (honest counts) plus where to revise first. */
   function coachResultHtml(r) {
     if (insightOn() && r && r.items) { var ih = insightHtml(r); if (ih) return ih; }
@@ -1774,7 +2116,7 @@
       seg += '<i class="ky-g-' + k + '" style="flex-grow:' + n + '"></i>';
       leg += '<li><i class="ky-g-' + k + '"></i><span>' + n + " " + esc(IN.GRID_LABEL[k].toLowerCase()) + "</span></li>";
     });
-    h += '<div class="ky-card ky-pad"><p class="pn-sec">How sure you were</p><span class="ky-grid pn-fills" aria-hidden="true">' + seg + '</span><ul class="ky-legend">' + leg + "</ul>" +
+    h += '<div class="ky-card ky-pad"><p class="pn-sec">How sure you were</p><span class="ky-grid" aria-hidden="true">' + seg + '</span><ul class="ky-legend">' + leg + "</ul>" +
       (an.grid.right + an.grid.wrong === an.answered ? '<p class="ky-note">You did not tap how sure you were. Tag questions to see confident errors and lucky guesses.</p>' : "") + "</div>";
     // 2. Weak by question type, this set with the all-time tick.
     var rows = IN.ASPECTS.filter(function (a) { return an.types[a.id].n; }).map(function (a) { var t = an.types[a.id]; return { a: a, t: t, acc: t.ok / t.n }; });
@@ -1804,7 +2146,7 @@
     // 6. Where to revise first (topic) and the one optional AI button.
     var view = coachView(s, coachExam(s)), first = null;
     view.topics.forEach(function (x) { if (!first && x.group !== "fresh" && x.group !== "ready") first = x; });
-    if (first) h += '<p class="ky-txt">Revise first: <b>' + coachTopicName(first.t) + "</b>" + kyTierChip(first) + " <small>" + esc(first.tierWhy || first.why) + "</small></p>";
+    if (first) h += '<div class="ky-card ky-revise"><p class="ky-txt">Revise first: <b>' + coachTopicName(first.t) + "</b>" + kyTierChip(first) + " <small>" + esc(first.tierWhy || first.why) + "</small></p></div>";
     if (G.PREP_ASK && an.fix.length) h += askBtn("kypattern", "Explain my pattern", "").replace("pa-ask", "pa-ask ky-ask");
     return h + "</section>";
   }
@@ -1874,8 +2216,9 @@
     }, function () { toast("This topic did not load. Check the connection and try again."); });
   }
   // A row in a grouped list: icon, title, one line of detail, chevron.
-  function row(act, icon, title, sub, attrs) {
-    return '<button type="button" class="pn-row" data-act="' + act + '"' + (attrs || "") + '><span class="pn-ri" aria-hidden="true">' + icon + '</span><span class="pn-rb"><b>' + title + "</b><small>" + sub + "</small></span>" + ico("chev") + "</button>";
+  // done: the row's set is finished (a read lesson, a done paper); it shows the done tick and still opens to redo.
+  function row(act, icon, title, sub, attrs, done) {
+    return '<button type="button" class="pn-row' + (done ? " pn-isdone" : "") + '" data-act="' + act + '"' + (attrs || "") + '><span class="pn-ri" aria-hidden="true">' + icon + '</span><span class="pn-rb"><b>' + title + "</b><small>" + sub + "</small></span>" + doneTick(done) + ico("chev") + "</button>";
   }
   /* The stored NEET-SS group, or null. Home, the custom module and the hub narrow to it; switching it clears
      nothing else (history, bookmarks and confidence stay in the store). */
@@ -1911,7 +2254,13 @@
       if (grid) grid.innerHTML = subs.map(function (sb) { return tile(sb, st.ix[sb.id]); }).join("");
     });
   }
+  /* Lean home (owner 2026-12-13, Bet 5 of vault/plans/prep-competitor-audit-2026-12-12.md): the goal card and The Daily
+     lead; Practise showed 4 tiles and More practice opened the rest (owner 2026-12-28: all tiles visible, Focus included);
+     Play shows 3 games and More games. Every row stays in the page. Flag smd_prep_lean default ON; "0" or ?lean=0 is the
+     previous home. The usage counters (prep-metrics.js) decide what comes back. */
+  function leanOn() { try { var q = (G.location.search.match(/[?&]lean=([^&]+)/) || [])[1]; if (q != null) return q === "1" || q === "on"; return G.localStorage.getItem("smd_prep_lean") !== "0"; } catch (e) { return true; } }
   function renderHome() {
+    var lean = leanOn();
     var s = load(), ex = examOf(s.exam), scope = ssScope(), subs = scope ? planSubjects() : subjectsOf(s.exam), arena = arenaOn();
     // The exam is asked once (onboarding, prep-plan.js) and kept in the synced store; it changes only in Settings (the
     // plan sheet's Exam row), so home shows no exam switcher. Without prep-plan.js the old exam tabs stay.
@@ -1919,52 +2268,82 @@
     var tabs = plan ? "" : '<div class="pn-tabs" role="tablist" aria-label="Exam">' + EXAMS.map(function (e) {
       return '<button type="button" role="tab" class="pn-tab' + (e.id === ex.id ? " on" : "") + '" aria-selected="' + (e.id === ex.id) + '" data-act="exam" data-v="' + e.id + '">' + esc(e.label) + "</button>";
     }).join("") + "</div>";
-    var nb = Object.keys(s.bm).length;
+    var nb = Object.keys(s.bm).length, cut = !scope && !st.subsAll && subs.length > 7;
     // Back on home with every index already read: the subject rows and Solve next draw complete in the first paint, so
     // nothing above the kept scroll position grows after it is restored (no anchoring jump).
     var known = subs.every(function (sb) { return !!st.ix[sb.id]; }), nx0 = known ? solveNext(subs, st.ix, s, today(), s.exam) : null;
-    var you = (G.PREP_ARENA ? row("a-stats", ico("stats"), "My stats", "Accuracy by subject, the last 30 days") : "") +
+    /* Compact home (owner 2026-11-17: "overwhelming, more options, more scrolling"). With the tab bar (prep-nav.js) the rows
+       it already holds (You: stats, friends, accuracy, settings, notebook; Tests: mock exam) leave
+       home; without it they stay, so nothing is ever out of reach. */
+    var tabbed = !!G.PREP_NAV;
+    var you = (G.PREP_PLAY && G.PREP_PLAY.freezeRow ? G.PREP_PLAY.freezeRow(HOST) : "") + (tabbed ? "" : (G.PREP_ARENA ? row("a-stats", ico("stats"), "My stats", "Accuracy by subject, the last 30 days") : "") +
       (G.PrepSocial ? row("soc-open", ico("user"), "Friends and groups", "Challenge a friend, college boards") + row("soc-acc", ico("check"), "Accuracy", "Your public accuracy page") : "") +
-      (plan ? row("p-settings", ico("gear"), "Settings", "Exam: " + esc(exLabel) + " · plan and reminder") : "");
+      (plan ? row("p-settings", ico("gear"), "Settings", "Exam: " + esc(exLabel) + " · plan and reminder") : ""));
     /* Quiet home (2026-10-10, owner brief): the brand is the mark and the name in the bar (no banner, no painted sky).
        Top down: readiness and days to the exam, today's next task and the rest of the plan, practice, subjects, then
        the secondary figures (streak, today, level) and Compete. */
+    var qotdSec = (st.qotd && st.qotdDay === today() && st.qotdEx === s.exam ? '<section class="pn-qotd" id="pnQotd">' + qotdHtml(st.qotd) + "</section>" : '<section class="pn-qotd pn-qotd-wait" id="pnQotd" aria-hidden="true"></section>');
     paint(bar("PrepNucleus", esc(exLabel), "close", '<button type="button" class="pn-ib" data-act="find" aria-label="Search questions, lessons, pearls and IDs">' + ico("search") + '</button><button type="button" class="pn-ib" data-act="menu" aria-label="Menu">' + ico("menu") + "</button>") +
       tabs + '<div class="pn-body pn-home" id="pnHome">' +
-      // Readiness and Today's plan (prep-plan.js); the older Today card without it.
-      (G.PREP_PLAN ? G.PREP_PLAN.homeHtml(HOST) : '<h2 class="pn-h">Today</h2>' + planCard(s)) +
-      // IQoach (My coaching): due today, groups, pairs and Ask MaiK. Nothing without the coach file.
-      coachSecHtml("home") +
+      // Readiness, then Question of the day (owner 2026-11-17: under the score, above Today's plan), then Today's plan
+      // (prep-plan.js); the older Today card without it. IQoach sits after Practise.
       // Question of the day (prep50): one bank question a day, the same for the whole day; drawn once the subject indexes
       // are read (below). Hidden offline when its module is not on this phone.
-      (st.qotd && st.qotdDay === today() && st.qotdEx === s.exam ? '<section class="pn-qotd" id="pnQotd">' + qotdHtml(st.qotd) + "</section>" : '<section class="pn-qotd" id="pnQotd" hidden></section>') +
+      // Points, daily goal and weekly league (prep-goal.js) and The Daily (prep-arena.js, 19:00 to 23:00 IST), owner
+      // 2026-12-13: first on the lean home, under Today's plan otherwise.
+      // Lean home: the Daily first, the goal card right under the Question of the day (owner 2026-12-13)
+      (lean ? dailyCard(arena) : "") +
+      (G.PREP_PLAN ? G.PREP_PLAN.homeHtml(HOST, qotdSec + (lean ? goalCard() : "")) : qotdSec + (lean ? goalCard() : "") + '<h2 class="pn-h">Today</h2>' + planCard(s)) +
+      (lean ? "" : goalDaily(arena)) +
       '<h2 class="pn-h">Practise</h2>' +
       '<button type="button" class="pn-next" data-act="solvenext" id="pnNext"' + (nx0 ? ' data-s="' + esc(nx0.subject) + '" data-m="' + esc(nx0.module) + '"' : " hidden") + '><span class="pn-ri" aria-hidden="true">' + ico("target") + '</span><span class="pn-rb"><small>Solve next</small><b id="pnNextT">' + (nx0 ? esc(nextLabel(nx0)) : "") + "</b></span>" + ico("chev") + "</button>" +
-      '<div class="pn-group">' +
+      // PrepReels (prep-medigram.js): the one swipe feed (Play's Swipe feed opens it too).
+      (G.PREP_MEDIGRAM ? G.PREP_MEDIGRAM.homeHtml(HOST) : "") +
+      // With the tab bar the Practise rows are a grid of icon tiles (prep.css .pn-grid4), the same rows and actions.
+      // Owner 2026-12-28: every Practise tile visible on home, Focus included; no More practice collapse.
+      '<div class="pn-group' + (tabbed ? " pn-grid4" : "") + '">' +
+      row("mistakes", ico("x"), "My mistakes", fmt(Object.keys(s.mt).length) + " to fix") + (G.PREP_PLAN ? row("weak", ico("target"), "Weak areas", "Mistakes and modules under 60%") : "") +
+        (G.PREP_FLASH ? G.PREP_FLASH.homeRow(HOST) : "") + row("custom", ico("plus"), "Custom module", "Your own mix and count") +
       // Nucleus360 (prep-nucleus360.js): learn a topic A to Z. Was only a button inside a module; it leads the Practise group now.
       (G.PREP_NUCLEUS360 && G.PREP_NUCLEUS360.on() ? row("n360-hub", ico("grid"), "Nucleus360", "Learn a topic A to Z through MCQs") : "") +
+      (G.PREP_TT ? G.PREP_TT.homeRow(HOST) : "") +
+
       row("bookmarks", ico("bm"), "Bookmarks", fmt(nb) + " saved") +
-      row("custom", ico("plus"), "Custom module", "Your own mix and count") +
-      row("mistakes", ico("x"), "My mistakes", fmt(Object.keys(s.mt).length) + " to fix") +
-      row("mocks", ico("clock"), "Mock exam", "Full pattern, marked") +
-      (G.PREP_PLAN ? row("weak", ico("target"), "Weak areas", "Mistakes and modules under 60%") : "") +
       // Previous year papers (prep-pyq.js): NEET-PG recall papers only, so the row shows on that tab.
       (G.PREP_PYQ && s.exam === "neet-pg" ? G.PREP_PYQ.homeRow(HOST) : "") +
+      (tabbed ? "" : (G.PREP_TOOLS ? G.PREP_TOOLS.notebookRow(HOST) : "") + row("mocks", ico("clock"), "Mock exam", "Full pattern, marked")) +
       // Cards due (prep-flash.js): shows once the student has studied any module card.
-      (G.PREP_FLASH ? G.PREP_FLASH.homeRow(HOST) : "") +
+      
       (G.PREP_C ? row("c-home", ico("deck"), "Your decks", "Questions and cards from your PDF or notes") : "") +
+      // Focus (prep-focus.js): its own tile, amber so it is seen (owner 2026-11-28); Play's Focus row stays too.
+      (G.PREP_FOCUS ? G.PREP_FOCUS.homeRow(HOST) : "") +
+      (G.STUDY ? G.STUDY.homeRow(HOST) : "") +
+      // CliniX (clinix-bridge.js): today's CliniX topic, one tap into the clinical side.
+      (G.SMD_CX_BRIDGE ? G.SMD_CX_BRIDGE.prepHomeRow(row) : "") +
       "</div>" +
+      // IQoach (My coaching): due today, groups, pairs and Ask MaiK. Nothing without the coach file.
+      coachHomeHtml() +
+      (G.PREP_PLAY ? G.PREP_PLAY.homeHtml(HOST, lean) : "") +
       psHomeHtml(s) +
       (scope ? ssHomeSubjects(scope, subs, known) :
-      '<h2 class="pn-h">Subjects</h2><div class="pn-subs" id="pnGrid">' + subs.map(function (sb) { return tile(sb, known ? st.ix[sb.id] : null); }).join("") + "</div>") +
+      // The first 6 subjects, then "Show all" opens the rest in place (prep.css .pn-cut); every subject is also in Tests, QBank.
+      '<h2 class="pn-h">Subjects</h2><div class="pn-subs' + (cut ? " pn-cut" : "") + '" id="pnGrid">' + subs.map(function (sb) { return tile(sb, known ? st.ix[sb.id] : null); }).join("") + "</div>" +
+      (cut ? '<button type="button" class="pn-btn pn-subs-all" data-act="subs-all">Show all ' + subs.length + " subjects</button>" : "")) +
       // Secondary: streak, today and level (prep-plan.js), then the student's own pages and settings.
       (G.PREP_PLAN && G.PREP_PLAN.progressHtml ? G.PREP_PLAN.progressHtml(HOST) : '<h2 class="pn-h">You</h2>') +
       (you ? '<div class="pn-group pn-you">' + you + "</div>" : "") +
+      (G.PREP_COHORT && G.PREP_COHORT.enabled() ? '<div id="pnCohortHome">' + G.PREP_COHORT.homeHtml(HOST) + "</div>" : "") +
       (arena ? '<h2 class="pn-h">Compete</h2><div id="pnCompete">' + G.PREP_ARENA.homeHtml(HOST) + "</div>" : "") +
       (G.PrepPro ? G.PrepPro.homeHtml(HOST) : "") +
       '<p class="pn-note">Practice and progress stay on this device.</p></div>');
+    // Melting header (prep-lqh.js on liquid-header.js, owner 2026-12-16): added to home as it is, nothing in it changes;
+    // the score ring melts as the content scrolls over it and the title row pins. Off: home exactly as before.
+    if (G.PREP_LQH && G.PREP_LQH.on()) G.PREP_LQH.mounted(root);
+    if (G.PREP_COHORT && G.PREP_COHORT.enabled()) G.PREP_COHORT.homeMounted(HOST);
     if (arena) G.PREP_ARENA.homeMounted(HOST);
+    if (G.PREP_GOAL && G.PREP_GOAL.enabled()) G.PREP_GOAL.homeMounted(HOST);
     if (G.PrepPro) G.PrepPro.homeMounted(HOST);
+    if (G.PREP_PLAY && G.PREP_PLAY.homeMounted) G.PREP_PLAY.homeMounted(HOST);
     Promise.all(subs.map(function (sb) { return loadIndex(sb.id); })).then(function () {
       if (!st.open || st.stack[st.stack.length - 1] !== renderHome) return;
       var grid = root.querySelector("#pnGrid");
@@ -1973,7 +2352,13 @@
       if (G.PREP_PLAN) G.PREP_PLAN.homeMounted(HOST);
       if (nx && el) { el.hidden = false; el.setAttribute("data-s", nx.subject); el.setAttribute("data-m", nx.module); root.querySelector("#pnNextT").textContent = nextLabel(nx); }
       qotdMount(subs, s);
-    });
+    }, function () { var q = root && root.querySelector("#pnQotd.pn-qotd-wait"); if (q) q.hidden = true; });
+  }
+  // The goal card and The Daily card, in that order (each empty when its module is off or missing).
+  function goalCard() { return G.PREP_GOAL && G.PREP_GOAL.enabled() ? G.PREP_GOAL.cardHtml(HOST) : ""; }
+  function dailyCard(arena) { return arena && G.PREP_ARENA.dailyCardHtml ? G.PREP_ARENA.dailyCardHtml(HOST) : ""; }
+  function goalDaily(arena) {
+    return goalCard() + dailyCard(arena);
   }
   /* ---------- question of the day (prep50) ----------
      One real bank question a day: the day picks a module of the exam's subjects already on this phone, the day
@@ -2025,9 +2410,12 @@
   function qotdMount(subs, s) {
     var box = root && root.querySelector("#pnQotd");
     if (!box) return;
-    qotdPick(subs, s).then(function (it) {
+    qotdPick(subs, s).then(null, function () { return null; }).then(function (it) {
       box = root && root.querySelector("#pnQotd");
-      if (!box || !it || !st.open) return;
+      if (!box || !st.open) return;
+      // At the top of home its space is kept while it loads (no jump); no question today (offline, empty) drops it.
+      box.classList.remove("pn-qotd-wait"); box.removeAttribute("aria-hidden");
+      if (!it) { box.hidden = true; return; }
       st.qotd = it; st.qotdDay = today(); st.qotdEx = s.exam;
       patchHtml(box, qotdHtml(it)); box.hidden = false;
     });
@@ -2047,23 +2435,56 @@
   /* ---------- menu (prep50) ----------
      Everything PrepNucleus has outside the daily path, in one list from the home bar: the course (exam) and plan,
      Pro, downloads, stats, friends. Rows appear only for features that are loaded. */
+  /* The You card: the account's name and photo (window.SMD_ACCOUNT), the course and level. Tapping it opens the app's
+     Profile page (window.SMD_openProfile: name from sign-in, role, registration, hospital, speciality, city), raised above
+     PrepNucleus while it is open. Without an account layer it falls back to the PrepNucleus mark and is not a button. */
+  function meProfile() { try { var A = G.SMD_ACCOUNT; return (A && A.profile && A.profile()) || null; } catch (e) { return null; } }
+  function meCard(exLabel, lv, rank) {
+    var P = meProfile(), nm = P && P.signedIn ? String(P.name || "").trim() : "", pic = P && P.signedIn ? P.picture : "";
+    var who = nm ? nm.replace(/^(dr|prof)\.?\s+/i, "") : "", ini = (who.charAt(0) || "").toUpperCase();
+    var av = pic ? '<img src="' + esc(pic) + '" alt="" width="52" height="52" referrerpolicy="no-referrer" class="pn-me-pic">'
+      : ini ? '<span class="pn-me-ini">' + esc(ini) + "</span>"
+      : '<img src="/prep/art/logo-mark-prussian-96.webp" alt="" width="28" height="28" class="pn-lg-l"><img src="/prep/art/logo-mark-amber-96.webp" alt="" width="28" height="28" class="pn-lg-d">';
+    var title = nm ? esc(nm) : P && !P.signedIn ? "Guest" : esc(exLabel), sub = (nm || (P && !P.signedIn) ? esc(exLabel) + " · " : "") + "Level " + lv + " · " + esc(rank);
+    var inner = '<span class="pn-me-av" aria-hidden="true">' + av + '</span><span class="pn-tb"><b>' + title + "</b><small>" + sub + "</small></span>";
+    if (typeof G.SMD_openProfile !== "function") return '<section class="pn-me">' + inner + "</section>";
+    return '<button type="button" class="pn-me pn-me-btn" data-act="me-edit" aria-label="' + (P && !P.signedIn ? "Sign in or set up your profile" : "Edit profile") + '">' + inner +
+      '<span class="pn-me-ed">' + (P && !P.signedIn ? "Sign in" : "Edit") + "</span></button>";
+  }
+  /* The app's Profile sheet sits below this overlay (z-index 640 under 885); body.pn-over-sheet lifts it above while it is
+     open, and is dropped (and the menu redrawn with any new name) when it closes. */
+  function openProfile() {
+    var B = D.body; B.classList.add("pn-over-sheet");
+    try { G.SMD_openProfile(); } catch (e) { B.classList.remove("pn-over-sheet"); return; }
+    var sh = D.getElementById("hvSheet");
+    if (!sh || !G.MutationObserver) return;
+    var mo = new G.MutationObserver(function () {
+      if (sh.classList.contains("on")) return;
+      mo.disconnect(); B.classList.remove("pn-over-sheet");
+      if (root && root.querySelector(".pn-body.pn-menu")) rerender();
+    });
+    mo.observe(sh, { attributes: true, attributeFilter: ["class"] });
+  }
   function renderMenu() {
     var s = load(), ex = examOf(s.exam), plan = !!G.PREP_PLAN, choice = plan && s.pl && s.pl.exam && G.PREP_PLAN._pure.choiceOf(s.pl.exam), exLabel = choice && choice.tab === ex.id ? choice.label : ex.label;
     var lv = levelN(xpOfStore(s)), rank = rankOf(lv);
     paint(bar("Menu", "", "back") + '<div class="pn-body pn-menu">' +
-      '<section class="pn-me"><span class="pn-me-av" aria-hidden="true"><img src="/prep/art/logo-mark-prussian-96.webp" alt="" width="28" height="28" class="pn-lg-l"><img src="/prep/art/logo-mark-amber-96.webp" alt="" width="28" height="28" class="pn-lg-d"></span>' +
-      '<span class="pn-tb"><b>' + esc(exLabel) + "</b><small>Level " + lv + " · " + esc(rank) + "</small></span></section>" +
+      meCard(exLabel, lv, rank) +
       '<h2 class="pn-sec">Your course</h2><div class="pn-group">' +
       (plan ? row("p-settings", ico("gear"), "Exam and plan", "Exam: " + esc(exLabel) + " · daily goal and reminder") : "") +
       (G.PrepPro ? row("pro-open", ico("star"), "PrepNucleus Pro", "Your plan and what it includes") : "") +
       row("downloads", ico("dl"), "Offline content", "Lessons and cards kept offline; questions need a connection") +
       (G.PREP_IDS ? row("id-screen", ico("search"), "Open a shared ID", "A question or lesson a friend sent you") : "") +
       (G.PREP_QGEN && G.PREP_QGEN.canCreate() ? row("g-new", ico("bolt"), "Create a module with MaiK", G.PREP_QGEN.sub()) : "") +
+      (G.PREP_IMPORT ? row("g-imp", ico("dl"), "Import MCQs", "From a JSON template or a PDF, no AI cost") : "") +
       (G.PREP_QGEN && G.PREP_QGEN.isOwner() ? row("g-author", ico("gear"), "Author", "Owner only: write, check and stage new questions") : "") + "</div>" +
       '<h2 class="pn-sec">You</h2><div class="pn-group">' +
       (G.PREP_ARENA ? row("a-stats", ico("stats"), "My stats", "Accuracy by subject, the last 30 days, share your progress") : "") +
+      (G.PREP_COHORT && G.PREP_COHORT.enabled() ? row("ch-open", ico("trophy"), "College batch", "Weekly batch leaderboard") : "") +
       row("bookmarks", ico("bm"), "Bookmarks", fmt(Object.keys(s.bm).length) + " saved") +
       row("mistakes", ico("x"), "My mistakes", fmt(Object.keys(s.mt).length) + " to fix") +
+      (G.PREP_TOOLS ? G.PREP_TOOLS.notebookRow(HOST) + G.PREP_TOOLS.dataRow(HOST) : "") +
+      (G.PREP_MASCOT_PACK && G.PREP_BUDDY ? row("buddy", ico("user"), "Study buddy", G.PREP_MASCOT_PACK.label() === "Off" ? "Off" : esc(G.PREP_MASCOT_PACK.label()) + " · reacts to your answers") : "") +
       row("img-credits", ico("tag"), "Image credits", "Attribution for openly licensed images") +
       (G.PrepSocial ? row("soc-open", ico("user"), "Friends and groups", "Challenge a friend, college boards") + row("soc-acc", ico("check"), "Accuracy", "Your public accuracy page") : "") + "</div>" +
       '<p class="pn-note">Practice and progress stay on this device.</p></div>');
@@ -2095,7 +2516,7 @@
       '<p><strong>Title:</strong> ' + esc(title) + '</p>' +
       '<p><strong>Author:</strong> ' + esc(author) + '</p>' +
       '<p><strong>Licence:</strong> ' + (licUrl ? '<a href="' + esc(licUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(lic) + '</a>' : esc(lic)) + '</p>' +
-      (srcUrl ? '<p><strong>Source:</strong> <a href="' + esc(srcUrl) + '" target="_blank" rel="noopener noreferrer">View original source</a></p>' : '') +
+      (srcUrl ? '<p><strong>Reference:</strong> <a href="' + esc(srcUrl) + '" target="_blank" rel="noopener noreferrer">View original</a></p>' : '') +
       '</div>' +
       '<div class="pn-sheet-act"><button type="button" class="pn-btn pri" data-act="credit-close">Close</button></div>' +
       '</section>';
@@ -2118,7 +2539,7 @@
             '<h3>' + esc(c.title || c.id) + '</h3>' +
             '<p class="pn-mut"><small>' + esc(c.subject ? c.subject.toUpperCase() : "") + (c.author ? ' · ' + esc(c.author) : '') + '</small></p>' +
             '<p>Licence: ' + (c.licenceUrl ? '<a href="' + esc(c.licenceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(c.licence || "Open licence") + '</a>' : esc(c.licence || "Open licence")) + '</p>' +
-            (c.sourceUrl ? '<p><a href="' + esc(c.sourceUrl) + '" target="_blank" rel="noopener noreferrer"><small>Original source</small></a></p>' : '') +
+            (c.sourceUrl ? '<p><a href="' + esc(c.sourceUrl) + '" target="_blank" rel="noopener noreferrer"><small>Original reference</small></a></p>' : '') +
             '</article>';
         }).join("");
     }).catch(function () {
@@ -2171,6 +2592,8 @@
         (mods.length ? '<span class="pn-subbar pn-fills" aria-hidden="true">' + seg("d", done) + seg("p", part) + seg("n", nm - done - part) + '</span><span class="pn-subkey"><span><i class="d"></i>' + done + ' completed</span><span><i class="p"></i>' + part + ' in progress</span><span><i class="n"></i>' + (mods.length - done - part) + " not started</span></span>" : "") + "</section>";
       // Cross-listed modules (prep/taxonomy/crosslist.json): the same disease taught in other subjects, in this
       // subject's list under its own title with the union count. Same rows, same styles, nothing new to learn.
+      var ad = filterModules(ix.topics.filter(function (t) { return t.group === "added"; }), prog, st.filter, s.exam);
+      if (ad.length) html += '<h2 class="pn-sec">Added modules</h2><ol class="pn-mods">' + ad.map(function (t) { return modRow(sid, t, prog, s, null); }).join("") + "</ol>";
       var xl = filterModules(ix.topics.filter(function (t) { return t.group === "xlist"; }), prog, st.filter, s.exam);
       if (xl.length) html += '<h2 class="pn-sec">Cross-listed</h2><ol class="pn-mods">' + xl.map(function (t) { return modRow(sid, t, prog, s, null); }).join("") + "</ol>";
       var mixed = ix.topics.filter(function (t) { return t.group === "mixed"; })[0];
@@ -2180,7 +2603,9 @@
       // Learn (prep-lessons.js, only when a module of this subject has a lesson), then "Start with last settings".
       var go = setupOn() && q ? '<button type="button" class="pn-btn pri pn-subgo" data-act="su-subject" data-s="' + esc(sid) + '">' + ico("play") + " Practise " + tx(sb.name) + "</button>" : "";
       var acts = go + lastBtn("subject", sid, ' data-s="' + esc(sid) + '"');
-      if (box) patchHtml(box, head + '<div class="pn-subacts" id="pnSubActs"' + (acts ? "" : " hidden") + ">" + acts + "</div>" + (html || '<p class="pn-empty">Nothing in this filter yet.</p>'));
+      // NEET-SS Medical Oncology papers, analysis and 30-day plan (prep-pyqss.js) live inside the subject (owner 2026-11-07).
+      var ys = G.PREP_PYQSS && sid === "ss-medical-oncology" ? '<h2 class="pn-sec">Previous year questions</h2><div class="pn-group">' + G.PREP_PYQSS.homeRow(HOST) + "</div>" : "";
+      if (box) patchHtml(box, head + '<div class="pn-subacts" id="pnSubActs"' + (acts ? "" : " hidden") + ">" + acts + "</div>" + ys + (html || '<p class="pn-empty">Nothing in this filter yet.</p>'));
       if (G.PREP_LESSONS && G.PREP_LESSONS.subjectButton) G.PREP_LESSONS.subjectButton(box && box.querySelector("#pnSubActs"), sid, ix.topics, HOST);
       if (G.PREP_IMGLEARN && G.PREP_IMGLEARN.subjectButton) G.PREP_IMGLEARN.subjectButton(box && box.querySelector("#pnSubActs"), sid, ix.topics, HOST);
     });
@@ -2261,7 +2686,7 @@
       if (!list.length) { toast("Nothing to practise here right now."); return rerender(); }
       runQuestions(list, kind === "exam" ? "exam" : "study", tx(topicOf(sid, mid).title));
     }, function () {
-      paint(bar("Questions", "", "back") + '<div class="pn-body"><p class="pn-err" role="alert">Questions need a connection. Check the connection and try again.</p><button type="button" class="pn-btn" data-act="start" data-k="' + kind + '">Try again</button></div>');
+      paint(bar("Questions", "", "back") + '<div class="pn-body"><p class="pn-err" role="alert">' + (G.PREP_BANK_MSG || String)("Questions need a connection. Check the connection and try again.") + '</p><button type="button" class="pn-btn" data-act="start" data-k="' + kind + '">Try again</button></div>');
       st.cur = { s: sid, m: mid };
     });
   }
@@ -2277,7 +2702,20 @@
     opts = opts || {};
     // PrepNucleus Pro (prep-pro.js): the free tier is checked when a set starts, never mid-set. Arena runs (custom) are free.
     if (!opts.custom && G.PrepPro && !G.PrepPro.can("questions", { items: items })) { rerender(); return G.PrepPro.openLimit("questions"); }
-    st.run = { m0: opts.custom ? null : snapNow(), items: items, i: 0, mode: mode, title: title, ans: items.map(function () { return -1; }), mark: {}, done: false, t0: Date.now(), limit: opts.untimed || opts.qsec ? 0 : opts.limit || (mode === "exam" ? items.length * ex.sec : 0), qsec: opts.qsec || 0, scheme: opts.scheme || null, custom: opts.custom || null };
+    // Option shuffle (prep-shuffle.js, smd_prep_shuffle default ON): items are cloned with permuted options, so
+    // scoring, review and records all read the one order the student saw. Custom runs shuffle too (phase 2):
+    // a custom submit that speaks stored indices unmaps at its seam (Arena events answersOf and key mapping),
+    // while Boss and Revenge compare shown answers with shown keys. A resumed saved session carries
+    // its seed back (opts.shufSeed, saved by sessPack) so its answers still point at the tapped options; a
+    // resume with no seed (saved before the shuffle existed) is not shuffled either.
+    var shufSeed = null;
+    if (G.PREP_SHUFFLE && G.PREP_SHUFFLE.enabled() && !(opts.resume && !opts.shufSeed)) {
+      var shufOwner = "";
+      try { shufOwner = G.localStorage.getItem("smd_prep_owner") || ""; } catch (e) {}
+      shufSeed = String(opts.shufSeed || (shufOwner + ":" + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36)));
+      items = G.PREP_SHUFFLE.shuffleItems(items, shufSeed);
+    }
+    st.run = { m0: opts.custom ? null : snapNow(), xp0: opts.custom || opts.norec ? null : xpOfStore(load()), items: items, i: 0, mode: mode, title: title, ans: items.map(function () { return -1; }), mark: {}, done: false, t0: Date.now(), limit: opts.untimed || opts.qsec ? 0 : opts.limit || (mode === "exam" ? items.length * ex.sec : 0), qsec: opts.qsec || 0, scheme: opts.scheme || null, custom: opts.custom || null, shufSeed: shufSeed };
     // IQoach capture (prep-coach.js): one confidence chip per question, null until tapped (skippable),
     // plus the confused pair. Shown in every mode; ignoring them changes nothing about the run.
     st.run.conf = items.map(function () { return null; });
@@ -2291,7 +2729,18 @@
     // A set made by the student (practice setup sheet, custom module) is saved when it finishes (psSave); a re-practise
     // of a whole saved set updates that set (psId).
     if (opts.save && !opts.custom) st.run.save = opts.save;
+    // Done ticks (owner 2026-11-28): a set with a doneKey (a PYQ paper, a subject of it, a day of a plan) is stamped done
+    // in s.dn when it finishes complete (doneRun); onDone lets the caller keep its own record too. A redo stamps it again.
+    if (opts.doneKey) st.run.doneKey = String(opts.doneKey);
+    if (typeof opts.onDone === "function") st.run.onDone = opts.onDone;
+    // Play runs (prep-play.js): onAnswer(r, k) after each answer, onRender(r) after each paint of a question, norec =
+    // answers are not recorded (battle replays carry no bank id).
+    if (opts.onAnswer) st.run.onAnswer = opts.onAnswer;
+    if (opts.onRender) st.run.onRender = opts.onRender;
+    if (opts.norec) st.run.norec = true;
     if (opts.psId) st.run.psId = opts.psId;
+    // How others answered (prep-tools.js): asked once per question, drawn after the answer when it has arrived.
+    if (G.PREP_TOOLS) { G.PREP_TOOLS.bind(HOST); if (!opts.custom) G.PREP_TOOLS.prefetch(items); }
     st.stack.push(renderRun);
     nav(1);
     if (st.run.sc && opts.resume) secResume(st.run);
@@ -2492,7 +2941,7 @@
   // Owner rule (2026-10-07): no authorship or source line on questions; content credits live in the Terms and Privacy pages.
   // A previous-year question still names its paper (exam, year, memory-based recall), which is the paper type, not the origin.
   function provLine(it) { return it._py && G.PREP_PYQ ? G.PREP_PYQ.prov(it) : ""; }
-  function provHtml(it) { var l = provLine(it); return l ? '<p class="pn-prov">' + l + "</p>" : ""; }
+  function provHtml(it) { var l = provLine(it), sl = G.PREP_C && G.PREP_C.srcLink ? G.PREP_C.srcLink(it) : ""; return (l ? '<p class="pn-prov">' + l + "</p>" : "") + sl; }
   function outdatedHtml(it) { return isOutdated(it) ? '<p class="pn-guide">Guideline changed, check current version.</p>' : ""; }
   /* Round 3 focus mode. The progress strip: one segment per question up to 30 (right, wrong or answered, the current one
      lit), a plain fill beyond that. The streak counts right answers in a row in this set, ending at the current question. */
@@ -2501,6 +2950,19 @@
     if (r.mode !== "study") return 0;
     for (var i = r.i; i >= 0 && r.ans[i] >= 0 && r.ans[i] === r.items[i].a; i--) n++;
     return n;
+  }
+  /* Owner 2026-11-11: right answers in a row earn a confetti burst with the celebration buzz, at 3, 5, 10 and every 10
+     after. Practice only (runStreak is 0 in a mock or test, which shows no answers). A milestone fires once per run. */
+  function streakMilestone(n) { return n === 3 || (n >= 5 && n % 5 === 0); }   // 3, then every 5 (owner 2026-12-01)
+  function streakCele(r) {
+    try {
+      if (r.mode !== "study" || r.ans[r.i] !== r.items[r.i].a) return;
+      var n = runStreak(r); if (!streakMilestone(n)) return;
+      r.celeAt = r.celeAt || {}; if (r.celeAt[r.i]) return; r.celeAt[r.i] = 1;
+      // 5, 10, 15...: the selected buddy's full-screen celebration when it has one on the phone, else the confetti
+      if (n >= 5 && G.PREP_MASCOT_PACK && G.PREP_MASCOT_PACK.celebrate && G.PREP_MASCOT_PACK.celebrate(n)) return;
+      if (G.SMD_CELEBRATE && G.SMD_CELEBRATE.confetti) G.SMD_CELEBRATE.confetti({ count: n >= 10 ? 170 : 110, haptic: true });
+    } catch (e) {}
   }
   function qprogHtml(r) {
     var cs0 = secCur(r), lo0 = cs0 && r.phase !== "between" ? cs0.from : 0, its = cs0 && r.phase !== "between" ? r.items.slice(cs0.from, cs0.to) : r.items;
@@ -2534,21 +2996,286 @@
   }
   /* The explanation under the answer: the key line and topic notes when the item has x, else its stored text (old "*"
      bullets made into a list), else a plain "not written yet" line. */
-  function whyHtml(it, xo, why, L) {
+  /* Redrawn clinical figures (smd_redraw_figs flag): lazy-loaded once from redraw-figures-links.json
+     and shared across PrepNucleus MCQs, Lessons, and Flashcards via HOST. */
+  var rfData = null, rfP = null;
+  var RF_ZOOM_SVG = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg>';
+  function redrawFigsOn() {
+    try {
+      if (G.SMD_IMGLIB && typeof G.SMD_IMGLIB.redrawFigsOn === "function") return !!G.SMD_IMGLIB.redrawFigsOn();
+      var q = (G.location && G.location.search ? String(G.location.search) : "").match(/[?&]redrawfigs=([^&]+)/);
+      if (q && q[1] != null) return q[1] === "1" || q[1] === "on" || q[1] === "true";
+      if (G.SMD_FLAGS && typeof G.SMD_FLAGS.isOn === "function") return !!G.SMD_FLAGS.isOn("smd_redraw_figs");
+      return !!(G.localStorage && G.localStorage.getItem("smd_redraw_figs") !== "0");
+    } catch (e) { return false; }
+  }
+  function loadRedrawLinks() {
+    if (!redrawFigsOn()) return Promise.resolve(null);
+    if (rfData) return Promise.resolve(rfData);
+    if (rfP) return rfP;
+    var p = (G.SMD_IMGLIB && typeof G.SMD_IMGLIB.loadRedrawLinks === "function")
+      ? G.SMD_IMGLIB.loadRedrawLinks()
+      : (G.SMD_CONTENT && G.SMD_CONTENT.fetchJSON
+          ? G.SMD_CONTENT.fetchJSON("/kb/imglib/redraw-figures-links.json")
+          : (G.fetch ? G.fetch("/kb/imglib/redraw-figures-links.json").then(function (r) { if (!r || !r.ok) throw new Error(r && r.status); return r.json(); }) : Promise.resolve(null)));
+    rfP = Promise.resolve(p).then(function (d) { rfData = d; return d; }).catch(function () { rfP = null; return null; });
+    return rfP;
+  }
+  function redrawSrcUrl(raw) {
+    var s = String(raw || "");
+    if (!s) return "";
+    if (G.KBFigure && G.KBFigure.apiUrl) return G.KBFigure.apiUrl(s);
+    if (s.charAt(0) === "/" && G.SMD_API_BASE) s = G.SMD_API_BASE + s;
+    if (G.PREP_BANK_CLIENT && G.PREP_BANK_CLIENT.signImageUrl) return G.PREP_BANK_CLIENT.signImageUrl(s);
+    return s;
+  }
+  function redrawFigsHtml(figs, actName, extraCls) {
+    if (!figs || !figs.length) return "";
+    var act = actName || "rfig-zoom", cls = extraCls ? " " + extraCls : "";
+    return '<div class="pn-rfigs" role="group" aria-label="Redrawn clinical figures">' + figs.slice(0, 6).map(function (f) {
+      var u = redrawSrcUrl(f.s), ar = Number(f.ar);
+      var st = (ar > 0 && isFinite(ar)) ? ' style="--ar:' + ar.toFixed(4) + '"' : "";
+      var attrs = (G.KBFigure && G.KBFigure.imgAttrs) ? G.KBFigure.imgAttrs(u) : 'src="' + esc(u) + '"';
+      var leg = f.c || f.t || "";
+      var cap = f.c ? (f.t + ": " + f.c) : f.t;
+      var zoomHint = '<span class="pn-rfig-o"><span class="pn-vzi" aria-hidden="true">' + RF_ZOOM_SVG + "</span><span>Tap to enlarge</span></span>";
+      var figCap = (G.KBFigure && G.KBFigure.redrawCaptionHtml)
+        ? G.KBFigure.redrawCaptionHtml(f, { titleClass: "pn-rfig-t", legendClass: "pn-rfig-c", creditClass: "pn-rfig-cr", extraHtml: zoomHint })
+        : ('<figcaption class="smd-rfig-cap"><b class="smd-rfig-t pn-rfig-t">' + esc(f.t) + "</b>" +
+          (leg ? '<span class="smd-rfig-leg pn-rfig-c">' + esc(leg) + "</span>" : "") +
+          '<span class="smd-rfig-cr pn-rfig-cr">Credits: StewardMD Original</span>' + zoomHint + "</figcaption>");
+      return '<figure class="pn-vfig pn-rfig' + cls + '">' +
+        '<button type="button" class="pn-vimg" data-act="' + esc(act) + '" data-u="' + esc(u) + '" data-id="' + esc(f.id || "") + '" data-cap="' + esc(cap) + '" data-leg="' + esc(leg) + '" aria-label="Enlarge figure: ' + esc(f.t) + '">' +
+        '<span class="pn-rfig-box"' + st + '><img class="pn-rfig-img" ' + attrs + ' alt="' + esc(f.a || f.t) + '" draggable="false" decoding="async" onerror="window.PREP_BANK_CLIENT&&window.PREP_BANK_CLIENT.resignImg&&window.PREP_BANK_CLIENT.resignImg(this)"></span></button>' +
+        figCap + "</figure>";
+    }).join("") + "</div>";
+  }
+  function rankFigsByText(figs, text) {
+    if (!figs || figs.length <= 1 || !text) return figs ? figs.slice(0, 6) : [];
+    var ws = String(text).toLowerCase().replace(/[^a-z0-9]+/g, " ").split(" "), set = {};
+    for (var i = 0; i < ws.length; i++) if (ws[i].length > 2) set[ws[i]] = 1;
+    var scored = figs.map(function (f, idx) {
+      var hay = String((f.t || "") + " " + (f.tg ? f.tg.join(" ") : "")).toLowerCase().replace(/[^a-z0-9]+/g, " ").split(" "), sc = 0;
+      for (var j = 0; j < hay.length; j++) if (set[hay[j]]) sc++;
+      return { f: f, sc: sc, idx: idx };
+    });
+    scored.sort(function (a, b) { return b.sc - a.sc || a.idx - b.idx; });
+    return scored.slice(0, 6).map(function (x) { return x.f; });
+  }
+  function wireRedrawImgs(scope) {
+    if (scope && G.KBFigure && G.KBFigure.wire) G.KBFigure.wire(scope, { selector: "img.pn-rfig-img" });
+  }
+  function openRedrawZoom(btn) {
+    if (!btn) return false;
+    var im = btn.querySelector ? btn.querySelector("img") : null;
+    var cur = im && im.currentSrc ? im.currentSrc : "";
+    var attr = im ? (im.getAttribute("src") || "") : "";
+    var live = cur || (attr && attr.charAt(0) !== "#" && attr.indexOf("data:image/gif") !== 0 ? attr : "");
+    var raw = live || (im && im.getAttribute("data-kb-src")) || btn.getAttribute("data-u") || "";
+    var src = redrawSrcUrl(raw);
+    if (live && (live.indexOf("blob:") === 0 || live.indexOf("data:") === 0 || live.indexOf("sig=") >= 0)) src = live;
+    var cap = btn.getAttribute("data-cap") || "";
+    var leg = btn.getAttribute("data-leg") || cap;
+    var alt = (im && im.getAttribute("alt")) || cap || "Redrawn clinical figure";
+    if (G.PREP_VIEWER && G.PREP_VIEWER.open) return G.PREP_VIEWER.open({ src: src, alt: alt, caption: cap, legend: leg, isRedraw: true, from: btn });
+    var fig = null;
+    if (rfData && rfData.figures) fig = rfData.figures[btn.getAttribute("data-id")];
+    if (G.SMD_IMGLIB && G.SMD_IMGLIB.openList && fig) return G.SMD_IMGLIB.openList([fig], 0);
+    return false;
+  }
+  function rfKbOf(it) {
+    if (!it) return "";
+    if (it.kb) return String(it.kb);
+    var x = it.x;
+    if (!x) return "";
+    if (x.kb) return String(x.kb);
+    var l = x.links;
+    if (!l) return "";
+    if (l.kb) return Array.isArray(l.kb) ? String(l.kb[0] || "") : String(l.kb);
+    if (l.kb_ids && l.kb_ids.length) return String(l.kb_ids[0] || "");
+    return "";
+  }
+  function rfNormWords(s) {
+    return String(s || "").toLowerCase().replace(/[\u2019'"]/g, "")
+      .replace(/oedema/g, "edema").replace(/anaemia/g, "anemia").replace(/diarrhoea/g, "diarrhea")
+      .replace(/tumour/g, "tumor").replace(/labour/g, "labor").replace(/ae/g, "e").replace(/oe/g, "e")
+      .replace(/[^a-z0-9]+/g, " ").trim().split(" ").filter(Boolean).map(function (w) {
+        if (w.length > 4 && /ies$/.test(w)) return w.slice(0, -3) + "y";
+        if (w.length > 4 && /[^s]s$/.test(w) && !/(?:is|us|os)$/.test(w)) return w.slice(0, -1);
+        return w;
+      });
+  }
+  var RF_STOP = { and: 1, or: 1, of: 1, in: 1, the: 1, a: 1, an: 1, to: 1, for: 1, with: 1, on: 1, by: 1, from: 1, at: 1, as: 1, is: 1, are: 1, type: 1, sign: 1, cause: 1, stage: 1, feature: 1, symptom: 1, patient: 1, clinical: 1, management: 1, treatment: 1, diagnosis: 1 };
+  function rfMatchPyqFigs(hint) {
+    if (!rfData || !rfData.figures || !hint) return [];
+    var ws = rfNormWords(hint), set = {}, i;
+    for (i = 0; i < ws.length; i++) if (ws[i].length > 2 && !RF_STOP[ws[i]]) set[ws[i]] = 1;
+    var hNorm = ws.join(" ");
+    var isPreg = /\b(pregnancy|pregnant|gestational|obstetric|maternal|intrapartum|postpartum|antenatal|labor|preeclampsia|eclampsia)\b/.test(hNorm);
+    var isCan = /\b(cancer|carcinoma|sarcoma|malignancy|malignant|neoplasm|tumor|lymphoma|leukemia|melanoma|myeloma)\b/.test(hNorm);
+    var scored = [], ids = Object.keys(rfData.figures);
+    for (i = 0; i < ids.length; i++) {
+      var f = rfData.figures[ids[i]];
+      if (!f || !f.tg || !f.tg.length) continue;
+      var tNorm = rfNormWords(f.t).join(" ");
+      if (!isPreg && /\b(pregnancy|pregnant|gestational|obstetric|maternal|intrapartum|postpartum|antenatal|labor|preeclampsia|eclampsia)\b/.test(tNorm)) continue;
+      if (isCan && !/\b(cancer|carcinoma|sarcoma|malignancy|malignant|neoplasm|tumor|lymphoma|leukemia|melanoma|myeloma)\b/.test(tNorm + " " + rfNormWords((f.tg || []).join(" ")).join(" "))) continue;
+      var best = 0;
+      for (var ti = 0; ti < f.tg.length; ti++) {
+        var tws = rfNormWords(f.tg[ti]).filter(function (w) { return w.length > 2 && !RF_STOP[w]; });
+        if (tws.length < 2) continue;
+        var allHit = true;
+        for (var j = 0; j < tws.length; j++) if (!set[tws[j]]) { allHit = false; break; }
+        if (allHit) {
+          var sc = tws.length * 10 + (ti <= 1 ? 4 : 0);
+          if (sc > best) best = sc;
+        }
+      }
+      if (!best) continue;
+      var titleWs = rfNormWords(f.t).filter(function (w) { return w.length > 3 && !RF_STOP[w] && set[w]; });
+      if (!titleWs.length) continue;
+      scored.push({ f: f, sc: best + titleWs.length * 3 });
+    }
+    scored.sort(function (a, b) { return b.sc - a.sc; });
+    return scored.slice(0, 6).map(function (x) { return x.f; });
+  }
+  function mcqRedrawFigs(mid, hint, kbId, isPyq) {
+    if (!rfData || !rfData.figures) return [];
+    var ids = (mid && mid !== "pyq" && rfData.modules && rfData.modules[mid]) || null;
+    if ((!ids || !ids.length) && kbId && rfData.kb && rfData.kb[kbId]) ids = rfData.kb[kbId];
+    if (ids && ids.length) {
+      var list = ids.map(function (fid) { return rfData.figures[fid]; }).filter(Boolean);
+      return rankFigsByText(list, hint);
+    }
+    if (isPyq || mid === "pyq") return rfMatchPyqFigs(hint);
+    return [];
+  }
+  function mcqRedrawSlot(it, xo, why) {
+    if (!redrawFigsOn()) return "";
+    var mid = (it && (it._m || it.t)) || "", kbId = rfKbOf(it), isPyq = !!(it && it._py);
+    if (!mid && !kbId && !isPyq) return "";
+    var hint = String((it && (it.topic || it.dom)) || "") + " " + String((it && it.q) || "") + " " + String((xo && xo.x && xo.x.key) || why || "");
+    if (rfData) {
+      var figs = mcqRedrawFigs(mid, hint, kbId, isPyq);
+      return figs.length ? redrawFigsHtml(figs, "rfig-zoom", "pn-xfig") : "";
+    }
+    return '<div class="pn-rfig-slot" data-rf-m="' + esc(mid) + '" data-rf-kb="' + esc(kbId) + '" data-rf-py="' + (isPyq ? "1" : "") + '" data-rf-q="' + esc(hint.slice(0, 320)) + '"></div>';
+  }
+  function wireRedrawDom(scope) {
+    if (!scope || !redrawFigsOn()) return;
+    wireRedrawImgs(scope);
+    var slots = scope.querySelectorAll ? scope.querySelectorAll(".pn-rfig-slot[data-rf-m]") : [];
+    if (!slots || !slots.length) return;
+    loadRedrawLinks().then(function () {
+      if (!rfData) return;
+      for (var i = 0; i < slots.length; i++) {
+        var sl = slots[i];
+        if (!sl.isConnected || sl.getAttribute("data-rf-done")) continue;
+        sl.setAttribute("data-rf-done", "1");
+        var figs = mcqRedrawFigs(sl.getAttribute("data-rf-m"), sl.getAttribute("data-rf-q"), sl.getAttribute("data-rf-kb"), sl.getAttribute("data-rf-py") === "1");
+        if (figs.length) {
+          sl.innerHTML = redrawFigsHtml(figs, "rfig-zoom", "pn-xfig");
+          wireRedrawImgs(sl);
+        }
+      }
+    });
+  }
+
+  function whyHtml(it, xo, why, L, chosen) {
     // images placed in the explanation (imgPlace "exp") follow the notes, with the same tap to enlarge
     var fig = G.PREP_PYQ ? G.PREP_PYQ.figure(it, HOST, "exp") : "";
-    if (xo.x) return "<h3>Why " + L[it.a] + ' is right</h3><p class="pn-xkey">' + inlineMd(xo.x.key) + "</p>" + (xo.x.notes ? '<div class="pn-xnotes">' + mdLite(xo.x.notes) + "</div>" : "") + fig;
-    if (why) return "<h3>" + (xo.r ? "Why " + L[it.a] + " is right" : "Explanation") + '</h3><div class="pn-exp">' + (lfExp(why) || xfExp(why, it) || mdLite(legacyExp(why))) + "</div>" + fig;
-    if (fig) return "<h3>Explanation</h3>" + fig;
-    return '<p class="pn-mut">No explanation is stored for this question yet.</p>';
+    var rfig = mcqRedrawSlot(it, xo, why);
+    if (xo.x) return "<h3>Why " + L[it.a] + ' is right</h3><p class="pn-xkey">' + inlineMd(xo.x.key) + "</p>" + (xo.x.notes ? '<div class="pn-xnotes">' + mdLite(xo.x.notes) + "</div>" : "") + fig + rfig + (it._ax || it.ax ? '<p class="pn-mut pn-small pn-axby">Explanation written by MaiK AI. Report it if something looks wrong.</p>' : "");
+    if (why) return "<h3>" + (xo.r ? "Why " + L[it.a] + " is right" : "Explanation") + '</h3><div class="pn-exp">' + (lfExp(why) || xfExp(why, it) || mdLite(legacyExp(why))) + "</div>" + fig + rfig;
+    if (fig) return "<h3>Explanation</h3>" + fig + rfig;
+    // Nothing stored: MaiK writes one (autoExplain, /api/prep/explain), and the block fills in when it arrives.
+    if (!it || it._gone || !it.o) return '<p class="pn-mut">No explanation for this question.</p>' + rfig;
+    if (autoExplain(it) && explainOf(it).x) return whyHtml(it, explainOf(it), "", L, chosen);
+    return '<div class="pn-ax" data-ax="' + axKey(it) + '" data-ch="' + (chosen >= 0 ? chosen : -1) + '" role="status" aria-live="polite"><h3>Explanation</h3><p class="pn-mut">' + (axState[axKey(it)] === "fail" ? 'The explanation could not be loaded. <button type="button" class="pn-link" data-act="axretry" data-v="' + axKey(it) + '">Try again</button>' : "MaiK is writing the explanation for this question...") + "</p></div>" + rfig;
+  }
+  /* Auto explanations (owner 2026-11-20: "I shouldnt see a single mcq without explanation"). An item with no exp, x, r
+     or figure gets one written once by claude-haiku-5-5 on the server and kept there for every phone; this phone keeps
+     its own copy (localStorage smd_prep_ax, newest 400). The result is set on the item as x, so the answer screen, Ask
+     MaiK and the offline teacher all read it the same way as a bank explanation. */
+  var AX_LS = "smd_prep_ax", AX_MAX = 400, axState = {}, axMem = null, axItems = {};
+  function axKey(it) {
+    var str = JSON.stringify([String(it.q || ""), (it.o || []).map(String), it.a]), h = 5381, h2 = 52711;
+    for (var i = 0; i < str.length; i++) { var c = str.charCodeAt(i); h = ((h << 5) + h + c) | 0; h2 = ((h2 << 5) + h2 + c * 31) | 0; }
+    return "ax" + (h >>> 0).toString(36) + (h2 >>> 0).toString(36);
+  }
+  function axStore() {
+    if (axMem) return axMem;
+    try { axMem = JSON.parse(G.localStorage.getItem(AX_LS) || "{}") || {}; } catch (e) { axMem = {}; }
+    return axMem;
+  }
+  function axSave(k, x) {
+    var m = axStore(); m[k] = { x: x, t: Date.now() };
+    var ks = Object.keys(m);
+    if (ks.length > AX_MAX) ks.sort(function (p, q) { return m[p].t - m[q].t; }).slice(0, ks.length - AX_MAX).forEach(function (d) { delete m[d]; });
+    try { G.localStorage.setItem(AX_LS, JSON.stringify(m)); } catch (e) {}
+  }
+  function hasExplain(it) {
+    if (!it || it._gone || !it.o || !(it.a >= 0)) return true;
+    if (String(it.exp || "").trim()) return true;
+    var xo = explainOf(it);
+    if (xo.x || (xo.r && String(xo.r[it.a] || "").trim())) return true;
+    return !!(G.PREP_PYQ && ((it.img && it.imgPlace === "exp") || (it.ximg && it.ximg.length)));
+  }
+  function axApply(it, x) {
+    if (!x || typeof x.key !== "string") return false;
+    it.x = { key: x.key, notes: x.notes || "", others: x.others || {}, pearl: x.pearl || "" };
+    it._ax = 1;
+    return true;
+  }
+  /* autoExplain(it) -> true when the item has (or now has, from this phone's copy) an explanation; otherwise starts
+     the request once and returns false. On the reply every open placeholder for the item is filled in place. */
+  function autoExplain(it) {
+    if (hasExplain(it)) return true;
+    var k = axKey(it), m = axStore();
+    if (m[k] && axApply(it, m[k].x)) return true;
+    axItems[k] = it;
+    if (axState[k] === "busy" || axState[k] === "fail") return false;
+    axState[k] = "busy";
+    var u = G.SMD_AUTH && G.SMD_AUTH.currentUser;
+    (u && u.getIdToken ? u.getIdToken().then(null, function () { return null; }) : Promise.resolve(null)).then(function (tok) {
+      var h = { "Content-Type": "application/json" }; if (tok) h.Authorization = "Bearer " + tok;
+      return G.fetch(AX_API, { method: "POST", headers: h, body: JSON.stringify({ q: it.q, o: it.o, a: it.a }) });
+    }).then(function (res) { return res && res.ok ? res.json() : null; }).then(function (j) {
+      if (!j || !axApply(it, j.x)) throw new Error("ax");
+      axSave(k, it.x); axState[k] = "ok"; axFill(it, k);
+    }).then(null, function () { axState[k] = "fail"; axFill(it, k); });
+    return false;
+  }
+  // Fill (or mark failed) every placeholder for this question on screen, without repainting the page.
+  function axFill(it, k) {
+    var D = G.document; if (!D || !D.querySelectorAll) return;
+    var nodes = D.querySelectorAll('.pn-ax[data-ax="' + k + '"]'), L = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"];
+    for (var i = 0; i < nodes.length; i++) {
+      var n = nodes[i], ch = parseInt(n.getAttribute("data-ch"), 10);
+      if (axState[k] !== "ok") { n.outerHTML = whyHtml(it, explainOf(it), "", L, ch); continue; }
+      var xo = explainOf(it), rs = xo.r;
+      var others = rs ? it.o.map(function (o, j) { return j; }).filter(function (j) { return j !== it.a && rs[j] && String(rs[j]).trim(); }) : [];
+      others.sort(function (x, y) { return (y === ch) - (x === ch) || x - y; });
+      n.outerHTML = '<div class="pn-axdone">' + whyHtml(it, xo, "", L, ch) + (others.length ? '<h3>Why the others are wrong</h3><ul class="pn-why">' + others.map(function (j) {
+        return "<li" + (j === ch ? ' class="mine"' : "") + '><span class="pn-l">' + L[j] + "</span><p><small>" + (j === ch ? "Your pick: " : "") + lfOpt(it.o[j]) + "</small><span>" + xfInline(rs[j], it) + "</span></p></li>";
+      }).join("") + "</ul>" : "") + pearlHtml(it, xo) + "</div>";
+    }
+    try { wireRedrawDom(root); } catch (e) {}
   }
   /* One figure, every place it helps (fig-viewer.js registry): after the explanation, a "How it works" button when the question
      names a drug or class that has an interactive figure. A link only; the answer flow is unchanged. */
   function figRowHtml(it) {
     var F = G.SMD_FIG;
     if (!F || !F.matchText || !it || it._gone) return "";
-    var txt = [it.q, (it.o || []).join(" "), it.exp, it.kp].join(" "), m = F.matchText(txt, 1)[0];
-    return m ? '<div class="pn-figrow">' + F.chipHtml(m, "pn-chip pn-figchip", "fig-open") + "</div>" : "";
+    var txt = [it.q, (it.o || []).join(" "), stripWmMarks(it.exp), it.kp].join(" "), m = F.matchText(txt, 1)[0];
+    // The kind line under the title, so the row reads like its Learn more neighbours.
+    return m ? '<div class="pn-figrow">' + F.chipHtml(m, "pn-chip pn-figchip", "fig-open").replace(/<\/b><\/button>$/, "</b><small>Interactive figure</small></button>") + "</div>" : "";
+  }
+  // CliniX (clinix-bridge.js): the clinical-reasoning topic this question's module maps to, as a Learn more row.
+  function cxRowHtml(it) { try { return G.SMD_CX_BRIDGE && it && !it._gone ? G.SMD_CX_BRIDGE.prepRowHtml(it) : ""; } catch (e) { return ""; } }
+  // The Learn more group: one titled section holding the rows; nothing at all when there is nothing in it.
+  function lmGroup(inner) {
+    return inner ? '<section class="pn-lm" aria-label="Learn more"><h3 class="pn-lm-h">Learn more</h3><div class="pn-lm-list">' + inner + "</div></section>" : "";
   }
   function pearlHtml(it, xo) {
     var p = xo.x && xo.x.pearl ? xo.x.pearl : it.kp;
@@ -2615,28 +3342,40 @@
     if (r.t2) persistRun(r);
     syncClock(r);
     var locked = !!(r.qc && r.qc.out[r.i]);
+    // An item with no explanation starts MaiK writing one now, so it is usually ready by the time the answer shows.
+    if (r.items[r.i]) autoExplain(r.items[r.i]);
     // Learning Mode: an answer, or the time running out, shows the answer and the explanation.
     var it = r.items[r.i], chosen = r.ans[r.i], shown = r.mode === "study" && (chosen >= 0 || locked), s = load(), bm = !!s.bm[it.id], own = it._s === "deck";
     // PYQ items (prep-pyq.js) are not in a bank module file, so a bookmark could not reload them: no ribbon.
     var pyq = G.PREP_PYQ ? { tags: G.PREP_PYQ.chips(it, HOST), fig: G.PREP_PYQ.figure(it, HOST) } : { tags: "", fig: "" };
     // Radiology image series (prep-rad.js): the scroll stack sits under the image slot.
     if (G.PREP_RAD) pyq.fig += G.PREP_RAD.figure(it, HOST);
-    var L = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"];
+    var L = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"], TOOLS = G.PREP_TOOLS || null;
     var opts = it.o.map(function (o, k) {
       var cls = "pn-opt";
       if (shown) { if (k === it.a) cls += " right"; else if (k === chosen) cls += " wrong"; }
       else if (k === chosen) cls += " sel";
-      return '<li><button type="button" class="' + cls + '" data-act="answer" data-k="' + k + '"' + (locked ? " disabled" : shown ? ' aria-disabled="true"' : "") + ' aria-pressed="' + (k === chosen) + '"><span class="pn-l">' + L[k] + "</span><span>" + lfOpt(o) + "</span>" +
-        (shown && k === it.a ? '<span class="pn-mark">' + ico("check") + "</span>" : shown && k === chosen ? '<span class="pn-mark">' + ico("x") + "</span>" : !shown && k === chosen ? '<span class="pn-mark pn-pick" aria-hidden="true">' + ico("check") + "</span>" : "") + "</button></li>";
+      // Study tools (prep-tools.js): a crossed-out option dims until the answer shows; its toggle sits beside it.
+      var xs = TOOLS ? TOOLS.strikeBtn(r, k, shown, locked) : "";
+      if (xs && TOOLS.struck(r, k)) cls += " px-struck";
+      return '<li' + (xs ? ' class="px-ol"' : "") + '><button type="button" class="' + cls + '" data-act="answer" data-k="' + k + '"' + (locked ? " disabled" : shown ? ' aria-disabled="true"' : "") + ' aria-pressed="' + (k === chosen) + '"><span class="pn-l" data-n="' + (k + 1) + '">' + L[k] + "</span><span>" + lfOpt(o) + "</span>" +
+        (shown && k === it.a ? '<span class="pn-mark">' + ico("check") + "</span>" : shown && k === chosen ? '<span class="pn-mark">' + ico("x") + "</span>" : !shown && k === chosen ? '<span class="pn-mark pn-pick" aria-hidden="true">' + ico("check") + "</span>" : "") + "</button>" + xs + "</li>";
     }).join("");
     // Your own deck's questions stay on this phone: no bookmark (bookmarks reload from the bank) and no report.
     // Study: bookmark and, once answered, report, as labelled icon buttons in the bar.
     // Share IDs (prep-ids.js): share in the bar, the ID itself under the question (tap copies). Not your own deck's items.
     var IDS = !own && G.PREP_IDS ? G.PREP_IDS : null, qid = IDS ? IDS.ofItem(it) : null;
-    var acts = (qid ? IDS.shareBtn(qid) : "") + (own || it._py ? "" : '<button type="button" class="pn-ib' + (bm ? " on" : "") + '" data-act="bookmark" aria-pressed="' + bm + '" aria-label="' + (bm ? "Remove bookmark" : "Bookmark this question") + '">' + ico("bm", bm) + "</button>") +
+    var bmBtn = own || it._py ? "" : '<button type="button" class="pn-ib' + (bm ? " on" : "") + '" data-act="bookmark" aria-pressed="' + bm + '" aria-label="' + (bm ? "Remove bookmark" : "Bookmark this question") + '">' + ico("bm", bm) + "</button>";
+    var acts = (qid ? IDS.shareBtn(qid) : "") + (TOOLS ? TOOLS.noteBtn(it) : "") +
       (shown && (!own || it.qg) ? '<button type="button" class="pn-ib" data-act="report" aria-label="Report this question">' + ico("flag") + "</button>" : "");
     // A clock per question shows its figure in the progress row, at the end of the line (the bar keeps the title room).
     var clk = r.limit || r.qsec || r.sc ? (r.qc && r.qc.used ? "" : clockHtml(r)) : "";
+    // Bookmark, the most used, stays in the bar; share, note and report fold into one "More" button (a menu under it).
+    if ((acts.match(/<button/g) || []).length > 1) {
+      acts = '<span class="pn-more"><button type="button" class="pn-ib" data-act="actsmenu" aria-haspopup="true" aria-expanded="false" aria-label="More actions">' + ico("dots") + "</button>" +
+        '<div class="pn-qmenu" role="group" aria-label="Question actions" hidden>' + acts + "</div></span>";
+    }
+    acts = bmBtn + (G.PREP_PLAY && G.PREP_PLAY.micHtml ? G.PREP_PLAY.micHtml(r) : "") + acts;
     var right = r.mode === "exam" ? clk : acts || clk ? '<span class="pn-acts">' + clk + acts + "</span>" : "";
     var fb = "", revealFb = false;
     if (shown) {
@@ -2654,24 +3393,28 @@
       fb = '<section class="pn-fb ' + (ok ? "ok" : "no") + (fresh ? " pn-new" : "") + '" role="status" tabindex="-1">';
       fb += '<p class="pn-verdict' + (tup ? " pn-vtu" : "") + '"><span class="pn-vb" aria-hidden="true">' + ico(ok ? "check" : tup ? "clock" : "x") + "</span><span><b>" + (ok ? "Correct" : tup ? "Time up" : "Incorrect") + "</b>" + (ok ? "" : "<small>" + (tup ? "Not answered in time" : "You chose " + L[chosen]) + "</small>") + "</span></p>" +
         '<p class="pn-ans"><span class="pn-l">' + L[it.a] + '</span><span><small>Right answer</small>' + lfOpt(it.o[it.a]) + "</span></p>" +
-        (RX ? RX.body(it, { why: whyHtml(it, xo, why, L), pearl: (xo.x && xo.x.pearl) || it.kp || "", rs: rs, chosen: chosen, md: mdLite, inl: inlineMd }) :
-        whyHtml(it, xo, why, L) +
+        (TOOLS ? TOOLS.peerHtml(it, chosen) + TOOLS.noteHtml(it) : "") + (G.PREP_PLAY && !r.norec ? G.PREP_PLAY.mnHtml(it) : "") +
+        (RX ? RX.body(it, { why: whyHtml(it, xo, why, L, chosen), pearl: (xo.x && xo.x.pearl) || it.kp || "", rs: rs, chosen: chosen, md: mdLite, inl: inlineMd }) :
+        whyHtml(it, xo, why, L, chosen) +
         (others.length ? "<h3>Why the others are wrong</h3><ul class=\"pn-why\">" + others.map(function (k) {
           return "<li" + (k === chosen ? ' class="mine"' : "") + '><span class="pn-l">' + L[k] + "</span><p><small>" + (k === chosen ? "Your pick: " : "") + lfOpt(it.o[k]) + "</small><span>" + xfInline(rs[k], it) + "</span></p></li>";
         }).join("") + "</ul>" : "") +
-        pearlHtml(it, xo) + (G.PREP_REASON && G.PREP_REASON.kmSlot ? G.PREP_REASON.kmSlot(it) : "")) +
-        figRowHtml(it) +
-        whyRowHtml(it, chosen, r.i) +
-        (it.rv && it.rv.old ? '<p class="pn-old">This may be outdated: check current guidance.</p>' : "") + outdatedHtml(it) +
+        pearlHtml(it, xo)) +
+        // Learn more (owner 2026-11-17: "a distinct section rather than a collection of floating buttons"): Know more
+        // targets, the interactive figure and Ask MaiK as one grouped list, every row the same height, icon and chevron.
         // Ask MaiK (prep-ask.js): on every answer, right or wrong, on this phone or online. Without prep-ask.js the
         // older offline-only button, shown only when MaiK runs on this phone.
+        lmGroup((RX ? "" : (G.PREP_REASON && G.PREP_REASON.kmSlot ? G.PREP_REASON.kmSlot(it) : "")) + figRowHtml(it) + cxRowHtml(it) +
         (G.PREP_ASK ? askBtn("ask", "Ask MaiK") :
-          !ok && !tup && G.PREP_TEACHER && G.PREP_TEACHER.ready && G.PREP_TEACHER.ready() ? '<button type="button" class="pn-btn" data-act="teach">Why is ' + L[chosen] + " wrong? Ask MaiK offline</button>" : "") +
+          !ok && !tup && G.PREP_TEACHER && G.PREP_TEACHER.ready && G.PREP_TEACHER.ready() ? '<button type="button" class="pn-btn" data-act="teach">Why is ' + L[chosen] + " wrong? Ask MaiK offline</button>" : "")) +
+        whyRowHtml(it, chosen, r.i) +
+        (it.rv && it.rv.old ? '<p class="pn-old">This may be outdated: check current guidance.</p>' : "") + outdatedHtml(it) +
+        (own && G.PREP_IMPORT && G.PREP_IMPORT.fixHtml ? G.PREP_IMPORT.fixHtml(it, L) : "") +
         (!ok && !own ? '<div class="pn-mtag" role="group" aria-label="Why did you miss it?"><span class="pn-mut pn-small">Why did you miss it?</span><div class="pn-wrap">' + MISTAKE_TAGS.map(function (t) {
           var on = (s.mt[it.id] || [])[2] === t[0];
           return '<button type="button" class="pn-chip' + (on ? " on" : "") + '" aria-pressed="' + on + '" data-act="mtag" data-v="' + t[0] + '">' + t[1] + "</button>";
         }).join("") + "</div></div>" : "") +
-        provHtml(it) + (it.qg && G.PREP_QGEN ? G.PREP_QGEN.provLine(it, HOST) : "") + (qid ? IDS.chip(qid) : "") + "</section>";
+        provHtml(it) + (it.qg && G.PREP_QGEN ? G.PREP_QGEN.provLine(it, HOST) : "") + (qid ? IDS.chip(qid) : "") + (G.PREP_PYQ ? G.PREP_PYQ.creditFoot(it, HOST) : "") + "</section>";
       // Nucleus360 (prep-nucleus360.js): inside a Nucleus360 session the concept rail + title go above the unchanged
       // explanation and the Chapter note below it. Without the file, or outside a session, fb is untouched.
       if (G.PREP_NUCLEUS360 && G.PREP_NUCLEUS360.wrap) fb = G.PREP_NUCLEUS360.wrap(fb, it);
@@ -2694,17 +3437,18 @@
       '<button type="button" class="pn-btn' + (r.mark[r.i] ? " on" : "") + '" data-act="markq" aria-label="Mark for review" aria-pressed="' + !!r.mark[r.i] + '">' + ico("flag", !!r.mark[r.i]) + " Mark</button>" +
       (r.i < r.items.length - 1 ? '<button type="button" class="pn-btn pri" data-act="next">Next</button>' : '<button type="button" class="pn-btn pri" data-act="submit">Submit</button>') + "</div>" +
       '<button type="button" class="pn-link" data-act="qgrid">' + ico("grid") + " All questions · " + r.ans.filter(function (a) { return a >= 0; }).length + " of " + r.items.length + " answered</button>"
-      : shown || locked ? '<div class="pn-navrow"><button type="button" class="pn-btn pri" data-act="next">' + (r.i < r.items.length - 1 ? "Next question" : "Finish") + " " + ico("next") + "</button></div>" : "";
+      : shown || locked ? '<div class="pn-navrow">' + (r.custom ? "" : '<button type="button" class="pn-btn' + (r.mark[r.i] ? " on" : "") + '" data-act="markq" aria-label="Mark for review" aria-pressed="' + !!r.mark[r.i] + '">' + ico("flag", !!r.mark[r.i]) + " Mark</button>") + '<button type="button" class="pn-btn pri" data-act="next">' + (r.i < r.items.length - 1 ? "Next question" : "Finish") + " " + ico("next") + "</button></div>" : "";
     // A swipe arrives from the side it was thrown toward (shared axis); taps and keys change the question in place.
     var enter = st.swipeIn ? (st.swipeIn > 0 ? " in-r" : " in-l") : "";
     st.swipeIn = 0;
     paint(bar(esc(r.title), cs ? esc(cs.label) + " · question " + (r.i - lo + 1) + " of " + cs.n : "Question " + (r.i + 1) + " of " + r.items.length, "back", right) + (cs ? secLineHtml(r) + secStripHtml(r) : tlHtml(r)) + qprogHtml(r) +
-      '<div class="pn-body pn-run"><div class="pn-qw' + enter + '" id="pnQw">' + kyIntro + pyq.tags + '<div class="pn-q">' + lfStem(it.q) + "</div>" + pyq.fig + '<ol class="pn-opts" type="A">' + opts + "</ol>" + lockNote + confRow + (qid && !fb && r.mode !== "exam" ? IDS.chip(qid) : "") + fb + nav + "</div></div>", shown ? ".pn-fb" : ".pn-opt");
+      '<div class="pn-body pn-run"><div class="pn-qw' + enter + '" id="pnQw">' + pyq.tags + '<div class="pn-q">' + lfStem(it.q) + "</div>" + pyq.fig + kyIntro + '<ol class="pn-opts" type="A">' + opts + "</ol>" + lockNote + confRow + (qid && !fb && r.mode !== "exam" ? IDS.chip(qid) : "") + fb + nav + "</div></div>", shown ? ".pn-fb" : ".pn-opt");
     if (G.PREP_REASON && G.PREP_REASON.fill) G.PREP_REASON.fill(HOST);
     if (revealFb) revealFeedback();
     tlSync(r);
     bindRunSwipe();
     if (G.PREP_RAD) G.PREP_RAD.mount(root);
+    if (r.onRender) { try { r.onRender(r); } catch (e) {} }
   }
   /* A fresh answer: the page stays where the finger was. When the verdict card starts below the fold, the body glides
      just far enough to show its first lines (never up, never past the card's top), 280 ms, instant under reduced motion. */
@@ -2775,30 +3519,99 @@
      taps the sheet's own scrim, so each module closes it its own way (focus return included). Touch and pen only; a
      sheet scrolled into its content scrolls first; form fields never start a drag. Transform and opacity only. */
   function bindSheetDrag() {
-    var g = null;
+    var g = null, flight = null, held = null;   // flight: in-flight WAAPI dismiss {a,sa,d,timer}; held: a caught settle {d,y,id,kind}
     var rm = function () { try { return G.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; } };
     var scrolled = function (t, sh) { for (var n = t; n && n !== sh.parentNode; n = n.parentNode) if (n.scrollTop > 0) return true; return false; };
     var put = function (d, y) {
       d.y = y; d.sh.style.transform = "translateY(" + y.toFixed(1) + "px)";
       if (d.scrim) d.scrim.style.opacity = String(Math.max(0, Math.min(1, 1 - y / (d.h * 1.1))).toFixed(3));
     };
+    // The sheet's painted Y right now (a running animation overrides the inline style).
+    var paintedY = function (sh) {
+      try {
+        var tr = G.getComputedStyle(sh).transform;
+        if (tr && tr !== "none") {
+          if (tr.indexOf("matrix3d(") === 0) return parseFloat(tr.slice(9, -1).split(",")[13]) || 0;
+          var m = /matrix\(([^)]+)\)/.exec(tr); if (m) return parseFloat(m[1].split(",")[5]) || 0;
+          var tp = /translateY\((-?[\d.]+)%\)/.exec(tr); if (tp) return (sh.offsetHeight || 400) * parseFloat(tp[1]) / 100;
+        }
+      } catch (x) {}
+      var pi = /translateY\((-?[\d.]+)px\)/.exec(sh.style.transform || ""); return pi ? parseFloat(pi[1]) || 0 : 0;
+    };
+    // Dismiss flight from fromY to off-screen; close() runs exactly once (finish or the
+    // fallback timer). A deliberate catch clears `flight` first, so neither path can fire.
+    var flyDismiss = function (d, fromY) {
+      var close = function () { if (d.scrim && d.scrim.isConnected) d.scrim.click(); };
+      if (rm() || !d.sh.animate) return close();
+      var ms = Math.round(Math.max(140, Math.min(260, (d.h - fromY) / Math.max(d.v || 0, 1.4)))), a, sa = null;
+      try {
+        a = d.sh.animate([{ transform: "translateY(" + fromY.toFixed(1) + "px)" }, { transform: "translateY(100%)" }], { duration: ms, easing: "cubic-bezier(.32, .72, 0, 1)", fill: "forwards" });
+        if (d.scrim) sa = d.scrim.animate([{ opacity: d.scrim.style.opacity || 1 }, { opacity: 0 }], { duration: ms, easing: "ease-out", fill: "forwards" });
+      } catch (x) { return close(); }
+      var f = { a: a, sa: sa, d: d, timer: 0 };
+      var once = function () { if (flight !== f) return; flight = null; G.clearTimeout(f.timer); close(); };
+      f.timer = G.setTimeout(once, ms + 80);
+      a.onfinish = once; a.oncancel = function () {};
+      flight = f;
+    };
+    // Hold the in-flight dismiss where it visually is; the scrim keeps its painted opacity.
+    var holdFlight = function (id) {
+      var f = flight; if (!f) return null;
+      flight = null; G.clearTimeout(f.timer);
+      var y = paintedY(f.d.sh), sop = null;
+      try { if (f.d.scrim) sop = G.getComputedStyle(f.d.scrim).opacity; } catch (x) {}
+      try { if (f.a.commitStyles) f.a.commitStyles(); } catch (x) {}
+      try { f.a.cancel(); } catch (x) {}
+      if (f.sa) { try { if (f.sa.commitStyles) f.sa.commitStyles(); } catch (x) {} try { f.sa.cancel(); } catch (x) {} }
+      if (f.d.scrim && sop !== null && sop !== undefined) f.d.scrim.style.opacity = sop;
+      f.d.sh.style.transform = "translateY(" + y.toFixed(1) + "px)";
+      return { d: f.d, y: y, id: id, kind: "dismiss" };
+    };
+    var resumeHeld = function (h) {
+      if (h.kind === "dismiss") { flyDismiss(h.d, h.y); return; }
+      var from = "translateY(" + h.y.toFixed(1) + "px)";
+      if (h.d.scrim) h.d.scrim.style.opacity = "";
+      if (!(G.PREP_MOTION && G.PREP_MOTION.settle && G.PREP_MOTION.settle(h.d.sh, from, "translateY(0px)"))) h.d.sh.style.transform = "";
+    };
     root.addEventListener("pointerdown", function (e) {
+      if (flight) {
+        var fsh = flight.d.sh;
+        if (!e.target || !fsh.contains(e.target)) return;      // touch elsewhere: the dismiss finishes normally
+        held = holdFlight(e.pointerId);
+      }
       if (g || e.pointerType === "mouse" || !e.target.closest) return;
       var sh = e.target.closest(".pn-sheet-wrap > .pn-sheet");
-      if (!sh || e.target.closest("input, select, textarea, label")) return;
-      g = { sh: sh, id: e.pointerId, x0: e.clientX, y0: e.clientY, y: 0, v: 0, on: false, top: !!e.target.closest(".pn-grab") || !scrolled(e.target, sh), h: sh.offsetHeight || 400, t0: Date.now(), hist: [], scrim: sh.parentNode.querySelector(".pn-scrim") };
+      if (!sh || e.target.closest("input, select, textarea, label")) return;   // a parked catch resumes on pointerup
+      var base = 0;
+      if (held && held.d.sh === sh) base = held.y;
+      else if (held) { var stale = held; held = null; resumeHeld(stale); }
+      else {
+        // Catch a snap-back settle (PREP_MOTION) the same way: freeze where it is painted.
+        try {
+          var ans = sh.getAnimations ? sh.getAnimations() : [];
+          // Only the WAAPI settle: CSS entrance animations/transitions must keep running untouched.
+          ans = ans.filter(function (an) { return !(an.animationName || an.transitionProperty); });
+          if (ans.length) {
+            var y0 = paintedY(sh);
+            ans.forEach(function (an) { try { if (an.commitStyles) an.commitStyles(); } catch (x) {} try { an.cancel(); } catch (x) {} });
+            if (y0) { base = y0; held = { d: { sh: sh, scrim: sh.parentNode.querySelector(".pn-scrim"), h: sh.offsetHeight || 400, v: 0 }, y: y0, id: e.pointerId, kind: "back" }; sh.style.transform = "translateY(" + y0.toFixed(1) + "px)"; }
+          }
+        } catch (x) {}
+      }
+      g = { sh: sh, id: e.pointerId, x0: e.clientX, y0: e.clientY, y: base, base: base, v: 0, on: false, caught: !!held, top: !!e.target.closest(".pn-grab") || !scrolled(e.target, sh), h: sh.offsetHeight || 400, t0: Date.now(), hist: [], scrim: sh.parentNode.querySelector(".pn-scrim") };
     });
     root.addEventListener("pointermove", function (e) {
       if (!g || e.pointerId !== g.id) return;
       var dy = e.clientY - g.y0, dx = e.clientX - g.x0, now = Date.now();
       if (!g.on) {
         if (Math.abs(dy) < 8 && Math.abs(dx) < 8) return;
-        if (!g.top || dy < 0 || Math.abs(dx) > Math.abs(dy)) { g = null; return; }
+        if (!g.top || dy < 0 || Math.abs(dx) > Math.abs(dy)) { g = null; return; }   // a parked catch resumes on pointerup
         g.on = true; g.sh.classList.add("pn-drag");
+        if (g.caught) { g.caught = false; held = null; }   // the drag decides now
         try { g.sh.setPointerCapture(g.id); } catch (x) {}
       }
       g.hist.push([now, e.clientY]); while (g.hist.length > 2 && now - g.hist[0][0] > 100) g.hist.shift();
-      put(g, dy >= 0 ? dy : -(-dy * 0.55 * g.h) / (g.h + 0.55 * -dy) * 0.4);
+      put(g, (g.base || 0) + (dy >= 0 ? dy : -(-dy * 0.55 * g.h) / (g.h + 0.55 * -dy) * 0.4));
     });
     // Without this the page would claim a downward drag at the top of a scrolling sheet as an overscroll. Native pass 2:
     // the non-passive touchmove sits on each sheet, not on the whole overlay. On iOS a non-passive touch listener makes
@@ -2811,6 +3624,13 @@
     Array.prototype.forEach.call(root.querySelectorAll(":scope > .pn-sheet-wrap"), arm);
     if (G.MutationObserver) new G.MutationObserver(function (ms) { ms.forEach(function (m) { Array.prototype.forEach.call(m.addedNodes, arm); }); }).observe(root, { childList: true });
     var end = function (e) {
+      if (held && e.pointerId === held.id && (!g || e.pointerId !== g.id || !g.on)) {
+        // Tap / lost axis lock on a caught sheet: resume the original settle and completion.
+        var h = held; held = null;
+        if (g && e.pointerId === g.id) g = null;
+        resumeHeld(h);
+        return;
+      }
       if (!g || e.pointerId !== g.id) return;
       var d = g; g = null;
       if (!d.on) return;
@@ -2818,17 +3638,9 @@
       // Release speed over the last 100 ms of movement; a window under 16 ms is too short to trust, so the whole drag.
       var h0 = d.hist[0], h1 = d.hist[d.hist.length - 1], now = Date.now();
       d.v = h0 && h1[0] - h0[0] >= 16 ? (h1[1] - h0[1]) / (h1[0] - h0[0]) : d.y / Math.max(16, now - d.t0);
-      var close = function () { if (d.scrim && d.scrim.isConnected) d.scrim.click(); };
       if (e.type === "pointerup" && d.y > 0 && (d.y > Math.min(160, d.h * 0.3) || d.v > 0.5)) {
         if (G.PREP_MOTION && G.PREP_MOTION.haptic) G.PREP_MOTION.haptic("light");
-        if (rm() || !d.sh.animate) return close();
-        var ms = Math.round(Math.max(140, Math.min(260, (d.h - d.y) / Math.max(d.v, 1.4)))), a;
-        try {
-          a = d.sh.animate([{ transform: "translateY(" + d.y.toFixed(1) + "px)" }, { transform: "translateY(100%)" }], { duration: ms, easing: "cubic-bezier(.32, .72, 0, 1)", fill: "forwards" });
-          if (d.scrim) d.scrim.animate([{ opacity: d.scrim.style.opacity || 1 }, { opacity: 0 }], { duration: ms, easing: "ease-out", fill: "forwards" });
-        } catch (x) { return close(); }
-        var once = function () { if (once.done) return; once.done = 1; close(); };
-        a.onfinish = once; G.setTimeout(once, ms + 80);
+        flyDismiss(d, d.y);
         return;
       }
       var from = "translateY(" + d.y.toFixed(1) + "px)";
@@ -2872,8 +3684,11 @@
   }
   function record(it, chosen, cap) {
     var s = load(), ok = chosen === it.a, td = today(), dk = deckKey(it._m || it.t);
+    // Shuffled clones speak shown indices here; the confusion matrix and the anonymous statistics are
+    // keyed by stored order, so both unmap (identity when the item was never shuffled). ok stays as compared.
+    var storedA = it._a0 != null ? it._a0 : it.a, storedCh = G.PREP_SHUFFLE ? G.PREP_SHUFFLE.unmapIndex(it, chosen) : chosen;
     C.review(s, dk, it.id, C.gradeFor(ok), td);
-    C.recordAnswer(s, dk, String(it.a), String(chosen));
+    C.recordAnswer(s, dk, String(storedA), String(storedCh));
     if (G.PrepPro) G.PrepPro.use("questions", { items: [it] });
     var ms = s.mod[it._m || it.t] || (s.mod[it._m || it.t] = { t: 0, ok: 0 });
     ms.t++; if (ok) ms.ok++; ms.last = td;
@@ -2893,7 +3708,8 @@
       var P = cf === "confused" && pr && ASSESS && ASSESS.cleanPair ? ASSESS.cleanPair(pr, (it.o || []).length || 4) : null;
       if (P) {
         if (!s.coach_pairs) s.coach_pairs = {};
-        CO.notePair(s.coach_pairs, tk, { q: it.id, a: P[0], b: P[1], ta: it.o[P[0]] || "", tb: it.o[P[1]] || "", ts: Date.now() });
+        var pA = G.PREP_SHUFFLE ? G.PREP_SHUFFLE.unmapIndex(it, P[0]) : P[0], pB = G.PREP_SHUFFLE ? G.PREP_SHUFFLE.unmapIndex(it, P[1]) : P[1];
+        CO.notePair(s.coach_pairs, tk, { q: it.id, a: pA, b: pB, ta: it.o[P[0]] || "", tb: it.o[P[1]] || "", ts: Date.now() });
       }
     }
     if (chosen >= 0 && insightOn()) G.PREP_INSIGHT.noteAnswer(s, it, ok, cf, td);
@@ -2902,6 +3718,18 @@
     if (G.PREP_PLAN) G.PREP_PLAN.noteAnswer(s, it._m || it.t, ok);
     if (G.PREP_NUDGES) G.PREP_NUDGES.studied();
     if (G.PREP_NATIVE) G.PREP_NATIVE.changed();
+    // Anonymous practice statistics (prep-tools.js, opt-in); a Tests 2 attempt sends its own from prep-tests.js.
+    if (G.PREP_TOOLS && !(st.run && st.run.t2)) G.PREP_TOOLS.noteAnswer(it, storedCh, msT, s.exam);
+    // Play (prep-play.js): the study hour, this month's subject counts, earned streak freezes.
+    if (G.PREP_PLAY && chosen >= 0) G.PREP_PLAY.noteAnswer(s, it, ok, td);
+    // Focus (prep-focus.js): answers given during a focus session count toward it and tag it by subject.
+    if (G.PREP_FOCUS && chosen >= 0) G.PREP_FOCUS.noteAnswer(it, ok);
+    // College cohort (prep-cohort.js, opt-in): per-day answered/correct counts for weekly batch board.
+    if (G.PREP_COHORT && chosen >= 0 && G.PREP_COHORT.noteAnswer) G.PREP_COHORT.noteAnswer(s, ok);
+    // Usage counters (prep-metrics.js): today's answer count only, never the question.
+    if (G.PREP_METRICS && chosen >= 0) G.PREP_METRICS.answer(ok);
+    // Nucleus points (prep-goal.js): 1 an answer, 1 more when right.
+    if (G.PREP_GOAL && chosen >= 0) G.PREP_GOAL.add("answer", ok);
     // Mistakes (bank questions only; a deck's questions live in Layer C storage): kept until answered right.
     // PYQ items live in their paper, not a module file, so My mistakes (which reloads modules) leaves them out.
     if (it._s !== "deck" && !it._py) { if (ok) delete s.mt[it.id]; else s.mt[it.id] = [it._s, it._m || it.t, (s.mt[it.id] || [])[2] || null, Date.now(), String(it.q || "").slice(0, 140)]; }
@@ -2914,8 +3742,15 @@
     if (r.qc) { var i0 = r.i; qtick(r); if (r.done || r.i !== i0 || r.qc.out[i0]) return; }   // the time ran out first: no answer after it
     if (r.sc) { secTick(r); if (r.done || r.phase === "between" || !inSec(r, r.i)) return; }   // a closed section never takes an answer
     if (r.changed && r.ans[r.i] >= 0 && r.ans[r.i] !== k) r.changed[r.i]++;
-    if (r.mode === "study") { if (r.ans[r.i] >= 0) return; r.ans[r.i] = k; r.fresh = st.kb ? -1 : r.i; r.kyHide = true; record(r.items[r.i], k, { conf: r.conf && r.conf[r.i], pair: r.confPair && r.confPair[r.i], ms: Date.now() - (r.qt0 || r.t0) }); }
+    // The buddy's "old mistake now right" (prep-buddy.js redeem): when this question was in My mistakes before this
+    // answer, keep when it was missed; record() drops it from My mistakes once it is answered right.
+    if (r.mode === "study" && !(r.ans[r.i] >= 0) && !r.norec) { var pm = (load().mt || {})[r.items[r.i].id]; if (pm) (r.wasWrong || (r.wasWrong = {}))[r.i] = pm[3] || 1; }
+    if (r.mode === "study") { if (r.ans[r.i] >= 0) return; r.ans[r.i] = k; r.fresh = st.kb ? -1 : r.i; r.kyHide = true; if (!r.norec) record(r.items[r.i], k, { conf: r.conf && r.conf[r.i], pair: r.confPair && r.confPair[r.i], ms: Date.now() - (r.qt0 || r.t0) }); }
     else r.ans[r.i] = k;
+    streakCele(r);
+    if (r.mode === "study" && G.PREP_BUDDY) { try { G.PREP_BUDDY.answered(r); } catch (e) {} }
+    // A run's own rule after each answer (prep-play.js boss lives); it may finish the run.
+    if (r.onAnswer) { try { r.onAnswer(r, k); } catch (e) {} if (r.done) return; }
     renderRun();
   }
   function finish() {
@@ -2933,15 +3768,49 @@
     if (r.custom) return r.custom.submit(r);
     if (r.qc) qcPause(r.qc, pnow());
     if (r.mode === "exam") r.items.forEach(function (it, i) { if (it._gone) return; var cf = r.conf && r.conf[i], cp = r.confPair && r.confPair[i], cm = (r.ms || [])[i] || 0; if (r.ans[i] >= 0) record(it, r.ans[i], { conf: cf, pair: cp, ms: cm }); else record(it, -1, cf); });
+    if (r.xp0 != null && !r.norec && !r.custom && !r.saved) r.xp1 = xpOfStore(load());
     // IQoach: each attempted topic's next review, from its current group (fresh topics left alone).
     coachFileReviews(r);
     // Tests 2: the attempt record (prep-assess.js result), daily completion, the saved session cleared.
     if (r.t2 && G.PREP_TESTS) { try { G.PREP_TESTS.finished(r); } catch (e) {} }
     if (r.save || r.psId) psSave(r);
-    if (r.scheme) { var sc = scoreMock(r.items, r.ans, r.scheme), s = load(); s.mh = (s.mh || []).concat([{ ts: Date.now(), label: r.title, marks: sc.marks, max: sc.max, n: r.items.length }]).slice(-20); save(); }
+    // Done ticks: a test submitted, or a practice set with every question answered (or timed out), counts as done.
+    if (doneRun(r)) {
+      if (r.doneKey) { var sd = load(); (sd.dn || (sd.dn = {}))[r.doneKey] = Date.now(); save(); }
+      if (r.onDone) { try { r.onDone(r); } catch (e) {} }
+    }
+    // Study tools: questions left marked for review go to My notebook; queued anonymous statistics are sent.
+    if (G.PREP_TOOLS) { try { G.PREP_TOOLS.finished(HOST, r); } catch (e) {} }
+    // ReWise (prep-timetable.js) reviews a grand test from its own misses: wq = the wrong or blank question ids (150 at
+    // most), wm = misses per module. Only the last 20 tests are kept.
+    if (r.scheme) {
+      var sc = scoreMock(r.items, r.ans, r.scheme), s = load(), wq = [], wm = {};
+      r.items.forEach(function (it, i) { if (it._gone || r.ans[i] === it.a || it._s === "deck" || it._py) return; var m = it._m || it.t; if (wq.length < 150) wq.push(it.id); if (m) wm[m] = (wm[m] || 0) + 1; });
+      s.mh = (s.mh || []).concat([{ ts: Date.now(), label: r.title, marks: sc.marks, max: sc.max, n: r.items.length, wq: wq, wm: wm }]).slice(-20); save();
+    }
     if (!st.kb) nav(1);   // the result arrives like a pushed screen (a key finish stays still)
     renderResult();
+    perfectCele(r);
+    if (G.PREP_BUDDY) { try { G.PREP_BUDDY.finished(r); } catch (e) {} }
     if (G.PREP_NATIVE) G.PREP_NATIVE.finished();
+  }
+  /* Owner 2026-11-11: every question right in a set of 5 or more (any module, practice or test) plays the
+     "You are the boss" clip (boss-cele.js). Once per finished set. */
+  function perfectCele(r) {
+    try {
+      var n = r.items.length; if (n < 5 || r.perfectDone) return;
+      for (var i = 0; i < n; i++) if (r.ans[i] !== r.items[i].a) return;
+      r.perfectDone = true;
+      var detail = n + " of " + n + " right" + (r.title ? " · " + String(r.title).replace(/<[^>]*>/g, "") : ""), key = "prepperfect:" + (r.t0 || Date.now());
+      // "You are the boss" only in a boss fight, which has its own win celebration (prep-play.js); a set gets the card.
+      // Never two at once (owner 2026-12-01): it waits for the study buddy's film to finish.
+      if (r.bossSid) return;
+      var go = function () {
+        if (G.PREP_MASCOT_PACK && G.PREP_MASCOT_PACK.celebrating && G.PREP_MASCOT_PACK.celebrating()) return setTimeout(go, 400);
+        if (G.SMD_CELEBRATE) G.SMD_CELEBRATE.show({ title: "100% correct", detail: detail, key: key, big: true });
+      };
+      setTimeout(go, 350);
+    } catch (e) {}
   }
   // Timer box (2026-10-10): the time a question took on average and how many ran out, when the set had a clock per question.
   function tstatHtml(r) {
@@ -2987,9 +3856,12 @@
      Wrong first when there is any. A filter with nothing in it stays visible but disabled. */
   var RV_LIST_MAX = 200;
   function reviewHtml(r) {
-    var sp = reviewSplit(r.items, r.ans, r.qc && r.qc.out, load().bm), f = r.rf && sp[r.rf] ? r.rf : (r.rf = reviewDefault(sp));
+    var sp = reviewSplit(r.items, r.ans, r.qc && r.qc.out, load().bm);
+    // Marked: the questions left marked for review in this set (shown only when there is any).
+    sp.mk = []; r.items.forEach(function (it, i) { if (r.mark && r.mark[i]) sp.mk.push(i); });
+    var f = r.rf && sp[r.rf] ? r.rf : (r.rf = reviewDefault(sp));
     var skipL = sp.out.length ? (sp.out.length === sp.skip.length ? "Time up" : "Skipped or time up") : "Skipped";
-    var F = [["all", "All"], ["wrong", "Wrong"], ["right", "Correct"], ["skip", skipL], ["bm", "Bookmarked"]];
+    var F = [["all", "All"], ["wrong", "Wrong"], ["right", "Correct"], ["skip", skipL], ["bm", "Bookmarked"]].concat(sp.mk.length ? [["mk", "Marked"]] : []);
     var list = sp[f].slice(0, RV_LIST_MAX); r.rvList = sp[f];
     return '<h2 class="pn-sec" id="pnRvH">Review</h2><div class="pn-filters pn-rvf" role="group" aria-labelledby="pnRvH">' + F.map(function (x) {
       var n = sp[x[0]].length, on = x[0] === f;
@@ -3027,11 +3899,11 @@
       var RX = G.PREP_REASON && G.PREP_REASON.has(it) ? G.PREP_REASON : null;
       var others = rs ? it.o.map(function (o, k) { return k; }).filter(function (k) { return k !== it.a && String(rs[k] || "").trim(); }) : [];
       others.sort(function (x, y) { return (y === a) - (x === a) || x - y; });
-      var ex = RX ? RX.body(it, { why: whyHtml(it, xo, why, L), pearl: (xo.x && xo.x.pearl) || it.kp || "", rs: rs, chosen: a, md: mdLite, inl: inlineMd }) :
-        whyHtml(it, xo, why, L) + (others.length ? '<h3>Why the others are wrong</h3><ul class="pn-why">' + others.map(function (k) {
+      var ex = RX ? RX.body(it, { why: whyHtml(it, xo, why, L, a), pearl: (xo.x && xo.x.pearl) || it.kp || "", rs: rs, chosen: a, md: mdLite, inl: inlineMd }) :
+        whyHtml(it, xo, why, L, a) + (others.length ? '<h3>Why the others are wrong</h3><ul class="pn-why">' + others.map(function (k) {
           return "<li" + (k === a ? ' class="mine"' : "") + '><span class="pn-l">' + L[k] + "</span><p><small>" + (k === a ? "Your pick: " : "") + lfOpt(it.o[k]) + "</small><span>" + xfInline(rs[k], it) + "</span></p></li>";
-        }).join("") + "</ul>" : "") + pearlHtml(it, xo) + (G.PREP_REASON && G.PREP_REASON.kmSlot ? G.PREP_REASON.kmSlot(it) : "");
-      ex += figRowHtml(it);
+        }).join("") + "</ul>" : "") + pearlHtml(it, xo);
+      ex += lmGroup((RX ? "" : (G.PREP_REASON && G.PREP_REASON.kmSlot ? G.PREP_REASON.kmSlot(it) : "")) + figRowHtml(it) + cxRowHtml(it));
       var rid = G.PREP_IDS && it._s !== "deck" && !it._gone ? G.PREP_IDS.ofItem(it) : null;
       // My-coaching capture: a timed exam shows no chips during the run; flagged questions are tagged here instead.
       var tagRow = r.mark[i] && !it._gone ? '<div class="pn-mtag" role="group" aria-label="How sure were you?"><span class="pn-mut pn-small">Marked for review: how sure were you? (optional)</span><div class="pn-wrap">' + [["guessing", "Guessing"], ["confident", "Confident"], ["confused", "Confused"]].map(function (t) {
@@ -3045,7 +3917,7 @@
           return '<li><div class="pn-opt' + (k === it.a ? " right" : k === a ? " wrong" : "") + '"><span class="pn-l">' + L[k] + "</span><span>" + lfOpt(o) + "</span></div></li>";
         }).join("") + "</ol>" + ex + whyRowHtml(it, a, i) + outdatedHtml(it) + tagRow +
         (G.PREP_ASK && !it._gone ? askBtn("ask-rv", "Ask MaiK", ' data-i="' + i + '"') : "") +
-        (rid ? G.PREP_IDS.chip(rid) : "") + "</div></details></li>";
+        (rid ? G.PREP_IDS.chip(rid) : "") + (G.PREP_PYQ ? G.PREP_PYQ.creditFoot(it, HOST) : "") + "</div></details></li>";
     }).join("");
     return '<div class="pn-filters" role="group" aria-label="Solutions filter">' + F.map(function (x) {
       var n = sp[x[0]].length, on = x[0] === f;
@@ -3076,7 +3948,16 @@
       var u = psUnpack(e, by);
       st.stack.pop();
       if (!u.items.length) { toast("The questions of this set did not load. Check the connection and try again."); return rerender(); }
-      st.run = { m0: null, items: u.items, i: 0, mode: e.md, title: e.t, ans: u.ans, mark: {}, done: true, t0: e.f, secs: 0, limit: 0, qsec: 0, scheme: null, custom: null, psId: id, saved: true,
+      // Reopening is a new viewing: shuffle afresh (phase 2) and map the stored answers into the shown order.
+      var psSeed = null;
+      if (G.PREP_SHUFFLE && G.PREP_SHUFFLE.enabled()) {
+        var psOwner = "";
+        try { psOwner = G.localStorage.getItem("smd_prep_owner") || ""; } catch (err) {}
+        psSeed = psOwner + ":ps:" + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36);
+        u.items = G.PREP_SHUFFLE.shuffleItems(u.items, psSeed);
+        u.ans = u.ans.map(function (sa, i2) { return sa >= 0 ? G.PREP_SHUFFLE.mapIndex(u.items[i2], sa) : sa; });
+      }
+      st.run = { m0: null, items: u.items, i: 0, mode: e.md, title: e.t, ans: u.ans, mark: {}, done: true, t0: e.f, secs: 0, limit: 0, qsec: 0, scheme: null, custom: null, psId: id, saved: true, shufSeed: psSeed,
         qc: u.out.some(Boolean) ? { sec: 0, rem: [], out: u.out, on: -1, at: 0 } : null, cele: null, ml: "" };
       st.stack.push(renderRun); nav(1); renderRun();
     });
@@ -3089,22 +3970,469 @@
       return row("psopen", ico("clock"), esc(e.t) + " · " + dayMonth(e.c), e.n + (e.n === 1 ? " question" : " questions") + " · " + e.ok + " right · " + psExpiry(e), ' data-id="' + esc(x.id) + '"');
     }).join("") + "</div>";
   }
+  var resFxClean = null;
+  function clearResultFx() {
+    if (resFxClean) { try { resFxClean(); } catch (e) {} resFxClean = null; }
+  }
+  function odoRowY(row) {
+    return "translateY(-" + (row * 100 / 11).toFixed(4) + "%)";
+  }
+  function odometerHtml(ok) {
+    var digits = String(Math.max(0, Math.floor(Number(ok) || 0)));
+    var cols = "";
+    for (var i = 0; i < digits.length; i++) {
+      var d = Number(digits[i]);
+      var rows = "";
+      for (var k = 0; k <= 10; k++) rows += "<i>" + (k % 10) + "</i>";
+      cols += '<span class="pn-odo-d" data-target="' + d + '"><span class="pn-odo-col" style="transform:' + odoRowY(d) + '">' + rows + "</span></span>";
+    }
+    return '<span class="pn-odo" aria-hidden="true">' + cols + '</span><span class="pn-sr pn-big-n">' + digits + "</span>";
+  }
+  function verdictWordsHtml(text) {
+    return String(text || "").split(" ").map(function (w, i) {
+      return (i ? " " : "") + '<span class="pn-vw">' + esc(w) + "</span>";
+    }).join("");
+  }
+  function rewardHtml(rew) {
+    if (!rew) return "";
+    var xpPart = "";
+    if (rew.hasXp && rew.b1) {
+      var b1 = rew.b1;
+      var pctW = Math.max(0, Math.min(1, b1.p)).toFixed(4);
+      var xpLabel = rew.earned > 0 ? '<span class="pn-rew-xp" data-reward-xp="' + rew.earned + '">+' + rew.earned + " XP</span>" : "";
+      var lvUp = rew.leveledUp ? '<span class="pn-rew-lvlup">Level up</span>' : "";
+      xpPart = '<div class="pn-rew-top"><div class="pn-rew-lv"><span class="pn-rew-title">Level ' + b1.lv + " · " + esc(b1.rank) + "</span>" + lvUp +
+        '<span class="pn-rew-sub">' + fmt(b1.xp - b1.lo) + " / " + fmt(b1.hi - b1.lo) + " XP</span></div>" +
+        '<div class="pn-rew-badges">' + xpLabel +
+        (rew.streak > 0 ? '<span class="pn-rew-streak" data-reward-streak="' + rew.streak + '">' + ico("bolt", true) + rew.streak + (rew.streak === 1 ? " day streak" : " day streak") + "</span>" : "") +
+        "</div></div>" +
+        '<span class="pn-rew-bar" role="progressbar" aria-label="Level progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(b1.p * 100) + '"><i style="transform:scaleX(' + pctW + ')"></i></span>';
+    } else if (rew.streak > 0) {
+      xpPart = '<div class="pn-rew-top"><div class="pn-rew-lv"><span class="pn-rew-title">Study streak</span></div>' +
+        '<div class="pn-rew-badges"><span class="pn-rew-streak" data-reward-streak="' + rew.streak + '">' + ico("bolt", true) + rew.streak + " day streak</span></div></div>";
+    }
+    return '<section class="pn-res-reward" aria-label="Session progress">' + xpPart + "</section>";
+  }
+  function initResultFx(r, pct, ok, fxOpts) {
+    clearResultFx();
+    if (!root) return;
+    if (reducedMo()) {
+      if (pct >= 90 && G.PREP_MOTION && G.PREP_MOTION.haptic) { try { G.PREP_MOTION.haptic("success"); } catch (e) {} }
+      return;
+    }
+    var body = bodyOf(root), hero = root.querySelector(".pn-res-hero");
+    if (!body || !hero) return;
+    fxOpts = fxOpts || {};
+    var layout = fxOpts.layout || ringLayout(r.items, r.ans);
+    var reward = fxOpts.reward || null;
+    var total = r.items.length;
+    var alive = true, skipped = false, anims = [], timers = [], rafId = 0, io = null, burstEl = null, shimmerEl = null;
+    var ringEl = hero.querySelector(".pn-ring");
+    var segs = Array.prototype.slice.call(hero.querySelectorAll(".pn-rseg"));
+    var odoCols = Array.prototype.slice.call(hero.querySelectorAll(".pn-odo-col"));
+    var odoDigits = Array.prototype.slice.call(hero.querySelectorAll(".pn-odo-d"));
+    var bigN = hero.querySelector(".pn-big-n");
+    var pctN = hero.querySelector(".pn-pct-n");
+    var verdictWords = Array.prototype.slice.call(hero.querySelectorAll(".pn-res-verdict .pn-vw"));
+    var encEl = hero.querySelector(".pn-res-enc");
+    var figuresEl = hero.querySelector(".pn-res-stats");
+    var rewEl = body.querySelector(".pn-res-reward");
+    var rewBar = rewEl ? rewEl.querySelector(".pn-rew-bar > i") : null;
+    var rewLvlUp = rewEl ? rewEl.querySelector(".pn-rew-lvlup") : null;
+
+    var odoCur = 0, odoRows = odoCols.map(function () { return 0; });
+    var setOdo = function (val, instant) {
+      var v = Math.max(0, Math.min(ok, Math.floor(val)));
+      var str = String(v), len = odoCols.length;
+      while (str.length < len) str = "0" + str;
+      for (var i = 0; i < len; i++) {
+        var col = odoCols[i], dWrap = odoDigits[i], targetD = Number(str[i]);
+        var prevRow = odoRows[i];
+        var nextRow = targetD;
+        if (dWrap) {
+          var hideLeading = len > 1 && i === 0 && v < 10 && !instant;
+          dWrap.style.opacity = hideLeading ? "0" : "1";
+        }
+        if (instant) {
+          col.style.transition = "none";
+          col.style.transform = odoRowY(targetD);
+          odoRows[i] = targetD;
+        } else if (prevRow !== targetD) {
+          if (prevRow === 9 && targetD === 0) {
+            col.style.transition = "";
+            col.style.transform = odoRowY(10);
+            odoRows[i] = 10;
+          } else {
+            if (prevRow === 10) {
+              col.style.transition = "none";
+              col.style.transform = odoRowY(0);
+              void col.offsetHeight;
+            }
+            col.style.transition = "";
+            col.style.transform = odoRowY(nextRow);
+            odoRows[i] = nextRow;
+          }
+        }
+      }
+      odoCur = v;
+      if (bigN) bigN.textContent = String(v);
+    };
+
+    var snapCounters = function () {
+      setOdo(ok, true);
+      if (pctN) pctN.textContent = String(pct);
+    };
+
+    // Start odometer at 0 cleanly before the first segment lights up.
+    if (ok > 0 && odoCols.length) {
+      setOdo(0, true);
+      void hero.offsetWidth;
+      odoCols.forEach(function (c) { c.style.transition = ""; });
+    }
+    if (pctN && pct > 0) pctN.textContent = "0";
+
+    // Segment reveal: one by one in question order, ~70 ms apart, capped at 1.2 s total.
+    var ringMs = layout.ringMs || 260, stepMs = layout.stepMs || 0, segMs = layout.segMs || 160;
+    segs.forEach(function (seg, idx) {
+      if (!seg.animate) return;
+      try {
+        var sa = seg.animate([
+          { strokeDashoffset: "1", opacity: 0, offset: 0 },
+          { strokeDashoffset: "0.85", opacity: 1, offset: 0.14 },
+          { strokeDashoffset: "0", opacity: 1, offset: 1 }
+        ], { duration: segMs, delay: idx * stepMs, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "both" });
+        anims.push(sa);
+      } catch (e) {}
+    });
+
+    // Verdict word-by-word spring settle (one overshoot max) right after ring completes.
+    var verdictBase = ringMs + 20;
+    verdictWords.forEach(function (w, idx) {
+      if (!w.animate) return;
+      try {
+        var wa = w.animate([
+          { opacity: 0, transform: "translateY(12px)" },
+          { opacity: 1, transform: "translateY(-2px)", offset: 0.72 },
+          { opacity: 1, transform: "translateY(0px)" }
+        ], { duration: 340, delay: verdictBase + idx * 55, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "both" });
+        anims.push(wa);
+      } catch (e) {}
+    });
+    var verdictEnd = verdictBase + Math.max(0, verdictWords.length - 1) * 55 + 340;
+    var subEl = hero.querySelector(".pn-res-sub");
+    if (subEl && subEl.animate) {
+      try {
+        anims.push(subEl.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "translateY(0px)" }],
+          { duration: 260, delay: ringMs + 80, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "both" }));
+      } catch (e) {}
+    }
+    if (encEl && encEl.animate) {
+      try {
+        anims.push(encEl.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "translateY(0px)" }],
+          { duration: 280, delay: ringMs + 140, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "both" }));
+      } catch (e) {}
+    }
+    if (figuresEl && figuresEl.animate) {
+      try {
+        anims.push(figuresEl.animate([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "translateY(0px)" }],
+          { duration: 300, delay: ringMs + 160, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "both" }));
+      } catch (e) {}
+    }
+
+    // Reward strip slide-up and level bar fill from old to new value.
+    var rewDelay = Math.max(ringMs + 220, verdictEnd - 120);
+    if (rewEl && rewEl.animate) {
+      try {
+        anims.push(rewEl.animate([{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "translateY(0px)" }],
+          { duration: 360, delay: rewDelay, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "both" }));
+      } catch (e) {}
+      if (rewBar && rewBar.animate && reward && reward.hasXp && reward.b0 && reward.b1) {
+        var p0 = Math.max(0, Math.min(1, reward.b0.p)).toFixed(4);
+        var p1 = Math.max(0, Math.min(1, reward.b1.p)).toFixed(4);
+        try {
+          if (reward.leveledUp) {
+            anims.push(rewBar.animate([
+              { transform: "scaleX(" + p0 + ")", offset: 0 },
+              { transform: "scaleX(1)", offset: 0.42 },
+              { transform: "scaleX(0)", offset: 0.43 },
+              { transform: "scaleX(" + p1 + ")", offset: 1 }
+            ], { duration: 760, delay: rewDelay + 140, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "both" }));
+            if (rewLvlUp && rewLvlUp.animate) {
+              anims.push(rewLvlUp.animate([
+                { opacity: 0, transform: "scale(0.9)" },
+                { opacity: 1, transform: "scale(1.04)", offset: 0.7 },
+                { opacity: 1, transform: "scale(1)" }
+              ], { duration: 360, delay: rewDelay + 420, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "both" }));
+            }
+          } else {
+            anims.push(rewBar.animate([
+              { transform: "scaleX(" + p0 + ")" },
+              { transform: "scaleX(" + p1 + ")" }
+            ], { duration: 520, delay: rewDelay + 140, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "both" }));
+          }
+        } catch (e) {}
+      }
+    }
+
+    // Rest of the page staggers in after the reward strip settles (~1.6s to ~2.35s).
+    var staggerStart = rewDelay + (rewEl ? 280 : 120);
+    var secs = Array.prototype.slice.call(body.children);
+    var secIdx = 0;
+    secs.forEach(function (sec) {
+      if (!sec || sec === hero || sec === rewEl || !sec.animate) return;
+      try {
+        var sa = sec.animate([{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "translateY(0px)" }],
+          { duration: 320, delay: staggerStart + Math.min(secIdx, 7) * 55, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "both" });
+        anims.push(sa);
+        secIdx++;
+      } catch (e) {}
+    });
+
+    // Celebration triggers on ring completion: 90%+ particle burst + success haptic; 100% shimmer sweep.
+    var burstFired = false;
+    var fireRingComplete = function () {
+      if (burstFired || !alive || skipped || !hero.isConnected) return;
+      burstFired = true;
+      snapCounters();
+      if (pct >= 90) {
+        if (G.PREP_MOTION && G.PREP_MOTION.haptic) { try { G.PREP_MOTION.haptic("success"); } catch (e) {} }
+        if (ringEl) {
+          burstEl = D.createElement("div");
+          burstEl.className = "pn-res-burst";
+          burstEl.setAttribute("aria-hidden", "true");
+          burstEl.__pnKeep = true;
+          var dark = D.body.classList.contains("dark");
+          var cols = dark ? ["#42CDB5", "#7dd3a0", "#efc07b", "#e2f1ee"] : ["var(--pn-ok)", "var(--pn-pri)", "var(--pn-c-amber)", "#42CDB5"];
+          var count = 30, i, ang, r0, x0, y0, spd, vx, vy, g = 115, dur, dl, dot, kf, ts, t, x, y, sc, op;
+          for (i = 0; i < count; i++) {
+            ang = (i / count) * Math.PI * 2 + ((i % 3) - 1) * 0.11;
+            r0 = 72 + (i % 3) * 6;
+            x0 = Math.cos(ang) * r0;
+            y0 = Math.sin(ang) * r0;
+            spd = 48 + (i % 4) * 18;
+            vx = Math.cos(ang) * spd;
+            vy = Math.sin(ang) * spd - 26;
+            dur = 860 + (i % 4) * 60;
+            dl = (i % 5) * 18;
+            dot = D.createElement("i");
+            dot.className = "pn-res-dot" + (i % 3 === 0 ? " pn-res-tick" : "");
+            dot.style.background = cols[i % cols.length];
+            burstEl.appendChild(dot);
+            if (dot.animate) {
+              ts = [0, 0.16, 0.42, 0.72, 1];
+              kf = [];
+              for (var ti = 0; ti < ts.length; ti++) {
+                t = ts[ti];
+                x = (x0 + vx * t).toFixed(1);
+                y = (y0 + vy * t + 0.5 * g * t * t).toFixed(1);
+                sc = t < 0.2 ? 0.55 + t * 2.5 : 1.05 - t * 0.45;
+                op = t === 0 ? 0 : t <= 0.2 ? 1 : t <= 0.72 ? 0.85 : 0;
+                kf.push({ transform: "translate3d(" + x + "px," + y + "px,0) scale(" + sc.toFixed(2) + ") rotate(" + Math.round(ang * 57 + t * 90) + "deg)", opacity: op, offset: t });
+              }
+              try { anims.push(dot.animate(kf, { duration: dur, delay: dl, easing: "linear", fill: "both" })); } catch (e) {}
+            }
+          }
+          ringEl.appendChild(burstEl);
+          timers.push(G.setTimeout(function () {
+            if (burstEl && burstEl.parentNode) burstEl.parentNode.removeChild(burstEl);
+            burstEl = null;
+          }, 1150));
+        }
+      }
+      if (pct === 100) {
+        var bigEl = hero.querySelector(".pn-ring .pn-big");
+        if (bigEl) {
+          shimmerEl = D.createElement("span");
+          shimmerEl.className = "pn-res-shimmer";
+          shimmerEl.setAttribute("aria-hidden", "true");
+          bigEl.appendChild(shimmerEl);
+          if (shimmerEl.animate) {
+            try {
+              anims.push(shimmerEl.animate([
+                { transform: "translateX(-130%)", opacity: 0 },
+                { transform: "translateX(0%)", opacity: 0.75, offset: 0.45 },
+                { transform: "translateX(130%)", opacity: 0 }
+              ], { duration: 640, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "both" }));
+            } catch (e) {}
+          }
+          timers.push(G.setTimeout(function () {
+            if (shimmerEl && shimmerEl.parentNode) shimmerEl.parentNode.removeChild(shimmerEl);
+            shimmerEl = null;
+          }, 680));
+        }
+      }
+    };
+
+    // Single rAF loop during the ring replay (<= 1.2s): updates odometer + % + throttled light haptic on right answers.
+    var revealedIdx = -1, runningOk = 0, lastBuzz = 0;
+    var t0 = G.performance && G.performance.now ? G.performance.now() : Date.now();
+    var segList = layout.segments || [];
+    (function tick() {
+      if (!alive || skipped || !hero.isConnected || !root || !root.isConnected) { rafId = 0; return; }
+      var now = G.performance && G.performance.now ? G.performance.now() : Date.now();
+      var elapsed = now - t0;
+      var targetIdx = stepMs > 0 ? Math.min(segList.length - 1, Math.floor(elapsed / stepMs)) : (segList.length ? 0 : -1);
+      if (targetIdx > revealedIdx) {
+        var buzzed = false;
+        while (revealedIdx < targetIdx) {
+          revealedIdx++;
+          if (segList[revealedIdx] && segList[revealedIdx].st === "ok") {
+            runningOk++;
+            if (!buzzed && now - lastBuzz >= 140) {
+              buzzed = true;
+              lastBuzz = now;
+              if (G.PREP_MOTION && G.PREP_MOTION.haptic) { try { G.PREP_MOTION.haptic("light"); } catch (e) {} }
+            }
+          }
+        }
+        if (runningOk !== odoCur) setOdo(runningOk, false);
+        if (pctN) pctN.textContent = String(total ? Math.round((runningOk * 100) / total) : 0);
+      }
+      if (elapsed >= ringMs) {
+        rafId = 0;
+        fireRingComplete();
+        return;
+      }
+      rafId = G.requestAnimationFrame(tick);
+    })();
+
+    var iqTargets = Array.prototype.slice.call(body.querySelectorAll(".ky-ins .ky-grid, .ky-ins .ky-tb"));
+    if (iqTargets.length) {
+      var fillIq = function (el) {
+        if (!el || el.__pnIqDone) return;
+        el.__pnIqDone = 1;
+        el.classList.remove("pn-iq-wait");
+        var bars = Array.prototype.slice.call(el.children).filter(function (c) { return c.tagName === "I"; });
+        bars.forEach(function (barEl, idx) {
+          if (!barEl.animate) return;
+          try {
+            var ba = barEl.animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }],
+              { duration: 540, delay: idx * 50, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "backwards" });
+            anims.push(ba);
+          } catch (e) {}
+        });
+      };
+      if (G.IntersectionObserver) {
+        iqTargets.forEach(function (el) { el.classList.add("pn-iq-wait"); });
+        io = new G.IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) {
+              if (io) io.unobserve(en.target);
+              fillIq(en.target);
+            }
+          });
+        }, { root: body, threshold: 0.15 });
+        iqTargets.forEach(function (el) { io.observe(el); });
+      } else {
+        iqTargets.forEach(fillIq);
+      }
+    }
+
+    var onSkip = null;
+    var unbindSkip = function () {
+      if (onSkip && root) {
+        root.removeEventListener("pointerdown", onSkip, true);
+        root.removeEventListener("click", onSkip, true);
+        onSkip = null;
+      }
+    };
+    var skipToEnd = function () {
+      if (!alive || skipped) return;
+      skipped = true;
+      unbindSkip();
+      if (rafId) { try { G.cancelAnimationFrame(rafId); } catch (e) {} rafId = 0; }
+      timers.forEach(function (id) { try { G.clearTimeout(id); } catch (e) {} });
+      timers.length = 0;
+      anims.forEach(function (a) { try { a.finish(); } catch (e) { try { a.cancel(); } catch (x) {} } });
+      anims.length = 0;
+      if (burstEl && burstEl.parentNode) { try { burstEl.parentNode.removeChild(burstEl); } catch (e) {} burstEl = null; }
+      if (shimmerEl && shimmerEl.parentNode) { try { shimmerEl.parentNode.removeChild(shimmerEl); } catch (e) {} shimmerEl = null; }
+      if (rewBar && reward && reward.b1) {
+        rewBar.style.transform = "scaleX(" + Math.max(0, Math.min(1, reward.b1.p)).toFixed(4) + ")";
+      }
+      snapCounters();
+      body.classList.remove("pn-res-fx");
+      body.classList.add("pn-res-seen");
+    };
+
+    onSkip = function () { skipToEnd(); };
+    root.addEventListener("pointerdown", onSkip, true);
+    root.addEventListener("click", onSkip, true);
+
+    var totalRevealMs = Math.max(staggerStart + Math.min(secIdx, 7) * 55 + 340, ringMs + 1200);
+    timers.push(G.setTimeout(function () {
+      unbindSkip();
+      body.classList.remove("pn-res-fx");
+      body.classList.add("pn-res-seen");
+    }, totalRevealMs));
+
+    resFxClean = function () {
+      alive = false;
+      unbindSkip();
+      if (rafId) { try { G.cancelAnimationFrame(rafId); } catch (e) {} rafId = 0; }
+      timers.forEach(function (id) { try { G.clearTimeout(id); } catch (e) {} });
+      timers.length = 0;
+      if (io) { try { io.disconnect(); } catch (e) {} io = null; }
+      anims.forEach(function (a) { try { a.cancel(); } catch (e) {} });
+      anims.length = 0;
+      if (burstEl && burstEl.parentNode) { try { burstEl.parentNode.removeChild(burstEl); } catch (e) {} burstEl = null; }
+      if (shimmerEl && shimmerEl.parentNode) { try { shimmerEl.parentNode.removeChild(shimmerEl); } catch (e) {} shimmerEl = null; }
+      snapCounters();
+      iqTargets.forEach(function (el) { el.classList.remove("pn-iq-wait"); });
+    };
+  }
   function renderResult() {
-    var r = st.run, ok = 0, missed = [];
-    r.items.forEach(function (it, i) { if (r.ans[i] === it.a) ok++; else missed.push(i); });
+    var r = st.run, ok = 0, no = 0, sk = 0, missed = [];
+    r.items.forEach(function (it, i) {
+      if (r.ans[i] < 0) { sk++; missed.push(i); }
+      else if (r.ans[i] === it.a) ok++;
+      else { no++; missed.push(i); }
+    });
     var pct = r.items.length ? Math.round(ok * 100 / r.items.length) : 0;
     var cele = r.m0 ? celeFor(r.m0, r) : null, answered = r.ans.filter(function (a) { return a >= 0; }).length;
     var line = !r.scheme && answered >= 5 ? maikLine({ subject: setSubject(r.items, subjectById) }, r) : "";
     var t2h = r.t2 && G.PREP_TESTS ? G.PREP_TESTS.resultHtml(r, cele) : "";
-    paint(bar(r.mode === "exam" ? "Test marked" : "Set finished", esc(r.title), "back") + '<div class="pn-body">' + (t2h ? t2h : r.scheme ? mockAnalysis(r, cele) : '<section class="pn-panel pn-score"' + celeAttrs(cele) + ">" + celeChip(cele) +
-      '<div class="pn-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="rt" cx="60" cy="60" r="52" pathLength="100"/>' + (pct > 0 ? '<circle class="rv" cx="60" cy="60" r="52" pathLength="100" stroke-dasharray="' + pct + ' 100"/>' : "") + '</svg>' +
-      '<p class="pn-big">' + ok + " / " + r.items.length + '</p></div><p class="pn-mut">' + pct + "% right" + (r.mode === "exam" && !r.saved ? " · " + fmtTime(r.secs) + " taken" : "") + "</p>" + tstatHtml(r) + recapHtml(r) + "</section>" + splitHtml(r) + selfCurveHtml(pct, r)) + line +
+    var firstReveal = !t2h && !r.scheme && !r.resSeen;
+    var hasTime = (r.mode === "exam" || r.secs > 0) && !r.saved;
+    var heroHtml = "", rew = null, layout = null;
+    if (!t2h && !r.scheme) {
+      layout = ringLayout(r.items, r.ans);
+      var sNow = load(), daySk = 0;
+      try { daySk = C.streak ? C.streak(sNow, today()) : 0; } catch (e) {}
+      rew = (!r.saved && !r.norec && !r.custom) ? resultReward(r.xp0, r.xp1, daySk) : resultReward(null, null, daySk);
+      var trackPaths = layout.segments.map(function (sg) {
+        return '<path class="pn-rseg-bg" d="' + sg.d + '" stroke-linecap="' + layout.cap + '" stroke-width="' + layout.strokeW + '"/>';
+      }).join("");
+      var segPaths = layout.segments.map(function (sg) {
+        return '<path class="pn-rseg pn-rseg-' + sg.st + '" data-i="' + sg.i + '" data-st="' + sg.st + '" d="' + sg.d + '" stroke-linecap="' + layout.cap + '" stroke-width="' + layout.strokeW + '" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="0"/>';
+      }).join("");
+      heroHtml = '<section class="pn-res-hero" data-res-own="1"' + celeAttrs(cele) + ">" + celeChip(cele) +
+        '<div class="pn-ring" role="img" aria-label="' + ok + " of " + r.items.length + " right, " + pct + '%">' +
+        '<svg viewBox="0 0 180 180" aria-hidden="true">' + trackPaths + segPaths + "</svg>" +
+        '<p class="pn-big"><span>' + odometerHtml(ok) + '<span class="pn-big-sep"> / ' + r.items.length + "</span></span></p></div>" +
+        '<p class="pn-res-verdict">' + verdictWordsHtml(resultVerdict(pct)) + "</p>" +
+        '<p class="pn-mut pn-res-sub"><span class="pn-pct-n">' + pct + "</span>% right" + (hasTime ? " · " + fmtTime(r.secs) + " taken" : "") + "</p>" +
+        (pct < 50 ? '<p class="pn-res-enc">Review the misses below and they will come back sooner.</p>' : "") +
+        tstatHtml(r) +
+        '<div class="pn-res-stats" aria-label="Score breakdown">' +
+          '<div class="pn-res-stat ok"><b>' + ok + '</b><span>Right</span></div>' +
+          '<div class="pn-res-stat no"><b>' + no + '</b><span>Wrong</span></div>' +
+          '<div class="pn-res-stat sk"><b>' + sk + '</b><span>Not answered</span></div>' +
+        "</div></section>" + rewardHtml(rew);
+    }
+    paint(bar(r.mode === "exam" ? "Test marked" : "Set finished", esc(r.title), "back") +
+      '<div class="pn-body pn-res-body' + (firstReveal ? " pn-res-fx" : " pn-res-seen") + '">' +
+      (t2h ? t2h : r.scheme ? mockAnalysis(r, cele) : heroHtml + selfCurveHtml(pct, r)) + line +
       (t2h ? "" : coachResultHtml(r) + reviewHtml(r)) +
       '<div class="pn-navrow pn-again">' + (missed.length ? '<button type="button" class="pn-btn" data-act="retrymissed">' + (missed.length === r.items.length ? "Practise again" : "Practise the missed (" + missed.length + ")") + "</button>" : "") +
       (missed.length < r.items.length ? '<button type="button" class="pn-btn" data-act="retryall">Practise all again (' + r.items.length + ")</button>" : "") +
       '<button type="button" class="pn-btn pri" data-act="donerun">Done</button></div>' +
       (r.psId && load().ps[r.psId] ? '<p class="pn-mut pn-small">Saved in Your practice sets. ' + psExpiry(load().ps[r.psId]) + ".</p>" : "") +
       '<p class="pn-mut pn-small">Missed questions come back sooner for review; ones you got right come back just before you would forget them.</p></div>');
+    if (firstReveal) {
+      r.resSeen = true;
+      initResultFx(r, pct, ok, { layout: layout, reward: rew });
+    }
     // Tests 2: the knowledge-gap link slots resolve via the links index (cached shards offline), like review.
     if (t2h && G.PREP_REASON && G.PREP_REASON.fill) G.PREP_REASON.fill(HOST);
     if (t2h && G.PREP_RAD) G.PREP_RAD.mount(root);
@@ -3116,7 +4444,7 @@
     r.items.forEach(function (it, i) { if (r.ans[i] < 0) sk++; else if (r.ans[i] === it.a) ok++; else no++; });
     var pc = function (x) { return Math.round(x * 1000 / n) / 10; };
     var seg = function (k, x) { return x ? '<i class="' + k + '" style="flex-grow:' + x + '"></i>' : ""; };
-    return '<section class="pn-split" aria-label="' + ok + " right, " + no + " wrong, " + sk + ' not answered"><span class="pn-split-bar pn-fills" aria-hidden="true">' + seg("ok", ok) + seg("no", no) + seg("sk", sk) + "</span>" +
+    return '<section class="pn-split" aria-label="' + ok + " right, " + no + " wrong, " + sk + ' not answered"><span class="pn-split-bar" aria-hidden="true">' + seg("ok", ok) + seg("no", no) + seg("sk", sk) + "</span>" +
       '<span class="pn-split-key" aria-hidden="true"><span><i class="ok"></i>' + ok + " right (" + pc(ok) + "%)</span><span><i class=\"no\"></i>" + no + " wrong (" + pc(no) + "%)</span><span><i class=\"sk\"></i>" + sk + " not answered (" + pc(sk) + "%)</span></span></section>";
   }
   /* Where this set sits among the student's own modules: the spread of their accuracy across every module answered at
@@ -3176,17 +4504,16 @@
     var pager = multi ? '<div class="ky-pager" role="group" aria-label="Review position"><button type="button" class="pn-btn sm" data-act="rvprev"' + (P.pos ? "" : " disabled") + ">" + ico("back") + ' Previous</button><span class="ky-pos" aria-live="polite">' + (P.pos + 1) + " of " + n + '</span><button type="button" class="pn-btn sm" data-act="rvnext"' + (P.pos < n - 1 ? "" : " disabled") + '>Next <span class="ky-flip">' + ico("back") + "</span></button></div>" : "";
     var xo = explainOf(it), others = xo.r ? it.o.map(function (o, k) { return k; }).filter(function (k) { return k !== it.a && String(xo.r[k] || "").trim(); }) : [];
     var RX = G.PREP_REASON && G.PREP_REASON.has(it) ? G.PREP_REASON : null;
-    var ex = RX ? RX.body(it, { why: whyHtml(it, xo, it.exp || (xo.r && xo.r[it.a]) || "", L), pearl: (xo.x && xo.x.pearl) || it.kp || "", rs: xo.r, chosen: r.ans[i], md: mdLite, inl: inlineMd }) :
-      whyHtml(it, xo, it.exp || (xo.r && xo.r[it.a]) || "", L) + (others.length ? '<h3>Why the others are wrong</h3><ul class="pn-why">' + others.map(function (k) {
+    var ex = RX ? RX.body(it, { why: whyHtml(it, xo, it.exp || (xo.r && xo.r[it.a]) || "", L, r.ans[i]), pearl: (xo.x && xo.x.pearl) || it.kp || "", rs: xo.r, chosen: r.ans[i], md: mdLite, inl: inlineMd }) :
+      whyHtml(it, xo, it.exp || (xo.r && xo.r[it.a]) || "", L, r.ans[i]) + (others.length ? '<h3>Why the others are wrong</h3><ul class="pn-why">' + others.map(function (k) {
         return "<li" + (k === r.ans[i] ? ' class="mine"' : "") + '><span class="pn-l">' + L[k] + "</span><p><small>" + (k === r.ans[i] ? "Your pick: " : "") + lfOpt(it.o[k]) + "</small><span>" + xfInline(xo.r[k], it) + "</span></p></li>";
-      }).join("") + "</ul>" : "") + pearlHtml(it, xo) + (G.PREP_REASON && G.PREP_REASON.kmSlot ? G.PREP_REASON.kmSlot(it) : "");
-    ex += figRowHtml(it);
+      }).join("") + "</ul>" : "") + pearlHtml(it, xo);
+    var rvLm = (RX ? "" : (G.PREP_REASON && G.PREP_REASON.kmSlot ? G.PREP_REASON.kmSlot(it) : "")) + figRowHtml(it) + cxRowHtml(it) + (G.PREP_ASK ? askBtn("ask-rv", "Ask MaiK", ' data-i="' + i + '"') : "");
     var sRv = load(), rvBm = it._s !== "deck" && !it._py && !!(sRv.bm && sRv.bm[it.id]);
     var rvActs = (it._s === "deck" || it._py ? "" : '<button type="button" class="pn-ib' + (rvBm ? " on" : "") + '" data-act="rvbookmark" aria-pressed="' + rvBm + '" aria-label="' + (rvBm ? "Remove bookmark" : "Bookmark this question") + '">' + ico("bm", rvBm) + "</button>") + (rid ? G.PREP_IDS.shareBtn(rid) : "");
     paint(bar("Review", esc(r.title), "back", rvActs) + '<div class="pn-body pn-run pn-rv">' + pager + '<div class="pn-qw' + enter + '" id="pnRvQ">' + tu + (G.PREP_PYQ ? G.PREP_PYQ.chips(it, HOST) : "") + '<div class="pn-q">' + lfStem(it.q) + "</div>" + (G.PREP_PYQ ? G.PREP_PYQ.figure(it, HOST) : "") + (G.PREP_RAD ? G.PREP_RAD.figure(it, HOST) : "") + '<ol class="pn-opts">' + it.o.map(function (o, k) {
       return '<li><div class="pn-opt' + (k === it.a ? " right" : k === r.ans[i] ? " wrong" : "") + '"><span class="pn-l">' + L[k] + "</span><span>" + lfOpt(o) + "</span></div></li>";
-    }).join("") + '</ol><section class="pn-fb">' + ex + outdatedHtml(it) +
-      (G.PREP_ASK ? askBtn("ask-rv", "Ask MaiK", ' data-i="' + i + '"') : "") + provHtml(it) + "</section>" + (rid ? G.PREP_IDS.chip(rid) : "") + "</div></div>");
+    }).join("") + '</ol><section class="pn-fb">' + ex + lmGroup(rvLm) + outdatedHtml(it) + provHtml(it) + (G.PREP_PYQ ? G.PREP_PYQ.creditFoot(it, HOST) : "") + "</section>" + (rid ? G.PREP_IDS.chip(rid) : "") + "</div></div>");
     if (G.PREP_REASON && G.PREP_REASON.fill) G.PREP_REASON.fill(HOST);
     if (G.PREP_RAD) G.PREP_RAD.mount(root);
     bindRvSwipe();
@@ -3359,6 +4686,7 @@
       var known = subs.every(function (sb) { return !!st.ix[sb.id]; });
       body = '<div class="pn-group">' + row("custom", ico("plus"), "Custom module", "Your own mix of subjects and count") +
         (G.PREP_QGEN && G.PREP_QGEN.canCreate() ? row("g-new", ico("bolt"), "Create a module with MaiK", G.PREP_QGEN.sub()) : "") +
+        (G.PREP_IMPORT ? row("g-imp", ico("dl"), "Import MCQs", "From a JSON template or a PDF, no AI cost") : "") +
         row("bookmarks", ico("bm"), "Bookmarks", fmt(Object.keys(s.bm).length) + " saved") +
         row("mistakes", ico("x"), "My mistakes", fmt(Object.keys(s.mt).length) + " to fix") + "</div>" +
         '<h2 class="pn-h">Subjects</h2><p class="pn-mut pn-small pn-qbs" id="pnQbS">' + qbSummary(subs, known) + '</p><div class="pn-subs" id="pnGrid">' + subs.map(function (sb) { return tile(sb, known ? st.ix[sb.id] : null); }).join("") + "</div>";
@@ -3412,7 +4740,28 @@
    * Home's search button. One box: a shared ID (Q-, L-) or a pearl ID (PN-) opens it; words search the lessons and
    * pearls (title, key, module), the modules (title), and the questions of every subject in the chosen scope (the
    * subject search indexes, read one subject at a time and shown as they arrive). Scope: my plan, or every subject. */
-  var fnd = { q: "", scope: "plan", timer: 0, seq: 0 };
+  var fnd = { q: "", scope: "plan", kind: "all", timer: 0, seq: 0 };
+  // Owner 2026-11-24: a type bar under the box (All, Questions, Lessons, Modules), like a QBank search. Lessons carry
+  // the pearl IDs (the lesson index has no pearl flag, so pearls are not a tab of their own).
+  var FIND_KINDS = [["all", "All"], ["q", "Questions"], ["les", "Lessons"], ["mod", "Modules"]];
+  function findKindHtml() {
+    var fi = 0; FIND_KINDS.forEach(function (k, i) { if (fnd.kind === k[0]) fi = i; });
+    return '<div class="pn-filters pn-seg pn-fkind" role="group" aria-label="Show" style="--n:' + FIND_KINDS.length + ";--i:" + fi + '"><span class="pn-seg-th" aria-hidden="true"></span>' + FIND_KINDS.map(function (k) {
+      return '<button type="button" class="pn-chip' + (fnd.kind === k[0] ? " on" : "") + '" aria-pressed="' + (fnd.kind === k[0]) + '" data-act="find-kind" data-v="' + k[0] + '">' + k[1] + "</button>";
+    }).join("") + "</div>";
+  }
+  // In place, so the thumb slides and the box keeps its text and focus.
+  function setFindKind(v) {
+    var ok = false; FIND_KINDS.forEach(function (k) { if (k[0] === v) ok = true; });
+    fnd.kind = ok ? v : "all";
+    var seg = root && root.querySelector(".pn-fkind");
+    if (seg) {
+      var i = 0; FIND_KINDS.forEach(function (k, j) { if (k[0] === fnd.kind) i = j; });
+      seg.style.setProperty("--i", String(i));
+      Array.prototype.forEach.call(seg.querySelectorAll(".pn-chip"), function (c) { var on = c.getAttribute("data-v") === fnd.kind; c.classList.toggle("on", on); c.setAttribute("aria-pressed", String(on)); });
+    }
+    runFind();
+  }
   function findWords(q) { return String(q).toLowerCase().split(/[^a-z0-9]+/).filter(function (x) { return x.length >= 2; }); }
   function findAll(text, words) { var t = String(text).toLowerCase(); for (var i = 0; i < words.length; i++) if (t.indexOf(words[i]) < 0) return false; return !!words.length; }
   function findSubjects() { var s = load(); return fnd.scope === "all" ? subjectsOf(s.exam) : (ssScope() ? planSubjects() : subjectsOf(s.exam)); }
@@ -3420,7 +4769,7 @@
   function renderFind() {
     paint(bar("Search", "Questions, lessons, pearls and IDs", "back") + '<div class="pn-body"><label class="pn-sl" for="pnFind"><span class="pn-mut pn-small">A word, or an ID such as Q-XXX-XXX-XXX, L-XXXX-XXXX-X or PN-XXXX</span>' +
       '<span class="pn-srch">' + ico("search") + '<input id="pnFind" class="pn-in" type="search" autocomplete="off" enterkeyhint="search" value="' + esc(fnd.q) + '"></span></label>' +
-      (G.PREP_IDS ? G.PREP_IDS.searchExtra() : "") +
+      findKindHtml() + (G.PREP_IDS ? G.PREP_IDS.searchExtra() : "") +
       '<div class="pn-seg4 pn-fscope" role="group" aria-label="Where to search">' + [["plan", "My plan"], ["all", "All subjects"]].map(function (c) {
         return '<button type="button" class="pn-chip' + (fnd.scope === c[0] ? " on" : "") + '" aria-pressed="' + (fnd.scope === c[0]) + '" data-act="find-scope" data-v="' + c[0] + '">' + c[1] + "</button>";
       }).join("") + "</div>" +
@@ -3430,7 +4779,9 @@
   function runFind() {
     var box = root && root.querySelector("#pnFound"), q = fnd.q.trim(), seq = ++fnd.seq;
     if (!box) return;
-    if (!q) { box.innerHTML = '<p class="pn-empty pn-art-sc pn-hint">Search every question, lesson and pearl by a word, or open one by its ID.</p>'; return; }
+    var K = fnd.kind, wantL = K === "all" || K === "les", wantM = K === "all" || K === "mod", wantQ = K === "all" || K === "q";
+    var capL = K === "les" ? 60 : 15, capM = K === "mod" ? 60 : 8;
+    if (!q) { box.innerHTML = '<p class="pn-empty pn-art-sc pn-hint">' + (K === "q" ? "Search every question by a word from its stem or options." : K === "les" ? "Search every lesson and pearl by a word, or open a pearl by its PN- ID." : K === "mod" ? "Search every module by a word from its title." : "Search every question, lesson and pearl by a word, or open one by its ID.") + "</p>"; return; }
     // IDs: a shared question or lesson ID, or a pearl ID (PN-XXXX = the first four characters of its lesson's ID).
     var idh = G.PREP_IDS ? G.PREP_IDS.searchHtml(q) : null;
     if (idh) { box.innerHTML = idh; return; }
@@ -3449,18 +4800,20 @@
         var hit = pm ? pid && pid.toUpperCase() === ("PN-" + pm[1]).toUpperCase() : findAll(e.title + " " + key + " " + mod.replace(/-/g, " ") + " " + pid, words);
         if (hit) { var sid = subjectOfModule(mod); if (sid) les.push({ key: key, e: e, mod: mod, sid: sid, pid: pid }); }
       });
-      if (les.length) out += '<h2 class="pn-sec">Lessons and pearls</h2><ul class="pn-mods">' + les.slice(0, 15).map(function (x) {
-        return '<li><button type="button" class="pn-mod" data-act="l-open" data-s="' + esc(x.sid) + '" data-m="' + esc(x.mod) + '" data-l="' + esc(x.key) + '"><span class="pn-ic sm" style="--h:' + subjHue(x.sid) + '" aria-hidden="true">' + ico("book") + '</span><span class="pn-mb"><b>' + hl(esc(x.e.title || x.key), q) + "</b><small>" + (x.pid ? esc(x.pid) + " · " : "") + (x.e.minutes ? x.e.minutes + " min" : "Lesson") + "</small></span>" + ico("chev") + "</button></li>";
-      }).join("") + "</ul>" + (les.length > 15 ? '<p class="pn-mut pn-small">' + (les.length - 15) + " more lessons. Add a word to narrow.</p>" : "");
+      if (!wantL) les = [];
+      if (les.length) out += '<h2 class="pn-sec">Lessons and pearls</h2><ul class="pn-mods">' + les.slice(0, capL).map(function (x) {
+        return '<li><button type="button" class="pn-mod" data-act="l-open" data-s="' + esc(x.sid) + '" data-m="' + esc(x.mod) + '" data-l="' + esc(x.key) + '"><span class="pn-ic sm" style="--h:' + subjHue(x.sid) + '" aria-hidden="true">' + ico("book") + '</span><span class="pn-mb"><b>' + hl(esc(x.e.title || x.key), q) + "</b><small>" + (x.pid ? esc(x.pid) + " · " : "") + (x.e.minutes ? x.e.minutes + " min" : "Lesson") + (lessonRead(x.key) ? " · Read" : "") + "</small></span>" + doneTick(lessonRead(x.key)) + ico("chev") + "</button></li>";
+      }).join("") + "</ul>" + (les.length > capL ? '<p class="pn-mut pn-small">' + (les.length - capL) + " more lessons. " + (K === "all" ? "Tap Lessons to see more, or add a word." : "Add a word to narrow.") + "</p>" : "");
       // modules
       var mods = [];
-      if (!pm) subs.forEach(function (sb) { var x = st.ix[sb.id]; if (x) (x.topics || []).forEach(function (t) { if (t.group !== "mixed" && t.group !== "xlist" && findAll(tx(t.title) + " " + t.id.replace(/-/g, " "), words)) mods.push({ sb: sb, t: t }); }); });
-      if (mods.length) out += '<h2 class="pn-sec">Modules</h2><ul class="pn-mods">' + mods.slice(0, 8).map(function (x) {
+      if (!pm && wantM) subs.forEach(function (sb) { var x = st.ix[sb.id]; if (x) (x.topics || []).forEach(function (t) { if (t.group !== "mixed" && t.group !== "xlist" && findAll(tx(t.title) + " " + t.id.replace(/-/g, " "), words)) mods.push({ sb: sb, t: t }); }); });
+      if (mods.length) out += '<h2 class="pn-sec">Modules</h2><ul class="pn-mods">' + mods.slice(0, capM).map(function (x) {
         var n = countFor(x.t, load().exam);
         return '<li><button type="button" class="pn-mod" data-act="module" data-s="' + esc(x.sb.id) + '" data-m="' + esc(x.t.id) + '"><span class="pn-ic sm" style="--h:' + subjHue(x.sb.id) + '" aria-hidden="true">' + ico("grid") + '</span><span class="pn-mb"><b>' + hl(esc(tx(x.t.title)), q) + "</b><small>" + esc(tx(x.sb.name)) + (n ? " · " + n + " MCQs" : "") + "</small></span>" + ico("chev") + "</button></li>";
-      }).join("") + "</ul>";
+      }).join("") + "</ul>" + (mods.length > capM ? '<p class="pn-mut pn-small">' + (mods.length - capM) + " more modules. " + (K === "all" ? "Tap Modules to see more, or add a word." : "Add a word to narrow.") + "</p>" : "");
       box.innerHTML = out + '<div id="pnFoundQ"></div>';
-      if (!out) box.querySelector("#pnFoundQ").innerHTML = pm ? '<p class="pn-empty pn-art-sc">No pearl has that ID.</p>' : "";
+      if (!out) box.querySelector("#pnFoundQ").innerHTML = pm ? (wantL ? '<p class="pn-empty pn-art-sc">No pearl has that ID.</p>' : '<p class="pn-mut pn-small">A PN- ID is a pearl. Tap Lessons or All to open it.</p>') : "";
+      if (!wantQ) { if (!out && !pm) box.querySelector("#pnFoundQ").innerHTML = '<p class="pn-empty pn-art-sc">No ' + (K === "les" ? "lesson" : "module") + " matches. Try fewer or other words.</p>"; return; }
       if (pm || words.join("").length < 3) { if (!pm && !out) box.querySelector("#pnFoundQ").innerHTML = '<p class="pn-mut pn-small">Type at least 3 letters to search the questions.</p>'; return; }
       if (!BANK) { box.querySelector("#pnFoundQ").innerHTML = '<p class="pn-err">Question search did not load. Close and open PrepNucleus again.</p>'; return; }
       // questions: one subject at a time (three in flight), shown as they arrive
@@ -3697,7 +5050,7 @@
     ids.forEach(function (id) {
       var b = s.bm[id]; if (!b) return;
       var it = cache[id], sb = subjectById(b[0]), t = topicOf(b[0], b[1]), e = bmEntry(bmx, id), at = bma[id];
-      var text = it ? (bmStem(it.q, 500) + " " + (it.o || []).join(" ") + " " + bmStem(it.exp, 300)) : "";
+      var text = it ? (bmStem(it.q, 500) + " " + (it.o || []).join(" ") + " " + bmStem(stripWmMarks(it.exp), 300)) : "";
       var tgs = e ? e.tg.filter(function (tg) { return bmt[tg]; }) : [];
       aux[id] = { t: text.toLowerCase(), s: bmPlain(sb && sb.name).toLowerCase(), sid: b[0],
         tp: (t ? bmPlain(t.title) : bmPlain(b[1])).toLowerCase(), tid: b[1], tg: tgs,
@@ -3959,7 +5312,26 @@
   }
 
   /* ---------- custom module ---------- */
-  var cm = { subs: {}, d: 0, n: 25, mode: "study" };
+  var cm = { subs: {}, tops: {}, open: {}, d: 0, n: 25, mode: "study" };
+  /* Topics inside a picked subject (owner 2026-12-07: "select topic too inside subject"). cm.tops[sid] holds the picked
+     module ids; none picked means every topic. cmMods lists the module files a custom set draws from. */
+  function cmTopics(sid, exam) { var ix = st.ix[sid]; return ix ? ix.topics.filter(function (t) { return countFor(t, exam); }) : null; }
+  function cmMods(sids, exam) {
+    var mods = [];
+    sids.forEach(function (sid) { var pick = cm.tops[sid] || {}, any = !Object.keys(pick).length; (cmTopics(sid, exam) || []).forEach(function (t) { if (any || pick[t.id]) mods.push({ s: sid, m: t.id, n: countFor(t, exam) }); }); });
+    return mods;
+  }
+  // A subject index arrived: repaint only while Custom module is the screen on top.
+  function cmRepaint() { var r = G.document && G.document.querySelector(".pn-root .pn-cm"); if (r) rerender(); }
+  function cmTopicHtml(sb, exam, chip) {
+    var sid = sb.id, all = cmTopics(sid, exam), pick = cm.tops[sid] || {}, np = Object.keys(pick).length, open = !!cm.open[sid];
+    var head = '<button type="button" class="pn-cm-th" data-act="cmtopen" data-v="' + esc(sid) + '" aria-expanded="' + open + '"><span><b>' + esc(tx(sb.name)) + "</b><small>" +
+      (all ? (np ? np + " of " + all.length + " topics" : "All " + all.length + " topics") : "All topics") + "</small></span>" + ico("chev") + "</button>";
+    if (!open) return head;
+    if (!all) return head + '<p class="pn-load" role="status">Loading topics…</p>';
+    return head + '<div class="pn-wrap" role="group" aria-label="Topics in ' + esc(tx(sb.name)) + '">' + chip("cmtall", sid, !np, "All topics") +
+      all.map(function (t) { return chip("cmtop", sid + "|" + t.id, !!pick[t.id], esc(tx(t.title))); }).join("") + "</div>";
+  }
   function renderCustom() {
     // The custom module follows the plan like Tests and QBank: the NEET-SS group, the one INI-SS subject.
     var s = load(), subs = planSubjects();
@@ -3970,7 +5342,8 @@
     paint(bar("Custom module", examOf(s.exam).label, "back") + '<div class="pn-body pn-cm">' +
       hband("cm", setupOn() ? String(nsub) : String(cm.n), setupOn() ? (nsub === 1 ? "subject" : "subjects") : "questions", setupOn() ? "Pick the subjects, then the kind of questions and how many." : nsub ? (cm.mode === "exam" ? "A timed test" : "Practice") + (cm.d ? ", " + ["", "easy", "medium", "hard", "very hard"][cm.d] + " questions" : "") + ", from " + nsub + (nsub === 1 ? " subject" : " subjects") + "." : "Pick the subjects, then how hard and how many.") +
       '<section class="pn-panel"><h2 class="pn-sec">Subjects</h2><div class="pn-wrap">' +
-      subs.map(function (sb) { return chip("cmsub", sb.id, !!cm.subs[sb.id], tx(sb.name)); }).join("") + "</div></section>" +
+      subs.map(function (sb) { return chip("cmsub", sb.id, !!cm.subs[sb.id], tx(sb.name)); }).join("") + "</div>" +
+      (nsub ? '<h2 class="pn-sec">Topics</h2><div class="pn-cm-tl">' + subs.filter(function (sb) { return cm.subs[sb.id]; }).map(function (sb) { return '<div class="pn-cm-t">' + cmTopicHtml(sb, s.exam, chip) + "</div>"; }).join("") + "</div>" : "") + "</section>" +
       (setupOn() ? "" : '<section class="pn-panel"><h2 class="pn-sec">Difficulty</h2><div class="pn-wrap pn-seg4">' + [[0, "Any"], [1, "Easy"], [2, "Medium"], [3, "Hard"], [4, "Very hard"]].map(function (x) { return chip("cmd", x[0], cm.d === x[0], x[1]); }).join("") + "</div>" +
       '<h2 class="pn-sec">Questions</h2><div class="pn-wrap pn-seg4">' + [10, 25, 50, 100].map(function (x) { return chip("cmn", x, cm.n === x, String(x)); }).join("") + "</div>" +
       '<h2 class="pn-sec">Mode</h2><div class="pn-wrap pn-seg4">' + chip("cmm", "study", cm.mode === "study", "Practice") + chip("cmm", "exam", cm.mode === "exam", "Timed test") + "</div></section>") +
@@ -3982,8 +5355,7 @@
     paint(bar("Custom module", "", "back") + '<div class="pn-body"><p class="pn-load" role="status">Gathering questions…</p></div>');
     Promise.all(sids.map(loadIndex)).then(function () {
       // Modules weighted by size; at most 10 module files so the draw stays light on a phone.
-      var mods = [];
-      sids.forEach(function (sid) { st.ix[sid].topics.forEach(function (t) { if (countFor(t, s.exam)) mods.push({ s: sid, m: t.id, n: countFor(t, s.exam) }); }); });
+      var mods = cmMods(sids, s.exam);
       shuffle(mods);
       mods = mods.slice(0, 10);
       return Promise.all(mods.map(function (x) { return loadModule(x.s, x.m).then(function (items) { return poolFor(items, s.exam, hidden()); }, function () { return []; }); }));
@@ -4029,9 +5401,10 @@
   }
   // A subject: every module when it is downloaded; otherwise the modules opened before plus others, 16 files at most.
   var SUBJECT_FILES = 16;
-  function scopeSubject(sid) {
+  function scopeSubject(sid, o) {
     var s = load(), sb = subjectById(sid), title = sb ? tx(sb.name) : "Practice";
-    return { kind: "subject", id: sid, title: title, sub: "Whole subject", hue: subjHue(sid),
+    o = o || {};
+    return { kind: "subject", id: sid, title: title, sub: "Whole subject", hue: subjHue(sid), mode: o.mode || null, n: o.n || 0,
       load: function () {
         return loadIndex(sid).then(function (ix) {
           var prog = progressByModule(s, today()), mods = ix.topics.filter(function (t) { return countFor(t, s.exam); });
@@ -4050,9 +5423,7 @@
     return { kind: "custom", id: sids.join(","), title: "Custom module", sub: sids.length + (sids.length === 1 ? " subject" : " subjects"),
       load: function () {
         return Promise.all(sids.map(loadIndex)).then(function () {
-          var mods = [];
-          sids.forEach(function (sid) { st.ix[sid].topics.forEach(function (t) { if (countFor(t, s.exam)) mods.push({ s: sid, m: t.id }); }); });
-          return loadMany(shuffle(mods).slice(0, 10));
+          return loadMany(shuffle(cmMods(sids, s.exam)).slice(0, 10));
         }).then(function (lists) { return lists.map(function (l) { return poolFor(l.items, s.exam, hidden()); }); });
       },
       start: function (list, mode, ro) { runQuestions(list, mode, "Custom module", saveOpt(ro, "custom")); } };
@@ -4086,7 +5457,7 @@
     return null;
   }
   function setupModule(sid, mid, kind, o) { return G.PREP_SETUP.open(scopeModule(sid, mid, kind, o), HOST); }
-  function setupSubject(sid) { return G.PREP_SETUP.open(scopeSubject(sid), HOST); }
+  function setupSubject(sid, o) { return G.PREP_SETUP.open(scopeSubject(sid, o), HOST); }
   function setupCustom() { if (Object.keys(cm.subs).length) return G.PREP_SETUP.open(scopeCustom(), HOST); }
   function setupMistakes() { return G.PREP_SETUP.open(scopeMistakes(), HOST); }
   function setupBookmarks() { return G.PREP_SETUP.open(scopeBookmarks(), HOST); }
@@ -4161,26 +5532,51 @@
   /* ---------- events ---------- */
   function onClick(e) {
     var b = e.target.closest ? e.target.closest("[data-act]") : null;
+    // The question-actions menu closes on any tap outside it, or on the button that opened it.
+    var om = root && root.querySelector(".pn-qmenu:not([hidden])");
+    if (om && !(e.target.closest && e.target.closest(".pn-more")) || (om && b && b.getAttribute("data-act") === "actsmenu")) {
+      om.hidden = true; var ob = om.parentNode.querySelector("[data-act=actsmenu]"); if (ob) ob.setAttribute("aria-expanded", "false");
+      if (b && b.getAttribute("data-act") === "actsmenu") return;
+    }
     if (!b || !root.contains(b) || b.getAttribute("aria-disabled") === "true" || b.disabled) return;
+    if (b.getAttribute("data-act") === "actsmenu") {
+      var mn = b.parentNode.querySelector(".pn-qmenu");
+      if (mn) { mn.hidden = false; b.setAttribute("aria-expanded", "true"); }
+      return;
+    }
     // The tap that ends a sheet drag is not a press on whatever it lifted over.
     if (e.isTrusted && Date.now() - (st.sheetDragAt || 0) < 350 && b.closest(".pn-sheet-wrap")) return;
     var a = b.getAttribute("data-act"), v = b.getAttribute("data-v"), s = load();
     // Starting an item of today's plan may start the Live Activity (prep-native.js).
     if (G.PREP_NATIVE && b.classList.contains("pl-item")) G.PREP_NATIVE.planStarted();
+    // Usage counters (prep-metrics.js): which surface was opened, from a fixed list.
+    if (G.PREP_METRICS) G.PREP_METRICS.act(a, b);
     if (a === "why-opt") return onWhyOpt(b);
     if (a === "why-ask") return onWhyAsk(b);
     if (a === "close") return close();
     if (a.indexOf("n-") === 0 && G.PREP_NAV) return G.PREP_NAV.act(a, b, HOST);
     if (a.indexOf("t2-") === 0 && G.PREP_TESTS) return G.PREP_TESTS.act(a, b, HOST);
+    if (a.indexOf("x-") === 0 && G.PREP_TOOLS) return G.PREP_TOOLS.act(a, b, HOST);
+    if (a.indexOf("cxb-") === 0) { if (G.SMD_CX_BRIDGE) G.SMD_CX_BRIDGE.act(a, b, HOST); return; }
+    if (a.indexOf("tt-") === 0 && G.PREP_TT) return G.PREP_TT.act(a, b, HOST);
+    if (a.indexOf("fo-") === 0 && G.PREP_FOCUS) return G.PREP_FOCUS.act(a, b, HOST);
+    if (a.indexOf("wl-") === 0 && G.PREP_WELCOME) return G.PREP_WELCOME.act(a, b, HOST);
+    if (a.indexOf("v-") === 0 && G.PREP_PLAY) return G.PREP_PLAY.act(a, b, HOST);
+    if (a.indexOf("mg-") === 0 && G.PREP_MEDIGRAM) return G.PREP_MEDIGRAM.act(a, b, HOST);
+    // Sound (prep-sound.js) owns every data-act starting "s-" except "sp-" (the Spotify mini-player owns that; its check runs later).
+    if (a.indexOf("s-") === 0 && a.indexOf("sp-") !== 0 && G.PREP_SOUND) return G.PREP_SOUND.act(a, b, HOST);
     if (a.indexOf("n360-") === 0 && G.PREP_NUCLEUS360) return G.PREP_NUCLEUS360.act(a, b, HOST);
+    if (a.indexOf("gl-") === 0 && G.PREP_GOAL) return G.PREP_GOAL.act(a, b, HOST);
     if (a === "back") return back();
+    if (a === "more-p") { st.moreP = !st.moreP; return rerender(); }
     if (a === "retry") { close(); return open(); }
     if (a === "exam") { s.exam = v; save(); nav(0); return rerender(); }
     if (a === "subject") { st.filter = "all"; var sid = b.getAttribute("data-s"); return push(function () { renderSubject(sid); }); }
     if (a === "filter") { st.filter = v; nav(0); return rerender(); }
     if (a === "search") { srch.sid = b.getAttribute("data-s"); srch.q = ""; return loadIndex(srch.sid).then(function () { push(renderSearch); }); }
     if (a === "hit") return openHit(b.getAttribute("data-m"), b.getAttribute("data-i"));
-    if (a === "find") { fnd.q = ""; return push(renderFind); }
+    if (a === "find") { fnd.q = ""; fnd.kind = "all"; return push(renderFind); }
+    if (a === "find-kind") return setFindKind(v);
     if (a === "find-scope") { fnd.scope = b.getAttribute("data-v") === "all" ? "all" : "plan"; return rerender(); }
     if (a === "find-hit") { srch.sid = b.getAttribute("data-s"); return openHit(b.getAttribute("data-m"), b.getAttribute("data-i")); }
     if (a === "find-retry") return runFind();
@@ -4238,6 +5634,7 @@
       st.kySecInfo = !st.kySecInfo; return rerender();
     }
     if (a === "kyAsk") { coachAskOpen(); return; }
+    if (a === "kyOpen") return push(renderKy);
     if (a === "kyDueRun" || a === "kyPairT") return kyTopicRun(b.getAttribute("data-t"));
     if (a === "kyPairQ") return kyPairRun(b.getAttribute("data-t"), b.getAttribute("data-q"));
     if (a === "qgrid") return openGrid();
@@ -4247,6 +5644,7 @@
     if (a === "bookmark") return toggleBookmark();
     if (a === "report") return openReport();
     if (a === "sendreport") return sendReport(v);
+    if (a === "axretry") { var axIt = axItems[v]; if (axIt) { delete axState[v]; var axBtn = G.document && G.document.querySelector('.pn-ax[data-ax="' + v + '"] .pn-mut'); if (axBtn) axBtn.textContent = "MaiK is writing the explanation for this question..."; autoExplain(axIt); } return; }
     if (a === "reviewq") return reviewQuestion(Number(b.getAttribute("data-i")));
     if (a === "kyfixq") { var rk = st.run, lk = b.getAttribute("data-l") === "rem" ? "rem" : "fix"; return reviewQuestion(Number(b.getAttribute("data-i")), rk && rk.ky ? rk.ky[lk] : null); }
     if (a === "rvnext") return void rvGo(1);
@@ -4331,6 +5729,7 @@
     if (a === "mpractice") return setupOn() ? setupMistakes() : practiceMistakes();
     if (a === "mtag") { var rt = st.run, itm = rt && rt.items[rt.i]; if (itm && s.mt[itm.id]) { s.mt[itm.id][2] = s.mt[itm.id][2] === v ? null : v; save(); } return renderRun(); }
     if (a === "mocks") { ttSet("tests"); return push(renderMocks); }
+    if (a === "subs-all") { st.subsAll = true; var gr = root.querySelector("#pnGrid"); if (gr) gr.classList.remove("pn-cut"); if (b.parentNode) b.parentNode.removeChild(b); var t7 = gr && gr.children[6]; if (t7) t7.focus(); return; }
     if (a === "tt") { ttSet(v); nav(0); return rerender(); }
     if (a === "ask") { var rt4 = st.run, it4 = rt4 && rt4.items[rt4.i]; if (it4 && G.PREP_ASK) G.PREP_ASK.open({ kind: "mcq", item: it4, chosen: rt4.ans[rt4.i], n: rt4.i + 1, side: true, topic: rt4.title }, HOST); return; }
     if (a === "ask-rv") { var rt5 = st.run, i5 = Number(b.getAttribute("data-i")), it5 = rt5 && rt5.items[i5]; if (it5 && G.PREP_ASK) G.PREP_ASK.open({ kind: "mcq", item: it5, chosen: rt5.ans[i5], n: i5 + 1, side: true, topic: rt5.title }, HOST); return; }
@@ -4343,7 +5742,10 @@
     if (a === "ss-all") return push(renderSsAll);
     // The mixed row: the custom module prefilled with the student's group subjects.
     if (a === "ss-mixed") { var sc = ssScope(); cm.subs = {}; if (sc) sc.subjects.forEach(function (id) { cm.subs[id] = 1; }); return push(renderCustom); }
-    if (a === "cmsub") { if (cm.subs[v]) delete cm.subs[v]; else cm.subs[v] = 1; return rerender(); }
+    if (a === "cmsub") { if (cm.subs[v]) { delete cm.subs[v]; delete cm.tops[v]; delete cm.open[v]; } else { cm.subs[v] = 1; loadIndex(v).then(cmRepaint, function () {}); } return rerender(); }
+    if (a === "cmtopen") { cm.open[v] = !cm.open[v]; if (cm.open[v]) loadIndex(v).then(cmRepaint, function () {}); return rerender(); }
+    if (a === "cmtall") { delete cm.tops[v]; return rerender(); }
+    if (a === "cmtop") { var tp = String(v).split("|"), pk = cm.tops[tp[0]] = cm.tops[tp[0]] || {}; if (pk[tp[1]]) delete pk[tp[1]]; else pk[tp[1]] = 1; if (!Object.keys(pk).length) delete cm.tops[tp[0]]; return rerender(); }
     if (a === "cmd") { cm.d = Number(v); return rerender(); }
     if (a === "cmn") { cm.n = Number(v); return rerender(); }
     if (a === "cmm") { cm.mode = v; return rerender(); }
@@ -4351,6 +5753,9 @@
     if (a === "downloads") return push(renderDownloads);
     if (a === "menu") return push(renderMenu);
     if (a === "img-credits") return push(renderImageCredits);
+    // Study buddy sheet (prep-mascot-pack.js): pick Nucleo or download a figure buddy; the menu row redraws on close.
+    if (a === "buddy") return G.PREP_MASCOT_PACK && G.PREP_MASCOT_PACK.openPicker(root, { ico: ico, onClose: function () { if (root && root.querySelector(".pn-body.pn-menu")) rerender(); } });
+    if (a === "me-edit") return openProfile();
     if (a === "credit-close") return closeCreditSheet();
     if (a === "img-credit") {
       var cid = b.getAttribute("data-id");
@@ -4361,6 +5766,7 @@
     if (a === "qotd") return qotdAnswer(+b.getAttribute("data-k"));
     if (a === "qotd-why") return qotdAnswer(-1);
     if (a === "fig-open") { if (G.SMD_FIG) G.SMD_FIG.openFig(b.getAttribute("data-f"), b.getAttribute("data-q"), b); return; }
+    if (a === "rfig-zoom") { openRedrawZoom(b); return; }
     if (a === "dlget") return download(b.getAttribute("data-s"));
     if (a === "dlrm") return removeDownload(b.getAttribute("data-s"));
     // PrepNucleus Pro (prep-pro.js): a lesson or card batch checks the free tier before it starts; "pro-" acts are its own.
@@ -4369,6 +5775,7 @@
     // Share IDs (prep-ids.js) own every data-act starting "id-".
     if (a.indexOf("id-") === 0 && G.PREP_IDS) return G.PREP_IDS.act(a, b, HOST);
     // MaiK modules and the owner's Author screen (prep-qgen.js) own every data-act starting "g-".
+    if (a.indexOf("g-imp") === 0 && G.PREP_IMPORT) return G.PREP_IMPORT.act(a, b, HOST);
     if (a.indexOf("g-") === 0 && G.PREP_QGEN) return G.PREP_QGEN.act(a, b, HOST);
     // Friends, groups and the accuracy page (prep-social.js).
     if (a === "soc-open") return G.PrepSocial && G.PrepSocial.open && G.PrepSocial.open(HOST);
@@ -4379,13 +5786,19 @@
     if (a.indexOf("su-") === 0 && G.PREP_SETUP) return G.PREP_SETUP.act(a, b, HOST);
     // Layer C (prep-create.js and friends) owns every data-act starting "c-".
     if (a.indexOf("c-") === 0 && G.PREP_C && G.PREP_C.act) return G.PREP_C.act(a, b, HOST);
+    // Study Studio (study.js) owns every data-act starting "st-".
+    if (a.indexOf("st-") === 0 && G.STUDY) return G.STUDY.act(a, b, HOST);
     // Arena and My stats (prep-arena.js) own every data-act starting "a-".
     if (a.indexOf("a-") === 0 && G.PREP_ARENA && G.PREP_ARENA.act) return G.PREP_ARENA.act(a, b, HOST);
+    // College cohort (prep-cohort.js) owns every data-act starting "ch-".
+    if (a.indexOf("ch-") === 0 && G.PREP_COHORT && G.PREP_COHORT.act) return G.PREP_COHORT.act(a, b, HOST);
     // Lessons (prep-lessons.js) own every data-act starting "l-".
     if (a.indexOf("l-") === 0 && G.PREP_LESSONS) return G.PREP_LESSONS.act(a, b, HOST);
     if (a.indexOf("il-") === 0 && G.PREP_IMGLEARN) return G.PREP_IMGLEARN.act(a, b, HOST);
     // Previous year papers (prep-pyq.js) own every data-act starting "y-".
     if (a.indexOf("y-") === 0 && G.PREP_PYQ) return G.PREP_PYQ.act(a, b, HOST);
+    // NEET-SS Medical Oncology previous-year questions + analysis (prep-pyqss.js) own every data-act starting "ys-".
+    if (a.indexOf("ys-") === 0 && G.PREP_PYQSS) return G.PREP_PYQSS.act(a, b, HOST);
     // Radiology image series (prep-rad.js) own every data-act starting "rd-".
     if (a.indexOf("rd-") === 0 && G.PREP_RAD) return G.PREP_RAD.act(a, b, HOST);
     // Onboarding, readiness and today's plan (prep-plan.js) own every data-act starting "p-".
@@ -4394,6 +5807,8 @@
     if (a.indexOf("k-") === 0 && G.PREP_FLASH) return G.PREP_FLASH.act(a, b, HOST);
     // Reasoning explanations and knowledge links (prep-reason.js) own every data-act starting "r-".
     if (a.indexOf("r-") === 0 && G.PREP_REASON) return G.PREP_REASON.act(a, b, HOST);
+    // Spotify mini-player (prep-sound-spotify.js; flags smd_prep_sound + smd_prep_sound_spotify, OFF) owns "sp-".
+    if (a.indexOf("sp-") === 0 && G.PREP_SOUND_SPOTIFY) return G.PREP_SOUND_SPOTIFY.act(a, b, HOST);
   }
   /* Submit the open section early. The official rule (profile navigation.early_section_submit false: NEET-PG, INI-CET,
      FMGE, NEET-SS) keeps a candidate in a section until its time ends; practice allows ending early, and the unused time
@@ -4443,12 +5858,62 @@
      overlay, back stack, runner and store. Deck items carry _s "deck" and _m "deck-<id>": their FSRS cards live in
      the same store under deck key "p:deck-<id>". */
   var HOST = { bankVer: function () { return VER; }, pyqVer: function () { return PYQ_VER; }, push: push, rerender: rerender, back: back, paint: paint, nav: nav, bar: bar, hband: hband, ico: ico, esc: esc, toast: toast, fmt: fmt,
-    run: runQuestions, fixes: fixesFor, today: today, store: load, save: save, core: function () { return C; }, root: function () { return root; },
+    run: runQuestions, fixes: fixesFor,
+    // MaiK buddy (prep-buddy.js): the topic's name, revise it (its module screen; back returns to the set), ask MaiK.
+    // The topic's own name ("Gametogenesis"), not the coach's "Subject · Topic" breadcrumb.
+    buddyTopic: function (it) { var n = kyItemName(it), k = n.lastIndexOf(" \u00b7 "); return k >= 0 ? n.slice(k + 3) : n; },
+    // Only a topic whose subject index is loaded: renderModule draws nothing for an unknown one (a blank pushed screen).
+    buddyCanRevise: function (it) { return !!(it && it._s && it._s !== "deck" && !it._py && (it._m || it.t) && topicOf(it._s, it._m || it.t)); },
+    buddyRevise: function (it) { if (HOST.buddyCanRevise(it)) openModule(it._s, it._m || it.t); },
+    // The clock on screen for the buddy's tension: { left, total } in seconds, perQ for a clock per question; null when no
+    // clock is running for this question (no timer, sections, or a practice question already answered).
+    buddyClock: function (r) {
+      if (!r || r.done) return null;
+      if (r.qc) { if (r.qc.out[r.i]) return { left: 0, total: r.qsec, perQ: true }; if (!qOpen(r, r.i)) return null; return { left: qcLeft(r.qc, r.i, pnow()) / 1000, total: r.qsec, perQ: true }; }
+      if (r.limit && !r.sc) return { left: r.limit - (Date.now() - r.t0) / 1000, total: r.limit, perQ: false };
+      return null;
+    },
+    /* End of a set: what the buddy offers when tapped (owner 2026-11-20: the question chips made no sense there).
+       buddyEnd(r) -> [[id, label]]; buddyEndDo(r, id) runs it, through the result screen's own buttons where one exists. */
+    buddyEnd: function (r) {
+      if (!r || !r.done || r.custom) return [];
+      var miss = [], acts = [], mods = {}, top = null, best = 0;
+      r.items.forEach(function (it, i) { if (r.ans[i] !== it.a && !it._gone) { miss.push(it); var k = HOST.buddyCanRevise(it) ? it._s + "|" + (it._m || it.t) : ""; if (k) { mods[k] = (mods[k] || 0) + 1; if (mods[k] > best) { best = mods[k]; top = it; } } } });
+      if (miss.length && root && root.querySelector("[data-act=retrymissed]")) acts.push(["missed", miss.length === r.items.length ? "Practise the set again" : "Practise the " + miss.length + " I missed"]);
+      if (miss.length && G.PREP_ASK) acts.push(["why", "Ask MaiK what I keep missing"]);
+      if (top) acts.push(["revise", "Revise " + HOST.buddyTopic(top)]);
+      if (miss.length && root && root.querySelector('[data-act=rfilter][data-v="wrong"]')) acts.push(["review", "Show my mistakes"]);
+      if (!miss.length && root && root.querySelector("[data-act=retryall]")) acts.push(["again", "Practise all again"]);
+      return acts.slice(0, 4);
+    },
+    buddyEndDo: function (r, id) {
+      if (!r || !r.done || !root) return;
+      var click = function (sel) { var b = root.querySelector(sel); if (b) b.click(); return !!b; };
+      if (id === "missed") return click("[data-act=retrymissed]");
+      if (id === "again") return click("[data-act=retryall]");
+      if (id === "review") {
+        click('[data-act=rfilter][data-v="wrong"]');
+        var h = root.querySelector("#pnRvH"); if (h) try { h.scrollIntoView({ behavior: reducedMo() ? "auto" : "smooth", block: "start" }); } catch (e) {}
+        return;
+      }
+      var miss = r.items.filter(function (it, i) { return r.ans[i] !== it.a && !it._gone; });
+      if (id === "revise") {
+        var mods = {}, top = null, best = 0;
+        miss.forEach(function (it) { if (!HOST.buddyCanRevise(it)) return; var k = it._s + "|" + (it._m || it.t); mods[k] = (mods[k] || 0) + 1; if (mods[k] > best) { best = mods[k]; top = it; } });
+        return top && HOST.buddyRevise(top);
+      }
+      if (id === "why" && G.PREP_ASK) {
+        var L = ["A", "B", "C", "D", "E", "F", "G", "H"];
+        var bk = miss.slice(0, 12).map(function (it, k) { var ch = r.ans[r.items.indexOf(it)]; return (k + 1) + ". " + String(it.q || "").slice(0, 220) + "\nI chose: " + (ch >= 0 ? L[ch] + ". " + it.o[ch] : "not answered") + "\nAnswer: " + L[it.a] + ". " + it.o[it.a]; }).join("\n\n");
+        G.PREP_ASK.open({ kind: "card", fr: "The questions I missed in " + String(r.title || "this set").replace(/<[^>]*>/g, ""), bk: bk, title: "What I keep missing", ask: "What do these misses have in common, and what should I revise first?" }, HOST);
+      }
+    },
+    buddyAsk: function (r, q) { var it = r && r.items[r.i]; if (it && G.PREP_ASK) G.PREP_ASK.open({ kind: "mcq", item: it, chosen: r.ans[r.i], n: r.i + 1, side: true, topic: r.title, prefill: q }, HOST); }, today: today, store: load, save: save, core: function () { return C; }, root: function () { return root; },
     exam: function () { return examOf(load().exam); },
     // setExam(id): what the Settings exam row does to the exam tab (tests use it to switch exams without the sheet).
     setExam: function (id) { var s = load(); s.exam = examOf(id).id; save(); nav(0); rerender(); },
     // Arena and My stats (prep-arena.js)
-    subjIco: subjIco, subjHue: subjHue, row: row, fmtTime: fmtTime, mockOf: mockOf, subjectOfModule: subjectOfModule, moduleTitleOf: function (mid) { return moduleTitleOf(mid, st.tax); }, subjectById: subjectById, tx: tx,
+    subjIco: subjIco, subjHue: subjHue, row: row, doneAt: doneAt, doneTick: doneTick, fmtTime: fmtTime, mockOf: mockOf, subjectOfModule: subjectOfModule, moduleTitleOf: function (mid) { return moduleTitleOf(mid, st.tax); }, subjectById: subjectById, tx: tx,
     stackTop: function () { return st.stack[st.stack.length - 1]; }, home: renderHome,
     // Tab roots for the floating tab bar (prep-nav.js): Tests and You.
     screens: { mocks: renderMocks, menu: renderMenu }, run_: function () { return st.run; },
@@ -4466,10 +5931,21 @@
     planToday: function () { return planToday(load(), today()); }, staticBase: STATIC, pnow: function () { return pnow(); },
     openCreditSheet: openCreditSheet, closeCreditSheet: closeCreditSheet, renderImageCredits: renderImageCredits,
     // MaiK modules (prep-qgen.js): the bank and overlay files of a module, for the owner's duplicate check on the server.
-    modulePath: modulePath, overlaysOf: function (sid) { return overlaysOfSid(sid); } };
+    modulePath: modulePath, overlaysOf: function (sid) { return overlaysOfSid(sid); },
+    // Play (prep-play.js): record an answer given outside the runner (the feed), finish the run in progress.
+    record: function (it, k, cap) { record(it, k, cap); }, finish: function () { finish(); }, poolFor: poolFor, countFor: countFor,
+    // Redrawn figures (smd_redraw_figs): shared loader/renderer/viewer for lessons and flashcards.
+    redrawFigsOn: redrawFigsOn, loadRedrawLinks: loadRedrawLinks, redrawLinksData: function () { return rfData; }, redrawSrcUrl: redrawSrcUrl, redrawFigsHtml: redrawFigsHtml, wireRedrawImgs: wireRedrawImgs, openRedrawZoom: openRedrawZoom };
 
   var API_OBJ = { open: open, close: close, back: back, loadItems: function (subject, module) { return loadModule(subject, module); }, fixesFor: fixesFor,
     // After an editor saves or reverts a fix on this phone: forget the cached index and the loaded modules so the next open shows it.
-    refreshFixes: function () { var s = load(); delete s.fxix; save(); Object.keys(st.mem).forEach(function (k) { if (k.indexOf("mod:") === 0 || k.indexOf("fx:") === 0) delete st.mem[k]; }); }, isOpen: function () { return st.open; }, _pure: PURE, _st: st, _host: HOST, openCreditSheet: openCreditSheet, closeCreditSheet: closeCreditSheet, renderImageCredits: renderImageCredits };
+    // CliniX (clinix-bridge.js) while PrepNucleus is open underneath it: this module's screen, from home. A run in progress is left alone.
+    goModule: function (sid, mid) {
+      if (!st.open || !subjectById(sid)) return false;
+      if (st.run && !st.run.done && st.stack.length && st.stack[st.stack.length - 1] !== renderHome) return false;
+      st.stack = [renderHome]; push(function () { renderSubject(sid); }); push(function () { renderModule(sid, mid); });
+      return true;
+    },
+    refreshFixes: function () { var s = load(); delete s.fxix; save(); Object.keys(st.mem).forEach(function (k) { if (k.indexOf("mod:") === 0 || k.indexOf("fx:") === 0) delete st.mem[k]; }); }, isOpen: function () { return st.open; }, opened: function () { return st.openP || Promise.resolve(); }, _pure: PURE, _tableFit: tableFit, _st: st, _host: HOST, openCreditSheet: openCreditSheet, closeCreditSheet: closeCreditSheet, renderImageCredits: renderImageCredits };
   G.PREP = API_OBJ;
 })(typeof window !== "undefined" ? window : this);

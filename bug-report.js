@@ -334,7 +334,7 @@
       "#hsToast.out{opacity:0;transform:translateY(-12px)}",
       "@keyframes hsIn{from{transform:translateY(-16px);opacity:0}to{transform:none;opacity:1}}",
       "#hsToast .hs-t-ic{width:36px;height:36px;border-radius:12px;background:#2fc4b0;color:#06201c;display:flex;align-items:center;justify-content:center;flex:0 0 auto}#hsToast .hs-t-ic svg{width:20px;height:20px}",
-      "#hsToast .hs-t-m{flex:1;min-width:0}#hsToast b{display:block;font:800 14px/1.3 inherit}#hsToast .hs-t-m span{display:block;font:500 13px/1.35 inherit;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+      "#hsToast .hs-t-m{flex:1;min-width:0}#hsToast b{display:block;font-family:inherit;font-weight:800;font-size:14px;line-height:1.3}#hsToast .hs-t-m span{display:block;font-family:inherit;font-weight:500;font-size:13px;line-height:1.35;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
       "@media (prefers-reduced-motion:reduce){#" + R + " .bg-card{animation:none}}"
     ].join("\n");
     document.head.appendChild(st);
@@ -709,7 +709,7 @@
       "</div>" +
       '<div class="hs-sec">Your conversations</div>' + convs +
       '<div class="bc-tg"><div>Shake to report<small>Shake your phone on any screen to report a problem</small></div>' +
-        '<button type="button" class="bc-sw' + (shakeOk ? " on" : "") + '" id="bcShake" role="switch" aria-label="Shake to report"><span></span></button></div>' +
+        '<button type="button" class="bc-sw' + (shakeOk ? " on" : "") + '" id="bcShake" role="switch" aria-checked="' + !!shakeOk + '" aria-label="Shake to report"><span></span></button></div>' +
       '<p class="hs-note">Solved conversations are kept for 30 days, then deleted.</p>');
     Array.prototype.forEach.call(el.querySelectorAll("[data-new]"), function (b) {
       b.onclick = function () {
@@ -721,8 +721,8 @@
     });
     el.querySelector("#bcShake").onclick = function () {
       var b = this;
-      if (b.classList.contains("on")) { lsSet(SHAKE_KEY, "0"); b.classList.remove("on"); return; }
-      enableShake().then(function (ok) { b.classList.toggle("on", ok); if (!ok) toast("Motion access was not allowed. Turn it on in Settings, then try again."); });
+      if (b.classList.contains("on")) { lsSet(SHAKE_KEY, "0"); b.classList.remove("on"); b.setAttribute("aria-checked", "false"); return; }
+      enableShake().then(function (ok) { b.classList.toggle("on", ok); b.setAttribute("aria-checked", String(ok)); if (!ok) toast("Motion access was not allowed. Turn it on in Settings, then try again."); });
     };
     Array.prototype.forEach.call(el.querySelectorAll("[data-bc]"), function (r) { r.onclick = function () { openThread(r.getAttribute("data-bc")); }; });
   }

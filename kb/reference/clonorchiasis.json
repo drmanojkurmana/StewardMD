@@ -1,6 +1,7 @@
 {
   "id": "clonorchiasis",
   "name": "Clonorchiasis",
+  "hyTerms": ["metacercariae","freshwater fish","intrahepatic bile ducts","periductal fibrosis","recurrent pyogenic cholangitis","cholangiocarcinoma","Clonorchis sinensis","operculated eggs","Eosinophilia","Praziquantel","ascending cholangitis","Opisthorchis","Stool microscopy","Duodenal or bile aspirate","MRCP","Opisthorchiasis","Opisthorchis viverrini/felineus","Fascioliasis","Choledocholithiasis","albendazole","ERCP","intrahepatic stone formation","biliary epithelial hyperplasia","ampulla","trematode","cholestasis","biliary strictures"],
   "aliases": [
     "Clonorchis sinensis",
     "Chinese liver fluke infection",
@@ -107,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of clonorchiasis."
+    },
+    {
+      "id": "clonorchiasis-clonorchiasis-chinese-liver-fluke-clonorchis-sinensis-total-management-who-cdc",
+      "title": "Clonorchiasis (Chinese Liver Fluke: Clonorchis sinensis) Total Management (WHO / CDC)",
+      "page": "/kb/pathways/clonorchiasis-chinese-liver-fluke-clonorchis-sinensis-total-management-who-cdc.html"
     }
   ],
   "tables": [
@@ -154,11 +160,6 @@
       "id": "c1",
       "label": "Manson's Tropical Diseases / Mandell, Douglas and Bennett's Principles and Practice of Infectious Diseases",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 219-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -667,6 +668,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "clonorchiasis-fig1",
+      "type": "image",
+      "title": "Clonorchiasis life cycle",
+      "src": "v1/kb/media/clonorchiasis-fig1.webp",
+      "alt": "Diagram illustrating the life cycle of Clonorchis sinensis, showing adult flukes in human bile ducts, eggs, and metacercariae in fish.",
+      "caption": "Life cycle of Clonorchis sinensis, showing adult flukes in bile ducts and eggs. Illustration: StewardMD original.",
+      "ar": 1.8349
     }
   ]
 }

@@ -1,6 +1,7 @@
 {
   "id": "loa_loa_filariasis",
   "name": "Loiasis (Loa loa filariasis)",
+  "hyTerms": ["Loa loa","filarial nematode","Chrysops","day-biting Chrysops","West and Central Africa","Calabar swellings","eye worm","subconjunctiva","sheathed microfilariae","midday","daytime","blood film","Peripheral eosinophilia","diethylcarbamazine","albendazole","ivermectin","encephalopathy","microfilarial load","microfilarial density","Slit-lamp","Onchocerciasis","Wuchereria bancrofti","Tropical pulmonary eosinophilia","apheresis","vector-avoidance"],
   "aliases": [
     "loiasis",
     "Loa loa infection",
@@ -107,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of loiasis (loa loa filariasis)."
+    },
+    {
+      "id": "loa_loa_filariasis-loiasis-african-eye-worm-loa-loa-total-management-cdc-who",
+      "title": "Loiasis (African Eye Worm: Loa loa) Total Management (CDC / WHO)",
+      "page": "/kb/pathways/loiasis-african-eye-worm-loa-loa-total-management-cdc-who.html"
     }
   ],
   "tables": [
@@ -154,11 +160,6 @@
       "id": "c1",
       "label": "Manson's Tropical Diseases / WHO guidance on filariasis",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 218-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -540,7 +541,7 @@
               "text": "South and Central America (Culicoides, midges); Caribbean (Simulium, blackflies)"
             },
             {
-              "text": "Not stated separately in the source row"
+              "text": "Not stated separately in the reference row"
             },
             {
               "text": "Undetermined site"
@@ -603,7 +604,7 @@
           "cite": "c2"
         }
       ],
-      "footnote": "For M. ozzardi the vector names appear inside the distribution cell in the source."
+      "footnote": "For M. ozzardi the vector names appear inside the distribution cell in the reference."
     }
   ],
   "flowcharts": [
@@ -747,6 +748,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "loa-loa-filariasis-fig1",
+      "type": "image",
+      "title": "Loiasis Manifestations and Vector",
+      "src": "v1/kb/media/loa-loa-filariasis-fig1.webp",
+      "alt": "Illustration of an adult worm traversing the bulbar conjunctiva of the eye, Calabar swelling on the forearm, and an adult Chrysops fly vector.",
+      "caption": "Diagram of subconjunctival Loa loa worm, Calabar swelling, and Chrysops fly. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

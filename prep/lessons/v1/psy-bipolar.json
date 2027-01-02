@@ -3,7 +3,7 @@
  "module": "psy-bipolar",
  "subject": "plab-psychiatry",
  "title": "Bipolar affective disorder: mania, hypomania, acute stabilization, and lithium prophylaxis",
- "minutes": 7,
+ "minutes": 5,
  "steps": [
   {
    "tx": "**Bipolar affective disorder** is a chronic episodic mood disorder characterized by recurrent fluctuations between mania or hypomania and depressive episodes. Bipolar I disorder requires at least one definitive manic episode lasting at least one week or requiring hospital admission, with severe functional disruption or psychotic symptoms. Bipolar II disorder involves recurrent major depressive episodes with at least one hypomanic episode lasting four days.",
@@ -74,6 +74,17 @@
    }
   },
   {
+   "tx": "The photo stages the classic features of **acute mania** in one bedroom scene with labels for each sign. Grandiose merger plans cover the board while pressured gestures, piles of luxury shopping and a glowing night clock complete the picture. The person appears energised rather than tired despite the hour. Together, **grandiosity**, reduced sleep and impulsive spending mark the expansive, high risk state the lesson describes.",
+   "say": "This labelled photo gathers several manic signs around one person: big expansion plans on the board, rapid gesturing speech, stacks of new purchases with cards out, a night clock showing wakefulness, and an elevated bearing. Use the image as a memory hook for the acute mania cluster of grandiosity, pressured speech, impulsive spending and reduced sleep need with high energy.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/psy-bipolar-gen1.webp",
+    "alt": "The photo shows a gesturing person beside grandiose plans with shopping piles and a night clock marking reduced sleep.",
+    "caption": "Staged bedroom scene linking grandiosity with pressured speech plus impulsive spending and wakefulness, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "**Long-term mood stabilization** relies on lithium carbonate as the undisputed first-line maintenance therapy, proven to reduce both manic and depressive relapses while uniquely lowering suicide mortality. Due to a narrow therapeutic index, 12-hour trough serum lithium concentrations must be maintained between 0.6 and 0.8 mmol/L (or 0.8 to 1.0 mmol/L for acute treatment or relapse prevention).",
    "say": "Lithium is the first-line maintenance mood stabilizer, uniquely reducing suicide. Maintain serum levels between point six and point eight.",
    "vis": {
@@ -111,7 +122,48 @@
    "tx": "**Teratogenicity and valproate safety** represent critical prescribing invariants. Sodium valproate carries severe risk of congenital neural tube defects and long-term neurodevelopmental delay (up to 40% of exposed children). Valproate is strictly contraindicated in women of childbearing potential unless the Pregnancy Prevention Programme is fulfilled. Lithium during the first trimester carries an increased risk of Ebstein anomaly.",
    "say": "Valproate is strictly avoided in women of childbearing potential due to high neurodevelopmental risk. Lithium is linked to Ebstein anomaly.",
    "vis": null
-  }
+  },
+    {
+      "tx": "**High-yield for the exam**: Bipolar I needs mania for at least one week or hospital care, while bipolar II pairs depression with hypomania for at least four days and no psychosis. Treat acute mania first with oral olanzapine, quetiapine, risperidone, or haloperidol. Lithium maintenance lowers relapse and suicide, levels sit at 0.6 to 0.8 or 0.8 to 1.0 acutely, toxicity starts above 1.5, seizures above 2.0, valproate is avoided if pregnancy is possible, and early lithium links to Ebstein anomaly.",
+      "say": "Bipolar I needs mania for at least one week or hospital care, while bipolar II pairs depression with hypomania for at least four days and no psychosis. Treat acute mania first with oral olanzapine, quetiapine, risperidone, or haloperidol. Lithium maintenance lowers relapse and suicide, levels sit at 0.6 to 0.8 or 0.8 to 1.0 acutely, toxicity starts above 1.5, seizures above 2.0, valproate is avoided if pregnancy is possible, and early lithium links to Ebstein anomaly.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Point",
+          "What the exam asks"
+        ],
+        "rows": [
+          [
+            "Bipolar I threshold",
+            "Mania for one week or admission"
+          ],
+          [
+            "Bipolar II threshold",
+            "Hypomania for four days no psychosis"
+          ],
+          [
+            "Acute mania treatment",
+            "Olanzapine quetiapine risperidone or haloperidol"
+          ],
+          [
+            "Lithium maintenance level",
+            "0.6 to 0.8 mmol per L"
+          ],
+          [
+            "Early toxicity signs",
+            "Coarse tremor and ataxia above 1.5"
+          ],
+          [
+            "Life threatening level",
+            "Seizures and coma above 2.0"
+          ],
+          [
+            "Valproate child risk",
+            "Up to 40 percent neurodevelopmental delay"
+          ]
+        ]
+      }
+    }
  ],
  "quiz": [
   "mk-gap1161",

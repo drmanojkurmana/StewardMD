@@ -44,6 +44,7 @@ public final class WhisperNative {
         String language,
         String initialPrompt,
         int nThreads,
-        int beamSize
+        int beamSize,
+        int windowPad
     );
 }

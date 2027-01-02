@@ -31,8 +31,10 @@
   function load(id) {
     var b = bucketOf(id);
     if (!cache[b]) {
-      cache[b] = fetch("/kb/dist/v2/b" + pad2(b) + ".json?v=kbv23")
-        .then(function (r) { return r.ok ? r.json() : {}; })
+      var url = "/kb/dist/v2/b" + pad2(b) + ".json?v=kbv25-dose1-asth1-stroke26-refw1-gap2";
+      cache[b] = ((window.SMD_CONTENT && SMD_CONTENT.fetchJSON)
+        ? SMD_CONTENT.fetchJSON(url, { optional: true }).then(function (j) { return j || {}; })
+        : fetch(url).then(function (r) { return r.ok ? r.json() : {}; }))
         .catch(function () { return {}; });
     }
     return cache[b].then(function (all) { return all[id] || null; });
@@ -43,7 +45,7 @@
   function hy(t) { return window.KBHy ? window.KBHy.html(t || "") : esc(t || ""); }
 
   var KIND = { diagnostic: "Diagnostic criteria and key values", ddx: "Differential diagnosis", treatment: "Treatment" };
-  var NOTE = '<p class="kbv2-foot">AI-drafted from cited sources. Not clinician reviewed.</p>';
+  var NOTE = '<p class="kbv2-foot">AI-drafted from cited references. Not clinician reviewed.</p>';
   // A flowchart that only works a problem up belongs with Diagnosis; anything that treats goes to Management.
   function fcKind(fc) {
     var t = String(fc.title || "").toLowerCase();
@@ -75,15 +77,27 @@
   function srcLine(vt, cites) {
     var seen = [], out = [];
     (vt.rows || []).forEach(function (r) { var c = r.cite; if (c && seen.indexOf(c) < 0) { seen.push(c); if (cites[c]) out.push(esc(cites[c])); } });
-    return out.length ? '<p class="kbv2-foot kbv2-src">Source: ' + out.join("; ") + "</p>" : "";
+    return out.length ? '<p class="kbv2-foot kbv2-src">Reference: ' + out.join("; ") + "</p>" : "";
   }
   /* Illustrations for the disease page (figures[] in kb/reference and kb/diseases, carried by
    * kb/tools/build-kb-v2.mjs): drawn svg-spec pathways plus image figures. Images reuse the
    * page's own kbr-fig figure (the same shape as kbrDiagram in reasoning.js); anything
    * KBFigure.isImage rejects renders nothing. Image files ride /api/prep/bank/ like lesson
    * media, immutable and cached. */
-  function figuresHTML(figs) {
-    return ((figs || []).map(function (f) {
+  /* Which reader section an illustration belongs to, from its title and caption: a scan, film, smear or tracing is
+   * diagnostic; a mechanism or pathogenesis drawing is Pathophysiology; a treatment drawing is Management; anything
+   * unclear stays in Diagnosis (where every figure used to go). Owner 2026-11-05: "pathophysio image should place in
+   * pathophysio column and mri image in investigations part". */
+  function figHome(f) {
+    var t = (String((f && f.title) || "") + " " + String((f && f.caption) || "")).toLowerCase();
+    if (/\bmri\b|\bct\b|x-?ray|radiograph|ultraso|sonograph|echocardio|\bscan\b|\becg\b|\beeg\b|smear|biops|histolog|micrograph|endoscop|fundus|angiogra|\bpet\b|imaging/.test(t)) return "dx";
+    if (/patho(?:physiolog|genesis)|mechanism|pathway of (?:injury|disease)|life ?cycle|aetiolog|etiolog/.test(t)) return "patho";
+    if (/\btreat|manag|therap|\bdos(?:e|ing)\b|regimen|surgical|procedure/.test(t)) return "mgmt";
+    return "dx";
+  }
+  window.SMD_KBV2_FIGHOME = figHome;   // read by the reader UI test
+  function figuresHTML(figs, home) {
+    return ((figs || []).filter(function (f) { return !home || figHome(f) === home; }).map(function (f) {
       if (f && f.type === "svg-spec" && window.KBFigure) {
         return '<section class="kbv2-sec"><h4 class="kbv2-h">' + esc(f.title || f.id || "Figure") + "</h4>" +
           window.KBFigure.render(f) + (f.caption ? '<p class="kbv2-foot">' + hy(f.caption) + "</p>" : "") + "</section>";
@@ -101,10 +115,13 @@
    * single-slot form. */
   function render(x, kind) {
     var cites = {};
-    (x.citations || []).forEach(function (c) { cites[c.id] = c.label || c.id; });
+    // Owner 2026-11-27: the internal "Tables PDF" working file is never shown as a Reference line
+    // (stripped from kb/ data too; this guards a bucket cached before that rebuild).
+    (x.citations || []).forEach(function (c) { if (!/^Tables PDF/i.test(String(c.label || ""))) cites[c.id] = c.label || c.id; });
     var fcs = x.flowcharts || [], vts = x.valueTables || [];
     if (kind === "foot") return (fcs.length || vts.length) ? NOTE : "";
     if (kind === "figures") return figuresHTML(x.figures);
+    if (kind.indexOf("figures-") === 0) return figuresHTML(x.figures, kind.slice(8));
     var html = "";
     fcs.forEach(function (fc) {
       if (!window.KBFlowchart) return;
@@ -119,7 +136,7 @@
     var sec = slot.closest ? slot.closest("[data-kbr-slotonly]") : null;
     if (!sec) return;
     var all = sec.querySelectorAll(".kbv2-slot");
-    for (var i = 0; i < all.length; i++) if (!all[i].getAttribute("data-kbv2-done") || all[i].innerHTML) return;
+    for (var i = 0; i < all.length; i++) if (!all[i].getAttribute("data-kbv2-done") || all[i].innerHTML.trim()) return;
     sec.hidden = true;
     var chip = document.querySelector('.kbr-chip[data-jump="' + sec.id + '"]');
     if (chip) chip.hidden = true;
@@ -166,6 +183,9 @@
       if (x) {
         slot.innerHTML = render(x, slot.getAttribute("data-kbv2-kind") || "");
         if (slot.getAttribute("data-kbv2-kind") === "flowchart") linkFlowDrugs(slot);
+        if (window.KBFigure && window.KBFigure.wire) {
+          window.KBFigure.wire(slot, { onEmpty: function () { settle(slot); } });
+        }
       }
       settle(slot);
     });
@@ -188,8 +208,10 @@
     function hload(id) {
       var b = bucketOf(id);
       if (!hcache[b]) {
-        hcache[b] = fetch("/kb/dist/handouts/b" + pad2(b) + ".json?v=kbh1")
-          .then(function (r) { return r.ok ? r.json() : {}; })
+        var url = "/kb/dist/handouts/b" + pad2(b) + ".json?v=kbh1";
+        hcache[b] = ((window.SMD_CONTENT && SMD_CONTENT.fetchJSON)
+          ? SMD_CONTENT.fetchJSON(url, { optional: true }).then(function (j) { return j || {}; })
+          : fetch(url).then(function (r) { return r.ok ? r.json() : {}; }))
           .catch(function () { return {}; });
       }
       return hcache[b].then(function (all) { var x = all && all[id]; return x && typeof x === "object" ? x : null; });
@@ -206,7 +228,7 @@
       });
       var u = list(x.urgent);
       if (u) h += '<section class="kbh-sec kbh-urgent"><h5>Get urgent care if</h5>' + u + "</section>";
-      return h + '<p class="kbh-note">' + (x.status === "ai_drafted" ? "AI-drafted from cited sources. Not clinician reviewed. " : "") + "Plain-language leaflet for the patient.</p>";
+      return h + '<p class="kbh-note">' + (x.status === "ai_drafted" ? "AI-drafted from cited references. Not clinician reviewed. " : "") + "Plain-language leaflet for the patient.</p>";
     }
     function fillH(slot) {
       if (slot.getAttribute("data-kbh-done")) return;

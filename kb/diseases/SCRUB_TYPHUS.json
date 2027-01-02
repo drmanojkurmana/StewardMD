@@ -1,6 +1,7 @@
 {
   "id": "SCRUB_TYPHUS",
   "name": "Scrub Typhus",
+  "hyTerms": ["Orientia tsutsugamushi","obligate intracellular organism","Rickettsiaceae","lipopolysaccharide","vascular endothelial cells","increased vascular permeability","transovarial transmission","trombiculid mites","chiggers","inoculation eschar","regional lymphadenopathy","maculopapular rash","meningoencephalitis","interstitial pneumonia","Myocarditis","disseminated intravascular coagulation","multiorgan failure","doxycycline","chloramphenicol","indirect fluorescent antibody","indirect immunoperoxidase","enzyme immunoassays","rapid lateral-flow chromatographic tests","PCR on eschar material","thrombocytopenia","hyponatremia","Hepatic aminotransferases"],
   "class": "infective",
   "system": "Tropical Fever",
   "coding": {
@@ -72,7 +73,7 @@
   "investigations": [
     {
       "test": "Careful skin examination for eschar",
-      "why": "Eschar (a painless, often overlooked necrotic lesion at the chigger bite site) is highly specific for scrub typhus when found — actively look in skin folds, axillae, groin."
+      "why": "Eschar (a painless, often overlooked necrotic lesion at the chigger bite site) is highly specific for scrub typhus when found: actively look in skin folds, axillae, groin."
     },
     {
       "test": "Scrub typhus IgM ELISA / Weil-Felix (less specific)",
@@ -134,7 +135,7 @@
     ],
     [
       "lit",
-      " is consistent with scrub typhus (Orientia tsutsugamushi infection) — a rickettsial illness that is readily treatable with antibiotics but can progress to multi-organ dysfunction (ARDS, myocarditis, encephalitis) if treatment is delayed. Empiric doxycycline should be started promptly on clinical suspicion without waiting for serology confirmation, given the excellent response to early treatment and the risk of severe disease with delay."
+      " is consistent with scrub typhus (Orientia tsutsugamushi infection): a rickettsial illness that is readily treatable with antibiotics but can progress to multi-organ dysfunction (ARDS, myocarditis, encephalitis) if treatment is delayed. Empiric doxycycline should be started promptly on clinical suspicion without waiting for serology confirmation, given the excellent response to early treatment and the risk of severe disease with delay."
     ]
   ],
   "enrichment": {
@@ -233,6 +234,11 @@
         }
       ],
       "caption": "Clinical decision and evaluation pathway for scrub typhus."
+    },
+    {
+      "id": "SCRUB_TYPHUS-scrub-typhus-total-management-ncdc-icmr-intrest",
+      "title": "Scrub Typhus Total Management (NCDC / ICMR / INTREST)",
+      "page": "/kb/pathways/scrub-typhus-total-management-ncdc-icmr-intrest.html"
     }
   ],
   "tables": [
@@ -280,11 +286,6 @@
       "id": "c1",
       "label": "Harrison's Principles of Internal Medicine, 22e (2025)",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 174-1",
-      "kind": "user-supplied"
     },
     {
       "id": "c3",
@@ -471,7 +472,7 @@
           "cite": "c3"
         }
       ],
-      "footnote": "Incubation differs: Tables PDF 9 to 18 days, Harrison text 6 to 21 days, Merck about 7 days or more. The Weil-Felix view differs: IAP accepts a titre of 1:80 or more for a probable case, Merck does not recommend the test."
+      "footnote": "Incubation differs: Harrison tables 9 to 18 days, Harrison text 6 to 21 days, Merck about 7 days or more. The Weil-Felix view differs: IAP accepts a titre of 1:80 or more for a probable case, Merck does not recommend the test."
     },
     {
       "id": "SCRUB_TYPHUS-ddx",
@@ -781,6 +782,17 @@
           "label": "No"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "scrub-typhus-fig1",
+      "type": "image",
+      "title": "Scrub Typhus Transmission and Pathogenesis",
+      "src": "v1/kb/media/scrub-typhus-fig1.webp",
+      "alt": "Medical diagram showing scrub typhus transmission by a trombiculid mite, cutaneous necrotic eschar with erythematous halo, intracellular Orientia bacteria, regional lymphadenopathy, and endothelial vessel infection.",
+      "caption": "Diagram of chigger inoculation, necrotic eschar, regional lymphadenopathy, and vascular endothelial infection. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

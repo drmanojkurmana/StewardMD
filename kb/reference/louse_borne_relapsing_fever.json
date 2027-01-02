@@ -1,6 +1,7 @@
 {
   "id": "louse_borne_relapsing_fever",
   "name": "Louse-borne relapsing fever",
+  "hyTerms": ["Borrelia recurrentis","body louse","spirochaetaemia","antigenic variation","Jarisch-Herxheimer reaction","rigors","hyperpyrexia","haemodynamic instability","thrombocytopenia","hepatosplenomegaly","Horn of Africa","incubation of about a week","crisis","afebrile interval","fewer relapses","Giemsa- or Wright-stained peripheral blood film","doxycycline","erythromycin","delousing","Tick-borne relapsing fever","Malaria","Typhus","Leptospirosis","Typhoid fever","Jaundice","petechiae"],
   "aliases": [
     "LBRF",
     "epidemic relapsing fever",
@@ -109,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of louse-borne relapsing fever."
+    },
+    {
+      "id": "louse_borne_relapsing_fever-relapsing-fever-louse-borne-tick-borne-borrelia-total-management-cdc-who-idsa",
+      "title": "Relapsing Fever (Louse-Borne & Tick-Borne Borrelia) Total Management (CDC / WHO / IDSA)",
+      "page": "/kb/pathways/relapsing-fever-louse-borne-tick-borne-borrelia-total-management-cdc-who-idsa.html"
     }
   ],
   "tables": [
@@ -478,6 +484,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "louse-borne-relapsing-fever-fig1",
+      "type": "image",
+      "title": "Louse-Borne Relapsing Fever Features",
+      "src": "v1/kb/media/louse-borne-relapsing-fever-fig1.webp",
+      "alt": "Diagram illustrating a human body louse vector, a peripheral blood smear showing Borrelia spirochetes among erythrocytes, and a cyclic relapsing fever temperature chart.",
+      "caption": "Illustration of body louse vector, blood smear with Borrelia spirochaetes, and fever curve. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

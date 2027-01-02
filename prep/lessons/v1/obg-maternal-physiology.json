@@ -3,7 +3,7 @@
  "module": "obg-maternal-physiology",
  "subject": "obstetrics-gynaecology",
  "title": "Maternal physiological changes in pregnancy",
- "minutes": 5,
+ "minutes": 6,
  "steps": [
   {
    "tx": "**Cardiac output** starts rising from about the fifth week and peaks near 30 to 34 weeks, roughly 40 to 50 percent above baseline. Stroke volume and heart rate both contribute. **Systemic vascular resistance** falls, so blood pressure drops in the second trimester. Output is lowest when the woman lies supine and highest in the left lateral position.",
@@ -93,6 +93,17 @@
    }
   },
   {
+   "tx": "The diagram maps **Virchow triad** in pregnancy across a gravid torso. Venous stasis comes from uterine compression of the pelvic veins. **Hypercoagulability** follows raised fibrinogen and clotting factors with reduced fibrinolysis. **Endothelial injury** from vessel stretch and delivery trauma completes the trio, explaining the higher risk of **venous thrombosis**.",
+   "say": "This image explains why pregnancy raises clotting risk through Virchow triad. First, the gravid uterus compresses pelvic veins and causes venous stasis. Second, higher fibrinogen and clotting factors with reduced fibrinolysis create a hypercoagulable state. Third, vessel distension and delivery trauma injure the endothelium. Together these three changes promote deep leg vein thrombus, shown forming at a venous valve in the insets.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/obg-maternal-physiology-gen1.webp",
+    "alt": "Illustration of a pregnant torso maps venous stasis, hypercoagulability and endothelial injury with a deep leg vein thrombus.",
+    "caption": "Diagram of Virchow triad driving thrombosis risk in pregnancy, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "**Renal plasma flow** and **GFR** rise by roughly 50 to 60 percent at term. Serum urea and creatinine fall. The filtered load of glucose can exceed tubular reabsorption, so the **renal threshold** for glucose drops. Mild **glycosuria** is therefore common and usually harmless. However, glycosuria on one occasion before 20 weeks, or on two or more occasions, warrants a glucose tolerance test. Respiratory minute ventilation rises through tidal volume, with respiratory rate unchanged, producing a mild respiratory alkalosis.",
    "say": "Renal plasma flow and glomerular filtration rate rise by about fifty to sixty percent at term, and serum urea and creatinine fall. Glucose may spill into urine because the renal threshold drops. Mild glycosuria is common, but glycosuria before twenty weeks on one occasion, or on two or more occasions, needs a glucose tolerance test. Tidal volume rises, causing a mild respiratory alkalosis.",
    "vis": {
@@ -121,6 +132,51 @@
    "tx": "**Insulin resistance** rises in the second half of pregnancy. The main cause is **human placental lactogen**, with contributions from oestrogen, progesterone, cortisol and prolactin. Insulin secretion rises to compensate. This is the basis of gestational diabetes screening. Separately, **hyperemesis gravidarum** is severe vomiting that can cause dehydration and electrolyte loss. Thiamine should be given before glucose, because it can precipitate **Wernicke encephalopathy** in a deficient patient.",
    "say": "Insulin resistance rises in later pregnancy, mainly due to human placental lactogen, with help from oestrogen, progesterone, cortisol and prolactin. Insulin secretion rises to compensate. In hyperemesis gravidarum, severe vomiting can cause dehydration. Thiamine should be given before glucose to prevent Wernicke encephalopathy.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Maternal physiology peaks cardiac output near 30 to 34 weeks, about 40 to 50 percent up, and output is lowest lying flat. Turn left to restore venous return. Fibrinogen rises about 50 percent while fibrinolysis falls. GFR rises 50 to 60 percent, so creatinine falls. Glycosuria before 20 weeks needs a tolerance test. Placental lactogen causes insulin resistance. In hyperemesis give thiamine before glucose.",
+   "say": "High-yield for the exam: Maternal physiology peaks cardiac output near 30 to 34 weeks, about 40 to 50 percent up, and output is lowest lying flat. Turn left to restore venous return. Fibrinogen rises about 50 percent while fibrinolysis falls. GFR rises 50 to 60 percent, so creatinine falls. Glycosuria before 20 weeks needs a tolerance test. Placental lactogen causes insulin resistance. In hyperemesis give thiamine before glucose.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Output peak",
+      "Near 30 to 34 weeks"
+     ],
+     [
+      "Size of rise",
+      "About 40 to 50 percent"
+     ],
+     [
+      "Worst position",
+      "Supine, cava compressed"
+     ],
+     [
+      "Relief",
+      "Left lateral position"
+     ],
+     [
+      "Fibrinogen",
+      "Up about 50 percent"
+     ],
+     [
+      "Filtration",
+      "GFR up 50 to 60 percent"
+     ],
+     [
+      "Early sugar",
+      "Glycosuria before 20 weeks"
+     ],
+     [
+      "Before dextrose",
+      "Give thiamine"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [

@@ -3,7 +3,7 @@
  "module": "pat-pulmonary-infections",
  "subject": "pathology",
  "title": "Pulmonary infections: pneumonia patterns and tuberculosis foci",
- "minutes": 5,
+ "minutes": 6,
  "steps": [
   {
    "tx": "Lobar pneumonia involves a large confluent area or entire lobe, most often caused by **Streptococcus pneumoniae**. Laennec described four stages: congestion, red hepatisation, grey hepatisation and resolution. Red hepatisation lasts about 2 to 4 days and shows fibrin strands with neutrophils and extravasated red cells. Grey hepatisation follows, with red cells disintegrating and macrophages appearing. Resolution then liquefies the exudate by enzymatic action, restoring aeration.",
@@ -37,6 +37,17 @@
       "Enzymatic liquefaction and clearance"
      ]
     ]
+   }
+  },
+  {
+   "tx": "The microscope field captures **red hepatisation** of **lobar pneumonia**. Alveoli are packed with red cells, **fibrin** strands and neutrophils, giving the liver like red cut surface. Later grey change and enzymatic resolution follow as cells clear. Recognising this exudate rich stage places the case within the classic Laennec sequence.",
+   "say": "The microscope field captures red hepatisation of lobar pneumonia. Air sacs are packed with red cells, fibrin strands and neutrophils, giving the liver like red cut surface. Later grey change and enzymatic resolution follow as cells clear. Recognising this exudate rich stage places the case within the classic Laennec sequence.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/pat-pulmonary-infections-gen1.webp",
+    "alt": "Lung tissue shows red hepatisation with packed red cells, fibrin strands and neutrophils plus stage labels.",
+    "caption": "Red hepatisation with fibrin and neutrophils in pneumonia. Illustration: StewardMD original.",
+    "ar": 1.3393
    }
   },
   {
@@ -98,6 +109,51 @@
     "alt": "A diagram or CT scan of a lung abscess, showing a central cavity filled with pus and surrounded by necrotic lung tissue, often in the right lung.",
     "caption": "Lung abscess: suppurative necrosis with central cavity, often from aspiration. Image: Yale Rosen from USA, CC BY-SA 2.0, Wikimedia Commons.",
     "ar": 0.7535
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Lobar pneumonia, usually pneumococcal, passes through congestion, red hepatisation, grey hepatisation and resolution. Bronchopneumonia is patchy, suppurative, bilateral and basal, often staphylococcal. Atypical pneumonia lacks consolidation and Mycoplasma may cause cold agglutinins. Aspiration causes most lung abscesses, favouring the right lung, with anaerobes predominating. Aspergilloma grows inside old cavities without invading parenchyma.",
+   "say": "Lobar pneumonia, usually pneumococcal, passes through congestion, red hepatisation, grey hepatisation and resolution. Bronchopneumonia is patchy, suppurative, bilateral and basal, often staphylococcal. Atypical pneumonia lacks consolidation and Mycoplasma may cause cold agglutinins. Aspiration causes most lung abscesses, favouring the right lung, with anaerobes predominating. Aspergilloma grows inside old cavities without invading parenchyma.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Lobar pneumonia cause",
+      "Streptococcus pneumoniae involving whole lobe confluently"
+     ],
+     [
+      "Red hepatisation",
+      "Alveoli packed red cells fibrin and neutrophils"
+     ],
+     [
+      "Grey hepatisation",
+      "Red cells disintegrate, macrophages appear, fibrin persists"
+     ],
+     [
+      "Bronchopneumonia pattern",
+      "Patchy bilateral basal suppurative around bronchioles"
+     ],
+     [
+      "Atypical pneumonia",
+      "Interstitial mononuclear infiltrate, dry cough, no consolidation"
+     ],
+     [
+      "Mycoplasma clue",
+      "Cold agglutinins IgM reacting with red cells"
+     ],
+     [
+      "Lung abscess",
+      "Aspiration anaerobes, right side more vertical bronchus"
+     ],
+     [
+      "Aspergilloma",
+      "Fungus ball in old tuberculous cavity, noninvasive"
+     ]
+    ]
    }
   }
  ],

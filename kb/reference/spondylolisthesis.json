@@ -1,6 +1,7 @@
 {
   "id": "spondylolisthesis",
   "name": "Spondylolisthesis",
+  "hyTerms": ["pars interarticularis","spondylolysis","facet joint arthropathy","lumbosacral junction","Isthmic slips","degenerative slips","repetitive extension stress","facet and disc degeneration","low back pain","hamstring tightness","radicular leg pain","neurogenic claudication","degree of slip","Standing lateral","flexion-extension radiographs","dynamic instability","core stabilisation","decompression with or without fusion","High-grade slips","skeletally immature","Cauda equina symptoms","saddle anaesthesia","sphincter disturbance","central canal","neural foramina","epidural or nerve-root corticosteroid injection","instrumented fusion","NSAIDs"],
   "aliases": [
     "isthmic spondylolisthesis",
     "degenerative spondylolisthesis",
@@ -104,6 +105,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of spondylolisthesis."
+    },
+    {
+      "id": "spondylolisthesis-spondylolisthesis-spondylolysis-total-management-nass-aaos-srs",
+      "title": "Spondylolisthesis & Spondylolysis Total Management (NASS / AAOS / SRS)",
+      "page": "/kb/pathways/spondylolisthesis-spondylolysis-total-management-nass-aaos-srs.html"
     }
   ],
   "tables": [
@@ -435,6 +441,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "spondylolisthesis-fig1",
+      "type": "image",
+      "title": "Spondylolisthesis Anatomy Radiograph and Grading",
+      "src": "v1/kb/media/spondylolisthesis-fig1.webp",
+      "alt": "Anatomical view of L5-S1 spondylolisthesis with pars defect and L5 nerve root compression, oblique lumbar radiograph showing Scotty dog sign, and Meyerding grading scale schematic from Grade I to V.",
+      "caption": "Spine illustration, oblique radiograph Scotty dog sign, and Meyerding grading scale. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

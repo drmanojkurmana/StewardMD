@@ -1,6 +1,7 @@
 {
   "id": "arterial_and_venous_thrombosis",
   "name": "Arterial and Venous Thrombosis",
+  "hyTerms": ["dysregulated hemostasis","von Willebrand factor","GPIb-IX-V complex","thromboxane A2","GPIIb/IIIa","high-affinity fibrinogen binding","disrupted atherosclerotic plaque","platelet-rich thrombus","tissue factor","prothrombin to thrombin","insoluble fibrin","neutrophil extracellular traps (NETs)","Virchow's elements","P-selectin","PSGL-1","Toll-like receptors (TLR2/3/4, TLR7/8)","factor V Leiden","prothrombin G20210A","CYP2C19 polymorphisms","antiphospholipid syndrome","purpura fulminans","pulmonary embolism","Postthrombotic syndrome","Chronic thromboembolic pulmonary hypertension","low-molecular-weight heparin","direct oral anticoagulant","vitamin K antagonist","P2Y12 inhibitor","mechanical thrombectomy","protein C/protein S","antithrombin","tissue factor pathway inhibitor"],
   "system": "Hematologic / Cardiovascular",
   "class": "non_infective",
   "chapter": 122,
@@ -119,6 +120,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of arterial and venous thrombosis."
+    },
+    {
+      "id": "arterial_and_venous_thrombosis-arterial-and-venous-thrombosis-total-management-chest-ash-esc-bsh",
+      "title": "Arterial and Venous Thrombosis Total Management (CHEST / ASH / ESC / BSH)",
+      "page": "/kb/pathways/arterial-and-venous-thrombosis-total-management-chest-ash-esc-bsh.html"
     }
   ],
   "tables": [
@@ -172,16 +178,6 @@
       "label": "Merck Manual Professional, Deep Venous Thrombosis",
       "url": "https://www.merckmanuals.com/professional/cardiovascular-disorders/peripheral-venous-disorders/deep-venous-thrombosis-dvt",
       "kind": "web"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 118-5",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c4",
-      "label": "Tables PDF, Table 58-3",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -552,7 +548,7 @@
           "cite": "c1"
         }
       ],
-      "footnote": "No drug doses were stated in the sources opened."
+      "footnote": "No drug doses were stated in the references opened."
     },
     {
       "id": "arterial_and_venous_thrombosis-diagnostic-2",
@@ -767,6 +763,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "arterial-and-venous-thrombosis-fig1",
+      "type": "image",
+      "title": "Arterial Versus Venous Thrombosis",
+      "src": "v1/kb/media/arterial-and-venous-thrombosis-fig1.webp",
+      "alt": "Illustration comparing an artery with atherosclerotic plaque rupture and white platelet thrombus to a vein with a valve cusp and red fibrin thrombus.",
+      "caption": "Vascular cutaways comparing ruptured plaque with platelet thrombus against venous valve fibrin thrombus. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

@@ -2,7 +2,7 @@
  "module": "sur-venous",
  "subject": "surgery",
  "title": "Chronic venous disease, CEAP classification, varicose veins, and endovenous ablation",
- "minutes": 6,
+ "minutes": 5,
  "refs": [
   "Sabiston Textbook of Surgery 22nd ed",
   "Rutherford Vascular Surgery 9th ed"
@@ -40,6 +40,28 @@
       "Pump failure exacerbates ambulatory hypertension"
      ]
     ]
+   }
+  },
+  {
+   "tx": "The cutaway shows leg **valves** that no longer close, letting blood fall back and pool under gravity. Arrows mark high **pressure** in the surface veins with bulging branch varicose trunks. The ankle skin shows brown pigment from leaked red cells, and the inset shows pale **fibrin** rings around small vessels that starve the skin and invite ulcer at the inner ankle.",
+   "say": "The leg cutaway shows failed valves with downward flow and surface vein swelling from high pressure. Brown ankle staining marks leaked red cells, and the inset shows fibrin rings around tiny vessels. This chain explains why the inner ankle skin breaks into ulcer.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/sur-venous-gen1.webp",
+    "alt": "Cutaway shows failed leg valves with swollen veins plus ankle staining and vessel inset.",
+    "caption": "Valve failure and ankle skin change shown as Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
+   "tx": "This figure climbs the leg from thread veins to open ulcer. Early classes show **telangiectasias** and varicose trunks with valve failure at the groin, while later classes add swelling, pigmentation and lipodermatosclerosis. Standing duplex times the reflux, compression calms symptoms, and great saphenous failure is sealed by heat ablation with foam and glue for branch disease.",
+   "say": "Walk the classes from thread veins to ulcer and place pigmentation and lipodermatosclerosis. Explain the standing duplex and what timed reflux proves. Compare heat ablation with foam and glue, and state why deep patency is checked first.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/sur-venous-fig1.webp",
+    "alt": "Varicose great saphenous vein with early to advanced CEAP stages, duplex reflux testing and compression, ablation, foam sclerotherapy and phlebectomy.",
+    "caption": "Chronic venous disease: CEAP stages, reflux testing and treatment.",
+    "ar": 1.3393
    }
   },
   {
@@ -142,7 +164,48 @@
      ]
     }
    }
-  }
+  },
+    {
+      "tx": "**High-yield for the exam**: Chronic venous disease is valvular incompetence with ambulatory hypertension, so red cells leak, hemosiderin stains the medial lower calf, and lipodermatosclerosis or an open ulcer may follow. Standing duplex ultrasound times reflux and must prove deep vein patency before any superficial procedure. Graduated compression is the first treatment, and endovenous thermal ablation with tumescent anaesthesia has replaced open stripping for great saphenous reflux, with foam or adhesive reserved for suitable branch veins.",
+      "say": "Chronic venous disease is valvular incompetence with ambulatory hypertension, so red cells leak, hemosiderin stains the medial lower calf, and lipodermatosclerosis or an open ulcer may follow. Standing duplex ultrasound times reflux and must prove deep vein patency before any superficial procedure. Graduated compression is the first treatment, and endovenous thermal ablation with tumescent anaesthesia has replaced open stripping for great saphenous reflux, with foam or adhesive reserved for suitable branch veins.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Point",
+          "What the exam asks"
+        ],
+        "rows": [
+          [
+            "Valve failure",
+            "Ambulatory venous hypertension"
+          ],
+          [
+            "Skin changes",
+            "Hemosiderin and lipodermatosclerosis"
+          ],
+          [
+            "Classic site",
+            "Medial lower calf and ankle"
+          ],
+          [
+            "Open ulcer",
+            "Highest clinical class of disease"
+          ],
+          [
+            "Standing duplex",
+            "Times reflux and deep patency"
+          ],
+          [
+            "Compression care",
+            "Graduated stockings come first"
+          ],
+          [
+            "Saphenous reflux",
+            "Thermal ablation replaces open stripping"
+          ]
+        ]
+      }
+    }
  ],
  "v": 1,
  "gen": "AI",

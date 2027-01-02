@@ -1,0 +1,112 @@
+{
+ "id": "trigeminal-neuralgia",
+ "title": "Trigeminal neuralgia",
+ "subject": "neurology",
+ "population": "Adults",
+ "basis": "international",
+ "aliases": [
+  "Trigeminal neuralgia",
+  "Tic douloureux",
+  "Trigeminal nerve pain"
+ ],
+ "summary": "Start carbamazepine or oxcarbazepine as first-line preventive therapy AFTER mandatory HLA-B*1502 screening in Indian/Asian patients (to prevent fatal SJS/TEN), and order a high-resolution brain MRI to exclude secondary causes (MS, tumour) and assess neurovascular compression.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Brief (seconds to <2 min), paroxysmal, excruciating electric-shock or stabbing unilateral facial pain strictly confined to CN V2 (maxillary) and/or V3 (mandibular) divisions (rarely V1).",
+    "Triggered by light non-painful touch: brushing teeth, shaving, chewing, talking, washing face, or a light breeze.",
+    "Neurological examination is completely normal in classical TN; facial numbness, bilateral pain, age <40 yr, or isolated V1 pain are RED FLAGS for secondary TN (multiple sclerosis, cerebellopontine angle tumour)."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Examine cranial nerves (especially facial sensation in V1/V2/V3 and corneal reflex) to distinguish classical TN from secondary TN, herpes zoster, or dental abscess.",
+    "Order HLA-B*1502 genetic testing BEFORE initiating carbamazepine or oxcarbazepine in Indian/Asian patients (contraindicated if positive due to SJS/TEN risk).",
+    "Order baseline CBC, serum sodium (SIADH/hyponatraemia risk), and LFT.",
+    "Order high-resolution 3-sequence MRI brain (with FIESTA/CISS sequences) to rule out tumours/MS and identify vascular loop compression."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "HLA-B*1502 genotyping (mandatory pre-treatment in South/East Asian ancestry).",
+    "High-resolution contrast MRI brain (thin-slice brainstem/trigeminal cistern protocol).",
+    "Baseline and follow-up serum sodium (especially first 3 months), CBC, and LFT."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "First-line preventive therapy: Carbamazepine or Oxcarbazepine (equally effective; oxcarbazepine often better tolerated with fewer drug interactions, though higher hyponatraemia risk).",
+    "Second-line / add-on (if intolerant, HLA-B*1502 positive, or refractory): Lamotrigine, baclofen, gabapentin, pregabalin, or botulinum toxin A.",
+    "Acute severe crisis (unable to eat/drink/talk): Hospital admission for IV fosphenytoin or IV lidocaine infusion + IV hydration.",
+    "Surgical options (refractory to medical therapy or intolerant): Microvascular decompression (MVD, most durable, preferred if vascular compression on MRI and surgically fit); percutaneous rhizotomy or Gamma Knife radiosurgery for elderly/unfit or MS-related TN."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Acute TN crisis with dehydration/inability to eat or drink (admit for IV fosphenytoin/lidocaine and fluids).",
+    "Any red flag (facial sensory loss, V1 involvement, bilateral pain, age <40 yr) or refractory pain failing 2 drugs (neurology/neurosurgery referral for MVD)."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Starting carbamazepine or oxcarbazepine in Indian patients without screening HLA-B*1502 or counselling to stop immediately if any rash/mouth ulcer develops.",
+    "Prescribing opioids or NSAIDs for trigeminal neuralgia (they are virtually ineffective).",
+    "Extracting multiple healthy teeth for V2/V3 jaw pain before recognising trigeminal neuralgia."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Carbamazepine (1st-line, ONLY if HLA-B*1502 negative)",
+   "dose": "Start 100 mg PO BID, increase by 100 to 200 mg/day every 3 to 5 days to effective dose (usual 400 to 800 mg/day div BID to TID; max 1,200 mg/day)."
+  },
+  {
+   "name": "Oxcarbazepine (1st-line, ONLY if HLA-B*1502 negative)",
+   "dose": "Start 300 mg PO BID (or 150 mg BID in elderly), titrate by 300 mg/day q3d to usual 900 to 1,200 mg/day (max 2,400 mg/day)."
+  },
+  {
+   "name": "2nd-line / HLA-B*1502 positive",
+   "dose": "Baclofen start 5 to 10 mg PO TID (up to 60 to 80 mg/day) OR Lamotrigine (slow titration 25 mg OD x 2 wk -> 50 mg x 2 wk -> 100 to 400 mg/day) OR Pregabalin 75 to 300 mg PO BID."
+  },
+  {
+   "name": "Acute severe flare (inpatient IV)",
+   "dose": "Fosphenytoin 15 mg PE/kg IV over 30 min (with ECG/BP monitoring) OR IV Lidocaine 5 mg/kg over 60 min (monitored)."
+  },
+  {
+   "name": "Child dose",
+   "dose": "Extremely rare, exclude brainstem glioma/MS via MRI immediately."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Oxcarbazepine CrCl <30 mL/min -> start at half dose (300 mg/day) and titrate slowly; reduce pregabalin/gabapentin/baclofen by CrCl; carbamazepine needs no major renal change."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "Carbamazepine carries 3 to 6% malformation risk (NTDs) and neonatal bleeding, give Folic acid 4 mg/day + neonatal Vitamin K if unavoidable; neurology co-management essential."
+  }
+ ],
+ "sources": [
+  {
+   "org": "EAN",
+   "title": "European Academy of Neurology guideline on trigeminal neuralgia",
+   "year": 2019,
+   "url": "https://doi.org/10.1111/ene.13950"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

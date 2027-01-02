@@ -1,6 +1,7 @@
 {
   "id": "autoimmune_pancreatitis",
   "name": "Autoimmune pancreatitis (type 1 IgG4 / type 2)",
+  "hyTerms": ["sausage-shaped gland","painless obstructive jaundice","capsule-like halo","IgG4-related disease","IgG4-positive plasma cells","storiform fibrosis","obliterative phlebitis","granulocytic epithelial lesions","inflammatory bowel disease","serum IgG4","CA 19-9","Endoscopic ultrasound","MRCP","Faecal elastase","Endoscopic biliary stenting","pancreatic enzyme replacement","pancreatogenic diabetes","rituximab","azathioprine","corticosteroid induction","Pancreatic ductal adenocarcinoma","Primary sclerosing cholangitis","Cholangiocarcinoma","Pancreatic lymphoma","Groove (paraduodenal) pancreatitis","capsule-like rim","diffuse parenchymal swelling","dominant biliary stricture","idiopathic duct-centric pancreatitis"],
   "aliases": [
     "AIP",
     "IgG4-related pancreatitis",
@@ -61,12 +62,13 @@
     "references": [
       "Sleisenger and Fordtran's Gastrointestinal and Liver Disease",
       "International Consensus Diagnostic Criteria for Autoimmune Pancreatitis",
-      "Yao and Zen, IgG4-related disease reviews"
+      "Yao and Zen, IgG4-related disease reviews",
+      "Stone JH, et al. Inebilizumab for treatment of IgG4-related disease. N Engl J Med 2025;392:1168-1177"
     ],
     "crossLinks": [],
     "management": [
       "Corticosteroid induction as the definitive therapy, to which both type 1 and type 2 disease usually respond promptly",
-      "For type 1 relapse or corticosteroid dependence, maintenance immunosuppression with rituximab or steroid-sparing agents such as azathioprine",
+      "For type 1 relapse or corticosteroid dependence, maintenance immunosuppression with rituximab, inebilizumab (FDA-approved for IgG4-related disease in April 2025 after MITIGATE cut 1-year flares from 60% to 10%) or steroid-sparing agents such as azathioprine",
       "Reasonably exclude pancreatic malignancy before committing to immunosuppression",
       "Endoscopic biliary stenting to decompress obstructive jaundice from duct strictures",
       "Manage secondary exocrine insufficiency with pancreatic enzyme replacement and treat pancreatogenic diabetes with insulin",
@@ -113,6 +115,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of autoimmune pancreatitis (type 1 igg4 / type 2)."
+    },
+    {
+      "id": "autoimmune_pancreatitis-autoimmune-pancreatitis-type-1-type-2-total-management-icdc-ueg-acg",
+      "title": "Autoimmune Pancreatitis (Type 1 & Type 2) Total Management (ICDC / UEG / ACG)",
+      "page": "/kb/pathways/autoimmune-pancreatitis-type-1-type-2-total-management-icdc-ueg-acg.html"
     }
   ],
   "tables": [

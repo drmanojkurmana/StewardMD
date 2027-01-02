@@ -1,0 +1,212 @@
+{
+  "id": "actinic_cheilitis",
+  "name": "Actinic cheilitis",
+  "hyTerms": [
+    "Clinical examination",
+    "Skin biopsy",
+    "Squamous cell carcinoma of the lip",
+    "Inflammatory cheilitis",
+    "Actinic prurigo of the lip",
+    "Sun protection for life",
+    "Stop smoking",
+    "Topical treatment",
+    "Cryotherapy or electrocautery",
+    "Vermilionectomy or carbon dioxide laser"
+  ],
+  "aliases": [
+    "solar cheilitis",
+    "actinic cheilosis",
+    "sun-damaged lip",
+    "farmer's lip"
+  ],
+  "class": "non_infective",
+  "system": "Dermatology / Oral",
+  "specialty": "Dermatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Actinic cheilitis. DermNet (modified 23 May 2024)",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Sun damage of the lip, nearly always the lower lip (about 90 percent)",
+      "It is the lip form of actinic keratosis and is premalignant",
+      "Typical patient: fair-skinned outdoor worker in a sunny climate; men are affected three times as often as women",
+      "A tender area, lasting ulcer or growing lump means invasive squamous cell carcinoma until proved otherwise",
+      "Smoking, alcohol, immunosuppression and oncogenic HPV add to the cancer risk"
+    ],
+    "pathophysiology": "The lining of the lip is thinner and less pigmented than skin, so years of ultraviolet exposure cause dysplasia of the surface layer and elastosis beneath it. Dysplasia can progress to carcinoma in situ and then invasive squamous cell carcinoma.",
+    "additionalDifferentials": [
+      "Squamous cell carcinoma of the lip: Focal tenderness, persistent ulcer or enlarging nodule",
+      "Inflammatory cheilitis: May need biopsy to tell apart",
+      "Actinic prurigo of the lip: Rare light-sensitivity disorder"
+    ],
+    "additionalInvestigations": [
+      "Clinical examination: Dry, thin or scaly lower lip with white patches, fissures and loss of the sharp lip border",
+      "Skin biopsy: When cancer or an inflammatory cheilitis is suspected; shows partial-thickness dysplasia and solar elastosis"
+    ],
+    "redFlags": [
+      "Ulcer that does not heal",
+      "Enlarging or hard nodule",
+      "Focal tenderness"
+    ],
+    "prognosis": "May improve with strict sun protection and treatment. Continued sun exposure without treatment raises the risk of squamous cell carcinoma, which can be life-threatening.",
+    "pitfalls": [
+      "Calling it chapped lips and not examining again",
+      "Using a destructive treatment before excluding invasion"
+    ],
+    "management": [
+      "Sun protection for life: Hat, shade and frequent sunscreen lip balm",
+      "Stop smoking: Lowers lip cancer risk",
+      "Topical treatment: Fluorouracil or imiquimod cream, or photodynamic therapy; not formally approved for this use",
+      "Cryotherapy or electrocautery: For local areas",
+      "Vermilionectomy or carbon dioxide laser: Lowest recurrence of the available options"
+    ],
+    "references": [
+      "Actinic cheilitis. DermNet (modified 23 May 2024). https://dermnetnz.org/topics/actinic-cheilitis"
+    ],
+    "crossLinks": [
+      "actinic_keratosis",
+      "oral_leukoplakia"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Actinic cheilitis. DermNet (modified 23 May 2024)",
+      "kind": "web",
+      "url": "https://dermnetnz.org/topics/actinic-cheilitis"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "actinic_cheilitis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Clinical examination",
+          "cells": [
+            {
+              "text": "Dry, thin or scaly lower lip with white patches, fissures and loss of the sharp lip border"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Skin biopsy",
+          "cells": [
+            {
+              "text": "When cancer or an inflammatory cheilitis is suspected; shows partial-thickness dysplasia and solar elastosis"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "actinic_cheilitis-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Squamous cell carcinoma of the lip",
+          "cells": [
+            {
+              "text": "Focal tenderness, persistent ulcer or enlarging nodule"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Inflammatory cheilitis",
+          "cells": [
+            {
+              "text": "May need biopsy to tell apart"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Actinic prurigo of the lip",
+          "cells": [
+            {
+              "text": "Rare light-sensitivity disorder"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "actinic_cheilitis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Sun protection for life",
+          "cells": [
+            {
+              "text": "Hat, shade and frequent sunscreen lip balm"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Stop smoking",
+          "cells": [
+            {
+              "text": "Lowers lip cancer risk"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Topical treatment",
+          "cells": [
+            {
+              "text": "Fluorouracil or imiquimod cream, or photodynamic therapy; not formally approved for this use"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cryotherapy or electrocautery",
+          "cells": [
+            {
+              "text": "For local areas"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Vermilionectomy or carbon dioxide laser",
+          "cells": [
+            {
+              "text": "Lowest recurrence of the available options"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

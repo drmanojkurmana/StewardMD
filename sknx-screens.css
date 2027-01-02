@@ -78,7 +78,8 @@ html.sknx-lock, html.sknx-lock body { height: 100%; overflow: hidden !important;
 #sknxRoot .sknx-btn-primary { background: var(--sknx-primary); color: #fff; box-shadow: 0 6px 16px rgba(15, 118, 110, .28); }
 #sknxRoot .sknx-btn-secondary { background: var(--sknx-card); color: var(--sknx-text); border-color: var(--sknx-hairline); }
 #sknxRoot button:focus-visible, #sknxRoot [role="button"]:focus-visible, #sknxRoot a:focus-visible,
-#sknxRoot [tabindex]:focus-visible, #sknxRoot input:focus-visible {
+#sknxRoot [tabindex]:not(input:not([type="checkbox"], [type="radio"], [type="range"]), textarea, select, [contenteditable]):focus-visible,
+#sknxRoot input:is([type="checkbox"], [type="radio"], [type="range"]):focus-visible {
   outline: 2px solid var(--sknx-primary); outline-offset: 2px; border-radius: 6px;
 }
 
@@ -477,7 +478,7 @@ body.dark #sknxRoot .sknx-hero-dark, body.v3-dark #sknxRoot .sknx-hero-dark { di
 #sknxRoot .sknx-review-footer p { font-size: 11px; text-align: center; color: var(--sknx-text-2); margin: 10px 0 0; }
 #sknxRoot .sknx-btn { font-family: inherit; transition: background .15s, transform .15s; }
 #sknxRoot .sknx-btn:active { transform: translateY(1px); }
-#sknxRoot :is(button, a, summary, textarea, input):focus-visible { outline: 3px solid var(--sknx-primary); outline-offset: 3px; }
+#sknxRoot :is(button, a, summary, input[type="checkbox"], input[type="radio"], input[type="range"]):focus-visible { outline: 3px solid var(--sknx-primary); outline-offset: 3px; }
 #sknxRoot .sknx-proc-inner { max-width: 420px; padding: 24px 12px; }
 #sknxRoot .sknx-proc-title { font-size: 24px; letter-spacing: -.03em; }
 #sknxRoot .sknx-proc-sub { line-height: 1.6; margin: 10px 0 24px; }
@@ -493,7 +494,7 @@ body.dark #sknxRoot .sknx-hero-dark, body.v3-dark #sknxRoot .sknx-hero-dark { di
 #sknxRoot .sknx-dx-rank { grid-row: span 2; width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; background: var(--sknx-surf-2); font-size: 11px; font-weight: 700; color: var(--sknx-text-2); }
 #sknxRoot .sknx-dx-label { font-size: 16px; line-height: 1.45; overflow-wrap: anywhere; }
 #sknxRoot .sknx-dx-band { grid-column: 2; justify-self: start; padding: 0; font-family: inherit; font-size: 12px; font-weight: 500; color: var(--sknx-text-2); background: transparent; }
-#sknxRoot .sknx-finding { align-items: flex-start; padding: 14px; line-height: 1.6; border-left: 3px solid currentColor; }
+#sknxRoot .sknx-finding { align-items: flex-start; padding: 14px; line-height: 1.6;  }
 #sknxRoot .sknx-result-nav { display: flex; gap: 8px; margin: 20px 0; }
 #sknxRoot .sknx-result-nav .sknx-btn { flex: 1; padding: 8px; font-size: 13px; }
 #sknxRoot .sknx-report-host { scroll-margin-top: 90px; }

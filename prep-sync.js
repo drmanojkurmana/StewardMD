@@ -28,7 +28,7 @@
      device, never dropped.
    - days and mod[mid].t/.ok are per-device grow-only counters (slot max, value = sum): replaying a merge or losing
      a PUT response cannot double count. mod[mid].last is a max. conf, dl, hid, fc, sims stay on the device.
-   - exam, goal, last, pl, pt, lsp, ra, ask, cel, ml and every key of bm, bmx, bmt, bma, mt, rep, ls are last-writer-wins registers with a hybrid
+   - exam, goal, last, pl, pt, lsp, ra, ask, cel, ml, tt, rsl and every key of bm, bmx, bmt, bma, mt, rep, ls, ps, qn, mk, dn are last-writer-wins registers with a hybrid
      clock: a local change (found by diffing against the last merged doc) is stamped max(now, newest stamp this device
      has seen + 1), so an edit made after seeing a value beats it even on a slow clock. Concurrent edits: the later
      wall clock wins; ties by JSON string. A deleted map key is a [ts, null] tombstone.
@@ -41,7 +41,7 @@
   /* ================= pure ================= */
   // ask (Ask MaiK choice), cel (celebrated milestones), ml (MaiK line rotation): owner 2026-10-09, plain registers.
   // ps (saved practice sets, prep.js psPack): ids and answers only, at most 20 sets, each gone 7 days after it was made.
-  var SCALARS = ["exam", "goal", "last", "pl", "pt", "lsp", "ra", "ask", "cel", "ml"], MAPS = ["bm", "bmx", "bmt", "bma", "mt", "rep", "ls", "ps"];
+  var SCALARS = ["exam", "goal", "last", "pl", "pt", "lsp", "ra", "ask", "cel", "ml", "tt", "rsl", "ys", "gx"], MAPS = ["bm", "bmx", "bmt", "bma", "mt", "rep", "ls", "ps", "qn", "mk", "gp", "dn"];
   var KEEP_DAYS = 30, TOMB_MS = 120 * 864e5, MH_MAX = 20, INFO = "prepnucleus-sync-v1";
   var _core = null;
   function core() { return _core || (_core = (G && G.SPECIALTY_CORE) || require("./specialty-core.js")); }
@@ -332,7 +332,7 @@
     var S = readS();
     if (!S.dev) S.dev = rid();
     if (S.uid !== u.uid) S.doc = null;
-    S.on = true; S.fresh = true; S.uid = u.uid; S.err = null;
+    S.on = true; S.fresh = true; S.uid = u.uid; S.err = null; delete S.optout;
     if (!writeS(S)) return Promise.reject(new Error("storage-full"));
     var L = live();
     if (!L.s.rl) { L.s.rl = []; L.save(); }
@@ -346,16 +346,31 @@
     if (wipe && !u) return Promise.reject(new Error("sign-in-required"));
     var S = readS(), L = live();
     if (L.s.rl) { delete L.s.rl; L.save(); }
-    S.on = false; S.ver = null; S.fresh = true; S.err = null;
+    S.on = false; S.ver = null; S.fresh = true; S.err = null; S.optout = u ? u.uid : true;
     S.doc = wipe || !S.doc ? null : { c: S.doc.c || {} };
     writeS(S);
     if (!wipe) return Promise.resolve();
     return (busy || Promise.resolve()).then(function () { return req(u, "DELETE"); }).then(function (r) { if (!r.ok) throw httpErr(r); });
   }
 
+  // Progress follows the account (prep-acct.js): a signed-in user syncs unless they switched it off for their account
+  // on this phone (S.optout = their uid) or flag smd_prep_acct is "0". Quiet: any error lands in S.err.
+  function acctOn() { try { return G.localStorage.getItem("smd_prep_acct") !== "0"; } catch (e) { return false; } }
+  function auto() {
+    var u = user();
+    if (!u || !acctOn()) return Promise.resolve({ ok: false, changed: false, err: u ? "off" : "signed-out" });
+    var S = readS();
+    if (S.on) { var L = live(); if (!L.s.rl) { L.s.rl = []; L.save(); } return sync("auto"); }
+    if (S.optout === true || S.optout === u.uid) return Promise.resolve({ ok: false, changed: false, err: "off" });
+    return enable().then(null, function (e) { return { ok: false, changed: false, err: (e && e.message) || "error" }; });
+  }
+
   function status() { var S = readS(); return { on: !!S.on, signedIn: !!user(), at: S.at || 0, err: S.err || null, busy: !!busy }; }
   function onChange(fn) { subs.push(fn); return function () { subs = subs.filter(function (f) { return f !== fn; }); }; }
 
   if (G.document) G.document.addEventListener("visibilitychange", function () { if (readS().on) sync("visibility"); });
-  G.PREP_SYNC = { status: status, enable: enable, disable: disable, sync: sync, onChange: onChange, _pure: PURE };
+  // A new account on this phone (prep-acct.js swapped the store): reload from its server copy. Also once at load.
+  try { if (G.PREP_ACCT && G.PREP_ACCT.onChange) G.PREP_ACCT.onChange(function () { auto().then(function () { notify(); }); }); } catch (e) {}
+  if (G.document && user()) auto();
+  G.PREP_SYNC = { status: status, enable: enable, disable: disable, sync: sync, auto: auto, onChange: onChange, _pure: PURE };
 })(typeof window !== "undefined" ? window : this);

@@ -498,7 +498,7 @@
         provider: MockRetinaModel.provider,
         model_version: MockRetinaModel.modelVersion,
         is_mock: true,
-        disclaimer: "For educational purposes only. Simulated detection preview from a mock model — not a diagnosis."
+        disclaimer: "For educational purposes only. Simulated detection preview from a mock model, not a diagnosis."
       };
       return findings;
     }
@@ -553,28 +553,28 @@
           var d0 = distDir();
           if (d0 === "closer") { text = "Move a little closer"; arrow = "closer"; voice = "Move closer"; }
           else if (d0 === "farther") { text = "Ease back a little"; arrow = "farther"; voice = "Move back"; }
-          else { text = "Good working distance — steady"; voice = "Hold distance"; }
+          else { text = "Good working distance: steady"; voice = "Hold distance"; }
           break;
         }
-        case STATE.RED_REFLEX: arrow = moveDir(); text = "Find the orange-red glow — tilt slightly"; haptic = "selection"; voice = arrow ? "Move " + arrow : "Find the red reflex"; break;
+        case STATE.RED_REFLEX: arrow = moveDir(); text = "Find the orange-red glow: tilt slightly"; haptic = "selection"; voice = arrow ? "Move " + arrow : "Find the red reflex"; break;
         case STATE.LOCATING_FUNDUS: {
           var dd = distDir(), md = moveDir();
           if (dd) { arrow = dd; text = dd === "closer" ? "Move closer to fill the view" : "Ease back a little"; voice = dd === "closer" ? "Move closer" : "Move back"; }
           else if (md) { arrow = md; text = "Bring the retinal view to the centre"; voice = "Move " + md; }
-          else { text = "Retinal view found — hold steady"; t = "good"; haptic = "selection"; voice = "Hold steady"; }
+          else { text = "Retinal view found: hold steady"; t = "good"; haptic = "selection"; voice = "Hold steady"; }
           break;
         }
         case STATE.OPTIMIZING: {
           var rd = rotDir();
-          if (fa.reflection > CFG.reflectionMax) { text = "Glare — dim the room or shift the angle"; t = "warn"; haptic = "warning"; voice = "Reduce glare"; }
+          if (fa.reflection > CFG.reflectionMax) { text = "Glare: dim the room or shift the angle"; t = "warn"; haptic = "warning"; voice = "Reduce glare"; }
           else if (rd) { arrow = rd; text = "Rotate to level the image"; voice = rd === "rot_cw" ? "Rotate clockwise" : "Rotate counter-clockwise"; }
           else if (fa.motion > CFG.motionMax) { text = "Hold steady"; t = "warn"; voice = "Hold steady"; }
           else if (fa.focus < CFG.focusMin) { text = "Steady for focus…"; voice = "Focusing"; }
           else { text = "Improving exposure…"; voice = "Adjusting exposure"; }
           break;
         }
-        case STATE.ASSESSING_QUALITY: text = "Checking image quality — hold steady"; t = "good"; haptic = "selection"; voice = "Hold steady"; break;
-        case STATE.READY: text = "Hold — capturing"; t = "good"; haptic = "success"; voice = "Hold still, capturing"; break;
+        case STATE.ASSESSING_QUALITY: text = "Checking image quality: hold steady"; t = "good"; haptic = "selection"; voice = "Hold steady"; break;
+        case STATE.READY: text = "Hold: capturing"; t = "good"; haptic = "success"; voice = "Hold still, capturing"; break;
         case STATE.CAPTURING: text = "Capturing…"; t = "good"; haptic = "success"; voice = "Capturing"; break;
         case STATE.SELECTING: text = "Selecting best frame…"; break;
         case STATE.PROCESSING: text = "Processing…"; break;
@@ -592,9 +592,9 @@
         case STATE.WORKING_DISTANCE: return "Adjust the phone-to-lens distance until the view fills the ring.";
         case STATE.RED_REFLEX: return "Tilt the phone or lens a little until an orange-red glow appears in the pupil.";
         case STATE.LOCATING_FUNDUS: return "Bring the glowing retinal view to the centre and keep it there.";
-        case STATE.OPTIMIZING: return "Small, slow adjustments now — reduce glare, hold steady, let it sharpen.";
-        case STATE.ASSESSING_QUALITY: return "Almost there — hold the phone as still as you can.";
-        case STATE.READY: return "Perfect — stay still while it captures.";
+        case STATE.OPTIMIZING: return "Small, slow adjustments now: reduce glare, hold steady, let it sharpen.";
+        case STATE.ASSESSING_QUALITY: return "Almost there: hold the phone as still as you can.";
+        case STATE.READY: return "Perfect: stay still while it captures.";
         default: return "";
       }
     }
@@ -613,7 +613,7 @@
     { key: "retina", title: "Find the retina", states: [STATE.LOCATING_FUNDUS] },
     { key: "sharpen", title: "Sharpen the image", states: [STATE.OPTIMIZING] },
     { key: "quality", title: "Check quality", states: [STATE.ASSESSING_QUALITY] },
-    { key: "capture", title: "Hold — capturing", states: [STATE.READY, STATE.CAPTURING, STATE.SELECTING] },
+    { key: "capture", title: "Hold: capturing", states: [STATE.READY, STATE.CAPTURING, STATE.SELECTING] },
     { key: "review", title: "Quality review", states: [STATE.PROCESSING, STATE.REVIEW] },
     { key: "analysis", title: "AI analysis", states: [STATE.DONE] }
   ];

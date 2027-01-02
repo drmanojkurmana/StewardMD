@@ -1,6 +1,7 @@
 {
   "id": "human_granulocytic_anaplasmosis",
   "name": "Human granulocytic anaplasmosis",
+  "hyTerms": ["Anaplasma phagocytophilum","Ixodes ticks","neutrophil granulocytes","morulae","leucopenia","thrombocytopenia","raised transaminases","undifferentiated febrile illness","without a rash","Doxycycline","treatment of choice","Borrelia burgdorferi","Babesia","acute respiratory distress syndrome","shock-like picture","PCR of whole blood","Indirect immunofluorescence antibody serology","paired sera","Human monocytic ehrlichiosis","Rocky Mountain spotted fever","rifampicin","tick-bite prevention","incubation of about 1-2 weeks","opportunistic infections","Full blood count"],
   "aliases": [
     "HGA",
     "Anaplasma phagocytophilum infection",
@@ -107,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of human granulocytic anaplasmosis."
+    },
+    {
+      "id": "human_granulocytic_anaplasmosis-ehrlichiosis-hme-human-granulocytic-anaplasmosis-hga-total-management-cdc-idsa-aap",
+      "title": "Ehrlichiosis (HME) & Human Granulocytic Anaplasmosis (HGA) Total Management (CDC / IDSA / AAP)",
+      "page": "/kb/pathways/ehrlichiosis-hme-human-granulocytic-anaplasmosis-hga-total-management-cdc-idsa-aap.html"
     }
   ],
   "tables": [
@@ -418,6 +424,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "human-granulocytic-anaplasmosis-fig1",
+      "type": "image",
+      "title": "Human Granulocytic Anaplasmosis Pathophysiology",
+      "src": "v1/kb/media/human-granulocytic-anaplasmosis-fig1.webp",
+      "alt": "Illustration of an Ixodes tick feeding and inoculating neutrophils alongside a peripheral blood smear showing a neutrophil with an intracytoplasmic morula.",
+      "caption": "Diagram and blood smear showing tick bite, infected neutrophils, and intracytoplasmic morulae. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

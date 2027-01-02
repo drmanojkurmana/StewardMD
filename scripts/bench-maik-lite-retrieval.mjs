@@ -82,7 +82,7 @@ export async function bench({ bookPath, router = "", cases, src = "maik-local.js
   };
   const win = {
     Capacitor: { isNativePlatform: () => true, Plugins: { Llama } },
-    SMD_MAIK_RAG: RAG, SMD_MAIK_KB_STORE: { loadBook: () => Promise.resolve(book) },
+    SMD_MAIK_RAG: RAG, SMD_MAIK_KB_STORE: { loadBook: () => Promise.resolve(book), GUIDE: process.env.BENCH_GUIDE === "1" },   // BENCH_GUIDE=1: guideline-book path
     // The app fetches this file from its own bundle; the bench hands it over directly.
     SMD_MAIK_PROTOCOLS: JSON.parse(readFileSync(new URL("kb/clinical-protocols/index.json", ROOT), "utf8")),
     SMD_MAIK_MODELS: { PACKS: { "maik-lite": { label: "MAiK Lite", nCtx: 4096, nPredict: 512, noThink: true } },
@@ -93,7 +93,7 @@ export async function bench({ bookPath, router = "", cases, src = "maik-local.js
   const L = win.SMD_MAIK_LOCAL, out = [];
   const route = router === "real" ? await bootRouter() : null;
   for (const c of cases.filter((c) => c.category !== "decline-hedge" && !c.priorTurns)) {
-    let ev = "", heads = [], matched = null;
+    let ev = "", heads = [], matched = null; const tq = Date.now();
     if (route) {
       const pkg = await route(c.message);
       pkg.question = c.message;
@@ -118,7 +118,7 @@ export async function bench({ bookPath, router = "", cases, src = "maik-local.js
     out.push({
       id: c.id, category: c.category, topic: c.topic, question: c.message, grounded: !!ev, routerMatched: matched,
       curated: heads.some((h) => /^StewardMD Knowledge Base >/.test(h)),
-      keyPoints: hits.filter(Boolean).length, of: hits.length,
+      keyPoints: hits.filter(Boolean).length, of: hits.length, ms: Date.now() - tq, evChars: ev.length,
       missing: c.requiredElements.filter((e, i) => !hits[i]).map((e) => e.name), heads,
     });
   }
@@ -129,6 +129,8 @@ export async function bench({ bookPath, router = "", cases, src = "maik-local.js
       when: new Date().toISOString(), rows: rows.length, buildMs, router: router || "none", questions: out.length,
       grounded: grounded.length, keyPointCoveragePct: cov(out), keyPointCoverageWhenGroundedPct: cov(grounded),
       fullCoverage: out.filter((r) => r.keyPoints === r.of).length,
+      medianMsPerQuestion: out.map((r) => r.ms).sort((a, b) => a - b)[out.length >> 1],
+      medianEvidenceChars: out.map((r) => r.evChars).sort((a, b) => a - b)[out.length >> 1],
       groundedButNoKeyPoint: grounded.filter((r) => r.keyPoints === 0).map((r) => r.id + " " + r.topic),
       ...(router === "real" ? { routerMatched: out.filter((r) => r.routerMatched).length, withCuratedPassage: out.filter((r) => r.curated).length } : {}),
     },

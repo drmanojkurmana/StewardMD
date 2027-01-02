@@ -1,0 +1,251 @@
+{
+  "id": "en1-tuning-forks",
+  "unit": "en1",
+  "level": "mbbs",
+  "minutes": 7,
+  "review": {
+    "status": "ai_drafted",
+    "verify": [
+      "512 Hz fork chosen as standard bedside screening frequency",
+      "Rinne turns negative around 15 to 20 dB ABG at 512 Hz (textbooks vary between 15 to 20 dB and 25 to 30 dB)",
+      "Weber lateralises with as little as 3 to 5 dB ABG",
+      "False negative Rinne occurs in severe unilateral SNHL (dead ear) and is caught by Weber lateralising to the better ear"
+    ]
+  },
+  "competencies": ["EN2.3"],
+  "title": {
+    "en": "Tuning fork tests: Rinne, Weber and ABC",
+    "hi": "ट्यूनिंग फ़ोर्क जाँच: Rinne, Weber और ABC"
+  },
+  "idea": {
+    "en": "One 512 Hz tuning fork separates conductive from sensorineural hearing loss at the bedside. Always interpret Rinne and Weber together so you never miss a false negative Rinne in a dead ear.",
+    "hi": "एक 512 Hz ट्यूनिंग फ़ोर्क बेडसाइड पर ही कंडक्टिव और सेंसोरीन्यूरल बहरापन अलग कर देता है। Rinne और Weber हमेशा साथ पढ़ें ताकि एकतरफ़ा बधिर कान में false negative Rinne न छूटे।"
+  },
+  "see": {
+    "img": "learn/media/en1-tuning-forks.webp",
+    "w": 960,
+    "h": 720,
+    "alt": {
+      "en": "Side view illustration without text showing a calm adult wearing a grey shirt with an examiner's hand holding one steel tuning fork by its stem. The rounded stem base presses firmly on the mastoid bone behind the right ear and the two parallel tines point away to the left. The ear canal opening and forehead are clearly visible.",
+      "hi": "बिना पाठ का पार्श्व चित्र जिसमें सलेटी शर्ट पहने एक शांत वयस्क के दाएँ कान के पीछे मैस्टॉइड (mastoid) हड्डी पर परीक्षक का हाथ एक स्टील ट्यूनिंग फोर्क (tuning fork) के तने का गोल सिरा दबाए हुए है और दोनों समानांतर सिरे (tines) बाईं ओर बाहर की तरफ हैं। कान की नली का खुला भाग और माथा साफ़ दिख रहे हैं।"
+    },
+    "caption": {
+      "en": "Bone conduction placement with a steel tuning fork: hold the stem away from the tines and press the stem base firmly on the mastoid bone behind the ear.",
+      "hi": "स्टील ट्यूनिंग फोर्क से बोन कंडक्शन (bone conduction) जाँच: तने को सिरों से दूर पकड़ें और गोल सिरे को कान के पीछे मैस्टॉइड हड्डी पर मज़बूती से दबाएँ।"
+    },
+    "credit": "Original, MAIKNOWLEDGE LLP",
+    "hotspots": [
+      {
+        "x": 0.48,
+        "y": 0.545,
+        "label": {
+          "en": "Fork base on mastoid",
+          "hi": "मैस्टॉइड पर फोर्क का सिरा"
+        },
+        "note": {
+          "en": "Press the rounded stem base firmly on the mastoid bone behind the ear for bone conduction in Rinne and ABC tests.",
+          "hi": "Rinne और ABC जाँच में बोन कंडक्शन के लिए तने का गोल सिरा कान के पीछे मैस्टॉइड हड्डी पर मज़बूती से दबाएँ।"
+        }
+      },
+      {
+        "x": 0.21,
+        "y": 0.455,
+        "label": {
+          "en": "Tines pointing away",
+          "hi": "बाहर की ओर सिरे (tines)"
+        },
+        "note": {
+          "en": "Keep the two vibrating tines clear of hair, ear and fingers so the sound does not damp early.",
+          "hi": "दोनों कंपन करते सिरों को बालों, कान और उँगलियों से दूर रखें ताकि आवाज़ जल्दी शांत न हो।"
+        }
+      },
+      {
+        "x": 0.535,
+        "y": 0.505,
+        "label": {
+          "en": "Ear canal opening",
+          "hi": "कान की नली का मुँह"
+        },
+        "note": {
+          "en": "For air conduction in the Rinne test, hold the vibrating tines about 2 cm outside this opening, parallel to the pinna.",
+          "hi": "Rinne में एयर कंडक्शन (air conduction) के लिए कंपन करते सिरों को इस मुँह से लगभग 2 cm बाहर pinna के समानांतर रखें।"
+        }
+      },
+      {
+        "x": 0.77,
+        "y": 0.27,
+        "label": {
+          "en": "Forehead (Weber site)",
+          "hi": "माथा (Weber स्थान)"
+        },
+        "note": {
+          "en": "Place the stem base on the midline forehead (or vertex or upper incisors) and ask which ear hears the tone louder.",
+          "hi": "Weber जाँच में तने के सिरे को माथे के ठीक बीच रखें और पूछें कि आवाज़ किस कान में तेज़ सुनाई देती है।"
+        }
+      }
+    ]
+  },
+  "why": {
+    "steps": [
+      {
+        "en": "Use the 512 Hz fork for routine screening. Lower forks (128 or 256 Hz) vibrate strongly against the skin and confuse feeling with hearing; higher forks (1024 or 2048 Hz) fade too fast to compare comfortably.",
+        "hi": "नियमित जाँच के लिए 512 Hz फ़ोर्क चुनें। छोटे फ़ोर्क (128 या 256 Hz) में त्वचा पर झनझनाहट ज़्यादा होती है जिससे मरीज़ स्पर्श और आवाज़ में भ्रमित होता है; बड़े फ़ोर्क (1024 या 2048 Hz) बहुत जल्दी शांत हो जाते हैं।"
+      },
+      {
+        "en": "Strike one tine gently against your elbow, knee pad or rubber striker (never a metal table, which adds harsh overtones). Ask the patient to compare loudness (or duration) clearly.",
+        "hi": "एक छड़ को हल्के से कोहनी, घुटने या रबर पैड पर मारें (धातु की मेज़ पर नहीं, वरना अतिरिक्त तीखी आवाज़ आती है)। मरीज़ से साफ़ पूछें कि आवाज़ कहाँ तेज़ या अधिक देर सुनाई दी।"
+      },
+      {
+        "en": "Rinne test compares air conduction (AC) with bone conduction (BC) in the same ear. Normal and sensorineural ears give Rinne positive (AC > BC). Conductive loss gives Rinne negative (BC > AC), typically once the [[en1-abg]] is about 15 to 20 dB or more at 500 Hz.",
+        "hi": "Rinne एक ही कान में एयर कंडक्शन (AC) और बोन कंडक्शन (BC) की तुलना करता है। सामान्य व SNHL में Rinne positive (AC > BC) होता है। लगभग 15 से 20 dB या अधिक [[en1-abg]] होने पर कंडक्टिव हानि में Rinne negative (BC > AC) आता है।"
+      },
+      {
+        "en": "Weber test sends bone-conducted sound straight to both cochleae equally. In unilateral conductive loss it lateralises to the worse ear (less room-noise masking reaches that cochlea). In unilateral SNHL it lateralises to the better ear.",
+        "hi": "Weber दोनों कॉक्लिया तक बराबर हड्डी की ध्वनि पहुँचाता है। एकतरफ़ा कंडक्टिव हानि में आवाज़ खराब कान में तेज़ सुनाई देती है; एकतरफ़ा SNHL में बेहतर कान में।"
+      },
+      {
+        "en": "Absolute bone conduction (ABC) compares the patient's cochlear reserve against the examiner's, with both ear canals occluded to exclude ambient noise. Normal ABC fits normal hearing or conductive loss; reduced ABC points to SNHL.",
+        "hi": "ABC दोनों की कान की नली बंद करके मरीज़ के कॉक्लिया की तुलना परीक्षक से करता है। सामान्य ABC सामान्य या कंडक्टिव हानि में मिलता है; घटा हुआ ABC SNHL दिखाता है।"
+      },
+      {
+        "en": "Watch out for the false negative Rinne in a dead ear. A mastoid fork on the dead side travels through the skull straight to the healthy opposite cochlea, while AC on the dead ear is silent, so the patient reports BC > AC.",
+        "hi": "एकतरफ़ा बधिर कान (dead ear) में false negative Rinne से सावधान रहें। खराब कान के mastoid पर रखा फ़ोर्क खोपड़ी से होते हुए दूसरे स्वस्थ कान को सुनाई देता है, जबकि हवा से कुछ नहीं सुनाई देता, इसलिए मरीज़ BC > AC बताता है।"
+      },
+      {
+        "en": "Weber immediately breaks the tie: in a true conductive loss Weber points to the Rinne-negative ear; in a dead ear Weber points away to the good ear. Masking the good ear with a Barany noise box confirms the dead ear.",
+        "hi": "Weber तुरंत भ्रम दूर करता है: सच्ची कंडक्टिव हानि में Weber Rinne-negative कान की ओर, और बधिर कान में स्वस्थ कान की ओर जाता है। अच्छे कान को Barany noise box से मास्क करके पुष्टि की जाती है।"
+      }
+    ],
+    "analogy": {
+      "en": "Rinne tests whether the front door (outer and middle ear) works better than the side wall (bone). Weber puts one speaker in the middle of the wall and asks which ear hears it louder.",
+      "hi": "Rinne जाँचता है कि मुख्य दरवाज़ा (बाहरी व मध्य कान) बग़ल की दीवार (हड्डी) से बेहतर है या नहीं। Weber दीवार के बीच स्पीकर रखकर पूछता है कि किस कान में तेज़ सुनाई दिया।"
+    }
+  },
+  "spot": [
+    {
+      "en": "Rinne negative on the right + Weber to the right = right conductive hearing loss.",
+      "hi": "दाएँ Rinne negative + दाएँ Weber = दाएँ कंडक्टिव हियरिंग लॉस।"
+    },
+    {
+      "en": "Rinne positive both sides + Weber to the right = left sensorineural hearing loss (or severe bilateral asymmetry).",
+      "hi": "दोनों ओर Rinne positive + दाएँ Weber = बाएँ सेंसोरीन्यूरल हियरिंग लॉस।"
+    },
+    {
+      "en": "Rinne negative on the left + Weber to the right = suspect false negative Rinne (left dead ear) until masked testing proves otherwise.",
+      "hi": "बाएँ Rinne negative + दाएँ Weber = बाएँ बधिर कान (dead ear) में false negative Rinne मानें जब तक मास्क की हुई जाँच कुछ और न दिखाए।"
+    }
+  ],
+  "todo": [
+    {
+      "en": "Test yourself and two classmates by occluding one ear canal with a finger during Rinne and Weber to feel the immediate Weber shift.",
+      "hi": "अपना एक कान उँगली से बंद करके Rinne और Weber करें और तुरंत Weber का बंद कान की ओर खिसकना महसूस करें।"
+    },
+    {
+      "en": "Record tuning-fork results together with otoscopy findings before looking at any patient's audiogram.",
+      "hi": "किसी मरीज़ का ऑडियोग्राम देखने से पहले ओटोस्कोपी और ट्यूनिंग फ़ोर्क के नतीजे एक साथ दर्ज करें।"
+    }
+  ],
+  "remember": {
+    "en": "Rinne negative + Weber to the same ear = conductive loss. Rinne negative + Weber to the opposite ear = false negative Rinne (dead ear).",
+    "hi": "Rinne negative + Weber उसी कान में = कंडक्टिव हानि। Rinne negative + Weber दूसरे कान में = false negative Rinne (बधिर कान)।"
+  },
+  "check": [
+    {
+      "q": {
+        "en": "A patient has right Rinne negative, left Rinne positive and Weber lateralising to the left ear. What does this pattern suggest?",
+        "hi": "एक मरीज़ में दाएँ Rinne negative, बाएँ Rinne positive और Weber बाएँ कान की ओर जाता है। यह पैटर्न क्या बताता है?"
+      },
+      "o": [
+        {
+          "en": "Right conductive hearing loss",
+          "hi": "दाएँ कंडक्टिव हियरिंग लॉस"
+        },
+        {
+          "en": "Severe right sensorineural loss",
+          "hi": "गंभीर दाएँ सेंसोरीन्यूरल हानि"
+        },
+        {
+          "en": "Left conductive hearing loss",
+          "hi": "बाएँ कंडक्टिव हियरिंग लॉस"
+        },
+        {
+          "en": "Normal hearing in both ears",
+          "hi": "दोनों कानों में सामान्य सुनवाई"
+        }
+      ],
+      "a": 1,
+      "why": {
+        "en": "Weber points to the better (left) ear while the right ear appears Rinne negative because bone sound crosses the skull to the healthy left cochlea (false negative Rinne). Right conductive loss would make Weber point right, not left.",
+        "hi": "Weber बेहतर (बाएँ) कान की ओर है और दायाँ Rinne negative केवल इसलिए दिख रहा है क्योंकि हड्डी की आवाज़ खोपड़ी पार कर बाएँ स्वस्थ कॉक्लिया में जा रही है (false negative Rinne)। सच्ची दाएँ कंडक्टिव हानि में Weber दाएँ जाता।"
+      }
+    },
+    {
+      "q": {
+        "en": "Why is 512 Hz preferred over 128 Hz or 2048 Hz for routine tuning-fork screening?",
+        "hi": "सामान्य ट्यूनिंग फ़ोर्क जाँच में 128 Hz या 2048 Hz के बजाय 512 Hz क्यों चुना जाता है?"
+      },
+      "o": [
+        {
+          "en": "It gives less feel and lasts long",
+          "hi": "कम झनझनाहट और पर्याप्त समय"
+        },
+        {
+          "en": "It bypasses the inner ear directly",
+          "hi": "भीतरी कान को सीधे पार करता है"
+        },
+        {
+          "en": "It measures speech word scores",
+          "hi": "शब्द समझने का स्कोर नापता है"
+        },
+        {
+          "en": "It never crosses to the other ear",
+          "hi": "दूसरे कान तक कभी नहीं जाता"
+        }
+      ],
+      "a": 0,
+      "why": {
+        "en": "512 Hz sits in the speech range with low tactile vibration and a useful decay time. Lower forks (128/256 Hz) feel like vibration, while higher forks (1024/2048 Hz) decay too quickly.",
+        "hi": "512 Hz बोलचाल की आवृत्ति में है, इसमें त्वचा की झनझनाहट कम और ध्वनि टिकने का समय सही रहता है। छोटे फ़ोर्क स्पर्श जैसा लगते हैं और बड़े फ़ोर्क बहुत जल्दी शांत हो जाते हैं।"
+      }
+    },
+    {
+      "q": {
+        "en": "In a patient with mild unilateral right conductive hearing loss, where will the Weber sound be heard?",
+        "hi": "हल्के एकतरफ़ा दाएँ कंडक्टिव हियरिंग लॉस में Weber की आवाज़ कहाँ सुनाई देगी?"
+      },
+      "o": [
+        {
+          "en": "Equally in the centre",
+          "hi": "बीच में दोनों ओर बराबर"
+        },
+        {
+          "en": "Louder in the left ear",
+          "hi": "बाएँ कान में अधिक तेज़"
+        },
+        {
+          "en": "Louder in the right ear",
+          "hi": "दाएँ कान में अधिक तेज़"
+        },
+        {
+          "en": "Only behind the right neck",
+          "hi": "केवल दाईं गर्दन के पीछे"
+        }
+      ],
+      "a": 2,
+      "why": {
+        "en": "Even a small 3 to 5 dB conductive gap lateralises Weber to the worse (right) ear because less ambient noise masks the right cochlea. Lateralising to the better (left) ear is the pattern of right sensorineural loss.",
+        "hi": "3 से 5 dB का छोटा कंडक्टिव गैप भी Weber को खराब (दाएँ) कान की ओर ले जाता है। स्वस्थ (बाएँ) कान की ओर जाना दाएँ सेंसोरीन्यूरल हानि का पैटर्न है।"
+      }
+    }
+  ],
+  "test": {
+    "mcqTopic": "hearing-tests"
+  },
+  "glossary": [
+    "en1-abg"
+  ],
+  "sources": [
+    "Dhingra PL, Dhingra S. Diseases of Ear, Nose and Throat & Head and Neck Surgery, 8th edition (clinical assessment of hearing).",
+    "Watkinson JC, Clarke RW. Scott-Brown's Otorhinolaryngology and Head and Neck Surgery, 8th edition (tuning fork tests)."
+  ]
+}

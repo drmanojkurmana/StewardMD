@@ -3,7 +3,7 @@
  "module": "sgm-geriatric-syndromes",
  "subject": "ss-general-medicine",
  "title": "Geriatric Syndromes: Key High-Yield Concepts",
- "minutes": 7,
+ "minutes": 8,
  "steps": [
   {
    "tx": "Geriatric syndromes are multifactorial conditions common in older adults that do not fit neatly into single organ diseases. Examples include **urinary incontinence**, **pressure injuries**, **syncope**, **immobility**, **hearing impairment**, and **malnutrition**. Recognising them early prevents disability and loss of independence, and they are frequently tested in NEET-PG and INI-CET.",
@@ -84,6 +84,17 @@
    }
   },
   {
+   "tx": "The cutaway shows skin and fat pressed over the sacrum where lasting load chokes blood flow. The red patch that stays red on pressure is **non blanchable erythema**, an early warning that deep harm may hide under intact skin. The box lists the six **Braden scale** domains that grade **pressure injury risk**, so low totals trigger turns, padding and skin checks before an ulcer opens.",
+   "say": "See how the weight of the body squeezes the skin and fat against the sacrum until blood cannot get through. A red patch that fails to turn white when pressed warns that tissue is already injured below the surface. The six item rating in the corner scores senses, moisture, movement, activity, food and rubbing, and a low total should start turns, padding and skin checks.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/sgm-geriatric-syndromes-gen1.webp",
+    "alt": "Layered skin section over bone showing pressed tissue with red patch plus risk rating box.",
+    "caption": "Section of early pressure damage over bone with risk rating, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Syncope in the elderly often arises from **carotid sinus hypersensitivity**, where pressure on the carotid sinus triggers bradycardia or hypotension. Carotid sinus massage is performed only after excluding carotid bruits and recent stroke. Other causes include postural hypotension and arrhythmias. Immobility and falls increase morbidity, and **fragility fracture**, a fracture from a fall at standing height, signals osteoporosis needing treatment.",
    "say": "Syncope in the elderly often arises from carotid sinus hypersensitivity, where pressure on the carotid sinus triggers bradycardia or hypotension. Carotid sinus massage is performed only after excluding carotid bruits and recent stroke. Other causes include postural hypotension and arrhythmias. Immobility and falls increase morbidity, and fragility fracture, a fracture from a fall at standing height, signals osteoporosis needing treatment.",
    "vis": null
@@ -103,6 +114,51 @@
    "tx": "**Advance care planning** lets patients state their preferences for future care while they still have capacity, and it should be revisited as dementia progresses. Discussions cover goals, values and surrogate decision makers. Guidance on this varies, so clinicians should follow local legal frameworks in India and note that advance directives are a legally recognised route to respecting autonomy.",
    "say": "Advance care planning lets patients state their preferences for future care while they still have capacity, and it should be revisited as dementia progresses. Discussions cover goals, values and surrogate decision makers. Guidance on this varies, so clinicians should follow local legal frameworks in India and note that advance directives are a legally recognised route to respecting autonomy.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Geriatric syndromes are multifactorial problems rather than single organ diseases. Stress incontinence leaks with cough or lifting and is the commonest type. Overflow from an overdistended bladder can injure the kidneys. Start with a voiding diary. Pressure injury may show non blanchable erythema while skin is still intact. The Braden scale scores six domains, and a low total means higher risk. Massage the carotid sinus only after excluding bruits and recent stroke. A fracture from standing height signals osteoporosis.",
+   "say": "High-yield for the exam: Geriatric syndromes are multifactorial problems rather than single organ diseases. Stress incontinence leaks with cough or lifting and is the commonest type. Overflow from an overdistended bladder can injure the kidneys. Start with a voiding diary. Pressure injury may show non blanchable erythema while skin is still intact. The Braden scale scores six domains, and a low total means higher risk. Massage the carotid sinus only after excluding bruits and recent stroke. A fracture from standing height signals osteoporosis.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Stress incontinence",
+      "Leak on cough, sneeze, or lift"
+     ],
+     [
+      "Urge incontinence",
+      "Follows a sudden strong desire"
+     ],
+     [
+      "Overflow risk",
+      "Backpressure can damage kidneys"
+     ],
+     [
+      "First assessment",
+      "Voiding diary characterises episodes"
+     ],
+     [
+      "Early skin sign",
+      "Non blanchable erythema"
+     ],
+     [
+      "Braden scale",
+      "Six domains, low score higher risk"
+     ],
+     [
+      "Carotid massage",
+      "Exclude bruit and recent stroke"
+     ],
+     [
+      "Fragility fracture",
+      "Standing height fall means weak bone"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [

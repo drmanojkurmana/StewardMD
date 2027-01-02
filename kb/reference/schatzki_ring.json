@@ -1,6 +1,7 @@
 {
   "id": "schatzki_ring",
   "name": "Schatzki ring",
+  "hyTerms": ["circumferential mucosal ring","gastro-oesophageal junction","squamocolumnar junction","distal oesophagus","gastro-oesophageal reflux","intermittent dysphagia to solids","food impaction","hiatus hernia","'steakhouse syndrome'","luminal diameter","barium swallow","endoscopic dilatation","proximal web","Odynophagia","eosinophilic oesophagitis","solid bolus challenge","Upper endoscopy","Oesophageal biopsies","Ambulatory reflux monitoring","Oesophageal web","Peptic stricture","Oesophageal adenocarcinoma","Achalasia","Muscular (A) ring","endoscopic disimpaction","proton pump inhibitor"],
   "aliases": [
     "Schatzki's ring",
     "lower oesophageal mucosal ring",
@@ -105,6 +106,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of schatzki ring."
+    },
+    {
+      "id": "schatzki_ring-schatzki-ring-oesophageal-web-total-management-acg-asge-bsg",
+      "title": "Schatzki Ring & Oesophageal Web Total Management (ACG / ASGE / BSG)",
+      "page": "/kb/pathways/schatzki-ring-oesophageal-web-total-management-acg-asge-bsg.html"
     }
   ],
   "tables": [
@@ -445,6 +451,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "schatzki-ring-fig1",
+      "type": "image",
+      "title": "Schatzki Ring Anatomy",
+      "src": "v1/kb/media/schatzki-ring-fig1.webp",
+      "alt": "Medical illustration showing a distal esophageal mucosal ring at the squamocolumnar junction with impacted food bolus, sliding hiatal hernia, histology showing squamous-columnar junction with lamina propria fibrosis, and barium swallow narrowing.",
+      "caption": "Illustration of lower esophageal mucosal ring, food impaction, histology, and barium swallow. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

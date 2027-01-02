@@ -1,0 +1,1 @@
+cd /home/user/r; bash iq5.sh > iq5.log 2>&1; python3 bake.py isl_college isl college 2048 32 > /tmp/iq_college.log 2>&1; python3 compose.py college 1.0 >> /tmp/iq_college.log 2>&1; python3 slim.py college >> /tmp/iq_college.log 2>&1; echo "college small done" >> dq.log

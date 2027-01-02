@@ -1,6 +1,7 @@
 {
   "id": "pneumatosis_intestinalis",
   "name": "Pneumatosis intestinalis",
+  "hyTerms": ["Pneumatosis intestinalis","benign cystic form","submucosa","subserosa","mucosal breaks","raised intraluminal pressure","chronic lung disease","gas-forming luminal bacteria","mesenteric veins","transmural injury","necrosis","radiological sign","bowel ischaemia","pneumatosis cystoides","chronic obstructive pulmonary disease","connective tissue disease","peritonism","lactic acidosis","portal or mesenteric venous system","Cross-sectional imaging","intramural gas","Portomesenteric venous gas","transmural ischaemia","mesenteric ischaemia","Peritonitis","haemodynamic instability","sepsis","Rising lactate","metabolic acidosis","Contrast-enhanced computed tomography","bowel wall enhancement","Serum lactate","arterial blood gas","Plain abdominal and erect chest radiography","free air","Endoscopy"],
   "aliases": [
     "pneumatosis cystoides intestinalis",
     "intramural bowel gas",
@@ -106,6 +107,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of pneumatosis intestinalis."
+    },
+    {
+      "id": "pneumatosis_intestinalis-pneumatosis-intestinalis-total-management-wses-east-acg",
+      "title": "Pneumatosis Intestinalis Total Management (WSES / EAST / ACG)",
+      "page": "/kb/pathways/pneumatosis-intestinalis-total-management-wses-east-acg.html"
     }
   ],
   "tables": [
@@ -457,6 +463,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "pneumatosis-intestinalis-fig1",
+      "type": "image",
+      "title": "Pneumatosis intestinalis pathology and imaging",
+      "src": "v1/kb/media/pneumatosis-intestinalis-fig1.webp",
+      "alt": "Cutaway diagram of bowel showing submucosal and subserosal gas cysts with giant cell histology, alongside an abdominal CT displaying intramural bowel gas and hepatic portal venous gas.",
+      "caption": "Illustration showing bowel gas cysts, giant cell histology, and CT findings. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

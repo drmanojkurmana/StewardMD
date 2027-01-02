@@ -1,6 +1,7 @@
 {
   "id": "granulomatous_rosacea",
   "name": "Granulomatous rosacea",
+  "hyTerms": ["epithelioid granulomata","Demodex mites","dysregulation of the innate immune system","follicular structures","central necrosis","yellow-brown to red papules","perioral and periocular skin","flushing","telangiectasia","apple-jelly appearance","caseation-like necrosis","lupus miliaris disseminatus faciei","cutaneous tuberculosis","sarcoidosis","oral tetracyclines","doxycycline","metronidazole","azelaic acid","ivermectin","oral isotretinoin","topical corticosteroids","ocular rosacea","Skin biopsy","Special stains and culture","Demodex density","chest imaging","Perioral (periorificial) dermatitis","acne agminata","residual scarring","photoprotection"],
   "aliases": [
     "granulomatous rosacea",
     "rosacea granulomatosa",
@@ -56,13 +57,14 @@
     ],
     "references": [
       "Rook's Textbook of Dermatology",
-      "British Association of Dermatologists rosacea guidance"
+      "British Association of Dermatologists rosacea guidance",
+      "MHRA Drug Safety Update: isotretinoin (Roaccutane), new safety measures including two prescribers for under-18s and mental health and sexual function monitoring, 31 Oct 2023, updated Jun 2024"
     ],
     "crossLinks": [],
     "management": [
       "Use oral tetracyclines such as doxycycline for their anti-inflammatory effect as first-line systemic therapy",
       "Apply topical agents including metronidazole, azelaic acid or ivermectin, the last also reducing Demodex load",
-      "Reserve oral isotretinoin for disease resistant to antibiotics",
+      "Reserve oral isotretinoin for disease resistant to antibiotics; isotretinoin needs the pregnancy prevention programme for anyone who could become pregnant, a check of mental health and sexual function before and during treatment, and in the UK agreement of two prescribers for patients under 18",
       "Withdraw any topical corticosteroid, which aggravates the condition",
       "Advise general rosacea trigger avoidance and photoprotection",
       "Assess for and treat coexisting ocular rosacea, particularly with periocular lesions",
@@ -465,6 +467,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "granulomatous-rosacea-fig1",
+      "type": "image",
+      "title": "Granulomatous Rosacea",
+      "src": "v1/kb/media/granulomatous-rosacea-fig1.webp",
+      "alt": "Clinical image of firm, yellow-brown to red papules and nodules on the face, with histology inset showing dermal granulomata.",
+      "caption": "Clinical papules/nodules and histology showing dermal epithelioid granulomata. Illustration: StewardMD original.",
+      "ar": 1.8349
     }
   ]
 }

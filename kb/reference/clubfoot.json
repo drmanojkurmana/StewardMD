@@ -1,6 +1,7 @@
 {
   "id": "clubfoot",
   "name": "Clubfoot",
+  "hyTerms": ["Congenital talipes equinovarus","tendo Achillis","tibialis posterior","talus","calcaneus","navicular","hindfoot equinus","hindfoot varus","midfoot cavus","forefoot adductus","spina bifida","oligohydramnios","developmental dysplasia of the hip","Ponseti method","serial casting","percutaneous Achilles tenotomy","foot-abduction (boots-and-bar) orthosis","brace compliance","spinal dysraphism","congenital vertical talus","Postural (positional) talipes","Metatarsus adductus","arthrogryposis","plantigrade","tibialis anterior tendon transfer","posteromedial soft-tissue release","Antenatal ultrasound"],
   "aliases": [
     "congenital talipes equinovarus",
     "CTEV",
@@ -105,6 +106,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of clubfoot."
+    },
+    {
+      "id": "clubfoot-clubfoot-ctev-total-management-ponseti-posna-bscos-iap",
+      "title": "Clubfoot (CTEV) Total Management (Ponseti / POSNA / BSCOS / IAP)",
+      "page": "/kb/pathways/clubfoot-ctev-total-management-ponseti-posna-bscos-iap.html"
     }
   ],
   "tables": [
@@ -452,6 +458,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "clubfoot-fig1",
+      "type": "image",
+      "title": "Anatomy of Congenital Clubfoot",
+      "src": "v1/kb/media/clubfoot-fig1.webp",
+      "alt": "Anatomical illustration of congenital talipes equinovarus highlighting the four characteristic components: midfoot cavus, forefoot adductus, hindfoot varus, and ankle equinus.",
+      "caption": "Skeletal anatomy of clubfoot demonstrating cavus, adductus, varus, and equinus deformities. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

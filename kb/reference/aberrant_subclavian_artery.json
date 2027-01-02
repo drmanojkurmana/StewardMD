@@ -1,6 +1,7 @@
 {
   "id": "aberrant_subclavian_artery",
   "name": "aberrant subclavian artery",
+  "hyTerms": ["aberrant right subclavian artery","arteria lusoria","Kommerell diverticulum","dysphagia lusoria","non-recurrent right laryngeal nerve","barium swallow","CT angiography","MR angiography","aorto-oesophageal fistula","vascular ring","Upper gastrointestinal endoscopy","Oesophageal manometry","Transthoracic echocardiography","trisomy 21","22q11.2 deletion","Achalasia","Oesophageal stricture","Double aortic arch","Eosinophilic oesophagitis","Globus sensation","surgical reimplantation"],
   "aliases": [
     "arteria lusoria",
     "aberrant right subclavian artery"
@@ -109,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of aberrant subclavian artery."
+    },
+    {
+      "id": "aberrant_subclavian_artery-aberrant-subclavian-artery-arsa-alsa-kommerell-diverticulum-total-management-aha-acc-svs-eacts",
+      "title": "Aberrant Subclavian Artery (ARSA / ALSA & Kommerell Diverticulum) Total Management (AHA/ACC / SVS / EACTS)",
+      "page": "/kb/pathways/aberrant-subclavian-artery-arsa-alsa-kommerell-diverticulum-total-management-aha-acc-svs-eacts.html"
     }
   ],
   "tables": [
@@ -475,6 +481,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "aberrant-subclavian-artery-fig1",
+      "type": "image",
+      "title": "Aberrant Subclavian Artery Anatomy",
+      "src": "v1/kb/media/aberrant-subclavian-artery-fig1.webp",
+      "alt": "Medical illustration of an aberrant retroesophageal right subclavian artery with Kommerell diverticulum compressing the esophagus, alongside an inset barium swallow radiograph showing posterior indentation.",
+      "caption": "Illustration and barium esophagram showing aberrant subclavian artery causing esophageal compression. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

@@ -1,6 +1,7 @@
 {
   "id": "nstemi",
   "name": "Non-ST-elevation myocardial infarction",
+  "hyTerms": ["partially occlusive thrombus","severe fixed stenosis with superimposed thrombosis","myocyte necrosis","subendocardial","Distal embolisation of platelet-fibrin material","dynamic vasoconstriction","Type 2 infarction","cardiac troponin","persistent ST-segment elevation","ST depression","transient ST elevation","T-wave inversion","unstable angina","STEMI","early risk-guided invasive strategy","high-sensitivity troponin","dual antiplatelet therapy","anticoagulation","ongoing ischaemia","haemodynamic or electrical instability","supply-demand mismatch","non-ischaemic myocardial injury","cardiogenic shock","acute heart failure","Sustained ventricular arrhythmia","high-grade conduction block","acute mitral regurgitation","Serial 12-lead ECGs","Continuous rhythm monitoring","regional wall-motion abnormalities","Coronary angiography","Takotsubo (stress) cardiomyopathy","Pulmonary embolism","Aortic dissection","aspirin","P2Y12 inhibitor","fondaparinux","low-molecular-weight heparin"],
   "aliases": [
     "NSTEMI",
     "non-ST-segment elevation MI",
@@ -60,15 +61,16 @@
     ],
     "references": [
       "Harrison's Principles of Internal Medicine, 22e",
-      "ESC/ACC-AHA guidelines"
+      "ESC/ACC-AHA guidelines",
+      "2025 ACC/AHA/ACEP/NAEMSP/SCAI Guideline for the Management of Patients With Acute Coronary Syndromes"
     ],
     "crossLinks": [],
     "management": [
-      "Dual antiplatelet therapy with aspirin plus a P2Y12 inhibitor",
+      "Dual antiplatelet therapy with aspirin plus a P2Y12 inhibitor, preferring ticagrelor or prasugrel and keeping clopidogrel for those who cannot take or get them; continue for 12 months, or step down after 1 month to ticagrelor alone in high bleeding risk",
       "Parenteral anticoagulation such as fondaparinux or low-molecular-weight heparin during the acute phase",
       "Anti-ischaemic therapy with beta-blockade and nitrates, using a calcium-channel blocker where beta-blockers are contraindicated",
       "Risk-stratified early invasive coronary angiography with revascularisation by PCI or CABG, timed according to risk score",
-      "Secondary prevention with a high-intensity statin, an ACE inhibitor and cardiac rehabilitation, alongside smoking cessation and dietary modification",
+      "Secondary prevention with a high-intensity statin, an ACE inhibitor and cardiac rehabilitation, alongside smoking cessation and dietary modification; if LDL cholesterol stays at 70 mg/dL or above on the highest tolerated statin, add a nonstatin (ezetimibe, a PCSK9 antibody, inclisiran or bempedoic acid), and consider one at 55 to 69 mg/dL, rechecking lipids 4 to 8 weeks after each change",
       "Continuous rhythm monitoring with management of arrhythmic and haemodynamic complications",
       "For type 2 infarction, correction of the underlying supply-demand imbalance such as anaemia, tachyarrhythmia or hypotension"
     ]
@@ -103,7 +105,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: Dual antiplatelet therapy with aspirin plus a P2Y12 inhibitor"
+          "action": "Targeted management: Dual antiplatelet therapy with aspirin plus a P2Y12 inhibitor, preferring ticagrelor or prasugrel and keeping clopidogrel for those who cannot take or get them; continue for 12 months, or step down after 1 month to ticagrelor alone in high bleeding risk"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -111,6 +113,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of non-st-elevation myocardial infarction."
+    },
+    {
+      "id": "nstemi-acute-coronary-syndrome-stemi-nstemi-total-management",
+      "title": "Acute Coronary Syndrome (STEMI / NSTEMI) Total Management",
+      "page": "/kb/pathways/acute-coronary-syndrome-stemi-nstemi-total-management.html"
     }
   ],
   "tables": [
@@ -140,7 +147,7 @@
         ],
         [
           "Management Strategy",
-          "Dual antiplatelet therapy with aspirin plus a P2Y12 inhibitor",
+          "Dual antiplatelet therapy with aspirin plus a P2Y12 inhibitor, preferring ticagrelor or prasugrel and keeping clopidogrel for those who cannot take or get them; continue for 12 months, or step down after 1 month to ticagrelor alone in high bleeding risk",
           "Core treatment modality"
         ],
         [
@@ -158,11 +165,6 @@
       "id": "c1",
       "label": "Harrison's Principles of Internal Medicine / ESC & ACC-AHA guidelines",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 244-3",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -416,7 +418,7 @@
           "cite": "c2"
         }
       ],
-      "footnote": "The asterisk footnote text is not shown on the source page."
+      "footnote": "The asterisk footnote text is not shown on the reference page."
     }
   ],
   "flowcharts": [
@@ -555,10 +557,10 @@
     {
       "id": "nstemi-fig1",
       "type": "image",
-      "title": "NSTEMI ECG Changes",
+      "title": "ECG with ST depression",
       "src": "v1/kb/media/nstemi-fig1.webp",
-      "alt": "An ECG tracing illustrating ST-segment depression and T-wave inversion, characteristic of NSTEMI, compared to a normal ECG.",
-      "caption": "Typical ECG findings in Non-ST-elevation myocardial infarction. Image: Jer5150, CC BY-SA 3.0, Wikimedia Commons.",
+      "alt": "A 12-lead electrocardiogram displaying widespread ST depression and T wave inversions, with reciprocal ST elevation in aVR.",
+      "caption": "12-lead ECG showing widespread ST depression and T wave inversion. Image: Jer5150, CC BY-SA 3.0, Wikimedia Commons.",
       "ar": 1.7986
     }
   ]

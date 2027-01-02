@@ -1,6 +1,7 @@
 {
   "id": "persistent_depressive_disorder",
   "name": "Persistent depressive disorder",
+  "hyTerms": ["more days than not","at least two years","one year in children and adolescents","poor concentration","feelings of hopelessness","low self-esteem","double depression","Suicide risk","hypomania or mania","hypothyroidism","SSRI or SNRI","cognitive behavioural therapy","cognitive behavioural analysis system of psychotherapy","Combined pharmacotherapy and psychotherapy","safety planning","Prolonged maintenance treatment","standardised rating scales","electroconvulsive therapy","Thyroid function testing","Structured suicide risk assessment","Screening for hypomanic or manic episodes","Cyclothymic disorder","bipolar II","Substance-induced or medication-induced mood disorder","augmentation strategies"],
   "aliases": [
     "dysthymia",
     "dysthymic disorder",
@@ -111,6 +112,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of persistent depressive disorder."
+    },
+    {
+      "id": "persistent_depressive_disorder-major-depressive-disorder-total-management-canmat-2023-apa-nice-ng222-ips-india",
+      "title": "Major Depressive Disorder Total Management (CANMAT 2023 / APA / NICE NG222 / IPS India)",
+      "page": "/kb/pathways/major-depressive-disorder-total-management-canmat-2023-apa-nice-ng222-ips-india.html"
     }
   ],
   "tables": [
@@ -480,6 +486,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "persistent-depressive-disorder-fig1",
+      "type": "image",
+      "title": "PDD Mood Course",
+      "src": "v1/kb/media/persistent-depressive-disorder-fig1.webp",
+      "alt": "A timeline graph showing mood severity over several years. It depicts a chronic, persistent low mood characteristic of Persistent Depressive Disorder, with a period of significantly worse mood representing a superimposed major depressive episode, known as double depression.",
+      "caption": "Timeline illustrating chronic low mood of PDD, with a superimposed major depressive episode. Illustration: StewardMD original.",
+      "ar": 1.8349
     }
   ]
 }

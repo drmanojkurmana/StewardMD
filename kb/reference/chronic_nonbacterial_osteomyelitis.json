@@ -1,6 +1,7 @@
 {
   "id": "chronic_nonbacterial_osteomyelitis",
   "name": "Chronic non-bacterial osteomyelitis (CNO)",
+  "hyTerms": ["autoinflammatory disorder","dysregulated innate immunity","sterile inflammation of bone","inflammasome","osteoclast-driven bone remodelling","osteitis","bone oedema","lytic and sclerotic change","vertebral collapse","CRMO","insidious bone pain","metaphyses of long bones","Clavicular involvement","sternoclavicular region","diagnosis of exclusion","cultures are negative","no response to antibiotics","Whole-body MRI","clinically silent lesions","psoriasis","inflammatory bowel disease","palmoplantar pustulosis","SAPHO spectrum","NSAIDs first line","bisphosphonates","pamidronate","TNF-alpha inhibitors","methotrexate","sulfasalazine","Ewing sarcoma","Langerhans cell histiocytosis","osteoid osteoma","spinal deformity"],
   "aliases": [
     "CNO",
     "chronic recurrent multifocal osteomyelitis",
@@ -110,6 +111,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of chronic non-bacterial osteomyelitis (cno)."
+    },
+    {
+      "id": "chronic_nonbacterial_osteomyelitis-sapho-syndrome-chronic-non-bacterial-osteomyelitis-cno-crmo-total-management-carra-eular-acr",
+      "title": "SAPHO Syndrome & Chronic Non-Bacterial Osteomyelitis (CNO/CRMO) Total Management (CARRA / EULAR / ACR)",
+      "page": "/kb/pathways/sapho-syndrome-chronic-non-bacterial-osteomyelitis-cno-crmo-total-management-carra-eular-acr.html"
     }
   ],
   "tables": [
@@ -479,6 +485,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "chronic-nonbacterial-osteomyelitis-fig1",
+      "type": "image",
+      "title": "CRMO: Multifocal Bone Lesions",
+      "src": "v1/kb/media/chronic-nonbacterial-osteomyelitis-fig1.webp",
+      "alt": "Whole-body MRI showing multiple bone lesions in a patient with Chronic Recurrent Multifocal Osteomyelitis (CRMO), affecting clavicle, spine, long bones, and pelvis.",
+      "caption": "Whole-body MRI reveals multifocal osteomyelitis in characteristic CNO locations. Illustration: StewardMD original.",
+      "ar": 1.8349
     }
   ]
 }

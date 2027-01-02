@@ -1,6 +1,7 @@
 {
   "id": "chronic_subdural_hematoma",
   "name": "Chronic subdural haematoma",
+  "hyTerms": ["bridging cortical veins","cerebral atrophy","encapsulating membrane","leaky neovessels","osmotic and inflammatory factors","mass effect","fluctuating neurological signs","trivial or forgotten head trauma","antiplatelet or anticoagulant therapy","fluctuating conscious level","crescent-shaped over the convexity","hypodense or mixed density","layering or membranes","surgical drainage","burr-hole or craniotomy","Correction of coagulopathy","subdural drains","Bilateral collections","mask midline shift","pupillary asymmetry","effacement of basal cisterns","focal deficit or seizures","isodense collection on CT","Non-contrast CT head","coagulation profile","platelet function assessment","Middle meningeal artery embolisation","re-accumulation","Antiseizure treatment","Normal pressure hydrocephalus"],
   "aliases": [
     "cSDH",
     "chronic SDH",
@@ -54,7 +55,8 @@
     ],
     "references": [
       "Youmans & Winn Neurological Surgery",
-      "Harrison's Principles of Internal Medicine, 22e"
+      "Harrison's Principles of Internal Medicine, 22e",
+      "Davies JM, Knopman J, Siddiqui A, et al. Adjunctive Middle Meningeal Artery Embolization for Subdural Hematoma (EMBOLISE). N Engl J Med 2024. doi:10.1056/NEJMoa2313472"
     ],
     "crossLinks": [],
     "management": [
@@ -62,6 +64,7 @@
       "Conservative observation with interval imaging for small, asymptomatic collections",
       "Correction of coagulopathy and careful review and reversal of antiplatelet or anticoagulant therapy",
       "Middle meningeal artery embolisation as an adjunct to reduce recurrence in selected patients",
+      "In the EMBOLISE trial of 400 patients with symptomatic subacute or chronic subdural haematoma, adding middle meningeal artery embolisation to surgery cut recurrence or progression needing repeat surgery from about 11% to 4%",
       "Postoperative subdural drainage and repeat CT to monitor for the recognised risk of re-accumulation",
       "Antiseizure treatment where clinical or subclinical seizures occur",
       "Rehabilitation, falls prevention and considered decisions on resuming anticoagulation, particularly in frail elderly patients"
@@ -452,6 +455,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "chronic-subdural-hematoma-fig1",
+      "type": "image",
+      "title": "Chronic Subdural Haematoma CT",
+      "src": "v1/kb/media/chronic-subdural-hematoma-fig1.webp",
+      "alt": "Axial CT brain scan showing a large, crescent-shaped, hypodense chronic subdural haematoma causing significant midline shift.",
+      "caption": "CT shows crescent-shaped chronic subdural haematoma with mass effect. Illustration: StewardMD original.",
+      "ar": 1.8349
     }
   ]
 }

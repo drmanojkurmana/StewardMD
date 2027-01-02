@@ -1,6 +1,7 @@
 {
   "id": "aortoiliac_occlusive",
   "name": "Aortoiliac occlusive disease",
+  "hyTerms": ["infrarenal aorta","common and external iliac arteries","internal iliac supply","multilevel disease","Leriche triad","buttock, hip, and thigh claudication","diminished or absent femoral pulses","erectile dysfunction in men","buttocks and thighs","rest pain","tissue loss","Ankle-brachial index","segmental pressures","Arterial duplex ultrasound","CT angiography","MR angiography","aortobifemoral bypass","axillobifemoral","supervised exercise programme","cilostazol","smoking cessation","antiplatelet therapy","high-intensity statin","Femoropopliteal or infrapopliteal occlusive disease","neurogenic claudication","Buerger disease"],
   "aliases": [
     "aortoiliac occlusive disease",
     "Leriche syndrome",
@@ -107,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of aortoiliac occlusive disease."
+    },
+    {
+      "id": "aortoiliac_occlusive-aortoiliac-occlusive-disease-leriche-syndrome-total-management-acc-aha-2024-esc-2024",
+      "title": "Aortoiliac Occlusive Disease (Leriche Syndrome) Total Management (ACC / AHA 2024 / ESC 2024)",
+      "page": "/kb/pathways/aortoiliac-occlusive-disease-leriche-syndrome-total-management-acc-aha-2024-esc-2024.html"
     }
   ],
   "tables": [
@@ -457,6 +463,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "aortoiliac-occlusive-fig1",
+      "type": "image",
+      "title": "Aortoiliac Occlusive Disease Vascular Anatomy",
+      "src": "v1/kb/media/aortoiliac-occlusive-fig1.webp",
+      "alt": "Anatomical illustration showing severe atherosclerotic plaque occluding the infrarenal abdominal aorta and common iliac bifurcation with extensive pelvic collateral blood vessel development.",
+      "caption": "Illustration of infrarenal aortic atheromatous occlusion and pelvic collateral vessel reconstitution. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

@@ -1,6 +1,7 @@
 {
   "id": "juvenile_localized_scleroderma",
   "name": "Juvenile localised scleroderma (morphoea)",
+  "hyTerms": ["en coup de sabre","hemifacial atrophy","linear subtype","commonest form in children","violaceous advancing border","sclerotic, waxy","limb-length discrepancy","joint contractures","Methotrexate","systemic corticosteroids","does not cause Raynaud phenomenon","internal organ fibrosis","fibroblast activation","collagen and extracellular matrix","contractures and limb-length discrepancy","uveitis","topical corticosteroids","calcineurin inhibitors","calcipotriol","phototherapy","Eosinophilic fasciitis","Lichen sclerosus","Skin biopsy","Thermography","ophthalmology and neurology assessment","growth disturbance","deep or neurological extension"],
   "aliases": [
     "juvenile morphoea",
     "localised scleroderma",
@@ -111,6 +112,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of juvenile localised scleroderma (morphoea)."
+    },
+    {
+      "id": "juvenile_localized_scleroderma-morphea-localised-scleroderma-total-management-aad-bad-carra-eular-pres-iadvl",
+      "title": "Morphea (Localised Scleroderma) Total Management (AAD / BAD / CARRA / EULAR-PReS / IADVL)",
+      "page": "/kb/pathways/morphea-localised-scleroderma-total-management-aad-bad-carra-eular-pres-iadvl.html"
     }
   ],
   "tables": [
@@ -158,11 +164,6 @@
       "id": "c1",
       "label": "Textbook of Pediatric Rheumatology / ILAR & PRINTO criteria",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 331-2",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -487,6 +488,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "juvenile-localized-scleroderma-fig1",
+      "type": "image",
+      "title": "Juvenile Localized Scleroderma Lesions",
+      "src": "v1/kb/media/juvenile-localized-scleroderma-fig1.webp",
+      "alt": "Illustrations showing linear scleroderma on a child forehead, morphea with a violaceous border and ivory center on the trunk, and dermal sclerosis.",
+      "caption": "Clinical diagrams of linear scleroderma, plaque morphea, and dermal sclerosis histology. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

@@ -1,6 +1,7 @@
 {
   "id": "delayed_pressure_urticaria",
   "name": "Delayed pressure urticaria",
+  "hyTerms": ["inducible urticaria","deep, often painful or burning swellings","several hours after sustained pressure","chronic spontaneous urticaria","angioedema","superficial weal","pressure-challenge test","weighted stimulus","dermographism","Symptomatic dermographism","Second-generation H1-antihistamines","Omalizumab","anti-IgE","leukotriene receptor antagonists","montelukast","dapsone","oral corticosteroids","mast cell mediator release","deep dermis and subcutis","cytokine-driven inflammatory cascade","mast cell hyper-reactivity","bradykinin-mediated angioedema","Cellulitis","tight belts","carrying bags"],
   "aliases": [
     "DPU",
     "pressure urticaria",
@@ -55,14 +56,15 @@
     ],
     "references": [
       "Rook's Textbook of Dermatology",
-      "British Association of Dermatologists guidance on chronic urticaria"
+      "British Association of Dermatologists guidance on chronic urticaria",
+      "FDA Drug Safety Communication: boxed warning for serious mental health side effects of montelukast (Singulair), 4 Mar 2020"
     ],
     "crossLinks": [],
     "management": [
       "Trigger management with pressure-reduction measures: cushioning, padded and broad straps, well-fitting footwear, and avoidance of tight belts and prolonged localised pressure",
       "Second-generation H1-antihistamines as first-line therapy, uptitrated as needed, although the response is often incomplete",
       "Omalizumab (anti-IgE) for antihistamine-resistant disease, which frequently responds well",
-      "Adjuncts such as leukotriene receptor antagonists (montelukast) or dapsone, reserving short courses of oral corticosteroids for severe flares and avoiding long-term steroid use",
+      "Adjuncts such as leukotriene receptor antagonists (montelukast) or dapsone, reserving short courses of oral corticosteroids for severe flares and avoiding long-term steroid use; montelukast carries a boxed warning for mood change and suicidal thoughts, so ask about psychiatric history, counsel the patient and stop it if new mood or behaviour symptoms appear",
       "Identify and treat coexisting chronic spontaneous urticaria, which commonly accompanies it and signals more troublesome, treatment-resistant disease",
       "Refer to dermatology or allergy services for refractory or disabling disease"
     ]
@@ -105,6 +107,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of delayed pressure urticaria."
+    },
+    {
+      "id": "delayed_pressure_urticaria-delayed-pressure-urticaria-symptomatic-dermographism-total-management-eaaci-ga2len-euroguiderm-aad",
+      "title": "Delayed Pressure Urticaria & Symptomatic Dermographism Total Management (EAACI / GA²LEN / EuroGuiDerm / AAD)",
+      "page": "/kb/pathways/delayed-pressure-urticaria-symptomatic-dermographism-total-management-eaaci-ga2len-euroguiderm-aad.html"
     }
   ],
   "tables": [
@@ -271,7 +278,7 @@
           "parameter": "Adjuncts",
           "cells": [
             {
-              "text": "Montelukast or dapsone; short oral steroid courses for severe flares only"
+              "text": "Montelukast (watch mood and behaviour) or dapsone; short oral steroid courses for severe flares only"
             }
           ],
           "cite": "c1"
@@ -427,6 +434,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "delayed-pressure-urticaria-fig1",
+      "type": "image",
+      "title": "Delayed Pressure Urticaria",
+      "src": "v1/kb/media/delayed-pressure-urticaria-fig1.webp",
+      "alt": "Illustration showing deep, erythematous swellings on pressure points like feet and buttocks, alongside a pressure-challenge test setup.",
+      "caption": "Deep swellings appear hours after sustained pressure, often confirmed by challenge test. Illustration: StewardMD original.",
+      "ar": 1.8349
     }
   ]
 }

@@ -17,7 +17,7 @@
 import { proFromRequest, proMessageFor, isReviewedAccount } from "./_entitlement.js";
 import { aiBudgetOn, monthlyCapFor } from "./_aibudget.js";
 import { ownerOK } from "./_adminauth.js";
-import { addAiSpend, getProDailyTokens, getUserProTokens } from "./_ai_usage.js";   // per-user spend rollup (the cost cap + wallet read it)
+import { addAiSpend, getProDailyTokens, getUserProTokens, modelRate } from "./_ai_usage.js";   // per-user spend rollup + model rates
 import { bump, readDay, mergeCounters, MAIK_GROUPS, istDay } from "./_counters.js";
 import { verifiedClaimsFor, cfAccessEmail, verifiedEmailOf } from "./_fbauth.js";
 
@@ -51,6 +51,13 @@ export function usageConfig(env) {
     freeMonthlyTokens: n("MAIK_FREE_MONTHLY_TOKEN_LIMIT", 30000),   // non-Pro: ~one full case / month
     maxInputTokens: n("MAIK_MAX_INPUT_TOKENS", 4000),
     ocrDaily: n("MAIK_OCR_DAILY_LIMIT", 10),
+    /* Scribe refine + MaiK Ask extraction have their OWN daily counter (type "scribe", audit
+     * 01-ai P0) so a clinic day of refines/asks can no longer exhaust the 10/day OCR cap (or be
+     * exhausted by it). Role-based like includedFor in _quota.js: Pro or verified doctors get
+     * SCRIBE_DAILY (default 60); everyone else gets SCRIBE_DAILY_OTHER (default 15, never above
+     * the Pro limit when SCRIBE_DAILY is lowered for a test or a cost incident). */
+    scribeDaily: n("SCRIBE_DAILY", 60),
+    scribeDailyOther: (() => { const o = n("SCRIBE_DAILY_OTHER", 15); return Math.min(o, n("SCRIBE_DAILY", 60)); })(),
     pdfPagesPerReport: n("MAIK_PDF_PAGES_PER_REPORT_LIMIT", 10),
     pdfPagesDaily: n("MAIK_PDF_PAGES_DAILY_LIMIT", 30),
     rateSeconds: n("MAIK_RATE_LIMIT_SECONDS", 3),
@@ -64,6 +71,14 @@ export function usageConfig(env) {
     priceOutInrPer1k: Number(env.MAIK_PRICE_OUT_INR_PER_1K) || 0.24,
     priceAudioInInrPer1k: Number(env.MAIK_PRICE_AUDIO_IN_INR_PER_1K) || 0.096,
   };
+}
+
+/* Daily scribe/ask-extract limit for one caller: Pro (proSignedIn) or a reviewed account
+ * (verified doctor / approved trainee, isReviewedAccount) gets SCRIBE_DAILY; everyone else the
+ * lower tier. Pure so the role split is unit-testable without a request. */
+export function scribeDailyLimitFor(env, role) {
+  const cfg = usageConfig(env || {});
+  return role && (role.pro || role.verified) ? cfg.scribeDaily : cfg.scribeDailyOther;
 }
 
 // ---- identity (server-derived; browser userId never trusted) ----
@@ -227,7 +242,7 @@ export async function allowanceView(env, request, who, store, deps) {
   } catch (e) { return null; }
 }
 
-/* Pre-call gate. type ∈ general|case|intent|ocr|pdf|prep. Returns {ok} or {ok:false, reason, message}.
+/* Pre-call gate. type ∈ general|case|intent|ocr|scribe|pdf|prep. Returns {ok} or {ok:false, reason, message}.
    Enforces: rate limit, per-user daily requests (by class), daily/monthly tokens, OCR/PDF
    quotas, and the global daily-cost circuit breaker. Fail-open when no KV. */
 export async function checkQuota(env, request, type, opts) {
@@ -302,14 +317,19 @@ export async function checkQuota(env, request, type, opts) {
   // internal parse that precedes the real answer call, so it must neither consume the 3s cooldown nor
   // block the answer that follows it ~0.5s later. Cost is still bounded by the token caps + breaker.
   const rlKey = "maik:rl:" + id;
-  if (type !== "router" && !exempt) {
+  /* "scribe" (refine / Ask extraction) is exempt from the 3s rate slot for the same reason the
+   * router is: a refine is machine-paced (45s floor client-side, back-to-back turns in Ask) and a
+   * rate refusal mid-consult reads as a broken mic. Its own daily counter + the token caps below
+   * still bound it. */
+  const _rateExempt = type === "router" || type === "scribe";
+  if (!_rateExempt && !exempt) {
     const last = await _lastP;
     if (last && (Date.now() - last.t) < cfg.rateSeconds * 1000) return { ok: false, reason: "rate", message: QUOTA_MSG, id };
   }
 
   // per-user daily/monthly counters
   const uKey = "maik:u:" + id + ":" + day, mKey = "maik:m:" + id + ":" + month;
-  const u = (await _uP) || { general: 0, case: 0, intent: 0, ocr: 0, pdfPages: 0, tokens: 0 };
+  const u = (await _uP) || { general: 0, case: 0, intent: 0, ocr: 0, scribe: 0, pdfPages: 0, tokens: 0 };
   const m = (await _mP) || { tokens: 0 };
 
   // type "prep" (PrepNucleus decks) gets the breaker and the rate limit only: MaiK's per-user token
@@ -353,6 +373,10 @@ export async function checkQuota(env, request, type, opts) {
     if (type === "general" || type === "intent") { const lim = who.guest ? cfg.guestDaily : cfg.generalDaily; if (u.general >= lim) return { ok: false, reason: "daily-requests", message: QUOTA_MSG, id }; }
     else if (type === "case") { if (u.case >= cfg.caseDaily) return { ok: false, reason: "daily-requests", message: QUOTA_MSG, id }; }
     else if (type === "ocr") { if (u.ocr >= cfg.ocrDaily) return { ok: false, reason: "ocr-daily", message: QUOTA_MSG, id }; }
+    else if (type === "scribe") {
+      const lim = scribeDailyLimitFor(env, { pro: proSignedIn, verified: callerVerified });
+      if ((u.scribe || 0) >= lim) return { ok: false, reason: "scribe-daily", message: QUOTA_MSG, id };
+    }
     else if (type === "pdf") {
       const pages = (opts && opts.pages) || 1;
       if (pages > cfg.pdfPagesPerReport) return { ok: false, reason: "pdf-per-report", message: QUOTA_MSG, id };
@@ -366,7 +390,7 @@ export async function checkQuota(env, request, type, opts) {
    * still written ~380ms later — well inside the 3s cooldown it enforces. This narrows the
    * double-fire window from "none" to "~380ms" on a control the code already calls best-effort and
    * non-atomic; without waitUntil the original awaited behaviour is kept. */
-  if (type !== "router" && !exempt) {
+  if (!_rateExempt && !exempt) {
     const _wr = () => writeJson(store, rlKey, { t: Date.now() }, 60);
     if (opts && typeof opts.waitUntil === "function") { try { opts.waitUntil(_wr()); } catch (e) { await _wr(); } }
     else await _wr();
@@ -417,7 +441,9 @@ export async function recordUsage(gate, info) {
   // Audio input (Scribe, dictation fallback) is billed at the AUDIO rate, not the text rate: the
   // audio tokens sit inside inTok, so they get the difference on top (usageTokens reports audioTok).
   const audioTok = Math.min(inTok, Math.max(0, info.audioTok | 0));
-  const cost = estCostInr(cfg, inTok - cachedTok * 0.9, outTok) + (audioTok / 1000) * Math.max(0, (cfg.priceAudioInInrPer1k || 0) - cfg.priceInInrPer1k);
+  const rate = info.model ? modelRate(gate.env, info.model, info.now) : { in: cfg.priceInInrPer1k, out: cfg.priceOutInrPer1k };
+  const effIn = Math.max(0, inTok - cachedTok * 0.9);
+  const cost = (effIn / 1000) * rate.in + (outTok / 1000) * rate.out + (audioTok > 0 ? (audioTok / 1000) * Math.max(0, (cfg.priceAudioInInrPer1k || 0) - rate.in) : 0);
   const u = gate.u, m = gate.m, g = gate.g;
   /* Only a GENERATED result counts against the per-user daily request caps (T36): a cache hit
    * (status "cache"), a failed call, and a continuation the caller marks noCount (MaiK's tier-2
@@ -427,9 +453,12 @@ export async function recordUsage(gate, info) {
     else if (gate.type === "case") u.case += 1;
     if (gate.type === "intent") u.intent += 1;
     if (gate.type === "ocr") u.ocr += 1;
+    if (gate.type === "scribe") u.scribe = (u.scribe || 0) + 1;
     if (gate.type === "pdf") u.pdfPages += (info.pages || 1);
   }
   u.tokens += inTok + outTok; m.tokens += inTok + outTok;
+  u.cost = Math.round(((u.cost || 0) + cost) * 10000) / 10000;
+  m.cost = Math.round(((m.cost || 0) + cost) * 10000) / 10000;
   g.cost += cost; g.req += 1; g.inTok = (g.inTok || 0) + inTok; g.cachedTok = (g.cachedTok || 0) + cachedTok;
   // per-request-type + status tallies for the admin view (no content)
   g.byType = g.byType || {}; g.byType[gate.type] = (g.byType[gate.type] || 0) + 1;
@@ -459,7 +488,7 @@ export async function meterTokens(env, id, inTok, outTok) {
   const cfg = usageConfig(env);
   const now = new Date(), day = dayKey(now), month = monthKey(now);
   const uKey = "maik:u:" + id + ":" + day, mKey = "maik:m:" + id + ":" + month;
-  const u = (await readJson(store, uKey)) || { general: 0, case: 0, intent: 0, ocr: 0, pdfPages: 0, tokens: 0 };
+  const u = (await readJson(store, uKey)) || { general: 0, case: 0, intent: 0, ocr: 0, scribe: 0, pdfPages: 0, tokens: 0 };
   const m = (await readJson(store, mKey)) || { tokens: 0 };
   const g = (await readJson(store, "maik:global:" + day)) || { cost: 0, req: 0, blocked: 0 };
   const tot = (inTok || 0) + (outTok || 0);
@@ -485,7 +514,7 @@ export async function adminReport(env) {
   try {
     do {
       const res = await store.list({ prefix: "maik:u:", cursor, limit: 1000 });
-      for (const k of res.keys) if (k.name.endsWith(":" + day)) { const v = await readJson(store, k.name); if (v) { users.push({ acct: k.name.slice(6, -11).slice(0, 16), tokens: v.tokens || 0, general: v.general || 0, case: v.case || 0, ocr: v.ocr || 0 }); dayTokens += v.tokens || 0; } }
+      for (const k of res.keys) if (k.name.endsWith(":" + day)) { const v = await readJson(store, k.name); if (v) { users.push({ acct: k.name.slice(6, -11).slice(0, 16), tokens: v.tokens || 0, general: v.general || 0, case: v.case || 0, ocr: v.ocr || 0, scribe: v.scribe || 0 }); dayTokens += v.tokens || 0; } }
       cursor = res.list_complete ? null : res.cursor;
     } while (cursor);
   } catch (e) {}

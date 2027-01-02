@@ -1,6 +1,7 @@
 {
   "id": "liposarcoma",
   "name": "Liposarcoma (WDLPS/DDLPS/myxoid/pleomorphic)",
+  "hyTerms": ["MDM2","CDK4","12q13-15","FUS-DDIT3","EWSR1-DDIT3","retroperitoneum","dedifferentiation","atypical lipomatous tumour","does not metastasise but recurs locally","round-cell","radiosensitive","MDM2 amplification testing by FISH","DDIT3 rearrangement","wide en-bloc resection","limb-sparing surgery","doxorubicin","ifosfamide","Trabectedin","Eribulin","dacarbazine","pazopanib","CDK4 inhibitors","Whole-body and spinal MRI","Chest CT","Pleomorphic liposarcoma","Myxoid liposarcoma"],
   "aliases": [
     "well-differentiated liposarcoma",
     "WDLPS",
@@ -121,6 +122,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of liposarcoma (wdlps/ddlps/myxoid/pleomorphic)."
+    },
+    {
+      "id": "liposarcoma-soft-tissue-sarcoma-gist-total-management-decision-tree",
+      "title": "Soft Tissue Sarcoma & GIST Total Management Decision Tree",
+      "page": "/kb/pathways/soft-tissue-sarcoma-gist-total-management-decision-tree.html"
     }
   ],
   "tables": [
@@ -508,6 +514,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "liposarcoma-fig1",
+      "type": "image",
+      "title": "Retroperitoneal Liposarcoma Anatomy and Histology",
+      "src": "v1/kb/media/liposarcoma-fig1.webp",
+      "alt": "Illustration of a retroperitoneal lobulated mass adjacent to the kidney, accompanied by a circular histology inset showing multivacuolated lipoblasts with scalloped hyperchromatic nuclei.",
+      "caption": "Retroperitoneal mass diagram and histology displaying atypical lipoblasts with scalloped nuclei. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

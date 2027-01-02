@@ -54,10 +54,33 @@
    * so in the sheet header so the answer is never labelled with sources it did not read.
    */
   var KEY_RAG_LINK = "smd_maik_rag_linked";
+  var KEY_NEOPULSE = "smd_maik_neopulse";
+  var NEOPULSE_LABEL = "NeoPulse";
+  var NEOPULSE_SUB = "Searches trusted medical sites, then MaiK writes the answer on this phone. Needs internet.";
+  // Offline book extras (2026-11-21). Read once by kb/ai/maik-lite-kb-store.js and
+  // kb/ai/maik-book-vec.js when the app starts, so a change applies on the next app start.
+  var KEY_KB_ONCO = "smd_maik_kb_onco";      // "1" = book with the cancer notes (45 MB download)
+  var KEY_BOOK_VEC = "smd_maik_book_vec";    // "1" = meaning search when the router names no disease
+  // 481 = the 155 MB book + its 326 MB native search index (iPhone, rust/maik-book). The store reports the exact total.
+  var GUIDE_BOOK_MB = 573, GUIDE_VEC_MB = 92;   // 573 on iPhone: book + native index + dictionary + vectors
+  function guideMB() { var K = window.SMD_MAIK_KB_STORE; return (K && K.GUIDE && K.TOTAL_BYTES) ? Math.round(K.TOTAL_BYTES / 1e6) : GUIDE_BOOK_MB; }
+  var KEY_KB_GUIDE = "smd_maik_kb_guide1";    // guideline + textbook book: "1" on, "0" off, absent = on while MAiK Clinical is active
 
   function lget(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lset(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function lrem(k) { try { localStorage.removeItem(k); } catch (e) {} }
+
+  // ── Offline book extras (see KEY_KB_ONCO / KEY_BOOK_VEC); absent key = off ──
+  function oncoBookOn() { return lget(KEY_KB_ONCO) === "1"; }
+  function setOncoBook(on) { if (on) lset(KEY_KB_ONCO, "1"); else lrem(KEY_KB_ONCO); return oncoBookOn(); }
+  function bookVecOn() { return lget(KEY_BOOK_VEC) === "1"; }
+  // Same rule as kb/ai/maik-lite-kb-store.js guideOn(): an explicit switch wins, else it follows MAiK Clinical and Clinical Kompact V1.
+  function guideBookOn() { var v = lget(KEY_KB_GUIDE); return v === "1" || (v !== "0" && /^(maik-clinical|clinical-kompact-v1)$/.test(lget("stewardmd.maikPack") || "")); }
+  function setGuideBook(on) { lset(KEY_KB_GUIDE, on ? "1" : "0"); return guideBookOn(); }
+  function setBookVec(on) { if (on) lset(KEY_BOOK_VEC, "1"); else lrem(KEY_BOOK_VEC); return bookVecOn(); }
+  function searchPackReady() {
+    try { var E = window.SMD_EMBED_LOCAL; return !!(E && E.packReady && E.packReady()); } catch (e) { return false; }
+  }
 
   // ── RAG link (see KEY_RAG_LINK) ──
   /** Is the Knowledge Base connected to the on-device model? Absent key = connected. */
@@ -69,9 +92,22 @@
     return ragLinked();
   }
 
+  // ── NeoPulse (live trusted web search + on-device polish) ──
+  var _npFooter = null;
+  /** Is NeoPulse enabled for local models? Absent key = OFF. */
+  function neopulseOn() { return lget(KEY_NEOPULSE) === "1"; }
+  /** Turn NeoPulse on (true) or off (false) without touching the saved KB setting. */
+  function setNeopulse(on) {
+    _npFooter = null;
+    if (on) lset(KEY_NEOPULSE, "1"); else lrem(KEY_NEOPULSE);
+    try { syncChip(); } catch (e) {}
+    return neopulseOn();
+  }
+
   // ── preference ──
   function getPref() { var v = lget(KEY_ENGINE); return ENGINES[v] ? v : "cloud"; }
   function setPref(v) {
+    _npFooter = null;
     v = ENGINES[v] ? v : "cloud";
     lset(KEY_ENGINE, v);
     // KB-first is forced ON for "rag" ONLY. That engine has no model to write an answer, so it needs
@@ -86,6 +122,7 @@
     //      Web research needs the network, so forcing KB-first offline sent a KB miss to a tier that
     //      cannot possibly work and dead-ended there instead of reaching the on-device model.
     if (v === "rag") lset(KEY_LLM_FIRST, "0"); else lrem(KEY_LLM_FIRST);
+    try { if (typeof window !== "undefined" && window.dispatchEvent && typeof CustomEvent === "function") window.dispatchEvent(new CustomEvent("smd:maik-engine", { detail: { engine: effective() } })); } catch (e) {}
     return v;
   }
 
@@ -145,12 +182,8 @@
   // router (edge-router.js) that runs in it. With Edge off (smd_edge "0") the old name comes back.
   function edgeOn() { return lget("smd_edge") !== "0"; }
   function ragLabel() { return edgeOn() ? "MaiK Edge" : "KB only"; }
-  var EDGE_ENGINE_LABEL = { needle: "Needle", functiongemma: "FunctionGemma", rules: "Rules only" };
-  function edgeEngineLabel() {
-    var v = null;
-    try { var E = window.SMD_EDGE; v = (E && E.engineChoice) ? E.engineChoice() : lget("smd_edge_engine"); } catch (e) {}
-    return EDGE_ENGINE_LABEL[v] || "Needle";
-  }
+  // Edge has no model engine since 2026-11-22 (Needle and FunctionGemma removed): rules only.
+  function edgeEngineLabel() { return ""; }
   var RAG_SUB_EDGE = "On-device. Opens the right tool, calculator, drug or page instantly, and answers from the StewardMD Knowledge Base. Free, works offline. No AI writing.";
   var RAG_SUB_KB = "StewardMD knowledge base, cited. No tokens, works offline.";
 
@@ -422,14 +455,110 @@
       default: return Promise.resolve(capabilityError(feature, REQ[feature], {}));
     }
   }
+  var NP_FALLBACK_MED_RE = /\b(?:patient|pt|dose|dosing|dosage|mg|mcg|ug|ml|iu|drug|medication|medicine|antibiotic|abx|treat|treatment|therapy|manage|management|regimen|guideline|protocol|diagnos|symptom|fever|pain|infection|disease|disorder|syndrome|cancer|diabet|hypertens|pneumon|asthma|copd|ckd|aki|cap|dka|uti|dvt|acs|stemi|afib|esbl|mrsa|inr|ecg|ekg|cbc|hb|hemoglobin|haemoglobin|fda|cdsco|mhra|ncdc|icmr|tga|who|cdc|ema|cidrap|recall|outbreak|vaccine|poison|antidote|insulin|paracetamol|acetaminophen|amoxicillin|atropine|pralidoxime|warfarin|metformin|obesity|mitral|valve|bacteremia|sepsis|septic|shock|fluid)\b/i;
+  var NP_NONMED_HINT_RE = /\b(?:cm|pm|chief\s+minister|prime\s+minister|minister|president|parliament|delimitation|bill|election|biryani|recipe|restaurant|hotel|movie|netflix|cricket|football|ipl|stock|bitcoin|crypto|capital\s+of|weather)\b/i;
+  var NP_FOLLOWUP_RE = /\b(?:it|its|that|this|these|those|they|them|their|he|she|his|her|there|then|same|more|else|again|instead|alternative|next|which\s+is\s+better|which\s+one|what\s+about|how\s+long|how\s+much|how\s+often|how\s+many|when\s+did|when\s+was|where\s+was)\b/i;
+  function npSingleMedical(q) {
+    var s = String(q || "").trim();
+    if (!s) return false;
+    var W = (typeof window !== "undefined") ? window : null;
+    try {
+      if (W && W.MaiKScope && typeof W.MaiKScope.classify === "function") {
+        var c = W.MaiKScope.classify(s);
+        if (c && c.medical === true) return true;
+        if (c && c.certain === true) return false;
+        return false;
+      }
+    } catch (e) {}
+    if (NP_NONMED_HINT_RE.test(s)) return false;
+    if (NP_FALLBACK_MED_RE.test(s)) return true;
+    try {
+      if (W && W.MaiKKB && typeof W.MaiKKB.isKnownConcept === "function" && W.MaiKKB.isKnownConcept(s)) return true;
+      if (W && W.MEDDRUGS && typeof W.MEDDRUGS.isKnownGeneric === "function" && W.MEDDRUGS.isKnownGeneric(s)) return true;
+    } catch (e) {}
+    return false;
+  }
+  function isNeoPulseMedical(q, history) {
+    var s = String(q || "").trim();
+    if (!s) return false;
+    var W = (typeof window !== "undefined") ? window : null;
+    try {
+      if (W && W.MaiKScope && typeof W.MaiKScope.classify === "function") {
+        var c = W.MaiKScope.classify(s);
+        if (c && c.medical === true) return true;
+        if (c && c.certain === true) return false;
+      } else if (npSingleMedical(s)) {
+        return true;
+      } else if (NP_NONMED_HINT_RE.test(s)) {
+        return false;
+      }
+    } catch (e) {}
+    if (!NP_NONMED_HINT_RE.test(s) && Array.isArray(history) && history.length) {
+      var hasMedHist = false, hi;
+      for (hi = history.length - 1; hi >= 0; hi--) {
+        var hq = (history[hi] && (history[hi].q || history[hi].question)) || "";
+        if (hq && npSingleMedical(hq)) { hasMedHist = true; break; }
+      }
+      if (hasMedHist && (NP_FOLLOWUP_RE.test(s) || (s.split(/\s+/).length <= 5 && /^(?:when|where|why|how|what|which)\b/i.test(s)))) {
+        return true;
+      }
+    }
+    return false;
+  }
+
   /* Web research on the local engine (owner, 2026-09-04): the search itself (TinyFish) costs nothing
-   * server-side and is retrieval, not inference; the on-device model writes the answer. */
+   * server-side and is retrieval, not inference; the on-device model polishes the top trusted result. */
   function localWeb(args, o) {
     var Lw = window.SMD_MAIK_LOCAL, Aw = window.SMD_AI;
-    if (!Lw || !Lw.webAnswer || !Aw || typeof Aw.researchSnippets !== "function") return Promise.resolve(capabilityError("research", REQ.research, { reason: "runtime" }));
-    return Aw.researchSnippets(args[0], args[2]).then(function (snip) {
+    if (!Lw || (!Lw.webPolish && !Lw.webAnswer) || !Aw || typeof Aw.researchSnippets !== "function") return Promise.resolve(capabilityError("research", REQ.research, { reason: "runtime" }));
+    var reqOpts = (args && args[3] && typeof args[3] === "object") ? args[3] : {};
+    var npMode = !!(reqOpts.neopulse || (o && o.neopulse) || neopulseOn());
+    if (npMode && !isNeoPulseMedical(args && args[0], args && args[2])) {
+      return Promise.resolve({ error: "non-medical", blocked: true, outOfScope: true, message: "NeoPulse answers medical questions only." });
+    }
+    var nav = (typeof navigator !== "undefined") ? navigator : null;
+    if (nav && nav.onLine === false) return Promise.resolve({ error: "offline", message: "Web search needs a network connection." });
+    var snipOpts = { fetchTop: true, topCount: 2 };
+    var polishOpts = {};
+    for (var k in (o || {})) if (Object.prototype.hasOwnProperty.call(o, k)) polishOpts[k] = o[k];
+    if (reqOpts.depth) polishOpts.depth = reqOpts.depth;
+    if (npMode) polishOpts.neopulse = true;
+    var onDelta = (typeof reqOpts.onDelta === "function") ? reqOpts.onDelta : (o && typeof o.onDelta === "function" ? o.onDelta : null);
+    if (typeof reqOpts.isCancelled === "function") polishOpts.isCancelled = reqOpts.isCancelled;
+    if (Array.isArray(args && args[2]) && args[2].length) polishOpts.history = args[2].slice(-4);
+    return Promise.resolve(Aw.researchSnippets(args[0], args[2], snipOpts)).then(function (snip) {
+      if (reqOpts.isCancelled && reqOpts.isCancelled()) return { error: "cancelled" };
       if (!snip || snip.error) return { error: (snip && snip.error) || "no-results" };
-      return Lw.webAnswer(args[0], snip.sources || [], o);
+      if (snip.blocked) return snip;
+      if (snip.query) polishOpts.query = snip.query;
+      var topInput = (Array.isArray(snip.tops) && snip.tops.length) ? snip.tops : snip.top;
+      if (topInput && ((Array.isArray(topInput) && topInput.length) || topInput.text || topInput.snippet) && Lw.webPolish) {
+        return Lw.webPolish(args[0], topInput, polishOpts, onDelta);
+      }
+      var srcs = Array.isArray(snip.sources) ? snip.sources : [];
+      var trusted = srcs.filter(function (s) { return s && !s.untrusted; });
+      if (npMode && !trusted.length) {
+        return { error: "no-results", reason: "no-trusted" };
+      }
+      if (!trusted.length && srcs.length) {
+        var listText = srcs.map(function (s, i) {
+          return (i + 1) + ". " + String((s && (s.title || s.site || s.url)) || "Reference").trim() + (s && s.url ? "\n" + String(s.url) : "");
+        }).join("\n\n");
+        return {
+          text: listText,
+          sources: srcs.map(function (s) { return { title: s.title, url: s.url, site: s.site }; }),
+          engine: "local",
+          mode: "web-local",
+          polished: false
+        };
+      }
+      if (npMode && trusted.length && Lw.webPolish) {
+        return Lw.webPolish(args[0], trusted.slice(0, 2), polishOpts, onDelta);
+      }
+      if (!Lw.webAnswer) return capabilityError("research", REQ.research, { reason: "runtime" });
+      return Lw.webAnswer(args[0], trusted, o);
+    }, function (err) {
+      return { error: String((err && err.message) || err || "no-results") };
     });
   }
   /* The MaiK answer on the local engine: opts/onDelta pass straight through so home.js's replay()
@@ -443,7 +572,12 @@
       var IM = window.__MAIK_IMAGES;
       if (IM && IM.attached) {
         var imgs = IM.attached();
-        if (imgs && imgs.length) { o.images = imgs; o.imageFollowUp = !!IM.asked(); if (IM.markAsked) IM.markAsked(); }
+        if (imgs && imgs.length) {
+          o.images = imgs; o.imageFollowUp = !!IM.asked(); if (IM.markAsked) IM.markAsked();
+          // An attached PDF's own text, every page (home.js maikPdfRead, read on this phone): the model reads
+          // the whole document, not only the picture of page 1.
+          var dt = IM.docText ? IM.docText() : ""; if (dt) o.docText = dt;
+        }
       }
     } catch (e) {}
     if (o.images && o.images.length) {
@@ -841,42 +975,11 @@
           edgeOn() ? RAG_SUB_EDGE : "StewardMD's own references, with citations. No AI, works offline.", true, false) +
       opt("cloud", "MaiK Cloud", pill("Pro", "#fef3c7", "#92400e") + " " + gradePill("DM"),
           "Our super specialist. The strongest MaiK, reads the Knowledge Base before every answer. Uses AI tokens.", false, false) +
-      opt("local", "MaiK on this phone", pill("Free", "#dcfce7", "#166534") + " " + pill("Beta", "#e0e7ff", "#3730a3"),
+      opt("local", "MaiK on this phone", pill("Free", "#dcfce7", "#166534"),
           localDesc, false, localDisabled) +
       '</div>' +
-      edgeEngineHTML(opt) +
       (rt ? capsHTML() + modelRowHTML() : "") +
       '</div>';
-  }
-
-  /* EDGE ENGINE (owner, 2026-10-04): which on-device model StewardMD Edge uses to pick a tool
-   * (edge-router.js, setting smd_edge_engine). Same row style as "Who answers"; data-me-edge rows. */
-  function edgeEngineHTML(opt) {
-    var E = window.SMD_EDGE, M = window.SMD_MAIK_MODELS;
-    if (!E || !E.engineChoice || !E.enabled || !E.enabled()) return "";
-    var cur = E.engineChoice(), C = window.Capacitor, P = C && C.Plugins;
-    var native = !!(C && C.isNativePlatform && C.isNativePlatform());
-    var fid = (M && M.EDGE_FG_ID) || "edge-functiongemma";
-    var fgHave = !!(M && M.installedCached && M.installedCached(fid));
-    var st = (M && M.state) ? M.state(fid) : { frac: 0 };
-    var on = pill("On this phone", "#dcfce7", "#166534"), off = pill("Not on this phone", "#e2e8f0", "#334155");
-    var fgPill = fgHave ? on : st.downloading ? pill("Downloading " + (st.frac * 100).toFixed(0) + "%", "#fef3c7", "#92400e") : off;
-    function row(v, label, badge, desc, first) { return opt(v, label, badge, desc, first, false, cur === v, "data-me-edge"); }
-    var size = (M && M.sizeLabel) ? M.sizeLabel(fid) : "290 MB";
-    var dl = (!fgHave && native && P && P.Llama && M && M.ensure)
-      ? '<div style="display:flex;align-items:center;gap:10px;margin:0 0 8px;padding:0 2px">' +
-          '<span style="flex:1;min-width:0;font:500 12px/1.45 var(--sans,system-ui);color:var(--slate-soft,#5a7184)">' +
-            '<span data-me-status="' + fid + '" aria-live="polite">' + (st.downloading ? (st.frac * 100).toFixed(1) + "% of " + size : "FunctionGemma is not on this phone · " + size) + '</span>' +
-            '<span data-me-bar="' + fid + '" style="display:block"></span></span>' +
-          '<button class="smd-nav-btn" data-me-edgedl="' + (st.downloading ? "pause" : "download") + '" style="margin:0;min-height:44px">' + (st.downloading ? "Pause" : "Download") + '</button>' +
-        '</div>'
-      : "";
-    return '<div class="smd-nav-lbl" style="margin:14px 0 6px">Edge engine</div>' +
-      '<div role="radiogroup" aria-label="Edge engine" style="border:1px solid var(--line,#e2e8f0);border-radius:14px;overflow:hidden;background:var(--panel,#fff);margin-bottom:8px">' +
-        row("needle", "Needle", (native && P && P.Needle) ? on : off, "Small and fast. Declines when unsure.", true) +
-        row("functiongemma", "FunctionGemma", fgPill, "Picks more often, but can pick the wrong tool until trained. Unloads MaiK Lite while it runs.", false) +
-        row("rules", "Rules only", pill("Built in", "#dcfce7", "#166534"), "Exact names only. No model.", false) +
-      '</div>' + dl;
   }
 
   function levelPill(level) {
@@ -930,10 +1033,12 @@
           '</div>' +
           '<div style="font:500 12px/1.45 var(--sans,system-ui);color:var(--slate-soft,#5a7184);margin-top:4px">' + esc(meta) + '</div>' +
           '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px">' + chips + '</div>' +
+          bookPrepHTML(e === "local" && kbOn) +
           (fit && fit.reasons && fit.reasons.length ? '<div style="font:500 12px/1.5 var(--sans,system-ui);color:' + (fit.level === "no" ? "#991b1b" : "var(--yellow,#92620a)") + ';margin-top:8px">' + esc(fit.reasons.join(" ")) + '</div>' : "") +
           '<div data-me-device style="font:500 11.5px/1.5 var(--sans,system-ui);color:var(--slate-soft,#5a7184);margin-top:8px">' + esc(devLine) + '</div>' +
         '</div>' +
         ragLinkHTML() +
+        bookExtrasHTML() +
       '</div>';
   }
 
@@ -944,6 +1049,15 @@
    * status/bar hooks; the small files get hidden status hooks so the patcher does not mistake their
    * updates for "section gone" and unsubscribe. Its buttons use data-me-mlx, not data-me-actions, so
    * the patcher never swaps them for single-file ones. */
+  function mlxPackNames(M) {
+    if (!M || !M.hasMlx || !M.PACKS) return "";
+    // A pack measured slower on MLX (mlxSlower) is not advertised as having a faster engine.
+    var ids = (M.packIds ? M.packIds() : Object.keys(M.PACKS)).filter(function (pid) { return M.hasMlx(pid) && !(M.PACKS[pid] && M.PACKS[pid].mlxSlower); });
+    var names = ids.map(function (pid) { return (M.PACKS[pid] && M.PACKS[pid].label) || pid; });
+    if (!names.length) return "";
+    if (names.length === 1) return names[0];
+    return names.slice(0, -1).join(", ") + " or " + names[names.length - 1];
+  }
   function mlxRowHTML() {
     var M = window.SMD_MAIK_MODELS;
     if (!M || !M.mlxEnabled) return "";
@@ -952,12 +1066,13 @@
     // capacitor-mlx, default off. A tester turns it on here; nobody else is ever moved to MLX.
     if (!on && !(M.mlxAvailable && M.mlxAvailable())) return "";
     var id = M.activePack ? M.activePack() : PACK_ID;
+    var names = mlxPackNames(M);
     var sw = '<div class="smd-nav-row">' +
         '<div class="smd-nav-rl">' +
           '<div class="smd-nav-lbl">Faster iPhone engine (Labs)</div>' +
           '<div class="smd-nav-sub">' + (on
             ? "On. Models with a faster engine download it below. The standard engine stays as the fallback."
-            : "Try a faster engine built for iPhone with MAiK Prime. Experimental, off by default.") + '</div>' +
+            : (names ? "Try a faster engine built for iPhone with " + esc(names) + ". " : "") + "Experimental, off by default.") + '</div>' +
         '</div>' +
         '<button class="smd-nav-sw' + (on ? " on" : "") + '" data-me-mlx="toggle" role="switch" aria-checked="' + on + '"' +
           ' aria-label="Faster iPhone engine"><span></span></button>' +
@@ -966,9 +1081,17 @@
     if (!on) return head + '</div>';
     if (!M.hasMlx(id)) {
       return head + '<div style="font:500 12px/1.5 var(--sans,system-ui);color:var(--slate,#2d4356);margin-top:3px">' +
-        'Not available for the selected model. Select MAiK Prime to try it.</div></div>';
+        'Not available for the selected model.' + (names ? ' Select ' + esc(names) + ' to try it.' : '') + '</div></div>';
     }
     var main = M.mlxMainIdOf(id), st = M.state(main) || {}, ready = M.mlxInstalledCached(id);
+    // Measured slower than the standard engine on iPhone (pack.mlxSlower): never offer the download; a
+    // phone that already has the files gets the space back with one tap.
+    if (M.PACKS[id] && M.PACKS[id].mlxSlower) {
+      return head + '<div style="font:500 12px/1.5 var(--sans,system-ui);color:var(--slate,#2d4356);margin-top:3px">' +
+        'Not used for this model: on iPhone the standard engine measured faster.' + (st.frac > 0 || ready ? ' You can remove the ' + esc(M.fmtGB(M.mlxBytes(id))) + ' download.' : '') + '</div>' +
+        ((st.frac > 0 || ready) ? '<div style="display:flex;gap:8px;margin-top:8px"><button type="button" class="smd-nav-btn" data-me-mlx="remove" data-me-id="' + esc(id) + '" style="margin:0;flex:1">Remove faster engine</button></div>' : '') +
+        '</div>';
+    }
     var size = M.fmtGB(M.mlxBytes(id));
     var busy = !!(st.downloading || st.queued || (M.mlxBusy && M.mlxBusy(id)));
     var status = ready ? "Ready. Answers on this phone use the faster engine. If it cannot start, the standard engine answers."
@@ -1001,7 +1124,7 @@
   function cloudBlockHTML() {
     var on = lget("smd_ai_cloud_block") === "1";
     var n = 0; try { n = window.__SMD_CLOUD_ATTEMPTS || 0; } catch (e) {}
-    return '<div style="padding:10px 14px 12px">' +
+    return '<div class="me-cloudblock" style="padding:10px 14px 12px">' +
       '<div style="font:700 13px/1.3 var(--sans,system-ui)">Test: block cloud AI on this phone</div>' +
       '<div style="font:500 12px/1.5 var(--sans,system-ui);color:var(--slate,#2d4356);margin-top:3px">' +
         (on ? 'ON. Every cloud AI request from this phone is stopped and counted. Attempts stopped this session: <b>' + n + '</b>. With the on-device engine selected this number should stay at 0.'
@@ -1067,12 +1190,12 @@
       PhD: { code: "PhD", blurb: "Broad knowledge, not a doctor. Answer everything you want." }
     };
     function rung(code, who) {
-      return '<div style="border:1px solid var(--line,#e2e8f0);border-radius:12px;background:var(--panel,#fff);padding:9px 10px">' +
+      return '<div class="me-rung" style="border:1px solid var(--line,#e2e8f0);border-radius:12px;background:var(--panel,#fff);padding:9px 10px">' +
         gradePill(code) + '<span style="display:block;font:700 12.5px/1.3 var(--sans,system-ui);margin-top:6px">' + esc(who) + '</span>' +
         '<span style="display:block;font:500 11.5px/1.35 var(--sans,system-ui);color:var(--slate-soft,#5a7184);margin-top:2px">' + esc(G[code].blurb) + '</span></div>';
     }
-    return '<div style="font:500 12px/1.45 var(--sans,system-ui);color:var(--slate-soft,#5a7184);margin:0 0 8px 2px">Every model here is a MaiK. The grade says how it was trained: MBBS, MD and DM are doctors, PhD is a scholar.</div>' +
-      '<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;margin-bottom:10px">' +
+    return '<div class="me-intro" style="font:500 12px/1.45 var(--sans,system-ui);color:var(--slate-soft,#5a7184);margin:0 0 8px 2px">Every model here is a MaiK. The grade says how it was trained: MBBS, MD and DM are doctors, PhD is a scholar.</div>' +
+      '<div class="me-ladder" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;margin-bottom:10px">' +
       rung("MBBS", "MAiK Lite") + rung("MD", "Medical specialists") + rung("DM", "MaiK Cloud") + rung("PhD", "General models") + '</div>';
   }
 
@@ -1275,19 +1398,120 @@
    */
   function ragLinkHTML() {
     var on = ragLinked();
-    return '<div style="border-top:1px solid var(--line,#e2e8f0);padding:2px 14px">' +
+    return '<div class="me-kb" style="border-top:1px solid var(--line,#e2e8f0);padding:2px 14px">' +
         '<div class="smd-nav-row">' +
           '<div class="smd-nav-rl">' +
             '<div class="smd-nav-lbl">Check answers against the Knowledge Base</div>' +
             '<div class="smd-nav-sub">' + (on
               ? "The model reads the StewardMD Knowledge Base before answering and every claim is checked against it. Slower, and the safer default."
-              : "Off: faster, but the model answers from its own training and shows no sources.") +
+              : "Off: faster, but the model answers from its own training and shows no references.") +
               " MaiK Cloud and " + (edgeOn() ? "MaiK Edge" : "Knowledge Base only") + " are always checked." +
             '</div>' +
           '</div>' +
           '<button class="smd-nav-sw' + (on ? " on" : "") + '" data-me-rag="1" role="switch" aria-checked="' + on + '"' +
             ' aria-label="Check answers against the Knowledge Base"><span></span></button>' +
         '</div>' +
+      '</div>';
+  }
+
+  /**
+   * Two more switches for the offline book, the same .smd-nav-row / .smd-nav-sw control as the
+   * Knowledge Base switch above (owner 2026-11-21: "give on button just like knowledge base has").
+   * 1. Cancer notes: the bigger book (13,209 oncology notes). 2. Meaning search: needs switch 1 and
+   * the On-phone search pack, so it is disabled, with the reason, until both are there.
+   * Both are read when the app starts, so each sub-label says the change applies after a restart.
+   */
+  function kbSourcesOn() { try { var S = window.SMD_MAIK_KB_SOURCES; return !!(S && S.sourcesOn && S.sourcesOn()); } catch (e) { return false; } }
+  function kbSourcesHTML() {
+    var S = window.SMD_MAIK_KB_SOURCES, KB = window.SMD_MAIK_KB_STORE;
+    if (!S) return "";
+    var pack = searchPackReady();
+    var rows = S.SOURCES.map(function (src) {
+      var st = src.isPack ? { installed: pack, downloading: false, frac: pack ? 1 : 0, err: null }
+        : (KB && KB.sourceState ? KB.sourceState(src.id) : { installed: false });
+      var rs = S.rowState(src, st);
+      var ticked = S.isTicked(src.id);
+      var btn = rs.status === "installed" && !src.isPack ? '<button class="smd-nav-btn" data-me-srcremove="' + src.id + '" style="margin:0;min-height:44px;flex:0 0 auto">Remove</button>'
+        : rs.status === "downloading" ? '<button class="smd-nav-btn" data-me-srccancel="' + src.id + '" style="margin:0;min-height:44px;flex:0 0 auto">Cancel</button>'
+        : rs.status === "error" ? '<button class="smd-nav-btn" data-me-srcretry="' + src.id + '" style="margin:0;min-height:44px;flex:0 0 auto">Retry</button>'
+        : !src.isPack ? '<button class="smd-nav-btn" data-me-srcdl="' + src.id + '" style="margin:0;min-height:44px;flex:0 0 auto">Download</button>' : "";
+      var meaningNote = src.id === "meaning" ? (S.meaningOn({ meaning: pack, standard: true, cancer: true, guidelines: !!(KB && KB.sourceState && KB.sourceState("guidelines").installed) }) ? " Meaning search is on." : " Meaning search needs this pack and Guidelines and textbooks on this phone.") : "";
+      return '<div class="smd-nav-row">' +
+        '<label style="display:flex;align-items:center;min-height:44px;min-width:44px"><input type="checkbox" data-me-src="' + src.id + '"' + (ticked ? " checked" : "") + ' aria-label="' + src.label + '"></label>' +
+        '<div class="smd-nav-rl"><div class="smd-nav-lbl">' + src.label + '</div>' +
+        '<div class="smd-nav-sub">' + src.sub + " " + rs.text + meaningNote + '</div></div>' + btn + '</div>';
+    }).join("");
+    return '<div class="me-kb" style="border-top:1px solid var(--line,#e2e8f0);padding:2px 14px" role="group" aria-label="Knowledge Base references">' +
+      '<div class="smd-nav-sub" style="padding:12px 2px 4px;font-weight:600">Knowledge Base references. Tick each one you want. MaiK searches every ticked reference on this phone.</div>' + rows + '</div>';
+  }
+  function bookExtrasHTML() {
+    if (kbSourcesOn()) return kbSourcesHTML();
+    var onc = oncoBookOn(), pack = searchPackReady(), vec = bookVecOn(), canVec = onc && pack;
+    function row(key, on, label, sub, disabled) {
+      return '<div class="smd-nav-row">' +
+          '<div class="smd-nav-rl">' +
+            '<div class="smd-nav-lbl">' + label + '</div>' +
+            '<div class="smd-nav-sub">' + sub + '</div>' +
+          '</div>' +
+          '<button class="smd-nav-sw' + (on ? " on" : "") + '" data-me-book="' + key + '" role="switch" aria-checked="' + on + '"' +
+            (disabled ? ' disabled aria-disabled="true" style="opacity:.45"' : "") +
+            ' aria-label="' + label + '"><span></span></button>' +
+        '</div>';
+    }
+    var vecSub = !onc ? "Turn on cancer knowledge first."
+      : !pack ? "Needs the On-phone search pack (210 MB) from the model list above."
+      : vec ? "When MaiK cannot tell which disease you mean, it also finds passages that mean the same thing. One 43 MB download. Applies after you restart the app."
+      : "Off: MaiK finds passages by their words only. On: one 43 MB download, applies after you restart the app.";
+    /* Download lines (owner 2026-11-22: "give buttons for both cancer book and search data downloads").
+     * The book store and the vector module read their switch when the app starts, so until a restart
+     * the line says so instead of offering a download of the wrong file. */
+    function dlLine(kind, label, mb, have, st, needRestart) {
+      var txt = needRestart ? "Restart the app to finish turning this on."
+        : have ? label + " downloaded (" + mb + " MB)."
+        : st && st.downloading ? "Downloading " + label.toLowerCase() + ", " + Math.round((st.frac || 0) * 100) + "%"
+        : st && st.err ? "Download stopped. Tap Download to try again."
+        : label + " is not on this phone, " + mb + " MB.";
+      var btn = (!needRestart && !have && !(st && st.downloading))
+        ? '<button class="smd-nav-btn" data-me-bookdl="' + kind + '" style="margin:0;min-height:44px;flex:0 0 auto">Download</button>' : "";
+      return '<div class="me-bookdl" style="display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:0 16px">' +
+          '<span data-me-bookst="' + kind + '" aria-live="polite" style="flex:1;min-width:0;font:500 12px/1.45 var(--sans,system-ui);color:var(--slate-soft,#5a7184)">' + txt + '</span>' +
+          btn + '</div>';
+    }
+    var KB = window.SMD_MAIK_KB_STORE, BV = window.SMD_MAIK_BOOK_VEC, guide = guideBookOn();
+    var guideActive = !!(KB && KB.GUIDE);
+    var guideLines = !guide ? "" : (KB && KB.GUIDE_NEEDS_UPDATE) ? '<div class="me-bookdl" style="margin:0 0 12px;padding:0 16px;font:500 12px/1.45 var(--sans,system-ui);color:#991b1b">Guidelines and textbooks need the latest app version from TestFlight. Until then MaiK reads the standard + cancer knowledge base.</div>' : dlLine("book", "Guideline knowledge base", guideMB(),
+        !!(KB && KB.installedCached && KB.installedCached()), KB && KB.state ? KB.state() : null, !guideActive) +
+      (!pack ? '<div class="me-bookdl" style="margin:0 0 12px;padding:0 16px;font:500 12px/1.45 var(--sans,system-ui);color:var(--slate-soft,#5a7184)">Meaning search needs the On-phone search pack (210 MB) from the model list above.</div>'
+        : (KB && KB.NATIVE) ? ""   // iPhone: the vectors are part of the guideline book download (Rust reads them from disk)
+        : dlLine("vec", "Guideline search data", GUIDE_VEC_MB, !!(BV && BV.downloaded && BV.downloaded()), BV && BV.state ? BV.state() : null, !guideActive));
+    var bookLine = (guide || !onc) ? "" : dlLine("book", "Cancer knowledge base", 45,
+      !!(KB && KB.installedCached && KB.installedCached()), KB && KB.state ? KB.state() : null,
+      !(KB && KB.NAME === "maik-lite-kb-onco1.jsonl"));
+    var vecLine = !(vec && canVec) ? "" : dlLine("vec", "Search data", 43,
+      !!(BV && BV.downloaded && BV.downloaded()), BV && BV.state ? BV.state() : null,
+      !(KB && KB.NAME === "maik-lite-kb-onco1.jsonl"));
+    /* One choice, three levels (owner 2026-11-30: "arrange them correctly, remove nothing"). Each level includes the one above
+     * it; only the chosen book is downloaded. The old keys stay the source of truth, so every existing setting carries over. */
+    var level = guide ? "guide" : onc ? "onco" : "std";
+    function choice(val, label, sub) {
+      var on = level === val;
+      return '<div class="smd-nav-row">' +
+          '<div class="smd-nav-rl"><div class="smd-nav-lbl">' + label + '</div><div class="smd-nav-sub">' + sub + '</div></div>' +
+          // role="switch", not "radio": settings-ui.css restyles every [role=radio] as a transparent row, which stripped the
+          // track and the green (owner 2026-11-30 screenshot). Turning one on turns the others off.
+          '<button class="smd-nav-sw' + (on ? " on" : "") + '" data-me-booklevel="' + val + '" role="switch" aria-checked="' + on + '" aria-label="' + label + '"><span></span></button>' +
+        '</div>';
+    }
+    return '<div class="me-kb" style="border-top:1px solid var(--line,#e2e8f0);padding:2px 14px" role="group" aria-label="Knowledge base on this phone">' +
+        '<div class="smd-nav-sub" style="padding:12px 2px 4px;font-weight:600">Knowledge base on this phone (MaiK reads it before answering)</div>' +
+        (ragLinked() ? "" : '<div class="smd-nav-sub" style="padding:0 2px 6px;color:#991b1b;font-weight:600">Off: MaiK is not reading the knowledge base. Turn on "Check answers against the Knowledge Base" above, or pick one below.</div>') +
+        choice("std", "Standard Knowledge Base", "The default. Searched by words. No extra download.") +
+        choice("onco", "Standard + cancer notes", "Adds 13,209 cancer notes. One 45 MB download, applies after you restart the app.") +
+        (level === "onco" ? bookLine + row(KEY_BOOK_VEC, vec && canVec, "Search by meaning", vecSub, !canVec) + vecLine : "") +
+        choice("guide", "Standard + cancer notes + guidelines and textbooks",
+          "Adds Indian and international guidelines plus CMDT, DeVita, Nelson and API, searched by words and by meaning. About " +
+          guideMB() + " MB" + ((KB && KB.NATIVE) ? " including its search data" : " plus " + GUIDE_VEC_MB + " MB search data") + ". Chosen automatically with MAiK Clinical and Clinical Kompact V1. Applies after you restart the app.") +
+        (level === "guide" ? guideLines : "") +
       '</div>';
   }
 
@@ -1330,7 +1554,7 @@
     var M = window.SMD_MAIK_MODELS;
     var t = (M && M.DEVICE_WARNING) || "";
     if (!t) return "";
-    return '<div role="note" style="display:flex;gap:8px;align-items:flex-start;border:1px solid var(--yellow-line,#f0d49b);' +
+    return '<div role="note" class="me-warn" style="display:flex;gap:8px;align-items:flex-start;border:1px solid var(--yellow-line,#f0d49b);' +
       'background:var(--yellow-bg,#fdf2de);color:var(--yellow,#92620a);border-radius:12px;padding:10px 12px;margin:0 0 8px">' +
       '<span aria-hidden="true" style="flex:0 0 auto;font:800 13px/1.4 var(--sans,system-ui)">!</span>' +
       '<span style="font:600 12.5px/1.5 var(--sans,system-ui)">' + esc(t) + '</span>' +
@@ -1384,6 +1608,38 @@
     });
   }
 
+  /* "Preparing the offline knowledge base" on the answering pack's card while the background warm-up builds the index (owner 2026-11-30:
+   * an orb loading animation until it is ready, then ask). Uses the same Thinking Orbs as MaiK's buffering state. */
+  function bookPrepHTML(on) {
+    var KB = window.SMD_MAIK_KB_STORE;
+    if (!on || !KB || !KB.loading) return "";
+    var line = 'font:500 12px/1.45 var(--sans,system-ui);color:var(--slate-soft,#5a7184)';
+    var crash = KB.GUIDE_CRASHED ? '<div data-me-bookprep style="display:flex;align-items:center;gap:12px;margin-top:10px">' +
+      '<span style="' + line + ';flex:1;color:#991b1b">The guidelines and textbooks knowledge base needed more memory than this phone had free, and the app restarted. MaiK is using the standard + cancer knowledge base for now.</span>' +
+      '<button class="smd-nav-btn" data-me-guideretry style="margin:0;min-height:44px;flex:0 0 auto">Try again</button></div>' : "";
+    if (KB.ready && KB.ready()) return crash || '<div data-me-bookprep style="' + line + ';margin-top:8px">Offline knowledge base ready. Ask MaiK anything.</div>';
+    if (crash && !KB.loading()) return crash;
+    var err = KB.lastError && KB.lastError();
+    if (!KB.loading() && err) return '<div data-me-bookprep style="display:flex;align-items:center;gap:12px;margin-top:10px">' +
+      '<span style="' + line + ';flex:1;color:#991b1b">The offline knowledge base did not load (' + esc(err) + '). MaiK is answering from its own knowledge.</span>' +
+      '<button class="smd-nav-btn" data-me-bookretry style="margin:0;min-height:44px;flex:0 0 auto">Retry</button></div>';
+    if (!KB.loading()) return _warmTried ? "" : '<div data-me-bookprep data-me-bookwarm style="' + line + ';margin-top:8px">Checking the offline knowledge base...</div>';
+    var orb = (window.ThinkingOrbs && window.ThinkingOrbs.getOrbClusterHTML) ? window.ThinkingOrbs.getOrbClusterHTML("Preparing the offline knowledge base", "") : "";
+    return '<div data-me-bookprep role="status" aria-live="polite" style="display:flex;align-items:center;gap:10px;margin-top:10px">' + orb +
+      '<span style="' + line + '">Preparing the offline knowledge base, about 20 seconds. You can ask once it is ready.</span></div>';
+  }
+  var _warmTried = false;
+  function warmSoon(root) {
+    var L = window.SMD_MAIK_LOCAL;
+    if (!L || !L.warmBook) return;
+    _warmTried = true;
+    var redraw = function () { var s2 = document.querySelector(".me-seg"); if (s2) rerender(s2.querySelector("[data-me-opt]") || s2, document); };
+    var p = L.warmBook();
+    redraw();                                   // shows the orb at once if a build started
+    if (p && p.then) p.then(redraw, redraw);    // and ready / failed when it ends (one redraw: no loop)
+  }
+
+
   function rerender(anchor, root) {
     var host = anchor && anchor.closest ? anchor.closest(".me-seg") : null;
     // A detached section was already replaced by the live patcher's own rerender (a delete emits
@@ -1396,6 +1652,19 @@
 
   function wireSettings(container) {
     var root = container || document;
+    // A card that still says "Checking the offline book" starts the warm-up itself; Retry re-runs it after a failure.
+    var KBs = window.SMD_MAIK_KB_STORE;
+    if (root.querySelector && (root.querySelector("[data-me-bookwarm]") || (root.querySelector("[data-me-bookprep]") && KBs && KBs.loading && KBs.loading() && !_warmTried)))
+      setTimeout(function () { warmSoon(root); }, 0);   // also attaches to a startup build already in flight
+    root.querySelectorAll("[data-me-guideretry]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var K = window.SMD_MAIK_KB_STORE; if (K && K.retryGuide) K.retryGuide();
+        toast("The guidelines and textbooks knowledge base will load again after you restart the app.");
+      });
+    });
+    root.querySelectorAll("[data-me-bookretry]").forEach(function (b) {
+      b.addEventListener("click", function () { warmSoon(root); });
+    });
     root.querySelectorAll("[data-me-opt]").forEach(function (b) {
       b.addEventListener("click", function () {
         var want = b.getAttribute("data-me-opt");
@@ -1403,25 +1672,7 @@
         if (want === "local" && !packInstalled()) { setPref(want); rerender(b, root); return startDownload(b, root); }
         setPref(want);
         rerender(b, root);
-      });
-    });
-    root.querySelectorAll("[data-me-edge]").forEach(function (b) {
-      b.addEventListener("click", function () {
-        var E = window.SMD_EDGE;
-        if (E && E.setEngineChoice) E.setEngineChoice(b.getAttribute("data-me-edge"));
-        rerender(b, root);
-      });
-    });
-    root.querySelectorAll("[data-me-edgedl]").forEach(function (b) {
-      b.addEventListener("click", function () {
-        var M = window.SMD_MAIK_MODELS, id = M && M.EDGE_FG_ID;
-        if (!id) return;
-        if (b.getAttribute("data-me-edgedl") === "pause") { if (M.cancel) M.cancel(id); return; }
-        var p = M.ensure(id, null);
-        rerender(b, root);             // flip to Pause at once
-        p.then(function () { toast("FunctionGemma is on this phone."); }, function (e) {
-          if (String((e && e.message) || e) !== "cancelled") toast("Download stopped. Tap Download to resume.");
-        });
+        if (want === "local") warmSoon(root);
       });
     });
     root.querySelectorAll("[data-me-pack]").forEach(function (b) {
@@ -1429,10 +1680,73 @@
         var M = window.SMD_MAIK_MODELS;
         if (M && M.setActivePack) M.setActivePack(b.getAttribute("data-me-pack"));
         rerender(b, root);
+        warmSoon(root);
       });
     });
     // Knowledge Base link. rerender() redraws the row so the label flips Connected/Disconnected and
     // the sub-label swaps with it; setRagLinked() already re-syncs the sheet header disclaimer.
+    // Offline book extras: flip the key, redraw the card (the meaning-search row's state depends on
+    // the cancer-notes row). Turning cancer knowledge off also turns meaning search off: its
+    // vectors belong to that book.
+    // Download buttons for the cancer book and its search data. Progress patches the status text in
+    // place (no full redraw per percent); the card is redrawn once when the download ends.
+    root.querySelectorAll("[data-me-bookdl]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var kind = b.getAttribute("data-me-bookdl"), KB = window.SMD_MAIK_KB_STORE, BV = window.SMD_MAIK_BOOK_VEC;
+        var src = kind === "book" ? KB : BV;
+        if (!src) return;
+        var label = kind === "book" ? (KB && KB.GUIDE ? "guideline knowledge base" : "cancer knowledge base") : "search data";
+        var stop = src.subscribe ? src.subscribe(function (st) {
+          var el = document.querySelector('[data-me-bookst="' + kind + '"]');
+          if (el && st && st.downloading) el.textContent = "Downloading " + label + ", " + Math.round((st.frac || 0) * 100) + "%";
+        }) : null;
+        b.disabled = true;
+        var run = kind === "book" ? KB.ensure() : BV.load();
+        Promise.resolve(run).then(function () {
+          toast(kind === "book" ? "The cancer knowledge base is on this phone." : "Search data is on this phone.");
+        }, function () {
+          toast("Download stopped. Tap Download to try again.");
+        }).then(function () { if (stop) stop(); rerender(b, root); });
+      });
+    });
+    root.querySelectorAll("[data-me-booklevel]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var v = b.getAttribute("data-me-booklevel");
+        setGuideBook(v === "guide");
+        if (!ragLinked()) setRagLinked(true);   // picking a book means MaiK should read it (owner 2026-11-30)
+        if (v === "std") { setOncoBook(false); setBookVec(false); } else if (v === "onco") setOncoBook(true);
+        rerender(b, root);
+      });
+    });
+    root.querySelectorAll("[data-me-src]").forEach(function (el) {
+      el.addEventListener("change", function () { var S = window.SMD_MAIK_KB_SOURCES; if (S) S.setTicked(el.getAttribute("data-me-src"), !!el.checked); rerender(el, root); });
+    });
+    root.querySelectorAll("[data-me-srcdl],[data-me-srcretry]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var id = b.getAttribute("data-me-srcdl") || b.getAttribute("data-me-srcretry"), KB = window.SMD_MAIK_KB_STORE;
+        if (!KB || !KB.ensureSource) return;
+        b.disabled = true;
+        Promise.resolve(KB.ensureSource(id)).then(function () { toast("Knowledge Base reference is on this phone."); }, function () { toast("Download failed. Tap Retry to try again."); }).then(function () { rerender(b, root); });
+      });
+    });
+    root.querySelectorAll("[data-me-srccancel]").forEach(function (b) {
+      b.addEventListener("click", function () { var KB = window.SMD_MAIK_KB_STORE; if (KB && KB.cancelSource) KB.cancelSource(b.getAttribute("data-me-srccancel")); rerender(b, root); });
+    });
+    root.querySelectorAll("[data-me-srcremove]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var KB = window.SMD_MAIK_KB_STORE; if (!KB || !KB.removeSource) return;
+        Promise.resolve(KB.removeSource(b.getAttribute("data-me-srcremove"))).then(function () { rerender(b, root); });
+      });
+    });
+    root.querySelectorAll("[data-me-book]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (b.disabled) return;
+        var k = b.getAttribute("data-me-book");
+        if (k === KEY_KB_ONCO) { if (!setOncoBook(!oncoBookOn())) setBookVec(false); }
+        else if (k === KEY_BOOK_VEC) setBookVec(!bookVecOn());
+        rerender(b, root);
+      });
+    });
     root.querySelectorAll("[data-me-rag]").forEach(function (b) {
       b.addEventListener("click", function () {
         setRagLinked(!ragLinked());
@@ -1607,6 +1921,9 @@
       if (st && st.downloading) return base + " (" + (st.frac * 100).toFixed(0) + "%)";
       return base + " (not ready)";
     }
+    if (getPref() === "local" && localReady() && neopulseOn()) {
+      return base + " \u00b7 " + NEOPULSE_LABEL;
+    }
     return base;
   }
 
@@ -1626,15 +1943,26 @@
   }
 
   /** Header disclaimer text for the engine that will actually answer. */
-  function discLabel() {
+  function discLabel(override) {
     var e = effective();
     // On-device splits by the RAG link. The "no sources" wording was written when on-device was
     // ungrounded by design; saying it while the pack IS reading the book understates the answer just
     // as badly as claiming sources it never read would overstate it.
     if (e === "local") {
+      if (neopulseOn()) {
+        var st = (arguments.length > 0) ? override : _npFooter;
+        if (st === "web") return "On-device \u00b7 " + NEOPULSE_LABEL + " (web-sourced), verify independently";
+        if (st === "none") return "On-device \u00b7 " + NEOPULSE_LABEL + " found no web reference";
+        if (st === "local") {
+          return ragLinked()
+            ? "On-device \u00b7 StewardMD knowledge base, verify independently"
+            : "On-device \u00b7 AI-generated, no references, verify independently";
+        }
+        return "On-device \u00b7 " + NEOPULSE_LABEL + ", verify independently";
+      }
       return ragLinked()
         ? "On-device \u00b7 StewardMD knowledge base, verify independently"
-        : "On-device \u00b7 AI-generated, no sources, verify independently";
+        : "On-device \u00b7 AI-generated, no references, verify independently";
     }
     // Pref is on-device but the pack cannot answer yet, so KB only is standing in. Say so: the KB
     // switch reads "disconnected" while this footer names the knowledge base, and without the
@@ -1648,12 +1976,13 @@
    *  same terms as the footer (discLabel): only a grounded engine is promised citations. */
   function knowSub() {
     var e = effective();
-    if (e === "local") return ragLinked() ? "Answers from the StewardMD knowledge base" : "Quick answers on this phone, not cited";
+    if (e === "local") return neopulseOn() ? "Searches trusted medical sites, written on this phone" : (ragLinked() ? "Answers from the StewardMD knowledge base" : "Quick answers on this phone, not cited");
     if (e === "rag") return "Answers from the StewardMD knowledge base";
     return "Cited, page-level answers";
   }
 
-  function syncDisc() {
+  function syncDisc(npState) {
+    if (arguments.length > 0) _npFooter = npState || null;
     try {
       var el = document.querySelector("#maikSheet .maik-disc span");
       if (el) el.textContent = discLabel();
@@ -1666,6 +1995,7 @@
       var el = document.getElementById("maikModelChipLbl");
       if (el) el.textContent = chipLabel();
     } catch (e) {}
+    try { if (typeof window !== "undefined" && window.dispatchEvent && typeof CustomEvent === "function") window.dispatchEvent(new CustomEvent("smd:maik-engine", { detail: { engine: effective() } })); } catch (e) {}
   }
 
   /** Apply an option row id ("cloud" | "rag" | "local:<packId>"). */
@@ -1841,27 +2171,62 @@
      * hidden: disappearing controls teach a clinician that the app is inconsistent, a stated "always
      * on" teaches them the rule.
      */
+    if (typeof document !== "undefined" && document.head && !document.getElementById("maik-picker-css")) {
+      var st = document.createElement("style");
+      st.id = "maik-picker-css";
+      st.textContent =
+        "#maikModelPicker button[role=\"switch\"]:focus-visible," +
+        "#maikModelPicker [data-mk-close]:focus-visible," +
+        "#maikModelPicker [data-mk-pick]:focus-visible{outline:2px solid var(--mk-teal,#0e6e63);outline-offset:2px}" +
+        "#maikModelPicker button[role=\"switch\"],#maikModelPicker [data-mk-close],#maikModelPicker [data-mk-pick]{touch-action:manipulation;-webkit-tap-highlight-color:transparent}" +
+        "@media (prefers-reduced-motion:reduce){#maikModelPicker *{transition:none!important;animation:none!important}}";
+      document.head.appendChild(st);
+    }
+
+    function neoPulseRowHTML() {
+      var localSel = String(cur || "").indexOf("local:") === 0;
+      var on = localSel ? neopulseOn() : false;
+      var sub = localSel ? NEOPULSE_SUB : "Local models only";
+      return '<div style="display:flex;align-items:center;gap:12px;padding:10px 16px">' +
+          '<span style="flex:1;min-width:0">' +
+            '<span style="display:block;font:600 14px/1.25 var(--sans,system-ui);color:var(--mk-ink,#14202b)">' + esc(NEOPULSE_LABEL) + '</span>' +
+            '<span data-mk-npsub style="display:block;font:500 12px/1.4 var(--sans,system-ui);color:var(--mk-mut,#5a7184);margin-top:3px">' + esc(sub) + '</span>' +
+          '</span>' +
+          pickerSwitchHTML('data-mk-np="1"', on, !localSel, "Enable " + NEOPULSE_LABEL + " live web answers for local models") +
+        '</div>' +
+        '<div style="height:1px;background:var(--mk-bd,#e2e8f0)"></div>';
+    }
+
     function kbRowHTML() {
       var localSel = String(cur || "").indexOf("local:") === 0;
-      var on = localSel ? ragLinked() : true;
+      var npPaused = localSel && neopulseOn();
+      var kbDisabled = !localSel || npPaused;
+      var on = npPaused ? false : (localSel ? ragLinked() : true);
       var sub = !localSel
         ? "Always on for this engine - it answers from the Knowledge Base."
-        : on ? "Reads the StewardMD Knowledge Base, then checks every claim against it."
-             : "Off - the model answers from its own training. Faster, nothing checked, no sources.";
+        : npPaused
+          ? "Paused while " + NEOPULSE_LABEL + " is on."
+          : on ? "Reads the StewardMD Knowledge Base, then checks every claim against it."
+               : "Off - the model answers from its own training. Faster, nothing checked, no references.";
       return '<div style="height:1px;background:var(--mk-bd,#e2e8f0);margin:6px 0 0"></div>' +
         '<div style="display:flex;align-items:center;gap:12px;padding:13px 16px 4px">' +
           '<span style="flex:1;min-width:0">' +
             '<span style="display:block;font:600 14px/1.25 var(--sans,system-ui);color:var(--mk-ink,#14202b)">Knowledge Base</span>' +
             '<span data-mk-kbsub style="display:block;font:500 12px/1.4 var(--sans,system-ui);color:var(--mk-mut,#5a7184);margin-top:3px">' + esc(sub) + '</span>' +
           '</span>' +
-          '<button type="button" data-mk-kb="1" role="switch" aria-checked="' + on + '"' +
-            (localSel ? "" : ' disabled aria-disabled="true"') +
-            ' aria-label="Connect the Knowledge Base to the on-device model"' +
-            ' style="flex:0 0 auto;position:relative;width:40px;height:23px;border:none;border-radius:999px;cursor:' + (localSel ? "pointer" : "default") + ';' +
-            'background:' + (on ? "var(--mk-teal,#0e6e63)" : "var(--mk-bd,#d7dee3)") + ';opacity:' + (localSel ? "1" : ".55") + ';transition:background .15s">' +
-            '<span style="position:absolute;top:3px;left:' + (on ? "20px" : "3px") + ';width:17px;height:17px;border-radius:50%;background:#fff;transition:left .15s"></span>' +
-          '</button>' +
+          pickerSwitchHTML('data-mk-kb="1"', on, kbDisabled, "Connect the Knowledge Base to the on-device model") +
         '</div>';
+    }
+
+    function pickerSwitchHTML(dataAttr, on, disabled, ariaLabel) {
+      return '<button type="button" ' + dataAttr + ' role="switch" aria-checked="' + (on ? "true" : "false") + '"' +
+        (disabled ? ' disabled aria-disabled="true"' : '') +
+        ' aria-label="' + esc(ariaLabel) + '"' +
+        ' style="flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;padding:0;border:none;background:transparent;cursor:' + (disabled ? "default" : "pointer") + ';opacity:' + (disabled ? ".55" : "1") + '">' +
+          '<span aria-hidden="true" style="position:relative;display:block;width:40px;height:23px;border-radius:999px;background:' + (on ? "var(--mk-teal,#0e6e63)" : "var(--mk-bd,#d7dee3)") + ';transition:background .15s">' +
+            '<span style="position:absolute;top:3px;left:' + (on ? "20px" : "3px") + ';width:17px;height:17px;border-radius:50%;background:#fff;transition:left .15s"></span>' +
+          '</span>' +
+        '</button>';
     }
 
     // Owner screenshot 2026-09-21: twelve rows overflowed the screen with no scroll and no way back.
@@ -1873,6 +2238,7 @@
         '<span style="flex:1;font:700 17px/1.2 var(--sans,system-ui);color:var(--mk-ink,#14202b)">Answer with</span>' +
         '<button type="button" data-mk-close="1" aria-label="Close" style="width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--mk-mut,#5a7184);font:400 22px/1 var(--sans,system-ui);cursor:pointer;-webkit-tap-highlight-color:transparent">\u00d7</button>' +
       '</div>' +
+      '<div id="maikNeoPulseRow" style="flex:0 0 auto">' + neoPulseRowHTML() + '</div>' +
       '<div id="maikModelRows" role="listbox" style="flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain">' + rowsHTML() + '</div>' +
       '<div id="maikKbRow" style="flex:0 0 auto">' + kbRowHTML() + '</div>' +
       '</div>';
@@ -1893,19 +2259,20 @@
       }
     } catch (e) {}
 
-    function repaintKb() {
-      var host = ov.querySelector("#maikKbRow");
-      if (host) host.innerHTML = kbRowHTML();
+    function repaintToggles() {
+      var npHost = ov.querySelector("#maikNeoPulseRow");
+      if (npHost) npHost.innerHTML = neoPulseRowHTML();
+      var kbHost = ov.querySelector("#maikKbRow");
+      if (kbHost) kbHost.innerHTML = kbRowHTML();
     }
 
     ov.addEventListener("click", function (e) {
-      // Knowledge Base switch. Does NOT close the sheet: the clinician is comparing engines, and
-      // the sub-label under the switch is the feedback that the flip registered.
-      var kb = e.target && e.target.closest ? e.target.closest("[data-mk-kb]") : null;
-      if (kb) {
-        if (kb.disabled) return;                 // cloud / KB-only are always grounded
-        setRagLinked(!ragLinked());
-        repaintKb();
+      var swBtn = e.target && e.target.closest ? e.target.closest("[data-mk-np],[data-mk-kb]") : null;
+      if (swBtn) {
+        if (swBtn.disabled) return;              // cloud / KB-only / NeoPulse-paused
+        if (swBtn.hasAttribute("data-mk-np")) setNeopulse(!neopulseOn());
+        else setRagLinked(!ragLinked());
+        repaintToggles();
         try { if (window.SMD_HAPTICS && SMD_HAPTICS.selection) SMD_HAPTICS.selection(); } catch (e2) {}
         return;
       }
@@ -1925,7 +2292,7 @@
         cur = currentOptionId();
         var rows = ov.querySelector("#maikModelRows");
         if (rows) rows.innerHTML = rowsHTML();
-        repaintKb();   // the selection just became on-device: the switch stops being locked-on
+        repaintToggles();
         return;   // keep the sheet open so the clinician sees the download start
       }
       closePicker();
@@ -1954,6 +2321,9 @@
     discLabel: discLabel, syncDisc: syncDisc, knowSub: knowSub,
     // RAG link: maik-local.js reads ragLinked() in ragEligible() to decide whether to retrieve.
     KEY_RAG_LINK: KEY_RAG_LINK, ragLinked: ragLinked, setRagLinked: setRagLinked, ragLinkHTML: ragLinkHTML,
+    KEY_NEOPULSE: KEY_NEOPULSE, NEOPULSE_LABEL: NEOPULSE_LABEL, neopulseOn: neopulseOn, setNeopulse: setNeopulse, isNeoPulseMedical: isNeoPulseMedical,
+    KEY_KB_ONCO: KEY_KB_ONCO, KEY_BOOK_VEC: KEY_BOOK_VEC, oncoBookOn: oncoBookOn, setOncoBook: setOncoBook,
+    bookVecOn: bookVecOn, setBookVec: setBookVec, bookExtrasHTML: bookExtrasHTML, kbSourcesHTML: kbSourcesHTML, kbSourcesOn: kbSourcesOn,
     warmIfLocal: warmIfLocal,
     // Scheme package lookup and the disease-word spelling fix, shared with the Edge cards in home.js.
     schemeLookup: schemeLookup, schemePrice: schemePrice, fixTerm: fixTerm,

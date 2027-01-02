@@ -1,6 +1,7 @@
 {
   "id": "alexander_disease",
   "name": "Alexander disease",
+  "hyTerms": ["gain-of-function mutations in GFAP","intermediate filament protein","Rosenthal fibres","leukodystrophy","macrocephaly","developmental delay","frontal-predominant white matter abnormality","basal ganglia","de novo dominant","tadpole-like atrophy of the medulla","GFAP gene sequencing","Canavan disease","Krabbe disease","Metachromatic leukodystrophy","Anticonvulsant therapy","gonadal mosaicism","hydrocephalus","spasticity","seizures","brainstem"],
   "aliases": [
     "AxD",
     "fibrinoid leukodystrophy",
@@ -54,11 +55,12 @@
     ],
     "references": [
       "Bradley's Neurology in Clinical Practice",
-      "Harrison's Principles of Internal Medicine, 22e"
+      "Harrison's Principles of Internal Medicine, 22e",
+      "FDA Novel Drug Approvals for 2026: zilganersen for Alexander disease, approved Sep 2026"
     ],
     "crossLinks": [],
     "management": [
-      "No curative therapy is available; management is supportive and tailored to disease stage",
+      "No curative therapy is available, but the GFAP-lowering antisense oligonucleotide zilganersen was FDA approved for Alexander disease in Sep 2026; otherwise management is supportive and tailored to disease stage",
       "Anticonvulsant therapy for seizures, selected according to seizure type",
       "Spasticity management with antispasticity agents and physiotherapy, with orthoses to limit contractures",
       "Nutritional and feeding support including swallow assessment and gastrostomy when needed",
@@ -97,7 +99,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: No curative therapy is available; management is supportive and tailored to disease stage"
+          "action": "Targeted management: No curative therapy is available, but the GFAP-lowering antisense oligonucleotide zilganersen was FDA approved for Alexander disease in Sep 2026; otherwise management is supportive and tailored to disease stage"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -105,6 +107,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of alexander disease."
+    },
+    {
+      "id": "alexander_disease-alexander-disease-all-types-type-i-infantile-type-ii-late-onset-total-management-genereviews",
+      "title": "Alexander Disease (All Types: Type I Infantile & Type II Late-Onset) Total Management (GeneReviews)",
+      "page": "/kb/pathways/alexander-disease-all-types-type-i-infantile-type-ii-late-onset-total-management-genereviews.html"
     }
   ],
   "tables": [
@@ -134,7 +141,7 @@
         ],
         [
           "Management Strategy",
-          "No curative therapy is available; management is supportive and tailored to disease stage",
+          "No curative therapy is available, but the GFAP-lowering antisense oligonucleotide zilganersen was FDA approved for Alexander disease in Sep 2026; otherwise management is supportive and tailored to disease stage",
           "Core treatment modality"
         ],
         [

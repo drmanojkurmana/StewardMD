@@ -1,6 +1,7 @@
 {
   "id": "microangiopathic_haemolytic_anaemia",
   "name": "Microangiopathic haemolytic anaemia",
+  "hyTerms": ["schistocytes","antiglobulin test is negative","consumption of platelets","non-immune","thrombocytopenia","Thrombotic microangiopathies","TTP","haemolytic uraemic syndrome","disseminated intravascular coagulation","malignant hypertension","pre-eclampsia/HELLP","mechanical heart valves","ADAMTS13","plasma exchange","MAHA","eculizumab","shiga-toxin-associated HUS","caplacizumab","rituximab","avoid platelet transfusion"],
   "aliases": [
     "MAHA"
   ],
@@ -103,6 +104,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of microangiopathic haemolytic anaemia."
+    },
+    {
+      "id": "microangiopathic_haemolytic_anaemia-microangiopathic-haemolytic-anaemia-maha-tma-total-management-isth-bsh-ash",
+      "title": "Microangiopathic Haemolytic Anaemia (MAHA) & TMA Total Management (ISTH / BSH / ASH)",
+      "page": "/kb/pathways/microangiopathic-haemolytic-anaemia-maha-tma-total-management-isth-bsh-ash.html"
     }
   ],
   "tables": [
@@ -467,10 +473,10 @@
     {
       "id": "microangiopathic-haemolytic-anaemia-fig1",
       "type": "image",
-      "title": "MAHA Blood Film",
+      "title": "Peripheral Blood Smear",
       "src": "v1/kb/media/microangiopathic-haemolytic-anaemia-fig1.webp",
-      "alt": "Microscopic image of a peripheral blood smear showing fragmented red blood cells (schistocytes) and normal red blood cells, characteristic of microangiopathic haemolytic anaemia.",
-      "caption": "Peripheral blood film showing schistocytes, the hallmark of MAHA. Image: Paulo Henrique Orlandi Mourao, CC BY-SA 3.0, Wikimedia Commons.",
+      "alt": "Peripheral blood smear showing fragmented red blood cells (schistocytes, arrows), other abnormal red cell shapes, and platelets.",
+      "caption": "Peripheral blood smear showing schistocytes (arrows) and abnormal red cell morphology. Image: Paulo Henrique Orlandi Mourao, CC BY-SA 3.0, Wikimedia Commons.",
       "ar": 1.3315
     }
   ]

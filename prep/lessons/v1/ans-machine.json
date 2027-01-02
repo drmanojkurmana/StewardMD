@@ -3,7 +3,7 @@
  "module": "ans-machine",
  "subject": "anaesthesia",
  "title": "Anaesthesia workstation and breathing systems",
- "minutes": 5,
+ "minutes": 6,
  "steps": [
   {
    "tx": "The **anaesthesia machine** delivers gases and vapours to the patient. Gas sources are the **high pressure system** (cylinders, yoke assembly) and the **intermediate pressure system** (pipeline supply, regulators, oxygen flush delivering roughly 30 to 75 litres per minute). The **low pressure system** begins after the flowmeters and vaporisers. Flowmeters are variable orifice meters, and the rotameter is the usual type. Oxygen is never allowed below 30 percent in routine general anaesthesia unless fire risk demands it.",
@@ -108,6 +108,17 @@
    }
   },
   {
+   "tx": "Breathing systems fall into **Mapleson** types A to F. The paired diagrams contrast **Mapleson A**, the Magill circuit best for spontaneous ventilation, with **Mapleson D**, the Bain coaxial circuit best for controlled ventilation. Both show reservoir bag, APL valve and flow arrows, reminding that fresh gas needs match minute ventilation in the A circuit.",
+   "say": "Breathing circuits are grouped by the Mapleson scheme. The left diagram shows the Magill setup suited to patients breathing on their own, while the right shows the Bain coaxial setup suited to ventilator driven breaths. Each has a mask, bag and pressure valve with arrows for gas flow. Matching fresh gas to the patient minute volume keeps carbon dioxide from building up.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/ans-machine-gen1.webp",
+    "alt": "Paired diagrams compare the Magill circuit for spontaneous breathing with the Bain circuit for controlled ventilation.",
+    "caption": "Magill and Bain breathing circuits compared side by side, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "A **circle system** rebreathes exhaled gas after carbon dioxide is removed by **soda lime**. Soda lime is about 94 to 95 percent calcium hydroxide, 5 percent sodium hydroxide as catalyst and 1 percent potassium hydroxide, and it contains a colour indicator such as Clayton. **Baralyme** uses barium hydroxide with water, and water of crystallisation is used there. Sevoflurane with dry soda lime forms **compound A**, which is nephrotoxic, and trichloroethylene with soda lime forms toxic phosgene, so these combinations are avoided.",
    "say": "A circle system rebreathes exhaled gas after carbon dioxide is removed by soda lime. Soda lime is about 94 to 95 percent calcium hydroxide, 5 percent sodium hydroxide as catalyst and 1 percent potassium hydroxide, and it contains a colour indicator such as Clayton. Baralyme uses barium hydroxide with water, and water of crystallisation is used there. Sevoflurane with dry soda lime forms compound A, which is nephrotoxic, and trichloroethylene with soda lime forms toxic phosgene, so these combinations are avoided.",
    "vis": {
@@ -116,6 +127,51 @@
     "alt": "Diagram of an anaesthesia circle system showing gas flow, CO2 absorber (soda lime), and connections. Illustrates rebreathing and CO2 removal.",
     "caption": "Anaesthesia circle system with soda lime for CO2 absorption",
     "ar": 1.8349
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Anaesthesia workstations enforce mechanical safety via the Pin Index Safety System for gas cylinders and the Diameter Index Safety System for pipeline attachments. Oxygen flush valves deliver high unmetered flows between thirty-five and seventy-five litres per minute at line pressure. Mapleson A circuits offer maximal efficiency during spontaneous breathing, whereas Mapleson D circuits optimize controlled ventilation. Soda lime granules absorb carbon dioxide, using ethyl violet indicators to signal exhaustion.",
+   "say": "High-yield for the exam. Anaesthesia workstations enforce mechanical safety via the Pin Index Safety System for gas cylinders and the Diameter Index Safety System for pipeline attachments. Oxygen flush valves deliver high unmetered flows between thirty-five and seventy-five litres per minute at line pressure. Mapleson A circuits offer maximal efficiency during spontaneous breathing, whereas Mapleson D circuits optimize controlled ventilation. Soda lime granules absorb carbon dioxide, using ethyl violet indicators to signal exhaustion.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Pin index for oxygen",
+      "Pins two and five prevent cross connection of gas cylinders"
+     ],
+     [
+      "Pin index for nitrous oxide",
+      "Pins three and five prevent hypoxic delivery on cylinder yokes"
+     ],
+     [
+      "Pin index for medical air",
+      "Pins one and five prevent gas cylinder interchange errors"
+     ],
+     [
+      "Oxygen flush flow rate",
+      "Thirty-five to seventy-five litres per minute at pipeline pressure"
+     ],
+     [
+      "Mapleson A spontaneous efficiency",
+      "Most efficient circuit requiring fresh gas flow equal to alveolar ventilation"
+     ],
+     [
+      "Mapleson D controlled efficiency",
+      "Most efficient semi-closed circuit for controlled mechanical ventilation"
+     ],
+     [
+      "Soda lime indicator colour",
+      "Ethyl violet changes from white to purple upon absorbent exhaustion"
+     ],
+     [
+      "Compound A toxic product",
+      "Sevoflurane degradation product formed over dry carbon dioxide absorbents"
+     ]
+    ]
    }
   }
  ],

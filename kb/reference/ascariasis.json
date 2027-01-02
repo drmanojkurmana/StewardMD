@@ -1,6 +1,7 @@
 {
   "id": "ascariasis",
   "name": "Ascariasis",
+  "hyTerms": ["Ingested Ascaris eggs","portal circulation","break into the alveoli","ascend the tracheobronchial tree","adult worms in the small intestine","eosinophilic hypersensitivity reaction","most common soil-transmitted helminth","embryonated eggs","heavy worm loads","malnutrition and growth impairment","Loeffler syndrome","cough, wheeze and pulmonary infiltrates","bowel obstruction","biliary or pancreatic ducts","cholangitis or pancreatitis","mass deworming programmes","stool microscopy","passed in stool or vomit","eosinophilia","Abdominal ultrasound","albendazole or mebendazole","pyrantel pamoate","Nutritional rehabilitation and micronutrient repletion","nasogastric decompression","volvulus","Signs of peritonitis","absent stool/flatus","eosinophilic pneumonitis","reinfection","hookworm, Trichuris, Strongyloides"],
   "aliases": [
     "Ascaris lumbricoides infection",
     "roundworm infection",
@@ -110,6 +111,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of ascariasis."
+    },
+    {
+      "id": "ascariasis-ascariasis-total-management-who-cdc-icmr-iap",
+      "title": "Ascariasis Total Management (WHO / CDC / ICMR / IAP)",
+      "page": "/kb/pathways/ascariasis-total-management-who-cdc-icmr-iap.html"
     }
   ],
   "tables": [
@@ -478,10 +484,10 @@
     {
       "id": "ascariasis-fig1",
       "type": "image",
-      "title": "Ascariasis Life Cycle & Pathology",
+      "title": "Ascaris lumbricoides life cycle",
       "src": "v1/kb/media/ascariasis-fig1.webp",
-      "alt": "Diagram illustrating the Ascaris lumbricoides life cycle, from egg ingestion to adult worms in the intestine, larval lung migration, and eggs passed in feces, with insets of eggs and intestinal obstruction.",
-      "caption": "Ascaris lumbricoides life cycle, showing key stages and sites of pathology. Image: Centers for Disease Control and Prevention, CC0/PD, Wikimedia Commons.",
+      "alt": "Diagram of Ascaris lumbricoides life cycle. Shows ingestion of embryonated eggs, larval migration to lungs, adult worms in small intestine, and fertilized/unfertilized eggs in feces.",
+      "caption": "Ascaris lumbricoides life cycle: human infection, larval migration, adult worms, and egg excretion. Image: Centers for Disease Control and Prevention, CC0/PD, Wikimedia Commons.",
       "ar": 1.0884
     }
   ]

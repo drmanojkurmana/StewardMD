@@ -1,6 +1,7 @@
 {
   "id": "left_ventricular_noncompaction",
   "name": "Left ventricular non-compaction cardiomyopathy",
+  "hyTerms": ["deep intertrabecular recesses","two-layered myocardium","non-compacted to compacted","late gadolinium enhancement","sarcomeric gene variants","heart failure","systemic thromboembolism","sudden death","atrial fibrillation","implantable cardioverter-defibrillator","Cardiac MRI","neuromuscular disorders","congenital heart disease","guideline-directed heart failure therapy","oral anticoagulation","SGLT2 inhibitors","mineralocorticoid receptor antagonists","cascade screening","Dilated cardiomyopathy","Hypertrophic cardiomyopathy","Apical hypertrophic cardiomyopathy","Endomyocardial fibrosis","ambulatory monitoring","ventricular arrhythmia","thrombus formation","trabecular quantification"],
   "aliases": [
     "LVNC",
     "left ventricular non-compaction",
@@ -110,6 +111,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of left ventricular non-compaction cardiomyopathy."
+    },
+    {
+      "id": "left_ventricular_noncompaction-left-ventricular-non-compaction-cardiomyopathy-total-management-esc-2023-aha-acc",
+      "title": "Left Ventricular Non-Compaction Cardiomyopathy Total Management (ESC 2023 / AHA-ACC)",
+      "page": "/kb/pathways/left-ventricular-non-compaction-cardiomyopathy-total-management-esc-2023-aha-acc.html"
     }
   ],
   "tables": [
@@ -479,6 +485,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "left-ventricular-noncompaction-fig1",
+      "type": "image",
+      "title": "Left Ventricular Noncompaction Imaging",
+      "src": "v1/kb/media/left-ventricular-noncompaction-fig1.webp",
+      "alt": "Echo with Doppler flow in recesses plus CMR showing bilayered myocardium.",
+      "caption": "Echo and CMR showing trabeculations and bilayered myocardium. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

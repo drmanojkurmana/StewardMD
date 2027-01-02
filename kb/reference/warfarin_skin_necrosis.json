@@ -1,6 +1,7 @@
 {
   "id": "warfarin_skin_necrosis",
   "name": "Warfarin-induced skin necrosis",
+  "hyTerms": ["vitamin K-dependent gamma-carboxylation","factors II, VII, IX and X","protein C","protein S","short half-life","transient net hypercoagulable state","large initial doses","dermal and subcutaneous small vessels","haemorrhagic infarction","full-thickness skin necrosis","painful erythema","haemorrhagic bullae","breasts, buttocks and thighs","large loading doses","parenteral anticoagulation","heparin","vitamin K","fresh frozen plasma","protein C concentrate","dermal vessel thrombosis without vasculitis","purpura fulminans","calciphylaxis","heparin-induced thrombocytopenia","antiphospholipid syndrome","low-molecular-weight heparin","direct oral anticoagulant"],
   "aliases": [
     "coumarin-induced skin necrosis",
     "warfarin necrosis",
@@ -110,6 +111,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of warfarin-induced skin necrosis."
+    },
+    {
+      "id": "warfarin_skin_necrosis-warfarin-induced-skin-necrosis-wisn-total-management-ash-isth-accp",
+      "title": "Warfarin-Induced Skin Necrosis (WISN) Total Management (ASH / ISTH / ACCP)",
+      "page": "/kb/pathways/warfarin-induced-skin-necrosis-wisn-total-management-ash-isth-accp.html"
     }
   ],
   "tables": [
@@ -385,6 +391,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "warfarin-skin-necrosis-fig1",
+      "type": "image",
+      "title": "Warfarin Skin Necrosis Lesion",
+      "src": "v1/kb/media/warfarin-skin-necrosis-fig1.webp",
+      "alt": "Thigh photograph showing black eschar with hemorrhagic bullae and purpura, plus Protein C depletion graph inset.",
+      "caption": "Photograph of warfarin necrosis eschar with hemorrhagic bullae. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

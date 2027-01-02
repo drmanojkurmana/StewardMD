@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculators · Inside StewardMD</title>
+<meta name="description" content="From nowhere to the number, with meaning. Calculators inside StewardMD: right formula, right inputs, right interpretation — eGFR and creatinine clearance side by side, units visible, limits stated, no black box.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700;800&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0f172a;--muted:#475569;--faint:#94a3b8;--line:#e2e8f0;--paper:#fbfbfd;--paper2:#f5f5f7;--brand:#0369a1;--blue:#0284c7;--blue-deep:#075985;--blue-tint:#f0f9ff;--amber:#0891b2;--amber-bright:#22d3ee;--covered:#15803d;--covered-bg:#f0fdf4;--escape:#dc2626;--escape-bg:#fef2f2}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:'Inter',-apple-system,'SF Pro Text',system-ui,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{text-decoration:none;color:inherit}.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.eyebrow{display:inline-flex;align-items:center;gap:11px;font-size:10.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--blue);white-space:nowrap}
+.eyebrow .rule{width:22px;height:1px;background:var(--amber-bright)}
+.kicker{font-size:10.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--blue)}
+h1,h2{font-weight:700;letter-spacing:-.042em;line-height:1.02;color:var(--ink);text-wrap:balance}
+h2{font-size:clamp(34px,4.6vw,58px);letter-spacing:-.045em}
+.lead{font-size:17px;line-height:1.65;color:var(--muted);text-wrap:pretty}.lead strong{color:var(--ink);font-weight:600}
+.caption{font-size:12.5px;line-height:1.55;color:var(--faint)}
+header{position:fixed;top:0;left:0;right:0;z-index:90;background:rgba(251,251,253,.72);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(226,232,240,.7)}
+nav{max-width:1320px;margin:0 auto;padding:11px 28px;display:flex;align-items:center;gap:28px}
+.wordmark{display:flex;align-items:center;gap:9px;white-space:nowrap;padding:6px 0}
+.wordmark img{width:25px;height:25px;object-fit:contain}
+.wordmark span{font-family:'Nunito',sans-serif;font-weight:800;font-size:18.5px;letter-spacing:-.02em;color:#000}
+.wordmark span b{color:var(--brand);font-weight:600}
+.navlinks{display:flex;gap:24px;font-size:12.5px;font-weight:500;color:var(--muted);white-space:nowrap}
+.navlinks a{padding:10px 0}.navlinks a:hover{color:var(--ink)}
+.navright{margin-left:auto;display:flex;gap:9px;align-items:center}
+.pill-opd{display:inline-flex;align-items:center;color:var(--blue-deep);font-size:13px;font-weight:500;padding:11px 15px;border-radius:11px;border:1px solid rgba(2,132,199,.3);background:var(--blue-tint);white-space:nowrap}
+.pill-dark{display:inline-flex;align-items:center;background:var(--ink);color:#fff;font-size:13px;font-weight:500;padding:11px 17px;border-radius:11px;white-space:nowrap}
+.hero{position:relative;padding:168px 28px 0;overflow:hidden;text-align:center}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(55% 42% at 18% 0%,rgba(165,243,252,.65),transparent 65%),radial-gradient(60% 48% at 82% 4%,rgba(14,165,233,.38),transparent 68%),radial-gradient(52% 40% at 55% 22%,rgba(224,242,254,.8),transparent 65%),linear-gradient(180deg,#fff 0%,#f8fcff 55%,#f0f9ff 100%)}
+.hero::after{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,rgba(15,23,42,.03) 0 1px,transparent 1px 46px),repeating-linear-gradient(90deg,rgba(15,23,42,.03) 0 1px,transparent 1px 46px);mask-image:radial-gradient(85% 65% at 50% 34%,#000 0%,transparent 76%);-webkit-mask-image:radial-gradient(85% 65% at 50% 34%,#000 0%,transparent 76%)}
+.hero-in{position:relative;z-index:1;max-width:1120px;margin:0 auto}
+.hero h1{margin:26px auto 0;max-width:920px;font-size:clamp(44px,6.6vw,92px);line-height:.98;letter-spacing:-.05em}
+.hero h1 .blue{color:var(--blue)}
+.hero .sub{margin:28px auto 0;max-width:640px;font-size:17px;line-height:1.62;color:var(--muted);text-wrap:pretty}
+.ctas{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.btn-primary{position:relative;display:inline-flex;align-items:center;gap:10px;background:var(--blue);color:#fff;font-size:14.5px;font-weight:500;padding:16px 27px;border-radius:999px;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 1px 2px rgba(7,89,133,.5),0 12px 28px -14px rgba(2,132,199,.8);transition:box-shadow .45s cubic-bezier(.16,1,.3,1),transform .45s cubic-bezier(.16,1,.3,1)}
+.btn-primary::before{content:"";position:absolute;inset:0;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.20),rgba(255,255,255,0) 52%);pointer-events:none}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 2px 4px rgba(7,89,133,.45),0 20px 40px -16px rgba(2,132,199,.9),0 0 0 7px rgba(2,132,199,.13)}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;color:var(--ink);font-size:14.5px;font-weight:500;padding:16px 24px;border-radius:999px;border:1px solid #cbd5e1;background:rgba(255,255,255,.6);white-space:nowrap;transition:border-color .4s,background .4s,transform .4s cubic-bezier(.16,1,.3,1)}
+.btn-ghost:hover{transform:translateY(-2px);border-color:var(--blue);background:#fff}
+.phone-zone{margin:clamp(44px,5vw,68px) auto 0;display:flex;flex-direction:column;align-items:center}
+.phone{position:relative;width:min(372px,84vw);aspect-ratio:452/932}
+.phone .shadow{position:absolute;left:6%;right:6%;bottom:-2.5%;height:7%;border-radius:50%;background:rgba(15,23,42,.32);filter:blur(26px)}
+.screen{position:absolute;inset:1.9% 4.4%;border-radius:44px;background:#fff;overflow:hidden;text-align:left;display:flex;flex-direction:column}
+.frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.scr-head{padding:36px 20px 14px;border-bottom:1px solid var(--line)}
+.scr-head .app{font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+.scr-head h3{margin-top:6px;font-size:19px;font-weight:700;letter-spacing:-.03em;line-height:1.18}
+.scr-head p{margin-top:5px;font-size:12px;line-height:1.5;color:var(--muted)}
+.tabs{margin:14px 18px 0;display:flex;gap:6px;align-items:center}
+.tabs span{flex:1;text-align:center;font-size:11px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:8px 2px;white-space:nowrap}
+.tabs span.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.spec{margin:14px 18px 0;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.spec-head{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;background:#f0f9ff;border-bottom:1px solid #bae6fd;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue-deep)}
+.spec-head span:last-child{color:var(--faint);letter-spacing:.02em;text-transform:none;font-weight:600;text-align:right}
+.spec-grid{display:grid;grid-template-columns:1.25fr repeat(4,.82fr);font-size:11px}
+.spec-grid>div{min-width:0;overflow:hidden;padding:9px 3px;border-bottom:1px solid #f1f5f9;border-right:1px solid #f1f5f9;text-align:center;color:var(--muted);line-height:1.3}
+.spec-grid>div:nth-child(5n){border-right:0}
+.spec-grid .org{text-align:left;padding-left:12px;font-weight:600;color:var(--ink);font-style:italic}
+.spec-grid .colh{font-size:9.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+.spec-grid .yes{color:var(--covered);background:var(--covered-bg);font-weight:800;font-size:13px}
+.spec-grid .no{color:var(--escape);background:var(--escape-bg);font-weight:800;font-size:13px}
+.spec-grid .intr{color:var(--faint);background:#f8fafc;font-size:9px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.escape{margin:12px 18px 0;padding:13px 14px;border-radius:16px;background:var(--escape-bg);border:1px solid #fecaca}
+.escape-head{display:flex;align-items:center;gap:8px}
+.escape-dot{width:8px;height:8px;border-radius:50%;background:var(--escape);animation:pulse 2.2s ease-in-out infinite;flex:none}
+.escape-head b{font-size:12.5px;letter-spacing:-.01em;color:#7f1d1d;line-height:1.3}
+.escape p{margin-top:7px;font-size:11.5px;line-height:1.55;color:#7f1d1d}
+.escape .apply{margin-top:10px;display:flex;gap:7px;flex-wrap:wrap}
+.escape .apply span{font-size:10.5px;font-weight:700;color:#fff;background:var(--blue);border-radius:999px;padding:7px 12px}
+.escape .apply span.ghost{background:#fff;color:var(--blue-deep);border:1px solid rgba(2,132,199,.4)}
+.verified{margin-top:auto;padding:13px 20px 28px;border-top:1px solid var(--line);display:flex;gap:9px;align-items:flex-start}
+.verified svg{flex:none;margin-top:1px}
+.verified p{font-size:11.5px;line-height:1.5;color:var(--muted)}.verified p b{color:var(--ink);font-weight:600}
+.hero .caption{margin-top:30px;position:relative;z-index:1}
+.strip-zone{padding:64px 28px 8px}
+.strip{max-width:1120px;margin:0 auto;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.88);overflow:hidden}
+.strip-head{display:flex;align-items:center;gap:10px;padding:16px 22px;border-bottom:1px solid var(--line)}
+.strip-head .dot{width:7px;height:7px;border-radius:50%;background:var(--amber-bright);flex:none}
+.strip-head b{font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.strip-head span{margin-left:auto;font-size:12px;color:var(--faint)}
+.tiles{display:grid;grid-template-columns:repeat(6,1fr)}
+.tile{padding:20px 18px 22px;border-right:1px solid #f1f5f9}.tile:last-child{border-right:0}
+.tile small{display:block;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+.tile b{display:block;margin-top:8px;font-size:14px;font-weight:600;letter-spacing:-.015em;line-height:1.3}
+.tile p{margin-top:5px;font-size:11.5px;line-height:1.5;color:var(--faint)}
+.deep{padding:clamp(84px,10vw,132px) 0}.deep.tight{padding-top:0}
+.deep h2{margin-top:18px}.deep .lead{margin-top:22px;max-width:760px}.deep .lead+.lead{margin-top:16px}
+.triad{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.chapter{border-top:1px solid var(--line);padding-top:20px}
+.chapter small{font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+.chapter h3{margin-top:12px;font-size:20px;font-weight:700;letter-spacing:-.03em;line-height:1.2}
+.chapter p{margin-top:9px;font-size:15px;line-height:1.62;color:var(--muted)}
+.plain-list{list-style:none;margin-top:18px}
+.plain-list li{padding:13px 0;border-bottom:1px solid #f1f5f9;font-size:14.5px;line-height:1.6;color:var(--muted)}
+.plain-list li:last-child{border-bottom:0}.plain-list li b{color:var(--ink);font-weight:600}
+.journey{margin-top:56px;border-top:1px solid var(--line)}
+.jrow{display:grid;grid-template-columns:190px 1fr 1.25fr;gap:36px;padding:24px 0;border-bottom:1px solid var(--line)}
+.jrow .stage small{display:block;font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+.jrow .stage h3{margin-top:9px;font-size:20px;font-weight:700;letter-spacing:-.03em;line-height:1.15}
+.jrow p{font-size:15px;line-height:1.65;color:var(--muted)}.jrow p b{color:var(--ink);font-weight:600}
+.jrow .who span{display:block}.jrow .who span+span{margin-top:9px}
+.jrow .who em{font-style:normal;font-weight:600;color:var(--blue-deep)}
+.steps{margin-top:56px;display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
+.step{border-top:1px solid var(--line);padding-top:20px}
+.step small{font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+.step h3{margin-top:12px;font-size:19px;font-weight:700;letter-spacing:-.03em;line-height:1.2}
+.step p{margin-top:9px;font-size:14.5px;line-height:1.62;color:var(--muted)}
+.cap-grid{margin-top:56px;display:grid;grid-template-columns:1fr 1fr;gap:0 64px}
+.cap{padding:28px 0;border-top:1px solid var(--line)}
+.cap>small{font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+.cap h3{margin-top:11px;font-size:21px;font-weight:700;letter-spacing:-.03em}
+.cap ul{list-style:none;margin-top:14px}
+.cap li{padding:9px 0;border-bottom:1px solid #f1f5f9;font-size:14.5px;line-height:1.58;color:var(--muted)}
+.cap li:last-child{border-bottom:0}.cap li b{color:var(--ink);font-weight:600}
+.doc-rows{margin-top:52px;border-top:1px solid var(--line)}
+.drow{display:grid;grid-template-columns:240px 1fr 1fr;gap:36px;padding:24px 0;border-bottom:1px solid var(--line)}
+.drow h3{font-size:19px;font-weight:700;letter-spacing:-.03em;line-height:1.2}
+.drow h3 small{display:block;margin-bottom:8px;font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+.drow p{font-size:15px;line-height:1.65;color:var(--muted)}.drow p b{color:var(--ink);font-weight:600}
+.example-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,84px);align-items:start}
+.example-grid .lead{max-width:540px}
+.panel{border:1px solid var(--line);border-radius:22px;background:#fff;overflow:hidden;box-shadow:0 24px 60px -42px rgba(15,23,42,.35)}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:15px 22px;background:#f8fafc;border-bottom:1px solid var(--line);font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.panel-head .tag{color:var(--escape);letter-spacing:.08em;white-space:nowrap}
+.rows{padding:6px 22px}
+.row{display:flex;justify-content:space-between;gap:22px;padding:15px 0;border-bottom:1px solid #f1f5f9}
+.row:last-child{border-bottom:0}
+.row .lab{font-size:13px;color:var(--muted);line-height:1.55}
+.row .lab b{display:block;color:var(--ink);font-size:14px;font-weight:600;letter-spacing:-.01em}
+.row .val{font-size:13.5px;font-weight:600;text-align:right;white-space:nowrap;line-height:1.5}
+.row .val small{display:block;font-size:11.5px;font-weight:450;color:var(--faint)}
+.row .val.blue{color:var(--blue-deep)}.row .val.red{color:var(--escape)}.row .val.green{color:var(--covered)}
+.panel-foot{padding:14px 22px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.55;color:var(--faint)}
+.panel-foot b{color:var(--ink);font-weight:600}
+.never{margin-top:18px;padding:13px 15px;border-radius:14px;background:var(--escape-bg);border:1px solid rgba(220,38,38,.22);font-size:13px;line-height:1.6;color:#7f1d1d}
+.never b{color:#991b1b}
+.aware{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+.aware span{font-size:10.5px;font-weight:700;padding:6px 11px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.aware .access{color:var(--covered);background:var(--covered-bg);border-color:rgba(21,128,61,.3)}
+.aware .watch{color:var(--blue-deep);background:var(--blue-tint);border-color:rgba(2,132,199,.35)}
+.aware .reserve{color:var(--escape);background:var(--escape-bg);border-color:rgba(220,38,38,.3)}
+.film-grid{margin-top:56px;display:grid;grid-template-columns:1fr 1fr;gap:36px 32px}
+.film:first-child{grid-column:1/-1}
+.film-frame{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:radial-gradient(120% 130% at 18% 0%,#fff 0%,#f0f9ff 48%,#e0f2fe 100%);color:var(--ink);box-shadow:0 34px 70px -44px rgba(7,89,133,.5)}
+.film-frame::before{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,rgba(7,89,133,.05) 0 1px,transparent 1px 44px),repeating-linear-gradient(90deg,rgba(7,89,133,.05) 0 1px,transparent 1px 44px);mask-image:radial-gradient(90% 90% at 50% 45%,#000 0%,transparent 92%);-webkit-mask-image:radial-gradient(90% 90% at 50% 45%,#000 0%,transparent 92%)}
+.film-frame::after{content:"";position:absolute;left:0;right:0;bottom:0;height:38%;background:linear-gradient(180deg,transparent,rgba(255,251,235,.92))}
+.film-top{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:20px 24px;font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#0369a1}
+.film-top .soon{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid rgba(2,132,199,.35);border-radius:999px;background:rgba(255,255,255,.75);color:#075985;letter-spacing:.1em;white-space:nowrap}
+.film-top .soon i{width:6px;height:6px;border-radius:50%;background:var(--amber);animation:pulse 2.6s ease-in-out infinite}
+.film-scene{position:absolute;inset:13% 7% 27%;z-index:2;display:flex;align-items:center;justify-content:center}
+.film:not(:first-child) .film-scene{inset:14% 9% 38%}
+.film:not(:first-child) .film-bottom h3{font-size:clamp(20px,2.2vw,27px)}
+.film-scene svg{width:100%;height:100%;max-height:100%}
+.film-bottom{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;align-items:flex-end;gap:18px;padding:22px 24px}
+.play{flex:none;width:58px;height:58px;border-radius:50%;border:1px solid rgba(2,132,199,.4);background:var(--blue);display:grid;place-items:center;box-shadow:0 14px 34px -12px rgba(8,145,178,.7)}
+.film-bottom h3{font-size:clamp(21px,2.6vw,32px);font-weight:700;letter-spacing:-.035em;line-height:1.08;color:var(--ink)}
+.film-bottom p{margin-top:6px;font-size:13.5px;line-height:1.5;color:var(--muted);max-width:560px}
+.film-meta{margin-left:auto;flex:none;text-align:right;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#0369a1;line-height:1.7}
+.film-cap{padding:18px 4px 0;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.film-cap p{font-size:14.5px;line-height:1.62;color:var(--muted)}
+.film-cap p b{display:block;margin-bottom:5px;font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.anim-float{animation:floaty 5s ease-in-out infinite}
+.knowmore{background:#000;color:#fff;padding:clamp(88px,11vw,140px) 0;position:relative;overflow:hidden}
+.knowmore::before{content:"";position:absolute;inset:0;background:radial-gradient(46% 40% at 12% 0%,rgba(8,145,178,.22),transparent 62%),radial-gradient(52% 46% at 55% 0%,rgba(8,145,178,.30),transparent 65%),radial-gradient(44% 38% at 90% 6%,rgba(34,211,238,.16),transparent 62%)}
+.knowmore .wrap{position:relative}.knowmore h2{color:#fff;max-width:760px}
+.knowmore .lead{color:#a1a1a6;margin-top:22px;max-width:620px}.knowmore .lead strong{color:#fff}
+.km-cols{margin-top:64px;display:grid;grid-template-columns:repeat(3,1fr)}
+.km-col{padding:6px 34px 6px 0;border-right:1px solid rgba(255,255,255,.14)}
+.km-col+.km-col{padding-left:34px}.km-col:last-child{border-right:0;padding-right:0}
+.km-col small{font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#67e8f9}
+.km-col h3{margin-top:14px;font-size:23px;font-weight:700;letter-spacing:-.03em}
+.km-col p{margin-top:11px;font-size:15px;line-height:1.65;color:#a1a1a6}
+.faq{padding:clamp(84px,10vw,128px) 0}
+.faq-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:clamp(36px,6vw,84px)}
+.faq-list{border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 2px;font-size:17px;font-weight:600;letter-spacing:-.02em;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary .plus{flex:none;width:28px;height:28px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--blue);font-weight:450;transition:transform .35s}
+details[open] summary .plus{transform:rotate(45deg)}
+details p{padding:0 44px 24px 2px;font-size:15px;line-height:1.68;color:var(--muted);max-width:640px}
+.final{padding:clamp(84px,10vw,128px) 28px;text-align:center;background:radial-gradient(90% 70% at 50% 0%,#f0f9ff 0%,var(--paper) 70%)}
+.final h2{margin:20px auto 0;max-width:780px}.final .lead{margin:22px auto 0;max-width:600px}
+.price-panel{max-width:640px;margin:44px auto 0;text-align:left}
+.final .ctas{margin-top:36px}
+.final .disclaimer{margin:34px auto 0;max-width:620px;font-size:12.5px;line-height:1.6;color:var(--faint)}
+.card-preview{padding:clamp(72px,9vw,110px) 0;background:var(--paper2);border-top:1px solid var(--line)}
+.card-preview .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.card-preview h2{font-size:clamp(28px,3.6vw,42px);margin-top:16px}
+.home-card{margin-top:40px;max-width:560px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:34px 36px 30px;box-shadow:0 24px 60px -46px rgba(15,23,42,.4)}
+.home-card .kicker{display:block}
+.home-card h3{margin-top:14px;font-size:30px;font-weight:700;letter-spacing:-.04em;line-height:1.08}
+.home-card h3 .blue{color:var(--blue)}
+.home-card p{margin-top:13px;font-size:15.5px;line-height:1.62;color:var(--muted)}
+.home-card .meta{margin-top:22px;padding-top:18px;border-top:1px solid #f1f5f9;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.home-card .meta span{font-size:12px;color:var(--faint);line-height:1.5}
+.home-card .know{font-size:14px;font-weight:600;color:var(--blue);padding:10px 0;white-space:nowrap}
+footer{background:var(--paper2);border-top:1px solid var(--line);padding:64px 0 40px;font-size:13px;color:var(--muted)}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px}
+.foot-brand p{margin-top:16px;line-height:1.65;max-width:320px}
+footer h4{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-bottom:16px}
+footer ul{list-style:none}footer li{margin-bottom:6px;line-height:1.55}
+footer li a{display:inline-block;padding:6px 0}footer li a:hover{color:var(--ink)}
+.foot-bottom{margin-top:52px;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12px;color:var(--faint);line-height:1.6}
+section[id]{scroll-margin-top:72px}
+[data-rise]{transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+[data-rise].pre{transform:translateY(18px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}[data-rise]{transition:none}.btn-primary,.btn-ghost{transition:none}.film-top .soon i,.anim-float,.escape-dot{animation:none}}
+@media (max-width:980px){.tiles{grid-template-columns:repeat(3,1fr)}.tile{border-bottom:1px solid #f1f5f9}.steps{grid-template-columns:repeat(2,1fr)}.jrow{grid-template-columns:150px 1fr 1fr;gap:24px}.drow{grid-template-columns:190px 1fr 1fr;gap:24px}}
+@media (max-width:820px){.navlinks{display:none}.pill-opd{display:none}nav{padding:10px 20px}.wrap{padding:0 20px}.faq-grid,.example-grid{grid-template-columns:1fr}.triad,.cap-grid,.film-grid{grid-template-columns:1fr}.film:first-child{grid-column:auto}.film-cap{grid-template-columns:1fr;gap:12px}.film-meta{display:none}.play{width:48px;height:48px}.jrow,.drow{grid-template-columns:1fr;gap:12px}.km-cols{grid-template-columns:1fr}.km-col{border-right:0;border-bottom:1px solid rgba(255,255,255,.14);padding:26px 0}.km-col+.km-col{padding-left:0}.km-col:last-child{border-bottom:0}.foot-grid{grid-template-columns:1fr 1fr}.hero{padding-top:132px}}
+@media (max-width:560px){.tiles{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr}.strip-head span{display:none}.row{gap:14px}.row .val{white-space:normal}.home-card{padding:28px 24px 24px}.foot-grid{grid-template-columns:1fr}.eyebrow{white-space:normal;text-align:center}}
+
+.calc-inputs{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:18px 22px}
+.calc-inputs label{font-size:12px;font-weight:600;color:var(--muted);display:block}
+.calc-inputs input,.calc-inputs select{width:100%;margin-top:6px;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:16px;color:var(--ink);background:#fff;min-height:48px}
+.result-big{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 22px 18px}
+.result-big>div{background:var(--blue-tint);border:1px solid #bae6fd;border-radius:16px;padding:16px}
+.result-big small{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue-deep)}
+.result-big b{display:block;margin-top:6px;font-size:34px;letter-spacing:-.04em}
+.result-big span{font-size:12px;color:var(--muted)}
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;line-height:1.7;background:#f8fafc;border:1px solid var(--line);border-radius:14px;padding:16px 18px;overflow-wrap:anywhere}
+.phone-input{margin:12px 18px 0;border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted)}
+.phone-input b{color:var(--ink)}
+.phone-result{margin:12px 18px 0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.phone-result>div{background:var(--blue-tint);border:1px solid #bae6fd;border-radius:16px;padding:14px}
+.phone-result small{font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue-deep)}
+.phone-result b{display:block;font-size:30px;letter-spacing:-.04em;margin-top:4px}
+.phone-result span{font-size:11px;color:var(--muted);line-height:1.4;display:block}
+</style><link rel="canonical" href="https://stewardmd.in/_site/calculators-knowmore.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+</head><body>
+<header><nav>
+<a class="wordmark" href="#top" aria-label="StewardMD home"><span>Steward<b>MD</b></span></a>
+<div class="navlinks"><a href="#triad">Right formula · Right inputs · Right interpretation</a><a href="#what">What we do</a><a href="#journey">Zero to hero</a><a href="#walkthrough">Watch</a><a href="#example">Worked eGFR</a><a href="#everything">Everything</a><a href="#faq">FAQ</a></div>
+<div class="navright"><a class="pill-opd" href="#knowmore">KnowMore</a><a class="pill-dark" href="#pricing">Try StewardMD</a></div>
+</nav></header>
+<main id="top">
+<section class="hero"><div class="hero-in">
+<span class="eyebrow"><span class="rule"></span>Calculators · Bedside Numbers · Inside StewardMD</span>
+<h1>From nowhere to <span class="blue">the number, with meaning.</span></h1>
+<p class="sub">A calculator that only gives a number has done half the job. Calculators inside StewardMD shows the formula, checks the inputs and units, and tells you what the result changes — and where it stops being true. No black box.</p>
+<div class="ctas"><a class="btn-primary" href="#example">Try the worked eGFR</a><a class="btn-ghost" href="#everything">Everything it can do</a></div>
+<div class="phone-zone"><div class="phone"><div class="shadow"></div>
+<div class="screen">
+<div class="scr-head"><div class="app">Calculators · Renal</div><h3>eGFR &amp; creatinine clearance</h3><p>68-year-old woman · 58 kg · creatinine 1.6 mg/dL</p></div>
+<div class="tabs"><span class="on">Renal</span><span>Cardiac</span><span>ICU</span><span>Scores</span></div>
+<div class="phone-input"><span>Age / sex</span><b>68 y · Female</b></div>
+<div class="phone-input"><span>Weight</span><b>58 kg</b></div>
+<div class="phone-input"><span>Creatinine</span><b>1.6 mg/dL</b></div>
+<div class="phone-result">
+<div><small>CrCl · Cockcroft–Gault</small><b>31</b><span>mL/min — the number most drug labels dose by</span></div>
+<div><small>eGFR · CKD-EPI 2021</small><b>35</b><span>mL/min/1.73 m² — kidney function, staged</span></div>
+</div>
+<div class="escape" style="background:var(--blue-tint);border-color:#bae6fd"><div class="escape-head"><span class="escape-dot" style="background:var(--blue)"></span><b style="color:var(--blue-deep)">What this changes</b></div>
+<p style="color:var(--blue-deep)">Check every renally-cleared drug against its label threshold near 30 mL/min before you prescribe — dose, interval, or avoid.</p></div>
+<div class="verified"><p><b>Formula shown.</b> CKD-EPI 2021 and Cockcroft–Gault, inputs and limits on the same screen.</p></div>
+</div></div>
+<p class="caption">One patient, two renal numbers — and why they are not interchangeable.</p>
+</div></div></section>
+
+<section class="strip-zone"><div class="strip">
+<div class="strip-head"><span class="dot"></span><b>At a glance</b><span>Formula · Inputs · Limits — always visible</span></div>
+<div class="tiles">
+<div class="tile"><small>Renal</small><b>eGFR &amp; CrCl</b><p>Staging vs drug dosing, side by side.</p></div>
+<div class="tile"><small>Cardiac</small><b>Risk &amp; QTc</b><p>Scores with their components shown.</p></div>
+<div class="tile"><small>Respiratory</small><b>Gases &amp; A–a</b><p>ABG read in steps, not guessed.</p></div>
+<div class="tile"><small>ICU</small><b>Severity scores</b><p>SOFA-type scoring, component by component.</p></div>
+<div class="tile"><small>Obstetric · Paediatric</small><b>Dates &amp; weight-based</b><p>Gestation, growth and per-kg maths.</p></div>
+<div class="tile"><small>Everywhere</small><b>Units &amp; ranges</b><p>Conversions and reference ranges, offline.</p></div>
+</div></div></section>
+
+<section class="deep" id="triad"><div class="wrap">
+<span class="eyebrow"><span class="rule"></span>The triad</span>
+<h2>Right formula. Right inputs.<br>Right interpretation.</h2>
+<p class="lead">Most bedside calculation errors are not arithmetic errors. They are the <strong>wrong formula for the question</strong>, a <strong>unit quietly wrong</strong> (mg/dL read as µmol/L), or a <strong>correct number read the wrong way</strong>. Calculators is built against those three failures.</p>
+<div class="triad">
+<div class="chapter"><small>01 · Right formula</small><h3>The formula, named</h3><p>Every result names its equation and version — CKD-EPI 2021, not “eGFR”. When two formulas answer different questions, both are shown and the difference is explained.</p></div>
+<div class="chapter"><small>02 · Right inputs</small><h3>Units you can see</h3><p>Each input carries its unit, sensible ranges are checked, and conversions happen in the open. A creatinine of 141 µmol/L and 1.6 mg/dL must give the same answer — and you can verify it.</p></div>
+<div class="chapter"><small>03 · Right interpretation</small><h3>Meaning, with limits</h3><p>The result arrives with what it changes, what threshold it crosses, and when not to trust it — unstable creatinine, extremes of muscle mass, pregnancy, amputation.</p></div>
+</div></div></section>
+
+<section class="deep tight" id="what"><div class="wrap">
+<span class="eyebrow"><span class="rule"></span>What we do</span>
+<h2>What Calculators does, plainly.</h2>
+<p class="lead">It turns the numbers already in the chart — age, weight, creatinine, gases, vitals — into the derived numbers decisions actually need, <strong>with the working shown</strong> so any doctor can defend the result on a ward round.</p>
+<div class="triad">
+<div class="chapter"><small>Compute</small><h3>Grouped by the ward round</h3><ul class="plain-list"><li><b>Renal, cardiac, respiratory, ICU</b> — where you are standing</li><li><b>Obstetric &amp; paediatric</b> — dates and per-kg maths</li><li><b>Scores</b> — every component visible, none hidden</li></ul></div>
+<div class="chapter"><small>Convert</small><h3>Units without traps</h3><ul class="plain-list"><li><b>mg/dL ↔ µmol/L</b> and the rest of the lab</li><li><b>Reference ranges</b> beside the result</li><li><b>Offline</b> — the maths needs no signal</li></ul></div>
+<div class="chapter"><small>Explain</small><h3>No black box</h3><ul class="plain-list"><li><b>Formula</b> printed with the result</li><li><b>Inputs</b> echoed back for checking</li><li><b>Limits</b> stated before you act</li></ul></div>
+</div></div></section>
+
+<section class="deep tight" id="journey"><div class="wrap">
+<span class="eyebrow"><span class="rule"></span>Zero to hero</span>
+<h2>From nowhere to the number,<br>with meaning.</h2>
+<div class="journey">
+<div class="jrow"><div class="stage"><small>Zero</small><h3>The raw lab value</h3></div><p>Creatinine 1.6. High? For whom? A raw value without age, sex and weight is <b>not yet information</b>.</p><p class="who"><span><em>You ask:</em> “Is this kidney failing, or just small?”</span></p></div>
+<div class="jrow"><div class="stage"><small>Step 1</small><h3>Choose the question</h3></div><p>Staging kidney disease and dosing a drug are <b>different questions</b> with different equations — eGFR for one, creatinine clearance for the other.</p><p class="who"><span><em>You ask:</em> “Which number does this decision need?”</span></p></div>
+<div class="jrow"><div class="stage"><small>Step 2</small><h3>Enter inputs, units visible</h3></div><p>Age, sex, weight, creatinine — each with its unit, each checked for sense before the maths runs.</p><p class="who"><span><em>You ask:</em> “Is that mg/dL or µmol/L?”</span></p></div>
+<div class="jrow"><div class="stage"><small>Step 3</small><h3>Read both numbers</h3></div><p>CrCl 31 mL/min, eGFR 35 mL/min/1.73 m². Close here, far apart in other bodies — the gap itself is information.</p><p class="who"><span><em>You ask:</em> “Why don’t they match?”</span></p></div>
+<div class="jrow"><div class="stage"><small>Step 4</small><h3>Cross the threshold</h3></div><p>Near 30 mL/min, drug labels change: dose down, interval out, or drug avoided. The calculator flags the threshold, the label decides.</p><p class="who"><span><em>You ask:</em> “What do I prescribe differently?”</span></p></div>
+<div class="jrow"><div class="stage"><small>Hero</small><h3>Defend it on rounds</h3></div><p>Formula, inputs, limits — all on one screen. When the consultant asks “how did you get 31?”, you show the working.</p><p class="who"><span><em>You say:</em> “Cockcroft–Gault, 58 kg, steady creatinine — here it is.”</span></p></div>
+</div>
+<div style="margin-top:64px">
+<span class="eyebrow"><span class="rule"></span>Start from zero</span>
+<h2 style="font-size:clamp(28px,3.6vw,42px)">Never trusted a formula? No problem. We are here.</h2>
+<div class="steps">
+<div class="step"><small>First</small><h3>Name the question</h3><p>Stage, dose, risk, or severity — the question picks the formula, never habit.</p></div>
+<div class="step"><small>Then</small><h3>Check the units</h3><p>Read the unit out loud. Half of all calculation harm is a unit read silently wrong.</p></div>
+<div class="step"><small>Then</small><h3>Sanity-check the body</h3><p>Very muscular, cachectic, pregnant, amputee, unstable creatinine — estimates bend. The limits panel says how.</p></div>
+<div class="step"><small>Always</small><h3>Act on meaning</h3><p>A number that changes nothing was trivia. Every result states what it changes.</p></div>
+</div></div>
+</div></section>
+
+<section class="deep tight" id="walkthrough"><div class="wrap">
+<span class="eyebrow"><span class="rule"></span>Watch · Video chapters</span>
+<h2>Watch one creatinine become<br>a prescribing decision.</h2>
+<p class="lead">Six short chapters, designed now — <strong>videos will come</strong> into these frames. Each chapter ends with the one thing to check before you act.</p>
+<div class="film-grid" id="films"></div>
+</div></section>
+
+<section class="deep tight" id="example"><div class="wrap">
+<span class="eyebrow"><span class="rule"></span>Worked example · Try it</span>
+<div class="example-grid">
+<div>
+<h2 style="font-size:clamp(32px,4vw,50px)">eGFR vs creatinine clearance, worked.</h2>
+<p class="lead">A 68-year-old woman, 58 kg, creatinine 1.6 mg/dL and steady. Change any input — both numbers, and the meaning, update live. This is the same maths the app shows, formula included.</p>
+<p class="lead"><strong>Cockcroft–Gault</strong> estimates creatinine clearance in mL/min and is what most drug labels were dosed by. <strong>CKD-EPI 2021</strong> estimates GFR normalised to 1.73 m² and is what stages chronic kidney disease. Same creatinine, different questions.</p>
+<div class="formula">CrCl = ((140 − age) × weight kg) ÷ (72 × Scr mg/dL) × 0.85 if female<br><br>eGFR (CKD-EPI 2021) = 142 × min(Scr/κ,1)<sup>α</sup> × max(Scr/κ,1)<sup>−1.200</sup> × 0.9938<sup>age</sup> × 1.012 if female<br>κ = 0.7 female / 0.9 male · α = −0.241 female / −0.302 male</div>
+<div class="never"><b>When not to trust either:</b> creatinine still rising or falling (AKI — neither equation assumes anything but steady state), extremes of muscle mass, severe malnutrition, amputation, pregnancy. Then trend the creatinine and dose cautiously, or measure clearance directly.</div>
+</div>
+<div class="panel">
+<div class="panel-head"><span>Renal calculator · Live demo</span><span class="tag" style="color:var(--blue-deep)">Formula shown</span></div>
+<div class="calc-inputs">
+<label>Age (years)<input id="age" type="number" inputmode="numeric" value="68" min="18" max="120"></label>
+<label>Sex<select id="sex"><option value="f" selected>Female</option><option value="m">Male</option></select></label>
+<label>Weight (kg)<input id="wt" type="number" inputmode="decimal" value="58" min="20" max="250"></label>
+<label>Creatinine (mg/dL)<input id="scr" type="number" inputmode="decimal" value="1.6" min="0.2" max="20" step="0.1"></label>
+</div>
+<div class="result-big">
+<div><small>CrCl · Cockcroft–Gault</small><b id="crcl">31</b><span>mL/min — dose by this, per label</span></div>
+<div><small>eGFR · CKD-EPI 2021</small><b id="egfr">35</b><span>mL/min/1.73 m² — stage by this</span></div>
+</div>
+<div class="rows">
+<div class="row"><div class="lab"><b>What it means</b><span id="meaning">Severely reduced kidney function range.</span></div><div class="val blue" id="stage">G3b–G4 border</div></div>
+<div class="row"><div class="lab"><b>Dose implication</b>Check renally-cleared drugs against label thresholds — many change near 30 and 50 mL/min.</div><div class="val" id="dose">Check labels</div></div>
+<div class="row"><div class="lab"><b>Unit check</b><span id="unitcheck">1.6 mg/dL = 141 µmol/L</span></div><div class="val green">Units visible</div></div>
+</div>
+<div class="panel-foot"><b>Educational demo.</b> In StewardMD the same screen carries the full limits panel and links onward to the drug’s renal dosing. The doctor decides; the maths is shown.</div>
+</div>
+</div></div></section>
+
+<section class="deep tight" id="everything"><div class="wrap">
+<span class="eyebrow"><span class="rule"></span>Everything Calculators can do</span>
+<h2>The full capability map.</h2>
+<p class="lead">Grouped the way ward rounds actually move — by system and setting, not alphabetically by eponym.</p>
+<div class="cap-grid">
+<div class="cap"><small>Renal &amp; fluids</small><h3>Kidney numbers, both kinds</h3><ul><li><b>eGFR (CKD-EPI 2021)</b> — staging, with category</li><li><b>Creatinine clearance</b> — Cockcroft–Gault for dosing</li><li><b>Anion gap, corrected sodium/calcium</b> — corrections shown</li><li><b>Fluid &amp; electrolyte deficits</b> — assumptions printed</li></ul></div>
+<div class="cap"><small>Cardiac</small><h3>Risk you can unpack</h3><ul><li><b>QTc</b> — formula named, correction compared</li><li><b>Risk scores</b> — every component scored in view</li><li><b>MAP &amp; shock indices</b> — from the vitals you enter</li></ul></div>
+<div class="cap"><small>Respiratory</small><h3>Gases read in steps</h3><ul><li><b>ABG interpretation</b> — primary disorder, then compensation</li><li><b>A–a gradient</b> — with age-expected comparison</li><li><b>Oxygenation indices</b> — P/F with its limits stated</li></ul></div>
+<div class="cap"><small>ICU &amp; severity</small><h3>Scores, component by component</h3><ul><li><b>SOFA-type organ scoring</b> — each organ’s points visible</li><li><b>Early-warning scores</b> — what is driving the total</li><li><b>Trend over time</b> — a rising score beats a single value</li></ul></div>
+<div class="cap"><small>Obstetric</small><h3>Dates without counting errors</h3><ul><li><b>Gestational age &amp; EDD</b> — by LMP or scan, basis shown</li><li><b>BMI &amp; weight gain</b> — against stated ranges</li></ul></div>
+<div class="cap"><small>Paediatric</small><h3>Per-kg, carefully</h3><ul><li><b>Weight-based calculations</b> — per-kg maths in the open</li><li><b>Growth &amp; centiles</b> — reference stated</li><li><b>Fluid maintenance</b> — formula and caps shown</li></ul></div>
+<div class="cap"><small>Units &amp; ranges</small><h3>The quiet error-killers</h3><ul><li><b>Unit conversion</b> — mg/dL ↔ µmol/L and across the lab</li><li><b>Reference ranges</b> — beside the result, source noted</li><li><b>Offline</b> — calculations run without a connection</li></ul></div>
+<div class="cap"><small>Everywhere</small><h3>No black box, ever</h3><ul><li><b>Formula</b> named with version</li><li><b>Inputs</b> echoed for checking</li><li><b>Limits</b> — when the estimate bends or breaks</li></ul></div>
+</div></div></section>
+
+<section class="deep tight"><div class="wrap">
+<span class="eyebrow"><span class="rule"></span>Full potential</span>
+<h2>The ceiling, for each kind of doctor.</h2>
+<div class="doc-rows">
+<div class="drow"><h3><small>Intern / resident</small>Never fudge a dose</h3><p>Weight, creatinine, clearance, label threshold — in one flow, before the prescription is written.</p><p><b>Ceiling:</b> the consultant’s “how did you get that?” becomes the easiest question of the round.</p></div>
+<div class="drow"><h3><small>Medical officer</small>Alone, still exact</h3><p>No pharmacist, no signal, no textbook — units, ranges and formulas still on the phone, offline.</p><p><b>Ceiling:</b> small-unit prescribing with big-hospital arithmetic.</p></div>
+<div class="drow"><h3><small>ICU / HDU</small>Scores that explain themselves</h3><p>Severity totals with every component visible, so a rising score points at the organ driving it.</p><p><b>Ceiling:</b> handover in numbers the next team can re-derive.</p></div>
+<div class="drow"><h3><small>Exam aspirant</small>Learn the formula by using it</h3><p>Every calculation teaches its equation, its inputs and its traps — the exact things viva questions probe.</p><p><b>Ceiling:</b> formulas you can reproduce on paper, because you have seen them work.</p></div>
+</div></div></section>
+
+<section class="deep tight"><div class="wrap">
+<span class="eyebrow"><span class="rule"></span>Any doctor</span>
+<h2>Whoever you are, start from nowhere.</h2>
+<div class="doc-rows">
+<div class="drow"><h3>Intern / junior resident<small style="text-transform:none;letter-spacing:0;font-size:13px;color:var(--faint);margin-top:6px">“I just copy yesterday’s dose.”</small></h3><p>Yesterday’s dose was for yesterday’s creatinine. Recalculate in seconds, show your working.</p><p><b>Start:</b> the worked eGFR above.</p></div>
+<div class="drow"><h3>Medical officer, small unit<small style="text-transform:none;letter-spacing:0;font-size:13px;color:var(--faint);margin-top:6px">“No pharmacist to check with.”</small></h3><p>Units, ranges and limits travel with you, offline.</p><p><b>Start:</b> renal + unit conversion.</p></div>
+<div class="drow"><h3>ICU / HDU doctor<small style="text-transform:none;letter-spacing:0;font-size:13px;color:var(--faint);margin-top:6px">“Scores hide their working.”</small></h3><p>Every component scored in view; totals you can defend.</p><p><b>Start:</b> severity scores.</p></div>
+<div class="drow"><h3>Student / aspirant<small style="text-transform:none;letter-spacing:0;font-size:13px;color:var(--faint);margin-top:6px">“Formulas were rote, never used.”</small></h3><p>Use each formula on a real-feeling patient and it stops being rote.</p><p><b>Start:</b> one system a week.</p></div>
+</div></div></section>
+
+<section class="knowmore" id="knowmore"><div class="wrap">
+<span class="eyebrow" style="color:#67e8f9"><span class="rule"></span>KnowMore</span>
+<h2>Every number can go one level deeper.</h2>
+<p class="lead">KnowMore is the layer under the result: <strong>how it is done, why this way, and where doctors fall</strong> — for every calculator, not just the famous ones.</p>
+<div class="km-cols">
+<div class="km-col"><small>Formula</small><h3>How it is done</h3><p>The equation, its version, and what each term is doing — age as a proxy for muscle, weight as a proxy for creatinine generation. No unnamed “score”.</p></div>
+<div class="km-col"><small>Inputs</small><h3>Why we do it this way</h3><p>Why drug labels still dose by Cockcroft–Gault while guidelines stage by eGFR, why units are printed beside every field, why steady state is assumed.</p></div>
+<div class="km-col"><small>Limits</small><h3>Where doctors fall</h3><p>AKI read as CKD, µmol/L read as mg/dL, eGFR used to dose, a score total trusted while one component screams. Named, so you can catch them.</p></div>
+</div></div></section>
+
+<section class="faq" id="faq"><div class="wrap"><div class="faq-grid">
+<div><span class="eyebrow"><span class="rule"></span>FAQ</span>
+<h2 style="margin-top:18px">Before you trust the number.</h2>
+<p class="lead" style="margin-top:20px">Honest answers, including where calculators — ours included — must stop.</p></div>
+<div class="faq-list">
+<details open><summary>eGFR or creatinine clearance — which do I use?<span class="plus">+</span></summary><p>Stage and monitor chronic kidney disease with eGFR (CKD-EPI 2021). Dose most drugs by creatinine clearance (Cockcroft–Gault), because that is what the labels were built on — unless the label itself specifies eGFR. Calculators shows both and says which question each answers.</p></details>
+<details><summary>What if creatinine is rising?<span class="plus">+</span></summary><p>Then neither equation is valid: both assume steady state. In AKI the true GFR is lower than any estimate while creatinine climbs. Trend the creatinine, dose cautiously, and recheck — the limits panel states this on the result screen.</p></details>
+<details><summary>Are the formulas hidden or simplified?<span class="plus">+</span></summary><p>No. The formula, its version, your inputs and the limits are printed with every result. If a number cannot be re-derived from what is on screen, it does not ship.</p></details>
+<details><summary>Does it work offline?<span class="plus">+</span></summary><p>Yes. Calculations, conversions and reference ranges run on the device — a basement ward with no signal is exactly where they are needed.</p></details>
+<details><summary>Does a score replace clinical judgement?<span class="plus">+</span></summary><p>No. Scores summarise; they do not examine the patient. Every score shows its components precisely so you can see when one organ, not the total, should drive your decision.</p></details>
+</div></div></div></section>
+
+<section class="final" id="pricing">
+<span class="eyebrow"><span class="rule"></span>Pricing</span>
+<h2>The number, with meaning.<br>Plans as on the site.</h2>
+<p class="lead">Calculators lives inside StewardMD, beside Drugs, Antibiogram and ICU — so a clearance can walk straight into a renal dose check.</p>
+<div class="panel price-panel"><div class="rows">
+<div class="row"><div class="lab"><b>Calculators</b>Inside StewardMD — renal, cardiac, respiratory, ICU, obstetric, paediatric, scores</div><div class="val blue">In the app</div></div>
+<div class="row"><div class="lab"><b>Units &amp; reference ranges</b>Offline, with every result</div><div class="val blue">Included</div></div>
+<div class="row"><div class="lab"><b>Current plans &amp; pricing</b>See the live plans on stewardmd.in</div><div class="val">On the site</div></div>
+</div></div>
+<div class="ctas"><a class="btn-primary" href="https://stewardmd.in">Try StewardMD</a><a class="btn-ghost" href="#example">Back to the worked eGFR</a></div>
+<p class="disclaimer">Educational tool. Estimates assume steady-state creatinine and typical body composition; verify inputs and units, follow the drug label, and let the treating doctor decide.</p>
+</section>
+
+<section class="card-preview"><div class="wrap">
+<div class="head"><div><span class="eyebrow"><span class="rule"></span>Homepage card</span>
+<h2>How Calculators sits on the homepage.</h2></div>
+<p class="caption" style="max-width:300px">One card, one promise, one KnowMore door — same as every module.</p></div>
+<div class="home-card"><span class="kicker">Calculators</span>
+<h3>From nowhere to <span class="blue">the number, with meaning.</span></h3>
+<p>Right formula, right inputs, right interpretation — eGFR and creatinine clearance side by side, units visible, limits stated. No black box.</p>
+<div class="meta"><span>Renal · Cardiac · ICU · Scores<br>Offline · Formula shown</span><a class="know" href="#knowmore">KnowMore →</a></div>
+</div></div></section>
+</main>
+<footer><div class="wrap">
+<div class="foot-grid">
+<div class="foot-brand"><a class="wordmark" href="#top"><span>Steward<b>MD</b></span></a>
+<p>Everything a doctor needs. Calculators is one module inside StewardMD, by MaiKnowledge.</p></div>
+<div><h4>Calculators</h4><ul><li><a href="#triad">Right formula · inputs · interpretation</a></li><li><a href="#example">Worked eGFR</a></li><li><a href="#everything">Everything it can do</a></li></ul></div>
+<div><h4>Learn</h4><ul><li><a href="#journey">Zero to hero</a></li><li><a href="#walkthrough">Video chapters</a></li><li><a href="#knowmore">KnowMore</a></li></ul></div>
+<div><h4>StewardMD</h4><ul><li><a href="#faq">FAQ</a></li><li><a href="#pricing">Pricing</a></li><li><a href="https://stewardmd.in">stewardmd.in</a></li></ul></div>
+</div>
+<div class="foot-bottom"><span>© MaiKnowledge · StewardMD</span><span>Educational use. The treating doctor decides.</span></div>
+</div></footer>
+<script>
+var films=[
+["Chapter 1 · The question","One creatinine, two questions","Staging vs dosing — why one lab value needs two equations.","eGFR stages. CrCl doses."],
+["Chapter 2 · Units","The µmol/L trap","141 or 1.6 — the same creatinine, a hundred-fold apart on paper.","Read the unit out loud."],
+["Chapter 3 · Renal","eGFR vs CrCl, worked","The 68-year-old above, step by step, formula on screen.","Show the working."],
+["Chapter 4 · Thresholds","Crossing 30","What changes in prescribing when clearance crosses a label threshold.","The label decides."],
+["Chapter 5 · Scores","A score, unpacked","Every component scored in view — find the organ driving the total.","Totals summarise; components explain."],
+["Chapter 6 · Limits","When the number lies","AKI, cachexia, pregnancy, amputation — where estimates bend and break.","Steady state, or stop."]];
+document.getElementById('films').innerHTML=films.map(function(f,i){
+return '<article class="film"><div class="film-frame"><div class="film-top"><span>'+f[0]+'</span><span class="soon"><i></i>Video coming</span></div>'+
+'<div class="film-scene"><svg viewBox="0 0 520 220" role="img" aria-label="'+f[1]+'"><rect x="150" y="25" width="220" height="170" rx="22" fill="#fff" stroke="#bae6fd"/><rect x="175" y="50" width="170" height="34" rx="10" fill="#f0f9ff"/><text x="260" y="74" text-anchor="middle" font-size="20" font-weight="700" fill="#075985">'+["1.6 mg/dL","141 µmol/L","31 · 35","30 mL/min","Σ components","≠ steady"][i]+'</text>'+[0,1,2].map(function(r){return [0,1,2].map(function(c){return '<rect x="'+(182+c*58)+'" y="'+(100+r*30)+'" width="46" height="20" rx="6" fill="'+(r===0&&c===1?'#0284c7':'#e0f2fe')+'"/>'}).join('')}).join('')+'</svg></div>'+
+'<div class="film-bottom"><span class="play"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M6 4l10 6-10 6z" fill="#fff"/></svg></span><div><h3>'+f[1]+'</h3><p>'+f[2]+'</p></div><div class="film-meta">Chapter '+(i+1)+' / 6<br>'+f[3]+'</div></div></div>'+
+'<div class="film-cap"><p><b>What you will see</b>'+f[2]+'</p><p><b>Check before you act</b>'+f[3]+'</p></div></article>'}).join('');
+function calc(){
+var age=+document.getElementById('age').value,wt=+document.getElementById('wt').value,scr=+document.getElementById('scr').value,f=document.getElementById('sex').value==='f';
+if(!(age>0&&wt>0&&scr>0))return;
+var crcl=((140-age)*wt)/(72*scr)*(f?0.85:1);
+var k=f?0.7:0.9,a=f?-0.241:-0.302,r=scr/k;
+var egfr=142*Math.pow(Math.min(r,1),a)*Math.pow(Math.max(r,1),-1.2)*Math.pow(0.9938,age)*(f?1.012:1);
+document.getElementById('crcl').textContent=Math.round(crcl);
+document.getElementById('egfr').textContent=Math.round(egfr);
+var stage=egfr>=90?'G1':egfr>=60?'G2':egfr>=45?'G3a':egfr>=30?'G3b':egfr>=15?'G4':'G5';
+var mean=egfr>=90?'Normal to high eGFR range.':egfr>=60?'Mildly reduced eGFR range.':egfr>=45?'Mildly to moderately reduced range.':egfr>=30?'Moderately to severely reduced range.':egfr>=15?'Severely reduced range.':'Kidney failure range.';
+document.getElementById('stage').textContent='CKD '+stage+' range';
+document.getElementById('meaning').textContent=mean+' Stage by eGFR; dose by CrCl per label.';
+document.getElementById('dose').textContent=crcl<30?'Below 30 — check closely':crcl<50?'Near 30–50 thresholds':'Above common thresholds';
+document.getElementById('unitcheck').textContent=scr+' mg/dL = '+Math.round(scr*88.4)+' µmol/L';
+}
+['age','sex','wt','scr'].forEach(function(id){document.getElementById(id).addEventListener('input',calc)});
+calc();
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove('pre');io.unobserve(e.target)}})},{threshold:.08});
+document.querySelectorAll('[data-rise]').forEach(function(el){el.classList.add('pre');io.observe(el)});
+</script>
+
+</body></html>

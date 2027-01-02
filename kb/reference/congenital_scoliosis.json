@@ -1,6 +1,39 @@
 {
   "id": "congenital_scoliosis",
   "name": "Congenital scoliosis",
+  "hyTerms": [
+    "asymmetric vertebral growth",
+    "Failure of formation",
+    "failure of segmentation",
+    "unilateral unsegmented bar",
+    "VACTERL association",
+    "cord tethering",
+    "dysraphism",
+    "tethered cord",
+    "diastematomyelia",
+    "syrinx",
+    "whole-spine magnetic resonance imaging",
+    "Serial standing radiographs",
+    "Cobb-angle measurement",
+    "Bracing is generally ineffective",
+    "early growth-preserving techniques",
+    "hairy patch",
+    "dimple",
+    "naevus",
+    "Renal ultrasound",
+    "Echocardiography",
+    "Computed tomography with three-dimensional reconstruction",
+    "Idiopathic infantile or early-onset scoliosis",
+    "Neuromuscular scoliosis",
+    "neurofibromatosis",
+    "Spondylocostal or spondylothoracic dysostosis",
+    "hemivertebra excision",
+    "convex growth arrest",
+    "growing rods",
+    "instrumented fusion",
+    "neurosurgical release",
+    "compensatory curves"
+  ],
   "aliases": [
     "congenital spinal deformity",
     "vertebral anomaly scoliosis",
@@ -62,7 +95,7 @@
     "crossLinks": [],
     "management": [
       "Monitor balanced or low-risk curves with serial standing radiographs and Cobb-angle measurement, since progression is driven by the anomaly type and remaining growth",
-      "Offer surgical correction for progressive curves — hemivertebra excision, convex growth arrest, or growth-friendly instrumentation such as growing rods in the young child, and instrumented fusion once growth is complete",
+      "Offer surgical correction for progressive curves: hemivertebra excision, convex growth arrest, or growth-friendly instrumentation such as growing rods in the young child, and instrumented fusion once growth is complete",
       "Address intraspinal anomalies (tethered cord, diastematomyelia, syrinx) identified on whole-spine MRI with neurosurgical release before undertaking deformity correction",
       "Screen for and manage the frequently associated VACTERL anomalies, including echocardiography for cardiac lesions and renal ultrasound for urinary-tract anomalies",
       "Recognise that bracing is largely ineffective for the rigid congenital curve itself and is reserved for accompanying flexible compensatory curves",
@@ -447,6 +480,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "congenital-scoliosis-fig1",
+      "type": "image",
+      "title": "Congenital Scoliosis Types",
+      "src": "v1/kb/media/congenital-scoliosis-fig1.webp",
+      "alt": "Fetus spine with somite inset, anomaly icons, spine model showing hemivertebrae and bars, plus workup panel.",
+      "caption": "Spine diagrams showing formation versus segmentation defects and management. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

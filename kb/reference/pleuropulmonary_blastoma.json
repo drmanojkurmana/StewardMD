@@ -1,6 +1,7 @@
 {
   "id": "pleuropulmonary_blastoma",
   "name": "pleuropulmonary blastoma",
+  "hyTerms": ["dysontogenetic tumour","primitive mesenchyme","germline loss-of-function mutation in DICER1","endoribonuclease","RNase IIIb domain","malignant mesenchymal (cambium) layer","Type I","Type II","Type III","sarcomatous","rhabdomyosarcomatous","primary lung malignancy of early childhood","pulmonary blastoma of adults","DICER1 syndrome","congenital pulmonary airway malformation (CPAM","spontaneous pneumothorax","brain and bone","cystic nephroma","Sertoli-Leydig cell tumour","multinodular goitre","ciliary body medulloepithelioma","nasal chondromesenchymal hamartoma","cerebral metastasis","Contrast-enhanced CT of the chest","Brain MRI","Congenital lobar emphysema","Bronchogenic or other foregut duplication cyst","Pulmonary sequestration","Wilms tumour","Mediastinal germ cell tumour","Type Ir","complete surgical resection","pediatric sarcoma","alkylating agent","anthracycline-based agent","vinca alkaloid","actinomycin based agent","cascade testing","cerebral metastases"],
   "aliases": [
     "PPB",
     "pleuropulmonary blastoma of childhood"
@@ -116,6 +117,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of pleuropulmonary blastoma."
+    },
+    {
+      "id": "pleuropulmonary_blastoma-pleuropulmonary-blastoma-ppb-total-management-ippbr-cog-dicer1-2026",
+      "title": "Pleuropulmonary Blastoma (PPB) Total Management (IPPBR / COG / DICER1 2026)",
+      "page": "/kb/pathways/pleuropulmonary-blastoma-ppb-total-management-ippbr-cog-dicer1-2026.html"
     }
   ],
   "tables": [
@@ -476,6 +482,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "pleuropulmonary-blastoma-fig1",
+      "type": "image",
+      "title": "Pleuropulmonary blastoma types and genetics",
+      "src": "v1/kb/media/pleuropulmonary-blastoma-fig1.webp",
+      "alt": "Medical illustration detailing pleuropulmonary blastoma types I, II, and III across infant chest diagrams alongside a chromosome 14q32 diagram highlighting a germline DICER1 gene mutation.",
+      "caption": "Illustration depicting paediatric thoracic lesions, DICER1 mutation, and types I through III. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

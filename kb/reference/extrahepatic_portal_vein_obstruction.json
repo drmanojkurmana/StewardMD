@@ -1,6 +1,7 @@
 {
   "id": "extrahepatic_portal_vein_obstruction",
   "name": "Extrahepatic portal vein obstruction / cavernoma",
+  "hyTerms": ["portal cavernoma","hepatopetal collateral veins","non-cirrhotic portal hypertension","variceal bleeding","Synthetic liver function","Splenomegaly","hypersplenism","growth retardation","Neonatal umbilical sepsis","catheterisation","prothrombotic states","portal biliopathy","cholestasis","Doppler ultrasound","cavernomatous collaterals","MR portography","Upper gastrointestinal endoscopy","varices","Thrombophilia","myeloproliferative-disorder screening","MR cholangiography","Budd-Chiari syndrome","endoscopic band ligation","non-selective beta-blockers","terlipressin","octreotide","meso-Rex bypass","portosystemic shunt"],
   "aliases": [
     "EHPVO",
     "portal vein thrombosis with cavernoma",
@@ -107,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of extrahepatic portal vein obstruction / cavernoma."
+    },
+    {
+      "id": "extrahepatic_portal_vein_obstruction-extrahepatic-portal-vein-obstruction-ehpvo-total-management-baveno-vii-apasl-iap-pediatric-hepatology",
+      "title": "Extrahepatic Portal Vein Obstruction (EHPVO) Total Management (Baveno VII / APASL / IAP Pediatric Hepatology)",
+      "page": "/kb/pathways/extrahepatic-portal-vein-obstruction-ehpvo-total-management-baveno-vii-apasl-iap-pediatric-hepatology.html"
     }
   ],
   "tables": [
@@ -447,6 +453,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "extrahepatic-portal-vein-obstruction-fig1",
+      "type": "image",
+      "title": "EHPVO: Cavernoma & Biliopathy",
+      "src": "v1/kb/media/extrahepatic-portal-vein-obstruction-fig1.webp",
+      "alt": "Diagram comparing normal portal vein anatomy with extrahepatic portal vein obstruction, showing the portal vein replaced by a network of collateral veins (cavernoma) and compression of the biliary tree.",
+      "caption": "Chronic portal vein occlusion leads to cavernoma formation and potential biliary compression. Illustration: StewardMD original.",
+      "ar": 1.8349
     }
   ]
 }

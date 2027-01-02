@@ -1,6 +1,7 @@
 {
   "id": "lupus_miliaris_disseminatus_faciei",
   "name": "Lupus miliaris disseminatus faciei",
+  "hyTerms": ["epithelioid granulomata","central caseation-like necrosis","caseating epithelioid granulomata","apple-jelly colour","Diascopy","monomorphic reddish-brown to yellowish dome-shaped papules","central face","eyelids and periocular region","lower eyelids","upper cheeks","tuberculid","lupus vulgaris","granulomatous rosacea","Cutaneous sarcoidosis of the face","Demodex folliculitis","Demodex","periorificial","pitted or depressed scars","self-limiting","doxycycline","minocycline","oral tetracyclines","isotretinoin","dapsone","topical corticosteroids","laser resurfacing"],
   "aliases": [
     "LMDF",
     "acne agminata",
@@ -57,12 +58,13 @@
     ],
     "references": [
       "Rook's Textbook of Dermatology",
-      "British Association of Dermatologists clinical guidance"
+      "British Association of Dermatologists clinical guidance",
+      "MHRA Drug Safety Update: isotretinoin (Roaccutane), new safety measures including two prescribers for under-18s and mental health and sexual function monitoring, 31 Oct 2023, updated Jun 2024"
     ],
     "crossLinks": [],
     "management": [
       "Prolonged oral tetracycline-class antibiotics (such as doxycycline or minocycline) as the mainstay, used for their anti-inflammatory rather than antimicrobial effect",
-      "Consider oral isotretinoin or dapsone in refractory or heavily scarring disease",
+      "Consider oral isotretinoin or dapsone in refractory or heavily scarring disease; isotretinoin needs the pregnancy prevention programme for anyone who could become pregnant, a check of mental health and sexual function before and during treatment, and in the UK agreement of two prescribers for patients under 18",
       "Short courses of oral corticosteroids to dampen intense granulomatous inflammation",
       "Discontinue any provoking topical corticosteroids, which act as an aggravating factor",
       "Exclude tuberculosis and sarcoidosis before and during immunomodulatory treatment given the caseation-like granulomata",
@@ -468,6 +470,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "lupus-miliaris-disseminatus-faciei-fig1",
+      "type": "image",
+      "title": "Lupus Miliaris Disseminatus Faciei Pathology",
+      "src": "v1/kb/media/lupus-miliaris-disseminatus-faciei-fig1.webp",
+      "alt": "Diagram of facial eyelid papules accompanied by a circular histology inset of a dermal granuloma showing central caseous necrosis and epithelioid histiocytes.",
+      "caption": "Illustration of facial and eyelid papules with histology demonstrating caseating granulomatous dermatitis. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

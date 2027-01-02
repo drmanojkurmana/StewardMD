@@ -1,6 +1,7 @@
 {
   "id": "scn2a_encephalopathy",
   "name": "SCN2A-related developmental and epileptic encephalopathy",
+  "hyTerms": ["SCN2A","Nav1.2","voltage-gated sodium channel alpha subunit","axon initial segment","Gain-of-function missense variants","persistent current","hyperpolarising shift in activation","Loss-of-function variants","autism and intellectual disability","sodium-channel blockade","sodium-channel-blocking antiseizure medicines","Ohtahara syndrome","infancy with migrating focal seizures","West syndrome","autism spectrum disorder","Episodic ataxia","burst-suppression","multifocal EEG","carbamazepine","phenytoin","lacosamide","ketogenic diet","Prolonged video-EEG","SCN8A-related developmental and epileptic encephalopathy","Dravet syndrome","STXBP1-related encephalopathy","KCNT1-related epilepsy","Pyridoxine-dependent","parental testing"],
   "aliases": [
     "SCN2A encephalopathy",
     "Nav1.2 encephalopathy",
@@ -17,14 +18,14 @@
     "clinicalPearls": [
       "Caused by variants in SCN2A encoding the voltage-gated sodium channel alpha subunit Nav1.2, expressed heavily in the axon initial segment of excitatory neurons during early development.",
       "Age at seizure onset is the single most useful clinical clue to variant mechanism: early-infantile onset (typically first three months) usually reflects gain-of-function, whereas later onset (beyond around the first months) or non-epileptic autism/intellectual disability phenotypes usually reflect loss-of-function.",
-      "Early-onset gain-of-function cases characteristically respond to sodium-channel-blocking antiseizure medicines, while these same agents may worsen seizures in later-onset loss-of-function cases — making the phenotype-guided treatment split a defining feature.",
+      "Early-onset gain-of-function cases characteristically respond to sodium-channel-blocking antiseizure medicines, while these same agents may worsen seizures in later-onset loss-of-function cases: making the phenotype-guided treatment split a defining feature.",
       "Phenotypic spectrum spans benign familial infantile seizures, Ohtahara syndrome, epilepsy of infancy with migrating focal seizures, and West syndrome, alongside autism spectrum disorder and intellectual disability without epilepsy.",
       "Episodic ataxia and later-onset movement phenomena are described, broadening the picture beyond seizures alone.",
       "Most disease-causing variants arise de novo, though inherited variants underlie the milder self-limiting familial infantile seizure phenotype.",
       "Neonatal or early-infantile tonic, focal, and migrating seizures with a burst-suppression or multifocal EEG should prompt sodium-channel gene testing including SCN2A.",
       "Genotype-informed prescribing is central to management, so early genetic diagnosis materially changes the treatment pathway."
     ],
-    "pathophysiology": "SCN2A encodes Nav1.2, a voltage-gated sodium channel alpha subunit concentrated in the axon initial segment and proximal axons of excitatory (glutamatergic) cortical and hippocampal neurons, where it drives action-potential initiation and propagation particularly in immature neurons before Nav1.6 predominates. Gain-of-function missense variants enhance channel activity — through increased persistent current, faster recovery from inactivation, or a hyperpolarising shift in activation — producing neuronal hyperexcitability that manifests as early-infantile seizures; because these channels are so critical in the neonatal period, such variants typically declare themselves in the first weeks to months of life and respond to sodium-channel blockade. Loss-of-function variants (including protein-truncating and some missense changes) reduce excitatory neuronal output; paradoxically this is associated with autism and intellectual disability, and when seizures occur they tend to begin later and may be aggravated by sodium-channel-blocking drugs, reflecting the developmental shift in channel expression. This mechanistic dichotomy — hyperfunction driving early seizures versus hypofunction driving neurodevelopmental impairment and later or drug-sensitive seizures — is the organising principle of the disorder and directly informs pharmacological choices.",
+    "pathophysiology": "SCN2A encodes Nav1.2, a voltage-gated sodium channel alpha subunit concentrated in the axon initial segment and proximal axons of excitatory (glutamatergic) cortical and hippocampal neurons, where it drives action-potential initiation and propagation particularly in immature neurons before Nav1.6 predominates. Gain-of-function missense variants enhance channel activity, through increased persistent current, faster recovery from inactivation, or a hyperpolarising shift in activation, producing neuronal hyperexcitability that manifests as early-infantile seizures; because these channels are so critical in the neonatal period, such variants typically declare themselves in the first weeks to months of life and respond to sodium-channel blockade. Loss-of-function variants (including protein-truncating and some missense changes) reduce excitatory neuronal output; paradoxically this is associated with autism and intellectual disability, and when seizures occur they tend to begin later and may be aggravated by sodium-channel-blocking drugs, reflecting the developmental shift in channel expression. This mechanistic dichotomy, hyperfunction driving early seizures versus hypofunction driving neurodevelopmental impairment and later or drug-sensitive seizures, is the organising principle of the disorder and directly informs pharmacological choices.",
     "additionalDifferentials": [
       "SCN8A-related developmental and epileptic encephalopathy",
       "SCN1A-related Dravet syndrome and GEFS+ spectrum",
@@ -443,6 +444,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "scn2a-encephalopathy-fig1",
+      "type": "image",
+      "title": "SCN2A Encephalopathy Pathophysiology",
+      "src": "v1/kb/media/scn2a-encephalopathy-fig1.webp",
+      "alt": "Diagram of a cortical pyramidal neuron showing NaV1.2 sodium channel gain of function at the axon initial segment inducing neuronal hyperexcitability, accompanied by a burst-suppression EEG tracing.",
+      "caption": "Axon initial segment NaV1.2 channel dysfunction causing hyperexcitability and burst-suppression EEG. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

@@ -1,6 +1,7 @@
 {
   "id": "actinic_keratosis",
   "name": "Actinic Keratosis",
+  "hyTerms": ["dysplastic keratinocytes","ultraviolet radiation","TP53","tumour-suppressor gene","field cancerisation","squamous cell carcinoma","sandpaper-like texture","cryotherapy","curettage","Skin biopsy","Bowen's disease","fluorouracil","imiquimod","diclofenac","ingenol","photodynamic therapy","photoprotection","organ transplant recipients","shave excision","Superficial basal cell carcinoma","Seborrhoeic keratosis","Discoid lupus erythematosus"],
   "aliases": [
     "AK",
     "solar keratosis",
@@ -54,13 +55,15 @@
     ],
     "references": [
       "Fitzpatrick's Dermatology",
-      "Rook's Textbook of Dermatology"
+      "Rook's Textbook of Dermatology",
+      "European Medicines Agency. EMA review of Picato concludes medicine's risks outweigh its benefits (17 April 2020); US FDA approval of tirbanibulin 1% ointment for actinic keratosis of the face or scalp (December 2020)"
     ],
     "crossLinks": [],
     "management": [
       "Lesion-directed treatment of discrete lesions with cryotherapy, curettage or shave excision",
-      "Field-directed therapy for field cancerisation using topical fluorouracil, imiquimod, diclofenac or ingenol, or photodynamic therapy for larger areas",
+      "Field-directed therapy for field cancerisation using topical fluorouracil, imiquimod, diclofenac or tirbanibulin, or photodynamic therapy for larger areas",
       "Strict photoprotection with broad-spectrum sunscreen and sun avoidance for prevention and to reduce recurrence",
+      "Ingenol mebutate is no longer used: it was withdrawn in the EU in 2020 after more skin cancers, mainly squamous cell carcinoma, were seen in treated areas than with imiquimod",
       "Biopsy of thickened, indurated, tender, bleeding or rapidly growing lesions to exclude invasive squamous cell carcinoma",
       "Regular full-skin surveillance for new lesions and other skin cancers given the underlying field change",
       "Intensified surveillance and a lower threshold for treatment in immunosuppressed and transplant patients",
@@ -105,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of actinic keratosis."
+    },
+    {
+      "id": "actinic_keratosis-actinic-keratosis-total-management-aad-2021-2022-eadv-bad",
+      "title": "Actinic Keratosis Total Management (AAD 2021/2022 / EADV / BAD)",
+      "page": "/kb/pathways/actinic-keratosis-total-management-aad-2021-2022-eadv-bad.html"
     }
   ],
   "tables": [
@@ -225,7 +233,7 @@
           "cite": "c1"
         },
         {
-          "parameter": "Topical fluorouracil, imiquimod, diclofenac or ingenol; photodynamic therapy",
+          "parameter": "Topical fluorouracil, imiquimod, diclofenac or tirbanibulin; photodynamic therapy",
           "cells": [
             {
               "text": "Field cancerisation over larger areas"
@@ -429,6 +437,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "actinic-keratosis-fig1",
+      "type": "image",
+      "title": "Actinic Keratosis Histopathology",
+      "src": "v1/kb/media/actinic-keratosis-fig1.webp",
+      "alt": "Diagrammatic skin cross section under solar radiation depicting hyperkeratotic scaling, parakeratosis, atypical basal keratinocytes sparing the basement membrane, and dermal solar elastosis.",
+      "caption": "Skin block illustration demonstrating epidermal parakeratosis, basal atypia, and dermal solar elastosis. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

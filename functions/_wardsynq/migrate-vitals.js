@@ -36,6 +36,7 @@
  */
 
 import { Observation, numericValue } from "../../wardsynq/wardsynq-model.js";
+import { EFFORT } from "../../wardsynq/wardsynq-pews.js";
 import { GovernanceError } from "../../wardsynq/wardsynq-actors.js";
 import { resolveClinicalActor } from "./actor.js";
 import { RecordService } from "./service.js";
@@ -67,6 +68,17 @@ const VITAL_CODES = Object.freeze({
  * (wardsynq-model.js) for exactly this. */
 const ACVPU_CODE = Object.freeze({ code: "80339-5", display: "Level of consciousness (ACVPU)" });
 const ACVPU_LETTERS = Object.freeze(["A", "C", "V", "P", "U"]);
+/* The two observations only a child's score needs. PEWS requires both and no screen recorded either, so it could never
+ * complete. Filed under WardSynQ's own codes, which are the scorer's parameter names: no LOINC code was verified for
+ * them, and an unverified one must not be claimed. Effort is one of the scorer's own words; refill is whole or decimal
+ * seconds. Anything else is skipped and the score stays incomplete, never "normal". */
+const PAEDIATRIC_CODES = Object.freeze({
+  effort: Object.freeze({ code: "respiratoryEffort", display: "Breathing effort", unit: null }),
+  crt: Object.freeze({ code: "capillaryRefillSeconds", display: "Capillary refill time", unit: "s" }),
+});
+const PAEDIATRIC_CODE_SYSTEM = "wardsynq-vitals";
+const EFFORT_WORDS = Object.freeze(Object.values(EFFORT));
+const MAX_CRT_SECONDS = 60;   // a typing check, not a clinical limit
 
 // Strict, because the strip-and-parse this used to do turned "120/80" typed into one box into a
 // systolic of 12080 and "98,6" into 986. See numericValue() in wardsynq-model.js. A value that is
@@ -168,6 +180,23 @@ function vitalsToObservations(input) {
     if (note) obs.sourceText = String(note).slice(0, 400);
     out.push(obs);
   }
+  const effort = String(v.effort == null ? "" : v.effort).trim().toLowerCase();
+  const crt = num(v.crt);
+  for (const [key, value] of [["effort", EFFORT_WORDS.includes(effort) ? effort : null],
+    ["crt", crt !== null && crt > 0 && crt <= MAX_CRT_SECONDS ? crt : null]]) {
+    if (value === null) continue;
+    const spec = PAEDIATRIC_CODES[key];
+    const obs = Observation({
+      id: `${input.idPrefix || "opd-vitals"}-${String(input.ticketId).toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${stamp}-${key}`,
+      patientId: input.patientId, encounterId: input.encounterId || null,
+      category: "vital-signs", code: spec.code, codeSystem: PAEDIATRIC_CODE_SYSTEM,
+      value, unit: spec.unit, effectiveAt: at,
+      source: { system: "wardsynq-native", sourceId: `opd-ticket:${input.ticketId}` },
+    });
+    obs.display = spec.display;
+    if (note) obs.sourceText = String(note).slice(0, 400);
+    out.push(obs);
+  }
   return out;
 }
 
@@ -236,4 +265,4 @@ function displayUnit(unit) {
   return Object.prototype.hasOwnProperty.call(UNIT_WORDS, u) ? UNIT_WORDS[u] : u;
 }
 
-export { MODES, VITAL_CODES, UNIT_WORDS, displayUnit, vitalsMode, patientIdForMrn, vitalsToObservations, vitalsMigration, recordVitals };
+export { MODES, VITAL_CODES, PAEDIATRIC_CODES, UNIT_WORDS, displayUnit, vitalsMode, patientIdForMrn, vitalsToObservations, vitalsMigration, recordVitals };

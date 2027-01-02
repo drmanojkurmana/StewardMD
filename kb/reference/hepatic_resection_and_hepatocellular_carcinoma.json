@@ -1,6 +1,7 @@
 {
   "id": "hepatic_resection_and_hepatocellular_carcinoma",
   "name": "Hepatic Resection, Couinaud Anatomy, and Hepatocellular Carcinoma",
+  "hyTerms": ["Couinaud anatomy","eight independent segments","portal pedicle supply","Cantlie line","gallbladder fossa","functional right and left hemilivers","central stellate scar","delayed venous washout","early arterial enhancement","Milan criteria","vascular invasion","LI-RADS staging","alpha-fetoprotein","Child-Pugh","MELD-Na score","Indocyanine green","ICG","post-hepatectomy liver failure","Intrahepatic cholangiocarcinoma","Colorectal cancer liver metastases"],
   "aliases": [
     "HCC",
     "Couinaud liver segments",
@@ -38,5 +39,40 @@
       "Child-Pugh and MELD-Na score assessment for underlying hepatic functional reserve",
       "Indocyanine green (ICG) clearance testing to predict post-hepatectomy liver failure"
     ]
-  }
+  },
+  "figures": [
+    {
+      "id": "hepatic-resection-and-hepatocellular-carcinoma-fig1",
+      "type": "image",
+      "title": "Hepatocellular Carcinoma CT Phases",
+      "src": "v1/kb/media/hepatic-resection-and-hepatocellular-carcinoma-fig1.webp",
+      "alt": "Paired liver CT scans showing arterial hyperenhancement then washout with enhancing rim capsule.",
+      "caption": "CT shows arterial hyperenhancement with venous washout and capsule. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "hepatic-resection-and-hepatocellular-carcinoma-fig2",
+      "type": "image",
+      "title": "Hepatocellular carcinoma triphasic CT",
+      "src": "v1/kb/media/hepatic-resection-and-hepatocellular-carcinoma-fig2.webp",
+      "alt": "Four axial CT panels showing a focal liver nodule marked by a small black arrow in each panel.",
+      "caption": "Four contrast-phase axial CT panels show a focal nodule in the liver marked by a small black arrow in each panel. The nodule changes attenuation across the contrast phases. Image: Zhenyu Pan, Guozi Yang, Tingting Yuan, Lihua Dong, Lihua Dong, CC BY 4.0, Wikimedia Commons.",
+      "ar": 1.33,
+      "licence": "CC BY 4.0",
+      "author": "Zhenyu Pan, Guozi Yang, Tingting Yuan, Lihua Dong, Lihua Dong",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Triphasic_CT_scan_of_hepatocellular_carcinoma.jpg"
+    }
+  ],
+  "algorithms": [
+    {
+      "id": "hepatic_resection_and_hepatocellular_carcinoma-hepatocellular-carcinoma-hcc-total-management-decision-tree",
+      "title": "Hepatocellular Carcinoma (HCC) Total Management Decision Tree",
+      "page": "/kb/pathways/hepatocellular-carcinoma-hcc-total-management-decision-tree.html"
+    },
+    {
+      "id": "hepatic_resection_and_hepatocellular_carcinoma-hepatocellular-carcinoma-hcc-surgical-timing-decision-tree",
+      "title": "Hepatocellular Carcinoma (HCC) Surgical Timing Decision Tree",
+      "page": "/kb/pathways/hepatocellular-carcinoma-hcc-surgical-timing-decision-tree.html"
+    }
+  ]
 }

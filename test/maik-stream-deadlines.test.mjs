@@ -42,10 +42,10 @@ test("every ending goes through one exit that ALWAYS closes the stream", () => {
   const fin = API.slice(iFin, API.indexOf("const rs = new ReadableStream", iFin));
   assert.match(fin, /controller\.close\(\)/, "must close");
   assert.match(fin, /done: true/, "must emit a done event so the client settles");
-  assert.match(fin, /onText\(full(, usage)?\)/, "usage must still be recorded on every path");
+  assert.match(fin, /onText\(full(, usage(, \w+)?)?\)/, "usage must still be recorded on every path");   // medds: a third arg (stream meta) is allowed
   // the error path must use it too, rather than its own ad-hoc close
   const blk = API.slice(API.indexOf("function streamGeminiToSSE"), API.indexOf("function providerOrder("));
-  assert.match(blk, /catch \(e\) \{\s*try \{ reader\.cancel\(\); \} catch \(e2\) \{\}\s*finish\(controller, "error"\);/,
+  assert.match(blk, /catch \(e\) \{\s*try \{ reader\.cancel\(\); \} catch \(e2\) \{\}\s*(?:await )?finish\(controller, "error"\);/,
     "the catch path must cancel and finish, not hand-roll a close");
 });
 
@@ -73,7 +73,9 @@ test("the streaming call site passes the deadlines through", () => {
   // and a length-capped regex silently stops matching as soon as anything is added to it.
   const i = API.indexOf("streamGeminiToSSE(up,");
   assert.ok(i > 0, "the live-stream call site must exist");
-  const call = API.slice(i, i + 1400);
-  assert.match(call, /idleMs: streamIdleMs\(env\)/, "defaults in the helper are useless if the call site does not pass them");
-  assert.match(call, /totalMs: streamTotalMs\(env\)/, "both bounds must be passed");
+  assert.match(API.slice(i, i + 12000), /\}, _tUp, _lim\)/, "the call must pass the limits object");
+  const lim = API.slice(API.lastIndexOf("const _lim = {", i), i);
+  assert.match(lim, /idleMs: streamIdleMs\(env\)/, "defaults in the helper are useless if the call site does not pass them");
+  assert.match(lim, /totalMs: streamTotalMs\(env\)/, "both bounds must be passed");
 });
+

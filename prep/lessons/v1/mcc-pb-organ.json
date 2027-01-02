@@ -3,7 +3,7 @@
  "module": "mcc-pb-organ",
  "subject": "mcc-professional-behaviours",
  "title": "Organ donation and death determination",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "Death determination must follow a **structured clinical assessment** of irreversible loss of all brain function, including the brainstem. Before any test, the examiner must confirm a known, irreversible cause and exclude confounders such as **hypothermia**, sedative or opioid effects, and severe metabolic disturbance. Correct these and allow adequate clearance time before interpreting findings. Two examinations by separate physicians are standard in Indian and most international practice, with a documented apnoea test where safe.",
@@ -82,6 +82,17 @@
    }
   },
   {
+   "tx": "The coronal CTA shows absent intracranial opacification, the **hollow skull sign**, with a normal inset for contrast. The **internal carotid artery** arrests at the skull base while external carotid branches still opacify. This is an **ancillary test** result showing no intracranial flow in brain death. EEG is less definitive here, since sedatives and hypothermia affect it, so flow studies suit cases where apnoea testing is unsafe.",
+   "say": "This coronal CTA is an ancillary test for brain death used when apnoea testing is unsafe. The brain shows no intracranial opacification, the hollow skull sign, while the normal inset shows what filled vessels look like. The internal carotid arteries arrest at the skull base, yet the external carotid branches still fill normally. Absent intracranial flow on a blood flow study confirms the determination, whereas EEG is less definitive because sedatives and hypothermia can flatten it.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/mcc-pb-organ-gen1.webp",
+    "alt": "Coronal head CTA shows absent intracranial opacification with carotid arrest beside a normal comparison inset.",
+    "caption": "Hollow skull CTA showing absent intracranial flow in brain death, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "**Donation after circulatory death** begins only after a decision to withdraw life support, with the family's consent and prior donor identification. Death is declared by circulatory criteria, meaning irreversible cessation of circulation, and procurement starts only after that determination. Early referral to the donation service allows logistics to be planned before withdrawal. Withdrawal of care and donation referral can run in parallel.",
    "say": "Donation after circulatory death begins only after a decision to withdraw life support, with the family's consent and prior donor identification. Death is declared by circulatory criteria, meaning irreversible cessation of circulation, and procurement starts only after that determination. Early referral to the donation service allows logistics to be planned before withdrawal. Withdrawal of care and donation referral can run in parallel.",
    "vis": {
@@ -118,6 +129,47 @@
     "alt": "Flowchart showing organ donation consent process: donor registration as evidence, then substitute decision-maker role based on patient values, and family discussion if refusal.",
     "caption": "Organ donation consent: registration, substitute decision-makers, and family discussion. Image: , CC BY-SA 4.0, Wikimedia Commons.",
     "ar": 1.5
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Death determination needs a known irreversible cause and exclusion of hypothermia, sedatives, and severe metabolic disturbance before two separate examinations and an apnoea test. When apnoea testing is unsafe, a cerebral blood flow study can show absent intracranial flow, whereas EEG is less definitive. Donation after circulatory death follows a decision to withdraw support, but procurement starts only after circulatory death is declared, and donor registration is evidence of wishes rather than binding consent.",
+   "say": "Death determination needs a known irreversible cause and exclusion of hypothermia, sedatives, and severe metabolic disturbance before two separate examinations and an apnoea test. When apnoea testing is unsafe, a cerebral blood flow study can show absent intracranial flow, whereas EEG is less definitive. Donation after circulatory death follows a decision to withdraw support, but procurement starts only after circulatory death is declared, and donor registration is evidence of wishes rather than binding consent.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Exclude confounders",
+      "Rule out drugs and hypothermia"
+     ],
+     [
+      "Two examiners",
+      "Separate physicians plus apnoea test"
+     ],
+     [
+      "Unsafe apnoea",
+      "Use a cerebral flow study"
+     ],
+     [
+      "Flow finding",
+      "Absent intracranial opacification"
+     ],
+     [
+      "Organ procurement",
+      "Starts only after circulatory death"
+     ],
+     [
+      "Assisted dying",
+      "Keep donation a separate decision"
+     ],
+     [
+      "Donor registration",
+      "Evidence of wishes, not consent"
+     ]
+    ]
    }
   }
  ],

@@ -10,7 +10,7 @@ import { join, dirname } from "node:path";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const require = createRequire(import.meta.url);
 globalThis.window = globalThis;
-for (const f of ["kb/dist/kb.enrichment.js", "kb/dist/kb.enrichment.2.js"]) (0, eval)(readFileSync(join(ROOT, f), "utf8"));
+for (const f of ["kb/dist/kb.othernames.js", "kb/dist/kb.enrichment.js", "kb/dist/kb.enrichment.2.js"]) (0, eval)(readFileSync(join(ROOT, f), "utf8"));
 globalThis.MAIK_AMBIG = require("../kb/ai/ambig-abbrev.js");
 const K = require("../kb-search.js");
 const H = globalThis.KB_ENRICHMENT.byId;
@@ -93,6 +93,7 @@ test("edit distance counts a swapped pair once", () => {
 
 test("typo tolerance does not touch words under 5 letters or real prefixes", () => {
   assert.equal(top("mlaria")[0].id, "MALARIA");                       // 6 letters: corrected
+  assert.ok(top("diabetis", 4).some((d) => d.id === "diabetes_mellitus"), "name typo puts Diabetes Mellitus in top 4 ahead of alias typos");
   const near = K.search(idx, "zzqx", { limit: 3 });
   assert.equal(near.length, 0);                                       // 4 letters: never corrected
   assert.match(top("pneumo")[0].name, /pneumo/i);                     // an unfinished word is not a typo

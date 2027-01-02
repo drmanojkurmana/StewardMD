@@ -1,6 +1,7 @@
 {
   "id": "alpha_thalassemia",
   "name": "Alpha thalassaemia",
+  "hyTerms": ["alpha-globin","HBA1","HBA2","Hb Bart's","HbH","Hb Bart's hydrops fetalis","microcytic hypochromic anaemia","supravital staining","HbH inclusions","splenomegaly","target cells","deferasirox","desferrioxamine","folic acid","iron chelation","oxidant drugs","pre-eclampsia","intrauterine transfusion","thalassaemia trait","HbH disease"],
   "aliases": [
     "HBA1",
     "HBA2",
@@ -57,13 +58,15 @@
     ],
     "references": [
       "Postgraduate Haematology",
-      "Oxford Textbook of Medicine"
+      "Oxford Textbook of Medicine",
+      "US Food and Drug Administration. FDA approves first oral treatment for anemia in thalassemia (Aqvesme, mitapivat). News release"
     ],
     "crossLinks": [],
     "management": [
       "Confirm the diagnosis and reassure silent carriers and those with trait, avoiding inappropriate iron therapy given for presumed iron deficiency",
       "Support erythropoiesis in HbH disease with folic acid supplementation",
       "Transfuse selectively for symptomatic anaemia and during haemolytic or aplastic crises, infection or pregnancy",
+      "Consider mitapivat 100 mg twice daily for adults with anaemia from alpha thalassaemia, now FDA approved; in the non-transfusion-dependent ENERGIZE trial haemoglobin rose by 1 g/dL or more in 42% versus 2% on placebo, and it is prescribed only through a restricted programme because of liver toxicity",
       "Institute iron chelation with an agent such as deferasirox or desferrioxamine where transfusion or increased gut absorption causes iron overload",
       "Monitor for gallstones, splenomegaly and haemolysis, and consider splenectomy for hypersplenism after appropriate vaccination",
       "Avoid oxidant drugs and treat intercurrent infection promptly to prevent haemolytic exacerbation",
@@ -109,6 +112,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of alpha thalassaemia."
+    },
+    {
+      "id": "alpha_thalassemia-alpha-thalassaemia-total-management-tif-2023-bsh-acog-indian-guidelines",
+      "title": "Alpha Thalassaemia Total Management (TIF 2023 / BSH / ACOG / Indian Guidelines)",
+      "page": "/kb/pathways/alpha-thalassaemia-total-management-tif-2023-bsh-acog-indian-guidelines.html"
     }
   ],
   "tables": [
@@ -156,21 +164,6 @@
       "id": "c1",
       "label": "Postgraduate Haematology / Oxford Textbook of Medicine",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 103-4",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Acquired Iron Overload (p39)",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c4",
-      "label": "Tables PDF, Table 104-4",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -660,7 +653,7 @@
           "cite": "c4"
         }
       ],
-      "footnote": "Footnote a: when both alpha alleles on one chromosome are deleted the locus is alpha-thal-1; when a single alpha allele on one chromosome is deleted it is alpha-thal-2. Footnote b text is cut off at the page edge in the source."
+      "footnote": "Footnote a: when both alpha alleles on one chromosome are deleted the locus is alpha-thal-1; when a single alpha allele on one chromosome is deleted it is alpha-thal-2. Footnote b text is cut off at the page edge in the reference."
     }
   ],
   "flowcharts": [
@@ -793,6 +786,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "alpha-thalassemia-fig1",
+      "type": "image",
+      "title": "Alpha Thalassaemia Hematology and Hemoglobin",
+      "src": "v1/kb/media/alpha-thalassemia-fig1.webp",
+      "alt": "Medical illustration of globin tetramers alongside peripheral blood smears showing microcytes, target cells, and supravital-stained erythrocytes with golf-ball precipitated inclusions.",
+      "caption": "Illustration of globin tetramers, target erythrocytes, microcytes, and golf ball inclusion cells. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

@@ -1,6 +1,7 @@
 {
   "id": "hepatopulmonary_syndrome",
   "name": "Hepatopulmonary syndrome",
+  "hyTerms": ["pulmonary microvasculature","portosystemic shunting","nitric oxide production","diffusion-perfusion defect","orthodeoxia and platypnoea","platypnoea and orthodeoxia","alveolar-arterial gradient","intrapulmonary vascular dilatations","intrapulmonary vasodilatation","portopulmonary hypertension","Contrast (bubble) echocardiography","microbubbles in the left heart","intrapulmonary rather than intracardiac shunt","Spider naevi","clubbing","Liver transplantation","supplemental oxygen","alveolar-arterial oxygen gradient","Technetium-labelled macroaggregated albumin lung perfusion scan","Hepatic hydrothorax","Pulmonary arteriovenous malformations","patent foramen ovale","ambulatory oxygen","transcatheter embolisation","pulse oximetry"],
   "aliases": [
     "HPS",
     "hepatopulmonary syndrome"
@@ -105,6 +106,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of hepatopulmonary syndrome."
+    },
+    {
+      "id": "hepatopulmonary_syndrome-hepatopulmonary-syndrome-total-management-aasld-easl-ilts",
+      "title": "Hepatopulmonary Syndrome Total Management (AASLD / EASL / ILTS)",
+      "page": "/kb/pathways/hepatopulmonary-syndrome-total-management-aasld-easl-ilts.html"
     }
   ],
   "tables": [
@@ -445,6 +451,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "hepatopulmonary-syndrome-fig1",
+      "type": "image",
+      "title": "Hepatopulmonary Syndrome Pathophysiology and Shunting",
+      "src": "v1/kb/media/hepatopulmonary-syndrome-fig1.webp",
+      "alt": "Medical illustration of hepatopulmonary syndrome showing liver cirrhosis, basal pulmonary vascular dilatation, microscopic capillary diffusion-perfusion defect, and contrast echocardiography demonstrating delayed microbubbles in left heart chambers.",
+      "caption": "Cirrhotic liver causing pulmonary vascular dilatation, capillary diffusion defects, and delayed cardiac bubbles. Illustration: StewardMD original.",
+      "ar": 1.7921
     }
   ]
 }

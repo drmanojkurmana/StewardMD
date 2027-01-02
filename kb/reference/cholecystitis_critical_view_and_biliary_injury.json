@@ -1,6 +1,7 @@
 {
   "id": "cholecystitis_critical_view_and_biliary_injury",
   "name": "Acute Cholecystitis, Critical View of Safety and Biliary Injury",
+  "hyTerms": ["cystic duct obstruction","transmural gallbladder inflammation","critical view of safety","wall thickening >4 mm","pericholecystic fluid","sonographic Murphy sign","Early laparoscopic cholecystectomy within 72 hours","hepatocystic triangle","cystic plate","only 2 structures seen entering gallbladder","Strasberg Critical View of Safety","Charcot triad","Reynolds pentad","altered mental status","emergency ERCP decompression","Right upper quadrant transabdominal ultrasound","Magnetic resonance cholangiopancreatography","Acute acalculous cholecystitis","Biliary pancreatitis","Acute ascending cholangitis"],
   "aliases": [
     "Cholecystitis",
     "Laparoscopic cholecystectomy",
@@ -36,5 +37,44 @@
       "Magnetic resonance cholangiopancreatography (MRCP) for choledocholithiasis or duct injury",
       "Endoscopic retrograde cholangiopancreatography (ERCP) for therapeutic stone extraction or stenting"
     ]
-  }
+  },
+  "figures": [
+    {
+      "id": "cholecystitis-critical-view-and-biliary-injury-fig1",
+      "type": "image",
+      "title": "Critical View of Safety Anatomy",
+      "src": "v1/kb/media/cholecystitis-critical-view-and-biliary-injury-fig1.webp",
+      "alt": "Surgical illustration of laparoscopic cholecystectomy depicting the critical view of safety, displaying an inflamed gallbladder, cystic plate, cystic artery, cystic duct, and common bile duct.",
+      "caption": "Surgical illustration showing critical view of safety with cystic artery, duct, and plate. Illustration: StewardMD original.",
+      "ar": 1.3333
+    },
+    {
+      "id": "cholecystitis-critical-view-and-biliary-injury-fig2",
+      "type": "image",
+      "title": "Cholecystitis Ultrasound Signs",
+      "src": "v1/kb/media/cholecystitis-critical-view-and-biliary-injury-fig2.webp",
+      "alt": "Gallbladder ultrasound showing gallstones with shadowing, thickened wall and pericholecystic fluid",
+      "caption": "Ultrasound showing gallstones, wall thickening and pericholecystic fluid. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "cholecystitis-critical-view-and-biliary-injury-fig3",
+      "type": "image",
+      "title": "Acute Cholecystitis Ultrasound With Gallstone",
+      "src": "v1/kb/media/cholecystitis-critical-view-and-biliary-injury-fig3.webp",
+      "alt": "Axial gallbladder ultrasound with on-image labels pointing to wall thickening and a shadowing stone.",
+      "caption": "Axial gallbladder ultrasound shows a stone as bright echoes with dark posterior shadowing within the gallbladder, alongside a thickened gallbladder wall. Kept on-image English labels with leader arrows point to the thickened wall and the shadowing stone. Image: Cerevisae, CC BY-SA 4.0, Wikimedia Commons.",
+      "ar": 1.467,
+      "licence": "CC BY-SA 4.0",
+      "author": "Cerevisae",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Acute_cholecystitis_as_seen_on_ultrasound_axial_view.jpg"
+    }
+  ],
+  "algorithms": [
+    {
+      "id": "cholecystitis_critical_view_and_biliary_injury-acute-cholecystitis-critical-view-of-safety-biliary-injury-total-management-tokyo-tg18-sages-wses",
+      "title": "Acute Cholecystitis, Critical View of Safety & Biliary Injury Total Management (Tokyo TG18 / SAGES / WSES)",
+      "page": "/kb/pathways/acute-cholecystitis-critical-view-of-safety-biliary-injury-total-management-tokyo-tg18-sages-wses.html"
+    }
+  ]
 }

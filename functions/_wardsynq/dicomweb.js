@@ -21,6 +21,7 @@
 
 import { checkDestination } from "./webhooks.js";
 import { viewerLaunch } from "./imaging-viewer.js";
+import { validatePacsAi, pacsAiTest } from "./pacs-ai.js";
 
 const str = (v) => (v == null ? "" : String(v).trim());
 const TIMEOUT_MS = 5000;
@@ -95,6 +96,23 @@ const DICOM_KIND = Object.freeze({
       ],
       secrets: [{ key: "credential", label: "Token, or user:password for basic" }],
       validate, test: qidoTest,
+    },
+    /* PACS-AI (pacs-ai.js): the hospital's on-premise imaging-AI platform. WardSynQ signs its
+     * service user in itself (sessions die after about 15 idle minutes), reads scans through
+     * its tenant-scoped DICOMweb proxy, and can bring the AI models' results in as a draft a
+     * doctor confirms. The password is sealed like every connector credential. */
+    pacsai: {
+      label: "PACS-AI (imaging AI platform)",
+      help: "Your PACS-AI server over its https API. WardSynQ signs in as the service user, opens scans from its DICOMweb proxy, and shows AI model results as a draft for a doctor to confirm. Sign the service user in once in PACS-AI and accept its policies first.",
+      settings: [
+        { key: "pacsAiUrl", label: "PACS-AI API base URL (ends in /api)", type: "url", required: true },
+        { key: "tenantId", label: "PACS-AI tenant ID", type: "text", required: true },
+        { key: "email", label: "Service user email", type: "text", required: true },
+        { key: "viewerUrlTemplate", label: "Viewer URL template ({studyInstanceUid}, {accession})", type: "text" },
+        { key: "ohifUrl", label: "OHIF viewer base URL (used when there is no template)", type: "url" },
+      ],
+      secrets: [{ key: "password", label: "Service user password" }],
+      validate: validatePacsAi, test: pacsAiTest,
     },
   },
 });

@@ -107,7 +107,7 @@ try {
   // overlay opens are not animated, as the overlay itself just arrived, so wait past them)
   await sleep(500);
   const navIn = JSON.parse(await ev(`document.querySelector("#smdPrep .pn-tile[data-s=anatomy]").click(); var an=document.getAnimations().filter(function(a){var t=a.effect&&a.effect.target; return t&&t.matches&&t.matches("#smdPrep > .pn-body");}); var k=an.length?an[0].effect.getKeyframes():[]; return JSON.stringify({n:an.length, from:(k[0]&&k[0].transform)||"", op:k[0]?k[0].opacity:null});`));
-  ok(navIn.n === 1 && /translateX\(28px\)/.test(navIn.from) && String(navIn.op) === "0", "a push slides the new screen in from the right: " + JSON.stringify(navIn));
+  ok(navIn.n === 1 && /translateX\(390px\)/.test(navIn.from), "Motion 3: a push slides the new screen in from the right edge on the push spring: " + JSON.stringify(navIn));
   ok(await ev(`var p=document.createElement("p"); p.className="pn-load"; p.textContent="Loading"; document.querySelector("#smdPrep .pn-body").appendChild(p); var b=getComputedStyle(p,"::before"), a=getComputedStyle(p,"::after"), r=b.content!=="none" && parseFloat(getComputedStyle(p).minHeight)>=300 && /pn-shim/.test(a.animationName) && b.boxShadow!=="none"; p.remove(); return r;`) === true, "loading states draw a skeleton with a moving shimmer");
   ok(await until(`return document.querySelectorAll("#smdPrep .pn-mod[data-act=module]").length === 2;`, 10000), "subject lists its 2 modules with questions (empty modules stay hidden, #1525)");
   ok(await ev(`return Array.from(document.querySelectorAll("#smdPrep .pn-sec")).map(function(h){return h.textContent;}).join("|");`) === "Embryology|Upper limb", "sections in taxonomy order");
@@ -141,6 +141,9 @@ try {
       ok(await keyRun("b") === true && await until(`return !!document.querySelector("#smdPrep .pn-fb") && document.querySelector("#smdPrep .pn-opt[data-k='1']").getAttribute("aria-pressed")==="true";`, 2000), "key B answers option B");
       ok(await ev(`return !document.querySelector("#smdPrep .pn-fb.pn-new");`) === true, "a key answer skips the reveal motion");
       ok(await ev(`var b=document.querySelector("#smdPrep .pn-bar [data-act=report]"); return !!b && b.getAttribute("aria-label")==="Report this question" && !!document.querySelector("#smdPrep .pn-bar [data-act=bookmark][aria-label]");`) === true, "bookmark and report are labelled icon buttons in the bar");
+      // More (share, note, report) opens as a popup under its button and closes on a tap outside (class pn-qmenu, not pn-menu: that is the You screen).
+      ok(await ev(`var b=document.querySelector("#smdPrep .pn-bar [data-act=actsmenu]"), m=document.querySelector("#smdPrep .pn-bar .pn-qmenu"); if(!b||!m) return "none"; b.click(); var cs=getComputedStyle(m); return !m.hidden && cs.position==="absolute" && !!m.querySelector("[data-act=report]");`) === true, "More opens the question-actions popup with Report");
+      ok(await ev(`document.querySelector("#smdPrep .pn-body").click(); return document.querySelector("#smdPrep .pn-bar .pn-qmenu").hidden;`) === true, "a tap outside closes it");
       ok(await ev(`var i=document.querySelectorAll("#smdPrep .pn-qseg i"); return (i[0].classList.contains("ok")||i[0].classList.contains("no")) && i[1].classList.contains("cur");`) === true, "the strip marks question 1 right or wrong and lights question 2");
       await swipeRun(-160);
       ok(await until(`return /Question 3 of/.test(document.querySelector("#smdPrep .pn-t p").textContent) && !!document.querySelector("#smdPrep .pn-qw.in-r");`, 2000), "a swipe left past the line moves to the next question, arriving from the right");
@@ -212,7 +215,7 @@ try {
 
   // ---- search within the subject (round 4: a pop slides the previous screen in from the left)
   const navOut = JSON.parse(await ev(`PREP.back(); var an=document.getAnimations().filter(function(a){var t=a.effect&&a.effect.target; return t&&t.matches&&t.matches("#smdPrep > .pn-body");}); var k=an.length?an[0].effect.getKeyframes():[]; return JSON.stringify({n:an.length, from:(k[0]&&k[0].transform)||"", op:k[0]?k[0].opacity:null});`));
-  ok(navOut.n === 1 && /translateX\(-28px\)/.test(navOut.from), "back slides the previous screen in from the left: " + JSON.stringify(navOut));
+  ok(navOut.n === 1 && /translateX\(-117px\)/.test(navOut.from), "Motion 3: back brings the previous screen from a third to the left while the leaving one slides off: " + JSON.stringify(navOut));
   ok(await until(`return !!document.querySelector("#smdPrep [data-act=search]");`, 3000), "the subject screen has a search button");
   await click("#smdPrep [data-act=search]");
   ok(await until(`return document.activeElement && document.activeElement.id === "pnSearch";`, 3000), "search opens with the field focused");
@@ -227,9 +230,17 @@ try {
   // ---- back to home: bookmark count, exam tab
   await ev(`PREP.back(); return 1;`);
   ok(await until(`return !!document.querySelector("#smdPrep #pnHome");`, 5000), "back() unwinds to home");
-  // Round 4: a tab cross-fades (opacity, no travel); Escape goes back with no animation; reduced motion is a fade.
+  // Round 4 (Motion 3, 2026-10-31): a tab pages sideways, no cross-fade; Escape goes back with no animation; reduced motion is a fade.
   const navTab = JSON.parse(await ev(`PREP._host.setExam(PREP._host.exam().id); var an=document.getAnimations().filter(function(a){var t=a.effect&&a.effect.target; return t&&t.matches&&t.matches("#smdPrep > .pn-body");}); var k=an.length?an[0].effect.getKeyframes():[]; return JSON.stringify({n:an.length, from:(k[0]&&k[0].transform)||"", op:k[0]?k[0].opacity:null});`));
-  ok(navTab.n === 1 && !navTab.from && String(navTab.op) === "0", "an exam tab cross-fades the body: " + JSON.stringify(navTab));
+  ok(navTab.n === 1 && navTab.from === "translateY(22px)" && navTab.op == null, "an exam change with no tab tapped slides the body up, no cross-fade: " + JSON.stringify(navTab));
+  // A tab tapped right of the current one pages sideways: the body in from the right edge, the old one out left.
+  await ev(`var H=PREP._host; window.__tb=1; H.push(function pnTabT(){ H.paint(H.bar("Tabs","","back")+'<div class="pn-tabs" role="tablist" aria-label="T"><button type="button" role="tab" class="pn-tab'+(__tb===1?" on":"")+'" aria-selected="'+(__tb===1)+'">One</button><button type="button" role="tab" class="pn-tab'+(__tb===2?" on":"")+'" aria-selected="'+(__tb===2)+'">Two</button></div><div class="pn-body"><p>Tab '+__tb+'</p></div>'); }); return 1;`);
+  await sleep(700);
+  await ev(`document.getAnimations().forEach(function(a){ try { a.finish(); } catch (e) {} }); return 1;`);
+  const tabPg = JSON.parse(await ev(`var tabs=[].slice.call(document.querySelectorAll("#smdPrep .pn-tabs > *")), cur=tabs.findIndex(function(t){return t.classList.contains("on")||t.getAttribute("aria-selected")==="true";}), nx=tabs[cur+1]||null; if(!nx) return JSON.stringify({skip:tabs.length,cur:cur}); nx.dispatchEvent(new PointerEvent("pointerdown",{bubbles:true})); window.__tb=2; PREP._host.nav(0); PREP._host.rerender(); var an=document.getAnimations().filter(function(a){var t=a.effect&&a.effect.target; return t&&t.matches&&t.matches("#smdPrep > .pn-body");}); var k=an.length?an[0].effect.getKeyframes():[]; var g=document.querySelector("body > .pn-ghost"), gk=g&&g.getAnimations()[0]?g.getAnimations()[0].effect.getKeyframes():[]; return JSON.stringify({from:(k[0]&&k[0].transform)||"", op:k[0]?k[0].opacity:null, g:gk.length?gk[gk.length-1].transform:""});`));
+  if (tabPg.skip == null) ok(tabPg.from === "translateX(390px)" && tabPg.op == null && tabPg.g === "translateX(-390px)", "a tab to the right pages the body in from the right and the old one out left: " + JSON.stringify(tabPg));
+  else ok(false, "the test screen has a second tab: " + JSON.stringify(tabPg));
+  await ev(`document.getAnimations().forEach(function(a){ try { a.finish(); } catch (e) {} }); PREP.back(); return 1;`); await sleep(500);
   await sleep(300); await click("#smdPrep [data-act=bookmarks]"); await until(`return /Bookmarks/.test(document.querySelector("#smdPrep .pn-t h1").textContent);`, 3000); await sleep(300);
   const navKey = JSON.parse(await ev(`document.getElementById("smdPrep").dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",bubbles:true})); var an=document.getAnimations().filter(function(a){var t=a.effect&&a.effect.target; return t&&t.matches&&t.matches("#smdPrep > .pn-body");}); var k=an.length?an[0].effect.getKeyframes():[]; return JSON.stringify({n:an.length, from:(k[0]&&k[0].transform)||"", op:k[0]?k[0].opacity:null});`));
   ok(navKey.n === 0 && await ev(`return !!document.querySelector("#smdPrep #pnHome");`) === true, "Escape goes back with no animation: " + JSON.stringify(navKey));
@@ -253,9 +264,10 @@ try {
   await ev(`PREP.back(); PREP.back(); return 1;`);
   // Legacy pattern mocks below; the default Tests 2 hub (data-act=t2-pre) has its own suite
   // (test/run-prep-tests2-ui.mjs), so pin the flag off for this section only.
-  await ev(`try{localStorage.setItem("smd_prep_tests2","0");}catch(e){} return 1;`);
-  await until(`return !!document.querySelector("#smdPrep [data-act=mocks]");`, 3000);
-  await click("#smdPrep [data-act=mocks]");
+  // Mock exam is in the Tests tab (compact home 2026-11-17); its Tests section, not QBank.
+  await ev(`try{localStorage.setItem("smd_prep_tests2","0"); localStorage.setItem("smd_prep_tt","tests");}catch(e){} return 1;`);
+  await until(`return !!document.querySelector("#smdPrep nav .pnv-tab[data-tab=tests]");`, 3000);
+  await click("#smdPrep nav .pnv-tab[data-tab=tests]");
   ok(await until(`return document.querySelectorAll("#smdPrep [data-act=mock]").length === 4;`, 3000), "NEET-PG and INI-CET patterns, full and mini");
   await shot("mocks");
   await click('#smdPrep [data-act=mock][data-v=neet-pg][data-k=mini]');
@@ -290,6 +302,34 @@ try {
   await ev(`PREP._host.setExam("neet-pg"); return 1;`);
   await ev(`PREP.back(); return 1;`);
   ok(await until(`return !PREP.isOpen() && !document.getElementById("smdPrep");`, 3000), "back() on home closes PrepNucleus");
+
+  // ---- Custom module: topics inside a picked subject (owner 2026-12-07)
+  await ev(`PREP.close(); PREP.open(); return 1;`);
+  await until(`return !!document.querySelector("#smdPrep [data-act=custom]");`, 5000);
+  await click("#smdPrep [data-act=custom]");
+  await until(`return !!document.querySelector("#smdPrep [data-act=cmsub]");`, 5000);
+  await click("#smdPrep [data-act=cmsub]");
+  ok(await until(`return !!document.querySelector("#smdPrep .pn-cm-th");`, 5000), "custom module: a picked subject shows its Topics row");
+  await click("#smdPrep .pn-cm-th");
+  ok(await until(`return document.querySelectorAll("#smdPrep [data-act=cmtop]").length > 0;`, 5000), "custom module: the row opens to the subject's topics");
+  await click("#smdPrep [data-act=cmtop]");
+  const cmT = JSON.parse(await ev(`var th=document.querySelector("#smdPrep .pn-cm-th"); return JSON.stringify({ head: th.textContent, on: document.querySelectorAll("#smdPrep [data-act=cmtop].on").length, all: document.querySelector("#smdPrep [data-act=cmtall]").getAttribute("aria-pressed") });`));
+  ok(/1 of \d+ topics/.test(cmT.head) && cmT.on === 1 && cmT.all === "false", "custom module: one topic picked, All topics off: " + JSON.stringify(cmT));
+  await click("#smdPrep [data-act=cmtall]");
+  ok(await until(`return /All \\d+ topics/.test(document.querySelector("#smdPrep .pn-cm-th").textContent);`, 3000), "custom module: All topics clears the pick");
+  if (process.env.SHOTS) await shot("custom-topics");
+
+  // ---- Voice on any practice set (owner 2026-12-07): a mic in the question bar starts Voice mode on this set
+  await ev(`PREP.close(); PREP.open(); return 1;`);
+  await until(`return !!document.querySelector("#smdPrep .pn-home, #smdPrep .pn-body");`, 5000);
+  await ev(`PREP._host.run([{ id: "vt-1", q: "Which nerve supplies the deltoid?", o: ["Axillary", "Radial", "Musculocutaneous", "Ulnar"], a: 0, exp: "The axillary nerve." }, { id: "vt-2", q: "Second?", o: ["a", "b", "c", "d"], a: 1 }], "study", "Voice check"); return 1;`);
+  ok(await until(`return !!document.querySelector("#smdPrep [data-act=v-voicehere]");`, 5000), "voice: every practice question has a mic in its bar");
+  await click("#smdPrep [data-act=v-voicehere]");
+  ok(await until(`return !!document.querySelector("#smdPrep #pvVoice") && !document.querySelector("#smdPrep [data-act=v-voicehere]");`, 5000), "voice: the mic starts Voice mode on this set (voice bar shown, mic gone)");
+  if (process.env.SHOTS) await shot("voice-here");
+  await ev(`PREP._host.run([{ id: "vt-3", q: "Timed?", o: ["a", "b", "c", "d"], a: 0 }], "exam", "Timed check"); return 1;`);
+  ok(await until(`return !!document.querySelector("#smdPrep .pn-q") && !document.querySelector("#smdPrep [data-act=v-voicehere]") && !document.querySelector("#smdPrep #pvVoice");`, 5000), "voice: no mic in a timed test, and the earlier voice session did not follow into it");
+  await ev(`PREP.close(); return 1;`);
 
   // ---- screenshots only: custom module, bookmarks, downloads, My stats
   if (process.env.SHOTS) {

@@ -1,6 +1,7 @@
 {
   "id": "cyclic_vomiting_syndrome",
   "name": "Cyclic vomiting syndrome",
+  "hyTerms": ["stereotyped episodes","well intervals","migraine spectrum","family history of migraine","early morning","cannabinoid hyperemesis","hot bathing","malrotation","Bilious vomiting","papilloedema","ammonia","organic acids","Gastric emptying study","urea cycle","fatty-acid oxidation defects","Adrenal insufficiency","gastroparesis","amitriptyline","propranolol","topiramate","cyproheptadine","ondansetron","triptans","intravenous rehydration","posterior fossa lesion"],
   "aliases": [
     "CVS",
     "cyclical vomiting syndrome",
@@ -57,11 +58,12 @@
     ],
     "references": [
       "Sleisenger and Fordtran's Gastrointestinal and Liver Disease",
-      "Rome Foundation diagnostic criteria for functional gastrointestinal disorders"
+      "Rome Foundation diagnostic criteria for functional gastrointestinal disorders",
+      "MHRA Drug Safety Update: topiramate (Topamax), new safety measures including a pregnancy prevention programme, 20 Jun 2024"
     ],
     "crossLinks": [],
     "management": [
-      "Establish prophylaxis between attacks with anti-migraine agents such as amitriptyline, propranolol or topiramate, using cyproheptadine in younger children",
+      "Establish prophylaxis between attacks with anti-migraine agents such as amitriptyline, propranolol or topiramate, using cyproheptadine in younger children; topiramate is contraindicated in pregnancy for headache prevention, and anyone who could become pregnant needs highly effective contraception under the pregnancy prevention programme",
       "Abort or attenuate episodes early with antiemetics such as ondansetron and consider triptans given the migraine overlap",
       "Provide supportive care during attacks with intravenous rehydration, dextrose-containing fluids, electrolyte correction and a calm, dark, quiet environment",
       "Identify and avoid triggers including psychological or physical stress, sleep deprivation, excitement and fasting",
@@ -108,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of cyclic vomiting syndrome."
+    },
+    {
+      "id": "cyclic_vomiting_syndrome-cyclic-vomiting-syndrome-total-management-anms-cvsa-2019-aga-rome-iv",
+      "title": "Cyclic Vomiting Syndrome Total Management (ANMS / CVSA 2019 / AGA / Rome IV)",
+      "page": "/kb/pathways/cyclic-vomiting-syndrome-total-management-anms-cvsa-2019-aga-rome-iv.html"
     }
   ],
   "tables": [
@@ -457,6 +464,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "cyclic-vomiting-syndrome-fig1",
+      "type": "image",
+      "title": "CVS Diagnostic Pathway",
+      "src": "v1/kb/media/cyclic-vomiting-syndrome-fig1.webp",
+      "alt": "A diagnostic flowchart for cyclic vomiting syndrome, showing clinical features, exclusion criteria, red flags, and management steps for doctors.",
+      "caption": "Clinical decision pathway for cyclic vomiting syndrome diagnosis and management. Illustration: StewardMD original.",
+      "ar": 1.8349
     }
   ]
 }

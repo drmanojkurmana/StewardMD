@@ -1,0 +1,23 @@
+{
+  "name": "@stewardmd/capacitor-endo-capture",
+  "version": "0.1.0",
+  "description": "Endoscopy Clinical Reporting: frames from an external video capture device (USB video class) for the report's 30-second buffer. iOS/iPadOS 17+: AVCaptureDevice external devices. Android: not implemented (reports unavailable). Frames stay on the device and are handed to the app's capture pipeline only.",
+  "capacitor": {
+    "ios": {
+      "src": "ios"
+    },
+    "android": {
+      "src": "android"
+    }
+  },
+  "files": [
+    "ios/Sources",
+    "Package.swift",
+    "android/src/main",
+    "android/build.gradle",
+    "package.json",
+    "README.md"
+  ],
+  "author": "StewardMD",
+  "license": "MIT"
+}

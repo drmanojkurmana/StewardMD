@@ -3,7 +3,7 @@
  "module": "obg-aph",
  "subject": "obstetrics-gynaecology",
  "title": "Antepartum haemorrhage: placenta previa, abruptio placentae and vasa previa",
- "minutes": 6,
+ "minutes": 5,
  "steps": [
   {
    "tx": "**Antepartum haemorrhage** is defined as vaginal bleeding occurring from twenty-four completed weeks of gestation until delivery of the fetus, complicating up to five percent of pregnancies. The two major placental causes are placenta previa and abruptio placentae. Rapid clinical differentiation is vital because maternal and fetal resuscitation protocols, delivery urgency, and surgical approaches differ fundamentally between these conditions.",
@@ -75,6 +75,17 @@
    }
   },
   {
+   "tx": "The scan shows echogenic placenta lying across the internal os over the lower uterine segment. When tissue directly covers the opening it defines **placenta previa**, while an edge within twenty millimetres is low lying. Note the **internal os**, the placenta and the **lower uterine segment** together. Vaginal examination is forbidden until scanning has excluded this arrangement, since touch can trigger torrential bleeding.",
+   "say": "The ultrasound shows the placenta sitting right over the mouth of the womb on the lower segment. Covering the opening marks full previa, while a close edge counts as low lying. Because a finger examination can provoke severe bleeding, no vaginal examination is allowed until an ultrasound has mapped the placenta.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/obg-aph-gen1.webp",
+    "alt": "Transvaginal ultrasound showing placenta covering the internal os over the lower uterine segment.",
+    "caption": "Placenta covering the internal os on ultrasound. Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "**Abruptio placentae** involves premature detachment of a normally situated placenta prior to delivery. Blood may escape vaginally (revealed hemorrhage) or accumulate retroplacentally behind the placenta (concealed hemorrhage). Extensive retroplacental hematomas force thromboplastin into maternal circulation, precipitating disseminated intravascular coagulation, while extravasated blood dissecting into myometrial bundles creates a bruised, purple **Couvelaire uterus**.",
    "say": "Abruptio placentae is the premature detachment of a normally situated placenta. Hemorrhage may be revealed externally or concealed behind the placenta. Retroplacental hematomas release thromboplastin into maternal circulation, triggering DIC and creating a bruised Couvelaire uterus.",
    "vis": {
@@ -120,6 +131,51 @@
       "Sinusoidal FHR upon membrane rupture",
       "Prevent fetal exsanguination",
       "Immediate emergency cesarean section"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Antepartum haemorrhage is vaginal bleeding from twenty four weeks until birth. **Placenta previa** causes painless bright bleeding with a soft uterus, and the placenta covers the internal os. An edge within 20 millimetres is low lying. Digital examination is forbidden until ultrasound excludes previa, because touch can cause torrential bleeding. Abruption is painful detachment of a normally sited placenta, with a woody uterus, revealed or concealed blood, coagulopathy, and sometimes a Couvelaire uterus. Vasa previa is fetal vessels across the os and needs emergency caesarean.",
+   "say": "High-yield for the exam: Antepartum haemorrhage is vaginal bleeding from twenty four weeks until birth. Placenta previa causes painless bright bleeding with a soft uterus, and the placenta covers the internal os. An edge within 20 millimetres is low lying. Digital examination is forbidden until ultrasound excludes previa, because touch can cause torrential bleeding. Abruption is painful detachment of a normally sited placenta, with a woody uterus, revealed or concealed blood, coagulopathy, and sometimes a Couvelaire uterus. Vasa previa is fetal vessels across the os and needs emergency caesarean.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Previa bleeding",
+      "Painless, recurrent, bright red"
+     ],
+     [
+      "Previa uterus",
+      "Soft, relaxed, and non tender"
+     ],
+     [
+      "Low lying placenta",
+      "Edge within 20 millimetres of the os"
+     ],
+     [
+      "Vaginal examination",
+      "Forbidden until scan excludes previa"
+     ],
+     [
+      "Abruption picture",
+      "Painful, dark blood, woody uterus"
+     ],
+     [
+      "Concealed bleeding",
+      "Retroplacental clot, Couvelaire uterus"
+     ],
+     [
+      "Abruption clotting",
+      "Thromboplastin can trigger coagulopathy"
+     ],
+     [
+      "Vasa previa",
+      "Fetal vessels across the os, emergency caesarean"
      ]
     ]
    }

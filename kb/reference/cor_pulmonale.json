@@ -1,6 +1,7 @@
 {
   "id": "cor_pulmonale",
   "name": "Cor pulmonale",
+  "hyTerms": ["pulmonary vascular resistance","alveolar hypoxia","pulmonary arteriolar vasoconstriction","sustained pressure overload","systemic venous congestion","hepatic congestion","peripheral oedema","right ventricular enlargement","Chronic obstructive pulmonary disease","exertional dyspnoea","raised jugular venous pressure","left parasternal heave","hepatomegaly","Echocardiography","right heart catheterisation","Long-term oxygen therapy","Diuretics","metabolic alkalosis","syncope","hypercapnic respiratory failure","pulmonary embolism","Over-diuresis","preload","chronic thromboembolic pulmonary hypertension","Arterial blood gas analysis","Electrocardiography","right ventricular strain","right axis deviation","pulmonary function testing","Constrictive pericarditis","hypoxic pulmonary vasoconstriction","non-invasive ventilation","smoking cessation","pulmonary rehabilitation","secondary polycythaemia"],
   "aliases": [
     "cor pulmonale",
     "pulmonary heart disease",
@@ -106,6 +107,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of cor pulmonale."
+    },
+    {
+      "id": "cor_pulmonale-cor-pulmonale-total-management-esc-ers-2022-gold-2025-ats",
+      "title": "Cor Pulmonale Total Management (ESC/ERS 2022 / GOLD 2025 / ATS)",
+      "page": "/kb/pathways/cor-pulmonale-total-management-esc-ers-2022-gold-2025-ats.html"
     }
   ],
   "tables": [
@@ -153,11 +159,6 @@
       "id": "c1",
       "label": "Harrison's Principles of Internal Medicine / GOLD & ATS guidelines",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 234-7",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -498,6 +499,26 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "cor-pulmonale-fig1",
+      "type": "image",
+      "title": "Cor Pulmonale Pathophysiology",
+      "src": "v1/kb/media/cor-pulmonale-fig1.webp",
+      "alt": "Diagram showing the progression of cor pulmonale from lung disease and hypoxia to pulmonary hypertension, right ventricular hypertrophy, and right heart failure, with associated clinical signs.",
+      "caption": "Lung disease causes hypoxia, pulmonary hypertension, right ventricular hypertrophy, and failure. Illustration: StewardMD original.",
+      "ar": 1.8349
+    },
+    {
+      "id": "cor-pulmonale-fig2",
+      "type": "image",
+      "title": "Cor Pulmonale ECG Changes",
+      "src": "v1/kb/media/cor-pulmonale-fig2.webp",
+      "alt": "Twelve lead ECG with rhythm strip showing peaked P waves, right axis deviation, and right ventricular hypertrophy with strain.",
+      "caption": "Twelve lead ECG showing P pulmonale, right axis deviation, and strain. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

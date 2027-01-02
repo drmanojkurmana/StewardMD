@@ -23,6 +23,9 @@ Usage:
     python bp3d_import.py --src /path/to/human-atlas [--write] [--md]
 
 Never run it as `... | tail -1`: a failing check must fail the shell.
+
+AFTER THIS: run `python3 levels.py --write`. It re-applies the vertebra/rib levels and the curated
+Z-Anatomy links (za_links.py), which a rebuild of the manifest or the living-CT modules drops.
 """
 import argparse
 import gzip

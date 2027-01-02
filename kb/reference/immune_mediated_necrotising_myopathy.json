@@ -1,6 +1,7 @@
 {
   "id": "immune_mediated_necrotising_myopathy",
   "name": "immune mediated necrotising myopathy",
+  "hyTerms": ["Immune-mediated necrotising myopathy","idiopathic inflammatory myopathy","anti-signal-recognition-particle","anti-SRP","anti-3-hydroxy-3-methylglutaryl-coenzyme-A-reductase","anti-HMGCR","membrane-attack complex","myofibre necrosis and regeneration","statins","symmetrical proximal weakness","creatine kinase","dermatomyositis","polymyositis","myositis-specific antibodies","seronegative subgroup","self-limited toxic statin myopathy","Muscle biopsy","sparse inflammatory infiltrate","sarcolemmal MHC-I upregulation","intravenous immunoglobulin","Dysphagia","occult malignancy","aspiration risk","Respiratory muscle weakness","Cardiac involvement","muscular dystrophy","irritable myopathic pattern","Muscle MRI","C5b-9","echocardiography","cardiac MRI","Inclusion body myositis","dysferlinopathy","Corticosteroids","methotrexate","Rituximab"],
   "aliases": [
     "IMNM",
     "Immune-mediated necrotising myopathy",
@@ -164,11 +165,6 @@
       "id": "c1",
       "label": "Firestein & Kelley's Textbook of Rheumatology",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 387-11",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -565,6 +561,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "immune-mediated-necrotising-myopathy-fig1",
+      "type": "image",
+      "title": "Immune-Mediated Necrotising Myopathy Pathology",
+      "src": "v1/kb/media/immune-mediated-necrotising-myopathy-fig1.webp",
+      "alt": "Illustration of immune-mediated necrotising myopathy showing proximal skeletal muscle distribution, sarcolemmal complement deposition, and histology of necrotic muscle fibres undergoing macrophage phagocytosis.",
+      "caption": "Proximal muscle weakness, sarcolemmal complement deposition, necrotic myofibres, and macrophage myophagocytosis. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

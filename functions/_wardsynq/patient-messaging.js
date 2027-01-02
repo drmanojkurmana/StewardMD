@@ -66,9 +66,11 @@ const metaCloud = {
     : !present.accessToken ? "WhatsApp needs the access token." : null),
 
   /** -> { ok: true, providerId } | { ok: false, reason, httpStatus?, detail, retry } */
-  async sendTemplate({ settings, secrets, to, templateName, language, params, fetchImpl }) {
+  async sendTemplate({ settings, secrets, to, templateName, language, params, buttonParam, fetchImpl }) {
     const body = { messaging_product: "whatsapp", recipient_type: "individual", to: str(to), type: "template",
       template: { name: str(templateName), language: { code: str(language) || "en" }, components: [{ type: "body", parameters: (params || []).map((t) => ({ type: "text", text: String(t) })) }] } };
+    // An authentication template carries its code twice: in the body and on the copy-code button.
+    if (buttonParam) body.template.components.push({ type: "button", sub_type: "url", index: "0", parameters: [{ type: "text", text: String(buttonParam) }] });
     let res, text = "";
     try {
       res = await (fetchImpl || fetch)(`${GRAPH}/${encodeURIComponent(str(settings.apiVersion))}/${encodeURIComponent(str(settings.phoneNumberId))}/messages`, {

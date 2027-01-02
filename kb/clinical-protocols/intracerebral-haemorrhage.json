@@ -17,7 +17,7 @@
     "warfarin bleed",
     "DOAC bleed"
   ],
-  "summary": "Rapid CT diagnosis, early smooth systolic BP lowering to 140 mmHg (keep 130 to 150, avoid below 130), immediate anticoagulant reversal with PCC plus vitamin K or specific agents, and early neurosurgical referral for cerebellar haematoma, hydrocephalus or deterioration.",
+  "summary": "Rapid CT diagnosis, early smooth systolic BP lowering to 130 to 140 mmHg (avoid below 130), immediate anticoagulant reversal with PCC plus vitamin K or specific agents, and early neurosurgical referral for cerebellar haematoma, hydrocephalus or deterioration.",
   "sections": [
     {
       "kind": "recognise",
@@ -35,7 +35,8 @@
       "items": [
         "Airway: intubate if GCS 8 or less or airway at risk. Admit to a stroke unit or neuro ICU.",
         "Stop all antithrombotics. Send CBC, PT/INR, aPTT, fibrinogen, renal function, glucose; establish the exact time of the last anticoagulant dose.",
-        "Systolic BP 150 to 220 mmHg (mild to moderate ICH): start treatment within 2 hours of onset, target 140 mmHg (keep 130 to 150 mmHg) and reach it within 1 hour, with smooth, sustained control and little variability (AHA/ASA 2022).",
+        "Systolic BP 140 to 220 mmHg: start treatment as soon as possible, ideally within 6 hours of onset. Target 130 to 140 mmHg within 30 to 60 minutes of starting, then keep control smooth and sustained for several days. (AHA/ASA, 2026.)",
+        "Systolic BP above 220 mmHg: lower it more slowly. A first fall of less than 30% (to about 160 to 180 mmHg) helps avoid kidney injury. (AHA/ASA, 2026.)",
         "Do not lower systolic BP below 130 mmHg (potentially harmful). NICE: the fall should not exceed 60 mmHg within 1 hour; decide case by case if systolic BP is above 220 mmHg or onset is beyond 6 hours.",
         "Do not rapidly lower BP if there is a structural cause, GCS below 6, early surgical evacuation planned, or a massive haematoma with poor prognosis (NICE).",
         "Care bundle (INTERACT3): glucose 110 to 140 mg/dL (6.1 to 7.8 mmol/L) without diabetes or 140 to 180 mg/dL (7.8 to 10 mmol/L) with diabetes; temperature 37.5°C or below; avoid hypoglycaemia."
@@ -45,12 +46,12 @@
       "kind": "treatment",
       "title": "Anticoagulant reversal",
       "items": [
-        "Warfarin with INR 2.0 or more: 4-factor PCC (dose by INR) plus vitamin K 10 mg IV. PCC is preferred over FFP. INR 1.3 to 1.9: PCC may be reasonable. Recheck INR 15 to 60 minutes after PCC.",
+        "Warfarin with INR 2.0 or more: 4-factor PCC (dose by INR) plus vitamin K 10 mg IV. Start reversal as soon as possible, within 60 minutes of arrival (AHA/ASA, 2026). PCC is preferred over FFP. INR 1.3 to 1.9: PCC may be reasonable. Recheck INR 15 to 60 minutes after PCC.",
         "If PCC is not available: FFP 10 to 15 mL/kg IV with vitamin K 10 mg IV (slower, large volume; watch for fluid overload).",
         "Dabigatran: idarucizumab 5 g IV (two 2.5 g doses). If unavailable, give PCC and consider haemodialysis.",
         "Factor Xa inhibitors (apixaban, rivaroxaban, edoxaban): 4-factor PCC 50 units/kg IV. Andexanet alfa was withdrawn from the US market in December 2025 (excess thrombosis in ANNEXA-I) and is not routinely available in India.",
         "Activated charcoal 50 g orally if a DOAC was taken within the previous 2 hours and the airway is protected.",
-        "Unfractionated heparin: protamine 1 mg per 100 units given in the previous 2 to 3 hours (max 50 mg). Enoxaparin within 8 hours: protamine 1 mg per 1 mg enoxaparin (max 50 mg); 8 to 12 hours: 0.5 mg per 1 mg.",
+        "Unfractionated heparin: protamine 1 mg per 100 units given in the previous 2 to 3 hours (max 50 mg). Enoxaparin within 8 hours: protamine 1 mg per 1 mg enoxaparin (max 50 mg); 8 to 12 hours: 0.5 mg per 1 mg. Give protamine slowly, no more than 50 mg in 10 minutes: faster can cause low blood pressure and bronchospasm (AHA/ASA, 2026).",
         "Antiplatelet-associated ICH: do not transfuse platelets unless emergency surgery is planned (worse outcomes in PATCH)."
       ]
     },
@@ -58,9 +59,9 @@
       "kind": "treatment",
       "title": "Neurosurgery and raised ICP",
       "items": [
-        "Refer immediately for evacuation (with or without EVD): cerebellar ICH of 15 mL or more, brainstem compression, hydrocephalus from ventricular obstruction, or neurological deterioration.",
+        "Refer immediately for evacuation (with or without EVD): cerebellar ICH of 15 mL or more, brainstem compression, hydrocephalus from ventricular obstruction, or neurological deterioration. In cerebellar ICH surgery lowers deaths; better recovery is not proven (AHA/ASA, 2026).",
         "IVH or hydrocephalus with reduced consciousness: external ventricular drain.",
-        "Supratentorial lobar or basal ganglia haematoma 30 to 80 mL: minimally invasive evacuation in an experienced centre may improve outcome (ENRICH 2024); craniotomy may be life-saving in a deteriorating patient.",
+        "Supratentorial lobar haematoma 30 to 80 mL with moderate to severe deficit, GCS 5 to 14, age below 80 and pre-stroke mRS 0 to 1: minimally invasive evacuation within 24 to 48 hours of onset is recommended (AHA/ASA, 2026). ENRICH 2024 showed no benefit for basal ganglia haematomas (cohort stopped for futility). Craniotomy may be life-saving in a deteriorating patient. (Critical Care review, 2025; The Bottom Line, 2024; NICE NG128, 2019.)",
         "Raised ICP: head up 30 degrees, analgesia and sedation, normothermia, osmotherapy bolus (mannitol or hypertonic saline) as a bridge to definitive treatment. Do not give corticosteroids."
       ]
     },
@@ -70,8 +71,8 @@
       "items": [
         "Hourly GCS and pupils for the first 24 hours; repeat CT within 24 hours and immediately with any deterioration (haematoma expansion is early).",
         "Swallow screen before oral intake; ECG and troponin; cardiac monitoring.",
-        "VTE: intermittent pneumatic compression from the day of admission; low-dose UFH or LMWH (for example enoxaparin 40 mg SC daily) from 24 to 48 hours once the haematoma is stable. Graduated compression stockings do not help.",
-        "Treat clinical or EEG-confirmed seizures; do not give prophylactic antiseizure drugs. Arrange EEG if consciousness is worse than the haematoma explains."
+        "VTE: intermittent pneumatic compression from the day of admission; low-dose UFH or LMWH (for example enoxaparin 40 mg SC daily) from 24 to 48 hours, only after a repeat CT shows a stable haematoma (AHA/ASA, 2026). Graduated compression stockings do not help.",
+        "Treat clinical or EEG-confirmed seizures. Do not give prophylactic antiseizure drugs routinely; they may be considered if the EEG shows high-risk patterns (rhythmic or periodic) (AHA/ASA, 2026). Arrange EEG if consciousness is worse than the haematoma explains."
       ]
     },
     {
@@ -100,7 +101,7 @@
         "Overshooting BP: systolic below 130 mmHg, or a fall of more than 60 mmHg within 1 hour.",
         "Delaying PCC while waiting for INR or neurosurgical review, or giving PCC without vitamin K for warfarin.",
         "Using FFP alone when PCC is available; giving platelets for antiplatelet-associated ICH.",
-        "Steroids for oedema, prophylactic antiseizure drugs, or compression stockings.",
+        "Steroids for oedema, routine prophylactic antiseizure drugs, or compression stockings.",
         "Missing an underlying aneurysm, AVM or venous sinus thrombosis (anticoagulation is still indicated for CVT with haemorrhage)."
       ]
     }
@@ -108,8 +109,8 @@
   "drugs": [
     {
       "name": "Labetalol",
-      "dose": "10 to 20 mg IV over 1 to 2 minutes, may repeat; then infusion 2 to 8 mg/min",
-      "notes": "Target systolic 140 mmHg (130 to 150). Avoid in asthma, heart block, bradycardia."
+      "dose": "10 to 20 mg IV over 1 to 2 minutes, may repeat; then infusion 0.5 to 2 mg/min; maximum 300 mg in total",
+      "notes": "Target systolic 130 to 140 mmHg. Avoid in asthma, heart block, bradycardia."
     },
     {
       "name": "Nicardipine",
@@ -134,7 +135,7 @@
     {
       "name": "Protamine sulfate",
       "dose": "1 mg per 100 units UFH given in the previous 2 to 3 hours (max 50 mg); 1 mg per 1 mg enoxaparin within 8 hours (max 50 mg)",
-      "notes": "0.5 mg per 1 mg enoxaparin at 8 to 12 hours. Risk of hypotension and anaphylaxis."
+      "notes": "0.5 mg per 1 mg enoxaparin at 8 to 12 hours. Give slowly, no more than 50 mg in 10 minutes. Risk of hypotension and anaphylaxis."
     },
     {
       "name": "Fresh frozen plasma",
@@ -148,6 +149,12 @@
     }
   ],
   "sources": [
+    {
+      "org": "AHA/ASA",
+      "title": "2026 Guideline for the Management of Spontaneous Intracerebral Hemorrhage",
+      "year": 2026,
+      "url": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000541"
+    },
     {
       "org": "AHA/ASA",
       "title": "2022 Guideline for the Management of Patients With Spontaneous Intracerebral Hemorrhage",
@@ -171,6 +178,12 @@
       "title": "Andexanet alfa pulled from US market due to thromboembolic risk",
       "year": 2025,
       "url": "https://www.healio.com/news/cardiology/20251223/andexanet-alfa-pulled-from-us-market-due-to-thromboembolic-risk"
+    },
+    {
+      "org": "Nebraska Stroke Advisory",
+      "title": "Acute Intracerebral Hemorrhage Protocol Guidelines (labetalol dose)",
+      "year": 2021,
+      "url": "https://heart.org/-/media/Files/Affiliates/MWA/Nebraska-ML-Stroke/Hospital-Toolkit/Acute-Intracerebral-Hemorrhage-Protocol-Guidelines.pdf"
     }
   ],
   "review": {
@@ -200,7 +213,7 @@
         {
           "step": "Definitive Medical Management",
           "branch": "Targeted Therapy",
-          "action": "Refer immediately for evacuation (with or without EVD): cerebellar ICH of 15 mL or more, brainstem compression, hydrocephalus from ventricular obstruction, or neurological deterioration."
+          "action": "Refer immediately for evacuation (with or without EVD): cerebellar ICH of 15 mL or more, brainstem compression, hydrocephalus from ventricular obstruction, or neurological deterioration. In cerebellar ICH surgery lowers deaths; better recovery is not proven (AHA/ASA, 2026)."
         },
         {
           "step": "Monitoring & Escalation Thresholds",
@@ -237,8 +250,8 @@
         ],
         [
           "Pharmacotherapy",
-          "Labetalol: 10 to 20 mg IV over 1 to 2 minutes, may repeat; then infusion 2 to 8 mg/min",
-          "First-line disease modifying agent"
+          "Labetalol: 10 to 20 mg IV over 1 to 2 minutes, may repeat; then infusion 0.5 to 2 mg/min; maximum 300 mg in total",
+          "-"
         ],
         [
           "Critical Pitfall",

@@ -2,7 +2,7 @@
  "module": "bio-fatty-acid-oxidation",
  "subject": "biochemistry",
  "title": "Fatty acid beta-oxidation, carnitine shuttle and ketogenesis",
- "minutes": 6,
+ "minutes": 5,
  "refs": [
   "Harper's Illustrated Biochemistry",
   "Lippincott Illustrated Reviews: Biochemistry"
@@ -40,6 +40,17 @@
       "Catalyzes initial dehydrogenation step yielding FADH2"
      ]
     ]
+   }
+  },
+  {
+   "tx": "This image maps the **carnitine shuttle** that carries long chain fats into mitochondria. **CPT1** at the outer membrane swaps CoA for carnitine, and malonyl CoA blocks this step when fat synthesis is active. The translocase then ferries the cargo inward while **CPT2** rebuilds acyl CoA inside the matrix. Read the arrows as a one way entry gate for oxidation.",
+   "say": "This image shows the carnitine shuttle moving long chain fats across the mitochondrial membranes. CPT1 at the outer membrane creates acylcarnitine and is blocked by malonyl CoA during fat synthesis. A translocase carries it inward and CPT2 restores acyl CoA in the matrix for oxidation.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/bio-fatty-acid-oxidation-gen1.webp",
+    "alt": "Three dimensional rendering shows CPT1, translocase and CPT2 moving fats across mitochondrial membranes.",
+    "caption": "Carnitine shuttle ferrying fats into mitochondria, Illustration: StewardMD original.",
+    "ar": 1.3393
    }
   },
   {
@@ -82,6 +93,51 @@
    "tx": "During starvation or untreated diabetic ketoacidosis, massive adipose lipolysis floods the liver with fatty acids. Excessive acetyl-CoA saturates the tricarboxylic acid cycle and is diverted into hepatic **ketogenesis**. Mitochondrial HMG-CoA synthase converts acetyl-CoA to acetoacetate, beta-hydroxybutyrate and acetone. Extrahepatic tissues convert acetoacetate to acetyl-CoA using thiophorase. The liver cannot utilize ketone bodies because it completely lacks thiophorase.",
    "say": "During starvation or diabetic ketoacidosis, excessive acetyl-CoA saturates the Krebs cycle and drives hepatic ketogenesis. Mitochondrial HMG-CoA synthase synthesizes acetoacetate, beta-hydroxybutyrate and acetone. Extrahepatic tissues use acetoacetate via thiophorase. The liver cannot use ketones because it lacks thiophorase.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Long-chain fatty acids are transported across the inner mitochondrial membrane via the carnitine shuttle, utilizing carnitine palmitoyltransferase-1 on the outer membrane, which is inhibited allosterically by malonyl-CoA. Mitochondrial beta-oxidation proceeds via four recurring steps: oxidation by acyl-CoA dehydrogenase generating FADH2, hydration, oxidation generating NADH, and thiolytic cleavage releasing acetyl-CoA. Medium-chain acyl-CoA dehydrogenase deficiency presents in fasting infants with profound hypoketotic hypoglycemia and dicarboxylic aciduria.",
+   "say": "Long-chain fatty acids are transported across the inner mitochondrial membrane via the carnitine shuttle, utilizing carnitine palmitoyltransferase-1 on the outer membrane, which is inhibited allosterically by malonyl-CoA. Mitochondrial beta-oxidation proceeds via four recurring steps: oxidation by acyl-CoA dehydrogenase generating FADH2, hydration, oxidation generating NADH, and thiolytic cleavage releasing acetyl-CoA. Medium-chain acyl-CoA dehydrogenase deficiency presents in fasting infants with profound hypoketotic hypoglycemia and dicarboxylic aciduria.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Rate-limiting beta-oxidation enzyme",
+      "Carnitine palmitoyltransferase-1 CPT-1 on outer mitochondrial membrane"
+     ],
+     [
+      "CPT-1 physiological inhibitor",
+      "Malonyl-CoA synthesized during active fatty acid synthesis"
+     ],
+     [
+      "Beta-oxidation four-step cycle",
+      "Dehydrogenation, hydration, dehydrogenation, thiolysis release of acetyl-CoA"
+     ],
+     [
+      "Palmitate C16 ATP yield",
+      "Net yield of 106 ATP following complete oxidation"
+     ],
+     [
+      "MCAD deficiency hallmark",
+      "Fasting non-ketotic hypoglycemia with elevated plasma acylcarnitines"
+     ],
+     [
+      "MCAD diagnostic urine finding",
+      "C6 to C10 medium-chain dicarboxylic acids"
+     ],
+     [
+      "Odd-chain fatty acid end product",
+      "Propionyl-CoA converted to succinyl-CoA via biotin and B12"
+     ],
+     [
+      "Peroxisomal very long chain oxidation",
+      "Initial oxidation of fatty acids exceeding 22 carbons"
+     ]
+    ]
+   }
   }
  ],
  "v": 1,

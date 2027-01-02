@@ -24,6 +24,8 @@ export function normalizeResearchQuery(q) {
 // TTL is applied by the handler (~7 days). A cache HIT must NOT burn a daily evidence-review slot.
 export const RESEARCH_CACHE_PREFIX = "maik:research:v1:";
 export function researchCacheKey(hash) { return RESEARCH_CACHE_PREFIX + String(hash == null ? "" : hash); }
+export const RESEARCH_EVPROOF_CACHE_PREFIX = "maik:research:v2p:";
+export function researchEvProofCacheKey(hash) { return RESEARCH_EVPROOF_CACHE_PREFIX + String(hash == null ? "" : hash); }
 
 // The handler calls the daily-cap gate (gateAndCount) ONLY when this returns true — i.e. a genuine
 // cache MISS that will hit the LLM. A cache hit returns cachedHit=true, so no slot is consumed.
@@ -34,6 +36,8 @@ export function researchConsumesSlot(cacheHit) { return !cacheHit; }
 // and so the retrieval allow-list never leaks into query REFUSAL (it filters sources, not topics).
 export const RESEARCH_PUBTYPE_FILTER =
   "(Practice Guideline[ptyp] OR Guideline[ptyp] OR systematic review[ptyp] OR Meta-Analysis[ptyp])";
+// Evidence Review with abstracts (smd_maik_evproof, default OFF) also reads randomised trials.
+export const RESEARCH_EVPROOF_PUBTYPE_FILTER = RESEARCH_PUBTYPE_FILTER.replace(/\)$/, ' OR "Randomized Controlled Trial"[ptyp])');
 
 // ── PubMed query sanitization ────────────────────────────────────────────────
 // PubMed treats "and"/"or"/"not" as BOOLEAN OPERATORS, so a natural-language question like
@@ -48,8 +52,11 @@ const RESEARCH_STOP = new Set((
   "our your my his her they them we us i you he she as also more most least much many any some each " +
   "best better worse worst superior inferior same equal give given single answer please tell think about " +
   "compare comparison between difference good bad prefer preferred choice choose better-or-worse " +
-  "use used using role effect effects efficacy safety patient patients adult adults case cases per over " +
+  "use used using role effect effects efficacy safety patient patients case cases per over " +
   "just also only even still yet now here there really actually simply kindly want need get " +
+  "happen happened happens happening occur occurred occurs occurring start started starts starting " +
+  "begin began begun beginning exist existed exists mean means meant explain elaborate detail details " +
+  "reason reasons something anything everything nothing thing things way ways time times year years date dates " +
   "one two three four five six seven eight nine ten so them"
 ).split(/\s+/));
 
@@ -82,17 +89,50 @@ export function sourceOnTopic(title, keywords) {
   return false;
 }
 
+export function sourceOnTopicText(text, keywords) {
+  const t = String(text || "").toLowerCase();
+  for (var i = 0; i < (keywords || []).length; i++) {
+    var w = String(keywords[i] || "").toLowerCase();
+    if (!w) continue;
+    if (w.length >= 5) {
+      if (t.indexOf(w) >= 0) return true;
+    } else if (w.length >= 2) {
+      const re = new RegExp("\\b" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b");
+      if (re.test(t)) return true;
+    }
+  }
+  return false;
+}
+
 // Retrieval topic WITH follow-up context. Use the current question's keywords; but when the question
 // is a pure follow-up carrying NO topic keyword of its own ("which is better?", "what do you think?",
 // "one answer", "why?") — everything filtered as filler — fall back to the most recent PRIOR user turn
 // that HAS a topic, so the search stays on what's under discussion. `history` is [{q, a}, ...] (recent
 // last). A question that names ANY topic term of its own (even a short one like "DKA") uses itself.
 export function researchTopic(q, history) {
-  if (researchKeywords(q).length) return researchTermFor(q);
+  const qRaw = String(q == null ? "" : q).trim();
+  const qKw = researchKeywords(qRaw);
   const h = Array.isArray(history) ? history : [];
-  for (var i = h.length - 1; i >= 0; i--) {
-    var pq = (h[i] && (h[i].q || h[i].question)) || "";
-    if (pq && researchKeywords(pq).length) return researchTermFor(pq + " " + q) || researchTermFor(pq);
+  // Short anaphoric follow-up with a standalone pronoun ("When was it first reported?", "What is the dose of that?")
+  // keeps its own keywords AND inherits the prior turn's topic when the prior topic is not already named.
+  const wordCount = qRaw ? qRaw.split(/\s+/).length : 0;
+  const hasPronoun = /\b(?:it|its|that|they|them|those)\b/i.test(qRaw) ||
+    (/^(?:when|where|who|why|how|what)\b/i.test(qRaw) && /\b(?:this|these)\b/i.test(qRaw) && !/\bthis\s+[a-z]{3,}/i.test(qRaw));
+  if (!qKw.length || (wordCount <= 10 && hasPronoun && h.length)) {
+    for (var i = h.length - 1; i >= 0; i--) {
+      var pq = (h[i] && (h[i].q || h[i].question)) || "";
+      var pa = (h[i] && (h[i].a || h[i].answer)) || "";
+      var pk = researchKeywords(pq);
+      if (pk.length) {
+        if (!qKw.length) return researchTermFor(pq + " " + qRaw) || researchTermFor(pq);
+        var already = pk.some(function (w) { return qKw.indexOf(w) >= 0; });
+        if (!already) return researchTermFor(pq + " " + qRaw) || researchTermFor(qRaw);
+        break;
+      }
+      if (!qKw.length && pa && researchKeywords(pa).length) {
+        return researchTermFor(pa);
+      }
+    }
   }
-  return researchTermFor(q);
+  return researchTermFor(qRaw);
 }

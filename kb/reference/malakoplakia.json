@@ -1,6 +1,7 @@
 {
   "id": "malakoplakia",
   "name": "Malakoplakia",
+  "hyTerms": ["phagocytosed bacteria","coliform organisms","Incompletely degraded bacterial fragments","mineralisation","calcium and iron","laminated Michaelis-Gutmann bodies","engorged macrophages","soft plaques and nodules","immunosuppression","chronic infection","chronic granulomatous inflammatory condition","Escherichia coli","urinary tract","bladder","kidneys","gastrointestinal tract","malignancy","soft yellow-brown mucosal plaques or nodules","Michaelis-Gutmann body","laminated calcified inclusion","von Hansemann cells","fluoroquinolones","trimethoprim-sulfamethoxazole","Surgical excision","Obstructive uropathy","renal impairment","Biopsy","von Hansemann macrophages","von Kossa","Perls","periodic acid-Schiff","Cystoscopy","Xanthogranulomatous pyelonephritis","Tuberculosis","Inflammatory pseudotumour","Whipple disease","bethanechol","ascorbic acid"],
   "aliases": [
     "malacoplakia",
     "Michaelis-Gutmann body disease",
@@ -106,6 +107,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of malakoplakia."
+    },
+    {
+      "id": "malakoplakia-malakoplakia-total-management-eau-aua-idsa",
+      "title": "Malakoplakia Total Management (EAU / AUA / IDSA)",
+      "page": "/kb/pathways/malakoplakia-total-management-eau-aua-idsa.html"
     }
   ],
   "tables": [
@@ -457,6 +463,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "malakoplakia-fig1",
+      "type": "image",
+      "title": "Malakoplakia Endoscopy and Histopathology",
+      "src": "v1/kb/media/malakoplakia-fig1.webp",
+      "alt": "Cutaway diagram of urinary bladder mucosa with yellow plaques, accompanied by a histology circular inset demonstrating foamy histiocytes with concentric targetoid Michaelis-Gutmann bodies.",
+      "caption": "Cystoscopic yellow mucosal plaques and histology showing foamy histiocytes and targetoid bodies. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

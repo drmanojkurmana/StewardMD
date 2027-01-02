@@ -1,6 +1,7 @@
 {
   "id": "fascioliasis",
   "name": "Fascioliasis",
+  "hyTerms": ["necrotic migratory tracks","eosinophilic inflammatory response","ductal hyperplasia","biliary injury","Ectopic migration","Fasciola hepatica","Fasciola gigantica","watercress","encysted metacercariae","hepatomegaly","marked eosinophilia","biliary colic","obstructive jaundice","serology","diagnostic test of choice","hypodense migratory tracks","praziquantel is ineffective","Acute cholangitis","triclabendazole resistance","stool microscopy","operculated eggs","Bile or duodenal aspirate examination","Full blood count","Liver function tests","ERCP","Clonorchis","Opisthorchis","Pyogenic or amoebic liver abscess","toxocariasis","nitazoxanide","biliary fibrosis","recurrent cholangitis"],
   "aliases": [
     "Fasciola hepatica",
     "Fasciola gigantica",
@@ -109,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of fascioliasis."
+    },
+    {
+      "id": "fascioliasis-fascioliasis-fasciolopsiasis-total-management-who-cdc-idsa",
+      "title": "Fascioliasis & Fasciolopsiasis Total Management (WHO / CDC / IDSA)",
+      "page": "/kb/pathways/fascioliasis-fasciolopsiasis-total-management-who-cdc-idsa.html"
     }
   ],
   "tables": [
@@ -156,11 +162,6 @@
       "id": "c1",
       "label": "Manson's Tropical Diseases / Mandell, Douglas and Bennett's Principles and Practice of Infectious Diseases",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 219-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -682,6 +683,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "fascioliasis-fig1",
+      "type": "image",
+      "title": "Fasciola Life Cycle",
+      "src": "v1/kb/media/fascioliasis-fig1.webp",
+      "alt": "Diagram illustrating the Fasciola life cycle, including human infection via contaminated plants, larval migration, and adult flukes in bile ducts, with insets of adult fluke and egg.",
+      "caption": "Fasciola life cycle showing human infection, larval migration, and adult flukes. Image: CDC, CC0/PD, Wikimedia Commons.",
+      "ar": 1.3057
     }
   ]
 }

@@ -5,6 +5,7 @@ import StewardMDWatchCore
 /// logging, sharing and destructive-action confirmation through the existing model.
 struct CommandCenterView: View {
     @ObservedObject var model = CodeBlueLiveModel.shared
+    var chartLabel = ""
     var onExport: (String) -> Void = { _ in }
     var onClose: () -> Void = {}
     @State private var showShare = false
@@ -61,10 +62,16 @@ struct CommandCenterView: View {
             Button("Record ROSC") { model.logROSC() }
             Button("Cancel", role: .cancel) {}
         } message: { Text("Add return of spontaneous circulation to the timeline. Session controls remain on the watch.") }
-        .confirmationDialog("Export to the current patient record?", isPresented: $showExport, titleVisibility: .visible) {
-            Button("Export record") { onExport(model.codeSheetText()) }
+        .confirmationDialog(chartLabel.isEmpty ? "No shared patient selected" : "Export to \(chartLabel)?",
+                            isPresented: $showExport, titleVisibility: .visible) {
+            if !chartLabel.isEmpty {
+                Button("Export record") { onExport(model.codeSheetText()) }
+            }
             Button("Cancel", role: .cancel) {}
-        } message: { Text("Confirm the correct patient is open in StewardMD. Without a patient in context, the record remains on this iPhone.") }
+        } message: {
+            Text(chartLabel.isEmpty ? "Open the shared patient on iPhone and reopen Code Blue." :
+                    "Check the patient before adding this record to the timeline.")
+        }
     }
 }
 

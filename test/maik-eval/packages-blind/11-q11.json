@@ -1,0 +1,312 @@
+{
+ "package": {
+  "schema": "steward-rag-1",
+  "hospitalId": "GIMSR",
+  "patientCase": {},
+  "reasoning": {
+   "gate": null,
+   "dominantSystem": null,
+   "differential": []
+  },
+  "grounding": [
+   {
+    "diseaseId": "vitamin_b12_deficiency",
+    "name": "Vitamin B12 deficiency",
+    "class": "non_infective",
+    "knowledge": [
+     {
+      "section": "harrison.pearl",
+      "text": "Classically causes a macrocytic megaloblastic anaemia, but neurological features can appear before anaemia and even with normal blood counts",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine / WHO nutrition guidance",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Subacute combined degeneration of the cord produces symmetrical distal paraesthesiae, loss of proprioception and vibration sense, and an unsteady gait",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine / WHO nutrition guidance",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Autoimmune loss of gastric intrinsic factor (pernicious anaemia) and prior gastric or terminal ileal surgery are common mechanisms of malabsorption",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine / WHO nutrition guidance",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Strict vegetarian and vegan diets, common in parts of India, are an important dietary cause because the vitamin is almost exclusively of animal origin",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine / WHO nutrition guidance",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "A blood film may show oval macrocytes and hypersegmented neutrophils; marrow is megaloblastic",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine / WHO nutrition guidance",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Serum cobalamin can be borderline, so raised methylmalonic acid and homocysteine are useful confirmatory markers",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine / WHO nutrition guidance",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Replacement reverses the anaemia reliably, but longstanding neurological damage may only partially recover, making early treatment important",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine / WHO nutrition guidance",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Correcting B12 with folate alone can precipitate or worsen neurological deterioration, so B12 status must be assessed before treating a megaloblastic anaemia",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine / WHO nutrition guidance",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Full blood count and blood film for macrocytosis and hypersegmented neutrophils",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine / WHO nutrition guidance",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Serum cobalamin, with methylmalonic acid and homocysteine when the level is equivocal",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine / WHO nutrition guidance",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Anti-intrinsic factor and anti-parietal cell antibodies for pernicious anaemia",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine / WHO nutrition guidance",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Reticulocyte count and haemolysis markers as ineffective erythropoiesis can raise LDH and bilirubin",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine / WHO nutrition guidance",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Assessment for malabsorption and coexisting iron or folate deficiency",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine / WHO nutrition guidance",
+       "page": null
+      }
+     },
+     {
+      "section": "management",
+      "text": "Cobalamin replacement with intramuscular hydroxocobalamin for pernicious anaemia and malabsorptive causes and oral cyanocobalamin for dietary deficiency",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine / WHO nutrition guidance",
+       "page": null
+      }
+     },
+     {
+      "section": "management",
+      "text": "Lifelong parenteral maintenance therapy in pernicious anaemia and after gastric or terminal ileal surgery",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine / WHO nutrition guidance",
+       "page": null
+      }
+     },
+     {
+      "section": "management",
+      "text": "Dietary counselling and supplementation for strict vegetarians and vegans, in whom intake is the limiting factor",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine / WHO nutrition guidance",
+       "page": null
+      }
+     },
+     {
+      "section": "management",
+      "text": "Correct coexisting iron and folate deficiency, avoiding folate replacement alone as it can precipitate or worsen neurological deterioration",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine / WHO nutrition guidance",
+       "page": null
+      }
+     },
+     {
+      "section": "management",
+      "text": "Monitor the reticulocyte and haematological response and watch for hypokalaemia during recovery",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine / WHO nutrition guidance",
+       "page": null
+      }
+     },
+     {
+      "section": "management",
+      "text": "Treat neurological features early, as recovery from subacute combined degeneration depends on prompt replacement, referring to neurology for severe deficits",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine / WHO nutrition guidance",
+       "page": null
+      }
+     },
+     {
+      "section": "management",
+      "text": "Endoscopic surveillance for gastric neoplasia in confirmed pernicious anaemia",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine / WHO nutrition guidance",
+       "page": null
+      }
+     }
+    ],
+    "provenance": [
+     "Harrison's Principles of Internal Medicine / WHO nutrition guidance"
+    ],
+    "drugRefs": [],
+    "aliases": ""
+   }
+  ],
+  "retrieved": [
+   {
+    "chunkId": "vitamin_b12_deficiency#management#4",
+    "diseaseId": "vitamin_b12_deficiency",
+    "section": "management",
+    "text": "Correct coexisting iron and folate deficiency, avoiding folate replacement alone as it can precipitate or worsen neurological deterioration",
+    "source": {
+     "ref": "Harrison's Principles of Internal Medicine / WHO nutrition guidance",
+     "page": null
+    },
+    "score": 48.111
+   },
+   {
+    "chunkId": "vitamin_b12_deficiency#management#6",
+    "diseaseId": "vitamin_b12_deficiency",
+    "section": "management",
+    "text": "Treat neurological features early, as recovery from subacute combined degeneration depends on prompt replacement, referring to neurology for severe deficits",
+    "source": {
+     "ref": "Harrison's Principles of Internal Medicine / WHO nutrition guidance",
+     "page": null
+    },
+    "score": 43.291
+   },
+   {
+    "chunkId": "vitamin_b12_deficiency#management#1",
+    "diseaseId": "vitamin_b12_deficiency",
+    "section": "management",
+    "text": "Cobalamin replacement with intramuscular hydroxocobalamin for pernicious anaemia and malabsorptive causes and oral cyanocobalamin for dietary deficiency",
+    "source": {
+     "ref": "Harrison's Principles of Internal Medicine / WHO nutrition guidance",
+     "page": null
+    },
+    "score": 37.52
+   },
+   {
+    "chunkId": "vitamin_b12_deficiency#management#2",
+    "diseaseId": "vitamin_b12_deficiency",
+    "section": "management",
+    "text": "Lifelong parenteral maintenance therapy in pernicious anaemia and after gastric or terminal ileal surgery",
+    "source": {
+     "ref": "Harrison's Principles of Internal Medicine / WHO nutrition guidance",
+     "page": null
+    },
+    "score": 32.7
+   },
+   {
+    "chunkId": "vitamin_b12_deficiency#management#3",
+    "diseaseId": "vitamin_b12_deficiency",
+    "section": "management",
+    "text": "Dietary counselling and supplementation for strict vegetarians and vegans, in whom intake is the limiting factor",
+    "source": {
+     "ref": "Harrison's Principles of Internal Medicine / WHO nutrition guidance",
+     "page": null
+    },
+    "score": 32.7
+   },
+   {
+    "chunkId": "vitamin_b12_deficiency#management#5",
+    "diseaseId": "vitamin_b12_deficiency",
+    "section": "management",
+    "text": "Monitor the reticulocyte and haematological response and watch for hypokalaemia during recovery",
+    "source": {
+     "ref": "Harrison's Principles of Internal Medicine / WHO nutrition guidance",
+     "page": null
+    },
+    "score": 32.7
+   },
+   {
+    "chunkId": "vitamin_b12_deficiency#management#7",
+    "diseaseId": "vitamin_b12_deficiency",
+    "section": "management",
+    "text": "Endoscopic surveillance for gastric neoplasia in confirmed pernicious anaemia",
+    "source": {
+     "ref": "Harrison's Principles of Internal Medicine / WHO nutrition guidance",
+     "page": null
+    },
+    "score": 32.7
+   },
+   {
+    "chunkId": "vitamin_b12_deficiency#harrison.pitfall#1",
+    "diseaseId": "vitamin_b12_deficiency",
+    "section": "harrison.pitfall",
+    "text": "Treating megaloblastic anaemia with folate alone and masking or worsening B12-related neurological disease",
+    "source": {
+     "ref": "Harrison's Principles of Internal Medicine / WHO nutrition guidance",
+     "page": null
+    },
+    "score": 28.758
+   }
+  ],
+  "treatment": null,
+  "refs": {
+   "drug": [],
+   "calculators": [],
+   "icuProtocols": [],
+   "stewardship": []
+  },
+  "topicMatch": {
+   "matched": true,
+   "topic": "vitamin b12 neurological schedule",
+   "grounded": "Vitamin B12 deficiency"
+  },
+  "question": "Vitamin B12 deficiency with neurological symptoms: dose and schedule",
+  "protocol": {
+   "id": "vitamin-b12-and-folate-deficiency",
+   "title": "Vitamin B12 and folate deficiency (adult)",
+   "summary": "Test when a symptom and a risk factor coexist. Treat B12 deficiency with IM hydroxocobalamin 1 mg (three times weekly for 2 weeks, or alternate days if neurological, then every 2 to 3 months) or oral B12 at least 1 mg daily where suitable; never give folic acid alone until B12 deficiency is excluded or treated.",
+   "lines": [
+    "Hydroxocobalamin: 1 mg IM three times weekly for 2 weeks, then 1 mg every 3 months; with neurological involvement 1 mg IM on alternate days until no further improvement, then 1 mg every 2 months. Lifelong in autoimmune gastritis, total gastrectomy or terminal ileal resection.",
+    "Cyanocobalamin (oral): 1 mg orally daily for malabsorption or in pregnancy and breastfeeding; 50 to 150 micrograms daily can suffice for purely dietary deficiency. Increase to the maximum licensed dose or switch to IM if response is poor.",
+    "Folic acid (treatment): 5 mg orally daily for 4 months; if the cause persists, 5 mg every 1 to 7 days. Only when B12 is replete or being replaced.",
+    "Folic acid (neural tube defect prevention): 400 micrograms orally daily from before conception to 12 weeks; 5 mg daily if high risk. High risk: previous NTD, diabetes, antiepileptic drugs, BMI 30 or more, sickle cell disease, malabsorption.",
+    "Offer testing when at least 1 symptom or sign and at least 1 risk factor are present; use judgement if there is a symptom but no risk factor (NICE NG239).",
+    "Total B12 below 180 ng/L (133 pmol/L) or active B12 (holotranscobalamin) below 25 pmol/L confirms deficiency; 180 to 350 ng/L (133 to 258 pmol/L) or 25 to 70 pmol/L is indeterminate (NICE). Use local laboratory cut-offs where they differ.",
+    "Folate: serum folate is the first-line test; below 7 nmol/L (3 micrograms/L) indicates deficiency (BSH). Always check B12 at the same time.",
+    "No neurological involvement: hydroxocobalamin 1 mg IM three times a week for 2 weeks, then 1 mg every 3 months. Neurological involvement: 1 mg IM on alternate days until no further improvement, then 1 mg every 2 months, with urgent haematology or neurology advice.",
+    "Lifelong IM replacement for autoimmune gastritis, total gastrectomy or complete terminal ileal resection. Other malabsorption (coeliac disease, partial gastrectomy, bariatric surgery): consider IM, or oral at least 1 mg daily.",
+    "Dietary deficiency: dietary advice and oral cyanocobalamin (at least 1 mg daily in pregnancy or breastfeeding); IM if neurological or haematological disease could deteriorate quickly, or adherence is a concern.",
+    "If only cyanocobalamin injection is available, it is retained less well and given more often (for example 1 mg IM daily or on alternate days for 1 to 2 weeks, then weekly, then monthly).",
+    "Folic acid 5 mg orally daily for 4 months (longer if the cause persists), only once B12 deficiency is excluded or B12 treatment has started: folic acid alone can precipitate or worsen subacute combined degeneration.",
+    "Neural tube defect prevention: folic acid 400 micrograms daily from before conception to 12 weeks; 5 mg daily if high risk (previous NTD, diabetes, antiepileptic drugs, BMI 30 or more, sickle cell disease, malabsorption)."
+   ]
+  }
+ },
+ "depth": "concise",
+ "tier": 1,
+ "cite2": 1
+}

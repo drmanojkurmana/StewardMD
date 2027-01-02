@@ -1,6 +1,7 @@
 {
   "id": "hereditary_hemorrhagic_telangiectasia",
   "name": "Hereditary haemorrhagic telangiectasia",
+  "hyTerms": ["transforming growth factor-beta","ENG","endoglin","ACVRL1","SMAD4","Recurrent spontaneous epistaxis","Mucocutaneous telangiectases","right-to-left shunt","paradoxical embolic stroke","cerebral abscess","contrast echocardiography screening","Curacao clinical criteria","High-output cardiac failure","Haemoptysis or spontaneous haemothorax","Germline molecular genetic testing","Transthoracic contrast (bubble) echocardiography","CT of the chest","Contrast-enhanced brain MRI","nasal humidification and moisturisers","antiangiogenic bevacizumab","transcatheter embolisation","air-embolism precautions","colonoscopic surveillance","juvenile polyposis","cascade screening of relatives","Capillary malformation-arteriovenous malformation syndrome","RASA1","CREST/systemic sclerosis","Generalised essential telangiectasia","Von Willebrand disease"],
   "aliases": [
     "HHT",
     "Osler-Weber-Rendu disease",
@@ -57,12 +58,14 @@
     ],
     "references": [
       "Emery and Rimoin's Principles and Practice of Medical Genetics",
-      "GeneReviews: Hereditary Hemorrhagic Telangiectasia"
+      "GeneReviews: Hereditary Hemorrhagic Telangiectasia",
+      "Al-Samkari H, et al. Pomalidomide for epistaxis in hereditary hemorrhagic telangiectasia. N Engl J Med 2024;391(11):1015-1027"
     ],
     "crossLinks": [],
     "management": [
       "Manage recurrent epistaxis with nasal humidification and moisturisers, tranexamic acid, laser or other ablative therapy, and antiangiogenic bevacizumab for severe refractory bleeding",
       "Correct bleeding-related iron-deficiency anaemia with iron replacement and transfusion as needed",
+      "Consider oral pomalidomide 4 mg daily for troublesome epistaxis: in the PATH-HHT trial it lowered the Epistaxis Severity Score more than placebo at 24 weeks (mean difference 0.94 points), but neutropenia (44%), constipation (47%) and rash (35%) were common, so monitor blood counts",
       "Screen for and treat pulmonary arteriovenous malformations with transcatheter embolisation to prevent paradoxical embolic stroke and cerebral abscess",
       "Provide antibiotic prophylaxis for procedures and air-embolism precautions in patients with pulmonary arteriovenous malformations",
       "Undertake guideline-based surveillance and treatment of cerebral and hepatic arteriovenous malformations, and manage gastrointestinal telangiectatic bleeding with endoscopic therapy and antiangiogenic agents",
@@ -108,6 +111,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of hereditary haemorrhagic telangiectasia."
+    },
+    {
+      "id": "hereditary_hemorrhagic_telangiectasia-hereditary-haemorrhagic-telangiectasia-hht-osler-weber-rendu-total-management-2020-international-hht",
+      "title": "Hereditary Haemorrhagic Telangiectasia (HHT / Osler-Weber-Rendu) Total Management (2020 International HHT)",
+      "page": "/kb/pathways/hereditary-haemorrhagic-telangiectasia-hht-osler-weber-rendu-total-management-2020-international-hht.html"
     }
   ],
   "tables": [

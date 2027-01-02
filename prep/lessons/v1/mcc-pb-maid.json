@@ -3,7 +3,7 @@
  "module": "mcc-pb-maid",
  "subject": "mcc-professional-behaviours",
  "title": "Medical Assistance in Dying: Eligibility, Capacity and Safeguards",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "**Medical assistance in dying** (MAID) means a physician or nurse practitioner provides or prescribes a substance at the request of a patient so that the patient can end their own life. It is a tightly regulated exception, not a routine treatment option. The request must be voluntary, informed and made by a person with **decision-making capacity**. Every step should protect the patient's own, current, free choice.",
@@ -81,6 +81,17 @@
    }
   },
   {
+   "tx": "The bedside photo shows a clinician assessing a patient alone while visitors wait outside the room. Labels highlight **voluntariness**, **screening for pressure** and **ongoing consent**. Explore grief, isolation, depression and family influence in private, since each can shape a request. Treat hesitation as a warning sign, and have the patient personally reconfirm the request at every stage.",
+   "say": "This bedside photo shows a clinician assessing a patient alone while visitors wait outside the room. The labels highlight voluntariness, screening for pressure, and ongoing consent. Explore grief, isolation, depression and family influence in private, since each can shape a request. Treat hesitation as a warning sign. Consent can be withdrawn at any point, so the patient must personally reconfirm the request at every stage.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/mcc-pb-maid-gen1.webp",
+    "alt": "The bedside photo shows a clinician assessing a patient alone while visitors wait outside the room.",
+    "caption": "Private bedside check of voluntariness and ongoing consent, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Culturally safe care respects the patient's identity, language and chosen supports. A patient may ask that a sister, a community Elder or an interpreter attend discussions. The patient remains the decision-maker even when supports are present. Physicians with a **conscientious objection** may decline to provide MAID personally, but must still inform the patient that it is available and refer them promptly, so the objection does not become a barrier to care.",
    "say": "Culturally safe care respects the patient's identity, language and chosen supports. A patient may ask that a sister, a community Elder or an interpreter attend discussions, and the patient remains the decision-maker. A physician with a conscientious objection may decline to provide MAID personally, but must still inform the patient that it is available and refer them promptly.",
    "vis": null
@@ -89,6 +100,51 @@
    "tx": "Indian practice is different: **MAID** is not legal in India. The Supreme Court permits only **passive euthanasia** and withdrawal of treatment in narrow circumstances, with advance directives guiding decisions. For NEET-PG and similar exams, do not confuse this with MAID as practised in Canada or other jurisdictions. Palliative care, pain relief and psychological support remain the **core response to suffering**. Where MAID is legal, frameworks stress capacity, voluntariness and independent assessment.",
    "say": "Indian practice is different. MAID is not legal in India. The Supreme Court permits only passive euthanasia and withdrawal of treatment in narrow circumstances, with advance directives guiding decisions. For exams, do not confuse this with MAID as practised in Canada or other jurisdictions. Palliative care, pain relief and psychological support remain the core response to suffering.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Medical assistance in dying is a narrow legal exception, not ordinary treatment. The request must be voluntary, informed and made with current capacity. Delirium, low sodium or uraemia can remove that ability, and a substitute cannot request it. Explore grief, depression and family pressure in private. Hesitation on the day is a warning, and consent may be withdrawn. An objector must still explain availability and refer promptly. In India this option is not legal.",
+   "say": "High-yield for the exam: Medical assistance in dying is a narrow legal exception, not ordinary treatment. The request must be voluntary, informed and made with current capacity. Delirium, low sodium or uraemia can remove that ability, and a substitute cannot request it. Explore grief, depression and family pressure in private. Hesitation on the day is a warning, and consent may be withdrawn. An objector must still explain availability and refer promptly. In India this option is not legal.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Valid request",
+      "Voluntary, informed, current capacity"
+     ],
+     [
+      "Delirium",
+      "Treat causes, then reassess capacity"
+     ],
+     [
+      "Substitute",
+      "Cannot request it for the patient"
+     ],
+     [
+      "Old verbal wish",
+      "Does not make a present request"
+     ],
+     [
+      "Pressure",
+      "Explore grief and family influence privately"
+     ],
+     [
+      "Hesitation",
+      "Warning sign, patient must reconfirm"
+     ],
+     [
+      "Objector",
+      "Must inform and refer promptly"
+     ],
+     [
+      "India",
+      "Not legal, only narrow passive euthanasia"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [],

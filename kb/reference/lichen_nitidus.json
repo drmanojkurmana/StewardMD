@@ -1,6 +1,7 @@
 {
   "id": "lichen_nitidus",
   "name": "Lichen nitidus",
+  "hyTerms": ["flat-topped","shiny papules","1 mm","flexor forearms","penile shaft","Koebner phenomenon","ball-and-claw","lymphohistiocytic infiltrate","elongated rete ridges","lichen planus","Nail dystrophy","tacrolimus","pimecrolimus","narrowband UVB phototherapy","lichen scrofulosorum","tuberculosis","Keratosis pilaris","Molluscum contagiosum","verruca plana","Dermoscopy","self-limiting","Koebnerise","plane warts"],
   "aliases": [
     "lichen nitidus"
   ],
@@ -104,6 +105,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of lichen nitidus."
+    },
+    {
+      "id": "lichen_nitidus-lichen-nitidus-total-management-aad-bad-pediatric-dermatology",
+      "title": "Lichen Nitidus Total Management (AAD / BAD / Pediatric Dermatology)",
+      "page": "/kb/pathways/lichen-nitidus-total-management-aad-bad-pediatric-dermatology.html"
     }
   ],
   "tables": [
@@ -473,6 +479,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "lichen-nitidus-fig1",
+      "type": "image",
+      "title": "Lichen Nitidus Morphology and Histology",
+      "src": "v1/kb/media/lichen-nitidus-fig1.webp",
+      "alt": "Illustration of minute shiny papules on an anterior forearm alongside a histological cross section showing an expanded dermal papilla clasped by elongated rete ridges.",
+      "caption": "Diagram of forearm pinpoint papules and skin block showing lymphohistiocytic infiltrate. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

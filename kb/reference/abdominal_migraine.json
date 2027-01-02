@@ -1,6 +1,7 @@
 {
   "id": "abdominal_migraine",
   "name": "Abdominal migraine",
+  "hyTerms": ["trigeminovascular activation","brain-gut axis","ICHD-3","periumbilical dull pain","anorexia","nausea","vomiting","pallor","Bilious vomiting","faltering growth","Urinalysis","coeliac serology","Cyclical vomiting syndrome","malrotation with volvulus","intussusception","pelvi-ureteric junction obstruction","triptan","pizotifen","propranolol","cyproheptadine","flunarizine","topiramate","attack diary"],
   "aliases": [
     "abdominal migraine syndrome",
     "childhood periodic syndrome (abdominal type)"
@@ -58,13 +59,14 @@
     ],
     "references": [
       "International Classification of Headache Disorders, 3rd edition (ICHD-3)",
-      "Nelson Textbook of Pediatrics"
+      "Nelson Textbook of Pediatrics",
+      "MHRA Drug Safety Update: topiramate (Topamax), new safety measures including a pregnancy prevention programme, 20 Jun 2024"
     ],
     "crossLinks": [],
     "management": [
       "Reassure the family of the benign nature and identify and avoid triggers such as missed meals, poor sleep, dehydration, stress and specific dietary precipitants",
       "Manage acute attacks supportively with rest in a quiet dark room, simple analgesia and an antiemetic, considering a nasal or oral triptan for severe attacks in older children",
-      "For frequent or disabling attacks, offer prophylaxis with agents used in paediatric migraine such as pizotifen, propranolol, cyproheptadine, flunarizine or topiramate",
+      "For frequent or disabling attacks, offer prophylaxis with agents used in paediatric migraine such as pizotifen, propranolol, cyproheptadine, flunarizine or topiramate; topiramate is contraindicated in pregnancy for headache prevention, and anyone who could become pregnant needs highly effective contraception under the pregnancy prevention programme",
       "Encourage lifestyle regularity with consistent meals, adequate hydration and good sleep hygiene",
       "Keep an attack diary to characterise frequency, triggers and treatment response",
       "Follow up to monitor for evolution into typical migraine headache and re-evaluate if the pattern changes or red flags emerge"
@@ -108,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of abdominal migraine."
+    },
+    {
+      "id": "abdominal_migraine-abdominal-migraine-total-management-ichd-3-rome-iv-aan-ahs",
+      "title": "Abdominal Migraine Total Management (ICHD-3 / Rome IV / AAN-AHS)",
+      "page": "/kb/pathways/abdominal-migraine-total-management-ichd-3-rome-iv-aan-ahs.html"
     }
   ],
   "tables": [
@@ -474,6 +481,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "abdominal-migraine-fig1",
+      "type": "image",
+      "title": "Abdominal Migraine Pathophysiology",
+      "src": "v1/kb/media/abdominal-migraine-fig1.webp",
+      "alt": "Anatomical illustration of a male torso highlighting brainstem nuclei, vagus nerve, enteric nervous system, splanchnic vessels, and painful periumbilical intestine in abdominal migraine.",
+      "caption": "Illustration of the gut-brain axis showing enteric nervous system and periumbilical pain. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

@@ -1,6 +1,7 @@
 {
   "id": "extranodal_nk_t_cell_lymphoma",
   "name": "Extranodal NK/T-cell lymphoma, nasal type",
+  "hyTerms": ["Epstein-Barr virus-driven","natural killer cells","cytotoxic T-cells","angiocentric and angiodestructive growth","ischaemic necrosis","lethal midline granuloma","Overexpression of P-glycoprotein","asparaginase-containing regimens","radiotherapy","nasal cavity","paranasal sinuses","palate","epistaxis","East Asian","Extranasal disease","CD56","cytoplasmic CD3-epsilon","EBV-encoded RNA","in situ hybridisation","Circulating EBV DNA","haemophagocytic lymphohistiocytosis","Airway compromise","PET-CT","Granulomatosis with polyangiitis","mucormycosis","aspergillosis","cocaine-induced midline destruction","CHOP-type chemotherapy","platinum/etoposide-based combinations","methotrexate","autologous or allogeneic stem cell transplantation","Surgery has no established curative role","EBV viral load","elevated LDH","haemophagocytosis"],
   "aliases": [
     "ENKTL",
     "nasal NK/T-cell lymphoma",
@@ -57,7 +58,8 @@
     ],
     "references": [
       "WHO Classification of Haematolymphoid Tumours",
-      "Swerdlow SH et al. WHO monograph on lymphoid neoplasms"
+      "Swerdlow SH et al. WHO monograph on lymphoid neoplasms",
+      "Kwong YL et al: PD1 blockade with pembrolizumab is highly effective in relapsed or refractory NK/T-cell lymphoma failing L-asparaginase. Blood 129:2437, 2017"
     ],
     "crossLinks": [],
     "management": [
@@ -70,7 +72,7 @@
       "For disseminated (stage III to IV) or extranasal disease, asparaginase-containing multi-agent regimens have shown meaningful response rates and survival and are preferred over anthracycline-based therapy",
       "Consider intermediate-dose methotrexate as part of the regimen where CNS risk factors are present, given its association with decreased CNS relapse",
       "Consider consolidative autologous or allogeneic stem cell transplantation in eligible responders with high-risk or relapsed/refractory disease, individualized with a transplant-capable lymphoma service",
-      "For relapsed or refractory disease, asparaginase-containing regimens remain a reasonable option where not already used",
+      "For relapsed or refractory disease, asparaginase-containing regimens remain a reasonable option where not already used, and PD-1 blockade such as pembrolizumab has produced high and durable responses after asparaginase failure",
       "Actively consider clinical trial referral for relapsed/refractory or disseminated disease given the rarity of the disease and limited evidence base",
       "Surgery has no established curative role and is limited to diagnostic biopsy and management of local complications, not disease-directed resection",
       "Monitor EBV viral load alongside imaging for surveillance, since viral load at diagnosis and after therapy predicts progression-free and overall survival",
@@ -115,6 +117,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of extranodal nk/t-cell lymphoma, nasal type."
+    },
+    {
+      "id": "extranodal_nk_t_cell_lymphoma-extranodal-nk-t-cell-lymphoma-enktcl-total-management",
+      "title": "Extranodal NK/T-Cell Lymphoma (ENKTCL) Total Management",
+      "page": "/kb/pathways/extranodal-nk-t-cell-lymphoma-enktcl-total-management.html"
     }
   ],
   "tables": [
@@ -520,6 +527,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "extranodal-nk-t-cell-lymphoma-fig1",
+      "type": "image",
+      "title": "ENKTL: Clinical & Histology",
+      "src": "v1/kb/media/extranodal-nk-t-cell-lymphoma-fig1.webp",
+      "alt": "Composite image showing destructive midfacial ulceration in a patient and a micrograph of angiocentric, angiodestructive growth with necrosis in Extranodal NK/T-cell lymphoma.",
+      "caption": "Destructive midfacial ulceration and characteristic angiocentric, angiodestructive growth with necrosis. Illustration: StewardMD original.",
+      "ar": 1.8349
     }
   ]
 }

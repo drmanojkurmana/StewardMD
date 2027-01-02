@@ -8,12 +8,14 @@
  * sync, source CRUD, migrate) require owner auth (Google owner login OR X-Admin-Token).
  *
  * Routes:
- *   GET    /api/updates                         -> { enabled, items, nextCursor }   (public feed; filters: type, workspace, q, before, limit)
+ *   GET    /api/updates                         -> { enabled, items, nextCursor }   (public feed; filters: type, workspace, q, before, limit;
+ *                                                     notices=1 = Notifications tab: hand-published + weekly picks)
  *   GET    /api/updates?id=<id>                  -> { enabled, item, structured, versions, has_whats_changed }  (public detail)
  *   GET    /api/updates/sources                 -> { sources }                      (admin)
  *   GET    /api/updates/crawl-logs              -> { logs }                         (admin)
  *   POST   /api/updates                         -> { ok, item }  manual publish     (admin)
  *   POST   /api/updates/sync                    -> { ok, ...tally }  run pipeline    (admin/cron)
+ *   POST   /api/updates/weekly-notices         -> { ok, week, picked }  add the week's top new crawl items to Notifications (admin/cron)
  *   POST   /api/updates/review-digest           -> { ok, counts, notified }  weekly: pipeline + notify bulletin signers (admin/cron, Sat 09:00 IST)
  *   POST   /api/updates/migrate                 -> { ok, imported }  KV -> D1        (admin, one-time)
  *   POST   /api/updates/sources                 -> { ok }  create/update source     (admin)
@@ -27,6 +29,7 @@ import { sendNativeToAll, nativePushEnabled } from "../../_nativepush.js";
 import { ownerOK } from "../../_adminauth.js";
 import { identify } from "../../_fbauth.js";
 import * as repo from "../../_updates_repo.js";
+import { teaser } from "../../_updates_util.js";
 import { runPipeline } from "../../_updates_pipeline.js";
 import { classifyDocument } from "../../_summarize.js";
 import { tinyfishSearch } from "../../_search.js";
@@ -35,6 +38,7 @@ import { handleBulletins } from "../../_bulletins_api.js";
 import { retractForDeletedUpdate } from "../../_bulletins_repo.js";
 import { sha256Hex } from "../../_bulletin_rules.js";
 import { runWeeklyReview } from "../../_bulletins_review_digest.js";
+import { enqueue as enqueuePush, drain as drainPush, pushMessage } from "../../_updates_pushq.js";
 
 const json = (obj, status = 200, cache = "no-store") => new Response(JSON.stringify(obj), {
   status, headers: { "Content-Type": "application/json", "Cache-Control": cache }
@@ -55,9 +59,6 @@ function normImportance(v) { v = String(v || "").toLowerCase().trim(); return (v
 function normWorkspace(v) { v = String(v || "").toLowerCase().trim(); return WORKSPACES.indexOf(v) >= 0 ? v : "internal_medicine"; }
 function cleanWorkspaces(v) { return Array.isArray(v) ? v.filter((w) => WORKSPACES.indexOf(w) >= 0) : []; }
 function normType(t) { t = String(t || "").toLowerCase().trim(); return ["guideline", "drug_approval", "safety_alert", "trial"].indexOf(t) >= 0 ? t : ""; }
-// Notification label prefix by content type, e.g. "New Guideline: <title>".
-const NOTIF_LABEL = { guideline: "New Guideline", drug_approval: "New Drug Approval", safety_alert: "Safety Alert", trial: "New Trial" };
-function pushLabel(item) { const t = (item && (item.type || CAT_TYPE[item.category])) || ""; return NOTIF_LABEL[t] || "Medical Update"; }
 
 // Fire OS push banners (best-effort). Web push is payloadless (SW fetches newest);
 // native carries the text. Pass `workspace` to deliver only to that workspace's
@@ -67,13 +68,7 @@ function firePush(context, item, workspace) {
   try { if (pushEnabled(context.env)) context.waitUntil(sendPushToAll(context.env, wsOpt)); } catch (e) {}
   try {
     if (nativePushEnabled(context.env)) {
-      // Title = "<label>: <title>"; body = the summary/description. Tap target is an
-      // IN-APP deep link (/?u=<id>) so tapping opens the summary, not the PDF in Safari.
-      const msg = item
-        ? { title: pushLabel(item) + ": " + (item.title || "StewardMD"),
-            body: String(item.body || item.summary || item.organization || item.source || "New medical update").split("\n")[0].replace(/\*\*/g, "").replace(/^[•\-*]\s+/, "").slice(0, 180),
-            url: item.id ? "/?u=" + item.id : "/", tag: item.id ? "smd-" + item.id : undefined }
-        : { title: "StewardMD", body: "New medical update", url: "/" };
+      const msg = pushMessage(item);   // shared with the crawl queue (_updates_pushq.js)
       context.waitUntil(sendNativeToAll(context.env, msg, wsOpt));
     }
   } catch (e) {}
@@ -126,16 +121,11 @@ async function fetchUrlText(env, u) {
     return { ok: true, title, text: text.slice(0, 16000) };
   } catch (e) { return { ok: false, error: String((e && e.message) || e) }; }
 }
-// Group new/updated pipeline items by workspace and fire one targeted push per
-// workspace (a representative item per group — highest importance first).
-function firePushForItems(context, items) {
-  const rank = { critical: 3, high: 2, normal: 1 };
-  const byWs = {};
-  for (const it of items || []) {
-    const w = it.workspace || "internal_medicine";
-    if (!byWs[w] || (rank[it.importance] || 1) > (rank[byWs[w].importance] || 1)) byWs[w] = it;
-  }
-  Object.keys(byWs).forEach((w) => firePush(context, byWs[w], w));
+// Crawl results are QUEUED, not sent here: this invocation has already spent its subrequest budget on
+// the crawl, and the old in-place fan-out failed silently (see _updates_pushq.js). The queue is sent
+// from a fresh invocation by the 15-minute cron and POST /api/updates/push-run.
+async function firePushForItems(context, items) {
+  try { return await enqueuePush(context.env, items); } catch (e) { return { queued: 0, error: String((e && e.message) || e).slice(0, 120) }; }
 }
 
 // One-time import of the legacy KV feed (updates:list) into D1.
@@ -152,7 +142,7 @@ async function migrateKvToD1(env) {
     const type = CAT_TYPE[normCategory(x.category)] || "guideline";
     await repo.insertUpdate(env, {
       doc_key: docKey, source_id: "legacy", type, organization: x.source || "StewardMD",
-      workspace: "internal_medicine", title: String(x.title || "").slice(0, 240), body: String(x.body || "").slice(0, 240),
+      workspace: "internal_medicine", title: String(x.title || "").slice(0, 240), body: teaser(x.body || "", 240),
       category: normCategory(x.category), published_ts: x.ts || Date.now(), importance: normImportance(x.importance),
       est_read_min: 1, summary: String(x.body || ""), summary_json: "", official_url: x.url || "",
       content_hash: await sha256Hex([x.title || "", x.body || "", x.url || ""].join("\n")), auto: x.auto ? 1 : 0, pinned: x.pinned ? 1 : 0,
@@ -183,6 +173,7 @@ export async function onRequest(context) {
       branch: url.searchParams.get("branch") || "all",
       q: url.searchParams.get("q") || "",
       auto: url.searchParams.get("auto"),
+      notices: url.searchParams.get("notices"),
       before: url.searchParams.get("before") || "",
       limit: url.searchParams.get("limit") || "20",
     });
@@ -244,9 +235,12 @@ export async function onRequest(context) {
     if (method === "GET" && head === "sources") return json({ sources: await repo.listSources(env, false) });
     if (method === "GET" && head === "crawl-logs") return json({ logs: await repo.listCrawlLogs(env, url.searchParams.get("limit")) });
 
+    // Send queued Medical Updates pushes (fresh invocation). Also drained by the 15-minute cron.
+    if (method === "POST" && head === "push-run") return json(await drainPush(env));
+
     if (method === "POST" && head === "sync") {
       const res = await runPipeline(env);
-      if (res && res.items && res.items.length) firePushForItems(context, res.items);
+      if (res && res.items && res.items.length) res.push = await firePushForItems(context, res.items);
       return json(res.ok === false ? { ok: false, ...res } : { ok: true, ...res });
     }
 
@@ -255,7 +249,7 @@ export async function onRequest(context) {
       if (!repo.hasDb(env)) return json({ error: "no-db" }, 501);
       let items = [];
       const res = await runWeeklyReview(env, { runPipeline: async (e) => { const p = await runPipeline(e); items = (p && p.items) || []; return p; } });
-      if (items.length) firePushForItems(context, items);
+      if (items.length) await firePushForItems(context, items);
       const p = res.pipeline || {};
       return json(Object.assign({}, res, { pipeline: { ok: p.ok, new: p.new, updated: p.updated, errors: p.errors, cdsco: p.cdsco } }));
     }
@@ -283,16 +277,25 @@ export async function onRequest(context) {
       return json({ ok: true, draft: res.draft, model: res.model, fetchNote, searched: search.length });
     }
 
+    // Weekly Notifications picks on their own (the Monday digest cron also runs them, below).
+    if (method === "POST" && head === "weekly-notices") {
+      if (!repo.hasDb(env)) return json({ error: "no-db" }, 501);
+      return json(await repo.pickWeeklyNotices(env, { max: url.searchParams.get("max") }));
+    }
+
     if (method === "POST" && head === "digest") {
       if (!repo.hasDb(env)) return json({ error: "no-db" }, 501);
+      // Monday 06:00 UTC cron: first add this week's most important new crawl items to the Notifications tab.
+      let notices = null;
+      try { notices = await repo.pickWeeklyNotices(env); } catch (e) { notices = { ok: false, error: String((e && e.message) || e).slice(0, 120) }; }
       const days = Math.max(1, Math.min(30, parseInt(url.searchParams.get("days"), 10) || 7));
       const items = await repo.getUpdatesSince(env, Date.now() - days * 86400000, 60);
-      if (!items.length) return json({ ok: true, skipped: "no-items", week: repo.isoWeekKey(Date.now()) });
+      if (!items.length) return json({ ok: true, skipped: "no-items", week: repo.isoWeekKey(Date.now()), notices });
       const res = await buildDigest(env, items);
       if (!res.ok) return json({ ok: false, error: res.error }, 502);
       const week = repo.isoWeekKey(Date.now());
       await repo.saveDigest(env, week, JSON.stringify(res.data));
-      return json({ ok: true, week, count: items.length });
+      return json({ ok: true, week, count: items.length, notices });
     }
 
     if (method === "POST" && head === "migrate") {
@@ -331,7 +334,7 @@ export async function onRequest(context) {
       const docKey = String(body.url || "").slice(0, 500) || ("manual:" + repo.newId("m"));
       const u = {
         doc_key: docKey, source_id: "manual", type, organization: String(body.source || "StewardMD").slice(0, 120),
-        workspace: normWorkspace(body.workspace), branch: normBranch(body.branch), title, body: bodyText.slice(0, 240),
+        workspace: normWorkspace(body.workspace), branch: normBranch(body.branch), title, body: teaser(bodyText, 240),
         category, published_ts: Date.now(), importance: normImportance(body.importance),
         est_read_min: Math.max(1, Math.round(bodyText.split(/\s+/).length / 200)) || 1,
         summary: bodyText, summary_json: summaryJson, official_url: String(body.url || "").slice(0, 500),

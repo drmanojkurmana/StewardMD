@@ -30,7 +30,7 @@
   "Second reader: no isolate number is printed for any susceptibility table or row (every heading and column header of Tables 6 to 25 re-read, and the text layer of pp 17 to 33 searched); the only isolate numbers are in the isolation Tables 1 to 4, so n null is right on all 50 rows.",
   "Second reader: specimen headings confirmed as printed: Tables 16 to 21 say \"PUS + OSBF\" (pus with other sterile body fluids, mapped to pus; by Table 4, OSBF is 78 of 440 E. coli, 54 of 239 Klebsiella spp., 82 of 230 Acinetobacter spp. and 26 of 556 S. aureus isolates in that pool); Table 22 says \"LRT Sample\" and Tables 23 to 25 say \"LRI\" (Table 1 \"LRI SAMPLES\", Table 4 \"LRT SAMPLE\", text \"Lower Respiratory Tract Samples\"), mapped to respiratory.",
   "Second reader: the 11 intrinsic cells (Acinetobacter spp. ampicillin: blood 24 all, 32 IPD, 0 ICU; pus + OSBF 19 all, 21 IPD, 27 OPD, 0 ICU; LRT 3 all, 3 IPD, 25 OPD, 2 ICU) are printed that way, not misreadings. No count-table mismatch: each organism's five specimen counts in Table 4 add up to its Table 2 total. Blank cells (no dash printed) in Table 10 (Salmonella cefuroxime) and Table 22 (Klebsiella spp. ceftazidime and tetracycline, Pseudomonas spp. ampicillin-sulbactam) are rightly left out.",
-  "Second reader: printed as recorded but worth a look: Table 10 gives E. coli blood tetracycline 98% against doxycycline 54% (tetracycline-susceptible isolates count as doxycycline-susceptible, so one of the two is likely a source error); no validator rule flags it, and it is left as printed.",
+  "Second reader: printed as recorded but worth a look: Table 10 gives E. coli blood tetracycline 98% against doxycycline 54% (tetracycline-susceptible isolates count as doxycycline-susceptible, so one of the two is likely a reference error); no validator rule flags it, and it is left as printed.",
   "Lead 2026-09-26 (review round 2): urine E. coli ceftriaxone 30% and cefotaxime 29% carry a conflict: the text on page 20 gives about 30% ESBL producers for the same isolates (Klebsiella, ESBL 50% and ceftriaxone 49%, is consistent)."
  ],
  "rows": [
@@ -268,7 +268,7 @@
     "imipenem": 24
    },
    "notes": {
-    "ampicillin": "printed as 24% in the source; Acinetobacter is intrinsically resistant to ampicillin, so the figure is a source error kept as printed"
+    "ampicillin": "printed as 24% in the reference; Acinetobacter is intrinsically resistant to ampicillin, so the figure is a reference error kept as printed"
    }
   },
   {
@@ -489,7 +489,7 @@
     "colistin": 100
    },
    "notes": {
-    "ampicillin": "printed as 32% in the source; Acinetobacter is intrinsically resistant to ampicillin, so the figure is a source error kept as printed"
+    "ampicillin": "printed as 32% in the reference; Acinetobacter is intrinsically resistant to ampicillin, so the figure is a reference error kept as printed"
    }
   },
   {
@@ -518,7 +518,7 @@
     "colistin": 100
    },
    "notes": {
-    "ampicillin": "printed as 0% in the source; Acinetobacter is intrinsically resistant to ampicillin, so the figure is a source error kept as printed"
+    "ampicillin": "printed as 0% in the reference; Acinetobacter is intrinsically resistant to ampicillin, so the figure is a reference error kept as printed"
    }
   },
   {
@@ -697,7 +697,7 @@
     "imipenem": 31
    },
    "notes": {
-    "ampicillin": "printed as 19% in the source; Acinetobacter is intrinsically resistant to ampicillin, so the figure is a source error kept as printed"
+    "ampicillin": "printed as 19% in the reference; Acinetobacter is intrinsically resistant to ampicillin, so the figure is a reference error kept as printed"
    }
   },
   {
@@ -890,7 +890,7 @@
     "colistin": 100
    },
    "notes": {
-    "ampicillin": "printed as 21% in the source; Acinetobacter is intrinsically resistant to ampicillin, so the figure is a source error kept as printed"
+    "ampicillin": "printed as 21% in the reference; Acinetobacter is intrinsically resistant to ampicillin, so the figure is a reference error kept as printed"
    }
   },
   {
@@ -918,7 +918,7 @@
     "colistin": 100
    },
    "notes": {
-    "ampicillin": "printed as 27% in the source; Acinetobacter is intrinsically resistant to ampicillin, so the figure is a source error kept as printed"
+    "ampicillin": "printed as 27% in the reference; Acinetobacter is intrinsically resistant to ampicillin, so the figure is a reference error kept as printed"
    }
   },
   {
@@ -946,7 +946,7 @@
     "colistin": 100
    },
    "notes": {
-    "ampicillin": "printed as 0% in the source; Acinetobacter is intrinsically resistant to ampicillin, so the figure is a source error kept as printed"
+    "ampicillin": "printed as 0% in the reference; Acinetobacter is intrinsically resistant to ampicillin, so the figure is a reference error kept as printed"
    }
   },
   {
@@ -1098,7 +1098,7 @@
     "colistin": 100
    },
    "notes": {
-    "ampicillin": "printed as 3% in the source; Acinetobacter is intrinsically resistant to ampicillin, so the figure is a source error kept as printed"
+    "ampicillin": "printed as 3% in the reference; Acinetobacter is intrinsically resistant to ampicillin, so the figure is a reference error kept as printed"
    }
   },
   {
@@ -1230,7 +1230,7 @@
     "colistin": 100
    },
    "notes": {
-    "ampicillin": "printed as 3% in the source; Acinetobacter is intrinsically resistant to ampicillin, so the figure is a source error kept as printed"
+    "ampicillin": "printed as 3% in the reference; Acinetobacter is intrinsically resistant to ampicillin, so the figure is a reference error kept as printed"
    }
   },
   {
@@ -1258,7 +1258,7 @@
     "colistin": 100
    },
    "notes": {
-    "ampicillin": "printed as 25% in the source; Acinetobacter is intrinsically resistant to ampicillin, so the figure is a source error kept as printed"
+    "ampicillin": "printed as 25% in the reference; Acinetobacter is intrinsically resistant to ampicillin, so the figure is a reference error kept as printed"
    }
   },
   {
@@ -1286,7 +1286,7 @@
     "colistin": 100
    },
    "notes": {
-    "ampicillin": "printed as 2% in the source; Acinetobacter is intrinsically resistant to ampicillin, so the figure is a source error kept as printed"
+    "ampicillin": "printed as 2% in the reference; Acinetobacter is intrinsically resistant to ampicillin, so the figure is a reference error kept as printed"
    }
   },
   {

@@ -1,6 +1,7 @@
 {
   "id": "osteosarcoma",
   "name": "Osteosarcoma",
+  "hyTerms": ["Codman's triangle","sunburst","produce osteoid or immature bone","metaphysis of rapidly growing long bones","distal femur and proximal tibia","proximal humerus","worse at night","pathological fracture","CT of the chest","pulmonary metastases","high-dose methotrexate, doxorubicin and cisplatin","limb salvage","skip lesions","alkaline phosphatase and LDH","Li-Fraumeni syndrome","hereditary retinoblastoma","Paget's disease of bone","Ewing's sarcoma","giant cell tumour","Aneurysmal bone cyst","carefully planned at the treating centre","soft-tissue mass","night-time bone pain"],
   "aliases": [
     "osteogenic sarcoma",
     "primary bone sarcoma",
@@ -55,14 +56,16 @@
       "Failing to stage the chest and missing pulmonary metastases"
     ],
     "references": [
-      "Apley & Solomon's System of Orthopaedics and Fractures"
+      "Apley & Solomon's System of Orthopaedics and Fractures",
+      "Duffaud F, et al. Efficacy and safety of regorafenib in adult patients with metastatic osteosarcoma (REGOBONE). Lancet Oncol 2019;20:120-133",
+      "Italiano A, et al. Cabozantinib in patients with advanced Ewing sarcoma or osteosarcoma (CABONE). Lancet Oncol 2020;21:446-455"
     ],
     "crossLinks": [],
     "management": [
       "Neoadjuvant multi-agent chemotherapy, typically high-dose methotrexate, doxorubicin and cisplatin, before definitive surgery",
       "Wide surgical resection with limb salvage where feasible, or amputation when adequate margins cannot otherwise be achieved, followed by adjuvant chemotherapy guided by histological necrosis",
       "Plan the diagnostic biopsy at the treating specialist sarcoma centre so the tract does not compromise later limb-salvage surgery",
-      "Surgically resect pulmonary metastases, since the lungs are the dominant site of spread and metastasectomy can still be curative",
+      "Surgically resect pulmonary metastases, since the lungs are the dominant site of spread and metastasectomy can still be curative; for unresectable relapse, multi-targeted kinase inhibitors such as regorafenib or cabozantinib prolong disease control (REGOBONE, CABONE), with clinical trial entry preferred",
       "Manage through a specialist bone-sarcoma multidisciplinary team with orthopaedic oncology, medical oncology and radiology",
       "Long-term surveillance with chest imaging and imaging of the primary site for pulmonary metastasis and local recurrence",
       "Genetic assessment where hereditary retinoblastoma or Li-Fraumeni syndrome is suspected"
@@ -106,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of osteosarcoma."
+    },
+    {
+      "id": "osteosarcoma-osteosarcoma-total-management-decision-tree",
+      "title": "Osteosarcoma Total Management Decision Tree",
+      "page": "/kb/pathways/osteosarcoma-total-management-decision-tree.html"
     }
   ],
   "tables": [
@@ -467,6 +475,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "osteosarcoma-fig1",
+      "type": "image",
+      "title": "Osteosarcoma Femur Signs",
+      "src": "v1/kb/media/osteosarcoma-fig1.webp",
+      "alt": "Femur radiographs showing metaphyseal lesion with Codman triangle and sunburst reaction",
+      "caption": "Radiographs showing metaphyseal lesion with Codman and sunburst reaction. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

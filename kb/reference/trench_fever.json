@@ -1,6 +1,36 @@
 {
   "id": "trench_fever",
   "name": "Trench fever",
+  "hyTerms": [
+    "Bartonella quintana",
+    "human body louse",
+    "louse faeces",
+    "inoculated through scratched skin",
+    "erythrocytes and vascular endothelial cells",
+    "intraerythrocytic bacteraemia",
+    "culture-negative endocarditis",
+    "First World War",
+    "urban trench fever",
+    "classically shin pain",
+    "five-day intervals",
+    "quintan fever",
+    "relapsing bacteraemia",
+    "bacillary angiomatosis",
+    "immunocompromised hosts",
+    "Prolonged-incubation blood cultures",
+    "enriched media",
+    "Echocardiography where endocarditis is suspected",
+    "New murmur",
+    "embolic events suggesting endocarditis",
+    "doxycycline",
+    "gentamicin",
+    "valve surgery",
+    "delousing",
+    "Epidemic or murine typhus",
+    "Relapsing fever due to Borrelia",
+    "Malaria in returning travellers",
+    "Brucellosis"
+  ],
   "aliases": [
     "Bartonella quintana infection",
     "quintan fever",
@@ -108,6 +138,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of trench fever."
+    },
+    {
+      "id": "trench_fever-trench-fever-bartonella-quintana-rickettsialpox-r-akari-total-management-idsa-cdc",
+      "title": "Trench Fever (Bartonella quintana) & Rickettsialpox (R. akari) Total Management (IDSA / CDC)",
+      "page": "/kb/pathways/trench-fever-bartonella-quintana-rickettsialpox-r-akari-total-management-idsa-cdc.html"
     }
   ],
   "tables": [
@@ -459,6 +494,17 @@
           "cite": "c1"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "trench-fever-fig1",
+      "type": "image",
+      "title": "Trench Fever Transmission Cycle",
+      "src": "v1/kb/media/trench-fever-fig1.webp",
+      "alt": "Illustration of body louse transmission of Bartonella quintana with skin inoculation, red cell infection and recurring fever.",
+      "caption": "Louse vector, skin inoculation, bacteremia and fever rash panels. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

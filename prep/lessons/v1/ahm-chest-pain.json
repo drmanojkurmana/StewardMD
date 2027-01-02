@@ -3,7 +3,7 @@
  "module": "ahm-chest-pain",
  "subject": "adult-health-medicine",
  "title": "Chest pain assessment in adults",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "Chest pain has many causes, so the first task is to separate **life-threatening** causes from benign ones. Take a careful history of the **character** of the pain, its **radiation**, its **timing**, and any **relieving or aggravating factors**. Check vital signs, **oxygen saturation** and an **electrocardiogram** promptly. Sudden tearing pain spreading to the back raises concern for **aortic dissection**. Central crushing pain with ECG changes suggests **acute coronary syndrome**.",
@@ -81,6 +81,17 @@
    }
   },
   {
+   "tx": "The tracing shows marked ST elevation across the chest leads V2 to V4 with reciprocal depression in the inferior leads. This pattern signals acute ischaemia in the territory of those leads and fits **ST elevation myocardial infarction**, a form of **acute coronary syndrome**. The lesson stresses prompt **aspirin** unless contraindicated and urgent transfer for reperfusion without waiting for troponin when the ECG already shows this change.",
+   "say": "This twelve lead tracing shows raised ST segments in leads V2 to V4 with mirror image depression elsewhere. The picture fits ST elevation myocardial infarction within the acute coronary syndrome group. The lesson teaches that aspirin should be given promptly unless contraindicated and the patient moved urgently for reperfusion. Do not wait for troponin when the ECG already shows ST elevation. Repeat ECGs and troponin are for cases where the first test is normal but suspicion remains high.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/ahm-chest-pain-gen1.webp",
+    "alt": "The twelve lead tracing shows raised ST segments in leads V2 to V4 with reciprocal depression in the inferior leads.",
+    "caption": "Raised ST segments in the chest leads with reciprocal depression elsewhere, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Aortic dissection is a time-critical diagnosis. A **blood pressure difference** between arms, a widened mediastinum and tearing pain raise suspicion. A normal ECG or raised troponin does not exclude it. **CT angiography** of the aorta is the appropriate next investigation when dissection is suspected. Control blood pressure and refer urgently to a cardiothoracic centre.",
    "say": "Aortic dissection is a time critical diagnosis. A blood pressure difference between the arms, a widened mediastinum and tearing pain raise suspicion. A normal ECG or a raised troponin does not exclude it. CT angiography of the aorta is the appropriate next investigation when dissection is suspected. Control blood pressure and refer urgently to a cardiothoracic centre.",
    "vis": {
@@ -128,6 +139,51 @@
    "tx": "Non-cardiac causes are common once life-threatening causes are excluded. **Musculoskeletal pain** is reproducible by pressing on the chest wall and worsens with movement or breathing. **Oesophageal causes**, such as reflux or spasm, may relate to meals or swallowing. Reassess if pain changes, new ECG changes appear, or the patient becomes unwell.",
    "say": "Non cardiac causes are common once life threatening causes are excluded. Musculoskeletal pain is reproducible by pressing on the chest wall and worsens with movement or breathing. Oesophageal causes, such as reflux or spasm, may relate to meals or swallowing. Reassess if the pain changes, new ECG changes appear, or the patient becomes unwell.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Separate life-threatening chest pain first. Central crushing pain with ECG change suggests **acute coronary syndrome**. ST elevation needs prompt aspirin and urgent reperfusion without waiting for troponin. Sudden tearing pain to the back, an arm blood pressure difference or a widened mediastinum suggests aortic dissection, so arrange CT angiography. A normal ECG or raised troponin does not exclude dissection. Pericarditis pain eases sitting forward, with a friction rub and PR depression. The ECG often shows widespread concave ST elevation.",
+   "say": "High-yield for the exam: Separate life-threatening chest pain first. Central crushing pain with ECG change suggests acute coronary syndrome. ST elevation needs prompt aspirin and urgent reperfusion without waiting for troponin. Sudden tearing pain to the back, an arm blood pressure difference or a widened mediastinum suggests aortic dissection, so arrange CT angiography. A normal ECG or raised troponin does not exclude dissection. Pericarditis pain eases sitting forward, with a friction rub and PR depression. The ECG often shows widespread concave ST elevation.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Crushing pain",
+      "Think acute coronary syndrome"
+     ],
+     [
+      "ST elevation",
+      "Aspirin, do not wait for troponin"
+     ],
+     [
+      "Leads V2 to V4",
+      "STEMI with reciprocal depression"
+     ],
+     [
+      "Tearing pain to back",
+      "Suspect aortic dissection"
+     ],
+     [
+      "Arm pressure difference",
+      "Supports dissection suspicion"
+     ],
+     [
+      "CT angiography",
+      "Next test if dissection suspected"
+     ],
+     [
+      "Positional pain",
+      "Pericarditis, eases sitting forward"
+     ],
+     [
+      "Friction rub",
+      "Pericarditis with PR depression"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [],

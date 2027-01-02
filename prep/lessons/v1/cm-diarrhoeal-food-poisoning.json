@@ -1,0 +1,365 @@
+{
+ "v": 1,
+ "id": "cm-diarrhoeal-food-poisoning",
+ "subject": "community-medicine",
+ "module": "cm-diarrhoeal",
+ "title": "Food Poisoning: Incubation Clues and Outbreak Investigation",
+ "minutes": 8,
+ "gen": "AI",
+ "steps": [
+  {
+   "title": "The meal everyone shared",
+   "tx": "**Food poisoning** is acute gastroenteritis acquired from contaminated food or drink, typically striking a group who shared a meal within a characteristic incubation window. The shared exposure plus timetable is the diagnostic engine: list who ate what and when illness began, and the organism often names itself before any stool result returns.",
+   "say": "Shared meal, grouped illness, clock running. Food histories and onset times name organisms faster than laboratories. Start with the menu and the seating list.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Question",
+     "Yield"
+    ],
+    "rows": [
+     [
+      "Who ate which item",
+      "Food specific attack rates"
+     ],
+     [
+      "Onset hours after meal",
+      "Incubation signature"
+     ],
+     [
+      "Dominant symptom",
+      "Vomiting versus diarrhoea split"
+     ],
+     [
+      "Others ill elsewhere",
+      "Commercial source suspicion"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**Food poisoning** is acute gastroenteritis caught from contaminated food or drink, usually in a group that shared one meal, inside an incubation window typical of the organism. The diagnostic engine is that shared exposure plus the clock. Listing who ate which dish and when each person fell ill often names the agent before any stool culture returns. A wedding counter of food held warm is the exposure list that this kind of investigation starts from.",
+   "say": "A group that shared one meal and then fell ill on a characteristic clock has food poisoning until the menu says otherwise. Who ate what, and when symptoms started, often names the organism before stool results. Warm held wedding food is the first exposure list.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/need-n523-cm-diarrhoeal-food-poisoning.webp",
+    "alt": "Serving counters at a wedding hold cooked dishes that have been left at room temperature.",
+    "caption": "Cooked dishes sit at room temperature on wedding serving counters between rounds of guests. Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
+   "title": "One to six hours: preformed toxin",
+   "tx": "**Staphylococcal food poisoning** erupts one to six hours after eating, with violent vomiting dominant, because Staphylococcus aureus toxin was already formed in the kept warm food and survives reheating. Bacillus cereus emetic type from reheated fried rice mirrors it. Antibiotics are useless; support and fluids carry the short, dramatic course.",
+   "say": "Vomiting within six hours means toxin preformed in the food. Staph in kept dishes, cereus in reheated rice. Reheating cannot save food already poisoned.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Organism",
+     "Signature"
+    ],
+    "rows": [
+     [
+      "Staphylococcus aureus",
+      "1 to 6 h, vomiting dominant"
+     ],
+     [
+      "Bacillus cereus emetic",
+      "Reheated fried rice, vomiting"
+     ],
+     [
+      "Course",
+      "12 to 24 hours, self limited"
+     ],
+     [
+      "Treatment",
+      "Fluids and support only"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "Six to seventy two hours: living organisms",
+   "tx": "**Salmonella and Campylobacter** illnesses incubate longer, roughly six to seventy two hours, with fever, cramps and diarrhoea dominant as organisms invade or inflame the gut after ingestion. Eggs, poultry, unpasteurised milk and cross contaminated boards recur in histories. Most cases need fluids alone; antibiotics reserve for invasive or high risk disease.",
+   "say": "Longer incubation with fever and cramps means living organisms at work. Ask eggs, poultry, raw milk. Fluids treat most; antibiotics wait for invasion.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Preformed toxin",
+     "points": [
+      "Onset 1 to 6 hours",
+      "Vomiting dominant",
+      "Fever usually absent",
+      "Very short course"
+     ]
+    },
+    "right": {
+     "title": "Infection type",
+     "points": [
+      "Onset 6 to 72 hours",
+      "Diarrhoea and fever dominant",
+      "Cramps prominent",
+      "Course of days"
+     ]
+    }
+   }
+  },
+  {
+   "title": "Botulism: the neurological outlier",
+   "tx": "**Botulism** breaks the gastroenteritis pattern: home preserved low acid foods deliver toxin that causes descending symmetrical paralysis with dry mouth, double vision, dysphagia and respiratory failure, often with little fever or diarrhoea. It is a public health emergency needing antitoxin, airway readiness and immediate notification, never a watch and wait diagnosis.",
+   "say": "Descending paralysis, dry mouth, double vision after home preserves: botulism until proven otherwise. Antitoxin, airway, notify today. This one never waits.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Sign",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "Diplopia, dysphagia",
+      "Cranial nerve onset"
+     ],
+     [
+      "Descending weakness",
+      "Toxin pattern"
+     ],
+     [
+      "Dry mouth",
+      "Autonomic involvement"
+     ],
+     [
+      "Home preserved food",
+      "Exposure clue"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "Food specific attack rates",
+   "tx": "The **attack rate table** cross tabulates illness against each food item eaten or skipped, and the item with high illness among eaters and near zero among non eaters accuses itself. Dose response, more eaten more ill, strengthens the charge. This two by two arithmetic is the beating heart of every outbreak report.",
+   "say": "Ill among eaters, well among skippers, sicker with bigger helpings. That arithmetic accuses a dish before cultures return. Build the table at the first visit.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "List all attendees and foods"
+     },
+     {
+      "id": "b",
+      "label": "Tabulate ill by item eaten"
+     },
+     {
+      "id": "c",
+      "label": "Compare eaters versus non eaters"
+     },
+     {
+      "id": "d",
+      "label": "Accuse item, sample remnants"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "The **attack rate table** crosses illness with each food, eaten or skipped. The dish that shows high illness among people who ate it and almost none among people who skipped it accuses itself. A dose response, more of that dish eaten and more illness, strengthens the charge. This two by two arithmetic is the centre of an outbreak report and can be built at the first site visit, before cultures have even been requested. The table, not the laboratory slip, is what points at the counter.",
+   "say": "For each dish, compare how many eaters fell ill with how many people who skipped it stayed well. A food with illness only among eaters, worse with larger portions, is the likely source. Build that table on the first visit, before cultures return.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/need-n524-cm-diarrhoeal-food-poisoning.webp",
+    "alt": "An investigator fills a table of food specific attack rates, comparing illness in people who ate each dish with illness in people who skipped it.",
+    "caption": "A food specific attack rate table compares illness among people who ate each dish and people who did not. Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
+   "title": "Samples before the clean up",
+   "tx": "**Sample discipline** decides whether laboratories can confirm the table's accusation: refrigerate leftover food, collect stool and vomitus from early cases, note batch and purchase details for commercial items, and stop further sale or service of suspect stock. Well meant kitchen clean ups destroy more outbreak evidence than any delay in testing.",
+   "say": "Refrigerate leftovers, sample early cases, freeze the suspect stock from sale. Evidence first, clean up second. Kitchens scrub away proof with the best intentions.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Sample",
+     "Handling"
+    ],
+    "rows": [
+     [
+      "Leftover food",
+      "Refrigerate, do not discard"
+     ],
+     [
+      "Stool and vomitus",
+      "Early cases, sterile containers"
+     ],
+     [
+      "Commercial item",
+      "Batch and purchase record"
+     ],
+     [
+      "Suspect stock",
+      "Stop sale pending results"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "Chemical and natural food toxins",
+   "tx": "**Non bacterial causes** widen the differential: mushroom toxins with delayed liver failure, scombroid histamine flushing from spoiled fish within minutes, heavy metals leaching into acidic drinks from vessels, pesticide contamination, and plant toxins such as argemone in mustard oil causing epidemic dropsy. A negative stool culture never closes an investigation alone.",
+   "say": "Minutes and flushing mean scombroid; days and jaundice after mushrooms mean hepatotoxins; dropsy points to argemone oil. Negative cultures leave chemistry unanswered.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Agent",
+     "Clue"
+    ],
+    "rows": [
+     [
+      "Scombroid",
+      "Flushing minutes after fish"
+     ],
+     [
+      "Mushroom toxins",
+      "Delayed liver failure"
+     ],
+     [
+      "Argemone oil",
+      "Epidemic dropsy, oedema"
+     ],
+     [
+      "Metal leaching",
+      "Acidic drink in reactive vessel"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "Prevention in kitchens that feed crowds",
+   "tx": "**Food safety discipline** for mass cooking rests on cook thoroughly, serve hot or refrigerate fast, separate raw and cooked, wash hands and boards, and exclude ill food handlers. The two hour room temperature rule for cooked food, rapid cooling in shallow trays and reheating to steaming throughout prevent the toxin forming head start.",
+   "say": "Hot held hot, cold held cold, raw away from cooked, ill handlers sent home. Two hours at room temperature is the toxin clock ticking.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Rule",
+     "Prevents"
+    ],
+    "rows": [
+     [
+      "Serve hot or chill fast",
+      "Toxin formation window"
+     ],
+     [
+      "Separate raw and cooked",
+      "Cross contamination"
+     ],
+     [
+      "Exclude ill handlers",
+      "Staph and norovirus seeding"
+     ],
+     [
+      "Reheat to steaming",
+      "Vegetative organisms, not toxins"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "Notification and the report that prevents seconds",
+   "tx": "**Outbreak reporting** moves the same day to food safety and public health authorities when a commercial premises, institution kitchen or public event is implicated, because the next service repeats the exposure. The written report preserves the attack rate table, samples taken, control measures and handler exclusions, closing only after a symptom free interval passes.",
+   "say": "Commercial kitchen implicated means same day notification; tomorrow's service is the second outbreak. Write the table, the samples, the exclusions. Close after silence.",
+   "vis": {
+    "kind": "flow",
+    "nodes": [
+     {
+      "id": "a",
+      "label": "Cluster recognised"
+     },
+     {
+      "id": "b",
+      "label": "Authorities notified same day"
+     },
+     {
+      "id": "c",
+      "label": "Kitchen controlled, handlers excluded"
+     },
+     {
+      "id": "d",
+      "label": "Report closed after silent interval"
+     }
+    ],
+    "edges": [
+     [
+      "a",
+      "b"
+     ],
+     [
+      "b",
+      "c"
+     ],
+     [
+      "c",
+      "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Staphylococcal food poisoning starts one to six hours after eating, with vomiting dominant from preformed heat stable toxin. Salmonella and Campylobacter take six to seventy two hours, with fever and diarrhoea dominant. Botulism causes descending paralysis after home preserved food. The food specific attack rate table, comparing eaters with non eaters, identifies the culprit dish.",
+   "say": "High-yield for the exam: Staphylococcal food poisoning starts one to six hours after eating, with vomiting dominant from preformed heat stable toxin. Salmonella and Campylobacter take six to seventy two hours, with fever and diarrhoea dominant. Botulism causes descending paralysis after home preserved food. The food specific attack rate table, comparing eaters with non eaters, identifies the culprit dish.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Staphylococcus aureus onset",
+      "One to six hours, vomiting dominant, preformed toxin"
+     ],
+     [
+      "Bacillus cereus emetic type",
+      "Reheated fried rice, vomiting, short course"
+     ],
+     [
+      "Salmonella and Campylobacter onset",
+      "Six to seventy two hours, fever diarrhoea dominant"
+     ],
+     [
+      "Botulism clue",
+      "Descending paralysis, diplopia, dysphagia, dry mouth"
+     ],
+     [
+      "Attack rate table",
+      "High illness in eaters, near zero in non eaters"
+     ],
+     [
+      "Samples to collect",
+      "Refrigerated leftovers, stool and vomitus from early cases"
+     ],
+     [
+      "Scombroid clue",
+      "Flushing minutes after spoiled fish, histamine effect"
+     ],
+     [
+      "Prevention rule",
+      "Serve hot or chill fast, separate raw cooked"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": []
+}

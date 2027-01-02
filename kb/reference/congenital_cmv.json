@@ -1,6 +1,7 @@
 {
   "id": "congenital_cmv",
   "name": "Congenital Cytomegalovirus Infection",
+  "hyTerms": ["Cytomegalovirus","herpesvirus","neuronal migration","microcephaly","inner ear","progressive sensorineural hearing loss","hepatosplenomegaly","thrombocytopenia","jaundice","most common congenital viral infection","neurodevelopmental disability","small size for gestational age","petechiae","intracranial calcifications","periventricular","chorioretinitis","seizures","first three weeks of life","urine or saliva","audiological surveillance","Antiviral therapy","toxoplasmosis","CMV detection by PCR","Dried blood spot testing","TORCH group","oral valganciclovir","intravenous ganciclovir","neutropenia","hepatotoxicity","cochlear implantation"],
   "aliases": [
     "cCMV",
     "congenital CMV",
@@ -58,12 +59,14 @@
       "Failing to arrange long-term audiological and developmental surveillance"
     ],
     "references": [
-      "Nelson Textbook of Pediatrics, 22e"
+      "Nelson Textbook of Pediatrics, 22e",
+      "Leruez-Ville M, Chatzakis C, Lilleri D, et al. Consensus recommendation for prenatal, neonatal and postnatal management of congenital cytomegalovirus infection from the European congenital infection initiative (ECCI). Lancet Reg Health Eur 2024;40:100892. doi:10.1016/j.lanepe.2024.100892"
     ],
     "crossLinks": [],
     "management": [
       "Treat symptomatic congenital infection, particularly with central nervous system involvement, with antiviral therapy using oral valganciclovir or intravenous ganciclovir to improve hearing and neurodevelopmental outcomes",
       "Monitor during antiviral treatment for neutropenia and hepatotoxicity",
+      "ECCI 2024 consensus: start valganciclovir before 1 month of age (1 to 3 months may still help) for 6 months when there are CNS signs or significant symptoms, 6 weeks for isolated hepatitis or thrombocytopenia, and also treat isolated sensorineural hearing loss; in pregnancy, valaciclovir 8 g a day for maternal primary infection around conception or in the first trimester lowers transmission",
       "Undertake serial audiological assessment with early hearing intervention such as hearing aids or cochlear implantation",
       "Provide ophthalmological surveillance and treat chorioretinitis",
       "Arrange neurodevelopmental follow-up with early intervention and therapy services",
@@ -109,6 +112,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of congenital cytomegalovirus infection."
+    },
+    {
+      "id": "congenital_cmv-congenital-cytomegalovirus-ccmv-total-management-international-consensus-2017-aap-espid",
+      "title": "Congenital Cytomegalovirus (cCMV) Total Management (International Consensus 2017 / AAP / ESPID)",
+      "page": "/kb/pathways/congenital-cytomegalovirus-ccmv-total-management-international-consensus-2017-aap-espid.html"
     }
   ],
   "tables": [
@@ -266,7 +274,7 @@
           "parameter": "Antiviral therapy for symptomatic disease",
           "cells": [
             {
-              "text": "Oral valganciclovir or intravenous ganciclovir, especially with CNS involvement"
+              "text": "Oral valganciclovir (IV ganciclovir if enteral route not possible) started before 1 month: 6 months for CNS or significant disease; isolated hearing loss is also treated (ECCI 2024)"
             }
           ],
           "cite": "c1"
@@ -458,6 +466,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "congenital-cmv-fig1",
+      "type": "image",
+      "title": "Congenital CMV Brain CT",
+      "src": "v1/kb/media/congenital-cmv-fig1.webp",
+      "alt": "Axial head CT showing bright symmetric calcifications around ventricles with enlarged dilated lateral ventricles labeled.",
+      "caption": "Axial CT brain with periventricular calcifications and ventriculomegaly. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

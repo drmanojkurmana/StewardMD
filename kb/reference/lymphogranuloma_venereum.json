@@ -1,6 +1,7 @@
 {
   "id": "lymphogranuloma_venereum",
   "name": "Lymphogranuloma venereum",
+  "hyTerms": ["L1-L3 serovars of Chlamydia trachomatis","stellate abscesses","granulomatous and suppurative lymphadenitis","lymphatic obstruction","transient painless genital ulcer","painful inguinal lymphadenopathy","groove sign","inguinal ligament","haemorrhagic proctocolitis","genital elephantiasis","strictures and fistulae","nucleic acid amplification","doxycycline as the preferred agent","buboes","Fluctuant buboes","Coexisting HIV infection","Genotyping to confirm LGV (L1-L3) serovars","Sigmoidoscopy with biopsy","Chancroid with suppurative buboes","erythromycin or azithromycin as alternatives","Aspiration of fluctuant buboes","avoiding incision","empirically treat recent sexual partners","Surgical management of late complications","Inflammatory bowel disease"],
   "aliases": [
     "LGV",
     "Durand-Nicolas-Favre disease",
@@ -110,6 +111,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of lymphogranuloma venereum."
+    },
+    {
+      "id": "lymphogranuloma_venereum-lymphogranuloma-venereum-lgv-total-management-cdc-sti-2021-bashh-who",
+      "title": "Lymphogranuloma Venereum (LGV) Total Management (CDC STI 2021 / BASHH / WHO)",
+      "page": "/kb/pathways/lymphogranuloma-venereum-lgv-total-management-cdc-sti-2021-bashh-who.html"
     }
   ],
   "tables": [
@@ -157,11 +163,6 @@
       "id": "c1",
       "label": "Harrison's Principles of Internal Medicine / WHO / India NTEP",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 130-7",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -691,6 +692,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "lymphogranuloma-venereum-fig1",
+      "type": "image",
+      "title": "Lymphogranuloma Venereum Anatomy and Histology",
+      "src": "v1/kb/media/lymphogranuloma-venereum-fig1.webp",
+      "alt": "Anatomical diagram of inguinal buboes separated by the inguinal ligament forming the groove sign, alongside a circular histology inset of a stellate abscess.",
+      "caption": "Illustration of inguinal buboes separated by groove sign and stellate microabscess histology. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

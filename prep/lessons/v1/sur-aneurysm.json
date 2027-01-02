@@ -2,7 +2,7 @@
  "module": "sur-aneurysm",
  "subject": "surgery",
  "title": "Abdominal aortic aneurysm, Laplace law, endoleak types, and carotid endarterectomy",
- "minutes": 6,
+ "minutes": 5,
  "refs": [
   "Sabiston Textbook of Surgery 22nd ed",
   "Rutherford Vascular Surgery 9th ed"
@@ -88,6 +88,17 @@
    }
   },
   {
+   "tx": "The paired panels set a CT volume render beside a diagram of an **EVAR stent graft** seated inside the aneurysm sac. Yellow arrows mark a **type I endoleak** where blood still slips past the proximal attachment seal, plus a **type II endoleak** fed backward by lumbar or mesenteric branches. The lesson stresses that type I leaks carry full arterial pressure into the sac and demand prompt repair, while type II leaks often close alone and earn watchful waiting.",
+   "say": "These two views show a stent graft inside the aorta with blood still leaking around it. The upper leak at the attachment seal is dangerous because sac pressure stays high and it needs urgent fixing. The lower leak flows backward from small side branches and usually seals on its own, so it is simply watched.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/sur-aneurysm-gen1.webp",
+    "alt": "CT render and diagram of an aortic stent graft marking attachment site and branch vessel leaks.",
+    "caption": "Stent graft with attachment and branch leaks mapped, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Carotid endarterectomy prevents ischemic cerebral events in patients with severe extracranial **atherosclerosis**. The NASCET trial established that symptomatic patients with seventy to ninety-nine percent internal carotid stenosis achieve substantial stroke risk reduction from carotid endarterectomy compared to medical therapy alone. Surgery involves plaque excision through a longitudinal arteriotomy, with temporary intraluminal shunting used to preserve cerebral perfusion during clamping when collateral flow through the circle of Willis is insufficient.",
    "say": "Carotid endarterectomy significantly reduces stroke risk in symptomatic internal carotid artery stenosis between seventy and ninety-nine percent. Meticulous plaque removal with patch angioplasty restores cerebral inflow and prevents future embolization.",
    "vis": {
@@ -109,7 +120,48 @@
      ]
     }
    }
-  }
+  },
+    {
+      "tx": "**High-yield for the exam**: An abdominal aortic aneurysm exceeds three centimeters or fifty percent beyond the normal adjacent aorta, and Laplace law shows wall tension rising with radius. Elective repair follows size or rapid expansion, while pain, a pulsatile mass, and hypotension occur together in only half of ruptures. A type I attachment endoleak needs immediate repair, a type II branch leak is usually watched, and symptomatic severe carotid stenosis is treated by endarterectomy.",
+      "say": "An abdominal aortic aneurysm exceeds three centimeters or fifty percent beyond the normal adjacent aorta, and Laplace law shows wall tension rising with radius. Elective repair follows size or rapid expansion, while pain, a pulsatile mass, and hypotension occur together in only half of ruptures. A type I attachment endoleak needs immediate repair, a type II branch leak is usually watched, and symptomatic severe carotid stenosis is treated by endarterectomy.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Point",
+          "What the exam asks"
+        ],
+        "rows": [
+          [
+            "Aneurysm meaning",
+            "Focal dilation past normal aorta"
+          ],
+          [
+            "Laplace relation",
+            "Wall tension rises with radius"
+          ],
+          [
+            "When to repair",
+            "Size threshold or rapid growth"
+          ],
+          [
+            "Rupture picture",
+            "Pain, pulsatile mass, hypotension"
+          ],
+          [
+            "Unstable rupture",
+            "Straight to the operating theater"
+          ],
+          [
+            "Type I endoleak",
+            "Attachment leak needs prompt repair"
+          ],
+          [
+            "Type II endoleak",
+            "Branch backflow is often watched"
+          ]
+        ]
+      }
+    }
  ],
  "v": 1,
  "gen": "AI",

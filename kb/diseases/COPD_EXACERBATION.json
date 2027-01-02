@@ -1,6 +1,7 @@
 {
   "id": "COPD_EXACERBATION",
   "name": "Acute COPD Exacerbation",
+  "hyTerms": ["airway inflammation","Viral respiratory infection","PCR-based studies","Aspergillus sensitization","fewer than 14 days","sputum purulence","nontypeable H. influenzae","low-grade fever","FEV1 <50% predicted","oxygen saturation of 88-92%","hypercarbia","ventilation-perfusion relationships","Respiratory acidosis","PCO2 >45 mmHg","pH <=7.35","noninvasive positive-pressure ventilation","invasive mechanical ventilation","endotracheal tube","accessory muscle use","cyanosis","paradoxical abdominal wall motion","cardiovascular instability","M. catarrhalis","commensal Neisseria","C-reactive protein","Arterial blood gas","Chest x-ray","chest CT","advance directives"],
   "class": "infective",
   "system": "Respiratory",
   "coding": {
@@ -126,7 +127,7 @@
       ],
       [
         "lit",
-        " of 3 Anthonisen criteria are met, including increased sputum purulence — the single most reliable indicator of a bacterial component to this exacerbation. Antibiotics are reasonable in this setting (Anthonisen type I exacerbation, or type II with purulence) alongside bronchodilators and systemic corticosteroids."
+        " of 3 Anthonisen criteria are met, including increased sputum purulence: the single most reliable indicator of a bacterial component to this exacerbation. Antibiotics are reasonable in this setting (Anthonisen type I exacerbation, or type II with purulence) alongside bronchodilators and systemic corticosteroids."
       ]
     ],
     [
@@ -143,12 +144,12 @@
         ],
         [
           "lit",
-          " of 3 Anthonisen criteria are met without clear sputum purulence. Antibiotic benefit is less certain without purulent sputum — consider antibiotics particularly if the patient requires ventilatory support or has frequent exacerbations, but bronchodilator/steroid therapy is the primary intervention."
+          " of 3 Anthonisen criteria are met without clear sputum purulence. Antibiotic benefit is less certain without purulent sputum: consider antibiotics particularly if the patient requires ventilatory support or has frequent exacerbations, but bronchodilator/steroid therapy is the primary intervention."
         ]
       ],
       [
         "lit",
-        "Fewer than 2 Anthonisen criteria are met. This mild exacerbation is less likely to have a bacterial component — bronchodilators and corticosteroids are the primary therapy; antibiotics are not routinely indicated."
+        "Fewer than 2 Anthonisen criteria are met. This mild exacerbation is less likely to have a bacterial component: bronchodilators and corticosteroids are the primary therapy; antibiotics are not routinely indicated."
       ]
     ]
   ],
@@ -254,6 +255,11 @@
         }
       ],
       "caption": "Clinical decision and evaluation pathway for acute copd exacerbation."
+    },
+    {
+      "id": "COPD_EXACERBATION-copd-stable-total-management-gold-2026",
+      "title": "COPD (Stable) Total Management (GOLD 2026)",
+      "page": "/kb/pathways/copd-stable-total-management-gold-2026.html"
     }
   ],
   "tables": [
@@ -307,11 +313,6 @@
       "label": "US Pharmacist, Overview of the Diagnosis and Treatment of COPD Exacerbations, 2024",
       "url": "https://www.uspharmacist.com/article/overview-of-the-diagnosis-and-treatment-of-copd-exacerbations",
       "kind": "web"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 254-4",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -830,6 +831,26 @@
           "label": "No"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "copd-exacerbation-fig1",
+      "type": "image",
+      "title": "Acute COPD Exacerbation Cascade",
+      "src": "v1/kb/media/copd-exacerbation-fig1.webp",
+      "alt": "Inflamed bronchiole, destroyed alveoli, trigger list, lung hyperinflation diagram, acidosis flowchart, Anthonisen symptoms panel.",
+      "caption": "Bronchial and emphysema pathology with hyperinflation flowchart and treatment box. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "copd-exacerbation-fig2",
+      "type": "image",
+      "title": "COPD Exacerbation Chest Radiograph",
+      "src": "v1/kb/media/copd-exacerbation-fig2.webp",
+      "alt": "Frontal chest radiograph showing hyperinflated hyperlucent lungs, attenuated markings, narrow heart, and flattened hemidiaphragms.",
+      "caption": "Chest radiograph showing hyperinflated lungs, narrow heart, and flattened diaphragms. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

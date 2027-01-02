@@ -1,6 +1,7 @@
 {
   "id": "blind_loop_syndrome",
   "name": "Blind loop syndrome (small intestinal bacterial overgrowth)",
+  "hyTerms": ["small intestinal bacterial overgrowth","colonic-type bacteria","gastric acid","intestinal motility","ileocaecal valve","blind loop","strictures","fistulae","diverticula","deconjugate bile acids","steatorrhoea","folate","malabsorption","flatulence","micelle formation","fat-soluble vitamin deficiency","dysmotility","Hydrogen (and methane) breath testing","carbohydrate load","jejunal aspirate culture","reference standard","cyclical antibiotics","neurological features","irritable bowel syndrome","Hydrogen and methane breath testing","Coeliac disease","Chronic pancreatic exocrine insufficiency","Inflammatory bowel disease","Chronic intestinal pseudo-obstruction","Bile acid diarrhoea","rifaximin","tetracyclines","metronidazole","prokinetics","Parenteral vitamin B12 replacement","vitamins A, D, E and K","medium-chain triglycerides","haematinics"],
   "aliases": [
     "small intestinal bacterial overgrowth",
     "SIBO",
@@ -105,6 +106,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of blind loop syndrome (small intestinal bacterial overgrowth)."
+    },
+    {
+      "id": "blind_loop_syndrome-blind-loop-syndrome-sibo-total-management-acg-2020-aga-bsg",
+      "title": "Blind Loop Syndrome / SIBO Total Management (ACG 2020 / AGA / BSG)",
+      "page": "/kb/pathways/blind-loop-syndrome-sibo-total-management-acg-2020-aga-bsg.html"
     }
   ],
   "tables": [
@@ -152,11 +158,6 @@
       "id": "c1",
       "label": "Sleisenger and Fordtran's Gastrointestinal and Liver Disease",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 294-7",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [

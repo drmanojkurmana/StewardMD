@@ -1,6 +1,7 @@
 {
   "id": "primary_hyperhidrosis",
   "name": "Primary focal hyperhidrosis",
+  "hyTerms": ["sympathetic response","cholinergic stimulation","eccrine sweat glands","acetylcholine","palms, soles and axillae","cessation of symptoms during sleep","focal and symmetrical","craniofacial skin","childhood or adolescence","positive family history","secondary generalised hyperhidrosis","structurally normal","neural overstimulation","at least six months","maceration","pitted keratolysis","contact dermatitis","topical antiperspirants","aluminium salts","botulinum toxin injections","systemic anticholinergics","night-time sweating","lymphadenopathy","Unilateral sweating","Sudden onset in adulthood","Thyroid function tests","Gravimetric","starch-iodine testing","dermatophytosis","phaeochromocytoma","thyrotoxicosis","Frey syndrome","aluminium chloride hexahydrate","Tap-water iontophoresis","glycopyrronium","oxybutynin","dry mouth","antimuscarinic effects"],
   "aliases": [
     "primary hyperhidrosis",
     "focal hyperhidrosis",
@@ -57,14 +58,16 @@
     ],
     "references": [
       "Rook's Textbook of Dermatology",
-      "British Association of Dermatologists guidance on hyperhidrosis"
+      "British Association of Dermatologists guidance on hyperhidrosis",
+      "US FDA approval of topical glycopyrronium tosylate cloths for primary axillary hyperhidrosis, age 9 and over, June 2018 (ATMOS-1 and ATMOS-2)",
+      "US FDA approval of sofpironium topical gel for primary axillary hyperhidrosis, age 9 and over, June 2024 (Cardigan I and II)"
     ],
     "crossLinks": [],
     "management": [
       "Stepwise first-line topical aluminium chloride hexahydrate antiperspirant applied to the affected sites",
       "Tap-water iontophoresis for palmar and plantar disease",
       "Intradermal botulinum toxin injections for axillary or palmar hyperhidrosis unresponsive to topical measures",
-      "Topical or oral anticholinergic agents such as glycopyrronium or oxybutynin for craniofacial or more widespread sweating, counselling on dry mouth and other antimuscarinic effects",
+      "Topical or oral anticholinergic agents such as glycopyrronium or oxybutynin for craniofacial or more widespread sweating, counselling on dry mouth and other antimuscarinic effects; for axillary disease from age 9, the topical anticholinergics glycopyrronium cloths (FDA 2018) and sofpironium gel (FDA June 2024) are approved",
       "Energy-based axillary treatment such as microwave thermolysis or local gland excision, reserving endoscopic thoracic sympathectomy for severe refractory palmar disease with explicit warning about compensatory sweating",
       "Treat coexisting skin complications such as pitted keratolysis or dermatophyte infection",
       "Address the psychological, social and occupational impact and reassure regarding the benign nature",
@@ -109,6 +112,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of primary focal hyperhidrosis."
+    },
+    {
+      "id": "primary_hyperhidrosis-primary-focal-hyperhidrosis-total-management-ihhs-aad-bad-iadvl",
+      "title": "Primary Focal Hyperhidrosis Total Management (IHHS / AAD / BAD / IADVL)",
+      "page": "/kb/pathways/primary-focal-hyperhidrosis-total-management-ihhs-aad-bad-iadvl.html"
     }
   ],
   "tables": [
@@ -462,6 +470,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "primary-hyperhidrosis-fig1",
+      "type": "image",
+      "title": "Primary Focal Hyperhidrosis Pathophysiology",
+      "src": "v1/kb/media/primary-hyperhidrosis-fig1.webp",
+      "alt": "Illustration of the thoracic sympathetic chain innervating an eccrine sweat gland alongside palmar and axillary hyperhidrosis.",
+      "caption": "Diagram showing sympathetic chain, cholinergic nerve innervation, and eccrine sweat gland activation. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

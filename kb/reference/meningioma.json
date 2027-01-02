@@ -1,6 +1,7 @@
 {
   "id": "meningioma",
   "name": "Meningioma",
+  "hyTerms": ["meningothelial (arachnoid cap) cells","extra-axial","cranial irradiation","primary intracranial tumours","raised intracranial pressure","more common in women","hormone receptors","dural-based","homogeneously enhancing","dural tail","atypical and anaplastic variants","peritumoural oedema","hyperostosis","calcification","Dural metastasis","Solitary fibrous tumour","haemangiopericytoma","Stereotactic radiosurgery","fractionated radiotherapy","antiseizure medication","Preoperative embolisation","Histological grading","Active surveillance"],
   "aliases": [
     "meningeal tumour",
     "dural-based tumour"
@@ -104,6 +105,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of meningioma."
+    },
+    {
+      "id": "meningioma-meningioma-total-management-nccn-2026-eano-who-grade-1-3",
+      "title": "Meningioma Total Management (NCCN 2026 / EANO, WHO Grade 1–3)",
+      "page": "/kb/pathways/meningioma-total-management-nccn-2026-eano-who-grade-1-3.html"
     }
   ],
   "tables": [
@@ -421,10 +427,10 @@
     {
       "id": "meningioma-fig1",
       "type": "image",
-      "title": "Meningioma MRI Features",
+      "title": "Meningioma on brain MRI",
       "src": "v1/kb/media/meningioma-fig1.webp",
-      "alt": "MRI scan showing a well-defined, extra-axial, dural-based, avidly and homogeneously enhancing mass with a dural tail, consistent with meningioma.",
-      "caption": "Typical MRI of meningioma: dural-based, avidly enhancing mass with dural tail. Image: Hellerhoff, CC BY-SA 4.0, Wikimedia Commons.",
+      "alt": "Axial T2 and post-contrast T1, coronal and sagittal post-contrast T1 MRI images of the brain showing a well-circumscribed, intensely enhancing extra-axial lesion in the left posterior fossa.",
+      "caption": "Brain MRI showing an enhancing left posterior fossa meningioma. Image: Hellerhoff, CC BY-SA 4.0, Wikimedia Commons.",
       "ar": 0.9293
     }
   ]

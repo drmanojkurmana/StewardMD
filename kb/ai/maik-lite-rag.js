@@ -285,13 +285,15 @@
           if (t < w) lo = mid + 1; else hi = mid - 1;
         }
         return undefined;
-      }
+      },
+      _terms: terms, _starts: starts, _termAt: termAt   // lets maik-kb-sources.js unifyBookStats enumerate terms
     };
   }
 
-  function Book(rows, idx) {
+  function Book(rows, idx, opts) {
     this.rows = rows;
     this.k1 = 1.5; this.b = 0.75;
+    this.minChunk = (opts && opts.minChunk != null) ? opts.minChunk : MIN_CHUNK;
     var rawHead = rows.map(function (r) { return (r.headings || []).join(" > "); });
     this.topic = inheritTopics(rawHead);
     this.head = this.topic.map(function (t, i) { return (t && t !== rawHead[i]) ? (t + " > " + rawHead[i]) : rawHead[i]; });
@@ -426,7 +428,7 @@
     var out = [];
     for (idx = 0; idx < n; idx++) {
       var s = score[idx];
-      if (s <= 0 || this.rows[idx].text.length < MIN_CHUNK) continue;
+      if (s <= 0 || this.rows[idx].text.length < this.minChunk) continue;
       var cover = coverArr[idx] / totalIdf;
       s *= (0.4 + 0.6 * cover);
       if (must && !mustHit[idx] && !topicHit[idx]) s *= 0.35;
@@ -448,6 +450,10 @@
     }
     return top;
   };
+
+  // Same calls as the native book (kb/ai/maik-book-native.js), so retrieval code is one path for both.
+  Book.prototype.searchP = function (q, k) { return Promise.resolve(this.search(q, k)); };
+  Book.prototype.loadRows = function () { return Promise.resolve(); };
 
   Book.prototype.cite = function (i) {
     var r = this.rows[i];
@@ -506,16 +512,23 @@
    * cheaper way to produce the sorted-id shape than running buildIndex() a second time, which
    * would double the very main-thread cost this function exists to avoid (audit T25 follow-up,
    * precomputed/persisted index, 2026-09-25). */
-  function buildBookAsync(rows, text, onIndex) {
+  function buildBookAsync(rows, text, onIndex, opts) {
+    var big = !!(opts && opts.big);
     return new Promise(function (resolve, reject) {
-      function fallback() { try { resolve(new Book(rows)); } catch (e) { reject(e); } }
+      // A big book (the 119,651-row guideline book) never falls back to a second, main-thread build: that doubled the memory and
+      // froze the app (owner 2026-11-30, restart loop). It fails visibly instead.
+      function fallback() {
+        if (big) { reject(new Error("index build did not finish")); return; }
+        try { resolve(new Book(rows)); } catch (e) { reject(e); }
+      }
       if (typeof Worker === "undefined" || typeof Blob === "undefined" ||
           typeof URL === "undefined" || !URL.createObjectURL) { fallback(); return; }
 
       var src = "var RAG = " + RAG_API._factorySrc + "();\n" +
         "self.onmessage = function (ev) {\n" +
-        "  var lines = ev.data.split('\\n'), rows = [];\n" +
-        "  for (var i = 0; i < lines.length; i++) { if (!lines[i]) continue; try { rows.push(JSON.parse(lines[i])); } catch (e) {} }\n" +
+        "  var t = ev.data, rows = []; ev = null;\n" +
+        "  for (var a = 0, b; a < t.length; a = b + 1) { b = t.indexOf('\\n', a); if (b < 0) b = t.length; if (b > a) { try { rows.push(JSON.parse(t.slice(a, b))); } catch (e) {} } }\n" +
+        "  t = null;\n" +
         "  var idx = RAG.buildIndex(rows);\n" +
         "  self.postMessage(idx, [idx.off.buffer, idx.idf.buffer, idx.pd.buffer, idx.pf.buffer, idx.len.buffer, idx.starts.buffer]);\n" +
         "};\n";
@@ -531,7 +544,7 @@
         worker = new Worker(blobUrl);
       } catch (e) { cleanup(); fallback(); return; }
 
-      timer = setTimeout(function () { if (done) return; done = true; cleanup(); fallback(); }, 30000);
+      timer = setTimeout(function () { if (done) return; done = true; cleanup(); fallback(); }, big ? 240000 : 30000);
       worker.onmessage = function (e) {
         if (done) return; done = true; cleanup();
         if (onIndex) { try { onIndex(e.data); } catch (e2) {} }
@@ -539,13 +552,16 @@
       };
       worker.onerror = function () { if (done) return; done = true; cleanup(); fallback(); };
       try { worker.postMessage(text); } catch (e) { if (!done) { done = true; cleanup(); fallback(); } }
+      text = null;   // the worker has its own copy; this closure must not pin the original for the whole build
     });
   }
 
   var RAG_API = {
     Book: Book, MIN_SCORE: MIN_SCORE, TOPK: TOPK,
     toks: toks, expand: expand, gloss: gloss, buildIndex: buildIndex, buildBookAsync: buildBookAsync,
-    evidenceGate: evidenceGate, citationsOf: citationsOf, drugsOf: drugsOf
+    evidenceGate: evidenceGate, citationsOf: citationsOf, drugsOf: drugsOf,
+    // for the native book (kb/ai/maik-book-native.js + scripts/build-maik-book-native.mjs): same constants, one source
+    INTENT: INTENT, QSTOP: QSTOP, PAGE_CAP: PAGE_CAP, MIN_CHUNK: MIN_CHUNK, bigrams: bigrams, inheritTopics: inheritTopics, sortedTid: sortedTid
   };
   return RAG_API;
 });

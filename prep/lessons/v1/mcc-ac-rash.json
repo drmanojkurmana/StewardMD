@@ -3,7 +3,7 @@
  "module": "mcc-ac-rash",
  "subject": "mcc-acute-care",
  "title": "Blistering rashes and SJS: recognising the pattern and acting fast",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "Blistering skin disorders split into two broad groups. In **epidermal** disorders, the blister forms within the epidermis and Nikolsky sign is positive. In **subepidermal** disorders, the split lies at the dermal-epidermal junction, tense blisters form, and Nikolsky sign is usually negative. Stevens-Johnson syndrome (SJS) and toxic epidermal necrolysis (TEN) are severe drug-induced epidermal detachment reactions. Mucosal erosions of the lips, eyes and genitals are a red flag.",
@@ -80,6 +80,17 @@
    }
   },
   {
+   "tx": "The photographs show **pemphigus vulgaris**, with painful lip erosions and flaccid blisters that rupture into raw skin. Antibodies against **desmoglein 3** weaken cell adhesion, and a positive **Nikolsky sign** reflects this fragility. Oral sores often appear early. Confirmation comes from biopsy with direct immunofluorescence, and care starts with systemic corticosteroids plus a steroid sparing agent.",
+   "say": "On the left see eroded bleeding lips, and on the right flaccid blisters with raw denuded skin where the surface slips away. This is pemphigus vulgaris, where IgG antibodies against desmoglein loosen the bonds between skin cells, giving a positive Nikolsky sign. Painful mouth sores often come first. Confirm with skin biopsy and direct immunofluorescence, then begin systemic corticosteroids with a steroid sparing immunosuppressant.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/mcc-ac-rash-gen1.webp",
+    "alt": "Clinical photographs showing eroded bleeding lips and flaccid blisters with denuded skin in pemphigus vulgaris.",
+    "caption": "Pemphigus vulgaris with painful oral erosions and fragile blisters that rupture easily. Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "**Staphylococcal scalded skin syndrome** affects young children, usually under five years. Exfoliative toxins cleave desmoglein 1 in the superficial granular layer, producing a superficial split with fragile blisters, a positive Nikolsky sign and normal mucosa. A preceding staphylococcal focus such as impetigo or a respiratory infection is typical. Treatment is an intravenous antistaphylococcal antibiotic with supportive care. Erythema multiforme, by contrast, is a self-limiting target-lesion reaction often linked to herpes simplex, and long-term antiviral suppression reduces recurrence.",
    "say": "Staphylococcal scalded skin syndrome affects young children, usually under five years. Exfoliative toxins cleave desmoglein 1 in the superficial granular layer, producing a superficial split with fragile blisters, a positive Nikolsky sign and normal mucosa. A preceding staphylococcal focus such as impetigo or a respiratory infection is typical. Treatment is an intravenous antistaphylococcal antibiotic with supportive care. Erythema multiforme, by contrast, is a self-limiting target-lesion reaction often linked to herpes simplex, and long-term antiviral suppression reduces recurrence.",
    "vis": {
@@ -108,6 +119,47 @@
    "tx": "**HLA-B*58:01** carriage markedly increases the risk of **severe cutaneous adverse reactions** to **allopurinol**, particularly in people of Han Chinese, Korean and Thai ancestry. Pre-treatment **screening** is advised in these groups, and carriers should avoid the drug. If a rash appears, stop the drug at once and arrange urgent specialist review.",
    "say": "HLA B star 58:01 carriage markedly increases the risk of severe cutaneous adverse reactions to allopurinol, particularly in people of Han Chinese, Korean and Thai ancestry. Screening before treatment is advised in these groups, and carriers should avoid the drug. If a rash appears, stop the drug at once and arrange urgent specialist review.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Blistering disease is either epidermal, with flaccid blisters and a positive Nikolsky sign, or subepidermal, with tense blisters and a usually negative sign. Stevens Johnson syndrome and toxic epidermal necrolysis are drug induced detachment, while pemphigus vulgaris targets desmoglein and shows net like intercellular IgG. Scalded skin spares mucosa in young children, and selected ancestries need HLA B 58:01 screening before allopurinol.",
+   "say": "Blistering disease is either epidermal, with flaccid blisters and a positive Nikolsky sign, or subepidermal, with tense blisters and a usually negative sign. Stevens Johnson syndrome and toxic epidermal necrolysis are drug induced detachment, while pemphigus vulgaris targets desmoglein and shows net like intercellular IgG. Scalded skin spares mucosa in young children, and selected ancestries need HLA B 58:01 screening before allopurinol.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Epidermal blister split",
+      "Flaccid blisters, Nikolsky positive"
+     ],
+     [
+      "Subepidermal blister split",
+      "Tense blisters, usually negative Nikolsky"
+     ],
+     [
+      "SJS and TEN spectrum",
+      "Drug induced epidermal detachment"
+     ],
+     [
+      "Pemphigus vulgaris target",
+      "Desmoglein 3 and desmoglein 1"
+     ],
+     [
+      "Pemphigus confirmation",
+      "Net like intercellular IgG"
+     ],
+     [
+      "Staphylococcal scalded skin",
+      "Mucosa spared in young children"
+     ],
+     [
+      "Allopurinol risk allele",
+      "Screen for HLA B 58:01"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [],

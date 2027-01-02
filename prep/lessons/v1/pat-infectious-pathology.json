@@ -3,7 +3,7 @@
  "module": "pat-infectious-pathology",
  "subject": "pathology",
  "title": "Pathology of Infectious Diseases: Inclusions, Granulomas and Special Stains",
- "minutes": 5,
+ "minutes": 6,
  "steps": [
   {
    "tx": "Viral inclusions are the classic histological clue to a specific virus. **Cowdry bodies** are intranuclear inclusions seen in herpes simplex and varicella-zoster infections, and in cytomegalovirus infection the nucleus shows an **owl eye** appearance. **Negri bodies** are intracytoplasmic, eosinophilic inclusions that are pathognomonic of rabies, found in hippocampal pyramidal cells and Purkinje cells.",
@@ -37,6 +37,17 @@
       "Multinucleate giant cells in lymphoid tissue"
      ]
     ]
+   }
+  },
+  {
+   "tx": "The pair contrasts two herpes family clues. The left cell holds a single dark **owl eye** intranuclear inclusion typical of **cytomegalovirus**, confirmed by the brown immunostain inset. The right cells show moulded **ground glass** nuclei with Cowdry bodies typical of herpes simplex. Nuclear shape alone can separate them at the microscope.",
+   "say": "The pair contrasts two herpes family clues. The left cell holds a single dark owl eye inclusion inside the nucleus, typical of cytomegalovirus and confirmed by the brown immunostain inset. The right cells show moulded ground glass nuclei with Cowdry bodies, typical of herpes simplex. Nuclear shape alone can separate them at the microscope.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/pat-infectious-pathology-gen1.webp",
+    "alt": "Paired micrographs compare a CMV owl eye nuclear inclusion with HSV ground glass nuclei and Cowdry bodies.",
+    "caption": "CMV owl eye inclusion beside HSV ground glass nuclei. Illustration: StewardMD original.",
+    "ar": 1.3393
    }
   },
   {
@@ -112,6 +123,51 @@
     "alt": "Microscopic view of brain tissue affected by prion disease, revealing numerous vacuoles characteristic of spongiform change, indicating neurodegeneration.",
     "caption": "Histology of prion disease showing characteristic spongiform change with vacuoles. Image: Dr. Al Jenny, CC0/PD, Wikimedia Commons.",
     "ar": 1.2545
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Name the inclusion and the stain. **Cowdry bodies** are intranuclear in herpes simplex and varicella-zoster. An owl eye nucleus marks cytomegalovirus, and ground glass nuclei also fit herpes simplex. **Negri bodies** are eosinophilic and intracytoplasmic, pathognomonic of rabies in hippocampal pyramidal cells and Purkinje cells. Warthin-Finkeldey giant cells suggest measles. Michaelis-Gutmann bodies mean malakoplakia, classically with E. coli. GMS and PAS reveal fungi, and mucicarmine stains the Cryptococcus capsule. Prions are infectious proteins with spongiform change and no inflammation.",
+   "say": "High-yield for the exam: Name the inclusion and the stain. Cowdry bodies are intranuclear in herpes simplex and varicella-zoster. An owl eye nucleus marks cytomegalovirus, and ground glass nuclei also fit herpes simplex. Negri bodies are eosinophilic and intracytoplasmic, pathognomonic of rabies in hippocampal pyramidal cells and Purkinje cells. Warthin-Finkeldey giant cells suggest measles. Michaelis-Gutmann bodies mean malakoplakia, classically with E. coli. GMS and PAS reveal fungi, and mucicarmine stains the Cryptococcus capsule. Prions are infectious proteins with spongiform change and no inflammation.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Cowdry bodies",
+      "Intranuclear herpes and varicella"
+     ],
+     [
+      "Owl eye nucleus",
+      "Cytomegalovirus intranuclear inclusion"
+     ],
+     [
+      "Ground glass nuclei",
+      "Herpes simplex multinucleated cells"
+     ],
+     [
+      "Negri bodies",
+      "Cytoplasmic rabies in neurons"
+     ],
+     [
+      "Measles clue",
+      "Warthin-Finkeldey giant cells"
+     ],
+     [
+      "Malakoplakia",
+      "Michaelis-Gutmann bodies, often E. coli"
+     ],
+     [
+      "Fungal stains",
+      "GMS and PAS in tissue"
+     ],
+     [
+      "Prion disease",
+      "Spongiform change, no inflammation"
+     ]
+    ]
    }
   }
  ],

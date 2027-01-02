@@ -1,6 +1,7 @@
 {
   "id": "achondroplasia",
   "name": "Achondroplasia",
+  "hyTerms": ["FGFR3","fibroblast growth factor receptor 3","endochondral ossification","rhizomelic","paternal age","frontal bossing","midface hypoplasia","trident hand","thoracolumbar kyphosis","interpedicular distance","champagne-glass pelvis","Foramen magnum stenosis","cervicomedullary compression","central apnoea","spinal canal stenosis","vosoritide","C-type natriuretic peptide analogue","decompressive surgery","Hypochondroplasia","Thanatophoric dysplasia","Pseudoachondroplasia","genu varum"],
   "aliases": [
     "FGFR3",
     "ACH",
@@ -55,11 +56,12 @@
     ],
     "references": [
       "Smith's Recognizable Patterns of Human Malformation",
-      "Nelson Textbook of Pediatrics"
+      "Nelson Textbook of Pediatrics",
+      "FDA Novel Drug Approvals for 2026: navepegritide for linear growth in achondroplasia from age 2 with open epiphyses, approved Feb 2026"
     ],
     "crossLinks": [],
     "management": [
-      "Disease-modifying therapy with the C-type natriuretic peptide analogue vosoritide to increase growth velocity in eligible children",
+      "Disease-modifying therapy with the C-type natriuretic peptide analogue vosoritide to increase growth velocity in eligible children; once-weekly navepegritide, a long-acting CNP prodrug, was FDA approved in Feb 2026 from age 2 with open growth plates",
       "Early craniocervical MRI with neurological and respiratory assessment to detect foramen magnum stenosis, proceeding to neurosurgical decompression if cervicomedullary compression develops",
       "Polysomnography with management of obstructive and central sleep apnoea",
       "Surveillance and treatment of recurrent otitis media and conductive hearing loss, with monitoring of speech development",
@@ -98,7 +100,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: Disease-modifying therapy with the C-type natriuretic peptide analogue vosoritide to increase growth velocity in eligible children"
+          "action": "Targeted management: Disease-modifying therapy with the C-type natriuretic peptide analogue vosoritide to increase growth velocity in eligible children; once-weekly navepegritide, a long-acting CNP prodrug, was FDA approved in Feb 2026 from age 2 with open growth plates"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -106,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of achondroplasia."
+    },
+    {
+      "id": "achondroplasia-achondroplasia-fgfr3-total-management-international-consensus-2022-aap-2020",
+      "title": "Achondroplasia (FGFR3) Total Management (International Consensus 2022 / AAP 2020)",
+      "page": "/kb/pathways/achondroplasia-fgfr3-total-management-international-consensus-2022-aap-2020.html"
     }
   ],
   "tables": [
@@ -135,7 +142,7 @@
         ],
         [
           "Management Strategy",
-          "Disease-modifying therapy with the C-type natriuretic peptide analogue vosoritide to increase growth velocity in eligible children",
+          "Disease-modifying therapy with the C-type natriuretic peptide analogue vosoritide to increase growth velocity in eligible children; once-weekly navepegritide, a long-acting CNP prodrug, was FDA approved in Feb 2026 from age 2 with open growth plates",
           "Core treatment modality"
         ],
         [
@@ -448,6 +455,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "achondroplasia-fig1",
+      "type": "image",
+      "title": "Achondroplasia Skeletal Features",
+      "src": "v1/kb/media/achondroplasia-fig1.webp",
+      "alt": "Child skeleton model exhibiting frontal bossing, rhizomelic limb shortening, and lumbar lordosis, with an inset histological view of epiphyseal plate chondrocyte proliferative zone.",
+      "caption": "Skeletal model and growth plate histology showing rhizomelic shortening and proliferative zone abnormality. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

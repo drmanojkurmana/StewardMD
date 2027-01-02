@@ -1,6 +1,7 @@
 {
   "id": "posterior_cortical_atrophy",
   "name": "Posterior cortical atrophy",
+  "hyTerms": ["higher-order visual and spatial processing","occipital, parietal and posterior temporal lobes","Alzheimer disease","amyloid plaques and tau neurofibrillary tangles","dorsal and ventral visual pathways","Balint syndrome","simultanagnosia, optic ataxia, oculomotor apraxia","Gerstmann syndrome","acalculia, agraphia, finger agnosia, left-right disorientation","parieto-occipital and posterior temporal cortex","Amyloid imaging and cerebrospinal fluid biomarkers","myoclonus","prion disease","parkinsonism","asymmetrical limb apraxia","visual hallucinations","Lewy body disease","corticobasal degeneration","MRI of the brain","FDG-PET","posterior cortical hypometabolism","neuropsychological testing of visuospatial","cholinesterase inhibitors","donepezil, rivastigmine or galantamine","occupational therapy and environmental adaptation","driving cessation advice","Dementia with Lewy bodies","Creutzfeldt-Jakob disease","visuospatial deficit","posterior temporal atrophy"],
   "aliases": [
     "PCA",
     "Benson syndrome",
@@ -57,11 +58,15 @@
     ],
     "references": [
       "Bradley and Daroff Neurology in Clinical Practice",
-      "Adams and Victor's Principles of Neurology"
+      "Adams and Victor's Principles of Neurology",
+      "van Dyck CH, et al. Lecanemab in early Alzheimer's disease (Clarity AD). N Engl J Med 2023;388:9-21",
+      "Sims JR, et al. Donanemab in early symptomatic Alzheimer disease (TRAILBLAZER-ALZ 2). JAMA 2023;330:512-527",
+      "Crutch SJ, et al. Consensus classification of posterior cortical atrophy. Alzheimers Dement 2017;13:870-884"
     ],
     "crossLinks": [],
     "management": [
       "Offer cholinesterase inhibitors such as donepezil, rivastigmine or galantamine where underlying Alzheimer pathology is confirmed, as for typical Alzheimer dementia",
+      "Where amyloid is confirmed on PET or cerebrospinal fluid testing and the stage is mild cognitive impairment or mild dementia, assess eligibility for an amyloid-directed antibody (lecanemab, FDA 2023; donanemab, FDA 2024) with APOE genotyping and MRI monitoring for amyloid-related imaging abnormalities, noting that atypical presentations were few in the trials",
       "Provide occupational therapy and environmental adaptation (decluttering, high-contrast markings, consistent object placement) to compensate for the visuospatial deficit",
       "Supply low-vision aids and reading and navigation strategies, recognising the failure is cortical rather than ocular",
       "Treat associated depression and anxiety with psychological support and antidepressants as needed",
@@ -108,6 +113,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of posterior cortical atrophy."
+    },
+    {
+      "id": "posterior_cortical_atrophy-posterior-cortical-atrophy-pca-benson-syndrome-total-management-aan-ean-alzheimer-s-assoc",
+      "title": "Posterior Cortical Atrophy (PCA / Benson Syndrome) Total Management (AAN / EAN / Alzheimer's Assoc)",
+      "page": "/kb/pathways/posterior-cortical-atrophy-pca-benson-syndrome-total-management-aan-ean-alzheimer-s-assoc.html"
     }
   ],
   "tables": [

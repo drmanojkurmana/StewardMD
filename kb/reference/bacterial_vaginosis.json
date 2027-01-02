@@ -1,6 +1,7 @@
 {
   "id": "bacterial_vaginosis",
   "name": "Bacterial Vaginosis",
+  "hyTerms": ["lactobacilli","Gardnerella vaginalis","Mobiluncus","biofilm","thin, homogeneous, greyish-white discharge","fishy odour","Amsel criteria","whiff test","potassium hydroxide","clue cells","studded with adherent bacteria","metronidazole","clindamycin","preterm birth","postpartum endometritis","disulfiram-like reaction","vaginal douching","vaginal pH","above 4.5","Gram stain scoring","Trichomonas vaginalis infection","Vulvovaginal candidiasis","hydrogen peroxide","lactic acid"],
   "aliases": [
     "BV",
     "vaginal dysbiosis",
@@ -58,7 +59,9 @@
     ],
     "references": [
       "Williams Obstetrics",
-      "Novak's Gynecology"
+      "Novak's Gynecology",
+      "Vodstrcil LA et al: Male-partner treatment to prevent recurrence of bacterial vaginosis (StepUp). N Engl J Med 392:947, 2025",
+      "Workowski KA et al: Sexually transmitted infections treatment guidelines, 2021. MMWR Recomm Rep 70(RR-4):1, 2021"
     ],
     "crossLinks": [],
     "management": [
@@ -66,7 +69,7 @@
       "Advise avoidance of alcohol during and shortly after metronidazole because of a disulfiram-like reaction",
       "Advise against vaginal douching and use of irritant products to help restore lactobacillus-dominant flora",
       "Treat symptomatic bacterial vaginosis in pregnancy given the association with preterm birth and late miscarriage",
-      "For frequent recurrence, offer suppressive intravaginal metronidazole and consider lactobacillus-restoring or vaginal-pH-lowering measures",
+      "For frequent recurrence, consider treating a regular male partner at the same time (oral metronidazole with 2% clindamycin cream on the penis for 7 days cut 12-week recurrence from 63% to 35% in the StepUp trial, 2025), offer suppressive intravaginal metronidazole and consider lactobacillus-restoring or vaginal-pH-lowering measures",
       "Test for co-existing sexually transmitted infections when risk factors are present"
     ]
   },
@@ -108,6 +111,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of bacterial vaginosis."
+    },
+    {
+      "id": "bacterial_vaginosis-bacterial-vaginosis-total-management-cdc-sti-bashh-fogsi-india",
+      "title": "Bacterial Vaginosis Total Management (CDC STI / BASHH / FOGSI India)",
+      "page": "/kb/pathways/bacterial-vaginosis-total-management-cdc-sti-bashh-fogsi-india.html"
     }
   ],
   "tables": [
@@ -155,16 +163,6 @@
       "id": "c1",
       "label": "Williams Obstetrics / Novak's Gynecology",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 164-1",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 130-5",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -685,7 +683,7 @@
           "cite": "c3"
         }
       ],
-      "footnote": "Source footnotes (a) to (d) on color, pH, microscopy and NAAT are not shown on the page."
+      "footnote": "Reference footnotes (a) to (d) on color, pH, microscopy and NAAT are not shown on the page."
     }
   ],
   "flowcharts": [
@@ -824,10 +822,10 @@
     {
       "id": "bacterial-vaginosis-fig1",
       "type": "image",
-      "title": "Clue Cells Microscopy",
+      "title": "Vaginal Wet Mount Clue Cells",
       "src": "v1/kb/media/bacterial-vaginosis-fig1.webp",
-      "alt": "Microscopic image showing a large vaginal epithelial cell with its surface densely covered by small, rod-shaped bacteria, forming a 'clue cell'.",
-      "caption": "Microscopic view of clue cells, hallmark finding in bacterial vaginosis. Image: Dr Graham Beards, CC BY-SA 4.0, Wikimedia Commons.",
+      "alt": "Phase contrast microscopy of a vaginal wet mount showing multiple clue cells. These are vaginal epithelial cells densely covered with small, granular bacteria, indicative of bacterial vaginosis.",
+      "caption": "Wet mount microscopy showing vaginal epithelial cells covered with bacteria (clue cells). Image: Dr Graham Beards, CC BY-SA 4.0, Wikimedia Commons.",
       "ar": 0.8696
     }
   ]

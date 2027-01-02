@@ -21,10 +21,10 @@
  * running this has signed off. A score presented with a confident response time nobody approved is
  * how a system gets trusted for something it has no authority to say.
  *
- * IT WRITES NOTHING AND ESCALATES NOBODY. Computing a score is not the same as running a closed
- * escalation loop - `DeteriorationMonitor` exists for that and is deliberately not wired here,
- * because an escalation nobody has agreed the policy for would page people on an unapproved
- * threshold. This answers "what is this patient's score, from what, and how fresh".
+ * READING A SCORE WRITES NOTHING AND PAGES NOBODY. Alerts are raised when observations are SAVED
+ * (deterioration-alerts.js, thresholds and sign-off there), through the critical-result loop. What this
+ * answers is "what is this patient's score, from what, how fresh, and has anybody been told": `paging`
+ * is read from the loops on the record, so it says a phone was paged only when one was.
  */
 
 import { GovernanceError } from "../../wardsynq/wardsynq-actors.js";
@@ -32,6 +32,7 @@ import { resolveClinicalActor } from "./actor.js";
 import { RecordService } from "./service.js";
 import { AuthError, PermissionError } from "../_connect/permission.js";
 import { news2, ESCALATION } from "../../wardsynq/wardsynq-deterioration.js";
+import { assess, news2Paging } from "./deterioration-alerts.js";
 import { pewsFromObservations } from "../../wardsynq/wardsynq-pews.js";
 
 const str = (v) => (v == null ? "" : String(v).trim());
@@ -67,11 +68,13 @@ async function news2ForPatient(request, env, ctx) {
   const { svc, error } = await open(request, env, ctx, "record:read");
   if (error) return { ...base, ...error, score: null };
 
-  let observations, patient;
+  let observations, patient, loops;
   try {
-    [observations, patient] = await Promise.all([
+    [observations, patient, loops] = await Promise.all([
       svc.byPatient("Observation", patientId),
       svc.get("Patient", patientId).catch(() => null),
+      // Whether anyone was paged is shown beside the score, never instead of it: unreadable is said as unreadable.
+      svc.byPatient("CriticalResultLoop", patientId).catch(() => null),
     ]);
   } catch (e) {
     if (e instanceof GovernanceError) return { ...base, ok: false, status: 403, error: "permission", reasons: (e.reasons || []).map((r) => r.code), score: null };
@@ -106,6 +109,10 @@ async function news2ForPatient(request, env, ctx) {
   const configured = ctx.escalation && typeof ctx.escalation === "object" ? ctx.escalation : null;
   const policy = score.risk ? ((configured && configured[score.risk]) || ESCALATION[score.risk] || null) : null;
 
+  let paging;
+  try { paging = news2Paging(loops && assess({ observations, patient, loops, now }).news2); }
+  catch (e) { paging = news2Paging(null); }
+
   return {
     ...base, ok: true, patientId,
     /* WHICH TOOL SCORED THIS, always. A PEWS total and a NEWS2 total are different numbers on
@@ -130,8 +137,8 @@ async function news2ForPatient(request, env, ctx) {
     /* The module refuses rather than guessing, and the refusal is the answer. An incomplete score is
      * never reassuring however low the partial total. */
     ...(score.scorable ? {} : { note: score.reason || "This score could not be computed from what is on the record." }),
-    // It computes; it does not escalate. DeteriorationMonitor is deliberately not wired here.
-    monitoring: "This is a score, not an escalation. Nothing has been paged and no loop has been opened.",
+    // True per state: sent, acknowledged, not sent and why, or not a score anyone is paged for.
+    paging, monitoring: paging.say,
   };
 }
 

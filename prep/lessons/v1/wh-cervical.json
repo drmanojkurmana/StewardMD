@@ -151,6 +151,62 @@
    "tx": "Once invasive squamous carcinoma is confirmed, **MRI of the pelvis** is the preferred test for local staging, because it shows tumour size and spread into the parametrium, vagina and pelvic sidewall. Anaemia and low albumin reflect general health and do not change the local stage. Wider staging is then completed according to FIGO criteria and local practice.",
    "say": "Once invasive squamous carcinoma is confirmed, MRI of the pelvis is the preferred test for local staging, because it shows tumour size and spread into the parametrium, vagina and pelvic sidewall. Anaemia and low albumin reflect general health and do not change the local stage. Wider staging is then completed according to FIGO criteria and local practice.",
    "vis": null
+  },
+  {
+   "tx": "The side view scan shows a bulky cervical mass with arrows pointing through the broken dark ring into the tissue beside the **cervix**. A second arrow stops short of the pelvic wall, marking disease that has spread locally but not yet reached the **sidewall**. This distinction sets the **FIGO stage**, since local spread upstages disease while blood results such as anaemia leave the stage unchanged.",
+   "say": "The side view scan shows a bulky cervical mass breaking through its dark rim into nearby tissue, with a second arrow pointing toward but not reaching the pelvic wall. Seeing how far the tumour has spread locally is exactly what pelvic imaging is for, since that spread sets the stage while blood results such as anaemia do not change it.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/wh-cervical-gen1.webp",
+    "alt": "Side view pelvic scan shows a bulky cervical mass breaking through its rim into nearby tissue short of the pelvic wall.",
+    "caption": "Side view scan shows cervical spread short of the pelvic wall, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Cervical screening focuses on the transformation zone, where persistent high-risk HPV infects immature epithelium and produces CIN grade two or higher. The highest-risk genotypes go directly to colposcopy with biopsy even if cytology is normal. Oncoprotein E6 degrades p53, and E7 inactivates Rb. After total hysterectomy for benign disease, routine screening stops unless prior high-grade disease needs vault follow-up. Pelvic MRI is preferred for local staging of invasive squamous carcinoma. Self-collected vaginal samples can detect high-risk HPV.",
+   "say": "High-yield for the exam: Cervical screening focuses on the transformation zone, where persistent high-risk HPV infects immature epithelium and produces CIN grade two or higher. The highest-risk genotypes go directly to colposcopy with biopsy even if cytology is normal. Oncoprotein E6 degrades p53, and E7 inactivates Rb. After total hysterectomy for benign disease, routine screening stops unless prior high-grade disease needs vault follow-up. Pelvic MRI is preferred for local staging of invasive squamous carcinoma. Self-collected vaginal samples can detect high-risk HPV.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Origin site",
+      "Transformation zone of the cervix"
+     ],
+     [
+      "Driver",
+      "Persistent high-risk HPV"
+     ],
+     [
+      "Screen target",
+      "CIN grade two or higher"
+     ],
+     [
+      "Top genotypes",
+      "Colposcopy even with normal cytology"
+     ],
+     [
+      "E6 effect",
+      "Promotes loss of p53"
+     ],
+     [
+      "E7 effect",
+      "Inactivates Rb"
+     ],
+     [
+      "Benign hysterectomy",
+      "Routine cervical screening stops"
+     ],
+     [
+      "Local staging",
+      "Pelvic MRI for invasive carcinoma"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [],

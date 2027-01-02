@@ -1,6 +1,7 @@
 {
   "id": "monteggia_fracture",
   "name": "Monteggia fracture-dislocation",
+  "hyTerms": ["proximal ulna","radial head","capitellum","annular ligament","proximal radioulnar joint","Bado classification","radiocapitellar line","open reduction and internal fixation","ulnar length and bow","ulnar malalignment","radial head subluxation","Posterior interosseous nerve palsy","posterior interosseous nerve","radial neck","neurapraxias","Compartment syndrome","Galeazzi","distal radioulnar joint injury","Contralateral comparison radiographs","annular ligament reconstruction","radiocapitellar congruity","Both-bone forearm fracture","nightstick","Elbow dislocation","forearm rotation"],
   "aliases": [
     "proximal ulna fracture with radial head dislocation",
     "Monteggia lesion",
@@ -104,6 +105,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of monteggia fracture-dislocation."
+    },
+    {
+      "id": "monteggia_fracture-galeazzi-monteggia-fracture-dislocations-total-management-aaos-ao-trauma-ota",
+      "title": "Galeazzi & Monteggia Fracture-Dislocations Total Management (AAOS / AO Trauma / OTA)",
+      "page": "/kb/pathways/galeazzi-monteggia-fracture-dislocations-total-management-aaos-ao-trauma-ota.html"
     }
   ],
   "tables": [
@@ -426,6 +432,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "monteggia-fracture-fig1",
+      "type": "image",
+      "title": "Monteggia Fracture Radiographs",
+      "src": "v1/kb/media/monteggia-fracture-fig1.webp",
+      "alt": "Elbow and forearm radiographs showing proximal ulna fracture with dislocated radial head.",
+      "caption": "Radiographs showing Monteggia fracture with radial head dislocation. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

@@ -1,0 +1,109 @@
+{
+ "id": "carbon-monoxide-poisoning",
+ "title": "Carbon monoxide poisoning",
+ "subject": "toxicology",
+ "population": "Adults and children",
+ "basis": "international",
+ "aliases": [
+  "CO poisoning",
+  "Carboxyhaemoglobinaemia"
+ ],
+ "summary": "Standard pulse oximetry (SpO2) is FALSELY NORMAL in carbon monoxide poisoning, diagnose immediately with venous/arterial co-oximetry (carboxyhaemoglobin level), remove the patient from the source, and start 100% normobaric oxygen via non-rebreather mask immediately (cuts CO half-life from ~5 hours to ~75 minutes), escalating to hyperbaric oxygen (HBOT) for coma, neurological deficits.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Classic flu-like cluster: headache (most common), dizziness, nausea/vomiting, confusion, fatigue, or chest pain, especially when multiple household members/pets fall ill simultaneously (winter coal/charcoal braziers 'angithi' in closed Indian rooms, gas geysers in unventilated bathrooms, generators, vehicle exhaust, house fires).",
+    "Severe poisoning: syncope, seizures, coma, myocardial ischaemia/arrhythmias, lactic acidosis, and delayed neuropsychiatric syndrome (DNS: cognitive/parkinsonian/memory deficits emerging 2 to 40 days later).",
+    "CRITICAL TRAP: Pulse oximeter SpO2 reads falsely normal (98 to 100%) and 'cherry-red' skin is a rare post-mortem sign, NEVER rely on either!"
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Standard pulse oximetry (SpO2) is FALSELY NORMAL in carbon monoxide poisoning, diagnose immediately with venous/arterial co-oximetry (carboxyhaemoglobin level), remove the patient from the source, and start 100% normobaric oxygen via non-rebreather mask immediately (cuts CO half-life from ~5 hours to ~75 minutes), escalating to hyperbaric oxygen (HBOT) for coma, neurological deficits, myocardial ischaemia, severe acidosis, COHb >25%, or pregnancy (COHb >15%).",
+    "Remove patient (and household) from the exposure source immediately and ensure rescuer safety.",
+    "Apply 100% high-flow oxygen via a tight-fitting non-rebreather mask (15 L/min) IMMEDIATELY, do NOT wait for lab confirmation! (Intubate and ventilate with FiO2 1.0 if GCS <=8 or airway compromised).",
+    "Draw a venous or arterial blood gas with CO-OXIMETRY immediately (measures %Carboxyhaemoglobin [COHb] and lactate, venous COHb correlates closely with arterial!).",
+    "Perform a 12-lead ECG, troponin (myocardial injury is common), full neurological exam, and in house fires ALWAYS suspect concomitant CYANIDE poisoning (high lactate >8 to 10 mmol/L -> give Hydroxocobalamin!)."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "VBG/ABG with co-oximetry: Carboxyhaemoglobin (COHb) % (normal <2 to 3% non-smoker, up to 5 to 10% heavy smoker; >10 to 15% confirms poisoning; >25% severe) + pH and serum lactate.",
+    "12-lead ECG and high-sensitivity Troponin (CO binds myoglobin/cytochrome oxidase causing myocardial ischaemia).",
+    "Urine/serum beta-hCG in all women of reproductive age (fetal Hb has higher CO affinity and slower clearance!).",
+    "CT/MRI brain if coma/focal deficits (classic bilateral globus pallidus ischaemia)."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "1st-line (ALL suspected/confirmed cases): 100% Oxygen via non-rebreather mask (or ETT) continuously until COHb <3 to 5% AND all symptoms resolve (typically >=4 to 6 hours; longer in pregnancy).",
+    "Hyperbaric Oxygen Therapy (HBOT, 2.5 to 3.0 ATA within 6 to 24 h if accessible and patient stable for transfer): Strongly consider for loss of consciousness/syncope, neurological/cerebellar deficits, coma/seizures, myocardial ischaemia/elevated troponin, severe metabolic acidosis (pH <7.1), COHb >25%, OR pregnancy with COHb >15% or fetal distress (reduces delayed neuropsychiatric sequelae).",
+    "House fire / enclosed-space smoke inhalation with shock, coma, or lactate >=8 to 10 mmol/L: Treat empirically for concurrent Cyanide toxicity with IV Hydroxocobalamin.",
+    "Follow-up at 4 to 6 weeks to screen for Delayed Neuropsychiatric Syndrome (memory, mood, gait, cognition)."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Immediate ICU/HDU admission (and HBOT centre consultation) for syncope/LOC, neurological deficits, ECG ischaemia/troponin rise, acidosis, COHb >25%, house-fire smoke inhalation, or pregnancy.",
+    "Notify public health/family immediately so nobody returns to an unventilated gas geyser/charcoal brazier/generator leak."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Trusting a normal pulse oximeter reading (SpO2 99%) to rule out carbon monoxide poisoning.",
+    "Missing concomitant cyanide toxicity in a closed-space fire victim with severe lactic acidosis (>8 to 10 mmol/L).",
+    "Sending a patient back home to the same faulty gas geyser or charcoal heater without identifying and fixing the CO source."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Primary antidote",
+   "dose": "100% Oxygen (FiO2 1.0) via tight non-rebreather mask at 15 L/min (or mechanical ventilation) until asymptomatic and COHb <3 to 5%."
+  },
+  {
+   "name": "Concurrent Cyanide toxicity (house fire + coma/shock/lactate >=8 to 10)",
+   "dose": "Hydroxocobalamin 5 g IV over 15 min (child 70 mg/kg IV, max 5 g; may repeat once)."
+  },
+  {
+   "name": "Seizures",
+   "dose": "Lorazepam 2 to 4 mg IV (child 0.1 mg/kg IV)."
+  },
+  {
+   "name": "Child dose",
+   "dose": "100% O2 via non-rebreather mask (same HBOT criteria; children have higher metabolic rate and faster CO uptake)."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Oxygen and HBOT require no renal adjustment."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "Fetal Hb binds CO much more tightly than maternal Hb and clears slowly, give 100% O2 for a MINIMUM of 4 to 6 hours (or 4 to 5x longer than maternal clearance) + continuous fetal monitoring; lower threshold for HBOT (maternal COHb >15%, any neuro symptoms, or fetal distress)."
+  }
+ ],
+ "sources": [
+  {
+   "org": "ACEP",
+   "title": "Clinical Policy: Critical Issues in the Evaluation and Management of Adult Patients Presenting to the Emergency Department With Acute Carbon Monoxide Poisoning",
+   "year": 2017,
+   "url": "https://doi.org/10.1016/j.annemergmed.2016.11.003"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

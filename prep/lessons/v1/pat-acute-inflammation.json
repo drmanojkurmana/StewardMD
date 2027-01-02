@@ -3,7 +3,7 @@
  "module": "pat-acute-inflammation",
  "subject": "pathology",
  "title": "Acute inflammation and leukocyte events",
- "minutes": 7,
+ "minutes": 8,
  "steps": [
   {
    "tx": "Acute inflammation is the early, rapid response of vascularised tissue to injury. Classic signs, first listed by Celsus, are rubor, tumor, calor and dolor. Virchow added loss of function. Redness and heat arise mainly from **arteriolar vasodilation**, which opens new capillary beds. Fluid leak from venules causes swelling.",
@@ -99,6 +99,17 @@
    "vis": null
   },
   {
+   "tx": "The smear centers on a neutrophil and a lymphocyte stuffed with oversized **giant granules**. Labels tie this to a **LYST** defect in lysosomal trafficking, so **phagolysosomes** fail to form and killing fails. This is **Chediak Higashi syndrome**, an autosomal recessive disorder. The lesson adds that the same granule defect whitens skin and hair, disturbs platelets and injures nerves.",
+   "say": "This blood smear shows two white cells packed with abnormally large dark granules. The defect lies in a gene that controls how lysosomes move and fuse inside the cell, so the killing chamber never forms properly and infections recur. This picture is Chediak Higashi syndrome, passed down in recessive fashion. Because the granules also affect pigment, platelets and nerves, patients may show albinism, bleeding and nerve problems.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/pat-acute-inflammation-gen1.webp",
+    "alt": "Blood smear shows a neutrophil and lymphocyte packed with giant cytoplasmic granules.",
+    "caption": "Giant leukocyte granules of Chediak Higashi syndrome on blood smear, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Exudate is protein-rich fluid with cells, typically from increased permeability, and has high specific gravity. Transudate is low-protein fluid from raised hydrostatic pressure or low oncotic pressure. **Serous** inflammation releases watery fluid, **fibrinous** inflammation deposits fibrin, and **suppurative** inflammation produces pus. A focal collection of pus within tissue is an **abscess**, classically caused by Staphylococci.",
    "say": "Exudate is protein-rich fluid with cells, typically from increased permeability. Transudate is low-protein fluid from raised hydrostatic pressure or low oncotic pressure. Serous inflammation releases watery fluid, fibrinous inflammation deposits fibrin, and suppurative inflammation produces pus. A focal collection of pus within tissue is an abscess, classically caused by Staphylococci.",
    "vis": {
@@ -141,6 +152,47 @@
    "tx": "Cells differ by phase. **Neutrophils** dominate the first 6 to 24 hours and persist up to 72 hours, after which **macrophages** take over because they can regenerate lysosomal enzymes. Pseudomonas infection keeps neutrophils dominant for days, viral infection brings lymphocytes first, and eosinophils mark some hypersensitivity reactions. Granuloma formation belongs to chronic, not acute, inflammation.",
    "say": "Cells differ by phase. Neutrophils dominate the first 6 to 24 hours and persist up to 72 hours, after which macrophages take over because they can regenerate lysosomal enzymes. Pseudomonas infection keeps neutrophils dominant for days, viral infection brings lymphocytes first, and eosinophils mark some hypersensitivity reactions. Granuloma formation belongs to chronic, not acute, inflammation.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Selectins mediate rolling, integrins LFA-1 and Mac-1 mediate firm adhesion to ICAM-1, and PECAM-1 or CD31 mediates diapedesis. C5a is the most potent chemoattractant. The H2O2-myeloperoxidase-halide system is the most efficient bactericidal system. Neutrophils dominate the first 6 to 24 hours, then macrophages take over.",
+   "say": "Selectins mediate rolling, integrins LFA-1 and Mac-1 mediate firm adhesion to ICAM-1, and PECAM-1 or CD31 mediates diapedesis. C5a is the most potent chemoattractant. The H2O2-myeloperoxidase-halide system is the most efficient bactericidal system. Neutrophils dominate the first 6 to 24 hours, then macrophages take over.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Rolling molecules",
+      "Selectins L, E and P mediate rolling"
+     ],
+     [
+      "Firm adhesion molecules",
+      "LFA-1 and Mac-1 bind ICAM-1"
+     ],
+     [
+      "Diapedesis molecule",
+      "PECAM-1 or CD31 at junctions"
+     ],
+     [
+      "Most potent chemoattractant",
+      "Complement fragment C5a"
+     ],
+     [
+      "Best bactericidal system",
+      "H2O2 myeloperoxidase halide forming hypochlorous acid"
+     ],
+     [
+      "Early cellular infiltrate",
+      "Neutrophils dominate first 6 to 24 hours"
+     ],
+     [
+      "Chediak-Higashi gene",
+      "LYST mutation, giant granules, albinism"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [

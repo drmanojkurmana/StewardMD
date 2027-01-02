@@ -1,6 +1,7 @@
 {
   "id": "leydig_cell_tumor_testis",
   "name": "Leydig cell tumour of the testis",
+  "hyTerms": ["Leydig cells","sex cord-stromal tumour","testosterone","luteinising hormone","aromatisation","oestrogens","gynaecomastia","infertility","isosexual precocious puberty","painless testicular mass","reduced libido","AFP","beta-hCG","oestradiol","testis-sparing surgery","radical inguinal orchidectomy","vascular invasion","necrosis","increased mitoses","infiltrative margins","Scrotal ultrasound","Sertoli cell tumour","Leydig cell hyperplasia","Testicular adrenal rest tumour","congenital adrenal hyperplasia","Retroperitoneal lymph node dissection","semen cryopreservation"],
   "aliases": [
     "Leydig cell tumor",
     "interstitial cell tumour of the testis",
@@ -106,6 +107,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of leydig cell tumour of the testis."
+    },
+    {
+      "id": "leydig_cell_tumor_testis-leydig-cell-sertoli-cell-tumours-testicular-sex-cord-stromal-total-management-eau-2025-aua-nccn-2025-2026",
+      "title": "Leydig Cell & Sertoli Cell Tumours (Testicular Sex Cord-Stromal) Total Management (EAU 2025 / AUA / NCCN 2025/2026)",
+      "page": "/kb/pathways/leydig-cell-sertoli-cell-tumours-testicular-sex-cord-stromal-total-management-eau-2025-aua-nccn-2025-2026.html"
     }
   ],
   "tables": [
@@ -466,6 +472,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "leydig-cell-tumor-testis-fig1",
+      "type": "image",
+      "title": "Leydig Cell Tumour Ultrasound",
+      "src": "v1/kb/media/leydig-cell-tumor-testis-fig1.webp",
+      "alt": "Testicular greyscale and Doppler ultrasound showing small vascular nodule with labs.",
+      "caption": "Testicular ultrasound showing vascular stromal nodule. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

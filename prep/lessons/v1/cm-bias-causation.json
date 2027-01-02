@@ -3,7 +3,7 @@
  "module": "cm-bias-causation",
  "subject": "community-medicine",
  "title": "Bias, Confounding, and Association and Causation",
- "minutes": 5,
+ "minutes": 6,
  "steps": [
   {
    "tx": "An **association** exists when two variables occur together more often than chance predicts. Associations are either **spurious**, meaning not real, or real. Real associations are direct (one to one causal, or multifactorial) or indirect, where a third factor links both. Descriptive studies suggest hypotheses; analytic and experimental studies test them.",
@@ -69,6 +69,17 @@
    }
   },
   {
+   "tx": "The neon graphic separates true causation from distortion by a third factor. Exposure and outcome connect through a direct path, but a **confounder** touches both sides and can fake or hide the link. The right half shows the remedy as **matching**, with exposed and unexposed groups balanced on age and gender around a scale. Blocking the confounding path lets the true associational path stand out. The lesson ranks matching first and **randomisation** second for removing confounding.",
+   "say": "Follow the triangle on the left. A confounder links to both exposure and outcome, so it can mimic a causal path that is not real. The fix on the right is matching, where each exposed person is paired with an unexposed person of same age and gender, balancing the scale. Matching distributes known confounders evenly. Randomisation is the next best method and forms the basis of trials.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/cm-bias-causation-gen1.webp",
+    "alt": "Neon triangle links exposure outcome and confounder beside balanced groups on a scale showing matching.",
+    "caption": "Triangle plus scale show confounding blocked by matching Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "**Selection bias** arises when the study population does not represent the target population, for example **Berkson bias** in hospital-based case-control studies, or **Neyman bias** where mild or fatal cases are missed. **Information bias** includes **recall bias** in case-control studies and **interviewer bias**. Blinding reduces recall and interviewer bias.",
    "say": "Selection bias arises when the study population does not represent the target population, for example Berkson bias in hospital-based case-control studies, or Neyman bias where mild or fatal cases are missed. Information bias includes recall bias in case-control studies and interviewer bias. Blinding reduces recall and interviewer bias.",
    "vis": null
@@ -82,6 +93,51 @@
     "alt": "Network of six risk factors feeding coronary heart disease at the centre: smoking, salty fatty diet, high cholesterol, hypertension, diabetes and physical inactivity. Smoking is circled: removing one strong link weakens the web.",
     "caption": "Chronic disease has many interacting causes: break whichever links prevention can reach.",
     "ar": 1.5384615384615385
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Matching removes confounding best in this lesson, with randomisation ranked second, while blinding controls bias instead. Berkson bias distorts hospital based case control studies, and Neyman bias misses mild or fatal cases. Recall bias troubles case control work through faulty memory. McMahon and Pugh gave the web of causation for chronic disease, and ecological fallacy misapplies group findings to individuals.",
+   "say": "High-yield for the exam: Matching removes confounding best in this lesson, with randomisation ranked second, while blinding controls bias instead. Berkson bias distorts hospital based case control studies, and Neyman bias misses mild or fatal cases. Recall bias troubles case control work through faulty memory. McMahon and Pugh gave the web of causation for chronic disease, and ecological fallacy misapplies group findings to individuals.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Confounding removal first choice",
+      "Matching equalises known confounders between groups"
+     ],
+     [
+      "Randomisation role",
+      "Balances known and unknown factors in trials"
+     ],
+     [
+      "Blinding actually controls",
+      "Observer and subject bias, not confounding"
+     ],
+     [
+      "Berkson bias setting",
+      "Hospital based case control selection bias"
+     ],
+     [
+      "Neyman bias meaning",
+      "Prevalence incidence bias, mild fatal cases missed"
+     ],
+     [
+      "Recall bias classic site",
+      "Case control studies relying on memory"
+     ],
+     [
+      "Web of causation authors",
+      "McMahon and Pugh, for chronic diseases"
+     ],
+     [
+      "Ecological fallacy",
+      "Group level association applied to individuals"
+     ]
+    ]
    }
   }
  ],

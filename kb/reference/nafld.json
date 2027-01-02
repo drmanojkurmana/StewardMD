@@ -1,6 +1,7 @@
 {
   "id": "nafld",
   "name": "MASLD / NAFLD (Fatty Liver Disease)",
+  "hyTerms": ["hepatic steatosis","visceral adiposity","insulin resistance","ballooned hepatocytes","progressive fibrosis","PNPLA3","TM6SF2","MBOAT7","Steatotic liver disease","MASH","MASLD","FIB-4","FIB-4 <1.3",">=2.67","elastography","Enhanced Liver Fibrosis","Liver biopsy","hepatocellular carcinoma screening","variceal hemorrhage","spider angiomata","palmar erythema","thrombocytopenia","ascites","encephalopathy","resmetirom","GLP-1 receptor agonists","pioglitazone","vitamin E","Statins","cardiovascular risk reduction","liver transplantation","T2DM","MetALD","Vibration-controlled transient elastography","Magnetic resonance elastography","alpha-1 antitrypsin","Wilson disease","Hepatitis C","Autoimmune hepatitis"],
   "system": "Hepatology",
   "class": "non_infective",
   "chapter": 354,
@@ -87,7 +88,8 @@
       "Harrison 22e p.2705",
       "Harrison 22e p.2706",
       "Harrison 22e p.2707",
-      "Harrison 22e p.2708"
+      "Harrison 22e p.2708",
+      "FDA approval of semaglutide for MASH with F2 to F3 fibrosis, Aug 2025 (ESSENCE)"
     ],
     "crossLinks": [
       "obesity",
@@ -136,6 +138,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of masld / nafld (fatty liver disease)."
+    },
+    {
+      "id": "nafld-masld-nafld-total-management-easl-easd-easo-2024-aasld-inasl-india",
+      "title": "MASLD / NAFLD Total Management (EASL-EASD-EASO 2024 / AASLD / INASL India)",
+      "page": "/kb/pathways/masld-nafld-total-management-easl-easd-easo-2024-aasld-inasl-india.html"
     }
   ],
   "tables": [
@@ -189,16 +196,6 @@
       "label": "AASLD, Update to MASLD Practice Guidance (semaglutide), November 2025",
       "kind": "web",
       "url": "https://www.aasld.org/aasld-announces-update-metabolic-dysfunction-associated-steatotic-liver-disease-masld-practice"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 309-2",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c4",
-      "label": "Tables PDF, Table 307-2",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -480,7 +477,7 @@
               "text": "MASH with moderate to advanced fibrosis (F2 to F3)"
             },
             {
-              "text": "AASLD 2025 guidance; lifestyle remains the base"
+              "text": "FDA accelerated approval Aug 2025 (ESSENCE) and AASLD 2025 guidance; lifestyle remains the base"
             }
           ],
           "cite": "c2"
@@ -546,7 +543,7 @@
           "cite": "c1"
         }
       ],
-      "footnote": "No drug doses are stated in the opened sources."
+      "footnote": "No drug doses are stated in the opened references."
     }
   ],
   "flowcharts": [
@@ -690,6 +687,17 @@
           "label": "No"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "nafld-fig1",
+      "type": "image",
+      "title": "Fatty Liver Disease Progression",
+      "src": "v1/kb/media/nafld-fig1.webp",
+      "alt": "Medical illustration of four livers progressing from normal through steatosis and steatohepatitis to cirrhosis with carcinoma, each paired with histology showing fat, ballooning, Mallory Denk bodies and fibrosis.",
+      "caption": "Illustration of liver stages from steatosis to cirrhosis with histology insets. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

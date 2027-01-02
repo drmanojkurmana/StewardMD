@@ -5,6 +5,458 @@ tags: [decisions, adr]
 
 Dated architectural calls + why. Newest first. Keep each short: **decision · why · trade-off · status**.
 
+## 2027-01-02 · Clozapine in India follows the Indian product label; lithium targets follow the Indian Psychiatric Society
+- **Decision.** Psychē's India setting uses the Indian clozapine label (Lozapin, April 2022): weekly counts for 18 weeks, then at least every 4 weeks, and stop below ANC 1500 or WBC 3000 (owner: "Indian label"). Lithium: 0.8 to 1.0 mEq/L in acute mania, 0.6 to 0.8 for maintenance, lower in older adults (IPS bipolar guideline, 2025 update).
+- **Why.** The society's 2025 schizophrenia guideline gives no cut-offs, and MaiK's stop warning already used the label's. The old protocol mixed UK timing with US cut-offs.
+- **Trade-off.** Stricter than Europe's 2025 rule (stop below 1000, yearly counts later). The schizophrenia protocol shows India, Europe and the USA on separate lines.
+- **Status.** Merged on the owner's yes. The new lines of `kb/ai/maik-step-vec` were made on a GitHub runner with the app's own search model and llama.cpp b11696; all other lines kept their vectors.
+
+## 2026-12-29 · The living patient: our own real-time face, no bought or scanned person
+- **Decision.** One renderer and three made-up people for Neûron, Otós and Ophthalmós ([[Living Patient]]). Head shapes are mixes from ICT-FaceKit (MIT, licence read in its repository); skin, iris and sclera are painted by our own code.
+- **Why.** The bar was a photoreal head with working signs. Ready-made realistic heads are scans of real people with unclear commercial terms, or MetaHumans, which need Unreal Engine to make. This route has a clear licence, works offline and is small.
+- **Trade-off.** Close-up skin is a step below a real scan. A MetaHuman could replace the head later: the signs and the screen do not depend on which head is used.
+- **Status.** Built, behind `smd_livingface`, content is a draft.
+
+## 2026-12-27 · 3D onboarding: real places, live 3D, light worked out beforehand
+- **Decision.** Every building, room and tool is a true 3D shape in the page. Its light and surface come from pictures rendered offline (Blender Cycles) from many standpoints and laid onto the shapes, so the camera moves through one place without a cut. Owner: "not as a pictures but 3D model world", "keep shot continuous rather than adding a fade blur inbetween".
+- **Why.** Sunlight, bounce light and glass at the level of the owner's reference reel cannot be computed live on a phone, and still pictures were rejected.
+- **Flow.** Capsule, building, front door, corridor, the department's own room, tools on its table. Rooms are shared by the general and the superspeciality hospital; oncology departments go to ONCQIS.
+- **Cost.** About 60 MB of files in `onboard-3d/`. Each place loads only when its role is picked.
+- **Kept.** The swarm stories, haptics, working examples, the saved-setup key and the bridge to onboard-v2.js.
+- **State.** Merged switched off on the owner's word ("Merge it till here"), in `vault/design/onboarding-3d-real/`. The app keeps the earlier intro. Switching on and sending to phones each wait for his yes.
+
+## 2026-12-27 · Pricing: allowance by plan, owner's plan names, 6-month Resident Pro, crossed prices stay (owner)
+**Decision.** From the pricing doc (https://claude.ai/artifact/R2PLp6Ncw3D5iM93f9hv32) the owner approved 2-7 and
+said "keep crossed prices". Prices unchanged. (2) AI allowance follows the purchased tier (`TIER_ALLOWANCE`, sized
+to keep ~80% of an iPhone sale at full use). (3) Plan rules on the server: shadow logging now, `ROLE_GATES_ON=1`
+after two weeks. (4) Ophthalmós, Tokós, Anaesthetica, EndoVision, KardiQ X lessons, ResearchMD: free sample, full
+on paid (flag `smd_module_samples`, off until a phone check). (5) PrepNucleus stays a separate add-on. (6) College
+and hospital seats: 25+ seats 20% off, GST invoice (flag `INSTITUTION_SEATS_ON`). (7) 6-month Resident Pro
+Rs 2,999, no unbacked "Most popular"/"Best value" badges, per day in whole rupees, "incl. GST".
+**Rejected:** dropping the crossed-out prices (owner kept them; the doc records the CCPA/ASCI risk).
+**Status:** code on branch pricing-plans-1227 (stacked on #3357); 6-month needs the App Store / Play product.
+## 2026-12-27 · MaiK references name the real book, guideline or paper
+
+**Decision.** Owner, on seeing "StewardMD Knowledge Base" as the only reference: "it should show textbook or pubmed
+or whatever online article names right". MaiK's references now show the source recorded for each page. This changes the
+2026-09-24 rule for MaiK references only: names are shown, editions, chapters and page numbers still never are.
+
+**How.** The app bundle stays free of book names (`scripts/sanitize-sources.mjs`). The server looks the name up by page
+id (`functions/_maik_source_names.js`, map built by `scripts/build-maik-source-names.mjs`) and sends it with the answer.
+The bundle's "Standard textbooks: ..." line is a reading list for the subject and is never shown as a line's source.
+
+**Status.** 4,564 of 5,362 pages have a named source. The rest recorded only "references" of some kind; they show
+"StewardMD page: <name> (no outside source recorded)". Not covered: instant and on-phone answers, which have no server.
+The names are what our records say; the wording is StewardMD's own and was not compared with the books.
+
+## 2026-12-26 · Ostéon: drawn films, limits kept as data
+- **Decision.** X-ray pictures are drawn from the app's own 3D bones (BodyParts3D) with the break cut in, and each says so.
+  No patient film and no picture from a book or website is used.
+- **Decision.** Every angle, gap and date limit is data in `osteon/*.json` beside its reference. The code only compares.
+- **Decision.** Operations, scores, protocols and disease pages are opened where they already are (SURGX, calculators,
+  library), not copied.
+- **Why.** Patient films need consent and licences. A surgeon in Review Desk must see and correct a number without reading code.
+- **Trade-off.** Drawn films show the pattern, not soft tissue or bone texture. The ruler on a phone photo is a guide only.
+- **Status.** Built on branch `osteon-module`. Content is ai_drafted. Merging and the phone update wait for the owner. See [[Osteon]].
+
+## 2026-12-26 · The 3D onboarding goes into the app, in place of who, story and toolkit
+- **Decision.** Owner: "merge ship it". `onboard-3d.html` (one offline file built from `vault/design/onboarding-3d`) opens in its own
+  frame through `onboard-3d.js`, at step 10 of `onboard-v2.js`. It hands back role, specialty and the tool that opens first; the Pro step,
+  sign-in, the setup questions and Home pins go on as before. Flag `smd_ob3d`, default ON, `"0"` turns it off.
+- **2026-12-30, small phones.** The 3D tour takes about 750 MB (iPhone 15 Pro, page memory with and without it). Owner: old onboarding for phones
+  under 4 GB. iPhones never report `navigator.deviceMemory`, so `onboard-3d.js` asks the native Llama plugin (`available().totalMemory`) and
+  `onboard-v2.js` waits for the answer. Under 3.5 GB reported, or if the app was closed under the tour once (`smd_ob3d_busy`), the older steps run.
+- **Why a frame.** Neither side's styles or scripts can reach the other, and closing it gives the graphics memory back at once.
+- **Never stuck.** No WebGL 2, under 3 GB of memory, reduced motion, not ready in 12 seconds, an early error or a lost graphics context
+  all lead to the steps it replaced. "Another specialty" opens the live picker with all 56.
+- **Trade-off.** 1.1 MB more in the bundle (three.js and the swarm stories are in it a second time).
+- **Status.** Shipped on the owner's word before a doctor signed `vault/design/onboarding-3d/REVIEW.md`; that sign-off is still open.
+  Recovery point: tag `before-ob3d-20261226`.
+
+## 2026-12-25 · Psychē: tests we may ship, and where patient details stay
+- **Decision.** Psychē ships only tests that are public domain or built by us: the IPIP Big Five statements, and tasks made
+  from published methods with our own layouts, words and shapes. Licensed tests are named in a guide with who gives them,
+  and none of their items, cards or norms are included. Results are raw numbers with no cut-off.
+- **Decision.** The clinic list stays on the phone, encrypted per account. Nothing is sent, and a notification never holds a
+  patient label.
+- **Why.** The owner asked for every test that needs no licence. Test publishers restrict their items, and a phone task has no
+  Indian norms, so a cut-off would mislead.
+- **Trade-off.** A new phone starts with an empty list. Hindi speakers get the personality statements in English, because no
+  tested Hindi version was found.
+- **Status.** Merged 2026-12-25, hidden the same day, shown to every doctor from 2026-12-26 on the owner's word. The owner checked the content on 2026-12-26 and had the draft labels removed; no psychiatrist has signed it off. See [[Psyche]].
+
+## 2026-12-22 · ResearchMD: one readiness list, one submission package
+- **Decision.** Submit is the only place that says whether a paper is ready, and the only place that makes the journal
+  package (one ZIP). The old JSON package button opens Submit. The answers on Submit replace older declarations inside the
+  packaged paper. Real projects never get a made-up manuscript number, DOI or statement; tutorials get no package.
+- **Why.** Two readiness systems disagreed, so a beginner could never reach a package (Sim B). Case reports, reviews and
+  theses had gates they could not pass.
+- **Also.** A repeat reference is stored and flagged as a duplicate, not skipped, so PRISMA counts are true.
+- **Trade-off.** Payments, pilots (0 of 3) and the clinical and statistician sign-off are still open.
+- **Status.** PR #3207. Proof: `test/run-research-atoz-ui.mjs <kind>` for 11 study types. See [[ResearchMD]].
+
+## 2026-12-22 · EndoVision 3D: shapes stay in code, one surface per lesion, measured colour
+- **Decision.** The 3D engine (`endolab-gl.js`) was rewritten: each lesion is one surface grown out of the wall, tissue colours are
+  fitted to real frames, and the same 3D polyp is drawn over the real video. No Blender, Sculta or FLiTo files ship.
+- **Why.** The audit averaged 4.5/10: polyps were spheres on discs, and Is and Isp looked alike in the quiz. The wall moves every
+  frame, so a fixed model file would not stay on it. FLiTo's model licence also bars product use (research only).
+- **Trade-off.** The old engine ships beside it (about 108 KB) until the owner approves. Rollback: `smd_endolab_models = "0"`.
+- **Status.** Merged and sent by OTA on the owner's word, 2026-12-22. No phone test and no clinical review yet. See [[Endoscopy Lab]].
+
+## 2026-12-19 · One sign-in for every module (SMD_SSO)
+- **Decision.** The live Firebase session is the only meaning of "signed in". `smd-sso.js` waits for Firebase to restore
+  it after launch, hands every module its token (`SMD_SSO.token()`), and brings back the ONE sign-in sheet when it is
+  really gone. Modules open through one door (`SMD_SSO.open(id)`): signed in, then entitled. Server side, one rule
+  (`functions/_module_access.js`) serves `/api/access` and guards each module's bank files.
+- **Why.** Owner: AnatoMotion, CliniX and others asked for sign-in after he had signed in. The gate read the saved account
+  record while ~100 files read Firebase on their own, before it had restored or after it was lost.
+- **Trade-off.** A phone whose Firebase session is really gone now shows the sign-in sheet once instead of looking signed
+  in with every module broken. Subscriptions stay off (`MODULE_SUBSCRIPTIONS_LIVE`) until payments and public rollout.
+  Older direct token reads remain (baseline list in the test); new code may not add any.
+- **Status.** PR open; not tried on a phone yet. See [[One Sign-In]].
+
+## 2026-12-17 · Redrawn pictures: exact copies, small first look, 1,235 new photos
+- **Decision.** Every redrawn picture has two files on R2: the exact copy `figs-redraw/<book>-x/<name>.webp|jpg` (drawings
+  as lossless WebP, photos as their own JPG data; only the 48 px maker's logo corner is changed) and the old 1600 px
+  quality 80 copy `figs-redraw/<book>/<name>.webp` as a small first look. Screens know only the exact address;
+  `remote-media.js` shows the small file at once, then swaps in the exact one where the picture is wider than 700 device
+  pixels. Thumbnails stay small. The phone keeps the last 150 exact copies (`smd-media-x1`), small ones as before.
+- **Why.** Owner: text flowcharts looked blurred; "dont sacrifice quality even 1 %". Exact files are about 1 MB against
+  80 KB, and slow pictures were his complaint the day before, so quality alone would have undone #3096.
+- **New pictures.** 1,235 (1,189 figures not in the app before, 46 with the drawing as v1 and the photo as v2). Two are
+  `libraryOnly` (Image Library, never lessons or answers): `oncology-fig-0003` (a doctor's portrait) and
+  `tropical-medicine-fig-0146-v2` (adult with a red cheek; the book figure is a child with a parotid abscess).
+- **Trade-off.** About 6.8 GB on R2 (about $0.10 a month) and a second request for each picture shown large.
+  5 animations and 4 anaesthesia drawings (full-size source not found) keep their old copy.
+- **Status.** PR open, not merged, not phone-tested.
+
+## 2026-12-16 · MaiK Scribe: the device picks the voice model and fetches it by itself
+- **Decision.** The Scribe sheet has no engine, tier or remove-model buttons. `voiceTier()` is automatic
+  (`smd_voice_tier_mode` unset/"auto"): iOS with 7 GB or more RAM gets the best model, everything else the standard
+  one; Settings > Voice models keeps Automatic / Standard / Best for a manual pick. Opening Scribe downloads the model
+  for the chosen language in the background (Wi-Fi only, off with `smd_voice_autodl="0"`); English uses live phone
+  speech until it is ready. Language defaults to English and is remembered (`smd_scribe_lang`).
+- **Why.** Owner: "give Audio Model as per device ... good one gets better models automatically downloaded ... single
+  button ... premium simple and classic UI". His iPad showed "Transcription took too long" with Pro + Auto: Auto routed
+  to the Telugu model pinned to Telugu, the needed model was missing, and a fixed 45 s guard gave up.
+- **Trade-off.** This sets aside "Nothing downloads without a tap" (2026-09-11, on-device packs) for the Scribe voice
+  model only. App Store builds cannot bundle the models, so "at install" became "first launch (one-tap sheet) or first
+  Scribe open". The beam-5 decode speed on device needs a native rebuild; not changed here.
+- **Status.** PR open, not merged, not phone-tested.
+
+## 2026-12-16 · Alerts: clean card text, weekly picks in Notifications
+- **Decision.** Alerts cards show plain text cut at a sentence or word boundary (`teaser()` in `functions/_updates_util.js`,
+  `nTeaser()` in `home.js`, same rules, tested for parity); the server rebuilds `body` from `summary` on read, so rows
+  stored with the old raw 240-character slice are fixed without a migration. The card link reads "Reference". The
+  Notifications tab (`?notices=1`) lists hand-published items plus up to 5 crawl items a week, picked by the Monday
+  06:00 UTC digest cron (`pickWeeklyNotices`, table `update_notices`, made on first use): stored in the last 7 days,
+  from an enabled registry source, with a reference link, most important first. `POST /api/updates/weekly-notices` runs it by hand.
+- **Why.** Owner (screenshot): raw `**` and `*` marks, text cut mid-word, newest item July; "automatic every week updates".
+  The tab only listed items published by hand, so it went quiet when nobody published.
+- **Trade-off.** No extra push for weekly picks (the daily crawl already queues one). The daily crawl itself could not be
+  checked from the cloud session (stewardmd.in not reachable); a quiet week picks nothing.
+- **Status.** Merged (PR 3105).
+
+## 2026-12-16 · Pictures: near host first, retry by themselves, no 24 h lock
+- **Decision.** One loader (`remote-media.js`) now fetches every bank picture, KB figures and ECG atlas pictures included:
+  near host first, 20 s timeout, up to 3 tries, what is on the screen first, and failed pictures come back by themselves.
+  Opening over 60 question files in a minute is refused until that minute ends; it no longer locks the account for 24 h.
+- **Why.** Owner: "i dont see images half of time and sometime broken everywhere". Found: one account locked for 24 h by
+  the bulk-download guard (pictures included); refusals without CORS headers, read by the phone as "no connection"; no
+  retry or timeout; Indian traffic answered from Europe; ECGs outside KardiQx had no signed route.
+- **Trade-off.** A copier is held by the hour and day caps (question files 2,000/h and 10,000/day, pictures 3,000/h and
+  10,000/day, overlay files 6,000/h and 20,000/day) instead of a lock. Pictures depend on a second host name.
+- **Status.** PR open, not merged. Screen-tested in a headless browser with dead, silent, busy and refusing servers; not
+  checked on a phone.
+
+## 2026-12-14 · Endoscopy Lab: 3D view in raw WebGL
+- **Decision.** The Endoscopy Lab wall is now a lit, wet 3D mesh (`endolab-gl.js`, WebGL 1, no libraries), behind
+  flag `smd_endolab3d` (default on, `"0"` or `?endolab3d=0` off). Owner tried v1, rated it "-1/100", and picked
+  "3D rebuild first" over real images.
+- **Why raw WebGL, not Three.js.** One tube mesh and one shader; a library would add a large lazy download for little.
+  The mesh is placed with the model's own `ringCentre`/`ringRadius`, so the tap test and `project()` stay the same.
+- **Trade-off.** Per-pixel shading costs GPU on older phones; it falls back to the 2D drawing with no WebGL or a lost
+  context, and the flag turns it off. Still procedural, not photographic. Content still ai_drafted.
+- **Status.** Draft PR, branch `feat/endoscopy-lab-3d`. Frames checked with headless-gl; not yet checked on a device.
+
+## 2026-12-14 · Endoscopy Lab: a drawn OGD and colonoscopy simulator
+- **Decision.** New module `endolab` (see [[Endoscopy Lab]]): a lazy-loaded simulator where the trainee steers a drawn
+  scope, takes the photo set and grades lesions (Forrest, Los Angeles, Paris, Boston). Owner asked for "an Endoscopy
+  stimulation like Kardia X has Probelab for echo".
+- **Why drawn, not photographed.** No licence question, small download, and the picture and the tap test come from one
+  model, so a lesion is markable exactly where it is drawn. Look and content are original, not a copy of Probe Lab.
+- **Why its own module, not the specialty engine.** It is a real-time sim with its own loop and input, closer to Scan
+  Lab than to the deck-based engines. Only `endolab-loader.js` loads at boot (same pattern as `kardia-loader.js`).
+- **Trade-off.** Canvas 2D drawing is schematic next to real video; content is ai_drafted until a gastroenterologist
+  reviews it. Default ON with kill switch `smd_endolab="0"` / `?endolab=0`.
+- **Status.** Draft PR, branch `feat/endoscopy-lab`. Unit tests and a node DOM smoke run pass; not yet checked on a device.
+
+## 2026-12-05 · OTA on by default; launch never white; Code Blue film in every toolkit
+- Owner: "ON OTA BY DEFAULT FOR ALL PHONE AND SHOULD START AUTO DOWNLOAD UNLESS STOPPED ONCE OPENED". `native-ota.js` `isAuto()` is now true unless `smd_ota_auto` is "0" (Settings > Automatic updates off). Every phone is switched on once (`smd_ota_auto_mig1` clears an older "0"). Every cold open checks 4 s after launch (no cooldown); returning to the app checks at most every 30 min. The auto path still queues with `next()`, so the new bundle lands on the next open, never mid-session. Publishing stays an owner act (ota-publish).
+- Owner: "starting 1-2 sec blank or white screen". The phone was in light mode: iOS `LaunchBackground` and the light Splash images were white, Android `values/colors.xml launch_background` was #FFFFFF, and the HTML boot splash was #fff and only went dark under prefers-color-scheme dark. All are now the dark boot-splash teal #08302B in both modes, and `#smdBootSplash` always gets `sbs-dark`. The native part needs a native rebuild; the HTML part ships by OTA.
+- Light mode under the teal onboarding: `body:not(.dark)` rules for `.obp-*`, `#smdDemo`, `#smdCase` are scoped to `html:not(.smd-ob-teal)`. The mint `.obp-hero` under white text ("Your first tool" unreadable) came from one of them.
+- "add code blue story in all": `toolsFor()` puts `codeblue` after the role additions in every toolkit (index under 7, the toolkit shows 7; wowOrder lifts it). The Code Blue example has a third beat with the owner's Apple Watch film, edited to 14.4 s (sped up the dive and the taptic shots, kept the signal and 112/min readable, trimmed the end card): `assets/codeblue/watch-cpr.mp4` 1.5 MB + `.webp` poster, copied by build-www.sh.
+
+## 2026-12-05 · No light green in onboarding: chosen is white with dark ink
+- Owner (repeated): "i dont want this type of light green selection or edges". Every accent in the case, the tool examples, ob2Root and the persona screens is now white (#f2f2f0) with dark ink (#0d1b26) on dark, near-black (#141414) with white on light. Selected and right answers fill white; the check circle inside goes dark with a white tick (TICK/CHECK use currentColor). Tokens: --k-acc/--k-acc-ink (onboard-case.js, onboard-demos.js, onboard-flow.js teal override), --o-acc/--o-acc-soft/--o-on (onboard-v2.js, onboard-flow.js). Selected-state text colors are ID-scoped (#smdDemo/#smdCase) because "#smdDemo button{color}" otherwise wins and blanks the label. Amber (wrong) and red (dose, score) stay. Do not reintroduce #42cdb5 / #0f2622 / #e3f2ef as a selection colour.
+
+## 2026-12-05 · Startup without the white gap; onboarding until sign-in; case top row
+- **Native splash lifts at first paint.** `index.html`'s boot script hides the Capacitor SplashScreen as soon as
+  `#smdBootSplash` has painted (two rAFs), and queues the logo haptics there. Before, only `native-bridge.js` (deferred,
+  runs after the whole page parses) did it, which left about 1.3 s of plain white on the phone. `native-bridge.js`
+  skips when `window.__smdNativeHandoff` is set.
+- **Early teal cover** (`#smdFlowCover`, onboard-flow.js, z 799) while the pre-sign-in onboarding is due, so Home and
+  the sign-in sheet never flash between the splash and "Who are you?". Removed by `SMD_FLOW.uncover()`.
+- **Onboarding shows on every open until someone is signed in** (owner: "Storyboard should show up till sign in was
+  done"). `smd_ob2_pre_done` is now sessionStorage (one run). localStorage `"keep"` is the only lasting opt-out (test
+  harnesses); the old `"1"` from v902 is dropped on load.
+- **Case and demos top row:** "<" chevron at the top left (later beats only), no Skip; Escape still leaves. The row
+  shares the line with the Sign in pill.
+- **Dose result:** a plain dark block, bold white text. No tinted fill, accent border or glow (owner: no "vibe coded"
+  highlighting).
+- **Teal theme fixes:** the main button and "Your pick" tag use real dark ink (they used the transparent bg token and
+  went blank); the specialty sheet is a solid panel.
+- **iPad Knowledge Base:** the Image Library card and Specialties start level with the search.
+- **Every tool story ends in a playable example** (owner: "Every storyboard should have a wow example ... order of
+  storys should be in order of wow factor"; scope chosen: top 12 tools first). Antibiogram plays the 3 AM case;
+  `onboard-demos.js` adds `t_interactions, t_codeblue, t_dictate, t_electrolytes, t_insulin, t_dosecalc, t_calculators,
+  t_drugmenu, t_pglog, t_icdsearch, t_followcare`. The toolkit keeps the persona's tool choice and first tool, then
+  orders the rest by `SMD_PERSONA.WOW` (tools with an example first, labelled "Try it"). Each clinical figure carries a
+  source line. Text must not start with "Loading/Fetching/Syncing/Preparing" or skeletons.js turns it into a placeholder.
+  The other 77 tool stories still end without an example (next batches).
+
+## 2026-12-05 · Onboarding, second pass: StewardMD intro back, dust handover, teal everywhere, tap to advance
+**Decision.** Supersedes most of "moves as one piece" below. The classic StewardMD boot splash is back for guests (no
+dot-logo splash) and the intro poster opens with its StewardMD logo phase again (4 s), then the credit card (4 s); the
+hand-drawn pulse line under the logo is gone. Nothing mixes between screens: `SMD_FLOW.releaseEl` lays a frozen copy of
+the leaving screen (`.smd-dust-ghost`, ids kept so its CSS applies) over the next one and crumbles it left to right in
+pieces (`dieAt`), each piece blowing up and right as dust on the veil; `land` and `take` are no-ops. Every onboarding
+screen (who are you, story, demos, case, stage) sits on the intro poster's teal gradient with light ink, light phone or
+dark (`html.smd-ob-teal`, flag `smd_ob_teal`). Story: no Next, no Skip / "Sign up or sign in" pair; a tap anywhere moves
+on (questions wait for an answer); hint "Tap anywhere to continue". Sign in is one liquid-glass pill top right
+(`#smdOb2Pre`) on every pre-sign-in screen, toolkit and Pro included. The first question reads "Who are you?".
+**Why.** Owner: "Get back StewardMD loading intro", "what the hell is that mixing", "disappear like half of the world
+in Avengers Endgame", Skip "bad", Next "remove", Sign in "liquid glass", "Remove that hand written", then "if teal
+background and white not mixing use the same gradient for storyboard too" and "Cool, mixing well, use this".
+**Trade-off.** For about 1.2 s a ghost copy with the same id as the screen exists (inert, aria-hidden); tests that look
+for a screen must skip `.smd-dust-ghost`. Up to 3200 dust grains on iPad.
+**Status.** `smd_ob_flow = "0"` turns the dust off, `smd_ob_teal = "0"` brings back the white / black screens. Branch
+`claude/onboard-snap-*`; reaches phones by OTA when the owner says.
+
+## 2026-12-05 · PrepNucleus first open is the owner's mobile prototype, in PrepNucleus colours
+**Decision.** New `prep-ob2.js` replaces the four-step plan onboarding on the first PrepNucleus open, built screen for
+screen from the owner's mobile prototype (hook + who are you, specialty, group + SS target, pains, 5/10/20 minutes, plan
+with 18%, first question, habit time, finish; Skip on every screen but the last), plus a "Not another MCQ bank" screen
+before the plan listing what PrepNucleus offers (owner addition; only shipped features), with the PrepNucleus logo and theme
+colours. The first question is a real bank question from the subject matching the specialty and grade. Details in
+[[modules/PrepNucleus]].
+**Why.** Owner: "same as the prototype, 100% similar", "not oncology question for all", "rather than green use
+PrepNucleus theme colors". Do not trim prototype elements (quote, 18%, Most popular) on our own judgement.
+**Trade-off.** Em-dashes in the prototype copy become ":" or "·". The question needs the subject's bank file; offline
+it says so. The quote is the prototype's sample until real, consented quotes replace it.
+**Status.** Flag `smd_prep_ob2` default ON, `"0"` restores the old flow. Unit + headless tests pass. Reaches phones by OTA.
+
+## 2026-12-05 · Onboarding moves as one piece: dots carry between screens, one teal splash
+**Decision.** `onboard-flow.js` (`window.SMD_FLOW`) draws a full-screen dot veil (`#smdFlowVeil`) that carries the
+picture between screens: a screen that leaves turns into dots (`releaseEl`, or the story's own particles via `release`),
+the next screen's text and buttons gather those dots and fade in (`land`), and the story seeds its particles from them
+(`take`). A stage backdrop (`#smdFlowStage`) covers the landing page and Home between screens, from the poster to the
+moment the disclaimer card is on screen. A guest's boot splash draws the logo in dots on the dark teal gradient
+(`.sbs-dots`); the developer credit card follows on the same teal; then the teal fades into the story colour (white
+`#f6f5f2` with a light phone, black `#0a0a0a` with a dark one) while the dots gather into the "who are you" screen. Same
+formula in both modes. The intro poster lost phase 1 (a second logo splash) and phase 2 (antibiotic resistance
+statistics); it is the credit card alone, 4 seconds. `page-motion.js` skips the stage, veil and onboarding roots so a tap
+does not ghost a grey box into them.
+**Why.** Owner: "just cutoff from intro to storyboard"; chose dots morph and one splash; then "remove the starting
+antibiotic statistics, that doesn't mix well" and asked for the teal start to fade into the white or black storyboard.
+**Trade-off.** Signed-in users keep the classic splash (it personalises). Up to 820 dots on a canvas for about a second
+per handover. Off switch per device: `smd_ob_flow = "0"`; reduced motion turns it off too.
+**Status.** `test/onboard-flow.test.mjs`, `test/run-splash-ui.mjs` (4 landing glass failures are pre-existing on main),
+`test/run-onboard-pre-ui.mjs`, `test/run-onboard-demos-ui.mjs`. Reaches the phone with build-www + OTA (held for owner).
+
+## 2026-12-05 · Pathway viewer: one screen on a tablet, either way up, nothing scrolls in Fit
+**Decision.** The full-screen pathway viewer (`reasoning.js` `pathView`) no longer scales the whole page down (amends the
+2026-12-01 "whole page on screen" fit: on an iPad it drew the page at 0.40, a narrow column of tiny text). On a tablet
+(frame at least 560 x 860, either way up) each `kb/pathways` page fits itself to the screen through `window.__pwLayout`
+(`pathway-fit.js` `solve()`): it tries a few arrangements (landscape: controls and treatment card left, tree right;
+portrait: controls across the top with card and tree side by side, or controls, tree and card stacked) and column splits,
+finds the largest text zoom (CSS `zoom` on the controls and card, binary search) at which everything fits, reads the
+tree's fitted scale, and keeps the arrangement whose weaker of the two against its target (text 0.9, tree 0.75) is best.
+Compare fits its table in the tree's place, with no word split. Zoom draws the tree larger, panned in its panel.
+Phones: one column at the screen width, scrolled. Treatment card: guardrail before the details.
+**Why.** Owner (iPad): "fit well on iPad rather than shrink and unshrink", then "all should fit in one page on horizontal
+or vertical mode with good visibility without compromising anything, without a need to scroll anything, in fit mode".
+**Trade-off.** One screen means the text and tree size follow the amount of content: about 15px text and a 0.72 tree on
+an 11-inch iPad for breast cancer, but a pathway with very long labels (Dravet) drops to about 12px text and a 0.42 tree;
+Zoom is the way in there. If even the smallest text (zoom 0.55) cannot fit, the card scrolls rather than clip. The solve
+costs about 60 ms per change in headless Chromium. The off-template page (`oncology-hyponatremia-clinical-decision-tree`)
+stays one column.
+**Status.** `node test/run-pathway-view-ui.mjs` 100/100 (six tablet sizes both ways up, rotation, subtype/biomarker change,
+Compare, Zoom, phones, four other pathways, the off switch). Off switch per device: `smd_pathview_wide = "0"`.
+Reaches the phone with build-www + native build/OTA.
+
+## 2026-12-04 · First-run onboarding v2 built behind a server A/B arm, OFF by default
+**Decision.** Six-step first run (`onboard-v2.js`, `/api/onboarding/*`, `functions/_onboard_v2.js`) per [[Onboarding-Conversion-v2]]. The server assigns a sticky arm by SHA-256(salt+uid) to phone-verified accounts first seen after `ONBOARD_V2_START`; `ONBOARD_V2_SPLIT` (default 0) is the share in arm B. Arm B replaces the welcome role picker; the guided tour still follows. Owner choices: registration stays required (purge unchanged, disclosed in Step 3); role-based paywall preselect in arm B only (amends 2026-09-18 only if B wins); exam users are sold PrepNucleus, but only once `smd_prep_pro_enforce` is on, otherwise Step 5 shows the plan and sells nothing; testimonials by initials only; ₹ everywhere; "Restore purchases" on Android (a server re-sync, Android buys through Razorpay, not Play); push copy states no frequency until a server cap exists.
+**Why.** Test conversion without touching anyone not enrolled: split 0 = byte-for-byte today's first run; `smd_onboard_v2="0"` forces off per device, `"1"`/`?ob2=1` forces on for testers.
+**Trade-off.** Two paywall fixes ship to everyone: a free-week user is no longer thanked as a payer ("Pro active ... Thank you!"), and Android shows Restore purchases. Spec items not built (need data or server work first): the free/Pro allowance numbers (no matrix in `/billing/plans`), home tile pinning, specialty guideline-change pushes and the 3-a-week cap, the state-count job (`ob2:statecount` KV) and the 14-day cohort job. The default antibiogram becomes the user's REGION pooled scope (no state scope exists), only when the store lists it.
+**Status.** `test/onboard-v2.test.mjs` 28/28, `test/paywall-onboard.test.mjs` 10/10, `test/run-onboard-v2-ui.mjs` 99/99 in headless Chromium. Recovery tag `pre-onboard-v2-2026-12-04`. Not live until the owner sets `ONBOARD_V2_START` + `ONBOARD_V2_SPLIT` and ships a native build/OTA.
+
+## 2026-11-27 · ResearchMD: trials, retractions, OpenAlex and PaperOrchestra ON for all
+**Decision.** Owner turned the four research features on for every phone: app flags default ON (`!== "0"`, so "0" is a per-device off switch) and server switches `RESEARCH_TRIALS_ENABLED="1"`, `RESEARCH_PO_ENABLED="1"` in `wrangler.toml` production. The research worker now forwards `RESEARCH_GATEWAY_URL` and `RESEARCH_API_URL` to the container; without them every manuscript_draft job failed `gateway_unconfigured`.
+**Why.** Owner: ship all, AI drafting on. The app reads these flags only from localStorage, so default ON in code is the only way to reach every phone through OTA.
+**Trade-off.** The PHI override on `/ai-draft` ships with terms still marked DRAFT (legal review sent to counsel 2026-11-27). Server switches are the fleet-wide off switch; the app flag is per device.
+**Status.** Live with OTA. Worker jobs need the R2 S3 keys set on the worker (owner).
+
+## 2026-11-26 · ResearchMD Phase 1 free APIs: NCBI key fallback and ClinicalTrials.gov v2 connector
+
+**Decision.** Added `resolveNcbiApiKey` (`env.RESEARCH_NCBI_API_KEY`, else `env.NCBI_API_KEY`, else none) and `selectBucket` (10 req/s keyed bucket only when non-empty after trim, else 3 req/s anonymous bucket) across `pubmed.js`, `pubmed_efetch.js`, `_gateway.js`, and `[[path]].js`. Added `clinicaltrials.js` against `https://clinicaltrials.gov/api/v2` with a 50/60 req/s bucket (`<= 50 req/min`), Essie `filter.advanced` phase mapping (`AREA[Phase]...`), `filter.overallStatus`, strict `^NCT\d{8}$` lookup validation, strict 9-field normalisation (`{nct, title, phase, status, enrollment, arms, primaryOutcome, resultsPosted, source: "ClinicalTrials.gov"}` with nothing else), 24 h caching (`caches.default` with in-memory TTL fallback), clean `{available: false}` fallback on 5xx/timeout/429, server switch `env.RESEARCH_TRIALS_ENABLED === "1"` (default off -> 404 `not_found`), and client lookup UI behind `smd_research_trials` (default off, hidden when unavailable).
+**Why.** Unblocks keyed NCBI throughput when only `NCBI_API_KEY` is bound in the environment, satisfies ClinicalTrials.gov API v2 terms (no email harvesting, fresh 24 h cache, `Data: ClinicalTrials.gov` attribution, <= 50 req/min), and keeps patient data out of outbound requests.
+**Trade-off.** Phase filtering uses `filter.advanced` (`AREA[Phase]...`) because `filter.phase` is not part of the `ctg-oas-v2.yaml` `/studies` query spec; `_auto_studies.js` and `_paper_card.js` use the same fallback. The shared `createBucket` now has a capacity of at least 1 token: a rate under 1/s (ClinicalTrials.gov 50/min) never filled before and waited forever. App-facing trials routes retry twice (about 3 s) then hide the feature.
+**Status.** Branch `w-fa-trials`. Covered by `test/research-trials.test.mjs` and `test/run-research-trials-ui.mjs`; server switch `RESEARCH_TRIALS_ENABLED` and client flag `smd_research_trials` remain default OFF. See [[modules/ResearchMD]].
+
+## 2026-11-21 · Calculators: modern classic list and full-screen calculator (owner picked variant A plus variant C score card)
+
+**Decision.** Calculators v2 behind `smd_calc_v2`, default ON (`"0"` restores the old accordion). List is variant A grouped rows with Starred and Recent. A calculator is a full-screen pushed view with Auto-fill from patient and Ask MaiK on every screen, a grouped form with no silent select defaults, live compute, and variant C's pinned score card. The scale bar draws only when max and cut-off come from the calculator's own result.
+**Why.** The accordion kept the list chrome on screen while filling a form, results sat below the fold, units repeated, and selects scored inputs nobody chose.
+**Trade-off.** Two list and panel paths to keep until the owner approves on device. Starring from the list now happens in the calculator header for unstarred rows.
+**Status.** Branch calc-ui-v2. Tests in `test/calc-v2.test.mjs` and the `run-calc-*` harnesses. Needs build-www, cap sync and native rebuild or OTA. See [[modules/Calculators]].
+
+## 2026-11-20 · Edge swipe presses the Back control it found at the start (owner recording: "still not fixed ... scroll got locked as sidebar is opened from behind")
+
+**Decision.** `swipe-back.js` remembers the top screen's Back control when an edge drag starts (`_heldCtrl`) and
+`goBack()` presses that one when the live search finds none; a drag that moved a screen (`edgeSwipeAction(true)`)
+can only go back, never fall through to "open the menu".
+**Why.** On release the gesture first slides the screen fully off (depth mode), then looks for its Back control, which
+is off-screen by then. From Settings (opened from the sidebar) it found nothing, took the "nothing behind, at home"
+branch, opened the menu, and Settings slid back over the open menu with the menu's scroll lock. Every dragged screen
+was exposed to this, not only Settings.
+**Trade-off.** None found: the held control is used only when the live search comes back empty.
+**Status.** Test `test/run-swipe-guard-ui.mjs` (Settings, AI Usage, Help & support from the menu; fails without the fix).
+`run-swipe-back-ui` keeps its 5 failures that exist on main without this change. Needs OTA.
+
+## 2026-11-29 · Downloadable figure buddies from R2: Gojo (owner: "no compromise in quality", "downloadable on click selection (will stay in R2)")
+
+**Decision.** A second kind of buddy: a sprite-frame character (Gojo, from the owner's image-generator sheets) in a
+pack that downloads only when picked in Menu > Study buddy (`prep-mascot-pack.js`), from the public media bucket
+(`media.stewardmd.in/mascots/<id>/<v>/`), into Cache Storage. Frames keep the generator's pixels (no resize) as
+near-lossless WebP atlases; the phone scales once on a canvas. Nucleo stays the built-in default and the fallback.
+**Why.** 229 frames at full quality are 8.2 MB: too big to ship in every install, fine as an opt-in download.
+Near-lossless measured SSIM >= 0.998 (50+ dB) against lossless at two thirds of its size; lossy q95 was smaller
+still, but the owner asked for no compromise. Canvas with per-frame shoe anchors (not CSS sprites) because the
+generator's sheets differ in zoom by sheet and even by row; resampling them to one size would have cost quality.
+**Trade-off.** 8.2 MB per student who picks him; the R2 public bucket serves it from the edge (no Function, no bank
+read). Decoded atlases are large (up to ~28 MB for Hollow Purple), hence the LRU of 5. A new character is a new pack
+spec, not code, except one `PACKS` entry. Gojo is a licensed character (Jujutsu Kaisen): owner's call to ship.
+**Status.** Pack uploaded and read back through media.stewardmd.in with both app origins' CORS. Loader `prep200`.
+Needs build-www + cap sync + native rebuild/OTA. See [[modules/PrepNucleus]].
+**Same day:** Tanjiro added (4.7 MB); haptics for every buddy action, felt at the character's own peak (one table in
+`prep-buddy.js`, so later characters need nothing); downloads strictly one-time (thumbnail cached too, persist()).
+
+## 2026-11-20 · Nucleo: PrepNucleus gets its own mascot (owner: "Create new mascot to suit prepnucleus")
+
+**Decision.** A new character, Nucleo (`prep-mascot.js`), replaces the MaiK companion as the PrepNucleus buddy by
+default: a cell nucleus stained hematoxylin blue-violet, in a graduation cap with an amber tassel. Pure SVG + CSS states
+and keyframes, same mount API as the companion. `smd_prep_mascot = "maik"` restores the MaiK companion.
+**Why.** PrepNucleus has its own identity (amber and navy, exam prep); a nucleus is the module's name made literal and a
+histology image every medical student knows; the cap says exam. CSS states are cheaper than the companion's spring/IK rig
+and need no animation loop.
+**Trade-off.** Two characters to keep; Nucleo does not walk around (he stays in his corner and reacts in place).
+**Status.** Default on with the buddy (`smd_prep_buddy`). Needs build-www + cap sync + native rebuild/OTA.
+
+## 2026-11-20 · PrepNucleus MaiK buddy reacts to MCQ answers (owner: "celebrate ... feel sad if wrong ... asking to prepare topic again")
+
+**Decision.** Reuse the existing MaiK companion (`maik-companion.js`) rather than a new mascot: new `cue("quiz")` body
+language plus `opts.onTap` / `opts.hideKey`; all words and buttons live in `prep-buddy.js`'s own bubble. Practice sets
+only. Tap opens a quick-ask bubble that hands off to the existing Ask MaiK sheet (`prep-ask.js`) instead of answering
+inside the bubble.
+**Why.** One character across MaiK and PrepNucleus; the companion already has moods, shrug/frown, hop, hearts and
+reduced motion. Answering inside the bubble would duplicate prep-ask's device check, online/on-phone choice and token
+limits. Mocks hide answers, so a reacting buddy there would leak them.
+**Trade-off.** The owner asked for the answer to show in the bubble; it opens the Ask sheet with the words filled in.
+He does not speak on every answer (about 1 in 3 for right ones), to avoid noise.
+**Status.** Flag `smd_prep_buddy` default on ("0" off). Needs build-www + cap sync + native rebuild/OTA. See [[modules/PrepNucleus]].
+
+## 2026-11-04 · iPad shell: native iPad layout and hardware keyboard (owner: "work like native iPad app")
+
+**Decision.** A shell layer for large touch screens, `ipad-native.css` + `ipad-native.js`, scoped to `html.smd-tablet`
+(set before first paint by an inline script in `index.html`: more than one touch point and shorter screen side >= 600,
+the same test as `bigTouchD()` in home.js). At 700 px and wider: the five tabs gather in the middle of the dock, the
+Home tool grid is 4 columns (5 from 1100 px), and `.hv-sheet` (More, Display, Customize) floats as a 600 px card
+20 px above the dock instead of a full-width slab. Trackpad hover tints only under `(any-hover: hover) and
+(any-pointer: fine)`. Keyboard: Cmd+1..5 tabs (Home only), Cmd+[ back (`SMD_SWIPE_BACK.goBack`), Cmd+, Settings,
+Esc closes the sheet, Cmd+/ or hold Cmd shows a shortcut card. Navigation only, nothing writes.
+Also: `dialog-motion.js` closes a sheet to its own closed CSS transform (a fixed translateY(100%) left the floating
+card's top peeking over the dock), and `voice.js`, `device-id.js`, `native-push.js` now treat a touch "Macintosh" user
+agent as iPad (iPadOS WKWebView sends the desktop UA, so voice used WebKit speech recognition on iPad only).
+**Why.** Module inner layouts already pass `test/run-ipad-layout-ui.mjs`; what still read as a stretched phone was the
+shell: tabs 270 px apart, 300 px gaps between tool orbs, edge-to-edge sheets, no keyboard.
+**Trade-off.** Split View / Slide Over under 700 px keeps the phone layout. Module-owned sheets (75 files) are not
+converted. Web shortcuts cannot appear in the system Cmd-hold overlay (that needs native UIKeyCommand), hence our card.
+**Status.** Default on; kill switch localStorage `smd_ipad_native=0`. Needs build-www + native rebuild; confirm on a device.
+
+## 2026-10-30 · PrepNucleus Play: Gen Z features, honest by rule (owner: "build all")
+
+**Decision.** Twelve engagement features in one optional module (`prep-play.js`, flag `smd_prep_play` default on) plus
+server routes (`/api/prep/play`, squads in `/api/prep/social`): swipe feed, spot diagnosis of the day, boss battles,
+quick fire, voice mode, focus room, Wrapped, seasons, mnemonic lab, earned streak freezes, squads, revenge.
+**Why.** The owner wants PrepNucleus to feel new to students who live in short-form feeds and shared streaks.
+**Rules kept.** Every live count and board is real or empty ("every line true", 2026-10-06); freezes are earned, never
+sold; no countdown urgency; student mnemonics are labelled unchecked, reportable and hidden at 3 reports, links and
+phone numbers refused; names appear only for Arena players (consent), and leaving the Arena deletes play rows.
+**Trade-off.** More surface on home; the widget and watch quick-fire faces need native work (deep link
+`PREP.open({ play })` is ready). Seasons are computed from battles on each request (fine at current scale; a table if
+it grows). **Status.** Branch; needs migration 0007 and an app build.
+
+## 2026-10-30 · PrepNucleus: study tools, timetable, rank among students; no made-up peer numbers (owner)
+
+**Decision.** Owner asked for the features other QBanks have: a revision timetable the student builds, cross out options,
+a note on any question with a notebook, "% of users who chose each option", rank and percentile in tests, custom test
+filters and reset progress. Built as `prep-tools.js` (flag `smd_prep_tools`) and `prep-timetable.js` (flag `smd_prep_tt`),
+both default ON, `?tools=0` / `?tt=0` off. Rank reverses the 2026-10-10 Tests 2 line "never a rank or percentile": it is now
+shown as a rank among PrepNucleus students (never "all-India"), from an anonymous score histogram
+(`/api/prep/stats?rank=1`, `functions/_prep-rank.js`), and only once 20 attempts exist. **Peer percentages: the owner asked for fake numbers until users
+arrive; not done.** The bars come from real anonymous answers (`/api/prep/stats?pct=1`) and the server returns an item
+only after 30 answers, so they appear on their own as students answer and nothing invented is ever shown (same rule as
+"every line true", 2026-10-06 nudges). **Why.** Invented statistics shown as other students' answers would mislead
+clinicians in training about difficulty and distractors; the automatic switch-on gives the owner the same end state.
+**Trade-off.** Empty bars at launch; ranks on randomly drawn mocks compare different question sets (labelled "read it
+as a guide"; fixed papers compare like with like). Reset is refused while sync is on (sync keeps the card further along,
+so a reset would come back). Resets are limited to one in 3 months and 3 in 12 months (owner, same day). **Status.** On branch, not on the phone until build-www + native rebuild/OTA; D1 migration
+`prep-arena-worker/migrations/0006_prep_rank.sql` must be applied before rank works.
+
+## 2026-10-29 · ICU Overview layout C and no stripes or tints (owner: "is this not ai slop?", then "you select")
+
+**Decision.** Three Overview variants were rendered (A quiet list, B ranked list, C two panes on iPad); C is the default
+because it uses the iPad width and is A on a phone. ICU-wide: no coloured left stripes, no tinted alert or tile fills, no
+repeated category tags, section labels are headings, secondary actions are text, Specialty tools joins the FAB stack as
+an icon button (its pill covered "Add findings").
+**Why.** The alert cards encoded severity three times (stripe, tint, tag) and sat under three screens of tiles; that is
+antislop-ui's left-stripe ban and impeccable's card-scaffold and eyebrow bans.
+**Trade-off.** Layout change on the most-used ICU screen. `smd_icu_ov = "0"` restores the old Overview on a device.
+**Status.** Live in the repo; reaches the phone after build-www, cap sync and a native rebuild.
+
+## 2026-10-29 · ICU UI floor from the design skills (owner: "apply impeccable, ui-ux-pro-max, no-slop-ui, ui-styling, antislop-ui to ICU")
+
+**Decision.** Applied as refinement, not redesign: same layout, palette and copy. Fixed what the skills' rules measure:
+tap targets >= 44pt, no tracked-uppercase labels, no glyph icons, no gradient buttons, dark-mode teal split into text
+and fill tokens, 11px type floor, left-aligned legend, aligned header counts, honest "Sign in to get your ID".
+**Why.** Measured on all ICU screens at 375px, light and dark: 0 findings after, from ~180 before.
+**Trade-off.** Controls are a little taller (38-42 to 46px). `ui-styling` is shadcn/Tailwind/React and does not
+apply to this ES5 build; only its token and accessibility principles were used. Left as-is (identity changes, owner's
+call): the coloured card stripe, the Overview/Rounds sub-chips duplicating top tabs.
+**Status.** Live in the repo; reaches the phone after build-www, cap sync and a native rebuild.
+
+## 2026-10-28 · ICU Group/Solo switch works in place, no app restart (owner: "restarts whole app")
+
+**Decision.** The Settings → Group mode switch calls `grpSetMode(on)` in `icu.js`: it writes `smd_icu_groups`, tears
+down every shared-unit listener and timer (`grpStopAll`), reloads the unit's solo buffer onto the board, and on the way
+back re-runs `grpEnsureGroupsSub`. It used to `location.reload()`, which restarted the whole app (splash, home, every
+module) to flip one ICU setting. `icu-collab.js` now defaults group mode ON like `icu.js` (it said OFF, so a fresh
+install showed the group board over an inert API until the user toggled twice to write "1").
+**Trade-off.** None known; the device roster and solo buffers are untouched, as before.
+**Status.** Live in the repo; reaches the phone after build-www, cap sync and a native rebuild. Tests:
+`test/run-icu-grptoggle.mjs`, `test/run-icu-board-order.mjs`.
+
 ## 2026-10-16 · No page zoom above 1.0 on iPad (owner: "many modules go out of screen and are not operable")
 
 **Decision.** On a large touch screen (`bigTouchD`: touch points > 1, shorter screen side >= 600) the Display auto fit no
@@ -11872,3 +12324,1338 @@ The owner ruled it twice: the product is the iOS and Android app only. An agent 
 were missing from the Drugs page. The real cause was `build-www.sh` not copying `prep/figures/figures.json` into `www/`. Rule added to
 CLAUDE.md, AGENTS.md and vault/Home.md: say "the app" or "the phone"; when a repo fix is not visible, check the `www/` bundle and the native
 rebuild or OTA first. Do not re-litigate.
+
+## 2026-10-26 - Kardia is on for everyone
+Owner: "Keep kardia open for everyone." `smd_kardia` default changed from off (tester only) to on (`kardia-flags.js`). Unchanged: the Pro
+lock with its free preview, the KardiQ X AI reading behind `SMD_XACCESS.gate("kardiox")`, and every Kardia clinical file staying
+`ai_drafted` until clinical sign-off. A device can still turn Kardia off with `?kardia=0` or `localStorage smd_kardia = "0"`. Ships by OTA
+(owner asked for OTA the same night). SyncProbe's offline Bluetooth path needs the native plugin, so OTA phones pair over the internet relay
+only until the next store or device build. Do not re-litigate.
+
+## 2026-10-26 - EchoSuite Probe Lab inside Kardia as the Echo Lab default
+Owner confirmed with the author (Mohammed Kamareddine, MD, echosuite.app) that EchoSuite is free to reuse, and asked for it to be used directly. The local copy in `kardia/probelab/` is shown in the Kardia Echo Lab in a frame at `kardia/probelab/index.html`; the existing Kardia Scan Lab (SyncProbe, scoring, real clip library, Cine and Sim) stays behind a "Probe Lab / Scan Lab" switch at the top of the Echo Lab, default Probe Lab, remembered per device. EchoSuite site navigation that would leave the Probe Lab is hidden from the Kardia side, without editing the Probe Lab bundles; the EchoSuite logo and its About and sources sheet stay. Credit: "Probe Lab by Mohammed Kamareddine, MD, EchoSuite (echosuite.app), reused with the author's permission", plus EchoSuite's own credits from `kardia/probelab/assets/credits.json`, in the Kardia credits screen (Practice, Real patient credits). Do not re-litigate the reuse permission.
+
+## 2026-10-27 - Author names, contacts and permission statements removed from AngioLAB and Probe Lab; only resource attributions kept
+Owner asked to remove "Created by Annas Rahman · annasrahman.com" (AngioLAB) and Mohammed Kamareddine, MD (Probe Lab / Echo Lab), then also the author's contact details, and every statement: keep only the attributions for the resources actually used (the CC BY / CC BY-SA clips, figures and anatomy, the published references, and the MIT / OFL notices). Done: AngioLAB credits-sheet "Created by" line and the thank-you sentence; AngioLAB `privacy.html` Contact section and `support.html` contact email; Probe Lab About sheet name and the social and email icons, the "retain their listed rights" paragraph and image-caption sentence, JSON-LD creator; the Kardia credits screen no longer prints a Probe Lab / permission line, only the figures and videos lists from `credits.json` (`PROBE_LAB_CREDIT` removed). Kept deliberately: the clinical disclaimers ("AngioLAB is an educational simulation, not for clinical use"; "EchoSuite is an educational product, not a diagnostic medical device"), the BodyParts3D "derived, re-meshed" modification note CC BY requires, and the font / Three.js licence links. The 2026-10-26 reuse permission above is unchanged. AngioLAB's privacy page now has no contact line; add one back if the stores ask for it.
+
+
+## 2026-10-27: Narkē is shown as Anesthetica
+Owner: "Rename narke to Anesthetica (both in posters and inside app)". Display strings only (EN + HI);
+every identifier stays `narke` so flags, routes, stored progress (`storeKey`) and the Review Desk ledger keep working.
+Same pattern as SURGX (brand in strings, ASCII id in code).
+
+## 2026-10-27: Foldables (Galaxy Z Fold / Pixel Fold class) are audited like iPads
+Owner: "make our app layouts support duo too". `DEVICES=fold node test/run-ipad-fit.mjs` runs every Home action at the
+cover screen (344 x 882), inner portrait (712 x 840), inner landscape (841 x 701) and a spanned width (1114 x 720).
+- Android keeps the activity across fold/unfold (`configChanges` already has screenSize, smallestScreenSize,
+  screenLayout), and auto fit re-zooms on the width change, so no state is lost.
+- targetSdk 36: Android 16 ignores `screenOrientation="portrait"` on large screens (sw >= 600dp), so an unfolded
+  phone runs the app in landscape. Every module must work landscape; the audit covers it.
+- First run: every tool fit except the Drugs A-Z strip, faded but 6 px off-screen at inner widths; fixed
+  (`az-scrubber.js`: visibility hidden after the fade). AngioLAB's 3D tool strip was a fixed 36 px while its
+  buttons wrapped to two rows (iPad, inner landscape); `kardia/angiolab/kardia-embed.js` lets it grow.
+- Dual screens with a physical gap (Surface Duo) open apps on one screen by default; no hinge-specific layout was
+  built. Revisit with the Viewport Segments API only if a spanned layout is asked for.
+
+## 2026-10-28 - Colleagues: server-side contacts, mutual on link, invite link /add/<ID>
+Owner asked to take Colleagues to 10/10. Contacts live on the server (`kx_contacts`), not the phone, so they survive a reinstall
+(which wipes device data, see CLAUDE.md). Every referral, handover and case-room invite links both doctors; adding by ID links both too,
+with a fixed-text push. A contact is addressed by an opaque hash id, never the colleague's uid. Adding a contact needs only sign-in, and the
+colleague need not be verified: no patient data moves, and sending still requires both verified. The invite link carries only the inviter's
+own StewardMD ID; its no-app page does no name lookup, so the directory cannot be browsed. Rides the existing `smd_kits_share` /
+`KITS_SHARE_ON` switches; no separate flag. Do not re-litigate.
+
+## 2026-10-28 - NEET-SS Medical Oncology and Critical Care groups show only their own subjects
+Owner: choosing the Medical Oncology group showed every medical subject; wanted only oncology modules (INI-SS Medical Oncology = oncology plus General Medicine, unchanged). Source: the NEET-SS 2026 Specialty Groups guide: Medical Oncology and Critical Care Medicine are their own super-specialty papers, "rather than a second full General Medicine paper". `prep/ss-groups.json` gets kind `only` for the `medical-oncology` and `critical-care` groups (own subjects, no medical core, no Biostatistics; Critical Care keeps Pulmonology); the broad Medical group still holds Medical Oncology. This supersedes the 2026-10-14 rule that gave every medical-kind group the medical core. INI-SS scope (`iniSubjects`: course, its degree's General subject, Biostatistics) is unchanged. Do not re-litigate; to add Biostatistics back, switch the group to kind `own`.
+
+## 2026-10-28 - Every NEET-SS group shows only what its paper covers
+Owner: "not just medical oncology but all groups, show relevant only as per groups" (NEET-SS 2026 Specialty Groups guide). `prep/ss-groups.json`: the Medical group is the General Medicine curriculum (General Medicine, Cardiology, Neurology, Nephrology, GI, Hepatology, Endocrinology, Haematology, Rheumatology, Pulmonology, Infectious Diseases, Critical Care, Biostatistics; no Medical Oncology). Respiratory and Radio-diagnosis (kind `own`) show their own subject and Biostatistics (Radio-diagnosis keeps the Radiology subject as an extra); they no longer add the medical core. Medical Oncology and Critical Care stay `only`. INI-SS Medical Oncology still gets General Medicine through `INI_PAIR` in `prep-plan.js` (it used to come from sharing the Medical group). Supersedes the 2026-10-14 medical-core rule and the radiology-plus-medical-core owner rule. Do not re-litigate.
+
+## 2026-10-29 - OPD EMR: protocols box, native-feel scroll lock, voice history inference, iPhone NFC gap
+Owner screenshots: (1) dose calculator, OncoTree button and the oncology protocol list sat at the top of Assessment; (2) EMR panned sideways like a page; (3) voice filled only complaints and past history; (4) Ni-Key NFC fails on iPhone.
+- **Protocols & dose tools** is now ONE collapsed card (`protoBox` in `opd-emr.js`) after the form sections: dose calculator, OncoTree, a search box and a fixed-height scroll list of EVERY protocol (clinical KB index plus oncology regimens). Oncology rows keep the old Apply (staged review stays above the form). Tapping a clinical protocol opens the Protocol tab reader and Back returns to Assessment with the box open. State: `st.pbOpen`, `st.pbQuery`.
+- **No sideways pan**: `overflow-x: hidden`, `overscroll-behavior`, `touch-action: pan-y` on `#smdOpdEmr` and `#smdQueue` canvases; wide strips (tabs, chips, oncology matrix) keep their own horizontal scroll. NOTE the app runs `html { zoom: .95 }`, so `getBoundingClientRect` widths are 0.95x `clientWidth`; do not read that as an overflow in a test.
+- **Voice history**: `_inferHistory` (pure, on-device) ticks comorbidity Yes/No, writes details and current home drugs from the English transcript (negation aware, a drug the doctor is STARTING is not history, never overwrites a filled value). Runs after every cloud refine and on live ambient updates. Server prompt now asks for `homeMeds`, vitals and drug-implied ticks.
+- **iPhone NFC cannot be fixed over the air**: Android has `NfcPlugin.java`; iOS has NO NFC plugin, no `com.apple.developer.nfc.readersession.formats` entitlement and no `NFCReaderUsageDescription`, and WKWebView has no Web NFC. Needs a CoreNFC Capacitor plugin, the entitlement on the App ID and provisioning profile, and a native rebuild (Mac). Until then `smd-nfc.js` says so plainly and points at QR/StewardID.
+
+## 2026-10-29 - iPhone Ni-Key NFC: CoreNFC NfcPlugin, one system sheet per tap (branch worktree-ios-nfc-plugin)
+Owner: make Ni-Key read and write work on the iPhone (follow-up to the "iPhone NFC gap" entry above).
+- **`ios/App/App/NfcPlugin.swift`** (`Capacitor.Plugins.NfcPlugin`, registered in `MainViewController.capacitorDidLoad` like SmdDevice; listed in the App target's Sources in `project.pbxproj`). Same contract as `NfcPlugin.java`: `isAvailable` -> `{available, enabled, onDemand:true}`, `startScan`/`stopScan`, `writeTag({text,url})` -> `{success, uid, text, url, verified, readBack:{text,url}}`, `cancelWrite`, events `tagDiscovered {uid, formattedUid, text, url, records}`, `tagWritten`, and iOS-only `scanEnded {reason: tag|cancelled|timeout|error, message}`.
+- **NFCTagReaderSession for reads too, not NFCNDEFReaderSession.** Only a tag session gives the chip serial, and `smd-nfc.js isEmptyTag()` needs it (both bridges echo the serial into `text` on a blank tag) and the empty-tag sheet shows it. Polls ISO 14443 + ISO 15693 (NTAG/Ultralight, Type 4, ICODE). No FeliCa (would need system codes in Info.plist).
+- **Write = Text record + URI record, then `readNDEF` read-back**; `verified` is the comparison, and smd-nfc.js rejects `WRITE_VERIFICATION_FAILED` on a mismatch. Read-only, unformatted and too-small tags fail with a sentence the sheet shows.
+- **Entitlement `com.apple.developer.nfc.readersession.formats` = `[TAG]` only.** `NDEF` is NOT listed: App Store Connect rejects it (ITMS-90778 "NDEF is disallowed") and TAG already covers NDEF sessions. Info.plist: `NFCReaderUsageDescription` + `com.apple.developer.nfc.readersession.iso7816.select-identifiers = [D2760000850101]` (the NFC Forum NDEF Type 4 application, so Type 4 tags are read instead of failing the session).
+- **iPhone has no background reader.** `smd-nfc.js` treats native+iOS as on-demand: `initAppListener` does NOT scan at launch (it would pop the sheet on every app open); `startScan` re-arms on every call (no `isListening` latch, which is reset by `scanEnded`/`tagDiscovered`) and refuses with `NEEDS_USER_TAP` when there is no user gesture (`navigator.userActivation`) unless the caller passes `{userInitiated:true}`. New `options.onEnd` resets the New patient sheet's button (and the opd.html walk-in button) on Cancel/timeout. So on iPhone a tap on a folder is read from the Read NFC button, not by just holding it to the phone. Android is unchanged.
+- `IOS_NFC_MSG` stays, now only for an iPhone store build without the plugin (OTA cannot add native code).
+- Signing: App ID `in.stewardmd.app` needs the **NFC Tag Reading** capability; with Automatic signing the dev and App Store profiles are regenerated by Xcode (`-allowProvisioningUpdates`) or must be regenerated by hand in the portal.
+- Tests: `test/smd-nfc-ios.test.mjs` (13), `test/run-nfc-ui.mjs` section D (iPhone flow; the script now resolves the repo from its own path instead of a hard-coded home dir). The old `?v=nfc-2` pin in `opd-nfc-barcode.test.mjs` was already failing on main (index ships `nfc2-2`) and is now token-agnostic.
+- **Shipped + device-verified**: merged #1841 (main 975476023) 2026-10-29, TestFlight 2.1 (40) uploaded 2026-10-29 (first archive needed the owner to accept the new Apple Program License Agreement; `-allowProvisioningUpdates` then added NFC Tag Reading to the App ID itself). Owner confirmed on his iPhone 2026-10-31: "working".
+
+## 2026-10-30 - Startup: original screen kept, only the jank removed
+- The original boot splash design stays exactly as it was (owner rejected a redesign). Only timing changed.
+- Later opens no longer show a blank glow for 700 ms (`sbs-blank` dropped): the original screen is visible from the
+  first frame and held at least 700 ms (`MIN`), first open keeps its 3 s sequence. `smd_splash_fast="0"` still reverts.
+- Face ID at launch resigned the scene and the iOS privacy blur replaced the splash with a grey sheet. JS now calls
+  `SmdDevice.setBootSplash({up})`; `SceneDelegate.sceneWillResignActive` skips the cover while it is up (20 s native
+  expiry, cleared in `reallyFinish`). Android method is a no-op. Needs a native rebuild.
+- Splash `ready()` also waits for the Material Symbols font (preloaded) so icons never pop in as text.
+
+## 2026-10-30 - Phone UI sweep: antibiotic header, sideways pan, icon font, spacer circle
+- Antibiotic engine (`abx-wizard.css`): the glass appearances painted `.abxw-head` as a boxed panel with zero side padding,
+  so the logo and Reset sat flush on its square edges. It is now a full-width top bar (bleeds over the 16px gutter, keeps
+  contents on the 16px margin). The text-size `zoom` on `.abxw-wrap` left a phantom scroll width (390 -> 411px), so the
+  screen dragged sideways and the step rail slid under the edges; `.abxw-scroll` is `overflow-x: hidden`.
+- `protocol-maker.css` named only 'Material Symbols Outlined' (not shipped), so My protocols showed "close", "add",
+  "science" as serif words. Rounded is first now, header icons 24px, header buttons 44px.
+- Shared Clinic header: the title-centering spacer reused the bordered `.sc-ic` class and drew an empty circle; hidden.
+- Sweep method: open every `window.*.open()` module at 390x844 (liquid appearance) and flag vertical scrollers with
+  horizontal overflow. ABG's spectrum grid is the only hit and scrolls sideways on purpose.
+
+## 2026-10-30 - Startup: logo intro + welcome-back screen on every signed-in open, 2.5s
+- Owner: "I need start up to have both logo intro plus user intro", "total 2.5sec, 1.5sec intro, 1sec user intro".
+- The 2026-10-03 fast later-open pace lifted the splash at 0.7s, before screen 2 (BEAT) ever showed, so signed-in users
+  only saw the logo. The personalised splash script now clears `__smdBootFast` / `sbs-fast` and sets `__smdBootPersonal`.
+- `BEAT` 1560 -> 1500 (screen 1 for 1.5s), hide-loop `MIN` 2500 for personal opens (screen 2 for 1s), counted from when
+  the frame is seen. Guests and signed-out returning opens keep the fast path; first open keeps 3s.
+
+## 2026-10-30 - ONCQIS: single home tile, polish pass, lavender field
+- Home grid shows one oncology tool, ONCQIS ("Single tool please"). OncoTree and Cancer Staging tiles appear only when
+  `smd_onco_home` is off (`oncqisOn()` in home.js). OncoTree opened from ONCQIS now stacks over it (backgrounded, not
+  closed), so closing OncoTree returns to ONCQIS.
+- Landing: removed the quick-action row that duplicated five list tools (and ignored their flags); the gradient hero card
+  with eyebrow and watermark is a plain title + safety line; the 2-column clamped tiles are grouped inset rows with full
+  descriptions. "Prognostic scores" + "Formulas" (same calc-cat target) merged; "Drug mechanisms" gained a list entry.
+- Removed the "Apple / React Bits" CSS layer (SF Pro override, cursor spotlight, hover border beam, fake sheet grabber)
+  and its pointermove JS. Section labels sentence case.
+- Staging list: no per-row blue-violet CLINICAL pills (only the Gap state keeps a badge), shared search field, grouped rows,
+  license bar is an overlay footer flush to the bottom edge (it floated 52px up inside the scroll body).
+- Lavender (all-cancers ribbon colour) gaussian field behind every .oh-overlay: radial gradients on one ::before layer,
+  38s transform drift, still under reduced motion. Cards stay solid.
+- React/Tailwind component libraries (shadcn, Magic UI, etc.) were requested; not adopted: the app is a buildless ES5
+  bundle with no React or Tailwind build. Their patterns (inset grouped list, tokens) are applied in plain CSS instead.
+- Follow-up same day: plum (#6f2c6b light / #d9a8d6 dark) replaces teal on every onco surface by re-pointing --teal,
+  --ot-accent, --ot-primary and --ps-primary inside .oh-overlay / .ot-overlay / .ps-overlay (onco-home.css), plus the
+  hard-coded greens in oncotree.css and protocol-sheet.css. Severity colours (--sev-*, CTCAE/irAE grade badges) unchanged.
+  OncoTree disease icons share one plum chip (no rainbow). Tactile layer: raised surfaces sink 1px on press; version /
+  category / filter choices are segmented controls; OncoTree header keys 44px; its spotlight/beam pseudo-layers hidden;
+  the NCCN capsule badge and duplicate Calvert pill above the OncoTree title became a plain source line.
+- Collapsing onco header (owner: "mix of both", CliniX large title + PrepNucleus bar): .oh-top floats over .oh-body,
+  transparent with round 44px frosted keys at rest; onco-home.js toggles .oh-overlay.oh-scrolled past 28px and the
+  frosted bar + compact title (mark, name, subtitle) fade in. Large titles (.oh-ltitle / ONCQIS brand hero) live in the
+  page. Back/close keys are icons; their words stay as .oh-sr text. ONCQIS bar has a search key that focuses the field.
+- ONCQIS logo: vector redraw of the owner's mark (hexagonal immune lattice, six antibodies with heavy + light chains,
+  targeted red core) in assets/oncqis-mark.svg + oncqis-mark-dark.svg (lighter lattice for dark). Header shows the mark
+  with a live-text "ONCQIS" wordmark in the logo's teal gradient and its tagline (CliniX-style). assets/oncqis-logo.png is
+  the owner's lockup, background removed and upscaled (palette PNG, 97 KB); oncqis-mark.png a 1024px raster.
+  build-www.sh copies assets/oncqis-*. The logo keeps its own teal/red: the plum rule covers UI accents, not the brand mark.
+- 2026-10-31 OncoTree header + pathway screens brought to the ONCQIS standard. Picker bar is transparent and untitled at
+  rest (the page has the large "Oncology Navigator" title) and frosts with the compact title once #otBody scrolls past
+  28px (`.ot-collapse` / `.ot-scrolled`). In a cancer, the cancer name is the title and tapping it changes cancer (the
+  all-caps "CHANGE CANCER" eyebrow is gone); header keys are round 44px, Staging + Calvert only. View switcher is one
+  three-segment control (Navigator / Steps / Overview) with Summary and Restart as round keys; the duplicate Staging
+  segment was dropped (it is in the header). Answered steps are a grouped list (label over value, chevron) instead of
+  wrapping pills. Node category colours moved to a plum/lavender family (no orange/yellow); category label is sentence
+  case. Selection screen: plum check, primary action full width over two secondary ones.
+  test/run-oncotree-ui.mjs walk updated to the breast navigator v3.2 graph (the old stage/setting/HER2 questions no
+  longer exist, which was the source of its 8 long-standing failures).
+  Same pass: protocol sheet header keys round, sentence-case kicker, letterhead wraps the "Customize Hospital & Logo"
+  button under the name and the date never breaks (screen only; print layout unchanged). Staging provenance no longer
+  shows the orphaned "Requires before unchecked use." fragment left after the R1 strip. Stale onco UI checks updated to
+  current content: every staging site is seeded (no gap-only sites; anus now staged, its 7th-edition toggle is the gap
+  check), CTCAE v4.03 is seeded, irAE intro is "4 Pillars", and the ONCQIS Recent list no longer exists (#1784).
+- 2026-10-31 opd-emr protoBox(): starts the KB / oncology protocol loads only when rendering the live screen state
+  (`ps === st`, same guard as protocolTab). Rendering any other state object with the box open used to kick off
+  fetches that later repainted the live screen (it surfaced as onco-ui.test.mjs leaking async work). The two
+  long-red unit checks are fixed: the assessTab test opens the box (regimens live there since the protocol-box
+  redesign) and opd-profile-sheet accepts later queue.css bumps (q13 -> q14) that keep the profilescroll marker.
+- 2026-10-31 No coloured side or top stripes on any onco card (owner: "remove this vibe coded line"). Removed at the
+  source rules in oncotree.css, onco-home.css and protocol-sheet.css: map sheet, regimen cards, navigator step cards
+  (were blue/green top bars), completed/outcome cards, cycle-day cards, CTCAE grade rows, RECIST result, evidence
+  layers/divergence, protocol-sheet toxicity note. Clinical state now reads from a tinted grade chip (CTCAE), heading
+  colour + tinted surface (RECIST, evidence). ONCQIS wordmark is solid logo teal (#0e5466 / #8fd3dc), not gradient
+  text; the OncoTree header title lost its gradient too. Impeccable detector is clean on all three files except the
+  printed sheet's Inter font.
+- 2026-10-31 OncoTree Overview map: opens on "Your path" (walked steps in one readable column, the options open from
+  the current step under it, a link to the rest) instead of fitting all 53 nodes at 16% zoom. "Full map" shows the
+  whole graph at a readable 72% zoom centred on the current step; zoom/fit stay there. Contents panel starts closed;
+  a tapped node opens a scrolling bottom sheet with nothing laid over its title.
+
+## 2026-10-31 - ReWise replaces the subject timetable
+- Owner compared the PrepNucleus timetable with a ChatGPT plan (46 days, NEET-SS Medical Oncology) and asked for the flaws
+  fixed, a name (ReWise), and revision integrated with reminders of what to read and practise.
+- Plan by topic (tree modules), weakest first from the student's own answers and ticks; weekly grand test plus a review
+  day; revision by sections, then mixed; a light last 2 days; six daily blocks sized to hours a day.
+- Today's plan, the widget snapshot, smart nudges and the daily reminder all take the day's line from ReWise. No
+  invented numbers: reasons are the student's own accuracy and counts.
+- v1 timetables keep working until the student opens ReWise and saves. Flag unchanged (`smd_prep_tt`).
+
+## OTA builds: keep only the last 10 published in R2 (owner, 2026-11-03)
+R2 held 1,579 OTA manifests and 124 GB of build files (591 published versions). The owner ruled that only the
+last 10 published builds stay available; older ones are deleted automatically. `scripts/ota-prune.mjs` keeps the
+manifests of the 10 newest versions in `ota/history.json` plus the live channel and the staged candidate, rewrites
+`ota/known-hashes.json` to the kept set FIRST (staging skips known hashes, so a stale entry would ship a broken
+build), then deletes unreferenced `ota/files/*` and old `ota/manifests/*`, and fails if the live build is missing a
+file. `.github/workflows/ota-prune.yml` runs it after every successful "OTA — publish live", in the `ota-stage`
+concurrency group. Consequence: rollback is possible only to the last 10 published versions.
+
+## Lesson narration: one on-device neural voice, Phonon 31M (owner, 2026-11-04)
+The system voice sounded artificial, so Learn got an on-device neural voice that downloads on the first tap of Play. Two
+were built and merged side by side to compare (#1966): Kokoro-82M (92 MB, needs a phonemizer; espeak-ng is GPL, so a CMU
+dictionary plus spelling rules was written instead) and Gradium's Phonon 31M (64.5 MB, Apache-2.0, reads text directly,
+runtime vendored as `vendor/phonon-tts`). The owner ruled: keep Phonon, one voice only, remove the rest. Kokoro, its
+lexicon, the voice-switch pill and the engine facade are gone; the system voice stays as the fallback (also used when a
+one-time speed timing says the phone renders slower than 1.3 times real time, and when the voice is unsupported or the
+download fails). Open: the real Phonon runtime has not been run by us, so its speed and behaviour in the iOS and Android
+WebViews are unverified. If it proves too slow or fails in the app, the options were KittenTTS nano (24 MB) or native MLX
+on iOS. Reversible: `window.SMD_PREP_VOICE = false`, or drop `prep-voice.js` from the loader list.
+
+## SURGX across every surgical specialty (owner "make it 10/10", 2026-11-04)
+The 2026-11-04 audit scored SURGX 5.5/10: excellent note safety and engineering, but only general and emergency surgery.
+Content now covers ENT, urology, neurosurgery, orthopaedics, plastics, vascular, cardiothoracic, paediatric surgery,
+O&G surgery, eye emergencies, surgical oncology, breast, endocrine, GI/HPB and peri-operative care. Each specialty gets a
+shared step pack, so the 60% step-reuse rule still holds. Every entry carries a `specialty` that the manifest declares.
+The Protocols, Procedures and Cases lists have search and a specialty chip row. The operative note records the WHO
+Surgical Safety Checklist as taps, never AI-filled, and "Not done" is a valid answer: sign in identity, time out and
+sign out are required to finalise. Post-op and discharge notes record a Clavien-Dindo grade. Every procedure has an
+operative note template.
+All new content is `ai_drafted`. A real 10/10 still needs a named consultant reviewer per specialty to flip
+`review.status`: that is the owner's step, not code. Reversible: content is data (revert the manifest entries); the
+WHO section and Clavien field are in `surgx-note-schema.js`; recovery point is the parent of the merge commit.
+
+## Home tools grouped by task, not job title (owner, 2026-11-07)
+Owner sketched tabs by role (Students corner, Resident tools, Physician, Oncologist tools). Chose task tabs instead:
+roles overlap (an oncology resident is two roles), specialties do not scale as tabs (about 20 kits), and a consultant
+would scroll past "Students" every day. Home now shows `[For you] [Learn] [Bedside] [Practice] [<branch> v]`.
+For you is the old grid unchanged; the task tabs list every tool of that kind, pinned or not; the last tab is one
+specialty named after the kit, switchable from a picker. Plus: plain-language subtitles (titles kept), Narke renamed
+**Anaesthetica** (British spelling, owner), problem search ("sodium 122" -> Electrolytes), a weekly "Try something
+new" card and New chips on never-opened tools. Not yet built: tools suggesting the next tool in context, and a
+"Try with a sample patient" button per tool. Flag `smd_home_tabs` (default on; "0" or `?hometabs=0` restores the grid).
+
+## OPD Queue revamp: refine the look, patient is the record key (owner "implement the plan", 2026-11-09)
+The 2026-11-09 rating scored the personal-clinic queue 6 / 6.5 / 6.5 (doctor, AI, engineering). Plan:
+`design-plans/opd-queue-10-of-10.md`. The owner said "implement the plan" without answering its three open
+decisions, so the plan's recommendations were taken: REFINE the existing "Clinical Precision" look (no new
+visual world, so the doctor queue still matches the staff console); clinic set-up moves INTO the app;
+duplicate records made before the fix are NOT auto-merged (a wrong merge puts one patient's notes under
+another's name). The on-device record is keyed by the server's MR number, not the ticket. The new screen
+ships behind `smd_opd_q2`, default off, with a switch in Settings because the app has no flag screen.
+The plan's ui-ux-pro-max style suggestion for healthcare (Neumorphism / Claymorphism) was rejected: low
+contrast surfaces fight a dense clinical list. Recovery point: commit `6649970a`, the parent of the change (the tag `opd-queue-pre-revamp` could not be pushed from the cloud session).
+Reversible: `smd_opd_q2=0` (the default) and `smd_opd_patient_key=0`.
+
+## OPD Queue new screen: Manrope, one emerald, flat grouped surfaces (owner, 2026-11-10)
+The owner reviewed two builds of the new queue screen (`smd_opd_q2`) and called both "vibe coded", then asked
+for a new font, new colours and a premium feel using the Appllama skills. This supersedes the 2026-11-09
+"refine the existing Clinical Precision look" choice FOR THE NEW SCREEN ONLY: the earlier screen and the staff
+console keep theirs. Chosen: Manrope (already bundled, so no install-size cost and no new file for the bundle
+to miss) over staying on Inter or adding a new download; one accent, emerald `#0a7556`, over the teal
+`#0e6e63`; borderless white surfaces on a grey ground over outlined cards. Rejected: the reference images'
+gradient header, stat tiles and tabs (features and data the screen does not have).
+Not verified on a phone. Reversible: `smd_opd_q2=0` (the default).
+Update, same day: the owner asked for an Apple-like font and said the rest is fine. The new screen now uses the
+system face (`-apple-system`, San Francisco on iPhone) with Inter as the Android fallback, in place of Manrope.
+
+## ICD Search and Scheme Search take the queue's look, default ON with a kill switch (owner, 2026-11-10)
+- Owner: "apply all the same skills on ICD and Scheme Search modules too, premium, more user friendly".
+- One shared layer (`ref-ui.js` + `ref-ui.css`, class `.r2`) instead of restyling `icd.css` / `govschemes.css` in
+  place, so the earlier screens survive byte-for-byte behind `smd_ref_ui2=0` (`?refui=0`). Default ON, unlike the
+  queue's `smd_opd_q2`: these are read-only look-up screens with no clinical write path, and the owner asked for
+  the result, not a switch. Recovery point: the commit before this change on `main`.
+- Palette and type are copied from `.q2app` in `queue.css`, not imported, because that block is scoped to
+  `#smdQueue`. If a third screen wants it, lift the tokens to one file.
+- Codes stay monospace (O/0, I/1), everything else is the system face. No gradients, one shadow (selected segment).
+
+## Clinical Calculators: polish the existing screen, no redesign (owner, 2026-11-11)
+The owner first asked for a full redesign (flat white list, All / Favorites / Recent / Popular tabs). A build of
+it was shown and rejected as "vibe coded": "just polish this rather than changing whole UI". The redesign was
+discarded, never committed. Kept: the glass look, the header, the cards. Repaired in `calculators.js`
+(`polishCSS()`): the selected category chip was white text on white glass; the chips' 30px glass shadow was
+clipped by the rail into a grey band; search and the category rail now sit in a strip (`.mc-pin`) outside the
+scrolling list, as the owner drew; the star (now a 44px target) and a real chevron are centred on the row;
+card shadow lightened and the doubled gap between cards removed. Do not re-propose the tabbed redesign.
+Guard: `test/run-calc-polish-ui.mjs`. Not verified on a phone.
+
+## No side-accent stripes anywhere in the app (owner, 2026-11-11)
+- Owner, on the Knowledge Library red-flags callout: "Remove this red line ... I dont want see this type of bar which
+  indicate ai slop anywhere in the app. Every module every piece of app ui remove this". Supersedes the 2026-10-29 ICU
+  and 2026-10-31 onco stripe bans by making them app-wide, and reverses the earlier "red left rule (owner target photo)"
+  on `.dx-reader-alert` in `knowledge-library.css`.
+- Removed: every coloured `border-left` of 2px or more, every `border-left-width` / `border-left-color` accent,
+  inset left box-shadow stripes (`inset 3px 0 0`), the `.kblib-row:before` bar (`reasoning.js`) and the 1px teal
+  rule on the splash AMR figures. Severity stays carried by tint, text and badges. 151 declarations, 48 files.
+- Kept on purpose: chevrons, ticks and triangles drawn with borders (rotated or zero-size boxes); the reply-quote
+  marker in outgoing email HTML (`mail.js`, mail-client convention); thin connector lines between stepper dots
+  (ClinIx rail, Narke, OPD timeline, SurgX band); the ECG marker line; compiled Kardia lab bundles.
+- Guard: `test/no-side-stripes.test.mjs` scans every shipping CSS/JS/HTML file. Do not reintroduce a side bar to
+  mark severity, selection or a callout.
+
+## 2026-11-11 - Highlight and bold while reading (Learn + KB)
+
+**Decision.** One shared highlighter (`text-highlight.js`, flag `smd_hl` default ON) that any reading surface opts into
+with `data-hl-key`; first users are the PrepNucleus Learn reader and the KB disease reader. Owner asked for the
+notes-app style palette from a screen recording, plus bold. Palette under the selection (the native Copy menu sits
+above), 7 colours + Bold + Remove, tap a highlight to edit, list of the page's highlights.
+**Why.** One module instead of two per-screen copies; text-quote anchoring survives the readers' re-renders.
+**Trade-off.** Device-local only (not synced); a highlight whose words change in a content update is not drawn.
+**Status.** Built and tested headless; not tried on a phone. Needs build-www + native rebuild. See [[Text Highlights]].
+
+## 2026-11-11 · Watermark by module; Home fixed size
+**Decision.** PrepNucleus marks only inside PrepNucleus and the Image Library (centre mark + corner lockup); elsewhere a
+small StewardMD corner logo. Press and hold fades marks. Home and its Pro banner ignore the Display font size and density.
+**Why.** Owner: tiled marks covered labels; Home looked wrong at larger sizes.
+**Trade-off.** A user who needs 200% text gets it on every screen except Home. Pure CSS context switch, so an image
+rendered outside `#smdPrep` / `.igl-overlay` always gets the StewardMD look.
+**Status.** Headless tested; needs build-www + native rebuild. See [[Image Library]], [[Settings]].
+
+## Key terms are black bold only, in the KB and every lesson (owner, 2026-11-11)
+- Owner, on the KB reader photo (purple terms in lavender pills): "Make this black bold only no need this color. And
+  similar important points and words concepts bolding in cliniX, other learning lessons too". Replaces the 2026-11-02
+  purple/red rule for `md-*` terms and the lavender pill in `knowledge-library.css`.
+- KB reader, Protocols, management page: every `md-*` term is `font-weight:700; color:inherit` (reasoning.js
+  evInjectCSS, knowledge-library.css, kb-protocols.css). Red for `md-abs`/`md-emerg` is gone too.
+- New `smd-hy.js` (`window.SMD_HY.html/mark`): escaped text with numbers+units, signal phrases, never/do not,
+  eponymous signs, bedside findings and core diagnoses/organisms wrapped in `<b class="smd-hy">` (ink, no colour).
+  Wired into CliniX teaching turns (`clinix-screens.js teachTurn`), specialty-engine lessons (`specialty-learn.js
+  rich()`: Tokós, Narkē, Kardia ...) and KardiQ lessons (`kardiox-screens.js` overview, lists, pearl, pitfall).
+  Glossary terms (`.ln-term`) in the specialty engine are black bold with a neutral dotted underline. PrepNucleus
+  lesson bolds lost their coloured underline. Guard: `test/smd-hy.test.mjs`.
+- Not done here: Ophthalmós (`ophthalmos-learn.*`) is synced byte-identical from `drmanojkurmana/ophthalmos`
+  (`test/ophthalmos-module.test.mjs`); the same change must be made in that repo and synced.
+
+## 2026-11-11 Home polish: KU chip restored, quick row contrast, header fit
+- ku.js listens to Firebase auth directly (Firebase loads lazily and can restore a session without SMD_ACCOUNT emitting), so the header Knowledge Units chip shows for signed-in doctors.
+- The KU chip sits right-aligned before Search. Phones: slimmer mark and compact chip so the header fits 320-430 px with a 5-digit KU count; below 381 px the header Pro chip yields while KU shows (the banner says Pro).
+- Frosted/Liquid: the quick-action card over the hero stays 84-90% opaque. First-row icons carry the brand teal; the second row stays neutral.
+
+## 2026-11-11 Celebrations get confetti (reverses 2026-10-03 "no confetti")
+- Owner: every achievement or award gets an on-screen confetti celebration. smd-celebrate.js fires one canvas burst (pointer-events:none, brand colours, ~2.4 s) with every card, so all callers (KU level/badge/reward/quest/streak, PG logbook, CliniX) get it. Off under reduced motion or a hidden page; kill switch localStorage smd_confetti = "0" (smd_celebrate = "0" still turns off the whole celebration).
+- engagement.js keeps the last progress snapshot per account in localStorage (smd_eng_snap:<uid>), so awards granted while the app was closed celebrate on the next open; the first snapshot on a device is a silent baseline. Streak milestones 3/7/14/30/50/100/200/365 now celebrate. Keys are uid-prefixed.
+
+## 2026-11-11 "You are the boss" clip + gender on the profile
+- Two Gemini (Veo) clips from the owner, cut and re-encoded to 720x1280 H.264 (assets/celebrate/boss-male.mp4 1.2 MB, boss-female.mp4 1.7 MB, plus start/end webp stills; the ring-and-check clip that came joined to the female one was cut off and not shipped). boss-cele.js plays the clip full screen, draws "You are the boss" + subject + score over it at the hero pose with confetti and SMD_HAPTICS.celebrate, Skip / Continue; reduced motion shows the end still; a video error falls back to SMD_CELEBRATE's card; kill switch smd_boss_video = "0".
+- Plays on a PrepNucleus boss win (prep-play.js bossDone) and on 100% in any finished set of 5+ questions (prep.js perfectCele).
+- Gender: Male / Female on the profile form (profile-setup.js, Male preselected, never blocks Save) and as a Profile row (home.js); saved to users/<uid>/profile/self.gender (server save-profile accepts only "male"|"female"); mirrored to localStorage smd_gender (window.SMD_GENDER). Used only to pick the clip.
+
+## 2026-11-11 PrepNucleus Spotify player OFF by default (reverses 2026-10-31 "on for everyone")
+- Owner: the mini player appeared over the onboarding subject list. Now smd_prep_sound_spotify must be "1": the loader leaves the Spotify files out otherwise, and prep-sound-spotify.js stays inert. Turned on/off in PrepNucleus Settings > Sound (Beta) > Spotify player; On loads the files at once (PREP_LOADER.loadSpotify), Off pauses and hides the dock immediately. The dock never shows over the setup steps (.pl-ob).
+
+## 2026-11-12 Pre-store review: account deletion is server-side; privacy strings and manifest made accurate
+- Account deletion (Apple 5.1.1(v)): home.js doDeleteAccount now calls POST /api/account/delete (functions/api/account/delete.js) with the Firebase ID token and `{confirm:"DELETE"}`. The server runs purgeUserData, drops the lifecycle record (releases the phone index), then deleteUser. The web SDK's user.delete() needed a recent login and its popup re-auth cannot open in the native WebView, so on the phone the account survived while the app said it was deleted. The client path stays as the fallback, and its message now says the account was not fully removed. Tests: test/account-delete.test.mjs, test/run-account-delete-ui.mjs.
+- Not done (owner): Sign in with Apple token revocation on deletion (Apple REST revoke needs the .p8 key / client secret on the server).
+- Info.plist mic + speech strings no longer claim audio stays on the device: voice.js falls back to /api/ai/transcribe, and SFSpeechRecognizer uses Apple servers when no on-device model exists. PrivacyInfo.xcprivacy now lists every data type the code sends (name, phone, user/device id, health, photos, audio, support, user content, purchases, crash, interaction); match these in App Store Connect privacy labels.
+- prep.js OVERLAYS had 8 subjects listed twice; the second `"medicine": ["maiknuc1"]` replaced the first list, so medicine, anatomy, pathology, pharmacology, paediatrics, biochemistry, microbiology and physiology lost their earlier overlay sets while overlay-counts.json still counted them. Merged (test/prep-overlays-unique.test.mjs) and the cross-listed index rows rebuilt with tools/prep-crosslist-index.mjs.
+
+## 2026-11-12 App bundle slimmed at build time (no content or quality change)
+- Measured: www/ was 571 MB on disk, 266 MB compressed (the App Store download is compressed). Now 517 MB / 251 MB.
+- scripts/slim-figures.mjs: prep/figures/<name>-light.html was the dark page with one attribute changed (338 twins, 43 MB). The bundle ships the dark page only, with a one-line script that turns it light when its frame is named "smdfig-light"; fig-viewer.js names the frame and opens the dark page when window.SMD_FIG_ONEFILE=1 (set in www/index.html by the build). The repo keeps both builds, so the figure tooling and repo-served tests are unchanged. A light twin that differs in any other way fails the build. Kill switch: SMD_KEEP_FIG_TWINS=1.
+- scripts/minify-json.mjs: every bundled .json minified (11.4 MB, ~5,800 files), only when the parse result is identical. Kill switch: SMD_KEEP_JSON_PRETTY=1.
+- Removed kardia/probelab/assets/anatomy.bin.mesh.gz____v_01d19093a293713f080f, an unreferenced mirror artefact (the app requests anatomy.bin.mesh.gz?__v=...).
+- Not done (owner decision): getting under Apple's 200 MB cellular limit needs heavy learning media (CliniX media 51 MB, Echo Probe Lab 33 MB, PrepNucleus figures/lessons, Tokos) to download on first open and cache, the pattern kardiox-learn / atlas / prep bank already use.
+
+## 2026-11-12 CliniX practical pictures that showed the wrong thing were removed
+- 70 practical items (and 91 PrepNucleus lesson steps, 5 Image Library entries reusing the same files) showed a picture of something else. The files are deleted; each item keeps its `image.brief`, so it shows the placeholder and drops out of the picture spotter quiz until a correct, licensed picture is sourced. Pictures legitimately shared by the same instrument in two decks are kept and allow-listed in test/clinix-practical-images.test.mjs. Details in [[CliniX]] Gotchas.
+
+## 2026-11-12 Lessons and CliniX photos from R2 on first view, signed-in only
+- Owner chose "signed in only" (not phone or registration verification). Each lesson and picture is fetched when viewed, not in bulk, and kept on the phone, so a second view is instant, offline and free. Cost at the time: 10 M requests and 10 M R2 reads a month included, then $0.30 and $0.36 per million; egress free.
+- Rollout is staged and reversible: upload, `--check`, build with `SMD_REMOTE_MEDIA=1`, release, then `PREP_LESSONS_GATED=1` once app builds that fetch lessons without proof are gone. Details in [[PrepNucleus]] Lessons and [[Infra]].
+- Found while testing: the native boot script in index.html deleted EVERY Cache Storage cache on every launch, and sw.js deleted every non-current cache on activate. That wiped Atlas offline modules, on-device model files and the lesson voice model each time. Both now delete only `stewardmd-*` (the service worker's own versions).
+
+## 2026-11-12 Connect Agent safety guards (smd_connect_guards, default ON)
+- Owner asked to adopt what goodnight000/api-anything (MIT) does better: "never someone else's data", proof
+  with two examples, empty vs drift, no live credential in a stored request, per-site pacing, readable heals.
+  Ideas ported, no code or dependency taken (its runtime is Node + desktop Chrome; ours is the phone WebView,
+  and its shared catalog is incompatible with PHI).
+- Default ON because every check fails closed ("not read", with the reason) rather than showing a chart that
+  may be another patient's. Kill switch `smd_connect_guards = "0"`. Recovery tag `connect-guards-pre-2026-11-12`.
+- Not re-litigated: the ward list still goes to self-repair when a proven call returns nothing (2026-09-16),
+  because GHIS answers [] to a session that has not landed. Details in `vault/modules/Connect Agent.md`.
+
+## 2026-11-12 Specialty kits: compact screen behind `smd_kits_compact` (default on)
+- Owner: "make it 10 better". Layout only: one-row kit header, one-line save note, sticky tool title with the live result, kit bar flush with the bottom edge. No change to what a kit writes or when.
+- Kept behind a flag (`?kitsui=0`) with recovery tag `kits-ui-pre-compact` until the owner approves on the phone; then the old header branch in `kitBody` can be deleted.
+- Not changed: three entry points (Specialty tab, Tools button, Home tile) still exist; consolidating them is the owner's call (vault note says "kept for now").
+
+## 2026-11-12 RadioAnatome Immersive CT: built from our own scan, not copied from 2Doctor
+- **Ask:** owner pointed at 2Doctor's "Immersive radiology" page (2doctor.ai/#radiologia: a 3D view of one CT with the
+  axial slice drawn through it, plus a tappable axial CT) and asked to crawl it and integrate it, then to "use their already
+  made one".
+- **Decision:** none of 2Doctor's code or files are in the app. A Copyright License PDF was supplied, but it had no
+  effective date, no licensor address and a licensor title that is not a role ("Edwig"), and it was signed the same day.
+  It could not be verified, so it was not treated as clearance and is not in the repo. Their own sources file shows
+  their data is TotalSegmentator s1397 (CC BY 4.0) prepared by a third party. Their viewer is three.js plus their own
+  app shell, which cannot run in our ES5 bundle. RadioAnatome already shipped the same kind of material: TotalSegmentator
+  living CT s0108 with expert masks, the 3D living body meshed from it, and 72 registered slice planes. So only the
+  layout was new.
+- **Built:** "Immersive CT" inside the 3D layer (`atlas3d.js` `openImmersive`): the living body on top, its own
+  axial CT (`ct-live-torso-axial`, 48 slices) underneath. The 3D cut follows the slice, and the anatomy above the slice
+  draws as an adjustable see-through ghost (render pass 5). A tap on a CT pin or on the 3D body names the structure on
+  both sides. A structure not on the slice offers "Go to slice N". Also: cine, Soft tissue/Lung/Bone windows (the 3D
+  texture follows), Show all labels with no overlaps. Entry: a catalog card under "3D Anatomy" and an "Immersive"
+  button on the Living CT tools.
+- **Flag:** `smd_atlas_imm`, default ON like the 3D layer it lives in; `?immersive=0` / localStorage `0` hides it on
+  one device. Recovery point: commit `15a0af15` (main before this change).
+- **Bug fixed on the way:** 3D canvas taps ignored the Display zoom (`documentElement.style.zoom`), so picks landed off by
+  the zoom factor (about 10 px in the test). `bindInput pos()` now divides it out, as `atlas.js stagePt()` does.
+- **Not done:** Chest-only and Head-and-neck regions. The neck and thorax-neck CT modules have no 3D meshes yet
+  (`bp3d-map.json _pending_3d`), and new geometry has to be uploaded to R2 before a build names it (see [[RadioAnatome 3D]]).
+
+## 2026-11-12 RadioAnatome whole body, head to thigh: subject s1045, a third 3D source
+- **Ask:** owner, after Immersive CT shipped on the torso: "Build all parts, I need body top to bottom".
+- **Subject:** TotalSegmentator s1045 (CC BY 4.0, 'ct polytrauma', no_pathology, 62 y male, contrast), picked by MEASURED
+  coverage from the 18 no-pathology whole-body / polytrauma studies in meta.csv (masks fetched for six). Longest field
+  (97 cm, vertex to mid-thigh), arms down. NOT s1397, the PyVista "whole body male" sample 2Doctor uses: meta.csv flags it
+  "tumor, bones". No dataset subject covers the legs below mid-thigh with masks, so "bottom" is the thighs.
+- **Shape:** new module group `ct-live-body-*` (2D, Beta) + a third 3D source "Whole body" (part flag 2) added by
+  `body_merge.py` without touching the reference body or the radiologist-verified torso. Immersive CT now opens on it.
+- **HU check:** `tsd_combine.py --contrast` widens only enhancing parenchyma (to 300 HU) and the cardiac blood pool (to
+  450 HU), per subject; unenhanced bands unchanged, so no shipped module moved.
+- **Native fallback:** phones try R2, then the committed chunk on stewardmd.in, so a new body works before its R2 upload.
+
+## 2026-11-13 Pages file guard raised to 19,600 (owner)
+- The whole-body CT (`ct-live-body-*`, ~790 files) took the Pages output to 19,569 static files, over the 19,000 guard in
+  `test/pages-output.test.mjs` (Cloudflare's hard cap is 20,000). Offered: trim (hold back the coronal/sagittal stacks),
+  move the slice images to R2, or raise the guard. **Owner chose raising the guard to 19,600.**
+- Headroom is now ~30 files. The next sizeable asset set must go to R2 or into the `scripts/pages-build.sh` exclusion
+  list (`data/antibiogram/sources`, 108 build-input JSONs no runtime code fetches, is a ready candidate).
+
+## 2026-11-13 Settings is an iOS navigation stack
+- Owner sent a recording of iOS Settings: "this is how it should behave", with a screenshot of Profile and Settings showing through each other.
+- Cause of the overlap: syndromes-motion.js staggers `#hvSheet` children from opacity 0, so Profile's rows faded in over a fully visible Settings. A second bug: adding `sbr-pushed` was itself transitioned, so the page arrived diagonally from below.
+- Now (`sidebar-redesign.js`): a row pushes its page in from the right, opaque, in Settings' own background. Settings slides 30% left under a dim layer (`#sbrDim`). The nav bar has a round Back and a centred title; the page's own `.hv-sh-t` and Appearance's Done are hidden. Back, or a drag from the left 24 px (interactive, commits at 40% or a flick), reverses it. Experimental pushes the same way. One curve for all of it: 0.5s `cubic-bezier(.32,.72,0,1)`.
+- The edge drag is taken in the capture phase only while a pushed page shows, so swipe-back.js never acts on the same touch. Android's system back still reaches the round Back through swipe-back.js.
+- Test: `test/run-settings-push-ui.mjs` (dark and light).
+
+## 2026-11-13 Tab bar: no "last opened" line
+- Owner screenshot: a line sat above the Drugs icon while Home was highlighted ("when I click on drugs it comes there, when I click on maik it comes there").
+- tab-bar.js drew a 20px line under the last tab opened. The bar already marks Home with its pill, and the line was mispositioned on the floating bar. Removed; a line left from an older bundle is cleaned up on load. Re-tap to top now belongs to Home only (the other tabs are launchers). Kill switch `smd_tab_indicator=0` now turns off the Home re-tap.
+
+## 2026-11-13 KB rebuilt with the unbundled reference articles; Image Library links to lessons and articles
+- Owner: "Read the article" took them to a bare page (`acute_coronary_syndrome_long_case`, raw id as the title). Cause: `kb.enrichment*.js` was last built before ~590 reference articles arrived with PrepNucleus lesson batches; 403 of them have figures in the Image Library. Owner approved adding them ("yes please add if KB doesn't have it").
+- Rebuilt `kb/dist/kb.enrichment*.js` (`kb/tools/build-kb-enrichment.mjs`): 592 added, none removed or changed; 22.2 + 21.0 MB, under the 25 MiB Pages limit.
+- Known quality debt: about 200 of the added articles are AI-drafted in a compressed, sometimes garbled style (ACS Long Case, Asthma Long Case). They need a rewrite pass.
+- Side effects handled: kb-search ranks a reference article's name prefix at 780 and a diagnostic name ending with the query at 790 ("sinusitis" still opens Acute Sinusitis, "tumour" still finds tumour lysis syndrome). `tools/prep-links.mjs`: a phrase that is one article's own name beats another's alias, and compound-title overview articles contribute only their title (their aliases are subtopics).
+- MaiK name gate (`kb/ai/steward-ai.browser.js`): on an equal-length name hit, an article titled for the condition alone beats a compound overview ("Hodgkin's Lymphoma" over "Hodgkin Lymphoma: Reed-Sternberg Cells and Staging"). Benchmark `test/maik-kb-relevance.test.mjs`: 327 correct, 0 miss, 0 mis-route, 0 off-topic; three questions that used to get no notes (anion gap, Henderson-Hasselbalch, insulin dose) now get the new articles, and five cases accept the new sister article.
+- `kb/tools/kb-placement.mjs` (shared by `build-kb-v2.mjs` and the Image Library builder): an unbundled article's figures go on the shipped article on the same topic; with everything bundled it places nothing, and it stays as the guard for the next gap.
+- Image Library viewer: "Open the lesson" (the lesson whose title best matches the image, at that step; `PREP.open({ lesson })` -> `PREP_LESSONS.openAt`) for Pro, the paywall without Pro; "Read the article" opens the Knowledge Library article and scrolls to the figure. Test: `test/run-imglib-links-ui.mjs`.
+
+## 2026-11-13 PrepNucleus practise sheet: several chips per filter row
+- Owner: "allow to select multiple chips" (screenshot of Question type and New or repeat).
+- Question type, New or repeat and Difficulty are multi-select: All or Mix stands alone, specific chips combine as "any of".
+  Difficulty followed for consistency (same chip row, same expectation).
+- Several types share the count equally (the Mix rule over the chosen types); several repeat states or difficulties draw
+  from the union. Number of questions, mode and timer stay single choice.
+- Stored as a comma list in the existing `type` / `seen` / `d` fields, so earlier saved choices need no migration.
+
+## 2026-11-13 Today in Medical History: the Pro banner flips (flag `smd_today_history`, default on)
+- Owner supplied a 366-day dataset; first a chip beside the home date, then the owner chose a flip of the Pro banner: history 5 s, front 5 s, repeating while the banner is on screen. Chip removed.
+- Data split per month (`data/history/MM.json`) so the app reads ~20 KB, not 400 KB. Content ai_drafted, pending review.
+- Reversible: `smd_today_history=0`. Recovery point: commit 0d7a8d7d (the branch before this change; tag pushes are refused here).
+- Same day: India dataset merged (211 events, India tag; India's version wins on a duplicate). Banner pictures: holographic glow art on black, screen-blended; one hand-picked subject per day, made in Gemini from `data/history/gemini/`.
+- Same day: curated. Deaths and passings never shown; 110 more dropped by hand (data/history/curation.txt). 39 days now have no event and the banner does not flip on them.
+- Same day, owner: tragedies, outbreaks, hoaxes and routine notices restored. Deaths and obscure births stay out. 639 events on 336 days.
+- Same day: 22 observance days added (World Health Day, National Doctors' Day ...); each leads its day and owns its picture.
+
+## 2026-11-13 Lesson figures carry the watermark in-line
+Owner saw the PrepNucleus centre mark and corner lockup only after tapping a lesson image full screen. The lesson and
+PYQ figure markup never added the `image-watermark.js` overlay. It now does, on the picture's own box, same look as
+the viewer. Loader token prep144.
+
+## 2026-11-13 No system Copy / Look Up menu on reading text (iOS)
+Owner: selecting lesson text showed the iOS menu, which makes copying content easy; only the highlight palette should
+show. `SmdWebView` (MainViewController.swift) disables edit-menu actions unless the selection is editable. Native
+rebuild required. Android same day: `SmdWebView.java` empties the selection bar menu on read-only text (layout
+override `capacitor_bridge_layout_main.xml`).
+
+## 2026-11-14 One code and one foot per lesson
+Owner: a Pearl lesson showed two codes (Pearl ID PN-XXXX inside the card, lesson ID L-XXX-XXX-XXX under it) and the
+two rows did not line up. The Pearl ID was only the first four characters of the lesson ID. Now the lesson ID is the
+only code (the PN- Pearl ID and the "Pearl #" crumb number show only when there is no lesson ID), and every lesson
+has one foot under the card (prep-lessons.js footHtml): Report / Share / Bookmark on the card's width, the ID chip
+centred under them. Loader token prep148.
+
+## 2026-11-14 Runware as an AI provider (Vertex credits exhausted)
+Owner: Vertex credits are done; use the Runware key (USD 200+ credit). Decision: add Runware as a third provider in the
+shared `callGemini` transport, same Gemini models via AIR ids, off unless `RUNWARE_API_KEY` is set, first only with
+`AI_PROVIDER=runware`. Reversible by unsetting the env. Open: privacy policy/processor disclosure, Runware ZDR for Gemini,
+FundX/embeddings/PrepNucleus still Google-only. See [[AI Control Center]].
+- Extended same day (owner: "Runware has all models as google, why not"): image/audio go through Runware's native task API;
+  FundX, PrepNucleus and verify-doctor now include Runware. Embeddings and WardSynQ/Connect stay Google-only (see note).
+- Live-checked same day; owner: "use the cheapest model". Text and images on GPT-6 Luna ($0.10/$0.50 per 1M, about 3x
+  cheaper than Gemini 3.1 Flash Lite, answers checked); audio/PDF on Gemini 3.1 Flash Lite (Luna cannot hear audio).
+  Gemma 4 31B is slightly cheaper on output but weaker for clinical answers, so not chosen.
+
+## 2026-11-15 Study Studio: Phase A / Phase B, WebView-first ink
+- Owner asked to rewrite the "Study Studio Master Plan v1.0" into Phase A (most important) and Phase B (rest), and to start
+  Phase A. Plan: [[plans/PrepNucleus-StudyStudio]].
+- Flag `smd_study`, default OFF, needs `smd_prep`. Entry is a PrepNucleus row.
+- Ink is a canvas overlay with Pointer Events over pdf.js, not native. Native PencilKit / Android ink is built only if the
+  A3 latency gate fails on a real iPad + Pencil or S Pen device. Reason: pdf.js, OCR, jsPDF, share and Layer C already
+  live in the WebView; a native ink engine on two platforms is the most expensive item in the source plan.
+- Originals via `@capacitor/filesystem`, never modified; strokes per page in IndexedDB `study`, page-relative, saved per stroke.
+- The only new native code in Phase A is a document-camera plugin (VisionKit / ML Kit Document Scanner).
+- No new AI service: cards and MCQs through Layer C, "Explain" through `/api/ai` with a cloud notice.
+
+## 2026-11-15 Study Studio A5, A7, A8: scan wiring, study link, backup format
+- **Scan and photos (A5):** pages become one jsPDF PDF stored exactly like an import (original, sha256, thumbnail); the scanner's cache JPEGs are deleted; OCR runs in the background (3 pages, 30 ms pause, like the A6 indexer) through `SMD_NATIVE.ocr` into `setPageText`. Shortcut: OCR progress is not saved, an app kill leaves later pages without OCR text. The Scan button is inserted only after `DocScan.isAvailable()` says true.
+- **Study link (A7):** no new route and no second generator. `PREP_C.fromStudy` (prep-create.js) takes the chosen pages' text and joins the existing flow at its review step (sign-in, scrub, caps, job). A source ref gains `std` (the Study Studio document id) only for decks made this way; `PREP_C.srcLink` draws the "Open in Study Studio" button on cards (prep-cards.js) and answered questions (`provHtml` in prep.js). "Make cards" and "Make MCQs" start the same Layer C deck, which always makes questions and flashcards together; Layer C has no cards-only run. "Explain" goes through `/api/ai/prep-teach` (kind chat, base step), sends only the selected text (at most 1,500 characters) after a confirm tap, and says so when offline.
+- **Zip format (A8):** reuse `fflate.min.js` (already in the repo and loaded by index.html), streaming `Zip` + `ZipPassThrough` = STORE, no compression (`shortcut:` upgrade if backups get too large). No own zip writer, so no own CRC32.
+- **Backup layout:** `manifest.json` `{ format: "stewardmd-study-backup", v: 1, created, counts: { docs, folders, strokes, ptext, files }, files: [{ name, sha256, bytes }] }` (lists every other file), `folders.json`, `docs/<id>.json` `{ doc, strokes, undo, ptext, index }`, `files/<id>.pdf` (original bytes). Written file by file through Filesystem (CACHE) where native, then the share sheet.
+- **Restore:** read the whole file, check every sha256, size and count, and that each PDF record matches its file, BEFORE the first write; one failure aborts with no writes. A document is skipped when its id or sha256 is already present; nothing existing is overwritten or deleted. The document record is written last. Shortcut: the whole backup is read into memory.
+- **Print:** no separate Print button; the share sheet is the print path (the phone decides whether it offers Print).
+
+## 2026-11-17 PrepReels rebuilt on the real bank; videos through the CliniX shim
+Owner: "not working as intended, should work in all formats, random medical knowledge, videos show a configuration problem, UX 0/100".
+- **Root cause:** the feed ran on 8 hard-coded fixture cards (one YouTube id was a placeholder) filtered by exam and language, so it was often empty; the video iframed youtube-nocookie directly from capacitor://localhost, which YouTube rejects (Error 153).
+- **Content:** questions from 5 random modules across every subject of the learner's exam (same draw as the Play feed, `host.record` for FSRS); pearls from `kp`; lessons for the drawn modules (`PREP_LESSONS.index/open`); imglearn image cards with tap to reveal; the 37 cleared CliniX videos (`clinix/media/manifest.json`). Mix rule `PREP_MG_DATA.mixFeed`: after every n questions (cadence arm, default 3) one other card, alternating pearl and video/lesson/image.
+- **Video:** iframes `https://stewardmd.in/_site/yt?v=` (the CliniX shim, allow-listed); mounted only while the card is on screen, released on swipe/background; silent shim after 6 s falls back to Play on YouTube (Capacitor Browser). `smd_prep_medigram_youtube` now defaults ON (owner asked for videos; same cleared set CliniX already ships).
+- **UX:** one full-screen card per swipe (Play's `.vf` snap feed). Removed mission chips, language chips, Save/Skip/Report row, Prev/Next. Batch ends on a score card with Keep going / Finish. Hindi/Telugu dropped from the UI (no reviewed content exists).
+- **Gotcha:** never put "Loading…" text in a feed card: skeletons.js turns a lone "Loading…" block into the full-screen SMD_LOADER cover. `.pn-eb` is `display:none` in prep.css, so feed labels use `.pn-mg-tag`.
+
+## 2026-11-17 PrepReels videos autoplay in the app; both video sets merged
+Owner: "it should play in app directly, autoplay, not redirect to YouTube like CliniX".
+- `_site/yt.html` takes `autoplay=1` (PrepReels only; CliniX URLs unchanged): starts the official player at once; if sound autoplay is blocked (`onAutoplayBlocked`, or still unstarted/cued after 3 s) it mutes and plays, so YouTube's own unmute button shows instead of a paused frame. Both iframes carry `allow="autoplay"`.
+- The "Play on YouTube" hand-off card is removed; the poster sits under the player while it loads.
+- A parallel session's 184 verified official-channel videos (previously fixture candidates in prep-medigram.js) now live in `prep-medigram-videos.js` and are added to the shim allow-list; the feed mixes them with the CliniX exam videos. Adding a video = add it to that file AND the shim ALLOW list (a unit test enforces it).
+- Shim changes go live on push to main (Cloudflare Pages); the app JS needs the OTA.
+- **2026-11-17 iPad recording:** the video card showed only its poster and a tap opened the image zoom viewer; the player never mounted (IntersectionObserver with the reel box as root did not fire in the iPad WebView). Now: the playing card is measured with getBoundingClientRect after scrolling settles (150 ms), a tap on the poster plays it, and the poster is a CSS background so prep-viewer never grabs it.
+- **2026-11-17 video controls:** YouTube's in-frame controls hide on touch screens, so each video card has its own row: back 10 s, play/pause, forward 10 s, sound, full screen. The app posts `{ smdCmd }` to the shim (origin stewardmd.in only); the shim accepts commands only from `window.parent` and reports `{ smdYt, state, muted }`. Full screen is our own fixed layer (WKWebView leaves element full screen off): the reel box drops its leftover animation transform and `.pn-body` is lifted above the bar while it is open; Back leaves full screen first.
+- **2026-11-17 glass controls (owner):** the control row moved onto the video as translucent blurred glass that fades out 3 s after the last touch (stays while paused); a tap on the video brings it back. A transparent layer over the iframe takes taps so the app sees them, which means YouTube's own overlay (its logo, title link, settings) is no longer reachable. That is a YouTube embedded-player policy risk (controls/branding must stay usable) the owner accepted by asking for it; revisit before any wider release.
+- **2026-11-17 YouTube controls restored (owner chose "YouTube controls, connect ours"):** the tap layer over the iframe is gone, so a tap reaches YouTube's own controls, logo and title (embed policy satisfied again). Our glass bar sits above YouTube's bottom bar (56 px up), only its buttons take taps, and it comes up when the shim reports YouTube's player paused or playing (so a pause in YouTube's UI shows ours, and it stays while paused). Supersedes the "tap layer" risk above.
+- **2026-11-17 owner screenshots:** (1) our glass bar covered the video in full screen: it now sits under the video in the card and at the bottom of the screen in full screen, never on the video (YouTube's controls stay fully visible); a tap on the bar's area brings it back. (2) Lesson cards only said "Open lesson": the lesson now plays inline as a story (step text, small tables, progress segments, auto-advance by reading time; tap right/left/middle = next/back/pause; Listen reads each step with the device voice and advances on its end; stops at the end, never scrolls the reel). (3) More topics: each batch draws 10 modules, at most 2 questions each. Gotcha found on the way: the iPad layout zooms the page 1.15 (smd-refined), and dvh ignores zoom, so Play's `.vf` height ran the reel ~180 px below the screen; PrepReels now sizes the reel from the body (flex) and the full-screen video from the fixed layer.
+- **2026-11-17 Image Library in the reel (owner):** PrepReels shows Image Library pictures (`kb/dist/imglib`, the same 10k captioned bank: KB figures, lesson images, ECGs, Tokos, Ophthalmos, Narke, CliniX, Commons pathology) as cards: picture, kind and system, title, caption, and "Read the article" (`SMD_KB.open(ka)`) / "Open the lesson" (`PREP_LESSONS.open(lsj, lm, host, ls)`) when the entry has them; a tap opens the zoom viewer. NEET-PG/INI-CET/USMLE/MRCP/others: 3 random systems per batch (bounded download). NEET-SS: only the systems of the learner's specialty subjects (`PREP_MG_DATA.imgSystemsFor`, paediatric and surgical subspecialties also get paediatrics / surgery; unknown falls back to the medical systems). Pearls now take one slot in three (was one in two) so more images, videos and lessons show.
+
+## 2026-11-17 Phonon 31M is the app's standard voice (owner)
+Owner: "use Phonon 31M to listen here and everywhere in the app as standard TTS". New `smd-speak.js` (`window.SMD_SPEAK`, loaded by index.html): `unlock()` in the tap, `say(text, { rate })`, `stop()`, `speaking()`, `engine()`. It speaks with Phonon (`PREP_VOICE`, loading `prep-voice.js` itself outside PrepNucleus) when the model is ready; until then (first use starts a one-time background download, about 64 MB, or loads the saved copy) it speaks at once with the native TextToSpeech plugin, else speechSynthesis, and any sentence Phonon fails on falls back the same way. `prep-voice.js` now returns early if `PREP_VOICE` already exists (one model, one state). Now on it: PrepReels Listen, CliniX script reading, FundX voice cues. Lessons and Play already used Phonon directly. **Code Blue stays on its instant system voice on purpose**: a resuscitation cue must never wait for a model. Tests: `test/smd-speak.test.mjs`, PrepReels harness Listen checks, `test/run-prep-voice-ui.mjs`.
+- **2026-11-17 video cut off on iPad (owner screenshots):** the right ~13% of every PrepReels video was missing in the card and in full screen. Cause: the iPad layout zooms the page (html zoom 1.15, smd-refined); WebKit lays the player's page out at the zoomed width but draws it in the unzoomed box. Fix in `prep-medigram-media.js` `fit()`: the iframe undoes the zoom (`zoom: 1/z`) and is sized in px (box size times z), re-run on resize, orientation change and full-screen toggles. Harness checks the player box matches its frame with effective zoom 1 at 390 and 1366 widths. CliniX embeds the same shim under the same zoom and likely has the same crop on iPad (not changed here).
+- **2026-11-17 Like, Save, Share in PrepReels (owner):** every card has Like / Save / Share. Like is remembered (`s.mglk`); a liked question, lesson or Image Library picture with a module puts 2 unseen questions from that module right after it, and the topic (`s.mgtop`, last 20) leads the next batches' draw. Save: questions also go to PrepNucleus Bookmarks (`s.bm`, prep.js bmToggle format); every card goes to the Saved reel (`s.mgsv`, a reference), opened from "Saved from PrepReels" on home. Share: WhatsApp (wa.me), the phone's share sheet, or a StewardMD friend: new social routes `POST share {smdId, ref}`, `GET shares`, `POST shares/seen` (functions/api/prep/social), accepted friends only, 40 a day, 14-day inbox. **A share is a reference, never content** (`validShareRef`: question by subject/module/id, video id, Image Library system+src, lesson subject/module); the friend's app rebuilds the card from its own bank, so no user text crosses between users. Received cards lead the next reel, marked "Sent by <name>", then leave the inbox. Table `social_shares` (migration 0008, also created on first use; Leave Arena's batch creates it before deleting so it never fails). Rows only with a Firebase sign-in and the Arena join, as all social.
+
+## 2026-11-17 Compact PrepNucleus home; Swipe feed united into PrepReels (owner)
+Owner: home "overwhelming, more options more scrolling"; "Swipe feed and PrepReels are same, unite them"; plan approved ("Ok do it").
+- One feed: PrepReels. Play's Swipe feed row is gone while PrepReels is on; its act and deep link open PrepReels. The old feed
+  code stays as the fallback when PrepReels is off (reversible, no deletion).
+- Home keeps every feature but lists each once: rows already in the You and Tests tabs leave home while the tab bar is loaded.
+  Practise is an icon grid, Play a sideways strip, Subjects show 6 with Show all. Previous year papers stayed on home (one tile,
+  top NEET-PG feature) although the first plan moved it to Tests.
+- Rejected: deleting the old Swipe feed now (wait for the owner to confirm PrepReels on device); hiding Subjects entirely
+  (Tests > QBank has them, but subjects are the core browse on home).
+
+
+## Left-edge swipe: back everywhere, the menu on home only, and an off switch (owner, 2026-11-19)
+- Owner: the swipe brought the sidebar up behind PrepNucleus and locked its scrolling; it must open the sidebar on the home
+  screen only, go back one screen everywhere else, be switchable off in Preferences, and ignore accidental swipes.
+- `swipe-back.js`: `moduleOpen()` (PREP, ATLAS, OPHTHALMOS, TOKOS, NARKE, KARDIA, FUNDX, CLINIX, `html.pn-open`,
+  `body.maik-open`, `#smdPrep`) blocks the menu; the menu never opens within 900 ms of a back step (one swipe can't close
+  a module and open the menu); on home nothing is dragged under the finger (a stray back-style control's layer used to
+  slide the home screen itself, so the menu check then failed). Android back never exits from inside a module.
+- Accidental swipes: start within 30 px of the edge, not on a text box, slider or `[data-no-swipe]`; at least twice as
+  far across as down (a drag that becomes a scroll is dropped); a flick must travel 56 px (was 24); vertical drift at
+  release at most max(48 px, half the distance).
+- Off switch: Settings > Preferences "Swipe from the left edge" (`smd_swipe_back`, on by default). Off = no back-swipe and
+  no menu-swipe, also on the Settings pages; Back buttons and Android's system back keep working.
+- Guard: `test/run-swipe-guard-ui.mjs`. `test/run-swipe-back-ui.mjs` has 5 checks failing on main before this change
+  (it cannot open KardiQ, the later home checks follow from it).
+
+## 2026-11-21 - SURGX operates on the eye; ophthalmology is no longer emergencies-only
+- **Context**: on 2026-11-04 ophthalmology was scoped as on-call eye emergencies (protocols only); operations were left
+  to the Ophthalmós module, which is imaging and clinic teaching and has none. Owner asked for cataract, PRK and the rest,
+  and for the remaining gaps except oral and maxillofacial surgery.
+- **Decision**: 13 eye operations, 2 transplant (filed under urology, no new specialty), 2 cardiac and 3 plastics
+  procedures, a shared `eye` step pack; the specialty title becomes "Ophthalmology"; the coverage test now requires eye
+  procedures. Oral and maxillofacial surgery stays out by owner choice.
+- **Reversible**: content only (JSON, note templates, a test list); revert the commit to remove.
+
+## 2026-11-21 - MaiK offline book: oncology notes behind a switch (smd_maik_kb_onco)
+- **Owner**: "1,2 yes and upload" (add the cancer notes to the on-device book; check embeddings).
+- **Decision**: a second published book, `maik-lite-kb-onco1.jsonl` on `models.stewardmd.in/maik/`
+  (55,385 rows = the original 42,176 + 13,209 oncology study notes rewritten in original wording from
+  a cancer textbook; 44,952,641 bytes; sha256 9de2045d...). `kb/ai/maik-lite-kb-store.js` picks it only
+  when `smd_maik_kb_onco` is "1"; anything else is the original book, byte for byte. OFF by default.
+- **Why**: on 390 held-out cancer questions the key facts found in the top 3 passages rose from 26.6%
+  to 42.7% (keyword search). The 54-case general bench is unchanged (real router 85.4% either book).
+- **Embeddings measured, not shipped**: BGE-small hybrid added ~1 point on the general bench (85.4 ->
+  86.0) and ~5 on cancer (42.7 -> 49.8); BGE-base and MedEmbed-small did no better. Next step is only a
+  check that the app's llama.cpp build can run BGE-small embeddings on the phone.
+- **Copyright**: notes are rewritten facts, not copied text; the owner made the call.
+
+## 2026-11-21 - MaiK Lite: meaning search over the book only when the router misses (smd_maik_book_vec)
+- **Owner**: "Ok" to building the targeted hybrid and uploading its vectors.
+- **Decision**: `kb/ai/maik-book-vec.js` + one hook in `maik-local.js` retrieveGrounding. When the router
+  named NO disease, the keyword pool is fused (RRF, k=60) with the 30 nearest book rows by EmbeddingGemma 2
+  (the existing On-phone search pack). When the router named a disease, nothing changes.
+  Vectors: `maik-lite-kb-onco1.vec-q8.{i8,json}` on models.stewardmd.in (55,385 x 768 int8, 42.5 MB,
+  built with the phone's exact prefixes; tied to the onco1 book sha). Default OFF; needs flag "1" +
+  `smd_maik_kb_onco` book + search pack + native embed; any missing piece = keyword only.
+- **Why**: real maik-local + hosted vectors on the 54-case bench, router-miss path: 47.0% -> 54.8%
+  (fully covered 11 -> 14). Cancer questions 42.7% -> 50.6%. Router-matched path measured flat (85.4 ->
+  84.8), so it is excluded. BGE-small/base and MedEmbed were measured and lost to EmbeddingGemma 2.
+- **Device risk**: 42.5 MB extra download and ~42 MB of int8 in memory while MaiK Lite answers; not yet
+  measured on a phone.
+
+## 2026-11-22 - StewardMD Edge: Needle and FunctionGemma removed, rules only
+- **Owner**: "Remove Needle ... edge completely from app ... keep embedding gemma 2 only"; chose "Models only"
+  (keep the rule-based instant lookups and KB navigation).
+- **Decision**: delete the Needle plugin (npm, iOS SPM, Android gradle, MainActivity hook, preflight step,
+  device and native-host harnesses) and the FunctionGemma Edge pack; edge-router.js is rules only
+  (engineChoice() = "rules", no adapters, no warm-up); the Edge engine picker leaves Settings. Phones that had
+  FunctionGemma delete the 291 MB file once (maik-models.js purgeRetired, key smd_maik_retired_v1).
+- **Kept**: Layer 0 rules under `smd_edge`; EmbeddingGemma 2 search pack; scripts/edge dataset tooling (dev only).
+- **Side effect**: the "phone is hot" hint in MaiK read thermal state through Needle; it no longer shows.
+- **Native**: the Needle removal reaches phones only with the next store build; OTA carries the JS side.
+
+## 2026-11-23 - ResearchMD Phase 2 integration: two contract additions, chain-handle protocol list
+- **Context**: screens and API were built in parallel; the protocol screen calls GET /v1/projects/{id}/protocols
+  and the search screen posts multipart to /v1/projects/{id}/import-uploads. Neither was frozen in 2.0.
+- **Decision**: add the two small API routes instead of changing screens (documented in
+  `docs/research/contracts/phase-2/contract-additions.md` + schemas). import-uploads stores bytes in R2 at
+  `projects/{id}/imports/{sha256}.{ext}` (5 MiB, .ris/.bib/.bibtex/.csv, owner/editor/analyst) and returns
+  `{storageKey, sha256, bytes}` for POST /imports. The protocol list returns protocol objects whose `id` is the
+  chain handle (first version's id), because the screen groups versions by id and every /v1/protocols/{id} route
+  already resolves any chain id to the project; per-version identity is (id, version).
+- **GRADE wiring**: research-grade.js + research-screen-grade.js load with `?v=rmd2` before research.js; GRADE tab
+  after Run. Assessments stay device-local until the 4.3 API contract lands.
+- **Gate**: test/research-phase2-e2e.test.mjs drives the exact screen sequence in-process (SQLite D1 mock, R2 stub,
+  connector fetch mocked) and asserts GET /prisma equals counts derived independently from stored decision rows;
+  an outsider gets 404 on every route in the sequence.
+
+## 2026-11-24 ResearchMD: no BYOK, flag default ON
+- D-6: no BYOK. Research AI is paid with platform credits through MaiK Wallet only; no user API keys stored. Package 6.2 closed.
+- `smd_research` flips to DEFAULT ON at merge of PR #2730; `"0"` / `?research=0` is the per-device kill switch.
+- CARE and SPIRIT checklists: owner will supply the Case Report and clinical trial protocol checklist PDFs to use in place of the CC BY-NC-ND text.
+
+## 2026-11-26 - ResearchMD Phase 1 enrichment: retraction badges and OpenAlex signals
+- **Owner rules**: server side only; outbound requests carry bibliographic identifiers (DOI, PMID) or literature search terms, never case text; each feature has its own per-device flag, default OFF; every provider answer is cached; an unavailable provider hides the feature silently; a source credit is shown wherever data appears.
+- **Retractions (1.2)**: extended `_connectors/crossref.js` with `retractionForDoi` / `retractionsForDois`. Crossref's `filter=updates:{DOI}` plus `update-to` gives the notice DOI, type and date; only `retraction` and `expression_of_concern` are surfaced (corrections, errata and withdrawals are ignored). A retraction outranks an expression of concern. 24-hour Cache API cache keyed by DOI. Credit: "Retraction data: Crossref / Retraction Watch".
+- **OpenAlex (1.4)**: new `_connectors/openalex.js` reads `OPENALEX_API_KEY` from env and sends it as `api_key`. Batches DOIs with `doi:a|b|c` and PMIDs with `pmid:1|2` (max 50 per call; documented OR limit is 100), expands at most five related works, and caches each work for 7 days. Missing key, provider failure or timeout returns `{available:false}`. Credit: "Data: OpenAlex".
+- **Routes**: new `functions/api/research/_enrich.js` with `POST /v1/enrich/retraction` and `POST /v1/enrich/openalex`, hooked after Firebase auth in `[[path]].js`. `_gateway.js` and the search screen were not touched (another worker owns them). Every failure is a clean 200 unavailable, never an error banner.
+- **Flags**: `smd_research_retraction` and `smd_research_openalex` are localStorage keys read as exactly `"1"`; absent or any other value means OFF. No flag registry existed for ResearchMD, so the checks live in `research-screen-papercard.js` and `research-screen-studies.js`.
+- **UI**: a restrained badge (owner tokens, no glow) with date and notice DOI on the study row, study detail and paper card; OpenAlex cited-by, OA status/link and up to five related works on the paper card only. Both hidden when the server says unavailable or returns `none`.
+- **Tests**: `test/research-enrich.test.mjs`, 17 tests, mocked fetch only: retraction parsing (retracted/EoC/none), cache, unavailable; OpenAlex batch, PMID path, related expansion, missing key, cache; client flags off, on with data, unavailable. Existing connector, audit, journey and paper-card suites still pass.
+- **Not enabled**: `OPENALEX_API_KEY` is an owner step. `RESEARCH_CONTACT_EMAIL` is already required by the existing Crossref connector and is reused for retractions.
+
+## 2026-11-27 - Study Studio becomes NoteBook, on the PrepNucleus skin
+- **Owner**: rename Study Studio to NoteBook; its UI did not match PrepNucleus and much of it did not work.
+- **Name**: user-facing only (bottom-nav tab, library bar, backup file name and messages, "Open in NoteBook"). Code ids,
+  the `smd_study` flag, `st-*` actions, the IndexedDB `study` store and file names stay, so existing libraries,
+  backups and flags keep working. Restore still accepts older backups (the manifest format is unchanged).
+- **Skin**: the navy + gold "GoodNotes" reskin is gone. study.css uses `--pn-*` tokens only; the `--st-*` names are
+  aliases of them. The library is a normal PrepNucleus tab: `pn-bar` (back, NoteBook, More, New), a `pn-seg`
+  (Documents / Search / Favourites) and the PrepNucleus bottom nav, which Study used to hide behind its own tab bar.
+- **Navigation**: the editor is one screen on the PrepNucleus stack. Its back button pops it (it used to paint the
+  library on top, so the stack grew per open and the system back reopened the document); the system back closes
+  sheets, then a lasso selection, then the editor (it used to leave the editor live under the library, with its top
+  bar put back over it). Switching document tabs replaces the editor. On the library, back leaves a folder or Trash
+  before leaving NoteBook.
+
+## 2026-11-27: Alerts screen (bell) rebuilt as a native grouped list
+- **What**: `home.js` Notifications/Medical updates overlay (`#ntfOverlay`, `#ntfDetail`, class `mu`). Large title that hands off to the bar title on scroll, underline tabs with a sliding ink bar, filled search field, 8px-radius type filters, teal unread dot, importance as red text (no badges), digest as a plain row. **Layout: timeline** (owner picked B of three on 2026-11-27, over A grouped inset lists and C priority first): full-bleed rows with a date column (day + month), age headings (Today / Yesterday / This week / This month / Earlier) pinned while their rows scroll. Solid page; the appearance themes' glass and gradient do not apply here.
+- **Motion**: the overlay keeps the shared slide-up from `dialog-motion.js` (owner rule 2026-10-31). The update detail opts out (`data-own-motion`) and pushes in from the right, since it is navigation inside the screen. Pull to refresh, refresh-button spin while loading, a short row cascade on load. All off under reduced motion.
+- **States**: loading, empty, filtered-to-nothing, and load error with Try again. A failed pull/refresh keeps the old list and says so.
+- **Tests**: `test/run-notifications.mjs` (7), `test/run-bulletins-ui.mjs` (rows are `.mu-row`).
+
+## 2026-11-27: Dose calculator result-first layout (owner picked variant C)
+- **What**: `dose-calc.js` result renders dose-first: drug, indication chips, a hero card with the dose to give
+  (kidney/liver-adjusted when the monograph has a factor), warnings sorted by severity, then the patient folded
+  to value chips with Edit. Light and dark (OLED) from the app theme.
+- **Why**: the classic card made the unadjusted dose the biggest number and the adjusted one a smaller line
+  under it, which invites the wrong dose. Three variants were mocked on a Design canvas; owner chose C.
+- **Flag**: `smd_dose_v3`, DEFAULT ON; `"0"` restores the classic card. Recovery point: parent commit of this change.
+- **Not built**: the mockup's titration ladder. The rules have no structured titration (step size, interval,
+  ceiling as one object), so drawing a ladder would mean inferring it from free text.
+- **Tests**: `test/run-dose-calc-ui.mjs` (classic path with `?dosev3=0`, plus 17 v3 checks incl. light/dark).
+
+## 2026-11-27 - Drugs: every catalogue molecule gets a monograph; drafts behind `smd_drug_drafts` (default OFF)
+
+- **Owner ask**: "All drugs should have the monograph" (after the Oxandrolone "No drugs match" report).
+- **Source order**: US FDA label (DailyMed, openFDA) > Health Canada product monograph > EU/UK SmPC > StewardMD-authored draft.
+  Owner chose "EU/UK labels, then author" for molecules with no US/Canadian label.
+- **EU/UK step not done**: the session's safety classifier refused scraping the MHRA product site (its search API key lives in
+  page JavaScript) and a retry of EMA product-information PDFs after a 429. ~15 molecules that have an SmPC (Strepsils actives,
+  S-1 components, benserazide, gestodene, sertindole, casirivimab) were drafted instead and should be replaced by SmPC text when
+  a sanctioned route exists.
+- **Drafts**: `data/authored/<slug>.json`, gold schema, `status: "ai_drafted"`, `src: "stewardmd-authored"`, references to named
+  works (Martindale, NIH ODS/NCCIH, LiverTox, NCVBDC, IAP, EMA/FDA safety pages) and a footer saying no regulatory label exists.
+  Index rows carry `d:1` and are hidden unless `smd_drug_drafts` = "1" (Settings > Experimental Features > Draft drug monographs,
+  or `?drug_drafts=1`). The drug page shows a Draft banner; the result row says "draft monograph".
+  A regulatory record of the same name always wins (the index never lists a draft beside one).
+- **Turning drafts ON for everyone is the owner's clinical call** after review, like CliniX/SURGX/Neonatal drafts.
+- **Not monographs**: catalogue entries "Plain", "Oral Corticosteroids", "Luvistin" are data noise, left alone.
+
+## 2026-11-28 - PrepNucleus: done ticks are earned by finishing, not by opening
+A set (PYQ paper, subject of a paper, module PYQs, NEET-SS paper, plan day) is ticked only when a run of it finishes
+complete: a test once submitted, practice once every question is answered or timed out. A lesson is ticked when its last
+step is reached. Opening alone never ticks; a ticked set still opens and can be redone (the tick date updates). Stored
+in `s.dn` (synced). No flag: additive display plus a Mark button in Learning Mode. See [[modules/PrepNucleus]].
+
+
+## 2026-12-04 - Onboarding v2 second pass: story + case, push cap, prep enforcement ON
+- **Story**: owner chose "Particle opener + case" and "Dark cinematic". Step 0 is a 3:12 AM opener then a playable
+  example case (onboard-case.js). It uses only verified dose rules (`SMD_SAFETY.renalDoseFor`, drafts hidden) and the
+  real antibiogram pool, says "Example patient" on every beat, and grades taps without "correct/wrong answer" wording.
+- **Update pushes capped at 3 a week per device** (`UPDATES_PUSH_WEEKLY_CAP`, clamped 1 to 3), so the step 3 promise
+  "at most 3 a week" is enforced by the server, not just stated.
+- **PrepNucleus enforcement ON by default** (owner: "Turn ON now"), before a real payment test. Risk: a payment path
+  failure would lock free users out of paid content with no way to pay. Kill switch: `smd_prep_pro_enforce = "0"`.
+- **Step 4 stat narrowed** to "doctors registered with the <State> council have verified their registration", because
+  nothing records per-account app opens; the draft's "opened in the last 30 days" could not be backed.
+- **Recovery point**: commit `6df6d431` (onboarding v2 first pass) is the parent; the recovery tag push was refused (403).
+
+## 2026-12-04 - Onboarding v2 ON by default, 100%, no control group
+- Owner: "Merge now", rollout "100%", then "turn on by default". `functions/_onboard_v2.js` defaults
+  `ONBOARD_V2_SPLIT` to 100 and `ONBOARD_V2_START` to 1796380753836 (2026-12-04); accounts from before never enrol.
+- Trade-off: with no arm "a", the 14-day cohort job has no comparison; it still reports arm "b" conversion.
+- Kill switch: Pages env `ONBOARD_V2_SPLIT=0` (server, no app rebuild); per phone `smd_onboard_v2 = "0"`.
+
+## 2026-12-04 - No guest access on the sign-in gate
+- Owner: "Remove guest session option". `#guestBlock`/`#guestBtn` stay in `index.html` but are hidden by
+  `#gateNoGuestCss` (`display:none!important`): app.js binds both at boot and throws if they are missing.
+- Copy no longer mentions guest (subtitle, fineprint, the app.js "trial used" branch). A guest session already
+  running on a phone still expires normally through `guest-timer.js`.
+- Undo: delete the `#guestBlock,#guestBtn` rule in `#gateNoGuestCss`.
+- Same change: the gate mark is now an app-icon tile (white knot on a dark teal gradient squircle, 88px; "MD" #1f9a88 on the gate) instead of the flat 150px teal glyph.
+- Landing CTA "Start Clinical Assessment" (owner: "vibe coded"): solid near-white button with a chevron, no gradient
+  or teal glow, in `#splashCtaCss`, so the landing and the sign-in screen share one primary button style.
+
+## 2026-12-04 - An account is required; no way past the sign-in gate
+- Owner (screen recording): the gate's X (`#accountGateClose`, shown when the gate was opened from the drawer's
+  "Sign in") closed it and left a signed-out person in the app as "Not signed in / Guest mode".
+- Fix: `#accountGateClose{display:none!important}`, and `account-required.js`, a watchdog (1.5 s, visibility,
+  pageshow, storage, gate class changes): no google/email/apple/tester account (or Firebase user) and no first-run
+  screen up -> the gate is shown again. A leftover guest account is deleted. Never edits app.js.
+- Tests: `test/account-required.test.mjs`, `test/run-account-required-ui.mjs` (needs `node test/serve.mjs . 8961`).
+
+## 2026-12-04 - Onboarding before sign-in, for everyone who is not signed in
+- Owner: "all users should go thru onboarding (unless signed in)", with an option for someone who already has an
+  account (reinstall, signed out). Choices: after the brand intro; story + example case + the 3 questions before
+  sign-in; "Sign in" top right on every one of those screens.
+- `onboard-v2.js` pre mode (`runPre`, `finishPre`, `watchPre`): starts once `#smdBootSplash`/`#introPoster` are gone
+  and nobody is signed in. Floating `#smdOb2Pre` "Sign in" (z above story/case). Answers -> `smd_ob2_pre`; done ->
+  `smd_ob2_pre_done`; "Sign in" also sets `smd_ob2_returning` (onboarding.js then skips the welcome + tour).
+  Hand-over: the landing's own button (disclaimer) if the landing is up, else the sign-in gate.
+- After sign-in, `run()` seeds from `smd_ob2_pre` and starts at Step 2 (no story twice). Sign-out (`smd:signout`)
+  clears all three keys, so the next person gets onboarding again.
+- `onboard-v2.js` boot no longer gives up waiting for sign-in after 60 s (it marked "skip", so a slow sign-in
+  never got onboarding).
+- Starts only when `#accountGate` is in the page (test harnesses remove it to test one view; on a phone it always exists).
+- Kill switch: `smd_onboard_v2 = "0"` on the phone. Test: `test/run-onboard-pre-ui.mjs` (serve on 8962).
+
+## 2026-12-04 - Persona onboarding: ask who they are first
+- Owner: "every one gets same onboarding ... the case is used well by a medicine or icu doctor. What about others.
+  First lets ask who they are then start onboarding accordingly." Choices (AskUserQuestion): a playable demo per
+  family; role first, then a persona story; Pro after the toolkit, persona-specific.
+- Flow (before sign-in): Step 10 "Who is using StewardMD?" (role; specialty chips for resident, consultant, clinic)
+  -> the persona's particle story (`onboard-story.js` tracks `p_<family>`) -> its demo -> Step 11 ranked toolkit
+  -> Step 12 Pro for their tools ("Continue free" / "Show me Pro after I sign in") -> sign-in. Signed in, the flow
+  resumes at Step 1 (job, pain) with the role kept; Step 6 (plans) shows if they asked for Pro.
+- `onboard-persona.js`: role + specialty -> family (student, intern, medicine, icu, surgery, eye, anaes, obg, paeds,
+  clinic), ranked Home tools (specialty module first; clinic keeps Queue + FollowCare first; residents add ResearchMD
+  + eLogbook, consultants FollowCare + Documents + Dictate), Pro lines. Every tool is a real `home.js` act and every
+  Pro line maps to a paid BUDGET feature in `onboard-v2.js` (unit test checks both).
+- `onboard-demos.js`: 7 demos (surgeon, eye, anaes, obg, paeds, student, clinic); medicine, ICU and interns keep the
+  night-call case. All example patients, drawn images, standard teaching with the source named. Nothing saved or sent.
+- After sign-in the persona's top 4 tools are pinned first on Home (after the job's tool).
+- Kill switch: `smd_ob2_persona = "0"` brings back the one shared story and case. Tests:
+  `test/onboard-persona.test.mjs`, `test/run-onboard-pre-ui.mjs` (8962), `test/run-onboard-demos-ui.mjs` (8963).
+
+## 2026-12-04 - Persona onboarding audit: interns escalate, stories wait for Next
+Owner audit: "intern ... here to assist not decide antibiotics"; "remove auto timer, let the user click"; keep the point graphics.
+- Story scenes no longer auto-advance or advance on a stray tap; each waits for its Next button (Left arrow goes back).
+- Interns get their own demo (`onboard-demos.js` intern): qSOFA, the hour-1 tasks that are theirs (cultures, line and labs, fluids per protocol; never picking the antibiotic), and an SBAR call to the senior. Antibiogram is out of the intern toolkit.
+- Non-bedside specialties (radiology, pathology, pre/para-clinical, community, forensic, admin, nuclear, transfusion, psychiatry, PMR, sports) are the `desk` family: no ward story or demo, straight to their toolkit; consultants there do not get FollowCare.
+- Clinical fixes: lap appendicectomy ports (umbilical, suprapubic, LIF); paeds asks the 60 mg/kg/day limit (IAP/WHO), not a fixed 6-hourly rule; clinic Rx uses telmisartan + metformin, generic names in capitals, registration number and diagnosis on the pad.
+- Follow-up (owner: "Do all"): Medical officer role (`mo`, profile role doctor; casualty/PHC/CHC/govt; Code Blue, antibiogram, doses, certificates/MLC docs first). Surgeon prophylaxis now teaches timing and duration (one dose within 60 min, none after closure) and names ICMR 2019 Table 10.2 (pip-taz or cefoperazone-sulbactam for appendicectomy) beside cefazolin + metronidazole, with hospital policy deciding. Anaesthesia opens in the OT (spinal hypotension at caesarean: phenylephrine first). O&G adds PPH (oxytocin + tranexamic acid within 3 h). The medicine case note records cultures before the first dose.
+
+## 2026-12-04 - One story per specialty and per tool; light and dark follow the phone
+- Owner: the same 3 AM case for everyone was wrong. 171 subgroups (student, intern, MO, 56 specialties x resident / consultant / clinic).
+- `onboard-tales.js` (`SMD_TALES`): each of the 56 profile specialties has its own three-scene case and tool list; a role scene is added (resident: eLogbook + ResearchMD; consultant: same case, then the OPD with FollowCare + MAiTRI; clinic: queue, prescription, FollowCare). Tracks `s_<slug>_<role>`; MO gets `p_mo`. Unit test checks all 171 sequences differ.
+- Every Home tool with a toolkit row has its own story (`f_<act>`); the toolkit rows are buttons with a Story pill, the story returns to the toolkit.
+- Before sign-in: Skip and "Sign up or sign in" under every story scene, the toolkit and Pro; the top Sign in pill hides while that row is shown.
+- Colour: owner rejected gradient variants; kept the monochrome look. Dark background on a dark phone, light (#f6f5f2) on a light phone, from `body.dark` (theme-sync follows the OS).
+- Toolkit ranking now comes from the specialty's tales tool list (SPEC_FIRST no longer ranks); tools the phone cannot open (e.g. KardiQ X without an access code) are left out.
+
+## 2026-12-04 - Stories show the problem first, with a sourced number
+- Owner: "show mistakes first, problems in any story first then solving it with app", "for every story show some statistics", and a related dot shape for every story, like the scalpel.
+- Each specialty story (`onboard-tales.js` `PROB`): the moment, then the mistake, then a published number over the specialty's signature shape cracked apart (`broken`, haptic `scatter`, count-up, "Source: ..." line), then the fix re-forms the same shape whole with accent sparks (`spark`, haptic `bloom`). Then the role scene and the demo or toolkit as before.
+- Tool stories (`FSTAT`): where a published number fits, it goes after the first scene and the tool's answer re-forms its shape. Tools with no fitting number keep their three scenes.
+- 34 new dot shapes in `onboard-story.js` `EXTRA` (thermometer, syringe, monitor, microscope, flame, tooth, and so on). The tales test reads `EXTRA` keys so every shape used is checked.
+- **No 0% hallucination claim for MaiK.** Owner asked for one; declined. MaiK's offline library covers 77% of key points (`vault/modules/MaiK.md`) and `kb/ai/maik-grounding.js` removes or flags unsupported claims, so the true claim is that it checks each claim against the library. The Ask MaiK story shows the cited rates for general chatbots (Chelli, JMIR 2024: GPT-4 28.6%, GPT-3.5 39.6%, Bard 91.4% made-up references) next to that. A unit test fails on any "0%" in the tales.
+- Every number names its study; none is StewardMD's own. Bumped `onboard-tales.js?v=tales2prob1`, `onboard-story.js?v=...-persona5-prob1`, sw.js `-prob1`.
+
+## PrepNucleus progress is per account (2026-12-04)
+Owner: progress must follow the StewardMD ID/account to any phone, never be shared by accounts on one phone.
+Decision: local store scoped by uid (`prep-acct.js`), sync default ON per signed-in account with a per-account opt-out,
+first account on a phone claims the pre-existing unowned store once. Flag `smd_prep_acct` (default ON). Alternative
+rejected: drop the old store (loses a single-account user's real progress).
+
+## 2026-12-06 - FASTUP: CSS split off by default, PDFs in Rust, no edge copies
+Owner, asked with options (`vault/plans/FASTUP.md`):
+- 1.4 CSS split ships default OFF with a switch in Settings > Experimental ("Lighter styles (Beta)", `smd_fastup_css`).
+  Reason: a screen that measures its layout in the same turn as its first render could measure it unstyled once.
+- 3.4 PDFs: owner picked "Rust PDF". On inspection `vendor/rust-pdf` only READS PDFs (ResearchMD text extraction); it
+  cannot write one, and iOS already makes documents with the phone's print engine (`VisionOcr.htmlToPdf`). Re-asked.
+  Answer: BOTH. A new Rust PDF maker (`rust/smd-pdf`, `smd-pdf.js` = `window.SMD_PDFMAKE`) makes every PDF first; the
+  phone's print engine (`VisionOcr.htmlToPdf`, iOS, and Android newly) is the fallback on both platforms when Rust
+  cannot; html2canvas/jsPDF last. Do not name the engine `SMD_PDF`: native-bridge already owns it. The Rust path
+  refuses rather than guesses (positioned/rotated text, a row taller than a page, a character no font has) so a
+  fallback always makes the document. Switch: `smd_rust_pdf_make = "0"`.
+- 5.1 (Firestore read-mostly data copied to KV/D1 at the edge): skipped.
+- 4.2: the ES5 patcher was chosen earlier but not built: measured, parsing is 28 ms of an ICU tab switch and style recalc
+  dominates. Search memo built instead (`smd_fastup_srchmemo`).
+
+## 2026-12-07 - FASTUP 1.1b: KB text loads on first need, search shows names first
+Owner, asked with options (`vault/plans/FASTUP.md`): the Harrison enrichment loads per disease; launch holds only the lite
+fields; the full text loads the first time full-text search or MaiK needs it, then stays (not a Web Worker: total memory
+would not fall and MaiK retrieval would need a port). While it loads, search shows name, alias and abbreviation hits and
+adds the text hits when it arrives. Flag `smd_fastup_kbsplit` (default ON; `"0"` turns it off). Do not read a heavy
+field of `KB_ENRICHMENT.byId[id]` without `SMD_KBDATA.when/get/full`.
+
+## 2026-12-07 - Native launch logo is back (reverses "native launch mark removed", 2026-09-09)
+Owner: "Fix 2 second pause blank screen on opening app ... atleast logo showing up on screen immediately on click".
+The blank was native: with `launchShowDuration: 0` the Capacitor splash never shows, so after the launch screen the
+WebView sat empty in `LaunchBackground` for about 2 s while WebKit/Chromium started (headless first paint is ~400 ms,
+so the web bundle is not the cause). Owner chose, from options, "Native logo, web keeps it":
+- iOS `LaunchScreen.storyboard` and Android's system splash (`launch_logo_splash`, centred, the only place Android allows)
+  show the boot splash's finished logo, 107 pt/dp. iOS puts it 64.8 pt above centre; Android starts centred.
+- A native view (`MainViewController.showLaunchLogo`, `MainActivity.showLaunchLogo`) keeps the same logo over the
+  WebView through the blank gap. Android's glides from centre to 64.8 dp above centre in 320 ms.
+- On the phone the web splash starts from the finished logo (`.sbs-held`, no stroke draw, no stroke haptics), at the same
+  107 px / -64.8 px (it is kept out of the Display zoom while held), and at its painted handoff calls
+  `SmdDevice.launchLogo({up:false})`; the native view is removed with no fade (identical pixels underneath).
+  `setBootSplash({up:false})` and an 8 s timer also remove it.
+- Images come from the web splash itself: `tools/make-launch-logo.mjs` (run after any splash logo change).
+- Kill switch: localStorage `smd_launch_logo = "0"` brings the stroke draw back (the native logo still shows at launch).
+- Needs a native rebuild of both apps; an OTA alone changes only the web half. Test: `test/run-launch-logo-ui.mjs`.
+
+## 2026-12-07 - FASTUP 3.1: KB search in a Worker; 3.2 WASM closed
+Owner ("Do the rest complete all"). Search screens ask `kb-search-worker.js` (same kb-search.js, its own copy of the KB
+from the 1.1b files, full text loaded there on the first search). The main thread keeps the lite index and stays lite;
+`SMD_REASON.search` and `SMD_KB.search` stay synchronous on the main thread for callers that need an answer at once
+(ICU care plans). Flag `smd_fastup_kbworker` (default ON). 3.2 closed with numbers (worker answers in ~25 ms; the main
+thread no longer scores). Do not add a synchronous KB search to a screen that types: use `SMD_KB.searchAsync`.
+
+## 2026-12-07 - FASTUP 3.6: camera photos are downscaled in a Worker
+`SMD_IMG.fast()` (img-compress.js + img-worker.js, flag `smd_fastup_imgworker`, default ON) does the decode, scale and
+re-encode off the main thread for ICU import, med scan, PG log photos, skin vision and Study inserts. Each caller keeps
+its own canvas code as the fallback and passes its own limits, so a tuned constant still lives with its caller.
+New image paths: call `SMD_IMG.fast()` first; do not decode camera photos on the main thread.
+
+## 2026-12-07 - FASTUP 3.7 closed, 3.8 ECG digitiser in a Worker
+3.7 (localStorage to IndexedDB) closed with numbers: synchronous writes cost 0.8-2.9 ms at 100-300 KB at 4x CPU, the
+first access at launch 0.2 ms; no felt gain for making 114 readers async. MaiK history can hit the ~5 MB localStorage
+quota (silent save failures): a separate data question for the owner, not done. 3.8: the ECG digitiser runs in
+`kardiox-digitize-worker.js` (same code; flag `smd_fastup_ecgworker`, default ON); Rust WASM not done.
+
+## 2026-12-07 - MaiK history moves to IndexedDB; optional encrypted backup of the latest 10
+Owner chose this over closing 3.7: MaiK history (conversations, open thread, saved answers) was silently failing to
+save once localStorage (~5 MB) filled. It now lives in IndexedDB (`maik-store.js`, kill switch `smd_maik_idb="0"`,
+default ON). The server copy of the latest 10 is a Settings option, OFF by default, because MaiK history was promised
+to stay on the phone; on, it is encrypted on the phone before upload (prep-sync model) and turning it off deletes it.
+Do not make the backup on by default or widen it past 10 without asking the owner.
+
+## 2026-12-07 - Account deletion also purges PrepNucleus and MaiK backup server rows
+Delete account (and the unverified sweep) left PrepNucleus sync, own decks, Arena and social rows in D1. `purgeUserData`
+now removes them with the same statements as Leave Arena. Any new per-user server table must be added to it.
+
+## 2026-12-07 - Cloudflare cost check of the 2026-12-05..07 work (owner: "nothing may raise the bill")
+- FASTUP, the launch logo and the three Workers are client-only: every new fetch is root-relative, so the app reads it
+  from its local bundle (only /api/* goes to stewardmd.in). No new requests.
+- MaiK backup (opt-in, default off; off sends nothing): one GET per launch, one PUT per session of changes (on going to
+  the background or at most every 10 min), none when unchanged; a normal GET is one D1 read (the row and the table are
+  created only when missing). Was: GET+PUT 15 s after every answer, and a CREATE TABLE check per request.
+- Account purge: primary-key deletes in one batch; the Arena/social/play set (some statements scan) only when an indexed
+  probe finds the user there, so the unverified sweep does not scan tables for accounts that never used PrepNucleus.
+Keep it that way: new sync features get a request budget like this before they ship.
+
+## 2026-12-09 - RadioAnatome 3D: Z-Anatomy is the default body
+Owner: the BodyParts3D body "doesn't look like a perfect human body". Z-Anatomy (CC BY-SA 4.0, remodelled from BodyParts3D
+in Blender, with liver/lung segments, tendons, fasciae and tissue materials) is added as a fourth source ("atlas") and opens
+by default; BodyParts3D stays as "Reference" because it carries the FMA concepts and most CT/MRI links. Chosen over paid
+model sets (Zygote, CGTrader) because it is free, keeps the BodyParts3D frame (no re-registration) and was proven better in
+side-by-side renders. Share-alike applies to the adapted MODELS only; the credit is on the About screen and in snapshots.
+Not chosen: improving the BodyParts3D shading alone (cannot fix the meshes).
+
+## 2026-12-09 Owner decisions after the A-Z audit
+- New features ON for all: two-sided referral, offline duty pack, morning/night digest, WhatsApp send, CME tracker,
+  PrepNucleus batch leaderboards, public /ref pages, UPI AutoPay. UPI AutoPay stays invisible until RZP_PLAN_* ids
+  exist (`rzpSubsOffered`), so no button can only answer "not configured".
+- The college customer account is no longer a platform owner (removed from OWNER_EMAILS in wrangler.toml; the code
+  default had already dropped it).
+- Doctors become verified prescribers only on a register match. A certificate reading alone goes to manual review
+  (owner emailed with the photo) unless VERIFY_DOC_ACCEPT_DOCTOR=1. Students/interns keep the photo route (never prescribe).
+- PREP_BANK_ENFORCE / OTA_ENFORCE stay OFF: ~20% of OTA check-ins (version 0 store installs, signed-out phones) send no
+  credential, so enforcing would strand them on old bundles. Revisit after the app sends App Check on every launch.
+- Left as is by owner: AI-drafted content labels, the 47 PUBLIC-RELEASE-GATE waivers, Play Billing (later),
+  non-commercial image licences (after 11 Dec 2026).
+
+## 2026-12-13 - PrepNucleus 10x: The Daily for everyone, usage counters, one points system and leagues, lean home
+Owner approved Bets 1, 3, 4, 5, 6 of vault/plans/prep-competitor-audit-2026-12-12.md (not Bet 2, the doctor-checked
+core bank). Daily window chosen by the owner: 19:00 to 23:00 IST. Choices made in the build:
+- The Daily needs a sign-in, not Arena consent; the public board stays consent-first (non-players count in rank and
+  percentile, see only their own). Old sprint ids keep consent, so stored boards do not change meaning.
+- Usage counters are counts by hashed id with a fixed surface list, never question ids or text; max-merge so a resend
+  cannot inflate. Cost: at most one small D1 upsert per student per 10 min of use.
+- Leagues are default ON but anonymous ("Student 4f2a") until the student shows a short name; Leave deletes the rows.
+  Points are the phone's own count, capped and only raised within a week (the cohort board's trust model).
+- Points reward effort as well as accuracy (1 an answer, 1 more when right) so hard questions are not avoided.
+- The lean home hides rows, never removes them; the counters decide what comes back after 60 days.
+- Owner, mid-build: the result screens must feel premium (motion, achievement, celebration): dark stage, drawn ring,
+  count-up, badge, confetti once per Daily for a strong night; reduced motion shows the final state.
+
+## 2026-12-13 - Android book search in Rust; Cox stats in Rust (owner: "1.,3 complete both and OTA")
+- Android uses the same `rust/maik-book` core as iOS through a JNI plugin; the .so files are committed (built on a GitHub runner) so an Android app build needs no Rust, like the iOS xcframework. Only Android builds with the plugin use it; on any Rust open failure Android falls back to the old WebView book. Needs a new Android app build; the JS side ships by OTA and stays inert until then.
+- Statistics: only the Cox fit moved to Rust (`research-stats-rust.js`), as a line-for-line port of the JS Newton loop so results stay identical; the rest of `research-stats.js` stays JS (KM/log-rank measured as fast or faster in JS). Not the `run_json` models of `rust/research-stats` (different convergence rules would change published numbers). Flag `smd_research_stats_rust` default ON, "0" = JS.
+
+
+## 2026-12-15 - RadioAnatome audit fixes (owner: "Fix all six", "Dont hide aythinf", "I want you to make it 10/10")
+- Nothing is hidden. The 7 rejected cadaver modules stay visible; fixes go in the data, and anything only a radiologist
+  can settle stays on the review list (`vault/modules/RadioAnatome.md`).
+- AI-drafted clinical notes now carry one small line, "Drafted with AI. Not yet reviewed by a radiologist." This reverses
+  the 2026-09-28 "no draft badge" choice and the 2026-12-09 "left as is", at the owner's ask. A line, not a badge.
+- Vertebra and rib levels (T1-L5, ribs 1-11) on the whole-body living CT come from that scan's own per-level masks
+  (`atlas-pipeline/levels.py`, run last after any 3D or living-CT pipeline step; `--check` in CI). A pin is kept generic
+  when two levels are within 3 mm.
+- Z-Anatomy links are curated by exact mesh name in `atlas-pipeline/za_links.py` (called from levels.py). A branch is not
+  its parent vessel: SMA, coeliac, renal, lumbar arteries etc. are unlinked (they showed as "Aorta" through a stamped
+  FMA), azygos and brachiocephalic veins left "Superior vena cava". 108 of 132 canon rows now show on the atlas body (was 73).
+- Cadaver modules point to the living CT ("On a living patient's CT" rows on a structure's sheet) instead of being hidden.
+- view-transitions.js keeps tap order: a second tap while one is held replays the held one first (rapid module
+  switching used to open the wrong module).
+- The three atlas headless-browser suites run in CI (`atlas-ui` job) on every push.
+
+## 2026-12-16 - Melting header on PrepNucleus home (owner spec; "Start with PrepNucleus")
+- Built as a reusable engine (`liquid-header.js`) plus a per-screen adapter (`prep-lqh.js`), so other list screens
+  reuse it (owner: "Apply this type of UI transitions all over the APP"). No new library: SVG goo filter + smd-spring.js.
+- Goo technique: SVG blur + alpha threshold (not a shader, not a fade): it runs in every WebView we ship, needs no
+  WebGL context (PREP_TIDE already holds one on this screen), and only shape transforms change per frame.
+- The dark card shows today's plan progress (prep-plan.js snapshot): it is what the screen is for. The readiness orb stays
+  first on the sheet.
+- Flag `smd_liquid_header` default ON once merged (he asked for it applied across the app); kill switch "0" restores the old home. Merge waits for his yes.
+- SUPERSEDED the same day (owner, 1:05 PM IST: "add this effect to existing screens without changing them"): no new
+  header, day strip or dark card. The effect is added to a screen as it already is; on PrepNucleus home the score ring's
+  own frosted disc melts (goo in its own colour, `var(--pn-card)` at 55%), its words fade, the bar's own title moves into
+  the buttons' row. Every later screen follows the same rule. See [[Liquid Header]].
+
+## 2026-12-16 - Picture loading speed (owner: "None of the image loads in 1s takes 10 seconds everywhere")
+- Owner: "None of the image loads in 1s takes 10 seconds everywhere ... after using webP format too." File size was not
+  the cause (median 50 to 130 KB). Every gated picture (CliniX, lessons, SurgX, Tokos, Ophthalmos, animations, bank
+  images) went through the Pages Function with 4 to 5 KV reads one after another plus an R2 read, never edge-cached
+  (unique signed URL, private answer), and the phone loaded only 4 at a time, so a screen paid several waves of that.
+- Kept: the gate, signed URLs, rate limits and the signed-in-only rule (owner 2026-11-12). Changed: edge cache after the
+  gate, KV reads in parallel, 8 at a time, session warmed early and refreshed in the background. Making app/ media
+  public on media.stewardmd.in (like lesson/KB figures) would be faster still but reverses the signed-in-only choice;
+  not done without the owner's word.
+
+## 2026-12-16 - Arena 1v1 battles: QBank questions, 50 s a question (owner: "Use qbank questions in 1vs1 battle and give 50secs time each 20sec is too less")
+- Battle questions now come from the QBank as the app shows it: each module's bank file plus its overlay files (first id
+  wins, as prep.js mergeOverlay), the owner's Review Desk corrections applied (public `/api/prep/fix`, 2 s timeout like the
+  app), questions with a picture left out (battles show text only). Before, battles read the bank files only and, for
+  subjects whose questions live in overlays (most NEET-SS), a small static pool built in October without explanations.
+  `functions/_prep-arena.js drawItems(..., { qbank: true, ovc, fixes })`; the Worker bundles `prep/bank/overlay-counts.json`
+  and reads the MaiK manifest counts from R2 at run time. Fallbacks: bank files only, then the pool. Daily sprints and
+  grand tests are unchanged (no qbank option).
+- Round length 20 s -> 50 s (`prep-arena-worker/src/core.js ROUND_SECS`). Speed points stay 10 + up to 10, linear in the
+  time left of the 50 s. The practice opponent's pauses scale with the round (same share of the round as at 20 s).
+- Ships as: `wrangler deploy` of prep-arena-worker (server half: questions + timer) and an OTA (app half: the home row
+  reads "7 QBank questions, 50 seconds each"; the battle screen already uses the server's `secs`). No store build.
+
+## 2026-12-15 - Welcome screen (owner: "build it", spec "Adapt this as per our app")
+- New full-screen welcome (step 9) sits between the brand logo intro and "Who are you?". The logo intro stays (owner
+  restored it 12-05). Flag `smd_welcome_hero`, default ON, "0" goes back to the old flow.
+- Adapted from his reference (travel app): StewardMD teal instead of blue/pink, a glossy antibiotic capsule with the mark
+  instead of a suitcase (the mark is two capsule halves; the app began as antibiotic stewardship), ring text is the intro's
+  own tagline, no new claims.
+- Skip replaces the Sign in pill on this one screen and does the same thing. Built with CSS keyframes, no new library.
+
+## 2026-12-18 - Welcome screen moves to after sign-up (owner: "Use this after sign up is done", "Not at start")
+- No longer shown before sign-in: `runPre` starts at `firstPreStep()` again (Who are you? / story). `step9` stays only so a
+  saved pre-sign-in state at step 9 still renders.
+- New `SMD_OB2.welcomeAfter(next)` (onboard-v2.js): once per account per phone (`smd_wh_seen:<uid>`), not after "Sign in"
+  with a known account (`smd_ob2_returning`). onboarding.js `maybeAuto` asks it first, the first time Home is in front
+  after sign-up. Get started -> carries on to what came next before (v2 setup for the test group, else the short welcome
+  and tour). Skip -> straight to Home this time (the usual first run comes on the next open). Same flags:
+  `smd_welcome_hero` = "0" never shows it, `smd_welcome_gl` = "0" keeps the drawn capsule. Tokens: onboarding.js `-wh1`,
+  onboard-v2.js `-wh2`, welcome-hero.js `wh4`.
+
+## 2026-12-18 - Welcome screen: real 3D capsule, Get started button (owner's answers "AACBB")
+- Token `wh3`. New flag `smd_welcome_gl` ("0" or `?whgl=0` keeps the drawn SVG capsule); `smd_welcome_hero` unchanged.
+- The capsule is a real 3D object drawn by our own WebGL1 fragment shader (one quad, ray traced: two capsule shapes, cap
+  and body; key light, warm fill, sky/floor colours, tall softbox streak, fresnel; the S mark wrapped round the cap as a
+  texture). No three.js (ESM-only, ~650 KB, against the buildless ES5 app, same call as the earlier WebGL decision).
+  About 10 KB of code, nothing to download, the mark PNG is already in the bundle.
+- Cost kept down: canvas only round the capsule, at most 2x pixels, low-power context, stops when the app is hidden or the
+  screen is left. `failIfMajorPerformanceCaveat` so software GPUs, missing WebGL, shader failure or a lost context all
+  fall back to the SVG capsule. Spins on its long axis (about 8 s a turn), leans with the finger, tap adds a fast spin.
+  Reduced motion: one still frame.
+- The step dots and round arrow are replaced by one wide white "Get started" button (single screen, so dots misled).
+- Subtitle stays "Built for doctors and medical students." (owner picked it).
+- Not yet seen on a phone or in a browser here: the shader compiles (glslangValidator, GLSL ES 1.00) and a numpy port of
+  it was rendered to check the look. Needs a device check before it ships.
+
+## 2026-12-18 - Welcome screen polish (owner: "I think it can better", "Make it 10")
+- Same screen, same flag (`smd_welcome_hero`, "0" still restores the old flow), token `wh2`.
+- The capsule turns on its long axis: the mark rolls round the cap (x = sin, width = cos) under fixed highlights and hides
+  on the far half of each turn, so the hero reads as a 3D object instead of a flat picture inside a 3D ring. It drops in on
+  entry and does a full turn (with a haptic tick) when tapped.
+- Seven soft light motes drift up behind it for depth (CSS only). Ring letters use Bricolage's real top weight (800, the
+  font has no 900) and a firmer shadow so they read over the aqua band; back letters dimmer (.36).
+- Subtitle "Built for doctors and medical students." so it no longer repeats the ring's tagline (owner may pick other copy).
+- Animations pause while the app is in the background. Reduced motion: still capsule, no motes, no drop or twirl.
+- Kept as he set it from the reference: gradient, dots + arrow layout, Skip.
+
+## 2026-12-16 - Image credits only on tap, no AI model names (owner: "No gemini anywhere", "No image should have a credit line unless i icon is pressed and seen")
+- Every picture shows one small "Image attribution and license (i)" line (`smd-attrib.js`); the credit, licence and
+  source page open only on tap. AI-made pictures read "StewardMD original" with an "AI-generated image" note, never a
+  model or vendor name. Outside (CC BY, CC BY-SA) pictures keep author, licence and source one tap away.
+- Line size 11px, not the 6-8px asked: 8px is not legible on a phone. Tap row 44px (the app's touch-target rule).
+- Left as is: the privacy policy and AI consent text that name Google as a data processor (legal disclosures), and
+  the PrepNucleus "Open Gemini" paste button (a feature, not a credit). Owner to decide.
+
+## 2026-12-16 - CliniX daily habit + PrepNucleus bridge (owner: "able to make a plan and complete ... add a bridge ... keeping them as seperate modules")
+- One streak for both modules (a CliniX day or a PrepNucleus day counts), kept in a small shared store `smd_study_days_v1`, so neither module
+  writes the other's store. PrepNucleus counts CliniX days through a read-only `xdays` getter, never saved.
+- The CliniX plan is a queue of topics, not a calendar: a missed day moves the plan instead of piling up overdue work.
+- A topic counts as learnt only after an assessment (station, case, 3 viva answers) or the student's own "Mark as learnt", not after reading.
+- The topic map lives in code (clinix-bridge.js), checked by a unit test against both catalogs, because the PrepNucleus row must render
+  synchronously without CliniX loaded.
+- CliniX steps aside (hidden) for PrepNucleus rather than PrepNucleus being lifted over it (z-order of prep's overlays).
+- Reminders use the existing LocalNotifications plugin (no store build). Asked only from the reminder switch. No fake urgency.
+
+## 2026-12-16 - Melting content on other modules' home screens (owner: "Ship it and add this to all supported modules")
+- One adapter, `lqh-modules.js`, finds each module's overlay and panel and hands it to `SMD_LIQUID.content()`. No module file
+  is edited (other threads edit CliniX, ONCQIS, MaiK headers the same day), and each screen is unchanged at rest.
+- Module homes have no pinned bar, so there is no header morph: the band sits under the screen's own sticky header or the
+  status bar, opens with the scroll, and the liquid has no lift (the pool forms at the band's top edge).
+- On for every covered module; per-module kill switch `smd_liquid_<key>`. Skipped: Home, MaiK, OPD Queue, Ward list,
+  ResearchMD (reasons in vault/modules/Liquid Header.md).
+
+## 2026-12-16 - Melt on Home, MaiK, OPD Queue, Ward list and ResearchMD
+Owner: "Do and ship all" (after the list of screens first left out). Added to lqh-modules.js, each unchanged at rest with
+its own off switch (smd_liquid_home / maik / opd / ward / research). MaiK keeps the newest question and its answer out of
+the melt; ResearchMD only on the projects list (deeper screens have editors and two panes); Home stands still while tiles
+are rearranged. The engine now converts for the Display zoom (rects vs layout px). Not checked on a phone; frame rate
+not measured.
+
+## 2026-12-16 - CliniX Heart sounds and Lung sounds courses (owner: "build the best interactive heart sounds learning", "For respiratory sounds")
+One engine (clinix-sounds.js) for both, so they look and work the same; the old Sound lab is kept. Clips are AAC in .mp4 because the signed
+media route signs only mp4 among audio-capable types; streamed from R2 for signed-in users like photos, not bundled. No automatic S1 / S2
+labels (tested, not reliable enough to teach from). Drawings of one cycle and of where to listen are labelled as drawings. Lung recording
+sources sit behind the small attribution line (the credit rule hides credits, it does not drop required ones). MEDiscuss, EMSUK and
+Wikimedia clips need the owner's decision before paid release. Behind smd_clinix_heartsounds / smd_clinix_lungsounds.
+Same day, owner sent the fuller pack v3 in two parts (HS01, HS10-HS16, "more patients" clips): it replaces the two first zips. Built by one
+tool (tools/clinix-ausc-pack.mjs) that merges the parts' lessons.json / quiz.json by code. Heart recordings now come from several sources,
+so heart clips carry credits too, behind the same small line.
+Owner then said "All clips are mine, ship" and approved the quiz fix: HS11 now teaches that a continuous murmur is usually
+(not always) abnormal, since a venous hum is innocent (fixLesson in the tool, so a rebuild keeps it).
+
+## 2026-12-16 - A loader that fits each module (smd-loader.js kinds)
+Owner: the same heart + ECG + fact loader everywhere "doesn't suit everywhere" (it sat over the 3D Anatomy CT body).
+smd-loader.js now has 11 kinds: heart (KardiQ X), breath (ThoreX), capno (Anaesthetica), ctg (Tokós), scan (3D Anatomy),
+image (SknX, image library), eye (Ophthalmós, FundX), scope (EndoLab), think (ResearchMD, MaiK ask), study (PrepNucleus,
+CliniX, keeps the fact) and pulse (a small spinner, no fact, for every other screen). The kind comes from the module name
+passed to during()/hold(), or from the module root around an inline placeholder (ROOT_KIND, contextKind()). The full-screen
+cover keeps one fact (not on pulse); inline loaders show no fact except study. skeletons.js never covers a real progress bar
+or a note laid over a canvas/picture (keepsOwn); 3D Anatomy shows a scan line behind its own progress pill instead.
+Browser check: test/run-loaders-ui.mjs (CI job loaders-ui uploads pictures). Not checked on a phone.
+
+## 2026-12-16 - Settings v2: Apple-style drill-down, opaque surfaces, admin behind owner check
+Owner review of Settings + sidebar (ghosting, floating search over rows, name cut, admin console in prod, duplicates, endless
+scroll). Settings is now grouped inset lists with drill-down pages (flag smd_settings_v2, default on, legacy kept behind 0),
+every surface opaque, search sticky at the top, one row system with values on the right. Clinical-risk switches sit in their
+own group and ask before turning off. Admin tools (AI Control Center, Hospital requests, Mail) moved out of the sidebar into
+Settings > Admin, shown only to owner accounts (same isOwner check as before; the server re-checks). Sidebar is one list.
+Voice models no longer say PrepNucleus or show red "Not installed". See modules/Settings.md.
+
+## 2026-12-16 - Endoscopy Clinical Reporting, validation build (owner: "Build a separate, fully functional Clinical Reporting module ... Do not enable clinical use until physical-device testing and clinical validation are completed")
+A separate module (endoreport-*.js), reached from a card in the Endoscopy Lab hub that shows only when smd_endoreport is on; the
+simulator is unchanged. Every flag defaults off and CLINICAL_VALIDATED is a code constant (false), so no device setting can claim
+validation; screens, PDF pages and signatures say "not for clinical use". Decisions: no automatic photo choice without measured
+speech timing (Whisper gives text only today; the clinician picks from recent views); automatic links are proposals; no voice
+signing; signing needs the app lock, a ticked patient check and a preview of the current revision; reports are encrypted per case
+with keys wrapped by the Keychain/Keystore key; MaiK gets only minimised, ID-tagged findings (route off unless ENDOREPORT_AI=1,
+refused before quota when off) and its text is a suggestion the clinician copies in; RTSP and capture cards are refused in this
+build. Native work (Whisper timing, AirPods/headset input, EndoCapture plugin, local network text) is a separate draft PR because
+nothing here can compile Swift. Gates: docs/ENDOSCOPY_CLINICAL_REPORTING_VALIDATION.md.
+
+## 2026-12-16 - No melt on MaiK
+Owner, after it shipped there (OTA 989): remove the liquid melting effect from Ask MaiK. The MaiK entry is gone from
+lqh-modules.js; the other screens keep it. A test now fails if MaiK is added back.
+
+## 2026-12-16 - Melt kept only where it suits
+Owner, same evening: "Delete it", "Whole app", "Except Prepnucleus", "And where ever it suits". lqh-modules.js now lists
+only CliniX, KardiQ X and ThoreX (calm home screens: a hero card and a few choices). PrepNucleus keeps its own. Every
+work screen, list or form screen is plain again: Home, MaiK, OPD Queue, Ward list, My Clinic, ResearchMD, PG Logbook,
+SURGX, SknX, ONCQIS. A test fails if any of those is added back. This replaces the "No melt on MaiK" entry above.
+Same evening he added "Remove clinix too": only KardiQ X and ThoreX (plus PrepNucleus) keep it.
+
+## 2026-12-17 - Whole-body 3D model removed from 3D Anatomy; Atlas body gets a phone LOD
+Owner, on a screenshot of 3D Anatomy with the Whole body tab and the whole-body living-CT 3D model crossed out:
+"Remove this ... model see how it looks". It is switched off by default behind `smd_atlas3d_wholebody` / `?a3dbody=1`
+(the data stays, so it can come back); Immersive CT opens on the living torso. This overrides his Dec 15 "don't hide
+anything" rule for that one model only. The 2D whole-body CT modules stay. Same day, "Install meshoptimizer": the
+Atlas (Z-Anatomy) body gets a phone LOD (40% fewer triangles, 19.4 -> 11.8 MB), used on touch devices like the
+reference body's. Details: modules/RadioAnatome 3D.md.
+
+## 2026-12-17 - Every screen locked to fit the glass (screen-fit.js)
+Owner (RadioAnatome, CT brain, "only sometimes"): after full screen the app came back with white bands top and bottom,
+"like when we minimise and maximise window", and "make sure the app always locked in fit to screen" for every module.
+Not reproduced here (no device, no headless browser in the cloud session), so the fix covers every mechanism that leaves
+a body-level full-screen layer smaller than the glass, in one shared file instead of per module:
+- In the app (Capacitor native), Element.requestFullscreen only reports success and fires fullscreenchange. Android's
+  BridgeWebChromeClient cancels the custom view at once and iOS shows its own banner; both leave the page mis-sized
+  (the same reason kardia-unbrand.js and surgx-screens.js already emulate it). Video players keep their own button.
+- html and body get overscroll-behavior: none (no rubber band or stretch of the whole page; inner scrollers unchanged).
+- After resize, rotation, full screen change, return from background, page show, and on a tap (at most every 1.5 s):
+  a fixed inset:0 body child that is smaller than the glass (measured against a hidden fixed probe, so the app zoom
+  cannot fake a gap) gets leftover inline transform / scale / translate / clip-path and finished fill-forwards
+  animations removed; data-pm-ghost copies older than 2.5 s are removed; the app zoom is re-applied; one synthetic resize
+  is sent so modules re-measure. Never while animating, typing, a finger down, or for a layer parked off screen.
+Kill switch: localStorage smd_fit_screen = "0" or ?fitscreen=0. window.SMD_FIT.log on the phone shows every repair.
+
+## 2026-12-17 - iPad Settings: other modules' pages open in the right pane, not rebuilt
+Owner: "all should open by side". Profile, Appearance, Apple Watch, Experimental, About pages and the shared sheet
+belong to other modules; rebuilding each as a Settings page would duplicate them. Instead, on the iPad split view the
+page that opens is placed over the right pane (`.sv2-inpane`) and the list stays live. Kill switch
+`smd_settings_pane=0`. Classic look (`smd_settings_classic=0` to undo) follows the classic sidebar: line icons,
+soft tint for the open row instead of white on solid teal. Typeface stays the Apple system face (SF Pro), as in Apple's Settings.
+
+## 2026-12-17 - Tokós gets a Clinic tab for bedside use
+Owner: "Change UI Ux to make it both usefull for teaching learning and clinical purpose rather than just learning type
+now", then "Build it . Make it perfect. No failures. Use latest standard guidelines values only no hallucinations. Merge
+and Ota". Tokós keeps Learn and Test and gains a third tab, Clinic (emergency cards, doses, dating, quick references,
+grouped calculators). Every clinical value was checked against a current named guideline and cites it; anything that could
+not be confirmed from a readable current guideline was left out, not guessed (list in modules/Tokós.md). The shared
+engine gains `host.registerHome`. Kill switch `smd_tokos_clinic`. Engine and Tokós headings now say "Reference", not
+"Sources", per the owner's standing rule.
+
+## 2026-12-18 - DeepSeek V4.1 Flash 1214 for MaiK High and all of ResearchMD
+Owner: MaiK High moves from `deepseek:v4.1@flash-1017` to `deepseek:v4.1@flash-1214` (same price on Runware, $0.15 in / $0.60 out per 1M).
+Medium stays `deepseek:v4@flash`, Low stays Luna. ResearchMD used Gemini names that Runware ignored, so Luna answered it;
+now every ResearchMD tier asks for flash-1214 first (`researchTierModel` in functions/api/research/_credits.js, also used for quotes),
+with the old Gemini tier model as the fallback. `RESEARCH_T1/T2/T3_MODEL` still pins a Gemini model. One id: `RUNWARE_DEEPSEEK_MODEL` in functions/_runware.js.
+
+## 2026-12-18 - Images in Ask MaiK (MaiK Cloud)
+The composer's camera button now works for MaiK Cloud too: up to 3 photos or PDF first pages per question, shrunk to about 1600 px JPEG
+on the phone, sent once with the question and then cleared. An image question always answers at High on flash-1214 and does not spend a
+daily High answer. Images have their own daily counter per plan (functions/_maik_images.js, KV `aiu:img:<doctor>:<IST day>`):
+Free 5, Trainee 5, Co-Resident 8, Pro 10, Physician 15, Physician Pro 20, Ultimate 30 (`MAIK_IMAGE_LIMIT_<PLAN>` overrides).
+Sign-in required; owner not limited; image answers are never cached. Cost is metered at real token usage (about Rs 0.24 for 5 report
+photos), not the flat Rs 0.35 per image. One-time notice before the first upload asks the doctor to crop out names, faces and IDs.
+On-device image reading is unchanged.
+
+## 2026-12-18 - Tokós Clinic: antenatal visits, contraception by condition, preterm and arrest cards
+Owner: "Build the rest" of the Tokós plan, on the same standard (current guideline values only, cited as Reference, merge
+and OTA). Added the antenatal schedule with the visit due now, an every-visit checklist, contraception by condition, a
+maternal cardiac arrest card, preterm, supplements and Td references, a by-problem list and copy buttons. Values that
+still could not be read in a current guideline stay out (list in modules/Tokós.md). The checklist keeps no ticks and no
+patient data. Kill switch for the new parts `smd_tokos_clinic_more`; the whole Clinic still has `smd_tokos_clinic`.
+
+## 2026-12-18 - Tokós Clinic reuses the app's drug database, calculators, kits and pathways
+Owner asked for everything left in Tokós in one run, reusing the drug database, specialty kits and other backends the
+app already has instead of new data. Tokós now links to them and adds a pregnancy and breastfeeding drug finder on the
+existing drug database, more quick references (each value read in its current guideline), a by-problem list and a
+patient board kept on the phone only for 48 hours (no sync, no names asked). Each Clinic card can be signed off in the
+Review Desk by a named reviewer. Values that no current guideline could confirm stay out (list in modules/Tokós.md).
+Kill switches `smd_tokos_clinic_wide` and `smd_tokos_board`; recovery branch `recovery/pre-tokos-all`.
+
+## 2026-12-18 - Tokós Clinic fourth round: everything a bedside O&G app should have
+Owner asked for Tokós to be far ahead of the competitor app he showed, built in one run and shipped. Added the remaining
+emergencies, a dark emergency mode with an event timer, decision trees for the common gynae presentations, cancer staging,
+abortion care, twins, postpartum and infertility cards, a library of the app's own protocols, favourites, notes and own
+protocol cards kept only on the phone, share and print, and a contraction timer. Same rule: every value read in its
+current guideline and cited as Reference; what no guideline confirmed stays out (list in modules/Tokós.md). Kill switch
+`smd_tokos_clinic_x`; recovery branch `recovery/pre-tokos-x`.
+
+## 2026-12-18 Tokós Clinic fifth round: the twelve answers, checked at their sources
+
+Built the answers Manoj gave to the twelve open clinical questions, treating each value in them as a lead and reading the
+primary guideline before it shipped. Where a newer edition existed it won: FOGSI-Gestosis-ICOG HDP 3rd edition 2026 (over
+2019), NICE NG229 updated November 2025, ACOG CPG 10 (2025, replaces PB 106), the RCOG 37a position statement (changed VTE
+points and enoxaparin bands), WHO MEC 6th edition 2025. One system per view: ACOG first with a folded Indian note; FIGO,
+NICE and ACOG CTG views kept apart; sFlt-1/PlGF read only for the assay its cut-offs belong to. Content stays
+`ai_drafted` until a named obstetrician signs off. Kill switch `smd_tokos_clinic_y`; recovery branch `recovery/pre-tokos-y`.
+
+## 2026-12-19 Drug list: the ward dose comes first, label detail under it
+
+The 81 doses came back checked (C1 to C81). A full label dose as the headline was rejected: labels are narrow, some are old
+(fixed-dose heparin) and some are unsafe as a first dose (morphine 0.1 to 0.2 mg/kg). Cancer drugs mostly keep the label dose.
+The drug list and calculator show the same lines, with the source in small print.
+Uses that are not on the label (adrenaline in arrest, levetiracetam in status) stay, marked "Guideline use, not on the label".
+
+## 2026-12-18 AnatoMotion: real 3D muscle motion, upper limb first, data bundled in the app
+
+Owner approved the real 3D biceps preview ("This is what I need. Excellent") and asked for it in the app as both a
+RadioAnatome card and its own Home module, upper limb first (arm, shoulder, forearm and hand). Built on three.js with
+BodyParts3D (CC BY 4.0) and one Z-Anatomy mesh (CC BY-SA 4.0), credits only behind the info button. The geometry pack is
+bundled in the app (about 6 MB) because stewardmd.in sends no CORS headers for static files. Supinator roots follow the
+owner: C6 mainly, with C5 and sometimes C7. Facts stay a draft until he checks a sample. Kill switch `smd_anatomotion`.
+Update (same day, owner answer 2B): the pack moved OUT of the bundle and out of git. It is served only to signed-in app
+users through the existing gated bank route (R2 `prep-bank/app/anatomotion/`), like PrepNucleus lessons and CliniX media,
+so it cannot be downloaded from the site or the public repo. Copies in the PR's earlier commits stay on GitHub.
+
+## 2026-12-19 AnatoMotion stage 2: lower limb as its own pack, same engine
+Owner (5ABC): complete the whole body, same quality, save tokens. The lower limb ships as a second server-only pack with
+its own manifest rather than one whole-body pack, so the arm still opens fast and each limb downloads only when first
+opened. One engine rebuilds its scene on a limb switch. The pipeline was split into a shared core plus one file per limb.
+Back and trunk, then head and neck, follow the same pattern.
+
+## 2026-12-19 AnatoMotion: owner checked a sample of 10 muscles
+Nine were right. Supinator now uses his text: deep branch of radial nerve (C7, C8); lateral epicondyle, radial
+collateral and annular ligaments, and supinator crest of ulna to the proximal third of the radius. This replaces the
+2026-12-18 "C6 mainly" line (that came from myotome charts; the app keeps to Moore and Gray's tables). He also asked for
+latissimus dorsi's slip from the inferior angle of the scapula (FDP already listed the interosseous membrane).
+## 2026-12-19 AnatoMotion stage 3: back and trunk as a third pack
+Same pattern as the leg: its own server-only pack and manifest, one engine. Right-side muscles over a full skeleton
+(both hip bones and rib cages), the diaphragm whole. Each vertebra and rib is its own segment so bending, turning and
+breathing move the real bones. Flat muscles get a hand-picked line of pull (ATTACH) where an attachment centroid would
+measure the wrong length. Head and neck is next (stage 4).
+
+## 2026-12-19 AnatoMotion stage 4: head and neck, with hidden markers for facial muscles
+The fourth pack completes the whole body (167 muscles). Facial muscles insert into skin, which the model does not draw,
+so each one pulls a hidden marker segment (the mouth corner, lips, chin, eyebrow, root of the nose) that slides the way
+the muscle acts; the muscle mesh stretches and shortens with it. Sphincters (orbicularis oculi and oris) and nasalis
+are shown working in place.
+
+## 2026-12-19 MaiK opens the app's tools from the doctor's words, by rules and not by a model
+Owner: "his age is 53 and creat is 1.0 weight is 63kgs tell crcl should take me to the calculator, fill it and give the
+answer". Neither MaiK Cloud, the on-device model nor EmbeddingGemma calls tools, and the tool-picking models stay removed
+(2026-11-22). `edge-router.js` decides before either engine runs, so it works the same offline, online and free.
+- All values read (`er.go`): the calculator opens by itself, filled, and its card stays in the chat with the result.
+- Sex not stated: never one number (calculators default to male). The card shows both and asks Male or Female.
+- CrCl asked without a weight: CKD-EPI 2021, and the app says that it is eGFR and not CrCl. Under 18: Schwartz.
+- A result the doctor GIVES ("crcl 25 enoxaparin dose") is a clinical question and goes to MaiK.
+- "mcqs" with no topic asks which subject or topic. Insulin opens its own calculator with the words read in; MaiK never
+  writes an insulin dose. A child's dose opens the dose calculator only when age AND weight are given.
+- Not filled: scores made of tick boxes or choices (Child-Pugh, CHA2DS2-VASc, Wells). They open for the doctor to tick.
+
+## 2026-12-20 MaiK asks before writing over a Knowledge Base page, and always streams
+Owner: "why not ask still want agent write answer ? or stream answer rather than suddenly display agents answer. make a
+hardrule streaming is always on."
+- An exact Knowledge Base match ends the turn. "Write answer" under it starts MaiK; no model runs before that tap.
+  Regenerate, Try again, Let MaiK answer and an attached photo go straight to MaiK.
+- Every answer in the chat turn is typed out where it is painted (`onDelta`, `_typeOut`), whatever the engine sent: live
+  stream, replay, offline card, lookup. About 3 s when it all lands at once. Overrides the 2026-08-24 choice to show a
+  slow answer almost at once.
+- `smd_maik_stream` and `smd_maik_native_stream` are gone. Do not add an off switch.
+- Kept: for 30 s (was 3 min) after a dead native stream, the next question uses the whole-answer call, so one question
+  is not paid for twice. It is still typed out.
+- Not covered: "Research on the web" results still appear in one piece.
+
+## 2026-12-19 AnatoMotion stage 5: drawn 3D nerves from Z-Anatomy
+Owner said yes ("a") to drawn nerve paths. BodyParts3D has no limb nerves; Z-Anatomy (already in the app's atlas) does.
+Each pack now carries its nerves, skinned over the bones like the arteries so they bend with the joints. A muscle lights
+its nerve and the trunk it branches from (pattern match on the motor nerve text, so the facts stay the one source).
+Nerves with no 3D model are not invented: those muscles keep the nerve name and root strip, with a one-line note.
+
+## 2026-12-20 AnatoMotion: Test me view and info sheet
+- Test me adds the `testing` class to the root: the effort bars hide, and on a phone a sheet pulled up to Full drops to Half (2026-12-21, after the am12 draggable sheet replaced the fixed panel), and the model is framed again, so the 3D view is bigger to tap on. On wide screens the panel stays at the side.
+- The info (i) panel is now a bottom sheet like the muscle list, with Done in its header, so Done is always on screen (owner said the floating Done was cut off).
+## 2026-12-20 Fast PDF reading on the phone: the Rust reader hands over text and scan JPEGs
+Owner: "We need rust pdf reader to run fast on phone". The existing Rust reader (`backend/research/rust-pdf`,
+lopdf, MIT; WebAssembly in the app) gained `rs_pages`: each page's own text, or a scanned page's own JPEG (never
+decoded) with the turn that stands it upright. No new library. WebAssembly in the web view, not a native plugin, so
+it ships by OTA with no store build.
+- ICU report import: a page with a text layer goes straight to the on-device parser (`SMD_AI.readTextLocal`, the
+  same `parseFieldsOnDevice` as OCR text, no vitals from flat text); a scanned page's JPEG goes to the engine chooser
+  and OCR as before, without pdf.js drawing it; anything else is drawn by pdf.js. Text pages skip the engine chooser:
+  there are no pixels to read and nothing leaves the phone. A scanner app's page (picture + invisible OCR text) is
+  still read from its picture.
+- MaiK attach: page 1's picture is the scan's own JPEG when it is one; the on-device model also gets every page's
+  text (up to 40 pages, clipped to about a third of its context). MaiK Cloud still gets page 1's picture only:
+  sending the whole report's text to the cloud is the owner's call (asked 2026-12-20).
+- ResearchMD in-phone OCR of scanned pages reads the scan's JPEG instead of drawing the page (the native background
+  job is unchanged).
+- Kill switch: `localStorage.smd_rust_pdf = "0"` sends every path back to pdf.js. pdf.js stays for page views,
+  thumbnails and every page the reader cannot hand over.
+- Not changed: MedList's PDF branch is web-only (the app's scan uses the camera), so it was left as it is.
+
+## 2026-12-21 · Owner access needs a verified email; emailed codes are capped
+
+**Decision.** Every owner-by-email check uses `verifiedEmailOf()` (never `claims.email` or a decoded token). Code
+that merges an email into claims passes only `identify().email` and marks it `email_verified`. Emailed codes are
+capped per address per day, reset routes per IP (`functions/api/auth/[[path]].js`). `/api/ai/health` gives details
+to admins only. FollowCare photo upload needs a declared length.
+
+**Why.** Firebase signs tokens for unconfirmed addresses. A per-code try limit does not limit how many codes exist.
+
+**Limit.** The caps are KV fixed windows (not atomic). An exact limit needs D1 or a Durable Object.
+
+## 2026-12-21 · Tester / reviewer login removed
+
+**Decision.** The device-only tester login is gone from the sign-in screen and `app.js`. A session it saved on a phone
+is no longer accepted and is dropped. UI test runners seed a Google-type account with `smd_sso = "0"`.
+
+**Why.** Its credentials shipped inside the app bundle (owner asked for removal).
+
+**Follow-up.** App store reviewers need a real review account before the next store submission.
+
+## 2026-12-21 · The app sends App Check on every StewardMD API call
+
+**Decision.** `app-check-init.js` wraps `fetch` and `CapacitorWebFetch` and adds `X-Firebase-AppCheck` to StewardMD API
+hosts only. Push subscriptions must be `https`.
+
+**Why.** The server gate (`requireAppCheck`) is fail-closed but most callers never sent the header. Server switch if
+attestation fails in the field: `APPCHECK_EMERGENCY_OFF=1` (auth, anonymous rejection and limits stay).
+
+## 2026-12-22 · Queue accepts a named caller where App Check cannot exist
+
+**Decision.** The queue gate passes a verified non-anonymous account or live staff session, and the routes that carry
+their own proof (`queueSelfProved`). Deck backups get a second key when `PREP_DECK_KEY_SECRET` is set (never rotate it).
+`ownerOK` also accepts an `owner` custom claim (`scripts/set-owner-claims.mjs`).
+
+**Why.** WardSynQ browsers, patients and gateways cannot attest; anonymous and credential-less calls stay refused.
+
+## 2026-12-24 · Otós (Ear, Nose and Throat) ships ON for all and free
+
+**Decision.** Otós is the fourth host on the specialty engine: Learn, Test and four labs (Hearing, Vertigo, Ear, Scope).
+ON for everyone and free at both levels while the app is in testing (owner). Content is ai_drafted with the draft mark on.
+
+**Why.** ENT had questions and lessons but nothing to practise on. The labs compute their findings from rules, so tests
+agree with each other, and need no patient photographs (no eardrum image set has a confirmed licence).
+
+**Rule.** A camera cannot mirror. The larynx is drawn front-down for the flexible scope, front-up for the mirror view.
+See [[Otós]].
+
+## 2026-12-23 · AnatoScale multi-scale 3D viewer inside RadioAnatome
+
+**Decision.** Added AnatoScale (`anatoscale-loader.js`, `anatoscale.mjs`, `anatoscale.css`, `atlas-pipeline/anatoscale_pack.mjs`, `atlas/anatoscale/`) behind `smd_anatoscale` (default ON; `?anatoscale=0` disables). Uses a separate `.atlas-as-card` catalog card, dedicated `anatoscale-v1` cache, and renders credits only on `#asInfo`. Does not alter `atlas/modules.json` or `atlas/3d/`.
+
+**Why.** Bridges whole-body anatomy (including 201 named muscles via `_MID`), regional dissections linked to RadioAnatome CT/MRI slices, and 16 molecular drug targets and organelles in a single lazy-loaded viewer without increasing boot payload or touching existing 3D assets.
+
+## 2026-12-24 · AnatoMotion viewer: one dark or light mode for the whole screen
+
+**Decision.** The viewer's sun / moon button now drives the sheet, buttons and labels as well as the 3D stage (before, the
+sheet kept the app's theme). Nearby muscles are drawn much more solid and open over the chosen muscle. After 2 s idle only
+the boxes behind the labels melt away; the words stay readable.
+
+**Why.** Owner, with two phone pictures: muscles not clearly visible, buttons not right for dark or light, "not too dark or
+not too light keeping same premiumness".
+
+## 2026-12-27 · Accessory features: 47 items from one plan, built in the cloud, finished on the Mac
+
+**Decision.** Built the web side of all packages behind `accessory-flags.js`, in one shared frame (`accessory-shell.js`). Native code
+(Apple Watch, Wear OS, AirPods and research sensor plugins) is one pull request, so the app is installed once. See [[Accessories]].
+
+**Why.** The owner asked for everything that can be done without the Mac, then one prompt for the rest. Native code cannot be built or tried
+on a device in the cloud, so it stays open until the Mac has done so.
+
+**Rules.** No score, band or cut-off without a named reference. No pass or fail where none was found (Epley positions, foot vibration,
+drawing tests, pupils). Research tools stay off until a device test and the owner's word.
+
+**Corrected.** Code Blue pauses were logged about 3 s short and the compression fraction read high. Pauses now start at the last compression.
+
+## 2026-12-28 · ResearchMD plans: paper credits, locked paper identity, fixed AI allowance
+
+**Decision.** ResearchMD paper writing is paid. It comes with Resident Pro (`pro`), Clinician Pro (`physicianpro`) and `ultimate`, not Clinician
+(`physician`). Everyone else buys Starter ₹399 a month (2 credits, short papers only), Researcher ₹499 (2 credits), Publisher ₹879 (10 credits)
+or the Thesis pass ₹2,999 once for 12 months. A short paper costs 1 credit and a study costs 2. Server flag `RMD_PLANS_ON` ("1" = on, default off).
+See [[ResearchMD]].
+
+**Rules.** The credit is spent at the first AI draft (`ai-draft` draft tasks and `manuscript_draft` jobs), charged to the project OWNER's plan.
+After that the design, the question and the data are locked, and changing one counts as a new paper. A blank question can be filled in later,
+and a first dataset can be added later. An uploaded thesis is fingerprinted, so the same thesis in another project costs nothing. A paper stays
+open for 12 months. Unused credits carry over one month, capped at 2x. A research purchase never grants Pro or a tier.
+
+**Free preview.** One per account with no plan, on `case_report_draft`, `manuscript_draft` and `manuscript_expand` through `ai-draft`, paid by us.
+The server cuts it to 140 words plus counts, so the full draft never reaches the phone.
+
+**Shortcuts (known limits).** The plan's MaiK Tokens go into the shared MaiK wallet, so they can be spent outside ResearchMD. Within one
+project the thesis document is not re-checked, because the thesis screen sends one call per section. The jobs route gives no preview.

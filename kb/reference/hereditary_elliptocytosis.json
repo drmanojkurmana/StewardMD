@@ -1,6 +1,7 @@
 {
   "id": "hereditary_elliptocytosis",
   "name": "Hereditary elliptocytosis",
+  "hyTerms": ["Hereditary elliptocytosis","spectrin self-association","protein 4.1","spectrin-actin-4.1 junctional complex","red-cell membrane skeleton","elliptical (cigar-shaped) red cells","autosomal dominant","hereditary pyropoikilocytosis","poikilocytosis","SPTA1","SPTB","EPB41","hyperbilirubinaemia","kernicterus","parvovirus B19 infection","Aplastic crisis","Direct antiglobulin test","lactate dehydrogenase","haptoglobin","reticulocyte count","Blood film","Folic acid supplementation","Red-cell transfusion","Phototherapy or exchange transfusion","pigment gallstones","Hereditary spherocytosis","Thalassaemia","Megaloblastic anaemia","Iron deficiency anaemia","haemolytic anaemia"],
   "aliases": [
     "HE",
     "SPTA1",
@@ -108,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of hereditary elliptocytosis."
+    },
+    {
+      "id": "hereditary_elliptocytosis-hereditary-elliptocytosis-pyropoikilocytosis-total-management-bsh-eha-ash",
+      "title": "Hereditary Elliptocytosis & Pyropoikilocytosis Total Management (BSH / EHA / ASH)",
+      "page": "/kb/pathways/hereditary-elliptocytosis-pyropoikilocytosis-total-management-bsh-eha-ash.html"
     }
   ],
   "tables": [
@@ -457,6 +463,20 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "hereditary-elliptocytosis-fig1",
+      "type": "image",
+      "title": "Elliptocytes in hereditary elliptocytosis",
+      "src": "v1/kb/media/hereditary-elliptocytosis-fig1.webp",
+      "alt": "Blood film showing oval, cigar-shaped and elliptical red cells with bipolar central pallor.",
+      "caption": "Blood film showing oval, cigar-shaped and elliptical red cells with bipolar central pallor. Image: Joan-Lluis Vives-Corrons, Elena Krishnevskaya, CC BY 4.0, Wikimedia Commons.",
+      "ar": 1.3321,
+      "licence": "CC BY 4.0",
+      "author": "Joan-Lluis Vives-Corrons, Elena Krishnevskaya",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peripheral_blood_smear_stained_with_MGG_from_a_patient_with_hereditary_elliptocytosis.png"
     }
   ]
 }

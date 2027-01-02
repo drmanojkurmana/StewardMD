@@ -1,6 +1,46 @@
 {
   "id": "occupational_asthma",
   "name": "Occupational asthma",
+  "hyTerms": [
+    "Sensitiser-induced occupational asthma",
+    "immunological sensitisation",
+    "IgE-mediated",
+    "high-molecular-weight proteins",
+    "airway inflammation",
+    "bronchial hyper-responsiveness",
+    "reversible airflow obstruction",
+    "Irritant-induced asthma",
+    "toxic injury to the airway epithelium",
+    "respiratory irritant",
+    "latency period",
+    "reactive airways dysfunction syndrome",
+    "high-molecular-weight sensitisers",
+    "flour",
+    "animal proteins",
+    "latex",
+    "enzymes",
+    "low-molecular-weight agents",
+    "isocyanates",
+    "colophony solder flux",
+    "wood dusts",
+    "Serial peak flow monitoring",
+    "Complete removal from the causative agent",
+    "Acute severe bronchospasm",
+    "fixed airflow obstruction",
+    "Nocturnal attacks",
+    "anaphylaxis",
+    "occupational history",
+    "occupational rhinitis",
+    "Serial peak expiratory flow diaries",
+    "Spirometry with reversibility testing",
+    "Non-specific bronchial challenge testing",
+    "Specific IgE",
+    "skin prick testing",
+    "Specific inhalation (bronchial provocation) challenge",
+    "Chronic obstructive pulmonary disease",
+    "Hypersensitivity pneumonitis",
+    "extrinsic allergic alveolitis"
+  ],
   "aliases": [
     "work-related asthma",
     "OA",
@@ -108,6 +148,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of occupational asthma."
+    },
+    {
+      "id": "occupational_asthma-occupational-asthma-total-management-ats-bts-gina",
+      "title": "Occupational Asthma Total Management (ATS / BTS / GINA)",
+      "page": "/kb/pathways/occupational-asthma-total-management-ats-bts-gina.html"
     }
   ],
   "tables": [
@@ -467,6 +512,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "occupational-asthma-fig1",
+      "type": "image",
+      "title": "Occupational Asthma Types Management",
+      "src": "v1/kb/media/occupational-asthma-fig1.webp",
+      "alt": "Sensitiser types with airway immunopathology, irritant RADS panel, PEFR work rest diary, and exposure removal plus inhaler therapy boxes",
+      "caption": "Sensitiser and irritant asthma mechanisms, PEFR diary, management. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

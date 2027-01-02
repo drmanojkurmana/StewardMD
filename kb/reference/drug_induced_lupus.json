@@ -1,6 +1,7 @@
 {
   "id": "drug_induced_lupus",
   "name": "Drug-induced lupus erythematosus",
+  "hyTerms": ["anti-histone antibody positivity","Anti-histone antibodies","anti-dsDNA","Antinuclear antibody","procainamide","hydralazine","isoniazid","minocycline","quinidine","Slow acetylators","Slow acetylator status","inhibition of DNA methylation","serositis","arthralgia","myalgia","hydroxychloroquine","Anti-TNF","pericardial or pleural effusion","proteinuria","active urinary sediment","cytopenias","homogeneous","complement levels"],
   "aliases": [
     "DILE",
     "drug-induced lupus",
@@ -62,14 +63,15 @@
     ],
     "references": [
       "Harrison's Principles of Internal Medicine",
-      "Kelley and Firestein's Textbook of Rheumatology"
+      "Kelley and Firestein's Textbook of Rheumatology",
+      "Yusuf IH, Foot B, Lotery AJ. Royal College of Ophthalmologists recommendations on monitoring for hydroxychloroquine and chloroquine users, 2020 revision. Eye 2021;35:1532-1537"
     ],
     "crossLinks": [],
     "management": [
       "Withdraw the culprit drug (classically procainamide or hydralazine), the definitive step, after which symptoms usually remit over weeks to months",
       "Relieve arthralgia, myalgia and serositis with non-steroidal anti-inflammatory drugs",
       "Use a short course of corticosteroids for significant serositis or symptoms not controlled by non-steroidal anti-inflammatory drugs",
-      "Consider hydroxychloroquine for persistent musculoskeletal or cutaneous manifestations",
+      "Consider hydroxychloroquine for persistent musculoskeletal or cutaneous manifestations; keep hydroxychloroquine at or below 5 mg/kg actual body weight a day and arrange yearly retinal screening after 5 years of use, or after 1 year with eGFR below 60, tamoxifen or a higher dose",
       "Monitor clinical resolution and manage the uncommon renal or anti-TNF-associated organ involvement as it arises",
       "Document the offending drug, advise avoidance, and reassure that serological abnormalities may persist after clinical recovery"
     ]
@@ -112,6 +114,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of drug-induced lupus erythematosus."
+    },
+    {
+      "id": "drug_induced_lupus-drug-induced-lupus-total-management-acr-eular-bsr",
+      "title": "Drug-Induced Lupus Total Management (ACR / EULAR / BSR)",
+      "page": "/kb/pathways/drug-induced-lupus-total-management-acr-eular-bsr.html"
     }
   ],
   "tables": [
@@ -159,21 +166,6 @@
       "id": "c1",
       "label": "Harrison's Principles of Internal Medicine / Kelley's Textbook of Rheumatology",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 331-2",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 233-4",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c4",
-      "label": "Tables PDF, Table 331-4",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -788,6 +780,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "drug-induced-lupus-fig1",
+      "type": "image",
+      "title": "Drug-Induced Lupus Manifestations",
+      "src": "v1/kb/media/drug-induced-lupus-fig1.webp",
+      "alt": "Medical illustration showing histone autoantibodies complexed with nucleosomal DNA, thoracic serositis with pleural and pericardial effusion, and inflammatory erythema across hand joints.",
+      "caption": "Diagram of histone autoantibody nucleosome complexes, pleuropericarditis, and bilateral hand arthritis. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

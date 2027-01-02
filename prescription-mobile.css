@@ -23,7 +23,7 @@ html body #rxSheet .rx-pt-row{margin-bottom:14px}
 html body #rxSheet .rx-pt-grid{gap:12px}
 html body #rxSheet .rx-in{font:400 16px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;min-height:48px;padding:11px 12px;border-radius:12px;background:var(--rx-soft);color:var(--rx-ink);border:1px solid transparent}
 html body #rxSheet .rx-in::placeholder{color:var(--rx-muted);opacity:1}
-html body #rxSheet .rx-in:focus{border-color:var(--rx-accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--rx-accent) 15%,transparent)}
+html body #rxSheet .rx-in:focus{outline:none;border-color:color-mix(in srgb,var(--rx-ink) 32%,var(--rx-line));box-shadow:none}
 html body #rxSheet .rx-line{overflow:visible;margin:12px 0 18px}
 html body #rxSheet .rx-line.adv{background:var(--rx-card)}
 html body #rxSheet .rx-line.unv{border-color:#d69b35}
@@ -41,7 +41,8 @@ html body #rxSheet :is(.rx-tpl-sel,.rx-tpl-btn){min-height:44px;background:var(-
 html body #rxSheet .rx-tpl-row{flex-wrap:wrap}
 html body #rxSheet .rx-sign-bar{flex-wrap:wrap;gap:8px;color:var(--rx-muted);border-color:var(--rx-line);padding:12px 2px}
 html body #rxSheet .rx-sign-dr{color:var(--rx-ink)}
-html body #rxSheet :is(button,select):focus-visible{outline:2px solid var(--rx-accent);outline-offset:3px}
+html body #rxSheet button:focus-visible{outline:2px solid var(--rx-accent);outline-offset:3px}
+html body #rxSheet select:is(:focus,:focus-visible){outline:none;box-shadow:none}
 @media(max-width:640px){html body #rxSheet{height:calc(100dvh - max(12px,env(safe-area-inset-top)))!important;max-height:calc(100dvh - max(12px,env(safe-area-inset-top)))!important;border-radius:24px 24px 0 0!important}html body #rxSheet .rx-title-main{display:block}html body #rxSheet .rx-saved-indicator{display:flex;margin-top:3px}html body #rxSheet .rx-pt-grid{grid-template-columns:minmax(0,1fr)}html body #rxSheet .rx-title-sub{max-width:210px}}
 @media(prefers-reduced-motion:reduce){html body #rxSheet,html body #rxSheet *{transition:none!important}}
 }

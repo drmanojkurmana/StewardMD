@@ -101,7 +101,8 @@
   }
 
   // Path classification
-  var STUDY_RE = /^v\d{1,3}\/(?:(?:lessons|cards)\/(?:index|[a-z0-9-]{2,80})\.json|lessons\/media\/[a-z0-9-]{2,80}\.(?:svg|webp)|kb\/media\/[a-z0-9-]{2,80}\.webp)$/;
+  // Mirrors functions/_prep_bank_gate.js: a lesson and its pictures are gated (signed-in only); the lesson list is public.
+  var STUDY_RE = /^v\d{1,3}\/(?:lessons\/index\.json|cards\/(?:index|[a-z0-9-]{2,80})\.json|kb\/media\/[a-z0-9-]{2,80}\.webp)$/;
   var CREDITS_RE = /^image-credits\.json$/;
 
   function classifyBankPath(p) {
@@ -118,7 +119,8 @@
   }
 
   function isImagePath(p) {
-    return /\.(?:webp|svg|png|jpg)$/i.test(String(p || ""));
+    // Pictures, clips and the shared 3D patient (glb). mp4 and jpeg use the same short-lived signed URL as webp (the bank streams the bytes).
+    return /\.(?:webp|svg|png|jpe?g|mp4|glb)$/i.test(String(p || ""));
   }
 
   function extractBankPath(urlOrPath) {
@@ -130,11 +132,32 @@
     return s.replace(/^\/+/, "");
   }
 
+  /* PICTURE HOST (owner 2026-12-16, slow pictures). stewardmd.in is answered from Europe for Indian networks, while the
+   * same deployment at stewardmd.pages.dev is answered from India (measured: 20 pictures in 2 s against 12 to 60 s).
+   * Pictures go there first. If that host fails, the next ones start at stewardmd.in, and the other way round.
+   * Kill switch: localStorage smd_media_host = "0". */
+  var MAIN_HOST = "https://stewardmd.in", NEAR_HOST = "https://stewardmd.pages.dev";
+  var _hosts = [NEAR_HOST, MAIN_HOST];
+  function mediaHosts() {
+    var base = String(G.SMD_API_BASE || "").replace(/\/$/, ""), killed = false;
+    try { killed = G.localStorage.getItem("smd_media_host") === "0"; } catch (e) {}
+    return base !== MAIN_HOST || killed ? [base] : _hosts.slice();
+  }
+  function mediaHostFailed(host) { if (_hosts[0] === host) _hosts.reverse(); }
+  function toHost(u, host) {
+    var s = String(u);
+    return s.indexOf(MAIN_HOST + "/api/") === 0 ? host + s.slice(MAIN_HOST.length) : s.indexOf(NEAR_HOST + "/api/") === 0 ? host + s.slice(NEAR_HOST.length) : s;
+  }
+
   // Session state (held in memory only, never written to disk or localStorage)
   var _session = null;
   var _sessionP = null;
+  // The account the session was minted for. A session never outlives a sign-out or an account switch.
+  function ssoUid() { try { return (G.SMD_SSO && G.SMD_SSO.uid && G.SMD_SSO.uid()) || ""; } catch (e) { return ""; } }
 
-  function clearSession() {
+  // clearSession(id) drops only that session: pictures refused together must not throw away the new one.
+  function clearSession(id) {
+    if (typeof id === "string" && id && (!_session || _session.sessionId !== id)) return;
     _session = null;
     _sessionP = null;
   }
@@ -152,6 +175,9 @@
   function getIdToken() {
     var tok = G.SMD_IDTOKEN ? G.SMD_IDTOKEN() : null;
     if (tok) return Promise.resolve(tok);
+    /* One sign-in (smd-sso.js, owner 2026-12-19): ask the one pipeline. It waits for Firebase to restore the saved
+     * session after the app opens, so a module opened early no longer reads "no token" as "signed out". */
+    if (G.SMD_SSO && G.SMD_SSO.token) return G.SMD_SSO.token({ wait: 10000 });
     if (G.SMD_IDTOKEN_REFRESH) {
       return G.SMD_IDTOKEN_REFRESH(4000).then(function (tk) {
         if (tk) return tk;
@@ -171,16 +197,33 @@
     return Promise.resolve(null);
   }
 
+  /* A live session is used straight away while it has at least SESSION_MIN_LEFT seconds left (a request signed now
+   * reaches the server in a second or two, and the server only checks the session is unexpired on arrival). When it
+   * has less than SESSION_REFRESH_LEFT left, a fresh one is minted in the background, so a picture or question never
+   * waits for the token + session round trips just because ten minutes passed (owner 2026-12-16, slow pictures). */
+  var SESSION_MIN_LEFT = 20, SESSION_REFRESH_LEFT = 120;
   function getSession() {
+    if (_session && _session.forUid && _session.forUid !== ssoUid()) clearSession();
     var now = Math.floor(Date.now() / 1000);
-    if (_session && _session.expiresAt && _session.expiresAt > now + 30) {
+    if (_session && _session.expiresAt && _session.expiresAt > now + SESSION_MIN_LEFT) {
+      if (_session.expiresAt <= now + SESSION_REFRESH_LEFT && !_sessionP) {
+        mintSession().catch(function () {});
+      }
       return Promise.resolve(_session);
     }
     if (_sessionP) return _sessionP;
+    return mintSession();
+  }
 
-    _sessionP = getIdToken().then(function (tok) {
+  function mintSession() {
+    if (_sessionP) return _sessionP;
+
+    // A request that never answers must not hold every later picture and question behind it.
+    var late;
+    var timeout = new Promise(function (_, rej) { late = setTimeout(function () { rej(new Error("Bank session timed out")); }, 20000); });
+    _sessionP = Promise.race([timeout, getIdToken().then(function (tok) {
       if (!tok) {
-        throw { error: "unauthorized", code: "login-required", message: "Sign in to access question bank" };
+        throw { error: "unauthorized", code: "login-required", status: 401, message: "Sign in to access question bank" };
       }
       var devId = (G.SMD_DEVICEID && G.SMD_DEVICEID()) || "unknown";
       return getPlatformAttestation().then(function (attestation) {
@@ -215,13 +258,16 @@
             sessionId: data.sessionId,
             sessionKey: data.sessionKey,
             expiresAt: data.expiresAt || (Math.floor(Date.now() / 1000) + 600),
-            uid: data.uid || ""
+            uid: data.uid || "",
+            forUid: ssoUid()
           };
+          clearTimeout(late);
           _sessionP = null;
           return _session;
         });
       });
-    }).catch(function (err) {
+    })]).catch(function (err) {
+      clearTimeout(late);
       _sessionP = null;
       throw err;
     });
@@ -251,12 +297,73 @@
     });
   }
 
+  function sessionValid() {
+    var now = Math.floor(Date.now() / 1000);
+    return !!(_session && _session.sessionKey && _session.sessionId && _session.expiresAt > now);
+  }
+
+  function ensureSession() {
+    return getSession().then(function (sess) { return sess; }, function () { return null; });
+  }
+
+  function stripSigned(u) {
+    var s = String(u || ""), hash = "", hi = s.indexOf("#");
+    if (hi >= 0) { hash = s.slice(hi); s = s.slice(0, hi); }
+    var q = s.indexOf("?");
+    if (q < 0) return s + hash;
+    var parts = s.slice(q + 1).split("&").filter(function (part) {
+      var k = part.split("=")[0];
+      return k !== "s" && k !== "exp" && k !== "sig";
+    });
+    return s.slice(0, q) + (parts.length ? "?" + parts.join("&") : "") + hash;
+  }
+
+  function isGatedImageUrl(urlOrPath) {
+    var p = extractBankPath(stripSigned(urlOrPath));
+    return isImagePath(p) && isGatedPath(p);
+  }
+
+  function alreadyResigned(el) {
+    try {
+      if (el.getAttribute && el.getAttribute("data-smd-resigned")) return true;
+      if (el.dataset && el.dataset.smdResigned) return true;
+    } catch (e) {}
+    return !!el._smdResigned;
+  }
+
+  function markResigned(el) {
+    try { el._smdResigned = 1; } catch (e) {}
+    try {
+      if (el.setAttribute) el.setAttribute("data-smd-resigned", "1");
+      else if (el.dataset) el.dataset.smdResigned = "1";
+    } catch (e) {}
+  }
+
+  function resignImg(imgEl, rawPath) {
+    if (!imgEl) return Promise.resolve(false);
+    if (alreadyResigned(imgEl)) return Promise.resolve(false);
+    var raw = rawPath || (imgEl.getAttribute ? imgEl.getAttribute("src") : null) || imgEl.src || "";
+    raw = stripSigned(raw);
+    if (!isGatedImageUrl(raw)) return Promise.resolve(false);
+    markResigned(imgEl);
+    return ensureSession().then(function (sess) {
+      if (!sess) return false;
+      var hosts = mediaHosts();
+      var signed = toHost(signImageUrl(raw), hosts[hosts.length - 1]);   // the second try uses the other host
+      if (!signed || signed === raw || signed.indexOf("sig=") < 0) return false;
+      try { if (imgEl.setAttribute) imgEl.setAttribute("src", signed); } catch (e) {}
+      try { imgEl.src = signed; } catch (e) {}
+      return true;
+    }, function () { return false; });
+  }
+
   function signImageUrl(urlOrPath) {
     var p = extractBankPath(urlOrPath);
     if (!isImagePath(p) || !isGatedPath(p)) return urlOrPath;
 
     var now = Math.floor(Date.now() / 1000);
-    if (!_session || !_session.sessionKey || !_session.sessionId || _session.expiresAt <= now) {
+    if (!sessionValid()) {
+      try { ensureSession(); } catch (e) {}
       return urlOrPath;
     }
 
@@ -264,8 +371,15 @@
     var sig = hmacSha256Hex(_session.sessionKey, p + ":" + exp);
     var query = "s=" + encodeURIComponent(_session.sessionId) + "&exp=" + exp + "&sig=" + sig;
     var sep = urlOrPath.indexOf("?") >= 0 ? "&" : "?";
-    return urlOrPath + sep + query;
+    return toHost(urlOrPath, mediaHosts()[0]) + sep + query;
   }
+
+  /* Sign-in lost (owner 2026-11-07): the saved account still shows "signed in" but Firebase has no user, so no token
+   * goes out and every gated file answers 401. Screens used to say "need a connection"; PREP_BANK_MSG(fallback) gives
+   * them the real cause and the fix while such a refusal is recent, else their own fallback text. */
+  var SIGNIN_MSG = "Your sign-in has expired, so questions cannot load. Sign in again once and every module opens.";
+  var _authFailAt = 0;
+  G.PREP_BANK_MSG = function (fallback) { return Date.now() - _authFailAt < 120000 ? SIGNIN_MSG : fallback; };
 
   function fetchBankJSON(url, retryCount) {
     var p = extractBankPath(url);
@@ -278,13 +392,23 @@
 
     // Fail open while the server is in shadow mode: if no session can be minted (no token yet, session route down),
     // ask without proof. Once PREP_BANK_ENFORCE is on the server answers 401 and that error surfaces below.
+    var signed = false;
     return signRequestHeaders(p).then(function (headers) { return headers; }, function () { return null; }).then(function (headers) {
+      signed = !!headers;
       return G.fetch(url, headers ? { method: "GET", headers: headers, cache: "no-store" } : { method: "GET", cache: "no-store" });
     }).then(function (r) {
+      if (r.status === 401 && !signed) {
+        _authFailAt = Date.now();
+        var se = new Error(SIGNIN_MSG); se.status = 401; se.code = "signin-expired";
+        throw se;
+      }
+      if (r.ok) _authFailAt = 0;
       if (r.status === 401 && (!retryCount || retryCount < 1)) {
         return r.json().catch(function () { return {}; }).then(function (j) {
-          if (j && (j.code === "invalid-session" || j.code === "session-user-mismatch" || j.code === "missing-proof" || j.code === "stale-timestamp")) {
+          if (j && (j.code === "invalid-session" || j.code === "session-user-mismatch" || j.code === "missing-proof" || j.code === "stale-timestamp" || j.code === "login-required")) {
             clearSession();
+            // A refused token (expired while the phone slept) is fetched again from Firebase before the retry.
+            if (j.code === "login-required") { try { if (G.SMD_IDTOKEN_CLEAR) G.SMD_IDTOKEN_CLEAR(); } catch (e) {} }
             return fetchBankJSON(url, (retryCount || 0) + 1);
           }
           var err = new Error(j.message || "Sign in required to access question bank");
@@ -305,7 +429,45 @@
     });
   }
 
+  /* PUBLIC MEDIA (owner 2026-11-11, Cloudflare bill): lesson and KB figures are public, immutable images. They load
+   * from the R2 bucket stewardmd-public-media at media.stewardmd.in (cached at Cloudflare's edge: no Pages Function,
+   * KV read or bank R2 read per view) instead of /api/prep/bank/. Only v<n>/lessons/media and v<n>/kb/media move;
+   * every gated file (MCQs, PYQ, radiology, MaiK images) stays behind the bank gate. A figure that is not on the media
+   * host yet (uploaded since the last sync) falls back to the bank URL once, on its load error.
+   * Kill switch: window.SMD_PUBLIC_MEDIA = "" sends everything back through the bank. */
+  var MEDIA_DEFAULT = "https://media.stewardmd.in/";
+  var PUBLIC_MEDIA_RE = /^v\d{1,3}\/(?:lessons\/media\/[a-z0-9-]{2,80}\.(?:webp|svg)|kb\/media\/[a-z0-9-]{2,80}\.webp)$/;
+  function mediaBase() {
+    var b = G.SMD_PUBLIC_MEDIA;
+    if (b === "" || b === false) return "";
+    return String(b || MEDIA_DEFAULT).replace(/\/?$/, "/");
+  }
+  /* publicMediaUrl(u) -> the media.stewardmd.in URL for a public lesson/KB figure bank URL, else u unchanged. */
+  function publicMediaUrl(u) {
+    var base = mediaBase(), s = String(u || "");
+    if (!base || s.indexOf("/api/prep/bank/") < 0) return u;
+    var p = extractBankPath(stripSigned(s));
+    return PUBLIC_MEDIA_RE.test(p) ? base + p : u;
+  }
+  /* mediaFallback(img) -> true when img was a media-host figure and now points at the bank URL instead (once). */
+  function mediaFallback(el) {
+    var base = mediaBase(), src = "";
+    try { src = (el.getAttribute && el.getAttribute("src")) || el.src || ""; } catch (e) {}
+    if (!base || src.indexOf(base) !== 0 || el._smdMediaFallback) return false;
+    el._smdMediaFallback = 1;
+    var api = String(G.SMD_PREP_BANK_API || "/api/prep/bank/").replace(/\/?$/, "/");
+    var u = api + src.slice(base.length);
+    if (u.charAt(0) === "/" && G.SMD_API_BASE) u = G.SMD_API_BASE + u;
+    try { if (el.setAttribute) el.setAttribute("src", u); } catch (e) {}
+    try { el.src = u; } catch (e) {}
+    return true;
+  }
+
   var CLIENT = {
+    mediaHosts: mediaHosts,
+    mediaHostFailed: mediaHostFailed,
+    publicMediaUrl: publicMediaUrl,
+    mediaFallback: mediaFallback,
     classifyBankPath: classifyBankPath,
     isGatedPath: isGatedPath,
     isImagePath: isImagePath,
@@ -315,8 +477,23 @@
     clearSession: clearSession,
     signRequestHeaders: signRequestHeaders,
     signImageUrl: signImageUrl,
+    ensureSession: ensureSession,
+    resignImg: resignImg,
+    isGatedImageUrl: isGatedImageUrl,
     fetchBankJSON: fetchBankJSON
   };
+
+  try {
+    if (G.document && G.document.addEventListener) {
+      G.document.addEventListener("error", function (e) {
+        var t = e && e.target;
+        if (t && t.tagName === "IMG" && !mediaFallback(t)) resignImg(t);
+      }, true);
+    }
+  } catch (e) {}
+
+  // Sign-in, sign-out or another account: the old session goes (smd-sso.js also calls clearSession on every change).
+  try { if (G.SMD_SSO && G.SMD_SSO.onChange) G.SMD_SSO.onChange(function () { clearSession(); }); } catch (e) {}
 
   G.PREP_BANK_CLIENT = CLIENT;
   if (typeof module !== "undefined" && module.exports) {

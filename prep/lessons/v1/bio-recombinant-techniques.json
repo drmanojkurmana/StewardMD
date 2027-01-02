@@ -3,7 +3,7 @@
  "module": "bio-recombinant-techniques",
  "subject": "biochemistry",
  "title": "Recombinant DNA technology and laboratory techniques",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "Restriction endonucleases are enzymes that cut DNA at specific recognition sequences called **restriction sites**. Most of these sites are palindromic, meaning the sequence reads the same in both directions on opposite strands, so both strands are cut at the same place. Bacteria use these enzymes as a defence against invading viral DNA. Cutting can leave blunt ends or **sticky ends**, which help join fragments during cloning.",
@@ -97,7 +97,7 @@
    }
   },
   {
-   "tx": "Each polymerase chain reaction cycle sequentially executes DNA denaturation, primer annealing, and extension by thermostable Taq polymerase. Repeated cycles yield exponential amplification of target DNA. PCR amplifies a target DNA segment in vitro. Each cycle has three steps in order: denaturation, annealing of primers, and extension by a thermostable DNA polymerase (Taq polymerase, from Thermus aquaticus).",
+   "tx": "Each polymerase chain reaction cycle sequentially executes **DNA** denaturation, primer annealing, and extension by thermostable Taq polymerase. Repeated cycles yield exponential amplification of target DNA. PCR amplifies a target DNA segment in vitro. Each cycle has three steps in order: denaturation, annealing of primers, and extension by a thermostable DNA polymerase (Taq polymerase, from Thermus aquaticus).",
    "say": "Each polymerase chain reaction cycle sequentially executes DNA denaturation, primer annealing, and extension by thermostable Taq polymerase. Repeated cycles yield exponential amplification of target DNA. PCR amplifies a target DNA segment in vitro. Each cycle has three steps in order: denaturation, annealing of primers, and extension by a thermostable DNA polymerase (Taq polymerase, from Thermus aquaticus).",
    "vis": {
     "kind": "image",
@@ -137,6 +137,17 @@
    }
   },
   {
+   "tx": "The bench array separates identity by molecule: the **Southern blot** reads DNA on the left gel, the **Northern blot** reports RNA with mRNA size and 28S plus 18S ribosomal bands in the centre, and the **Western blot** uses antibody detection to reveal protein bands on the right. Gels first resolve by size, then the antibody probe confers protein specificity. Recall reverse transcriptase prepares cDNA from RNA when the starting template needs conversion.",
+   "say": "Read the three panels left to right as DNA then mRNA size then antibody detected protein. Use the 28S and 18S bands to judge RNA quality and the discrete blot bands to judge expression. Remember Southern means DNA, Northern means RNA and Western means protein by antibody, with Eastern reserved for modifications.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/bio-recombinant-techniques-gen1.webp",
+    "alt": "Bench with two ultraviolet gels showing DNA and mRNA size with 28S and 18S bands beside an antibody detection blot.",
+    "caption": "Gels and immunoblot distinguishing DNA, mRNA size and antibody detected protein. Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Proteins are separated by different properties. **SDS-PAGE** separates by molecular weight, so it is the standard method for estimating molecular weight. **Gel filtration** separates by size and shape. **Ion-exchange chromatography** separates by charge. **Isoelectric focusing** finds the isoelectric point, where each protein stops in a pH gradient. **Affinity chromatography** uses specific non-covalent binding to ligands.",
    "say": "Proteins are separated by different properties. SDS-PAGE separates by molecular weight, so it is the standard method for estimating molecular weight. Gel filtration separates by size and shape. Ion-exchange chromatography separates by charge. Isoelectric focusing finds the isoelectric point. Affinity chromatography uses specific binding to ligands.",
    "vis": {
@@ -156,6 +167,51 @@
       "Affinity uses specific ligand binding"
      ]
     }
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Type II restriction endonucleases cleave double-stranded DNA at specific palindromic sequences, generating sticky or blunt ends. Polymerase chain reaction amplifies DNA fragments through cyclic denaturation at ninety-five degrees, primer annealing at fifty-five degrees, and extension at seventy-two degrees using Taq polymerase. Cloning vectors require an origin of replication, multiple cloning site, and antibiotic selection marker. Complementary DNA libraries represent expressed messenger RNA and deliberately lack non-coding introns.",
+   "say": "High-yield for the exam: Type II restriction endonucleases cleave double-stranded DNA at specific palindromic sequences, generating sticky or blunt ends. Polymerase chain reaction amplifies DNA fragments through cyclic denaturation at ninety-five degrees, primer annealing at fifty-five degrees, and extension at seventy-two degrees using Taq polymerase. Cloning vectors require an origin of replication, multiple cloning site, and antibiotic selection marker. Complementary DNA libraries represent expressed messenger RNA and deliberately lack non-coding introns.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Restriction endonuclease recognition",
+      "Four to eight base pair palindromic inverted repeat sequences"
+     ],
+     [
+      "PCR denaturation temperature",
+      "Ninety-four to ninety-six degrees Celsius to separate double strands"
+     ],
+     [
+      "PCR annealing temperature",
+      "Fifty to sixty-five degrees Celsius allowing sequence-specific primer hybridization"
+     ],
+     [
+      "PCR extension temperature",
+      "Seventy-two degrees Celsius for optimal Thermus aquaticus Taq polymerase activity"
+     ],
+     [
+      "Reverse transcriptase PCR (RT-PCR)",
+      "Uses viral reverse transcriptase to synthesize cDNA from RNA templates"
+     ],
+     [
+      "cDNA library feature",
+      "Constructed from mature mRNA, containing uninterrupted exons without genomic introns"
+     ],
+     [
+      "Essential plasmid components",
+      "Origin of replication, multiple cloning site, and antibiotic resistance marker"
+     ],
+     [
+      "Sanger sequencing termination",
+      "Dideoxynucleoside triphosphates (ddNTPs) lacking 3'-hydroxyl stop chain elongation"
+     ]
+    ]
    }
   }
  ],

@@ -1,6 +1,7 @@
 {
   "id": "necrotising_enterocolitis",
   "name": "Necrotising enterocolitis",
+  "hyTerms": ["immaturity of the preterm gut","mucosal ischaemia","Bacterial translocation","bowel-wall necrosis","pneumatosis","full-thickness necrosis","perforation","peritonitis","feed intolerance","abdominal distension","bloody stools","bilious aspirates","formula feeding","human breast milk is protective","pneumatosis intestinalis","portal venous gas","free air","modified Bell staging system","Pneumoperitoneum","disseminated intravascular coagulation","Abdominal wall erythema","spontaneous intestinal perforation","strictures","short bowel syndrome","Bowel rest","nasogastric decompression","Broad-spectrum intravenous antibiotics","parenteral nutrition"],
   "aliases": [
     "NEC"
   ],
@@ -102,6 +103,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of necrotising enterocolitis."
+    },
+    {
+      "id": "necrotising_enterocolitis-necrotising-enterocolitis-total-management-bell-staging-aap-apsa-nnf",
+      "title": "Necrotising Enterocolitis Total Management (Bell Staging / AAP / APSA / NNF)",
+      "page": "/kb/pathways/necrotising-enterocolitis-total-management-bell-staging-aap-apsa-nnf.html"
     }
   ],
   "tables": [
@@ -442,6 +448,20 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "necrotising-enterocolitis-fig1",
+      "type": "image",
+      "title": "Neonatal radiograph of necrotising enterocolitis",
+      "src": "v1/kb/media/necrotising-enterocolitis-fig1.webp",
+      "alt": "Greyscale infant abdominal X-ray with bubbly bowel lucencies highlighted by red circles.",
+      "caption": "Greyscale plain radiograph of a neonate abdomen shows gas-filled bowel loops with mottled lucencies, with two red annotation circles highlighting pneumatosis.",
+      "ar": 0.7989,
+      "licence": "CC BY-SA 3.0",
+      "author": "RadsWiki",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Necrotizing_enterocolitis_202.jpg"
     }
   ]
 }

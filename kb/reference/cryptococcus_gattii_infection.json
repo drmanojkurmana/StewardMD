@@ -1,6 +1,7 @@
 {
   "id": "cryptococcus_gattii_infection",
   "name": "Cryptococcus gattii infection",
+  "hyTerms": ["inhaling infectious propagules","polysaccharide capsule","impairs phagocytosis","neurotropism","granulomatous response","immunocompetent hosts","encapsulated environmental yeast","eucalyptus","Pacific Northwest","Cryptococcus neoformans","space-occupying mass lesions","pulmonary cryptococcomas","cerebral cryptococcomas","chronic cough","subacute meningoencephalitis","cranial nerve palsies","raised intracranial pressure","induction, consolidation, and maintenance strategy","repeated therapeutic lumbar punctures","cryptococcal antigen testing","India ink microscopy","papilloedema","mass effect","Progressive neurological deficit","Respiratory compromise","Hydrocephalus","cerebrospinal fluid diversion","fungal culture","opening pressure","Magnetic resonance imaging","Computed tomography","Species identification","HIV testing","amphotericin B","flucytosine","fluconazole","shunting","surgical resection","anti-GM-CSF autoantibodies","neurological sequelae"],
   "aliases": [
     "Cryptococcus gattii cryptococcosis",
     "C. gattii infection",
@@ -155,11 +156,6 @@
       "id": "c1",
       "label": "Mandell, Douglas, and Bennett's Principles and Practice of Infectious Diseases / IDSA cryptococcosis guidance",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 189-13",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -527,6 +523,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "cryptococcus-gattii-infection-fig1",
+      "type": "image",
+      "title": "C. gattii: Imaging & Microscopy",
+      "src": "v1/kb/media/cryptococcus-gattii-infection-fig1.webp",
+      "alt": "A composite image showing a brain MRI with a large cerebral cryptococcoma causing mass effect, alongside an India ink microscopy view of encapsulated Cryptococcus gattii yeast cells.",
+      "caption": "Neuroimaging reveals cryptococcomas; India ink microscopy shows encapsulated yeast. Illustration: StewardMD original.",
+      "ar": 1.8349
     }
   ]
 }

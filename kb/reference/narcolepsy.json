@@ -1,6 +1,7 @@
 {
   "id": "narcolepsy",
   "name": "Narcolepsy",
+  "hyTerms": ["hypocretin (orexin)-producing neurons","lateral hypothalamus","HLA-DQB1*06:02","excessive daytime sleepiness","irresistible sleep attacks","classic tetrad","sudden transient loss of muscle tone","triggered by emotion such as laughter","intrusion of REM-sleep phenomena into wakefulness","sleep paralysis","hypnagogic hallucinations","undetectable cerebrospinal fluid hypocretin (orexin)","short sleep latency","multiple sleep-onset REM periods","multiple sleep latency test","Overnight polysomnography","HLA typing for DQB1*06:02","Cerebrospinal fluid hypocretin (orexin) measurement","MRI of the brain","hypothalamic lesions","Status cataplecticus","rebound cataplexy","scheduled daytime naps","modafinil","sodium oxybate","SNRIs","lifelong disorder","adolescence or young adulthood"],
   "aliases": [
     "narcolepsy type 1",
     "narcolepsy type 2",
@@ -56,13 +57,15 @@
     ],
     "references": [
       "Harrison's Principles of Internal Medicine, 22e",
-      "Bradley's Neurology in Clinical Practice"
+      "Bradley's Neurology in Clinical Practice",
+      "FDA approval of once-at-bedtime extended-release sodium oxybate for cataplexy or daytime sleepiness in adults with narcolepsy (May 2023, REST-ON trial)",
+      "FDA Novel Drug Approvals for 2026: oveporexton for narcolepsy type 1, approved Aug 2026"
     ],
     "crossLinks": [],
     "management": [
       "Combine behavioural measures as first-line treatment of sleepiness, with scheduled daytime naps, a regular sleep schedule and good sleep hygiene",
-      "Treat excessive daytime sleepiness with wake-promoting agents such as modafinil, armodafinil, solriamfetol or pitolisant, or with stimulants such as methylphenidate or amfetamines",
-      "Treat cataplexy and other REM-intrusion symptoms with sodium oxybate, pitolisant or antidepressants with anticataplectic effect such as SNRIs, SSRIs or tricyclics",
+      "Treat excessive daytime sleepiness with wake-promoting agents such as modafinil, armodafinil, solriamfetol or pitolisant, or with stimulants such as methylphenidate or amfetamines; in narcolepsy type 1 the orexin 2 receptor agonist oveporexton (FDA approved Aug 2026) replaces the missing orexin signal; in narcolepsy type 1 the orexin 2 receptor agonist oveporexton (FDA approved Aug 2026) replaces the missing orexin signal",
+      "Treat cataplexy and other REM-intrusion symptoms with an oxybate (twice-nightly sodium oxybate, lower-sodium mixed oxybate salts, or once-at-bedtime extended-release sodium oxybate), pitolisant or antidepressants with anticataplectic effect such as SNRIs, SSRIs or tricyclics",
       "Counsel on driving and occupational safety and manage the hazard of untreated sleep attacks",
       "Screen for and manage comorbid mood disorder and disrupted nocturnal sleep",
       "Confirm the diagnosis and subtype with overnight polysomnography and multiple sleep latency testing, referring to a sleep-medicine specialist",
@@ -107,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of narcolepsy."
+    },
+    {
+      "id": "narcolepsy-narcolepsy-type-1-type-2-total-management-aasm-2021-ean",
+      "title": "Narcolepsy (Type 1 & Type 2) Total Management (AASM 2021 / EAN)",
+      "page": "/kb/pathways/narcolepsy-type-1-type-2-total-management-aasm-2021-ean.html"
     }
   ],
   "tables": [
@@ -154,16 +162,6 @@
       "id": "c1",
       "label": "Harrison's Principles of Internal Medicine / Bradley's Neurology in Clinical Practice",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 315-1",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 265-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -301,7 +299,7 @@
           "parameter": "Anticataplectic therapy",
           "cells": [
             {
-              "text": "Sodium oxybate, pitolisant, or antidepressants with anticataplectic effect such as SNRIs, SSRIs or tricyclics"
+              "text": "Oxybate (twice nightly, low-sodium, or once-at-bedtime extended release), pitolisant, or antidepressants with anticataplectic effect such as SNRIs, SSRIs or tricyclics"
             }
           ],
           "cite": "c1"

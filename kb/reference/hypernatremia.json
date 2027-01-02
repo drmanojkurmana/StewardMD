@@ -1,6 +1,7 @@
 {
   "id": "hypernatremia",
   "name": "Hypernatraemia",
+  "hyTerms": ["water deficit","plasma osmolality","thirst","antidiuretic hormone","osmotic diuresis","Central diabetes insipidus","renal resistance","volume expansion","shrinkage of brain cells","neurological manifestations","intracellular solutes","hypotonic water loss","urine osmolality","renal concentrating defect","lethargy","irritability","seizures","coma","cerebral oedema","desmopressin","Depressed consciousness","volume depletion","haemodynamic compromise","volume status","urine volume","Water deprivation testing","Blood glucose","hypertonic fluids","pituitary evaluation","Nephrogenic diabetes insipidus","hyperglycaemia","mannitol","Sodium overload","enteral water","dextrose solutions","thiazide diuretic","dietary solute restriction","Frequent serum sodium monitoring","airway protection"],
   "aliases": [
     "hypernatremia",
     "hypertonic dehydration",
@@ -107,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of hypernatraemia."
+    },
+    {
+      "id": "hypernatremia-hypernatraemia-total-management-ese-nejm-icmr-api",
+      "title": "Hypernatraemia Total Management (ESE / NEJM / ICMR-API)",
+      "page": "/kb/pathways/hypernatraemia-total-management-ese-nejm-icmr-api.html"
     }
   ],
   "tables": [
@@ -474,6 +480,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "hypernatremia-fig1",
+      "type": "image",
+      "title": "Hypernatraemia Neuronal and Intracranial Pathophysiology",
+      "src": "v1/kb/media/hypernatremia-fig1.webp",
+      "alt": "Illustration of hypernatraemia pathophysiology showing neuronal shrinkage due to osmotic water efflux into hypertonic extracellular fluid and coronal brain section with bridging vein tear and subdural haemorrhage.",
+      "caption": "Neuronal shrinkage from osmotic water efflux and subdural haematoma from bridging vein tear. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

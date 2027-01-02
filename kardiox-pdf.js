@@ -64,7 +64,7 @@
       analyze(f).then(function (r) {
         if (r.ok) resultSheet(r.json);
         else toast((r.json && r.json.detail) || "Could not read this ECG PDF");
-      }).catch(function () { toast("Import failed — check connection"); })
+      }).catch(function () { toast("Import failed: check connection"); })
         .then(function () { try { inp.remove(); } catch (e) {} });
     });
     document.body.appendChild(inp); inp.click();

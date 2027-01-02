@@ -1,6 +1,7 @@
 {
   "id": "rasmussen_encephalitis",
   "name": "Rasmussen encephalitis",
+  "hyTerms": ["Epilepsia partialis continua","drug-resistant focal seizures","progressive hemiparesis","cognitive decline","language impairment","progressive unilateral hemispheric atrophy","T-cell-dominant perivascular inflammation","microglial nodules","reactive gliosis","neuronal loss","unihemispheric slowing","epileptiform activity","oligoclonal bands","tacrolimus or rituximab","Functional hemispherectomy","hemispheric disconnection","fixed hemiparesis","Hemimegalencephaly","Sturge-Weber syndrome","MELAS","Focal cortical dysplasia","PET or SPECT"],
   "aliases": [
     "Rasmussen syndrome",
     "chronic focal encephalitis",
@@ -106,6 +107,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of rasmussen encephalitis."
+    },
+    {
+      "id": "rasmussen_encephalitis-rasmussen-encephalitis-total-management-european-consensus-aan-ilae",
+      "title": "Rasmussen Encephalitis Total Management (European Consensus / AAN / ILAE)",
+      "page": "/kb/pathways/rasmussen-encephalitis-total-management-european-consensus-aan-ilae.html"
     }
   ],
   "tables": [
@@ -379,6 +385,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "rasmussen-encephalitis-fig1",
+      "type": "image",
+      "title": "Rasmussen Encephalitis MRI Stages",
+      "src": "v1/kb/media/rasmussen-encephalitis-fig1.webp",
+      "alt": "Two axial brain MRI scans showing early focal hyperintensity and late unihemispheric atrophy with clinical text",
+      "caption": "Axial brain MRI in early and late Rasmussen encephalitis. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

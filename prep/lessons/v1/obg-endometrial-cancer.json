@@ -3,7 +3,7 @@
  "module": "obg-endometrial-cancer",
  "subject": "obstetrics-gynaecology",
  "title": "Endometrial carcinoma: Bokhman dual pathogenesis, Lynch syndrome and FIGO staging",
- "minutes": 6,
+ "minutes": 5,
  "steps": [
   {
    "tx": "Endometrial carcinoma is the most common gynaecological malignancy in developed nations. Clinically, over ninety percent of affected women present early with **postmenopausal bleeding**. In postmenopausal patients presenting with abnormal spotting, transvaginal ultrasound measurement of the endometrial stripe provides high negative predictive value. A stripe thickness exceeding four millimeters mandates histological confirmation via outpatient Pipelle biopsy.",
@@ -42,6 +42,17 @@
       "Hysteroscopy and targeted biopsy"
      ]
     ]
+   }
+  },
+  {
+   "tx": "The scan measures the bright endometrial stripe between the darker myometrial walls, with a marker at the four millimetre threshold. In a woman with **postmenopausal bleeding**, measuring the **endometrial stripe** triages risk. Thickness above four millimetres needs histological confirmation by outpatient **Pipelle biopsy**. Thin reassuring linings are watched, with repeat review if bleeding recurs.",
+   "say": "The ultrasound places calipers across the pale lining of the womb against the darker muscle, marked at the four millimetre limit. After the menopause any bleeding needs this measurement, and a thicker lining must be sampled with a small clinic biopsy. A thin lining is reassuring but needs review if bleeding returns.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/obg-endometrial-cancer-gen1.webp",
+    "alt": "Transvaginal ultrasound measuring the endometrial stripe beside myometrium with a four millimetre threshold mark.",
+    "caption": "Endometrial stripe measured against the four millimetre threshold. Illustration: StewardMD original.",
+    "ar": 1.3393
    }
   },
   {
@@ -123,6 +134,51 @@
       "Invasion of bladder/bowel mucosa (IVA) or distant organ (IVB)",
       "Advanced metastatic disease",
       "Systemic chemotherapy (carboplatin/paclitaxel)"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Endometrial carcinoma presents with postmenopausal bleeding. Stripe thickness over 4 mm needs Pipelle biopsy. Type I cancer is estrogen driven, often from atypical hyperplasia, with PTEN change. Type II serous cancer arises in atrophy, has TP53 mutation and spreads early. Lynch syndrome carries forty to sixty percent lifetime endometrial risk, so test every tumour. Stage IA invades under 50 percent of the muscle.",
+   "say": "High-yield for the exam: Endometrial carcinoma presents with postmenopausal bleeding. Stripe thickness over 4 mm needs Pipelle biopsy. Type I cancer is estrogen driven, often from atypical hyperplasia, with PTEN change. Type II serous cancer arises in atrophy, has TP53 mutation and spreads early. Lynch syndrome carries forty to sixty percent lifetime endometrial risk, so test every tumour. Stage IA invades under 50 percent of the muscle.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Usual symptom",
+      "Postmenopausal bleeding"
+     ],
+     [
+      "Stripe over 4 mm",
+      "Outpatient Pipelle biopsy"
+     ],
+     [
+      "Type I",
+      "Estrogen, hyperplasia, PTEN"
+     ],
+     [
+      "Type II",
+      "Serous, atrophy, TP53"
+     ],
+     [
+      "Lynch genes",
+      "Mismatch repair mutation"
+     ],
+     [
+      "Lifetime risk",
+      "Forty to sixty percent"
+     ],
+     [
+      "Stage IA",
+      "Under 50 percent myometrium"
+     ],
+     [
+      "Operation",
+      "Hysterectomy and sentinel nodes"
      ]
     ]
    }

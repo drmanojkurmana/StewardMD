@@ -1,6 +1,7 @@
 {
   "id": "neuromyelitis_optica",
   "name": "Neuromyelitis Optica",
+  "hyTerms": ["aquaporin-4","astrocyte foot processes","complement deposition","astrocyte cytolysis","antibody-dependent cell-mediated cytotoxicity","TH17","glial fibrillary acidic protein","GFAP","IL-6","female-predominant","9:1","bilateral","longitudinally extensive","three or more contiguous vertebral segments","cloud-like","oligoclonal bands","fewer than 20%","about 90%","myelin oligodendrocyte glycoprotein","MOG","myasthenia gravis","Hashimoto's thyroiditis","varicella-zoster virus","Epstein-Barr virus","area postrema","Intractable hiccups, nausea, or vomiting","symptomatic narcolepsy","cell-based assay","eculizumab","satralizumab","inebilizumab","rituximab","plasma exchange","interferon-beta, natalizumab and fingolimod","2015 International Consensus Diagnostic Criteria"],
   "system": "Nervous system",
   "class": "non_infective",
   "chapter": 456,
@@ -85,13 +86,14 @@
       "Harrison 22e p.3590",
       "Harrison 22e p.3591",
       "Harrison 22e p.3592",
-      "Harrison 22e p.3565"
+      "Harrison 22e p.3565",
+      "FDA approval of ravulizumab for adults with AQP4 antibody-positive NMOSD (Mar 2024); CHAMPION-NMOSD trial"
     ],
     "crossLinks": [],
     "management": [
       "Treat acute attacks promptly with high-dose intravenous corticosteroids to limit attack-related injury",
       "Use plasma exchange for severe or steroid-refractory attacks, which is critical because attacks drive permanent disability",
-      "Prevent relapses with long-term immunotherapy such as rituximab or an approved monoclonal agent targeting complement (eculizumab), the interleukin-6 receptor (satralizumab) or CD19 (inebilizumab)",
+      "Prevent relapses with long-term immunotherapy such as rituximab or an approved monoclonal agent targeting complement (eculizumab, or ravulizumab every 8 weeks, FDA-approved Mar 2024 for AQP4-positive disease), the interleukin-6 receptor (satralizumab) or CD19 (inebilizumab)",
       "Use oral immunosuppression with azathioprine or mycophenolate mofetil under corticosteroid cover where biologics are unavailable",
       "Avoid multiple sclerosis disease-modifying drugs such as interferon-beta, natalizumab and fingolimod, which can worsen the disorder",
       "Provide rehabilitation and symptomatic care for residual visual loss, spasticity, neuropathic pain and bladder dysfunction, with vigilance for respiratory compromise from cervical myelitis",
@@ -129,6 +131,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of neuromyelitis optica."
+    },
+    {
+      "id": "neuromyelitis_optica-neuromyelitis-optica-spectrum-disorder-nmosd-total-management-nemos-2024-aan-ian",
+      "title": "Neuromyelitis Optica Spectrum Disorder (NMOSD) Total Management (NEMOS 2024 / AAN / IAN)",
+      "page": "/kb/pathways/neuromyelitis-optica-spectrum-disorder-nmosd-total-management-nemos-2024-aan-ian.html"
     }
   ],
   "tables": [
@@ -650,6 +657,17 @@
           "label": "No"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "neuromyelitis-optica-fig1",
+      "type": "image",
+      "title": "Neuromyelitis Optica Lesions",
+      "src": "v1/kb/media/neuromyelitis-optica-fig1.webp",
+      "alt": "Medical illustration of brain and spinal cord lesion sites, astrocyte end foot anti AQP4 attack with complement, granulocyte infiltration, demyelination, and sagittal MRI showing longitudinally extensive myelitis.",
+      "caption": "Illustration of optic nerve and spinal lesions with AQP4 autoimmunity mechanism. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

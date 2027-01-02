@@ -3,17 +3,17 @@
  "module": "srh-novel-therapies",
  "subject": "ss-rheumatology-immunology",
  "title": "Novel immunotherapies in SLE: anifrolumab safety and the emerging pipeline",
- "minutes": 5,
+ "minutes": 6,
  "steps": [
   {
    "tx": "**Anifrolumab** is a human IgG1 monoclonal antibody that binds the **type I interferon receptor** subunit IFNAR1, blocking signalling from all type I interferons. It is used in moderate to severe systemic lupus erythematosus with high interferon activity. Because it blocks the receptor rather than one cytokine, it dampens the interferon gene signature seen in many patients.",
    "say": "Anifrolumab is a human IgG1 monoclonal antibody that binds the type I interferon receptor subunit IFNAR1, blocking signalling from all type I interferons. It is used in moderate to severe systemic lupus erythematosus with high interferon activity. Because it blocks the receptor rather than one cytokine, it dampens the interferon gene signature seen in many patients.",
    "vis": {
     "kind": "image",
-    "src": "v1/lessons/media/srh-novel-therapies-fig1.webp",
-    "alt": "Diagram showing anifrolumab binding IFNAR1 receptor, preventing type I interferons from initiating cell signaling in SLE.",
-    "caption": "Anifrolumab blocks type I interferon signaling. Image: Alina Tscherne Pablo Guardado-Calvo Jordan J. Clark Robert Krause Flor, CC BY 4.0, Wikimedia Commons.",
-    "ar": 1.3994
+    "src": "v1/kb/media/sle-flare-fig1.webp",
+    "alt": "Diagram of systemic lupus erythematosus pathophysiology with plasmacytoid type I interferon production, immune complex deposition, malar rash, nephritis and serositis.",
+    "caption": "Type I interferons drive systemic lupus erythematosus; anifrolumab blocks this axis at IFNAR1. Illustration: StewardMD.",
+    "ar": 1.3405
    }
   },
   {
@@ -85,9 +85,65 @@
    }
   },
   {
+   "tx": "The leg photo shows hot spreading **erythema** of active **cellulitis**, labelled to hold therapy with no dose halving. This captures the rule that serious **infection** pauses **anifrolumab** until full resolution before restart. Even a stable afebrile patient keeps the dose withheld. For exams, link spreading shin redness on therapy to withholding the biologic and treating first.",
+   "say": "This leg shows a red, swollen and spreading patch of cellulitis on the shin. When such an active infection appears during this lupus therapy, the lesson says to withhold the drug rather than carry on or halve the dose. Treatment restarts only after the infection has cleared. Spotting spreading redness should therefore mean pause and treat first.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/srh-novel-therapies-gen1.webp",
+    "alt": "Photo shows a spreading red swollen patch of cellulitis across the shin.",
+    "caption": "Spreading shin erythema means pausing therapy until resolution. Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Trial data showed that **higher dosing** of anifrolumab gave more severe adverse events and more discontinuations, without clearly better efficacy. Patients should not receive a stronger regimen in the hope of a better response. Combining anifrolumab with another biologic is also not recommended, since this combination has not been studied in trials.",
    "say": "Trial data showed that higher dosing of anifrolumab gave more severe adverse events and more discontinuations, without clearly better efficacy. Patients should not receive a stronger regimen in the hope of a better response. Combining anifrolumab with another biologic is also not recommended, since this combination has not been studied in trials.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Anifrolumab blocks receptor subunit IFNAR1, stopping all type I interferons. It suits moderate to severe lupus with high interferon activity. Clearance is by catabolism, so an eGFR of 45 needs no dose cut. Hold the drug for serious infection, including cellulitis, until it resolves. Do not halve the dose. Herpes zoster is the linked infection. Higher doses caused more harm without clearer benefit.",
+   "say": "High-yield for the exam: Anifrolumab blocks receptor subunit IFNAR1, stopping all type I interferons. It suits moderate to severe lupus with high interferon activity. Clearance is by catabolism, so an eGFR of 45 needs no dose cut. Hold the drug for serious infection, including cellulitis, until it resolves. Do not halve the dose. Herpes zoster is the linked infection. Higher doses caused more harm without clearer benefit.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Target",
+      "IFNAR1, all type I interferons"
+     ],
+     [
+      "Who gets it",
+      "Moderate to severe high interferon lupus"
+     ],
+     [
+      "Kidney dosing",
+      "eGFR 45 needs no reduction"
+     ],
+     [
+      "Clearance",
+      "Catabolism, not renal excretion"
+     ],
+     [
+      "Infection rule",
+      "Hold until fully resolved"
+     ],
+     [
+      "Do not",
+      "Halve the dose during cellulitis"
+     ],
+     [
+      "Linked infection",
+      "Herpes zoster"
+     ],
+     [
+      "Combo ban",
+      "No second biologic"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [

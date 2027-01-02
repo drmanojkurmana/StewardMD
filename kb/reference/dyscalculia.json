@@ -1,0 +1,207 @@
+{
+  "id": "dyscalculia",
+  "name": "Dyscalculia (specific learning disorder in maths)",
+  "hyTerms": [
+    "Standard maths test",
+    "Vision and hearing",
+    "School, family and development history",
+    "Screen for dyslexia, ADHD, anxiety and depression",
+    "Intellectual disability",
+    "Poor or missed schooling",
+    "Vision or hearing problem",
+    "Anxiety or school refusal",
+    "Brain disease or injury",
+    "Training in the weak maths skills",
+    "Start early",
+    "Treat reading, attention or mood problems",
+    "Review at least once a year"
+  ],
+  "aliases": [
+    "maths learning disorder",
+    "developmental dyscalculia",
+    "number blindness"
+  ],
+  "class": "non_infective",
+  "system": "Paediatrics / Neurodevelopmental",
+  "specialty": "Paediatrics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Haberstroh S, Schulte-Korne G. The diagnosis and treatment of dyscalculia. Deutsches Arzteblatt International, 2019",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Lasting trouble with basic arithmetic that low intelligence or poor teaching does not explain",
+      "Affects 3 to 7 percent of children and adults",
+      "A schoolchild who still counts on fingers for easy sums is a typical sign",
+      "30 to 40 percent also have dyslexia, and 10 to 20 percent have ADHD",
+      "Early one-to-one training works best"
+    ],
+    "pathophysiology": "The brain has trouble handling numbers and quantities. It runs in families, and premature birth and some genetic conditions are linked.",
+    "additionalDifferentials": [
+      "Intellectual disability: IQ below 70",
+      "Poor or missed schooling",
+      "Vision or hearing problem",
+      "Anxiety or school refusal",
+      "Brain disease or injury"
+    ],
+    "additionalInvestigations": [
+      "Standard maths test: Clearly below the level for age or school year",
+      "Vision and hearing: Exclude an uncorrected problem",
+      "School, family and development history: Teaching, absences and stress",
+      "Screen for dyslexia, ADHD, anxiety and depression: Common partners"
+    ],
+    "redFlags": [
+      "Signs of brain disease or injury",
+      "Missing school, low mood or anxiety"
+    ],
+    "prognosis": "Without help it can lead to school failure, and later to unemployment and depression.",
+    "pitfalls": [
+      "Waiting instead of starting early",
+      "Missing a linked reading, attention or mood problem"
+    ],
+    "management": [
+      "Training in the weak maths skills: By a trained specialist, one to one, at least 45 minutes a session",
+      "Start early: Even before school in children at risk",
+      "Treat reading, attention or mood problems: If present",
+      "Review at least once a year: Need for support"
+    ],
+    "references": [
+      "Haberstroh S, Schulte-Korne G. The diagnosis and treatment of dyscalculia. Deutsches Arzteblatt International, 2019. https://pmc.ncbi.nlm.nih.gov/articles/PMC6440373"
+    ],
+    "crossLinks": [
+      "dyslexia",
+      "dysgraphia"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Haberstroh S, Schulte-Korne G. The diagnosis and treatment of dyscalculia. Deutsches Arzteblatt International, 2019",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6440373"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "dyscalculia-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Standard maths test",
+          "cells": [
+            {
+              "text": "Clearly below the level for age or school year"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Vision and hearing",
+          "cells": [
+            {
+              "text": "Exclude an uncorrected problem"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "School, family and development history",
+          "cells": [
+            {
+              "text": "Teaching, absences and stress"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Screen for dyslexia, ADHD, anxiety and depression",
+          "cells": [
+            {
+              "text": "Common partners"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "dyscalculia-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Intellectual disability",
+          "cells": [
+            {
+              "text": "IQ below 70"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "dyscalculia-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Training in the weak maths skills",
+          "cells": [
+            {
+              "text": "By a trained specialist, one to one, at least 45 minutes a session"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Start early",
+          "cells": [
+            {
+              "text": "Even before school in children at risk"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat reading, attention or mood problems",
+          "cells": [
+            {
+              "text": "If present"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Review at least once a year",
+          "cells": [
+            {
+              "text": "Need for support"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

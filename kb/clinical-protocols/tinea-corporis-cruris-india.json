@@ -1,0 +1,134 @@
+{
+ "id": "tinea-corporis-cruris-india",
+ "title": "Ringworm: tinea corporis, cruris, pedis and nails (India, ICMR)",
+ "subject": "rheumatology-dermatology",
+ "population": "Adults and children",
+ "basis": "india",
+ "setting": "Primary care, outpatient clinic",
+ "aliases": [
+  "tinea",
+  "ringworm",
+  "tinea corporis",
+  "tinea cruris",
+  "jock itch",
+  "tinea pedis",
+  "athlete's foot",
+  "tinea manuum",
+  "dermatophytosis",
+  "dermatophyte infection",
+  "onychomycosis",
+  "tinea unguium",
+  "tinea incognito",
+  "fungal skin infection"
+ ],
+ "summary": "Stop every steroid cream. Limited patches: an antifungal cream twice a day. Extensive disease: an oral antifungal, with cream only on the worst patches. Treat until all lesions have completely cleared, usually 3 to 8 weeks or longer. Treat affected family members (ICMR 2022).",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Itchy, scaly, ring-like patch with a red active edge. Check groins, buttocks, nails, palms and soles, and ask about family members.",
+    "After steroid cream the ring may be broken, scaling may be slight and pigmentation may be marked (tinea incognito)."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Investigations",
+   "items": [
+    "Doubtful case: KOH microscopy of scales for septate hyphae. Culture is not needed routinely."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Limited tinea corporis or cruris: one antifungal cream twice a day.",
+    "Extensive disease: creams alone are not practical. Give an oral antifungal and use cream only on the most bothersome patches.",
+    "Continue until all lesions have completely resolved: 3 to 8 weeks or more, longer with palm or sole involvement or long steroid use. Review every 2 weeks.",
+    "Never use a steroid-containing cream, alone or in a combination product.",
+    "Children: prefer topical treatment in younger children, and look for infection in parents and carers.",
+    "Pregnancy: prefer topical treatment only; miconazole and clotrimazole have the most safety data.",
+    "Nails: lacquer if less than 50% of the nail is involved and the lunula is spared, or if oral drugs are contraindicated; otherwise oral treatment."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "Refer",
+   "items": [
+    "Very extensive or recurrent infection, little improvement after 4 weeks of regular treatment, or no cure despite good adherence.",
+    "Pregnancy, breastfeeding, or liver, kidney or heart disease. History of prolonged steroid use."
+   ]
+  },
+  {
+   "kind": "disposition",
+   "title": "Advice",
+   "items": [
+    "Bathe daily and dry well. Do not share towels or clothes or re-wear unwashed clothes. Wash clothes separately in hot water and dry them inside out in the sun.",
+    "Do not stop early or buy creams without advice."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Clotrimazole 1% or 2%, miconazole 2%, terbinafine 1% or ketoconazole 2% cream",
+   "dose": "Apply twice daily",
+   "notes": "Choose one."
+  },
+  {
+   "name": "Terbinafine (adult, oral)",
+   "dose": "250 mg orally twice daily until clear",
+   "notes": "ICMR dose. Product labels commonly use 250 mg once daily. Avoid in liver disease."
+  },
+  {
+   "name": "Griseofulvin (adult, oral)",
+   "dose": "500 mg orally twice daily until clear",
+   "notes": "Alternative to terbinafine."
+  },
+  {
+   "name": "Fluconazole (adult, oral)",
+   "dose": "50 to 150 mg orally once daily until clear",
+   "notes": "Alternative to terbinafine."
+  },
+  {
+   "name": "Terbinafine (child, oral)",
+   "dose": "3 to 6 mg/kg/day; under 20 kg 62.5 mg, 20 to 40 kg 125 mg, over 40 kg 250 mg daily"
+  },
+  {
+   "name": "Fluconazole (child, oral)",
+   "dose": "6 mg/kg/day"
+  },
+  {
+   "name": "Griseofulvin (child, oral)",
+   "dose": "10 to 20 mg/kg/day"
+  },
+  {
+   "name": "Terbinafine (nail infection, adult)",
+   "dose": "250 mg orally twice daily: 6 weeks for fingernails, 12 weeks for toenails"
+  },
+  {
+   "name": "Itraconazole (nail infection, adult)",
+   "dose": "100 mg orally twice daily for 12 weeks, or 200 mg twice daily for 7 days a month: 2 pulses for fingernails, 3 for toenails",
+   "notes": "Avoid in heart failure."
+  },
+  {
+   "name": "Amorolfine 5% nail lacquer",
+   "dose": "Once a week"
+  },
+  {
+   "name": "Ciclopirox 8% nail lacquer",
+   "dose": "Three times a week"
+  }
+ ],
+ "sources": [
+  {
+   "org": "ICMR / Department of Health Research, India",
+   "title": "Standard Treatment Workflow: Dermatophytoses",
+   "year": 2022,
+   "url": "https://icmr.gov.in/icmrobject/uploads/STWs/1725967367_dermatophytoses.pdf"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

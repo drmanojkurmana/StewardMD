@@ -1,6 +1,7 @@
 {
   "id": "impetigo",
   "name": "Impetigo",
+  "hyTerms": ["Staphylococcus aureus and Streptococcus pyogenes","exfoliative toxins","desmoglein-1","golden-yellow (honey-coloured) crusts","around the nose and mouth","flaccid blisters","collarette of scale","highly contagious","post-streptococcal glomerulonephritis","dark urine or oedema","staphylococcal carriage","decolonisation","Rapidly spreading erythema","staphylococcal scalded skin syndrome","eczema herpeticum","punched-out erosions","Bacterial swab of exudate","Nasal and skin swabs","Urinalysis and blood pressure monitoring","fusidic acid or mupirocin","flucloxacillin","not sharing towels","Exclusion from school or nursery","heals without scarring"],
   "aliases": [
     "impetigo contagiosa",
     "school sores",
@@ -56,13 +57,15 @@
     ],
     "references": [
       "Fitzpatrick's Dermatology",
-      "Rook's Textbook of Dermatology"
+      "Rook's Textbook of Dermatology",
+      "NICE guideline NG153: Impetigo: antimicrobial prescribing, 2020 (updated 2022)"
     ],
     "crossLinks": [],
     "management": [
-      "Topical antibacterial therapy such as fusidic acid or mupirocin, or topical hydrogen peroxide, for localised non-bullous disease",
-      "Oral antibiotics active against staphylococci and streptococci, such as flucloxacillin or a macrolide in penicillin allergy, for widespread, bullous or systemically unwell cases, guided by local resistance patterns",
+      "Hydrogen peroxide 1% cream for 5 days first for localised non-bullous disease in a well patient; topical fusidic acid if that is unsuitable or fails, and mupirocin if fusidic acid resistance is suspected",
+      "Oral flucloxacillin for 5 days, or clarithromycin in penicillin allergy (erythromycin in pregnancy), for bullous impetigo or a patient who is systemically unwell or at high risk; widespread non-bullous disease can take either a topical or an oral course, guided by local resistance patterns",
       "Hygiene measures including handwashing, not sharing towels and keeping lesions covered to reduce transmission",
+      "Do not combine topical and oral antibiotics; a 5-day course is usually enough, extended to 7 days by judgement, and a skin swab is worth sending after a failed course or in recurrent disease",
       "Identify and treat any underlying skin condition such as eczema, insect bites or scabies",
       "Staphylococcal decolonisation with nasal and skin antiseptics in recurrent disease with confirmed carriage",
       "Exclusion from school or nursery until lesions have crusted or antibiotic treatment has been under way for the recommended period",
@@ -99,7 +102,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: Topical antibacterial therapy such as fusidic acid or mupirocin, or topical hydrogen peroxide, for localised non-bullous disease"
+          "action": "Targeted management: Hydrogen peroxide 1% cream for 5 days first for localised non-bullous disease in a well patient; topical fusidic acid if that is unsuitable or fails, and mupirocin if fusidic acid resistance is suspected"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -107,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of impetigo."
+    },
+    {
+      "id": "impetigo-impetigo-total-management-idsa-nice-ng153-iap-iadvl-india",
+      "title": "Impetigo Total Management (IDSA / NICE NG153 / IAP-IADVL India)",
+      "page": "/kb/pathways/impetigo-total-management-idsa-nice-ng153-iap-iadvl-india.html"
     }
   ],
   "tables": [
@@ -136,7 +144,7 @@
         ],
         [
           "Management Strategy",
-          "Topical antibacterial therapy such as fusidic acid or mupirocin, or topical hydrogen peroxide, for localised non-bullous disease",
+          "Hydrogen peroxide 1% cream for 5 days first for localised non-bullous disease; topical fusidic acid if unsuitable",
           "Core treatment modality"
         ],
         [
@@ -154,21 +162,6 @@
       "id": "c1",
       "label": "Fitzpatrick's Dermatology / Rook's Textbook of Dermatology",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 135-3",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 136-1",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c4",
-      "label": "Tables PDF, Table 52-5",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -279,7 +272,7 @@
           "parameter": "Topical antibacterials",
           "cells": [
             {
-              "text": "Fusidic acid or mupirocin, or topical hydrogen peroxide, for localised non-bullous disease"
+              "text": "Hydrogen peroxide 1% cream first for localised non-bullous disease; fusidic acid if unsuitable, mupirocin if fusidic acid resistance"
             }
           ],
           "cite": "c1"
@@ -288,7 +281,7 @@
           "parameter": "Oral antibiotics",
           "cells": [
             {
-              "text": "Flucloxacillin, or a macrolide in penicillin allergy, for widespread, bullous or unwell cases"
+              "text": "Flucloxacillin for 5 days, or clarithromycin in penicillin allergy, for bullous, unwell or high-risk cases; never with a topical antibiotic"
             }
           ],
           "cite": "c1"
@@ -582,7 +575,7 @@
           "cite": "c3"
         }
       ],
-      "footnote": "Source footnotes (a) on enterococci and (b) on anaerobic streptococci are not legible in the transcription."
+      "footnote": "Reference footnotes (a) on enterococci and (b) on anaerobic streptococci are not legible in the transcription."
     },
     {
       "id": "impetigo-ddx-2",
@@ -703,7 +696,7 @@
         {
           "id": "n7",
           "type": "action",
-          "text": "Topical fusidic acid or mupirocin for localised disease",
+          "text": "Hydrogen peroxide 1% cream for localised disease, then topical fusidic acid",
           "cite": "c1"
         },
         {
@@ -799,6 +792,20 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "impetigo-fig1",
+      "type": "image",
+      "title": "Bullous impetigo of the limb",
+      "src": "v1/kb/media/impetigo-fig1.webp",
+      "alt": "Limb with large tense bullae and ruptured blisters with moist erosions in bullous impetigo.",
+      "caption": "Tense bullae and moist erosions on the limb in bullous impetigo. Image: Masryyy, CC BY-SA 4.0, Wikimedia Commons.",
+      "ar": 0.5625,
+      "licence": "CC BY-SA 4.0",
+      "author": "Masryyy",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Impetigo_contagusum_%2Cbulbous_impetigo_new_photo_for_diagnosis.jpg"
     }
   ]
 }

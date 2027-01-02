@@ -1,6 +1,7 @@
 {
   "id": "sensorimotor_lacunar_stroke",
   "name": "sensorimotor lacunar stroke",
+  "hyTerms": ["posterior limb of the internal capsule","ventral posterior thalamic nuclei","corticospinal motor fibres","lipohyalinosis","microatheroma","deep perforating end-artery","thalamus and adjacent posterior internal capsule","Fisher lacunar syndromes","aphasia","neglect","hemianopia","gaze palsy","Diffusion-weighted MRI","Non-contrast CT head","HbA1c","Ambulatory blood pressure measurement","alteplase or tenecteplase","intravenous thrombolysis","high-intensity statin","sensory retraining","vascular cognitive decline","Thalamocapsular or capsular intracerebral haemorrhage","Todd's"],
   "aliases": [
     "sensorimotor lacunar syndrome",
     "thalamocapsular lacunar stroke"
@@ -57,12 +58,13 @@
     "references": [
       "Adams and Victor's Principles of Neurology",
       "Bradley's Neurology in Clinical Practice",
-      "Caplan's Stroke: A Clinical Approach"
+      "Caplan's Stroke: A Clinical Approach",
+      "Kleindorfer DO et al. 2021 AHA/ASA guideline for the prevention of stroke in patients with stroke and TIA. Stroke 2021;52:e364-e467 (dual antiplatelet therapy for 21 days after minor stroke, based on CHANCE and POINT)"
     ],
     "crossLinks": [],
     "management": [
       "Confirm ischaemia and exclude deep haemorrhage with urgent imaging, then offer intravenous thrombolysis with alteplase or tenecteplase to eligible patients within the treatment window",
-      "Start antiplatelet therapy with aspirin acutely, transitioning to long-term secondary prevention",
+      "Start antiplatelet therapy with aspirin acutely, or for a minor stroke (NIHSS 3 or less) aspirin with clopidogrel started within 24 hours for 21 days, then transition to a single agent for long-term secondary prevention",
       "Institute secondary prevention with a long-term antiplatelet agent and high-intensity statin",
       "Control blood pressure with antihypertensive therapy as the key modifier of hypertensive small-vessel disease, alongside glycaemic control and smoking cessation",
       "Begin early multidisciplinary rehabilitation with physiotherapy, occupational therapy, and sensory retraining for the combined motor and sensory deficit",
@@ -456,6 +458,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "sensorimotor-lacunar-stroke-fig1",
+      "type": "image",
+      "title": "Sensorimotor Lacunar Stroke MRI",
+      "src": "v1/kb/media/sensorimotor-lacunar-stroke-fig1.webp",
+      "alt": "Axial brain MRI with thalamocapsular bright lesion and ADC inset beside body diagram of contralateral deficits.",
+      "caption": "Brain MRI showing thalamocapsular lacunar infarct with deficits. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

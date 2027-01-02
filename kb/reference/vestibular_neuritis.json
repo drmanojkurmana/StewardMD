@@ -1,6 +1,7 @@
 {
   "id": "vestibular_neuritis",
   "name": "Vestibular neuritis",
+  "hyTerms": ["herpes simplex virus","vestibular ganglion","superior vestibular division","central compensation","horizontal-torsional","beats away from the affected ear","suppressed by visual fixation","corrective saccade","HINTS examination","head impulse","nystagmus direction","test of skew","direction-changing nystagmus","skew deviation","labyrinthitis","prochlorperazine","corticosteroids","vestibular rehabilitation exercises","prolonged vestibular suppressants","Caloric testing","video head impulse testing","Audiometry","posterior circulation stroke","Meniere disease","Benign paroxysmal positional vertigo","vertebral artery dissection","monophasic course"],
   "aliases": [
     "vestibular neuronitis",
     "acute peripheral vestibulopathy",
@@ -106,6 +107,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of vestibular neuritis."
+    },
+    {
+      "id": "vestibular_neuritis-vestibular-neuritis-total-management-aao-hns-ba-ra-ny-society",
+      "title": "Vestibular Neuritis Total Management (AAO-HNS / Bárány Society)",
+      "page": "/kb/pathways/vestibular-neuritis-total-management-aao-hns-ba-ra-ny-society.html"
     }
   ],
   "tables": [
@@ -153,11 +159,6 @@
       "id": "c1",
       "label": "Harrison's Principles of Internal Medicine / Bradley's Neurology in Clinical Practice",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 21-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -361,7 +362,7 @@
           "cite": "c2"
         }
       ],
-      "footnote": "The source prints footnote markers a and b but no footnote text."
+      "footnote": "The reference prints footnote markers a and b but no footnote text."
     }
   ],
   "flowcharts": [
@@ -483,6 +484,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "vestibular-neuritis-fig1",
+      "type": "image",
+      "title": "Vestibular Neuritis Inner Ear Anatomy",
+      "src": "v1/kb/media/vestibular-neuritis-fig1.webp",
+      "alt": "Illustration of the inner ear demonstrating the semicircular canals and an inflamed, hyperemic vestibular nerve branch alongside an intact, unaffected cochlea and spared cochlear nerve.",
+      "caption": "Vestibulocochlear apparatus showing inflamed vestibular nerve branch with spared cochlear nerve. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

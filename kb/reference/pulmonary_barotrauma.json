@@ -1,6 +1,7 @@
 {
   "id": "pulmonary_barotrauma",
   "name": "Pulmonary barotrauma",
+  "hyTerms": ["Boyle's law","ambient pressure","overdistend","pneumomediastinum","surgical emphysema","arterial gas embolism","pulmonary veins","Air trapping","breath-holding","bronchospasm","bullous disease","positive-pressure mechanical ventilation","high airway pressures","tension pneumothorax","recompression","chest decompression","Neurological symptoms","Haemodynamic instability","lung bullae","Chest imaging","Decompression sickness","Immersion pulmonary oedema","Acute coronary syndrome","Asthma exacerbation","High-flow, high-concentration oxygen","hyperbaric oxygen","Needle decompression","intercostal drainage","Conservative observation","lung-protective low-pressure strategies","diving fitness","diving medicine specialists","Spontaneous pneumothorax"],
   "aliases": [
     "pulmonary overinflation syndrome",
     "burst lung"
@@ -102,6 +103,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of pulmonary barotrauma."
+    },
+    {
+      "id": "pulmonary_barotrauma-pulmonary-barotrauma-total-management-ardsnet-ats-uhms-diving",
+      "title": "Pulmonary Barotrauma Total Management (ARDSNet / ATS / UHMS Diving)",
+      "page": "/kb/pathways/pulmonary-barotrauma-total-management-ardsnet-ats-uhms-diving.html"
     }
   ],
   "tables": [
@@ -413,6 +419,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "pulmonary-barotrauma-fig1",
+      "type": "image",
+      "title": "Pulmonary Barotrauma Complications",
+      "src": "v1/kb/media/pulmonary-barotrauma-fig1.webp",
+      "alt": "Anatomical cross section of an intubated patient showing ruptured alveoli, perivascular air dissection, pneumomediastinum, left tension pneumothorax with collapsed lung, and cervical subcutaneous emphysema.",
+      "caption": "Thoracic cross section showing pneumomediastinum, tension pneumothorax, and subcutaneous emphysema. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

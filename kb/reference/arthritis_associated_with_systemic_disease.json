@@ -1,6 +1,7 @@
 {
   "id": "arthritis_associated_with_systemic_disease",
   "name": "Arthritis Associated with Systemic Disease, and Other Arthritides",
+  "hyTerms": ["Achilles tendinitis and migratory large-joint arthritis","Anti-HMGCR autoantibody","calcium pyrophosphate deposition","carpal tunnel syndrome in roughly half","loss of pain sensation","digital clubbing with periosteal new-bone formation","factor VIII or IX deficiency","Femoral neuropathy from iliopsoas hematoma","fever above 38.3 C (101 F)","growth hormone and IGF-I","hand-foot syndrome","high serum transferrin saturation","hooklike MCP osteophytes","Indium-111-labeled WBC nuclear scan","intrathoracic malignancy","joint-space WIDENING from cartilage hypertrophy","necrotizing autoimmune myopathy","Neuropathic (Charcot) joint disease","Prophylactic factor replacement","recurrent spontaneous hemarthrosis","S. aureus and Streptococcus","Salmonella is a notably associated cause","second and third metacarpophalangeal joints","tarsal and tarsometatarsal joints","tendinous xanthomas","therapeutic venesection in haemochromatosis","more sensitive than ferritin elevation","urate overproduction plus interstitial renal disease"],
   "system": "Musculoskeletal/Rheumatologic",
   "class": "non_infective",
   "chapter": 386,
@@ -135,6 +136,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of arthritis associated with systemic disease, and other arthritides."
+    },
+    {
+      "id": "arthritis_associated_with_systemic_disease-arthritis-associated-with-systemic-disease-other-arthritides-total-management-eular-acr-harrison-s",
+      "title": "Arthritis Associated with Systemic Disease & Other Arthritides Total Management (EULAR / ACR / Harrison's)",
+      "page": "/kb/pathways/arthritis-associated-with-systemic-disease-other-arthritides-total-management-eular-acr-harrison-s.html"
     }
   ],
   "tables": [
@@ -182,11 +188,6 @@
       "id": "c1",
       "label": "Harrison's Principles of Internal Medicine, 22e",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 336-3",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -497,7 +498,7 @@
           "cite": "c1"
         }
       ],
-      "footnote": "Built from Harrison text only; no external source added and no doses stated."
+      "footnote": "Built from Harrison text only; no external reference added and no doses stated."
     },
     {
       "id": "arthritis_associated_with_systemic_disease-diagnostic-2",
@@ -672,6 +673,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "arthritis-associated-with-systemic-disease-fig1",
+      "type": "image",
+      "title": "Arthritis in Systemic Disease",
+      "src": "v1/kb/media/arthritis-associated-with-systemic-disease-fig1.webp",
+      "alt": "Body joint map surrounded by panels of enteropathic, psoriatic, reactive, sarcoid and lupus arthritis findings",
+      "caption": "Body joint map with enteropathic, psoriatic, reactive and lupus arthritis panels. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

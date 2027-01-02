@@ -16,19 +16,20 @@ const realTimeout = globalThis.setTimeout;
 const settle = () => new Promise((r) => realTimeout(r, 15));
 
 function world(opts = {}) {
-  const urls = [], posts = [], toasts = [], events = [], ls = { smd_opd_emr: "1" };
+  const urls = [], posts = [], toasts = [], events = [], ls = opts.ls || { smd_opd_emr: "1" }, keys = opts.keys || {};
   let ensure = 0, held = null;
   const mk = () => { const cls = new Set(); return { classList: { add: (c) => cls.add(c), remove: (c) => cls.delete(c), toggle() {}, contains: (c) => cls.has(c) },
     style: {}, dataset: {}, appendChild() {}, setAttribute() {}, getAttribute: () => null, addEventListener() {}, removeEventListener() {},
     querySelector: () => null, querySelectorAll: () => [], innerHTML: "" }; };
   const el = mk();
-  const storage = { getItem: (k) => (k in ls ? ls[k] : null), setItem: (k, v) => { ls[k] = String(v); }, removeItem: (k) => { delete ls[k]; } };
+  const storage = { getItem: (k) => (k in ls ? ls[k] : null), setItem: (k, v) => { ls[k] = String(v); }, removeItem: (k) => { delete ls[k]; }, key: (i) => Object.keys(ls)[i] ?? null, get length() { return Object.keys(ls).length; } };
+  const keychain = { get: ({ key }) => (key in keys ? Promise.resolve({ value: keys[key] }) : Promise.reject(new Error("none"))), set: ({ key, value }) => { keys[key] = value; return Promise.resolve({ value: true }); }, remove: ({ key }) => { delete keys[key]; return Promise.resolve(); } };
   const fetch = (u, o) => {
     urls.push(u); if (o && o.method === "POST") posts.push({ url: u, body: JSON.parse(o.body) });
     const r = (opts.reply && opts.reply(u, o)) || { status: 200, body: { ok: true } };
     return (held && /assessment-save/.test(u) ? held : Promise.resolve()).then(() => ({ ok: r.status < 300, status: r.status, json: () => Promise.resolve(r.body) }));
   };
-  const win = { localStorage: storage, addEventListener() {}, clearTimeout() {}, clearInterval() {}, confirm: () => true, toast: (m) => toasts.push(m), fetch,
+  const win = { localStorage: storage, addEventListener() {}, clearTimeout() {}, clearInterval() {}, confirm: () => true, toast: (m) => toasts.push(m), fetch, crypto: globalThis.crypto, Capacitor: { Plugins: { SecureStoragePlugin: keychain } },
     SMD_AUTH: { currentUser: { getIdToken: () => Promise.resolve("fb") } }, SMD_QUEUE_FLAGS: { bool: () => true, on: () => true },
     location: { hostname: "localhost", search: "" },
     GHIS: { ensureSession: () => { ensure++; return Promise.resolve(!!opts.gimsr); }, getToken: () => (opts.gimsr ? "GIMSR" : ""), getProxyBase: () => "/api/ghis" } };
@@ -38,10 +39,11 @@ function world(opts = {}) {
   const run = (src) => new Function("window", "document", "location", "navigator", "localStorage", "fetch", "setTimeout", "setInterval", "clearTimeout", "clearInterval", "CustomEvent", "module", src)(
     win, doc, win.location, { language: "en" }, storage, fetch, () => 0, () => 0, () => {}, () => {}, CE, undefined);
   run(CLINIC); run(EMR); run(QUEUE);
-  return { win, el, ls, urls, posts, toasts, events, ensure: () => ensure, hold: (p) => { held = p; }, E: win.OPDEMR, st: () => win.OPDEMR._state(), ghis: () => urls.filter((u) => /\/api\/ghis/.test(u)) };
+  return { win, el, ls, keys, urls, posts, toasts, events, ensure: () => ensure, hold: (p) => { held = p; }, E: win.OPDEMR, st: () => win.OPDEMR._state(), ghis: () => urls.filter((u) => /\/api\/ghis/.test(u)) };
 }
 async function openFrom(source, ticket, opts) {
   const w = world(opts);
+  if (!(opts && opts.locked)) assert.ok((await w.win.SMD_CLINIC.init()).ok, "My Clinic unlocks with the phone's own key");
   Object.assign(w.win.QUEUE._st, { session: { id: "s1", doctorName: "Dr Asha" }, orgId: null, ghisToken: null,
     openOpts: { hospitalId: "org1", source }, tickets: [Object.assign({ id: "t1", name: "Ramesh", visitId: "V9" }, ticket)] });
   w.win.QUEUE._openTicketEmr("t1", "assess"); await settle();
@@ -71,9 +73,40 @@ test("connected hospital: the consult is kept on the phone, says it was not sent
   assert.ok(!w.win.SMD_CLINIC.exportJSON().includes("Fever 3 days"));
 });
 
+test("connected hospital: the consult is still there after the app is closed and opened again", async () => {
+  const a = await openFrom("connect", { ghisPatientId: "FHIR-77" });
+  a.st().assessVals.Chief_complaints_duration = "Fever 3 days"; a.E._submitAssessment(); await settle();
+  const b = await openFrom("connect", { ghisPatientId: "FHIR-77" }, { ls: a.ls, keys: a.keys });
+  assert.equal(b.st().assessVals.Chief_complaints_duration, "Fever 3 days");
+  assert.equal(b.win.SMD_CLINIC.listPatients().length, 0);
+});
+
+test("connected hospital: a phone that has not unlocked My Clinic yet unlocks it, then opens the form", async () => {
+  const w = await openFrom("connect", { ghisPatientId: "FHIR-77" }, { locked: true }); await settle();
+  assert.equal(w.st().patient.displayId, "FHIR-77");
+  w.st().assessVals.Chief_complaints_duration = "Fever"; w.E._submitAssessment(); await settle();
+  assert.ok(w.st().savedConsult); assert.deepEqual(w.ghis(), []);
+});
+
+test("connected hospital: with My Clinic locked by the doctor, it asks for the passcode before showing any form", async () => {
+  const w = await openFrom("connect", { ghisPatientId: "FHIR-77" });
+  assert.ok((await w.win.SMD_CLINIC.setupPasscode("clinic-pass")).ok); w.E.close(); await w.win.SMD_CLINIC.lock();
+  let asked = null; w.win.SMD_CLINIC.open = (o) => { asked = o; };
+  w.win.QUEUE._openTicketEmr("t1", "assess"); await settle();
+  assert.ok(asked && asked.afterUnlock, "the unlock sheet is opened, and the patient follows it"); assert.ok(!w.el.classList.contains("on"));
+});
+
+test("connected hospital: a new clinic passcode keeps the consult readable", async () => {
+  const w = await openFrom("connect", { ghisPatientId: "FHIR-77" });
+  w.st().assessVals.Chief_complaints_duration = "Fever"; w.E._submitAssessment(); await settle();
+  assert.ok((await w.win.SMD_CLINIC.setupPasscode("a-new-passcode")).ok);
+  await w.win.SMD_CLINIC.lock(); assert.ok((await w.win.SMD_CLINIC.unlock("a-new-passcode")).ok);
+  assert.equal(w.win.SMD_CLINIC.localStore.getConsult("cx:org1:FHIR-77:V9").Chief_complaints_duration, "Fever");
+});
+
 test("connected hospital: the same patient number at two hospitals is two records", async () => {
   const w = await openFrom("connect", { ghisPatientId: "77" });
-  w.st().assessVals.Chief_complaints_duration = "Hospital one"; w.E._submitAssessment();
+  w.st().assessVals.Chief_complaints_duration = "Hospital one"; w.E._submitAssessment(); await settle();
   w.win.QUEUE._st.openOpts.hospitalId = "org2";
   w.win.QUEUE._openTicketEmr("t1", "assess"); await settle();
   assert.ok(!w.st().assessVals.Chief_complaints_duration);
@@ -82,13 +115,13 @@ test("connected hospital: the same patient number at two hospitals is two record
 test("phone storage full: the doctor is told it was not saved, and the consult is not marked saved", async () => {
   const w = await openFrom("connect", { ghisPatientId: "FHIR-77" });
   w.win.localStorage.setItem = () => { throw new Error("quota"); };
-  w.st().assessVals.Chief_complaints_duration = "Fever"; w.E._submitAssessment();
+  w.st().assessVals.Chief_complaints_duration = "Fever"; w.E._submitAssessment(); await settle();
   assert.match(w.toasts.at(-1), /not saved/i); assert.ok(!w.st().savedConsult);
 });
 
 test("on-device consult: Authorise finishes the visit instead of asking for a save that already happened", async () => {
   const w = await openFrom("connect", { ghisPatientId: "FHIR-77" });
-  w.E._submitAssessment(); w.E._authoriseConsult(); await settle();
+  w.E._submitAssessment(); await settle(); w.E._authoriseConsult(); await settle();
   assert.ok(w.events.some((e) => e.type === "smd:consult-end"));
 });
 
@@ -117,7 +150,8 @@ test("WardSynQ, Send to ER when the save fails: the patient is still escalated, 
 test("on-device consult, Send to ER: saved on the phone, nothing sent to GIMSR", async () => {
   const w = await openFrom("connect", { ghisPatientId: "FHIR-77" }, { gimsr: true });
   w.st().assessVals.Chief_complaints_duration = "Chest pain"; w.E._consultToER(); await settle();
-  assert.deepEqual(w.ghis(), []); assert.ok(Object.values(w.ls).some((v) => v.includes("Chest pain")));
+  assert.deepEqual(w.ghis(), []); assert.equal(w.win.SMD_CLINIC.localStore.getConsult("cx:org1:FHIR-77:V9").Chief_complaints_duration, "Chest pain");
+  assert.ok(!Object.values(w.ls).some((v) => v.includes("Chest pain")), "and it is encrypted on the phone");
   assert.ok(w.events.some((e) => e.type === "smd:consult-emergency"));
 });
 

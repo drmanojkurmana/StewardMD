@@ -1,6 +1,7 @@
 {
   "id": "hemifacial_spasm",
   "name": "Hemifacial spasm",
+  "hyTerms": ["root exit zone","focal demyelination","ephaptic (cross) transmission","facial motor nucleus","facial nerve excitability","ectatic or aberrant artery","other Babinski","blepharospasm","facial myokymia","Post-facial-palsy synkinesis","Facial tics and functional facial movements","Partial motor seizures involving the face","botulinum toxin injections","microvascular decompression surgery","lateral spread response","carbamazepine, baclofen or clonazepam","facial nerve root","frontalis and platysma","vascular compression of the facial nerve","demyelinating or other lesions","Electrophysiological testing","vascular sequences"],
   "aliases": [
     "HFS",
     "facial hemispasm"
@@ -102,6 +103,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of hemifacial spasm."
+    },
+    {
+      "id": "hemifacial_spasm-hemifacial-spasm-hfs-total-management-aan-ean-neurosurgical-consensus",
+      "title": "Hemifacial Spasm (HFS) Total Management (AAN / EAN / Neurosurgical Consensus)",
+      "page": "/kb/pathways/hemifacial-spasm-hfs-total-management-aan-ean-neurosurgical-consensus.html"
     }
   ],
   "tables": [
@@ -404,6 +410,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "hemifacial-spasm-fig1",
+      "type": "image",
+      "title": "Hemifacial Spasm Pathophysiology and Anatomy",
+      "src": "v1/kb/media/hemifacial-spasm-fig1.webp",
+      "alt": "Medical illustration showing vascular compression of the facial nerve root at the brainstem, with inset demonstrating demyelination and ephaptic transmission alongside unilateral facial muscle spasm.",
+      "caption": "Neurovascular compression of facial nerve root causing demyelination and facial muscle spasm. Illustration: StewardMD original.",
+      "ar": 1.7921
     }
   ]
 }

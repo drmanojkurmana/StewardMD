@@ -1,6 +1,7 @@
 {
   "id": "intussusception_pediatric",
   "name": "Paediatric intussusception",
+  "hyTerms": ["ileocolic","intussusceptum","intussuscipiens","redcurrant-jelly stool","sausage-shaped abdominal mass","colicky pain","drawing up of the legs","target/doughnut sign","pseudokidney sign","hypertrophy of ileal lymphoid tissue","Peyer patch","lead point","Meckel diverticulum","duplication cyst","peritonitis","Free intraperitoneal air","air (pneumatic) or hydrostatic contrast enema","Non-operative reduction","investigation of choice","most common cause of intestinal obstruction","ischaemia, necrosis, and perforation","Henoch-Schonlein purpura","Malrotation with volvulus","Incarcerated inguinal hernia","broad-spectrum antibiotics","paediatric surgery"],
   "aliases": [
     "intussusception",
     "ileocolic intussusception",
@@ -109,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of paediatric intussusception."
+    },
+    {
+      "id": "intussusception_pediatric-paediatric-intussusception-total-management-apsa-espghan-aap",
+      "title": "Paediatric Intussusception Total Management (APSA / ESPGHAN / AAP)",
+      "page": "/kb/pathways/paediatric-intussusception-total-management-apsa-espghan-aap.html"
     }
   ],
   "tables": [
@@ -469,6 +475,20 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "intussusception-pediatric-fig1",
+      "type": "image",
+      "title": "Paediatric intussusception target sign on ultrasound",
+      "src": "v1/kb/media/intussusception-pediatric-fig1.webp",
+      "alt": "Two-panel ultrasound with colour Doppler showing concentric bowel-wall rings of intussusception with on-image annotation.",
+      "caption": "Annotated abdominal ultrasound in axial view showing the concentric-ring target sign of ileocolic intussusception with colour Doppler overlay.",
+      "ar": 2.7907,
+      "licence": "CC BY-SA 4.0",
+      "author": "Cerevisae",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ultrasound_of_target_sign_in_intussusception_of_the_right_bowel.png"
     }
   ]
 }

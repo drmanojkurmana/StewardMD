@@ -1,6 +1,7 @@
 {
   "id": "idiopathic_hypersomnia",
   "name": "Idiopathic hypersomnia",
+  "hyTerms": ["narcolepsy type 1","loss of hypocretin (orexin) signalling","inhibitory GABA-A neurotransmission","circadian systems","sleep inertia","excessive daytime sleepiness","sleep drunkenness","cataplexy","multiple sleep latency test","sleep-onset REM periods","Total sleep time over 24 hours","polysomnography","sleep deprivation","Wake-promoting agents","modafinil","narcolepsy type 2","hypersomnolence","actigraphy","chronic sleep insufficiency","short mean sleep latency","extended 24-hour sleep monitoring","Insufficient sleep syndrome","Obstructive sleep apnoea","sleep-related breathing disorders","Kleine-Levin syndrome","Circadian rhythm sleep-wake disorders","armodafinil","stimulants","methylphenidate","amfetamines","solriamfetol","pitolisant","sodium oxybate","sleep hygiene"],
   "aliases": [
     "IH",
     "idiopathic hypersomnolence"
@@ -53,14 +54,15 @@
     ],
     "references": [
       "International Classification of Sleep Disorders, 3rd edition (ICSD-3)",
-      "Principles and Practice of Sleep Medicine (Kryger, Roth, Dement)"
+      "Principles and Practice of Sleep Medicine (Kryger, Roth, Dement)",
+      "Dauvilliers Y, et al. Safety and efficacy of lower-sodium oxybate in adults with idiopathic hypersomnia. Lancet Neurol 2022;21:53-65"
     ],
     "crossLinks": [
       "kleine_levin_syndrome"
     ],
     "management": [
       "Promote wakefulness with a first-line wake-promoting agent such as modafinil or armodafinil, escalating to stimulants (methylphenidate, amfetamines) or alerting agents (solriamfetol, pitolisant) where needed",
-      "For pronounced sleep inertia and long sleep time, consider agents such as sodium oxybate directed at the disabling sleep drunkenness",
+      "For pronounced sleep inertia and long sleep time, consider low-sodium oxybate (calcium, magnesium, potassium and sodium oxybates), the first therapy approved for idiopathic hypersomnia in adults (FDA August 2021), which improved sleepiness and sleep inertia in a randomised withdrawal trial",
       "Reinforce good sleep hygiene and a regular sleep-wake schedule, counselling that scheduled naps are often unrefreshing unlike in narcolepsy",
       "Confirm the diagnosis with polysomnography and a multiple sleep latency test, excluding chronic sleep insufficiency, medication effects and depression",
       "Counsel on driving and occupational safety given persistent residual sleepiness",
@@ -105,6 +107,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of idiopathic hypersomnia."
+    },
+    {
+      "id": "idiopathic_hypersomnia-idiopathic-hypersomnia-kleine-levin-syndrome-total-management-aasm-ean",
+      "title": "Idiopathic Hypersomnia & Kleine-Levin Syndrome Total Management (AASM / EAN)",
+      "page": "/kb/pathways/idiopathic-hypersomnia-kleine-levin-syndrome-total-management-aasm-ean.html"
     }
   ],
   "tables": [
@@ -152,11 +159,6 @@
       "id": "c1",
       "label": "ICHD-3 / International Classification of Sleep Disorders",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 265-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [

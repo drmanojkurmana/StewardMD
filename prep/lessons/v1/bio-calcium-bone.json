@@ -1,5 +1,5 @@
 {
- "module": "bio-calcium-bone",
+ "module": "bio-minerals",
  "subject": "biochemistry",
  "title": "Calcium homeostasis: parathyroid hormone, vitamin D activation, and metabolic bone disease",
  "minutes": 6,
@@ -40,6 +40,17 @@
       "Lowers serum PO4, suppresses calcitriol"
      ]
     ]
+   }
+  },
+  {
+   "tx": "This figure traces **vitamin D activation** from skin through liver to kidney, where PTH driven hydroxylation yields calcitriol that drives intestinal calcium uptake. Beside it the **calcium regulation** loop shows PTH and calcitonin balancing bone, kidney and gut. Use the diagnostic matrix to contrast **rickets** and Paget disease with the hyperparathyroidism pattern by calcium, phosphate and phosphatase.",
+   "say": "Follow the activation chain across the figure. Sunlight starts the chain in skin, the liver stores the intermediate, and the kidney finishes it under PTH control. Then trace how PTH raises calcium while wasting phosphate. Finally read each matrix row and ask which hormone is missing or in excess.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/bio-calcium-bone-fig1.webp",
+    "alt": "Vitamin D skin, liver and kidney activation, PTH and calcitonin control of calcium, phosphate and bone, with a high-yield diagnostic matrix for osteoporosis, rickets, hyperparathyroidism, renal osteodystrophy and Paget disease.",
+    "caption": "Vitamin D activation and calcium regulation with diagnostic biochemical matrix",
+    "ar": 1.3393
    }
   },
   {
@@ -124,6 +135,17 @@
    }
   },
   {
+   "tx": "Bone remodelling depends on the **RANKL-RANK** axis between osteoblasts and osteoclasts. Osteoblast RANKL binds RANK on precursors, driving **osteoclast** formation and resorption. **Osteoprotegerin** is a soluble decoy that traps RANKL and protects bone. **Denosumab**, a monoclonal anti RANKL antibody, mimics this block and treats postmenopausal osteoporosis.",
+   "say": "This bone surface illustration shows an osteoblast releasing RANKL toward RANK on a precursor cell, with a mature osteoclast resorbing bone nearby. Osteoprotegerin acts as a decoy receptor that binds RANKL and prevents resorption. Denosumab is a monoclonal antibody against RANKL that mimics osteoprotegerin and is used in postmenopausal osteoporosis.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/bio-calcium-bone-gen1.webp",
+    "alt": "Bone surface with an osteoblast signalling RANKL to a precursor beside a resorbing osteoclast while denosumab antibodies block RANKL.",
+    "caption": "Osteoblast RANKL driving osteoclast resorption with denosumab blockade, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Disorders of bone mineralization present with distinctive biochemical patterns. **Rickets** in children and osteomalacia in adults stem from vitamin D deficiency or defective phosphate reabsorption, causing failure of osteoid matrix calcification, rachitic rosary, and craniotabes. In Paget disease of bone (osteitis deformans), dysregulated osteoclastic resorption followed by chaotic osteoblastic bone formation causes elevated serum **alkaline phosphatase** with completely normal serum calcium and phosphate.",
    "say": "Rickets and osteomalacia reflect defective osteoid mineralization due to vitamin D or phosphate deficiency, exhibiting low calcium and high PTH. Paget disease shows marked alkaline phosphatase elevation with normal calcium and phosphate.",
    "vis": {
@@ -166,6 +188,51 @@
      [
       "b4",
       "b5"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Parathyroid hormone elevates serum calcium by stimulating renal distal tubular calcium reabsorption, inhibiting proximal phosphate reabsorption to cause phosphaturia, and stimulating renal 1-alpha-hydroxylase. Active calcitriol 1,25-dihydroxyvitamin D stimulates intestinal absorption of both calcium and phosphate via calbindin synthesis. Alkaline phosphatase is a sensitive biomarker of osteoblastic activity during bone remodeling. Osteomalacia and rickets feature defective mineralization of osteoid with elevated PTH and alkaline phosphatase.",
+   "say": "Parathyroid hormone elevates serum calcium by stimulating renal distal tubular calcium reabsorption, inhibiting proximal phosphate reabsorption to cause phosphaturia, and stimulating renal 1-alpha-hydroxylase. Active calcitriol 1,25-dihydroxyvitamin D stimulates intestinal absorption of both calcium and phosphate via calbindin synthesis. Alkaline phosphatase is a sensitive biomarker of osteoblastic activity during bone remodeling. Osteomalacia and rickets feature defective mineralization of osteoid with elevated PTH and alkaline phosphatase.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "PTH renal calcium target site",
+      "Distal convoluted tubule increasing apical calcium channels"
+     ],
+     [
+      "PTH phosphaturic mechanism",
+      "Internalizes Na-phosphate cotransporters in proximal renal tubules"
+     ],
+     [
+      "Calcitriol synthesis enzyme",
+      "Renal mitochondrial 1-alpha-hydroxylase stimulated by PTH"
+     ],
+     [
+      "Storage form of vitamin D",
+      "25-hydroxycholecalciferol measured to assess vitamin D status"
+     ],
+     [
+      "Osteoclast activation pathway",
+      "Osteoblast RANKL binds osteoclast RANK receptor"
+     ],
+     [
+      "Osteoprotegerin decoy receptor",
+      "Binds RANKL to inhibit osteoclastogenesis and bone resorption"
+     ],
+     [
+      "Paget disease bone markers",
+      "Markedly elevated alkaline phosphatase with normal calcium and phosphate"
+     ],
+     [
+      "Osteoporosis laboratory profile",
+      "Normal serum calcium, normal phosphate, and normal alkaline phosphatase"
      ]
     ]
    }

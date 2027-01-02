@@ -8,6 +8,7 @@
  */
 
 import { identify } from "../../_usage.js";
+import { requireAppCheck } from "../../_appcheck.js";
 import { isAllowedOrigin, withCors, mintBankSession } from "../../_prep_bank_gate.js";
 
 function json(obj, status = 200) {
@@ -43,7 +44,11 @@ export async function onRequestPost({ request, env }) {
     return json({ error: "forbidden", code: "origin-required", message: "Requests must originate from the StewardMD application" }, 403);
   }
 
-  // User auth check: caller must be signed in
+  // Fail-closed App Check gate for PrepNucleus bank session minting.
+  const acErr = await requireAppCheck(request, env);
+  if (acErr) return withCors(request, acErr);
+
+  // User auth check: caller must be signed in (non-anonymous)
   const user = await identify(request, env);
   if (!user || user.guest) {
     return withCors(request, json({ error: "unauthorized", code: "login-required", message: "Sign-in required" }, 401));

@@ -1,6 +1,7 @@
 {
   "id": "amoebiasis",
   "name": "Amoebiasis (Intestinal)",
+  "hyTerms": ["Entamoeba histolytica","Gal/GalNAc adherence lectin","flask-shaped","hematophagous","paucity of neutrophils","E. dispar","metronidazole","tinidazole","paromomycin","diloxanide furoate","toxic megacolon","ameboma","dysentery","prostaglandin E2","trogocytosis","multiplex PCR","Sigmoidoscopy","Campylobacter","Shigella","ulcerative colitis"],
   "system": "Infectious Diseases",
   "class": "infective",
   "chapter": 230,
@@ -123,6 +124,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of amoebiasis (intestinal)."
+    },
+    {
+      "id": "amoebiasis-intestinal-amoebiasis-total-management-who-idsa-icmr",
+      "title": "Intestinal Amoebiasis Total Management (WHO / IDSA / ICMR)",
+      "page": "/kb/pathways/intestinal-amoebiasis-total-management-who-idsa-icmr.html"
     }
   ],
   "tables": [
@@ -176,16 +182,6 @@
       "label": "Merck Manual Professional, Amebiasis",
       "url": "https://www.merckmanuals.com/professional/infectious-diseases/intestinal-protozoa-and-microsporidia/amebiasis",
       "kind": "web"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 209-1",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c4",
-      "label": "Tables PDF, Table 120-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -323,7 +319,7 @@
           "cite": "c1"
         }
       ],
-      "footnote": "Sources give different serology positivity: Harrison over 90% across invasive syndromes, Merck over 70% in active intestinal infection."
+      "footnote": "References give different serology positivity: Harrison over 90% across invasive syndromes, Merck over 70% in active intestinal infection."
     },
     {
       "id": "amoebiasis-ddx",
@@ -518,7 +514,7 @@
           "cite": "c1"
         }
       ],
-      "footnote": "Metronidazole duration differs: Tables PDF 5 to 10 days, Merck 7 to 10 days. Paromomycin: Tables PDF 5 to 10 days, Merck 7 days. Avoid alcohol with nitroimidazoles."
+      "footnote": "Metronidazole duration differs: Harrison tables 5 to 10 days, Merck 7 to 10 days. Paromomycin: Harrison tables 5 to 10 days, Merck 7 days. Avoid alcohol with nitroimidazoles."
     },
     {
       "id": "amoebiasis-diagnostic-2",
@@ -570,7 +566,7 @@
           "parameter": "Human herpesvirus type 6",
           "cells": [
             {
-              "text": "Not stated (question mark in source)"
+              "text": "Not stated (question mark in the reference)"
             },
             {
               "text": "CD46"
@@ -807,7 +803,7 @@
           "cite": "c4"
         }
       ],
-      "footnote": "The source groups rows as viral, bacterial, fungal and protozoal pathogens."
+      "footnote": "The reference groups rows as viral, bacterial, fungal and protozoal pathogens."
     }
   ],
   "flowcharts": [
@@ -967,11 +963,20 @@
     {
       "id": "amoebiasis-fig1",
       "type": "image",
-      "title": "E. histolytica Trophozoite Microscopy",
+      "title": "Intestinal Amoebiasis: H&E Stain",
       "src": "v1/kb/media/amoebiasis-fig1.webp",
-      "alt": "Microscopic image of an Entamoeba histolytica trophozoite containing ingested red blood cells, surrounded by mucus and few neutrophils, from a stool sample.",
-      "caption": "Hematophagous E. histolytica trophozoite in stool, characteristic of amebic dysentery. Image: Ed Uthman from Houston, TX, USA, CC BY 2.0, Wikimedia Commons.",
+      "alt": "Light microscopy, H&E stain, of intestinal tissue with ulceration, dense inflammatory infiltrate, and numerous Entamoeba histolytica trophozoites.",
+      "caption": "H&E stain of intestinal tissue showing amoebic trophozoites and inflammation. Image: Ed Uthman from Houston, TX, USA, CC BY 2.0, Wikimedia Commons.",
       "ar": 1.3333
+    },
+    {
+      "id": "amoebiasis-fig2",
+      "type": "image",
+      "title": "Amoebiasis Cycle Ulcer Abscess",
+      "src": "v1/kb/media/amoebiasis-fig2.webp",
+      "alt": "Three panels show E histolytica cycle with drugs, colonic flask ulcer layers, and liver abscess with pus.",
+      "caption": "Amoeba life cycle, colonic flask ulcer, liver abscess. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

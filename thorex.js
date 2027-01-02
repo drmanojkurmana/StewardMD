@@ -35,7 +35,7 @@
       '<path d="M0 28 H36 l6 -2 6 4 4 -18 5 30 6 -14 H88 l6 -2 6 4 4 -18 5 30 6 -14 H160 l6 -2 6 4 4 -18 5 30 6 -14 H236 l6 -2 6 4 4 -18 5 30 6 -14 H320"/>' +
       '</svg>';
     return '' +
-      '<div class="tx-home-card" role="button" tabindex="0" data-act="thorex" aria-label="Open ThoreX AI — chest X-ray interpretation, learning and decision support">' +
+      '<div class="tx-home-card" role="button" tabindex="0" data-act="thorex" aria-label="Open ThoreX AI: chest X-ray interpretation, learning and decision support">' +
         '<div class="tx-home-head">' +
           '<span class="tx-home-icon">' + ic("pulmonology") + '</span>' +
           '<span class="tx-home-pill">' + ic("bolt") + 'AI CXR</span>' +

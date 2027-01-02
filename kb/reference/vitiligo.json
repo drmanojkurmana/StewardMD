@@ -1,6 +1,7 @@
 {
   "id": "vitiligo",
   "name": "Vitiligo",
+  "hyTerms": ["immune-mediated destruction of epidermal melanocytes","CD8 cytotoxic T cells","interferon-gamma","chalk-white macules","non-segmental","segmental vitiligo","dermatomal-like distribution","periorificial areas","Wood's lamp examination","Koebner phenomenon","thyroid disease","topical corticosteroids","calcineurin inhibitors","phototherapy","photoprotection","Narrowband ultraviolet B phototherapy","excimer light","ruxolitinib","Topical JAK inhibitor","Thyroid function tests","thyroid autoantibodies","melanocyte loss","Pityriasis versicolor","Post-inflammatory hypopigmentation","Pityriasis alba","Tuberculoid leprosy","hypopigmented anaesthetic patch","Chemical or occupational leucoderma","Surgical melanocyte or epidermal grafting","depigmentation therapy"],
   "aliases": [
     "leucoderma",
     "acquired depigmentation"
@@ -54,12 +55,13 @@
     ],
     "references": [
       "Fitzpatrick's Dermatology",
-      "Rook's Textbook of Dermatology"
+      "Rook's Textbook of Dermatology",
+      "Rosmarin D et al: Two phase 3 randomized trials of ruxolitinib cream for vitiligo (TRuE-V). N Engl J Med 387:1445, 2022"
     ],
     "crossLinks": [],
     "management": [
       "Topical corticosteroids and topical calcineurin inhibitors as first-line therapy to arrest progression and promote repigmentation",
-      "Topical JAK inhibitor (ruxolitinib) for non-segmental facial and limited disease",
+      "Topical JAK inhibitor (ruxolitinib cream, FDA July 2022 for non-segmental vitiligo from age 12) for facial and limited disease",
       "Narrowband ultraviolet B phototherapy for extensive or progressive disease, with targeted excimer light for localised patches",
       "Rigorous photoprotection of depigmented skin and cosmetic camouflage to reduce contrast",
       "Surgical melanocyte or epidermal grafting for stable segmental disease, and depigmentation therapy in extensive refractory cases",
@@ -105,6 +107,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of vitiligo."
+    },
+    {
+      "id": "vitiligo-vitiligo-total-management-international-vitiligo-task-force-2023-bad-iadvl",
+      "title": "Vitiligo Total Management (International Vitiligo Task Force 2023 / BAD / IADVL)",
+      "page": "/kb/pathways/vitiligo-total-management-international-vitiligo-task-force-2023-bad-iadvl.html"
     }
   ],
   "tables": [
@@ -389,6 +396,20 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "vitiligo-fig1",
+      "type": "image",
+      "title": "Segmental vitiligo before and after treatment",
+      "src": "v1/kb/media/vitiligo-fig1.webp",
+      "alt": "Two side-by-side close-ups of a jawline and neck showing large white depigmented patches on the left and repigmentation on the right.",
+      "caption": "Paired close-up photographs of the lower cheek, chin, and neck showing depigmented white patches before and partial repigmentation after treatment.",
+      "ar": 1.7026,
+      "licence": "CC BY-SA 4.0",
+      "author": "La Verdad",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vitiligo_segmentar.jpg"
     }
   ]
 }

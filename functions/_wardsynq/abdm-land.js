@@ -205,13 +205,16 @@ function makeConsumeAndLand(deps) {
   return async function consumeAndLand(input) {
     const i = input || {};
     const out = await d.consumeTransfer(d.env, d.consumeDeps, {
-      transactionId: i.transactionId, hipKeyMaterial: i.hipKeyMaterial, sessionStatus: i.sessionStatus || "TRANSFERRED",
+      transactionId: i.transactionId, hipKeyMaterial: i.hipKeyMaterial,
     });
     const documents = (out && out.decrypted) || [];
     /* Not the ack winner, or nothing decrypted: there is nothing to file and nothing to say. A
      * non-winner must never re-file PHI it did not finalise - that is consumeTransfer's own rule and
      * it is honoured here by simply doing nothing. */
-    if (!out || !out.acked || !documents.length) return { ok: true, landed: 0, written: 0, quarantined: 0, refused: 0, results: [], skipped: !out || !out.acked ? "not-the-ack-winner" : "nothing-decrypted" };
+    if (!out || !out.acked || !documents.length) {
+      const skipped = !out || !out.acked ? (out && out.outcome === "FAILED" ? "decryption-failed" : "not-the-ack-winner") : "nothing-decrypted";
+      return { ok: true, landed: 0, written: 0, quarantined: 0, refused: 0, results: [], skipped, ...(out && out.outcome ? { outcome: out.outcome } : {}) };
+    }
     const consent = d.consentFor ? await d.consentFor(i.consentId) : null;
     /* The hospital's own policy for external invoices. A config that cannot be read never holds up a transfer
      * that is already acknowledged: the default (the only built handling, and never billing) is applied and
@@ -219,11 +222,12 @@ function makeConsumeAndLand(deps) {
     let invoiceHandling;
     try { invoiceHandling = externalInvoiceHandling(d.hospitalConfigFor ? await d.hospitalConfigFor(i.tenantId) : null); }
     catch { invoiceHandling = { ...externalInvoiceHandling(null), source: "unread" }; }
-    return landNdhmDocuments(d.env, d.recordDeps(i.tenantId), {
+    const res = await landNdhmDocuments(d.env, d.recordDeps(i.tenantId), {
       tenantId: i.tenantId, transactionId: i.transactionId, documents, consent, invoiceHandling,
       // Whoever asked for this data. The consent row is the authority on that, not the webhook.
       onBehalfOf: i.onBehalfOf || (consent && consent.actor) || null,
     });
+    return out.outcome ? { ...res, outcome: out.outcome } : res;
   };
 }
 

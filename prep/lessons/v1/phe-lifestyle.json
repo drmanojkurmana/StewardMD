@@ -3,7 +3,7 @@
  "module": "phe-lifestyle",
  "subject": "population-health-and-ethics",
  "title": "Smoking, alcohol and lifestyle prevention",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "Tobacco dependence has a **physical** and a **behavioural** side. Nicotine acts on nicotinic receptors, so quitting brings withdrawal, craving and low mood. Many people who try to stop unaided return to smoking, so practical help matters. The most effective plan pairs **pharmacotherapy**, such as nicotine replacement therapy, with **behavioural support**, such as structured counselling. Together these approaches improve the odds of lasting abstinence.",
@@ -79,6 +79,17 @@
    }
   },
   {
+   "tx": "The axial scan lights up the classic deep targets of **thiamine deficiency**: bright symmetric signals in the **mammillary bodies**, the medial thalami and the **periaqueductal grey**. These are the periventricular and brainstem structures injured when glucose metabolism fails, the lesion behind confusion with unsteady gait and nystagmus. Such imaging backs urgent **intravenous thiamine**, given before any glucose load.",
+   "say": "The scan shows bright symmetric signals in the mammillary bodies, medial thalami and periaqueductal grey. These deep periventricular and brainstem targets are injured by thiamine deficiency when glucose metabolism fails. The lesion explains confusion with unsteady gait and nystagmus, so give intravenous thiamine promptly before glucose.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/phe-lifestyle-gen1.webp",
+    "alt": "Axial brain scan showing bright signals in the mammillary bodies, medial thalami and periaqueductal grey.",
+    "caption": "Brain scan of thiamine deficiency injury in deep midline structures, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Smoking impairs wound healing mainly through **reduced tissue oxygen delivery**. Carbon monoxide reduces the oxygen-carrying capacity of haemoglobin, and nicotine causes peripheral vasoconstriction. Poorly perfused wound edges lack the oxygen needed for fibroblast function, collagen deposition and infection defence. In cardiovascular prevention, a former smoker still needs risk assessment, since smoking history is one of the combined exposures that drive **absolute risk**.",
    "say": "Smoking impairs wound healing mainly through reduced tissue oxygen delivery. Carbon monoxide reduces the oxygen-carrying capacity of haemoglobin, and nicotine causes peripheral vasoconstriction. Poorly perfused wound edges lack the oxygen needed for fibroblast function, collagen deposition and infection defence. In cardiovascular prevention, a former smoker still needs risk assessment, since smoking history is one of the combined exposures that drive absolute risk.",
    "vis": {
@@ -109,6 +120,47 @@
     "alt": "Diagram showing multiple lifestyle and demographic factors contributing to absolute cardiovascular risk, emphasizing comprehensive assessment for prevention.",
     "caption": "Absolute cardiovascular risk: a multifactorial assessment for prevention",
     "ar": 1.8349
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Nicotine replacement therapy, varenicline, and bupropion double smoking cessation rates. Varenicline is a partial alpha-four beta-two nicotinic agonist. Wernicke encephalopathy triad consists of ophthalmoplegia, ataxia, and confusion, caused by thiamine deficiency. Parenteral thiamine must precede intravenous glucose to prevent precipitating acute encephalopathy. Smoking impairs surgical wound healing primarily through carbon monoxide reducing tissue oxygen delivery and nicotine vasoconstriction.",
+   "say": "Nicotine replacement therapy, varenicline, and bupropion double smoking cessation rates. Varenicline is a partial alpha-four beta-two nicotinic agonist. Wernicke encephalopathy triad consists of ophthalmoplegia, ataxia, and confusion, caused by thiamine deficiency. Parenteral thiamine must precede intravenous glucose to prevent precipitating acute encephalopathy. Smoking impairs surgical wound healing primarily through carbon monoxide reducing tissue oxygen delivery and nicotine vasoconstriction.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "First-line smoking cessation drugs",
+      "Varenicline, bupropion, and combination nicotine replacement therapy"
+     ],
+     [
+      "Varenicline mechanism of action",
+      "Partial agonist at alpha-four beta-two nicotinic receptors"
+     ],
+     [
+      "Wernicke encephalopathy clinical triad",
+      "Acute confusion, gait ataxia, and bilateral lateral nystagmus"
+     ],
+     [
+      "Critical Wernicke management rule",
+      "Administer high-dose thiamine before any intravenous glucose infusion"
+     ],
+     [
+      "Korsakoff syndrome distinction",
+      "Irreversible anterograde and retrograde amnesia with confabulation"
+     ],
+     [
+      "Smoking surgical risk mechanism",
+      "Carbon monoxide shifts oxygen curve; nicotine causes microvascular spasm"
+     ],
+     [
+      "Alcohol withdrawal prophylaxis",
+      "Benzodiazepines such as diazepam using protocolized CIWA scoring"
+     ]
+    ]
    }
   }
  ],

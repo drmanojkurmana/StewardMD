@@ -1,0 +1,128 @@
+{
+ "id": "measles",
+ "title": "Measles",
+ "subject": "infectious-disease",
+ "population": "Adults and children",
+ "basis": "international",
+ "aliases": [
+  "Measles",
+  "Rubeola",
+  "Khasra",
+  "Morbilli"
+ ],
+ "summary": "Isolate immediately under AIRBORNE precautions (highly contagious 4 days before to 4 days after rash), give TWO age-appropriate doses of high-dose oral Vitamin A (Day 1 and Day 2) to ALL children with measles (reduces mortality by ~50%!), provide supportive hydration and nutrition, treat secondary bacterial pneumonia/otitis promptly, and notify public health for outbreak ring-vaccination.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Prodrome (3 to 4 days): High fever (often >39 to 40 C) PLUS the '3 Cs', Cough (brassy), Coryza (runny nose), and Conjunctivitis (red watery eyes/photophobia).",
+    "Pathognomonic enanthem (1 to 2 days before rash): Koplik spots, tiny bluish-white 'grains of salt' on a bright red buccal mucosa opposite the lower molars.",
+    "Exanthem: Erythematous maculopapular rash starting behind the ears and hairline, spreading cephalocaudally (face -> trunk -> limbs) over 3 days, becoming confluent, and fading with fine brownish desquamation.",
+    "Major lethal complications: Secondary bacterial pneumonia (most common cause of death!), acute diarrhoea/dehydration, croup/laryngotracheobronchitis, corneal xerophthalmia/blindness (Vitamin A depletion), acute encephalitis, and late SSPE (years later)."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Place the patient IMMEDIATELY in airborne isolation (negative-pressure room or separate well-ventilated room + N95 mask for staff; surgical mask on patient) to prevent explosive clinic/ward transmission.",
+    "Administer oral Vitamin A (Day 1 dose) IMMEDIATELY to every child with clinical measles (do NOT wait for IgM confirmation!).",
+    "Assess for severe complications: fast breathing/chest indrawing/SpO2 <92% (pneumonia), stridor (croup), severe dehydration, mouth ulcers preventing feeding, corneal clouding, or seizures/lethargy.",
+    "Notify district health/IDSP immediately and trace susceptible contacts. Give MMR within 72 hours for immunocompetent contacts aged 6 months and older (a dose given more than 4 days before age 12 months does not count toward the routine 2-dose series). Within 6 days if MMR is unsuitable or late: IGIM 0.5 mL/kg (max 15 mL) for infants under 12 months, or IVIG 400 mg/kg for susceptible pregnant women and severely immunocompromised contacts (UKHSA HNIG doses differ). (WHO, 2020; Immunize.org / ACIP, 2026)"
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Clinical diagnosis in outbreak/classic presentation, do NOT delay isolation or Vitamin A for labs.",
+    "Confirmatory surveillance tests (WHO/IDSP India): Serum Measles IgM ELISA (ideally >=3 to 4 days after rash onset) and/or nasopharyngeal/throat swab RT-PCR (within 3 to 5 days of rash).",
+    "Targeted complication tests only if indicated: CXR (pneumonia), electrolytes/RFT (severe diarrhoea), LP (suspected encephalitis)."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Vitamin A therapy (WHO mandatory for ALL children): 2 doses PO (Day 1 and Day 2); add a 3rd dose at 2 to 4 weeks if any clinical signs of Vitamin A deficiency (Bitot spots, xerophthalmia, corneal ulceration) or severe acute malnutrition.",
+    "Supportive care: Antipyretics (paracetamol, avoid aspirin in children), oral rehydration (ORS + zinc if diarrhoea), frequent nutritious feeding/breastfeeding, gentle eye cleaning (tetracycline/ciprofloxacin eye ointment ONLY if purulent conjunctivitis).",
+    "Secondary bacterial infections (pneumonia, acute otitis media, severe croup): Start appropriate antibiotics promptly (amoxicillin/ceftriaxone); do NOT give routine prophylactic antibiotics in uncomplicated measles.",
+    "Post-exposure prophylaxis (susceptible contacts): MMR/MR within 72 hours (immunocompetent >=6 mo; a dose >4 days before age 12 mo does not count toward the 2-dose series). Within 6 days if MMR unsuitable or late: IGIM 0.5 mL/kg (max 15 mL) for infants <12 mo, or IVIG 400 mg/kg for susceptible pregnant women and severely immunocompromised contacts (UKHSA HNIG doses differ). (Immunize.org / ACIP, 2026; UKHSA, 2026)"
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Immediate hospital admission (with airborne isolation) for pneumonia/hypoxia (SpO2 <92%), stridor/croup, severe dehydration, inability to drink/severe mouth ulcers, corneal clouding/ulcer, seizures/altered sensorium, SAM, pregnancy, or immunocompromise."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Omitting the two high-dose oral Vitamin A doses in children with measles, Vitamin A cuts measles mortality and blindness dramatically.",
+    "Giving high-dose Vitamin A (200,000 IU) to a pregnant woman with measles (teratogenic!).",
+    "Leaving a suspected measles child in a crowded outpatient waiting room (airborne virus lingers in room air for up to 2 hours and infects >90% of unimmunised contacts)."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Vitamin A (WHO EPI mandatory, give on Day 1 AND Day 2)",
+   "dose": "Age <6 months: 50,000 IU PO OD x 2 d; Age 6 to 11 months: 100,000 IU PO OD x 2 d; Age >=12 months & adults (non-pregnant): 200,000 IU PO OD x 2 d (repeat 3rd dose at 2 to 4 wk if eye signs/SAM)."
+  },
+  {
+   "name": "Fever/pain",
+   "dose": "Paracetamol 15 mg/kg PO q6h (adult 500 to 1000 mg q6 to 8h)."
+  },
+  {
+   "name": "Secondary bacterial pneumonia (non-severe)",
+   "dose": "Amoxicillin 80 to 90 mg/kg/day PO div BID x 5 to 7 d; Severe pneumonia (admitted): Ceftriaxone 50 to 75 mg/kg IV OD (or Ampicillin + Gentamicin; add Cloxacillin/Vancomycin if Staph pneumonia suspected)."
+  },
+  {
+   "name": "Child dose",
+   "dose": "Weight/age-based Vitamin A and supportive/antibiotic doses above; routine UIP India prevention is MR vaccine at 9 to 12 mo and 16 to 24 mo."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Vitamin A requires no renal adjustment; adjust IV antibiotics if severe AKI."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "STRICTLY AVOID high-dose Vitamin A (>10,000 IU/day is teratogenic in pregnancy!); high risk of severe maternal pneumonia, miscarriage, and preterm labour, give IVIG 400 mg/kg within 6 days for exposed non-immune pregnant women, and admit promptly if symptomatic."
+  }
+ ],
+ "sources": [
+  {
+   "org": "WHO",
+   "title": "Guide for clinical case management and infection prevention and control during a measles outbreak",
+   "year": 2020,
+   "url": "https://www.who.int/publications/i/item/9789240002869"
+  },
+  {
+   "org": "Oxford University Press",
+   "title": "Oxford Handbook of Tropical Medicine, 5th edition",
+   "year": 2021,
+   "url": "https://academic.oup.com/book/35983"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ },
+ "figures": [
+  {
+   "id": "common-viral-respiratory-infections-other-fig1",
+   "type": "image",
+   "title": "Koplik's Spots",
+   "src": "v1/kb/media/common-viral-respiratory-infections-other-fig1.webp",
+   "alt": "Close-up of buccal mucosa showing small, white spots on an erythematous base, indicative of Koplik's spots.",
+   "caption": "Small white spots on buccal mucosa, characteristic of measles. Image: CDC, CC0/PD, Wikimedia Commons.",
+   "ar": 1.4497,
+   "credit": "CDC",
+   "licence": "CC0/PD"
+  }
+ ]
+}

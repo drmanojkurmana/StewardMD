@@ -1,6 +1,7 @@
 {
   "id": "nutrition_vitamins_trace_long_case",
   "name": "Nutrition Vitamins Trace Long Case",
+  "hyTerms": ["gut failure","B1","Wernicke triads","thiamine-before-glucose","B3","photosensitive pellagra dementia","B12","dorsal-column loss","bleeding gums","bowed rickets","refeeding","phosphate","MUST screening","stepwise replacement","niacin","Casal necklace","iron","MMA","folate","ferritin","calcium","PTH","zinc","coeliac screens","IBD","GGT","ataxia"],
   "aliases": [
     "B1 Wernicke thiamine glucose-trap",
     "B3 pellagra photosensitive dementia",
@@ -34,6 +35,18 @@
       "B12 MMA with folate ferritin",
       "D calcium PTH with thiamine zinc",
       "Phosphate MUST with coeliac screens"
+    ],
+    "management": [
+      "Suspected Wernicke encephalopathy: high-dose IV thiamine (such as Pabrinex) before glucose, for several days",
+      "Screen nutrition with MUST on admission",
+      "Refeeding risk: start at 10 to 20 kcal/kg/day in high risk, giving thiamine and replacing phosphate, potassium and magnesium, rising over 4 to 7 days",
+      "Pellagra: nicotinamide; treat alcohol misuse and malabsorption",
+      "B12 and folate: replace B12 before folate; vitamin D: replace to normal levels",
+      "Dietitian review for enteral or parenteral feeding"
+    ],
+    "references": [
+      "NICE CG32 nutrition support for adults",
+      "ASPEN 2020 consensus recommendations for refeeding syndrome"
     ]
   }
 }

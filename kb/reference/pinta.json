@@ -1,6 +1,7 @@
 {
   "id": "pinta",
   "name": "Pinta",
+  "hyTerms": ["Treponema carateum","non-venereal treponematosis","prolonged direct skin-to-skin contact","pintids","disseminated scaly patches","achromic (depigmented)","atrophic patches","resemble vitiligo","dark-field microscopy","treponemal/non-treponemal serology","benzathine penicillin","intramuscular benzathine benzylpenicillin","azithromycin","doxycycline","RPR/VDRL","TPPA/TPHA","erythematous scaly papule","blue, violet, brown then depigmented","skin-to-skin transmission","yaws","bejel","Leprosy","Pityriasis versicolor","serial non-treponemal serology titres","purely cutaneous"],
   "aliases": [
     "Treponema carateum",
     "carate",
@@ -107,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of pinta."
+    },
+    {
+      "id": "pinta-yaws-pinta-endemic-non-venereal-treponematoses-total-management-who-morges-strategy-cdc-ncdc-india",
+      "title": "Yaws & Pinta (Endemic Non-Venereal Treponematoses) Total Management (WHO Morges Strategy / CDC / NCDC India)",
+      "page": "/kb/pathways/yaws-pinta-endemic-non-venereal-treponematoses-total-management-who-morges-strategy-cdc-ncdc-india.html"
     }
   ],
   "tables": [
@@ -458,6 +464,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "pinta-fig1",
+      "type": "image",
+      "title": "Pinta clinical staging and spirochetes",
+      "src": "v1/kb/media/pinta-fig1.webp",
+      "alt": "Clinical stages of Pinta depicting primary erythematous lesions, secondary pintids, and tertiary depigmented patches alongside dark-field microscopy of Treponema carateum.",
+      "caption": "Illustration showing primary plaque, pintids, late achromic patches, and dark-field spirochetes. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

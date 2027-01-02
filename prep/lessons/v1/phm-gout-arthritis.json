@@ -3,7 +3,7 @@
  "module": "phm-gout-arthritis",
  "subject": "pharmacology",
  "title": "Antirheumatic and antigout drugs: high-yield pharmacology",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "**Leflunomide** is converted to an active metabolite that inhibits **dihydroorotate dehydrogenase**, blocking pyrimidine synthesis. Its main effect is to stop T lymphocyte proliferation. It works as well as methotrexate in slowing joint damage. It can be given alone or with methotrexate. It is not a purine pathway drug.",
@@ -87,10 +87,62 @@
    }
   },
   {
+   "tx": "These sharp **needle crystals** in joint fluid are the hallmark the drugs in this step are aimed at. Under polarised light they show **negative birefringence**, glowing yellow or blue against the background. When such crystals drive gout, **allopurinol** remains the drug of choice for chronic control by cutting uric acid synthesis.",
+   "say": "This polarised view of joint fluid shows sharp needle shaped crystals glowing yellow and blue, the negative birefringence pattern of gout. Crystals like these trigger the painful attacks that colchicine calms by blocking white cell migration. For lasting control, allopurinol cuts uric acid synthesis and remains the drug of choice in chronic gout.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/phm-gout-arthritis-gen1.webp",
+    "alt": "The polarised smear shows yellow and blue needle crystals with negative birefringence in joint fluid.",
+    "caption": "Polarised joint fluid smear showing needle crystals with negative birefringence, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "**Permethrin** is a pyrethroid that is first-line for scabies and lice, with very low toxicity. In the rheumatoid arthritis context, **tofacitinib** is a JAK1 and JAK3 inhibitor given orally, and monoclonal antibodies ending in mab are biologics. Biologic DMARDs are generally reserved for patients who fail conventional therapy.",
    "say": "Permethrin is a pyrethroid that is first-line for scabies and lice, with very low toxicity. In rheumatoid arthritis, tofacitinib is a JAK1 and JAK3 inhibitor given orally, and monoclonal antibodies ending in mab are biologics. Biologic DMARDs are generally reserved for patients who fail conventional therapy.",
    "vis": null
-  }
+  },
+    {
+      "tx": "**High-yield for the exam**: Leflunomide inhibits dihydroorotate dehydrogenase and blocks pyrimidine synthesis, so it is not a purine pathway drug. Allopurinol is the xanthine oxidase inhibitor of choice for chronic gout and is paired with colchicine early because attacks may rise, while colchicine itself treats acute attacks by stopping leukocyte migration. Tumour necrosis factor inhibitors can reactivate latent tuberculosis, infliximab is the chimeric intravenous antibody, and abatacept is not a tumour necrosis factor inhibitor.",
+      "say": "Leflunomide inhibits dihydroorotate dehydrogenase and blocks pyrimidine synthesis, so it is not a purine pathway drug. Allopurinol is the xanthine oxidase inhibitor of choice for chronic gout and is paired with colchicine early because attacks may rise, while colchicine itself treats acute attacks by stopping leukocyte migration. Tumour necrosis factor inhibitors can reactivate latent tuberculosis, infliximab is the chimeric intravenous antibody, and abatacept is not a tumour necrosis factor inhibitor.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Point",
+          "What the exam asks"
+        ],
+        "rows": [
+          [
+            "Leflunomide enzyme",
+            "Inhibits dihydroorotate dehydrogenase"
+          ],
+          [
+            "Chronic gout choice",
+            "Allopurinol blocks xanthine oxidase"
+          ],
+          [
+            "Acute gout drug",
+            "Colchicine blocks leukocyte migration"
+          ],
+          [
+            "Crystal hallmark",
+            "Negative birefringence needle crystals"
+          ],
+          [
+            "Infliximab identity",
+            "Chimeric antibody given intravenously"
+          ],
+          [
+            "Latent TB risk",
+            "Screen before TNF inhibitors"
+          ],
+          [
+            "Abatacept trap",
+            "Blocks costimulation not TNF"
+          ]
+        ]
+      }
+    }
  ],
  "quiz": [
   "1561c1bc-5cc0-4f04-bdb9-6c0434b02faf",

@@ -1,0 +1,263 @@
+{
+  "id": "en4-sinusitis-complications",
+  "unit": "en4",
+  "level": "mbbs",
+  "minutes": 7,
+  "review": {
+    "status": "ai_drafted",
+    "verify": [
+      "Chandler classification (1970) 5 stages: preseptal, orbital cellulitis, subperiosteal abscess, orbital abscess, cavernous sinus thrombosis",
+      "Pott's puffy tumour: subperiosteal abscess of frontal bone with osteomyelitis",
+      "Urgent contrast-enhanced CT sinuses/orbits/brain + MRI for suspected intracranial spread (kb/clinical-protocols/acute-rhinosinusitis.json)"
+    ]
+  },
+  "competencies": ["EN4.32"],
+  "title": {
+    "en": "Complications of sinusitis",
+    "hi": "साइनोसाइटिस की जटिलताएँ"
+  },
+  "idea": {
+    "en": "Sinus infection can cross paper-thin bone into the orbit or brain. Use the [[en4-chandler]] for eye signs, watch for forehead swelling (Pott's puffy tumour), and refer any eye, brain or black-crust red flag the same day.",
+    "hi": "साइनस का संक्रमण कागज़ जैसी पतली हड्डी पार कर आँख या दिमाग़ में फैल सकता है। आँख के संकेतों के लिए [[en4-chandler]] देखें, माथे की सूजन (Pott's puffy tumour) पहचानें, और आँख, दिमाग़ या काली पपड़ी वाले ख़तरनाक संकेत उसी दिन रेफ़र करें।"
+  },
+  "see": {
+    "img": "learn/media/en4-sinusitis-complications.webp",
+    "w": 960,
+    "h": 720,
+    "alt": {
+      "en": "Midline sagittal cutaway of the forehead and face facing right showing a pus-filled frontal sinus with an air-fluid level, anterior subperiosteal swelling over the frontal bone raising the forehead skin (Pott's puffy tumour), a biconvex extradural collection behind the posterior sinus table indenting the dura over the frontal lobe, and normal nasal turbinates and sphenoid sinus below.",
+      "hi": "दाईं ओर मुख किए माथे और चेहरे का मध्य सैजिटल दृश्य (midline sagittal cutaway): मवाद से भरा frontal sinus जिसमें हवा-द्रव स्तर (air-fluid level) है, माथे की हड्डी के आगे सूजन (Pott's puffy tumour), पिछली दीवार के पीछे biconvex extradural जमाव जो dura को दबाता है, और नीचे सामान्य nasal turbinates व sphenoid sinus।"
+    },
+    "caption": {
+      "en": "Complicated frontal sinusitis in sagittal section: pus filling the frontal sinus, anterior forehead swelling (Pott's puffy tumour) and an extradural collection behind the posterior wall.",
+      "hi": "जटिल frontal sinusitis का सैजिटल दृश्य: मवाद से भरा frontal sinus, माथे की बाहरी सूजन (Pott's puffy tumour) और पिछली दीवार के पीछे extradural जमाव।"
+    },
+    "credit": "Original, MAIKNOWLEDGE LLP",
+    "hotspots": [
+      {
+        "x": 0.57,
+        "y": 0.37,
+        "label": {
+          "en": "Frontal sinus pus",
+          "hi": "Frontal sinus में मवाद"
+        },
+        "note": {
+          "en": "Trapped purulent fluid with thickened inflamed mucosa inside the frontal sinus can spread both anteriorly and posteriorly through bone or valveless veins.",
+          "hi": "Frontal sinus में फँसा मवाद और सूजी हुई झिल्ली हड्डी या बिना वाल्व वाली नसों के रास्ते आगे और पीछे दोनों ओर फैल सकती है।"
+        }
+      },
+      {
+        "x": 0.68,
+        "y": 0.31,
+        "label": {
+          "en": "Pott's puffy tumour",
+          "hi": "Pott's puffy tumour"
+        },
+        "note": {
+          "en": "A boggy forehead swelling caused by a subperiosteal abscess and frontal bone osteomyelitis over the anterior sinus wall. It is a warning sign for intracranial spread.",
+          "hi": "आगे की दीवार के बाहर subperiosteal फोड़े और हड्डी के संक्रमण (osteomyelitis) से बनी माथे की नरम सूजन। यह दिमाग़ में फैलाव का गंभीर संकेत है।"
+        }
+      },
+      {
+        "x": 0.46,
+        "y": 0.34,
+        "label": {
+          "en": "Extradural collection",
+          "hi": "Extradural जमाव"
+        },
+        "note": {
+          "en": "A biconvex epidural abscess behind the posterior table of the frontal sinus compresses the dura and frontal lobe. Needs urgent contrast imaging and neurosurgical/ENT input.",
+          "hi": "Frontal sinus की पिछली दीवार के पीछे biconvex epidural फोड़ा जो dura और frontal lobe को दबाता है। इसके लिए तुरंत contrast स्कैन व ENT/neurosurgery सलाह ज़रूरी है।"
+        }
+      },
+      {
+        "x": 0.33,
+        "y": 0.34,
+        "label": {
+          "en": "Frontal lobe",
+          "hi": "Frontal lobe"
+        },
+        "note": {
+          "en": "Lies directly behind the thin posterior wall and dura. Spread across the dura risks subdural empyema, meningitis or brain abscess.",
+          "hi": "पतली पिछली दीवार और dura के ठीक पीछे स्थित मस्तिष्क भाग। इसके पार संक्रमण फैलने से subdural empyema, meningitis या brain abscess का जोखिम रहता है।"
+        }
+      },
+      {
+        "x": 0.42,
+        "y": 0.63,
+        "label": {
+          "en": "Sphenoid sinus",
+          "hi": "Sphenoid sinus"
+        },
+        "note": {
+          "en": "Sits posteriorly at the skull base below the sella turcica and provides a clear midline landmark on sagittal views.",
+          "hi": "Sella turcica के नीचे skull base पर स्थित पीछे वाला sinus, जो सैजिटल दृश्य में स्पष्ट दिशा दिखाता है।"
+        }
+      }
+    ]
+  },
+  "why": {
+    "steps": [
+      {
+        "en": "Orbital complications are the most common serious spread, especially from ethmoid sinusitis in children across the paper-thin lamina papyracea.",
+        "hi": "आँख की जटिलताएँ सबसे आम गंभीर फैलाव हैं, ख़ासकर बच्चों में एथमॉइड साइनोसाइटिस का पतली लैमिना पैपिरेसिया पार करना।"
+      },
+      {
+        "en": "Know the [[en4-chandler]] stages: I preseptal cellulitis (swollen lid only, normal vision and eye movement); II orbital cellulitis (proptosis, pain on eye movement, reduced motility); III subperiosteal abscess (globe pushed away from ethmoid); IV orbital abscess (severe proptosis, ophthalmoplegia, vision loss); V cavernous sinus thrombosis (bilateral signs, cranial nerves III, IV, V1, V2, VI, sepsis).",
+        "hi": "[[en4-chandler]] के 5 चरण जानें: I प्रीसेप्टल (सिर्फ़ पलक सूजन, नज़र व हरकत ठीक); II ऑर्बिटल सेल्युलाइटिस (आँख बाहर, हिलाने में दर्द); III सबपेरीऑस्टियल एब्सेस (आँख एथमॉइड से दूर खिसकी); IV ऑर्बिटल एब्सेस (आँख जाम, नज़र घटे); V कैवर्नस साइनस थ्रॉम्बोसिस (दोनों आँखों में संकेत, क्रेनियल नसें प्रभावित, सेप्सिस)।"
+      },
+      {
+        "en": "Preseptal cellulitis can sometimes be managed closely with oral antibiotics if truly mild and well, while stages II to V need urgent hospital admission, IV antibiotics and ophthalmology plus ENT review.",
+        "hi": "बहुत हल्की प्रीसेप्टल सेल्युलाइटिस पर नज़दीकी निगरानी में ओरल एंटीबायोटिक चल सकती है, लेकिन चरण II से V में तुरंत भर्ती, IV एंटीबायोटिक और आँख व ENT विशेषज्ञ ज़रूरी हैं।"
+      },
+      {
+        "en": "Order urgent contrast-enhanced CT of the sinuses, orbits and brain whenever orbital or intracranial signs appear. Add MRI if intracranial spread (meningitis, extradural/subdural empyema, brain abscess) or cavernous sinus thrombosis is suspected.",
+        "hi": "आँख या दिमाग़ के कोई भी संकेत हों तो तुरंत कॉन्ट्रास्ट CT (साइनस, आँख, दिमाग़) कराएँ। दिमाग़ में फैलाव या कैवर्नस साइनस थ्रॉम्बोसिस की आशंका में MRI जोड़ें।"
+      },
+      {
+        "en": "Intracranial spread occurs via valveless diploic veins (Breschet's veins) or direct erosion from frontal, ethmoid or sphenoid sinuses. Look for severe headache, high fever, neck stiffness, vomiting, seizures, altered consciousness or focal weakness.",
+        "hi": "दिमाग़ में फैलाव बिना वाल्व वाली डिप्लोइक शिराओं (Breschet's veins) या हड्डी गलने से होता है। तेज़ सिरदर्द, तेज़ बुख़ार, गर्दन अकड़ना, उल्टी, दौरे, बेहोशी या एक तरफ़ कमज़ोरी देखें।"
+      },
+      {
+        "en": "Forehead boggy swelling over the frontal sinus indicates Pott's puffy tumour (osteomyelitis with subperiosteal abscess). It often coexists with silent intracranial pus, so always image the brain.",
+        "hi": "फ्रंटल साइनस के ऊपर माथे की मुलायम सूजन Pott's puffy tumour है (हड्डी संक्रमण और पस)। इसके साथ चुपचाप दिमाग़ में पस हो सकता है, इसलिए ब्रेन स्कैन ज़रूरी है।"
+      },
+      {
+        "en": "In India, never miss acute invasive fungal sinusitis (mucormycosis) in uncontrolled diabetes, ketoacidosis, steroid use or neutropenia. Facial numbness, black nasal crusts, palatal necrosis or proptosis require emergency blood glucose check, ENT debridement and systemic antifungal therapy.",
+        "hi": "भारत में अनियंत्रित मधुमेह, कीटोएसिडोसिस, स्टेरॉयड या न्यूट्रोपेनिया वाले मरीज़ों में म्यूकरमाइकोसिस (mucormycosis) कभी न चूकें। चेहरे का सुन्न होना, काली नाक पपड़ी, तालु का काला पड़ना या आँख बाहर आने पर तुरंत शुगर जाँच, ENT सर्जरी और एंटीफंगल दें।"
+      }
+    ],
+    "analogy": {
+      "en": "The ethmoid sinus sits right beside the eye with only an eggshell wall between them; swelling confined in front of the eyelid's curtain (orbital septum) is stage I, while anything behind it threatens sight.",
+      "hi": "एथमॉइड साइनस और आँख के बीच केवल अंडे के छिलके जैसी दीवार है; पलक के परदे (ऑर्बिटल सेप्टम) के आगे सूजन चरण I है, और उसके पीछे जाने पर नज़र को ख़तरा है।"
+    }
+  },
+  "spot": [
+    {
+      "en": "Reduced colour vision (red desaturation) and relative afferent pupillary defect warn that the optic nerve is under pressure.",
+      "hi": "लाल रंग हल्का दिखना और RAPD (relative afferent pupillary defect) बताते हैं कि ऑप्टिक नर्व पर दबाव पड़ रहा है।"
+    },
+    {
+      "en": "Bilateral eye swelling after unilateral sinusitis signals cavernous sinus thrombosis until proved otherwise.",
+      "hi": "एक तरफ़ के साइनोसाइटिस के बाद दोनों आँखों में सूजन कैवर्नस साइनस थ्रॉम्बोसिस है जब तक उल्टा साबित न हो।"
+    },
+    {
+      "en": "A black crust or pale numb turbinate in a diabetic patient with sinus pain is an emergency, not dry mucus.",
+      "hi": "मधुमेह मरीज़ में साइनस दर्द के साथ काली पपड़ी या सुन्न पीला टर्बिनेट सूखा बलगम नहीं, आपात स्थिति है।"
+    }
+  ],
+  "todo": [
+    {
+      "en": "Practise testing visual acuity, colour vision, eye movements and pupils quickly at the bedside so you can stage eye swelling fast.",
+      "hi": "बेडसाइड पर नज़र, रंग पहचान, आँख की हरकत और पुतली जल्दी जाँचने का अभ्यास करें ताकि सूजन का चरण तुरंत तय हो सके।"
+    },
+    {
+      "en": "Memorise the five Chandler stages in order, noting which signs cross behind the orbital septum.",
+      "hi": "चैंडलर के पाँचों चरण क्रम से याद करें और पहचानें कि कौन से संकेत ऑर्बिटल सेप्टम के पीछे जाने का प्रमाण हैं।"
+    }
+  ],
+  "remember": {
+    "en": "Painful eye movement, proptosis or dropping vision means infection behind the orbital septum; bilateral signs mean cavernous sinus thrombosis; black crusts in diabetes mean mucormycosis.",
+    "hi": "आँख हिलाने में दर्द, आँख बाहर या घटती नज़र = सेप्टम के पीछे संक्रमण; दोनों आँखों में संकेत = कैवर्नस साइनस थ्रॉम्बोसिस; मधुमेह में काली पपड़ी = म्यूकरमाइकोसिस।"
+  },
+  "check": [
+    {
+      "q": {
+        "en": "A child with ethmoid sinusitis has red swollen eyelids, normal eye movements, no proptosis and normal vision. Which Chandler stage is this?",
+        "hi": "एथमॉइड साइनोसाइटिस वाले बच्चे की पलक लाल-सूजी है, आँख की हरकत, स्थिति और नज़र सामान्य है। यह कौन सा चैंडलर चरण है?"
+      },
+      "o": [
+        {
+          "en": "Stage I preseptal cellulitis",
+          "hi": "चरण I प्रीसेप्टल सेल्युलाइटिस"
+        },
+        {
+          "en": "Stage II orbital cellulitis",
+          "hi": "चरण II ऑर्बिटल सेल्युलाइटिस"
+        },
+        {
+          "en": "Stage III subperiosteal pus",
+          "hi": "चरण III सबपेरीऑस्टियल पस"
+        },
+        {
+          "en": "Stage V cavernous thrombosis",
+          "hi": "चरण V कैवर्नस थ्रॉम्बोसिस"
+        }
+      ],
+      "a": 0,
+      "why": {
+        "en": "Normal vision, normal motility and absent proptosis keep the inflammation anterior to the orbital septum (stage I). Stage II adds proptosis or painful restricted movement.",
+        "hi": "सामान्य नज़र, हरकत और आँख बाहर न निकलना सूजन को ऑर्बिटल सेप्टम के आगे (चरण I) रखता है। चरण II में आँख बाहर आती है या हिलाने में दर्द होता है।"
+      }
+    },
+    {
+      "q": {
+        "en": "Which finding strongly suggests cavernous sinus thrombosis rather than unilateral orbital cellulitis?",
+        "hi": "कौन सा संकेत एक तरफ़ की ऑर्बिटल सेल्युलाइटिस की बजाय कैवर्नस साइनस थ्रॉम्बोसिस दिखाता है?"
+      },
+      "o": [
+        {
+          "en": "Unilateral eyelid redness",
+          "hi": "एक पलक पर लालिमा होना"
+        },
+        {
+          "en": "Mild nasal mucosal swelling",
+          "hi": "नाक में हल्की सूजन होना"
+        },
+        {
+          "en": "Bilateral eye involvement",
+          "hi": "दोनों आँखों का प्रभावित होना"
+        },
+        {
+          "en": "Thick yellow nasal mucus",
+          "hi": "गाढ़ा पीला नाक का बलगम"
+        }
+      ],
+      "a": 2,
+      "why": {
+        "en": "Intercavernous venous connections allow infection to spread quickly to the opposite eye, producing bilateral signs and cranial nerve palsies. Unilateral redness can occur in early stages.",
+        "hi": "दोनों कैवर्नस साइनस की जुड़ी शिराओं से संक्रमण दूसरी आँख तक पहुँचकर दोनों ओर संकेत और नसों की कमज़ोरी देता है। एक पलक की लालिमा शुरुआती चरणों में होती है।"
+      }
+    },
+    {
+      "q": {
+        "en": "A poorly controlled diabetic patient presents with facial numbness, black nasal eschar and proptosis. What is the immediate concern?",
+        "hi": "अनियंत्रित मधुमेह मरीज़ में चेहरा सुन्न, नाक में काली पपड़ी और आँख बाहर है। तुरंत किस बात की आशंका है?"
+      },
+      "o": [
+        {
+          "en": "Simple allergic fungal polyp",
+          "hi": "साधारण एलर्जिक फ़ंगल पॉलिप"
+        },
+        {
+          "en": "Acute invasive mucormycosis",
+          "hi": "एक्यूट इनवेसिव म्यूकरमाइकोसिस"
+        },
+        {
+          "en": "Mild vasomotor rhinitis flare",
+          "hi": "हल्का वैसोमोटर राइनाइटिस"
+        },
+        {
+          "en": "Uncomplicated maxillary cyst",
+          "hi": "साधारण मैक्सिलरी सिस्ट"
+        }
+      ],
+      "a": 1,
+      "why": {
+        "en": "Black necrotic eschar, numbness and proptosis in uncontrolled diabetes mean acute invasive fungal sinusitis (mucormycosis), a surgical emergency. Allergic fungal polyps do not invade tissue or cause necrosis.",
+        "hi": "अनियंत्रित मधुमेह में काली पपड़ी, सुन्नपन और आँख बाहर निकलना इनवेसिव म्यूकरमाइकोसिस है जो आपात सर्जरी माँगता है। एलर्जिक फ़ंगल पॉलिप ऊतक नहीं गलाते।"
+      }
+    }
+  ],
+  "test": {
+    "mcqTopic": "nose-sinuses"
+  },
+  "glossary": [
+    "en4-chandler"
+  ],
+  "sources": [
+    "StewardMD protocol kb/clinical-protocols/acute-rhinosinusitis.json (red flags and imaging).",
+    "Chandler JR, Langenbrunner DJ, Stevens ER. The pathogenesis of orbital complications in acute sinusitis. Laryngoscope 1970;80(9):1414-1428.",
+    "Fokkens WJ, et al. EPOS 2020. Rhinology 2020;58(Suppl S29):1-464."
+  ]
+}

@@ -1,6 +1,7 @@
 {
   "id": "candidiasis",
   "name": "Candidiasis",
+  "hyTerms": ["C. albicans","saprophytic commensals","gastrointestinal tract","broad-spectrum antibiotic therapy","diabetes mellitus","immunosuppression","oral thrush","white plaques","perleche","satellite pustules","Candida tropicalis","fever, myalgias, and eruptive nodules","endogenous endophthalmitis","Roth's spots","retinal hemorrhages","indwelling intravascular catheter","ANC <500/uL","KOH preparation","yeast and pseudohyphae","Dilated funduscopic examination","candidal endophthalmitis","nystatin or clotrimazole","oral azole","single oral azole","extensive mucosal candidiasis","Malassezia furfur","invasive aspergillosis"],
   "system": "Infectious Diseases",
   "class": "infective",
   "chapter": 222,
@@ -115,6 +116,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of candidiasis."
+    },
+    {
+      "id": "candidiasis-candidiasis-oral-mucocutaneous-total-management-idsa-cdc-sti-2021",
+      "title": "Candidiasis (Oral & Mucocutaneous) Total Management (IDSA / CDC STI 2021)",
+      "page": "/kb/pathways/candidiasis-oral-mucocutaneous-total-management-idsa-cdc-sti-2021.html"
     }
   ],
   "tables": [
@@ -168,21 +174,6 @@
       "label": "Merck Manual Professional, Invasive Candidiasis",
       "url": "https://www.merckmanuals.com/professional/infectious-diseases/fungi/candidiasis-invasive",
       "kind": "web"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 130-5",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c4",
-      "label": "Tables PDF, Table 52-5",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c5",
-      "label": "Tables PDF, Table 120-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -569,7 +560,7 @@
           "parameter": "Human herpesvirus type 6",
           "cells": [
             {
-              "text": "Not stated (question mark in source)"
+              "text": "Not stated (question mark in the reference)"
             },
             {
               "text": "CD46"
@@ -806,7 +797,7 @@
           "cite": "c5"
         }
       ],
-      "footnote": "The source groups rows as viral, bacterial, fungal and protozoal pathogens."
+      "footnote": "The reference groups rows as viral, bacterial, fungal and protozoal pathogens."
     }
   ],
   "flowcharts": [
@@ -934,10 +925,10 @@
     {
       "id": "candidiasis-fig1",
       "type": "image",
-      "title": "Candidiasis: Clinical & Microscopic",
+      "title": "Candida microscopic view",
       "src": "v1/kb/media/candidiasis-fig1.webp",
-      "alt": "Composite image showing oral thrush, intertriginous candidiasis with satellite lesions, fundoscopic view of retinal hemorrhages and Roth's spots, and Candida yeast and pseudohyphae under microscope.",
-      "caption": "Diverse clinical presentations and microscopic appearance of Candida species. Image: Ajay Kumar Chaurasiya, CC BY-SA 4.0, Wikimedia Commons.",
+      "alt": "Light microscopy with fungal stain showing budding yeast cells and pseudohyphae.",
+      "caption": "Microscopic view showing yeast cells and pseudohyphae. Image: Ajay Kumar Chaurasiya, CC BY-SA 4.0, Wikimedia Commons.",
       "ar": 1.7778
     }
   ]

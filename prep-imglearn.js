@@ -4,6 +4,9 @@
    Mirrors prep-lessons.js: subjectButton(box, sid, topics, host), act(a, el, host). */
 (function (G) {
   "use strict";
+  /* Credits sit behind one small "Image attribution and license" line (smd-attrib.js, owner 2026-12-16). */
+  function attribLine(info) { return G.SMD_ATTRIB ? G.SMD_ATTRIB.link(info) : ""; }
+
 
   /* ================= pure ================= */
   // The KardiqX Learn-ECG entries, live (kardiox-content.js is loaded by the app shell).
@@ -41,8 +44,15 @@
 
   // Subject screen: an atlas button in the actions block (under Practise) for ss-cardiology (ECG),
   // ophthalmology (Eye) and community-medicine (Charts).
+  var IMGLIB_SYS = { ophthalmology: "eye", "ss-cardiology": "cardiology", "community-medicine": "community-medicine" };
   function subjectButton(box, sid, topics, host) {
     if (!box) return;
+    /* Image Library (SMD_IMGLIB): one shared bank next to the atlases, on every subject screen. */
+    try {
+      if (G.SMD_IMGLIB && G.SMD_IMGLIB.enabled() && !box.querySelector('[data-act="il-imglib"]')) {
+        atlasBtn(box, sid, "il-imglib", "Image Library", "Every image in the app");
+      }
+    } catch (e) {}
     if (sid === "ss-cardiology") {
       var n = ecgEntries().length;
       if (!n) return;
@@ -82,6 +92,27 @@
       (c.reason ? '<p class="pn-il-why">' + esc(c.reason) + '</p>' : "") + kx + "</div></article>";
   }
 
+  function redrawAtlasSlot(host, kind, cat) {
+    if (!(host && host.redrawFigsOn && host.redrawFigsOn())) return "";
+    return '<div class="pn-il-redraw" data-rf-atlas="' + host.esc(kind) + '" data-rf-cat="' + host.esc(cat || "") + '"></div>';
+  }
+  function wireAtlasRedraw(host) {
+    if (!(host && host.redrawFigsOn && host.redrawFigsOn() && host.loadRedrawLinks && host.redrawFigsHtml)) return;
+    var rt = host.root && host.root();
+    var slot = rt && rt.querySelector(".pn-il-redraw[data-rf-atlas]");
+    if (!slot) return;
+    var kind = slot.getAttribute("data-rf-atlas") || "", cat = slot.getAttribute("data-rf-cat") || "";
+    host.loadRedrawLinks().then(function (d) {
+      if (!slot.isConnected || !d || !d.atlases || !d.figures) return;
+      var ids = (cat && d.atlases[kind + ":" + cat]) || d.atlases[kind];
+      if (!ids || !ids.length) return;
+      var figs = ids.map(function (fid) { return d.figures[fid]; }).filter(Boolean).slice(0, 6);
+      if (!figs.length) return;
+      slot.innerHTML = '<h2 class="pn-sec">Redrawn reference figures</h2>' + host.redrawFigsHtml(figs, "il-rzoom", "pn-il-rcard");
+      if (host.wireRedrawImgs) host.wireRedrawImgs(slot);
+    });
+  }
+
   function draw(host) {
     var esc = host.esc, list = ecgEntries(), cats = ecgCats(list);
     var cards = list.filter(function (e) { return !S.cat || e.category === S.cat; }).map(ecgCard);
@@ -91,7 +122,9 @@
       '<button type="button" class="pn-chip' + (!S.cat ? " on" : "") + '" data-act="il-cat" data-v="">All</button>' +
       cats.map(function (c) { return '<button type="button" class="pn-chip' + (S.cat === c.name ? " on" : "") + '" data-act="il-cat" data-v="' + esc(c.name) + '">' + esc(c.name) + " (" + c.n + ")</button>"; }).join("") + "</div>" +
       '<div class="pn-il-grid">' + cards.map(function (c) { return cardHtml(c, esc); }).join("") + "</div>" +
+      redrawAtlasSlot(host, "ecg", S.cat) +
       '<button type="button" class="pn-btn pri" data-act="module" data-s="ss-cardiology" data-m="sca-ecg">Practise ECG questions</button></div>');
+    wireAtlasRedraw(host);
   }
 
   function openAtlas(sid, host, cat) {
@@ -124,7 +157,7 @@
       '<div class="pn-il-body"><h3>' + esc(c.dx || "") + "</h3>" +
       (c.finding ? '<p class="pn-il-find">' + esc(c.finding) + "</p>" : "") +
       (c.reason ? '<p class="pn-il-why">' + esc(c.reason) + "</p>" : "") +
-      (cred ? '<button type="button" class="pn-chip pn-img-credit-chip" data-act="il-credit" data-i="' + i + '">' + esc(cred) + "</button>" : "") + "</div></article>";
+      (cred ? attribLine({ cr: c.credit, li: c.licence, u: c.sourceUrl || "" }) : "") + "</div></article>";
   }
   function drawEye(host) {
     var esc = host.esc;
@@ -139,7 +172,9 @@
         '<button type="button" class="pn-chip' + (!S.cat ? " on" : "") + '" data-act="il-ecat" data-v="">All</button>' +
         cats.map(function (c) { return '<button type="button" class="pn-chip' + (S.cat === c.name ? " on" : "") + '" data-act="il-ecat" data-v="' + esc(c.name) + '">' + esc(c.name) + " (" + c.n + ")</button>"; }).join("") + "</div>" +
         '<div class="pn-il-grid">' + cards.map(function (c) { return eyeCard(c, items.indexOf(c), esc, host); }).join("") + "</div>" +
+        redrawAtlasSlot(host, "eye", S.cat) +
         '<button type="button" class="pn-btn pri" data-act="module" data-s="ophthalmology" data-m="oph-retinal-vascular">Practise image questions</button></div>');
+      wireAtlasRedraw(host);
     });
   }
   function openEye(sid, host, cat) {
@@ -164,7 +199,9 @@
         '<button type="button" class="pn-chip' + (!S.cat ? " on" : "") + '" data-act="il-pcat" data-v="">All</button>' +
         cats.map(function (c) { return '<button type="button" class="pn-chip' + (S.cat === c.name ? " on" : "") + '" data-act="il-pcat" data-v="' + esc(c.name) + '">' + esc(c.name) + " (" + c.n + ")</button>"; }).join("") + "</div>" +
         '<div class="pn-il-grid">' + cards.map(function (c) { return eyeCard(c, items.indexOf(c), esc, host); }).join("") + "</div>" +
+        redrawAtlasSlot(host, "psm", S.cat) +
         '<button type="button" class="pn-btn pri" data-act="module" data-s="community-medicine" data-m="cm-screening">Practise image questions</button></div>');
+      wireAtlasRedraw(host);
     });
   }
   function openPsm(sid, host, cat) {
@@ -173,6 +210,14 @@
   }
 
   function act(a, el, host) {
+    if (a === "il-rzoom") {
+      if (host && host.openRedrawZoom) host.openRedrawZoom(el);
+      return true;
+    }
+    if (a === "il-imglib") {
+      try { if (G.SMD_IMGLIB) G.SMD_IMGLIB.open({ system: IMGLIB_SYS[el.getAttribute("data-s") || ""] || "" }); } catch (e) {}
+      return true;
+    }
     if (a === "il-ecg") { openAtlas(el.getAttribute("data-s") || "ss-cardiology", host, ""); return true; }
     if (a === "il-cat") { if (S) { S.cat = el.getAttribute("data-v") || ""; draw(host); } return true; }
     if (a === "il-kx") {

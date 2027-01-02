@@ -3,7 +3,7 @@
  "module": "ans-fluids-transfusion",
  "subject": "anaesthesia",
  "title": "Perioperative fluids and blood transfusion",
- "minutes": 5,
+ "minutes": 6,
  "steps": [
   {
    "tx": "Perioperative fluid therapy starts with **maintenance requirements**. The 4-2-1 rule gives 4 mL per kg per hour for the first 10 kg, 2 mL per kg per hour for the next 10 kg, and 1 mL per kg per hour for each kg beyond 20. A 60 kg adult therefore needs 100 mL per hour, or 2400 mL per day. Pre-operative fasting deficits are added on top of maintenance.",
@@ -60,6 +60,17 @@
    }
   },
   {
+   "tx": "The vessel scene shows **packed red cells**, **fresh frozen plasma** and platelets streaming in together, while the magnifier reveals **citrate** molecules trapping ionised calcium. Stored blood brings this chelation effect plus potassium, acidosis and cold, so watch for hypocalcaemia during massive transfusion. Start plasma and platelets promptly beside red cell units, and replace calcium when low calcium causes symptoms.",
+   "say": "This image shows red cells, plasma and platelets entering the bloodstream together, with citrate from stored blood locking up ionised calcium. That chelation lowers active calcium and can cause hypocalcaemia during large transfusions. Use plasma and platelets early alongside red cells, and give calcium when low levels produce symptoms.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/ans-fluids-transfusion-gen1.webp",
+    "alt": "Vessel scene with transfused blood components plus magnified view of citrate molecules trapping ionised calcium.",
+    "caption": "Transfused components with citrate trapping ionised calcium in close up, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "**Transfusion reactions** need quick recognition. Haemolytic reactions cause fever, chills, oozing from IV sites, hypotension and oliguria, with a positive Coombs test. Stop the transfusion, support blood pressure with fluids, and keep urine output up. **TRALI** presents with hypoxaemia and bilateral infiltrates without volume overload, and needs ventilatory support. TACO is treated with diuretics, and mild allergic reactions with antihistamines.",
    "say": "Transfusion reactions need quick recognition. Haemolytic reactions cause fever, chills, oozing from IV sites, hypotension and oliguria, with a positive Coombs test. Stop the transfusion, support blood pressure with fluids, and keep urine output up. TRALI presents with hypoxaemia and bilateral infiltrates without volume overload, and needs ventilatory support. TACO is treated with diuretics, and mild allergic reactions with antihistamines.",
    "vis": {
@@ -74,6 +85,47 @@
    "tx": "**Hypothermia** is most dangerous for the heart, which can fibrillate or arrest when core temperature falls below about 24 degrees. It also causes coagulopathy, DIC and renal failure. In a hypovolaemic patient, IV fluid adequacy is judged by blood pressure, pulse rate, urine output and central venous pressure. Warm fluids and forced-air warming are used to prevent heat loss.",
    "say": "Hypothermia is most dangerous for the heart, which can fibrillate or arrest when core temperature falls below about 24 degrees. It also causes coagulopathy, disseminated intravascular coagulation and renal failure. In a hypovolaemic patient, fluid adequacy is judged by blood pressure, pulse rate, urine output and central venous pressure. Warm fluids and forced-air warming help prevent heat loss.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Balanced crystalloids such as Ringer lactate and Plasmalyte are preferred initial resuscitation fluids; normal saline zero point nine percent induces hyperchloremic metabolic acidosis with large volumes. Massive transfusion protocol utilizes a one to one to one ratio of packed red blood cells, fresh frozen plasma, and platelets. Transfusion-related acute lung injury TRALI is the leading cause of transfusion-related mortality, presenting with non-cardiogenic pulmonary oedema within six hours. Citrate toxicity produces hypocalcaemia and prolonged QT.",
+   "say": "High-yield for the exam. Balanced crystalloids such as Ringer lactate and Plasmalyte are preferred initial resuscitation fluids. Normal saline zero point nine percent induces hyperchloremic metabolic acidosis with large volumes. Massive transfusion protocol utilizes a one to one to one ratio of packed red blood cells, fresh frozen plasma, and platelets. Transfusion-related acute lung injury TRALI is the leading cause of transfusion-related mortality, presenting with non-cardiogenic pulmonary oedema within six hours. Citrate toxicity produces hypocalcaemia and prolonged QT.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Saline resuscitation complication",
+      "Normal saline causes hyperchloremic metabolic acidosis"
+     ],
+     [
+      "Massive transfusion definition",
+      "Replacement of whole blood volume within twenty-four hours"
+     ],
+     [
+      "Massive transfusion protocol ratio",
+      "One to one to one PRBC, FFP, platelets"
+     ],
+     [
+      "Leading transfusion fatal cause",
+      "Transfusion-related acute lung injury TRALI anti-HLA antibodies"
+     ],
+     [
+      "TRALI vs TACO differentiation",
+      "TRALI features normal BNP and normal cardiac filling"
+     ],
+     [
+      "Citrate toxicity electrolyte disturbance",
+      "Hypocalcaemia from calcium chelation prolonging QT interval"
+     ],
+     [
+      "Universal red blood cell donor",
+      "O Rh-negative uncrossmatched packed red blood cells"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [

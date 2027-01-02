@@ -3,7 +3,7 @@
  "module": "wh-gyn-cancer",
  "subject": "womens-health",
  "title": "Gynaecological cancers: red flags, staging pathways and genetic link",
- "minutes": 5,
+ "minutes": 6,
  "steps": [
   {
    "tx": "Postmenopausal **vaginal bleeding** is the key red flag for endometrial cancer and must always be investigated. Transvaginal ultrasound showing a thickened endometrium needs **endometrial tissue sampling** to separate hyperplasia from carcinoma. Obesity and type 2 diabetes raise oestrogen exposure and increase risk. Imaging alone cannot exclude malignancy, so histology is the decisive test. Outpatient sampling is usually the right first step when the patient is stable.",
@@ -32,6 +32,17 @@
       "Outpatient sampling"
      ]
     ]
+   }
+  },
+  {
+   "tx": "Any **postmenopausal bleeding** is a red flag for endometrial cancer and must always be investigated. The transvaginal scan here shows a **thickened endometrium**, but imaging alone can never exclude malignancy. Outpatient **tissue sampling** separates hyperplasia from endometrioid carcinoma and gives the decisive histology. Obesity and diabetes heighten suspicion by raising oestrogen exposure, so keep the threshold for sampling low.",
+   "say": "Any postmenopausal bleeding is a red flag for endometrial cancer and must always be investigated. The transvaginal scan here shows a thickened endometrium, but imaging alone can never exclude malignancy. Outpatient tissue sampling separates hyperplasia from endometrioid carcinoma and gives the decisive histology. Obesity and diabetes heighten suspicion by raising oestrogen exposure, so keep the threshold for sampling low.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/wh-gyn-cancer-gen1.webp",
+    "alt": "Transvaginal ultrasound shows thickened postmenopausal endometrium with a tissue sampling inset for suspected endometrioid cancer.",
+    "caption": "Thickened endometrium with bleeding prompting tissue sampling, Illustration: StewardMD original.",
+    "ar": 1.3393
    }
   },
   {
@@ -106,6 +117,47 @@
      ]
     }
    }
+  },
+  {
+   "tx": "**High-yield for the exam**: Postmenopausal bleeding is endometrial cancer until proved otherwise, and imaging cannot exclude it, so take endometrial tissue. Obesity and diabetes raise risk through oestrogen exposure. Ovarian cancer presents with bloating, early satiety, ascites and a fixed mass; CA-125 supports but never proves it. Loss of MLH1 and PMS2 points to Lynch syndrome and cascade testing. Bilateral ureteric obstruction is an emergency needing stents or nephrostomy.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Red flag",
+      "Postmenopausal bleeding always investigated"
+     ],
+     [
+      "Decisive test",
+      "Endometrial tissue sampling"
+     ],
+     [
+      "Risk raisers",
+      "Obesity and type 2 diabetes"
+     ],
+     [
+      "Ovarian picture",
+      "Bloating, early satiety, ascites, fixed mass"
+     ],
+     [
+      "CA-125 trap",
+      "Supportive but not specific"
+     ],
+     [
+      "Lynch clue",
+      "Loss of MLH1 and PMS2"
+     ],
+     [
+      "Blocked ureters",
+      "Urgent stent or nephrostomy"
+     ]
+    ]
+   },
+   "say": "High-yield for the exam: Postmenopausal bleeding is endometrial cancer until proved otherwise, and imaging cannot exclude it, so take endometrial tissue. Obesity and diabetes raise risk through oestrogen exposure. Ovarian cancer presents with bloating, early satiety, ascites and a fixed mass; CA-125 supports but never proves it. Loss of MLH1 and PMS2 points to Lynch syndrome and cascade testing. Bilateral ureteric obstruction is an emergency needing stents or nephrostomy."
   }
  ],
  "quiz": [],

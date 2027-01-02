@@ -1,6 +1,7 @@
 {
   "id": "kennedy_disease",
   "name": "Kennedy disease",
+  "hyTerms": ["expanded CAG repeat","androgen receptor gene","polyglutamine disorder","X-linked recessive","lower motor neuron","proximal limb weakness","bulbar involvement","dysarthria and dysphagia","Fasciculations","perioral muscles","postural or action tremor","partial androgen insensitivity","gynaecomastia","testicular atrophy","no upper motor neuron signs","sensory neuronopathy","Serum creatine kinase","impaired glucose tolerance","amyotrophic lateral sclerosis","Androgen receptor CAG repeat analysis","chronic denervation","aspiration risk","enteral feeding","Genetic counselling","dorsal root ganglion"],
   "aliases": [
     "SBMA",
     "spinal and bulbar muscular atrophy",
@@ -152,11 +153,6 @@
       "id": "c1",
       "label": "Bradley's Neurology in Clinical Practice / Harrison's Principles of Internal Medicine",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 61-6",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -776,6 +772,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "kennedy-disease-fig1",
+      "type": "image",
+      "title": "Kennedy Disease Clinical and Neuropathology",
+      "src": "v1/kb/media/kennedy-disease-fig1.webp",
+      "alt": "Illustration of a male showing bulbar nuclei degeneration, tongue atrophy, and gynaecomastia, alongside a cross section of spinal cord showing anterior horn degeneration.",
+      "caption": "Diagram of bulbar degeneration, tongue atrophy, gynaecomastia, and spinal anterior horn. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

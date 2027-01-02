@@ -3,7 +3,7 @@
  "module": "ahm-electrolytes",
  "subject": "adult-health-medicine",
  "title": "Sodium and potassium disorders: assessment and emergency management",
- "minutes": 7,
+ "minutes": 8,
  "steps": [
   {
    "tx": "Start with **serum osmolality**, because it separates true hyponatraemia from pseudohyponatraemia and translocational causes. Low sodium with low osmolality means true hypotonic hyponatraemia. Normal measured osmolality with low sodium suggests pseudohyponatraemia from raised lipids or proteins. Raised glucose draws water out of cells and lowers sodium, so correct sodium for glucose before deciding. Then check volume status and **urine sodium** to sort the cause.",
@@ -137,6 +137,17 @@
    }
   },
   {
+   "tx": "The twelve lead tracing shows the classic electrical signature of **hyperkalaemia**: tall **peaked T waves**, a broad **widened QRS** complex and flattened P waves fading toward absent. These changes warn of membrane toxicity and possible arrest, so they demand instant action. Give intravenous calcium gluconate first to steady the myocardium within minutes, then shift potassium into cells and arrange removal by binders or dialysis.",
+   "say": "This tracing shows tall peaked T waves, a widened QRS and flattened P waves, the classic warning pattern of severe hyperkalaemia. These changes mean the heart muscle is electrically unstable and needs immediate protection. Give intravenous calcium gluconate first to stabilise the heart. Calcium buys time only, so follow with measures that move potassium into cells and then remove it from the body.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/ahm-electrolytes-gen1.webp",
+    "alt": "Twelve lead ECG tracing with labeled tall peaked T waves and widened QRS complexes plus flattened P waves in hyperkalaemia.",
+    "caption": "Twelve lead ECG showing peaked T waves with widened QRS and flattened P waves, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "In **hypokalaemia**, potassium is lost through vomiting, diarrhoea and diuretics such as thiazides. ECG clues include flattened T waves and prominent U waves. Arrhythmia risk is high, so replace potassium with cardiac monitoring, and correct any co-existing sodium and magnesium deficit. Drug-induced hyponatraemia from thiazides or ACE inhibitors is managed by stopping the offending drug and reviewing volume status, rather than by fluid restriction.",
    "say": "In hypokalaemia, potassium is lost through vomiting, diarrhoea and diuretics such as thiazides. ECG clues include flattened T waves and prominent U waves. Arrhythmia risk is high, so replace potassium with cardiac monitoring, and correct any co-existing sodium and magnesium deficit. Drug-induced hyponatraemia from thiazides or ACE inhibitors is managed by stopping the offending drug and reviewing volume status.",
    "vis": null
@@ -145,6 +156,51 @@
    "tx": "Before you sit the exam, rehearse the common traps. In **SIADH**, plasma osmolality is low, urine sodium stays raised, and there are no signs of oedema or dehydration. **Primary polydipsia** produces persistently dilute urine. **Pseudohyponatraemia** shows a normal measured osmolality. For **hyperkalaemia** with **chronic kidney disease** on an ACE inhibitor, give intravenous calcium first to protect the myocardium.",
    "say": "Before you sit the exam, rehearse the common traps. In SIADH, plasma osmolality is low, urine sodium stays raised, and there are no signs of oedema or dehydration. Primary polydipsia produces persistently dilute urine. Pseudohyponatraemia shows a normal measured osmolality. For hyperkalaemia with chronic kidney disease on an ACE inhibitor, give intravenous calcium first to protect the myocardium.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Sort low sodium by osmolality. Normal osmolality means pseudohyponatraemia. High osmolality means a water shift, often from glucose. Then use volume and urine sodium. Very low urine sodium after vomiting needs isotonic saline. Raise chronic hyponatraemia slowly, because a fast rise risks pontine demyelination. For hyperkalaemia with peaked T waves or a wide QRS, give calcium gluconate first. It protects the heart but does not remove potassium.",
+   "say": "High-yield for the exam: Sort low sodium by osmolality. Normal osmolality means pseudohyponatraemia. High osmolality means a water shift, often from glucose. Then use volume and urine sodium. Very low urine sodium after vomiting needs isotonic saline. Raise chronic hyponatraemia slowly, because a fast rise risks pontine demyelination. For hyperkalaemia with peaked T waves or a wide QRS, give calcium gluconate first. It protects the heart but does not remove potassium.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "First test",
+      "Serum osmolality"
+     ],
+     [
+      "Normal osmolality",
+      "Pseudohyponatraemia"
+     ],
+     [
+      "High osmolality",
+      "Glucose pulls water, sodium falls"
+     ],
+     [
+      "Low urine sodium",
+      "Volume depletion, give saline"
+     ],
+     [
+      "SIADH pattern",
+      "Low osmolality, high urine sodium, euvolaemic"
+     ],
+     [
+      "Slow correction",
+      "Avoid pontine osmotic demyelination"
+     ],
+     [
+      "Hyperkalaemia ECG",
+      "Peaked T waves, wide QRS"
+     ],
+     [
+      "First drug",
+      "Calcium gluconate protects the heart"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [],

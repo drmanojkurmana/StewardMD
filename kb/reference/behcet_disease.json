@@ -1,6 +1,7 @@
 {
   "id": "behcet_disease",
   "name": "Behçet disease",
+  "hyTerms": ["variable-vessel vasculitis","HLA-B51","neutrophil hyperactivity","oral aphthous ulceration","genital ulcers","erythema nodosum","pseudofolliculitis","posterior uveitis","retinal vasculitis","Pathergy","Silk Road","venous thromboses","arterial aneurysms","pulmonary artery aneurysms","neuro-Behçet","colchicine","apremilast","azathioprine","ciclosporin","infliximab","adalimumab","interferon-alpha","cyclophosphamide","anti-TNF therapy","cerebral venous sinus thrombosis","haemoptysis"],
   "aliases": [
     "Behcet disease",
     "Behçet syndrome",
@@ -109,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of behçet disease."
+    },
+    {
+      "id": "behcet_disease-behc-et-disease-total-management-eular-2018-update-ira-india",
+      "title": "Behçet Disease Total Management (EULAR 2018 Update / IRA India)",
+      "page": "/kb/pathways/behc-et-disease-total-management-eular-2018-update-ira-india.html"
     }
   ],
   "tables": [
@@ -156,16 +162,6 @@
       "id": "c1",
       "label": "Harrison's Principles of Internal Medicine / ACR-EULAR",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 315-1",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 327-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -1044,6 +1040,15 @@
       "alt": "Composite image showing oral aphthous ulcers, genital ulcers, erythema nodosum, positive pathergy test, retinal vasculitis, and an arterial aneurysm in Behçet disease.",
       "caption": "Key clinical features of Behçet disease, including mucocutaneous, ocular, and vascular involvement. Illustration: StewardMD original.",
       "ar": 1.8349
+    },
+    {
+      "id": "behcet-disease-fig2",
+      "type": "image",
+      "title": "Retinal Vasculitis Fundus",
+      "src": "v1/kb/media/behcet-disease-fig2.webp",
+      "alt": "Fundus photo showing sheathed vessels, retinal haemorrhages and cotton wool spots",
+      "caption": "Fundus showing vasculitis, haemorrhages, cotton wool spots. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

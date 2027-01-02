@@ -1,6 +1,7 @@
 {
   "id": "myasthenia_gravis",
   "name": "Myasthenia Gravis",
+  "hyTerms": ["postsynaptic acetylcholine receptors","Anti-AChR antibodies","Anti-MuSK antibodies","anti-LRP4 antibodies","presynaptic rundown","decremental response","thymoma","diplopia","ptosis","nasal regurgitation","Ice-pack test","Myasthenic crisis","noninvasive ventilation","IVIg","plasmapheresis","LEMS","P/Q-type calcium channel antibodies","incremental response","small-cell lung cancer","Anti-striated muscle (titin) antibodies","Aminoglycoside","quinolone","macrolide antibiotics","IV magnesium","procainamide","penicillamine","botulinum toxin","anticholinesterase agents","Repetitive nerve stimulation","Single-fiber EMG","Chest CT or MRI","forced vital capacity","Lambert-Eaton myasthenic syndrome","Congenital myasthenic syndromes","pyridostigmine","azathioprine","mycophenolate","eculizumab"],
   "system": "Neurology",
   "class": "non_infective",
   "chapter": 459,
@@ -78,7 +79,9 @@
     ],
     "severityClassification": "Weakness is classified as ocular versus generalized (the latter affecting facial, bulbar, axial, or limb muscles in ~85% of patients). Worsening requiring intubation or noninvasive ventilation defines myasthenic crisis; all other worsening is termed exacerbation. Standardized measures referenced include the Myasthenia Gravis Activities of Daily Living (MGADL) and Quantitative MG (QMG) scores (Harrison 22e p.3626, p.3631).",
     "references": [
-      "Harrison 22e p.3624-3633"
+      "Harrison 22e p.3624-3633",
+      "FDA approval of nipocalimab for generalised myasthenia gravis with AChR or MuSK antibodies, age 12 and over, Apr 29 2025",
+      "FDA Novel Drug Approvals for 2026: cemdisiran and gefurulimab for AChR antibody positive generalised myasthenia gravis, approved Nov 2026"
     ],
     "crossLinks": [
       "myasthenic_crisis",
@@ -86,7 +89,7 @@
     ],
     "management": [
       "Symptomatic treatment with the acetylcholinesterase inhibitor pyridostigmine to improve neuromuscular transmission",
-      "Immunosuppression with corticosteroids and steroid-sparing agents such as azathioprine or mycophenolate for generalised disease, with targeted therapies (complement inhibitors such as eculizumab, or neonatal-Fc-receptor antagonists) for refractory disease",
+      "Immunosuppression with corticosteroids and steroid-sparing agents such as azathioprine or mycophenolate for generalised disease, with targeted therapies for antibody-positive generalised disease not controlled on standard treatment: complement inhibitors (eculizumab, ravulizumab, zilucoplan) for AChR-positive disease, or neonatal Fc receptor blockers (efgartigimod, rozanolixizumab, nipocalimab), some of which also cover MuSK-positive disease; two further C5-directed options for AChR-positive disease were FDA approved in Nov 2026, the small interfering RNA cemdisiran and the antibody gefurulimab",
       "Thymectomy for thymoma and in appropriate AChR-antibody-positive generalised myasthenia to improve long-term outcomes",
       "Rapid immunotherapy with plasma exchange or intravenous immunoglobulin for myasthenic crisis and severe exacerbations",
       "Airway protection and ventilatory support in intensive care for myasthenic crisis with respiratory or bulbar failure",
@@ -125,6 +128,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of myasthenia gravis."
+    },
+    {
+      "id": "myasthenia_gravis-guillain-barre-syndrome-myasthenic-crisis-total-management",
+      "title": "Guillain-Barré Syndrome & Myasthenic Crisis Total Management",
+      "page": "/kb/pathways/guillain-barre-syndrome-myasthenic-crisis-total-management.html"
     }
   ],
   "tables": [
@@ -178,11 +186,6 @@
       "label": "Merck Manual Professional, Myasthenia Gravis",
       "kind": "web",
       "url": "https://www.merckmanuals.com/professional/neurologic-disorders/peripheral-nervous-system-and-motor-unit-disorders/myasthenia-gravis"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 387-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -695,6 +698,27 @@
       "alt": "Diagram comparing normal neuromuscular junction with Myasthenia Gravis, illustrating reduced acetylcholine receptors, flattened postsynaptic folds, and antibody presence in MG.",
       "caption": "Normal vs. Myasthenia Gravis neuromuscular junction, showing receptor reduction and fold flattening. Illustration: StewardMD original.",
       "ar": 1.8349
+    },
+    {
+      "id": "myasthenia-gravis-fig2",
+      "type": "image",
+      "title": "Myasthenia Gravis Neuromuscular Junction Pathophysiology",
+      "src": "v1/kb/media/myasthenia-gravis-fig2.webp",
+      "alt": "Medical illustration contrasting normal neuromuscular synaptic transmission with anti-acetylcholine receptor autoantibody mediated receptor cross-linking, complement membrane attack complex destruction, and simplification of postsynaptic junctional folds.",
+      "caption": "Diagram comparing healthy motor endplate with autoantibody-mediated receptor loss in myasthenia gravis. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "myasthenia-gravis-fig3",
+      "type": "image",
+      "title": "Thymoma on chest CT in myasthenia gravis",
+      "src": "v1/kb/media/myasthenia-gravis-fig3.webp",
+      "alt": "Contrast chest CT showing a large anterior mediastinal mass",
+      "caption": "Contrast chest CT axial slice showing a large anterior mediastinal mass consistent with thymoma in a patient with myasthenia gravis. Image: Mohankumar Kurukumbi, Roger L Weir, Janaki Kalyanam, Mansoor Nasim, Annapurni Jayam-Trouth, CC BY 2.0, Wikimedia Commons.",
+      "ar": 1.3364,
+      "licence": "CC BY 2.0",
+      "author": "Mohankumar Kurukumbi, Roger L Weir, Janaki Kalyanam, Mansoor Nasim, Annapurni Jayam-Trouth",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Anterior_mediastinal_mass_thymoma.jpg"
     }
   ]
 }

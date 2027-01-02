@@ -3,7 +3,7 @@
  "module": "mcc-cc-anaemia",
  "subject": "mcc-chronic-care",
  "title": "Chronic anaemia: classification and approach",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "Chronic anaemia is a gradual fall in **haemoglobin** over months, and the **mean corpuscular volume** (MCV) is the first sorting tool. A low MCV, meaning small red cells, usually reflects **iron deficiency**, thalassaemia trait or anaemia of chronic disease. A normal MCV suggests chronic inflammation, kidney disease or early mixed causes. A high MCV, meaning large red cells, raises concern for **vitamin B12** or folate deficiency, alcohol, liver disease or certain drugs.",
@@ -78,6 +78,17 @@
    }
   },
   {
+   "tx": "The film shows **iron deficiency**: small pale cells with wide central pallor alongside elongated **pencil cells**. Low **ferritin** with low transferrin saturation confirms the pattern. In adults this signals bleeding until proven otherwise, so postmenopausal women and men need examination of the gastrointestinal tract. Oral iron corrects the deficit but the source must still be found.",
+   "say": "This blood film shows small pale red cells with pencil cells, the picture of iron deficiency. Low ferritin with low transferrin saturation confirms it. In an adult treat this as bleeding until proven otherwise. Heavy menstrual loss is a common cause in women, but in men, and in women past the menopause, arrange upper and lower endoscopy to inspect the bowel, since colorectal malignancy can present this way.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/mcc-cc-anaemia-gen1.webp",
+    "alt": "Microscopic blood film showing small pale red cells with elongated pencil cells in iron deficiency.",
+    "caption": "Iron deficiency film with microcytic pale cells and pencil cells. Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "**Vitamin B12 deficiency** causes macrocytic anaemia, hypersegmented neutrophils and neuropathy with posterior column signs such as reduced vibration sense and a positive Romberg test. Causes include gastric surgery, malabsorption and long-term metformin. When neurological features are present, treatment should be prompt and parenteral cyanocobalamin is the usual first choice. Oral folic acid alone can mask the anaemia while the nerve damage progresses.",
    "say": "Vitamin B12 deficiency causes macrocytic anaemia, hypersegmented neutrophils and neuropathy with posterior column signs such as reduced vibration sense and a positive Romberg test. Causes include gastric surgery, malabsorption and long-term metformin. When neurological features are present, treatment should be prompt, and intramuscular cyanocobalamin is the usual first choice. Oral folic acid alone can mask the anaemia while the nerve damage progresses.",
    "vis": {
@@ -115,6 +126,51 @@
    "tx": "**Anaemia of chronic inflammation** is normocytic or mildly microcytic and occurs in rheumatoid arthritis, infection and malignancy. Raised cytokines increase hepcidin, which traps iron in macrophages. Ferritin is raised as an acute-phase reactant, so it does not show stores. Management is to treat the underlying disease and reassess counts. Transfusion, iron or erythropoiesis-stimulating agents are not first-line here.",
    "say": "Anaemia of chronic inflammation is normocytic or mildly microcytic and occurs in rheumatoid arthritis, infection and malignancy. Raised cytokines increase hepcidin, which traps iron in macrophages. Ferritin is raised as an acute-phase reactant, so it does not show stores. Management is to treat the underlying disease and reassess counts. Transfusion, iron or erythropoiesis-stimulating agents are not first-line here.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Chronic anaemia sorting begins with mean corpuscular volume. A low volume suggests iron deficiency, thalassaemia trait or chronic disease. A high volume suggests vitamin B12 or folate lack, alcohol or drugs. In adults, iron deficiency means bleeding until proved otherwise, so men and postmenopausal women need endoscopy. B12 deficiency adds hypersegmented neutrophils and posterior column loss. Folate alone can hide the anaemia while nerves worsen. Thalassaemia trait has normal ferritin, so skip iron.",
+   "say": "High-yield for the exam: Chronic anaemia sorting begins with mean corpuscular volume. A low volume suggests iron deficiency, thalassaemia trait or chronic disease. A high volume suggests vitamin B12 or folate lack, alcohol or drugs. In adults, iron deficiency means bleeding until proved otherwise, so men and postmenopausal women need endoscopy. B12 deficiency adds hypersegmented neutrophils and posterior column loss. Folate alone can hide the anaemia while nerves worsen. Thalassaemia trait has normal ferritin, so skip iron.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Low volume",
+      "Iron lack, trait, or chronic disease"
+     ],
+     [
+      "High volume",
+      "B12, folate, alcohol, or drugs"
+     ],
+     [
+      "Adult iron lack",
+      "Bleeding until proved otherwise"
+     ],
+     [
+      "Who needs endoscopy",
+      "Men and postmenopausal women"
+     ],
+     [
+      "B12 nerves",
+      "Lost vibration and positive Romberg"
+     ],
+     [
+      "B12 treatment",
+      "Parenteral cyanocobalamin"
+     ],
+     [
+      "Folate alone",
+      "Can mask anaemia while nerves worsen"
+     ],
+     [
+      "Thalassaemia trait",
+      "Normal ferritin, high red cell count"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [],

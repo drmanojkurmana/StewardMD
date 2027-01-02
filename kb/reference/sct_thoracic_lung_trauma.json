@@ -1,6 +1,7 @@
 {
   "id": "sct_thoracic_lung_trauma",
   "name": "SS Thoracic, Lung, Oesophageal Link and Chest Trauma Surgery",
+  "hyTerms": ["Anatomical lobectomy","sublobar","small peripheral tumours","JCOG","CALGB","EBUS","Small primary pneumothoraces","BTS","VATS bullectomy","talc","septated empyema","MIST lysis","Anterior masses","four Ts","thymoma resected","lymphoma biopsied","oesophageal cancer","CROSS therapy","conduit resection","chest trauma","ATLS","CT-PET-EBUS staging","frozen margins","Masaoka stage","Thymoma versus lymphoma versus germ","shift films and blebs"],
   "aliases": [
     "Lobectomy-VATS JCOG-sublobar",
     "BTS-observation VATS-pleurodesis",
@@ -40,5 +41,16 @@
       "CT compartments-markers with leak watch",
       "Masaoka stage with conduit-leak watch"
     ]
-  }
+  },
+  "figures": [
+    {
+      "id": "sct-thoracic-lung-trauma-fig1",
+      "type": "image",
+      "title": "Thoracic Surgical Procedures",
+      "src": "v1/kb/media/sct-thoracic-lung-trauma-fig1.webp",
+      "alt": "Illustration of cardiothoracic surgical procedures: VATS lobectomy, open thoracotomy, VATS pleurodesis for empyema, thymectomy, EBUS staging, cross-link, cross-leak.",
+      "caption": "Illustrates VATS, thoracotomy, pleurodesis, debridement, thymectomy, EBUS, cross-link, cross-leak. Illustration: StewardMD original.",
+      "ar": 1.8349
+    }
+  ]
 }

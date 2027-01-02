@@ -18,6 +18,7 @@ Pending / deferred, by area. `- [ ]` so Obsidian renders checkboxes (Tasks/Datav
 - [ ] KardiQ X Learn images/content → remote (~8 MB, non-clinical; needs `onerror` fallback)
 - [ ] ML Kit face detector → Google **downloadable** model (~8 MB/device)
 - [ ] offline clinical KB → download on first launch (biggest ~46 MB; touches offline-first core)
+- [ ] **PENDING OWNER STEP: set `PREP_LESSONS_GATED=1`** (Cloudflare Pages env) once older app versions are gone. It makes PrepNucleus lessons and their pictures signed-in only on the server. App builds already on phones fetch them without app proof, so setting it earlier breaks them. The current client signs these requests, so it works in both modes. Not set in the 2026-11-13/14 rollout (PR #2482; lessons, lesson diagrams and CliniX photos load from R2 on first view, `SMD_REMOTE_MEDIA=1`).
 
 ## [[AI Control Center]]
 - [ ] X-ray ([[ThoreX]]) daily cap — cap belongs at the IMAGE-analysis entry (on-device), not the text `thorex/llm`
@@ -61,7 +62,18 @@ Pending / deferred, by area. `- [ ]` so Obsidian renders checkboxes (Tasks/Datav
 - [ ] **[[RadioAnatome 3D]] device run** — browser-verified only (SwiftShader). Run on the iPhone + Pixel:
       load time over cellular for the LOD default (~12 MB of the 19.6 MB LOD set for the default systems, from R2),
       frame rate with muscles ON, pinch/pan feel, the living-CT cut plane + slice slider.
-- [ ] **[[RadioAnatome]] living-torso images are NOT in radiological orientation** — the three
+- [x] **[[RadioAnatome 3D]] Immersive CT for chest and head-neck** — done 2026-11-12 with ONE whole-body subject
+      (s1045, skull vertex to mid-thigh) instead of meshing the neck and thorax-neck subjects.
+- [ ] **[[RadioAnatome 3D]] upload the whole-body chunks to R2** — `atlas/3d/body-*.bin.gz` (14 files) via `wrangler r2 object
+      put stewardmd-models/atlas3d/<file> --file atlas/3d/<file> --content-type application/gzip --remote`. Phones fall back
+      to the committed copy on stewardmd.in meanwhile (after merge to main).
+- [ ] **Pages file headroom ~30** (guard raised to 19,600 on 2026-11-13): move RadioAnatome slice images to R2 or exclude
+      `data/antibiogram/sources` (build input only) before adding more static files.
+- [ ] **[[RadioAnatome]] radiologist review of `ct-live-body-*`** (Beta until `/validation` says verified), and run Immersive
+      on the iPhone + Pixel (frame rate with the 572k-triangle whole body, cellular load of ~7 MB).
+- [ ] **[[RadioAnatome 3D]] reference rows for the kind "live" structures** (thyroid, carotids, subclavian, brachiocephalic
+      vessels, SVC, trachea, right upper lobe, humerus, scapula, pulmonary vein) — read each FMA concept's element list.
+- [x] **[[RadioAnatome]] living-torso images are NOT in radiological orientation** — resolved 2026-09-25: `flipX` at display time (see RadioAnatome.md, `docs/radioanatome/ORIENTATION.md`). Original finding: the three
       `ct-live-torso-*` modules display the patient's right on the image's right (liver at column 205/277
       of the displayed coronal slab; `orient.to_display` keeps X unflipped for this RAS volume). Pins are
       unaffected and no side is asserted, but a radiologist expects the liver on the image LEFT. Decide with
@@ -69,7 +81,7 @@ Pending / deferred, by area. `- [ ]` so Obsidian renders checkboxes (Tasks/Datav
       while registering the 3D cut planes; the Visible Human modules should be checked the same way.
 - [ ] **[[RadioAnatome 3D]] R2 upload in CI** — chunks are pushed to `stewardmd-models/atlas3d/` by hand
       (`wrangler r2 object put`) after each pipeline run; a Pages/Actions step should diff `manifest.json` sha256s.
-- [ ] **[[RadioAnatome 3D]] sheet drag** — reuse/extract atlas.js `bindSheetDrag` so the 3D sheet resizes by swipe (today: tap the handle).
+- [x] **[[RadioAnatome 3D]] sheet drag** — done: `sheetEl()` binds `ATLAS._bindSheetDrag` (found 2026-11-12).
 - [ ] **[[RadioAnatome 3D]] coverage** — 7 canonical structures have no BodyParts3D counterpart
       (cerebellar cortex/WM, corona radiata, nucleus accumbens, paranasal sinus, subarachnoid space,
       vertebral canal). LIVER/LUNG/lobes/HEART are now real surfaces on the living-CT body (torso only);
@@ -246,3 +258,29 @@ Gotcha: our levothyroxine record says 1.6 mcg/kg/day (the owner's example used 1
 - [ ] Device check on iPhone + Android: running `?v=` token, 360 px, dark mode, Copy/Print in the WebView.
 - [x] "No neonatal dose on file. Do not extrapolate." now applies to all users (flag ON by default, 2026-10-01).
 
+## OPD Queue to 10/10 (plan `design-plans/opd-queue-10-of-10.md`, started 2026-11-09)
+Done 2026-11-09: one record per patient, truthful backup card, clinic set-up in the app, the new queue
+screen behind `smd_opd_q2`, tests in CI. See [[OPD Queue]].
+- [ ] Owner: run one clinic session on a phone with the new layout on (Settings > Queue screen), then decide the default.
+- [ ] Native rebuild so the phone gets it (`build-www` > `cap sync` > rebuild); nothing was checked on a device.
+- [ ] Merge screen for records duplicated before the fix (same name plus same phone or MR number; doctor confirms each).
+- [ ] `personal-clinic.js addPatient`: same `length + 1` number reuse when it mints an ID itself.
+- [ ] Last-visit summary on top of the assessment for a returning patient (`opd-emr.js`).
+- [ ] Check-in sheet (`patient-register.js`) and assessment screen: visual audit, not done.
+- [ ] Patients as a view inside the queue (today the tab opens My Clinic).
+- [ ] Analytics: titles that state the question; the four stat figures moved off the queue live nowhere else yet.
+- [ ] Earlier screen still uses `window.confirm` / `prompt`; goes away when `smd_opd_q2` becomes the only screen.
+- [ ] `addhosp` still opens the Connect EMR wizard in a browser.
+- [ ] AI evals in CI: run `test/run-dx-audit.mjs` and a scored scribe-extraction set; fail on a drop.
+- [ ] Split `functions/api/queue/[[path]].js` (7,679 lines) and `opd-emr.js` (419 KB). Move-only, tests unchanged.
+- [ ] `PRODUCT.md` / `DESIGN.md` (impeccable init needs the owner).
+
+## ICD Search and Scheme Search, 2026-11 look (flag `smd_ref_ui2`, shipped default ON 2026-11-10)
+- [ ] Owner check on a phone after build-www, cap sync and a native rebuild (only verified in headless Chrome).
+- [ ] After owner approval: delete the earlier markup branches and the `smd_ref_ui2` flag.
+- [ ] Lift the shared palette (`.q2app` in queue.css, `.r2` in ref-ui.css) into one token file.
+
+## Living patient (2026-12-29)
+- [ ] Clinician review of the 25 signs and the step by step words (neurology, ophthalmology, ENT).
+- [ ] Time it on a mid-range Android phone and an older iPhone; only software rendering was possible when it was built.
+- [ ] Glasses, pinhole and visual fields; tongue and palate, so the last face figures can leave the older patient.

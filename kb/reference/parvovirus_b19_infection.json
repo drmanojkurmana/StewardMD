@@ -1,6 +1,7 @@
 {
   "id": "parvovirus_b19_infection",
   "name": "Parvovirus B19 infection",
+  "hyTerms": ["small non-enveloped DNA virus","respiratory droplets","placenta","P blood-group antigen","globoside","erythroid precursors","immune-complex mediated","chronic haemolysis","chronic pure red cell aplasia","erythema infectiosum","fifth disease","slapped-cheek facial rash","lacy reticular exanthem","symmetrical peripheral arthropathy","rheumatoid arthritis","sickle cell disease","hereditary spherocytosis","transient aplastic crisis","reticulocytopenia","high-output cardiac failure","non-immune hydrops fetalis","B19 IgM and IgG serology","quantitative B19 DNA PCR","intravenous immunoglobulin","red-cell transfusion","middle cerebral artery Doppler","giant pronormoblasts","erythroid hypoplasia","Full blood count","reticulocyte count","Bone marrow examination","Direct antiglobulin test","Rubella","measles","Systemic lupus erythematosus","NSAIDs","intrauterine transfusion"],
   "aliases": [
     "erythrovirus B19",
     "fifth disease",
@@ -108,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of parvovirus b19 infection."
+    },
+    {
+      "id": "parvovirus_b19_infection-parvovirus-b19-erythema-infectiosum-total-management-cdc-acog-smfm-ash",
+      "title": "Parvovirus B19 & Erythema Infectiosum Total Management (CDC / ACOG / SMFM / ASH)",
+      "page": "/kb/pathways/parvovirus-b19-erythema-infectiosum-total-management-cdc-acog-smfm-ash.html"
     }
   ],
   "tables": [
@@ -155,11 +161,6 @@
       "id": "c1",
       "label": "Mandell, Douglas and Bennett",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 184-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -550,6 +551,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "parvovirus-b19-infection-fig1",
+      "type": "image",
+      "title": "Parvovirus B19 clinical manifestations",
+      "src": "v1/kb/media/parvovirus-b19-infection-fig1.webp",
+      "alt": "Medical diagram showing erythroblast viral entry via P antigen, giant pronormoblasts, facial slapped cheek rash, lacy extremity eruption, aplastic anemia, and fetal hydrops.",
+      "caption": "Illustration showing pronormoblast infection, slapped-cheek rash, reticular erythema, and aplastic crisis. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

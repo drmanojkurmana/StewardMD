@@ -11,6 +11,8 @@ name: OTA — stage build
 on:
   push:
     branches: [main]
+  # A merge push can arrive without starting any workflow (OTA 1140, 2026-12-24); this lets someone stage main by hand.
+  workflow_dispatch:
 
 concurrency:
   group: ota-stage
@@ -24,7 +26,10 @@ jobs:
     # ~10-15 min on its own, before checkout/build. Every push to main timed out here 3 times
     # tonight. Generous margin for the cold case; a warm run (most files already known/deduped)
     # finishes in well under a minute regardless.
-    timeout-minutes: 30
+    # 2026-11-14: a 2,921-new-file build (about 40 files a minute) was cut off at 30 min three pushes in a row, so the
+    # candidate fell behind main. known-hashes.json is saved every 100 files, so a long run resumes, but only if it is
+    # given the time to finish.
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -33,6 +38,9 @@ jobs:
       - name: Install wrangler
         run: npm install -g wrangler@4.107.0   # pinned to match .github/workflows/deploy-worker.yml
       - name: Build www/
+        # Pictures, animations and clips load from R2 (remote-media.js); every file was checked 200 on 2026-11-24.
+        env:
+          SMD_REMOTE_MEDIA: "1"
         run: npm run build:www
       - name: Stage to R2 (candidate only — does not go live)
         env:

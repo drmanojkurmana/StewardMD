@@ -3,7 +3,7 @@
  "module": "mh-sleep",
  "subject": "mental-health",
  "title": "Sleep disorders: key high-yield patterns for NEET-PG",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "Chronic insomnia is difficulty with **sleep onset** or **sleep maintenance** occurring at least three nights a week for three months or more. Perpetuating factors include stress, caffeine, and screen use in bed. A medical cause such as thyroid disease must be excluded first. The **first-line treatment** is **cognitive behavioural therapy for insomnia (CBT-I)**, which works through sleep restriction, stimulus control and cognitive restructuring. Hypnotics are a later option and should be short term only.",
@@ -37,6 +37,17 @@
       "CPAP"
      ]
     ]
+   }
+  },
+  {
+   "tx": "The photograph shows a sleeping patient wearing a **CPAP mask** with scalp **polysomnography leads** and chest belts, while the monitor traces show apnoeas abolished and oxygen saturation restored. The airway inset shows positive pressure acting as a **pneumatic splint** that holds the pharynx open. This is why CPAP is the **gold standard first line therapy** for obstructive sleep apnoea with loud snoring and daytime sleepiness.",
+   "say": "This picture shows CPAP titration during a sleep study. The patient sleeps with a mask delivering positive airway pressure, with scalp leads and chest belts recording sleep and effort. The airway inset shows pressure holding the throat open like a pneumatic splint. The monitor shows breathing pauses abolished, which is why CPAP is the leading therapy for obstructive sleep apnoea with snoring and daytime sleepiness.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/mh-sleep-gen1.webp",
+    "alt": "Sleeping patient wears a CPAP mask with scalp leads and chest belts while a monitor shows abolished breathing pauses and an inset shows pressure holding the airway open.",
+    "caption": "Sleeping patient using a CPAP mask with recording leads and monitor traces showing abolished apnoeas and a patent airway inset, Illustration: StewardMD original.",
+    "ar": 1.3393
    }
   },
   {
@@ -93,6 +104,47 @@
    "tx": "Insomnia after bereavement or in older adults should be approached with CBT-I rather than long-term hypnotics. Benzodiazepines and sedating antihistamines carry dependence, tolerance and falls risk. **Alcohol** worsens sleep architecture and must not be used to induce sleep. CBT-I has durable benefit after treatment ends, which is why it is preferred in exam answers. Indian practice follows the same principle, with hypnotics kept short term.",
    "say": "Insomnia after bereavement or in older adults should be treated with CBT-I rather than long-term hypnotics. Benzodiazepines and sedating antihistamines carry dependence, tolerance and falls risk. Alcohol worsens sleep quality and must not be used to induce sleep. CBT-I has lasting benefit after treatment ends, which is why it is preferred in exam answers. Indian practice follows the same principle, keeping hypnotics short term.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Sleep disorders separate chronic insomnia, obstructive apnoea, restless legs and narcolepsy type 1. Insomnia is onset or maintenance trouble on at least three nights a week for three months, and CBT-I is first line. Airway collapse defines apnoea, and CPAP is gold standard therapy. Restless legs ease with walking. Replace iron if ferritin is low. Narcolepsy type 1 loses hypocretin neurons and causes emotion triggered cataplexy.",
+   "say": "High-yield for the exam: Sleep disorders separate chronic insomnia, obstructive apnoea, restless legs and narcolepsy type 1. Insomnia is onset or maintenance trouble on at least three nights a week for three months, and CBT-I is first line. Airway collapse defines apnoea, and CPAP is gold standard therapy. Restless legs ease with walking. Replace iron if ferritin is low. Narcolepsy type 1 loses hypocretin neurons and causes emotion triggered cataplexy.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Chronic insomnia",
+      "Three nights weekly for three months"
+     ],
+     [
+      "Insomnia treatment",
+      "CBT-I before any hypnotic"
+     ],
+     [
+      "Apnoea mechanism",
+      "Collapse, hypoxia and arousals"
+     ],
+     [
+      "Apnoea therapy",
+      "CPAP is gold standard"
+     ],
+     [
+      "Restless legs",
+      "Urge at rest, better on walking"
+     ],
+     [
+      "Reversible cause",
+      "Low ferritin, replace iron"
+     ],
+     [
+      "Narcolepsy type 1",
+      "Cataplexy and lost hypocretin"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [],

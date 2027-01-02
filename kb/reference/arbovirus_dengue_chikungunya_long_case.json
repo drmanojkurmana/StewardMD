@@ -1,6 +1,7 @@
 {
   "id": "arbovirus_dengue_chikungunya_long_case",
   "name": "Arbovirus Dengue Chikungunya Long Case",
+  "hyTerms": ["Aedes daytime bites","saddleback fever","tourniquet spots","plasma leak","rising haematocrit","chronic ache","aspirin bans","critical phase","Breakbone NS1 tourniquet leak","Chikungunya ankles chronic","No-NSAID fluids-titrated","NS1 IgM","serial haematocrit platelets","transaminases","Malaria smear","chikungunya serology","DSS versus septic versus cardiogenic"],
   "aliases": [
     "Breakbone retro-orbital tourniquet NS1",
     "Warn-leak defervesce plasma haematocrit",
@@ -34,6 +35,27 @@
       "NS1 IgM with serial haematocrit platelets",
       "Ultrasound leak with transaminases",
       "Malaria smear with chikungunya serology"
+    ],
+    "management": [
+      "Dengue: paracetamol, avoid NSAIDs; watch for warning signs as fever falls",
+      "Warning signs or leak: crystalloid in titrated boluses guided by haematocrit and urine output",
+      "Shock: rapid bolus then taper; blood for bleeding",
+      "Chikungunya: rest, paracetamol; NSAIDs once dengue excluded; chronic arthritis may need methotrexate",
+      "Vector control; WHO recommends the TAK-003 dengue vaccine for children 6 to 16 years in high-transmission areas"
+    ],
+    "references": [
+      "WHO Guidelines for clinical management of arboviral diseases 2025"
     ]
-  }
+  },
+  "figures": [
+    {
+      "id": "arbovirus-dengue-chikungunya-long-case-fig1",
+      "type": "image",
+      "title": "Pathophysiology of Dengue and Chikungunya",
+      "src": "v1/kb/media/arbovirus-dengue-chikungunya-long-case-fig1.webp",
+      "alt": "Diagram showing an Aedes mosquito feeding with dermal vascular leakage and platelet loss alongside an inflamed wrist and hand joints representing synovitis.",
+      "caption": "Illustration comparing vascular permeability in dengue with inflammatory joint synovitis in chikungunya. Illustration: StewardMD original.",
+      "ar": 1.3333
+    }
+  ]
 }

@@ -1,6 +1,7 @@
 {
   "id": "men2",
   "name": "Multiple endocrine neoplasia type 2",
+  "hyTerms": ["RET","receptor tyrosine kinase","medullary thyroid carcinoma","phaeochromocytoma","MEN2A","MEN2B","familial medullary thyroid carcinoma","cutaneous lichen amyloidosis","Hirschsprung disease","mucosal neuromas","intestinal ganglioneuromatosis","marfanoid habitus","prophylactic thyroidectomy","Prophylactic total thyroidectomy","Calcitonin","carcinoembryonic antigen","hypertensive crisis","Germline RET analysis","metanephrines","Marfan syndrome","alpha-adrenergic then beta-adrenergic blockade","adrenalectomy","parathyroidectomy","tyrosine kinase inhibitors","vandetanib","cabozantinib","selpercatinib","primary hyperparathyroidism"],
   "aliases": [
     "MEN2",
     "MEN2A",
@@ -109,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of multiple endocrine neoplasia type 2."
+    },
+    {
+      "id": "men2-multiple-endocrine-neoplasia-men1-men2a-men2b-men4-total-management-endocrine-society-ata-nccn",
+      "title": "Multiple Endocrine Neoplasia (MEN1, MEN2A, MEN2B & MEN4) Total Management (Endocrine Society / ATA / NCCN)",
+      "page": "/kb/pathways/multiple-endocrine-neoplasia-men1-men2a-men2b-men4-total-management-endocrine-society-ata-nccn.html"
     }
   ],
   "tables": [
@@ -458,6 +464,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "men2-fig1",
+      "type": "image",
+      "title": "Multiple Endocrine Neoplasia Type 2",
+      "src": "v1/kb/media/men2-fig1.webp",
+      "alt": "Illustration of MEN2 manifestations including medullary thyroid carcinoma with amyloid stroma, bilateral pheochromocytomas, parathyroid hyperplasia in MEN2A, and mucosal neuromas with marfanoid habitus in MEN2B.",
+      "caption": "Diagram showing thyroid carcinoma, pheochromocytoma, parathyroid hyperplasia, and mucosal neuromas. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

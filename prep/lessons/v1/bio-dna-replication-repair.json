@@ -3,7 +3,7 @@
  "module": "bio-dna-replication-repair",
  "subject": "biochemistry",
  "title": "DNA Structure, Replication and Repair",
- "minutes": 7,
+ "minutes": 8,
  "steps": [
   {
    "tx": "DNA is a double helix of two antiparallel strands held together by **hydrogen bonds** between complementary bases. Adenine pairs with thymine using two hydrogen bonds. Guanine pairs with cytosine using three hydrogen bonds. Chargaff's rule states that adenine equals thymine and guanine equals cytosine in any double-stranded DNA. Uracil is absent from DNA and is found only in RNA. The sugar-phosphate backbone is joined by **3' to 5' phosphodiester bonds**.",
@@ -119,6 +119,17 @@
    }
   },
   {
+   "tx": "Replication is semiconservative and runs in **S phase**. **Helicase** unwinds the helix at the fork while single strand binding proteins stop reannealing. **Topoisomerase** ahead of the fork relieves torsional strain. **Primase** lays an RNA primer for polymerase to extend. The leading strand grows continuously while the lagging strand forms Okazaki fragments.",
+   "say": "This render shows the replication fork with helicase unwinding the helix, topoisomerase ahead relieving strain, polymerases on the leading and lagging strands, an RNA primer, and single strands coated with binding proteins. The leading strand is built continuously while the lagging strand is built in fragments. Single strand binding proteins keep the separated strands apart until copying finishes.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/bio-dna-replication-repair-gen1.webp",
+    "alt": "Unwound DNA fork with helicase, topoisomerase, polymerases on leading and lagging strands, an RNA primer and coated single strands.",
+    "caption": "Replication fork with leading and lagging strand machinery, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Prokaryotes have three main polymerases. **DNA polymerase III** is the main replicative enzyme and has 5' to 3' synthesis with 3' to 5' proofreading. **DNA polymerase I** removes RNA primers and fills gaps. **DNA polymerase II** acts as a backup enzyme. Eukaryotes have five polymerases, alpha, beta, gamma, delta and epsilon. Beta repairs DNA, gamma copies mitochondrial DNA, and alpha has a primase role.",
    "say": "Prokaryotes have three main polymerases. DNA polymerase III is the main replicative enzyme and has proofreading. DNA polymerase I removes RNA primers and fills gaps. DNA polymerase II acts as a backup enzyme. Eukaryotes have five polymerases, alpha, beta, gamma, delta and epsilon. Beta repairs DNA, gamma copies mitochondrial DNA, and alpha has a primase role.",
    "vis": {
@@ -181,6 +192,51 @@
     "alt": "Diagram showing p53's role in DNA damage response (G1 arrest, repair, apoptosis) and telomere dynamics. Somatic cells show telomere shortening; stem and cancer cells show telomerase extending telomeres.",
     "caption": "Guardian of the genome: p53 and telomere regulation.",
     "ar": 1.8333
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: DNA replication occurs semiconservatively during S phase, unwound by helicases and stabilized by single-stranded binding proteins. Bacterial DNA polymerase I possesses unique 5-to-3 exonuclease activity for primer removal, while polymerase III executes replicative synthesis. Repair mechanisms include nucleotide excision repair correcting ultraviolet pyrimidine dimers, deficient in xeroderma pigmentosum. Mismatch repair corrects replication slippage, with inherited defects causing Lynch syndrome and microsatellite instability.",
+   "say": "High-yield for the exam. DNA replication occurs semiconservatively during S phase, unwound by helicases and stabilized by single-stranded binding proteins. Bacterial DNA polymerase I possesses unique 5-to-3 exonuclease activity for primer removal, while polymerase III executes replicative synthesis. Repair mechanisms include nucleotide excision repair correcting ultraviolet pyrimidine dimers, deficient in xeroderma pigmentosum. Mismatch repair corrects replication slippage, with inherited defects causing Lynch syndrome and microsatellite instability.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Prokaryotic primer removal enzyme",
+      "DNA polymerase one possessing unique five-to-three prime exonuclease"
+     ],
+     [
+      "Main prokaryotic replicase",
+      "DNA polymerase three executing high-fidelity five-to-three prime synthesis"
+     ],
+     [
+      "Eukaryotic leading strand enzyme",
+      "DNA polymerase epsilon synthesizing uninterrupted leading strand continuously"
+     ],
+     [
+      "Eukaryotic lagging strand enzyme",
+      "DNA polymerase delta extending Okazaki fragments on lagging strand"
+     ],
+     [
+      "Nucleotide excision repair defect",
+      "Xeroderma pigmentosum failing to excise ultraviolet-induced cyclobutane pyrimidine dimers"
+     ],
+     [
+      "Mismatch repair defect disease",
+      "Lynch syndrome hereditary non-polyposis colorectal cancer with microsatellite instability"
+     ],
+     [
+      "Base excision initiating enzyme",
+      "DNA glycosylase cleaving N-glycosidic bond of chemically damaged bases"
+     ],
+     [
+      "Double-strand break repair defect",
+      "Ataxia telangiectasia from ATM gene mutation impairing non-homologous joining"
+     ]
+    ]
    }
   }
  ],

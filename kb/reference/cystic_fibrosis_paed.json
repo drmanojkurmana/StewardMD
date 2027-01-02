@@ -1,6 +1,7 @@
 {
   "id": "cystic_fibrosis_paed",
   "name": "Cystic Fibrosis (Paediatric)",
+  "hyTerms": ["autosomal recessive","CFTR gene","F508del","CFTR chloride and bicarbonate channel","sweat chloride","sweat chloride test","newborn screening","immunoreactive trypsinogen","Meconium ileus","failure to thrive","greasy, bulky, foul-smelling stools","chronic productive cough","Pseudomonas aeruginosa","bronchiectasis","Pancreatic exocrine insufficiency","faecal elastase","fat-soluble vitamin supplementation","dornase alfa","hypertonic saline","CFTR modulator therapies","Distal intestinal obstruction syndrome","Haemoptysis","pneumothorax","CF-related diabetes","multidisciplinary team","genetic counselling"],
   "aliases": [
     "CF",
     "cystic fibrosis",
@@ -60,11 +61,12 @@
       "Overlooking emerging complications such as CF-related diabetes and liver disease"
     ],
     "references": [
-      "Nelson Textbook of Pediatrics, 22e"
+      "Nelson Textbook of Pediatrics, 22e",
+      "FDA approval of vanzacaftor, tezacaftor and deutivacaftor (Alyftrek), once daily, age 6 and older with F508del or another responsive CFTR variant, 20 Dec 2024; boxed warning for drug-induced liver injury and liver failure"
     ],
     "crossLinks": [],
     "management": [
-      "Start CFTR modulator therapy in children of eligible genotype to correct the underlying anion-channel defect",
+      "Start CFTR modulator therapy in children of eligible genotype to correct the underlying anion-channel defect: elexacaftor-tezacaftor-ivacaftor from age 2, or once-daily vanzacaftor-tezacaftor-deutivacaftor from age 6 (FDA Dec 2024), for F508del or another responsive variant; both can injure the liver, so check liver tests before starting, monthly for 6 months, 3-monthly for the next year, then at least yearly",
       "Institute daily airway clearance physiotherapy with mucoactive agents such as dornase alfa and hypertonic saline to clear viscous secretions",
       "Undertake airway culture surveillance with eradication and treatment of Staphylococcus aureus and Pseudomonas aeruginosa, escalating to intravenous antibiotics for exacerbations",
       "Treat exocrine pancreatic insufficiency with enzyme replacement and fat-soluble vitamin supplementation, and provide a high-energy diet to promote growth and prevent failure to thrive",
@@ -111,6 +113,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of cystic fibrosis (paediatric)."
+    },
+    {
+      "id": "cystic_fibrosis_paed-cystic-fibrosis-adult-paediatric-total-management-cff-ecfs",
+      "title": "Cystic Fibrosis (Adult & Paediatric) Total Management (CFF / ECFS)",
+      "page": "/kb/pathways/cystic-fibrosis-adult-paediatric-total-management-cff-ecfs.html"
     }
   ],
   "tables": [
@@ -140,7 +147,7 @@
         ],
         [
           "Management Strategy",
-          "Start CFTR modulator therapy in children of eligible genotype to correct the underlying anion-channel defect",
+          "Start CFTR modulator therapy in children of eligible genotype to correct the underlying anion-channel defect: elexacaftor-tezacaftor-ivacaftor from age 2, or once-daily vanzacaftor-tezacaftor-deutivacaftor from age 6 (FDA Dec 2024), for F508del or another responsive variant; both can injure the liver, so check liver tests before starting, monthly for 6 months, 3-monthly for the next year, then at least yearly",
           "Core treatment modality"
         ],
         [
@@ -460,6 +467,26 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "cystic-fibrosis-paed-fig1",
+      "type": "image",
+      "title": "Cystic Fibrosis: Multisystem Effects",
+      "src": "v1/kb/media/cystic-fibrosis-paed-fig1.webp",
+      "alt": "A diagram illustrating the multisystem effects of cystic fibrosis, showing how CFTR gene mutations lead to thick mucus affecting lungs, pancreas, and intestines.",
+      "caption": "Diagram showing the multisystem impact of CFTR gene mutations in cystic fibrosis. Illustration: StewardMD original.",
+      "ar": 1.8349
+    },
+    {
+      "id": "cystic-fibrosis-paed-fig2",
+      "type": "image",
+      "title": "Cystic Fibrosis Bronchiectasis",
+      "src": "v1/kb/media/cystic-fibrosis-paed-fig2.webp",
+      "alt": "Chest CT showing bronchiectasis with signet ring, mucus plugs and wall thickening",
+      "caption": "Chest CT showing bronchiectasis, signet ring, mucus plugging. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

@@ -1,6 +1,7 @@
 {
   "id": "prolactinoma",
   "name": "Prolactinoma",
+  "hyTerms": ["commonest hormone-secreting pituitary tumour","lactotroph adenoma","anterior pituitary","prolactin","hypothalamic dopamine","dopamine agonists","gonadotrophin-releasing hormone","galactorrhoea","hypogonadism","infertility","menstrual disturbance","erectile dysfunction","optic chiasm","hypopituitarism","Stalk compression","hook effect","macroprolactin","macroadenomas","Bitemporal visual field loss","Pituitary MRI","Visual fields","cabergoline","bromocriptine","transsphenoidal surgery","valvulopathy"],
   "aliases": [
     "prolactin-secreting pituitary adenoma",
     "lactotroph adenoma",
@@ -56,12 +57,13 @@
     ],
     "references": [
       "Harrison's Principles of Internal Medicine, 22e",
-      "Endocrine Society guidelines"
+      "Endocrine Society guidelines",
+      "Petersenn S et al: Diagnosis and management of prolactin-secreting pituitary adenomas: a Pituitary Society international consensus statement. Nat Rev Endocrinol 19:722, 2023"
     ],
     "crossLinks": [],
     "management": [
       "Start a dopamine agonist as first-line therapy, usually cabergoline, to normalise prolactin, restore gonadal function and fertility, and shrink the tumour",
-      "Reserve transsphenoidal surgery for dopamine-agonist resistance or intolerance, or for acute chiasmal compression or pituitary apoplexy",
+      "Offer transsphenoidal surgery as an alternative first option for selected microprolactinomas and well-circumscribed macroprolactinomas in experienced centres, as the Pituitary Society 2023 consensus advises, and for dopamine-agonist resistance or intolerance, or for acute chiasmal compression or pituitary apoplexy",
       "Monitor response with serial serum prolactin, pituitary MRI and, in macroadenomas, formal visual field testing",
       "Screen for and replace coexisting anterior pituitary hormone deficiencies in macroadenomas, and address hypogonadism-related bone loss with sex steroid replacement",
       "In pregnancy switch to bromocriptine or withdraw treatment as advised and monitor clinically for symptomatic tumour enlargement",
@@ -107,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of prolactinoma."
+    },
+    {
+      "id": "prolactinoma-prolactinoma-total-management-pituitary-society-2023-endocrine-society",
+      "title": "Prolactinoma Total Management (Pituitary Society 2023 / Endocrine Society)",
+      "page": "/kb/pathways/prolactinoma-total-management-pituitary-society-2023-endocrine-society.html"
     }
   ],
   "tables": [
@@ -154,11 +161,6 @@
       "id": "c1",
       "label": "Harrison's Principles of Internal Medicine / Endocrine Society",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Drug-induced hypersecretion of prolactin (p7)",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -584,6 +586,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "prolactinoma-fig1",
+      "type": "image",
+      "title": "Prolactinoma Sellar Anatomy",
+      "src": "v1/kb/media/prolactinoma-fig1.webp",
+      "alt": "Coronal diagram of a prolactinoma compressing the overlying optic chiasm, flanked by cavernous sinuses above the sphenoid sinus.",
+      "caption": "Coronal diagram illustrating pituitary prolactinoma compressing optic chiasm above the sphenoid sinus. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

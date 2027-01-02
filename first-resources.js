@@ -29,17 +29,30 @@
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
   /* What to offer. Resolves { voice: {key, bytes} | null, pack: {id, label, bytes} | null }. */
+  /* voice.js loads lazily (smd_lazy_boot, on since 2026-12-13): until it is fetched, SMD_VOICE is a
+   * stub with no pickModel, so this sheet silently stopped offering the voice model. Load it first,
+   * then let it read the device's memory so the model offered is the one this device will use. */
+  function voiceReady() {
+    var LB = G.SMD_LAZY_BOOT, V = G.SMD_VOICE;
+    var p = (!(V && V.pickModel) && LB && LB.isLazy && LB.isLazy("voice") && LB.load) ? Promise.resolve().then(function () { return LB.load("voice"); }).catch(function () {}) : Promise.resolve();
+    return p.then(function () {
+      var V2 = G.SMD_VOICE;
+      return (V2 && V2.refreshDeviceTier) ? Promise.resolve().then(function () { return V2.refreshDeviceTier(); }).catch(function () {}) : null;
+    });
+  }
   function plan() {
     var out = { voice: null, pack: null };
-    var V = G.SMD_VOICE, N = G.SMD_NATIVE;
-    try {
-      var key = V && V.pickModel ? V.pickModel("en") : null;
-      var m = key && N && N.WHISPER_MODELS ? N.WHISPER_MODELS[key] : null;
-      if (key && N && N.downloadWhisperModel) out.voice = { key: key, bytes: (m && m.bytes) || 0 };
-    } catch (e) {}
+    var N = G.SMD_NATIVE;
     var M = G.SMD_MAIK_MODELS;
-    var dev = (M && M.refreshDevice) ? Promise.resolve().then(function () { return M.refreshDevice(); }).catch(function () { return null; }) : Promise.resolve(null);
-    return dev.then(function (d) {
+    return voiceReady().then(function () {
+      try {
+        var V = G.SMD_VOICE;
+        var key = V && V.pickModel ? V.pickModel("en") : null;
+        var m = key && N && N.WHISPER_MODELS ? N.WHISPER_MODELS[key] : null;
+        if (key && N && N.downloadWhisperModel) out.voice = { key: key, bytes: (m && m.bytes) || 0 };
+      } catch (e) {}
+      return (M && M.refreshDevice) ? Promise.resolve().then(function () { return M.refreshDevice(); }).catch(function () { return null; }) : null;
+    }).then(function (d) {
       try {
         if (M && M.recommend) {
           var r = M.recommend({ medical: true }, d || (M.device && M.device())).recommended || [];
@@ -75,13 +88,13 @@
     D.head.appendChild(s);
   }
 
-  function close() { var s = D.getElementById("frsSheet"); if (s && s.parentNode) s.parentNode.removeChild(s); }
+  function close() { var s = D.getElementById("frsSheet"); if (s && s.parentNode) s.parentNode.removeChild(s); if (G.SMD_PROMPT) G.SMD_PROMPT.done("offline"); }
   function toast(m) { try { (G.toast || G.SMD_toast || function () {})(m); } catch (e) {} }
 
   function show(p) {
     css(); close();
     var rows = "";
-    if (p.voice) rows += '<label class="frs-row"><input type="checkbox" data-frs="voice" checked><div><b>Voice dictation</b><span>Speak notes, understood on your phone. ' + mb(p.voice.bytes) + "</span></div></label>";
+    if (p.voice) rows += '<label class="frs-row"><input type="checkbox" data-frs="voice" checked><div><b>Voice dictation</b><span>Speak notes offline, with the best voice model this device runs well. ' + mb(p.voice.bytes) + "</span></div></label>";
     if (p.pack) rows += '<label class="frs-row"><input type="checkbox" data-frs="pack" checked><div><b>MaiK offline AI (' + esc(p.pack.label) + ")</b><span>Answers with no internet, chosen for this phone. " + mb(p.pack.bytes) + "</span></div></label>";
     var el = D.createElement("div"); el.id = "frsSheet"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-labelledby", "frsT");
     el.innerHTML = '<div class="frs-in"><h2 id="frsT">Get StewardMD ready for offline use?</h2>' +
@@ -113,7 +126,9 @@
   /* Queue the downloads. Both run natively in the background; progress lives in Settings, MaiK. */
   function start(voice, pack) {
     var N = G.SMD_NATIVE, M = G.SMD_MAIK_MODELS;
-    if (voice && N && N.downloadWhisperModel) N.downloadWhisperModel(voice.key).then(function () { toast("Voice dictation is ready offline."); }, function () {});
+    // Through SMD_VOICE.ensureModel when it is there, so MaiK Scribe sees (and never repeats) this transfer.
+    var V = G.SMD_VOICE, dl = (V && V.ensureModel) ? function (k) { return V.ensureModel(k); } : (N && N.downloadWhisperModel) ? function (k) { return N.downloadWhisperModel(k); } : null;
+    if (voice && dl) dl(voice.key).then(function () { toast("Voice dictation is ready offline."); }, function () {});
     if (pack && M && M.ensure) M.ensure(pack.id).then(function () { toast("MaiK offline AI is ready."); }, function () {});
     toast("Downloading in the background. Keep using StewardMD.");
   }
@@ -137,12 +152,16 @@
   function maybeAsk() {
     if (!on() || !native() || lget(KEY_DONE)) return;
     var t0 = Date.now(), timer = setInterval(function () {
-      if (Date.now() - t0 > 180000 || lget(KEY_DONE)) { clearInterval(timer); return; }
+      if (Date.now() - t0 > 900000 || lget(KEY_DONE)) { clearInterval(timer); return; }
       if (D.hidden || !homeReady()) return;
+      /* Signed in, calm, and nothing else open: home.js SMD_PROMPT owns that rule (owner: "let the
+       * user breathe"). Without it, behave as before. */
+      if (G.SMD_PROMPT_OK && !G.SMD_PROMPT_OK()) return;
+      if (G.SMD_PROMPT && !G.SMD_PROMPT.try("offline", "ask")) return;
       clearInterval(timer);
       plan().then(function (p) {
-        if (!p.voice && !p.pack) { lset(KEY_DONE, "yes"); return; }   // nothing to fetch on this phone
-        if (homeReady()) show(p);
+        if (!p.voice && !p.pack) { lset(KEY_DONE, "yes"); if (G.SMD_PROMPT) G.SMD_PROMPT.done("offline"); return; }   // nothing to fetch on this phone
+        if (homeReady()) show(p); else if (G.SMD_PROMPT) G.SMD_PROMPT.done("offline");
       });
     }, 2000);
   }

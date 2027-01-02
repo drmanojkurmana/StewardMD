@@ -1,6 +1,7 @@
 {
   "id": "oculocutaneous_albinism_type_2",
   "name": "Oculocutaneous albinism type 2",
+  "hyTerms": ["OCA2 gene","chromosome 15q","P protein","melanosomal pH","tyrosinase","foveal hypoplasia","chiasmal misrouting","sub-Saharan African populations","pigmented naevi","freckles","congenital nystagmus","iris transillumination","photophobia","15q11-q13","Prader-Willi","Angelman syndrome","Brown OCA","cutaneous malignancy","Visual evoked potentials","Hermansky-Pudlak syndrome","Chediak-Higashi syndrome","GPR143","Ocular albinism","broad-spectrum sunscreen","low-vision aids","autosomal recessive"],
   "aliases": [
     "OCA2",
     "P gene albinism",
@@ -26,19 +27,19 @@
     ],
     "pathophysiology": "OCA2 results from loss-of-function variants in the OCA2 gene on chromosome 15q, which encodes the P protein, a melanosomal transmembrane polypeptide. The P protein is thought to regulate melanosomal pH and the processing, stability and trafficking of tyrosinase, and thereby the maturation of melanosomes and eumelanin synthesis. Reduced P-protein function lowers melanin production in skin, hair and the eye, although some residual tyrosinase activity usually persists, accounting for the partial and often age-progressive pigmentation that distinguishes OCA2 from tyrosinase-negative OCA1A. Deficient ocular melanin during development disrupts foveal maturation and the normal decussation of retinal ganglion-cell axons at the optic chiasm, producing foveal hypoplasia, nystagmus and chiasmal misrouting.",
     "additionalDifferentials": [
-      "Oculocutaneous albinism type 1 (TYR) — usually more severe, with little or no pigment at birth.",
-      "Oculocutaneous albinism type 3 (TYRP1) — reddish rufous phenotype.",
-      "Oculocutaneous albinism type 4 (SLC45A2) — often clinically indistinguishable, requiring molecular testing.",
+      "Oculocutaneous albinism type 1 (TYR): usually more severe, with little or no pigment at birth.",
+      "Oculocutaneous albinism type 3 (TYRP1): reddish rufous phenotype.",
+      "Oculocutaneous albinism type 4 (SLC45A2): often clinically indistinguishable, requiring molecular testing.",
       "Other OCA subtypes such as OCA6 (SLC24A5) and OCA7.",
-      "Ocular albinism (GPR143, X-linked) — ocular features with near-normal skin.",
-      "Syndromic albinism — Hermansky-Pudlak syndrome and Chediak-Higashi syndrome.",
+      "Ocular albinism (GPR143, X-linked): ocular features with near-normal skin.",
+      "Syndromic albinism: Hermansky-Pudlak syndrome and Chediak-Higashi syndrome.",
       "Prader-Willi or Angelman syndrome with associated hypopigmentation."
     ],
     "additionalInvestigations": [
-      "Comprehensive ophthalmological assessment — visual acuity, nystagmus, iris transillumination and refraction.",
+      "Comprehensive ophthalmological assessment: visual acuity, nystagmus, iris transillumination and refraction.",
       "Optical coherence tomography to document foveal hypoplasia.",
       "Visual evoked potentials to detect chiasmal misrouting.",
-      "Molecular genetic testing — an oculocutaneous albinism gene panel or sequencing including the OCA2 gene.",
+      "Molecular genetic testing: an oculocutaneous albinism gene panel or sequencing including the OCA2 gene.",
       "Dermatological examination and cutaneous malignancy surveillance.",
       "Assessment for syndromic features (bleeding and infection history) to exclude Hermansky-Pudlak and Chediak-Higashi syndromes.",
       "Pedigree analysis and genetic counselling."
@@ -509,6 +510,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "oculocutaneous-albinism-type-2-fig1",
+      "type": "image",
+      "title": "OCA2 Pathophysiology and Ocular Features",
+      "src": "v1/kb/media/oculocutaneous-albinism-type-2-fig1.webp",
+      "alt": "Cellular diagram of melanosomal OCA2 ion channel disruption impairing eumelanin synthesis, accompanied by clinical manifestations of iris transillumination, foveal hypoplasia, and chiasmal axonal misrouting.",
+      "caption": "Melanosome diagram and ocular models showing OCA2 channel defect, hypopigmentation, and optic misrouting. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

@@ -1,6 +1,7 @@
 {
   "id": "DYSENTERY",
   "name": "Dysentery (Invasive Bacterial Diarrhea)",
+  "hyTerms": ["Shigella dysenteriae type 1","60S ribosomal subunit","Gal/GalNAc lectin","flask-shaped colonic ulcers","Tenesmus","O157:H7","erythrophagocytic trophozoites","Yersinia enterocolitica","haemolytic-uraemic syndrome","microangiopathic haemolytic anaemia","toxic megacolon","Rectal prolapse","loperamide","diphenoxylate-atropine","Cary-Blair","E. dispar","bismuth encephalopathy","fecal lactoferrin","fecal calprotectin","sorbitol non-fermenters","sorbitol-MacConkey","hematophagous trophozoites","schizocytes","Enteroinvasive E. coli","Campylobacter jejuni","Vibrio parahaemolyticus","Clostridioides difficile","Klebsiella oxytoca","reactive arthritis","Shigella flexneri","Guillain-Barre syndrome"],
   "class": "infective",
   "system": "Gastrointestinal",
   "coding": {
@@ -255,6 +256,11 @@
         }
       ],
       "caption": "Clinical decision and evaluation pathway for dysentery (invasive bacterial diarrhea)."
+    },
+    {
+      "id": "DYSENTERY-acute-dysentery-bacillary-amoebic-total-management-who-icmr",
+      "title": "Acute Dysentery (Bacillary & Amoebic) Total Management (WHO / ICMR)",
+      "page": "/kb/pathways/acute-dysentery-bacillary-amoebic-total-management-who-icmr.html"
     }
   ],
   "tables": [
@@ -310,30 +316,10 @@
       "kind": "web"
     },
     {
-      "id": "c3",
-      "label": "Tables PDF, Table 209-1",
-      "kind": "user-supplied"
-    },
-    {
       "id": "c4",
       "label": "CDC, Shigella clinical care",
       "url": "https://www.cdc.gov/shigella/hcp/clinical-care/index.html",
       "kind": "web"
-    },
-    {
-      "id": "c5",
-      "label": "Tables PDF, Table 128-4",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c6",
-      "label": "Tables PDF, Table 47-5",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c7",
-      "label": "Tables PDF, Table 149-2",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -714,7 +700,7 @@
           "cite": "c2"
         }
       ],
-      "footnote": "Metronidazole dose for amoebiasis differs: ICMR lists 500 mg three times daily for 5 days; Tables PDF 209-1 lists 750 mg three times daily for 5 to 10 days. Antibiotics are generally avoided in suspected EHEC, but that statement was not in the sources opened."
+      "footnote": "Metronidazole dose for amoebiasis differs: ICMR lists 500 mg three times daily for 5 days; Harrison Table 209-1 lists 750 mg three times daily for 5 to 10 days. Antibiotics are generally avoided in suspected EHEC, but that statement was not in the sources opened."
     },
     {
       "id": "DYSENTERY-diagnostic-2",
@@ -1009,6 +995,17 @@
           "label": "No"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "dysentery-fig1",
+      "type": "image",
+      "title": "Bacillary and Amoebic Dysentery",
+      "src": "v1/kb/media/dysentery-fig1.webp",
+      "alt": "Colonic mucosa diagrams of Shigella invasion and amoebic flask ulcer plus stool microscopy comparison.",
+      "caption": "Bacillary and amoebic dysentery invasion with stool microscopy comparison. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

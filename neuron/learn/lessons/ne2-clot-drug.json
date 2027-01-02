@@ -1,0 +1,190 @@
+{
+ "id": "ne2-clot-drug",
+ "unit": "ne2",
+ "level": "mbbs",
+ "minutes": 6,
+ "review": {
+  "status": "ai_drafted",
+  "verify": [
+   "Approved doses only: TNK 0.25 mg/kg max 25 mg; alteplase 0.9 mg/kg max 90 mg (10% bolus, rest 60 min); BP <185/110 before, <180/105 after; exclusions and bleeding/angioedema rescue."
+  ]
+ },
+ "competencies": [],
+ "title": {
+  "en": "The clot drug: who gets it and what blocks it",
+  "hi": "थक्के की दवा: किसे दें, क्या रोकता है"
+ },
+ "idea": {
+  "en": "Give the clot drug for a disabling stroke inside 4.5 hours with no bleed and BP below 185/110. Know the hard stops and rescue steps.",
+  "hi": "बिना खून और BP 185/110 से नीचे 4.5 घंटे में गंभीर स्ट्रोक पर थक्के की दवा दें। पक्की मनाही और बचाव याद रखें।"
+ },
+ "see": {
+  "diagram": "diagrams/ne2-clot-drug.svg",
+  "w": 320,
+  "h": 300,
+  "alt": {
+   "en": "Checklist card diagram with four gates: clock, BP, exclusions and dose cap.",
+   "hi": "चार दरवाज़ों वाला जाँच चित्र: समय, BP, मनाही और खुराक सीमा।"
+  },
+  "caption": {
+   "en": "Stroke tenecteplase is capped at 25 mg. Never use the cardiac dose.",
+   "hi": "स्ट्रोक में tenecteplase की सीमा 25 mg है। हृदय वाली खुराक कभी नहीं।"
+  },
+  "credit": "Original drawing, Neûron (MAIKNOWLEDGE LLP)",
+  "hotspots": [
+   {
+    "x": 0.094,
+    "y": 0.107,
+    "label": {
+     "en": "BP gate",
+     "hi": "BP सीमा"
+    },
+    "note": {
+     "en": "Below 185/110 before the drug; below 180/105 for 24 hours after.",
+     "hi": "दवा से पहले 185/110 से नीचे; बाद के 24 घंटे 180/105 से नीचे।"
+    }
+   },
+   {
+    "x": 0.583,
+    "y": 0.107,
+    "label": {
+     "en": "Dose cap",
+     "hi": "खुराक सीमा"
+    },
+    "note": {
+     "en": "Tenecteplase 0.25 mg/kg max 25 mg; alteplase 0.9 mg/kg max 90 mg.",
+     "hi": "Tenecteplase 0.25 mg/kg अधिकतम 25 mg; alteplase 0.9 mg/kg अधिकतम 90 mg।"
+    }
+   },
+   {
+    "x": 0.094,
+    "y": 0.593,
+    "label": {
+     "en": "Hard stops",
+     "hi": "पक्की मनाही"
+    },
+    "note": {
+     "en": "Bleed, recent surgery/trauma (14 d), cord injury (3 m), platelets <100,000, INR >1.7.",
+     "hi": "खून, हाल की सर्जरी/चोट (14 दिन), रीढ़ चोट (3 महीने), platelets <100,000, INR >1.7।"
+    }
+   },
+   {
+    "x": 0.57,
+    "y": 0.593,
+    "label": {
+     "en": "Case by case",
+     "hi": "केस-दर-केस"
+    },
+    "note": {
+     "en": "Prior ICH, stroke in 3 m, GI bleed in 21 d, active cancer, DOAC in 48 h.",
+     "hi": "पुराना ICH, 3 महीने में स्ट्रोक, 21 दिन में GI रक्तस्राव, कैंसर, 48 घंटे में DOAC।"
+    }
+   }
+  ]
+ },
+ "why": {
+  "steps": [
+   {
+    "en": "Dose by weight: tenecteplase 0.25 mg/kg IV single bolus (max 25 mg). Alteplase 0.9 mg/kg IV (max 90 mg): 10% as bolus over 1 minute, rest over 60 minutes.",
+    "hi": "वज़न के अनुसार खुराक: tenecteplase 0.25 mg/kg एक IV bolus (अधिकतम 25 mg)। Alteplase 0.9 mg/kg (अधिकतम 90 mg): 10% bolus 1 मिनट में, बाकी 60 मिनट में।"
+   },
+   {
+    "en": "Hard stops: current bleed, extensive clear hypodensity, moderate or severe head injury or brain/spine surgery within 14 days, spinal cord injury within 3 months, intra-axial tumour, infective endocarditis, aortic arch dissection, amyloid antibody therapy, platelets below 100,000, INR above 1.7.",
+    "hi": "पक्की मनाही: सक्रिय रक्तस्राव, बड़ा स्पष्ट कालापन, 14 दिन में मध्यम या गंभीर सिर की चोट या दिमाग/रीढ़ की सर्जरी, 3 महीने में spinal cord की चोट, intra-axial ट्यूमर, endocarditis, aortic arch dissection, amyloid antibody दवा, platelets 100,000 से कम, INR 1.7 से ऊपर।"
+   },
+   {
+    "en": "No antiplatelet for 24 hours after the clot drug. For a minor non-disabling stroke, skip the clot drug and start aspirin plus clopidogrel for 21 days (clopidogrel loading 300 to 600 mg) within 24 hours.",
+    "hi": "दवा के 24 घंटे तक कोई antiplatelet नहीं। हल्के गैर-अक्षम करने वाले स्ट्रोक में दवा छोड़ें और 24 घंटे में 21 दिन के लिए aspirin व clopidogrel (loading 300 से 600 mg) दें।"
+   },
+   {
+    "en": "If sudden headache, vomiting or worsening occurs during or after the drug: stop it, urgent CT, cryoprecipitate 10 units over 10 to 30 minutes or tranexamic acid 1,000 mg IV over 10 minutes. For tongue swelling: stop it, methylprednisolone 125 mg IV, diphenhydramine 50 mg IV, famotidine 20 mg IV, and adrenaline 0.3 mg IM if progressing.",
+    "hi": "अचानक सिरदर्द, उल्टी या बिगड़ने पर: दवा रोकें, तुरंत CT, cryoprecipitate 10 units (10 से 30 मिनट) या tranexamic acid 1,000 mg IV (10 मिनट)। जीभ सूजने पर: दवा रोकें, methylprednisolone 125 mg IV, diphenhydramine 50 mg IV, famotidine 20 mg IV, और बढ़ने पर adrenaline 0.3 mg IM।"
+   }
+  ],
+  "analogy": {
+   "en": "Giving a clot drug is like opening a locked safe: every key has to turn before the door moves.",
+   "hi": "थक्के की दवा देना ताले वाली तिजोरी खोलने जैसा है: दरवाज़ा खुलने से पहले हर चाबी घूमनी चाहिए।"
+  }
+ },
+ "spot": [
+  {
+   "en": "Always verify vial strength and never pull the cardiac tenecteplase weight-band dose.",
+   "hi": "हमेशा शीशी की ताकत देखें और हृदय वाली tenecteplase खुराक कभी न दें।"
+  },
+  {
+   "en": "Recent DOAC within 48 hours is case by case, and a normal INR does not rule out apixaban or rivaroxaban.",
+   "hi": "48 घंटे में DOAC केस-दर-केस है, और सामान्य INR इनका असर बाहर नहीं करता।"
+  }
+ ],
+ "todo": [
+  {
+   "en": "Run patient 7 (minor stroke), patient 8 (high BP + 25 mg cap) and patient 17 (DOAC).",
+   "hi": "मरीज़ 7 (हल्का स्ट्रोक), मरीज़ 8 (ऊँचा BP व 25 mg सीमा) और मरीज़ 17 (DOAC) हल करें।"
+  }
+ ],
+ "remember": {
+  "en": "BP <185/110 before, <180/105 after. TNK 0.25 mg/kg max 25. Minor non-disabling gets DAPT 21 days.",
+  "hi": "दवा से पहले <185/110, बाद में <180/105। TNK 0.25 mg/kg अधिकतम 25। हल्के में DAPT 21 दिन।"
+ },
+ "check": [
+  {
+   "q": {
+    "en": "What is the right tenecteplase dose for a 108 kg adult with a disabling stroke?",
+    "hi": "गंभीर स्ट्रोक वाले 108 kg वयस्क में tenecteplase की सही खुराक क्या है?"
+   },
+   "o": [
+    {
+     "en": "27 mg IV bolus",
+     "hi": "27 mg IV bolus"
+    },
+    {
+     "en": "50 mg IV bolus",
+     "hi": "50 mg IV bolus"
+    },
+    {
+     "en": "25 mg IV single bolus",
+     "hi": "25 mg IV एक bolus"
+    }
+   ],
+   "a": 2,
+   "why": {
+    "en": "0.25 x 108 = 27 mg, which exceeds the 25 mg stroke cap.",
+    "hi": "0.25 x 108 = 27 mg, इसलिए अधिकतम सीमा 25 mg दें।"
+   }
+  },
+  {
+   "q": {
+    "en": "Which condition puts the clot drug in the case-by-case group rather than an automatic hard stop?",
+    "hi": "कौन सी स्थिति पक्की मनाही नहीं बल्कि केस-दर-केस है?"
+   },
+   "o": [
+    {
+     "en": "INR 2.4 on warfarin",
+     "hi": "Warfarin पर INR 2.4"
+    },
+    {
+     "en": "DOAC taken 12 hours ago",
+     "hi": "12 घंटे पहले लिया DOAC"
+    },
+    {
+     "en": "Current brain bleed",
+     "hi": "सक्रिय दिमाग का रक्तस्राव"
+    }
+   ],
+   "a": 1,
+   "why": {
+    "en": "DOAC within 48 hours is weighed case by case with a stroke specialist.",
+    "hi": "48 घंटे के अंदर DOAC विशेषज्ञ के साथ केस-दर-केस तय होता है।"
+   }
+  }
+ ],
+ "test": {
+  "clinic": "stroke"
+ },
+ "glossary": [],
+ "sources": [
+  "2026 Guideline for the Early Management of Patients With Acute Ischemic Stroke. AHA/ASA, https://www.ahajournals.org/doi/10.1161/STR.0000000000000513",
+  "Johnston SC et al. POINT Trial. NEJM 2018, https://pubmed.ncbi.nlm.nih.gov/29766750/",
+  "Acute Ischemic Stroke. StatPearls, NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK499997/"
+ ]
+}

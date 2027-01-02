@@ -3,7 +3,7 @@
  "module": "phm-anticoagulants",
  "subject": "pharmacology",
  "title": "Clinical Management of Anticoagulants and Their Reversal",
- "minutes": 5,
+ "minutes": 7,
  "steps": [
   {
    "tx": "For **major bleeding** with haemodynamic instability or critical site involvement, stop the anticoagulant immediately. Activate the **major haemorrhage protocol**, secure access with large-bore cannulae, and perform cross-matching. Early source control via compression, endoscopy, or surgery is essential. Do not wait for coagulation results when the clinical history is clear.",
@@ -34,6 +34,28 @@
       "3"
      ]
     ]
+   }
+  },
+  {
+   "tx": "This scan shows why bleeding inside the skull is a **critical site** bleed. The bright mass is **haematoma**, and it squeezes the **ventricle** while pushing midline structures across to the other side. A bleed like this demands the major bleed rule from this lesson: stop the anticoagulant at once, activate the major haemorrhage protocol, and secure source control fast.",
+   "say": "This head scan shows a bright haematoma inside the brain. It compresses the ventricle and pushes the midline across, which signals dangerous pressure. Bleeding in such a critical site must be treated as a major bleed. Stop the anticoagulant immediately, activate the major haemorrhage protocol, arrange cross matched blood with large bore access, and pursue source control without delay.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/phm-anticoagulants-gen1.webp",
+    "alt": "The axial head scan shows a bright haematoma compressing the ventricle with shift of the midline.",
+    "caption": "Axial head scan showing haematoma with compressed ventricle and midline shift, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
+   "tx": "This figure places each anticoagulant on its **coagulation cascade** target, from heparin and warfarin to dabigatran and the factor Xa inhibitors. Read across each row for onset and monitoring, then down the reversal column from **protamine** through PCC and vitamin K to **idarucizumab**. Keep the major bleed rule beside it: stop the drug and secure source control first.",
+   "say": "Match every drug to its target on the cascade before memorising any dose. Then rehearse the reversal ladder in order, noting which agent undoes heparin, which pair rescues warfarin bleeding, and which antibody reverses dabigatran. Close by recalling when HIT should redirect everything to a non heparin agent.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/phm-anticoagulants-fig1.webp",
+    "alt": "Coagulation cascade with heparin, warfarin, dabigatran and factor Xa inhibitor target sites, onset and monitoring, and specific reversal agents from protamine to idarucizumab and andexanet alfa.",
+    "caption": "Coagulation cascade targets and anticoagulant reversal matrix",
+    "ar": 1.3393
    }
   },
   {
@@ -152,6 +174,51 @@
      [
       "3",
       "4"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: For **major bleeding**, stop the anticoagulant, start the major haemorrhage protocol, and control the source before coagulation results return. Warfarin major bleeding needs **4 factor PCC** plus intravenous vitamin K, since PCC effect is transient. Dabigatran reverses with idarucizumab. Apixaban, rivaroxaban, and edoxaban use 4 factor PCC. Protamine reverses unfractionated heparin and enoxaparin, given slowly. Platelets falling over 50 percent within 5 to 10 days of heparin means HIT: stop all heparin, use argatroban or bivalirudin, and avoid acute warfarin.",
+   "say": "High-yield for the exam: For major bleeding, stop the anticoagulant, start the major haemorrhage protocol, and control the source before coagulation results return. Warfarin major bleeding needs 4 factor PCC plus intravenous vitamin K, since PCC effect is transient. Dabigatran reverses with idarucizumab. Apixaban, rivaroxaban, and edoxaban use 4 factor PCC. Protamine reverses unfractionated heparin and enoxaparin, given slowly. Platelets falling over 50 percent within 5 to 10 days of heparin means HIT: stop all heparin, use argatroban or bivalirudin, and avoid acute warfarin.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Major bleed first",
+      "Stop drug and control the source"
+     ],
+     [
+      "Warfarin reversal",
+      "4 factor PCC plus vitamin K"
+     ],
+     [
+      "Dabigatran reversal",
+      "Idarucizumab 5 g intravenously"
+     ],
+     [
+      "Xa inhibitor reversal",
+      "4 factor PCC 50 units per kg"
+     ],
+     [
+      "UFH protamine",
+      "1 mg per 100 units, give slowly"
+     ],
+     [
+      "Recent enoxaparin",
+      "1 mg protamine per 1 mg within 8 hours"
+     ],
+     [
+      "HIT platelet drop",
+      "Over 50 percent in 5 to 10 days"
+     ],
+     [
+      "HIT treatment",
+      "Argatroban or bivalirudin, no acute warfarin"
      ]
     ]
    }

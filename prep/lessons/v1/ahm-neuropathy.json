@@ -3,12 +3,23 @@
  "module": "ahm-neuropathy",
  "subject": "adult-health-medicine",
  "title": "Neuropathy and weakness: a practical approach",
- "minutes": 5,
+ "minutes": 6,
  "steps": [
   {
    "tx": "Nutritional causes matter, especially **vitamin B12 deficiency**, which is linked to long-term metformin use. Anaemia and finger tingling suggest B12 deficiency. Serum B12 is the most useful next test in this setting. Mild neuropathy with a clear cause should not prompt invasive testing first.",
    "say": "Nutritional causes matter, especially vitamin B12 deficiency, which is linked to long-term metformin use. Anaemia and finger tingling suggest B12 deficiency. Serum B12 is the most useful next test in this setting. Mild neuropathy with a clear cause should not prompt invasive testing first.",
    "vis": null
+  },
+  {
+   "tx": "**Vitamin B12 deficiency** causes **anaemia** with finger tingling and is linked to long term metformin use. The smear shows enlarged oval red cells called macro ovalocytes plus a **hypersegmented neutrophil**, matching raised cell volume. These visible clues support checking serum B12 as the most useful next test, since mild neuropathy with a clear cause needs no invasive testing first.",
+   "say": "Low vitamin B12 can cause anaemia along with tingling in the fingers, and long term metformin use raises the risk. The blood smear shows oversized oval red cells and a neutrophil with extra segments, both typical of this deficiency. Seeing these changes points to a simple blood test for B12 as the next step, rather than invasive testing when the cause looks clear.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/ahm-neuropathy-gen1.webp",
+    "alt": "Microscopic blood smear shows enlarged oval red cells and a hypersegmented neutrophil of B12 deficiency.",
+    "caption": "Blood smear with macro ovalocytes and hypersegmented neutrophil, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
   },
   {
    "tx": "Upper and lower motor neurone signs together point to **motor neurone disease**. Lower motor neurone loss causes wasting, fasciculations and reduced reflexes. Upper motor neurone loss causes brisk reflexes and extensor plantars. Sensation, eye movements and pupils are normal, which helps separate it from multiple sclerosis and cervical myelopathy.",
@@ -96,6 +107,51 @@
    "tx": "**Guillain-Barre syndrome** presents with ascending symmetrical flaccid weakness, areflexia and often a preceding infection. Falling vital capacity signals impending respiratory failure and needs admission with close monitoring. Intravenous immunoglobulin is the key immediate treatment. Tick paralysis, in contrast, is treated by removing the tick.",
    "say": "Guillain-Barre syndrome presents with ascending symmetrical flaccid weakness, areflexia and often a preceding infection. Falling vital capacity signals impending respiratory failure and needs admission with close monitoring. Intravenous immunoglobulin is the key immediate treatment. Tick paralysis, in contrast, is treated by removing the tick.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Vitamin B12 deficiency, often from metformin, causes anaemia and tingling. Check serum B12 before invasive tests. Macro-ovalocytes and a hypersegmented neutrophil support it. Mixed motor signs with spared sensation suggest motor neurone disease. Nocturnal median numbness with a positive Phalen test and no wasting starts with a night splint. Cauda equina syndrome, with saddle anaesthesia and retention, needs urgent lumbar MRI. Guillain-Barre syndrome is ascending weakness treated with immunoglobulin.",
+   "say": "High-yield for the exam: Vitamin B12 deficiency, often from metformin, causes anaemia and tingling. Check serum B12 before invasive tests. Macro-ovalocytes and a hypersegmented neutrophil support it. Mixed motor signs with spared sensation suggest motor neurone disease. Nocturnal median numbness with a positive Phalen test and no wasting starts with a night splint. Cauda equina syndrome, with saddle anaesthesia and retention, needs urgent lumbar MRI. Guillain-Barre syndrome is ascending weakness treated with immunoglobulin.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "B12 clue",
+      "Metformin, anaemia, finger tingling"
+     ],
+     [
+      "Smear",
+      "Macro-ovalocytes, hypersegmented neutrophil"
+     ],
+     [
+      "Motor neurone disease",
+      "Mixed signs, sensation spared"
+     ],
+     [
+      "Carpal tunnel",
+      "Nocturnal median numbness"
+     ],
+     [
+      "First splint",
+      "Night wrist splint if no wasting"
+     ],
+     [
+      "Cauda equina",
+      "Saddle anaesthesia and retention"
+     ],
+     [
+      "Imaging",
+      "Urgent lumbar MRI, not routine"
+     ],
+     [
+      "Guillain-Barre",
+      "Ascending weakness, give immunoglobulin"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [],

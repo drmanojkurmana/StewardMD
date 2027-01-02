@@ -1,0 +1,189 @@
+{
+ "id": "ne5-meningitis-first-hour",
+ "unit": "ne5",
+ "level": "mbbs",
+ "minutes": 6,
+ "review": {
+  "status": "ai_drafted",
+  "verify": [
+   "Take blood cultures and give IV antibiotics within 1 hour; never let CT or LP delay treatment.",
+   "CT before LP only for focal deficit, new seizures, GCS below 10 or falling fast, abnormal pupils, severe immunocompromise or papilloedema."
+  ]
+ },
+ "competencies": [],
+ "title": {
+  "en": "Bacterial meningitis: the first hour",
+  "hi": "Bacterial meningitis: पहला घंटा"
+ },
+ "idea": {
+  "en": "Suspected bacterial meningitis is a race. Take blood cultures and start IV antibiotics within the first hour; never wait for CT or LP.",
+  "hi": "Bacterial meningitis के संदेह में समय बचाएँ। Blood culture लें और पहले घंटे में IV antibiotics शुरू करें; CT या LP का इंतज़ार न करें।"
+ },
+ "see": {
+  "diagram": "diagrams/ne5-meningitis-first-hour.svg",
+  "w": 320,
+  "h": 300,
+  "alt": {
+   "en": "First-hour flowchart for bacterial meningitis showing recognition, blood cultures with immediate IV antibiotics, conditional CT scan, and lumbar puncture.",
+   "hi": "Bacterial meningitis के पहले घंटे का चार्ट: पहचान, blood culture व तुरंत IV antibiotics, ज़रूरत पड़ने पर CT, और lumbar puncture।"
+  },
+  "caption": {
+   "en": "Imaging can wait after antibiotics. Antibiotics cannot wait for imaging.",
+   "hi": "Antibiotics के बाद scan हो सकता है। Scan के लिए antibiotics नहीं रुक सकते।"
+  },
+  "credit": "Original drawing, Neûron (MAIKNOWLEDGE LLP)",
+  "hotspots": [
+   {
+    "x": 0.785,
+    "y": 0.13,
+    "label": {
+     "en": "Recognise early",
+     "hi": "जल्दी पहचानें"
+    },
+    "note": {
+     "en": "Most adults lack the full triad. Look for fever, headache, neck stiffness, confusion or a non-blanching rash.",
+     "hi": "ज़्यादातर वयस्कों में तीनों लक्षण साथ नहीं मिलते। बुखार, सिरदर्द, गर्दन की अकड़न, भ्रम या दबाने पर फीका न पड़ने वाला rash देखें।"
+    }
+   },
+   {
+    "x": 0.37,
+    "y": 0.42,
+    "label": {
+     "en": "Cultures and antibiotics",
+     "hi": "Culture और antibiotics"
+    },
+    "note": {
+     "en": "Take two blood culture sets, then give unit-protocol IV antibiotics and dexamethasone within 1 hour.",
+     "hi": "दो blood culture लें, फिर 1 घंटे के भीतर प्रोटोकॉल अनुसार IV antibiotics और dexamethasone दें।"
+    }
+   },
+   {
+    "x": 0.645,
+    "y": 0.6,
+    "label": {
+     "en": "CT only when flagged",
+     "hi": "CT केवल संकेत होने पर"
+    },
+    "note": {
+     "en": "Scan before LP if there is a focal deficit, new seizure, GCS below 10 or falling fast, abnormal pupils, papilloedema or severe immunocompromise.",
+     "hi": "Focal कमज़ोरी, नया दौरा, GCS 10 से कम या तेज़ी से गिरता, असामान्य पुतलियाँ, papilloedema या गंभीर कम प्रतिरोधक क्षमता हो तो LP से पहले CT करें।"
+    }
+   },
+   {
+    "x": 0.52,
+    "y": 0.92,
+    "label": {
+     "en": "Lumbar puncture",
+     "hi": "Lumbar puncture"
+    },
+    "note": {
+     "en": "If no CT is needed, do LP at once. Hold it for shock, breathing problems, uncontrolled seizures, bleeding risk, spreading purpura or infected skin at the site. Send cells, protein, CSF glucose with paired blood glucose, Gram stain, culture and PCR.",
+     "hi": "CT की ज़रूरत न हो तो LP तुरंत करें। शॉक, साँस की दिक़्क़त, न रुकते दौरे, ब्लीडिंग का ख़तरा, फैलता purpura या सुई की जगह पर संक्रमण हो तो रोकें। Cell count, protein, CSF glucose और साथ में blood glucose, Gram stain, culture और PCR भेजें।"
+    }
+   }
+  ]
+ },
+ "why": {
+  "steps": [
+   {
+    "en": "The classic triad of fever, stiff neck and altered sensorium appears in under half of adults. Suspect it with any two of headache, fever, neck stiffness or confusion.",
+    "hi": "बुखार, गर्दन की अकड़न और भ्रम की पूरी त्रिक आधे से भी कम वयस्कों में मिलती है। सिरदर्द, बुखार, अकड़न या भ्रम में से दो हों तो शक करें।"
+   },
+   {
+    "en": "Every hour of delay raises death and brain injury. If LP cannot happen immediately, take blood cultures and give IV antibiotics and dexamethasone by the unit protocol right away.",
+    "hi": "हर घंटे की देरी से मृत्यु और दिमागी नुकसान बढ़ता है। अगर LP तुरंत संभव न हो तो blood culture लेकर तुरंत प्रोटोकॉल अनुसार IV antibiotics और dexamethasone दें।"
+   },
+   {
+    "en": "CT before LP checks for mass effect that could cause herniation. Do not order a routine CT in an alert patient with no focal signs, seizure or severe immunocompromise.",
+    "hi": "LP से पहले CT यह देखने के लिए होता है कि कोई दबाव तो नहीं जो herniation करा दे। साफ़ होश वाले, बिना focal संकेत, दौरे या गंभीर कम प्रतिरोधक क्षमता वाले मरीज़ में बिना वजह CT न करें।"
+   },
+   {
+    "en": "Typical bacterial CSF shows high neutrophils, high protein and a CSF to blood glucose ratio below 0.4. Always send an extra tube for TB, cryptococcal antigen or viral PCR in India.",
+    "hi": "Bacterial CSF में neutrophils ज़्यादा, protein ज़्यादा और CSF से खून के glucose का अनुपात 0.4 से कम होता है। भारत में TB, cryptococcal antigen या viral PCR के लिए एक अतिरिक्त tube ज़रूर रखें।"
+   }
+  ],
+  "analogy": {
+   "en": "Think of a fire alarm. You call the fire engine before looking for the exact room where the smoke began.",
+   "hi": "इसे आग के अलार्म की तरह समझें। धुआँ किस कमरे से शुरू हुआ यह ढूँढने से पहले दमकल बुलाते हैं।"
+  }
+ },
+ "spot": [
+  {
+   "en": "Check the whole skin under good light for petechiae or purpura. A meningococcal rash can turn into shock within hours.",
+   "hi": "अच्छी रोशनी में पूरी त्वचा पर petechiae या purpura देखें। Meningococcal rash कुछ ही घंटों में शॉक बन सकता है।"
+  },
+  {
+   "en": "In patients over 50, pregnant patients or those with low immunity, remind the team that Listeria needs extra antibiotic cover beyond standard ceftriaxone.",
+   "hi": "50 से ज़्यादा उम्र, गर्भावस्था या कम प्रतिरोधक क्षमता में याद रखें कि सामान्य ceftriaxone के अलावा Listeria का भी कवर चाहिए।"
+  }
+ ],
+ "todo": [
+  {
+   "en": "Practise the timed bacterial meningitis drill next to lock in the exact first-hour sequence.",
+   "hi": "पहले घंटे के सही क्रम को पक्का करने के लिए अगला bacterial meningitis ड्रिल पूरा करें।"
+  }
+ ],
+ "remember": {
+  "en": "Blood cultures, IV antibiotics and dexamethasone within 1 hour. CT before LP only if red flags exist. Hold LP in shock, bleeding risk or spreading purpura.",
+  "hi": "1 घंटे में blood culture, IV antibiotics और dexamethasone। LP से पहले CT केवल ख़तरे के संकेत होने पर। शॉक, ब्लीडिंग के ख़तरे या फैलते purpura में LP रोकें।"
+ },
+ "check": [
+  {
+   "q": {
+    "en": "A febrile, confused adult with neck stiffness arrives. The CT scanner is busy for 90 minutes. What should you do?",
+    "hi": "बुखार, भ्रम और गर्दन की अकड़न वाला वयस्क आया है। CT मशीन 90 मिनट के लिए व्यस्त है। आप क्या करेंगे?"
+   },
+   "o": [
+    {
+     "en": "Take blood cultures and give IV antibiotics and dexamethasone now",
+     "hi": "अभी blood culture लें और IV antibiotics व dexamethasone दें"
+    },
+    {
+     "en": "Wait until CT and LP are both finished",
+     "hi": "CT और LP दोनों पूरे होने तक इंतज़ार करें"
+    },
+    {
+     "en": "Give paracetamol and reassess after CT",
+     "hi": "Paracetamol दें और CT के बाद दोबारा देखें"
+    }
+   ],
+   "a": 0,
+   "why": {
+    "en": "Never delay antibiotics for imaging or LP. Give treatment within the first hour after drawing blood cultures.",
+    "hi": "Scan या LP के लिए antibiotics कभी न रोकें। Blood culture के तुरंत बाद पहले घंटे में इलाज शुरू करें।"
+   }
+  },
+  {
+   "q": {
+    "en": "Which finding requires a CT head before lumbar puncture?",
+    "hi": "किस स्थिति में lumbar puncture से पहले CT head ज़रूरी है?"
+   },
+   "o": [
+    {
+     "en": "Headache with photophobia and GCS 15",
+     "hi": "सिरदर्द, रोशनी से परेशानी और GCS 15"
+    },
+    {
+     "en": "New-onset seizure or focal limb weakness",
+     "hi": "नया दौरा या किसी हाथ-पैर में focal कमज़ोरी"
+    },
+    {
+     "en": "Fever with stiff neck alone",
+     "hi": "केवल बुखार और गर्दन की अकड़न"
+    }
+   ],
+   "a": 1,
+   "why": {
+    "en": "New seizure, focal deficit, GCS below 10 or falling fast, abnormal pupils, papilloedema or severe immunocompromise require CT before LP.",
+    "hi": "नया दौरा, focal कमज़ोरी, GCS 10 से कम या तेज़ी से गिरता, असामान्य पुतलियाँ, papilloedema या गंभीर कम प्रतिरोधक क्षमता में LP से पहले CT चाहिए।"
+   }
+  }
+ ],
+ "test": {
+  "clinic": "lesion"
+ },
+ "glossary": [],
+ "sources": [
+  "NICE NG240: Meningitis (bacterial) and meningococcal disease, https://www.nice.org.uk/guidance/ng240/chapter/Recommendations"
+ ]
+}

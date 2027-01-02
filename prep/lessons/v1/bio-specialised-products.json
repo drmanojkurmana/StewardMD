@@ -3,7 +3,7 @@
  "module": "bio-specialised-products",
  "subject": "biochemistry",
  "title": "Specialised products of amino acids: catecholamines, serotonin, melanin and nitric oxide",
- "minutes": 7,
+ "minutes": 6,
  "steps": [
   {
    "tx": "Tyrosine serves as the precursor for thyroid hormones, melanin, and catecholamines. **Tyrosine hydroxylase** catalyzes the rate-limiting conversion of tyrosine to L-DOPA. DOPA decarboxylase produces dopamine requiring vitamin B6. Dopamine beta-hydroxylase synthesizes noradrenaline using vitamin C and copper. In the adrenal medulla, **PNMT** methylates noradrenaline to adrenaline using S-adenosylmethionine under cortisol induction. Separately, **tyrosinase** oxidizes DOPA to dopaquinone for melanin synthesis; its deficiency causes oculocutaneous albinism.",
@@ -50,6 +50,17 @@
      ]
     ],
     "kind": "flow"
+   }
+  },
+  {
+   "tx": "The flow moves from tyrosine down a glowing chain to adrenaline. **Tyrosine hydroxylase** starts the path to L DOPA, **DOPA decarboxylase** needs B6 to reach dopamine, then copper and vitamin C build noradrenaline before **PNMT** with SAM finishes adrenaline under cortisol drive. Learn cofactor order for pathway questions.",
+   "say": "The diagram shows tyrosine to L DOPA to dopamine to noradrenaline to adrenaline. Each arrow lists helpers such as BH4, vitamin B6, vitamin C with copper, plus SAM and cortisol at the last step. Dopamine enters a vesicle for the middle change. Follow the order to recall rate limiting control.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/bio-specialised-products-gen1.webp",
+    "alt": "Pathway diagram shows tyrosine to adrenaline through DOPA dopamine and noradrenaline with cofactors.",
+    "caption": "Tyrosine to adrenaline chain with cofactors Illustration: StewardMD original.",
+    "ar": 1.3393
    }
   },
   {
@@ -159,6 +170,17 @@
    }
   },
   {
+   "tx": "The split view pairs a spewing mast cell with a calm nerve ending. Left side histamine hits **H1 vascular receptors** and **H2 gastric receptors** to leak vessels and pump acid. Right side glutamate becomes **GABA** through B6 driven decarboxylase to quiet the brain. Contrast allergy mediator with inhibitory transmitter for exams.",
+   "say": "The left panel shows a mast cell releasing histamine onto vessel and stomach targets. H1 action opens vessels while H2 drives acid. The right panel shows glutamate changed to GABA inside a nerve terminal with vitamin B6. GABA then leaves vesicles to calm the next cell. Low GABA risks fits.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/bio-specialised-products-gen2.webp",
+    "alt": "Split view shows mast cell histamine on vessel targets beside glutamate forming GABA in a terminal.",
+    "caption": "Histamine targets beside GABA formation Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "**Glycine** is the smallest amino acid and participates in diverse biosynthetic cascades. Condensation of glycine with succinyl-CoA via ALA synthase initiates **heme synthesis**. Glycine combines with glutamate and cysteine to form **glutathione (GSH)**, the paramount cellular antioxidant maintaining erythrocyte membrane integrity and detoxifying paracetamol metabolites. Glycine also donates carbons 4 and 5 and nitrogen 7 to the **purine ring**, and conjugates with cholic acid to form glycocholic bile acid.",
    "say": "Glycine provides carbons and nitrogen for heme synthesis and the purine ring. It is an essential component of glutathione, the primary cellular antioxidant that shields red blood cells from oxidative damage and conjugates drug metabolites.",
    "vis": {
@@ -190,6 +212,51 @@
      ]
     ],
     "kind": "table"
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Phenylalanine converts to tyrosine via phenylalanine hydroxylase requiring tetrahydrobiopterin, synthesizing melanin, dopamine, noradrenaline, and adrenaline. Tryptophan is the precursor for serotonin, melatonin, and niacin via the kynurenine pathway requiring vitamin B6. Histidine decarboxylates to histamine. Arginine is the source of nitric oxide, urea, and creatine. Glycine conjugates bile acids and synthesizes heme, purines, and glutathione. Glutamate decarboxylation produces gamma-aminobutyric acid (GABA), while thyroid hormones T3 and T4 derive from tyrosine residues on thyroglobulin.",
+   "say": "Phenylalanine converts to tyrosine via phenylalanine hydroxylase requiring tetrahydrobiopterin, synthesizing melanin, dopamine, noradrenaline, and adrenaline. Tryptophan is the precursor for serotonin, melatonin, and niacin via the kynurenine pathway requiring vitamin B6. Histidine decarboxylates to histamine. Arginine is the source of nitric oxide, urea, and creatine. Glycine conjugates bile acids and synthesizes heme, purines, and glutathione. Glutamate decarboxylation produces gamma-aminobutyric acid (GABA), while thyroid hormones T3 and T4 derive from tyrosine residues on thyroglobulin.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Tyrosine derivatives",
+      "Synthesises thyroxine, melanin pigment, dopamine, noradrenaline, and adrenaline"
+     ],
+     [
+      "Tryptophan derivatives",
+      "Produces serotonin, melatonin in pineal gland, and nicotinic acid"
+     ],
+     [
+      "Nitric oxide synthesis",
+      "Nitric oxide synthase converts arginine to citrulline and NO"
+     ],
+     [
+      "Creatine synthesis precursors",
+      "Synthesised from arginine, glycine, and S-adenosylmethionine in kidney and liver"
+     ],
+     [
+      "Glutathione composition",
+      "Tripeptide formed from glutamate, cysteine, and glycine residues"
+     ],
+     [
+      "GABA synthesis enzyme",
+      "Glutamic acid decarboxylase requires pyridoxal phosphate vitamin B6 cofactor"
+     ],
+     [
+      "Melanin synthesis defect",
+      "Tyrosinase enzyme deficiency causes oculocutaneous albinism type 1"
+     ],
+     [
+      "Carcinoid syndrome biochemistry",
+      "Excessive tryptophan diversion into serotonin production leads to pellagra"
+     ]
+    ]
    }
   }
  ],

@@ -1,6 +1,7 @@
 {
   "id": "beta2_microglobulin_amyloidosis",
   "name": "Beta-2 Microglobulin Amyloidosis (Dialysis-Related Amyloidosis)",
+  "hyTerms": ["MHC class I","carpal tunnel syndrome","Subchondral bone cysts","pathological fracture","destructive spondyloarthropathy","high-flux","haemodiafiltration","renal transplantation","Congo red staining","Serum free light chains","immunofixation","Asp76Asn","Nerve conduction studies","Renal osteodystrophy","AL amyloidosis","dialysis vintage","synovium","tendon sheaths","articular cartilage","advanced glycation","amyloid fibrils","shoulders","bilateral","Genetic testing","high-cut-off membranes"],
   "aliases": [
     "Dialysis-related amyloidosis",
     "Abeta2M amyloidosis",
@@ -155,11 +156,6 @@
       "id": "c1",
       "label": "Comprehensive Clinical Nephrology",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 112-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -656,7 +652,7 @@
           "cite": "c2"
         }
       ],
-      "footnote": "Footnote letters a and b appear on the AL and AA rows in the source but their text is not printed. The Abeta row layout is as printed."
+      "footnote": "Footnote letters a and b appear on the AL and AA rows in the reference but their text is not printed. The Abeta row layout is as printed."
     }
   ],
   "flowcharts": [

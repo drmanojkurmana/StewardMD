@@ -55,6 +55,9 @@ try {
   await ev(`SMD_kbFitViewport({height:844,offsetTop:0});1`);
   ok(await st() === '||', 'keyboard down: overlay back to inset:0');
   // Duplicate "Management": a reference disease printed its treatment list twice (glance accordion + numbered section).
+  // FASTUP 1.1b: launch holds the lite KB; this pick reads management, so load the whole KB first
+  await ev(`(window.SMD_KBDATA&&SMD_KBDATA.full&&SMD_KBDATA.full(),1)`);
+  await until(`!window.SMD_KBDATA || !SMD_KBDATA.lite`, 40000);
   const id = await ev(`Object.keys(KB_ENRICHMENT.byId).find(k=>{const h=KB_ENRICHMENT.byId[k];return h.class==='infective'&&!(window.SYNDROMES||{})[k]&&h.management&&h.management.length&&!(window.DX_MGMT||{})[k]})||Object.keys(KB_ENRICHMENT.byId).find(k=>{const h=KB_ENRICHMENT.byId[k];return h.class==='infective'&&!(window.SYNDROMES||{})[k]&&h.management&&h.management.length})`);
   await ev(`SMD_REASON.openRef(${JSON.stringify(id)},{standalone:true});1`);
   ok(await until(`!!document.querySelector('.dx-reader .dx-reader-content')`, 8000), 'reference disease page open: ' + id);

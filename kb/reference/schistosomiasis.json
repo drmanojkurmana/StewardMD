@@ -1,6 +1,7 @@
 {
   "id": "schistosomiasis",
   "name": "Schistosomiasis",
+  "hyTerms": ["Free-swimming cercariae","schistosomula","Katayama fever","TH2-driven granulomatous immune responses","periportal (Symmers) fibrosis","portal hypertension","squamous bladder carcinoma","Cercarial dermatitis","swimmer's itch","Eosinophilia","transient pulmonary infiltrates","microulceration","bloody diarrhea","Hepatosplenic schistosomiasis","Symmers clay-pipestem","esophageal varices","hematemesis","painless terminal hematuria","sandy patches","hydronephrosis","terminal spine","lateral spine","transverse myelitis","cerebral granulomas","focal neurologic deficits","obstructive uropathy","uremia","praziquantel","mesenteric veins","serum sickness-like illness"],
   "system": "Infectious Diseases",
   "class": "infective",
   "chapter": 241,
@@ -175,11 +176,6 @@
       "label": "Merck Manual Professional, Schistosomiasis",
       "kind": "web",
       "url": "https://www.merckmanuals.com/professional/infectious-diseases/trematodes-flukes/schistosomiasis"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 219-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -614,6 +610,29 @@
           "label": "Yes"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "schistosomiasis-fig1",
+      "type": "image",
+      "title": "Schistosomiasis Anatomy and Morphology",
+      "src": "v1/kb/media/schistosomiasis-fig1.webp",
+      "alt": "Anatomical illustration showing hepatic periportal pipe-stem fibrosis, adult flukes within mesenteric and vesical venous plexuses, granulomatous cystitis, spined Schistosoma eggs, and a free-swimming fork-tailed cercaria.",
+      "caption": "Periportal fibrosis, mesenteric and vesical flukes, spined eggs, and cercaria. Illustration: StewardMD original.",
+      "ar": 1.3333
+    },
+    {
+      "id": "schistosomiasis-fig2",
+      "type": "image",
+      "title": "Schistosoma haematobium ovum in urine",
+      "src": "v1/kb/media/schistosomiasis-fig2.webp",
+      "alt": "Urine wet mount showing an oval Schistosoma haematobium ovum with a prominent terminal spine.",
+      "caption": "Centrifuged urine wet mount showing an oval Schistosoma haematobium ovum with a prominent terminal spine. Image: CDC, Public Health Image Library (PHIL), Public domain, Wikimedia Commons.",
+      "ar": 1.5217,
+      "licence": "Public domain",
+      "author": "CDC, Public Health Image Library (PHIL)",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Schistosoma_haematobium_egg_4843_lores.jpg"
     }
   ]
 }

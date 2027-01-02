@@ -1,0 +1,174 @@
+{
+ "id": "ne2-ct-first",
+ "unit": "ne2",
+ "level": "mbbs",
+ "minutes": 5,
+ "review": {
+  "status": "ai_drafted",
+  "verify": [
+   "Plain CT excludes haemorrhage first; a normal CT never rules out an acute clot stroke."
+  ]
+ },
+ "competencies": [],
+ "title": {
+  "en": "Plain CT first: bleed or clot?",
+  "hi": "पहले सादा CT: खून या थक्का?"
+ },
+ "idea": {
+  "en": "Exam clues cannot separate a bleed from a clot. Do a plain CT immediately: white means blood, near-normal still allows a clot.",
+  "hi": "लक्षण अकेले खून और थक्के को अलग नहीं कर सकते। तुरंत सादा CT करें: सफ़ेद मतलब खून, लगभग सामान्य भी थक्का हो सकता है।"
+ },
+ "see": {
+  "diagram": "diagrams/ne2-ct-first.svg",
+  "w": 320,
+  "h": 300,
+  "alt": {
+   "en": "Three side-by-side simplified axial brain CT slices showing normal/early clot, deep bleed and star-shaped subarachnoid blood.",
+   "hi": "तीन सरल CT काट: सामान्य/शुरुआती थक्का, गहरा रक्तस्राव और तारे जैसा SAH।"
+  },
+  "caption": {
+   "en": "Plain CT is built to catch blood fast. Early clot signs are subtle and can be missed at a glance.",
+   "hi": "सादा CT खून को तुरंत पकड़ने के लिए है। शुरुआती थक्के के संकेत हल्के होते हैं।"
+  },
+  "credit": "Original drawing, Neûron (MAIKNOWLEDGE LLP)",
+  "hotspots": [
+   {
+    "x": 0.263,
+    "y": 0.543,
+    "label": {
+     "en": "Early clot",
+     "hi": "शुरुआती थक्का"
+    },
+    "note": {
+     "en": "May look normal, or show a bright M1 dot or blurred insula.",
+     "hi": "सामान्य दिख सकता है, या चमकीला M1 बिंदु और धुँधला insula।"
+    }
+   },
+   {
+    "x": 0.585,
+    "y": 0.543,
+    "label": {
+     "en": "Deep bleed",
+     "hi": "गहरा रक्तस्राव"
+    },
+    "note": {
+     "en": "Bright white pool inside the putamen, thalamus or lobe.",
+     "hi": "Putamen, thalamus या lobe में चमकीला सफ़ेद खून।"
+    }
+   },
+   {
+    "x": 0.825,
+    "y": 0.543,
+    "label": {
+     "en": "SAH cisterns",
+     "hi": "SAH cisterns"
+    },
+    "note": {
+     "en": "Bright star filling the basal cisterns and Sylvian fissures.",
+     "hi": "Basal cisterns और Sylvian fissures में तारे जैसा सफ़ेद खून।"
+    }
+   }
+  ]
+ },
+ "why": {
+  "steps": [
+   {
+    "en": "Headache, vomiting and high BP suggest bleeding, yet some clots cause them and some bleeds look quiet. Only CT answers safely.",
+    "hi": "सिरदर्द, उल्टी और ऊँचा BP रक्तस्राव का संकेत देते हैं, पर पक्का केवल CT ही बताता है।"
+   },
+   {
+    "en": "Acute blood absorbs X-rays and looks brightly white. A clot inside an artery can show as a bright dot (hyperdense M1 sign), which is NOT a brain bleed.",
+    "hi": "ताज़ा खून चमकदार सफ़ेद दिखता है। नस के अंदर थक्का भी सफ़ेद धब्बा दिख सकता है, जो दिमाग का रक्तस्राव नहीं है।"
+   },
+   {
+    "en": "For thunderclap headache after 6 hours, a normal plain CT does not rule out subarachnoid haemorrhage; a lumbar puncture is still needed.",
+    "hi": "6 घंटे बाद आने वाले धमाके जैसे सिरदर्द में सामान्य CT अकेला SAH नहीं नकारता; LP फिर भी चाहिए।"
+   }
+  ],
+  "analogy": {
+   "en": "Plain CT is like checking whether the glass broke before deciding whether to mop or patch the pipe.",
+   "hi": "सादा CT यह देखने जैसा है कि पाइप फटा है या बंद है।"
+  }
+ },
+ "spot": [
+  {
+   "en": "Look directly at the basal cisterns in every sudden severe headache so subtle SAH is never missed.",
+   "hi": "हर अचानक तेज़ सिरदर्द में सीधे basal cisterns देखें।"
+  },
+  {
+   "en": "Do not wait for creatinine before ordering CT angiography when thrombectomy is possible.",
+   "hi": "Thrombectomy की संभावना में CTA के लिए creatinine का इंतज़ार न करें।"
+  }
+ ],
+ "todo": [
+  {
+   "en": "Compare patient 4 (normal-looking CT, lacunar clot) with patient 19 (basal cistern SAH).",
+   "hi": "मरीज़ 4 (सामान्य दिखने वाला CT, थक्का) की तुलना मरीज़ 19 (SAH) से करें।"
+  }
+ ],
+ "remember": {
+  "en": "CT separates bleed from clot. Normal plain CT never rules out an acute clot stroke.",
+  "hi": "CT खून और थक्के को अलग करता है। सामान्य CT ताज़ा clot स्ट्रोक को नहीं नकारता।"
+ },
+ "check": [
+  {
+   "q": {
+    "en": "A patient arrives 90 minutes after sudden right hemiparesis. Plain CT looks normal. What next?",
+    "hi": "अचानक दाईं कमज़ोरी के 90 मिनट बाद सादा CT सामान्य है। आगे क्या?"
+   },
+   "o": [
+    {
+     "en": "Cancel stroke care, CT ruled out stroke",
+     "hi": "CT सामान्य है इसलिए स्ट्रोक नहीं"
+    },
+    {
+     "en": "Proceed with clot-drug check because early clot CT is often normal",
+     "hi": "थक्के की दवा की जाँच करें क्योंकि शुरुआती CT सामान्य हो सकता है"
+    },
+    {
+     "en": "Repeat CT in 24 hours before deciding",
+     "hi": "फैसले से पहले 24 घंटे बाद CT करें"
+    }
+   ],
+   "a": 1,
+   "why": {
+    "en": "Plain CT rules out bleeding, not an early ischaemic stroke.",
+    "hi": "सादा CT रक्तस्राव बाहर करता है, शुरुआती clot स्ट्रोक नहीं।"
+   }
+  },
+  {
+   "q": {
+    "en": "Where does blood sit on CT in aneurysmal subarachnoid haemorrhage?",
+    "hi": "Aneurysmal SAH में CT पर खून कहाँ दिखता है?"
+   },
+   "o": [
+    {
+     "en": "Inside the basal cisterns and Sylvian fissures",
+     "hi": "Basal cisterns और Sylvian fissures में"
+    },
+    {
+     "en": "Only inside the putamen",
+     "hi": "केवल putamen के अंदर"
+    },
+    {
+     "en": "In a crescent between skull and brain",
+     "hi": "हड्डी और दिमाग के बीच अर्धचंद्र में"
+    }
+   ],
+   "a": 0,
+   "why": {
+    "en": "Blood fills the CSF spaces around the base of the brain.",
+    "hi": "खून दिमाग के आधार की CSF जगहों में भरता है।"
+   }
+  }
+ ],
+ "test": {
+  "clinic": "stroke"
+ },
+ "glossary": [],
+ "sources": [
+  "2026 Guideline for the Early Management of Patients With Acute Ischemic Stroke. AHA/ASA, https://www.ahajournals.org/doi/10.1161/STR.0000000000000513",
+  "2023 Guideline for the Management of Patients With Aneurysmal Subarachnoid Hemorrhage. AHA/ASA, https://www.ahajournals.org/doi/10.1161/STR.0000000000000436",
+  "Intracerebral Hemorrhagic Stroke. StatPearls, NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK553103/"
+ ]
+}

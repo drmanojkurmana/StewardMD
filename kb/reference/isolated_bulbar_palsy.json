@@ -1,0 +1,233 @@
+{
+  "id": "isolated_bulbar_palsy",
+  "name": "Progressive (isolated) bulbar palsy",
+  "hyTerms": [
+    "EMG",
+    "MRI of the brain and neck",
+    "Antibody tests",
+    "Gene test for Kennedy disease",
+    "Breathing tests",
+    "Spinal and bulbar muscular atrophy (Kennedy disease)",
+    "Myasthenia gravis",
+    "Usual bulbar-onset motor neurone disease",
+    "Other brain disease",
+    "Feeding tube",
+    "Riluzole",
+    "Mask ventilation"
+  ],
+  "aliases": [
+    "progressive bulbar palsy",
+    "bulbar motor neurone disease",
+    "isolated bulbar ALS"
+  ],
+  "class": "non_infective",
+  "system": "Neurology",
+  "specialty": "Neurology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Zhang H, et al. Disease duration of progression is helpful in identifying isolated bulbar palsy of amyotrophic lateral sclerosis. BMC Neurology, 2021",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Slowly worsening speech and swallowing while arms and legs stay strong for a long time",
+      "A rare form of motor neurone disease, more often in women",
+      "People live longer than with usual bulbar-onset disease: about 64 against 26 months in one study",
+      "Trouble swallowing may need a feeding tube early",
+      "Exclude other causes with MRI, EMG and antibody tests first"
+    ],
+    "pathophysiology": "Motor nerve cells that serve the mouth and throat are lost. Limbs and breathing muscles are spared until late.",
+    "additionalDifferentials": [
+      "Spinal and bulbar muscular atrophy (Kennedy disease): Gene test",
+      "Myasthenia gravis: Antibody tests",
+      "Usual bulbar-onset motor neurone disease: Limbs weak within 20 months",
+      "Other brain disease: MRI"
+    ],
+    "additionalInvestigations": [
+      "EMG: Nerve loss, and whether the limbs are involved",
+      "MRI of the brain and neck: Excludes another cause",
+      "Antibody tests: Immune causes",
+      "Gene test for Kennedy disease: When the two are hard to tell apart",
+      "Breathing tests: Below 80 percent of expected is abnormal"
+    ],
+    "redFlags": [
+      "Worsening swallowing",
+      "New limb weakness",
+      "Falling breathing tests"
+    ],
+    "prognosis": "Better than other bulbar-onset disease, but it usually spreads in the end.",
+    "pitfalls": [
+      "Diagnosis without excluding other causes",
+      "Late feeding tube"
+    ],
+    "management": [
+      "Feeding tube: May be needed early",
+      "Riluzole: As in other motor neurone disease",
+      "Mask ventilation: Weak breathing"
+    ],
+    "references": [
+      "Zhang H, et al. Disease duration of progression is helpful in identifying isolated bulbar palsy of amyotrophic lateral sclerosis. BMC Neurology, 2021. https://pmc.ncbi.nlm.nih.gov/articles/PMC8532334"
+    ],
+    "crossLinks": [
+      "amyotrophic_lateral_sclerosis",
+      "kennedy_disease"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Zhang H, et al. Disease duration of progression is helpful in identifying isolated bulbar palsy of amyotrophic lateral sclerosis. BMC Neurology, 2021",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8532334"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "isolated_bulbar_palsy-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "EMG",
+          "cells": [
+            {
+              "text": "Nerve loss, and whether the limbs are involved"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MRI of the brain and neck",
+          "cells": [
+            {
+              "text": "Excludes another cause"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antibody tests",
+          "cells": [
+            {
+              "text": "Immune causes"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Gene test for Kennedy disease",
+          "cells": [
+            {
+              "text": "When the two are hard to tell apart"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Breathing tests",
+          "cells": [
+            {
+              "text": "Below 80 percent of expected is abnormal"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "isolated_bulbar_palsy-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Spinal and bulbar muscular atrophy (Kennedy disease)",
+          "cells": [
+            {
+              "text": "Gene test"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Myasthenia gravis",
+          "cells": [
+            {
+              "text": "Antibody tests"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Usual bulbar-onset motor neurone disease",
+          "cells": [
+            {
+              "text": "Limbs weak within 20 months"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Other brain disease",
+          "cells": [
+            {
+              "text": "MRI"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "isolated_bulbar_palsy-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Feeding tube",
+          "cells": [
+            {
+              "text": "May be needed early"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Riluzole",
+          "cells": [
+            {
+              "text": "As in other motor neurone disease"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Mask ventilation",
+          "cells": [
+            {
+              "text": "Weak breathing"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

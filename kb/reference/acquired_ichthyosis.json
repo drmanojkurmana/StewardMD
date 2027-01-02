@@ -1,6 +1,7 @@
 {
   "id": "acquired_ichthyosis",
   "name": "acquired ichthyosis",
+  "hyTerms": ["retention hyperkeratosis","ichthyosis vulgaris","stratum corneum","Hodgkin lymphoma","non-Hodgkin lymphoma","mycosis fungoides","multiple myeloma","sarcoidosis","leprosy","clofazimine","Palmoplantar keratoderma","keratosis pilaris","compact hyperkeratosis","asteatotic eczema","keratolytics","urea","lactic acid","salicylic acid","retinoids","rhomboidal fish-scale pattern"],
   "aliases": [
     "ichthyosis acquisita",
     "acquired ichthyosis vulgaris"
@@ -61,7 +62,7 @@
     ],
     "crossLinks": [],
     "management": [
-      "Treat the underlying cause — chemotherapy for associated Hodgkin lymphoma, or correction of hypothyroidism, HIV, sarcoidosis or malnutrition",
+      "Treat the underlying cause: chemotherapy for associated Hodgkin lymphoma, or correction of hypothyroidism, HIV, sarcoidosis or malnutrition",
       "Skin-directed care with emollients and keratolytics such as urea, lactic acid and salicylic acid to reduce scaling",
       "Topical or systemic retinoids for extensive or refractory scaling",
       "Withdraw implicated drugs such as nicotinic acid, statins, cimetidine or clofazimine where these are causative",
@@ -473,6 +474,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "acquired-ichthyosis-fig1",
+      "type": "image",
+      "title": "Acquired Ichthyosis Clinical Histopathology",
+      "src": "v1/kb/media/acquired-ichthyosis-fig1.webp",
+      "alt": "Clinical illustration of lower leg polygonal scaling alongside an epidermal histological cross section showing marked compact hyperkeratosis, absent granular layer, and dermal architecture.",
+      "caption": "Illustration of lower extremity polygonal scales with histological compact hyperkeratosis. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

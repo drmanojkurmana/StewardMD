@@ -1,6 +1,7 @@
 {
   "id": "headache_migraine_red_flags_long_case",
   "name": "Headache Migraine Red Flags Long Case",
+  "hyTerms": ["Trigeminovascular activation","cortical spreading depression","aneurysmal rupture","subarachnoid space","thunderclap","neck stiffness","Migraine diary","triptan","CT LP","ESR","steroids","xanthochromia","Fundus","MRA","tension versus cluster","Arteritis versus migraine","migrainous throbbing with aura","elderly large-vessel arteritis","threatens sudden blindness","Thunderclap CT LP coil","Elderly jaw ESR steroids","ESR CRP with MRI MRA"],
   "aliases": [
     "Migraine aura photophobia vomiting",
     "Thunderclap SAH neck stiffness",
@@ -34,6 +35,29 @@
       "CT with LP xanthochromia",
       "ESR CRP with MRI MRA",
       "Fundus with neurosurgical plan"
+    ],
+    "management": [
+      "Thunderclap headache: CT within 6 hours; LP if CT is normal after 6 hours; CTA for aneurysm",
+      "Giant cell arteritis: start high-dose steroids at once, then confirm with ultrasound or biopsy",
+      "Migraine attack: NSAID or paracetamol with antiemetic, triptan, or a gepant (rimegepant, ubrogepant) or lasmiditan when triptans fail or are contraindicated",
+      "Prevention: propranolol, amitriptyline, topiramate or candesartan; CGRP antibodies or atogepant are first-line options; botulinum toxin for chronic migraine",
+      "Medication overuse: limit acute treatment days",
+      "Avoid oestrogen pill in migraine with aura"
+    ],
+    "references": [
+      "AHS 2024 consensus statement on CGRP-targeting therapies",
+      "NICE CG150 headache guideline"
     ]
-  }
+  },
+  "figures": [
+    {
+      "id": "headache-migraine-red-flags-long-case-fig1",
+      "type": "image",
+      "title": "Brain CT with SAH",
+      "src": "v1/kb/media/headache-migraine-red-flags-long-case-fig1.webp",
+      "alt": "Axial computed tomography scan of the brain showing hyperdensity in the basal cisterns, indicative of subarachnoid hemorrhage.",
+      "caption": "Axial CT scan showing subarachnoid hemorrhage in basal cisterns. Image: Lipothymia, CC BY-SA 3.0, Wikimedia Commons.",
+      "ar": 0.7883
+    }
+  ]
 }

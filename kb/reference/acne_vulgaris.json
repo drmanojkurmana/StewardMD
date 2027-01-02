@@ -1,6 +1,7 @@
 {
   "id": "acne_vulgaris",
   "name": "Acne vulgaris",
+  "hyTerms": ["pilosebaceous unit","Cutibacterium acnes","comedones","comedo","open blackheads","closed whiteheads","papules","pustules","nodules","topical retinoids","benzoyl peroxide","Oral isotretinoin","hyperandrogenism","acne fulminans","virilisation","tetracycline","spironolactone","Rosacea","Perioral dermatitis","Hidradenitis suppurativa","teratogenicity"],
   "aliases": [
     "acne",
     "common acne",
@@ -54,12 +55,13 @@
     ],
     "references": [
       "Fitzpatrick's Dermatology",
-      "Rook's Textbook of Dermatology"
+      "Rook's Textbook of Dermatology",
+      "Reynolds RV et al: Guidelines of care for the management of acne vulgaris. J Am Acad Dermatol 90:1006.e1, 2024"
     ],
     "crossLinks": [],
     "management": [
       "Topical retinoids and benzoyl peroxide as first-line treatment for comedonal and mild inflammatory acne",
-      "Add a topical or oral antibacterial such as a tetracycline for moderate inflammatory disease, always combined with benzoyl peroxide and never used as prolonged monotherapy, to limit bacterial resistance",
+      "Add a topical or oral antibacterial (doxycycline is the oral agent of choice in the AAD 2024 guideline) for moderate inflammatory disease, always combined with benzoyl peroxide and never used as prolonged monotherapy, to limit bacterial resistance",
       "Hormonal therapy with a combined oral contraceptive or an anti-androgen such as spironolactone in appropriate women",
       "Oral isotretinoin for severe, nodulocystic or scarring acne resistant to other measures, with monitoring and strict pregnancy-prevention measures given its teratogenicity",
       "General measures with adherence support, non-comedogenic skin care and avoidance of aggravating factors",
@@ -105,6 +107,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of acne vulgaris."
+    },
+    {
+      "id": "acne_vulgaris-acne-vulgaris-total-management-aad-2024-nice-iadvl-india",
+      "title": "Acne Vulgaris Total Management (AAD 2024 / NICE / IADVL India)",
+      "page": "/kb/pathways/acne-vulgaris-total-management-aad-2024-nice-iadvl-india.html"
     }
   ],
   "tables": [
@@ -467,6 +474,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "acne-vulgaris-fig1",
+      "type": "image",
+      "title": "Acne Vulgaris Pathogenesis",
+      "src": "v1/kb/media/acne-vulgaris-fig1.webp",
+      "alt": "Cutaneous cross section illustrating acne vulgaris with follicular hyperkeratosis forming a keratin plug, hypertrophied sebaceous gland, intraluminal bacterial colonization, and ruptured perifollicular inflammation into surrounding dermis.",
+      "caption": "Cross section of hair follicle showing keratin plug, sebaceous hypertrophy, bacterial colonization, inflammation. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

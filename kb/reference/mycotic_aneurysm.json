@@ -1,6 +1,7 @@
 {
   "id": "mycotic_aneurysm",
   "name": "Mycotic (infective) aneurysm",
+  "hyTerms": ["haematogenous seeding","vasa vasorum","septic embolism","contiguous spread","direct inoculation","atherosclerotic and diseased intima","Staphylococcus aureus","suppurative inflammation","saccular aneurysm","rupture","haemorrhage","bacterial","Salmonella species","fever","localised pain","pulsatile mass","lobulated","periaortic gas","blood cultures","surgical emergency","endovascular repair","targeted antimicrobial therapy","haemodynamic collapse","Sepsis","CT angiography","PET","labelled white-cell imaging","Echocardiography","infective endocarditis","Inflammatory markers","full blood count","debridement of infected tissue","aneurysm resection","revascularisation","anti-staphylococcal agents","fluoroquinolone","ceftriaxone","broad-spectrum intravenous antibiotics"],
   "aliases": [
     "infective aneurysm",
     "infected aneurysm",
@@ -108,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of mycotic (infective) aneurysm."
+    },
+    {
+      "id": "mycotic_aneurysm-mycotic-infective-aneurysm-total-management-esvs-2024-svs-aha",
+      "title": "Mycotic (Infective) Aneurysm Total Management (ESVS 2024 / SVS / AHA)",
+      "page": "/kb/pathways/mycotic-infective-aneurysm-total-management-esvs-2024-svs-aha.html"
     }
   ],
   "tables": [
@@ -468,6 +474,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "mycotic-aneurysm-fig1",
+      "type": "image",
+      "title": "Mycotic Aneurysm Pathogenesis and Imaging",
+      "src": "v1/kb/media/mycotic-aneurysm-fig1.webp",
+      "alt": "Illustration of a saccular mycotic aneurysm with tunica media destruction and mural suppuration, paired with a coronal CT angiogram displaying contrast extravasation and periaortic hematoma.",
+      "caption": "Arterial diagram and coronal CT angiogram showing saccular mycotic aneurysm and septic embolus. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

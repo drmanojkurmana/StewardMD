@@ -51,7 +51,7 @@ test("composer: one row of 44px round controls with margin spacing and the extra
   assert.match(P, /\.maik-cmp-in\{display:grid;grid-template-columns:auto auto auto auto minmax\(8px,1fr\) minmax\(0,auto\) 44px;grid-template-rows:64px 44px;gap:4px 0;/);
   assert.match(P, /\.maik-cmp-in :is\(#maikMic,#maikResearch,#maikImg,#maikExtract,#maikLen,#maikModelChip,#maikSend\)\{box-sizing:border-box;min-width:44px;height:44px;border-radius:22px!important\}/);
   assert.match(P, /\.maik-cmp-in :is\(#maikMic:not\(\.live\):not\(\.prep\),#maikResearch:not\(\.on\),#maikImg:not\(\.has\),#maikExtract,#maikLen,#maikModelChip\)\{border:1px solid var\(--mk-ctl-bd\)!important;background:var\(--mk-ctl-bg\)!important/, "one surface; live/on/has states keep their own colours");
-  assert.match(P, /\.maik-cmp-in:has\(#maikExtract\.show\) #maikQ\{padding-right:56px\}/, "text never runs under the extract button");
+  assert.match(P, /\.maik-cmp-in:has\(#maikExtract\.show\) #maikQ\{padding-right:124px\}/, "text never runs under the extract button");
   assert.match(P, /@media \(max-width:370px\)\{[^}]*minmax\(4px,1fr\)/, "narrow phones tighten to 4px");
   assert.match(P, /:is\(\.maik-hd-btn,\.maik-cmp-in button\):focus-visible\{outline:2px solid var\(--mk-teal\)!important/, "keyboard focus is visible");
 });
@@ -81,12 +81,42 @@ test("the Display sheet edits the theme on screen (it used to edit only light)",
 
 test("default dark background is exactly the stylesheet's original one", () => {
   // The CSS fallbacks are the old literals, and the dark default palette writes the same values.
-  assert.match(C, /#maikSheet \.mk-atmo-dark \{ background:radial-gradient\(ellipse at 12% 0%,var\(--mk-d1-a,rgba\(255,103,31,\.34\)\),transparent 60%\),radial-gradient\(ellipse at 88% 10%,var\(--mk-d3-a,rgba\(6,3,141,\.45\)\),transparent 60%\),radial-gradient\(ellipse at 50% 100%,var\(--mk-d2-a,rgba\(4,106,56,\.22\)\),transparent 65%\); \}/);
+  assert.match(C, /#maikSheet \.mk-atmo-dark \{ background:radial-gradient\(ellipse at 12% 0%,var\(--mk-d1-a,rgba\(255,103,31,\.34\)\),transparent 60%\),radial-gradient\(ellipse at 88% 10%,var\(--mk-d3-a,rgba\(6,3,141,\.45\)\),transparent 60%\),radial-gradient\(ellipse at 50% 100%,var\(--mk-d2-a,rgba\(247,232,208,\.22\)\),transparent 65%\); \}/);
   assert.match(A, /'--mk-d1-a', hexToRgba\(cfg\.color1, 0\.34\)\);[\s\S]*'--mk-d2-a', hexToRgba\(cfg\.color2, 0\.22\)\);[\s\S]*'--mk-d3-a', hexToRgba\(cfg\.color3, 0\.45\)\);/);
   const { M } = loadAtmo();
-  assert.equal(M.DEFAULT_CONFIG.dark.color1, "#FF671F"); assert.equal(M.DEFAULT_CONFIG.dark.color2, "#046A38"); assert.equal(M.DEFAULT_CONFIG.dark.color3, "#06038D");
+  assert.equal(M.DEFAULT_CONFIG.dark.color1, "#FF671F"); assert.equal(M.DEFAULT_CONFIG.dark.color2, "#F7E8D0"); assert.equal(M.DEFAULT_CONFIG.dark.color3, "#06038D");
   assert.equal(M.choice("dark"), "tiranga"); assert.equal(M.choiceLabel("dark"), "Default");
   assert.ok(same(M.getConfig().dark, M.DEFAULT_CONFIG.dark) && !M.getConfig().dark.plain);
+});
+
+test("add, do not replace; no green in any MaiK background (owner, 2026-12-28)", () => {
+  const { M } = loadAtmo();
+  // Every existing option stays, Peach Lavender is added, Plain stays last.
+  assert.deepEqual(Array.from(M.backgrounds("light"), (b) => b.id),
+    ["tiranga", "peachlavender", "borealis", "cosmic", "sunset", "glacier", "plain"]);
+  assert.deepEqual(Array.from(M.backgrounds("light"), (b) => b.name),
+    ["Tiranga Fusion (default)", "Peach Lavender", "Borealis Emerald", "Cosmic Indigo", "Warm Sunset", "Nordic Glacier", "Plain"]);
+  const noGreen = (hex) => { const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)); return !(g > r && g > b); };
+  for (const theme of ["light", "dark"]) {
+    for (const b of M.backgrounds(theme)) assert.doesNotMatch(b.blurb, /green|emerald/i, b.id + " blurb claims no green");
+    for (const p of M.PRESETS) for (const k of ["color1", "color2", "color3"]) assert.ok(noGreen(p[k]), p.id + " " + p[k]);
+    for (const k of ["color1", "color2", "color3"]) assert.ok(noGreen(M.DEFAULT_CONFIG[theme][k]), theme + " default " + M.DEFAULT_CONFIG[theme][k]);
+  }
+  assert.equal(M.choice("light"), "tiranga", "existing default id unchanged");
+  // A saved Plain stays Plain; a saved old Tiranga stays Tiranga, green tone swapped.
+  const savedPlain = JSON.stringify({ light: { color1: "#b4510a", color2: "#035524", color3: "#060351", blend: 0.51, speed: 1.6, plain: true }, dark: M.DEFAULT_CONFIG.dark });
+  assert.equal(loadAtmo(savedPlain).M.choice("light"), "plain", "his Plain selection is untouched");
+  const savedOld = JSON.stringify({ light: { color1: "#b4510a", color2: "#035524", color3: "#060351", blend: 0.51, speed: 1.6 }, dark: { color1: "#FF671F", color2: "#046A38", color3: "#06038D", blend: 0.49, speed: 1.2 } });
+  const M2 = loadAtmo(savedOld).M;
+  assert.equal(M2.choice("light"), "tiranga"); assert.equal(M2.choice("dark"), "tiranga");
+  assert.ok(noGreen(M2.getConfig().light.color2) && noGreen(M2.getConfig().dark.color2));
+  // Peach Lavender is choosable and remembered; mesh class marks only it and Plain.
+  M.choose("light", "peachlavender"); assert.equal(M.choice("light"), "peachlavender");
+  assert.match(A, /sheet\.classList\.toggle\('mk-bg-peachlavender', id === 'peachlavender'\);/);
+  assert.match(A, /sheet\.classList\.toggle\('mk-bg-plain', id === 'plain'\);/);
+  // Selected card in the Background list: neutral cream/navy, no green tint or check.
+  assert.match(C, /#maikBgPick \.maik-bd-opt\.on \{ border-color:#1c2b3a; background:#faf3e8; \}/);
+  assert.match(C, /#maikBgPick \.maik-bd-opt\.on \.maik-bd-ck \{ background:#1c2b3a; border-color:#1c2b3a; \}/);
 });
 
 test("Plain hides the layer and runs no animation loop", () => {
@@ -100,7 +130,7 @@ test("Plain hides the layer and runs no animation loop", () => {
 test("choices are per theme, persist, and default returns the exact original palette", () => {
   let { M, store } = loadAtmo();
   const list = M.backgrounds("dark");
-  assert.deepEqual(Array.from(list, (b) => b.id), ["tiranga", "borealis", "cosmic", "sunset", "glacier", "plain"]);
+  assert.deepEqual(Array.from(list, (b) => b.id), ["tiranga", "peachlavender", "borealis", "cosmic", "sunset", "glacier", "plain"]);
   assert.match(list[0].name, /\(default\)$/);
   assert.ok(list.every((b) => /var\(--mk-bg\)$/.test(b.preview) && !/—/.test(b.name + b.blurb)));
   M.choose("dark", "cosmic");

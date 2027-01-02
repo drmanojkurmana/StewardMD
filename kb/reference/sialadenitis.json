@@ -1,6 +1,7 @@
 {
   "id": "sialadenitis",
   "name": "Acute sialadenitis",
+  "hyTerms": ["parotid or submandibular gland","reduced salivary flow","ascending parotitis","Staphylococcus aureus","pus from the duct","sialolith","mealtimes","flucloxacillin","sialogogues","gland massage","warm compresses","abscess formation needing drainage","facial nerve weakness","mumps","Mumps and other viral parotitis","Sjogren syndrome","IgG4-related disease","Sarcoidosis","Ultrasound of the gland","Culture of pus","MR sialography","Fine needle aspiration","hard parotid mass","floor of mouth extension"],
   "aliases": [
     "salivary gland infection",
     "acute suppurative parotitis",
@@ -109,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of acute sialadenitis."
+    },
+    {
+      "id": "sialadenitis-acute-sialadenitis-total-management-idsa-aao-hns-ent-uk",
+      "title": "Acute Sialadenitis Total Management (IDSA / AAO-HNS / ENT-UK)",
+      "page": "/kb/pathways/acute-sialadenitis-total-management-idsa-aao-hns-ent-uk.html"
     }
   ],
   "tables": [
@@ -476,6 +482,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "sialadenitis-fig1",
+      "type": "image",
+      "title": "Acute Suppurative Sialadenitis Ultrasound",
+      "src": "v1/kb/media/sialadenitis-fig1.webp",
+      "alt": "Parotid ultrasound showing sialolith with shadowing and hypervascular gland, plus intraoral pus photo.",
+      "caption": "Parotid ultrasound showing sialolith, duct dilatation and hypervascularity. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

@@ -1,0 +1,228 @@
+{
+  "id": "solitary_plasmacytoma",
+  "name": "Solitary plasmacytoma",
+  "hyTerms": [
+    "Biopsy of the lesion",
+    "Whole-body diffusion MRI or FDG PET-CT",
+    "Bone marrow with flow cytometry or sequencing",
+    "Serum and urine immunofixation and free light chains",
+    "Calcium, creatinine and haemoglobin",
+    "Multiple myeloma",
+    "Bone metastasis",
+    "Lymphoma",
+    "Involved-site radiotherapy",
+    "Surgery",
+    "Systemic therapy",
+    "Response imaging",
+    "Follow-up"
+  ],
+  "aliases": [
+    "solitary bone plasmacytoma",
+    "extramedullary plasmacytoma",
+    "plasmacytoma"
+  ],
+  "class": "non_infective",
+  "system": "Haematology / Oncology",
+  "specialty": "Haemato-oncology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "International Myeloma Working Group Recommendations for the Diagnosis and Management of Solitary Plasmacytomas. Journal of Clinical Oncology, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "A single tumour of clonal plasma cells in bone or soft tissue without the features of myeloma",
+      "Bone disease favours the spine, especially thoracic vertebrae; about 85 percent of soft tissue disease is in the head and neck",
+      "Radiotherapy is the treatment of choice and controls 83 to 96 percent",
+      "About half of bone plasmacytomas become myeloma within 5 years, compared with about 30 percent of soft tissue ones",
+      "Whole-body MRI or PET-CT is needed to prove that it is solitary; plain films are not enough"
+    ],
+    "pathophysiology": "A clone of plasma cells grows at one site. Marrow elsewhere is normal or contains fewer than 10 percent clonal cells, and there is no organ damage from myeloma. Minimal marrow involvement marks a higher chance of progression and is reported separately.",
+    "additionalDifferentials": [
+      "Multiple myeloma: Several lesions, 10 percent or more marrow plasma cells or organ damage",
+      "Bone metastasis",
+      "Lymphoma"
+    ],
+    "additionalInvestigations": [
+      "Biopsy of the lesion: Monoclonal plasma cells on histology and immunostaining",
+      "Whole-body diffusion MRI or FDG PET-CT: No other lesion",
+      "Bone marrow with flow cytometry or sequencing: Clonal plasma cells below 10 percent",
+      "Serum and urine immunofixation and free light chains: Small monoclonal protein may be present",
+      "Calcium, creatinine and haemoglobin: Normal: no myeloma-defining event"
+    ],
+    "redFlags": [
+      "Back pain with leg weakness, sensory loss or sphincter change",
+      "Fracture through the lesion",
+      "Airway or nasal obstruction from a head and neck mass",
+      "New anaemia, high calcium or kidney impairment"
+    ],
+    "prognosis": "Local control is good, but long-term outlook depends on progression. Myeloma develops in 65 to 84 percent of bone plasmacytomas by 10 years.",
+    "pitfalls": [
+      "Calling a lesion solitary on plain radiographs",
+      "Relying on surgery alone",
+      "Starting chemotherapy because a small monoclonal protein persists after radiotherapy"
+    ],
+    "management": [
+      "Involved-site radiotherapy: 40 to 50 Gy over 20 to 25 fractions in the 2026 recommendations",
+      "Surgery: For spinal instability, cord compression or fracture risk, followed by radiotherapy",
+      "Systemic therapy: Not recommended alongside radiotherapy outside trials",
+      "Response imaging: 6 to 9 months after treatment with the same scan type",
+      "Follow-up: Monoclonal protein every 3 to 6 months and yearly imaging for 5 years if in complete remission"
+    ],
+    "references": [
+      "International Myeloma Working Group Recommendations for the Diagnosis and Management of Solitary Plasmacytomas. Journal of Clinical Oncology, 2026. https://pmc.ncbi.nlm.nih.gov/articles/PMC13528849/"
+    ],
+    "crossLinks": [
+      "myeloma",
+      "cord_compression"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "International Myeloma Working Group Recommendations for the Diagnosis and Management of Solitary Plasmacytomas. Journal of Clinical Oncology, 2026",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13528849/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "solitary_plasmacytoma-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Biopsy of the lesion",
+          "cells": [
+            {
+              "text": "Monoclonal plasma cells on histology and immunostaining"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Whole-body diffusion MRI or FDG PET-CT",
+          "cells": [
+            {
+              "text": "No other lesion"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Bone marrow with flow cytometry or sequencing",
+          "cells": [
+            {
+              "text": "Clonal plasma cells below 10 percent"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Serum and urine immunofixation and free light chains",
+          "cells": [
+            {
+              "text": "Small monoclonal protein may be present"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Calcium, creatinine and haemoglobin",
+          "cells": [
+            {
+              "text": "Normal: no myeloma-defining event"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "solitary_plasmacytoma-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Multiple myeloma",
+          "cells": [
+            {
+              "text": "Several lesions, 10 percent or more marrow plasma cells or organ damage"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "solitary_plasmacytoma-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Involved-site radiotherapy",
+          "cells": [
+            {
+              "text": "40 to 50 Gy over 20 to 25 fractions in the 2026 recommendations"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Surgery",
+          "cells": [
+            {
+              "text": "For spinal instability, cord compression or fracture risk, followed by radiotherapy"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Systemic therapy",
+          "cells": [
+            {
+              "text": "Not recommended alongside radiotherapy outside trials"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Response imaging",
+          "cells": [
+            {
+              "text": "6 to 9 months after treatment with the same scan type"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Follow-up",
+          "cells": [
+            {
+              "text": "Monoclonal protein every 3 to 6 months and yearly imaging for 5 years if in complete remission"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

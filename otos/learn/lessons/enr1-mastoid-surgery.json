@@ -1,0 +1,268 @@
+{
+  "id": "enr1-mastoid-surgery",
+  "unit": "enr1",
+  "level": "resident",
+  "minutes": 9,
+  "review": {
+    "status": "ai_drafted",
+    "verify": [
+      "MacEwen's suprameatal triangle borders: superior supramastoid crest, anterior posterosuperior bony EAC wall, posterior tangent joining the two",
+      "Citelli's sinodural angle: junction between middle fossa dural plate (tegmen) and sigmoid sinus plate",
+      "Facial recess boundaries: fossa incudis superior, mastoid facial nerve medial, chorda tympani lateral",
+      "CWU vs CWD indications and non-EPI DWI MRI follow-up option after CWU"
+    ]
+  },
+  "competencies": ["EN4.11"],
+  "title": {
+    "en": "Mastoid surgery landmarks: CWU versus CWD",
+    "hi": "मैस्टॉइड सर्जरी के चिह्न: CWU बनाम CWD"
+  },
+  "idea": {
+    "en": "Safe mastoid surgery moves from one fixed bony landmark to the next: MacEwen's triangle -> antrum -> horizontal semicircular canal -> short process of incus -> facial nerve -> [[enr1-facial-recess]].",
+    "hi": "सुरक्षित मैस्टॉइड सर्जरी एक निश्चित हड्डी के चिह्न से अगले तक जाती है: MacEwen's triangle -> antrum -> horizontal semicircular canal -> incus का short process -> facial nerve -> [[enr1-facial-recess]]।"
+  },
+  "see": {
+    "img": "learn/media/enr1-mastoid-surgery.webp",
+    "w": 960,
+    "h": 720,
+    "alt": {
+      "en": "Surgeon's microscope view of a finished right cortical mastoidectomy with the intact posterior bony ear canal wall and dark ear canal opening on the left, the smooth middle fossa dural plate along the top, the bluish-grey sigmoid sinus plate along the right, honeycomb mastoid tip air cells at the bottom, and deep landmarks including the ivory horizontal semicircular canal dome, the short process of the incus pointing back inside the fossa incudis, and the vertical facial nerve ridge descending inferiorly.",
+      "hi": "तैयार दाएँ कान की cortical mastoidectomy का माइक्रोस्कोप दृश्य: बाईं ओर सुरक्षित पिछली कान की नली की दीवार, ऊपर समतल middle fossa dural plate, दाईं ओर नीले-स्लेटी रंग का sigmoid sinus plate, नीचे mastoid tip की वायु कोशिकाएँ, और भीतर सफ़ेद horizontal semicircular canal का उभार, fossa incudis में incus की छोटी भुजा व नीचे जाती facial nerve ridge।"
+    },
+    "caption": {
+      "en": "Right cortical mastoidectomy (canal-wall-up): middle fossa dural plate above, sigmoid sinus behind, intact ear canal wall in front, horizontal semicircular canal dome, short process of incus and facial nerve ridge.",
+      "hi": "दाईं cortical mastoidectomy (canal-wall-up): ऊपर middle fossa dural plate, पीछे sigmoid sinus, आगे सुरक्षित कान की दीवार, horizontal semicircular canal उभार, incus की छोटी भुजा और facial nerve ridge।"
+    },
+    "credit": "Original, MAIKNOWLEDGE LLP",
+    "hotspots": [
+      {
+        "x": 0.5,
+        "y": 0.21,
+        "label": {
+          "en": "Middle fossa dural plate",
+          "hi": "Middle fossa dural plate"
+        },
+        "note": {
+          "en": "Superior limit of the mastoidectomy (tegmen mastoideum). Follow it gently to avoid dural injury or CSF leak.",
+          "hi": "Mastoidectomy की ऊपरी सीमा (tegmen mastoideum)। Dura चोट या CSF रिसाव से बचने के लिए इसे सावधानी से फॉलो करें।"
+        }
+      },
+      {
+        "x": 0.755,
+        "y": 0.48,
+        "label": {
+          "en": "Sigmoid sinus plate",
+          "hi": "Sigmoid sinus plate"
+        },
+        "note": {
+          "en": "Posterior boundary with thin bone over the venous sinus; meets the tegmen at Citelli's sinodural angle above.",
+          "hi": "पीछे की सीमा जहाँ पतली हड्डी के नीचे venous sinus होता है; ऊपर यह tegmen से Citelli's sinodural angle पर मिलता है।"
+        }
+      },
+      {
+        "x": 0.55,
+        "y": 0.49,
+        "label": {
+          "en": "Horizontal canal dome",
+          "hi": "Horizontal canal उभार"
+        },
+        "note": {
+          "en": "Smooth ivory landmark on the medial wall of the antrum. The second genu of CN VII lies just inferior and medial to it.",
+          "hi": "एंट्रम की भीतरी दीवार पर चिकना सफ़ेद चिह्न। CN VII का दूसरा मोड़ इसके ठीक नीचे और भीतर होता है।"
+        }
+      },
+      {
+        "x": 0.4,
+        "y": 0.4,
+        "label": {
+          "en": "Short process of incus",
+          "hi": "Incus की छोटी भुजा"
+        },
+        "note": {
+          "en": "Rests in the fossa incudis and points straight toward the horizontal canal and the second genu of the facial nerve.",
+          "hi": "Fossa incudis में टिकी होती है और सीधे horizontal canal व facial nerve के दूसरे मोड़ की ओर इशारा करती है।"
+        }
+      },
+      {
+        "x": 0.43,
+        "y": 0.63,
+        "label": {
+          "en": "Facial nerve ridge",
+          "hi": "Facial nerve ridge"
+        },
+        "note": {
+          "en": "Bony fallopian canal covering the descending mastoid segment of CN VII down toward the stylomastoid foramen.",
+          "hi": "Stylomastoid foramen की ओर नीचे उतरती CN VII के mastoid भाग को ढकने वाली हड्डी की नाली (fallopian canal)।"
+        }
+      }
+    ]
+  },
+  "why": {
+    "steps": [
+      {
+        "en": "Read HRCT temporal bone systematically before entering theatre: mastoid aeration, sigmoid sinus position, tegmen height/dehiscence, scutum and ossicles, horizontal semicircular canal cortex, and facial nerve course (especially tympanic segment dehiscence).",
+        "hi": "थिएटर जाने से पहले HRCT क्रम से देखें: मैस्टॉइड में हवा, sigmoid sinus, tegmen की ऊँचाई/छेद, scutum व अस्थिकाएँ, horizontal semicircular canal और फ़ेशियल नर्व का रास्ता।"
+      },
+      {
+        "en": "Begin cortical mastoidectomy (Schwartze) at MacEwen's suprameatal triangle: bounded superiorly by the supramastoid crest, anteriorly by the posterosuperior bony canal wall, and posteriorly by a tangent joining them. The mastoid antrum lies roughly 12 to 15 mm deep in adults.",
+        "hi": "Cortical mastoidectomy MacEwen's triangle पर शुरू होती है: ऊपर supramastoid crest, आगे कान की पिछली-ऊपरी हड्डी दीवार और पीछे उन्हें जोड़ती रेखा। वयस्क में mastoid antrum लगभग 12 से 15 mm गहरा होता है।"
+      },
+      {
+        "en": "Define the three outer surgical boundaries safely: the tegmen plate superiorly (middle fossa dura), the sigmoid sinus plate posteriorly, and the posterior bony canal wall anteriorly. Their upper-posterior junction is Citelli's sinodural angle.",
+        "hi": "तीन सुरक्षित सीमाएँ बनाएँ: ऊपर tegmen plate, पीछे sigmoid sinus plate और आगे पिछली कान की दीवार। ऊपर-पीछे के कोने को Citelli's sinodural angle कहते हैं।"
+      },
+      {
+        "en": "Beware Körner's septum (petrosquamous lamina): a false bony plate mimicking the medial wall of the antrum. Never stop early at Körner's septum; drill through it carefully until the white smooth dome of the horizontal semicircular canal comes into view.",
+        "hi": "Körner's septum एक नक़ली हड्डी की दीवार है जो antrum जैसी लग सकती है। वहाँ रुककर न छोड़ें; इसे सुरक्षित पार करके horizontal semicircular canal का चमकता सफ़ेद गुंबद खोजें।"
+      },
+      {
+        "en": "Deep landmarks protect CN VII: the horizontal semicircular canal points directly to the short process of the incus (in the fossa incudis), and the second genu of the facial nerve lies just inferior and medial to the horizontal canal. The digastric ridge leads to the stylomastoid foramen.",
+        "hi": "गहरे चिह्न फ़ेशियल नर्व बचाते हैं: horizontal canal सीधे incus के short process की ओर इशारा करता है, और नस का दूसरा मोड़ इसी canal के ठीक नीचे-भीतर होता है। Digastric ridge नीचे stylomastoid foramen तक ले जाती है।"
+      },
+      {
+        "en": "To enter the middle ear with the canal wall intact, drill the [[enr1-facial-recess]] (bounded superiorly by fossa incudis, medially by mastoid CN VII, laterally by chorda tympani). The sinus tympani lies medial to the facial nerve and cannot be viewed directly through the facial recess (angled endoscopes help).",
+        "hi": "पीछे की दीवार बचाते हुए मध्य कान में पहुँचने के लिए [[enr1-facial-recess]] खोलते हैं (ऊपर fossa incudis, अंदर फ़ेशियल नर्व, बाहर chorda tympani)। Sinus tympani नस के अंदर की तरफ़ होता है, वहाँ angled endoscope मदद करते हैं।"
+      },
+      {
+        "en": "Canal-wall-up (CWU / intact canal wall) preserves normal ear-canal anatomy and water tolerance, with lower healing burden, but carries higher residual/recurrent cholesteatoma risk and needs planned second-look or non-EPI DWI MRI follow-up.",
+        "hi": "Canal-wall-up (CWU) नली की सामान्य आकृति व पानी सहने की क्षमता बचाती है, पर cholesteatoma छूटने/लौटने का जोखिम ज़्यादा रहता है इसलिए second-look या non-EPI DWI MRI फॉलो-अप ज़रूरी होता है।"
+      },
+      {
+        "en": "Canal-wall-down (CWD / modified radical or radical mastoidectomy) removes the posterior canal wall to exteriorise the mastoid bowl for wide access and lower recurrence, ideal for contracted sclerotic mastoids, only-hearing ears, extensive erosion or poor follow-up, paired with an adequate meatoplasty.",
+        "hi": "Canal-wall-down (CWD) पिछली दीवार हटाकर चौड़ा रास्ता और कम वापसी जोखिम देती है। यह छोटे सख़्त मैस्टॉइड, एकमात्र सुनने वाले कान, बड़े क्षरण या अनियमित फॉलो-अप में बेहतर है; साथ में पर्याप्त meatoplasty आवश्यक है।"
+      }
+    ],
+    "analogy": {
+      "en": "Drilling a mastoid without seeing the horizontal semicircular canal first is like working in the dark without finding the main fuse box: every vital structure (facial nerve, oval window, dura) is mapped from that dome.",
+      "hi": "Horizontal semicircular canal खोजे बिना मैस्टॉइड में आगे बढ़ना अँधेरे में काम करने जैसा है: फ़ेशियल नर्व, oval window और ड्यूरा के सारे सुरक्षित कोण उसी सफ़ेद गुंबद से तय होते हैं।"
+    }
+  },
+  "spot": [
+    {
+      "en": "Never drill deep to the posterior canal wall blindly: lower the facial ridge cleanly toward the mastoid segment of CN VII in CWD so debris cannot hide in a deep sump.",
+      "hi": "CWD में फ़ेशियल रिज को सुरक्षित हद तक नीचे करें ताकि गहरे गड्ढे में गंदगी और संक्रमण जमा न रहे।"
+    },
+    {
+      "en": "An inadequate meatoplasty is the single most common avoidable cause of a chronically discharging CWD mastoid cavity.",
+      "hi": "अपर्याप्त meatoplasty लगातार बहने वाली CWD मैस्टॉइड कैविटी का सबसे आम टाला जा सकने वाला कारण है।"
+    },
+    {
+      "en": "Pre-op or intra-op suspected lateral semicircular canal fistula demands gentle matrix handling and senior otology planning (often leaving matrix over a large fistula in CWD or carefully sealing in experienced hands).",
+      "hi": "Lateral semicircular canal fistula मिलने पर बहुत कोमलता से काम करें और वरिष्ठ ऑटोलॉजिस्ट की योजना अपनाएँ।"
+    }
+  ],
+  "todo": [
+    {
+      "en": "In the temporal-bone lab, drill a cortical mastoidectomy, identify Citelli's angle, Trautmann's triangle and Körner's septum, then perform a posterior tympanotomy.",
+      "hi": "टेम्पोरल-बोन लैब में cortical mastoidectomy कर Citelli's angle, Trautmann's triangle व Körner's septum पहचानें और posterior tympanotomy करें।"
+    },
+    {
+      "en": "Write a concise CWU vs CWD comparison table listing anatomy, recurrence, cavity care, water precautions and MRI follow-up.",
+      "hi": "आकृति, वापसी जोखिम, कैविटी देखभाल, पानी से बचाव और MRI फॉलो-अप के आधार पर CWU बनाम CWD की संक्षिप्त तालिका बनाएँ।"
+    }
+  ],
+  "remember": {
+    "en": "MacEwen's triangle -> antrum -> horizontal canal -> incus -> facial nerve. CWU preserves canal (needs MRI/second-look); CWD lowers recurrence (needs low facial ridge + wide meatoplasty).",
+    "hi": "MacEwen's triangle -> antrum -> horizontal canal -> incus -> facial nerve। CWU नली बचाती है (MRI/second-look ज़रूरी); CWD वापसी घटाती है (नीची फ़ेशियल रिज + चौड़ी meatoplasty)।"
+  },
+  "check": [
+    {
+      "q": {
+        "en": "Which three structures form the boundaries of the facial recess (posterior tympanotomy)?",
+        "hi": "Facial recess (posterior tympanotomy) की तीन सीमाएँ कौन-सी संरचनाएँ बनाती हैं?"
+      },
+      "o": [
+        {
+          "en": "Tegmen, sigmoid, posterior wall",
+          "hi": "Tegmen, sigmoid और पिछली दीवार"
+        },
+        {
+          "en": "Incus, facial nerve, chorda tympani",
+          "hi": "Fossa incudis, CN VII, chorda tympani"
+        },
+        {
+          "en": "Cochlea, vestibule, carotid canal",
+          "hi": "कॉक्लिया, vestibule और carotid"
+        },
+        {
+          "en": "Promontory, round window, stapes",
+          "hi": "Promontory, round window, stapes"
+        }
+      ],
+      "a": 1,
+      "why": {
+        "en": "The facial recess is bounded superiorly by the fossa incudis, medially by the mastoid segment of CN VII and laterally by the chorda tympani. Tegmen, sigmoid sinus and posterior canal wall bound the mastoidectomy cavity itself, not the facial recess.",
+        "hi": "Facial recess ऊपर fossa incudis, अंदर CN VII और बाहर chorda tympani से घिरा होता है। Tegmen, sigmoid sinus और पिछली दीवार पूरी मैस्टॉइड कैविटी की सीमाएँ हैं।"
+      }
+    },
+    {
+      "q": {
+        "en": "During cortical mastoidectomy, what is the clinical danger of mistaking Körner's septum for the medial wall of the antrum?",
+        "hi": "Cortical mastoidectomy में Körner's septum को antrum की भीतरी दीवार समझ लेने का मुख्य जोखिम क्या है?"
+      },
+      "o": [
+        {
+          "en": "Direct carotid artery tearing",
+          "hi": "सीधे carotid धमनी का कटना"
+        },
+        {
+          "en": "Incomplete clearance and missed antrum",
+          "hi": "अधूरी सफ़ाई और antrum छूट जाना"
+        },
+        {
+          "en": "Immediate round window rupture",
+          "hi": "तुरंत round window फट जाना"
+        },
+        {
+          "en": "Loss of superior semicircular canal",
+          "hi": "Superior नलिका की क्षति"
+        }
+      ],
+      "a": 1,
+      "why": {
+        "en": "Körner's septum is a false bony partition lateral to the true antrum; stopping there leaves diseased air cells unentered and hides the horizontal semicircular canal landmark.",
+        "hi": "Körner's septum असली antrum के बाहर स्थित एक नक़ली दीवार है; वहाँ रुक जाने से रोगग्रस्त हिस्से छूट जाते हैं और horizontal canal नहीं दिखता।"
+      }
+    },
+    {
+      "q": {
+        "en": "Which factor most strongly favours a canal-wall-down (CWD) procedure over a canal-wall-up (CWU) procedure for extensive cholesteatoma?",
+        "hi": "विस्तृत cholesteatoma में CWU के बजाय canal-wall-down (CWD) सर्जरी किस स्थिति में सबसे अधिक उचित है?"
+      },
+      "o": [
+        {
+          "en": "Large well-aerated mastoid cavity",
+          "hi": "बड़ा हवा से भरा मैस्टॉइड"
+        },
+        {
+          "en": "Unlikely patient follow-up access",
+          "hi": "फॉलो-अप आने की कम संभावना"
+        },
+        {
+          "en": "Swimmer wanting dry ear canal",
+          "hi": "तैराक जिसे सामान्य नली चाहिए"
+        },
+        {
+          "en": "Tiny limited attic pocket only",
+          "hi": "केवल छोटी सीमित attic जेब"
+        }
+      ],
+      "a": 1,
+      "why": {
+        "en": "CWU carries higher recurrence and requires reliable long-term surveillance (non-EPI DWI MRI or second-look surgery). Poor follow-up, sclerotic mastoids, only-hearing ears and extensive disease strongly favour single-stage CWD.",
+        "hi": "CWU में वापसी का जोखिम ज़्यादा होता है इसलिए नियमित फॉलो-अप (MRI या second-look) ज़रूरी है। अनियमित फॉलो-अप या बड़े रोग में CWD अधिक सुरक्षित है।"
+      }
+    }
+  ],
+  "test": {
+    "mcqTopic": "om-complications"
+  },
+  "glossary": [
+    "enr1-facial-recess"
+  ],
+  "sources": [
+    "Watkinson JC, Clarke RW. Scott-Brown's Otorhinolaryngology and Head and Neck Surgery, 8th edition (surgical anatomy of the temporal bone and mastoid surgery).",
+    "Flint PW, et al. Cummings Otolaryngology: Head and Neck Surgery, 7th edition (mastoidectomy: intact canal wall versus canal wall down).",
+    "Dhingra PL, Dhingra S. Diseases of Ear, Nose and Throat & Head and Neck Surgery, 8th edition (operations of the mastoid)."
+  ]
+}

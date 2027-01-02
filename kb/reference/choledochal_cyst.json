@@ -1,6 +1,7 @@
 {
   "id": "choledochal_cyst",
   "name": "Choledochal cyst",
+  "hyTerms": ["cystic dilatation of the biliary tree","long common channel","reflux of pancreatic enzymes","Todani classification","type I (fusiform extrahepatic dilatation)","classic triad","obstructive jaundice","hepaticojejunostomy","Roux-en-Y hepaticojejunostomy","complete excision of the cyst","anomalous pancreaticobiliary junction","biliary peritonitis","Cyst rupture","malignant transformation","cholangiocarcinoma","biliary atresia","Caroli disease","Pancreatic pseudocyst","MRCP","Intraoperative cholangiography","Serum amylase/lipase","anastomotic stricture","recurrent cholangitis","biliary malignancy","type III choledochocele","endoscopic sphincterotomy","broad-spectrum antibiotics","East Asian populations","Ascending cholangitis","lifelong surveillance"],
   "aliases": [
     "bile duct cyst",
     "congenital biliary dilatation",
@@ -104,6 +105,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of choledochal cyst."
+    },
+    {
+      "id": "choledochal_cyst-choledochal-cyst-total-management-todani-classification-jsg-pbm-aasld-sages",
+      "title": "Choledochal Cyst Total Management (Todani Classification / JSG-PBM / AASLD / SAGES)",
+      "page": "/kb/pathways/choledochal-cyst-total-management-todani-classification-jsg-pbm-aasld-sages.html"
     }
   ],
   "tables": [
@@ -425,6 +431,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "choledochal-cyst-fig1",
+      "type": "image",
+      "title": "Choledochal Cyst MRCP and Surgery",
+      "src": "v1/kb/media/choledochal-cyst-fig1.webp",
+      "alt": "Black and white MRCP with labeled dilated bile duct beside diagrams of cyst anatomy, complications, and hepaticojejunostomy reconstruction.",
+      "caption": "MRCP showing fusiform bile duct dilatation with illustrations of triad and Roux-en-Y repair. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

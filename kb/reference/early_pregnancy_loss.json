@@ -1,0 +1,252 @@
+{
+  "id": "early_pregnancy_loss",
+  "name": "Early pregnancy loss (miscarriage)",
+  "hyTerms": [
+    "Ultrasound",
+    "Serial hCG 48 hours apart",
+    "Blood group and Rh",
+    "Haemoglobin",
+    "Speculum examination",
+    "Ectopic pregnancy",
+    "Molar pregnancy",
+    "Implantation bleeding",
+    "Cervical or vaginal cause",
+    "Pregnancy of unknown location",
+    "Threatened miscarriage",
+    "Waiting",
+    "Medicines",
+    "Vacuum aspiration"
+  ],
+  "aliases": [
+    "miscarriage",
+    "spontaneous abortion",
+    "threatened miscarriage",
+    "incomplete miscarriage",
+    "missed miscarriage"
+  ],
+  "class": "non_infective",
+  "system": "Obstetrics",
+  "specialty": "Obstetrics & Gynaecology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Hendriks E et al. First trimester bleeding: evaluation and management. American Family Physician, 2019",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Loss of a pregnancy inside the womb in the first 13 weeks",
+      "About 1 in 4 pregnant women bleed in the first 12 weeks, and many go on to have a healthy baby",
+      "Always exclude ectopic pregnancy in pain or bleeding in early pregnancy",
+      "Loss is certain when the embryo is 7 mm or longer with no heartbeat, or the sac is 25 mm or larger with no embryo",
+      "Waiting, tablets and suction are all safe choices, so the woman's wishes decide"
+    ],
+    "pathophysiology": "The pregnancy stops developing and the womb then expels it. Threatened miscarriage means bleeding with a live embryo and a closed cervix. Incomplete means some tissue remains. In a missed miscarriage the embryo has died but has not been passed.",
+    "additionalDifferentials": [
+      "Ectopic pregnancy: Pain, no pregnancy seen in the womb",
+      "Molar pregnancy",
+      "Implantation bleeding",
+      "Cervical or vaginal cause",
+      "Pregnancy of unknown location: Needs follow-up until settled"
+    ],
+    "additionalInvestigations": [
+      "Ultrasound: Key test; repeat in 7 to 10 days if not certain",
+      "Serial hCG 48 hours apart: When no pregnancy is seen; a slow rise suggests loss or ectopic",
+      "Blood group and Rh: Need for anti-D",
+      "Haemoglobin: Baseline in all with bleeding",
+      "Speculum examination: Cervix, tissue and other causes of bleeding"
+    ],
+    "redFlags": [
+      "Fainting, low blood pressure or shoulder pain: possible ruptured ectopic",
+      "Soaking more than two pads an hour for two hours",
+      "Fever or severe abdominal pain"
+    ],
+    "prognosis": "After a live embryo is seen in threatened miscarriage, the risk of loss is about 11 percent. Future fertility is the same whichever treatment is chosen, and trying again soon is safe.",
+    "pitfalls": [
+      "Diagnosing loss too early on a single borderline scan",
+      "Advising bed rest, which does not help",
+      "Letting her believe she caused it"
+    ],
+    "management": [
+      "Threatened miscarriage: Watchful waiting and repeat scan; bed rest and progestogens are not proven to help",
+      "Waiting: Over 90 percent of incomplete miscarriages finish within 4 weeks; fewer in missed miscarriage",
+      "Medicines: Mifepristone followed by misoprostol works best",
+      "Vacuum aspiration: Preferred to sharp curettage; can be done in clinic",
+      "Anti-D: For Rh-negative women when indicated",
+      "Emotional support and contraception or pregnancy advice: According to her wishes"
+    ],
+    "references": [
+      "Hendriks E et al. First trimester bleeding: evaluation and management. American Family Physician, 2019. https://www.aafp.org/afp/2019/0201/p166"
+    ],
+    "crossLinks": [
+      "ectopic_pregnancy",
+      "recurrent_pregnancy_loss",
+      "hydatidiform_mole"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Hendriks E et al. First trimester bleeding: evaluation and management. American Family Physician, 2019",
+      "kind": "web",
+      "url": "https://www.aafp.org/afp/2019/0201/p166"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "early_pregnancy_loss-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Ultrasound",
+          "cells": [
+            {
+              "text": "Key test; repeat in 7 to 10 days if not certain"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Serial hCG 48 hours apart",
+          "cells": [
+            {
+              "text": "When no pregnancy is seen; a slow rise suggests loss or ectopic"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood group and Rh",
+          "cells": [
+            {
+              "text": "Need for anti-D"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Haemoglobin",
+          "cells": [
+            {
+              "text": "Baseline in all with bleeding"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Speculum examination",
+          "cells": [
+            {
+              "text": "Cervix, tissue and other causes of bleeding"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "early_pregnancy_loss-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Ectopic pregnancy",
+          "cells": [
+            {
+              "text": "Pain, no pregnancy seen in the womb"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Pregnancy of unknown location",
+          "cells": [
+            {
+              "text": "Needs follow-up until settled"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "early_pregnancy_loss-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Threatened miscarriage",
+          "cells": [
+            {
+              "text": "Watchful waiting and repeat scan; bed rest and progestogens are not proven to help"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Waiting",
+          "cells": [
+            {
+              "text": "Over 90 percent of incomplete miscarriages finish within 4 weeks; fewer in missed miscarriage"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Medicines",
+          "cells": [
+            {
+              "text": "Mifepristone followed by misoprostol works best"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Vacuum aspiration",
+          "cells": [
+            {
+              "text": "Preferred to sharp curettage; can be done in clinic"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Anti-D",
+          "cells": [
+            {
+              "text": "For Rh-negative women when indicated"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Emotional support and contraception or pregnancy advice",
+          "cells": [
+            {
+              "text": "According to her wishes"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

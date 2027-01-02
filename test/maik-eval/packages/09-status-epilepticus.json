@@ -1,0 +1,365 @@
+{
+ "package": {
+  "schema": "steward-rag-1",
+  "hospitalId": "GIMSR",
+  "patientCase": {},
+  "reasoning": {
+   "gate": null,
+   "dominantSystem": null,
+   "differential": []
+  },
+  "grounding": [
+   {
+    "diseaseId": "STATUS_EPILEPTICUS",
+    "name": "Status epilepticus",
+    "class": "non_infective",
+    "knowledge": [
+     {
+      "section": "harrison.pearl",
+      "text": "Defined operationally as a single seizure lasting beyond the time most seizures of that type would normally stop (roughly 5 minutes for convulsive seizures) or recurrent seizures without recovery of consciousness in between.",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Treat convulsive status epilepticus as a time-critical emergency: earlier treatment initiation strongly predicts easier termination and better outcome.",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Airway, breathing, circulation, glucose, and thiamine should be addressed simultaneously with, not after, anticonvulsant therapy.",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Always check a bedside glucose early; hypoglycemia is a rapidly reversible cause that mimics or precipitates status epilepticus.",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Non-convulsive status epilepticus should be suspected in any patient with unexplained persistent altered consciousness, especially after a convulsive seizure has been treated but the patient fails to wake up.",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Continuous EEG monitoring is essential once convulsions have stopped to confirm electrographic seizure resolution, particularly in patients who remain unresponsive.",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Refractory status epilepticus (persisting despite adequate first- and second-line therapy) generally requires escalation to continuous anesthetic infusions with EEG guidance in an ICU setting.",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Identifying and treating the underlying etiology is as important as stopping the seizure itself, since ongoing precipitants (e.g., infection, toxin, structural lesion) will otherwise perpetuate the episode.",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Bedside capillary glucose: rapid identification of reversible hypoglycemic cause",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Serum electrolytes, calcium, magnesium, renal and liver function: screen for metabolic precipitants",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Anticonvulsant drug levels (if patient on prior therapy): detect subtherapeutic levels or nonadherence",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Toxicology screen: identify intoxication or withdrawal etiology",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Continuous EEG monitoring: detect non-convulsive status epilepticus and confirm electrographic seizure termination",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Neuroimaging (CT or MRI brain): identify structural lesion, hemorrhage, or stroke, generally once initially stabilized",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Lumbar puncture (after imaging if indicated): evaluate for CNS infection or inflammation when fever or clinical suspicion present",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": null
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Arterial blood gas and core temperature: assess for acidosis and hyperthermia from prolonged seizure activity",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": null
+      }
+     },
+     {
+      "section": "management",
+      "text": "Secure airway, breathing and circulation, give supplemental oxygen, and treat reversible precipitants immediately with glucose-guided intravenous dextrose plus thiamine and correction of electrolyte disturbance",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": null
+      }
+     },
+     {
+      "section": "management",
+      "text": "Abort seizures with a benzodiazepine as first-line therapy, using intravenous lorazepam or intramuscular or buccal midazolam when there is no venous access",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": null
+      }
+     },
+     {
+      "section": "management",
+      "text": "If seizures persist, load an intravenous second-line antiseizure agent such as levetiracetam, sodium valproate or fosphenytoin/phenytoin; these worked equally well in the ESETT trial (seizures stopped in about 45% to 47% with each), so choose by comorbidity and availability",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": null
+      }
+     },
+     {
+      "section": "management",
+      "text": "For refractory status, intubate and induce anaesthesia with a continuous infusion of midazolam, propofol or thiopental titrated to seizure suppression",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": null
+      }
+     },
+     {
+      "section": "management",
+      "text": "Establish continuous EEG monitoring to confirm electrographic seizure termination and detect non-convulsive status in patients who fail to wake",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": null
+      }
+     },
+     {
+      "section": "management",
+      "text": "Investigate and treat the underlying cause with neuroimaging, drug levels, toxicology and evaluation for CNS infection while managing systemic complications such as hyperthermia and acidosis",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": null
+      }
+     },
+     {
+      "section": "management",
+      "text": "Manage in an intensive care setting and refer to neurology for the ongoing antiseizure regimen",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e",
+       "page": null
+      }
+     },
+     {
+      "section": "management",
+      "text": "Management / how to treat Status epilepticus: ABC; give oxygen, secure IV access, check glucose (treat hypoglycaemia) and give thiamine if malnourished/alcohol. First-line: IV benzodiazepine, lorazepam (or IM midazolam if no IV), repeat once if seizures continue. Second-line if ongoing: IV antiseizure load; levetiracetam, sodium valproate, or (fos)phenytoin. Refractory status: intubate and start an anaesthetic infusion (midazolam or propofol) with continuous EEG. Identify and treat the cause (hypoglycaemia, infection/meningitis, electrolytes, eclampsia, toxins, AED non-adherence).",
+      "source": {
+       "ref": "StewardMD management protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management.investigation",
+      "text": "Investigations & monitoring: Glucose, electrolytes, calcium, magnesium; AED levels, toxicology screen; EEG (esp. for non-convulsive); CT/MRI ± LP as indicated",
+      "source": {
+       "ref": "StewardMD management protocol",
+       "page": null
+      }
+     }
+    ],
+    "provenance": [
+     "Harrison's Principles of Internal Medicine, 22e",
+     "StewardMD management protocol"
+    ],
+    "drugRefs": [],
+    "aliases": "epilepticus convulsive fitting"
+   }
+  ],
+  "retrieved": [
+   {
+    "chunkId": "STATUS_EPILEPTICUS#management#8",
+    "diseaseId": "STATUS_EPILEPTICUS",
+    "section": "management",
+    "text": "Management / how to treat Status epilepticus: ABC; give oxygen, secure IV access, check glucose (treat hypoglycaemia) and give thiamine if malnourished/alcohol. First-line: IV benzodiazepine, lorazepam (or IM midazolam if no IV), repeat once if seizures continue. Second-line if ongoing: IV antiseizure load; levetiracetam, sodium valproate, or (fos)phenytoin. Refractory status: intubate and start an anaesthetic infusion (midazolam or propofol) with continuous EEG. Identify and treat the cause (hypoglycaemia, infection/meningitis, electrolytes, eclampsia, toxins, AED non-adherence).",
+    "source": {
+     "ref": "StewardMD management protocol",
+     "page": null
+    },
+    "score": 28.514
+   },
+   {
+    "chunkId": "STATUS_EPILEPTICUS#harrison.pearl#7",
+    "diseaseId": "STATUS_EPILEPTICUS",
+    "section": "harrison.pearl",
+    "text": "Refractory status epilepticus (persisting despite adequate first- and second-line therapy) generally requires escalation to continuous anesthetic infusions with EEG guidance in an ICU setting.",
+    "source": {
+     "ref": "Harrison's Principles of Internal Medicine, 22e",
+     "page": null
+    },
+    "score": 26.467
+   },
+   {
+    "chunkId": "STATUS_EPILEPTICUS#harrison.redFlag#6",
+    "diseaseId": "STATUS_EPILEPTICUS",
+    "section": "harrison.redFlag",
+    "text": "Failure to respond to first- and second-line agents, indicating refractory status epilepticus requiring ICU-level anesthetic therapy",
+    "source": {
+     "ref": "Harrison's Principles of Internal Medicine, 22e",
+     "page": null
+    },
+    "score": 26.467
+   },
+   {
+    "chunkId": "STATUS_EPILEPTICUS#harrison.pearl#1",
+    "diseaseId": "STATUS_EPILEPTICUS",
+    "section": "harrison.pearl",
+    "text": "Defined operationally as a single seizure lasting beyond the time most seizures of that type would normally stop (roughly 5 minutes for convulsive seizures) or recurrent seizures without recovery of consciousness in between.",
+    "source": {
+     "ref": "Harrison's Principles of Internal Medicine, 22e",
+     "page": null
+    },
+    "score": 23.122
+   },
+   {
+    "chunkId": "STATUS_EPILEPTICUS#harrison.investigation#5",
+    "diseaseId": "STATUS_EPILEPTICUS",
+    "section": "harrison.investigation",
+    "text": "Continuous EEG monitoring: detect non-convulsive status epilepticus and confirm electrographic seizure termination",
+    "source": {
+     "ref": "Harrison's Principles of Internal Medicine, 22e",
+     "page": null
+    },
+    "score": 22.256
+   },
+   {
+    "chunkId": "STATUS_EPILEPTICUS#harrison.pathophysiology#1",
+    "diseaseId": "STATUS_EPILEPTICUS",
+    "section": "harrison.pathophysiology",
+    "text": "Status epilepticus arises from a failure of the mechanisms that normally terminate seizure activity, leading to sustained abnormal neuronal hypersynchronization. This results from a relative excess of excitatory (glutamatergic) neurotransmission and depletion or dysfunction of inhibitory (GABAergic) signaling, with progressive receptor trafficking changes that make prolonged seizures increasingly resistant to GABA-acting drugs over time. Prolonged seizure activity can itself cause excitotoxic neuronal injury independent of the underlying cause, and is accompanied by systemic derangements including hyperthermia, acidosis, hypoxia, and autonomic instability that compound neuronal damage.",
+    "source": {
+     "ref": "Harrison's Principles of Internal Medicine, 22e",
+     "page": null
+    },
+    "score": 22.256
+   },
+   {
+    "chunkId": "STATUS_EPILEPTICUS#harrison.pearl#2",
+    "diseaseId": "STATUS_EPILEPTICUS",
+    "section": "harrison.pearl",
+    "text": "Treat convulsive status epilepticus as a time-critical emergency: earlier treatment initiation strongly predicts easier termination and better outcome.",
+    "source": {
+     "ref": "Harrison's Principles of Internal Medicine, 22e",
+     "page": null
+    },
+    "score": 22.256
+   },
+   {
+    "chunkId": "STATUS_EPILEPTICUS#harrison.pearl#4",
+    "diseaseId": "STATUS_EPILEPTICUS",
+    "section": "harrison.pearl",
+    "text": "Always check a bedside glucose early; hypoglycemia is a rapidly reversible cause that mimics or precipitates status epilepticus.",
+    "source": {
+     "ref": "Harrison's Principles of Internal Medicine, 22e",
+     "page": null
+    },
+    "score": 22.256
+   }
+  ],
+  "treatment": null,
+  "refs": {
+   "drug": [],
+   "calculators": [],
+   "icuProtocols": [],
+   "stewardship": []
+  },
+  "topicMatch": {
+   "matched": true,
+   "topic": "status epilepticus minutes",
+   "grounded": "Status epilepticus"
+  },
+  "question": "status epilepticus first 30 minutes",
+  "protocol": {
+   "id": "status-epilepticus",
+   "title": "Convulsive status epilepticus",
+   "summary": "Seizure of 5 minutes or more: benzodiazepine within 5 to 20 minutes (IV lorazepam, IM or buccal midazolam), repeat once, then one second-line IV drug by 20 to 40 minutes (levetiracetam 60 mg/kg, fosphenytoin 20 mg PE/kg or valproate 40 mg/kg), then anaesthetic infusion with EEG for refractory status.",
+   "lines": [
+    "Lorazepam: 0.1 mg/kg IV (max 4 mg per dose), may repeat once after 5 to 10 minutes. First line in hospital. Store refrigerated.",
+    "Midazolam (first line, no IV access): IM 10 mg if over 40 kg, 5 mg if 13 to 40 kg, single dose; buccal 10 mg in adults (children by age band). Level A equivalent to IV lorazepam (IM route).",
+    "Diazepam: IV 0.15 to 0.2 mg/kg (max 10 mg per dose), may repeat once; rectal 0.2 to 0.5 mg/kg (max 20 mg). Widely available alternative.",
+    "Levetiracetam: 60 mg/kg IV over 10 minutes (max 4500 mg), single dose. Second line. Adjust maintenance dose in renal impairment.",
+    "Fosphenytoin or phenytoin: Fosphenytoin 20 mg PE/kg IV (max 1500 mg PE) at up to 150 mg PE/min; phenytoin 20 mg/kg IV at no more than 50 mg/min (children 1 mg/kg/min). Cardiac monitoring: hypotension, arrhythmia. Phenytoin extravasation injury.",
+    "Sodium valproate: 40 mg/kg IV over 10 minutes (max 3000 mg), single dose. Avoid in liver or mitochondrial disease, under 2 years, pregnancy and women of childbearing potential.",
+    "Phenobarbital: 15 mg/kg IV single dose. If other second-line drugs are unavailable, or third line. Respiratory depression.",
+    "Midazolam infusion: 0.2 mg/kg IV bolus, then 0.05 to 2 mg/kg/h. Refractory status, intubated, EEG monitoring.",
+    "Propofol: 1 to 2 mg/kg IV bolus, then 20 to 200 mcg/kg/min. Refractory status. Propofol infusion syndrome risk with prolonged high doses.",
+    "Thiopental: 2 to 7 mg/kg IV bolus, then 0.5 to 5 mg/kg/h. Refractory status. Hypotension; long context-sensitive half-life.",
+    "Convulsive status epilepticus: seizure lasting 5 minutes or more, or recurrent seizures without recovery between them. Long-term neuronal injury becomes likely after about 30 minutes (ILAE).",
+    "Check capillary glucose. If below 60 mg/dL (3.3 mmol/L): adults thiamine 100 mg IV then 50 mL of 50% dextrose IV; children 2 years or older 2 mL/kg of 25% dextrose IV; under 2 years 4 mL/kg of 12.5% dextrose IV.",
+    "Give one of: IV lorazepam 0.1 mg/kg (max 4 mg per dose); IM midazolam 10 mg if over 40 kg or 5 mg if 13 to 40 kg; IV diazepam 0.15 to 0.2 mg/kg (max 10 mg per dose).",
+    "No IV access: buccal midazolam (10 mg in adults; age-based dose in children, see Children) or intranasal midazolam, or rectal diazepam 0.2 to 0.5 mg/kg (max 20 mg).",
+    "Levetiracetam 60 mg/kg IV over 10 minutes (max 4500 mg): few interactions and adverse effects; NICE considers it likely to be the preferred option.",
+    "Fosphenytoin 20 mg PE/kg IV (max 1500 mg PE) at up to 150 mg PE/min, or phenytoin 20 mg/kg IV no faster than 50 mg/min (1 mg/kg/min in children), with ECG and BP monitoring. Avoid in toxin-induced seizures.",
+    "Valproate 40 mg/kg IV over 10 minutes (max 3000 mg). Avoid in liver disease, suspected mitochondrial (POLG) or urea cycle disorders, and in pregnancy or women and girls who could become pregnant unless there is no alternative.",
+    "If none is available: phenobarbital 15 mg/kg IV single dose; be ready to support breathing and BP.",
+    "Midazolam 0.2 mg/kg IV bolus, then 0.05 to 2 mg/kg/h infusion.",
+    "Propofol 1 to 2 mg/kg IV bolus, then 20 to 200 mcg/kg/min. Watch for propofol infusion syndrome with high doses for more than 48 hours; avoid prolonged use in young children.",
+    "Thiopental 2 to 7 mg/kg IV bolus, then 0.5 to 5 mg/kg/h (hypotension and prolonged sedation common).",
+    "CT brain once stable. If fever or meningism: LP after imaging when indicated, and do not delay empirical ceftriaxone 2 g IV every 12 hours plus aciclovir 10 mg/kg IV every 8 hours (adult doses).",
+    "Isoniazid toxicity (TB treatment, overdose): pyridoxine 1 g IV per gram of isoniazid ingested; if the amount is unknown, 5 g IV (children 70 mg/kg, max 5 g).",
+    "Use the same weight-based doses and timeline. Buccal midazolam: 3 to 11 months 2.5 mg; 1 to 4 years 5 mg; 5 to 9 years 7.5 mg; 10 years and over 10 mg.",
+    "Infants with refractory seizures and no clear cause: consider pyridoxine 100 mg IV for pyridoxine-dependent epilepsy."
+   ]
+  }
+ },
+ "depth": "concise",
+ "tier": 1,
+ "cite2": 1
+}

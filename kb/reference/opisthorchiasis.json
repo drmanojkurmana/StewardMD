@@ -1,6 +1,7 @@
 {
   "id": "opisthorchiasis",
   "name": "Opisthorchiasis (Opisthorchis liver fluke)",
+  "hyTerms": ["Opisthorchis species","liver flukes","freshwater snails","cyprinid fish","metacercariae","intrahepatic bile ducts","gallbladder","periductal fibrosis","cholestasis","cholangiocarcinoma","raw or undercooked freshwater fish","fermented or pickled fish","right upper quadrant discomfort","hepatomegaly","operculated eggs","Peripheral eosinophilia","intrahepatic ductal dilatation","Praziquantel","treatment of choice","ascending cholangitis","Biliary obstruction","Clonorchiasis","Clonorchis sinensis","Fascioliasis","MRCP","albendazole","Recurrent pyogenic (oriental) cholangitis","Stool microscopy"],
   "aliases": [
     "Opisthorchis viverrini infection",
     "Opisthorchis felineus infection",
@@ -108,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of opisthorchiasis (opisthorchis liver fluke)."
+    },
+    {
+      "id": "opisthorchiasis-opisthorchiasis-o-viverrini-o-felineus-total-management-who-cdc-thai-cpg",
+      "title": "Opisthorchiasis (O. viverrini / O. felineus) Total Management (WHO / CDC / Thai CPG)",
+      "page": "/kb/pathways/opisthorchiasis-o-viverrini-o-felineus-total-management-who-cdc-thai-cpg.html"
     }
   ],
   "tables": [
@@ -155,11 +161,6 @@
       "id": "c1",
       "label": "Manson's Tropical Diseases / Mandell",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 219-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -721,6 +722,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "opisthorchiasis-fig1",
+      "type": "image",
+      "title": "Opisthorchiasis pathology and morphology",
+      "src": "v1/kb/media/opisthorchiasis-fig1.webp",
+      "alt": "Diagram showing biliary tree infected with Opisthorchis liver flukes, periductal fibrosis, cholangiocarcinoma, and insets of the adult fluke and operculated egg.",
+      "caption": "Medical illustration demonstrating biliary flukes causing periductal fibrosis and cholangiocarcinoma risk. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

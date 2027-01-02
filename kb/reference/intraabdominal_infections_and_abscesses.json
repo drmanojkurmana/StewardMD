@@ -1,6 +1,7 @@
 {
   "id": "intraabdominal_infections_and_abscesses",
   "name": "Intraabdominal Infections and Abscesses",
+  "hyTerms": ["bacterial peritonitis","250 polymorphonuclear leukocytes/uL","Bacteroides fragilis","polysaccharide A","TNF-alpha","CD4+ T lymphocytes","Hypervirulent K. pneumoniae","Klebsiella pneumoniae","pylephlebitis","Free air under the diaphragm","blood-culture bottle","third-generation cephalosporin","intravenous albumin","bacterial translocation","Enterobacteriaceae","E. coli","ESBL-producing Enterobacteriaceae","gram-negative bacillary sepsis","endotoxin","fever of unknown origin","bacterial endocarditis","S. aureus","obstructing nephrolithiasis","perinephric or renal abscess","Contrast-enhanced abdominal CT","alkaline phosphatase","Amebic serology","infected pancreatic necrosis","source control","Secondary peritonitis","ascitic fluid","diagnostic paracentesis","Child-Turcotte-Pugh score","diverticular abscesses","acute kidney injury","cirrhotic ascites","Paneth cell defensins","zwitterionic capsular polysaccharide","portal-hypertensive enteropathy","percutaneously under image guidance"],
   "system": "Gastrointestinal/Abdominal",
   "class": "infective",
   "chapter": 137,
@@ -136,6 +137,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of intraabdominal infections and abscesses."
+    },
+    {
+      "id": "intraabdominal_infections_and_abscesses-intra-abdominal-infection-abscess-total-management-wses-2024-sis-idsa-stop-it",
+      "title": "Intra-abdominal Infection & Abscess Total Management (WSES 2024 / SIS / IDSA / STOP-IT)",
+      "page": "/kb/pathways/intra-abdominal-infection-abscess-total-management-wses-2024-sis-idsa-stop-it.html"
     }
   ],
   "tables": [
@@ -189,11 +195,6 @@
       "label": "Merck Manual Professional, Intra-abdominal Abscesses",
       "kind": "web",
       "url": "https://www.merckmanuals.com/professional/gastrointestinal-disorders/acute-abdomen-and-surgical-gastroenterology/intra-abdominal-abscesses"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 209-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -669,6 +670,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "intraabdominal-infections-and-abscesses-fig1",
+      "type": "image",
+      "title": "Intra-Abdominal Abscess Anatomical Compartments",
+      "src": "v1/kb/media/intraabdominal-infections-and-abscesses-fig1.webp",
+      "alt": "Anatomical cross sections of the abdomen and pelvis showing common locations of intra-abdominal abscesses: subphrenic, subhepatic space, paracolic gutter, and rectouterine pelvic cavity.",
+      "caption": "Diagram of subphrenic, subhepatic, paracolic, and pelvic spaces harboring intra-abdominal abscesses. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

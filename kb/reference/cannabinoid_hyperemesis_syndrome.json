@@ -1,6 +1,7 @@
 {
   "id": "cannabinoid_hyperemesis_syndrome",
   "name": "Cannabinoid hyperemesis syndrome",
+  "hyTerms": ["chronic cannabis use","endocannabinoid system","hypothalamic thermoregulatory centres","hot showers or baths","severe nausea and vomiting","cyclic vomiting syndrome","cessation of cannabis","topical capsaicin","dopamine antagonist","benzodiazepine","hot-water bathing behaviour","cannabis cessation","intravenous fluids","electrolyte disturbance","Severe dehydration","bowel obstruction","Haematemesis","Gastroparesis","Raised intracranial pressure","cessation support","emetic reflex","gastrointestinal motility"],
   "aliases": [
     "CHS"
   ],
@@ -50,7 +51,8 @@
     ],
     "references": [
       "Sleisenger and Fordtran's Gastrointestinal and Liver Disease",
-      "Toxicology references (standard reference)"
+      "Toxicology references (standard reference)",
+      "Ruberto AJ, Sivilotti MLA, Forrester S, et al. Intravenous Haloperidol Versus Ondansetron for Cannabis Hyperemesis Syndrome (HaVOC): A Randomized, Controlled Trial. Ann Emerg Med 2021. PMID 33160719"
     ],
     "crossLinks": [],
     "management": [
@@ -58,6 +60,7 @@
       "Rehydrate with intravenous fluids and correct electrolyte disturbance during acute episodes",
       "Apply topical capsaicin cream to the abdomen for symptom relief in acute attacks",
       "Use adjunctive antiemetic or sedative agents such as a dopamine antagonist or a benzodiazepine, as conventional antiemetics are often ineffective",
+      "In the HaVOC randomised trial, IV haloperidol 0.05 mg/kg relieved nausea and abdominal pain better than ondansetron 8 mg at 2 hours, with less rescue medication and earlier discharge; all the dystonia and akathisia occurred at the 0.1 mg/kg dose, so the lower dose is favoured",
       "Support the temporary relief patients obtain from hot showers while cautioning against scald injury",
       "Refer for cessation support and addiction services to prevent recurrence",
       "Avoid repeated broad investigations once the pattern is recognised, testing only to exclude obstruction or metabolic causes"
@@ -101,6 +104,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of cannabinoid hyperemesis syndrome."
+    },
+    {
+      "id": "cannabinoid_hyperemesis_syndrome-cannabinoid-hyperemesis-syndrome-total-management-aga-2024-cpu-acep",
+      "title": "Cannabinoid Hyperemesis Syndrome Total Management (AGA 2024 CPU / ACEP)",
+      "page": "/kb/pathways/cannabinoid-hyperemesis-syndrome-total-management-aga-2024-cpu-acep.html"
     }
   ],
   "tables": [
@@ -156,13 +164,55 @@
       "kind": "diagnostic",
       "title": "Diagnostic elements in cannabinoid hyperemesis syndrome",
       "rowHeader": "Criterion",
-      "columns": ["What it shows"],
+      "columns": [
+        "What it shows"
+      ],
       "rows": [
-        {"parameter": "History of chronic cannabis use", "cells": [{"text": "Regular long-term use"}], "cite": "c1"},
-        {"parameter": "Hot-water bathing behaviour", "cells": [{"text": "Temporary relief from hot showers or baths"}], "cite": "c1"},
-        {"parameter": "Targeted tests for obstruction and metabolic causes", "cells": [{"text": "Rather than repeated broad workup"}], "cite": "c1"},
-        {"parameter": "Hydration and electrolytes during acute episodes", "cells": [{"text": "Severity of dehydration"}], "cite": "c1"},
-        {"parameter": "Response to cannabis cessation", "cells": [{"text": "Resolution confirms the diagnosis"}], "cite": "c1"}
+        {
+          "parameter": "History of chronic cannabis use",
+          "cells": [
+            {
+              "text": "Regular long-term use"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hot-water bathing behaviour",
+          "cells": [
+            {
+              "text": "Temporary relief from hot showers or baths"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Targeted tests for obstruction and metabolic causes",
+          "cells": [
+            {
+              "text": "Rather than repeated broad workup"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hydration and electrolytes during acute episodes",
+          "cells": [
+            {
+              "text": "Severity of dehydration"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Response to cannabis cessation",
+          "cells": [
+            {
+              "text": "Resolution confirms the diagnosis"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     },
     {
@@ -170,15 +220,95 @@
       "kind": "treatment",
       "title": "Management options in cannabinoid hyperemesis syndrome",
       "rowHeader": "Option",
-      "columns": ["Step", "Notes"],
+      "columns": [
+        "Step",
+        "Notes"
+      ],
       "rows": [
-        {"parameter": "Cannabis cessation", "cells": [{"text": "Sustained abstinence; diagnostic and therapeutic"}, {"text": "Definitive"}], "cite": "c1"},
-        {"parameter": "Rehydration", "cells": [{"text": "Intravenous fluids and electrolyte correction during acute episodes"}, {"text": "Acute"}], "cite": "c1"},
-        {"parameter": "Topical capsaicin", "cells": [{"text": "Applied to the abdomen for symptom relief in acute attacks"}, {"text": "Adjunct"}], "cite": "c1"},
-        {"parameter": "Adjunctive antiemetic or sedative agents", "cells": [{"text": "Such as a dopamine antagonist or a benzodiazepine, as conventional antiemetics are often ineffective"}, {"text": "Acute"}], "cite": "c1"},
-        {"parameter": "Hot-water relief", "cells": [{"text": "Patients obtain temporary relief; counsel against scald injury"}, {"text": "Safety"}], "cite": "c1"},
-        {"parameter": "Cessation support", "cells": [{"text": "Refer for cessation and addiction services to prevent recurrence"}, {"text": "Ongoing"}], "cite": "c1"},
-        {"parameter": "Investigation stewardship", "cells": [{"text": "Avoid repeated broad investigations; test only to exclude obstruction or metabolic causes"}, {"text": "Once pattern recognised"}], "cite": "c1"}
+        {
+          "parameter": "Cannabis cessation",
+          "cells": [
+            {
+              "text": "Sustained abstinence; diagnostic and therapeutic"
+            },
+            {
+              "text": "Definitive"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Rehydration",
+          "cells": [
+            {
+              "text": "Intravenous fluids and electrolyte correction during acute episodes"
+            },
+            {
+              "text": "Acute"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Topical capsaicin",
+          "cells": [
+            {
+              "text": "Applied to the abdomen for symptom relief in acute attacks"
+            },
+            {
+              "text": "Adjunct"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Adjunctive antiemetic or sedative agents",
+          "cells": [
+            {
+              "text": "Haloperidol 0.05 mg/kg IV beat ondansetron in the HaVOC trial; a benzodiazepine is an alternative, as conventional antiemetics are often ineffective"
+            },
+            {
+              "text": "Acute"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hot-water relief",
+          "cells": [
+            {
+              "text": "Patients obtain temporary relief; counsel against scald injury"
+            },
+            {
+              "text": "Safety"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cessation support",
+          "cells": [
+            {
+              "text": "Refer for cessation and addiction services to prevent recurrence"
+            },
+            {
+              "text": "Ongoing"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Investigation stewardship",
+          "cells": [
+            {
+              "text": "Avoid repeated broad investigations; test only to exclude obstruction or metabolic causes"
+            },
+            {
+              "text": "Once pattern recognised"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     }
   ],
@@ -188,24 +318,96 @@
       "title": "Diagnosis and management of cannabinoid hyperemesis syndrome",
       "start": "n1",
       "nodes": [
-        {"id": "n1", "type": "start", "text": "Recurrent severe vomiting with well periods in a regular cannabis user", "cite": "c1"},
-        {"id": "n2", "type": "decision", "text": "Red flag: severe dehydration, features of obstruction, haematemesis, or neurological signs?", "cite": "c1"},
-        {"id": "n3", "type": "action", "text": "Escalate: intravenous fluids and electrolyte correction; exclude obstruction or central cause", "cite": "c1"},
-        {"id": "n4", "type": "action", "text": "Take cannabis and hot-water history; targeted tests for obstruction and metabolic causes", "cite": "c1"},
-        {"id": "n5", "type": "decision", "text": "Pattern consistent with cannabinoid hyperemesis?", "cite": "c1"},
-        {"id": "n6", "type": "action", "text": "Cannabis cessation support; topical capsaicin and antiemetic or sedative for acute attacks", "cite": "c1"},
-        {"id": "n7", "type": "action", "text": "Consider cyclic vomiting syndrome, gastroparesis or metabolic causes", "cite": "c1"},
-        {"id": "n8", "type": "outcome", "text": "Resolves fully with sustained cessation; recurs if use resumes", "cite": "c1"}
+        {
+          "id": "n1",
+          "type": "start",
+          "text": "Recurrent severe vomiting with well periods in a regular cannabis user",
+          "cite": "c1"
+        },
+        {
+          "id": "n2",
+          "type": "decision",
+          "text": "Red flag: severe dehydration, features of obstruction, haematemesis, or neurological signs?",
+          "cite": "c1"
+        },
+        {
+          "id": "n3",
+          "type": "action",
+          "text": "Escalate: intravenous fluids and electrolyte correction; exclude obstruction or central cause",
+          "cite": "c1"
+        },
+        {
+          "id": "n4",
+          "type": "action",
+          "text": "Take cannabis and hot-water history; targeted tests for obstruction and metabolic causes",
+          "cite": "c1"
+        },
+        {
+          "id": "n5",
+          "type": "decision",
+          "text": "Pattern consistent with cannabinoid hyperemesis?",
+          "cite": "c1"
+        },
+        {
+          "id": "n6",
+          "type": "action",
+          "text": "Cannabis cessation support; topical capsaicin and antiemetic or sedative for acute attacks",
+          "cite": "c1"
+        },
+        {
+          "id": "n7",
+          "type": "action",
+          "text": "Consider cyclic vomiting syndrome, gastroparesis or metabolic causes",
+          "cite": "c1"
+        },
+        {
+          "id": "n8",
+          "type": "outcome",
+          "text": "Resolves fully with sustained cessation; recurs if use resumes",
+          "cite": "c1"
+        }
       ],
       "edges": [
-        {"from": "n1", "to": "n2", "label": "Next"},
-        {"from": "n2", "to": "n3", "label": "Yes"},
-        {"from": "n2", "to": "n4", "label": "No"},
-        {"from": "n3", "to": "n4", "label": "Next"},
-        {"from": "n4", "to": "n5", "label": "Next"},
-        {"from": "n5", "to": "n6", "label": "Yes"},
-        {"from": "n5", "to": "n7", "label": "No"},
-        {"from": "n6", "to": "n8", "label": "Next"}
+        {
+          "from": "n1",
+          "to": "n2",
+          "label": "Next"
+        },
+        {
+          "from": "n2",
+          "to": "n3",
+          "label": "Yes"
+        },
+        {
+          "from": "n2",
+          "to": "n4",
+          "label": "No"
+        },
+        {
+          "from": "n3",
+          "to": "n4",
+          "label": "Next"
+        },
+        {
+          "from": "n4",
+          "to": "n5",
+          "label": "Next"
+        },
+        {
+          "from": "n5",
+          "to": "n6",
+          "label": "Yes"
+        },
+        {
+          "from": "n5",
+          "to": "n7",
+          "label": "No"
+        },
+        {
+          "from": "n6",
+          "to": "n8",
+          "label": "Next"
+        }
       ]
     }
   ]

@@ -1,6 +1,7 @@
 {
   "id": "anaplastic_thyroid_carcinoma",
   "name": "Anaplastic thyroid carcinoma",
+  "hyTerms": ["undifferentiated malignancy of follicular-cell origin","TP53","TERT promoter mutations","BRAF","rapidly enlarging, hard, fixed neck mass","stridor","dysphagia","hoarseness","recurrent laryngeal nerve","dedifferentiation","long-standing goitre","brisk mitoses and necrosis","does not concentrate iodine","radioactive iodine is ineffective","stage IV","BRAF V600E","dabrafenib with trametinib","external beam radiotherapy","tracheostomy","immune checkpoint inhibition","palliative care","Primary thyroid lymphoma","Medullary thyroid carcinoma","Immunohistochemistry","flexible laryngoscopy","survival typically only a few months"],
   "aliases": [
     "ATC",
     "undifferentiated thyroid carcinoma",
@@ -55,12 +56,13 @@
     ],
     "references": [
       "Williams Textbook of Endocrinology",
-      "WHO Classification of Endocrine and Neuroendocrine Tumours"
+      "WHO Classification of Endocrine and Neuroendocrine Tumours",
+      "Bible KC et al: 2021 American Thyroid Association guidelines for management of patients with anaplastic thyroid cancer. Thyroid 31:337, 2021"
     ],
     "crossLinks": [],
     "management": [
       "Assess and secure the airway urgently, considering tracheostomy, as airway compromise is the dominant early threat",
-      "Obtain expedited molecular testing and give targeted therapy such as dabrafenib with trametinib where a BRAF V600E mutation is present",
+      "Obtain expedited molecular testing and give targeted therapy such as dabrafenib with trametinib where a BRAF V600E mutation is present, including as neoadjuvant treatment that can make an unresectable tumour resectable, as the ATA 2021 guideline notes",
       "Pursue multimodal treatment with surgical resection for intrathyroidal resectable disease combined with external beam radiotherapy and systemic chemotherapy",
       "Recognise that radioactive iodine is ineffective because the tumour is not iodine-avid",
       "Consider immune checkpoint inhibition in appropriate patients",
@@ -106,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of anaplastic thyroid carcinoma."
+    },
+    {
+      "id": "anaplastic_thyroid_carcinoma-thyroid-cancer-total-management-decision-tree",
+      "title": "Thyroid Cancer Total Management Decision Tree",
+      "page": "/kb/pathways/thyroid-cancer-total-management-decision-tree.html"
     }
   ],
   "tables": [
@@ -508,6 +515,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "anaplastic-thyroid-carcinoma-fig1",
+      "type": "image",
+      "title": "Anaplastic Thyroid Carcinoma Invasive Pathology",
+      "src": "v1/kb/media/anaplastic-thyroid-carcinoma-fig1.webp",
+      "alt": "Anatomical neck view and axial cross section showing an aggressive invasive thyroid mass encasing the carotid artery with histopathologic pleomorphic giant cells.",
+      "caption": "Illustration of invasive thyroid malignancy with tracheal compression and pleomorphic giant cells. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

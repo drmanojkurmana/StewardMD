@@ -1,6 +1,7 @@
 {
   "id": "spinocerebellar_ataxia",
   "name": "Spinocerebellar ataxia",
+  "hyTerms": ["polyglutamine subtypes","expanded CAG repeats","threshold repeat length","Anticipation","gait and limb ataxia","dysarthria","abnormal eye movements","SCA3 (Machado-Joseph disease)","parkinsonism","neuropathy","pigmentary retinopathy","progressive visual loss","pure, later-onset cerebellar syndrome","family history","panel genetic testing","repeat expansions","Friedreich ataxia","Fragile X-associated tremor/ataxia syndrome","Episodic ataxias","channelopathies","ataxia rating scales","gastrostomy","aspiration risk","autosomal dominant inheritance"],
   "aliases": [
     "SCA",
     "autosomal dominant cerebellar ataxia",
@@ -56,11 +57,12 @@
     ],
     "references": [
       "Bradley's Neurology in Clinical Practice",
-      "Harrison's Principles of Internal Medicine, 22e"
+      "Harrison's Principles of Internal Medicine, 22e",
+      "Biohaven troriluzole for spinocerebellar ataxia: FDA complete response letter 4 November 2025; resubmitted NDA accepted October 2026 with a goal date in early 2027"
     ],
     "crossLinks": [],
     "management": [
-      "Provide symptomatic and supportive care coordinated through a specialist ataxia service, as no disease-modifying therapy exists",
+      "Provide symptomatic and supportive care coordinated through a specialist ataxia service, as no disease-modifying therapy is licensed (the FDA declined troriluzole in November 2025, and a resubmission was under review in late 2026)",
       "Maximise function and safety with physiotherapy, occupational therapy, balance and gait training, and mobility aids to reduce falls",
       "Offer speech and language therapy for dysarthria and swallow assessment with diet modification or gastrostomy where aspiration risk develops",
       "Treat associated features symptomatically, including spasticity, tremor, parkinsonism, neuropathic pain and depression",
@@ -136,7 +138,7 @@
         ],
         [
           "Management Strategy",
-          "Provide symptomatic and supportive care coordinated through a specialist ataxia service, as no disease-modifying therapy exists",
+          "Provide symptomatic and supportive care coordinated through a specialist ataxia service, as no disease-modifying therapy is licensed (the FDA declined troriluzole in November 2025, and a resubmission was under review in late 2026)",
           "Core treatment modality"
         ],
         [
@@ -154,11 +156,6 @@
       "id": "c1",
       "label": "Bradley's Neurology in Clinical Practice / Harrison's Principles of Internal Medicine",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 61-6",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -749,6 +746,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "spinocerebellar-ataxia-fig1",
+      "type": "image",
+      "title": "Spinocerebellar Ataxia Pathology and Signs",
+      "src": "v1/kb/media/spinocerebellar-ataxia-fig1.webp",
+      "alt": "Medical illustration showing cerebellar and pontine atrophy on brain diagram and sagittal MRI, polyglutamine protein aggregation and Purkinje cell degeneration, and clinical ataxic gait, dysdiadochokinesia, and dysmetria.",
+      "caption": "Diagram showing cerebellar atrophy on MRI, polyglutamine aggregation, and clinical signs. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

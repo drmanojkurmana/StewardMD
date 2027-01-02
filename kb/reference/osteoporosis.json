@@ -1,6 +1,7 @@
 {
   "id": "osteoporosis",
   "name": "Osteoporosis",
+  "hyTerms": ["T-score of -2.5 or below","osteopenia","T-score of -1.0 to -2.5","fragility fracture","FRAX","Garvan Fracture Risk Calculator","medication-induced osteoporosis","Glucocorticoids","RANKL","osteoprotegerin","Trabecular bone","80% of surface area","peak bone mass","LRP5 activating mutations","osteoporosis-pseudoglioma syndrome","DXA of lumbar spine and hip","height loss >=4 cm","Hip fracture - high mortality","bisphosphonates","denosumab","teriparatide","romosozumab","rebound vertebral fractures","drug holiday","P1NP","bone-specific ALP","Transglutaminase IgA antibodies","Serum testosterone in men","Multiple myeloma","Serum 25(OH)D","Vertebral imaging","Cushing's syndrome"],
   "system": "Endocrine / Metabolic Bone",
   "class": "non_infective",
   "chapter": 423,
@@ -73,12 +74,13 @@
     ],
     "severityClassification": "WHO densitometric categories: normal (T-score >= -1.0), osteopenia/low bone density (T-score -1.0 to -2.5), osteoporosis (T-score <= -2.5 at lumbar spine, femoral neck, or total hip). Presence of a fragility fracture (notably hip or vertebral) defines established/clinical osteoporosis regardless of T-score. Absolute fracture risk (FRAX/Garvan 10-year hip and major osteoporotic fracture probability) is increasingly used alongside or instead of T-score for treatment decisions (Harrison 22e p.3291, p.3297-3298).",
     "references": [
-      "Harrison 22e p.3291"
+      "Harrison 22e p.3291",
+      "Qaseem A et al: Pharmacologic treatment of primary osteoporosis or low bone mass to prevent fractures in adults: a living clinical guideline from the American College of Physicians. Ann Intern Med 176:224, 2023"
     ],
     "crossLinks": [],
     "management": [
-      "First-line antiresorptive therapy with bisphosphonates, or denosumab where bisphosphonates are unsuitable, to reduce fracture risk",
-      "Anabolic agents such as teriparatide or romosozumab for very high fracture risk, followed by an antiresorptive to consolidate the gains",
+      "First-line antiresorptive therapy with bisphosphonates (strongly recommended for postmenopausal women by ACP 2023), or denosumab where bisphosphonates are unsuitable, to reduce fracture risk",
+      "Anabolic agents such as teriparatide, abaloparatide or romosozumab for very high fracture risk (ACP 2023 suggests romosozumab or teriparatide in women at very high risk), followed by an antiresorptive to consolidate the gains",
       "Ensure calcium and vitamin D repletion, weight-bearing and muscle-strengthening exercise, smoking cessation and moderation of alcohol",
       "Fall-prevention measures with correction of visual and gait hazards to avert fragility fractures",
       "Identify and treat secondary causes, minimise glucocorticoid exposure, and consider oestrogen or a selective oestrogen-receptor modulator in appropriate postmenopausal women",
@@ -109,7 +111,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: First-line antiresorptive therapy with bisphosphonates, or denosumab where bisphosphonates are unsuitable, to reduce fracture risk"
+          "action": "Targeted management: First-line antiresorptive therapy with bisphosphonates (strongly recommended for postmenopausal women by ACP 2023), or denosumab where bisphosphonates are unsuitable, to reduce fracture risk"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -117,6 +119,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of osteoporosis."
+    },
+    {
+      "id": "osteoporosis-osteoporosis-total-management-endocrine-society-nogg-aace-esi",
+      "title": "Osteoporosis Total Management (Endocrine Society / NOGG / AACE / ESI)",
+      "page": "/kb/pathways/osteoporosis-total-management-endocrine-society-nogg-aace-esi.html"
     }
   ],
   "tables": [
@@ -146,7 +153,7 @@
         ],
         [
           "Management Strategy",
-          "First-line antiresorptive therapy with bisphosphonates, or denosumab where bisphosphonates are unsuitable, to reduce fracture risk",
+          "First-line antiresorptive therapy with bisphosphonates (strongly recommended for postmenopausal women by ACP 2023), or denosumab where bisphosphonates are unsuitable, to reduce fracture risk",
           "Core treatment modality"
         ],
         [
@@ -170,21 +177,6 @@
       "label": "Merck Manual Professional, Osteoporosis",
       "kind": "web",
       "url": "https://www.merckmanuals.com/professional/musculoskeletal-and-connective-tissue-disorders/osteoporosis/osteoporosis"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 354-4",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c4",
-      "label": "Tables PDF, Table 354-3",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c5",
-      "label": "Tables PDF, Table 354-5",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -205,7 +197,7 @@
             {
               "text": "-1.0 or higher",
               "op": ">=",
-              "value": -1.0
+              "value": -1
             },
             {
               "text": "Normal bone density"
@@ -221,7 +213,7 @@
               "text": "Between -1.0 and -2.5",
               "range": [
                 -2.5,
-                -1.0
+                -1
               ]
             },
             {
@@ -264,7 +256,7 @@
             {
               "text": "-2.0 or lower",
               "op": "<=",
-              "value": -2.0
+              "value": -2
             },
             {
               "text": "Low for age; look for secondary causes"
@@ -740,6 +732,15 @@
       "alt": "Diagram comparing dense healthy bone to porous osteoporotic bone, highlighting vertebral and femoral neck fractures, with a DEXA scan showing T-score ranges.",
       "caption": "Bone microarchitecture, common fractures, and T-score diagnostic ranges. Illustration: StewardMD original.",
       "ar": 1.8349
+    },
+    {
+      "id": "osteoporosis-fig2",
+      "type": "image",
+      "title": "Bone Remodelling and Drug Sites",
+      "src": "v1/kb/media/osteoporosis-fig2.webp",
+      "alt": "Osteoclast resorption pit and osteoblast formation with RANKL OPG sclerostin signals and drug sites",
+      "caption": "Bone remodelling with osteoclast osteoblast coupling and osteoporosis drug targets. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

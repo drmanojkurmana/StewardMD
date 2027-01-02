@@ -1,6 +1,7 @@
 {
   "id": "arteritic_anterior_ischaemic_optic_neuropathy",
   "name": "arteritic anterior ischaemic optic neuropathy",
+  "hyTerms": ["amaurosis fugax","chalky-white and pallid","cilioretinal artery occlusion","counting fingers or worse","delayed or patchy choroidal filling","erythrocyte sedimentation rate and C-reactive protein","Giant cell arteritis","granulomatous vasculitis","halo sign","High-dose systemic corticosteroids","hyperaemic oedema of the non-arteritic form","impending bilateral blindness","infarction of the optic nerve head","interleukin-6 receptor antagonist tocilizumab","internal elastic lamina","intimal hyperplasia","intravenous methylprednisolone","jaw claudication","Low-vision rehabilitation","oral prednisolone","polymyalgia rheumatica","posterior ciliary arteries","reactive thrombocytosis","scalp tenderness","skip lesions","Temporal artery biopsy","thrombotic occlusion","without waiting for biopsy"],
   "aliases": [
     "AAION",
     "giant cell arteritis optic neuropathy"
@@ -56,14 +57,15 @@
     "references": [
       "Walsh and Hoyt's Clinical Neuro-Ophthalmology",
       "Kanski's Clinical Ophthalmology",
-      "British Society for Rheumatology guideline on the management of giant cell arteritis"
+      "British Society for Rheumatology guideline on the management of giant cell arteritis",
+      "US FDA approval of upadacitinib for adults with giant cell arteritis, 29 April 2025 (SELECT-GCA phase 3 trial)"
     ],
     "crossLinks": [],
     "management": [
       "Immediate high-dose systemic corticosteroids on clinical suspicion without waiting for biopsy, using intravenous methylprednisolone for visual loss followed by oral prednisolone, principally to protect the fellow eye",
       "Confirm the diagnosis with temporal artery biopsy or temporal artery ultrasound, ideally soon after starting steroids so treatment is not delayed",
       "Slow corticosteroid taper guided by symptoms and inflammatory markers over many months",
-      "Steroid-sparing therapy with the interleukin-6 receptor antagonist tocilizumab to reduce relapse and cumulative steroid exposure",
+      "Steroid-sparing therapy with the interleukin-6 receptor antagonist tocilizumab, or the JAK inhibitor upadacitinib (FDA April 2025 for giant cell arteritis, SELECT-GCA), to reduce relapse and cumulative steroid exposure",
       "Bone protection with a bisphosphonate and calcium and vitamin D, gastroprotection, and glycaemic monitoring during prolonged steroids, with low-dose aspirin in selected patients",
       "Monitor for relapse and large-vessel complications such as aortitis",
       "Low-vision rehabilitation for established visual loss, with urgent rheumatology and ophthalmology referral"
@@ -107,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of arteritic anterior ischaemic optic neuropathy."
+    },
+    {
+      "id": "arteritic_anterior_ischaemic_optic_neuropathy-arteritic-anterior-ischaemic-optic-neuropathy-aaion-gca-total-management-eular-2023-acr-2021-bsr",
+      "title": "Arteritic Anterior Ischaemic Optic Neuropathy (AAION / GCA) Total Management (EULAR 2023 / ACR 2021 / BSR)",
+      "page": "/kb/pathways/arteritic-anterior-ischaemic-optic-neuropathy-aaion-gca-total-management-eular-2023-acr-2021-bsr.html"
     }
   ],
   "tables": [

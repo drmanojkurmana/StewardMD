@@ -152,9 +152,9 @@
     if (worse) reasons.push("Patient reports feeling worse");
     if (recoveryScore < 60) reasons.push("Low recovery score (" + recoveryScore + ")");
     if (trend === "declining" || trend === "critical") reasons.push("Recovery trend " + trend + (typeof prevScore === "number" ? " (" + prevScore + "→" + recoveryScore + ")" : ""));
-    if (invalidInputs.length) reasons.push("Unreadable answer(s): " + invalidInputs.join(", ") + " — needs review");
+    if (invalidInputs.length) reasons.push("Unreadable answer(s): " + invalidInputs.join(", ") + ": needs review");
     if (criticalMissing.length) reasons.push("Missing key measurement: " + criticalMissing.join(", "));
-    if (confidence === "low" && inconsistent) reasons.push("Inconsistent answers — needs review");
+    if (confidence === "low" && inconsistent) reasons.push("Inconsistent answers: needs review");
 
     return {
       pathwayId: pathwayId, recoveryScore: recoveryScore, confidence: confidence, trend: trend,
@@ -174,8 +174,8 @@
     var PW = (opts && opts.pathways) || G.FollowCarePathways;
     var pw = PW && PW.get && PW.get(pathwayId);
     var orangeAt = (pw && typeof pw.missedEscalateAt === "number") ? pw.missedEscalateAt : 3;
-    if (missedCount >= orangeAt) return { escalation: "orange", reason: missedCount + " missed assessment(s) — clinician review" };
-    if (missedCount >= 1) return { escalation: "yellow", reason: "Missed scheduled assessment — reminder" };
+    if (missedCount >= orangeAt) return { escalation: "orange", reason: missedCount + " missed assessment(s): clinician review" };
+    if (missedCount >= 1) return { escalation: "yellow", reason: "Missed scheduled assessment: reminder" };
     return { escalation: "green", reason: "" };
   }
 

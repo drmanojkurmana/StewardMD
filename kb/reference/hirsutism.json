@@ -1,6 +1,7 @@
 {
   "id": "hirsutism",
   "name": "Hirsutism",
+  "hyTerms": ["terminal (long, coarse, pigmented) hair","vellus hairs","pilosebaceous units","dihydrotestosterone","5-alpha-reductase","free testosterone","SHBG","polycystic ovary syndrome (PCOS)","hypertrichosis","Virilization","clitoromegaly","increased muscle bulk","breast atrophy","deepened voice","hyperthecosis","androgen-secreting tumor","modified Ferriman-Gallwey scale","scores >=8","Acanthosis nigricans","skin tags","androgenic alopecia","21-hydroxylase deficiency","nonclassic congenital adrenal hyperplasia","ACTH (cosyntropin) stimulation test","17-hydroxyprogesterone","DHEAS","Total testosterone >12 nmol/L","DHEAS >18.5 micromol/L","Cushing's syndrome","combined oral contraceptive","spironolactone","eflornithine","Galactorrhea"],
   "system": "Endocrine",
   "class": "non_infective",
   "chapter": 406,
@@ -128,6 +129,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of hirsutism."
+    },
+    {
+      "id": "hirsutism-hirsutism-total-management-endocrine-society-asrm-eshre",
+      "title": "Hirsutism Total Management (Endocrine Society / ASRM / ESHRE)",
+      "page": "/kb/pathways/hirsutism-total-management-endocrine-society-asrm-eshre.html"
     }
   ],
   "tables": [
@@ -181,16 +187,6 @@
       "label": "AAFP, Hirsutism in Women, 2019",
       "kind": "web",
       "url": "https://www.aafp.org/pubs/afp/issues/2019/0801/p168.html"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 49-1",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c4",
-      "label": "Tables PDF, Hirsutism (p3)",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -420,7 +416,7 @@
       "rowHeader": "Option",
       "columns": [
         "When to use",
-        "Regimen as stated by source"
+        "Regimen as stated by the reference"
       ],
       "rows": [
         {
@@ -690,6 +686,17 @@
           "label": "No"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "hirsutism-fig1",
+      "type": "image",
+      "title": "Hirsutism Endocrine Pathways and Pharmacotherapy",
+      "src": "v1/kb/media/hirsutism-fig1.webp",
+      "alt": "Endocrine illustration showing androgen synthesis from ovary and adrenal cortex driving hair follicle 5alpha-reductase conversion of testosterone to DHT, alongside antiandrogen pharmacological intervention points.",
+      "caption": "Diagram of ovarian and adrenal androgen production and hair follicle drug targets. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

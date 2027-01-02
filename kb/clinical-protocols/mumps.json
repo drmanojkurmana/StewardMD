@@ -1,0 +1,108 @@
+{
+ "id": "mumps",
+ "title": "Mumps",
+ "subject": "infectious-disease",
+ "population": "Adults and children",
+ "basis": "international",
+ "aliases": [
+  "Mumps",
+  "Epidemic parotitis",
+  "Mumps parotitis"
+ ],
+ "summary": "Provide supportive analgesia, hydration, and droplet isolation for 5 days after parotid swelling onset, avoid unnecessary antibiotics, and monitor post-pubertal males and all patients for orchitis, aseptic meningitis, pancreatitis, or sensorineural deafness.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Prodrome of low-grade fever, malaise, headache, and myalgia (1 to 2 days) followed by painful unilateral then bilateral parotid swelling (lifts the earlobe and obscures the angle of the mandible).",
+    "Pain worsens on chewing or sour foods; Stensen duct orifice may be erythematous.",
+    "Complications: epididymo-orchitis (20 to 30% of post-pubertal males, testicular pain/swelling 4 to 10 days after parotitis; rarely causes sterility), aseptic meningitis (1 to 10%), pancreatitis, oophoritis, and unilateral sensorineural hearing loss."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Isolate patient with droplet precautions for 5 days after onset of parotid swelling (keep out of school/work).",
+    "Check for bacterial suppurative parotitis (purulent pus expressible from Stensen duct, severe unilateral toxicity in elderly/dehydrated, needs IV antibiotics) vs viral mumps.",
+    "Screen for complications: severe headache/neck stiffness (meningitis), severe epigastric pain/vomiting (pancreatitis), or scrotal pain/swelling (orchitis, rule out testicular torsion if acute unilateral!).",
+    "Give oral analgesia and encourage soft non-acidic foods and fluids."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Usually clinical during outbreaks; buccal swab RT-PCR (within 3 days of parotitis) or mumps IgM serology if confirmation/surveillance needed.",
+    "Serum amylase/lipase if severe abdominal pain (note: salivary amylase is elevated in uncomplicated mumps, check LIPASE for pancreatitis!).",
+    "Scrotal Doppler ultrasound if acute severe testicular pain to exclude testicular torsion."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Supportive care only, no specific antiviral therapy exists.",
+    "Analgesics/antipyretics (paracetamol or ibuprofen), warm or cool compresses over parotid glands, soft bland diet, and hydration.",
+    "Mumps orchitis: Bed rest, scrotal elevation/support, cool packs, and NSAIDs (routine steroids are NOT proven to prevent atrophy).",
+    "Prevention: MMR vaccination (2 to 3 doses per IAP schedule).",
+    "Avoid aspirin in children/adolescents (Reye syndrome risk); antibiotics are NOT indicated unless secondary bacterial suppurative parotitis."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Severe headache, photophobia, neck stiffness, or altered sensorium (mumps meningitis/encephalitis).",
+    "Severe persistent vomiting/epigastric pain (pancreatitis) or sudden hearing loss (urgent ENT/audiology referral).",
+    "Acute severe unilateral testicular pain without clear preceding parotitis (urgent surgical/Doppler evaluation to exclude torsion)."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Diagnosing mumps pancreatitis from an elevated serum amylase alone (parotitis elevates salivary amylase, always check serum lipase).",
+    "Prescribing amoxicillin or azithromycin for uncomplicated viral mumps.",
+    "Missing testicular torsion by assuming acute scrotal pain is mumps orchitis without Doppler check when uncertain."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Paracetamol",
+   "dose": "Adult 500 to 1,000 mg PO q6 to 8h PRN (max 4 g/day); Child 15 mg/kg/dose PO q6h PRN."
+  },
+  {
+   "name": "Ibuprofen (orchitis/parotid pain)",
+   "dose": "Adult 400 mg PO q8h with food; Child (>=6 mo) 10 mg/kg/dose PO q6 to 8h PRN."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Avoid ibuprofen/NSAIDs; use paracetamol."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "Supportive care + paracetamol; mumps in 1st trimester carries slightly increased miscarriage risk (not teratogenic); avoid NSAIDs."
+  }
+ ],
+ "sources": [
+  {
+   "org": "CDC",
+   "title": "Clinical Overview of Mumps",
+   "year": 2024,
+   "url": "https://www.cdc.gov/mumps/hcp/clinical-overview/index.html"
+  },
+  {
+   "org": "McGraw Hill",
+   "title": "Harrison's Principles of Internal Medicine, 21st edition",
+   "year": 2022,
+   "url": "https://accessmedicine.mhmedical.com/book.aspx?bookid=3095"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

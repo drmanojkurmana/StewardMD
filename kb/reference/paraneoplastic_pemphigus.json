@@ -1,6 +1,7 @@
 {
   "id": "paraneoplastic_pemphigus",
   "name": "Paraneoplastic pemphigus (paraneoplastic autoimmune multiorgan syndrome)",
+  "hyTerms": ["autoimmune blistering disease","lymphoproliferative disorders","plakin family proteins","envoplakin","periplakin","desmogleins","desmosomal and hemidesmosomal components","polymorphous mucocutaneous picture","intraepidermal acantholysis","interface (lichenoid) inflammation","bronchiolitis obliterans","treatment-resistant stomatitis","non-Hodgkin lymphoma","chronic lymphocytic leukaemia","Castleman disease","thymoma","painful mucositis","Direct immunofluorescence","intercellular IgG/C3","basement-membrane-zone deposition","indirect immunofluorescence on rat bladder epithelium","Progressive dyspnoea","airflow obstruction","aphthous ulceration","Skin and mucosal biopsy","interface dermatitis","Immunoblot","immunoprecipitation","CT of chest, abdomen, pelvis","Pulmonary function tests","Pemphigus vulgaris","Stevens-Johnson syndrome / erythema multiforme major","Bullous pemphigoid","Erosive lichen planus","Graft-versus-host disease","surgical removal","systemic corticosteroids"],
   "aliases": [
     "PNP",
     "paraneoplastic autoimmune multiorgan syndrome (PAMS)",
@@ -106,6 +107,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of paraneoplastic pemphigus (paraneoplastic autoimmune multiorgan syndrome)."
+    },
+    {
+      "id": "paraneoplastic_pemphigus-pemphigus-foliaceus-paraneoplastic-pemphigus-total-management-eadv-bad-iadvl",
+      "title": "Pemphigus Foliaceus & Paraneoplastic Pemphigus Total Management (EADV / BAD / IADVL)",
+      "page": "/kb/pathways/pemphigus-foliaceus-paraneoplastic-pemphigus-total-management-eadv-bad-iadvl.html"
     }
   ],
   "tables": [
@@ -153,11 +159,6 @@
       "id": "c1",
       "label": "Rook's Textbook of Dermatology / Fitzpatrick's Dermatology",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 54-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -623,6 +624,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "paraneoplastic-pemphigus-fig1",
+      "type": "image",
+      "title": "Paraneoplastic pemphigus features",
+      "src": "v1/kb/media/paraneoplastic-pemphigus-fig1.webp",
+      "alt": "Clinical depiction of severe mucosal erosions on the lips, lung involvement, and skin histology demonstrating acantholysis with direct immunofluorescence IgG staining.",
+      "caption": "Illustration showing hemorrhagic stomatitis, suprabasal acantholysis, interface dermatitis, and intercellular IgG deposition. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

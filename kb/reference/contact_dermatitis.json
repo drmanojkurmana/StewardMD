@@ -1,6 +1,7 @@
 {
   "id": "contact_dermatitis",
   "name": "Contact dermatitis",
+  "hyTerms": ["Irritant contact dermatitis","epidermal barrier","innate inflammation","Allergic contact dermatitis","type IV, T-cell-mediated delayed hypersensitivity reaction","haptens","lichenified","stinging or burning","itchy","sharply demarcated","nickel","fragrances","preservatives","rubber accelerators","erythematous","oedematous","vesicular","fissuring","lichenification","Patch testing","emollients","topical corticosteroids","Occupational exposure","erythrodermic","secondary infection","eyelid swelling","Skin scrapings","dermatophyte infection","Skin biopsy","Atopic dermatitis","Seborrhoeic dermatitis","Nummular (discoid) eczema","Tinea","Psoriasis","Cellulitis","topical calcineurin inhibitors","phototherapy","systemic immunosuppression"],
   "aliases": [
     "contact eczema",
     "allergic contact dermatitis",
@@ -54,7 +55,8 @@
     ],
     "references": [
       "Fitzpatrick's Dermatology",
-      "Rook's Textbook of Dermatology"
+      "Rook's Textbook of Dermatology",
+      "US FDA approval of delgocitinib cream (Anzupgo) for moderate to severe chronic hand eczema in adults, July 2025 (DELTA 1 and DELTA 2 phase 3 trials)"
     ],
     "crossLinks": [],
     "management": [
@@ -62,7 +64,7 @@
       "Restore the skin barrier with regular emollients and protective measures such as gloves and appropriate personal protective equipment",
       "Treat flares with topical corticosteroids, using topical calcineurin inhibitors for sensitive sites",
       "Treat secondary bacterial infection with antibiotics where present",
-      "Consider phototherapy or systemic immunosuppression for severe, chronic or refractory disease",
+      "For chronic hand eczema that persists despite topical corticosteroids, consider delgocitinib 20 mg/g cream twice daily (topical pan-JAK inhibitor; FDA July 2025 for adults with moderate to severe chronic hand eczema, DELTA 1 and 2 trials) or oral alitretinoin where licensed; consider phototherapy or systemic immunosuppression for severe, chronic or refractory disease",
       "Advise on occupational modification, since persistent exposure leads to chronic relapsing disease and may necessitate a change of work"
     ]
   },
@@ -104,6 +106,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of contact dermatitis."
+    },
+    {
+      "id": "contact_dermatitis-contact-dermatitis-total-management-aad-escd-bad",
+      "title": "Contact Dermatitis Total Management (AAD / ESCD / BAD)",
+      "page": "/kb/pathways/contact-dermatitis-total-management-aad-escd-bad.html"
     }
   ],
   "tables": [
@@ -444,6 +451,20 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "contact-dermatitis-fig1",
+      "type": "image",
+      "title": "Contact dermatitis of the finger",
+      "src": "v1/kb/media/contact-dermatitis-fig1.webp",
+      "alt": "Close-up of a fingertip with dry flaking and scaling skin.",
+      "caption": "Clinical close-up photograph of a fingertip showing dry scaling and peeling dermatitis.",
+      "ar": 1.3333,
+      "licence": "Public domain",
+      "author": "Lauren Jill Ahrold",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Butternut_squash_contact_dermatitis_1.JPG"
     }
   ]
 }

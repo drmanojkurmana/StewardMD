@@ -3,7 +3,7 @@
  "module": "bio-enzymes",
  "subject": "biochemistry",
  "title": "Enzymes and clinical enzymology",
- "minutes": 5,
+ "minutes": 6,
  "steps": [
   {
    "tx": "Enzymes are biological catalysts that speed up reactions without being consumed. Most are **proteins**, and many need a non-protein helper called a **coenzyme** or a metal ion as a prosthetic group. Enzymes are classified into six main classes: oxidoreductases, transferases, hydrolases, lyases, isomerases and ligases. Digestive enzymes are hydrolases, and synthetases are ligases that use ATP to join two molecules.",
@@ -86,9 +86,65 @@
    }
   },
   {
+   "tx": "The image pairs surface models with velocity and reciprocal plots: malonate competes with succinate at the active site on the left, while a remote binder reshapes the enzyme on the right. In **competitive inhibition** Km rises but Vmax stays unchanged, since extra substrate overcomes the block. In **noncompetitive inhibition** the distant site lowers **Vmax** while Km stays the same, so added substrate cannot rescue the rate.",
+   "say": "Malonate competes with succinate for the active site, so Km rises while Vmax is unchanged and extra substrate overcomes the block. A remote site binder instead lowers Vmax with Km unchanged, so adding substrate cannot restore the rate. The plots below each model show these signature pattern differences.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/bio-enzymes-gen1.webp",
+    "alt": "Paired surface models and kinetic plots contrast active site competition with remote site binding effects on Km and Vmax.",
+    "caption": "Competitive and noncompetitive inhibition models with kinetic plots, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Key enzyme points for exams include that **proenzymes** or zymogens, such as chymotrypsinogen and pepsinogen, are inactive precursors. Serine proteases use a serine at the active site, and asparaginase is a bacterial enzyme used against leukaemia. Superoxide dismutase protects cells from free radical injury. Creatine kinase is the enzyme used to support evaluation of myopathy. NAD and NADP are hydrogen carriers, and PLP is the coenzyme for transamination.",
    "say": "Key enzyme points for exams include that proenzymes or zymogens, such as chymotrypsinogen and pepsinogen, are inactive precursors. Serine proteases use a serine at the active site, and asparaginase is a bacterial enzyme used against leukaemia. Superoxide dismutase protects cells from free radical injury. Creatine kinase supports evaluation of myopathy. NAD and NADP are hydrogen carriers, and PLP is the coenzyme for transamination.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Enzymes accelerate biochemical reaction rates by lowering the activation energy barrier without altering the equilibrium constant or net free energy change delta G. Coenzymes derive from water-soluble B-complex vitamins, such as NAD from niacin, FAD from riboflavin, and CoA from pantothenic acid. Allosteric enzymes display sigmoidal cooperative velocity curves, regulated by feedback effectors at sites distinct from the catalytic pocket. Isoenzymes are physically distinct molecular forms catalyzing the same chemical reaction with different kinetic parameters.",
+   "say": "Enzymes accelerate biochemical reaction rates by lowering the activation energy barrier without altering the equilibrium constant or net free energy change delta G. Coenzymes derive from water-soluble B-complex vitamins, such as NAD from niacin, FAD from riboflavin, and CoA from pantothenic acid. Allosteric enzymes display sigmoidal cooperative velocity curves, regulated by feedback effectors at sites distinct from the catalytic pocket. Isoenzymes are physically distinct molecular forms catalyzing the same chemical reaction with different kinetic parameters.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Enzyme catalytic mechanism",
+      "Lowers activation energy of the transition state intermediate"
+     ],
+     [
+      "Thermodynamic parameter unchanged",
+      "Delta G free energy and equilibrium constant remain identical"
+     ],
+     [
+      "Allosteric enzyme kinetic curve",
+      "Sigmoidal S-shaped curve reflecting subunit cooperativity"
+     ],
+     [
+      "Niacin vitamin B3 coenzyme",
+      "NAD+ and NADP+ mediating hydride electron transfer"
+     ],
+     [
+      "Riboflavin vitamin B2 coenzyme",
+      "FMN and FAD participating in redox reactions"
+     ],
+     [
+      "Thiamine vitamin B1 coenzyme",
+      "Thiamine pyrophosphate mediating oxidative decarboxylation"
+     ],
+     [
+      "Proenzyme zymogen activation",
+      "Irreversible proteolytic cleavage of inhibitory peptide segment"
+     ],
+     [
+      "Koshland induced fit model",
+      "Substrate binding induces active site conformational alignment"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [

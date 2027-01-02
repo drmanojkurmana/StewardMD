@@ -1,6 +1,7 @@
 {
   "id": "combined_pulmonary_fibrosis_and_emphysema",
   "name": "Combined pulmonary fibrosis and emphysema",
+  "hyTerms": ["pseudonormalised lung volumes","hyperinflation","gas transfer","pulmonary vascular remodelling","pulmonary hypertension","upper-lobe emphysema","lower-lobe pulmonary fibrosis","spirometry","transfer factor","exertional breathlessness","hypoxaemia on exercise","UIP pattern","lung cancer","Smoking cessation","right heart failure","acute exacerbation of fibrosis","chronic obstructive pulmonary disease","HRCT thorax","Full pulmonary function tests","Echocardiography","right heart catheterisation","Six-minute walk test","exertional desaturation","Autoimmune serology","connective tissue disease","Arterial blood gas analysis","idiopathic pulmonary fibrosis","Chronic hypersensitivity pneumonitis","Pulmonary Langerhans cell histiocytosis","oxygen therapy","bronchodilators","antifibrotic therapy","pirfenidone","nintedanib","lung transplantation"],
   "aliases": [
     "CPFE",
     "Emphysema with pulmonary fibrosis"
@@ -56,13 +57,15 @@
     ],
     "references": [
       "Murray & Nadel's Textbook of Respiratory Medicine",
-      "Fishman's Pulmonary Diseases and Disorders"
+      "Fishman's Pulmonary Diseases and Disorders",
+      "FDA approval of nerandomilast (Jascayd) for idiopathic pulmonary fibrosis, 7 Oct 2025",
+      "FDA approval of nerandomilast (Jascayd) for progressive pulmonary fibrosis, 19 Dec 2025 (FIBRONEER-ILD: slower FVC decline at 52 weeks)"
     ],
     "crossLinks": [],
     "management": [
       "Complete smoking cessation with pharmacological and behavioural support as the foundation of management",
       "Long-term and ambulatory oxygen therapy for resting hypoxaemia and exertional desaturation",
-      "Inhaled bronchodilators for the emphysematous component and consideration of antifibrotic therapy such as pirfenidone or nintedanib where a fibrotic UIP pattern predominates",
+      "Inhaled bronchodilators for the emphysematous component and consideration of antifibrotic therapy such as pirfenidone, nintedanib or nerandomilast (FDA approved 2025) where a fibrotic UIP pattern predominates",
       "Pulmonary rehabilitation together with influenza and pneumococcal vaccination",
       "Screen for pulmonary hypertension with echocardiography and refer to a specialist pulmonary hypertension service",
       "Ongoing surveillance for lung cancer given the markedly increased risk",
@@ -107,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of combined pulmonary fibrosis and emphysema."
+    },
+    {
+      "id": "combined_pulmonary_fibrosis_and_emphysema-combined-pulmonary-fibrosis-and-emphysema-cpfe-total-management-ats-ers-jrs-alat-2022",
+      "title": "Combined Pulmonary Fibrosis and Emphysema (CPFE) Total Management (ATS/ERS/JRS/ALAT 2022)",
+      "page": "/kb/pathways/combined-pulmonary-fibrosis-and-emphysema-cpfe-total-management-ats-ers-jrs-alat-2022.html"
     }
   ],
   "tables": [
@@ -383,7 +391,7 @@
         {
           "id": "n9",
           "type": "action",
-          "text": "Antifibrotic therapy such as pirfenidone or nintedanib where indicated",
+          "text": "Antifibrotic therapy such as pirfenidone, nintedanib or nerandomilast (FDA approved 2025) where indicated",
           "cite": "c1"
         },
         {
@@ -456,6 +464,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "combined-pulmonary-fibrosis-and-emphysema-fig1",
+      "type": "image",
+      "title": "CPFE: HRCT Imaging",
+      "src": "v1/kb/media/combined-pulmonary-fibrosis-and-emphysema-fig1.webp",
+      "alt": "High-resolution CT scan of lungs showing upper-lobe emphysema and lower-lobe pulmonary fibrosis, often with a usual interstitial pneumonia pattern.",
+      "caption": "HRCT showing upper-lobe emphysema and lower-lobe fibrosis (UIP pattern). Illustration: StewardMD original.",
+      "ar": 1.8349
     }
   ]
 }

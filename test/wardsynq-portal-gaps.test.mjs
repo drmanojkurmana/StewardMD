@@ -477,7 +477,7 @@ test("screens reach every new route; i18n has English and Hindi for every new ke
   for (const k of keys) assert.ok(Object.prototype.hasOwnProperty.call(hiCatalog, k), "Hindi for " + k);
   assert.doesNotMatch(portalJs + html + staffPage + keys.map((k) => i18n._catalogs.en[k]).join(" "), /—/, "no em dash");
   assert.match(read("wardsynq/site/index.html"), /i18n\.js\?v=\d+"[\s\S]*portal\.js\?v=\d+"[\s\S]*ward\.js\?v=site\d+/);
-  assert.match(read("index.html"), /i18n\.js\?v=\d+" defer[\s\S]*portal\.js\?v=\d+" defer[\s\S]*ward\.js\?v=[\w-]+"/);
+  assert.match(read("index.html"), /i18n\.js\?v=\d+"[\s\S]*portal\.js\?v=\d+"[\s\S]*ward\.js\?v=[\w-]+"/); // tags or smd_lazy_boot entries, in order
 });
 
 /* ---- D5: structured per-entry withholding ------------------------------------------------------ */

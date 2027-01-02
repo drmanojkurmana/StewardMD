@@ -1,6 +1,7 @@
 {
   "id": "allergic_transfusion_reaction",
   "name": "Allergic transfusion reaction",
+  "hyTerms": ["donor plasma","histamine","tryptase","leukotrienes","urticaria","anaphylaxis","bronchospasm","laryngeal oedema","IgA deficiency","anti-IgA antibodies","haptoglobin-deficient","Adrenaline","intramuscular adrenaline","Washed cellular components","Platelet additive solutions","Serum tryptase","Quantitative serum IgA","Transfusion-related acute lung injury","Transfusion-associated circulatory overload","haemovigilance"],
   "aliases": [
     "Urticarial transfusion reaction",
     "Anaphylactic transfusion reaction"
@@ -108,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of allergic transfusion reaction."
+    },
+    {
+      "id": "allergic_transfusion_reaction-febrile-non-haemolytic-allergic-transfusion-reactions-total-management-bsh-aabb-shot",
+      "title": "Febrile Non-Haemolytic & Allergic Transfusion Reactions Total Management (BSH / AABB / SHOT)",
+      "page": "/kb/pathways/febrile-non-haemolytic-allergic-transfusion-reactions-total-management-bsh-aabb-shot.html"
     }
   ],
   "tables": [
@@ -522,6 +528,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "allergic-transfusion-reaction-fig1",
+      "type": "image",
+      "title": "Allergic Transfusion Reaction Pathophysiology",
+      "src": "v1/kb/media/allergic-transfusion-reaction-fig1.webp",
+      "alt": "Medical diagram showing donor plasma proteins cross-linking recipient mast cell antibodies, releasing histamine and resulting in urticaria and laryngeal edema.",
+      "caption": "Illustration of mast cell degranulation causing urticarial wheals and laryngeal edema. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

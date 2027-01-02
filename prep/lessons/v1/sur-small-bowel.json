@@ -29,7 +29,7 @@
      ],
      [
       "Commonest complication",
-      "Painless bleeding from ectopic gastric mucosa"
+      "Painless bleeding in children, obstruction in adults"
      ],
      [
       "Diagnosis",
@@ -39,7 +39,7 @@
    }
   },
   {
-   "tx": "Meckel diverticulum on the antimesenteric border of the ileum (Rule of 2s). Meckel diverticulum is the most common congenital small bowel anomaly and a remnant of the vitello-intestinal duct. It sits on the antimesenteric border of the ileum, about 2 feet (around 60 cm) proximal to the ileocaecal valve.",
+   "tx": "Meckel diverticulum on the antimesenteric border of the ileum (Rule of 2s). Meckel diverticulum is the most common congenital **small** bowel anomaly and a remnant of the vitello-intestinal duct. It sits on the antimesenteric border of the ileum, about 2 feet (around 60 cm) proximal to the ileocaecal valve.",
    "say": "Meckel diverticulum on the antimesenteric border of the ileum (Rule of 2s). Meckel diverticulum is the most common congenital small bowel anomaly and a remnant of the vitello-intestinal duct. It sits on the antimesenteric border of the ileum, about 2 feet (around 60 cm) proximal to the ileocaecal valve.",
    "vis": {
     "kind": "image",
@@ -139,7 +139,7 @@
   },
   {
    "tx": "**Crohn disease** shows transmural inflammation, **skip lesions**, cobblestone mucosa, and **fistulae**. Aphthous ulcers are the earliest lesion, and the characteristic string sign of Kantor on barium follows strictures. Surgery is palliative, not curative, and recurrence is common, so the principle is to preserve healthy bowel. In Crohn stricturoplasty, bowel length is preserved. Short bowel syndrome usually follows resection beyond about 70 percent.",
-   "say": "Crohn disease shows transmural inflammation, skip lesions, cobblestone mucosa, and fistulae. Aphthous ulcers are the earliest lesion, and the string sign of Kantor follows strictures on barium. Surgery is palliative, so recurrence is common. Short bowel syndrome usually follows resection beyond about 70 percent, and vitamin B12 deficiency is the most common deficiency.",
+   "say": "Crohn disease shows transmural inflammation, skip lesions, cobblestone mucosa, and fistulae. Aphthous ulcers are the earliest lesion, and the string sign of Kantor follows strictures on barium. Surgery is palliative, so recurrence is common. Short bowel syndrome usually follows resection beyond about 70 percent, and terminal ileal resection brings vitamin B12 deficiency.",
    "vis": {
     "kind": "compare",
     "left": {
@@ -160,6 +160,51 @@
       "Colon and rectum"
      ]
     }
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Small intestine facts start with Meckel diverticulum, an antimesenteric vitello-intestinal remnant about 2 feet from the valve by the rule of 2. Tc-99m pertechnetate finds ectopic gastric mucosa. Pentagastrin, cimetidine, and glucagon help the scan, not metoclopramide. Mesenteric ischaemia is usually a superior mesenteric artery embolus. Distal ileal carcinoid is confirmed by urinary 5-HIAA and treated with octreotide. Crohn disease is transmural with skip lesions, and surgery is palliative.",
+   "say": "High-yield for the exam: Small intestine facts start with Meckel diverticulum, an antimesenteric vitello-intestinal remnant about 2 feet from the valve by the rule of 2. Tc-99m pertechnetate finds ectopic gastric mucosa. Pentagastrin, cimetidine, and glucagon help the scan, not metoclopramide. Mesenteric ischaemia is usually a superior mesenteric artery embolus. Distal ileal carcinoid is confirmed by urinary 5-HIAA and treated with octreotide. Crohn disease is transmural with skip lesions, and surgery is palliative.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Meckel border",
+      "Antimesenteric ileum"
+     ],
+     [
+      "Rule of 2",
+      "About 2 feet from the valve"
+     ],
+     [
+      "Meckel scan",
+      "Tc-99m pertechnetate for gastric mucosa"
+     ],
+     [
+      "Scan boosters",
+      "Pentagastrin, cimetidine, glucagon"
+     ],
+     [
+      "Not a booster",
+      "Metoclopramide"
+     ],
+     [
+      "Mesenteric ischaemia",
+      "Usually superior mesenteric embolus"
+     ],
+     [
+      "Carcinoid",
+      "Distal ileum, urinary 5-HIAA, octreotide"
+     ],
+     [
+      "Crohn surgery",
+      "Palliative, preserve bowel length"
+     ]
+    ]
    }
   }
  ],

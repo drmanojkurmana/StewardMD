@@ -1,6 +1,7 @@
 {
   "id": "dacryocystitis",
   "name": "Dacryocystitis",
+  "hyTerms": ["lacrimal sac","nasolacrimal duct","valve of Hasner","medial canthus","medial canthal tendon","epiphora","mucopurulent material","puncta","Staphylococcus species","streptococci","systemic antibiotics","warm compresses","Incision and drainage","pointing abscess","dacryocystorhinostomy","Mucocele of the lacrimal sac","preseptal cellulitis","orbital cellulitis","fistula formation","proptosis","restricted eye movements","reduced vision","lacrimal sac tumour","Syringing and probing","dacryocystography","microscopy, culture, and sensitivities","lacrimal sac massage","intravenous antibiotics","postseptal orbital cellulitis","abscess formation"],
   "aliases": [
     "lacrimal sac infection",
     "acute dacryocystitis",
@@ -104,6 +105,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of dacryocystitis."
+    },
+    {
+      "id": "dacryocystitis-dacryocystitis-total-management-aao-bcsc-oculoplastics-aios",
+      "title": "Dacryocystitis Total Management (AAO / BCSC Oculoplastics / AIOS)",
+      "page": "/kb/pathways/dacryocystitis-total-management-aao-bcsc-oculoplastics-aios.html"
     }
   ],
   "tables": [
@@ -435,6 +441,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "dacryocystitis-fig1",
+      "type": "image",
+      "title": "Acute Dacryocystitis Pathophysiology",
+      "src": "v1/kb/media/dacryocystitis-fig1.webp",
+      "alt": "Diagram of lacrimal sac and blocked nasolacrimal duct beside photo of red swollen medial canthus with pus.",
+      "caption": "Diagram of lacrimal obstruction plus photo of medial canthal swelling. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

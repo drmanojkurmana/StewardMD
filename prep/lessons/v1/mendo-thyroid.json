@@ -3,7 +3,7 @@
  "module": "mendo-thyroid",
  "subject": "mrcp-endocrinology",
  "title": "Thyroid disease: core principles for the MRCP and NEET-PG exam",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "Thyroid disease spans a wide range, from **overt hypothyroidism** and **thyrotoxicosis** to subtle compensated or subclinical states. In practice, the first step is a reliable **TSH**, because it is the most sensitive marker in adults without pituitary disease. A low TSH needs free thyroxine and free tri-iodothyronine measured together in the same sample, since T3-predominant thyrotoxicosis can be missed by FT4 alone.",
@@ -141,6 +141,62 @@
      ],
      [
       "Child or thyroid eye disease",
+      "Avoid radioiodine"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "The image pairs two hallmarks of **Graves disease**. Below, both thyroid lobes and the isthmus are diffusely enlarged and richly vascular, forming a large **goitre**. Above, a side view of the orbit shows swollen extraocular muscles pushing the eye forward in **thyroid eye disease**. Recognise this pairing, because radioiodine can worsen the eye disease and a compressing goitre may instead favour surgery.",
+   "say": "Study the two linked structures. The thyroid lobes and isthmus are diffusely enlarged into a large goitre, and the orbit view shows swollen extraocular muscles crowding the eye. This is the classic pairing of Graves disease with thyroid eye disease. It guides therapy. Radioiodine can worsen the eye disease, while a large compressing goitre favours surgery for rapid relief, with beta blockade controlling symptoms meanwhile.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/mendo-thyroid-gen1.webp",
+    "alt": "Front view of an enlarged vascular goitre paired with a side view of the orbit showing swollen eye muscles.",
+    "caption": "Enlarged goitre paired with swollen eye muscles, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Thyroid disease assessment starts with TSH when pituitary disease is not suspected. A low TSH needs free T4 and free T3 together, or T3-predominant thyrotoxicosis is missed. Under 65 and without coronary disease, give a full weight-based dose. Heart disease starts low and rises slowly. After severe illness, TSH may take 6 months to normalise, so do not increase early. Ask about biotin before trusting an odd result. Compressive Graves goitre favours surgery.",
+   "say": "High-yield for the exam: Thyroid disease assessment starts with TSH when pituitary disease is not suspected. A low TSH needs free T4 and free T3 together, or T3-predominant thyrotoxicosis is missed. Under 65 and without coronary disease, give a full weight-based dose. Heart disease starts low and rises slowly. After severe illness, TSH may take 6 months to normalise, so do not increase early. Ask about biotin before trusting an odd result. Compressive Graves goitre favours surgery.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "First test",
+      "TSH if the pituitary is healthy"
+     ],
+     [
+      "Low TSH",
+      "Free T4 and free T3 together"
+     ],
+     [
+      "Under 65, no heart disease",
+      "Full weight-based levothyroxine"
+     ],
+     [
+      "Coronary disease",
+      "Start low and increase slowly"
+     ],
+     [
+      "Slow TSH fall",
+      "May take 6 months"
+     ],
+     [
+      "Biotin",
+      "Can falsely lower TSH or raise hormone"
+     ],
+     [
+      "Compressive goitre",
+      "Thyroidectomy for rapid relief"
+     ],
+     [
+      "Eye disease",
       "Avoid radioiodine"
      ]
     ]

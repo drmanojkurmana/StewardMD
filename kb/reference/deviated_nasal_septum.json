@@ -1,6 +1,7 @@
 {
   "id": "deviated_nasal_septum",
   "name": "Deviated nasal septum",
+  "hyTerms": ["septal cartilage","perpendicular plate of the ethmoid","vomer","maxillary and palatine crests","osteomeatal complex","mucociliary drainage","nasal obstruction","S-shaped deviation","spur","C- or S-shaped bend","dislocation of the caudal septum","referred facial pain","recurrent epistaxis","recurrent sinusitis","anterior rhinoscopy","nasal endoscopy","septoplasty","submucous resection","turbinate reduction","septal haematoma","saddle deformity","CT of the paranasal sinuses","Inferior turbinate hypertrophy","Nasal polyps","Chronic rhinosinusitis","Nasal valve collapse","intranasal corticosteroids","saline irrigation","rebound congestion","Septorhinoplasty","sleep-disordered breathing","blood-stained discharge","cartilage necrosis","compensatory turbinate hypertrophy"],
   "aliases": [
     "DNS",
     "nasal septal deviation",
@@ -106,6 +107,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of deviated nasal septum."
+    },
+    {
+      "id": "deviated_nasal_septum-deviated-nasal-septum-total-management-aao-hns-epos-2020-nice-aoi",
+      "title": "Deviated Nasal Septum Total Management (AAO-HNS / EPOS 2020 / NICE / AOI)",
+      "page": "/kb/pathways/deviated-nasal-septum-total-management-aao-hns-epos-2020-nice-aoi.html"
     }
   ],
   "tables": [
@@ -457,6 +463,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "deviated-nasal-septum-fig1",
+      "type": "image",
+      "title": "Deviated Nasal Septum",
+      "src": "v1/kb/media/deviated-nasal-septum-fig1.webp",
+      "alt": "Nasal endoscopy of deviated septum with spur beside coronal sinus CT scan.",
+      "caption": "Endoscopic and CT views of deviated nasal septum. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

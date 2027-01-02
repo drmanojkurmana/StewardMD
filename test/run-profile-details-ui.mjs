@@ -213,6 +213,7 @@ try {
   // Fill it the way a user would, through the pickers.
   await ev(`var n=document.querySelector('#pfSetupRoot [data-k="name"]'); n.value="Dr Asha Rao"; n.dispatchEvent(new Event("input")); return 1;`);
   await ev(`var i=document.querySelector('#pfSetupRoot [data-k="phone"]'); i.value="9876543210"; i.dispatchEvent(new Event("input")); return 1;`);
+  await ev(`document.querySelector('#pfSetupRoot [data-role-tile="doctor"]').click(); return 1;`); await sleep(200);
   await ev(`document.querySelector('#pfSetupRoot [data-pick="hospital"]').click(); return 1;`); await sleep(2200);
   ok(await ev(`return document.querySelectorAll('#pfSetupRoot .pfs-opt').length > 10;`) === true, "the college/hospital chooser searches the real directory");
   /* Type and tap in ONE evaluation: the chooser re-renders its list on input, so querying the rows

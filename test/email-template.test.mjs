@@ -146,9 +146,9 @@ test("which emails are marketing (unsubscribable) and which are account notices"
   for (const k of ["otp", "reset", "temp", "verified", "reminder", "pro", "failed", "alert"]) assert.equal(await kind(k), "transactional", k);
 });
 
-test("the promotional series: seven editions, 2-3 features each, per-day price, one button", () => {
-  assert.equal(PROMO_EDITIONS.length, 7);
-  assert.equal(new Set(PROMO_EDITIONS).size, 7, "no duplicate ids");
+test("the promotional series: six editions, 2-3 features each, per-day price, one button", () => {
+  assert.equal(PROMO_EDITIONS.length, 6);
+  assert.equal(new Set(PROMO_EDITIONS).size, 6, "no duplicate ids");
   for (const id of PROMO_EDITIONS) {
     const e = promoEdition({}, id);
     assert.equal(e.id, id);
@@ -168,10 +168,13 @@ test("the promotional series: seven editions, 2-3 features each, per-day price, 
   assert.match(all, /₹7 a day/, "trainee at 199 is 7 a day");
 });
 
-test("imaging edition says decision support, never a diagnosis", () => {
-  const e = promoEdition({}, "imaging");
-  assert.match(e.bodyHtml, /decision support/i);
-  assert.match(e.bodyHtml, /never makes a diagnosis/i);
+test("no imaging AI names or claims in any promo or lifecycle email", async () => {
+  assert.equal(promoEdition({}, "imaging"), null, "imaging promo edition is removed");
+  for (const [k, fn] of Object.entries(TEMPLATES)) {
+    const o = await captured(fn);
+    const all = [o.subject, o.title, o.subtitle || "", o.preheader || "", o.bodyHtml || ""].join(" ");
+    assert.doesNotMatch(all, /\b(ThoreX|KardiQ\s*X|SknX|FundX|imaging\s+AI|imaging\s+reads?|imaging\s+suite|reads\s+the\s+picture)\b/i, k);
+  }
 });
 
 /* ── lifecycle: opt-out and the series rules ───────────────────────────────────────────────────── */

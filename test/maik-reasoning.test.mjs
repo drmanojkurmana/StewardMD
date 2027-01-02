@@ -60,6 +60,30 @@ test("extract keeps only explicit, in-pathway, typed findings", async () => {
   assert.equal(r.findings.find(f => f.field === "nausea").confidence, 0.5);
 });
 
+test("extractPatientAnswer fires ONE provider call per turn, even for a valid empty extraction", async () => {
+  // Audit 01-ai: a negative/off-topic answer legitimately yields findings: []. The old
+  // retry-on-empty fired a second LLM extract for every such turn, doubling quota spend.
+  let calls = 0;
+  R.setProvider({
+    next: () => Promise.resolve({}),
+    extract: () => { calls++; return Promise.resolve({ findings: [] }); }
+  });
+  const r = await R.extractPatientAnswer({ pathway: PATHWAY }, "no, nothing like that");
+  assert.deepEqual(r.findings, []);
+  assert.equal(calls, 1, "no constrained retry on a valid empty extraction");
+});
+
+test("extractPatientAnswer fires ONE provider call per turn for an unusable response too", async () => {
+  let calls = 0;
+  R.setProvider({
+    next: () => Promise.resolve({}),
+    extract: () => { calls++; return Promise.resolve(null); }
+  });
+  const r = await R.extractPatientAnswer({ pathway: PATHWAY }, "mumbled answer");
+  assert.deepEqual(r.findings, []);
+  assert.equal(calls, 1);
+});
+
 test("provider throwing never crashes -> fallback question", async () => {
   R.setProvider({ next: () => { throw new Error("boom"); }, extract: () => { throw new Error("boom"); } });
   const q = await R.generateNextQuestion({ pathway: PATHWAY, targetField: "severity" });

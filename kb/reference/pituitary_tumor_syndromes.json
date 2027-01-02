@@ -1,6 +1,7 @@
 {
   "id": "pituitary_tumor_syndromes",
   "name": "Pituitary Tumor Syndromes",
+  "hyTerms": ["monoclonal neoplasms","Gs-alpha mutations","cyclic AMP","USP8 mutation","MENIN","11q13","CDKN1B","PRKAR1A","bitemporal hemianopia","stalk section","hyperprolactinemia","PRL levels above 200 ug/L","hook' artifact","macroprolactin","IGF-1 is the screening test","oral glucose load","Cushing's disease","inferior petrosal sinus sampling","central:peripheral ratio >2","cabergoline or bromocriptine","pegvisomant for acromegaly","incidentalomas","BRAF V600E","Rathke's pouch","Arginine vasopressin deficiency","pituitary apoplexy","cranial nerves III, IV, VI","somatostatin ligands","steroidogenesis inhibitors","Transsphenoidal surgery"],
   "system": "Endocrine",
   "class": "non_infective",
   "chapter": 392,
@@ -207,7 +208,7 @@
   "citations": [
     {
       "id": "c1",
-      "label": "Entry text (no source string recorded in reference.source)",
+      "label": "Entry text (no reference string recorded)",
       "kind": "entry"
     }
   ],
@@ -558,6 +559,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "pituitary-tumor-syndromes-fig1",
+      "type": "image",
+      "title": "Pituitary Tumor Syndromes Overview",
+      "src": "v1/kb/media/pituitary-tumor-syndromes-fig1.webp",
+      "alt": "Diagram showing pituitary tumor compressing optic chiasm causing bitemporal hemianopia, with acromegalic hand and facial features.",
+      "caption": "Key anatomical relations, mass effects, and clinical features of pituitary tumors. Illustration: StewardMD original.",
+      "ar": 1.8349
     }
   ]
 }

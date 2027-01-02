@@ -1,6 +1,7 @@
 {
   "id": "papillary_muscle_rupture",
   "name": "Papillary muscle rupture",
+  "hyTerms": ["ischaemic necrosis of a papillary muscle","posteromedial muscle","single-vessel supply","flail mitral leaflet","torrential mitral regurgitation","flash pulmonary oedema","cardiogenic shock","rapid pressure equalisation","murmur may be soft or absent","few days after infarction","mechanical complication of acute myocardial infarction","transoesophageal","Urgent echocardiography, often transoesophageal","Emergency mitral valve replacement or repair","sodium nitroprusside","intra-aortic balloon counterpulsation","ventricular assist device or ECMO","Post-infarction ventricular septal rupture","Free wall rupture with tamponade","severe mitral regurgitation","Assessment of coronary anatomy"],
   "aliases": [
     "post-infarction papillary muscle rupture"
   ],
@@ -100,6 +101,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of papillary muscle rupture."
+    },
+    {
+      "id": "papillary_muscle_rupture-papillary-muscle-rupture-total-management-acc-aha-2025-acs-esc-2023-acs",
+      "title": "Papillary Muscle Rupture Total Management (ACC/AHA 2025 ACS / ESC 2023 ACS)",
+      "page": "/kb/pathways/papillary-muscle-rupture-total-management-acc-aha-2025-acs-esc-2023-acs.html"
     }
   ],
   "tables": [
@@ -449,6 +455,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "papillary-muscle-rupture-fig1",
+      "type": "image",
+      "title": "Papillary Muscle Rupture Echocardiogram",
+      "src": "v1/kb/media/papillary-muscle-rupture-fig1.webp",
+      "alt": "Apical four chamber echo beside color Doppler with arrows on flail leaflet and mosaic regurgitant jet.",
+      "caption": "Apical four chamber echo showing flail leaflet with torrential eccentric regurgitation jet. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

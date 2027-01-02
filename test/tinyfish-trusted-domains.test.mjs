@@ -9,7 +9,7 @@
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { tinyfishSearch, TRUSTED_MEDICAL_DOMAINS } from "../functions/_search.js";
+import { tinyfishSearch, TRUSTED_MEDICAL_DOMAINS, detectRecencyMinutes } from "../functions/_search.js";
 
 function stubFetch(response) {
   const calls = [];
@@ -20,7 +20,11 @@ function stubFetch(response) {
 
 test("the domain list names real health authorities, journals and guideline bodies, no general web", () => {
   assert.ok(TRUSTED_MEDICAL_DOMAINS.length >= 15, "the list should be a real allow-list, not a token gesture");
-  for (const d of ["who.int", "cdc.gov", "fda.gov", "ncbi.nlm.nih.gov", "nejm.org", "cochranelibrary.com"]) {
+  for (const d of [
+    "who.int", "cdc.gov", "fda.gov", "ncbi.nlm.nih.gov", "nejm.org", "cochranelibrary.com",
+    "cdsco.gov.in", "pib.gov.in", "ncdc.gov.in", "nmc.org.in", "cidrap.umn.edu",
+    "statnews.com", "medpagetoday.com", "healio.com", "ecdc.europa.eu", "mhra.gov.uk", "tga.gov.au"
+  ]) {
     assert.ok(TRUSTED_MEDICAL_DOMAINS.includes(d), `missing ${d}`);
   }
   for (const d of TRUSTED_MEDICAL_DOMAINS) assert.ok(/^[a-z0-9.-]+\.[a-z]{2,}$/i.test(d), `not a bare domain: ${d}`);
@@ -72,4 +76,20 @@ test("FALLBACK (2026-09-18): an empty restricted search retries unrestricted and
     assert.ok(!calls[1].includes("include_domains="), "second call unrestricted");
     assert.deepEqual(r.map((x) => x.site), ["aasld.org", "med.unc.edu"], "forum and lay sites filtered out; .edu kept");
   } finally { global.fetch = realFetch; }
+});
+
+test("recency_minutes is passed for fresh/latest/recall/2026 queries and omitted otherwise", async () => {
+  assert.equal(detectRecencyMinutes("amoxicillin dose adult"), 0);
+  assert.ok(detectRecencyMinutes("latest FDA drug safety communication") > 0);
+  assert.ok(detectRecencyMinutes("recent CDSCO recall") > 0);
+  assert.ok(detectRecencyMinutes("outbreak update today") > 0);
+  assert.ok(detectRecencyMinutes("new drug approved 2026") > 0);
+
+  const s = stubFetch({ ok: true, json: async () => ({ results: [{ title: "CIDRAP", url: "https://www.cidrap.umn.edu/x", snippet: "s", date: "2026-12-02" }] }) });
+  try {
+    const res = await tinyfishSearch({ TINYFISH_API_KEY: "k" }, "outbreak alert", { recencyMinutes: detectRecencyMinutes("outbreak update today") });
+    const params = new URL(s.calls[0].url).searchParams;
+    assert.equal(params.get("recency_minutes"), "10080");
+    assert.equal(res[0].date, "2026-12-02");
+  } finally { s.restore(); }
 });

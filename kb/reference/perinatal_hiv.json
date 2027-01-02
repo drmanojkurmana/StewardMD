@@ -1,6 +1,7 @@
 {
   "id": "perinatal_hiv",
   "name": "Perinatal HIV Infection",
+  "hyTerms": ["CD4 T lymphocytes","Pneumocystis jirovecii pneumonia","virological (nucleic acid) testing","maternal antibodies cross the placenta","failure to thrive","hepatosplenomegaly","co-trimoxazole","combination antiretroviral therapy","CD4 count and percentage","HIV viral load","tuberculosis, hepatitis B and C","generalised lymphadenopathy","Developmental regression","safe infant feeding practices","infant antiretroviral prophylaxis","Maternal antiretroviral therapy","viral suppression","immune recovery","near-normal life expectancy","cytomegalovirus","Primary immunodeficiency disorders","Tuberculosis","breast milk","transplacentally","opportunistic infection","paediatric HIV specialists"],
   "aliases": [
     "mother-to-child HIV transmission",
     "vertical HIV transmission",
@@ -54,11 +55,12 @@
       "Overlooking co-infections such as tuberculosis or hepatitis"
     ],
     "references": [
-      "Nelson Textbook of Pediatrics, 22e"
+      "Nelson Textbook of Pediatrics, 22e",
+      "Panel on Treatment of HIV During Pregnancy and Prevention of Perinatal Transmission: Recommendations for the use of antiretroviral drugs during pregnancy and interventions to reduce perinatal HIV transmission in the United States, infant feeding update, January 2023"
     ],
     "crossLinks": [],
     "management": [
-      "Prevent vertical transmission with maternal antiretroviral therapy to suppress viral load, an appropriate mode of delivery and safe infant feeding practices",
+      "Prevent vertical transmission with maternal antiretroviral therapy to suppress viral load, an appropriate mode of delivery and safe infant feeding practices; the US guideline (January 2023) supports breastfeeding as a shared decision for parents with sustained viral suppression on therapy, with a transmission risk under 1% but not zero",
       "Give the exposed neonate antiretroviral prophylaxis after birth according to the assessed transmission risk",
       "Start combination antiretroviral therapy promptly in any confirmed infected infant, regardless of clinical or immunological status",
       "Provide Pneumocystis jirovecii pneumonia prophylaxis with co-trimoxazole in at-risk and infected infants",
@@ -97,7 +99,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: Prevent vertical transmission with maternal antiretroviral therapy to suppress viral load, an appropriate mode of delivery and safe infant feeding practices"
+          "action": "Targeted management: Prevent vertical transmission with maternal antiretroviral therapy to suppress viral load, an appropriate mode of delivery and safe infant feeding practices; the US guideline (January 2023) supports breastfeeding as a shared decision for parents with sustained viral suppression on therapy, with a transmission risk under 1% but not zero"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -105,6 +107,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of perinatal hiv infection."
+    },
+    {
+      "id": "perinatal_hiv-perinatal-hiv-prevention-infant-infection-total-management-nih-hhs-2024-who-naco-india",
+      "title": "Perinatal HIV Prevention & Infant Infection Total Management (NIH/HHS 2024 / WHO / NACO India)",
+      "page": "/kb/pathways/perinatal-hiv-prevention-infant-infection-total-management-nih-hhs-2024-who-naco-india.html"
     }
   ],
   "tables": [
@@ -416,6 +423,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "perinatal-hiv-fig1",
+      "type": "image",
+      "title": "Perinatal HIV Transmission Mechanism",
+      "src": "v1/kb/media/perinatal-hiv-fig1.webp",
+      "alt": "Medical diagram showing perinatal HIV transmission across maternal blood space, syncytiotrophoblast layer, and placental villus to fetal umbilical vessels.",
+      "caption": "Diagram depicting viral particles traversing syncytiotrophoblast and placental villus into umbilical circulation. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

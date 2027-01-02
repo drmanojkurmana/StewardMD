@@ -1,0 +1,156 @@
+name: Update Scheme Search D1 data
+
+# Applies the AP (Dr. NTR Vaidya Seva) replace + re-seed and the
+# concatenated-price / placeholder cleanup to the live D1 database
+# (stewardmd-govschemes) whenever those SQL files change on main — so merging
+# the PR is the deploy, no terminal needed. Path-filtered so ordinary app
+# changes never touch the database.
+#
+# Order matters: replace/cleanup FIRST, then the 3,713-row seed. Both files
+# are idempotent, so if the seed step fails after the replace step, re-run
+# this workflow (Actions -> Run workflow) and it converges.
+#
+# NOTE: this uses the same CLOUDFLARE_API_TOKEN secret as deploy-worker.yml.
+# That token must have D1 edit permission for stewardmd-govschemes; if it does
+# not, the first wrangler step fails with an auth error and nothing changes —
+# widen the token scope in Cloudflare, then re-run this workflow.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "functions/db/govschemes_replace_ap_2027-01-01.sql"
+      - "functions/db/govschemes_seed_ntr_vaidya_seva.sql"
+      - "functions/db/govschemes_icd_crosswalk.sql"
+      - ".github/workflows/govschemes-d1-update.yml"
+  workflow_dispatch: {}   # also run on demand from the GitHub app → Actions → Run workflow
+
+permissions:
+  contents: read
+
+# Never run two D1 updates at once.
+concurrency:
+  group: govschemes-d1-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    # Gated by the "production" Environment (same as the Worker deploy). If a
+    # required reviewer is configured there, the run waits for a one-tap
+    # approval before touching live data.
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+
+      # Log every distinct absurd amount BEFORE repairing, so unknown tier
+      # combinations (anything other than the one verified Telangana string)
+      # are visible in the Actions log instead of silently zeroed.
+      - name: Pre-check distinct absurd amounts (before repair)
+        uses: cloudflare/wrangler-action@v3
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          wranglerVersion: "4.107.0"
+          command: >-
+            d1 execute stewardmd-govschemes --remote --command
+            "SELECT package_amount, COUNT(*) AS rows_count FROM packages
+            WHERE package_amount >= 10000000
+            GROUP BY package_amount ORDER BY rows_count DESC LIMIT 50"
+
+      - name: Replace AP dataset + clean absurd amounts/placeholders
+        uses: cloudflare/wrangler-action@v3
+        env:
+          # wrangler 4 can't auto-list the account from a resource-scoped API token; supply it.
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          wranglerVersion: "4.107.0"
+          command: d1 execute stewardmd-govschemes --remote --file functions/db/govschemes_replace_ap_2027-01-01.sql
+
+      - name: Seed AP 3,713 packages (2027-01-01 portal export)
+        uses: cloudflare/wrangler-action@v3
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          wranglerVersion: "4.107.0"
+          command: d1 execute stewardmd-govschemes --remote --file functions/db/govschemes_seed_ntr_vaidya_seva.sql
+
+      - name: Create + populate package-ICD crosswalk (source-published codes)
+        uses: cloudflare/wrangler-action@v3
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          wranglerVersion: "4.107.0"
+          command: d1 execute stewardmd-govschemes --remote --file functions/db/govschemes_icd_crosswalk.sql
+
+      - name: Verify AP package count (expect 3713)
+        uses: cloudflare/wrangler-action@v3
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          wranglerVersion: "4.107.0"
+          command: >-
+            d1 execute stewardmd-govschemes --remote --command
+            "SELECT COUNT(*) AS ap_packages FROM packages p
+            JOIN scheme_versions sv ON sv.id = p.scheme_version_id
+            WHERE sv.scheme_id = 'ap-ntr-vaidya-seva'"
+
+      - name: Verify M5.14 is present
+        uses: cloudflare/wrangler-action@v3
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          wranglerVersion: "4.107.0"
+          command: >-
+            d1 execute stewardmd-govschemes --remote --command
+            "SELECT p.speciality_code, p.speciality_name, p.treatment_code,
+            p.treatment_name, p.treatment_type, p.package_amount
+            FROM packages p
+            JOIN scheme_versions sv ON sv.id = p.scheme_version_id
+            WHERE sv.scheme_id = 'ap-ntr-vaidya-seva'
+            AND upper(p.treatment_code) = 'M5.14'"
+
+      - name: Verify no absurd amounts remain (expect 0)
+        uses: cloudflare/wrangler-action@v3
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          wranglerVersion: "4.107.0"
+          command: >-
+            d1 execute stewardmd-govschemes --remote --command
+            "SELECT COUNT(*) AS absurd_amounts FROM packages
+            WHERE package_amount >= 10000000 OR rider_amount >= 10000000"
+
+      - name: Report crosswalk size (source-published ICD mappings)
+        uses: cloudflare/wrangler-action@v3
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          wranglerVersion: "4.107.0"
+          command: >-
+            d1 execute stewardmd-govschemes --remote --command
+            "SELECT COUNT(*) AS crosswalk_rows,
+            COUNT(DISTINCT package_id) AS mapped_packages
+            FROM package_icd_codes"
+
+      - name: Verify Telangana tier repair (M2.30A)
+        uses: cloudflare/wrangler-action@v3
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          wranglerVersion: "4.107.0"
+          command: >-
+            d1 execute stewardmd-govschemes --remote --command
+            "SELECT p.treatment_code, p.treatment_name, p.package_amount,
+            p.rate_tier FROM packages p
+            JOIN scheme_versions sv ON sv.id = p.scheme_version_id
+            WHERE sv.scheme_id = 'telangana-aarogyasri'
+            AND upper(p.treatment_code) = 'M2.30A'"

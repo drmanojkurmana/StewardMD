@@ -1,6 +1,7 @@
 {
   "id": "anti_nmda_receptor_encephalitis",
   "name": "Anti-NMDA receptor encephalitis",
+  "hyTerms": ["GluN1 subunit","cross-linking and internalisation","ovarian teratoma","herpes simplex encephalitis","orofacial and limb dyskinesias","central hypoventilation","autonomic instability","labile blood pressure","cardiac arrhythmia","cerebrospinal fluid testing","extreme delta brush pattern","oligoclonal bands","lymphocytic pleocytosis","tumour removal","corticosteroids, intravenous immunoglobulin, plasma exchange","rituximab or cyclophosphamide","viral-like prodrome","memory failure","mutism","hyperthermia","status epilepticus","Neuroleptic malignant syndrome","serotonin syndrome","catatonia"],
   "aliases": [
     "anti-NMDAR encephalitis",
     "NMDA receptor antibody encephalitis",
@@ -60,11 +61,12 @@
     "references": [
       "Bradley and Daroff's Neurology in Clinical Practice",
       "Adams and Victor's Principles of Neurology",
-      "Continuum: Autoimmune Neurology"
+      "Continuum: Autoimmune Neurology",
+      "Abboud H, et al. Autoimmune encephalitis: proposed best practice recommendations for diagnosis and acute management. J Neurol Neurosurg Psychiatry 2021;92(7):757-768"
     ],
     "crossLinks": [],
     "management": [
-      "First-line immunotherapy with corticosteroids, intravenous immunoglobulin or plasma exchange, escalating promptly to rituximab or cyclophosphamide when response is inadequate",
+      "First-line immunotherapy with corticosteroids, intravenous immunoglobulin or plasma exchange, escalating promptly when response is inadequate, with rituximab the preferred second-line agent (cyclophosphamide an alternative and tocilizumab used as rescue)",
       "Detect and remove an associated ovarian teratoma, which accelerates recovery",
       "Intensive-care management of autonomic instability, central hypoventilation and cardiac arrhythmia, with ventilatory support as needed",
       "Antiseizure medication for seizures and cautious symptomatic control of severe dyskinesias and agitation",
@@ -102,7 +104,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: First-line immunotherapy with corticosteroids, intravenous immunoglobulin or plasma exchange, escalating promptly to rituximab or cyclophosphamide when response is inadequate"
+          "action": "Targeted management: First-line immunotherapy with corticosteroids, intravenous immunoglobulin or plasma exchange, escalating promptly when response is inadequate, with rituximab the preferred second-line agent (cyclophosphamide an alternative and tocilizumab used as rescue)"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -110,6 +112,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of anti-nmda receptor encephalitis."
+    },
+    {
+      "id": "anti_nmda_receptor_encephalitis-anti-nmda-receptor-encephalitis-total-management-dalmau-ae-alliance-ean",
+      "title": "Anti-NMDA Receptor Encephalitis Total Management (Dalmau / AE Alliance / EAN)",
+      "page": "/kb/pathways/anti-nmda-receptor-encephalitis-total-management-dalmau-ae-alliance-ean.html"
     }
   ],
   "tables": [
@@ -139,7 +146,7 @@
         ],
         [
           "Management Strategy",
-          "First-line immunotherapy with corticosteroids, intravenous immunoglobulin or plasma exchange, escalating promptly to rituximab or",
+          "First-line steroids, IVIG or plasma exchange; escalate promptly, rituximab preferred second line",
           "Core treatment modality"
         ],
         [
@@ -469,6 +476,26 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "anti-nmda-receptor-encephalitis-fig1",
+      "type": "image",
+      "title": "Anti-NMDA Receptor Encephalitis Pathophysiology",
+      "src": "v1/kb/media/anti-nmda-receptor-encephalitis-fig1.webp",
+      "alt": "Diagram showing ovarian teratoma inducing autoantibodies against hippocampal NMDA receptors, causing antibody cross-linking and synaptic receptor internalization.",
+      "caption": "Illustration of ovarian teratoma autoantibodies mediating synaptic NMDA receptor internalization in hippocampus. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "anti-nmda-receptor-encephalitis-fig2",
+      "type": "image",
+      "title": "Extreme Delta Brush EEG",
+      "src": "v1/kb/media/anti-nmda-receptor-encephalitis-fig2.webp",
+      "alt": "Multichannel EEG with bipolar derivations and magnified inset showing rhythmic delta slow wave with superimposed fast beta burst labeled extreme delta brush pattern.",
+      "caption": "EEG showing extreme delta brush with slow waves and beta bursts. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

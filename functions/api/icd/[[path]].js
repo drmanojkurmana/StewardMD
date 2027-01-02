@@ -9,10 +9,16 @@
  *
  * Routes (GET only):
  *   /api/icd/search?q=&system=&limit=   -> { results:[{id,system,code,title,chapter,is_leaf}] }
- *   /api/icd/code/<id>                  -> the single code row, or 404
+ *   /api/icd/code/<id>                  -> the single code row + scheme_packages[] (government
+ *                                          scheme packages applicable to this code, exact +
+ *                                          children; [] when none/unmapped), or 404
  */
 import * as repo from "../../_icd_repo.js";
-import { cfAccessEmail } from "../../_fbauth.js";
+import * as schemesRepo from "../../_schemes_repo.js";
+import { cfAccessEmail, verifiedClaimsFor } from "../../_fbauth.js";
+import { verifyAppCheck } from "../../_appcheck.js";
+import { tokenMatch } from "../../_adminauth.js";
+import { liveStaffSession } from "../../_opd_org_store.js";
 
 const json = (obj, opts) => {
   opts = opts || {};
@@ -23,16 +29,18 @@ const json = (obj, opts) => {
 };
 const PUB_CACHE = "public, max-age=3600"; // static WHO/CMS reference data - safe to cache longer than scheme rates
 
-// Same coarse app gate as functions/api/schemes/[[path]].js.
+// Same coarse app gate as functions/api/schemes/[[path]].js, plus hospital staff: wardsynq.com has no App Check.
 async function authorise(request, env) {
-  if (await cfAccessEmail(request, env)) return true;   // a VERIFIED Access JWT; the bare email header is forgeable
+  if (await cfAccessEmail(request, env)) return true;
   const tok = request.headers.get("X-App-Token");
-  if (env.GHIS_APP_TOKEN && tok === env.GHIS_APP_TOKEN) return true;
-  if (env.GHIS_APP_TOKEN === undefined && env.AI_APP_TOKEN && tok === env.AI_APP_TOKEN) return true;
-  const o = request.headers.get("Origin") || "";
-  // wardsynq.com's worker forwards /api/* with this Origin (wardsynq/site/_worker.js). Refused, the
-  // ward's code search there came back empty and read as "no matching code".
-  return o === "https://stewardmd.in" || o === "https://www.stewardmd.in" || o === "https://wardsynq.com" || o === "https://localhost" || o === "capacitor://localhost" || o === "";
+  if (tokenMatch(tok || "", env.GHIS_APP_TOKEN)) return true;
+  const claims = await verifiedClaimsFor(request, env).catch(() => null);
+  if (claims && claims.sub) return true;
+  if (await verifyAppCheck(request, env).catch(() => null)) return true;
+  const staff = env.QUEUE_STAFF_ENABLED === "1" && request.headers.get("X-Staff-Token");
+  const ss = staff ? await liveStaffSession(env, staff, Date.now()).catch(() => null) : null; // revoked, disabled or owing two-step = no session
+  if (ss && ss.member && ss.member.active && !ss.mfaSetupOnly) return true;
+  return false; // Origin (incl. empty) never authorizes: any HTTP client can forge/omit it
 }
 
 function validQuery(raw) {
@@ -73,7 +81,14 @@ export async function onRequest(context) {
     const body = await safeRead(request, env, {}, async () => {
       const row = await repo.getCodeById(env, id);
       if (!row) { status = 404; return { error: "not_found" }; }
-      return row;
+      // Bidirectional crosswalk: scheme packages applicable to this ICD code.
+      // GOVSCHEMES_DB is a separate D1 binding; absent/error degrades to []
+      // (the code detail itself must never fail because schemes are down).
+      let schemePackages = [];
+      try {
+        schemePackages = await schemesRepo.searchPackagesByIcd(env, { code: row.code, system: row.system, limit: 40 });
+      } catch (e) { schemePackages = []; }
+      return Object.assign({}, row, { scheme_packages: schemePackages });
     });
     return json(body, { status, cache: (status === 200 && !body.error) ? PUB_CACHE : "no-store" });
   }

@@ -1,8 +1,8 @@
 {
- "module": "bio-etc-oxphos",
+ "module": "bio-oxidation-etc",
  "subject": "biochemistry",
  "title": "Mitochondrial bioenergetics: electron transport chain complexes, proton gradient and uncoupling",
- "minutes": 6,
+ "minutes": 5,
  "refs": [
   "Lehninger Principles of Biochemistry 8th ed",
   "Medical Biochemistry 5th ed"
@@ -72,6 +72,17 @@
    }
   },
   {
+   "tx": "**ATP synthase**, or **Complex V**, is a rotary motor driven by proton re entry into the matrix. The membrane embedded **F0** subunit forms the proton channel, while the **F1** head in the matrix holds catalytic alpha beta pairs. Proton flow spins the rotor and gamma shaft, forcing conformational changes that condense ADP and phosphate into ATP.",
+   "say": "This render shows ATP synthase in the membrane with protons flowing through the F0 channel and the gamma shaft turning inside the alpha beta head, releasing ATP from ADP and phosphate. The F0 domain forms the proton channel while the F1 domain in the matrix carries out synthesis. Each proton transit drives rotation that powers ATP formation.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/bio-etc-oxphos-gen1.webp",
+    "alt": "Membrane embedded ATP synthase with proton flow through its channel driving a rotating shaft and head releasing ATP from ADP.",
+    "caption": "ATP synthase converting proton flow into ATP, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Chemical **uncouplers** dissipate the mitochondrial proton gradient without inhibiting electron transport chain complexes. Compounds like 2,4-dinitrophenol and high-dose aspirin act as lipophilic protonophores, picking up protons in the intermembrane space and freely diffusing across the inner membrane into the matrix. This collapses the proton-motive force, abolishing ATP synthesis while accelerating oxygen consumption and converting electron transfer energy entirely into heat.",
    "say": "Uncouplers collapse the proton gradient without blocking electron transport. Lipophilic compounds like 2,4-dinitrophenol and toxic aspirin doses shuttle protons across the inner membrane into the matrix. This abolishes ATP synthesis while maximizing oxygen use and releasing energy as heat.",
    "vis": {
@@ -126,6 +137,51 @@
       "Aspirin overdose",
       "Weak acid uncoupling at high doses",
       "Fever, tachypnea, mixed respiratory/metabolic acidosis"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Complex I pumps protons and is inhibited by rotenone, while Complex II transfers electrons from succinate through FAD without pumping protons. Cytochrome c oxidase (Complex IV) is inhibited by cyanide, carbon monoxide, and sodium azide. Oligomycin inhibits ATP synthase (Complex V). Chemical uncouplers such as 2,4-dinitrophenol dissipate the inner mitochondrial membrane proton gradient, stimulating oxygen consumption while dissipating energy as heat.",
+   "say": "High-yield for the exam: Complex I pumps protons and is inhibited by rotenone, while Complex II transfers electrons from succinate through FAD without pumping protons. Cytochrome c oxidase Complex IV is inhibited by cyanide, carbon monoxide, and sodium azide. Oligomycin inhibits ATP synthase Complex V. Chemical uncouplers such as 2,4-dinitrophenol dissipate the inner mitochondrial membrane proton gradient, stimulating oxygen consumption while dissipating energy as heat.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Complex I inhibitor",
+      "Rotenone, amytal, and piericidin A block electron transfer to ubiquinone"
+     ],
+     [
+      "Complex II distinction",
+      "Succinate dehydrogenase contains FAD, transfers to CoQ without pumping protons"
+     ],
+     [
+      "Complex III inhibitor",
+      "Antimycin A blocks electron transfer from cytochrome b to c1"
+     ],
+     [
+      "Complex IV inhibitors",
+      "Cyanide, carbon monoxide, and azide arrest cytochrome a/a3 electron transfer"
+     ],
+     [
+      "Complex V inhibitor",
+      "Oligomycin binds F0 subunit, blocking proton channel and halting ATP synthesis"
+     ],
+     [
+      "Chemical uncoupling agents",
+      "2,4-dinitrophenol and aspirin overdose dissipate proton electrochemical gradient into heat"
+     ],
+     [
+      "Physiological uncoupler",
+      "Thermogenin (UCP-1) in brown adipose tissue generates non-shivering infant thermogenesis"
+     ],
+     [
+      "Cyanide toxicity antidote",
+      "Amyl nitrite and sodium thiosulfate induce methemoglobin, binding circulating cyanide"
      ]
     ]
    }

@@ -1,6 +1,7 @@
 {
   "id": "ischemic_stroke",
   "name": "Acute ischemic stroke",
+  "hyTerms": ["excitotoxicity","reactive oxygen species","TOAST","Cardioembolism","atrial fibrillation","lipohyalinosis","microatheroma","lacunar","border-zone ischemia","ischemic penumbra","infarct core","FAST","vertebral dissection","cryptogenic","NIHSS","thrombolysis","thrombectomy","large-vessel occlusion","malignant MCA","hemicraniectomy","hyperdense MCA sign","DWI-MRI","patent foramen ovale","permissive hypertension","haemorrhagic transformation","dual antiplatelet therapy","transcranial Doppler","CT/MR perfusion imaging","diffusion-weighted imaging","Catheter cerebral angiography","Cerebral venous sinus thrombosis","modified Rankin","stroke unit"],
   "class": "non_infective",
   "system": "Neurology / Vascular",
   "coding": {
@@ -30,7 +31,7 @@
     "reasoningTemplate": "Acute focal neurological deficit favours a vascular event; image urgently and check the stroke pathway."
   },
   "redFlags": [
-    "Time-critical — thrombolysis/thrombectomy window"
+    "Time-critical: thrombolysis/thrombectomy window"
   ],
   "investigations": [
     {
@@ -198,6 +199,11 @@
         }
       ],
       "caption": "Clinical decision and evaluation pathway for acute ischemic stroke."
+    },
+    {
+      "id": "ischemic_stroke-acute-ischaemic-stroke-total-management-2026-aha-asa",
+      "title": "Acute Ischaemic Stroke Total Management (2026 AHA/ASA)",
+      "page": "/kb/pathways/acute-ischaemic-stroke-total-management-2026-aha-asa.html"
     }
   ],
   "tables": [
@@ -269,11 +275,6 @@
       "kind": "entry"
     },
     {
-      "id": "c2",
-      "label": "Tables PDF, Table 370-1",
-      "kind": "user-supplied"
-    },
-    {
       "id": "c3",
       "label": "Merck Manual Professional, Ischemic Stroke",
       "kind": "web",
@@ -281,18 +282,9 @@
     },
     {
       "id": "c4",
-      "label": "Tables PDF, Table 26-1",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c5",
-      "label": "Tables PDF, Table 347-6",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c6",
-      "label": "Tables PDF, Table 58-3",
-      "kind": "user-supplied"
+      "label": "AHA/ASA 2026 Guideline for the Early Management of Patients With Acute Ischemic Stroke",
+      "kind": "web",
+      "url": "https://www.ahajournals.org/doi/10.1161/STR.0000000000000513"
     }
   ],
   "valueTables": [
@@ -649,10 +641,22 @@
               "text": "Withhold if any present"
             },
             {
-              "text": "BP above 185/110 despite treatment; platelets below 100,000; HCT below 25%; glucose below 50 or above 400 mg/dL; heparin within 48 h with long PTT or high INR; rapidly improving symptoms; stroke or head injury within 3 months; prior ICH; major surgery within 14 days; minor symptoms; GI bleed within 21 days; recent MI; coma or stupor"
+              "text": "Current intracranial haemorrhage; extensive clear hypodensity on CT; BP above 185/110 despite treatment; platelets below 100,000; INR above 1.7, aPTT above 40 s or PT above 15 s; moderate or severe head injury, or intracranial or spinal surgery, within 14 days; spinal cord injury within 3 months; intra-axial brain tumour; infective endocarditis; aortic arch dissection; amyloid antibody treatment; minor non-disabling symptoms"
             }
           ],
-          "cite": "c2"
+          "cite": "c4"
+        },
+        {
+          "parameter": "Thrombolysis: decide case by case",
+          "cells": [
+            {
+              "text": "Weigh benefit against bleeding risk"
+            },
+            {
+              "text": "Previous ICH; ischaemic stroke within 3 months; moderate or severe head injury, or intracranial or spinal surgery, 14 days to 3 months ago; major non-CNS surgery within 10 days; GI or GU bleed within 21 days; active cancer; DOAC within 48 h; STEMI within 3 months"
+            }
+          ],
+          "cite": "c4"
         },
         {
           "parameter": "Administration and post-lysis care",
@@ -787,7 +791,7 @@
           "cite": "c1"
         }
       ],
-      "footnote": "Source conflict: the Tables PDF lists BP above 185/110 as a lysis contraindication, while Merck states a pre-lysis target below 185/105 (and also lists 185/110 as an exclusion). Tables PDF uses a 3 h window; Merck notes some experts extend to 4.5 h."
+      "footnote": "Source conflict: the Harrison table lists BP above 185/110 as a lysis contraindication, while Merck states a pre-lysis target below 185/105 (and also lists 185/110 as an exclusion). Harrison tables use a 3 h window; Merck notes some experts extend to 4.5 h."
     },
     {
       "id": "ischemic_stroke-ddx-2",
@@ -1345,6 +1349,35 @@
           "label": "No"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "ischemic-stroke-fig1",
+      "type": "image",
+      "title": "Acute Ischaemic Stroke Pathophysiology",
+      "src": "v1/kb/media/ischemic-stroke-fig1.webp",
+      "alt": "Coronal brain illustration demonstrating thromboembolic occlusion of the middle cerebral artery, showing an irreversible central infarct core, surrounding salvageable ischaemic penumbra with collateral circulation, and cytotoxic oedema.",
+      "caption": "Illustration of middle cerebral artery occlusion, central core infarction, and ischaemic penumbra. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "ischemic-stroke-fig2",
+      "type": "image",
+      "title": "Ischemic Stroke Penumbra and Territories",
+      "src": "v1/kb/media/ischemic-stroke-fig2.webp",
+      "alt": "Neurological illustration detailing coronal brain infarct core necrosis versus salvageable penumbra within middle cerebral artery territory, correlated with circle of Willis anatomy and cortical functional maps.",
+      "caption": "Diagram comparing ischemic core and penumbra alongside cerebral arterial distribution territories. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "ischemic-stroke-fig3",
+      "type": "image",
+      "title": "Acute MCA Infarct MRI",
+      "src": "v1/kb/media/ischemic-stroke-fig3.webp",
+      "alt": "Axial brain MRI with DWI bright hyperintensity and matching dark ADC hypointensity in right MCA territory.",
+      "caption": "Brain DWI and ADC MRI showing acute right MCA infarct. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

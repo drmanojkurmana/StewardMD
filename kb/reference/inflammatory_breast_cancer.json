@@ -1,0 +1,249 @@
+{
+  "id": "inflammatory_breast_cancer",
+  "name": "Inflammatory breast cancer",
+  "hyTerms": [
+    "Core biopsy of the breast",
+    "Skin punch biopsy",
+    "Mammography and ultrasound",
+    "Breast MRI",
+    "PET-CT, or CT with bone scan",
+    "Photographs before treatment",
+    "Mastitis or breast abscess",
+    "Cellulitis",
+    "Locally advanced breast cancer with secondary skin change",
+    "Drug treatment first",
+    "Modified radical mastectomy",
+    "Radiotherapy",
+    "Lymphoedema care",
+    "Metastatic disease"
+  ],
+  "aliases": [
+    "IBC",
+    "T4d breast cancer",
+    "carcinoma erysipeloides"
+  ],
+  "class": "non_infective",
+  "system": "Breast / Oncology",
+  "specialty": "Medical Oncology / Breast Surgery",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Inflammatory breast cancer, best practice in the community setting. npj Breast Cancer, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "A fast-growing breast cancer that looks like infection: red, swollen, warm breast with peau d'orange developing within 6 months",
+      "Redness and swelling involve at least a third of the breast, and often no lump can be felt",
+      "A breast infection that has not improved after about a week of treatment needs imaging and biopsy",
+      "It is at least stage III at diagnosis, and 30 to 40 percent already have distant spread",
+      "It makes up about 2 to 6 percent of breast cancers in the United States"
+    ],
+    "pathophysiology": "Cancer cells block the lymph channels of the breast skin, causing swelling and redness without infection. Finding tumour in skin lymphatics supports the diagnosis but is not required if clinical criteria are met.",
+    "additionalDifferentials": [
+      "Mastitis or breast abscess: Improves with antibiotics",
+      "Cellulitis",
+      "Locally advanced breast cancer with secondary skin change: Slower onset"
+    ],
+    "additionalInvestigations": [
+      "Core biopsy of the breast: Confirms invasive cancer and gives receptor and HER2 status",
+      "Skin punch biopsy: May show tumour in dermal lymphatics",
+      "Mammography and ultrasound: Skin thickening, increased density and enlarged nodes",
+      "Breast MRI: Most sensitive test for the primary tumour",
+      "PET-CT, or CT with bone scan: Looks for spread",
+      "Photographs before treatment: Record skin changes for planning surgery and radiotherapy"
+    ],
+    "redFlags": [
+      "Red swollen breast outside breastfeeding",
+      "No improvement after a week of antibiotics",
+      "Nipple inversion or enlarged armpit nodes"
+    ],
+    "prognosis": "Five-year survival is about 40 percent in older series and about 55 percent in patients who received all three treatments.",
+    "pitfalls": [
+      "Repeated antibiotics without biopsy",
+      "Being reassured by a normal mammogram or absent lump",
+      "Missing redness on dark skin",
+      "Operating before drug treatment"
+    ],
+    "management": [
+      "Drug treatment first: Anthracycline then taxane, with dual HER2 blockade if HER2 positive",
+      "Modified radical mastectomy: Standard surgery; breast conservation and immediate reconstruction are generally avoided",
+      "Radiotherapy: Chest wall and regional nodes for all patients after mastectomy",
+      "Lymphoedema care: Early screening, since about half are affected",
+      "Metastatic disease: Individual plan with systemic treatment"
+    ],
+    "references": [
+      "Inflammatory breast cancer, best practice in the community setting. npj Breast Cancer, 2025. https://pmc.ncbi.nlm.nih.gov/articles/PMC12145426/"
+    ],
+    "crossLinks": [
+      "breast_cancer",
+      "mammary_paget_disease",
+      "granulomatous_mastitis"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Inflammatory breast cancer, best practice in the community setting. npj Breast Cancer, 2025",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12145426/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "inflammatory_breast_cancer-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Core biopsy of the breast",
+          "cells": [
+            {
+              "text": "Confirms invasive cancer and gives receptor and HER2 status"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Skin punch biopsy",
+          "cells": [
+            {
+              "text": "May show tumour in dermal lymphatics"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Mammography and ultrasound",
+          "cells": [
+            {
+              "text": "Skin thickening, increased density and enlarged nodes"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Breast MRI",
+          "cells": [
+            {
+              "text": "Most sensitive test for the primary tumour"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "PET-CT, or CT with bone scan",
+          "cells": [
+            {
+              "text": "Looks for spread"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Photographs before treatment",
+          "cells": [
+            {
+              "text": "Record skin changes for planning surgery and radiotherapy"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "inflammatory_breast_cancer-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Mastitis or breast abscess",
+          "cells": [
+            {
+              "text": "Improves with antibiotics"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Locally advanced breast cancer with secondary skin change",
+          "cells": [
+            {
+              "text": "Slower onset"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "inflammatory_breast_cancer-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Drug treatment first",
+          "cells": [
+            {
+              "text": "Anthracycline then taxane, with dual HER2 blockade if HER2 positive"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Modified radical mastectomy",
+          "cells": [
+            {
+              "text": "Standard surgery; breast conservation and immediate reconstruction are generally avoided"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Radiotherapy",
+          "cells": [
+            {
+              "text": "Chest wall and regional nodes for all patients after mastectomy"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Lymphoedema care",
+          "cells": [
+            {
+              "text": "Early screening, since about half are affected"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Metastatic disease",
+          "cells": [
+            {
+              "text": "Individual plan with systemic treatment"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

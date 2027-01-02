@@ -26,7 +26,7 @@
  "issues": [
   "Second reader 2026-09-26: all 228 cells, all 49 row n values and all 49 counts re-read against the rotated page images (scale 3.5), each value read before comparing; 0 transcription errors, nothing corrected. The 7 intrinsic cells (enterococcal 'Gentamicin' 17, 50, 42, 50, 50 and 100%, and OPD urine Enterococcus cefotaxime 100%) are printed as recorded.",
   "Isolate numbers: every printed percentage can come from its row n except OPD urine Klebsiella cefepime 87% (n=36; 31 of 36 is 86.1%). With n/6, 39 of 48 rows fit (S. Typhi, n=20, not divisible), and in several rows n/6 is the smallest number of isolates that gives all printed values (ICU pneumonia Pseudomonas, n=408: 62, 56, 53 and 43% need at least 68 = 408/6). Rows that do not fit n/6: ICU BSI Enterococcus, ICU SSTI Pseudomonas and E. coli, ward BSI S. aureus, Enterococcus, Klebsiella and Pseudomonas, OPD urine E. coli and Klebsiella.",
-  "The source prints a second, different count for the same strata: the department-wise distribution charts (pp35 to 37) give exactly half of each box's organism numbers in their ICU columns (blood 21, 15, 12, 12, 3, 3 against 42, 30, 24, 24, 6, 6; urine and pus likewise) and, summed over departments, for ward blood and for ward plus OPD urine; every label on those charts is a multiple of 3. The only wording about n is 'Total no. of isolates' in each box and 'organisms isolated in the Microbiology laboratory over last 6 months' (p6); nothing says whether isolates, tests or samples were counted. n left as printed.",
+  "The reference prints a second, different count for the same strata: the department-wise distribution charts (pp35 to 37) give exactly half of each box's organism numbers in their ICU columns (blood 21, 15, 12, 12, 3, 3 against 42, 30, 24, 24, 6, 6; urine and pus likewise) and, summed over departments, for ward blood and for ward plus OPD urine; every label on those charts is a multiple of 3. The only wording about n is 'Total no. of isolates' in each box and 'organisms isolated in the Microbiology laboratory over last 6 months' (p6); nothing says whether isolates, tests or samples were counted. n left as printed.",
   "Lead 2026-09-26: n set to unknown on 49 rows and 49 counts moved to excluded, on the second reader's evidence that the printed isolate numbers are not the numbers tested."
  ],
  "rows": [
@@ -1056,7 +1056,7 @@
     "tetracycline": "Tetracycline",
     "ciprofloxacin": "Ciproflaxacin"
    },
-   "note": "Printed as: \"Vancomycin (=Amoxyclav=Cefotaxime (=Nitrofurantoin=Linezolid)(100%)/ Penicillin(75%)/ Gentamicin(=Tetracycline) (50 %)/ Ciproflaxacin(25 %)\". A drug named in brackets with \"=\" has the same percentage as the drug before it. The bracket after cefotaxime is not closed in the source; all five drugs in the first group are read as 100%. Gentamicin is printed without \"high level\"; recorded as gentamicin. Printed n = 24 (not used; see the file notes).",
+   "note": "Printed as: \"Vancomycin (=Amoxyclav=Cefotaxime (=Nitrofurantoin=Linezolid)(100%)/ Penicillin(75%)/ Gentamicin(=Tetracycline) (50 %)/ Ciproflaxacin(25 %)\". A drug named in brackets with \"=\" has the same percentage as the drug before it. The bracket after cefotaxime is not closed in the reference; all five drugs in the first group are read as 100%. Gentamicin is printed without \"high level\"; recorded as gentamicin. Printed n = 24 (not used; see the file notes).",
    "specimen_as_printed": "Complicated Urinary Tract Infections (cUTI)"
   },
   {

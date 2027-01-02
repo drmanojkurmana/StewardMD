@@ -1,0 +1,113 @@
+{
+ "id": "acute-otitis-media-adult",
+ "title": "Acute otitis media in adults",
+ "subject": "ophthalmology-ent",
+ "population": "Adults",
+ "basis": "international",
+ "aliases": [
+  "Acute otitis media in adults",
+  "Adult AOM",
+  "Acute middle ear infection"
+ ],
+ "summary": "Confirm acute bulging tympanic membrane on otoscopy, give prompt analgesia plus high-dose oral amoxicillin (or amoxicillin-clavulanate if recent antibiotics/severe), and evaluate any adult with persistent unilateral effusion for a nasopharyngeal mass.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Rapid-onset (<48 h) ear pain (otalgia), muffled hearing/ear fullness, often following an upper respiratory viral illness.",
+    "Otoscopy shows a bulging, erythematous or opaque tympanic membrane with reduced mobility (or acute otorrhoea from spontaneous perforation).",
+    "Systemic fever or malaise may accompany severe infection.",
+    "Red flags: postauricular swelling/erythema (mastoiditis), vertigo, facial nerve palsy, severe headache, or meningism."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Provide immediate oral analgesia (paracetamol or ibuprofen), pain relief is the top immediate priority.",
+    "Perform careful otoscopy (remove obstructing wax gently if needed) to distinguish AOM from otitis externa (tragal tenderness) or simple myringitis.",
+    "Check mastoid tenderness, cranial nerve VII, eye movements, and meningism to rule out suppurative complications.",
+    "Start oral antibiotic therapy promptly (unlike mild childhood AOM, adult AOM is generally treated with antibiotics)."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Clinical diagnosis by otoscopy (pneumatic otoscopy if available); no routine labs or imaging.",
+    "Ear swab for culture only if persistent otorrhoea fails first-line therapy.",
+    "ENT nasopharyngoscopy + audiometry if middle ear effusion persists >6 to 8 weeks in an adult (to exclude nasopharyngeal carcinoma)."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "First-line: High-dose oral amoxicillin for 5 to 7 days (10 days if severe or tympanic perforation).",
+    "Second-line (antibiotics in past 30 days, purulent conjunctivitis, or failure at 48 to 72 hours): Amoxicillin-clavulanate for 7 to 10 days.",
+    "Supportive: Oral analgesics, short-term nasal saline/decongestant for nasal congestion; keep ear dry if perforated.",
+    "Reassess at 48 to 72 hours if pain or fever fails to improve."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Suspected acute mastoiditis, facial nerve palsy, labyrinthitis/vertigo, or intracranial complication (meningitis, sigmoid sinus thrombosis, brain abscess), urgent ENT/hospital admission for IV ceftriaxone.",
+    "Recurrent adult AOM or unilateral middle ear effusion persisting >6 to 8 weeks (ENT referral for nasopharyngoscopy)."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Prescribing aminoglycoside ear drops when the tympanic membrane is perforated (ototoxic).",
+    "Failing to follow up an adult with persistent unilateral otitis media with effusion (can be the first sign of nasopharyngeal carcinoma).",
+    "Using macrolides (azithromycin) as first-line when local S. pneumoniae resistance is high."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Amoxicillin (1st-line)",
+   "dose": "500 to 1,000 mg PO TDS (or 875 to 1,000 mg PO BID) x 5 to 7 days (10 days if severe)."
+  },
+  {
+   "name": "Amoxicillin-clavulanate (2nd-line / recent antibiotics)",
+   "dose": "875/125 mg PO BID (or 625 mg PO TDS) x 7 to 10 days."
+  },
+  {
+   "name": "Penicillin allergy (non-severe)",
+   "dose": "Cefuroxime axetil 500 mg PO BID x 5 to 7 days OR Cefdinir 300 mg PO BID x 5 to 7 days. Severe allergy: Doxycycline 100 mg PO BID x 7 days or Levofloxacin 750 mg PO OD x 5 days (adults only)."
+  },
+  {
+   "name": "Analgesia",
+   "dose": "Paracetamol 500 to 1,000 mg PO q6 to 8h PRN (max 4 g/day) or Ibuprofen 400 mg PO q8h with food."
+  },
+  {
+   "name": "Child dose reference",
+   "dose": "Amoxicillin 80 to 90 mg/kg/day PO div BID (max 2 g/dose) x 5 to 10 days."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "CrCl 10 to 30 mL/min: Amoxicillin 500 mg PO q12h; avoid 875 mg amox-clav tab if CrCl <30 mL/min (use 500/125 mg q12h)."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "Amoxicillin, amox-clav, and cefuroxime are safe; avoid doxycycline and fluoroquinolones."
+  }
+ ],
+ "sources": [
+  {
+   "org": "American Academy of Pediatrics",
+   "title": "The diagnosis and management of acute otitis media",
+   "year": 2013,
+   "url": "https://doi.org/10.1542/peds.2012-3488"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

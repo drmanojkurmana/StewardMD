@@ -3,7 +3,7 @@
  "module": "cm-child-health",
  "subject": "community-medicine",
  "title": "Neonatal, infant and under-five health: key indicators and programmes",
- "minutes": 5,
+ "minutes": 6,
  "steps": [
   {
    "tx": "The **infant mortality rate** is the number of deaths under one year of age in a year per 1000 live births in the same year. The **neonatal mortality rate** counts deaths within the first 28 days of life per 1000 live births. The **perinatal mortality rate** covers late stillbirths of 28 weeks or more plus early neonatal deaths in the first week, per 1000 live births. Know the denominator for each: live births for the infant and neonatal rates, and live births again for perinatal in standard Indian teaching.",
@@ -45,6 +45,17 @@
    "vis": null
   },
   {
+   "tx": "The photo shows **kangaroo mother care** with the baby held **skin to skin** on the chest and wrapped for **thermal care**. Nursing starts early with only breast milk and no water for the first months. A planned early discharge with follow up completes the bundle. The image links warmth, exclusive feeding and close review to newborn survival.",
+   "say": "The photo shows kangaroo mother care at the bedside. The baby lies skin to skin on the mothers chest, wrapped for warmth with a cap in place. Nursing begins early with only breast milk and no water for the first six months. Planned early discharge with follow up completes the package. This simple bundle supports warmth, feeding and survival.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/cm-child-health-gen1.webp",
+    "alt": "A mother holds her newborn against her chest in a hospital chair with cap and wrap keeping the baby warm.",
+    "caption": "Bedside view of warm skin contact and early nursing Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "An **under five clinic** provides preventive, promotive, curative and referral services in one place. Weight is recorded monthly in the first year, every two months in the second year and every three months thereafter up to five to six years. Plotting weight on a **growth chart** helps detect early growth failure. Maternal factors such as anaemia, age under 18 or over 35, a last birth less than two years earlier, and more than four previous children harm child health, while haemoglobin of 12 g/dL is normal in India.",
    "say": "An under five clinic provides preventive, promotive, curative and referral services in one place. Weight is recorded monthly in the first year, every two months in the second year and every three months after that up to five to six years. Plotting weight on a growth chart helps detect early growth failure. A haemoglobin of 12 grams per decilitre is normal in Indian women.",
    "vis": {
@@ -53,6 +64,51 @@
     "alt": "A standard WHO weight-for-age growth chart for boys or girls, with age on the x-axis and weight on the y-axis, displaying percentile curves and a plotted line indicating growth failure.",
     "caption": "Under-five growth chart showing weight-for-age monitoring",
     "ar": 1.8349
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Infant mortality counts deaths under one year per 1000 live births, and neonatal mortality counts deaths within 28 days on the same denominator. Perinatal mortality adds late stillbirths at 28 weeks to first week deaths. Child survival index subtracts under five mortality from 1000, then divides by ten. IMNCI sends pink cases for urgent referral care.",
+   "say": "High-yield for the exam: Infant mortality counts deaths under one year per 1000 live births, and neonatal mortality counts deaths within 28 days on the same denominator. Perinatal mortality adds late stillbirths at 28 weeks to first week deaths. Child survival index subtracts under five mortality from 1000, then divides by ten. IMNCI sends pink cases for urgent referral care.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Infant mortality numerator",
+      "Deaths under one year per 1000 live births"
+     ],
+     [
+      "Neonatal mortality window",
+      "Deaths within first 28 days of life"
+     ],
+     [
+      "Perinatal mortality parts",
+      "Stillbirths 28 weeks plus first week deaths"
+     ],
+     [
+      "Under five mortality use",
+      "Basic child survival measure per 1000 births"
+     ],
+     [
+      "Child survival index formula",
+      "1000 minus under five rate, divided by 10"
+     ],
+     [
+      "IMNCI green code",
+      "Home care with simple advice"
+     ],
+     [
+      "IMNCI pink code",
+      "Pre referral treatment, urgent hospital referral"
+     ],
+     [
+      "Under five weighing schedule",
+      "Monthly first year, two monthly second year"
+     ]
+    ]
    }
   }
  ],

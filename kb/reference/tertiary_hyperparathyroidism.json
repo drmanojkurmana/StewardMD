@@ -1,6 +1,7 @@
 {
   "id": "tertiary_hyperparathyroidism",
   "name": "Tertiary hyperparathyroidism",
+  "hyTerms": ["autonomous hormone secretion","chronic kidney disease","hyperphosphataemia","nodular parathyroid hyperplasia","calcium-sensing receptor","vitamin D receptor","renal transplantation","hypercalcaemia with an inappropriately high PTH","transplanted kidney","calcimimetics","parathyroidectomy","subtotal parathyroidectomy","total parathyroidectomy with autotransplantation","cinacalcet","hungry bone syndrome","Calciphylaxis","vascular and soft-tissue calcification","renal osteodystrophy","sestamibi","4D-CT","Neck ultrasound","intact PTH","Parathyroid carcinoma","adynamic bone disease"],
   "aliases": [
     "tertiary HPT",
     "autonomous hyperparathyroidism of renal disease",
@@ -107,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of tertiary hyperparathyroidism."
+    },
+    {
+      "id": "tertiary_hyperparathyroidism-parathyroid-adenoma-tertiary-hyperparathyroidism-total-management-5th-international-workshop-2022-kdigo",
+      "title": "Parathyroid Adenoma & Tertiary Hyperparathyroidism Total Management (5th International Workshop 2022 / KDIGO)",
+      "page": "/kb/pathways/parathyroid-adenoma-tertiary-hyperparathyroidism-total-management-5th-international-workshop-2022-kdigo.html"
     }
   ],
   "tables": [
@@ -467,6 +473,17 @@
           "cite": "c1"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "tertiary-hyperparathyroidism-fig1",
+      "type": "image",
+      "title": "Tertiary Hyperparathyroidism Progression",
+      "src": "v1/kb/media/tertiary-hyperparathyroidism-fig1.webp",
+      "alt": "Diagrams tracing CKD hypocalcaemia to secondary hyperplasia then autonomous tertiary glands with management labels.",
+      "caption": "Diagrams showing CKD to secondary to tertiary hyperparathyroidism progression. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

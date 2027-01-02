@@ -3,7 +3,7 @@
  "module": "der-pigmentary",
  "subject": "dermatology",
  "title": "Disorders of pigmentation: vitiligo, melasma, post-inflammatory hyperpigmentation, Wood lamp",
- "minutes": 7,
+ "minutes": 5,
  "steps": [
   {
    "tx": "**Vitiligo** is an acquired chronic autoimmune disorder characterized by selective destruction of epidermal melanocytes, resulting in sharply demarcated, depigmented chalk-white macules and patches. Cytotoxic CD8 T cells and oxidative stress drive melanocyte apoptosis. Vitiligo is classified into non-segmental (generalized, bilateral symmetrical) and segmental (unilateral, dermatomal distribution with early hair follicle depigmentation termed leukotrichia).",
@@ -62,6 +62,17 @@
    }
   },
   {
+   "tx": "Under violet lamp light the hand shows a bright pale patch with a glowing accentuated border against dark surrounding skin. This chalk white **fluorescence** under the **Wood lamp** at 365 nm marks complete **depigmentation** of **vitiligo**, where missing melanin lets the lamp light shine through.",
+   "say": "A hand under Wood lamp light shows a glowing chalk white patch with a sharp border. Complete loss of melanin in vitiligo produces this bright fluorescence, which also helps separate epidermal from dermal melasma since only the former lights up.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/der-pigmentary-gen1.webp",
+    "alt": "A hand dorsum under Wood lamp light shows a bright pale patch with an accentuated glowing border.",
+    "caption": "Wood lamp makes vitiligo glow chalk white Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "**Melasma (chloasma)** is an acquired hypermelanosis of sun-exposed facial areas, predominantly affecting women of darker phototypes. Key etiological drivers include ultraviolet radiation, genetic predisposition, and hormonal fluctuations associated with pregnancy, oral contraceptive pills, and hormone replacement therapy. Lesions present as symmetric, irregular light-to-dark brown reticulated macules over the cheeks, forehead, and upper lip.",
    "say": "Melasma causes symmetric brown facial patches in sun-exposed zones, exacerbated by UV light, estrogen, and pregnancy.",
    "vis": {
@@ -110,6 +121,47 @@
    "tx": "**Post-inflammatory hyperpigmentation (PIH)** develops after resolution of cutaneous inflammation such as acne, eczema, or lichen planus. Epidermal PIH results from increased melanin production and transfer to keratinocytes, whereas dermal PIH stems from basal layer melanocyte disruption with pigment incontinence and macrophage phagocytosis (melanophages), proving far slower to clear.",
    "say": "Post-inflammatory hyperpigmentation occurs after skin inflammation, clearing faster when epidermal than when dermal melanophages are involved.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Vitiligo is autoimmune melanocyte loss with chalk white macules. Segmental disease is unilateral with early white hair. Wood lamp uses 365 nanometre light and makes vitiligo glow chalky blue white. Epidermal melasma enhances under Wood lamp but dermal melasma does not. Melasma gold standard is Kligman triple cream with strict sun protection.",
+   "say": "Vitiligo is autoimmune melanocyte loss with chalk white macules. Segmental disease is unilateral with early white hair. Wood lamp uses 365 nanometre light and makes vitiligo glow chalky blue white. Epidermal melasma enhances under Wood lamp but dermal melasma does not. Melasma gold standard is Kligman triple cream with strict sun protection.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Vitiligo mechanism",
+      "Autoimmune CD8 destruction of epidermal melanocytes causing depigmentation"
+     ],
+     [
+      "Segmental vitiligo",
+      "Unilateral dermatomal patches with early leukotrichia white hair"
+     ],
+     [
+      "Wood lamp wavelength",
+      "Long wave ultraviolet A at 365 nanometres examination"
+     ],
+     [
+      "Vitiligo Wood lamp sign",
+      "Bright chalky blue white fluorescence accentuating lesion borders"
+     ],
+     [
+      "Melasma Wood lamp split",
+      "Epidermal type enhances, dermal type shows no accentuation"
+     ],
+     [
+      "Kligman formula",
+      "Hydroquinone plus retinoid plus mild corticosteroid triple cream"
+     ],
+     [
+      "Dermal PIH course",
+      "Melanophage pigment incontinence clearing far slower than epidermal"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [],

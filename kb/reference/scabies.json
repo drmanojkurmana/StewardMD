@@ -55,15 +55,16 @@
     ],
     "references": [
       "Fitzpatrick's Dermatology",
-      "Rook's Textbook of Dermatology"
+      "Rook's Textbook of Dermatology",
+      "Workowski KA, et al. Sexually transmitted infections treatment guidelines, 2021 (ectoparasitic infections). MMWR Recomm Rep 2021;70(4):1-187"
     ],
     "crossLinks": [],
     "management": [
-      "Treat with a topical scabicide such as permethrin applied to the whole body per protocol as first-line therapy",
-      "Use oral ivermectin for outbreaks, institutional settings, or when topical treatment is impractical",
-      "Manage crusted scabies with a combined topical scabicide and keratolytic plus repeated doses of oral ivermectin, with isolation given its extreme infectivity",
-      "Treat all household members and close skin-to-skin contacts simultaneously, even if asymptomatic",
-      "Decontaminate by hot-washing and drying clothing, bedding, and towels, or by sealing non-washable items away",
+      "Treat with permethrin 5% cream applied to all skin from the neck down and washed off after 8 to 14 hours as first-line therapy",
+      "Use oral ivermectin 200 micrograms/kg, repeated after 14 days because it kills eggs poorly, for outbreaks, institutional settings, or when topical treatment is impractical",
+      "Manage crusted scabies with a combined topical scabicide and keratolytic plus repeated doses of oral ivermectin, with isolation given its extreme infectivity; CDC advises permethrin daily for 7 days then twice weekly until cure, with ivermectin on days 1, 2, 8, 9 and 15 (and 22 and 29 if severe), since single-dose treatment often fails",
+      "Treat all household members and close skin-to-skin or sexual contacts from the past month simultaneously, even if asymptomatic",
+      "Decontaminate by hot-washing and drying clothing, bedding, and towels, or by keeping non-washable items away from body contact for more than 72 hours",
       "Relieve persistent post-scabetic pruritus with emollients, topical corticosteroids, and antihistamines, explaining that itch can outlast successful treatment",
       "Investigate for underlying immunosuppression, including HIV and HTLV-1, when crusted scabies is present"
     ]
@@ -98,7 +99,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: Treat with a topical scabicide such as permethrin applied to the whole body per protocol as first-line therapy"
+          "action": "Targeted management: Treat with permethrin 5% cream applied to all skin from the neck down and washed off after 8 to 14 hours as first-line therapy"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -106,6 +107,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of scabies."
+    },
+    {
+      "id": "scabies-scabies-total-management-iacs-2020-cdc-sti-2021-iadvl",
+      "title": "Scabies Total Management (IACS 2020 / CDC STI 2021 / IADVL)",
+      "page": "/kb/pathways/scabies-total-management-iacs-2020-cdc-sti-2021-iadvl.html"
     }
   ],
   "tables": [
@@ -135,7 +141,7 @@
         ],
         [
           "Management Strategy",
-          "Treat with a topical scabicide such as permethrin applied to the whole body per protocol as first-line therapy",
+          "Treat with permethrin 5% cream applied to all skin from the neck down and washed off after 8 to 14 hours as first-line therapy",
           "Core treatment modality"
         ],
         [
@@ -245,7 +251,7 @@
           "parameter": "Topical permethrin",
           "cells": [
             {
-              "text": "First-line; applied to the whole body per protocol"
+              "text": "First-line; 5% cream from the neck down, washed off after 8 to 14 hours"
             }
           ],
           "cite": "c1"
@@ -437,6 +443,32 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "scabies-fig1",
+      "type": "image",
+      "title": "Scabies: finger-web burrows",
+      "src": "v1/kb/media/scabies-fig1.webp",
+      "alt": "Hand with excoriated papules along the finger webs in scabies.",
+      "caption": "Excoriated papules along the finger webs in scabies. Image: Gzzz, CC BY-SA 4.0, Wikimedia Commons.",
+      "ar": 0.75,
+      "licence": "CC BY-SA 4.0",
+      "author": "Gzzz",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Scabies_hand_and_fingers_1.jpg"
+    },
+    {
+      "id": "scabies-fig2",
+      "type": "image",
+      "title": "Scabies Mite on Skin Scraping Microscopy",
+      "src": "v1/kb/media/scabies-fig2.webp",
+      "alt": "Light micrograph of a skin scraping showing an adult Sarcoptes scabiei mite with legs and bristles and a visible oval egg inside its body.",
+      "caption": "The light micrograph shows the round brown body of a Sarcoptes scabiei mite with jointed legs and long bristles. An oval egg is visible within the mite body, and skin debris with small dark pellets dots the pale pink background. No labels are drawn on the image. Image: Vladimir064, CC BY 4.0, Wikimedia Commons.",
+      "ar": 1.0283,
+      "licence": "CC BY 4.0",
+      "author": "Vladimir064",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%A7%D0%B5%D1%81%D0%BE%D1%82%D0%BE%D1%87%D0%BD%D1%8B%D0%B9_%D0%B7%D1%83%D0%B4%D0%B5%D0%BD%D1%8C._%D0%A1%D0%B0%D0%BC%D0%BA%D0%B0.%D0%A3%D0%B2%D0%B5%D0%BB%D0%B8%D1%87%D0%B5%D0%BD%D0%B8%D0%B5_%D1%85100.jpg"
     }
   ]
 }

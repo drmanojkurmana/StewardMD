@@ -1,6 +1,7 @@
 {
   "id": "pompe_disease",
   "name": "Pompe disease",
+  "hyTerms": ["GAA gene","acid alpha-glucosidase","lysosomal glycogen accumulation","autophagic dysfunction","cardiomegaly","hypotonia","residual enzyme activity","autosomal recessive","acid maltase","glycogen storage disease type II","fasting hypoglycaemia is not a feature","hypertrophic cardiomyopathy","markedly enlarged tongue","Late-onset","Diaphragmatic weakness","respiratory failure","Serum creatine kinase","Enzyme replacement therapy","newborn screening","failure to thrive","dried blood spot screening","GAA molecular genetic testing","Echocardiography","ECG","Pulmonary function testing","Spinal muscular atrophy","Congenital muscular dystrophies","congenital myopathies","Limb-girdle muscular dystrophies","alglucosidase alfa","avalglucosidase alfa","Immune tolerance induction","rituximab","methotrexate","immunoglobulin","CRIM-negative","anti-enzyme antibodies","cardiorespiratory failure"],
   "aliases": [
     "acid alpha-glucosidase deficiency",
     "acid maltase deficiency",
@@ -54,11 +55,13 @@
       "Delaying treatment when early initiation most influences outcome"
     ],
     "references": [
-      "Nelson Textbook of Pediatrics, 22e"
+      "Nelson Textbook of Pediatrics, 22e",
+      "US Food and Drug Administration. Drug Trials Snapshot: Pombiliti (cipaglucosidase alfa) with Opfolda (miglustat) for late-onset Pompe disease. 28 September 2023."
     ],
     "crossLinks": [],
     "management": [
       "Enzyme replacement therapy with recombinant acid alpha-glucosidase (alglucosidase alfa or avalglucosidase alfa) as the disease-specific mainstay, started as early as possible in infantile disease",
+      "For adults with late-onset disease weighing at least 40 kg who are not improving on their current enzyme therapy, cipaglucosidase alfa infusion with oral miglustat taken about an hour before is an approved alternative (September 2023)",
       "Immune tolerance induction with agents such as rituximab, methotrexate and immunoglobulin in CRIM-negative infants to limit neutralising anti-enzyme antibodies",
       "Respiratory support for diaphragmatic and respiratory muscle weakness, including non-invasive or invasive ventilation and airway clearance",
       "Cardiac monitoring and heart-failure management for the hypertrophic cardiomyopathy of the infantile form",
@@ -105,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of pompe disease."
+    },
+    {
+      "id": "pompe_disease-pompe-disease-total-management-acmg-european-pompe-consortium",
+      "title": "Pompe Disease Total Management (ACMG / European Pompe Consortium)",
+      "page": "/kb/pathways/pompe-disease-total-management-acmg-european-pompe-consortium.html"
     }
   ],
   "tables": [
@@ -456,6 +464,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "pompe-disease-fig1",
+      "type": "image",
+      "title": "Pompe Disease ECG",
+      "src": "v1/kb/media/pompe-disease-fig1.webp",
+      "alt": "Twelve lead ECG showing shortened PR interval and tall QRS complexes of biventricular hypertrophy.",
+      "caption": "ECG with shortened PR and tall hypertrophy QRS. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

@@ -3,7 +3,7 @@
  "module": "phm-pharmacodynamics",
  "subject": "pharmacology",
  "title": "Receptors and pharmacodynamics: the core ideas",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "Pharmacodynamics studies what a drug does to the body, including its **mechanism of action**. Pharmacokinetics studies what the body does to the drug, covering absorption, distribution, metabolism and excretion. Keep these two branches separate in your answers. Most receptor questions in NEET-PG and INI-CET test the pharmacodynamic side, so classify each question first.",
@@ -59,6 +59,17 @@
    }
   },
   {
+   "tx": "The membrane diagram contrasts a beta receptor with **Gs protein** raising cAMP against an alpha 2 receptor with **Gi protein** lowering cAMP. Both act through adenylyl cyclase in opposite directions, shown by rising and blocked arrows. It fixes the lesson rule that the **alpha subunit** decides stimulatory or inhibitory response. Recall Gs as stimulatory and Gi as inhibitory.",
+   "say": "Compare the two sides of the membrane picture. The beta receptor uses Gs protein to stimulate adenylyl cyclase and raise cAMP from ATP. The alpha 2 receptor uses Gi protein to inhibit the same enzyme and lower cAMP. The alpha subunit decides the direction, so link each receptor to its G protein and cAMP change in answers.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/phm-pharmacodynamics-gen1.webp",
+    "alt": "The diagram shows a beta Gs receptor raising cAMP and an alpha 2 Gi receptor lowering cAMP.",
+    "caption": "Diagram of beta Gs stimulation and alpha 2 Gi inhibition of cAMP, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Drugs can act as **agonists**, which activate the receptor, or as **antagonists**, which block it. A **competitive antagonist** binds the same site as the agonist and shifts the dose-response curve to the right. Its effect can be overcome by more agonist. A **non-competitive antagonist** binds elsewhere, lowers Vmax, and flattens the curve. A partial agonist has high affinity but low intrinsic activity.",
    "say": "Drugs can act as agonists, which activate the receptor, or as antagonists, which block it. A competitive antagonist binds the same site as the agonist and shifts the dose-response curve to the right. Its effect can be overcome by more agonist. A non-competitive antagonist binds elsewhere, lowers Vmax, and flattens the curve. A partial agonist has high affinity but low intrinsic activity.",
    "vis": {
@@ -107,7 +118,48 @@
    "tx": "Remember the physiological antagonists. Adrenaline opposes histamine in bronchial smooth muscle, because it acts on beta 2 receptors while histamine acts on H1 receptors. This is **physiological antagonism**, where two drugs act on different receptors. Heparin and protamine are an example of **chemical antagonism**. Steroid hormones cross the membrane and bind **cytoplasmic or nuclear receptors**, not surface receptors. Insulin uses a tyrosine kinase receptor.",
    "say": "Remember the physiological antagonists. Adrenaline opposes histamine in bronchial smooth muscle, because it acts on beta 2 receptors while histamine acts on H1 receptors. This is physiological antagonism, where two drugs act on different receptors. Heparin and protamine are an example of chemical antagonism. Steroid hormones cross the membrane and bind cytoplasmic or nuclear receptors, not surface receptors. Insulin uses a tyrosine kinase receptor.",
    "vis": null
-  }
+  },
+    {
+      "tx": "**High-yield for the exam**: The G protein alpha subunit sets direction: Gs raises cyclic AMP at beta receptors, Gi lowers it at alpha 2 receptors, and Gq at alpha 1 receptors releases IP3 and DAG, and calcium acts as a third messenger. A competitive antagonist shifts the curve right and spares the maximum, whereas a non competitive antagonist lowers that maximum. Therapeutic index equals LD50 divided by ED50, and adrenaline opposing histamine is physiological antagonism.",
+      "say": "The G protein alpha subunit sets direction: Gs raises cyclic AMP at beta receptors, Gi lowers it at alpha 2 receptors, and Gq at alpha 1 receptors releases IP3 and DAG, and calcium acts as a third messenger. A competitive antagonist shifts the curve right and spares the maximum, whereas a non competitive antagonist lowers that maximum. Therapeutic index equals LD50 divided by ED50, and adrenaline opposing histamine is physiological antagonism.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Point",
+          "What the exam asks"
+        ],
+        "rows": [
+          [
+            "Partial agonist",
+            "High affinity but low intrinsic activity"
+          ],
+          [
+            "Competitive antagonist",
+            "Same site, overcome by more agonist"
+          ],
+          [
+            "Non competitive block",
+            "Other site and a lower maximum"
+          ],
+          [
+            "Narrow index drugs",
+            "Lithium, digoxin and phenytoin"
+          ],
+          [
+            "Chemical antagonism",
+            "Protamine neutralises heparin directly"
+          ],
+          [
+            "Steroid receptors",
+            "Cytoplasmic or nuclear, not surface"
+          ],
+          [
+            "Insulin receptor",
+            "Uses a tyrosine kinase receptor"
+          ]
+        ]
+      }
+    }
  ],
  "quiz": [
   "8d07f1a5-e144-49fc-ab94-0403949bd0e6",

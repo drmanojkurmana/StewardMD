@@ -1,6 +1,7 @@
 {
   "id": "postinflammatory_hyperpigmentation",
   "name": "Post-inflammatory hyperpigmentation",
+  "hyTerms": ["melanin synthesis","prostaglandins, leukotrienes and cytokines","epidermal hypermelanosis","pigment incontinence","melanophages","dermal hyperpigmentation","Fitzpatrick IV-VI","Wood-lamp examination","blue-grey","lichen planus","Interface dermatoses","basal damage","strict photoprotection","topical depigmenting agents","hydroquinone","retinoids","azelaic acid","chemical peels or laser","exogenous ochronosis","Dermoscopy","fixed drug eruption","Pityriasis (tinea) versicolor","Acanthosis nigricans","broad-spectrum sunscreen","ultraviolet exposure","melasma"],
   "aliases": [
     "PIH",
     "post-inflammatory hypermelanosis",
@@ -105,6 +106,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of post-inflammatory hyperpigmentation."
+    },
+    {
+      "id": "postinflammatory_hyperpigmentation-post-inflammatory-hyperpigmentation-pih-total-management-aad-socs-iadvl-india",
+      "title": "Post-Inflammatory Hyperpigmentation (PIH) Total Management (AAD / SOCS / IADVL India)",
+      "page": "/kb/pathways/post-inflammatory-hyperpigmentation-pih-total-management-aad-socs-iadvl-india.html"
     }
   ],
   "tables": [
@@ -474,6 +480,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "postinflammatory-hyperpigmentation-fig1",
+      "type": "image",
+      "title": "Postinflammatory Hyperpigmentation Pathology",
+      "src": "v1/kb/media/postinflammatory-hyperpigmentation-fig1.webp",
+      "alt": "Skin block diagram illustrating a hyperpigmented macule paired with histology showing basal layer damage, pigment incontinence, and melanin-laden dermal melanophages.",
+      "caption": "Diagram and micrograph showing hyperpigmented macule, basal damage, pigment incontinence, and dermal melanophages. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

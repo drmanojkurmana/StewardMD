@@ -1,0 +1,250 @@
+{
+  "id": "vaginal_cancer",
+  "name": "Vaginal cancer",
+  "hyTerms": [
+    "Examination with colposcopy",
+    "Biopsy",
+    "Pelvic MRI",
+    "CT chest and abdomen",
+    "Cystoscopy or rectoscopy",
+    "Spread from cervical, vulval, endometrial or rectal cancer",
+    "Vaginal intraepithelial neoplasia",
+    "Vaginal melanoma",
+    "Atrophic vaginitis",
+    "Stage I",
+    "Stage II to IV",
+    "Bladder or rectal invasion",
+    "VaIN 1",
+    "VaIN 2 and 3"
+  ],
+  "aliases": [
+    "carcinoma of the vagina",
+    "vaginal squamous cell carcinoma",
+    "VaIN",
+    "vaginal intraepithelial neoplasia"
+  ],
+  "class": "non_infective",
+  "system": "Gynaecology / Oncology",
+  "specialty": "Gynaecological Oncology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Diagnosis, Therapy and Follow-up of Vaginal Cancer and Its Precursors. Guideline of the DGGG and the DKG. Geburtshilfe und Frauenheilkunde, 2019",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Rare; a tumour in the vagina is more often spread from the cervix, vulva, endometrium or rectum",
+      "More than half of patients are 70 or older",
+      "Over 95 percent are squamous cell cancers, and most are linked to high-risk HPV",
+      "Clear cell adenocarcinoma is linked to exposure to diethylstilbestrol before birth",
+      "Biopsy any suspicious vaginal lesion before any destructive treatment"
+    ],
+    "pathophysiology": "Persistent high-risk HPV, mainly type 16, causes vaginal intraepithelial neoplasia (VaIN), which progresses to cancer in about 2 to 5 percent. Previous treatment for cervical or vulval disease and smoking add to the risk.",
+    "additionalDifferentials": [
+      "Spread from cervical, vulval, endometrial or rectal cancer: Commoner than primary vaginal cancer",
+      "Vaginal intraepithelial neoplasia: No invasion",
+      "Vaginal melanoma: Worse outlook",
+      "Atrophic vaginitis"
+    ],
+    "additionalInvestigations": [
+      "Examination with colposcopy: Whole lower genital tract, since lesions are often multiple",
+      "Biopsy: Confirms cancer and type",
+      "Pelvic MRI: Local staging from stage II",
+      "CT chest and abdomen: Stage II and above, or suspected spread",
+      "Cystoscopy or rectoscopy: If bladder or bowel may be involved"
+    ],
+    "redFlags": [
+      "Bleeding after the menopause or after sex",
+      "Urine or stool leaking through the vagina",
+      "Vaginal mass or ulcer"
+    ],
+    "prognosis": "Five-year survival in the cited German figures is 54 percent for squamous cancer, 60 percent for adenocarcinoma and 13 percent for melanoma, and 20 percent for stage IV disease.",
+    "pitfalls": [
+      "Treating VaIN with laser before excluding invasion",
+      "Accepting a vaginal tumour as primary without checking the cervix and vulva",
+      "Stopping follow-up after VaIN, which often returns"
+    ],
+    "management": [
+      "Stage I: Excision with clear margins; larger tumours may need colpectomy",
+      "Stage II to IV: Radiotherapy, usually with chemotherapy",
+      "Bladder or rectal invasion: Exenteration in selected patients",
+      "VaIN 1: Observation",
+      "VaIN 2 and 3: Excision, laser or topical treatment after biopsies, then lifelong follow-up"
+    ],
+    "severityClassification": "FIGO: I confined to the vagina; II tissue beside the vagina, not reaching the pelvic wall; III pelvic wall, lower third, urinary obstruction or regional nodes; IVA bladder or rectal lining or beyond the pelvis; IVB distant spread.",
+    "references": [
+      "Diagnosis, Therapy and Follow-up of Vaginal Cancer and Its Precursors. Guideline of the DGGG and the DKG. Geburtshilfe und Frauenheilkunde, 2019. https://pmc.ncbi.nlm.nih.gov/articles/PMC6820713/"
+    ],
+    "crossLinks": [
+      "cervical_cancer",
+      "vulvar_cancer",
+      "gynecologic_malignancies"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Diagnosis, Therapy and Follow-up of Vaginal Cancer and Its Precursors. Guideline of the DGGG and the DKG. Geburtshilfe und Frauenheilkunde, 2019",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6820713/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "vaginal_cancer-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Examination with colposcopy",
+          "cells": [
+            {
+              "text": "Whole lower genital tract, since lesions are often multiple"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Biopsy",
+          "cells": [
+            {
+              "text": "Confirms cancer and type"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Pelvic MRI",
+          "cells": [
+            {
+              "text": "Local staging from stage II"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CT chest and abdomen",
+          "cells": [
+            {
+              "text": "Stage II and above, or suspected spread"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cystoscopy or rectoscopy",
+          "cells": [
+            {
+              "text": "If bladder or bowel may be involved"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "vaginal_cancer-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Spread from cervical, vulval, endometrial or rectal cancer",
+          "cells": [
+            {
+              "text": "Commoner than primary vaginal cancer"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Vaginal intraepithelial neoplasia",
+          "cells": [
+            {
+              "text": "No invasion"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Vaginal melanoma",
+          "cells": [
+            {
+              "text": "Worse outlook"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "vaginal_cancer-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Stage I",
+          "cells": [
+            {
+              "text": "Excision with clear margins; larger tumours may need colpectomy"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Stage II to IV",
+          "cells": [
+            {
+              "text": "Radiotherapy, usually with chemotherapy"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Bladder or rectal invasion",
+          "cells": [
+            {
+              "text": "Exenteration in selected patients"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "VaIN 1",
+          "cells": [
+            {
+              "text": "Observation"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "VaIN 2 and 3",
+          "cells": [
+            {
+              "text": "Excision, laser or topical treatment after biopsies, then lifelong follow-up"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

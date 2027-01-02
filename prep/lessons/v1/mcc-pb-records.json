@@ -3,7 +3,7 @@
  "module": "mcc-pb-records",
  "subject": "mcc-professional-behaviours",
  "title": "Documentation and records: accurate, auditable, and safe",
- "minutes": 7,
+ "minutes": 8,
  "steps": [
   {
    "tx": "Medical records are a **legal and clinical account** of what happened and why decisions were made. Every entry should be accurate, timely, signed and attributable to its author. Records are read by colleagues who may act on them tomorrow, so an error left uncorrected can harm a patient. Good documentation is a core professional duty, and a poor record can be as damaging as poor care. Remember that the chart should describe facts, not blame.",
@@ -42,6 +42,17 @@
       "Honest and labelled"
      ]
     ]
+   }
+  },
+  {
+   "tx": "The photo shows a chart correction with a **single line** through the error so the original stays legible. The **correct value** is entered beside it with date, time, initials and reason. This preserves a clear **audit trail** for every reviewer. Never use correction fluid or erase an entry, since hiding the original looks like tampering and breaks trust.",
+   "say": "The photo shows a chart error corrected with a single line so the original stays legible. The correct value is entered beside it with date, time, initials and reason. This keeps a clear audit trail for every reviewer. Never use correction fluid or erase an entry, since hiding the original looks like tampering.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/mcc-pb-records-gen1.webp",
+    "alt": "The photo shows a gloved hand correcting a chart entry with a single ruled line plus date time initials and reason.",
+    "caption": "Chart correction keeping the original legible with date time initials and reason, Illustration: StewardMD original.",
+    "ar": 1.3393
    }
   },
   {
@@ -120,6 +131,51 @@
     "alt": "A flowchart showing the four steps of a capacity assessment: grasp facts, weigh circumstances, compare routes, and state preference, leading to a documented decision.",
     "caption": "Flowchart for assessing and documenting patient decision-making capacity",
     "ar": 1.8349
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Documentation and records are the legal account of care, so entries must be accurate, timely and signed. Strike an error with one line, leaving it readable, then add the right value, date, identity and reason. Never delete, overwrite or back-date. A late entry is labelled and shows both the writing time and the event date. Verbal orders need read-back of name, time and content. Write adverse-event facts, not blame, and file a separate incident report.",
+   "say": "High-yield for the exam: Documentation and records are the legal account of care, so entries must be accurate, timely and signed. Strike an error with one line, leaving it readable, then add the right value, date, identity and reason. Never delete, overwrite or back-date. A late entry is labelled and shows both the writing time and the event date. Verbal orders need read-back of name, time and content. Write adverse-event facts, not blame, and file a separate incident report.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Good entry",
+      "Accurate, timely, and signed"
+     ],
+     [
+      "Correction",
+      "One line, date, identity, reason"
+     ],
+     [
+      "Forbidden",
+      "Delete, overwrite, or back-date"
+     ],
+     [
+      "Late entry",
+      "Label it and show both dates"
+     ],
+     [
+      "Verbal order",
+      "Read back name, time, and content"
+     ],
+     [
+      "Chart access",
+      "A capable adult controls release"
+     ],
+     [
+      "Adverse event",
+      "Facts in the chart, blame kept out"
+     ],
+     [
+      "Capacity note",
+      "Record reasoning for that decision"
+     ]
+    ]
    }
   }
  ],

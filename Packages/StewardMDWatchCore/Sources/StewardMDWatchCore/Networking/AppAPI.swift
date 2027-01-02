@@ -38,33 +38,50 @@ public struct AppAPI: Sendable {
 
     /// `POST /api/watch/task` — set a shared task's status directly on the server
     /// (+ a "Task completed" timeline on done). The direct-API write-back path.
-    public func setTaskStatus(gid: String, pid: String, taskId: String, status: String) async throws {
-        struct Body: Encodable { let gid, pid, taskId, status: String }
-        let body = try JSONEncoder().encode(Body(gid: gid, pid: pid, taskId: taskId, status: status))
-        _ = try await client.send(
+    public func setTaskStatus(gid: String, pid: String, taskId: String, status: String,
+                              operationId: String? = nil) async throws {
+        struct Body: Encodable {
+            let gid, pid, taskId, status: String
+            let operationId: String?
+        }
+        let body = try JSONEncoder().encode(
+            Body(gid: gid, pid: pid, taskId: taskId, status: status, operationId: operationId)
+        )
+        let result = try await client.send(
             Endpoint(method: "POST", url: Self.base.appendingPathComponent("api/watch/task"),
                      body: body, requiresAuth: true), as: OKResponse.self)
+        guard result.ok == true else { throw APIError.decoding }
     }
 
     /// `POST /api/watch/timeline` — append a timeline event directly (critical-ack).
     public func appendTimeline(gid: String, pid: String, title: String,
-                               type: String = "note", detail: String = "") async throws {
-        struct Body: Encodable { let gid, pid, type, title, detail: String }
-        let body = try JSONEncoder().encode(Body(gid: gid, pid: pid, type: type, title: title, detail: detail))
-        _ = try await client.send(
+                               type: String = "note", detail: String = "",
+                               operationId: String? = nil) async throws {
+        struct Body: Encodable {
+            let gid, pid, type, title, detail: String
+            let operationId: String?
+        }
+        let body = try JSONEncoder().encode(
+            Body(gid: gid, pid: pid, type: type, title: title, detail: detail, operationId: operationId)
+        )
+        let result = try await client.send(
             Endpoint(method: "POST", url: Self.base.appendingPathComponent("api/watch/timeline"),
                      body: body, requiresAuth: true), as: OKResponse.self)
+        guard result.ok == true else { throw APIError.decoding }
     }
 
     /// `POST /api/watch/instruction` — post a round instruction dictated on the watch (e.g. after a
     /// critical-value ack the senior gives an order). The backend writes a pending task + audit event
     /// and fans the new-instruction push out to the whole unit.
-    public func postInstruction(gid: String, pid: String, text: String, priority: String = "high") async throws {
-        struct Body: Encodable { let gid, pid, text, priority: String }
-        let body = try JSONEncoder().encode(Body(gid: gid, pid: pid, text: text, priority: priority))
-        _ = try await client.send(
+    public func postInstruction(gid: String, pid: String, text: String, priority: String = "high",
+                                operationId: String = UUID().uuidString) async throws {
+        struct Body: Encodable { let gid, pid, text, priority, operationId: String }
+        let body = try JSONEncoder().encode(Body(gid: gid, pid: pid, text: text, priority: priority,
+                                                 operationId: operationId))
+        let result = try await client.send(
             Endpoint(method: "POST", url: Self.base.appendingPathComponent("api/watch/instruction"),
                      body: body, requiresAuth: true), as: OKResponse.self)
+        guard result.ok == true else { throw APIError.decoding }
     }
 
     /// `POST /api/watch/codeblue` — a code started on the watch; the backend pushes a
@@ -81,12 +98,13 @@ public struct AppAPI: Sendable {
     /// `POST /api/watch/ack` — durable, idempotent acknowledge sync.
     public func acknowledge(_ ack: Ack) async throws {
         let body = try JSONEncoder().encode(ack)
-        _ = try await client.send(
+        let result = try await client.send(
             Endpoint(method: "POST",
                      url: Self.base.appendingPathComponent("api/watch/ack"),
                      body: body, requiresAuth: true),
             as: OKResponse.self
         )
+        guard result.ok == true else { throw APIError.decoding }
     }
 }
 

@@ -1,6 +1,7 @@
 {
   "id": "developmental_dysplasia_of_hip",
   "name": "Developmental Dysplasia of the Hip",
+  "hyTerms": ["Laxity of the hip capsule","abduction device","Abduction bracing","acetabular dysplasia","Anteroposterior pelvic radiograph","asymmetric thigh or gluteal skin creases","Neuromuscular hip dysplasia","Barlow manoeuvre","Bilateral dislocation","breech presentation","closed or open reduction","early osteoarthritis","female sex","femoral head avascular necrosis","femoral head ossifies","first-born status","frank dislocation","frankly dislocated or non-reducible hip","Galeazzi sign","Hip ultrasound","hip spica casting","imaging test of choice","limb-length discrepancy","limited hip abduction","oligohydramnios","limp or abnormal gait","Ortolani manoeuvre","paediatric orthopaedics","palpable 'clunk' of dislocation or relocation","Pavlik harness","pelvic or femoral osteotomy","plain radiographs","positive family history","premature degenerative hip arthritis","Progressive limitation of abduction","Septic arthritis of the hip","shallow acetabulum","Transient synovitis","waddling gait"],
   "aliases": [
     "DDH",
     "congenital dislocation of the hip",
@@ -107,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of developmental dysplasia of the hip."
+    },
+    {
+      "id": "developmental_dysplasia_of_hip-developmental-dysplasia-of-the-hip-ddh-total-management-aaos-posna-nipe-iap",
+      "title": "Developmental Dysplasia of the Hip (DDH) Total Management (AAOS / POSNA / NIPE / IAP)",
+      "page": "/kb/pathways/developmental-dysplasia-of-the-hip-ddh-total-management-aaos-posna-nipe-iap.html"
     }
   ],
   "tables": [
@@ -449,6 +455,26 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "developmental-dysplasia-of-hip-fig1",
+      "type": "image",
+      "title": "Developmental Dysplasia of the Hip",
+      "src": "v1/kb/media/developmental-dysplasia-of-hip-fig1.webp",
+      "alt": "Anatomical illustration of a pelvis comparing a normal acetabulum on one side with a shallow acetabular roof, inverted labrum, and superiorly dislocated femoral head on the other.",
+      "caption": "Pelvic diagram comparing normal acetabulum to dysplastic hip with femoral head dislocation. Illustration: StewardMD original.",
+      "ar": 1.3333
+    },
+    {
+      "id": "developmental-dysplasia-of-hip-fig2",
+      "type": "image",
+      "title": "Hip Dysplasia Ultrasound",
+      "src": "v1/kb/media/developmental-dysplasia-of-hip-fig2.webp",
+      "alt": "Hip ultrasound showing shallow acetabulum, low alpha angle and subluxated femoral head",
+      "caption": "Ultrasound showing dysplastic hip with shallow acetabulum, low angle. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

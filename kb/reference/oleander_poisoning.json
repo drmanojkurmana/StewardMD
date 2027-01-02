@@ -1,6 +1,7 @@
 {
   "id": "oleander_poisoning",
   "name": "Oleander poisoning",
+  "hyTerms": ["oleandrin","thevetin","Nerium oleander","cardiac glycosides","sodium-potassium ATPase","sodium-calcium exchanger","intracellular calcium","delayed afterdepolarisations","increased automaticity","vagal tone","atrioventricular block","ventricular ectopy","Hyperkalaemia","bradyarrhythmias","heart block","yellow oleander seeds","Digoxin-specific antibody fragments","cross-reactivity","digoxin immunoassay","Bradyarrhythmia or high-grade atrioventricular block","Ventricular ectopy or ventricular tachyarrhythmia","Haemodynamic instability or syncope","foxglove","Beta-blocker or calcium-channel-blocker overdose","activated charcoal","temporary pacing","lidocaine","multiple-dose charcoal","deliberate self-poisoning","heat-stable"],
   "aliases": [
     "Nerium oleander poisoning",
     "Yellow oleander poisoning",
@@ -112,6 +113,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of oleander poisoning."
+    },
+    {
+      "id": "oleander_poisoning-yellow-common-oleander-poisoning-total-management-indian-toxicology-sri-lankan-rcts-goldfrank-s",
+      "title": "Yellow & Common Oleander Poisoning Total Management (Indian Toxicology / Sri Lankan RCTs / Goldfrank's)",
+      "page": "/kb/pathways/yellow-common-oleander-poisoning-total-management-indian-toxicology-sri-lankan-rcts-goldfrank-s.html"
     }
   ],
   "tables": [
@@ -503,6 +509,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "oleander-poisoning-fig1",
+      "type": "image",
+      "title": "Oleander Poisoning ECG Changes",
+      "src": "v1/kb/media/oleander-poisoning-fig1.webp",
+      "alt": "Photographed twelve lead ECG with arrows on scooped ST segments, dropped beats, and wide ectopic complexes.",
+      "caption": "Twelve lead ECG showing scooped ST depression, AV block, and ventricular ectopy. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

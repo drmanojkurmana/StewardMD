@@ -1,6 +1,7 @@
 {
   "id": "hepatic_enceph",
   "name": "Hepatic encephalopathy",
+  "hyTerms": ["portosystemic vascular shunting","Ammonia","glutamine","astrocytes","GABA","false neurotransmitters","mercaptans","astrocytosis","cerebral edema","cerebral herniation","acute liver failure","Asterixis","liver flap","Fetor hepaticus","acute-on-chronic liver failure","volume depletion","GI bleeding","uremia","Child-Pugh classification","West Haven criteria","trail-making test","number-connection","Diagnostic paracentesis","uremic encephalopathy","prothrombin time","ascites"],
   "class": "non_infective",
   "system": "Hepatology",
   "coding": {
@@ -25,7 +26,7 @@
       "jaundice",
       "neckStiffness"
     ],
-    "reasoningTemplate": "Encephalopathy with stigmata of chronic liver disease suggests hepatic encephalopathy — seek a precipitant."
+    "reasoningTemplate": "Encephalopathy with stigmata of chronic liver disease suggests hepatic encephalopathy: seek a precipitant."
   },
   "redFlags": [
     "Look for precipitating infection (e.g. SBP)"
@@ -87,7 +88,7 @@
       ],
       "infectionMimics": [],
       "nonInfectiousMimics": [
-        "Metabolic encephalopathy from other causes (hypoglycemia, hyponatremia, hyperosmolar states, hypercapnia, hypercalcemia, renal failure) — asterixis and multifocal myoclonus are nonspecific and indicate a metabolic or toxic process generally, not HE specifically (Harrison 22e p.230, p.225)",
+        "Metabolic encephalopathy from other causes (hypoglycemia, hyponatremia, hyperosmolar states, hypercapnia, hypercalcemia, renal failure): asterixis and multifocal myoclonus are nonspecific and indicate a metabolic or toxic process generally, not HE specifically (Harrison 22e p.230, p.225)",
         "Drug intoxication, which likewise can produce asterixis in a drowsy, confused patient (Harrison 22e p.231)",
         "Wernicke-Korsakoff syndrome and alcohol withdrawal in patients with alcohol-associated liver disease (Harrison 22e p.2674)"
       ],
@@ -109,11 +110,11 @@
       "prognosis": "Development of hepatic encephalopathy in chronic liver disease is a poor prognostic sign, although the complication can be managed in the vast majority of patients. Hepatic encephalopathy grade is one of the five Child-Pugh variables (with bilirubin, albumin, prothrombin time, and ascites severity) used to stratify cirrhosis into classes A-C of predicted survival. In acute hepatitis, the appearance of encephalopathy defines acute liver failure and indicates poor prognosis (Harrison 22e p.2717, p.2629).",
       "pitfalls": [
         "Ammonia levels are typically elevated but correlate poorly with severity of liver disease; most hepatologists do not rely on ammonia to make the diagnosis or to follow clinical progress (Harrison 22e p.2716).",
-        "Always identify and treat a precipitant — in cirrhosis, encephalopathy is usually triggered by volume depletion/dehydration, GI bleeding, infection, constipation, hyponatremia, overdiuresis, uremia, electrolyte imbalance, or sedatives/narcotic analgesics; correcting hydration and electrolytes alone is sometimes sufficient (Harrison 22e p.2629, p.2716).",
-        "Asterixis is nonspecific — it also occurs in other metabolic and toxic encephalopathies, so it does not by itself establish HE (Harrison 22e p.230-231).",
+        "Always identify and treat a precipitant: in cirrhosis, encephalopathy is usually triggered by volume depletion/dehydration, GI bleeding, infection, constipation, hyponatremia, overdiuresis, uremia, electrolyte imbalance, or sedatives/narcotic analgesics; correcting hydration and electrolytes alone is sometimes sufficient (Harrison 22e p.2629, p.2716).",
+        "Asterixis is nonspecific: it also occurs in other metabolic and toxic encephalopathies, so it does not by itself establish HE (Harrison 22e p.230-231).",
         "The diagnosis is clinical and requires an experienced clinician to integrate the various features; there is no single confirmatory test (Harrison 22e p.2716)."
       ],
-      "severityClassification": "Severity is graded clinically along a continuum from the earliest covert/subtle changes (altered sleep, personality change, irritability, mental dullness — detectable mainly by mental-status testing such as the trail-making test) through confusion and disorientation to stupor and coma. Encephalopathy grade is incorporated as one component of the Child-Pugh classification of cirrhosis severity. (Note: Harrison 22e describes this graded clinical spectrum and 'grade' in the Child-Pugh score but the supplied text does not lay out the explicit numbered West Haven criteria; Harrison 22e p.2629, p.2716, p.2715/HCC staging.)",
+      "severityClassification": "Severity is graded clinically along a continuum from the earliest covert/subtle changes (altered sleep, personality change, irritability, mental dullness: detectable mainly by mental-status testing such as the trail-making test) through confusion and disorientation to stupor and coma. Encephalopathy grade is incorporated as one component of the Child-Pugh classification of cirrhosis severity. (Note: Harrison 22e describes this graded clinical spectrum and 'grade' in the Child-Pugh score but the supplied text does not lay out the explicit numbered West Haven criteria; Harrison 22e p.2629, p.2716, p.2715/HCC staging.)",
       "references": [
         "Harrison 22e p.2716",
         "Harrison 22e p.2717",
@@ -165,6 +166,11 @@
         }
       ],
       "caption": "Clinical decision and evaluation pathway for hepatic encephalopathy."
+    },
+    {
+      "id": "hepatic_enceph-decompensated-cirrhosis-ascites-sbp-he-total-management",
+      "title": "Decompensated Cirrhosis (Ascites, SBP, HE) Total Management",
+      "page": "/kb/pathways/decompensated-cirrhosis-ascites-sbp-he-total-management.html"
     }
   ],
   "tables": [
@@ -627,5 +633,25 @@
     "hepatic_encephalopathy",
     "HE",
     "Portosystemic encephalopathy"
+  ],
+  "figures": [
+    {
+      "id": "hepatic-enceph-fig1",
+      "type": "image",
+      "title": "Hepatic Encephalopathy Pathophysiology",
+      "src": "v1/kb/media/hepatic-enceph-fig1.webp",
+      "alt": "Medical illustration of hepatic encephalopathy depicting gut-derived ammonia crossing the blood-brain barrier via portosystemic shunts, inducing astrocytic glutamine accumulation, cell swelling, cerebral oedema, and flapping tremor.",
+      "caption": "Illustration showing portosystemic shunting of ammonia causing astrocyte swelling, oedema, and asterixis. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "hepatic-enceph-fig2",
+      "type": "image",
+      "title": "Hepatic Encephalopathy Pathogenesis",
+      "src": "v1/kb/media/hepatic-enceph-fig2.webp",
+      "alt": "Torso showing gut liver brain ammonia shunting, astrocyte glutamine swelling, flapping tremor hand, star drawing, West Haven grades.",
+      "caption": "Portosystemic ammonia shunting, astrocyte swelling, asterixis, drug therapies. Illustration: StewardMD original.",
+      "ar": 1.3405
+    }
   ]
 }

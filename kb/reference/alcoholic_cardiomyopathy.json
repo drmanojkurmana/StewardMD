@@ -1,0 +1,229 @@
+{
+  "id": "alcoholic_cardiomyopathy",
+  "name": "Alcoholic cardiomyopathy",
+  "hyTerms": [
+    "Alcohol history and use-disorder assessment",
+    "Echocardiography",
+    "ECG",
+    "Chest radiograph",
+    "Tests for other causes of dilated cardiomyopathy",
+    "Ischaemic cardiomyopathy",
+    "Inherited dilated cardiomyopathy",
+    "Other secondary causes of dilated cardiomyopathy",
+    "Stop alcohol",
+    "Guideline treatment for reduced ejection fraction",
+    "Manage arrhythmia and stroke risk",
+    "Repeat echocardiography"
+  ],
+  "aliases": [
+    "alcohol-induced cardiomyopathy",
+    "alcohol-related cardiomyopathy",
+    "ethanol cardiomyopathy"
+  ],
+  "class": "non_infective",
+  "system": "Cardiovascular",
+  "specialty": "Cardiology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Heartache in a Bottle: Understanding Alcoholic Cardiomyopathy. Cureus, 2023",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Dilated, poorly contracting heart caused by long-term heavy drinking, diagnosed after other causes are excluded",
+      "Risk rises with more than about 80 g of alcohol a day for at least 5 years; the exact threshold is unknown",
+      "Excess alcohol is found in up to 40 percent of people with dilated cardiomyopathy",
+      "Ventricular dilatation is the earliest echocardiographic change and may precede symptoms",
+      "It can improve substantially when drinking stops"
+    ],
+    "pathophysiology": "Alcohol and its metabolites cause oxidative stress, disturb mitochondria, increase protein breakdown and trigger death of heart muscle cells. The ventricles dilate and contraction weakens. Genetic susceptibility probably contributes: titin variants are common in dilated cardiomyopathy generally.",
+    "additionalDifferentials": [
+      "Ischaemic cardiomyopathy",
+      "Inherited dilated cardiomyopathy: Family history or a gene variant such as titin",
+      "Other secondary causes of dilated cardiomyopathy"
+    ],
+    "additionalInvestigations": [
+      "Alcohol history and use-disorder assessment: Amount, pattern and years of drinking",
+      "Echocardiography: Dilated ventricle with reduced systolic function",
+      "ECG: Non-specific ST and T changes, arrhythmia; QRS of 120 ms or more is adverse",
+      "Chest radiograph: Cardiomegaly, congestion or effusion",
+      "MCV, GGT, carbohydrate-deficient transferrin and ethyl glucuronide: Support recent or chronic heavy intake",
+      "Tests for other causes of dilated cardiomyopathy: Needed because this is a diagnosis of exclusion"
+    ],
+    "redFlags": [
+      "Breathlessness at rest or pulmonary oedema",
+      "Syncope",
+      "New atrial fibrillation",
+      "Chest pain"
+    ],
+    "prognosis": "Recovery of ejection fraction after stopping alcohol carries an excellent outlook. The outlook with continued drinking is bleak; the cited review quotes death in 40 to 80 percent within 10 years. Atrial fibrillation, a wide QRS and not receiving a beta-blocker predict a poorer course.",
+    "pitfalls": [
+      "Not asking directly about alcohol in new heart failure",
+      "Blaming alcohol before other causes have been excluded",
+      "Forgetting that a dependent patient may develop alcohol withdrawal"
+    ],
+    "management": [
+      "Stop alcohol: The most important treatment; offer counselling and addiction support",
+      "Guideline treatment for reduced ejection fraction: ARNI or ACE inhibitor, beta-blocker, mineralocorticoid antagonist and a diuretic for congestion",
+      "Manage arrhythmia and stroke risk: Especially atrial fibrillation",
+      "Repeat echocardiography: After a period of abstinence and treatment"
+    ],
+    "references": [
+      "Heartache in a Bottle: Understanding Alcoholic Cardiomyopathy. Cureus, 2023. https://pmc.ncbi.nlm.nih.gov/articles/PMC10474910/"
+    ],
+    "crossLinks": [
+      "heart_failure",
+      "dilated_cardiomyopathy",
+      "delirium_tremens",
+      "atrial_fib"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Heartache in a Bottle: Understanding Alcoholic Cardiomyopathy. Cureus, 2023",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10474910/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "alcoholic_cardiomyopathy-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Alcohol history and use-disorder assessment",
+          "cells": [
+            {
+              "text": "Amount, pattern and years of drinking"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Echocardiography",
+          "cells": [
+            {
+              "text": "Dilated ventricle with reduced systolic function"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "ECG",
+          "cells": [
+            {
+              "text": "Non-specific ST and T changes, arrhythmia; QRS of 120 ms or more is adverse"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Chest radiograph",
+          "cells": [
+            {
+              "text": "Cardiomegaly, congestion or effusion"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MCV, GGT, carbohydrate-deficient transferrin and ethyl glucuronide",
+          "cells": [
+            {
+              "text": "Support recent or chronic heavy intake"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Tests for other causes of dilated cardiomyopathy",
+          "cells": [
+            {
+              "text": "Needed because this is a diagnosis of exclusion"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "alcoholic_cardiomyopathy-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Inherited dilated cardiomyopathy",
+          "cells": [
+            {
+              "text": "Family history or a gene variant such as titin"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "alcoholic_cardiomyopathy-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Stop alcohol",
+          "cells": [
+            {
+              "text": "The most important treatment; offer counselling and addiction support"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Guideline treatment for reduced ejection fraction",
+          "cells": [
+            {
+              "text": "ARNI or ACE inhibitor, beta-blocker, mineralocorticoid antagonist and a diuretic for congestion"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Manage arrhythmia and stroke risk",
+          "cells": [
+            {
+              "text": "Especially atrial fibrillation"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Repeat echocardiography",
+          "cells": [
+            {
+              "text": "After a period of abstinence and treatment"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

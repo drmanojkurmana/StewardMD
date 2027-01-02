@@ -45,6 +45,12 @@ ok(!!r && /dose|vancomycin/i.test(JSON.stringify(r)) && /difficile|clostridioide
   "  → continues on CDI + dose: " + JSON.stringify({ topic: r && r.topic, retrieval: r && r.retrieval }));
 ok(!!resolve("wat iz da complication?"), "FIX 'wat iz da complication?' (txt-speak) resolves as follow-up");
 
+// Owner phone, 2026-12-16: "indetail" was taken for a new topic and answered about a painkiller.
+const deslang = new Function(deslangVar + "\n" + deslangFn + "\nreturn maikDeslang;")();
+ok(deslang("Tell me about it indetail") === "Tell me about it in detail", "FIX 'indetail' reads as 'in detail'");
+ok(deslang("more detials") === "more detail", "FIX 'detials' reads as 'detail'");
+ok(deslang("index patient in detail") === "index patient in detail", "safety: other words starting with 'in' are untouched");
+
 // CONTROLS: correct spelling already worked
 ok(!!resolve("treatment dose?"), "control: correctly-spelled 'treatment dose?' still resolves");
 ok(!!resolve("complications?"), "control: generic 'complications?' still resolves");

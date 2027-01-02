@@ -1,6 +1,7 @@
 {
   "id": "hellp_syndrome",
   "name": "HELLP syndrome",
+  "hyTerms": ["trophoblastic remodelling of the spiral arteries","placental ischaemia","anti-angiogenic factors","microvascular dysfunction","microangiopathic haemolysis","fragmented red cells (schistocytes)","raised lactate dehydrogenase","low haptoglobin","unconjugated hyperbilirubinaemia","thrombocytopenia","hepatocellular necrosis","subcapsular haematoma","capsular rupture","Elevated Liver enzymes","right upper quadrant or epigastric pain","Tennessee and Mississippi systems","placental abruption","acute kidney injury","pulmonary oedema","eclampsia","magnesium sulphate for seizure prophylaxis","fetal lung maturity","shoulder-tip pain","blood film for schistocytes","quantified proteinuria","cardiotocography","Acute fatty liver of pregnancy","labetalol, hydralazine or nifedipine","antenatal corticosteroids"],
   "aliases": [
     "haemolysis elevated liver enzymes low platelets syndrome",
     "HELLP"
@@ -111,6 +112,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of hellp syndrome."
+    },
+    {
+      "id": "hellp_syndrome-hellp-syndrome-total-management-acog-fogsi-gestosis-nice",
+      "title": "HELLP Syndrome Total Management (ACOG / FOGSI-GESTOSIS / NICE)",
+      "page": "/kb/pathways/hellp-syndrome-total-management-acog-fogsi-gestosis-nice.html"
     }
   ],
   "tables": [
@@ -460,6 +466,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "hellp-syndrome-fig1",
+      "type": "image",
+      "title": "HELLP Smear Triad",
+      "src": "v1/kb/media/hellp-syndrome-fig1.webp",
+      "alt": "Blood smear showing fragmented schistocytes, helmet cells, blue reticulocyte and few platelets with HELLP triad box.",
+      "caption": "Blood smear showing schistocytes and thrombocytopenia in HELLP. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

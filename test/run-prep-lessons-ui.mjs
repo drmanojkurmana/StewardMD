@@ -55,14 +55,15 @@ const shot = async (name) => {
 const step = () => ev(`var p=document.querySelector("#smdPrep .pn-t p"); return p ? p.textContent : "";`);
 const store = (expr) => ev(`var s=JSON.parse(localStorage.getItem("smd_prep_v1")); return ${expr};`);
 
-// speechSynthesis stub: records every utterance and cancel, and ends an utterance after 1.5 s (the time it "speaks").
+// speechSynthesis stub: records every utterance and cancel, and ends an utterance after 0.4 s (a step is read a sentence at a time).
 const TTS_STUB = `
+  window.SMD_PREP_VOICE = false;
   window.__tts = []; window.__ttsCancel = 0;
   window.SpeechSynthesisUtterance = function (t) { this.text = t; this.rate = 1; this.lang = ""; };
   var cur = null;
   Object.defineProperty(window, "speechSynthesis", { configurable: true, value: { speaking: false,
     speak: function (u) { cur = u; window.__tts.push({ text: u.text, rate: u.rate, lang: u.lang }); this.speaking = true; var self = this;
-      setTimeout(function () { if (cur === u) { self.speaking = false; cur = null; if (u.onend) u.onend({}); } }, 1500); },
+      setTimeout(function () { if (cur === u) { self.speaking = false; cur = null; if (u.onend) u.onend({}); } }, 400); },
     cancel: function () { window.__ttsCancel++; cur = null; this.speaking = false; } } });`;
 
 try {
@@ -103,6 +104,12 @@ try {
   ok(await step() === "Step 1 of 8", "bar reads Step 1 of 8");
   ok(await ev(`var i=document.querySelectorAll("#smdPrep .pn-lsn-prog i"); return i.length===8 && document.querySelectorAll("#smdPrep .pn-lsn-prog i.on").length===1;`) === true, "segmented progress: 8 segments, 1 filled");
   ok(await ev(`return document.querySelectorAll("#smdPrep .pn-lsn-tx b").length >= 3 && !/\\*\\*/.test(document.querySelector("#smdPrep .pn-lsn-tx").textContent);`) === true, "bold key terms drawn, no ** left");
+  const pearlBg = await ev(`var p = document.querySelector("#smdPrep .pn-pearl"); return p ? getComputedStyle(p).backgroundColor : "";`);
+  if (process.env.PN_LIGHT) {
+    ok(pearlBg === "rgb(255, 255, 255)", "light theme lesson card background is white (#fff, follows app theme)");
+  } else {
+    ok(pearlBg === "rgb(17, 18, 20)", "dark theme lesson card background is near-black grey (#111214, owner 2026-11-19: no teal; follows app theme body.dark, not OS media query)");
+  }
   ok(await ev(`return document.querySelectorAll("#smdPrep .pn-vtbl tbody tr").length===5 && document.querySelectorAll("#smdPrep .pn-vtbl thead th").length===2;`) === true, "the table is real HTML: 2 columns, 5 rows");
   ok(await ev(`return !!document.querySelector("#smdPrep [data-act=l-prev]").disabled;`) === true, "Previous is disabled on the first step");
   ok(await ev(`return !!document.querySelector("#smdPrep [data-act=l-ask]");`) === true, "Ask MaiK shows on the web too (owner 2026-10-09: the sheet says where it works)");
@@ -128,25 +135,33 @@ try {
   // ---- narration
   await click("#smdPrep [data-act=l-play]");
   ok(await until(`return window.__tts.length===1;`, 3000), "Play speaks");
-  ok(await ev(`var u=window.__tts[0]; return /^A suspicious lump goes through triple assessment/.test(u.text) && u.rate===1 && u.lang==="en-IN";`) === true, "it speaks the step's narration at 1x, en-IN");
+  ok(await ev(`var u=window.__tts[0]; return /^A suspicious lump goes through triple assessment/.test(u.text) && u.rate===1 && u.lang==="en-IN";`) === true, "it speaks the step's own text at 1x, en-IN");
+  ok(await ev(`var on=document.querySelectorAll("#smdPrep .pn-lsn-tx .pn-sent.on"); return on.length===1 && on[0].getAttribute("data-k")==="0" && /^A suspicious lump/.test(on[0].textContent);`) === true, "read-along: the first sentence is lit while it is spoken");
+  ok(await until(`var on=document.querySelector("#smdPrep .pn-lsn-tx .pn-sent.on"); return !!on && Number(on.getAttribute("data-k"))>=1;`, 4000), "read-along: the light moves on to the next sentence as the voice does");
+  ok(await ev(`var s=document.querySelectorAll("#smdPrep .pn-lsn-tx .pn-sent"), tx=document.querySelector("#smdPrep .pn-lsn-tx"); return s.length>=3 && tx.textContent.replace(/\\s+/g," ").trim().indexOf("A suspicious lump goes through triple assessment")===0;`) === true, "read-along: the step text reads the same with its sentences wrapped");
+  await shot("step2-readalong");
   ok(await ev(`var b=document.querySelector("#smdPrep [data-act=l-play]"); return b.getAttribute("aria-pressed")==="true" && b.getAttribute("aria-label")==="Pause narration";`) === true, "Play becomes Pause");
   ok(await ev(`var w=document.querySelectorAll("#smdPrep .pn-lsn-play.on .pn-wave i"); return w.length===5 && getComputedStyle(w[0]).animationName==="pn-wave";`) === true, "the Play pill's waveform moves while the voice speaks");
   ok(await ev(`var i=document.querySelectorAll("#smdPrep .pn-lsn-prog i"); return i[1].classList.contains("cur") && i[0].classList.contains("on") && !i[0].classList.contains("cur") && i[1].getBoundingClientRect().width > i[0].getBoundingClientRect().width * 2;`) === true, "step dots: the current step is the lit pill");
   await shot("step2-playing");
   await click("#smdPrep [data-act=l-speed]");
   ok(await ev(`return document.querySelector("#smdPrep [data-act=l-speed]").textContent;`) === "1.25x", "speed cycles to 1.25x");
-  ok(await until(`return window.__tts.length===2 && window.__tts[1].rate===1.25;`, 2000), "a speed change while playing restarts the step at the new rate");
+  ok(await until(`return window.__tts.some(function (u) { return u.rate===1.25 && /^A suspicious lump goes through triple assessment/.test(u.text); });`, 2000), "a speed change while playing restarts the step at the new rate");
   ok(await store(`s.lsp.r`) === 1.25, "the speed is kept in the store");
-  ok(await until(`return document.querySelector("#smdPrep [data-act=l-play]").getAttribute("aria-pressed")==="false";`, 4000) && await step() === "Step 2 of 8", "without auto-advance the narration ends on the same step and Play resets");
+  ok(await until(`return document.querySelector("#smdPrep [data-act=l-play]").getAttribute("aria-pressed")==="true" && !!document.querySelector("#smdPrep .pn-lsn-step .pn-vis.say");`, 15000), "read-along: the flow diagram is lit while the voice reads it");
+  ok(await until(`return document.querySelector("#smdPrep [data-act=l-play]").getAttribute("aria-pressed")==="false";`, 20000) && await step() === "Step 2 of 8", "without auto-advance the narration ends on the same step and Play resets");
+  ok(await ev(`var t=window.__tts.filter(function(u){return u.rate===1.25;}).map(function(u){return u.text;}).join(" "); var want=Array.from(document.querySelectorAll("#smdPrep .pn-fn b")).map(function(x){return x.textContent;}).concat(["A normal mammogram never clears a palpable lump"]); return want.length>3 && want.every(function(w){return t.indexOf(w)>=0;}) && !document.querySelector("#smdPrep .pn-vis.say");`) === true, "the voice reads the whole step: the text as shown, then every node of the flow");
   await click("#smdPrep [data-act=l-auto]");
   ok(await store(`s.lsp.au`) === 1, "auto-advance turns on and is kept");
   await click("#smdPrep [data-act=l-play]");
-  ok(await until(`return /Step 3 of 8/.test(document.querySelector("#smdPrep .pn-t p").textContent);`, 5000), "auto-advance moves to step 3 when the narration ends");
-  ok(await until(`var u=window.__tts[window.__tts.length-1]; return /^Most invasive breast cancers are ductal/.test(u.text);`, 2000), "and speaks step 3");
+  ok(await until(`return /Step 3 of 8/.test(document.querySelector("#smdPrep .pn-t p").textContent);`, 20000), "auto-advance moves to step 3 when the narration ends");
+  ok(await until(`return window.__tts.some(function (u) { return /^Most invasive cancers are ductal/.test(u.text); });`, 2000), "and speaks step 3");
   ok(await ev(`return document.querySelectorAll("#smdPrep .pn-cmp-c").length===2 && document.querySelectorAll("#smdPrep .pn-cmp-c li").length===7;`) === true, "compare cards drawn (step 3)");
   const c0 = await ev(`return window.__ttsCancel;`);
   await click("#smdPrep [data-act=l-play]");
   ok(await ev(`return window.__ttsCancel;`) > c0 && await ev(`return document.querySelector("#smdPrep [data-act=l-play]").getAttribute("aria-pressed");`) === "false", "Pause cancels the speech");
+  ok(await ev(`return document.querySelectorAll("#smdPrep .pn-sent.on").length===0;`) === true, "read-along: pausing clears the light");
+
   await click("#smdPrep [data-act=l-auto]");
   await shot("step3-compare");
 
@@ -168,6 +183,11 @@ try {
   // ---- image and zoom
   await click("#smdPrep [data-act=l-next]"); await click("#smdPrep [data-act=l-prev]");
   ok(await until(`var i=document.querySelector("#smdPrep .pn-vimg img"); return !!i && i.complete && i.naturalWidth>0;`, 5000), "step 5 shows the diagram image (loaded)");
+  // The brand watermark sits on the lesson figure itself, not only in the full-screen viewer (owner 2026-11-13):
+  // inside PrepNucleus that is the faint centre mark plus the PrepNucleus lockup in the corner, on the picture's box.
+  ok(await ev(`var h=document.querySelector("#smdPrep .pn-vimg .smd-wm-host"); return !!h && !!h.querySelector("img") && !!h.querySelector(".smd-wm");`) === true, "the lesson figure carries the watermark overlay");
+  ok(await ev(`var w=document.querySelector("#smdPrep .pn-vimg .smd-wm"), b=w.querySelector(".smd-wm-big"), l=w.querySelector(".smd-wm-by"), s=w.querySelector(".smd-wm-sm"); return getComputedStyle(b).display==="flex" && getComputedStyle(l).display==="flex" && getComputedStyle(s).display==="none" && +getComputedStyle(b).opacity>0;`) === true, "it shows the PrepNucleus centre mark and corner lockup");
+  ok(await ev(`var i=document.querySelector("#smdPrep .pn-vimg img").getBoundingClientRect(), w=document.querySelector("#smdPrep .pn-vimg .smd-wm").getBoundingClientRect(), c=document.querySelector("#smdPrep .pn-vimg .smd-wm-by").getBoundingClientRect(); return Math.abs(i.left-w.left)<2 && Math.abs(i.top-w.top)<2 && Math.abs(i.width-w.width)<2 && Math.abs(i.height-w.height)<2 && c.right<=i.right && c.bottom<=i.bottom && c.width>20;`) === true, "the overlay covers the picture exactly and the lockup sits in its corner");
   await shot("step5-image");
   await click("#smdPrep [data-act=l-zoom]");
   // The lesson's enlarged image opens in the shared viewer (prep-viewer.js; gestures in test/run-prep-feel-ui.mjs).
@@ -200,6 +220,13 @@ try {
   // ---- finish
   for (let i = 0; i < 3; i++) await click("#smdPrep [data-act=l-next]");
   ok(await step() === "Step 8 of 8" && /Finish/.test(await ev(`return document.querySelector("#smdPrep [data-act=l-next]").textContent;`)), "the last step's button says Finish");
+  // One lesson foot (owner 2026-11-14): Report / Share / Bookmark and the lesson's one ID chip, together under the card,
+  // aligned to the same width; no second "Pearl ID" code.
+  ok(await ev(`var f=document.querySelectorAll("#smdPrep .pn-lsn-foot"); return f.length===1 && !f[0].closest(".pn-lsn-step") && !!f[0].querySelector(".pn-act-row") && f[0].querySelectorAll(".pi-chip").length===1;`) === true, "the lesson foot sits under the card: actions and one ID chip");
+  ok(await ev(`var t=document.querySelector("#smdPrep #pnLsn").textContent; return !/Pearl ID|PN-[0-9A-Z]{4}/.test(t) && document.querySelectorAll("#smdPrep .pi-chip").length===1;`) === true, "only one code on the page (the lesson ID), no Pearl ID");
+  ok(await until(`var r=document.querySelector("#smdPrep .pn-lsn-foot .pn-act-row").getBoundingClientRect(), c=document.querySelector("#smdPrep .pn-lsn-foot .pi-chip").getBoundingClientRect(), a=document.querySelector("#smdPrep .pn-lsn-step").getBoundingClientRect(); return Math.abs(r.left-a.left)<2 && Math.abs(r.right-a.right)<2 && c.top>=r.bottom && Math.abs((c.left+c.right)/2-(r.left+r.right)/2)<2;`, 3000), "actions span the card's width; the ID chip is centred under them");
+  await ev(`document.querySelector("#smdPrep .pn-lsn-foot").scrollIntoView({block:"end"}); return 1;`);
+  await shot("last-step-foot");
   await shot("step8-compare");
   await click("#smdPrep [data-act=l-next]");
   ok(await until(`return !!document.querySelector("#smdPrep .pn-lsn-fin");`, 3000), "Finish shows the finish screen");
@@ -230,7 +257,7 @@ try {
   ok(await until(`return !!document.querySelector("#smdPrep .pn-lsn-fin");`, 3000) && !/\+/.test(await ev(`return document.querySelector("#smdPrep .pn-lsn-xp").textContent;`)), "a second finish earns no XP");
   ok(await store(`s.ls["${MID}"].xp`) === 80, "lesson XP stays 80");
   await ev(`PREP.back(); return 1;`);
-  ok(await until(`return /Finished/.test((document.querySelector("#smdPrep [data-act=l-open]")||{}).textContent||"");`, 3000), "the Lesson row says Finished");
+  ok(await until(`var r = document.querySelector("#smdPrep [data-act=l-open]"); return !!r && /Read/.test(r.textContent) && !!r.querySelector(".pn-donetk");`, 3000), "the Lesson row says Read and carries the done tick");
 
   // ---- offline copy, network, errors
   ok(await evA(`PREP._host.cacheGet("lessons/v1/${MID}.json").then(function(f){ return !!(f && f.steps && f.steps.length===8); })`) === true, "the lesson is kept in IndexedDB for offline");

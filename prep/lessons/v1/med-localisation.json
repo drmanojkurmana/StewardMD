@@ -3,7 +3,7 @@
  "module": "med-localisation",
  "subject": "medicine",
  "title": "Neurological localisation and cranial nerves: key high-yield principles",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "Localisation starts with asking whether the lesion is **upper motor neuron** or **lower motor neuron**. UMN lesions cause spasticity, brisk reflexes, clonus and an extensor plantar (**Babinski sign**). LMN lesions cause flaccidity, reduced reflexes, wasting and fasciculations. Pronator drift points to a corticospinal lesion.",
@@ -78,6 +78,17 @@
    }
   },
   {
+   "tx": "The medulla section shows a lateral infarct in posterior inferior cerebellar artery territory causing **Wallenberg syndrome**. Labels link **nucleus ambiguus** damage to dysphagia and hoarseness, vestibular nuclei to vertigo, and **spinothalamic tract** damage to opposite side pain and temperature loss. Facial pain and temperature loss sit on the same side, while posterior column feeling is spared.",
+   "say": "The medulla section shows a lateral infarct in posterior inferior cerebellar artery territory causing Wallenberg syndrome. Labels link nucleus ambiguus damage to dysphagia and hoarseness, vestibular nuclei to vertigo, and spinothalamic tract damage to opposite side pain and temperature loss. Face symptoms sit on the same side while posterior column feeling is spared.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/med-localisation-gen1.webp",
+    "alt": "The image shows a medulla cross section with a lateral infarct and labels linking damaged nuclei and tracts to clinical deficits.",
+    "caption": "Medulla section showing lateral infarct with linked nuclei tracts and deficits, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "**Third nerve palsy** causes a down and out eye, ptosis and a dilated pupil. A pupil-involving palsy is a compressive lesion until proven otherwise. **Horner syndrome** gives miosis, partial ptosis and anhidrosis, with the pupil still reacting to light. Apparent enophthalmos is not true enophthalmos.",
    "say": "Third nerve palsy causes a down and out eye, ptosis and a dilated pupil. A pupil-involving palsy is treated as a compressive lesion until proven otherwise. Horner syndrome gives miosis, partial ptosis and anhidrosis, with the pupil still reacting to light. The sunken look is apparent, not true enophthalmos.",
    "vis": {
@@ -149,6 +160,47 @@
    "tx": "Internuclear ophthalmoplegia results from a lesion of the **medial longitudinal fasciculus**, giving impaired adduction in the affected eye with nystagmus in the abducting eye. In exam questions, remember that naming is preserved in pure word blindness and pure word deafness, and that vibration sense is the sense most often lost with age.",
    "say": "Internuclear ophthalmoplegia results from a lesion of the medial longitudinal fasciculus, giving impaired adduction in the affected eye with nystagmus in the abducting eye. In exam questions, remember that naming is preserved in pure word blindness and pure word deafness, and that vibration sense is the sense most often lost with age.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Upper motor neuron lesions give spasticity, brisk reflexes and upgoing plantars. Lower motor neuron lesions give wasting, fasciculations and flaccidity. Wallenberg syndrome spares posterior columns with crossed pain and temperature loss. Pupil involving third nerve palsy means compression until proven otherwise. Bell palsy involves the forehead. Broca lesions spare comprehension. Internuclear ophthalmoplegia localises to the medial longitudinal fasciculus.",
+   "say": "Upper motor neuron lesions give spasticity, brisk reflexes and upgoing plantars. Lower motor neuron lesions give wasting, fasciculations and flaccidity. Wallenberg syndrome spares posterior columns with crossed pain and temperature loss. Pupil involving third nerve palsy means compression until proven otherwise. Bell palsy involves the forehead. Broca lesions spare comprehension. Internuclear ophthalmoplegia localises to the medial longitudinal fasciculus.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "UMN lesion signs",
+      "Spasticity, brisk reflexes, extensor plantar response"
+     ],
+     [
+      "LMN lesion signs",
+      "Wasting, fasciculations, flaccidity, reduced reflexes"
+     ],
+     [
+      "Wallenberg artery territory",
+      "Posterior inferior cerebellar artery lateral medulla"
+     ],
+     [
+      "Third nerve compression clue",
+      "Pupil involving palsy, down and out eye"
+     ],
+     [
+      "Horner syndrome triad",
+      "Miosis, partial ptosis and anhidrosis"
+     ],
+     [
+      "Bell palsy forehead rule",
+      "Whole face involved including forehead"
+     ],
+     [
+      "INO lesion site",
+      "Medial longitudinal fasciculus, impaired adduction"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [

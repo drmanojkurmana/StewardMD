@@ -1,6 +1,7 @@
 {
   "id": "kawasaki_disease_incomplete",
   "name": "kawasaki disease incomplete",
+  "hyTerms": ["medium-vessel systemic vasculitis","coronary arteries","coronary artery aneurysms","bilateral non-exudative conjunctival injection","cracked red lips","strawberry tongue","polymorphous rash","periungual peeling","cervical lymphadenopathy","sterile pyuria","transaminitis","hypoalbuminaemia","hyponatraemia","thrombocytosis","Echocardiography","coronary artery dilatation","intravenous immunoglobulin","first ten days of illness","BCG scar","Perineal desquamation","Kawasaki disease shock syndrome","macrophage activation syndrome","body-surface-area-adjusted z-scores","N-terminal pro-B-type natriuretic peptide","Add aspirin","corticosteroids","TNF inhibitor such as infliximab","anticoagulation for large aneurysms","myocardial ischaemia","Multisystem inflammatory syndrome in children","Infants under about six months","prolonged unexplained fever"],
   "aliases": [
     "Incomplete Kawasaki disease",
     "Atypical Kawasaki disease"
@@ -17,7 +18,7 @@
       "Incomplete Kawasaki disease should be considered in any child with prolonged unexplained fever and fewer than the required number of principal clinical criteria, particularly in infants.",
       "Infants under about six months of age are at highest risk of both incomplete presentation and coronary artery aneurysms, so the threshold for evaluation and treatment should be low.",
       "The principal features may appear sequentially rather than together: bilateral non-exudative conjunctival injection, oral mucosal changes with cracked red lips or strawberry tongue, polymorphous rash, extremity changes with erythema and oedema followed by periungual peeling, and cervical lymphadenopathy.",
-      "Supportive laboratory findings — markedly raised inflammatory markers, anaemia, a rising platelet count in the second week, sterile pyuria, transaminitis, hypoalbuminaemia and hyponatraemia — strengthen the diagnosis when clinical criteria are incomplete.",
+      "Supportive laboratory findings, markedly raised inflammatory markers, anaemia, a rising platelet count in the second week, sterile pyuria, transaminitis, hypoalbuminaemia and hyponatraemia, strengthen the diagnosis when clinical criteria are incomplete.",
       "Echocardiography is central: coronary artery dilatation or aneurysm supports the diagnosis and mandates treatment even when full clinical criteria are absent.",
       "Timely immunoglobulin therapy, ideally within the first ten days of illness, substantially reduces the risk of coronary artery aneurysms.",
       "Perineal desquamation and erythema or reactivation at a previous BCG scar site are useful supportive clues.",
@@ -516,6 +517,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "kawasaki-disease-incomplete-fig1",
+      "type": "image",
+      "title": "Incomplete Kawasaki Disease Algorithm",
+      "src": "v1/kb/media/kawasaki-disease-incomplete-fig1.webp",
+      "alt": "Fever criteria flowchart with lab thresholds beside pediatric heart with LAD aneurysms and echocardiogram inset.",
+      "caption": "Diagnostic flowchart, aneurysmal coronaries, echocardiogram inset. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

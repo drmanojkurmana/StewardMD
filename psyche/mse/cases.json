@@ -1,0 +1,699 @@
+{
+ "v": 1,
+ "review": "reviewed",
+ "sources": [
+  "Norris, Clark and Shipley (2016): The Mental Status Examination. American Family Physician, https://www.aafp.org/pubs/afp/issues/2016/1015/p635.html"
+ ],
+ "signs": {
+  "pressure": {
+   "t": {
+    "en": "Pressure of speech",
+    "hi": "Pressure of speech"
+   },
+   "d": {
+    "en": "Fast, a lot, and hard to interrupt",
+    "hi": "तेज़, बहुत, और रोकना मुश्किल"
+   }
+  },
+  "flight": {
+   "t": {
+    "en": "Flight of ideas",
+    "hi": "Flight of ideas"
+   },
+   "d": {
+    "en": "Fast jumps that you can still follow",
+    "hi": "तेज़ छलाँग, पर कड़ी समझ आती है"
+   }
+  },
+  "derail": {
+   "t": {
+    "en": "Loosening of associations",
+    "hi": "Loosening of associations"
+   },
+   "d": {
+    "en": "The links between ideas are lost",
+    "hi": "विचारों की कड़ी टूट जाती है"
+   }
+  },
+  "tang": {
+   "t": {
+    "en": "Tangential thinking",
+    "hi": "Tangential thinking"
+   },
+   "d": {
+    "en": "Moves off and never answers",
+    "hi": "भटकता है और जवाब नहीं देता"
+   }
+  },
+  "circ": {
+   "t": {
+    "en": "Circumstantial thinking",
+    "hi": "Circumstantial thinking"
+   },
+   "d": {
+    "en": "Long detours, but it gets there",
+    "hi": "लंबा घुमाव, पर जवाब तक पहुँचता है"
+   }
+  },
+  "block": {
+   "t": {
+    "en": "Thought block",
+    "hi": "Thought block"
+   },
+   "d": {
+    "en": "The thought stops dead",
+    "hi": "विचार अचानक रुक जाता है"
+   }
+  },
+  "insertion": {
+   "t": {
+    "en": "Thought insertion",
+    "hi": "Thought insertion"
+   },
+   "d": {
+    "en": "Someone else's thought, put in",
+    "hi": "दूसरे का विचार, डाला गया"
+   }
+  },
+  "broadcast": {
+   "t": {
+    "en": "Thought broadcast",
+    "hi": "Thought broadcast"
+   },
+   "d": {
+    "en": "Others can hear the thought",
+    "hi": "दूसरे विचार सुन सकते हैं"
+   }
+  },
+  "passivity": {
+   "t": {
+    "en": "Passivity",
+    "hi": "Passivity"
+   },
+   "d": {
+    "en": "An outside force makes the body act",
+    "hi": "बाहरी ताक़त शरीर चलाती है"
+   }
+  },
+  "perception": {
+   "t": {
+    "en": "Delusional perception",
+    "hi": "Delusional perception"
+   },
+   "d": {
+    "en": "A real sight given a sudden false meaning",
+    "hi": "असली चीज़ को अचानक ग़लत अर्थ"
+   }
+  },
+  "reference": {
+   "t": {
+    "en": "Idea of reference",
+    "hi": "Idea of reference"
+   },
+   "d": {
+    "en": "Feels ordinary events are about them, with doubt",
+    "hi": "आम बातें अपने बारे में लगती हैं, शक के साथ"
+   }
+  },
+  "nihil": {
+   "t": {
+    "en": "Nihilistic delusion",
+    "hi": "Nihilistic delusion"
+   },
+   "d": {
+    "en": "Believes that they or the world no longer exist",
+    "hi": "मानता है कि वह या दुनिया अब नहीं है"
+   }
+  },
+  "third": {
+   "t": {
+    "en": "Third person voices",
+    "hi": "Third person voices"
+   },
+   "d": {
+    "en": "Voices talk about them",
+    "hi": "आवाज़ें उनके बारे में बात करती हैं"
+   }
+  },
+  "pseudo": {
+   "t": {
+    "en": "Pseudohallucination",
+    "hi": "Pseudohallucination"
+   },
+   "d": {
+    "en": "Vivid, but felt as inside the mind",
+    "hi": "साफ़, पर मन के अंदर लगती है"
+   }
+  },
+  "illusion": {
+   "t": {
+    "en": "Illusion",
+    "hi": "Illusion"
+   },
+   "d": {
+    "en": "A real thing, seen wrongly",
+    "hi": "असली चीज़, ग़लत दिखी"
+   }
+  },
+  "obsession": {
+   "t": {
+    "en": "Obsession",
+    "hi": "Obsession"
+   },
+   "d": {
+    "en": "Unwanted, own thought, resisted",
+    "hi": "अनचाहा, अपना विचार, जिसे रोकते हैं"
+   }
+  },
+  "over": {
+   "t": {
+    "en": "Overvalued idea",
+    "hi": "Overvalued idea"
+   },
+   "d": {
+    "en": "Understandable, but it takes over life",
+    "hi": "समझ आने वाला, पर जीवन पर छा जाता है"
+   }
+  },
+  "deperson": {
+   "t": {
+    "en": "Depersonalisation",
+    "hi": "Depersonalisation"
+   },
+   "d": {
+    "en": "Feels unreal, and knows it is a feeling",
+    "hi": "खुद को असली नहीं लगता, और जानता है कि यह एहसास है"
+   }
+  },
+  "perse": {
+   "t": {
+    "en": "Perseveration",
+    "hi": "Perseveration"
+   },
+   "d": {
+    "en": "The old answer repeats after the question changes",
+    "hi": "सवाल बदलने पर भी वही जवाब"
+   }
+  },
+  "echo": {
+   "t": {
+    "en": "Echolalia",
+    "hi": "Echolalia"
+   },
+   "d": {
+    "en": "Repeats what you say",
+    "hi": "आपकी बात दोहराता है"
+   }
+  },
+  "labile": {
+   "t": {
+    "en": "Labile affect",
+    "hi": "Labile affect"
+   },
+   "d": {
+    "en": "Feeling shifts quickly",
+    "hi": "भाव जल्दी बदलता है"
+   }
+  },
+  "blunt": {
+   "t": {
+    "en": "Blunted affect",
+    "hi": "Blunted affect"
+   },
+   "d": {
+    "en": "Little feeling shows",
+    "hi": "भाव बहुत कम दिखता है"
+   }
+  },
+  "incong": {
+   "t": {
+    "en": "Incongruent affect",
+    "hi": "Incongruent affect"
+   },
+   "d": {
+    "en": "Feeling does not fit the words",
+    "hi": "भाव बात से मेल नहीं खाता"
+   }
+  },
+  "confab": {
+   "t": {
+    "en": "Confabulation",
+    "hi": "Confabulation"
+   },
+   "d": {
+    "en": "False memory fills a gap, with no wish to deceive",
+    "hi": "ख़ाली जगह झूठी याद से भरती है, धोखे के बिना"
+   }
+  },
+  "neolog": {
+   "t": {
+    "en": "Neologism",
+    "hi": "Neologism"
+   },
+   "d": {
+    "en": "A made-up word with a private meaning",
+    "hi": "गढ़ा हुआ शब्द, निजी अर्थ के साथ"
+   }
+  }
+ },
+ "items": [
+  {
+   "id": "m01",
+   "level": "mbbs",
+   "a": "circ",
+   "say": {
+    "en": "When did it start? Well, my cousin had come from Nashik, that was the week of the wedding, we had bought the blue car, and yes, it was the Tuesday after. That is when it started.",
+    "hi": "कब शुरू हुआ? मेरा चचेरा भाई नासिक से आया था, शादी का हफ़्ता था, हमने नीली कार ली थी, और हाँ, उसके बाद वाला मंगलवार था। तभी शुरू हुआ।"
+   },
+   "o": [
+    "tang",
+    "circ",
+    "flight",
+    "derail"
+   ],
+   "why": {
+    "en": "Too much detail, but the answer arrives. If it never arrived it would be tangential.",
+    "hi": "बहुत ब्योरा, पर जवाब आ जाता है। न आता तो tangential होता।"
+   }
+  },
+  {
+   "id": "m02",
+   "level": "mbbs",
+   "a": "tang",
+   "say": {
+    "en": "How is my sleep? Sleep is what trains do at night in the yard. My uncle drove trains. Uniforms were better then.",
+    "hi": "नींद कैसी है? नींद तो ट्रेनें रात में यार्ड में लेती हैं। मेरे चाचा ट्रेन चलाते थे। तब वर्दी बेहतर थी।"
+   },
+   "o": [
+    "tang",
+    "circ",
+    "block",
+    "perse"
+   ],
+   "why": {
+    "en": "The reply leaves the question and does not return.",
+    "hi": "जवाब सवाल छोड़ देता है और लौटता नहीं।"
+   }
+  },
+  {
+   "id": "m03",
+   "level": "mbbs",
+   "a": "flight",
+   "say": {
+    "en": "I feel grand, grand piano, play all day, day and night, knight in armour, I could buy this whole hospital!",
+    "hi": "मैं शानदार हूँ, शान से चलूँ, चलो दिल्ली, दिल्ली दिलवालों की, दिल से कहूँ तो पूरा अस्पताल ख़रीद लूँ!"
+   },
+   "see": {
+    "en": "He talks quickly and paces the room.",
+    "hi": "वे तेज़ बोलते हैं और कमरे में टहलते हैं।"
+   },
+   "o": [
+    "flight",
+    "derail",
+    "neolog",
+    "perse"
+   ],
+   "why": {
+    "en": "Fast, but each jump has a link you can follow, here through sounds and puns.",
+    "hi": "तेज़, पर हर छलाँग की कड़ी समझ आती है, यहाँ आवाज़ और शब्दों के खेल से।"
+   }
+  },
+  {
+   "id": "m04",
+   "level": "mbbs",
+   "a": "derail",
+   "say": {
+    "en": "The window knows my salary. Rice is a kind of permission. So I left the bus on Sunday because of the green.",
+    "hi": "खिड़की मेरी तनख़्वाह जानती है। चावल एक तरह की इजाज़त है। इसलिए हरे की वजह से मैंने रविवार को बस छोड़ दी।"
+   },
+   "o": [
+    "flight",
+    "derail",
+    "circ",
+    "tang"
+   ],
+   "why": {
+    "en": "The sentences are whole but nothing joins one to the next.",
+    "hi": "वाक्य पूरे हैं पर एक से दूसरे को कुछ नहीं जोड़ता।"
+   }
+  },
+  {
+   "id": "m05",
+   "level": "mbbs",
+   "a": "insertion",
+   "say": {
+    "en": "That thought is not mine. The neighbour puts it into my head and I have to think it.",
+    "hi": "वह विचार मेरा नहीं है। पड़ोसी उसे मेरे दिमाग में डालता है और मुझे सोचना पड़ता है।"
+   },
+   "o": [
+    "obsession",
+    "insertion",
+    "broadcast",
+    "passivity"
+   ],
+   "why": {
+    "en": "The thought is felt as someone else's. In an obsession it is unwanted, but it is still their own.",
+    "hi": "विचार दूसरे का लगता है। Obsession में विचार अनचाहा होता है, पर अपना होता है।"
+   }
+  },
+  {
+   "id": "m06",
+   "level": "mbbs",
+   "a": "obsession",
+   "say": {
+    "en": "I know my hands are clean. The thought that they are dirty is mine, it is silly, and I cannot make it stop.",
+    "hi": "मुझे पता है मेरे हाथ साफ़ हैं। गंदे होने का विचार मेरा ही है, बेतुका है, और रुकता नहीं।"
+   },
+   "o": [
+    "over",
+    "insertion",
+    "obsession",
+    "reference"
+   ],
+   "why": {
+    "en": "Own thought, unwanted, seen as excessive, and resisted.",
+    "hi": "अपना विचार, अनचाहा, ज़रूरत से ज़्यादा माना गया, और रोकने की कोशिश।"
+   }
+  },
+  {
+   "id": "m07",
+   "level": "mbbs",
+   "a": "broadcast",
+   "say": {
+    "en": "I do not need to answer. Everyone in this ward has already heard what I am thinking.",
+    "hi": "मुझे जवाब देने की ज़रूरत नहीं। इस वार्ड में सबने मेरा सोचा हुआ सुन लिया है।"
+   },
+   "o": [
+    "broadcast",
+    "reference",
+    "third",
+    "insertion"
+   ],
+   "why": {
+    "en": "Thoughts leave the head and others know them without a word being said.",
+    "hi": "विचार दिमाग से निकल जाते हैं और बिना बोले दूसरों को पता चल जाते हैं।"
+   }
+  },
+  {
+   "id": "m08",
+   "level": "mbbs",
+   "a": "third",
+   "say": {
+    "en": "Two men discuss me. One says, he is going to the shop now. The other laughs and says, he always forgets the milk.",
+    "hi": "दो आदमी मेरे बारे में बात करते हैं। एक कहता है, अब वह दुकान जा रहा है। दूसरा हँसकर कहता है, दूध हमेशा भूल जाता है।"
+   },
+   "see": {
+    "en": "Nobody else can hear them. He looks toward the empty corner.",
+    "hi": "और किसी को सुनाई नहीं देतीं। वे ख़ाली कोने की ओर देखते हैं।"
+   },
+   "o": [
+    "illusion",
+    "third",
+    "pseudo",
+    "reference"
+   ],
+   "why": {
+    "en": "Voices speaking about the patient, here with a running commentary.",
+    "hi": "आवाज़ें मरीज़ के बारे में बोलती हैं, यहाँ चलती टिप्पणी के साथ।"
+   }
+  },
+  {
+   "id": "m09",
+   "level": "mbbs",
+   "a": "illusion",
+   "say": {
+    "en": "There is a man standing by the door. Oh. Put the light on. It is the coat.",
+    "hi": "दरवाज़े के पास एक आदमी खड़ा है। अरे, बत्ती जलाओ। यह तो कोट है।"
+   },
+   "o": [
+    "illusion",
+    "pseudo",
+    "third",
+    "perception"
+   ],
+   "why": {
+    "en": "A real object was misread. A hallucination needs no object.",
+    "hi": "असली चीज़ ग़लत पढ़ी गई। Hallucination में कोई चीज़ नहीं होती।"
+   }
+  },
+  {
+   "id": "m10",
+   "level": "mbbs",
+   "a": "perse",
+   "say": {
+    "en": "What day is it? Tuesday. Who came with you? Tuesday. What is this called? Tuesday.",
+    "hi": "आज कौन सा दिन है? मंगलवार। साथ कौन आया? मंगलवार। इसे क्या कहते हैं? मंगलवार।"
+   },
+   "o": [
+    "echo",
+    "perse",
+    "block",
+    "confab"
+   ],
+   "why": {
+    "en": "The first answer was right. It then sticks when the question changes. Think of the brain.",
+    "hi": "पहला जवाब सही था। सवाल बदलने पर वही अटक जाता है। दिमाग की बीमारी सोचें।"
+   }
+  },
+  {
+   "id": "m11",
+   "level": "mbbs",
+   "a": "echo",
+   "say": {
+    "en": "Are you in pain? In pain. Can you sit up? Sit up.",
+    "hi": "दर्द है? दर्द है। बैठ सकते हैं? बैठ सकते हैं।"
+   },
+   "o": [
+    "perse",
+    "echo",
+    "neolog",
+    "tang"
+   ],
+   "why": {
+    "en": "The patient repeats your words. Look for other signs of catatonia.",
+    "hi": "मरीज़ आपके शब्द दोहराता है। Catatonia के दूसरे संकेत देखें।"
+   }
+  },
+  {
+   "id": "m12",
+   "level": "mbbs",
+   "a": "confab",
+   "say": {
+    "en": "This morning? I went to the office and had lunch with the manager.",
+    "hi": "आज सुबह? मैं दफ़्तर गया था और मैनेजर के साथ खाना खाया।"
+   },
+   "see": {
+    "en": "He has been in this bed for two weeks. He is calm and sure of it.",
+    "hi": "वे दो हफ़्ते से इसी बिस्तर पर हैं। शांत हैं और पक्का मानते हैं।"
+   },
+   "o": [
+    "confab",
+    "nihil",
+    "perception",
+    "over"
+   ],
+   "why": {
+    "en": "A gap in memory is filled without meaning to deceive. Think of Korsakoff syndrome.",
+    "hi": "याद की ख़ाली जगह बिना धोखे के भर दी जाती है। Korsakoff syndrome सोचें।"
+   }
+  },
+  {
+   "id": "m13",
+   "level": "mbbs",
+   "a": "incong",
+   "say": {
+    "en": "My father died yesterday.",
+    "hi": "मेरे पिता कल गुज़र गए।"
+   },
+   "see": {
+    "en": "He giggles as he says it, and goes on giggling.",
+    "hi": "कहते हुए वे खिलखिलाते हैं, और खिलखिलाते रहते हैं।"
+   },
+   "o": [
+    "labile",
+    "blunt",
+    "incong",
+    "deperson"
+   ],
+   "why": {
+    "en": "The feeling shown does not fit the words. Ask about it before you label it: some people smile from shock.",
+    "hi": "दिखने वाला भाव बात से मेल नहीं खाता। लेबल से पहले पूछें: कुछ लोग सदमे में मुस्कुराते हैं।"
+   }
+  },
+  {
+   "id": "m14",
+   "level": "mbbs",
+   "a": "block",
+   "say": {
+    "en": "I was on my way to the bank and I",
+    "hi": "मैं बैंक जा रहा था और मैं"
+   },
+   "see": {
+    "en": "He stops for half a minute, then says that his mind went empty.",
+    "hi": "वे आधे मिनट रुकते हैं, फिर कहते हैं कि दिमाग ख़ाली हो गया।"
+   },
+   "o": [
+    "block",
+    "perse",
+    "blunt",
+    "circ"
+   ],
+   "why": {
+    "en": "The thought has gone, and he cannot pick it up again.",
+    "hi": "विचार चला गया, और वे उसे वापस नहीं पकड़ पाते।"
+   }
+  },
+  {
+   "id": "m15",
+   "level": "resident",
+   "a": "perception",
+   "say": {
+    "en": "The traffic light turned red, and I knew at that moment that I had been chosen to lead the country.",
+    "hi": "बत्ती लाल हुई, और उसी पल मुझे पता चल गया कि देश चलाने के लिए मुझे चुना गया है।"
+   },
+   "o": [
+    "reference",
+    "illusion",
+    "perception",
+    "over"
+   ],
+   "why": {
+    "en": "The sight was real. The meaning came at once, fully formed and with certainty.",
+    "hi": "जो दिखा वह असली था। अर्थ तुरंत, पूरा और पक्का आया।"
+   }
+  },
+  {
+   "id": "m16",
+   "level": "resident",
+   "a": "reference",
+   "say": {
+    "en": "When people on the bus laugh, it feels as if it is about me. I tell myself it probably is not.",
+    "hi": "बस में लोग हँसते हैं तो लगता है मेरे बारे में है। खुद को समझाता हूँ कि शायद नहीं है।"
+   },
+   "o": [
+    "reference",
+    "perception",
+    "broadcast",
+    "third"
+   ],
+   "why": {
+    "en": "The doubt matters. With certainty it would be a delusion of reference.",
+    "hi": "शक ज़रूरी है। पक्का यक़ीन होता तो delusion of reference होता।"
+   }
+  },
+  {
+   "id": "m17",
+   "level": "resident",
+   "a": "passivity",
+   "say": {
+    "en": "My hand picked up the glass. I did not. The machine at the station moves my arm.",
+    "hi": "गिलास मेरे हाथ ने उठाया। मैंने नहीं। स्टेशन वाली मशीन मेरी बाँह चलाती है।"
+   },
+   "o": [
+    "deperson",
+    "passivity",
+    "insertion",
+    "nihil"
+   ],
+   "why": {
+    "en": "The act is felt as made by an outside force.",
+    "hi": "काम बाहरी ताक़त का कराया हुआ लगता है।"
+   }
+  },
+  {
+   "id": "m18",
+   "level": "resident",
+   "a": "deperson",
+   "say": {
+    "en": "I feel like a robot, as if I watch myself from outside. I know it is me. It just does not feel real.",
+    "hi": "लगता है मैं रोबोट हूँ, जैसे खुद को बाहर से देख रही हूँ। पता है कि मैं ही हूँ। बस असली नहीं लगता।"
+   },
+   "o": [
+    "passivity",
+    "nihil",
+    "deperson",
+    "blunt"
+   ],
+   "why": {
+    "en": "'As if' is the clue. She knows that it is a feeling.",
+    "hi": "'जैसे' ही सुराग है। वे जानती हैं कि यह एक एहसास है।"
+   }
+  },
+  {
+   "id": "m19",
+   "level": "resident",
+   "a": "nihil",
+   "say": {
+    "en": "There is no need for food, doctor. My bowels have gone and I died last month.",
+    "hi": "डॉक्टर, खाने की ज़रूरत नहीं। मेरी आँतें जा चुकी हैं और मैं पिछले महीने मर चुका हूँ।"
+   },
+   "o": [
+    "nihil",
+    "deperson",
+    "confab",
+    "over"
+   ],
+   "why": {
+    "en": "Found in severe depression with psychosis. Check what he has eaten and drunk.",
+    "hi": "Psychosis वाले गंभीर depression में मिलता है। देखें कि खाना-पानी कितना लिया है।"
+   }
+  },
+  {
+   "id": "m20",
+   "level": "resident",
+   "a": "pseudo",
+   "say": {
+    "en": "I hear my late mother scolding me. It is in my mind, not in the room. I know she is not here.",
+    "hi": "मुझे मेरी गुज़र चुकी माँ की डाँट सुनाई देती है। वह मन में है, कमरे में नहीं। पता है कि वह यहाँ नहीं हैं।"
+   },
+   "o": [
+    "third",
+    "pseudo",
+    "illusion",
+    "insertion"
+   ],
+   "why": {
+    "en": "Heard in the mind, with insight. It can be part of grief.",
+    "hi": "मन के अंदर सुनाई देती है, समझ के साथ। यह शोक का हिस्सा हो सकता है।"
+   }
+  },
+  {
+   "id": "m21",
+   "level": "resident",
+   "a": "over",
+   "say": {
+    "en": "The company cheated me over one signature. I have sold the house for the case. Maybe others would let it go, but I will not.",
+    "hi": "कंपनी ने एक दस्तख़त पर मुझे ठगा। मुक़दमे के लिए घर बेच दिया। शायद दूसरे छोड़ देते, मैं नहीं छोड़ूँगा।"
+   },
+   "o": [
+    "obsession",
+    "over",
+    "reference",
+    "perception"
+   ],
+   "why": {
+    "en": "It makes sense from his history, he can see another view, and it has taken over his life.",
+    "hi": "उनके अनुभव से बात समझ आती है, दूसरा नज़रिया भी दिखता है, पर यह पूरे जीवन पर छा गया है।"
+   }
+  },
+  {
+   "id": "m22",
+   "level": "resident",
+   "a": "neolog",
+   "say": {
+    "en": "I sleep badly because of the plimrod. You know, the plimrod under the floor.",
+    "hi": "प्लिमरॉड की वजह से नींद नहीं आती। वही, फ़र्श के नीचे वाला प्लिमरॉड।"
+   },
+   "o": [
+    "neolog",
+    "echo",
+    "derail",
+    "confab"
+   ],
+   "why": {
+    "en": "A new word with a private meaning. Rule out aphasia, and check that it is not a word from another language.",
+    "hi": "नया शब्द, निजी अर्थ। Aphasia न हो यह देखें, और यह भी कि शब्द किसी दूसरी भाषा का तो नहीं।"
+   }
+  }
+ ]
+}

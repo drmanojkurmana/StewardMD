@@ -1,6 +1,7 @@
 {
   "id": "congenital_sideroblastic_anaemia",
   "name": "Congenital sideroblastic anaemia",
+  "hyTerms": ["ALAS2","SLC25A38","glycine","iron-sulphur cluster assembly","GLRX5","ABCB7","Pearson syndrome","PUS1","YARS2","TRNT1","SLC19A2","protoporphyrin","hepcidin suppression","iron overload","pyridoxine-responsive","Pearson marrow-pancreas syndrome","exocrine pancreatic failure","thiamine-responsive megaloblastic anaemia","sensorineural deafness","Rogers syndrome","lactic acidosis","MLASA","SIFD","microcytic and hypochromic","Perls staining","dimorphic hypochromic microcytic","Perls stain","T2*","myelodysplasia with ring sideroblasts","isoniazid","lead","copper deficiency","chelation therapy","allogeneic haematopoietic stem-cell transplantation"],
   "aliases": [
     "ALAS2-related sideroblastic anaemia",
     "CSA",
@@ -74,7 +75,7 @@
       "Support transfusion-dependent forms (typically SLC25A38 and severe syndromic disease) with red-cell transfusion while treating the resulting and pre-existing iron loading with chelation therapy",
       "Monitor iron burden with serial ferritin and transferrin saturation and with cardiac and hepatic iron imaging to guide chelation",
       "Consider allogeneic haematopoietic stem-cell transplantation in severe, transfusion-dependent, non-responsive disease as the only curative option",
-      "Identify and manage syndromic features — diabetes and sensorineural deafness in Rogers syndrome, exocrine pancreatic failure in Pearson syndrome, and the immunodeficiency and periodic fevers of SIFD",
+      "Identify and manage syndromic features: diabetes and sensorineural deafness in Rogers syndrome, exocrine pancreatic failure in Pearson syndrome, and the immunodeficiency and periodic fevers of SIFD",
       "Offer genetic counselling and family testing given the inherited basis"
     ]
   },
@@ -116,6 +117,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of congenital sideroblastic anaemia."
+    },
+    {
+      "id": "congenital_sideroblastic_anaemia-congenital-x-linked-sideroblastic-anaemia-total-management-bsh-ash-eurobloodnet",
+      "title": "Congenital & X-Linked Sideroblastic Anaemia Total Management (BSH / ASH / EuroBloodNet)",
+      "page": "/kb/pathways/congenital-x-linked-sideroblastic-anaemia-total-management-bsh-ash-eurobloodnet.html"
     }
   ],
   "tables": [
@@ -163,16 +169,6 @@
       "id": "c1",
       "label": "Postgraduate Haematology (Hoffbrand)",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 103-4",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Acquired Iron Overload (p39)",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [

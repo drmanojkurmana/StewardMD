@@ -1,6 +1,7 @@
 {
   "id": "medullary_thyroid_carcinoma",
   "name": "Medullary thyroid carcinoma",
+  "hyTerms": ["parafollicular C cells","calcitonin","CEA","carcinoembryonic antigen","radioactive iodine","RET proto-oncogene","MEN2","phaeochromocytoma","primary hyperparathyroidism","amyloid","cervical lymph nodes","Total thyroidectomy","central and often lateral nodal clearance","RET and multikinase inhibitors","selpercatinib","pralsetinib","cabozantinib","vandetanib","Diarrhoea or flushing","spindle or plasmacytoid cells","calcitonin immunostaining","fine-needle aspiration","plasma or urinary metanephrines","alpha-adrenergic blockade","adrenalectomy","levothyroxine replacement","doubling-time assessment","somatostatin analogues","prophylactic thyroidectomy","MEN2A"],
   "aliases": [
     "MTC",
     "medullary carcinoma of thyroid",
@@ -55,14 +56,15 @@
     ],
     "references": [
       "Williams Textbook of Endocrinology",
-      "WHO Classification of Endocrine and Neuroendocrine Tumours"
+      "WHO Classification of Endocrine and Neuroendocrine Tumours",
+      "Genentech statement on Gavreto US MTC indication, Jun 29 2023"
     ],
     "crossLinks": [],
     "management": [
       "Total thyroidectomy with central and, where indicated, lateral cervical lymph node dissection as the surgical mainstay",
       "Exclude and treat any phaeochromocytoma first with alpha-adrenergic blockade and adrenalectomy before thyroid surgery",
       "Lifelong levothyroxine replacement postoperatively, noting the tumour is not radioiodine-avid",
-      "RET-selective inhibitors such as selpercatinib or pralsetinib, or multikinase inhibitors such as cabozantinib or vandetanib, for progressive advanced or metastatic disease",
+      "RET-selective inhibitors such as selpercatinib (pralsetinib lost its US approval for this cancer in 2023 but is still used where licensed), or multikinase inhibitors such as cabozantinib or vandetanib, for progressive advanced or metastatic disease",
       "Serial calcitonin and carcinoembryonic antigen with doubling-time assessment to detect residual or recurrent disease",
       "Manage hormone-mediated diarrhoea and flushing with antidiarrhoeals and somatostatin analogues in advanced disease",
       "Germline RET testing with genetic counselling, cascade family screening, prophylactic thyroidectomy in gene carriers and surveillance for hyperparathyroidism in MEN2A"
@@ -106,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of medullary thyroid carcinoma."
+    },
+    {
+      "id": "medullary_thyroid_carcinoma-thyroid-cancer-total-management-decision-tree",
+      "title": "Thyroid Cancer Total Management Decision Tree",
+      "page": "/kb/pathways/thyroid-cancer-total-management-decision-tree.html"
     }
   ],
   "tables": [
@@ -261,7 +268,7 @@
           "parameter": "RET-selective or multikinase inhibitors",
           "cells": [
             {
-              "text": "Selpercatinib or pralsetinib; cabozantinib or vandetanib; for progressive advanced or metastatic disease"
+              "text": "Selpercatinib (pralsetinib where still licensed); cabozantinib or vandetanib; for progressive advanced or metastatic disease"
             }
           ],
           "cite": "c1"
@@ -426,6 +433,29 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "medullary-thyroid-carcinoma-fig1",
+      "type": "image",
+      "title": "Medullary thyroid carcinoma histology",
+      "src": "v1/kb/media/medullary-thyroid-carcinoma-fig1.webp",
+      "alt": "Microscopic section showing sheets of polygonal and spindle cells separated by acellular amyloid stroma beside normal follicles.",
+      "caption": "Microscopic section showing sheets of polygonal and spindle cells separated by amyloid stroma beside normal thyroid follicles. Image: Nephron, CC BY-SA 3.0, Wikimedia Commons.",
+      "ar": 1.5019,
+      "licence": "CC BY-SA 3.0",
+      "author": "Nephron",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Medullary_thyroid_carcinoma_-_low_mag.jpg"
+    },
+    {
+      "id": "medullary-thyroid-carcinoma-fig2",
+      "type": "image",
+      "title": "Medullary Thyroid Carcinoma Histology",
+      "src": "v1/kb/media/medullary-thyroid-carcinoma-fig2.webp",
+      "alt": "Thyroid histology showing polygonal tumor cells, salt and pepper chromatin, amyloid stroma, with stain insets",
+      "caption": "H&E with calcitonin stain and Congo red amyloid insets. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

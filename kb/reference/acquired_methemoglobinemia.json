@@ -1,6 +1,7 @@
 {
   "id": "acquired_methemoglobinemia",
   "name": "Acquired methaemoglobinaemia",
+  "hyTerms": ["cytochrome b5 reductase","NADPH methaemoglobin reductase","saturation gap","co-oximetry","chocolate-brown","benzocaine","dapsone","nitrites","aniline dyes","Methylene blue","glucose-6-phosphate dehydrogenase deficiency","Heinz bodies","Sulphaemoglobinaemia","Carbon monoxide poisoning","methylthioninium chloride","ascorbic acid","exchange transfusion","hyperbaric oxygen","pulse oximeter","ferric state"],
   "aliases": [
     "acquired methaemoglobinaemia",
     "acquired methemoglobinemia",
@@ -112,6 +113,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of acquired methaemoglobinaemia."
+    },
+    {
+      "id": "acquired_methemoglobinemia-acquired-methaemoglobinaemia-total-management-bsh-aact-uptodate-emergency",
+      "title": "Acquired Methaemoglobinaemia Total Management (BSH / AACT / UpToDate Emergency)",
+      "page": "/kb/pathways/acquired-methaemoglobinaemia-total-management-bsh-aact-uptodate-emergency.html"
     }
   ],
   "tables": [
@@ -159,11 +165,6 @@
       "id": "c1",
       "label": "Goldfrank's Toxicologic Emergencies",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 35-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -509,6 +510,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "acquired-methemoglobinemia-fig1",
+      "type": "image",
+      "title": "Acquired Methemoglobinemia Pathophysiology",
+      "src": "v1/kb/media/acquired-methemoglobinemia-fig1.webp",
+      "alt": "Biochemical illustration showing oxidation of hemoglobin heme iron from ferrous to ferric state with impaired oxygen release, beside test tubes comparing normal and chocolate brown blood.",
+      "caption": "Illustration of hemoglobin tetramer oxidation to ferric iron and chocolate brown blood. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

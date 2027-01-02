@@ -1,6 +1,7 @@
 {
   "id": "gitelman_syndrome",
   "name": "Gitelman syndrome",
+  "hyTerms": ["sodium-chloride cotransporter","distal convoluted tubule","renin-angiotensin-aldosterone system","hypokalaemia","metabolic alkalosis","hypocalciuria","hypomagnesaemia","mimics chronic thiazide diuretic use","salt craving","tetany","Chondrocalcinosis","Prolonged QT interval","arrhythmia risk","Urinary calcium-to-creatinine ratio","Plasma renin and aldosterone","Bartter syndrome","Surreptitious thiazide diuretic use","spironolactone","eplerenone","amiloride","oral magnesium replacement","autosomal recessive","QT-prolonging drugs","Genetic testing","tetany or seizures"],
   "aliases": [
     "Gitelman's syndrome",
     "familial hypokalaemia-hypomagnesaemia",
@@ -106,6 +107,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of gitelman syndrome."
+    },
+    {
+      "id": "gitelman_syndrome-gitelman-syndrome-total-management-kdigo-2017-consensus-erknet",
+      "title": "Gitelman Syndrome Total Management (KDIGO 2017 Consensus / ERKNet)",
+      "page": "/kb/pathways/gitelman-syndrome-total-management-kdigo-2017-consensus-erknet.html"
     }
   ],
   "tables": [
@@ -464,6 +470,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "gitelman-syndrome-fig1",
+      "type": "image",
+      "title": "Gitelman Tubule Defect Diagram",
+      "src": "v1/kb/media/gitelman-syndrome-fig1.webp",
+      "alt": "Rendered distal convoluted tubule cell showing blocked NCC transporter with altered calcium, magnesium and sodium exchange labels.",
+      "caption": "Rendered tubule cell showing defective NCC in Gitelman syndrome. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

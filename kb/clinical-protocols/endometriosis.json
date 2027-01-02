@@ -1,0 +1,130 @@
+{
+ "id": "endometriosis",
+ "title": "Endometriosis",
+ "subject": "obstetrics-gynaecology",
+ "population": "Adults",
+ "basis": "international",
+ "aliases": [
+  "Endometriosis",
+  "Endometrioma",
+  "Chocolate cyst",
+  "Deep infiltrating endometriosis",
+  "Pelvic endometriosis"
+ ],
+ "summary": "Start empiric first-line hormonal suppression (combined oral contraceptives or progestins such as dienogest) plus NSAIDs for typical pelvic pain without waiting for laparoscopy, and tailor surgical vs fertility care to the patient's pregnancy goals.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Progressive secondary dysmenorrhoea, chronic pelvic pain, deep dyspareunia, dyschezia (painful defecation), or cyclical dysuria.",
+    "Subfertility/infertility (present in 30 to 50% of patients).",
+    "Pelvic exam may reveal uterosacral nodularity, fixed retroverted uterus, or tender adnexal mass (endometrioma).",
+    "Pain severity does not correlate with lesion stage."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Exclude pregnancy (urine beta-hCG) and acute surgical/infectious causes (PID, ectopic, ovarian torsion).",
+    "Clarify whether the patient is actively trying to conceive, hormonal suppression is contraceptive and NOT used while trying for pregnancy.",
+    "Order transvaginal pelvic ultrasound (specialist-performed if deep endometriosis suspected) to look for ovarian endometrioma or bowel/bladder nodules.",
+    "Initiate empiric NSAID + hormonal therapy for typical symptoms."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Transvaginal ultrasound (first-line imaging: ground-glass ovarian endometrioma, 'sliding sign' for deep infiltrating disease).",
+    "Pelvic MRI if deep infiltrating endometriosis (rectovaginal, bowel, ureteric) is suspected for surgical mapping.",
+    "Do NOT use serum CA-125 to diagnose or exclude endometriosis (poor sensitivity and specificity).",
+    "Diagnostic/operative laparoscopy reserved for refractory pain, uncertain diagnosis, or large/suspicious endometrioma."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Pain management (not seeking immediate pregnancy): 1st-line NSAIDs + continuous or cyclic combined oral contraceptive (COC) OR progestin (dienogest, norethisterone, LNG-IUS 52 mg, DMPA).",
+    "2nd-line medical (if 1st-line fails): GnRH agonist (leuprolide) or oral GnRH antagonist (elagolix/relugolix) WITH add-back oestrogen-progestin therapy to protect bone density.",
+    "Surgery (laparoscopic excision/ablation): For pain refractory to medical therapy, ureteric/bowel obstruction, or large symptomatic endometrioma (>4 to 5 cm; preserve ovarian reserve); follow with postoperative hormonal suppression to prevent recurrence.",
+    "Infertility: Avoid hormonal suppression; consider surgical excision in minimal-mild disease or direct ART/IVF in moderate-severe/tubal disease."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Acute severe abdominal pain (ruptured endometrioma, torsion, or bowel obstruction).",
+    "Pain refractory to 3 to 6 months of 1st-line hormonal therapy, hydronephrosis/ureteric involvement, rectovaginal/bowel DIE, or concomitant infertility (refer to gynaecology/reproductive medicine)."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Using serum CA-125 as a diagnostic test for endometriosis.",
+    "Prescribing GnRH agonists or hormonal suppression to a woman actively trying to conceive (delays pregnancy without improving spontaneous fertility).",
+    "Repeated ovarian cystectomies for recurrent endometriomas without counselling on diminished ovarian reserve."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "NSAIDs",
+   "dose": "Ibuprofen 400 to 600 mg PO q8h OR Naproxen 500 mg PO q12h starting 1 to 2 days before menses with food."
+  },
+  {
+   "name": "Progestins (1st-line)",
+   "dose": "Dienogest 2 mg PO OD continuously; OR Norethisterone acetate 5 mg PO OD to TID; OR Levonorgestrel-releasing IUS (52 mg, lasts 5 to 8 yr); OR DMPA 150 mg IM q12 wk."
+  },
+  {
+   "name": "Combined OCP (1st-line)",
+   "dose": "Ethinylestradiol 20 to 30 mcg + progestin PO OD (continuous regimen preferred for dysmenorrhoea)."
+  },
+  {
+   "name": "2nd-line GnRH agonist",
+   "dose": "Leuprolide 3.75 mg IM monthly (or 11.25 mg q3 mo) + add-back norethisterone 5 mg OD (or low-dose E2/progestin) for <=6 to 12 mo."
+  },
+  {
+   "name": "Child/adolescent dose",
+   "dose": "Same COC or progestin regimens in post-menarchal adolescents; avoid prolonged GnRH agonists before peak bone mass."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Avoid NSAIDs in CKD; hormonal therapies require no renal adjustment."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "Stop all hormonal suppression (dienogest, COCs, GnRH analogues) and NSAIDs if pregnant, symptoms typically improve during pregnancy."
+  }
+ ],
+ "sources": [
+  {
+   "org": "ESHRE",
+   "title": "ESHRE guideline: endometriosis",
+   "year": 2022,
+   "url": "https://doi.org/10.1093/hropen/hoac009"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ },
+ "figures": [
+  {
+   "id": "endometriosis-adenomyosis-chocolate-die-fig1",
+   "type": "image",
+   "title": "Ruptured ovarian chocolate cyst",
+   "src": "v1/kb/media/endometriosis-adenomyosis-chocolate-die-fig1.webp",
+   "alt": "Laparoscopic view of an ovarian cyst leaking thick dark old blood.",
+   "caption": "Intraoperative laparoscopic photograph showing a ruptured ovarian endometriotic cyst draining thick dark chocolate-colored fluid.",
+   "ar": 1.25,
+   "credit": "Hic et nunc",
+   "licence": "Public domain",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Perforierte_Endometriosezyste.jpg"
+  }
+ ]
+}

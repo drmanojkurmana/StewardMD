@@ -47,7 +47,7 @@ function makeRow(inDialog) {
   return row;
 }
 function clickOn(row) {
-  const target = { closest: (sel) => row.closest(sel) };
+  const target = { closest: (sel) => row.closest(sel), dispatchEvent: () => true };
   const ev = {
     target, button: 0, metaKey: false, ctrlKey: false, shiftKey: false, altKey: false,
     defaultPrevented: false, stopped: false,
@@ -82,4 +82,29 @@ test("a home-screen row is still held for its morph (no over-correction)", () =>
   assert.equal(vtCalls.length, before + 1, "a plain row still runs a view transition");
   assert.equal(ev.stopped, true);
   assert.equal(ev.defaultPrevented, true);
+});
+
+test("a second tap while one is held runs the held tap first (taps keep their order)", () => {
+  const log = [];
+  globalThis.MouseEvent = function (type, init) { this.type = type; this.init = init; this.defaultPrevented = false; };
+  const mk = (name) => {
+    const row = makeRow(false);
+    const target = { closest: (sel) => row.closest(sel), dispatchEvent() { log.push(name); return true; } };
+    return { row, target };
+  };
+  const a = mk("A"), b = mk("B");
+  const before = vtCalls.length;
+  const evA = { target: a.target, button: 0, defaultPrevented: false, clientX: 1, clientY: 1, screenX: 1, screenY: 1, detail: 1,
+    stopImmediatePropagation() {}, preventDefault() { this.defaultPrevented = true; } };
+  onClick(evA);
+  assert.equal(vtCalls.length, before + 1, "the first tap is held for its morph");
+  assert.deepEqual(log, [], "nothing has run yet");
+  const evB = { target: b.target, button: 0, defaultPrevented: false, clientX: 1, clientY: 1, screenX: 1, screenY: 1, detail: 1,
+    stopImmediatePropagation() { this.stopped = true; }, preventDefault() { this.defaultPrevented = true; } };
+  onClick(evB);
+  assert.deepEqual(log, ["A"], "the held tap ran before the new tap goes on");
+  assert.equal(evB.stopped, undefined, "the new tap is not swallowed (a transition is already running)");
+  globalThis.document.querySelectorAll = () => [];
+  vtCalls[vtCalls.length - 1]();
+  assert.deepEqual(log, ["A"], "the transition does not replay the held tap a second time");
 });

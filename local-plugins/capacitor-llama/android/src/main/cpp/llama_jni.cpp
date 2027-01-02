@@ -58,7 +58,7 @@ static inline int thermal_yield_us(int produced) {
     const int t = g_thermal.load(std::memory_order_relaxed);
     if (t >= 4) return 40000;      // CRITICAL and above
     if (t == 3) return 12000;      // SEVERE: roughly halves the duty cycle
-    if (t >= 1 && produced > 512) return 3000;
+    if (t >= 1) return 3000;       // from the first token (2026-12-04, matches iOS): typical answers never reached 512
     return 0;
 }
 static const char* thermal_name(int t) {

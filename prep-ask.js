@@ -108,6 +108,8 @@
     if (status === 429 && j.reason === "chat-limit") return { error: "chat-limit", note: "This chat has reached " + ONLINE_MAX + " online questions." };
     if (status === 429 && j.reason === "rate") return { error: "rate", note: "MaiK is still answering your last question. Try again in a few seconds." };
     if (status === 429 || status === 503) return { error: "busy", note: (j.message && !/\bAI\b/.test(j.message)) ? String(j.message) : "Ask MaiK online is busy just now. Try again later." };
+    // The server refuses a phone it cannot verify (functions/_appcheck.js); asking again within a minute gets the same reply.
+    if (status === 403 && j.error === "appcheck_required") return { error: "unverified", note: "StewardMD could not verify this device, so MaiK cannot answer online. Wait a minute and try again. If it keeps happening, update the app. Here is the stored explanation." };
     if (status === 0) return { error: "offline", note: "Ask MaiK online needs a connection. Here is the stored explanation." };
     return { error: "online-error", note: "MaiK could not answer online just now. Here is the stored explanation." };
   }
@@ -513,6 +515,15 @@
     var w = el(), vv = G.visualViewport, r = root(); if (!w || !vv || !r) return;
     if (r.scrollTop) r.scrollTop = 0;                                // the overlay itself never scrolls (a reveal must not move it)
     var b = body(), end = atEnd(b) || (S && S.kbFollow > Date.now()), p = kbPlace(vv, r);
+    /* iPad with a hardware keyboard (owner 2026-11-21 screenshot): only the small shortcut bar (keyboard, up/down, mic)
+       covers the bottom, yet WebKit still pans the whole page up to "reveal" the box. The header slid under the status
+       bar and the web view's own green background showed in a band at the bottom. The box is already above the bar, so
+       the pan is undone; the wrap then ends right on top of the bar. A real on-screen keyboard (gap above 160) keeps
+       the pan, which it needs. */
+    if (!(vv.scale && Math.abs(vv.scale - 1) > 0.01) && p.gap > 1 && p.gap < 160 && ((vv.offsetTop || 0) > 1 || (G.pageYOffset || 0) > 1)) {
+      try { G.scrollTo(0, 0); } catch (e) {}
+      p = kbPlace(vv, r);
+    }
     if ((vv.scale && Math.abs(vv.scale - 1) > 0.01) || (p.gap < 1 && p.top < 1)) {
       if (w.style.height) { w.style.top = ""; w.style.height = ""; w.style.bottom = ""; }
       w.classList.remove("pa-kb"); w.classList.remove("pa-kbs");
@@ -702,6 +713,8 @@
   function retryable(res) { var w = res && (res.why || res.reason); return !!w && w !== "check" && w !== "not-covered" && w !== "handoff" && w !== "tokens" && w !== "sign-in" && w !== "no-grounding" && w !== "no-local" && w !== "chat-limit"; }
   /* send(text?): the student's message (the box, or a quick reply). Trimmed, at most CHAT_LIM.user characters, ignored
      while MaiK is answering; online it stops at this chat's 10, on this phone it never stops. */
+  var SCOPE_MSG = "I only help with medical and exam study questions. Ask about this topic, another medical topic, or how to approach the question.";
+  function offTopic(t) { try { var M = G.MaiKScope; return !!(M && M.isRefusable && M.isRefusable(String(t || ""))); } catch (e) { return false; } }
   function send(quick) {
     var p = P(); if (!S || !p || S.phase === "run" || S.phase === "consent") return;
     var box = sheet() && sheet().querySelector("#paIn"), txt = String(quick || (box && box.value) || S.draft || "").replace(/\s+/g, " ").trim().slice(0, p.CHAT_LIM.user);
@@ -711,6 +724,9 @@
     if (!quick || (box && !box.value)) { S.draft = ""; if (box) box.value = ""; }
     S.th.rec.nc = 0;
     addTurn({ r: "u", t: txt });
+    // Medical study only (owner 2026-11-19: "Who is India's PM" was answered). The app's shared firewall refuses a
+    // question it can name as non-medical here, on the phone and online alike: no model run, no MaiK Tokens, no count.
+    if (offTopic(txt)) { S.mode = mode; S.phase = ""; S.scroll = true; addTurn({ r: "m", t: SCOPE_MSG, ok: true, mode: mode, scope: 1 }); return draw("#paIn"); }
     ask(mode);
   }
   /* resume(mode): open the chat in this place. A fresh thread opens empty with input focused (no automatic call);

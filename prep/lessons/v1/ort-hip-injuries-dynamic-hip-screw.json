@@ -1,0 +1,235 @@
+{
+ "v": 1,
+ "id": "ort-hip-injuries-dynamic-hip-screw",
+ "subject": "orthopaedics",
+ "module": "ort-hip-injuries",
+ "title": "Dynamic Hip Screw",
+ "minutes": 6,
+ "gen": "AI",
+ "steps": [
+  {
+   "tx": "The **dynamic hip screw** serves as the gold-standard extramedullary fixation construct for stable intertrochanteric extracapsular femoral fractures. The device comprises a large-diameter lag screw that slides freely within a side barrel attached to a lateral cortical plate. This geometry allows controlled impaction of fracture fragments along the femoral neck axis during postoperative physiological weight-bearing.",
+   "say": "The dynamic hip screw is the gold standard implant for stable intertrochanteric hip fractures. It pairs a stout lag screw sliding inside a side barrel plate. As the patient bears weight, the screw slides smoothly down the barrel, compacting the fracture ends together and promoting rapid bone union.",
+   "vis": {
+    "kind": "table",
+    "title": "DHS Components and Biomechanics",
+    "cols": [
+     "Component",
+     "Design Feature",
+     "Biomechanical Function"
+    ],
+    "rows": [
+     [
+      "Lag screw",
+      "12.7 mm thread diameter, coarse threads",
+      "Purchases dense cancellous bone in femoral head"
+     ],
+     [
+      "Barrel plate",
+      "130 to 135 degree angle, 3 to 4 holes",
+      "Secures construct to lateral femoral cortex"
+     ],
+     [
+      "Compression screw",
+      "Internal axial threading",
+      "Provides intraoperative manual fracture impaction"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "The lag screw has to sit in the centre of the femoral head on both films. The **tip-apex distance** adds how far the screw tip is from the apex of the head on the anteroposterior view and on the lateral view. A sum under 25 millimetres is the position that resists the screw cutting out of the head. The side plate's barrel lets the screw slide as the patient takes weight, so a stable intertrochanteric fracture impacts along the neck instead of the fixation failing.",
+   "say": "Tip-apex distance adds the screw-tip gap on the anteroposterior film to the gap on the lateral film. Under 25 millimetres, the screw is less likely to cut out. The barrel lets the fracture impact as the patient walks.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/need-m375-ort-hip-injuries-dynamic-hip-screw.webp",
+    "alt": "Anteroposterior and lateral radiographs of a stable intertrochanteric fracture fixed with a dynamic hip screw and side plate, tip-apex distance under 25 mm.",
+    "caption": "Two views show a stable intertrochanteric fracture held by a dynamic hip screw in a barrel plate, with the screw tip within 25 mm of the femoral head apex. Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
+   "tx": "The biomechanical cornerstone of successful fixation is the **tip-apex distance**, formulated by Baumgaertner in 1995. It is calculated by summing the distance in millimeters from the tip of the lag screw to the apex of the femoral head on anteroposterior and lateral radiographs. A tip-apex distance less than twenty-five millimeters is mandatory to minimize lag screw cut-out through the femoral head.",
+   "say": "Baumgaertner tip-apex distance is the single most important predictor of DHS success. Add the distance from the screw tip to the femoral head apex on both the AP and lateral views. This sum must remain under twenty-five millimeters. If it exceeds twenty-five millimeters, the screw is at high risk of cutting out.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "Safe Tip-Apex Distance",
+     "points": [
+      "TAD under 25 mm total",
+      "Screw placed central or inferior on AP",
+      "Screw placed dead central on lateral view",
+      "Lag screw cut-out rate under 1 percent"
+     ]
+    },
+    "right": {
+     "title": "Unsafe Tip-Apex Distance",
+     "points": [
+      "TAD exceeding 25 mm total",
+      "Superior or posterior eccentric placement",
+      "Thin purchase in soft osteoporotic bone",
+      "Cut-out rate climbs above 15 percent"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "A catastrophic mechanical failure is **screw cut-out**, where the lag screw extrudes superiorly through the femoral head cartilage into the hip joint. Cut-out results from inadequate bone mineral density, poor reduction with varus collapse, and excessive tip-apex distance. To avoid cut-out, the surgeon must place the screw centrally or slightly inferior on the frontal projection and precisely central on lateral fluoroscopy.",
+   "say": "Screw cut-out is a disastrous failure where the metal screw cuts through the top of the femoral head into the joint. It happens when bones are osteoporotic, the neck collapses into varus, or the screw is placed too far from the apex. Always seat the screw deep and central to eliminate cut-out risk.",
+   "vis": {
+    "kind": "table",
+    "title": "Risk Factors for Fixation Failure",
+    "cols": [
+     "Risk Factor",
+     "Cut-out Mechanism",
+     "Prevention Strategy",
+     "Revision Option"
+    ],
+    "rows": [
+     [
+      "TAD > 25 mm",
+      "Inadequate apical bone purchase",
+      "Seat screw within 10 mm of joint line",
+      "Arthroplasty conversion"
+     ],
+     [
+      "Varus reduction",
+      "Increased bending shear moment",
+      "Achieve 135 degree anatomical valgus",
+      "Cemented hemiarthroplasty"
+     ],
+     [
+      "Osteoporosis",
+      "Poor cancellous screw grip",
+      "Cement augmentation or PFN nail",
+      "Total hip replacement"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "A critical **biomechanical contraindication** to the dynamic hip screw is an unstable fracture pattern featuring lateral wall incompetence or reverse obliquity (AO/OTA 31-A3). In reverse obliquity fractures, the fracture line runs obliquely downward and laterally. Sliding along the lag screw causes paradoxical lateral shaft displacement and fixation blowout, demanding a cephalomedullary intramedullary nail instead.",
+   "say": "Never use a dynamic hip screw for reverse obliquity intertrochanteric fractures. Because the fracture line angles downward and outward, sliding down the barrel pushes the shaft outward into catastrophic collapse. Reverse obliquity fractures and blown lateral walls require an intramedullary nail.",
+   "vis": {
+    "kind": "compare",
+    "left": {
+     "title": "DHS Indication (Stable)",
+     "points": [
+      "Two-part intertrochanteric fractures",
+      "Intact posteromedial calcar buttress",
+      "Intact lateral femoral cortex wall",
+      "Controlled collapse without medialization"
+     ]
+    },
+    "right": {
+     "title": "Intramedullary Nail Indication",
+     "points": [
+      "Reverse obliquity patterns (AO 31-A3)",
+      "Broken or thin lateral wall (<20 mm)",
+      "Subtrochanteric comminution",
+      "High bending load requires intramedullary buttress"
+     ]
+    }
+   }
+  },
+  {
+   "tx": "Postoperative management encourages early **weight-bearing mobilization** on post-op day one, minimizing recumbency-related mortality from pneumonia, pressure ulcers, and deep venous thrombosis. Dynamic sliding transfers compressive forces directly across the intact medial calcar femorale. Patients achieve stable radiographic bone union within eight to twelve weeks, with hardware removal rarely indicated unless lateral trochanteric bursal irritation develops.",
+   "say": "Get patients out of bed and weight-bearing on post-op day one. Early mobilization slashes mortality from pneumonia, blood clots, and bedsores. The sliding screw transfers weight safely across the fracture line, allowing the bone to knit firmly within eight to twelve weeks.",
+   "vis": {
+    "kind": "table",
+    "title": "Postoperative Protocol and Timelines",
+    "cols": [
+     "Phase",
+     "Activity Level",
+     "Weight-Bearing Status",
+     "Clinical Goal"
+    ],
+    "rows": [
+     [
+      "Day 1 to 3",
+      "Bed-to-chair transfer, walker ambulation",
+      "Weight-bearing as tolerated",
+      "Prevent pulmonary and thrombotic events"
+     ],
+     [
+      "Weeks 2 to 6",
+      "Assisted ambulation with crutches",
+      "Progressive full weight-bearing",
+      "Quad strengthening and hip abductor retraining"
+     ],
+     [
+      "Weeks 8 to 12",
+      "Independent unassisted walking",
+      "Full unassisted weight-bearing",
+      "Radiographic confirmation of bridging trabeculae"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: The dynamic hip screw is the gold standard for stable intertrochanteric fractures with an intact lateral wall. The lag screw must sit centrally and the tip apex distance must stay under twenty five millimetres to prevent cut out. Reverse obliquity fractures are a contraindication and need a cephalomedullary nail. Early weight bearing from day one reduces recumbency complications.",
+   "say": "The dynamic hip screw is the gold standard for stable intertrochanteric fractures with an intact lateral wall. The lag screw must sit centrally and the tip apex distance must stay under twenty five millimetres to prevent cut out. Reverse obliquity fractures are a contraindication and need a cephalomedullary nail. Early weight bearing from day one reduces recumbency complications.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Best indication",
+      "Stable intertrochanteric fracture, intact lateral wall"
+     ],
+     [
+      "Tip apex distance",
+      "Sum under twenty five millimetres required"
+     ],
+     [
+      "Screw position",
+      "Central or inferior on frontal, central lateral"
+     ],
+     [
+      "Main failure",
+      "Lag screw cut out through femoral head"
+     ],
+     [
+      "Contraindication",
+      "Reverse obliquity fracture needs intramedullary nail"
+     ],
+     [
+      "Thin lateral wall",
+      "Under twenty millimetres favours nail fixation"
+     ],
+     [
+      "Postoperative rule",
+      "Weight bearing as tolerated from day one"
+     ]
+    ]
+   }
+  }
+ ],
+ "quiz": [
+  {
+   "q": "What is the maximum safe threshold for tip-apex distance (TAD) in dynamic hip screw fixation?",
+   "options": [
+    "Less than 25 mm",
+    "Less than 10 mm",
+    "Less than 35 mm",
+    "Between 30 and 40 mm"
+   ],
+   "correct": 0,
+   "explain": "Baumgaertner established that a total tip-apex distance (TAD) under 25 mm on AP and lateral radiographs significantly reduces the risk of lag screw cut-out to under 1 percent."
+  },
+  {
+   "q": "Which fracture pattern represents a contraindication to dynamic hip screw fixation?",
+   "options": [
+    "Reverse obliquity intertrochanteric fracture (AO 31-A3)",
+    "Stable two-part intertrochanteric fracture",
+    "Intertrochanteric fracture with intact lateral wall",
+    "Trochanteric fracture with 135-degree neck-shaft angle"
+   ],
+   "correct": 0,
+   "explain": "Reverse obliquity fractures have an inverted fracture plane where telescoping along the DHS lag screw causes lateral shaft translation and mechanical collapse. A cephalomedullary nail is indicated."
+  }
+ ]
+}

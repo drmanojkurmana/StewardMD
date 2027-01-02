@@ -1,6 +1,7 @@
 {
   "id": "vasculitis",
   "name": "Systemic vasculitis",
+  "hyTerms": ["C5a","PR3","MPO","Chapel Hill Consensus nomenclature","palpable purpura","mononeuritis multiplex","cANCA","pANCA","proteinase-3","myeloperoxidase","pauci-immune","rapidly progressive crescentic glomerulonephritis","Saddle-nose deformity","subglottic stenosis","peripheral blood eosinophilia","microaneurysms","ischemic optic neuropathy","polymyalgia rheumatica","inter-arm blood pressure discrepancy","alveolar haemorrhage","DADA2","adenosine deaminase 2 deficiency","Microscopic polyangiitis","Eosinophilic granulomatosis with polyangiitis","Polyarteritis nodosa","Giant cell arteritis","Takayasu arteritis","IgA vasculitis","Catheter-directed dye arteriography","Temporal artery biopsy","halo' sign","Anti-glomerular basement membrane disease","cyclophosphamide","thoracic aortic aneurysm"],
   "class": "non_infective",
   "system": "Rheumatology",
   "coding": {
@@ -235,6 +236,11 @@
         }
       ],
       "caption": "Clinical decision and evaluation pathway for systemic vasculitis."
+    },
+    {
+      "id": "vasculitis-sle-systemic-vasculitis-total-management-2025-acr-eular",
+      "title": "SLE & Systemic Vasculitis Total Management (2025 ACR / EULAR)",
+      "page": "/kb/pathways/sle-systemic-vasculitis-total-management-2025-acr-eular.html"
     }
   ],
   "tables": [
@@ -288,16 +294,6 @@
       "label": "Merck Manual Professional, Granulomatosis With Polyangiitis",
       "url": "https://www.merckmanuals.com/professional/musculoskeletal-and-connective-tissue-disorders/vasculitis/granulomatosis-with-polyangiitis-gpa",
       "kind": "web"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 331-2",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c4",
-      "label": "Tables PDF, Table 143-2",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -890,6 +886,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "vasculitis-fig1",
+      "type": "image",
+      "title": "Systemic Vasculitis Vessel Classification",
+      "src": "v1/kb/media/vasculitis-fig1.webp",
+      "alt": "Medical illustration classifying systemic vasculitides by vessel calibre: large-vessel aortic arch arteritis, medium-vessel nodular arteritis, and small-vessel ANCA-associated vasculitis with postcapillary venular inflammation causing palpable cutaneous purpura.",
+      "caption": "Illustration of systemic vasculitis categorised into large, medium, and small vessel arteritis. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

@@ -1,6 +1,7 @@
 {
   "id": "lumbar_disc_prolapse",
   "name": "Lumbar disc prolapse",
+  "hyTerms": ["nucleus pulposus","annulus fibrosus","posterolaterally","posterior longitudinal ligament","cauda equina","cauda equina syndrome","sciatica","below the knee","dermatomal pattern","straight-leg-raise","L4/5","L5/S1","coughing, sneezing, or sitting","saddle anaesthesia","bladder or bowel dysfunction","bilateral leg symptoms","foot drop","MRI of the lumbar spine","imaging modality of choice","discectomy","maintained activity","physiotherapy","NSAIDs","amitriptyline","gabapentinoids","epidural or nerve-root corticosteroid injection","asymptomatic disc bulges","femoral stretch tests","Prolonged bed rest"],
   "aliases": [
     "prolapsed intervertebral disc",
     "herniated lumbar disc",
@@ -468,6 +469,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "lumbar-disc-prolapse-fig1",
+      "type": "image",
+      "title": "L4 L5 Disc Extrusion MRI",
+      "src": "v1/kb/media/lumbar-disc-prolapse-fig1.webp",
+      "alt": "Sagittal and axial lumbar MRI showing L4 L5 disc extrusion with thecal sac compression plus L5 dermatome and red flag text.",
+      "caption": "Sagittal and axial MRI show L4 L5 extrusion compressing L5 root. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

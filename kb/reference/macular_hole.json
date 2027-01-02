@@ -1,6 +1,7 @@
 {
   "id": "macular_hole",
   "name": "Macular hole",
+  "hyTerms": ["full-thickness macular hole","posterior vitreous detachment","subretinal fluid","central visual loss","metamorphopsia","Amsler grid","Watzke-Allen slit-beam test","Optical coherence tomography","Vitreomacular traction","posterior vitreous separation","internal limiting membrane peel","gas tamponade","face-down posturing","high myopia","posterior staphyloma","retinal detachment","Macular pseudohole","epiretinal membrane","Lamellar macular hole","Cystoid macular oedema","ocriplasmin","vitreoretinal surgeon","Axial length","fellow eye"],
   "aliases": [
     "full-thickness macular hole",
     "FTMH",
@@ -106,6 +107,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of macular hole."
+    },
+    {
+      "id": "macular_hole-macular-hole-full-thickness-vmt-total-management-aao-ppp-beavrs",
+      "title": "Macular Hole (Full-Thickness & VMT) Total Management (AAO PPP / BEAVRS)",
+      "page": "/kb/pathways/macular-hole-full-thickness-vmt-total-management-aao-ppp-beavrs.html"
     }
   ],
   "tables": [
@@ -457,6 +463,29 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "macular-hole-fig1",
+      "type": "image",
+      "title": "Full Thickness Macular Hole OCT",
+      "src": "v1/kb/media/macular-hole-fig1.webp",
+      "alt": "SD-OCT of macula with full thickness foveal defect, cystoid edema, subretinal fluid, and Amsler grid inset",
+      "caption": "SD-OCT showing full thickness foveal defect with vitreomacular traction. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "macular-hole-fig2",
+      "type": "image",
+      "title": "Full-Thickness Macular Hole OCT Pair",
+      "src": "v1/kb/media/macular-hole-fig2.webp",
+      "alt": "Side by side OCT scans with the right panel showing a full-thickness foveal defect.",
+      "caption": "Side-by-side OCT scans photographed from a display, with red device segmentation lines over the retinal layers and small scale bars at the lower left of each panel. The right panel shows a full-thickness foveal defect with steep elevated edges. The left panel shows foveal contour change without a clear full defect. Image: Betty Wills (Atsme), CC BY-SA 4.0, Wikimedia Commons.",
+      "ar": 2.1978,
+      "licence": "CC BY-SA 4.0",
+      "author": "Betty Wills (Atsme)",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Macular_Hole_side_x_side.jpg"
     }
   ]
 }

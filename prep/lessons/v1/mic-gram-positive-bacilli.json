@@ -3,7 +3,7 @@
  "module": "mic-gram-positive-bacilli",
  "subject": "microbiology",
  "title": "Corynebacterium, Bacillus and Listeria: High-Yield Essentials",
- "minutes": 5,
+ "minutes": 6,
  "steps": [
   {
    "tx": "**Corynebacterium diphtheriae** is a Gram-positive, non-motile, non-capsulated, non-sporing rod. It arranges in a Chinese letter or cuneiform pattern. Its **metachromatic granules**, also called volutin or Babes-Ernst granules, are made of polymetaphosphate. They are best seen with special stains such as Albert's, Neisser's or Ponder's stain, rather than routine methylene blue.",
@@ -64,6 +64,17 @@
    }
   },
   {
+   "tx": "The diagram follows **diphtheria toxin** from B fragment receptor binding through endocytosis and translocation into cytosol. The freed A fragment performs **ADP ribosylation** of **elongation factor 2**, halting protein synthesis at the ribosome. The upper insets show the clinical cost of this toxin: pharyngeal pseudomembrane, toxic **myocarditis** and palatal nerve paralysis.",
+   "say": "This figure shows how diphtheria toxin enters cells and kills. The B fragment binds its receptor, the toxin is taken in, and the A fragment escapes into cytosol. There it modifies elongation factor 2, which arrests protein synthesis at the ribosome. The upper panels link this action to throat membrane, heart muscle injury and palatal nerve weakness, with heart injury the leading cause of death.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/mic-gram-positive-bacilli-gen1.webp",
+    "alt": "Diagram traces diphtheria toxin from receptor binding through cell entry to ribosome shutdown with throat membrane heart injury and nerve weakness insets.",
+    "caption": "Diagram of diphtheria toxin entry with A fragment arrest of protein synthesis and throat heart and nerve injury insets, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Culture needs selective media. **Potassium tellurite** blood agar is the key selective medium. Diphtheria bacilli reduce tellurite to metallic tellurium, so colonies look grey or black. Loeffler's serum slope gives the earliest growth, within 6 to 8 hours. Tellurite media are especially useful for carriers and convalescents, where diphtheria bacilli are outnumbered.",
    "say": "Culture needs selective media. Potassium tellurite blood agar is the key selective medium. Diphtheria bacilli reduce tellurite to metallic tellurium, so colonies look grey or black. Loeffler's serum slope gives the earliest growth, within 6 to 8 hours. Tellurite media are especially useful for carriers and convalescents, where diphtheria bacilli are outnumbered.",
    "vis": {
@@ -109,6 +120,47 @@
       "Mass immunisation does not stop carriage"
      ]
     }
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Corynebacterium diphtheriae shows Chinese letter arrangement and metachromatic Babes Ernst granules on Albert stain. Its AB toxin ADP ribosylates elongation factor 2 and stops protein synthesis. Myocarditis is the commonest cause of death. Potassium tellurite agar gives grey black colonies, Loeffler slope grows fastest in 6 to 8 hours, and Elek test proves toxigenicity.",
+   "say": "Corynebacterium diphtheriae shows Chinese letter arrangement and metachromatic Babes Ernst granules on Albert stain. Its AB toxin ADP ribosylates elongation factor 2 and stops protein synthesis. Myocarditis is the commonest cause of death. Potassium tellurite agar gives grey black colonies, Loeffler slope grows fastest in 6 to 8 hours, and Elek test proves toxigenicity.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Arrangement clue",
+      "Chinese letter or cuneiform pattern"
+     ],
+     [
+      "Granule stain",
+      "Albert stain shows metachromatic volutin granules"
+     ],
+     [
+      "Toxin mechanism",
+      "ADP ribosylates elongation factor 2"
+     ],
+     [
+      "Commonest fatal complication",
+      "Toxic myocarditis in diphtheria"
+     ],
+     [
+      "Tellurite colonies",
+      "Grey black from metallic tellurium reduction"
+     ],
+     [
+      "Fastest growth medium",
+      "Loeffler serum slope in 6 to 8 hours"
+     ],
+     [
+      "Toxigenicity test",
+      "Elek gel precipitation test"
+     ]
+    ]
    }
   }
  ],

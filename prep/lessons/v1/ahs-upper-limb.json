@@ -3,7 +3,7 @@
  "module": "ahs-upper-limb",
  "subject": "adult-health-surgery",
  "title": "Shoulder, arm and hand injuries: key emergency patterns",
- "minutes": 7,
+ "minutes": 8,
  "steps": [
   {
    "tx": "Shoulder, arm and hand injuries are common in trauma and sports. Start with the **neurovascular check**, because it decides urgency. Test the radial or ulnar pulse, capillary refill, and sensation over the key nerve areas before and after any reduction or splint. A deficit recorded before treatment gives a clear baseline for later review.",
@@ -79,6 +79,17 @@
    }
   },
   {
+   "tx": "The photo shows a red swollen index finger resting in slight **flexion**, the guarded posture of a **flexor sheath infection**. Pus trapped inside the closed tendon sheath compresses the blood supply and threatens the tendon. The lesson pairs this flexed fusiform finger with pain on passive extension and fever, demanding urgent surgical **drainage** plus intravenous antibiotics to prevent necrosis.",
+   "say": "This hand photo shows an index finger that is red, swollen and held bent in flexion. The posture matters because infection inside the flexor sheath makes straightening the finger intensely painful. The lesson describes a flexed finger with fusiform swelling and pain on passive extension, often with fever and raised inflammatory markers. Pus trapped in the closed sheath compresses tendon blood flow, so urgent surgical drainage with intravenous antibiotics is needed to prevent tendon death.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/ahs-upper-limb-gen1.webp",
+    "alt": "The photo shows a red swollen index finger held in a flexed resting posture.",
+    "caption": "Red swollen finger held in flexion suggesting sheath infection, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "A fall on the outstretched hand with **snuffbox tenderness** points to scaphoid fracture, even when early wrist X-rays look normal. Pain on longitudinal thumb compression supports the diagnosis. Immobilise in a thumb spica splint and repeat imaging after about two weeks, or use MRI or CT when available. Early immobilisation reduces the risk of nonunion.",
    "say": "A fall on the outstretched hand with snuffbox tenderness points to scaphoid fracture, even when early wrist X-rays look normal. Pain on longitudinal thumb compression supports the diagnosis. Immobilise in a thumb spica splint and repeat imaging after about two weeks, or use MRI or CT when available. Early immobilisation reduces the risk of nonunion.",
    "vis": {
@@ -122,6 +133,51 @@
    "tx": "A **mallet finger** follows a fingertip blow that tears the extensor tendon from the distal phalanx. The distal joint droops and cannot be extended. If there is no subluxation, treat with a continuous splint holding the distal joint straight for about six to eight weeks. Active flexion of the fingertip must be avoided, because it separates the repair.",
    "say": "A mallet finger follows a fingertip blow that tears the extensor tendon from the distal phalanx. The distal joint droops and cannot be extended. If there is no subluxation, treat with a continuous splint holding the distal joint straight for about six to eight weeks. Active flexion of the fingertip must be avoided, because it separates the repair.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Check pulse and sensation around reduction. Anterior dislocation may numb the regimental badge through the axillary nerve. A palpable radial pulse means neurapraxia, not arterial injury. Pain on passive extension means flexor sheath infection and needs urgent drainage. Snuffbox pain after a fall is treated as scaphoid fracture in a thumb spica. Compartment syndrome needs fasciotomy even with a pulse present. Splint a mallet finger straight for six to eight weeks.",
+   "say": "High-yield for the exam: Check pulse and sensation around reduction. Anterior dislocation may numb the regimental badge through the axillary nerve. A palpable radial pulse means neurapraxia, not arterial injury. Pain on passive extension means flexor sheath infection and needs urgent drainage. Snuffbox pain after a fall is treated as scaphoid fracture in a thumb spica. Compartment syndrome needs fasciotomy even with a pulse present. Splint a mallet finger straight for six to eight weeks.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "First check",
+      "Pulse, refill, and sensation"
+     ],
+     [
+      "Shoulder dislocation",
+      "Axillary nerve, regimental badge"
+     ],
+     [
+      "Sheath infection",
+      "Flexed finger, pain on extension"
+     ],
+     [
+      "Sheath treatment",
+      "Urgent drainage and IV antibiotics"
+     ],
+     [
+      "Snuffbox pain",
+      "Scaphoid until proven otherwise"
+     ],
+     [
+      "Splint",
+      "Thumb spica, repeat imaging"
+     ],
+     [
+      "Compartment syndrome",
+      "Fasciotomy, pulse may still be present"
+     ],
+     [
+      "Mallet finger",
+      "Splint straight for six to eight weeks"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [],

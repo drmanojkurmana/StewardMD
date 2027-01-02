@@ -1,6 +1,7 @@
 {
   "id": "duchenne_muscular_dystrophy",
   "name": "Duchenne Muscular Dystrophy",
+  "hyTerms": ["DMD gene","dystrophin","dystrophin-glycoprotein complex","X-linked recessive","Gower sign","pelvic girdle","Calf pseudohypertrophy","Serum creatine kinase","into the thousands","Cardiomyopathy","respiratory muscle weakness","Glucocorticoids","prednisolone or deflazacort","exon-skipping antisense oligonucleotides","ataluren","Becker muscular dystrophy","Electrocardiogram and echocardiography","Pulmonary function testing","non-invasive ventilation","bisphosphonates","scoliosis surgery","carrier testing","dystrophin immunostaining","nocturnal hypoventilation","weak cough"],
   "aliases": [
     "DMD",
     "Duchenne dystrophy",
@@ -57,12 +58,16 @@
       "Failing to offer genetic counselling and carrier testing to the family"
     ],
     "references": [
-      "Nelson Textbook of Pediatrics, 22e"
+      "Nelson Textbook of Pediatrics, 22e",
+      "FDA approval of vamorolone for Duchenne muscular dystrophy, Oct 2023",
+      "FDA approval of givinostat for Duchenne muscular dystrophy, Mar 2024",
+      "FDA revised indication and boxed warning for delandistrogene moxeparvovec, Nov 2025",
+      "EMA recommendation on non-renewal of ataluren authorisation, Jun 2024"
     ],
     "crossLinks": [],
     "management": [
-      "Start glucocorticoids (prednisolone or deflazacort) as disease-modifying therapy to preserve muscle strength, prolong ambulation and delay scoliosis and respiratory decline",
-      "Offer mutation-specific molecular therapies where eligible, such as exon-skipping antisense oligonucleotides or ataluren for nonsense mutations, through a specialist neuromuscular centre",
+      "Start glucocorticoids (prednisolone or deflazacort, or vamorolone from age 2 where available) as disease-modifying therapy to preserve muscle strength, prolong ambulation and delay scoliosis and respiratory decline; givinostat, an oral histone deacetylase inhibitor, can be added from age 6",
+      "Offer mutation-specific molecular therapies where eligible, such as exon-skipping antisense oligonucleotides, through a specialist neuromuscular centre; ataluren for nonsense mutations has uncertain benefit and lost its EU recommendation in 2024. Delandistrogene gene therapy is limited to ambulatory boys aged 4 and over, carries a boxed warning for fatal acute liver failure and is contraindicated with exon 8 or 9 deletions",
       "Provide cardiac surveillance with ECG and echocardiography or cardiac MRI and treat the cardiomyopathy with angiotensin-converting enzyme inhibitors and beta-blockers",
       "Monitor respiratory muscle function with spirometry and introduce assisted cough techniques and non-invasive ventilation as weakness progresses",
       "Protect bone health with vitamin D and calcium, and consider bisphosphonates for corticosteroid-related osteoporosis and vertebral fractures",
@@ -100,7 +105,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: Start glucocorticoids (prednisolone or deflazacort) as disease-modifying therapy to preserve muscle strength, prolong ambulation and delay scoliosis and respiratory decline"
+          "action": "Targeted management: Start glucocorticoids (prednisolone or deflazacort, or vamorolone from age 2 where available) as disease-modifying therapy to preserve muscle strength, prolong ambulation and delay scoliosis and respiratory decline; givinostat, an oral histone deacetylase inhibitor, can be added from age 6"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -108,6 +113,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of duchenne muscular dystrophy."
+    },
+    {
+      "id": "duchenne_muscular_dystrophy-duchenne-becker-muscular-dystrophy-total-management-dmd-care-considerations-2018-aan-aha",
+      "title": "Duchenne & Becker Muscular Dystrophy Total Management (DMD Care Considerations 2018 / AAN / AHA)",
+      "page": "/kb/pathways/duchenne-becker-muscular-dystrophy-total-management-dmd-care-considerations-2018-aan-aha.html"
     }
   ],
   "tables": [
@@ -137,7 +147,7 @@
         ],
         [
           "Management Strategy",
-          "Start glucocorticoids (prednisolone or deflazacort) as disease-modifying therapy to preserve muscle strength, prolong ambulation",
+          "Glucocorticoids (prednisolone, deflazacort or vamorolone), with givinostat from age 6",
           "Core treatment modality"
         ],
         [
@@ -265,7 +275,7 @@
           "parameter": "Glucocorticoids",
           "cells": [
             {
-              "text": "Prednisolone or deflazacort to preserve strength and delay scoliosis and respiratory decline"
+              "text": "Prednisolone, deflazacort or vamorolone to preserve strength and delay scoliosis and respiratory decline; givinostat can be added from age 6"
             }
           ],
           "cite": "c1"
@@ -274,7 +284,7 @@
           "parameter": "Mutation-specific therapies",
           "cells": [
             {
-              "text": "Exon-skipping oligonucleotides or ataluren, through a specialist centre"
+              "text": "Exon-skipping oligonucleotides through a specialist centre; ataluren benefit unconfirmed; gene therapy only in ambulatory boys aged 4 and over, with liver monitoring"
             }
           ],
           "cite": "c1"
@@ -372,7 +382,7 @@
         {
           "id": "n7",
           "type": "action",
-          "text": "Glucocorticoids such as prednisolone or deflazacort as disease-modifying therapy",
+          "text": "Glucocorticoids such as prednisolone, deflazacort or vamorolone as disease-modifying therapy",
           "cite": "c1"
         },
         {
@@ -468,6 +478,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "duchenne-muscular-dystrophy-fig1",
+      "type": "image",
+      "title": "Duchenne Gowers Sign Sequence",
+      "src": "v1/kb/media/duchenne-muscular-dystrophy-fig1.webp",
+      "alt": "Sequential photos of boy rising from floor using hands on shins and thighs, plus enlarged calves.",
+      "caption": "Photos showing Gowers maneuver sequence and calf pseudohypertrophy. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

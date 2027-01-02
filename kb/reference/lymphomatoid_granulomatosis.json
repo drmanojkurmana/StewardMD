@@ -1,6 +1,7 @@
 {
   "id": "lymphomatoid_granulomatosis",
   "name": "Lymphomatoid granulomatosis (EBV)",
+  "hyTerms": ["Epstein-Barr virus-driven proliferation of B-cells","angiocentric and angiodestructive growth","ischaemic necrosis","reactive T-cell infiltrate","EBV-positive large B-cell lymphoma","bilateral nodules that may cavitate","spares lymph nodes and bone marrow","underlying immunodeficiency","EBV-infected atypical large B-cells","abundant reactive T-cell background","graded (one to three)","cough, dyspnoea, fever, weight loss","interferon in low-grade disease","combination immunochemotherapy for high-grade lesions","Central nervous system involvement","in situ hybridisation for EBV-encoded RNA","CT of the chest","MRI of the brain","Granulomatosis with polyangiitis","Interferon-alfa","Single-agent rituximab","CHOP-like anthracycline-containing regimen","Repeat tissue biopsy","haemato-oncology with multidisciplinary input","grade-dependent"],
   "aliases": [
     "LYG",
     "angiocentric immunoproliferative lesion",
@@ -115,6 +116,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of lymphomatoid granulomatosis (ebv)."
+    },
+    {
+      "id": "lymphomatoid_granulomatosis-lymphomatoid-granulomatosis-lyg-total-management-nccn-nci-2026",
+      "title": "Lymphomatoid Granulomatosis (LYG) Total Management (NCCN / NCI 2026)",
+      "page": "/kb/pathways/lymphomatoid-granulomatosis-lyg-total-management-nccn-nci-2026.html"
     }
   ],
   "tables": [
@@ -466,6 +472,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "lymphomatoid-granulomatosis-fig1",
+      "type": "image",
+      "title": "Lymphomatoid Granulomatosis Pathology Diagram",
+      "src": "v1/kb/media/lymphomatoid-granulomatosis-fig1.webp",
+      "alt": "Illustration of lungs with bilateral nodular and cavitary lesions, alongside a circular histological inset showing angiocentric and angiodestructive lymphoid infiltration of a blood vessel.",
+      "caption": "Diagram of cavitary pulmonary nodules and histology demonstrating angiocentric lymphoid infiltrates invading vessels. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

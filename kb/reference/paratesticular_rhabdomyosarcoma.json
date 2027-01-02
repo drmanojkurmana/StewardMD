@@ -1,6 +1,7 @@
 {
   "id": "paratesticular_rhabdomyosarcoma",
   "name": "Paratesticular rhabdomyosarcoma",
+  "hyTerms": ["malignant tumour of skeletal-muscle lineage","primitive mesenchymal cells","Embryonal tumours","loss of heterozygosity at chromosome 11p15.5","alveolar tumours","PAX3-FOXO1","PAX7-FOXO1","desmin","myogenin","MyoD1","retroperitoneal para-aortic and paracaval nodes","spermatic cord","epididymis","spindle cell variant","favourable site","trans-scrotal approach","retroperitoneal lymphadenopathy","scrotal violation","hemiscrotectomy","epididymo-orchitis","Scrotal ultrasound with Doppler","alpha-fetoprotein","beta-human chorionic gonadotrophin","lactate dehydrogenase","germ cell tumour","Bone marrow examination","spermatocele","Hydrocele","Inguinal hernia","adenomatoid tumour","liposarcoma","leiomyosarcoma","vincristine","actinomycin D","cyclophosphamide","ipsilateral retroperitoneal lymph node dissection","radiotherapy","fertility preservation"],
   "aliases": [
     "Spermatic cord rhabdomyosarcoma",
     "Paratesticular RMS"
@@ -110,6 +111,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of paratesticular rhabdomyosarcoma."
+    },
+    {
+      "id": "paratesticular_rhabdomyosarcoma-soft-tissue-sarcoma-gist-total-management-decision-tree",
+      "title": "Soft Tissue Sarcoma & GIST Total Management Decision Tree",
+      "page": "/kb/pathways/soft-tissue-sarcoma-gist-total-management-decision-tree.html"
     }
   ],
   "tables": [
@@ -457,6 +463,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "paratesticular-rhabdomyosarcoma-fig1",
+      "type": "image",
+      "title": "Paratesticular Rhabdomyosarcoma Ultrasound",
+      "src": "v1/kb/media/paratesticular-rhabdomyosarcoma-fig1.webp",
+      "alt": "Grayscale and Doppler scrotal ultrasound showing vascular extratesticular mass beside normal testis.",
+      "caption": "Hypervascular extratesticular mass on grayscale and Doppler ultrasound. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

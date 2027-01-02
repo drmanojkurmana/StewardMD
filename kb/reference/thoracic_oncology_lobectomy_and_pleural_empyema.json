@@ -1,6 +1,7 @@
 {
   "id": "thoracic_oncology_lobectomy_and_pleural_empyema",
   "name": "Thoracic Oncology, Anatomic Lobectomy, and Pleural Empyema",
+  "hyTerms": ["bronchial epithelial mutagenic alterations","tobacco carcinogens","EGFR","KRAS","ALK","parapneumonic bacterial translocation","visceral pleura","neutrophil influx","fibrin deposition","intrapleural loculations","collagenous peel","trapping the lung","Anatomic lobectomy","systematic mediastinal lymph node dissection","gold standard for stage I-II NSCLC","predicted postoperative FEV1","DLCO","Spontaneous pneumothorax","persistent air leak","VATS blebectomy","pleurodesis","decortication","Anterior mediastinal masses","Thymoma","Teratoma","Terrible lymphoma","chest computed tomography with IV contrast","18F-FDG PET-CT","EBUS","Pulmonary function tests"],
   "aliases": [
     "Lung cancer",
     "VATS lobectomy",
@@ -38,5 +39,16 @@
       "Pulmonary function tests with spirometry, DLCO, and arterial blood gas",
       "Diagnostic thoracentesis with pleural fluid pH, glucose, LDH, Gram stain, and culture"
     ]
-  }
+  },
+  "figures": [
+    {
+      "id": "thoracic-oncology-lobectomy-and-pleural-empyema-fig1",
+      "type": "image",
+      "title": "Pleural Empyema Lobectomy Anatomy",
+      "src": "v1/kb/media/thoracic-oncology-lobectomy-and-pleural-empyema-fig1.webp",
+      "alt": "Chest CT showing loculated empyema with split pleura sign beside hilar lobectomy planes illustration.",
+      "caption": "Chest CT showing loculated empyema and lobectomy anatomy. Illustration: StewardMD original.",
+      "ar": 1.3405
+    }
+  ]
 }

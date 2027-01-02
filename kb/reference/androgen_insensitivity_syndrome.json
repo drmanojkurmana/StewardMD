@@ -1,6 +1,7 @@
 {
   "id": "androgen_insensitivity_syndrome",
   "name": "Androgen insensitivity syndrome (AR)",
+  "hyTerms": ["androgen receptor gene","X-linked androgen receptor gene","anti-Mullerian hormone","blind-ending vagina","absent uterus","primary amenorrhoea","absent pubic and axillary hair","inguinal hernia containing a testis","normal male range","ambiguous genitalia","gonadal tumours","intra-abdominal testes","46,XY complement","Pelvic imaging","Molecular genetic testing","testosterone to dihydrotestosterone","5-alpha-reductase type 2 deficiency","Gonadal dysgenesis","Mullerian agenesis","oestrogen therapy","gonadectomy","Graduated vaginal dilation","vaginal hypoplasia","densitometry","cascade testing","46,XY individuals","germ-cell tumour risk","Disorders of testosterone biosynthesis"],
   "aliases": [
     "AIS",
     "complete androgen insensitivity syndrome",
@@ -113,6 +114,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of androgen insensitivity syndrome (ar)."
+    },
+    {
+      "id": "androgen_insensitivity_syndrome-androgen-insensitivity-syndrome-ar-total-management-endocrine-society-espe-chicago-dsd",
+      "title": "Androgen Insensitivity Syndrome (AR) Total Management (Endocrine Society / ESPE / Chicago DSD)",
+      "page": "/kb/pathways/androgen-insensitivity-syndrome-ar-total-management-endocrine-society-espe-chicago-dsd.html"
     }
   ],
   "tables": [
@@ -218,7 +224,7 @@
           "cite": "c1"
         }
       ],
-      "footnote": "Source states no numeric thresholds; cells use the source wording."
+      "footnote": "The reference states no numeric thresholds; cells use the reference wording."
     },
     {
       "id": "androgen_insensitivity_syndrome-ddx",
@@ -476,6 +482,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "androgen-insensitivity-syndrome-fig1",
+      "type": "image",
+      "title": "Androgen Insensitivity Syndrome Anatomical Features",
+      "src": "v1/kb/media/androgen-insensitivity-syndrome-fig1.webp",
+      "alt": "Female pelvic sagittal illustration showing inguinal testis, absent uterus, and shortened vagina, with molecular inset showing androgen receptor mutation and aromatization.",
+      "caption": "Illustration of cryptorchid testis, absent uterus, blind pouch, and mutated androgen receptor. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

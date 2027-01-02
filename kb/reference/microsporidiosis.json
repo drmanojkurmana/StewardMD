@@ -1,6 +1,7 @@
 {
   "id": "microsporidiosis",
   "name": "Microsporidiosis",
+  "hyTerms": ["coiled polar tubule","sporoplasm","enterocytes","villous atrophy","Enterocytozoon bieneusi","Encephalitozoon intestinalis","AIDS-defining","antiretroviral therapy","keratoconjunctivitis","modified trichrome","calcofluor","Albendazole","fumagillin","Immune reconstitution","Calcofluor white","Cryptosporidiosis","Cystoisosporiasis","Cyclosporiasis","Giardiasis","Cytomegalovirus enterocolitis","obligate intracellular organisms"],
   "aliases": [
     "Enterocytozoon bieneusi infection",
     "Encephalitozoon intestinalis infection",
@@ -153,11 +154,6 @@
       "id": "c1",
       "label": "Mandell/Manson's Tropical Diseases",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 215-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -403,7 +399,7 @@
           "cite": "c2"
         }
       ],
-      "footnote": "Source footnote (a) on stool O+P (ova and parasites) is not shown. A blank source cell is shown here as Not listed."
+      "footnote": "Reference footnote (a) on stool O+P (ova and parasites) is not shown. A blank reference cell is shown here as Not listed."
     }
   ],
   "flowcharts": [
@@ -536,6 +532,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "microsporidiosis-fig1",
+      "type": "image",
+      "title": "Microsporidiosis Spore Anatomy and Invasion",
+      "src": "v1/kb/media/microsporidiosis-fig1.webp",
+      "alt": "Diagram of microsporidian spore showing chitinous wall and extruded polar tubule injecting sporoplasm into an intestinal enterocyte, accompanied by a micrograph of oval microsporidial spores.",
+      "caption": "Diagram and micrograph showing microsporidian spore structure, polar filament extrusion, and enterocyte infection. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

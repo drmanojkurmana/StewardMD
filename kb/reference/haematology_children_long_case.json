@@ -1,6 +1,7 @@
 {
   "id": "haematology_children_long_case",
   "name": "Haematology Children Long Case",
+  "hyTerms": ["Koilonychic-pica","dorsal-column B12","thalassaemia-sickle","HPLC","transfuse-chelate-hydroxyurea","ITP","observe-steroid-IVIG","blasts-nodes-balls-whites","lysis","Iron B12 folate smears","Thalassaemia-sickle HPLC chelation","ITP haemophilia factor","ALL Wilms leukocoria","Smears retic with stool screens","HPLC TCD with ferritin MRI","Counts marrow with factor assays","chipmunk-dactylitis","well-child purpura","isolated low platelets","lysis cover","Thalassaemia versus sickle"],
   "aliases": [
     "Iron B12 folate micro-macro",
     "Thalassaemia sickle HPLC screening",
@@ -34,6 +35,19 @@
       "Smears retic with stool screens",
       "HPLC TCD with ferritin MRI",
       "Counts marrow with factor assays"
+    ],
+    "management": [
+      "Iron deficiency: oral iron about 3 mg/kg elemental daily for 3 months after Hb normalises; limit cow milk to 500 mL a day",
+      "Thalassaemia major: regular transfusion and iron chelation; screen family and counsel",
+      "Sickle cell disease: hydroxyurea from 9 months, penicillin prophylaxis, vaccines, and yearly transcranial Doppler from age 2",
+      "Childhood ITP: observe without treatment if there is no or only skin bleeding; steroids or IVIG for mucosal bleeding",
+      "Haemophilia A: emicizumab prophylaxis from infancy",
+      "Pallor with bone pain, nodes or bruising: urgent blood film and referral for leukaemia; leukocoria needs same-week eye review"
+    ],
+    "references": [
+      "ASH 2019 ITP guideline",
+      "NHLBI 2014 sickle cell guideline",
+      "WFH 2020 haemophilia guidelines"
     ]
   }
 }

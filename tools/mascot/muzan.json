@@ -1,0 +1,140 @@
+{
+ "id": "muzan",
+ "name": "Muzan",
+ "version": 2,
+ "_sources": "Owner's image-generator sheets (6x6 grid, flat background), kept outside the repo: ~/Desktop/Muzan-Mascot-Assets/source",
+ "actions": {
+  "idle": {
+   "sheet": "idle.png",
+   "grid": [
+    6,
+    6
+   ],
+   "align": "sheet",
+   "keyEdge": 0,
+   "keyCorner": 0,
+   "ms": 83,
+   "loop": true
+  },
+  "right": {
+   "sheet": "right.png",
+   "grid": [
+    6,
+    6
+   ],
+   "align": "sheet",
+   "keyEdge": 0,
+   "keyCorner": 0,
+   "ms": 83,
+   "hold": "auto"
+  },
+  "streak": {
+   "sheet": "streak.png",
+   "grid": [
+    6,
+    6
+   ],
+   "align": "sheet",
+   "keyEdge": 0,
+   "keyCorner": 0,
+   "ms": 83,
+   "hold": "auto"
+  },
+  "wrong": {
+   "sheet": "wrong.png",
+   "grid": [
+    6,
+    6
+   ],
+   "align": "sheet",
+   "keyEdge": 0,
+   "keyCorner": 0,
+   "ms": 83,
+   "hold": "auto"
+  },
+  "slump": {
+   "sheet": "slump.png",
+   "grid": [
+    6,
+    6
+   ],
+   "align": "sheet",
+   "keyEdge": 0,
+   "keyCorner": 0,
+   "ms": 83,
+   "hold": "auto"
+  },
+  "tense": {
+   "sheet": "tense.png",
+   "grid": [
+    6,
+    6
+   ],
+   "align": "sheet",
+   "keyEdge": 0,
+   "keyCorner": 0,
+   "ms": 83,
+   "loop": true
+  },
+  "panic": {
+   "sheet": "panic.png",
+   "grid": [
+    6,
+    6
+   ],
+   "align": "sheet",
+   "keyEdge": 0,
+   "keyCorner": 0,
+   "ms": 83,
+   "loop": true
+  },
+  "timeup": {
+   "sheet": "timeup.png",
+   "grid": [
+    6,
+    6
+   ],
+   "align": "sheet",
+   "keyEdge": 0,
+   "keyCorner": 0,
+   "ms": 83,
+   "hold": "auto"
+  },
+  "newq": {
+   "sheet": "newq.png",
+   "grid": [
+    6,
+    6
+   ],
+   "align": "sheet",
+   "keyEdge": 0,
+   "keyCorner": 0,
+   "ms": 83,
+   "hold": "auto"
+  },
+  "hello": {
+   "sheet": "hello.png",
+   "grid": [
+    6,
+    6
+   ],
+   "align": "sheet",
+   "keyEdge": 0,
+   "keyCorner": 0,
+   "ms": 83,
+   "hold": "auto"
+  },
+  "power": {
+   "sheet": "power.png",
+   "grid": [
+    6,
+    6
+   ],
+   "align": "sheet",
+   "keyEdge": 0,
+   "keyCorner": 0,
+   "ms": 83,
+   "hold": "auto"
+  }
+ }
+}

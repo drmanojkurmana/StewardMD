@@ -1,6 +1,7 @@
 {
   "id": "bartholin_cyst",
   "name": "Bartholin gland cyst",
+  "hyTerms": ["greater vestibular gland","four- and eight-o'clock positions","Word catheter","marsupialisation","Bartholin gland carcinoma","sitz baths","Cyst of the canal of Nuck","Gartner duct cyst","Vulval lipoma","epidermoid inclusion cyst","Gland excision","Pelvic or vulval ultrasound","posterior vulval mass","posterior part of the labium majus","quiescent obstructed-duct cyst","Bartholin abscess","fistulising procedure","lasting epithelialised tract","purulent discharge","fluctuant abscess","surrounding oedema","warm baths","blocked duct","minor trauma","solid Bartholin-area mass"],
   "aliases": [
     "Bartholin cyst",
     "Bartholin duct cyst",
@@ -108,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of bartholin gland cyst."
+    },
+    {
+      "id": "bartholin_cyst-bartholin-abscess-cyst-total-management-acog-rcog-fogsi-2024",
+      "title": "Bartholin Abscess & Cyst Total Management (ACOG / RCOG / FOGSI 2024)",
+      "page": "/kb/pathways/bartholin-abscess-cyst-total-management-acog-rcog-fogsi-2024.html"
     }
   ],
   "tables": [
@@ -470,6 +476,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "bartholin-cyst-fig1",
+      "type": "image",
+      "title": "Bartholin Cyst and Abscess",
+      "src": "v1/kb/media/bartholin-cyst-fig1.webp",
+      "alt": "Anatomical vulvar illustration with labeled structures plus insets of cyst, abscess and Word catheter",
+      "caption": "Vulvar anatomy showing Bartholin cyst, abscess and catheter. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

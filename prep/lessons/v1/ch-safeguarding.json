@@ -3,7 +3,7 @@
  "module": "ch-safeguarding",
  "subject": "child-health",
  "title": "Child safeguarding: recognising and responding to abuse",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "Child safeguarding means protecting children from abuse, neglect and harm. Every clinician has a **duty to report** when there is reasonable suspicion of abuse. Parental consent is not needed before a report is made, and the child's immediate safety comes first. Notification triggers an authority-led assessment and planning.",
@@ -31,6 +31,17 @@
       "No splash injuries above waist"
      ]
     }
+   }
+  },
+  {
+   "tx": "This atlas contrasts inflicted and accidental scalds for **safeguarding** decisions. The left legs show a symmetric **stocking distribution** with a sharp tide mark and spared flexed creases, the forced immersion pattern. The right legs show scattered **splash marks** with uneven edges, the accidental spill pattern. Calm behavior never overrules a suspicious pattern.",
+   "say": "This atlas places forced immersion beside accidental splash injury. The inflicted side shows even stocking distribution with a sharp upper tide mark and sparing of flexed creases. The accidental side shows scattered splash marks with ragged edges. A calm child with normal observations can still be a victim, so report suspicion at once.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/ch-safeguarding-gen1.webp",
+    "alt": "Atlas compares symmetric immersion burns with tide marks against scattered accidental splash burns.",
+    "caption": "Immersion versus splash scald patterns compared, Illustration: StewardMD original.",
+    "ar": 1.3393
    }
   },
   {
@@ -87,6 +98,51 @@
    "tx": "When you suspect **child abuse**, your duty is to report concern, not to prove it. Act first on the child's **immediate safety**, record objectively what the child and carers said, using their own words, and refer to the **designated safeguarding lead** or the **statutory child protection service**. Do not question the alleged abuser or warn them, as this can compromise evidence and endanger the child.",
    "say": "When you suspect child abuse, your duty is to report concern, not to prove it. Act first on the child's immediate safety, record objectively what the child and carers said, using their own words, and refer to the designated safeguarding lead or the statutory child protection service. Do not question the alleged abuser or warn them, as this can compromise evidence and endanger the child.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Report reasonable suspicion of abuse without waiting for parental consent. The duty is to report concern, not to prove it. Put immediate safety first and record the child's own words. A **stocking-glove** scald with sharp margins over the buttocks and legs and no splash marks suggests forced immersion. Accidental bath scalds show splash injuries and irregular edges. After sexual abuse disclosure, make a **mandatory report** and do not confront the alleged abuser. A positive STI test needs forensic assessment. Assess all siblings.",
+   "say": "High-yield for the exam: Report reasonable suspicion of abuse without waiting for parental consent. The duty is to report concern, not to prove it. Put immediate safety first and record the child's own words. A stocking-glove scald with sharp margins over the buttocks and legs and no splash marks suggests forced immersion. Accidental bath scalds show splash injuries and irregular edges. After sexual abuse disclosure, make a mandatory report and do not confront the alleged abuser. A positive STI test needs forensic assessment. Assess all siblings.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "When to report",
+      "Reasonable suspicion, not proof"
+     ],
+     [
+      "Consent",
+      "Not required from parents"
+     ],
+     [
+      "First action",
+      "Secure immediate safety"
+     ],
+     [
+      "Documentation",
+      "Use the child's own words"
+     ],
+     [
+      "Immersion scald",
+      "Sharp stocking margins, no splash"
+     ],
+     [
+      "Accidental scald",
+      "Splash marks, irregular edges"
+     ],
+     [
+      "Sexual abuse",
+      "Report, do not confront abuser"
+     ],
+     [
+      "Household",
+      "Assess all siblings"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [],

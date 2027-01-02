@@ -1,6 +1,7 @@
 {
   "id": "optic_neuritis",
   "name": "Optic neuritis",
+  "hyTerms": ["demyelination of the optic nerve","multiple sclerosis","T-cell-driven","myelin sheath of optic nerve axons","colour vision","red desaturation","relative afferent pupillary defect","retrobulbar neuritis","papillitis","swollen disc","pain worse on eye movement","subacute unilateral visual loss","central scotoma","MRI of the brain and orbits","demyelinating white-matter lesions","Aquaporin-4","MOG antibody disease","neuromyelitis optica","optic atrophy","high-dose intravenous corticosteroid","methylprednisolone","plasma exchange","rituximab, eculizumab or mycophenolate","disease-modifying therapy","retinal nerve fibre layer on OCT","jaw claudication","giant cell arteritis","Anterior ischaemic optic neuropathy","recurrence rate"],
   "aliases": [
     "ON",
     "retrobulbar neuritis",
@@ -45,7 +46,7 @@
       "Bilateral simultaneous, severe, or poorly recovering visual loss suggesting neuromyelitis optica or a non-demyelinating cause",
       "Absence of pain or a progressive course pointing to a compressive or ischaemic optic neuropathy",
       "Systemic features suggesting infection, sarcoidosis, or vasculitis",
-      "Older patient with headache and jaw claudication — exclude giant cell arteritis as a cause of ischaemic optic neuropathy"
+      "Older patient with headache and jaw claudication: exclude giant cell arteritis as a cause of ischaemic optic neuropathy"
     ],
     "prognosis": "Most patients with typical demyelinating optic neuritis recover good vision over several weeks regardless of steroid use, though some residual colour and contrast deficits and a risk of future multiple sclerosis remain.",
     "pitfalls": [
@@ -107,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of optic neuritis."
+    },
+    {
+      "id": "optic_neuritis-optic-neuritis-total-management-ontt-aao-nmosd-mogad",
+      "title": "Optic Neuritis Total Management (ONTT / AAO / NMOSD-MOGAD)",
+      "page": "/kb/pathways/optic-neuritis-total-management-ontt-aao-nmosd-mogad.html"
     }
   ],
   "tables": [

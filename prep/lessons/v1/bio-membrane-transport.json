@@ -1,5 +1,5 @@
 {
- "module": "bio-membrane-transport",
+ "module": "bio-cell-membrane",
  "subject": "biochemistry",
  "title": "Biological membranes: fluid mosaic model, lipid rafts and solute transport mechanisms",
  "minutes": 6,
@@ -102,7 +102,7 @@
    }
   },
   {
-   "tx": "The sodium-potassium ATPase directly hydrolyses ATP to export three sodium ions in exchange for two potassium ions. This generated sodium gradient drives the secondary active import of solutes like glucose. Solute movement across membranes occurs via active or passive mechanisms.",
+   "tx": "The sodium-potassium **ATP**ase directly hydrolyses ATP to export three sodium ions in exchange for two potassium ions. This generated sodium gradient drives the secondary active import of solutes like glucose. Solute movement across membranes occurs via active or passive mechanisms.",
    "say": "The sodium-potassium ATPase directly hydrolyses ATP to export three sodium ions in exchange for two potassium ions. This generated sodium gradient drives the secondary active import of solutes like glucose. Solute movement across membranes occurs via active or passive mechanisms.",
    "vis": {
     "kind": "image",
@@ -160,6 +160,62 @@
       "h2o",
       "org",
       "Bacterial colonization"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "This airway section shows what failed **chloride** transport looks like in tissue. A dense **mucus plug** fills the lumen above an epithelium crowded with goblet cells, with packed submucosal glands below. When **CFTR** cannot move chloride, water follows poorly and mucus turns thick and stuck. Link this plug to the lesson chain from gene defect to bronchiectasis.",
+   "say": "This airway section shows a thick mucus plug blocking the lumen, goblet cell crowding in the lining and packed submucosal glands beneath. Loss of CFTR chloride flow dehydrates airway mucus so it sticks instead of clearing. Follow the lesson chain from misfolded channel to absent chloride flux to bronchiectasis.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/bio-membrane-transport-gen1.webp",
+    "alt": "Airway histology shows a mucus plug with goblet rich epithelium and submucosal glands.",
+    "caption": "Obstructed airway with mucus plug and gland changes, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Membranes follow the fluid mosaic model, with phosphatidylserine normally kept on the inner leaflet by flippases. Its surface exposure signals phagocytosis. The sodium potassium ATPase exports three sodium and imports two potassium per ATP, creating the gradient for secondary active transport such as sodium glucose cotransport. Lipid rafts rich in cholesterol and sphingomyelin concentrate signalling proteins. CFTR chloride channel failure causes cystic fibrosis with thick mucus.",
+   "say": "High-yield for the exam. Membranes follow the fluid mosaic model, with phosphatidylserine normally kept on the inner leaflet by flippases. Its surface exposure signals phagocytosis. The sodium potassium pump exports three sodium and imports two potassium per molecule of adenosine triphosphate, creating the gradient for secondary active transport such as sodium glucose cotransport. Lipid rafts rich in cholesterol and sphingomyelin concentrate signalling proteins. The cystic fibrosis transmembrane conductance regulator chloride channel failure causes cystic fibrosis with thick mucus.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Fluid mosaic model",
+      "Laterally mobile lipids, rarely flip spontaneously"
+     ],
+     [
+      "Inner leaflet marker",
+      "Phosphatidylserine kept inside by flippases"
+     ],
+     [
+      "Eat me signal",
+      "External phosphatidylserine triggers phagocytosis"
+     ],
+     [
+      "Lipid raft contents",
+      "Cholesterol, sphingomyelin, glycosphingolipids enriched"
+     ],
+     [
+      "Primary active example",
+      "Sodium potassium ATPase uses ATP directly"
+     ],
+     [
+      "Pump stoichiometry",
+      "Three sodium out, two potassium in"
+     ],
+     [
+      "Secondary active example",
+      "Sodium glucose cotransport uses sodium gradient"
+     ],
+     [
+      "CFTR defect",
+      "Chloride channel failure, thick dehydrated mucus"
      ]
     ]
    }

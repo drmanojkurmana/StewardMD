@@ -225,7 +225,7 @@
         (agree.length ? agree.length + " diagnosis(es) corroborated by >=2 engines. " : "") +
         (disagree.length ? disagree.length + " under disagreement (all shown). " : "") +
         (skipped.length ? "Not-ready engines skipped: " + skipped.join(", ") + ". " : "") + "Decision support, not a diagnosis.",
-      recommendations: (emergency.length ? ["Urgent clinician review — " + emergency.join(", ")] : ["Correlate with clinical context; confirm findings on the full trace."]).concat(ctx._stemiAdvisory ? [ctx._stemiAdvisory] : []),
+      recommendations: (emergency.length ? ["Urgent clinician review: " + emergency.join(", ")] : ["Correlate with clinical context; confirm findings on the full trace."]).concat(ctx._stemiAdvisory ? [ctx._stemiAdvisory] : []),
       warnings: (fused.warnings || []).concat(ctx._stemiAdvisory ? [ctx._stemiAdvisory] : []),
       enginesRun: engineResults.map(function (r) { return r.engine; }), enginesSkipped: skipped
     };

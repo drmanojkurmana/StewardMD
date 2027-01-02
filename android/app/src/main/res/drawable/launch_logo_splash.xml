@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Launch logo in the system splash (owner 2026-12-07: "logo showing up on screen immediately on click").
+     The system splash icon is 288dp and always centred; the logo sits in its middle at its real size (107dp,
+     launch_logo.png from tools/make-launch-logo.mjs, the web splash's finished logo). MainActivity then keeps
+     the same logo up and glides it to where the web splash draws it (64.8dp above centre). -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:width="288dp" android:height="288dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@android:color/transparent" />
+        </shape>
+    </item>
+    <item android:width="107dp" android:height="107dp" android:gravity="center" android:drawable="@drawable/launch_logo" />
+</layer-list>

@@ -1,6 +1,7 @@
 {
   "id": "glomus_tumour",
   "name": "Glomus tumour",
+  "hyTerms": ["glomus body","arteriovenous anastomosis","modified vascular smooth muscle cells","glomus cells","vascular spaces","paroxysmal pain","cold sensitivity","classic triad","pinpoint tenderness","subungual site","bluish or reddish subungual discolouration","nail ridging","Love's pin test","Hildreth's sign","high signal on T2","avid enhancement","smooth muscle actin","negative for S100","loss-of-function variants","glomulin gene","glomulin mutations","atypical mitoses","marked nuclear atypia","bony scalloping","Complete surgical excision","sclerotherapy or laser","angioleiomyoma","angiolipoma","Subungual melanoma","melanotic whitlow","Haemangioma or vascular malformation"],
   "aliases": [
     "Glomangioma",
     "Solid glomus tumour"
@@ -106,6 +107,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of glomus tumour."
+    },
+    {
+      "id": "glomus_tumour-glomus-tumour-cutaneous-subungual-visceral-malignant-total-management-who-5th-ed-nccn-hand-surgery",
+      "title": "Glomus Tumour (Cutaneous / Subungual & Visceral / Malignant) Total Management (WHO 5th Ed / NCCN / Hand Surgery)",
+      "page": "/kb/pathways/glomus-tumour-cutaneous-subungual-visceral-malignant-total-management-who-5th-ed-nccn-hand-surgery.html"
     }
   ],
   "tables": [
@@ -446,6 +452,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "glomus-tumour-fig1",
+      "type": "image",
+      "title": "Subungual Glomus Tumour Signs",
+      "src": "v1/kb/media/glomus-tumour-fig1.webp",
+      "alt": "Finger with bluish subungual nodule beside MRI showing bright subungual lesion",
+      "caption": "Clinical photo and MRI of bluish subungual glomus nodule. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

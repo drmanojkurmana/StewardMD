@@ -1,6 +1,7 @@
 {
   "id": "blepharitis",
   "name": "Blepharitis",
+  "hyTerms": ["chronic inflammation of the eyelid margins","Anterior blepharitis","staphylococcal","seborrhoeic changes","Posterior blepharitis","meibomian gland dysfunction","inspissated meibomian secretions","lipid layer of the tear film","evaporative dry eye","Bacterial lipases","rosacea","burning, grittiness, crusting, and redness","bilateral and worse in the mornings","collarettes around the lashes","lash loss","foamy tear film","seborrhoeic dermatitis","recurrent chalazia","styes","lid hygiene","warm compresses","topical antibiotic ointment","oral tetracyclines","sebaceous gland carcinoma","marginal keratitis","raised intraocular pressure","Slit-lamp examination","tear film stability","ocular surface staining","Lid margin biopsy","Allergic or bacterial conjunctivitis","Demodex lash infestation","Contact dermatitis of the eyelids","Ocular lubricants","induration"],
   "aliases": [
     "anterior blepharitis",
     "posterior blepharitis",
@@ -55,12 +56,13 @@
     ],
     "references": [
       "Parsons' Diseases of the Eye",
-      "Kanski's Clinical Ophthalmology"
+      "Kanski's Clinical Ophthalmology",
+      "FDA Novel Drug Approvals for 2023: lotilaner ophthalmic solution 0.25% for Demodex blepharitis, approved 25 Jul 2023"
     ],
     "crossLinks": [],
     "management": [
-      "Lid hygiene as the mainstay — warm compresses and lid-margin cleaning sustained over the long term",
-      "Topical antibiotic ointment for anterior staphylococcal disease",
+      "Lid hygiene as the mainstay: warm compresses and lid-margin cleaning sustained over the long term",
+      "Topical antibiotic ointment for anterior staphylococcal disease; for Demodex blepharitis (cylindrical collarettes at the lash base), lotilaner 0.25% eye drops twice daily for 6 weeks are FDA approved (July 2023)",
       "Oral tetracyclines for refractory posterior blepharitis and meibomian gland dysfunction",
       "Ocular lubricants to manage the associated evaporative dry eye",
       "Treat coexistent rosacea and seborrhoeic dermatitis",
@@ -106,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of blepharitis."
+    },
+    {
+      "id": "blepharitis-blepharitis-total-management-aao-ppp-2024",
+      "title": "Blepharitis Total Management (AAO PPP 2024)",
+      "page": "/kb/pathways/blepharitis-total-management-aao-ppp-2024.html"
     }
   ],
   "tables": [
@@ -161,12 +168,46 @@
       "kind": "diagnostic",
       "title": "Diagnostic findings in blepharitis",
       "rowHeader": "Criterion",
-      "columns": ["What it shows"],
+      "columns": [
+        "What it shows"
+      ],
       "rows": [
-        {"parameter": "Slit-lamp examination of lid margins and meibomian orifices", "cells": [{"text": "Hard crusts and collarettes around lashes (anterior); capped or plugged orifices (posterior)"}], "cite": "c1"},
-        {"parameter": "Tear film and ocular surface staining", "cells": [{"text": "Associated evaporative dry eye"}], "cite": "c1"},
-        {"parameter": "Lid margin or lash swab", "cells": [{"text": "Severe or atypical cases"}], "cite": "c1"},
-        {"parameter": "Lid margin biopsy", "cells": [{"text": "Unilateral disease with lash loss and induration, when malignancy is suspected"}], "cite": "c1"}
+        {
+          "parameter": "Slit-lamp examination of lid margins and meibomian orifices",
+          "cells": [
+            {
+              "text": "Hard crusts and collarettes around lashes (anterior); capped or plugged orifices (posterior)"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Tear film and ocular surface staining",
+          "cells": [
+            {
+              "text": "Associated evaporative dry eye"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Lid margin or lash swab",
+          "cells": [
+            {
+              "text": "Severe or atypical cases"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Lid margin biopsy",
+          "cells": [
+            {
+              "text": "Unilateral disease with lash loss and induration, when malignancy is suspected"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     },
     {
@@ -174,10 +215,28 @@
       "kind": "ddx",
       "title": "Look-alike lid and ocular surface conditions",
       "rowHeader": "Condition",
-      "columns": ["Key distinguishing feature"],
+      "columns": [
+        "Key distinguishing feature"
+      ],
       "rows": [
-        {"parameter": "Sebaceous gland carcinoma of the eyelid", "cells": [{"text": "Unilateral or asymmetric disease with localised lash loss and lid thickening"}], "cite": "c1"},
-        {"parameter": "Dry eye disease", "cells": [{"text": "Assessed by tear film stability and ocular surface staining"}], "cite": "c1"}
+        {
+          "parameter": "Sebaceous gland carcinoma of the eyelid",
+          "cells": [
+            {
+              "text": "Unilateral or asymmetric disease with localised lash loss and lid thickening"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Dry eye disease",
+          "cells": [
+            {
+              "text": "Assessed by tear film stability and ocular surface staining"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     },
     {
@@ -185,15 +244,95 @@
       "kind": "treatment",
       "title": "Management options in blepharitis",
       "rowHeader": "Option",
-      "columns": ["Step", "Notes"],
+      "columns": [
+        "Step",
+        "Notes"
+      ],
       "rows": [
-        {"parameter": "Lid hygiene", "cells": [{"text": "Warm compresses and lid-margin cleaning, sustained long term"}, {"text": "Mainstay; the condition is controlled rather than cured"}], "cite": "c1"},
-        {"parameter": "Topical antibiotic ointment", "cells": [{"text": "Topical antibiotic ointment"}, {"text": "For anterior staphylococcal disease"}], "cite": "c1"},
-        {"parameter": "Oral tetracyclines", "cells": [{"text": "Oral tetracyclines"}, {"text": "For refractory posterior blepharitis and meibomian gland dysfunction"}], "cite": "c1"},
-        {"parameter": "Ocular lubricants", "cells": [{"text": "Lubricants for the associated evaporative dry eye"}, {"text": "Supports the ocular surface"}], "cite": "c1"},
-        {"parameter": "Associated conditions", "cells": [{"text": "Treat coexistent rosacea and seborrhoeic dermatitis"}, {"text": "Strong associations"}], "cite": "c1"},
-        {"parameter": "Complications", "cells": [{"text": "Manage recurrent chalazia and styes"}, {"text": "Common complications"}], "cite": "c1"},
-        {"parameter": "Biopsy", "cells": [{"text": "Lid-margin biopsy for unilateral disease with lash loss and induration"}, {"text": "To exclude malignancy"}], "cite": "c1"}
+        {
+          "parameter": "Lid hygiene",
+          "cells": [
+            {
+              "text": "Warm compresses and lid-margin cleaning, sustained long term"
+            },
+            {
+              "text": "Mainstay; the condition is controlled rather than cured"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Topical antibiotic ointment",
+          "cells": [
+            {
+              "text": "Topical antibiotic ointment"
+            },
+            {
+              "text": "For anterior staphylococcal disease"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Oral tetracyclines",
+          "cells": [
+            {
+              "text": "Oral tetracyclines"
+            },
+            {
+              "text": "For refractory posterior blepharitis and meibomian gland dysfunction"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ocular lubricants",
+          "cells": [
+            {
+              "text": "Lubricants for the associated evaporative dry eye"
+            },
+            {
+              "text": "Supports the ocular surface"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Associated conditions",
+          "cells": [
+            {
+              "text": "Treat coexistent rosacea and seborrhoeic dermatitis"
+            },
+            {
+              "text": "Strong associations"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Complications",
+          "cells": [
+            {
+              "text": "Manage recurrent chalazia and styes"
+            },
+            {
+              "text": "Common complications"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Biopsy",
+          "cells": [
+            {
+              "text": "Lid-margin biopsy for unilateral disease with lash loss and induration"
+            },
+            {
+              "text": "To exclude malignancy"
+            }
+          ],
+          "cite": "c1"
+        }
       ]
     }
   ],
@@ -203,24 +342,96 @@
       "title": "Diagnosis and management of blepharitis",
       "start": "n1",
       "nodes": [
-        {"id": "n1", "type": "start", "text": "Burning, grittiness, crusting and redness of the lid margins, worse in the morning", "cite": "c1"},
-        {"id": "n2", "type": "decision", "text": "Red flag: unilateral or asymmetric disease, lash loss with induration, or corneal involvement?", "cite": "c1"},
-        {"id": "n3", "type": "action", "text": "Escalate: lid margin biopsy to exclude sebaceous carcinoma; corneal review", "cite": "c1"},
-        {"id": "n4", "type": "action", "text": "Slit-lamp of lid margins and meibomian orifices; tear film assessment", "cite": "c1"},
-        {"id": "n5", "type": "decision", "text": "Anterior staphylococcal or posterior meibomian disease present?", "cite": "c1"},
-        {"id": "n6", "type": "action", "text": "Lid hygiene; topical antibiotic for anterior disease; oral tetracycline for posterior disease", "cite": "c1"},
-        {"id": "n7", "type": "outcome", "text": "No: consider dry eye, allergic conjunctivitis, Demodex or contact dermatitis", "cite": "c1"},
-        {"id": "n8", "type": "outcome", "text": "Chronic and relapsing; controlled with long-term lid hygiene", "cite": "c1"}
+        {
+          "id": "n1",
+          "type": "start",
+          "text": "Burning, grittiness, crusting and redness of the lid margins, worse in the morning",
+          "cite": "c1"
+        },
+        {
+          "id": "n2",
+          "type": "decision",
+          "text": "Red flag: unilateral or asymmetric disease, lash loss with induration, or corneal involvement?",
+          "cite": "c1"
+        },
+        {
+          "id": "n3",
+          "type": "action",
+          "text": "Escalate: lid margin biopsy to exclude sebaceous carcinoma; corneal review",
+          "cite": "c1"
+        },
+        {
+          "id": "n4",
+          "type": "action",
+          "text": "Slit-lamp of lid margins and meibomian orifices; tear film assessment",
+          "cite": "c1"
+        },
+        {
+          "id": "n5",
+          "type": "decision",
+          "text": "Anterior staphylococcal or posterior meibomian disease present?",
+          "cite": "c1"
+        },
+        {
+          "id": "n6",
+          "type": "action",
+          "text": "Lid hygiene; topical antibiotic for anterior disease; oral tetracycline for posterior disease",
+          "cite": "c1"
+        },
+        {
+          "id": "n7",
+          "type": "outcome",
+          "text": "No: consider dry eye, allergic conjunctivitis, Demodex or contact dermatitis",
+          "cite": "c1"
+        },
+        {
+          "id": "n8",
+          "type": "outcome",
+          "text": "Chronic and relapsing; controlled with long-term lid hygiene",
+          "cite": "c1"
+        }
       ],
       "edges": [
-        {"from": "n1", "to": "n2", "label": "Next"},
-        {"from": "n2", "to": "n3", "label": "Yes"},
-        {"from": "n2", "to": "n4", "label": "No"},
-        {"from": "n3", "to": "n5", "label": "Next"},
-        {"from": "n4", "to": "n5", "label": "Next"},
-        {"from": "n5", "to": "n6", "label": "Yes"},
-        {"from": "n5", "to": "n7", "label": "No"},
-        {"from": "n6", "to": "n8", "label": "Next"}
+        {
+          "from": "n1",
+          "to": "n2",
+          "label": "Next"
+        },
+        {
+          "from": "n2",
+          "to": "n3",
+          "label": "Yes"
+        },
+        {
+          "from": "n2",
+          "to": "n4",
+          "label": "No"
+        },
+        {
+          "from": "n3",
+          "to": "n5",
+          "label": "Next"
+        },
+        {
+          "from": "n4",
+          "to": "n5",
+          "label": "Next"
+        },
+        {
+          "from": "n5",
+          "to": "n6",
+          "label": "Yes"
+        },
+        {
+          "from": "n5",
+          "to": "n7",
+          "label": "No"
+        },
+        {
+          "from": "n6",
+          "to": "n8",
+          "label": "Next"
+        }
       ]
     }
   ]

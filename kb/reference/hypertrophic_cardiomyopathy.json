@@ -1,6 +1,7 @@
 {
   "id": "hypertrophic_cardiomyopathy",
   "name": "Hypertrophic cardiomyopathy",
+  "hyTerms": ["sarcomeric proteins","autosomal dominant pattern","variable penetrance","myocyte hypertrophy and disarray","interstitial fibrosis","diastolic dysfunction","Asymmetric septal hypertrophy","mitral regurgitation","ventricular arrhythmia","unexplained left ventricular hypertrophy","reduced preload or afterload","increased contractility","manoeuvres that decrease venous return","Echocardiography","cardiac MRI","implantable cardioverter-defibrillator","unexplained syncope","non-sustained VT","genetic counselling","Sustained or non-sustained ventricular tachycardia","Aborted sudden cardiac death","athlete's heart","cardiac amyloidosis","12-lead ECG","Ambulatory monitoring","cascade family screening","Fabry disease","Restrictive cardiomyopathy","Negative inotropic drugs","beta-blockers","verapamil","disopyramide","cardiac myosin inhibitor","mavacamten","surgical myectomy","alcohol septal ablation","atrial fibrillation","anticoagulation","transplantation","dilated, hypokinetic end stage"],
   "aliases": [
     "HCM",
     "hypertrophic obstructive cardiomyopathy",
@@ -57,12 +58,13 @@
     ],
     "references": [
       "Harrison's Principles of Internal Medicine, 22e",
-      "ESC/ACC-AHA guidelines"
+      "ESC/ACC-AHA guidelines",
+      "FDA approval of aficamten for obstructive HCM, Dec 2025 (SEQUOIA-HCM)"
     ],
     "crossLinks": [],
     "management": [
       "Negative inotropic drugs, beta-blockers or verapamil, with disopyramide added to relieve symptoms and dynamic outflow obstruction",
-      "The cardiac myosin inhibitor mavacamten for symptomatic obstructive disease, while avoiding preload- and afterload-reducing agents that worsen the gradient",
+      "A cardiac myosin inhibitor (mavacamten or aficamten) for symptomatic obstructive disease, with echocardiographic monitoring of ejection fraction, while avoiding preload- and afterload-reducing agents that worsen the gradient",
       "Septal reduction by surgical myectomy or alcohol septal ablation for obstruction refractory to drugs",
       "Sudden cardiac death risk stratification with implantable cardioverter-defibrillator placement in high-risk patients",
       "Manage atrial fibrillation with rate or rhythm control and anticoagulation to prevent embolism",
@@ -108,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of hypertrophic cardiomyopathy."
+    },
+    {
+      "id": "hypertrophic_cardiomyopathy-hypertrophic-cardiomyopathy-total-management-aha-acc-2024-esc-2023",
+      "title": "Hypertrophic Cardiomyopathy Total Management (AHA / ACC 2024 / ESC 2023)",
+      "page": "/kb/pathways/hypertrophic-cardiomyopathy-total-management-aha-acc-2024-esc-2023.html"
     }
   ],
   "tables": [
@@ -155,11 +162,6 @@
       "id": "c1",
       "label": "Harrison's Principles of Internal Medicine / ESC & ACC-AHA guidelines",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 230-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -297,7 +299,7 @@
           "parameter": "Mavacamten",
           "cells": [
             {
-              "text": "Cardiac myosin inhibitor for symptomatic obstructive disease"
+              "text": "Cardiac myosin inhibitor (mavacamten or aficamten) for symptomatic obstructive disease; monitor ejection fraction"
             }
           ],
           "cite": "c1"
@@ -440,7 +442,7 @@
           "cite": "c2"
         }
       ],
-      "footnote": "Printed 'sc' is kept as in the source."
+      "footnote": "Printed 'sc' is kept as in the reference."
     }
   ],
   "flowcharts": [
@@ -595,6 +597,24 @@
       "alt": "Diagram or echocardiogram showing hypertrophied interventricular septum, narrowed left ventricular outflow tract, and systolic anterior motion of the mitral valve in hypertrophic cardiomyopathy.",
       "caption": "Asymmetric septal hypertrophy, LVOT obstruction, and systolic anterior motion of mitral valve. Illustration: StewardMD original.",
       "ar": 1.8349
+    },
+    {
+      "id": "hypertrophic-cardiomyopathy-fig2",
+      "type": "image",
+      "title": "Hypertrophic Cardiomyopathy Obstruction",
+      "src": "v1/kb/media/hypertrophic-cardiomyopathy-fig2.webp",
+      "alt": "Heart cutaway showing septal hypertrophy and systolic anterior motion, disarrayed myocyte histology, murmur manoeuvre icons, drug panel.",
+      "caption": "Asymmetric septal hypertrophy, SAM, LVOT obstruction, murmur manoeuvres. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "hypertrophic-cardiomyopathy-fig3",
+      "type": "image",
+      "title": "Hypertrophic Cardiomyopathy Echo",
+      "src": "v1/kb/media/hypertrophic-cardiomyopathy-fig3.webp",
+      "alt": "Echo showing asymmetric septal hypertrophy with SAM and dagger shaped Doppler profile",
+      "caption": "Echo showing septal hypertrophy, SAM and dagger Doppler profile. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

@@ -1,6 +1,7 @@
 {
   "id": "HAP",
   "name": "Hospital Acquired Pneumonia",
+  "hyTerms": ["colonisation of the oropharynx","endotracheal tube","microaspiration","glycocalyx biofilm","antibiotic selection pressure","immunoparalysis","lung microbiota","mechanical ventilation","P. aeruginosa","MRSA","MDR pathogens","hyperglycaemia","Gram stain","Anaerobes","bronchopneumonia pattern","respiratory bronchiolitis","healthcare-associated pneumonia","hypoxaemia","Septic shock","Necrotising pneumonia","pulmonary haemorrhage","empyema","tracheal colonisation","Quantitative culture","endotracheal aspirate","protected specimen brush","Procalcitonin","Purulent tracheobronchitis","attributable mortality","S. maltophilia"],
   "class": "infective",
   "system": "Respiratory",
   "coding": {
@@ -231,6 +232,16 @@
         }
       ],
       "caption": "Clinical decision and evaluation pathway for hospital acquired pneumonia."
+    },
+    {
+      "id": "HAP-hospital-acquired-pneumonia-hap-total-management-idsa-icmr",
+      "title": "Hospital-Acquired Pneumonia (HAP) Total Management (IDSA / ICMR)",
+      "page": "/kb/pathways/hospital-acquired-pneumonia-hap-total-management-idsa-icmr.html"
+    },
+    {
+      "id": "HAP-ventilator-associated-pneumonia-vap-total-management-idsa-icmr",
+      "title": "Ventilator-Associated Pneumonia (VAP) Total Management (IDSA / ICMR)",
+      "page": "/kb/pathways/ventilator-associated-pneumonia-vap-total-management-idsa-icmr.html"
     }
   ],
   "tables": [
@@ -290,11 +301,6 @@
       "label": "Merck Manual Professional, Hospital-Acquired Pneumonia",
       "url": "https://www.merckmanuals.com/professional/pulmonary-disorders/pneumonia/hospital-acquired-pneumonia",
       "kind": "web"
-    },
-    {
-      "id": "c4",
-      "label": "Tables PDF, Table 257-8",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -453,7 +459,7 @@
             {
               "text": "S. aureus 28.0%, P. aeruginosa 21.8%",
               "op": "=",
-              "value": 28.0
+              "value": 28
             },
             {
               "text": "Plus Enterobacter, Klebsiella, E. coli, Serratia, Proteus, Acinetobacter"
@@ -765,6 +771,29 @@
           "label": "No"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "hap-fig1",
+      "type": "image",
+      "title": "Hospital acquired pneumonia overview",
+      "src": "v1/kb/media/hap-fig1.webp",
+      "alt": "Medical illustration showing microaspiration in a supine patient, consolidated lung with alveolar necrosis, causative bacteria and empiric treatment regimens.",
+      "caption": "Illustrated diagram of aspiration pathogenesis, consolidated lung and empiric antibiotics. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "hap-fig2",
+      "type": "image",
+      "title": "Severe Legionella pneumonia imaging",
+      "src": "v1/kb/media/hap-fig2.webp",
+      "alt": "Composite chest imaging in severe Legionella pneumonia",
+      "caption": "Composite figure with chest X-ray and axial CT slices showing bilateral lower lobe consolidation with air bronchograms in severe Legionella pneumonia of hospital acquired pattern. Image: Antonella Grottola et al., Public domain, Wikimedia Commons.",
+      "ar": 1.087,
+      "licence": "Public domain",
+      "author": "Antonella Grottola et al.",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Severe_Pneumonia_Caused_by_Legionella_pneumophila_Serogroup_11,_Italy.jpg"
     }
   ]
 }

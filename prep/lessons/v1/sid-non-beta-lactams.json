@@ -56,6 +56,17 @@
    }
   },
   {
+   "tx": "The image shows daptomycin clusters joining calcium at the bacterial surface and forming **membrane pores**. Open pores let potassium pour out and the cell dies fast. This pictures **Daptomycin** killing of susceptible gram positive organisms. An inset shows **pulmonary surfactant** trapping the drug in the lung, which is why this agent must never treat pneumonia.",
+   "say": "The graphic shows daptomycin gathering with calcium on the bacterial membrane, punching pores that leak potassium until the cell collapses. It works against susceptible gram positive bacteria in blood and skin. But lung surfactant soaks it up, so it can never be used for pneumonia. Kidney problems also slow its clearance.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/sid-non-beta-lactams-gen1.webp",
+    "alt": "Graphic shows daptomycin with calcium forming membrane pores that leak potassium, plus lung surfactant blocking lung use.",
+    "caption": "Membrane pores leak potassium while surfactant blocks lung use Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Daptomycin myopathy is the key toxicity. If CPK rises above five times the upper limit of normal with symptoms, **stop daptomycin**. Check CPK weekly for courses longer than one week, and pause the statin during therapy. Use an elastomeric pump with caution, since it can leach **2-mercaptobenzothiazole** into the drug solution. Do not shake the vial vigorously.",
    "say": "Daptomycin myopathy is the key toxicity. If CPK rises above five times the upper limit of normal with symptoms, stop daptomycin. Check CPK weekly for courses longer than one week, and pause the statin during therapy. Use an elastomeric pump with caution, since it can leach 2-mercaptobenzothiazole into the drug solution. Do not shake the vial vigorously.",
    "vis": {
@@ -132,6 +143,47 @@
     "alt": "Diagram showing vancomycin inhibiting bacterial cell wall peptidoglycan synthesis by binding D-Ala-D-Ala, and its dual use for systemic infections (IV) and C. difficile colitis (oral).",
     "caption": "Vancomycin: mechanism, administration, and key considerations",
     "ar": 1.8349
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Non-beta-lactam antibacterial questions test vancomycin AUC monitoring, daptomycin pulmonary inactivation, and linezolid toxicities. Vancomycin requires AUC/MIC ratio of 400 to 600 for invasive MRSA. Daptomycin causes rapid bacterial membrane depolarization but is inactivated by pulmonary surfactant, precluding use in pneumonia. Linezolid causes bone marrow suppression, peripheral neuropathy, and serotonin syndrome.",
+   "say": "High-yield for the exam: Non-beta-lactam antibacterial questions test vancomycin AUC monitoring, daptomycin pulmonary inactivation, and linezolid toxicities. Vancomycin requires AUC/MIC ratio of 400 to 600 for invasive MRSA. Daptomycin causes rapid bacterial membrane depolarization but is inactivated by pulmonary surfactant, precluding use in pneumonia. Linezolid causes bone marrow suppression, peripheral neuropathy, and serotonin syndrome.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Vancomycin monitoring",
+      "Target AUC/MIC 400 to 600; red man reaction is rate-related"
+     ],
+     [
+      "Vancomycin nephrotoxicity",
+      "Increased risk with concomitant aminoglycosides or piperacillin-tazobactam therapy"
+     ],
+     [
+      "Daptomycin mechanism",
+      "Lipopeptide causing calcium-dependent cell membrane depolarization and potassium efflux"
+     ],
+     [
+      "Daptomycin lung failure",
+      "Surfactant binds and inactivates drug; contraindicated in MRSA pneumonia"
+     ],
+     [
+      "Daptomycin CPK",
+      "Weekly creatine phosphokinase monitoring to detect skeletal muscle toxicity"
+     ],
+     [
+      "Linezolid toxicities",
+      "Thrombocytopenia beyond two weeks; optic neuropathy; MAO inhibition serotonin syndrome"
+     ],
+     [
+      "Aminoglycoside toxicity",
+      "Ototoxicity and acute tubular necrosis; single daily dosing reduces injury"
+     ]
+    ]
    }
   }
  ],

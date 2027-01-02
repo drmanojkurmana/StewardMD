@@ -31,7 +31,8 @@
  */
 
 import { MedicationAdministrationRecord, STATES, TERMINAL, MedicationSafetyError, materialOrderChanges } from "../../wardsynq/wardsynq-meds.js";
-import { SafetyEngine, resolveComponents } from "../../wardsynq/wardsynq-safety.js";
+import { SafetyEngine, resolveComponents, doseLimitsNotHeld } from "../../wardsynq/wardsynq-safety.js";
+import { highAlertFor } from "./high-alert.js";
 import { GovernanceError } from "../../wardsynq/wardsynq-actors.js";
 import { VersionConflictError } from "./repository.js";
 import { weightInKg } from "../../wardsynq/wardsynq-vitals.js";
@@ -295,9 +296,11 @@ async function orderEntrySafety(svc, rulePack, order, overrides, opts) {
     // "same-drug" and "pregnancy" only here: order entry is where a second order of an active molecule, or a
     // medicine in pregnancy or breastfeeding, is decided.
     const v = new SafetyEngine({ rulePack, checks: ["allergy", "interaction", "dose", "renal", "same-drug", "pregnancy"] })
-      .evaluate({ order, allergies, activeMeds, weightKg, egfr, pregnancyStatus, overrides: overrides || [] });
-    const coverage = coverageFindings(order, renal, renalTable, rulesLoaded, pregnancyStatus, rulePack.clinicalTables || null,
-      rulePack.clinicalTables ? resolveComponents(order.drugCode || order.drug, rulePack) : []);
+      .evaluate({ order, allergies, activeMeds, weightKg, egfr, pregnancyStatus, overrides: overrides || [], ageYears: opts && opts.ageYears });
+    // The dose first: a drug the pack holds no limit for has not had its dose checked, and the order must say so.
+    const coverage = doseLimitsNotHeld(rulePack, order).map((f) => ({ ...f, severity: "moderate", disposition: "warn" })).concat(
+      coverageFindings(order, renal, renalTable, rulesLoaded, pregnancyStatus, rulePack.clinicalTables || null,
+        rulePack.clinicalTables ? resolveComponents(order.drugCode || order.drug, rulePack) : []));
     const pick = (f) => ({ code: f.code, severity: f.severity || null, disposition: f.disposition, message: f.message || "",
       ...(f.ruleId ? { ruleId: f.ruleId } : {}), ...(f.allergyId ? { allergyId: f.allergyId } : {}), ...(f.overridden ? { overridden: true } : {}),
       ...(f.disposition === "block" && ORDER_ENTRY_HARD_STOPS.includes(f.code) ? { hardStop: true } : {}) });
@@ -383,7 +386,7 @@ async function medicationRound(request, env, ctx) {
  * One governed transition of one dose.
  *
  * ctx: { migration, action, orderId, dueAt, patient, scan?, reason?, witnessId?, rulePack?,
- *        highAlertDrugs?, expectedOrderVersion?, uncheckedReason?, actorDeps, recordDeps }
+ *        highAlertDrugs?, aloneReason?, expectedOrderVersion?, uncheckedReason?, actorDeps, recordDeps }
  */
 async function administerStep(request, env, ctx) {
   const mig = ctx.migration;
@@ -469,9 +472,11 @@ async function administerStep(request, env, ctx) {
   /* Codex F5: the scanning nurse's reason to continue when the safety check could not run, attributed here to the
    * signed-in actor (never to anyone the body names) and kept on the dose record as safetyNotRun. */
   const uncheckedReason = action === "scan" ? str(ctx.uncheckedReason).slice(0, 500) : "";
+  const highAlert = highAlertFor({ highAlertDrugs: ctx.highAlertDrugs }, ctx.rulePack || null);
   const emar = new MedicationAdministrationRecord({
     safetyCheck: bedsideSafetyCheck(svc, ctx.rulePack, { continuation: uncheckedReason ? { reason: uncheckedReason, by: resolved.actor.id } : null }),
-    highAlertDrugs: ctx.highAlertDrugs || [],
+    // The hospital's own list, or the starter list while it is blank (high-alert.js).
+    isHighAlertOrder: highAlert.matches, witnessWaivable: highAlert.source === "starter",
     // CLIN-11: the right-time check runs against this dose's due time; a late dose is charted as late, never early.
     allowLate: true,
   });
@@ -551,7 +556,14 @@ async function administerStep(request, env, ctx) {
     else if (action === "scan") await emar.scan(record, { order, patient: bedsidePatient, nurseId: resolved.actor.id,
       // The due time and the moment of the scan are the server's, never the device's.
       scan: { ...(ctx.scan || {}), scheduledAt: dueAt, at: new Date().toISOString() } });
-    else if (action === "administer") await emar.administer(record, { order, nurseId: resolved.actor.id, witnessId });
+    else if (action === "administer") {
+      /* A dose given and charted while the ward had no connection (ward-offline.js) could not be told that the starter list
+       * wants a second person, and an outbox entry cannot be answered later. Refusing it would leave a given insulin off the
+       * record, to be given again. It is recorded as given without a witness, saying why; the hospital's own list still refuses. */
+      const offline = !!(request && request.headers && request.headers.get("X-Offline-Created-At"));
+      await emar.administer(record, { order, nurseId: resolved.actor.id, witnessId,
+        aloneReason: str(ctx.aloneReason).slice(0, 500) || (offline ? "Charted without a connection. No second person was named." : "") });
+    }
     else if (action === "hold") await emar.hold(record, resolved.actor.id, str(ctx.reason));
     else if (action === "refuse") await emar.refuse(record, resolved.actor.id, str(ctx.reason));
     else if (action === "cancel") await emar.cancel(record, resolved.actor.id, str(ctx.reason));
@@ -570,7 +582,7 @@ async function administerStep(request, env, ctx) {
       ...base, ok: true, written: 1, action, from: before, to: record.status,
       orderId, administrationId: marId, patientId: order.patientId, encounterId: order.encounterId || null,
       administeredBy: record.administeredBy || null, administeredAt: record.administeredAt || null,
-      witnessedBy: record.witnessedBy || null,
+      witnessedBy: record.witnessedBy || null, ...(record.givenWithoutWitness ? { givenWithoutWitness: record.givenWithoutWitness } : {}),
       safetyWarnings: record.safetyWarnings || [],
       ...(record.safetyNotRun ? { safetyNotRun: record.safetyNotRun } : {}),
       version: out.record.version, actor: resolved.actor.id, role: resolved.role,

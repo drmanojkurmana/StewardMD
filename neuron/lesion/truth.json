@@ -1,0 +1,953 @@
+{
+ "v": 1,
+ "review": "ai_drafted",
+ "about": "What an examiner finds with each lesion, written from the clinical picture. A finding that is not listed must be normal. umn = every muscle group of that limb weak, tone and jerks changed, plantar changed when the leg is involved (early: floppy; late: stiff).",
+ "rows": [
+  {
+   "spot": "mca-sup",
+   "side": "L",
+   "stage": "early",
+   "umn": {
+    "R": [
+     "arm",
+     "leg"
+    ]
+   },
+   "other": [
+    "face-lower-R",
+    "dysarthria",
+    "broca",
+    "eyes-turned-L"
+   ],
+   "picture": "Upper division of the left middle cerebral artery. Right face and arm weak more than leg, halting speech with good understanding, eyes turned to the left."
+  },
+  {
+   "spot": "mca-sup",
+   "side": "L",
+   "stage": "late",
+   "umn": {
+    "R": [
+     "arm",
+     "leg"
+    ]
+   },
+   "other": [
+    "face-lower-R",
+    "dysarthria",
+    "broca"
+   ],
+   "picture": "The same patient weeks later: stiff right side, brisk jerks. The eyes are back in the middle."
+  },
+  {
+   "spot": "mca-sup",
+   "side": "R",
+   "stage": "late",
+   "umn": {
+    "L": [
+     "arm",
+     "leg"
+    ]
+   },
+   "other": [
+    "face-lower-L",
+    "dysarthria"
+   ],
+   "picture": "Right side of the brain: the same weakness on the left, no aphasia."
+  },
+  {
+   "spot": "aca",
+   "side": "L",
+   "stage": "early",
+   "umn": {
+    "R": [
+     "leg"
+    ]
+   },
+   "picture": "Left anterior cerebral artery: right leg weak, arm and face spared."
+  },
+  {
+   "spot": "aca",
+   "side": "R",
+   "stage": "late",
+   "umn": {
+    "L": [
+     "leg"
+    ]
+   },
+   "picture": "Right anterior cerebral artery, weeks later: stiff weak left leg."
+  },
+  {
+   "spot": "parietal",
+   "side": "R",
+   "stage": "late",
+   "other": [
+    "neglect-L",
+    "cortical-sense-L"
+   ],
+   "field": {
+    "R": [
+     "lower-L"
+    ],
+    "L": [
+     "lower-L"
+    ]
+   },
+   "picture": "Right parietal lobe: ignores the left side, cannot tell objects or numbers by touch in the left hand, left lower quarter of vision lost in both eyes. Pinprick is felt."
+  },
+  {
+   "spot": "parietal",
+   "side": "L",
+   "stage": "late",
+   "other": [
+    "cortical-sense-R"
+   ],
+   "field": {
+    "R": [
+     "lower-R"
+    ],
+    "L": [
+     "lower-R"
+    ]
+   },
+   "picture": "Left parietal lobe: right lower quarter of vision lost, right hand cannot tell objects by touch."
+  },
+  {
+   "spot": "temporal",
+   "side": "L",
+   "stage": "late",
+   "other": [
+    "wernicke"
+   ],
+   "field": {
+    "R": [
+     "upper-R"
+    ],
+    "L": [
+     "upper-R"
+    ]
+   },
+   "picture": "Left posterior temporal lobe: fluent empty speech, poor understanding, right upper quarter of vision lost."
+  },
+  {
+   "spot": "temporal",
+   "side": "R",
+   "stage": "late",
+   "field": {
+    "R": [
+     "upper-L"
+    ],
+    "L": [
+     "upper-L"
+    ]
+   },
+   "picture": "Right temporal lobe: left upper quarter of vision lost."
+  },
+  {
+   "spot": "occipital",
+   "side": "R",
+   "stage": "late",
+   "field": {
+    "R": [
+     "upper-L",
+     "lower-L"
+    ],
+    "L": [
+     "upper-L",
+     "lower-L"
+    ]
+   },
+   "picture": "Right posterior cerebral artery: left half of vision lost in both eyes, centre spared."
+  },
+  {
+   "spot": "capsule",
+   "side": "L",
+   "stage": "early",
+   "umn": {
+    "R": [
+     "arm",
+     "leg"
+    ]
+   },
+   "other": [
+    "face-lower-R",
+    "dysarthria"
+   ],
+   "picture": "Left internal capsule, first hours: right face, arm and leg equally weak and floppy, plantar already up. No aphasia, feeling normal."
+  },
+  {
+   "spot": "capsule",
+   "side": "L",
+   "stage": "late",
+   "umn": {
+    "R": [
+     "arm",
+     "leg"
+    ]
+   },
+   "other": [
+    "face-lower-R",
+    "dysarthria"
+   ],
+   "picture": "Left internal capsule, weeks later: stiff, brisk."
+  },
+  {
+   "spot": "thalamus",
+   "side": "R",
+   "stage": "late",
+   "pin": {
+    "L": [
+     "V",
+     "C2-S5"
+    ]
+   },
+   "vib": {
+    "L": [
+     "V",
+     "C2-S5"
+    ]
+   },
+   "picture": "Right thalamus: all feeling lost on the left face, arm, trunk and leg. Power normal."
+  },
+  {
+   "spot": "optic-nerve",
+   "side": "L",
+   "stage": "late",
+   "other": [
+    "rapd-L"
+   ],
+   "field": {
+    "L": [
+     "upper-R",
+     "upper-L",
+     "lower-R",
+     "lower-L"
+    ]
+   },
+   "picture": "Left optic nerve: left eye blind, pupil reacts only when light falls on the right eye."
+  },
+  {
+   "spot": "chiasm",
+   "side": "R",
+   "stage": "late",
+   "field": {
+    "R": [
+     "upper-R",
+     "lower-R"
+    ],
+    "L": [
+     "upper-L",
+     "lower-L"
+    ]
+   },
+   "picture": "Pituitary tumour pressing the chiasm: outer half of vision lost in each eye."
+  },
+  {
+   "spot": "weber",
+   "side": "L",
+   "stage": "early",
+   "umn": {
+    "R": [
+     "arm",
+     "leg"
+    ]
+   },
+   "other": [
+    "third-L",
+    "face-lower-R",
+    "dysarthria"
+   ],
+   "picture": "Left midbrain (Weber): left third nerve palsy with right face, arm and leg weakness."
+  },
+  {
+   "spot": "weber",
+   "side": "L",
+   "stage": "late",
+   "umn": {
+    "R": [
+     "arm",
+     "leg"
+    ]
+   },
+   "other": [
+    "third-L",
+    "face-lower-R",
+    "dysarthria"
+   ],
+   "picture": "Weber, weeks later."
+  },
+  {
+   "spot": "one-half",
+   "side": "R",
+   "stage": "late",
+   "other": [
+    "gaze-R",
+    "ino-R"
+   ],
+   "picture": "Right lower pons: neither eye looks right, and on looking left only the left eye moves. One and a half."
+  },
+  {
+   "spot": "mlf",
+   "side": "L",
+   "stage": "late",
+   "other": [
+    "ino-L"
+   ],
+   "picture": "Left medial longitudinal fasciculus: on looking right the left eye does not turn in and the right eye beats."
+  },
+  {
+   "spot": "pons-ventral",
+   "side": "R",
+   "stage": "early",
+   "umn": {
+    "L": [
+     "arm",
+     "leg"
+    ]
+   },
+   "other": [
+    "face-whole-R",
+    "sixth-R"
+   ],
+   "picture": "Front of the right lower pons (Millard-Gubler): right sixth and seventh nerve palsies, left arm and leg weak."
+  },
+  {
+   "spot": "pons-ventral",
+   "side": "R",
+   "stage": "late",
+   "umn": {
+    "L": [
+     "arm",
+     "leg"
+    ]
+   },
+   "other": [
+    "face-whole-R",
+    "sixth-R"
+   ],
+   "picture": "Millard-Gubler, weeks later."
+  },
+  {
+   "spot": "medulla-lateral",
+   "side": "R",
+   "stage": "late",
+   "pin": {
+    "R": [
+     "V"
+    ],
+    "L": [
+     "C2-S5"
+    ]
+   },
+   "low": {
+    "R": [
+     "arm",
+     "leg"
+    ]
+   },
+   "other": [
+    "ataxia-R",
+    "horner-R",
+    "palate-R",
+    "hoarse",
+    "dysphagia",
+    "nystagmus",
+    "vertigo"
+   ],
+   "picture": "Right lateral medulla (Wallenberg): pinprick lost on the right face and left body, right Horner, right palate weak, hoarse, right arm and leg clumsy, vertigo. Power normal, tongue normal."
+  },
+  {
+   "spot": "medulla-medial",
+   "side": "L",
+   "stage": "early",
+   "umn": {
+    "R": [
+     "arm",
+     "leg"
+    ]
+   },
+   "vib": {
+    "R": [
+     "C2-S5"
+    ]
+   },
+   "other": [
+    "tongue-L"
+   ],
+   "picture": "Left medial medulla: tongue pushes to the left, right arm and leg weak, right vibration and position lost. Face spared, pinprick kept."
+  },
+  {
+   "spot": "medulla-medial",
+   "side": "L",
+   "stage": "late",
+   "umn": {
+    "R": [
+     "arm",
+     "leg"
+    ]
+   },
+   "vib": {
+    "R": [
+     "C2-S5"
+    ]
+   },
+   "other": [
+    "tongue-L"
+   ],
+   "picture": "Medial medulla, weeks later."
+  },
+  {
+   "spot": "cerebellum",
+   "side": "R",
+   "stage": "late",
+   "low": {
+    "R": [
+     "arm",
+     "leg"
+    ]
+   },
+   "other": [
+    "ataxia-R",
+    "nystagmus",
+    "dysarthria"
+   ],
+   "picture": "Right cerebellar hemisphere: right arm and leg miss the target, nystagmus, slurred speech, power normal."
+  },
+  {
+   "spot": "cord-hemi",
+   "side": "R",
+   "stage": "early",
+   "umn": {
+    "R": [
+     "leg"
+    ]
+   },
+   "cord": true,
+   "pin": {
+    "R": [
+     "T8"
+    ],
+    "L": [
+     "T10-S5"
+    ]
+   },
+   "vib": {
+    "R": [
+     "T8-S5"
+    ]
+   },
+   "picture": "Right half of the cord at T8 (Brown-Sequard), first days: right leg weak and floppy, right vibration and position lost, left pinprick lost from about two segments lower."
+  },
+  {
+   "spot": "cord-hemi",
+   "side": "R",
+   "stage": "late",
+   "umn": {
+    "R": [
+     "leg"
+    ]
+   },
+   "cord": true,
+   "pin": {
+    "R": [
+     "T8"
+    ],
+    "L": [
+     "T10-S5"
+    ]
+   },
+   "vib": {
+    "R": [
+     "T8-S5"
+    ]
+   },
+   "picture": "Brown-Sequard, weeks later."
+  },
+  {
+   "spot": "cord-complete",
+   "side": "R",
+   "stage": "early",
+   "umn": {
+    "R": [
+     "leg"
+    ],
+    "L": [
+     "leg"
+    ]
+   },
+   "cord": true,
+   "pin": {
+    "R": [
+     "T6-S5"
+    ],
+    "L": [
+     "T6-S5"
+    ]
+   },
+   "vib": {
+    "R": [
+     "T6-S5"
+    ],
+    "L": [
+     "T6-S5"
+    ]
+   },
+   "other": [
+    "retention"
+   ],
+   "picture": "Whole cord at T6, spinal shock: both legs paralysed, floppy, no jerks, no plantar response, all feeling lost from T6, retention."
+  },
+  {
+   "spot": "cord-complete",
+   "side": "R",
+   "stage": "late",
+   "umn": {
+    "R": [
+     "leg"
+    ],
+    "L": [
+     "leg"
+    ]
+   },
+   "cord": true,
+   "pin": {
+    "R": [
+     "T6-S5"
+    ],
+    "L": [
+     "T6-S5"
+    ]
+   },
+   "vib": {
+    "R": [
+     "T6-S5"
+    ],
+    "L": [
+     "T6-S5"
+    ]
+   },
+   "other": [
+    "urgency"
+   ],
+   "picture": "Whole cord at T6, weeks later: stiff legs, brisk jerks, both plantars up, overactive bladder."
+  },
+  {
+   "spot": "cord-anterior",
+   "side": "R",
+   "stage": "early",
+   "umn": {
+    "R": [
+     "leg"
+    ],
+    "L": [
+     "leg"
+    ]
+   },
+   "cord": true,
+   "pin": {
+    "R": [
+     "T8-S5"
+    ],
+    "L": [
+     "T8-S5"
+    ]
+   },
+   "other": [
+    "retention"
+   ],
+   "picture": "Anterior spinal artery at T8: both legs paralysed, pinprick lost, vibration and position KEPT, retention."
+  },
+  {
+   "spot": "cord-anterior",
+   "side": "R",
+   "stage": "late",
+   "umn": {
+    "R": [
+     "leg"
+    ],
+    "L": [
+     "leg"
+    ]
+   },
+   "cord": true,
+   "pin": {
+    "R": [
+     "T8-S5"
+    ],
+    "L": [
+     "T8-S5"
+    ]
+   },
+   "other": [
+    "urgency"
+   ],
+   "picture": "Anterior spinal artery, weeks later."
+  },
+  {
+   "spot": "cord-central",
+   "side": "R",
+   "stage": "late",
+   "weak": {
+    "R": [
+     "fingerExt",
+     "fingerFlex",
+     "fingerAbd",
+     "thumbAbd",
+     "hipFlex",
+     "kneeFlex",
+     "ankleDorsi",
+     "toeExt",
+     "ankleEvert"
+    ],
+    "L": [
+     "fingerExt",
+     "fingerFlex",
+     "fingerAbd",
+     "thumbAbd",
+     "hipFlex",
+     "kneeFlex",
+     "ankleDorsi",
+     "toeExt",
+     "ankleEvert"
+    ]
+   },
+   "stiff": {
+    "R": [
+     "leg"
+    ],
+    "L": [
+     "leg"
+    ]
+   },
+   "jerk": {
+    "R": {
+     "biceps": "absent",
+     "supinator": "absent",
+     "triceps": "absent"
+    },
+    "L": {
+     "biceps": "absent",
+     "supinator": "absent",
+     "triceps": "absent"
+    }
+   },
+   "pin": {
+    "R": [
+     "C4-T1"
+    ],
+    "L": [
+     "C4-T1"
+    ]
+   },
+   "picture": "Syrinx in the neck: pinprick lost in a cape over both arms, vibration kept, small hand muscles wasted and weak, arm jerks lost, legs mildly stiff with brisk jerks and plantars up."
+  },
+  {
+   "spot": "cord-posterolateral",
+   "side": "R",
+   "stage": "late",
+   "umn": {
+    "R": [
+     "leg"
+    ],
+    "L": [
+     "leg"
+    ]
+   },
+   "vib": {
+    "R": [
+     "L1-S5"
+    ],
+    "L": [
+     "L1-S5"
+    ]
+   },
+   "jerk": {
+    "R": {
+     "ankle": "absent"
+    },
+    "L": {
+     "ankle": "absent"
+    }
+   },
+   "patch": {
+    "R": "feet",
+    "L": "feet"
+   },
+   "other": [
+    "romberg"
+   ],
+   "picture": "Vitamin B12 deficiency: vibration and position lost in the legs, Romberg positive, legs weak and stiff, knee jerks brisk, ankle jerks lost, plantars up."
+  },
+  {
+   "spot": "cauda",
+   "side": "R",
+   "stage": "late",
+   "weak": {
+    "R": [
+     "hipAbd",
+     "kneeFlex",
+     "ankleDorsi",
+     "toeExt",
+     "ankleInvert",
+     "ankleEvert",
+     "anklePlantar"
+    ],
+    "L": [
+     "hipAbd",
+     "kneeFlex",
+     "ankleDorsi",
+     "toeExt",
+     "ankleInvert",
+     "ankleEvert",
+     "anklePlantar"
+    ]
+   },
+   "jerk": {
+    "R": {
+     "ankle": "absent"
+    },
+    "L": {
+     "ankle": "absent"
+    }
+   },
+   "plantar": {
+    "R": "silent",
+    "L": "silent"
+   },
+   "pin": {
+    "R": [
+     "L5-S5"
+    ],
+    "L": [
+     "L5-S5"
+    ]
+   },
+   "vib": {
+    "R": [
+     "L5-S5"
+    ],
+    "L": [
+     "L5-S5"
+    ]
+   },
+   "other": [
+    "retention",
+    "anal-low"
+   ],
+   "picture": "Large L4/5 disc pressing the cauda equina: both feet weak, ankle jerks lost, saddle numb, retention, anal tone low. Knee jerks kept."
+  },
+  {
+   "spot": "root-c7",
+   "side": "L",
+   "stage": "late",
+   "weak": {
+    "L": [
+     "elbowExt",
+     "fingerExt",
+     "wristExt"
+    ]
+   },
+   "jerk": {
+    "L": {
+     "triceps": "reduced"
+    }
+   },
+   "pin": {
+    "L": [
+     "C7"
+    ]
+   },
+   "vib": {
+    "L": [
+     "C7"
+    ]
+   },
+   "picture": "C7 root: triceps weak, triceps jerk reduced, middle finger numb."
+  },
+  {
+   "spot": "root-l5",
+   "side": "L",
+   "stage": "late",
+   "weak": {
+    "L": [
+     "ankleDorsi",
+     "toeExt",
+     "ankleInvert",
+     "ankleEvert",
+     "hipAbd",
+     "kneeFlex"
+    ]
+   },
+   "pin": {
+    "L": [
+     "L5"
+    ]
+   },
+   "vib": {
+    "L": [
+     "L5"
+    ]
+   },
+   "picture": "L5 root: foot drop with weak inversion AND weak hip abduction, no jerk lost."
+  },
+  {
+   "spot": "root-s1",
+   "side": "R",
+   "stage": "late",
+   "weak": {
+    "R": [
+     "anklePlantar",
+     "kneeFlex",
+     "ankleEvert"
+    ]
+   },
+   "jerk": {
+    "R": {
+     "ankle": "absent"
+    }
+   },
+   "pin": {
+    "R": [
+     "S1"
+    ]
+   },
+   "vib": {
+    "R": [
+     "S1"
+    ]
+   },
+   "picture": "S1 root: cannot stand on tiptoe, ankle jerk lost, outer foot numb."
+  },
+  {
+   "spot": "plexus-upper",
+   "side": "L",
+   "stage": "late",
+   "weak": {
+    "L": [
+     "shoulderAbd",
+     "elbowFlex",
+     "wristExt"
+    ]
+   },
+   "jerk": {
+    "L": {
+     "biceps": "absent",
+     "supinator": "absent"
+    }
+   },
+   "pin": {
+    "L": [
+     "C5-C6"
+    ]
+   },
+   "vib": {
+    "L": [
+     "C5-C6"
+    ]
+   },
+   "picture": "Upper brachial plexus (Erb): arm hangs in, cannot lift the shoulder or bend the elbow, biceps and supinator jerks lost, outer arm numb."
+  },
+  {
+   "spot": "plexus-lower",
+   "side": "R",
+   "stage": "late",
+   "weak": {
+    "R": [
+     "fingerExt",
+     "fingerFlex",
+     "fingerAbd",
+     "thumbAbd"
+    ]
+   },
+   "pin": {
+    "R": [
+     "C8-T1"
+    ]
+   },
+   "vib": {
+    "R": [
+     "C8-T1"
+    ]
+   },
+   "other": [
+    "horner-R"
+   ],
+   "picture": "Lower brachial plexus (lung apex tumour): weak claw hand, inner arm numb, Horner on the same side."
+  },
+  {
+   "spot": "facial",
+   "side": "L",
+   "stage": "late",
+   "other": [
+    "face-whole-L",
+    "taste-L",
+    "loud-L"
+   ],
+   "picture": "Bell's palsy: whole left face weak INCLUDING the forehead, taste changed, sounds loud. Nothing else."
+  },
+  {
+   "spot": "radial",
+   "side": "R",
+   "stage": "late",
+   "weak": {
+    "R": [
+     "wristExt",
+     "fingerExt"
+    ]
+   },
+   "jerk": {
+    "R": {
+     "supinator": "reduced"
+    }
+   },
+   "patch": {
+    "R": "radial"
+   },
+   "picture": "Radial nerve in the spiral groove: wrist drop, triceps and its jerk kept, small numb patch on the back of the hand."
+  },
+  {
+   "spot": "ulnar",
+   "side": "L",
+   "stage": "late",
+   "weak": {
+    "L": [
+     "fingerAbd",
+     "fingerFlex"
+    ]
+   },
+   "patch": {
+    "L": "ulnar"
+   },
+   "picture": "Ulnar nerve at the elbow: cannot spread the fingers, little finger numb, thumb lifting kept."
+  },
+  {
+   "spot": "median",
+   "side": "R",
+   "stage": "late",
+   "weak": {
+    "R": [
+     "thumbAbd"
+    ]
+   },
+   "patch": {
+    "R": "median"
+   },
+   "picture": "Median nerve at the wrist: weak thumb lifting, palm side of the thumb, index, middle and half the ring finger numb. The palm itself is spared."
+  },
+  {
+   "spot": "peroneal",
+   "side": "L",
+   "stage": "late",
+   "weak": {
+    "L": [
+     "ankleDorsi",
+     "toeExt",
+     "ankleEvert"
+    ]
+   },
+   "patch": {
+    "L": "peroneal"
+   },
+   "picture": "Common peroneal nerve at the fibular neck: foot drop, inversion, hip abduction and ankle jerk KEPT."
+  }
+ ]
+}

@@ -1,6 +1,7 @@
 {
   "id": "gonadotroph_pituitary_adenoma",
   "name": "Gonadotroph (clinically non-functioning) pituitary adenoma",
+  "hyTerms": ["gonadotroph cells","FSH, LH","glycoprotein alpha-subunit","clinically non-functioning","optic chiasm","bitemporal hemianopia","hypopituitarism","stalk-effect hyperprolactinaemia","prolactinoma","pituitary incidentaloma","transsphenoidal surgery","Pituitary apoplexy","ophthalmoplegia","Secondary adrenal insufficiency","Pituitary MRI","suprasellar extension","cavernous sinus involvement","perimetry","Craniopharyngioma","Rathke cleft cyst","Hypophysitis","stereotactic radiosurgery","pituitary stalk","clinically non-functioning pituitary macroadenoma"],
   "aliases": [
     "non-functioning pituitary adenoma",
     "NFPA",
@@ -107,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of gonadotroph (clinically non-functioning) pituitary adenoma."
+    },
+    {
+      "id": "gonadotroph_pituitary_adenoma-clinically-non-functioning-gonadotroph-pituitary-adenoma-nfpa-total-management-endocrine-society-cns",
+      "title": "Clinically Non-Functioning Gonadotroph Pituitary Adenoma (NFPA) Total Management (Endocrine Society / CNS)",
+      "page": "/kb/pathways/clinically-non-functioning-gonadotroph-pituitary-adenoma-nfpa-total-management-endocrine-society-cns.html"
     }
   ],
   "tables": [
@@ -456,6 +462,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "gonadotroph-pituitary-adenoma-fig1",
+      "type": "image",
+      "title": "Gonadotroph Pituitary Macroadenoma MRI",
+      "src": "v1/kb/media/gonadotroph-pituitary-adenoma-fig1.webp",
+      "alt": "Coronal and sagittal pituitary MRI showing suprasellar mass compressing chiasm with visual field charts",
+      "caption": "Pituitary MRI of suprasellar macroadenoma compressing optic chiasm. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

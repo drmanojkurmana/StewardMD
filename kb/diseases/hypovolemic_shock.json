@@ -1,6 +1,7 @@
 {
   "id": "hypovolemic_shock",
   "name": "Hypovolemic / haemorrhagic shock",
+  "hyTerms": ["intravascular volume","preload","anaerobic metabolism","haemodilution","low-output state","systemic vascular resistance","Stevens-Johnson syndrome","narrow pulse pressure","capillary refill","distributive shock",">40%","oliguria (<0.5 mL/kg/h)","shock index","HR/SBP >0.9","Compensated shock","nodal-blocking drugs","serum lactate","FENa/FEUrea","Point-of-care ultrasound","collapsible IVC","passive leg raise","ruptured ectopic pregnancy","Grey Turner sign","Cullen sign","Cardiogenic shock","Obstructive shock","irreversible phase"],
   "class": "non_infective",
   "system": "Critical care",
   "coding": {
@@ -177,6 +178,11 @@
         }
       ],
       "caption": "Clinical decision and evaluation pathway for hypovolemic / haemorrhagic shock."
+    },
+    {
+      "id": "hypovolemic_shock-hypovolaemic-haemorrhagic-shock-total-management-atls-10th-european-trauma",
+      "title": "Hypovolaemic & Haemorrhagic Shock Total Management (ATLS 10th / European Trauma)",
+      "page": "/kb/pathways/hypovolaemic-haemorrhagic-shock-total-management-atls-10th-european-trauma.html"
     }
   ],
   "tables": [
@@ -230,11 +236,6 @@
       "label": "Merck Manual Professional, Shock",
       "url": "https://www.merckmanuals.com/professional/critical-care-medicine/shock-and-fluid-resuscitation/shock",
       "kind": "web"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 113-2",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -745,6 +746,17 @@
           "label": "No"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "hypovolemic-shock-fig1",
+      "type": "image",
+      "title": "Haemorrhagic Shock Classes",
+      "src": "v1/kb/media/hypovolemic-shock-fig1.webp",
+      "alt": "Bleeding vessel, low output heart, baroreceptor RAAS hypoperfusion cascades, lethal triad icons, four class ATLS severity table.",
+      "caption": "Blood loss pathophysiology, compensation, ATLS four class table. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

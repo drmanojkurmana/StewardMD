@@ -1,6 +1,7 @@
 {
   "id": "benign_bone_tumours_age_site_margin",
   "name": "Benign Bone Tumours Age Site Margin",
+  "hyTerms": ["Codman triangles","osteochondroma","cartilage caps","osteoid osteoma","aspirin","nidus","GCT","soap-bubble","ABC","fluid-level","curettage-cement","RFA","Enneking","Ollier-Maffucci","NOF","ground-glass","Nidus CT","biopsy tracts","Whole-bone x-ray","MRI marrow"],
   "aliases": [
     "Enneking geographic Codman-sunburst",
     "Osteochondroma enchondroma Ollier",
@@ -35,5 +36,23 @@
       "Cap thickness with skeletal surveys",
       "Nidus CT with biopsy tracts"
     ]
-  }
+  },
+  "figures": [
+    {
+      "id": "benign-bone-tumours-age-site-margin-fig1",
+      "type": "image",
+      "title": "Benign Bone Tumour Types",
+      "src": "v1/kb/media/benign-bone-tumours-age-site-margin-fig1.webp",
+      "alt": "Illustration of a knee joint demonstrating typical sites of giant cell tumour in the femur, metaphyseal osteochondroma with a cartilage cap, and an osteoid osteoma in the tibia.",
+      "caption": "Knee illustration showing giant cell tumour, osteochondroma with cartilage cap, and osteoid osteoma. Illustration: StewardMD original.",
+      "ar": 1.3333
+    }
+  ],
+  "algorithms": [
+    {
+      "id": "benign_bone_tumours_age_site_margin-benign-bone-tumours-age-site-lodwick-margin-algorithm-total-management-who-5th-ed-nccn-bma",
+      "title": "Benign Bone Tumours (Age, Site & Lodwick Margin Algorithm) Total Management (WHO 5th Ed / NCCN / BMA)",
+      "page": "/kb/pathways/benign-bone-tumours-age-site-lodwick-margin-algorithm-total-management-who-5th-ed-nccn-bma.html"
+    }
+  ]
 }

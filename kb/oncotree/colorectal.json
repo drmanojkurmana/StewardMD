@@ -1,13 +1,13 @@
 {
   "guideline": "colorectal",
   "title": "Colorectal Cancer",
-  "subtitle": "StewardMD ONCOTREE Navigator (NCCN Guidelines Version 2.2026)",
-  "navigatorVersion": "3.2.0",
+  "subtitle": "StewardMD ONCOTREE Navigator (NCCN Colon Cancer Version 3.2026 · Rectal Version 2.2026)",
+  "navigatorVersion": "3.3.0",
   "diseaseId": "colorectal_cancer",
   "matchDisease": true,
   "status": "draft",
-  "provenanceNote": "ONCOTREE navigator for colorectal cancer structured per NCCN Guidelines Version 2.2026 (Colon v2.2026, April 7, 2026, and Rectal). Full pathway by primary site (colon vs rectum), then diagnostic workup -> pathologic / clinical stage -> risk- and biomarker-adapted adjuvant or neoadjuvant therapy -> response reassessment -> surveillance, then a recurrence branch and a full metastatic line-of-therapy sub-tree (molecular workup -> resectability -> MMR -> RAS / BRAF / HER2 / sidedness -> first line -> response reassessment -> second line -> progression -> refractory / best supportive care). Every curative arm routes through adjuvant / response steps into surveillance; every advanced arm is refined by line of therapy before a recommendation. Key evidence: CheckMate 8HW (nivolumab + ipilimumab, Category 1 preferred frontline for dMMR / MSI-H metastatic disease), KEYNOTE-177 (pembrolizumab, Category 1), IDEA (3 vs 6 months adjuvant CAPOX / FOLFOX by risk group), BEACON (encorafenib + cetuximab for BRAF V600E), FRESCO-2 (fruquintinib), SUNLIGHT (trifluridine-tipiracil + bevacizumab). Treatment leaves reference APPLICABLE existing StewardMD Standard Protocols by id; agents without a dose protocol (anti-EGFR, bevacizumab, encorafenib, HER2-directed antibodies, nivolumab / ipilimumab, regorafenib / trifluridine-tipiracil / fruquintinib) are shown as checklist guidance with NO dose. Invents no dose / regimen / criterion. DRAFT - not clinically activated; the physician decides and the existing dose engine computes patient doses.",
-  "sourceNote": "Structured in accordance with NCCN Clinical Practice Guidelines in Oncology (NCCN Guidelines) for Colon Cancer Version 2.2026 (April 7, 2026) and Rectal Cancer.",
+  "provenanceNote": "ONCOTREE navigator for colorectal cancer structured per NCCN Guidelines Version 3.2026 (Colon) and Version 2.2026 (Rectal, April 7, 2026). Colon arm is MMR-first, then stage- and biomarker-driven surgical timing: pMMR/MSS stages I-III surgery-first with risk-adapted adjuvant therapy, locally advanced cT4b/bulky nodal disease with neoadjuvant FOLFOX/CAPOX (FOxTROT), dMMR/MSI-H disease with neoadjuvant immunotherapy (NICHE-2) or adjuvant chemo-immunotherapy (ATOMIC), and stage IV with conversion vs systemic-only timing by RAS/BRAF and sidedness (PARADIGM, TRIBE/TRIBe-2, BREAKWATER). Full pathway by primary site (colon vs rectum), then diagnostic workup -> MMR -> stage -> risk- and biomarker-adapted adjuvant or neoadjuvant therapy -> response reassessment -> surveillance, then a recurrence branch and a full metastatic line-of-therapy sub-tree (molecular workup -> resectability -> MMR -> RAS/BRAF/HER2/sidedness -> first line -> response reassessment -> second line -> progression -> refractory / best supportive care). Every curative arm routes through adjuvant / response steps into surveillance; every advanced arm is refined by line of therapy before a recommendation. Key evidence: ATOMIC (FOLFOX/CAPOX + atezolizumab, DFS HR 0.50, FDA approved Oct 8, 2026), NICHE-2 (neoadjuvant nivolumab + ipilimumab), FOxTROT (neoadjuvant FOLFOX/CAPOX), BREAKWATER (first-line encorafenib + cetuximab + chemotherapy for BRAF V600E), PARADIGM (anti-EGFR, left-sided RAS/BRAF wild-type), CheckMate 8HW (nivolumab + ipilimumab, Category 1 preferred frontline for dMMR/MSI-H metastatic disease), KEYNOTE-177 (pembrolizumab, Category 1), IDEA (3 vs 6 months adjuvant CAPOX/FOLFOX by risk group), BEACON (encorafenib + cetuximab for BRAF V600E, second line), FRESCO-2 (fruquintinib), SUNLIGHT (trifluridine-tipiracil + bevacizumab). Treatment leaves reference APPLICABLE existing StewardMD Standard Protocols by id; agents without a dose protocol (anti-EGFR, bevacizumab, encorafenib, HER2-directed antibodies, nivolumab/ipilimumab, atezolizumab, regorafenib/trifluridine-tipiracil/fruquintinib) are shown as checklist guidance with NO dose. Invents no dose / regimen / criterion. DRAFT - not clinically activated; the physician decides and the existing dose engine computes patient doses.",
+  "sourceNote": "Structured in accordance with NCCN Clinical Practice Guidelines in Oncology (NCCN Guidelines) for Colon Cancer Version 3.2026 and Rectal Cancer Version 2.2026.",
   "startNodeIds": [
     "n_crc_entry"
   ],
@@ -43,6 +43,26 @@
     "h": {
       "text": "After progression on fluoropyrimidine, oxaliplatin, and irinotecan backbones, fruquintinib (FRESCO-2, Category 1 preferred) and trifluridine-tipiracil + bevacizumab (SUNLIGHT, Category 1 preferred) are preferred refractory-line options; encorafenib + cetuximab (BEACON) is the Category 1 preferred second-line regimen for BRAF V600E disease.",
       "evidence": "1"
+    },
+    "i": {
+      "text": "ATOMIC: adjuvant FOLFOX/CAPOX + atezolizumab for stage III dMMR/MSI-H colon cancer (and stage II T4bN0); DFS HR 0.50, P=0.0001; FDA approved Oct 8, 2026; NCCN Colon v3.2026 Category 2A preferred for low- and high-risk stage III. Fluoropyrimidine monotherapy is downgraded to Category 2B in dMMR stage III.",
+      "evidence": "2A"
+    },
+    "j": {
+      "text": "NICHE-2: short-course neoadjuvant nivolumab + ipilimumab (or pembrolizumab/dostarlimab) for dMMR/MSI-H locally advanced cT4b/bulky colon cancer; high pathologic complete response rates and facilitates R0 resection. Surgery ~4-6 weeks after neoadjuvant immunotherapy.",
+      "evidence": "2A"
+    },
+    "k": {
+      "text": "FOxTROT: neoadjuvant FOLFOX or CAPOX for 6 weeks (3 cycles FOLFOX / 2 cycles CAPOX) followed by multivisceral en bloc colectomy and completion of adjuvant chemotherapy (6 months total perioperative) for locally advanced cT4b/bulky nodal pMMR colon cancer, to improve R0 resection rates and downstaging.",
+      "evidence": "2A"
+    },
+    "l": {
+      "text": "BREAKWATER: first-line encorafenib + cetuximab + mFOLFOX6 (mOS 30.3 vs 15.1 mo, HR 0.49; FDA traditional approval Feb 24, 2026) or + FOLFIRI (ORR 64.4% vs 39.2%) is standard of care for BRAF V600E-mutant pMMR metastatic colorectal cancer.",
+      "evidence": "1"
+    },
+    "m": {
+      "text": "Conversion surgical timing: restage every 2 months; operate as soon as R0 resectable; limit preoperative chemotherapy to 2-3 months to avoid liver injury; hold bevacizumab >=28 days before and after major surgery; do not combine anti-EGFR therapy with upfront resectable liver-limited surgery (New EPOC showed worse PFS).",
+      "evidence": "2A"
     }
   },
   "nodes": [
@@ -60,7 +80,7 @@
       ],
       "required": true,
       "bullets": [
-        "Colon (cecum to sigmoid): surgery first, then risk-adapted adjuvant chemotherapy",
+        "Colon (cecum to sigmoid): MMR status first, then stage-driven surgical timing - surgery first, neoadjuvant therapy, or conversion/systemic therapy by stage and biomarkers",
         "Rectum (within ~15 cm of the anal verge): pelvic MRI drives neoadjuvant sequencing",
         "Either site with M1 disease routes to the shared metastatic line-of-therapy pathway"
       ],
@@ -109,7 +129,8 @@
         "Universal MMR / MSI testing on the tumor: IHC for MLH1, MSH2, MSH6, PMS2 (Lynch screen + immunotherapy predictor); reflex BRAF V600E / MLH1 promoter hypermethylation testing to distinguish sporadic loss from Lynch syndrome",
         "CT chest / abdomen / pelvis with contrast for staging; baseline CEA; CBC, comprehensive metabolic panel; surgical / anesthesia fitness assessment",
         "Mandatory molecular testing for metastatic disease: extended RAS (KRAS and NRAS exons 2 / 3 / 4), BRAF V600E, HER2 amplification, and NTRK / RET fusions",
-        "ctDNA-guided minimal residual disease (MRD) surveillance to refine recurrence risk and follow-up intensity"
+        "ctDNA-guided minimal residual disease (MRD) surveillance to refine recurrence risk and follow-up intensity",
+        "Assess resectability and surgical timing up front: obstruction/perforation, cT4b/bulky nodal disease, and liver/lung-limited oligometastases (multidisciplinary review, liver MRI where relevant) - these decide surgery-first vs neoadjuvant vs conversion therapy"
       ],
       "options": [
         {
@@ -120,19 +141,136 @@
       ]
     },
     {
-      "id": "n_colon_stage",
+      "id": "n_colon_mmr",
       "nodeCategory": "criteria",
       "nodeType": "question",
-      "name": "Colon stage",
-      "title": "Colon: stage and risk stratification",
+      "name": "Colon MMR status",
+      "title": "Colon: MMR / MSI status (surgical-timing gate)",
       "section": "Staging",
-      "description": "Resected pathologic stage (pTNM) directs adjuvant therapy; clinically metastatic disease routes to the systemic pathway.",
-      "path": "Colorectal / Colon / Stage",
+      "description": "Mismatch-repair status is the first branch for colon cancer surgical timing: dMMR/MSI-H tumours respond poorly to cytotoxic neoadjuvant chemotherapy and are immunotherapy-first, while pMMR/MSS tumours follow surgery-first or chemotherapy-based neoadjuvant/conversion timing.",
+      "path": "Colorectal / Colon / MMR",
       "pills": [
         "colon",
+        "MMR"
+      ],
+      "required": true,
+      "bullets": [
+        "Universal MMR/MSI testing on the tumour: IHC for MLH1, MSH2, MSH6, PMS2 (Lynch screen + immunotherapy predictor); reflex BRAF V600E / MLH1 promoter hypermethylation to distinguish sporadic loss from Lynch syndrome",
+        "Confirm universal germline Lynch syndrome testing for dMMR/MSI-H disease",
+        "Verify biopsy-confirmed dMMR/MSI-H status before any neoadjuvant immunotherapy; confirm pMMR/MSS status before neoadjuvant chemotherapy"
+      ],
+      "options": [
+        {
+          "id": "pmmr",
+          "label": "pMMR / MSS",
+          "sets": {
+            "biomarkers.MMR": "proficient"
+          },
+          "pills": [
+            "pMMR/MSS"
+          ]
+        },
+        {
+          "id": "dmmr",
+          "label": "dMMR / MSI-H",
+          "sets": {
+            "biomarkers.MMR": "deficient"
+          },
+          "pills": [
+            "dMMR/MSI-H"
+          ]
+        }
+      ],
+      "footnotes": [
+        "a"
+      ]
+    },
+    {
+      "id": "n_colon_stage_pmmr",
+      "nodeCategory": "criteria",
+      "nodeType": "question",
+      "name": "Colon stage (pMMR)",
+      "title": "Colon pMMR/MSS: stage and resectability",
+      "section": "Staging",
+      "description": "For pMMR/MSS colon cancer, resected pathologic stage directs adjuvant therapy; locally advanced cT4b/bulky disease and stage IV disease are decided by resectability and biomarkers before surgery.",
+      "path": "Colorectal / Colon / pMMR / Stage",
+      "pills": [
+        "colon",
+        "pMMR",
         "stage"
       ],
       "required": true,
+      "bullets": [
+        "Stage I (cT1-2, N0): upfront colectomy or favourable T1 polypectomy; no adjuvant chemotherapy",
+        "Stage II (T3-4, N0): upfront colectomy, then risk-stratified adjuvant decision",
+        "Stage III (any T, N1-2): upfront colectomy, then IDEA risk-adapted adjuvant chemotherapy",
+        "Locally advanced cT4b / bulky nodal: neoadjuvant chemotherapy before en bloc resection (FOxTROT), unless obstructing/perforated",
+        "Stage IV: resectable/conversion oligometastatic vs unresectable widespread - biomarker gate decides the conversion or systemic regimen"
+      ],
+      "options": [
+        {
+          "id": "s1",
+          "label": "Stage I (cT1-2, N0)",
+          "sets": {
+            "stage": "I"
+          },
+          "pills": [
+            "stage I"
+          ]
+        },
+        {
+          "id": "s2",
+          "label": "Stage II (T3-4, N0)",
+          "sets": {
+            "stage": "II"
+          },
+          "pills": [
+            "stage II"
+          ]
+        },
+        {
+          "id": "s3",
+          "label": "Stage III (any T, N1-2)",
+          "sets": {
+            "stage": "III"
+          },
+          "pills": [
+            "stage III"
+          ]
+        },
+        {
+          "id": "s_t4b",
+          "label": "Locally advanced cT4b / bulky nodal",
+          "sets": {
+            "stage": "T4b"
+          },
+          "pills": [
+            "cT4b"
+          ]
+        },
+        {
+          "id": "s_iv_oligo",
+          "label": "Stage IV - resectable / conversion oligometastatic",
+          "sets": {
+            "stage": "IV",
+            "resectable": "conversion"
+          },
+          "pills": [
+            "oligometastatic"
+          ]
+        },
+        {
+          "id": "s_iv_wide",
+          "label": "Stage IV - unresectable widespread",
+          "sets": {
+            "stage": "IV",
+            "resectable": "no"
+          },
+          "pills": [
+            "widespread"
+          ]
+        }
+      ],
       "tables": [
         {
           "title": "Colon cancer: stage groups and adjuvant intent (AJCC TNM, simplified)",
@@ -164,31 +302,53 @@
             ]
           ]
         }
+      ]
+    },
+    {
+      "id": "n_colon_stage_dmmr",
+      "nodeCategory": "criteria",
+      "nodeType": "question",
+      "name": "Colon stage (dMMR)",
+      "title": "Colon dMMR/MSI-H: stage",
+      "section": "Staging",
+      "description": "For dMMR/MSI-H colon cancer, stage decides immunotherapy-first vs surgery-first timing: early disease is surgery-first with observation, locally advanced disease is neoadjuvant immunotherapy-first, resected stage III disease gets adjuvant chemo-immunotherapy, and metastatic disease is systemic immunotherapy-first.",
+      "path": "Colorectal / Colon / dMMR / Stage",
+      "pills": [
+        "colon",
+        "dMMR",
+        "stage"
+      ],
+      "required": true,
+      "bullets": [
+        "Stage I-II (T1-4a, N0): favourable prognosis; no benefit from adjuvant 5-FU monotherapy",
+        "Locally advanced cT4b / bulky stage III: neoadjuvant checkpoint inhibition facilitates R0 resection",
+        "Resectable stage III (upfront resected): adjuvant FOLFOX/CAPOX + atezolizumab (ATOMIC)",
+        "Metastatic stage IV (oligo or widespread): first-line immunotherapy; reserve surgery for isolated residual disease"
       ],
       "options": [
         {
-          "id": "s1",
-          "label": "Stage I (T1-2 N0)",
+          "id": "s_i_ii",
+          "label": "Stage I-II (T1-4a, N0)",
           "sets": {
-            "stage": "I"
+            "stage": "I-II"
           },
           "pills": [
-            "stage I"
+            "stage I-II"
           ]
         },
         {
-          "id": "s2",
-          "label": "Stage II (T3-4 N0)",
+          "id": "s_t4b",
+          "label": "Locally advanced cT4b / bulky stage III",
           "sets": {
-            "stage": "II"
+            "stage": "T4b"
           },
           "pills": [
-            "stage II"
+            "cT4b"
           ]
         },
         {
-          "id": "s3",
-          "label": "Stage III (node-positive)",
+          "id": "s_iii",
+          "label": "Resectable stage III (upfront resected)",
           "sets": {
             "stage": "III"
           },
@@ -197,16 +357,492 @@
           ]
         },
         {
-          "id": "s4",
-          "label": "Stage IV (metastatic)",
+          "id": "s_iv",
+          "label": "Metastatic stage IV (oligo or widespread)",
           "sets": {
             "stage": "IV"
           },
           "pills": [
-            "stage IV / M1"
+            "stage IV"
           ]
         }
+      ],
+      "footnotes": [
+        "a",
+        "i",
+        "j"
       ]
+    },
+    {
+      "id": "n_colon_iv_oligo_bio",
+      "nodeCategory": "criteria",
+      "nodeType": "question",
+      "name": "Colon stage IV biomarker gate",
+      "title": "Stage IV oligometastatic pMMR: RAS/BRAF and sidedness",
+      "section": "Treatment",
+      "description": "For pMMR/MSS stage IV colon cancer, RAS/BRAF status and primary sidedness decide the conversion or first-line regimen and therefore the surgical timing.",
+      "path": "Colorectal / Colon / pMMR / Stage IV / Oligometastatic / Biomarker",
+      "pills": [
+        "colon",
+        "stage IV",
+        "biomarker"
+      ],
+      "required": true,
+      "bullets": [
+        "Confirm extended RAS (KRAS/NRAS exons 2-4), BRAF V600E, and HER2 status before initiating anti-EGFR therapy",
+        "Left-sided = splenic flexure to sigmoid; right-sided = cecum to hepatic flexure and transverse colon",
+        "Anti-EGFR agents are contraindicated in RAS-mutant tumours and lack first-line benefit in right-sided primaries"
+      ],
+      "options": [
+        {
+          "id": "wt_left",
+          "label": "RAS/BRAF wild-type (left-sided)",
+          "sets": {
+            "biomarkers.RAS": "wild-type",
+            "biomarkers.BRAF": "wild-type",
+            "sidedness": "left"
+          },
+          "pills": [
+            "RAS/BRAF-wt left"
+          ]
+        },
+        {
+          "id": "wt_right",
+          "label": "RAS/BRAF wild-type (right-sided)",
+          "sets": {
+            "biomarkers.RAS": "wild-type",
+            "biomarkers.BRAF": "wild-type",
+            "sidedness": "right"
+          },
+          "pills": [
+            "RAS/BRAF-wt right"
+          ]
+        },
+        {
+          "id": "ras_mut",
+          "label": "RAS-mutant",
+          "sets": {
+            "biomarkers.RAS": "mutant"
+          },
+          "pills": [
+            "RAS-mut"
+          ]
+        },
+        {
+          "id": "braf",
+          "label": "BRAF V600E+",
+          "sets": {
+            "biomarkers.BRAF": "V600E"
+          },
+          "pills": [
+            "BRAF-V600E"
+          ]
+        }
+      ],
+      "footnotes": [
+        "c"
+      ]
+    },
+    {
+      "id": "n_colon_iv_wide_bio",
+      "nodeCategory": "criteria",
+      "nodeType": "question",
+      "name": "Colon stage IV biomarker gate",
+      "title": "Stage IV widespread pMMR: RAS/BRAF and sidedness",
+      "section": "Treatment",
+      "description": "For pMMR/MSS stage IV colon cancer, RAS/BRAF status and primary sidedness decide the conversion or first-line regimen and therefore the surgical timing.",
+      "path": "Colorectal / Colon / pMMR / Stage IV / Widespread / Biomarker",
+      "pills": [
+        "colon",
+        "stage IV",
+        "biomarker"
+      ],
+      "required": true,
+      "bullets": [
+        "Confirm extended RAS (KRAS/NRAS exons 2-4), BRAF V600E, and HER2 status before initiating anti-EGFR therapy",
+        "Left-sided = splenic flexure to sigmoid; right-sided = cecum to hepatic flexure and transverse colon",
+        "Anti-EGFR agents are contraindicated in RAS-mutant tumours and lack first-line benefit in right-sided primaries"
+      ],
+      "options": [
+        {
+          "id": "wt_left",
+          "label": "RAS/BRAF wild-type (left-sided)",
+          "sets": {
+            "biomarkers.RAS": "wild-type",
+            "biomarkers.BRAF": "wild-type",
+            "sidedness": "left"
+          },
+          "pills": [
+            "RAS/BRAF-wt left"
+          ]
+        },
+        {
+          "id": "wt_right",
+          "label": "RAS/BRAF wild-type (right-sided)",
+          "sets": {
+            "biomarkers.RAS": "wild-type",
+            "biomarkers.BRAF": "wild-type",
+            "sidedness": "right"
+          },
+          "pills": [
+            "RAS/BRAF-wt right"
+          ]
+        },
+        {
+          "id": "ras_mut",
+          "label": "RAS-mutant",
+          "sets": {
+            "biomarkers.RAS": "mutant"
+          },
+          "pills": [
+            "RAS-mut"
+          ]
+        },
+        {
+          "id": "braf",
+          "label": "BRAF V600E+",
+          "sets": {
+            "biomarkers.BRAF": "V600E"
+          },
+          "pills": [
+            "BRAF-V600E"
+          ]
+        }
+      ],
+      "footnotes": [
+        "c"
+      ]
+    },
+    {
+      "id": "n_tx_colon_t4b_neoadj",
+      "nodeCategory": "treatment",
+      "nodeType": "end",
+      "name": "Colon cT4b neoadjuvant",
+      "title": "Locally advanced cT4b / bulky nodal pMMR: neoadjuvant FOLFOX/CAPOX, then en bloc colectomy",
+      "section": "Treatment",
+      "description": "Neoadjuvant chemotherapy before multivisceral en bloc colectomy for locally advanced pMMR colon cancer, then completion of adjuvant chemotherapy to 6 months total perioperative therapy.",
+      "path": "Colorectal / Colon / pMMR / cT4b / Neoadjuvant",
+      "pills": [
+        "cT4b",
+        "neoadjuvant",
+        "treatment"
+      ],
+      "showsRecommendation": true,
+      "evidenceCategory": [
+        "2A"
+      ],
+      "bullets": [
+        "Neoadjuvant FOLFOX or CAPOX for 6 weeks (3 cycles FOLFOX / 2 cycles CAPOX) followed by multivisceral en bloc colectomy (FOxTROT)",
+        "Complete adjuvant chemotherapy after surgery to 6 months total perioperative chemotherapy",
+        "Upfront en bloc surgery remains standard if obstructing or perforated",
+        "Always confirm pMMR/MSS status before giving neoadjuvant chemotherapy - dMMR tumours respond poorly to cytotoxic neoadjuvant chemotherapy and should receive immunotherapy instead",
+        "Surgery after 6 weeks of neoadjuvant chemotherapy"
+      ],
+      "footnotes": [
+        "k"
+      ],
+      "protocolRefs": [
+        "modified-folfox-6",
+        "folfox-4"
+      ],
+      "linkTo": "n_surveillance"
+    },
+    {
+      "id": "n_tx_colon_iv_oligo_egfr",
+      "nodeCategory": "treatment",
+      "nodeType": "end",
+      "name": "Oligometastatic WT left conversion",
+      "title": "Oligometastatic stage IV, RAS/BRAF wild-type left-sided: conversion doublet + anti-EGFR, then R0 resection",
+      "section": "Treatment",
+      "description": "Borderline-resectable liver/lung oligometastases in left-sided RAS/BRAF wild-type colon cancer: conversion chemotherapy plus anti-EGFR to maximise shrinkage, then R0 resection.",
+      "path": "Colorectal / Colon / pMMR / Stage IV / Oligometastatic / WT-left",
+      "pills": [
+        "oligometastatic",
+        "conversion",
+        "treatment"
+      ],
+      "showsRecommendation": true,
+      "evidenceCategory": [
+        "2A"
+      ],
+      "bullets": [
+        "Doublet chemotherapy (FOLFOX or FOLFIRI) plus anti-EGFR (panitumumab or cetuximab; PARADIGM) to maximise tumour shrinkage, then R0 resection",
+        "If clearly resectable upfront, proceed to surgery +/- perioperative FOLFOX/CAPOX",
+        "Restage every 2 months; operate as soon as R0 resectable (limit pre-op chemotherapy to 2-3 months)",
+        "Do not combine anti-EGFR therapy with upfront resectable liver-limited surgery (New EPOC showed worse PFS); limit oxaliplatin/irinotecan pre-op cycles to avoid liver injury",
+        "Complete 6 months total perioperative chemotherapy"
+      ],
+      "footnotes": [
+        "c",
+        "m"
+      ],
+      "protocolRefs": [
+        "modified-folfox-6",
+        "folfiri"
+      ],
+      "linkTo": "n_surveillance"
+    },
+    {
+      "id": "n_tx_colon_iv_oligo_bev",
+      "nodeCategory": "treatment",
+      "nodeType": "end",
+      "name": "Oligometastatic WT-right / RAS-mut conversion",
+      "title": "Oligometastatic stage IV, RAS/BRAF wild-type right-sided or RAS-mutant: conversion chemo + bevacizumab, then R0 resection",
+      "section": "Treatment",
+      "description": "Borderline-resectable oligometastatic right-sided or RAS-mutant colon cancer: conversion chemotherapy plus bevacizumab to achieve R0 resection.",
+      "path": "Colorectal / Colon / pMMR / Stage IV / Oligometastatic / WT-right-RAS-mut",
+      "pills": [
+        "oligometastatic",
+        "conversion",
+        "treatment"
+      ],
+      "showsRecommendation": true,
+      "evidenceCategory": [
+        "2A"
+      ],
+      "bullets": [
+        "FOLFOX/FOLFIRI or FOLFOXIRI (in fit ECOG 0-1 patients; TRIBE/TRIBE-2) plus bevacizumab to achieve conversion to R0 resection",
+        "Upfront resection +/- perioperative FOLFOX/CAPOX is preferred if clearly resectable",
+        "Restage every 2 months; hold bevacizumab >=28 days before and after major surgery",
+        "Anti-EGFR agents are contraindicated in RAS-mutant tumours and lack first-line benefit in right-sided primary tumours",
+        "Complete 6 months total perioperative chemotherapy"
+      ],
+      "footnotes": [
+        "m"
+      ],
+      "protocolRefs": [
+        "modified-folfox-6",
+        "folfiri"
+      ],
+      "linkTo": "n_surveillance"
+    },
+    {
+      "id": "n_tx_colon_iv_oligo_braf",
+      "nodeCategory": "treatment",
+      "nodeType": "end",
+      "name": "Oligometastatic BRAF conversion",
+      "title": "Oligometastatic stage IV, BRAF V600E+: encorafenib + cetuximab + chemotherapy, then MDT reassessment",
+      "section": "Treatment",
+      "description": "BRAF V600E-mutant oligometastatic disease carries high early-relapse risk after upfront metastasectomy: systemic induction first, then selective consolidation surgery only on durable response.",
+      "path": "Colorectal / Colon / pMMR / Stage IV / Oligometastatic / BRAF",
+      "pills": [
+        "oligometastatic",
+        "BRAF-V600E",
+        "treatment"
+      ],
+      "showsRecommendation": true,
+      "evidenceCategory": [
+        "1"
+      ],
+      "bullets": [
+        "First-line encorafenib + cetuximab + mFOLFOX6 or FOLFIRI (BREAKWATER; ORR 64-66%, mOS 30.3 mo; FDA traditional approval Feb 2026)",
+        "Evaluate for selective consolidation surgery only upon durable systemic response; multidisciplinary reassessment after 2-4 months",
+        "Avoid upfront metastasectomy without systemic induction in BRAF V600E+ disease; verify MSS/pMMR status first",
+        "Monitor for QTc prolongation, dermatologic/GI toxicities, and cutaneous malignancies; verify DPYD status before 5-FU initiation"
+      ],
+      "footnotes": [
+        "l"
+      ],
+      "protocolRefs": [
+        "modified-folfox-6",
+        "folfiri"
+      ],
+      "linkTo": "n_surveillance"
+    },
+    {
+      "id": "n_tx_colon_iv_wide_egfr",
+      "nodeCategory": "treatment",
+      "nodeType": "end",
+      "name": "Widespread WT left 1L",
+      "title": "Widespread stage IV, RAS/BRAF wild-type left-sided: first-line doublet + anti-EGFR (no curative surgery)",
+      "section": "Treatment",
+      "description": "First-line fluoropyrimidine doublet plus anti-EGFR is standard for left-sided RAS/BRAF wild-type pMMR metastatic colorectal cancer; no curative surgical role.",
+      "path": "Colorectal / Colon / pMMR / Stage IV / Widespread / WT-left",
+      "pills": [
+        "widespread",
+        "1st line",
+        "treatment"
+      ],
+      "showsRecommendation": true,
+      "evidenceCategory": [
+        "1"
+      ],
+      "bullets": [
+        "First-line FOLFOX or FOLFIRI combined with panitumumab or cetuximab (PARADIGM demonstrated superior OS vs bevacizumab)",
+        "No curative surgery; reserve surgery for symptomatic obstruction/bleeding",
+        "No upfront resection of an asymptomatic primary tumour",
+        "Maintenance 5-FU +/- anti-EGFR after induction",
+        "Confirm extended RAS (KRAS/NRAS exons 2-4), BRAF V600E, and HER2 status prior to initiating anti-EGFR therapy"
+      ],
+      "footnotes": [
+        "c"
+      ],
+      "protocolRefs": [
+        "modified-folfox-6",
+        "folfiri"
+      ],
+      "linkTo": "n_met_prog1"
+    },
+    {
+      "id": "n_tx_colon_iv_wide_bev",
+      "nodeCategory": "treatment",
+      "nodeType": "end",
+      "name": "Widespread WT-right / RAS-mut 1L",
+      "title": "Widespread stage IV, RAS/BRAF wild-type right-sided or RAS-mutant: first-line doublet / FOLFOXIRI + bevacizumab (no curative surgery)",
+      "section": "Treatment",
+      "description": "First-line chemotherapy plus bevacizumab for right-sided or RAS-mutant pMMR metastatic colorectal cancer; no curative surgical role.",
+      "path": "Colorectal / Colon / pMMR / Stage IV / Widespread / WT-right-RAS-mut",
+      "pills": [
+        "widespread",
+        "1st line",
+        "treatment"
+      ],
+      "showsRecommendation": true,
+      "evidenceCategory": [
+        "1"
+      ],
+      "bullets": [
+        "First-line FOLFOX, FOLFIRI, CAPOX, or intensified FOLFOXIRI (fit patients <=75 yr, ECOG 0; TRIBE/TRIBE-2) combined with bevacizumab",
+        "Transition to fluoropyrimidine + bevacizumab maintenance after induction to reduce toxicity",
+        "No curative surgical role; hold bevacizumab >=28 days before any palliative procedure",
+        "Do not use anti-EGFR monoclonal antibodies in RAS-mutant or right-sided first-line disease; test for KRAS G12C and HER2 for later-line targeted options"
+      ],
+      "footnotes": [
+        "m"
+      ],
+      "protocolRefs": [
+        "modified-folfox-6",
+        "folfiri"
+      ],
+      "linkTo": "n_met_prog1"
+    },
+    {
+      "id": "n_tx_colon_iv_wide_braf",
+      "nodeCategory": "treatment",
+      "nodeType": "end",
+      "name": "Widespread BRAF 1L",
+      "title": "Widespread stage IV, BRAF V600E+: first-line encorafenib + cetuximab + chemotherapy",
+      "section": "Treatment",
+      "description": "First-line encorafenib + cetuximab combined with chemotherapy is standard of care for BRAF V600E-mutant pMMR metastatic colorectal cancer.",
+      "path": "Colorectal / Colon / pMMR / Stage IV / Widespread / BRAF",
+      "pills": [
+        "widespread",
+        "BRAF-V600E",
+        "1st line",
+        "treatment"
+      ],
+      "showsRecommendation": true,
+      "evidenceCategory": [
+        "1"
+      ],
+      "bullets": [
+        "First-line encorafenib + cetuximab + mFOLFOX6 (mOS 30.3 vs 15.1 mo, HR 0.49; FDA traditional approval Feb 24, 2026) or FOLFIRI (BREAKWATER Cohort 3, ORR 64.4% vs 39.2%)",
+        "No curative surgery; palliative intervention only for acute obstruction/perforation",
+        "Monitor for QTc prolongation, dermatologic/GI toxicities, and cutaneous malignancies; verify DPYD status before 5-FU initiation"
+      ],
+      "footnotes": [
+        "l"
+      ],
+      "protocolRefs": [
+        "modified-folfox-6",
+        "folfiri"
+      ],
+      "linkTo": "n_met_prog1"
+    },
+    {
+      "id": "n_tx_colon_dmmr_i_ii",
+      "nodeCategory": "treatment",
+      "nodeType": "end",
+      "name": "dMMR stage I-II",
+      "title": "Stage I-II dMMR/MSI-H colon: upfront colectomy, surveillance (no routine adjuvant chemotherapy)",
+      "section": "Treatment",
+      "description": "Upfront oncologic colectomy for stage I-II dMMR/MSI-H colon cancer, then surveillance; adjuvant 5-FU monotherapy has no benefit.",
+      "path": "Colorectal / Colon / dMMR / Stage I-II",
+      "pills": [
+        "dMMR/MSI-H",
+        "stage I-II",
+        "treatment"
+      ],
+      "showsRecommendation": true,
+      "evidenceCategory": [
+        "2A"
+      ],
+      "bullets": [
+        "Upfront oncologic colectomy with >=12 lymph nodes sampled (or endoscopic polypectomy for favourable pedunculated T1 polyps)",
+        "Stage I-II dMMR/MSI-H tumours carry favourable prognosis and do not benefit from adjuvant 5-FU monotherapy",
+        "Surveillance (CEA + colonoscopy); no routine adjuvant chemotherapy",
+        "Do not administer single-agent fluoropyrimidine adjuvant therapy for stage II dMMR/MSI-H colon cancer; confirm universal germline Lynch syndrome testing"
+      ],
+      "footnotes": [
+        "a"
+      ],
+      "linkTo": "n_surveillance"
+    },
+    {
+      "id": "n_tx_colon_dmmr_t4b_io",
+      "nodeCategory": "treatment",
+      "nodeType": "end",
+      "name": "dMMR cT4b neoadjuvant IO",
+      "title": "Locally advanced cT4b / bulky dMMR/MSI-H colon: neoadjuvant checkpoint inhibition, then colectomy",
+      "section": "Treatment",
+      "description": "Short-course neoadjuvant immunotherapy for dMMR/MSI-H locally advanced colon cancer, then colectomy; upfront surgery with adjuvant chemo-immunotherapy is the alternative.",
+      "path": "Colorectal / Colon / dMMR / cT4b / Neoadjuvant IO",
+      "pills": [
+        "dMMR/MSI-H",
+        "cT4b",
+        "neoadjuvant",
+        "treatment"
+      ],
+      "showsRecommendation": true,
+      "evidenceCategory": [
+        "2A"
+      ],
+      "bullets": [
+        "Short-course neoadjuvant immunotherapy (nivolumab + ipilimumab per NICHE-2, or pembrolizumab/dostarlimab) yields high pathologic complete response rates and facilitates R0 resection of bulky/cT4b tumours",
+        "Surgery ~4-6 weeks after neoadjuvant immunotherapy (or upfront en bloc resection if obstructing)",
+        "Alternatively, upfront en bloc resection followed by adjuvant FOLFOX/CAPOX + atezolizumab (ATOMIC / NCCN 2026)",
+        "Verify biopsy-confirmed dMMR/MSI-H status prior to neoadjuvant immunotherapy; emergency obstructing lesions require upfront diversion or resection",
+        "Surveillance or adjuvant FOLFOX + atezolizumab after surgery"
+      ],
+      "footnotes": [
+        "i",
+        "j"
+      ],
+      "linkTo": "n_surveillance"
+    },
+    {
+      "id": "n_tx_colon_dmmr_iii_atomic",
+      "nodeCategory": "treatment",
+      "nodeType": "end",
+      "name": "dMMR stage III ATOMIC",
+      "title": "Resectable stage III dMMR/MSI-H colon: upfront colectomy, then adjuvant FOLFOX/CAPOX + atezolizumab (ATOMIC)",
+      "section": "Treatment",
+      "description": "Oncologic colectomy followed by adjuvant fluoropyrimidine + oxaliplatin combined with atezolizumab for dMMR/MSI-H stage III colon cancer.",
+      "path": "Colorectal / Colon / dMMR / Stage III / ATOMIC",
+      "pills": [
+        "dMMR/MSI-H",
+        "stage III",
+        "adjuvant",
+        "treatment"
+      ],
+      "showsRecommendation": true,
+      "evidenceCategory": [
+        "2A"
+      ],
+      "bullets": [
+        "Adjuvant FOLFOX/CAPOX for 6 months + atezolizumab for 12 months (ATOMIC; DFS HR 0.50, P=0.0001; FDA approved Oct 8, 2026; NCCN Category 2A preferred for both low- and high-risk stage III and stage II T4bN0 dMMR colon cancer)",
+        "Start adjuvant chemo-immunotherapy within 6-8 weeks of surgery",
+        "Consider pretreatment DPYD testing prior to fluoropyrimidine initiation; fluoropyrimidine monotherapy is downgraded to Category 2B in dMMR stage III",
+        "Atezolizumab is guidance only (no dose protocol here); FOLFOX/CAPOX backbone referenced below"
+      ],
+      "footnotes": [
+        "i"
+      ],
+      "protocolRefs": [
+        "modified-folfox-6",
+        "folfox-4"
+      ],
+      "linkTo": "n_surveillance"
     },
     {
       "id": "n_tx_colon_s1",
@@ -338,7 +974,8 @@
         "CAPOX for 3 months (oxaliplatin + capecitabine, described as guidance) or capecitabine monotherapy for high-risk pMMR stage II disease",
         "Favor oxaliplatin-containing therapy (FOLFOX backbone referenced below; CAPOX as guidance) for T4 or multiple high-risk features",
         "Weigh oxaliplatin neurotoxicity against the small absolute benefit; stop oxaliplatin early for persistent neuropathy and continue the fluoropyrimidine",
-        "Regimens referenced below; the dose engine computes patient doses"
+        "Regimens referenced below; the dose engine computes patient doses",
+        "Confirm MMR/MSI status and evaluate pretreatment DPYD testing before starting fluoropyrimidines; consider low-dose aspirin if PI3K pathway-altered (NCCN Colon v3.2026)"
       ],
       "protocolRefs": [
         "modified-folfox-6",
@@ -421,13 +1058,15 @@
         "1"
       ],
       "footnotes": [
-        "b"
+        "b",
+        "i"
       ],
       "bullets": [
         "CAPOX for 3 months (capecitabine + oxaliplatin, described as guidance; preferred for T1-3 N1 per IDEA)",
         "Alternatively mFOLFOX6 for 3-6 months; stop oxaliplatin early for grade 2+ persistent neuropathy and continue the fluoropyrimidine",
         "Then proceed to surveillance",
-        "FOLFOX / fluoropyrimidine backbone referenced below"
+        "FOLFOX / fluoropyrimidine backbone referenced below",
+        "This IDEA arm is for pMMR/MSS disease; dMMR/MSI-H stage III follows the adjuvant FOLFOX/CAPOX + atezolizumab (ATOMIC) node instead"
       ],
       "protocolRefs": [
         "modified-folfox-6",
@@ -455,13 +1094,15 @@
         "1"
       ],
       "footnotes": [
-        "b"
+        "b",
+        "i"
       ],
       "bullets": [
         "CAPOX for 6 months (as guidance) or mFOLFOX6 for 6 months for T4 and/or N2 disease per IDEA",
         "Monitor cumulative oxaliplatin neuropathy; hold oxaliplatin and continue fluoropyrimidine if grade 2+ persists",
         "Then proceed to surveillance",
-        "FOLFOX backbone referenced below"
+        "FOLFOX backbone referenced below",
+        "This IDEA arm is for pMMR/MSS disease; dMMR/MSI-H stage III follows the adjuvant FOLFOX/CAPOX + atezolizumab (ATOMIC) node instead"
       ],
       "protocolRefs": [
         "modified-folfox-6",
@@ -491,12 +1132,16 @@
         "Infusional 5-FU / leucovorin or capecitabine for ~6 months",
         "No oxaliplatin (contraindicated by neuropathy or frailty)",
         "Then proceed to surveillance",
-        "Fluoropyrimidine backbone referenced below"
+        "Fluoropyrimidine backbone referenced below",
+        "This IDEA arm is for pMMR/MSS disease; dMMR/MSI-H stage III follows the adjuvant FOLFOX/CAPOX + atezolizumab (ATOMIC) node instead"
       ],
       "protocolRefs": [
         "simplified-lv5fu2"
       ],
-      "linkTo": "n_surveillance"
+      "linkTo": "n_surveillance",
+      "footnotes": [
+        "i"
+      ]
     },
     {
       "id": "n_rectal_wk",
@@ -1084,13 +1729,17 @@
         "R0 metastasectomy of liver / lung disease; two-stage or staged resection as needed",
         "Convert borderline-resectable disease with intensive first-line therapy (see biomarker leaves), then re-evaluate for resection",
         "After curative metastasectomy, resume standard surveillance; on later relapse re-enter this pathway",
-        "Chemotherapy backbone referenced below"
+        "Chemotherapy backbone referenced below",
+        "Surgical timing (NCCN Colon v3.2026): restage every 2 months; operate as soon as R0 resectable; limit preoperative chemotherapy to 2-3 months; hold bevacizumab >=28 days before and after major surgery"
       ],
       "protocolRefs": [
         "modified-folfox-6",
         "folfox-4"
       ],
-      "linkLabel": "After curative metastasectomy, resume standard surveillance"
+      "linkLabel": "After curative metastasectomy, resume standard surveillance",
+      "footnotes": [
+        "m"
+      ]
     },
     {
       "id": "n_met_mmr",
@@ -1203,8 +1852,8 @@
             ],
             [
               "BRAF-V600E",
-              "Encorafenib + cetuximab (BEACON; Category 1 preferred 2nd line)",
-              "mFOLFOX6 / FOLFIRI (+/- bevacizumab) 1st line"
+              "Encorafenib + cetuximab + chemotherapy first line (BREAKWATER; Category 1 preferred)",
+              "mFOLFOX6 / FOLFIRI + encorafenib + cetuximab 1st line"
             ],
             [
               "HER2-amplified (RAS-wt)",
@@ -1263,9 +1912,9 @@
       "nodeCategory": "treatment",
       "nodeType": "end",
       "name": "Metastatic BRAF 1L",
-      "title": "Metastatic BRAF-V600E: first line",
+      "title": "Metastatic BRAF-V600E: first-line encorafenib + cetuximab + chemotherapy",
       "section": "Treatment",
-      "description": "BRAF-V600E confers a poor prognosis; first-line therapy is an intensive chemotherapy backbone (mFOLFOX6 or FOLFIRI or FOLFOXIRI +/- bevacizumab), with encorafenib + cetuximab (BEACON, Category 1 preferred) held for second line.",
+      "description": "BRAF-V600E confers a poor prognosis; first-line therapy is now encorafenib + cetuximab combined with mFOLFOX6 or FOLFIRI (BREAKWATER, FDA traditional approval Feb 24, 2026), with encorafenib + cetuximab (BEACON) as the second-line option after chemotherapy-only induction.",
       "path": "Colorectal / Metastatic / BRAF / 1L",
       "pills": [
         "BRAF-V600E",
@@ -1277,16 +1926,19 @@
         "1"
       ],
       "bullets": [
-        "First line: mFOLFOX6 or FOLFIRI or FOLFOXIRI (fit patients, as guidance) +/- bevacizumab",
-        "Anti-EGFR monotherapy is ineffective in BRAF-V600E disease",
-        "Plan early second-line encorafenib + cetuximab (BEACON, Category 1 preferred) given aggressive biology",
-        "Chemotherapy backbone referenced below"
+        "First line: encorafenib + cetuximab + mFOLFOX6 (mOS 30.3 vs 15.1 mo, HR 0.49) or + FOLFIRI (ORR 64.4% vs 39.2%) - BREAKWATER, standard of care for BRAF V600E-mutant pMMR disease",
+        "Avoid upfront metastasectomy without systemic induction in BRAF V600E+ disease (aggressive biology, high early-relapse risk); verify MSS/pMMR status first",
+        "Monitor for QTc prolongation, dermatologic/GI toxicities, and cutaneous malignancies; verify DPYD status before 5-FU initiation",
+        "Chemotherapy backbone referenced below; encorafenib/cetuximab are guidance only (no dose protocol here)"
       ],
       "protocolRefs": [
         "folfiri",
         "modified-folfox-6"
       ],
-      "linkTo": "n_met_prog1"
+      "linkTo": "n_met_prog1",
+      "footnotes": [
+        "l"
+      ]
     },
     {
       "id": "n_tx_met_her2_1l",
@@ -1337,13 +1989,15 @@
         "1"
       ],
       "footnotes": [
-        "c"
+        "c",
+        "m"
       ],
       "bullets": [
         "mFOLFOX6 / CAPOX or FOLFIRI or FOLFOXIRI (fit, high-burden disease, as guidance) + bevacizumab first line",
         "NO anti-EGFR antibody (ineffective / harmful in RAS-mutant disease)",
         "Bevacizumab is added as guidance (no dose protocol here)",
-        "Chemotherapy backbone referenced below"
+        "Chemotherapy backbone referenced below",
+        "TRIBE / TRIBE-2: FOLFOXIRI + bevacizumab is the intensified option in fit ECOG 0-1 patients; for oligometastatic disease, conversion therapy with restaging every 2 months and a >=28-day bevacizumab surgical washout applies (see colon stage IV conversion nodes)"
       ],
       "protocolRefs": [
         "modified-folfox-6",
@@ -1411,13 +2065,15 @@
         "1"
       ],
       "footnotes": [
-        "c"
+        "c",
+        "m"
       ],
       "bullets": [
         "mFOLFOX6 or FOLFIRI + cetuximab or panitumumab first line (Category 1 preferred)",
         "Anti-EGFR is guidance only (no dose protocol here); confirm extended RAS / BRAF wild-type before starting",
         "Bevacizumab + doublet is an acceptable alternative",
-        "Chemotherapy backbone referenced below"
+        "Chemotherapy backbone referenced below",
+        "PARADIGM demonstrated superior OS for anti-EGFR over bevacizumab in left-sided RAS/BRAF wild-type disease; for oligometastatic disease, conversion doublet + anti-EGFR with restaging every 2 months is the surgical-timing route (see colon stage IV conversion nodes)"
       ],
       "protocolRefs": [
         "modified-folfox-6",
@@ -1445,13 +2101,15 @@
         "1"
       ],
       "footnotes": [
-        "c"
+        "c",
+        "m"
       ],
       "bullets": [
         "mFOLFOX6 / CAPOX or FOLFIRI or FOLFOXIRI (fit, high-burden disease, as guidance) + bevacizumab first line",
         "Anti-EGFR is less effective for right-sided tumors and is not preferred here",
         "Bevacizumab is guidance only (no dose protocol here)",
-        "Chemotherapy backbone referenced below"
+        "Chemotherapy backbone referenced below",
+        "TRIBE / TRIBE-2: FOLFOXIRI + bevacizumab is the intensified option in fit ECOG 0-1 patients; for oligometastatic disease, conversion therapy with restaging every 2 months and a >=28-day bevacizumab surgical washout applies (see colon stage IV conversion nodes)"
       ],
       "protocolRefs": [
         "modified-folfox-6",
@@ -1569,13 +2227,17 @@
         "Do not over-treat before surgery (avoid excess hepatotoxicity / vanishing lesions); operate at best response",
         "Consider perioperative continuation of the effective backbone after resection",
         "After curative resection, resume standard surveillance; on later relapse re-enter the metastatic pathway",
-        "Chemotherapy backbone referenced below"
+        "Chemotherapy backbone referenced below",
+        "Surgical timing (NCCN Colon v3.2026): restage every 2 months; operate as soon as R0 resectable; limit preoperative chemotherapy to 2-3 months; hold bevacizumab >=28 days before and after major surgery"
       ],
       "protocolRefs": [
         "modified-folfox-6",
         "folfox-4"
       ],
-      "linkLabel": "After curative conversion resection, resume standard surveillance"
+      "linkLabel": "After curative conversion resection, resume standard surveillance",
+      "footnotes": [
+        "m"
+      ]
     },
     {
       "id": "n_tx_met_maint",
@@ -1915,56 +2577,260 @@
       "linkCategory": "conditional"
     },
     {
+      "id": "l_colon_wk",
+      "from": "n_colon_wk",
+      "to": "n_colon_mmr",
+      "linkCategory": "conditional",
+      "fromOptions": [
+        "continue"
+      ]
+    },
+    {
+      "id": "l_mmr_pmmr",
+      "from": "n_colon_mmr",
+      "to": "n_colon_stage_pmmr",
+      "linkCategory": "conditional",
+      "fromOptions": [
+        "pmmr"
+      ]
+    },
+    {
+      "id": "l_mmr_dmmr",
+      "from": "n_colon_mmr",
+      "to": "n_colon_stage_dmmr",
+      "linkCategory": "conditional",
+      "fromOptions": [
+        "dmmr"
+      ]
+    },
+    {
+      "id": "l_pmmr_s1",
+      "from": "n_colon_stage_pmmr",
+      "to": "n_tx_colon_s1",
+      "linkCategory": "conditional",
+      "fromOptions": [
+        "s1"
+      ]
+    },
+    {
+      "id": "l_pmmr_s2",
+      "from": "n_colon_stage_pmmr",
+      "to": "n_colon_ii_risk",
+      "linkCategory": "conditional",
+      "fromOptions": [
+        "s2"
+      ]
+    },
+    {
+      "id": "l_pmmr_s3",
+      "from": "n_colon_stage_pmmr",
+      "to": "n_colon_iii_idea",
+      "linkCategory": "conditional",
+      "fromOptions": [
+        "s3"
+      ]
+    },
+    {
+      "id": "l_pmmr_t4b",
+      "from": "n_colon_stage_pmmr",
+      "to": "n_tx_colon_t4b_neoadj",
+      "linkCategory": "conditional",
+      "fromOptions": [
+        "s_t4b"
+      ]
+    },
+    {
+      "id": "l_pmmr_iv_oligo",
+      "from": "n_colon_stage_pmmr",
+      "to": "n_colon_iv_oligo_bio",
+      "linkCategory": "conditional",
+      "fromOptions": [
+        "s_iv_oligo"
+      ]
+    },
+    {
+      "id": "l_pmmr_iv_wide",
+      "from": "n_colon_stage_pmmr",
+      "to": "n_colon_iv_wide_bio",
+      "linkCategory": "conditional",
+      "fromOptions": [
+        "s_iv_wide"
+      ]
+    },
+    {
+      "id": "l_dmmr_i_ii",
+      "from": "n_colon_stage_dmmr",
+      "to": "n_tx_colon_dmmr_i_ii",
+      "linkCategory": "conditional",
+      "fromOptions": [
+        "s_i_ii"
+      ]
+    },
+    {
+      "id": "l_dmmr_t4b",
+      "from": "n_colon_stage_dmmr",
+      "to": "n_tx_colon_dmmr_t4b_io",
+      "linkCategory": "conditional",
+      "fromOptions": [
+        "s_t4b"
+      ]
+    },
+    {
+      "id": "l_dmmr_iii",
+      "from": "n_colon_stage_dmmr",
+      "to": "n_tx_colon_dmmr_iii_atomic",
+      "linkCategory": "conditional",
+      "fromOptions": [
+        "s_iii"
+      ]
+    },
+    {
+      "id": "l_dmmr_iv",
+      "from": "n_colon_stage_dmmr",
+      "to": "n_tx_met_msi_1l",
+      "linkCategory": "conditional",
+      "fromOptions": [
+        "s_iv"
+      ]
+    },
+    {
+      "id": "l_oligo_wt_left",
+      "from": "n_colon_iv_oligo_bio",
+      "to": "n_tx_colon_iv_oligo_egfr",
+      "linkCategory": "conditional",
+      "fromOptions": [
+        "wt_left"
+      ]
+    },
+    {
+      "id": "l_oligo_wt_right",
+      "from": "n_colon_iv_oligo_bio",
+      "to": "n_tx_colon_iv_oligo_bev",
+      "linkCategory": "conditional",
+      "fromOptions": [
+        "wt_right"
+      ]
+    },
+    {
+      "id": "l_oligo_ras_mut",
+      "from": "n_colon_iv_oligo_bio",
+      "to": "n_tx_colon_iv_oligo_bev",
+      "linkCategory": "conditional",
+      "fromOptions": [
+        "ras_mut"
+      ]
+    },
+    {
+      "id": "l_oligo_braf",
+      "from": "n_colon_iv_oligo_bio",
+      "to": "n_tx_colon_iv_oligo_braf",
+      "linkCategory": "conditional",
+      "fromOptions": [
+        "braf"
+      ]
+    },
+    {
+      "id": "l_wide_wt_left",
+      "from": "n_colon_iv_wide_bio",
+      "to": "n_tx_colon_iv_wide_egfr",
+      "linkCategory": "conditional",
+      "fromOptions": [
+        "wt_left"
+      ]
+    },
+    {
+      "id": "l_wide_wt_right",
+      "from": "n_colon_iv_wide_bio",
+      "to": "n_tx_colon_iv_wide_bev",
+      "linkCategory": "conditional",
+      "fromOptions": [
+        "wt_right"
+      ]
+    },
+    {
+      "id": "l_wide_ras_mut",
+      "from": "n_colon_iv_wide_bio",
+      "to": "n_tx_colon_iv_wide_bev",
+      "linkCategory": "conditional",
+      "fromOptions": [
+        "ras_mut"
+      ]
+    },
+    {
+      "id": "l_wide_braf",
+      "from": "n_colon_iv_wide_bio",
+      "to": "n_tx_colon_iv_wide_braf",
+      "linkCategory": "conditional",
+      "fromOptions": [
+        "braf"
+      ]
+    },
+    {
+      "id": "l_t4b_surv",
+      "from": "n_tx_colon_t4b_neoadj",
+      "to": "n_surveillance",
+      "linkCategory": "conditional"
+    },
+    {
+      "id": "l_oligo_egfr_surv",
+      "from": "n_tx_colon_iv_oligo_egfr",
+      "to": "n_surveillance",
+      "linkCategory": "conditional"
+    },
+    {
+      "id": "l_oligo_bev_surv",
+      "from": "n_tx_colon_iv_oligo_bev",
+      "to": "n_surveillance",
+      "linkCategory": "conditional"
+    },
+    {
+      "id": "l_oligo_braf_surv",
+      "from": "n_tx_colon_iv_oligo_braf",
+      "to": "n_surveillance",
+      "linkCategory": "conditional"
+    },
+    {
+      "id": "l_dmmr_i_ii_surv",
+      "from": "n_tx_colon_dmmr_i_ii",
+      "to": "n_surveillance",
+      "linkCategory": "conditional"
+    },
+    {
+      "id": "l_dmmr_t4b_surv",
+      "from": "n_tx_colon_dmmr_t4b_io",
+      "to": "n_surveillance",
+      "linkCategory": "conditional"
+    },
+    {
+      "id": "l_dmmr_iii_surv",
+      "from": "n_tx_colon_dmmr_iii_atomic",
+      "to": "n_surveillance",
+      "linkCategory": "conditional"
+    },
+    {
+      "id": "l_wide_egfr_prog1",
+      "from": "n_tx_colon_iv_wide_egfr",
+      "to": "n_met_prog1",
+      "linkCategory": "conditional"
+    },
+    {
+      "id": "l_wide_bev_prog1",
+      "from": "n_tx_colon_iv_wide_bev",
+      "to": "n_met_prog1",
+      "linkCategory": "conditional"
+    },
+    {
+      "id": "l_wide_braf_prog1",
+      "from": "n_tx_colon_iv_wide_braf",
+      "to": "n_met_prog1",
+      "linkCategory": "conditional"
+    },
+    {
       "id": "l_entry_rectal",
       "from": "n_crc_entry",
       "to": "n_rectal_wk",
       "fromOptions": [
         "rectal"
-      ],
-      "linkCategory": "conditional"
-    },
-    {
-      "id": "l_colon_wk",
-      "from": "n_colon_wk",
-      "to": "n_colon_stage",
-      "fromOptions": [
-        "continue"
-      ],
-      "linkCategory": "conditional"
-    },
-    {
-      "id": "l_colon_s1",
-      "from": "n_colon_stage",
-      "to": "n_tx_colon_s1",
-      "fromOptions": [
-        "s1"
-      ],
-      "linkCategory": "conditional"
-    },
-    {
-      "id": "l_colon_s2",
-      "from": "n_colon_stage",
-      "to": "n_colon_ii_risk",
-      "fromOptions": [
-        "s2"
-      ],
-      "linkCategory": "conditional"
-    },
-    {
-      "id": "l_colon_s3",
-      "from": "n_colon_stage",
-      "to": "n_colon_iii_idea",
-      "fromOptions": [
-        "s3"
-      ],
-      "linkCategory": "conditional"
-    },
-    {
-      "id": "l_colon_s4",
-      "from": "n_colon_stage",
-      "to": "n_met_wk",
-      "fromOptions": [
-        "s4"
       ],
       "linkCategory": "conditional"
     },

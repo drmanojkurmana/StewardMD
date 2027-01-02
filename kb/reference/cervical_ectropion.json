@@ -1,6 +1,7 @@
 {
   "id": "cervical_ectropion",
   "name": "Cervical ectropion",
+  "hyTerms": ["squamocolumnar junction","columnar epithelium","external os","transformation zone","squamous metaplasia","combined hormonal contraceptive use","red, velvety zone","mucoid discharge","postcoital or intermenstrual bleeding","high-oestrogen states","cryotherapy or diathermy","high-risk HPV positivity","chlamydial cervicitis","Nabothian cysts","Cervical condyloma","Speculum examination","Endocervical swabs","Directed biopsy","single-layered columnar epithelium","abundant mucus","erosion","hormonal stimulus"],
   "aliases": [
     "Cervical ectopy",
     "Cervical erosion"
@@ -108,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of cervical ectropion."
+    },
+    {
+      "id": "cervical_ectropion-cervical-ectropion-total-management-acog-rcog-fogsi-gynaecology-guidelines",
+      "title": "Cervical Ectropion Total Management (ACOG / RCOG / FOGSI Gynaecology Guidelines)",
+      "page": "/kb/pathways/cervical-ectropion-total-management-acog-rcog-fogsi-gynaecology-guidelines.html"
     }
   ],
   "tables": [
@@ -458,6 +464,20 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "cervical-ectropion-fig1",
+      "type": "image",
+      "title": "Cervical ectropion on speculum exam",
+      "src": "v1/kb/media/cervical-ectropion-fig1.webp",
+      "alt": "Speculum view of the cervix with a red zone of columnar epithelium around the os.",
+      "caption": "Clinical photograph through a speculum showing the cervix with a reddened everted zone around the external os.",
+      "ar": 0.8487,
+      "licence": "CC BY-SA 4.0",
+      "author": "GynaeImages",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nulliparous_cervix_with_ectropion.jpg"
     }
   ]
 }

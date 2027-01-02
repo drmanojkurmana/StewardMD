@@ -343,6 +343,26 @@ public class ConnectBrowserPlugin: CAPPlugin, CAPBridgedPlugin {
         }
     }
 
+    /* GHIS LEAK FIX (owner 2026-12-14). At alpha 0.01 the hidden hospital page still showed faintly over
+     * the app: the portal header ("ghis.gitam.edu"), "All patients", Patient ID / Visit ID, readable on a
+     * light screen, which is patient data on the doctor's screen. The view keeps its full size and 0.01
+     * alpha (iOS keeps a visible page running; see above), but while hidden it paints NOTHING: the
+     * browser chrome goes fully transparent and an injected style makes the page root transparent.
+     * DOM, cookies, timers and network are untouched, so reads behave exactly as before. Shown again
+     * (login, guide, agent) = everything restored. Re-applied on every page commit/finish. */
+    private static let hidePaintJS = "(function(){var d=document;if(!d.documentElement)return;var s=d.getElementById('__smdHidePaint');if(!s){s=d.createElement('style');s.id='__smdHidePaint';(d.head||d.documentElement).appendChild(s);}s.textContent='html{opacity:0 !important}';})();"
+    private static let showPaintJS = "(function(){var s=document.getElementById('__smdHidePaint');if(s&&s.parentNode)s.parentNode.removeChild(s);})();"
+
+    private func applyHiddenPaint(_ vc: ConnectBrowserViewController) {
+        let hide = hiddenRead
+        for sub in vc.view.subviews where sub !== vc.webView { sub.alpha = hide ? 0 : 1 }
+        vc.view.backgroundColor = hide ? .clear : .systemBackground
+        vc.webView.isOpaque = !hide
+        vc.webView.backgroundColor = hide ? .clear : .systemBackground
+        vc.webView.scrollView.backgroundColor = hide ? .clear : .systemBackground
+        vc.webView.evaluateJavaScript(hide ? Self.hidePaintJS : Self.showPaintJS, completionHandler: nil)
+    }
+
     // MARK: - Helpers
 
     // Sizes the browser's view within its superview: the top 52% in compact agent mode (the app
@@ -364,9 +384,11 @@ public class ConnectBrowserPlugin: CAPPlugin, CAPBridgedPlugin {
             pin(vc, in: superview, bottomStrip: 0)
             vc.view.alpha = 0.01
             vc.view.isUserInteractionEnabled = false
+            applyHiddenPaint(vc)
         } else if vc.mode == "agent" {
             vc.view.alpha = 1
             vc.view.isUserInteractionEnabled = true
+            applyHiddenPaint(vc)
             /* AGENT READS ALWAYS SPLIT THE SCREEN. Both WebViews have to stay on screen or iOS suspends
              * whichever is covered. The engine (crawl AND verification) lives in the APP WebView; the
              * hospital page it reads is THIS view. A 2pt strip for the app was a lie - iOS suspended it
@@ -381,6 +403,7 @@ public class ConnectBrowserPlugin: CAPPlugin, CAPBridgedPlugin {
         } else {
             vc.view.alpha = 1
             vc.view.isUserInteractionEnabled = true
+            applyHiddenPaint(vc)
             /* LOGIN AND GUIDE ALSO SPLIT. Same law as agent mode: a 2pt strip is not enough, iOS
              * suspends the app WebView behind an almost-full browser. That is fatal here specifically:
              * sign-in detection fires NATIVELY, but the JS that handles it (the handover, the guide
@@ -600,6 +623,7 @@ extension ConnectBrowserPlugin: WKNavigationDelegate {
 
     public func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!) {
         guard let vc = browserVC, webView === vc.webView else { return }
+        if hiddenRead { webView.evaluateJavaScript(Self.hidePaintJS, completionHandler: nil) }
         notifyListeners("navigated", data: [
             "url": webView.url?.absoluteString ?? "",
             "mainFrame": true
@@ -608,6 +632,7 @@ extension ConnectBrowserPlugin: WKNavigationDelegate {
 
     public func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
         guard let vc = browserVC, webView === vc.webView else { return }
+        if hiddenRead { webView.evaluateJavaScript(Self.hidePaintJS, completionHandler: nil) }
         maybeAutoLoggedIn(vc)
     }
 

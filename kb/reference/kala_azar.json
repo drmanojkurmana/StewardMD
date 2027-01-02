@@ -1,6 +1,7 @@
 {
   "id": "kala_azar",
   "name": "Kala-azar (visceral leishmaniasis)",
+  "hyTerms": ["Leishmania donovani","female phlebotomine sandflies","promastigotes","amastigotes","mononuclear phagocyte system","reticuloendothelial hyperplasia","hypersplenism","massive splenomegaly","hepatomegaly","pancytopenia","hypergammaglobulinaemia","darkening of the skin","prolonged fever","Bihar","elimination programme","rK39 rapid serological test","splenic or lymph node aspirates","liposomal amphotericin B","miltefosine","paromomycin","Post-kala-azar dermal leishmaniasis","HIV co-infection","secondary bacterial infections","bone marrow"],
   "aliases": [
     "visceral leishmaniasis",
     "VL",
@@ -62,15 +63,18 @@
     ],
     "references": [
       "Harrison's Principles of Internal Medicine, 22e",
-      "WHO guidelines"
+      "WHO guidelines",
+      "Indian national kala-azar elimination programme: single-dose liposomal amphotericin B first line, paromomycin with miltefosine as alternative (DNDi summary of adoption, 2015 to 2016)",
+      "WHO guideline for the treatment of visceral leishmaniasis in HIV co-infected patients in East Africa and South-East Asia. World Health Organization, June 2022.",
+      "WHO guidelines on leishmaniases: treatment of visceral leishmaniasis and post-kala-azar dermal leishmaniasis in eastern Africa and South-East Asia. World Health Organization, July 2026."
     ],
     "crossLinks": [],
     "management": [
-      "Treat with antileishmanial therapy, liposomal amphotericin B being first-line, with miltefosine or paromomycin as alternatives or in combination regimens",
+      "Treat with antileishmanial therapy, liposomal amphotericin B being first-line (a single infusion in South Asia, as adopted in India's elimination programme), with miltefosine or paromomycin as alternatives or in combination regimens",
       "Correct anaemia, manage bleeding and provide blood-product support for the pancytopenia",
       "Provide nutritional rehabilitation and treat intercurrent secondary bacterial infections",
-      "Test for HIV and, in co-infection, combine antiretroviral and antileishmanial therapy with relapse-directed maintenance",
-      "Monitor for treatment response and relapse and recognise and treat post-kala-azar dermal leishmaniasis, which acts as a human reservoir",
+      "Test for HIV and, in co-infection, combine antiretroviral therapy with liposomal amphotericin B plus miltefosine (WHO 2022) and relapse-directed maintenance",
+      "Monitor for treatment response and relapse and recognise and treat post-kala-azar dermal leishmaniasis, which acts as a human reservoir, using the shorter combination regimens that replace 12-week courses (WHO 2026)",
       "Support public-health control through sandfly vector measures and case reporting within the elimination programme"
     ]
   },
@@ -104,7 +108,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: Treat with antileishmanial therapy, liposomal amphotericin B being first-line, with miltefosine or paromomycin as alternatives or in combination regimens"
+          "action": "Targeted management: Treat with antileishmanial therapy, liposomal amphotericin B being first-line (a single infusion in South Asia, as adopted in India's elimination programme), with miltefosine or paromomycin as alternatives or in combination regimens"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -112,6 +116,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of kala-azar (visceral leishmaniasis)."
+    },
+    {
+      "id": "kala_azar-kala-azar-visceral-leishmaniasis-total-management-who-ncvbdc-idsa",
+      "title": "Kala-azar (Visceral Leishmaniasis) Total Management (WHO / NCVBDC / IDSA)",
+      "page": "/kb/pathways/kala-azar-visceral-leishmaniasis-total-management-who-ncvbdc-idsa.html"
     }
   ],
   "tables": [
@@ -141,7 +150,7 @@
         ],
         [
           "Management Strategy",
-          "Treat with antileishmanial therapy, liposomal amphotericin B being first-line, with miltefosine or paromomycin as alternatives or",
+          "Treat with antileishmanial therapy, liposomal amphotericin B being first-line (a single infusion in South Asia, as adopted in India's elimination programme), with miltefosine or paromomycin as alternatives or",
           "Core treatment modality"
         ],
         [
@@ -454,6 +463,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "kala-azar-fig1",
+      "type": "image",
+      "title": "Visceral Leishmaniasis Clinical and Microscopic",
+      "src": "v1/kb/media/kala-azar-fig1.webp",
+      "alt": "Illustration of an abdomen showing marked hepatosplenomegaly, accompanied by a circular microscopic view of a macrophage engulfed with Leishmania amastigotes.",
+      "caption": "Diagram of hepatosplenomegaly and blood film showing macrophage filled with Leishmania amastigotes. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

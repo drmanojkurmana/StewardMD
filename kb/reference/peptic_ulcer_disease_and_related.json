@@ -1,6 +1,7 @@
 {
   "id": "peptic_ulcer_disease_and_related",
   "name": "Peptic Ulcer Disease and Related Disorders",
+  "hyTerms": ["H. pylori","NSAIDs","COX-1 inhibition","CagA","VacA","urease","parietal-cell H+,K+-ATPase","mucus-bicarbonate-phospholipid layer","larger than 5 mm","extends into the submucosa","Burning/gnawing epigastric pain","3 hours after eating","midnight and 3 A.M","duodenal ulcer","gastric ulcer","Zollinger-Ellison syndrome","gastrinoma","MEN 1","fasting serum gastrin","secretin-stimulated rise of 120 pg/mL","Upper endoscopy with biopsy","13C-urea breath test","stool monoclonal antigen test","Cushing's ulcer after head injury","Curling's ulcer after burns","board-like, rigid abdomen","coffee-ground emesis","succussion splash","gastric outlet obstruction","posterior penetration","proton pump inhibitor","Helicobacter pylori eradication"],
   "system": "Gastrointestinal",
   "class": "non_infective",
   "chapter": 335,
@@ -100,18 +101,19 @@
       "Harrison 22e p.2534",
       "Harrison 22e p.2535",
       "Harrison 22e p.2536",
-      "Harrison 22e p.2539"
+      "Harrison 22e p.2539",
+      "Chey WD et al: ACG clinical guideline: treatment of Helicobacter pylori infection. Am J Gastroenterol 119:1730, 2024"
     ],
     "crossLinks": [],
     "management": [
-      "Eradicate Helicobacter pylori with a proton pump inhibitor plus combination antibiotic therapy where infection is confirmed",
+      "Eradicate Helicobacter pylori where infection is confirmed, using 14 days of bismuth quadruple therapy (proton pump inhibitor, bismuth, tetracycline and metronidazole) first when antibiotic susceptibility is unknown, with rifabutin triple or vonoprazan-amoxicillin dual therapy as alternatives and clarithromycin regimens only when susceptibility is confirmed (ACG 2024)",
       "Suppress acid with proton pump inhibitors to promote ulcer healing",
       "Withdraw or minimise NSAIDs and aspirin, co-prescribing a proton pump inhibitor where ongoing NSAID use is unavoidable",
       "Advise smoking cessation and reduction of alcohol as lifestyle measures",
       "Biopsy gastric ulcers to exclude malignancy and repeat endoscopy to confirm healing",
       "Investigate refractory or multiple ulcers for Zollinger-Ellison syndrome with fasting gastrin, and screen for MEN 1",
       "Manage bleeding with endoscopic haemostasis alongside intravenous proton pump inhibition",
-      "Confirm Helicobacter pylori eradication with a urea breath test or stool antigen test after treatment"
+      "Confirm Helicobacter pylori eradication in every treated patient with a urea breath test, stool antigen test or biopsy at least 4 weeks after treatment"
     ]
   },
   "algorithms": [
@@ -137,7 +139,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: Eradicate Helicobacter pylori with a proton pump inhibitor plus combination antibiotic therapy where infection is confirmed"
+          "action": "Targeted management: Eradicate Helicobacter pylori where infection is confirmed, using 14 days of bismuth quadruple therapy (proton pump inhibitor, bismuth, tetracycline and metronidazole) first when antibiotic susceptibility is unknown, with rifabutin triple or vonoprazan-amoxicillin dual therapy as alternatives and clarithromycin regimens only when susceptibility is confirmed (ACG 2024)"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -145,6 +147,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of peptic ulcer disease and related disorders."
+    },
+    {
+      "id": "peptic_ulcer_disease_and_related-upper-gi-bleed-peptic-ulcer-variceal-total-management",
+      "title": "Upper GI Bleed (Peptic Ulcer + Variceal) Total Management",
+      "page": "/kb/pathways/upper-gi-bleed-peptic-ulcer-variceal-total-management.html"
     }
   ],
   "tables": [
@@ -174,7 +181,7 @@
         ],
         [
           "Management Strategy",
-          "Eradicate Helicobacter pylori with a proton pump inhibitor plus combination antibiotic therapy where infection is confirmed",
+          "Eradicate Helicobacter pylori where infection is confirmed, using 14 days of bismuth quadruple therapy first when",
           "Core treatment modality"
         ],
         [
@@ -192,21 +199,6 @@
       "id": "c1",
       "label": "Harrison's Principles of Internal Medicine, 22e",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 293-2",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 293-5",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c4",
-      "label": "Tables PDF, Table 151-2",
-      "kind": "user-supplied"
     },
     {
       "id": "c5",
@@ -733,6 +725,17 @@
           "label": "No"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "peptic-ulcer-disease-and-related-fig1",
+      "type": "image",
+      "title": "Peptic Ulcer Disease Anatomy",
+      "src": "v1/kb/media/peptic-ulcer-disease-and-related-fig1.webp",
+      "alt": "Illustration of the stomach and duodenum showing gastric ulcer, gastric rugae, pyloric sphincter, duodenal ulcer, and gastroduodenal artery.",
+      "caption": "Anatomic illustration showing gastric and duodenal ulcers adjacent to the gastroduodenal artery. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

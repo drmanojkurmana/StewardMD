@@ -1,6 +1,7 @@
 {
   "id": "mediastinal_teratoma",
   "name": "Mediastinal teratoma",
+  "hyTerms": ["primordial germ cells","all three germ layers","fat and calcification","Mature teratomas","anterior mediastinum","four Ts","thymoma","heterogeneous mass containing fat","recognisable tooth","trichoptysis","Coughing up hair or sebaceous material","Complete surgical resection","Superior vena caval obstruction","Contrast-enhanced CT of the thorax","Serum alpha-fetoprotein and beta-human chorionic gonadotrophin","Substernal (retrosternal) thyroid goitre","Thymic cyst","Bronchogenic cyst","Cisplatin-based chemotherapy","Post-resection surveillance imaging"],
   "aliases": [
     "mature mediastinal teratoma",
     "mediastinal dermoid cyst",
@@ -104,6 +105,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of mediastinal teratoma."
+    },
+    {
+      "id": "mediastinal_teratoma-mediastinal-mass-teratoma-total-management-nccn-itmig-esmo",
+      "title": "Mediastinal Mass & Teratoma Total Management (NCCN / ITMIG / ESMO)",
+      "page": "/kb/pathways/mediastinal-mass-teratoma-total-management-nccn-itmig-esmo.html"
     }
   ],
   "tables": [
@@ -406,6 +412,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "mediastinal-teratoma-fig1",
+      "type": "image",
+      "title": "Mediastinal Teratoma Findings and Pathology",
+      "src": "v1/kb/media/mediastinal-teratoma-fig1.webp",
+      "alt": "Anatomical diagram of anterior mediastinal mature teratoma containing hair, calcified tooth, hyaline cartilage, and sebaceous cavity, alongside an axial CT slice showing fat-fluid level.",
+      "caption": "Anatomical cross section and CT showing mediastinal teratoma with multilineage tissues. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

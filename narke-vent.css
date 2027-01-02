@@ -38,7 +38,7 @@ body:not(.dark):not(.v3-dark) .nrk-root {
 .nrk-root .vl-disc-end { margin-top: 18px; justify-content: center; text-align: center; }
 .nrk-root .vl-simlab { text-align: center; margin: 4px 0 0; }
 .nrk-root select, .nrk-root .vl-dial { font-variant-numeric: tabular-nums; }
-.nrk-root .vl-dial:focus-visible, .nrk-root select:focus-visible { outline: 2px solid var(--sp-acc); outline-offset: 2px; }
+.nrk-root .vl-dial:focus-visible { outline: 2px solid var(--sp-acc); outline-offset: 2px; }
 
 /* ================= home ================= */
 .nrk-root .vl-home { max-width: 1100px; padding-bottom: 8px; }

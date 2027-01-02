@@ -3,7 +3,7 @@
  "module": "phm-peptic-ulcer",
  "subject": "pharmacology",
  "title": "Drugs for peptic ulcer and acid disorders",
- "minutes": 5,
+ "minutes": 6,
  "steps": [
   {
    "tx": "Gastric acid is secreted by **parietal cells**, and the final step is driven by the H+ K+ ATPase, the proton pump. Drugs for acid disorders act at different points: H2 blockers reduce histamine-driven secretion, proton pump inhibitors block the pump itself, and antacids neutralise acid already present. Mucosal protectives such as sucralfate and colloidal bismuth shield the ulcer base. Misoprostol, a prostaglandin E1 analogue, reduces acid and protects the mucosa.",
@@ -53,6 +53,17 @@
    }
   },
   {
+   "tx": "The cutaway centres on acid making **parietal cells**. Basolateral receptors for histamine, gastrin and acetylcholine feed one final path at the surface, the **proton pump** pushing acid outward. Blockers sit at two levels. **H2 blockers** quiet the histamine signal below, while omeprazole type drugs cap the pump above. Learn the layout as signals below, single pump above.",
+   "say": "This parietal cell shows acid control points. Histamine, gastrin and acetylcholine receptors on the base drive the proton pump on the surface. H2 blockers cut the histamine signal, while proton pump drugs block the final pump. Picture signals below and one pump above for exams.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/phm-peptic-ulcer-gen1.webp",
+    "alt": "Parietal cell showing acid pumps with blocker sites and stimulant receptors.",
+    "caption": "Parietal cell acid pump and blocker sites, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "**Zollinger-Ellison syndrome** is caused by a gastrinoma that drives acid hypersecretion. Proton pump inhibitors are the drug of choice, with doses of 40 to 120 mg a day titrated to control acid output, and they have reduced the need for total gastrectomy. Famotidine can be used but is less appropriate. Antacids and anticholinergics are not adequate control agents here.",
    "say": "Zollinger-Ellison syndrome is caused by a gastrinoma that drives acid hypersecretion. Proton pump inhibitors are the drug of choice, with doses of 40 to 120 milligrams a day titrated to control acid output, and they have reduced the need for total gastrectomy. Famotidine can be used but is less appropriate. Antacids and anticholinergics are not adequate control agents here.",
    "vis": {
@@ -90,7 +101,48 @@
    "tx": "**Cimetidine** has anti-androgenic effects, raises prolactin, and slows oestrogen breakdown in the liver, so it can cause **gynaecomastia**, loss of libido and impotence. It also inhibits several cytochrome P450 enzymes. Ranitidine and famotidine lack these effects. Omeprazole is not an H2 blocker, and misoprostol is a prostaglandin analogue used for NSAID related ulcer. Rebound acid hypersecretion can follow stopping a PPI, so tapering is advised.",
    "say": "Cimetidine has anti-androgenic effects, raises prolactin, and slows oestrogen breakdown in the liver, so it can cause gynaecomastia, loss of libido and impotence. It also inhibits several cytochrome P450 enzymes. Ranitidine and famotidine lack these effects. Omeprazole is not an H2 blocker, and misoprostol is a prostaglandin analogue used for NSAID related ulcer. Rebound acid hypersecretion can follow stopping a PPI, so tapering is advised.",
    "vis": null
-  }
+  },
+    {
+      "tx": "**High-yield for the exam**: Parietal cell acid secretion ends at the proton pump, so proton pump inhibitors block that final step while H2 blockers only reduce the histamine signal. Zollinger Ellison syndrome is driven by a gastrinoma, and a proton pump inhibitor is the drug of choice, titrated from 40 to 120 mg a day. Sucralfate works only below pH 4, so antacids make it fail, and cimetidine alone among common H2 blockers causes gynaecomastia and inhibits cytochrome P450 enzymes.",
+      "say": "Parietal cell acid secretion ends at the proton pump, so proton pump inhibitors block that final step while H2 blockers only reduce the histamine signal. Zollinger Ellison syndrome is driven by a gastrinoma, and a proton pump inhibitor is the drug of choice, titrated from 40 to 120 mg a day. Sucralfate works only below pH 4, so antacids make it fail, and cimetidine alone among common H2 blockers causes gynaecomastia and inhibits cytochrome P450 enzymes.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Point",
+          "What the exam asks"
+        ],
+        "rows": [
+          [
+            "Zollinger-Ellison dose",
+            "Proton pump inhibitor 40 to 120 mg"
+          ],
+          [
+            "Sucralfate requirement",
+            "Polymerises only below pH 4"
+          ],
+          [
+            "Irrational ulcer pair",
+            "Antacids stop sucralfate from working"
+          ],
+          [
+            "Cimetidine endocrine",
+            "Gynaecomastia, low libido and impotence"
+          ],
+          [
+            "Cimetidine enzymes",
+            "Inhibits cytochrome P450 enzymes"
+          ],
+          [
+            "Antacid stool pattern",
+            "Aluminium constipates and magnesium loosens"
+          ],
+          [
+            "Misoprostol identity",
+            "Prostaglandin analogue for NSAID ulcer"
+          ]
+        ]
+      }
+    }
  ],
  "quiz": [
   "8d7336c0-9c1f-4642-8ad3-af9d070141c6",

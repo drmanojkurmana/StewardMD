@@ -1,6 +1,7 @@
 {
   "id": "diabetes_insipidus",
   "name": "Diabetes insipidus",
+  "hyTerms": ["arginine vasopressin","antidiuretic hormone","posterior pituitary","nephrogenic DI","central DI","Primary polydipsia","polyuria and polydipsia","dilute (hypotonic) urine","collecting duct","aquaporin defects","hypercalcaemia","hypokalaemia","lithium","plasma osmolality","Serum sodium","hypernatraemia","water deprivation test","desmopressin","Copeptin measurement","hypertonic saline stimulation","arginine stimulation","triphasic pattern","adipsic DI","pituitary surgery","head injury","Pituitary and hypothalamic MRI","suprasellar lesion","Osmotic diuresis","thiazide diuretics","amiloride","low-sodium, low-protein diet","dilutional hyponatraemia","24-hour urine volume","urine osmolality"],
   "aliases": [
     "DI",
     "arginine vasopressin deficiency",
@@ -57,11 +58,14 @@
     ],
     "references": [
       "Harrison's Principles of Internal Medicine, 22e",
-      "Endocrine Society guidelines"
+      "Endocrine Society guidelines",
+      "Arima H et al: Changing the name of diabetes insipidus: a position statement of the Working Group for Renaming Diabetes Insipidus. Endocr J 69:1281, 2022",
+      "Fenske W et al: A copeptin-based approach in the diagnosis of diabetes insipidus. N Engl J Med 379:428, 2018"
     ],
     "crossLinks": [],
     "management": [
       "Central diabetes insipidus: replace vasopressin with desmopressin, titrated to control polyuria while avoiding dilutional hyponatraemia",
+      "Use the newer names arginine vasopressin deficiency (central) and arginine vasopressin resistance (nephrogenic), proposed by an international expert group in 2022, and confirm the diagnosis with a hypertonic saline-stimulated or arginine-stimulated copeptin test, which is more accurate than the classic water deprivation test",
       "Nephrogenic diabetes insipidus: remove reversible causes such as lithium, correct hypercalcaemia and hypokalaemia, and use thiazide diuretics, amiloride and a low-sodium, low-protein diet",
       "Ensure free access to water and match intake to output with careful fluid-balance monitoring",
       "Treat any underlying hypothalamic or pituitary lesion driving central disease",
@@ -108,6 +112,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of diabetes insipidus."
+    },
+    {
+      "id": "diabetes_insipidus-diabetes-insipidus-avp-deficiency-avp-resistance-total-management-endocrine-society-sfe-2022",
+      "title": "Diabetes Insipidus (AVP Deficiency & AVP Resistance) Total Management (Endocrine Society / SfE 2022)",
+      "page": "/kb/pathways/diabetes-insipidus-avp-deficiency-avp-resistance-total-management-endocrine-society-sfe-2022.html"
     }
   ],
   "tables": [
@@ -468,6 +477,26 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "diabetes-insipidus-fig1",
+      "type": "image",
+      "title": "Diabetes Insipidus Pathophysiology",
+      "src": "v1/kb/media/diabetes-insipidus-fig1.webp",
+      "alt": "Medical illustration showing the hypothalamic-posterior pituitary axis and a renal collecting duct epithelial cell with vasopressin receptors and apical aquaporin channel water transport.",
+      "caption": "Diagram of posterior pituitary and renal collecting duct aquaporin water channels. Illustration: StewardMD original.",
+      "ar": 1.3333
+    },
+    {
+      "id": "diabetes-insipidus-fig2",
+      "type": "image",
+      "title": "Diabetes Insipidus Pathophysiology and Diagnosis",
+      "src": "v1/kb/media/diabetes-insipidus-fig2.webp",
+      "alt": "Medical illustration showing renal collecting duct principal cell vasopressin signaling via V2 receptor and aquaporin-2, alongside urine osmolality curves for central and nephrogenic diabetes insipidus.",
+      "caption": "Illustration of collecting duct aquaporin physiology and water deprivation test curves. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

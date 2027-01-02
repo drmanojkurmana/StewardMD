@@ -1,6 +1,7 @@
 {
   "id": "human_papillomavirus_infections",
   "name": "Human Papillomavirus Infections",
+  "hyTerms": ["DNA viruses","Verruca vulgaris","common wart","Plantar warts","punctate bleeding points","verruca plana","Filiform warts","Genital warts","coronal sulcus","HPV types 16 and 18","intraepithelial neoplasia","squamous cell carcinoma","cervical cancer","oropharyngeal carcinoma","HPV-16","HPV vaccine","nonavalent HPV vaccine","intraepidermal carcinoma","Bowen's disease","Cervical cytology","Pap smear","HPV testing","Condyloma lata","Molluscum contagiosum","Seborrheic keratosis","imiquimod","cryotherapy","podophyllotoxin","trichloroacetic acid","large-loop excision"],
   "system": "Dermatologic / Mucocutaneous (with anogenital and aerodigestive involvement)",
   "class": "infective",
   "chapter": 203,
@@ -171,11 +172,6 @@
       "label": "CDC STI Treatment Guidelines 2021, Anogenital Warts",
       "kind": "web",
       "url": "https://www.cdc.gov/std/treatment-guidelines/anogenital-warts.htm"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, DNA Viruses (p60)",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -375,7 +371,7 @@
       "rowHeader": "Option",
       "columns": [
         "When to use",
-        "Regimen as stated by source"
+        "Regimen as stated by the reference"
       ],
       "rows": [
         {
@@ -560,7 +556,7 @@
           "cite": "c3"
         }
       ],
-      "footnote": "The source marks some viruses with superscript letters whose footnote text is not on the page."
+      "footnote": "The reference marks some viruses with superscript letters whose footnote text is not on the page."
     }
   ],
   "flowcharts": [
@@ -666,6 +662,17 @@
           "label": "No"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "human-papillomavirus-infections-fig1",
+      "type": "image",
+      "title": "HPV Cervical Zone and Warts",
+      "src": "v1/kb/media/human-papillomavirus-infections-fig1.webp",
+      "alt": "Cervical transformation zone, genital and hand warts, CIN progression, koilocytes and E6 E7 oncoproteins",
+      "caption": "HPV cervical transformation zone infection, warts, CIN progression and oncoproteins. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

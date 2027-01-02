@@ -1,6 +1,7 @@
 {
   "id": "femoral_hernia",
   "name": "Femoral hernia",
+  "hyTerms": ["femoral canal","femoral sheath","inguinal ligament","node of Cloquet","Raised intra-abdominal pressure","femoral ring","incarceration","strangulation","bowel ischaemia","above and medial to it","multiparous women","lacunar ligament","femoral vein","Richter's hernia","low (crural)","high (McEvedy)","laparoscopic","Irreducible tender groin lump","small bowel obstruction","Systemic sepsis","peritonism","perforation","Ultrasound of the groin","CT abdomen and pelvis","lactate","Saphena varix","Lipoma of the groin","Femoral artery aneurysm","Psoas abscess","Ectopic testis","prompt surgical repair","mesh","emergency surgery","resecting non-viable bowel","intravenous fluids","nasogastric decompression","bowel resection"],
   "aliases": [
     "crural hernia",
     "femoral canal hernia"
@@ -104,6 +105,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of femoral hernia."
+    },
+    {
+      "id": "femoral_hernia-femoral-hernia-total-management-herniasurge-2023-wses-ehs",
+      "title": "Femoral Hernia Total Management (HerniaSurge 2023 / WSES / EHS)",
+      "page": "/kb/pathways/femoral-hernia-total-management-herniasurge-2023-wses-ehs.html"
     }
   ],
   "tables": [
@@ -435,6 +441,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "femoral-hernia-fig1",
+      "type": "image",
+      "title": "Femoral Versus Inguinal Hernia",
+      "src": "v1/kb/media/femoral-hernia-fig1.webp",
+      "alt": "Anatomical dissection of groin contrasting inguinal hernia above ligament with femoral hernia below",
+      "caption": "Anatomical illustration comparing inguinal and femoral hernia sites and risks. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

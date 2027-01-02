@@ -1,6 +1,7 @@
 {
   "id": "bullous_pemphigoid",
   "name": "Bullous pemphigoid",
+  "hyTerms": ["BP180","collagen XVII","BP230","hemidesmosomal proteins","subepidermal split","tense, fluid-filled blisters","urticarial base","intense itch","Mucosal involvement is uncommon","subepidermal blister with eosinophils","linear IgG and C3","basement membrane zone","direct immunofluorescence","ELISA for BP180 and BP230","Salt-split skin","pemphigus vulgaris","clobetasol","doxycycline with or without nicotinamide","azathioprine","methotrexate or mycophenolate","rituximab or omalizumab","drug-induced pemphigoid","secondary infection"],
   "aliases": [
     "pemphigoid",
     "BP"
@@ -54,13 +55,14 @@
     ],
     "references": [
       "Fitzpatrick's Dermatology",
-      "Rook's Textbook of Dermatology"
+      "Rook's Textbook of Dermatology",
+      "FDA approval of dupilumab for bullous pemphigoid, Jun 2025"
     ],
     "crossLinks": [],
     "management": [
       "Use potent topical corticosteroids such as clobetasol as first-line therapy, which controls even extensive disease with fewer systemic effects in frail elderly patients",
       "Add systemic corticosteroids for widespread or resistant disease, tapering to the lowest effective dose once controlled",
-      "Employ steroid-sparing adjuncts including doxycycline with or without nicotinamide, and immunosuppressants such as azathioprine, methotrexate or mycophenolate, reserving rituximab or omalizumab for refractory disease",
+      "Employ steroid-sparing adjuncts including doxycycline with or without nicotinamide, and immunosuppressants such as azathioprine, methotrexate or mycophenolate, reserving rituximab or omalizumab for refractory disease. Dupilumab is approved for adults whose disease is not controlled by systemic corticosteroids; sustained remission was about 20% versus 4% on placebo, with less total steroid",
       "Provide wound care of blisters and erosions with attention to skin hygiene and prevention of secondary infection",
       "Review medication history and withdraw any drug implicated in drug-induced pemphigoid",
       "Monitor for treatment-related complications in the elderly, including infection, hyperglycaemia and osteoporosis, with bone protection during prolonged steroid use",
@@ -105,6 +107,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of bullous pemphigoid."
+    },
+    {
+      "id": "bullous_pemphigoid-bullous-pemphigoid-bp-total-management-eadv-2022-bad-iadvl-india",
+      "title": "Bullous Pemphigoid (BP) Total Management (EADV 2022 / BAD / IADVL India)",
+      "page": "/kb/pathways/bullous-pemphigoid-bp-total-management-eadv-2022-bad-iadvl-india.html"
     }
   ],
   "tables": [
@@ -152,11 +159,6 @@
       "id": "c1",
       "label": "Fitzpatrick's Dermatology / Rook's Textbook of Dermatology",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 54-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -295,7 +297,7 @@
           "parameter": "Immunosuppressants",
           "cells": [
             {
-              "text": "Azathioprine, methotrexate or mycophenolate; rituximab or omalizumab for refractory disease"
+              "text": "Azathioprine, methotrexate or mycophenolate; dupilumab, rituximab or omalizumab for refractory disease"
             },
             {
               "text": "Steroid-sparing"
@@ -616,6 +618,20 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "bullous-pemphigoid-fig1",
+      "type": "image",
+      "title": "Bullous pemphigoid: subepidermal blister histology",
+      "src": "v1/kb/media/bullous-pemphigoid-fig1.webp",
+      "alt": "Histology panels of skin showing the epidermis lifting cleanly off the dermis in a subepidermal blister.",
+      "caption": "Skin histology panels showing a subepidermal blister with the epidermis lifting cleanly off the dermis. Image: Jenny Giang, Marc A. J. Seelen, Martijn B. A. van Doorn, Robert Rissmann, Errol P. Prens and Jeffrey Damman, CC BY 4.0, Wikimedia Commons.",
+      "ar": 1.3498,
+      "licence": "CC BY 4.0",
+      "author": "Jenny Giang, Marc A. J. Seelen, Martijn B. A. van Doorn, Robert Rissmann, Errol P. Prens and Jeffrey Damman",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Micrograph_of_bullous_pemphigoid.jpg"
     }
   ]
 }

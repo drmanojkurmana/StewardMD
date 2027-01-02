@@ -1,6 +1,7 @@
 {
   "id": "oral_squamous_cell_carcinoma",
   "name": "Oral squamous cell carcinoma",
+  "hyTerms": ["oral keratinocytes","epithelial dysplasia","carcinoma in situ","basement membrane","cervical nodes","Field change","non-healing ulcer","rolled margins","lateral and ventral tongue","floor of mouth","Cervical lymphadenopathy","firm or fixed nodes","regional metastatic spread","Incisional biopsy","Cross-sectional imaging","wide surgical excision","tumour-free margins","neck dissection","microvascular reconstruction","adjuvant radiotherapy","concurrent cisplatin-based chemoradiotherapy","extracapsular extension","cetuximab","immune checkpoint inhibitors","head and neck multidisciplinary team","metachronous second primaries","areca nut","most common malignancy"],
   "aliases": [
     "oral cancer",
     "oral SCC",
@@ -56,12 +57,13 @@
     ],
     "references": [
       "Burket's Oral Medicine",
-      "Standard OMFS references"
+      "Standard OMFS references",
+      "FDA approval of neoadjuvant and adjuvant pembrolizumab for resectable locally advanced head and neck squamous cell carcinoma with PD-L1 CPS 1 or more, June 2025 (KEYNOTE-689)"
     ],
     "crossLinks": [],
     "management": [
       "Perform wide surgical excision with tumour-free margins as the primary treatment, with neck dissection for nodal disease and microvascular reconstruction",
-      "Add adjuvant radiotherapy, with concurrent cisplatin-based chemoradiotherapy for adverse features such as positive margins or extracapsular extension",
+      "Add adjuvant radiotherapy, with concurrent cisplatin-based chemoradiotherapy for adverse features such as positive margins or extracapsular extension; For resectable locally advanced (stage III to IVA) disease with PD-L1 CPS of 1 or more, consider perioperative pembrolizumab: given before surgery, then with and after adjuvant radiotherapy (KEYNOTE-689, FDA approved June 2025)",
       "Use definitive radiotherapy or chemoradiotherapy where the tumour is unresectable or surgery is declined",
       "Offer palliative systemic therapy with cetuximab or immune checkpoint inhibitors for recurrent or metastatic disease",
       "Enforce cessation of tobacco, areca nut and alcohol, with pre-treatment dental review, nutritional optimisation and prosthetic, speech and swallowing rehabilitation",
@@ -107,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of oral squamous cell carcinoma."
+    },
+    {
+      "id": "oral_squamous_cell_carcinoma-head-neck-cancer-hnscc-total-management-decision-tree",
+      "title": "Head & Neck Cancer (HNSCC) Total Management Decision Tree",
+      "page": "/kb/pathways/head-neck-cancer-hnscc-total-management-decision-tree.html"
     }
   ],
   "tables": [
@@ -468,6 +475,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "oral-squamous-cell-carcinoma-fig1",
+      "type": "image",
+      "title": "Oral Squamous Cell Carcinoma Pathology",
+      "src": "v1/kb/media/oral-squamous-cell-carcinoma-fig1.webp",
+      "alt": "Illustration of oral squamous cell carcinoma depicting an indurated lateral tongue ulcer with rolled margins and histopathology of invasive malignant squamous nests forming keratin pearls.",
+      "caption": "Lateral tongue ulcer with rolled margins and histopathology of invasive keratin pearls. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

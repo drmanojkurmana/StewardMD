@@ -1,6 +1,7 @@
 {
   "id": "transfusion_reactions",
   "name": "Transfusion Reactions",
+  "hyTerms": ["anti-A/anti-B","clerical/identification error","haemoglobinuria","haemoglobinemia","depleted haptoglobin","unconjugated bilirubin","direct antiglobulin test","direct Coombs","anamnestic response","1-2 weeks","FNHTR","Febrile non-haemolytic transfusion reaction","rise of at least 1 degree","Leukocyte reduction","bronchospasm","NONcardiogenic pulmonary oedema","within 6 h","anti-HLA class II","anti-HNA antibodies","elevated BNP","systolic hypertension","ALVEOLAR infiltrates","minimum 25 Gy","Yersinia","200-250 mg of iron","serum ferritin","iron chelation","drop of at least 30 mmHg","ACE inhibitors","bradykinin","posttransfusion purpura","Hyperhaemolytic transfusion reaction"],
   "system": "Hematology / Transfusion",
   "class": "non_infective",
   "chapter": 118,
@@ -146,6 +147,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of transfusion reactions."
+    },
+    {
+      "id": "transfusion_reactions-acute-delayed-transfusion-reactions-total-management-bsh-2023-aabb-shot",
+      "title": "Acute & Delayed Transfusion Reactions Total Management (BSH 2023 / AABB / SHOT)",
+      "page": "/kb/pathways/acute-delayed-transfusion-reactions-total-management-bsh-2023-aabb-shot.html"
     }
   ],
   "tables": [
@@ -199,16 +205,6 @@
       "label": "Merck Manual Professional, Complications of Transfusion",
       "kind": "web",
       "url": "https://www.merckmanuals.com/professional/hematology-and-oncology/transfusion-medicine/complications-of-transfusion"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 106-6",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c4",
-      "label": "Tables PDF, Table 113-2",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -957,6 +953,17 @@
           "label": "No"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "transfusion-reactions-fig1",
+      "type": "image",
+      "title": "Transfusion Reactions Action Protocol",
+      "src": "v1/kb/media/transfusion-reactions-fig1.webp",
+      "alt": "Protocol for stopping transfusion with panels for haemolytic, allergic, lung injury and overload reactions and treatments.",
+      "caption": "Transfusion reaction protocol with four reaction panels. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

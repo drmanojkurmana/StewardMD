@@ -1,6 +1,7 @@
 {
   "id": "tick_borne_relapsing_fever",
   "name": "Tick-borne relapsing fever",
+  "hyTerms": ["Borrelia hermsii","Borrelia duttonii","soft (argasid) Ornithodoros ticks","rustic cabins","antigenic variation","spirochaetaemia","afebrile interval","abrupt high fever","rigors","peripheral blood film","Giemsa or Wright staining","doxycycline","Jarisch-Herxheimer reaction","hypotension after the first antibiotic dose","meningism","cranial nerve palsies","Myocarditis","thrombocytopenia","Lumbar puncture","ceftriaxone","Louse-borne relapsing fever","Malaria","rodent and tick control"],
   "aliases": [
     "TBRF",
     "endemic relapsing fever",
@@ -110,6 +111,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of tick-borne relapsing fever."
+    },
+    {
+      "id": "tick_borne_relapsing_fever-relapsing-fever-louse-borne-tick-borne-borrelia-total-management-cdc-who-idsa",
+      "title": "Relapsing Fever (Louse-Borne & Tick-Borne Borrelia) Total Management (CDC / WHO / IDSA)",
+      "page": "/kb/pathways/relapsing-fever-louse-borne-tick-borne-borrelia-total-management-cdc-who-idsa.html"
     }
   ],
   "tables": [
@@ -461,6 +467,17 @@
           "cite": "c1"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "tick-borne-relapsing-fever-fig1",
+      "type": "image",
+      "title": "Tick-Borne Relapsing Fever Overview",
+      "src": "v1/kb/media/tick-borne-relapsing-fever-fig1.webp",
+      "alt": "Soft tick vector Ornithodoros, Wright-Giemsa blood smear showing extracellular Borrelia spirochetes, cyclical fever curve, and diagram of variable major protein switching on bacterial outer membrane.",
+      "caption": "Illustration of soft tick vector, spirochetemia, relapsing fever, and antigenic variation. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

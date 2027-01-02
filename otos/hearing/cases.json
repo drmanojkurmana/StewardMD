@@ -1,0 +1,1718 @@
+{
+ "v": 1,
+ "review": "ai_drafted",
+ "cases": [
+  {
+   "id": "normal-hearing",
+   "level": "mbbs",
+   "age": 22,
+   "sex": "m",
+   "story": {
+    "en": "A medical student attends for a pre-employment hearing check. He has no ear pain, discharge, tinnitus or trouble hearing in a noisy room. Both ears were cleared as healthy on his last visit two years ago.",
+    "hi": "एक मेडिकल छात्र नौकरी से पहले की श्रवण जाँच के लिए आया है। उसे कान में दर्द, स्राव (discharge), कान बजना (tinnitus) या शोर वाले कमरे में सुनने की कोई परेशानी नहीं है। दो साल पहले भी दोनों कान स्वस्थ पाए गए थे।"
+   },
+   "otoscopy": {
+    "R": {
+     "en": "Clear canal; intact pearly grey tympanic membrane with bright cone of light.",
+     "hi": "साफ़ कान की नली (canal); सुरक्षित मोती जैसी धूसर कर्णपटह (tympanic membrane), स्पष्ट प्रकाश शंकु (cone of light) के साथ।"
+    },
+    "L": {
+     "en": "Clear canal; intact pearly grey tympanic membrane with bright cone of light.",
+     "hi": "साफ़ कान की नली; सुरक्षित मोती जैसी धूसर कर्णपटह, स्पष्ट प्रकाश शंकु के साथ।"
+    }
+   },
+   "R": {
+    "bc": { "250": 5, "500": 5, "1000": 10, "2000": 10, "4000": 10 },
+    "ac": { "250": 5, "500": 10, "1000": 10, "2000": 10, "4000": 10, "8000": 15 },
+    "tymp": { "type": "A", "peak": 0, "sa": 0.8, "ecv": 1.2 },
+    "reflex": "present",
+    "sds": 100
+   },
+   "L": {
+    "bc": { "250": 5, "500": 5, "1000": 5, "2000": 10, "4000": 10 },
+    "ac": { "250": 10, "500": 10, "1000": 10, "2000": 10, "4000": 15, "8000": 15 },
+    "tymp": { "type": "A", "peak": -5, "sa": 0.9, "ecv": 1.3 },
+    "reflex": "present",
+    "sds": 100
+   },
+   "expect": { "rinneR": "positive", "rinneL": "positive", "weber": "centre" },
+   "dx": "normal-hearing",
+   "options": [
+    { "id": "normal-hearing", "label": { "en": "Normal bilateral hearing", "hi": "दोनों कानों में सामान्य श्रवण (normal hearing)" } },
+    { "id": "mild-presbycusis", "label": { "en": "Early age-related hearing loss", "hi": "उम्र संबंधी प्रारंभिक श्रवण हानि (presbycusis)" } },
+    { "id": "eustachian-dysfunction", "label": { "en": "Eustachian tube dysfunction", "hi": "यूस्टेशियन ट्यूब विकार (Eustachian tube dysfunction)" } },
+    { "id": "early-noise-loss", "label": { "en": "Early noise-induced notch", "hi": "शोर जनित प्रारंभिक गिरावट (noise-induced notch)" } }
+   ],
+   "why": {
+    "en": "Air and bone conduction thresholds are all below 20 dB HL in both ears with no air-bone gap, matching WHO 2021 normal hearing. Type A tympanograms, present reflexes and 100% speech discrimination confirm intact middle and inner ear pathways.",
+    "hi": "दोनों कानों में वायु चालन (air conduction, AC) और अस्थि चालन (bone conduction, BC) थ्रेशोल्ड 20 dB HL से कम हैं और कोई वायु-अस्थि अंतर (air-bone gap, ABG) नहीं है, जो WHO 2021 के अनुसार सामान्य श्रवण है। Type A टिम्पैनोग्राम (tympanogram), उपस्थित रिफ्लेक्स और 100% वाक् पहचान स्कोर (speech discrimination score, SDS) इसकी पुष्टि करते हैं।"
+   },
+   "whyNot": {
+    "mild-presbycusis": {
+     "en": "There is no bilateral high-frequency slope above 20 dB HL and the patient is 22 years old.",
+     "hi": "20 dB HL से ऊपर कोई उच्च-आवृत्ति (high-frequency) गिरावट नहीं है और रोगी की उम्र केवल 22 वर्ष है।"
+    },
+    "eustachian-dysfunction": {
+     "en": "Middle ear pressure is near 0 daPa (Type A), not negative (Type C), and there is no conductive gap.",
+     "hi": "मध्य कान का दाब 0 daPa के पास (Type A) है, ऋणात्मक (Type C) नहीं, और कोई चालक (conductive) अंतर नहीं है।"
+    },
+    "early-noise-loss": {
+     "en": "Thresholds at 4000 Hz are 10 to 15 dB HL, with no dip relative to 2000 and 8000 Hz.",
+     "hi": "4000 Hz पर थ्रेशोल्ड 10 से 15 dB HL हैं; 2000 और 8000 Hz की तुलना में कोई गिरावट नहीं है।"
+    }
+   },
+   "next": {
+    "en": "Reassure the student and issue fitness clearance. Repeat audiometry only if symptoms or noise exposure develop.",
+    "hi": "छात्र को आश्वस्त करें और फिटनेस क्लीयरेंस दें। लक्षण या तेज़ शोर के संपर्क में आने पर ही दोबारा ऑडियोमेट्री (audiometry) कराएं।"
+   },
+   "pearl": {
+    "en": "Under WHO 2021 grading, normal hearing is a better-ear four-frequency average (500, 1000, 2000 and 4000 Hz) below 20 dB HL.",
+    "hi": "WHO 2021 वर्गीकरण में, बेहतर कान का 4-आवृत्ति औसत (500, 1000, 2000 और 4000 Hz) 20 dB HL से कम होने पर श्रवण सामान्य माना जाता है।"
+   },
+   "sources": [
+    { "label": "WHO World Report on Hearing, 2021", "url": "https://www.who.int/publications/i/item/world-report-on-hearing" },
+    { "label": "BSA Pure-Tone Audiometry Recommended Procedure, 2018", "url": "https://www.thebsa.org.uk/wp-content/uploads/2018/11/OD104-32-Recommended-Procedure-Pure-Tone-Audiometry-August-2018-FINAL.pdf" }
+   ]
+  },
+  {
+   "id": "impacted-wax",
+   "level": "mbbs",
+   "age": 34,
+   "sex": "f",
+   "story": {
+    "en": "A teacher noticed a blocked right ear and muffled voice immediately after using cotton buds this morning. She has mild fullness but no fever, discharge or vertigo. Her left ear feels normal.",
+    "hi": "एक शिक्षिका को आज सुबह कॉटन बड इस्तेमाल करने के तुरंत बाद दाएँ कान में भारीपन और दबी हुई आवाज़ महसूस हुई। हल्का बंदपन है पर बुखार, स्राव (discharge) या चक्कर नहीं हैं। बायाँ कान सामान्य लग रहा है।"
+   },
+   "otoscopy": {
+    "R": {
+     "en": "External canal completely occluded by dark brown firm material; tympanic membrane not visible.",
+     "hi": "बाह्य कान की नली (external canal) गहरे भूरे सख्त पदार्थ से पूरी तरह बंद है; कर्णपटह (tympanic membrane) दिखाई नहीं दे रहा।"
+    },
+    "L": {
+     "en": "Clear canal; intact normal tympanic membrane.",
+     "hi": "साफ़ नली; सुरक्षित और सामान्य कर्णपटह।"
+    }
+   },
+   "R": {
+    "bc": { "250": 5, "500": 5, "1000": 10, "2000": 10, "4000": 10 },
+    "ac": { "250": 35, "500": 35, "1000": 40, "2000": 35, "4000": 40, "8000": 40 },
+    "tymp": { "type": "B", "peak": null, "sa": 0.0, "ecv": 0.4 },
+    "reflex": "absent",
+    "sds": 96
+   },
+   "L": {
+    "bc": { "250": 5, "500": 5, "1000": 5, "2000": 10, "4000": 10 },
+    "ac": { "250": 5, "500": 10, "1000": 10, "2000": 10, "4000": 10, "8000": 15 },
+    "tymp": { "type": "A", "peak": 0, "sa": 0.9, "ecv": 1.2 },
+    "reflex": "present",
+    "sds": 100
+   },
+   "expect": { "rinneR": "negative", "rinneL": "positive", "weber": "R" },
+   "dx": "impacted-wax",
+   "options": [
+    { "id": "impacted-wax", "label": { "en": "Impacted right ear wax", "hi": "दाएँ कान में जमा मैल (impacted wax)" } },
+    { "id": "right-ome", "label": { "en": "Right otitis media with effusion", "hi": "दाएँ कान में द्रव (otitis media with effusion)" } },
+    { "id": "dry-perforation", "label": { "en": "Right tympanic membrane perforation", "hi": "दाएँ कर्णपटह में छिद्र (perforation)" } },
+    { "id": "right-ssnhl", "label": { "en": "Right sudden sensorineural loss", "hi": "दाएँ कान में अचानक संवेदी-तंत्रिका हानि (SSNHL)" } }
+   ],
+   "why": {
+    "en": "The right ear shows a 30 dB conductive loss with normal BC, a flat Type B tympanogram and a low ear canal volume (0.4 mL, adult normal 0.9 to 2.0 mL). Together with an occluded canal on otoscopy, this indicates impacted cerumen.",
+    "hi": "दाएँ कान में सामान्य अस्थि चालन (BC) के साथ 30 dB का चालक अंतर (ABG), सपाट Type B टिम्पैनोग्राम और कम कान नली आयतन (ear canal volume, ECV 0.4 mL; वयस्कों में सामान्य 0.9 से 2.0 mL) है। बंद नली के साथ यह जमा हुआ मैल (impacted wax) दर्शाता है।"
+   },
+   "whyNot": {
+    "right-ome": {
+     "en": "OME gives a Type B trace with a normal ear canal volume, not a low volume of 0.4 mL, and the drum is usually visible.",
+     "hi": "OME में Type B ग्राफ़ के साथ सामान्य ECV मिलता है, 0.4 mL जैसा कम आयतन नहीं।"
+    },
+    "dry-perforation": {
+     "en": "A perforation produces a high ear canal volume (above 2.0 mL in adults), not a low one.",
+     "hi": "कर्णपटह में छिद्र होने पर ECV अधिक (वयस्कों में 2.0 mL से ऊपर) होता है, कम नहीं।"
+    },
+    "right-ssnhl": {
+     "en": "Right bone conduction is normal (5 to 10 dB HL), ruling out a sensorineural loss.",
+     "hi": "दाएँ कान का BC सामान्य (5 से 10 dB HL) है, जो संवेदी-तंत्रिका हानि (SNHL) को नकारता है।"
+    }
+   },
+   "next": {
+    "en": "Soften the wax with drops if hard, then remove under direct vision (microsuction or careful manual removal), avoiding irrigation if perforation is possible. Re-examine the drum and recheck hearing.",
+    "hi": "सख्त मैल को ड्रॉप्स से नरम करें, फिर सीधे देखकर (माइक्रोसक्शन या सावधानीपूर्वक हटाना) साफ करें। छिद्र की संभावना हो तो पानी से सिंचाई (irrigation) न करें, और बाद में कर्णपटह की दोबारा जाँच करें।"
+   },
+   "pearl": {
+    "en": "A flat Type B tympanogram always requires checking ear canal volume: low suggests wax or probe occlusion, normal suggests effusion, and high suggests a perforation or patent grommet.",
+    "hi": "सपाट Type B टिम्पैनोग्राम के साथ हमेशा ECV देखें: कम हो तो मैल या बंद प्रोब, सामान्य हो तो मध्य कान में द्रव, और अधिक हो तो छिद्र या खुला ग्रोमेट (grommet)।"
+   },
+   "sources": [
+    { "label": "BSA Tympanometry Guidance Portal", "url": "https://www.thebsa.org.uk/resources/" },
+    { "label": "StewardMD protocol: Otitis externa and ear wax" }
+   ]
+  },
+  {
+   "id": "ome-child",
+   "level": "mbbs",
+   "age": 5,
+   "sex": "m",
+   "story": {
+    "en": "A five-year-old boy is brought because his teacher says he often misses instructions and turns up the television volume. He has had several colds this winter but no ear pain, fever or discharge. Speech is slightly delayed.",
+    "hi": "एक 5 वर्षीय लड़के को लाया गया है क्योंकि शिक्षक के अनुसार वह अक्सर निर्देश चूक जाता है और टीवी की आवाज़ तेज़ कर देता है। इस सर्दी में उसे कई बार ज़ुकाम हुआ पर कान में दर्द, बुखार या स्राव नहीं था। बोली में हल्की देरी है।"
+   },
+   "otoscopy": {
+    "R": {
+     "en": "Clear canal; dull amber retracted tympanic membrane with visible fluid meniscus and reduced mobility.",
+     "hi": "साफ़ नली; धुंधला पीला-अंबर और भीतर खिंचा हुआ कर्णपटह, पीछे द्रव स्तर (fluid meniscus) और कम गतिशीलता के साथ।"
+    },
+    "L": {
+     "en": "Clear canal; dull amber retracted tympanic membrane with reduced mobility on insufflation.",
+     "hi": "साफ़ नली; धुंधला पीला-अंबर और भीतर खिंचा हुआ कर्णपटह, जिसकी गतिशीलता कम है।"
+    }
+   },
+   "R": {
+    "bc": { "250": 5, "500": 5, "1000": 5, "2000": 10, "4000": 10 },
+    "ac": { "250": 35, "500": 35, "1000": 35, "2000": 35, "4000": 40, "8000": 35 },
+    "tymp": { "type": "B", "peak": null, "sa": 0.0, "ecv": 0.8 },
+    "reflex": "absent",
+    "sds": 96
+   },
+   "L": {
+    "bc": { "250": 5, "500": 5, "1000": 5, "2000": 10, "4000": 10 },
+    "ac": { "250": 35, "500": 35, "1000": 35, "2000": 35, "4000": 35, "8000": 35 },
+    "tymp": { "type": "B", "peak": null, "sa": 0.0, "ecv": 0.9 },
+    "reflex": "absent",
+    "sds": 96
+   },
+   "expect": { "rinneR": "negative", "rinneL": "negative", "weber": "centre" },
+   "dx": "ome-child",
+   "options": [
+    { "id": "ome-child", "label": { "en": "Bilateral otitis media with effusion", "hi": "दोनों कानों में द्रव (otitis media with effusion)" } },
+    { "id": "bilateral-wax", "label": { "en": "Bilateral impacted cerumen", "hi": "दोनों कानों में जमा मैल (impacted cerumen)" } },
+    { "id": "congenital-snhl", "label": { "en": "Bilateral congenital sensorineural loss", "hi": "दोनों कानों की जन्मजात SNHL" } },
+    { "id": "bilateral-perforation", "label": { "en": "Bilateral dry eardrum perforations", "hi": "दोनों कर्णपटहों में सूखे छिद्र (perforations)" } }
+   ],
+   "why": {
+    "en": "Both ears show a symmetric 30 dB conductive loss with normal BC, flat Type B tympanograms and normal paediatric ear canal volumes (0.8 and 0.9 mL; typical child range 0.6 to 1.4 mL). Fluid behind an intact drum is classic for otitis media with effusion.",
+    "hi": "दोनों कानों में सामान्य BC के साथ समान 30 dB का चालक अंतर, सपाट Type B टिम्पैनोग्राम और बच्चे के लिए सामान्य ECV (0.8 और 0.9 mL; स्कूली बच्चों में 0.6 से 1.4 mL) है। सुरक्षित कर्णपटह के पीछे द्रव होना otitis media with effusion (OME) दर्शाता है।"
+   },
+   "whyNot": {
+    "bilateral-wax": {
+     "en": "The ear canals are clear and ear canal volumes are normal rather than low.",
+     "hi": "दोनों नलियाँ साफ़ हैं और ECV कम होने के बजाय सामान्य है।"
+    },
+    "congenital-snhl": {
+     "en": "Bone conduction thresholds are normal (5 to 10 dB HL) and tympanograms are flat rather than Type A.",
+     "hi": "BC थ्रेशोल्ड सामान्य (5 से 10 dB HL) हैं और टिम्पैनोग्राम Type A के बजाय सपाट (Type B) हैं।"
+    },
+    "bilateral-perforation": {
+     "en": "Both drums are intact and ear canal volumes are normal, not high.",
+     "hi": "दोनों कर्णपटह सुरक्षित हैं और ECV अधिक होने के बजाय सामान्य है।"
+    }
+   },
+   "next": {
+    "en": "Follow watchful waiting for 3 months with reassessment, advise clear communication at home and school, and consider grommets (with or without adenoidectomy) if persistent hearing loss impacts speech or learning.",
+    "hi": "3 महीने तक निगरानी (watchful waiting) और दोबारा जाँच करें। घर व स्कूल में साफ़ बोलकर संवाद करने की सलाह दें; यदि समस्या बनी रहे और बोली या पढ़ाई पर असर पड़े तो ग्रोमेट्स पर विचार करें।"
+   },
+   "pearl": {
+    "en": "Do not prescribe routine oral antibiotics, decongestants or antihistamines for uncomplicated OME in children.",
+    "hi": "बच्चों में बिना जटिलता वाले OME के लिए नियमित रूप से ओरल एंटीबायोटिक, डिकंजेस्टेंट या एंटीहिस्टामाइन न दें।"
+   },
+   "sources": [
+    { "label": "NICE NG233: Otitis media with effusion in under 12s, 2023", "url": "https://www.nice.org.uk/guidance/ng233" },
+    { "label": "BSA Tympanometry Guidance Portal", "url": "https://www.thebsa.org.uk/resources/" }
+   ]
+  },
+  {
+   "id": "dry-central-perforation",
+   "level": "mbbs",
+   "age": 29,
+   "sex": "f",
+   "story": {
+    "en": "A woman has reduced hearing in the left ear for three years after a childhood ear infection. The ear has stayed completely dry for over a year with no pain, vertigo or ringing. She wants to know if she can swim.",
+    "hi": "एक महिला को बचपन के कान के संक्रमण के बाद से 3 साल से बाएँ कान में कम सुनाई दे रहा है। एक साल से अधिक समय से कान पूरी तरह सूखा है और दर्द, चक्कर या टिनिटस नहीं है। वह जानना चाहती है कि क्या वह तैर सकती है।"
+   },
+   "otoscopy": {
+    "R": {
+     "en": "Clear canal; intact normal tympanic membrane.",
+     "hi": "साफ़ नली; सुरक्षित और सामान्य कर्णपटह।"
+    },
+    "L": {
+     "en": "Dry canal; moderate central perforation in the pars tensa with pale, healthy middle ear mucosa.",
+     "hi": "सूखी नली; pars tensa में मध्यम आकार का केंद्रीय छिद्र (central perforation) और पीछे हल्की स्वस्थ मध्य कान की श्लेष्मा (mucosa)।"
+    }
+   },
+   "R": {
+    "bc": { "250": 5, "500": 5, "1000": 5, "2000": 10, "4000": 10 },
+    "ac": { "250": 5, "500": 10, "1000": 10, "2000": 10, "4000": 10, "8000": 15 },
+    "tymp": { "type": "A", "peak": 0, "sa": 0.9, "ecv": 1.2 },
+    "reflex": "present",
+    "sds": 100
+   },
+   "L": {
+    "bc": { "250": 5, "500": 5, "1000": 10, "2000": 10, "4000": 10 },
+    "ac": { "250": 40, "500": 35, "1000": 35, "2000": 30, "4000": 30, "8000": 30 },
+    "tymp": { "type": "B", "peak": null, "sa": 0.0, "ecv": 3.4 },
+    "reflex": "absent",
+    "sds": 96
+   },
+   "expect": { "rinneR": "positive", "rinneL": "negative", "weber": "L" },
+   "dx": "dry-central-perforation",
+   "options": [
+    { "id": "dry-central-perforation", "label": { "en": "Dry central tympanic perforation", "hi": "सूखा केंद्रीय कर्णपटह छिद्र (central perforation)" } },
+    { "id": "left-ome", "label": { "en": "Left otitis media with effusion", "hi": "बाएँ कान में द्रव (OME)" } },
+    { "id": "ossicular-break", "label": { "en": "Left ossicular chain discontinuity", "hi": "बाएँ कान में अस्थिका विच्छेदन (ossicular discontinuity)" } },
+    { "id": "left-otosclerosis", "label": { "en": "Left-sided early otosclerosis", "hi": "बाएँ कान का प्रारंभिक ओटोस्क्लेरोसिस (otosclerosis)" } }
+   ],
+   "why": {
+    "en": "The left ear has a mild-to-moderate conductive loss (30 dB gap at 500 Hz) with normal BC, a flat Type B trace and a high ear canal volume (3.4 mL, adult normal 0.9 to 2.0 mL). The probe is measuring the canal plus the middle ear air space through the perforation.",
+    "hi": "बाएँ कान में सामान्य BC के साथ चालक अंतर (500 Hz पर 30 dB), सपाट Type B ग्राफ़ और अधिक ECV (3.4 mL; वयस्कों में सामान्य 0.9 से 2.0 mL) है। छिद्र के कारण प्रोब नली के साथ मध्य कान की वायु जगह को भी माप रहा है।"
+   },
+   "whyNot": {
+    "left-ome": {
+     "en": "OME keeps the ear canal volume normal, not elevated to 3.4 mL.",
+     "hi": "OME में ECV सामान्य रहता है, 3.4 mL तक नहीं बढ़ता।"
+    },
+    "ossicular-break": {
+     "en": "Ossicular discontinuity with an intact drum produces a deep Type Ad trace and typically a larger gap (45 to 60 dB).",
+     "hi": "सुरक्षित कर्णपटह के साथ अस्थिका विच्छेदन में गहरा Type Ad ग्राफ़ और प्रायः बड़ा अंतर (45 से 60 dB) मिलता है।"
+    },
+    "left-otosclerosis": {
+     "en": "Otosclerosis shows a shallow Type As curve with normal ear canal volume and an intact tympanic membrane.",
+     "hi": "ओटोस्क्लेरोसिस में सामान्य ECV के साथ उथला Type As ग्राफ़ और सुरक्षित कर्णपटह मिलता है।"
+    }
+   },
+   "next": {
+    "en": "Advise strict dry-ear precautions (no swimming without protection, cotton plug with petroleum jelly when bathing) and discuss elective tympanoplasty (myringoplasty) to close the drum and improve hearing.",
+    "hi": "कान सूखा रखने की सख्त सलाह दें (बिना सुरक्षा तैराकी न करें, नहाते समय बचाव रखें) और छिद्र बंद करने के लिए वैकल्पिक टिम्पैनोप्लास्टी (tympanoplasty) पर चर्चा करें।"
+   },
+   "pearl": {
+    "en": "An uncomplicated central perforation rarely causes an air-bone gap above 40 dB; a gap of 45 to 60 dB raises suspicion of ossicular involvement.",
+    "hi": "साधारण केंद्रीय छिद्र शायद ही कभी 40 dB से अधिक ABG देता है; 45 से 60 dB का अंतर अस्थिका क्षति (ossicular involvement) की ओर संकेत करता है।"
+   },
+   "sources": [
+    { "label": "BSA Tympanometry Guidance Portal", "url": "https://www.thebsa.org.uk/resources/" },
+    { "label": "StewardMD protocol: Chronic suppurative otitis media" }
+   ]
+  },
+  {
+   "id": "eustachian-tube-dysfunction",
+   "level": "mbbs",
+   "age": 27,
+   "sex": "m",
+   "story": {
+    "en": "An office worker reports popping and fullness in the right ear for two weeks after a heavy cold and a flight home. He has mild hearing muffling but no discharge, fever or spinning sensation. Symptoms ease briefly when he swallows.",
+    "hi": "एक दफ्तर कर्मचारी को तेज़ ज़ुकाम और हवाई यात्रा के बाद से 2 सप्ताह से दाएँ कान में भारीपन और पॉपिंग की शिकायत है। हल्का दबकर सुनाई देता है पर स्राव, बुखार या चक्कर नहीं हैं। निगलने पर कुछ पल राहत मिलती है।"
+   },
+   "otoscopy": {
+    "R": {
+     "en": "Clear canal; intact mildly retracted tympanic membrane with foreshortened handle of malleus and no fluid level.",
+     "hi": "साफ़ नली; सुरक्षित और हल्का अंदर खिंचा कर्णपटह, मैलियस (malleus) का हैंडल छोटा दिखता है और कोई द्रव स्तर नहीं है।"
+    },
+    "L": {
+     "en": "Clear canal; intact normal tympanic membrane.",
+     "hi": "साफ़ नली; सुरक्षित और सामान्य कर्णपटह।"
+    }
+   },
+   "R": {
+    "bc": { "250": 5, "500": 5, "1000": 5, "2000": 10, "4000": 10 },
+    "ac": { "250": 30, "500": 30, "1000": 25, "2000": 20, "4000": 20, "8000": 20 },
+    "tymp": { "type": "C", "peak": -230, "sa": 0.6, "ecv": 1.3 },
+    "reflex": "elevated",
+    "sds": 98
+   },
+   "L": {
+    "bc": { "250": 5, "500": 5, "1000": 5, "2000": 10, "4000": 10 },
+    "ac": { "250": 5, "500": 10, "1000": 10, "2000": 10, "4000": 10, "8000": 15 },
+    "tymp": { "type": "A", "peak": -10, "sa": 0.8, "ecv": 1.2 },
+    "reflex": "present",
+    "sds": 100
+   },
+   "expect": { "rinneR": "negative", "rinneL": "positive", "weber": "R" },
+   "dx": "eustachian-tube-dysfunction",
+   "options": [
+    { "id": "eustachian-tube-dysfunction", "label": { "en": "Right Eustachian tube dysfunction", "hi": "दायाँ यूस्टेशियन ट्यूब विकार (ETD)" } },
+    { "id": "right-otosclerosis", "label": { "en": "Right early otosclerosis", "hi": "दायाँ प्रारंभिक ओटोस्क्लेरोसिस" } },
+    { "id": "right-meniere", "label": { "en": "Early right Meniere disease", "hi": "प्रारंभिक दायाँ मेनियर रोग (Meniere disease)" } },
+    { "id": "right-ome", "label": { "en": "Established right middle ear effusion", "hi": "दाएँ मध्य कान में द्रव (OME)" } }
+   ],
+   "why": {
+    "en": "The right ear shows a mild low-frequency conductive loss (25 dB gap at 500 Hz) with normal BC and a Type C tympanogram peaking at -230 daPa with normal static admittance (0.6 mL). Negative middle ear pressure confirms Eustachian tube dysfunction.",
+    "hi": "दाएँ कान में सामान्य BC के साथ हल्का निम्न-आवृत्ति चालक अंतर (500 Hz पर 25 dB) और -230 daPa शिखर वाला Type C टिम्पैनोग्राम (सामान्य static admittance 0.6 mL) है। ऋणात्मक मध्य कान दाब यूस्टेशियन ट्यूब विकार की पुष्टि करता है।"
+   },
+   "whyNot": {
+    "right-otosclerosis": {
+     "en": "Otosclerosis shows a normal-pressure shallow Type As curve with absent reflexes, not negative pressure at -230 daPa.",
+     "hi": "ओटोस्क्लेरोसिस में -230 daPa दाब नहीं, बल्कि सामान्य दाब पर उथला Type As ग्राफ़ और अनुपस्थित रिफ्लेक्स मिलता है।"
+    },
+    "right-meniere": {
+     "en": "Meniere disease causes a low-frequency sensorineural loss with no air-bone gap and Type A tympanometry.",
+     "hi": "मेनियर रोग में निम्न-आवृत्ति संवेदी-तंत्रिका हानि होती है, जिसमें ABG नहीं होता और Type A टिम्पैनोग्राम मिलता है।"
+    },
+    "right-ome": {
+     "en": "Established effusion produces a flat Type B curve without a discernible pressure peak.",
+     "hi": "जमे हुए द्रव में कोई दाब शिखर नहीं होता और सपाट Type B ग्राफ़ मिलता है।"
+    }
+   },
+   "next": {
+    "en": "Offer nasal saline or intranasal corticosteroid spray if allergic rhinitis is present, gentle auto-inflation exercises, and review if symptoms persist beyond 6 to 8 weeks. In persistent unilateral adult cases, examine the nasopharynx.",
+    "hi": "एलर्जी होने पर नेज़ल सलाइन या इंट्रानेज़ल स्टेरॉयड स्प्रे दें, हल्का ऑटो-इन्फ्लेशन अभ्यास सिखाएं और 6 से 8 सप्ताह से अधिक बने रहने पर नासोफैरिंक्स (nasopharynx) की जाँच करें।"
+   },
+   "pearl": {
+    "en": "Always examine the postnasal space (nasopharynx) in an adult with persistent unilateral Eustachian tube dysfunction or OME to exclude a nasopharyngeal mass.",
+    "hi": "किसी वयस्क में लगातार एकतरफ़ा यूस्टेशियन ट्यूब विकार या OME होने पर नासोफैरिंक्स की जाँच ज़रूर करें ताकि किसी गाँठ को न छोड़ा जाए।"
+   },
+   "sources": [
+    { "label": "BSA Tympanometry Guidance Portal", "url": "https://www.thebsa.org.uk/resources/" }
+   ]
+  },
+  {
+   "id": "csom-ossicular-erosion",
+   "level": "mbbs",
+   "age": 38,
+   "sex": "m",
+   "story": {
+    "en": "A labourer reports years of intermittent foul-smelling right ear discharge and steadily worsening deafness on that side. He has had no vertigo or facial weakness. Drops helped temporarily but the discharge keeps returning.",
+    "hi": "एक मज़दूर को कई वर्षों से दाएँ कान से बदबूदार स्राव (discharge) और लगातार बढ़ता बहरापन है। उसे चक्कर या चेहरे की कमज़ोरी नहीं हुई। ड्रॉप्स से अस्थायी आराम मिलता है पर स्राव बार-बार लौट आता है।"
+   },
+   "otoscopy": {
+    "R": {
+     "en": "Scanty mucopus cleaned to reveal a large posterior-superior perforation with keratin debris in the attic region.",
+     "hi": "सफाई के बाद पश्च-ऊर्ध्व (posterior-superior) भाग में बड़ा छिद्र और एटिक (attic) क्षेत्र में केराटिन मलबा (keratin debris) दिखाई देता है।"
+    },
+    "L": {
+     "en": "Clear canal; intact normal tympanic membrane.",
+     "hi": "साफ़ नली; सुरक्षित और सामान्य कर्णपटह।"
+    }
+   },
+   "R": {
+    "bc": { "250": 10, "500": 10, "1000": 10, "2000": 15, "4000": 15 },
+    "ac": { "250": 55, "500": 60, "1000": 60, "2000": 55, "4000": 55, "8000": 55 },
+    "tymp": { "type": "B", "peak": null, "sa": 0.0, "ecv": 3.8 },
+    "reflex": "absent",
+    "sds": 92
+   },
+   "L": {
+    "bc": { "250": 5, "500": 5, "1000": 10, "2000": 10, "4000": 10 },
+    "ac": { "250": 5, "500": 10, "1000": 10, "2000": 10, "4000": 10, "8000": 15 },
+    "tymp": { "type": "A", "peak": 0, "sa": 0.8, "ecv": 1.2 },
+    "reflex": "present",
+    "sds": 100
+   },
+   "expect": { "rinneR": "negative", "rinneL": "positive", "weber": "R" },
+   "dx": "csom-ossicular-erosion",
+   "options": [
+    { "id": "csom-ossicular-erosion", "label": { "en": "CSOM with ossicular erosion", "hi": "CSOM और अस्थिका क्षरण (ossicular erosion)" } },
+    { "id": "dry-perforation-only", "label": { "en": "Simple dry central perforation", "hi": "साधारण सूखा केंद्रीय छिद्र" } },
+    { "id": "right-otosclerosis", "label": { "en": "Right otosclerosis", "hi": "दाएँ कान का ओटोस्क्लेरोसिस" } },
+    { "id": "right-ome", "label": { "en": "Right otitis media with effusion", "hi": "दाएँ कान में द्रव (OME)" } }
+   ],
+   "why": {
+    "en": "The right ear has a maximal conductive gap (50 dB at 500 Hz) with intact cochlear reserve, a flat Type B curve and a high ECV (3.8 mL). Together with foul-smelling discharge and attic keratin debris, this large gap points to ossicular erosion from chronic suppurative otitis media (likely cholesteatoma).",
+    "hi": "दाएँ कान में सामान्य BC के साथ बड़ा चालक अंतर (500 Hz पर 50 dB), सपाट Type B ग्राफ़ और अधिक ECV (3.8 mL) है। बदबूदार स्राव और एटिक केराटिन के साथ इतना बड़ा अंतर CSOM में अस्थिका क्षरण (संभावित कोलेस्टीटोमा, cholesteatoma) दर्शाता है।"
+   },
+   "whyNot": {
+    "dry-perforation-only": {
+     "en": "An uncomplicated central perforation rarely exceeds a 40 dB gap, and there would be no foul discharge or keratin debris.",
+     "hi": "साधारण सूखा छिद्र प्रायः 40 dB से अधिक अंतर नहीं देता और उसमें बदबूदार स्राव या केराटिन नहीं होता।"
+    },
+    "right-otosclerosis": {
+     "en": "Otosclerosis presents with an intact drum, Type As tympanogram and normal ear canal volume.",
+     "hi": "ओटोस्क्लेरोसिस में सुरक्षित कर्णपटह, Type As ग्राफ़ और सामान्य ECV मिलता है।"
+    },
+    "right-ome": {
+     "en": "OME has an intact drum, normal ear canal volume and no foul otorrhoea.",
+     "hi": "OME में कर्णपटह सुरक्षित, ECV सामान्य और कोई बदबूदार स्राव नहीं होता।"
+    }
+   },
+   "next": {
+    "en": "Arrange urgent ENT review with microsuction aural toilet, high-resolution CT of the temporal bones to map disease extent and plan mastoidectomy with ossicular reconstruction.",
+    "hi": "शीघ्र ENT परामर्श कराएं। माइक्रोसक्शन सफाई, टेम्पोरल बोन का हाई-रिज़ॉल्यूशन CT और अस्थिका पुनर्निर्माण सहित मास्टॉइडेक्टॉमी (mastoidectomy) की योजना बनाएं।"
+   },
+   "pearl": {
+    "en": "A conductive gap of 45 to 60 dB with a perforated drum strongly predicts ossicular discontinuity or erosion, most commonly of the long process of the incus.",
+    "hi": "छिद्र वाले कर्णपटह के साथ 45 से 60 dB का चालक अंतर अस्थिका क्षरण (सबसे अधिक इनकस के लॉन्ग प्रोसेस) की प्रबल संभावना दर्शाता है।"
+   },
+   "sources": [
+    { "label": "StewardMD protocol: Chronic suppurative otitis media" },
+    { "label": "BSA Tympanometry Guidance Portal", "url": "https://www.thebsa.org.uk/resources/" }
+   ]
+  },
+  {
+   "id": "ossicular-discontinuity",
+   "level": "mbbs",
+   "age": 24,
+   "sex": "m",
+   "story": {
+    "en": "A motorcyclist noticed persistent hearing loss in the left ear after a minor head knock six months ago. He had brief bleeding from the ear canal at the time, which stopped on its own. He now has no pain, discharge or dizziness.",
+    "hi": "एक बाइक चालक को 6 महीने पहले सिर में हल्की चोट के बाद से बाएँ कान में लगातार कम सुनाई दे रहा है। उस समय कान की नली से थोड़ा रक्तस्राव हुआ था जो अपने आप रुक गया। अब दर्द, स्राव या चक्कर नहीं हैं।"
+   },
+   "otoscopy": {
+    "R": {
+     "en": "Clear canal; intact normal tympanic membrane.",
+     "hi": "साफ़ नली; सुरक्षित और सामान्य कर्णपटह।"
+    },
+    "L": {
+     "en": "Clear canal; healed intact tympanic membrane with a normal light reflex and no effusion.",
+     "hi": "साफ़ नली; पूरी तरह भरा हुआ सुरक्षित कर्णपटह, सामान्य प्रकाश परावर्तन और बिना द्रव के।"
+    }
+   },
+   "R": {
+    "bc": { "250": 5, "500": 5, "1000": 10, "2000": 10, "4000": 10 },
+    "ac": { "250": 5, "500": 10, "1000": 10, "2000": 10, "4000": 10, "8000": 15 },
+    "tymp": { "type": "A", "peak": 0, "sa": 0.9, "ecv": 1.3 },
+    "reflex": "present",
+    "sds": 100
+   },
+   "L": {
+    "bc": { "250": 5, "500": 10, "1000": 10, "2000": 10, "4000": 15 },
+    "ac": { "250": 60, "500": 65, "1000": 65, "2000": 60, "4000": 60, "8000": 60 },
+    "tymp": { "type": "Ad", "peak": -5, "sa": 2.4, "ecv": 1.4 },
+    "reflex": "absent",
+    "sds": 96
+   },
+   "expect": { "rinneR": "positive", "rinneL": "negative", "weber": "L" },
+   "dx": "ossicular-discontinuity",
+   "options": [
+    { "id": "ossicular-discontinuity", "label": { "en": "Left ossicular discontinuity", "hi": "बायाँ अस्थिका विच्छेदन (ossicular discontinuity)" } },
+    { "id": "left-otosclerosis", "label": { "en": "Left-sided otosclerosis", "hi": "बाएँ कान का ओटोस्क्लेरोसिस" } },
+    { "id": "left-perforation", "label": { "en": "Persistent tympanic perforation", "hi": "बाएँ कर्णपटह में स्थायी छिद्र" } },
+    { "id": "left-tympanosclerosis", "label": { "en": "Left tympanosclerosis", "hi": "बाएँ कान का टिम्पैनोस्क्लेरोसिस (tympanosclerosis)" } }
+   ],
+   "why": {
+    "en": "The left ear shows a 55 dB conductive gap behind an intact drum with a hypermobile Type Ad tympanogram (static admittance 2.4 mL, adult normal 0.3 to 1.6 mL) and absent acoustic reflex. This pattern after trauma indicates ossicular discontinuity (most often incudostapedial joint separation).",
+    "hi": "सुरक्षित कर्णपटह के पीछे 55 dB का बड़ा चालक अंतर, अत्यधिक गतिशील Type Ad टिम्पैनोग्राम (static admittance 2.4 mL; वयस्कों में सामान्य 0.3 से 1.6 mL) और अनुपस्थित रिफ्लेक्स है। चोट के बाद यह अस्थिका विच्छेदन (अक्सर इनकूडोस्टेपीडियल जोड़ का टूटना) दर्शाता है।"
+   },
+   "whyNot": {
+    "left-otosclerosis": {
+     "en": "Otosclerosis produces a stiff, shallow Type As tympanogram (below 0.3 mL), not a deep Type Ad curve.",
+     "hi": "ओटोस्क्लेरोसिस में कठोर और उथला Type As ग्राफ़ (0.3 mL से कम) मिलता है, गहरा Type Ad नहीं।"
+    },
+    "left-perforation": {
+     "en": "The drum is intact and the ear canal volume is normal (1.4 mL), ruling out a perforation.",
+     "hi": "कर्णपटह सुरक्षित है और ECV सामान्य (1.4 mL) है।"
+    },
+    "left-tympanosclerosis": {
+     "en": "Tympanosclerosis stiffens the middle ear, giving white chalky plaques and a Type As curve.",
+     "hi": "टिम्पैनोस्क्लेरोसिस मध्य कान को कठोर करता है, जिसमें सफ़ेद चॉक जैसे धब्बे और Type As ग्राफ़ मिलता है।"
+    }
+   },
+   "next": {
+    "en": "Order a high-resolution CT scan of the temporal bones to inspect the ossicular chain and discuss exploratory tympanotomy with ossiculoplasty or a hearing aid.",
+    "hi": "अस्थिका शृंखला देखने के लिए टेम्पोरल बोन का हाई-रिज़ॉल्यूशन CT कराएं और ऑसिकुलोप्लास्टी (ossiculoplasty) या श्रवण यंत्र (hearing aid) पर चर्चा करें।"
+   },
+   "pearl": {
+    "en": "A maximal conductive loss (50 to 60 dB) behind an intact tympanic membrane with a Type Ad curve is classic for ossicular discontinuity; remember a thin, flaccid monomeric drum can also produce Type Ad.",
+    "hi": "सुरक्षित कर्णपटह के पीछे 50 से 60 dB का बड़ा चालक अंतर और Type Ad ग्राफ़ अस्थिका विच्छेदन का प्रमुख संकेत है; पतला ढीला कर्णपटह भी Type Ad दे सकता है।"
+   },
+   "sources": [
+    { "label": "BSA Tympanometry Guidance Portal", "url": "https://www.thebsa.org.uk/resources/" }
+   ]
+  },
+  {
+   "id": "tympanosclerosis",
+   "level": "mbbs",
+   "age": 41,
+   "sex": "f",
+   "story": {
+    "en": "A woman has slowly reduced hearing in the right ear for several years. She recalls repeated childhood ear infections and a brief period with a grommet at age eight. There is no current discharge, pain or vertigo.",
+    "hi": "एक महिला को कई वर्षों से दाएँ कान में धीरे-धीरे कम सुनाई दे रहा है। बचपन में उसे बार-बार कान का संक्रमण हुआ था और 8 वर्ष की उम्र में ग्रोमेट लगाया गया था। अभी कोई स्राव, दर्द या चक्कर नहीं है।"
+   },
+   "otoscopy": {
+    "R": {
+     "en": "Clear canal; intact thickened tympanic membrane with discrete horseshoe-shaped chalky white plaques.",
+     "hi": "साफ़ नली; सुरक्षित और मोटा कर्णपटह जिस पर घोड़े की नाल जैसे सफ़ेद चॉक के धब्बे (chalky white plaques) हैं।"
+    },
+    "L": {
+     "en": "Clear canal; intact normal tympanic membrane.",
+     "hi": "साफ़ नली; सुरक्षित और सामान्य कर्णपटह।"
+    }
+   },
+   "R": {
+    "bc": { "250": 5, "500": 10, "1000": 10, "2000": 10, "4000": 15 },
+    "ac": { "250": 40, "500": 45, "1000": 40, "2000": 40, "4000": 40, "8000": 40 },
+    "tymp": { "type": "As", "peak": -5, "sa": 0.2, "ecv": 1.2 },
+    "reflex": "absent",
+    "sds": 96
+   },
+   "L": {
+    "bc": { "250": 5, "500": 5, "1000": 10, "2000": 10, "4000": 10 },
+    "ac": { "250": 10, "500": 10, "1000": 10, "2000": 10, "4000": 15, "8000": 15 },
+    "tymp": { "type": "A", "peak": 0, "sa": 0.8, "ecv": 1.2 },
+    "reflex": "present",
+    "sds": 100
+   },
+   "expect": { "rinneR": "negative", "rinneL": "positive", "weber": "R" },
+   "dx": "tympanosclerosis",
+   "options": [
+    { "id": "tympanosclerosis", "label": { "en": "Right tympanosclerosis", "hi": "दाएँ कान का टिम्पैनोस्क्लेरोसिस (tympanosclerosis)" } },
+    { "id": "right-otosclerosis", "label": { "en": "Right otosclerosis", "hi": "दाएँ कान का ओटोस्क्लेरोसिस" } },
+    { "id": "ossicular-discontinuity", "label": { "en": "Right ossicular discontinuity", "hi": "दायाँ अस्थिका विच्छेदन" } },
+    { "id": "right-ome", "label": { "en": "Right otitis media with effusion", "hi": "दाएँ कान में द्रव (OME)" } }
+   ],
+   "why": {
+    "en": "The right ear shows a moderate conductive loss (35 dB gap at 500 Hz) with normal BC, a stiff Type As tympanogram (static admittance 0.2 mL) and absent reflex. Distinct chalky white plaques after childhood otitis and grommet insertion identify tympanosclerosis.",
+    "hi": "दाएँ कान में सामान्य BC के साथ मध्यम चालक अंतर (500 Hz पर 35 dB), कठोर Type As टिम्पैनोग्राम (sa 0.2 mL) और अनुपस्थित रिफ्लेक्स है। बचपन के संक्रमण व ग्रोमेट के बाद कर्णपटह पर सफ़ेद चॉक जैसे धब्बे टिम्पैनोस्क्लेरोसिस की पहचान हैं।"
+   },
+   "whyNot": {
+    "right-otosclerosis": {
+     "en": "Otosclerosis occurs behind a normal-looking drum without chalky plaques and typically produces a Carhart notch at 2000 Hz.",
+     "hi": "ओटोस्क्लेरोसिस में कर्णपटह सामान्य दिखता है और प्रायः 2000 Hz पर Carhart notch मिलता है।"
+    },
+    "ossicular-discontinuity": {
+     "en": "Discontinuity gives a hypermobile Type Ad tympanogram, not a stiff Type As trace.",
+     "hi": "अस्थिका विच्छेदन में अत्यधिक गतिशील Type Ad ग्राफ़ मिलता है, उथला Type As नहीं।"
+    },
+    "right-ome": {
+     "en": "OME yields a flat Type B curve, not a peaked Type As curve.",
+     "hi": "OME में सपाट Type B ग्राफ़ मिलता है, शिखर वाला Type As नहीं।"
+    }
+   },
+   "next": {
+    "en": "Assess functional impact; offer a hearing aid first-line if hearing loss troubles the patient. Reserve tympanotomy and ossiculoplasty for selected cases after CT temporal bone evaluation.",
+    "hi": "श्रवण हानि के प्रभाव का आकलन करें और पहले विकल्प के रूप में श्रवण यंत्र (hearing aid) दें। CT टेम्पोरल बोन के बाद चुने हुए मामलों में ही शल्य चिकित्सा पर विचार करें।"
+   },
+   "pearl": {
+    "en": "Myringosclerosis confined to the drum rarely causes significant hearing loss; a 35 dB conductive gap suggests extension of sclerotic plaques onto the ossicular chain.",
+    "hi": "केवल कर्णपटह तक सीमित मायरिंगोस्क्लेरोसिस (myringosclerosis) प्रायः बड़ा बहरापन नहीं देता; 35 dB का अंतर अस्थिकाओं तक फैलाव का संकेत है।"
+   },
+   "sources": [
+    { "label": "BSA Tympanometry Guidance Portal", "url": "https://www.thebsa.org.uk/resources/" }
+   ]
+  },
+  {
+   "id": "otosclerosis",
+   "level": "mbbs",
+   "age": 31,
+   "sex": "f",
+   "story": {
+    "en": "A woman presents with slowly progressive right-sided hearing loss over three years that seemed to worsen during her last pregnancy. She mentions hearing speech somewhat better in noisy rooms. Her mother had ear surgery for hearing loss in her thirties.",
+    "hi": "एक महिला को 3 साल से दाएँ कान में धीरे-धीरे बढ़ता बहरापन है जो पिछली गर्भावस्था के दौरान और बढ़ गया। उसे शोर वाले कमरों में बातचीत थोड़ी बेहतर सुनाई देती है। उसकी माँ की भी 30 के दशक में कान की सर्जरी हुई थी।"
+   },
+   "otoscopy": {
+    "R": {
+     "en": "Clear canal; intact normal tympanic membrane with normal mobility.",
+     "hi": "साफ़ नली; सुरक्षित और सामान्य कर्णपटह, सामान्य गतिशीलता के साथ।"
+    },
+    "L": {
+     "en": "Clear canal; intact normal tympanic membrane.",
+     "hi": "साफ़ नली; सुरक्षित और सामान्य कर्णपटह।"
+    }
+   },
+   "R": {
+    "bc": { "250": 10, "500": 10, "1000": 15, "2000": 25, "4000": 10 },
+    "ac": { "250": 50, "500": 50, "1000": 50, "2000": 55, "4000": 40, "8000": 35 },
+    "tymp": { "type": "As", "peak": 0, "sa": 0.2, "ecv": 1.3 },
+    "reflex": "absent",
+    "sds": 96
+   },
+   "L": {
+    "bc": { "250": 5, "500": 5, "1000": 10, "2000": 10, "4000": 10 },
+    "ac": { "250": 10, "500": 10, "1000": 10, "2000": 10, "4000": 10, "8000": 15 },
+    "tymp": { "type": "A", "peak": 0, "sa": 0.8, "ecv": 1.2 },
+    "reflex": "present",
+    "sds": 100
+   },
+   "expect": { "rinneR": "negative", "rinneL": "positive", "weber": "R" },
+   "dx": "otosclerosis",
+   "options": [
+    { "id": "otosclerosis", "label": { "en": "Right otosclerosis", "hi": "दाएँ कान का ओटोस्क्लेरोसिस (otosclerosis)" } },
+    { "id": "tympanosclerosis", "label": { "en": "Right tympanosclerosis", "hi": "दाएँ कान का टिम्पैनोस्क्लेरोसिस" } },
+    { "id": "ossicular-discontinuity", "label": { "en": "Right ossicular discontinuity", "hi": "दायाँ अस्थिका विच्छेदन" } },
+    { "id": "scds", "label": { "en": "Superior canal dehiscence", "hi": "सुपीरियर कैनाल डिहिसेंस (SCDS)" } }
+   ],
+   "why": {
+    "en": "The right ear has a 40 dB conductive gap at 500 Hz behind a normal drum, a Carhart notch at 2000 Hz (BC dips to 25 dB HL), a shallow Type As tympanogram (0.2 mL) and absent stapedial reflex. Family history and pregnancy progression support otosclerosis.",
+    "hi": "सामान्य कर्णपटह के पीछे दाएँ कान में 500 Hz पर 40 dB का चालक अंतर, 2000 Hz पर Carhart notch (BC 25 dB HL तक गिरावट), उथला Type As टिम्पैनोग्राम (0.2 mL) और अनुपस्थित स्टेपीडियल रिफ्लेक्स है। पारिवारिक इतिहास और गर्भावस्था में बढ़ना ओटोस्क्लेरोसिस दर्शाते हैं।"
+   },
+   "whyNot": {
+    "tympanosclerosis": {
+     "en": "There are no chalky plaques or history of childhood otitis media or grommets.",
+     "hi": "कर्णपटह पर सफ़ेद चॉक जैसे धब्बे या बचपन के संक्रमण का इतिहास नहीं है।"
+    },
+    "ossicular-discontinuity": {
+     "en": "Discontinuity gives a deep Type Ad tympanogram, not a stiff Type As trace.",
+     "hi": "अस्थिका विच्छेदन में गहरा Type Ad ग्राफ़ मिलता है, उथला Type As नहीं।"
+    },
+    "scds": {
+     "en": "Superior canal dehiscence preserves stapedial reflexes and gives a Type A tympanogram with negative low-frequency BC.",
+     "hi": "SCDS में स्टेपीडियल रिफ्लेक्स बना रहता है और ऋणात्मक निम्न-आवृत्ति BC के साथ Type A टिम्पैनोग्राम मिलता है।"
+    }
+   },
+   "next": {
+    "en": "Discuss management options: a hearing aid (non-surgical) or stapedotomy with a prosthesis. Consider HRCT temporal bone if imaging is planned before surgery.",
+    "hi": "उपचार विकल्पों पर चर्चा करें: श्रवण यंत्र (गैर-शल्य) या प्रोस्थेसिस के साथ स्टेपीडोटॉमी (stapedotomy)। सर्जरी से पहले आवश्यकता हो तो HRCT टेम्पोरल बोन कराएं।"
+   },
+   "pearl": {
+    "en": "The Carhart notch is a mechanical artifact in bone conduction centered at 2000 Hz (about 15 dB); it usually improves after successful stapedotomy.",
+    "hi": "Carhart notch 2000 Hz पर अस्थि चालन में लगभग 15 dB की यांत्रिक (mechanical) गिरावट है, जो सफल स्टेपीडोटॉमी के बाद सामान्यतः सुधर जाती है।"
+   },
+   "sources": [
+    { "label": "BSA Tympanometry Guidance Portal", "url": "https://www.thebsa.org.uk/resources/" },
+    { "label": "BSA Pure-Tone Audiometry Recommended Procedure, 2018", "url": "https://www.thebsa.org.uk/wp-content/uploads/2018/11/OD104-32-Recommended-Procedure-Pure-Tone-Audiometry-August-2018-FINAL.pdf" }
+   ]
+  },
+  {
+   "id": "presbycusis",
+   "level": "mbbs",
+   "age": 72,
+   "sex": "m",
+   "story": {
+    "en": "A retired clerk reports gradual difficulty hearing his grandchildren and following conversations in crowded family gatherings over five years. He worked in a quiet office and denies ear discharge, vertigo or sudden changes. Both ears feel equally affected.",
+    "hi": "एक सेवानिवृत्त क्लर्क को 5 वर्षों से पोतों की आवाज़ और भीड़-भाड़ वाले पारिवारिक आयोजनों में बातचीत समझने में धीरे-धीरे कठिनाई हो रही है। उन्होंने शांत दफ्तर में काम किया था और स्राव, चक्कर या अचानक बदलाव से इनकार करते हैं।"
+   },
+   "otoscopy": {
+    "R": {
+     "en": "Clear canal; intact slightly dull but normal tympanic membrane.",
+     "hi": "साफ़ नली; सुरक्षित और सामान्य कर्णपटह।"
+    },
+    "L": {
+     "en": "Clear canal; intact slightly dull but normal tympanic membrane.",
+     "hi": "साफ़ नली; सुरक्षित और सामान्य कर्णपटह।"
+    }
+   },
+   "R": {
+    "bc": { "250": 15, "500": 20, "1000": 25, "2000": 40, "4000": 55 },
+    "ac": { "250": 15, "500": 20, "1000": 25, "2000": 40, "4000": 60, "8000": 70 },
+    "tymp": { "type": "A", "peak": 0, "sa": 0.7, "ecv": 1.3 },
+    "reflex": "present",
+    "sds": 84
+   },
+   "L": {
+    "bc": { "250": 15, "500": 20, "1000": 25, "2000": 40, "4000": 55 },
+    "ac": { "250": 20, "500": 20, "1000": 30, "2000": 40, "4000": 60, "8000": 70 },
+    "tymp": { "type": "A", "peak": -5, "sa": 0.7, "ecv": 1.3 },
+    "reflex": "present",
+    "sds": 82
+   },
+   "expect": { "rinneR": "positive", "rinneL": "positive", "weber": "centre" },
+   "dx": "presbycusis",
+   "options": [
+    { "id": "presbycusis", "label": { "en": "Bilateral presbycusis", "hi": "दोनों कानों में प्रेस्बीक्यूसिस (presbycusis)" } },
+    { "id": "noise-induced-hl", "label": { "en": "Noise-induced hearing loss", "hi": "शोर जनित श्रवण हानि (NIHL)" } },
+    { "id": "bilateral-ome", "label": { "en": "Bilateral middle ear effusion", "hi": "दोनों कानों में द्रव (OME)" } },
+    { "id": "ototoxicity", "label": { "en": "Drug-induced ototoxicity", "hi": "दवा जनित ऑटोटॉक्सिसिटी (ototoxicity)" } }
+   ],
+   "why": {
+    "en": "Both ears show a symmetric, steadily sloping high-frequency sensorineural loss (20 dB at 500 Hz down to 70 dB at 8000 Hz) with no air-bone gap, Type A tympanograms and present reflexes. With quiet occupational history and age 72, this matches presbycusis.",
+    "hi": "दोनों कानों में समान और लगातार गिरती उच्च-आवृत्ति SNHL (500 Hz पर 20 dB से 8000 Hz पर 70 dB तक) है, जिसमें कोई ABG नहीं, Type A टिम्पैनोग्राम और उपस्थित रिफ्लेक्स हैं। 72 वर्ष की उम्र और शांत कार्य वातावरण के साथ यह प्रेस्बीक्यूसिस है।"
+   },
+   "whyNot": {
+    "noise-induced-hl": {
+     "en": "Noise damage characteristically notches at 4000 Hz with recovery at 8000 Hz; here 8000 Hz is the worst frequency.",
+     "hi": "NIHL में 4000 Hz पर गिरावट और 8000 Hz पर सुधार होता है; यहाँ 8000 Hz सबसे खराब है।"
+    },
+    "bilateral-ome": {
+     "en": "There is no air-bone gap and both tympanograms are Type A, not Type B.",
+     "hi": "कोई ABG नहीं है और दोनों टिम्पैनोग्राम Type B के बजाय Type A हैं।"
+    },
+    "ototoxicity": {
+     "en": "There is no history of aminoglycosides, platinum chemotherapy or loop diuretics.",
+     "hi": "एमिनोग्लाइकोसाइड्स, प्लैटिनम कीमोथेरेपी या लूप डाइयूरेटिक्स का कोई इतिहास नहीं है।"
+    }
+   },
+   "next": {
+    "en": "Recommend bilateral hearing aids, counselling on communication strategies (facing the speaker, reducing background noise), and follow-up review for fit and benefit.",
+    "hi": "दोनों कानों के लिए श्रवण यंत्रों की सलाह दें, स्पष्ट संवाद के उपाय बताएं (बोलने वाले की ओर मुख करें, पृष्ठभूमि शोर कम करें) और फिटिंग की समीक्षा हेतु फ़ॉलो-अप रखें।"
+   },
+   "pearl": {
+    "en": "WHO 2021 grades this patient's better-ear 4-frequency PTA (20, 25, 40, 60 = 36.25 dB HL) as moderate hearing loss (35 to <50 dB HL).",
+    "hi": "WHO 2021 के अनुसार, इस रोगी का बेहतर कान का 4-आवृत्ति औसत (20, 25, 40, 60 = 36.25 dB HL) मध्यम श्रवण हानि (35 से <50 dB HL) है।"
+   },
+   "sources": [
+    { "label": "WHO World Report on Hearing, 2021", "url": "https://www.who.int/publications/i/item/world-report-on-hearing" }
+   ]
+  },
+  {
+   "id": "noise-induced-hl",
+   "level": "mbbs",
+   "age": 48,
+   "sex": "m",
+   "story": {
+    "en": "A textile loom operator who rarely wears ear protection reports faint bilateral ringing and difficulty picking up consonants in background noise. He has no ear pain, discharge or dizziness. His hearing seems stable week to week.",
+    "hi": "एक कपड़ा मिल ऑपरेटर जो शायद ही कभी कान की सुरक्षा पहनता है, दोनों कानों में हल्के टिनिटस और शोर में व्यंजन ध्वनियाँ समझने में कठिनाई बताता है। दर्द, स्राव या चक्कर नहीं हैं।"
+   },
+   "otoscopy": {
+    "R": {
+     "en": "Clear canal; intact normal tympanic membrane.",
+     "hi": "साफ़ नली; सुरक्षित और सामान्य कर्णपटह।"
+    },
+    "L": {
+     "en": "Clear canal; intact normal tympanic membrane.",
+     "hi": "साफ़ नली; सुरक्षित और सामान्य कर्णपटह।"
+    }
+   },
+   "R": {
+    "bc": { "250": 10, "500": 10, "1000": 10, "2000": 15, "4000": 55 },
+    "ac": { "250": 10, "500": 10, "1000": 15, "2000": 15, "4000": 55, "8000": 25 },
+    "tymp": { "type": "A", "peak": 0, "sa": 0.9, "ecv": 1.3 },
+    "reflex": "present",
+    "sds": 92
+   },
+   "L": {
+    "bc": { "250": 10, "500": 10, "1000": 15, "2000": 15, "4000": 50 },
+    "ac": { "250": 10, "500": 10, "1000": 15, "2000": 20, "4000": 55, "8000": 25 },
+    "tymp": { "type": "A", "peak": -5, "sa": 0.8, "ecv": 1.2 },
+    "reflex": "present",
+    "sds": 92
+   },
+   "expect": { "rinneR": "positive", "rinneL": "positive", "weber": "centre" },
+   "dx": "noise-induced-hl",
+   "options": [
+    { "id": "noise-induced-hl", "label": { "en": "Noise-induced hearing loss", "hi": "शोर जनित श्रवण हानि (NIHL)" } },
+    { "id": "presbycusis", "label": { "en": "Age-related hearing loss", "hi": "उम्र संबंधी श्रवण हानि (presbycusis)" } },
+    { "id": "carhart-otosclerosis", "label": { "en": "Bilateral otosclerosis", "hi": "दोनों कानों का ओटोस्क्लेरोसिस" } },
+    { "id": "ototoxicity", "label": { "en": "Aminoglycoside ototoxicity", "hi": "एमिनोग्लाइकोसाइड ऑटोटॉक्सिसिटी" } }
+   ],
+   "why": {
+    "en": "Both ears show a symmetric sensorineural dip sharply centered at 4000 Hz (55 dB HL) with clear recovery at 8000 Hz (25 dB HL) and no air-bone gap. Occupational noise exposure without protection confirms noise-induced hearing loss.",
+    "hi": "दोनों कानों में 4000 Hz पर 55 dB HL की तीखी संवेदी-तंत्रिका गिरावट और 8000 Hz पर स्पष्ट सुधार (25 dB HL) है, और कोई ABG नहीं है। बिना सुरक्षा तेज़ शोर के व्यावसायिक संपर्क से NIHL की पुष्टि होती है।"
+   },
+   "whyNot": {
+    "presbycusis": {
+     "en": "Presbycusis slopes continuously downwards and is worse at 8000 Hz than at 4000 Hz.",
+     "hi": "प्रेस्बीक्यूसिस में 8000 Hz 4000 Hz से अधिक खराब होता है, वहाँ सुधार नहीं होता।"
+    },
+    "carhart-otosclerosis": {
+     "en": "The Carhart notch is a bone-conduction dip at 2000 Hz with a conductive gap and Type As tympanogram.",
+     "hi": "Carhart notch 2000 Hz पर BC में होता है और उसके साथ ABG व Type As ग्राफ़ मिलता है।"
+    },
+    "ototoxicity": {
+     "en": "Ototoxicity usually produces a broad high-frequency drop worst at 8000 Hz without a 4000 Hz notch recovery.",
+     "hi": "ऑटोटॉक्सिसिटी में प्रायः 8000 Hz सबसे अधिक प्रभावित होता है।"
+    }
+   },
+   "next": {
+    "en": "Enforce consistent hearing protection at work, arrange workplace noise monitoring and annual audiometry to track stability, and offer tinnitus counselling.",
+    "hi": "कार्यस्थल पर नियमित कान सुरक्षा सुनिश्चित करें, वार्षिक ऑडियोमेट्री से निगरानी रखें और टिनिटस परामर्श दें।"
+   },
+   "pearl": {
+    "en": "The classic noise notch lies between 3000 and 6000 Hz (deepest at 4000 Hz) with recovery at 8000 Hz; prolonged heavy exposure eventually flattens the recovery.",
+    "hi": "क्लासिक शोर नॉच 3000 से 6000 Hz (सबसे गहरा 4000 Hz) पर होता है और 8000 Hz पर सुधार दिखता है।"
+   },
+   "sources": [
+    { "label": "BSA Pure-Tone Audiometry Recommended Procedure, 2018", "url": "https://www.thebsa.org.uk/wp-content/uploads/2018/11/OD104-32-Recommended-Procedure-Pure-Tone-Audiometry-August-2018-FINAL.pdf" }
+   ]
+  },
+  {
+   "id": "ototoxicity",
+   "level": "mbbs",
+   "age": 44,
+   "sex": "f",
+   "story": {
+    "en": "A woman who completed three cycles of intravenous chemotherapy two months ago reports new bilateral high-pitched ringing and muffled speech in both ears. She has no history of noise exposure, ear infections or trauma. Both ears worsened together.",
+    "hi": "एक महिला ने दो महीने पहले नसों में दी जाने वाली कीमोथेरेपी (intravenous chemotherapy) के 3 चक्र पूरे किए थे और अब दोनों कानों में तेज़ सीटी जैसी आवाज़ (tinnitus) व दबी हुई बोली सुनने की शिकायत है। शोर, संक्रमण या चोट का इतिहास नहीं है।"
+   },
+   "otoscopy": {
+    "R": {
+     "en": "Clear canal; intact normal tympanic membrane.",
+     "hi": "साफ़ नली; सुरक्षित और सामान्य कर्णपटह।"
+    },
+    "L": {
+     "en": "Clear canal; intact normal tympanic membrane.",
+     "hi": "साफ़ नली; सुरक्षित और सामान्य कर्णपटह।"
+    }
+   },
+   "R": {
+    "bc": { "250": 10, "500": 15, "1000": 20, "2000": 50, "4000": 75 },
+    "ac": { "250": 10, "500": 15, "1000": 20, "2000": 50, "4000": 75, "8000": 85 },
+    "tymp": { "type": "A", "peak": 0, "sa": 0.8, "ecv": 1.2 },
+    "reflex": "present",
+    "sds": 76
+   },
+   "L": {
+    "bc": { "250": 10, "500": 15, "1000": 20, "2000": 45, "4000": 70 },
+    "ac": { "250": 10, "500": 15, "1000": 25, "2000": 50, "4000": 75, "8000": 85 },
+    "tymp": { "type": "A", "peak": -5, "sa": 0.8, "ecv": 1.2 },
+    "reflex": "present",
+    "sds": 76
+   },
+   "expect": { "rinneR": "positive", "rinneL": "positive", "weber": "centre" },
+   "dx": "ototoxicity",
+   "options": [
+    { "id": "ototoxicity", "label": { "en": "Drug-induced ototoxicity", "hi": "दवा जनित ऑटोटॉक्सिसिटी (ototoxicity)" } },
+    { "id": "presbycusis", "label": { "en": "Age-related hearing loss", "hi": "उम्र संबंधी श्रवण हानि (presbycusis)" } },
+    { "id": "noise-induced-hl", "label": { "en": "Noise-induced hearing loss", "hi": "शोर जनित श्रवण हानि (NIHL)" } },
+    { "id": "bilateral-meniere", "label": { "en": "Bilateral Meniere disease", "hi": "दोनों कानों का मेनियर रोग" } }
+   ],
+   "why": {
+    "en": "Both ears show a steep, symmetric high-frequency sensorineural drop (15 dB at 500 Hz plunging to 85 dB at 8000 Hz) with no air-bone gap and Type A tympanograms, developing shortly after systemic chemotherapy. Outer hair cells in the basal cochlear turn are affected first.",
+    "hi": "कीमोथेरेपी के तुरंत बाद दोनों कानों में तेज़ और समान उच्च-आवृत्ति SNHL (500 Hz पर 15 dB से 8000 Hz पर 85 dB तक) हुआ है, बिना किसी ABG के। कॉक्लिया (cochlea) के बेसल टर्न की बाहरी हेयर कोशिकाएँ (outer hair cells) पहले प्रभावित होती हैं।"
+   },
+   "whyNot": {
+    "presbycusis": {
+     "en": "Presbycusis progresses slowly over years in older adults, not abruptly at age 44 after chemotherapy.",
+     "hi": "प्रेस्बीक्यूसिस अधिक उम्र में वर्षों में धीरे-धीरे बढ़ता है, 44 वर्ष की आयु में कीमोथेरेपी के बाद अचानक नहीं।"
+    },
+    "noise-induced-hl": {
+     "en": "There is no noise exposure and no recovery at 8000 Hz.",
+     "hi": "शोर का इतिहास नहीं है और 8000 Hz पर सुधार नहीं है।"
+    },
+    "bilateral-meniere": {
+     "en": "Meniere disease starts with fluctuating low-frequency loss and episodic vertigo.",
+     "hi": "मेनियर रोग में शुरुआत में निम्न-आवृत्ति बहरापन और चक्कर के दौरे होते हैं।"
+    }
+   },
+   "next": {
+    "en": "Alert the oncology team before further cycles to review dosing or alternatives, avoid additional ototoxic drugs (for example aminoglycosides), and arrange hearing aid and tinnitus support.",
+    "hi": "अगले चक्र से पहले ऑन्कोलॉजी टीम को सूचित करें ताकि खुराक या विकल्प की समीक्षा हो, अन्य ऑटोटॉक्सिक दवाओं से बचें और श्रवण यंत्र व टिनिटस सहायता प्रदान करें।"
+   },
+   "pearl": {
+    "en": "Platinum drugs (such as cisplatin) and aminoglycosides damage high frequencies first; baseline and serial high-frequency audiometry detects toxicity early.",
+    "hi": "सिसप्लाटिन (cisplatin) जैसी प्लैटिनम दवाएँ और एमिनोग्लाइकोसाइड्स पहले उच्च आवृत्तियों को क्षति पहुँचाते हैं; आधारभूत और क्रमिक ऑडियोमेट्री इसे जल्दी पकड़ लेती है।"
+   },
+   "sources": [
+    { "label": "BSA Pure-Tone Audiometry Recommended Procedure, 2018", "url": "https://www.thebsa.org.uk/wp-content/uploads/2018/11/OD104-32-Recommended-Procedure-Pure-Tone-Audiometry-August-2018-FINAL.pdf" }
+   ]
+  },
+  {
+   "id": "sudden-snhl",
+   "level": "mbbs",
+   "age": 46,
+   "sex": "m",
+   "story": {
+    "en": "A shopkeeper woke up 36 hours ago with sudden hearing loss and loud roaring tinnitus in the left ear. He has mild fullness but no ear pain, discharge, facial weakness, diplopia or ataxia. His right ear feels completely normal.",
+    "hi": "एक दुकानदार 36 घंटे पहले जागा तो उसे बाएँ कान से अचानक कम सुनाई देने लगा और तेज़ गड़गड़ाहट जैसा टिनिटस था। हल्का भारीपन है पर कान दर्द, स्राव, चेहरे की कमज़ोरी, दोहरा दिखना या लड़खड़ाना नहीं है।"
+   },
+   "otoscopy": {
+    "R": {
+     "en": "Clear canal; intact normal tympanic membrane.",
+     "hi": "साफ़ नली; सुरक्षित और सामान्य कर्णपटह।"
+    },
+    "L": {
+     "en": "Clear canal; intact normal tympanic membrane.",
+     "hi": "साफ़ नली; सुरक्षित और सामान्य कर्णपटह।"
+    }
+   },
+   "R": {
+    "bc": { "250": 5, "500": 10, "1000": 10, "2000": 10, "4000": 10 },
+    "ac": { "250": 10, "500": 10, "1000": 10, "2000": 10, "4000": 15, "8000": 15 },
+    "tymp": { "type": "A", "peak": 0, "sa": 0.9, "ecv": 1.3 },
+    "reflex": "present",
+    "sds": 100
+   },
+   "L": {
+    "bc": { "250": 55, "500": 60, "1000": 60, "2000": 55, "4000": 55 },
+    "ac": { "250": 55, "500": 60, "1000": 60, "2000": 60, "4000": 55, "8000": 55 },
+    "tymp": { "type": "A", "peak": 0, "sa": 0.8, "ecv": 1.2 },
+    "reflex": "present",
+    "sds": 56
+   },
+   "expect": { "rinneR": "positive", "rinneL": "positive", "weber": "R" },
+   "dx": "sudden-snhl",
+   "options": [
+    { "id": "sudden-snhl", "label": { "en": "Left sudden sensorineural loss", "hi": "बाएँ कान की अचानक संवेदी-तंत्रिका हानि (SSNHL)" } },
+    { "id": "left-eustachian", "label": { "en": "Left Eustachian tube dysfunction", "hi": "बायाँ यूस्टेशियन ट्यूब विकार" } },
+    { "id": "left-wax", "label": { "en": "Left impacted ear wax", "hi": "बाएँ कान में जमा मैल" } },
+    { "id": "left-ome", "label": { "en": "Left otitis media with effusion", "hi": "बाएँ कान में द्रव (OME)" } }
+   ],
+   "why": {
+    "en": "The left ear meets the AAO-HNS definition of sudden SNHL: a drop of at least 30 dB HL across at least 3 consecutive frequencies (here 40 to 50 dB across all frequencies compared with the normal right ear) within 72 hours, with no air-bone gap and a Type A tympanogram.",
+    "hi": "बायाँ कान AAO-HNS की sudden SNHL परिभाषा पूरी करता है: 72 घंटे के भीतर लगातार 3 या अधिक आवृत्तियों पर कम से कम 30 dB HL की संवेदी-तंत्रिका गिरावट, बिना किसी ABG और Type A टिम्पैनोग्राम के।"
+   },
+   "whyNot": {
+    "left-eustachian": {
+     "en": "ETD causes a conductive gap with negative middle ear pressure (Type C), not a 50 dB sensorineural drop.",
+     "hi": "ETD में ऋणात्मक दाब (Type C) और चालक अंतर होता है, 50 dB SNHL नहीं।"
+    },
+    "left-wax": {
+     "en": "Otoscopy shows a clear canal, normal BC is absent and the tympanogram is Type A.",
+     "hi": "नली साफ़ है, टिम्पैनोग्राम Type A है और हानि संवेदी-तंत्रिका प्रकार की है।"
+    },
+    "left-ome": {
+     "en": "OME gives a Type B tympanogram and normal bone conduction thresholds.",
+     "hi": "OME में Type B ग्राफ़ और सामान्य BC थ्रेशोल्ड मिलते हैं।"
+    }
+   },
+   "next": {
+    "en": "Treat as an ENT emergency: screen for stroke signs, check baseline blood glucose, start oral prednisolone 1 mg/kg/day (max 60 mg/day) promptly (or intratympanic dexamethasone if systemic steroids are contraindicated), and order an MRI of the internal auditory canals.",
+    "hi": "इसे ENT आपात स्थिति मानें: स्ट्रोक के संकेत जांचें, रक्त शर्करा (blood glucose) देखें, तुरंत ओरल प्रेडनिसोलोन 1 mg/kg/day (अधिकतम 60 mg/day) शुरू करें (या निषेध होने पर इंट्राटिम्पैनिक स्टेरॉयड) और MRI IAC कराएं।"
+   },
+   "pearl": {
+    "en": "Never dismiss a sudden unilateral 'blocked ear' with normal otoscopy as a cold; always check 512 Hz Weber and Rinne so the 14-day steroid window is not missed.",
+    "hi": "सामान्य ऑटोस्कोपी के साथ अचानक एकतरफ़ा 'बंद कान' को ज़ुकाम समझकर न टालें; हमेशा 512 Hz वेबर और रिन्ने परीक्षण करें ताकि 14 दिन की स्टेरॉयड अवधि न छूटे।"
+   },
+   "sources": [
+    { "label": "AAO-HNS Clinical Practice Guideline: Sudden Hearing Loss (Update), 2019", "url": "https://doi.org/10.1177/0194599819859885" },
+    { "label": "StewardMD protocol: Sudden hearing loss" }
+   ]
+  },
+  {
+   "id": "mumps-dead-ear",
+   "level": "mbbs",
+   "age": 19,
+   "sex": "m",
+   "story": {
+    "en": "A college student lost all hearing in his left ear following painful bilateral parotid swelling and fever ten days ago. During bedside testing he says he can hear the tuning fork on his left mastoid but not in front of his left ear. He has no ear discharge.",
+    "hi": "एक कॉलेज छात्र के 10 दिन पहले बुखार और दोनों पैरोटिड ग्रंथियों की दर्दनाक सूजन (parotid swelling) के बाद बाएँ कान से सुनना पूरी तरह बंद हो गया। जाँच में वह कहता है कि उसे ट्यूनिंग फ़ोर्क बाएँ मास्टॉइड पर सुनाई देता है पर कान के सामने नहीं।"
+   },
+   "otoscopy": {
+    "R": {
+     "en": "Clear canal; intact normal tympanic membrane.",
+     "hi": "साफ़ नली; सुरक्षित और सामान्य कर्णपटह।"
+    },
+    "L": {
+     "en": "Clear canal; intact normal tympanic membrane.",
+     "hi": "साफ़ नली; सुरक्षित और सामान्य कर्णपटह।"
+    }
+   },
+   "R": {
+    "bc": { "250": 5, "500": 5, "1000": 10, "2000": 10, "4000": 10 },
+    "ac": { "250": 5, "500": 10, "1000": 10, "2000": 10, "4000": 10, "8000": 15 },
+    "tymp": { "type": "A", "peak": 0, "sa": 0.9, "ecv": 1.2 },
+    "reflex": "present",
+    "sds": 100
+   },
+   "L": {
+    "bc": { "250": 130, "500": 130, "1000": 130, "2000": 130, "4000": 130 },
+    "ac": { "250": 130, "500": 130, "1000": 130, "2000": 130, "4000": 130, "8000": 130 },
+    "tymp": { "type": "A", "peak": 0, "sa": 0.9, "ecv": 1.2 },
+    "reflex": "absent",
+    "sds": 0
+   },
+   "expect": { "rinneR": "positive", "rinneL": "false-negative", "weber": "R" },
+   "dx": "mumps-dead-ear",
+   "options": [
+    { "id": "mumps-dead-ear", "label": { "en": "Left unilateral dead ear", "hi": "बायाँ एकतरफ़ा बधिर कान (dead ear)" } },
+    { "id": "left-conductive-loss", "label": { "en": "Left conductive hearing loss", "hi": "बाएँ कान की चालक श्रवण हानि" } },
+    { "id": "left-otosclerosis", "label": { "en": "Left-sided otosclerosis", "hi": "बाएँ कान का ओटोस्क्लेरोसिस" } },
+    { "id": "left-ome", "label": { "en": "Left otitis media with effusion", "hi": "बाएँ कान में द्रव (OME)" } }
+   ],
+   "why": {
+    "en": "The left ear shows no response (130 dB HL sentinel) to both AC and BC after masking the right ear, with normal right hearing. At the bedside, the vibrating fork placed on the left mastoid crosses the skull (0 dB BC attenuation) to stimulate the healthy right cochlea, causing a false-negative Rinne. Weber lateralises to the good right ear, exposing the trap.",
+    "hi": "सही मास्किंग के बाद बाएँ कान में AC और BC दोनों पर कोई प्रतिक्रिया नहीं (130 dB HL) है। बेडसाइड जाँच में बाएँ मास्टॉइड पर रखा ट्यूनिंग फ़ोर्क खोपड़ी के पार (0 dB BC attenuation) स्वस्थ दाएँ कॉक्लिया को उत्तेजित करता है, जिससे झूठा ऋणात्मक (false-negative) रिन्ने मिलता है। वेबर अच्छे दाएँ कान की ओर जाता है।"
+   },
+   "whyNot": {
+    "left-conductive-loss": {
+     "en": "A true left conductive loss would have normal left BC and a Weber test lateralising to the left ear.",
+     "hi": "सच्ची बाईं चालक हानि में बायाँ BC सामान्य होता और वेबर बाएँ कान की ओर जाता।"
+    },
+    "left-otosclerosis": {
+     "en": "Otosclerosis causes a conductive gap behind a Type As curve with preserved bone conduction.",
+     "hi": "ओटोस्क्लेरोसिस में Type As ग्राफ़ और सुरक्षित BC मिलता है।"
+    },
+    "left-ome": {
+     "en": "OME yields a flat Type B tympanogram and normal bone conduction thresholds.",
+     "hi": "OME में सपाट Type B ग्राफ़ और सामान्य BC होता है।"
+    }
+   },
+   "next": {
+    "en": "Confirm with proper masked audiometry (and repeat bedside Rinne while masking the right ear with a Barany noise box). Obtain urgent ENT review, MRI IAC if indicated, and counsel on CROS hearing aid or single-sided deafness options.",
+    "hi": "उचित मास्क्ड ऑडियोमेट्री (और दाएँ कान को Barany noise box से मास्क करके बेडसाइड रिन्ने) से पुष्टि करें। ENT परामर्श लें और एकतरफ़ा बधिरता हेतु CROS श्रवण यंत्र के विकल्पों पर बात करें।"
+   },
+   "pearl": {
+    "en": "Whenever a tuning fork seems to give Rinne negative on an ear but Weber lateralises to the opposite ear, suspect a dead ear with a false-negative Rinne.",
+    "hi": "जब किसी कान में रिन्ने ऋणात्मक लगे पर वेबर विपरीत (अच्छे) कान की ओर जाए, तो बधिर कान (dead ear) और false-negative Rinne का संदेह ज़रूर करें।"
+   },
+   "sources": [
+    { "label": "BSA Pure-Tone Audiometry Recommended Procedure, 2018", "url": "https://www.thebsa.org.uk/wp-content/uploads/2018/11/OD104-32-Recommended-Procedure-Pure-Tone-Audiometry-August-2018-FINAL.pdf" }
+   ]
+  },
+  {
+   "id": "meniere-disease",
+   "level": "resident",
+   "age": 43,
+   "sex": "f",
+   "story": {
+    "en": "A woman reports four episodes of spinning vertigo lasting 2 to 4 hours over the past year, accompanied by nausea, low-pitched roaring tinnitus and a full feeling in her right ear. She feels hearing drops during attacks and improves partly afterwards. Between attacks she is steady.",
+    "hi": "एक महिला को पिछले वर्ष 2 से 4 घंटे तक चलने वाले चक्कर (vertigo) के 4 दौरे पड़े हैं, जिनके साथ मतली, दाएँ कान में भारीपन और कम-आवृत्ति वाली गरज जैसी टिनिटस थी। दौरों में सुनना कम होता है और बाद में आंशिक सुधार होता है।"
+   },
+   "otoscopy": {
+    "R": {
+     "en": "Clear canal; intact normal tympanic membrane.",
+     "hi": "साफ़ नली; सुरक्षित और सामान्य कर्णपटह।"
+    },
+    "L": {
+     "en": "Clear canal; intact normal tympanic membrane.",
+     "hi": "साफ़ नली; सुरक्षित और सामान्य कर्णपटह।"
+    }
+   },
+   "R": {
+    "bc": { "250": 45, "500": 45, "1000": 40, "2000": 20, "4000": 15 },
+    "ac": { "250": 45, "500": 45, "1000": 40, "2000": 20, "4000": 15, "8000": 15 },
+    "tymp": { "type": "A", "peak": 0, "sa": 0.8, "ecv": 1.2 },
+    "reflex": "present",
+    "sds": 84
+   },
+   "L": {
+    "bc": { "250": 5, "500": 5, "1000": 10, "2000": 10, "4000": 10 },
+    "ac": { "250": 10, "500": 10, "1000": 10, "2000": 10, "4000": 10, "8000": 15 },
+    "tymp": { "type": "A", "peak": 0, "sa": 0.9, "ecv": 1.3 },
+    "reflex": "present",
+    "sds": 100
+   },
+   "expect": { "rinneR": "positive", "rinneL": "positive", "weber": "L" },
+   "dx": "meniere-disease",
+   "options": [
+    { "id": "meniere-disease", "label": { "en": "Right Meniere disease", "hi": "दाएँ कान का मेनियर रोग (Meniere disease)" } },
+    { "id": "vestibular-schwannoma", "label": { "en": "Right vestibular schwannoma", "hi": "दायाँ वेस्टिबुलर श्वानोमा (vestibular schwannoma)" } },
+    { "id": "right-scds", "label": { "en": "Right superior canal dehiscence", "hi": "दायाँ सुपीरियर कैनाल डिहिसेंस" } },
+    { "id": "right-etd", "label": { "en": "Right Eustachian tube dysfunction", "hi": "दायाँ यूस्टेशियन ट्यूब विकार" } }
+   ],
+   "why": {
+    "en": "The right ear displays an up-sloping, low- to medium-frequency SNHL (40 to 45 dB at 250 to 1000 Hz, recovering to 15 dB at 4000 to 8000 Hz) with no air-bone gap and Type A tympanometry. Combined with recurrent 2 to 4 hour vertigo attacks and fluctuating aural symptoms, this satisfies Barany Society 2015 criteria for definite Meniere disease.",
+    "hi": "दाएँ कान में निम्न- से मध्यम-आवृत्ति SNHL (250 से 1000 Hz पर 40 से 45 dB, और 4000 से 8000 Hz पर सुधार) है, बिना ABG और Type A टिम्पैनोग्राम के। 2 से 4 घंटे के आवर्ती चक्कर और बदलते लक्षण Barany Society 2015 के निश्चित मेनियर रोग मानदंड पूरे करते हैं।"
+   },
+   "whyNot": {
+    "vestibular-schwannoma": {
+     "en": "Vestibular schwannoma typically causes high-frequency asymmetric SNHL, poor speech discrimination and reflex decay rather than fluctuating low-frequency loss with prolonged episodic vertigo.",
+     "hi": "वेस्टिबुलर श्वानोमा में प्रायः उच्च-आवृत्ति SNHL, कमज़ोर SDS और रिफ्लेक्स क्षय (reflex decay) मिलता है।"
+    },
+    "right-scds": {
+     "en": "SCDS creates a low-frequency air-bone gap with negative bone conduction thresholds, not a true SNHL.",
+     "hi": "SCDS में ऋणात्मक BC के साथ चालक अंतर मिलता है, सच्चा SNHL नहीं।"
+    },
+    "right-etd": {
+     "en": "ETD produces negative middle ear pressure (Type C) and a conductive gap rather than episodic vertigo with SNHL.",
+     "hi": "ETD में ऋणात्मक दाब (Type C) और चालक अंतर होता है।"
+    }
+   },
+   "next": {
+    "en": "Obtain MRI IAC to exclude retrocochlear pathology, advise low-salt diet and trigger avoidance, treat acute attacks symptomatically, and discuss prophylactic or intratympanic options if disabling attacks persist.",
+    "hi": "रेट्रोकोक्लियर रोग हटाने के लिए MRI IAC कराएं, कम नमक वाला आहार और ट्रिगर से बचाव बताएं, तीव्र दौरों का लक्षणात्मक उपचार करें और गंभीर मामलों में इंट्राटिम्पैनिक विकल्पों पर चर्चा करें।"
+   },
+   "pearl": {
+    "en": "Present acoustic reflexes at a reduced sensation level (below 60 dB SL, Metz recruitment) favour a cochlear lesion such as Meniere disease over a retrocochlear tumour.",
+    "hi": "कम सेंसेशन लेवल (<60 dB SL) पर उपस्थित ध्वनि रिफ्लेक्स (Metz recruitment) रेट्रोकोक्लियर ट्यूमर के बजाय कॉक्लियर रोग जैसे मेनियर रोग के पक्ष में जाता है।"
+   },
+   "sources": [
+    { "label": "Barany Society / ICVD Meniere Disease Diagnostic Criteria, 2015", "url": "https://pubmed.ncbi.nlm.nih.gov/25882471/" }
+   ]
+  },
+  {
+   "id": "mixed-hearing-loss",
+   "level": "resident",
+   "age": 66,
+   "sex": "m",
+   "story": {
+    "en": "A retired farmer has long-standing mild difficulty hearing in noise in both ears, but over the past two years his left ear has become noticeably worse with intermittent mucoid discharge. He denies vertigo or facial palsy. He wears no hearing aid.",
+    "hi": "एक सेवानिवृत्त किसान को लंबे समय से दोनों कानों में शोर में हल्की दिक्कत थी, पर पिछले 2 वर्षों से रुक-रुक कर होने वाले मवाद रहित स्राव के साथ बाएँ कान में सुनना काफी कम हो गया है। चक्कर या चेहरे का पक्षाघात नहीं है।"
+   },
+   "otoscopy": {
+    "R": {
+     "en": "Clear canal; intact normal tympanic membrane.",
+     "hi": "साफ़ नली; सुरक्षित और सामान्य कर्णपटह।"
+    },
+    "L": {
+     "en": "Small amount of mucoid discharge cleaned; moderate central perforation in the pars tensa.",
+     "hi": "थोड़ा श्लेष्म स्राव साफ करने पर pars tensa में मध्यम आकार का केंद्रीय छिद्र दिखाई देता है।"
+    }
+   },
+   "R": {
+    "bc": { "250": 20, "500": 30, "1000": 35, "2000": 45, "4000": 55 },
+    "ac": { "250": 20, "500": 30, "1000": 35, "2000": 45, "4000": 60, "8000": 65 },
+    "tymp": { "type": "A", "peak": 0, "sa": 0.7, "ecv": 1.3 },
+    "reflex": "present",
+    "sds": 84
+   },
+   "L": {
+    "bc": { "250": 20, "500": 30, "1000": 35, "2000": 45, "4000": 55 },
+    "ac": { "250": 55, "500": 65, "1000": 70, "2000": 75, "4000": 85, "8000": 90 },
+    "tymp": { "type": "B", "peak": null, "sa": 0.0, "ecv": 3.5 },
+    "reflex": "absent",
+    "sds": 80
+   },
+   "expect": { "rinneR": "positive", "rinneL": "negative", "weber": "L" },
+   "dx": "mixed-hearing-loss",
+   "options": [
+    { "id": "mixed-hearing-loss", "label": { "en": "Left mixed hearing loss (with right SNHL)", "hi": "बायाँ मिश्रित श्रवण ह्रास (दाएँ SNHL सहित)" } },
+    { "id": "pure-left-chl", "label": { "en": "Pure left conductive hearing loss", "hi": "केवल बाईं चालक श्रवण हानि" } },
+    { "id": "bilateral-presbycusis", "label": { "en": "Symmetric bilateral presbycusis", "hi": "दोनों कानों में समान प्रेस्बीक्यूसिस" } },
+    { "id": "left-ssnhl", "label": { "en": "Left sudden sensorineural loss", "hi": "बाएँ कान की अचानक SNHL" } }
+   ],
+   "why": {
+    "en": "Both ears share an elevated, high-frequency sloping BC curve (30 dB at 500 Hz to 55 dB at 4000 Hz), reflecting underlying sensorineural loss. The left ear also has a 30 to 35 dB air-bone gap with a flat Type B curve and high ECV (3.5 mL) from its perforation, defining a left mixed loss. With equal BC at 500 Hz, Weber lateralises to the ear with the conductive gap (left).",
+    "hi": "दोनों कानों में BC बढ़ा हुआ है (500 Hz पर 30 dB से 4000 Hz पर 55 dB), जो अंतर्निहित संवेदी-तंत्रिका हानि दर्शाता है। बाएँ कान में छिद्र के कारण 30 से 35 dB का ABG, सपाट Type B ग्राफ़ और अधिक ECV (3.5 mL) भी है, अतः यह बायाँ मिश्रित श्रवण ह्रास (mixed hearing loss) है। 500 Hz पर समान BC होने से वेबर बाएँ कान की ओर जाता है।"
+   },
+   "whyNot": {
+    "pure-left-chl": {
+     "en": "Left bone conduction is elevated above 20 dB HL across speech and high frequencies, confirming a sensorineural component.",
+     "hi": "बाएँ कान का BC 20 dB HL से ऊपर है, जो संवेदी-तंत्रिका घटक की पुष्टि करता है।"
+    },
+    "bilateral-presbycusis": {
+     "en": "This does not account for the left 35 dB air-bone gap, central perforation or high ECV.",
+     "hi": "यह बाएँ 35 dB ABG, केंद्रीय छिद्र और अधिक ECV की व्याख्या नहीं करता।"
+    },
+    "left-ssnhl": {
+     "en": "The deterioration is gradual over two years with active perforation and a large conductive gap.",
+     "hi": "गिरावट 2 साल में धीरे-धीरे हुई है और साथ में छिद्र व बड़ा ABG है।"
+    }
+   },
+   "next": {
+    "en": "Dry the left ear with aural toilet and topical non-ototoxic antibiotic drops, keep it dry, and plan hearing rehabilitation (note that tympanoplasty can close the ABG but will not restore the underlying sensorineural loss).",
+    "hi": "सफाई और गैर-ऑटोटॉक्सिक ड्रॉप्स से बायाँ कान सुखाएं और बताएं कि टिम्पैनोप्लास्टी केवल ABG बंद करेगी, अंतर्निहित SNHL नहीं।"
+   },
+   "pearl": {
+    "en": "Always counsel patients with mixed loss before middle ear surgery that even a technically perfect closure of the air-bone gap leaves the bone-conduction threshold unchanged.",
+    "hi": "मिश्रित श्रवण ह्रास के रोगी को सर्जरी से पहले बताएं कि ABG पूरी तरह बंद होने पर भी अस्थि चालन के स्तर वाला SNHL बना रहेगा।"
+   },
+   "sources": [
+    { "label": "StewardMD protocol: Chronic suppurative otitis media" },
+    { "label": "BSA Pure-Tone Audiometry Recommended Procedure, 2018", "url": "https://www.thebsa.org.uk/wp-content/uploads/2018/11/OD104-32-Recommended-Procedure-Pure-Tone-Audiometry-August-2018-FINAL.pdf" }
+   ]
+  },
+  {
+   "id": "cochlear-otosclerosis",
+   "level": "resident",
+   "age": 49,
+   "sex": "f",
+   "story": {
+    "en": "A woman with a strong family history of hearing loss in her thirties reports slowly progressive bilateral deafness worse on the right over ten years. She denies ear infections, discharge or vertigo. Her drums have always looked normal.",
+    "hi": "एक महिला को परिवार में 30 के दशक में बहरापन के इतिहास के साथ 10 साल से दोनों कानों में धीरे-धीरे बढ़ता बहरापन है, दाएँ में अधिक। संक्रमण, स्राव या चक्कर नहीं हैं। कर्णपटह हमेशा सामान्य रहे हैं।"
+   },
+   "otoscopy": {
+    "R": {
+     "en": "Clear canal; intact normal tympanic membrane with a subtle reddish hue over the promontory.",
+     "hi": "साफ़ नली; सुरक्षित और सामान्य कर्णपटह, प्रोमोन्टरी (promontory) पर हल्की लाल आभा के साथ।"
+    },
+    "L": {
+     "en": "Clear canal; intact normal tympanic membrane.",
+     "hi": "साफ़ नली; सुरक्षित और सामान्य कर्णपटह।"
+    }
+   },
+   "R": {
+    "bc": { "250": 20, "500": 25, "1000": 30, "2000": 45, "4000": 35 },
+    "ac": { "250": 65, "500": 70, "1000": 70, "2000": 80, "4000": 70, "8000": 65 },
+    "tymp": { "type": "As", "peak": 0, "sa": 0.2, "ecv": 1.3 },
+    "reflex": "absent",
+    "sds": 88
+   },
+   "L": {
+    "bc": { "250": 20, "500": 25, "1000": 30, "2000": 40, "4000": 30 },
+    "ac": { "250": 50, "500": 55, "1000": 55, "2000": 65, "4000": 55, "8000": 50 },
+    "tymp": { "type": "As", "peak": 0, "sa": 0.2, "ecv": 1.2 },
+    "reflex": "absent",
+    "sds": 92
+   },
+   "expect": { "rinneR": "negative", "rinneL": "negative", "weber": "R" },
+   "dx": "cochlear-otosclerosis",
+   "options": [
+    { "id": "cochlear-otosclerosis", "label": { "en": "Bilateral cochlear otosclerosis", "hi": "दोनों कानों का कॉक्लियर ओटोस्क्लेरोसिस" } },
+    { "id": "pure-presbycusis", "label": { "en": "Bilateral age-related SNHL", "hi": "दोनों कानों की उम्र संबंधी SNHL" } },
+    { "id": "bilateral-discontinuity", "label": { "en": "Bilateral ossicular discontinuity", "hi": "दोनों कानों में अस्थिका विच्छेदन" } },
+    { "id": "bilateral-ome", "label": { "en": "Bilateral otitis media with effusion", "hi": "दोनों कानों में द्रव (OME)" } }
+   ],
+   "why": {
+    "en": "Both ears show mixed loss (elevated BC with 30 to 45 dB ABGs), bilateral 2000 Hz Carhart notches, stiff Type As tympanograms and absent acoustic reflexes behind intact drums with a subtle promontory hue (Schwartze sign). With equal 500 Hz BC and a larger right ABG (45 vs 30 dB), Weber lateralises right.",
+    "hi": "दोनों कानों में मिश्रित हानि (बढ़ा हुआ BC और 30 से 45 dB ABG), 2000 Hz पर Carhart notch, उथला Type As ग्राफ़ और अनुपस्थित रिफ्लेक्स हैं। सुरक्षित कर्णपटह के पीछे प्रोमोन्टरी पर हल्की लाल आभा (Schwartze sign) है। 500 Hz BC समान और दायाँ ABG अधिक (45 बनाम 30 dB) होने से वेबर दाएँ जाता है।"
+   },
+   "whyNot": {
+    "pure-presbycusis": {
+     "en": "Presbycusis has no air-bone gaps, normal Type A tympanograms and preserved reflexes.",
+     "hi": "प्रेस्बीक्यूसिस में ABG नहीं होता और Type A टिम्पैनोग्राम व रिफ्लेक्स उपस्थित रहते हैं।"
+    },
+    "bilateral-discontinuity": {
+     "en": "Discontinuity gives deep Type Ad curves and normal bone conduction thresholds.",
+     "hi": "अस्थिका विच्छेदन में गहरा Type Ad ग्राफ़ और सामान्य BC मिलता है।"
+    },
+    "bilateral-ome": {
+     "en": "OME produces flat Type B tympanograms and normal bone conduction.",
+     "hi": "OME में सपाट Type B ग्राफ़ और सामान्य BC मिलता है।"
+    }
+   },
+   "next": {
+    "en": "Order HRCT temporal bone to confirm otic capsule spongiotic lucencies (retrofenestral involvement). Discuss amplification with hearing aids versus stapedotomy (typically worse ear first) with realistic counselling about residual SNHL.",
+    "hi": "ओटिक कैप्सूल (otic capsule) में बदलाव देखने के लिए HRCT टेम्पोरल बोन कराएं। शेष SNHL की स्पष्ट जानकारी के साथ श्रवण यंत्र या अधिक खराब कान में स्टेपीडोटॉमी पर चर्चा करें।"
+   },
+   "pearl": {
+    "en": "When evaluating suspected otosclerosis, do not confuse a deep Carhart notch alone with cochlear otosclerosis; true cochlear involvement elevates bone conduction across adjacent frequencies too.",
+    "hi": "केवल 2000 Hz के Carhart notch को कॉक्लियर ओटोस्क्लेरोसिस न समझें; वास्तविक कॉक्लियर भागीदारी में आसपास की आवृत्तियों पर भी BC बढ़ता है।"
+   },
+   "sources": [
+    { "label": "BSA Tympanometry Guidance Portal", "url": "https://www.thebsa.org.uk/resources/" }
+   ]
+  },
+  {
+   "id": "vestibular-schwannoma",
+   "level": "resident",
+   "age": 54,
+   "sex": "m",
+   "story": {
+    "en": "An accountant reports slowly worsening hearing and high-pitched ringing in the left ear over two years. He struggles markedly on the telephone with his left ear despite volume boost and feels brief unsteadiness when turning quickly. No ear discharge or pain.",
+    "hi": "एक लेखाकार को 2 वर्षों से बाएँ कान में धीरे-धीरे बढ़ता बहरापन और तेज़ टिनिटस है। आवाज़ बढ़ाने पर भी बाएँ कान से फ़ोन पर बात समझना बहुत कठिन है और तेज़ी से मुड़ने पर हल्का असंतुलन महसूस होता है।"
+   },
+   "otoscopy": {
+    "R": {
+     "en": "Clear canal; intact normal tympanic membrane.",
+     "hi": "साफ़ नली; सुरक्षित और सामान्य कर्णपटह।"
+    },
+    "L": {
+     "en": "Clear canal; intact normal tympanic membrane.",
+     "hi": "साफ़ नली; सुरक्षित और सामान्य कर्णपटह।"
+    }
+   },
+   "R": {
+    "bc": { "250": 5, "500": 10, "1000": 10, "2000": 10, "4000": 15 },
+    "ac": { "250": 10, "500": 10, "1000": 10, "2000": 15, "4000": 15, "8000": 20 },
+    "tymp": { "type": "A", "peak": 0, "sa": 0.9, "ecv": 1.3 },
+    "reflex": "present",
+    "sds": 98
+   },
+   "L": {
+    "bc": { "250": 20, "500": 30, "1000": 45, "2000": 55, "4000": 65 },
+    "ac": { "250": 20, "500": 30, "1000": 45, "2000": 60, "4000": 65, "8000": 75 },
+    "tymp": { "type": "A", "peak": 0, "sa": 0.8, "ecv": 1.2 },
+    "reflex": "decay",
+    "sds": 32
+   },
+   "expect": { "rinneR": "positive", "rinneL": "positive", "weber": "R" },
+   "dx": "vestibular-schwannoma",
+   "options": [
+    { "id": "vestibular-schwannoma", "label": { "en": "Left vestibular schwannoma", "hi": "बायाँ वेस्टिबुलर श्वानोमा (vestibular schwannoma)" } },
+    { "id": "left-meniere", "label": { "en": "Left Meniere disease", "hi": "बाएँ कान का मेनियर रोग" } },
+    { "id": "asymmetric-presbycusis", "label": { "en": "Asymmetric presbycusis", "hi": "असमान प्रेस्बीक्यूसिस (presbycusis)" } },
+    { "id": "left-otosclerosis", "label": { "en": "Left otosclerosis", "hi": "बाएँ कान का ओटोस्क्लेरोसिस" } }
+   ],
+   "why": {
+    "en": "The left ear shows asymmetric high-frequency SNHL (no ABG, Type A) paired with disproportionately poor speech discrimination (32%) and abnormal acoustic reflex decay. Together with poor phone clarity and subtle imbalance, these are classic retrocochlear red flags for vestibular schwannoma.",
+    "hi": "बाएँ कान में असमान उच्च-आवृत्ति SNHL के साथ अनुपात से कहीं अधिक कमज़ोर वाक् पहचान (SDS 32%) और असामान्य ध्वनि रिफ्लेक्स क्षय (reflex decay) है। फ़ोन पर स्पष्टता की कमी और हल्का असंतुलन वेस्टिबुलर श्वानोमा के क्लासिक रेट्रोकोक्लियर खतरे के संकेत हैं।"
+   },
+   "whyNot": {
+    "left-meniere": {
+     "en": "Meniere disease typically produces fluctuating low-frequency SNHL with episodic hours-long vertigo and preserved speech discrimination early.",
+     "hi": "मेनियर रोग में बदलता निम्न-आवृत्ति SNHL और घंटों चलने वाले चक्कर के दौरे होते हैं।"
+    },
+    "asymmetric-presbycusis": {
+     "en": "Presbycusis is symmetric and rarely causes 32% SDS or abnormal reflex decay in one ear.",
+     "hi": "प्रेस्बीक्यूसिस दोनों कानों में समान होता है और एक कान में 32% SDS या रिफ्लेक्स क्षय नहीं देता।"
+    },
+    "left-otosclerosis": {
+     "en": "Otosclerosis is conductive with a Type As curve and absent rather than decaying reflexes.",
+     "hi": "ओटोस्क्लेरोसिस में चालक अंतर और Type As ग्राफ़ होता है।"
+    }
+   },
+   "next": {
+    "en": "Order contrast-enhanced MRI of the internal auditory canals and cerebellopontine angle. Examine cranial nerves V and VII and coordinate multidisciplinary neurotology review (observation, radiosurgery or microsurgery).",
+    "hi": "कॉन्ट्रास्ट के साथ MRI IAC और CP एंगल कराएं। कपाल तंत्रिका V और VII की जाँच करें तथा न्यूरोऑटोलॉजी टीम के साथ आगे का प्रबंधन तय करें।"
+   },
+   "pearl": {
+    "en": "Acoustic reflex decay (amplitude falling by 50% or more within 10 s at 10 dB above reflex threshold) and a Jerger rollover index of 0.45 or higher strongly suggest retrocochlear disease.",
+    "hi": "ध्वनि रिफ्लेक्स क्षय (10 सेकंड में 50% या अधिक गिरावट) और 0.45 या अधिक का Jerger rollover index रेट्रोकोक्लियर विकार का मज़बूत संकेत हैं।"
+   },
+   "sources": [
+    { "label": "BSA Tympanometry and Acoustic Reflex Guidance Portal", "url": "https://www.thebsa.org.uk/resources/" }
+   ]
+  },
+  {
+   "id": "bilateral-conductive-masking-dilemma",
+   "level": "resident",
+   "age": 36,
+   "sex": "f",
+   "story": {
+    "en": "A woman has slowly progressive bilateral hearing loss over eight years, now needing loud speech in both ears. She has never had ear infections or discharge. When the audiologist tries to mask bone conduction with supra-aural headphones, the test-ear threshold keeps shifting upwards without reaching a plateau.",
+    "hi": "एक महिला को 8 वर्षों से दोनों कानों में धीरे-धीरे बढ़ता बहरापन है। संक्रमण या स्राव का इतिहास नहीं है। सुप्रा-ऑरल (supra-aural) हेडफ़ोन से BC मास्किंग करते समय परीक्षण कान का थ्रेशोल्ड बिना पठार (plateau) बनाए लगातार बढ़ता जा रहा है।"
+   },
+   "otoscopy": {
+    "R": {
+     "en": "Clear canal; intact normal tympanic membrane.",
+     "hi": "साफ़ नली; सुरक्षित और सामान्य कर्णपटह।"
+    },
+    "L": {
+     "en": "Clear canal; intact normal tympanic membrane.",
+     "hi": "साफ़ नली; सुरक्षित और सामान्य कर्णपटह।"
+    }
+   },
+   "R": {
+    "bc": { "250": 5, "500": 5, "1000": 10, "2000": 15, "4000": 10 },
+    "ac": { "250": 55, "500": 55, "1000": 55, "2000": 60, "4000": 50, "8000": 45 },
+    "tymp": { "type": "As", "peak": 0, "sa": 0.2, "ecv": 1.2 },
+    "reflex": "absent",
+    "sds": 96
+   },
+   "L": {
+    "bc": { "250": 5, "500": 5, "1000": 10, "2000": 15, "4000": 10 },
+    "ac": { "250": 55, "500": 55, "1000": 55, "2000": 60, "4000": 50, "8000": 45 },
+    "tymp": { "type": "As", "peak": 0, "sa": 0.2, "ecv": 1.3 },
+    "reflex": "absent",
+    "sds": 96
+   },
+   "expect": { "rinneR": "negative", "rinneL": "negative", "weber": "centre" },
+   "dx": "bilateral-conductive-masking-dilemma",
+   "options": [
+    { "id": "bilateral-conductive-masking-dilemma", "label": { "en": "Bilateral conductive loss (masking dilemma)", "hi": "दोनों कानों की चालक हानि (masking dilemma)" } },
+    { "id": "bilateral-snhl", "label": { "en": "Bilateral moderate sensorineural loss", "hi": "दोनों कानों की मध्यम SNHL" } },
+    { "id": "auditory-neuropathy", "label": { "en": "Auditory neuropathy spectrum disorder", "hi": "ऑडिटरी न्यूरोपैथी स्पेक्ट्रम विकार (ANSD)" } },
+    { "id": "functional-loss", "label": { "en": "Bilateral functional hearing loss", "hi": "दोनों कानों की कार्यात्मक (functional) श्रवण हानि" } }
+   ],
+   "why": {
+    "en": "Both ears have 50 dB conductive gaps (AC 55 dB, BC 5 dB at 500 Hz) with Type As curves and absent reflexes (likely bilateral otosclerosis). With supra-aural phones (IA 40 dB), the minimum masking needed for the non-test ear (55 dB EM, before any safety margin; the occlusion effect is absent or reduced when the non-test ear has a conductive loss) exceeds the overmasking threshold of the test ear (BC 5 + IA 40 = 45 dB), producing a masking dilemma.",
+    "hi": "दोनों कानों में 50 dB का चालक अंतर (500 Hz पर AC 55 dB, BC 5 dB), Type As ग्राफ़ और अनुपस्थित रिफ्लेक्स हैं। सुप्रा-ऑरल फ़ोन (IA 40 dB) से गैर-परीक्षण कान को मास्क करने का न्यूनतम स्तर (55 dB EM, अतिरिक्त सुरक्षा मार्जिन से पहले; चालक हानि होने पर ऑक्लूज़न प्रभाव अनुपस्थित या कम रहता है) परीक्षण कान की ओवरमास्किंग सीमा (BC 5 + IA 40 = 45 dB) से अधिक हो जाता है, जिससे मास्किंग दुविधा (masking dilemma) पैदा होती है।"
+   },
+   "whyNot": {
+    "bilateral-snhl": {
+     "en": "True bone conduction thresholds are normal (5 to 15 dB HL), and reflexes are absent due to conductive fixation with Type As curves.",
+     "hi": "वास्तविक BC थ्रेशोल्ड सामान्य (5 से 15 dB HL) हैं और Type As ग्राफ़ के साथ रिफ्लेक्स अनुपस्थित हैं।"
+    },
+    "auditory-neuropathy": {
+     "en": "Speech discrimination is 96%, not disproportionately poor, and tympanograms are Type As rather than Type A.",
+     "hi": "SDS 96% है और टिम्पैनोग्राम Type A के बजाय Type As हैं।"
+    },
+    "functional-loss": {
+     "en": "Absent reflexes and shallow Type As tympanograms provide objective evidence of middle ear pathology.",
+     "hi": "अनुपस्थित रिफ्लेक्स और उथला Type As टिम्पैनोग्राम मध्य कान विकार का वस्तुनिष्ठ प्रमाण देते हैं।"
+    }
+   },
+   "next": {
+    "en": "Switch from supra-aural headphones to deeply placed insert earphones (raises IA to at least 55 dB, often 60 to 70 dB at low frequencies) and re-run plateau masking. Correlate with 512 Hz tuning forks and consider HRCT temporal bone before surgery.",
+    "hi": "सुप्रा-ऑरल हेडफ़ोन की जगह गहराई में लगे इंसर्ट इयरफ़ोन (insert earphones) इस्तेमाल करें (जो IA को कम से कम 55 dB तक बढ़ाते हैं) और दोबारा पठार मास्किंग करें। सर्जरी से पहले HRCT टेम्पोरल बोन पर विचार करें।"
+   },
+   "pearl": {
+    "en": "A masking dilemma occurs whenever minimum effective masking (MEM) equals or exceeds the overmasking threshold (XUM = BC_test + IA). Insert earphones solve most bilateral conductive dilemmas.",
+    "hi": "जब न्यूनतम प्रभावी मास्किंग (MEM) ओवरमास्किंग सीमा (XUM = BC_test + IA) के बराबर या अधिक हो जाए, तो मास्किंग दुविधा होती है। इंसर्ट इयरफ़ोन अधिकांश मामलों को हल कर देते हैं।"
+   },
+   "sources": [
+    { "label": "BSA Pure-Tone Audiometry Recommended Procedure, 2018", "url": "https://www.thebsa.org.uk/wp-content/uploads/2018/11/OD104-32-Recommended-Procedure-Pure-Tone-Audiometry-August-2018-FINAL.pdf" }
+   ]
+  },
+  {
+   "id": "temporal-bone-fracture",
+   "level": "resident",
+   "age": 28,
+   "sex": "m",
+   "story": {
+    "en": "A scooter rider is assessed 48 hours after a lateral head blow. He noticed immediate bloody oozing from the right ear and muffled hearing on that side. Eye closure and smile are symmetric, and he has no vertigo or nystagmus.",
+    "hi": "एक स्कूटर चालक की सिर के दाएँ हिस्से में चोट लगने के 48 घंटे बाद जाँच की गई है। दाएँ कान से तुरंत रक्तमिश्रित स्राव और दबी हुई आवाज़ की शिकायत है। आँख बंद करना व मुस्कान समान हैं, और चक्कर या निस्टैगमस (nystagmus) नहीं है।"
+   },
+   "otoscopy": {
+    "R": {
+     "en": "Small step deformity in the posterosuperior bony canal wall; intact bluish-purple bulging tympanic membrane.",
+     "hi": "पश्च-ऊर्ध्व अस्थि नली भित्ति में हल्का सीढ़ी जैसा बदलाव (step deformity); सुरक्षित नीला-बैंगनी उभरा हुआ कर्णपटह।"
+    },
+    "L": {
+     "en": "Clear canal; intact normal tympanic membrane.",
+     "hi": "साफ़ नली; सुरक्षित और सामान्य कर्णपटह।"
+    }
+   },
+   "R": {
+    "bc": { "250": 10, "500": 10, "1000": 10, "2000": 15, "4000": 15 },
+    "ac": { "250": 45, "500": 50, "1000": 50, "2000": 50, "4000": 50, "8000": 45 },
+    "tymp": { "type": "B", "peak": null, "sa": 0.0, "ecv": 1.3 },
+    "reflex": "absent",
+    "sds": 92
+   },
+   "L": {
+    "bc": { "250": 5, "500": 5, "1000": 10, "2000": 10, "4000": 10 },
+    "ac": { "250": 5, "500": 10, "1000": 10, "2000": 10, "4000": 10, "8000": 15 },
+    "tymp": { "type": "A", "peak": 0, "sa": 0.9, "ecv": 1.2 },
+    "reflex": "present",
+    "sds": 100
+   },
+   "expect": { "rinneR": "negative", "rinneL": "positive", "weber": "R" },
+   "dx": "temporal-bone-fracture",
+   "options": [
+    { "id": "temporal-bone-fracture", "label": { "en": "Longitudinal temporal bone fracture", "hi": "अनुदैर्ध्य टेम्पोरल बोन फ्रैक्चर (longitudinal fracture)" } },
+    { "id": "transverse-fracture", "label": { "en": "Transverse temporal bone fracture", "hi": "अनुप्रस्थ टेम्पोरल बोन फ्रैक्चर (transverse fracture)" } },
+    { "id": "right-wax", "label": { "en": "Right impacted ear canal wax", "hi": "दाईं कान नली में जमा मैल" } },
+    { "id": "right-ssnhl", "label": { "en": "Right sudden sensorineural loss", "hi": "दाएँ कान की अचानक SNHL" } }
+   ],
+   "why": {
+    "en": "The right ear shows a 40 dB conductive loss with normal BC, a flat Type B curve and normal ECV (1.3 mL) representing haemotympanum, alongside a bony canal step deformity and spared facial nerve. This otic-capsule-sparing pattern fits a longitudinal temporal bone fracture.",
+    "hi": "दाएँ कान में सामान्य BC के साथ 40 dB चालक अंतर, सपाट Type B ग्राफ़ और सामान्य ECV (1.3 mL) हीमोटिम्पैनम (haemotympanum) दर्शाता है। अस्थि नली में step deformity और सुरक्षित चेहरे की तंत्रिका अनुदैर्ध्य टेम्पोरल बोन फ्रैक्चर के अनुरूप हैं।"
+   },
+   "whyNot": {
+    "transverse-fracture": {
+     "en": "Otic-capsule-violating (transverse) fractures typically cause severe or dead-ear SNHL, vertigo and more frequent facial nerve palsy.",
+     "hi": "अनुप्रस्थ (otic-capsule-violating) फ्रैक्चर में प्रायः गंभीर या बधिर SNHL, चक्कर और अधिक फेशियल पाल्सी होती है।"
+    },
+    "right-wax": {
+     "en": "Wax causes a low ECV without a bony canal step or bluish haemotympanum after head trauma.",
+     "hi": "मैल में ECV कम होता है और सिर की चोट के बाद step deformity या हीमोटिम्पैनम नहीं होता।"
+    },
+    "right-ssnhl": {
+     "en": "Bone conduction is preserved (10 to 15 dB HL), so the loss is conductive rather than sensorineural.",
+     "hi": "BC सामान्य (10 से 15 dB HL) है, इसलिए यह चालक हानि है।"
+    }
+   },
+   "next": {
+    "en": "Obtain thin-slice HRCT temporal bones, perform careful sterile inspection only (never irrigate; check for CSF otorrhoea), document serial facial nerve exams, and repeat audiometry in 6 to 8 weeks after haemotympanum resolves to rule out persistent ossicular injury.",
+    "hi": "पतली स्लाइस वाला HRCT टेम्पोरल बोन कराएं, बिना सिंचाई के स्वच्छ जाँच करें (CSF स्राव देखें), फेशियल नर्व की क्रमिक जाँच दर्ज करें और हीमोटिम्पैनम ठीक होने के 6 से 8 सप्ताह बाद ऑडियोमेट्री दोहराएं।"
+   },
+   "pearl": {
+    "en": "Never syringe or irrigate an ear after head trauma; in longitudinal fractures, a conductive gap that persists past 6 to 8 weeks usually indicates ossicular disruption.",
+    "hi": "सिर की चोट के बाद कान की सिंचाई कभी न करें; अनुदैर्ध्य फ्रैक्चर में 6 से 8 सप्ताह बाद भी चालक अंतर बना रहे तो अस्थिका चोट की आशंका करें।"
+   },
+   "sources": [
+    { "label": "BSA Tympanometry Guidance Portal", "url": "https://www.thebsa.org.uk/resources/" }
+   ]
+  },
+  {
+   "id": "congenital-snhl",
+   "level": "resident",
+   "age": 6,
+   "sex": "f",
+   "story": {
+    "en": "A six-year-old girl is referred for unclear speech and asking people to repeat words since starting school. She had no serious childhood infections, trauma or ototoxic drugs. Her maternal uncle also needed hearing aids as a child.",
+    "hi": "एक 6 वर्षीय बालिका को स्कूल शुरू करने के बाद अस्पष्ट बोली और बार-बार बात दोहराने को कहने के कारण भेजा गया है। उसे बचपन में गंभीर संक्रमण, चोट या ऑटोटॉक्सिक दवाओं का इतिहास नहीं है। उसके मामा को भी बचपन से श्रवण यंत्र की ज़रूरत थी।"
+   },
+   "otoscopy": {
+    "R": {
+     "en": "Clear canal; intact normal tympanic membrane.",
+     "hi": "साफ़ नली; सुरक्षित और सामान्य कर्णपटह।"
+    },
+    "L": {
+     "en": "Clear canal; intact normal tympanic membrane.",
+     "hi": "साफ़ नली; सुरक्षित और सामान्य कर्णपटह।"
+    }
+   },
+   "R": {
+    "bc": { "250": 35, "500": 50, "1000": 60, "2000": 60, "4000": 45 },
+    "ac": { "250": 35, "500": 50, "1000": 60, "2000": 60, "4000": 45, "8000": 35 },
+    "tymp": { "type": "A", "peak": 0, "sa": 0.6, "ecv": 0.9 },
+    "reflex": "present",
+    "sds": 72
+   },
+   "L": {
+    "bc": { "250": 35, "500": 50, "1000": 60, "2000": 60, "4000": 45 },
+    "ac": { "250": 35, "500": 50, "1000": 60, "2000": 60, "4000": 45, "8000": 35 },
+    "tymp": { "type": "A", "peak": -5, "sa": 0.6, "ecv": 0.9 },
+    "reflex": "present",
+    "sds": 72
+   },
+   "expect": { "rinneR": "positive", "rinneL": "positive", "weber": "centre" },
+   "dx": "congenital-snhl",
+   "options": [
+    { "id": "congenital-snhl", "label": { "en": "Congenital bilateral SNHL", "hi": "जन्मजात द्विपक्षीय SNHL (congenital SNHL)" } },
+    { "id": "bilateral-ome", "label": { "en": "Bilateral otitis media with effusion", "hi": "दोनों कानों में द्रव (OME)" } },
+    { "id": "noise-loss", "label": { "en": "Noise-induced hearing loss", "hi": "शोर जनित श्रवण हानि (NIHL)" } },
+    { "id": "auditory-neuropathy", "label": { "en": "Auditory neuropathy spectrum disorder", "hi": "ऑडिटरी न्यूरोपैथी स्पेक्ट्रम विकार (ANSD)" } }
+   ],
+   "why": {
+    "en": "Both ears show a symmetric U-shaped (cookie-bite) mid-frequency sensorineural loss (50 to 60 dB at 500 to 2000 Hz, better at 250 and 8000 Hz) with no air-bone gap, Type A tympanograms and present reflexes. Combined with family history and absence of acquired causes, this points to genetic congenital SNHL.",
+    "hi": "दोनों कानों में समान U-आकार (cookie-bite) की मध्य-आवृत्ति SNHL (500 से 2000 Hz पर 50 से 60 dB) है, बिना ABG, Type A टिम्पैनोग्राम और उपस्थित रिफ्लेक्स के साथ। पारिवारिक इतिहास के साथ यह आनुवंशिक जन्मजात SNHL दर्शाता है।"
+   },
+   "whyNot": {
+    "bilateral-ome": {
+     "en": "OME causes a flat Type B tympanogram with normal bone conduction thresholds.",
+     "hi": "OME में सपाट Type B ग्राफ़ और सामान्य BC थ्रेशोल्ड मिलता है।"
+    },
+    "noise-loss": {
+     "en": "Noise loss notches at 4000 Hz rather than symmetrically troughing across 1000 to 2000 Hz in a young child.",
+     "hi": "NIHL में 4000 Hz पर नॉच होता है, छोटे बच्चे में 1000 से 2000 Hz पर U-आकार नहीं।"
+    },
+    "auditory-neuropathy": {
+     "en": "In ANSD, acoustic reflexes are usually absent or elevated and speech discrimination is disproportionately poor.",
+     "hi": "ANSD में ध्वनि रिफ्लेक्स प्रायः अनुपस्थित होते हैं और SDS अनुपात से बहुत कम होता है।"
+    }
+   },
+   "next": {
+    "en": "Fit bilateral hearing aids promptly with speech-language therapy and school accommodations. Refer for aetiological workup (clinical genetics, ophthalmology, renal/ECG screen if syndromic features, and temporal bone imaging such as MRI or CT).",
+    "hi": "शीघ्र दोनों कानों में श्रवण यंत्र लगवाएं, वाक् चिकित्सा (speech therapy) व स्कूल सहयोग शुरू करें। कारण जानने हेतु जेनेटिक्स, नेत्र जाँच और आवश्यकतानुसार इमेजिंग के लिए भेजें।"
+   },
+   "pearl": {
+    "en": "A mid-frequency 'cookie-bite' (U-shaped) bilateral SNHL curve is classically linked to genetic congenital hearing loss and may be missed on whispered screening if low and high frequencies are relatively spared.",
+    "hi": "मध्य-आवृत्ति वाला 'cookie-bite' SNHL ग्राफ़ प्रायः आनुवंशिक जन्मजात श्रवण हानि से जुड़ा होता है।"
+   },
+   "sources": [
+    { "label": "WHO World Report on Hearing, 2021", "url": "https://www.who.int/publications/i/item/world-report-on-hearing" }
+   ]
+  },
+  {
+   "id": "superior-canal-dehiscence",
+   "level": "resident",
+   "age": 39,
+   "sex": "f",
+   "story": {
+    "en": "A teacher hears her own voice, footsteps and even eye movements echoing loudly inside her right ear for a year. Loud clapping or coughing triggers brief tilting vertigo. Her right tympanic membrane has always appeared normal.",
+    "hi": "एक शिक्षिका को एक वर्ष से दाएँ कान में अपनी आवाज़, कदमों की आहट और आँखों की गति की आवाज़ भी तेज़ गूँजती हुई सुनाई देती है। तेज़ ताली या खाँसी से क्षणिक चक्कर आ जाता है। दायाँ कर्णपटह हमेशा सामान्य दिखा है।"
+   },
+   "otoscopy": {
+    "R": {
+     "en": "Clear canal; intact normal tympanic membrane.",
+     "hi": "साफ़ नली; सुरक्षित और सामान्य कर्णपटह।"
+    },
+    "L": {
+     "en": "Clear canal; intact normal tympanic membrane.",
+     "hi": "साफ़ नली; सुरक्षित और सामान्य कर्णपटह।"
+    }
+   },
+   "R": {
+    "bc": { "250": -5, "500": -5, "1000": 0, "2000": 10, "4000": 10 },
+    "ac": { "250": 30, "500": 25, "1000": 20, "2000": 15, "4000": 10, "8000": 10 },
+    "tymp": { "type": "A", "peak": 0, "sa": 0.9, "ecv": 1.3 },
+    "reflex": "present",
+    "sds": 100
+   },
+   "L": {
+    "bc": { "250": 5, "500": 5, "1000": 5, "2000": 10, "4000": 10 },
+    "ac": { "250": 5, "500": 5, "1000": 10, "2000": 10, "4000": 10, "8000": 15 },
+    "tymp": { "type": "A", "peak": 0, "sa": 0.8, "ecv": 1.2 },
+    "reflex": "present",
+    "sds": 100
+   },
+   "expect": { "rinneR": "negative", "rinneL": "positive", "weber": "R" },
+   "dx": "superior-canal-dehiscence",
+   "options": [
+    { "id": "superior-canal-dehiscence", "label": { "en": "Right superior canal dehiscence", "hi": "दायाँ सुपीरियर कैनाल डिहिसेंस (SCDS)" } },
+    { "id": "right-otosclerosis", "label": { "en": "Right otosclerosis", "hi": "दाएँ कान का ओटोस्क्लेरोसिस" } },
+    { "id": "right-meniere", "label": { "en": "Right Meniere disease", "hi": "दाएँ कान का मेनियर रोग" } },
+    { "id": "right-etd", "label": { "en": "Right Eustachian tube dysfunction", "hi": "दायाँ यूस्टेशियन ट्यूब विकार" } }
+   ],
+   "why": {
+    "en": "The right ear exhibits a low-frequency air-bone gap (30 dB at 500 Hz) with supranormal negative bone conduction (-5 dB HL at 250 and 500 Hz), yet a Type A tympanogram and present acoustic reflexes. Combined with autophony and sound- or pressure-induced vertigo (Tullio and Hennebert phenomena), this indicates superior semicircular canal dehiscence.",
+    "hi": "दाएँ कान में ऋणात्मक अस्थि चालन (-5 dB HL, 250 और 500 Hz पर) के साथ 30 dB का निम्न-आवृत्ति ABG है, फिर भी Type A टिम्पैनोग्राम और ध्वनि रिफ्लेक्स उपस्थित हैं। ऑटोफ़ोनी (autophony) तथा ध्वनि/दाब जनित चक्कर (Tullio और Hennebert) सुपीरियर कैनाल डिहिसेंस दर्शाते हैं।"
+   },
+   "whyNot": {
+    "right-otosclerosis": {
+     "en": "Otosclerosis abolishes the stapedial reflex and produces a shallow Type As curve rather than negative BC with present reflexes.",
+     "hi": "ओटोस्क्लेरोसिस में स्टेपीडियल रिफ्लेक्स अनुपस्थित और Type As ग्राफ़ मिलता है, ऋणात्मक BC के साथ उपस्थित रिफ्लेक्स नहीं।"
+    },
+    "right-meniere": {
+     "en": "Meniere disease shows a low-frequency sensorineural loss without an air-bone gap.",
+     "hi": "मेनियर रोग में निम्न-आवृत्ति SNHL होता है, कोई ABG नहीं।"
+    },
+    "right-etd": {
+     "en": "ETD causes a Type C tympanogram without autophony to eye movements or Tullio phenomenon.",
+     "hi": "ETD में Type C ग्राफ़ मिलता है और आँखों की गति की आवाज़ या Tullio प्रभाव नहीं होता।"
+    }
+   },
+   "next": {
+    "en": "Request cervical and ocular VEMPs (expect low thresholds / elevated amplitudes) and thin-slice HRCT temporal bone reconstructed in the Poschl and Stenvers planes to confirm bony dehiscence. Avoid stapes surgery.",
+    "hi": "cVEMP और oVEMP जाँच के साथ Poschl और Stenvers तल में HRCT टेम्पोरल बोन कराएं। भ्रम में स्टेपीज़ सर्जरी (stapes surgery) बिल्कुल न करें।"
+   },
+   "pearl": {
+    "en": "Always check acoustic reflexes before diagnosing otosclerosis; a conductive gap with intact stapedial reflexes warns of a third-window lesion such as SCDS.",
+    "hi": "ओटोस्क्लेरोसिस निदान से पहले ध्वनि रिफ्लेक्स ज़रूर देखें; चालक अंतर के साथ रिफ्लेक्स उपस्थित होने पर SCDS जैसी तीसरी खिड़की (third-window) विकृति का संदेह करें।"
+   },
+   "sources": [
+    { "label": "Barany Society SCDS Diagnostic Criteria, 2021", "url": "https://pubmed.ncbi.nlm.nih.gov/33522990/" }
+   ]
+  },
+  {
+   "id": "auditory-neuropathy",
+   "level": "resident",
+   "age": 14,
+   "sex": "m",
+   "story": {
+    "en": "A teenager with a history of neonatal jaundice and NICU care hears sounds in quiet but cannot understand speech, especially in classrooms or over the phone. Diagnostic testing shows robustly present otoacoustic emissions bilaterally alongside absent auditory brainstem responses.",
+    "hi": "नवजात पीलिया (neonatal jaundice) और NICU इतिहास वाले एक किशोर को शांत कमरे में आवाज़ें सुनाई देती हैं, पर कक्षा या फ़ोन पर बात बिल्कुल समझ नहीं आती। जाँच में दोनों कानों में OAE उपस्थित और ABR अनुपस्थित मिले हैं।"
+   },
+   "otoscopy": {
+    "R": {
+     "en": "Clear canal; intact normal tympanic membrane.",
+     "hi": "साफ़ नली; सुरक्षित और सामान्य कर्णपटह।"
+    },
+    "L": {
+     "en": "Clear canal; intact normal tympanic membrane.",
+     "hi": "साफ़ नली; सुरक्षित और सामान्य कर्णपटह।"
+    }
+   },
+   "R": {
+    "bc": { "250": 35, "500": 40, "1000": 40, "2000": 35, "4000": 35 },
+    "ac": { "250": 35, "500": 40, "1000": 40, "2000": 35, "4000": 35, "8000": 35 },
+    "tymp": { "type": "A", "peak": 0, "sa": 0.8, "ecv": 1.1 },
+    "reflex": "absent",
+    "sds": 24
+   },
+   "L": {
+    "bc": { "250": 40, "500": 40, "1000": 40, "2000": 40, "4000": 35 },
+    "ac": { "250": 40, "500": 40, "1000": 40, "2000": 40, "4000": 35, "8000": 35 },
+    "tymp": { "type": "A", "peak": -5, "sa": 0.8, "ecv": 1.1 },
+    "reflex": "absent",
+    "sds": 28
+   },
+   "expect": { "rinneR": "positive", "rinneL": "positive", "weber": "centre" },
+   "dx": "auditory-neuropathy",
+   "options": [
+    { "id": "auditory-neuropathy", "label": { "en": "Auditory neuropathy spectrum disorder", "hi": "ऑडिटरी न्यूरोपैथी स्पेक्ट्रम विकार (ANSD)" } },
+    { "id": "cochlear-snhl", "label": { "en": "Routine cochlear sensorineural loss", "hi": "साधारण कॉक्लियर SNHL" } },
+    { "id": "functional-loss", "label": { "en": "Non-organic functional loss", "hi": "गैर-जैविक कार्यात्मक (functional) हानि" } },
+    { "id": "bilateral-ome", "label": { "en": "Bilateral otitis media with effusion", "hi": "दोनों कानों में द्रव (OME)" } }
+   ],
+   "why": {
+    "en": "Pure-tone thresholds show only a moderate symmetric SNHL (35 to 40 dB HL), yet speech discrimination is severely impaired (24% and 28%) and acoustic reflexes are absent. Present OAEs (intact outer hair cells) with absent ABR (neural desynchrony) define auditory neuropathy spectrum disorder.",
+    "hi": "प्योर-टोन थ्रेशोल्ड केवल मध्यम SNHL (35 से 40 dB HL) दिखाते हैं, किंतु वाक् पहचान बहुत कमज़ोर (24% और 28%) और रिफ्लेक्स अनुपस्थित हैं। उपस्थित OAE (स्वस्थ बाहरी हेयर कोशिकाएँ) और अनुपस्थित ABR (तंत्रिका असंगति, neural desynchrony) ANSD की पहचान हैं।"
+   },
+   "whyNot": {
+    "cochlear-snhl": {
+     "en": "Outer hair cell damage in typical cochlear SNHL abolishes OAEs and keeps speech discrimination roughly proportional to pure tones.",
+     "hi": "साधारण कॉक्लियर SNHL में OAE समाप्त हो जाते हैं और SDS प्योर-टोन के अनुपात में रहता है।"
+    },
+    "functional-loss": {
+     "en": "Absent ABR and absent acoustic reflexes are objective physiological abnormalities that cannot be faked.",
+     "hi": "अनुपस्थित ABR और रिफ्लेक्स वस्तुनिष्ठ असामान्यताएँ हैं जिनकी नकल नहीं की जा सकती।"
+    },
+    "bilateral-ome": {
+     "en": "OME gives flat Type B tympanograms, conductive gaps and absent OAEs.",
+     "hi": "OME में सपाट Type B ग्राफ़, चालक अंतर और अनुपस्थित OAE मिलते हैं।"
+    }
+   },
+   "next": {
+    "en": "Obtain MRI IAC to assess cochlear nerve integrity, provide FM/remote-microphone classroom support and visual communication cues, and review candidacy for hearing aids versus cochlear implantation if speech perception stays poor.",
+    "hi": "कॉक्लियर तंत्रिका देखने के लिए MRI IAC कराएं, कक्षा में FM/रिमोट-माइक्रोफ़ोन और दृश्य सहायता दें तथा वाक् समझ खराब रहने पर कॉक्लियर इम्प्लांट पर विचार करें।"
+   },
+   "pearl": {
+    "en": "Present OAEs (or a reversing cochlear microphonic on ABR) with an absent ABR is the characteristic pattern of ANSD; standard hearing aids often fail to restore clarity in noise because they cannot fix neural timing.",
+    "hi": "उपस्थित OAE (या ABR पर विपरीत ध्रुवता वाला cochlear microphonic) के साथ अनुपस्थित ABR ANSD का विशिष्ट पैटर्न है।"
+   },
+   "sources": [
+    { "label": "NIH/NCBI Clinical Review: Auditory Neuropathy Spectrum Disorder" }
+   ]
+  },
+  {
+   "id": "functional-hearing-loss",
+   "level": "resident",
+   "age": 33,
+   "sex": "m",
+   "story": {
+    "en": "A worker pursuing a workplace compensation claim reports severe hearing loss in both ears after a brief alarm sound. During routine behavioural testing he responds only at 75 to 80 dB HL, yet he chats normally when addressed softly from behind before the test. Objective thresholds established by auditory brainstem response are shown below.",
+    "hi": "मुआवज़े (compensation) का दावा कर रहा एक कर्मचारी हल्की अलार्म ध्वनि के बाद दोनों कानों में गंभीर बहरापन बताता है। व्यवहारिक परीक्षण में वह केवल 75 से 80 dB HL पर प्रतिक्रिया देता है, पर जाँच से पहले पीछे से धीरे बुलाने पर सामान्य बात करता है। नीचे ABR द्वारा प्राप्त वास्तविक वस्तुनिष्ठ थ्रेशोल्ड दिए गए हैं।"
+   },
+   "otoscopy": {
+    "R": {
+     "en": "Clear canal; intact normal tympanic membrane.",
+     "hi": "साफ़ नली; सुरक्षित और सामान्य कर्णपटह।"
+    },
+    "L": {
+     "en": "Clear canal; intact normal tympanic membrane.",
+     "hi": "साफ़ नली; सुरक्षित और सामान्य कर्णपटह।"
+    }
+   },
+   "R": {
+    "bc": { "250": 5, "500": 5, "1000": 10, "2000": 10, "4000": 10 },
+    "ac": { "250": 5, "500": 10, "1000": 10, "2000": 10, "4000": 10, "8000": 15 },
+    "tymp": { "type": "A", "peak": 0, "sa": 0.9, "ecv": 1.3 },
+    "reflex": "present",
+    "sds": 98
+   },
+   "L": {
+    "bc": { "250": 5, "500": 5, "1000": 10, "2000": 10, "4000": 10 },
+    "ac": { "250": 5, "500": 10, "1000": 10, "2000": 10, "4000": 10, "8000": 15 },
+    "tymp": { "type": "A", "peak": 0, "sa": 0.8, "ecv": 1.2 },
+    "reflex": "present",
+    "sds": 98
+   },
+   "expect": { "rinneR": "positive", "rinneL": "positive", "weber": "centre" },
+   "dx": "functional-hearing-loss",
+   "options": [
+    { "id": "functional-hearing-loss", "label": { "en": "Functional hearing loss", "hi": "कार्यात्मक (functional) श्रवण हानि" } },
+    { "id": "auditory-neuropathy", "label": { "en": "Auditory neuropathy disorder", "hi": "ऑडिटरी न्यूरोपैथी विकार (ANSD)" } },
+    { "id": "noise-induced-hl", "label": { "en": "Acute acoustic trauma", "hi": "तीव्र ध्वनि आघात (acute acoustic trauma)" } },
+    { "id": "bilateral-ssnhl", "label": { "en": "Bilateral sudden SNHL", "hi": "दोनों कानों की अचानक SNHL" } }
+   ],
+   "why": {
+    "en": "There is a stark mismatch between the patient's reported 75 to 80 dB behavioural loss and his normal conversational ability, Type A tympanograms, present acoustic reflexes at normal levels, 98% speech discrimination and normal objective thresholds (5 to 15 dB HL). This confirms functional (non-organic) hearing loss.",
+    "hi": "रोगी द्वारा बताए गए 75 से 80 dB के व्यवहारिक बहरेपन और उसकी सामान्य बातचीत, Type A टिम्पैनोग्राम, सामान्य स्तर पर उपस्थित ध्वनि रिफ्लेक्स, 98% SDS व सामान्य वस्तुनिष्ठ थ्रेशोल्ड (5 से 15 dB HL) के बीच स्पष्ट विरोधाभास है। यह कार्यात्मक (functional) श्रवण हानि की पुष्टि करता है।"
+   },
+   "whyNot": {
+    "auditory-neuropathy": {
+     "en": "ANSD causes absent ABR, absent acoustic reflexes and severely reduced speech discrimination.",
+     "hi": "ANSD में ABR और रिफ्लेक्स अनुपस्थित होते हैं तथा SDS बहुत कम होता है।"
+    },
+    "noise-induced-hl": {
+     "en": "Acoustic trauma produces a real high-frequency sensorineural dip, not normal objective thresholds.",
+     "hi": "ध्वनि आघात में वास्तविक उच्च-आवृत्ति SNHL होता है, सामान्य वस्तुनिष्ठ थ्रेशोल्ड नहीं।"
+    },
+    "bilateral-ssnhl": {
+     "en": "Sudden SNHL causes genuinely elevated bone and air conduction thresholds on objective testing.",
+     "hi": "अचानक SNHL में वस्तुनिष्ठ जाँच पर AC और BC दोनों वास्तविक रूप से खराब मिलते हैं।"
+    }
+   },
+   "next": {
+    "en": "Document objective findings neutrally (OAEs, acoustic reflexes, ABR, or Stenger test if unilateral) without confronting the patient aggressively, keep records factual for medicolegal accuracy, and consider psychological support where appropriate.",
+    "hi": "बिना टकराव के वस्तुनिष्ठ निष्कर्ष (OAE, ध्वनि रिफ्लेक्स, ABR या एकतरफ़ा हो तो Stenger test) तथ्यात्मक रूप से दर्ज करें और जहाँ उचित हो वहाँ मनोवैज्ञानिक सहायता पर विचार करें।"
+   },
+   "pearl": {
+    "en": "Normal acoustic reflex thresholds obtained below or near a patient's claimed pure-tone threshold are a quick, objective clue to non-organic hearing loss.",
+    "hi": "रोगी के बताए प्योर-टोन थ्रेशोल्ड से कम या पास सामान्य ध्वनि रिफ्लेक्स मिलना गैर-जैविक (non-organic) श्रवण हानि का त्वरित, वस्तुनिष्ठ संकेत है।"
+   },
+   "sources": [
+    { "label": "BSA Pure-Tone Audiometry Recommended Procedure, 2018", "url": "https://www.thebsa.org.uk/wp-content/uploads/2018/11/OD104-32-Recommended-Procedure-Pure-Tone-Audiometry-August-2018-FINAL.pdf" }
+   ]
+  }
+ ]
+}

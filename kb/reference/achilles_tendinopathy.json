@@ -1,6 +1,7 @@
 {
   "id": "achilles_tendinopathy",
   "name": "Achilles tendinopathy",
+  "hyTerms": ["neovascularisation","watershed zone","hypovascularity","Haglund deformity","retrocalcaneal bursitis","mid-portion disease","insertional disease","Thompson (calf squeeze) test","eccentric","heavy slow-resistance calf loading","heel lifts","Fluoroquinolone","spondyloarthropathy","Extracorporeal shockwave therapy","intratendinous corticosteroid","high-volume","sclerosing injection","tendon debridement","Calcaneal stress fracture","Sural nerve irritation"],
   "aliases": [
     "Achilles tendinosis",
     "Achilles tendinitis",
@@ -108,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of achilles tendinopathy."
+    },
+    {
+      "id": "achilles_tendinopathy-achilles-tendinopathy-total-management-nice-bofas-jospt",
+      "title": "Achilles Tendinopathy Total Management (NICE / BOFAS / JOSPT)",
+      "page": "/kb/pathways/achilles-tendinopathy-total-management-nice-bofas-jospt.html"
     }
   ],
   "tables": [
@@ -155,11 +161,6 @@
       "id": "c1",
       "label": "Apley & Solomon / standard sports medicine references",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 331-2",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -511,6 +512,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "achilles-tendinopathy-fig1",
+      "type": "image",
+      "title": "Achilles Tendinopathy Pathology",
+      "src": "v1/kb/media/achilles-tendinopathy-fig1.webp",
+      "alt": "Anatomical illustration of the posterior ankle and lower leg showing midportion Achilles tendinopathy with collagen disorganization, calcaneal insertion, and inflamed retrocalcaneal bursa.",
+      "caption": "Posterolateral ankle illustration demonstrating midportion Achilles tendinopathy and retrocalcaneal bursitis. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

@@ -11,7 +11,7 @@
    Node: module.exports = the pure helpers (test/iso-figures.test.mjs). */
 (function (G) {
   "use strict";
-  var V = "iso3";
+  var V = "iso4";
   var NUM = /(-?\d*\.?\d+(?:e[-+]?\d+)?)/;
 
   /* ================= pure helpers ================= */
@@ -149,7 +149,7 @@
         return '<span class="smd-iso-key"><i data-mark="' + esc(x.mark) + '"></i>' + esc(x.label) + "</span>";
       }).join("") + "</span>" : "") + "<span>" + esc(F.caption) + "</span>" +
       '<span class="smd-iso-mark">' + esc(F.review === "ai_drafted" ? "AI draft, awaiting specialist review. A teaching model, not a device manual." : "") + "</span>" +
-      (F.sources && F.sources.length ? '<details class="smd-iso-src"><summary>Sources and model</summary><ul>' + F.sources.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") +
+      (F.sources && F.sources.length ? '<details class="smd-iso-src"><summary>References and model</summary><ul>' + F.sources.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") +
         "</ul>" + (F.model ? "<p>" + esc(F.model) + "</p>" : "") + "</details>" : "") +
       '<span class="smd-iso-say" aria-live="polite" data-iso-say></span></figcaption></figure>';
     el.setAttribute("data-iso-on", "1");

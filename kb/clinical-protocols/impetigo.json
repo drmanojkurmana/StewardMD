@@ -1,0 +1,113 @@
+{
+ "id": "impetigo",
+ "title": "Impetigo",
+ "subject": "rheumatology-dermatology",
+ "population": "Adults and children",
+ "basis": "international",
+ "setting": "Primary care, outpatient clinic",
+ "aliases": [
+  "impetigo",
+  "bullous impetigo",
+  "non-bullous impetigo",
+  "impetigo contagiosa",
+  "honey coloured crusts",
+  "honey colored crusts",
+  "school sores"
+ ],
+ "summary": "Localised non-bullous impetigo in a well patient: consider hydrogen peroxide 1% cream, or fusidic acid 2% if that is unsuitable, for 5 days. Widespread: a topical or an oral antibiotic. Bullous, systemically unwell or high risk: oral flucloxacillin for 5 days. Do not combine topical and oral antibiotics (NICE NG153).",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Golden or honey-coloured crusts, often around the nose and mouth (non-bullous), or fluid-filled blisters that burst (bullous).",
+    "Think of herpes simplex, and look for cellulitis or a more serious illness."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Choose by extent",
+   "items": [
+    "Localised non-bullous, well and not high risk: consider hydrogen peroxide 1% cream. If unsuitable, for example around the eyes, or ineffective: topical antibiotic.",
+    "Widespread non-bullous, well and not high risk: topical or oral antibiotic.",
+    "Bullous, systemically unwell or at high risk of complications: oral antibiotic.",
+    "Do not give a topical and an oral antibiotic together.",
+    "A 5-day course is usually enough; up to 7 days by severity and number of lesions.",
+    "Suspected or confirmed MRSA: take local microbiology advice."
+   ]
+  },
+  {
+   "kind": "monitoring",
+   "title": "If it gets worse or does not clear",
+   "items": [
+    "After hydrogen peroxide: topical antibiotic if still localised, topical or oral if widespread.",
+    "After a topical antibiotic: oral antibiotic, and consider a skin swab. After an oral antibiotic: consider a skin swab.",
+    "Frequent recurrence: send a skin swab, and consider a nasal swab and decolonisation."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "Refer",
+   "items": [
+    "To hospital: signs of a more serious illness such as cellulitis, or widespread impetigo in an immunocompromised patient.",
+    "Consider specialist advice: bullous impetigo, especially at 1 year or under; frequent recurrence; systemically unwell; high risk of complications."
+   ]
+  },
+  {
+   "kind": "disposition",
+   "title": "Advice",
+   "items": [
+    "Explain hygiene measures to stop spread to other body areas and other people.",
+    "Return if symptoms worsen quickly or have not improved after the course."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Hydrogen peroxide 1% cream",
+   "dose": "Apply 2 or 3 times a day for 5 days"
+  },
+  {
+   "name": "Fusidic acid 2%",
+   "dose": "Apply 3 times a day for 5 days",
+   "notes": "First-choice topical antibiotic."
+  },
+  {
+   "name": "Mupirocin 2%",
+   "dose": "Apply 3 times a day for 5 days",
+   "notes": "If fusidic acid resistance is suspected or confirmed."
+  },
+  {
+   "name": "Flucloxacillin (adult)",
+   "dose": "500 mg orally 4 times a day for 5 days"
+  },
+  {
+   "name": "Flucloxacillin (child)",
+   "dose": "1 month to 1 year: 62.5 to 125 mg; 2 to 9 years: 125 to 250 mg; 10 to 17 years: 250 to 500 mg. Orally 4 times a day for 5 days"
+  },
+  {
+   "name": "Clarithromycin (adult, penicillin allergy, not pregnant)",
+   "dose": "250 mg orally twice a day for 5 days; up to 500 mg twice a day if severe"
+  },
+  {
+   "name": "Clarithromycin (child, penicillin allergy)",
+   "dose": "1 month to 11 years: under 8 kg 7.5 mg/kg; 8 to 11 kg 62.5 mg; 12 to 19 kg 125 mg; 20 to 29 kg 187.5 mg; 30 to 40 kg 250 mg. 12 to 17 years: 250 mg. Orally twice a day for 5 days"
+  },
+  {
+   "name": "Erythromycin (penicillin allergy in pregnancy)",
+   "dose": "250 to 500 mg orally 4 times a day for 5 days"
+  }
+ ],
+ "sources": [
+  {
+   "org": "NICE",
+   "title": "Impetigo: antimicrobial prescribing (NG153)",
+   "year": 2020,
+   "url": "https://www.nice.org.uk/guidance/ng153"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

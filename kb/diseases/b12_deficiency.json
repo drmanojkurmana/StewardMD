@@ -27,10 +27,10 @@
       "focalNeuroDeficit",
       "behavioralChange"
     ],
-    "reasoningTemplate": "Subacute anaemia with neurological signs — sensory ataxia, dorsal-column/pyramidal deficits and cognitive/behavioural change — points to B12 (cobalamin) deficiency with subacute combined degeneration; often autoimmune (pernicious anaemia)."
+    "reasoningTemplate": "Subacute anaemia with neurological signs, sensory ataxia, dorsal-column/pyramidal deficits and cognitive/behavioural change, points to B12 (cobalamin) deficiency with subacute combined degeneration; often autoimmune (pernicious anaemia)."
   },
   "redFlags": [
-    "Neurological damage may be irreversible if untreated — do not delay B12 replacement for a haematological response",
+    "Neurological damage may be irreversible if untreated: do not delay B12 replacement for a haematological response",
     "Do NOT give folate alone (can precipitate/worsen neurological deterioration)",
     "Check for pernicious anaemia (intrinsic-factor antibodies) and other autoimmune disease"
   ],
@@ -64,7 +64,7 @@
   "version": 1,
   "contentHash": null,
   "references": [
-    "Harrison 22e — Megaloblastic Anaemias"
+    "Harrison 22e: Megaloblastic Anaemias"
   ],
   "provenanceNote": "Recall Tier-4 (Group B) new diagnosable entity. AI-drafted; PENDING clinician sign-off. Uses only existing governed finding keys (no vocabulary change). neckStiffness/fever negatives distinguish from CNS infection.",
   "algorithms": [
@@ -98,6 +98,16 @@
         }
       ],
       "caption": "Clinical decision and evaluation pathway for vitamin b12 deficiency (incl. subacute combined degeneration)."
+    },
+    {
+      "id": "b12_deficiency-anaemia-iron-b12-symptomatic-total-management-bsg-ash-aabb",
+      "title": "Anaemia (Iron, B12, Symptomatic) Total Management (BSG / ASH / AABB)",
+      "page": "/kb/pathways/anaemia-iron-b12-symptomatic-total-management-bsg-ash-aabb.html"
+    },
+    {
+      "id": "b12_deficiency-vitamin-b12-deficiency-total-management-nice-2024-bsh",
+      "title": "Vitamin B12 Deficiency Total Management (NICE 2024 / BSH)",
+      "page": "/kb/pathways/vitamin-b12-deficiency-total-management-nice-2024-bsh.html"
     }
   ],
   "tables": [
@@ -151,16 +161,6 @@
       "label": "Merck Manual Professional, Vitamin B12 Deficiency",
       "url": "https://www.merckmanuals.com/professional/nutritional-disorders/vitamin-deficiency-dependency-and-toxicity/vitamin-b12-deficiency",
       "kind": "web"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table e37-1 and Table 105-1",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c4",
-      "label": "Tables PDF, Table 294-6",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -885,6 +885,26 @@
           "label": "No"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "b12-deficiency-fig1",
+      "type": "image",
+      "title": "Subacute Combined Degeneration Pathology",
+      "src": "v1/kb/media/b12-deficiency-fig1.webp",
+      "alt": "Medical illustration of vitamin B12 deficiency featuring spinal cord cross section with posterior and lateral column myelin degeneration alongside a blood smear showing macrocytic erythrocytes and a hypersegmented neutrophil.",
+      "caption": "Illustration showing spinal cord dorsal column demyelination alongside macrocytes and hypersegmented neutrophils. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "b12-deficiency-fig2",
+      "type": "image",
+      "title": "Megaloblastic Smear B12 Deficiency",
+      "src": "v1/kb/media/b12-deficiency-fig2.webp",
+      "alt": "Peripheral blood smear showing macro ovalocytes, anisopoikilocytosis and hypersegmented neutrophil with six lobes plus normal comparison inset.",
+      "caption": "Blood smear showing macro ovalocytes and hypersegmented neutrophil. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

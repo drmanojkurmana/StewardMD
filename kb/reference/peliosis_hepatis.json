@@ -1,6 +1,7 @@
 {
   "id": "peliosis_hepatis",
   "name": "peliosis hepatis",
+  "hyTerms": ["blood-filled cystic spaces","hepatic sinusoids","anabolic androgenic steroids","oral contraceptives","azathioprine","tamoxifen","Bartonella species","Bacillary peliosis","hepatomegaly","portal hypertension","intraperitoneal haemorrhage","haemodynamic collapse","parenchymal type","phlebectatic type","central veins","sinusoidal endothelium","Multiphase contrast-enhanced CT","transjugular, liver biopsy","Hepatic metastases","Cavernous haemangioma","Budd-Chiari syndrome","Sinusoidal obstruction syndrome","transarterial embolisation","hepatic resection","performance-enhancing agents"],
   "aliases": [
     "hepatic peliosis",
     "peliosis of the liver"
@@ -108,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of peliosis hepatis."
+    },
+    {
+      "id": "peliosis_hepatis-nodular-regenerative-hyperplasia-peliosis-hepatis-total-management-aasld-easl-valdig",
+      "title": "Nodular Regenerative Hyperplasia & Peliosis Hepatis Total Management (AASLD / EASL / VALDIG)",
+      "page": "/kb/pathways/nodular-regenerative-hyperplasia-peliosis-hepatis-total-management-aasld-easl-valdig.html"
     }
   ],
   "tables": [
@@ -434,6 +440,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "peliosis-hepatis-fig1",
+      "type": "image",
+      "title": "Peliosis Hepatis Liver",
+      "src": "v1/kb/media/peliosis-hepatis-fig1.webp",
+      "alt": "Liver histology showing blood filled cystic spaces among hepatocyte cords with dilated communicating sinusoids.",
+      "caption": "Liver histology showing blood filled cystic spaces. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

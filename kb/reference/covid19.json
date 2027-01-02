@@ -1,6 +1,7 @@
 {
   "id": "covid19",
   "name": "COVID-19 (SARS-CoV-2)",
+  "hyTerms": ["TMPRSS2","receptor-binding domain","angiotensin-converting enzyme 2","cytokine storm","dysgeusia","anosmia","basic reproduction number (R0","RNA-dependent RNA polymerases","Multisystem inflammatory syndrome in children","MIS-C","MIS-A","Long COVID","Oxygen saturation <=94%","Respiratory rate >30 breaths/min","PaO2/FiO2 <300 mmHg","Acute respiratory distress syndrome","mechanical ventilation","Multiorgan failure","Thromboembolic events","RT-PCR","nasopharyngeal swab","Antigen tests","lymphopenia","thrombocytopenia","ferritin","C-reactive protein","lactate dehydrogenase","D-dimer","prothrombin time","troponin","ground-glass opacities","nirmatrelvir-ritonavir","remdesivir","dexamethasone","tocilizumab","baricitinib","high-flow nasal oxygen","non-invasive ventilation","low-molecular-weight heparin","Advanced age"],
   "system": "Infectious Diseases",
   "class": "infective",
   "chapter": 205,
@@ -89,7 +90,8 @@
       "Harrison 22e p.1540",
       "Harrison 22e p.1541",
       "Harrison 22e p.1542",
-      "Harrison 22e p.1543"
+      "Harrison 22e p.1543",
+      "FDA Novel Drug Approvals for 2026: ensitrelvir for COVID-19 post-exposure prophylaxis, approved May 2026"
     ],
     "crossLinks": [
       "ards",
@@ -103,7 +105,7 @@
       "Add immunomodulation with tocilizumab or baricitinib in severe or critical disease with systemic inflammation",
       "Escalate respiratory support through high-flow nasal oxygen, non-invasive ventilation or invasive mechanical ventilation with intensive care for critical illness",
       "Provide venous thromboembolism prophylaxis with low-molecular-weight heparin given the prothrombotic state",
-      "Prevent infection through vaccination and infection-control measures including isolation, hand hygiene and respiratory precautions",
+      "Prevent infection through vaccination and infection-control measures including isolation, hand hygiene and respiratory precautions; the oral antiviral ensitrelvir is FDA approved for post-exposure prophylaxis (May 2026)",
       "Recognise and rehabilitate prolonged post-COVID symptoms through multidisciplinary follow-up"
     ]
   },
@@ -138,6 +140,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of covid-19 (sars-cov-2)."
+    },
+    {
+      "id": "covid19-covid-19-total-management-who-nih-idsa-icmr-aiims",
+      "title": "COVID-19 Total Management (WHO / NIH / IDSA / ICMR-AIIMS)",
+      "page": "/kb/pathways/covid-19-total-management-who-nih-idsa-icmr-aiims.html"
     }
   ],
   "tables": [
@@ -665,6 +672,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "covid19-fig1",
+      "type": "image",
+      "title": "SARS-CoV-2 Virus and Spike",
+      "src": "v1/kb/media/covid19-fig1.webp",
+      "alt": "Diagram showing the SARS-CoV-2 virus with its components, and detailed views of the spike protein in closed and open states, highlighting the receptor-binding domain.",
+      "caption": "SARS-CoV-2 virus structure and spike protein with receptor-binding domain. Image: Franz X. Heinz and Karin Stiasny, CC BY 4.0, Wikimedia Commons.",
+      "ar": 0.6756
     }
   ]
 }

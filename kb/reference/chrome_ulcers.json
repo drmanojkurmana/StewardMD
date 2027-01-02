@@ -1,6 +1,36 @@
 {
   "id": "chrome_ulcers",
   "name": "chrome ulcers",
+  "hyTerms": [
+    "Hexavalent chromium",
+    "trivalent chromium",
+    "coagulative necrosis",
+    "Punched-out, painless ulcers",
+    "rolled or undermined edges",
+    "hard-crusted base",
+    "dorsa of hands",
+    "nail folds",
+    "septal ulceration",
+    "painless perforation",
+    "nasal septum",
+    "chromate, dichromate",
+    "electroplating",
+    "chrome tanning of leather",
+    "welding of stainless steel",
+    "delayed (type IV) hypersensitivity",
+    "hapten",
+    "chromate allergic contact dermatitis",
+    "patch testing to potassium dichromate",
+    "atrophic or depressed scars",
+    "urinary chromium",
+    "pyoderma gangrenosum",
+    "squamous cell carcinoma",
+    "secondary bacterial infection",
+    "occupational health",
+    "hexavalent chromium exposure",
+    "occlusive dressings",
+    "cellulitis"
+  ],
   "aliases": [
     "chrome holes",
     "chromate ulcers"
@@ -23,7 +53,7 @@
       "Chrome ulceration reflects direct corrosive injury and is distinct from chromate allergic contact dermatitis, although a worker may have both; patch testing to potassium dichromate helps identify concurrent sensitisation.",
       "Prevention hinges on barrier protection, prompt wound care, substitution to trivalent formulations where feasible, and reducing airborne and surface chromate contamination."
     ],
-    "pathophysiology": "Hexavalent chromium compounds are strong oxidising agents that penetrate skin readily, particularly through breaches in the epidermal barrier. On contact with tissue they are reduced to trivalent chromium, generating reactive intermediates and free radicals that produce direct cytotoxic and corrosive coagulative necrosis of keratinocytes and dermal tissue. This yields a localised, sharply demarcated area of tissue destruction — the chrome ulcer — with a necrotic base and surrounding reactive changes. Because chromate is not appreciably painful and impairs the local inflammatory and healing response, ulcers enlarge and persist while exposure continues. The same oxidative injury on the nasal mucosa causes septal ulceration and perforation. Separately, chromium can act as a hapten binding tissue proteins to drive a delayed (type IV) hypersensitivity, but the ulcer itself is a toxic-corrosive rather than immunological lesion.",
+    "pathophysiology": "Hexavalent chromium compounds are strong oxidising agents that penetrate skin readily, particularly through breaches in the epidermal barrier. On contact with tissue they are reduced to trivalent chromium, generating reactive intermediates and free radicals that produce direct cytotoxic and corrosive coagulative necrosis of keratinocytes and dermal tissue. This yields a localised, sharply demarcated area of tissue destruction, the chrome ulcer, with a necrotic base and surrounding reactive changes. Because chromate is not appreciably painful and impairs the local inflammatory and healing response, ulcers enlarge and persist while exposure continues. The same oxidative injury on the nasal mucosa causes septal ulceration and perforation. Separately, chromium can act as a hapten binding tissue proteins to drive a delayed (type IV) hypersensitivity, but the ulcer itself is a toxic-corrosive rather than immunological lesion.",
     "additionalDifferentials": [
       "chromate allergic contact dermatitis",
       "pyoderma gangrenosum",
@@ -65,7 +95,7 @@
     "management": [
       "Remove the worker from further hexavalent chromium exposure and decontaminate the skin promptly, as ulcers will not heal while contact continues",
       "Provide wound care with debridement of the necrotic base, occlusive dressings and protection of the healing ulcer",
-      "Prevent recurrence through workplace controls — substituting trivalent for hexavalent chromium, engineering controls, protective gloves and covering any skin break before chromate work",
+      "Prevent recurrence through workplace controls: substituting trivalent for hexavalent chromium, engineering controls, protective gloves and covering any skin break before chromate work",
       "Examine the nasal septum and manage chromate-induced septal ulceration or perforation",
       "Treat secondary bacterial infection of the ulcer with appropriate antibiotics when present",
       "Perform patch testing to potassium dichromate and manage any coexisting allergic contact dermatitis",
@@ -110,6 +140,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of chrome ulcers."
+    },
+    {
+      "id": "chrome_ulcers-chrome-ulcers-hexavalent-chromium-cr-vi-caustic-injury-total-management-niosh-osha-bad-occupational-medicine",
+      "title": "Chrome Ulcers (Hexavalent Chromium Cr VI Caustic Injury) Total Management (NIOSH / OSHA / BAD Occupational Medicine)",
+      "page": "/kb/pathways/chrome-ulcers-hexavalent-chromium-cr-vi-caustic-injury-total-management-niosh-osha-bad-occupational-medicine.html"
     }
   ],
   "tables": [
@@ -472,6 +507,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "chrome-ulcers-fig1",
+      "type": "image",
+      "title": "Chrome Ulcers Hands Nose",
+      "src": "v1/kb/media/chrome-ulcers-fig1.webp",
+      "alt": "Illustration of punched out hand ulcers with eschar and cross section inset, plus sagittal nasal view showing septal ulceration and perforation",
+      "caption": "Illustration of chrome hand ulcers and nasal septal perforation. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

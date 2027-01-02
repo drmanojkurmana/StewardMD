@@ -1,6 +1,7 @@
 {
   "id": "neuromyelitis_optica_spectrum_disorder",
   "name": "Neuromyelitis Optica Spectrum Disorder",
+  "hyTerms": ["aquaporin-4","astrocytopathy","immunoglobulin G","classical complement cascade","neutrophils, eosinophils and macrophages","necrotic, cavitating lesions","optic neuritis","longitudinally extensive transverse myelitis","three or more vertebral segments","Area postrema syndrome","intractable hiccups, nausea and vomiting","AQP4-IgG","cell-based assay","MOG antibodies","interferon-beta, natalizumab and fingolimod","eculizumab","satralizumab","inebilizumab","rituximab","interleukin-6 receptor","CD19","complement","oligoclonal bands","plasma exchange","MOG-IgG","longitudinally extensive central cord lesion","pleocytosis with neutrophils","optic nerve lesions","visual evoked potentials","area postrema","diencephalic","symptomatic narcolepsy-like"],
   "aliases": [
     "NMOSD",
     "Devic disease",
@@ -17,7 +18,7 @@
     "clinicalPearls": [
       "An astrocytopathy driven by antibodies to the aquaporin-4 water channel, distinct from multiple sclerosis in both mechanism and treatment.",
       "The clinical hallmarks are severe optic neuritis (often bilateral or sequential) and longitudinally extensive transverse myelitis spanning three or more vertebral segments.",
-      "Area postrema syndrome — intractable hiccups, nausea and vomiting from a dorsal medullary lesion — is a highly characteristic presenting feature.",
+      "Area postrema syndrome, intractable hiccups, nausea and vomiting from a dorsal medullary lesion, is a highly characteristic presenting feature.",
       "Attacks tend to be far more disabling than in multiple sclerosis and recovery is frequently incomplete, so aggressive acute and preventive treatment is essential.",
       "Serum AQP4-IgG testing by cell-based assay is the key diagnostic test; a seronegative subset exists and some of these patients carry MOG antibodies instead.",
       "Multiple sclerosis disease-modifying agents such as interferon-beta, natalizumab and fingolimod can worsen the disorder and must be avoided.",
@@ -61,12 +62,13 @@
     "references": [
       "Adams and Victor's Principles of Neurology",
       "International consensus diagnostic criteria for neuromyelitis optica spectrum disorders",
-      "Bradley and Daroff's Neurology in Clinical Practice"
+      "Bradley and Daroff's Neurology in Clinical Practice",
+      "Pittock SJ, Barnett M, Bennett JL, et al. Ravulizumab in aquaporin-4-positive neuromyelitis optica spectrum disorder (CHAMPION-NMOSD). Ann Neurol. 2023;93(6):1053-1068."
     ],
     "crossLinks": [],
     "management": [
       "Treat acute relapses urgently with high-dose intravenous corticosteroids, escalating early to plasma exchange for severe or steroid-unresponsive attacks",
-      "Establish long-term relapse prevention with an approved biologic such as eculizumab (complement), satralizumab (interleukin-6 receptor) or inebilizumab (CD19), or with rituximab",
+      "Establish long-term relapse prevention in AQP4-IgG-positive disease with an approved biologic: the complement C5 inhibitors eculizumab or ravulizumab (every 8 weeks, approved March 2024 after no relapses on drug in CHAMPION-NMOSD; both need meningococcal vaccination), satralizumab (interleukin-6 receptor) or inebilizumab (CD19), or with rituximab",
       "Use azathioprine or mycophenolate mofetil under corticosteroid cover as maintenance where monoclonal therapies are not accessible",
       "Avoid multiple sclerosis disease-modifying agents such as interferon-beta, natalizumab and fingolimod, which can precipitate deterioration",
       "Confirm the diagnosis by serum AQP4-IgG cell-based assay, testing for MOG-IgG in seronegative cases, to direct appropriate immunotherapy",
@@ -112,6 +114,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of neuromyelitis optica spectrum disorder."
+    },
+    {
+      "id": "neuromyelitis_optica_spectrum_disorder-neuromyelitis-optica-spectrum-disorder-nmosd-total-management-nemos-2024-aan-ian",
+      "title": "Neuromyelitis Optica Spectrum Disorder (NMOSD) Total Management (NEMOS 2024 / AAN / IAN)",
+      "page": "/kb/pathways/neuromyelitis-optica-spectrum-disorder-nmosd-total-management-nemos-2024-aan-ian.html"
     }
   ],
   "tables": [
@@ -329,10 +336,10 @@
           "cite": "c1"
         },
         {
-          "parameter": "Eculizumab, satralizumab or inebilizumab",
+          "parameter": "Eculizumab, ravulizumab, satralizumab or inebilizumab",
           "cells": [
             {
-              "text": "Approved long-term relapse prevention"
+              "text": "Approved long-term relapse prevention in AQP4-IgG-positive disease"
             }
           ],
           "cite": "c1"
@@ -424,7 +431,7 @@
         {
           "id": "n9",
           "type": "action",
-          "text": "Long-term prevention with eculizumab, satralizumab or inebilizumab",
+          "text": "Long-term prevention with eculizumab, ravulizumab, satralizumab or inebilizumab",
           "cite": "c1"
         },
         {
@@ -497,6 +504,26 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "neuromyelitis-optica-spectrum-disorder-fig1",
+      "type": "image",
+      "title": "Neuromyelitis Optica Spectrum Disorder Pathophysiology",
+      "src": "v1/kb/media/neuromyelitis-optica-spectrum-disorder-fig1.webp",
+      "alt": "Sagittal head and cervical spine diagram illustrating bilateral optic neuritis, area postrema involvement, and longitudinally extensive transverse myelitis, paired with a cellular model of anti-AQP4 complement-mediated astrocyte destruction.",
+      "caption": "CNS diagram and vascular model showing optic neuritis, myelitis, and aquaporin-4 autoantibody astrocytopathy. Illustration: StewardMD original.",
+      "ar": 1.3333
+    },
+    {
+      "id": "neuromyelitis-optica-spectrum-disorder-fig2",
+      "type": "image",
+      "title": "NMOSD Longitudinal Myelitis MRI",
+      "src": "v1/kb/media/neuromyelitis-optica-spectrum-disorder-fig2.webp",
+      "alt": "Sagittal cervical spine T2 MRI with labeled vertebrae and arrows on bright swollen central cord lesion.",
+      "caption": "Sagittal cervical T2 MRI showing longitudinally extensive central cord hyperintensity and swelling. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

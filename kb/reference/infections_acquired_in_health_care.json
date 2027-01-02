@@ -1,6 +1,7 @@
 {
   "id": "infections_acquired_in_health_care",
   "name": "Infections Acquired in Health Care Facilities",
+  "hyTerms": ["48-72 hours","standardized infection ratios","CDC National Healthcare Safety Network","Clostridioides difficile","toxic megacolon","Candida auris","Candida glabrata","Legionella pneumophila","Colonization pressure","asymptomatic bacteriuria","contact precautions","antimicrobial stewardship","Whole genome sequencing","Interferon-gamma release assay","negative-pressure room","12 air changes per hour","HEPA filter","multidrug-resistant organisms","Ventilator-associated pneumonia","health care-associated diarrhea","carbapenem-resistant Enterobacterales","handwashing with soap and water"],
   "system": "Infectious Disease / Hospital Epidemiology",
   "class": "infective",
   "chapter": 147,
@@ -174,11 +175,6 @@
       "id": "c1",
       "label": "Harrison's Principles of Internal Medicine, 22e",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 257-8",
-      "kind": "user-supplied"
     },
     {
       "id": "c3",
@@ -414,7 +410,7 @@
       "rowHeader": "Option",
       "columns": [
         "When to use",
-        "Regimen or notes as stated by source"
+        "Regimen or notes as stated by the reference"
       ],
       "rows": [
         {
@@ -520,7 +516,7 @@
           "cite": "c1"
         }
       ],
-      "footnote": "The Tables PDF (Harrison Table 257-8) uses the health care-associated pneumonia (HCAP) category; the 2016 IDSA/ATS guideline dropped HCAP and bases empiric cover on individual MDR risk and local resistance. Both kept; prefer the 2016 approach."
+      "footnote": "Harrison Table 257-8 uses the health care-associated pneumonia (HCAP) category; the 2016 IDSA/ATS guideline dropped HCAP and bases empiric cover on individual MDR risk and local resistance. Both kept; prefer the 2016 approach."
     }
   ],
   "flowcharts": [
@@ -670,10 +666,10 @@
     {
       "id": "infections-acquired-in-health-care-fig1",
       "type": "image",
-      "title": "Toxic Megacolon X-ray",
+      "title": "Abdominal X-ray",
       "src": "v1/kb/media/infections-acquired-in-health-care-fig1.webp",
-      "alt": "Abdominal X-ray demonstrating severe colonic dilatation and loss of haustral markings, consistent with toxic megacolon, a severe complication of C. difficile infection.",
-      "caption": "Abdominal X-ray showing colonic dilatation in C. difficile colitis. Image: Hellerhoff, CC BY-SA 3.0, Wikimedia Commons.",
+      "alt": "Supine abdominal X-ray demonstrating markedly dilated large bowel loops with visible haustra, consistent with colonic distension.",
+      "caption": "Supine abdominal X-ray showing dilated bowel loops. Image: Hellerhoff, CC BY-SA 3.0, Wikimedia Commons.",
       "ar": 0.8283
     }
   ]

@@ -3,7 +3,7 @@
  "module": "ort-leg-ankle-foot-injuries",
  "subject": "orthopaedics",
  "title": "Leg, ankle and foot injuries: high-yield eponyms and key signs",
- "minutes": 5,
+ "minutes": 6,
  "steps": [
   {
    "tx": "The **ankle** is one of the commonest sites of acute injury, and sprains make up most cases. The **anterior talofibular ligament** is the most commonly injured lateral ligament, followed by the calcaneofibular and then the posterior talofibular ligament. The posterior talofibular ligament is the strongest and is rarely torn. Inversion injuries also cause peroneal tendon damage and avulsion fractures of the lateral malleolus.",
@@ -64,6 +64,17 @@
    }
   },
   {
+   "tx": "The film shows an oblique fibular fracture at the **syndesmosis** with a widened **medial clear space**, signalling mortise instability and a **Danis-Weber** type B or C pattern. Recall type A sits below the syndesmosis, type B at its level, and type C above it with an unstable mortise. A widened medial gap means the talus has shifted, so fixation rather than a simple splint is tested.",
+   "say": "This ankle radiograph shows an oblique fibular fracture at the syndesmosis with a widened medial clear space, indicating mortise instability in a Danis Weber type B or C pattern. Type A lies below the syndesmosis, type B at its level, and type C above it with an unstable mortise.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/ort-leg-ankle-foot-injuries-gen1.webp",
+    "alt": "Frontal ankle radiograph shows an oblique fibular fracture at the syndesmosis with a widened medial clear space.",
+    "caption": "Unstable fibular fracture with syndesmotic disruption. Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "A **Bohler angle** is measured on the lateral calcaneal radiograph, normally about 20 to 40 degrees. Flattening of this angle is a classic sign of a depressed calcaneal fracture. The **crucial angle of Gissane** normally measures about 100 degrees and increases in intra-articular calcaneal fractures. Calcaneal fractures often associate with spinal compression fractures, so spine imaging is essential.",
    "say": "A Bohler angle is measured on the lateral calcaneal radiograph, normally about 20 to 40 degrees. Flattening of this angle is a classic sign of a depressed calcaneal fracture. The crucial angle of Gissane normally measures about 100 degrees and increases in intra-articular calcaneal fractures. Calcaneal fractures often associate with spinal compression fractures, so spine imaging is essential.",
    "vis": {
@@ -104,6 +115,51 @@
       "March",
       "Second or third metatarsal",
       "Repetitive stress"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: The **anterior talofibular ligament** is the most often torn lateral ankle ligament. The posterior talofibular ligament is strongest and rarely torn. **Danis-Weber** type A is below the syndesmosis, type B at it, and type C above it with an unstable mortise. A flattened Bohler angle marks a depressed calcaneal fracture. Calcaneal fractures often come with spinal compression fractures. Lisfranc is a tarsometatarsal fracture-dislocation. A Jones fracture involves the fifth metatarsal base. A march fracture is a stress break of a metatarsal shaft.",
+   "say": "High-yield for the exam: The anterior talofibular ligament is the most often torn lateral ankle ligament. The posterior talofibular ligament is strongest and rarely torn. Danis-Weber type A is below the syndesmosis, type B at it, and type C above it with an unstable mortise. A flattened Bohler angle marks a depressed calcaneal fracture. Calcaneal fractures often come with spinal compression fractures. Lisfranc is a tarsometatarsal fracture-dislocation. A Jones fracture involves the fifth metatarsal base. A march fracture is a stress break of a metatarsal shaft.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Anterior talofibular",
+      "Most commonly injured lateral ligament"
+     ],
+     [
+      "Posterior talofibular",
+      "Strongest ligament, rarely torn"
+     ],
+     [
+      "Weber type A",
+      "Fibular fracture below the syndesmosis"
+     ],
+     [
+      "Weber type C",
+      "Above the syndesmosis, unstable mortise"
+     ],
+     [
+      "Bohler angle",
+      "Flattens in a depressed calcaneal fracture"
+     ],
+     [
+      "Gissane angle",
+      "Increases in intra-articular calcaneal fracture"
+     ],
+     [
+      "Lisfranc injury",
+      "Fracture-dislocation of tarsometatarsal joints"
+     ],
+     [
+      "Jones fracture",
+      "Base of the fifth metatarsal"
      ]
     ]
    }

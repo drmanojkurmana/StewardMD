@@ -1,6 +1,7 @@
 {
   "id": "heparin_induced_thrombocytopenia",
   "name": "Heparin-induced thrombocytopenia",
+  "hyTerms": ["platelet factor 4","IgG antibodies","Fc-gamma-RIIa receptors","procoagulant microparticles","tissue factor","prothrombotic state","arterial or venous thrombosis","4Ts score","pretest probability","serotonin release assay","heparin-induced platelet activation assay","argatroban","danaparoid","fondaparinux","venous limb gangrene","platelet transfusions","heparin-bonded catheters","duplex ultrasound","Disseminated intravascular coagulation","Thrombotic microangiopathy","Immune thrombocytopenia","dilutional thrombocytopenia","heparin-allergy alert","Limb ischaemia","skin necrosis","platelet activation","platelet count","non-heparin anticoagulant","Vitamin K antagonists","haematology"],
   "aliases": [
     "HIT",
     "heparin-induced thrombocytopenia and thrombosis",
@@ -53,12 +54,13 @@
     ],
     "references": [
       "Harrison's Principles of Internal Medicine, 22e",
-      "AABB Technical Manual"
+      "AABB Technical Manual",
+      "Cuker A et al: American Society of Hematology 2018 guidelines for management of venous thromboembolism: heparin-induced thrombocytopenia. Blood Adv 2:3360, 2018"
     ],
     "crossLinks": [],
     "management": [
       "Immediately stop all heparin exposure, including flushes and heparin-bonded catheters",
-      "Anticoagulate with a non-heparin agent such as argatroban, danaparoid, or fondaparinux, even without confirmed thrombosis, because of the strong prothrombotic risk",
+      "Anticoagulate with a non-heparin agent such as argatroban, bivalirudin, danaparoid, or fondaparinux, even without confirmed thrombosis, because of the strong prothrombotic risk; in clinically stable patients a direct oral anticoagulant such as rivaroxaban or apixaban is an acceptable choice, as the ASH 2018 guideline advises",
       "Avoid prophylactic platelet transfusion unless there is significant bleeding, as it may aggravate thrombosis",
       "Do not start a vitamin K antagonist until the platelet count has substantially recovered, and overlap it with the non-heparin anticoagulant to prevent venous limb gangrene",
       "Screen for venous and arterial thrombosis with duplex ultrasound and treat confirmed thrombosis with therapeutic anticoagulation",
@@ -104,6 +106,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of heparin-induced thrombocytopenia."
+    },
+    {
+      "id": "heparin_induced_thrombocytopenia-heparin-induced-thrombocytopenia-hit-total-management-ash-2018-accp",
+      "title": "Heparin-Induced Thrombocytopenia (HIT) Total Management (ASH 2018 / ACCP)",
+      "page": "/kb/pathways/heparin-induced-thrombocytopenia-hit-total-management-ash-2018-accp.html"
     }
   ],
   "tables": [
@@ -151,21 +158,6 @@
       "id": "c1",
       "label": "Harrison's Principles of Internal Medicine / AABB Technical Manual",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 115-1",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 118-5",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c4",
-      "label": "Tables PDF, Table 118-7",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -347,7 +339,7 @@
           "cite": "c2"
         }
       ],
-      "footnote": "The source marks the title with an asterisk but the footnote is not shown on the page."
+      "footnote": "The reference marks the title with an asterisk but the footnote is not shown on the page."
     },
     {
       "id": "heparin_induced_thrombocytopenia-diagnostic-2",
@@ -624,6 +616,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "heparin-induced-thrombocytopenia-fig1",
+      "type": "image",
+      "title": "HIT Mechanism and 4Ts",
+      "src": "v1/kb/media/heparin-induced-thrombocytopenia-fig1.webp",
+      "alt": "PF4-heparin IgG platelet activation mechanism with 4Ts probability score table and non-heparin management steps.",
+      "caption": "HIT platelet activation, 4Ts score and management. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

@@ -1,6 +1,7 @@
 {
   "id": "delirium_postoperative",
   "name": "Postoperative delirium",
+  "hyTerms": ["acute global brain dysfunction","neuroinflammation","cholinergic deficiency","dopamine excess","reduced cognitive reserve","acute confusional state","fluctuating disturbance of attention","hypoactive with withdrawal and drowsiness","worse prognosis","older age","pre-existing cognitive impairment","multiple comorbidities","deliriogenic medications","multicomponent non-pharmacological measures","Confusion Assessment Method","antipsychotics are reserved for severe agitation","Benzodiazepines and anticholinergic drugs","alcohol withdrawal","focal neurological signs","autonomic instability","urinary retention","metabolic and electrolyte disturbance","opioid-sparing multimodal analgesia","short-term low-dose antipsychotics","Non-convulsive seizure activity","Residual anaesthetic or sedative effect","longer hospital stay","long-term cognitive impairment","higher mortality","hypoactive form"],
   "aliases": [
     "POD",
     "postoperative confusion",
@@ -59,7 +60,7 @@
     ],
     "crossLinks": [],
     "management": [
-      "Prevention through multicomponent non-pharmacological measures — reorientation, early mobilisation, sleep hygiene, sensory aids, hydration and adequate pain control — as the most effective strategy",
+      "Prevention through multicomponent non-pharmacological measures, reorientation, early mobilisation, sleep hygiene, sensory aids, hydration and adequate pain control, as the most effective strategy",
       "Identify and treat precipitants including pain, infection, hypoxia, metabolic and electrolyte disturbance, dehydration, urinary retention and constipation",
       "Optimise perioperative care by minimising deliriogenic and sedative drugs, using opioid-sparing multimodal analgesia, and removing unnecessary lines and catheters",
       "Reserve short-term low-dose antipsychotics for severe agitation or distress with a safety risk, avoiding routine pharmacological treatment",
@@ -106,6 +107,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of postoperative delirium."
+    },
+    {
+      "id": "delirium_postoperative-postoperative-delirium-pod-total-management-esaic-2024-ags-nice-ng103",
+      "title": "Postoperative Delirium (POD) Total Management (ESAIC 2024 / AGS / NICE NG103)",
+      "page": "/kb/pathways/postoperative-delirium-pod-total-management-esaic-2024-ags-nice-ng103.html"
     }
   ],
   "tables": [

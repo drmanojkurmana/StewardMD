@@ -1,6 +1,7 @@
 {
   "id": "immune_thrombocytopenia",
   "name": "immune thrombocytopenia",
+  "hyTerms": ["IgG autoantibodies","glycoprotein IIb/IIIa","Ib/IX complexes","Fc receptors","splenic and hepatic macrophages","megakaryocytes","Cytotoxic T lymphocytes","regulatory T-cell","isolated thrombocytopenia","petechiae","epistaxis","menorrhagia","Bone marrow examination","intracranial haemorrhage","wet purpura","gross haematuria","pseudothrombocytopenia","EDTA-dependent clumping","platelet transfusion","myelodysplasia","direct antiglobulin test","Evans syndrome","thrombotic thrombocytopenic purpura","haemolytic uraemic syndrome","heparin-induced thrombocytopenia","gestational thrombocytopenia","Corticosteroids","prednisolone","dexamethasone","intravenous immunoglobulin","thrombopoietin receptor agonists","eltrombopag","romiplostim","rituximab","splenectomy"],
   "aliases": [
     "ITP",
     "immune thrombocytopenic purpura",
@@ -61,13 +62,14 @@
     "references": [
       "American Society of Hematology guidelines for immune thrombocytopenia",
       "British Society for Haematology guideline on the investigation and management of immune thrombocytopenia",
-      "Hoffbrand's Essential Haematology"
+      "Hoffbrand's Essential Haematology",
+      "FDA approval of rilzabrutinib for persistent or chronic ITP, Aug 2025"
     ],
     "crossLinks": [],
     "management": [
       "Observation alone for patients with mild thrombocytopenia and no significant bleeding, as many require no treatment",
       "Corticosteroids (prednisolone or dexamethasone) as first-line therapy, with intravenous immunoglobulin when a rapid platelet rise is needed",
-      "Second-line options including thrombopoietin receptor agonists (eltrombopag, romiplostim), rituximab or splenectomy for chronic or refractory disease",
+      "Second-line options including thrombopoietin receptor agonists (eltrombopag, romiplostim, avatrombopag), rituximab, fostamatinib, the oral BTK inhibitor rilzabrutinib, or splenectomy for chronic or refractory disease",
       "For life-threatening haemorrhage, combined platelet transfusion, intravenous immunoglobulin and intravenous corticosteroids, with tranexamic acid as an adjunct",
       "Identify and treat secondary causes, including Helicobacter pylori eradication and antiviral therapy for HIV or hepatitis C",
       "Advise avoidance of antiplatelet and anticoagulant drugs and take contact-injury precautions while thrombocytopenic",
@@ -112,6 +114,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of immune thrombocytopenia."
+    },
+    {
+      "id": "immune_thrombocytopenia-immune-thrombocytopenia-itp-total-management-ash-icr",
+      "title": "Immune Thrombocytopenia (ITP) Total Management (ASH / ICR)",
+      "page": "/kb/pathways/immune-thrombocytopenia-itp-total-management-ash-icr.html"
     }
   ],
   "tables": [
@@ -159,16 +166,6 @@
       "id": "c1",
       "label": "Hoffbrand's Essential Haematology",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 115-1",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 143-2",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -306,7 +303,7 @@
           "parameter": "Second-line",
           "cells": [
             {
-              "text": "Eltrombopag or romiplostim, rituximab, or splenectomy for chronic or refractory disease"
+              "text": "Eltrombopag, romiplostim or avatrombopag, rituximab, fostamatinib, rilzabrutinib (Aug 2025), or splenectomy for chronic or refractory disease"
             }
           ],
           "cite": "c1"
@@ -359,7 +356,7 @@
           "cite": "c2"
         }
       ],
-      "footnote": "The source marks the title with an asterisk but the footnote is not shown on the page."
+      "footnote": "The reference marks the title with an asterisk but the footnote is not shown on the page."
     },
     {
       "id": "immune_thrombocytopenia-diagnostic-2",
@@ -559,6 +556,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "immune-thrombocytopenia-fig1",
+      "type": "image",
+      "title": "Immune Thrombocytopenia Pathogenesis",
+      "src": "v1/kb/media/immune-thrombocytopenia-fig1.webp",
+      "alt": "Diagram of immune thrombocytopenia showing autoantibody-coated platelets in a vessel, splenic macrophage phagocytosis, compensatory marrow megakaryocyte proliferation, and cutaneous petechiae in the skin.",
+      "caption": "Platelet autoantibodies, splenic macrophage phagocytosis, bone marrow megakaryocyte, and cutaneous petechiae. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

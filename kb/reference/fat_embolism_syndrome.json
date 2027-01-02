@@ -1,6 +1,7 @@
 {
   "id": "fat_embolism_syndrome",
   "name": "Fat embolism syndrome",
+  "hyTerms": ["fractures of long bones","pelvis","orthopaedic instrumentation","marrow fat","venous circulation","fat globules","free fatty acids","toxic inflammatory injury","pulmonary capillary endothelium","acute lung injury","cerebral microembolism","reduced consciousness","petechiae","petechial rash","classic triad","hypoxaemia","neurological dysfunction","upper trunk","axillae","conjunctivae","clinical diagnosis of exclusion","Early fracture immobilisation","acute respiratory distress syndrome","Haemodynamic instability","massive embolic load","sepsis","pulmonary embolism","Arterial blood gas","diffuse infiltrates","Full blood count","thrombocytopenia","anaemia","Pulmonary thromboembolism","Aspiration pneumonia","disseminated intravascular coagulation","supplemental oxygen","lung-protective mechanical ventilation","timely operative fixation","platelet count","critical care"],
   "aliases": [
     "FES",
     "fat embolism"
@@ -104,6 +105,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of fat embolism syndrome."
+    },
+    {
+      "id": "fat_embolism_syndrome-fat-embolism-syndrome-fes-total-management-east-aaos-critical-care-consensus",
+      "title": "Fat Embolism Syndrome (FES) Total Management (EAST / AAOS / Critical Care Consensus)",
+      "page": "/kb/pathways/fat-embolism-syndrome-fes-total-management-east-aaos-critical-care-consensus.html"
     }
   ],
   "tables": [
@@ -444,6 +450,26 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "fat-embolism-syndrome-fig1",
+      "type": "image",
+      "title": "Fat Embolism Syndrome Triad",
+      "src": "v1/kb/media/fat-embolism-syndrome-fig1.webp",
+      "alt": "Illustration showing a patient with a long-bone fracture and a petechial rash on the upper trunk, axillae, neck, and conjunctivae, representing the classic triad of FES.",
+      "caption": "Classic triad of FES: hypoxaemia, neurological dysfunction, petechial rash. Illustration: StewardMD original.",
+      "ar": 1.8349
+    },
+    {
+      "id": "fat-embolism-syndrome-fig2",
+      "type": "image",
+      "title": "Fat Embolism Snowstorm Lung Opacities",
+      "src": "v1/kb/media/fat-embolism-syndrome-fig2.webp",
+      "alt": "Frontal chest radiograph with arrows marking diffuse bilateral snowstorm alveolar opacities, patchy nodular infiltrates and normal heart size.",
+      "caption": "Chest radiograph showing bilateral snowstorm alveolar opacities with normal heart size. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

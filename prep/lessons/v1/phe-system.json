@@ -3,7 +3,7 @@
  "module": "phe-system",
  "subject": "population-health-and-ethics",
  "title": "Australian health system: Medicare and PBS",
- "minutes": 5,
+ "minutes": 6,
  "steps": [
   {
    "tx": "Australia funds most health care through **Medicare**, a universal public scheme. Medicare Benefits Schedule items pay rebates for doctor and some allied services. The **Pharmaceutical Benefits Scheme** (PBS) subsidises listed medicines, so patients pay a capped co-payment rather than the full price. Both are federal programmes, and the exam tests which pathway funds which service.",
@@ -56,6 +56,17 @@
    }
   },
   {
+   "tx": "The photo shows a GP writing a **GP management plan**, with a **team care arrangement** and an allied health referral laid beside it. It shows the written pathway the lesson requires before dietitian, podiatrist or educator sessions attract **Medicare** rebates. Seeing the three papers together helps you recall the order of assess, plan, team and rebate in exam answers.",
+   "say": "Study the three papers on the desk and fix the order in memory. The GP writes a management plan and a team care arrangement before allied health sessions attract rebates. Sessions without that written plan attract no rebate. In the exam, choose the pathway where the GP documents the team first.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/phe-system-gen1.webp",
+    "alt": "The photo shows a GP writing a management plan beside team arrangement and referral papers.",
+    "caption": "Photo of a GP writing a management plan beside team arrangement and referral papers, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "The **Safety Net** protects families from high cumulative costs. Co-payments for all PBS scripts for a family count towards a threshold, and must be recorded through the pharmacy. Once the threshold is reached, the rest of the year's PBS scripts cost less. Concession card holders have a lower threshold than general patients.",
    "say": "The Safety Net protects families from high cumulative costs. Co-payments for all PBS scripts for a family count towards a threshold, and must be recorded through the pharmacy. Once the threshold is reached, the rest of the year's PBS scripts cost less. Concession card holders have a lower threshold than general patients.",
    "vis": {
@@ -82,6 +93,51 @@
    "tx": "For long-term users, cumulative co-payments build up across the year, so recording every script matters. A **mental health treatment plan** is the separate GP pathway for rebated psychology sessions. Private health insurance does not replace PBS subsidies or Medicare rebates. Medicare rebates are paid per service, not per year.",
    "say": "For long-term users, cumulative co-payments build up across the year, so recording every script matters. A mental health treatment plan is the separate GP pathway for rebated psychology sessions. Private health insurance does not replace PBS subsidies or Medicare rebates. Medicare rebates are paid per service, not per year.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Australian health system funding uses Medicare rebates for medical services and the Pharmaceutical Benefits Scheme for listed medicines. Allied health rebates for chronic disease need a written GP management plan or team care arrangement. The PBS Safety Net lowers later co-payments once family scripts reach the threshold, and concession holders have a lower threshold. A mental health treatment plan is the separate pathway for psychology rebates.",
+   "say": "High-yield for the exam: Australian health system funding uses Medicare rebates for medical services and the Pharmaceutical Benefits Scheme for listed medicines. Allied health rebates for chronic disease need a written GP management plan or team care arrangement. The PBS Safety Net lowers later co-payments once family scripts reach the threshold, and concession holders have a lower threshold. A mental health treatment plan is the separate pathway for psychology rebates.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Medicare role",
+      "Rebates for doctor services"
+     ],
+     [
+      "PBS role",
+      "Subsidises listed medicines"
+     ],
+     [
+      "Allied health rebate",
+      "Needs a written GP plan"
+     ],
+     [
+      "Team care",
+      "Documents the chronic disease team"
+     ],
+     [
+      "Safety Net",
+      "Family PBS co-payments accumulate"
+     ],
+     [
+      "Concession cards",
+      "Lower Safety Net threshold"
+     ],
+     [
+      "Psychology rebate",
+      "Needs a mental health plan"
+     ],
+     [
+      "Private insurance",
+      "Does not replace Medicare or PBS"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [],

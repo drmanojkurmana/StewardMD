@@ -1,6 +1,7 @@
 {
   "id": "mansonelliasis",
   "name": "Mansonelliasis (Mansonella filariasis)",
+  "hyTerms": ["infective larvae","biting midges","Culicoides","blackflies","serous cavities","mesentery","subcutaneous tissue","microfilariae","Wolbachia endosymbiotic bacteria","Mansonella species","M. perstans","M. ozzardi","M. streptocerca","sub-Saharan Africa","transient swellings","arthralgia","serous-cavity involvement","skin changes","Peripheral eosinophilia","diethylcarbamazine","ivermectin","doxycycline","Loa loa","Serositis","effusions","Peripheral blood films","concentration techniques","Skin snip examination","Full blood count","molecular methods","Lymphatic filariasis","Wuchereria bancrofti","Brugia species","Onchocerciasis","Loiasis","strongyloidiasis","toxocariasis","antihistamines","pruritus"],
   "aliases": [
     "Mansonella perstans",
     "Mansonella ozzardi",
@@ -154,11 +155,6 @@
       "id": "c1",
       "label": "Mandell, Douglas and Bennett",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 218-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -522,7 +518,7 @@
               "text": "South and Central America (Culicoides, midges); Caribbean (Simulium, blackflies)"
             },
             {
-              "text": "Not stated separately in the source row"
+              "text": "Not stated separately in the reference row"
             },
             {
               "text": "Undetermined site"
@@ -585,7 +581,7 @@
           "cite": "c2"
         }
       ],
-      "footnote": "For M. ozzardi the vector names appear inside the distribution cell in the source."
+      "footnote": "For M. ozzardi the vector names appear inside the distribution cell in the reference."
     }
   ],
   "flowcharts": [
@@ -718,6 +714,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "mansonelliasis-fig1",
+      "type": "image",
+      "title": "Mansonelliasis Vector and Morphology",
+      "src": "v1/kb/media/mansonelliasis-fig1.webp",
+      "alt": "Illustration showing a vector Culicoides midge biting skin, paired with a blood smear demonstrating an unsheathed microfilaria whose blunt tail tip contains diagnostic nuclei extending to the terminal end.",
+      "caption": "Biting Culicoides midge with blood smear showing unsheathed microfilaria with terminal tail nuclei. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

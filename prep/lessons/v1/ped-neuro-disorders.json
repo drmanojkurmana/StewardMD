@@ -3,7 +3,7 @@
  "module": "ped-neuro-disorders",
  "subject": "paediatrics",
  "title": "Tuberous sclerosis complex: genetics, features and red flags",
- "minutes": 5,
+ "minutes": 6,
  "steps": [
   {
    "tx": "Mutations that switch off **TSC1** or **TSC2** drive this disorder. Their protein products, **hamartin** and **tuberin**, act as a partnered brake on the **mTOR** cascade, which governs cell size and division. Once that restraint disappears, cells keep multiplying and form benign growths across several organs. Lesions typically arise when a second change disables the surviving copy within a single cell. Disease caused by TSC2 tends to run more severe.",
@@ -56,6 +56,17 @@
    "vis": null
   },
   {
+   "tx": "This brain scan shows the classic brain lesions of the disorder. Bright **cortical tubers** stud the cortex. A **subependymal giant cell astrocytoma** bulges beside the foramen of Monro, the narrow drain for spinal fluid. That lump blocks flow and swells the ventricles, the early **hydrocephalus** marked on the scan. The inset trace shows chaotic hypsarrhythmia, the electrical signature of infantile spasms. For exams, link tubers with seizures, SEGA with blocked drainage, and spasms with this chaotic trace.",
+   "say": "Look at this scan and name three things. Bright patches in the cortex are cortical tubers. The lump near the foramen of Monro is a subependymal giant cell astrocytoma, and it blocks spinal fluid flow so the ventricles swell. The inset shows hypsarrhythmia, the chaotic brain wave pattern of infantile spasms. In an exam, connect tubers with seizures, the SEGA with hydrocephalus, and the chaotic trace with spasms.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/ped-neuro-disorders-gen1.webp",
+    "alt": "Axial brain MRI shows labeled cortical tubers, a SEGA at the foramen of Monro with enlarged ventricles, plus a hypsarrhythmia EEG inset.",
+    "caption": "Tuberous sclerosis brain lesions with SEGA and hydrocephalus. Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Do not confuse TSC with other phakomatoses. **Neurofibromatosis type 1**, **Sturge-Weber syndrome** and **Birt-Hogg-Dube syndrome** should be considered when the picture fits poorly. Sturge-Weber is characterised by a facial port-wine stain in the trigeminal distribution with seizures and glaucoma, not by hypomelanotic macules.",
    "say": "Do not confuse TSC with other phakomatoses. Neurofibromatosis type 1, Sturge-Weber syndrome and Birt-Hogg-Dube syndrome should be considered when the picture fits poorly. Sturge-Weber is characterised by a facial port-wine stain in the trigeminal distribution with seizures and glaucoma, not by hypomelanotic macules.",
    "vis": {
@@ -77,7 +88,48 @@
      ]
     }
    }
-  }
+  },
+    {
+      "tx": "**High-yield for the exam**: Tuberous sclerosis follows loss of TSC1 or TSC2, so hamartin and tuberin no longer brake mTOR and benign growths form, with TSC2 disease usually more severe. Skin clues are hypomelanotic macules, facial angiofibromas, shagreen patches, and periungual fibromas. Brain lesions include cortical tubers and a SEGA near the foramen of Monro that blocks fluid and causes hydrocephalus, often with infantile spasms.",
+      "say": "Tuberous sclerosis follows loss of TSC1 or TSC2, so hamartin and tuberin no longer brake mTOR and benign growths form, with TSC2 disease usually more severe. Skin clues are hypomelanotic macules, facial angiofibromas, shagreen patches, and periungual fibromas. Brain lesions include cortical tubers and a SEGA near the foramen of Monro that blocks fluid and causes hydrocephalus, often with infantile spasms.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Point",
+          "What the exam asks"
+        ],
+        "rows": [
+          [
+            "TSC1 and TSC2",
+            "Hamartin and tuberin brake mTOR"
+          ],
+          [
+            "Hypomelanotic macules",
+            "Earliest sign under Wood lamp"
+          ],
+          [
+            "Facial angiofibromas",
+            "Also called adenoma sebaceum"
+          ],
+          [
+            "Shagreen patches",
+            "Often over the lumbosacral area"
+          ],
+          [
+            "SEGA location",
+            "Near the foramen of Monro"
+          ],
+          [
+            "Infantile spasms",
+            "Chaotic trace called hypsarrhythmia"
+          ],
+          [
+            "Sturge Weber contrast",
+            "Port wine stain not white macules"
+          ]
+        ]
+      }
+    }
  ],
  "quiz": [
   "83b30a08-593a-4c22-b14a-dc5462cb5307",

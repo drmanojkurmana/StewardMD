@@ -1,6 +1,7 @@
 {
   "id": "frontal_fibrosing_alopecia",
   "name": "Frontal fibrosing alopecia",
+  "hyTerms": ["cicatricial alopecia","lichen planopilaris","follicular bulge","frontotemporal hairline","postmenopausal women","Eyebrow loss","lonely hairs","Perifollicular erythema","follicular hyperkeratosis","loss of follicular openings","Facial papules","frontal veins","Trichoscopy","loss of ostia","perifollicular lymphocytic inflammation","finasteride","dutasteride","hydroxychloroquine","intralesional corticosteroids","calcineurin inhibitors","Traction alopecia","Discoid lupus erythematosus"],
   "aliases": [
     "FFA",
     "Kossard frontal fibrosing alopecia",
@@ -52,12 +53,13 @@
     ],
     "references": [
       "Rook's Textbook of Dermatology",
-      "Bolognia Dermatology"
+      "Bolognia Dermatology",
+      "MHRA Drug Safety Update: finasteride and dutasteride, updated safety warnings for psychiatric side effects and sexual dysfunction, 11 May 2026"
     ],
     "crossLinks": [],
     "management": [
       "Anti-inflammatory therapy to arrest progression, including topical and intralesional corticosteroids and topical calcineurin inhibitors applied to the active hairline margin",
-      "Systemic treatment with 5-alpha-reductase inhibitors such as finasteride or dutasteride as a mainstay, with hydroxychloroquine or oral retinoids in progressive disease",
+      "Systemic treatment with 5-alpha-reductase inhibitors such as finasteride or dutasteride as a mainstay, with hydroxychloroquine or oral retinoids in progressive disease; ask about depression before starting a 5-alpha-reductase inhibitor, review mood and sexual function regularly because finasteride can cause depression, suicidal thoughts and sexual dysfunction that may persist after stopping, and avoid these drugs in anyone who could become pregnant because they can harm a male fetus",
       "Explanation that treatment aims to stabilise or slow progression rather than regrow hair, since the scarring hair loss is permanent",
       "Cosmetic and psychological support including eyebrow pencilling or tattooing, camouflage, and hair-restoration options once disease is quiescent",
       "Photographic and hairline documentation with trichoscopy to monitor disease activity and treatment response",
@@ -103,6 +105,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of frontal fibrosing alopecia."
+    },
+    {
+      "id": "frontal_fibrosing_alopecia-frontal-fibrosing-alopecia-ffa-total-management-iffacg-bad-aad-ehs",
+      "title": "Frontal Fibrosing Alopecia (FFA) Total Management (IFFACG / BAD / AAD / EHS)",
+      "page": "/kb/pathways/frontal-fibrosing-alopecia-ffa-total-management-iffacg-bad-aad-ehs.html"
     }
   ],
   "tables": [
@@ -150,11 +157,6 @@
       "id": "c1",
       "label": "Rook's Textbook of Dermatology",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 53-4",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -505,6 +507,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "frontal-fibrosing-alopecia-fig1",
+      "type": "image",
+      "title": "Frontal fibrosing alopecia presentation",
+      "src": "v1/kb/media/frontal-fibrosing-alopecia-fig1.webp",
+      "alt": "Four images of frontal fibrosing alopecia. Clinical views show hairline recession and eyebrow loss. Histology shows perifollicular inflammation.",
+      "caption": "Frontal fibrosing alopecia: hairline recession, eyebrow loss, and perifollicular inflammation. Image: Tziotzios, C., Petridis, C., Dand, N. et al., CC BY 4.0, Wikimedia Commons.",
+      "ar": 1.3754
     }
   ]
 }

@@ -1,6 +1,7 @@
 {
   "id": "anticholinergic_toxidrome",
   "name": "Anticholinergic toxidrome",
+  "hyTerms": ["muscarinic acetylcholine receptors","agitation, delirium and hallucinations","mydriasis","tachycardia","dry flushed skin","urinary retention","decreased gut motility","hyperthermia","dry, flushed, blind, mad and full","antihistamines","tricyclic antidepressants","sympathomimetic toxidrome","physostigmine","benzodiazepine sedation","rhabdomyolysis","Wide QRS","tricyclic cardiotoxicity","creatine kinase","bladder catheterisation","intravenous sodium bicarbonate","activated charcoal","Serotonin syndrome"],
   "aliases": [
     "antimuscarinic toxidrome",
     "anticholinergic syndrome"
@@ -103,6 +104,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of anticholinergic toxidrome."
+    },
+    {
+      "id": "anticholinergic_toxidrome-anticholinergic-toxidrome-datura-diphenhydramine-atropine-total-management-aact-acmt-icmr-india",
+      "title": "Anticholinergic Toxidrome (Datura / Diphenhydramine / Atropine) Total Management (AACT / ACMT / ICMR India)",
+      "page": "/kb/pathways/anticholinergic-toxidrome-datura-diphenhydramine-atropine-total-management-aact-acmt-icmr-india.html"
     }
   ],
   "tables": [
@@ -150,11 +156,6 @@
       "id": "c1",
       "label": "Standard toxicology references",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Drug-Induced Hyperthermia (p3)",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -502,6 +503,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "anticholinergic-toxidrome-fig1",
+      "type": "image",
+      "title": "Anticholinergic Toxidrome Clinical Features",
+      "src": "v1/kb/media/anticholinergic-toxidrome-fig1.webp",
+      "alt": "Medical illustration of anticholinergic toxicity demonstrating muscarinic receptor blockade, pupillary mydriasis, sinus tachycardia, reduced gastrointestinal motility, and urinary bladder retention.",
+      "caption": "Illustration of muscarinic blockade causing mydriasis, tachycardia, decreased bowel motility, and urinary retention. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

@@ -1,6 +1,7 @@
 {
   "id": "habit_tic_deformity",
   "name": "Habit-tic nail deformity",
+  "hyTerms": ["proximal nail fold","central longitudinal depression","transverse ridges","washboard","fir-tree","enlarged lunula","cuticle","median canaliform dystrophy","central split","Onychoscopy","Beau lines","Onychotillomania","Myxoid cyst","longitudinal groove","Trachyonychia","occlusive tape","habit-reversal behavioural therapy","body-focused repetitive behaviour","selective serotonin reuptake inhibitor","N-acetylcysteine","Photographic monitoring","matrix"],
   "aliases": [
     "habit tic deformity",
     "onychotillomania-related ridging",
@@ -152,11 +153,6 @@
       "id": "c1",
       "label": "Rook's Textbook of Dermatology / Baran and Dawber's Diseases of the Nails",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 372-6",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -524,6 +520,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "habit-tic-deformity-fig1",
+      "type": "image",
+      "title": "Habit-tic Nail Deformity",
+      "src": "v1/kb/media/habit-tic-deformity-fig1.webp",
+      "alt": "Clinical image of a thumb nail with habit-tic deformity, showing a central longitudinal depression, transverse ridges, enlarged lunula, and damaged cuticle.",
+      "caption": "Classic washboard appearance of habit-tic nail deformity on a thumb. Illustration: StewardMD original.",
+      "ar": 1.8349
     }
   ]
 }

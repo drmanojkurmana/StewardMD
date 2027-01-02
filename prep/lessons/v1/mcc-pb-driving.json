@@ -3,7 +3,7 @@
  "module": "mcc-pb-driving",
  "subject": "mcc-professional-behaviours",
  "title": "Fitness to Drive and Reporting",
- "minutes": 7,
+ "minutes": 8,
  "steps": [
   {
    "tx": "Fitness to drive rests on a simple principle: a driver must not drive when a medical condition could cause sudden incapacity, such as loss of consciousness, confusion or sudden sleep. Doctors must **assess the risk** and advise the patient clearly. The patient remains responsible for stopping driving when unfit. Advice must be documented. Many Indian patients drive commercial or two-wheeler vehicles, so the risk is high. Sudden incapacity at the wheel is the central danger to think about.",
@@ -67,6 +67,17 @@
    }
   },
   {
+   "tx": "The rhythm strip opens with conducted beats, then shows a **second degree AV block** where a P wave fails to produce a QRS. A long **sinus pause** follows with no complexes at all. Such a **brief loss of consciousness** without warning may come from this kind of dangerous arrhythmia. Driving must wait until the cause is assessed and treated, since recurrence can occur at any time.",
+   "say": "This rhythm strip explains syncope while driving. It starts with normally conducted beats, then a P wave is not followed by a QRS, marking second degree AV block with a dropped beat. A long sinus pause follows with no electrical activity at all. An arrhythmia like this can cause sudden loss of consciousness without warning, and quick recovery does not make driving safe. Driving must stop until the cause is found and treated, with both seizure and cardiac causes considered.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/mcc-pb-driving-gen1.webp",
+    "alt": "Rhythm strip shows conducted beats followed by second degree AV block with a dropped QRS and a long sinus pause.",
+    "caption": "AV block with dropped beats and sinus pause behind driving syncope, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Sedating medicines and sleep disorders also affect driving. A **sedative-hypnotic** taken at night can cause next-morning impairment of attention and reaction time, even without feeling drowsy. Patients should not assume they are safe to drive. Untreated **obstructive sleep apnoea** causes daytime sleepiness and microsleeps. Sleepiness at the wheel, or a near miss, means the risk is active and treatment must be reviewed.",
    "say": "Sedating medicines and sleep disorders also affect driving. A sedative-hypnotic taken at night can cause next-morning impairment of attention and reaction time, even without feeling drowsy. Patients should not assume they are safe to drive. Untreated obstructive sleep apnoea causes daytime sleepiness and microsleeps. Sleepiness at the wheel, or a near miss, means the risk is active and treatment must be reviewed.",
    "vis": {
@@ -109,6 +120,51 @@
      [
       "b",
       "c"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Fitness to drive is lost when illness could cause sudden incapacity. Recurrent hypoglycaemia without warning blunts awareness, so stop driving until warning signs return. Syncope from second-degree AV block or a sinus pause means withhold driving until treatment, because fast recovery is not enough. A night sedative can slow next-morning reactions. Untreated sleep apnoea causes microsleeps. Hepatic encephalopathy means stop until it clears. If an unfit driver refuses, counsel, document, and report, because confidentiality yields to public safety.",
+   "say": "High-yield for the exam: Fitness to drive is lost when illness could cause sudden incapacity. Recurrent hypoglycaemia without warning blunts awareness, so stop driving until warning signs return. Syncope from second-degree AV block or a sinus pause means withhold driving until treatment, because fast recovery is not enough. A night sedative can slow next-morning reactions. Untreated sleep apnoea causes microsleeps. Hepatic encephalopathy means stop until it clears. If an unfit driver refuses, counsel, document, and report, because confidentiality yields to public safety.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Core rule",
+      "No driving if sudden incapacity is possible"
+     ],
+     [
+      "Unaware lows",
+      "Stop until warning symptoms return"
+     ],
+     [
+      "Glucose tablets",
+      "Do not make unaware driving safe"
+     ],
+     [
+      "Driving syncope",
+      "AV block or a sinus pause"
+     ],
+     [
+      "Fast recovery",
+      "Still withhold driving until treated"
+     ],
+     [
+      "Night sedative",
+      "Can slow next-morning reactions"
+     ],
+     [
+      "Sleep apnoea",
+      "Microsleeps at the wheel"
+     ],
+     [
+      "Refuses to stop",
+      "Counsel, document, then report"
      ]
     ]
    }

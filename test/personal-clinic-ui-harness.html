@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Clinic UI harness</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #F6F7F5; color: #14202B; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body.dark { background: #071318; color: #EDF3F5; }
+    .sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  </style>
+</head>
+<body>
+  <script>
+    window.__toasts = [];
+    window.__opened = null;
+    window.__downloads = [];
+    window.toast = function (m) { window.__toasts.push(String(m || "")); };
+    window.OPDEMR = {
+      openProfile: function (opts) { window.__opened = opts; }
+    };
+    (function () {
+      var origCreate = document.createElement.bind(document);
+      document.createElement = function (tag) {
+        var el = origCreate(tag);
+        if (String(tag).toLowerCase() === "a") {
+          el.click = function () {
+            window.__downloads.push({ download: el.download || "", href: el.href || "" });
+          };
+        }
+        return el;
+      };
+    })();
+  </script>
+  <script src="/personal-clinic.js"></script>
+</body>
+</html>

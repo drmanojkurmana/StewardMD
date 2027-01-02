@@ -1,6 +1,7 @@
 {
   "id": "aa_amyloidosis",
   "name": "AA Amyloidosis (Serum Amyloid A / Reactive Systemic Amyloidosis)",
+  "hyTerms": ["serum amyloid A","HDL-associated apolipoprotein","amyloidogenic AA fragments","renal glomeruli","interleukin-6","interleukin-1","tumour necrosis factor","rheumatoid arthritis","juvenile idiopathic arthritis","familial Mediterranean fever","TRAPS","cryopyrin-associated syndromes","nephrotic syndrome","chronic kidney disease","Hepatosplenomegaly","macroglossia","periorbital purpura","colchicine","nephrotic-range proteinuria","C-reactive protein","Congo red staining","AA immunohistochemistry","urine protein to creatinine ratio","Serum free light chains","SAP scintigraphy","DMARDs","IL-6","TNF inhibitors","anakinra","canakinumab","RAAS blockade","kidney transplantation"],
   "aliases": [
     "Secondary amyloidosis",
     "Reactive amyloidosis",
@@ -156,11 +157,6 @@
       "id": "c1",
       "label": "Oxford Textbook of Medicine",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 112-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -616,7 +612,7 @@
           "cite": "c2"
         }
       ],
-      "footnote": "Footnote letters a and b appear on the AL and AA rows in the source but their text is not printed. The Abeta row layout is as printed."
+      "footnote": "Footnote letters a and b appear on the AL and AA rows in the reference but their text is not printed. The Abeta row layout is as printed."
     }
   ],
   "flowcharts": [
@@ -749,6 +745,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "aa-amyloidosis-fig1",
+      "type": "image",
+      "title": "AA Amyloidosis Pathogenesis",
+      "src": "v1/kb/media/aa-amyloidosis-fig1.webp",
+      "alt": "Diagram illustrating hepatic amyloid precursor conversion into beta-pleated fibrils depositing in the renal glomerulus, with an inset showing apple-green birefringence under polarized light.",
+      "caption": "Hepatic precursor conversion to fibrils with glomerular deposition and apple-green birefringence. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

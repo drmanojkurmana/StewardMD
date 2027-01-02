@@ -3,7 +3,7 @@
  "module": "mcc-pb-substitute",
  "subject": "mcc-professional-behaviours",
  "title": "Substitute decision-makers",
- "minutes": 5,
+ "minutes": 6,
  "steps": [
   {
    "tx": "A **substitute decision-maker** is a person who decides for an adult who has lost capacity for a specific decision. The core duty is to follow the patient's known wishes, expressed while capable, rather than the substitute's own values. Only when wishes are unknown should the decision turn on the patient's best interests.",
@@ -46,6 +46,17 @@
    }
   },
   {
+   "tx": "The graphic centres on a brain with four scenes for **understanding**, **appreciation**, **reasoning** and **choice**. Together they test whether the patient grasps the facts, sees how they apply, compares options and states a stable choice. A diagnosis alone never settles the question, since capacity is decision specific. Assess each decision afresh and respect a capable answer.",
+   "say": "This graphic centres on a brain with four scenes for understanding, appreciation, reasoning and choice. Together they test whether the patient grasps the facts, sees how they apply, compares the options, and states a stable choice. A diagnosis alone never settles the question, since capacity is decision specific. Assess each decision afresh and respect a capable answer.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/mcc-pb-substitute-gen1.webp",
+    "alt": "The graphic shows a brain ringed by four scenes for understanding, appreciation, reasoning and choice.",
+    "caption": "Four capacity domains grouped around a central brain, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Where a valid **advance directive** or **enduring power of attorney for personal care** exists, it governs. A capable refusal stands even after later incapacity, provided it is valid and covers the situation at hand. The attorney or substitute must apply the stated wishes, and they are not overridden by family pressure or the team's preference for treatment.",
    "say": "Where a valid advance directive or enduring power of attorney for personal care exists, it governs. A capable refusal stands even after later incapacity, provided it is valid and covers the situation at hand. The attorney or substitute must apply the stated wishes, and they are not overridden by family pressure or the team's preference for treatment.",
    "vis": {
@@ -80,6 +91,47 @@
    "tx": "In an emergency, treatment may proceed without consent when the patient is incapable, delay would cause serious harm or death, and no substitute can be reached. Assess whether a refusal was previously made. In **medical assistance in dying**, the eligible person must make the request personally. A substitute decision-maker cannot start the process for them, even with a power of attorney.",
    "say": "In an emergency, treatment may proceed without consent when the patient is incapable, delay would cause serious harm or death, and no substitute can be reached. Assess whether a refusal was previously made. In medical assistance in dying, the eligible person must make the request personally. A substitute decision-maker cannot start the process for them, even with a power of attorney.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: A substitute decision maker must apply the patient's known wishes from when they were capable, turning to best interests only when those wishes are unknown. Capacity is decision specific, so dementia or schizophrenia does not automatically remove every choice, and a valid advance directive still governs after later incapacity. Emergency treatment may proceed without consent if delay risks serious harm and no substitute can be reached, but a substitute cannot start medical assistance in dying.",
+   "say": "A substitute decision maker must apply the patient's known wishes from when they were capable, turning to best interests only when those wishes are unknown. Capacity is decision specific, so dementia or schizophrenia does not automatically remove every choice, and a valid advance directive still governs after later incapacity. Emergency treatment may proceed without consent if delay risks serious harm and no substitute can be reached, but a substitute cannot start medical assistance in dying.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Core duty",
+      "Follow known capable wishes"
+     ],
+     [
+      "Unknown wishes",
+      "Then use best interests"
+     ],
+     [
+      "Capacity test",
+      "Understand, appreciate, reason, choose"
+     ],
+     [
+      "Diagnosis alone",
+      "Does not erase every decision"
+     ],
+     [
+      "Advance directive",
+      "Valid refusal still binds later"
+     ],
+     [
+      "Emergency care",
+      "Treat if no substitute is reachable"
+     ],
+     [
+      "Assisted dying",
+      "The person must request it"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [],

@@ -1,6 +1,7 @@
 {
   "id": "haemorrhoids",
   "name": "Haemorrhoids",
+  "hyTerms": ["anal cushions","muscle of Treitz","above the dentate line","bright-red painless bleeding at defecation","Goligher grading","grade I no prolapse","proctoscopy or anoscopy","rubber-band ligation","stapled haemorrhoidectomy","haemorrhoidal artery ligation","iron-deficiency anaemia","Faecal immunochemical testing","Colonoscopy","sclerotherapy","infrared coagulation","anal stenosis","sentinel tag","Rectal prolapse","Inflammatory bowel disease","Anal carcinoma","high-fibre diet","colorectal neoplasia"],
   "aliases": [
     "external haemorrhoids",
     "haemorrhoidal disease",
@@ -62,14 +63,16 @@
     "references": [
       "ASCRS Textbook of Colon and Rectal Surgery",
       "Association of Coloproctology of Great Britain and Ireland guidance on haemorrhoids",
-      "NICE clinical guidance on suspected lower gastrointestinal cancer referral"
+      "NICE clinical guidance on suspected lower gastrointestinal cancer referral",
+      "Hawkins AT et al: The American Society of Colon and Rectal Surgeons clinical practice guidelines for the management of hemorrhoids. Dis Colon Rectum, 2024 (doi 10.1097/DCR.0000000000003276)"
     ],
     "crossLinks": [],
     "management": [
       "First-line conservative management with a high-fibre diet, increased fluids, stool softeners, and avoidance of straining and prolonged toilet sitting",
-      "Topical agents for short-term relief of pruritus and discomfort",
-      "Office-based rubber-band ligation for lower-grade internal haemorrhoids, with sclerotherapy or infrared coagulation as alternatives",
+      "Topical agents for short-term relief of pruritus and discomfort, avoiding prolonged use, which risks contact sensitisation; oral flavonoids can reduce bleeding and itching",
+      "Office-based rubber-band ligation for grade I to II and selected grade III internal haemorrhoids after failed medical therapy; banding is usually the most effective office option, with sclerotherapy or infrared coagulation as alternatives",
       "Excisional or stapled haemorrhoidectomy or haemorrhoidal artery ligation for high-grade or refractory disease",
+      "Offer early excision of an acutely thrombosed external haemorrhoid to selected patients, and give a multimodal, opioid-sparing pain plan after haemorrhoidectomy",
       "Treat iron-deficiency anaemia arising from chronic or heavy bleeding",
       "Exclude colorectal neoplasia with colonoscopy or faecal immunochemical testing when bleeding is atypical, unexplained or the patient is at risk",
       "Correct persistent precipitating factors such as constipation and chronic straining to reduce recurrence"
@@ -113,6 +116,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of haemorrhoids."
+    },
+    {
+      "id": "haemorrhoids-haemorrhoids-anal-fissure-total-management-ascrs-escp",
+      "title": "Haemorrhoids & Anal Fissure Total Management (ASCRS / ESCP)",
+      "page": "/kb/pathways/haemorrhoids-anal-fissure-total-management-ascrs-escp.html"
     }
   ],
   "tables": [
@@ -160,11 +168,6 @@
       "id": "c1",
       "label": "ASCRS Textbook of Colon and Rectal Surgery",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 297-5",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -320,7 +323,7 @@
           "parameter": "Rubber-band ligation",
           "cells": [
             {
-              "text": "Office-based, for lower-grade internal haemorrhoids; sclerotherapy or infrared coagulation as alternatives"
+              "text": "Office-based, for grade I to II and selected grade III internal haemorrhoids; usually the most effective office option, with sclerotherapy or infrared coagulation as alternatives"
             }
           ],
           "cite": "c1"
@@ -380,7 +383,7 @@
               "text": "Enlargement with bleeding"
             },
             {
-              "text": "Fiber supplementation, cortisone suppository, sclerotherapy"
+              "text": "Fiber supplementation, short-term topical agent, banding, sclerotherapy or infrared coagulation"
             }
           ],
           "cite": "c2"
@@ -392,7 +395,7 @@
               "text": "Protrusion with spontaneous reduction"
             },
             {
-              "text": "Fiber supplementation, cortisone suppository"
+              "text": "Fiber supplementation, short-term topical agent, banding, sclerotherapy or infrared coagulation"
             }
           ],
           "cite": "c2"
@@ -554,6 +557,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "haemorrhoids-fig1",
+      "type": "image",
+      "title": "Haemorrhoids Grades and Treatment",
+      "src": "v1/kb/media/haemorrhoids-fig1.webp",
+      "alt": "Coronal anal canal with internal and external plexuses, Goligher grades and rubber band ligation inset.",
+      "caption": "Internal versus external haemorrhoids with Goligher grades. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

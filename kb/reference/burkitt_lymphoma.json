@@ -1,6 +1,7 @@
 {
   "id": "burkitt_lymphoma",
   "name": "Burkitt lymphoma (MYC)",
+  "hyTerms": ["germinal-centre B cell","MYC oncogene","immunoglobulin heavy-chain locus","constitutive MYC overexpression","Epstein-Barr virus","malaria","TCF3","ID3","starry-sky histology","starry-sky appearance","tingible-body macrophages","t(8;14)","endemic","sporadic","immunodeficiency-associated","jaw and facial bones","CD20-positive","CD10-positive","BCL6-positive","Ki-67 proliferation index","approaching 100 per cent","haematological emergency","tumour lysis syndrome","hyperkalaemia","hyperuricaemia","hyperphosphataemia","acute kidney injury","Central nervous system involvement","central nervous system prophylaxis","rituximab"],
   "aliases": [
     "BL",
     "MYC-rearranged aggressive B-cell lymphoma",
@@ -118,6 +119,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of burkitt lymphoma (myc)."
+    },
+    {
+      "id": "burkitt_lymphoma-burkitt-lymphoma-total-management-decision-tree",
+      "title": "Burkitt Lymphoma Total Management Decision Tree",
+      "page": "/kb/pathways/burkitt-lymphoma-total-management-decision-tree.html"
     }
   ],
   "tables": [
@@ -165,11 +171,6 @@
       "id": "c1",
       "label": "WHO Classification of Haematolymphoid Tumours",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 181-2",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [

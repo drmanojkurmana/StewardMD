@@ -1,6 +1,7 @@
 {
   "id": "evaluation_of_liver_function",
   "name": "Evaluation of Liver Function",
+  "hyTerms": ["Aminotransferases (AST, ALT)","ALT is comparatively liver-specific","alkaline phosphatase","5'-nucleotidase","GGT","canalicular membrane","end product of heme catabolism","glucuronide conjugation","canalicular transport of conjugated bilirubin","half-life 18-20 days","factor VII half-life ~6 h","prothrombin time/INR","acute marker of hepatic synthetic function","Aminotransferase elevations above 1000 IU/L","AST:ALT ratio over 2:1","pyridoxal phosphate deficiency","greater than ~4x normal","bilirubin in the urine is conjugated","bilirubinuria","Ultrasonography is the first test","Child-Pugh classification","MELD 3.0 score","Gilbert's syndrome","Crigler-Najjar syndromes","Dubin-Johnson and Rotor syndromes","antimitochondrial antibody","ceruloplasmin if under 40","transient elastography (FibroScan)","magnetic resonance elastography","more than 5 seconds above control"],
   "system": "Hepatobiliary / Gastrointestinal",
   "class": "non_infective",
   "chapter": 348,
@@ -180,11 +181,6 @@
       "label": "ACG guideline on abnormal liver chemistries (Kwo 2017), Newswise summary",
       "url": "https://www.newswise.com/articles/acg-guideline-on-evaluation-of-abnormal-liver-chemistries-recommends-new-normal-for-serum-alt-levels?channel=",
       "kind": "web"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 307-2",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -676,10 +672,10 @@
     {
       "id": "evaluation-of-liver-function-fig1",
       "type": "image",
-      "title": "Ultrasound in Liver Evaluation",
+      "title": "Ultrasound of Biliary Obstruction",
       "src": "v1/kb/media/evaluation-of-liver-function-fig1.webp",
-      "alt": "Composite ultrasound image showing dilated bile ducts and gallstone for cholestasis, and abnormal hepatic vein flow via Doppler for Budd-Chiari syndrome.",
-      "caption": "Ultrasound findings for cholestasis (dilated ducts, gallstone) and Budd-Chiari (abnormal hepatic vein flow). Image: Cerevisae, CC BY-SA 4.0, Wikimedia Commons.",
+      "alt": "Four ultrasound images show dilated common bile duct, CBD stones, dilated intrahepatic ducts, and gallbladder. One image includes color Doppler.",
+      "caption": "Ultrasound shows dilated bile ducts, CBD stones, and intrahepatic duct dilation. Image: Cerevisae, CC BY-SA 4.0, Wikimedia Commons.",
       "ar": 1.3933
     }
   ]

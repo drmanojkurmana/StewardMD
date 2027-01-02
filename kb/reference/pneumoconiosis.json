@@ -1,6 +1,44 @@
 {
   "id": "pneumoconiosis",
   "name": "Pneumoconiosis",
+  "hyTerms": [
+    "mineral dust particles",
+    "alveolar macrophages",
+    "reactive oxygen species",
+    "collagen deposition",
+    "inorganic mineral dusts",
+    "coal, silica, asbestos, beryllium",
+    "occupational and exposure history",
+    "latency",
+    "surveillance chest imaging",
+    "dyspnoea",
+    "Chest radiography",
+    "small rounded or irregular opacities",
+    "Coal workers' pneumoconiosis",
+    "progressive massive fibrosis",
+    "conglomerate masses",
+    "removal from exposure",
+    "Asbestos exposure",
+    "pleural plaques",
+    "mesothelioma",
+    "bronchogenic carcinoma",
+    "dust control",
+    "respiratory protection",
+    "haemoptysis",
+    "tuberculosis",
+    "hypoxaemia",
+    "Pleural effusion",
+    "High-resolution CT",
+    "Pulmonary function testing",
+    "Idiopathic pulmonary fibrosis",
+    "interstitial lung diseases",
+    "Sarcoidosis",
+    "Metastatic or miliary pulmonary nodular disease",
+    "Hypersensitivity pneumonitis",
+    "connective tissue disease",
+    "Smoking cessation",
+    "bronchodilators"
+  ],
   "aliases": [
     "occupational lung disease",
     "coal workers' pneumoconiosis",
@@ -56,7 +94,8 @@
     ],
     "references": [
       "Harrison's Principles of Internal Medicine, 22e",
-      "GOLD/ATS guidelines"
+      "GOLD/ATS guidelines",
+      "Flaherty KR, Wells AU, Cottin V, et al. Nintedanib in progressive fibrosing interstitial lung diseases (INBUILD). N Engl J Med 2019;381:1718-1727; US FDA approval for chronic fibrosing ILD with a progressive phenotype, March 2020"
     ],
     "crossLinks": [],
     "management": [
@@ -65,7 +104,7 @@
       "Supportive care with bronchodilators for coexisting airflow obstruction, pulmonary rehabilitation and long-term oxygen for chronic respiratory failure",
       "Influenza and pneumococcal vaccination and prompt treatment of respiratory infections",
       "Surveillance for and treatment of complicating tuberculosis, and vigilance for mesothelioma and lung cancer in asbestos-exposed patients",
-      "Serial chest imaging and pulmonary function testing to monitor progression",
+      "Serial chest imaging and pulmonary function testing to monitor progression; where fibrosis keeps progressing, nintedanib, licensed for progressive fibrosing ILD of any cause (INBUILD, FDA March 2020), may slow lung-function decline, though pneumoconiosis-specific data are limited",
       "Occupational health involvement with compensation advice, and consideration of lung transplantation in end-stage disease"
     ]
   },
@@ -107,6 +146,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of pneumoconiosis."
+    },
+    {
+      "id": "pneumoconiosis-silicosis-coal-workers-pneumoconiosis-cwp-total-management-ats-ers-icmr-nioh-ilo",
+      "title": "Silicosis & Coal Workers' Pneumoconiosis (CWP) Total Management (ATS / ERS / ICMR-NIOH / ILO)",
+      "page": "/kb/pathways/silicosis-coal-workers-pneumoconiosis-cwp-total-management-ats-ers-icmr-nioh-ilo.html"
     }
   ],
   "tables": [
@@ -458,6 +502,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "pneumoconiosis-fig1",
+      "type": "image",
+      "title": "Dust Induced Lung Fibrosis Mechanism",
+      "src": "v1/kb/media/pneumoconiosis-fig1.webp",
+      "alt": "Alveolar macrophage engulfing dust particles releasing cytokines beside fibrotic lungs with black massive fibrosis",
+      "caption": "Alveolar macrophage response causing interstitial fibrosis and progressive massive lung fibrosis. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

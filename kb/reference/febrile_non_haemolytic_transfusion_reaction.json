@@ -1,6 +1,7 @@
 {
   "id": "febrile_non_haemolytic_transfusion_reaction",
   "name": "Febrile non-haemolytic transfusion reaction",
+  "hyTerms": ["Febrile non-haemolytic transfusion reaction","anti-leucocyte","anti-HLA","granulocyte-specific","complement activation","endogenous pyrogens","interleukin-1","interleukin-6","interleukin-8","tumour necrosis factor","reset the hypothalamic thermostat","diagnosis of exclusion","acute haemolysis","bacterial contamination","multiparous","multiply transfused","Universal pre-storage leucoreduction","platelet concentrates","chills","rigors","antipyretics","washed components","loin or back pain","cardiovascular collapse","bilateral pulmonary infiltrates","transfusion-related acute lung injury","Haemoglobinuria","dark urine","Direct antiglobulin test","repeat crossmatch","Blood cultures","lactate dehydrogenase","haptoglobin","Acute haemolytic transfusion reaction","Transfusion-associated circulatory overload","paracetamol","pre-storage leucoreduced cellular components","respiratory distress"],
   "aliases": [
     "FNHTR",
     "Febrile transfusion reaction",
@@ -113,6 +114,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of febrile non-haemolytic transfusion reaction."
+    },
+    {
+      "id": "febrile_non_haemolytic_transfusion_reaction-febrile-non-haemolytic-allergic-transfusion-reactions-total-management-bsh-aabb-shot",
+      "title": "Febrile Non-Haemolytic & Allergic Transfusion Reactions Total Management (BSH / AABB / SHOT)",
+      "page": "/kb/pathways/febrile-non-haemolytic-allergic-transfusion-reactions-total-management-bsh-aabb-shot.html"
     }
   ],
   "tables": [
@@ -471,6 +477,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "febrile-non-haemolytic-transfusion-reaction-fig1",
+      "type": "image",
+      "title": "Febrile Transfusion Reaction Mechanisms",
+      "src": "v1/kb/media/febrile-non-haemolytic-transfusion-reaction-fig1.webp",
+      "alt": "Infographic of blood bag, vessel, febrile patient and stepwise transfusion reaction workup",
+      "caption": "Infographic showing FNHTR mechanisms, febrile presentation and bedside management. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

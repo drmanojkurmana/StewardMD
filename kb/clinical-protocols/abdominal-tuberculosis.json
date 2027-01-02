@@ -1,0 +1,118 @@
+{
+ "id": "abdominal-tuberculosis",
+ "title": "Abdominal tuberculosis",
+ "subject": "infectious-disease",
+ "population": "Adults and children",
+ "basis": "india",
+ "aliases": [
+  "Abdominal tuberculosis",
+  "abdominal tb",
+  "intestinal tuberculosis",
+  "peritoneal tuberculosis",
+  "GI TB",
+  "Intestinal TB",
+  "Peritoneal TB",
+  "TB peritonitis",
+  "Ileocaecal TB",
+  "Koch's abdomen"
+ ],
+ "summary": "Rule out surgical emergencies (perforation, obstruction, massive bleed) first, obtain tissue or ascitic fluid for Xpert MTB/RIF before starting therapy, and treat drug-susceptible disease with 6 months of daily ATT (2HRZE/4HRE).",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Chronic colicky abdominal pain, weight loss, evening rise of fever, night sweats, and anorexia over weeks to months.",
+    "Right iliac fossa lump (ileocaecal involvement), doughy abdomen, or shifting dullness from exudative ascites.",
+    "Subacute or recurrent intestinal obstruction with vomiting, distension, and visible peristalsis.",
+    "Differentiate from Crohn disease, abdominal lymphoma, and peritoneal carcinomatosis."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Check haemodynamics and examine for guarding, rigidity, or absent bowel sounds to exclude perforation or strangulated obstruction.",
+    "Keep nil by mouth, insert nasogastric tube, and start IV fluids if features of acute bowel obstruction are present.",
+    "Obtain ascitic fluid (SAAG <1.1 g/dL, lymphocyte-predominant, high ADA >39 to 40 U/L) or tissue biopsy for Xpert MTB/RIF and AFB culture before empiric ATT whenever feasible.",
+    "Test for HIV, check baseline LFT, RFT, CBC, and chest X-ray to look for concurrent pulmonary TB."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Contrast-enhanced CT abdomen (ileocaecal thickening, necrotic mesenteric nodes, omental caking, loculated ascites).",
+    "Ascitic fluid cell count, protein, albumin (SAAG), ADA, Xpert MTB/RIF, and mycobacterial liquid culture.",
+    "Colonoscopy with ileocaecal biopsy or diagnostic laparoscopy with peritoneal biopsy for histopathology (caseating granulomas) and Xpert MTB/RIF.",
+    "Chest X-ray, HIV serology, baseline LFT, RFT, and blood glucose."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Initiate standard 6-month daily NTEP antitubercular therapy (2HRZE / 4HRE) for drug-susceptible abdominal TB; extend only if clinical or radiological response is incomplete or drug resistance is suspected.",
+    "Provide high-protein nutritional support and pyridoxine supplementation to prevent isoniazid neuropathy.",
+    "Reserve surgery for complications: bowel perforation, refractory stricture/obstruction, abscess, or fistula.",
+    "Monitor weight and LFTs if symptoms of hepatotoxicity (nausea, vomiting, jaundice) develop."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Acute abdomen, peritonitis, bowel perforation, or complete intestinal obstruction (urgent surgical referral).",
+    "Severe malnutrition, persistent vomiting preventing oral ATT, or drug-induced liver injury (ALT/AST >3x ULN with symptoms or >5x ULN asymptomatic).",
+    "Confirmed or suspected rifampicin/drug-resistant TB (refer to N/DDR-TBC)."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Starting empiric ATT without attempting tissue/fluid sampling when safe, this delays diagnosis of lymphoma or Crohn disease.",
+    "Using empiric ATT longer than 6 months routinely without documented non-response.",
+    "Giving ethambutol or pyrazinamide daily in CrCl <30 mL/min without renal spacing."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Intensive phase (8 weeks, 56 doses)",
+   "dose": "Daily oral weight-band FDC (HRZE 75/150/400/275 mg) delivering Isoniazid 5 mg/kg (4 to 6), Rifampicin 10 mg/kg (8 to 12), Pyrazinamide 25 mg/kg (20 to 30), Ethambutol 15 mg/kg (12 to 18) PO OD."
+  },
+  {
+   "name": "Continuation phase (16 weeks, 112 doses)",
+   "dose": "Daily oral FDC (HRE 75/150/275 mg) delivering H, R, E at same daily doses PO OD."
+  },
+  {
+   "name": "Adjunct",
+   "dose": "Pyridoxine 10 to 25 mg PO OD (mandatory in malnutrition, pregnancy, HIV, diabetes, CKD)."
+  },
+  {
+   "name": "Child dose",
+   "dose": "Daily dispersible FDC (2HRZE/4HRE): H 7 to 15 mg/kg (max 300 mg), R 10 to 20 mg/kg (max 600 mg), Z 30 to 40 mg/kg (max 2000 mg), E 15 to 25 mg/kg (max 1500 mg) PO OD."
+  },
+  {
+   "name": "Kidney disease (CrCl <30 mL/min or HD)",
+   "dose": "Keep H and R daily (give post-HD); change Z (25 to 35 mg/kg) and E (15 to 25 mg/kg) to 3 times/week post-HD."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "Standard 2HRZE/4HRE is safe and recommended under NTEP/WHO; always add pyridoxine; strictly avoid streptomycin."
+  }
+ ],
+ "sources": [
+  {
+   "org": "INDEX-TB",
+   "title": "Index-TB guidelines: Guidelines on extrapulmonary tuberculosis for India",
+   "year": 2017,
+   "url": "https://doi.org/10.4103/ijmr.ijmr_1950_16"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

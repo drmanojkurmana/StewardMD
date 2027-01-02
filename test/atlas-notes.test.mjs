@@ -24,17 +24,24 @@ const files = globSync(join(ROOT, "atlas/*/atlas.json")).filter((f) => !f.includ
 ok("found atlas module files", files.length > 0);
 
 const allIds = new Set();
+const parentOf = {};
 for (const f of files) {
   const mod = JSON.parse(readFileSync(f, "utf8"));
-  for (const id of Object.keys(mod.structures || {})) allIds.add(id);
+  for (const [id, s] of Object.entries(mod.structures || {})) {
+    allIds.add(id);
+    if (s.parent) parentOf[id] = s.parent;
+  }
 }
+// A level (vertebra-t7, rib-7; atlas-pipeline/levels.py) shows its family's note, with a line that says so.
+const noteFor = (id) => data.notes[id] || (parentOf[id] && data.notes[parentOf[id]]);
+ok("every level structure has a family note to show", Object.keys(parentOf).length > 0 && Object.keys(parentOf).every((id) => noteFor(id)));
 
 // Pure container ids: whole-body/whole-skeleton wrappers with no distinct imaging identity of
 // their own, deliberately omitted from notes.json per docs/radioanatome/PREMIUM_PLAN_2026-09-25.md.
 const OMITTED = new Set(["torso", "skeleton"]);
 
 ok("every non-container structure id has a note",
-  [...allIds].filter((id) => !OMITTED.has(id) && !data.notes[id]).length === 0);
+  [...allIds].filter((id) => !OMITTED.has(id) && !noteFor(id)).length === 0);
 
 const EM_DASH = "—";
 const EN_DASH = "–";

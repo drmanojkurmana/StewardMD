@@ -1,6 +1,7 @@
 {
   "id": "renal_artery_stenosis",
   "name": "Renal artery stenosis",
+  "hyTerms": ["renin-angiotensin-aldosterone system","ischaemic nephropathy","tubular atrophy","interstitial fibrosis","glomerulosclerosis","flash pulmonary oedema","abdominal bruit","kidney asymmetry","fibromuscular dysplasia","widespread vascular disease","Duplex ultrasound","CT angiography","MR angiography","Catheter angiography","ACE inhibitor or ARB","percutaneous transluminal angioplasty","statin, antiplatelet agent","efferent arteriolar tone","sodium and volume retention","single functioning kidney","Phaeochromocytoma","Primary hyperaldosteronism","Atheroembolic renal disease"],
   "aliases": [
     "RAS",
     "renovascular disease",
@@ -108,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of renal artery stenosis."
+    },
+    {
+      "id": "renal_artery_stenosis-renal-artery-stenosis-renovascular-disease-total-management-acc-aha-esc-2024-kdigo",
+      "title": "Renal Artery Stenosis & Renovascular Disease Total Management (ACC/AHA / ESC 2024 / KDIGO)",
+      "page": "/kb/pathways/renal-artery-stenosis-renovascular-disease-total-management-acc-aha-esc-2024-kdigo.html"
     }
   ],
   "tables": [
@@ -365,6 +371,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "renal-artery-stenosis-fig1",
+      "type": "image",
+      "title": "Renal Artery Stenosis CTA",
+      "src": "v1/kb/media/renal-artery-stenosis-fig1.webp",
+      "alt": "Coronal CT angiogram showing severe right ostial stenosis, post stenotic dilatation and atrophic right kidney.",
+      "caption": "CT angiogram showing right renal artery stenosis, atrophic kidney. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

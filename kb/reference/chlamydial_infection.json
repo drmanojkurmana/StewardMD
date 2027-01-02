@@ -1,6 +1,7 @@
 {
   "id": "chlamydial_infection",
   "name": "Chlamydial Infections",
+  "hyTerms": ["obligate intracellular bacteria","lack peptidoglycan","energy parasites using host-cell ATP","elementary body (0.25-0.35 um)","reticulate body (0.5-1 um)","membrane-bound cytoplasmic inclusion","preventing phagosome-lysosome fusion","trachoma and LGV","18 serovars","squamocolumnar epithelium","chlamydial heat-shock protein","ectopic pregnancy and chronic pelvic pain","cicatricial trichiasis and blindness","most prevalent bacterial STI worldwide","nongonococcal urethritis (NGU)","30-50% of NGU cases","CDC-recommended diagnostic assay of choice","vaginal swabs for women","leading cause of preventable infectious blindness","transient painless genital ulcer","painful inguinal lymphadenopathy with bubo formation","hemorrhagic proctocolitis in MSM","atypical (community-acquired) pneumonia","Psittacosis (C. psittaci)","zoonosis acquired from birds","inclusion conjunctivitis","Fitz-Hugh-Curtis","perihepatitis","doxycycline of the tetracycline class","azithromycin of the macrolide class"],
   "system": "Infectious Diseases",
   "class": "infective",
   "chapter": 194,
@@ -102,15 +103,18 @@
       "Harrison 22e p.1474",
       "Harrison 22e p.1475",
       "Harrison 22e p.1476",
-      "Harrison 22e p.1477"
+      "Harrison 22e p.1477",
+      "Workowski KA et al: Sexually transmitted infections treatment guidelines, 2021. MMWR Recomm Rep 70(RR-4):1, 2021",
+      "Bachmann LH et al: CDC clinical guidelines on the use of doxycycline postexposure prophylaxis for bacterial sexually transmitted infection prevention, United States, 2024. MMWR Recomm Rep 73(RR-2):1, 2024"
     ],
     "crossLinks": [
       "gonorrhea"
     ],
     "management": [
-      "First-line antimicrobial therapy with doxycycline of the tetracycline class for uncomplicated genital infection, with azithromycin of the macrolide class as an alternative",
+      "First-line antimicrobial therapy with doxycycline 100 mg twice daily for 7 days for uncomplicated genital infection (CDC 2021), with azithromycin of the macrolide class as an alternative",
       "A prolonged tetracycline course for lymphogranuloma venereum, and a macrolide such as erythromycin or azithromycin in pregnancy and for neonatal disease",
       "Partner notification, testing and treatment, with abstinence until therapy is complete to prevent reinfection",
+      "Offer doxycycline post-exposure prophylaxis (200 mg within 72 hours of sex) to men who have sex with men and transgender women with a bacterial STI in the past 12 months, as the CDC 2024 guideline advises",
       "Test for co-infection with Neisseria gonorrhoeae and other sexually transmitted infections including HIV",
       "Retest for reinfection at follow-up given the high reinfection rate, and perform a test of cure in pregnancy",
       "Treat neonatal ophthalmia neonatorum and chlamydial pneumonia with a systemic macrolide",
@@ -141,7 +145,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: First-line antimicrobial therapy with doxycycline of the tetracycline class for uncomplicated genital infection, with azithromycin of the macrolide class as an alternative"
+          "action": "Targeted management: First-line antimicrobial therapy with doxycycline 100 mg twice daily for 7 days for uncomplicated genital infection (CDC 2021), with azithromycin of the macrolide class as an alternative"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -149,6 +153,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of chlamydial infections."
+    },
+    {
+      "id": "chlamydial_infection-chlamydial-infection-total-management-cdc-sti-2021-2025-who-naco-india",
+      "title": "Chlamydial Infection Total Management (CDC STI 2021–2025 / WHO / NACO India)",
+      "page": "/kb/pathways/chlamydial-infection-total-management-cdc-sti-2021-2025-who-naco-india.html"
     }
   ],
   "tables": [
@@ -178,7 +187,7 @@
         ],
         [
           "Management Strategy",
-          "First-line antimicrobial therapy with doxycycline of the tetracycline class for uncomplicated genital infection, with",
+          "Doxycycline 100 mg twice daily for 7 days first line (CDC 2021), azithromycin as alternative",
           "Core treatment modality"
         ],
         [
@@ -202,11 +211,6 @@
       "label": "CDC STI Treatment Guidelines 2021, Chlamydial Infections",
       "url": "https://www.cdc.gov/std/treatment-guidelines/chlamydia.htm",
       "kind": "web"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 130-7",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -896,6 +900,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "chlamydial-infection-fig1",
+      "type": "image",
+      "title": "Clinical Trachoma",
+      "src": "v1/kb/media/chlamydial-infection-fig1.webp",
+      "alt": "Four panels showing clinical signs of trachoma, including inflamed eyelids, corneal opacity, trichiasis, and severe corneal damage.",
+      "caption": "Clinical manifestations of trachoma, including trichiasis and corneal damage. Image: Hu VH, Harding-Esch EM, Burton MJ, Bailey RL, Kadimpeul J, Mabey DC., CC BY 2.5, Wikimedia Commons.",
+      "ar": 1.5775
     }
   ]
 }

@@ -11,6 +11,9 @@ import { fileURLToPath } from "node:url";
 const HERE = dirname(fileURLToPath(import.meta.url));
 // One Review Desk item per drill file, so the drill count is read from disk rather than fixed.
 const drillCount = readdirSync(join(HERE, "..", "tokos/drill")).filter((f) => f.endsWith(".json")).length;
+// One Review Desk item per Clinic card: each emergency and quick reference, the antenatal schedule and the by-problem list.
+const TOK = readFileSync(join(HERE, "..", "tokos-loader.js"), "utf8").match(/var V = "([^"]+)"/)[1];
+const clinicJ = JSON.parse(readFileSync(join(HERE, "..", "tokos/clinic.json"), "utf8")), clinicCount = clinicJ.emergencies.length + clinicJ.quick.length + clinicJ.trees.length + 2;
 // BASE (a running server) or PORT (the server this harness starts) and CHROME_PORT override the defaults, so parallel sessions do not collide.
 const BASE = (process.env.BASE || "http://localhost:" + (process.env.PORT || 8996) + "/").replace(/\/?$/, "/");
 const PORT = +(process.env.CHROME_PORT || 9398), userDir = (process.env.CLAUDE_JOB_DIR || "/tmp") + "/tokos-app-chrome-" + PORT;
@@ -63,23 +66,28 @@ try {
   await load(BASE);
   // lazy loading: app boot requests the loader and no engine or Tokós file
   const ENG = /\/(specialty(-(core|data|stage|shell|learn|bank|explore|tools|notes))?\.(js|css)|tokos(-core|-data|-stage|-ctg|-calipers)?\.(js|css)|tokos-models\/)/;
-  ok(reqs.some((u) => /tokos-loader\.js\?v=tok12/.test(u)) && !reqs.some((u) => ENG.test(u)), "app boot loads tokos-loader.js and no engine or Tokós file" + (reqs.filter((u) => ENG.test(u)).length ? ": " + reqs.filter((u) => ENG.test(u)).join(", ") : ""));
+  ok(reqs.some((u) => new RegExp("tokos-loader\\.js\\?v=" + TOK).test(u)) && !reqs.some((u) => ENG.test(u)), "app boot loads tokos-loader.js and no engine or Tokós file" + (reqs.filter((u) => ENG.test(u)).length ? ": " + reqs.filter((u) => ENG.test(u)).join(", ") : ""));
   ok(await until(tile, 10000), "default (no flag): the Tokós home tile renders without being added from Add Tool");
+  // Everything below starts from the tile: with it missing, add it as Add Tool does, so one fault is reported once.
+  if (await ev(tile) !== true) { await ev(`localStorage.setItem("smd_home_tools", JSON.stringify({ tokos: true })); return 1;`); await load(BASE); await until(tile, 10000); }
   await ev(`var t=document.querySelector('.rnav-tile[data-act=tokos]'); t.focus(); t.click(); return 1;`);
   ok(await until(`return TOKOS.isOpen() && !!document.getElementById("smdTokos");`, 10000), "tile opens the Tokós overlay");
+  // Opening Tokós loads the engine and the host
   ok(await until(`return !!document.querySelector('#smdTokos [data-act=pick][data-t=test]');`, 20000), "first open loads Tokós and asks Learn or Test");
-  ok(await ev(`return !!window.SPECIALTY_CORE;`) === true && reqs.some((u) => /specialty-shell\.js\?v=tok12/.test(u)) && reqs.some((u) => /tokos-ctg\.js\?v=tok12/.test(u)), "the engine and Tokós loaded on open, at the loader's token");
+  ok(await ev(`return !!window.SPECIALTY_CORE;`) === true && reqs.some((u) => new RegExp("specialty-shell\\.js\\?v=" + TOK).test(u)) && reqs.some((u) => new RegExp("tokos-ctg\\.js\\?v=" + TOK).test(u)), "the engine and Tokós loaded on open, at the loader's token");
   await ev(`document.querySelector('#smdTokos [data-act=pick][data-t=test]').click(); return 1;`);
   ok(await until(`return !!document.querySelector('#smdTokos [data-act=clinic][data-t=ctg]');`, 20000), "hub shows the CTG clinic");
-  // Tokós 2.0 wiring: every model in tokos/models.json is listed with its own screen (13 tools, 6 drills + the labour room
+  // Tokós 2.0 wiring: every model in tokos/models.json is listed with its own screen (13 tools, the newborn counter, 6 drills + the labour room
   // + the OSCE link, 7 explorers) and the four clinics are registered.
-  ok(await until(`var T=TOKOS; return T._tools.length === 13 && T._sims.length === ${drillCount + 2} && T._explore.length === 7;`, 20000), "all 13 calculators, 6 drills + labour + OSCE and 7 explorers are listed: " + await ev(`var T=TOKOS; return [T._tools.length, T._sims.map(function(x){return x.id;}).join(","), T._explore.map(function(x){return x.id;}).join(",")].join(" | ");`));
+  ok(await until(`var T=TOKOS; return T._tools.length === 14 && T._sims.length === ${drillCount + 2} && T._explore.length === 7;`, 20000), "all 13 calculators, the newborn heart rate counter, 6 drills + labour + OSCE and 7 explorers are listed: " + await ev(`var T=TOKOS; return [T._tools.length, T._sims.map(function(x){return x.id;}).join(","), T._explore.map(function(x){return x.id;}).join(",")].join(" | ");`));
   ok(await ev(`return !TOKOS._sims.some(function(x){return x.pending;});`) === true, "the labour room has its own screen (no placeholder)");
   ok(await ev(`return TOKOS._clinics.map(function(x){return x.id;}).join(",");`) === "ctg,fetal-planes,hc-biometry,instruments", "clinics: CTG, fetal planes, HC biometry, instruments");
   ok(await ev(`return !!document.querySelector('#smdTokos [data-act=sim][data-s=osce]');`) === true, "Test hub lists the OSCE link");
   await ev(`TOKOS.back(); return 1;`);
   ok(await until(`return !TOKOS.isOpen();`, 5000), "back() closes Tokós and returns to home");
-  ok(await ev(`var a=document.activeElement; return !!(a && a.matches && a.matches('.rnav-tile[data-act=tokos]'));`) === true, "closing Tokós returns focus to the tile that opened it");
+  const focusNow = await ev(`var a=document.activeElement; return JSON.stringify({ok: !!(a && a.matches && a.matches('.rnav-tile[data-act=tokos]')), tag: a && a.tagName, id: a && a.id, cls: a && String(a.className).slice(0, 80), act: a && a.getAttribute && a.getAttribute("data-act"), inDoc: !!(document.querySelector('.rnav-tile[data-act=tokos]'))});`);
+  const focusInfo = JSON.parse(focusNow);
+  ok(focusInfo.ok === true, "closing Tokós returns focus to the tile that opened it (focus on " + [focusInfo.tag, focusInfo.id, focusInfo.act, focusInfo.cls].filter(Boolean).join(" ") + "; tokos tile in DOM: " + focusInfo.inDoc + ")");
   ok(await ev(`return !document.getElementById("smdTokos") || !document.getElementById("smdTokos").offsetParent;`) === true, "overlay is gone");
   await ev(`SMD_openRoute("tokos"); return 1;`);
   ok(await until(`return TOKOS.isOpen();`, 5000), "default: stewardmd://tokos (SMD_openRoute) opens Tokós");
@@ -90,8 +98,8 @@ try {
   await until(`return !!document.querySelector('#smdReview [data-rv-act="kind:tokos"]');`, 10000);
   await ev(`document.querySelector('#smdReview [data-rv-act="kind:tokos"]').click(); return 1;`);
   // 16 CTG cases + 3 text blocks, plus Tokós 2.0: 40 units, 17 bank topics, 6 drills, the labour room, 13 calculators,
-  // 6 explorers, 2 ultrasound clinics; the units holding claims to verify come first
-  ok(await until(`return document.querySelectorAll('#smdReview .rv-row').length === ${98 + drillCount};`, 20000), "Review Desk Tokós tab lists every Tokós content item: " + await ev(`return document.querySelectorAll('#smdReview .rv-row').length;`));
+  // 6 explorers, 2 ultrasound clinics, the Clinic cards; the units holding claims to verify come first
+  ok(await until(`return document.querySelectorAll('#smdReview .rv-row').length === ${98 + drillCount + clinicCount};`, 20000), "Review Desk Tokós tab lists every Tokós content item: " + await ev(`return document.querySelectorAll('#smdReview .rv-row').length;`));
   // The units holding claims to verify come first, in unit order, then everything else. Which units those are follows
   // the content (the realistic-image lessons carry a verify note too), so the expected list is read from the index.
   const tIx = JSON.parse(readFileSync(join(HERE, "..", "tokos/learn/index.json"), "utf8"));
@@ -106,7 +114,7 @@ try {
   await ev(`document.querySelector('#smdReview [data-rv-act="sel:tool-mgso4"]').click(); return 1;`);
   await until(`return !!document.querySelector('#smdReview [data-rv-act="read"]');`);
   await ev(`document.querySelector('#smdReview [data-rv-act="read"]').click(); return 1;`);
-  ok(await until(`var t=document.querySelector('#smdReview .rv-text'); return !!t && /Worked example/.test(t.textContent) && /Source/.test(t.textContent);`, 5000), "a calculator shows its worked examples and sources");
+  ok(await until(`var t=document.querySelector('#smdReview .rv-text'); return !!t && /Worked example/.test(t.textContent) && /Reference/.test(t.textContent);`, 5000), "a calculator shows its worked examples and sources");
   await ev(`document.querySelector('#smdReview [data-rv-act="back"]').click(); return 1;`);
   await ev(`document.querySelector('#smdReview [data-rv-act="sel:bank-ob-labour"]').click(); return 1;`);
   await until(`return !!document.querySelector('#smdReview [data-rv-act="read"]');`);
@@ -126,6 +134,8 @@ try {
   await shot("review-desk-tokos-case-390");
   await ev(`document.querySelector('#smdReview [data-rv-act="read"]').click(); return 1;`);
   ok(await until(`return TOKOS.isOpen() && TOKOS._st.view === "clinic" && TOKOS._st.session.list.length === 1 && TOKOS._st.session.list[0].c.id === "1031";`, 20000), "Read it opens Tokós straight into case 1031");
+  // The overlay springs in from translateY(100%); hit-test only once it has settled at the top of the viewport.
+  await until(`var r=document.getElementById("smdTokos").getBoundingClientRect(); return r.top === 0 && r.height > 0;`, 5000);
   ok(await ev(`var r=document.getElementById("smdTokos").getBoundingClientRect(), e=document.elementFromPoint(r.left+r.width/2, r.top+r.height/2); return !!(e && e.closest("#smdTokos"));`) === true, "Tokós sits above the Review Desk");
   await ev(`TOKOS.back(); TOKOS.back(); return 1;`);
   ok(await until(`return !TOKOS.isOpen() && document.querySelector('#smdReview.on') && getComputedStyle(document.getElementById('smdReview')).display !== 'none';`, 5000), "closing Tokós returns to the Review Desk");

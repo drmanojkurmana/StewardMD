@@ -14,7 +14,7 @@
       "regimenLabel": "Atropine titration + oxime + supportive care",
       "steps": [
         "Protect staff (PPE) and decontaminate (remove clothing, wash skin).",
-        "Secure airway; suction copious secretions — bronchorrhoea/respiratory failure is the killer.",
+        "Secure airway; suction copious secretions: bronchorrhoea/respiratory failure is the killer.",
         "ATROPINE in escalating/doubling doses titrated to drying of secretions and adequate oxygenation (not pupils/HR).",
         "PRALIDOXIME (oxime) for organophosphates with nicotinic features/weakness.",
         "Benzodiazepines for seizures; ICU monitoring (intermediate syndrome, rebound)."
@@ -22,11 +22,11 @@
       "drugRefs": [
         {
           "composition": "atropine",
-          "regimenLabel": "Atropine — titrated to secretions",
+          "regimenLabel": "Atropine: titrated to secretions",
           "dose": "start 1.8–3 mg IV, DOUBLE every ~5 min until chest clear/dry",
           "route": "IV",
           "freq": "escalating/doubling boluses, then infusion to maintain atropinisation",
-          "why": "The primary antidote. Titrate to drying of secretions and adequate oxygenation — NOT to pupils or heart rate. Large cumulative doses are often required."
+          "why": "The primary antidote. Titrate to drying of secretions and adequate oxygenation, NOT to pupils or heart rate. Large cumulative doses are often required."
         },
         {
           "composition": "pralidoxime",
@@ -34,7 +34,7 @@
           "dose": "loading 30 mg/kg IV over 20 min, then 8 mg/kg/hour infusion",
           "route": "IV",
           "freq": "loading dose then continuous infusion",
-          "why": "Reactivates acetylcholinesterase; give early for organophosphates with nicotinic features/weakness. Adjunct to — not a replacement for — atropine."
+          "why": "Reactivates acetylcholinesterase; give early for organophosphates with nicotinic features/weakness. Adjunct to, not a replacement for, atropine."
         },
         {
           "composition": "diazepam",
@@ -48,7 +48,7 @@
       "evidence": {
         "source": "Harrison 22e · WHO",
         "refs": [
-          "Harrison's Principles of Internal Medicine, 22e — Organophosphate Poisoning",
+          "Harrison's Principles of Internal Medicine, 22e: Organophosphate Poisoning",
           "WHO / national toxicology guidance on organophosphate poisoning"
         ]
       }
@@ -59,7 +59,7 @@
     "label": "Atropine titrated to secretions + oxime"
   },
   "antibioticRelevant": false,
-  "confirm": "Cholinergic toxidrome — miosis, salivation/lacrimation, bronchorrhoea, bradycardia, fasciculations — after organophosphate/carbamate exposure.",
+  "confirm": "Cholinergic toxidrome, miosis, salivation/lacrimation, bronchorrhoea, bradycardia, fasciculations, after organophosphate/carbamate exposure.",
   "investigations": [
     {
       "test": "Clinical; plasma/RBC cholinesterase"
@@ -73,7 +73,7 @@
   ],
   "disposition": "ICU.",
   "references": [
-    "Harrison's Principles of Internal Medicine, 22e — Organophosphate Poisoning",
+    "Harrison's Principles of Internal Medicine, 22e: Organophosphate Poisoning",
     "WHO / national toxicology guidance on organophosphate poisoning"
   ],
   "review": {

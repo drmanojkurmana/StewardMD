@@ -1,0 +1,193 @@
+{
+ "id": "hs14",
+ "code": "HS14",
+ "title": "Opening Snap and Ejection Click",
+ "short": "OS EC",
+ "name": "Opening snap or ejection click",
+ "category": "added sounds",
+ "timing": "Opening snap: early diastole after S2. Ejection click: early systole after S1",
+ "pitch": "High, sharp, short",
+ "character": "Sharp added sounds",
+ "best_site": "Opening snap at apex/left sternal edge; ejection click at base",
+ "position": "Left lateral for snap",
+ "stethoscope": "Diaphragm",
+ "radiates_to": null,
+ "maneuvers": [],
+ "causes": [],
+ "compare_with": null,
+ "key_points": [
+  "Opening snap: after S2, mitral stenosis; closer = more severe.",
+  "Ejection click: after S1, bicuspid aortic valve / pulmonary stenosis.",
+  "Mid-systolic click: mitral valve prolapse.",
+  "Timing separates the three clicks/snaps."
+ ],
+ "key_points_easy": [
+  "Opening snap: after S2, mitral stenosis; closer = more severe.",
+  "Ejection click: after S1, bicuspid aortic valve / pulmonary stenosis.",
+  "Mid-systolic click: mitral valve prolapse.",
+  "Timing separates the three clicks/snaps."
+ ],
+ "listen_for": "Ejection click: after S1, bicuspid aortic valve / pulmonary stenosis.",
+ "steps": [
+  {
+   "id": "s01",
+   "type": "text",
+   "title": "Opening snap",
+   "repeat": false,
+   "body": "An opening snap is a sharp sound in early diastole, shortly after S2. It happens in mitral stenosis. The thickened, stiff mitral valve is forced open by high left atrial pressure, and it snaps. The closer the snap is to S2, the more severe the stenosis, because pressure is higher. After the snap, listen for the low rumbling diastolic murmur of mitral stenosis at the apex with the bell.",
+   "body_easy": "An opening snap is a sharp sound in early diastole, shortly after S2. It happens in mitral stenosis. The thickened, stiff mitral valve is forced open by high left atrial pressure, and it snaps. The closer the snap is to S2, the more severe the stenosis, because pressure is higher. After the snap, listen for the low rumbling diastolic murmur of mitral stenosis at the apex with the bell.",
+   "sentences": [
+    "An opening snap is a sharp sound in early diastole, shortly after S2.",
+    "It happens in mitral stenosis.",
+    "The thickened, stiff mitral valve is forced open by high left atrial pressure, and it snaps.",
+    "The closer the snap is to S2, the more severe the stenosis, because pressure is higher.",
+    "After the snap, listen for the low rumbling diastolic murmur of mitral stenosis at the apex with the bell."
+   ],
+   "sentences_easy": [
+    "An opening snap is a sharp sound in early diastole, shortly after S2.",
+    "It happens in mitral stenosis.",
+    "The thickened, stiff mitral valve is forced open by high left atrial pressure, and it snaps.",
+    "The closer the snap is to S2, the more severe the stenosis, because pressure is higher.",
+    "After the snap, listen for the low rumbling diastolic murmur of mitral stenosis at the apex with the bell."
+   ]
+  },
+  {
+   "id": "s02",
+   "type": "audio",
+   "title": "Listen 1",
+   "repeat": false,
+   "cue": "Opening snap of mitral stenosis.",
+   "cue_easy": "Opening snap of mitral stenosis.",
+   "listen_for": "Sharp snap shortly after S2.",
+   "listen_for_easy": "Sharp snap shortly after S2.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs14/clip_01.mp4",
+    "dur": 16.24,
+    "peaks": "013jzxuuunf6442111111111111129poponjapuwe21111111111111111111111113czwwuunha442211111111111118poponjaksr911111111111111111111111111czvxuurld442211111111111118poponjaqqq721111111111111111111111111czwxuuune442211111111111118poponjasmdh21111111111111111111111111cyzwuuunf642211111111111118opppnjdqvsh31111111111111111111111111arzwuuunf642211111111111115ipnpomggrjt311111111111111111111111119rzxuvunf6422110000000000000000000000000000000113izxuuunf6442111111111111128poponjapuwe21111111111111111111111113czwwuunha442211111111111118poponjaksr911111111111111111111111111czvxuusld442211111111111118poponjaqqq821111111111111111111111111czxxuuunf542211111111111118poponjasmdh21111111111111111111111111cxzwuuunf642211111111111117npppnjdqvsh311111111111111111111111119rzwuuunf642211111111111115ipnpomhhrjt311111111111111111111111119rzxuvunf6422110000000000000000000000000000000113hzxuuunf7442111111111111128poponjapuwe21111111111111111111111113czwwuunia442211111111111118poponjaksr911111111111111111111111111czvxuusld442211111111111118poponjaqqq821111111111111111111111111czxxuuunf542211111111111118poponjasmch21111111111111111111111111cxzwuuunf642211111111111117npppnkeqvsh311111111111111111111111119rzwuuunf642211111111111115ipnpomhhrjt311111111111111111111111119rzxuvunf6422110000000000000000000000000000000",
+    "markers": [],
+    "credit": "simtech",
+    "looped": true
+   }
+  },
+  {
+   "id": "s03",
+   "type": "text",
+   "title": "Ejection click",
+   "repeat": false,
+   "body": "An ejection click is a sharp sound in early systole, shortly after S1. It happens when a stiff aortic or pulmonary valve opens suddenly. Causes include bicuspid aortic valve and pulmonary stenosis. A pulmonary ejection click becomes softer on inspiration, the only right-sided sound that does this.",
+   "body_easy": "An ejection click is a sharp sound in early systole, shortly after S1. It happens when a stiff aortic or pulmonary valve opens suddenly. Causes include bicuspid aortic valve and pulmonary stenosis. A pulmonary ejection click becomes softer on inspiration, the only right-sided sound that does this.",
+   "sentences": [
+    "An ejection click is a sharp sound in early systole, shortly after S1.",
+    "It happens when a stiff aortic or pulmonary valve opens suddenly.",
+    "Causes include bicuspid aortic valve and pulmonary stenosis.",
+    "A pulmonary ejection click becomes softer on inspiration, the only right-sided sound that does this."
+   ],
+   "sentences_easy": [
+    "An ejection click is a sharp sound in early systole, shortly after S1.",
+    "It happens when a stiff aortic or pulmonary valve opens suddenly.",
+    "Causes include bicuspid aortic valve and pulmonary stenosis.",
+    "A pulmonary ejection click becomes softer on inspiration, the only right-sided sound that does this."
+   ]
+  },
+  {
+   "id": "s04",
+   "type": "audio",
+   "title": "Listen 2",
+   "repeat": false,
+   "cue": "Ejection click.",
+   "cue_easy": "Ejection click.",
+   "listen_for": "Sharp click shortly after S1, at the start of systole.",
+   "listen_for_easy": "Sharp click shortly after S1, at the start of systole.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs14/clip_02.mp4",
+    "dur": 16.08,
+    "peaks": "16poponja341211111111111111111111111111czvwuuslecfb111111111111118poponja341211111111111111111111111111czywuuunkjd7211111111111118poponja442211111111111111111111111111cvzwuuunjjom221111111111117mpppnke6422111111111111111111111111119rzwuuunhjlm311111111111116ipnpomh8432111111111111111111111111119rzwuuunkhhi311111111111116ipnponia431111111111111111111111111118rzwuuunfnb7311111111111114hpnponja442100000000000000000000000000000013gpnponja442211111111111111111111111113lzxuvunfcaf711111111111112apoponja342211111111111111111111111113czwwuungkjd2211111111111128poponja341211111111111111111111111111czvwuuqkjjo8211111111111118poponja241211111111111111111111111111czvwuutmhkn5211111111111118poponja342211111111111111111111111111czzwuuunkhi6211111111111118ppppnjc642111111111111111111111111111brzxuuungnb7211111111111116ipopolg7432100000000000000000000000000000016hpnpomg8432111111111111111111111111119rzxuvunfcaf511111111111116ipnponi9432111111111111111111111111119rzwuuunkhja211111111111114ipnponja442211111111111111111111111114pzwuuunfjjn521111111111112fpoponja441211111111111111111111111113fzwuuunfhkn5211111111111128poponja342211111111111111111111111112czwwuunikci3211111111111118poponja341111111111111111111111111111czvwuuslnlb6211111111111118poponja24120000000000000000000000000000000",
+    "markers": [],
+    "credit": "simtech",
+    "looped": true
+   }
+  },
+  {
+   "id": "s05",
+   "type": "text",
+   "title": "Do not confuse them",
+   "repeat": false,
+   "body": "Opening snap: after S2, diastole, mitral stenosis. Ejection click: after S1, systole, bicuspid aortic valve or pulmonary stenosis. Mid-systolic click: middle of systole, mitral valve prolapse. Timing tells you the diagnosis.",
+   "body_easy": "Opening snap: after S2, diastole, mitral stenosis. Ejection click: after S1, systole, bicuspid aortic valve or pulmonary stenosis. Mid-systolic click: middle of systole, mitral valve prolapse. Timing tells you the diagnosis.",
+   "sentences": [
+    "Opening snap: after S2, diastole, mitral stenosis.",
+    "Ejection click: after S1, systole, bicuspid aortic valve or pulmonary stenosis.",
+    "Mid-systolic click: middle of systole, mitral valve prolapse.",
+    "Timing tells you the diagnosis."
+   ],
+   "sentences_easy": [
+    "Opening snap: after S2, diastole, mitral stenosis.",
+    "Ejection click: after S1, systole, bicuspid aortic valve or pulmonary stenosis.",
+    "Mid-systolic click: middle of systole, mitral valve prolapse.",
+    "Timing tells you the diagnosis."
+   ]
+  },
+  {
+   "id": "s06",
+   "type": "audio",
+   "title": "Listen 3",
+   "repeat": false,
+   "cue": "Bicuspid aortic valve: ejection click with systolic murmur.",
+   "cue_easy": "Bicuspid aortic valve: ejection click with systolic murmur.",
+   "listen_for": "Early systolic click followed by ejection murmur.",
+   "listen_for_easy": "Early systolic click followed by ejection murmur.",
+   "audio": {
+    "src": "clinix/heart-sounds/audio/hs14/clip_03.mp4",
+    "dur": 14.13,
+    "peaks": "245545444344iffc954233333323322323333333334bb76555865364564345544444bhbea543322222222321123334333345db85658a55565553342132222piie743443433322332122222222233326de97465a65354324444333333qngj7433333342324444344454334345544349ec8684685555455563542658znmefa676665563334355866dgc76655dkhb7379e778bb7a8979ln988rsrgedk975534a8555d9aflsbfcb87447mh798669775566764a9677334nqmhb446643343334245434574354445ceeehia9bh7siad7544535335qpma835667534675233443344422331349b78aa67654564546695434226oigb542332332323334334444433243beb57845864334335534222233gfg733222222333323433322343222269ab6345634633344344486755hhec8443244447b5dd3a85356554342ed8bb66676774314333344345633caeb53424443453353444333434354278797456866346448853313335ldib52222232332332334344433354253ac87764765234533335642324ihij4334545443333453343233434423aced9556b63345437444333334mcjd55323445543434452233323233434244cbfe768755355353333332224mmgh44452246443323233322222223326b967445754434453322333232ghkf74222222223242232233323333322225aa6444664344434445332435dmked65423243454434333343332233356689ab9768bb9878697889787ca9jnd9985689b6647534544832111111111111111111111111a211221111112233332",
+    "markers": [],
+    "credit": "vet",
+    "looped": false
+   }
+  },
+  {
+   "id": "s07",
+   "type": "text",
+   "title": "Remember",
+   "repeat": false,
+   "body": "Remember: snap after S2 = mitral stenosis. Click after S1 = ejection click. Click in mid-systole = prolapse.",
+   "body_easy": "Remember: snap after S2 = mitral stenosis. Click after S1 = ejection click. Click in mid-systole = prolapse.",
+   "sentences": [
+    "Remember: snap after S2 = mitral stenosis.",
+    "Click after S1 = ejection click.",
+    "Click in mid-systole = prolapse."
+   ],
+   "sentences_easy": [
+    "Remember: snap after S2 = mitral stenosis.",
+    "Click after S1 = ejection click.",
+    "Click in mid-systole = prolapse."
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "question": "An opening snap occurs:",
+   "options": [
+    "After S1",
+    "Shortly after S2 in mitral stenosis",
+    "Mid-systole",
+    "Before S1"
+   ],
+   "answer_index": 1,
+   "answer": "Shortly after S2 in mitral stenosis",
+   "explanation": "Stiff mitral valve snaps open in early diastole."
+  },
+  {
+   "question": "An ejection click suggests:",
+   "options": [
+    "Mitral stenosis",
+    "Bicuspid aortic valve",
+    "PDA",
+    "Pericarditis"
+   ],
+   "answer_index": 1,
+   "answer": "Bicuspid aortic valve",
+   "explanation": "Stiff semilunar valve opening in early systole."
+  }
+ ]
+}

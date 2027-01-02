@@ -1,6 +1,7 @@
 {
   "id": "anca_small_vessel_vasculitis_long_case",
   "name": "ANCA Small Vessel Vasculitis Long Case",
+  "hyTerms": ["Necrotising small-vessel inflammation","crescents","GPA","c-ANCA","PR3","EGPA","eosinophils","p-ANCA","MPA","IgA vasculitis","RPGN","rituximab","Purpura","MPO","Pauci-immune biopsy","urine casts","creatinine","Goodpasture","cryoglobulinaemia","dsDNA","cultures","granuloma","asthma","strawberry"],
   "aliases": [
     "Saddle strawberry stridor subglottic GPA",
     "Asthma eosinophil neuropathy EGPA cardiac",
@@ -34,6 +35,30 @@
       "c-ANCA PR3 p-ANCA MPO with eosinophils",
       "Pauci-immune biopsy with urine casts creatinine",
       "Chest sinus scans with IgA screens"
+    ],
+    "management": [
+      "Induction for GPA and MPA: rituximab or cyclophosphamide with a reduced-dose steroid taper (PEXIVAS); avacopan can replace much of the steroid",
+      "Plasma exchange is not routine; consider it for severe kidney failure or lung haemorrhage",
+      "Maintenance with rituximab for 18 months or longer",
+      "EGPA: steroids, with mepolizumab or benralizumab for relapsing or refractory disease",
+      "IgA vasculitis: supportive care; monitor urine and blood pressure for 6 to 12 months",
+      "Prophylaxis for PJP and bone health during treatment"
+    ],
+    "references": [
+      "EULAR 2022 recommendations for ANCA-associated vasculitis",
+      "KDIGO 2024 Clinical Practice Guideline for ANCA-associated vasculitis",
+      "PEXIVAS and ADVOCATE trials"
     ]
-  }
+  },
+  "figures": [
+    {
+      "id": "anca-small-vessel-vasculitis-long-case-fig1",
+      "type": "image",
+      "title": "ANCA Vasculitis: Clinical & Histological Features",
+      "src": "v1/kb/media/anca-small-vessel-vasculitis-long-case-fig1.webp",
+      "alt": "Multi-panel image showing clinical manifestations of ANCA vasculitis: saddle nose, strawberry gingivitis, purpura, and a microscopic view of a kidney biopsy with a glomerular crescent.",
+      "caption": "Key clinical signs (saddle nose, strawberry gingivitis, purpura) and histological crescent in vasculitis. Illustration: StewardMD original.",
+      "ar": 1.8349
+    }
+  ]
 }

@@ -1,0 +1,232 @@
+{
+  "id": "anosmia",
+  "name": "Anosmia (loss of smell)",
+  "hyTerms": [
+    "Nose examination, each side in turn",
+    "Smell test kit",
+    "Neurological and memory examination",
+    "CT of head and sinuses, or MRI",
+    "Medicine and toxin history",
+    "Chronic rhinosinusitis or nasal polyps",
+    "COVID-19",
+    "Alzheimer disease",
+    "Meningioma or other tumour",
+    "Multiple sclerosis",
+    "Kallmann syndrome",
+    "Treat the cause",
+    "Stronger seasonings",
+    "Safety advice"
+  ],
+  "aliases": [
+    "loss of smell",
+    "hyposmia",
+    "smell disorder"
+  ],
+  "class": "non_infective",
+  "system": "Ear, nose and throat",
+  "specialty": "ENT / Neurology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Fried MP. Anosmia. Merck Manual Professional, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Loss of smell, often reported as loss of taste because food loses its flavour",
+      "Common causes are colds and other viral infections, COVID-19, sinus disease, polyps, head injury and ageing",
+      "In an older person with failing memory, think of Alzheimer disease",
+      "Loss after head injury or with neurological signs needs a scan",
+      "People who cannot smell need working smoke alarms and care with gas and old food"
+    ],
+    "pathophysiology": "Smell fails when swelling blocks the nose, when the lining is damaged by virus or toxin, or when the nerve or brain pathway is injured.",
+    "additionalDifferentials": [
+      "Chronic rhinosinusitis or nasal polyps",
+      "COVID-19: Can come before fever and cough",
+      "Alzheimer disease",
+      "Meningioma or other tumour",
+      "Multiple sclerosis: Other symptoms that come and go",
+      "Kallmann syndrome"
+    ],
+    "additionalInvestigations": [
+      "Nose examination, each side in turn: Swelling, polyps, discharge or tumour",
+      "Smell test kit: Confirms and grades the loss; a simple coffee test is unreliable",
+      "Neurological and memory examination: Central cause",
+      "CT of head and sinuses, or MRI: If no clear cause",
+      "Medicine and toxin history: Long decongestant use, enalapril, amphetamines, cadmium"
+    ],
+    "redFlags": [
+      "Head injury",
+      "Sudden onset",
+      "Any neurological symptom or sign",
+      "Confusion or memory loss"
+    ],
+    "prognosis": "Varies. Smell may not return even when sinus disease is treated.",
+    "pitfalls": [
+      "Blaming sinus disease without a scan when other signs exist",
+      "Forgetting safety advice"
+    ],
+    "management": [
+      "Treat the cause: Sinus disease, polyps, allergy or a responsible drug",
+      "Stronger seasonings: Help enjoyment of food if some smell remains",
+      "Safety advice: Smoke alarms, care with gas and stored food",
+      "Scan or specialist review: If the cause is not obvious"
+    ],
+    "references": [
+      "Fried MP. Anosmia. Merck Manual Professional, 2025. https://www.merckmanuals.com/professional/ear-nose-and-throat-disorders/approach-to-the-patient-with-nasal-and-pharyngeal-symptoms/anosmia"
+    ],
+    "crossLinks": [
+      "nasal_polyps",
+      "chronic_rhinosinusitis",
+      "kallmann_syndrome",
+      "long_covid"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Fried MP. Anosmia. Merck Manual Professional, 2025",
+      "kind": "web",
+      "url": "https://www.merckmanuals.com/professional/ear-nose-and-throat-disorders/approach-to-the-patient-with-nasal-and-pharyngeal-symptoms/anosmia"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "anosmia-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Nose examination, each side in turn",
+          "cells": [
+            {
+              "text": "Swelling, polyps, discharge or tumour"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Smell test kit",
+          "cells": [
+            {
+              "text": "Confirms and grades the loss; a simple coffee test is unreliable"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Neurological and memory examination",
+          "cells": [
+            {
+              "text": "Central cause"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CT of head and sinuses, or MRI",
+          "cells": [
+            {
+              "text": "If no clear cause"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Medicine and toxin history",
+          "cells": [
+            {
+              "text": "Long decongestant use, enalapril, amphetamines, cadmium"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "anosmia-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "COVID-19",
+          "cells": [
+            {
+              "text": "Can come before fever and cough"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Multiple sclerosis",
+          "cells": [
+            {
+              "text": "Other symptoms that come and go"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "anosmia-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Treat the cause",
+          "cells": [
+            {
+              "text": "Sinus disease, polyps, allergy or a responsible drug"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Stronger seasonings",
+          "cells": [
+            {
+              "text": "Help enjoyment of food if some smell remains"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Safety advice",
+          "cells": [
+            {
+              "text": "Smoke alarms, care with gas and stored food"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Scan or specialist review",
+          "cells": [
+            {
+              "text": "If the cause is not obvious"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

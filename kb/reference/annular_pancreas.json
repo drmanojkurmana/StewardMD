@@ -1,6 +1,7 @@
 {
   "id": "annular_pancreas",
   "name": "Annular pancreas",
+  "hyTerms": ["ventral pancreatic bud","encircle the descending","double-bubble sign","Down syndrome","malrotation","duodenal atresia","annular duct","MRCP","duodenoduodenostomy","gastrojejunostomy","pancreatic fistula","Bilious vomiting","acute pancreatitis","duodenal obstruction","peptic ulceration","pancreatic head mass","Serum amylase and lipase","Upper gastrointestinal contrast study","nasogastric decompression","fluid and electrolyte resuscitation","complete or incomplete","Superior mesenteric artery (Wilkie) syndrome","Duodenal atresia or web","Malrotation with midgut volvulus","bimodal presentation"],
   "aliases": [
     "annular pancreatic ring",
     "pancreatic ring anomaly"
@@ -105,6 +106,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of annular pancreas."
+    },
+    {
+      "id": "annular_pancreas-annular-pancreas-total-management-naspghan-acg-pediatric-hpb-surgery",
+      "title": "Annular Pancreas Total Management (NASPGHAN / ACG / Pediatric & HPB Surgery)",
+      "page": "/kb/pathways/annular-pancreas-total-management-naspghan-acg-pediatric-hpb-surgery.html"
     }
   ],
   "tables": [
@@ -470,10 +476,10 @@
     {
       "id": "annular-pancreas-fig1",
       "type": "image",
-      "title": "Annular Pancreas: Anatomy & Imaging",
+      "title": "Infant Abdominal X-ray",
       "src": "v1/kb/media/annular-pancreas-fig1.webp",
-      "alt": "Diagram of annular pancreas encircling the second part of the duodenum, causing obstruction. Inset shows a plain radiograph with the double-bubble sign.",
-      "caption": "Annular pancreas encircling duodenum, causing obstruction with double-bubble sign. Image: Hellerhoff, CC BY-SA 4.0, Wikimedia Commons.",
+      "alt": "Supine abdominal X-ray of an infant showing dilated stomach and duodenum, consistent with duodenal obstruction. Nasogastric tube is visible.",
+      "caption": "Abdominal radiograph showing double bubble sign in an infant. Image: Hellerhoff, CC BY-SA 4.0, Wikimedia Commons.",
       "ar": 0.597
     }
   ]

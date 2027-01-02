@@ -56,3 +56,8 @@ CEREBRAS_MODEL=gemma-4-31b          # MUST be one of your account's models (see 
 # ---- KV for rate limiting (binding, not a var) ----
 # Reuses the existing MAIK_KV namespace (see wrangler.toml). For `pages dev`, bind a
 # preview namespace: `npx wrangler pages dev . --kv MAIK_KV`. Metering fails OPEN if absent.
+
+# ---- ResearchMD OpenAlex (server-side secret ONLY; never expose in client/app) ----
+# Register a free OpenAlex API key ($1/day budget vs $0.10/day shared-IP keyless).
+# Set via `wrangler pages secret put OPENALEX_API_KEY` in production or `.dev.vars` locally.
+# OPENALEX_API_KEY=

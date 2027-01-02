@@ -3,7 +3,7 @@
  "module": "mendo-pituitary",
  "subject": "mrcp-endocrinology",
  "title": "Pituitary disorders: neurohypophysis and water balance",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "The neurohypophysis releases **arginine vasopressin** (AVP, also called ADH) and oxytocin. AVP conserves water by acting on V2 receptors in collecting-duct principal cells, which insert aquaporin-2 channels. Maximum antidiuresis occurs at plasma AVP of roughly 1 to 3 pg/mL, giving urine osmolality up to about 1200 mosmol/L. Antidiuresis is the first-line defence, and thirst only engages once that capacity is exceeded.",
@@ -119,9 +119,61 @@
    }
   },
   {
+   "tx": "The diagram shows **placental vasopressinase** released from trophoblast cells breaking down maternal **arginine vasopressin** in blood, which lowers water conservation and produces **polydipsia** with **polyuria**. It also shows desmopressin resisting this enzyme and acting on V2 receptors in the collecting duct to restore water reabsorption, which is why it is the replacement of choice in gestation.",
+   "say": "This picture explains gestational vasopressin deficiency. The placenta releases vasopressinase, which breaks down maternal vasopressin in blood. With less vasopressin acting on the kidney, less water is conserved, so thirst and large urine volumes follow. The lower panel shows desmopressin, a synthetic analogue that resists this enzyme, binding V2 receptors in the collecting duct and restoring water reabsorption. That is why desmopressin is used as replacement in pregnancy, and why the condition usually settles after delivery.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/mendo-pituitary-gen1.webp",
+    "alt": "Diagram shows placental trophoblasts releasing vasopressinase into blood where arginine vasopressin is broken down, with icons for thirst and large urine volume and desmopressin restoring collecting duct water reabsorption.",
+    "caption": "Diagram of placental vasopressinase clearing vasopressin to cause thirst and polyuria with desmopressin restoring water reabsorption, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Mimics must be excluded before diagnosing SIAD. **Pseudohyponatraemia** from high lipids or protein and **translocational hyponatraemia** from glucose or mannitol are not truly hypotonic. Hypovolaemic or hypervolaemic causes, adrenal insufficiency and hypothyroidism also lower sodium. Adipsic hypernatraemia, from anterior hypothalamic osmoreceptor damage, is the opposite problem, where thirst is lost and obligatory losses go unreplaced.",
    "say": "Mimics must be excluded before diagnosing syndrome of inappropriate antidiuretic hormone secretion. Pseudohyponatraemia from high lipids or protein, and translocational hyponatraemia from glucose or mannitol, are not truly hypotonic. Hypovolaemic or hypervolaemic causes, adrenal insufficiency and hypothyroidism also lower sodium. Adipsic hypernatraemia, from damage to the anterior hypothalamic osmoreceptors, is the opposite problem, where thirst is lost and losses go unreplaced.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Arginine vasopressin conserves water through V2 receptors and aquaporin channels, and antidiuresis is engaged before thirst. A low sodium suggests primary polydipsia, a high sodium suggests deficiency or resistance, and a copeptin rise after hypertonic saline separates central deficiency from primary polydipsia. Placental vasopressinase in pregnancy is treated with desmopressin, glucocorticoids must be checked first in pituitary disease, and SIAD mimics such as high lipids, glucose, adrenal insufficiency, and hypothyroidism must be excluded.",
+   "say": "Arginine vasopressin conserves water through V2 receptors and aquaporin channels, and antidiuresis is engaged before thirst. A low sodium suggests primary polydipsia, a high sodium suggests deficiency or resistance, and a copeptin rise after hypertonic saline separates central deficiency from primary polydipsia. Placental vasopressinase in pregnancy is treated with desmopressin, glucocorticoids must be checked first in pituitary disease, and SIAD mimics such as high lipids, glucose, adrenal insufficiency, and hypothyroidism must be excluded.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Water hormone",
+      "AVP acts on V2 receptors"
+     ],
+     [
+      "First defence",
+      "Antidiuresis before thirst engages"
+     ],
+     [
+      "Low sodium",
+      "Suggests primary polydipsia"
+     ],
+     [
+      "High sodium",
+      "Suggests deficiency or resistance"
+     ],
+     [
+      "Copeptin use",
+      "Stable surrogate for AVP release"
+     ],
+     [
+      "In pregnancy",
+      "Desmopressin resists placental vasopressinase"
+     ],
+     [
+      "SIAD mimics",
+      "Lipids, glucose, adrenal, and thyroid"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [],

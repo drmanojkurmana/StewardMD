@@ -1,6 +1,7 @@
 {
   "id": "neutropenic_enterocolitis",
   "name": "neutropenic enterocolitis",
+  "hyTerms": ["typhlitis","right iliac fossa pain","watery or bloody diarrhoea","bowel-wall thickening","pneumatosis intestinalis","pericolic fat stranding","high risk of perforation","broad-spectrum antibiotics","Granulocyte colony-stimulating factor","bowel rest","nasogastric decompression","neutrophil count recovery","free perforation","uncontrolled gastrointestinal haemorrhage","Clostridioides difficile colitis","acute appendicitis","Gram-negative bacilli","Candida","bacteraemia and sepsis","antipseudomonal beta-lactam/beta-lactamase-inhibitor","carbapenem","antifungal cover","amphotericin","right hemicolectomy with ileostomy","greater than four millimetres","acute leukaemia","post-transplant setting","Ogilvie's syndrome","Gastrointestinal graft-versus-host disease","5-fluorouracil"],
   "aliases": [
     "typhlitis",
     "neutropenic colitis",
@@ -24,7 +25,7 @@
       "Surgery is reserved for defined indications: free perforation, uncontrolled gastrointestinal haemorrhage, persistent obstruction, or clinical deterioration despite maximal medical therapy.",
       "Distinguish from Clostridioides difficile colitis and acute appendicitis, and continue treatment until both symptoms resolve and neutropenia recovers, as relapse can occur with subsequent chemotherapy cycles."
     ],
-    "pathophysiology": "Chemotherapy-induced mucosal injury combines with profound neutropenia to breach the bowel's defences, most severely in the caecum, whose distensibility and relatively poor blood supply predispose it to injury. Loss of mucosal integrity allows intramural invasion by gut flora—Gram-negative bacilli, anaerobes and fungi such as Candida—producing oedema, transmural inflammation, haemorrhage and necrosis. The absence of an effective neutrophil response permits unchecked bacterial proliferation and translocation, driving bacteraemia and sepsis; progressive wall necrosis may culminate in pneumatosis and perforation.",
+    "pathophysiology": "Chemotherapy-induced mucosal injury combines with profound neutropenia to breach the bowel's defences, most severely in the caecum, whose distensibility and relatively poor blood supply predispose it to injury. Loss of mucosal integrity allows intramural invasion by gut flora, Gram-negative bacilli, anaerobes and fungi such as Candida, producing oedema, transmural inflammation, haemorrhage and necrosis. The absence of an effective neutrophil response permits unchecked bacterial proliferation and translocation, driving bacteraemia and sepsis; progressive wall necrosis may culminate in pneumatosis and perforation.",
     "additionalDifferentials": [
       "Acute appendicitis",
       "Clostridioides difficile / pseudomembranous colitis",
@@ -119,6 +120,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of neutropenic enterocolitis."
+    },
+    {
+      "id": "neutropenic_enterocolitis-neutropenic-enterocolitis-typhlitis-total-management-idsa-esmo-nccn",
+      "title": "Neutropenic Enterocolitis (Typhlitis) Total Management (IDSA / ESMO / NCCN)",
+      "page": "/kb/pathways/neutropenic-enterocolitis-typhlitis-total-management-idsa-esmo-nccn.html"
     }
   ],
   "tables": [

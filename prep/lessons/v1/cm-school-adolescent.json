@@ -3,7 +3,7 @@
  "module": "cm-school-adolescent",
  "subject": "community-medicine",
  "title": "School health and adolescent health: high-yield essentials for NEET-PG",
- "minutes": 5,
+ "minutes": 6,
  "steps": [
   {
    "tx": "School health services aim to keep children healthy so they can learn. The **school teacher** is the most important functionary in school health services, while the medical officer supervises. Medical examination of children is done at the time of entry and thereafter at intervals, and the older school health committee advised every 4 years, whereas NRHM recommends every 6 months. Know both figures for exams.",
@@ -50,6 +50,17 @@
    }
   },
   {
+   "tx": "The classroom labels pupil capacity, airy window area and the overlap of the recommended desk. A **healthful school environment** holds at most **40 students**, keeps combined door and **window area** above 25 percent of floor area, and uses **minus type** desks where the seat edge sits inside the desk edge for good posture.",
+   "say": "This classroom meets school health norms for pupil capacity, window area and desk design. At most forty pupils share the room, combined door and window area exceeds a quarter of the floor, and minus type desks keep the seat tucked under the desk edge for healthy posture.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/cm-school-adolescent-gen1.webp",
+    "alt": "An illustrated classroom of pupils at desks carries labels for pupil capacity, window area and minus desk overlap.",
+    "caption": "Classroom layout meets school health norms Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Adolescence is the period from 10 to 19 years, youth is 15 to 24 years, and young people span 10 to 24 years. Under the **Kishori Shakti Yojana**, adolescent girls aged 11 to 18 years receive support for nutrition, health, literacy and vocational skills. The **Rajiv Gandhi Scheme for Empowerment of Adolescent Girls** (SABLA) covers direct cash transfer to girls.",
    "say": "Adolescence is the period from 10 to 19 years, youth is 15 to 24 years, and young people span 10 to 24 years. Under the Kishori Shakti Yojana, adolescent girls aged 11 to 18 years receive support for nutrition, health, literacy and vocational skills. The Rajiv Gandhi Scheme for Empowerment of Adolescent Girls covers direct cash transfer to girls.",
    "vis": null
@@ -63,6 +74,51 @@
     "alt": "Diagram showing two adolescent health programs: Weekly Iron and Folic Acid Supplementation (WIFS) by MoHFW, and Nutritional Programme for Adolescent Girls (NPAG) by MoWCD.",
     "caption": "Key programs for adolescent health: WIFS by MoHFW, NPAG by MoWCD",
     "ar": 1.8349
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: The school teacher is the most important functionary in school health services. Medical examination was advised every 4 years by the older committee, but every 6 months under NRHM. A classroom holds at most 40 pupils with 10 square feet each, while one urinal serves 60 students and one latrine serves 100. Minus desks and adolescence spanning 10 to 19 years recur constantly.",
+   "say": "High-yield for the exam: The school teacher is the most important functionary in school health services. Medical examination was advised every 4 years by the older committee, but every 6 months under NRHM. A classroom holds at most 40 pupils with 10 square feet each, while one urinal serves 60 students and one latrine serves 100. Minus desks and adolescence spanning 10 to 19 years recur constantly.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Key school health functionary",
+      "Teacher most important, medical officer supervises"
+     ],
+     [
+      "Older committee examination interval",
+      "Every 4 years after school entry"
+     ],
+     [
+      "NRHM examination interval",
+      "Every 6 months for schoolchildren"
+     ],
+     [
+      "Classroom capacity and area",
+      "Maximum 40 pupils, 10 square feet each"
+     ],
+     [
+      "Sanitation norms",
+      "One urinal per 60, latrine per 100"
+     ],
+     [
+      "Door window area",
+      "Above 25 percent of floor area"
+     ],
+     [
+      "Recommended desk type",
+      "Minus type, chair edge inside desk"
+     ],
+     [
+      "Adolescence age range",
+      "10 to 19 years by definition"
+     ]
+    ]
    }
   }
  ],

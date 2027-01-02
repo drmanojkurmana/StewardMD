@@ -1,6 +1,7 @@
 {
   "id": "post_transfusion_purpura",
   "name": "Post-transfusion purpura",
+  "hyTerms": ["human platelet antigen 1a","alloimmunised","platelet alloantibody","antigen-positive platelets","antigen-negative platelets","profound thrombocytopenia","multiparous women","five to twelve days","purpura","mucosal bleeding","intravenous immunoglobulin","plasma exchange","antigen-negative components","self-limiting over one to several weeks","intracranial haemorrhage","anti-HPA-1a","HPA-1a-negative recipient","HPA-1a negative","Full blood count","blood film","Coagulation screen","disseminated intravascular coagulation","heparin-induced thrombocytopenia","Immune thrombocytopenia","Thrombotic thrombocytopenic purpura","Corticosteroids","washed cellular components","haemovigilance channels"],
   "aliases": [
     "PTP",
     "post-transfusion thrombocytopenic purpura",
@@ -105,6 +106,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of post-transfusion purpura."
+    },
+    {
+      "id": "post_transfusion_purpura-post-transfusion-purpura-ptp-total-management-ash-bsh-aabb",
+      "title": "Post-Transfusion Purpura (PTP) Total Management (ASH / BSH / AABB)",
+      "page": "/kb/pathways/post-transfusion-purpura-ptp-total-management-ash-bsh-aabb.html"
     }
   ],
   "tables": [
@@ -492,6 +498,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "post-transfusion-purpura-fig1",
+      "type": "image",
+      "title": "Post Transfusion Purpura Course",
+      "src": "v1/kb/media/post-transfusion-purpura-fig1.webp",
+      "alt": "Blood smear with scarce platelets plus platelet count crash graph after transfusion",
+      "caption": "Thrombocytopenic smear with platelet crash curve after transfusion. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

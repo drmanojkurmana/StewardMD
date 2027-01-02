@@ -3,7 +3,7 @@
 Branch `feat/prep-native`. Nothing below has been run. Module note: [[modules/PrepNucleus]] ("Phase 4 native").
 
 ## 1. Server (sync)
-1. Apply the D1 migration (needs owner approval, creates one table in the existing Arena DB):
+1. DONE (table present on production `prep-arena-db`, checked 2026-12-05): apply the D1 migration (needs owner approval, creates one table in the existing Arena DB):
    `npx wrangler d1 execute prep-arena-db --remote --file prep-arena-worker/migrations/0001_prep_sync.sql`
    Check: `npx wrangler d1 execute prep-arena-db --remote --command "SELECT name FROM sqlite_master WHERE name='prep_sync'"`
 2. Pages: merge to `main` (auto-deploys `functions/api/prep/sync/[[path]].js`). No new secrets. Binding `PREP_ARENA_DB` is

@@ -1,6 +1,7 @@
 {
   "id": "juvenile_ankylosing_spondylitis",
   "name": "Juvenile ankylosing spondylitis",
+  "hyTerms": ["axial spondyloarthritis","HLA-B27","interleukin-23/interleukin-17 pathway","entheses","sacroiliac joints","syndesmophytes","enthesitis-related arthritis","Inflammatory back pain","buttock pain from sacroiliitis","Hip involvement","Acute symptomatic anterior uveitis","painful red eye","MRI of the sacroiliac joints","active sacroiliitis","non-steroidal anti-inflammatory drugs","TNF inhibitors","IL-17 inhibitors","sulfasalazine","intra-articular corticosteroid injection","erythrocyte sedimentation rate","C-reactive protein","Chronic non-bacterial osteomyelitis","Infective sacroiliitis","Inflammatory bowel disease-associated arthritis","enthesitis of the lower limbs"],
   "aliases": [
     "juvenile-onset ankylosing spondylitis",
     "JAS",
@@ -61,12 +62,13 @@
     "references": [
       "Textbook of Pediatric Rheumatology",
       "Consensus guidance on juvenile spondyloarthritis",
-      "ASAS criteria for axial spondyloarthritis (adapted to juvenile disease)"
+      "ASAS criteria for axial spondyloarthritis (adapted to juvenile disease)",
+      "US FDA approval of secukinumab for enthesitis-related arthritis (age 4 and over) and juvenile psoriatic arthritis, 22 December 2021"
     ],
     "crossLinks": [],
     "management": [
       "Use non-steroidal anti-inflammatory drugs as first-line therapy for inflammatory back pain and enthesitis",
-      "Escalate to TNF inhibitors for active axial disease inadequately controlled by NSAIDs, with IL-17 inhibitors as an alternative biologic",
+      "Escalate to TNF inhibitors for active axial disease inadequately controlled by NSAIDs, with IL-17 inhibitors as an alternative biologic (secukinumab is FDA approved for enthesitis-related arthritis from age 4, December 2021)",
       "Add sulfasalazine for predominant peripheral arthritis",
       "Provide structured physiotherapy and regular exercise to preserve spinal mobility, posture and hip function",
       "Use intra-articular corticosteroid injection for troublesome peripheral joint or entheseal inflammation",
@@ -160,11 +162,6 @@
       "id": "c1",
       "label": "Textbook of Pediatric Rheumatology / ILAR & PRINTO criteria",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 315-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -1032,6 +1029,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "juvenile-ankylosing-spondylitis-fig1",
+      "type": "image",
+      "title": "Juvenile Ankylosing Spondylitis Manifestations",
+      "src": "v1/kb/media/juvenile-ankylosing-spondylitis-fig1.webp",
+      "alt": "Diagrams depicting sacroiliitis of the pelvis, synovitis of the knee, and enthesitis at the insertion of the Achilles tendon.",
+      "caption": "Anatomical diagrams showing sacroiliitis, knee synovitis, and Achilles enthesitis. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

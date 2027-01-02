@@ -1,0 +1,239 @@
+{
+  "id": "staphylococcal_scalded_skin_syndrome",
+  "name": "Staphylococcal scalded skin syndrome",
+  "hyTerms": [
+    "Clinical diagnosis",
+    "Swabs from nose, throat, eyes and wounds",
+    "Blood culture",
+    "Skin biopsy, if in doubt",
+    "Stevens-Johnson syndrome and toxic epidermal necrolysis",
+    "Bullous impetigo",
+    "Admission and intravenous anti-staphylococcal beta-lactam",
+    "Vancomycin",
+    "Oral step-down",
+    "Fluids",
+    "Skin care",
+    "Pain relief"
+  ],
+  "aliases": [
+    "SSSS",
+    "Ritter disease",
+    "4S syndrome",
+    "staphylococcal scalded skin"
+  ],
+  "class": "infective",
+  "system": "Dermatology / Infectious disease",
+  "specialty": "Dermatology / Paediatrics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Staphylococcal Scalded Skin Syndrome and Bullous Impetigo. Medicina, 2021",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Widespread tender redness and superficial peeling caused by circulating exfoliative toxins of Staphylococcus aureus",
+      "Mainly children under 6, most often aged 2 to 3 years",
+      "Mucous membranes are spared, which helps separate it from toxic epidermal necrolysis",
+      "Nikolsky sign is positive and the blisters are fragile",
+      "The organism sits at a distant site such as the nose, conjunctiva, umbilicus or a wound, so swab those and not the blisters",
+      "Adults are rarely affected; most are immunocompromised or have severe kidney disease, and mortality exceeds 60 percent"
+    ],
+    "pathophysiology": "About 5 percent of S. aureus strains make exfoliative toxin A or B. These proteases travel in the blood and cut desmoglein 1, the protein that holds the upper epidermis together. Desmoglein 3 is not cut, so deeper skin and mucosa stay intact and healing is usually without scars.",
+    "additionalDifferentials": [
+      "Stevens-Johnson syndrome and toxic epidermal necrolysis: Medicine trigger, mucosal involvement in over 90 percent and a deeper split with necrotic keratinocytes",
+      "Bullous impetigo: Same toxin acting locally, so bacteria are present in the lesion"
+    ],
+    "additionalInvestigations": [
+      "Clinical diagnosis: Tender erythema then flaccid blisters, worst on the face and flexures",
+      "Swabs from nose, throat, eyes and wounds: Most likely to grow S. aureus",
+      "Blood culture: Usually negative in children, often positive in adults",
+      "Skin biopsy, if in doubt: Split high in the epidermis beneath the stratum corneum"
+    ],
+    "redFlags": [
+      "Signs of sepsis or dehydration",
+      "Large areas of denuded skin",
+      "Any affected adult",
+      "Poor response to first antibiotics, raising the possibility of MRSA"
+    ],
+    "prognosis": "Children usually heal without scarring within 2 weeks and mortality is low, below 5 percent. Recurrence is extremely rare.",
+    "pitfalls": [
+      "Mistaking it for a drug reaction or a burn",
+      "Culturing intact blisters and accepting a negative result",
+      "Relying on clindamycin: resistance was found in 63 to 75 percent of isolates in cited series",
+      "Using NSAIDs, which add kidney risk"
+    ],
+    "management": [
+      "Admission and intravenous anti-staphylococcal beta-lactam: Nafcillin, oxacillin or cefazolin; follow local choice of anti-staphylococcal penicillin",
+      "Vancomycin: Where MRSA is common or there is no response",
+      "Oral step-down: Total antibiotic course about 10 days",
+      "Fluids: Replace skin losses and prevent dehydration",
+      "Skin care: Non-adherent saline-soaked dressings and emollient; minimal handling",
+      "Pain relief: Paracetamol or an opioid; avoid NSAIDs"
+    ],
+    "references": [
+      "Staphylococcal Scalded Skin Syndrome and Bullous Impetigo. Medicina, 2021. https://pmc.ncbi.nlm.nih.gov/articles/PMC8623226/"
+    ],
+    "crossLinks": [
+      "sjs_ten",
+      "staphylococcus_aureus_mrsa",
+      "impetigo"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Staphylococcal Scalded Skin Syndrome and Bullous Impetigo. Medicina, 2021",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8623226/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "staphylococcal_scalded_skin_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Clinical diagnosis",
+          "cells": [
+            {
+              "text": "Tender erythema then flaccid blisters, worst on the face and flexures"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Swabs from nose, throat, eyes and wounds",
+          "cells": [
+            {
+              "text": "Most likely to grow S. aureus"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood culture",
+          "cells": [
+            {
+              "text": "Usually negative in children, often positive in adults"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Skin biopsy, if in doubt",
+          "cells": [
+            {
+              "text": "Split high in the epidermis beneath the stratum corneum"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "staphylococcal_scalded_skin_syndrome-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Stevens-Johnson syndrome and toxic epidermal necrolysis",
+          "cells": [
+            {
+              "text": "Medicine trigger, mucosal involvement in over 90 percent and a deeper split with necrotic keratinocytes"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Bullous impetigo",
+          "cells": [
+            {
+              "text": "Same toxin acting locally, so bacteria are present in the lesion"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "staphylococcal_scalded_skin_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Admission and intravenous anti-staphylococcal beta-lactam",
+          "cells": [
+            {
+              "text": "Nafcillin, oxacillin or cefazolin; follow local choice of anti-staphylococcal penicillin"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Vancomycin",
+          "cells": [
+            {
+              "text": "Where MRSA is common or there is no response"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Oral step-down",
+          "cells": [
+            {
+              "text": "Total antibiotic course about 10 days"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Fluids",
+          "cells": [
+            {
+              "text": "Replace skin losses and prevent dehydration"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Skin care",
+          "cells": [
+            {
+              "text": "Non-adherent saline-soaked dressings and emollient; minimal handling"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Pain relief",
+          "cells": [
+            {
+              "text": "Paracetamol or an opioid; avoid NSAIDs"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

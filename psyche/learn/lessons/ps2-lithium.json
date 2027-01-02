@@ -1,0 +1,135 @@
+{
+ "id": "ps2-lithium",
+ "unit": "ps2",
+ "level": "resident",
+ "minutes": 5,
+ "review": { "status": "reviewed", "reviewer": "Dr Manoj Kumar Kurmana, MD Internal Medicine, 2026-12-26" },
+ "title": {
+  "en": "Keeping lithium safe",
+  "hi": "Lithium को सुरक्षित रखना"
+ },
+ "idea": {
+  "en": "The kidney treats lithium like salt. Whatever makes the body hold salt makes it hold lithium.",
+  "hi": "किडनी lithium को नमक जैसा मानती है। शरीर नमक रोके तो lithium भी रुकता है।"
+ },
+ "see": {
+  "diagram": "diagrams/ps2-lithium.svg",
+  "w": 340,
+  "h": 300,
+  "alt": {
+   "en": "Lithium level in the centre with three things that raise it and one that lowers it",
+   "hi": "बीच में lithium level, तीन चीज़ें बढ़ाती हैं, एक घटाती है"
+  },
+  "caption": {
+   "en": "What pushes the level up or down",
+   "hi": "Level को क्या ऊपर या नीचे करता है"
+  },
+  "credit": "Original, MAIKNOWLEDGE LLP",
+  "hotspots": [
+   {
+    "x": 0.747,
+    "y": 0.14,
+    "label": {
+     "en": "Drugs",
+     "hi": "दवाएँ"
+    },
+    "note": {
+     "en": "Ask about pain tablets from the shop.",
+     "hi": "दुकान से ली दर्द की गोली के बारे में पूछें।"
+    }
+   },
+   {
+    "x": 0.253,
+    "y": 0.14,
+    "label": {
+     "en": "Water lost",
+     "hi": "पानी की कमी"
+    },
+    "note": {
+     "en": "Tell them to stop and call if vomiting, loose stools or fever start.",
+     "hi": "उल्टी, दस्त या बुख़ार हो तो रोककर फ़ोन करने को कहें।"
+    }
+   }
+  ]
+ },
+ "why": {
+  "steps": [
+   {
+    "en": "Take the level 12 hours after the last dose. Earlier reads falsely high.",
+    "hi": "Level आख़िरी खुराक के 12 घंटे बाद लें। पहले लेने पर झूठा ज़्यादा आता है।"
+   },
+   {
+    "en": "Read the patient before the number. Long-term patients can be toxic at a modest level.",
+    "hi": "नंबर से पहले मरीज़ को देखें। लंबे समय से लेने वाले कम level पर भी toxic हो सकते हैं।"
+   },
+   {
+    "en": "Coarse tremor, unsteady walking, slurred speech and confusion mean toxicity.",
+    "hi": "मोटा कंपन, लड़खड़ाना, अस्पष्ट बोली और भ्रम यानी toxicity।"
+   },
+   {
+    "en": "Check kidneys, thyroid and calcium through the years.",
+    "hi": "सालों तक किडनी, thyroid और calcium देखते रहें।"
+   }
+  ],
+  "analogy": {
+   "en": "A tank with one small drain. Slow the drain and the level climbs.",
+   "hi": "एक टंकी जिसकी निकासी छोटी है। निकासी धीमी हो तो स्तर बढ़ता है।"
+  }
+ },
+ "spot": [
+  {
+   "en": "A fine tremor is common. A coarse one is a warning.",
+   "hi": "महीन कंपन आम है। मोटा कंपन चेतावनी है।"
+  },
+  {
+   "en": "A sudden stop can bring mania back.",
+   "hi": "अचानक बंद करने से mania लौट सकता है।"
+  }
+ ],
+ "todo": [
+  {
+   "en": "Look at one lithium patient's list for a thiazide, an ACE inhibitor or an NSAID.",
+   "hi": "एक lithium मरीज़ की सूची में thiazide, ACE inhibitor या NSAID देखें।"
+  }
+ ],
+ "remember": {
+  "en": "12 hours after a dose, and again after any change.",
+  "hi": "खुराक के 12 घंटे बाद, और हर बदलाव के बाद फिर।"
+ },
+ "check": [
+  {
+   "q": {
+    "en": "Stable on lithium for years, now three days of loose stools and a coarse tremor. First step?",
+    "hi": "सालों से lithium पर ठीक, अब तीन दिन से दस्त और मोटा कंपन। पहला क़दम?"
+   },
+   "o": [
+    {
+     "en": "Add propranolol",
+     "hi": "Propranolol जोड़ें"
+    },
+    {
+     "en": "Stop lithium, urgent level and kidney tests",
+     "hi": "Lithium रोकें, तुरंत level और किडनी जाँच"
+    },
+    {
+     "en": "Raise the dose",
+     "hi": "खुराक बढ़ाएँ"
+    }
+   ],
+   "a": 1,
+   "why": {
+    "en": "Water loss has raised the level. Treat this as toxicity until the level is back.",
+    "hi": "पानी की कमी से level बढ़ा है। Level आने तक इसे toxicity मानें।"
+   }
+  }
+ ],
+ "test": {
+  "mcqTopic": "psy-antidepressants-mood-stabilisers"
+ },
+ "glossary": [],
+ "sources": [
+  "Lithium carbonate tablets: US product label, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d20ed2aa-aa56-4709-9e7a-9243c71465c9",
+  "Indian Psychiatric Society: clinical practice guidelines for bipolar disorder, 2025 update (Indian J Psychiatry 2026), https://doi.org/10.4103/indianjpsychiatry_1186_25",
+  "EXTRIP workgroup (2015): dialysis for lithium poisoning, https://doi.org/10.2215/CJN.10021014"
+ ]
+}

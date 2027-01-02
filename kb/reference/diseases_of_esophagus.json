@@ -1,6 +1,7 @@
 {
   "id": "diseases_of_esophagus",
   "name": "Diseases of the Esophagus",
+  "hyTerms": ["UES, LES","lumen <13 mm","solid-food dysphagia","loss of myenteric plexus ganglion cells","latent HSV-1 infection","impaired deglutitive LES relaxation","absent peristalsis","axial hiatal hernia","Eosinophilic esophagitis","globus sensation","motility disorder","Schatzki ring","barium swallow","esophageal manometry","beak-like","pseudoachalasia","Barrett metaplasia","adenocarcinoma","Erosive esophagitis","recurrent laryngeal nerve compromise","tracheoesophageal fistula","high-grade dysplasia","perforation","type III spastic achalasia","Upper endoscopy","High-resolution manometry","Ambulatory 24-96 h esophageal pH monitoring","Endoscopic ultrasound","Distal esophageal spasm","Hypercontractile/jackhammer esophagus","Scleroderma esophagus","Plummer-Vinson/Paterson-Kelly syndrome","Proton pump inhibitor","pneumatic dilation","laparoscopic Heller myotomy","peroral endoscopic myotomy","botulinum toxin injection","fundoplication","topical corticosteroids"],
   "system": "Gastroenterology",
   "class": "non_infective",
   "chapter": 334,
@@ -102,7 +103,8 @@
     "references": [
       "Harrison 22e p.2503-2513",
       "Harrison 22e ch.47 (Dysphagia) p.293-296",
-      "Shaheen NJ et al. ACG guideline: diagnosis and management of Barrett's esophagus. Am J Gastroenterol 117:1177, 2022 (Harrison 22e p.2503 Further Reading)"
+      "Shaheen NJ et al. ACG guideline: diagnosis and management of Barrett's esophagus. Am J Gastroenterol 117:1177, 2022 (Harrison 22e p.2503 Further Reading)",
+      "Dellon ES et al. Dupilumab in adults and adolescents with eosinophilic esophagitis. N Engl J Med 2022;387:2317-2330"
     ],
     "crossLinks": [
       "gerd_chest",
@@ -112,7 +114,7 @@
       "Proton pump inhibitor acid suppression with weight loss and lifestyle measures for gastro-oesophageal reflux disease",
       "Endoscopic dilation of strictures, webs and Schatzki rings for mechanical solid-food dysphagia",
       "Achalasia treatment by pneumatic dilation, laparoscopic Heller myotomy or peroral endoscopic myotomy, with botulinum toxin injection for those unfit for definitive intervention",
-      "Antireflux surgery such as fundoplication for refractory reflux, and topical corticosteroids with dietary elimination for eosinophilic oesophagitis",
+      "Antireflux surgery such as fundoplication for refractory reflux, and topical corticosteroids with dietary elimination for eosinophilic oesophagitis, with dupilumab for disease not controlled by these",
       "Treat infectious and pill-induced oesophagitis with the appropriate antimicrobials and medication review",
       "Endoscopic surveillance of Barrett's oesophagus with endoscopic eradication of dysplasia, and oncological referral with staging for oesophageal cancer",
       "Nutritional support and multidisciplinary care coordinated with speech and language therapy for oropharyngeal dysphagia"
@@ -777,6 +779,26 @@
           "label": "No"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "diseases-of-esophagus-fig1",
+      "type": "image",
+      "title": "Achalasia barium swallow",
+      "src": "v1/kb/media/diseases-of-esophagus-fig1.webp",
+      "alt": "Barium swallow X-ray image showing a significantly dilated esophagus filled with contrast, tapering to a narrow, 'beak-like' constriction at the gastroesophageal junction.",
+      "caption": "Barium swallow showing dilated esophagus with beak-like narrowing at LES. Image: Nevit Dilmen ( talk ), CC BY-SA 3.0, Wikimedia Commons.",
+      "ar": 0.6794
+    },
+    {
+      "id": "diseases-of-esophagus-fig2",
+      "type": "image",
+      "title": "Barrett Oesophagus Cancer Sequence",
+      "src": "v1/kb/media/diseases-of-esophagus-fig2.webp",
+      "alt": "Five esophageal stages from normal to invasive cancer with endoscopy views and histology insets.",
+      "caption": "GERD to Barrett to adenocarcinoma stages with histology. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

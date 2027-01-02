@@ -1,6 +1,7 @@
 {
   "id": "nicotine_addiction",
   "name": "Nicotine Addiction",
+  "hyTerms": ["nicotinic acetylcholine receptors","Unprotonated (freebase) nicotine","nicotine salt","daily use","use shortly after waking","use within 30 minutes of waking","cumulative frequency","4-6 weeks","cytochrome P450","warfarin","peripheral vascular disease","aortic aneurysms","coronary artery disease","abruptio placentae","placenta previa","sudden infant death syndrome","Dual use of e-cigarettes","nicotine replacement therapy","varenicline","bupropion","long-acting nicotine patch","behavioural support","relapse-prevention strategies","alcohol use disorder","Caffeine use/dependence"],
   "system": "Neurologic / Substance Use",
   "class": "non_infective",
   "chapter": 465,
@@ -72,12 +73,13 @@
       "Harrison 22e p.3682",
       "Harrison 22e p.3683",
       "Harrison 22e p.3684",
-      "Harrison 22e p.3685"
+      "Harrison 22e p.3685",
+      "NICE guideline NG209: Tobacco: preventing uptake, promoting quitting and treating dependence (updated 2025, cytisinicline added)"
     ],
     "crossLinks": [],
     "management": [
       "Offer behavioural support and structured cessation counselling as the foundation of every quit attempt",
-      "Provide first-line pharmacotherapy with nicotine replacement therapy, varenicline or bupropion to blunt withdrawal and craving",
+      "Provide first-line pharmacotherapy with nicotine replacement therapy, varenicline, cytisinicline (added to NICE guidance in 2025) or bupropion to blunt withdrawal and craving",
       "Combine a long-acting nicotine patch with a short-acting form (gum, lozenge, spray or inhalator) for heavier dependence to match self-titrated dosing",
       "Anticipate and support the patient through withdrawal, which intensifies over the first weeks of abstinence, and provide relapse-prevention strategies with scheduled follow-up",
       "Address comorbid mental illness and other substance use that undermine cessation",
@@ -116,6 +118,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of nicotine addiction."
+    },
+    {
+      "id": "nicotine_addiction-nicotine-addiction-tobacco-vaping-use-disorder-total-management-ats-2020-uspstf-who-mohfw-india",
+      "title": "Nicotine Addiction (Tobacco & Vaping Use Disorder) Total Management (ATS 2020 / USPSTF / WHO / MoHFW India)",
+      "page": "/kb/pathways/nicotine-addiction-tobacco-vaping-use-disorder-total-management-ats-2020-uspstf-who-mohfw-india.html"
     }
   ],
   "tables": [
@@ -616,6 +623,17 @@
           "label": "No"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "nicotine-addiction-fig1",
+      "type": "image",
+      "title": "Nicotine Neurobiology and Receptor Pharmacology",
+      "src": "v1/kb/media/nicotine-addiction-fig1.webp",
+      "alt": "Neurobiological illustration showing nicotine activation of the ventral tegmental area to nucleus accumbens pathway alongside alpha4beta2 nicotinic receptor ion flux, varenicline, bupropion, and replacement therapy targets.",
+      "caption": "Diagram of mesolimbic dopamine pathway stimulation and nicotinic acetylcholine receptor drug targets. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

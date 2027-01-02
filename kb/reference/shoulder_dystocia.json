@@ -1,6 +1,7 @@
 {
   "id": "shoulder_dystocia",
   "name": "Shoulder Dystocia",
+  "hyTerms": ["turtle sign","pubic symphysis","bisacromial","McRoberts manoeuvre","suprapubic pressure","Fundal pressure","uterine rupture","brachial plexus injury","Erb palsy","clavicular or humeral fracture","postpartum haemorrhage","fetal macrosomia","maternal diabetes","Cord blood gas analysis","delivery of the posterior arm","all-fours position","cleidotomy","symphysiotomy","hypoxic-ischaemic encephalopathy","sacral promontory","head-to-body delivery interval"],
   "aliases": [
     "shoulder dystocia",
     "impacted shoulders",
@@ -109,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of shoulder dystocia."
+    },
+    {
+      "id": "shoulder_dystocia-shoulder-dystocia-total-management-rcog-green-top-42-acog-fogsi",
+      "title": "Shoulder Dystocia Total Management (RCOG Green-top 42 / ACOG / FOGSI)",
+      "page": "/kb/pathways/shoulder-dystocia-total-management-rcog-green-top-42-acog-fogsi.html"
     }
   ],
   "tables": [
@@ -449,6 +455,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "shoulder-dystocia-fig1",
+      "type": "image",
+      "title": "Shoulder Dystocia Management",
+      "src": "v1/kb/media/shoulder-dystocia-fig1.webp",
+      "alt": "Medical illustration depicting anterior fetal shoulder impaction behind the maternal pubic symphysis, brachial plexus traction, first-line McRoberts hyperflexion with suprapubic pressure, Woods corkscrew maneuver, and delivery of posterior arm.",
+      "caption": "Diagram showing anterior shoulder impaction, McRoberts maneuver, suprapubic pressure, and rotational delivery. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

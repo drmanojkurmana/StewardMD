@@ -1,0 +1,112 @@
+{
+  "id": "msu_baroda",
+  "shortName": "MSU Baroda",
+  "name": "The Maharaja Sayajirao University of Baroda",
+  "cityState": "Baroda",
+  "registrarAddress": null,
+  "degreesCovered": [],
+  "sourceFiles": [
+    "MSU_Baroda_Thesis_Plagiarism_Policy.pdf"
+  ],
+  "documentYearOrCircular": null,
+  "protocol": {
+    "submissionDeadline": null,
+    "wordOrPageLimit": null,
+    "requiredSectionsInOrder": [],
+    "referenceCountLimit": null,
+    "requiredForms": [],
+    "signatoriesRequired": [],
+    "copiesRequired": null
+  },
+  "thesis": {
+    "submissionDeadline": null,
+    "pageLimit": {
+      "min": null,
+      "max": null,
+      "excludes": null
+    },
+    "frontMatterInOrder": [],
+    "certificateWordingVerbatim": {
+      "declaration": null,
+      "guideCertificate": null,
+      "hodCertificate": null,
+      "principalCertificate": null,
+      "copyright": null,
+      "plagiarism": "Each supervisor shall submit a certificate indicating that the work done by the researcher under him/her is plagiarism free."
+    },
+    "bodyChaptersInOrder": [],
+    "annexuresInOrder": [],
+    "plagiarismLimitPercent": 10,
+    "plagiarismToolNamed": null,
+    "copiesRequired": null,
+    "softCopyFormat": null,
+    "bindingType": null,
+    "coverColour": null,
+    "spineText": null
+  },
+  "abstract": {
+    "required": null,
+    "wordLimit": null,
+    "fileFormat": null,
+    "headingsInOrder": [],
+    "font": null,
+    "fontSizePt": null,
+    "headingSizePt": null,
+    "lineSpacing": null,
+    "marginsInch": null,
+    "authorAffiliationRule": null
+  },
+  "formatting": {
+    "paperSize": null,
+    "font": null,
+    "bodyFontSizePt": null,
+    "chapterHeadingSizePt": null,
+    "subHeadingSizePt": null,
+    "lineSpacing": null,
+    "marginsInch": {
+      "left": null,
+      "right": null,
+      "top": null,
+      "bottom": null
+    },
+    "pageNumbering": null,
+    "pageBorder": null,
+    "printSides": null,
+    "citationStyle": null,
+    "tableFigureNumberingRule": null
+  },
+  "coverPage": {
+    "linesInOrderVerbatim": [],
+    "logoPlacement": null,
+    "suggestedAppCoverStyle": null
+  },
+  "ethicsConsent": {
+    "consentLanguagesRequired": [],
+    "witnessCount": null,
+    "ctriRequiredWhen": null,
+    "iecFormsNamed": []
+  },
+  "evidence": [
+    {
+      "field": "name",
+      "value": "The Maharaja Sayajirao University of Baroda",
+      "file": "MSU_Baroda_Thesis_Plagiarism_Policy.pdf",
+      "page": 1,
+      "quote": "THE MAHARAJA SAYAJIRAO UNIVERSITY OF BARODA Academic Integrity and Prevention of Plagiarism Policy"
+    },
+    {
+      "field": "thesis.plagiarismLimitPercent",
+      "value": "10",
+      "file": "MSU_Baroda_Thesis_Plagiarism_Policy.pdf",
+      "page": 4,
+      "quote": "i. Similarities upto10% - excluded ii. Level 1: Similarities above 10% to 40%"
+    },
+    {
+      "field": "thesis.certificateWordingVerbatim.plagiarism",
+      "value": "supervisor plagiarism certificate",
+      "file": "MSU_Baroda_Thesis_Plagiarism_Policy.pdf",
+      "page": 4,
+      "quote": "Each supervisor shall submit a certificate indicating that the work done by the researcher under him/her is plagiarism free"
+    }
+  ]
+}

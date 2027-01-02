@@ -1,6 +1,7 @@
 {
   "id": "myxoid_liposarcoma",
   "name": "Myxoid liposarcoma",
+  "hyTerms": ["balanced translocation","t(12;16)(q13;p11)","FUS with DDIT3","EWSR1-DDIT3 fusion","aberrant transcription factor","CCAAT/enhancer-binding proteins","immature preadipocyte stage","PI3K/AKT pathway","PIK3CA mutations","PTEN loss","TERT promoter changes","hypercellular round-cell phenotype","plexiform capillary vasculature","myxoid matrix","extrapulmonary soft-tissue and bony metastatic sites","deep soft tissues of the thigh","popliteal fossa","FUS-DDIT3 fusion","round-cell component","spine","retroperitoneum","whole-body MRI","chicken-wire","signet-ring lipoblasts","radiosensitive","neoadjuvant radiotherapy","wide surgical excision","trabectedin","Core needle biopsy","FISH","RT-PCR","DDIT3 rearrangement","CT of the chest","Well-differentiated / dedifferentiated liposarcoma","Pleomorphic liposarcoma","Myxofibrosarcoma","Low-grade fibromyxoid sarcoma","Extraskeletal myxoid chondrosarcoma"],
   "aliases": [
     "MLS",
     "Myxoid/round cell liposarcoma"
@@ -118,6 +119,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of myxoid liposarcoma."
+    },
+    {
+      "id": "myxoid_liposarcoma-soft-tissue-sarcoma-gist-total-management-decision-tree",
+      "title": "Soft Tissue Sarcoma & GIST Total Management Decision Tree",
+      "page": "/kb/pathways/soft-tissue-sarcoma-gist-total-management-decision-tree.html"
     }
   ],
   "tables": [
@@ -449,6 +455,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "myxoid-liposarcoma-fig1",
+      "type": "image",
+      "title": "Myxoid Liposarcoma Histology",
+      "src": "v1/kb/media/myxoid-liposarcoma-fig1.webp",
+      "alt": "Histology with myxoid stroma, branching chicken wire capillaries, and signet ring lipoblasts scattered among round cells.",
+      "caption": "Histology showing myxoid stroma and capillary network. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

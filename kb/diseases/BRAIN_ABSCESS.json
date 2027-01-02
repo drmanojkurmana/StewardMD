@@ -1,6 +1,7 @@
 {
   "id": "BRAIN_ABSCESS",
   "name": "Brain Abscess",
+  "hyTerms": ["direct contiguous spread","hematogenous seeding","gray-white junction","middle cerebral artery territory","early cerebritis","late cerebritis","early capsule formation","late capsule formation","ring-enhancing","classic triad","headache","focal neurologic deficit","Diffusion-weighted MRI","restricted diffusion","temporal lobe","cerebellum","frontal lobes","neurocysticercosis","Lumbar puncture","herniation","papilledema","cerebral toxoplasmosis","CT-guided stereotactic needle aspiration","C-reactive protein","Toxoplasma gondii","Enzyme-linked immunotransfer blot","Subdural empyema","Superior sagittal sinus thrombosis","Acute disseminated encephalomyelitis","Tuberculoma"],
   "class": "infective",
   "system": "Central Nervous System",
   "coding": {
@@ -128,7 +129,7 @@
   },
   "reason": [
     "lit",
-    "Headache with focal neurological deficit or seizure and fever, without prominent meningismus, raises strong suspicion for brain abscess. This requires urgent neuroimaging (contrast CT or MRI) and empiric antibiotic therapy covering the likely polymicrobial source, alongside urgent neurosurgical consultation for possible drainage — antibiotics alone are often insufficient for abscesses requiring surgical source control."
+    "Headache with focal neurological deficit or seizure and fever, without prominent meningismus, raises strong suspicion for brain abscess. This requires urgent neuroimaging (contrast CT or MRI) and empiric antibiotic therapy covering the likely polymicrobial source, alongside urgent neurosurgical consultation for possible drainage: antibiotics alone are often insufficient for abscesses requiring surgical source control."
   ],
   "enrichment": {
     "harrison": {
@@ -247,6 +248,11 @@
         }
       ],
       "caption": "Clinical decision and evaluation pathway for brain abscess."
+    },
+    {
+      "id": "BRAIN_ABSCESS-brain-abscess-total-management-escmid-2024-guideline",
+      "title": "Brain Abscess Total Management (ESCMID 2024 Guideline)",
+      "page": "/kb/pathways/brain-abscess-total-management-escmid-2024-guideline.html"
     }
   ],
   "tables": [
@@ -300,21 +306,6 @@
       "label": "Merck Manual Professional, Brain Abscess",
       "url": "https://www.merckmanuals.com/professional/neurologic-disorders/brain-infections/brain-abscess",
       "kind": "web"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 381-1",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c4",
-      "label": "Tables PDF, Table 164-1",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c5",
-      "label": "Tables PDF, Table 136-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -1211,6 +1202,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "brain-abscess-fig1",
+      "type": "image",
+      "title": "Brain Abscess Routes and Zones",
+      "src": "v1/kb/media/brain-abscess-fig1.webp",
+      "alt": "Head cross section showing spread routes, magnified abscess wall zones, CT ring lesion, and symptom list.",
+      "caption": "Coronal head diagram, abscess closeup, ring enhancing CT, and triad box. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

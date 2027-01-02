@@ -1,6 +1,7 @@
 {
   "id": "heart_failure_management",
   "name": "Heart Failure: Management",
+  "hyTerms": ["HFrEF","LVEF <=40%","HFmrEF","HFpEF","Concentric hypertrophy","eccentric hypertrophy","myocyte hypertrophy","interstitial fibrosis","fetal gene reexpression","sympathetic nervous system","renin-angiotensin-aldosterone system","ANP","BNP","neprilysin","angiotensin receptor-neprilysin inhibition","TNF-alpha","IL-1beta","IL-6","cardiorenal syndrome","nitric oxide/cGMP/protein kinase G","atrial fibrillation","spironolactone","TOPCAT","loop diuretics","implantable cardioverter-defibrillator","cardiac resynchronisation","left bundle branch block","SGLT2 inhibitor","mineralocorticoid receptor antagonist","ACE inhibitor","beta blocker","pink frothy sputum","Pulsus alternans","S3 gallop","Kussmaul's sign","Cardiac cachexia"],
   "system": "Cardiovascular",
   "class": "non_infective",
   "chapter": 265,
@@ -104,14 +105,16 @@
       "Harrison 22e p.1982",
       "Harrison 22e p.1983",
       "Harrison 22e p.1984",
-      "Harrison 22e p.1985"
+      "Harrison 22e p.1985",
+      "FDA approval of finerenone for HF with LVEF 40% or more, Jul 2025 (FINEARTS-HF)",
+      "STEP-HFpEF (NEJM 2023) and SUMMIT (NEJM 2025)"
     ],
     "crossLinks": [],
     "management": [
       "Establish disease-modifying therapy in HFrEF with the four pillars: an angiotensin-receptor-neprilysin inhibitor or ACE inhibitor, a beta blocker, a mineralocorticoid receptor antagonist, and an SGLT2 inhibitor, up-titrated to tolerance",
       "Relieve congestion and fluid retention with loop diuretics titrated to symptoms and volume status",
       "Offer device therapy where indicated, with an implantable cardioverter-defibrillator for sudden-death prevention and cardiac resynchronisation for prolonged QRS with left bundle branch block",
-      "Treat HFmrEF and HFpEF with an SGLT2 inhibitor and diuretics for congestion while managing hypertension and other comorbidities",
+      "Treat HFmrEF and HFpEF with an SGLT2 inhibitor and diuretics for congestion, add the nonsteroidal mineralocorticoid receptor antagonist finerenone to reduce worsening heart failure events, and consider semaglutide or tirzepatide in obesity-related HFpEF, while managing hypertension and other comorbidities",
       "Address the underlying cause and precipitants such as ischaemia, valvular disease, and atrial fibrillation, and advise sodium and fluid moderation",
       "Escalate advanced, refractory (stage D) disease to transplantation, mechanical circulatory support, or palliative care",
       "Monitor daily weights, symptoms, renal function and electrolytes, and natriuretic peptides through a specialist heart-failure service with patient education"
@@ -148,6 +151,16 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of heart failure: management."
+    },
+    {
+      "id": "heart_failure_management-chronic-heart-failure-hfref-hfpef-total-management",
+      "title": "Chronic Heart Failure (HFrEF / HFpEF) Total Management",
+      "page": "/kb/pathways/chronic-heart-failure-hfref-hfpef-total-management.html"
+    },
+    {
+      "id": "heart_failure_management-acute-heart-failure-pulmonary-oedema-total-management",
+      "title": "Acute Heart Failure / Pulmonary Oedema Total Management",
+      "page": "/kb/pathways/acute-heart-failure-pulmonary-oedema-total-management.html"
     }
   ],
   "tables": [
@@ -201,16 +214,6 @@
       "label": "ACC, 2022 AHA/ACC/HFSA Heart Failure Guideline: Key Perspectives",
       "kind": "web",
       "url": "https://www.acc.org/Latest-in-Cardiology/ten-points-to-remember/2022/03/29/19/53/2022-AHA-ACC-HFSA-Heart-Failure-Guideline-gl-hf"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, NYHA classification (p111) and Table 234-4",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c4",
-      "label": "Tables PDF, Table 243-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -572,7 +575,7 @@
               "text": "Selected patients at low hyperkalaemia risk"
             },
             {
-              "text": "Weak recommendation from TOPCAT Americas subgroup"
+              "text": "Weak recommendation from TOPCAT Americas subgroup; finerenone now has trial evidence (FINEARTS-HF) and FDA approval for LVEF 40% or more"
             }
           ],
           "cite": "c1"
@@ -602,7 +605,7 @@
           "cite": "c2"
         }
       ],
-      "footnote": "Exact ICD and CRT eligibility thresholds were not stated in the sources opened; Values the sources did not state are left out."
+      "footnote": "Exact ICD and CRT eligibility thresholds were not stated in the references opened; Values the references did not state are left out."
     },
     {
       "id": "heart_failure_management-diagnostic-2",
@@ -663,7 +666,7 @@
           "cite": "c4"
         }
       ],
-      "footnote": "CCS class III wording is kept as printed in the source."
+      "footnote": "CCS class III wording is kept as printed in the reference."
     }
   ],
   "flowcharts": [
@@ -818,6 +821,15 @@
       "alt": "Diagram showing heart failure progression from an index event to ventricular remodeling (concentric/eccentric hypertrophy) and maladaptive neurohormonal activation.",
       "caption": "Progression from index event to remodeling and neurohormonal activation in heart failure. Illustration: StewardMD original.",
       "ar": 1.8349
+    },
+    {
+      "id": "heart-failure-management-fig2",
+      "type": "image",
+      "title": "Heart Failure Pharmacotherapy Mechanism Targets",
+      "src": "v1/kb/media/heart-failure-management-fig2.webp",
+      "alt": "Pharmacological illustration detailing sites of action for beta blockers, renin-angiotensin-aldosterone antagonists, ARNI, SGLT2 inhibitors, and loop diuretics across the heart, vasculature, and kidney nephron.",
+      "caption": "Diagram of guideline-directed medical therapy sites across neurohormonal systems and nephron segments. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

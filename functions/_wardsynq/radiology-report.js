@@ -156,6 +156,9 @@ async function reportImaging(request, env, ctx) {
   });
   // Bolted on, the convention this codebase uses for facts the canonical shape has no field for.
   report.category = "imaging";
+  /* An AI draft filed from PACS-AI (imaging-ai.js) names its model runs on the record, so a
+   * reader can tell machine words from a person's, and a re-sync of the same runs is a no-op. */
+  if (ctx.aiSource && ctx.aiSource.provider) { report.aiSource = ctx.aiSource; report.source = { system: ctx.aiSource.provider, sourceId: `radiology:${id}` }; }
   report.modality = str(ctx.modality) || null;
   report.findings = findings;
   if (templated) { report.template = templated.template; report.sections = templated.sections; }

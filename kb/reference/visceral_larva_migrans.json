@@ -1,6 +1,7 @@
 {
   "id": "visceral_larva_migrans",
   "name": "Visceral larva migrans",
+  "hyTerms": ["Toxocara canis","Toxocara cati","embryonated Toxocara eggs","eosinophil-rich granulomatous inflammation","immunoglobulin E","hepatomegaly","marked eosinophilia","ocular form","unilateral visual loss","retinoblastoma","Toxocara-specific antibodies","stool examination is unhelpful","pica","geophagia","albendazole","mebendazole","Corticosteroids","eosinophilia","Full blood count and blood film","Serum total immunoglobulin E","Hypereosinophilic syndrome","Katayama syndrome","laser or vitreoretinal surgery","deworming of pets","accidental hosts","bronchodilators","leukocoria"],
   "aliases": [
     "toxocariasis",
     "Toxocara canis infection",
@@ -109,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of visceral larva migrans."
+    },
+    {
+      "id": "visceral_larva_migrans-visceral-larva-migrans-toxocariasis-total-management-cdc-idsa-iap-india",
+      "title": "Visceral Larva Migrans (Toxocariasis) Total Management (CDC / IDSA / IAP India)",
+      "page": "/kb/pathways/visceral-larva-migrans-toxocariasis-total-management-cdc-idsa-iap-india.html"
     }
   ],
   "tables": [
@@ -411,6 +417,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "visceral-larva-migrans-fig1",
+      "type": "image",
+      "title": "Visceral Larva Migrans Pathology",
+      "src": "v1/kb/media/visceral-larva-migrans-fig1.webp",
+      "alt": "Illustration of visceral and ocular larva migrans showing hepatic surface granulomatous tracks, a retinal granuloma in the eye, and a histological cross section of a Toxocara larva with dense eosinophilic infiltration.",
+      "caption": "Hepatic and retinal granulomas alongside histology showing Toxocara larva surrounded by eosinophils. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

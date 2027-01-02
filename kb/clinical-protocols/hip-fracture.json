@@ -1,0 +1,85 @@
+{
+ "id": "hip-fracture",
+ "title": "Hip fracture in adults",
+ "subject": "surgery-trauma",
+ "population": "Adults",
+ "basis": "international",
+ "setting": "Emergency department, orthopaedic ward",
+ "aliases": [
+  "hip fracture",
+  "fracture neck of femur",
+  "neck of femur fracture",
+  "fractured neck of femur",
+  "nof fracture",
+  "femoral neck fracture",
+  "intertrochanteric fracture",
+  "trochanteric fracture",
+  "subtrochanteric fracture",
+  "broken hip"
+ ],
+ "summary": "Give pain relief at once, correct anything that would delay theatre, and operate on the day of admission or the day after. A normal X-ray does not exclude a fracture if the hip is still suspicious (NICE CG124).",
+ "sections": [
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Assess pain on arrival, again within 30 minutes of the first dose, then hourly until settled.",
+    "Offer paracetamol every 6 hours unless contraindicated. Add an opioid if it is not enough.",
+    "Consider a nerve block by a trained person if paracetamol and opioid are not enough, or to limit the opioid. It does not replace early surgery.",
+    "Do not use NSAIDs.",
+    "Look for cognitive impairment on arrival and check again for delirium during the stay."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "X-ray normal but hip still suspicious",
+   "items": [
+    "Offer MRI. If MRI is not available within 24 hours or is contraindicated, consider CT."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Surgery",
+   "items": [
+    "Operate on the day of admission or the day after.",
+    "Correct now so surgery is not delayed: anaemia, anticoagulation, volume depletion, electrolyte imbalance, uncontrolled diabetes, heart failure, correctable arrhythmia or ischaemia, chest infection.",
+    "Displaced intracapsular fracture: replacement arthroplasty with a cemented implant.",
+    "Consider total hip replacement instead of hemiarthroplasty if the patient walked outdoors with no more than a stick, has no condition that makes it unsuitable, and is expected to manage daily activities independently beyond 2 years.",
+    "Trochanteric fracture above and including the lesser trochanter (except reverse oblique): extramedullary implant such as a sliding hip screw.",
+    "Subtrochanteric fracture: intramedullary nail.",
+    "Offer a choice of spinal or general anaesthesia after discussing risks and benefits."
+   ]
+  },
+  {
+   "kind": "monitoring",
+   "title": "After surgery",
+   "items": [
+    "Aim for full weight bearing straight after the operation.",
+    "Physiotherapy assessment and mobilisation on the day after surgery, then at least once a day, unless contraindicated.",
+    "Orthogeriatric review, and link with falls prevention and bone health services."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Pitfalls",
+   "items": [
+    "Sending the patient home after a normal X-ray while the hip is still painful to bear weight on or move.",
+    "Giving less pain relief to a patient with dementia."
+   ]
+  }
+ ],
+ "drugs": [],
+ "sources": [
+  {
+   "org": "NICE",
+   "title": "Hip fracture: management (CG124)",
+   "year": 2023,
+   "url": "https://www.nice.org.uk/guidance/cg124"
+  }
+ ],
+ "review": {
+  "status": "reviewed",
+  "compiled": "2026-12-19",
+  "reviewer": "Dr Manoj Kumar Kurmana, MD Internal Medicine"
+ }
+}

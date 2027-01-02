@@ -37,7 +37,7 @@
     }
   ],
   "supportiveCare": [
-    "G-CSF / myeloid growth factor support is required for this doublet per the source (DeVita line 176028, with G-CSF).",
+    "G-CSF / myeloid growth factor support is required for this doublet per the reference (DeVita line 176028, with G-CSF).",
     "antiemetics per emetogenicity tier.",
     "monitor for the occasional severe pulmonary toxicity noted with this combination (DeVita line 175823)."
   ],
@@ -58,7 +58,7 @@
       "condition": "prior pelvic radiotherapy",
       "drug": "gemcitabine and docetaxel",
       "action": "reduce",
-      "text": "Dose reductions of both drugs for patients with prior pelvic radiotherapy per the source (DeVita line 175835)."
+      "text": "Dose reductions of both drugs for patients with prior pelvic radiotherapy per the reference (DeVita line 175835)."
     },
     {
       "condition": "ANC < 1500 or platelets < 100k on day 1 or day 8",
@@ -74,7 +74,7 @@
       "dosePerUnit": 900,
       "unit": "mg/m2",
       "route": "IV over 90 min",
-      "notes": "Source: DeVita 12th ed., line 176028 (Hensley regimen) and narrative line 175829. Gemcitabine 900 mg/m2 IV over 90 minutes on days 1 and 8, every 21 days, with growth factor support.",
+      "notes": "Reference: DeVita 12th ed., line 176028 (Hensley regimen) and narrative line 175829. Gemcitabine 900 mg/m2 IV over 90 minutes on days 1 and 8, every 21 days, with growth factor support.",
       "provenance": {
         "layer": "core",
         "source": "DeVita, Hellman, and Rosenberg's Cancer: Principles & Practice of Oncology, 12th ed.",
@@ -99,7 +99,7 @@
       "dosePerUnit": 100,
       "unit": "mg/m2",
       "route": "IV",
-      "notes": "Source: DeVita 12th ed., line 176031 (Hensley regimen). DOCEtaxel 100 mg/m2 IV on day 8, every 21 days, with growth factor support. Source stated alternative: DOCEtaxel reduced to 75 mg/m2 (line 175835), with further reductions for patients with prior pelvic radiotherapy. Requires corticosteroid premedication per docetaxel labeling. Tall man per ISMP.",
+      "notes": "Reference: DeVita 12th ed., line 176031 (Hensley regimen). DOCEtaxel 100 mg/m2 IV on day 8, every 21 days, with growth factor support. Source stated alternative: DOCEtaxel reduced to 75 mg/m2 (line 175835), with further reductions for patients with prior pelvic radiotherapy. Requires corticosteroid premedication per docetaxel labeling. Tall man per ISMP.",
       "provenance": {
         "layer": "core",
         "source": "DeVita, Hellman, and Rosenberg's Cancer: Principles & Practice of Oncology, 12th ed.",

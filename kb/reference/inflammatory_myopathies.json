@@ -1,6 +1,7 @@
 {
   "id": "inflammatory_myopathies",
   "name": "Inflammatory Myopathies",
+  "hyTerms": ["Gottron papules","heliotrope rash","shawl sign","V-sign","anti-Mi-2","anti-TIF1-gamma","anti-MDA5","anti-HMGCR","anti-SRP","anti-Jo-1","anti-cN-1A","creatine kinase (CK)","markedly elevated (usually >10x normal)","MxA immunostaining","Perifascicular atrophy","rimmed vacuoles","ragged-red and COX-negative fibers","high-dose glucocorticoids as first-line","rapidly progressive interstitial lung disease","finger/wrist flexors and quadriceps","MRC grade 4/5","intravenous immunoglobulin or rituximab","CD8+ T cells","type I interferon"],
   "system": "Rheumatology / Neurology",
   "class": "non_infective",
   "chapter": 377,
@@ -182,21 +183,6 @@
       "label": "Merck Manual Professional, Autoimmune Myositis",
       "kind": "web",
       "url": "https://www.merckmanuals.com/professional/musculoskeletal-and-connective-tissue-disorders/autoimmune-rheumatic-disorders/autoimmune-myositis"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 387-11",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c4",
-      "label": "Tables PDF, Table 331-4",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c5",
-      "label": "Tables PDF, Table 388-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -444,7 +430,7 @@
       "rowHeader": "Option",
       "columns": [
         "When to use",
-        "Regimen as stated by source"
+        "Regimen as stated by the reference"
       ],
       "rows": [
         {
@@ -818,7 +804,7 @@
           "cite": "c5"
         }
       ],
-      "footnote": "Footnote letters a to e (including b for systemic autoimmune diseases) appear in the source but their text is not printed."
+      "footnote": "Footnote letters a to e (including b for systemic autoimmune diseases) appear in the reference but their text is not printed."
     }
   ],
   "flowcharts": [
@@ -979,10 +965,10 @@
     {
       "id": "inflammatory-myopathies-fig1",
       "type": "image",
-      "title": "Dermatomyositis Rashes",
+      "title": "Heliotrope Rash",
       "src": "v1/kb/media/inflammatory-myopathies-fig1.webp",
-      "alt": "Composite image showing heliotrope rash on eyelids, Gottron papules on knuckles, V-sign on chest, and shawl sign on back, characteristic of dermatomyositis.",
-      "caption": "Characteristic cutaneous findings of dermatomyositis, aiding clinical diagnosis. Image: Elizabeth M. Dugan, Adam M. Huber, Frederick W. Miller, Lisa G. Rider, CC BY-SA 3.0, Wikimedia Commons.",
+      "alt": "Clinical photograph of a patient's eyes showing bilateral periorbital erythema and edema, characteristic of a heliotrope rash, a dermatological sign of inflammatory myopathy.",
+      "caption": "Clinical photograph showing bilateral periorbital erythema and edema, consistent with heliotrope rash. Image: Elizabeth M. Dugan, Adam M. Huber, Frederick W. Miller, Lisa G. Rider, CC BY-SA 3.0, Wikimedia Commons.",
       "ar": 2.4774
     }
   ]

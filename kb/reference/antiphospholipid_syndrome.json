@@ -1,6 +1,7 @@
 {
   "id": "antiphospholipid_syndrome",
   "name": "Antiphospholipid Syndrome",
+  "hyTerms": ["beta2-glycoprotein I","beta2GPI","anti-domain I IgG","Lupus anticoagulant","not corrected by adding normal plasma","neutrophil extracellular trap (NET) formation","Type I interferon pathway activation","recurrent arterial or venous thrombosis","pregnancy morbidity","young females","livedo reticularis","thrombocytopenia","lupus anticoagulant (LA)","anticardiolipin (aCL)","anti-beta2GPI","triple positivity","12 weeks apart","Deep venous thrombosis","pulmonary emboli","cerebral venous thrombosis","intracranial hypertension","transient ischemic attack","Libman-Sacks endocarditis","autoimmune hemolytic anemia","Catastrophic APS (CAPS)","three or more organs","less than a week","Thrombotic microangiopathy","microangiopathic hemolytic anemia with severe thrombocytopenia","Budd-Chiari syndrome","dilute Russell viper venom test (DRVVT)","vitamin K antagonist","warfarin","low-dose aspirin","low-molecular-weight heparin","hydroxychloroquine"],
   "system": "Rheumatology",
   "class": "non_infective",
   "chapter": 369,
@@ -80,7 +81,9 @@
     "references": [
       "Harrison 22e p.2837",
       "Harrison 22e p.2838",
-      "Harrison 22e p.2839"
+      "Harrison 22e p.2839",
+      "Barbhaiya M et al: 2023 ACR/EULAR antiphospholipid syndrome classification criteria. Arthritis Rheumatol 75:1687, 2023",
+      "Tektonidou MG et al: EULAR recommendations for the management of antiphospholipid syndrome in adults. Ann Rheum Dis 78:1296, 2019"
     ],
     "crossLinks": [
       "sle_flare",
@@ -90,6 +93,7 @@
     ],
     "management": [
       "Anticoagulate thrombotic disease long-term with a vitamin K antagonist such as warfarin, generally avoiding direct oral anticoagulants in arterial or triple-positive disease",
+      "Use the 2023 ACR/EULAR classification criteria, which weight clinical and laboratory domains, for research and specialist confirmation, and follow EULAR 2019 advice that rivaroxaban should not be used in triple-positive patients, given the excess arterial events seen in TRAPS",
       "For arterial events use a vitamin K antagonist, with or without an added antiplatelet agent",
       "Manage obstetric antiphospholipid syndrome with combined low-dose aspirin and prophylactic low-molecular-weight heparin through pregnancy and the puerperium",
       "Consider low-dose aspirin, with hydroxychloroquine in those with coexisting lupus, for primary thromboprophylaxis in high-risk antibody carriers",
@@ -132,6 +136,11 @@
         }
       ],
       "caption": "Aligned with 2023 ACR/EULAR antiphospholipid syndrome classification criteria."
+    },
+    {
+      "id": "antiphospholipid_syndrome-antiphospholipid-syndrome-catastrophic-aps-total-management-eular-2019-acr-eular-2023-bsh",
+      "title": "Antiphospholipid Syndrome & Catastrophic APS Total Management (EULAR 2019 / ACR-EULAR 2023 / BSH)",
+      "page": "/kb/pathways/antiphospholipid-syndrome-catastrophic-aps-total-management-eular-2019-acr-eular-2023-bsh.html"
     }
   ],
   "tables": [
@@ -179,11 +188,6 @@
       "id": "c1",
       "label": "Harrison 22e p.2837",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 58-3",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [

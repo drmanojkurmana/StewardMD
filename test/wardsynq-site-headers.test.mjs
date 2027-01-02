@@ -107,8 +107,8 @@ test("OPS-27/F27: the root _headers (stewardmd.in) gets a Report-Only CSP withou
   assert.match(h, /X-Frame-Options: SAMEORIGIN/);
   assert.match(h, /Strict-Transport-Security: max-age=31536000; includeSubDomains/);
   assert.match(h, /Permissions-Policy: geolocation=\(\), camera=\(self\), microphone=\(self\), payment=\(\), nfc=\(self\)/);
-  // No ENFORCED Content-Security-Policy on the site-wide block (still deferred - inline scripts, no nonce yet).
+  // An enforced CSP baseline now sits on the site-wide block too (d252803f5f/af4dfc3af7), alongside Report-Only.
   const siteWideBlock = h.slice(h.indexOf("/*\n"), h.indexOf("/_site/yt"));
-  assert.ok(!/\n  Content-Security-Policy:/.test(siteWideBlock), "no enforced CSP on the site-wide block yet");
+  assert.match(siteWideBlock, /\n  Content-Security-Policy: script-src 'self'/, "enforced CSP baseline on the site-wide block");
   assert.match(siteWideBlock, /Content-Security-Policy-Report-Only: default-src 'self'/);
 });

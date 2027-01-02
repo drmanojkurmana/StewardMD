@@ -1,6 +1,7 @@
 {
   "id": "epidemic_typhus",
   "name": "Epidemic (louse-borne) typhus",
+  "hyTerms": ["Rickettsia prowazekii","human body louse","Pediculus humanus corporis","louse faeces","scratched into the bite site","obligate intracellular bacterium","small-vessel vasculitis","microthrombus formation","incubation of about 1-2 weeks","abrupt high fever","axillae and spreads centrifugally","sparing the palms, soles and face","petechial","Doxycycline is highly effective","single-dose response","Brill-Zinsser disease","latent organisms","flying squirrels","sylvatic reservoir","jail and camp fever","Gangrene of digits","Indirect immunofluorescence antibody serology","paired sera","PCR of blood or tissue","hyponatraemia","Chloramphenicol","Delousing of the patient"],
   "aliases": [
     "louse-borne typhus",
     "Rickettsia prowazekii infection",
@@ -110,6 +111,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of epidemic (louse-borne) typhus."
+    },
+    {
+      "id": "epidemic_typhus-epidemic-louse-borne-typhus-total-management-cdc-who-idsa",
+      "title": "Epidemic (Louse-Borne) Typhus Total Management (CDC / WHO / IDSA)",
+      "page": "/kb/pathways/epidemic-louse-borne-typhus-total-management-cdc-who-idsa.html"
     }
   ],
   "tables": [
@@ -157,16 +163,6 @@
       "id": "c1",
       "label": "Mandell, Douglas and Bennett / Harrison's Principles of Internal Medicine",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 174-1",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 221-2",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -346,7 +342,7 @@
               "text": "Tick bite: Dermacentor andersoni, D. variabilis (United States); Amblyomma cajennense, A. aureolatum (Central/South America); Rhipicephalus sanguineus (Mexico, Brazil, United States)"
             },
             {
-              "text": "Not separately listed in the source row"
+              "text": "Not separately listed in the reference row"
             },
             {
               "text": "2 to 14"
@@ -733,7 +729,7 @@
               "text": "Coxiella burnetii"
             },
             {
-              "text": "Inhalation of aerosols of infected parturition material (sheep, dogs, others), ingestion of infected milk or other routes (rest of cell cut off in source)"
+              "text": "Inhalation of aerosols of infected parturition material (sheep, dogs, others), ingestion of infected milk or other routes (rest of cell cut off in the reference)"
             },
             {
               "text": "Worldwide"
@@ -757,7 +753,7 @@
           "cite": "c2"
         }
       ],
-      "footnote": "For Rocky Mountain spotted fever the geographic range appears merged into the transmission cell in the source (the geographic cell is blank). Source footnote (a) on lymphadenopathy is cut off at the page edge."
+      "footnote": "For Rocky Mountain spotted fever the geographic range appears merged into the transmission cell in the reference (the geographic cell is blank). Reference footnote (a) on lymphadenopathy is cut off at the page edge."
     },
     {
       "id": "epidemic_typhus-diagnostic-2",
@@ -928,6 +924,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "epidemic-typhus-fig1",
+      "type": "image",
+      "title": "Epidemic typhus rash",
+      "src": "v1/kb/media/epidemic-typhus-fig1.webp",
+      "alt": "Illustration of a patient's torso and arm displaying a petechial rash, typical of epidemic typhus.",
+      "caption": "Petechial rash on trunk and arm in epidemic typhus. Image: Georg Jochmann, CC BY-SA 4.0, Wikimedia Commons.",
+      "ar": 0.9626
     }
   ]
 }

@@ -1,6 +1,7 @@
 {
   "id": "solid_wilms_neuroblastoma_brain",
   "name": "Solid and CNS Tumours: Wilms, Neuroblastoma and Brain Tumours",
+  "hyTerms": ["Triphasic","MIBG avid","posterior fossa masses","block CSF","vomiting mornings","metaphyseal sunbursts","chemo limbs","no touch","NWTS","GD2","Vomit white protons","Sunburst onion salvage","Ultrasound flank","MYCN status","MRI brain","spine staging","Wilms","clear cell","rhabdoid","Neuroblastoma","catecholamines","Medulloblastoma","pilocytic","cysts"],
   "aliases": [
     "Wilms triphasic NWTS",
     "Neuroblastoma MIBG MYCN",
@@ -35,5 +36,28 @@
       "MIBG with MYCN status",
       "MRI brain with spine staging"
     ]
-  }
+  },
+  "figures": [
+    {
+      "id": "solid-wilms-neuroblastoma-brain-fig1",
+      "type": "image",
+      "title": "Wilms Tumor Versus Neuroblastoma Pathology",
+      "src": "v1/kb/media/solid-wilms-neuroblastoma-brain-fig1.webp",
+      "alt": "Illustration comparing renal Wilms tumour with midline-crossing retroperitoneal neuroblastoma encasing abdominal aorta, accompanied by Homer Wright rosette histology.",
+      "caption": "Diagram comparing intrarenal Wilms tumour to retroperitoneal neuroblastoma encasing the aorta, with rosettes. Illustration: StewardMD original.",
+      "ar": 1.3333
+    }
+  ],
+  "algorithms": [
+    {
+      "id": "solid_wilms_neuroblastoma_brain-wilms-tumour-nephroblastoma-total-management",
+      "title": "Wilms Tumour (Nephroblastoma) Total Management",
+      "page": "/kb/pathways/wilms-tumour-nephroblastoma-total-management.html"
+    },
+    {
+      "id": "solid_wilms_neuroblastoma_brain-neuroblastoma-pediatric-total-management",
+      "title": "Neuroblastoma (Pediatric) Total Management",
+      "page": "/kb/pathways/neuroblastoma-pediatric-total-management.html"
+    }
+  ]
 }

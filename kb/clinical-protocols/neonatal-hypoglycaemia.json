@@ -1,0 +1,109 @@
+{
+ "id": "neonatal-hypoglycaemia",
+ "title": "Neonatal hypoglycaemia",
+ "subject": "paediatrics",
+ "population": "Neonates",
+ "basis": "international",
+ "aliases": [
+  "Neonatal hypoglycaemia",
+  "Newborn hypoglycaemia",
+  "Low blood sugar neonate",
+  "Neonatal low BG"
+ ],
+ "summary": "Give an immediate IV bolus of 10% dextrose (2 mL/kg) followed by a continuous dextrose infusion (GIR 6 to 8 mg/kg/min) for any symptomatic neonate or blood glucose <20 to 25 mg/dL, and feed asymptomatic borderline newborns immediately with a 1-hour recheck.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "High-risk newborns requiring routine screening: infants of diabetic mothers (IDM), SGA/IUGR, LGA, preterm (<37 wk), perinatal asphyxia, sepsis, or hypothermia.",
+    "Clinical signs (often non-specific): jitteriness, tremors, lethargy, poor feeding, weak/high-pitched cry, hypotonia, apnoea, cyanosis, hypothermia, or seizures.",
+    "Operational threshold (ICMR/NNF India & AAP): BG <45 mg/dL requires action; symptomatic OR BG <20 to 25 mg/dL (0 to 4 h) / <35 mg/dL (4 to 24 h) mandates IV dextrose.",
+    "Persistent hypoglycaemia (>48 h or requiring GIR >10 to 12 mg/kg/min) suggests hyperinsulinism or endocrine/metabolic disorder."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Measure bedside capillary heel-prick glucose immediately (send confirmatory lab plasma glucose, but NEVER delay treatment waiting for lab results).",
+    "If symptomatic (seizures, lethargy, apnoea) OR BG <20 to 25 mg/dL: give 10% dextrose 2 mL/kg IV bolus immediately, followed by continuous IV dextrose at GIR 6 to 8 mg/kg/min.",
+    "If asymptomatic with borderline BG (25 to 45 mg/dL): feed immediately (breastfeed or expressed breast milk/formula; optional 40% dextrose gel 0.5 mL/kg buccal) and recheck BG in 30 to 60 minutes.",
+    "Keep newborn warm (prevent hypothermia) and screen for underlying sepsis."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Point-of-care glucometer + confirmatory laboratory plasma glucose (fluoride tube).",
+    "If persistent >48 h or GIR >10 mg/kg/min, draw a 'critical sample' DURING hypoglycaemia (<45 mg/dL): serum insulin, C-peptide, cortisol, growth hormone, free fatty acids, beta-hydroxybutyrate, lactate, ammonia, and urine ketones."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "IV dextrose titration: Start GIR 6 to 8 mg/kg/min (GIR = [mL/hr x Dextrose %] / [Weight kg x 6]); if BG stays <45 mg/dL after 30 min, repeat 2 mL/kg D10W bolus and increase GIR by 2 mg/kg/min steps (max 12 to 15 mg/kg/min).",
+    "Peripheral IV max dextrose concentration is 12.5% (use umbilical/central venous line if >12.5% needed).",
+    "Once BG is stable >45 to 50 mg/dL for 24 h on feeds, taper GIR gradually by 1 to 2 mg/kg/min every 6 to 12 h while monitoring pre-feed BG.",
+    "Refractory hyperinsulinism: Glucagon rescue, hydrocortisone, or diazoxide under pediatric endocrinology/NICU guidance."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "All symptomatic neonates, BG <25 mg/dL, or asymptomatic neonates failing to normalise BG after 1 to 2 feeds (admit to NICU/SNCU).",
+    "Transfer to tertiary NICU if GIR >10 to 12 mg/kg/min, central line needed (>D12.5W), or hypoglycaemia persists >48 hours."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Giving oral feeds to a lethargic, seizing, or tachypnoeic (RR >70/min) neonate instead of immediate IV D10W.",
+    "Giving hypertonic D25W or D50W boluses to neonates (causes rebound hyperinsulinaemia, osmotic injury, and intraventricular haemorrhage).",
+    "Stopping IV dextrose abruptly without gradual tapering (provokes severe rebound hypoglycaemia)."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "10% Dextrose (D10W) IV bolus",
+   "dose": "2 mL/kg (200 mg/kg) IV over 2 to 3 min, then continuous infusion at GIR 6 to 8 mg/kg/min (approx. 80 to 100 mL/kg/day of D10W)."
+  },
+  {
+   "name": "40% Dextrose oral gel (asymptomatic >=35 wk adjunct with feed)",
+   "dose": "0.5 mL/kg (200 mg/kg) massaged into buccal mucosa once (may repeat once)."
+  },
+  {
+   "name": "Refractory emergency (if no IV access)",
+   "dose": "Glucagon 0.03 to 0.2 mg/kg (max 1 mg) IM/IV/SC (effective only if glycogen stores exist, less effective in SGA/preterm)."
+  },
+  {
+   "name": "Refractory persistent (>12 mg/kg/min GIR)",
+   "dose": "Hydrocortisone 5 mg/kg/day IV div q12h OR Diazoxide 5 to 15 mg/kg/day PO div q8h (specialist only)."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Restrict total fluid volume in AKI while maintaining target GIR using higher dextrose concentration via central line."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "Neonatal indication only; encourage early breastfeeding once stable."
+  }
+ ],
+ "sources": [
+  {
+   "org": "Pediatric Endocrine Society",
+   "title": "Recommendations from the Pediatric Endocrine Society for Evaluation and Management of Persistent Hypoglycemia in Neonates, Infants, and Children",
+   "year": 2015,
+   "url": "https://doi.org/10.1016/j.jpeds.2015.03.057"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

@@ -1,6 +1,7 @@
 {
   "id": "atrial_flutter",
   "name": "atrial flutter",
+  "hyTerms": ["macroreentrant atrial tachycardia","tricuspid annulus","crista terminalis","Eustachian ridge","cavotricuspid isthmus","slow-conduction corridor","250 to 350 beats per minute","sawtooth negative flutter waves","inferior leads","2 to 1","ventricular rate near 150","Vagal manoeuvres or adenosine","Cavotricuspid isthmus ablation","Thromboembolic risk","One-to-one atrioventricular conduction","class Ic antiarrhythmic","haemodynamic instability","tachycardia-mediated cardiomyopathy","pre-excitation over an accessory pathway","twelve-lead ECG","flutter-wave morphology","transoesophageal echocardiography","entrainment mapping","synchronised direct-current cardioversion","direct oral anticoagulant"],
   "aliases": [
     "AFL",
     "macroreentrant atrial tachycardia"
@@ -58,13 +59,14 @@
     "references": [
       "Braunwald's Heart Disease: A Textbook of Cardiovascular Medicine",
       "ESC Guidelines for the management of patients with supraventricular tachycardia",
-      "Zipes Cardiac Electrophysiology: From Cell to Bedside"
+      "Zipes Cardiac Electrophysiology: From Cell to Bedside",
+      "2024 ESC Guidelines for the management of atrial fibrillation"
     ],
     "crossLinks": [],
     "management": [
       "Control the ventricular rate with atrioventricular nodal blocking agents such as beta-blockers or non-dihydropyridine calcium channel blockers where a rate-control strategy is chosen",
       "Restore sinus rhythm by synchronised direct-current cardioversion or pharmacological cardioversion, preceded by transoesophageal echocardiography to exclude atrial thrombus when the patient is not adequately anticoagulated",
-      "Provide anticoagulation with a direct oral anticoagulant or warfarin according to thromboembolic risk",
+      "Provide anticoagulation according to thromboembolic risk, preferably with a direct oral anticoagulant, keeping warfarin for mechanical valves or moderate to severe mitral stenosis",
       "Offer cavotricuspid isthmus ablation as the highly effective, curative treatment for typical isthmus-dependent flutter, with detailed mapping and ablation for atypical circuits",
       "Identify and treat precipitants such as thyroid dysfunction and electrolyte disturbance",
       "Monitor for tachycardia-mediated cardiomyopathy from persistent rapid rates and for subsequent development of atrial fibrillation"
@@ -108,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of atrial flutter."
+    },
+    {
+      "id": "atrial_flutter-atrial-flutter-total-management-esc-acc-aha",
+      "title": "Atrial Flutter Total Management (ESC / ACC / AHA)",
+      "page": "/kb/pathways/atrial-flutter-total-management-esc-acc-aha.html"
     }
   ],
   "tables": [
@@ -438,6 +445,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "atrial-flutter-fig1",
+      "type": "image",
+      "title": "Mechanism of Atrial Flutter",
+      "src": "v1/kb/media/atrial-flutter-fig1.webp",
+      "alt": "Cutaway diagram of the right atrium showing a macroreentrant circuit across the cavotricuspid isthmus alongside an electrocardiogram showing sawtooth flutter waves.",
+      "caption": "Right atrial cutaway showing macroreentrant circuit with typical sawtooth flutter waves on electrocardiogram. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

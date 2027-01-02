@@ -3,7 +3,7 @@
  "module": "cm-infectious-epi",
  "subject": "community-medicine",
  "title": "Core concepts in infectious disease epidemiology: incubation, carriers, reservoirs and control",
- "minutes": 5,
+ "minutes": 6,
  "steps": [
   {
    "tx": "The **incubation period** is the time from invasion by an infectious agent to the first sign or symptom of disease. During this window the agent multiplies in the host. Factors that shape it include generation time, infective dose, portal of entry and individual susceptibility. A shorter incubation period generally signals a worse prognosis, as seen in tetanus and rabies. It also helps trace common source outbreaks.",
@@ -97,6 +97,62 @@
       "Cyclo-developmental",
       "Form only",
       "Microfilaria in mosquito"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "In **cyclo-propagative** transmission the agent changes both form and number inside the vector, as malaria parasites do in mosquitoes. The image traces that journey from bite through skin into blood vessels, where infected red cells rupture and release new parasites. Contrast **propagative** spread, where plague bacilli in rat fleas multiply without changing form, and **cyclo-developmental** spread, where microfilariae develop in mosquitoes without multiplying.",
+   "say": "This artwork shows a mosquito inoculating skin as parasites travel through tissue into blood vessels and burst red cells. It depicts cyclopropagative transmission where the agent changes in both form and number, as malaria parasites do in mosquitoes. Plague in rat fleas is propagative while microfilaria in mosquitoes is cyclodevelopmental.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/cm-infectious-epi-gen1.webp",
+    "alt": "Mosquito biting skin as parasites migrate through tissue into vessels and rupture red cells.",
+    "caption": "Mosquito inoculation with parasites invading vessels and infecting red cells. Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Incubation runs 18 to 72 hours in influenza, about 10 days to fever in measles, and 30 to 180 days in hepatitis B. Isolation separates the infected during communicability while quarantine restricts exposed healthy people up to the longest incubation. Man is a dead end host in rabies, tetanus and Japanese encephalitis.",
+   "say": "High-yield for the exam: Incubation runs 18 to 72 hours in influenza, about 10 days to fever in measles, and 30 to 180 days in hepatitis B. Isolation separates the infected during communicability while quarantine restricts exposed healthy people up to the longest incubation. Man is a dead end host in rabies, tetanus and Japanese encephalitis.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Influenza incubation",
+      "18 to 72 hours typically"
+     ],
+     [
+      "Cholera incubation",
+      "1 to 2 days, up to 5"
+     ],
+     [
+      "Hepatitis B incubation",
+      "30 to 180 days range"
+     ],
+     [
+      "Isolation applies to",
+      "Infected persons during communicable period"
+     ],
+     [
+      "Quarantine applies to",
+      "Exposed well persons, longest incubation"
+     ],
+     [
+      "Generation time",
+      "Receipt of infection to maximal infectivity"
+     ],
+     [
+      "Serial interval",
+      "Onset gap: primary to secondary case"
+     ],
+     [
+      "Cyclo propagative example",
+      "Malaria parasites in mosquito vector"
      ]
     ]
    }

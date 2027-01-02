@@ -1,0 +1,110 @@
+{
+ "id": "meniere-disease",
+ "title": "Meniere disease",
+ "subject": "ophthalmology-ent",
+ "population": "Adults",
+ "basis": "international",
+ "aliases": [
+  "Meniere disease",
+  "Endolymphatic hydrops",
+  "Meniere's syndrome",
+  "Episodic vertigo with hearing loss"
+ ],
+ "summary": "Diagnose Meniere disease from recurrent spontaneous vertigo attacks lasting 20 minutes to 12 hours accompanied by fluctuating low-frequency sensorineural hearing loss, roaring tinnitus, and aural fullness.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Classic tetrad: (1) Spontaneous rotational vertigo lasting 20 minutes to 12 hours (NOT seconds like BPPV, NOT continuous days like vestibular neuritis), (2) Fluctuating low-to-mid frequency unilateral sensorineural hearing loss, (3) Roaring/low-pitched tinnitus, and (4) Ipsilateral aural fullness/pressure.",
+    "Between attacks patients feel well initially, though progressive permanent hearing loss and imbalance can accrue over years; 20 to 40% eventually become bilateral.",
+    "Tumarkin drop attacks (otolithic crises): sudden brief falls without loss of consciousness, high injury risk, requires specialist ENT intervention.",
+    "Key differential: Vestibular migraine (headache/photophobia, usually lacks progressive low-frequency hearing loss) and vestibular schwannoma (always exclude with MRI)."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Diagnose Meniere disease from recurrent spontaneous vertigo attacks lasting 20 minutes to 12 hours accompanied by fluctuating low-frequency sensorineural hearing loss, roaring tinnitus, and aural fullness; manage acute attacks with short-term vestibular suppressants (<=48 h), and prevent attacks with low-sodium diet (<1.5 to 2 g/day), caffeine/alcohol reduction, betahistine or thiazide diuretics, and intratympanic steroids for refractory cases.",
+    "During an acute attack, rule out posterior circulation stroke (perform HINTS exam if continuous vertigo; check for diplopia, ataxia, dysarthria, focal weakness).",
+    "Control acute vomiting and vertigo with short-course vestibular suppressants + antiemetics (limit to <=48 to 72 hours so central vestibular compensation is not blunted).",
+    "Refer to ENT for pure-tone audiometry (documenting fluctuating low-frequency SNHL) and MRI IAC/brain."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Pure-tone audiometry (serial audiograms showing fluctuating low-to-mid frequency SNHL >=30 dB in affected ear).",
+    "MRI brain & Internal Auditory Canals (mandatory once to exclude vestibular schwannoma, demyelination, or brainstem lesion).",
+    "Targeted blood tests only if bilateral/atypical: syphilis serology (VDRL/TPHA, otosyphilis mimics Meniere!), autoimmune screen, thyroid profile."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Acute vertigo attack: Rest in a quiet dark room, hydration, and short-term vestibular suppressant (meclizine, cinnarizine, prochlorperazine, or low-dose lorazepam) + antiemetic (ondansetron) for 24 to 72 hours ONLY.",
+    "1st-line lifestyle prophylaxis (all patients): Strict low-sodium diet (1,500 to 2,000 mg/day, evenly distributed), limit caffeine, alcohol, and nicotine, adequate hydration, and stress/sleep management.",
+    "Maintenance pharmacotherapy (if attacks persist despite diet): Betahistine (widely used in India/Europe) AND/OR diuretic (Hydrochlorothiazide-Triamterene or Acetazolamide) to reduce endolymphatic hydrops.",
+    "Refractory disabling vertigo (ENT): Intratympanic Dexamethasone (hearing-sparing, preferred first) -> Intratympanic Gentamicin (chemical labyrinthectomy, high vertigo control ~80 to 90% but ~20% hearing loss risk) -> vestibular rehabilitation for chronic imbalance."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Emergency admission for intractable vomiting/dehydration or any central neurological red flag (stroke).",
+    "ENT referral for audiometric confirmation, MRI IAC, Tumarkin drop attacks, or refractory vertigo needing intratympanic therapy."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Keeping patients on daily vestibular suppressants (cinnarizine, prochlorperazine, meclizine) long-term, prevents vestibular compensation and causes parkinsonism/falls in older adults.",
+    "Skipping MRI IAC and missing a vestibular schwannoma.",
+    "Failing to counsel driving/working-at-heights safety during active unpredictable attacks or Tumarkin drop attacks."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Acute attack (<=72 h max)",
+   "dose": "Prochlorperazine 5 to 10 mg PO/IM q6 to 8h (or 12.5 mg IM) OR Meclizine 25 mg PO q6 to 8h OR Cinnarizine 25 to 50 mg PO TID; add Ondansetron 4 to 8 mg PO/IV for severe vomiting; Lorazepam 0.5 to 1 mg SL/PO q8h for severe acute distress."
+  },
+  {
+   "name": "Maintenance prophylaxis",
+   "dose": "Betahistine 16 mg PO TID (start 8 to 16 mg TID; up to 48 mg/day) for 3 to 6+ months AND/OR Hydrochlorothiazide 25 mg + Triamterene 37.5 mg (or HCTZ 12.5 to 25 mg + K+ check) PO OD."
+  },
+  {
+   "name": "Refractory unilateral disease (ENT)",
+   "dose": "Intratympanic Dexamethasone 4 to 10 mg/mL (2 to 4 injections) before considering Intratympanic Gentamicin."
+  },
+  {
+   "name": "Child dose",
+   "dose": "Very rare in children; evaluate congenital inner ear anomalies/vestibular migraine first."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Avoid thiazide/triamterene if eGFR <30 (hyperkalaemia risk with triamterene); betahistine generally safe (caution in asthma/peptic ulcer)."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "Strict low-sodium diet and trigger avoidance; Meclizine 25 mg PO PRN is safest for acute attacks; avoid betahistine, diuretics, and intratympanic gentamicin."
+  }
+ ],
+ "sources": [
+  {
+   "org": "AAO-HNS",
+   "title": "Clinical Practice Guideline: Ménière's Disease",
+   "year": 2020,
+   "url": "https://doi.org/10.1177/0194599820909438"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

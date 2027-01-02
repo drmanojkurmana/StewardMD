@@ -1,0 +1,253 @@
+{
+  "id": "en3-facial-palsy",
+  "unit": "en3",
+  "level": "mbbs",
+  "minutes": 6,
+  "review": {
+    "status": "ai_drafted",
+    "verify": [
+      "AAO-HNS 2013 Bell's palsy prednisolone dosing (50 mg OD x 10 d or 60 mg OD x 5 d then taper 10 mg/day over 5 d) and optional valaciclovir 1 g TDS x 7 d / aciclovir 400 mg five times daily x 10 d ONLY with steroid from kb/clinical-protocols/bells-palsy.json",
+      "Ramsay Hunt syndrome valaciclovir 1 g TDS x 7 d / aciclovir 800 mg five times daily x 7 d from kb/clinical-protocols/herpes-zoster.json",
+      "Acoustic reflex topodiagnosis (proximal vs distal to stapedius branch) from docs/otos/rules-hearing.md rule H20"
+    ]
+  },
+  "competencies": ["EN4.16"],
+  "title": {
+    "en": "Facial nerve palsy: Bell's and beyond",
+    "hi": "फ़ेशियल नर्व पक्षाघात: बेल्स पाल्सी और अन्य कारण"
+  },
+  "idea": {
+    "en": "Test the forehead first to split central (forehead spared) from peripheral (forehead weak) facial palsy. Once other causes are excluded, Bell's palsy needs prednisolone within 72 hours, relentless eye protection and grading on the [[en3-hb]].",
+    "hi": "सेंट्रल (माथा सुरक्षित) और पेरिफ़ेरल (माथा कमज़ोर) पक्षाघात को अलग करने के लिए पहले माथा जाँचें। अन्य कारण खारिज होने पर बेल्स पाल्सी में 72 घंटे के भीतर प्रेडनिसोलोन, लगातार आँख की सुरक्षा और [[en3-hb]] पर ग्रेडिंग जरूरी है।"
+  },
+  "see": {
+    "img": "learn/media/en3-facial-palsy.webp",
+    "w": 960,
+    "h": 720,
+    "alt": {
+      "en": "Anatomical head illustration showing the facial nerve trunk dividing across facial muscles with markers at forehead paralysis, incomplete eye closure and drooping mouth corner.",
+      "hi": "सिर का शारीरिक चित्र जिसमें फ़ेशियल नर्व का ट्रंक चेहरे की मांसपेशियों पर बँटता है, साथ में माथे के पक्षाघात, आँख पूरी न बंद होने और मुँह के कोने के झुकने के निशान हैं।"
+    },
+    "caption": {
+      "en": "Lower motor neurone facial palsy involves the whole half of the face: forehead, eye closure and mouth corner.",
+      "hi": "लोअर मोटर न्यूरॉन फ़ेशियल पाल्सी पूरे आधे चेहरे को प्रभावित करती है: माथा, आँख बंद होना और मुँह का कोना।"
+    },
+    "credit": "StewardMD original",
+    "hotspots": [
+      {
+        "x": 0.39,
+        "y": 0.62,
+        "label": {
+          "en": "Facial nerve trunk",
+          "hi": "फ़ेशियल नर्व ट्रंक"
+        },
+        "note": {
+          "en": "Exits the skull through the stylomastoid foramen and enters the parotid gland. Always palpate the parotid for a mass before diagnosing Bell's palsy.",
+          "hi": "यह स्टाइलोमैस्टॉइड फ़ोरामेन से निकलकर पैरोटिड ग्रंथि में जाती है। बेल्स पाल्सी मानने से पहले पैरोटिड में गाँठ अवश्य टटोलें।"
+        }
+      },
+      {
+        "x": 0.65,
+        "y": 0.3,
+        "label": {
+          "en": "Forehead paralysis",
+          "hi": "माथे का पक्षाघात"
+        },
+        "note": {
+          "en": "Loss of eyebrow lift marks a lower motor neurone lesion. Upper motor neurone (stroke) spares the forehead because of bilateral cortical supply.",
+          "hi": "भौंह न उठा पाना लोअर मोटर न्यूरॉन चोट बताता है। स्ट्रोक (UMN) में दोनों ओर से तंत्रिका सप्लाई के कारण माथा सामान्य रहता है।"
+        }
+      },
+      {
+        "x": 0.67,
+        "y": 0.47,
+        "label": {
+          "en": "Incomplete eye closure",
+          "hi": "आँख पूरी बंद न होना"
+        },
+        "note": {
+          "en": "Lagophthalmos risks corneal drying and ulceration. Start daytime lubricating drops, night ointment and proper lid protection immediately.",
+          "hi": "लैगोफ्थैल्मोस से कॉर्निया सूखकर घाव बन सकता है। तुरंत दिन में लूब्रिकेटिंग ड्रॉप्स, रात में ऑइंटमेंट और आँख की सुरक्षा शुरू करें।"
+        }
+      },
+      {
+        "x": 0.64,
+        "y": 0.68,
+        "label": {
+          "en": "Drooping mouth corner",
+          "hi": "मुँह का कोना झुकना"
+        },
+        "note": {
+          "en": "Flattened nasolabial fold, drooling and weak smile occur on the paralysed side in both central and peripheral lesions.",
+          "hi": "सेंट्रल और पेरिफ़ेरल दोनों में प्रभावित तरफ नाक के पास की रेखा मिट जाती है और मुस्कान कमज़ोर होती है।"
+        }
+      }
+    ]
+  },
+  "why": {
+    "steps": [
+      {
+        "en": "Forehead test comes FIRST: ask the patient to raise both eyebrows. Unilateral weakness affecting forehead, eye and mouth indicates lower motor neurone (LMN) facial palsy; forehead sparing with weak lower face indicates upper motor neurone (UMN, stroke) palsy.",
+        "hi": "सबसे पहले माथे की जाँच करें: दोनों भौंहें ऊपर उठाने को कहें। माथा, आँख और मुँह तीनों कमज़ोर हों तो LMN पक्षाघात; माथा सामान्य रहे और केवल निचला चेहरा झुके तो UMN (स्ट्रोक) मानें।"
+      },
+      {
+        "en": "Always look inside the ear canal, on the palate and on the parotid gland before calling an LMN palsy idiopathic Bell's palsy (about 70% of cases). Check ALL cranial nerves and limbs too.",
+        "hi": "इसे बेल्स पाल्सी (लगभग 70% मामले) कहने से पहले कान की नली, तालु और पैरोटिड ग्रंथि ज़रूर देखें, और सभी कपाल तंत्रिकाओं व हाथ-पैरों की जाँच करें।"
+      },
+      {
+        "en": "Key mimics to catch: vesicles in the concha/canal or palate with severe pain, hearing loss or vertigo = Ramsay Hunt syndrome (herpes zoster oticus); ear discharge/fever/cholesteatoma = otitis media or mastoiditis; gradual onset, recurrent same-side palsy, twitching or parotid lump = tumour (order MRI); bilateral palsy = think Guillain-Barre syndrome, sarcoidosis, HIV, leprosy or leukaemia.",
+        "hi": "मुख्य कारण जो न चूकें: कान या तालु पर छाले + तेज़ दर्द/बहरापन/चक्कर = रैमसे हंट सिंड्रोम; कान बहना/बुखार/कोलेस्टियाटोमा = ओटाइटिस या मैस्टॉइडाइटिस; धीरे बढ़ना, बार-बार एक ही तरफ, या पैरोटिड गाँठ = ट्यूमर (MRI कराएँ); दोनों तरफ = GBS, सार्कॉइडोसिस, HIV, कुष्ठ रोग या ल्यूकेमिया सोचें।"
+      },
+      {
+        "en": "Topodiagnosis by branch: intact stapedial (acoustic) reflex suggests lesion distal to the nerve to stapedius; impaired taste on the anterior two-thirds of the tongue suggests involvement above the chorda tympani; reduced tearing suggests involvement at or above the geniculate ganglion (greater petrosal nerve).",
+        "hi": "शाखा अनुसार स्थान पहचान: एकाउस्टिक रिफ़्लेक्स मौजूद हो तो चोट स्टैपीडियस शाखा के नीचे है; जीभ के आगे दो-तिहाई हिस्से में स्वाद कम हो तो कॉर्डा टिम्पैनी से ऊपर; आँसू कम आएँ तो जेनिकुलेट गैंग्लियन स्तर या ऊपर की चोट।"
+      },
+      {
+        "en": "Bell's palsy treatment (age >=16, within 72 hours of onset): oral prednisolone 50 mg OD for 10 days, OR 60 mg OD for 5 days then reduce by 10 mg daily over 5 days. Do NOT give an antiviral alone. An antiviral may be added WITH the steroid after shared decision-making (valaciclovir 1 g PO TDS for 7 days or aciclovir 400 mg PO five times daily for 10 days). For Ramsay Hunt syndrome, give antiviral (valaciclovir 1 g PO TDS for 7 days or aciclovir 800 mg PO five times daily for 7 days) plus steroid and refer to ENT.",
+        "hi": "बेल्स पाल्सी इलाज (उम्र >=16, 72 घंटे के भीतर): प्रेडनिसोलोन 50 mg PO OD 10 दिन, या 60 mg OD 5 दिन फिर 10 mg/दिन घटाकर 5 दिन। अकेला एंटीवायरल कभी न दें। साझा निर्णय से स्टेरॉइड के साथ वैलासिक्लोविर 1 g TDS 7 दिन या एसीक्लोविर 400 mg दिन में 5 बार 10 दिन जोड़ सकते हैं। रैमसे हंट में एंटीवायरल (वैलासिक्लोविर 1 g TDS या एसीक्लोविर 800 mg दिन में 5 बार, 7 दिन) व स्टेरॉइड देकर ENT भेजें।"
+      },
+      {
+        "en": "Eye care saves vision: if eye closure is incomplete (lagophthalmos), prescribe frequent daytime lubricating drops, night ointment and outdoor glasses. Teach safe lid taping or moisture chamber at night so tape never scratches the cornea. Any eye pain, redness or blurred vision requires urgent ophthalmology review.",
+        "hi": "आँख की सुरक्षा दृष्टि बचाती है: आँख पूरी बंद न हो तो दिन में बार-बार लूब्रिकेटिंग ड्रॉप्स, रात में ऑइंटमेंट और बाहर चश्मा दें। रात में सुरक्षित टेप या मॉइश्चर चैंबर लगाना सिखाएँ। आँख में दर्द, लाली या धुँधला दिखने पर तुरंत नेत्र विशेषज्ञ को दिखाएँ।"
+      },
+      {
+        "en": "Do NOT order routine blood tests or imaging for typical Bell's palsy, and do NOT delay prednisolone waiting for tests. Refer for gadolinium MRI of the full facial nerve course if there is no recovery by 3 months, or sooner for new neurological signs. Most patients recover (early prednisolone raised 9-month complete recovery to 94.4% vs 81.6% without it in the Scottish Bell's palsy trial).",
+        "hi": "सामान्य बेल्स पाल्सी में अनावश्यक जाँच या स्कैन न कराएँ और जाँच के लिए प्रेडनिसोलोन में देर न करें। यदि 3 महीने में सुधार न हो तो पूरी फ़ेशियल नर्व का कॉन्ट्रास्ट MRI कराएँ। अधिकतर मरीज़ ठीक हो जाते हैं (समय पर प्रेडनिसोलोन से 9 महीने में पूर्ण सुधार 94.4% बनाम 81.6% रहा)।"
+      }
+    ],
+    "analogy": {
+      "en": "The facial nerve travels through a long, tight bony tunnel behind the ear. Swelling pinches the cable in the tunnel, and early steroid shrinks the swelling before the wire bruises permanently.",
+      "hi": "फ़ेशियल नर्व कान के पीछे एक लंबी, तंग हड्डी की सुरंग से गुजरती है। सूजन तार को दबा देती है, और समय पर दिया गया स्टेरॉइड स्थायी चोट से पहले सूजन घटाता है।"
+    }
+  },
+  "spot": [
+    {
+      "en": "Absent forehead creases on raising eyebrows confirm an LMN lesion; intact forehead creases with a drooping mouth flag a stroke.",
+      "hi": "भौंह उठाने पर माथे पर लकीरें न पड़ना LMN चोट बताता है; माथा ठीक रहे और केवल मुँह झुके तो स्ट्रोक की आशंका है।"
+    },
+    {
+      "en": "Grouped clear or crusted vesicles inside the conchal bowl or ear canal with facial palsy define Ramsay Hunt syndrome.",
+      "hi": "फ़ेशियल पाल्सी के साथ कान के अंदर या कॉन्का में छालों का गुच्छा रैमसे हंट सिंड्रोम की पहचान है।"
+    },
+    {
+      "en": "Synkinesis (cheek twitching when blinking) and 'crocodile tears' (tearing while eating) reflect aberrant nerve regeneration after severe injury.",
+      "hi": "पलक झपकने पर गाल खिंचना या खाते समय आँसू आना ('मगरमच्छ के आँसू') गंभीर चोट के बाद गलत तंत्रिका जुड़ाव दर्शाते हैं।"
+    }
+  ],
+  "todo": [
+    {
+      "en": "Record the baseline House-Brackmann grade (I normal to VI total paralysis) and check whether the eye closes completely.",
+      "hi": "पहली जाँच में हाउस-ब्रैकमैन ग्रेड (I सामान्य से VI पूर्ण पक्षाघात) और आँख बंद होने की स्थिति दर्ज करें।"
+    },
+    {
+      "en": "In India, always check for anaesthetic skin patches, thickened nerves (leprosy), HIV risk and ear discharge (TB otitis media) in atypical or bilateral palsy.",
+      "hi": "भारत में असामान्य या दोनों तरफ की पाल्सी में सुन्न त्वचा के धब्बे व मोटी नस (कुष्ठ रोग), HIV और कान बहना (TB) जरूर जाँचें।"
+    }
+  ],
+  "remember": {
+    "en": "Forehead involved = LMN; inspect ear and parotid first. Typical Bell's palsy gets prednisolone within 72 hours (never antiviral alone), eye lubrication day and night, and MRI if no recovery by 3 months.",
+    "hi": "माथा शामिल हो तो LMN; पहले कान व पैरोटिड देखें। सामान्य बेल्स पाल्सी में 72 घंटे में प्रेडनिसोलोन (अकेला एंटीवायरल नहीं), दिन-रात आँख की नमी, और 3 महीने में सुधार न हो तो MRI कराएँ।"
+  },
+  "check": [
+    {
+      "q": {
+        "en": "A 34-year-old woman wakes up unable to raise her left eyebrow, fully close her left eye or smile on the left. Ear canal, palate, parotid and limbs are normal. Symptom onset was 18 hours ago. What is the best core treatment?",
+        "hi": "34 वर्षीय महिला की बाईं भौंह नहीं उठ रही, बाईं आँख पूरी बंद नहीं होती और बाएँ मुँह का कोना झुका है। कान, तालु, पैरोटिड व अंग सामान्य हैं। लक्षण 18 घंटे पहले शुरू हुए। मुख्य इलाज क्या है?"
+      },
+      "o": [
+        {
+          "en": "Oral prednisolone plus eye lubrication",
+          "hi": "मौखिक प्रेडनिसोलोन और आँख की नमी"
+        },
+        {
+          "en": "Oral aciclovir alone for ten days",
+          "hi": "दस दिन केवल मौखिक एसीक्लोविर"
+        },
+        {
+          "en": "Urgent gadolinium brain MRI first",
+          "hi": "पहले तुरंत कॉन्ट्रास्ट ब्रेन MRI"
+        },
+        {
+          "en": "Intravenous thrombolysis protocol",
+          "hi": "तुरंत IV थ्रॉम्बोलिसिस प्रोटोकॉल"
+        }
+      ],
+      "a": 0,
+      "why": {
+        "en": "This is typical Bell's palsy within 72 hours: start oral prednisolone immediately (50 mg OD for 10 days, or 60 mg OD for 5 days then taper) plus daytime drops and night ointment. Aciclovir alone (the nearest wrong medical option) is ineffective without a steroid.",
+        "hi": "यह 72 घंटे के भीतर की सामान्य बेल्स पाल्सी है: तुरंत प्रेडनिसोलोन और आँख की सुरक्षा (ड्रॉप्स व ऑइंटमेंट) शुरू करें। बिना स्टेरॉइड अकेला एसीक्लोविर (निकटतम गलत विकल्प) असरदार नहीं है।"
+      }
+    },
+    {
+      "q": {
+        "en": "A 58-year-old man has sudden right mouth drooping, yet raises both eyebrows symmetrically and closes both eyes tightly. What is the likely lesion site?",
+        "hi": "58 वर्षीय पुरुष के दाएँ मुँह का कोना अचानक झुक गया है, पर दोनों भौंहें बराबर उठती हैं और आँखें पूरी बंद होती हैं। चोट का संभावित स्थान क्या है?"
+      },
+      "o": [
+        {
+          "en": "Right stylomastoid foramen exit",
+          "hi": "दायाँ स्टाइलोमैस्टॉइड फ़ोरामेन"
+        },
+        {
+          "en": "Left upper motor neurone pathway",
+          "hi": "बायाँ अपर मोटर न्यूरॉन मार्ग"
+        },
+        {
+          "en": "Right chorda tympani nerve branch",
+          "hi": "दाईं कॉर्डा टिम्पैनी तंत्रिका शाखा"
+        },
+        {
+          "en": "Right parotid superficial tissue",
+          "hi": "दाईं पैरोटिड ग्रंथि का ऊपरी भाग"
+        }
+      ],
+      "a": 1,
+      "why": {
+        "en": "Forehead sparing with contralateral lower facial weakness indicates an upper motor neurone (central stroke) lesion in the opposite cerebral hemisphere until proved otherwise. Stylomastoid foramen injury (the nearest wrong peripheral option) paralyses the forehead, eye and mouth together.",
+        "hi": "माथे का सुरक्षित रहना और निचले चेहरे में कमज़ोरी विपरीत मस्तिष्क गोलार्द्ध के UMN (स्ट्रोक) को दर्शाता है। स्टाइलोमैस्टॉइड फ़ोरामेन की चोट (निकटतम गलत विकल्प) में माथा, आँख और मुँह तीनों प्रभावित होते हैं।"
+      }
+    },
+    {
+      "q": {
+        "en": "A patient with left facial weakness also has severe ear pain and grouped vesicles in the left conchal bowl. What is the diagnosis?",
+        "hi": "बाएँ चेहरे की कमज़ोरी के साथ मरीज़ को कान में तेज़ दर्द और बाएँ कॉन्का में छालों का गुच्छा है। निदान क्या है?"
+      },
+      "o": [
+        {
+          "en": "Idiopathic typical Bell's palsy",
+          "hi": "साधारण इडियोपैथिक बेल्स पाल्सी"
+        },
+        {
+          "en": "Acute simple diffuse otitis externa",
+          "hi": "साधारण एक्यूट ओटाइटिस एक्सटर्ना"
+        },
+        {
+          "en": "Ramsay Hunt herpes zoster oticus",
+          "hi": "रैमसे हंट हर्पीज़ ज़ोस्टर ओटिकस"
+        },
+        {
+          "en": "Acute coalescent mastoiditis sign",
+          "hi": "एक्यूट कोलेसेंट मैस्टॉइडाइटिस"
+        }
+      ],
+      "a": 2,
+      "why": {
+        "en": "LMN facial palsy with painful ear vesicles is Ramsay Hunt syndrome (varicella-zoster reactivation at the geniculate ganglion), treated with an antiviral plus steroid and ENT review. Idiopathic Bell's palsy (the nearest wrong option) has no ear or palate vesicles.",
+        "hi": "छालों और तेज़ दर्द के साथ LMN फ़ेशियल पाल्सी रैमसे हंट सिंड्रोम है, जिसमें एंटीवायरल के साथ स्टेरॉइड और ENT परामर्श चाहिए। सामान्य बेल्स पाल्सी (निकटतम गलत विकल्प) में छाले नहीं मिलते।"
+      }
+    }
+  ],
+  "test": {
+    "mcqTopic": "facial-nerve"
+  },
+  "glossary": [
+    "en3-hb"
+  ],
+  "sources": [
+    "AAO-HNSF. Clinical practice guideline: Bell's palsy (2013). https://aao-hnsfjournals.onlinelibrary.wiley.com/doi/10.1177/0194599813505967",
+    "Sullivan FM, et al. Early treatment with prednisolone or acyclovir in Bell's palsy, N Engl J Med (2007;357:1598-1605). https://pubmed.ncbi.nlm.nih.gov/17942873/",
+    "Engstrom M, et al. Prednisolone and valaciclovir in Bell's palsy, Lancet Neurol (2008). https://pubmed.ncbi.nlm.nih.gov/18849193/",
+    "StewardMD reviewed protocols kb/clinical-protocols/bells-palsy.json and kb/clinical-protocols/herpes-zoster.json.",
+    "StewardMD Otos rules docs/otos/rules-ear.md (rule E28) and docs/otos/rules-hearing.md (rule H20)."
+  ]
+}

@@ -1,6 +1,7 @@
 {
   "id": "nasopharyngeal_carcinoma",
   "name": "Nasopharyngeal carcinoma",
+  "hyTerms": ["fossa of Rosenmuller","Eustachian tube opening","Epstein-Barr virus","preserved salted foods","nitrosamines","middle ear effusion","skull base foramina","cavernous sinus","bilateral cervical lymph node metastasis","painless neck lump","Unilateral serous otitis media","blood-stained nasal or postnasal discharge","cranial nerve palsies","diplopia","facial numbness","endoscopic examination and biopsy","plasma EBV DNA levels","MRI of the nasopharynx","Fine needle aspiration","Audiometry and tympanometry","Juvenile nasopharyngeal angiofibroma","Thornwaldt cyst","Radical intensity-modulated radiotherapy","Concurrent platinum-based chemoradiotherapy","anti-PD-1 immune checkpoint inhibitors","Salvage nasopharyngectomy","neck dissection","plasma Epstein-Barr virus DNA monitoring","xerostomia","Trismus"],
   "aliases": [
     "NPC",
     "nasopharyngeal cancer",
@@ -59,13 +60,15 @@
       "Overlooking cranial nerve findings as unrelated"
     ],
     "references": [
-      "Dhingra, Diseases of Ear, Nose and Throat"
+      "Dhingra, Diseases of Ear, Nose and Throat",
+      "JUPITER-02 trial and FDA approval of toripalimab for nasopharyngeal carcinoma (Oct 2023)",
+      "FDA approval of penpulimab for nasopharyngeal carcinoma, 2025"
     ],
     "crossLinks": [],
     "management": [
       "Radical intensity-modulated radiotherapy as the primary curative treatment for localised disease",
       "Concurrent platinum-based chemoradiotherapy, with induction or adjuvant chemotherapy, for locoregionally advanced tumours",
-      "Platinum-based systemic chemotherapy and anti-PD-1 immune checkpoint inhibitors for recurrent or metastatic disease",
+      "Gemcitabine-cisplatin with an anti-PD-1 antibody such as toripalimab or penpulimab (FDA 2025) as first-line treatment for recurrent or metastatic disease (JUPITER-02; FDA approved Oct 2023), with PD-1 monotherapy after platinum failure",
       "Salvage nasopharyngectomy, neck dissection or re-irradiation for local or nodal recurrence",
       "Supportive care for treatment toxicity, including pre-radiotherapy dental assessment and management of mucositis, xerostomia and nutrition",
       "Coordination through a head and neck oncology multidisciplinary team",
@@ -110,6 +113,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of nasopharyngeal carcinoma."
+    },
+    {
+      "id": "nasopharyngeal_carcinoma-nasopharyngeal-carcinoma-npc-total-management-nccn-asco-csco",
+      "title": "Nasopharyngeal Carcinoma (NPC) Total Management (NCCN / ASCO-CSCO)",
+      "page": "/kb/pathways/nasopharyngeal-carcinoma-npc-total-management-nccn-asco-csco.html"
     }
   ],
   "tables": [
@@ -157,11 +165,6 @@
       "id": "c1",
       "label": "Dhingra, Diseases of Ear, Nose and Throat",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 181-2",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -299,7 +302,7 @@
           "parameter": "Recurrent or metastatic disease",
           "cells": [
             {
-              "text": "Platinum-based chemotherapy and anti-PD-1 immune checkpoint inhibitors"
+              "text": "Gemcitabine-cisplatin with toripalimab first line; PD-1 inhibitor alone after platinum"
             }
           ],
           "cite": "c1"
@@ -560,7 +563,7 @@
         {
           "id": "n9",
           "type": "action",
-          "text": "Platinum chemotherapy and anti-PD-1 inhibitors for recurrent or metastatic disease",
+          "text": "Gemcitabine-cisplatin with an anti-PD-1 inhibitor for recurrent or metastatic disease",
           "cite": "c1"
         },
         {
@@ -633,6 +636,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "nasopharyngeal-carcinoma-fig1",
+      "type": "image",
+      "title": "Nasopharyngeal Carcinoma Presentation Triad",
+      "src": "v1/kb/media/nasopharyngeal-carcinoma-fig1.webp",
+      "alt": "Sagittal nasopharynx shows fossa tumor with endoscopy inset beside neck nodes, ear obstruction and nasal diagrams.",
+      "caption": "Nasopharyngeal tumor anatomy, nodal and otologic panels. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

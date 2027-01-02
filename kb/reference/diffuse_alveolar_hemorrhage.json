@@ -1,6 +1,7 @@
 {
   "id": "diffuse_alveolar_hemorrhage",
   "name": "Diffuse alveolar haemorrhage",
+  "hyTerms": ["alveolar-capillary basement membrane","pulmonary capillaritis","neutrophilic inflammation","fibrinoid necrosis","ANCA-associated vasculitis","anti-glomerular basement membrane disease","bland haemorrhage","mitral stenosis","idiopathic pulmonary haemosiderosis","diffuse alveolar damage","diffuse alveolar infiltrates","hypoxaemia","Haemoptysis","falling haematocrit","bronchoalveolar lavage","progressively bloodier fluid on sequential aliquots","haemosiderin-laden macrophages","anti-GBM (Goodpasture) disease","pulmonary-renal syndrome","diffusing capacity for carbon monoxide","Immunosuppression","acute kidney injury","Massive haemorrhage","haemodynamic compromise","glomerulonephritis","carbon monoxide transfer factor","anti-GBM antibody","antinuclear antibody","complement testing","High-resolution CT","diffuse ground-glass opacity","consolidation","Cardiogenic pulmonary oedema","acute respiratory distress syndrome","Pulmonary embolism with infarction","Acute eosinophilic pneumonia","high-dose corticosteroids","cyclophosphamide","rituximab","plasma exchange"],
   "aliases": [
     "DAH",
     "alveolar haemorrhage syndrome",
@@ -57,12 +58,15 @@
     ],
     "references": [
       "Murray & Nadel's Textbook of Respiratory Medicine",
-      "Fishman's Pulmonary Diseases and Disorders"
+      "Fishman's Pulmonary Diseases and Disorders",
+      "KDIGO 2024 ANCA Vasculitis Work Group. KDIGO 2024 Clinical Practice Guideline for the Management of Antineutrophil Cytoplasmic Antibody (ANCA)-Associated Vasculitis. Kidney Int 2024;105(3S)",
+      "Walsh M, Merkel PA, Peh CA, et al. Plasma Exchange and Glucocorticoids in Severe ANCA-Associated Vasculitis (PEXIVAS). N Engl J Med 2020;382(7):622-631"
     ],
     "crossLinks": [],
     "management": [
       "Initiate prompt high-dose corticosteroids for suspected immune-mediated capillaritis, with additional immunosuppression such as cyclophosphamide or rituximab",
-      "Add plasma exchange for anti-GBM Goodpasture disease and severe ANCA-associated vasculitis, particularly with renal involvement",
+      "In ANCA vasculitis, a reduced-dose glucocorticoid taper was as effective as standard dosing with fewer serious infections (PEXIVAS), and avacopan may replace much of the glucocorticoid where toxicity is a concern (KDIGO 2024)",
+      "Add plasma exchange for anti-GBM disease; in ANCA-associated vasculitis consider it when haemorrhage causes hypoxaemia or creatinine is above 300 micromol/L (KDIGO 2024), since PEXIVAS found no overall reduction in death or end-stage kidney disease",
       "Support gas exchange with supplemental oxygen and mechanical ventilation when hypoxaemia is severe",
       "Correct coagulopathy and treat bland-haemorrhage causes such as raised pulmonary venous pressure",
       "Withdraw offending drugs or toxins and treat any underlying infection driving diffuse alveolar damage",
@@ -108,6 +112,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of diffuse alveolar haemorrhage."
+    },
+    {
+      "id": "diffuse_alveolar_hemorrhage-diffuse-alveolar-haemorrhage-dah-total-management-ats-eular-kdigo-bsr",
+      "title": "Diffuse Alveolar Haemorrhage (DAH) Total Management (ATS / EULAR / KDIGO / BSR)",
+      "page": "/kb/pathways/diffuse-alveolar-haemorrhage-dah-total-management-ats-eular-kdigo-bsr.html"
     }
   ],
   "tables": [
@@ -155,11 +164,6 @@
       "id": "c1",
       "label": "Murray & Nadel's Textbook of Respiratory Medicine / Fishman's Pulmonary Diseases and Disorders",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 261-3",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -297,7 +301,7 @@
           "parameter": "Plasma exchange",
           "cells": [
             {
-              "text": "Anti-GBM disease and severe ANCA vasculitis with renal involvement"
+              "text": "Anti-GBM disease; in ANCA vasculitis consider with hypoxaemic haemorrhage or creatinine above 300 micromol/L (KDIGO 2024)"
             }
           ],
           "cite": "c1"
@@ -544,7 +548,7 @@
         {
           "id": "n9",
           "type": "action",
-          "text": "Plasma exchange for anti-GBM disease or severe ANCA vasculitis with renal involvement",
+          "text": "Plasma exchange for anti-GBM disease; consider in ANCA vasculitis with hypoxaemia or creatinine above 300 micromol/L",
           "cite": "c1"
         },
         {
@@ -639,6 +643,15 @@
       "alt": "A composite image showing three progressively bloodier bronchoalveolar lavage aliquots, a microscopic view of haemosiderin-laden macrophages, and a microscopic view of pulmonary capillaritis.",
       "caption": "Bronchoalveolar lavage and histology reveal key diagnostic features of diffuse alveolar haemorrhage. Illustration: StewardMD original.",
       "ar": 1.8349
+    },
+    {
+      "id": "diffuse-alveolar-hemorrhage-fig2",
+      "type": "image",
+      "title": "Diffuse Alveolar Haemorrhage on CT",
+      "src": "v1/kb/media/diffuse-alveolar-hemorrhage-fig2.webp",
+      "alt": "Side by side axial and coronal chest CT with arrows marking diffuse ground glass, alveolar consolidation, crazy paving and spared bases.",
+      "caption": "Axial and coronal chest CT showing ground glass, consolidation and crazy paving. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

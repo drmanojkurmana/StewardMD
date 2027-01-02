@@ -3,7 +3,7 @@
  "module": "sgm-mechanical-ventilation",
  "subject": "ss-general-medicine",
  "title": "Mechanical ventilation and oxygen therapy: core principles for exams",
- "minutes": 5,
+ "minutes": 6,
  "steps": [
   {
    "tx": "Positive pressure raises intrathoracic pressure, which lowers venous return and can cause hypotension, especially when **PEEP** is raised. PEEP keeps alveoli open and improves oxygenation by recruiting collapsed lung. Ventilator-induced lung injury is limited by tidal volumes of 8 mL/kg or less in ARDS, and by avoiding high plateau pressures.",
@@ -68,6 +68,17 @@
    }
   },
   {
+   "tx": "The drawing shows heated **high-flow nasal oxygen** flowing through a nasal cannula into open airways and down to recruited alveoli, with a finger probe tracking saturation. A heart inset warns that raised intrathoracic pressure lowers **venous return** and blood pressure when **PEEP** climbs. The lesson pairs conservative oxygen targeting with this haemodynamic cost, so remember that better oxygenation can still drop preload and cause hypotension.",
+   "say": "This illustration shows a patient receiving heated high-flow nasal oxygen through a nasal cannula, with airflow reaching recruited alveoli and a saturation probe on the finger. A heart inset warns that high positive pressure inside the chest reduces venous return through the vena cava, so blood pressure can fall when PEEP rises. The lesson keeps oxygen targets conservative and pairs high-flow support for selected hypoxaemic patients with this haemodynamic warning. Watch the circulation whenever pressure support increases.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/sgm-mechanical-ventilation-gen1.webp",
+    "alt": "Illustration shows nasal high flow oxygen delivery with lung, heart and saturation monitor insets.",
+    "caption": "Nasal high flow support with lung recruitment and circulation warning, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "The **rapid shallow breathing index** is respiratory rate divided by tidal volume in litres, defined by Yang and Tobin. A value above 105 breaths per minute per litre predicts likely weaning failure. Before extubation, a **cuff leak test** checks that the airway is patent and laryngeal oedema is absent. Prophylactic steroids and post-extubation NIV in high-risk COPD patients reduce reintubation.",
    "say": "The rapid shallow breathing index is respiratory rate divided by tidal volume in litres, as defined by Yang and Tobin. A value above 105 predicts likely weaning failure. Before extubation, a cuff leak test checks that the airway is patent. Prophylactic steroids and post-extubation non-invasive ventilation in high-risk patients reduce reintubation.",
    "vis": {
@@ -115,6 +126,47 @@
     "alt": "Diagram showing a normal EtCO2 waveform (35-45 mmHg) and a sudden disappearance of the waveform, indicating endotracheal tube dislodgement.",
     "caption": "End-tidal CO2 monitoring: normal waveform and sudden disappearance indicating tube dislodgement",
     "ar": 1.8349
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Mechanical ventilation questions test ARDS lung-protective strategies, intrinsic PEEP management in obstructive lung disease, and weaning parameters. Standard ARDS protocol mandates low tidal volume at 6 mL per kilogram predicted body weight and plateau pressure under 30 cmH2O. Auto-PEEP requires prolonged expiratory time and reduced respiratory rate.",
+   "say": "High-yield for the exam: Mechanical ventilation questions test ARDS lung-protective strategies, intrinsic PEEP management in obstructive lung disease, and weaning parameters. Standard ARDS protocol mandates low tidal volume at 6 mL per kilogram predicted body weight and plateau pressure under 30 cmH2O. Auto-PEEP requires prolonged expiratory time and reduced respiratory rate.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "ARDS tidal volume",
+      "Target 6 mL/kg predicted body weight to prevent volutrauma"
+     ],
+     [
+      "Plateau pressure",
+      "Keep below 30 cmH2O to prevent alveolar barotrauma"
+     ],
+     [
+      "Prone positioning",
+      "Improves survival in severe ARDS with PaO2/FiO2 below 150"
+     ],
+     [
+      "Auto-PEEP detection",
+      "End-expiratory hold measures trapped intrathoracic gas pressure"
+     ],
+     [
+      "Obstructive strategy",
+      "Prolong expiratory time by decreasing respiratory rate and flow"
+     ],
+     [
+      "Rapid shallow index",
+      "f/Vt under 105 predicts successful extubation trial"
+     ],
+     [
+      "Oxygen toxicity",
+      "Titrate FiO2 below 0.60 once patient is stabilized"
+     ]
+    ]
    }
   }
  ],

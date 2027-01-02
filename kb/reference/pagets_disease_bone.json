@@ -1,6 +1,7 @@
 {
   "id": "pagets_disease_bone",
   "name": "Paget's Disease of Bone",
+  "hyTerms": ["RANK ligand (RANKL)","IL-6","Bcl-2","SQSTM1/p62 mutation","TNFRSF11A/RANK","alkaline phosphatase (ALP)","blade of grass","mosaic of woven and lamellar bone","cotton wool","osteoporosis circumscripta","picture frame","'ivory' vertebra","brim sign","protrusio acetabuli","frontal bossing","platybasia","overt high-output heart failure","osteosarcoma","N-telopeptide","C-telopeptide","P1NP","99mTc bone scan","zoledronic acid","risedronate","calcium and vitamin D repletion","hearing loss","long-bone bowing","calcium and phosphate levels are normal","pelvis, vertebral bodies, skull, femur","cranial nerve palsies"],
   "system": "Endocrine / Metabolic Bone",
   "class": "non_infective",
   "chapter": 424,
@@ -68,11 +69,12 @@
     ],
     "severityClassification": "Harrison does not give a formal staging system. Disease activity is gauged by the extent of skeletal involvement and the degree of bone-turnover marker elevation (notably total ALP, with ALP roughly four times above normal cited as marking high activity and cardiovascular risk when 15-35% of the skeleton is involved). Pathologically the disease evolves through three phases that may coexist: an osteolytic phase, an active mixed (woven-bone) phase, and a final sclerotic 'burned-out' phase (p.3313-3314).",
     "references": [
-      "Harrison 22e p.3311-3314"
+      "Harrison 22e p.3311-3314",
+      "Ralston SH et al: Diagnosis and management of Paget's disease of bone in adults: a clinical guideline. J Bone Miner Res 34:579, 2019"
     ],
     "crossLinks": [],
     "management": [
-      "Normalise the accelerated bone turnover with a potent bisphosphonate, intravenous zoledronic acid being first-line, or an oral aminobisphosphonate such as risedronate",
+      "Treat pagetic bone pain with a bisphosphonate, a single intravenous zoledronic acid infusion being preferred, or an oral aminobisphosphonate such as risedronate, aiming at symptoms rather than at normalising alkaline phosphatase, since treating to a marker target has not been shown to prevent fracture, deformity, hearing loss or arthritis (2019 guideline)",
       "Ensure calcium and vitamin D repletion before intravenous bisphosphonate to avoid hypocalcaemia",
       "Control bone pain with analgesia, recognising that much pain also responds to antiresorptive therapy",
       "Monitor disease activity and treatment response with total or bone-specific alkaline phosphatase, or P1NP",
@@ -104,7 +106,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: Normalise the accelerated bone turnover with a potent bisphosphonate, intravenous zoledronic acid being first-line, or an oral aminobisphosphonate such as risedronate"
+          "action": "Targeted management: Treat pagetic bone pain with a bisphosphonate, a single intravenous zoledronic acid infusion being preferred, or an oral aminobisphosphonate such as risedronate, aiming at symptoms rather than at normalising alkaline phosphatase, since treating to a marker target has not been shown to prevent fracture, deformity, hearing loss or arthritis (2019 guideline)"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -112,6 +114,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of paget's disease of bone."
+    },
+    {
+      "id": "pagets_disease_bone-paget-s-disease-of-bone-total-management-endocrine-society-paget-s-assoc-nice",
+      "title": "Paget's Disease of Bone Total Management (Endocrine Society / Paget's Assoc / NICE)",
+      "page": "/kb/pathways/paget-s-disease-of-bone-total-management-endocrine-society-paget-s-assoc-nice.html"
     }
   ],
   "tables": [
@@ -141,7 +148,7 @@
         ],
         [
           "Management Strategy",
-          "Normalise the accelerated bone turnover with a potent bisphosphonate, intravenous zoledronic acid being first-line, or an oral",
+          "Treat pagetic bone pain with a bisphosphonate, a single intravenous zoledronic acid infusion being preferred, or an oral",
           "Core treatment modality"
         ],
         [
@@ -165,11 +172,6 @@
       "label": "Merck Manual Professional, Paget Disease of Bone",
       "kind": "web",
       "url": "https://www.merckmanuals.com/professional/musculoskeletal-and-connective-tissue-disorders/paget-disease-of-bone/paget-disease-of-bone"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 354-5",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -406,7 +408,7 @@
           "parameter": "Indications to treat",
           "cells": [
             {
-              "text": "Pagetic pain, risk of complications at skull, spine or weight-bearing bone, before surgery at a pagetic site, or bone ALP over 2 times normal"
+              "text": "Pagetic bone pain; older guidance also treated disease at skull, spine or weight-bearing sites or a raised ALP, but the 2019 guideline found too little evidence that this prevents complications"
             },
             {
               "text": "Localized asymptomatic disease may not need treatment"
@@ -625,6 +627,17 @@
           "label": "No"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "pagets-disease-bone-fig1",
+      "type": "image",
+      "title": "Paget Disease of Bone Pathology",
+      "src": "v1/kb/media/pagets-disease-bone-fig1.webp",
+      "alt": "Medical diagram and histology of Paget disease showing cortical thickening, coarse trabeculae, mosaic bone with cement lines, and multinucleated osteoclasts.",
+      "caption": "Illustration and histologic view of Paget disease demonstrating cortical thickening and mosaic bone. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

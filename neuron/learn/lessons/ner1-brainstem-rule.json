@@ -1,0 +1,163 @@
+{
+ "id": "ner1-brainstem-rule",
+ "unit": "ner1",
+ "level": "resident",
+ "minutes": 6,
+ "review": {
+  "status": "ai_drafted",
+  "verify": [
+   "Midline: motor, vibration, MLF, eye and tongue nuclei. Side: pain, sympathetic, cerebellar."
+  ]
+ },
+ "competencies": [],
+ "title": {
+  "en": "Crossed signs place the brainstem",
+  "hi": "उल्टे संकेत brainstem बताते हैं"
+ },
+ "idea": {
+  "en": "A cranial nerve on one side with the body on the other means the brainstem. The nerve gives the level and the side.",
+  "hi": "एक ओर cranial nerve और दूसरी ओर शरीर का मतलब brainstem। Nerve स्तर और साइड दोनों बताती है।"
+ },
+ "see": {
+  "diagram": "diagrams/ner1-brainstem-rule.svg",
+  "w": 320,
+  "h": 300,
+  "alt": {
+   "en": "Section of the medulla with the lateral part marked red on the patient's right and the medial part red on the left.",
+   "hi": "Medulla का काट: मरीज़ के दाईं ओर बाहरी भाग और बाईं ओर भीतरी भाग लाल।"
+  },
+  "caption": {
+   "en": "Right lateral and left medial lesions of the medulla, drawn together to compare them.",
+   "hi": "Medulla के दायाँ बाहरी और बायाँ भीतरी लीज़न, तुलना के लिए साथ में।"
+  },
+  "credit": "Original drawing, Neûron (MAIKNOWLEDGE LLP)",
+  "hotspots": [
+   {
+    "x": 0.3,
+    "y": 0.55,
+    "label": {
+     "en": "Lateral",
+     "hi": "बाहरी"
+    },
+    "note": {
+     "en": "Pain path, face pain, sympathetic fibres, balance, palate. No weakness of the limbs.",
+     "hi": "दर्द का रास्ता, चेहरे का दर्द, sympathetic fibres, संतुलन, तालु। हाथ-पैर कमज़ोर नहीं।"
+    }
+   },
+   {
+    "x": 0.55,
+    "y": 0.45,
+    "label": {
+     "en": "Medial",
+     "hi": "भीतरी"
+    },
+    "note": {
+     "en": "Motor path, vibration path, and the tongue.",
+     "hi": "Motor रास्ता, कंपन का रास्ता, और जीभ।"
+    }
+   }
+  ]
+ },
+ "why": {
+  "steps": [
+   {
+    "en": "Use the nerve for the level: third and fourth in the midbrain, fifth to eighth in the pons, ninth to twelfth in the medulla.",
+    "hi": "Nerve से स्तर पहचानें: third और fourth midbrain में, fifth से eighth pons में, ninth से twelfth medulla में।"
+   },
+   {
+    "en": "Four things lie near the midline: the motor path, the vibration path, the MLF, and the motor nuclei of nerves 3, 4, 6 and 12.",
+    "hi": "चार चीज़ें मध्य रेखा के पास हैं: motor रास्ता, कंपन का रास्ता, MLF, और nerve 3, 4, 6, 12 के motor nuclei।"
+   },
+   {
+    "en": "Four things lie at the side: the pain path, face pain, the sympathetic fibres and the path to the cerebellum.",
+    "hi": "चार चीज़ें बगल में हैं: दर्द का रास्ता, चेहरे का दर्द, sympathetic fibres और cerebellum का रास्ता।"
+   },
+   {
+    "en": "The branches near the midline and those at the side come from different arteries, so strokes respect this split.",
+    "hi": "मध्य रेखा के पास और बगल की शाखाएँ अलग धमनियों से आती हैं, इसलिए स्ट्रोक इस बँटवारे को मानते हैं।"
+   }
+  ],
+  "analogy": {
+   "en": "The brainstem is a building. The nerve tells you the floor, and medial or lateral tells you the room.",
+   "hi": "Brainstem एक इमारत है। Nerve मंज़िल बताती है, और भीतरी या बाहरी कमरा बताता है।"
+  }
+ },
+ "spot": [
+  {
+   "en": "In acute vertigo always look at the palate, the pupils and pain on the face. They turn dizziness into a lateral medullary stroke.",
+   "hi": "अचानक चक्कर में तालु, पुतली और चेहरे का दर्द ज़रूर जाँचें। इनसे चक्कर lateral medulla का स्ट्रोक साबित होता है।"
+  }
+ ],
+ "todo": [
+  {
+   "en": "Cut the lateral and then the medial medulla. No sign is shared by both.",
+   "hi": "पहले बाहरी, फिर भीतरी medulla काटें। दोनों में एक भी संकेत साझा नहीं है।"
+  }
+ ],
+ "remember": {
+  "en": "Midline: motor, vibration, MLF, eye and tongue nuclei. Side: pain, sympathetic, cerebellar.",
+  "hi": "मध्य: motor, कंपन, MLF, आँख और जीभ के nuclei। बगल: दर्द, sympathetic, cerebellar।"
+ },
+ "check": [
+  {
+   "q": {
+    "en": "Left third nerve palsy with right face, arm and leg weakness. Where?",
+    "hi": "बाईं third nerve palsy के साथ दायाँ चेहरा, हाथ और पैर कमज़ोर। कहाँ?"
+   },
+   "o": [
+    {
+     "en": "Left midbrain",
+     "hi": "बायाँ midbrain"
+    },
+    {
+     "en": "Right midbrain",
+     "hi": "दायाँ midbrain"
+    },
+    {
+     "en": "Left pons",
+     "hi": "बायाँ pons"
+    }
+   ],
+   "a": 0,
+   "why": {
+    "en": "The nerve is hit on its own side, and the motor path has yet to cross.",
+    "hi": "Nerve अपनी ओर कटी है, और motor रास्ता अभी पार नहीं हुआ।"
+   }
+  },
+  {
+   "q": {
+    "en": "Pain is lost on the right face and the left body. Is the limb power normal?",
+    "hi": "दाएँ चेहरे और बाएँ शरीर पर दर्द गया। हाथ-पैर की ताकत सामान्य होगी?"
+   },
+   "o": [
+    {
+     "en": "Yes, the motor path is medial",
+     "hi": "हाँ, motor रास्ता भीतर है"
+    },
+    {
+     "en": "No, the left side is weak",
+     "hi": "नहीं, बाईं ओर कमज़ोर"
+    },
+    {
+     "en": "No, the right side is weak",
+     "hi": "नहीं, दाईं ओर कमज़ोर"
+    }
+   ],
+   "a": 0,
+   "why": {
+    "en": "This is the lateral medulla. The pyramid lies in the medial part and is spared.",
+    "hi": "यह lateral medulla है। Pyramid भीतरी भाग में है और बच जाता है।"
+   }
+  }
+ ],
+ "test": {
+  "clinic": "lesion"
+ },
+ "glossary": [],
+ "sources": [
+  "Lateral Medullary Syndrome (Wallenberg Syndrome). StatPearls, NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK551670/",
+  "Medial Medullary Syndrome. StatPearls, NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK560590/",
+  "Weber Syndrome. StatPearls, NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK559158/",
+  "Vertebrobasilar Stroke. StatPearls, NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK556084/"
+ ]
+}

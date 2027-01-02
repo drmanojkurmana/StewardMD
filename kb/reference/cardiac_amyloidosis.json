@@ -1,6 +1,7 @@
 {
   "id": "cardiac_amyloidosis",
   "name": "Cardiac amyloidosis",
+  "hyTerms": ["restrictive cardiomyopathy","immunoglobulin light chains","transthyretin","wild-type","senile amyloidosis","low voltages","granular sparkling","apical sparing","carpal tunnel syndrome","lumbar spinal stenosis","biceps tendon rupture","pyrophosphate imaging","monoclonal protein","Serum free light chains","tafamidis","patisiran","inotersen","bortezomib-based regimens","daratumumab","beta-blockers","calcium-channel blockers","digoxin","pseudo-infarct pattern","conduction block","T1 mapping","clonal plasma cell disorder"],
   "aliases": [
     "amyloid cardiomyopathy",
     "ATTR cardiac amyloidosis",
@@ -55,13 +56,16 @@
     ],
     "references": [
       "Braunwald's Heart Disease",
-      "ESC guidance on cardiac amyloidosis"
+      "ESC guidance on cardiac amyloidosis",
+      "ATTRibute-CM trial and FDA approval of acoramidis for ATTR cardiomyopathy (Nov 2024)",
+      "HELIOS-B trial and FDA approval of vutrisiran for ATTR cardiomyopathy (Mar 2025)",
+      "FDA approval of eplontersen for hereditary ATTR polyneuropathy (Dec 2023)"
     ],
     "crossLinks": [],
     "management": [
       "Confirm and type the amyloid first, since treatment is subtype-specific: anti-plasma-cell therapy for AL and transthyretin stabilisers or silencers for ATTR",
       "AL disease treated with plasma-cell-directed therapy such as bortezomib-based regimens with daratumumab to suppress the clonal light chains, alongside haematology",
-      "ATTR disease treated with a transthyretin stabiliser such as tafamidis or a gene-silencing agent such as patisiran or inotersen to slow progression",
+      "ATTR disease treated with a transthyretin stabiliser such as tafamidis or acoramidis (FDA approved for cardiomyopathy Nov 2024), or the gene-silencing agent vutrisiran (FDA approved for cardiomyopathy Mar 2025), to slow progression; patisiran, inotersen and eplontersen are used for hereditary ATTR polyneuropathy",
       "Heart failure managed with cautious diuresis, avoiding agents poorly tolerated in restrictive amyloid physiology such as beta-blockers, calcium-channel blockers and digoxin",
       "Management of conduction disease and arrhythmia, with pacing where indicated and anticoagulation for atrial arrhythmias",
       "Surveillance with echocardiography, cardiac biomarkers and staging, and awareness of red-flag features such as carpal tunnel syndrome",
@@ -106,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of cardiac amyloidosis."
+    },
+    {
+      "id": "cardiac_amyloidosis-attr-cardiac-amyloidosis-total-management-esc-2021-2023-acc-aha",
+      "title": "ATTR & Cardiac Amyloidosis Total Management (ESC 2021/2023 / ACC / AHA)",
+      "page": "/kb/pathways/attr-cardiac-amyloidosis-total-management-esc-2021-2023-acc-aha.html"
     }
   ],
   "tables": [
@@ -153,11 +162,6 @@
       "id": "c1",
       "label": "Braunwald's Heart Disease / infiltrative cardiomyopathy consensus documents",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 112-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -264,7 +268,7 @@
           "parameter": "ATTR disease",
           "cells": [
             {
-              "text": "Transthyretin stabiliser such as tafamidis, or gene silencing with patisiran or inotersen"
+              "text": "Transthyretin stabiliser such as tafamidis or acoramidis, or gene silencing with vutrisiran"
             },
             {
               "text": "Slows progression"
@@ -604,7 +608,7 @@
           "cite": "c2"
         }
       ],
-      "footnote": "Footnote letters a and b appear on the AL and AA rows in the source but their text is not printed. The Abeta row layout is as printed."
+      "footnote": "Footnote letters a and b appear on the AL and AA rows in the reference but their text is not printed. The Abeta row layout is as printed."
     }
   ],
   "flowcharts": [
@@ -709,6 +713,26 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "cardiac-amyloidosis-fig1",
+      "type": "image",
+      "title": "Cardiac Amyloidosis Pathology",
+      "src": "v1/kb/media/cardiac-amyloidosis-fig1.webp",
+      "alt": "Medical illustration showing cross section of a heart with thickened ventricular walls and dilated atria, alongside a histology inset showing extracellular amyloid fibrils surrounding cardiac myocytes.",
+      "caption": "Cardiac cutaway showing thickened ventricular wall, biatrial enlargement, and interstitial amyloid fibril deposition. Illustration: StewardMD original.",
+      "ar": 1.3333
+    },
+    {
+      "id": "cardiac-amyloidosis-fig2",
+      "type": "image",
+      "title": "Cardiac Amyloidosis Echo ECG",
+      "src": "v1/kb/media/cardiac-amyloidosis-fig2.webp",
+      "alt": "PLAX and A4C echocardiograms labeled with granular thickened myocardium and pericardial effusion beside six lead ECG showing low voltage.",
+      "caption": "Echocardiogram and ECG showing thickened sparkling myocardium, effusion and low voltage. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

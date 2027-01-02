@@ -32,6 +32,9 @@ import { regCandidates, nmcNameOf, nmcQueriesFor, pickMatch, uniqueNameMatch, au
 import { gatherReviewContact, contactHtml, escHtml } from "../_review_contact.js";
 import { nmcQuery } from "./_nmc.js";
 import { doApprove } from "./verifications/[[path]].js";
+import { signAction, ACTION_TTL_MS } from "../_verify_action.js";
+import { runwareAvailable, runwareGenerate } from "../_runware.js";
+import { ACCURATE_MODEL } from "../_ai_usage.js";
 // Re-exported: test/verify-cert-recognition.test.mjs imports these from here.
 export { regCandidates, nmcNameOf };
 
@@ -198,7 +201,10 @@ async function geminiExtract(env, imageB64, mime, mode) {
   const model = env.VERIFY_GEMINI_MODEL || GEMINI_MODEL_DEFAULT;
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${env.GEMINI_API_KEY}`;
   let res, data = {}, text = "", httpOk = false;
-  try {
+  // Runware (2026-11-14): first under AI_PROVIDER=runware, otherwise the fallback when the Gemini key
+  // returns nothing. The certificate image goes through Runware's native task API.
+  const rwFirst = runwareAvailable(env) && String(env.AI_PROVIDER || "").toLowerCase() === "runware";
+  if (!rwFirst) try {
     res = await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -216,6 +222,16 @@ async function geminiExtract(env, imageB64, mime, mode) {
     if (!text) console.warn("[verify] gemini empty text; finishReason:", data?.candidates?.[0]?.finishReason, "promptFeedback:", JSON.stringify(data?.promptFeedback || {}).slice(0, 200));
   } catch (e) {
     console.warn("[verify] gemini fetch threw:", String(e && e.message || e));
+  }
+  if (!text && runwareAvailable(env)) {
+    try {
+      const r = await runwareGenerate(env, [{ text: prompt }, { inline_data: { mime_type: mime || "image/jpeg", data: imageB64 } }],
+        { model: env.VERIFY_RUNWARE_MODEL || ACCURATE_MODEL, temperature: 0, maxTokens: 1024, json: true, timeoutMs: 20000 });
+      const c = r.data && r.data.candidates && r.data.candidates[0];
+      text = (c && c.content && c.content.parts && c.content.parts[0] && c.content.parts[0].text) || "";
+      httpOk = r.status < 400 && !!text;
+      if (!text) console.warn("[verify] runware HTTP", r.status, "empty text");
+    } catch (e) { console.warn("[verify] runware threw:", String(e && e.message || e)); }
   }
   console.log("[verify] gemini raw text:", String(text).slice(0, 400));
   let p; try { p = JSON.parse(text); } catch (e) { const m = text.match(/\{[\s\S]*\}/); p = m ? (function(){ try { return JSON.parse(m[0]); } catch (_) { return {}; } })() : {}; }
@@ -308,13 +324,10 @@ async function registerLookupByName(env, name) {
 }
 
 // ── Resend — manual-review email ──────────────────────────────────────────────
-// HMAC-sign an email action link so the owner can approve/block from the inbox with a
-// single click, without exposing the admin token. Verified by /api/verifications/action.
-async function signAction(secret, uid, action) {
-  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
-  const sig = new Uint8Array(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(uid + "|" + action)));
-  return Array.from(sig, (b) => b.toString(16).padStart(2, "0")).join("");
-}
+// HMAC-sign an email action link (signAction in _verify_action.js: uid|action|reg|exp,
+// 7-day expiry) so the owner can open it from the inbox without exposing the admin token.
+// The link only opens a confirm page; the action fires on the POST from that page.
+// Verified by /api/verifications/action.
 
 // auto: reasons for doubt on an account the three tests ALREADY verified (owner, 2026-10-09). The email
 // then says so and carries one button, Revoke, instead of Approve / Block.
@@ -331,10 +344,11 @@ async function emailSupport(env, { uid, email, extracted, reason, imageB64, mime
   let buttons = "<p>To approve: set custom claim verified:true for this UID.</p>";
   if (env.VERIFY_ADMIN_TOKEN) {
     const reg = encodeURIComponent(regForAction);
-    const approveSig = await signAction(env.VERIFY_ADMIN_TOKEN, uid, "approve");
-    const rejectSig  = await signAction(env.VERIFY_ADMIN_TOKEN, uid, "reject");
-    const approveUrl = `${origin}/api/verifications/action?uid=${encodeURIComponent(uid)}&do=approve&reg=${reg}&sig=${approveSig}`;
-    const rejectUrl  = `${origin}/api/verifications/action?uid=${encodeURIComponent(uid)}&do=reject&sig=${rejectSig}`;
+    const exp = Date.now() + ACTION_TTL_MS;
+    const approveSig = await signAction(env.VERIFY_ADMIN_TOKEN, uid, "approve", regForAction, exp);
+    const rejectSig  = await signAction(env.VERIFY_ADMIN_TOKEN, uid, "reject", regForAction, exp);
+    const approveUrl = `${origin}/api/verifications/action?uid=${encodeURIComponent(uid)}&do=approve&reg=${reg}&exp=${exp}&sig=${approveSig}`;
+    const rejectUrl  = `${origin}/api/verifications/action?uid=${encodeURIComponent(uid)}&do=reject&reg=${reg}&exp=${exp}&sig=${rejectSig}`;
     buttons = auto ? (
       `<p style="margin:18px 0"><a href="${rejectUrl}" style="background:#dc2626;color:#fff;text-decoration:none;padding:12px 20px;border-radius:10px;font:700 14px system-ui">Revoke verification</a></p>` +
       `<p style="font:400 12px system-ui;color:#64748b">Already verified and using StewardMD. Do nothing to keep it. Revoke removes the verification and blocks access until they upload a valid document again.</p>`) :
@@ -594,7 +608,10 @@ export async function onRequest(context) {
   }
   // Test 3: the certificate reading itself. Certificate mode only (a photo ID proves a name, not a
   // registration), and a registration number must have been read, for one account per number.
-  if (!match && docOn && !idMode && effReg && docReadAccepts(conf)) {
+  // Owner 2026-12-09: a doctor becomes a verified prescriber only on a register match. The certificate
+  // reading alone now goes to manual review (owner emailed with the photo) unless VERIFY_DOC_ACCEPT_DOCTOR=1.
+  const docDoctorOn = docOn && String(env.VERIFY_DOC_ACCEPT_DOCTOR || "") === "1";
+  if (!match && docDoctorOn && !idMode && effReg && docReadAccepts(conf)) {
     match = { registrationNo: effReg, firstName: ex.name, smcName: ex.council || "" };
     source = "document"; how = "document";
     doubts.push("Not found on the register by number or name; accepted on the certificate reading alone (confidence " + conf + ").");

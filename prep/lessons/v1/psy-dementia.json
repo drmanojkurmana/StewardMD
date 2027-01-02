@@ -3,7 +3,7 @@
  "module": "psy-dementia",
  "subject": "plab-psychiatry",
  "title": "Dementia syndromes: Alzheimer disease, vascular, Lewy body, and cholinesterase inhibitors",
- "minutes": 7,
+ "minutes": 5,
  "steps": [
   {
    "tx": "**Alzheimer disease** is the most prevalent neurodegenerative dementia, characterized by progressive, insidious decline in episodic short-term memory, followed by visuospatial impairment, dysphasia, and executive dysfunction. The underlying neuropathology features extracellular beta-amyloid plaques derived from amyloid precursor protein and intracellular neurofibrillary tangles composed of hyperphosphorylated tau protein, causing widespread cortical and hippocampal atrophy.",
@@ -97,6 +97,17 @@
    }
   },
   {
+   "tx": "The panel centres on a cortical neuron packed with **Lewy bodies** made of alpha synuclein, shown as red inclusions. Around it, small vignettes show the clinical triad: waxing attention with formed visual hallucinations and a stooped, trembling gait. A bold badge warns of severe sensitivity to **antipsychotics**. The layout links the microscopic aggregate directly to the fluctuating, hallucinating and parkinsonian picture.",
+   "say": "This figure puts the pathology and the bedside together. A large cortical neuron holds alpha synuclein Lewy bodies, while insets depict fluctuating cognition with a formed animal hallucination and mild parkinsonism with tremor. A warning badge stresses severe sensitivity to antipsychotic drugs. Read the image as cause to effect, with cortical Lewy pathology producing fluctuation, visual hallucination and motor signs.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/psy-dementia-gen1.webp",
+    "alt": "The illustration shows a cortical neuron with Lewy bodies beside vignettes of hallucinations with parkinsonism and a drug warning badge.",
+    "caption": "Cortical neuron with Lewy bodies linked to fluctuation plus hallucination and motor signs, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "**Pharmacotherapy of Alzheimer disease** employs acetylcholinesterase inhibitors (donepezil, rivastigmine, galantamine) for mild-to-moderate disease according to NICE guideline NG97. By inhibiting synaptic degradation of acetylcholine, these agents modestly improve cognitive function and activities of daily living. Memantine, a non-competitive NMDA receptor antagonist that protects against glutamate excitotoxicity, is licensed for moderate Alzheimer disease intolerant of cholinesterase inhibitors, or for severe disease.",
    "say": "Cholinesterase inhibitors treat mild-to-moderate Alzheimer disease. Memantine is an NMDA antagonist for severe disease or intolerance.",
    "vis": {
@@ -111,7 +122,48 @@
    "tx": "**Behavioural and psychological symptoms of dementia** (BPSD), such as agitation, aggression, and wandering, must first be managed with non-pharmacological approaches: identifying unmet physical needs, pain, constipation, urinary infection, or sensory deficits. Antipsychotics should be restricted to patients at imminent risk of severe harm to themselves or others, because they carry substantial excess risks of stroke, accelerated cognitive decline, and all-cause mortality.",
    "say": "Manage agitation in dementia non-pharmacologically first. Antipsychotics substantially increase the risk of stroke and mortality.",
    "vis": null
-  }
+  },
+    {
+      "tx": "**High-yield for the exam**: Alzheimer disease is the commonest dementia and causes insidious loss of recent memory from amyloid plaques and tau tangles, whereas vascular dementia declines in steps with early executive slowing and focal signs. Dementia with Lewy bodies brings fluctuating cognition, formed visual hallucinations, and parkinsonism, and haloperidol is contraindicated because of severe neuroleptic sensitivity. Cholinesterase inhibitors treat mild to moderate Alzheimer disease, memantine is used for severe disease or intolerance, and agitation is managed without drugs first.",
+      "say": "Alzheimer disease is the commonest dementia and causes insidious loss of recent memory from amyloid plaques and tau tangles, whereas vascular dementia declines in steps with early executive slowing and focal signs. Dementia with Lewy bodies brings fluctuating cognition, formed visual hallucinations, and parkinsonism, and haloperidol is contraindicated because of severe neuroleptic sensitivity. Cholinesterase inhibitors treat mild to moderate Alzheimer disease, memantine is used for severe disease or intolerance, and agitation is managed without drugs first.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Point",
+          "What the exam asks"
+        ],
+        "rows": [
+          [
+            "Alzheimer disease",
+            "Insidious early episodic memory loss"
+          ],
+          [
+            "Alzheimer pathology",
+            "Amyloid plaques and tau tangles"
+          ],
+          [
+            "Vascular dementia",
+            "Stepwise decline with focal signs"
+          ],
+          [
+            "Lewy body triad",
+            "Fluctuation, hallucinations, and parkinsonism"
+          ],
+          [
+            "Neuroleptic warning",
+            "Haloperidol contraindicated in Lewy bodies"
+          ],
+          [
+            "Cholinesterase inhibitors",
+            "Mild to moderate Alzheimer disease"
+          ],
+          [
+            "Memantine use",
+            "Severe disease or inhibitor intolerance"
+          ]
+        ]
+      }
+    }
  ],
  "quiz": [
   "mk-gap1181",

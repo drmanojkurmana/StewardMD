@@ -1,6 +1,7 @@
 {
   "id": "cerebral_aneurysm",
   "name": "Cerebral aneurysm",
+  "hyTerms": ["saccular (berry) lesions","circle of Willis","aneurysmal subarachnoid haemorrhage","thunderclap headache","worst ever","xanthochromia","painful third nerve palsy","posterior communicating artery lesion","polycystic kidney disease","endovascular coiling or surgical clipping","Delayed cerebral ischaemia","vasospasm","hydrocephalus","hyponatraemia","nimodipine","cerebral salt wasting or SIADH","transcranial Doppler","external ventricular drain","Non-contrast CT head","CT angiography or digital subtraction angiography","smoking cessation","rebleeding"],
   "aliases": [
     "intracranial aneurysm",
     "berry aneurysm",
@@ -106,6 +107,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of cerebral aneurysm."
+    },
+    {
+      "id": "cerebral_aneurysm-cerebral-aneurysm-ruptured-asah-unruptured-uia-total-management-aha-asa-2023-eso",
+      "title": "Cerebral Aneurysm (Ruptured aSAH & Unruptured UIA) Total Management (AHA/ASA 2023 / ESO)",
+      "page": "/kb/pathways/cerebral-aneurysm-ruptured-asah-unruptured-uia-total-management-aha-asa-2023-eso.html"
     }
   ],
   "tables": [
@@ -450,6 +456,18 @@
       "alt": "Diagram showing saccular aneurysms on the Circle of Willis, with one ruptured causing subarachnoid hemorrhage.",
       "caption": "Saccular aneurysms at Circle of Willis branch points, with rupture and hemorrhage. Illustration: StewardMD original.",
       "ar": 1.8349
+    },
+    {
+      "id": "cerebral-aneurysm-fig2",
+      "type": "image",
+      "title": "ACom aneurysm CTA",
+      "src": "v1/kb/media/cerebral-aneurysm-fig2.webp",
+      "alt": "Volume rendered CT angiogram showing an anterior communicating artery aneurysm",
+      "caption": "Two panel volume rendered CT angiogram showing a berry aneurysm of the anterior communicating artery indicated by kept white teaching arrows. Image: Shazia Mirza and Sankalp Gokhale, CC BY 4.0, Wikimedia Commons.",
+      "ar": 1.9652,
+      "licence": "CC BY 4.0",
+      "author": "Shazia Mirza and Sankalp Gokhale",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Volume_rendered_CT_angiography_of_anterior_communicating_artery_aneurysm.png"
     }
   ]
 }

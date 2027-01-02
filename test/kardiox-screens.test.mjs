@@ -78,7 +78,7 @@ ok("report shows confidence 91%", /91/.test(host._html));
 ok("report now lists differentials", /Differentials considered/i.test(host._html) && /Atrial flutter/i.test(host._html));
 // Wording strengthened 2026-09-18: the footer now LEADS with the beta status, because Physician Pro
 // reaches KardiQ X without an access code and a paid unlock must not read as validation.
-ok("report shows the small AI advisory gate (beta · not liable)", /Beta, in active development/i.test(host._html) && /advisory only/i.test(host._html) && /Not liable/i.test(host._html));
+ok("report shows the small AI advisory gate (beta · not liable)", /Not yet clinically validated/i.test(host._html) && /advisory only/i.test(host._html) && /Not liable/i.test(host._html));
 ok("clinical interpretation carries no model/technical plumbing", !/efficientnet|AUROC|full ECG screen/i.test(host._html));
 
 // why screen (needs analysis in state — set by the pipeline above)
@@ -145,6 +145,29 @@ delete globalThis.SMD_askMaik;
 // may navigate to a bare numeric id; every nav target must be a semantic SCREENS key.
 ok("no navigation to a stale numeric screen id (must use semantic SCREENS keys)",
    !/\.nav\(\s*['"][0-9]/.test(read("kardiox-screens.js")));
+
+// ── Kardia learning modules inside KardiQ X Learn (owner 2026-12-09) ─────────────────────────
+{
+  const kardiaCalls = [];
+  let kxClassOps = [];
+  rootEl.classList = { add(c) { kxClassOps.push("+" + c); }, remove(c) { kxClassOps.push("-" + c); }, toggle() {}, contains() { return false; } };
+  globalThis.KARDIA = {
+    open(opts) { kardiaCalls.push(opts); return true; }
+  };
+  R.mountLearn(host);
+  await delay(50);
+  for (const [tab, label] of [["learn", "Echo & POCUS lessons"], ["cases", "Patient cases"], ["echo", "ProbeLab"], ["angio", "AngioLAB"], ["practice", "MCQs & drills"], ["calc", "Echo calculators"]]) {
+    ok(host._html.includes(`data-act="kx-kardia" data-tab="${tab}"`) && host._html.includes(label),
+       `KardiQ X Learn renders Kardia entry: ${label} (${tab})`);
+  }
+  kxClassOps = [];
+  if (kxClick) kxClick({ target: { closest: () => ({ getAttribute: (k) => k === "data-act" ? "kx-kardia" : k === "data-tab" ? "cases" : null }) } });
+  ok(kardiaCalls.length === 1 && kardiaCalls[0].tab === "cases" && typeof kardiaCalls[0].onClose === "function",
+     "tapping Patient cases inside KardiQ X Learn opens KARDIA.open({ tab: 'cases', onClose }) even in learnOnly mode");
+  ok(kxClassOps.includes("-kx-open"), "KardiQ X overlay hides while Kardia is open");
+  kardiaCalls[0].onClose();
+  ok(kxClassOps.includes("+kx-open"), "KardiQ X overlay restores when Kardia closes");
+}
 
 console.log(`\nkardiox-screens: ${pass} passed, ${fail} failed`);
 if (fail) process.exit(1);

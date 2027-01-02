@@ -1,6 +1,7 @@
 {
   "id": "arterial_haemostasis_and_closure",
   "name": "Arterial Haemostasis and Closure",
+  "hyTerms": ["Femoral holes","heparin timing","pulse checks","discharge warnings","retroperitoneal bleeding","pseudoaneurysm","Protamine","bleeding holes","Lost pulse","clot or flap","Duplex for lumps and bruits","Haemoglobin for hidden bleeding","Bedside clotting time","sheath pulling","flank signs","bruit pattern","Thrombosis versus spasm","pulse loss"],
   "aliases": [
     "Manual compression",
     "Suture-mediated closure",
@@ -46,6 +47,13 @@
       "alt": "Diagram showing three methods of arterial haemostasis: manual compression, a suture-mediated closure device, and a collagen plug sealing an arterial puncture site.",
       "caption": "Techniques for arterial haemostasis: manual compression, suture-mediated closure, and collagen plug. Illustration: StewardMD original.",
       "ar": 1.8349
+    }
+  ],
+  "algorithms": [
+    {
+      "id": "arterial_haemostasis_and_closure-arterial-haemostasis-and-closure-radial-femoral-large-bore-rescue-total-management-scai-esc-sir",
+      "title": "Arterial Haemostasis and Closure (Radial, Femoral, Large-Bore & Rescue) Total Management (SCAI / ESC / SIR)",
+      "page": "/kb/pathways/arterial-haemostasis-and-closure-radial-femoral-large-bore-rescue-total-management-scai-esc-sir.html"
     }
   ]
 }

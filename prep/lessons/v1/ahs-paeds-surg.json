@@ -3,7 +3,7 @@
  "module": "ahs-paeds-surg",
  "subject": "adult-health-surgery",
  "title": "Paediatric surgical emergencies: key presentations and first decisions",
- "minutes": 4,
+ "minutes": 5,
  "steps": [
   {
    "tx": "Paediatric surgical emergencies often present with **colicky pain**, vomiting or a sudden scrotal or abdominal event. Recognising the pattern quickly decides whether a child needs theatre, reduction or observation. Think of each child as a time-critical problem, where delay risks ischaemia, perforation or loss of an organ.",
@@ -50,6 +50,17 @@
    }
   },
   {
+   "tx": "The paired panels show a twisted **spermatic cord** above a swollen **ischaemic testis**, with the color panel mapping **Doppler flow** to the gland. Sudden severe scrotal pain with nausea, a high riding testis and absent cremasteric reflex means torsion until proven otherwise. Do not wait for scans when the story fits, because salvage depends on urgent surgical exploration and detorsion within hours.",
+   "say": "These scans show a twist in the cord above a swollen testis with poor blood supply, the classic picture of torsion. A boy with sudden severe scrotal pain, nausea and a high riding tender testis needs urgent surgical exploration without delay for imaging. Fixation after detorsion saves the gland only when theatre happens within hours.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/ahs-paeds-surg-gen1.webp",
+    "alt": "Paired grayscale and color Doppler scrotal scans labeling cord twist with swollen testis and reduced Doppler flow.",
+    "caption": "Scrotal scans showing twisted cord with swollen testis and reduced flow, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "An **incarcerated inguinal hernia** in an infant is irreducible, firm and tender. Absence of vomiting and a soft abdomen suggest the bowel is not yet strangulated. Early reduction under sedation relieves compression of bowel and vessels before ischaemia develops, and elective herniotomy follows later.",
    "say": "An incarcerated inguinal hernia in an infant is irreducible, firm and tender. Absence of vomiting and a soft abdomen suggest the bowel is not yet strangulated. Early reduction under sedation relieves compression of bowel and vessels before ischaemia develops, and elective herniotomy follows later.",
    "vis": {
@@ -64,6 +75,51 @@
    "tx": "**Blunt splenic injury** in a child may be managed non-operatively when haemodynamically stable. Serial haemoglobin and observation detect delayed bleeding. Ingested **button batteries** lodged in the oesophagus are different: they need urgent endoscopic removal, because alkaline leakage causes rapid mucosal injury.",
    "say": "Blunt splenic injury in a child may be managed non-operatively when haemodynamically stable. Serial haemoglobin and observation detect delayed bleeding. Ingested button batteries lodged in the oesophagus are different: they need urgent endoscopic removal, because alkaline leakage causes rapid mucosal injury.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Testicular torsion causes sudden scrotal pain, a high transverse testis, and an absent cremasteric reflex. Explore immediately, not after imaging. An incarcerated infant hernia is firm and irreducible. If the abdomen is soft without vomiting, reduce it under sedation, then plan herniotomy. Stable blunt splenic injury in a child may be observed. An oesophageal button battery needs urgent endoscopy because alkali burns mucosa fast.",
+   "say": "High-yield for the exam: Testicular torsion causes sudden scrotal pain, a high transverse testis, and an absent cremasteric reflex. Explore immediately, not after imaging. An incarcerated infant hernia is firm and irreducible. If the abdomen is soft without vomiting, reduce it under sedation, then plan herniotomy. Stable blunt splenic injury in a child may be observed. An oesophageal button battery needs urgent endoscopy because alkali burns mucosa fast.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Torsion pain",
+      "Sudden, with nausea"
+     ],
+     [
+      "Torsion signs",
+      "High testis, absent cremasteric reflex"
+     ],
+     [
+      "Do not delay",
+      "Theatre, not a scan first"
+     ],
+     [
+      "Infant hernia",
+      "Irreducible, firm, tender groin"
+     ],
+     [
+      "If not strangulated",
+      "Reduce under sedation"
+     ],
+     [
+      "Later plan",
+      "Elective herniotomy"
+     ],
+     [
+      "Stable spleen",
+      "Non-operative watch in a child"
+     ],
+     [
+      "Button battery",
+      "Urgent endoscopic removal"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [],

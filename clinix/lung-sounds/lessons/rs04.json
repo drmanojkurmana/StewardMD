@@ -1,0 +1,178 @@
+{
+ "id": "rs04",
+ "code": "RS04",
+ "title": "Diminished and Harsh Breath Sounds",
+ "short": "DIM",
+ "name": "Diminished or harsh",
+ "category": "abnormal intensity",
+ "timing": "Same timing as vesicular, but softer or harsher",
+ "pitch": "Low (diminished) / rough (harsh)",
+ "character": null,
+ "best_site": "Any lung field; compare sides",
+ "position": null,
+ "stethoscope": null,
+ "radiates_to": null,
+ "maneuvers": [],
+ "causes": [
+  "Diminished: pleural effusion, pneumothorax, emphysema, atelectasis (collapse), severe asthma",
+  "Harsh: fast deep breathing after exercise, thin chest wall, early consolidation"
+ ],
+ "compare_with": "Diminished = too soft or absent. Harsh = too rough and prolonged.",
+ "key_points": [
+  "Diminished: effusion, pneumothorax, emphysema, collapse.",
+  "Soft both sides can be normal (obesity, elderly).",
+  "One side soft = warning sign.",
+  "Harsh: exercise, thin chest, early consolidation."
+ ],
+ "key_points_easy": [
+  "Diminished: effusion, pneumothorax, emphysema, collapse.",
+  "Soft both sides can be normal (obesity, elderly).",
+  "One side soft = warning sign.",
+  "Harsh: exercise, thin chest, early consolidation."
+ ],
+ "listen_for": "Very soft breath sounds. In real life, compare with the other side.",
+ "steps": [
+  {
+   "id": "s01",
+   "type": "text",
+   "title": "Too soft: diminished",
+   "repeat": false,
+   "body": "Sometimes breath sounds are much softer than normal, or absent. We call this diminished breath sounds. Air is not moving well, or something is blocking the sound. Causes include pleural effusion (fluid around the lung), pneumothorax (air around the lung), emphysema, lung collapse, and severe asthma where very little air moves.",
+   "body_easy": "Sometimes breath sounds are much softer than normal, or absent. We call this diminished breath sounds. Air is not moving well, or something is blocking the sound. Causes include pleural effusion (fluid around the lung), pneumothorax (air around the lung), emphysema, lung collapse, and severe asthma where very little air moves.",
+   "sentences": [
+    "Sometimes breath sounds are much softer than normal, or absent.",
+    "We call this diminished breath sounds.",
+    "Air is not moving well, or something is blocking the sound.",
+    "Causes include pleural effusion (fluid around the lung), pneumothorax (air around the lung), emphysema, lung collapse, and severe asthma where very little air moves."
+   ],
+   "sentences_easy": [
+    "Sometimes breath sounds are much softer than normal, or absent.",
+    "We call this diminished breath sounds.",
+    "Air is not moving well, or something is blocking the sound.",
+    "Causes include pleural effusion (fluid around the lung), pneumothorax (air around the lung), emphysema, lung collapse, and severe asthma where very little air moves."
+   ]
+  },
+  {
+   "id": "s02",
+   "type": "audio",
+   "title": "Listen 1",
+   "repeat": false,
+   "cue": "Now listen to diminished breath sounds. Notice how soft they are.",
+   "cue_easy": "Now listen to diminished breath sounds. Notice how soft they are.",
+   "listen_for": "Very soft breath sounds. In real life, compare with the other side.",
+   "listen_for_easy": "Very soft breath sounds. In real life, compare with the other side.",
+   "audio": {
+    "src": "clinix/lung-sounds/audio/rs04/step_02_rs04_clip_01.mp4",
+    "dur": 15,
+    "peaks": "00234334344555678798bcaeddeijelioilppmnpomoknkmosupnoolnmmksloltnlllikhkgliglieokkjjfigbddeddcddb9b8acaa77656667bedggekllmsiosqmqltgplplpingnieefb97554444443344333333434433443333334343333333333333333344433333433343333344333434699fafdjjikomlmnlnoquwkttrwvlrqlsttrwpstuqzqrquprnrkrnoqkqjmphnfkjlhmilljkkhkehhf9eecec9caacb79755a8acihmomsqporurqpsstqtsnqpkpkomfgdb8966555544445454554444454555455444444444444333323222110000000000000000000000000000000002334344343545578798c9dedeeijelojkpkpnnpomoinknoumpnoolnmmlsloitnlligkhklgillionkkjjficddedddcddb9b8c8a877656677degfgfkllmsispqqoothplplpgnnjiebfb96554444433343323334443433443333334343333333333333333343433333433343333344333445697fbfdjjikoglnlknoqvqtttrwvqrpmtktpwpstumzqrmurlrqirmqmqlmlphnikjljmlelkkhkgghhfebeebcbcaacb79756a8acihmomsqpprurqpssttosnqpkpomhfgdb8965555544454455554444455555555444434444444333323222110000000000000000000000000000000003234343343545778988cadedeihjlkojkppmnnpompjnkomumpnomlnmllsonstjlligkhklgillhojkkjjfibddedcddcdb9b9c7a76765657bebgegfkljmsosqmqlrtpnlppinhnieefd97655443443344332333444343343333333434333333333333333344433333343334333334333344579cfffjjgkgohlnlknoqvptstwqvqrpmtltqwsturpzsrunrnroqrmqmqkmlphnkjkljmkjlkkgkgggc83",
+    "markers": [],
+    "credit": "mediscuss",
+    "looped": true
+   }
+  },
+  {
+   "id": "s03",
+   "type": "text",
+   "title": "Normal reasons for soft sounds",
+   "repeat": false,
+   "body": "Not every soft sound is disease. Breath sounds can be softer in elderly people, in obesity, and in very muscular people. A thick chest wall blocks sound. This is why you must compare the two sides. Soft on both sides may be normal for that person. Soft on one side only is a warning sign.",
+   "body_easy": "Not every soft sound is disease. Breath sounds can be softer in elderly people, in obesity, and in very muscular people. A thick chest wall blocks sound. This is why you must compare the two sides. Soft on both sides may be normal for that person. Soft on one side only is a warning sign.",
+   "sentences": [
+    "Not every soft sound is disease.",
+    "Breath sounds can be softer in elderly people, in obesity, and in very muscular people.",
+    "A thick chest wall blocks sound.",
+    "This is why you must compare the two sides.",
+    "Soft on both sides may be normal for that person.",
+    "Soft on one side only is a warning sign."
+   ],
+   "sentences_easy": [
+    "Not every soft sound is disease.",
+    "Breath sounds can be softer in elderly people, in obesity, and in very muscular people.",
+    "A thick chest wall blocks sound.",
+    "This is why you must compare the two sides.",
+    "Soft on both sides may be normal for that person.",
+    "Soft on one side only is a warning sign."
+   ]
+  },
+  {
+   "id": "s04",
+   "type": "audio",
+   "title": "Listen 2",
+   "repeat": false,
+   "cue": "Now listen to harsh vesicular breathing.",
+   "cue_easy": "Now listen to harsh vesicular breathing.",
+   "listen_for": "Rougher and louder than normal, with longer expiration.",
+   "listen_for_easy": "Rougher and louder than normal, with longer expiration.",
+   "audio": {
+    "src": "clinix/lung-sounds/audio/rs04/step_04_rs04_clip_02.mp4",
+    "dur": 15,
+    "peaks": "001111234433333444455678a8b9decgggiomlrpunqsuruutsurrnttxstsqrqsqrqwqtquqoqrnqoqmsporphsqppmjolfhiggifhgfceaffcc99777779dgejkinopswpvvvusqvktptpsmrmpnidicc96554444432333333334343433433333333333334333333343333433343334333333333443434457bahcignmmpvouuvuuxxzwwwuuvurtrqvvutwtvsuqxrtruptqsnsnqsnpnorloknknlolpplnnglhlhibheffeaeaacc7a756a9bdjinontrrrqssoptssqqropqlpmplhhda88554444344443334333333344433434333333334334333333433333433322200000000000000000000000000000000011111334323333444455678ab99ecghfinmmrrupqsurututsuqrpuqxrtsrrsoprovtquqnqrpnqqpsppqrnsoqppmjoffiggihhgdfcecfcc99967769dgdjjkkopqrxqvvsuquotsptslrmpniiifc98554444442333323333443433432333333333334333333334333343334343433233333344434457abhdhinmmpmwsvvvuuxxzuwuuvturtrqvsuwpvsuqxuttuptqsrsnpsopnnoslonklnloplpnnjliklihheffececacaca975a7bafijonmurrqspspmsssrqrqppqpplghhda8754444434343333433333334343434433333333434333333343333433322200000000000000000000000000000000001111234433333444455678a8a9decghginmlrpunqsvruutrtrrotuxstsqrqsqsqvqtquqoqrnqoqmsporqhsqppmjolfhiggighgfceafecc99877779dgejkioopsxpvvvusquktptpsmrmpoidicc96554444432333333334343433433333333333334333333343333433343344333333333443434457b9hcignmmpvovuvuuxxzwwwuuvurtrqvuutwpof9",
+    "markers": [],
+    "credit": "mediscuss",
+    "looped": true
+   }
+  },
+  {
+   "id": "s05",
+   "type": "text",
+   "title": "Too rough: harsh vesicular",
+   "repeat": false,
+   "body": "Harsh vesicular breathing is louder and rougher than normal, and expiration is longer. It can be normal after exercise, when breathing is fast and deep. It is also heard in thin people. But harsh breathing in a sick patient can be an early sign of consolidation.",
+   "body_easy": "Harsh vesicular breathing is louder and rougher than normal, and expiration is longer. It can be normal after exercise, when breathing is fast and deep. It is also heard in thin people. But harsh breathing in a sick patient can be an early sign of consolidation.",
+   "sentences": [
+    "Harsh vesicular breathing is louder and rougher than normal, and expiration is longer.",
+    "It can be normal after exercise, when breathing is fast and deep.",
+    "It is also heard in thin people.",
+    "But harsh breathing in a sick patient can be an early sign of consolidation."
+   ],
+   "sentences_easy": [
+    "Harsh vesicular breathing is louder and rougher than normal, and expiration is longer.",
+    "It can be normal after exercise, when breathing is fast and deep.",
+    "It is also heard in thin people.",
+    "But harsh breathing in a sick patient can be an early sign of consolidation."
+   ]
+  },
+  {
+   "id": "s06",
+   "type": "text",
+   "title": "Remember",
+   "repeat": false,
+   "body": "Remember: one side softer than the other = look for effusion, pneumothorax or collapse. Always compare sides.",
+   "body_easy": "Remember: one side softer than the other = look for effusion, pneumothorax or collapse. Always compare sides.",
+   "sentences": [
+    "Remember: one side softer than the other = look for effusion, pneumothorax or collapse.",
+    "Always compare sides."
+   ],
+   "sentences_easy": [
+    "Remember: one side softer than the other = look for effusion, pneumothorax or collapse.",
+    "Always compare sides."
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "question": "Breath sounds absent on one side suggest:",
+   "options": [
+    "Normal variant",
+    "Pleural effusion or pneumothorax",
+    "Asthma only",
+    "Bronchitis"
+   ],
+   "answer_index": 1,
+   "answer": "Pleural effusion or pneumothorax",
+   "explanation": "Fluid or air in pleural space blocks sound."
+  },
+  {
+   "question": "Harsh vesicular breathing can be normal:",
+   "options": [
+    "After exercise",
+    "In pleural effusion",
+    "In pneumothorax",
+    "Never"
+   ],
+   "answer_index": 0,
+   "answer": "After exercise",
+   "explanation": "Fast deep breathing after exercise makes sounds harsher."
+  }
+ ]
+}

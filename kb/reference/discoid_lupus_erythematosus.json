@@ -1,6 +1,7 @@
 {
   "id": "discoid_lupus_erythematosus",
   "name": "Discoid Lupus Erythematosus",
+  "hyTerms": ["chronic autoimmune interface dermatitis","ultraviolet light","nuclear antigens","cytotoxic lymphocytic response","vacuolar degeneration","dermo-epidermal junction","follicular plugging","basement-membrane thickening","perivascular and periadnexal lymphocytic infiltrate","direct immunofluorescence","permanent alopecia","coin-shaped, erythematous plaques","adherent scale","central scarring","atrophy","dyspigmentation","conchal bowl","photosensitive","scarring alopecia","systemic lupus erythematosus","photoprotection","broad-spectrum sunscreen","Smoking","squamous cell carcinoma","arthralgia","Skin biopsy","Autoantibody screen","antinuclear and related antibodies","urinalysis","Ophthalmological screening","antimalarial therapy","Subacute cutaneous lupus erythematosus","Sarcoidosis of the skin","Lichen planus","lichen planopilaris","Psoriasis","actinic keratoses","intralesional corticosteroids","topical calcineurin inhibitors","hydroxychloroquine"],
   "aliases": [
     "DLE",
     "chronic cutaneous lupus erythematosus",
@@ -109,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of discoid lupus erythematosus."
+    },
+    {
+      "id": "discoid_lupus_erythematosus-discoid-lupus-erythematosus-total-management-aad-eular-bad",
+      "title": "Discoid Lupus Erythematosus Total Management (AAD / EULAR / BAD)",
+      "page": "/kb/pathways/discoid-lupus-erythematosus-total-management-aad-eular-bad.html"
     }
   ],
   "tables": [
@@ -156,21 +162,6 @@
       "id": "c1",
       "label": "Fitzpatrick's Dermatology / Rook's Textbook of Dermatology",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 331-2",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 331-4",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c4",
-      "label": "Tables PDF, Table 53-4",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -705,6 +696,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "discoid-lupus-erythematosus-fig1",
+      "type": "image",
+      "title": "Discoid Lupus Lesion",
+      "src": "v1/kb/media/discoid-lupus-erythematosus-fig1.webp",
+      "alt": "Facial photo of annular scaly cheek plaque with central scarring and labeled features.",
+      "caption": "Clinical photo of discoid lupus facial plaque. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

@@ -1,6 +1,7 @@
 {
   "id": "acute_megakaryoblastic_leukaemia",
   "name": "Acute megakaryoblastic leukaemia",
+  "hyTerms": ["Down syndrome","transient abnormal myelopoiesis","GATA1","dry tap","myeloperoxidase","CBFA2T3-GLIS2","RBM15-MKL1","trephine biopsy","reticulin staining","CD41","CD42b","CD61","von Willebrand factor","Primary myelofibrosis","Acute lymphoblastic leukaemia","chemosensitive","allogeneic haematopoietic stem cell transplant","cytarabine","anthracycline-based regimen","tumour lysis syndrome prophylaxis","platelet transfusion"],
   "aliases": [
     "AMKL",
     "AML-M7",
@@ -119,6 +120,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of acute megakaryoblastic leukaemia."
+    },
+    {
+      "id": "acute_megakaryoblastic_leukaemia-acute-myeloid-leukemia-aml-total-management-decision-tree",
+      "title": "Acute Myeloid Leukemia (AML) Total Management Decision Tree",
+      "page": "/kb/pathways/acute-myeloid-leukemia-aml-total-management-decision-tree.html"
     }
   ],
   "tables": [
@@ -497,6 +503,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "acute-megakaryoblastic-leukaemia-fig1",
+      "type": "image",
+      "title": "Acute Megakaryoblastic Leukemia Pathology",
+      "src": "v1/kb/media/acute-megakaryoblastic-leukaemia-fig1.webp",
+      "alt": "Bone marrow cross section illustrating dense reticulin fiber fibrosis with dysplastic megakaryocytes, paired with a cytology smear showing megakaryoblasts with cytoplasmic blebbing.",
+      "caption": "Marrow cross section and cytology demonstrating reticulin fibrosis and megakaryoblasts with cytoplasmic blebs. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

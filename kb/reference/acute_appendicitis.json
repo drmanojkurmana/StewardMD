@@ -1,6 +1,7 @@
 {
   "id": "acute_appendicitis",
   "name": "Acute Appendicitis and Peritonitis",
+  "hyTerms": ["appendicoliths","phlegmon","generalized peritonitis","gangrenous appendicitis","sterile pyuria","immature polymorphonuclear leukocytes","guaiac-positive stools","free fluid","periappendiceal fatty stranding","fecalith","diagnostic paracentesis","Appendicectomy","laparoscopic","Percutaneous drainage","interval appendicectomy","peritoneal washout","Crohn's disease","Cholecystitis","Diverticulitis","Meckel's diverticulitis","Mesenteric adenitis","Pelvic inflammatory disease","Ovarian torsion"],
   "system": "Gastroenterology / Surgical",
   "class": "non_infective",
   "chapter": 342,
@@ -108,7 +109,8 @@
     ],
     "severityClassification": "No formal grading scale is presented; disease is broadly distinguished as simple/uncomplicated appendicitis (without gangrenous necrosis, appendicoliths, perforation, or tumors) versus complicated disease (gangrene, perforation, phlegmon, abscess). Peritonitis is classified as secondary (most commonly from perforation of a hollow viscus, e.g., appendix, colonic diverticula, stomach/duodenum) versus primary or spontaneous (no identifiable intraabdominal source; >90% occur in patients with ascites or hypoproteinemia <1 g/L), and either type may be localized or diffuse; aseptic/chemical peritonitis (e.g., from gastric juice, bile, pancreatic enzymes, blood, or urine) is also distinguished (Harrison 22e p.2595-2597).",
     "references": [
-      "Harrison 22e p.2594-2598"
+      "Harrison 22e p.2594-2598",
+      "CODA Collaborative (Flum DR, et al). A randomized trial comparing antibiotics with appendectomy for appendicitis. N Engl J Med 2020;383:1907-1919"
     ],
     "crossLinks": [
       "bowel_obstruction"
@@ -117,7 +119,7 @@
       "Appendicectomy, laparoscopic where feasible, as definitive treatment for uncomplicated appendicitis",
       "Perioperative intravenous antibiotics, with broad-spectrum cover and resuscitation for perforation or peritonitis",
       "Preoperative resuscitation with intravenous fluids, analgesia, antiemetics and nil by mouth",
-      "Non-operative antibiotic management as a selected option in uncomplicated cases or where surgery is contraindicated",
+      "Non-operative antibiotic management as a shared-decision option in uncomplicated cases or where surgery is contraindicated; in the CODA trial 41% of patients with an appendicolith and 25% without needed appendicectomy within 90 days",
       "Percutaneous drainage of a well-formed appendiceal abscess, with interval appendicectomy considered",
       "Source control with peritoneal washout at operation for generalised peritonitis, and postoperative critical care if septic",
       "Histological examination of the specimen, with consideration of underlying malignancy when the appendiceal base is involved"
@@ -154,6 +156,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of acute appendicitis and peritonitis."
+    },
+    {
+      "id": "acute_appendicitis-acute-appendicitis-total-management-wses-2020-sages-coda",
+      "title": "Acute Appendicitis Total Management (WSES 2020 / SAGES / CODA)",
+      "page": "/kb/pathways/acute-appendicitis-total-management-wses-2020-sages-coda.html"
     }
   ],
   "tables": [
@@ -534,7 +541,7 @@
           "cite": "c1"
         }
       ],
-      "footnote": "Mortality with early surgery is under 1% in high-resource settings. Antibiotic doses were not stated in the source opened."
+      "footnote": "Mortality with early surgery is under 1% in high-resource settings. Antibiotic doses were not stated in the reference opened."
     }
   ],
   "flowcharts": [
@@ -689,6 +696,15 @@
       "alt": "Anatomical diagram showing McBurney's point, pain migration from periumbilical to RLQ, and illustrations of Rovsing's, Iliopsoas, and Obturator signs for appendicitis diagnosis.",
       "caption": "Key physical exam findings and pain migration in acute appendicitis. Illustration: StewardMD original.",
       "ar": 1.8349
+    },
+    {
+      "id": "acute-appendicitis-fig2",
+      "type": "image",
+      "title": "Acute Appendicitis Pathophysiology Signs",
+      "src": "v1/kb/media/acute-appendicitis-fig2.webp",
+      "alt": "Three-stage cutaway of cecum and appendix from luminal obstruction to gangrenous perforation above abdominal surface diagrams of migratory pain, McBurney point, Rovsing, psoas and obturator signs.",
+      "caption": "Appendiceal obstruction progressing to distension, gangrene, perforation and clinical signs. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

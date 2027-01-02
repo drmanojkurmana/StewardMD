@@ -1,6 +1,7 @@
 {
   "id": "adrenal_adenoma_nonfunctioning",
   "name": "Non-functioning adrenal adenoma",
+  "hyTerms": ["adrenal incidentaloma","lipid-rich","unenhanced CT","low attenuation","adrenocortical carcinoma","overnight dexamethasone suppression test","metanephrines","aldosterone-to-renin ratio","mild autonomous cortisol secretion","contrast washout","Chemical-shift MRI","intracytoplasmic lipid","Phaeochromocytoma","Adrenal myelolipoma","Adrenal cyst","Adrenal haemorrhage","Adrenal metastasis","adrenalectomy","hypertension or hypokalaemia","heterogeneity","Interval imaging"],
   "aliases": [
     "non-functioning adrenal adenoma",
     "non-secreting adrenal adenoma",
@@ -57,7 +58,8 @@
     ],
     "references": [
       "Williams Textbook of Endocrinology",
-      "ESE-ENSAT Clinical Practice Guideline on the Management of Adrenal Incidentalomas"
+      "ESE-ENSAT Clinical Practice Guideline on the Management of Adrenal Incidentalomas",
+      "Fassnacht M, Tsagarakis S, Terzolo M, et al. European Society of Endocrinology clinical practice guidelines on the management of adrenal incidentalomas, in collaboration with the European Network for the Study of Adrenal Tumors. Eur J Endocrinol 2023;189(1):G1-G42"
     ],
     "crossLinks": [
       "subclinical_cushing_syndrome",
@@ -69,7 +71,7 @@
       "Exclude autonomous cortisol secretion with an overnight dexamethasone suppression test and exclude phaeochromocytoma with plasma or urinary metanephrines",
       "Add an aldosterone-to-renin ratio in patients with hypertension or hypokalaemia",
       "Characterise the lesion with unenhanced CT attenuation, using contrast washout or chemical-shift MRI when indeterminate",
-      "Undertake interval imaging and biochemical review for indeterminate lesions to detect growth or new hormone secretion",
+      "No further imaging is needed for a homogeneous lesion of 10 HU or less on unenhanced CT, whatever its size; indeterminate lesions under 4 cm can be reimaged at 6 to 12 months, while larger or more suspicious lesions need multidisciplinary review (ESE/ENSAT 2023)",
       "Refer for adrenalectomy if the lesion later proves hormonally active or develops features suspicious for malignancy"
     ]
   },
@@ -111,6 +113,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of non-functioning adrenal adenoma."
+    },
+    {
+      "id": "adrenal_adenoma_nonfunctioning-non-functioning-adrenal-adenoma-total-management-ese-ensat-2023",
+      "title": "Non-Functioning Adrenal Adenoma Total Management (ESE / ENSAT 2023)",
+      "page": "/kb/pathways/non-functioning-adrenal-adenoma-total-management-ese-ensat-2023.html"
     }
   ],
   "tables": [
@@ -501,6 +508,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "adrenal-adenoma-nonfunctioning-fig1",
+      "type": "image",
+      "title": "Adrenal Adenoma Gross and Microscopic",
+      "src": "v1/kb/media/adrenal-adenoma-nonfunctioning-fig1.webp",
+      "alt": "Gross cutaway illustration of a well circumscribed cortical adrenal adenoma on the superior kidney pole, paired with an axial CT scan and lipid rich histology.",
+      "caption": "Adrenal cutaway, computed tomography, and histology showing lipid-rich encapsulated cortical adenoma. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

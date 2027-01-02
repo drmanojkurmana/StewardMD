@@ -3,7 +3,7 @@
  "module": "ahs-fractures",
  "subject": "adult-health-surgery",
  "title": "Fracture principles: classification, urgent recognition and complications",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "A **fracture** is a break in bone continuity. Fractures are classed as **closed**, where the skin is intact, or **open**, where the fracture communicates with the outside through a wound. Open fractures are graded with the Gustilo-Anderson system, which uses wound size, contamination and soft tissue damage to estimate infection risk. Higher grades need more aggressive antibiotics and debridement. Open fractures are a surgical emergency because contaminated bone can become infected quickly.",
@@ -104,6 +104,17 @@
    }
   },
   {
+   "tx": "Low energy falls in older adults can break the femoral neck, a classic **fragility fracture** needing bone health review. The pelvic film shows a displaced right sided fracture with an inset of threatened **femoral head** blood supply. Displacement endangers these vessels and risks **avascular necrosis**, so surgical fixation or replacement after anaesthetic review is the usual plan.",
+   "say": "In older adults, even a simple fall from standing can snap the neck of the thigh bone, signalling fragile bones that deserve review. The X ray shows a badly shifted break on the right, with a small inset showing how the blood vessels to the ball of the joint are at risk. Because the bone may lose its blood supply, an operation to fix or replace the joint usually follows once fitness for anaesthesia is checked.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/ahs-fractures-gen1.webp",
+    "alt": "Pelvic X ray shows a displaced right femoral neck fracture with an inset of threatened head blood supply.",
+    "caption": "Pelvic film of displaced femoral neck fracture with blood supply inset, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "A fracture in a **non-ambulant infant** or a history that does not fit the injury is a **red flag** for non-accidental injury. Examples include a femoral shaft fracture in a baby who cannot yet walk, bruising on the back and a short fall. A **skeletal survey** looks for other fractures at different stages of healing. A **child protection referral** must follow when abuse is suspected, rather than reassurance or routine outpatient follow-up.",
    "say": "A fracture in a non-ambulant infant, or a history that does not fit the injury, is a red flag for non-accidental injury. Examples include a femoral shaft fracture in a baby who cannot yet walk, bruising on the back and a short fall. A skeletal survey looks for other fractures at different stages of healing. A child protection referral must follow when abuse is suspected, rather than reassurance or routine outpatient follow-up.",
    "vis": {
@@ -141,7 +152,48 @@
      ]
     ]
    }
-  }
+  },
+    {
+      "tx": "**High-yield for the exam**: Open fractures communicate with the outside and are a surgical emergency needing early intravenous antibiotics, tetanus review, sterile cover and splinting without replacing protruding bone. Fat embolism after long bone fixation brings hypoxaemia, confusion and petechiae, while crush injury risks rhabdomyolysis and hyperkalaemia. Fragility femoral neck fractures need bone health review, and a break in a non-ambulant infant is a red flag for non-accidental injury.",
+      "say": "Open fractures communicate with the outside and are a surgical emergency needing early intravenous antibiotics, tetanus review, sterile cover and splinting without replacing protruding bone. Fat embolism after long bone fixation brings hypoxaemia, confusion and petechiae, while crush injury risks rhabdomyolysis and hyperkalaemia. Fragility femoral neck fractures need bone health review, and a break in a non-ambulant infant is a red flag for non-accidental injury.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Point",
+          "What the exam asks"
+        ],
+        "rows": [
+          [
+            "Open fracture",
+            "Wound communicates with the bone"
+          ],
+          [
+            "First hour care",
+            "Antibiotics ideally within one hour"
+          ],
+          [
+            "Do not reduce",
+            "Leave protruding bone unreduced"
+          ],
+          [
+            "Fat embolism",
+            "Hypoxaemia, confusion and petechiae"
+          ],
+          [
+            "Crush injury",
+            "Myoglobin release risks kidney injury"
+          ],
+          [
+            "Fragility fracture",
+            "Low energy femoral neck break"
+          ],
+          [
+            "Infant fracture",
+            "Skeletal survey and child protection"
+          ]
+        ]
+      }
+    }
  ],
  "quiz": [],
  "src": [],

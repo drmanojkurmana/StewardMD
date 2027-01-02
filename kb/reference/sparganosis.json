@@ -1,6 +1,7 @@
 {
   "id": "sparganosis",
   "name": "Sparganosis (Spirometra)",
+  "hyTerms": ["Spirometra","diphyllobothriid tapeworms","copepods","plerocercoid larva","accidental hosts","raw frog or snake flesh","poultice","central nervous system","eosinophilic reaction","granuloma formation","mass effect","migratory and space-occupying features","subcutaneous nodule","Ocular sparganosis","periorbital swelling","lid oedema","cerebral sparganosis","seizures","focal neurological deficits","Peripheral eosinophilia","serpiginous track","enhancing granuloma","surgical removal","anthelmintic drugs","tissue-dwelling sparganum","intracranial lesion","lipoma","MRI or CT","Full blood count","Serology for sparganum antigens","Histological examination","Cutaneous larva migrans","Neurocysticercosis","Coenurosis","hydatid disease","Orbital cellulitis","intracranial tumour","Complete surgical excision"],
   "aliases": [
     "Spirometra infection",
     "sparganum infection",
@@ -107,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of sparganosis (spirometra)."
+    },
+    {
+      "id": "sparganosis-gnathostomiasis-sparganosis-total-management-cdc-who-idsa",
+      "title": "Gnathostomiasis & Sparganosis Total Management (CDC / WHO / IDSA)",
+      "page": "/kb/pathways/gnathostomiasis-sparganosis-total-management-cdc-who-idsa.html"
     }
   ],
   "tables": [
@@ -465,6 +471,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "sparganosis-fig1",
+      "type": "image",
+      "title": "Sparganosis Clinical and Diagnostic Features",
+      "src": "v1/kb/media/sparganosis-fig1.webp",
+      "alt": "Illustration depicting plerocercoid larva extraction from tissue, forearm subcutaneous migratory nodule, axial brain MRI displaying tunnel sign, and histological cross section showing eosinophilic tegument and calcareous corpuscles.",
+      "caption": "Medical illustration showing parasite extraction, subcutaneous nodule, brain MRI, and histopathology. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

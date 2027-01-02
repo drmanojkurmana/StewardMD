@@ -10,6 +10,9 @@
    Pure functions are exported under node (module.exports) and as window.TOKOS_US in the browser. */
 (function (G) {
   "use strict";
+  /* Credits sit behind one small "Image attribution and license" line (smd-attrib.js, owner 2026-12-16). */
+  function attribLine(info) { return G.SMD_ATTRIB ? G.SMD_ATTRIB.link(info) : ""; }
+
   var node = typeof module !== "undefined" && module.exports;
 
   /* ================= pure geometry ================= */
@@ -159,7 +162,7 @@
       imgErr: "The image did not load. Check your connection and try again.", tryAgain: "Try again", imgAria: "Ultrasound image, case {id}",
       whichPlane: "Which plane is this?", check: "Check", pickOne: "Choose one plane",
       right: "Correct", wrong: "Not this plane", yours: "Yours", key: "Answer", plane: "Plane", group: "Group",
-      defines: "What defines this plane", sources: "Sources", credit: "Image", adapted: "adapted: resized, corner masked",
+      defines: "What defines this plane", sources: "Reference", credit: "Image", adapted: "adapted: resized, corner masked",
       nextReview: "Next review in", day: "day", days: "days", next: "Next case", draftMark: "Draft, pending obstetric review",
       hcHow: "Fit the ellipse to the outer edge of the skull bone. Drag the centre, the axis ends or the turn handle, or use the buttons.",
       mode: "What to adjust", move: "Move", long: "Long axis", short: "Short axis", turn: "Turn",
@@ -179,7 +182,7 @@
       imgErr: "तस्वीर लोड नहीं हुई। कनेक्शन जांचें और फिर कोशिश करें।", tryAgain: "फिर कोशिश करें", imgAria: "अल्ट्रासाउंड तस्वीर, केस {id}",
       whichPlane: "यह कौन सा प्लेन है?", check: "जांचें", pickOne: "एक प्लेन चुनें",
       right: "सही", wrong: "यह प्लेन नहीं", yours: "आपका", key: "उत्तर", plane: "प्लेन", group: "समूह",
-      defines: "यह प्लेन किससे पहचाना जाता है", sources: "स्रोत", credit: "तस्वीर", adapted: "बदली गई: आकार छोटा, कोना ढका",
+      defines: "यह प्लेन किससे पहचाना जाता है", sources: "संदर्भ", credit: "तस्वीर", adapted: "बदली गई: आकार छोटा, कोना ढका",
       nextReview: "अगला दोहराव", day: "दिन में", days: "दिन में", next: "अगला केस", draftMark: "ड्राफ़्ट, प्रसूति विशेषज्ञ की समीक्षा बाकी",
       hcHow: "ellipse को खोपड़ी की हड्डी के बाहरी किनारे पर बैठाएँ। केंद्र, अक्ष के सिरे या घुमाने वाला हैंडल खींचें, या बटन इस्तेमाल करें।",
       mode: "क्या बदलें", move: "खिसकाएँ", long: "लंबा अक्ष", short: "छोटा अक्ष", turn: "घुमाएँ",
@@ -212,11 +215,10 @@
   }
   function creditHtml(c, deck) {
     var w = W(), src = deck.source || {}, cr = us.credits && us.credits[src.credit], file = cr && cr.files ? cr.files[c.img] : null;
-    return '<p class="tus-credit">' + esc(w.credit) + ": " + esc(src.dataset || "") + (file ? ", " + esc(file) : "") + ". " +
-      (cr && cr.author ? esc(cr.author) + ". " : "") +
-      (src.url ? '<a href="' + esc(src.url) + '" target="_blank" rel="noopener noreferrer">' + esc(src.doi || src.url) + "</a>. " : "") +
-      (cr && cr.licenceUrl ? '<a href="' + esc(cr.licenceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(src.licence || cr.licence) + "</a>" : esc(src.licence || "")) +
-      (deck.id === "fetal-planes" ? ", " + esc(w.adapted) : "") + ".</p>";
+    void w;
+    var who = [src.dataset, file, cr && cr.author].filter(Boolean).join(", ");
+    var line = attribLine({ cr: who, li: (src.licence || (cr && cr.licence) || "") + (deck.id === "fetal-planes" ? ", " + W().adapted : ""), u: src.url || "" });
+    return line ? '<p class="tus-credit">' + line + "</p>" : "";
   }
   function sourcesHtml(keys) {
     return '<details class="tus-src"><summary>' + esc(W().sources) + "</summary><ul>" + keys.map(function (k) {

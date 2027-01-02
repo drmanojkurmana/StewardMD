@@ -1,6 +1,7 @@
 {
   "id": "pityriasis_lichenoides",
   "name": "Pityriasis lichenoides (chronica/PLC spectrum)",
+  "hyTerms": ["mica-like scale","red-brown papules","post-inflammatory hyper- or hypopigmentation","lymphocytic vasculitis","interface change at the dermo-epidermal junction","lymphomatoid papulosis","cutaneous lymphoma","febrile ulceronecrotic Mucha-Habermann disease","T-cell receptor gene rearrangement","Small-plaque parapsoriasis","digitate dermatosis","Narrowband ultraviolet B","Oral macrolide or tetracycline antibiotics","Topical calcineurin inhibitors","Low-dose methotrexate","parakeratotic scale","Syphilis serology","Toxoplasma","Epstein-Barr virus","Pityriasis rosea","Guttate psoriasis","Secondary syphilis","relapsing-remitting course","self-limiting T-cell-driven"],
   "aliases": [
     "pityriasis lichenoides chronica",
     "PLC",
@@ -110,6 +111,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of pityriasis lichenoides (chronica/plc spectrum)."
+    },
+    {
+      "id": "pityriasis_lichenoides-pityriasis-lichenoides-pleva-plc-fumhd-total-management-aad-bad-pedra",
+      "title": "Pityriasis Lichenoides (PLEVA, PLC & FUMHD) Total Management (AAD / BAD / PeDRA)",
+      "page": "/kb/pathways/pityriasis-lichenoides-pleva-plc-fumhd-total-management-aad-bad-pedra.html"
     }
   ],
   "tables": [
@@ -479,6 +485,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "pityriasis-lichenoides-fig1",
+      "type": "image",
+      "title": "Pityriasis lichenoides chronica features",
+      "src": "v1/kb/media/pityriasis-lichenoides-fig1.webp",
+      "alt": "Male torso showing pityriasis lichenoides chronica with scaly lichenoid papules and post-inflammatory hypopigmentation, paired with a histology block showing parakeratosis.",
+      "caption": "Illustration showing lichenoid papules with wafer scale, hypopigmentation, parakeratosis, and perivascular lymphocytes. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

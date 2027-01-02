@@ -1,6 +1,7 @@
 {
   "id": "onychomycosis",
   "name": "Onychomycosis",
+  "hyTerms": ["Trichophyton rubrum","Trichophyton mentagrophytes","non-dermatophyte moulds","Candida albicans","subungual hyperkeratosis","Distal and lateral subungual onychomycosis","yellow-brown nail plate discolouration","crumbling","onycholysis","KOH mount","fungal culture","oral antifungal therapy","Psoriatic nail disease","oil-drop/salmon patches","splinter haemorrhages","Oral terbinafine","first-line systemic treatment","Baseline liver function tests","amorolfine","ciclopirox","superficial white onychomycosis","Sabouraud dextrose agar","Fungal PCR","dermatophyte DNA","Yellow nail syndrome","lymphedema","bronchiectasis","Twenty-nail dystrophy","trachyonychia","pterygium unguis"],
   "aliases": [
     "tinea unguium",
     "fungal nail infection",
@@ -38,5 +39,12 @@
       "Fungal PCR for rapid identification of dermatophyte DNA",
       "Baseline liver enzymes (ALT, AST) before oral terbinafine or itraconazole"
     ]
-  }
+  },
+  "algorithms": [
+    {
+      "id": "onychomycosis-onychomycosis-total-management-bad-aad-iadvl-india",
+      "title": "Onychomycosis Total Management (BAD / AAD / IADVL India)",
+      "page": "/kb/pathways/onychomycosis-total-management-bad-aad-iadvl-india.html"
+    }
+  ]
 }

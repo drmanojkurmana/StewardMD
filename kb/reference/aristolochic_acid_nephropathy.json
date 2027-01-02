@@ -1,6 +1,7 @@
 {
   "id": "aristolochic_acid_nephropathy",
   "name": "Aristolochic acid nephropathy",
+  "hyTerms": ["aristolactam-DNA adducts","nitrenium intermediates","proximal tubular epithelial cells","paucicellular interstitial fibrosis","tubular atrophy","A-to-T transversion","TP53","upper-tract urothelial carcinoma","Aristolochia-containing herbal remedies","slimming preparations","Chinese herb nephropathy","Balkan endemic nephropathy","tubular proteinuria","glycosuria","bland urinary sediment","Haematuria","upper-tract filling defect","multifocal","Urine cytology","upper-tract imaging","Renal biopsy","hypocellular interstitial fibrosis","renin-angiotensin blockade","nephroureterectomy","end-stage kidney disease","lifelong surveillance","cystoscopy","weight-loss products"],
   "aliases": [
     "AAN",
     "Chinese herb nephropathy",
@@ -56,12 +57,14 @@
     ],
     "references": [
       "Comprehensive Clinical Nephrology",
-      "Brenner and Rector's The Kidney"
+      "Brenner and Rector's The Kidney",
+      "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease. Kidney Int 2024;105(4S):S117-S314",
+      "The EMPA-KIDNEY Collaborative Group. Empagliflozin in patients with chronic kidney disease. N Engl J Med 2023;388:117-127"
     ],
     "crossLinks": [],
     "management": [
       "Immediately and permanently stop the causative aristolochic-acid-containing herbal or slimming product as the essential first step",
-      "Provide conservative chronic kidney disease care with renin-angiotensin blockade for proteinuria, blood-pressure control and treatment of chronic kidney disease complications",
+      "Provide conservative chronic kidney disease care with renin-angiotensin blockade for proteinuria, blood-pressure control and treatment of chronic kidney disease complications, and add an SGLT2 inhibitor when eGFR is 20 or more, as for other chronic kidney disease (KDIGO 2024, EMPA-KIDNEY), though disease-specific data are limited",
       "Recognise that fibrosis can progress despite stopping the toxin and plan renal replacement therapy or transplantation as chronic kidney disease advances",
       "Undertake lifelong surveillance for upper-tract urothelial carcinoma with urine cytology, upper-tract imaging and cystoscopy as indicated",
       "Manage detected urothelial malignancy promptly with urology, considering nephroureterectomy given multifocal disease",
@@ -107,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of aristolochic acid nephropathy."
+    },
+    {
+      "id": "aristolochic_acid_nephropathy-aristolochic-acid-nephropathy-aan-balkan-endemic-nephropathy-total-management-kdigo-eau",
+      "title": "Aristolochic Acid Nephropathy (AAN / Balkan Endemic Nephropathy) Total Management (KDIGO / EAU)",
+      "page": "/kb/pathways/aristolochic-acid-nephropathy-aan-balkan-endemic-nephropathy-total-management-kdigo-eau.html"
     }
   ],
   "tables": [
@@ -478,6 +486,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "aristolochic-acid-nephropathy-fig1",
+      "type": "image",
+      "title": "Aristolochic Acid Nephropathy Renal Pathology",
+      "src": "v1/kb/media/aristolochic-acid-nephropathy-fig1.webp",
+      "alt": "Gross kidney cutaway showing cortical thinning and renal pelvic urothelial carcinoma, alongside histology demonstrating hypocellular interstitial fibrosis and tubular atrophy from aristolochic acid nephropathy.",
+      "caption": "Illustration of cortical atrophy with renal pelvis urothelial carcinoma and interstitial fibrosis. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

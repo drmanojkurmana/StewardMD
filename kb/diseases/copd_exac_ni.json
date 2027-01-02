@@ -1,6 +1,7 @@
 {
   "id": "copd_exac_ni",
   "name": "COPD exacerbation (non-infective)",
+  "hyTerms": ["FEV1/FVC","hyperinflation","air trapping","work of breathing","ventilation-perfusion mismatching","alveolar hypoventilation","respiratory acidosis","accessory muscle use","paradoxical abdominal wall motion","Blood eosinophil count","inhaled corticosteroids","pulmonary embolism","Aspergillus sensitization","Cor pulmonale","pulmonary hypertension","Paco2 >45 mmHg","pH <=7.35","ventilatory support","digital clubbing","SpO2 88-92%","GOLD 1","GOLD ABE assessment","mMRC dyspnea scale","CAT score","Arterial blood gas","hypercarbia","Pneumothorax"],
   "class": "non_infective",
   "system": "Pulmonary",
   "coding": {
@@ -24,7 +25,7 @@
     "reasoningTemplate": "Increased breathlessness in known COPD without consolidation or fever may be a non-infective exacerbation."
   },
   "redFlags": [
-    "Distinguish infective trigger — may need antibiotics"
+    "Distinguish infective trigger: may need antibiotics"
   ],
   "investigations": [
     {
@@ -165,6 +166,11 @@
         }
       ],
       "caption": "Clinical decision and evaluation pathway for copd exacerbation (non-infective)."
+    },
+    {
+      "id": "copd_exac_ni-copd-stable-total-management-gold-2026",
+      "title": "COPD (Stable) Total Management (GOLD 2026)",
+      "page": "/kb/pathways/copd-stable-total-management-gold-2026.html"
     }
   ],
   "tables": [
@@ -218,11 +224,6 @@
       "label": "Merck Manual Professional, Treatment of Acute COPD Exacerbation",
       "url": "https://www.merckmanuals.com/professional/pulmonary-disorders/chronic-obstructive-pulmonary-disease-and-related-disorders/treatment-of-acute-copd-exacerbation",
       "kind": "web"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 254-4",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -720,6 +721,26 @@
           "label": "Yes"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "copd-exac-ni-fig1",
+      "type": "image",
+      "title": "COPD Exacerbation Pathophysiology",
+      "src": "v1/kb/media/copd-exac-ni-fig1.webp",
+      "alt": "Medical illustration of acute COPD exacerbation showing hyperinflated lungs with flattened diaphragm and apical emphysematous bullae, with inset highlighting small airway narrowing, mucus hypersecretion, and alveolar septal destruction.",
+      "caption": "Illustration showing emphysematous hyperinflation, flattened diaphragm, small airway narrowing, and mucus plugging. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "copd-exac-ni-fig2",
+      "type": "image",
+      "title": "COPD Hyperinflation Signs",
+      "src": "v1/kb/media/copd-exac-ni-fig2.webp",
+      "alt": "Chest radiograph showing hyperinflation, apical bullae, flat diaphragms and narrow heart",
+      "caption": "Radiograph showing hyperinflation, bullae and flattened diaphragms. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

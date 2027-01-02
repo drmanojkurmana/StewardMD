@@ -3,7 +3,7 @@
  "module": "obg-puberty-menopause",
  "subject": "obstetrics-gynaecology",
  "title": "Menopause physiology, climacteric manifestations and hormone replacement therapy",
- "minutes": 6,
+ "minutes": 5,
  "steps": [
   {
    "tx": "Natural **menopause** represents the permanent cessation of menses resulting from loss of ovarian follicular activity. In clinical practice, it is diagnosed retrospectively following twelve consecutive months of amenorrhoea in women aged forty-five and older without other pathological etiology. The average age of onset is fifty-one years, preceded by a variable perimenopausal transition characterized by irregular cycles and fluctuating hormonal levels.",
@@ -70,6 +70,17 @@
    }
   },
   {
+   "tx": "The artwork links the brain gauge to the flushed skin. Falling estrogen narrows the **hypothalamic** thermostat zone, so small rises trigger **vasodilation**, sweating and **hot flushes**. Night sweats then fragment sleep and drain daytime function. Seeing the chain from thermostat to skin explains why flushes, sweats and broken sleep travel together.",
+   "say": "The artwork links the brain gauge to the flushed skin. Falling estrogen narrows the thermostat zone in the hypothalamus, so small rises trigger widening of skin vessels, sweating and hot flushes. Night sweats then fragment sleep and drain daytime function. Seeing the chain from thermostat to skin explains why flushes, sweats and broken sleep travel together.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/obg-puberty-menopause-gen1.webp",
+    "alt": "Flushed sweating woman beside a brain thermostat gauge with a skin vessel dilation inset and sleep labels.",
+    "caption": "Narrowed thermostat driving flushes, sweats and broken sleep. Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "The core principle of systemic **hormone replacement therapy** requires protecting the endometrium against unopposed estrogenic stimulation. While women who have undergone hysterectomy receive estrogen-only therapy, all women with an intact uterus require combined estrogen and progestogen to prevent endometrial hyperplasia and adenocarcinoma. Continuous combined regimens produce amenorrhoea, whereas sequential cyclical regimens preserve scheduled withdrawal bleeds.",
    "say": "The central principle of hormone replacement therapy is protecting the endometrium. Women with an intact uterus must take progestogen alongside estrogen to prevent endometrial hyperplasia and cancer. Women after hysterectomy receive estrogen alone.",
    "vis": {
@@ -117,6 +128,51 @@
     "alt": "Diagram illustrating how transdermal estrogen bypasses first-pass hepatic metabolism, reducing VTE and stroke risk compared to oral estrogen.",
     "caption": "Oral vs. Transdermal Estrogen: Hepatic Metabolism and Safety",
     "ar": 1.8349
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: **Menopause** is diagnosed after twelve consecutive months of amenorrhoea from age forty-five, with average onset at fifty-one years. FSH stays high and estradiol falls after the ovaries stop. **Vasomotor symptoms** are hot flushes and night sweats from a narrowed hypothalamic thermostat. An intact uterus needs combined estrogen and progestogen, while hysterectomy allows estrogen alone. Continuous combined regimens give amenorrhoea. Transdermal 17-beta estradiol bypasses the liver, so it does not raise venous thromboembolism or stroke risk the way oral estrogen can.",
+   "say": "High-yield for the exam: Menopause is diagnosed after twelve consecutive months of amenorrhoea from age forty-five, with average onset at fifty-one years. FSH stays high and estradiol falls after the ovaries stop. Vasomotor symptoms are hot flushes and night sweats from a narrowed hypothalamic thermostat. An intact uterus needs combined estrogen and progestogen, while hysterectomy allows estrogen alone. Continuous combined regimens give amenorrhoea. Transdermal 17-beta estradiol bypasses the liver, so it does not raise venous thromboembolism or stroke risk the way oral estrogen can.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Diagnosis",
+      "Twelve months amenorrhoea, age forty-five"
+     ],
+     [
+      "Average onset",
+      "Fifty-one years"
+     ],
+     [
+      "High FSH",
+      "Ovarian follicular activity is lost"
+     ],
+     [
+      "Hot flushes",
+      "Narrowed hypothalamic thermostat zone"
+     ],
+     [
+      "Intact uterus",
+      "Estrogen plus progestogen"
+     ],
+     [
+      "After hysterectomy",
+      "Estrogen-only therapy"
+     ],
+     [
+      "Continuous combined",
+      "Amenorrhoea, no withdrawal bleed"
+     ],
+     [
+      "Transdermal estrogen",
+      "Bypasses liver, no added VTE"
+     ]
+    ]
    }
   }
  ],

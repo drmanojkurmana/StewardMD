@@ -1,6 +1,7 @@
 {
   "id": "chordoma",
   "name": "Chordoma (brachyury)",
+  "hyTerms": ["brachyury","TBXT","embryonic notochord","Germline duplication of the TBXT locus","midline axial skeleton","sacrococcygeal region","commonest site","clivus/skull base","low back or perineal pain","bowel or bladder dysfunction","cranial nerve palsies","diplopia","physaliphorous (bubbly, vacuolated) cells","myxoid matrix","Brachyury immunohistochemistry","chondrosarcoma","En bloc surgical resection","clear margins","proton","Local recurrence","late metastasis","Recurrence along a previous biopsy","pulmonary","cytokeratins","S100","imatinib"],
   "aliases": [
     "notochordal tumour",
     "brachyury-positive chordoma",
@@ -119,6 +120,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of chordoma (brachyury)."
+    },
+    {
+      "id": "chordoma-chordoma-total-management-nccn-bone-cancer-2026-chordoma-foundation",
+      "title": "Chordoma Total Management (NCCN Bone Cancer 2026 / Chordoma Foundation)",
+      "page": "/kb/pathways/chordoma-total-management-nccn-bone-cancer-2026-chordoma-foundation.html"
     }
   ],
   "tables": [
@@ -481,6 +487,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "chordoma-fig1",
+      "type": "image",
+      "title": "Chordoma: Sites & Histology",
+      "src": "v1/kb/media/chordoma-fig1.webp",
+      "alt": "Diagram showing chordoma locations (clivus, sacrum, spine) and a histological inset of physaliphorous cells with brachyury staining.",
+      "caption": "Common sites and characteristic physaliphorous histology of chordoma. Illustration: StewardMD original.",
+      "ar": 1.8349
     }
   ]
 }

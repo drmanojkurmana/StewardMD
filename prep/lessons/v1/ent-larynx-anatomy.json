@@ -3,7 +3,7 @@
  "module": "ent-larynx-anatomy",
  "subject": "ent",
  "title": "Anatomy and physiology of the larynx",
- "minutes": 5,
+ "minutes": 6,
  "steps": [
   {
    "tx": "Every intrinsic laryngeal muscle is supplied by the **recurrent laryngeal nerve** except the cricothyroid, which gets its motor supply from the external branch of the **superior laryngeal nerve**. Sensation above the vocal folds comes from the internal branch of the superior laryngeal nerve, while sensation below the vocal folds comes from the recurrent laryngeal nerve. Galen's anastomosis is a purely sensory link between the two nerves.",
@@ -46,6 +46,17 @@
    }
   },
   {
+   "tx": "The left panel shows the back of the larynx with the **posterior cricoarytenoid** fanning across the cricoid, while the right panel looks down from above at the open glottis. Arrows mark the sole **abductor action** that widens the airway for breathing. The **lateral cricoarytenoid**, interarytenoid and vocalis lie nearby and close the folds for voice. Remember this muscle as the single opener when sorting abduction from adduction and tension roles.",
+   "say": "This diagram gives two views of the same muscles. On the left you see the back of the larynx with a broad muscle across the cricoid. On the right you look down at the open voice box with arrows showing the folds moving apart for breathing. Nearby muscles close the folds for voice. Keep the single opener separate from the closers and the tensors when you answer.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/ent-larynx-anatomy-gen1.webp",
+    "alt": "Posterior and superior views of the larynx show intrinsic muscles with arrows marking abduction of the vocal folds.",
+    "caption": "Intrinsic laryngeal muscles showing the single abductor action, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Phonation follows the **myoelastic theory**: the vocal folds are brought together, and expiratory air pushed through the rima glottidis sets the vocal ligaments vibrating. Pitch rises with greater vocal fold tension and length, mainly through the cricothyroid. The vocal folds are pale because the mucosa is thin, poorly vascularised and lacks submucosa and lymphatics. The **Reinke space** is the potential subepithelial space over the vocal ligament; its oedema causes Reinke oedema.",
    "say": "Phonation follows the myoelastic theory. The vocal folds are brought together and expiratory air pushed through the glottis makes the ligaments vibrate. Pitch rises with tension, mainly from the cricothyroid. The vocal folds look pale because their blood supply is poor. Reinke space is the subepithelial space over the vocal ligament, and its oedema causes Reinke oedema.",
    "vis": null
@@ -77,6 +88,51 @@
    "tx": "A **laryngocele** is an air-filled dilatation of the laryngeal saccule, which opens from the ventricle. It is internal if confined within the thyroid cartilage and external if it herniates through the **thyrohyoid membrane** as a neck swelling that enlarges on coughing or Valsalva. Raised transglottic pressure, as in trumpet players, is a cause. Small lesions are treated by laryngoscopic decompression, and larger ones by excision.",
    "say": "A laryngocele is an air-filled dilatation of the laryngeal saccule. It is internal if confined within the thyroid cartilage and external if it herniates through the thyrohyoid membrane as a neck swelling that enlarges on coughing or Valsalva. Small lesions are decompressed endoscopically, and larger ones excised.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Posterior cricoarytenoid is the only abductor of the vocal folds. All intrinsic laryngeal muscles are supplied by the recurrent laryngeal nerve except cricothyroid, supplied by the external branch of the superior laryngeal nerve. Adult glottis is the narrowest part, while subglottis is narrowest in children. Laryngocele herniates through the thyrohyoid membrane and enlarges on Valsalva.",
+   "say": "Posterior cricoarytenoid is the only abductor of the vocal folds. All intrinsic laryngeal muscles are supplied by the recurrent laryngeal nerve except cricothyroid, supplied by the external branch of the superior laryngeal nerve. Adult glottis is the narrowest part, while subglottis is narrowest in children. Laryngocele herniates through the thyrohyoid membrane and enlarges on Valsalva.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Only vocal fold abductor",
+      "Posterior cricoarytenoid alone opens rima glottidis"
+     ],
+     [
+      "Exception to recurrent supply",
+      "Cricothyroid supplied by external superior laryngeal branch"
+     ],
+     [
+      "Sensation above folds",
+      "Internal branch of superior laryngeal nerve"
+     ],
+     [
+      "Narrowest adult airway",
+      "Glottis is narrowest part in adults"
+     ],
+     [
+      "Narrowest child airway",
+      "Subglottis narrowest due to small cricoid"
+     ],
+     [
+      "Infant larynx level",
+      "Lies high at C2 to C4 level"
+     ],
+     [
+      "Laryngocele exit route",
+      "Herniates through thyrohyoid membrane enlarging on Valsalva"
+     ],
+     [
+      "Reinke space effect",
+      "Subepithelial oedema causes Reinke oedema of cord"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [

@@ -3,7 +3,7 @@
  "module": "mstat-risk",
  "subject": "mrcp-statistics",
  "title": "Risk, NNT/NNH and likelihood ratios",
- "minutes": 7,
+ "minutes": 8,
  "steps": [
   {
    "tx": "**Absolute risk** is the proportion of people who develop an outcome in a group over a set time. The **absolute risk reduction** (ARR) is the control event rate minus the treated event rate. The **number needed to treat** (NNT) is 1 divided by the ARR, giving the number of patients treated to prevent one event. Always calculate it from absolute rates, never from relative reduction alone, and report the time frame with it.",
@@ -69,6 +69,17 @@
    }
   },
   {
+   "tx": "The nomogram joins left **pre test odds** through middle **likelihood ratio** to right post test odds. A strong positive result from a **high specificity** test swings probability sharply upward and rules disease in. A strong negative result from a highly sensitive test swings it sharply downward and rules disease out. Multiply prior odds by the ratio to set post test odds.",
+   "say": "The image shows a three column nomogram linking pre test odds on the left through the likelihood ratio in the centre to post test odds on the right. A positive result with a large ratio raises post test odds and helps rule disease in, while a negative result with a small ratio lowers them and helps rule disease out. The rule follows one line, post test odds equal pre test odds times the likelihood ratio.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/mstat-risk-gen1.webp",
+    "alt": "The image shows a nomogram joining pre test odds through likelihood ratio to post test odds.",
+    "caption": "Prior odds times ratio sets post test odds. Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "**Bayes theorem** works on odds, not probabilities. Convert the **pre-test probability** p to odds as p divided by (1 minus p). Multiply by the likelihood ratio to get post-test odds, then convert back as odds divided by (1 plus odds). For a 20% pre-test probability and LR of 5, pre-test odds are 0.25, post-test odds are 1.25, giving a post-test probability of about 56%.",
    "say": "Bayes theorem works on odds, not probabilities. Convert the pre-test probability p to odds as p divided by one minus p. Multiply by the likelihood ratio to get post-test odds, then convert back as odds divided by one plus odds. For a twenty percent pre-test probability and a likelihood ratio of 5, pre-test odds are 0.25, post-test odds are 1.25, giving a post-test probability of about 56 percent.",
    "vis": {
@@ -124,6 +135,47 @@
    "tx": "For **sequential tests**, multiply the pre-test odds by each likelihood ratio in turn, assuming conditional independence. A **sensitive** test with a negative result helps rule disease out (SnNout), while a **specific** test with a positive result helps rule it in (SpPin). Always interpret NNT with its confidence interval. If the interval crosses no effect, the benefit is uncertain.",
    "say": "For sequential tests, multiply the pre-test odds by each likelihood ratio in turn, assuming conditional independence. A sensitive test with a negative result helps rule disease out, remembered as SnNout, while a specific test with a positive result helps rule it in, remembered as SpPin. Always interpret the number needed to treat with its confidence interval. If the interval crosses no effect, the benefit is uncertain.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Number needed to treat is one divided by the absolute risk reduction, the control rate minus the treated rate, never the relative reduction alone. Number needed to harm is one divided by the absolute risk increase. Bleeding in 3 percent versus 1 percent is an increase of 2 percent, so the number needed to harm is 50. A positive likelihood ratio is sensitivity divided by one minus specificity.",
+   "say": "Number needed to treat is one divided by the absolute risk reduction, the control rate minus the treated rate, never the relative reduction alone. Number needed to harm is one divided by the absolute risk increase. Bleeding in 3 percent versus 1 percent is an increase of 2 percent, so the number needed to harm is 50. A positive likelihood ratio is sensitivity divided by one minus specificity.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Absolute risk reduction",
+      "Control rate minus treated"
+     ],
+     [
+      "Number needed to treat",
+      "One divided by reduction"
+     ],
+     [
+      "Number needed to harm",
+      "One divided by increase"
+     ],
+     [
+      "Bleeding example",
+      "3 percent versus 1 percent"
+     ],
+     [
+      "Harm number",
+      "NNH equals 50"
+     ],
+     [
+      "Positive likelihood ratio",
+      "Sensitivity over one minus specificity"
+     ],
+     [
+      "Rule in and out",
+      "SpPin and SnNout"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [],

@@ -3,7 +3,7 @@
  "module": "mic-hiv",
  "subject": "microbiology",
  "title": "HIV and retroviruses: structure, entry, diagnosis and the NACO approach",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "HIV is a **retrovirus** whose genome is diploid, made of two identical single stranded positive sense RNA copies. It carries a **reverse transcriptase** enzyme, which copies viral RNA into DNA. The gag gene encodes the core proteins, while the pol gene encodes reverse transcriptase, protease and integrase. HIV was first isolated in 1983 and shown to cause AIDS in 1984.",
@@ -43,6 +43,17 @@
       "Both cell types"
      ]
     ]
+   }
+  },
+  {
+   "tx": "The render freezes HIV entry at the host membrane. The **gp120** spike grips the **CD4** receptor while a second spike engages the **CCR5** coreceptor on the cell surface. Engagement then lets the **gp41** helices harpoon the membrane and drive fusion. Strains using CCR5 favour macrophages and T cells, and people lacking this coreceptor resist infection.",
+   "say": "HIV enters cells in two binding steps shown here. The gp120 spike first attaches to the CD4 receptor on helper T cells. A coreceptor such as CCR5 then binds, and the gp41 protein unfolds to fuse the membranes. Macrophage tropic strains use CCR5, while T cell tropic strains use a different coreceptor. Without this second handshake, fusion cannot proceed.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/mic-hiv-gen1.webp",
+    "alt": "A 3D render shows HIV gp120 bound to CD4 and CCR5 with gp41 fusion helices at the cell membrane.",
+    "caption": "HIV entry through gp120 CD4 binding and gp41 fusion, Illustration: StewardMD original.",
+    "ar": 1.3393
    }
   },
   {
@@ -123,6 +134,51 @@
    "tx": "Transmission is mainly **sexual**, with heterosexual spread the commonest mode. Blood and blood products, injecting drug use and needle stick injury also transmit. Mother to child transmission is 15 to 25 percent in industrialised countries and 25 to 35 percent in developing countries. Breast feeding is the least common route, and caesarean section reduces transmission. HTLV-1, a different RNA retrovirus, causes adult T cell leukaemia and tropical spastic paraparesis.",
    "say": "Transmission is mainly sexual, with heterosexual spread the commonest mode. Blood and blood products, injecting drug use and needle stick injury also transmit. Mother to child transmission is 15 to 25 percent in industrialised countries and 25 to 35 percent in developing countries. Breast feeding is the least common route, and caesarean section reduces transmission. HTLV-1 causes adult T cell leukaemia and tropical spastic paraparesis.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: HIV is a diploid positive sense RNA retrovirus that copies RNA to DNA with reverse transcriptase. Entry uses gp120 on CD4, then CCR5 or CXCR4, and gp41 fusion. ELISA screens many samples, but nucleic acid testing is the gold standard. p24 antigen appears earliest. Heterosexual sex is the commonest route. Maternal IgG lasts about 18 months.",
+   "say": "High-yield for the exam: HIV is a diploid positive sense RNA retrovirus that copies RNA to DNA with reverse transcriptase. Entry uses gp120 on CD4, then CCR5 or CXCR4, and gp41 fusion. ELISA screens many samples, but nucleic acid testing is the gold standard. p24 antigen appears earliest. Heterosexual sex is the commonest route. Maternal IgG lasts about 18 months.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Genome",
+      "Diploid positive sense RNA"
+     ],
+     [
+      "pol enzymes",
+      "Reverse transcriptase, protease, integrase"
+     ],
+     [
+      "Entry",
+      "gp120 on CD4, then gp41"
+     ],
+     [
+      "Coreceptors",
+      "CCR5 for R5, CXCR4 for X4"
+     ],
+     [
+      "Earliest marker",
+      "p24 antigen before antibody"
+     ],
+     [
+      "Confirmation",
+      "Nucleic acid test is gold standard"
+     ],
+     [
+      "Infant limit",
+      "Maternal IgG until about 18 months"
+     ],
+     [
+      "Commonest route",
+      "Heterosexual sexual transmission"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [

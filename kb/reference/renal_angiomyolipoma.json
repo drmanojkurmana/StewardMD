@@ -1,6 +1,7 @@
 {
   "id": "renal_angiomyolipoma",
   "name": "Renal angiomyolipoma",
+  "hyTerms": ["perivascular epithelioid cells","dysmorphic thick-walled vessels","smooth muscle and adipose tissue","TSC1 or TSC2 genes","mTOR pathway","everolimus or sirolimus","PEComa family","macroscopic fat on CT","Fat-poor variants","renal cell carcinoma","Wunderlich syndrome","selective arterial embolisation","intratumoural aneurysms","nephron-sparing surgery","tuberous sclerosis complex","multiple bilateral lesions","Epithelioid angiomyolipoma","spontaneous retroperitoneal haemorrhage","Acute flank pain with hypotension","Renal mass biopsy","Baseline renal function","Retroperitoneal liposarcoma","active imaging surveillance"],
   "aliases": [
     "AML",
     "renal AML"
@@ -104,6 +105,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of renal angiomyolipoma."
+    },
+    {
+      "id": "renal_angiomyolipoma-renal-angiomyolipoma-sporadic-tsc-total-management-eau-2024-aua-itsccg",
+      "title": "Renal Angiomyolipoma (Sporadic & TSC) Total Management (EAU 2024 / AUA / ITSCCG)",
+      "page": "/kb/pathways/renal-angiomyolipoma-sporadic-tsc-total-management-eau-2024-aua-itsccg.html"
     }
   ],
   "tables": [
@@ -377,6 +383,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "renal-angiomyolipoma-fig1",
+      "type": "image",
+      "title": "Bilateral Renal Angiomyolipoma CT",
+      "src": "v1/kb/media/renal-angiomyolipoma-fig1.webp",
+      "alt": "Axial abdominal CT showing bilateral cortical renal masses containing macroscopic intratumoral fat.",
+      "caption": "CT showing bilateral fatty renal angiomyolipomas. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

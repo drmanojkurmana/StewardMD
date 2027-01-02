@@ -1,6 +1,7 @@
 {
   "id": "malignant_glaucoma",
   "name": "Malignant glaucoma",
+  "hyTerms": ["aqueous misdirection","ciliary processes","lens equator","anterior vitreous face","lens-iris diaphragm","secondary angle closure","ciliary-block","patent peripheral iridotomy","intraocular surgery","uniformly shallow or flat anterior chamber","pupillary-block angle closure","suprachoroidal haemorrhage","choroidal effusion","cycloplegia","aqueous suppressants","Miotics","cycloplegics","hyaloid block","fellow eye","Slit-lamp assessment","Applanation tonometry","B-scan ultrasonography","Ultrasound biomicroscopy","anterior segment OCT","Gonioscopy","Overfiltration","Plateau iris syndrome","atropine","beta-blockers","alpha-agonists","carbonic anhydrase inhibitors","hyperosmotic agents","Topical corticosteroid","capsulotomy","Pars plana vitrectomy","irido-zonulo-hyaloidectomy","corneal decompensation","glaucomatous visual loss"],
   "aliases": [
     "aqueous misdirection",
     "aqueous misdirection syndrome",
@@ -109,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of malignant glaucoma."
+    },
+    {
+      "id": "malignant_glaucoma-malignant-glaucoma-aqueous-misdirection-syndrome-total-management-aao-ppp-2024-egs-aios",
+      "title": "Malignant Glaucoma (Aqueous Misdirection Syndrome) Total Management (AAO PPP 2024 / EGS / AIOS)",
+      "page": "/kb/pathways/malignant-glaucoma-aqueous-misdirection-syndrome-total-management-aao-ppp-2024-egs-aios.html"
     }
   ],
   "tables": [
@@ -460,6 +466,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "malignant-glaucoma-fig1",
+      "type": "image",
+      "title": "Malignant Glaucoma Shallow Chamber",
+      "src": "v1/kb/media/malignant-glaucoma-fig1.webp",
+      "alt": "Slit lamp photo, anterior segment OCT and sagittal diagram showing shallow chamber and lens iris displacement",
+      "caption": "Slit lamp, AS-OCT and diagram showing flat anterior chamber. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

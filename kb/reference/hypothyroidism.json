@@ -1,6 +1,7 @@
 {
   "id": "hypothyroidism",
   "name": "Hypothyroidism",
+  "hyTerms": ["germinal-center formation","oxyphil metaplasia","atrophic thyroiditis","subclinical hypothyroidism","HLA-DR3/DR4/DR5","PTPN22","CTLA-4","TPO and thyroglobulin antibodies","TSH-receptor-blocking antibodies","transient neonatal hypothyroidism","glycosaminoglycan deposition","nonpitting myxedema","Hashimoto's thyroiditis","TSH >10 mIU/L","thinning of the outer eyebrow","delayed relaxation of tendon reflexes","creatine phosphokinase","Addison's disease","Schmidt's syndrome","autoimmune polyendocrine syndromes","Myxedema coma","dilutional hyponatremia","carpal tunnel/entrapment syndromes","Central (secondary) hypothyroidism","Sick euthyroid","Primary thyroid lymphoma","oral levothyroxine","glucocorticoid cover","liothyronine","External rewarming","parenteral levothyroxine"],
   "system": "Endocrine",
   "class": "non_infective",
   "chapter": 395,
@@ -52,10 +53,10 @@
       "Thyroid ultrasound to distinguish heterogeneous Hashimoto echotexture from true nodules warranting FNA"
     ],
     "redFlags": [
-      "Myxedema coma — the severe end of untreated hypothyroidism: reduced level of consciousness (sometimes seizures), hypothermia (can reach 23 C), with 20-40% mortality despite treatment; almost always in the elderly and often precipitated by infection, cold, sedatives, or acute cardiopulmonary events.",
+      "Myxedema coma, the severe end of untreated hypothyroidism: reduced level of consciousness (sometimes seizures), hypothermia (can reach 23 C), with 20-40% mortality despite treatment; almost always in the elderly and often precipitated by infection, cold, sedatives, or acute cardiopulmonary events.",
       "Hypoventilation with hypoxia and hypercapnia, plus hypoglycemia and dilutional hyponatremia, in profound hypothyroidism.",
       "Impaired adrenal reserve in profound hypothyroidism (consider co-existing adrenal insufficiency before/with thyroid replacement).",
-      "Neonatal/congenital hypothyroidism — risk of permanent neurologic damage if treatment is delayed, mandating neonatal screening.",
+      "Neonatal/congenital hypothyroidism: risk of permanent neurologic damage if treatment is delayed, mandating neonatal screening.",
       "Significant pericardial or other serous effusions, conductive deafness, or carpal tunnel/entrapment syndromes as manifestations of severe disease."
     ],
     "prognosis": "With levothyroxine replacement and dose titration to a normal TSH, prognosis is excellent and most laboratory and clinical abnormalities resolve, though full symptomatic relief may take months and about 10-15% report persistent symptoms despite biochemical euthyroidism. Untreated congenital hypothyroidism causes permanent neurologic damage, and myxedema coma still carries a 20-40% mortality independent of T4 and TSH levels (Harrison 22e p.3031-3032).",
@@ -70,7 +71,9 @@
     ],
     "severityClassification": "Spectrum from subclinical hypothyroidism (raised TSH, normal free T4, few/no symptoms) to overt/clinical hypothyroidism (raised TSH usually >10 mIU/L with low free T4 and symptoms); myxedema coma represents the severe, life-threatening end. Etiologically classified as primary (thyroidal), secondary/central (pituitary or hypothalamic), congenital, or transient (Harrison 22e p.3027-3032).",
     "references": [
-      "Harrison 22e p.3027"
+      "Harrison 22e p.3027",
+      "Jonklaas J et al: Guidelines for the treatment of hypothyroidism, American Thyroid Association task force on thyroid hormone replacement. Thyroid 24:1670, 2014",
+      "Stott DJ et al: Thyroid hormone therapy for older adults with subclinical hypothyroidism (TRUST). N Engl J Med 376:2534, 2017"
     ],
     "crossLinks": [],
     "management": [
@@ -79,7 +82,7 @@
       "Ensure adequate glucocorticoid cover is established before starting levothyroxine where coexisting adrenal insufficiency is suspected in central hypothyroidism",
       "Monitor TSH after dose changes and through pregnancy, when levothyroxine requirements rise",
       "Treat myxoedema coma as an emergency with parenteral levothyroxine (with liothyronine in some protocols), parenteral glucocorticoid and supportive rewarming with ventilatory and haemodynamic support in critical care",
-      "Individualise treatment of subclinical hypothyroidism according to degree of TSH elevation, antibody status, symptoms and pregnancy plans",
+      "Individualise treatment of subclinical hypothyroidism according to degree of TSH elevation, antibody status, symptoms and pregnancy plans; in adults aged 65 or more with subclinical hypothyroidism (mostly mild TSH elevation), levothyroxine did not improve symptoms or fatigue in the TRUST trial",
       "Screen for and manage associated autoimmune disease, and reassess the need for replacement when a reversible thyroiditis is the cause"
     ]
   },
@@ -114,6 +117,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of hypothyroidism."
+    },
+    {
+      "id": "hypothyroidism-hypothyroidism-total-management-ata-nice",
+      "title": "Hypothyroidism Total Management (ATA / NICE)",
+      "page": "/kb/pathways/hypothyroidism-total-management-ata-nice.html"
     }
   ],
   "tables": [
@@ -380,7 +388,7 @@
       "rowHeader": "Option",
       "columns": [
         "When to use",
-        "Dose or notes as stated by source"
+        "Dose or notes as stated by the reference"
       ],
       "rows": [
         {
@@ -638,11 +646,20 @@
     {
       "id": "hypothyroidism-fig1",
       "type": "image",
-      "title": "Hypothyroidism: Clinical & Histology",
+      "title": "Hypothyroid facies",
       "src": "v1/kb/media/hypothyroidism-fig1.webp",
-      "alt": "Composite image showing a patient with myxedema, periorbital edema, and thinning eyebrows, alongside a micrograph of thyroid tissue with lymphocytic infiltration and follicular atrophy.",
-      "caption": "Key clinical signs and characteristic histological changes in hypothyroidism. Image: Herbert L. Fred, MD and Hendrik A. van Dijk, CC BY 2.5, Wikimedia Commons.",
+      "alt": "Clinical photograph of a patient's face and neck, showing facial puffiness, periorbital edema, and coarse features.",
+      "caption": "Clinical photograph showing facial puffiness and coarse features. Image: Herbert L. Fred, MD and Hendrik A. van Dijk, CC BY 2.5, Wikimedia Commons.",
       "ar": 0.7238
+    },
+    {
+      "id": "hypothyroidism-fig2",
+      "type": "image",
+      "title": "Hypothalamic Pituitary Thyroid Axis Regulation",
+      "src": "v1/kb/media/hypothyroidism-fig2.webp",
+      "alt": "Endocrine diagram depicting TRH and TSH stimulation of thyroid hormone synthesis, peripheral T4 to T3 conversion, feedback inhibition, and serum profiles distinguishing primary from central hypothyroidism.",
+      "caption": "Diagram of thyrotropin regulation, negative feedback, and laboratory hormone profiles in hypothyroidism. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

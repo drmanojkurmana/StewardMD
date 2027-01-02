@@ -33,9 +33,10 @@
   function ON(el, site, type, fn, opts) { if (G.PREP_DOM && G.PREP_DOM.on) return G.PREP_DOM.on(el, site, type, fn, opts); el.addEventListener(type, fn, opts); }
 
   /* ================= pure ================= */
-  var SPEEDS = [0.75, 1, 1.25, 1.5];
+  var SPEEDS = [0.75, 1, 1.25, 1.5, 1.75, 2];   // up to 2x (owner 2026-12-07)
   var XP_STEP = 10;
-  var LIM = { steps: [4, 8], txWords: [40, 90], sayWords: 120, cols: [2, 5], rows: [2, 8], nodes: [3, 8], perLevel: 3, points: [1, 6] };
+  // 12: up to 10 teaching steps plus 2 image steps (owner 2026-11-07: add images, never trim lessons)
+  var LIM = { steps: [4, 12], txWords: [40, 90], sayWords: 120, cols: [2, 5], rows: [2, 8], nodes: [3, 8], perLevel: 3, points: [1, 6] };
   var FIG_RE = /^prep\/figures\/[a-z0-9-]{2,60}\.html$/;   // an interactive figure built with the Anima kit (prep/figures/<name>.html and <name>-light.html)
   var IMG_RE = /^(?!.*\.\.)[a-z0-9][a-z0-9_\/.-]*\.(?:webp|png|jpe?g|svg)$/i;
 
@@ -148,7 +149,7 @@
     var p = [];
     if (!l || l.v !== 1) return ["not a v1 lesson"];
     if (!nonEmpty(l.module) || !nonEmpty(l.title)) p.push("module and title are required");
-    if (!Array.isArray(l.steps) || !inRange(l.steps.length, LIM.steps)) p.push("a lesson has 4 to 8 steps");
+    if (!Array.isArray(l.steps) || !inRange(l.steps.length, LIM.steps)) p.push("a lesson has 4 to 12 steps");
     else l.steps.forEach(function (s, i) { checkStep(s).forEach(function (x) { p.push("step " + (i + 1) + ": " + x); }); });
     if (!Array.isArray(l.quiz)) p.push("quiz must be a list of bank item ids");
     if (l.gen !== "AI" && l.gen !== "hand") p.push('gen must be "AI" or "hand"');
@@ -224,6 +225,37 @@
   function sliderPair(v) { return !!(v && v.pair && v.ar && v.pair.ar && Math.abs(v.ar / v.pair.ar - 1) <= 0.12); }
   function nextSpeed(r) { var i = SPEEDS.indexOf(r); return SPEEDS[(i + 1) % SPEEDS.length]; }
   function speedLabel(r) { return String(r).replace(/^0\./, ".") + "x"; }
+  /* assignRedrawSteps(steps, figs) -> { byStep: { <idx>: [fig] }, all: [fig] }: maps up to 6 redrawn figures to
+     distinct step(s) whose text best matches the figure title/caption/tags (at most 1 per step), favouring steps without an existing image. */
+  function assignRedrawSteps(steps, figs) {
+    var out = { byStep: {}, all: [] }, st = Array.isArray(steps) ? steps : [], fl = Array.isArray(figs) ? figs.slice(0, 6) : [];
+    if (!st.length || !fl.length) return out;
+    var used = {};
+    var stepWs = st.map(function (s) {
+      var ws = normText(plain((s && s.tx) || "") + " " + ((s && s.say) || "")).split(" "), m = {};
+      for (var i = 0; i < ws.length; i++) if (ws[i].length > 2) m[ws[i]] = 1;
+      return m;
+    });
+    function normText(s) { return str(s).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); }
+    fl.forEach(function (f) {
+      if (!f) return;
+      var fws = normText((f.t || "") + " " + (f.tg ? f.tg.join(" ") : "")).split(" ");
+      var cws = f.c ? normText(f.c).split(" ") : [];
+      var bestI = -1, bestSc = -1;
+      for (var i = 0; i < st.length; i++) {
+        if (used[i]) continue;
+        var sc = (st[i] && st[i].vis && st[i].vis.kind === "image") ? 0 : 10;
+        for (var j = 0; j < fws.length; j++) if (fws[j].length > 2 && stepWs[i][fws[j]]) sc += 4;
+        for (var k = 0; k < cws.length; k++) if (cws[k].length > 3 && stepWs[i][cws[k]]) sc += 1;
+        if (sc > bestSc) { bestSc = sc; bestI = i; }
+      }
+      if (bestI < 0) return;
+      used[bestI] = 1;
+      out.byStep[bestI] = [f];
+      out.all.push(f);
+    });
+    return out;
+  }
   function xpFor(l) { return (l && l.steps ? l.steps.length : 0) * XP_STEP; }
   /* swipeDir(dx, dy) -> 1 (next), -1 (back) or 0: a clear horizontal swipe of 56 px or more. */
   function swipeDir(dx, dy) { return Math.abs(dx) >= 56 && Math.abs(dx) > 1.5 * Math.abs(dy) ? (dx < 0 ? 1 : -1) : 0; }
@@ -243,13 +275,42 @@
   }
   /* subjectLessons(ix, topics) -> [{ mid, topic, list }] for a subject, in the subject's module order: each module that
      has a lesson, with its lessons (lessonsFor). */
-  function subjectLessons(ix, topics) {
-    var out = [];
-    (topics || []).forEach(function (t) { var list = lessonsFor(ix, t.id); if (list.length) out.push({ mid: t.id, topic: t, list: list }); });
+  /* sections (the subject's taxonomy sections, optional): modules come in section order and each entry carries its
+     section (sec), so a module that has a lesson but is not yet in the bank's topic list still shows (owner 2026-11-07:
+     Learn showed 91 of 133 Medical Oncology lessons) and Learn can group lessons by system. */
+  function subjectLessons(ix, topics, sections) {
+    var out = [], seen = {}, byId = {};
+    (topics || []).forEach(function (t) { byId[t.id] = t; });
+    var add = function (t, sec) {
+      if (!t || seen[t.id]) return; seen[t.id] = 1;
+      var list = lessonsFor(ix, t.id); if (list.length) out.push({ mid: t.id, topic: t, list: list, sec: sec || null });
+    };
+    (sections || []).forEach(function (sc) { (sc.modules || []).forEach(function (m) { add(byId[m.id] || { id: m.id, title: m.name }, sc); }); });
+    (topics || []).forEach(function (t) { add(t, null); });
     return out;
   }
   /* moduleOf(key, meta) -> the module a lesson belongs to. */
   function moduleOf(key, meta) { return (meta && meta.module) || key; }
+  /* Local calendar day, so a lesson added late in the evening is still that day. */
+  function isoDay(d) {
+    var y = d.getFullYear(), m = d.getMonth() + 1, day = d.getDate();
+    return y + "-" + (m < 10 ? "0" : "") + m + "-" + (day < 10 ? "0" : "") + day;
+  }
+  function dayNum(iso) { var p = String(iso).split("-"); return Date.UTC(+p[0], +p[1] - 1, +p[2]); }
+  /* isNew(meta, today) -> true when meta.added is a YYYY-MM-DD within the last 45 days, inclusive. */
+  function isNew(meta, today) {
+    var a = meta && meta.added;
+    if (!a || !/^\d{4}-\d{2}-\d{2}$/.test(String(a))) return false;
+    var t = today instanceof Date ? today : new Date();
+    var diff = Math.round((dayNum(isoDay(t)) - dayNum(a)) / 86400000);
+    return diff >= 0 && diff <= 45;
+  }
+  function newTag(meta) { return isNew(meta) ? '<span class="pn-newtag">New</span>' : ""; }
+  function countNew(list, today) {
+    var n = 0;
+    (list || []).forEach(function (x) { if (isNew(x[1], today)) n++; });
+    return n;
+  }
   /* imgUrl(src, bankApi, apiBase) -> where an image step loads from. "api/prep/bank/..." goes through the bank API base
      (tests point it at fixtures); a root path on native gets the API origin (the app runs at https://localhost and
      only stewardmd.in/api is served). */
@@ -268,6 +329,41 @@
     });
     return out;
   }
+  /* Lessons whose own module has no question file: their quiz items live in these "subject/module" files (owner 2026-12-10,
+     "This module's questions are not on the server yet" on son-bleomycin-infusion). Each id was checked against R2 that day. */
+  var QUIZ_FROM = {
+    "son-all-mrd-relapse": ["ss-haematology/shm-acute-myeloid-leukaemia", "ss-medical-oncology/son-geriatric-aya"],
+    "son-anthracycline-heart": ["ss-haematology/shm-hodgkin-lymphoma", "ss-medical-oncology/son-cardio-oncology"],
+    "son-apml-atra": ["ss-haematology/shm-acute-myeloid-leukaemia"],
+    "son-bleomycin-infusion": ["ss-medical-oncology/son-breast-her2", "ss-medical-oncology/son-nsclc-driver"],
+    "son-breast-advanced-cdk-her2": ["ss-medical-oncology/son-breast-bio", "ss-medical-oncology/son-breast-tnbc"],
+    "son-breast-risk-screening-dcis": ["pathology/pat-cervix-uterus", "surgery/sur-breast-cancer"],
+    "son-chemo-classes": ["ss-haematology/shm-haematopoiesis-lab", "ss-medical-oncology/son-cardio-oncology", "ss-medical-oncology/son-geriatric-aya"],
+    "son-chemo-organ-tox": ["ss-medical-oncology/son-penile-adrenal", "ss-medical-oncology/son-tissue-agnostic"],
+    "son-chronic-leuk": ["ss-haematology/shm-acute-myeloid-leukaemia", "ss-haematology/shm-haematopoiesis-lab", "ss-haematology/shm-myelodysplastic-syndromes"],
+    "son-dx-cutaneous-gap": ["ss-medical-oncology/son-melanoma", "ss-medical-oncology/son-nmsc", "ss-medical-oncology/son-penile-adrenal"],
+    "son-gi-gap-facts": ["ss-medical-oncology/son-breast-her2", "ss-medical-oncology/son-penile-adrenal", "ss-medical-oncology/son-staging-response"],
+    "son-gu-rcc-bladder-prostate": ["ss-medical-oncology/son-kidney", "ss-medical-oncology/son-prostate-local"],
+    "son-gu-testis-germ-cell": ["pathology/pat-male-genital"],
+    "son-gynae-cervix-endo": ["ss-haematology/shm-hodgkin-lymphoma", "ss-medical-oncology/son-nhl-aggressive", "ss-medical-oncology/son-penile-adrenal"],
+    "son-heme-dx-standards": ["ss-haematology/shm-haematopoiesis-lab", "ss-haematology/shm-hodgkin-lymphoma", "ss-medical-oncology/son-staging-response"],
+    "son-hereditary-lfs-dicer": ["ss-medical-oncology/son-hereditary", "ss-medical-oncology/son-staging-response"],
+    "son-hereditary-men-nf": ["ss-medical-oncology/son-emergencies", "ss-medical-oncology/son-hereditary"],
+    "son-hn-hpv-npc-salivary": ["ent/ent-nasopharynx"],
+    "son-hn-oral-larynx-cup": ["ss-medical-oncology/son-head-neck", "ss-medical-oncology/son-thyroid"],
+    "son-hodgkin-survivor": ["ss-haematology/shm-acute-myeloid-leukaemia", "ss-medical-oncology/son-geriatric-aya"],
+    "son-hpb-irae-essentials": ["ss-hepatology/shp-biliary-tumours-benign-lesions", "ss-hepatology/shp-hepatocellular-carcinoma"],
+    "son-hypercalcemia-lymphoma": ["ss-medical-oncology/son-bone-mets", "ss-medical-oncology/son-emergencies"],
+    "son-myeloma-risk-renal": ["ss-haematology/shm-acute-myeloid-leukaemia", "ss-medical-oncology/son-bladder", "ss-medical-oncology/son-geriatric-aya"],
+    "son-neuro-onc-brain-mets-sega": ["anatomy/ana-basal-ganglia-limbic", "ss-critical-care/scc-status-epilepticus", "ss-critical-care/scc-stroke-sah"],
+    "son-ovary-risk-relapse": ["ss-medical-oncology/son-geriatric-aya", "ss-medical-oncology/son-hereditary", "ss-medical-oncology/son-trial-design"],
+    "son-peds-gap": ["ss-haematology/shm-acute-myeloid-leukaemia", "ss-medical-oncology/son-breast-her2", "ss-medical-oncology/son-nsclc-driver"],
+    "son-sarcoma-gap": ["ss-haematology/shm-hodgkin-lymphoma", "ss-medical-oncology/son-breast-her2"],
+    "son-svco-mscc": ["ss-medical-oncology/son-emergencies"],
+    "son-thoracic-nsclc-driver-effusion": ["ss-general-medicine/sgm-haemoptysis-mediastinum", "ss-general-medicine/sgm-ild", "ss-general-medicine/sgm-lung-cancer"],
+    "son-thoracic-sclc-pancoast-thymic": ["pathology/pat-lung-tumours"],
+    "son-tls-cairo": ["ss-haematology/shm-acute-myeloid-leukaemia", "ss-haematology/shm-myelodysplastic-syndromes", "ss-medical-oncology/son-emergencies"]
+  };
   function pickQuiz(items, ids) { var by = {}; (items || []).forEach(function (it) { by[it.id] = it; }); return (ids || []).map(function (id) { return by[id]; }).filter(Boolean); }
 
   /* Bundled index (pilot files in the app) + bank index (generated, from R2 through /api/prep/bank): the bank copy
@@ -279,10 +375,136 @@
     for (m in a) if (!out[m] || a[m].gen === "hand") { e = { from: "app" }; for (k in a[m]) e[k] = a[m][k]; out[m] = e; }
     return { v: 1, modules: out };
   }
+  /* ---------- narration text and voice (pure) ---------- */
+  // What the voice reads: units and symbols spoken as words, markdown dropped, so a synthetic voice stops spelling them out.
+  var SAY_SUB = [
+    [/\*\*|__|`/g, ""], [/[#*_]{1,3}(?=\S)/g, ""],
+    [/\be\.g\.,?/gi, "for example,"], [/\bi\.e\.,?/gi, "that is,"], [/\bvs\.?(?=\s)/gi, "versus"], [/\bDr\./g, "Doctor"], [/\bapprox\./gi, "approximately"],
+    [/(\d)\s?mcg\b/gi, "$1 micrograms"], [/(\d)\s?mg\b/gi, "$1 milligrams"], [/(\d)\s?kg\b/gi, "$1 kilograms"], [/(\d)\s?(?:g)\b(?!\/)/g, "$1 grams"], [/\/kg\b/g, " per kilogram"],
+    [/(\d)\s?mL\b/gi, "$1 millilitres"], [/(\d)\s?mmHg\b/gi, "$1 millimetres of mercury"], [/(\d)\s?mmol\/L\b/gi, "$1 millimoles per litre"],
+    [/(\d)\s?mg\/dL\b/gi, "$1 milligrams per decilitre"], [/(\d)\s?\/\s?(?:uL|\u00b5L|\u03bcL)\b/g, "$1 per microlitre"],
+    [/(\d)\s?%/g, "$1 percent"], [/\s>=\s?|\s\u2265\s?/g, " at least "], [/\s<=\s?|\s\u2264\s?/g, " at most "], [/\s>\s?(?=\d)/g, " greater than "], [/\s<\s?(?=\d)/g, " less than "],
+    [/\u2192|->/g, " leads to "], [/\s&\s/g, " and "], [/~(?=\d)/g, "about "], [/(\d)\s?[\u2013\u2212-]\s?(?=\d)/g, "$1 to "], [/\u00b1/g, "plus or minus "],
+    [/\s{2,}/g, " "]
+  ];
+  function sayText(t) {
+    var x = String(t == null ? "" : t);
+    for (var i = 0; i < SAY_SUB.length; i++) x = x.replace(SAY_SUB[i][0], SAY_SUB[i][1]);
+    return x.trim();
+  }
+  // Sentences, so the voice restarts its intonation at each full stop and rests between them; a decimal or "1 DS" never splits.
+  // The split both the voice and the read-along use: at a full stop, colon or semicolon before a capital or a digit; a short
+  // piece joins the one before. A piece never ends inside **bold** (the markers stay balanced), so it can be drawn as is.
+  function splitSay(x) {
+    var parts = x.replace(/([.!?:;])\s+(?=[A-Z0-9"(\u2018\u201c])/g, "$1\u0001").split("\u0001"), out = [], hold = "";
+    for (var i = 0; i < parts.length; i++) {
+      var p = (hold ? hold + " " : "") + parts[i].trim();
+      hold = "";
+      if (!p.trim()) continue;
+      if ((p.match(/\*\*/g) || []).length % 2) { hold = p; continue; }
+      if (out.length && p.length < 24 && out[out.length - 1].length < 140) out[out.length - 1] += " " + p; else out.push(p);
+    }
+    if (hold) out.push(hold);
+    return out;
+  }
+  function sayChunks(t) {
+    var x = sayText(t);
+    return x ? splitSay(x) : [];
+  }
+  /* What the voice reads for a step: everything the page shows of the lesson, in reading order. The stored `say` was meant
+     to be the same content reworded, but about four steps in ten carry a one-line summary of it, so the voice skipped most
+     of the page (owner 2026-11-11). Now the displayed text is read as written, then the visual: a table row by row with
+     its column names, a flow node by node with its labelled links, both sides of a comparison, a figure's caption.
+     Buttons, the quick check and labels still hidden behind a tap are not read.
+     visSay(vis) -> sentences; stepSay(step) -> { tx: [pieces of the text], vis: [pieces of the visual] }. */
+  function sayEnd(t) { var x = plain(t).replace(/\s+/g, " ").trim(); return !x ? "" : /[.!?]$/.test(x) ? x : x.replace(/[,;:]+$/, "") + "."; }
+  function visSay(v) {
+    var out = [], add = function (t) { var x = sayEnd(t); if (x) out.push(x); };
+    if (!v || typeof v !== "object") return out;
+    if (v.kind === "table") {
+      var cols = v.cols || [];
+      if (cols.length) add("Table: " + cols.map(plain).join(", "));
+      (v.rows || []).forEach(function (r) {
+        add(r[0]);
+        for (var j = 1; j < r.length; j++) if (nonEmpty(r[j])) add((nonEmpty(cols[j]) ? plain(cols[j]) + ", " : "") + r[j]);
+      });
+    } else if (v.kind === "flow") {
+      var by = {}, lv = null;
+      (v.nodes || []).forEach(function (n) { by[n.id] = n; });
+      try { lv = flowLevels(v.nodes, v.edges); } catch (e) { lv = null; }
+      var order = lv ? [].concat.apply([], lv) : (v.nodes || []).map(function (n) { return n.id; });
+      order.forEach(function (id) { var n = by[id]; if (n) add(n.label + (n.sub ? ", " + n.sub : "")); });
+      (v.edges || []).forEach(function (e) { if (e[2] && by[e[0]] && by[e[1]]) add("From " + plain(by[e[0]].label) + " to " + plain(by[e[1]].label) + ", " + e[2]); });
+    } else if (v.kind === "compare") {
+      [v.left, v.right].forEach(function (c) { if (!c) return; add(c.title); (c.points || []).forEach(add); });
+    } else if (v.kind === "figure") {
+      add(v.alt); add(v.caption);
+    } else if (v.kind === "image") {
+      if (v.spot) add(v.spot.q);
+      if (v.pair) { add((v.pair.tagA || "This image") + " and " + v.pair.tag); add(v.pair.why); }
+      add(v.caption);
+    }
+    return out;
+  }
+  function stepSay(step) {
+    var vis = [];
+    visSay(step && step.vis).forEach(function (t) { sayChunks(t).forEach(function (c) { vis.push(c); }); });
+    return { tx: sayChunks(step && step.tx), vis: vis };
+  }
+  // The sentences of a step's displayed text (raw, with its **bold** marks), for the read-along highlight.
+  function stepSentences(tx) { var x = String(tx == null ? "" : tx).replace(/\s+/g, " ").trim(); return x ? splitSay(x) : []; }
+  function wordSet(t) { var m = String(t).toLowerCase().replace(/\*\*/g, "").match(/[a-z0-9]+/g) || [], o = {}, n = 0; for (var i = 0; i < m.length; i++) if (!o[m[i]]) { o[m[i]] = 1; n++; } return { w: o, n: n }; }
+  // Which displayed sentence each spoken piece is: the spoken text is worded slightly differently from the displayed text
+  // (and split differently about one step in five), so pieces are matched to sentences by shared words, never backwards,
+  // best total overlap (a small dynamic programme). Returns, for each spoken piece, an index into the sentences.
+  function alignSay(chunks, sents) {
+    var n = chunks.length, m = sents.length, i, j, k;
+    if (!n || !m) return [];
+    var cw = chunks.map(wordSet), sw = sents.map(wordSet), sc = [];
+    for (i = 0; i < n; i++) {
+      sc.push([]);
+      for (j = 0; j < m; j++) {
+        var both = 0; for (k in cw[i].w) if (sw[j].w[k]) both++;
+        var uni = cw[i].n + sw[j].n - both;
+        sc[i].push(uni ? both / uni : 0);
+      }
+    }
+    var best = [], from = [];
+    for (i = 0; i < n; i++) {
+      best.push([]); from.push([]);
+      for (j = 0; j < m; j++) {
+        var bp = -1, bv = i ? -1 : 0;
+        if (i) for (k = 0; k <= j; k++) if (best[i - 1][k] > bv) { bv = best[i - 1][k]; bp = k; }
+        best[i].push(bv + sc[i][j]); from[i].push(bp);
+      }
+    }
+    var e = 0; for (j = 1; j < m; j++) if (best[n - 1][j] > best[n - 1][e]) e = j;
+    var out = new Array(n);
+    for (i = n - 1; i >= 0; i--) { out[i] = e; e = from[i][e]; }
+    return out;
+  }
+  // Voice choice. Only English voices that run on the phone (nothing leaves it); the plain compact and the old
+  // robotic Eloquence/novelty voices are left alone. Premium and Enhanced (Settings, Accessibility, Spoken Content)
+  // and Siri voices win; among equals the Indian, then British, then US accent. -1: keep the system default.
+  function voiceScore(v) {
+    if (!v) return -1;
+    var lang = String(v.lang || "").replace("_", "-"), id = (String(v.voiceURI || "") + " " + String(v.name || "")).toLowerCase();
+    if (!/^en(-|$)/i.test(lang) || v.localService === false) return -1;
+    if (/eloquence|speech\.synthesis\.voice|novelty|compact/.test(id)) return -1;
+    var tier = /premium|neural/.test(id) ? 40 : /enhanced|siri/.test(id) ? 30 : 0;
+    if (!tier) return -1;
+    var acc = /^en-in$/i.test(lang) ? 6 : /^en-gb$/i.test(lang) ? 4 : /^en-us$/i.test(lang) ? 3 : /^en-au$/i.test(lang) ? 2 : 1;
+    return tier + acc;
+  }
+  function bestVoice(voices) {
+    var best = -1, top = -1;
+    for (var i = 0; voices && i < voices.length; i++) { var sc = voiceScore(voices[i]); if (sc > top) { top = sc; best = i; } }
+    return best;
+  }
   var PURE = { mergeIx: mergeIx, SPEEDS: SPEEDS, XP_STEP: XP_STEP, LIM: LIM, IMG_RE: IMG_RE, plain: plain, words: words, boldHtml: boldHtml, boldTerms: boldTerms, visText: visText,
     flowLevels: flowLevels, checkVis: checkVis, checkStep: checkStep, checkLesson: checkLesson, nextSpeed: nextSpeed, speedLabel: speedLabel, xpFor: xpFor,
-    swipeDir: swipeDir, pickQuiz: pickQuiz, lessonImages: lessonImages, lessonsFor: lessonsFor, subjectLessons: subjectLessons, moduleOf: moduleOf, imgUrl: imgUrl, lessonImgUrl: lessonImgUrl,
-    XP_HIT: XP_HIT, spotOk: spotOk, marksOk: marksOk, pairOk: pairOk, qcOk: qcOk, isTF: isTF, tidyLesson: tidyLesson, hitBox: hitBox, pages: pages, interactions: interactions, sliderPair: sliderPair, startPage: startPage };
+    swipeDir: swipeDir, pickQuiz: pickQuiz, QUIZ_FROM: QUIZ_FROM, lessonImages: lessonImages, lessonsFor: lessonsFor, subjectLessons: subjectLessons, groups: groups, moduleOf: moduleOf, isNew: isNew, imgUrl: imgUrl, lessonImgUrl: lessonImgUrl,
+    XP_HIT: XP_HIT, spotOk: spotOk, marksOk: marksOk, pairOk: pairOk, qcOk: qcOk, isTF: isTF, tidyLesson: tidyLesson, hitBox: hitBox, pages: pages, interactions: interactions, sliderPair: sliderPair, startPage: startPage, sayText: sayText, sayChunks: sayChunks, visSay: visSay, stepSay: stepSay, stepSentences: stepSentences, alignSay: alignSay, voiceScore: voiceScore, bestVoice: bestVoice, assignRedrawSteps: assignRedrawSteps };
   if (typeof module !== "undefined" && module.exports && !(G && G.document)) { module.exports = PURE; return; }
 
   /* ================= app ================= */
@@ -293,7 +515,16 @@
     ans: {}, sc: { ok: 0, n: 0, run: 0, best: 0 } };
   var host = null;
 
-  function getJSON(url) { return G.fetch(url, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }); }
+  function getJSON(url) {
+    if (window.SMD_CONTENT && window.SMD_CONTENT.fetchJSON) {
+      return window.SMD_CONTENT.fetchJSON(url, { cache: "no-cache" });
+    }
+    return G.fetch(url, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
+  }
+  // A lesson file on the bank is signed-in only (owner 2026-11-12): it goes through the bank client, which adds the app
+  // proof. Without the client (tests, an old shell) it is a plain fetch, which the server still answers in shadow mode.
+  function bankJSON(url) { var C = G.PREP_BANK_CLIENT; return C && C.fetchBankJSON ? C.fetchBankJSON(url) : getJSON(url); }
+  function bankRoot() { return ((host && host.bankApi) || G.SMD_PREP_BANK_API || "/api/prep/bank/").replace(/\/?$/, "/"); }
   // Generated lessons live in R2: /api/prep/bank/v1/lessons/... (the same API base as the bank, so tests can point it at fixtures).
   function api() { return ((host && host.bankApi) || G.SMD_PREP_BANK_API || "/api/prep/bank/") + VER + "/lessons/"; }
   // The network copy, else the IndexedDB copy (offline); null when neither.
@@ -312,6 +543,12 @@
   // Bundled file: memory, then the shipped file (refreshing the IndexedDB copy), then IndexedDB when offline.
   function appFile(mid) {
     var key = "lessons/" + VER + "/" + mid + ".json";
+    // Not in the app bundle any more (build-www SMD_REMOTE_MEDIA=1): the phone's copy, else R2 at app/prep/lessons/v1/.
+    if (G.SMD_REMOTE_MEDIA_ON === 1) {
+      return (host.cacheGet ? host.cacheGet(key).then(null, function () { return null; }) : Promise.resolve(null)).then(function (hit) {
+        return hit || bankJSON(bankRoot() + "app/prep/lessons/" + VER + "/" + encodeURIComponent(mid) + ".json").then(function (f) { if (host.cachePut) host.cachePut(key, f); return f; });
+      });
+    }
     return getJSON(BASE + VER + "/" + encodeURIComponent(mid) + ".json").then(function (f) { if (host.cachePut) host.cachePut(key, f); return f; }, function (e) {
       return (host.cacheGet ? host.cacheGet(key) : Promise.resolve(null)).then(function (hit) { if (!hit) throw e; return hit; });
     });
@@ -322,7 +559,7 @@
   function bankFile(mid, rev) {
     var ver = rev ? "v" + rev : VER, key = ver + "/lessons/" + mid + ".json", url = api().replace(/\/v\d{1,3}\/lessons\/$/, "/" + ver + "/lessons/");
     return (host.cacheGet ? host.cacheGet(key).then(null, function () { return null; }) : Promise.resolve(null)).then(function (hit) {
-      return hit || getJSON(url + encodeURIComponent(mid) + ".json").then(function (f) { if (host.cachePut) host.cachePut(key, f); return f; });
+      return hit || bankJSON(url + encodeURIComponent(mid) + ".json").then(function (f) { if (host.cachePut) host.cachePut(key, f); return f; });
     }).then(null, function () { return rev ? bankFile(mid, 0) : appFile(mid); });
   }
   function lessonFile(mid) {
@@ -355,31 +592,157 @@
   /* ---------- narration ---------- */
   function plugin() { try { var C = G.Capacitor; return C && C.isNativePlatform && C.isNativePlatform() && C.Plugins && C.Plugins.TextToSpeech || null; } catch (e) { return null; } }
   function canSpeak() { return !!(plugin() || (G.speechSynthesis && G.SpeechSynthesisUtterance)); }
+  /* Read-along: the sentence being spoken is lit in the step's text and kept in view. */
+  var HL_VIS = -2;
+  function hlSet(k) {
+    var r = host && host.root && host.root(); if (!r) return;
+    var els = r.querySelectorAll(".pn-lsn-tx .pn-sent"), cur = null;
+    for (var i = 0; i < els.length; i++) { var on = i === k; if (els[i].classList.contains("on") !== on) els[i].classList.toggle("on", on); if (on) cur = els[i]; }
+    // HL_VIS: the voice is on the visual, so that is what is lit and kept in view.
+    var vs = r.querySelector(".pn-lsn-step .pn-vis");
+    if (vs) { var von = k === HL_VIS; if (vs.classList.contains("say") !== von) vs.classList.toggle("say", von); if (von) cur = vs; }
+    if (!cur || !cur.getBoundingClientRect) return;
+    var b = cur.getBoundingClientRect(), vh = G.innerHeight || 700;
+    if (b.top < 120 || b.bottom > vh - 150) { try { cur.scrollIntoView({ block: "center", behavior: reduced() ? "auto" : "smooth" }); } catch (e) {} }
+  }
+  function hlClear() { hlSet(-1); }
   function stopVoice() {
     L.tok++;
+    try { hlClear(); } catch (e) {}
     try { var P = plugin(); if (P && P.stop) P.stop().catch(function () {}); else if (G.speechSynthesis) G.speechSynthesis.cancel(); } catch (e) {}
+    try { if (G.PREP_VOICE) G.PREP_VOICE.stop(); } catch (e) {}
   }
-  function speak(text, rate, done) {
+  /* The natural voice (prep-voice.js) reads from the first word: the first tap of Play downloads it once (the card above
+     the bar shows progress) and reading starts when it is ready; a voice downloaded before loads quietly. The system voice
+     reads only when the natural voice cannot run on this phone (unsupported, failed, or too slow). Calls go() when reading
+     can start; a pause or a page change in the meantime cancels it through L.tok. */
+  function naturalStart(start) {
+    var V = G.PREP_VOICE;
+    if (!V || !V.available()) { start(); return; }
+    V.unlock();
+    var s = V.state();
+    if (s === "ready" || s === "error") { start(); return; }
+    var tok = L.tok, card = !(V.saved && V.saved()) && s === "none";
+    if (card) { L.vdl = V.progress ? V.progress() : 0; L.vok = false; drawBar(); }
+    V.download(card ? function (p) { L.vdl = p; dlPaint(); } : null)
+      .then(function () {
+        if (card) { L.vdl = null; L.vok = true; drawBar(); G.setTimeout(function () { L.vok = false; drawBar(); }, 1800); }
+      }, function () { L.vdl = null; L.vok = false; drawBar(); })
+      .then(function () { if (tok === L.tok && L.playing) start(); });
+  }
+  /* The one-time download card above the bar. Progress updates the fill in place, so it glides instead of redrawing. */
+  function dlHtml() {
+    if (L.vdl == null && !L.vok) return "";
+    var pc = L.vok ? 100 : Math.round(L.vdl * 100);
+    return '<div class="pn-vdl' + (L.vok ? " ok" : "") + '" role="status" aria-live="polite">' +
+      '<div class="pn-vdl-row"><span class="pn-vdl-ic" aria-hidden="true">' + (L.vok ? svg(ICO.tick, 16) : '<span class="pn-wave on"><i></i><i></i><i></i><i></i><i></i></span>') + "</span>" +
+      '<span class="pn-vdl-t"><b>' + (L.vok ? "Natural voice ready" : "Getting the natural voice") + "</b><small>" + (L.vok ? "Saved on this phone, works offline" : "One time, 65 MB. Reading starts when it is ready.") + "</small></span>" +
+      '<span class="pn-vdl-pc">' + pc + "%</span></div>" +
+      '<div class="pn-vdl-track"><i style="width:' + pc + '%"></i></div></div>';
+  }
+  function dlPaint() {
+    var r = host.root && host.root(), el = r && r.querySelector(".pn-vdl");
+    if (!el) { drawBar(); return; }
+    var pc = Math.round(L.vdl * 100), f = el.querySelector(".pn-vdl-track i"), t = el.querySelector(".pn-vdl-pc");
+    if (f) f.style.width = pc + "%";
+    if (t) t.textContent = pc + "%";
+  }
+  var voiceIx = null;   // the chosen native voice index (-1: system default), read once
+  function nativeVoice(P) {
+    if (voiceIx !== null) return Promise.resolve(voiceIx);
+    if (!P.getSupportedVoices) { voiceIx = -1; return Promise.resolve(-1); }
+    return P.getSupportedVoices().then(function (r) { voiceIx = bestVoice(r && r.voices); return voiceIx; }, function () { voiceIx = -1; return -1; });
+  }
+  function webVoice() {
+    try { var vs = G.speechSynthesis.getVoices ? G.speechSynthesis.getVoices() : [], i = bestVoice(vs); return i >= 0 ? vs[i] : null; } catch (e) { return null; }
+  }
+  function speak(text, rate, done, onPiece, aheadFirst) {
     stopVoice();
-    var tok = ++L.tok, fin = function () { if (tok === L.tok) done(); };
-    try {
-      var P = plugin();
-      if (P) { P.speak({ text: text, lang: "en-IN", rate: rate, pitch: 1, volume: 1, category: "playback" }).then(fin, function () { if (tok === L.tok) { L.playing = false; draw(); } }); return; }
-      var u = new G.SpeechSynthesisUtterance(text);
-      u.lang = "en-IN"; u.rate = rate; u.onend = fin;
-      u.onerror = function () { if (tok === L.tok) { L.playing = false; draw(); } };
-      G.speechSynthesis.speak(u);
-    } catch (e) { L.playing = false; }
+    var tok = ++L.tok, chunks = Array.isArray(text) ? text : sayChunks(text), n = 0;
+    var fail = function () { if (tok === L.tok) { L.playing = false; draw(); } };
+    var next = function () {
+      if (tok !== L.tok) return;
+      if (n >= chunks.length) { done(); return; }
+      var part = chunks[n++], pause = function () { G.setTimeout(next, 160); };
+      if (onPiece) { try { onPiece(n - 1); } catch (e) {} }
+      // The phone's own voice: the reader when the natural voice is off, and the stand-in for a sentence it fails on.
+      var system = function () {
+        if (tok !== L.tok) return;
+        try {
+          var P = plugin();
+          if (P) { nativeVoice(P).then(function (vi) { if (tok !== L.tok) return; var o = { text: part, lang: "en-IN", rate: rate, pitch: 1, volume: 1, category: "playback" }; if (vi >= 0) o.voice = vi; return P.speak(o); }).then(pause, fail); return; }
+          var u = new G.SpeechSynthesisUtterance(part), wv = webVoice();
+          u.lang = "en-IN"; u.rate = rate; if (wv) { u.voice = wv; u.lang = wv.lang || u.lang; }
+          u.onend = pause; u.onerror = fail;
+          G.speechSynthesis.speak(u);
+        } catch (e) { fail(); }
+      };
+      try {
+        var V = G.PREP_VOICE;
+        // A sentence the natural voice cannot read (synthesis or playback fails on the phone) is read by the phone's
+        // voice and the lesson reads on; before this, one such sentence stopped the narration with no word (owner 2026-11-08).
+        // say() first: it claims the sentence, so the prefetch of the next one cannot cancel a render still in progress
+        // (that cancel restarted the page's first sentence: owner 2026-11-19, "5 secs to start on next page"). On the
+        // page's last sentence the next page's first one is rendered, so turning the page speaks at once.
+        if (V && V.usable()) {
+          var said = V.say(part, rate);
+          var ahead = chunks[n] || (n >= chunks.length && aheadFirst ? aheadFirst() : "");
+          if (ahead) V.prefetch(ahead, rate);
+          said.then(pause, system); return;
+        }
+      } catch (e) {}
+      system();
+    };
+    if (!chunks.length) { done(); return; }
+    next();
   }
-  function narrate() {
-    var s = store();
-    speak(pageSay(), s.lsp.r, function () {
+  /* What the page reads, and for each spoken piece the displayed sentence it lights (HL_VIS: the visual). */
+  function pageReading(i) {
+    var pg = i == null ? page() : pages(L.les)[i], step = typeof pg === "number" ? L.les.steps[pg] : null;
+    if (!step) return { say: i == null ? pageSay() : pageSayOf(pg), map: null };
+    var ss = stepSay(step);
+    return { say: ss.tx.concat(ss.vis), map: alignSay(ss.tx, stepSentences(step.tx)).concat(ss.vis.map(function () { return HL_VIS; })) };
+  }
+  /* from: a displayed sentence index, or HL_VIS for the visual; reading starts at the first spoken piece for it
+     (owner 2026-11-13: tap a line to replay it or read on from there). */
+  function narrate(from) {
+    var s = store(), pr = pageReading(), say = pr.say, map = pr.map, at = 0;
+    if (map && typeof from === "number" && Array.isArray(say)) {
+      for (var k = 0; k < map.length; k++) if (from === HL_VIS ? map[k] === HL_VIS : map[k] >= from) { at = k; break; }
+      if (at) { say = say.slice(at); map = map.slice(at); }
+    }
+    speak(say, s.lsp.r, function () {
+      hlClear();
       if (!L.playing || L.fin) return;
       if (s.lsp.au && L.i < pages(L.les).length - 1) { go(L.i + 1, true); return; }
       L.playing = false; drawBar();
-    });
+    }, map ? function (k) { hlSet(map[k]); } : null, function () { return firstOf(L.i + 1); });
   }
-  function setPlaying(on) { L.playing = on && canSpeak(); if (L.playing) narrate(); else stopVoice(); drawBar(); }
+  // The first spoken piece of page i ("" when there is none), for rendering ahead.
+  function firstOf(i) {
+    try {
+      if (!L.les || i < 0 || i >= pages(L.les).length) return "";
+      var say = pageReading(i).say;
+      return (Array.isArray(say) ? say[0] : sayChunks(say)[0]) || "";
+    } catch (e) { return ""; }
+  }
+  function setPlaying(on) { L.playing = on && canSpeak(); stopVoice(); if (L.playing) naturalStart(function () { narrate(); }); drawBar(); }
+  // Tap a sentence (or the table / figure): read from there, playing or not.
+  function readFrom(from) {
+    if (!canSpeak()) return;
+    try { var sel = G.getSelection && G.getSelection(); if (sel && !sel.isCollapsed) return; } catch (e) {}   // selecting text to highlight is not a tap
+    L.playing = true; stopVoice(); drawBar();
+    naturalStart(function () { narrate(from); });
+  }
+  /* The natural voice renders the page's first sentence as soon as the page shows, so Play speaks at once instead of
+     waiting for the render (owner 2026-11-13: about 5 s). */
+  function primeVoice() {
+    try {
+      var V = G.PREP_VOICE; if (!V || !V.usable || !V.usable() || L.fin || !L.les) return;
+      var first = firstOf(L.i);
+      if (first) V.prefetch(first);
+    } catch (e) {}
+  }
 
   /* ---------- drawing ---------- */
   function ico(n) { return host.ico(n); }
@@ -396,6 +759,7 @@
     cards: '<rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/>', list: '<path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/>'
   };
   function svg(body, size) { return '<svg viewBox="0 0 24 24" width="' + (size || 20) + '" height="' + (size || 20) + '" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + body + "</svg>"; }
+  function doneTk() { return host && host.doneTick ? host.doneTick(true) : '<span class="pn-donetk" role="img" aria-label="Done">' + ico("check") + "</span>"; }
   function ic(n) { return ICO[n] ? svg(ICO[n]) : ico(n); }
 
   function tableHtml(v) {
@@ -435,23 +799,41 @@
   // API origin (imgUrl).
   function imgSrc(src) {
     var api = (host && host.bankApi) || G.SMD_PREP_BANK_API || "/api/prep/bank/", base = G.SMD_API_BASE || "";
-    if (/^v\d{1,3}\//.test(str(src).replace(/^\/+/, ""))) { var u = lessonImgUrl(src, api); return u.charAt(0) === "/" && base ? base + u : u; }
-    return imgUrl(src, api, base);
+    var u;
+    if (/^v\d{1,3}\//.test(str(src).replace(/^\/+/, ""))) { u = lessonImgUrl(src, api); u = u.charAt(0) === "/" && base ? base + u : u; }
+    else u = imgUrl(src, api, base);
+    var C = G.PREP_BANK_CLIENT;
+    // Public lesson figures load from media.stewardmd.in (edge-cached, no bank request); gated images are signed.
+    if (C && C.publicMediaUrl) { var m = C.publicMediaUrl(u); if (m !== u) return m; }
+    if (C && C.signImageUrl) return C.signImageUrl(u);
+    return u;
   }
   // Every figure of a lesson is fetched when it opens (not only as the reader reaches it), so a lesson opened once
   // online keeps its X-rays offline: figures are immutable and served with a one-year cache.
   function warm(les) {
-    try { lessonImages(les).forEach(function (src) { var im = new G.Image(); im.decoding = "async"; im.src = imgSrc(src); }); } catch (e) {}
+    // With the shared loader (remote-media.js) the figures land in its on-phone cache, one request each in their lifetime.
+    var RM = G.SMD_REMOTE_MEDIA;
+    if (RM && RM.load && RM.key) {
+      try { lessonImages(les).forEach(function (src) { var k = RM.key(imgSrc(src), { remoteBundle: G.SMD_REMOTE_MEDIA_ON === 1, isGated: function (p) { var C = G.PREP_BANK_CLIENT; return C && C.isGatedPath ? C.isGatedPath(p) : /^v\d{1,3}\/lessons\/media\//.test(p); } }); if (k) RM.load(k).then(null, function () {}); }); } catch (e) {}
+      return;
+    }
+    try { lessonImages(les).forEach(function (src) { var im = new G.Image(); im.decoding = "async"; im.onerror = function () { var C = G.PREP_BANK_CLIENT; if (C && C.mediaFallback && C.mediaFallback(im)) return; if (C && C.resignImg) C.resignImg(im, imgSrc(src)); }; im.src = imgSrc(src); }); } catch (e) {}
   }
   // width and height from the image's shape reserve its box before it loads (no jump under the text).
   function imgTag(src, alt, ar) {
-    return '<img src="' + escH(imgSrc(src)) + '" alt="' + escH(alt) + '"' + (ar ? ' width="' + Math.round(ar * 1000) + '" height="1000"' : "") + ' loading="lazy" decoding="async">';
+    return '<img src="' + escH(imgSrc(src)) + '" alt="' + escH(alt) + '"' + (ar ? ' width="' + Math.round(ar * 1000) + '" height="1000"' : "") + ' draggable="false" loading="lazy" decoding="async" onerror="var C=window.PREP_BANK_CLIENT;C&&!(C.mediaFallback&&C.mediaFallback(this))&&C.resignImg&&C.resignImg(this)">';
   }
+  // The brand watermark (image-watermark.js) over a lesson figure, as on every other content image: inside PrepNucleus
+  // that is the faint centre mark plus the PrepNucleus lockup in the corner (image-viewer.css). Drawn over the image,
+  // never into it. Empty when image-watermark.js is not loaded or the owner switched it off.
+  function wmOv(src) { var W = G.SMD_WM; return W && W.html ? W.html(str(src)) : ""; }
+  // An image wrapped so the overlay sits on the picture's own box (not the letterbox around it).
+  function wmImg(src, alt, ar) { return '<span class="smd-wm-host pn-wmh"' + arVar(ar) + ">" + imgTag(src, alt, ar) + wmOv(src) + "</span>"; }
   function imageHtml(v, i) {
     if (v.spot) return spotHtml(v, i);
     if (v.marks) return marksHtml(v, i);
     if (v.pair) return pairHtml(v, i);
-    return '<figure class="pn-vfig"><button type="button" class="pn-vimg" data-act="l-zoom" aria-label="Enlarge image: ' + escH(v.alt) + '">' + imgTag(v.src, v.alt, v.ar) + "</button>" +
+    return '<figure class="pn-vfig"><button type="button" class="pn-vimg" data-act="l-zoom" aria-label="Enlarge image: ' + escH(v.alt) + '">' + wmImg(v.src, v.alt, v.ar) + "</button>" +
       '<figcaption><span class="pn-vzi" aria-hidden="true">' + ic("zoom") + "</span><span>" + escH(v.caption) + " Tap to enlarge.</span></figcaption></figure>";
   }
   // Interactive figure: a card here, the page itself opens full screen (figOpen) so it has room on a phone.
@@ -475,7 +857,9 @@
     if (!v) return "";
     var inner = v.kind === "figure" ? figureHtml(v) : v.kind === "table" ? tableHtml(v) : v.kind === "flow" ? flowHtml(v) : v.kind === "compare" ? compareHtml(v) : v.kind === "image" ? imageHtml(v, i) : "";
     if (!inner) return "";
-    return '<section class="pn-vis pn-vis-' + v.kind + '" aria-label="' + (v.kind === "image" ? (v.spot ? "Spot the sign" : v.marks ? "Labelled figure" : v.pair ? "Compare two images" : "Figure") : v.kind === "flow" ? "Flow diagram" : v.kind === "compare" ? "Comparison" : "Table") + '">' + inner + "</section>";
+    // A table, flow or figure is read aloud from its start when tapped (data-k -2 = HL_VIS); images keep their own taps.
+    var sayTap = v.kind === "table" || v.kind === "flow" || v.kind === "figure" ? ' data-act="l-say" data-k="-2"' : "";
+    return '<section class="pn-vis pn-vis-' + v.kind + '"' + sayTap + ' aria-label="' + (v.kind === "image" ? (v.spot ? "Spot the sign" : v.marks ? "Labelled figure" : v.pair ? "Compare two images" : "Figure") : v.kind === "flow" ? "Flow diagram" : v.kind === "compare" ? "Comparison" : "Table") + '">' + inner + "</section>";
   }
 
   /* ---------- interactive parts ----------
@@ -490,6 +874,8 @@
   function score(ok) {
     L.sc.n++;
     if (ok) { L.sc.ok++; L.sc.run++; if (L.sc.run > L.sc.best) L.sc.best = L.sc.run; } else L.sc.run = 0;
+    // 5, 10, 15... in a row: the study buddy's full-screen celebration, when the selected one has it (prep-mascot-pack.js)
+    if (ok && L.sc.run >= 5 && L.sc.run % 5 === 0) { try { if (G.PREP_MASCOT_PACK && G.PREP_MASCOT_PACK.celebrate) G.PREP_MASCOT_PACK.celebrate(L.sc.run); } catch (e) {} }
     try { if (G.PREP_MOTION && G.PREP_MOTION.haptic) G.PREP_MOTION.haptic(ok ? "success" : "error"); } catch (e) {}
   }
 
@@ -508,7 +894,7 @@
     var a = ansOf(i), sp = v.spot, b = sp.box;
     return '<figure class="pn-vfig pn-ix pn-spot' + (a.done ? " done" + (a.hit ? " hit" : "") : "") + '">' +
       '<div class="pn-ix-head">' + tag("target", "Spot the sign") + '<p class="pn-ix-q">' + escH(sp.q) + "</p></div>" +
-      '<div class="pn-ix-stage" data-spot="' + i + '"' + arVar(v.ar) + ">" + imgTag(v.src, v.alt, v.ar) +
+      '<div class="pn-ix-stage smd-wm-host" data-spot="' + i + '"' + arVar(v.ar) + ">" + imgTag(v.src, v.alt, v.ar) + wmOv(v.src) +
       '<span class="pn-spot-box' + (b[1] < 0.14 ? " lo" : "") + '" style="left:' + pc(b[0]) + ";top:" + pc(b[1]) + ";width:" + pc(b[2]) + ";height:" + pc(b[3]) + '" aria-hidden="true"><b>' + escH(sp.label) + "</b></span>" +
       '<span class="pn-spot-ms">' + (a.miss || []).map(missHtml).join("") + "</span>" + zoomBtn("a", v.alt) + "</div>" +
       '<div class="pn-ix-fb" role="status" aria-live="polite">' + spotFb(sp, a) + "</div>" +
@@ -543,7 +929,7 @@
     return '<figure class="pn-vfig pn-ix pn-reveal' + (all ? " all" : "") + '">' +
       '<div class="pn-ix-head">' + tag("tagl", "Label it") + '<p class="pn-ix-q">Tap a number to name it.</p>' +
       '<button type="button" class="pn-ix-tog" data-act="l-marks" aria-pressed="' + all + '">' + (all ? "Hide all" : "Show all") + "</button></div>" +
-      '<div class="pn-ix-stage"' + arVar(v.ar) + ">" + imgTag(v.src, v.alt, v.ar) + v.marks.map(function (m, k) {
+      '<div class="pn-ix-stage smd-wm-host"' + arVar(v.ar) + ">" + imgTag(v.src, v.alt, v.ar) + wmOv(v.src) + v.marks.map(function (m, k) {
         var on = all || !!open[k];
         return '<button type="button" class="pn-mk' + (on ? " on" : "") + (m.x > 0.6 ? " l" : "") + '" style="left:' + pc(m.x) + ";top:" + pc(m.y) + '" data-act="l-mark" data-k="' + k + '" aria-expanded="' + on + '" aria-label="Point ' + (k + 1) + (on ? ": " + escH(m.label) : ", show its name") + '">' +
           "<i>" + (k + 1) + '</i><span class="pn-mk-l" aria-hidden="true">' + escH(m.label) + "</span></button>";
@@ -571,8 +957,8 @@
     if (sliderPair(v)) {
       var pos = a.pos == null ? 50 : a.pos;
       return '<figure class="pn-vfig pn-ix pn-pair sl">' + head +
-        '<div class="pn-ix-stage pn-cmp-sl" data-cmp="' + i + '" style="--pos:' + pos + "%" + (v.ar ? ";--ar:" + v.ar : "") + '">' + imgTag(p.src, p.alt || p.tag, p.ar) +
-        '<div class="pn-cmp-top" aria-hidden="true">' + imgTag(v.src, v.alt, v.ar) + "</div>" +
+        '<div class="pn-ix-stage pn-cmp-sl smd-wm-host" data-cmp="' + i + '" style="--pos:' + pos + "%" + (v.ar ? ";--ar:" + v.ar : "") + '">' + imgTag(p.src, p.alt || p.tag, p.ar) +
+        '<div class="pn-cmp-top" aria-hidden="true">' + imgTag(v.src, v.alt, v.ar) + "</div>" + wmOv(v.src) +
         '<span class="pn-cmp-h" aria-hidden="true"><i>' + svg(ICO.lr, 18) + "</i></span>" +
         '<span class="pn-cmp-t a" aria-hidden="true">' + escH(ta) + '</span><span class="pn-cmp-t b" aria-hidden="true">' + escH(p.tag) + "</span>" +
         '<input type="range" class="pn-cmp-r" min="0" max="100" step="1" value="' + pos + '" aria-label="Slide between ' + escH(ta) + " and " + escH(p.tag) + '" aria-valuetext="' + escH(cmpText(pos, ta, p.tag)) + '"></div>' +
@@ -580,7 +966,7 @@
           return '<button type="button" class="pn-chip' + (pos === x[0] ? " on" : "") + '" data-act="l-cmp" data-v="' + x[0] + '" aria-pressed="' + (pos === x[0]) + '">' + escH(x[1]) + "</button>";
         }).join("") + "</div>" + why + "<figcaption>" + escH(v.caption) + "</figcaption></figure>";
     }
-    var cell = function (z, src, alt, ar, t) { return '<button type="button" class="pn-cmp-cell" data-act="l-zoom" data-z="' + z + '" aria-label="Enlarge: ' + escH(t) + '"><span class="pn-cmp-t">' + escH(t) + "</span>" + imgTag(src, alt, ar) + "</button>"; };
+    var cell = function (z, src, alt, ar, t) { return '<button type="button" class="pn-cmp-cell" data-act="l-zoom" data-z="' + z + '" aria-label="Enlarge: ' + escH(t) + '"><span class="pn-cmp-t">' + escH(t) + "</span>" + wmImg(src, alt, ar) + "</button>"; };
     return '<figure class="pn-vfig pn-ix pn-pair">' + head + '<div class="pn-cmp2">' + cell("a", v.src, v.alt, v.ar, ta) + cell("b", p.src, p.alt || p.tag, p.ar, p.tag) + "</div>" +
       why + "<figcaption>" + escH(v.caption) + " Tap an image to enlarge.</figcaption></figure>";
   }
@@ -646,11 +1032,13 @@
       '<ol class="pn-keys">' + L.les.keys.map(function (k) { return "<li><i>" + svg(ICO.tick, 16) + "</i><span>" + boldHtml(k) + "</span></li>"; }).join("") + "</ol>" + scoreHtml();
   }
   function page() { return pages(L.les)[L.i]; }
-  function pageSay() {
-    var p = page(), les = L.les;
+  function pageSay() { return pageSayOf(page()); }
+  function pageSayOf(p) {
+    var les = L.les;
     if (p === "cards") return "Classic signs. " + les.cards.map(function (c) { return c.f + ". " + c.b; }).join(" ");
     if (p === "keys") return "Key points. " + les.keys.join(" ").replace(/\*\*/g, "");
-    return les.steps[p].say;
+    var ss = stepSay(les.steps[p]);
+    return ss.tx.concat(ss.vis).join(" ");
   }
 
   // Ask MaiK (prep-ask.js) is always offered: on this phone or online, and the sheet says which works here. Without it,
@@ -658,7 +1046,7 @@
   function askable() { if (G.PREP_ASK) return true; var T = G.PREP_TEACHER; try { return !!(T && T.explainStep && T.ready && T.ready()); } catch (e) { return false; } }
   function barHtml() {
     var s = store(), last = L.i === pages(L.les).length - 1, speak = canSpeak();
-    return '<div class="pn-lsn-bar" id="pnLsnBar"><div class="pn-lsn-bin">' +
+    return '<div class="pn-lsn-bar" id="pnLsnBar">' + dlHtml() + '<div class="pn-lsn-bin">' +
       (askable() ? '<button type="button" class="pn-ib" data-act="l-ask" aria-label="Ask MaiK about this step">' + (G.SMD_MAIK_MARK ? G.SMD_MAIK_MARK.html("mark", { size: 24, cls: "pl-mkai" }) : ic("ask")) + "</button>" : "") +
       '<button type="button" class="pn-ib" data-act="l-prev" aria-label="Previous step"' + (L.i ? "" : " disabled") + ">" + ic("back") + "</button>" +
       // Play is a pill: the icon and a small waveform that moves only while the voice speaks.
@@ -668,24 +1056,53 @@
       '<button type="button" class="pn-btn pri pn-lsn-next" data-act="l-next">' + (last ? "Finish" : "Next") + " " + ic(last ? "check" : "next") + "</button></div></div>";
   }
   function drawBar() { var r = host.root && host.root(), el = r && r.querySelector("#pnLsnBar"); if (el) el.outerHTML = barHtml(); }
-  /* Foot row for lessons that are not Pearls (Pearls carry the same row inside their card):
-   * the shared filled pills (prep-action-row.js) + the lesson ID chip as one quiet metadata line. */
-  function footHtml(lid, isP) {
-    var A = G.PREP_ACTION; if (!A || !A.actionRowHtml || isP) return "";
-    var s = store();
-    return A.actionRowHtml({ shareId: lid || undefined, bookmarked: !!(s.lpbm && s.lpbm[L.key]) });
+  /* The lesson foot, one layout for every lesson (owner 2026-11-14): Report / Share / Bookmark (prep-action-row.js)
+   * and, under them, the lesson's one ID chip, both under the step card and on the same width. A plain lesson shows it
+   * on every page, a Pearl on its last step. The lesson ID is the only code: a Pearl's own "Pearl ID" was the first
+   * four characters of it, so it is shown only when there is no lesson ID (prep-pearl.js footerHtml, PREP_IDS absent). */
+  function footHtml(lid, isP, last) {
+    var A = G.PREP_ACTION, s = store(), bm = !!(s.lpbm && s.lpbm[L.key]), row = "";
+    var IDS = G.PREP_IDS, chip = lid && IDS ? IDS.chip(lid) : "";
+    if (isP) {
+      if (!last) return "";
+      row = lid || !G.PREP_PEARL ? (A && A.actionRowHtml ? A.actionRowHtml({ pearl: true, shareId: lid || undefined, bookmarked: bm }) : "") : G.PREP_PEARL.footerHtml(L.les, null, bm);
+    } else if (A && A.actionRowHtml) row = A.actionRowHtml({ shareId: lid || undefined, bookmarked: bm });
+    return row || chip ? '<footer class="pn-lsn-foot">' + row + chip + "</footer>" : "";
+  }
+  /* The Pearl crumb's real names: the lesson's subject and the taxonomy section that holds its module. null when the
+     taxonomy is not loaded (prep-pearl.js then falls back to the ids, minus their codes). */
+  function crumbNames(les) {
+    var sb = host && host.subjectById ? host.subjectById(les.subject) : null, tx = host && host.tx ? host.tx : function (x) { return x && (x.en || x); };
+    if (!sb) return null;
+    var sec = null;
+    (sb.sections || []).forEach(function (x) { if (!sec && (x.modules || []).some(function (m) { return m.id === les.module; })) sec = x; });
+    return { subject: tx(sb.name), section: sec ? tx(sec.name) : "" };
+  }
+  function lessonRedrawPlan(les, key, mid) {
+    if (!host || !host.redrawFigsOn || !host.redrawFigsOn()) return { byStep: {}, all: [] };
+    var d = host.redrawLinksData && host.redrawLinksData();
+    if (!d || !d.figures) return { byStep: {}, all: [] };
+    var ids = (d.lessons && key && d.lessons[key]) || (d.modules && (d.modules[(les && les.module) || mid] || d.modules[mid])) || null;
+    if (!ids || !ids.length) return { byStep: {}, all: [] };
+    var figs = ids.map(function (fid) { return d.figures[fid]; }).filter(Boolean).slice(0, 6);
+    return assignRedrawSteps(les && les.steps, figs);
+  }
+  function stepRedrawHtml(les, key, mid, p) {
+    var plan = lessonRedrawPlan(les, key, mid), figs = plan.byStep[p];
+    if (!figs || !figs.length || !host.redrawFigsHtml) return "";
+    return host.redrawFigsHtml(figs, "l-rzoom", "pn-rfig-lsn");
   }
   function readerHtml() {
     var les = L.les, pg = pages(les), n = pg.length, p = pg[L.i], s = store(), step = typeof p === "number" ? les.steps[p] : null;
     var autoBtn = canSpeak() ? '<button type="button" class="pn-lsn-auto' + (s.lsp.au ? " on" : "") + '" data-act="l-auto" aria-pressed="' + !!s.lsp.au + '" aria-label="Auto-advance with narration">Auto</button>' : "";
     var anim = L.dir ? (L.dir > 0 ? " fwd" : " rev") : "";
     var PEARL = G.PREP_PEARL, isP = !!(PEARL && PEARL.isPearl(les));
-    var IDS0 = G.PREP_IDS, lid0 = IDS0 ? IDS0.ofLesson(L.key) : null, bm0 = !!(s.lpbm && s.lpbm[L.key]);
+    var IDS0 = G.PREP_IDS, lid0 = IDS0 ? IDS0.ofLesson(L.key) : null;
     var body = step ? '<article class="pn-lsn-step' + (isP ? " pn-pearl" : "") + anim + '" tabindex="-1" aria-roledescription="lesson step">' +
-        (isP && L.i === 0 ? PEARL.headerHtml(les, lid0) : "") +
-        '<p class="pn-lsn-tx">' + boldHtml(step.tx) + "</p>" + visHtml(step.vis, p) + figChip(step) + (step.qc ? qcHtml(step.qc, p) : "") +
+        (isP && L.i === 0 ? PEARL.headerHtml(les, lid0, crumbNames(les)) : "") +
+        '<p class="pn-lsn-tx" data-hl-key="' + escH("ls:" + L.key + ":" + p) + '">' + stepSentences(step.tx).map(function (t, k) { return '<span class="pn-sent" data-act="l-say" data-k="' + k + '">' + boldHtml(t) + "</span>"; }).join(" ") + "</p>" + visHtml(step.vis, p) + figChip(step) + stepRedrawHtml(les, L.key, L.mid, p) + (step.qc ? qcHtml(step.qc, p) : "") +
         (isP && step.vis ? PEARL.attributionLink(step.vis) : "") +
-        (isP && L.i === n - 1 ? PEARL.footerHtml(les, lid0, bm0) : "") + "</article>"
+        "</article>"
       : '<article class="pn-lsn-step pn-lsn-pg pn-pg-' + p + anim + '" tabindex="-1" aria-roledescription="lesson step">' + (p === "cards" ? cardsPage() : keysPage()) + "</article>";
     // Share IDs (prep-ids.js): share in the bar, the lesson's ID at the foot of the page (tap copies).
     var IDS = G.PREP_IDS, lid = IDS ? IDS.ofLesson(L.key) : null, shareB = lid ? IDS.shareBtn(lid, "Share this lesson") : "";
@@ -694,7 +1111,7 @@
       pg.map(function (x, k) { var ix = typeof x !== "number" || interactive(les.steps[x]); return "<i" + (k <= L.i || ix ? ' class="' + (k <= L.i ? "on" : "") + (k === L.i ? " cur" : "") + (ix ? " ix" : "") + '"' : "") + "></i>"; }).join("") + "</div>" +
       '<div class="pn-body pn-lsn" id="pnLsn">' + body +
       (L.i === 0 && canSpeak() ? '<p class="pn-note">Narration uses this device\'s own voice.</p>' : "") +
-      footHtml(lid, isP) + (lid ? IDS.chip(lid) : "") + "</div>" + barHtml();
+      footHtml(lid, isP, L.i === n - 1) + "</div>" + barHtml();
   }
   function finishHtml() {
     var les = L.les, s = store(), total = 0;
@@ -715,7 +1132,7 @@
   function zoomHtml() {
     var z = L.zoom;
     return '<div class="pn-zoom" role="dialog" aria-modal="true" aria-label="Image, enlarged" id="pnZoom"><div class="pn-zoom-top"><p>' + escH(z.caption) + '</p><button type="button" class="pn-ib" data-act="l-unzoom" aria-label="Close image">' + ic("close") + "</button></div>" +
-      '<div class="pn-zoom-sc"><button type="button" class="pn-zoom-b" data-act="l-zoom2" aria-pressed="false" aria-label="Enlarge further"><img src="' + escH(imgSrc(z.src)) + '" alt="' + escH(z.alt) + '"></button></div><p class="pn-zoom-h">Pinch or tap to zoom, drag to look around</p></div>';
+      '<div class="pn-zoom-sc"><button type="button" class="pn-zoom-b" data-act="l-zoom2" aria-pressed="false" aria-label="Enlarge further"><img src="' + escH(imgSrc(z.src)) + '" alt="' + escH(z.alt) + '" draggable="false" onerror="var C=window.PREP_BANK_CLIENT;C&&!(C.mediaFallback&&C.mediaFallback(this))&&C.resignImg&&C.resignImg(this)"></button></div><p class="pn-zoom-h">Pinch or tap to zoom, drag to look around</p></div>';
   }
   function zoomOf(z) {
     var p = page(), v = typeof p === "number" && L.les.steps[p].vis;
@@ -728,8 +1145,21 @@
     var r = host.root && host.root(); if (!r) return;
     host.paint(L.fin ? finishHtml() : readerHtml() + (L.zoom ? zoomHtml() : ""), focus || (L.fin ? ".pn-lsn-fin" : L.zoom ? "[data-act=l-unzoom]" : null));
     L.dir = 0;
-    if (!L.fin) { bindSwipe(r.querySelector("#pnLsn")); bindIx(r); }
+    if (!L.fin) { bindSwipe(r.querySelector("#pnLsn")); bindIx(r); if (!L.playing) primeVoice(); inlinePictures(r); if (host.wireRedrawImgs) host.wireRedrawImgs(r); }
     if (L.zoom) bindPinch(r.querySelector(".pn-zoom-sc"));
+    // Finished: more pictures and animations on this topic from the shared Image Library bank (owner 2026-11-23).
+    if (L.fin && G.SMD_IMGLIB && G.SMD_IMGLIB.strip) {
+      var fb = r.querySelector(".pn-body"), own = lessonImages(L.les).concat(lessonRedrawPlan(L.les, L.key, L.mid).all.map(function (f) { return f.s; })).map(function (u) { return String(u).split("/").pop(); });
+      if (fb) G.SMD_IMGLIB.strip(fb, [L.les.title], { skip: function (s) { return own.indexOf(String(s).split("/").pop()) >= 0; } });
+    }
+  }
+  /* Owner 2026-12-03: a step with no picture of its own gets the bank pictures that illustrate it, under the text.
+     Chosen offline by meaning for the whole lesson (image-library.js inline), each picture on one step only. */
+  function inlinePictures(r) {
+    var pg = pages(L.les), p = pg[L.i], step = typeof p === "number" ? L.les.steps[p] : null;
+    var art = r.querySelector(".pn-lsn-step");
+    if (!step || step.vis || !art || !G.SMD_IMGLIB || !G.SMD_IMGLIB.inline) return;
+    G.SMD_IMGLIB.inline(art, { screen: "les", id: L.key, key: p });
   }
   function bindIx(r) {
     [].forEach.call(r.querySelectorAll("[data-spot]"), function (st) { ON(st, "lsn-spot", "click", function (e) { spotTap(st, e); }); });
@@ -778,11 +1208,13 @@
     };
     ON(sc, "lsn", "pointerup", up); ON(sc, "lsn", "pointercancel", up);
   }
+  // Dragging a text-selection handle (highlighting, text-highlight.js) must not turn the page.
+  function selecting(el) { try { var s = G.getSelection && G.getSelection(); return !!(s && !s.isCollapsed && s.rangeCount && el.contains(s.getRangeAt(0).commonAncestorContainer)); } catch (e) { return false; } }
   function bindSwipe(el) {
     if (!el) return;
     var x0 = 0, y0 = 0, on = false;
     ON(el, "lsn", "pointerdown", function (e) { if (e.pointerType === "mouse" || (e.target.closest && e.target.closest(".pn-vtbl,.pn-cmp-sl,.pn-flips"))) return; on = true; x0 = e.clientX; y0 = e.clientY; });
-    ON(el, "lsn", "pointerup", function (e) { if (!on) return; on = false; var d = swipeDir(e.clientX - x0, e.clientY - y0); if (d > 0) next(); else if (d < 0 && L.i) go(L.i - 1); });
+    ON(el, "lsn", "pointerup", function (e) { if (!on) return; on = false; if (selecting(el)) return; var d = swipeDir(e.clientX - x0, e.clientY - y0); if (d > 0) next(); else if (d < 0 && L.i) go(L.i - 1); });
     ON(el, "lsn", "pointercancel", function () { on = false; });
   }
 
@@ -794,7 +1226,7 @@
   function go(i, keepVoice) {
     L.dir = i > L.i ? 1 : -1; L.i = i; save();
     draw(L.dir > 0 ? "[data-act=l-next]" : "[data-act=l-prev]");
-    if (L.playing) narrate(); else if (!keepVoice) stopVoice();
+    if (L.playing) { stopVoice(); naturalStart(function () { narrate(); }); } else if (!keepVoice) { stopVoice(); primeVoice(); }
   }
   function next() {
     if (L.i < pages(L.les).length - 1) return go(L.i + 1);
@@ -806,37 +1238,55 @@
     var m0 = host.snap ? host.snap() : null, td = host.today(), core = host.core && host.core(), dayOf = function (ms) { try { return core.dayNum(ms, new Date(ms).getTimezoneOffset()); } catch (e) { return -1; } };
     var earlier = Object.keys(s.ls).some(function (k) { return k !== L.key && s.ls[k].done && dayOf(s.ls[k].done) === td; });
     L.fx = { m0: m0, cf: !earlier };
-    if (!p.done) { p.xp = xpFor(L.les) + XP_HIT * L.sc.ok; L.firstXp = p.xp; }
+    if (!p.done) { p.xp = xpFor(L.les) + XP_HIT * L.sc.ok; L.firstXp = p.xp; try { if (G.PREP_GOAL) G.PREP_GOAL.add("lesson"); } catch (e) {} }
     p.done = Date.now(); p.i = 0; host.save();
     L.fin = true; draw();
   }
   function startQuiz() {
     var les = L.les;
-    host.loadModule(L.sid, L.mid).then(function (items) {
+    var from = QUIZ_FROM[L.key];
+    (from ? Promise.all(from.map(function (sm) { var i = sm.indexOf("/"); return host.loadModule(sm.slice(0, i), sm.slice(i + 1)); }))
+      .then(function (r) { return [].concat.apply([], r); }) : host.loadModule(L.sid, L.mid)).then(function (items) {
       var list = pickQuiz(host.pool(items), les.quiz);
       if (!list.length) return host.toast("These questions are not available right now. Practise the module instead.");
       host.run(list, "study", "Quick questions: " + les.title);
     }, function (e) {
-      // say what actually failed: a server refusal is not "no connection" (owner's phone showed this toast on a 429)
-      var c = e && e.code, st = e && e.status;
-      host.toast(c === "account-flagged" ? "Question access is paused for this account. Try again later."
-        : (st === 429 || c === "minute-limit" || c === "hour-limit" || c === "daily-limit" || c === "enumeration-detected") ? "Too many question files at once. Wait a minute and try again."
-        : (st === 401 || c === "login-required" || c === "invalid-session") ? "Sign in again to open the questions."
-        : "The questions need a connection the first time. Try again online.");
+      host.toast(quizErr(e));
+      try { if (G.console) G.console.warn("[prep-lessons] quiz load failed", L.sid, L.mid, e && e.status, e && e.code, e && e.message); } catch (x) {}
     });
+  }
+  /* What stopped the lesson's questions loading, in words that say the real cause and the fix (owner 2026-11-19: "need a
+     connection" showed with the network on, because every unrecognised refusal fell through to it). An unrecognised
+     cause names its status and code, so a screenshot says what failed. */
+  function quizErr(e) {
+    var c = (e && e.code) || "", st = (e && e.status) || 0, msg = String((e && e.message) || "");
+    var offline = (G.navigator && G.navigator.onLine === false) || (!st && /failed to fetch|load failed|network|internet connection|offline/i.test(msg));
+    if (offline) return "No connection. The questions need the internet the first time; once opened they work offline.";
+    if (c === "signin-expired" || st === 401 && (c === "login-required" || c === "invalid-session" || c === "app-binding-required"))
+      return G.PREP_BANK_MSG ? G.PREP_BANK_MSG("Sign in again to open the questions.") : "Sign in again to open the questions.";
+    if (c === "account-flagged") return "Question access is paused for this account. Try again later.";
+    if (st === 429 || c === "minute-limit" || c === "hour-limit" || c === "daily-limit" || c === "enumeration-detected") return "Too many question files at once. Wait a minute and try again.";
+    if (c === "stale-timestamp" || c === "replayed-nonce" || c === "invalid-signature" || c === "expired-or-invalid-expiry")
+      return "The phone's clock looks wrong, so the question server refused it. Set Date and Time to automatic, then try again.";
+    if (c === "origin-required" || c === "foreign-origin") return "The question server did not recognise the app. Close StewardMD fully, reopen it and try again.";
+    if (st === 404) return "This module's questions are not on the server yet. Practise from the module page instead (code 404).";
+    if (st >= 500) return "The question server is busy. Try again in a minute (code " + st + ").";
+    return "The questions did not load. Try again" + (st || c ? " (code " + [st || "", c].filter(Boolean).join(" ") + ")" : msg ? " (" + msg.slice(0, 60) + ")" : "") + ".";
   }
 
   /* ---------- public ---------- */
   function entrySub(key, meta, s) {
     // a lesson keyed apart from its module (radnotes) may carry fewer than 3 questions, and the index does not say how many
     var p = s.ls && s.ls[key], sub = meta.minutes + " min · " + meta.steps + " steps" + (meta.module && meta.module !== key ? "" : ", then 3 quick questions");
-    if (p && p.done) sub = "Finished · read again or take the questions";
+    if (p && p.done) sub = "Read · read again or take the questions";
     else if (p && p.i) sub = "Continue from step " + (p.i + 1) + " of " + meta.steps;
     return sub;
   }
+  // A read lesson (its last step reached) carries the done tick; it still opens to read again.
   function rowHtml(sid, mid, key, meta, s, label) {
-    return '<button type="button" class="pn-row" data-act="l-open" data-s="' + escH(sid) + '" data-m="' + escH(mid) + '" data-l="' + escH(key) + '"><span class="pn-ri" aria-hidden="true">' + ic("book") +
-      '</span><span class="pn-rb"><b>' + escH(label) + "</b><small>" + escH(entrySub(key, meta, s)) + "</small></span>" + ico("chev") + "</button>";
+    var rd = !!(s.ls && s.ls[key] && s.ls[key].done);
+    return '<button type="button" class="pn-row' + (rd ? " pn-isdone" : "") + '" data-act="l-open" data-s="' + escH(sid) + '" data-m="' + escH(mid) + '" data-l="' + escH(key) + '"><span class="pn-ri" aria-hidden="true">' + ic("book") +
+      '</span><span class="pn-rb"><b>' + escH(label) + newTag(meta) + "</b><small>" + escH(entrySub(key, meta, s)) + "</small></span>" + (rd ? doneTk() : "") + ico("chev") + "</button>";
   }
   var SHOW = 3;
   /* The module's lessons: one row reads "Lesson"; several are listed by title, the first 3 then "Show all". */
@@ -863,31 +1313,53 @@
     host = h;
     if (!wrap) return;
     index().then(function (ix) {
-      var mods = subjectLessons(ix, topics), n = 0;
-      mods.forEach(function (m) { n += m.list.length; });
+      var sb = host.subjectById ? host.subjectById(sid) : null, mods = subjectLessons(ix, topics, sb && sb.sections), n = 0, nn = 0;
+      mods.forEach(function (m) { n += m.list.length; nn += countNew(m.list); });
       if (!n || !wrap.isConnected) return;
       if (wrap.querySelector("[data-act=l-subject]")) { wrap.hidden = false; return; }
       var b = G.document.createElement("button");
       b.type = "button"; b.__pnKeep = 1; b.className = "pn-btn pn-sublearn"; b.setAttribute("data-act", "l-subject"); b.setAttribute("data-s", sid);
-      b.innerHTML = ic("book") + '<span class="pn-sl-t">Learn</span><span class="pn-sl-n">' + n + (n === 1 ? " lesson" : " lessons") + "</span>";
+      b.innerHTML = ic("book") + '<span class="pn-sl-t">Learn</span><span class="pn-sl-n">' + n + (n === 1 ? " lesson" : " lessons") + (nn ? " · " + nn + " new" : "") + "</span>";
       var last = wrap.querySelector(".su-lastb");
       wrap.insertBefore(b, last || null);
       wrap.hidden = false;
     });
   }
-  /* openSubject(sid, h): the subject's lessons, grouped by module in module order. */
+  /* groups(mods) -> [{ title, n, mods }]: consecutive modules of one taxonomy section form one group. */
+  function groups(mods) {
+    var out = [];
+    (mods || []).forEach(function (m) {
+      var last = out[out.length - 1];
+      if (m.sec && last && last.sec === m.sec) { last.mods.push(m); last.n += m.list.length; return; }
+      out.push({ sec: m.sec, title: m.sec ? m.sec.name : m.topic.title, n: m.list.length, mods: [m] });
+    });
+    return out;
+  }
+  /* The voice loads the moment Learn opens (owner 2026-11-14), not when a lesson does: a voice saved on the phone starts
+     loading here, so by the time a lesson is picked it is ready and Play speaks at once. Only a voice downloaded before
+     loads; the one-time 65 MB download still waits for the first Play. Unused for 10 minutes, it is released. */
+  function warmVoice() {
+    try {
+      var V = G.PREP_VOICE; if (!V || !V.available || !V.available() || !V.init) return;
+      var p = V.init();
+      if (p && p.then) p.then(function (ok) { if (ok && !(L.les && host && host.stackTop && host.stackTop() === L.view) && V.idle) V.idle(600000, true); });
+    } catch (e) {}
+  }
+  /* openSubject(sid, h): the subject's lessons, grouped by system (taxonomy section), in module order. */
   function openSubject(sid, h) {
     host = h;
+    warmVoice();
     var view = function () {
       var ixs = host.ix ? host.ix() : {}, topics = (ixs[sid] && ixs[sid].topics) || [], sb = host.subjectById(sid), name = sb ? host.tx(sb.name) : "";
       index().then(function (ix) {
         if (host.stackTop() !== view) return;
-        var mods = subjectLessons(ix, topics), s = store(), n = 0, done = 0;
-        mods.forEach(function (m) { m.list.forEach(function (x) { n++; if (s.ls[x[0]] && s.ls[x[0]].done) done++; }); });
+        var mods = subjectLessons(ix, topics, sb && sb.sections), s = store(), n = 0, done = 0, nn = 0;
+        mods.forEach(function (m) { m.list.forEach(function (x) { n++; if (isNew(x[1])) nn++; if (s.ls[x[0]] && s.ls[x[0]].done) done++; }); });
         host.paint(host.bar("Learn", escH(name), "back") + '<div class="pn-body pn-lsn-all">' +
-          (n ? '<p class="pn-mut pn-lsn-sum">' + n + (n === 1 ? " lesson" : " lessons") + " in " + mods.length + (mods.length === 1 ? " module" : " modules") + (done ? ", " + done + " finished" : "") + ". Each is a few short steps you can listen to, then quick questions.</p>" : '<p class="pn-empty">No lessons for this subject yet.</p>') +
-          mods.map(function (m) {
-            return '<section class="pn-lsn-mod"><h2 class="pn-sec">' + host.tx(m.topic.title) + '</h2><div class="pn-group">' + m.list.map(function (x) { return rowHtml(sid, m.mid, x[0], x[1], s, x[1].title || "Lesson"); }).join("") + "</div></section>";
+          (n ? '<p class="pn-mut pn-lsn-sum">' + n + (n === 1 ? " lesson" : " lessons") + " in " + mods.length + (mods.length === 1 ? " module" : " modules") + (nn ? ", " + nn + " new" : "") + (done ? ", " + done + " read" : "") + ". Each is a few short steps you can listen to, then quick questions.</p>" : '<p class="pn-empty">No lessons for this subject yet.</p>') +
+          groups(mods).map(function (g) {
+            // One heading per system (taxonomy section) with all its lessons; a module outside every section keeps its own heading.
+            return '<section class="pn-lsn-mod"><h2 class="pn-sec">' + host.tx(g.title) + (g.n > 1 ? ' <small class="pn-mut">' + g.n + " lessons</small>" : "") + '</h2><div class="pn-group">' + g.mods.map(function (m) { return m.list.map(function (x) { return rowHtml(sid, m.mid, x[0], x[1], s, x[1].title || host.tx(m.topic.title) || "Lesson"); }).join(""); }).join("") + "</div></section>";
           }).join("") + "</div>");
       });
     };
@@ -907,12 +1379,15 @@
     host = h;
     key = key || mid;
     L.sid = sid; L.mid = mid; L.key = key; L.fin = false; L.zoom = null; L.playing = false; L.ans = {}; L.sc = { ok: 0, n: 0, run: 0, best: 0 };
+    try { if (G.PREP_VOICE && G.PREP_VOICE.available()) { var vi = G.PREP_VOICE.init(); if (vi && vi.then) vi.then(function (ok) { if (ok && L.key === key && !L.playing) primeVoice(); }); } } catch (e) {}   // a voice downloaded before loads from the phone now, then renders the page's first sentence
     var view = function () { if (L.les && L.key === key) draw(); };
     var loading = function () { host.paint(host.bar("Lesson", "", "back") + '<div class="pn-body"><p class="pn-load" role="status">Loading the lesson…</p></div>'); };
     L.view = view; L.loading = loading;
     var jump = L.jumpStep; L.jumpStep = null;   // a second tap while loading carries its own step
     host.push(loading);
-    lessonFile(key).then(function (les) {
+    var rfP = (host && host.redrawFigsOn && host.redrawFigsOn() && host.loadRedrawLinks) ? host.loadRedrawLinks().catch(function () { return null; }) : Promise.resolve(null);
+    Promise.all([lessonFile(key), rfP]).then(function (res) {
+      var les = res[0];
       if (host.stackTop() !== loading) return;   // left while loading
       var s = store(), p = s.ls[key];
       L.les = les; L.i = startPage(les, jump, !fromStart && p && !p.done && p.i < pages(les).length ? p.i : 0); L.dir = 0;
@@ -938,6 +1413,7 @@
     if (a === "l-next") return next();
     if (a === "l-prev") { if (L.i) go(L.i - 1); return; }
     if (a === "l-play") return setPlaying(!L.playing);
+    if (a === "l-say") return readFrom(+b.getAttribute("data-k") || 0);
     if (a === "l-speed") { var s = store(); s.lsp.r = nextSpeed(s.lsp.r); host.save(); if (L.playing) narrate(); return drawBar(); }
     if (a === "l-auto") { var s2 = store(); s2.lsp.au = s2.lsp.au ? 0 : 1; host.save(); return draw("[data-act=l-auto]"); }
     if (a === "l-zoom") {
@@ -946,6 +1422,11 @@
       if (zz && PV && typeof PV.open === "function") { try { PV.open({ src: imgSrc(zz.src), alt: zz.alt, caption: zz.caption, from: b }); return; } catch (e) {} }
       L.zoom = zz; if (L.zoom) { L.zret = b.getAttribute("data-z") ? '[data-act=l-zoom][data-z="' + b.getAttribute("data-z") + '"]' : "[data-act=l-zoom]"; draw(); } return; }
     if (a === "l-fig") return figOpen(b);
+    if (a === "l-rzoom") {
+      if (host && host.openRedrawZoom && host.openRedrawZoom(b)) return;
+      if (G.PREP_VIEWER && G.PREP_VIEWER.open) G.PREP_VIEWER.open({ src: b.getAttribute("data-u"), alt: b.getAttribute("data-cap"), caption: b.getAttribute("data-cap"), from: b });
+      return;
+    }
     if (a === "fig-open") { if (G.SMD_FIG) G.SMD_FIG.openFig(b.getAttribute("data-f"), b.getAttribute("data-q"), b); return; }
     if (a === "l-show" || a === "l-qc" || a === "l-marks" || a === "l-mark" || a === "l-flip" || a === "l-cmp") return ixAct(a, b);
     if (a === "l-zoom2") {
@@ -968,7 +1449,8 @@
     if (host.stackTop() === L.view) { L.playing = false; stopVoice(); }
     return false;
   }
-  function leave() { L.playing = false; L.zoom = null; stopVoice(); }
+  // The voice stays loaded 2 minutes after leaving, so the next lesson's Play starts at once; then it is released.
+  function leave() { L.playing = false; L.zoom = null; stopVoice(); try { var V = G.PREP_VOICE; if (V) { if (V.idle) V.idle(120000); else V.release(); } } catch (e) {} }
   /* Taps on the interactive parts. Each updates its own part in place and keeps the focus on the control. */
   function ixAct(a, b) {
     var r = host.root && host.root(), p = page(), step = typeof p === "number" ? L.les.steps[p] : null, v = step && step.vis, ans = ansOf(L.i), k = +b.getAttribute("data-k");
@@ -1058,5 +1540,7 @@
     });
   }
 
-  G.PREP_LESSONS = { file: function (mid, h) { if (!host) host = h; return lessonFile(mid); }, mount: mount, subjectButton: subjectButton, openSubject: openSubject, open: open, act: act, back: back, leave: leave, index: index, _pure: PURE, _l: L };
+  // A link from outside PrepNucleus (the Image Library, owner 2026-11-13): this lesson, at the step that shows the image.
+  function openAt(sid, mid, h, key, step) { L.jumpStep = step == null ? null : String(step); return open(sid, mid, h, key, true); }
+  G.PREP_LESSONS = { file: function (mid, h) { if (!host) host = h; return lessonFile(mid); }, mount: mount, subjectButton: subjectButton, openSubject: openSubject, open: open, openAt: openAt, act: act, back: back, leave: leave, index: index, warmVoice: warmVoice, _quizErr: quizErr, _pure: PURE, _l: L };
 })(typeof window !== "undefined" ? window : this);

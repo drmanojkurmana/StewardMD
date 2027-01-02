@@ -1,0 +1,21 @@
+name: Alerts page UI
+on:
+  pull_request:
+    branches: [main]
+    paths: ['home.js', 'test/run-notifications.mjs', '.github/workflows/alerts-ui.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CHROME: /usr/bin/google-chrome
+      CHROME_FLAGS: --no-sandbox --disable-dev-shm-usage
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Bell opens, Notifications cards are clean text with a Reference link
+        run: node test/run-notifications.mjs

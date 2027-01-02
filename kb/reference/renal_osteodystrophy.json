@@ -1,6 +1,7 @@
 {
   "id": "renal_osteodystrophy",
   "name": "renal osteodystrophy",
+  "hyTerms": ["phosphate excretion falls","FGF23 rises","1-alpha-hydroxylase activity","calcitriol","secondary hyperparathyroidism","tertiary hyperparathyroidism","osteitis fibrosa cystica","marrow fibrosis","adynamic bone disease","vascular and soft-tissue calcification","phosphate retention","reduced 1,25-dihydroxyvitamin D","hypocalcaemia","FGF23 excess","turnover-mineralisation-volume","tetracycline labelling","bone-specific alkaline phosphatase","phosphate binders","active vitamin D analogues","calcimimetics","Parathyroidectomy","calciphylaxis with painful skin necrosis","fragility fractures","spontaneous tendon rupture","subperiosteal resorption","rugger-jersey spine","bone biopsy with double tetracycline labelling","cinacalcet","calcitriol or alfacalcidol","aluminium-related bone disease"],
   "aliases": [
     "CKD-MBD bone disease",
     "uraemic bone disease"
@@ -111,6 +112,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of renal osteodystrophy."
+    },
+    {
+      "id": "renal_osteodystrophy-renal-osteodystrophy-ckd-mbd-bone-turnover-disorders-total-management-kdigo-2017-2025-nkf-kdoqi",
+      "title": "Renal Osteodystrophy (CKD-MBD Bone Turnover Disorders) Total Management (KDIGO 2017/2025 / NKF-KDOQI)",
+      "page": "/kb/pathways/renal-osteodystrophy-ckd-mbd-bone-turnover-disorders-total-management-kdigo-2017-2025-nkf-kdoqi.html"
     }
   ],
   "tables": [
@@ -390,6 +396,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "renal-osteodystrophy-fig1",
+      "type": "image",
+      "title": "Renal Osteodystrophy Skeletal Pathology",
+      "src": "v1/kb/media/renal-osteodystrophy-fig1.webp",
+      "alt": "Illustration of renal osteodystrophy showing secondary parathyroid hyperplasia, end-stage shrunken kidney, rugger jersey spine, and subperiosteal cortical resorption.",
+      "caption": "Diagram depicting parathyroid hyperplasia, diseased kidney, rugger jersey spine, and subperiosteal resorption. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

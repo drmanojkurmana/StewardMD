@@ -1,6 +1,7 @@
 {
   "id": "perivascular_epithelioid_cell_tumour",
   "name": "Perivascular Epithelioid Cell Tumour",
+  "hyTerms": ["perivascular epithelioid cell","HMB-45","Melan-A","MITF","smooth muscle actin","desmin","TSC1 or TSC2","mTOR complex 1","tuberous sclerosis complex","renal angiomyolipoma","pulmonary lymphangioleiomyomatosis","TFE3","strong nuclear TFE3 expression","clear cell sugar tumour","uterus, retroperitoneum, gastrointestinal tract","high mitotic rate","vascular invasion","sirolimus and everolimus","Complete surgical excision","Wunderlich syndrome","Alveolar soft part sarcoma","Nab-sirolimus","TSC2 mutation","lung transplantation","female predominance"],
   "aliases": [
     "PEC tumour",
     "PEComa",
@@ -29,7 +30,7 @@
       "mTOR inhibitors (for example sirolimus and everolimus) are effective in advanced or malignant disease, reflecting the underlying pathway activation.",
       "Complete surgical excision is the treatment of choice for localised tumours."
     ],
-    "pathophysiology": "Perivascular epithelioid cell tumours arise from the perivascular epithelioid cell, a cell type with no clear normal tissue counterpart that shows dual melanocytic and smooth muscle differentiation and is typically arranged around thin-walled blood vessels with clear to granular eosinophilic cytoplasm. Most cases are underpinned by biallelic inactivation of TSC1 or TSC2, which releases mTOR complex 1 from inhibition and drives cell growth and proliferation; this molecular basis links the sporadic tumours to the lesions of the tuberous sclerosis complex, such as renal angiomyolipoma and pulmonary lymphangioleiomyomatosis. A separate group is defined by fusions involving the TFE3 transcription factor gene, which activate a distinct transcriptional programme, occur in younger patients without tuberous sclerosis, and show strong nuclear TFE3 expression. The dual immunophenotype — positivity for HMB-45, Melan-A and MITF alongside smooth muscle actin and desmin — is the diagnostic hallmark and reflects this hybrid differentiation. Behaviour ranges from benign to overtly malignant, and because mTOR signalling is central to the tuberous-sclerosis-associated lesions these tumours are frequently responsive to mTOR inhibition even in the metastatic setting.",
+    "pathophysiology": "Perivascular epithelioid cell tumours arise from the perivascular epithelioid cell, a cell type with no clear normal tissue counterpart that shows dual melanocytic and smooth muscle differentiation and is typically arranged around thin-walled blood vessels with clear to granular eosinophilic cytoplasm. Most cases are underpinned by biallelic inactivation of TSC1 or TSC2, which releases mTOR complex 1 from inhibition and drives cell growth and proliferation; this molecular basis links the sporadic tumours to the lesions of the tuberous sclerosis complex, such as renal angiomyolipoma and pulmonary lymphangioleiomyomatosis. A separate group is defined by fusions involving the TFE3 transcription factor gene, which activate a distinct transcriptional programme, occur in younger patients without tuberous sclerosis, and show strong nuclear TFE3 expression. The dual immunophenotype, positivity for HMB-45, Melan-A and MITF alongside smooth muscle actin and desmin, is the diagnostic hallmark and reflects this hybrid differentiation. Behaviour ranges from benign to overtly malignant, and because mTOR signalling is central to the tuberous-sclerosis-associated lesions these tumours are frequently responsive to mTOR inhibition even in the metastatic setting.",
     "additionalDifferentials": [
       "Metastatic melanoma",
       "Clear cell sarcoma",
@@ -121,6 +122,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of perivascular epithelioid cell tumour."
+    },
+    {
+      "id": "perivascular_epithelioid_cell_tumour-perivascular-epithelioid-cell-tumour-pecoma-total-management-nccn-sts-2025-2026-esmo-euracan-who-5th-ed",
+      "title": "Perivascular Epithelioid Cell Tumour (PEComa) Total Management (NCCN STS 2025/2026 / ESMO-EURACAN / WHO 5th Ed)",
+      "page": "/kb/pathways/perivascular-epithelioid-cell-tumour-pecoma-total-management-nccn-sts-2025-2026-esmo-euracan-who-5th-ed.html"
     }
   ],
   "tables": [
@@ -470,6 +476,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "perivascular-epithelioid-cell-tumour-fig1",
+      "type": "image",
+      "title": "Perivascular epithelioid cell tumor pathology",
+      "src": "v1/kb/media/perivascular-epithelioid-cell-tumour-fig1.webp",
+      "alt": "Histological depiction of epithelioid cells arranged radially around a blood vessel, alongside signaling pathways showing TSC1/TSC2 loss and dual HMB-45 and SMA immunostaining.",
+      "caption": "Illustration showing perivascular epithelioid cell nesting, mTORC1 activation, and myomelanocytic marker expression. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

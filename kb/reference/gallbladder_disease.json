@@ -1,6 +1,7 @@
 {
   "id": "gallbladder_disease",
   "name": "Gallbladder & Biliary Tract Disease",
+  "hyTerms": ["sphincter of Oddi","cholecystokinin (CCK)-mediated gallbladder contraction","Cholesterol stones (>90% in Western countries)","calcium bilirubinate","black stones","brown stones","chronic hemolysis","beta-glucuronidase","ampulla of Vater","Biliary colic","interscapular area","acoustic shadowing","Biliary sludge","Murphy's sign","Charcot's triad","Reynolds' pentad","Courvoisier","'beaded' appearance","antimitochondrial antibodies (AMA)","pANCA positive in ~65%","Cholangiocarcinoma","polyps >=10 mm","Mirizzi's syndrome","porcelain gallbladder","UDCA dissolution therapy","Laparoscopic cholecystectomy","ERCP with endoscopic sphincterotomy","strawberry gallbladder"],
   "system": "Hepatobiliary",
   "class": "non_infective",
   "chapter": 357,
@@ -146,6 +147,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of gallbladder & biliary tract disease."
+    },
+    {
+      "id": "gallbladder_disease-acute-cholecystitis-cholangitis-total-management-tokyo-tg18",
+      "title": "Acute Cholecystitis & Cholangitis Total Management (Tokyo TG18)",
+      "page": "/kb/pathways/acute-cholecystitis-cholangitis-total-management-tokyo-tg18.html"
     }
   ],
   "tables": [
@@ -712,6 +718,15 @@
       "alt": "Diagram showing gallbladder with cholesterol and pigment stones, cystic duct obstruction, and common bile duct stone.",
       "caption": "Common gallstone locations and types in the biliary system. Illustration: StewardMD original.",
       "ar": 1.8349
+    },
+    {
+      "id": "gallbladder-disease-fig2",
+      "type": "image",
+      "title": "Gallstone Pathogenesis and Circulation",
+      "src": "v1/kb/media/gallbladder-disease-fig2.webp",
+      "alt": "Gallbladder cutaway with stones and micellar triangle plus enterohepatic bile circulation diagram.",
+      "caption": "Gallbladder stones pathogenesis diagram and enterohepatic bile circulation map. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

@@ -3,7 +3,7 @@
  "module": "mcc-cc-palliative",
  "subject": "mcc-chronic-care",
  "title": "Palliative symptom control: opioid toxicity, breathlessness, constipation, hypercalcaemia and MAID enquiries",
- "minutes": 5,
+ "minutes": 6,
  "steps": [
   {
    "tx": "Opioids are the mainstay of **cancer pain** control. Morphine is metabolised in the liver and its active metabolites, **morphine-3-glucuronide** and **morphine-6-glucuronide**, are cleared by the kidneys. When renal function falls, these metabolites accumulate. Accumulation causes sedation, confusion and myoclonus, which look like disease progression but are drug toxicity. Switching to a safer opioid such as hydromorphone, with a reduced starting dose, is the usual step.",
@@ -98,6 +98,17 @@
    }
   },
   {
+   "tx": "The abdominal X ray shows **faecal loading** throughout the colon with mottled stool visible from caecum to rectum. Crucially there is **no cut off** point and no dilated obstructed loop, so this is loading rather than obstruction. The teaching point is that a stool filled colon without obstruction calls for **scheduled laxatives** rather than surgery. Opioids slow the gut through enteric receptors, so **senna** with polyethylene glycol restores passage.",
+   "say": "This X ray shows faecal loading across the whole colon, with mottled stool filling the bowel from one side to the other. There is no cut off point and no sign of obstruction, which is why the label says laxatives not surgery. Remember that regular opioids slow the gut and make constipation almost universal, so prevention with scheduled senna plus polyethylene glycol matters. When loading like this appears without obstruction, treat with laxatives and avoid loperamide, which would worsen the blockage.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/mcc-cc-palliative-gen1.webp",
+    "alt": "Supine abdominal X ray shows diffuse faecal loading throughout the colon with no obstructing cut off point.",
+    "caption": "Faecal loading without obstruction managed with laxatives rather than surgery, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "**Hypercalcaemia of malignancy** presents with constipation, polyuria, nausea, confusion and dehydration. Corrected calcium must be measured and the creatinine checked, since volume depletion and reduced renal clearance worsen calcium retention. Immediate management is **intravenous isotonic saline** to restore volume and increase renal calcium excretion. Bisphosphonates or denosumab are added once volume status is corrected. Loop diuretics are given only after rehydration, to avoid worsening volume loss.",
    "say": "Hypercalcaemia of malignancy presents with constipation, polyuria, nausea, confusion and dehydration. Corrected calcium should be measured and creatinine checked, because volume depletion and reduced renal clearance worsen calcium retention. The immediate step is intravenous isotonic saline to restore volume and increase renal calcium excretion. Bisphosphonates or denosumab follow once volume status is corrected. Loop diuretics are given only after rehydration.",
    "vis": {
@@ -118,6 +129,51 @@
       "Given after rehydration"
      ]
     }
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Morphine metabolites accumulate when kidneys fail, causing sedation, confusion and myoclonus that look like disease progression. Switch to **hydromorphone** at a reduced dose and do not stop analgesia for ongoing pain. Low-dose oral opioid is first-line for breathlessness when no further disease therapy exists. Oxygen is reserved for hypoxaemic patients. **Hypercalcaemia of malignancy** needs intravenous isotonic saline first, then a bisphosphonate after rehydration.",
+   "say": "High-yield for the exam: Morphine metabolites accumulate when kidneys fail, causing sedation, confusion and myoclonus that look like disease progression. Switch to hydromorphone at a reduced dose and do not stop analgesia for ongoing pain. Low-dose oral opioid is first-line for breathlessness when no further disease therapy exists. Oxygen is reserved for hypoxaemic patients. Hypercalcaemia of malignancy needs intravenous isotonic saline first, then a bisphosphonate after rehydration.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Falling kidney function",
+      "Morphine metabolites accumulate"
+     ],
+     [
+      "Toxicity picture",
+      "Sedation, confusion and myoclonus"
+     ],
+     [
+      "Opioid switch",
+      "Hydromorphone at a reduced dose"
+     ],
+     [
+      "Persistent cancer pain",
+      "Do not stop the analgesia"
+     ],
+     [
+      "Breathlessness",
+      "Low-dose oral opioid first"
+     ],
+     [
+      "Oxygen",
+      "Only for hypoxaemic patients"
+     ],
+     [
+      "Constipation plan",
+      "Senna plus polyethylene glycol"
+     ],
+     [
+      "Hypercalcaemia",
+      "Isotonic saline, then bisphosphonate"
+     ]
+    ]
    }
   }
  ],

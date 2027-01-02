@@ -1,6 +1,7 @@
 {
   "id": "hyperviscosity_syndrome",
   "name": "hyperviscosity syndrome",
+  "hyTerms": ["pentameric IgM","IgA","IgG3","sluggish perfusion","venous distension","endothelial hypoxia","mucosal bleeding","visual disturbance","neurological symptoms","reduced consciousness","Waldenstrom macroglobulinaemia","Fundoscopy","sausage-string","box-car' retinal veins","flame haemorrhages","papilloedema","Serum viscosity","four centipoise","markedly raised ESR","rouleaux","widened anion","Plasmapheresis","Red-cell transfusion","haematocrit","chemoimmunotherapy","leucapheresis","hyperleucocytosis","seizures","coma","High-output cardiac failure","Serum protein electrophoresis","immunofixation","Serum free light chains","Bone marrow aspirate and trephine","Leukostasis","Polycythaemia vera","Cryoglobulinaemia","Thrombotic thrombocytopenic purpura"],
   "aliases": [
     "serum hyperviscosity syndrome",
     "Waldenstrom hyperviscosity"
@@ -23,7 +24,7 @@
       "Red-cell transfusion should be deferred until viscosity is lowered, as raising the haematocrit acutely worsens whole-blood viscosity and can precipitate deterioration.",
       "Definitive control requires treating the underlying clone (chemoimmunotherapy for Waldenstrom, anti-myeloma therapy for myeloma); leucapheresis is the analogous emergency treatment when hyperviscosity is due to hyperleucocytosis."
     ],
-    "pathophysiology": "An excess of large or aggregating plasma components—most often pentameric IgM, but also high concentrations of IgA or IgG3, or a very high cellular count—raises the intrinsic viscosity of blood. Increased viscosity impairs microcirculatory flow, causing sluggish perfusion, venous distension and endothelial hypoxia in the retina, central nervous system and mucosae. Expansion of plasma volume by the osmotically active paraprotein and interference with platelet function and coagulation factors compound bleeding tendency, while retinal and cerebral venous congestion account for the visual and neurological manifestations.",
+    "pathophysiology": "An excess of large or aggregating plasma components, most often pentameric IgM, but also high concentrations of IgA or IgG3, or a very high cellular count, raises the intrinsic viscosity of blood. Increased viscosity impairs microcirculatory flow, causing sluggish perfusion, venous distension and endothelial hypoxia in the retina, central nervous system and mucosae. Expansion of plasma volume by the osmotically active paraprotein and interference with platelet function and coagulation factors compound bleeding tendency, while retinal and cerebral venous congestion account for the visual and neurological manifestations.",
     "additionalDifferentials": [
       "Leukostasis from hyperleucocytosis",
       "Polycythaemia vera or secondary erythrocytosis",
@@ -110,6 +111,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of hyperviscosity syndrome."
+    },
+    {
+      "id": "hyperviscosity_syndrome-hyperviscosity-syndrome-hvs-total-management-iwwm-bsh-nccn",
+      "title": "Hyperviscosity Syndrome (HVS) Total Management (IWWM / BSH / NCCN)",
+      "page": "/kb/pathways/hyperviscosity-syndrome-hvs-total-management-iwwm-bsh-nccn.html"
     }
   ],
   "tables": [

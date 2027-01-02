@@ -3,12 +3,23 @@
  "module": "sgm-stroke-prevention",
  "subject": "ss-general-medicine",
  "title": "Secondary stroke prevention, TIA and stroke syndromes",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "Amaurosis fugax, a painless monocular vision loss, usually signals **symptomatic internal carotid artery disease** with embolism from the ipsilateral carotid. Limb weakness with dysarthria points to an anterior circulation event, whereas vertigo, diplopia or drop attacks suggest posterior circulation. Urgent **carotid imaging** with CT angiography or Doppler is needed to plan revascularisation decisions.",
    "say": "Amaurosis fugax, a painless monocular vision loss, usually signals symptomatic internal carotid artery disease with embolism from the ipsilateral carotid. Limb weakness with dysarthria points to an anterior circulation event, whereas vertigo, diplopia or drop attacks suggest posterior circulation. Urgent carotid imaging with CT angiography or Doppler is needed to guide revascularisation decisions.",
    "vis": null
+  },
+  {
+   "tx": "The neck scan follows the common carotid into its two branches, with a ragged **ulcerated plaque** narrowing the internal carotid. The labels flag it as an **artery to artery embolism** source that can shower the brain while also limiting downstream flow. That combination is classic **symptomatic internal carotid artery disease**, so urgent **carotid imaging** like this guides the revascularisation choice.",
+   "say": "Follow the neck artery upward as it splits. One fork stays smooth while the inner branch holds a rough broken plaque that narrows the channel. Bits can break off and fly to the brain, and the tight spot also chokes flow beyond it. This picture explains warning spells like brief blindness, and it is why doctors image the neck vessels urgently after such events.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/sgm-stroke-prevention-gen1.webp",
+    "alt": "Side neck scan showing split artery with rough narrowed inner branch and limited downstream flow.",
+    "caption": "Neck scan of split artery with rough plaque narrowing flow, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
   },
   {
    "tx": "For a non-cardioembolic TIA or minor stroke, start **aspirin** early, with a loading dose of 300 mg given within 24 hours, then continue antiplatelet therapy. The CHANCE and POINT trials showed that short-course **dual antiplatelet therapy** with aspirin and clopidogrel, started within 24 hours and given for 21 days in high-risk cases, reduces recurrent stroke. Long-term therapy then reverts to single agent treatment.",
@@ -86,6 +97,51 @@
     "alt": "Diagram showing a small penetrating artery with lipohyalinosis and microatheroma, leading to a lacunar infarct in the brain parenchyma.",
     "caption": "Pathology of small vessel disease causing lacunar infarcts",
     "ar": 1.8349
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Secondary stroke prevention reads amaurosis fugax as embolism from the ipsilateral carotid. After non cardioembolic TIA or minor stroke, give aspirin 300 mg within 24 hours. CHANCE and POINT used aspirin plus clopidogrel for 21 days in high risk patients, then a single agent. Atrial fibrillation needs a direct oral anticoagulant without extra antiplatelet. High intensity statin aims at LDL cholesterol below 70 mg/dL. Symptomatic carotid stenosis is mostly artery to artery embolism, so early endarterectomy or stenting is considered.",
+   "say": "High-yield for the exam: Secondary stroke prevention reads amaurosis fugax as embolism from the ipsilateral carotid. After non cardioembolic TIA or minor stroke, give aspirin 300 mg within 24 hours. CHANCE and POINT used aspirin plus clopidogrel for 21 days in high risk patients, then a single agent. Atrial fibrillation needs a direct oral anticoagulant without extra antiplatelet. High intensity statin aims at LDL cholesterol below 70 mg/dL. Symptomatic carotid stenosis is mostly artery to artery embolism, so early endarterectomy or stenting is considered.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Amaurosis fugax",
+      "Ipsilateral carotid artery embolism"
+     ],
+     [
+      "Posterior clues",
+      "Vertigo, diplopia, or drop attacks"
+     ],
+     [
+      "Aspirin load",
+      "300 mg within 24 hours"
+     ],
+     [
+      "Short dual therapy",
+      "Aspirin and clopidogrel for 21 days"
+     ],
+     [
+      "Atrial fibrillation",
+      "Anticoagulant, no added antiplatelet"
+     ],
+     [
+      "LDL goal",
+      "Below 70 mg/dL with intensive statin"
+     ],
+     [
+      "Bruit limits",
+      "Neither sensitive nor specific"
+     ],
+     [
+      "Lacunar size",
+      "Infarcts of 40 to 900 micrometres"
+     ]
+    ]
    }
   }
  ],

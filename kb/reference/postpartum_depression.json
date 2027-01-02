@@ -1,6 +1,33 @@
 {
   "id": "postpartum_depression",
   "name": "Postpartum depression",
+  "hyTerms": [
+    "abrupt drop in reproductive hormones",
+    "monoamine and stress-axis dysregulation",
+    "major depressive episode with onset",
+    "postpartum blues",
+    "postpartum psychosis",
+    "persistent low mood",
+    "loss of interest",
+    "guilt about parenting ability",
+    "intrusive thoughts",
+    "Suicidal ideation",
+    "thoughts of harming the infant",
+    "Edinburgh Postnatal Depression Scale",
+    "Thyroid function testing",
+    "postpartum thyroiditis",
+    "cognitive behavioural therapy",
+    "interpersonal therapy",
+    "selective serotonin reuptake inhibitor",
+    "compatible with breastfeeding",
+    "manic switch",
+    "electroconvulsive therapy",
+    "bipolar diathesis",
+    "Full blood count",
+    "to exclude anaemia",
+    "urgent psychiatric admission",
+    "perinatal mental health services"
+  ],
   "aliases": [
     "postnatal depression",
     "peripartum depression",
@@ -57,12 +84,13 @@
     ],
     "references": [
       "Kaplan & Sadock's Synopsis of Psychiatry",
-      "DSM-5-TR"
+      "DSM-5-TR",
+      "FDA approval of zuranolone (Zurzuvae), first oral treatment for postpartum depression, Aug 4 2023: 50 mg each evening for 14 days, no driving for 12 hours after a dose"
     ],
     "crossLinks": [],
     "management": [
       "Offer psychological therapy such as cognitive behavioural therapy or interpersonal therapy as first-line for mild to moderate illness",
-      "Prescribe antidepressant pharmacotherapy, typically a selective serotonin reuptake inhibitor, for moderate to severe illness or when psychotherapy is insufficient, choosing an agent compatible with breastfeeding",
+      "Prescribe antidepressant pharmacotherapy, typically a selective serotonin reuptake inhibitor, for moderate to severe illness or when psychotherapy is insufficient, choosing an agent compatible with breastfeeding; for severe illness a 14-day evening course of the oral neurosteroid zuranolone (FDA Aug 2023) acts within days, with no driving for 12 hours after each dose",
       "Screen for a personal or family history of bipolar disorder before starting an antidepressant to avoid precipitating a manic switch",
       "Undertake structured assessment of suicidal ideation and thoughts of harming the infant, acting urgently on significant risk",
       "Distinguish from transient postpartum blues and from the emergency of postpartum psychosis, which requires urgent psychiatric admission and may need antipsychotics or electroconvulsive therapy",
@@ -108,6 +136,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of postpartum depression."
+    },
+    {
+      "id": "postpartum_depression-postpartum-depression-total-management-acog-2023-apa-nice-ips",
+      "title": "Postpartum Depression Total Management (ACOG 2023 / APA / NICE / IPS)",
+      "page": "/kb/pathways/postpartum-depression-total-management-acog-2023-apa-nice-ips.html"
     }
   ],
   "tables": [
@@ -495,6 +528,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "postpartum-depression-fig1",
+      "type": "image",
+      "title": "Postpartum Depression Overview Care",
+      "src": "v1/kb/media/postpartum-depression-fig1.webp",
+      "alt": "Hormonal drop and brain HPA diagrams, mother with infant symptom list, and EPDS, therapy, and drug treatment panels",
+      "caption": "Postpartum hormonal mechanisms, symptoms, screening, and therapy. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

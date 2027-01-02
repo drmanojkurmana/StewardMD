@@ -1,6 +1,7 @@
 {
   "id": "diabetes_mellitus",
   "name": "Diabetes Mellitus",
+  "hyTerms": ["advanced glycosylation end products","ATP-sensitive K+ channel","DR3-DQ2","DR4-DQ8","CD8+ T cell-mediated beta cell destruction","small dense LDL","metabolic memory","VEGF-A","HbA1c >=6.5%","fasting plasma glucose","75-g OGTT","polyuria","polydipsia","weight loss","impaired fasting glucose","impaired glucose tolerance","Islet cell autoantibodies","Diabetic ketoacidosis","Kussmaul respirations","Hyperglycemic hyperosmolar state","hypoglycemia unawareness","loss of protective sensation","Distal symmetric polyneuropathy","clinically significant macular edema","Silent (painless) myocardial ischemia","C-peptide","urinary albumin-to-creatinine ratio","10-g monofilament","beta-hydroxybutyrate","HNF-1alpha","glucokinase","Gestational diabetes mellitus","latent autoimmune diabetes of adults","Cushing's syndrome","pheochromocytoma","SGLT2 inhibitors","GLP-1 receptor agonists","metformin","cotton-wool spots","microaneurysms"],
   "system": "Endocrine / Metabolic",
   "class": "non_infective",
   "chapter": 415,
@@ -75,7 +76,8 @@
     ],
     "severityClassification": "Glucose homeostasis is a spectrum: normal -> impaired (IFG/IGT/HbA1c 5.7-6.4%, i.e., prediabetes) -> diabetes mellitus. DKA severity by ADA: mild (pH 7.25-7.30, bicarbonate 15-18 meq/L, normal mental status), moderate (pH 7.0-7.25, bicarbonate 10-15 meq/L, mildly reduced mental status), severe (pH <7.0). Diabetic retinopathy: nonproliferative (microaneurysms, blot hemorrhages, cotton-wool spots) vs proliferative (neovascularization) +/- clinically significant macular edema. Albuminuria: moderately increased UACR 30-299 mg/g vs severely increased >300 mg/g creatinine. Neuropathy categories: distal symmetric polyneuropathy, autonomic neuropathy, mononeuropathy, and radiculopathy/polyradiculopathy.",
     "references": [
-      "Harrison 22e p.3195"
+      "Harrison 22e p.3195",
+      "FDA Novel Drug Approvals for 2026: insulin icodec and insulin efsitora alfa for glycaemic control in adults with type 2 diabetes, approved Mar and Sep 2026"
     ],
     "crossLinks": [
       "dka",
@@ -85,7 +87,7 @@
     ],
     "management": [
       "Type 1 diabetes: lifelong insulin replacement with basal-bolus regimens or an insulin pump, carbohydrate counting and structured glucose monitoring",
-      "Type 2 diabetes: lifestyle modification with diet, weight loss and physical activity, metformin first-line, adding SGLT2 inhibitors or GLP-1 receptor agonists especially where cardiovascular or renal disease coexists",
+      "Type 2 diabetes: lifestyle modification with diet, weight loss and physical activity, metformin first-line, adding SGLT2 inhibitors or GLP-1 receptor agonists especially where cardiovascular or renal disease coexists; once-weekly basal insulins (insulin icodec, FDA Mar 2026, and insulin efsitora alfa, FDA Sep 2026) are options for adults with type 2 diabetes who need basal insulin",
       "Individualised glycaemic targets guided by HbA1c and continuous or capillary glucose monitoring with time-in-range",
       "Structured patient education and self-management support with hypoglycaemia avoidance",
       "Cardiovascular risk reduction through blood-pressure control, statin therapy and smoking cessation",
@@ -125,6 +127,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of diabetes mellitus."
+    },
+    {
+      "id": "diabetes_mellitus-type-2-diabetes-mellitus-total-management",
+      "title": "Type 2 Diabetes Mellitus Total Management",
+      "page": "/kb/pathways/type-2-diabetes-mellitus-total-management.html"
     }
   ],
   "tables": [
@@ -174,11 +181,6 @@
       "kind": "entry"
     },
     {
-      "id": "c2",
-      "label": "Tables PDF, Table 344-2",
-      "kind": "user-supplied"
-    },
-    {
       "id": "c3",
       "label": "Merck Manual Professional, Diabetes Mellitus",
       "url": "https://www.merckmanuals.com/professional/endocrine-and-metabolic-disorders/diabetes-mellitus-and-disorders-of-carbohydrate-metabolism/diabetes-mellitus-dm",
@@ -189,16 +191,6 @@
       "label": "US Pharmacist, ADA Standards of Care 2025 treatment updates",
       "url": "https://www.uspharmacist.com/article/diabetestreatment-updates",
       "kind": "web"
-    },
-    {
-      "id": "c5",
-      "label": "Tables PDF, Table 241-3",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c6",
-      "label": "Tables PDF, Table 315-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -252,7 +244,7 @@
               "value": 6.5
             },
             {
-              "text": "Tables PDF prints >6.5%; Harrison uses >=6.5%. Misleading with haemoglobinopathies"
+              "text": "Harrison tables print >6.5%; Harrison uses >=6.5%. Misleading with haemoglobinopathies"
             }
           ],
           "cite": "c1"
@@ -360,7 +352,7 @@
           "cite": "c1"
         }
       ],
-      "footnote": "Harrison and the Tables PDF agree on glucose cut-offs; the Tables PDF prints the HbA1c threshold as >6.5% while Harrison states >=6.5%."
+      "footnote": "Harrison text and tables agree on glucose cut-offs; the Harrison tables print the HbA1c threshold as >6.5% while Harrison states >=6.5%."
     },
     {
       "id": "diabetes_mellitus-ddx",
@@ -604,7 +596,7 @@
           "cite": "c1"
         }
       ],
-      "footnote": "Drug choice is individualised by cardiorenal disease, weight, hypoglycaemia risk, cost and preference (ADA 2025). No doses are listed because the opened sources gave none."
+      "footnote": "Drug choice is individualised by cardiorenal disease, weight, hypoglycaemia risk, cost and preference (ADA 2025). No doses are listed because the opened references gave none."
     },
     {
       "id": "diabetes_mellitus-diagnostic-2",
@@ -679,7 +671,7 @@
           "cite": "c5"
         }
       ],
-      "footnote": "Footnotes a and b are not shown on the source page."
+      "footnote": "Footnotes a and b are not shown on the reference page."
     },
     {
       "id": "diabetes_mellitus-diagnostic-3",
@@ -1420,6 +1412,24 @@
       "alt": "Diagram comparing Type 1 and Type 2 Diabetes Mellitus pathophysiology, showing beta cell destruction for Type 1 and insulin resistance with impaired secretion for Type 2, both leading to hyperglycemia.",
       "caption": "Key mechanisms distinguishing Type 1 (autoimmune) and Type 2 (resistance, secretion) diabetes. Illustration: StewardMD original.",
       "ar": 1.8349
+    },
+    {
+      "id": "diabetes-mellitus-fig2",
+      "type": "image",
+      "title": "Diabetes Mellitus Insulin Pathophysiology",
+      "src": "v1/kb/media/diabetes-mellitus-fig2.webp",
+      "alt": "Illustration comparing type 1 diabetes featuring autoimmune islet destruction and absent insulin with type 2 diabetes featuring receptor post-signaling impairment and reduced GLUT4 membrane translocation.",
+      "caption": "Diagram comparing autoimmune beta cell destruction with peripheral insulin resistance. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "diabetes-mellitus-fig3",
+      "type": "image",
+      "title": "Diabetic Microvascular Complications Pathology",
+      "src": "v1/kb/media/diabetes-mellitus-fig3.webp",
+      "alt": "Medical illustration detailing chronic hyperglycemia mechanisms and microvascular pathology including diabetic retinopathy with neovascularization, diabetic nephropathy with Kimmelstiel-Wilson nodules, and peripheral neuropathy.",
+      "caption": "Diagram showing retinal, glomerular, and peripheral nerve changes resulting from chronic hyperglycemia. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

@@ -89,3 +89,26 @@ dedup, cap-at-6, and malformed-input handling) — no network/LLM/D1 involved in
 - **`diagnosisIcd` is additive everywhere it's wired**, never a silent rewrite of an existing
   free-text field — the same safety posture as Scheme Search's "never guess a rate" rule, applied
   to "never let a code search quietly change what the clinician already documented."
+
+## iPad (2026-11-04, iPad standards pass)
+- On `html.smd-tablet` at 1000 px and wider, tapping a result opens the code in a pane beside the list
+  (`openDetailSplit` in `icd.js`, root class `.icd-split`, layout in `ipad-clinical.css`). Below 1000 px and on phones
+  the detail still replaces the list (unchanged). Picker mode (`SMD_ICD.pick`) never opens a detail.
+
+## 2026-11 look (flag `smd_ref_ui2`, default ON, 2026-11-10)
+- Shared with [[Government Health Schemes]]: `ref-ui.js` (`window.SMD_REFUI`: flag, search field with clear button, composed
+  empty/error block with Try again, loading rows, copy) and `ref-ui.css` (every rule scoped to `.r2`, which
+  `openWith()` toggles on `#icdOverlay` on each open). Same system as the OPD queue's new screen: one emerald, green-tinted
+  greys, the iPhone's own face, surfaces 24 / controls 14 / tags 8, 44px targets, tokens only below the palette block.
+- **Kill switch:** `?refui=0` or `localStorage smd_ref_ui2=0` brings back the earlier screen untouched (its markup
+  branches and `icd.css` are still there). If `ref-ui.js` is missing from the bundle the module falls back by itself.
+- New here: example searches on the empty screen, switching Both / ICD-10 / ICD-11 in place (field keeps focus), a "Copy code and name" button on the detail (copies `CODE - Title`, the line OPD appends), picker rows carry a plus instead of a chevron. API, `pick()` contract and iPad split are unchanged; on iPad the result list is one column (the two-column grid would split the grouped surface).
+- Tests: `test/ref-ui.test.mjs` (flag, helpers), `test/run-ref-ui.mjs` + `test/ref-ui-harness.html` (headless
+  Chrome, every state of both screens, flag off, 320/390, light/dark; CI `.github/workflows/ref-ui.yml`).
+  Reference screenshots: `docs/ref-ui/screens/`. **Not yet seen on a phone.**
+
+## Offline fallback (2026-12-13)
+- `icd.js` (`api()`) enforces a 5 s timeout (`AbortController` + `setTimeout` race for CapacitorHttp; overridable via `window.SMD_ICD_TIMEOUT_MS`).
+- On network error, timeout (`d == null`), or `{ error: "unavailable" }`, `runQuery()` falls back to `localSearch(q, 40)` over the bundled `icd/icd10.min.json` (when `st.system !== "ICD-11"`) and `openDetail` / `openDetailSplit` fall back to `localCodeById(id)` for `icd10:` IDs.
+- Offline results and detail render an `"Offline ICD-10 index"` banner (with a Retry button) and `"Offline"` tags; when `st.system === "ICD-11"`, the UI refuses ICD-10 fallback and asks the clinician to switch to ICD-10 or Both, or retry.
+- Tested in `test/icd-offline-index.test.mjs` and `test/run-ref-ui.mjs` (`window.__apiDown` + timeout cases).

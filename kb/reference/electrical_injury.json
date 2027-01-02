@@ -1,6 +1,7 @@
 {
   "id": "electrical_injury",
   "name": "Electrical injury",
+  "hyTerms": ["electroporation","ventricular fibrillation","asystole","rhabdomyolysis","myoglobinuria","acute kidney injury","myoglobinuric acute kidney injury","Compartment syndrome","tetanic muscle contraction","posterior shoulder dislocation","keraunoparalysis","feathering skin pattern","Alternating current","cardiac monitoring","creatine kinase","urine myoglobin","hyperkalaemia","12-lead ECG","intravenous fluid resuscitation","fasciotomy","tetanus prophylaxis","Lightning injury","High-voltage","spinal injury"],
   "aliases": [
     "electric shock injury",
     "electrocution",
@@ -108,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of electrical injury."
+    },
+    {
+      "id": "electrical_injury-electrical-lightning-injury-total-management-atls-10th-ed-aba-burn-guidelines-aha",
+      "title": "Electrical & Lightning Injury Total Management (ATLS 10th Ed / ABA Burn Guidelines / AHA)",
+      "page": "/kb/pathways/electrical-lightning-injury-total-management-atls-10th-ed-aba-burn-guidelines-aha.html"
     }
   ],
   "tables": [
@@ -477,6 +483,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "electrical-injury-fig1",
+      "type": "image",
+      "title": "Pathophysiology of Electrical Injury",
+      "src": "v1/kb/media/electrical-injury-fig1.webp",
+      "alt": "Medical illustration of high-voltage electrical injury showing a palmar entry burn wound, deep forearm muscle necrosis, current transit through the heart, and renal myoglobinuria.",
+      "caption": "Diagram of palmar entry burn, forearm muscle necrosis, cardiac conduction, and myoglobinuria. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

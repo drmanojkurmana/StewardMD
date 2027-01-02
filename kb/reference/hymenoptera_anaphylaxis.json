@@ -1,6 +1,7 @@
 {
   "id": "hymenoptera_anaphylaxis",
   "name": "Hymenoptera (bee/wasp) sting anaphylaxis",
+  "hyTerms": ["Hymenoptera venoms","phospholipase","hyaluronidase","cross-link IgE","mast cells","basophils","degranulation","histamine","vasodilatation","increased vascular permeability","bronchoconstriction","mucosal oedema","airway obstruction","distributive shock","direct toxic syndrome","haemolysis","rhabdomyolysis","IgE-mediated anaphylaxis","urticaria","angioedema","bronchospasm","laryngeal oedema","hypotension","Intramuscular adrenaline","antihistamines","corticosteroids","bee stinger","Massive envenomation","Biphasic reactions","adrenaline auto-injector","venom immunotherapy","stridor","hypoxia","Serial serum tryptase","mast cell activation","Specific IgE testing","skin testing","creatine kinase"],
   "aliases": [
     "bee sting anaphylaxis",
     "wasp sting anaphylaxis",
@@ -57,7 +58,8 @@
     ],
     "references": [
       "Goldfrank's Toxicologic Emergencies",
-      "International anaphylaxis and insect venom allergy guidelines"
+      "International anaphylaxis and insect venom allergy guidelines",
+      "US FDA. FDA approves first nasal spray for treatment of anaphylaxis (epinephrine nasal spray). Press announcement, 9 August 2024"
     ],
     "crossLinks": [],
     "management": [
@@ -65,7 +67,7 @@
       "Supportive resuscitation with high-flow oxygen, airway support, supine positioning, and intravenous fluids for distributive shock, with antihistamines and corticosteroids as adjuncts",
       "Rapid removal of any retained stinger to halt ongoing venom delivery",
       "A period of observation after apparent recovery to detect biphasic reactions",
-      "Discharge with adrenaline auto-injectors, training in their use, a personalised emergency action plan, and sting-avoidance advice",
+      "Discharge with adrenaline auto-injectors or, where available, needle-free intranasal adrenaline spray (FDA August 2024 for those weighing 30 kg or more), training in their use, a personalised emergency action plan, and sting-avoidance advice",
       "Referral to allergy services for specific IgE and skin testing and venom immunotherapy, which markedly reduces the risk of future systemic reactions",
       "Supportive management of massive envenomation with monitoring and treatment of haemolysis, rhabdomyolysis, and renal or hepatic injury"
     ]
@@ -108,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of hymenoptera (bee/wasp) sting anaphylaxis."
+    },
+    {
+      "id": "hymenoptera_anaphylaxis-hymenoptera-bee-wasp-hornet-sting-anaphylaxis-total-management-wao-eaaci-aaaai-2023",
+      "title": "Hymenoptera (Bee/Wasp/Hornet) Sting Anaphylaxis Total Management (WAO / EAACI / AAAAI 2023)",
+      "page": "/kb/pathways/hymenoptera-bee-wasp-hornet-sting-anaphylaxis-total-management-wao-eaaci-aaaai-2023.html"
     }
   ],
   "tables": [

@@ -1,6 +1,7 @@
 {
   "id": "post_operative_nausea_vomiting",
   "name": "Postoperative nausea and vomiting",
+  "hyTerms": ["chemoreceptor trigger zone","vestibular system","vagal afferents","serotonin","dopamine","histamine","acetylcholine","substance P","female sex","non-smoking status","motion sickness","volatile agents","nitrous oxide","perioperative opioids","opioid-sparing analgesia","regional techniques","total intravenous anaesthesia","serotonin antagonists","dopamine antagonists","antihistamines","dexamethasone","neurokinin-receptor antagonist","anticholinergic patch","intravenous fluids","electrolyte disturbance","aspiration risk","Bowel obstruction","Raised intracranial pressure","hyponatraemia","hypoglycaemia"],
   "aliases": [
     "PONV",
     "post-anaesthetic nausea and vomiting",
@@ -105,6 +106,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of postoperative nausea and vomiting."
+    },
+    {
+      "id": "post_operative_nausea_vomiting-postoperative-nausea-and-vomiting-ponv-total-management-samba-4th-consensus-2020-asa",
+      "title": "Postoperative Nausea and Vomiting (PONV) Total Management (SAMBA 4th Consensus 2020 / ASA)",
+      "page": "/kb/pathways/postoperative-nausea-and-vomiting-ponv-total-management-samba-4th-consensus-2020-asa.html"
     }
   ],
   "tables": [
@@ -483,6 +489,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "post-operative-nausea-vomiting-fig1",
+      "type": "image",
+      "title": "Postoperative Nausea Pathways",
+      "src": "v1/kb/media/post-operative-nausea-vomiting-fig1.webp",
+      "alt": "Schematic showing gastrointestinal enterochromaffin cell signaling via the vagus nerve to area postrema and brainstem vomiting centre.",
+      "caption": "Diagram illustrating enterochromaffin vagal afferents projecting to area postrema and vomiting centre. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

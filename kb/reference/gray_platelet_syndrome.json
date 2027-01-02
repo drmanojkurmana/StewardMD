@@ -1,6 +1,7 @@
 {
   "id": "gray_platelet_syndrome",
   "name": "Gray platelet syndrome",
+  "hyTerms": ["NBEAL2","alpha-granules","von Willebrand factor","fibrinogen","platelet factor 4","platelet-derived growth factor","transforming growth factor beta","autosomal recessive","Romanowsky staining","macrothrombocytopenia","dense granules","electron microscopy","myelofibrosis","splenomegaly","NBEAL2 sequencing","Serum vitamin B12","tranexamic acid","desmopressin","avoidance of antiplatelet drugs","Immune thrombocytopenia","MYH9-related disorder","Quebec platelet disorder","Paris-Trousseau/Jacobsen syndrome"],
   "aliases": [
     "grey platelet syndrome",
     "GPS",
@@ -108,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of gray platelet syndrome."
+    },
+    {
+      "id": "gray_platelet_syndrome-gray-platelet-syndrome-total-management-isth-bsh-ash",
+      "title": "Gray Platelet Syndrome Total Management (ISTH / BSH / ASH)",
+      "page": "/kb/pathways/gray-platelet-syndrome-total-management-isth-bsh-ash.html"
     }
   ],
   "tables": [
@@ -155,11 +161,6 @@
       "id": "c1",
       "label": "Williams Hematology / Nathan and Oski's Hematology of Infancy and Childhood",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 58-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [

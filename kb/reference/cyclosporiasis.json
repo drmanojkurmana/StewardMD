@@ -1,6 +1,7 @@
 {
   "id": "cyclosporiasis",
   "name": "Cyclosporiasis (Cyclospora cayetanensis)",
+  "hyTerms": ["Cyclospora cayetanensis","coccidian parasite","small intestine","villous atrophy","crypt hyperplasia","secretory diarrhoea","sporulated oocysts","imported berries","prolonged traveller's diarrhoea","watery diarrhoea","weight loss","modified acid-fast","autofluoresce blue-green","Cotrimoxazole","ciprofloxacin","PCR","multiplex gastrointestinal panels","Cryptosporidiosis","Cystoisosporiasis","Giardiasis","Microsporidiosis","sulphonamide intolerance","HIV testing"],
   "aliases": [
     "Cyclospora infection",
     "Cyclospora cayetanensis",
@@ -105,6 +106,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of cyclosporiasis (cyclospora cayetanensis)."
+    },
+    {
+      "id": "cyclosporiasis-cyclosporiasis-cyclospora-cayetanensis-total-management-cdc-idsa-nih",
+      "title": "Cyclosporiasis (Cyclospora cayetanensis) Total Management (CDC / IDSA / NIH)",
+      "page": "/kb/pathways/cyclosporiasis-cyclospora-cayetanensis-total-management-cdc-idsa-nih.html"
     }
   ],
   "tables": [
@@ -152,11 +158,6 @@
       "id": "c1",
       "label": "Mandell/Manson's Tropical Diseases",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 215-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -422,7 +423,7 @@
           "cite": "c2"
         }
       ],
-      "footnote": "Source footnote (a) on stool O+P (ova and parasites) is not shown. A blank source cell is shown here as Not listed."
+      "footnote": "Reference footnote (a) on stool O+P (ova and parasites) is not shown. A blank reference cell is shown here as Not listed."
     }
   ],
   "flowcharts": [
@@ -555,6 +556,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "cyclosporiasis-fig1",
+      "type": "image",
+      "title": "Cyclospora oocyst",
+      "src": "v1/kb/media/cyclosporiasis-fig1.webp",
+      "alt": "Microscopic image showing a pink-stained Cyclospora cayetanensis oocyst (indicated by a red arrow) among other unstained spheres, characteristic of modified acid-fast staining.",
+      "caption": "Cyclospora cayetanensis oocyst stained with modified acid-fast method. Image: Unknown, CC0/PD, Wikimedia Commons.",
+      "ar": 1
     }
   ]
 }

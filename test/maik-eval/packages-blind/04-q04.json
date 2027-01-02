@@ -1,0 +1,563 @@
+{
+ "package": {
+  "schema": "steward-rag-1",
+  "hospitalId": "GIMSR",
+  "patientCase": {},
+  "reasoning": {
+   "gate": null,
+   "dominantSystem": null,
+   "differential": []
+  },
+  "grounding": [
+   {
+    "diseaseId": "MENINGITIS",
+    "name": "Acute Bacterial Meningitis",
+    "class": "infective",
+    "knowledge": [
+     {
+      "section": "harrison.pearl",
+      "text": "The classic triad of fever, headache and nuchal rigidity is useful but each component occurs in over 80% of adult cases while the full triad is frequently incomplete, so its absence does not exclude bacterial meningitis (p.1119).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Chapter 143 (Acute Meningitis), printed p.1118-1125; CSF comparison table 124-4, p.1005; coma/altered-mentation discussion p.[Ch.301]; SIADH causes table [Ch.49]"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "A reduced level of consciousness, ranging from lethargy to coma, is present in more than three-quarters of patients; nausea, vomiting and photophobia are also common (p.1119).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Chapter 143 (Acute Meningitis), printed p.1118-1125; CSF comparison table 124-4, p.1005; coma/altered-mentation discussion p.[Ch.301]; SIADH causes table [Ch.49]"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Nuchal rigidity is the characteristic sign of meningeal irritation (neck resists passive flexion), but Kernig's and Brudzinski's signs have uncertain sensitivity/specificity and may be absent in the very young, the elderly, the immunocompromised or those with depressed mental status (p.1119-1120).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Chapter 143 (Acute Meningitis), printed p.1118-1125; CSF comparison table 124-4, p.1005; coma/altered-mentation discussion p.[Ch.301]; SIADH causes table [Ch.49]"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Coexisting cervical spine disease in older patients can produce false-positive neck stiffness (p.1120).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Chapter 143 (Acute Meningitis), printed p.1118-1125; CSF comparison table 124-4, p.1005; coma/altered-mentation discussion p.[Ch.301]; SIADH causes table [Ch.49]"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Whenever bacterial meningitis is suspected, draw blood cultures immediately and start empirical antibiotics plus adjunctive dexamethasone without delay; if neuroimaging is needed before LP, give antibiotics after blood cultures rather than waiting (p.1120).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Chapter 143 (Acute Meningitis), printed p.1118-1125; CSF comparison table 124-4, p.1005; coma/altered-mentation discussion p.[Ch.301]; SIADH causes table [Ch.49]"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Antibiotics given a few hours before LP do not meaningfully change CSF WBC count or glucose and are unlikely to prevent Gram-stain visualization or PCR detection of bacterial nucleic acid, so a delayed LP after starting therapy still has diagnostic value (p.1120).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Chapter 143 (Acute Meningitis), printed p.1118-1125; CSF comparison table 124-4, p.1005; coma/altered-mentation discussion p.[Ch.301]; SIADH causes table [Ch.49]"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Dexamethasone should ideally be given about 20 minutes before, or at the latest with, the first antibiotic dose, because steroids blunt macrophage/microglial TNF-alpha production only if given before those cells are activated by endotoxin; benefit is unlikely if started more than 6 hours after antibiotics (p.1120, p.1123).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Chapter 143 (Acute Meningitis), printed p.1118-1125; CSF comparison table 124-4, p.1005; coma/altered-mentation discussion p.[Ch.301]; SIADH causes table [Ch.49]"
+      }
+     },
+     {
+      "section": "harrison.pearl",
+      "text": "Petechial or purpuric skin lesions are an important clue to meningococcal infection and, if present, should be biopsied (Gram stain of the lesion may reveal the organism) (p.1119, p.1121).",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Chapter 143 (Acute Meningitis), printed p.1118-1125; CSF comparison table 124-4, p.1005; coma/altered-mentation discussion p.[Ch.301]; SIADH causes table [Ch.49]"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "CSF opening pressure measurement: raised (>180 mmH2O) in over 90% of cases, >400 mmH2O in about 20% (p.1120)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Chapter 143 (Acute Meningitis), printed p.1118-1125; CSF comparison table 124-4, p.1005; coma/altered-mentation discussion p.[Ch.301]; SIADH causes table [Ch.49]"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "CSF cell count and differential: PMN pleocytosis, >100 cells/uL in ~90% (p.1120)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Chapter 143 (Acute Meningitis), printed p.1118-1125; CSF comparison table 124-4, p.1005; coma/altered-mentation discussion p.[Ch.301]; SIADH causes table [Ch.49]"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "CSF glucose and CSF/serum glucose ratio: low glucose (<40 mg/dL) and ratio <0.4 are highly suggestive (ratio also low in fungal/TB/carcinomatous meningitis) (p.1120)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Chapter 143 (Acute Meningitis), printed p.1118-1125; CSF comparison table 124-4, p.1005; coma/altered-mentation discussion p.[Ch.301]; SIADH causes table [Ch.49]"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "CSF protein: elevated (>45 mg/dL) in ~90% (p.1120)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Chapter 143 (Acute Meningitis), printed p.1118-1125; CSF comparison table 124-4, p.1005; coma/altered-mentation discussion p.[Ch.301]; SIADH causes table [Ch.49]"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "CSF Gram stain (organisms in >60%) and CSF culture (positive in >70-80%; required for susceptibility testing) (p.1120-1121)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Chapter 143 (Acute Meningitis), printed p.1118-1125; CSF comparison table 124-4, p.1005; coma/altered-mentation discussion p.[Ch.301]; SIADH causes table [Ch.49]"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "CSF multiplex PCR (e.g., FilmArray ME panel) for rapid detection of S. pneumoniae, N. meningitidis, E. coli, L. monocytogenes, H. influenzae, group B strep; does not include S. aureus, coagulase-negative staphylococci or many gram-negatives and cannot replace culture (p.1120-1121)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Chapter 143 (Acute Meningitis), printed p.1118-1125; CSF comparison table 124-4, p.1005; coma/altered-mentation discussion p.[Ch.301]; SIADH causes table [Ch.49]"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "MRI (preferred over CT) for cerebral edema/ischemia; gadolinium meningeal enhancement is non-specific and not diagnostic of meningitis (p.1121)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Chapter 143 (Acute Meningitis), printed p.1118-1125; CSF comparison table 124-4, p.1005; coma/altered-mentation discussion p.[Ch.301]; SIADH causes table [Ch.49]"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Skin lesion biopsy with Gram stain when petechiae/purpura are present (p.1121)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Chapter 143 (Acute Meningitis), printed p.1118-1125; CSF comparison table 124-4, p.1005; coma/altered-mentation discussion p.[Ch.301]; SIADH causes table [Ch.49]"
+      }
+     },
+     {
+      "section": "harrison.investigation",
+      "text": "Serum procalcitonin and CSF protein as adjuncts to distinguish bacterial from aseptic meningitis (children) (p.1124)",
+      "source": {
+       "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+       "page": "Harrison 22e Chapter 143 (Acute Meningitis), printed p.1118-1125; CSF comparison table 124-4, p.1005; coma/altered-mentation discussion p.[Ch.301]; SIADH causes table [Ch.49]"
+      }
+     },
+     {
+      "section": "management.treatment",
+      "text": "Treatment (empiric) for Acute Bacterial Meningitis: ceftriaxone: 2 g IV every 12 hours for 10-14 days (organism-dependent) — Reliable CSF penetration and coverage of S. pneumoniae and N. meningitidis, the two dominant pathogens in community-acquired bacterial meningitis.; vancomycin: 15-20 mg/kg IV every 8-12 hours (trough-guided) for 10-14 days — Added empirically to cover the possibility of ceftriaxone-resistant S. pneumoniae, given the high stakes of inadequate coverage in this disease.; dexamethasone: 10 mg IV every 6 hours, given with or just before first antibiotic dose for 4 days — Adjunctive dexamethasone reduces mortality and neurological sequelae specifically in pneumococcal meningitis when given with or before the first antibiotic dose.",
+      "source": {
+       "ref": "StewardMD Drug Index / protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management.treatment",
+      "text": "Treatment (alternative) for Acute Bacterial Meningitis: ampicillin: 2 g IV every 4 hours for ≥21 days if Listeria confirmed",
+      "source": {
+       "ref": "StewardMD Drug Index / protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management.treatment",
+      "text": "Treatment (alternative) for Acute Bacterial Meningitis: meropenem: 2 g IV every 8 hours for 10-14 days",
+      "source": {
+       "ref": "StewardMD Drug Index / protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management.stewardship",
+      "text": "Stewardship principles for Acute Bacterial Meningitis: Do not delay empiric antibiotics for lumbar puncture or imaging: give antibiotics immediately on clinical suspicion, then proceed to LP if safe and feasible. Add ampicillin specifically for Listeria risk groups (age >50, pregnant, immunocompromised): this is frequently missed and has serious consequences if omitted. De-escalate promptly once CSF culture and Gram stain identify the specific organism and susceptibility.",
+      "source": {
+       "ref": "StewardMD management protocol",
+       "page": null
+      }
+     },
+     {
+      "section": "management.stewardship",
+      "text": "De-escalation for Acute Bacterial Meningitis: Once CSF culture confirms the organism, narrow to the single most targeted agent: e.g., confirmed penicillin-susceptible S. pneumoniae allows discontinuation of vancomycin; confirmed N. meningitidis allows narrowing to penicillin G or ceftriaxone alone.",
+      "source": {
+       "ref": "StewardMD management protocol",
+       "page": null
+      }
+     }
+    ],
+    "provenance": [
+     "Harrison's Principles of Internal Medicine, 22e (2025)",
+     "StewardMD Drug Index / protocol",
+     "StewardMD management protocol"
+    ],
+    "drugRefs": [],
+    "aliases": "meningitis meningococcal kernig nuchal photophobia"
+   }
+  ],
+  "retrieved": [
+   {
+    "chunkId": "MENINGITIS#management.stewardship#1",
+    "diseaseId": "MENINGITIS",
+    "section": "management.stewardship",
+    "text": "Stewardship principles for Acute Bacterial Meningitis: Do not delay empiric antibiotics for lumbar puncture or imaging: give antibiotics immediately on clinical suspicion, then proceed to LP if safe and feasible. Add ampicillin specifically for Listeria risk groups (age >50, pregnant, immunocompromised): this is frequently missed and has serious consequences if omitted. De-escalate promptly once CSF culture and Gram stain identify the specific organism and susceptibility.",
+    "source": {
+     "ref": "StewardMD management protocol",
+     "page": null
+    },
+    "score": 99.738
+   },
+   {
+    "chunkId": "MENINGITIS#management.treatment#1",
+    "diseaseId": "MENINGITIS",
+    "section": "management.treatment",
+    "text": "Treatment (empiric) for Acute Bacterial Meningitis: ceftriaxone: 2 g IV every 12 hours for 10-14 days (organism-dependent) — Reliable CSF penetration and coverage of S. pneumoniae and N. meningitidis, the two dominant pathogens in community-acquired bacterial meningitis.; vancomycin: 15-20 mg/kg IV every 8-12 hours (trough-guided) for 10-14 days — Added empirically to cover the possibility of ceftriaxone-resistant S. pneumoniae, given the high stakes of inadequate coverage in this disease.; dexamethasone: 10 mg IV every 6 hours, given with or just before first antibiotic dose for 4 days — Adjunctive dexamethasone reduces mortality and neurological sequelae specifically in pneumococcal meningitis when given with or before the first antibiotic dose.",
+    "source": {
+     "ref": "StewardMD Drug Index / protocol",
+     "page": null
+    },
+    "score": 89.864
+   },
+   {
+    "chunkId": "MENINGITIS#management.stewardship#2",
+    "diseaseId": "MENINGITIS",
+    "section": "management.stewardship",
+    "text": "De-escalation for Acute Bacterial Meningitis: Once CSF culture confirms the organism, narrow to the single most targeted agent: e.g., confirmed penicillin-susceptible S. pneumoniae allows discontinuation of vancomycin; confirmed N. meningitidis allows narrowing to penicillin G or ceftriaxone alone.",
+    "source": {
+     "ref": "StewardMD management protocol",
+     "page": null
+    },
+    "score": 61.173
+   },
+   {
+    "chunkId": "MENINGITIS#management.treatment#2",
+    "diseaseId": "MENINGITIS",
+    "section": "management.treatment",
+    "text": "Treatment (alternative) for Acute Bacterial Meningitis: ampicillin: 2 g IV every 4 hours for ≥21 days if Listeria confirmed",
+    "source": {
+     "ref": "StewardMD Drug Index / protocol",
+     "page": null
+    },
+    "score": 61.173
+   },
+   {
+    "chunkId": "MENINGITIS#management.treatment#3",
+    "diseaseId": "MENINGITIS",
+    "section": "management.treatment",
+    "text": "Treatment (alternative) for Acute Bacterial Meningitis: meropenem: 2 g IV every 8 hours for 10-14 days",
+    "source": {
+     "ref": "StewardMD Drug Index / protocol",
+     "page": null
+    },
+    "score": 61.173
+   },
+   {
+    "chunkId": "MENINGITIS#harrison.pitfall#2",
+    "diseaseId": "MENINGITIS",
+    "section": "harrison.pitfall",
+    "text": "Delaying antibiotics and dexamethasone to obtain neuroimaging or LP first; treatment should not wait when bacterial meningitis is suspected (p.1120).",
+    "source": {
+     "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+     "page": "Harrison 22e Chapter 143 (Acute Meningitis), printed p.1118-1125; CSF comparison table 124-4, p.1005; coma/altered-mentation discussion p.[Ch.301]; SIADH causes table [Ch.49]"
+    },
+    "score": 37.023
+   },
+   {
+    "chunkId": "MENINGITIS#harrison.pearl#5",
+    "diseaseId": "MENINGITIS",
+    "section": "harrison.pearl",
+    "text": "Whenever bacterial meningitis is suspected, draw blood cultures immediately and start empirical antibiotics plus adjunctive dexamethasone without delay; if neuroimaging is needed before LP, give antibiotics after blood cultures rather than waiting (p.1120).",
+    "source": {
+     "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+     "page": "Harrison 22e Chapter 143 (Acute Meningitis), printed p.1118-1125; CSF comparison table 124-4, p.1005; coma/altered-mentation discussion p.[Ch.301]; SIADH causes table [Ch.49]"
+    },
+    "score": 32.135
+   },
+   {
+    "chunkId": "MENINGITIS#harrison.investigation#9",
+    "diseaseId": "MENINGITIS",
+    "section": "harrison.investigation",
+    "text": "Serum procalcitonin and CSF protein as adjuncts to distinguish bacterial from aseptic meningitis (children) (p.1124)",
+    "source": {
+     "ref": "Harrison's Principles of Internal Medicine, 22e (2025)",
+     "page": "Harrison 22e Chapter 143 (Acute Meningitis), printed p.1118-1125; CSF comparison table 124-4, p.1005; coma/altered-mentation discussion p.[Ch.301]; SIADH causes table [Ch.49]"
+    },
+    "score": 30.168
+   }
+  ],
+  "treatment": {
+   "diseaseId": "MENINGITIS",
+   "precedence": [
+    "icmr",
+    "guideline",
+    "harrison"
+   ],
+   "default": {
+    "tier": "guideline",
+    "line": "empiric",
+    "source": null,
+    "regimenLabel": null,
+    "steps": null,
+    "drugRefs": [
+     "ceftriaxone",
+     "vancomycin",
+     "dexamethasone"
+    ],
+    "dosing": [
+     {
+      "drug": "ceftriaxone",
+      "label": "Ceftriaxone",
+      "dose": "2 g",
+      "route": "IV",
+      "freq": "every 12 hours",
+      "duration": "10-14 days (organism-dependent)",
+      "coverage": null,
+      "why": "Reliable CSF penetration and coverage of S. pneumoniae and N. meningitidis, the two dominant pathogens in community-acquired bacterial meningitis."
+     },
+     {
+      "drug": "vancomycin",
+      "label": "Vancomycin",
+      "dose": "15-20 mg/kg",
+      "route": "IV",
+      "freq": "every 8-12 hours (trough-guided)",
+      "duration": "10-14 days",
+      "coverage": null,
+      "why": "Added empirically to cover the possibility of ceftriaxone-resistant S. pneumoniae, given the high stakes of inadequate coverage in this disease."
+     },
+     {
+      "drug": "dexamethasone",
+      "label": "Dexamethasone (adjunctive)",
+      "dose": "10 mg",
+      "route": "IV",
+      "freq": "every 6 hours, given with or just before first antibiotic dose",
+      "duration": "4 days",
+      "coverage": null,
+      "why": "Adjunctive dexamethasone reduces mortality and neurological sequelae specifically in pneumococcal meningitis when given with or before the first antibiotic dose."
+     }
+    ]
+   },
+   "alternatives": [
+    {
+     "tier": "guideline",
+     "line": "alternative",
+     "drugRefs": [
+      "ampicillin"
+     ],
+     "dosing": [
+      {
+       "drug": "ampicillin",
+       "label": "Ampicillin (added if Listeria risk: age >50, pregnant, immunocompromised)",
+       "dose": "2 g",
+       "route": "IV",
+       "freq": "every 4 hours",
+       "duration": "≥21 days if Listeria confirmed",
+       "coverage": "Covers Listeria monocytogenes, which is intrinsically resistant to cephalosporins and would otherwise be missed by the standard regimen.",
+       "why": null
+      }
+     ]
+    },
+    {
+     "tier": "guideline",
+     "line": "alternative",
+     "drugRefs": [
+      "meropenem"
+     ],
+     "dosing": [
+      {
+       "drug": "meropenem",
+       "label": "Meropenem (severe penicillin allergy or healthcare-associated)",
+       "dose": "2 g",
+       "route": "IV",
+       "freq": "every 8 hours",
+       "duration": "10-14 days",
+       "coverage": "Alternative broad-spectrum option with good CSF penetration in specific allergy or healthcare-associated scenarios.",
+       "why": null
+      }
+     ]
+    }
+   ],
+   "overlay": {
+    "hospitalId": "GIMSR",
+    "recommendation": {
+     "preferred": [
+      "Ceftriaxone + Vancomycin"
+     ],
+     "alternatives": [
+      "Cefotaxime + Vancomycin",
+      "Add Ampicillin if >50y / impaired cell-mediated immunity (Listeria cover)",
+      "Meropenem + Vancomycin"
+     ],
+     "duration": "Per pathogen (typically 10–14 days)",
+     "comments": "Do not delay empiric therapy ± dexamethasone for imaging/LP. Healthcare-associated: cloxacillin (MSSA) / vancomycin (MRSA) / meropenem (ESBL).",
+     "table": "Table 2.17",
+     "page": 45
+    }
+   },
+   "overlayApplied": true,
+   "conflicts": [
+    {
+     "type": "hospital_overlay",
+     "note": "Hospital overlay present — clinician-selected, does not replace national/guideline default by default."
+    }
+   ]
+  },
+  "refs": {
+   "drug": [
+    "ceftriaxone",
+    "vancomycin",
+    "dexamethasone",
+    "ampicillin",
+    "meropenem"
+   ],
+   "calculators": [],
+   "icuProtocols": [],
+   "stewardship": [
+    {
+     "coverageMatrix": {
+      "organisms": [
+       "S. pneumoniae",
+       "N. meningitidis",
+       "Listeria",
+       "H. influenzae"
+      ],
+      "drugs": [
+       "Ceftriaxone",
+       "Vancomycin",
+       "Ampicillin (if added)"
+      ],
+      "grid": [
+       [
+        "✔",
+        "✔ (backup)",
+        "✘"
+       ],
+       [
+        "✔",
+        "✘",
+        "✘"
+       ],
+       [
+        "✘",
+        "✘",
+        "✔"
+       ],
+       [
+        "✔",
+        "✘",
+        "✘"
+       ]
+      ],
+      "completeness": "Ceftriaxone + vancomycin covers the leading pathogens across most age groups; ampicillin must be added specifically for Listeria risk groups.",
+      "gaps": [
+       "Listeria is not covered unless ampicillin is added: this is a common and dangerous omission in patients over 50 or immunocompromised."
+      ]
+     },
+     "deescalation": "Once CSF culture confirms the organism, narrow to the single most targeted agent: e.g., confirmed penicillin-susceptible S. pneumoniae allows discontinuation of vancomycin; confirmed N. meningitidis allows narrowing to penicillin G or ceftriaxone alone.",
+     "regimens": [
+      {
+       "label": "First-line",
+       "drugs": [
+        {
+         "drug": "Ceftriaxone",
+         "dose": "2 g",
+         "route": "IV",
+         "frequency": "every 12 hours",
+         "duration": "10-14 days (organism-dependent)",
+         "why": "Reliable CSF penetration and coverage of S. pneumoniae and N. meningitidis, the two dominant pathogens in community-acquired bacterial meningitis."
+        },
+        {
+         "drug": "Vancomycin",
+         "dose": "15-20 mg/kg",
+         "route": "IV",
+         "frequency": "every 8-12 hours (trough-guided)",
+         "duration": "10-14 days",
+         "why": "Added empirically to cover the possibility of ceftriaxone-resistant S. pneumoniae, given the high stakes of inadequate coverage in this disease."
+        },
+        {
+         "drug": "Dexamethasone (adjunctive)",
+         "dose": "10 mg",
+         "route": "IV",
+         "frequency": "every 6 hours, given with or just before first antibiotic dose",
+         "duration": "4 days",
+         "why": "Adjunctive dexamethasone reduces mortality and neurological sequelae specifically in pneumococcal meningitis when given with or before the first antibiotic dose."
+        }
+       ]
+      },
+      {
+       "label": "Alternative",
+       "drugs": [
+        {
+         "drug": "Ampicillin (added if Listeria risk: age >50, pregnant, immunocompromised)",
+         "dose": "2 g",
+         "route": "IV",
+         "frequency": "every 4 hours",
+         "duration": "≥21 days if Listeria confirmed",
+         "coverage": "Covers Listeria monocytogenes, which is intrinsically resistant to cephalosporins and would otherwise be missed by the standard regimen."
+        },
+        {
+         "drug": "Meropenem (severe penicillin allergy or healthcare-associated)",
+         "dose": "2 g",
+         "route": "IV",
+         "frequency": "every 8 hours",
+         "duration": "10-14 days",
+         "coverage": "Alternative broad-spectrum option with good CSF penetration in specific allergy or healthcare-associated scenarios."
+        }
+       ]
+      }
+     ],
+     "toxicityFactors": [
+      "fever",
+      "alteredSensorium",
+      "hypotension",
+      "petechialRash",
+      "seizure"
+     ],
+     "framework": [
+      "Do not delay empiric antibiotics for lumbar puncture or imaging: give antibiotics immediately on clinical suspicion, then proceed to LP if safe and feasible.",
+      "Add ampicillin specifically for Listeria risk groups (age >50, pregnant, immunocompromised): this is frequently missed and has serious consequences if omitted.",
+      "De-escalate promptly once CSF culture and Gram stain identify the specific organism and susceptibility."
+     ]
+    }
+   ]
+  },
+  "topicMatch": {
+   "matched": true,
+   "topic": "antibiotics bacterial meningitis",
+   "grounded": "Acute Bacterial Meningitis"
+  },
+  "question": "Empiric antibiotics for acute bacterial meningitis in a 60-year-old, with doses",
+  "protocol": {
+   "id": "acute-bacterial-meningitis",
+   "title": "Acute bacterial meningitis (adult)",
+   "summary": "Blood cultures, then IV ceftriaxone plus vancomycin with dexamethasone within 1 hour of arrival; add amoxicillin when Listeria is possible (age over 50, pregnancy, immunocompromise). Do the LP at once unless CT criteria are met, and never let imaging delay antibiotics.",
+   "lines": [
+    "Ceftriaxone: 2 g IV every 12 hours. Empirical backbone. Does not cover Listeria. Do not co-infuse with calcium-containing solutions.",
+    "Vancomycin: 15 to 20 mg/kg IV every 8 to 12 hours (individual doses usually capped at 2 g), target trough 15 to 20 mg/L. For possibly resistant pneumococci; stop if the isolate is cephalosporin-susceptible. Adjust to renal function and levels.",
+    "Amoxicillin or ampicillin: 2 g IV every 4 hours. Listeria cover; at least 21 days if Listeria is confirmed.",
+    "Dexamethasone: 10 mg IV every 6 hours for 4 days (0.15 mg/kg). First dose before or with the first antibiotic dose.",
+    "Meropenem: 2 g IV every 8 hours. Alternative (with vancomycin) for non-anaphylactic beta-lactam allergy or resistant gram-negative infection.",
+    "Ciprofloxacin (contact prophylaxis): 500 mg orally, single dose. Meningococcal close contacts.",
+    "Rifampicin (contact prophylaxis): 600 mg orally every 12 hours for 2 days. Colours urine and secretions; reduces efficacy of hormonal contraception.",
+    "Ceftriaxone (contact prophylaxis): 250 mg IM, single dose. Preferred in pregnancy.",
+    "The classic triad (fever, neck stiffness, altered mental status) is present in under half of adults, but almost all have at least two of headache, fever, neck stiffness and altered consciousness.",
+    "CT before LP only if (ESCMID): focal neurological deficit (excluding cranial nerve palsies), new-onset seizures, GCS below 10, or severe immunocompromise (HIV, transplant, immunosuppressive therapy).",
+    "Resuscitate as for sepsis if shocked; secure the airway if GCS is 8 or less; treat seizures promptly. Use droplet precautions until 24 hours of effective antibiotics if meningococcal disease is possible.",
+    "Typical bacterial CSF: neutrophilic pleocytosis (often above 1000 cells/mm3), CSF to blood glucose ratio below 0.4, raised protein. A negative Gram stain does not exclude bacterial meningitis.",
+    "Age 16 to 50 without Listeria risk: ceftriaxone 2 g IV every 12 hours PLUS vancomycin (ICMR 2022). Indian surveillance shows substantial penicillin and some cephalosporin resistance in pneumococci.",
+    "Age over 50, pregnancy, immunocompromise or other Listeria risk: add amoxicillin or ampicillin 2 g IV every 4 hours to ceftriaxone plus vancomycin. Ceftriaxone does not cover Listeria.",
+    "Beta-lactam allergy without anaphylaxis: meropenem 2 g IV every 8 hours plus vancomycin (ICMR alternative). Anaphylaxis: get urgent microbiology advice; options include chloramphenicol, with co-trimoxazole for Listeria cover.",
+    "Dexamethasone 10 mg IV every 6 hours for 4 days (0.15 mg/kg), first dose just before or with the first antibiotic dose.",
+    "Duration (ESCMID): N. meningitidis 7 days (NICE 2024 allows stopping at 5 days if recovered); S. pneumoniae 10 to 14 days; H. influenzae 7 to 10 days; L. monocytogenes at least 21 days; gram-negative bacilli 21 days (ICMR).",
+    "Close contacts of meningococcal disease (household and intimate contacts in the 7 days before onset), ideally within 24 hours: ciprofloxacin 500 mg orally once, or rifampicin 600 mg orally every 12 hours for 2 days, or ceftriaxone 250 mg IM once (preferred in pregnancy)."
+   ]
+  }
+ },
+ "depth": "concise",
+ "tier": 1,
+ "cite2": 1
+}

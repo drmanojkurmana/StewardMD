@@ -1,6 +1,7 @@
 {
   "id": "croup",
   "name": "Croup (laryngotracheobronchitis)",
+  "hyTerms": ["subglottic tissues","subglottis","cricoid cartilage","mucosal swelling","airway resistance","turbulent airflow","inspiratory stridor","barking cough","hypoxaemia","fatigue","parainfluenza viruses","upper airway obstruction","barking (seal-like) cough","hoarseness","coryza","worse at night","frontal neck radiograph","steeple sign","Corticosteroids","Nebulised adrenaline (epinephrine","rebound","Stridor at rest","marked recession","epiglottitis","bacterial tracheitis","drooling","dysphagia","chest wall recession","Cyanosis","altered mental status","lethargy","Biphasic stridor","Pulse oximetry","Anteroposterior neck radiograph","Foreign body aspiration","Retropharyngeal or peritonsillar abscess","Anaphylaxis / angioedema","Spasmodic (recurrent) croup","dexamethasone"],
   "aliases": [
     "laryngotracheobronchitis",
     "laryngotracheitis",
@@ -105,6 +106,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of croup (laryngotracheobronchitis)."
+    },
+    {
+      "id": "croup-acute-croup-laryngotracheobronchitis-total-management-cps-nice-iap",
+      "title": "Acute Croup (Laryngotracheobronchitis) Total Management (CPS / NICE / IAP)",
+      "page": "/kb/pathways/acute-croup-laryngotracheobronchitis-total-management-cps-nice-iap.html"
     }
   ],
   "tables": [
@@ -427,6 +433,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "croup-fig1",
+      "type": "image",
+      "title": "Croup: Steeple Sign Radiograph",
+      "src": "v1/kb/media/croup-fig1.webp",
+      "alt": "A frontal neck X-ray of a child with croup, showing the classic steeple sign, which is a characteristic subglottic narrowing of the airway.",
+      "caption": "Frontal neck radiograph showing subglottic narrowing (steeple sign) in croup. Illustration: StewardMD original.",
+      "ar": 1.8349
     }
   ]
 }

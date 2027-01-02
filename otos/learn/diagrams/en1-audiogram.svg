@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f232a"/>
+      <stop offset="100%" stop-color="#0a181d"/>
+    </linearGradient>
+    <linearGradient id="gapFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f87171" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#f87171" stop-opacity="0.06"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="468" height="288" rx="14" fill="url(#bg)" stroke="#1f3b44" stroke-width="2"/>
+
+  <!-- Plot area: x = 48..384 (7 octaves/positions: 125,250,500,1k,2k,4k,8k), y = 32..256 (-10 to 120 dB HL => 1.723 px/dB; 0 dB = 49.2, 10=66.5, 20=83.7, 30=100.9, 40=118.2, 50=135.4, 60=152.6, 80=187.1, 100=221.5, 120=256) -->
+  <!-- Wait: clean spacing: 0 dB=44, 10=62, 20=80, 30=98, 40=116, 50=134, 60=152, 70=170, 80=188, 90=206, 100=224, 110=242, 120=260; -10=26 -->
+  <rect x="52" y="26" width="336" height="234" fill="#0b1a20" stroke="#365763" stroke-width="1.5"/>
+
+  <!-- Subtle normal hearing band (-10 to 20 dB HL) -->
+  <rect x="52" y="26" width="336" height="54" fill="#42cdb5" opacity="0.08"/>
+
+  <!-- Horizontal grid lines every 10 dB (every 20 dB stronger) -->
+  <g stroke="#1b343d" stroke-width="1">
+    <line x1="52" y1="62" x2="388" y2="62"/>
+    <line x1="52" y1="98" x2="388" y2="98"/>
+    <line x1="52" y1="134" x2="388" y2="134"/>
+    <line x1="52" y1="170" x2="388" y2="170"/>
+    <line x1="52" y1="206" x2="388" y2="206"/>
+    <line x1="52" y1="242" x2="388" y2="242"/>
+  </g>
+  <g stroke="#294853" stroke-width="1.2">
+    <line x1="52" y1="44" x2="388" y2="44"/>
+    <line x1="52" y1="80" x2="388" y2="80"/>
+    <line x1="52" y1="116" x2="388" y2="116"/>
+    <line x1="52" y1="152" x2="388" y2="152"/>
+    <line x1="52" y1="188" x2="388" y2="188"/>
+    <line x1="52" y1="224" x2="388" y2="224"/>
+  </g>
+
+  <!-- Vertical octave grid lines: 125=74, 250=120, 500=166, 1000=212, 2000=258, 4000=304, 8000=350 (step 46 px) -->
+  <g stroke="#233f4a" stroke-width="1.1">
+    <line x1="74" y1="26" x2="74" y2="260"/>
+    <line x1="120" y1="26" x2="120" y2="260"/>
+    <line x1="166" y1="26" x2="166" y2="260"/>
+    <line x1="212" y1="26" x2="212" y2="260"/>
+    <line x1="258" y1="26" x2="258" y2="260"/>
+    <line x1="304" y1="26" x2="304" y2="260"/>
+    <line x1="350" y1="26" x2="350" y2="260"/>
+  </g>
+
+  <!-- Y-axis tick marks -->
+  <g stroke="#6d8f99" stroke-width="1.5">
+    <line x1="45" y1="44" x2="52" y2="44"/>
+    <line x1="45" y1="80" x2="52" y2="80"/>
+    <line x1="45" y1="116" x2="52" y2="116"/>
+    <line x1="45" y1="152" x2="52" y2="152"/>
+    <line x1="45" y1="188" x2="52" y2="188"/>
+    <line x1="45" y1="224" x2="52" y2="224"/>
+    <line x1="45" y1="260" x2="52" y2="260"/>
+  </g>
+
+  <!-- Shaded air-bone gap polygon between BC (250..4000) and AC (250..4000) -->
+  <!-- BC (right unmasked '<'): 250=5 (y=53), 500=5 (y=53), 1000=10 (y=62), 2000=25 (y=89 Carhart notch), 4000=10 (y=62) -->
+  <!-- AC (right unmasked 'O'): 125=45 (y=125), 250=50 (y=134), 500=55 (y=143), 1000=50 (y=134), 2000=45 (y=125), 4000=45 (y=125), 8000=45 (y=125) -->
+  <polygon points="120,53 166,53 212,62 258,89 304,62 304,125 258,125 212,134 166,143 120,134" fill="url(#gapFill)"/>
+
+  <!-- Highlight band at 2000 Hz Carhart notch -->
+  <rect x="249" y="26" width="18" height="234" fill="#f59e0b" opacity="0.08"/>
+
+  <!-- Double-headed vertical arrow showing 50 dB Air-Bone Gap at 500 Hz (x=166) -->
+  <line x1="166" y1="62" x2="166" y2="133" stroke="#f59e0b" stroke-width="2.4"/>
+  <path d="M161 69 L166 60 L171 69" stroke="#f59e0b" stroke-width="2.2"/>
+  <path d="M161 126 L166 135 L171 126" stroke="#f59e0b" stroke-width="2.2"/>
+
+  <!-- Dashed red Bone Conduction line (right ear unmasked '<') -->
+  <polyline points="120,53 166,53 212,62 258,89 304,62" stroke="#f87171" stroke-width="2.8" stroke-dasharray="7 5"/>
+
+  <!-- Standard ISO/ASHA right unmasked BC symbols '<' (drawn slightly left of vertical line so legible) -->
+  <g stroke="#f87171" stroke-width="3">
+    <path d="M123 47 L115 53 L123 59"/>
+    <path d="M169 47 L161 53 L169 59"/>
+    <path d="M215 56 L207 62 L215 68"/>
+    <path d="M261 83 L253 89 L261 95"/>
+    <path d="M307 56 L299 62 L307 68"/>
+  </g>
+  <!-- Subtle ring highlight around Carhart notch dip at 2000 Hz -->
+  <circle cx="258" cy="89" r="10.5" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="3 3"/>
+
+  <!-- Solid red Air Conduction line (right ear unmasked 'O') -->
+  <polyline points="74,125 120,134 166,143 212,134 258,125 304,125 350,125" stroke="#ef4444" stroke-width="3"/>
+  <g stroke="#ef4444" stroke-width="2.8" fill="#0b1a20">
+    <circle cx="74" cy="125" r="5.5"/>
+    <circle cx="120" cy="134" r="5.5"/>
+    <circle cx="166" cy="143" r="5.5"/>
+    <circle cx="212" cy="134" r="5.5"/>
+    <circle cx="258" cy="125" r="5.5"/>
+    <circle cx="304" cy="125" r="5.5"/>
+    <circle cx="350" cy="125" r="5.5"/>
+  </g>
+
+  <!-- Right-side compact symbol key (no text: visual ISO/ASHA key for O, <, X, > and masked [ ]) -->
+  <rect x="404" y="34" width="54" height="174" rx="10" fill="#132a32" stroke="#264752" stroke-width="1.4"/>
+  <!-- Red O (right AC unmasked) -->
+  <circle cx="431" cy="58" r="6" stroke="#ef4444" stroke-width="2.6" fill="#0b1a20"/>
+  <!-- Red < (right BC unmasked) -->
+  <path d="M435 84 L426 90 L435 96" stroke="#f87171" stroke-width="2.6"/>
+  <!-- Red [ (right BC masked) -->
+  <path d="M435 114 H427 V128 H435" stroke="#f87171" stroke-width="2.4"/>
+  <line x1="414" y1="142" x2="448" y2="142" stroke="#264752" stroke-width="1.2"/>
+  <!-- Blue X (left AC unmasked) -->
+  <path d="M425 154 L437 166 M437 154 L425 166" stroke="#38bdf8" stroke-width="2.5"/>
+  <!-- Blue > (left BC unmasked) -->
+  <path d="M426 180 L435 186 L426 192" stroke="#60a5fa" stroke-width="2.5"/>
+
+  <!-- Bottom mini bar indicating octave ticks (125..8000 Hz) -->
+  <g fill="#42cdb5" opacity="0.55">
+    <circle cx="74" cy="272" r="2.2"/>
+    <circle cx="120" cy="272" r="2.2"/>
+    <circle cx="166" cy="272" r="3"/>
+    <circle cx="212" cy="272" r="3"/>
+    <circle cx="258" cy="272" r="3"/>
+    <circle cx="304" cy="272" r="3"/>
+    <circle cx="350" cy="272" r="2.2"/>
+  </g>
+</svg>

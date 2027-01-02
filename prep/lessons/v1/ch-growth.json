@@ -3,7 +3,7 @@
  "module": "ch-growth",
  "subject": "child-health",
  "title": "Growth and feeding: faltering growth in children",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "**Faltering growth** means weight or weight-for-age falling across centile lines, or failing to gain weight as expected. Start by asking whether intake, absorption or a systemic cause is responsible. Most cases in infancy and toddlerhood are due to inadequate energy intake rather than disease. Check feeding history, growth chart trajectory and whether height is preserved. Height tracking on the original centile suggests a nutritional cause, while falling height points to a longer-standing problem.",
@@ -85,6 +85,17 @@
    }
   },
   {
+   "tx": "**Cow's milk** given in excess **displaces solid food**, so the toddler takes in less energy and less iron. Since plain milk carries little iron, **iron deficiency** with microcytic anaemia can follow, and the smear shows small pale red cells with low MCV. Check haemoglobin, mean cell volume and ferritin, then begin oral iron with diet advice, add meat, pulses and fortified cereals, and cut back milk volume.",
+   "say": "This smear shows small pale red cells with low MCV beside a neutrophil. In a toddler drinking too much cow milk, milk displaces solid food and lowers iron intake, so microcytic anaemia develops. Check haemoglobin, mean cell volume and ferritin, begin oral iron with diet advice, add iron rich foods like meat, pulses and fortified cereals, and reduce milk volume.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/ch-growth-gen1.webp",
+    "alt": "Blood smear showing small pale red cells with low MCV beside a neutrophil.",
+    "caption": "Microcytic smear with low MCV where excess milk displaces solid food. Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "**Refeeding syndrome** is a major risk when nutrition restarts after prolonged starvation, as in anorexia nervosa or severe acute malnutrition. Insulin released with carbohydrate drives **phosphate**, potassium and magnesium into cells. Low phosphate, potassium or magnesium before feeding signals high risk. Start feeds at low volume, monitor electrolytes closely and replace deficits. Full-volume feeding should not begin immediately.",
    "say": "Refeeding syndrome is a major risk when nutrition restarts after prolonged starvation, as in anorexia nervosa or severe acute malnutrition. Insulin released with carbohydrate drives phosphate, potassium and magnesium into cells. Low phosphate, potassium or magnesium before feeding signals high risk. Start feeds at low volume, monitor electrolytes closely and replace deficits. Full-volume feeding should not begin immediately.",
    "vis": {
@@ -127,7 +138,48 @@
    "tx": "Acute gastroenteritis causes **dehydration** that is assessed clinically. In mild dehydration the child is alert, drinks eagerly and has near-normal perfusion. Management is **oral rehydration solution** given in small, frequent volumes. Antidiarrhoeal drugs such as loperamide are not recommended in young children. Fluids are not withheld, and intravenous fluid is reserved for moderate to severe dehydration or failure of oral therapy.",
    "say": "Acute gastroenteritis causes dehydration that is assessed clinically. In mild dehydration the child is alert, drinks eagerly and has near normal perfusion. Management is oral rehydration solution given in small, frequent volumes. Antidiarrhoeal drugs such as loperamide are not recommended in young children. Fluids are not withheld, and intravenous fluid is reserved for moderate to severe dehydration or failure of oral therapy.",
    "vis": null
-  }
+  },
+    {
+      "tx": "**High-yield for the exam**: Faltering growth is usually inadequate energy intake, and preserved height on the original centile supports a nutritional cause. A shallow latch needs observed breastfeeding before formula or tests, and excess cow milk displaces iron rich food so check ferritin and start oral iron. Refeeding after starvation can drop phosphate, potassium and magnesium, and mild dehydration from gastroenteritis is treated with oral rehydration solution, not loperamide.",
+      "say": "Faltering growth is usually inadequate energy intake, and preserved height on the original centile supports a nutritional cause. A shallow latch needs observed breastfeeding before formula or tests, and excess cow milk displaces iron rich food so check ferritin and start oral iron. Refeeding after starvation can drop phosphate, potassium and magnesium, and mild dehydration from gastroenteritis is treated with oral rehydration solution, not loperamide.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Point",
+          "What the exam asks"
+        ],
+        "rows": [
+          [
+            "Faltering growth",
+            "Weight falls across centile lines"
+          ],
+          [
+            "Height preserved",
+            "Suggests a nutritional cause"
+          ],
+          [
+            "Poor latch",
+            "Watch a full breastfeed first"
+          ],
+          [
+            "Excess cow milk",
+            "Displaces solids and lowers iron"
+          ],
+          [
+            "Iron workup",
+            "Check haemoglobin, MCV and ferritin"
+          ],
+          [
+            "Refeeding risk",
+            "Driven into cells by insulin"
+          ],
+          [
+            "Mild dehydration",
+            "Small frequent oral rehydration volumes"
+          ]
+        ]
+      }
+    }
  ],
  "quiz": [],
  "src": [],

@@ -1,6 +1,7 @@
 {
   "id": "respiratory_acidosis",
   "name": "Respiratory acidosis",
+  "hyTerms": ["alveolar hypoventilation","carbon dioxide retention","raised PaCO2","low pH","bicarbonate rises","renal (metabolic) compensation","asterixis","CO2 narcosis","central respiratory depression","neuromuscular weakness","airway obstruction","non-invasive ventilation","invasive mechanical ventilation","controlled, titrated oxygen","post-hypercapnic metabolic alkalosis","naloxone for opioids","flumazenil for benzodiazepines","bronchodilators and corticosteroids","Arterial blood gas analysis","expected compensation","Acute versus chronic respiratory acidosis","Guillain-Barre syndrome","myasthenic crisis","opioid overdose","acute severe asthma","COPD exacerbation"],
   "aliases": [
     "respiratory acidosis",
     "hypercapnic acidosis",
@@ -106,6 +107,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of respiratory acidosis."
+    },
+    {
+      "id": "respiratory_acidosis-acute-chronic-respiratory-acidosis-total-management-ers-ats-niv-bts-o2-gold",
+      "title": "Acute & Chronic Respiratory Acidosis Total Management (ERS/ATS NIV / BTS O2 / GOLD)",
+      "page": "/kb/pathways/acute-chronic-respiratory-acidosis-total-management-ers-ats-niv-bts-o2-gold.html"
     }
   ],
   "tables": [
@@ -367,6 +373,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "respiratory-acidosis-fig1",
+      "type": "image",
+      "title": "Respiratory Acidosis Pathophysiology",
+      "src": "v1/kb/media/respiratory-acidosis-fig1.webp",
+      "alt": "Diagram illustrating alveolar hypoventilation with elevated carbon dioxide, capillary carbonic acid buffer shift lowering blood pH, and compensatory renal tubular hydrogen excretion and bicarbonate retention.",
+      "caption": "Alveolar hypoventilation causing hypercapnia, decreased blood pH, and renal bicarbonate retention. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

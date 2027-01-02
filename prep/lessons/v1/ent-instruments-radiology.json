@@ -3,7 +3,7 @@
  "module": "ent-instruments-radiology",
  "subject": "ent",
  "title": "ENT instruments, radiology and procedures: key views and examination tools",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "Head mirror is a **concave mirror** that reflects light from a Bull's eye lamp onto the area being examined. Its focal length is about 25 cm, roughly 10 inches. The examiner views through the central hole, which measures 19 mm. The mirror is worn over the right eye, with the left eye closed while focusing and both eyes opened during examination.",
@@ -85,9 +85,65 @@
    "vis": null
   },
   {
+   "tx": "This **coronal CT** shows an opacified maxillary sinus with a soft tissue **polyp mass** filling the nasal passage near the **ostiomeatal complex**. For paranasal sinus disease, CT is the preferred scan and it is required before sinus surgery. The coronal plane best displays the extent of polyps, while axial slices add detail. Plain films and MRI contribute far less to operative planning.",
+   "say": "This scan is a coronal CT of the sinuses. The maxillary sinus looks grey and full instead of black and air filled, and a rounded polyp mass blocks the nasal passage beside the ostiomeatal complex. For sinus disease with polyps, CT is the scan surgeons rely on before operating, because the coronal view maps how far the disease spreads. Axial views can add extra detail, while plain films and MRI help much less with surgical planning.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/ent-instruments-radiology-gen1.webp",
+    "alt": "Coronal sinus CT shows an opacified maxillary sinus with a labeled polyp mass beside the ostiomeatal complex.",
+    "caption": "Coronal CT of sinus polyp disease with labeled anatomy Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Operative instruments differ by task. The **Laryngeal mirror** is warmed on its glass surface, not the back, to prevent fogging. The **Mollison's mastoid retractor** is self-retaining and haemostatic. For ear surgery, the objective lens of the operating microscope is about 200 to 250 mm, and **myringotomy** is performed under the operating microscope.",
    "say": "Operative instruments differ by task. The laryngeal mirror is warmed on its glass surface, not its back, to prevent fogging. The Mollison's mastoid retractor is self-retaining and haemostatic. For ear surgery, the objective lens of the operating microscope is about 200 to 250 millimetres, and myringotomy is performed under the operating microscope.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Caldwell view shows frontal sinuses best, while Waters view shows maxillary sinuses best. CT is the imaging of choice for paranasal sinus disease and is mandatory before endoscopic sinus surgery. Head mirror is concave with focal length about 25 cm and central hole 19 mm. Laryngeal mirror is warmed on its glass surface to prevent fogging.",
+   "say": "Caldwell view shows frontal sinuses best, while Waters view shows maxillary sinuses best. CT is the imaging of choice for paranasal sinus disease and is mandatory before endoscopic sinus surgery. Head mirror is concave with focal length about 25 cm and central hole 19 mm. Laryngeal mirror is warmed on its glass surface to prevent fogging.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Caldwell view best",
+      "Frontal sinuses shown best in occipitofrontal view"
+     ],
+     [
+      "Waters view best",
+      "Maxillary sinuses shown best in occipitomental view"
+     ],
+     [
+      "CT for sinuses",
+      "Imaging of choice and mandatory before sinus surgery"
+     ],
+     [
+      "Head mirror focal length",
+      "Concave mirror focal length about 25 cm"
+     ],
+     [
+      "Head mirror central hole",
+      "Central viewing hole measures 19 mm diameter"
+     ],
+     [
+      "Thudichum speculum use",
+      "Anterior rhinoscopy to visualise anterior nasal cavity"
+     ],
+     [
+      "Mollison retractor feature",
+      "Self-retaining haemostatic retractor for mastoid surgery"
+     ],
+     [
+      "Operating microscope lens",
+      "Objective lens about 200 to 250 mm"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [

@@ -1,6 +1,7 @@
 {
   "id": "disseminated_gonococcal_infection",
   "name": "Disseminated gonococcal infection",
+  "hyTerms": ["Neisseria gonorrhoeae","serum bactericidal activity","tenosynovium","arthritis-dermatitis","suppurative arthritis","antigenic variation","membrane attack complex","asymptomatic mucosal focus","polyarthralgia","tenosynovitis","pustular or haemorrhagic skin lesions","purulent (septic) arthritis","inflammatory effusion","nucleic acid amplification testing","antimicrobial susceptibility testing","third-generation cephalosporin","ceftriaxone","joint drainage","chlamydia","Deficiency of terminal complement components","asplenia","gonococcal endocarditis","meningitis","haemodynamic compromise","necrotic skin lesions","Blood cultures","Synovial fluid aspiration","Gram stain","CH50","Staphylococcus aureus","Reactive arthritis","Crystal arthropathy","gout","pseudogout","systemic lupus erythematosus","Infective endocarditis","Meningococcaemia","Viral arthritis","parvovirus","hepatitis B"],
   "aliases": [
     "DGI",
     "gonococcaemia",
@@ -63,11 +64,13 @@
     "references": [
       "BASHH UK national guideline for the management of gonorrhoea in adults",
       "CDC Sexually Transmitted Infections Treatment Guidelines",
-      "Mandell, Douglas, and Bennett's Principles and Practice of Infectious Diseases"
+      "Mandell, Douglas, and Bennett's Principles and Practice of Infectious Diseases",
+      "Workowski KA, Bachmann LH, Chan PA, et al. Sexually Transmitted Infections Treatment Guidelines, 2021. MMWR Recomm Rep 2021;70(4):1-187. Gonococcal infections section"
     ],
     "crossLinks": [],
     "management": [
       "Prompt parenteral third-generation cephalosporin (ceftriaxone) is the mainstay, guided by susceptibility testing given rising resistance",
+      "CDC 2021 regimen: ceftriaxone 1 g IV or IM every 24 hours for arthritis-dermatitis, stepping to a susceptibility-guided oral agent 24 to 48 hours after clear improvement for at least 7 days in total; ceftriaxone 1 to 2 g IV every 12 to 24 hours for 10 to 14 days in meningitis and over 4 weeks in endocarditis; if chlamydia is not excluded, add doxycycline 100 mg twice daily for 7 days",
       "Add empirical treatment for chlamydia co-infection",
       "Drain a purulent septic joint by aspiration or arthroscopic washout",
       "Step down to oral therapy once clinically improving to complete an adequate course",
@@ -114,6 +117,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of disseminated gonococcal infection."
+    },
+    {
+      "id": "disseminated_gonococcal_infection-disseminated-gonococcal-infection-dgi-total-management-cdc-sti-2021-who-naco",
+      "title": "Disseminated Gonococcal Infection (DGI) Total Management (CDC STI 2021 / WHO / NACO)",
+      "page": "/kb/pathways/disseminated-gonococcal-infection-dgi-total-management-cdc-sti-2021-who-naco.html"
     }
   ],
   "tables": [
@@ -161,11 +169,6 @@
       "id": "c1",
       "label": "Mandell / BASHH-CDC STI guidance",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 314-17",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -276,7 +279,7 @@
           "parameter": "Parenteral ceftriaxone",
           "cells": [
             {
-              "text": "Mainstay, guided by susceptibility testing given rising resistance"
+              "text": "1 g IV or IM every 24 hours (1 to 2 g every 12 to 24 hours for meningitis or endocarditis), guided by susceptibility testing"
             }
           ],
           "cite": "c1"
@@ -285,7 +288,7 @@
           "parameter": "Empirical chlamydia treatment",
           "cells": [
             {
-              "text": "Co-infection"
+              "text": "Doxycycline 100 mg twice daily for 7 days if chlamydia not excluded"
             }
           ],
           "cite": "c1"
@@ -303,7 +306,7 @@
           "parameter": "Oral step-down",
           "cells": [
             {
-              "text": "Once improving, to complete an adequate course"
+              "text": "Susceptibility-guided oral agent 24 to 48 hours after improvement, at least 7 days in total"
             }
           ],
           "cite": "c1"
@@ -581,6 +584,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "disseminated-gonococcal-infection-fig1",
+      "type": "image",
+      "title": "DGI: Skin & Joint Features",
+      "src": "v1/kb/media/disseminated-gonococcal-infection-fig1.webp",
+      "alt": "A composite image showing pustular and haemorrhagic skin lesions, tenosynovitis of the wrist, and a swollen ankle joint, characteristic of disseminated gonococcal infection.",
+      "caption": "Typical skin lesions and joint involvement in disseminated gonococcal infection. Illustration: StewardMD original.",
+      "ar": 1.8349
     }
   ]
 }

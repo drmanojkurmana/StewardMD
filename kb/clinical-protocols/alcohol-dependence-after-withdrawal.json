@@ -1,0 +1,118 @@
+{
+ "id": "alcohol-dependence-after-withdrawal",
+ "title": "Alcohol dependence after withdrawal",
+ "subject": "psychiatry",
+ "population": "Adults",
+ "basis": "international",
+ "aliases": [
+  "Alcohol dependence after withdrawal",
+  "alcohol dependence",
+  "alcohol use disorder",
+  "Anti-craving therapy",
+  "Alcohol rehabilitation"
+ ],
+ "summary": "Detoxification alone has a >80% relapse rate without ongoing relapse-prevention treatment, immediately after acute withdrawal resolves, combine psychosocial support (CBT, Motivational Enhancement Therapy, AA/peer groups, family engagement).",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "DSM-5 Alcohol Use Disorder (moderate-to-severe): persistent craving, loss of control over drinking quantity/duration, tolerance, withdrawal symptoms on stopping, and continued drinking despite physical (cirrhosis, pancreatitis, neuropathy), occupational, or family harm.",
+    "Post-acute withdrawal phase (weeks to months after detox): persistent intense cravings, insomnia, anxiety, irritability, anhedonia, and cue-triggered relapse risk.",
+    "Common hidden comorbidities requiring simultaneous treatment: major depression, anxiety/PTSD, bipolar disorder, nicotine dependence, alcoholic liver disease, thiamine/B12 deficiency, and peripheral neuropathy."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Detoxification alone has a >80% relapse rate without ongoing relapse-prevention treatment, immediately after acute withdrawal resolves, combine psychosocial support (CBT, Motivational Enhancement Therapy, AA/peer groups, family engagement) with first-line anti-craving pharmacotherapy: Naltrexone (best for reducing heavy drinking/craving, avoid in acute hepatitis/opioid use!) OR Acamprosate (safe in severe liver disease, renally cleared!), with Disulfiram or Baclofen/Topiramate as targeted alternatives.",
+    "Confirm acute alcohol withdrawal has fully settled (CIWA-Ar <8, stable vitals, benzodiazepine taper completed, do NOT keep patients on chronic outpatient benzodiazepines after detox!).",
+    "Check baseline LFTs (AST, ALT, bilirubin, albumin, INR) and RFT/eGFR to choose the safest organ-appropriate anti-craving drug.",
+    "Continue oral Thiamine (100 mg/day) + multivitamin/folate for 1 to 3 months to prevent Wernicke-Korsakoff syndrome, and screen for depression/suicidality and opioid use (opioid use is an absolute contraindication to Naltrexone!)."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "LFT (AST:ALT >2:1, GGT, bilirubin, albumin), CBC (macrocytosis MCV >100, thrombocytopenia), RFT/eGFR, HbA1c, and fasting triglycerides.",
+    "Urine toxicology / opioid history (mandatory before Naltrexone!).",
+    "Liver fibrosis assessment (FIB-4 score / FibroScan / abdominal ultrasound) and depression/anxiety screens (PHQ-9, GAD-7)."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "1st-line Psychosocial (essential alongside medication!): Motivational Enhancement Therapy (MET), Cognitive Behavioural Therapy (CBT, trigger & coping skills), mutual-help groups (Alcoholics Anonymous / SMART Recovery), and family psychoeducation.",
+    "1st-line Pharmacotherapy (APA / VA-DoD / IPS Guidelines): (A) Naltrexone (opioid antagonist, reduces craving and heavy drinking days; can start even while still drinking! Avoid if acute hepatitis/liver failure [ALT >3 to 5x] or ANY current opioid use); OR (B) Acamprosate (modulates glutamate/GABA, best for maintaining total abstinence; 100% safe in cirrhosis/liver failure, requires TID dosing and CrCl >30!).",
+    "2nd-line / Targeted Options: (C) Disulfiram (aversive therapy, ONLY for highly motivated abstinent patients with supervised dosing by spouse/family, zero hidden alcohol/perfumes/syrups; avoid in severe CAD, psychosis, cirrhosis, or pregnancy); (D) Topiramate (reduces heavy drinking; off-label); (E) Baclofen (widely used in cirrhosis/Indian hepatology clinics when other options limited); (F) Gabapentin (helpful if comorbid insomnia/anxiety).",
+    "Duration: Continue anti-craving medication for at least 6 to 12 months (longer if high relapse risk); treat relapses compassionately as chronic medical setbacks, not moral failure."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Readmit for medical detox if severe relapse with withdrawal/DTs, decompensated liver disease/GI bleed, or suicidal crisis.",
+    "Refer to addiction psychiatry / de-addiction clinic / rehabilitation programme and hepatology (if cirrhosis)."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Continuing outpatient benzodiazepines (chlordiazepoxide/lorazepam/alprazolam) after acute withdrawal ends, causes severe cross-addiction and lethal overdose when combined with relapse drinking!",
+    "Prescribing Naltrexone to a patient taking opioids (tramadol/morphine/buprenorphine, triggers violent precipitated opioid withdrawal!) or with acute decompensated hepatitis.",
+    "Giving Disulfiram covertly in food/tea without the patient's informed consent (dangerous, unethical, and causes severe cardiovascular collapse if the patient drinks!)."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "1st-line (normal/mildly elevated LFTs, NO opioids)",
+   "dose": "Naltrexone 50 mg PO OD (start 25 mg x 3 to 5 d if nausea; OR Depot Naltrexone 380 mg IM monthly, check LFTs baseline & 1 to 3 mo; strictly avoid if opioids within 7 to 10 days or acute hepatitis/decompensated cirrhosis!)."
+  },
+  {
+   "name": "1st-line (safe in cirrhosis / liver disease; start once abstinent)",
+   "dose": "Acamprosate 666 mg (two 333 mg tabs) PO TID (with meals; reduce to 333 mg TID if weight <60 kg or CrCl 30 to 50; CONTRAINDICATED if CrCl <30!)."
+  },
+  {
+   "name": "2nd-line (strictly abstinent, motivated + family-supervised ONLY)",
+   "dose": "Disulfiram 250 mg PO OD (start >=24 h after last drink AND confirm blood alcohol = 0 / withdrawal resolved [US FDA minimum is >=12 h; UK NICE CG115 requires >=24 h]; warn of severe flushing/vomiting/hypotension with ANY alcohol including cough syrups/mouthwash for up to 14 days after the last dose; monitor LFTs!)."
+  },
+  {
+   "name": "Off-label 2nd-line options",
+   "dose": "Topiramate 25 mg HS titrated slowly over 6 to 8 wk to 100 to 150 mg BID (watch cognitive slowing/kidney stones); Baclofen 5 to 10 mg PO TID (safe in cirrhosis, titrate up to 10 to 20 mg TID); Gabapentin 300 to 600 mg PO TID."
+  },
+  {
+   "name": "Nutritional recovery",
+   "dose": "Thiamine 100 mg PO OD x 1 to 3 months + Folic acid 1 mg OD."
+  },
+  {
+   "name": "Child/adolescent dose",
+   "dose": "Behavioural/family therapy is 1st-line for adolescent AUD; avoid Disulfiram."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Naltrexone is preferred in CKD (no major renal adjustment; caution if ESRD); Acamprosate must be halved (333 mg TID) if CrCl 30 to 50 and AVOIDED if CrCl <30; adjust Gabapentin/Baclofen/Topiramate."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "Intensive psychosocial/behavioural support is 1st-line (complete abstinence prevents Fetal Alcohol Spectrum Disorder!). Avoid Disulfiram and Topiramate (teratogenic); Naltrexone/Acamprosate generally avoided unless severe relapse risk weighs strongly in favour under specialist perinatal addiction care."
+  }
+ ],
+ "sources": [
+  {
+   "org": "APA",
+   "title": "The American Psychiatric Association Practice Guideline for the Pharmacological Treatment of Patients With Alcohol Use Disorder",
+   "year": 2018,
+   "url": "https://doi.org/10.1176/appi.ajp.2017.1750101"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

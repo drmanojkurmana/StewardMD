@@ -3,7 +3,7 @@
  "module": "fmt-trace-evidence",
  "subject": "forensic-medicine",
  "title": "Blood stains, seminal stains and trace evidence",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "Forensic examination of a **blood stain** begins with identifying whether the stain is blood at all, then its species and group. Chemical tests for blood rely on the **peroxidase** activity of haem. The benzidine test gives a greenish blue colour with hydrogen peroxide, and the phenolphthalein (Kastle-Meyer) test gives a pink colour.",
@@ -95,6 +95,17 @@
    "vis": null
   },
   {
+   "tx": "The magnified cell here is an unbroken spermatozoon, and **sperm demonstration** of at least one such intact cell is the only absolute proof of semen. Dried stains fluoresce bluish white under **UV light**, though blood can mask the glow. For timing, intact sperm persist for about 72 hours while **P30** disappears within about a day, framing the post coital interval.",
+   "say": "See the intact sperm cell with its oval head and long tail beside the glowing stain on dark fabric. Finding even one unbroken spermatozoon is the only absolute proof of semen, while fluorescence under ultraviolet light only locates a possible stain. Blood can hide that glow. For timing, sperm may persist for about seventy two hours whereas P30 is lost within about one day.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/fmt-trace-evidence-gen1.webp",
+    "alt": "Magnified intact spermatozoon beside a glowing bluish white stain fluorescing on dark fabric.",
+    "caption": "Unbroken spermatozoon as absolute proof of semen with fluorescent stain. Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "In **hair examination**, human hair has thick cortex, a narrow fragmented medulla with medullary index below one third, and fine scales. Animal hair has a wide continuous medulla with index above one half. Trichology is the study of hair. **Locard's exchange principle** states that contact always transfers material between two objects.",
    "say": "In hair examination, human hair has thick cortex, a narrow fragmented medulla with medullary index below one third, and fine scales. Animal hair has a wide continuous medulla with index above one half. Trichology is the study of hair. Locard's exchange principle states that contact always transfers material between two objects.",
    "vis": {
@@ -117,6 +128,47 @@
       "Large step-like scales"
      ]
     }
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Benzidine turns greenish blue and the Kastle Meyer test turns pink through the peroxidase activity of haem. Teichmann forms brown rhomboid haemin crystals, while Takayama forms pink feathery haemochromogen crystals, and spectroscopy is most specific. The precipitin test identifies species. One unbroken spermatozoon is the only absolute proof of semen. Florence detects choline and Barberio detects spermine. Human hair has a medullary index below one third.",
+   "say": "High-yield for the exam. Benzidine turns greenish blue and the Kastle Meyer test turns pink through the peroxidase activity of haem. Teichmann forms brown rhomboid haemin crystals, while Takayama forms pink feathery haemochromogen crystals, and spectroscopy is most specific. The precipitin test identifies species. One unbroken spermatozoon is the only absolute proof of semen. Florence detects choline and Barberio detects spermine. Human hair has a medullary index below one third.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Benzidine result",
+      "Greenish blue colour with hydrogen peroxide"
+     ],
+     [
+      "Kastle Meyer result",
+      "Pink colour from haem peroxidase activity"
+     ],
+     [
+      "Teichmann crystals",
+      "Dark brown rhomboid haemin crystals"
+     ],
+     [
+      "Takayama crystals",
+      "Pink feathery haemochromogen crystals"
+     ],
+     [
+      "Species identification test",
+      "Species specific precipitin test"
+     ],
+     [
+      "Absolute semen proof",
+      "One unbroken spermatozoon seen"
+     ],
+     [
+      "Human hair index",
+      "Medullary index below one third"
+     ]
+    ]
    }
   }
  ],

@@ -642,7 +642,7 @@ test("cards: due queue from FSRS (due first, then new), grading Good or Again un
   assert.equal(q[0].id, "c_0", "the due card comes first");
   assert.ok(!q.some((c) => c.id === "c_1"), "a card not yet due is not shown");
   assert.equal(CARDS.dueQueue(cards, store, 101, C, { all: true }).length, 14 - 1);
-  assert.equal(CARDS.srcLine(cards[0]), "From your source: Iron", "heading only: the app shows no page numbers");
+  assert.equal(CARDS.srcLine(cards[0]), "From your material: Iron", "heading only: the app shows no page numbers");
   assert.equal(CARDS.srcLine({ src: { p: [3, 4], h: "" } }), "");
   assert.equal(CARDS.nextDueText(store, cards, 100), "Next cards are due tomorrow.");
 });
@@ -669,7 +669,7 @@ test("re-register: an already-done chunk is re-sent first, else the first chunk"
 });
 
 test("deck-not-started message says the source is gone and the questions stay for practice", () => {
-  assert.equal(PC.MSG["deck-not-started"], "The source for this deck is gone from this phone, so no more questions can be added. What you made is safe: practise it below.");
+  assert.equal(PC.MSG["deck-not-started"], "The material for this deck is gone from this phone, so no more questions can be added. What you made is safe: practise it below.");
   assert.equal(PC.canRetry("deck-not-started"), false);
 });
 

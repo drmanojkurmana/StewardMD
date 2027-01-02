@@ -1,6 +1,7 @@
 {
   "id": "anti_hu_encephalomyelitis",
   "name": "Anti-Hu paraneoplastic encephalomyelitis",
+  "hyTerms": ["ANNA-1","RNA-binding proteins","small-cell lung cancer","cytotoxic T-cell mediated","dorsal root ganglia","sensory neuronopathy","sensory ataxia","loss of proprioception","limbic and brainstem encephalitis","cerebellar degeneration","autonomic failure","myelitis","painful subacute sensory neuronopathy","precedes the cancer diagnosis","pleocytosis and oligoclonal bands","medial temporal or brainstem signal change","Sjogren syndrome","cisplatin","vitamin B6 toxicity","subacute combined degeneration","Vitamin B12 deficiency","neuropathic-pain agents","orthostatic hypotension","gastrointestinal dysmotility"],
   "aliases": [
     "anti-Hu syndrome",
     "ANNA-1 encephalomyelitis",
@@ -109,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of anti-hu paraneoplastic encephalomyelitis."
+    },
+    {
+      "id": "anti_hu_encephalomyelitis-anti-hu-anna-1-paraneoplastic-encephalomyelitis-total-management-pns-care-2021-nccn-sclc",
+      "title": "Anti-Hu (ANNA-1) Paraneoplastic Encephalomyelitis Total Management (PNS-Care 2021 / NCCN SCLC)",
+      "page": "/kb/pathways/anti-hu-anna-1-paraneoplastic-encephalomyelitis-total-management-pns-care-2021-nccn-sclc.html"
     }
   ],
   "tables": [
@@ -468,6 +474,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "anti-hu-encephalomyelitis-fig1",
+      "type": "image",
+      "title": "Anti-Hu Paraneoplastic Encephalomyelitis Pathogenesis",
+      "src": "v1/kb/media/anti-hu-encephalomyelitis-fig1.webp",
+      "alt": "Medical illustration of anti-Hu paraneoplastic encephalomyelitis showing a lung tumor eliciting autoantibodies that target limbic structures, the cerebellum, and dorsal root ganglia within the nervous system.",
+      "caption": "Illustration of lung tumor producing antineuronal antibodies targeting limbic and cerebellar structures. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

@@ -1,6 +1,7 @@
 {
   "id": "cord_compression",
   "name": "Spinal cord compression",
+  "hyTerms": ["axial skeleton","extradural tumour","spinal epidural abscess","venous congestion","thoracic spine","sensory level","spinothalamic tract","Lhermitte's sign","T4","T10","winking owl","paraplegia/quadriplegia","anal wink","bulbocavernosus reflex","spinal shock","Cauda equina syndrome","saddle/perineal sensory loss","NOMS framework","stereotactic body radiotherapy","MRI with gadolinium","CT myelography","ESR","CRP","Intradural extramedullary tumours","Intramedullary lesions","SACRAL SPARING","Cervical spondylotic / degenerative cervical myelopathy","central cord syndrome","Conus medullaris syndrome","saddle anaesthesia"],
   "class": "non_infective",
   "system": "Neurology / Emergency",
   "coding": {
@@ -21,7 +22,7 @@
       "focalNeuroDeficit",
       "urinaryRetention"
     ],
-    "reasoningTemplate": "Back pain with limb weakness and bladder dysfunction is cord compression until proven otherwise — image urgently."
+    "reasoningTemplate": "Back pain with limb weakness and bladder dysfunction is cord compression until proven otherwise: image urgently."
   },
   "redFlags": [
     "Time-critical for neurological recovery; high-dose steroids if malignant"
@@ -183,6 +184,11 @@
         }
       ],
       "caption": "Clinical decision and evaluation pathway for spinal cord compression."
+    },
+    {
+      "id": "cord_compression-acute-spinal-cord-compression-mscc-ces-total-management-nice-2023",
+      "title": "Acute Spinal Cord Compression (MSCC / CES) Total Management (NICE 2023)",
+      "page": "/kb/pathways/acute-spinal-cord-compression-mscc-ces-total-management-nice-2023.html"
     }
   ],
   "tables": [
@@ -236,11 +242,6 @@
       "label": "Merck Manual Professional, Spinal Cord Compression",
       "url": "https://www.merckmanuals.com/professional/neurologic-disorders/spinal-cord-disorders/spinal-cord-compression",
       "kind": "web"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 377-2",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -749,6 +750,26 @@
           "label": "No"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "cord-compression-fig1",
+      "type": "image",
+      "title": "Spinal Cord Compression Pathophysiology",
+      "src": "v1/kb/media/cord-compression-fig1.webp",
+      "alt": "Sagittal and axial anatomical illustrations of metastatic spinal cord compression demonstrating a vertebral epidural mass causing severe cord displacement, venous congestion, and intramedullary cord oedema.",
+      "caption": "Illustration showing epidural tumour compressing the spinal cord with venous congestion and oedema. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "cord-compression-fig2",
+      "type": "image",
+      "title": "Spinal Cord Compression MRI",
+      "src": "v1/kb/media/cord-compression-fig2.webp",
+      "alt": "Sagittal spine MRI showing extradural soft tissue mass, effaced thecal sac, and intramedullary cord signal change.",
+      "caption": "Sagittal MRI showing extradural mass effacing thecal sac with cord signal change. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

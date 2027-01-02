@@ -1,6 +1,7 @@
 {
   "id": "abdominal_pelvic_and_retroperitoneal_trauma",
   "name": "Abdominal, Pelvic, and Retroperitoneal Trauma: Damage Control Surgery",
+  "hyTerms": ["Blunt abdominal trauma","Penetrating trauma","lethal triad of trauma","hypothermia","metabolic acidosis","coagulopathy","Damage control laparotomy","peritoneal packing","temporary abdominal closure","FAST examination","Morison pouch","Pringle maneuver","hepatoduodenal ligament","Zone 1","Zone 2","Zone 3","pelvic fractures","pelvic binder","Intra-abdominal bladder pressure","abdominal compartment syndrome","Intraperitoneal bladder rupture","Splenic rupture","internal iliac branch hemorrhage"],
   "aliases": [
     "Abdominal trauma",
     "FAST exam",
@@ -37,5 +38,23 @@
       "Pelvic anteroposterior radiograph and chest X-ray in the primary survey",
       "Intra-abdominal bladder pressure transduced via Foley catheter to detect abdominal compartment syndrome"
     ]
-  }
+  },
+  "figures": [
+    {
+      "id": "abdominal-pelvic-and-retroperitoneal-trauma-fig1",
+      "type": "image",
+      "title": "Abdominopelvic and Retroperitoneal Trauma",
+      "src": "v1/kb/media/abdominal-pelvic-and-retroperitoneal-trauma-fig1.webp",
+      "alt": "Coronal medical illustration of retroperitoneal trauma showing a right renal laceration with perirenal hematoma, central retroperitoneal hemorrhage, and an anterior pelvic ring fracture with hematoma.",
+      "caption": "Coronal anatomical diagram of renal laceration, perirenal hematoma, and pelvic fracture. Illustration: StewardMD original.",
+      "ar": 1.3405
+    }
+  ],
+  "algorithms": [
+    {
+      "id": "abdominal_pelvic_and_retroperitoneal_trauma-abdominal-pelvic-and-retroperitoneal-trauma-total-management-atls-wses",
+      "title": "Abdominal, Pelvic and Retroperitoneal Trauma Total Management (ATLS / WSES)",
+      "page": "/kb/pathways/abdominal-pelvic-and-retroperitoneal-trauma-total-management-atls-wses.html"
+    }
+  ]
 }

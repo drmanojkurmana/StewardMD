@@ -1,6 +1,7 @@
 {
   "id": "androgen_deficiency_aging_male",
   "name": "Androgen deficiency in the ageing male (late-onset hypogonadism)",
+  "hyTerms": ["Leydig cell number","luteinising hormone pulse amplitude","sex-hormone-binding globulin","type 2 diabetes","metabolic syndrome","reduced libido","spontaneous morning erections","Calculated free or bioavailable testosterone","haematocrit","prostate-specific antigen","prostate examination","erythrocytosis","untreated prostate or breast cancer","polycythaemia","untreated severe obstructive sleep apnoea","Exogenous testosterone suppresses spermatogenesis","gonadotropin-based treatment","pituitary mass","breast mass or gynaecomastia","hyperprolactinaemia","pituitary tumour","Luteinising hormone and follicle-stimulating hormone","Serum prolactin","haemochromatosis","Klinefelter syndrome","prolactinoma","phosphodiesterase-5 inhibitors","venesection","decompensated heart failure","fracture risk","early-morning testosterone"],
   "aliases": [
     "late-onset hypogonadism",
     "LOH",
@@ -67,7 +68,7 @@
     ],
     "crossLinks": [],
     "management": [
-      "Optimise reversible functional contributors first — weight reduction, glycaemic control in type 2 diabetes and treatment of the metabolic syndrome, which can restore endogenous testosterone before any replacement",
+      "Optimise reversible functional contributors first: weight reduction, glycaemic control in type 2 diabetes and treatment of the metabolic syndrome, which can restore endogenous testosterone before any replacement",
       "Testosterone replacement, by transdermal gel or intramuscular ester, in men with persistent characteristic symptoms and biochemically confirmed low early-morning testosterone",
       "Treat associated erectile dysfunction with phosphodiesterase-5 inhibitors alongside hormonal correction",
       "Preserve fertility with gonadotropin therapy rather than exogenous testosterone in men still seeking fatherhood, since replacement suppresses spermatogenesis",
@@ -114,6 +115,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of androgen deficiency in the ageing male (late-onset hypogonadism)."
+    },
+    {
+      "id": "androgen_deficiency_aging_male-male-hypogonadism-loh-total-management-endocrine-society-eau-aua-2024",
+      "title": "Male Hypogonadism (LOH) Total Management (Endocrine Society / EAU / AUA 2024)",
+      "page": "/kb/pathways/male-hypogonadism-loh-total-management-endocrine-society-eau-aua-2024.html"
     }
   ],
   "tables": [
@@ -161,11 +167,6 @@
       "id": "c1",
       "label": "Campbell-Walsh-Wein Urology / WHO laboratory manual for semen analysis",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 72-3",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -233,7 +234,7 @@
           "cite": "c1"
         }
       ],
-      "footnote": "Source states no numeric thresholds; cells use the source wording."
+      "footnote": "The reference states no numeric thresholds; cells use the reference wording."
     },
     {
       "id": "androgen_deficiency_aging_male-treatment",
@@ -501,6 +502,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "androgen-deficiency-aging-male-fig1",
+      "type": "image",
+      "title": "Late Onset Hypogonadism Overview",
+      "src": "v1/kb/media/androgen-deficiency-aging-male-fig1.webp",
+      "alt": "Flowchart for low testosterone workup plus HPG axis diagram with treatment gels injections and contraindication list",
+      "caption": "Flowchart plus HPG axis diagram with therapy and monitoring. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

@@ -1,6 +1,7 @@
 {
   "id": "lymphocytic_interstitial_pneumonia",
   "name": "Lymphocytic interstitial pneumonia",
+  "hyTerms": ["polyclonal proliferation","lymphocytes and plasma cells","pulmonary interstitium and alveolar septa","air trapping","HIV infection","autoimmune thyroid disease","cough and breathlessness","diffuse ground-glass opacity","thin-walled perivascular cysts","centrilobular nodules","septal thickening","dense polyclonal lymphoplasmacytic infiltrate","clonality studies","corticosteroids","HIV testing","transformation to lymphoma","Progressive respiratory failure","Misdiagnosing low-grade pulmonary lymphoma","HRCT thorax","anti-Ro/La antibodies","Schirmer test","Bronchoalveolar lavage","lymphocytosis","transfer factor","Follicular bronchiolitis","Hypersensitivity pneumonitis","azathioprine","mycophenolate","rituximab","transformation to pulmonary lymphoma","Pulmonary MALT lymphoma"],
   "aliases": [
     "LIP",
     "Lymphoid interstitial pneumonia"
@@ -107,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of lymphocytic interstitial pneumonia."
+    },
+    {
+      "id": "lymphocytic_interstitial_pneumonia-nonspecific-nsip-lymphocytic-interstitial-pneumonia-lip-total-management-ats-ers-chest",
+      "title": "Nonspecific (NSIP) & Lymphocytic Interstitial Pneumonia (LIP) Total Management (ATS / ERS / CHEST)",
+      "page": "/kb/pathways/nonspecific-nsip-lymphocytic-interstitial-pneumonia-lip-total-management-ats-ers-chest.html"
     }
   ],
   "tables": [
@@ -458,6 +464,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "lymphocytic-interstitial-pneumonia-fig1",
+      "type": "image",
+      "title": "Lymphocytic Interstitial Pneumonia Features",
+      "src": "v1/kb/media/lymphocytic-interstitial-pneumonia-fig1.webp",
+      "alt": "Diagram of lungs, an axial CT showing ground-glass opacity and perivascular cysts, and a histology view of alveolar septal lymphocytic infiltration.",
+      "caption": "Chest CT showing ground-glass opacities and cysts alongside histology demonstrating septal lymphocytic infiltrates. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

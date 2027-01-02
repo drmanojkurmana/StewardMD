@@ -1,0 +1,232 @@
+{
+  "id": "intermittent_explosive_disorder",
+  "name": "Intermittent explosive disorder",
+  "hyTerms": [
+    "Clinical interview, with an informant if possible",
+    "Substance and medicine history",
+    "Neurological assessment",
+    "Risk assessment",
+    "Antisocial or borderline personality disorder",
+    "Bipolar disorder",
+    "ADHD",
+    "Psychosis, intoxication or withdrawal",
+    "Brain injury or dementia",
+    "Cognitive behavioural therapy",
+    "Fluoxetine",
+    "Other medicines",
+    "Treat coexisting disorders",
+    "Safety plan"
+  ],
+  "aliases": [
+    "IED psychiatry",
+    "impulsive aggression disorder",
+    "explosive anger disorder"
+  ],
+  "class": "non_infective",
+  "system": "Psychiatry",
+  "specialty": "Psychiatry",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Comprehensive Review and Meta-Analysis of Psychological and Pharmacological Treatment for Intermittent Explosive Disorder. Clinical Psychology and Psychotherapy, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Repeated sudden outbursts of verbal or physical aggression far out of proportion to the trigger",
+      "Outbursts are impulsive, not planned or done for gain",
+      "Estimated to affect 4 to 6 percent depending on criteria, usually starting in the teens",
+      "Diagnose only when another disorder, substance or brain disease does not explain it better",
+      "Cognitive behavioural therapy has the best evidence for remission"
+    ],
+    "pathophysiology": "The cause is not fully understood. Mood, anxiety, attention and substance use disorders often coexist.",
+    "additionalDifferentials": [
+      "Antisocial or borderline personality disorder",
+      "Bipolar disorder: Aggression confined to manic episodes",
+      "Conduct disorder, ODD or disruptive mood dysregulation disorder: In the young",
+      "ADHD",
+      "Psychosis, intoxication or withdrawal",
+      "Brain injury or dementia"
+    ],
+    "additionalInvestigations": [
+      "Clinical interview, with an informant if possible: Frequency, triggers and harm caused",
+      "Substance and medicine history: Alcohol, stimulants or withdrawal",
+      "Neurological assessment: Head injury, seizures or dementia",
+      "Risk assessment: Harm to partner, children, self or others; access to weapons"
+    ],
+    "redFlags": [
+      "Threats or violence at home",
+      "Access to weapons",
+      "Suicidal thoughts",
+      "New aggression in an older adult"
+    ],
+    "prognosis": "Can persist and escalate without treatment, with harm to relationships, work and legal standing. Long-term outcome after treatment is not well studied.",
+    "pitfalls": [
+      "Diagnosing it without excluding alcohol, mood disorder or brain disease",
+      "Relying on medicine alone",
+      "Using benzodiazepines freely, which may add problems"
+    ],
+    "management": [
+      "Cognitive behavioural therapy: First line: relaxation, rethinking triggers, coping skills and relapse prevention",
+      "Fluoxetine: Most studied medicine; off-label, with a better response rate than placebo but no clear effect on overall aggression scores",
+      "Other medicines: Mood stabilisers have mixed results; valproate raised irritability in one study",
+      "Treat coexisting disorders: Especially depression and substance use",
+      "Safety plan: For the household"
+    ],
+    "references": [
+      "Comprehensive Review and Meta-Analysis of Psychological and Pharmacological Treatment for Intermittent Explosive Disorder. Clinical Psychology and Psychotherapy, 2025. https://pmc.ncbi.nlm.nih.gov/articles/PMC11740934/"
+    ],
+    "crossLinks": [
+      "oppositional_defiant_disorder",
+      "conduct_disorder",
+      "bipolar_disorder"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Comprehensive Review and Meta-Analysis of Psychological and Pharmacological Treatment for Intermittent Explosive Disorder. Clinical Psychology and Psychotherapy, 2025",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11740934/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "intermittent_explosive_disorder-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Clinical interview, with an informant if possible",
+          "cells": [
+            {
+              "text": "Frequency, triggers and harm caused"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Substance and medicine history",
+          "cells": [
+            {
+              "text": "Alcohol, stimulants or withdrawal"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Neurological assessment",
+          "cells": [
+            {
+              "text": "Head injury, seizures or dementia"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Risk assessment",
+          "cells": [
+            {
+              "text": "Harm to partner, children, self or others; access to weapons"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "intermittent_explosive_disorder-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Bipolar disorder",
+          "cells": [
+            {
+              "text": "Aggression confined to manic episodes"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Conduct disorder, ODD or disruptive mood dysregulation disorder",
+          "cells": [
+            {
+              "text": "In the young"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "intermittent_explosive_disorder-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Cognitive behavioural therapy",
+          "cells": [
+            {
+              "text": "First line: relaxation, rethinking triggers, coping skills and relapse prevention"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Fluoxetine",
+          "cells": [
+            {
+              "text": "Most studied medicine; off-label, with a better response rate than placebo but no clear effect on overall aggression scores"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Other medicines",
+          "cells": [
+            {
+              "text": "Mood stabilisers have mixed results; valproate raised irritability in one study"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Treat coexisting disorders",
+          "cells": [
+            {
+              "text": "Especially depression and substance use"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Safety plan",
+          "cells": [
+            {
+              "text": "For the household"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 {
   "id": "syringomyelia",
   "name": "Syringomyelia",
+  "hyTerms": ["dissociated sensory loss","cape-like distribution","Charcot joints","Chiari I malformation","craniocervical junction","anterior horn cells","decussating spinothalamic fibres","Painless burns","lower motor neuron signs","syringobulbia","bulbar dysfunction","posterior fossa decompression","MRI of the whole spine","Syrinx drainage or shunting","Neuropathic pain control","Serial MRI surveillance","Intramedullary spinal cord tumour","Motor neuron disease","CSF flow studies","sphincter disturbance","spinothalamic fibres","proprioception","neuropathic joint degeneration","anterior horns","syrinx"],
   "aliases": [
     "syrinx",
     "spinal cord cavitation",
@@ -106,6 +107,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of syringomyelia."
+    },
+    {
+      "id": "syringomyelia-syringomyelia-syringobulbia-total-management-cns-aans-international-chiari-syringomyelia-consensus",
+      "title": "Syringomyelia & Syringobulbia Total Management (CNS / AANS / International Chiari-Syringomyelia Consensus)",
+      "page": "/kb/pathways/syringomyelia-syringobulbia-total-management-cns-aans-international-chiari-syringomyelia-consensus.html"
     }
   ],
   "tables": [
@@ -477,6 +483,18 @@
       "alt": "Diagram showing a syrinx in the cervical spinal cord, Chiari I malformation, and a cross-section highlighting affected tracts, plus a patient with cape-like sensory loss.",
       "caption": "Syrinx in spinal cord, often with Chiari I, causes cape-like sensory loss. Illustration: StewardMD original.",
       "ar": 1.8349
+    },
+    {
+      "id": "syringomyelia-fig2",
+      "type": "image",
+      "title": "Cervical syrinx before and after filum terminale section",
+      "src": "v1/kb/media/syringomyelia-fig2.webp",
+      "alt": "Sagittal cervical MRI showing a longitudinal syrinx cavity in the expanded cord",
+      "caption": "Sagittal cervical spine MRI before and after filum terminale section showing a longitudinal T2-bright syrinx cavity within the expanded cervical cord, markedly smaller after surgery. Image: Chiari and Scoliosis and Syringomyelia Foundation, CC BY-SA 4.0, Wikimedia Commons.",
+      "ar": 0.9485,
+      "licence": "CC BY-SA 4.0",
+      "author": "Chiari and Scoliosis and Syringomyelia Foundation",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:RM_antes_y_después_de_la_sección_del_Filum_Terminale.png"
     }
   ]
 }

@@ -1,6 +1,7 @@
 {
   "id": "fourniers_gangrene",
   "name": "Fournier's gangrene",
+  "hyTerms": ["necrotising fasciitis","perineal, genital, and perianal region","polymicrobial","aerobic and anaerobic organisms","Diabetes mellitus","immunosuppression","Severe pain","skin discolouration","crepitus","foul-smelling discharge","subcutaneous gas","surgical debridement","broad-spectrum antibiotics","clindamycin","toxin suppression","haemodynamic resuscitation","vasopressors","septic shock","Pain out of proportion","thrombose subcutaneous vessels","multi-organ failure","colostomy","suprapubic catheter","hyperbaric oxygen","glycaemic control","Blood cultures","CT or plain imaging","Strangulated inguinoscrotal hernia","Simple cellulitis","Scrotal or epididymo-orchitis"],
   "aliases": [
     "Fournier gangrene",
     "necrotising fasciitis of the perineum",
@@ -68,7 +69,7 @@
       "Undertake emergency wide surgical debridement of all necrotic fascia and tissue, with planned repeat exploration and source control, as the definitive life-saving intervention",
       "Give broad-spectrum empirical antibiotics covering Gram-positive, Gram-negative and anaerobic organisms, with clindamycin added for toxin suppression, then narrow according to tissue and blood cultures",
       "Deliver haemodynamic resuscitation and sepsis care with intravenous fluids, vasopressors and multi-organ support in critical care",
-      "Control the predisposing condition — tighten glycaemic control in diabetes and address obesity, alcohol excess or immunosuppression",
+      "Control the predisposing condition: tighten glycaemic control in diabetes and address obesity, alcohol excess or immunosuppression",
       "Consider faecal or urinary diversion with a colostomy or suprapubic catheter to protect the healing perineum",
       "Support recovery with nutritional optimisation and adjunctive hyperbaric oxygen where accessible",
       "Arrange staged reconstructive and plastic surgery after sepsis resolution through a multidisciplinary team"
@@ -112,6 +113,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of fournier's gangrene."
+    },
+    {
+      "id": "fourniers_gangrene-fournier-gangrene-total-management-wses-idsa-eau-icmr",
+      "title": "Fournier Gangrene Total Management (WSES / IDSA / EAU / ICMR)",
+      "page": "/kb/pathways/fournier-gangrene-total-management-wses-idsa-eau-icmr.html"
     }
   ],
   "tables": [
@@ -423,6 +429,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "fourniers-gangrene-fig1",
+      "type": "image",
+      "title": "Fournier's Gangrene: Clinical & Imaging",
+      "src": "v1/kb/media/fourniers-gangrene-fig1.webp",
+      "alt": "A composite image showing severe perineal swelling and skin discoloration from Fournier's gangrene, alongside a CT scan highlighting subcutaneous gas in the affected tissues.",
+      "caption": "Clinical presentation and imaging of Fournier's gangrene, a surgical emergency. Illustration: StewardMD original.",
+      "ar": 1.8349
     }
   ]
 }

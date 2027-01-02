@@ -1,6 +1,7 @@
 {
  "id": "cervix_uterus_hpv_endometrial_leiomyoma",
  "name": "Cervical and Uterine Pathology: HPV, Carcinoma and Leiomyoma",
+ "hyTerms": ["E6 ubiquitinates p53","E7 frees E2F","unopposed estrogen","PTEN null clones","E6 p53","E7 Rb","Postcoital bleed","Postmenopausal bleed","chocolate cysts","Boggy uterus","Pipelle","transvaginal thickness","HSIL versus ASCUS","Endometrioid versus serous","Leiomyoma versus sarcoma","HPV DNA"],
  "aliases": [
   "HPV, Bethesda and screening",
   "Cervical carcinoma FIGO",
@@ -45,6 +46,18 @@
    "alt": "Diagram of female reproductive organs with insets showing cervical dysplasia histology, uterine leiomyoma, and ovarian chocolate cyst.",
    "caption": "Key pathologies: HPV dysplasia, uterine leiomyoma, and ovarian endometrioma. Illustration: StewardMD original.",
    "ar": 1.8349
+  }
+ ],
+ "algorithms": [
+  {
+   "id": "cervix_uterus_hpv_endometrial_leiomyoma-cervical-cancer-total-management-decision-tree",
+   "title": "Cervical Cancer Total Management Decision Tree",
+   "page": "/kb/pathways/cervical-cancer-total-management-decision-tree.html"
+  },
+  {
+   "id": "cervix_uterus_hpv_endometrial_leiomyoma-endometrial-cancer-total-management-decision-tree",
+   "title": "Endometrial Cancer Total Management Decision Tree",
+   "page": "/kb/pathways/endometrial-cancer-total-management-decision-tree.html"
   }
  ]
 }

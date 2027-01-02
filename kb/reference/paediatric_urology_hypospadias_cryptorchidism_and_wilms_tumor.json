@@ -1,6 +1,7 @@
 {
   "id": "paediatric_urology_hypospadias_cryptorchidism_and_wilms_tumor",
   "name": "Paediatric Urology, Hypospadias, Cryptorchidism, and Wilms Tumor",
+  "hyTerms": ["urethral folds","WT1 (11p13)","metanephric blastema","blastemal, epithelial, and stromal","Neonatal circumcision is strictly contraindicated","orchidopexy between 6 and 12 months","keyhole sign","Voiding cystourethrography (VCUG)","Diagnostic laparoscopy","inferior vena cava","smooth, firm flank mass","rarely crosses the midline","aged 2-4 years","Wilms tumor is strictly contraindicated","radical nephrectomy","calcified adrenal mass crossing aortic midline","elevated urinary catecholamines","Testicular retractile reflex","manual milking into scrotum","Posterior urethral valves"],
   "aliases": [
     "Hypospadias",
     "Cryptorchidism",
@@ -38,5 +39,23 @@
       "Diagnostic laparoscopy for impalpable undescended testicle",
       "Abdominal and chest CT for staging and inferior vena cava patency in Wilms tumor"
     ]
-  }
+  },
+  "figures": [
+    {
+      "id": "paediatric-urology-hypospadias-cryptorchidism-and-wilms-tumor-fig1",
+      "type": "image",
+      "title": "Paediatric Urological Conditions",
+      "src": "v1/kb/media/paediatric-urology-hypospadias-cryptorchidism-and-wilms-tumor-fig1.webp",
+      "alt": "Composite image showing hypospadias, undescended testis, keyhole sign on ultrasound for PUV, and a child with a Wilms tumor flank mass.",
+      "caption": "Key features of hypospadias, cryptorchidism, posterior urethral valves, and Wilms tumor. Illustration: StewardMD original.",
+      "ar": 1.8349
+    }
+  ],
+  "algorithms": [
+    {
+      "id": "paediatric_urology_hypospadias_cryptorchidism_and_wilms_tumor-wilms-tumour-nephroblastoma-total-management",
+      "title": "Wilms Tumour (Nephroblastoma) Total Management",
+      "page": "/kb/pathways/wilms-tumour-nephroblastoma-total-management.html"
+    }
+  ]
 }

@@ -1,6 +1,7 @@
 {
   "id": "hairy_cell_leukemia",
   "name": "Hairy cell leukaemia",
+  "hyTerms": ["BRAF V600E mutation","mature B lymphocytes","cytoplasmic projections","RAF-MEK-ERK","reticulin fibrosis","dry tap","splenic red pulp","splenomegaly","pancytopenia","monocytopenia","CD11c","CD25","CD103","CD123","annexin-A1","fried-egg appearance","Tartrate-resistant acid phosphatase","TRAP","purine analogues","cladribine","pentostatin","Rituximab","vemurafenib","splenic marginal zone lymphoma","Hairy cell leukaemia variant","Chronic lymphocytic leukaemia","splenic rupture","opportunistic infection","minimal residual disease","trephine biopsy"],
   "aliases": [
     "BRAF V600E-mutated hairy cell leukaemia",
     "HCL",
@@ -56,13 +57,14 @@
     ],
     "references": [
       "Williams Hematology",
-      "WHO Classification of Haematolymphoid Tumours"
+      "WHO Classification of Haematolymphoid Tumours",
+      "Tiacci E et al: Vemurafenib plus rituximab in refractory or relapsed hairy-cell leukemia. N Engl J Med 384:1810, 2021"
     ],
     "crossLinks": [],
     "management": [
       "Purine nucleoside analogue therapy with cladribine or pentostatin as the first-line mainstay, achieving durable remissions",
       "Rituximab combined with, or following, a purine analogue to deepen response and eradicate minimal residual disease",
-      "BRAF inhibitor therapy such as vemurafenib for relapsed or refractory disease harbouring the BRAF V600E mutation",
+      "BRAF inhibitor therapy for relapsed or refractory disease harbouring the BRAF V600E mutation, best given as vemurafenib with rituximab, which produced complete remission in 87% and undetectable minimal residual disease in 60% of 30 patients",
       "Defer treatment until cytopenias or symptomatic splenomegaly develop, observing asymptomatic patients",
       "Antimicrobial prophylaxis and vigilance for opportunistic infection because of the characteristic monocytopenia, with red cell and platelet transfusion support",
       "Consider splenectomy for massive or refractory symptomatic splenomegaly in selected patients",
@@ -107,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of hairy cell leukaemia."
+    },
+    {
+      "id": "hairy_cell_leukemia-hairy-cell-leukaemia-hcl-total-management",
+      "title": "Hairy Cell Leukaemia (HCL) Total Management",
+      "page": "/kb/pathways/hairy-cell-leukaemia-hcl-total-management.html"
     }
   ],
   "tables": [
@@ -154,16 +161,6 @@
       "id": "c1",
       "label": "Williams Hematology / WHO classification of haematolymphoid tumours",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table e21-3",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 59-3",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -652,6 +649,20 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "hairy-cell-leukemia-fig1",
+      "type": "image",
+      "title": "Hairy cell leukaemia blood film",
+      "src": "v1/kb/media/hairy-cell-leukemia-fig1.webp",
+      "alt": "Peripheral blood smear with hairy lymphocytes showing fine cytoplasmic projections.",
+      "caption": "Blood film showing lymphocytes with fine cytoplasmic hairy projections in hairy cell leukaemia. Image: Paulo Henrique Orlandi Mourao, CC BY-SA 3.0, Wikimedia Commons.",
+      "ar": 1.3358,
+      "licence": "CC BY-SA 3.0",
+      "author": "Paulo Henrique Orlandi Mourao",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hairy_cell_leukemia_smear_2009-08-20.JPG"
     }
   ]
 }

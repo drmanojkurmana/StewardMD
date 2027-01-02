@@ -1,6 +1,7 @@
 {
   "id": "rift_valley_fever",
   "name": "Rift Valley fever",
+  "hyTerms": ["phlebovirus","sub-Saharan Africa","Arabian Peninsula","epizootics","abattoir workers","hepatocellular necrosis","haemorrhagic fever","paramacular retinitis","permanent visual loss","RT-PCR","IgM/IgG","ribavirin","Crimean-Congo haemorrhagic fever","Ebola virus disease","disseminated intravascular coagulation","Leptospirosis","Malaria","Dengue","transaminases","Lumbar puncture","mosquito vector control","livestock vaccination","aerosol infectivity","viraemic animals"],
   "aliases": [
     "RVF",
     "Rift Valley fever virus infection",
@@ -108,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of rift valley fever."
+    },
+    {
+      "id": "rift_valley_fever-lassa-fever-rift-valley-fever-total-management-who-cdc-ncdc",
+      "title": "Lassa Fever & Rift Valley Fever Total Management (WHO / CDC / NCDC)",
+      "page": "/kb/pathways/lassa-fever-rift-valley-fever-total-management-who-cdc-ncdc.html"
     }
   ],
   "tables": [
@@ -401,6 +407,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "rift-valley-fever-fig1",
+      "type": "image",
+      "title": "Rift Valley Fever Pathogenesis",
+      "src": "v1/kb/media/rift-valley-fever-fig1.webp",
+      "alt": "Medical diagram showing mosquito vectors, livestock transmission, a negative-sense ssRNA virion, human visceral cutaway with hepatic necrosis and meningoencephalitis, and funduscopy depicting macular retinitis and vasculitis.",
+      "caption": "Diagram showing phlebovirus virion, mosquito vectors, hepatic necrosis, meningoencephalitis, and funduscopic retinitis. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

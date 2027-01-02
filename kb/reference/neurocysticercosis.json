@@ -1,6 +1,7 @@
 {
   "id": "neurocysticercosis",
   "name": "Neurocysticercosis",
+  "hyTerms": ["Taenia solium","oncospheres","cysticerci","acquired epilepsy in India","degenerating parenchymal cysts","racemose","arachnoiditis","vasculitis","cyst with a visible scolex","scolex","calcified lesions","perilesional inflammation","perilesional oedema","albendazole","praziquantel","corticosteroids","antiseizure medication","ocular cysts","Fundoscopy","intraventricular cysts","hydrocephalus","EITB","Tuberculoma","Cerebral toxoplasmosis","cysticercal encephalitis","endoscopic cyst removal","cerebrospinal fluid diversion","status epilepticus","hydatid cyst"],
   "aliases": [
     "NCC",
     "CNS cysticercosis",
@@ -60,12 +61,13 @@
     ],
     "references": [
       "Harrison's Principles of Internal Medicine, 22e",
-      "WHO guidelines"
+      "WHO guidelines",
+      "White AC Jr et al. Diagnosis and treatment of neurocysticercosis: 2017 IDSA and ASTMH clinical practice guidelines. Clin Infect Dis 66:e49, 2018."
     ],
     "crossLinks": [],
     "management": [
-      "Give antiparasitic therapy with albendazole, with or without praziquantel, to hasten resolution of viable parenchymal cysts",
-      "Co-administer corticosteroids with antiparasitic treatment to blunt the inflammatory reaction to dying cysts and control perilesional oedema",
+      "Give albendazole for 10 to 14 days for 1 or 2 viable parenchymal cysts, adding praziquantel when there are more than 2 viable cysts (IDSA/ASTMH 2017)",
+      "Start corticosteroids before antiparasitic treatment to blunt the inflammatory reaction to dying cysts and control perilesional oedema",
       "Control seizures with antiseizure medication, a mainstay for those presenting with epilepsy",
       "Exclude ocular cysticercosis by ophthalmological examination before starting antiparasitic therapy to avoid sight-threatening inflammation",
       "Manage extraparenchymal disease and hydrocephalus with neurosurgical intervention such as endoscopic cyst removal or cerebrospinal fluid diversion, often with prolonged antiparasitic and corticosteroid therapy",
@@ -103,7 +105,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: Give antiparasitic therapy with albendazole, with or without praziquantel, to hasten resolution of viable parenchymal cysts"
+          "action": "Targeted management: Give albendazole for 10 to 14 days for 1 or 2 viable parenchymal cysts, adding praziquantel when there are more than 2 viable cysts (IDSA/ASTMH 2017)"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -140,7 +142,7 @@
         ],
         [
           "Management Strategy",
-          "Give antiparasitic therapy with albendazole, with or without praziquantel, to hasten resolution of viable parenchymal cysts",
+          "Give albendazole for 10 to 14 days for 1 or 2 viable parenchymal cysts, adding praziquantel when there are more than 2 viable cysts (IDSA/ASTMH 2017)",
           "Core treatment modality"
         ],
         [
@@ -158,11 +160,6 @@
       "id": "c1",
       "label": "Harrison's Principles of Internal Medicine / WHO / India national programmes",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 220-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -371,7 +368,7 @@
           "cite": "c2"
         }
       ],
-      "footnote": "Footnote a of the source table is not shown on the page."
+      "footnote": "Footnote a of the reference table is not shown on the page."
     }
   ],
   "flowcharts": [
@@ -510,10 +507,10 @@
     {
       "id": "neurocysticercosis-fig1",
       "type": "image",
-      "title": "Neurocysticercosis Imaging Findings",
+      "title": "Neurocysticercosis MRI Spectrum",
       "src": "v1/kb/media/neurocysticercosis-fig1.webp",
-      "alt": "A composite image showing MRI and CT scans of neurocysticercosis, highlighting a parenchymal cyst with a scolex, multiple calcified lesions, and hydrocephalus caused by an extraparenchymal cyst.",
-      "caption": "Key MRI/CT findings: cysts, scolex, calcifications, hydrocephalus. Image: Rodrigo Bazan, Pedro Tadao Hamamoto Filho, Gustavo José Luvizutto, Hél, CC BY 4.0, Wikimedia Commons.",
+      "alt": "MRI brain images showing racemose cysts in basal cisterns, parenchymal cysts with scolex, intraventricular cyst causing hydrocephalus, and leptomeningeal enhancement in neurocysticercosis.",
+      "caption": "MRI demonstrates diverse manifestations of neurocysticercosis, including racemose and parenchymal forms. Image: Rodrigo Bazan, Pedro Tadao Hamamoto Filho, Gustavo José Luvizutto, Hél, CC BY 4.0, Wikimedia Commons.",
       "ar": 1.2791
     }
   ]

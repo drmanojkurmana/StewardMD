@@ -1,6 +1,7 @@
 {
   "id": "legionellosis",
   "name": "Legionellosis (Legionnaires' Disease)",
+  "hyTerms": ["L. pneumophila","serotype 1","cooling towers","Pontiac fever","hyponatremia","levofloxacin","azithromycin","buffered charcoal yeast extract","BCYE","Urinary antigen testing","Legionella-containing vacuoles","interferon-gamma","alveolar macrophages","atypical pneumonia","Winthrop-University Hospital Criteria","respiratory fluoroquinolone","intracellular organisms","Toll-like","NOD-like receptors","premise plumbing","Legionnaires' disease","health care-associated","Bronchoscopy","Direct fluorescent antibody testing"],
   "system": "Infectious Diseases",
   "class": "infective",
   "chapter": 164,
@@ -96,6 +97,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of legionellosis (legionnaires' disease)."
+    },
+    {
+      "id": "legionellosis-legionellosis-legionnaires-disease-total-management-idsa-ats-bts",
+      "title": "Legionellosis (Legionnaires' Disease) Total Management (IDSA / ATS / BTS)",
+      "page": "/kb/pathways/legionellosis-legionnaires-disease-total-management-idsa-ats-bts.html"
     }
   ],
   "tables": [
@@ -149,11 +155,6 @@
       "label": "CDC, Clinical Guidance for Legionella Infections, 2025",
       "kind": "web",
       "url": "https://www.cdc.gov/legionella/hcp/clinical-guidance/index.html"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 147-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -576,10 +577,10 @@
     {
       "id": "legionellosis-fig1",
       "type": "image",
-      "title": "Legionella Life Cycle & Pathogenesis",
+      "title": "Legionella intracellular replication",
       "src": "v1/kb/media/legionellosis-fig1.webp",
-      "alt": "Diagram illustrating the environmental cycle of Legionella bacteria in water systems, their transmission via aerosols, and subsequent intracellular replication within human alveolar macrophages.",
-      "caption": "Environmental reservoirs, transmission, and intracellular replication of Legionella in humans. Image: Informa UK Limited, trading as Taylor & Francis Group, CC BY 4.0, Wikimedia Commons.",
+      "alt": "Illustration of Legionella pneumophila phagocytosis, LCV formation, effector secretion, intracellular replication, and egress.",
+      "caption": "Diagram of Legionella pneumophila intracellular replication cycle within a host cell. Image: Informa UK Limited, trading as Taylor & Francis Group, CC BY 4.0, Wikimedia Commons.",
       "ar": 1.1696
     }
   ]

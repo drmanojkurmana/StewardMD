@@ -1,6 +1,7 @@
 {
   "id": "exfoliative_dermatitis",
   "name": "Exfoliative dermatitis (erythroderma workup)",
+  "hyTerms": ["erythema and scaling","dermatological emergency","cutaneous T-cell lymphoma","Sezary syndrome","islands of sparing","intense pruritus","high-output cardiac failure","transepidermal water loss","epidermal turnover","generalised inflammatory infiltrate","cutaneous vasodilatation","Peripheral oedema","hepatosplenomegaly","lymphadenopathy","hypothermia","Sezary cell count","peripheral blood flow cytometry","Serial skin biopsies","blood film","drug reaction with eosinophilia","Pityriasis rubra pilaris","erythrodermic psoriasis","culprit drug","liberal emollients","wet wraps"],
   "aliases": [
     "erythroderma",
     "exfoliative dermatitis",
@@ -109,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of exfoliative dermatitis (erythroderma workup)."
+    },
+    {
+      "id": "exfoliative_dermatitis-erythroderma-exfoliative-dermatitis-total-management-bad-aad-iadvl-india",
+      "title": "Erythroderma (Exfoliative Dermatitis) Total Management (BAD / AAD / IADVL India)",
+      "page": "/kb/pathways/erythroderma-exfoliative-dermatitis-total-management-bad-aad-iadvl-india.html"
     }
   ],
   "tables": [
@@ -156,11 +162,6 @@
       "id": "c1",
       "label": "Rook's Textbook of Dermatology",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 53-2",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -531,6 +532,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "exfoliative-dermatitis-fig1",
+      "type": "image",
+      "title": "Erythroderma: Clinical Features",
+      "src": "v1/kb/media/exfoliative-dermatitis-fig1.webp",
+      "alt": "A patient exhibiting widespread erythema and scaling across over ninety percent of their body, characteristic of exfoliative dermatitis.",
+      "caption": "Generalized erythema and scaling affecting most of the body surface in erythroderma. Illustration: StewardMD original.",
+      "ar": 1.8349
     }
   ]
 }

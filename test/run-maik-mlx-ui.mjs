@@ -63,8 +63,9 @@ let fails = 0; const ok = (c, m) => { console.log((c ? "PASS " : "FAIL ") + m); 
 
 /** A fresh document on the served origin with the stub bridge, then the real scripts. */
 async function boot({ platform, flag, pack, mlx = true }) {
-  await call("Page.navigate", { url: BASE + "googlefee613d97f77b414.html?" + Math.random() });
-  await sleep(300);
+  const q = String(Math.random());
+  await call("Page.navigate", { url: BASE + "googlefee613d97f77b414.html?" + q });
+  for (let i = 0; i < 100 && (await ev(`return document.readyState + location.search`)) !== "complete?" + q; i++) await sleep(100);   // a fixed 300 ms lost the page on a busy Mac
   return ev(`
     document.documentElement.innerHTML = '<head></head><body><div id="host"></div></body>';
     localStorage.clear();
@@ -163,8 +164,24 @@ try {
   // 6. A pack without an MLX build.
   await boot({ platform: "ios", flag: "1", pack: "maik-lite" });
   const t6 = await rowText();
-  ok(/Not available for the selected model/.test(t6), "pack without MLX: plain note");
+  ok(/Not available for the selected model\. Select MAiK Prime, MAiK Clinical or MAiK Clinical Compact to try it\./.test(t6), "pack without MLX: plain note names all MLX packs");
   ok(await btn('[data-me-mlx="get"]') === null, "pack without MLX: no Download button");
+
+  // 7. iPhone, flag on, MAiK Clinical Compact shares Clinical's download.
+  await boot({ platform: "ios", flag: "1", pack: "maik-clinical-compact" });
+  ok(/2\.67 GB/.test(await btn('[data-me-mlx="get"]') || ""), "Compact Download button shows Clinical MLX size (2.67 GB)");
+  await ev(`document.querySelector('[data-me-mlx="get"]').click(); return true;`);
+  let compactReady = false;
+  for (let i = 0; i < 80 && !compactReady; i++) { await sleep(100); compactReady = /Ready\. Answers on this phone use the faster engine/.test(await rowText()); }
+  ok(compactReady, "Compact flips to Ready once downloaded");
+  ok(await ev(`return window.SMD_MAIK_MODELS.mlxReady("maik-clinical")`) === true, "Clinical shares mlxReady true after Compact download");
+  ok(await ev(`return window.SMD_MAIK_MODELS.mlxReady("maik-clinical-compact")`) === true, "Compact mlxReady true");
+
+  // 8. Clinical Kompact V1 is listed under its own name and gets the plain no-MLX note (its MLX files do not exist).
+  await boot({ platform: "ios", flag: "1", pack: "clinical-kompact-v1" });
+  ok(/Clinical Kompact V1/.test(await ev(`return window.SMD_MAIK_ENGINE.options().map((o) => o.label).join()`) || ""), "Clinical Kompact V1 is on the model list");
+  ok(/Not available for the selected model\./.test(await rowText()), "Clinical Kompact V1: no faster-engine download offered");
+  ok(await ev(`localStorage.removeItem("stewardmd.maikPack"); await window.SMD_MAIK_ENGINE.selectOption("local:clinical-kompact-v1"); return window.SMD_MAIK_ENGINE.currentOptionId();`) === "local:clinical-kompact-v1", "picking it makes it the answering model");
 } catch (e) {
   ok(false, "harness error: " + (e && e.stack || e));
 } finally {

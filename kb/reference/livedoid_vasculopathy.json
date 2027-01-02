@@ -1,6 +1,7 @@
 {
   "id": "livedoid_vasculopathy",
   "name": "Livedoid vasculopathy",
+  "hyTerms": ["atrophie blanche","fibrin thrombi","hyaline thrombi","intravascular thrombosis","painful purpura and punched-out ulcers","lower legs, ankles, and feet","thrombophilia","antiphospholipid syndrome","aspirin","dipyridamole","pentoxifylline","intravenous immunoglobulin","leukocytoclastic","lipodermatosclerosis","Polyarteritis nodosa","Pyoderma gangrenosum","Cryoglobulins","duplex studies","smoking cessation","disproportionate, disabling pain"],
   "aliases": [
     "livedoid vasculitis",
     "atrophie blanche",
@@ -56,11 +57,12 @@
     ],
     "references": [
       "Rook's Textbook of Dermatology",
-      "Fitzpatrick's Dermatology in General Medicine"
+      "Fitzpatrick's Dermatology in General Medicine",
+      "Weishaupt C, Strolin A, Kahle B, et al. Anticoagulation with rivaroxaban for livedoid vasculopathy (RILIVA): a multicentre, single-arm, open-label, phase 2a, proof-of-concept trial. Lancet Haematol 2016;3:e72-e79"
     ],
     "crossLinks": [],
     "management": [
-      "Give antiplatelet and anticoagulant therapy (aspirin, dipyridamole, pentoxifylline or anticoagulation) to counter the fibrin-thrombus occlusion, the therapeutic mainstay",
+      "Give antiplatelet and anticoagulant therapy (aspirin, dipyridamole, pentoxifylline or anticoagulation, where rivaroxaban 10 mg twice daily reduced pain in a prospective phase 2 study) to counter the fibrin-thrombus occlusion, the therapeutic mainstay",
       "Screen for and treat any underlying thrombophilic or prothrombotic state",
       "Provide effective analgesia for the disproportionate, disabling pain, including neuropathic agents",
       "Deliver wound care and compression for lower-leg ulcers, treating secondary infection",
@@ -107,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of livedoid vasculopathy."
+    },
+    {
+      "id": "livedoid_vasculopathy-livedoid-vasculopathy-total-management-bad-aad-european-consensus",
+      "title": "Livedoid Vasculopathy Total Management (BAD / AAD / European Consensus)",
+      "page": "/kb/pathways/livedoid-vasculopathy-total-management-bad-aad-european-consensus.html"
     }
   ],
   "tables": [
@@ -485,6 +492,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "livedoid-vasculopathy-fig1",
+      "type": "image",
+      "title": "Livedoid Vasculopathy Lesions and Microvasculature",
+      "src": "v1/kb/media/livedoid-vasculopathy-fig1.webp",
+      "alt": "Illustration of a lower leg showing punched-out malleolar ulcers and stellate atrophie blanche scars, with a skin section depicting hyaline thrombosis of dermal vessels.",
+      "caption": "Diagram of atrophie blanche, malleolar ulcers, and dermal vessels with hyaline thrombi. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

@@ -185,12 +185,12 @@ test("ID-01 in discharge.js: a summary in hospital B never sends hospital A's st
 
 test("both real pages load hospital-auth.js before ward.js, and the site build ships it", () => {
   for (const page of ["index.html", "wardsynq/site/index.html"]) {
-    const html = src(page), a = html.indexOf('src="/hospital-auth.js');
-    for (const f of ["ward.js", "discharge.js"]) { const w = html.indexOf('src="/' + f); assert.ok(a > 0 && a < w, page + " " + f); }
+    const html = src(page), a = html.indexOf('"/hospital-auth.js?v=');
+    for (const f of ["ward.js", "discharge.js"]) { const w = html.indexOf('"/' + f + "?v="); assert.ok(a > 0 && a < w, page + " " + f); }
   }
-  assert.ok(src("index.html").indexOf('src="/hospital-auth.js') < src("index.html").indexOf('src="/queue.js'), "index.html queue.js");
+  assert.ok(src("index.html").indexOf('"/hospital-auth.js?v=') < src("index.html").indexOf('"/queue.js?v='), "index.html queue.js");
   const idx = src("index.html");
-  assert.ok(idx.indexOf('src="/hospital-auth.js') < idx.indexOf('src="/wardsynq-alert-ui.js') && idx.indexOf('src="/wardsynq-alert-ui.js') < idx.indexOf('src="/native-push.js'), "auth, then the alert screen, then native push");
+  assert.ok(idx.indexOf('"/hospital-auth.js?v=') < idx.indexOf('"/wardsynq-alert-ui.js?v=') && idx.indexOf('"/wardsynq-alert-ui.js?v=') < idx.indexOf('"/native-push.js?v='), "auth, then the alert screen, then native push");
   assert.match(src("scripts/build-wardsynq-site.sh"), /for f in hospital-auth\.js ward\.js/);
 });
 
@@ -435,8 +435,10 @@ async function signedInPhone(unregister, store) {
   return { ...box, order, tokB };
 }
 
-test("signing out of the account releases this phone at the workplace with the ACCOUNT credential, before Firebase signs out", async () => {
+test("signing out of the account releases this phone at the workplace with the credential it was bound with, before Firebase signs out", async () => {
+  for (const staff of [false, true]) {
   const { sb, calls, ls, order, tokB } = await signedInPhone({ status: 200, body: { ok: true, removed: 1 } });
+  if (!staff) ls.delete("smd_opd_staff_tok");
   assert.equal(calls.filter((c) => c.path === "/api/push/register-member").length, 0, "already bound with this token");
   const clicks = [];
   sb.document.addEventListener = (type, fn) => { if (type === "click") clicks.push(fn); };
@@ -448,12 +450,14 @@ test("signing out of the account releases this phone at the workplace with the A
   await settle();
   assert.deepEqual(order, ["unregister-member", "signOut", "reload"], "released while the account credential is still valid");
   const un = calls.find((c) => c.path === "/api/push/unregister-member");
-  assert.equal(un.headers.Authorization, "Bearer acct-jwt");
-  assert.equal(un.headers["X-Staff-Token"], undefined, "the account's own binding: a staff session for the same hospital is not what is signing out");
-  assert.notEqual(un.headers["X-Staff-Token"], tokB);
+  // Bound with the staff session when there is one for this hospital (headersFor), so released with it: that session ends too.
+  assert.equal(un.headers.Authorization, staff ? undefined : "Bearer acct-jwt");
+  assert.equal(un.headers["X-Staff-Token"], staff ? tokB : undefined);
+  assert.equal(ls.get("smd_opd_staff_tok"), undefined, "no staff session is left for the next person");
   assert.deepEqual({ orgId: un.body.orgId, token: un.body.token }, { orgId: "org-b", token: DEVICE });
   assert.equal(ls.get("smd_wsq_push_unbind_failed"), undefined, "a confirmed unbind leaves no failure behind");
   assert.equal(JSON.parse(ls.get("smd_wsq_push_orgs"))["org-b"], undefined);
+  }
 });
 
 test("a failed account-sign-out release is recorded and said on the next launch, never as removed; nothing bound means nothing sent", async () => {

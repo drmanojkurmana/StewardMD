@@ -1,6 +1,7 @@
 {
   "id": "ptsd",
   "name": "Post-traumatic stress disorder",
+  "hyTerms": ["amygdala responses","prefrontal inhibition","hippocampal changes","hypothalamic-pituitary-adrenal axis","noradrenergic stress responses","conditioned fear","hyperarousal","flashbacks","nightmares","avoidance of trauma reminders","negative alterations in mood and cognition","heightened arousal and reactivity","acute stress reaction","hypervigilance","exaggerated startle","trauma-focused CBT","eye movement desensitisation and reprocessing","SSRIs or SNRIs","prazosin","trauma-related nightmares","benzodiazepines are generally avoided","traumatic brain injury","Dissociative symptoms","delayed onset","Acute stress disorder","Suicide risk assessment","safety planning","Watchful waiting","psychoeducation","substance use"],
   "aliases": [
     "PTSD",
     "post traumatic stress disorder",
@@ -109,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of post-traumatic stress disorder."
+    },
+    {
+      "id": "ptsd-post-traumatic-stress-disorder-ptsd-total-management-va-dod-2023-apa-nice-ng116-ips",
+      "title": "Post-Traumatic Stress Disorder (PTSD) Total Management (VA/DoD 2023 / APA / NICE NG116 / IPS)",
+      "page": "/kb/pathways/post-traumatic-stress-disorder-ptsd-total-management-va-dod-2023-apa-nice-ng116-ips.html"
     }
   ],
   "tables": [
@@ -456,6 +462,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "ptsd-fig1",
+      "type": "image",
+      "title": "Post-Traumatic Stress Disorder Neurocircuitry",
+      "src": "v1/kb/media/ptsd-fig1.webp",
+      "alt": "Neuroanatomical diagram showing neural pathways connecting prefrontal cortex, amygdala, hippocampus, and locus coeruleus in post-traumatic stress disorder.",
+      "caption": "Sagittal brain diagram illustrating prefrontal cortex, amygdala, hippocampus, and locus coeruleus connections. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

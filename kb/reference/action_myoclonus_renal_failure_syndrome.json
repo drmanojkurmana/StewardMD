@@ -1,6 +1,7 @@
 {
   "id": "action_myoclonus_renal_failure_syndrome",
   "name": "Action myoclonus-renal failure syndrome",
+  "hyTerms": ["SCARB2","lysosomal integral membrane protein 2","LIMP-2","beta-glucocerebrosidase","focal segmental glomerulosclerosis","progressive myoclonus epilepsy","cortical hyperexcitability","proteinuria","sensorineural hearing loss","valproate","levetiracetam","clonazepam","piracetam","carbamazepine","phenytoin","renin-angiotensin system blockade","Unverricht-Lundborg","Lafora disease","sialidosis","MERRF","Neuronal ceroid lipofuscinoses","Electroencephalography","Renal biopsy"],
   "aliases": [
     "AMRF",
     "progressive myoclonus epilepsy type 4",
@@ -58,11 +59,12 @@
     ],
     "references": [
       "Adams and Victor's Principles of Neurology",
-      "Journal of Inherited Metabolic Disease"
+      "Journal of Inherited Metabolic Disease",
+      "MHRA guidance: valproate reproductive risks; two specialists for new patients under 55 (Jan 2024), contraception advice for men (Sep 2024), updated Feb and Sep 2025"
     ],
     "crossLinks": [],
     "management": [
-      "Symptomatic control of cortical myoclonus and seizures with agents such as valproate, levetiracetam, clonazepam or piracetam, avoiding aggravating sodium-channel blockers such as carbamazepine and phenytoin",
+      "Symptomatic control of cortical myoclonus and seizures with agents such as valproate, levetiracetam, clonazepam or piracetam, avoiding aggravating sodium-channel blockers such as carbamazepine and phenytoin; valproate needs the pregnancy prevention programme in girls and women who could become pregnant, and in the UK anyone under 55 starting it needs two specialists to agree that no other treatment is suitable",
       "Management of proteinuric focal segmental glomerulosclerosis with renin-angiotensin system blockade under nephrology co-care",
       "Renal replacement therapy by dialysis, and consideration of kidney transplantation, for progression to end-stage kidney failure",
       "Physiotherapy, occupational therapy and mobility and communication aids for progressive myoclonus and ataxia",
@@ -109,6 +111,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of action myoclonus-renal failure syndrome."
+    },
+    {
+      "id": "action_myoclonus_renal_failure_syndrome-action-myoclonus-renal-failure-syndrome-amrf-scarb2-limp2-total-management-kdigo-ilae-rare-neuro-nephro",
+      "title": "Action Myoclonus-Renal Failure Syndrome (AMRF / SCARB2-LIMP2) Total Management (KDIGO / ILAE / Rare Neuro-Nephro)",
+      "page": "/kb/pathways/action-myoclonus-renal-failure-syndrome-amrf-scarb2-limp2-total-management-kdigo-ilae-rare-neuro-nephro.html"
     }
   ],
   "tables": [
@@ -156,11 +163,6 @@
       "id": "c1",
       "label": "Adams and Victor's Principles of Neurology / Journal of Inherited Metabolic Disease",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 372-6",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -559,6 +561,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "action-myoclonus-renal-failure-syndrome-fig1",
+      "type": "image",
+      "title": "Action Myoclonus-Renal Failure Syndrome",
+      "src": "v1/kb/media/action-myoclonus-renal-failure-syndrome-fig1.webp",
+      "alt": "Medical illustration displaying cerebellar Purkinje cells accumulating storage pigment paired with renal cross section and glomerulus showing progressive glomerulosclerosis and tubular lysosomal dysfunction.",
+      "caption": "Brain and kidney illustration demonstrating Purkinje cell storage pigment and glomerular sclerosis. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

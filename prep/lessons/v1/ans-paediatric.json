@@ -3,7 +3,7 @@
  "module": "ans-paediatric",
  "subject": "anaesthesia",
  "title": "Paediatric and neonatal anaesthesia: key high-yield principles",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "Paediatric airways differ from adults. The larynx sits higher, at C3 to C4 in newborns, and is funnel shaped. The **cricoid cartilage** is the narrowest point until about 5 years of age, after which the glottis takes over. Infants are obligate nasal breathers until about 5 months, so nasal obstruction matters.",
@@ -32,6 +32,17 @@
       "Mouth and nose"
      ]
     ]
+   }
+  },
+  {
+   "tx": "The paired sagittal views compare infant and adult upper airways side by side. The infant **larynx** sits high at vertebral levels C3 to C4 while the adult larynx sits lower at C5 to C6. The infant channel below the **glottis** forms a funnel shaped subglottis with the **cricoid cartilage** as the narrowest point. Nasal blockage threatens infants because early life breathing passes mainly through the nose.",
+   "say": "Study the infant and adult airway drawings together. Notice the infant larynx placed higher at C3 to C4 and the narrow funnel shaped subglottis below the glottis with the cricoid as the tightest point. Recall that young infants breathe mainly through the nose, so nasal blockage can quickly cause distress. Contrast this with the lower adult larynx at C5 to C6 where the glottis is the narrowest point.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/ans-paediatric-gen1.webp",
+    "alt": "Paired sagittal drawings compare the high infant larynx with funnel shaped subglottis against the lower adult larynx.",
+    "caption": "Infant versus adult airway comparison Illustration: StewardMD original.",
+    "ar": 1.3393
    }
   },
   {
@@ -77,6 +88,51 @@
    "tx": "Neonates and young infants have high oxygen consumption and a higher metabolic rate than older children. Antagonise neuromuscular blockade in all neonates and small infants, even if they seem recovered, because rising work of breathing can cause fatigue. Post-intubation croup is managed with **racemic epinephrine** and steroids.",
    "say": "Neonates and young infants have a higher oxygen consumption and metabolic rate than older children. Reverse neuromuscular blockade in all neonates and small infants, even when they appear recovered, because rising work of breathing can cause fatigue. Post-intubation croup is managed with racemic epinephrine and steroids.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Neonates possess a relatively large tongue, cephalad larynx at C3-C4 level, omega-shaped epiglottis, and a funnel-shaped airway narrowest at the non-distensible cricoid ring. Pediatric cardiac output depends primarily on heart rate because the non-compliant myocardium has fixed stroke volume; bradycardia must be treated aggressively with atropine and oxygenation. Functional residual capacity is small while oxygen consumption is double that of adults, causing rapid desaturation during apnea. Inhalational induction with sevoflurane is standard.",
+   "say": "Neonates possess a relatively large tongue, cephalad larynx at C3-C4 level, omega-shaped epiglottis, and a funnel-shaped airway narrowest at the non-distensible cricoid ring. Pediatric cardiac output depends primarily on heart rate because the non-compliant myocardium has fixed stroke volume; bradycardia must be treated aggressively with atropine and oxygenation. Functional residual capacity is small while oxygen consumption is double that of adults, causing rapid desaturation during apnea. Inhalational induction with sevoflurane is standard.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Infant larynx vertebral level",
+      "C3-C4 compared to C5-C6 in adults"
+     ],
+     [
+      "Narrowest point of infant airway",
+      "Cricoid ring, unlike vocal cords in adults"
+     ],
+     [
+      "Pediatric oxygen consumption rate",
+      "6 to 8 mL/kg/min, double the adult rate"
+     ],
+     [
+      "Cardiac output determinant",
+      "Heart rate dependent due to fixed non-compliant stroke volume"
+     ],
+     [
+      "Pediatric bradycardia definition",
+      "Heart rate under 60 bpm requires chest compressions"
+     ],
+     [
+      "Uncuffed tube size formula",
+      "Age divided by 4 plus 4.0 mm"
+     ],
+     [
+      "Cuffed tube size formula",
+      "Age divided by 4 plus 3.5 mm"
+     ],
+     [
+      "Inhalational induction agent",
+      "Sevoflurane due to non-pungent odor and hemodynamic stability"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [

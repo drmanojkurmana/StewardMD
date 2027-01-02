@@ -1,6 +1,7 @@
 {
   "id": "acquired_perforating_dermatosis",
   "name": "acquired perforating dermatosis",
+  "hyTerms": ["transepidermal elimination","chronic kidney disease","diabetes mellitus","Koebnerisation","keratotic plug","umbilicated papules","Kyrle disease","reactive perforating collagenosis","perforating folliculitis","elastosis perforans serpiginosa","haemodialysis","diabetic nephropathy","narrowband ultraviolet B","prurigo nodularis","hypertrophic lichen planus","multiple keratoacanthomas","dermatofibromas","perforating granuloma annulare","gabapentinoids","itch-scratch cycle"],
   "aliases": [
     "acquired perforating disease",
     "perforating dermatosis of chronic renal failure and diabetes"
@@ -62,7 +63,7 @@
     ],
     "crossLinks": [],
     "management": [
-      "Optimise the underlying disorder — tight glycaemic control in diabetes and adequate dialysis or renal transplantation in chronic kidney disease",
+      "Optimise the underlying disorder: tight glycaemic control in diabetes and adequate dialysis or renal transplantation in chronic kidney disease",
       "Control the driving pruritus with emollients, topical corticosteroids, gabapentinoids and narrowband UVB phototherapy",
       "Topical keratolytics and retinoids to address the hyperkeratotic plugs",
       "Interrupt the itch-scratch cycle to limit Koebnerisation and formation of new lesions",
@@ -108,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of acquired perforating dermatosis."
+    },
+    {
+      "id": "acquired_perforating_dermatosis-acquired-perforating-dermatosis-kyrle-reactive-perforating-collagenosis-total-management-aad-bad-iadvl",
+      "title": "Acquired Perforating Dermatosis (Kyrle / Reactive Perforating Collagenosis) Total Management (AAD / BAD / IADVL)",
+      "page": "/kb/pathways/acquired-perforating-dermatosis-kyrle-reactive-perforating-collagenosis-total-management-aad-bad-iadvl.html"
     }
   ],
   "tables": [
@@ -429,6 +435,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "acquired-perforating-dermatosis-fig1",
+      "type": "image",
+      "title": "Acquired Perforating Dermatosis Histopathology",
+      "src": "v1/kb/media/acquired-perforating-dermatosis-fig1.webp",
+      "alt": "Cross sectional skin diagram showing a cup shaped depression containing a keratotic plug, epidermal hyperplasia, and collagen fibers perforating into the epidermis with dermal inflammation.",
+      "caption": "Skin block illustration showing crateriform depression, central keratotic plug, and trans-epidermal collagen elimination. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

@@ -82,7 +82,7 @@
         n.onclick = function () { try { routeUrl(url); window.focus(); } catch (e) {} };
         return;
       }
-      if (window.SMD_toast) window.SMD_toast((title ? title + " — " : "") + (body || ""));
+      if (window.SMD_toast) window.SMD_toast((title ? title + "\n" : "") + (body || ""));
     } catch (e) { try { if (window.SMD_toast) window.SMD_toast(body || title || "New lab"); } catch (x) {} }
   };
 
@@ -142,7 +142,7 @@
       var m = ua.match(/OS (\d+[_.]\d+(?:[_.]\d+)?) like Mac OS X/) || ua.match(/Android (\d+(?:\.\d+)*)/);
       if (m) os = m[1].replace(/_/g, ".");
     } catch (e) {}
-    var model = /iPad/.test(ua) ? "iPad" : /iPhone/.test(ua) ? "iPhone" : /Android/.test(ua) ? "Android" : null;
+    var model = (/iPad/.test(ua) || (/Macintosh/.test(ua) && (navigator.maxTouchPoints || 0) > 1)) ? "iPad" : /iPhone/.test(ua) ? "iPhone" : /Android/.test(ua) ? "Android" : null;
     var app = null;
     try { app = (window.SMD_BUILD || (document.querySelector('script[src*="app.js"]') || {}).getAttribute
       && (document.querySelector('script[src*="app.js"]').getAttribute("src") || "").split("?v=")[1]) || null; } catch (e) {}
@@ -164,12 +164,17 @@
    * (POST /api/push/unregister-member) when a staff session signs out. Each request carries that
    * hospital's own credential (hospital-auth.js), never whichever token happens to be stored.
    * localStorage smd_wsq_push_orgs = { orgId: tail of the token it was bound with, "" = pending }.
-   * Inert unless smd_wsq_push is on. */
+   * smd_wsq_push is ON unless the person turned it off on this phone (status/setOn below), so joining a
+   * hospital is enough; off binds nothing and releases what was bound. */
   var LS_WSQ = "smd_wsq_push_orgs";
+  // The person turned ALL StewardMD notifications off on this phone (not merely never turned them on).
+  var LS_OFF = "smd_push_off";
+  function pushRefused(v) { try { if (v === undefined) return localStorage.getItem(LS_OFF) === "1"; if (v) localStorage.setItem(LS_OFF, "1"); else localStorage.removeItem(LS_OFF); } catch (e) {} return false; }
   function wsqOn() { try { return !!(window.SMD_WARDSYNQ_FLAGS && SMD_WARDSYNQ_FLAGS.get("smd_wsq_push")); } catch (e) { return false; } }
   function wsqBound() { try { var o = JSON.parse(localStorage.getItem(LS_WSQ) || "{}"); return o && typeof o === "object" ? o : {}; } catch (e) { return {}; } }
   function wsqSave(o) { try { localStorage.setItem(LS_WSQ, JSON.stringify(o)); } catch (e) {} }
   function wsqToast(msg) { try { if (window.toast) window.toast(msg); else if (window.SMD_toast) window.SMD_toast(msg); } catch (e) {} }
+  var BLOCKED = "Critical alerts cannot arrive: notifications are blocked for StewardMD on this phone. Turn them on in the phone's settings.";
   var NOT_REMOVED = "This phone may still receive this hospital's alerts. Ask the hospital admin to reset your access.";
   // -> Promise<{ok, status, error}>. The credential is read synchronously, before a caller signs out.
   // accountOnly: the StewardMD account's bearer and nothing else (its own sign-out; a staff session stays).
@@ -192,7 +197,7 @@
       if (b[orgId] === undefined) { b[orgId] = ""; wsqSave(b); }
       // The registration listener binds it once the device token arrives.
       return window.SMD_enableNativePush().then(function (on) {
-        if (!on && explicit) wsqToast("Turn on notifications for StewardMD to receive this hospital's critical-result alerts.");
+        if (!on && explicit) wsqToast(BLOCKED);
         return { ok: false, error: on ? "pending" : "notifications_off" };
       });
     }
@@ -207,19 +212,56 @@
       return r;
     });
   }
-  function wsqUnbind(orgId) {
+  function wsqUnbind(orgId, quiet) {
     var b = wsqBound();
     if (!orgId || b[orgId] === undefined) return Promise.resolve({ ok: true, unchanged: true });
     delete b[orgId]; wsqSave(b);
-    if (!_token) { wsqToast(NOT_REMOVED); return Promise.resolve({ ok: false, error: "no_token" }); }
-    return memberCall("unregister-member", orgId).then(function (r) { if (!r.ok) wsqToast(NOT_REMOVED); return r; });
+    if (!_token) { if (!quiet) wsqToast(NOT_REMOVED); return Promise.resolve({ ok: false, error: "no_token" }); }
+    return memberCall("unregister-member", orgId).then(function (r) { if (!r.ok && !quiet) wsqToast(NOT_REMOVED); return r; });
   }
   // Every hospital this phone should be bound to: the ones it was bound for, and the one it works in now.
   function wsqRebindAll() {
-    if (!wsqOn()) return;
+    // Turned off here while a hospital could not be told: keep trying to take this phone off it.
+    if (!wsqOn()) { wsqReleaseAll(true); return; }
     var b = wsqBound(), cur = window.SMD_HOSPITAL_AUTH ? SMD_HOSPITAL_AUTH.currentOrg() : "";
     if (cur && b[cur] === undefined) b[cur] = "";
     Object.keys(b).forEach(function (orgId) { wsqBind(orgId, false); });
+  }
+  /* This phone leaves every hospital it is bound to. One that could not be told stays on the list (as
+   * pending), so the next registration tries again; a hospital that says this person is not a member has
+   * nobody here to alert. -> Promise<bool all released>. */
+  function wsqReleaseAll(quiet) {
+    return Promise.all(Object.keys(wsqBound()).map(function (orgId) {
+      return wsqUnbind(orgId, quiet).then(function (r) {
+        if (!r.ok && r.status !== 403 && r.status !== 404) { var b = wsqBound(); b[orgId] = ""; wsqSave(b); }
+        return !!r.ok;
+      });
+    })).then(function (all) { return all.every(Boolean); });
+  }
+  /* What the person can be told about critical alerts on THIS phone, for one hospital:
+   *   on       this phone is registered with that hospital, and the phone lets notifications through
+   *   off      the person turned them off (here, or all StewardMD notifications)
+   *   blocked  the phone's own settings refuse notifications: nothing can arrive whatever is chosen here
+   *   pending  not off, but not registered yet (never asked, no device token yet, or the hospital refused)
+   * Never "on" from a setting alone. */
+  function wsqStatus(orgId) {
+    var id = orgId || (window.SMD_HOSPITAL_AUTH ? SMD_HOSPITAL_AUTH.currentOrg() : "");
+    var ask = Promise.resolve(null);
+    try { ask = plugin().checkPermissions(); } catch (e) {}
+    return ask.then(function (p) { return (p && p.receive) || ""; }, function () { return ""; }).then(function (perm) {
+      var tail = wsqBound()[id];
+      var state = !wsqOn() || pushRefused() ? "off" : perm === "denied" ? "blocked"
+        : perm === "granted" && tail && (!_token || tail === _token.slice(-12)) ? "on" : "pending";
+      return { state: state, orgId: id, permission: perm || "unknown" };
+    });
+  }
+  /* The person's own switch. Off is saved first, so a failed release never leaves alerts on. */
+  function wsqSetOn(on, orgId) {
+    var F = window.SMD_WARDSYNQ_FLAGS;
+    if (!F || !F.set("smd_wsq_push", !!on)) { wsqToast("This could not be saved on this phone. Try again."); return wsqStatus(orgId); }
+    var id = orgId || (window.SMD_HOSPITAL_AUTH ? SMD_HOSPITAL_AUTH.currentOrg() : "");
+    return (on ? window.SMD_enableNativePush().then(function (ok) { if (!ok) { wsqToast(BLOCKED); return null; } return wsqBind(id, true); }) : wsqReleaseAll())
+      .then(function () { return wsqStatus(id); });
   }
   /* Signing out of the StewardMD ACCOUNT (not a staff session). Its binding at the hospital this phone works
    * in is released first, with the account's own bearer while it is still valid; signout-fix.js, verify.js
@@ -244,7 +286,7 @@
     try { rec = JSON.parse(localStorage.getItem(LS_UNBIND_FAILED) || "null"); localStorage.removeItem(LS_UNBIND_FAILED); } catch (e) {}
     if (rec && rec.orgId) wsqToast("When you signed out, this phone could not be taken off a hospital's critical-result alerts, so it may still receive them. Ask the hospital admin to reset your access.");
   }
-  window.SMD_WSQ_PUSH = { bind: wsqBind, unbind: wsqUnbind, bound: wsqBound, accountSignOut: wsqAccountSignOut };
+  window.SMD_WSQ_PUSH = { bind: wsqBind, unbind: wsqUnbind, bound: wsqBound, accountSignOut: wsqAccountSignOut, status: wsqStatus, setOn: wsqSetOn };
   setTimeout(wsqSayUnbindFailed, 3000);   // after app.js has put up its toast
 
   function wireListeners() {
@@ -289,7 +331,7 @@
         if (D && D.enabled() && document.visibilityState === "visible") {
           D({ title: title, message: body, symbol: "bell", haptic: true, duration: 5200, onPress: function () { routeTap(d); } });
         } else if (window.SMD_localNotify) window.SMD_localNotify(title, body, url);
-        else if (window.SMD_toast) window.SMD_toast(title + " — " + body);
+        else if (window.SMD_toast) window.SMD_toast(title + "\n" + body);
         if (window.SMD_refreshNotifBadge) window.SMD_refreshNotifBadge();
       } catch (x) {}
     });
@@ -374,6 +416,7 @@
         perm = await P.requestPermissions();
       }
       if (!perm || perm.receive !== "granted") { flag(null); return false; }
+      pushRefused(false);
       await P.register();                    // triggers the "registration" listener above
       return true;
     } catch (e) { return false; }
@@ -381,7 +424,9 @@
 
   // Forget this device on the server so it stops receiving pushes.
   window.SMD_disableNativePush = async function () {
-    flag(null);
+    flag(null); pushRefused(true);
+    // The hospitals are told too: otherwise their coverage counts a phone that can no longer be reached.
+    try { await wsqReleaseAll(); } catch (e) {}
     if (!_token) return true;
     try {
       await fetch(api("/api/push/unregister-native"), {
@@ -406,8 +451,8 @@
         try {
           var ex = (a && a.notification && a.notification.extra) || {};
           // PrepNucleus daily reminder (prep-native.js): extra.route opens that screen through home.js's router.
-          // Nudges (prep-nudges.js) carry extra.prep, the PREP.open options for the exact screen.
-          if (ex.route && window.SMD_openRoute) { window.SMD_openRoute(ex.route, ex.prep); return; }
+          // Nudges (prep-nudges.js) carry extra.prep; digest reminders (digest.js) carry extra.slot.
+          if (ex.route && window.SMD_openRoute) { window.SMD_openRoute(ex.route, ex.prep || (ex.slot ? { slot: ex.slot } : undefined)); return; }
           routeUrl(ex.url);
         } catch (x) {}
       });
@@ -415,6 +460,11 @@
   } catch (e) {}
   // If the user already enabled it on a previous launch, re-register silently to refresh the token.
   if (window.SMD_nativePushOn()) { try { plugin().register(); } catch (e) {} }
+  /* A hospital was chosen before critical alerts were on by default: register now if the phone already
+   * allows notifications. Never a permission prompt at launch; the ward screen offers that. */
+  else if (wsqOn() && !pushRefused() && window.SMD_HOSPITAL_AUTH && SMD_HOSPITAL_AUTH.currentOrg()) {
+    try { plugin().checkPermissions().then(function (p) { if (p && p.receive === "granted") plugin().register(); }, function () {}); } catch (e) {}
+  }
 
   // Re-register when the signed-in account changes, so the device's token is
   // re-scoped to the current doctor (and un-scoped to guest on sign-out). This is

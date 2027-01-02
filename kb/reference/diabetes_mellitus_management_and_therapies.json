@@ -1,6 +1,7 @@
 {
   "id": "diabetes_mellitus_management_and_therapies",
   "name": "Diabetes Mellitus: Management and Therapies",
+  "hyTerms": ["osmotic diuresis","high-anion-gap metabolic acidosis","low insulin-to-glucagon ratio","hepatic gluconeogenesis","free fatty acids","ketone body formation","C-reactive protein","ambulatory glucose profile","glucose management indicator","time-in-range","beta-hydroxybutyrate","urine nitroprusside assays","Ketosis-prone diabetes","euglycemic DKA","SGLT-2 inhibitor therapy","Kussmaul respirations","fruity (acetone) breath odor","cerebral edema","hypoglycemia unawareness","NICE-SUGAR trial","Sliding-scale insulin alone","corrected sodium calculation","G6PD variants","Fructosamine or glycated albumin","Alcoholic ketoacidosis","Starvation ketosis","basal-bolus insulin","GLP-1 receptor agonists","hyperamylasemia in DKA","Serum lipase","prerenal azotemia","DCCT/EDIC"],
   "system": "Endocrine/Metabolic",
   "class": "non_infective",
   "chapter": 416,
@@ -90,12 +91,13 @@
       "Harrison 22e p.3217",
       "Harrison 22e p.3218",
       "Harrison 22e p.3219",
-      "Harrison 22e p.3220"
+      "Harrison 22e p.3220",
+      "ADA Standards of Care in Diabetes 2026 (Diabetes Care, Jan 2026): automated insulin delivery preferred in type 1; GLP-1 RA or dual GIP and GLP-1 RA for type 2 with obesity"
     ],
     "crossLinks": [],
     "management": [
       "Set individualised glycaemic goals guided by HbA1c, more lenient with frailty, hypoglycaemia unawareness or limited life expectancy, and targeting time-in-range",
-      "Type 2 pharmacotherapy stepped from metformin with addition of SGLT2 inhibitors or GLP-1 receptor agonists for cardiorenal benefit; type 1 requires basal-bolus insulin or pump therapy",
+      "Type 2 pharmacotherapy stepped from metformin with addition of SGLT2 inhibitors or GLP-1 receptor agonists for cardiorenal benefit, choosing a GLP-1 receptor agonist or the dual GIP and GLP-1 agonist tirzepatide when weight loss is also a goal; type 1 requires basal-bolus insulin, with automated insulin delivery (a pump linked to a glucose sensor) now the preferred method where available",
       "Continuous or capillary glucose monitoring with structured self-management education",
       "Diabetic ketoacidosis: intravenous fluid resuscitation, an insulin infusion and careful potassium replacement, with treatment of the precipitant",
       "Hyperosmolar hyperglycaemic state: aggressive fluid replacement, insulin and electrolyte correction with attention to thromboprophylaxis",
@@ -135,6 +137,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of diabetes mellitus: management and therapies."
+    },
+    {
+      "id": "diabetes_mellitus_management_and_therapies-type-2-diabetes-mellitus-total-management",
+      "title": "Type 2 Diabetes Mellitus Total Management",
+      "page": "/kb/pathways/type-2-diabetes-mellitus-total-management.html"
     }
   ],
   "tables": [
@@ -305,7 +312,7 @@
             {
               "text": ">3.0",
               "op": ">",
-              "value": 3.0
+              "value": 3
             },
             {
               "text": "{{hy:Prefer blood BHB over urine nitroprusside}}"
@@ -418,7 +425,7 @@
           "cite": "c1"
         }
       ],
-      "footnote": "Values the sources did not state are left out."
+      "footnote": "Values the references did not state are left out."
     },
     {
       "id": "diabetes_mellitus_management_and_therapies-treatment",
@@ -739,6 +746,17 @@
           "label": "No"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "diabetes-mellitus-management-and-therapies-fig1",
+      "type": "image",
+      "title": "Antidiabetic Medication Target Organs",
+      "src": "v1/kb/media/diabetes-mellitus-management-and-therapies-fig1.webp",
+      "alt": "Medical illustration displaying target organs for antidiabetic therapies: liver gluconeogenesis, pancreatic insulin secretion, skeletal muscle glucose uptake, and renal glucose excretion.",
+      "caption": "Anatomical diagram of liver, pancreas, skeletal muscle, and kidney antidiabetic therapeutic targets. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

@@ -145,6 +145,7 @@ public class WatchBridgePlugin: CAPPlugin, CAPBridgedPlugin {
         let s = WCSession.default
         call.resolve([
             "supported": true,
+            "receipt": relay.receiptStatus(),
             "paired": s.isPaired,
             "watchAppInstalled": s.isWatchAppInstalled,
             "complicationEnabled": s.isComplicationEnabled,
@@ -215,7 +216,10 @@ public class WatchBridgePlugin: CAPPlugin, CAPBridgedPlugin {
         if let r = role { context["role"] = r }
         if let c = calcDefsData { context["calcDefs"] = c }
 
-        relay.updateContext(context)
+        context["snapshotReady"] = call.getBool("snapshotReady") ?? false
+        context["privateMode"] = call.getBool("privateMode") ?? false
+        context["homeTool"] = call.getString("homeTool") ?? "calculators"
+        guard relay.updateContext(context) else { call.reject("Watch transfer failed"); return }
 
         // Refresh the iOS home-screen widgets promptly when a fresh glance is published (otherwise they
         // wait for the 30-min timeline floor). No-op when no widgets are installed.
@@ -240,7 +244,7 @@ public class WatchBridgePlugin: CAPPlugin, CAPBridgedPlugin {
         }
         // Privacy: clear the on-device Code Blue log on sign-out (design §10).
         DispatchQueue.main.async { CodeBlueLiveModel.shared.clearLocal() }
-        relay.updateContext(["cleared": true])
+        guard relay.updateContext(["cleared": true]) else { call.reject("Watch clear failed"); return }
         call.resolve()
     }
 
@@ -382,9 +386,15 @@ public class WatchBridgePlugin: CAPPlugin, CAPBridgedPlugin {
             guard let self = self, let presenter = self.bridge?.viewController else {
                 call.reject("no-vc"); return
             }
+            let uid = call.getString("uid") ?? ""
+            let gid = call.getString("gid") ?? ""
+            let pid = call.getString("pid") ?? ""
+            let label = call.getString("chartLabel") ?? ""
             let root = CommandCenterView(
+                chartLabel: label,
                 onExport: { [weak self] detail in
-                    self?.notifyListeners("codeBlueExport", data: ["detail": detail])
+                    self?.notifyListeners("codeBlueExport", data: ["detail": detail, "uid": uid,
+                                                                    "gid": gid, "pid": pid, "chartLabel": label])
                 },
                 onClose: { presenter.presentedViewController?.dismiss(animated: true) }
             )

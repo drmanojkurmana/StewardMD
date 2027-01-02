@@ -3,7 +3,7 @@
  "module": "mderm-hair-nail",
  "subject": "mrcp-dermatology",
  "title": "Hair, nail and pigmentation disorders: a high-yield overview",
- "minutes": 7,
+ "minutes": 8,
  "steps": [
   {
    "tx": "Hair loss is classified first by whether the scalp is scarred. **Non-scarring** causes include telogen effluvium, alopecia areata and androgenetic alopecia, while scarring types destroy the follicle permanently. Telogen effluvium is diffuse shedding about 2 to 3 months after a trigger such as fever, surgery, childbirth or crash dieting. A positive pull test and a normal scalp support the diagnosis, and most cases settle within months once the trigger has passed.",
@@ -48,6 +48,17 @@
    "tx": "**Alopecia areata** is an organ-specific autoimmune disorder in which T lymphocytes attack anagen follicles. Because the follicles survive, regrowth is possible. Exclamation mark hairs at the margins signal active disease. It is linked with atopy, thyroid disease, vitiligo and Down syndrome. Nail pitting or onycholysis, extensive scalp involvement and early onset predict a less favourable course and recurrence.",
    "say": "Alopecia areata is an organ-specific autoimmune disorder in which T lymphocytes attack growing follicles. Because the follicles survive, regrowth is possible. Exclamation mark hairs at the margins signal active disease. It is linked with atopy, thyroid disease, vitiligo and Down syndrome. Nail pitting or onycholysis, extensive scalp involvement and early onset predict a less favourable course and recurrence.",
    "vis": null
+  },
+  {
+   "tx": "The image shows a smooth round scalp patch without scarring plus a magnified inset of broken hairs. **Alopecia areata** is an autoimmune attack on growing follicles that spares the follicle itself, so **regrowth** is possible. **Exclamation mark hairs** at the margin signal active disease. Look for atopy, thyroid disease and **vitiligo**, and warn that extensive disease may recur.",
+   "say": "This image shows a smooth round hairless scalp patch with a magnified inset of short broken hairs. Alopecia areata is an autoimmune attack on growing follicles, and because the follicles survive, regrowth is possible. Exclamation mark hairs at the edge signal active disease. Check for linked conditions such as thyroid disease and vitiligo, and explain that extensive patches may recur.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/mderm-hair-nail-gen1.webp",
+    "alt": "Smooth round hairless scalp patch with a magnified inset of broken hairs.",
+    "caption": "Alopecia areata scalp patch with broken regrowing hairs. Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
   },
   {
    "tx": "**Vitiligo** is an acquired loss of epidermal melanocytes that produces well-demarcated amelanotic macules, often on the hands, face, around the mouth and eyes. Cytotoxic CD8 positive T cells are thought to target melanocyte antigens. Wood's lamp accentuates the depigmentation. Limited disease may respond to topical corticosteroids or topical calcineurin inhibitors, while widespread or progressive disease is often treated with narrowband UVB phototherapy.",
@@ -134,6 +145,51 @@
    "tx": "**Nail disorders** need careful assessment. **Onychomycosis**, most often caused by dermatophytes such as Trichophyton rubrum, is confirmed by sending clippings for microscopy and culture before systemic therapy. **Psoriatic nail disease** causes pitting, onycholysis and the oil-drop sign, and suggests psoriatic arthritis when distal joints are affected. **Longitudinal melanonychia** needs urgent referral if the band widens or extends to the proximal nail fold, which is the Hutchinson sign of subungual melanoma.",
    "say": "Nail disorders need careful assessment. Onychomycosis, most often caused by dermatophytes such as Trichophyton rubrum, is confirmed by sending clippings for microscopy and culture before systemic therapy. Psoriatic nail disease causes pitting, onycholysis and the oil-drop sign, and suggests psoriatic arthritis when distal joints are affected. Longitudinal melanonychia needs urgent referral if the band widens or extends to the proximal nail fold, which is the Hutchinson sign of subungual melanoma.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Telogen effluvium sheds diffusely two to three months after a trigger with a positive pull test. Exclamation mark hairs mark active alopecia areata at patch margins. A widening nail pigment band reaching the fold is Hutchinson sign and needs urgent referral.",
+   "say": "High-yield for the exam: Telogen effluvium sheds diffusely two to three months after a trigger with a positive pull test. Exclamation mark hairs mark active alopecia areata at patch margins. A widening nail pigment band reaching the fold is Hutchinson sign and needs urgent referral.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Telogen effluvium timing",
+      "Shedding 2 to 3 months post trigger"
+     ],
+     [
+      "Alopecia areata sign",
+      "Exclamation mark hairs at margins"
+     ],
+     [
+      "Alopecia areata prognosis",
+      "Extensive, early onset, nail changes worse"
+     ],
+     [
+      "Vitiligo limited treatment",
+      "Topical steroid or calcineurin inhibitor"
+     ],
+     [
+      "Vitiligo widespread treatment",
+      "Narrowband UVB phototherapy"
+     ],
+     [
+      "Melasma lamp finding",
+      "Wood lamp accentuates epidermal pigment"
+     ],
+     [
+      "Addison skin clue",
+      "Dark creases and buccal mucosa"
+     ],
+     [
+      "Onychomycosis first step",
+      "Clippings for microscopy, culture before systemic therapy"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [],

@@ -10,6 +10,7 @@ import { usageKv } from "./_usage.js";
 // bindings are only dereferenced inside function bodies below, never at module-eval time.
 import { featureKeys, featureAllowed, FEATURE_REGISTRY } from "./_features.js";
 import { cfgFlag } from "./_billingcfg.js";
+import { rmdPurchasePatch } from "./_research_plans.js";
 
 // Pricing/billing roles. intern & resident & student = trainees (educational V2 Beta content on);
 // physician / physician_pro = attending (clinical V1); co_resident = the ₹299 two-account plan whose
@@ -102,6 +103,8 @@ export function purchasePatch(record, planKey, opts, now) {
   opts = opts || {};
   const days = opts.days != null ? +opts.days : (+opts.months || 1) * 30;
   const ms = Math.max(1, Math.round(days)) * DAY_MS;
+  const rmd = rmdPurchasePatch(record, planKey, opts, now);
+  if (rmd) return rmd;   // a ResearchMD plan: never a tier
   if (String(planKey || "").trim().toLowerCase() === "addon:onco") {
     return { oncoAddonExp: Math.max(+(record && record.oncoAddonExp) || 0, now) + ms };
   }
@@ -126,9 +129,17 @@ export async function recordTierPurchase(env, uid, planKey, opts, deps) {
   const get = deps.getEntitlement || getEntitlement;
   const write = deps.writeEntitlement || writeEntitlement;
   const rec = (await get(env, uid, deps)) || null;
-  const patch = purchasePatch(rec, planKey, opts, (opts && opts.now) || Date.now());
+  const now = (opts && opts.now) || Date.now();
+  const patch = purchasePatch(rec, planKey, opts, now);
   if (!patch) return null;
+  // Purchase times for the onboarding v2 cohort (functions/_onboard_jobs.js): did the account pay within 14 days?
+  patch.lastPurchaseAt = now;
+  if (!(rec && rec.firstPurchaseAt)) patch.firstPurchaseAt = now;
   await write(env, uid, patch, deps);
+  const kv = deps.kv || (typeof usageKv === "function" ? usageKv(env) : null);
+  if (kv && typeof kv.delete === "function") {
+    try { await kv.delete("ai:caprole:" + uid); } catch (e) {}
+  }
   return patch;
 }
 
@@ -207,7 +218,7 @@ function pickIdentity(b) {
   if (b.regNo) return { regNo: b.regNo };
   return null;
 }
-async function resolveOr404(env, body, deps) {
+export async function resolveOr404(env, body, deps) {
   const id = pickIdentity(body || {});
   if (!id) return { error: "missing_identity" };
   const resolve = (deps && deps.resolveUid) || resolveUid;

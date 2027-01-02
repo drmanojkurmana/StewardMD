@@ -1,6 +1,7 @@
 {
   "id": "retained_placenta",
   "name": "Retained placenta",
+  "hyTerms": ["myometrium","decidua basalis","spiral arteries","placenta adherens","trapped placenta","placenta accreta spectrum","postpartum haemorrhage","thirty minutes","active management of the third stage","grand multiparity","placenta praevia","controlled cord traction","uterine inversion","cord avulsion","manual removal of the placenta","antibiotic cover","hysterectomy","hypovolaemic shock","offensive lochia","succenturiate lobe","cotyledons","oxytocin","tranexamic acid","group-and-save","Bedside ultrasound","constriction ring","hourglass contraction","endometritis","retained fragments","nipple stimulation"],
   "aliases": [
     "retained placenta",
     "adherent placenta"
@@ -108,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of retained placenta."
+    },
+    {
+      "id": "retained_placenta-retained-placenta-total-management-who-rcog-nice-fogsi-india",
+      "title": "Retained Placenta Total Management (WHO / RCOG / NICE / FOGSI India)",
+      "page": "/kb/pathways/retained-placenta-total-management-who-rcog-nice-fogsi-india.html"
     }
   ],
   "tables": [
@@ -475,6 +481,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "retained-placenta-fig1",
+      "type": "image",
+      "title": "Retained Placenta Third Stage",
+      "src": "v1/kb/media/retained-placenta-fig1.webp",
+      "alt": "Four uterine illustrations showing trapped, adherent and accreta placenta types plus manual removal inset",
+      "caption": "Uterine diagrams of three retained placenta types and removal. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

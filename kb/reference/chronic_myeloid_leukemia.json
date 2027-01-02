@@ -1,6 +1,7 @@
 {
   "id": "chronic_myeloid_leukemia",
   "name": "Chronic Myeloid Leukemia (CML)",
+  "hyTerms": ["BCR::ABL1 fusion gene","t(9;22)(q34.1;q11.2)","Philadelphia chromosome","p210BCR::ABL1 oncoprotein","constitutive tyrosine kinase activity","chronic phase","accelerated phase","blastic phase","Splenomegaly","left upper quadrant pain","leukocytosis","basophils","eosinophils","Thrombocytosis","G-banding","FISH","major molecular response","BCR::ABL1 <=0.1%","T315I","gatekeeper","ponatinib","asciminib","imatinib","leukocyte alkaline phosphatase score","LOW in CML","leukemoid reaction","allogeneic HSCT","treatment-free remission","Quantitative RT-PCR","International Scale"],
   "system": "Oncology / Hematology",
   "class": "non_infective",
   "chapter": 110,
@@ -69,11 +70,13 @@
     ],
     "severityClassification": "CML is staged by clinical phase. Chronic phase: indolent, marrow blasts typically <=5%, where ~90% of patients present. Accelerated phase (historically median survival <2 years): >=15% peripheral blasts, >=30% peripheral blasts plus promyelocytes, >=20% peripheral basophils, cytogenetic clonal evolution (additional chromosomal abnormalities beyond Ph), or thrombocytopenia <100 x 10^9/L unrelated to therapy. Blastic phase: >=30% peripheral or marrow blasts, or sheets of blasts in extramedullary disease (commonly myeloid in ~60%, lymphoid in ~25%). The newest WHO classification suggests eliminating accelerated phase and reclassifying such patients as high-risk CML, but the text argues the accelerated-phase definition should be maintained because their survival is significantly worse than high-risk CML. Risk models (Sokal, Hasford, EUTOS) were used historically. (Harrison 22e p.838)",
     "references": [
-      "Harrison 22e p.834"
+      "Harrison 22e p.834",
+      "FDA approval of asciminib for newly diagnosed chronic-phase CML, Oct 2024 (ASC4FIRST)",
+      "Hochhaus et al, ELN 2020 CML recommendations, Leukemia 2020"
     ],
     "crossLinks": [],
     "management": [
-      "First-line BCR::ABL1 tyrosine kinase inhibitor (imatinib or a second-generation agent such as dasatinib, nilotinib or bosutinib) as the disease-modifying mainstay",
+      "First-line BCR::ABL1 tyrosine kinase inhibitor (imatinib, a second-generation agent such as dasatinib, nilotinib or bosutinib, or the STAMP inhibitor asciminib) as the disease-modifying mainstay",
       "Switch to an alternative tyrosine kinase inhibitor guided by ABL1 kinase-domain mutation testing on resistance, with ponatinib or asciminib for the T315I mutation",
       "Serial molecular monitoring of BCR::ABL1 transcripts by quantitative RT-PCR on the International Scale to track response",
       "Consideration of treatment-free remission through supervised inhibitor discontinuation in patients with sustained deep molecular response",
@@ -106,7 +109,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: First-line BCR::ABL1 tyrosine kinase inhibitor (imatinib or a second-generation agent such as dasatinib, nilotinib or bosutinib) as the disease-modifying mainstay"
+          "action": "Targeted management: First-line BCR::ABL1 tyrosine kinase inhibitor (imatinib, a second-generation agent such as dasatinib, nilotinib or bosutinib, or the STAMP inhibitor asciminib) as the disease-modifying mainstay"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -114,6 +117,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of chronic myeloid leukemia (cml)."
+    },
+    {
+      "id": "chronic_myeloid_leukemia-chronic-myeloid-leukemia-cml-total-management",
+      "title": "Chronic Myeloid Leukemia (CML) Total Management",
+      "page": "/kb/pathways/chronic-myeloid-leukemia-cml-total-management.html"
     }
   ],
   "tables": [
@@ -143,7 +151,7 @@
         ],
         [
           "Management Strategy",
-          "First-line BCR::ABL1 tyrosine kinase inhibitor (imatinib or a second-generation agent such as dasatinib, nilotinib or bosutinib)",
+          "First-line BCR::ABL1 tyrosine kinase inhibitor: imatinib, a second-generation agent or asciminib",
           "Core treatment modality"
         ],
         [
@@ -167,21 +175,6 @@
       "label": "Merck Manual Professional, Chronic Myeloid Leukemia",
       "url": "https://www.merckmanuals.com/professional/hematology-and-oncology/leukemias/chronic-myeloid-leukemia-cml",
       "kind": "web"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 59-3",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c4",
-      "label": "Tables PDF, Table e21-3",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c5",
-      "label": "Tables PDF, Table 108-5",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -428,7 +421,7 @@
       ],
       "rows": [
         {
-          "parameter": "Imatinib, dasatinib, nilotinib or bosutinib",
+          "parameter": "Imatinib, dasatinib, nilotinib, bosutinib or asciminib",
           "cells": [
             {
               "text": "{{hy:First line in chronic phase}}"
@@ -482,7 +475,7 @@
               "text": "Sustained deep molecular response"
             },
             {
-              "text": "Durability of remission not yet known"
+              "text": "About half of eligible patients stay in remission; restart TKI promptly on loss of MMR"
             }
           ],
           "cite": "c2"
@@ -500,7 +493,7 @@
           "cite": "c2"
         }
       ],
-      "footnote": "No TKI doses were stated in the sources opened."
+      "footnote": "No TKI doses were stated in the references opened."
     },
     {
       "id": "chronic_myeloid_leukemia-diagnostic-2",
@@ -752,6 +745,35 @@
           "label": "Reassess"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "chronic-myeloid-leukemia-fig1",
+      "type": "image",
+      "title": "CML Pathogenesis",
+      "src": "v1/kb/media/chronic-myeloid-leukemia-fig1.webp",
+      "alt": "Diagram showing reciprocal translocation between chromosomes 9 and 22, forming the Philadelphia chromosome and BCR::ABL1 fusion gene, which encodes a constitutively active tyrosine kinase.",
+      "caption": "Philadelphia chromosome t(9;22) creates BCR::ABL1 fusion, driving CML via active tyrosine kinase. Illustration: StewardMD original.",
+      "ar": 1.8349
+    },
+    {
+      "id": "chronic-myeloid-leukemia-fig2",
+      "type": "image",
+      "title": "Chronic Myeloid Leukemia Molecular Pathogenesis",
+      "src": "v1/kb/media/chronic-myeloid-leukemia-fig2.webp",
+      "alt": "Illustration of reciprocal translocation t(9;22) creating the BCR-ABL1 fusion gene, downstream oncogenic kinase signaling, and targeted pharmacological inhibition by imatinib inducing apoptosis.",
+      "caption": "Diagram of Philadelphia chromosome translocation, constitutively active BCR-ABL1 kinase, and imatinib inhibition. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "chronic-myeloid-leukemia-fig3",
+      "type": "image",
+      "title": "CML Blood Smear",
+      "src": "v1/kb/media/chronic-myeloid-leukemia-fig3.webp",
+      "alt": "Blood smear showing myelocyte, metamyelocyte, band, mature neutrophil and basophil stages",
+      "caption": "Smear showing granulocyte precursors with basophilia. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

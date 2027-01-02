@@ -1,6 +1,7 @@
 {
   "id": "prostatitis_chronic_bacterial",
   "name": "Chronic bacterial prostatitis",
+  "hyTerms": ["NIH category II prostatitis","Escherichia coli","Enterobacteriaceae","biofilm","prostatic calculi","intraprostatic reflux of infected urine","blood-prostate barrier","four-glass Meares-Stamey test","two-glass pre- and post-massage test","expressed prostatic secretions","NIH category III","chronic pelvic pain syndrome","post-ejaculatory pain","prostatic abscess","ciprofloxacin","trimethoprim","fluoroquinolone","alpha-blocker","Transrectal ultrasound","Post-void residual measurement","uroflowmetry","low-dose suppressive antibiotic therapy","transurethral resection","NIH category I","Interstitial cystitis / bladder pain syndrome"],
   "aliases": [
     "chronic bacterial prostatitis",
     "NIH category II prostatitis",
@@ -112,6 +113,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of chronic bacterial prostatitis."
+    },
+    {
+      "id": "prostatitis_chronic_bacterial-acute-bacterial-prostatitis-total-management-eau-aua-icmr",
+      "title": "Acute Bacterial Prostatitis Total Management (EAU / AUA / ICMR)",
+      "page": "/kb/pathways/acute-bacterial-prostatitis-total-management-eau-aua-icmr.html"
     }
   ],
   "tables": [
@@ -477,6 +483,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "prostatitis-chronic-bacterial-fig1",
+      "type": "image",
+      "title": "Chronic Bacterial Prostatitis Testing",
+      "src": "v1/kb/media/prostatitis-chronic-bacterial-fig1.webp",
+      "alt": "Pelvic anatomy illustration with prostate exam plus four labeled urine specimen cups.",
+      "caption": "Prostate illustration with four part urine localization specimens. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

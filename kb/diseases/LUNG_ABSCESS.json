@@ -1,6 +1,7 @@
 {
   "id": "LUNG_ABSCESS",
   "name": "Lung Abscess",
+  "hyTerms": ["necrosis and cavitation of lung parenchyma","cavity >2 cm","microaerophilic streptococci","gingival crevices","septic emboli","tricuspid endocarditis","Lemierre's syndrome","putrid","dependent segments","posterior segments of upper lobes","superior segments of lower lobes","right mainstem bronchus is less angulated","S. aureus","Edentulous","periodontal disease","Fusobacterium necrophorum","Metronidazole alone is inadequate","Life-threatening hemoptysis","Massive aspiration of abscess contents","empyema","Abscess >6-8 cm","bronchoscopy","CT chest","16S rRNA gene amplification","protected brush specimen","CT-guided percutaneous needle aspiration","granulomatosis with polyangiitis","tricuspid valve endocarditis","pyoderma gangrenosum","bronchiectasis"],
   "class": "infective",
   "system": "Respiratory",
   "coding": {
@@ -119,7 +120,7 @@
   },
   "reason": [
     "lit",
-    "Prolonged fever with cough and foul-smelling sputum, particularly in a patient with aspiration risk, is consistent with lung abscess — a necrotizing pulmonary infection requiring prolonged anaerobic-active antibiotic therapy and imaging to define extent and guide drainage decisions if needed."
+    "Prolonged fever with cough and foul-smelling sputum, particularly in a patient with aspiration risk, is consistent with lung abscess: a necrotizing pulmonary infection requiring prolonged anaerobic-active antibiotic therapy and imaging to define extent and guide drainage decisions if needed."
   ],
   "enrichment": {
     "harrison": {
@@ -236,6 +237,11 @@
         }
       ],
       "caption": "Clinical decision and evaluation pathway for lung abscess."
+    },
+    {
+      "id": "LUNG_ABSCESS-lung-abscess-total-management-idsa-bts-india-tb-rule",
+      "title": "Lung Abscess Total Management (IDSA / BTS / India TB Rule)",
+      "page": "/kb/pathways/lung-abscess-total-management-idsa-bts-india-tb-rule.html"
     }
   ],
   "tables": [
@@ -289,16 +295,6 @@
       "label": "Merck Manual Professional, Lung Abscess",
       "url": "https://www.merckmanuals.com/professional/pulmonary-disorders/lung-abscess/lung-abscess",
       "kind": "web"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 258-2",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c4",
-      "label": "Tables PDF, Table 164-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -463,7 +459,7 @@
           "cite": "c3"
         }
       ],
-      "footnote": "Pathogen rows rephrase the owner's Tables PDF, Table 258-2 (cavitary lung infection); embolic lesions are usually S. aureus, P. aeruginosa or F. necrophorum."
+      "footnote": "Pathogen rows rephrase Harrison Table 258-2 (cavitary lung infection); embolic lesions are usually S. aureus, P. aeruginosa or F. necrophorum."
     },
     {
       "id": "LUNG_ABSCESS-ddx",
@@ -961,6 +957,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "lung-abscess-fig1",
+      "type": "image",
+      "title": "Lung Abscess Cavity Anatomy",
+      "src": "v1/kb/media/lung-abscess-fig1.webp",
+      "alt": "Medical illustration of lung cutaway demonstrating an aspiration induced necrotic abscess cavity with a thick fibrous wall, dependent purulent sputum, air fluid level, and corresponding cavitary chest radiograph.",
+      "caption": "Diagram of pulmonary abscess cavity with air fluid level and chest radiograph. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

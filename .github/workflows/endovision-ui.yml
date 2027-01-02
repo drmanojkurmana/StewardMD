@@ -1,0 +1,45 @@
+name: EndoVision light and dark UI
+# Owner 2026-12-18: "Fix ui dark and light modes just like whole app and cut uppergi and colon images perfectly to show
+# them like 3D models in both modes" / "Fix line spacing and all UI buggs too".
+# Runs test/run-endovision-ui.mjs in a real headless Chrome (phone and iPad, light and dark) and keeps pictures of main
+# next to the branch for the PR (small copies are printed into the log as well).
+on:
+  pull_request:
+    branches: [main]
+    paths: ['endolab.js', 'endolab.css', 'endovision.css', 'endolab-loader.js', 'endoreport.css', 'assets/endolab/ev-*.webp', 'test/run-endovision-ui.mjs', 'test/print-shots.mjs', '.github/workflows/endovision-ui.yml']
+  push:
+    branches: [main]
+    paths: ['endolab.js', 'endolab.css', 'endovision.css', 'test/run-endovision-ui.mjs', '.github/workflows/endovision-ui.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      CHROME: /usr/bin/google-chrome
+      CHROME_FLAGS: --no-sandbox --disable-dev-shm-usage
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: EndoVision home, classify, simulation and EndoScribe in light and dark
+        run: SMALL_SHOTS=1 SHOT_DIR=test-output/endovision node test/run-endovision-ui.mjs
+      - uses: actions/checkout@v4
+        if: always() && github.event_name == 'pull_request'
+        with:
+          ref: main
+          path: before-main
+      - name: Before pictures (main)
+        if: always() && github.event_name == 'pull_request'
+        run: SMALL_SHOTS=1 BEFORE_ROOT="$PWD/before-main" SHOT_DIR=test-output/endovision node test/run-endovision-ui.mjs
+      - name: Small copies of the pictures in the log
+        if: always()
+        run: node test/print-shots.mjs test-output/endovision '\.jpg$'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: endovision-screens
+          path: test-output/endovision/
+          if-no-files-found: ignore

@@ -1,6 +1,7 @@
 {
   "id": "pulmonary_fibrosis",
   "name": "Pulmonary fibrosis",
+  "hyTerms": ["aberrant wound-healing","fibroblastic foci","myofibroblasts","extracellular matrix","honeycomb cystic change","restrictive physiology","progressive exertional breathlessness","persistent dry cough","end-inspiratory crackles","Velcro-like","finger clubbing","High-resolution CT","usual interstitial pneumonia","subpleural and basal reticulation","traction bronchiectasis","honeycombing","diagnosis of exclusion","low DLCO","Multidisciplinary discussion","Antifibrotic therapy","pirfenidone","nintedanib","acute exacerbation","lung transplantation","Long-term oxygen therapy","pulmonary rehabilitation","pulmonary hypertension","Six-minute walk test","Chronic hypersensitivity pneumonitis","asbestosis","corticosteroids","emphysema","gastro-oesophageal reflux","Connective tissue disease-associated interstitial lung disease","Sarcoidosis with fibrosis","antigen avoidance"],
   "aliases": [
     "IPF",
     "idiopathic pulmonary fibrosis",
@@ -56,11 +57,12 @@
     ],
     "references": [
       "Harrison's Principles of Internal Medicine, 22e",
-      "GOLD/ATS guidelines"
+      "GOLD/ATS guidelines",
+      "FDA approvals of nerandomilast for idiopathic pulmonary fibrosis (Oct 2025) and progressive pulmonary fibrosis (Dec 2025, FIBRONEER-ILD)"
     ],
     "crossLinks": [],
     "management": [
-      "Antifibrotic therapy with pirfenidone or nintedanib to slow decline in idiopathic pulmonary fibrosis and other progressive fibrosing phenotypes",
+      "Antifibrotic therapy with pirfenidone, nintedanib or nerandomilast to slow decline in idiopathic pulmonary fibrosis, and nintedanib or nerandomilast in other progressive pulmonary fibrosis",
       "Treat identifiable causes, using immunosuppression for connective tissue disease-related fibrosis, antigen avoidance in hypersensitivity pneumonitis, and withdrawal of culprit drugs",
       "Long-term oxygen therapy for hypoxaemia and pulmonary rehabilitation to improve function",
       "Symptom control for breathlessness and cough with early integration of palliative care",
@@ -99,7 +101,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: Antifibrotic therapy with pirfenidone or nintedanib to slow decline in idiopathic pulmonary fibrosis and other progressive fibrosing phenotypes"
+          "action": "Targeted management: Antifibrotic therapy with pirfenidone, nintedanib or nerandomilast to slow decline in idiopathic pulmonary fibrosis, and nintedanib or nerandomilast in other progressive pulmonary fibrosis"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -136,7 +138,7 @@
         ],
         [
           "Management Strategy",
-          "Antifibrotic therapy with pirfenidone or nintedanib to slow decline in idiopathic pulmonary fibrosis and other progressive",
+          "Antifibrotic therapy with pirfenidone, nintedanib or nerandomilast to slow decline in idiopathic pulmonary fibrosis and other progressive",
           "Core treatment modality"
         ],
         [
@@ -250,7 +252,7 @@
           "parameter": "Antifibrotic therapy",
           "cells": [
             {
-              "text": "Pirfenidone or nintedanib to slow decline in idiopathic pulmonary fibrosis"
+              "text": "Pirfenidone, nintedanib or nerandomilast to slow decline in idiopathic pulmonary fibrosis; nintedanib or nerandomilast in other progressive fibrosis"
             }
           ],
           "cite": "c1"
@@ -357,7 +359,7 @@
         {
           "id": "n7",
           "type": "action",
-          "text": "Antifibrotic therapy with pirfenidone or nintedanib",
+          "text": "Antifibrotic therapy with pirfenidone, nintedanib or nerandomilast",
           "cite": "c1"
         },
         {
@@ -442,6 +444,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "pulmonary-fibrosis-fig1",
+      "type": "image",
+      "title": "Idiopathic Pulmonary Fibrosis Pathology",
+      "src": "v1/kb/media/pulmonary-fibrosis-fig1.webp",
+      "alt": "Gross anatomical lungs showing cobblestone pleura, subpleural honeycombing, and traction bronchiectasis, alongside an HRCT chest inset showing peripheral honeycombing and a histology inset showing fibroblastic foci with collagen fibrosis.",
+      "caption": "Gross lung anatomy, CT, and histology showing honeycombing and fibroblastic foci. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

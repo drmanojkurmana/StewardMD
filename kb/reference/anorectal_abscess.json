@@ -1,6 +1,7 @@
 {
   "id": "anorectal_abscess",
   "name": "Anorectal abscess",
+  "hyTerms": ["cryptoglandular infection","anal gland","anal crypt","intersphincteric space","ischiorectal","supralevator","horseshoe pattern","coliforms","anaerobes","fistula-in-ano","throbbing perianal","tender fluctuant swelling","dentate line","incision and drainage","Fournier's gangrene","necrotising infection","Examination under anaesthesia","MRI pelvis","endoanal ultrasound","Blood glucose","blood cultures","Thrombosed external haemorrhoid","Pilonidal abscess","Hidradenitis suppurativa","Perianal Crohn's disease"],
   "aliases": [
     "perianal abscess",
     "ischiorectal abscess",
@@ -108,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of anorectal abscess."
+    },
+    {
+      "id": "anorectal_abscess-anorectal-abscess-fistula-in-ano-total-management-ascrs-wses",
+      "title": "Anorectal Abscess & Fistula-in-Ano Total Management (ASCRS / WSES)",
+      "page": "/kb/pathways/anorectal-abscess-fistula-in-ano-total-management-ascrs-wses.html"
     }
   ],
   "tables": [
@@ -470,6 +476,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "anorectal-abscess-fig1",
+      "type": "image",
+      "title": "Anorectal Abscess Anatomical Types",
+      "src": "v1/kb/media/anorectal-abscess-fig1.webp",
+      "alt": "Coronal anatomical illustration of the anorectum demonstrating the locations of four anorectal abscesses: supralevator, intersphincteric, ischiorectal, and perianal, arising from infected cryptoglandular spaces.",
+      "caption": "Coronal section of anal canal showing supralevator, intersphincteric, ischiorectal, and perianal abscesses. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

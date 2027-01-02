@@ -10,7 +10,7 @@
  */
 (function (G) {
   "use strict";
-  var VER = "aref1", URL_ = "/data/ref/adult-ref-values.json";
+  var VER = "aref1-refw1", URL_ = "/data/ref/adult-ref-values.json";
   var doc = null, pend = null;
 
   /* ---------------- pure ---------------- */
@@ -69,7 +69,10 @@
     if (doc) return Promise.resolve(doc);
     if (pend) return pend;
     if (typeof fetch !== "function") return Promise.resolve(null);
-    pend = fetch(URL_ + "?v=" + VER).then(function (r) { if (!r.ok) throw new Error("adult ref " + r.status); return r.json(); })
+    var refUrl = URL_ + "?v=" + VER;
+    pend = (window.SMD_CONTENT && SMD_CONTENT.fetchJSON
+      ? SMD_CONTENT.fetchJSON(refUrl)
+      : fetch(refUrl).then(function (r) { if (!r.ok) throw new Error("adult ref " + r.status); return r.json(); }))
       .then(function (j) { pend = null; return setDoc(j); }, function () { pend = null; return null; });
     return pend;
   }
@@ -98,7 +101,7 @@
       "#adultRef .nh-card{background:var(--nh-panel);border:1px solid var(--nh-line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}",
       "#adultRef h3{margin:0;font:700 13px var(--nh-f);letter-spacing:.06em;text-transform:uppercase;color:var(--nh-mut);display:flex;align-items:center;gap:8px;flex-wrap:wrap}",
       "#adultRef input[type=search]{width:100%;font:500 16px var(--nh-f);color:var(--nh-ink);background:var(--nh-panel);border:1.5px solid var(--nh-line);border-radius:10px;padding:10px 11px;min-height:44px;-webkit-appearance:none;appearance:none}",
-      "#adultRef input[type=search]:focus-visible{outline:2px solid var(--nh-acc);outline-offset:1px;border-color:var(--nh-acc)}",
+      "#adultRef input[type=search]:focus,#adultRef input[type=search]:focus-visible{outline:none;box-shadow:none;border-color:color-mix(in srgb,var(--nh-ink) 34%,var(--nh-line))}",
       "#adultRef .nh-note{font:500 13px/1.45 var(--nh-f);color:var(--nh-warn);background:var(--nh-warn-soft);border-radius:9px;padding:8px 10px}",
       "#adultRef .nh-draft{font:700 10.5px var(--nh-f);letter-spacing:.05em;text-transform:uppercase;color:var(--nh-warn);background:var(--nh-warn-soft);border-radius:999px;padding:3px 8px}",
       "#adultRef .nh-row{border-top:1px solid var(--nh-line);padding-top:10px;display:flex;flex-direction:column;gap:6px;min-width:0}#adultRef .nh-row:first-of-type{border-top:0;padding-top:0}",
@@ -107,7 +110,7 @@
       "#adultRef .ar-n{font:600 15px var(--nh-f);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}",
       "#adultRef .nh-work{font:500 13px/1.45 var(--nh-f);color:var(--nh-mut);overflow-wrap:anywhere}",
       "#adultRef .nh-none{font:600 14px var(--nh-f);color:var(--nh-mut);background:var(--nh-bg);border:1px dashed var(--nh-line);border-radius:10px;padding:10px 12px}",
-      "#adultRef .nh-src{font:500 12.5px/1.5 var(--nh-f);color:var(--nh-mut);border-left:3px solid var(--nh-line);padding-left:9px}#adultRef .nh-src summary{cursor:pointer;min-height:32px;display:flex;align-items:center;color:var(--nh-acc);font-weight:600}#adultRef .nh-src blockquote{margin:6px 0;font:500 12.5px/1.5 var(--nh-mono);overflow-wrap:anywhere}#adultRef .nh-src a{color:var(--nh-acc)}",
+      "#adultRef .nh-src{font:500 12.5px/1.5 var(--nh-f);color:var(--nh-mut);padding-left:9px}#adultRef .nh-src summary{cursor:pointer;min-height:32px;display:flex;align-items:center;color:var(--nh-acc);font-weight:600}#adultRef .nh-src blockquote{margin:6px 0;font:500 12.5px/1.5 var(--nh-mono);overflow-wrap:anywhere}#adultRef .nh-src a{color:var(--nh-acc)}",
       "#adultRef .ar-srcs{font:500 12.5px/1.5 var(--nh-f);color:var(--nh-mut);display:flex;flex-direction:column;gap:8px}#adultRef .ar-srcs b{color:var(--nh-ink)}#adultRef .ar-srcs a{color:var(--nh-acc);overflow-wrap:anywhere}",
       "#adultRef .nh-foot{font:500 12px var(--nh-f);color:var(--nh-mut);text-align:center;padding:4px 8px}",
       "@media(min-width:720px){#adultRef .nh-body{max-width:760px;margin:0 auto;width:100%}}"
@@ -144,7 +147,7 @@
   }
   function sourcesHtml() {
     var S = doc.sources || {};
-    return '<section class="nh-card"><h3>Sources</h3><div class="ar-srcs">' + Object.keys(S).map(function (k) {
+    return '<section class="nh-card"><h3>References</h3><div class="ar-srcs">' + Object.keys(S).map(function (k) {
       var s = S[k]; return "<div><b>" + esc(s.title) + "</b><br>" + esc(s.publisher || "") + (s.url ? '<br><a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.url) + "</a>" : "") + (s.accessed ? "<br>Accessed " + esc(s.accessed) : "") + (s.licence ? "<br>" + esc(s.licence) : "") + "</div>";
     }).join("") + "</div></section>";
   }
@@ -156,7 +159,7 @@
       '<section class="nh-card"><h3>Adult normal values</h3>' +
       '<label for="arQ" class="nh-work">Search a test (name or abbreviation)</label><input id="arQ" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Potassium, ALT, TSH…" value="' + esc(query) + '"></section>' +
       '<div data-ar="list" aria-live="polite" style="display:flex;flex-direction:column;gap:12px">' + listHtml() + "</div>" + sourcesHtml() +
-      '<div class="nh-foot">Adults only. Each value names its source. Use your own laboratory\'s range where it differs.</div>';
+      '<div class="nh-foot">Adults only. Each value names its reference. Use your own laboratory\'s range where it differs.</div>';
     if (hit.length) { var el = b.querySelector(".nh-row.hit"); if (el && el.scrollIntoView) setTimeout(function () { try { el.scrollIntoView({ block: "nearest" }); } catch (e) {} }, 60); }
   }
   function close() { if (root) root.hidden = true; D.body.classList.remove("smd-adultref-open"); }

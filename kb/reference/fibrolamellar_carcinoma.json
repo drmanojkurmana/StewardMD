@@ -1,6 +1,7 @@
 {
   "id": "fibrolamellar_carcinoma",
   "name": "fibrolamellar carcinoma",
+  "hyTerms": ["deletion on chromosome 19","DNAJB1-PRKACA fusion gene","catalytic subunit of protein kinase A","DNAJB1 promoter","protein kinase A activity","mitochondria-rich","deeply eosinophilic, oncocytic cytoplasm","parallel bands of lamellar fibrosis","activated stroma","conventional hepatocellular carcinoma","adolescents and young adults","non-cirrhotic liver","DNAJB1-PRKACA gene fusion","vague abdominal pain","palpable mass","Serum alpha-fetoprotein","polygonal eosinophilic tumour cells","central scar","calcification","focal nodular hyperplasia","Complete surgical resection","chemoresistant","Lymph node involvement","bulky regional lymphadenopathy","biliary obstruction","portal or hepatic venous invasion","multiphase contrast-enhanced CT of the abdomen","core biopsy","CK7","CD68","staging CT of the chest","pulmonary metastases","hepatic adenoma","intrahepatic cholangiocarcinoma","hepatoblastoma","metastatic neuroendocrine tumour","hepatic epithelioid haemangioendothelioma","regional lymphadenectomy","liver transplantation"],
   "aliases": [
     "fibrolamellar hepatocellular carcinoma",
     "FLC"
@@ -111,6 +112,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of fibrolamellar carcinoma."
+    },
+    {
+      "id": "fibrolamellar_carcinoma-hepatocellular-carcinoma-hcc-total-management-decision-tree",
+      "title": "Hepatocellular Carcinoma (HCC) Total Management Decision Tree",
+      "page": "/kb/pathways/hepatocellular-carcinoma-hcc-total-management-decision-tree.html"
     }
   ],
   "tables": [
@@ -469,6 +475,20 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "fibrolamellar-carcinoma-fig1",
+      "type": "image",
+      "title": "Fibrolamellar carcinoma histology",
+      "src": "v1/kb/media/fibrolamellar-carcinoma-fig1.webp",
+      "alt": "H and E section showing large polygonal oncocytic hepatocytes surrounded by dense parallel lamellar collagen bands.",
+      "caption": "Liver histology showing large polygonal oncocytic hepatocytes surrounded by dense parallel lamellar collagen bands. Image: Nephron, CC BY-SA 3.0, Wikimedia Commons.",
+      "ar": 1.5019,
+      "licence": "CC BY-SA 3.0",
+      "author": "Nephron",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fibrolamellar_hepatocellular_carcinoma_-_low_mag.jpg"
     }
   ]
 }

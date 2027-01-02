@@ -3,7 +3,7 @@
  "module": "spu-pft",
  "subject": "ss-pulmonology",
  "title": "Pulmonary function tests: spirometry, lung volumes, DLCO and bronchoprovocation",
- "minutes": 5,
+ "minutes": 6,
  "steps": [
   {
    "tx": "**Spirometry** measures how much air a person can forcibly exhale in a single effort. The central ratio is **FEV1/FVC**, the forced expiratory volume in the first second divided by forced vital capacity. If the ratio stays below the **lower limit of normal** after a bronchodilator, persistent airflow limitation is confirmed, which is the core criterion for **COPD**. Because expiratory flow levels off once small airways collapse, harder effort no longer raises flow past a certain point, which defines the effort-independent part of the curve.",
@@ -40,6 +40,17 @@
    }
   },
   {
+   "tx": "The image shows a patient seated in a sealed glass cabin breathing through a mouthpiece, beside a lung map of **total lung capacity** and **residual volume** with shaded **trapped air**. This is **body plethysmography**, which captures all thoracic gas including poorly ventilated zones. It matters because gas dilution misses trapped air and underreads volumes in obstruction.",
+   "say": "This picture shows body plethysmography, with the patient sitting inside an airtight glass box and breathing through a tube. The sealed cabin lets the machine measure every bit of air in the chest, even air trapped behind narrowed airways. Simpler gas methods miss that trapped air, so this box gives the true volumes in obstructive disease.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/spu-pft-gen1.webp",
+    "alt": "Woman seated in a sealed glass cabin breathes through a mouthpiece beside a lung diagram of trapped air volumes.",
+    "caption": "Sealed cabin testing captures total thoracic gas including trapped air. Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "**Bronchodilator reversibility** is assessed by repeating spirometry after a short-acting agent such as salbutamol. If the **FEV1/FVC ratio** stays reduced despite treatment, this indicates **fixed airflow limitation**. A clear improvement in FEV1 after bronchodilator favours asthma. **Methacholine challenge** tests **airway hyperresponsiveness**; a meaningful fall in FEV1 after graded inhalation is considered positive.",
    "say": "Bronchodilator reversibility is assessed by repeating spirometry after a short-acting agent such as salbutamol. If the FEV1 over FVC ratio stays reduced despite treatment, this indicates fixed airflow limitation. A clear improvement in FEV1 after bronchodilator favours asthma. Methacholine challenge tests airway hyperresponsiveness. A meaningful fall in FEV1 after graded inhalation is considered positive.",
    "vis": {
@@ -72,6 +83,47 @@
    "tx": "Exercise and functional tests add prognostic value. The **six-minute walk test** needs a 30-metre flat straight course and a 10-minute rest before starting. Acute coronary syndrome within the past month is a contraindication. In idiopathic pulmonary fibrosis, a walk distance below 250 metres roughly doubles mortality risk. The **BODE index** combines BMI, obstruction, dyspnoea and exercise capacity, and predicts COPD mortality better than FEV1 alone.",
    "say": "Exercise and functional tests add prognostic value. The six-minute walk test needs a 30-metre flat straight course and a 10-minute rest before starting. Acute coronary syndrome within the past month is a contraindication. In idiopathic pulmonary fibrosis, a walk distance below 250 metres roughly doubles mortality risk. The BODE index combines BMI, obstruction, dyspnoea and exercise capacity, and predicts COPD mortality better than FEV1 alone.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Pulmonary function testing questions test obstructive criteria, bronchodilator reversibility, and plethysmographic lung volumes. FEV1/FVC ratio below 0.70 defines airflow obstruction. Significant bronchodilator reversibility requires at least 12 percent and 200 mL improvement in FEV1 or FVC. Total lung capacity below 80 percent defines restriction. Reduced DLCO with normal spirometry points to pulmonary vascular disease, early ILD, or mild emphysema.",
+   "say": "High-yield for the exam: Pulmonary function testing questions test obstructive criteria, bronchodilator reversibility, and plethysmographic lung volumes. FEV1/FVC ratio below 0.70 defines airflow obstruction. Significant bronchodilator reversibility requires at least 12 percent and 200 mL improvement in FEV1 or FVC. Total lung capacity below 80 percent defines restriction. Reduced DLCO with normal spirometry points to pulmonary vascular disease, early ILD, or mild emphysema.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Obstruction threshold",
+      "Post-bronchodilator FEV1/FVC ratio below 0.70 confirms airflow limitation"
+     ],
+     [
+      "Reversibility criteria",
+      "Improvement of 12 percent and 200 mL in FEV1 or FVC"
+     ],
+     [
+      "Restriction definition",
+      "Total lung capacity (TLC) below 80 percent of predicted value"
+     ],
+     [
+      "Plethysmography",
+      "Measures thoracic gas volume using Boyle law; captures unventilated air"
+     ],
+     [
+      "Low DLCO low TLC",
+      "Intrinsic restrictive interstitial lung disease like idiopathic pulmonary fibrosis"
+     ],
+     [
+      "Low DLCO normal TLC",
+      "Pulmonary arterial hypertension, recurrent thromboembolism, or early emphysema"
+     ],
+     [
+      "High DLCO causes",
+      "Alveolar hemorrhage (Goodpasture), polycythemia, asthma, and left-to-right shunts"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [

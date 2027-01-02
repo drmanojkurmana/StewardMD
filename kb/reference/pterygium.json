@@ -1,6 +1,7 @@
 {
   "id": "pterygium",
   "name": "Pterygium",
+  "hyTerms": ["elastotic degeneration","fibrovascular proliferation","Bowman's layer","wing-shaped fibrovascular growth","nasal side","ultraviolet light","pinguecula","does not cross onto the cornea","astigmatism","visual axis","Stocker's line of iron deposition","fibrovascular head","conjunctival autografting","bare-scleral excision","ocular surface squamous neoplasia","leukoplakic change","Restricted ocular motility","Slit-lamp examination","corneal topography","Serial photography","Excision biopsy","Pseudopterygium","Conjunctival naevus","Limbal dermoid","Ocular lubricants","topical corticosteroids","mitomycin C","Ultraviolet protection","conjunctival intraepithelial neoplasia","Refraction"],
   "aliases": [
     "surfer's eye",
     "pterygia"
@@ -103,6 +104,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of pterygium."
+    },
+    {
+      "id": "pterygium-pterygium-total-management-aao-aios",
+      "title": "Pterygium Total Management (AAO / AIOS)",
+      "page": "/kb/pathways/pterygium-total-management-aao-aios.html"
     }
   ],
   "tables": [
@@ -429,6 +435,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "pterygium-fig1",
+      "type": "image",
+      "title": "Pterygium Encroaching Onto Cornea",
+      "src": "v1/kb/media/pterygium-fig1.webp",
+      "alt": "Close photo of eye with nasal fibrovascular tissue crossing limbus onto cornea.",
+      "caption": "Slit lamp photo of nasal pterygium encroaching on cornea. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

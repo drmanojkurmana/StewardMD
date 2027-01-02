@@ -3,7 +3,7 @@
  "module": "der-drugs-procedures",
  "subject": "dermatology",
  "title": "Dermatological therapeutics and procedures: topical corticosteroid ladder, isotretinoin safety, phototherapy, cryotherapy",
- "minutes": 7,
+ "minutes": 5,
  "steps": [
   {
    "tx": "**Topical corticosteroid potency** is categorized into a four-tier stepped ladder in the British National Formulary: mild (hydrocortisone), moderate (clobetasone butyrate), potent (betamethasone valerate), and very potent (clobetasol propionate). Mild steroids are reserved for vulnerable anatomical sites such as the face, eyelids, and intertriginous skin, whilst potent agents treat thick plaques on limbs and trunk.",
@@ -101,6 +101,17 @@
    }
   },
   {
+   "tx": "**Phototherapy** uses ultraviolet light to calm cutaneous immune activity, and the cabinet shown delivers it across the whole skin surface. **Narrowband UVB** is first line treatment for widespread plaque psoriasis and extensive vitiligo, needing no oral photosensitiser. **PUVA** instead pairs UVA with psoralen for deeper penetration in severe disease, but carries higher long term skin cancer risk. Note the protective goggles worn inside the lighted cabinet.",
+   "say": "Look at the patient with widespread plaques standing inside the lighted cabinet wearing protective goggles. This cabinet gives narrowband UVB which needs no oral sensitiser and suits psoriasis and vitiligo. Reserve the psoralen paired option for deeper and refractory disease because its cancer risk is higher.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/der-drugs-procedures-gen1.webp",
+    "alt": "Man with widespread psoriasis plaques wearing goggles while standing inside a lighted vertical phototherapy cabinet.",
+    "caption": "Patient with widespread psoriasis plaques receiving narrowband UVB in a vertical cabinet. Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "**Cryotherapy and diagnostic procedures** are fundamental in dermatology. Liquid nitrogen cryotherapy (-196 degrees Celsius) induces intracellular ice crystallization and vascular thrombosis to destroy viral warts and actinic keratoses. Skin biopsy techniques comprise shave biopsy for superficial lesions, punch biopsy (3-4 mm) for inflammatory dermatoses, and complete excisional biopsy for suspected melanomas.",
    "say": "Liquid nitrogen cryotherapy freezes benign lesions, whilst punch and excisional biopsies provide tissue for histopathological diagnosis.",
    "vis": {
@@ -109,6 +120,51 @@
     "alt": "Multi-panel diagram showing liquid nitrogen cryotherapy and three skin biopsy methods: shave, punch, and excisional.",
     "caption": "Cryotherapy and key skin biopsy techniques",
     "ar": 1.8349
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Topical steroid potency rises from hydrocortisone as mild to clobetasol propionate as very potent, with mild agents safest for face and flexures. One fingertip unit is about 0.5 grams and covers two adult handprints. Isotretinoin and acitretin are teratogenic and need pregnancy, liver and lipid checks. Narrowband ultraviolet B at 311 nanometres is first line phototherapy for widespread psoriasis.",
+   "say": "High-yield for the exam: Topical steroid potency rises from hydrocortisone as mild to clobetasol propionate as very potent, with mild agents safest for face and flexures. One fingertip unit is about 0.5 grams and covers two adult handprints. Isotretinoin and acitretin are teratogenic and need pregnancy, liver and lipid checks. Narrowband ultraviolet B at 311 nanometres is first line phototherapy for widespread psoriasis.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Mild steroid example",
+      "Hydrocortisone for face and flexures"
+     ],
+     [
+      "Very potent example",
+      "Clobetasol propionate for thick plaques"
+     ],
+     [
+      "Fingertip unit amount",
+      "About 0.5 grams from fingertip"
+     ],
+     [
+      "Fingertip unit coverage",
+      "Two adult flat handprint areas"
+     ],
+     [
+      "Steroid misuse effects",
+      "Atrophy, telangiectasia and striae develop"
+     ],
+     [
+      "Retinoid safety checks",
+      "Pregnancy test, liver and lipids"
+     ],
+     [
+      "Narrowband wavelength",
+      "311 nanometres, first line phototherapy"
+     ],
+     [
+      "Cryotherapy temperature",
+      "Liquid nitrogen at minus 196 degrees"
+     ]
+    ]
    }
   }
  ],

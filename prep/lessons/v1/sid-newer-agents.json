@@ -3,7 +3,7 @@
  "module": "sid-newer-agents",
  "subject": "ss-infectious-diseases",
  "title": "Newer antibacterials and the pipeline",
- "minutes": 7,
+ "minutes": 8,
  "steps": [
   {
    "tx": "Newer antibacterials are mostly designed to beat one specific resistance mechanism, and the exam often asks which mechanism an agent overcomes. Many are licensed for a narrow indication, so the **indication** matters as much as the spectrum. Most of these drugs reach India through limited import or trial access, so check **CDSCO** approval status before prescribing. This lesson covers each agent in your syllabus and how to match it to a resistant organism.",
@@ -120,6 +120,17 @@
    }
   },
   {
+   "tx": "The envelope cross section shows green **OXA 23 enzymes** in the periplasm blocked by durlobactam, freeing golden sulbactam to reach blue **PBP3** targets in the inner membrane of **Acinetobacter baumannii**. It captures the lesson rescue: sulbactam alone is destroyed by OXA enzymes, while durlobactam shields it so killing resumes. Learners must still test the enzyme first, since NDM metallo enzymes escape this shield.",
+   "say": "This envelope view shows durlobactam blocking OXA 23 enzymes while sulbactam reaches its PBP3 targets in Acinetobacter baumannii. It explains how the inhibitor restores sulbactam against OXA driven resistance in hospital pneumonia. Learners should still confirm the enzyme type first because NDM is not covered.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/sid-newer-agents-gen1.webp",
+    "alt": "A bacterial envelope cross section shows durlobactam blocking OXA enzymes while sulbactam binds PBP3 targets.",
+    "caption": "Bacterial envelope with durlobactam shielding sulbactam at PBP3, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Metallo-beta-lactamases such as **NDM** use zinc and are not inhibited by clavulanate, tazobactam, avibactam or vaborbactam. **Cefepime-taniborbactam** pairs cefepime with a cyclic boronate that inhibits both serine and metallo enzymes, making it the pipeline option for NDM producers, though its regulatory status must be checked. **Cefepime-enmetazobactam** pairs cefepime with a class A inhibitor for ESBL producers but does not cover carbapenemases. Choose by enzyme type, not by brand name.",
    "say": "Metallo beta lactamases such as NDM use zinc and are not inhibited by clavulanate, tazobactam, avibactam or vaborbactam. Cefepime with taniborbactam pairs cefepime with a cyclic boronate that inhibits both serine and metallo enzymes, making it the pipeline option for NDM producers, though its regulatory status must be checked. Cefepime with enmetazobactam pairs cefepime with a class A inhibitor for ESBL producers but does not cover carbapenemases. Choose by enzyme type, not by brand name.",
    "vis": {
@@ -163,6 +174,51 @@
      [
       "Bacteriophage",
       "Experimental, mainly for compassionate use"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Match the new drug to the resistance mechanism, not the brand. Durlobactam shields sulbactam from OXA enzymes in Acinetobacter but fails against NDM, where cefepime-taniborbactam is the pipeline answer. Omadacycline and eravacycline beat tetracycline efflux yet miss Pseudomonas.",
+   "say": "High-yield for the exam: Match the new drug to the resistance mechanism, not the brand. Durlobactam shields sulbactam from OXA enzymes in Acinetobacter but fails against NDM, where cefepime-taniborbactam is the pipeline answer. Omadacycline and eravacycline beat tetracycline efflux yet miss Pseudomonas.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Omadacycline beats resistance",
+      "Efflux and ribosomal protection"
+     ],
+     [
+      "Eravacycline route and use",
+      "IV only, intra abdominal infection"
+     ],
+     [
+      "Lefamulin binding site",
+      "50S peptidyl transferase centre"
+     ],
+     [
+      "Lefamulin Pseudomonas activity",
+      "None, not hospital pneumonia drug"
+     ],
+     [
+      "Sulbactam intrinsic target",
+      "PBP3 in Acinetobacter"
+     ],
+     [
+      "Durlobactam inhibits classes",
+      "A, C and D including OXA-23"
+     ],
+     [
+      "Durlobactam fails against",
+      "NDM metallo enzymes"
+     ],
+     [
+      "Gepotidacin licensed use",
+      "Uncomplicated urinary infection in women"
      ]
     ]
    }

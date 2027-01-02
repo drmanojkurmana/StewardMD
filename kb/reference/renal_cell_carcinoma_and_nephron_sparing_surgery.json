@@ -1,6 +1,7 @@
 {
   "id": "renal_cell_carcinoma_and_nephron_sparing_surgery",
   "name": "Renal Cell Carcinoma, Stauffer Syndrome, and Partial Nephrectomy",
+  "hyTerms": ["proximal convoluted tubule","VHL tumor suppressor gene","hypoxia-inducible factor","VEGF and PDGF","Clear cell carcinoma represents 80%","3p VHL loss","flank pain, hematuria","palpable mass","gold standard for T1a","T1a tumors <= 4 cm","partial nephrectomy","left renal vein tumor thrombus","left varicocele failing to decompress","Stauffer syndrome","reversible hepatic dysfunction","Triple-phase contrast-enhanced computed tomography","Magnetic resonance venography","caval tumor thrombus","pulmonary metastases","central spoke-wheel scar","tuberous sclerosis association","microscopic fat on CT","Transitional cell carcinoma","Renal oncocytoma"],
   "aliases": [
     "RCC",
     "Clear cell renal carcinoma",
@@ -38,5 +39,28 @@
       "Chest computed tomography for staging pulmonary metastases",
       "Serum calcium, alkaline phosphatase, liver function panel, and hemoglobin"
     ]
-  }
+  },
+  "figures": [
+    {
+      "id": "renal-cell-carcinoma-and-nephron-sparing-surgery-fig1",
+      "type": "image",
+      "title": "Partial Nephrectomy for Renal Carcinoma",
+      "src": "v1/kb/media/renal-cell-carcinoma-and-nephron-sparing-surgery-fig1.webp",
+      "alt": "Surgical diagram showing resected renal cell carcinoma with parenchymal resection margin and microscopic nest of clear cells.",
+      "caption": "Illustration of partial nephrectomy with clamped renal artery and clear cell histology. Illustration: StewardMD original.",
+      "ar": 1.3333
+    }
+  ],
+  "algorithms": [
+    {
+      "id": "renal_cell_carcinoma_and_nephron_sparing_surgery-renal-cell-carcinoma-rcc-total-management-decision-tree",
+      "title": "Renal Cell Carcinoma (RCC) Total Management Decision Tree",
+      "page": "/kb/pathways/renal-cell-carcinoma-rcc-total-management-decision-tree.html"
+    },
+    {
+      "id": "renal_cell_carcinoma_and_nephron_sparing_surgery-renal-cell-carcinoma-rcc-surgical-timing-decision-tree",
+      "title": "Renal Cell Carcinoma (RCC) Surgical Timing Decision Tree",
+      "page": "/kb/pathways/renal-cell-carcinoma-rcc-surgical-timing-decision-tree.html"
+    }
+  ]
 }

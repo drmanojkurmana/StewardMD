@@ -1,6 +1,7 @@
 {
   "id": "linear_iga_bullous_dermatosis",
   "name": "Linear IgA bullous dermatosis",
+  "hyTerms": ["subepidermal blistering disease","IgA autoantibodies","basement membrane zone","BP180","LAD-1/LABD97","dermo-epidermal junction","tense subepidermal blisters","linear IgA deposition","direct immunofluorescence","string of pearls","cluster of jewels","chronic bullous disease of childhood","perineum and lower trunk","bullous pemphigoid","dermatitis herpetiformis","vancomycin","gluten-sensitive enteropathy","gluten-free diet","Dapsone","neutrophil-rich subepidermal infiltrate","Salt-split skin study","epidermal (roof) side","glucose-6-phosphate dehydrogenase","methaemoglobinaemia","Haemolysis","sulfapyridine","systemic corticosteroids","subepidermal blister with neutrophils"],
   "aliases": [
     "LABD",
     "linear IgA disease",
@@ -107,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of linear iga bullous dermatosis."
+    },
+    {
+      "id": "linear_iga_bullous_dermatosis-linear-iga-bullous-dermatosis-labd-cbdc-total-management-bad-aad-iadvl",
+      "title": "Linear IgA Bullous Dermatosis (LABD / CBDC) Total Management (BAD / AAD / IADVL)",
+      "page": "/kb/pathways/linear-iga-bullous-dermatosis-labd-cbdc-total-management-bad-aad-iadvl.html"
     }
   ],
   "tables": [
@@ -154,11 +160,6 @@
       "id": "c1",
       "label": "Rook's Textbook of Dermatology / Fitzpatrick's Dermatology",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 54-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -667,6 +668,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "linear-iga-bullous-dermatosis-fig1",
+      "type": "image",
+      "title": "Linear IgA Bullous Dermatosis Lesions",
+      "src": "v1/kb/media/linear-iga-bullous-dermatosis-fig1.webp",
+      "alt": "Illustration of annular grouped tense vesicles forming a crown of jewels pattern on skin, with a cross section showing subepidermal blister separation.",
+      "caption": "Cutaneous diagram of annular vesicles and skin section demonstrating subepidermal blister. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

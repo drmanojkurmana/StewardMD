@@ -1,6 +1,7 @@
 {
   "id": "amyotrophic_lateral_sclerosis",
   "name": "Amyotrophic Lateral Sclerosis (ALS)",
+  "hyTerms": ["anterior horn cells","corticospinal motor neurons","lower motor neurons","proximal axonal 'spheroids'","neurofilament accumulations","TDP43","nucleus of Onuf","C9orf72","SOD1","FUS/TLS","fasciculations","hyperactive muscle-stretch reflexes","spastic resistance to passive movement","dysarthria and pseudobulbar affect","respiratory paralysis","motor conduction block","cervical spondylotic myelopathy","Multifocal motor neuropathy with conduction block","anti-GM1 antibodies","IVIG","neurofilament light chains","frontotemporal dementia","Kennedy's disease","riluzole","edaravone","non-invasive ventilation","gastrostomy feeding","baclofen","botulinum toxin for sialorrhoea","survival is 3 to 5 years"],
   "system": "Neurology",
   "class": "non_infective",
   "chapter": 448,
@@ -79,7 +80,8 @@
     ],
     "severityClassification": "World Federation of Neurology diagnostic categories based on number of body regions with combined upper and lower motor neuron involvement (bulbar, cervical, thoracic, lumbosacral): 'definite' ALS = 3-4 regions; 'probable' = 2 regions; 'possible' = 1 region. Exception: progressive upper and lower motor neuron signs at one site plus a SOD1 mutation also qualifies (p.3521).",
     "references": [
-      "Harrison 22e p.3519-3524"
+      "Harrison 22e p.3519-3524",
+      "Amylyx removed sodium phenylbutyrate with taurursodiol (Relyvrio) from the US and Canadian markets, Apr 4 2024, after the phase 3 PHOENIX trial showed no benefit"
     ],
     "crossLinks": [
       "cord_compression"
@@ -125,6 +127,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of amyotrophic lateral sclerosis (als)."
+    },
+    {
+      "id": "amyotrophic_lateral_sclerosis-amyotrophic-lateral-sclerosis-als-mnd-total-management-ean-2024-aan-nice",
+      "title": "Amyotrophic Lateral Sclerosis (ALS / MND) Total Management (EAN 2024 / AAN / NICE)",
+      "page": "/kb/pathways/amyotrophic-lateral-sclerosis-als-mnd-total-management-ean-2024-aan-nice.html"
     }
   ],
   "tables": [
@@ -503,10 +510,10 @@
           "parameter": "Sodium phenylbutyrate with taurursodiol",
           "cells": [
             {
-              "text": "Adjunct"
+              "text": "No longer used: withdrawn in 2024"
             },
             {
-              "text": "May slow functional decline"
+              "text": "Phase 3 trial showed no benefit"
             }
           ],
           "cite": "c2"
@@ -596,7 +603,7 @@
           "cite": "c1"
         }
       ],
-      "footnote": "No drug doses were stated in the sources opened. Survival: Harrison median 3 to 5 years; Merck 50% dead within 3 years, 20% alive at 5 years."
+      "footnote": "No drug doses were stated in the references opened. Survival: Harrison median 3 to 5 years; Merck 50% dead within 3 years, 20% alive at 5 years."
     }
   ],
   "flowcharts": [

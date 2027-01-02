@@ -3,7 +3,7 @@
  "module": "mic-sterilisation",
  "subject": "microbiology",
  "title": "Sterilisation, disinfection and hospital infection control",
- "minutes": 5,
+ "minutes": 6,
  "steps": [
   {
    "tx": "**Sterilisation** means freeing an article of all living microorganisms, including spores. **Disinfection** destroys pathogens but is not sporicidal. **Antisepsis** applies a chemical to living skin or mucous membrane. Exam questions often test these exact distinctions, so learn them as separate definitions.",
@@ -60,6 +60,17 @@
       "Glassware, forceps"
      ]
     ]
+   }
+  },
+  {
+   "tx": "The photo shows an open **autoclave** loaded with packed trays using **moist heat**. Labels mark 121 degrees for 15 minutes at about 1.1 bar. On the table a striped **chemical indicator** shows heat exposure. Beside it spore vials test whether spores are killed. The strip shows exposure while the spore test confirms true sterility.",
+   "say": "The photo shows an open autoclave with packed instrument trays inside, labelled as moist heat at 121 degrees for 15 minutes at about 1.1 bar. On the table lies a striped chemical indicator that changes with heat exposure. Beside it are spore vials used as the biological indicator. The strip shows the pack went through a cycle while the spore test checks that spores were actually killed.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/mic-sterilisation-gen1.webp",
+    "alt": "The image shows an open autoclave with packed trays plus chemical strip and spore vial indicators.",
+    "caption": "Steam sterilisation with exposure and spore checks. Illustration: StewardMD original.",
+    "ar": 1.3393
    }
   },
   {
@@ -132,6 +143,51 @@
      [
       "Plasma",
       "B. stearothermophilus"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: **Sterilisation** frees an article of all living microorganisms, including spores. Disinfection destroys pathogens but is not sporicidal. Antisepsis is a chemical on living skin or mucosa. An **autoclave** uses moist heat at 121 degrees for 15 minutes at about 1.1 bar. A hot air oven uses 160 degrees for 120 minutes or 180 degrees for 30 minutes. Bacillus stearothermophilus spores test moist heat. Bacillus subtilis var niger tests the hot air oven. Ethylene oxide alkylates proteins and nucleic acids and is sporicidal but toxic.",
+   "say": "High-yield for the exam: Sterilisation frees an article of all living microorganisms, including spores. Disinfection destroys pathogens but is not sporicidal. Antisepsis is a chemical on living skin or mucosa. An autoclave uses moist heat at 121 degrees for 15 minutes at about 1.1 bar. A hot air oven uses 160 degrees for 120 minutes or 180 degrees for 30 minutes. Bacillus stearothermophilus spores test moist heat. Bacillus subtilis var niger tests the hot air oven. Ethylene oxide alkylates proteins and nucleic acids and is sporicidal but toxic.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Sterilisation",
+      "All living microorganisms, including spores"
+     ],
+     [
+      "Disinfection",
+      "Destroys pathogens but is not sporicidal"
+     ],
+     [
+      "Antisepsis",
+      "Chemical on living skin or mucosa"
+     ],
+     [
+      "Autoclave",
+      "121 degrees, 15 minutes, about 1.1 bar"
+     ],
+     [
+      "Hot air oven",
+      "160 degrees 120 minutes or 180 for 30"
+     ],
+     [
+      "Tyndallisation",
+      "100 degrees, 20 minutes, on 3 days"
+     ],
+     [
+      "Inspissation",
+      "80 to 85 degrees for Lowenstein Jensen"
+     ],
+     [
+      "Pasteurisation",
+      "Holder method, 63 degrees, 30 minutes"
      ]
     ]
    }

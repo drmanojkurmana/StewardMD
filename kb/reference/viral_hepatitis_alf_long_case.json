@@ -1,6 +1,7 @@
 {
   "id": "viral_hepatitis_alf_long_case",
   "name": "Viral Hepatitis ALF Long Case",
+  "hyTerms": ["Prodrome incubation contacts","Tender flaps fetor","IgM INR Kings","NAC DAA list notify","LFT with serology INR paracetamol","Autoimmune with Wilson ultrasound biopsy","A versus B versus C","Viral versus DILI versus ischaemic","ALF versus acute","INR encephalopathy","Notification with contacts vaccines plan","transaminitis"],
   "aliases": [
     "Prodrome jaundice dark urine",
     "A-E faecal blood sex chronic",
@@ -34,6 +35,17 @@
       "LFT with serology INR paracetamol",
       "Autoimmune with Wilson ultrasound biopsy",
       "Notification with contacts vaccines plan"
+    ],
+    "management": [
+      "Hepatitis B: tenofovir or entecavir for those meeting expanded treatment criteria",
+      "Hepatitis C: pan-genotypic DAAs for 8 to 12 weeks",
+      "Hepatitis D: bulevirtide",
+      "Acute liver failure: NAC for paracetamol and other causes; ICU; transplant referral by King's College criteria",
+      "Vaccinate against hepatitis A and B"
+    ],
+    "references": [
+      "WHO 2024 hepatitis B guidelines",
+      "AASLD/IDSA HCV guidance"
     ]
   }
 }

@@ -1,0 +1,162 @@
+{
+  "id": "urachal_anomalies",
+  "name": "Urachal anomalies (patent urachus, urachal cyst and sinus)",
+  "hyTerms": [
+    "Ultrasound",
+    "CT or MRI",
+    "Bladder X-ray with dye while passing urine",
+    "Umbilical granuloma",
+    "Infection of the navel",
+    "Open bowel channel to the navel",
+    "Appendicitis",
+    "Watch with repeat ultrasound",
+    "Antibiotics, with drainage through the skin if needed",
+    "Surgical removal, open or keyhole"
+  ],
+  "aliases": [
+    "patent urachus",
+    "urachal cyst",
+    "urachal sinus",
+    "urachal remnant",
+    "vesicourachal diverticulum"
+  ],
+  "class": "non_infective",
+  "system": "Urology / Paediatrics",
+  "specialty": "Paediatric Surgery / Urology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Ghattas YS, et al. Current management strategies of urachal anomalies in pediatric patients: a scoping review. Frontiers in Urology, 2023",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Left-over channel between the bladder and the navel, found in about 1 percent of children",
+      "Most cause no symptoms and need no treatment",
+      "A leaking or wet navel in a baby is the classic sign",
+      "An infected cyst gives fever and belly pain",
+      "Many close by themselves, so watch first"
+    ],
+    "pathophysiology": "Before birth the urachus joins the bladder to the navel and then closes. If part stays open, it forms a patent urachus, cyst, sinus or bladder pouch.",
+    "additionalDifferentials": [
+      "Umbilical granuloma",
+      "Infection of the navel",
+      "Open bowel channel to the navel",
+      "Appendicitis"
+    ],
+    "additionalInvestigations": [
+      "Ultrasound: First test",
+      "CT or MRI: If ultrasound is unclear",
+      "Bladder X-ray with dye while passing urine: Link with the bladder"
+    ],
+    "redFlags": [
+      "Fever with belly pain or a discharging navel",
+      "Repeated infection"
+    ],
+    "prognosis": "Good. Those that closed by themselves took 2 to 24 months. About 5,700 children would need an operation to prevent one cancer.",
+    "pitfalls": [
+      "Operating on every small remnant found by chance",
+      "Missing an infected cyst in a child with belly pain"
+    ],
+    "management": [
+      "Watch with repeat ultrasound: No symptoms",
+      "Antibiotics, with drainage through the skin if needed: Infected cyst",
+      "Surgical removal, open or keyhole: Repeated infection or symptoms that persist"
+    ],
+    "references": [
+      "Ghattas YS, et al. Current management strategies of urachal anomalies in pediatric patients: a scoping review. Frontiers in Urology, 2023. https://www.frontiersin.org/articles/10.3389/fruro.2023.1159439/full"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Ghattas YS, et al. Current management strategies of urachal anomalies in pediatric patients: a scoping review. Frontiers in Urology, 2023",
+      "kind": "web",
+      "url": "https://www.frontiersin.org/articles/10.3389/fruro.2023.1159439/full"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "urachal_anomalies-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Ultrasound",
+          "cells": [
+            {
+              "text": "First test"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CT or MRI",
+          "cells": [
+            {
+              "text": "If ultrasound is unclear"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Bladder X-ray with dye while passing urine",
+          "cells": [
+            {
+              "text": "Link with the bladder"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "urachal_anomalies-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Watch with repeat ultrasound",
+          "cells": [
+            {
+              "text": "No symptoms"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antibiotics, with drainage through the skin if needed",
+          "cells": [
+            {
+              "text": "Infected cyst"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Surgical removal, open or keyhole",
+          "cells": [
+            {
+              "text": "Repeated infection or symptoms that persist"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

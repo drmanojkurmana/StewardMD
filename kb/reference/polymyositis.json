@@ -1,6 +1,7 @@
 {
   "id": "polymyositis",
   "name": "Polymyositis",
+  "hyTerms": ["idiopathic inflammatory myopathy","cell-mediated autoimmunity","Cytotoxic CD8 T lymphocytes","non-necrotic myofibres","MHC class I","dermatomyositis","progressive symmetric proximal muscle weakness","Serum creatine kinase","Myositis-specific antibodies","antisynthetase antibodies","anti-Jo-1","antisynthetase syndrome","interstitial lung disease","Raynaud phenomenon","mechanic's hands","diagnosis of exclusion","inclusion body myositis","Muscle biopsy","endomysial CD8 T-cell infiltration","Corticosteroids","steroid-sparing immunosuppressants","Bulbar or respiratory muscle weakness","dysphagia","arrhythmia","heart failure","occult malignancy","aspiration pneumonia","steroid myopathy","Electromyography","myopathic pattern with irritability","MRI of muscle","pulmonary function tests","high-resolution CT","Immune-mediated necrotising myopathy","methotrexate","azathioprine"],
   "aliases": [
     "PM",
     "idiopathic inflammatory myopathy"
@@ -108,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of polymyositis."
+    },
+    {
+      "id": "polymyositis-polymyositis-pm-imnm-inclusion-body-myositis-ibm-total-management-acr-eular-bsr",
+      "title": "Polymyositis (PM / IMNM) & Inclusion Body Myositis (IBM) Total Management (ACR / EULAR / BSR)",
+      "page": "/kb/pathways/polymyositis-pm-imnm-inclusion-body-myositis-ibm-total-management-acr-eular-bsr.html"
     }
   ],
   "tables": [
@@ -155,16 +161,6 @@
       "id": "c1",
       "label": "Harrison's Principles of Internal Medicine / ACR-EULAR",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 331-4",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 388-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -597,7 +593,7 @@
           "cite": "c3"
         }
       ],
-      "footnote": "Footnote letters a to e (including b for systemic autoimmune diseases) appear in the source but their text is not printed."
+      "footnote": "Footnote letters a to e (including b for systemic autoimmune diseases) appear in the reference but their text is not printed."
     }
   ],
   "flowcharts": [
@@ -741,6 +737,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "polymyositis-fig1",
+      "type": "image",
+      "title": "Polymyositis clinical and histological features",
+      "src": "v1/kb/media/polymyositis-fig1.webp",
+      "alt": "Anatomical figure demonstrating proximal muscle weakness and interstitial lung disease, alongside skeletal muscle histology showing endomysial CD8+ T-cell infiltrate, sarcolemmal MHC Class I expression, and myofiber necrosis.",
+      "caption": "Illustration depicting proximal muscle weakness, interstitial lung disease, and endomysial infiltrate histology. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

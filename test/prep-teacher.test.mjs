@@ -52,7 +52,7 @@ test("grounding: stem, options, key, the chosen option's reason first, exp, kp, 
   assert.ok(!g.includes("Why A is right"), "r[a] equal to exp is not repeated");
   assert.ok(g.includes("Exam pearl: " + LAYER_C.kp));
   assert.ok(g.includes("About C: ") && g.includes("About D: "));
-  assert.ok(g.includes("Source: " + SENTS[0].tx));
+  assert.ok(g.includes("Reference: " + SENTS[0].tx));
   // MedMCQA item: no r, no kp, no sources.
   const m = T.groundingText(MEDMCQA, 1, []);
   assert.ok(m.includes("Explanation: " + MEDMCQA.exp) && !m.includes("Why") && !m.includes("Exam pearl"));

@@ -126,7 +126,7 @@ const AUDIT = `(function(){
   function lum(c){var a=[c[0],c[1],c[2]].map(function(v){v/=255;return v<=0.04045?v/12.92:Math.pow((v+0.055)/1.055,2.4)});return 0.2126*a[0]+0.7152*a[1]+0.0722*a[2]}
   function over(t,b){var a=t[3];return [t[0]*a+b[0]*(1-a),t[1]*a+b[1]*(1-a),t[2]*a+b[2]*(1-a),1]}
   function bg(el){var st=[];for(var n=el;n;n=n.parentElement){var c=parse(getComputedStyle(n).backgroundColor);if(c&&c[3]>0){st.push(c);if(c[3]>=1)break}}var b=[255,255,255,1];for(var i=st.length-1;i>=0;i--)b=over(st[i],b);return b}
-  function shown(el){var r=el.getBoundingClientRect(),cs=getComputedStyle(el);return r.width>0&&r.height>0&&cs.visibility!=='hidden'&&!el.closest('details:not([open]) > :not(summary)')}
+  function shown(el){var r=el.getBoundingClientRect(),cs=getComputedStyle(el);return r.width>0&&r.height>0&&cs.visibility!=='hidden'&&!(cs.opacity==='0'&&cs.pointerEvents==='none')&&!el.closest('details:not([open]) > :not(summary)')}
   var low=[],small=[];
   root.querySelectorAll('*').forEach(function(el){
     if(!shown(el)||el.closest('.material-symbols-outlined,[disabled],[aria-disabled=true],.bl-preview'))return;
@@ -173,7 +173,8 @@ try {
   ws.onmessage = (e) => { const m = JSON.parse(e.data); if (pending.has(m.id)) { pending.get(m.id)(m); pending.delete(m.id); } };
   const created = await call("Target.createTarget", { url: "about:blank" });
   sid = (await call("Target.attachToTarget", { targetId: created.result.targetId, flatten: true })).result.sessionId;
-  await call("Page.enable"); await call("Network.enable");
+  await call("Page.enable"); await call("Network.enable"); await call("Emulation.setFocusEmulationEnabled", { enabled: true });   // else no focus or blur events
+  await call("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: "light" }] });   // the same on a Mac in dark mode
   await call("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
 
   /* 1. opted out on this device (localStorage "0", or ?bulletins=0): no request, no card */
@@ -302,7 +303,7 @@ try {
   ok(await until(`!!document.querySelector('#smdReview [data-bl-act="edit:b-draft"]')`), "Try again loads the queue");
   await ev(`document.querySelector('#smdReview [data-bl-act="edit:b-draft"]').click();true`);
   ok(await until(`!!document.querySelector('#smdReview .bl-preview .smd-bl')`), "editor shows a live preview");
-  ok(await ev(`['1','2','3'].map(function(n){return document.getElementById('bl_s'+n).textContent}).join('|')==='1Read the source|2Write it in your own words|3Classify'`), "editor runs in the order of the work: read, write, classify");
+  ok(await ev(`['1','2','3'].map(function(n){return document.getElementById('bl_s'+n).textContent}).join('|')==='1Read the reference|2Write it in your own words|3Classify'`), "editor runs in the order of the work: read, write, classify");
   ok(await ev(`!!document.querySelector('#smdReview [data-bl-act="set:kind:approval"][aria-pressed="true"]')&&!!document.querySelector('#smdReview [data-bl-act="set:india_status:cdsco_approved"][aria-pressed="true"]')&&!!document.querySelector('#smdReview [data-bl-act="set:review_months:12"][aria-pressed="true"]')&&!document.querySelector('#smdReview select')`), "saved choices show as pressed chips, no dropdowns");
   ok(await ev(`/Ready to sign/.test(document.getElementById('bl_bar_s').textContent)&&getComputedStyle(document.querySelector('#smdReview .bl-bar')).position==='sticky'`), "the bottom bar says a complete draft is ready");
   await shot("desk-editor-top"); await audit("editor");
@@ -384,6 +385,12 @@ try {
   ok(await ev(`SMD_BULLETINS_DESK._state.cur.disease_ids.length===0`), "suggestions are not added until the signer taps them");
   await ev(`document.querySelector('#smdReview [data-bl-act="dz:ACUTE_BRONCHITIS"]').click();true`);
   ok(await until(`SMD_BULLETINS_DESK._state.cur.disease_ids.indexOf('ACUTE_BRONCHITIS')>=0&&document.getElementById('bl_what_changed').value.indexOf('Acute Bronchitis')>=0`), "tapping a suggestion adds it and keeps the typed text");
+  // A search box someone is already typing in keeps its focus when smd-tab-glide.js finds it; the X comes once they leave.
+  await ev(`(function(){var i=document.createElement('input');i.type='search';i.id='zzSearch';document.querySelector('#smdReview').appendChild(document.createElement('div')).appendChild(i);i.focus();i.value='a';return true})()`); await sleep(900);
+  ok(await ev(`document.activeElement.id==='zzSearch'&&!document.querySelector('.smd-search-wrap #zzSearch')`), "a focused search box is not moved while in use");
+  await ev(`document.getElementById('zzSearch').blur();true`);
+  ok(await until(`!!document.querySelector('.smd-search-wrap #zzSearch')`), "and gets its clear button afterwards");
+  await ev(`document.getElementById('zzSearch').closest('div').remove();true`);
   // typing in the disease search must not replace the input (that closes the phone keyboard after one letter)
   await ev(`(function(){var q=document.getElementById('bl_dq');window.__dq=q;q.focus();q.value='a';q.dispatchEvent(new Event('input',{bubbles:true}));return true})()`);
   ok(await ev(`document.getElementById('bl_dq')===window.__dq&&document.activeElement===window.__dq`), "disease search keeps the same focused input after one letter");
@@ -428,14 +435,14 @@ try {
 
   /* 12. bell feed: the signed-bulletin marker, worded so it never implies the AI text was reviewed */
   await ev("window.SMD_openUpdate&&SMD_openUpdate('u9');true");
-  ok(await until(`!!document.querySelector('.fd-card[data-uid="u9"]')`), "bell feed renders");
-  ok(await ev(`(function(){var s=document.querySelector('.fd-card[data-uid="u9"] .fd-signed');return !!s&&s.textContent==='Signed bulletin in Library'&&!document.querySelector('.fd-card[data-uid="u8"] .fd-signed')})()`), "only the item with a live bulletin carries the marker");
+  ok(await until(`!!document.querySelector('.mu-row[data-uid="u9"]')`), "bell feed renders");
+  ok(await ev(`(function(){var s=document.querySelector('.mu-row[data-uid="u9"] .mu-signed');return !!s&&s.textContent==='Signed bulletin in Library'&&!document.querySelector('.mu-row[data-uid="u8"] .mu-signed')})()`), "only the item with a live bulletin carries the marker");
 
   /* 13. the Saturday review push: tapping it (cold start at /?rvtab=bulletins) opens the Clinical updates tab */
   await load("?rvtab=bulletins");
   ok(await until(`!!document.querySelector('#smdReview.on')&&(document.querySelector('#smdReview [data-rv-act="kind:bulletin"]')||{}).getAttribute&&document.querySelector('#smdReview [data-rv-act="kind:bulletin"]').getAttribute('aria-selected')==='true'`, 20000), "the review link opens the Review Desk on Clinical updates");
   ok(await ev(`document.querySelector('#smdReview [data-rv-act="kind:bulletin"]').textContent.trim()==='Clinical updates (2)'`), "the tab shows how many items wait");
-  ok(await until(`/Waiting for you: 1 new source item, 1 draft\./.test(document.querySelector('#smdReview').textContent)`), "the queue says what is waiting");
+  ok(await until(`/Waiting for you: 1 new reference item, 1 draft\./.test(document.querySelector('#smdReview').textContent)`), "the queue says what is waiting");
   await sleep(2500);
   const top = await ev(`(function(){var e=document.elementFromPoint(innerWidth/2,innerHeight/2);var r=e&&e.closest('#smdReview');var o=[];for(var n=e;n&&n!==document.body&&o.length<6;n=n.parentElement)o.push((n.id?'#'+n.id:n.tagName)+'.'+String(n.className).split(' ')[0]+':z'+getComputedStyle(n).zIndex+':o'+getComputedStyle(n).opacity);return r?'ok':o.join(' < ')})()`);
   ok(top === "ok", "the Review Desk sheet is on top once the app has started", top);

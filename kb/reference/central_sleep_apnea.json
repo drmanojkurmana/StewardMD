@@ -1,6 +1,7 @@
 {
   "id": "central_sleep_apnea",
   "name": "Central sleep apnoea",
+  "hyTerms": ["brainstem respiratory rhythm generator","apnoeic threshold","Cheyne-Stokes cycling","crescendo-decrescendo","Cheyne-Stokes crescendo-decrescendo breathing pattern","high loop gain","oversensitive chemoreceptor response","arterial CO2","hypercapnic forms","non-hypercapnic","Adaptive servo-ventilation","reduced ejection fraction","Polysomnography","Attended polysomnography","supplemental oxygen","bilevel ventilation","guideline-directed heart failure therapy","chronic opioid therapy","Daytime hypercapnia","cor pulmonale","morning headache","Obesity hypoventilation syndrome","Echocardiography"],
   "aliases": [
     "CSA",
     "central sleep apnea",
@@ -55,14 +56,16 @@
       "Failing to investigate and treat underlying heart failure or brainstem pathology"
     ],
     "references": [
-      "Harrison's Principles of Internal Medicine, 22e"
+      "Harrison's Principles of Internal Medicine, 22e",
+      "Cowie MR et al: Adaptive servo-ventilation for central sleep apnea in systolic heart failure (SERVE-HF). N Engl J Med 373:1095, 2015",
+      "Costanzo MR et al: Transvenous neurostimulation for central sleep apnoea: a randomised controlled trial. Lancet 388:974, 2016"
     ],
     "crossLinks": [],
     "management": [
       "Direct treatment at the underlying cause, optimising guideline-directed heart failure therapy to reduce Cheyne-Stokes central events",
       "Review and reduce opioids and sedatives that contribute to hypercapnic central apnoea",
       "Nocturnal supplemental oxygen for non-hypercapnic (high loop gain) forms to stabilise ventilatory control",
-      "Adaptive servo-ventilation in selected patients, avoiding it in heart failure with reduced ejection fraction",
+      "Adaptive servo-ventilation in selected patients, avoiding it in heart failure with an ejection fraction of 45% or less after the excess cardiovascular deaths in SERVE-HF; transvenous phrenic nerve stimulation is an implantable option for moderate to severe central apnoea",
       "Nocturnal non-invasive bilevel ventilation for hypercapnic hypoventilation forms, and a CPAP trial where obstructive events coexist",
       "Refer to sleep medicine, confirm treatment response with repeat polysomnography and manage the primary cardiac or neurological disorder"
     ]
@@ -105,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of central sleep apnoea."
+    },
+    {
+      "id": "central_sleep_apnea-central-sleep-apnoea-csa-total-management-aasm-2025-esc",
+      "title": "Central Sleep Apnoea (CSA) Total Management (AASM 2025 / ESC)",
+      "page": "/kb/pathways/central-sleep-apnoea-csa-total-management-aasm-2025-esc.html"
     }
   ],
   "tables": [
@@ -426,6 +434,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "central-sleep-apnea-fig1",
+      "type": "image",
+      "title": "Central Sleep Apnoea Mechanism",
+      "src": "v1/kb/media/central-sleep-apnea-fig1.webp",
+      "alt": "Illustration of central sleep apnoea showing an unobstructed upper airway, inactive medullary respiratory drive, quiescent phrenic nerve and diaphragm, and polysomnography tracings showing flatline effort.",
+      "caption": "Diagram of central sleep apnoea showing patent airway and inactive diaphragm. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

@@ -8,7 +8,7 @@
 .sbref-row input[type=checkbox] { width:20px; height:20px; margin:0 9px 0 0; vertical-align:middle; accent-color:var(--teal); }
 html:has(#sbrefOverlay.open), body:has(#sbrefOverlay.open) { height:100%; overflow:hidden!important; overscroll-behavior:none; }
 #sbrefOverlay:has(.kblib-discover), #sbrefOverlay:has(.kblib-tool-page) { overflow:hidden; overscroll-behavior:none; background:var(--paper,#f5f5f7); touch-action:none; }
-body:has(#sbrefOverlay.open) #smdTopBack { visibility:hidden!important; opacity:0!important; pointer-events:none!important; }
+
 #sbrefOverlay:has(.kblib-discover) .sbref-shell, #sbrefOverlay:has(.kblib-tool-page) .sbref-shell { width:100%; height:100%; min-height:0; display:flex; flex-direction:column; overflow:hidden; background:var(--paper,#f5f5f7); }
 #sbrefOverlay:has(.kblib-discover) .sbref-top, #sbrefOverlay:has(.kblib-tool-page) .sbref-top { position:relative; top:auto; flex:0 0 auto; background:var(--panel,#fff); color:var(--ink); border-bottom:1px solid var(--line); padding:calc(8px + env(safe-area-inset-top)) 18px 8px; }
 #sbrefOverlay:has(.kblib-discover) .sbref-top h2, #sbrefOverlay:has(.kblib-tool-page) .sbref-top h2 { font-size:14px; font-weight:600; }
@@ -56,7 +56,7 @@ body.dark .kblib-discover { --kl-accent:#bebaff; }
 .kblib-discover .kblib-sys { color:var(--kl-muted); }
 .kblib-discover .kblib-clear { border:0; background:none; color:var(--kl-accent); min-height:44px; font-size:13px; }
 .kblib-discover .kblib-more { display:block; width:100%; min-height:48px; margin-top:14px; border:1px solid var(--kl-line); border-radius:13px; background:var(--kl-paper); color:var(--kl-accent); font-size:14px; }
-.kblib-discover :is(button,input,summary):focus-visible { outline:3px solid var(--kl-accent); outline-offset:3px; }
+.kblib-discover :is(button,summary):focus-visible { outline:3px solid var(--kl-accent); outline-offset:3px; }
 @media(min-width:760px) { .kblib-discover .kblib-tiles { grid-template-columns:repeat(4,minmax(0,1fr)); } .kblib-discover .kblib-feature { padding:28px; } }
 @media(max-width:600px) { .kblib-discover .kblib-feature { padding:18px; margin:16px 0; } .kblib-discover .kblib-feature h2 { font-size:24px; } .kblib-discover .kblib-section-heading { margin-top:18px; } }
 @media(max-width:360px) { #sbrefBody:has(.kblib-discover) { padding-inline:14px; } .kblib-discover .kblib-tiles .kblib-f { padding:13px; } }
@@ -96,7 +96,7 @@ body.dark #sbrefBody.kblib-tool-page { --kl-accent:#bebaff; }
 #sbrefBody.kblib-tool-guidelines .sbref-gl .gl-n { font-size:13.5px; line-height:1.4; }
 #sbrefBody.kblib-tool-guidelines .sbref-gl .gl-dom { margin-top:3px; color:var(--kl-muted); }
 #sbrefBody.kblib-tool-guidelines .sbref-gl .gl-go { color:var(--kl-accent); }
-#sbrefBody.kblib-tool-page :is(button,input,select,a):focus-visible { outline:3px solid var(--kl-accent); outline-offset:3px; }
+#sbrefBody.kblib-tool-page :is(button,a):focus-visible { outline:3px solid var(--kl-accent); outline-offset:3px; }
 @media(max-width:600px) { .kblib-tool-intro { padding-top:22px; } #sbrefBody.kblib-tool-page .sbref-sec { padding:15px; border-radius:16px; } #sbrefBody.kblib-tool-guidelines .sbref-sec { padding:7px 0 0; } }
 @media(max-width:360px) { #sbrefBody.kblib-tool-page { padding-inline:14px; } }
 
@@ -180,8 +180,7 @@ body.dark #dxOverlay #dxMgmt.dx-reader { --rd-red: #ff8a80; }
 #dxOverlay #dxMgmt.dx-reader :is(.ev-ul li, .ev-sec-in p, .ev-pearl-bd) { color: var(--rd-ink); font-size: 15px; }
 /* high-yield points are bold ink, never colour (owner 2026-09-30): doses, drugs, thresholds, pitfalls,
  * key clinical signs. Tests are medium weight; organisms are italic, as in print. */
-#dxOverlay #dxMgmt.dx-reader [class^="md-"]:not(.md-cite) { color: inherit; font-weight: 700; }
-#dxOverlay #dxMgmt.dx-reader .md-ix { font-weight: 600; }
+#dxOverlay #dxMgmt.dx-reader [class^="md-"]:not(.md-cite) { color: inherit; font-weight: 700; }   /* black bold only (owner 2026-11-11) */
 #dxOverlay #dxMgmt.dx-reader .md-bug { font-style: italic; font-weight: 600; }
 @media (max-width: 420px) {
   #dxOverlay #dxMgmt.dx-reader .dx-mgmt-name { font-size: 30px; }
@@ -209,10 +208,10 @@ body.dark .smd-kb-logo { filter: brightness(1.9) saturate(.85); }
 /* search: a big, friendly field with a drawn magnifier */
 .kblib-discover .kblib-search-label, .kblib-tool-intro label, .kblib-tool-intro .kblib-search-label { display: block; margin: 0 0 8px; font: 600 15px var(--sans); color: var(--ink); }
 .kblib-searchbox { position: relative; }
-.kblib-searchbox svg { position: absolute; left: 15px; top: 50%; width: 20px; height: 20px; transform: translateY(-50%); fill: none; stroke: var(--slate-soft, #646b77); stroke-width: 2.2; stroke-linecap: round; pointer-events: none; }
+.kblib-searchbox svg { position: absolute; z-index: 2; left: 15px; top: 50%; width: 20px; height: 20px; transform: translateY(-50%); fill: none; stroke: var(--slate-soft, #646b77); stroke-width: 2.2; stroke-linecap: round; pointer-events: none; }
 .kblib-searchbox :is(.kblib-search, .kblib-tool-search) { width: 100%; min-height: 54px; padding: 12px 14px 12px 46px; border-radius: 14px; font-size: 17px; transition: border-color 150ms ease-out, box-shadow 150ms ease-out; }
 .kblib-searchbox :is(.kblib-search, .kblib-tool-search)::placeholder { color: var(--slate-soft, #646b77); opacity: 1; }
-#sbrefOverlay .kblib-searchbox :is(.kblib-search, .kblib-tool-search):focus { outline: none; border-color: var(--kl-accent, #5956a5) !important; box-shadow: 0 0 0 4px color-mix(in srgb, var(--kl-accent, #5956a5) 16%, transparent) !important; }
+#sbrefOverlay .kblib-searchbox :is(.kblib-search, .kblib-tool-search):focus { outline: none; border-color: color-mix(in srgb, var(--ink, #1d1d1f) 32%, var(--kl-line, #e3e5eb)) !important; box-shadow: none !important; }
 .kblib-try { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0 4px; }
 .kblib-try > span { font-size: 14px; color: var(--slate-soft, #646b77); margin-right: 2px; }
 .kblib-try button { min-height: 40px; padding: 0 14px; border: 1px solid var(--kl-line, var(--line)); border-radius: 999px; background: transparent; color: var(--ink); font: 500 14px var(--sans); cursor: pointer; transition: background-color 140ms ease-out, transform 140ms ease-out; }
@@ -271,6 +270,11 @@ html[data-appearance] #sbrefOverlay #sbrefBody .kblib-searchbox { --kl-sticky: v
 #sbrefOverlay:has(.kblib-discover) .sbref-shell, #sbrefOverlay:has(.kblib-tool-page) .sbref-shell { max-width: none; }
 #sbrefOverlay:has(.kblib-discover) .sbref-top, #sbrefOverlay:has(.kblib-tool-page) .sbref-top { padding-inline: max(18px, calc((100% - 800px) / 2)); }
 #sbrefOverlay #sbrefBody:has(.kblib-discover), #sbrefOverlay #sbrefBody.kblib-tool-page { max-width: 840px; min-width: 0; }
+/* iPad: #sbrefBody is the scroller, so it spans the screen (scrollbar at the edge); the column is centred by gutters. */
+@media (min-width: 700px) {
+  #sbrefOverlay #sbrefBody:has(.kblib-discover), #sbrefOverlay #sbrefBody.kblib-tool-page { max-width: none; min-width: 0; margin: 0; width: auto; padding-left: max(28px, env(safe-area-inset-left, 0px), calc((100vw - 960px) / 2)); padding-right: max(28px, env(safe-area-inset-right, 0px), calc((100vw - 960px) / 2)); }
+  #sbrefOverlay:has(.kblib-discover) .sbref-top, #sbrefOverlay:has(.kblib-tool-page) .sbref-top { padding-inline: max(18px, calc((100% - 960px) / 2)); }
+}
 .kbp-searching .kbp-status-note { display: none; }
 
 /* Visual Decision Support sections in Knowledge Library Reader (.dx-reader) */
@@ -290,6 +294,12 @@ html[data-appearance] #sbrefOverlay #sbrefBody .kblib-searchbox { --kl-sticky: v
  * keeps every child inside the screen; wide tables and flowcharts scroll inside their own box.
  * ========================================================================== */
 #dxOverlay #dxMgmt.dx-reader { --rd-gut-l: max(20px, env(safe-area-inset-left, 0px)); --rd-gut-r: max(20px, env(safe-area-inset-right, 0px)); }
+/* iPad and wider: the body is the scroller, so it must span the screen (scrollbar at the edge, swipes in the side
+ * margins scroll). The reading column is centred by the gutters instead of a narrow max-width box, and widened to 960px. */
+@media (min-width: 700px) {
+  #dxOverlay #dxMgmt.dx-reader { --rd-gut-l: max(28px, env(safe-area-inset-left, 0px), calc((100vw - 960px) / 2)); --rd-gut-r: max(28px, env(safe-area-inset-right, 0px), calc((100vw - 960px) / 2)); }
+  #dxOverlay #dxMgmt.dx-reader .dx-mgmt-body { max-width: none; margin-inline: 0; }
+}
 /* the sticky jump row pins to the top of the body's content box, so the top gutter lives on the hero */
 #dxOverlay #dxMgmt.dx-reader .dx-mgmt-body { grid-template-columns: minmax(0, 1fr); padding-top: 0; padding-left: var(--rd-gut-l); padding-right: var(--rd-gut-r); overscroll-behavior-y: contain; scroll-padding-top: 72px; }
 #dxOverlay #dxMgmt.dx-reader .dx-reader-hero { padding-top: 22px; }
@@ -345,11 +355,14 @@ html[data-appearance] #sbrefOverlay #sbrefBody .kblib-searchbox { --kl-sticky: v
 #dxOverlay #dxMgmt.dx-reader .kbr-step--crit::before { border-color: currentColor; color: var(--rd-red); }
 #dxOverlay #dxMgmt.dx-reader .kbr-branch { font: 500 13px var(--sans, system-ui); color: var(--rd-mut); }
 #dxOverlay #dxMgmt.dx-reader .kbr-act { display: block; margin-top: 2px; }
-#dxOverlay #dxMgmt.dx-reader .kbr-media { display: block; width: 100%; max-width: 100%; height: auto; border: 1px solid var(--rd-line); border-radius: 12px; background: var(--panel, #fff); }
+#dxOverlay #dxMgmt.dx-reader .kbr-media { display: block; width: 100%; max-width: 100%; height: auto; border: 1px solid var(--rd-line); border-radius: 12px; background: var(--panel, #fff); -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-user-drag: none; }
 #dxOverlay #dxMgmt.dx-reader .kbr-ann { margin: 10px 0 0; }
 #dxOverlay #dxMgmt.dx-reader .kbr-ann dt { font-weight: 600; font-size: 14px; color: var(--rd-ink); }
 #dxOverlay #dxMgmt.dx-reader .kbr-ann dd { margin: 0 0 8px; font-size: 14px; line-height: 1.5; color: var(--rd-ink); }
 #dxOverlay #dxMgmt.dx-reader .kbr-note, #dxOverlay #dxMgmt.dx-reader .kbr-sec .kbv2-foot { margin: 6px 0 0; font-size: 13px; line-height: 1.45; color: var(--rd-mut); opacity: 1; }
+#dxOverlay #dxMgmt.dx-reader .kbr-redraw-cap { margin-top: 8px; gap: 3px; }
+#dxOverlay #dxMgmt.dx-reader .kbr-redraw-cap .smd-rfig-leg { margin: 0; font-size: 13.5px; line-height: 1.48; color: var(--rd-ink); }
+#dxOverlay #dxMgmt.dx-reader .kbr-redraw-cap .smd-rfig-cr { font-size: 12px; color: var(--rd-mut); opacity: 1; }
 #dxOverlay #dxMgmt.dx-reader .kbr-refs { font-size: 14px; line-height: 1.5; color: var(--rd-mut); }
 #dxOverlay #dxMgmt.dx-reader .kbr-refs strong { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 #dxOverlay #dxMgmt.dx-reader .kbr-refs > div { padding: 6px 0; border-bottom: 1px solid var(--rd-line); }
@@ -470,3 +483,745 @@ body.dark #dxOverlay #dxMgmt.dx-reader .kbr-proto-group-title { color: #e6f0ed; 
 .il-tag { font-style:normal; font-size:11px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:var(--slate-soft,#646b77); }
 .il-empty { padding:24px 0; color:var(--slate-soft,#646b77); font-size:14px; }
 @media (prefers-reduced-motion:reduce) { .il-card:active { transform:none; } }
+
+/* ============================================================================
+ * Disease reader card (2026-11-03; reworked 2026-11-04). The article itself
+ * (.kbr-read) is the raised card and scrolls with the content inside
+ * .dx-mgmt-body, which stays the full-width scrollport the jump chips measure.
+ * The header (grid row 1) is fully opaque; the card is row 2 content, so no
+ * line is cut by a fixed sheet edge and no empty white band trails the text.
+ * The mint-to-lavender wash stays on the page behind the card and header.
+ * ========================================================================== */
+#dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) .dx-reader-hero { padding-top: 0; }
+#dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) {
+  --kbr-ink: #16161a;
+  --kbr-muted: #3a4250;
+  --kbr-red: #c01018;
+  --kbr-dot: #5b46b0;
+  --kbr-line: #e3e6ee;
+  --kbr-gap-t: 14px;
+  --kbr-gap-b: 20px;
+  --kbr-radius: 18px;
+  --kbr-pad-x: 22px;
+  --kbr-pad-y: 20px;
+  --kbr-card-bg: #fff;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  /* 16 px gutters (were 10): the sheet sat almost on the screen edge (owner 2026-11-05).
+     The article itself is the card now (branch reader-card): header and body span
+     1 / -1 and the visible inset comes from .kbr-read margins below, so these
+     gutter tracks stay empty and both intents hold. */
+  grid-template-columns: max(16px, env(safe-area-inset-left, 0px)) minmax(0, 1fr) max(16px, env(safe-area-inset-right, 0px));
+  background: linear-gradient(90deg, #dff3ec 0%, #e8eef6 48%, #e6e0f4 100%) !important;
+}
+html[data-appearance] #dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) {
+  background: linear-gradient(90deg, #dff3ec 0%, #e8eef6 48%, #e6e0f4 100%) !important;
+}
+@media (min-width: 700px) {
+  #dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) {
+    --kbr-gap-t: 18px;
+    --kbr-gap-b: 32px;
+    --kbr-radius: 20px;
+    --kbr-pad-x: 28px;
+    --kbr-pad-y: 24px;
+  }
+}
+/* The sheet element stays in the markup for any code that queries it, but the
+ * article itself is now the card: .kbr-read carries the card look and scrolls
+ * with the content inside .dx-mgmt-body (see below), so no fixed white layer
+ * can leave an empty band under cut-off text. */
+#dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) .kbr-sheet { display: none; }
+#dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) .dx-mgmt-top {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  z-index: 2;
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  /* Fully opaque: the scroller lives in grid row 2 below this row, and the
+   * header paints its own wash so no article text can show through it. */
+  background: linear-gradient(90deg, #dff3ec 0%, #e8eef6 48%, #e6e0f4 100%) !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html[data-appearance] #dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) .dx-mgmt-top {
+  background: linear-gradient(90deg, #dff3ec 0%, #e8eef6 48%, #e6e0f4 100%) !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+#dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) .dx-reader-brand {
+  position: absolute;
+  left: 50%;
+  /* centre in the bar's content box, below the status bar: the bar's top padding includes the safe-area inset, so a
+     plain 50% put the title under the clock (owner 2026-11-05) */
+  top: calc(50% + env(safe-area-inset-top, 0px) / 2);
+  transform: translate(-50%, -50%);
+  width: max-content;
+  max-width: calc(100% - 196px);
+  min-width: 0;
+  text-align: center;
+  pointer-events: none;
+}
+#dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) .dx-reader-spacer { width: 0; min-width: 0; overflow: hidden; }
+#dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) .dx-reader-brand strong {
+  font: 700 17px/1.2 -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  letter-spacing: -0.02em;
+  color: #14161c;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) .dx-reader-brand span {
+  margin-top: 2px;
+  font: 500 13px/1.3 -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  letter-spacing: 0;
+  color: var(--kbr-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (min-width: 700px) {
+  #dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) .dx-reader-brand strong { font-size: 20px; }
+}
+body.ui-v2 #dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) .dx-back,
+#dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) .dx-back {
+  position: relative;
+  z-index: 2;
+  justify-self: start;
+  /* Never reaches the centred "StewardMD Knowledge Base" title (owner 2026-11-13: "‹ Bicuspid aortic valve" ran
+     under it). A long previous title becomes "Back" in reasoning.js, like iOS; this cap is the guard for the rest. */
+  min-width: 0;
+  max-width: calc(50vw - 100px);
+  min-height: 44px;
+  height: auto;
+  padding: 0 14px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border-radius: 999px !important;
+  border: 1.5px solid #1d4e9a !important;
+  background: #fff !important;
+  color: #1d4e9a !important;
+  font: 650 15px/1 -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  box-shadow: none !important;
+}
+#dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) .dx-mgmt-body {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  z-index: 1;
+  align-self: stretch;
+  width: auto;
+  max-width: none;
+  min-width: 0;
+  min-height: 0;
+  /* Edge-to-edge scrollport with no top/bottom inset: the card (.kbr-read)
+   * scrolls inside it, so no line is sliced by a fixed sheet edge and no
+   * empty white band sits under the last visible line. The jump chips keep
+   * measuring this full-width scrollport (kbWireJump). */
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  background: transparent !important;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+#dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) .kbr-read {
+  box-sizing: border-box;
+  width: auto;
+  max-width: 100%;
+  min-width: 0;
+  /* Outer margin clears the screen edges (16px at 390px); the bottom margin
+   * plus safe-area keeps the card's bottom edge and corners visible after
+   * the last line. */
+  margin: var(--kbr-gap-t) max(16px, env(safe-area-inset-right, 0px)) calc(var(--kbr-gap-b) + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+  padding: var(--kbr-pad-y) var(--kbr-pad-x) 28px;
+  border-radius: var(--kbr-radius);
+  background: var(--kbr-card-bg);
+  border: 1px solid rgba(22, 28, 45, 0.10);
+  border-top-color: rgba(255, 255, 255, 0.95);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 1px 1px rgba(22, 28, 45, 0.06),
+    0 10px 22px rgba(28, 36, 64, 0.12);
+}
+@media (min-width: 700px) {
+  #dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) .kbr-read {
+    width: min(960px, calc(100% - 56px));
+    margin-inline: auto;
+  }
+}
+#dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) :is(.dx-mgmt-name, .kbr-summary, .kbr-sec p, .dx-mgmt-body li, .ev-ul li, .dx-mgmt-sys) {
+  color: var(--kbr-ink);
+}
+#dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) .dx-mgmt-sys { color: var(--kbr-muted); font-size: 15px; }
+#dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) :is(.dx-reader-glance h3, .kbr-sec > h3) {
+  font: 650 26px/1.2 ui-serif, "New York", "Source Serif 4", Georgia, "Noto Serif", serif;
+  letter-spacing: -0.02em;
+  color: var(--kbr-ink);
+  text-wrap: balance;
+}
+@media (max-width: 420px) {
+  #dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) :is(.dx-reader-glance h3, .kbr-sec > h3) { font-size: 23px; }
+  #dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) .dx-reader-brand strong { font-size: 16px; }
+}
+#dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) .kbr-summary,
+#dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) .kbr-sec p { font-size: 16px; line-height: 1.5; }
+#dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) :is(.dx-reader-alert h4, .dx-reader-alert .kbr-more summary) {
+  color: var(--kbr-red);
+  font-weight: 700;
+}
+/* Red flags: tinted callout, no side bar (owner, 2026-11-11: no accent stripes anywhere). */
+#dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) .dx-reader-alert {
+  margin: 0 0 14px;
+  padding: 14px 16px 6px;
+  border: 0;
+  
+  border-radius: 12px;
+  background: #fdf1f0;
+}
+#dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) .dx-reader-alert h4 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 2px;
+}
+#dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) .dx-reader-alert h4::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 22V3' stroke='%23c01018' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M5 4h13l-3 4 3 4H5z' fill='%23c01018'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+body.dark #dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) .dx-reader-alert h4::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 22V3' stroke='%23ff8b84' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M5 4h13l-3 4 3 4H5z' fill='%23ff8b84'/%3E%3C/svg%3E");
+}
+body.dark #dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) .dx-reader-alert { background: rgba(255, 139, 132, 0.13); }
+/* the table scroll-hint fade paints --panel; on the card it must be the card colour or it shows as black bars */
+body.dark #dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) :is(.kbv2-scroll, .kbr-scroll) { --panel: var(--kbr-card-bg); }
+/* Key terms are black bold only: the lavender pill is gone (owner 2026-11-11). */
+#dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) .ev-ul { margin: 2px 0 4px; padding: 0; }
+#dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) .ev-ul li {
+  padding: 8px 0 8px 16px;
+  border-bottom: 1px solid var(--kbr-line);
+  line-height: 1.45;
+  font-size: 15.5px;
+}
+#dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) .ev-ul li:last-child { border-bottom: 0; }
+#dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) .ev-ul li::before {
+  display: block;
+  width: 6px;
+  height: 6px;
+  top: 0.78em;
+  left: 0;
+  border-radius: 50%;
+  background: var(--kbr-dot);
+}
+#dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) .kbr-jump {
+  position: sticky;
+  /* pinned to the scroller's top edge: an inset here left a strip where text scrolled visibly above the chips
+     (owner screenshots 2026-11-05) */
+  top: 0;
+  z-index: 3;
+  margin: 2px 0 12px;
+  padding: 6px 0 8px;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  background: var(--kbr-card-bg);
+  border-bottom: 1px solid var(--kbr-line);
+}
+#dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) .kbr-jump::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 1px;
+  width: var(--kbr-chip-cover, 0px);
+  background: var(--kbr-card-bg);
+  pointer-events: none;
+  z-index: 2;
+}
+#dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) .kbr-jump-in {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  padding: 2px 20px 4px 2px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 8px;
+}
+#dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) .kbr-jump-in::-webkit-scrollbar { display: none; width: 0; height: 0; }
+#dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) .kbr-chip {
+  flex: 0 0 auto;
+  min-height: 44px;
+  max-width: none;
+  padding: 0 14px;
+  border: 1px solid #d5dae3;
+  border-radius: 999px;
+  background: #fff;
+  color: #1c1f27;
+  font: 600 14px/1 -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  white-space: nowrap;
+  scroll-snap-align: start;
+}
+#dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) .kbr-chip[aria-current="true"] {
+  border-color: #d4cef0;
+  background: #e4dff8;
+  color: #1c3278;
+  font-weight: 700;
+}
+#dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) .kbr-figlab {
+  font: 600 11px/1 -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #5c6573;
+}
+#dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) .kbr-figchip {
+  min-height: 44px;
+  border: 1px solid #d0d5de;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--kbr-ink);
+}
+#dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) :is(.dx-back, .kbr-chip, .kbr-figchip, .dx-reader-favourite) {
+  transition: background-color 120ms cubic-bezier(0.23, 1, 0.32, 1), transform 120ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+#dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) :is(.dx-back, .kbr-chip, .kbr-figchip, .dx-reader-favourite):active {
+  transform: scale(0.98);
+}
+#dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) :is(.dx-back, .kbr-chip, .kbr-figchip, .dx-reader-favourite, summary):focus-visible {
+  outline: 2px solid #1d4e9a;
+  outline-offset: 2px;
+}
+body.dark #dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) {
+  --kbr-ink: #f3f4f6;
+  --kbr-muted: #c5cad3;
+  --kbr-red: #ff8b84;
+  --kbr-dot: #c4b6ff;
+  --kbr-line: rgba(255, 255, 255, 0.12);
+  --kbr-card-bg: #1c1e26;
+  background: linear-gradient(90deg, #16302c 0%, #1a1e2c 48%, #241e32 100%) !important;
+}
+body.dark #dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) .dx-mgmt-top,
+html[data-appearance] body.dark #dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) .dx-mgmt-top {
+  background: linear-gradient(90deg, #16302c 0%, #1a1e2c 48%, #241e32 100%) !important;
+}
+body.dark #dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) .kbr-read {
+  background: var(--kbr-card-bg);
+  border-color: rgba(255, 255, 255, 0.14);
+  border-top-color: rgba(255, 255, 255, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 2px rgba(0, 0, 0, 0.45), 0 12px 24px rgba(0, 0, 0, 0.4);
+}
+body.dark #dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) .dx-reader-brand strong { color: #f4f5f7; }
+body.dark #dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) .kbr-jump::after { background: #1c1e26; }
+body.dark #dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) .kbr-jump,
+body.dark #dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) .kbr-chip,
+body.dark #dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) .kbr-figchip,
+body.dark #dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) .dx-back { background: #1c1e26 !important; color: #f3f4f6 !important; border-color: rgba(255, 255, 255, 0.2) !important; }
+body.dark #dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) .kbr-chip[aria-current="true"] { background: #3a3568 !important; color: #eee9ff !important; border-color: #3a3568 !important; }
+body.dark #dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) .dx-back { color: #b9d0ff !important; border-color: #8eafef !important; }
+@media (prefers-reduced-motion: reduce) {
+  #dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) :is(.dx-back, .kbr-chip, .kbr-figchip, .dx-reader-favourite) { transition: none; }
+  #dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) :is(.dx-back, .kbr-chip, .kbr-figchip, .dx-reader-favourite):active { transform: none; }
+}
+
+/* Phone: the sheet runs to the bottom edge and the text scrolls off it, like a native reading view. A floating sheet
+   with a 40 px gap clipped the last visible line mid-text above an empty band (owner 2026-11-05). The home-indicator
+   inset moves inside the scroller so the last line can still scroll clear of it. iPad keeps its floating card. */
+@media (max-width: 699px) {
+  #dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) .kbr-sheet { margin-bottom: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; border-bottom: 0; }
+  #dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) .dx-mgmt-body { margin-bottom: 0; }
+  #dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) .kbr-read { padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px)); }
+}
+
+/* A step pathway folds shut under its title (reasoning.js kbrAlgo, owner 2026-11-05). One hairline row with a chevron,
+   44 px tall; open, the steps show as before. */
+#dxOverlay #dxMgmt.dx-reader .kbr-fold { margin: 14px 0; border-top: 1px solid var(--kbr-line, var(--rd-line, #e3e6ee)); border-bottom: 1px solid var(--kbr-line, var(--rd-line, #e3e6ee)); }
+#dxOverlay #dxMgmt.dx-reader .kbr-fold-sum { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 6px 0; list-style: none; cursor: pointer; font: 650 16px/1.3 var(--sans, system-ui); color: var(--kbr-ink, var(--rd-ink, #16161a)); }
+#dxOverlay #dxMgmt.dx-reader .kbr-fold-sum::-webkit-details-marker { display: none; }
+#dxOverlay #dxMgmt.dx-reader .kbr-fold-sum .dx-chev { flex: none; color: var(--rd-mut, #5b6472); transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1); }
+#dxOverlay #dxMgmt.dx-reader .kbr-fold[open] > .kbr-fold-sum .dx-chev { transform: rotate(90deg); }
+/* Interactive pathway page (kb/pathways/*.html); reasoning.js sets the height from its content. */
+.kbr-page { display: block; width: 100%; min-height: 480px; border: 0; border-radius: 12px; margin: 4px 0 14px; background: transparent; }
+#dxOverlay #dxMgmt.dx-reader .kbr-fold > .kbr-fig { margin: 4px 0 14px; }
+#dxOverlay #dxMgmt.dx-reader .kbr-fold-sum:focus-visible { outline: 2px solid var(--reader-accent, #5954b2); outline-offset: 2px; }
+body.dark #dxOverlay #dxMgmt.dx-reader .kbr-fold-sum { color: #f4f5f7; }
+@media (prefers-reduced-motion: reduce) { #dxOverlay #dxMgmt.dx-reader .kbr-fold-sum .dx-chev { transition: none; } }
+/* the figure image's own box, so the watermark overlay (image-viewer.css .smd-wm) covers the picture and its rounded corners */
+#dxOverlay #dxMgmt.dx-reader .kbr-media-host { display: block; border-radius: 12px; }
+#dxOverlay #dxMgmt.dx-reader .kbr-media-host.kb-fig-loading { background: rgba(120, 130, 140, 0.14); border: 1px solid var(--rd-line); min-height: 140px; overflow: hidden; }
+body.dark #dxOverlay #dxMgmt.dx-reader .kbr-media-host.kb-fig-loading { background: rgba(255, 255, 255, 0.08); }
+#dxOverlay #dxMgmt.dx-reader .kbr-media.kb-img-loading { opacity: 0; visibility: hidden; }
+#dxOverlay #dxMgmt.dx-reader .kbr-media.kb-img-loaded { opacity: 1; visibility: visible; transition: opacity 200ms cubic-bezier(0.23, 1, 0.32, 1); }
+@media (prefers-reduced-motion: reduce) { #dxOverlay #dxMgmt.dx-reader .kbr-media.kb-img-loaded { transition: none; } }
+
+/* Reader header and hero, owner photo 2026-11-11: the header carries the StewardMD Knowledge Base mark
+   (replacing "Knowledge Library / Clinical disease reference"), Save is a star in the header's right slot,
+   and Ask MaiK sits on the right of the system line under the disease name. */
+#dxOverlay #dxMgmt.dx-reader .dx-reader-brand-kb { display: flex; align-items: center; gap: 9px; text-align: left; }
+#dxOverlay #dxMgmt.dx-reader .dx-reader-logo { flex: 0 0 auto; width: 28px; height: 28px; }
+#dxOverlay #dxMgmt.dx-reader .dx-reader-brandtx { min-width: 0; }
+#dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) .dx-reader-brand-kb { text-align: left; }
+#dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) .dx-reader-topacts { display: flex; justify-content: flex-end; justify-self: end; width: auto; min-width: 44px; overflow: visible; position: relative; z-index: 2; }
+#dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) .dx-reader-star,
+#dxOverlay #dxMgmt.dx-reader .dx-reader-star {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0;
+  width: 44px; height: 44px; min-height: 44px; margin: 0; padding: 0;
+  border: 1px solid var(--kbr-line, var(--rd-line)); border-radius: 999px; background: transparent; color: var(--reader-accent);
+}
+#dxOverlay #dxMgmt.dx-reader .dx-reader-star svg { width: 22px; height: 22px; }
+#dxOverlay #dxMgmt.dx-reader .dx-reader-star[aria-pressed="true"] { background: transparent; }
+#dxOverlay #dxMgmt.dx-reader .dx-reader-star.is-err { color: var(--kbr-red, #b42318); border-color: currentColor; }
+#dxOverlay #dxMgmt.dx-reader .dx-reader-metarow { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; }
+#dxOverlay #dxMgmt.dx-reader .dx-reader-metarow .dx-mgmt-sys { margin: 0; min-width: 0; }
+#dxOverlay #dxMgmt.dx-reader .dx-reader-metarow .dx-reader-askmaik { flex: 0 0 auto; margin: 0; white-space: nowrap; }
+/* Ask MaiK is the MaiK logo only, as a white 3D orb (owner 2026-11-11: "Only MaiK logo 3D", then "White one"):
+   a lit white sphere (top-left highlight, cool shaded base, soft drop shadow) carrying the owner's navy M-star
+   (assets/maik-logo-128.webp, multiplied onto the sphere so its white disc takes the shading) and a glint sweep.
+   Reduced motion keeps the look, no motion. */
+#dxOverlay #dxMgmt.dx-reader .dx-reader-metarow .dx-reader-askorb {
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+  width: 48px; height: 48px; min-height: 44px; margin: 0; padding: 0; border: 0; border-radius: 50%;
+  background: none; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: transform 120ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+#dxOverlay #dxMgmt.dx-reader .dx-reader-askorb:active { transform: scale(0.94); }
+#dxOverlay #dxMgmt.dx-reader .dx-reader-askorb:focus-visible { outline: 2px solid var(--reader-accent); outline-offset: 2px; }
+#dxOverlay #dxMgmt.dx-reader .dx-reader-orb {
+  position: relative; overflow: hidden; isolation: isolate;
+  display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 22%, #ffffff 0%, #ffffff 22%, rgba(255,255,255,0) 46%),
+    radial-gradient(circle at 50% 112%, rgba(203,213,225,.85) 0%, rgba(203,213,225,0) 58%),
+    radial-gradient(circle at 40% 32%, #ffffff 0%, #f1f4f8 48%, #d5dbe4 100%);
+  box-shadow: inset 0 2px 3px rgba(255,255,255,.9), inset 0 -5px 9px rgba(30,41,59,.16), 0 0 0 1px rgba(15,23,42,.06), 0 4px 10px -2px rgba(15,23,42,.28);
+  animation: kbrMaikOrbGlow 2.8s ease-in-out infinite;
+}
+#dxOverlay #dxMgmt.dx-reader .dx-reader-orb::after {
+  content: ""; position: absolute; inset: -40%; z-index: 2; pointer-events: none;
+  background: linear-gradient(115deg, transparent 40%, rgba(255,255,255,.7) 50%, transparent 60%);
+  transform: translateX(-120%); animation: kbrMaikOrbGlint 4.2s ease-in-out infinite;
+}
+#dxOverlay #dxMgmt.dx-reader .dx-reader-orb img {
+  position: relative; z-index: 1; display: block; width: 42px; height: 42px; pointer-events: none;
+  border-radius: 50%; mix-blend-mode: multiply;
+}
+@keyframes kbrMaikOrbGlow {
+  0%, 100% { box-shadow: inset 0 2px 3px rgba(255,255,255,.9), inset 0 -5px 9px rgba(30,41,59,.16), 0 0 0 1px rgba(15,23,42,.06), 0 4px 10px -2px rgba(15,23,42,.28); }
+  50%      { box-shadow: inset 0 2px 3px rgba(255,255,255,.9), inset 0 -5px 9px rgba(30,41,59,.16), 0 0 0 1px rgba(15,23,42,.08), 0 4px 12px -2px rgba(15,23,42,.32), 0 0 14px 2px rgba(255,255,255,.35); }
+}
+@keyframes kbrMaikOrbGlint { 0%, 55% { transform: translateX(-120%); } 85%, 100% { transform: translateX(120%); } }
+@media (prefers-reduced-motion: reduce) {
+  #dxOverlay #dxMgmt.dx-reader .dx-reader-orb, #dxOverlay #dxMgmt.dx-reader .dx-reader-orb::after { animation: none; }
+  #dxOverlay #dxMgmt.dx-reader .dx-reader-askorb { transition: none; }
+}
+
+/* ---- Your library: list rows + empty card (owner mock 2026-11-11). Same palette: --kl-accent, --kl-muted, --kl-line. */
+.kblib-discover .kblib-personal.kbl h2 { margin: 0 0 4px; font-size: 24px; }
+.kblib-discover .kblib-personal.kbl > small { display: block; margin: 0 0 6px; color: var(--kl-muted); font-size: 15px; }
+.kblib-discover .kbl-item + .kbl-item { border-top: 1px solid var(--kl-line); }
+.kblib-discover .kbl-item > summary { display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 6px 0; list-style: none;
+  color: var(--ink); font-size: 17px; font-weight: 500; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.kblib-discover .kbl-item > summary::-webkit-details-marker { display: none; }
+.kblib-discover .kbl-item > summary::marker { content: ""; }
+.kblib-discover .kbl-item > summary:active { background: color-mix(in srgb, var(--ink, #111) 5%, transparent); }
+.kblib-discover .kbl-ico { display: grid; place-items: center; width: 28px; height: 28px; flex: 0 0 28px; color: var(--kl-accent); }
+.kblib-discover .kbl-ico svg { width: 26px; height: 26px; }
+.kblib-discover .kbl-label { flex: 1 1 auto; min-width: 0; }
+.kblib-discover .kbl-n { color: var(--kl-muted); font-size: 17px; font-weight: 400; font-variant-numeric: tabular-nums; }
+.kblib-discover .kbl-chev { width: 18px; height: 18px; flex: 0 0 18px; margin-left: 10px; color: var(--kl-muted); transition: transform .2s cubic-bezier(.23, 1, .32, 1); }
+.kblib-discover .kbl-item[open] .kbl-chev { transform: rotate(90deg); }
+.kblib-discover .kbl-list { padding: 0 0 10px 42px; }
+.kblib-discover .kbl-list p { margin: 0 0 6px; color: var(--kl-muted); font-size: 14px; }
+.kblib-discover .kbl-list .kblib-row { display: block; width: 100%; min-height: 44px; padding: 10px 0; border: 0; border-top: 1px solid var(--kl-line);
+  border-radius: 0; background: none; color: var(--ink); text-align: left; font-size: 16px; }
+.kblib-discover .kbl-empty { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 16px 0 4px; padding: 26px 20px 28px;
+  border-radius: 18px; background: color-mix(in srgb, var(--ink, #111) 4%, var(--kl-paper)); text-align: center; }
+.kblib-discover .kbl-empty-ico { color: var(--kl-muted); margin-bottom: 4px; }
+.kblib-discover .kbl-empty-ico svg { width: 38px; height: 38px; }
+.kblib-discover .kbl-empty strong { color: var(--ink); font-size: 18px; font-weight: 600; }
+.kblib-discover .kbl-empty > span:last-child { color: var(--kl-muted); font-size: 15px; }
+@media (prefers-reduced-motion: reduce) { .kblib-discover .kbl-chev { transition: none; } }
+/* iPathway tab: one row per pathway diagram; a tap opens it full screen */
+.ip-card { border-radius:14px; margin:0; }
+/* Full-screen pathway view (reasoning.js pathView), shared by the KB reader rows and iPathway */
+#smdPathView { position:fixed; inset:0; z-index:100000; display:flex; flex-direction:column; background:var(--paper,#f5f5f7); color:var(--ink,#1d1d1f); }
+#smdPathView .ppv-bar { flex:0 0 auto; display:flex; align-items:center; gap:10px; padding:calc(8px + env(safe-area-inset-top)) 12px 8px; background:var(--panel,#fff); border-bottom:1px solid var(--line,#d7dee3); }
+#smdPathView .ppv-title { flex:1; min-width:0; font:650 15px/1.25 -apple-system,BlinkMacSystemFont,system-ui,sans-serif; overflow:hidden; text-overflow:ellipsis; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+#smdPathView .ppv-back, #smdPathView .ppv-fit { flex:none; min-height:44px; padding:0 14px; border:1px solid var(--line,#d7dee3); border-radius:22px; background:transparent; color:inherit; font:600 15px/1 -apple-system,BlinkMacSystemFont,system-ui,sans-serif; cursor:pointer; }
+#smdPathView .ppv-fit[aria-pressed="true"] { background:var(--ink,#1d1d1f); color:var(--panel,#fff); }
+#smdPathView .ppv-stage { flex:1 1 auto; min-height:0; overflow:hidden; padding-bottom:env(safe-area-inset-bottom); }
+#smdPathView .ppv-frame { display:block; border:0; transform-origin:0 0; background:transparent; }
+html.ppv-open, html.ppv-open body { overflow:hidden; }
+.kbr-pathbtn { width:100%; background:none; border:0; text-align:left; -webkit-appearance:none; appearance:none; }
+/* Phone Discover (owner 2026-12-01 "fix mobile too"): the order is search, Try, Find any disease, Your library, Image Library,
+   Specialties, and only then the 5,000-entry index (it used to bury the last two under it). Tablets override this with their grid. */
+@media (max-width:699px) {
+  .sbref-sec.kblib-discover { display:flex; flex-direction:column; }
+  .kblib-discover > * { order:20; }
+  .kblib-discover > .kblib-search-label { order:1; margin-top:2px; }
+  .kblib-discover > .kblib-searchbox { order:2; }
+  .kblib-discover > .kblib-try { order:3; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; margin:10px -20px 0; padding:0 20px 2px; }
+  .kblib-discover > .kblib-try button { flex:none; }
+  .kblib-discover > .kblib-intro { order:4; }
+  .kblib-discover > .kblib-intro p { margin-bottom:6px; }
+  .kblib-discover > .kblib-personal { order:5; margin:12px 0; }
+  .kblib-discover > .kblib-personal .kbl-empty { display:none; }
+  .kblib-discover > .kblib-imglib { order:6; margin:0 0 6px; min-height:64px; border-radius:16px; }
+  .kblib-discover > .kblib-discovery { order:7; }
+  .kblib-discover > .kblib-discovery > .kblib-section-heading { margin-top:18px; }
+  .kblib-discover > .kblib-discovery .kblib-tiles .kblib-f { min-height:84px; padding:13px 14px; }
+  .kblib-discover > .kblib-section-heading { order:8; margin-top:26px; }
+  .kblib-discover > .kblib-refine { order:9; }
+  .kblib-discover > .kblib-count { order:10; }
+  .kblib-discover > .kblib-grid { order:11; }
+  .kblib-discover > .kblib-more { order:12; align-self:center; }
+}
+/* The library panel must never let the app behind show through (owner 2026-12-01: home screen visible under the search results
+   while the keyboard was up): paint the panel colour around and below it as well. */
+#sbrefOverlay.open:has(.kblib-discover), #sbrefOverlay.open:has(.kblib-tool-page) { box-shadow:0 0 0 100vmax var(--paper,#f5f5f7); }
+/* Brand wordmark: "Steward" in the text colour, "MD" in brand teal, wherever the name is shown in the app (owner 2026-12-01). */
+.smd-md { color:#0f9d8a; font:inherit; font-weight:inherit; letter-spacing:inherit; }
+body.dark .smd-md, html[data-appearance="dark"] .smd-md { color:#3fc7b3; }
+/* iPathway filters (owner 2026-12-01). Chips scroll sideways on a phone and wrap on a tablet; every target is 44px. */
+.ipf { margin:14px 0 4px; display:flex; flex-direction:column; gap:10px; }
+.ipf-row { display:flex; flex-direction:column; gap:6px; min-width:0; }
+.ipf-lbl { font-size:12px; font-weight:600; letter-spacing:.02em; color:var(--slate-soft,#646b77); }
+.ipf-chips { display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; margin:0 -20px; padding:2px 20px 4px; -webkit-overflow-scrolling:touch; }
+.ipf-chips::-webkit-scrollbar { display:none; }
+.ipf-chip, .ipf-act, .ipf-clear, .ipf-seg button { font:500 14px/1 var(--sans,-apple-system,BlinkMacSystemFont,system-ui,sans-serif); cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.ipf-chip { flex:none; min-height:44px; display:inline-flex; align-items:center; gap:7px; padding:0 15px; border:1px solid var(--line,#d7dee3); border-radius:999px; background:var(--panel,#fff); color:var(--ink,#1d1d1f); transition:background-color .14s ease-out, border-color .14s ease-out, transform .1s ease-out; }
+.ipf-chip small { font-size:12px; color:var(--slate-soft,#646b77); font-variant-numeric:tabular-nums; }
+.ipf-chip:active { transform:scale(.97); }
+.ipf-chip.on { background:var(--kl-accent,#5956a5); border-color:var(--kl-accent,#5956a5); color:#fff; }
+.ipf-chip.on small { color:#ffffffcc; }
+.ipf-seg { display:inline-flex; padding:3px; gap:2px; border-radius:12px; background:color-mix(in srgb,var(--ink,#1d1d1f) 7%,transparent); align-self:flex-start; max-width:100%; overflow-x:auto; scrollbar-width:none; }
+.ipf-seg button { flex:none; min-height:38px; padding:0 14px; border:0; border-radius:9px; background:transparent; color:var(--ink,#1d1d1f); }
+.ipf-seg button.on { background:var(--panel,#fff); box-shadow:0 1px 3px #0000001f; font-weight:650; }
+.ipf-actrow { margin:6px 0 0; }
+.ipf-actives { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+.ipf-actives[hidden] { display:none; }
+.ipf-act { min-height:36px; padding:0 12px; border:1px solid color-mix(in srgb,var(--kl-accent,#5956a5) 40%,var(--line,#d7dee3)); border-radius:999px; background:color-mix(in srgb,var(--kl-accent,#5956a5) 10%,transparent); color:var(--ink,#1d1d1f); }
+.ipf-act span { margin-left:4px; font-size:16px; }
+.ipf-clear { min-height:36px; padding:0 8px; border:0; background:none; color:var(--kl-accent,#5956a5); text-decoration:underline; text-underline-offset:3px; }
+.ipf-gh { font-size:17px; letter-spacing:-.02em; margin:22px 0 8px; }
+.ipf-gh small { font-size:12px; font-weight:500; color:var(--slate-soft,#646b77); margin-left:4px; }
+.ipf-empty { display:flex; flex-direction:column; align-items:flex-start; gap:6px; padding:26px 4px; color:var(--ink,#1d1d1f); }
+.ipf-empty span { color:var(--slate-soft,#646b77); font-size:14px; }
+body.dark .ipf-chip.on, html[data-appearance="dark"] .ipf-chip.on { color:#1a1a2e; background:#bebaff; border-color:#bebaff; }
+body.dark .ipf-chip.on small, html[data-appearance="dark"] .ipf-chip.on small { color:#1a1a2ecc; }
+@media (min-width:700px) { .ipf-chips { flex-wrap:wrap; overflow:visible; margin:0; padding:2px 0; } }
+@media (hover:hover) and (pointer:fine) { .ipf-chip:not(.on):hover { background:color-mix(in srgb,var(--kl-accent,#5956a5) 8%,var(--panel,#fff)); } }
+@media (prefers-reduced-motion:reduce) { .ipf-chip { transition:none; } }
+/* iPathway search (owner 2026-12-02): the search field and a one-line Filters bar are pinned under the tab strip while the
+   results scroll beneath; the chip panel folds behind "Filters"; while the field has focus (keyboard up) the intro and the
+   panel step aside so the results get the visible space. */
+.ip-sticky { position:sticky; top:0; z-index:4; margin:0 -20px; padding:8px 20px 6px; background:var(--kl-sticky,var(--paper,#f5f5f7)); border-bottom:1px solid transparent; }
+html[data-appearance] .ip-sticky { background:var(--panel,#fff); }
+.ip-sticky .kblib-searchbox { position:static; margin:0; padding:0; background:none; }
+.ip-bar { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:8px; }
+.ip-bar .kblib-tool-count { margin:0; font-size:13px; font-variant-numeric:tabular-nums; color:var(--slate-soft,#646b77); text-align:right; }
+.ip-ftoggle { display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0 14px 0 12px; border:1px solid var(--line,#d7dee3); border-radius:999px; background:var(--panel,#fff); color:var(--ink,#1d1d1f); font:500 14px/1 var(--sans,-apple-system,BlinkMacSystemFont,system-ui,sans-serif); cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.ip-ftoggle svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; }
+.ip-ftoggle[aria-expanded="true"] { border-color:var(--kl-accent,#5956a5); background:color-mix(in srgb,var(--kl-accent,#5956a5) 10%,var(--panel,#fff)); }
+.ip-badge { min-width:20px; height:20px; padding:0 6px; border-radius:10px; background:var(--kl-accent,#5956a5); color:#fff; font-size:12px; line-height:20px; text-align:center; font-variant-numeric:tabular-nums; }
+.ip-badge[hidden] { display:none; }
+.ip-panel { margin:4px 0 6px; }
+.ip-panel[hidden] { display:none; }
+.ip-panel .ipf { margin-top:6px; }
+#sbrefBody.kblib-tool-ipathway:has(#ipSearch:focus) :is(.sbref-tabs, .ip-intro, .ip-panel, .ipf-actrow) { display:none; }
+body.dark .ip-badge, html[data-appearance="dark"] .ip-badge { color:#1a1a2e; background:#bebaff; }
+
+/* Disease page tidy (owner 2026-12-16 screenshot, Android: "Fix UI looks ugly. And Scroll horizontal not working").
+   1. Interactive figures are cards like the rest of the reader: play tile, left-aligned title (two lines at most), one line of
+      what the figure shows, chevron. reasoning.js kbFigRow.
+   2. Pictures and animations: equal cards with room for a two-line caption, arrow buttons beside the heading
+      (reasoning.js kbStripNav), and the sideways swipe explicitly allowed. The page scroller (.dx-mgmt-body) carried
+      touch-action: pan-y; an engine that intersects touch-action up the tree then refuses a sideways pan on the picture row
+      inside it. pan-x is harmless on the page itself: it cannot scroll sideways (overflow-x hidden) and does not hand a
+      sideways pan on (overscroll-behavior-x none).
+   3. Section chips: a little lighter and less cramped; the tap area stays 44 px. */
+#dxOverlay #dxMgmt.dx-reader .dx-mgmt-body { touch-action: pan-x pan-y; overscroll-behavior-x: none; }
+#dxOverlay #dxMgmt.dx-reader .kbr-read .igl-strip-row,
+#dxOverlay #dxMgmt.dx-reader .kbr-read .kbr-jump-in { touch-action: pan-x pan-y; }
+
+#dxOverlay #dxMgmt.dx-reader .kbr-read .kbr-figrow { display: flex; flex-direction: column; align-items: stretch; flex-wrap: nowrap; gap: 8px; margin: 18px 0; }
+#dxOverlay #dxMgmt.dx-reader .kbr-read .kbr-figrow .kbr-figlab {
+  margin: 0 0 2px;
+  font: 700 15px/1.3 -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--kbr-ink, #16161a);
+}
+#dxOverlay #dxMgmt.dx-reader .kbr-read .kbr-figcard {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 64px;
+  margin: 0;
+  padding: 12px 10px 12px 12px;
+  border: 1px solid var(--kbr-line, #e3e6ee);
+  border-radius: 14px;
+  background: #fff;
+  color: var(--kbr-ink, #16161a);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 120ms cubic-bezier(0.23, 1, 0.32, 1), transform 120ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+#dxOverlay #dxMgmt.dx-reader .kbr-read .kbr-figcard:active { transform: scale(0.985); background: #f6f5fc; }
+#dxOverlay #dxMgmt.dx-reader .kbr-read .kbr-figcard:focus-visible { outline: 2px solid #1d4e9a; outline-offset: 2px; }
+#dxOverlay #dxMgmt.dx-reader .kbr-read .kbr-figcard-ic {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 2px;
+  border-radius: 12px;
+  background: #ece9fb;
+  color: #3e3a94;
+}
+#dxOverlay #dxMgmt.dx-reader .kbr-read .kbr-figcard-tx { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+#dxOverlay #dxMgmt.dx-reader .kbr-read .kbr-figcard-tx b {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font: 650 15px/1.3 -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+}
+#dxOverlay #dxMgmt.dx-reader .kbr-read .kbr-figcard-tx small {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font: 400 13px/1.35 -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  color: var(--kbr-muted, #5c6573);
+}
+#dxOverlay #dxMgmt.dx-reader .kbr-read .kbr-figcard-go { flex: none; display: inline-flex; color: #8a93a3; }
+
+#dxOverlay #dxMgmt.dx-reader .kbr-read .igl-strip { margin: 18px 0; }
+#dxOverlay #dxMgmt.dx-reader .kbr-read .kbr-strip-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 6px; }
+#dxOverlay #dxMgmt.dx-reader .kbr-read .kbr-strip-head .igl-strip-h { margin: 0; font: 700 15px/1.3 -apple-system, BlinkMacSystemFont, system-ui, sans-serif; color: var(--kbr-ink, #16161a); }
+#dxOverlay #dxMgmt.dx-reader .kbr-read .kbr-strip-nav { display: flex; flex: none; margin-right: -6px; }
+#dxOverlay #dxMgmt.dx-reader .kbr-read .kbr-strip-nav[hidden] { display: none; }
+#dxOverlay #dxMgmt.dx-reader .kbr-read .kbr-strip-btn {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--kbr-ink, #16161a);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+#dxOverlay #dxMgmt.dx-reader .kbr-read .kbr-strip-btn::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid var(--kbr-line, #e3e6ee);
+  border-radius: 50%;
+  background: #fff;
+}
+#dxOverlay #dxMgmt.dx-reader .kbr-read .kbr-strip-btn svg { position: relative; }
+#dxOverlay #dxMgmt.dx-reader .kbr-read .kbr-strip-btn:disabled { opacity: 0.35; cursor: default; }
+#dxOverlay #dxMgmt.dx-reader .kbr-read .kbr-strip-btn:not(:disabled):active::before { background: #f1f2f6; }
+#dxOverlay #dxMgmt.dx-reader .kbr-read .kbr-strip-btn:focus-visible { outline: 2px solid #1d4e9a; outline-offset: -2px; border-radius: 50%; }
+#dxOverlay #dxMgmt.dx-reader .kbr-read .igl-strip-row {
+  gap: 10px;
+  padding: 2px 2px 6px;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 2px;
+  scrollbar-width: none;
+}
+#dxOverlay #dxMgmt.dx-reader .kbr-read .igl-strip-row::-webkit-scrollbar { display: none; width: 0; height: 0; }
+#dxOverlay #dxMgmt.dx-reader .kbr-read .igl-strip-row .igl-strip-it {
+  flex: 0 0 168px;
+  gap: 0;
+  border-color: var(--kbr-line, #e3e6ee);
+  border-radius: 12px;
+  scroll-snap-align: start;
+}
+#dxOverlay #dxMgmt.dx-reader .kbr-read .igl-strip-row .igl-media-box { aspect-ratio: 4 / 3; background: #f3f4f7; }
+#dxOverlay #dxMgmt.dx-reader .kbr-read .igl-strip-row .igl-strip-t {
+  min-height: calc(2 * 1.3em + 18px);
+  padding: 8px 10px 10px;
+  font: 500 13px/1.3 -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+}
+
+#dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) .kbr-jump-in { gap: 6px; padding-top: 0; padding-bottom: 0; }
+#dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) .kbr-jump-in .kbr-chip {
+  position: relative;
+  min-height: 44px;
+  padding: 0 14px;
+  border-color: transparent;
+  background: transparent;
+  font: 600 13.5px/1 -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  color: #3b4250;
+}
+/* the visible pill is 34 px inside the 44 px tap area */
+#dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) .kbr-jump-in .kbr-chip::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 5px;
+  bottom: 5px;
+  z-index: -1;
+  border: 1px solid #dfe3ea;
+  border-radius: 999px;
+  background: #fff;
+}
+#dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) .kbr-jump-in .kbr-chip[aria-current="true"] { border-color: transparent; background: transparent; color: #1c3278; font-weight: 700; }
+#dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) .kbr-jump-in .kbr-chip[aria-current="true"]::before { border-color: #d4cef0; background: #e4dff8; }
+#dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) .kbr-jump-in { isolation: isolate; }
+
+body.dark #dxOverlay #dxMgmt.dx-reader .kbr-read .kbr-figrow .kbr-figlab,
+body.dark #dxOverlay #dxMgmt.dx-reader .kbr-read .kbr-strip-head .igl-strip-h { color: #f3f4f6; }
+body.dark #dxOverlay #dxMgmt.dx-reader .kbr-read .kbr-figcard { background: rgba(255, 255, 255, 0.04); border-color: rgba(255, 255, 255, 0.14); color: #f3f4f6; }
+body.dark #dxOverlay #dxMgmt.dx-reader .kbr-read .kbr-figcard:active { background: rgba(255, 255, 255, 0.08); }
+body.dark #dxOverlay #dxMgmt.dx-reader .kbr-read .kbr-figcard-ic { background: #2e2b52; color: #d9d4ff; }
+body.dark #dxOverlay #dxMgmt.dx-reader .kbr-read .kbr-figcard-tx small { color: #c5cad3; }
+body.dark #dxOverlay #dxMgmt.dx-reader .kbr-read .kbr-figcard-go { color: #9aa2b1; }
+body.dark #dxOverlay #dxMgmt.dx-reader .kbr-read .kbr-strip-btn { color: #f3f4f6; }
+body.dark #dxOverlay #dxMgmt.dx-reader .kbr-read .kbr-strip-btn::before { background: #1c1e26; border-color: rgba(255, 255, 255, 0.2); }
+body.dark #dxOverlay #dxMgmt.dx-reader .kbr-read .igl-strip-row .igl-strip-it { border-color: rgba(255, 255, 255, 0.14); }
+body.dark #dxOverlay #dxMgmt.dx-reader .kbr-read .igl-strip-row .igl-media-box { background: rgba(255, 255, 255, 0.05); }
+body.dark #dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) .kbr-jump-in .kbr-chip { background: transparent !important; border-color: transparent !important; color: #e6e8ee !important; }
+body.dark #dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) .kbr-jump-in .kbr-chip::before { background: #1c1e26; border-color: rgba(255, 255, 255, 0.2); }
+body.dark #dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) .kbr-jump-in .kbr-chip[aria-current="true"] { color: #eee9ff !important; }
+body.dark #dxOverlay #dxMgmt.dx-reader:has(.kbr-sheet) .kbr-jump-in .kbr-chip[aria-current="true"]::before { background: #3a3568; border-color: #3a3568; }
+@media (prefers-reduced-motion: reduce) {
+  #dxOverlay #dxMgmt.dx-reader .kbr-read .kbr-figcard { transition: none; }
+  #dxOverlay #dxMgmt.dx-reader .kbr-read .kbr-figcard:active { transform: none; }
+}
+
+/* Other names of a disease (kb/other-names.json): a quiet subtitle under the name. Long lists stop at two lines in
+   the index (the page shows them all); a disease with none has no element, so no empty line. */
+.kblib-discover .kblib-aka { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: 2px;
+  font: 400 14px/1.4 var(--sans, system-ui); color: var(--kl-muted); overflow-wrap: anywhere; }
+.kblib-discover .kbl-list .kblib-aka { -webkit-line-clamp: 1; font-size: 13px; }
+#dxOverlay #dxMgmt.dx-reader .dx-aka { margin: 10px 0 0; max-width: 60ch; font: 400 16px/1.45 var(--sans, system-ui); color: var(--rd-ink); overflow-wrap: anywhere; }
+#dxOverlay #dxMgmt.dx-reader .dx-aka-l { color: var(--rd-mut); }
+#dxOverlay #dxMgmt.dx-reader .dx-aka-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#dxOverlay #dxMgmt.dx-reader .kbr-rel small.kbr-aka { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; }

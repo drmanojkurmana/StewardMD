@@ -71,7 +71,7 @@ mock.module("../functions/_queue.js", {
 });
 const notified = [], notifiedEta = [];
 mock.module("../functions/_queue_notify.js", {
-  namedExports: { runQueueNotifications: async () => {}, notifyTicket: async (_e, _s, t, ev) => { notified.push({ ev, token: t.token }); notifiedEta.push(t.etaStart); } },
+  namedExports: { runQueueNotifications: async () => {}, resendEvent: () => "", resendConfigured: () => false, notifyTicket: async (_e, _s, t, ev) => { notified.push({ ev, token: t.token }); notifiedEta.push(t.etaStart); } },
 });
 
 const Q = await import("../functions/_queue_engine.js");

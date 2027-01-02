@@ -1,6 +1,7 @@
 {
   "id": "pineoblastoma",
   "name": "Pineoblastoma",
+  "hyTerms": ["embryonal tumour","pineal gland","parenchymal cells","cerebrospinal fluid","biallelic RB1 loss","trilateral retinoblastoma","DICER1 mutations","germline DICER1","germline RB1","obstructive hydrocephalus","Parinaud syndrome","upgaze palsy","convergence-retraction nystagmus","light-near dissociation","tectal plate","cerebral aqueduct","pineocytoma","pineal parenchymal tumour","craniospinal radiotherapy","craniospinal irradiation","craniospinal imaging","CSF cytology","CSF dissemination","leptomeningeal dissemination","maximal safe resection","third ventriculostomy","autologous stem-cell rescue","alpha-fetoprotein","beta-hCG","diabetes insipidus"],
   "aliases": [
     "pineoblastoma",
     "pineal embryonal tumour",
@@ -116,6 +117,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of pineoblastoma."
+    },
+    {
+      "id": "pineoblastoma-pineoblastoma-total-management-cog-siop-nccn-cns-2026",
+      "title": "Pineoblastoma Total Management (COG / SIOP / NCCN CNS 2026)",
+      "page": "/kb/pathways/pineoblastoma-total-management-cog-siop-nccn-cns-2026.html"
     }
   ],
   "tables": [
@@ -485,6 +491,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "pineoblastoma-fig1",
+      "type": "image",
+      "title": "Pineoblastoma neuropathology and neuroimaging",
+      "src": "v1/kb/media/pineoblastoma-fig1.webp",
+      "alt": "Mid-sagittal brain cross section displaying pineoblastoma causing tectal compression, accompanied by histopathology showing small round blue cells forming rosettes.",
+      "caption": "Illustration showing pineal WHO grade 4 mass, tectal compression, peripheral calcifications, and rosettes. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

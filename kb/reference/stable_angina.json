@@ -1,6 +1,7 @@
 {
   "id": "stable_angina",
   "name": "Stable angina pectoris",
+  "hyTerms": ["atherosclerotic narrowing","epicardial coronary arteries","flow-limiting stenosis","subendocardial ischaemia","Endothelial dysfunction","coronary microvascular disease","vasospasm","retrosternal chest discomfort","short-acting nitrates","anginal equivalents","acute coronary syndrome","resting ECG","inducible ischaemia","coronary CT angiography","antiplatelet and statin therapy","left main","multivessel disease","Canadian Cardiovascular Society classes","haemodynamic instability","syncope","aortic dissection","infarction","Resting 12-lead ECG","stress testing","Invasive coronary angiography","Resting echocardiography","left ventricular function","unstable angina","NSTEMI","STEMI","Gastro-oesophageal reflux","oesophageal spasm","Pericarditis","Pulmonary embolism","beta-blockers","calcium-channel blockers","long-acting nitrates","ivabradine"],
   "aliases": [
     "chronic stable angina",
     "exertional angina",
@@ -58,12 +59,13 @@
     ],
     "references": [
       "Harrison's Principles of Internal Medicine, 22e",
-      "ESC/ACC-AHA guidelines"
+      "ESC/ACC-AHA guidelines",
+      "2024 ESC Guidelines for the management of chronic coronary syndromes (low-dose colchicine 0.5 mg daily, class IIa)"
     ],
     "crossLinks": [],
     "management": [
       "Antianginal therapy to control symptoms: short-acting nitrates for acute relief, with beta-blockers or calcium-channel blockers first-line and long-acting nitrates, ivabradine, ranolazine or nicorandil added as needed",
-      "Event-prevention therapy with antiplatelet (aspirin or clopidogrel) and statin",
+      "Event-prevention therapy with antiplatelet (aspirin or clopidogrel) and statin, adding low-dose colchicine 0.5 mg once daily to reduce events in selected patients (ESC 2024, class IIa)",
       "Aggressive risk-factor and lifestyle modification: smoking cessation, blood pressure and diabetes control, diet, weight management and regular exercise",
       "Revascularisation by percutaneous coronary intervention or coronary artery bypass grafting for symptoms refractory to medical therapy or prognostically important anatomy such as left main or multivessel disease",
       "Identify and treat exacerbating factors such as anaemia, thyroid dysfunction and tachyarrhythmia",
@@ -107,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of stable angina pectoris."
+    },
+    {
+      "id": "stable_angina-stable-angina-chronic-coronary-syndrome-total-management",
+      "title": "Stable Angina / Chronic Coronary Syndrome Total Management",
+      "page": "/kb/pathways/stable-angina-chronic-coronary-syndrome-total-management.html"
     }
   ],
   "tables": [
@@ -156,20 +163,10 @@
       "kind": "user-supplied"
     },
     {
-      "id": "c2",
-      "label": "Tables PDF, Table 243-1",
-      "kind": "user-supplied"
-    },
-    {
       "id": "c3",
       "label": "Merck Manual Professional, Angina Pectoris",
       "url": "https://www.merckmanuals.com/professional/cardiovascular-disorders/coronary-artery-disease/angina-pectoris",
       "kind": "web"
-    },
-    {
-      "id": "c4",
-      "label": "Tables PDF, Table 230-1",
-      "kind": "user-supplied"
     }
   ],
   "flowcharts": [
@@ -463,7 +460,7 @@
           "cite": "c2"
         }
       ],
-      "footnote": "CCS class III wording is kept as printed in the source."
+      "footnote": "CCS class III wording is kept as printed in the reference."
     },
     {
       "id": "stable_angina-ddx",
@@ -520,7 +517,7 @@
           "cite": "c3"
         }
       ],
-      "footnote": "The last row lists mimics the source names without separating features. A best-test column was left out because the source gives no separating test for most mimics."
+      "footnote": "The last row lists mimics the reference names without separating features. A best-test column was left out because the reference gives no separating test for most mimics."
     },
     {
       "id": "stable_angina-treatment",
@@ -599,7 +596,7 @@
               "text": "Sinus rhythm at 70 bpm or more and unable to take beta-blockers or other antianginals"
             },
             {
-              "text": "Source warns it may be harmful when added to standard therapy"
+              "text": "The reference warns it may be harmful when added to standard therapy"
             }
           ],
           "cite": "c3"
@@ -635,7 +632,7 @@
               "text": "CCS class III or IV angina on medical therapy; high risk on noninvasive testing; chest pain of unclear cause with equivocal noninvasive tests"
             },
             {
-              "text": "Indication list from Tables PDF Table 230-1"
+              "text": "Indication list from Harrison Table 230-1"
             }
           ],
           "cite": "c4"
@@ -665,7 +662,30 @@
           "cite": "c3"
         }
       ],
-      "footnote": "Drug doses are not given because the cited source does not state them. Merck adds that angiography is done mainly when revascularization is being considered, with over 70% diameter narrowing usually significant when FFR is unavailable."
+      "footnote": "Drug doses are not given because the cited reference does not state them. Merck adds that angiography is done mainly when revascularization is being considered, with over 70% diameter narrowing usually significant when FFR is unavailable."
+    }
+  ],
+  "figures": [
+    {
+      "id": "stable-angina-fig1",
+      "type": "image",
+      "title": "Stable Angina Supply Demand",
+      "src": "v1/kb/media/stable-angina-fig1.webp",
+      "alt": "Fixed plaque narrowing artery with CCS grading table and seesaw of oxygen supply demand with anti-anginal drugs.",
+      "caption": "Fixed stenosis with CCS grading and supply demand drugs. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "stable-angina-fig2",
+      "type": "image",
+      "title": "Coronary angiogram in stable angina",
+      "src": "v1/kb/media/stable-angina-fig2.webp",
+      "alt": "Coronary angiogram with left main and circumflex stenoses",
+      "caption": "Invasive coronary angiogram showing stenoses of the left main trunk and circumflex artery marked by two retained red arrows, with prior sternotomy wires visible. Image: Maria A Pantaleo et al., CC BY 2.0, Wikimedia Commons.",
+      "ar": 1,
+      "licence": "CC BY 2.0",
+      "author": "Maria A Pantaleo et al.",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Angiography_coronary_stenosis_01.jpg"
     }
   ]
 }

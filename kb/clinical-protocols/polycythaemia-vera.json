@@ -1,0 +1,112 @@
+{
+ "id": "polycythaemia-vera",
+ "title": "Polycythaemia vera",
+ "subject": "haematology-oncology",
+ "population": "Adults",
+ "basis": "international",
+ "aliases": [
+  "Polycythaemia vera",
+  "Primary polycythaemia",
+  "JAK2-positive erythrocytosis"
+ ],
+ "summary": "Always separate true primary Polycythaemia Vera (JAK2 V617F positive in ~97%, SUPPRESSED serum erythropoietin!) from much more common secondary erythrocytosis (smoking, COPD, OSA, high altitude, testosterone, renal tumour, normal/high EPO).",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Plethoric ruddy face, headache, dizziness, blurred vision, aquagenic pruritus (intense itching immediately after a warm shower/bath, classic PV clue!), erythromelalgia (burning red hot hands/feet relieved by aspirin!), and splenomegaly.",
+    "High risk of arterial AND venous thrombosis (stroke, MI, DVT/PE, and unusual splanchnic vein thrombosis, Budd-Chiari syndrome/portal vein thrombosis!) plus paradoxical mucocutaneous bleeding if platelets >1,000 to 1,500 x 10^9/L (acquired von Willebrand syndrome!).",
+    "WHO 2022 Major Criteria: (1) Hb >16.5 g/dL (men) or >16.0 g/dL (women), OR Hct >49% (men) / >48% (women); (2) Bone marrow panmyelosis; (3) JAK2 V617F (~95 to 97%) or JAK2 exon 12 mutation (~3%); Minor: subnormal serum EPO."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Always separate true primary Polycythaemia Vera (JAK2 V617F positive in ~97%, SUPPRESSED serum erythropoietin!) from much more common secondary erythrocytosis (smoking, COPD, OSA, high altitude, testosterone, renal tumour, normal/high EPO); for ALL confirmed PV patients, maintain haematocrit STRICTLY <45% via therapeutic phlebotomy and give low-dose Aspirin 75 to 100 mg daily, adding cytoreductive therapy (Hydroxyurea or Ropeginterferon) for high-risk patients (age >=60 yr or prior thrombosis).",
+    "Screen immediately for acute thrombosis (stroke, ACS, DVT/PE, abdominal pain/ascites -> Budd-Chiari!) or severe hyperviscosity/bleeding.",
+    "Check CBC, peripheral smear, SpO2 (rule out hypoxic secondary erythrocytosis, smoking/COPD/OSA!), and draw Serum Erythropoietin (EPO) + peripheral blood JAK2 V617F mutation BEFORE ordering bone marrow biopsy.",
+    "Check platelet count BEFORE starting Aspirin: if platelets >1,000 x 10^9/L, screen for acquired von Willebrand disease (vWF ristocetin cofactor) before giving aspirin to avoid severe bleeding!"
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "CBC with smear (erythrocytosis +/- leukocytosis, thrombocytosis), Serum Erythropoietin (LOW in PV; normal/high in secondary erythrocytosis), and peripheral blood JAK2 V617F mutation (if negative + low EPO -> test JAK2 exon 12).",
+    "LFT, RFT, serum uric acid (gout risk), LDH, iron/ferritin (iron deficiency is common/expected after phlebotomy, do NOT routinely give iron!).",
+    "Bone marrow aspirate & biopsy (confirm panmyelosis/grade fibrosis) and abdominal ultrasound (spleen size, exclude renal cell carcinoma if secondary erythrocytosis)."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "Universal Therapy for ALL PV patients (CYTO-PV trial): (1) Therapeutic Phlebotomy (venesection of 250 to 500 mL every few days initially, then maintenance) targeting Haematocrit STRICTLY <45% (cuts cardiovascular death/thrombosis 4-fold!); (2) Low-dose Aspirin 75 to 100 mg PO OD (unless contraindicated/bleeding/aVWD); (3) Aggressive CV risk control (stop smoking, BP, lipids).",
+    "High-Risk PV (Age >=60 years OR ANY history of arterial/venous thrombosis) OR uncontrolled symptoms/progressive splenomegaly/phlebotomy intolerance: Add Cytoreductive Therapy, 1st-line: Hydroxyurea (widely used in older adults) OR Pegylated Interferon-alpha / Ropeginterferon alfa-2b (preferred in younger patients <60 yr, women of childbearing potential, and disease-modifying!).",
+    "2nd-line (Hydroxyurea resistance/intolerance, severe pruritus, massive splenomegaly): Ruxolitinib (JAK1/2 inhibitor).",
+    "Do NOT prescribe iron supplements for phlebotomy-induced iron deficiency (iron fuels rapid RBC surge and raises thrombosis risk, only give cautious tiny doses if severe symptomatic iron deficiency!)."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "Immediate hospital admission for acute arterial/venous thrombosis (stroke, MI, PE, Budd-Chiari), severe symptomatic hyperviscosity (urgent phlebotomy), or major haemorrhage.",
+    "Mandatory haematology referral for JAK2 confirmation, marrow biopsy, phlebotomy schedule, and cytoreductive therapy."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Giving oral iron supplements to a PV patient because their ferritin/MCV is low, iron deficiency is the intended mechanism of phlebotomy; giving iron spikes haematocrit and causes strokes/clots!",
+    "Allowing haematocrit to drift to 48 to 50% instead of strictly <45% (CYTO-PV trial showed 4x higher fatal thrombosis above 45%).",
+    "Starting Aspirin blindly when platelets are >1,000 to 1,500 x 10^9/L without checking for acquired von Willebrand syndrome (causes severe GI/mucosal bleeding)."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Universal antiplatelet (if platelets <1000 x 10^9/L or aVWD excluded)",
+   "dose": "Aspirin 75 to 100 mg PO OD (may use BID if refractory erythromelalgia/high arterial risk)."
+  },
+  {
+   "name": "Cytoreduction 1st-line (High-risk PV, haematology)",
+   "dose": "Hydroxyurea 500 mg PO OD to BID initially (titrate to Hct <45%, WBC <10, Plt <400; monitor CBC q2 to 4w, watch leg ulcers/mucocutaneous toxicity) OR Ropeginterferon alfa-2b 100 mcg SC q2w titrated up to 500 mcg q2w (or Peginterferon alfa-2a 45 to 135 mcg SC weekly)."
+  },
+  {
+   "name": "2nd-line (HU-intolerant / severe pruritus / splenomegaly)",
+   "dose": "Ruxolitinib 10 mg PO BID (titrate to 15 to 25 mg BID; screen TB/HBV/shingles first!)."
+  },
+  {
+   "name": "Aquagenic pruritus relief",
+   "dose": "Cool/lukewarm showers, Cetirizine 10 mg OD, Paroxetine 10 to 20 mg OD, or Ruxolitinib/Interferon; Gout/hyperuricaemia: Allopurinol 100 to 300 mg OD."
+  },
+  {
+   "name": "Child dose",
+   "dose": "Paediatric PV is ultra-rare (exclude congenital erythrocytosis/EPOR/VHL mutations); manage with paediatric haematology (phlebotomy + interferon if high-risk)."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Reduce Hydroxyurea by 50% if CrCl <60 (avoid if severe); reduce Ruxolitinib starting dose if CrCl <30."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "High risk of miscarriage/preeclampsia/thrombosis! Target Hct <45% (often <42 to 45%) via phlebotomy + Aspirin 75 to 100 mg OD + prophylactic LMWH (if high-risk/prior clot) + Pegylated Interferon-alpha (ONLY safe cytoreductive drug in pregnancy!); STRICTLY STOP Hydroxyurea and Ruxolitinib >=3 months before conception!"
+  }
+ ],
+ "sources": [
+  {
+   "org": "N Engl J Med",
+   "title": "Cardiovascular events and intensity of treatment in polycythemia vera",
+   "year": 2013,
+   "url": "https://doi.org/10.1056/nejmoa1208500"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

@@ -1,6 +1,7 @@
 {
   "id": "atrial_myxoma",
   "name": "Atrial myxoma",
+  "hyTerms": ["primitive mesenchymal cells","prolapse into the atrioventricular valve","intermittent inflow obstruction","interleukin-6","embolise systemically","embolise to the lungs","commonest primary cardiac tumour","fossa ovalis","obstructive, embolic and constitutional","mimic mitral stenosis","tumour plop","positional symptoms","limb ischaemia","raised inflammatory markers","Carney complex","surgical excision","Embolic stroke","valve obstruction","infective endocarditis","Left atrial thrombus","septal attachment","surveillance echocardiography"],
   "aliases": [
     "cardiac myxoma"
   ],
@@ -100,6 +101,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of atrial myxoma."
+    },
+    {
+      "id": "atrial_myxoma-atrial-myxoma-total-management-esc-acc-aha",
+      "title": "Atrial Myxoma Total Management (ESC / ACC / AHA)",
+      "page": "/kb/pathways/atrial-myxoma-total-management-esc-acc-aha.html"
     }
   ],
   "tables": [
@@ -450,6 +456,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "atrial-myxoma-fig1",
+      "type": "image",
+      "title": "Left Atrial Myxoma",
+      "src": "v1/kb/media/atrial-myxoma-fig1.webp",
+      "alt": "Echocardiogram showing left atrial mass on septal stalk near mitral valve",
+      "caption": "Echo showing stalked left atrial myxoma near mitral valve. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

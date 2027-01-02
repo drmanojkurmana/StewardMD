@@ -1,6 +1,7 @@
 {
   "id": "CA_UTI",
   "name": "Catheter-Associated Urinary Tract Infection",
+  "hyTerms": ["biofilm","Pseudomonas aeruginosa","enterococci","Staphylococcus aureus","Candida","pyuria","10^3 colony-forming units per mL","peripheral leukocytosis","urinary stasis","Candiduria","Urine nitrite","Enterobacterales","sepsis","bacteremia","renal/perinephric abscess","catheter-associated asymptomatic bacteriuria","delirium","test-of-cure","silver- or nitrofurazone-impregnated","complicated UTI","indwelling urinary catheterization","leukocyte esterase","prostatitis","chronic pyelonephritis","renal failure"],
   "class": "infective",
   "system": "Genitourinary",
   "coding": {
@@ -73,7 +74,7 @@
   "investigations": [
     {
       "test": "Urine culture (from newly placed catheter if replacing, or freshly collected sample)",
-      "why": "Essential given the high resistance burden and biofilm-related polymicrobial colonization in this population — guides definitive therapy."
+      "why": "Essential given the high resistance burden and biofilm-related polymicrobial colonization in this population: guides definitive therapy."
     },
     {
       "test": "Blood cultures (if systemically unwell)",
@@ -112,7 +113,7 @@
   },
   "reason": [
     "lit",
-    "Fever (often the only symptom, since dysuria is typically absent or unreliable with a catheter in place) in a catheterized patient, without an alternative explanation, is consistent with catheter-associated UTI. Critically, this diagnosis requires the presence of symptoms/signs attributable to UTI — asymptomatic bacteriuria in a catheterized patient is extremely common and should NOT be treated with antibiotics."
+    "Fever (often the only symptom, since dysuria is typically absent or unreliable with a catheter in place) in a catheterized patient, without an alternative explanation, is consistent with catheter-associated UTI. Critically, this diagnosis requires the presence of symptoms/signs attributable to UTI: asymptomatic bacteriuria in a catheterized patient is extremely common and should NOT be treated with antibiotics."
   ],
   "enrichment": {
     "harrison": {
@@ -220,6 +221,11 @@
         }
       ],
       "caption": "Clinical decision and evaluation pathway for catheter-associated urinary tract infection."
+    },
+    {
+      "id": "CA_UTI-urinary-tract-infection-cystitis-to-pyelonephritis-total-management",
+      "title": "Urinary Tract Infection (Cystitis to Pyelonephritis) Total Management",
+      "page": "/kb/pathways/urinary-tract-infection-cystitis-to-pyelonephritis-total-management.html"
     }
   ],
   "tables": [
@@ -771,6 +777,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "ca-uti-fig1",
+      "type": "image",
+      "title": "Catheter Associated Urinary Tract Infection",
+      "src": "v1/kb/media/ca-uti-fig1.webp",
+      "alt": "Bladder with indwelling catheter, magnified bacterial biofilm and struvite crystals, plus extraluminal and intraluminal route labels.",
+      "caption": "Bladder Foley catheter diagram, biofilm closeup, crystals, and route boxes. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

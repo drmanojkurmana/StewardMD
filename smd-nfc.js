@@ -1,7 +1,8 @@
 /* smd-nfc.js — Unified NFC bridge for StewardMD (Native Capacitor App + Web NFC).
  *
  * Provides a unified API across:
- *   1. Native Capacitor Android (in.stewardmd.app.NfcPlugin)
+ *   1. Native Capacitor NfcPlugin: Android (in.stewardmd.app.NfcPlugin) and iPhone
+ *      (ios/App/App/NfcPlugin.swift, CoreNFC, one system sheet per scan or write)
  *   2. Web NFC in Chrome on Android (window.NDEFReader)
  *   3. Graceful degradation when NFC is unavailable (with clear error descriptions).
  *
@@ -30,6 +31,22 @@
     } catch (e) {}
     return null;
   }
+
+  // iPhone: WKWebView has no Web NFC. The CoreNFC NfcPlugin (ios/App/App/NfcPlugin.swift) does the work;
+  // IOS_NFC_MSG is only reached when the plugin is missing (a store build from before it shipped, since
+  // an OTA bundle cannot add native code), so say that plainly and point at the working alternative.
+  function isIos() {
+    try { return !!(window.Capacitor && window.Capacitor.getPlatform && window.Capacitor.getPlatform() === "ios"); } catch (e) { return false; }
+  }
+  // True while a tap is being handled. The iPhone NFC sheet must only open from a tap, never from a
+  // page-load listener. Where the browser has no User Activation API this cannot be told, so it allows.
+  function hasUserActivation() {
+    try {
+      var ua = navigator.userActivation;
+      return !ua || !!ua.isActive;
+    } catch (e) { return true; }
+  }
+  var IOS_NFC_MSG = "NFC is not available in the iPhone app yet. Use Scan QR / Barcode, or type the StewardID.";
 
   function hasWebNfc() {
     try {
@@ -118,6 +135,7 @@
   }
 
   var activeListenerHandle = null;
+  var endListenerHandle = null;
   var webNfcAbortController = null;
   var isListening = false;
 
@@ -250,11 +268,11 @@
     ov.setAttribute("style", "position:fixed;inset:0;z-index:99999;display:flex;align-items:flex-end;justify-content:center;background:rgba(15,23,42,.55);padding:0 0 env(safe-area-inset-bottom,0px);");
     var card = "background:#fff;color:#0f172a;border-radius:18px 18px 0 0;width:100%;max-width:520px;max-height:86vh;overflow:auto;padding:20px 18px;font:400 15px/1.5 -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;box-shadow:0 -8px 32px rgba(15,23,42,.25);";
     var h = '<div role="dialog" aria-modal="true" aria-label="Ni-Key empty NFC tag" style="' + card + '">' +
-      '<div style="font:800 17px/1.3 inherit;margin:0 0 2px;">Ni-Key &middot; NFC Tag Detected (Empty / Blank)</div>' +
-      '<div style="font:600 12.5px inherit;color:#64748b;margin:0 0 10px;">Ni-Key NFC Card Module &middot; Tag Serial: ' + escHtml(serial || "-") + "</div>" +
+      '<div style="font-family:inherit;font-weight:800;font-size:17px;line-height:1.3;margin:0 0 2px;">Ni-Key &middot; NFC Tag Detected (Empty / Blank)</div>' +
+      '<div style="font-family:inherit;font-weight:600;font-size:12.5px;color:#64748b;margin:0 0 10px;">Ni-Key NFC Card Module &middot; Tag Serial: ' + escHtml(serial || "-") + "</div>" +
       "<p style=\"margin:0 0 14px;\">This physical file tag is empty. Would you like to write a patient UHID to it?</p>";
     if (cur && cur.uhid) {
-      h += '<button type="button" data-nfc-pick="' + escHtml(cur.uhid) + '" style="display:block;width:100%;text-align:left;border:1.5px solid #0f766e;background:#e3f1ee;color:#0f766e;border-radius:12px;padding:13px 14px;font:700 15px inherit;cursor:pointer;margin:0 0 8px;">Write Current Patient (' +
+      h += '<button type="button" data-nfc-pick="' + escHtml(cur.uhid) + '" style="display:block;width:100%;text-align:left;border:1.5px solid #0f766e;background:#e3f1ee;color:#0f766e;border-radius:12px;padding:13px 14px;font-family:inherit;font-weight:700;font-size:15px;cursor:pointer;margin:0 0 8px;">Write Current Patient (' +
         escHtml(cur.name || "Patient") + " &middot; " + escHtml(cur.uhid) + ")</button>";
     }
     var picks = [];
@@ -262,17 +280,17 @@
       var p = list[i] || {};
       var pu = p.uhid || p.mrn || p.id || "";
       if (!pu) continue;
-      picks.push('<button type="button" data-nfc-pick="' + escHtml(pu) + '" style="display:block;width:100%;text-align:left;border:1px solid #e2e8f0;background:#f8fafc;color:#0f172a;border-radius:12px;padding:11px 14px;font:600 14px inherit;cursor:pointer;margin:0 0 6px;">' +
+      picks.push('<button type="button" data-nfc-pick="' + escHtml(pu) + '" style="display:block;width:100%;text-align:left;border:1px solid #e2e8f0;background:#f8fafc;color:#0f172a;border-radius:12px;padding:11px 14px;font-family:inherit;font-weight:600;font-size:14px;cursor:pointer;margin:0 0 6px;">' +
         escHtml(p.name || "Patient") + " &middot; " + escHtml(pu) + "</button>");
     }
     if (picks.length) {
-      h += '<div style="font:700 12px inherit;color:#64748b;margin:10px 0 6px;">TODAY\'S PATIENTS</div>' + picks.join("");
+      h += '<div style="font-family:inherit;font-weight:700;font-size:12px;color:#64748b;margin:10px 0 6px;">TODAY\'S PATIENTS</div>' + picks.join("");
     }
-    h += '<div style="font:700 12px inherit;color:#64748b;margin:10px 0 6px;">ENTER UHID / MRN</div>' +
+    h += '<div style="font-family:inherit;font-weight:700;font-size:12px;color:#64748b;margin:10px 0 6px;">ENTER UHID / MRN</div>' +
       '<input id="smdNfcUhid" type="text" placeholder="e.g. SMD-AB12CD-0007" autocomplete="off" autocapitalize="characters" spellcheck="false" style="display:block;width:100%;box-sizing:border-box;border:1.5px solid #e2e8f0;border-radius:12px;padding:13px 14px;font:600 16px ui-monospace,monospace;letter-spacing:.02em;margin:0 0 10px;">' +
-      '<button type="button" id="smdNfcWrite" style="display:block;width:100%;border:none;background:#0f766e;color:#fff;border-radius:12px;padding:14px;font:800 15px inherit;cursor:pointer;min-height:48px;">Write to Tag</button>' +
-      '<div id="smdNfcStatus" role="status" aria-live="polite" style="min-height:22px;font:600 13.5px inherit;color:#0f766e;text-align:center;margin:8px 0 2px;"></div>' +
-      '<button type="button" id="smdNfcCancel" style="display:block;width:100%;border:none;background:none;color:#64748b;border-radius:12px;padding:12px;font:700 14px inherit;cursor:pointer;">Cancel</button>' +
+      '<button type="button" id="smdNfcWrite" style="display:block;width:100%;border:none;background:#0f766e;color:#fff;border-radius:12px;padding:14px;font-family:inherit;font-weight:800;font-size:15px;cursor:pointer;min-height:48px;">Write to Tag</button>' +
+      '<div id="smdNfcStatus" role="status" aria-live="polite" style="min-height:22px;font-family:inherit;font-weight:600;font-size:13.5px;color:#0f766e;text-align:center;margin:8px 0 2px;"></div>' +
+      '<button type="button" id="smdNfcCancel" style="display:block;width:100%;border:none;background:none;color:#64748b;border-radius:12px;padding:12px;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;">Cancel</button>' +
       "</div>";
     ov.innerHTML = h;
 
@@ -375,23 +393,49 @@
 
     /**
      * Start background listening for NFC tag taps.
+     * iPhone (on-demand): each call opens the system NFC sheet for ONE tag, so it must come from a
+     * tap; a call with no user gesture rejects with code "NEEDS_USER_TAP" instead of popping the
+     * sheet. options.onEnd({ reason, message }) fires when the sheet closes without a tag
+     * (reason "cancelled" | "timeout" | "error").
      * @param {Function} onTagDiscovered Callback receiving ({ uid, text, url, raw })
-     * @returns {Promise<{ listening: boolean, mode: "native"|"web" }>}
+     * @param {Object} [options] { userInitiated?: boolean, onEnd?: Function }
+     * @returns {Promise<{ listening: boolean, mode: "native"|"web", onDemand?: boolean }>}
      */
-    startScan: async function (onTagDiscovered) {
-      if (isListening) {
-        return { listening: true, mode: getCapacitorPlugin() ? "native" : "web" };
+    startScan: async function (onTagDiscovered, options) {
+      options = options || {};
+      var cap = getCapacitorPlugin();
+      var onDemand = !!(cap && isIos());
+      if (onDemand && !options.userInitiated && !hasUserActivation()) {
+        var gestureErr = new Error("Tap the NFC button to scan a Ni-Key tag.");
+        gestureErr.code = "NEEDS_USER_TAP";
+        throw gestureErr;
+      }
+      if (isListening && !onDemand) {
+        return { listening: true, mode: cap ? "native" : "web" };
       }
 
-      var cap = getCapacitorPlugin();
       if (cap && cap.startScan) {
         try {
           if (cap.addListener) {
             if (activeListenerHandle && activeListenerHandle.remove) {
               activeListenerHandle.remove();
             }
+            if (endListenerHandle && endListenerHandle.remove) {
+              endListenerHandle.remove();
+              endListenerHandle = null;
+            }
+            if (onDemand) {
+              endListenerHandle = await cap.addListener("scanEnded", function (info) {
+                isListening = false;
+                var reason = (info && info.reason) || "";
+                if (reason !== "tag" && typeof options.onEnd === "function") {
+                  try { options.onEnd({ reason: reason, message: (info && info.message) || "" }); } catch (e) {}
+                }
+              });
+            }
             activeListenerHandle = await cap.addListener("tagDiscovered", function (data) {
               var text = (data && (data.text || data.uid)) || "";
+              if (onDemand) isListening = false;
               if (typeof onTagDiscovered === "function") {
                 onTagDiscovered({
                   uid: data.uid || "",
@@ -405,7 +449,7 @@
           }
           await cap.startScan();
           isListening = true;
-          return { listening: true, mode: "native" };
+          return onDemand ? { listening: true, mode: "native", onDemand: true } : { listening: true, mode: "native" };
         } catch (e) {
           throw new Error("Native NFC scan failed: " + (e.message || e));
         }
@@ -463,7 +507,7 @@
         }
       }
 
-      throw new Error("NFC is not supported on this device or browser.");
+      throw new Error(isIos() ? IOS_NFC_MSG : "NFC is not supported on this device or browser.");
     },
 
     /**
@@ -477,6 +521,10 @@
       if (activeListenerHandle && activeListenerHandle.remove) {
         try { activeListenerHandle.remove(); } catch (e) {}
         activeListenerHandle = null;
+      }
+      if (endListenerHandle && endListenerHandle.remove) {
+        try { endListenerHandle.remove(); } catch (e) {}
+        endListenerHandle = null;
       }
       if (webNfcAbortController && webNfcAbortController.abort) {
         try { webNfcAbortController.abort(); } catch (e) {}
@@ -555,7 +603,7 @@
         }
       }
 
-      return Promise.reject(new Error("NFC writing is not available on this device or browser."));
+      return Promise.reject(new Error(isIos() ? IOS_NFC_MSG : "NFC writing is not available on this device or browser."));
     },
 
     /**
@@ -659,6 +707,11 @@
           return;
         }
         try { onUhid(uhid, tag, res); } catch (e) {}
+      }
+      // iPhone has no background reader: a launch-time scan would pop the system NFC sheet on every
+      // app open. Taps are read on demand from the NFC buttons instead.
+      if (getCapacitorPlugin() && isIos()) {
+        return Promise.resolve({ listening: false, mode: "native", onDemand: true });
       }
       return SMD_NFC.startScan(function (tag) {
         var uhid = "";

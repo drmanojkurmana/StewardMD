@@ -3,7 +3,7 @@
  "module": "rad-teletherapy",
  "subject": "radiology",
  "title": "External beam radiotherapy techniques",
- "minutes": 7,
+ "minutes": 8,
  "steps": [
   {
    "tx": "**External beam radiotherapy** (teletherapy) is the most common method of delivering radiation, with the source kept at a distance from the patient. Sources are either radioisotopes such as **Cobalt-60** or **Cesium-137**, or machines such as the **linear accelerator**, which produces high energy X-rays by accelerating electrons. Cobalt-60 emits gamma rays at about 1.25 MeV average energy and has a half-life of about 5.2 to 5.3 years, so sources must be replaced every few years.",
@@ -113,6 +113,17 @@
    }
   },
   {
+   "tx": "The diagram shows a **Gamma Knife** helmet focusing about 201 **Cobalt-60** beams onto one small intracranial point. The rigid **stereotactic frame** with fixation pins holds the skull still, so a high **isocentric dose** hits the target with steep falloff beyond it. This single fraction approach suits small lesions such as arteriovenous malformations, acoustic neuromas and pituitary adenomas.",
+   "say": "Gamma Knife radiosurgery delivers a precise high dose to a small brain target in one session. About 201 cobalt beams converge through a collimator helmet onto a single point fixed by a rigid frame pinned to the skull. The overlapping beams give a high dose at the target with rapid falloff around it. Typical targets include arteriovenous malformations, acoustic neuromas and pituitary adenomas.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/rad-teletherapy-gen1.webp",
+    "alt": "A Gamma Knife helmet focuses converging cobalt beams onto a small brain target held by a stereotactic frame.",
+    "caption": "Gamma Knife radiosurgery converging many beams on one brain target, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Modern planned techniques shape the dose. **3D conformal radiotherapy** shapes beams to the tumour outline. **IMRT** modulates beam intensity using a multileaf collimator to conform dose to complex shapes, and is most suited to prostate cancer among the options. **IGRT** uses imaging during treatment to correct position. **Respiratory gating** delivers beam only during a chosen phase of the breathing cycle, reducing the internal target volume and dose to normal tissue.",
    "say": "Modern planned techniques shape the dose. 3D conformal radiotherapy shapes beams to the tumour outline. IMRT modulates beam intensity using a multileaf collimator to conform dose to complex shapes, and is most suited to prostate cancer among the options. IGRT uses imaging during treatment to correct position. Respiratory gating delivers beam only during a chosen phase of the breathing cycle, reducing the internal target volume and dose to normal tissue.",
    "vis": {
@@ -150,7 +161,48 @@
    "tx": "**Total body irradiation** treats the whole body, usually before bone marrow transplantation, and is delivered by external beam. Exam tip: the most common method of radiation delivery is teletherapy, and in Indian NEET-PG style questions the correct isotope for teletherapy is Cobalt-60, not Iridium-192, which belongs to brachytherapy. Recall that Cobalt-60 half-life is 5.2 to 5.3 years and that the dose rate is measured in rad per minute or monitor units per minute.",
    "say": "Total body irradiation treats the whole body, usually before bone marrow transplantation, and is delivered by external beam. Exam tip: the most common method of radiation delivery is teletherapy, and in Indian NEET-PG style questions the correct isotope for teletherapy is Cobalt-60, not Iridium-192, which belongs to brachytherapy. Recall that Cobalt-60 half-life is 5.2 to 5.3 years and that the dose rate is measured in rad per minute or monitor units per minute.",
    "vis": null
-  }
+  },
+    {
+      "tx": "**High-yield for the exam**: Teletherapy keeps the source away from the patient, and the usual isotope is Cobalt 60 with a half life of 5.2 to 5.3 years, not Iridium 192 which belongs to brachytherapy. Megavoltage beams spare skin because the maximum dose sits in the build up region, and protons spare tissue beyond the Bragg peak. A gamma knife focuses about 201 Cobalt 60 beams for single fraction radiosurgery, while IMRT suits complex shapes such as prostate cancer.",
+      "say": "Teletherapy keeps the source away from the patient, and the usual isotope is Cobalt 60 with a half life of 5.2 to 5.3 years, not Iridium 192 which belongs to brachytherapy. Megavoltage beams spare skin because the maximum dose sits in the build up region, and protons spare tissue beyond the Bragg peak. A gamma knife focuses about 201 Cobalt 60 beams for single fraction radiosurgery, while IMRT suits complex shapes such as prostate cancer.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Point",
+          "What the exam asks"
+        ],
+        "rows": [
+          [
+            "Teletherapy source",
+            "Cobalt 60 or linear accelerator"
+          ],
+          [
+            "Cobalt half life",
+            "About 5.2 to 5.3 years"
+          ],
+          [
+            "Skin sparing",
+            "Peak dose below the surface"
+          ],
+          [
+            "Proton Bragg peak",
+            "Sharp falloff beyond the tumour"
+          ],
+          [
+            "Gamma knife",
+            "About 201 focused beams"
+          ],
+          [
+            "IMRT best fit",
+            "Complex shapes like prostate"
+          ],
+          [
+            "Total body irradiation",
+            "External beam before transplant"
+          ]
+        ]
+      }
+    }
  ],
  "quiz": [
   "d7532b75-98c2-4d1a-bcda-c043e732e34f",

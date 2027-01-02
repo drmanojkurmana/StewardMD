@@ -1,6 +1,7 @@
 {
   "id": "cerebral_palsy",
   "name": "Cerebral Palsy",
+  "hyTerms": ["non-progressive injury or malformation","chronic motor disability beginning in childhood","spastic diplegia","periventricular leukomalacia","kernicterus","persistent primitive reflexes","early hand preference before one year","hip subluxation","Hip surveillance imaging","botulinum toxin injections","intrathecal baclofen","selective dorsal rhizotomy","Dopa-responsive dystonia","Hereditary spastic paraplegia","dyskinetic","hemiplegia, diplegia, quadriplegia","augmentative communication","gastrostomy","contractures","faltering growth"],
   "aliases": [
     "CP",
     "spastic diplegia",
@@ -58,11 +59,13 @@
       "Delaying nutritional and communication support"
     ],
     "references": [
-      "Nelson Textbook of Pediatrics, 22e"
+      "Nelson Textbook of Pediatrics, 22e",
+      "Novak I et al: Early, accurate diagnosis and early intervention in cerebral palsy: advances in diagnosis and treatment. JAMA Pediatr 171:897, 2017"
     ],
     "crossLinks": [],
     "management": [
       "Coordinate multidisciplinary supportive care for the non-progressive lesion, centred on physiotherapy and occupational therapy to maximise function",
+      "Aim to diagnose high risk of cerebral palsy before 6 months of corrected age using neonatal MRI, the General Movements Assessment and the Hammersmith Infant Neurological Examination, so that early, task-specific intervention can start during peak brain plasticity",
       "Manage spasticity with oral agents such as baclofen, focal botulinum toxin injections, intrathecal baclofen or selective dorsal rhizotomy",
       "Undertake orthopaedic surveillance with hip surveillance imaging and corrective surgery for subluxation and contractures",
       "Treat comorbid epilepsy with antiseizure medication",
@@ -109,6 +112,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of cerebral palsy."
+    },
+    {
+      "id": "cerebral_palsy-cerebral-palsy-cp-total-management-aacpdm-nice-iap",
+      "title": "Cerebral Palsy (CP) Total Management (AACPDM / NICE / IAP)",
+      "page": "/kb/pathways/cerebral-palsy-cp-total-management-aacpdm-nice-iap.html"
     }
   ],
   "tables": [

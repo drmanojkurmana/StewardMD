@@ -174,6 +174,44 @@ body.dark {
   font-display: block;
   src: url(/assets/fonts/bricolage-grotesque.woff2) format('woff2');
 }
+/* ---- Home type: Atkinson Hyperlegible Next (owner 2026-11-07: "best fonts, not default AI fonts") ----------
+   Drawn by the Braille Institute for reading under strain: distinct I/l/1 and 0/O, open apertures, wide counters.
+   That is the job on Home, where a tired doctor scans tool names mid-ward on a phone. SIL OFL 1.1. Self-hosted
+   (latin + latin-ext subsets, 200..800 weight axis) for the same offline reason as every face here; scoped to
+   #homeV2 below so the rest of the app keeps its type until the owner approves a wider change. */
+@font-face {
+  font-family: 'Atkinson Hyperlegible Next';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url(/assets/fonts/atkinson-next-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Atkinson Hyperlegible Next';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url(/assets/fonts/atkinson-next-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* Manrope: owner's pick for Home 2026-11-08. SIL OFL 1.1, self-hosted for offline use. */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url(/assets/fonts/manrope-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url(/assets/fonts/manrope-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
 /* ---- Primary UI type: Inter (Latin) + Noto Sans Telugu / Devanagari (Indic) ----------
    SELF-HOSTED for the SAME reason as above: the Google Fonts CDN <link> does not reliably
    apply inside the WKWebView, so the app fell back to the system font (Roboto). Bundling the
@@ -248,7 +286,7 @@ body.dark {
 .rds-textarea { min-height: 96px; padding: 12px 14px; resize: vertical; line-height: 1.5; }
 .rds-input::placeholder, .rds-textarea::placeholder { color: var(--rds-faint); }
 .rds-input:focus, .rds-textarea:focus, .rds-select:focus {
-  outline: none; border-color: var(--rds-primary); box-shadow: 0 0 0 3px rgba(15,118,110,.25);
+  outline: none; border-color: color-mix(in srgb, var(--rds-ink) 36%, var(--rds-line)); box-shadow: none;
 }
 .rds-field-label { display: block; margin-bottom: 6px; font: var(--rds-fw-bold) var(--rds-fs-label) var(--rds-font); text-transform: uppercase; letter-spacing: .06em; color: var(--rds-muted); }
 
@@ -368,9 +406,8 @@ body.dark {
 .rds-visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .rds-touch { min-width: 44px; min-height: 44px; }
 
-/* Focus ring — scoped to rds- interactive components only (never global). */
-.rds-btn:focus-visible, .rds-chip:focus-visible, .rds-input:focus-visible,
-.rds-textarea:focus-visible, .rds-select:focus-visible, .rds-list-row:focus-visible,
+/* Focus ring — scoped to rds- interactive button/row components only (never inputs/selects/textareas). */
+.rds-btn:focus-visible, .rds-chip:focus-visible, .rds-list-row:focus-visible,
 .rds-icon-btn:focus-visible { outline: 3px solid rgba(15,118,110,.55); outline-offset: 2px; }
 .rds-icon-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; border: none; background: transparent; color: var(--rds-ink); border-radius: var(--rds-r-ctl); cursor: pointer; }
 
@@ -386,7 +423,7 @@ body.dark {
    (opt-in flag smd_redesign_nav / ?rnav=1). Reuses the base .v3 fullscreen flex
    container + the existing .v4-foot/.v4-maik footer styles from ui-v3.css.
    ========================================================================== */
-#homeV2.rnav { background: var(--rds-bg); font-family: var(--rds-font); }
+#homeV2.rnav { --rds-font: 'Manrope', 'Atkinson Hyperlegible Next', 'Inter Variable', 'Noto Sans Telugu', 'Noto Sans Devanagari', system-ui, sans-serif; background: var(--rds-bg); font-family: var(--rds-font); }
 #homeV2.rnav .rnav-head { display: flex; align-items: center; gap: 6px; padding: calc(10px + var(--sai-top, env(safe-area-inset-top,0px))) 14px 10px; background: var(--rds-surface); border-bottom: 1px solid var(--rds-line); }
 #homeV2.rnav .rnav-brand { display: flex; align-items: center; gap: 8px; font: 800 17px var(--rds-font); color: var(--rds-ink); }
 #homeV2.rnav .rnav-brand img { width: 26px; height: 26px; object-fit: contain; }
@@ -508,7 +545,7 @@ html body.rds-on .icu-tour {
 html body.rds-on #icuRoot .icu-chip { min-height: 44px; }
 
 /* --- Board 2d: Interaction-checker results + med-list builder (flag-gated) ---
-   Restyles THIS surface's own classes (medlist.js .ml-*/.mlr-*) onto the design
+   Restyles THIS surface's own classes (medlist.js .ml-* / .mlr-*) onto the design
    system. CSS only; severity semantics preserved (critical=red, major=urgent/
    orange, monitor=info/blue, duplicate=warning/amber). */
 html body.rds-on .mlr-summary-panel { border-radius: var(--rds-r); border-color: var(--rds-line); box-shadow: var(--rds-el-card); }
@@ -521,14 +558,9 @@ html body.rds-on .mlr-chip-major     { background: var(--sev-urgent-bg);   color
 html body.rds-on .mlr-chip-monitor   { background: var(--sev-info-bg);     color: var(--sev-info-fg);     border-color: var(--sev-info-bd); }
 html body.rds-on .mlr-chip-duplicate { background: var(--sev-warning-bg);  color: var(--sev-warning-fg);  border-color: var(--sev-warning-bd); }
 html body.rds-on .mlr-card { border-radius: var(--rds-r); border: 1px solid var(--rds-line); box-shadow: var(--rds-el-card); overflow: hidden; }
-html body.rds-on .mlr-card-critical { border-left: 4px solid var(--sev-critical-fg); }
-html body.rds-on .mlr-card-major    { border-left: 4px solid var(--sev-urgent-fg); }
-html body.rds-on .mlr-card-moderate { border-left: 4px solid var(--sev-warning-fg); }
-html body.rds-on .mlr-card-minor    { border-left: 4px solid var(--sev-info-fg); }
-html body.rds-on .mlr-card-monitor  { border-left: 4px solid var(--sev-info-fg); }
 html body.rds-on .mlr-sev-critical { color: var(--sev-critical-fg); }
 html body.rds-on .mlr-sev-major    { color: var(--sev-urgent-fg); }
-html body.rds-on .mlr-explain-btn, html body.rds-on .mlr-whatnow-btn, html body.rds-on .mlr-filter-btn, html body.rds-on .mlr-remove-drug { min-height: 40px; border-radius: var(--rds-r-ctl); font-family: var(--rds-font); }
+html body.rds-on .mlr-explain-btn, html body.rds-on .mlr-whatnow-btn, html body.rds-on .mlr-filter-btn, html body.rds-on .mlr-remove-drug { min-height: 44px; border-radius: var(--rds-r-ctl); font-family: var(--rds-font); }
 html body.rds-on .ml-check-btn { border-radius: var(--rds-r-ctl); min-height: 48px; box-shadow: var(--rds-el-cta); font-family: var(--rds-font); }
 html body.rds-on .ml-row, html body.rds-on .ml-row-grouped { border-radius: var(--rds-r); border-color: var(--rds-line); }
 html body.rds-on .ml-action-card { border-radius: var(--rds-r); border-color: var(--rds-line); }
@@ -541,10 +573,10 @@ html body.rds-on .mc-overlay { background: var(--rds-bg); }
 html body.rds-on .mc-top { background: var(--rds-surface); border-bottom: 1px solid var(--rds-line); }
 html body.rds-on .mc-title { font-family: var(--rds-font); color: var(--rds-ink); }
 html body.rds-on .mc-count { background: var(--rds-primary-soft); color: var(--rds-primary); border-radius: var(--rds-r-pill); }
-html body.rds-on .mc-back { border: 1.5px solid var(--rds-line); color: var(--rds-primary); border-radius: var(--rds-r-ctl); min-height: 40px; font-family: var(--rds-font); background: var(--rds-surface); }
+html body.rds-on .mc-back { border: 1.5px solid var(--rds-line); color: var(--rds-primary); border-radius: var(--rds-r-ctl); min-height: 44px; font-family: var(--rds-font); background: var(--rds-surface); }
 html body.rds-on .mc-search { border: 1.5px solid var(--rds-line); border-radius: var(--rds-r-ctl); background: var(--rds-surface); color: var(--rds-ink); min-height: 48px; font-family: var(--rds-font); }
-html body.rds-on .mc-search:focus { outline: none; border-color: var(--rds-primary); box-shadow: 0 0 0 3px rgba(15,118,110,.25); }
-html body.rds-on .mc-cat { border: 1.5px solid var(--rds-line); background: var(--rds-surface); color: var(--rds-ink); border-radius: var(--rds-r-pill); min-height: 40px; font-family: var(--rds-font); }
+html body.rds-on .mc-search:focus { outline: none; border-color: color-mix(in srgb, var(--rds-ink) 36%, var(--rds-line)); box-shadow: none; }
+html body.rds-on .mc-cat { border: 1.5px solid var(--rds-line); background: var(--rds-surface); color: var(--rds-ink); border-radius: var(--rds-r-pill); min-height: 44px; font-family: var(--rds-font); }
 html body.rds-on .mc-cat.on { background: var(--rds-primary); border-color: var(--rds-primary); color: var(--rds-on-primary); }
 html body.rds-on .mc-grp-h { color: var(--rds-muted); font-family: var(--rds-font); text-transform: uppercase; letter-spacing: .06em; }
 html body.rds-on .mc-card { border: 1px solid var(--rds-line); border-radius: var(--rds-r); background: var(--rds-surface); box-shadow: var(--rds-el-card); }
@@ -572,7 +604,6 @@ html body.rds-on .mc-disc { border: 1px dashed var(--rds-line); border-radius: v
 
 /* --- 2f · Scan review (medlist.js .ml-scan-*) --- */
 html body.rds-on .ml-scan-row { border: 1px solid var(--rds-line); border-radius: var(--rds-r); background: var(--rds-surface); box-shadow: var(--rds-el-card); }
-html body.rds-on .ml-scan-flagged { border-left: 4px solid var(--sev-warning-fg); }
 html body.rds-on .ml-scan-mapped { font-family: var(--rds-font); color: var(--rds-ink); }
 html body.rds-on .ml-scan-detected, html body.rds-on .ml-scan-line { color: var(--rds-muted); font-family: var(--rds-font); }
 html body.rds-on .ml-scan-edit { border-radius: var(--rds-r-ctl); border: 1.5px solid var(--rds-line); }
@@ -593,7 +624,7 @@ html body.rds-on .rc-title { font: 700 15px var(--rds-font); color: var(--rds-in
 html body.rds-on .rc-sub, html body.rds-on .rc-time, html body.rds-on .rc-note { color: var(--rds-muted); font-family: var(--rds-font); }
 html body.rds-on .rc-ic { color: var(--rds-primary); }
 html body.rds-on .rc-feat { background: var(--rds-primary-soft); color: var(--rds-primary); border-radius: var(--rds-r-pill); }
-html body.rds-on .rc-x, html body.rds-on .rc-clr { border-radius: var(--rds-r-pill); min-height: 40px; font-family: var(--rds-font); }
+html body.rds-on .rc-x, html body.rds-on .rc-clr { border-radius: var(--rds-r-pill); min-height: 44px; font-family: var(--rds-font); }
 html body.rds-on #myCasesPanel { background: var(--rds-bg); }
 
 /* --- 2a · Dx flow (reasoning.js #dxOverlay .dx-*) --- */
@@ -1024,7 +1055,7 @@ html body.rds-on .icd-search, html body.rds-on .gs-search {
   font: var(--rds-fw-reg) var(--rds-fs-body) var(--rds-font);
   transition: border-color var(--rds-dur) var(--rds-ease), box-shadow var(--rds-dur) var(--rds-ease);
 }
-html body.rds-on .icd-search:focus, html body.rds-on .gs-search:focus { outline: none; border-color: var(--rds-primary); box-shadow: 0 0 0 3px rgba(15,118,110,.25); }
+html body.rds-on .icd-search:focus, html body.rds-on .gs-search:focus { outline: none; border-color: color-mix(in srgb, var(--rds-ink) 36%, var(--rds-line)); box-shadow: none; }
 html body.rds-on .icd-sys, html body.rds-on .gs-tab { border-radius: var(--rds-r-pill); border: 1.5px solid var(--rds-line); background: var(--rds-surface); color: var(--rds-ink); font-family: var(--rds-font); }
 html body.rds-on .icd-src, html body.rds-on .gs-src { font-family: var(--rds-font); color: var(--rds-muted); }
 html body.rds-on .gs-tabs { border: none; background: transparent; padding: 0; gap: 8px; }
@@ -1042,10 +1073,13 @@ html body.rds-on #csOverlay, html body.rds-on #eceOverlay, html body.rds-on #abg
    tile (access code, tester flag, Physician Pro early access) and cannot be dismissed. */
 #homeV2.rnav .rnav-tile { position: relative; }
 #homeV2.rnav .rnav-tile-beta {
-  position: absolute; top: 6px; right: 6px; z-index: 2;
-  font: 800 9px/1 var(--rds-font); letter-spacing: .06em; text-transform: uppercase;
-  padding: 3px 5px; border-radius: 999px; color: #7a4a00; background: #ffd27a; border: 1px solid rgba(0,0,0,.08);
+  position: absolute; top: 4px; right: 4px; z-index: 2; max-width: calc(100% - 8px);
+  font: 800 9px/1 var(--rds-font); letter-spacing: .05em; text-transform: uppercase;
+  padding: 2px 5px; border-radius: 999px; color: #7a4a00; background: #ffd27a; border: 1px solid rgba(0,0,0,.08);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
+/* A tile that is both new and not validated: the amber chip moves to the foot of the circle, or the two print over each other. */
+#homeV2.rnav .rnav-tile-new ~ .rnav-tile-beta { top: 50px; right: auto; left: 50%; transform: translateX(-50%); }
 
 /* ── APP SHELL FEEL (owner, 2026-09-24: "gives me html vibes, not an app feel") ──────────────────
    The tells of a web page inside a native shell, removed globally:
@@ -1055,12 +1089,12 @@ html body.rds-on #csOverlay, html body.rds-on #eceOverlay, html body.rds-on #abg
    - hover styles that STICK after a touch (a touch screen has no hover) - scoped to hover-capable devices
    - a 300 ms tap delay where touch-action is unset
    - no press feedback: controls now compress 2% on press, spring back on release
-   Text the doctor reads (answers, notes) stays selectable. */
+   Nothing is selectable (owner 2026-12-14) except form fields and PrepNucleus (native-feel.css). */
 html { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; overscroll-behavior: none; }
 button, [role="button"], .maik-chip, .smd-nav-btn, .ot-btn, .tile, .maik-fu, .maik-tools, summary, label, nav, header {
   -webkit-user-select: none; user-select: none; touch-action: manipulation; -webkit-touch-callout: none;
 }
-.maik-answer, .maik-streaming, .maik-stopped-answer, p, li, td, textarea, input, [contenteditable="true"] { -webkit-user-select: text; user-select: text; }
+textarea, input, select, [contenteditable="true"], [contenteditable="true"] * { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
 img, svg { -webkit-user-drag: none; user-select: none; }
 button, [role="button"], .maik-chip, .smd-nav-btn, .ot-btn { transition: transform 90ms ease-out, opacity 90ms ease-out; }
 button:active, [role="button"]:active, .maik-chip:active, .smd-nav-btn:active, .ot-btn:active { transform: scale(0.98); opacity: 0.85; }
@@ -1079,5 +1113,410 @@ button:active, [role="button"]:active, .maik-chip:active, .smd-nav-btn:active, .
    only so neighbouring links never overlap. */
 #homeV2.rnav .rnav-head .rds-icon-btn { position: relative; }
 #homeV2.rnav .rnav-head .rds-icon-btn::before { content: ""; position: absolute; inset: -4px -5px; }
+/* Accessibility P1 (audit 08-platform, 2026-12-12): the same invisible-hit-area treatment for the
+   other shared sub-44px controls. Visual size and layout unchanged; only the tap area grows.
+   Pill switches are 22-31px tall by design, so ::before takes them to at least 44x44. */
+#homeV2.rnav .hrf-head .rds-icon-btn { position: relative; }
+#homeV2.rnav .hrf-head .rds-icon-btn::before { content: ""; position: absolute; inset: -3px; }
+#themeToggle, .smd-search-btn, .sb-menu-btn, .my-cases-btn, .dx-launch { position: relative; }
+#themeToggle::before, .smd-search-btn::before, .sb-menu-btn::before, .my-cases-btn::before, .dx-launch::before { content: ""; position: absolute; inset: -3px; }
+.session-signout { position: relative; }
+.session-signout::before { content: ""; position: absolute; inset: -11px; }
+#homeV2.rnav .rnav-avatar { position: relative; }
+#homeV2.rnav .rnav-avatar::before { content: ""; position: absolute; inset: -5px; }
+.sbr-sw, .smd-nav-sw, .hv-tg, .bc-sw, .mc-switch, #cblRoot .cbl-switch { position: relative; }
+.sbr-sw::before, .smd-nav-sw::before, .hv-tg::before, .bc-sw::before, .mc-switch::before, #cblRoot .cbl-switch::before { content: ""; position: absolute; inset: -11px -3px; }
 #homeV2 .v4-legal a { position: relative; display: inline-block; }
 #homeV2 .v4-legal a::before { content: ""; position: absolute; inset: -15px 0; }
+.sb-x { position: relative; }
+.sb-x::before { content: ""; position: absolute; inset: -10px; }
+.smd-sba-btn { position: relative; }
+.smd-sba-btn::before { content: ""; position: absolute; inset: -8px -4px; }
+.sb-foot a { position: relative; display: inline-block; }
+.sb-foot a::before { content: ""; position: absolute; inset: -16px -4px; }
+
+/* ==== Home reference look (owner 2026-11-08, fix round 2): #homeV2.rnav only. The reference image
+   is the spec and overrides the generic no-gradient line for this surface only. Hero/banner keep
+   their teal-green in both themes; page + tiles flip. Refined Look never scopes here. */
+#homeV2.rnav{--hrf-page:#EBF3F9;--hrf-ink:#13262b;--hrf-mut:#5c7378;--hrf-tile:#F2F9FB;--hrf-line:#ffffff;--hrf-tool1:#e6f7f0;--hrf-tool2:#f7fcfa;--hrf-deep:#0b4f43;--hrf-green:#046856;--hrf-mint:#8ff0d2;--hrf-shadow:0 10px 24px rgba(6,60,50,.12);--rds-bg:#F1F6FB;background:#EBF3F9}
+body.dark #homeV2.rnav{--hrf-page:#071318;--hrf-ink:#e9f4ef;--hrf-mut:#9db8ad;--hrf-tile:#0d1d23;--hrf-line:#1e3a32;--hrf-tool1:#0e2a21;--hrf-tool2:#0d1d23;--hrf-deep:#8fe3c8;--hrf-shadow:0 10px 24px rgba(0,0,0,.35);--rds-bg:#071318;background:#071318}
+#homeV2.rnav .rnav-main{background:linear-gradient(180deg,#F1F6FB 0%,#F7FAFD 100%)}
+body.dark #homeV2.rnav .rnav-main{background:#071318}
+#homeV2.rnav .rnav-stack{gap:9px;padding:0 15px calc(104px + env(safe-area-inset-bottom,0px));max-width:560px}
+#homeV2.rnav .hrf-head>*{pointer-events:auto}
+#homeV2.rnav .hrf-head .rds-icon-btn{color:#fff;background:transparent;min-width:38px;width:38px;height:38px}
+#homeV2.rnav .hrf-head .rds-icon{font-size:22px;color:#fff}
+#homeV2.rnav .hrf-head .rnav-brand{color:#fff;font:600 19px/1.1 var(--rds-font);letter-spacing:-.01em;gap:7px;padding-left:2px}
+#homeV2.rnav .hrf-head .rnav-brand b{color:var(--hrf-mint);font-weight:600}
+#homeV2.rnav .hrf-head .rnav-brand img{width:27px;height:27px;filter:brightness(0) invert(1)}
+#homeV2.rnav .hrf-head [data-act="search"]{margin-left:auto}
+/* One surface: header + greeting sit on a single art layer. The doubled id outranks appearance.css, and works when Standard sets no attribute. */
+html #homeV2#homeV2.rnav .hrf-hero .hrf-head{position:relative;z-index:2;margin:0;min-height:0;height:auto;padding:calc(env(safe-area-inset-top,0px) + 1px) 8px 0 8px;background:transparent!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;color:#fff}
+#homeV2.rnav .hrf-hero .rnav-greet{position:relative;z-index:2;padding:16px 21px 0;background:transparent}
+#homeV2.rnav .rnav-greet .hrf-date{font:400 14px/1.3 var(--rds-font);letter-spacing:0;text-transform:none;color:var(--hrf-date)}
+#homeV2.rnav .rnav-greet .hrf-rule{width:36px;height:4px;border-radius:99px;background:var(--hrf-mint);margin:9px 0 0 2px}
+#homeV2.rnav .hrf-banner::after{content:"";position:absolute;inset:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 361 112' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' x2='1'%3E%3Cstop stop-color='%233fd6ae' stop-opacity='0'/%3E%3Cstop offset='.55' stop-color='%233fd6ae' stop-opacity='.6'/%3E%3Cstop offset='1' stop-color='%233fd6ae' stop-opacity='.05'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='%23fff' fill-opacity='.05' d='M205 112C255 72 270 30 361 0V112Z'/%3E%3Cpath fill='url(%23a)' d='M130 112C180 92 225 92 260 100C300 109 335 104 361 88V112Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+html #homeV2#homeV2.rnav .hrf-hero,#homeV2.rnav .hrf-hero{position:relative;isolation:isolate;overflow:hidden;margin:-8px -15px 0;padding:0 0 206px;border-radius:0;background:linear-gradient(180deg,var(--hrf-h0) 0,var(--hrf-h1) 25%,var(--hrf-h2) 50%,color-mix(in oklab,var(--hrf-h2) 90%,var(--hrf-page)) 57%,color-mix(in oklab,var(--hrf-h2) 72%,var(--hrf-page)) 65%,color-mix(in oklab,var(--hrf-h2) 48%,var(--hrf-page)) 73%,color-mix(in oklab,var(--hrf-h2) 27%,var(--hrf-page)) 81%,color-mix(in oklab,var(--hrf-h2) 11%,var(--hrf-page)) 89%,color-mix(in oklab,var(--hrf-h2) 3%,var(--hrf-page)) 95%,var(--hrf-page) 100%)}
+body.dark #homeV2.rnav{--hrf-sh:rgba(0,0,0,.55);--hrf-hl:rgba(255,255,255,.08);--hrf-lo:rgba(0,0,0,.28)}
+#homeV2.rnav .hrf-art{position:absolute;top:0;left:0;width:100%;height:auto;-webkit-mask-image:linear-gradient(180deg,#000 62%,rgba(0,0,0,.72) 76%,rgba(0,0,0,.42) 86%,rgba(0,0,0,.15) 94%,transparent 100%);mask-image:linear-gradient(180deg,#000 62%,rgba(0,0,0,.72) 76%,rgba(0,0,0,.42) 86%,rgba(0,0,0,.15) 94%,transparent 100%);pointer-events:none}
+#homeV2.rnav .hrf-qa{position:relative;z-index:3;margin-top:-189px;gap:8px}
+html #homeV2#homeV2.rnav .hrf-qa-btn{height:88.4px!important;min-height:88.4px!important}
+html #homeV2#homeV2.rnav .hrf-qc{height:82px!important;min-height:82px!important}
+html #homeV2#homeV2.rnav .hrf-qa-btn,html #homeV2#homeV2.rnav .hrf-qc{background:var(--hrf-tile)!important;border-color:rgba(255,255,255,.9)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+body.dark #homeV2.rnav{--hrf-tile:#0d1d23}
+html body.dark #homeV2#homeV2.rnav .hrf-qa-btn:not(.is-first),html body.dark #homeV2#homeV2.rnav .hrf-qc{border-color:#1e3a32!important}
+html #homeV2#homeV2.rnav .hrf-qa-btn.is-first{background:linear-gradient(165deg,var(--hrf-first1) 0%,var(--hrf-first2) 100%)!important;border-color:var(--hrf-firstb)!important;color:var(--hrf-firstink)}
+html #homeV2#homeV2.rnav .hrf-tabbar{background:var(--hrf-fill,var(--hrf-card))!important;-webkit-backdrop-filter:var(--hrf-blur,none)!important;backdrop-filter:var(--hrf-blur,none)!important;padding:6px 6px calc(2px + env(safe-area-inset-bottom,0px))}
+#homeV2#homeV2.rnav .hrf-tabbar .rnav-tab{min-height:46px}
+#homeV2#homeV2.rnav .hrf-maik-circle{width:43px;height:43px;margin-top:-18px;background:#fff;overflow:hidden}
+#homeV2#homeV2.rnav .hrf-banner{height:118px;margin-top:11px;background:linear-gradient(100deg,var(--hrf-b1) 0%,var(--hrf-b2) 58%,var(--hrf-b3) 100%);box-shadow:0 2px 3px var(--hrf-sh),0 10px 18px -4px var(--hrf-sh),0 24px 38px -14px var(--hrf-sh),inset 0 1px 0 rgba(255,255,255,.22),inset 0 -14px 26px -14px rgba(0,0,0,.32)}
+#homeV2#homeV2.rnav .hrf-qrow{margin-top:5px}
+#homeV2#homeV2.rnav .rnav-tools-head{margin:10px 0 -10px}
+#homeV2#homeV2.rnav .hrf-pillsrow{align-items:flex-start;height:39px;padding-bottom:0;margin-bottom:6px}
+html #homeV2#homeV2.rnav::before{display:none!important}
+html #homeV2#homeV2.rnav .hrf-qa-btn:not(.is-first),html #homeV2#homeV2.rnav .hrf-qc{background:linear-gradient(180deg,#f3f9fb,#e7f0f6)!important}
+html body.dark #homeV2#homeV2.rnav .hrf-qa-btn:not(.is-first),html body.dark #homeV2#homeV2.rnav .hrf-qc{background:var(--hrf-tile)!important}
+html #homeV2#homeV2.rnav .hrf-tabbar{padding:13px 6px max(2px,calc(env(safe-area-inset-bottom,0px) - 9px))}
+#homeV2#homeV2.rnav .hrf-ic{width:36px;height:36px;stroke-width:1.6}
+#homeV2#homeV2.rnav .hrf-banner-logo{width:84px;height:84px;margin-right:-8px}
+#homeV2#homeV2.rnav .hrf-head .rnav-brand img{width:36px;height:36px}
+#homeV2#homeV2.rnav .hrf-pro{background:rgba(60,170,140,.28);color:#e6fff5;font-weight:600}
+#homeV2#homeV2.rnav .hrf-head .rds-icon{font-size:23px;font-variation-settings:'wght' 300}
+#homeV2#homeV2.rnav .rnav-tools-head{margin:-6px 0 -10px}
+#homeV2.rnav .hrf-pro{display:inline-flex;align-items:center;min-height:21px;padding:2px 8px;border-radius:999px;background:rgba(18,138,103,.85);color:#d9fff1;font:700 11px var(--rds-font)}
+#homeV2.rnav .hrf-pro[hidden]{display:none!important}
+#homeV2.rnav .hrf-hero .rnav-greet{position:relative;z-index:2}
+#homeV2.rnav .hrf-greet{display:flex;flex-direction:column;gap:1px;margin-top:5px;max-width:64%}
+#homeV2.rnav .hrf-greet-line{font:500 24px/1.18 var(--rds-font);letter-spacing:-.01em;color:#fff;overflow-wrap:anywhere}
+#homeV2.rnav .hrf-greet-name{font:700 27px/1.18 var(--rds-font);letter-spacing:-.01em;color:var(--hrf-mint);overflow-wrap:anywhere}
+#homeV2.rnav .hrf-greet-note{font:500 12.5px var(--rds-font);letter-spacing:0;color:#A9D6CF;margin-top:4px}
+#homeV2.rnav .hrf-qrow{gap:8px}
+#homeV2.rnav .hrf-qa-btn,#homeV2.rnav .hrf-qc{height:84px;min-height:84px;box-sizing:border-box;padding:11px 3px 9px;border:1px solid var(--hrf-line);border-radius:17px;background:var(--hrf-tile);color:var(--hrf-ink);box-shadow:var(--hrf-shadow);font:600 12.5px var(--rds-font);gap:6px;justify-content:center}
+#homeV2.rnav .hrf-qc{height:78px;min-height:78px}
+#homeV2.rnav .hrf-ic{width:30px;height:30px;flex:0 0 auto;color:var(--hrf-deep);stroke-width:1.75}
+body.dark #homeV2.rnav .hrf-ic{color:var(--hrf-deep)}
+#homeV2.rnav .hrf-qa-btn.is-first{background:linear-gradient(165deg,#D4F7EC 0%,#A9EFD9 100%);border-color:#7fd8bc;box-shadow:0 12px 26px rgba(6,80,60,.22);font-weight:800}
+body.dark #homeV2.rnav .hrf-qa-btn.is-first{background:linear-gradient(165deg,#D4F7EC 0%,#A9EFD9 100%);color:#0b352a;border-color:#7fd8bc}
+body.dark #homeV2.rnav .hrf-qa-btn.is-first .hrf-ic{color:var(--hrf-firstink)}
+#homeV2.rnav .hrf-banner{position:relative;overflow:hidden;height:112px;box-sizing:border-box;border-radius:18px;padding:16px 18px;display:flex;align-items:center;background:linear-gradient(120deg,#04382a 0%,#07573d 55%,#0d8563 100%);box-shadow:0 14px 30px rgba(4,60,45,.28)}
+#homeV2.rnav .hrf-banner .rnav-hero-bd{position:relative;z-index:2}
+#homeV2.rnav .hrf-banner .rnav-hero-tt{font:800 22px/1.15 var(--rds-font);color:#fff}
+#homeV2.rnav .hrf-banner-pro{font-weight:500}
+/* MD in the brand teal, as in the header logo (owner 2026-11-11) */
+#homeV2.rnav .hrf-banner .hrf-banner-md{color:var(--hrf-mint);font-weight:inherit}
+#homeV2.rnav .hrf-banner-tag{letter-spacing:.18em;font:700 10px var(--rds-font);color:rgba(255,255,255,.82);text-transform:uppercase}
+#homeV2.rnav .hrf-banner .rnav-hero-p{color:rgba(255,255,255,.92);max-width:230px;font:500 13.5px/1.35 var(--rds-font);margin-top:5px}
+#homeV2.rnav .hrf-banner-line{display:block}
+#homeV2.rnav .hrf-banner-logo{flex:0 0 auto;width:62px;height:62px;margin-left:auto;position:relative;z-index:2;background:linear-gradient(180deg,#ffffff 0%,#8ff0d2 100%);-webkit-mask-image:url(/logo.png);mask-image:url(/logo.png);-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center}
+#homeV2.rnav .hrf-dots{position:absolute;top:10px;right:12px;width:56px;height:24px;background-image:radial-gradient(rgba(255,255,255,.32) 1px,transparent 1.3px);background-size:7px 7px;-webkit-mask-image:linear-gradient(180deg,#000,transparent);mask-image:linear-gradient(180deg,#000,transparent);pointer-events:none}
+#homeV2.rnav .hrf-wave{display:none}
+#homeV2.rnav .hrf-banner[data-act]{cursor:pointer}
+#homeV2.rnav .rnav-tools-h{font:800 20px/1.25 var(--rds-font);color:var(--hrf-ink)}
+#homeV2.rnav .rnav-alltools{color:var(--hrf-green);font:700 14.5px var(--rds-font);min-height:44px}
+body.dark #homeV2.rnav .rnav-alltools{color:var(--hrf-mint)}
+#homeV2.rnav .hrf-pillsrow{display:flex;align-items:center;border-bottom:1px solid var(--hrf-line);padding-bottom:9px;margin-bottom:12px}
+#homeV2.rnav .hrf-pillsrow .rnav-htabs{flex:1;min-width:0;margin:0;padding:0;background:transparent;border-radius:0;overflow:visible}
+#homeV2.rnav .hrf-pillsrow .rnav-htab{position:relative;isolation:isolate;flex:1 1 auto;min-width:0;height:44px;padding:0 6px;border-radius:999px;font:600 13.5px var(--rds-font);color:var(--hrf-ink);white-space:nowrap;background:transparent;box-shadow:none}
+#homeV2.rnav .hrf-pillsrow .rnav-htab.on{background:transparent;color:#fff;font-weight:700;box-shadow:none}
+#homeV2.rnav .hrf-pillsrow .rnav-htab.on::before{content:"";position:absolute;z-index:-1;left:1px;right:1px;top:8px;bottom:8px;border-radius:999px;background:var(--hrf-green);box-shadow:0 4px 10px rgba(6,80,60,.22)}
+#homeV2.rnav .hrf-pillsrow .rnav-htab[data-hometab="branch"]{color:var(--hrf-ink)}
+#homeV2.rnav .hrf-pillsrow .rnav-htab[data-hometab="branch"].on{color:#fff}
+#homeV2.rnav .hrf-pillsrow .rnav-htab .rds-icon{font-size:16px;margin:0 0 0 1px}
+#homeV2.rnav #rnavReorderHint{margin:8px 0 2px}
+#homeV2.rnav #rnavTry .rnav-try{margin:12px 0 4px}
+#homeV2.rnav .hrf-tabbar{background:#ffffff;border-top:1px solid #e4edef;border-radius:28px 28px 0 0;box-shadow:0 -8px 28px rgba(6,60,50,.12);padding:8px 6px calc(6px + env(safe-area-inset-bottom,0px));overflow:visible}
+body.dark #homeV2.rnav .hrf-tabbar{background:#0D1D23;border-top-color:#1e3a32}
+#homeV2.rnav .hrf-tabbar .rnav-tab{color:#39434a;font:600 11px var(--rds-font);min-height:52px;gap:3px}
+body.dark #homeV2.rnav .hrf-tabbar .rnav-tab{color:#c7d2d8}
+#homeV2.rnav .hrf-tabbar .rnav-tab.active{color:var(--hrf-green)}
+body.dark #homeV2.rnav .hrf-tabbar .rnav-tab.active{color:var(--hrf-mint)}
+#homeV2.rnav .hrf-tab-ic{width:24px;height:24px;stroke-width:1.75;color:currentColor}
+#homeV2.rnav .hrf-tabbar .rnav-tab-maik{color:#39434a}
+body.dark #homeV2.rnav .hrf-tabbar .rnav-tab-maik{color:#c7d2d8}
+#homeV2.rnav .hrf-maik-circle{display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:linear-gradient(150deg,#0d8563,#04382a);box-shadow:0 0 0 5px #ffffff,0 10px 22px rgba(4,60,45,.32);margin-top:-20px;color:#fff}
+body.dark #homeV2.rnav .hrf-maik-circle{box-shadow:0 0 0 5px #0D1D23,0 10px 22px rgba(0,0,0,.45)}
+#homeV2.rnav .hrf-sparkle{width:23px;height:23px;color:#fff}
+#homeV2.rnav .hrf-tabbar .rnav-tab-maik span:last-child{color:#263238}
+body.dark #homeV2.rnav .hrf-tabbar .rnav-tab-maik span:last-child{color:#e9f4ef}
+#homeV2.rnav .hrf-head .rds-icon-btn:focus-visible,#homeV2.rnav .hrf-banner:focus-visible,#homeV2.rnav .hrf-pillsrow .rnav-htab:focus-visible,#homeV2.rnav .hrf-tabbar .rnav-tab:focus-visible{outline:2px solid var(--hrf-mint);outline-offset:2px}
+@media (max-width:340px){#homeV2.rnav .hrf-greet-line{font-size:21px}#homeV2.rnav .hrf-greet-name{font-size:24px}#homeV2.rnav .hrf-qa-btn,#homeV2.rnav .hrf-qc{font-size:11px}#homeV2.rnav .hrf-pillsrow .rnav-htab{font-size:12px;padding:0 3px}}
+@media (prefers-reduced-motion:reduce){#homeV2.rnav .hrf-qa-btn,#homeV2.rnav .hrf-qc,#homeV2.rnav .rnav-tile{transition:none}}
+#homeV2.rnav{--hrf-h0:#0c3b3e;--hrf-h1:#09373b;--hrf-h2:#1a4e4e;--hrf-date:#a9d6cf;--hrf-first1:#d4f7ec;--hrf-first2:#a9efd9;--hrf-firstb:#7fd8bc;--hrf-firstink:#0b352a;--hrf-b1:#03463e;--hrf-b2:#05725f;--hrf-b3:#076958;--hrf-sh:rgba(6,60,50,.2);--hrf-hl:rgba(255,255,255,.95);--hrf-lo:rgba(6,60,50,.08)}
+/* Every non-Classic Settings theme derives the look from its own sphere palette; Classic keeps the mockup's sampled colours. */
+html:is([data-theme]:not([data-theme="classic"]),[data-home-color]) #homeV2.rnav{--hrf-h0:color-mix(in srgb,var(--sphere-base) 62%,var(--sphere-mid));--hrf-h1:var(--hrf-h0);--hrf-h2:var(--sphere-mid);--hrf-mint:color-mix(in srgb,var(--sphere-hi) 45%,#fff);--hrf-date:color-mix(in srgb,var(--sphere-hi) 30%,#fff);--hrf-first1:color-mix(in srgb,var(--sphere-hi) 16%,#fff);--hrf-first2:color-mix(in srgb,var(--sphere-hi) 40%,#fff);--hrf-firstb:color-mix(in srgb,var(--sphere-hi) 60%,#fff);--hrf-firstink:var(--sphere-base);--hrf-b1:var(--sphere-base);--hrf-b2:var(--sphere-mid);--hrf-b3:color-mix(in srgb,var(--sphere-mid) 70%,var(--sphere-hi));--hrf-green:var(--sphere-mid);--hrf-deep:var(--sphere-mid);--hrf-page:color-mix(in srgb,var(--sphere-hi) 9%,#f4f8fb);--rds-bg:var(--hrf-page);--hrf-sh:color-mix(in srgb,var(--sphere-base) 22%,transparent);--hrf-lo:color-mix(in srgb,var(--sphere-base) 9%,transparent);background:var(--hrf-page)}
+html:is([data-theme]:not([data-theme="classic"]),[data-home-color]) body.dark #homeV2.rnav{--hrf-page:#000;--hrf-deep:var(--hrf-mint);--hrf-green:var(--sphere-mid);--hrf-tile:#0c0c0e;--hrf-sh:rgba(0,0,0,.55);--hrf-lo:rgba(0,0,0,.28);background:#000}
+/* Dark mode resets --sphere-* and --teal to green app-wide; home pins each theme's own palette so the theme still shows. */
+html[data-theme="amber"] body.dark #homeV2.rnav{--sphere-hi:#f59e0b;--sphere-mid:#b45309;--sphere-base:#451a03;--sphere-glow:rgba(69,26,3,.6);--teal:#a86412;--rds-primary:#a86412;--hrf-mint:color-mix(in srgb,#f59e0b 45%,#fff)}
+/* Owner 2026-11-08: Blue reads navy on home, not royal blue. */
+html[data-theme="blue"] #homeV2.rnav{--sphere-hi:#3d3da6;--sphere-mid:#00004d;--sphere-base:#000029;--sphere-glow:rgba(0,0,41,.6);--teal:#00004d;--rds-primary:#00004d}
+html[data-theme="blue"] body.dark #homeV2.rnav{--sphere-hi:#3d3da6;--sphere-mid:#00004d;--sphere-base:#000029;--sphere-glow:rgba(0,0,41,.6);--teal:#00004d;--rds-primary:#00004d;--hrf-mint:color-mix(in srgb,#3d3da6 45%,#fff)}
+html[data-theme="ocean"] body.dark #homeV2.rnav{--sphere-hi:#06b6d4;--sphere-mid:#0e7490;--sphere-base:#083344;--sphere-glow:rgba(8,51,68,.6);--teal:#0a7d8c;--rds-primary:#0a7d8c;--hrf-mint:color-mix(in srgb,#06b6d4 45%,#fff)}
+html[data-theme="slate"] body.dark #homeV2.rnav{--sphere-hi:#64748b;--sphere-mid:#334155;--sphere-base:#0f172a;--sphere-glow:rgba(15,23,42,.6);--teal:#3d5166;--rds-primary:#3d5166;--hrf-mint:color-mix(in srgb,#64748b 45%,#fff)}
+html[data-theme="tiranga"] body.dark #homeV2.rnav{--sphere-hi:#10b981;--sphere-mid:#047857;--sphere-base:#064e3b;--sphere-glow:rgba(6,78,59,.6);--teal:#1a7a41;--rds-primary:#1a7a41;--hrf-mint:color-mix(in srgb,#10b981 45%,#fff)}
+html:is([data-theme]:not([data-theme="classic"]),[data-home-color]) #homeV2.rnav .hrf-art,html:is([data-theme]:not([data-theme="classic"]),[data-home-color]) #homeV2.rnav .hrf-banner::after{mix-blend-mode:luminosity}
+/* Mild depth: contact + ambient shadow, lit top edge, shaded foot. */
+html #homeV2#homeV2.rnav .hrf-qa-btn,html #homeV2#homeV2.rnav .hrf-qc{box-shadow:0 1px 2px var(--hrf-sh),0 6px 12px -2px var(--hrf-sh),0 16px 26px -12px var(--hrf-sh),inset 0 1px 0 var(--hrf-hl),inset 0 -3px 5px -2px var(--hrf-lo)!important;transition:transform .16s cubic-bezier(.2,.8,.2,1),box-shadow .16s}
+html #homeV2#homeV2.rnav .hrf-qa-btn:active,html #homeV2#homeV2.rnav .hrf-qc:active{transform:translateY(1px) scale(.98)}
+#homeV2#homeV2.rnav .hrf-ic{filter:drop-shadow(0 1px 1px var(--hrf-sh))}
+#homeV2#homeV2.rnav .hrf-hero .rnav-greet{text-shadow:0 1px 2px rgba(0,0,0,.28)}
+#homeV2#homeV2.rnav .hrf-pillsrow .rnav-htab.on::before{box-shadow:0 1px 2px var(--hrf-sh),0 5px 10px -3px var(--hrf-sh),inset 0 1px 0 rgba(255,255,255,.28)}
+html #homeV2#homeV2.rnav .hrf-tabbar{box-shadow:0 -1px 2px var(--hrf-sh),0 -10px 26px -8px var(--hrf-sh),inset 0 1px 0 var(--hrf-hl)!important}
+#homeV2#homeV2.rnav .hrf-maik-circle{box-shadow:0 0 0 5px var(--hrf-ring,#fff),0 3px 8px var(--hrf-sh),0 14px 22px -4px var(--hrf-sh)}
+body.dark #homeV2.rnav{--hrf-ring:#0d1d23}
+@media (prefers-reduced-motion:reduce){html #homeV2#homeV2.rnav .hrf-qa-btn,html #homeV2#homeV2.rnav .hrf-qc{transition:none}html #homeV2#homeV2.rnav .hrf-qa-btn:active,html #homeV2#homeV2.rnav .hrf-qc:active{transform:none}}
+/* Ask MaiK uses the Clinical Tools sphere recipe, theme-driven; the MaiK disc is knocked out to a white mark on it. */
+#homeV2#homeV2.rnav .hrf-maik-circle{position:relative;background:radial-gradient(circle at 34% 26%,var(--sphere-hi,#2f9184) 0%,var(--sphere-mid,#12564a) 52%,var(--sphere-base,#06231e) 100%);box-shadow:0 0 0 4px var(--hrf-ring,#fff),inset 0 2px 5px rgba(255,255,255,.28),inset 0 -6px 10px rgba(0,0,0,.42),0 10px 18px -5px var(--sphere-glow,rgba(8,40,35,.6))}
+#homeV2#homeV2.rnav .hrf-maik-circle::before{content:"";position:absolute;z-index:1;top:9%;left:21%;width:34%;height:26%;border-radius:50%;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.6),rgba(255,255,255,0) 70%);pointer-events:none}
+/* Floating capsule tab bar (owner 2026-11-08): icons only, soft pill on the active tab. Names stay for screen readers. */
+html #homeV2#homeV2.rnav .hrf-tabbar{position:absolute;z-index:5;left:50%;right:auto;transform:translateX(-50%);bottom:max(10px,calc(env(safe-area-inset-bottom,0px) - 8px));width:min(calc(100% - 28px),440px);box-sizing:border-box;align-items:center;gap:2px;padding:6px!important;border:1px solid color-mix(in srgb,var(--hrf-ink) 7%,transparent)!important;border-radius:999px;box-shadow:0 2px 4px var(--hrf-sh),0 12px 24px -6px var(--hrf-sh),0 26px 44px -18px var(--hrf-sh),inset 0 1px 0 var(--hrf-hl)!important}
+#homeV2#homeV2.rnav .hrf-tabbar .rnav-tab{flex:1 1 0;min-width:0;height:50px;min-height:50px;padding:0;justify-content:center;border-radius:999px;color:var(--hrf-ink);-webkit-tap-highlight-color:transparent;transition:transform .16s cubic-bezier(.2,.8,.2,1),background-color .16s}
+#homeV2#homeV2.rnav .hrf-tabbar .rnav-tab:active{transform:scale(.94)}
+#homeV2#homeV2.rnav .hrf-tabbar .rnav-tab.active{color:var(--hrf-green);background:color-mix(in srgb,var(--hrf-ink) 8%,transparent)}
+body.dark #homeV2#homeV2.rnav .hrf-tabbar .rnav-tab.active{color:var(--hrf-mint)}
+#homeV2#homeV2.rnav .hrf-tabbar .rnav-tab>span:last-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#homeV2#homeV2.rnav .hrf-tab-ic{width:27px;height:27px;stroke-width:2}
+#homeV2#homeV2.rnav .hrf-maik-circle{width:46px;height:46px;margin-top:0;box-shadow:inset 0 2px 5px rgba(255,255,255,.28),inset 0 -6px 10px rgba(0,0,0,.42),0 6px 12px -3px var(--sphere-glow,rgba(8,40,35,.6))}
+@media (prefers-reduced-motion:reduce){#homeV2#homeV2.rnav .hrf-tabbar .rnav-tab{transition:none}#homeV2#homeV2.rnav .hrf-tabbar .rnav-tab:active{transform:none}}
+/* The Pro chip is the one Pro mark on Home: pro-badge.js appends its own dark label to these same elements. */
+#homeV2#homeV2.rnav .hrf-head .smd-probadge,#homeV2#homeV2.rnav .hrf-banner .smd-probadge{display:none!important}
+body.pro-verified #homeV2#homeV2.rnav .hrf-pro[hidden]{display:inline-flex!important}
+/* Wider than a phone: full-bleed hero, content centred up to 1040 px, art anchored right at hero height. */
+@media (min-width:561px){
+  #homeV2#homeV2.rnav .rnav-stack{max-width:none;padding-inline:0}
+  #homeV2#homeV2.rnav .rnav-stack>*:not(.hrf-hero){align-self:center;box-sizing:border-box;width:calc(100% - 56px);max-width:1040px}
+  html #homeV2#homeV2.rnav .hrf-hero{align-self:stretch;margin-inline:0}
+  html #homeV2#homeV2.rnav .hrf-hero .hrf-head{padding-inline:max(22px,calc((100% - 1040px)/2))}
+  #homeV2#homeV2.rnav .hrf-hero .rnav-greet{padding-inline:max(28px,calc((100% - 1040px)/2))}
+  #homeV2#homeV2.rnav .hrf-art{left:auto;right:0;top:0;width:auto;height:min(272px,70%);-webkit-mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.1) 14%,rgba(0,0,0,.42) 30%,rgba(0,0,0,.82) 46%,#000 58%),linear-gradient(180deg,transparent 0,#000 16%,#000 58%,rgba(0,0,0,.72) 76%,rgba(0,0,0,.42) 86%,rgba(0,0,0,.15) 94%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.1) 14%,rgba(0,0,0,.42) 30%,rgba(0,0,0,.82) 46%,#000 58%),linear-gradient(180deg,transparent 0,#000 16%,#000 58%,rgba(0,0,0,.72) 76%,rgba(0,0,0,.42) 86%,rgba(0,0,0,.15) 94%,transparent 100%);mask-composite:intersect}
+}
+@media (min-width:561px){#homeV2#homeV2#homeV2.rnav .rnav-main{padding-inline:0;margin-inline:0;max-width:none;width:100%}}
+/* Quiet ledger (owner's pick 2026-11-09): the eight tiles sit in two flat hairline cards with a slim banner between. */
+#homeV2.rnav{--hrf-card:#fff;--hrf-hair:rgba(11,79,67,.13);--hrf-card-sh:0 1px 2px rgba(6,60,50,.06)}
+body.dark #homeV2.rnav{--hrf-card:var(--hrf-tile);--hrf-hair:rgba(255,255,255,.11);--hrf-card-sh:0 1px 2px rgba(0,0,0,.4)}
+html:is([data-theme]:not([data-theme="classic"]),[data-home-color]) body:not(.dark) #homeV2.rnav{--hrf-hair:color-mix(in srgb,var(--sphere-base) 14%,transparent)}
+html #homeV2#homeV2#homeV2.rnav .hrf-qa,html #homeV2#homeV2#homeV2.rnav .hrf-qrow{gap:0;overflow:hidden;border-radius:14px;background:var(--hrf-fill,var(--hrf-card));-webkit-backdrop-filter:var(--hrf-blur,none);backdrop-filter:var(--hrf-blur,none);box-shadow:var(--hrf-card-sh),0 0 0 1px var(--hrf-hair),var(--hrf-extra,0 0 #0000)}
+html #homeV2#homeV2#homeV2.rnav .hrf-qa-btn,html #homeV2#homeV2#homeV2.rnav .hrf-qc,html #homeV2#homeV2#homeV2.rnav .hrf-qa-btn.is-first{position:relative;height:84px!important;min-height:84px!important;gap:7px;border:0!important;border-radius:0;background:transparent!important;box-shadow:none!important;color:var(--hrf-ink);font-weight:500;font-size:12.5px;transition:background-color .1s ease}
+html #homeV2#homeV2#homeV2.rnav .hrf-qa-btn.is-first{color:var(--hrf-deep);font-weight:700}
+html #homeV2#homeV2#homeV2.rnav .hrf-qa-btn+.hrf-qa-btn::before,html #homeV2#homeV2#homeV2.rnav .hrf-qc+.hrf-qc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--hrf-hair)}
+html #homeV2#homeV2#homeV2.rnav .hrf-qa-btn:active,html #homeV2#homeV2#homeV2.rnav .hrf-qc:active{transform:none;background:color-mix(in srgb,var(--hrf-ink) 7%,transparent)!important}
+html #homeV2#homeV2#homeV2.rnav .hrf-qa-btn:focus-visible,html #homeV2#homeV2#homeV2.rnav .hrf-qc:focus-visible{outline:2px solid var(--hrf-deep);outline-offset:-3px}
+html #homeV2#homeV2#homeV2.rnav .hrf-ic,body.dark #homeV2#homeV2#homeV2.rnav .hrf-ic{width:27px;height:27px;stroke-width:1.5;filter:none;color:var(--hrf-ink)}
+html #homeV2#homeV2#homeV2.rnav .hrf-qa-btn.is-first .hrf-ic{color:var(--hrf-deep)}
+@media (max-width:340px){html #homeV2#homeV2#homeV2.rnav .hrf-qa-btn,html #homeV2#homeV2#homeV2.rnav .hrf-qc,html #homeV2#homeV2#homeV2.rnav .hrf-qa-btn.is-first{font-size:11px}}
+/* Smallest phones: the header cannot fit the chip and four icons; the banner still says Pro. */
+@media (max-width:350px){body #homeV2#homeV2#homeV2.rnav .hrf-head .hrf-pro{display:none!important}}
+/* One header button: Notifications, theme and privacy live in its menu, leaving room for Knowledge Units. */
+#homeV2#homeV2#homeV2.rnav .hrf-more{position:relative}
+#homeV2#homeV2#homeV2.rnav .hrf-more-ic{width:24px;height:24px;color:#fff}
+#homeV2#homeV2#homeV2.rnav:has(#v3BellBtn.has-unread) .hrf-more::after{content:"";position:absolute;top:6px;right:5px;width:8px;height:8px;border-radius:50%;background:var(--hrf-mint);box-shadow:0 0 0 2px rgba(0,0,0,.25)}
+#homeV2#homeV2#homeV2.rnav .hrf-head .v3-ku{position:relative;margin:0 2px;padding:6px 10px;gap:4px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.12);color:#fff;font:700 13px var(--rds-font);font-variant-numeric:tabular-nums}
+#homeV2#homeV2#homeV2.rnav .hrf-head .v3-ku .kudia{color:var(--hrf-mint)}
+#homeV2#homeV2#homeV2.rnav .hrf-head .v3-ku::before{content:"";position:absolute;inset:-7px -2px}
+#homeV2#homeV2#homeV2.rnav .hrf-menu{position:absolute;z-index:40;top:calc(env(safe-area-inset-top,0px) + 50px);right:10px;display:flex;flex-direction:column;gap:1px;width:216px;box-sizing:border-box;padding:6px;border-radius:18px;background:color-mix(in srgb,var(--hrf-card) 88%,transparent);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);box-shadow:0 0 0 1px var(--hrf-hair),0 18px 40px -12px rgba(0,0,0,.42);transform-origin:top right;animation:hrfMenuIn .16s cubic-bezier(.2,.8,.2,1)}
+#homeV2#homeV2#homeV2.rnav .hrf-menu[hidden]{display:none}
+@keyframes hrfMenuIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+#homeV2#homeV2#homeV2.rnav .hrf-menu .rds-icon-btn{position:relative;display:flex;align-items:center;justify-content:flex-start;gap:12px;width:100%;min-width:0;height:46px;padding:0 12px;border:0;border-radius:12px;background:transparent;color:var(--hrf-ink);font:500 15px var(--rds-font);box-shadow:none}
+#homeV2#homeV2#homeV2.rnav .hrf-menu .rds-icon-btn:active{background:color-mix(in srgb,var(--hrf-ink) 8%,transparent)}
+#homeV2#homeV2#homeV2.rnav .hrf-menu .rds-icon-btn .rds-icon{order:1;font-size:22px;color:var(--hrf-deep)}
+#homeV2#homeV2#homeV2.rnav .hrf-menu .rds-icon-btn::before{order:2;position:static;inset:auto;width:auto;height:auto;background:none;color:inherit}
+#homeV2#homeV2#homeV2.rnav .hrf-menu #v4ThemeBtn::before{content:"Dark mode"}
+body.dark #homeV2#homeV2#homeV2.rnav .hrf-menu #v4ThemeBtn::before{content:"Light mode"}
+#homeV2#homeV2#homeV2.rnav .hrf-menu #v3BellBtn::before{content:"Notifications"}
+#homeV2#homeV2#homeV2.rnav .hrf-menu .smd-pv-btn::before{content:"Privacy mode"}
+@media (min-width:561px){#homeV2#homeV2#homeV2.rnav .hrf-menu{right:max(22px,calc((100% - 1040px)/2))}}
+@media (prefers-reduced-motion:reduce){#homeV2#homeV2#homeV2.rnav .hrf-menu{animation:none}}
+@media (prefers-reduced-transparency:reduce){#homeV2#homeV2#homeV2.rnav .hrf-menu{background:var(--hrf-card);-webkit-backdrop-filter:none;backdrop-filter:none}}
+/* Ask MaiK is the flagship: the same sphere as Clinical Tools, 17% larger than before, with the mark sitting on it in white. */
+#homeV2#homeV2#homeV2.rnav .hrf-maik-circle{position:relative;flex:none;width:54px;height:54px;margin:0;overflow:visible;background:radial-gradient(circle at 34% 26%,var(--sphere-hi,#2f9184) 0%,var(--sphere-mid,#12564a) 52%,var(--sphere-base,#06231e) 100%);box-shadow:inset 0 3px 7px rgba(255,255,255,.28),inset 0 -8px 13px rgba(0,0,0,.42),0 9px 16px -6px var(--sphere-glow,rgba(8,40,35,.6))}
+#homeV2#homeV2#homeV2.rnav .hrf-maik-circle::before{z-index:1}
+#homeV2#homeV2#homeV2.rnav .hrf-maik-mark{display:block;width:46px;height:46px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}
+/* Settings > App appearance on Home. Standard is the flat ledger; the others change the card material. */
+html[data-appearance="frosted"] #homeV2#homeV2.rnav{--hrf-fill:color-mix(in srgb,var(--hrf-card) 58%,transparent);--hrf-blur:blur(18px) saturate(170%);--hrf-extra:0 8px 24px -10px var(--hrf-sh)}
+html[data-appearance="liquid"] #homeV2#homeV2.rnav{--hrf-fill:color-mix(in srgb,var(--hrf-card) 36%,transparent);--hrf-blur:blur(24px) saturate(200%);--hrf-extra:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -1px 0 rgba(255,255,255,.18),0 10px 28px -10px var(--hrf-sh)}
+html[data-appearance="tinted3d"] #homeV2#homeV2.rnav{--hrf-fill:linear-gradient(160deg,color-mix(in srgb,var(--sphere-hi) 12%,var(--hrf-card)),color-mix(in srgb,var(--sphere-hi) 30%,var(--hrf-card)));--hrf-extra:0 2px 3px var(--hrf-sh),0 14px 26px -10px var(--hrf-sh),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -4px 8px -3px var(--hrf-lo)}
+html[data-appearance="blend"] #homeV2#homeV2.rnav{--hrf-fill:linear-gradient(135deg,color-mix(in srgb,var(--sphere-hi) 24%,var(--hrf-card)),var(--hrf-card) 55%,color-mix(in srgb,var(--sphere-mid) 16%,var(--hrf-card)));--hrf-extra:0 6px 18px -8px var(--hrf-sh)}
+/* About sheet: one-line segmented tabs and the Facts page. */
+#aboutModal .smd-ab-tabs{position:sticky;top:-1px;z-index:3;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin:0 0 18px;padding:3px;border:0;border-radius:13px;background:color-mix(in srgb,var(--paper,#f2f4f7) 86%,#8a9099);overflow:visible;box-shadow:0 -32px 0 var(--mdl-bg,var(--panel,#fff)),0 -16px 0 var(--mdl-bg,var(--panel,#fff)),0 8px 0 var(--mdl-bg,var(--panel,#fff))}
+#aboutModal{--mdl-bg:var(--panel,#fff)}
+#aboutModal .smd-ab-tab{min-width:0;min-height:40px;margin:0;padding:0 2px;border:0;border-radius:10px;background:transparent;box-shadow:none;color:var(--slate,#51626d);font-size:13.5px;font-weight:600;white-space:nowrap;text-align:center}
+#aboutModal .smd-ab-tab::after{display:none}
+#aboutModal .smd-ab-tab.on{background:var(--panel,#fff);color:var(--ink,#13262b);border:0;box-shadow:0 1px 3px rgba(13,27,36,.16)}
+#aboutModal .smd-fx-hero{margin:0 0 6px;padding:4px 18px;border-radius:18px;background:linear-gradient(150deg,var(--sphere-mid,#12564a),var(--sphere-base,#06231e));color:#fff}
+#aboutModal .smd-fx-claim{padding:15px 0}
+#aboutModal .smd-fx-claim+.smd-fx-claim{border-top:1px solid rgba(255,255,255,.16)}
+#aboutModal .smd-fx-claim b{display:block;font-size:20px;line-height:1.2;font-weight:700;letter-spacing:-.01em}
+#aboutModal .smd-fx-claim span{display:block;margin-top:5px;font-size:14px;line-height:1.4;color:rgba(255,255,255,.76)}
+#aboutModal .smd-fx-list{list-style:none;margin:0;padding:0}
+#aboutModal .smd-fx-list li{padding:13px 2px;border-bottom:1px solid var(--line,#dfe6ea)}
+#aboutModal .smd-fx-list li:last-child{border-bottom:0}
+#aboutModal .smd-fx-list b{display:block;font-size:15.5px;font-weight:600;color:var(--ink,#13262b)}
+#aboutModal .smd-fx-list span{display:block;margin-top:2px;font-size:13.5px;line-height:1.4;color:var(--slate,#51626d)}
+#aboutModal .smd-fx-h{margin:24px 2px 12px;font-size:19px;font-weight:700;letter-spacing:-.01em;color:var(--ink,#13262b)}
+#aboutModal .smd-fx-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0}
+#aboutModal .smd-fx-stats>div{padding:14px;border:1px solid var(--line,#dfe6ea);border-radius:14px;background:var(--panel,#fff)}
+#aboutModal .smd-fx-stats dt{font-size:25px;line-height:1.1;font-weight:700;letter-spacing:-.02em;color:var(--teal,#0f766e);font-variant-numeric:tabular-nums;white-space:nowrap}
+#aboutModal .smd-fx-stats dd{margin:6px 0 0;font-size:12.5px;line-height:1.35;color:var(--slate,#51626d)}
+#aboutModal .smd-fx-time{list-style:none;margin:0;padding:0 0 0 14px;border-left:1px solid var(--line,#dfe6ea)}
+#aboutModal .smd-fx-time li{position:relative;padding:0 0 16px 4px}
+#aboutModal .smd-fx-time li::before{content:"";position:absolute;left:-18.5px;top:5px;width:8px;height:8px;border-radius:50%;background:var(--teal,#0f766e)}
+#aboutModal .smd-fx-time time{display:block;font-size:12.5px;font-weight:700;color:var(--teal,#0f766e)}
+#aboutModal .smd-fx-time p{margin:3px 0 0;font-size:14px;line-height:1.42;color:var(--ink,#13262b)}
+#aboutModal .smd-fx-sign{margin:8px 2px 4px;font-size:12px;line-height:1.45;color:var(--slate-soft,#708089)}
+@media (min-width:640px){#aboutModal .smd-fx-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#homeV2.rnav .hrf-banner[data-act]:active{transform:scale(.99)}
+/* Display density on the current Home (the older .hv-* rules in home.js target markup that no longer exists). Default adds nothing. */
+/* Home ignores the Display font size and density (owner 2026-11-11): home.js homeFitD sets --smd-home-zoom (takes the html zoom back
+   out to the Auto fit scale) and html[data-home-dens] (the Auto fit density). */
+#homeV2{zoom:var(--smd-home-zoom,1)}
+html[data-home-dens="compact"] body #homeV2#homeV2#homeV2.rnav .hrf-qa-btn{height:72px!important;min-height:72px!important}html[data-home-dens="compact"] body #homeV2#homeV2#homeV2.rnav .hrf-qc{height:68px!important;min-height:68px!important}html[data-home-dens="compact"] body #homeV2#homeV2#homeV2.rnav .hrf-banner{height:96px!important}html[data-home-dens="compact"] body #homeV2#homeV2#homeV2.rnav #rnavToolsGrid{row-gap:10px!important}
+html[data-home-dens="comfortable"] body #homeV2#homeV2#homeV2.rnav .hrf-qa-btn{height:94px!important;min-height:94px!important}html[data-home-dens="comfortable"] body #homeV2#homeV2#homeV2.rnav .hrf-qc{height:90px!important;min-height:90px!important}html[data-home-dens="comfortable"] body #homeV2#homeV2#homeV2.rnav .hrf-banner{height:126px!important}html[data-home-dens="comfortable"] body #homeV2#homeV2#homeV2.rnav #rnavToolsGrid{row-gap:26px!important}
+html[data-home-dens="large"] body #homeV2#homeV2#homeV2.rnav .hrf-qa-btn{height:104px!important;min-height:104px!important}html[data-home-dens="large"] body #homeV2#homeV2#homeV2.rnav .hrf-qc{height:100px!important;min-height:100px!important}html[data-home-dens="large"] body #homeV2#homeV2#homeV2.rnav .hrf-banner{height:138px!important}html[data-home-dens="large"] body #homeV2#homeV2#homeV2.rnav #rnavToolsGrid{row-gap:34px!important}
+/* Home polish (owner 2026-11-11, "make it 10/10").
+   1. The quick-action card sits over the dark hero. In Frosted and Liquid it let the hero through at
+      42-64%, which turned the four buttons a muddy grey-teal with weak label contrast. That card alone
+      stays nearly opaque; the blur stays, so it still reads as glass.
+   2. Hierarchy: the four first-row actions (what a doctor does) carry the brand teal on their icons and
+      a firmer label; the second row (where to go) stays neutral, so the two cards no longer look alike. */
+html[data-appearance="frosted"] #homeV2#homeV2#homeV2.rnav .hrf-qa{background:color-mix(in srgb,var(--hrf-card) 90%,transparent)}
+html[data-appearance="liquid"] #homeV2#homeV2#homeV2.rnav .hrf-qa{background:color-mix(in srgb,var(--hrf-card) 84%,transparent)}
+html #homeV2#homeV2#homeV2.rnav .hrf-qa-btn .hrf-ic{color:var(--hrf-deep)}
+html #homeV2#homeV2#homeV2.rnav .hrf-qa-btn{font-weight:600}
+html #homeV2#homeV2#homeV2.rnav .hrf-qa-btn.is-first{font-weight:700}
+/* 3. Header fit with the Knowledge Units chip (it was hidden for most signed-in launches until ku.js
+      learned to hear Firebase restore, so nobody saw the overflow). At 393 px the row needed ~408 px and
+      clipped the More button. On phones: a slimmer mark, tighter brand gap and a compact chip. Below
+      381 px the header Pro chip gives way while the KU chip shows; the banner right below still says Pro. */
+@media (max-width:430px){
+  #homeV2#homeV2#homeV2.rnav .hrf-head{gap:0}
+  #homeV2#homeV2#homeV2.rnav .hrf-head .rnav-brand{gap:6px}
+  #homeV2#homeV2#homeV2.rnav .hrf-head .rnav-brand img{width:30px;height:30px}
+  #homeV2#homeV2#homeV2.rnav .hrf-head .v3-ku{padding:5px 8px;gap:3px;font-size:12.5px;margin:0 3px 0 auto}
+}
+@media (max-width:380px){
+  html body #homeV2#homeV2#homeV2.rnav .hrf-head:has(.v3-ku:not([style*="none"])) .hrf-pro{display:none!important}
+}
+@media (max-width:340px){
+  #homeV2#homeV2#homeV2.rnav .hrf-head .rnav-brand{font-size:16px;gap:5px}
+  #homeV2#homeV2#homeV2.rnav .hrf-head .rnav-brand img{width:26px;height:26px}
+  #homeV2#homeV2#homeV2.rnav .hrf-head .v3-ku{padding:5px 7px}
+}
+#homeV2#homeV2#homeV2.rnav .hrf-head .v3-ku{margin-left:auto}
+/* Header: the Knowledge Units chip sits right beside Search (owner, 2026-11-14). The chip and Search
+   both had margin-left:auto, so the free space was split and the chip floated mid-header (worst on
+   iPad). When the chip shows, it alone takes the auto margin and Search follows it. */
+#homeV2#homeV2#homeV2.rnav .hrf-head .v3-ku:not([style*="none"]) ~ [data-act="search"]{margin-left:2px}
+/* iPad: the menu's buttons live in the header (hrfInlineOnTablet in home.js), white icons like Search. */
+#homeV2#homeV2#homeV2.rnav .hrf-head .hrf-menu.hrf-inline{position:static;display:flex;flex-direction:row;align-items:center;gap:0;width:auto;padding:0;border-radius:0;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;animation:none}
+#homeV2#homeV2#homeV2.rnav .hrf-head .hrf-menu.hrf-inline .rds-icon-btn{position:relative;width:38px;min-width:38px;height:38px;padding:0;justify-content:center;border-radius:19px;color:#fff;background:transparent}
+#homeV2#homeV2#homeV2.rnav .hrf-head .hrf-menu.hrf-inline .rds-icon-btn .rds-icon{color:#fff}
+#homeV2#homeV2#homeV2.rnav .hrf-head .hrf-menu.hrf-inline .rds-icon-btn::before{content:"";position:absolute;inset:-3px}
+/* The menu's text labels ("Dark mode", "Notifications", "Privacy mode") are ID selectors, so they outranked the strip
+   above and printed over the iPad header icons (owner screenshot 2026-12-16). Same IDs here, plus the inline class,
+   so the inline icons only ever carry the empty 44 px hit area. The phone menu keeps its labels. */
+html #homeV2#homeV2#homeV2.rnav .hrf-head .hrf-menu.hrf-inline :is(#v4ThemeBtn,#v3BellBtn,.smd-pv-btn,.rds-icon-btn)::before,
+html body.dark #homeV2#homeV2#homeV2.rnav .hrf-head .hrf-menu.hrf-inline :is(#v4ThemeBtn,#v3BellBtn,.smd-pv-btn,.rds-icon-btn)::before{content:"";position:absolute;inset:-3px;width:auto;height:auto;background:none}
+#homeV2#homeV2#homeV2.rnav .hrf-head .hrf-menu.hrf-inline .rds-icon-btn:active{background:rgba(255,255,255,.14)}
+#homeV2#homeV2#homeV2.rnav .hrf-head #hrfMore[hidden]{display:none}
+/* The theme's accent for surfaces outside home (sidebar drawer, Clinical Progress). Also set in sidebar-redesign.js;
+   defined here too because this stylesheet is always loaded. Blue matches the navy home shows. */
+html[data-theme="blue"]{--sbr-acc:#262e9a}
+html[data-theme="ocean"]{--sbr-acc:#0a7d8c}
+html[data-theme="tiranga"]{--sbr-acc:#1a7a41}
+html[data-theme="amber"]{--sbr-acc:#a86412}
+html[data-theme="slate"]{--sbr-acc:#3d5166}
+html[data-theme="contrast"]{--sbr-acc:#00463d}
+
+/* Owner 2026-12-14: no coloured focus box on text fields. Ophthalmos CSS is byte-synced with its module repo,
+ * so its tools search box is calmed here: a neutral border instead of the accent. */
+html:not(.no-native-feel) .tl-box:focus-within { border-color: color-mix(in srgb, var(--op-mut, #5a6b78) 45%, transparent); }
+
+/* v89 Restored Home Premium Polish (owner 03:25 IST, fixed version): smooth fade scrim behind floating pill nav + bottom scroll clearance
+ * so Clinical Tools icons dissolve cleanly instead of getting chopped underneath the floating tabbar.
+ * Never override #homeV2.rnav position (keeps floating nav bar pinned cleanly at the bottom). */
+#homeV2.rnav .rnav-stack { padding-bottom: calc(128px + env(safe-area-inset-bottom, 0px)) !important; }
+#homeV2.rnav .hrf-tabbar::before { content: none; }
+#homeV2.rnav::after {
+  content: "";
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(108px + env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(180deg, rgba(247, 250, 253, 0) 0%, rgba(247, 250, 253, 0.9) 50%, #f7fafd 100%);
+  pointer-events: none;
+  z-index: 4;
+}
+body.dark #homeV2.rnav::after {
+  background: linear-gradient(180deg, rgba(7, 19, 24, 0) 0%, rgba(7, 19, 24, 0.9) 50%, #071318 100%);
+}
+/* Ensure Ask MaiK bottom sphere stays crisp above the fade scrim. */
+#homeV2#homeV2#homeV2.rnav .hrf-tabbar { z-index: 6; }
+
+/* Home tile geometry guard (tilefix1). ResearchMD was clipped to 41x41 on the phone
+ * (v115) and the same collapse then hit the local_hospital tile (Hospital / Scheme
+ * Search): squashed badge, title and subtitle clipped away. The v115 guard covered
+ * ResearchMD only, so the next tile broke the same way. Cover EVERY plain tool tile
+ * in the Clinical Tools grids (graphic kx/fx/tx tiles keep their own layout):
+ * full grid-cell width, auto height, 70x70 badge that cannot flex-shrink, and a
+ * title/subtitle that cannot be clipped. Geometry only: colours, card material,
+ * border and shadow stay with the appearance rules. */
+#homeV2#homeV2.rnav .rnav-grid .rnav-tile:not(.kx-tile):not(.fx-tile):not(.tx-tile) {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 4px 2px !important;
+}
+#homeV2#homeV2.rnav .rnav-grid .rnav-tile:not(.kx-tile):not(.fx-tile):not(.tx-tile) .rnav-badge {
+  width: 70px !important;
+  height: 70px !important;
+  flex: 0 0 70px !important;
+  border-radius: 50% !important;
+  overflow: hidden !important;
+}
+#homeV2#homeV2.rnav .rnav-tile[data-act="research"] .rnav-badge svg.rmd-tile-mark {
+  display: block !important;
+  width: 24px !important;
+  height: 30px !important;
+  color: #fff !important;
+  fill: #fff !important;
+}
+#homeV2#homeV2.rnav .rnav-grid .rnav-tile:not(.kx-tile):not(.fx-tile):not(.tx-tile) .rnav-tile-tt,
+#homeV2#homeV2.rnav .rnav-grid .rnav-tile:not(.kx-tile):not(.fx-tile):not(.tx-tile) .rnav-tile-sub {
+  display: block !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  position: static !important;
+}
+
+/* Dark mode: --rds-primary-2 is a deep green meant for fills. As the label of a selected chip it sat on --rds-primary-soft, a
+   green just as dark, so the selected tab in Search ICD and Scheme Search read as blank (1.4:1). Labels take a light green. */
+html body:is(.dark, .v3-dark) .rds-chip.is-selected,
+html body.rds-on:is(.dark, .v3-dark) :is(.dx-chip.on, .dx-chip.sel, .dx-chip[aria-pressed="true"]),
+html body.rds-on:is(.dark, .v3-dark) :is(.icd-sys.on, .gs-tab.on, .icd-card-sys, .gs-pill) { color: #7fd6c6; }
+/* My Cases: its two buttons and the sync line were dim green on black. */
+body:is(.dark, .v3-dark) #mcpBody :is(#smdFindCaseBtn, #smdRecentCasesBtn) { color: #5fd3bd !important; }
+
+/* Clock cover: on these screens the page itself scrolls under the phone's clock and camera island, and the words ran through the
+   time. A blurred strip the height of the status bar; over the plain ground at the top of the page it cannot be seen. Phones with
+   no blur keep the page as it was. */
+#homeV2.rnav .rnav-stack::before, #dbOverlay::after, #insulinRoot::after, #clinixRoot::after, #surgxRoot::after, #verifyGate::after {
+  content: ""; position: fixed; top: 0; left: 0; right: 0; height: env(safe-area-inset-top, 0px); z-index: 5; pointer-events: none;
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent);
+}
+html.smd-noblur :is(#homeV2.rnav .rnav-stack::before, #dbOverlay::after) { content: none; }
+
+/* My Cases and the menu wait off screen at the sides, and the glass shadow of their bars reached back in as a dark smear at the
+   top corner of Search and the Knowledge Base. Closed panels cast no shadow. */
+html body #myCasesPanel:not(.open):not(#_):not(#_) .mcp-header { box-shadow: none !important; }
+/* "RadioAnatome" was cut on a small phone. */
+@media (max-width: 380px) { #homeV2#homeV2.rnav .rnav-grid .rnav-tile .rnav-tile-tt { font-size: 12.5px; letter-spacing: -.02em; } }
+
+/* Ophthalmos wordmark: ophthalmos.css is a byte copy of the module repo, and its font line there ("..., inherit") is dropped by browsers. */
+.oph-mark { font-family: 'Bricolage Grotesque', var(--sans, system-ui), sans-serif; }

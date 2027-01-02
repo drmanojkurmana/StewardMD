@@ -1,6 +1,7 @@
 {
   "id": "c3_glomerulopathy",
   "name": "C3 glomerulopathy",
+  "hyTerms": ["alternative complement pathway","C3 nephritic factor","factor H","factor I","dense deposit disease","C3 glomerulonephritis","subendothelial and mesangial deposits","nephrotic syndrome","nephritic picture","low serum C3","normal C4","retinal drusen","acquired partial lipodystrophy","end-stage kidney disease","monoclonal gammopathy","mycophenolate mofetil","eculizumab","renin-angiotensin system blockade","Atypical haemolytic uraemic syndrome","thrombotic microangiopathy","C3-dominant staining","Cryoglobulinaemic glomerulonephritis","Lupus nephritis","Recurrence in a kidney transplant","terminal complement inhibition"],
   "aliases": [
     "C3G",
     "dense deposit disease",
@@ -62,13 +63,15 @@
     ],
     "references": [
       "Comprehensive Clinical Nephrology (Feehally, Floege, Tonelli, Johnson)",
-      "KDIGO Clinical Practice Guideline on Glomerular Diseases"
+      "KDIGO Clinical Practice Guideline on Glomerular Diseases",
+      "FDA approval of iptacopan for C3 glomerulopathy, Mar 2025",
+      "FDA approval of pegcetacoplan for C3 glomerulopathy and primary IC-MPGN, Jul 2025"
     ],
     "crossLinks": [],
     "management": [
       "Reduce proteinuria and control blood pressure with renin-angiotensin system blockade as baseline nephroprotective therapy.",
       "Offer immunosuppression, typically corticosteroids with mycophenolate mofetil, for progressive or moderate-to-severe disease.",
-      "Consider terminal complement inhibition with eculizumab in rapidly progressive or treatment-resistant disease showing terminal-pathway activation.",
+      "Use proximal complement inhibition where available: oral iptacopan (factor B inhibitor) for adults, which cut proteinuria by about 35%, or subcutaneous pegcetacoplan (C3 inhibitor) from age 12, including recurrence after transplant, which cut proteinuria by about 68%; both need vaccination against encapsulated bacteria. Terminal complement inhibition with eculizumab remains an option in rapidly progressive disease with terminal-pathway activation.",
       "Identify and treat any underlying driver, including clone-directed therapy where a monoclonal gammopathy is causal.",
       "Monitor renal function, proteinuria and serum complement to track disease activity and treatment response.",
       "Involve nephrology and plan transplantation with awareness of the high risk of post-transplant recurrence.",
@@ -113,6 +116,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of c3 glomerulopathy."
+    },
+    {
+      "id": "c3_glomerulopathy-c3-glomerulopathy-total-management-kdigo-2025",
+      "title": "C3 Glomerulopathy Total Management (KDIGO 2025)",
+      "page": "/kb/pathways/c3-glomerulopathy-total-management-kdigo-2025.html"
     }
   ],
   "tables": [
@@ -160,11 +168,6 @@
       "id": "c1",
       "label": "Comprehensive Clinical Nephrology / Oxford Handbook of Nephrology and Hypertension",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 283-4",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -309,7 +312,7 @@
           "parameter": "Terminal complement inhibition",
           "cells": [
             {
-              "text": "Eculizumab for rapidly progressive or treatment-resistant disease with terminal-pathway activation"
+              "text": "Iptacopan (adults) or pegcetacoplan (age 12 and over) as approved targeted therapy; eculizumab for rapidly progressive disease with terminal-pathway activation"
             },
             {
               "text": "Refractory disease"
@@ -514,6 +517,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "c3-glomerulopathy-fig1",
+      "type": "image",
+      "title": "C3 Glomerulopathy Ultrastructural Pathology",
+      "src": "v1/kb/media/c3-glomerulopathy-fig1.webp",
+      "alt": "Detailed illustration of a glomerular capillary cutaway showing ribbon-like dense deposits within the basement membrane beneath podocyte foot processes.",
+      "caption": "Cross section of glomerular capillary wall showing intramembranous dense deposits and podocyte effacement. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

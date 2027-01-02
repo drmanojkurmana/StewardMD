@@ -40,12 +40,73 @@
       return { id: lid, title: les[lid].title, minutes: les[lid].minutes, level: lv === "resident" ? "resident" : "mbbs" };
     });
   }
-  // Dermatome map: top of each level's band on the 200 x 360 body (front view). C5 to T1 run down the arms.
-  var DERM_Y = { C2: 50, C3: 58, C4: 66, C5: 72, C6: 72, C7: 72, C8: 72, T1: 72, T2: 76, T3: 86, T4: 96, T5: 106, T6: 116, T7: 126, T8: 136, T9: 146,
-    T10: 156, T11: 168, T12: 180, L1: 192, L2: 210, L3: 250, L4: 272, L5: 300, S1: 328, S2: 352, S3: 352, S4: 352, S5: 352 };
+  /* Dermatome body: a shaded 3D male body (the MakeHuman base mesh, CC0) rendered offline from the front, the back and the
+     left side by scripts/narke-derm. Each image is encoded, not a picture: red is the diffuse shading, green is the
+     dermatome code times 8 (0 plain skin, 1 to 29 the levels C2 to S5), blue is the highlight and alpha the silhouette.
+     The app colours each pixel by its level: blocked levels in full colour, those above faded, the chosen level outlined.
+     Bands follow Keegan and Garrett (1948) as drawn in Morgan and Mikhail: T4 nipples, T6 xiphoid, T10 umbilicus,
+     L1 inguinal crease, S2 to S5 saddle. The face is the trigeminal nerve, not a dermatome, so it stays uncoloured. */
+  var DERM = (function () {
+    var COL = {C2:"#8a61d1",C3:"#8e39c6",C4:"#8c59cf",C5:"#7761d1",C6:"#a041c8",C7:"#4739c6",C8:"#bf41c8",T1:"#ea2a2a",T2:"#da2516",T3:"#ea472a",T4:"#da4316",T5:"#ea652a",T6:"#da6116",T7:"#ea822a",T8:"#da7f16",T9:"#eaa02a",T10:"#da9d16",T11:"#eabd2a",T12:"#dabb16",L1:"#9dd025",L2:"#44a630",L3:"#259d57",L4:"#1c9c91",L5:"#30b1e8",S1:"#2354c7",S2:"#394dd0",S3:"#983ecc",S4:"#d039b2",S5:"#dd3c71"};
+    var VIEWS = {
+      front: { w: 500, h: 1200, at: { C2:[0.5,0.1467,12],C3:[0.578,0.1625,16],C4:[0.5,0.2033,30],C5:[0.77,0.2408,28],C6:[0.84,0.3642,29],C7:[0.928,0.5017,4],C8:[0.914,0.5225,5],T1:[0.728,0.2175,4],T2:[0.5,0.2375,12],T3:[0.5,0.2558,11],T4:[0.536,0.275,13],T5:[0.5,0.2942,11],T6:[0.5,0.3117,10],T7:[0.5,0.3275,10],T8:[0.5,0.3442,10],T9:[0.5,0.3592,9],T10:[0.5,0.375,11],T11:[0.5,0.3958,14],T12:[0.5,0.4192,15],L1:[0.546,0.4783,59],L2:[0.63,0.5492,51],L3:[0.682,0.6308,38],L4:[0.674,0.7108,17],L5:[0.76,0.7508,24],S1:[0.818,0.9633,7],S3:[0.508,0.5117,1],S4:[0.51,0.515,2] } },
+      back: { w: 500, h: 1200, at: { C2:[0.5,0.0858,38],C3:[0.556,0.1583,13],C4:[0.684,0.1858,18],C5:[0.766,0.2433,30],C6:[0.864,0.4467,10],C7:[0.902,0.46,9],C8:[0.88,0.4117,21],T1:[0.844,0.3667,26],T2:[0.61,0.2183,10],T3:[0.518,0.2317,10],T4:[0.58,0.2483,10],T5:[0.578,0.2633,10],T6:[0.596,0.2792,10],T7:[0.594,0.2942,10],T8:[0.56,0.3075,10],T9:[0.574,0.3233,10],T10:[0.618,0.3425,11],T11:[0.65,0.3642,12],T12:[0.644,0.3817,12],L1:[0.646,0.405,17],L2:[0.58,0.5617,23],L3:[0.622,0.6467,15],L4:[0.742,0.6558,10],L5:[0.782,0.7308,9],S1:[0.75,0.8325,26],S2:[0.638,0.4917,39],S3:[0.556,0.5017,13],S4:[0.538,0.53,10],S5:[0.508,0.5075,6] } },
+      side: { w: 330, h: 1200, at: { C2:[0.3788,0.1308,20],C3:[0.3606,0.16,15],C4:[0.3303,0.1925,26],C5:[0.3879,0.2433,38],C6:[0.497,0.3533,20],C7:[0.7758,0.4517,13],C8:[0.5576,0.3983,16],T1:[0.4364,0.3675,17],T2:[0.2182,0.22,9],T3:[0.5545,0.2458,12],T4:[0.5333,0.2633,15],T5:[0.2545,0.2683,11],T6:[0.5273,0.3008,10],T7:[0.5303,0.3167,10],T8:[0.5303,0.3325,10],T9:[0.5848,0.3517,10],T10:[0.3,0.3467,10],T11:[0.3576,0.3683,11],T12:[0.3697,0.3883,13],L1:[0.5303,0.4392,30],L2:[0.4667,0.4992,38],L3:[0.4333,0.575,52],L4:[0.4091,0.6483,29],L5:[0.3727,0.7225,38],S1:[0.3606,0.9425,32],S2:[0.2697,0.4933,32] } }
+    };
+    // Which two views each switch position shows, the larger first.
+    var PAIRS = { ant: ["front", "back"], post: ["back", "front"], lat: ["side", "front"] };
+    var SKIN = [204, 179, 158], WHITE = [255, 255, 255], SPEC = [0.9, 0.92, 1];
+    function rgb(h) { return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]; }
+    // Labels drawn by default: every cervical, lumbar and sacral level and the even thoracic ones (the odd ones only when
+    // chosen), and only where the band is wide enough (r, its half width in image pixels).
+    function shown(lv, r) { return r >= 9 && !(lv.charAt(0) === "T" && +lv.slice(1) % 2 === 1); }
+    // From the decoded image (RGBA bytes, w by h): a code per pixel (255 outside the body) and a seam flag where the code
+    // changes. Edge pixels are part transparent, so their green is unreliable: they take an opaque neighbour's code.
+    function prep(src, w, h) {
+      var n = w * h, code = new Uint8Array(n), seam = new Uint8Array(n), i, a, c, x, y, j, q, nb = [1, -1, w, -w];
+      for (i = 0; i < n; i++) { a = src[i * 4 + 3]; code[i] = a ? Math.min(29, Math.round(src[i * 4 + 1] / 8)) : 255; }
+      for (i = 0; i < n; i++) {
+        if (code[i] === 255 || src[i * 4 + 3] >= 160) continue;
+        for (j = 0; j < 4; j++) { q = i + nb[j]; if (q >= 0 && q < n && src[q * 4 + 3] >= 160) { code[i] = code[q]; break; } }
+      }
+      for (y = 0; y < h; y++) for (x = 0; x < w; x++) {
+        i = y * w + x; c = code[i];
+        if (c === 255) continue;
+        if (x + 1 < w && code[i + 1] !== 255 && code[i + 1] !== c) { seam[i] = 1; seam[i + 1] = 1; }
+        if (y + 1 < h && code[i + w] !== 255 && code[i + w] !== c) { seam[i] = 1; seam[i + w] = 1; }
+      }
+      return { w: w, h: h, code: code, seam: seam };
+    }
+    // Paint into out (RGBA bytes) with level index k chosen: codes above k + 1 faded, the chosen band a little lighter
+    // and its border white, other seams darkened.
+    function paint(src, P, k, out) {
+      var lut = [SKIN], i, c, f, s, t, col, n = P.code.length, sel = k + 1, w = P.w;
+      for (i = 0; i < LEVELS.length; i++) {
+        col = rgb(COL[LEVELS[i]]);
+        lut.push(i >= k ? (i === k ? col.map(function (v) { return v + (255 - v) * 0.15; }) : col) : col.map(function (v, j) { return SKIN[j] * 0.5 + v * 0.5; }));
+      }
+      for (i = 0; i < n; i++) {
+        c = P.code[i]; t = i * 4;
+        if (c === 255) { out[t + 3] = 0; continue; }
+        col = lut[c]; f = src[t] / 255 * 1.12; s = src[t + 2];
+        if (P.seam[i]) {
+          if (c === sel || P.code[i + 1] === sel || P.code[i - 1] === sel || P.code[i + w] === sel || P.code[i - w] === sel) { col = WHITE; f = 1; s = 0; }
+          else f *= 0.55;
+        }
+        out[t] = col[0] * f + s * SPEC[0]; out[t + 1] = col[1] * f + s * SPEC[1]; out[t + 2] = col[2] * f + s * SPEC[2]; out[t + 3] = src[t + 3];
+      }
+      return out;
+    }
+    var LEVELS = ["C2", "C3", "C4", "C5", "C6", "C7", "C8", "T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9", "T10", "T11", "T12",
+      "L1", "L2", "L3", "L4", "L5", "S1", "S2", "S3", "S4", "S5"];
+    return { VIEWS: VIEWS, COL: COL, PAIRS: PAIRS, LEVELS: LEVELS, shown: shown, prep: prep, paint: paint };
+  })();
+  // A colour for each dermatome: cervical violet, thoracic red to yellow, lumbar green to teal, sacral blue to rose,
+  // with alternate levels lighter and darker so neighbours stand apart.
+  function dermColor(lv) { return DERM.COL[lv]; }
   // Fresh gas flow steps for the slider (L/min).
   var FGF_STEPS = [0.25, 0.5, 0.75, 1, 1.5, 2, 3, 4, 5, 6, 8, 10];
-  var PURE = { clamp: clamp, lin: lin, f1: f1, pathOf: pathOf, twoBreaths: twoBreaths, lessonsFor: lessonsFor, DERM_Y: DERM_Y, FGF_STEPS: FGF_STEPS };
+  var PURE = { clamp: clamp, lin: lin, f1: f1, pathOf: pathOf, twoBreaths: twoBreaths, lessonsFor: lessonsFor, DERM: DERM, dermColor: dermColor, FGF_STEPS: FGF_STEPS };
   if (typeof module !== "undefined" && module.exports) { module.exports = PURE; return; }
   G.NARKE_EXPLORE_UI = PURE;
 
@@ -62,7 +123,7 @@
     draft: T("AI draft, awaiting specialist review", "AI ड्राफ़्ट, विशेषज्ञ समीक्षा बाकी"),
     learnThis: T("Learn this", "यह सीखें"),
     isoH: T("The machine, working", "चलती हुई मशीन"), isoMore: T("Vaporizer and gas sampling", "Vaporizer और gas sampling"), min: T("{n} min", "{n} मिनट"),
-    sources: T("Sources and notes", "स्रोत और टिप्पणियाँ"), reset: T("Reset", "रीसेट"),
+    sources: T("References and notes", "संदर्भ और टिप्पणियाँ"), reset: T("Reset", "रीसेट"),
     // odc
     pao2: T("PaO2", "PaO2"), sat: T("Saturation", "Saturation"), p50: T("P50", "P50"), shifts: T("What shifts the curve", "Curve को क्या खिसकाता है"),
     ph: T("pH", "pH"), temp: T("Temperature", "तापमान"), pco2: T("PaCO2", "PaCO2"), dpg: T("2,3-DPG", "2,3-DPG"),
@@ -89,7 +150,10 @@
     symp: T("Sympathetic about {l}", "Sympathetic लगभग {l}"), motor: T("Motor about {l}", "Motor लगभग {l}"),
     enough: T("Enough: {op} needs {l}.", "पर्याप्त: {op} के लिए {l} चाहिए।"), notEnough: T("Not enough: {op} needs {l}, {g} segments higher.", "पर्याप्त नहीं: {op} के लिए {l} चाहिए, {g} segment ऊपर।"),
     landmarks: T("Landmarks", "पहचान बिंदु"), covered: T("covered", "ढका"), notCovered: T("not covered", "नहीं ढका"),
-    bodyAlt: T("Front of the body, shaded from {l} down", "शरीर का सामने का भाग, {l} से नीचे तक छायांकित"),
+    bodyAlt: T("Body seen from the {v} view. Dermatomes from {l} down are coloured; those above are faded.", "{v} दृश्य से शरीर। {l} से नीचे के dermatomes रंगीन हैं; ऊपर वाले फीके हैं।"),
+    front: T("Front", "सामने"), back: T("Back", "पीछे"), side: T("Left side", "बायाँ भाग"), view: T("View", "दृश्य"),
+    ant: T("Anterior", "Anterior"), post: T("Posterior", "Posterior"), lat: T("Lateral", "Lateral"), cerv: T("Cervical", "Cervical"), thor: T("Thoracic", "Thoracic"),
+    lumb: T("Lumbar", "Lumbar"), sacr: T("Sacral", "Sacral"), faded: T("Faded: not blocked", "फीका: block नहीं"),
     // ventilator
     mode: T("Mode", "Mode"), vc: T("Volume control", "Volume control"), pc: T("Pressure control", "Pressure control"), lung: T("Lung", "फेफड़ा"),
     compliance: T("Compliance", "Compliance"), resistance: T("Resistance", "Resistance"), peep: T("PEEP", "PEEP"), vt: T("Tidal volume", "Tidal volume"),
@@ -334,48 +398,100 @@
   A.nkxtff = function (b) { TF.family = b.getAttribute("data-v"); touched("tof"); again(); };
 
   /* ================= dermatomes ================= */
-  var DM = { level: "T10", op: "hip" };
-  // Original front-view figure: trunk and legs share one clip (shaded by height); the arms are shaded only for C5 to T1.
-  var BODY = {
-    head: '<ellipse cx="100" cy="28" rx="17" ry="21"/>',
-    neck: '<path d="M91 46h18v16H91z"/>',
-    trunk: '<path d="M60 70Q100 58 140 70L144 80Q148 124 138 162L138 196H62L62 162Q52 124 56 80Z"/>',
-    legs: '<path d="M62 196H98L96 300 95 346H75L73 300Z"/><path d="M102 196H138L127 300 125 346H105L104 300Z"/>',
-    arms: '<path d="M58 74 38 150 30 212 42 214 52 154 64 104Z"/><path d="M142 74 162 150 170 212 158 214 148 154 136 104Z"/>'
+  var DM = { level: "T10", op: "hip", view: "ant" };
+  // Decoded body images, by view: { src: RGBA bytes, P: DERM.prep(...) }, or a list of callbacks while loading.
+  var DIMG = {};
+  function dmSrc(v) { return (G.SMD_NARKE_DERM_BASE || I.BASE + "derm/") + "derm-" + v + ".webp?v=" + (G.NARKE_LOADER ? G.NARKE_LOADER.V : "1"); }
+  function dmLoad(v, cb) {
+    var d = DIMG[v];
+    if (d && d.P) return cb(d);
+    if (d) { d.push(cb); return; }
+    d = DIMG[v] = [cb];
+    var im = new G.Image();
+    im.onload = function () {
+      var c = G.document.createElement("canvas"), x, r;
+      c.width = im.naturalWidth; c.height = im.naturalHeight;
+      x = c.getContext("2d"); x.drawImage(im, 0, 0);
+      r = { src: x.getImageData(0, 0, c.width, c.height).data };
+      r.P = DERM.prep(r.src, c.width, c.height);
+      DIMG[v] = r;
+      d.forEach(function (f) { f(r); });
+    };
+    im.onerror = function () { delete DIMG[v]; };
+    im.src = dmSrc(v);
+  }
+  function dmPaint(cv, m) {
+    var v = cv.getAttribute("data-view");
+    dmLoad(v, function (r) {
+      if (!cv.parentNode) return;
+      var x = cv.getContext("2d"), o = x.createImageData(r.P.w, r.P.h);
+      DERM.paint(r.src, r.P, m.index(DM.level), o.data);
+      x.putImageData(o, 0, 0);
+      cv.classList.add("is-ready");
+    });
+  }
+  function dmDraw(m) {
+    var fig = $("nkxDerm");
+    if (fig) [].forEach.call(fig.querySelectorAll("canvas[data-view]"), function (cv) { dmPaint(cv, m); });
+  }
+  // Class of a label for the chosen level k: bright when blocked (at or below k), a pill when it is k.
+  function dmCls(lv, r, m, k) { var i = m.index(lv); return "nkx-dl" + (DERM.shown(lv, r) ? "" : " is-hid") + (i >= k ? " is-on" : "") + (i === k ? " is-sel" : ""); }
+  function dmPane(v, m, k) {
+    var o = DERM.VIEWS[v];
+    return '<div class="nkx-dpane" style="flex:' + o.w + " 1 0" + '"><div class="nkx-dfig" style="aspect-ratio:' + o.w + " / " + o.h + '">' +
+      '<canvas class="nkx-dcv" data-view="' + v + '" width="' + o.w + '" height="' + o.h + '" aria-hidden="true"></canvas>' +
+      Object.keys(o.at).map(function (lv) {
+        var a = o.at[lv];
+        return '<span class="' + dmCls(lv, a[2], m, k) + '" data-lv="' + lv + '" data-r="' + a[2] + '" style="left:' + (a[0] * 100).toFixed(2) + "%;top:" + (a[1] * 100).toFixed(2) + '%">' + lv + "</span>";
+      }).join("") + '</div><p class="nkx-dcap" aria-hidden="true">' + s(v) + "</p></div>";
+  }
+  function dmFig(m) {
+    var k = m.index(DM.level);
+    var key = '<ul class="nkx-dkey">' + [["cerv", "C6"], ["thor", "T7"], ["lumb", "L3"], ["sacr", "S2"]].map(function (g) {
+      return '<li><i style="background:' + dermColor(g[1]) + '"></i>' + s(g[0]) + "</li>";
+    }).join("") + '<li class="nkx-dkey-off"><i></i>' + s("faded") + "</li></ul>";
+    return '<figure class="nkx-derm" id="nkxDerm" role="img" aria-label="' + esc(raw("bodyAlt", { l: DM.level, v: raw(DM.view) })) + '">' +
+      '<div class="nkx-dpanes">' + DERM.PAIRS[DM.view].map(function (v) { return dmPane(v, m, k); }).join("") + "</div>" +
+      seg("nkxdmv", s("view"), [["ant", s("ant")], ["post", s("post")], ["lat", s("lat")]], DM.view, "nkxDmV", "nkx-fill3") + key + "</figure>";
+  }
+  // Slider moves: repaint the canvases and restyle the labels in place (no rebuild).
+  function dmSet(m) {
+    var fig = $("nkxDerm"), k = m.index(DM.level);
+    if (!fig) return;
+    fig.setAttribute("aria-label", raw("bodyAlt", { l: DM.level, v: raw(DM.view) }));
+    [].forEach.call(fig.querySelectorAll(".nkx-dl"), function (el) { el.className = dmCls(el.getAttribute("data-lv"), +el.getAttribute("data-r"), m, k); });
+    dmDraw(m);
+  }
+  A.nkxdmv = function (b) {
+    DM.view = b.getAttribute("data-v");
+    var fig = $("nkxDerm"), m = M("dermatomes");
+    if (fig && m) { fig.outerHTML = dmFig(m); dmDraw(m); }
+    var nb = I.root().querySelector('[data-act="nkxdmv"][data-v="' + DM.view + '"]');
+    if (nb) nb.focus();
+    touched("dermatomes");
   };
   X.dermatomes = {
     test: { mcqTopic: "local-regional" },
     body: function (m) {
       var k = m.index(DM.level);
-      return '<section class="nkx-sec nkx-first" aria-labelledby="nkxDmH"><h2 class="nkx-h" id="nkxDmH">' + s("level") + "</h2>" +
-        '<div id="nkxLive">' + this.live(m) + "</div>" +
-        range("level", s("level"), 0, m.levels.length - 1, 1, k, DM.level, DM.level) + "</section>" +
+      G.setTimeout(function () { dmDraw(m); }, 0);
+      return '<section class="nkx-sec nkx-first" aria-labelledby="nkxDmH"><h2 class="nkx-h" id="nkxDmH">' + s("level") + "</h2>" + dmFig(m) +
+        range("level", s("level"), 0, m.levels.length - 1, 1, k, DM.level, DM.level) +
+        '<div id="nkxLive">' + this.live(m) + "</div></section>" +
         '<section class="nkx-sec" aria-labelledby="nkxDmO"><h2 class="sp-h2" id="nkxDmO">' + s("operation") + "</h2>" +
         '<label class="nkx-field"><span class="sp-sr">' + s("operation") + '</span><select class="nkx-select" data-xin="op"><option value=""' + (DM.op ? "" : " selected") + ">" + s("none") + "</option>" +
         m.operations.map(function (o) { return '<option value="' + o.id + '"' + (o.id === DM.op ? " selected" : "") + ">" + tx(o.name) + " (" + o.level + ")</option>"; }).join("") + "</select></label>" +
         '<div id="nkxLive2">' + this.live2(m) + "</div></section>";
     },
     live: function (m) {
-      var b = m.block(DM.level), y = DERM_Y[DM.level], sy = DERM_Y[b.sympathetic], armOn = b.index <= m.index("T1");
-      var marks = m.landmarks.map(function (lm) { var ly = DERM_Y[lm.level]; return '<line class="nkx-lm' + (b.index <= m.index(lm.level) ? " is-on" : "") + '" x1="56" y1="' + ly + '" x2="144" y2="' + ly + '"/>'; }).join("");
-      var svg = '<svg class="nkx-body" viewBox="0 0 200 360" width="200" height="360" aria-hidden="true" focusable="false">' +
-        '<defs><clipPath id="nkxBodyClip">' + BODY.trunk + BODY.legs + "</clipPath></defs>" +
-        '<g class="nkx-skin">' + BODY.head + BODY.neck + BODY.arms + BODY.trunk + BODY.legs + "</g>" +
-        '<g class="nkx-blk' + (armOn ? " is-on" : "") + '">' + BODY.arms + "</g>" +
-        '<rect class="nkx-blk is-on" clip-path="url(#nkxBodyClip)" x="40" y="' + y + '" width="120" height="' + (360 - y) + '"/>' +
-        '<path class="nkx-blk is-on" d="M92 196 100 206 108 196Z"/>' +
-        '<g class="nkx-outline">' + BODY.head + BODY.neck + BODY.arms + BODY.trunk + BODY.legs + "</g>" +
-        '<circle class="nkx-pt" cx="82" cy="96" r="2.5"/><circle class="nkx-pt" cx="118" cy="96" r="2.5"/><path class="nkx-pt" d="M97 113 103 113 100 119Z"/><circle class="nkx-pt" cx="100" cy="156" r="2.5"/>' +
-        marks + (sy < y ? '<line class="nkx-symp" x1="50" y1="' + sy + '" x2="150" y2="' + sy + '"/>' : "") +
-        '<line class="nkx-lvl" x1="44" y1="' + y + '" x2="156" y2="' + y + '"/></svg>';
+      var b = m.block(DM.level);
       var lm = '<ul class="nkx-lms">' + m.landmarks.map(function (x) {
         var on = b.index <= m.index(x.level);
         return '<li class="' + (on ? "is-on" : "") + '"><b>' + x.level + "</b><span>" + tx(x.name) + '</span><span class="sp-small">' + s(on ? "covered" : "notCovered") + "</span></li>";
       }).join("") + "</ul>";
-      return '<div class="nkx-bodyrow"><figure class="nkx-fig" role="img" aria-label="' + esc(raw("bodyAlt", { l: DM.level })) + '">' + svg + "</figure>" +
-        '<div class="nkx-bodyside"><div class="nkx-readout"><p class="nkx-big"><output>' + DM.level + "</output></p>" +
+      return '<div class="nkx-dread"><div class="nkx-readout"><p class="nkx-big"><output>' + DM.level + "</output></p>" +
         '<p class="sp-small">' + s("symp", { l: b.sympathetic }) + "<br>" + s("motor", { l: b.motor }) + "</p></div>" +
-        '<h3 class="nkx-h3">' + s("landmarks") + "</h3>" + lm + "</div></div>" + alertsHtml(b.warnings);
+        '<div><h3 class="nkx-h3">' + s("landmarks") + "</h3>" + lm + "</div></div>" + alertsHtml(b.warnings);
     },
     live2: function (m) {
       if (!DM.op) return "";
@@ -390,6 +506,7 @@
       if (k === "op") { DM.op = el.value; var l2 = $("nkxLive2"); if (l2) l2.innerHTML = X.dermatomes.live2(m); say("dermatomes"); touched("dermatomes"); return; }
       DM.level = m.levels[+el.value];
       setOut(el, DM.level);
+      dmSet(m);
       repaintLive("dermatomes");
       var l3 = $("nkxLive2"); if (l3) l3.innerHTML = X.dermatomes.live2(m);
       say("dermatomes"); touched("dermatomes");

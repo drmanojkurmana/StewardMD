@@ -1,6 +1,7 @@
 {
   "id": "cryptogenic_organizing_pneumonia",
   "name": "Cryptogenic organising pneumonia",
+  "hyTerms": ["buds of granulation tissue","Masson bodies","interstitial framework are preserved","cryptogenic organising pneumonia","High-resolution CT","patchy peripheral or peribronchial consolidation","ground-glass opacity","migratory","reversed halo (atoll) sign","perilobular pattern of consolidation","intraluminal plugs of granulation tissue","preserved lung architecture","Relapse","secondary cause","fulminant respiratory failure","aggressive fibrosing variant","vasculitis","connective tissue disease","malignancy","Bronchoalveolar lavage","mixed cellularity","cryobiopsy","transbronchial","Pulmonary function tests","restrictive defect","reduced gas transfer","Chronic eosinophilic pneumonia","Lymphoma","bronchoalveolar-pattern adenocarcinoma","granulomatosis with polyangiitis","Hypersensitivity pneumonitis","Systemic corticosteroids","first-line disease-specific therapy","gradual corticosteroid taper","azathioprine","mycophenolate","macrolide","supplemental oxygen","pulmonary rehabilitation","bone protection"],
   "aliases": [
     "BOOP",
     "COP",
@@ -111,6 +112,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of cryptogenic organising pneumonia."
+    },
+    {
+      "id": "cryptogenic_organizing_pneumonia-cryptogenic-organising-pneumonia-cop-total-management-ats-ers-bts",
+      "title": "Cryptogenic Organising Pneumonia (COP) Total Management (ATS / ERS / BTS)",
+      "page": "/kb/pathways/cryptogenic-organising-pneumonia-cop-total-management-ats-ers-bts.html"
     }
   ],
   "tables": [
@@ -460,6 +466,26 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "cryptogenic-organizing-pneumonia-fig1",
+      "type": "image",
+      "title": "Masson body histology",
+      "src": "v1/kb/media/cryptogenic-organizing-pneumonia-fig1.webp",
+      "alt": "Microscopic image of lung tissue showing an intraluminal plug of granulation tissue (Masson body) within an airspace, characteristic of cryptogenic organising pneumonia.",
+      "caption": "Histology shows intraluminal granulation tissue plug (Masson body) in organising pneumonia. Image: Nephron, CC BY-SA 3.0, Wikimedia Commons.",
+      "ar": 1.5
+    },
+    {
+      "id": "cryptogenic-organizing-pneumonia-fig2",
+      "type": "image",
+      "title": "Reverse Halo Sign in Pneumonia",
+      "src": "v1/kb/media/cryptogenic-organizing-pneumonia-fig2.webp",
+      "alt": "Axial chest CT through lungs with arrowed reverse halo lesion in left lung and subpleural consolidation bilaterally.",
+      "caption": "Axial chest CT showing reverse halo sign and subpleural consolidation. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

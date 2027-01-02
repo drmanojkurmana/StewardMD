@@ -1,6 +1,7 @@
 {
   "id": "oral_candidiasis",
   "name": "Oral candidiasis",
+  "hyTerms": ["Candida albicans","invasive hyphal form","pseudomembranous form (thrush)","white curd-like plaques","erythematous, sometimes bleeding, base","Erythematous (atrophic) candidiasis","depapillated tongue","Angular cheilitis","Denture stomatitis","denture-bearing palatal mucosa","inhaled or systemic corticosteroids","broad-spectrum antibiotics","xerostomia","immunosuppression","Chronic hyperplastic candidiasis","will not rub off","Oral swab, smear, or oral rinse","Blood glucose","Haematinics (iron, folate, B12)","HIV","nystatin suspension","miconazole oral gel","fluconazole","remove dentures overnight","Geographic tongue","oesophagus with dysphagia","glycaemic control in diabetes"],
   "aliases": [
     "oral thrush",
     "oral candidosis",
@@ -105,6 +106,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of oral candidiasis."
+    },
+    {
+      "id": "oral_candidiasis-candidiasis-oral-mucocutaneous-total-management-idsa-cdc-sti-2021",
+      "title": "Candidiasis (Oral & Mucocutaneous) Total Management (IDSA / CDC STI 2021)",
+      "page": "/kb/pathways/candidiasis-oral-mucocutaneous-total-management-idsa-cdc-sti-2021.html"
     }
   ],
   "tables": [
@@ -478,6 +484,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "oral-candidiasis-fig1",
+      "type": "image",
+      "title": "Oral Candidiasis Clinical and Microscopy",
+      "src": "v1/kb/media/oral-candidiasis-fig1.webp",
+      "alt": "Tongue with creamy white scrapable plaques and erythematous base plus microscopy inset showing pseudohyphae.",
+      "caption": "Lingual pseudomembranous plaques with wipe off test and microscopy inset. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

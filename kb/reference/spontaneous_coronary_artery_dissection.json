@@ -1,6 +1,7 @@
 {
   "id": "spontaneous_coronary_artery_dissection",
   "name": "Spontaneous coronary artery dissection",
+  "hyTerms": ["intramural haematoma","false lumen","true lumen","vasa vasorum","fibromuscular dysplasia","peripartum period","acute coronary syndrome","troponin rise","chest pain","arrhythmia","sudden death","Coronary angiography","OCT","IVUS","conservative strategy","heal spontaneously","propagating the dissection","cardiogenic shock","Left main","Beta-blocker therapy","arterial wall shear stress","Avoid thrombolysis","antiplatelet therapy","Takotsubo (stress) cardiomyopathy","Cardiac rehabilitation","recurrence risk","spontaneous angiographic healing"],
   "aliases": [
     "SCAD",
     "spontaneous coronary artery dissection",
@@ -107,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of spontaneous coronary artery dissection."
+    },
+    {
+      "id": "spontaneous_coronary_artery_dissection-spontaneous-coronary-artery-dissection-scad-total-management-aha-2018-esc-2023-acs",
+      "title": "Spontaneous Coronary Artery Dissection (SCAD) Total Management (AHA 2018 / ESC 2023 ACS)",
+      "page": "/kb/pathways/spontaneous-coronary-artery-dissection-scad-total-management-aha-2018-esc-2023-acs.html"
     }
   ],
   "tables": [
@@ -447,6 +453,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "spontaneous-coronary-artery-dissection-fig1",
+      "type": "image",
+      "title": "Coronary Artery Dissection",
+      "src": "v1/kb/media/spontaneous-coronary-artery-dissection-fig1.webp",
+      "alt": "Coronary angiogram of LAD with diffuse narrowing and flap, plus OCT inset showing true and false lumens.",
+      "caption": "Angiogram and OCT showing LAD dissection flap. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

@@ -3,7 +3,7 @@
  "module": "mcc-ac-psychiatric",
  "subject": "mcc-acute-care",
  "title": "Psychiatric emergencies: recognising and acting fast",
- "minutes": 7,
+ "minutes": 8,
  "steps": [
   {
    "tx": "Psychiatric emergencies are presentations where a patient is a danger to self or others, or has a medical or drug-induced condition that threatens life. Many look like psychiatry but are medical, so always check vital signs, glucose and drug exposure. A **toxidrome** or **drug reaction** should be considered first. Assessment must be quick, structured and documented.",
@@ -47,6 +47,17 @@
       "Stop serotonergic drugs, supportive care"
      ]
     ]
+   }
+  },
+  {
+   "tx": "The panels contrast **neuroleptic malignant syndrome** with **serotonin toxicity**, the pair most often confused on exams. The left patient shows fever with lead pipe rigidity, weak reflexes and raised creatine kinase after dopamine blockade. The right patient shows agitation, tremor, brisk reflexes and inducible **clonus** with fever after excess serotonin activity. Clonus and rigidity point in opposite directions.",
+   "say": "Compare the two bedside pictures. On the left, the patient is stiff with lead pipe rigidity, poor reflexes, fever and raised creatine kinase, typical after starting an antipsychotic. On the right, the patient is restless with tremor, brisk reflexes, inducible ankle clonus and fever, typical of excess serotonin activity. Rigidity with weak reflexes favours one diagnosis, while clonus with brisk reflexes favours the other.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/mcc-ac-psychiatric-gen1.webp",
+    "alt": "Side by side illustrations contrasting rigid hyporeflexic fever with raised creatine kinase against agitated hyperreflexic fever with inducible clonus.",
+    "caption": "Bedside contrast of rigidity with weak reflexes versus clonus with brisk reflexes, Illustration: StewardMD original.",
+    "ar": 1.3393
    }
   },
   {
@@ -136,6 +147,51 @@
    "tx": "Across these scenarios, start by excluding a **medical cause**, such as delirium, intoxication or hypoglycaemia. Next, secure **safety** and complete a structured **risk assessment**. Patients with low risk and intact **capacity** may be discharged with a written safety plan and early follow-up. Those at high risk need observation and **psychiatry review** before any move. Document your reasoning, and repeat vital signs and drug levels as the picture changes.",
    "say": "In every one of these scenarios, begin by ruling out a medical cause, for example delirium, intoxication or low blood sugar. Then make sure the patient is safe and carry out a structured risk assessment. Patients who are low risk and have intact capacity may go home with a written safety plan and early follow-up. Those at high risk need observation and a psychiatry review before any move. Record your reasoning clearly, and repeat vital signs and drug levels as the clinical picture changes.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Many psychiatric emergencies are medical, so check vital signs, glucose and drug exposure first. **Neuroleptic malignant syndrome** brings fever, rigidity and raised creatine kinase days after an antipsychotic. **Serotonin toxicity** brings clonus and hyperthermia within hours to days of a second serotonergic drug. Stop the offending drug and give supportive care in both. A patient with a plan to die, recent self-harm or firearm access needs continuous observation.",
+   "say": "High-yield for the exam: Many psychiatric emergencies are medical, so check vital signs, glucose and drug exposure first. Neuroleptic malignant syndrome brings fever, rigidity and raised creatine kinase days after an antipsychotic. Serotonin toxicity brings clonus and hyperthermia within hours to days of a second serotonergic drug. Stop the offending drug and give supportive care in both. A patient with a plan to die, recent self-harm or firearm access needs continuous observation.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "First medical check",
+      "Vitals, glucose and drug exposure"
+     ],
+     [
+      "NMS timing",
+      "Days after an antipsychotic rise"
+     ],
+     [
+      "NMS picture",
+      "Fever, rigidity, raised creatine kinase"
+     ],
+     [
+      "Serotonin toxicity",
+      "Clonus with brisk reflexes"
+     ],
+     [
+      "Acute dystonia",
+      "Benztropine for neck torsion"
+     ],
+     [
+      "Lithium toxicity",
+      "Stop lithium and give saline"
+     ],
+     [
+      "Prolonged QT",
+      "Check ECG, potassium, magnesium"
+     ],
+     [
+      "High suicide risk",
+      "Continuous observation now"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [],

@@ -1,6 +1,7 @@
 {
   "id": "sialolithiasis",
   "name": "Sialolithiasis",
+  "hyTerms": ["calcium phosphate","organic nidus","submandibular gland","Wharton duct","mealtime-related painful swelling","floor of mouth","bimanual examination","purulent ductal discharge","secondary bacterial sialadenitis","Ultrasound","Non-contrast CT","Sialography","MR sialography","sialendoscopy","transoral stone retrieval","lithotripsy","Sialadenectomy","sialogogues","gland massage","warm compresses","Ductal stricture","Sialadenosis","Facial nerve weakness"],
   "aliases": [
     "salivary gland stones",
     "salivary calculi",
@@ -106,6 +107,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of sialolithiasis."
+    },
+    {
+      "id": "sialolithiasis-sialolithiasis-salivary-gland-calculi-total-management-aao-hns-european-salivary-gland-society",
+      "title": "Sialolithiasis (Salivary Gland Calculi) Total Management (AAO-HNS / European Salivary Gland Society)",
+      "page": "/kb/pathways/sialolithiasis-salivary-gland-calculi-total-management-aao-hns-european-salivary-gland-society.html"
     }
   ],
   "tables": [
@@ -446,6 +452,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "sialolithiasis-fig1",
+      "type": "image",
+      "title": "Submandibular Sialolith Film",
+      "src": "v1/kb/media/sialolithiasis-fig1.webp",
+      "alt": "Occlusal radiograph showing laminated sialolith in floor of mouth near duct",
+      "caption": "Occlusal film showing laminated Wharton duct sialolith. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

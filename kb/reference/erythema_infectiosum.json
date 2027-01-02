@@ -1,6 +1,7 @@
 {
   "id": "erythema_infectiosum",
   "name": "Erythema infectiosum",
+  "hyTerms": ["Parvovirus B19","P antigen (globoside)","erythroid progenitor cells","halting red cell production","immune-complex mediated","acute aplastic crisis","chronic anaemia","hydrops","school-aged children","community outbreaks","slapped-cheek appearance","lacy, reticular erythematous eruption","no longer infectious","viral shedding peaks","symmetrical polyarthropathy","hands, wrists, and knees","chronic haemolytic disorders","hydrops fetalis","low reticulocyte count","Parvovirus B19 IgM and IgG serology","B19 DNA PCR","Fetal ultrasound surveillance","Intravenous immunoglobulin","intrauterine transfusion","maternal-foetal medicine referral"],
   "aliases": [
     "fifth disease",
     "slapped cheek syndrome",
@@ -110,6 +111,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of erythema infectiosum."
+    },
+    {
+      "id": "erythema_infectiosum-parvovirus-b19-erythema-infectiosum-total-management-cdc-acog-smfm-ash",
+      "title": "Parvovirus B19 & Erythema Infectiosum Total Management (CDC / ACOG / SMFM / ASH)",
+      "page": "/kb/pathways/parvovirus-b19-erythema-infectiosum-total-management-cdc-acog-smfm-ash.html"
     }
   ],
   "tables": [
@@ -157,16 +163,6 @@
       "id": "c1",
       "label": "Harrison's Principles of Internal Medicine / WHO",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, DNA Viruses (p60)",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 184-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -383,7 +379,7 @@
           "cite": "c2"
         }
       ],
-      "footnote": "The source marks some viruses with superscript letters whose footnote text is not on the page."
+      "footnote": "The reference marks some viruses with superscript letters whose footnote text is not on the page."
     },
     {
       "id": "erythema_infectiosum-diagnostic-3",
@@ -636,6 +632,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "erythema-infectiosum-fig1",
+      "type": "image",
+      "title": "Erythema Infectiosum Rash",
+      "src": "v1/kb/media/erythema-infectiosum-fig1.webp",
+      "alt": "Child with bright red 'slapped-cheek' facial rash and a lacy, reticular erythematous eruption on the body, characteristic of Erythema infectiosum.",
+      "caption": "Typical 'slapped-cheek' and lacy rash of Erythema infectiosum. Illustration: StewardMD original.",
+      "ar": 1.8349
     }
   ]
 }

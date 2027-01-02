@@ -1,6 +1,7 @@
 {
   "id": "carpal_tunnel_syndrome",
   "name": "Carpal tunnel syndrome",
+  "hyTerms": ["median nerve","flexor retinaculum","segmental demyelination","axonal loss","thenar wasting","abductor pollicis brevis","Tinel's","Phalen's","Nerve conduction studies","nocturnal wrist splinting","carpal tunnel release","rheumatoid arthritis","hypothyroidism","pregnancy","diabetes","Cervical radiculopathy","pronator syndrome","Thoracic outlet syndrome","corticosteroid injection","electromyography","glucose/HbA1c","thyroid function","carpal bones","flexor tendons","radial half of the ring finger"],
   "aliases": [
     "median nerve compression at the wrist",
     "CTS",
@@ -54,13 +55,14 @@
       "Relying solely on provocative clinical tests, which can be falsely negative"
     ],
     "references": [
-      "Apley & Solomon's System of Orthopaedics and Fractures"
+      "Apley & Solomon's System of Orthopaedics and Fractures",
+      "Chesterton LS et al: The clinical and cost-effectiveness of corticosteroid injection versus night splints for carpal tunnel syndrome (INSTINCTS trial). Lancet 392:1423, 2018"
     ],
     "crossLinks": [],
     "management": [
       "Nocturnal neutral-position wrist splinting for mild to moderate symptoms",
       "Activity modification to reduce aggravating repetitive wrist movements",
-      "Local corticosteroid injection into the carpal tunnel for symptomatic relief",
+      "Local corticosteroid injection into the carpal tunnel for symptomatic relief; in mild to moderate disease a single injection gave faster relief than night splints at 6 weeks, though the difference had gone by 6 months (INSTINCTS trial)",
       "Identification and treatment of contributory conditions such as hypothyroidism, diabetes, rheumatoid arthritis and pregnancy-related fluid retention, which often resolves post partum",
       "Surgical decompression by flexor retinaculum release for severe, persistent or progressive disease, particularly with thenar wasting or axonal loss",
       "Nerve conduction studies to grade severity and guide the decision to operate",
@@ -105,6 +107,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of carpal tunnel syndrome."
+    },
+    {
+      "id": "carpal_tunnel_syndrome-carpal-tunnel-syndrome-cts-total-management-aaos-2024",
+      "title": "Carpal Tunnel Syndrome (CTS) Total Management (AAOS 2024)",
+      "page": "/kb/pathways/carpal-tunnel-syndrome-cts-total-management-aaos-2024.html"
     }
   ],
   "tables": [
@@ -252,7 +259,7 @@
               "text": "Local injection into the carpal tunnel"
             },
             {
-              "text": "Temporary relief"
+              "text": "Faster relief than night splints at 6 weeks in mild to moderate disease; effect fades by 6 months"
             }
           ],
           "cite": "c1"

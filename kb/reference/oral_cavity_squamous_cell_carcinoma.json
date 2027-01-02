@@ -1,6 +1,7 @@
 {
   "id": "oral_cavity_squamous_cell_carcinoma",
   "name": "Oral Cavity Squamous Cell Carcinoma, Premalignant Lesions, and Neck Dissection",
+  "hyTerms": ["field cancerization","TP53 inactivation","p16 loss","basement membrane","depth of invasion","occult cervical nodal metastasis","squamous cell carcinomas","lateral tongue and floor of mouth","Erythroplakia carries a 90% risk","severe dysplasia or invasive carcinoma","AJCC 8th edition","DOI","5 mm increment upstages","microscopic surgical margins","at least 5 mm","supraomohyoid neck dissection","levels I-III","clinically N0 necks","DOI > 3 to 4 mm","Contrast-enhanced CT or MRI","cortical bone invasion","panendoscopy","second primaries","Orthopantomogram (OPG)","Traumatic ulcerative granuloma with stromal eosinophilia","Aphthous stomatitis"],
   "aliases": [
     "Oral cancer",
     "Leukoplakia",
@@ -38,5 +39,28 @@
       "Complete panendoscopy (pharyngoscopy, laryngoscopy, esophagoscopy) to rule out second primaries",
       "Orthopantomogram (OPG) or dental CT for mandibular cortical involvement"
     ]
-  }
+  },
+  "figures": [
+    {
+      "id": "oral-cavity-squamous-cell-carcinoma-fig1",
+      "type": "image",
+      "title": "Oral Tongue Carcinoma and Neck",
+      "src": "v1/kb/media/oral-cavity-squamous-cell-carcinoma-fig1.webp",
+      "alt": "Ulcerated tongue mass with rolled margins and leukoplakia plus neck diagram showing nodal levels one to four.",
+      "caption": "Ulcerated tongue carcinoma with leukoplakia and neck dissection diagram. Illustration: StewardMD original.",
+      "ar": 1.3405
+    }
+  ],
+  "algorithms": [
+    {
+      "id": "oral_cavity_squamous_cell_carcinoma-head-neck-cancer-hnscc-total-management-decision-tree",
+      "title": "Head & Neck Cancer (HNSCC) Total Management Decision Tree",
+      "page": "/kb/pathways/head-neck-cancer-hnscc-total-management-decision-tree.html"
+    },
+    {
+      "id": "oral_cavity_squamous_cell_carcinoma-head-neck-cancer-hnscc-surgical-timing-decision-tree",
+      "title": "Head & Neck Cancer (HNSCC) Surgical Timing Decision Tree",
+      "page": "/kb/pathways/head-neck-cancer-hnscc-surgical-timing-decision-tree.html"
+    }
+  ]
 }

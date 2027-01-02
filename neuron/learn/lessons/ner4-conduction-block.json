@@ -1,0 +1,173 @@
+{
+ "id": "ner4-conduction-block",
+ "unit": "ner4",
+ "level": "resident",
+ "minutes": 6,
+ "review": {
+  "status": "ai_drafted",
+  "verify": [
+   "Conduction block drops proximal amplitude and area with little duration spread; dispersion widens duration."
+  ]
+ },
+ "competencies": [],
+ "title": {
+  "en": "Conduction block or dispersion",
+  "hi": "Conduction block या dispersion"
+ },
+ "idea": {
+  "en": "A sharp proximal drop with a narrow wave is conduction block. A fall with a stretched, wide wave is temporal dispersion.",
+  "hi": "संकरी wave के साथ तेज़ proximal गिरावट conduction block है। चौड़ी फैली हुई wave के साथ गिरावट temporal dispersion है।"
+ },
+ "see": {
+  "diagram": "diagrams/ner4-conduction-block.svg",
+  "w": 320,
+  "h": 300,
+  "alt": {
+   "en": "Comparison of distal CMAP with proximal conduction block and proximal temporal dispersion.",
+   "hi": "Distal CMAP की तुलना proximal conduction block और proximal temporal dispersion से करती आकृति।"
+  },
+  "caption": {
+   "en": "Measure amplitude, area and duration together before calling a proximal drop conduction block.",
+   "hi": "Conduction block कहने से पहले amplitude, area और duration तीनों एक साथ देखें।"
+  },
+  "credit": "Original drawing, Neûron (MAIKNOWLEDGE LLP)",
+  "hotspots": [
+   {
+    "x": 0.403,
+    "y": 0.21,
+    "label": {
+     "en": "Distal CMAP",
+     "hi": "Distal CMAP"
+    },
+    "note": {
+     "en": "Healthy reference wave recorded below the lesion.",
+     "hi": "लीज़न के नीचे रिकॉर्ड की गई सामान्य wave।"
+    }
+   },
+   {
+    "x": 0.515,
+    "y": 0.45,
+    "label": {
+     "en": "Conduction block",
+     "hi": "Conduction block"
+    },
+    "note": {
+     "en": "Big drop in height and area, minimal widening of duration.",
+     "hi": "ऊँचाई और area में बड़ी गिरावट, पर चौड़ाई लगभग वैसी ही।"
+    }
+   },
+   {
+    "x": 0.6,
+    "y": 0.75,
+    "label": {
+     "en": "Temporal dispersion",
+     "hi": "Temporal dispersion"
+    },
+    "note": {
+     "en": "Lower peak because fibres arrive out of step; duration spreads wide.",
+     "hi": "Fibres आगे-पीछे पहुँचने से ऊँचाई कम और अवधि बहुत चौड़ी हो जाती है।"
+    }
+   }
+  ]
+ },
+ "why": {
+  "steps": [
+   {
+    "en": "In true conduction block, demyelinated segments stop impulses outright. Both CMAP amplitude and area drop sharply while wave duration changes little.",
+    "hi": "असली conduction block में demyelinated हिस्से संकेत को रोक देते हैं। CMAP की ऊँचाई और area दोनों तेज़ी से गिरते हैं, पर चौड़ाई कम बदलती है।"
+   },
+   {
+    "en": "In temporal dispersion, axons conduct at mismatched speeds. Positive and negative phases cancel each other out, lowering peak height while stretching duration by more than 30%.",
+    "hi": "Temporal dispersion में axons अलग-अलग speed से संकेत लाते हैं। Positive और negative हिस्से आपस में कटने से ऊँचाई घटती है और चौड़ाई 30% से ज़्यादा बढ़ जाती है।"
+   },
+   {
+    "en": "Both mark acquired demyelination, and finding block outside entrapment sites (as in MMN) separates a treatable neuropathy from ALS.",
+    "hi": "दोनों acquired demyelination के संकेत हैं। सामान्य दबाव स्थलों से बाहर block (जैसे MMN) इलाज योग्य बीमारी को ALS से अलग करता है।"
+   }
+  ],
+  "analogy": {
+   "en": "Block is half the choir staying home. Dispersion is everyone singing, just out of beat.",
+   "hi": "Block यानी आधे गायक घर रुक जाएँ। Dispersion यानी सब गाएँ, पर अलग-अलग ताल में।"
+  }
+ },
+ "spot": [
+  {
+   "en": "Check area drop and duration spread alongside amplitude drop. A 50% height fall with 65% widening is dispersion, not pure block.",
+   "hi": "ऊँचाई की गिरावट के साथ area और चौड़ाई भी देखें। 65% चौड़ा होने के साथ 50% ऊँचाई गिरना dispersion है।"
+  },
+  {
+   "en": "Never forget pseudo-block: a submaximal proximal shock or Martin-Gruber anastomosis can mimic conduction block. A cold limb can hide a real one.",
+   "hi": "नक़ली block न भूलें: अधूरा proximal झटका या Martin-Gruber anastomosis block जैसा दिख सकता है। ठंडा अंग असली block को छिपा सकता है।"
+  }
+ ],
+ "todo": [
+  {
+   "en": "Compare patient n-12 (MMN block) with patient n-11 (CIDP dispersion) and patient n-13 (ALS) in Nerve Lab.",
+   "hi": "Nerve Lab में मरीज़ n-12 (MMN block), n-11 (CIDP dispersion) और n-13 (ALS) की तुलना करें।"
+  }
+ ],
+ "remember": {
+  "en": "Narrow wave, big drop: block. Wide wave, lower peak: dispersion. Always hunt for block before calling ALS.",
+  "hi": "संकरी wave, बड़ी गिरावट: block। चौड़ी wave, कम ऊँचाई: dispersion। ALS कहने से पहले block खोजें।"
+ },
+ "check": [
+  {
+   "q": {
+    "en": "A median forearm study drops from 5.4 mV to 2.8 mV while duration widens from 6.2 ms to 10.4 ms (+68%). What is this?",
+    "hi": "Median अग्रबाहु जाँच में ऊँचाई 5.4 mV से 2.8 mV हो जाती है और चौड़ाई 6.2 ms से 10.4 ms (+68%) बढ़ जाती है। यह क्या है?"
+   },
+   "o": [
+    {
+     "en": "Abnormal temporal dispersion",
+     "hi": "Abnormal temporal dispersion"
+    },
+    {
+     "en": "Pure axonal loss",
+     "hi": "केवल axonal loss"
+    },
+    {
+     "en": "Normal physiological decay",
+     "hi": "सामान्य गिरावट"
+    }
+   ],
+   "a": 0,
+   "why": {
+    "en": "A duration spread of 68% points to uneven conduction velocity across axons causing phase cancellation.",
+    "hi": "चौड़ाई 68% बढ़ना axons की असमान speed और phase cancellation दिखाता है।"
+   }
+  },
+  {
+   "q": {
+    "en": "Why check for motor conduction block outside entrapment sites in a pure motor asymmetric hand weakness?",
+    "hi": "केवल motor असममित हाथ की कमज़ोरी में दबाव स्थलों से बाहर conduction block क्यों खोजते हैं?"
+   },
+   "o": [
+    {
+     "en": "To confirm carpal tunnel syndrome",
+     "hi": "Carpal tunnel की पुष्टि के लिए"
+    },
+    {
+     "en": "To spot Lambert-Eaton syndrome",
+     "hi": "Lambert-Eaton खोजने के लिए"
+    },
+    {
+     "en": "To catch treatable multifocal motor neuropathy instead of labelling ALS",
+     "hi": "ALS मानने से पहले इलाज योग्य multifocal motor neuropathy पकड़ने के लिए"
+    }
+   ],
+   "a": 2,
+   "why": {
+    "en": "ALS has no conduction block. MMN does, and MMN responds to immune treatment.",
+    "hi": "ALS में conduction block नहीं होता। MMN में होता है और वह इलाज से सुधरता है।"
+   }
+  }
+ ],
+ "test": {
+  "clinic": "nerve"
+ },
+ "glossary": [],
+ "sources": [
+  "EAN/PNS Guideline on diagnosis and treatment of CIDP (2nd revision). J Peripher Nerv Syst 2021, https://pubmed.ncbi.nlm.nih.gov/34085743/",
+  "Multifocal Motor Neuropathy. StatPearls, NCBI Bookshelf, https://www.ncbi.nlm.nih.gov/books/NBK554524/"
+ ]
+}

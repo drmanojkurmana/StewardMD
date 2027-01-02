@@ -1,6 +1,7 @@
 {
   "id": "anemia_sympt",
   "name": "Symptomatic anaemia",
+  "hyTerms": ["erythropoietin","hepcidin","2,3-DPG","absolute reticulocyte count","ferritin <30 ug/L","RDW","anisocytosis","pica","neuropathy of B12 deficiency","pancytopenia","Myelophthisic blood film","Grey Turner sign","Cullen sign","acute posthemorrhagic anemia","hypersegmentation","macro-ovalocytes","myelodysplasia","TIBC","transferrin saturation","haptoglobin","direct antiglobulin","schistocytes","spherocytes","target cells","teardrop cells","Howell-Jolly bodies","basophilic stippling","Serum protein electrophoresis","Sideroblastic anemia","Aplastic anemia","Pure red cell aplasia","parvovirus B19"],
   "class": "non_infective",
   "system": "Hematology",
   "coding": {
@@ -198,6 +199,11 @@
         }
       ],
       "caption": "Clinical decision and evaluation pathway for symptomatic anaemia."
+    },
+    {
+      "id": "anemia_sympt-anaemia-iron-b12-symptomatic-total-management-bsg-ash-aabb",
+      "title": "Anaemia (Iron, B12, Symptomatic) Total Management (BSG / ASH / AABB)",
+      "page": "/kb/pathways/anaemia-iron-b12-symptomatic-total-management-bsg-ash-aabb.html"
     }
   ],
   "tables": [
@@ -247,30 +253,10 @@
       "kind": "entry"
     },
     {
-      "id": "c2",
-      "label": "Tables PDF, Table 103-4 and Table 103-6",
-      "kind": "user-supplied"
-    },
-    {
       "id": "c3",
       "label": "Sharma et al, Transfusion of Blood and Blood Products, Am Fam Physician 2011",
       "url": "https://www.aafp.org/pubs/afp/issues/2011/0315/p719.html",
       "kind": "web"
-    },
-    {
-      "id": "c4",
-      "label": "Tables PDF, Table 113-2",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c5",
-      "label": "Tables PDF, Table 108-5",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c6",
-      "label": "Tables PDF, Table 105-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -456,7 +442,7 @@
           "cite": "c1"
         }
       ],
-      "footnote": "Iron study values from the Tables PDF. Thalassaemia: iron normal to high, saturation 30% to 80%, ferritin 50 to 300 ug/L, abnormal electrophoresis in beta-thalassaemia. Renal anaemia: MCV about 90, ferritin 115 to 150."
+      "footnote": "Iron study values from the Harrison tables. Thalassaemia: iron normal to high, saturation 30% to 80%, ferritin 50 to 300 ug/L, abnormal electrophoresis in beta-thalassaemia. Renal anaemia: MCV about 90, ferritin 115 to 150."
     },
     {
       "id": "anemia_sympt-ddx",
@@ -637,7 +623,7 @@
           "cite": "c3"
         },
         {
-          "parameter": "Packed red cell unit (Tables PDF)",
+          "parameter": "Packed red cell unit",
           "unit": "mL",
           "cells": [
             {
@@ -1028,6 +1014,17 @@
           "label": "High"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "anemia-sympt-fig1",
+      "type": "image",
+      "title": "Symptomatic Anaemia Pathophysiology",
+      "src": "v1/kb/media/anemia-sympt-fig1.webp",
+      "alt": "Medical illustration comparing normal and reduced erythrocyte counts, demonstrating impaired tissue oxygen delivery, compensatory tachycardia, exertional dyspnoea, and conjunctival mucosal pallor.",
+      "caption": "Illustration comparing normal and anaemic vessels causing tissue hypoxia, pallor, and tachycardia. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

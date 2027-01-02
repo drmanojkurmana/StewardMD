@@ -1,6 +1,7 @@
 {
   "id": "seizures_epilepsy_status_children_long_case",
   "name": "Seizures Epilepsy Status Children Long Case",
+  "hyTerms": ["simple febrile","Status lorazepam-levetiracetam","Febrile simple-complex criteria","Epilepsy EEG MRI classification","Rescue SUDEP safety-netting","Fever cause with LP selects","Sleep EEG with MRI lesions","Glucose monitors with rescue plans","Febrile versus epilepsy versus syncope","Simple versus complex by focal prolonged","Status versus clusters by minutes","lorazepam","levetiracetam","SUDEP"],
   "aliases": [
     "Febrile simple complex criteria",
     "Epilepsy EEG classification triggers",
@@ -34,6 +35,19 @@
       "Fever cause with LP selects",
       "Sleep EEG with MRI lesions",
       "Glucose monitors with rescue plans"
+    ],
+    "management": [
+      "Simple febrile seizure: reassure, treat fever for comfort, no EEG or routine drugs",
+      "Convulsive status: buccal or intranasal midazolam or IV lorazepam at 5 minutes, repeat once, then levetiracetam, phenytoin or valproate",
+      "Refractory status: intubation and anaesthetic infusion with EEG",
+      "Epilepsy: choose drug by syndrome; avoid sodium-channel blockers in Dravet syndrome; fenfluramine, cannabidiol or stiripentol for Dravet and Lennox-Gastaut",
+      "Ketogenic diet and epilepsy surgery for drug-resistant cases",
+      "Give a written rescue plan and SUDEP and water safety advice"
+    ],
+    "references": [
+      "NICE NG217 epilepsies guideline",
+      "ConSEPT and EcLiPSE trials (Lancet 2019)",
+      "APLS status epilepticus algorithm"
     ]
   }
 }

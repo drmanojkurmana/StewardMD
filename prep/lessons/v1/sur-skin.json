@@ -48,7 +48,7 @@
    }
   },
   {
-   "tx": "Cutaneous melanoma histology showing Breslow thickness from granular layer. Cutaneous melanoma prognosis is dictated primarily by histological tumor thickness measured in millimeters from the granular layer to the deepest tumor cell, termed Breslow thickness. Ulceration and mitotic rate serve as critical secondary microscopic variables.",
+   "tx": "**Cutaneous** melanoma histology showing Breslow thickness from granular layer. Cutaneous melanoma prognosis is dictated primarily by histological tumor thickness measured in millimeters from the granular layer to the deepest tumor cell, termed Breslow thickness. Ulceration and mitotic rate serve as critical secondary microscopic variables.",
    "say": "Cutaneous melanoma histology showing Breslow thickness from granular layer. Cutaneous melanoma prognosis is dictated primarily by histological tumor thickness measured in millimeters from the granular layer to the deepest tumor cell, termed Breslow thickness. Ulceration and mitotic rate serve as critical secondary microscopic variables.",
    "vis": {
     "kind": "image",
@@ -145,6 +145,17 @@
    }
   },
   {
+   "tx": "Nodular **basal cell carcinoma** is the commonest human malignancy and announces itself exactly as shown here. Look for the **pearly translucent papule** crossed by fine surface vessels called **telangiectasia**. It favours sun exposed skin and arises from hair follicle basal cells, so the face is typical. Unlike squamous cancer it almost never spreads distantly, but it still needs complete excision.",
+   "say": "Nodular basal cell carcinoma is the commonest human malignancy and announces itself exactly as shown here. Look for the pearly translucent papule crossed by fine surface vessels called telangiectasia. It favours sun exposed skin and arises from hair follicle basal cells, so the face is typical. Unlike squamous cancer it almost never spreads distantly, but it still needs complete excision with clear margins.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/sur-skin-gen1.webp",
+    "alt": "Close view shows a pearly translucent facial papule crossed by fine telangiectasia vessels on sun exposed skin.",
+    "caption": "Nodular basal cell carcinoma with pearly papule and vessels, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Mohs **micrographic** surgery provides the highest cure rate for non-melanoma skin cancers in high-risk anatomical locations, including the central face, eyelids, nose, ears, and perioral region. The technique involves horizontal frozen-section analysis of 100 percent of the surgical peripheral and deep margins while sparing maximum normal tissue. Conventional surgical excision of low-risk BCC requires 4 mm clear margins, whereas low-risk SCC mandates 4 to 6 mm margins.",
    "say": "Mohs micrographic surgery provides tissue sparing and exhaustive frozen margin evaluation for high-risk facial skin cancers. Low-risk basal cell carcinomas require four millimeter margins, while squamous cell carcinomas need four to six millimeter clear margins.",
    "vis": {
@@ -190,7 +201,48 @@
      ]
     ]
    }
-  }
+  },
+    {
+      "tx": "**High-yield for the exam**: Melanoma prognosis rests on Breslow thickness from the granular layer, with ulceration and mitotic rate as secondary clues. Offer sentinel node biopsy for thickness above 1.0 mm, or 0.8 to 1.0 mm when ulcerated, and test a positive node for BRAF V600. Basal cell carcinoma is a pearly papule that rarely metastasises, squamous carcinoma can, especially in burn scars, and Mohs suits high-risk facial sites.",
+      "say": "Melanoma prognosis rests on Breslow thickness from the granular layer, with ulceration and mitotic rate as secondary clues. Offer sentinel node biopsy for thickness above 1.0 mm, or 0.8 to 1.0 mm when ulcerated, and test a positive node for BRAF V600. Basal cell carcinoma is a pearly papule that rarely metastasises, squamous carcinoma can, especially in burn scars, and Mohs suits high-risk facial sites.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Point",
+          "What the exam asks"
+        ],
+        "rows": [
+          [
+            "Prognostic thickness",
+            "Breslow depth from granular layer"
+          ],
+          [
+            "Added melanoma clues",
+            "Ulceration and mitotic rate"
+          ],
+          [
+            "Clinical diameter flag",
+            "Exceeding 6 mm and evolving"
+          ],
+          [
+            "Sentinel node trigger",
+            "Above 1.0 mm or ulcerated 0.8"
+          ],
+          [
+            "Mutation if node positive",
+            "BRAF V600 testing"
+          ],
+          [
+            "Basal cell appearance",
+            "Pearly papule with telangiectasia"
+          ],
+          [
+            "Low risk excision",
+            "BCC 4 mm, SCC 4 to 6"
+          ]
+        ]
+      }
+    }
  ],
  "v": 1,
  "gen": "AI",

@@ -1,0 +1,134 @@
+{
+ "id": "ps2-movement",
+ "unit": "ps2",
+ "level": "resident",
+ "minutes": 5,
+ "review": { "status": "reviewed", "reviewer": "Dr Manoj Kumar Kurmana, MD Internal Medicine, 2026-12-26" },
+ "title": {
+  "en": "Movement effects by the clock",
+  "hi": "घड़ी से movement effects"
+ },
+ "idea": {
+  "en": "When it started tells you which one it is.",
+  "hi": "कब शुरू हुआ, इसी से पता चलता है कि कौन सा है।"
+ },
+ "see": {
+  "diagram": "diagrams/ps2-movement.svg",
+  "w": 340,
+  "h": 250,
+  "alt": {
+   "en": "Timeline showing dystonia and akathisia in hours to days, parkinsonism in days to weeks, tardive dyskinesia in months",
+   "hi": "समयरेखा: dystonia और akathisia घंटों से दिनों में, parkinsonism दिनों से हफ़्तों में, tardive dyskinesia महीनों में"
+  },
+  "caption": {
+   "en": "Usual time from starting or raising an antipsychotic",
+   "hi": "Antipsychotic शुरू करने या बढ़ाने के बाद आम समय"
+  },
+  "credit": "Original, MAIKNOWLEDGE LLP",
+  "hotspots": [
+   {
+    "x": 0.221,
+    "y": 0.344,
+    "label": {
+     "en": "Akathisia",
+     "hi": "Akathisia"
+    },
+    "note": {
+     "en": "It looks like agitation. Another dose makes it worse.",
+     "hi": "यह agitation जैसा दिखता है। और दवा से बिगड़ता है।"
+    }
+   },
+   {
+    "x": 0.853,
+    "y": 0.688,
+    "label": {
+     "en": "Tardive",
+     "hi": "Tardive"
+    },
+    "note": {
+     "en": "Look at the tongue and face at every visit.",
+     "hi": "हर बार जीभ और चेहरा देखें।"
+    }
+   }
+  ]
+ },
+ "why": {
+  "steps": [
+   {
+    "en": "Acute dystonia is painful and can close the throat. An anticholinergic injection reverses it.",
+    "hi": "Acute dystonia में दर्द होता है और गला बंद हो सकता है। Anticholinergic इंजेक्शन इसे ठीक करता है।"
+   },
+   {
+    "en": "For akathisia, lower the dose or change the drug first. Propranolol can help.",
+    "hi": "Akathisia में पहले खुराक घटाएँ या दवा बदलें। Propranolol मदद कर सकती है।"
+   },
+   {
+    "en": "For parkinsonism, lower or switch before adding a second drug.",
+    "hi": "Parkinsonism में दूसरी दवा जोड़ने से पहले घटाएँ या बदलें।"
+   },
+   {
+    "en": "Anticholinergics do not help tardive dyskinesia and can worsen it.",
+    "hi": "Anticholinergic tardive dyskinesia में मदद नहीं करती और बिगाड़ सकती है।"
+   }
+  ],
+  "analogy": {
+   "en": "The same storm, seen in the first hour, the first week and the next season.",
+   "hi": "वही तूफ़ान: पहले घंटे में, पहले हफ़्ते में और अगले मौसम में।"
+  }
+ },
+ "spot": [
+  {
+   "en": "Young men on a strong D2 blocker get dystonia most.",
+   "hi": "तेज़ D2 blocker पर युवा पुरुषों में dystonia सबसे ज़्यादा।"
+  },
+  {
+   "en": "Ask about restlessness by name. Many patients call it anxiety.",
+   "hi": "बेचैनी का नाम लेकर पूछें। कई मरीज़ इसे घबराहट कहते हैं।"
+  }
+ ],
+ "todo": [
+  {
+   "en": "Do an AIMS on one patient who has been on an antipsychotic for over a year.",
+   "hi": "एक साल से ज़्यादा antipsychotic पर रहे मरीज़ पर AIMS करें।"
+  }
+ ],
+ "remember": {
+  "en": "Hours: dystonia. Restless: akathisia. Weeks: stiff. Months: tardive.",
+  "hi": "घंटे: dystonia। बेचैनी: akathisia। हफ़्ते: अकड़न। महीने: tardive।"
+ },
+ "check": [
+  {
+   "q": {
+    "en": "Two days after haloperidol he cannot sit and paces all night. What next?",
+    "hi": "Haloperidol के दो दिन बाद वह बैठ नहीं पाता और रात भर टहलता है। आगे क्या?"
+   },
+   "o": [
+    {
+     "en": "More haloperidol",
+     "hi": "और haloperidol"
+    },
+    {
+     "en": "Think akathisia and cut the drug back",
+     "hi": "Akathisia सोचें और दवा घटाएँ"
+    },
+    {
+     "en": "Lock the ward",
+     "hi": "वार्ड बंद करें"
+    }
+   ],
+   "a": 1,
+   "why": {
+    "en": "New pacing after an antipsychotic is akathisia until shown otherwise.",
+    "hi": "Antipsychotic के बाद नई चहलक़दमी को पहले akathisia मानें।"
+   }
+  }
+ ],
+ "test": {
+  "mcqTopic": "psy-antipsychotics"
+ },
+ "glossary": [],
+ "sources": [
+  "Extrapyramidal symptoms associated with antipsychotics. McMaster Textbook of Internal Medicine, https://empendium.com/mcmtextbook/table/031_6961",
+  "Indian Psychiatric Society: clinical practice guidelines for schizophrenia, 2025 update (Indian J Psychiatry 2026), https://doi.org/10.4103/indianjpsychiatry_1341_25"
+ ]
+}

@@ -1,6 +1,7 @@
 {
   "id": "ectropion",
   "name": "Ectropion",
+  "hyTerms": ["outward rotation of the eyelid margin","horizontal lid laxity","canthal tendons","orbicularis oculi","facial nerve palsy","anterior lamella","lower lid","epiphora","exposure keratopathy","conjunctival keratinisation","punctal eversion","lagophthalmos","lateral tarsal strip","skin grafting","Fluorescein staining","Slit-lamp examination","lubricating drops and ointment","moisture chambers","lid taping","thyroid eye disease","Floppy eyelid syndrome","Punctal stenosis","eyelid tumour","corneal exposure"],
   "aliases": [
     "outturned eyelid",
     "everted eyelid"
@@ -102,6 +103,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of ectropion."
+    },
+    {
+      "id": "ectropion-ectropion-entropion-total-management-aao-oculoplastics-ppp-rcophth",
+      "title": "Ectropion & Entropion Total Management (AAO Oculoplastics PPP / RCOphth)",
+      "page": "/kb/pathways/ectropion-entropion-total-management-aao-oculoplastics-ppp-rcophth.html"
     }
   ],
   "tables": [
@@ -462,6 +468,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "ectropion-fig1",
+      "type": "image",
+      "title": "Lower Lid Ectropion",
+      "src": "v1/kb/media/ectropion-fig1.webp",
+      "alt": "Close-up of outwardly turned lower lid with exposed conjunctiva plus fluorescein staining inset.",
+      "caption": "Clinical photo of lower lid ectropion with fluorescein inset. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

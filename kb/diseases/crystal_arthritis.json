@@ -1,6 +1,7 @@
 {
   "id": "crystal_arthritis",
   "name": "Crystal arthritis (gout / pseudogout)",
+  "hyTerms": ["monosodium urate","MSU","PRPP synthetase superactivity","HPRT deficiency","urate-lowering therapy","NLRP3 inflammasome","IL-1beta","tophi","CPPD","inorganic pyrophosphate","ANKH transporter","CPP crystals","Apatite","calcium oxalate","podagra","pseudocellulitis","intercritical gout","parathyroidectomy","Lesch-Nyhan spectrum","Milwaukee shoulder","insulin-resistance syndrome","septic arthritis","pseudo-osteoarthritis","chondrocalcinosis","Polarized light microscopy","negatively birefringent","positively or non-birefringent","alizarin red S","overhanging margins","double-contour sign","Dual-energy CT","HLA-B*5801"],
   "class": "non_infective",
   "system": "Rheumatology",
   "coding": {
@@ -24,7 +25,7 @@
       "jointSwelling",
       "polyarthralgia"
     ],
-    "reasoningTemplate": "Acute mono/oligoarticular hot joint may be crystal-induced — but exclude septic arthritis by aspiration."
+    "reasoningTemplate": "Acute mono/oligoarticular hot joint may be crystal-induced, but exclude septic arthritis by aspiration."
   },
   "redFlags": [
     "Septic arthritis must be excluded by aspiration"
@@ -173,6 +174,11 @@
         }
       ],
       "caption": "Clinical decision and evaluation pathway for crystal arthritis (gout / pseudogout)."
+    },
+    {
+      "id": "crystal_arthritis-gout-crystal-arthritis-total-management-acr-eular",
+      "title": "Gout & Crystal Arthritis Total Management (ACR / EULAR)",
+      "page": "/kb/pathways/gout-crystal-arthritis-total-management-acr-eular.html"
     }
   ],
   "tables": [
@@ -226,21 +232,6 @@
       "label": "Merck Manual Professional, Gout",
       "url": "https://www.merckmanuals.com/professional/musculoskeletal-and-connective-tissue-disorders/crystal-induced-arthritides/gout",
       "kind": "web"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 331-2",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c4",
-      "label": "Tables PDF, Table 333-2",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c5",
-      "label": "Tables PDF, Table 359-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -791,6 +782,35 @@
           "label": "No"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "crystal-arthritis-fig1",
+      "type": "image",
+      "title": "Crystal Arthropathy Mechanisms",
+      "src": "v1/kb/media/crystal-arthritis-fig1.webp",
+      "alt": "Medical illustration comparing gout podagra with needle-shaped, negatively birefringent monosodium urate crystals to pseudogout chondrocalcinosis with rhomboid, weakly positively birefringent calcium pyrophosphate dihydrate crystals.",
+      "caption": "Illustration comparing monosodium urate and calcium pyrophosphate crystals under polarised light microscopy. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "crystal-arthritis-fig2",
+      "type": "image",
+      "title": "Gout Crystals and Treatment",
+      "src": "v1/kb/media/crystal-arthritis-fig2.webp",
+      "alt": "Knee joint with MSU crystals, macrophage NLRP3 inflammasome cascade, podagra toe, tophi ear elbow tendon, drug boxes.",
+      "caption": "MSU crystal arthritis, podagra, tophi, polarized microscopy, drug targets. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "crystal-arthritis-fig3",
+      "type": "image",
+      "title": "Gout Erosions Crystals",
+      "src": "v1/kb/media/crystal-arthritis-fig3.webp",
+      "alt": "Foot radiograph showing punched out erosions and tophus plus birefringent needle crystals",
+      "caption": "Radiograph and microscopy showing gout erosions and urate crystals. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

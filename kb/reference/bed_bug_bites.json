@@ -1,0 +1,195 @@
+{
+  "id": "bed_bug_bites",
+  "name": "Bed bug bites",
+  "hyTerms": [
+    "Inspect mattress seams, bed frame and wall cracks",
+    "Pest control inspection",
+    "Blood count",
+    "Flea bites",
+    "Scabies",
+    "Body or pubic lice",
+    "Urticaria",
+    "Dermatitis herpetiformis",
+    "Cool compress and no scratching",
+    "Steroid cream",
+    "Oral antihistamine",
+    "Antibiotic",
+    "Clear the home"
+  ],
+  "aliases": [
+    "bed bugs",
+    "Cimex lectularius bites",
+    "cimicosis"
+  ],
+  "class": "infective",
+  "system": "Dermatology",
+  "specialty": "Dermatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "DermNet. Bed bugs, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Itchy red bumps, often in a line or group of three, on skin left uncovered at night",
+      "Up to 70 percent of people bitten have no reaction",
+      "Bites alone do not prove the diagnosis; find the insects or their dark spots on the mattress",
+      "Bed bugs are not known to spread disease",
+      "Treating the skin does not help unless the home is cleared"
+    ],
+    "pathophysiology": "Bed bugs hide in mattresses, furniture and cracks by day and feed on blood at night. The skin reacts to their saliva.",
+    "additionalDifferentials": [
+      "Flea bites",
+      "Scabies",
+      "Body or pubic lice",
+      "Urticaria",
+      "Dermatitis herpetiformis"
+    ],
+    "additionalInvestigations": [
+      "Inspect mattress seams, bed frame and wall cracks: Insects 5 to 15 mm long, and rust-coloured spots",
+      "Pest control inspection: If unsure",
+      "Blood count: Rarely needed; anaemia with very heavy infestation"
+    ],
+    "redFlags": [
+      "Breathing difficulty or facial swelling: anaphylaxis",
+      "Spreading redness, pus or fever"
+    ],
+    "prognosis": "Bites clear by themselves. They continue until the infestation is removed.",
+    "pitfalls": [
+      "Diagnosing from the bites alone",
+      "Stopping after one round of pest control, as some bed bugs resist insecticide"
+    ],
+    "management": [
+      "Cool compress and no scratching: Many bites need nothing more",
+      "Steroid cream: For itch",
+      "Oral antihistamine: For marked itch",
+      "Antibiotic: Only for secondary infection",
+      "Clear the home: Encase the mattress, vacuum, heat to 60 C or freeze, and use professional pest control"
+    ],
+    "references": [
+      "DermNet. Bed bugs, 2024. https://dermnetnz.org/topics/bed-bugs",
+      "CDC. Caring for patients with bed bug bites, 2026. https://www.cdc.gov/bed-bugs/hcp/clinical-care/index.html"
+    ],
+    "crossLinks": [
+      "papular_urticaria",
+      "scabies",
+      "urticaria_angioedema"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "DermNet. Bed bugs, 2024",
+      "kind": "web",
+      "url": "https://dermnetnz.org/topics/bed-bugs"
+    },
+    {
+      "id": "c2",
+      "label": "CDC. Caring for patients with bed bug bites, 2026",
+      "kind": "web",
+      "url": "https://www.cdc.gov/bed-bugs/hcp/clinical-care/index.html"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "bed_bug_bites-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Inspect mattress seams, bed frame and wall cracks",
+          "cells": [
+            {
+              "text": "Insects 5 to 15 mm long, and rust-coloured spots"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Pest control inspection",
+          "cells": [
+            {
+              "text": "If unsure"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood count",
+          "cells": [
+            {
+              "text": "Rarely needed; anaemia with very heavy infestation"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "bed_bug_bites-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Cool compress and no scratching",
+          "cells": [
+            {
+              "text": "Many bites need nothing more"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Steroid cream",
+          "cells": [
+            {
+              "text": "For itch"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Oral antihistamine",
+          "cells": [
+            {
+              "text": "For marked itch"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antibiotic",
+          "cells": [
+            {
+              "text": "Only for secondary infection"
+            }
+          ],
+          "cite": "c2"
+        },
+        {
+          "parameter": "Clear the home",
+          "cells": [
+            {
+              "text": "Encase the mattress, vacuum, heat to 60 C or freeze, and use professional pest control"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

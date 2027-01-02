@@ -3,8 +3,8 @@
  * Serves a small web UI at  https://stewardmd.in/pushnotification  so an admin can
  * compose + send a push broadcast (and run Lab Watch) without curl. It calls the
  * EXISTING endpoints — POST /api/push/send, GET /api/push/status, POST /api/watch/run —
- * which are gated by UPDATES_ADMIN_TOKEN. The admin pastes that token into the page; it
- * is kept ONLY in the browser (sessionStorage) and sent as the X-Admin-Token header.
+ * which are gated by UPDATES_ADMIN_TOKEN. The admin pastes that token into the page; it is kept ONLY in page memory (never sessionStorage — pentest H-2, 2026-12-21)
+ * and sent as the X-Admin-Token header.
  *
  * Security model: the ADMIN TOKEN is the real gate (nothing here embeds it). The path is
  * just obscurity. This Function only RENDERS the page — it never sees or checks the token,
@@ -77,15 +77,15 @@ const HTML = `<!doctype html>
   </div>
 
   <pre id="out" class="out" aria-live="polite"></pre>
-  <p class="foot">The token stays in this browser only (session storage) and is sent over HTTPS to stewardmd.in as the admin header. This page stores nothing and is not indexed.</p>
+  <p class="foot">The token stays in this page's memory only (never stored) and is sent over HTTPS to stewardmd.in as the admin header. This page stores nothing and is not indexed.</p>
 </main>
 <script>
 (function(){
   var $ = function(id){ return document.getElementById(id); };
   var K = "smd_push_console_token";
-  try { var s = sessionStorage.getItem(K); if (s) { $("tok").value = s; $("remember").checked = true; } } catch(e){}
+  try { sessionStorage.removeItem(K); } catch(e){} /* H-2: purge any legacy stored admin token */
   function out(o){ $("out").textContent = (typeof o === "string") ? o : JSON.stringify(o, null, 2); }
-  function tok(){ var t = $("tok").value.trim(); try { if ($("remember").checked && t) sessionStorage.setItem(K, t); else sessionStorage.removeItem(K); } catch(e){} return t; }
+  function tok(){ return $("tok").value.trim(); } /* H-2: memory only, never persisted */
   function busy(b){ ["send","status","watch"].forEach(function(id){ $(id).disabled = b; }); }
 
   $("status").addEventListener("click", function(){

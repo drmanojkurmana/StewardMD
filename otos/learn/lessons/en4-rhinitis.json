@@ -1,0 +1,260 @@
+{
+  "id": "en4-rhinitis",
+  "unit": "en4",
+  "level": "mbbs",
+  "minutes": 6,
+  "review": {
+    "status": "ai_drafted",
+    "verify": [
+      "ARIA classification cut-offs (<4 d/wk or <4 wk intermittent; >=4 d/wk and >=4 wk persistent)",
+      "Topical decongestant limit (3 to 5 days max) to prevent rhinitis medicamentosa",
+      "Adult intranasal steroid starting doses (fluticasone furoate 110 mcg/day, mometasone 200 mcg/day)"
+    ]
+  },
+  "competencies": ["EN4.24", "EN4.25"],
+  "title": {
+    "en": "Allergic and non-allergic rhinitis",
+    "hi": "एलर्जिक और नॉन-एलर्जिक राइनाइटिस"
+  },
+  "idea": {
+    "en": "Allergic rhinitis is IgE-mediated mast cell inflammation causing sneezing, clear watery discharge, itch and blockage. Daily intranasal corticosteroids outperform oral antihistamines for persistent nasal congestion.",
+    "hi": "एलर्जिक राइनाइटिस IgE से जुड़ी मास्ट सेल सूजन है जिसमें छींकें, पतला पानी जैसा स्राव, खुजली और बंद नाक होती है। लगातार बंद नाक में रोज़ाना इंट्रानेज़ल स्टेरॉयड खाने वाली एंटीहिस्टामाइन से बेहतर काम करते हैं।"
+  },
+  "see": {
+    "img": "learn/media/en4-rhinitis.webp",
+    "w": 960,
+    "h": 717,
+    "alt": {
+      "en": "Sagittal illustration of the nasal cavity showing inhaled pollen and pale swollen turbinates on the left, paired with a mucosal inset showing IgE-bound mast cell degranulation and eosinophil recruitment.",
+      "hi": "नाक गुहा का सैजिटल चित्र जिसमें बाईं ओर साँस से आते परागकण और फूले हुए हल्के टर्बिनेट हैं, और दाईं ओर बड़े गोले में IgE से जुड़े मास्ट सेल का टूटना और इओसिनोफ़िल का जमाव दिख रहा है।"
+    },
+    "caption": {
+      "en": "Inhaled allergens trigger IgE-coated mast cells to release histamine, followed by late-phase eosinophil inflammation.",
+      "hi": "साँस में आए एलर्जन IgE से ढकी मास्ट सेल्स से हिस्टामाइन छुड़वाते हैं, फिर बाद में इओसिनोफ़िल सूजन बढ़ती है।"
+    },
+    "credit": "StewardMD original",
+    "hotspots": [
+      {
+        "x": 0.17,
+        "y": 0.46,
+        "label": {
+          "en": "Inhaled allergen",
+          "hi": "साँस से आए एलर्जन"
+        },
+        "note": {
+          "en": "House dust mite, pollens, mould or animal dander sensitise nasal mucosa in atopic patients.",
+          "hi": "हाउस डस्ट माइट, पराग, फफूँद या पालतू जानवरों की रूसी संवेदनशील लोगों की नाक की झिल्ली को उत्तेजित करती है।"
+        }
+      },
+      {
+        "x": 0.34,
+        "y": 0.38,
+        "label": {
+          "en": "Swollen middle turbinate",
+          "hi": "सूजा मिडिल टर्बिनेट"
+        },
+        "note": {
+          "en": "Pale, boggy oedema narrows the nasal airway and can block sinus drainage.",
+          "hi": "हल्के रंग की फूली झिल्ली नाक का रास्ता संकरा करती है और साइनस निकासी रोक सकती है।"
+        }
+      },
+      {
+        "x": 0.33,
+        "y": 0.5,
+        "label": {
+          "en": "Swollen inferior turbinate",
+          "hi": "सूजा इंफीरियर टर्बिनेट"
+        },
+        "note": {
+          "en": "Classically pale and bluish bilaterally; contrast with bright red turbinates in acute infection.",
+          "hi": "दोनों ओर हल्का नीला-सफ़ेद दिखता है; एक्यूट संक्रमण में यह गहरे लाल होते हैं।"
+        }
+      },
+      {
+        "x": 0.65,
+        "y": 0.55,
+        "label": {
+          "en": "Mast cell degranulation",
+          "hi": "मास्ट सेल डिग्रैनुलेशन"
+        },
+        "note": {
+          "en": "Immediate release of histamine drives sneezing, itching and watery rhinorrhoea within minutes.",
+          "hi": "हिस्टामाइन तुरंत निकलकर मिनटों में छींक, खुजली और पानी जैसा स्राव पैदा करता है।"
+        }
+      },
+      {
+        "x": 0.82,
+        "y": 0.5,
+        "label": {
+          "en": "Eosinophil recruitment",
+          "hi": "इओसिनोफ़िल का जमाव"
+        },
+        "note": {
+          "en": "Late-phase eosinophils cause persistent congestion, which responds best to intranasal steroids.",
+          "hi": "देर की अवस्था में इओसिनोफ़िल लगातार बंद नाक करते हैं, जो इंट्रानेज़ल स्टेरॉयड से सबसे अच्छी ठीक होती है।"
+        }
+      }
+    ]
+  },
+  "why": {
+    "steps": [
+      {
+        "en": "Classify allergic rhinitis by ARIA duration and severity: intermittent (less than 4 days a week or under 4 weeks) versus persistent (4 days or more a week and 4 weeks or more), and mild versus moderate-to-severe.",
+        "hi": "ARIA के अनुसार एलर्जिक राइनाइटिस बाँटें: इंटरमिटेंट (हफ़्ते में 4 दिन से कम या 4 हफ़्ते से कम) बनाम परसिस्टेंट (4 दिन या ज़्यादा और 4 हफ़्ते या ज़्यादा), तथा हल्का बनाम मध्यम-गंभीर।"
+      },
+      {
+        "en": "Look for signs beyond the nose: allergic shiners under the eyes, Dennie-Morgan lower lid creases, the transverse nasal crease from upward rubbing and itchy watery eyes.",
+        "hi": "नाक के बाहर भी संकेत देखें: आँखों के नीचे काले घेरे (allergic shiners), डेनी-मॉर्गन सिलवटें, ऊपर रगड़ने से नाक पर आड़ी लकीर और खुजली वाली आँखें।"
+      },
+      {
+        "en": "Screen every patient for asthma (wheeze, night cough, tight chest). Upper and lower airways share the same allergic inflammation, and treating rhinitis helps asthma control.",
+        "hi": "हर मरीज़ में दमे (asthma) की जाँच करें (घरघराहट, रात की खाँसी, सीने में जकड़न)। ऊपरी और निचले वायुमार्ग की एलर्जिक सूजन एक ही होती है।"
+      },
+      {
+        "en": "Mild intermittent cases respond to a second-generation oral antihistamine (cetirizine 10 mg, fexofenadine 180 mg, bilastine 20 mg or levocetirizine 5 mg daily) or an intranasal antihistamine.",
+        "hi": "हल्के इंटरमिटेंट मामलों में दूसरी पीढ़ी की बिना नींद वाली एंटीहिस्टामाइन (cetirizine 10 mg, fexofenadine 180 mg, bilastine 20 mg या levocetirizine 5 mg रोज़ाना) या नेज़ल एंटीहिस्टामाइन काफ़ी होती है।"
+      },
+      {
+        "en": "Moderate-to-severe or persistent disease needs a daily intranasal corticosteroid (fluticasone furoate 110 micrograms/day or mometasone 200 micrograms/day), plus saline irrigation and trigger control. Peak effect takes 1 to 2 weeks.",
+        "hi": "मध्यम-गंभीर या लगातार रोग में रोज़ाना इंट्रानेज़ल स्टेरॉयड (fluticasone furoate 110 mcg/दिन या mometasone 200 mcg/दिन), सेलाइन धुलाई और एलर्जन बचाव दें। पूरा असर 1 से 2 हफ़्ते में आता है।"
+      },
+      {
+        "en": "Teach correct spray technique: lean forward slightly and aim the nozzle outward towards the ear on the same side, away from the septum, to stop nosebleeds and septal perforation.",
+        "hi": "सही स्प्रे तकनीक सिखाएँ: थोड़ा आगे झुकें और नोज़ल को सेप्टम से दूर, उसी तरफ़ के कान की दिशा में रखें ताकि नकसीर और सेप्टम छेद से बचाव हो।"
+      },
+      {
+        "en": "Distinguish vasomotor (non-allergic triggers like cold air or perfume), atrophic rhinitis (wide roomy nose, foul green crusts, anosmia) and rhinitis medicamentosa (rebound blockage after topical decongestants beyond 3 to 5 days).",
+        "hi": "वैसोमोटर राइनाइटिस (ठंडी हवा या खुशबू जैसे ट्रिगर), एट्रॉफ़िक राइनाइटिस (खुली नाक, बदबूदार हरी पपड़ी, गंध जाना) और राइनाइटिस मेडिकामेंटोसा (3 से 5 दिन से ज़्यादा डीकन्जेस्टेंट स्प्रे से उल्टी बंद नाक) को अलग पहचानें।"
+      }
+    ],
+    "analogy": {
+      "en": "An oral antihistamine mops up spilled water (histamine); an intranasal steroid turns off the leaking tap inside the lining.",
+      "hi": "खाने वाली एंटीहिस्टामाइन फ़र्श पर गिरा पानी पोंछती है; नेज़ल स्टेरॉयड झिल्ली के अंदर टपकता नल बंद करता है।"
+    }
+  },
+  "spot": [
+    {
+      "en": "Bilateral pale, boggy, bluish turbinates with clear watery secretions favour allergic rhinitis over infection.",
+      "hi": "दोनों तरफ़ हल्के नीले-सफ़ेद फूले टर्बिनेट और पतला पानी जैसा स्राव संक्रमण की बजाय एलर्जिक राइनाइटिस बताते हैं।"
+    },
+    {
+      "en": "Unilateral blockage, foul discharge or bleeding is never simple allergic rhinitis; look for foreign body, polyp or tumour.",
+      "hi": "सिर्फ़ एक तरफ़ बंद नाक, बदबूदार स्राव या खून साधारण एलर्जी नहीं है; फ़ॉरेन बॉडी, पॉलिप या ट्यूमर खोजें।"
+    },
+    {
+      "en": "Clear watery fluid dripping on leaning forward after head injury needs evaluation for CSF rhinorrhoea.",
+      "hi": "सिर की चोट के बाद आगे झुकने पर साफ़ पानी टपके तो CSF राइनोरिया की जाँच करें।"
+    }
+  ],
+  "todo": [
+    {
+      "en": "Practise demonstrating outward nasal spray direction to a patient using a closed sample bottle.",
+      "hi": "बंद सैंपल बोतल से मरीज़ को सेप्टम से दूर बाहर की ओर स्प्रे करने का तरीका सिखाने का अभ्यास करें।"
+    },
+    {
+      "en": "Ask the next five patients with rhinitis about wheeze, night cough and how many days they have used decongestant drops.",
+      "hi": "राइनाइटिस के अगले 5 मरीज़ों से घरघराहट, रात की खाँसी और डीकन्जेस्टेंट ड्रॉप कितने दिन से ले रहे हैं, यह ज़रूर पूछें।"
+    }
+  ],
+  "remember": {
+    "en": "Intranasal steroids are first-line for persistent allergic rhinitis, aimed away from the septum; stop topical decongestants after 3 to 5 days and always screen for asthma.",
+    "hi": "लगातार एलर्जिक राइनाइटिस में सेप्टम से दूर छिड़का जाने वाला नेज़ल स्टेरॉयड पहला इलाज है; डीकन्जेस्टेंट ड्रॉप 3 से 5 दिन में बंद करें और दमे की जाँच करें।"
+  },
+  "check": [
+    {
+      "q": {
+        "en": "What is the most effective first-line drug for persistent moderate-to-severe allergic rhinitis?",
+        "hi": "लगातार मध्यम से गंभीर एलर्जिक राइनाइटिस के लिए सबसे असरदार पहली दवा क्या है?"
+      },
+      "o": [
+        {
+          "en": "Oral first-gen antihistamine",
+          "hi": "पहली पीढ़ी की एंटीहिस्टामाइन"
+        },
+        {
+          "en": "Daily intranasal steroid spray",
+          "hi": "रोज़ाना नेज़ल स्टेरॉयड स्प्रे"
+        },
+        {
+          "en": "Oral montelukast alone daily",
+          "hi": "केवल रोज़ाना मोंटेलुकास्ट गोली"
+        },
+        {
+          "en": "Long-term oxymetazoline drops",
+          "hi": "लंबे समय तक ऑक्सीमेटाज़ोलिन"
+        }
+      ],
+      "a": 1,
+      "why": {
+        "en": "Daily intranasal corticosteroids best control congestion and late-phase inflammation. Montelukast is a common wrong pick, but guidelines reserve it mainly for coexisting asthma.",
+        "hi": "रोज़ाना नेज़ल स्टेरॉयड बंद नाक और देर की सूजन सबसे अच्छा रोकते हैं। मोंटेलुकास्ट सबसे करीबी ग़लत विकल्प है, जो मुख्य रूप से साथ में दमा होने पर रखा जाता है।"
+      }
+    },
+    {
+      "q": {
+        "en": "A patient uses xylometazoline drops for three weeks and now has worse blockage. What is the cause?",
+        "hi": "एक मरीज़ 3 हफ़्ते से ज़ाइलोमेटाज़ोलिन ड्रॉप डाल रहा है और अब नाक ज़्यादा बंद है। कारण क्या है?"
+      },
+      "o": [
+        {
+          "en": "Acute bacterial sinusitis",
+          "hi": "एक्यूट बैक्टीरियल साइनोसाइटिस"
+        },
+        {
+          "en": "Allergic fungal polyp growth",
+          "hi": "एलर्जिक फ़ंगल पॉलिप बनना"
+        },
+        {
+          "en": "Rhinitis medicamentosa rebound",
+          "hi": "राइनाइटिस मेडिकामेंटोसा रिबाउंड"
+        },
+        {
+          "en": "Atrophic rhinitis crusting",
+          "hi": "एट्रॉफ़िक राइनाइटिस की पपड़ी"
+        }
+      ],
+      "a": 2,
+      "why": {
+        "en": "Topical decongestants beyond 3 to 5 days trigger rebound vasodilation (rhinitis medicamentosa). Acute sinusitis is incorrect without purulent discharge or facial pain.",
+        "hi": "3 से 5 दिन से ज़्यादा डीकन्जेस्टेंट ड्रॉप लेने से रिबाउंड सूजन (rhinitis medicamentosa) होती है। मवाद या चेहरे के दर्द बिना एक्यूट साइनोसाइटिस सही नहीं है।"
+      }
+    },
+    {
+      "q": {
+        "en": "Where should the patient aim an intranasal steroid spray nozzle?",
+        "hi": "मरीज़ को नेज़ल स्टेरॉयड स्प्रे का नोज़ल किस दिशा में रखना चाहिए?"
+      },
+      "o": [
+        {
+          "en": "Straight onto the septum",
+          "hi": "सीधे नाक के सेप्टम की ओर"
+        },
+        {
+          "en": "Outward away from septum",
+          "hi": "सेप्टम से दूर बाहर की ओर"
+        },
+        {
+          "en": "High toward the nasal roof",
+          "hi": "ऊपर नाक की छत की ओर"
+        },
+        {
+          "en": "Flat along the nasal floor",
+          "hi": "नाक के फर्श के समानांतर"
+        }
+      ],
+      "a": 1,
+      "why": {
+        "en": "Aiming laterally towards the ipsilateral ear coats the turbinates and avoids septal epistaxis or perforation. Aiming onto the septum is the most common error causing bleeding.",
+        "hi": "उसी ओर के कान की तरफ़ बाहर छिड़कने से दवा टर्बिनेट पर लगती है और सेप्टम से नकसीर या छेद नहीं होता। सीधे सेप्टम पर स्प्रे करना खून बहने का आम कारण है।"
+      }
+    }
+  ],
+  "test": {
+    "mcqTopic": "nose-sinuses"
+  },
+  "glossary": [],
+  "sources": [
+    "StewardMD protocol kb/clinical-protocols/allergic-rhinitis.json (AAO-HNS Allergic Rhinitis 2015, https://doi.org/10.1177/0194599814561600).",
+    "ARIA guidelines and Dhingra PL, Dhingra S, 8th edition: Allergic, vasomotor and atrophic rhinitis."
+  ]
+}

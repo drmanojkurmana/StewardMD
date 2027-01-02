@@ -1,6 +1,7 @@
 {
   "id": "mitochondrial_disease",
   "name": "Mitochondrial disease",
+  "hyTerms": ["oxidative phosphorylation","electron transport chain","heteroplasmy","threshold effect","MELAS","stroke-like episodes","lactic acidosis","MERRF","myoclonic epilepsy with ragged-red fibres","Leigh syndrome","subacute necrotising encephalopathy","Kearns-Sayre","chronic progressive external ophthalmoplegia","Leber hereditary optic neuropathy","lactate-to-pyruvate ratio","Muscle biopsy","cytochrome-c-oxidase-deficient fibres","respiratory failure","brainstem dysfunction","Cardiac conduction block","status epilepticus","MR spectroscopy","lactate peak","symmetrical basal ganglia","COX-deficient fibres","respiratory chain enzyme assays","Pyruvate dehydrogenase deficiency","fatty acid oxidation defects","coenzyme Q10","riboflavin","sodium valproate","POLG disease","aminoglycosides","prolonged fasting","pacing therapy","L-arginine","intravenous dextrose","preimplantation genetic testing","mitochondrial donation"],
   "aliases": [
     "mitochondrial cytopathy",
     "mitochondrial encephalomyopathy",
@@ -156,11 +157,6 @@
       "id": "c1",
       "label": "Nelson Textbook of Pediatrics / Harrison's Principles of Internal Medicine",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 61-5",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -517,6 +513,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "mitochondrial-disease-fig1",
+      "type": "image",
+      "title": "Mitochondrial Disease Ultrastructure and Histopathology",
+      "src": "v1/kb/media/mitochondrial-disease-fig1.webp",
+      "alt": "Illustration of mitochondrial disease displaying inner membrane cristae, electron transport complexes, circular mtDNA, and Gomori trichrome histology of a ragged red fibre.",
+      "caption": "Mitochondrial cristae, electron transport chain, mtDNA, and muscle ragged red fibre. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

@@ -1,6 +1,7 @@
 {
   "id": "heterophyiasis",
   "name": "Heterophyiasis (intestinal fluke)",
+  "hyTerms": ["Heterophyes heterophyes","metacercariae","brackish-water snails","salted or lightly cooked fish","small intestine","villous atrophy","myocardium","spinal cord","granulomatous reactions","Nile delta","colicky abdominal pain","mucous diarrhoea","small operculated eggs","Metagonimus","Praziquantel","drug of choice","ectopic granulomatous disease","Stool microscopy","eosinophilia","opisthorchiid liver flukes","Metagonimiasis","Opisthorchiasis","clonorchiasis","Giardiasis","Irritable bowel syndrome","oral rehydration"],
   "aliases": [
     "Heterophyes heterophyes infection",
     "von Siebold's fluke",
@@ -153,11 +154,6 @@
       "id": "c1",
       "label": "Manson's Tropical Diseases / Mandell",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 219-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -659,6 +655,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "heterophyiasis-fig1",
+      "type": "image",
+      "title": "Heterophyiasis Morphology and Pathophysiology",
+      "src": "v1/kb/media/heterophyiasis-fig1.webp",
+      "alt": "Illustration of adult intestinal fluke with genital sucker gonotyl attached to small intestinal villi, alongside an operculated egg and embolization pathways to the heart and brain.",
+      "caption": "Diagram showing adult intestinal fluke, operculated egg, gonotyl, and villous attachment. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

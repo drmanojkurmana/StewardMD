@@ -1,0 +1,265 @@
+{
+  "id": "en1-external-middle-ear",
+  "unit": "en1",
+  "level": "mbbs",
+  "minutes": 7,
+  "review": {
+    "status": "ai_drafted",
+    "verify": [
+      "Adult EAC length about 25 mm (lateral third ~8 mm cartilaginous, medial two-thirds ~16 mm bony)",
+      "Adult drum size 9 to 10 mm by 8 to 9 mm, tilt about 55 degrees to canal floor",
+      "Middle-ear effective area ratio (~14:1 to 17:1) and ossicular lever ratio (~1.3:1) yielding ~25 to 27 dB gain",
+      "Pinna traction switch age (3 years in standard teaching; some UK texts cite 1 year)"
+    ]
+  },
+  "competencies": ["EN1.1", "EN2.3", "EN2.5"],
+  "title": {
+    "en": "Outer and middle ear: collecting and amplifying sound",
+    "hi": "बाहरी और मध्य कान: ध्वनि इकट्ठा करना और बढ़ाना"
+  },
+  "idea": {
+    "en": "The outer ear collects sound and funnels it to the eardrum. The middle ear acts as a [[en1-transformer]] so airborne sound enters inner-ear fluid without losing most of its energy.",
+    "hi": "बाहरी कान ध्वनि इकट्ठा करके कान के पर्दे तक पहुँचाता है। मध्य कान [[en1-transformer]] की तरह काम करता है ताकि हवा की ध्वनि बिना बड़ी ऊर्जा खोए भीतरी कान के द्रव में प्रवेश कर सके।"
+  },
+  "see": {
+    "img": "learn/media/en1-external-middle-ear.webp",
+    "w": 960,
+    "h": 717,
+    "alt": {
+      "en": "Anatomical cross-section showing the pinna, cartilaginous outer ear canal with hairs and glands, bony inner ear canal, tympanic membrane and ossicles in the middle ear.",
+      "hi": "कान का क्रॉस-सेक्शन जिसमें pinna, बालों और ग्रंथियों वाली उपास्थि बाहरी नली, हड्डी वाली भीतरी नली, कान का पर्दा और मध्य कान की अस्थिकाएँ दिख रही हैं।"
+    },
+    "caption": {
+      "en": "The outer ear directs sound through an S-shaped canal onto the tympanic membrane and middle-ear ossicles.",
+      "hi": "बाहरी कान S-आकार की नली से ध्वनि को कान के पर्दे और मध्य कान की अस्थिकाओं तक भेजता है।"
+    },
+    "credit": "StewardMD original",
+    "hotspots": [
+      {
+        "x": 0.34,
+        "y": 0.34,
+        "label": {
+          "en": "Pinna (auricle)",
+          "hi": "पिन्ना (pinna / auricle)"
+        },
+        "note": {
+          "en": "Elastic cartilage covered by skin collects sound and helps tell front from back. The lobule has no cartilage.",
+          "hi": "त्वचा से ढकी लचीली उपास्थि ध्वनि इकट्ठा करती है और आगे-पीछे की दिशा पहचानने में मदद करती है। लोब्यूल में उपास्थि नहीं होती।"
+        }
+      },
+      {
+        "x": 0.68,
+        "y": 0.5,
+        "label": {
+          "en": "Cartilaginous canal",
+          "hi": "उपास्थि नली (cartilaginous canal)"
+        },
+        "note": {
+          "en": "Lateral one-third (~8 mm) has hairs, sebaceous glands and ceruminous glands. Furuncles occur only here.",
+          "hi": "बाहरी एक-तिहाई भाग (~8 mm) में बाल, सिबेशियस और सेरुमिनस ग्रंथियाँ होती हैं। फुंसी (furuncle) केवल यहीं होती है।"
+        }
+      },
+      {
+        "x": 0.84,
+        "y": 0.54,
+        "label": {
+          "en": "Bony canal",
+          "hi": "हड्डी वाली नली (bony canal)"
+        },
+        "note": {
+          "en": "Medial two-thirds (~16 mm) has thin, hairless skin bound tightly to periosteum, making it very tender to touch.",
+          "hi": "भीतरी दो-तिहाई भाग (~16 mm) की त्वचा पतली, बाल-रहित और पेरिऑस्टियम से चिपकी होती है, इसलिए छूने पर बहुत दर्द होता है।"
+        }
+      },
+      {
+        "x": 0.945,
+        "y": 0.56,
+        "label": {
+          "en": "Tympanic membrane",
+          "hi": "कान का पर्दा (tympanic membrane)"
+        },
+        "note": {
+          "en": "Oval pearly grey membrane (~9 to 10 mm by 8 to 9 mm) tilted ~55 degrees to the canal floor. Vibrates with incoming sound.",
+          "hi": "अंडाकार मोतिया-धूसर झिल्ली (~9 से 10 mm गुणा 8 से 9 mm), नली के तल से ~55 डिग्री झुकी हुई। ध्वनि से काँपती है।"
+        }
+      },
+      {
+        "x": 0.955,
+        "y": 0.455,
+        "label": {
+          "en": "Ossicles",
+          "hi": "अस्थिकाएँ (ossicles)"
+        },
+        "note": {
+          "en": "Malleus, incus and stapes couple the large drum to the small oval window, boosting pressure before the cochlea.",
+          "hi": "Malleus, incus और stapes बड़े पर्दे को छोटे oval window से जोड़कर कॉक्लिया से पहले दबाव बढ़ाती हैं।"
+        }
+      }
+    ]
+  },
+  "why": {
+    "steps": [
+      {
+        "en": "The adult external auditory canal is about 25 mm long with a gentle S-shaped bend. Pull the pinna upwards and backwards in patients aged 3 years and older, and downwards and backwards under 3 years, to straighten it.",
+        "hi": "वयस्क बाहरी श्रवण नली (external auditory canal) लगभग 25 mm लंबी और हल्के S आकार की होती है। इसे सीधा करने के लिए 3 साल या उससे बड़े में pinna को ऊपर-पीछे, और 3 साल से कम के बच्चे में नीचे-पीछे खींचें।"
+      },
+      {
+        "en": "Canal skin differs sharply by depth. The outer third makes earwax (cerumen) and bears hairs; the inner two-thirds is bare, thin and exquisitely sensitive, separated by a narrow isthmus.",
+        "hi": "नली की त्वचा गहराई के साथ बदलती है। बाहरी तिहाई हिस्सा मैल (cerumen) और बाल बनाता है; भीतरी दो-तिहाई हिस्सा पतला, बाल-रहित और बहुत संवेदनशील होता है। दोनों के बीच सँकरा isthmus होता है।"
+      },
+      {
+        "en": "The tympanic membrane has a large three-layered pars tensa and a small slack pars flaccida (Shrapnell's membrane) superiorly at 12 o'clock. The pars flaccida lacks the middle fibrous layer, so attic retraction pockets start there.",
+        "hi": "कान के पर्दे में तीन परतों वाला बड़ा pars tensa और ऊपर 12 बजे छोटा ढीला pars flaccida (Shrapnell's membrane) होता है। Pars flaccida में बीच की तंतुमय परत नहीं होती, इसलिए attic retraction pocket यहीं शुरू होते हैं।"
+      },
+      {
+        "en": "On a normal right drum, the malleus handle runs from 1 o'clock to the umbo, and the cone of light sits in the anteroinferior quadrant at 5 o'clock. On the left ear, mirror these to 11 o'clock and 7 o'clock.",
+        "hi": "सामान्य दाएँ पर्दे पर malleus handle 1 बजे से umbo तक जाता है और प्रकाश शंकु (cone of light) आगे-नीचे के चौथाई भाग में 5 बजे दिखता है। बाएँ कान में यह पलटकर 11 बजे और 7 बजे होता है।"
+      },
+      {
+        "en": "Over 99% of sound energy would bounce off inner-ear fluid without matching. The middle ear solves this by concentrating force from the large eardrum onto the tiny stapes footplate (effective area ratio about 14:1 to 17:1) plus the ossicular lever (about 1.3:1).",
+        "hi": "इम्पीडेंस मिलान के बिना 99% से अधिक ध्वनि ऊर्जा भीतरी कान के द्रव से लौट जाएगी। मध्य कान बड़े पर्दे का बल छोटे stapes footplate पर केंद्रित करके (प्रभावी क्षेत्रफल अनुपात लगभग 14:1 से 17:1) और अस्थिका लीवर (लगभग 1.3:1) से इसे हल करता है।"
+      },
+      {
+        "en": "Together with the round window phase difference, this transformer recovers roughly 25 to 27 dB of hearing sensitivity. Loss of the drum or ossicular chain causes conductive hearing loss.",
+        "hi": "Round window के फेज़ अंतर के साथ यह ट्रांसफॉर्मर लगभग 25 से 27 dB सुनवाई बचाता है। पर्दे या अस्थिका श्रृंखला की खराबी से कंडक्टिव हियरिंग लॉस (conductive hearing loss) होता है।"
+      },
+      {
+        "en": "The Eustachian tube joins the anterosuperior middle ear to the nasopharynx. It opens during swallowing and yawning to keep middle-ear pressure equal to outside air so the drum moves freely.",
+        "hi": "यूस्टेशियन ट्यूब (Eustachian tube) मध्य कान के अगले-ऊपरी भाग को nasopharynx से जोड़ती है। निगलने और जम्हाई पर खुलकर यह दबाव बाहर की हवा के बराबर रखती है ताकि पर्दा आसानी से हिल सके।"
+      }
+    ],
+    "analogy": {
+      "en": "Think of a drawing pin: a gentle push on the broad flat head drives a sharp tip easily through firm card. The broad drum and tiny stapes footplate work the same way against inner-ear fluid.",
+      "hi": "थम्बटैक (drawing pin) की तरह सोचें: चौड़े सिरे पर हल्का दबाव नुकीले सिरे पर बहुत अधिक दबाव बन जाता है। चौड़ा पर्दा और छोटा stapes footplate भीतरी कान के द्रव पर यही काम करते हैं।"
+    }
+  },
+  "spot": [
+    {
+      "en": "The lateral (short) process of the malleus at 1 o'clock (right) or 11 o'clock (left) is the most reliable landmark on a scarred or inflamed drum.",
+      "hi": "निशान वाले या सूजे हुए पर्दे पर 1 बजे (दाएँ) या 11 बजे (बाएँ) स्थित malleus का lateral process सबसे भरोसेमंद निशान है।"
+    },
+    {
+      "en": "Pain only when pulling the pinna or pushing the tragus points to the outer canal (otitis externa); deep throbbing pain behind a bulging drum points to the middle ear.",
+      "hi": "केवल pinna खींचने या tragus दबाने पर तेज़ दर्द बाहरी नली (otitis externa) का संकेत है; उभरे पर्दे के पीछे गहरा दर्द मध्य कान की बीमारी बताता है।"
+    },
+    {
+      "en": "Never force a speculum past the isthmus into the bony canal: the thin periosteal skin bleeds and hurts sharply.",
+      "hi": "स्पेकुलम को कभी भी isthmus पार करके हड्डी वाली नली में ज़बरदस्ती न डालें: पतली त्वचा में तेज़ दर्द और ख़ून आ सकता है।"
+    }
+  ],
+  "todo": [
+    {
+      "en": "Examine both ears with an otoscope under supervision, bracing your ulnar border on the patient's cheek, and name the four quadrants and cone of light.",
+      "hi": "निगरानी में ओटोस्कोप से दोनों कान देखें, हाथ का किनारा मरीज़ के गाल पर टिकाएँ, और चारों चौथाई भाग तथा प्रकाश शंकु पहचानें।"
+    },
+    {
+      "en": "Practise switching speculum sizes and pinna traction between adult and infant positions before clinic.",
+      "hi": "क्लिनिक से पहले वयस्क और शिशु के अनुसार स्पेकुलम का आकार और pinna खींचने की दिशा का अभ्यास करें।"
+    }
+  ],
+  "remember": {
+    "en": "Pull pinna up and back at 3 years or older (down and back under 3); normal cone of light is 5 o'clock right, 7 o'clock left; middle ear adds ~25 to 27 dB via area and lever ratios.",
+    "hi": "3 साल या उससे बड़े में pinna ऊपर-पीछे खींचें (3 से कम में नीचे-पीछे); सामान्य प्रकाश शंकु दाएँ 5 बजे, बाएँ 7 बजे; मध्य कान क्षेत्रफल और लीवर अनुपात से ~25 से 27 dB बढ़ाता है।"
+  },
+  "check": [
+    {
+      "q": {
+        "en": "How should you pull the pinna to straighten the ear canal of a 14-month-old child?",
+        "hi": "14 महीने के बच्चे की कान की नली सीधी करने के लिए pinna को किस दिशा में खींचना चाहिए?"
+      },
+      "o": [
+        {
+          "en": "Upwards and backwards",
+          "hi": "ऊपर और पीछे"
+        },
+        {
+          "en": "Downwards and backwards",
+          "hi": "नीचे और पीछे"
+        },
+        {
+          "en": "Upwards and forwards",
+          "hi": "ऊपर और आगे"
+        },
+        {
+          "en": "Straight outwards only",
+          "hi": "केवल सीधा बाहर की ओर"
+        }
+      ],
+      "a": 1,
+      "why": {
+        "en": "Under 3 years, the canal is mainly cartilaginous and runs more horizontally, so gentle traction downwards and backwards opens the view. Upwards and backwards is the adult manoeuvre (3 years and older), which can kink an infant's canal.",
+        "hi": "3 साल से कम के बच्चे में नली मुख्यतः उपास्थि की और अधिक क्षैतिज होती है, इसलिए नीचे और पीछे खींचने से पर्दा साफ़ दिखता है। ऊपर और पीछे खींचना बड़े बच्चों व वयस्कों (3 साल या अधिक) का तरीका है।"
+      }
+    },
+    {
+      "q": {
+        "en": "Which mechanism contributes most to the middle ear's pressure gain?",
+        "hi": "मध्य कान की दबाव वृद्धि (pressure gain) में सबसे बड़ा योगदान किसका होता है?"
+      },
+      "o": [
+        {
+          "en": "The stapedius reflex action",
+          "hi": "Stapedius रिफ्लेक्स की क्रिया"
+        },
+        {
+          "en": "The ossicular lever ratio",
+          "hi": "अस्थिकाओं का लीवर अनुपात"
+        },
+        {
+          "en": "The drum-to-footplate area ratio",
+          "hi": "पर्दे से footplate का क्षेत्रफल अनुपात"
+        },
+        {
+          "en": "The mastoid air-cell volume",
+          "hi": "मैस्टॉइड एयर-सेल का आयतन"
+        }
+      ],
+      "a": 2,
+      "why": {
+        "en": "The effective area ratio between the vibrating eardrum and the tiny stapes footplate (~14:1 to 17:1) accounts for most of the gain. The ossicular lever ratio (~1.3:1) is real but much smaller.",
+        "hi": "कंपित कान के पर्दे और छोटे stapes footplate का क्षेत्रफल अनुपात (~14:1 से 17:1) सबसे बड़ा योगदान देता है। अस्थिकाओं का लीवर अनुपात (~1.3:1) मदद करता है पर बहुत छोटा है।"
+      }
+    },
+    {
+      "q": {
+        "en": "Through which quadrant of a normal right tympanic membrane should the cone of light appear?",
+        "hi": "सामान्य दाएँ कान के पर्दे के किस चौथाई भाग में प्रकाश शंकु (cone of light) दिखना चाहिए?"
+      },
+      "o": [
+        {
+          "en": "Anteroinferior at 5 o'clock",
+          "hi": "आगे-नीचे (anteroinferior) 5 बजे"
+        },
+        {
+          "en": "Anterosuperior at 2 o'clock",
+          "hi": "आगे-ऊपर (anterosuperior) 2 बजे"
+        },
+        {
+          "en": "Posteroinferior at 7 o'clock",
+          "hi": "पीछे-नीचे (posteroinferior) 7 बजे"
+        },
+        {
+          "en": "Posterosuperior at 10 o'clock",
+          "hi": "पीछे-ऊपर (posterosuperior) 10 बजे"
+        }
+      ],
+      "a": 0,
+      "why": {
+        "en": "On the right ear, the anteroinferior quadrant faces the otoscope perpendicularly, creating a bright cone at 5 o'clock. Seven o'clock is the mirror position for the left ear, not the right.",
+        "hi": "दाएँ कान में आगे-नीचे का भाग ओटोस्कोप की रोशनी के सीधा लंबवत होता है और 5 बजे चमकता है। 7 बजे बाएँ कान का दर्पण स्थान है, दाएँ का नहीं।"
+      }
+    }
+  ],
+  "test": {
+    "mcqTopic": "ear-anatomy"
+  },
+  "glossary": [
+    "en1-transformer"
+  ],
+  "sources": [
+    "StatPearls. Anatomy, Head and Neck, Ear Tympanic Membrane (https://www.ncbi.nlm.nih.gov/books/NBK448117/).",
+    "Dhingra PL, Dhingra S. Diseases of Ear, Nose and Throat & Head and Neck Surgery, 8th edition (chapters on anatomy and physiology of ear).",
+    "Watkinson JC, Clarke RW. Scott-Brown's Otorhinolaryngology and Head and Neck Surgery, 8th edition (external and middle ear physiology).",
+    "AAO-HNSF Clinical Practice Guideline: Acute Otitis Externa (2014, https://pubmed.ncbi.nlm.nih.gov/24492208/)."
+  ]
+}

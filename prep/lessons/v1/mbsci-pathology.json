@@ -3,7 +3,7 @@
  "module": "mbsci-pathology",
  "subject": "mrcp-basic-science",
  "title": "Cellular pathology and neoplasia: cell injury, adaptation and tumour biology",
- "minutes": 7,
+ "minutes": 8,
  "steps": [
   {
    "tx": "Cells respond to stress through **adaptation** and, when stress is too great, **cell injury** and death. Adaptations include hypertrophy, hyperplasia, atrophy and metaplasia. Metaplasia is the replacement of one mature cell type by another that tolerates chronic irritation better, as in Barrett oesophagus, where squamous lining becomes intestinal-type columnar epithelium. Metaplasia is reversible and not itself cancer, but it raises the risk of dysplasia and adenocarcinoma.",
@@ -110,6 +110,17 @@
    }
   },
   {
+   "tx": "The slide shows a **caseating granuloma** with a pink structureless **caseous centre** where cell outlines have vanished. A ring of **epithelioid cells** walls off the focus, joined by a Langhans giant cell and outer lymphocytes. This pattern marks tuberculosis most often, with some fungal infections as mimics, unlike infarcts where tissue outlines persist.",
+   "say": "Under the microscope a round granuloma fills the field. Its middle is a smooth pink zone with no visible cells, the dead caseous core. Around it sits a ring of stretched epithelioid cells plus a large Langhans giant cell, fenced by small dark lymphocytes. This walled off layout is the classic signature of tuberculosis, though a few fungal infections can look similar.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/mbsci-pathology-gen1.webp",
+    "alt": "Microscope field shows a granuloma with pink caseous centre ringed by epithelioid cells and a Langhans giant cell.",
+    "caption": "Caseating granuloma with necrotic centre and giant cell rim Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Tumours arise from disruption of regulatory genes. **Tumour suppressor genes** need both alleles inactivated, as in Knudson's two-hit model. In hereditary retinoblastoma, a germline RB1 mutation is present in every cell, so one somatic second hit in a retinal cell is enough, explaining early and bilateral disease. Sporadic unilateral tumours need two somatic hits in the same cell, which is less likely and occurs later.",
    "say": "Tumours arise from disruption of regulatory genes. Tumour suppressor genes need both alleles inactivated, as in Knudson's two-hit model. In hereditary retinoblastoma, a germline RB1 mutation is present in every cell, so one somatic second hit in a retinal cell is enough, explaining early and bilateral disease. Sporadic unilateral tumours need two somatic hits in the same cell, which is less likely and occurs later.",
    "vis": {
@@ -153,6 +164,51 @@
    "tx": "Cancer cells often rely on **aerobic glycolysis** even with ample oxygen, known as the Warburg effect. This yields rapid ATP and diverts carbon into nucleotide, lipid and amino acid synthesis. Hypoxia-inducible factor and PI3K-Akt signalling raise glucose transporter and glycolytic enzyme levels. Ectopic hormone secretion, such as SIADH from small cell lung cancer, and PTHrP-mediated hypercalcaemia are classic paraneoplastic effects to recall alongside these tumour biology points.",
    "say": "Cancer cells often rely on aerobic glycolysis even with ample oxygen, known as the Warburg effect. This yields rapid ATP and diverts carbon into nucleotide, lipid and amino acid synthesis. Hypoxia-inducible factor and PI3K-Akt signalling raise glucose transporter and glycolytic enzyme levels. Ectopic hormone secretion, such as SIADH from small cell lung cancer, and PTHrP-mediated hypercalcaemia are classic paraneoplastic effects to recall alongside these tumour biology points.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Cellular pathology and neoplasia separate adaptation from death. Metaplasia swaps one mature cell type for another, as in Barrett oesophagus, and is reversible but not cancer. Apoptosis is programmed, needs energy, and clears without inflammation. Caseous necrosis is cheese-like and marks tuberculous granulomas. Tumour suppressors need both alleles lost, so hereditary retinoblastoma is early and bilateral. Follicular lymphoma t(14;18) overexpresses BCL2 and blocks apoptosis. The Warburg effect is aerobic glycolysis despite oxygen.",
+   "say": "High-yield for the exam: Cellular pathology and neoplasia separate adaptation from death. Metaplasia swaps one mature cell type for another, as in Barrett oesophagus, and is reversible but not cancer. Apoptosis is programmed, needs energy, and clears without inflammation. Caseous necrosis is cheese-like and marks tuberculous granulomas. Tumour suppressors need both alleles lost, so hereditary retinoblastoma is early and bilateral. Follicular lymphoma t(14;18) overexpresses BCL2 and blocks apoptosis. The Warburg effect is aerobic glycolysis despite oxygen.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Metaplasia",
+      "One mature cell type replaces another"
+     ],
+     [
+      "Barrett oesophagus",
+      "Squamous becomes intestinal columnar"
+     ],
+     [
+      "Apoptosis",
+      "Programmed, no inflammation"
+     ],
+     [
+      "Caseous necrosis",
+      "Cheese-like tuberculosis hallmark"
+     ],
+     [
+      "Coagulative necrosis",
+      "Outline kept in solid infarcts"
+     ],
+     [
+      "Hereditary retinoblastoma",
+      "Germline hit plus one somatic hit"
+     ],
+     [
+      "t(14;18)",
+      "BCL2 blocks intrinsic apoptosis"
+     ],
+     [
+      "Warburg effect",
+      "Aerobic glycolysis despite oxygen"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [],

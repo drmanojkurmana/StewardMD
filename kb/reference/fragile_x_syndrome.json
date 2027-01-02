@@ -1,6 +1,7 @@
 {
   "id": "fragile_x_syndrome",
   "name": "Fragile X syndrome",
+  "hyTerms": ["CGG trinucleotide repeat","FMR1 gene","X chromosome","full-mutation","premutation","hypermethylated","fragile X mental retardation protein","FMRP","anticipation","macro-orchidism","long narrow face","large protruding ears","mitral valve prolapse","joint hypermobility","hand-flapping","poor eye contact","tactile defensiveness","primary ovarian insufficiency","fragile X-associated tremor/ataxia syndrome","methylation analysis","Chromosomal microarray","autism spectrum disorder","pes planus","cascade testing"],
   "aliases": [
     "FXS",
     "Martin-Bell syndrome",
@@ -105,6 +106,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of fragile x syndrome."
+    },
+    {
+      "id": "fragile_x_syndrome-fragile-x-syndrome-total-management-aap-acmg-fragile-x-clinical-consortium",
+      "title": "Fragile X Syndrome Total Management (AAP / ACMG / Fragile X Clinical Consortium)",
+      "page": "/kb/pathways/fragile-x-syndrome-total-management-aap-acmg-fragile-x-clinical-consortium.html"
     }
   ],
   "tables": [
@@ -152,11 +158,6 @@
       "id": "c1",
       "label": "Nelson Textbook of Pediatrics / standard medical genetics references",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 61-6",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -709,6 +710,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "fragile-x-syndrome-fig1",
+      "type": "image",
+      "title": "Fragile X Gene Expansion",
+      "src": "v1/kb/media/fragile-x-syndrome-fig1.webp",
+      "alt": "FMR1 CGG expansion stages from normal to full mutation with facial, joint, cardiac and macroorchidism features.",
+      "caption": "FMR1 CGG expansion stages with systemic clinical features. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

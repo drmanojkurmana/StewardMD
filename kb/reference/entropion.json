@@ -1,6 +1,7 @@
 {
   "id": "entropion",
   "name": "Entropion",
+  "hyTerms": ["inward rotation of the eyelid margin","horizontal lid laxity","lower lid retractors","preseptal orbicularis","Cicatricial entropion","tarsoconjunctiva","lashes rub against the cornea","foreign body sensation","trachoma","chemical burns","Stevens-Johnson syndrome","ocular cicatricial pemphigoid","microbial keratitis","corneal scarring","trichiasis","botulinum toxin","lid-everting sutures","Slit-lamp examination","Fluorescein staining","snap-back and distraction tests","Epiblepharon","Distichiasis","Blepharospasm","horizontal lid tightening","retractor reattachment","tarsal or mucous-membrane grafting"],
   "aliases": [
     "inturned eyelid",
     "inverted eyelid"
@@ -100,6 +101,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of entropion."
+    },
+    {
+      "id": "entropion-ectropion-entropion-total-management-aao-oculoplastics-ppp-rcophth",
+      "title": "Ectropion & Entropion Total Management (AAO Oculoplastics PPP / RCOphth)",
+      "page": "/kb/pathways/ectropion-entropion-total-management-aao-oculoplastics-ppp-rcophth.html"
     }
   ],
   "tables": [
@@ -431,6 +437,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "entropion-fig1",
+      "type": "image",
+      "title": "Lower Lid Entropion",
+      "src": "v1/kb/media/entropion-fig1.webp",
+      "alt": "Close-up of inwardly turned lower lid with lash cornea contact plus fluorescein inset.",
+      "caption": "Clinical photo of lower lid entropion with fluorescein inset. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

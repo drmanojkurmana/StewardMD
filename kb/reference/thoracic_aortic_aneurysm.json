@@ -1,6 +1,7 @@
 {
   "id": "thoracic_aortic_aneurysm",
   "name": "Thoracic aortic aneurysm",
+  "hyTerms": ["law of Laplace","medial elastin","intimal tear","acute dissection","impending or actual rupture","chest or back pain","hoarseness","dysphagia","stridor","bicuspid aortic valve","Marfan and Loeys-Dietz syndromes","CT angiography","MR angiography","maximal diameter","growth rate","thoracic endovascular aortic repair","open graft replacement","beta-blockers","angiotensin-receptor blockers","smoking cessation and statin therapy","Transthoracic and transoesophageal echocardiography","aortic root and valve","Aortic intramural haematoma","penetrating atherosclerotic ulcer","Mediastinal mass or lymphadenopathy","Pulmonary embolism","Acute coronary syndrome","tamponade","heavy isometric straining"],
   "aliases": [
     "TAA",
     "thoracoabdominal aortic aneurysm",
@@ -57,13 +58,14 @@
     ],
     "references": [
       "Rutherford's Vascular Surgery",
-      "Harrison's Principles of Internal Medicine, 22e"
+      "Harrison's Principles of Internal Medicine, 22e",
+      "Isselbacher EM, et al. 2022 ACC/AHA guideline for the diagnosis and management of aortic disease. Circulation 2022;146:e334-e482"
     ],
     "crossLinks": [],
     "management": [
       "Reduce aortic wall stress with antihypertensive therapy, using beta-blockers and, in Marfan syndrome, angiotensin-receptor blockers, alongside smoking cessation and statin therapy",
       "Surveillance with CT or MR angiography to track maximal diameter and growth rate and plan intervention",
-      "Elective repair by open graft replacement or thoracic endovascular aortic repair, with thresholds set by diameter, growth, symptoms and aetiology and lowered in connective tissue disease",
+      "Elective repair by open graft replacement or thoracic endovascular aortic repair, with thresholds set by diameter, growth, symptoms and aetiology and lowered in connective tissue disease: for sporadic ascending aneurysm, surgery at 5.5 cm or more, or 5.0 cm in low-risk patients at an experienced aortic centre, or growth of 0.3 cm a year over 2 years or 0.5 cm in 1 year; for descending aneurysm, endovascular repair at 5.5 cm or more (2022 ACC/AHA)",
       "Advise avoidance of heavy isometric straining and stimulant drugs that provoke blood-pressure surges",
       "Treat acute dissection or rupture as an emergency with urgent blood-pressure and heart-rate control, analgesia and emergency surgical or endovascular intervention",
       "Offer genetic evaluation and family screening when heritable aortopathy such as Marfan, Loeys-Dietz or bicuspid-valve disease is suspected",
@@ -108,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of thoracic aortic aneurysm."
+    },
+    {
+      "id": "thoracic_aortic_aneurysm-thoracic-aortic-aneurysm-taa-total-management-acc-aha-2022-esc-2024",
+      "title": "Thoracic Aortic Aneurysm (TAA) Total Management (ACC/AHA 2022 / ESC 2024)",
+      "page": "/kb/pathways/thoracic-aortic-aneurysm-taa-total-management-acc-aha-2022-esc-2024.html"
     }
   ],
   "tables": [
@@ -459,6 +466,17 @@
           "cite": "c1"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "thoracic-aortic-aneurysm-fig1",
+      "type": "image",
+      "title": "Thoracic Aortic Aneurysm CTA",
+      "src": "v1/kb/media/thoracic-aortic-aneurysm-fig1.webp",
+      "alt": "CTA axial slice and sagittal oblique MIP showing fusiform arch and descending thoracic aortic dilatation with 6.2 cm callipers.",
+      "caption": "CTA showing fusiform thoracic aortic arch dilatation measuring 6.2 cm. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

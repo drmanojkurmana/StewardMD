@@ -1,0 +1,267 @@
+{
+  "id": "en3-deaf-child",
+  "unit": "en3",
+  "level": "mbbs",
+  "minutes": 6,
+  "review": {
+    "status": "ai_drafted",
+    "verify": [
+      "JCIH 2019 1-3-6 EHDI benchmarks (and 1-2-3 stretch goal) and OAE vs AABR screening in NICU graduates",
+      "Congenital CMV diagnosis within 3 weeks of birth via urine or saliva PCR (confirm positive saliva with urine)",
+      "India ADIP cochlear implant ceiling (Rs 7 lakh prelingual age 1 to 5, Rs 6 lakh acquired age 5 to 18) and income criteria"
+    ]
+  },
+  "competencies": ["EN4.20"],
+  "title": {
+    "en": "The deaf child: screening to cochlear implant",
+    "hi": "बहरा बच्चा: स्क्रीनिंग से कॉक्लियर इम्प्लांट तक"
+  },
+  "idea": {
+    "en": "Unrecognised childhood deafness delays speech, learning and social growth. Follow the [[en3-ehdi]] rule, test failed newborn screens for congenital cytomegalovirus within 3 weeks, confirm the cause, fit hearing aids early, and refer severe-to-profound bilateral loss for cochlear implant assessment.",
+    "hi": "बिना पहचाना गया बचपन का बहरापन बोलचाल, पढ़ाई और सामाजिक विकास में देरी लाता है। [[en3-ehdi]] नियम अपनाएँ, नवजात स्क्रीनिंग फ़ेल होने पर 3 हफ़्ते के अंदर जन्मजात साइटोमेगालोवायरस (congenital cytomegalovirus) की जाँच करें, कारण तय करें, जल्दी हियरिंग एड लगाएँ और गंभीर से पूर्ण दोनों तरफ़ के बहरेपन को कॉक्लियर इम्प्लांट आकलन के लिए भेजें।"
+  },
+  "see": {
+    "img": "learn/media/en3-deaf-child.webp",
+    "w": 960,
+    "h": 720,
+    "alt": {
+      "en": "A calm clothed newborn asleep in a hospital cot under a cream blanket during an automated auditory brainstem response test. A small soft probe sits in the right ear canal, and three round surface electrodes sit on bare skin at the forehead, nape behind the ear and upper shoulder neckline, connected by four thin wires to a small blank-screen device beside the cot.",
+      "hi": "अस्पताल के पालने में क्रीम कंबल के नीचे कपड़े पहने शांति से सोता नवजात शिशु, जिसकी ऑटोमेटेड ऑडिटरी ब्रेनस्टेम रिस्पॉन्स (AABR) जाँच चल रही है। दाएँ कान की नली में एक छोटा मुलायम प्रोब (probe) लगा है और माथे, कान के पीछे गर्दन की त्वचा व कंधे की खुली त्वचा पर तीन गोल सतह इलेक्ट्रोड (surface electrodes) लगे हैं, जिनसे चार पतले तार पास रखे ख़ाली स्क्रीन वाले छोटे उपकरण से जुड़े हैं।"
+    },
+    "caption": {
+      "en": "Newborn hearing screening in natural sleep: a soft ear probe delivers quiet clicks while three surface electrodes send responses to the handheld device.",
+      "hi": "प्राकृतिक नींद में नवजात श्रवण स्क्रीनिंग: मुलायम इयर प्रोब हल्की क्लिक ध्वनि भेजता है और तीन सतह इलेक्ट्रोड प्रतिक्रिया को हाथ के उपकरण तक पहुँचाते हैं।"
+    },
+    "credit": "StewardMD original",
+    "hotspots": [
+      {
+        "x": 0.41,
+        "y": 0.36,
+        "label": {
+          "en": "Soft ear probe",
+          "hi": "मुलायम इयर प्रोब (ear probe)"
+        },
+        "note": {
+          "en": "Gently seals in the ear canal to deliver soft click sounds without waking the baby.",
+          "hi": "शिशु को जगाए बिना हल्की क्लिक ध्वनि देने के लिए कान की नली में आराम से बैठता है।"
+        }
+      },
+      {
+        "x": 0.6,
+        "y": 0.35,
+        "label": {
+          "en": "Forehead electrode",
+          "hi": "माथे का इलेक्ट्रोड (forehead electrode)"
+        },
+        "note": {
+          "en": "Non-inverting surface sensor placed on clean skin high on the forehead to pick up brainstem responses.",
+          "hi": "ब्रेनस्टेम प्रतिक्रिया पकड़ने के लिए माथे के ऊपरी भाग की साफ़ त्वचा पर लगाया गया सतह सेंसर।"
+        }
+      },
+      {
+        "x": 0.38,
+        "y": 0.42,
+        "label": {
+          "en": "Nape electrode",
+          "hi": "गर्दन का इलेक्ट्रोड (nape electrode)"
+        },
+        "note": {
+          "en": "Reference electrode placed behind and below the ear at the nape or mastoid skin.",
+          "hi": "कान के पीछे व नीचे गर्दन की त्वचा (nape) या मैस्टॉइड पर लगा संदर्भ इलेक्ट्रोड।"
+        }
+      },
+      {
+        "x": 0.42,
+        "y": 0.54,
+        "label": {
+          "en": "Shoulder electrode",
+          "hi": "कंधे का इलेक्ट्रोड (shoulder electrode)"
+        },
+        "note": {
+          "en": "Ground electrode attached to bare skin at the upper shoulder or chest neckline to cut electrical noise.",
+          "hi": "बिजली के शोर को कम करने के लिए कंधे या ऊपरी छाती की खुली त्वचा पर लगा ग्राउंड इलेक्ट्रोड।"
+        }
+      },
+      {
+        "x": 0.87,
+        "y": 0.74,
+        "label": {
+          "en": "Screening device",
+          "hi": "स्क्रीनिंग उपकरण (screening device)"
+        },
+        "note": {
+          "en": "Portable unit that records automated auditory brainstem responses; required for NICU graduates instead of OAE alone.",
+          "hi": "पोर्टेबल उपकरण जो ऑटोमेटेड ऑडिटरी ब्रेनस्टेम रिस्पॉन्स दर्ज करता है; NICU से निकले शिशुओं में अकेले OAE की जगह यह ज़रूरी है।"
+        }
+      }
+    ]
+  },
+  "why": {
+    "steps": [
+      {
+        "en": "Causes of permanent childhood hearing loss fall into genetic (connexin 26 and syndromes such as Usher or Waardenburg), infective (congenital cytomegalovirus, rubella, bacterial meningitis), perinatal (prematurity, hypoxia, severe hyperbilirubinaemia, NICU stay over 5 days), ototoxic drugs and craniofacial anomalies. Always ask about family deafness, maternal infections, birth history and developmental milestones.",
+        "hi": "बचपन के स्थायी बहरेपन के मुख्य कारण हैं: आनुवंशिक (कनेक्सिन 26 व अशर या वार्डनबर्ग जैसे सिंड्रोम), संक्रामक (जन्मजात साइटोमेगालोवायरस, रूबेला, बैक्टीरियल मेनिन्जाइटिस), जन्म के आसपास के कारण (समय से पूर्व जन्म, ऑक्सीजन कमी, गंभीर पीलिया, 5 दिन से अधिक NICU), ओटोटॉक्सिक दवाएँ और चेहरे-कान की विकृतियाँ। पारिवारिक इतिहास, गर्भावस्था संक्रमण, जन्म विवरण और विकास पड़ाव हमेशा पूछें।"
+      },
+      {
+        "en": "Screen every newborn before discharge, and no later than 1 month. Well-baby nurseries use otoacoustic emissions (OAE) or automated auditory brainstem response (AABR). NICU graduates require AABR because OAE tests only outer hair cells and misses auditory neuropathy spectrum disorder (ANSD).",
+        "hi": "छुट्टी से पहले और अधिकतम 1 महीने तक हर नवजात की स्क्रीनिंग करें। सामान्य शिशुओं में ओटोएकॉस्टिक एमिशन (OAE) या ऑटोमेटेड ऑडिटरी ब्रेनस्टेम रिस्पॉन्स (AABR) उपयोग होते हैं। NICU से निकले शिशुओं में AABR अनिवार्य है क्योंकि OAE केवल आउटर हेयर सेल्स जाँचता है और ऑडिटरी न्यूरोपैथी (ANSD) चूक जाता है।"
+      },
+      {
+        "en": "Apply the [[en3-ehdi]] targets: screen by 1 month, finish diagnostic audiology by 3 months, and enrol in early intervention by 6 months (programmes already meeting 1-3-6 aim for 1-2-3). Diagnosis in infants uses frequency-specific ABR, 1000 Hz probe-tone tympanometry (below 6 months) and behavioural testing once older.",
+        "hi": "[[en3-ehdi]] लक्ष्य अपनाएँ: 1 महीने तक स्क्रीनिंग, 3 महीने तक निदानात्मक ऑडियोलॉजी और 6 महीने तक प्रारंभिक हस्तक्षेप (1-3-6 पूरा करने वाले केंद्र 1-2-3 लक्ष्य रखते हैं)। शिशुओं में निदान के लिए आवृत्ति-विशिष्ट ABR, 6 महीने से नीचे 1000 Hz प्रोब टिम्पैनोमेट्री और बड़े बच्चों में व्यवहारात्मक ऑडियोमेट्री होती है।"
+      },
+      {
+        "en": "Test infants who fail hearing screening for congenital cytomegalovirus (cCMV) using urine or saliva PCR within the first 3 weeks of life (confirm a positive saliva swab with urine PCR). Beyond 3 weeks, postnatal infection cannot be ruled out unless an archived newborn dried blood spot is available. Confirmed cCMV needs serial hearing checks because loss can start late or worsen.",
+        "hi": "स्क्रीनिंग में फ़ेल नवजातों में जीवन के पहले 3 हफ़्तों के भीतर मूत्र या लार PCR से जन्मजात साइटोमेगालोवायरस (cCMV) की जाँच करें (धनात्मक लार जाँच की पुष्टि मूत्र PCR से करें)। 3 हफ़्ते बाद जन्म के बाद का संक्रमण अलग नहीं किया जा सकता, जब तक पुराना ड्राइड ब्लड स्पॉट न हो। पक्के cCMV में नियमित श्रवण निगरानी ज़रूरी है क्योंकि बहरापन देर से आ या बढ़ सकता है।"
+      },
+      {
+        "en": "Fit hearing aids promptly after confirming aidable permanent loss, alongside treating any coexisting middle-ear effusion. Do not wait for speech delay to begin intervention; early aided sound builds spoken language during peak brain plasticity.",
+        "hi": "सहायता योग्य स्थायी कमी पक्की होते ही तुरंत हियरिंग एड लगाएँ और साथ में मौजूद मध्य कान के द्रव (effusion) का इलाज करें। हस्तक्षेप के लिए बोलने में देरी का इंतज़ार न करें; जल्दी मिली आवाज़ मस्तिष्क के लचीले समय में भाषा विकास करती है।"
+      },
+      {
+        "en": "Refer severe-to-profound bilateral hearing loss with limited hearing-aid benefit for cochlear implant assessment before language windows narrow. Pre-implant imaging (MRI and CT), genetics, vaccination and family counselling guide selection; post-bacterial meningitis deafness needs urgent referral because cochlear ossification can close the lumen.",
+        "hi": "हियरिंग एड से कम लाभ वाले गंभीर से पूर्ण दोनों तरफ़ के बहरेपन को भाषा विकास का समय निकलने से पहले कॉक्लियर इम्प्लांट आकलन हेतु भेजें। इम्प्लांट से पहले MRI/CT, आनुवंशिकी, टीकाकरण और परिवार काउंसलिंग ज़रूरी हैं; बैक्टीरियल मेनिन्जाइटिस के बाद बहरेपन को तुरंत भेजें क्योंकि कॉक्लिया में हड्डी जम सकती है।"
+      },
+      {
+        "en": "In India, tell eligible families about the ADIP scheme (Department of Empowerment of Persons with Disabilities, MoSJE). It covers device, surgery, pre-implant assessment, mapping and post-operative rehabilitation at empanelled hospitals up to Rs 7 lakh per unit for prelingual loss (age 1 to 5 years) and Rs 6 lakh for acquired loss (age 5 to 18 years). Full assistance applies within notified monthly income limits (Rs 22,500; partial tiers above); always verify current ceilings locally.",
+        "hi": "भारत में पात्र परिवारों को ADIP योजना (दिव्यांगजन सशक्तिकरण विभाग, MoSJE) के बारे में बताएँ। यह सूचीबद्ध अस्पतालों में 1 से 5 वर्ष की भाषा-पूर्व कमी के लिए प्रति यूनिट 7 लाख रुपये तक और 5 से 18 वर्ष की अर्जित कमी के लिए 6 लाख रुपये तक उपकरण, सर्जरी, मूल्यांकन, मैपिंग और पुनर्वास कवर करती है। पूर्ण सहायता अधिसूचित आय सीमा (22,500 रुपये प्रतिमाह तक; ऊपर आंशिक सहायता) में मिलती है; वर्तमान सीमा हमेशा स्थानीय स्तर पर सत्यापित करें।"
+      },
+      {
+        "en": "Devices alone never build language: pair every hearing aid or implant with auditory-verbal or speech-language therapy, parent coaching and school support. Even unilateral hearing loss needs favourable classroom seating and monitoring because hearing in noise and locating sound stay harder.",
+        "hi": "केवल उपकरण भाषा नहीं सिखाते: हर हियरिंग एड या इम्प्लांट के साथ ऑडिटरी-वर्बल या स्पीच थेरेपी, अभिभावक प्रशिक्षण और विद्यालय सहयोग जोड़ें। एकतरफ़ा बहरेपन में भी कक्षा में सही सीट और निगरानी चाहिए क्योंकि शोर में सुनना व आवाज़ की दिशा पहचानना कठिन रहता है।"
+      }
+    ],
+    "analogy": {
+      "en": "A newborn screening pathway is like sowing crops before the monsoon ends: screen, confirm and act inside the first 6 months and spoken language takes root; wait for speech delay and the child spends years catching up.",
+      "hi": "नवजात स्क्रीनिंग समय रहते बीज बोने जैसा है: पहले 6 महीनों में स्क्रीनिंग, पुष्टि और इलाज करें तो भाषा की जड़ जम जाती है; बोलचाल में देरी का इंतज़ार करने पर बच्चे को वर्षों पीछे चलना पड़ता है।"
+    }
+  },
+  "spot": [
+    {
+      "en": "Check NICU discharge notes for AABR, not OAE alone. Passing OAE with a failed AABR flags possible auditory neuropathy and needs follow-up.",
+      "hi": "NICU छुट्टी पर्चों में केवल OAE नहीं, AABR देखें। OAE पास और AABR फ़ेल होना संभावित ऑडिटरी न्यूरोपैथी बताता है और इसमें फ़ॉलोअप ज़रूरी है।"
+    },
+    {
+      "en": "Ask whether urine or saliva CMV PCR was done within 3 weeks whenever a newborn fails hearing screening.",
+      "hi": "नवजात स्क्रीनिंग फ़ेल होने पर हमेशा पूछें कि पहले 3 हफ़्तों के भीतर मूत्र या लार CMV PCR हुआ या नहीं।"
+    },
+    {
+      "en": "Act on red-flag milestones: no startle to loud sound, no babbling by 9 months, or no single words by 18 months warrant prompt audiology.",
+      "hi": "खतरे के पड़ावों पर तुरंत जाँच कराएँ: तेज़ आवाज़ पर न चौंकना, 9 महीने तक बबलाना शुरू न करना या 18 महीने तक एक शब्द न बोलना।"
+    }
+  ],
+  "todo": [
+    {
+      "en": "Map one fictional newborn referral timeline on paper from day 1 screen through 3-week CMV test, 3-month diagnostic ABR and 6-month intervention.",
+      "hi": "काग़ज़ पर एक काल्पनिक नवजात की समय-रेखा बनाएँ: दिन 1 स्क्रीनिंग, 3-हफ़्ते CMV जाँच, 3-माह निदानात्मक ABR और 6-माह हस्तक्षेप।"
+    },
+    {
+      "en": "Practise explaining ADIP support and long-term speech therapy commitment to parents of a toddler referred for cochlear implant assessment.",
+      "hi": "कॉक्लियर इम्प्लांट आकलन हेतु भेजे गए बच्चे के माता-पिता को ADIP सहायता और लंबी स्पीच थेरेपी की ज़रूरत समझाने का अभ्यास करें।"
+    }
+  ],
+  "remember": {
+    "en": "Follow 1-3-6: screen by 1 month (AABR for NICU babies), diagnose by 3 months, start intervention by 6 months. Test failed screens for cCMV within 3 weeks and refer poor aid benefit for cochlear implant early.",
+    "hi": "1-3-6 नियम मानें: 1 महीने में स्क्रीनिंग (NICU बच्चों में AABR), 3 महीने में निदान, 6 महीने में हस्तक्षेप। फ़ेल स्क्रीन में 3 हफ़्ते में cCMV जाँचें और कम एड लाभ होने पर जल्दी कॉक्लियर इम्प्लांट हेतु भेजें।"
+  },
+  "check": [
+    {
+      "q": {
+        "en": "A NICU graduate passes bilateral OAE screening but fails AABR before discharge. What is the best next action?",
+        "hi": "NICU से छुट्टी से पहले एक शिशु दोनों कानों में OAE पास करता है पर AABR फ़ेल करता है। अगला सही कदम क्या है?"
+      },
+      "o": [
+        {
+          "en": "Discharge; OAE pass excludes deafness",
+          "hi": "छुट्टी दें; OAE पास बहरापन नकारता है"
+        },
+        {
+          "en": "Diagnostic audiology before 3 months",
+          "hi": "3 महीने से पहले निदानात्मक ऑडियोलॉजी"
+        },
+        {
+          "en": "Repeat OAE screening at 12 months",
+          "hi": "12 महीने पर दोबारा OAE स्क्रीनिंग"
+        },
+        {
+          "en": "Immediate cochlear implant surgery",
+          "hi": "तुरंत कॉक्लियर इम्प्लांट सर्जरी करें"
+        }
+      ],
+      "a": 1,
+      "why": {
+        "en": "A passed OAE with failed AABR suggests auditory neuropathy spectrum disorder (inner hair cell, synapse or CN VIII problem) and needs full diagnostic audiology by 3 months. Discharging based on OAE (the nearest wrong option) misses neural deafness.",
+        "hi": "OAE पास के साथ AABR फ़ेल ऑडिटरी न्यूरोपैथी (इनर हेयर सेल, सिनैप्स या CN VIII की गड़बड़ी) दिखाता है और 3 महीने तक पूर्ण ऑडियोलॉजी चाहिए। OAE पास देखकर छुट्टी देना (निकटतम गलत विकल्प) तंत्रिकीय बहरापन चूक जाता है।"
+      }
+    },
+    {
+      "q": {
+        "en": "A newborn fails screening on day 10. Which test must be sent within 3 weeks of birth to confirm congenital CMV?",
+        "hi": "एक नवजात दिन 10 पर स्क्रीनिंग फ़ेल करता है। जन्मजात CMV पुष्टि के लिए जन्म के 3 हफ़्तों में कौन-सी जाँच भेजनी चाहिए?"
+      },
+      "o": [
+        {
+          "en": "Urine or saliva CMV PCR testing",
+          "hi": "मूत्र या लार पर CMV PCR जाँच"
+        },
+        {
+          "en": "Maternal serum IgG antibody titre",
+          "hi": "माँ के सीरम में IgG एंटीबॉडी स्तर"
+        },
+        {
+          "en": "Infant serum CMV IgM at 6 weeks",
+          "hi": "6 हफ़्ते पर शिशु का CMV IgM"
+        },
+        {
+          "en": "Connexin 26 genetic blood panel",
+          "hi": "कनेक्सिन 26 आनुवंशिक ख़ून जाँच"
+        }
+      ],
+      "a": 0,
+      "why": {
+        "en": "Urine or saliva PCR within the first 3 weeks of life confirms in-utero CMV infection (positive saliva is confirmed with urine PCR). Testing infant serum IgM at 6 weeks (nearest wrong option) cannot distinguish congenital from postnatal infection.",
+        "hi": "पहले 3 हफ़्तों के भीतर मूत्र या लार PCR गर्भाशय के दौरान हुए CMV संक्रमण की पुष्टि करता है (धनात्मक लार को मूत्र PCR से पक्का करें)। 6 हफ़्ते पर IgM जाँच (निकटतम गलत विकल्प) जन्मजात और जन्म के बाद के संक्रमण में अंतर नहीं कर सकती।"
+      }
+    },
+    {
+      "q": {
+        "en": "A 2-year-old with profound bilateral sensorineural hearing loss gets minimal benefit from well-fitted hearing aids. What is the best referral?",
+        "hi": "2 वर्षीय बच्चे को दोनों कानों में पूर्ण संवेदी-तंत्रिकीय बहरापन है और सही फिट हियरिंग एड से बहुत कम लाभ है। सही रेफ़रल क्या है?"
+      },
+      "o": [
+        {
+          "en": "Prompt cochlear implant assessment",
+          "hi": "तुरंत कॉक्लियर इम्प्लांट आकलन हेतु"
+        },
+        {
+          "en": "Continue hearing aids until age 5",
+          "hi": "5 वर्ष तक केवल हियरिंग एड जारी रखें"
+        },
+        {
+          "en": "Speech therapy alone without device",
+          "hi": "बिना उपकरण केवल स्पीच थेरेपी दें"
+        },
+        {
+          "en": "Short oral corticosteroid trial",
+          "hi": "थोड़े दिन मौखिक स्टेरॉयड परीक्षण"
+        }
+      ],
+      "a": 0,
+      "why": {
+        "en": "Prelingual profound bilateral loss with inadequate hearing-aid benefit warrants urgent cochlear implant evaluation while language pathways remain plastic. Waiting until age 5 (the nearest wrong option) misses the critical period for spoken language development.",
+        "hi": "हियरिंग एड से अपर्याप्त लाभ वाले भाषा-पूर्व पूर्ण बहरेपन में तुरंत कॉक्लियर इम्प्लांट आकलन चाहिए जब भाषा मार्ग लचीले हैं। 5 वर्ष तक इंतज़ार करना (निकटतम गलत विकल्प) बोली जाने वाली भाषा का महत्वपूर्ण समय गँवा देता है।"
+      }
+    }
+  ],
+  "test": {
+    "mcqTopic": "hearing-tests"
+  },
+  "glossary": [
+    "en3-ehdi"
+  ],
+  "sources": [
+    "Joint Committee on Infant Hearing. Year 2019 Position Statement: Principles and Guidelines for Early Hearing Detection and Intervention Programs (2019). https://www.jcih.org/JCIH_2019_Executive_Summary.pdf",
+    "World Health Organization. World Report on Hearing (2021). https://www.who.int/publications/i/item/world-report-on-hearing",
+    "Government of India, DEPwD (MoSJE). ADIP Scheme portal (cochlear implant assistance) and Lok Sabha Unstarred Question 3003 (08 Aug 2023). https://adip.depwd.gov.in/"
+  ]
+}

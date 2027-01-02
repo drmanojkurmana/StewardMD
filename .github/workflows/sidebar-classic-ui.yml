@@ -1,0 +1,44 @@
+name: Sidebar classic UI
+# Owner 2026-12-16: the phone drawer broke words ("Special / ty", "gmail.co / m") and looked like a stack of cards.
+# This runs test/run-sidebar-classic-ui.mjs in a real headless Chrome as four phones and three iPads, light and dark,
+# and keeps pictures of main next to the branch for the PR.
+on:
+  pull_request:
+    branches: [main]
+    paths: ['home.js', 'settings-v2.css', 'sidebar-redesign.js', 'redesign-system.css', 'pro-badge.js', 'index.html', 'test/run-sidebar-classic-ui.mjs', 'test/print-shots.mjs', '.github/workflows/sidebar-classic-ui.yml']
+  push:
+    branches: [main]
+    paths: ['home.js', 'settings-v2.css', 'sidebar-redesign.js', 'redesign-system.css', 'pro-badge.js', 'test/run-sidebar-classic-ui.mjs', '.github/workflows/sidebar-classic-ui.yml']
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CHROME: /usr/bin/google-chrome
+      CHROME_FLAGS: --no-sandbox --disable-dev-shm-usage
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Sidebar on phones and iPads
+        run: SMALL_SHOTS=1 SHOT_DIR=test-output/sidebar-classic node test/run-sidebar-classic-ui.mjs
+      - uses: actions/checkout@v4
+        if: always() && github.event_name == 'pull_request'
+        with:
+          ref: main
+          path: before-main
+      - name: Before pictures (main)
+        if: always() && github.event_name == 'pull_request'
+        run: cp test/run-sidebar-classic-ui.mjs before-main/test/ && SMALL_SHOTS=1 BEFORE_ROOT="$PWD/before-main" SHOT_DIR=test-output/sidebar-classic node before-main/test/run-sidebar-classic-ui.mjs
+      - name: Small copies of the key pictures in the log
+        if: always()
+        run: node test/print-shots.mjs test-output/sidebar-classic '(phone-(393x852|320x568)-(light|dark)|ipad-1024x1366-(light|dark)|phone-393x852-light-sidebar-longspecialty)'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sidebar-classic-screens
+          path: test-output/sidebar-classic/
+          if-no-files-found: ignore

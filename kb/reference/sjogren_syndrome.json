@@ -1,6 +1,7 @@
 {
   "id": "sjogren_syndrome",
   "name": "Sjögren syndrome",
+  "hyTerms": ["keratoconjunctivitis sicca","xerostomia","lacrimal and salivary glands","rheumatoid arthritis","Raynaud phenomenon","parotid gland swelling","cutaneous vasculitis","Anti-Ro/SSA","anti-La/SSB","rheumatoid factor","Schirmer test","ocular surface staining","focal lymphocytic sialadenitis","B-cell non-Hodgkin lymphoma","MALT lymphoma","neonatal lupus","congenital heart block","renal tubular acidosis","interstitial nephritis","mononeuritis multiplex","interstitial lung disease","hypergammaglobulinaemia","pilocarpine","cevimeline","hydroxychloroquine","rituximab","cryoglobulinaemia","labial minor salivary gland biopsy","punctal occlusion","topical ciclosporin"],
   "aliases": [
     "SS",
     "sicca syndrome",
@@ -108,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of sjögren syndrome."
+    },
+    {
+      "id": "sjogren_syndrome-sjo-gren-disease-syndrome-total-management-eular-2020-bsr-2024-acr-eular",
+      "title": "Sjögren Disease (Syndrome) Total Management (EULAR 2020 / BSR 2024 / ACR-EULAR)",
+      "page": "/kb/pathways/sjo-gren-disease-syndrome-total-management-eular-2020-bsr-2024-acr-eular.html"
     }
   ],
   "tables": [
@@ -466,6 +472,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "sjogren-syndrome-fig1",
+      "type": "image",
+      "title": "Sjögren Syndrome Clinical Presentation",
+      "src": "v1/kb/media/sjogren-syndrome-fig1.webp",
+      "alt": "Illustration depicting parotid gland enlargement, keratoconjunctivitis sicca with a tear test strip, oral xerostomia and dental caries, accompanied by a salivary gland histology inset showing focal lymphocytic sialadenitis.",
+      "caption": "Parotid enlargement, keratoconjunctivitis sicca, xerostomia, and focal lymphocytic sialadenitis. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

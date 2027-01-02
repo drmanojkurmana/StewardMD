@@ -1,6 +1,7 @@
 {
   "id": "hepatic_angiosarcoma",
   "name": "hepatic angiosarcoma",
+  "hyTerms": ["hepatic sinusoidal endothelial cells","primary malignant mesenchymal tumour","vinyl chloride monomer","inorganic arsenic","thorotrast","anastomosing vascular channels","consumptive coagulopathy","spontaneous tumour rupture","haemoperitoneum","multifocal hypervascular lesions","CD31","CD34","ERG","factor VIII-related antigen","cavernous haemangioma","hepatic epithelioid haemangioendothelioma","peliosis hepatis","anthracycline-based chemotherapy","doxorubicin","taxane","transarterial embolisation","pulmonary metastases","portal hypertension","hepatic decompensation","sinusoidal framework","spindle-cell areas","hepatic plates","liver transplantation","rapid recurrence","specialist sarcoma and hepatobiliary multidisciplinary team"],
   "aliases": [
     "liver angiosarcoma",
     "hepatic haemangiosarcoma"
@@ -111,6 +112,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of hepatic angiosarcoma."
+    },
+    {
+      "id": "hepatic_angiosarcoma-soft-tissue-sarcoma-gist-total-management-decision-tree",
+      "title": "Soft Tissue Sarcoma & GIST Total Management Decision Tree",
+      "page": "/kb/pathways/soft-tissue-sarcoma-gist-total-management-decision-tree.html"
     }
   ],
   "tables": [
@@ -440,6 +446,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "hepatic-angiosarcoma-fig1",
+      "type": "image",
+      "title": "Hepatic Angiosarcoma CT Appearance",
+      "src": "v1/kb/media/hepatic-angiosarcoma-fig1.webp",
+      "alt": "Arterial and portal venous CT showing multifocal hypervascular necrotic liver masses",
+      "caption": "Dual phase CT of multifocal hypervascular necrotic hepatic masses. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

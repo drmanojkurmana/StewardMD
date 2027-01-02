@@ -3,7 +3,7 @@
  "module": "med-diabetes-complications",
  "subject": "medicine",
  "title": "Management of Diabetic Ketoacidosis",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "Diabetic ketoacidosis requires three criteria for diagnosis: hyperglycaemia or known diabetes, positive blood **beta-hydroxybutyrate** or urine ketones, and metabolic acidosis with low pH or **bicarbonate**. Clinical features include polyuria, vomiting, and Kussmaul breathing. Always investigate for common precipitants like infection, missed insulin, or recent SGLT2 inhibitor use.",
@@ -160,6 +160,58 @@
       "High risk of delay"
      ]
     }
+   }
+  },
+  {
+   "tx": "The diagram traces how **SGLT2 inhibitors** cause ketoacidosis despite near normal glucose. Blockade in the proximal tubule spills glucose into urine, so blood sugar looks reassuring. The resulting fall in insulin relative to glucagon drives **lipolysis** in fat, releasing fatty acids that the liver turns into ketones through **ketogenesis**. The exam trap is **euglycaemic DKA**: always check ketones in any unwell patient taking these drugs, even when glucose is normal.",
+   "say": "This image shows why SGLT2 inhibitors can cause ketoacidosis with normal glucose. The drug makes the kidney spill glucose into urine, so blood sugar looks fine. Low insulin relative to glucagon then drives fat breakdown, and the liver converts the released fatty acids into ketones. Because glucose is normal, the diagnosis is easy to miss. Always test for ketones in any unwell patient taking these drugs, and remember that insulin plus dextrose treatment is needed to clear the acidosis without causing low blood sugar.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/med-diabetes-complications-gen1.webp",
+    "alt": "A three panel diagram links kidney glucose loss, fat breakdown and liver ketone production leading to ketoacidosis with near normal glucose.",
+    "caption": "SGLT2 driven ketoacidosis from glucose loss to ketone buildup, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Diabetic ketoacidosis needs hyperglycaemia or known diabetes, ketones and metabolic acidosis. Check potassium before insulin. Below 3.5 mmol/L, withhold insulin and replace potassium first. Give fixed rate intravenous insulin at 0.1 units/kg/h, add dextrose when glucose falls below 250 mg/dL, and continue until ketones fall below 0.6 mmol/L and pH normalises. Give basal insulin one to two hours before stopping the infusion. Always check ketones in unwell patients on SGLT2 inhibitors, even with normal glucose.",
+   "say": "High-yield for the exam. Diabetic ketoacidosis needs hyperglycaemia or known diabetes, ketones and metabolic acidosis. Check potassium before insulin. Below three point five, withhold insulin and replace potassium first. Give fixed rate intravenous insulin, add dextrose when glucose falls below two hundred and fifty, and continue until ketones fall below zero point six and pH normalises. Give basal insulin one to two hours before stopping the infusion. Always check ketones in unwell patients on SGLT2 inhibitors, even with normal glucose.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "DKA diagnostic triad",
+      "Hyperglycaemia, ketones and metabolic acidosis"
+     ],
+     [
+      "Potassium below threshold",
+      "Withhold insulin and replace potassium first"
+     ],
+     [
+      "Fixed rate insulin",
+      "Start intravenous infusion and monitor ketones"
+     ],
+     [
+      "Dextrose trigger",
+      "Add when glucose falls below 250"
+     ],
+     [
+      "Resolution marker",
+      "Ketones below 0.6 and pH normalised"
+     ],
+     [
+      "Transition rule",
+      "Basal insulin one to two hours before stopping"
+     ],
+     [
+      "Euglycaemic DKA clue",
+      "Normal glucose in unwell SGLT2 inhibitor user"
+     ]
+    ]
    }
   }
  ],

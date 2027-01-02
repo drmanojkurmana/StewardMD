@@ -1,6 +1,7 @@
 {
   "id": "pulmonary_sequestration",
   "name": "pulmonary sequestration",
+  "hyTerms": ["accessory lung bud","primitive foregut","systemic arterial supply","intralobar","extralobar","mucus stasis","high-output cardiac strain","haemoptysis","non-functioning lung tissue","descending thoracic","abdominal aorta","posterobasal segment","left lower lobe","pulmonary veins","systemic veins","azygos","CT angiography","anomalous systemic feeding vessel","congenital diaphragmatic hernia","congenital pulmonary airway malformation","hybrid lesions","cardiac defects","lobectomy","simple excision","catheter embolisation","catastrophic haemorrhage","high-output cardiac failure","hydrops","mediastinal shift","Recurrent lower-lobe pneumonia","Doppler ultrasound","Echocardiography","Digital subtraction angiography","Bronchogenic cyst","neuroblastoma","Congenital lobar emphysema","Bronchial atresia"],
   "aliases": [
     "bronchopulmonary sequestration",
     "accessory lung"
@@ -110,6 +111,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of pulmonary sequestration."
+    },
+    {
+      "id": "pulmonary_sequestration-pulmonary-sequestration-cpam-total-management-aps-ats-ers",
+      "title": "Pulmonary Sequestration & CPAM Total Management (APS / ATS / ERS)",
+      "page": "/kb/pathways/pulmonary-sequestration-cpam-total-management-aps-ats-ers.html"
     }
   ],
   "tables": [
@@ -459,6 +465,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "pulmonary-sequestration-fig1",
+      "type": "image",
+      "title": "Pulmonary Sequestration Subtypes",
+      "src": "v1/kb/media/pulmonary-sequestration-fig1.webp",
+      "alt": "Diagrams comparing intralobar sequestration with shared visceral pleura and pulmonary venous drainage against extralobar sequestration with separate pleura and systemic azygos venous drainage, both receiving anomalous systemic arterial supply from aorta.",
+      "caption": "Thoracic illustrations comparing arterial supply and venous drainage of pulmonary sequestrations. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

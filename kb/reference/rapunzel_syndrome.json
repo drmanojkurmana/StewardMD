@@ -1,6 +1,7 @@
 {
   "id": "rapunzel_syndrome",
   "name": "Rapunzel syndrome (trichobezoar)",
+  "hyTerms": ["trichobezoar","trichophagia","trichotillomania","tail extending through the pylorus","young females","palpable abdominal mass","epigastric pain","early satiety","halitosis","weight loss","gastric ulceration","small-bowel tail","Upper endoscopy","CT of the abdomen","mobile intraluminal filling defect","iron studies","Surgical removal","laparotomy","habit-reversal behavioural therapy","SSRI","phytobezoar","pharmacobezoar","Gastric outlet obstruction","intussusception or pancreatitis"],
   "aliases": [
     "trichobezoar with tail",
     "gastric trichobezoar",
@@ -104,6 +105,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of rapunzel syndrome (trichobezoar)."
+    },
+    {
+      "id": "rapunzel_syndrome-gastric-bezoar-rapunzel-syndrome-total-management-asge-esge-acg",
+      "title": "Gastric Bezoar & Rapunzel Syndrome Total Management (ASGE / ESGE / ACG)",
+      "page": "/kb/pathways/gastric-bezoar-rapunzel-syndrome-total-management-asge-esge-acg.html"
     }
   ],
   "tables": [
@@ -386,6 +392,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "rapunzel-syndrome-fig1",
+      "type": "image",
+      "title": "Rapunzel Syndrome Trichobezoar Pathology",
+      "src": "v1/kb/media/rapunzel-syndrome-fig1.webp",
+      "alt": "Cutaway illustration of stomach and duodenum showing a gastric trichobezoar with mucosal ulceration and a hair tail extending into the jejunum, alongside an axial CT demonstrating a mottled intragastric mass.",
+      "caption": "Gastrointestinal diagram and CT showing gastric trichobezoar with small bowel extension. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

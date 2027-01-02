@@ -1,6 +1,7 @@
 {
   "id": "theophylline_toxicity",
   "name": "Theophylline toxicity",
+  "hyTerms": ["methylxanthine","phosphodiesterase","cyclic adenosine monophosphate","adenosine receptors","endogenous catecholamines","beta-adrenergic stimulation","narrow therapeutic window","chronic toxicity","tachycardia","recurrent or refractory","Slow-release preparations","Multiple-dose activated charcoal","haemodialysis","hypokalaemia","hypomagnesaemia","hyperglycaemia","lactic acidosis","intracellular potassium shift","Serial serum theophylline concentrations","modified-release preparations","continuous cardiac monitoring","Paracetamol and salicylate levels","Sympathomimetic poisoning","Caffeine or other methylxanthine toxicity","Thyroid storm","Salicylate poisoning","Serotonin syndrome","phenytoin is ineffective","benzodiazepines then barbiturates","whole-bowel irrigation","enterohepatic recirculation"],
   "aliases": [
     "theophylline poisoning",
     "theophylline overdose",
@@ -64,10 +65,10 @@
     "crossLinks": [],
     "management": [
       "Stop theophylline and give multi-dose activated charcoal to enhance elimination by interrupting enterohepatic recirculation, with whole-bowel irrigation considered for modified-release preparations",
-      "Correct metabolic disturbance — replace potassium (recognising it reflects intracellular shift) and magnesium, and treat hypoglycaemia or acidosis",
+      "Correct metabolic disturbance: replace potassium (recognising it reflects intracellular shift) and magnesium, and treat hypoglycaemia or acidosis",
       "Control seizures with benzodiazepines then barbiturates; phenytoin is ineffective and should be avoided",
       "Give antiemetics for the prominent vomiting and treat tachyarrhythmias, using a beta-blocker cautiously for beta-adrenergic-driven supraventricular arrhythmia with haemodynamic compromise",
-      "Institute haemodialysis for severe poisoning — refractory seizures, life-threatening arrhythmia, markedly elevated or rising concentrations, or chronic toxicity in vulnerable patients",
+      "Institute haemodialysis for severe poisoning: refractory seizures, life-threatening arrhythmia, markedly elevated or rising concentrations, or chronic toxicity in vulnerable patients",
       "Measure serial theophylline concentrations, especially with slow-release preparations where absorption is delayed and prolonged",
       "Manage in a monitored critical care setting with continuous cardiac monitoring and early escalation"
     ]
@@ -110,6 +111,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of theophylline toxicity."
+    },
+    {
+      "id": "theophylline_toxicity-theophylline-toxicity-total-management-extrip-goldfrank-toxbase",
+      "title": "Theophylline Toxicity Total Management (EXTRIP / Goldfrank / ToxBase)",
+      "page": "/kb/pathways/theophylline-toxicity-total-management-extrip-goldfrank-toxbase.html"
     }
   ],
   "tables": [

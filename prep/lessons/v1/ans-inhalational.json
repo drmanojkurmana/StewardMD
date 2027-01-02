@@ -3,7 +3,7 @@
  "module": "ans-inhalational",
  "subject": "anaesthesia",
  "title": "Inhalational anaesthetic agents: key pharmacology for exams",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "Inhalational agents work through their **partial pressure** in the brain. The **minimum alveolar concentration** (MAC) is the alveolar concentration that stops movement in 50 percent of patients to a standard surgical stimulus. Low MAC means high potency, so halothane (0.75) is more potent than desflurane (6.0).",
@@ -95,6 +95,17 @@
    }
   },
   {
+   "tx": "The diagram shows a flood of blue **nitrous oxide** molecules streaming from capillary blood into the alveolus, leaving the remaining **oxygen** thinned and diluted. This rapid efflux is the mechanism behind **diffusion hypoxia** when the gas is stopped abruptly. The lesson therefore pairs nitrous oxide shutdown with 100 percent oxygen, since the gas alone cannot sustain full anaesthesia and dilutes alveolar oxygen.",
+   "say": "This alveolar diagram shows nitrous oxide rushing out of capillary blood into the air sac, crowding out oxygen molecules. The image captures why stopping the gas suddenly is risky. The lesson teaches that nitrous oxide is a good analgesic but a poor muscle relaxant with a MAC of 104 percent, so it cannot maintain anaesthesia alone. Abrupt withdrawal dilutes alveolar oxygen and causes diffusion hypoxia, so the taper must include 100 percent oxygen.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/ans-inhalational-gen1.webp",
+    "alt": "The alveolar diagram shows nitrous oxide streaming from capillary blood into the air sac while oxygen molecules thin out.",
+    "caption": "Nitrous oxide flux into the alveolus diluting oxygen, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "**Xenon** has a very low blood gas coefficient (0.115), so induction and emergence are rapid. It is non-explosive, environmentally safe and does not trigger malignant hyperthermia, but it is costly and has low potency. Its high density raises the work of breathing. **Sevoflurane** and **desflurane** are preferred for day care because they allow fast, controllable recovery.",
    "say": "Xenon has a very low blood gas coefficient, of 0.115, so induction and emergence are rapid. It is non-explosive, environmentally safe and does not trigger malignant hyperthermia, but it is costly and has low potency. Its high density raises the work of breathing. Sevoflurane and desflurane are preferred for day care because they allow fast, controllable recovery.",
    "vis": null
@@ -103,6 +114,47 @@
    "tx": "Ether is slow to induce because its blood gas coefficient is high, and it is highly inflammable, so it must not be used with diathermy. Halothane dilates the bronchi and is the inhalational agent of choice in asthmatics. Halothane, however, can precipitate **malignant hyperthermia**, and succinylcholine accentuates this. Remember that most surgery is performed in stage 3, the stage of surgical anaesthesia.",
    "say": "Ether is slow to induce because its blood gas coefficient is high, and it is highly inflammable, so it must not be used with diathermy. Halothane dilates the bronchi and is the inhalational agent of choice in asthmatics. Halothane, however, can precipitate malignant hyperthermia, and succinylcholine accentuates this. Remember that most surgery is performed in stage 3, the stage of surgical anaesthesia.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Minimum alveolar concentration MAC is the alveolar concentration that prevents skeletal muscle movement in fifty percent of patients exposed to surgical incision. MAC values are inversely proportional to anaesthetic potency, governed by lipid solubility Meyer-Overton rule. Blood-gas partition coefficient determines speed of induction and recovery: low coefficient like desflurane and sevoflurane produces rapid onset, whereas high coefficient like halothane produces slow onset. Malignant hyperthermia is triggered by volatile agents, treated with dantrolene.",
+   "say": "High-yield for the exam. Minimum alveolar concentration MAC is the alveolar concentration that prevents skeletal muscle movement in fifty percent of patients exposed to surgical incision. MAC values are inversely proportional to anaesthetic potency, governed by lipid solubility Meyer-Overton rule. Blood-gas partition coefficient determines speed of induction and recovery: low coefficient like desflurane and sevoflurane produces rapid onset, whereas high coefficient like halothane produces slow onset. Malignant hyperthermia is triggered by volatile agents, treated with dantrolene.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Minimum alveolar concentration definition",
+      "Alveolar concentration preventing movement in fifty percent patients"
+     ],
+     [
+      "Meyer-Overton rule correlation",
+      "Anaesthetic potency correlates directly with lipid solubility"
+     ],
+     [
+      "Blood-gas partition coefficient role",
+      "Lower blood solubility speeds induction and emergence"
+     ],
+     [
+      "Fastest induction volatile agent",
+      "Desflurane zero point four-two blood-gas coefficient"
+     ],
+     [
+      "Agent of choice for inhalational induction",
+      "Sevoflurane non-pungent with sweet pleasant odor"
+     ],
+     [
+      "Malignant hyperthermia triggering agents",
+      "All halogenated volatile inhalational agents and succinylcholine"
+     ],
+     [
+      "Malignant hyperthermia antidote",
+      "Dantrolene sodium two point five milligrams per kilogram"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [

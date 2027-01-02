@@ -3,7 +3,7 @@
  "module": "cm-sampling",
  "subject": "community-medicine",
  "title": "Sampling Methods and Sample Size",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "A **sampling frame** is the list from which the sample is drawn. **Probability sampling** gives every unit a known, non-zero chance of selection, and random sampling is the main example. Random here does not mean haphazard; the selection probabilities are specified in advance. Non-random methods such as **convenience** and **snowball** sampling cannot support formal inference, and quota sampling is the classic non-random method examiners test.",
@@ -87,6 +87,17 @@
    }
   },
   {
+   "tx": "The field scene shows **cluster sampling** used to check coverage in villages. In the **30 by 7** style survey, thirty groups are chosen and seven young children in each group are assessed, giving the total shown. **Multistage sampling** extends this idea across successive levels such as district, village and person. **Multiphase sampling** is different, applying different tests to the whole sample and then to smaller parts of it.",
+   "say": "Look at the workers interviewing mothers and children in the village. Thirty groups are chosen and seven young children in each group are checked, giving the total on screen. Notice how whole groups form the sample here. Compare this with sampling across levels and with testing parts of a sample.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/cm-sampling-gen1.webp",
+    "alt": "Two survey workers with clipboards interviewing seated mothers and young children outdoors in a village setting.",
+    "caption": "Field workers surveying mothers and young children in a village cluster sample of thirty groups. Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "**Sampling error** is the variation between samples drawn from the same population, and it shrinks as sample size grows. **Non-sampling errors** arise from miscalibrated instruments, observer variation, incomplete coverage and conceptual errors, and they are not reduced by a larger sample. The **design effect** adjusts sample size for clustering, so it is used in cluster and multistage designs, not in simple random sampling.",
    "say": "Sampling error is the variation between samples drawn from the same population, and it shrinks as sample size grows. Non-sampling errors arise from miscalibrated instruments, observer variation, incomplete coverage and conceptual errors, and they are not reduced by a larger sample. The design effect adjusts sample size for clustering, so it is used in cluster and multistage designs, not in simple random sampling.",
    "vis": null
@@ -95,6 +106,51 @@
    "tx": "Sample size depends on the **expected prevalence** or mean, the desired **precision**, and the chosen **confidence level**. For a prevalence study, the standard formula is n equals four times p times q divided by d squared, where d is the absolute precision and q equals one minus p. Where the design uses clusters, the **design effect** inflates this figure. Always check whether the question asks for a random or non-random method, since **quota** and **convenience sampling** are the usual distractors.",
    "say": "Sample size depends on the expected prevalence or mean, the desired precision, and the chosen confidence level, which is conventionally set at the standard level used in most studies. For a prevalence study the formula is n equals four times p times q divided by d squared, where d is the absolute precision and q equals one minus p. Where the design uses clusters, the design effect inflates this figure. Always check whether the question asks for a random or non-random method, since quota and convenience sampling are the usual distractors.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Probability sampling gives every unit a known non zero chance, while quota and convenience sampling are non random. The 30 by 7 survey checks 30 clusters of 7 children aged 12 to 23 months, totalling 210. Sample size for prevalence is n equals 4pq divided by d squared. Design effect adjusts for cluster sampling.",
+   "say": "Probability sampling gives every unit a known non zero chance, while quota and convenience sampling are non random. The 30 by 7 survey checks 30 clusters of 7 children aged 12 to 23 months, totalling 210. Sample size for prevalence is n equals 4pq divided by d squared. Design effect adjusts for cluster sampling.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Sampling frame definition",
+      "List from which sample is drawn"
+     ],
+     [
+      "Simple random sampling",
+      "Equal chance by lottery or random numbers"
+     ],
+     [
+      "Systematic sampling trap",
+      "Periodic list arrangement can bias sample"
+     ],
+     [
+      "30 by 7 survey",
+      "30 clusters, 7 children, 210 total"
+     ],
+     [
+      "Survey age group",
+      "Children aged 12 to 23 months"
+     ],
+     [
+      "Prevalence sample formula",
+      "n equals 4pq divided by d squared"
+     ],
+     [
+      "Design effect use",
+      "Inflates size for cluster designs only"
+     ],
+     [
+      "Non probability examples",
+      "Quota, convenience and snowball sampling methods"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [

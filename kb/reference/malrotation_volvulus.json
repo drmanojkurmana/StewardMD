@@ -1,6 +1,7 @@
 {
   "id": "malrotation_volvulus",
   "name": "Intestinal malrotation with midgut volvulus",
+  "hyTerms": ["rotates 270 degrees counterclockwise","superior mesenteric artery","duodenojejunal junction","peritoneal (Ladd) bands","luminal obstruction","venous congestion","arterial occlusion","infarction of bowel","narrow mesenteric base","Bilious vomiting","corkscrew appearance","whirlpool sign","urgent laparotomy","counterclockwise detorsion","Ladd procedure","Abdominal distension","Blood per rectum","bowel infarction","Haemodynamic instability","acidosis","rising lactate","abdominal radiograph","appendicectomy","Upper gastrointestinal contrast study","corkscrew pattern","Abdominal ultrasound","paucity of distal gas","Contrast enema","Blood gas","Duodenal atresia","Jejunoileal atresia","Necrotising enterocolitis","Hirschsprung disease","Incarcerated inguinal hernia","nasogastric decompression","broad-spectrum intravenous antibiotics","second-look laparotomy","short-bowel syndrome","parenteral nutrition"],
   "aliases": [
     "malrotation",
     "midgut volvulus",
@@ -110,6 +111,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of intestinal malrotation with midgut volvulus."
+    },
+    {
+      "id": "malrotation_volvulus-intestinal-malrotation-midgut-volvulus-total-management-apsa-baps-iap",
+      "title": "Intestinal Malrotation & Midgut Volvulus Total Management (APSA / BAPS / IAP)",
+      "page": "/kb/pathways/intestinal-malrotation-midgut-volvulus-total-management-apsa-baps-iap.html"
     }
   ],
   "tables": [
@@ -430,6 +436,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "malrotation-volvulus-fig1",
+      "type": "image",
+      "title": "Midgut Volvulus Contrast Study",
+      "src": "v1/kb/media/malrotation-volvulus-fig1.webp",
+      "alt": "Contrast radiograph showing abnormal duodenojejunal junction and corkscrew jejunum, Doppler whirlpool inset",
+      "caption": "Upper GI contrast showing corkscrew jejunum with whirlpool sign. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

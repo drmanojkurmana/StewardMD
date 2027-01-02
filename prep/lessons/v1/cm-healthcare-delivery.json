@@ -3,7 +3,7 @@
  "module": "cm-healthcare-delivery",
  "subject": "community-medicine",
  "title": "Health care delivery system in India: levels, workers and norms",
- "minutes": 5,
+ "minutes": 6,
  "steps": [
   {
    "tx": "The **ANM** (female health worker) and the **male health worker** (multipurpose worker) are posted at the sub centre, with one ANM covering about 5000 in plains. The ANM provides maternal and child health care, ensures at least three antenatal visits, and supervises local dais. The **health assistant** supervises six health workers and is posted at the PHC. The **Anganwadi worker** works at village level, serving 400 to 800 people in plains and 300 to 800 in hilly areas.",
@@ -40,6 +40,17 @@
    }
   },
   {
+   "tx": "An **ANM** measures blood pressure of a seated mother at a desk while entering the reading in the open **sub centre** register, with a child beside her. The ANM is the female health worker posted at the sub centre for **maternal and child health**, including at least three **antenatal visits**. The scene shows routine clinic recording in action.",
+   "say": "An ANM checks blood pressure of a mother at a sub centre desk and records it in the open register. The ANM is the female health worker posted at the sub centre for maternal and child care, including antenatal visits and supervision of local dais.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/cm-healthcare-delivery-gen1.webp",
+    "alt": "An ANM measures blood pressure of a seated mother at a desk while recording in the open sub centre register.",
+    "caption": "ANM records blood pressure during a sub centre clinic Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "In the urban model, the **Urban Social Health Activist** (USHA) serves 1000 to 2500 people as a link between the **Urban Primary Health Centre** and slum households. Urban health posts are typed by population: Type A under 5000, Type B 5000 to 10000, Type C 10000 to 25000 and Type D 25000 to 50000. Only Type D has a medical officer and is attached to a hospital for sterilisation, MTP and referral.",
    "say": "In the urban model, the Urban Social Health Activist, or USHA, serves 1000 to 2500 people as a link between the Urban Primary Health Centre and slum households. Urban health posts are typed by population: Type A under 5000, Type B 5000 to 10000, Type C 10000 to 25000 and Type D 25000 to 50000. Only Type D has a medical officer and is attached to a hospital for sterilisation, MTP and referral.",
    "vis": {
@@ -59,6 +70,51 @@
    "tx": "Remember the key impact measure for ASHA performance: **reduction in infant mortality** is the impact indicator, while counts of meetings or deliveries are process or output measures. Basic kit B at the sub centre holds paracetamol, albendazole, methylergometrine and povidone iodine ointment, while kit A holds ORS, zinc and cotrimoxazole. Indian (NRHM and IPHS) norms should be used for exam answers.",
    "say": "Remember the key impact measure for ASHA performance: reduction in infant mortality is the impact indicator, while counts of meetings or deliveries are process or output measures. Basic kit B at the sub centre holds paracetamol, albendazole, methylergometrine and povidone iodine ointment, while kit A holds ORS, zinc and cotrimoxazole. Indian NRHM and IPHS norms should be used for exam answers.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: The ANM and male health worker are posted at the sub centre, one per 5000 people in plains. The health assistant at the PHC supervises six health workers. A first referral unit needs 24 hour delivery care, caesarean section and blood storage. Reduction in infant mortality is the impact indicator for ASHA performance.",
+   "say": "High-yield for the exam. The ANM and male health worker are posted at the sub centre, one per 5000 people in plains. The health assistant at the PHC supervises six health workers. A first referral unit needs 24 hour delivery care, caesarean section and blood storage. Reduction in infant mortality is the impact indicator for ASHA performance.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "ANM posting and norm",
+      "Sub centre, one per 5000 plains"
+     ],
+     [
+      "Male health worker posting",
+      "Sub centre, one per 5000 plains"
+     ],
+     [
+      "Health assistant role",
+      "At PHC, supervises six health workers"
+     ],
+     [
+      "Anganwadi worker norm",
+      "Village level, 400 to 800 plains"
+     ],
+     [
+      "USHA population norm",
+      "1000 to 2500 people in urban areas"
+     ],
+     [
+      "First referral unit must have",
+      "24 hour delivery, caesarean, blood storage"
+     ],
+     [
+      "ASHA impact indicator",
+      "Reduction in infant mortality"
+     ],
+     [
+      "Sub centre Kit A contents",
+      "ORS, zinc and cotrimoxazole"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [

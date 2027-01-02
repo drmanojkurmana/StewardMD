@@ -3,7 +3,7 @@
  "module": "cm-demography",
  "subject": "community-medicine",
  "title": "Demographic cycle and population indicators",
- "minutes": 7,
+ "minutes": 8,
  "steps": [
   {
    "tx": "The **demographic cycle** describes how a population moves from high birth and death rates to low birth and death rates. It has five stages. Stage one is high stationary, where births and deaths both stay high and cancel out. Stage two is early expanding, where death rate falls first while birth rate stays high. Stage three is late expanding, where both rates fall but births still exceed deaths. India is currently in this late expanding phase.",
@@ -150,6 +150,17 @@
    }
   },
   {
+   "tx": "The pyramid highlights the **demographic dividend** as a broad working age band between smaller young and old groups. The **dependency ratio** compares the under 15 plus over 65 groups with the **15 to 64 cohort**. A large working share opens a **demographic window** after fertility falls. Rising longevity later raises the ratio again toward a demographic burden.",
+   "say": "The pyramid shows why the working age share matters. The broad middle band marks the demographic dividend window, when many adults support relatively few young and old dependants. The under 15 and over 65 groups form the numerator of the dependency ratio, while ages 15 to 64 form the denominator. Falling fertility opens the window, and rising longevity later closes it.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/cm-demography-gen1.webp",
+    "alt": "A glowing age pyramid shows broad working age bands between smaller young and old groups.",
+    "caption": "Population pyramid showing dividend window and dependent groups Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Fertility indicators differ in their denominators. The **crude birth rate** uses the whole mid-year population. The **general fertility rate** uses only women aged 15 to 44 or 49, so it is a better measure of fertility. The **total fertility rate** gives the approximate completed family size. The **gross reproduction rate** counts only daughters, assuming no mortality, while the **net reproduction rate** also allows for mortality. A net reproduction rate of 1 corresponds to the two-child norm.",
    "say": "Fertility indicators differ in their denominators. The crude birth rate uses the whole mid-year population. The general fertility rate uses only women aged 15 to 44 or 49, so it is a better measure of fertility. The total fertility rate gives the approximate completed family size. The gross reproduction rate counts only daughters, assuming no mortality, while the net reproduction rate also allows for mortality. A net reproduction rate of 1 corresponds to the two-child norm.",
    "vis": null
@@ -158,6 +169,51 @@
    "tx": "Census and sex indicators are frequently tested. The **child sex ratio** counts **girls per 1000 boys** aged zero to six, and a low value signals strong son preference. The **literacy rate** uses the population aged seven years and above as denominator, whereas the **crude literacy rate** uses the whole population. The **Sample Registration System** supplies birth and death rates between censuses.",
    "say": "Census and sex indicators are frequently tested. The child sex ratio counts girls per 1000 boys aged zero to six, and a low value signals strong son preference. The literacy rate uses the population aged seven years and above as denominator, whereas the crude literacy rate uses the whole population. The Sample Registration System supplies birth and death rates between censuses.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: The demographic cycle has five stages, and India is currently in the late expanding third stage. The demographic gap is crude birth rate minus crude death rate. Growth above two percent yearly is explosive, and the rule of seventy gives doubling time. Net reproduction rate of one means replacement, corresponding to the two child norm.",
+   "say": "High-yield for the exam: The demographic cycle has five stages, and India is currently in the late expanding third stage. The demographic gap is crude birth rate minus crude death rate. Growth above two percent yearly is explosive, and the rule of seventy gives doubling time. Net reproduction rate of one means replacement, corresponding to the two child norm.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Demographic cycle stages",
+      "Five stages from high stationary to declining"
+     ],
+     [
+      "Current Indian stage",
+      "Stage three, late expanding phase"
+     ],
+     [
+      "Demographic gap definition",
+      "Crude birth rate minus crude death rate"
+     ],
+     [
+      "Explosive growth threshold",
+      "Growth rate above two percent per year"
+     ],
+     [
+      "Rule of seventy",
+      "Doubling time equals seventy divided by growth rate"
+     ],
+     [
+      "Dependency ratio numerator",
+      "Age under fifteen plus above sixty five"
+     ],
+     [
+      "Child sex ratio definition",
+      "Girls per thousand boys aged zero to six"
+     ],
+     [
+      "Literacy rate denominator",
+      "Population aged seven years and above"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [

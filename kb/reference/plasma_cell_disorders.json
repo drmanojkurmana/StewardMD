@@ -1,6 +1,7 @@
 {
   "id": "plasma_cell_disorders",
   "name": "Plasma Cell Disorders (MGUS, Waldenström)",
+  "hyTerms": ["monoclonal expansion","M component","hyperdiploidy","14q32 translocations","t(11;14)","t(4;14)","MYD88 L265P","CXCR4 mutations","monoclonal light chain","monoclonal gammopathies","plasma cell dyscrasias","kappa/lambda free light chain ratio","serum M-protein >15 g/L","Serum protein electrophoresis (SPEP)","Bence Jones","hyperviscosity syndrome","IgM-secreting lymphoplasmacytoid cells","myelin-associated glycoprotein","anti-MAG positive","POEMS syndrome","sclerotic bone lesions","Macroglossia","periorbital","CRAB","Bone lytic lesions","light chain cast nephropathy","low-voltage ECG","pseudo-infarct pattern","M-protein <30 g/L","IgM flare","decreased anion gap","Pseudohyponatremia","free light chain ratio","VEGF level","Congo red staining"],
   "system": "Oncology / Hematology",
   "class": "non_infective",
   "chapter": 116,
@@ -82,12 +83,12 @@
       "Do not equate a monoclonal protein with malignancy: distinguish MGUS (clonal marrow plasma cells <10%, M-protein <30 g/L, no myeloma-defining events/amyloidosis) from multiple myeloma, which requires marrow plasmacytosis and myeloma-defining events / CRAB end-organ damage (Harrison 22e p.887-888).",
       "SPEP/UPEP are useful in myeloma but are NOT adequate screening tests for AL amyloidosis, because the clonal light chain is often insufficient to produce an M-spike; use serum/urine immunofixation and free light chain assay (>90% positive) (Harrison 22e ch.117 p.897).",
       "A monoclonal protein alone is not diagnostic of amyloidosis since MGUS is common in older patients; when MGUS coexists with biopsy-proven amyloidosis, AL type must be ruled out and 'smoldering myeloma' patients should be screened for AL (Harrison 22e ch.117 p.897).",
-      "WM does not cause bone lesions or hypercalcemia (unlike myeloma); large IgM paraprotein causes little renal excretion so renal disease is uncommon (~20% excrete light chains)—reserve the diagnosis of IgM myeloma for lytic bone lesions with CD138+ plasma cells and t(11;14) (Harrison 22e p.893).",
+      "WM does not cause bone lesions or hypercalcemia (unlike myeloma); large IgM paraprotein causes little renal excretion so renal disease is uncommon (~20% excrete light chains): reserve the diagnosis of IgM myeloma for lytic bone lesions with CD138+ plasma cells and t(11;14) (Harrison 22e p.893).",
       "Suspected cryoglobulin: draw blood into a warm syringe and transport in warm water to avoid errors in quantitation (Harrison 22e p.893).",
-      "Rituximab can produce an IgM flare in WM—use plasmapheresis first or initially withhold rituximab in patients with high IgM levels (Harrison 22e p.894).",
+      "Rituximab can produce an IgM flare in WM: use plasmapheresis first or initially withhold rituximab in patients with high IgM levels (Harrison 22e p.894).",
       "Pseudohyponatremia and a decreased anion gap can occur in myeloma because the cationic M component retains chloride and displaces serum water (Harrison 22e p.887)."
     ],
-    "severityClassification": "MGUS vs smoldering (asymptomatic) myeloma vs symptomatic multiple myeloma per IMWG criteria (Harrison Table 116-1). MGUS: non-IgM serum M-protein <30 g/L, clonal marrow plasma cells <10%, no myeloma-defining events/amyloidosis. Smoldering MM: serum M-protein (IgG/IgA) >=30 g/L or urine M-protein >=500 mg/24h and/or clonal marrow plasma cells 10-60%, without myeloma-defining events. Symptomatic MM: clonal plasma cells (or plasmacytoma) plus a myeloma-defining event—CRAB end-organ damage (hyperCalcemia, Renal insufficiency, Anemia, Bone lesions) or a biomarker of malignancy (clonal marrow plasma cells >=60%, involved:uninvolved serum free light chain ratio >=100, or >1 focal MRI lesion). POEMS requires polyneuropathy + monoclonal plasma cell disorder + (sclerotic bone lesions / Castleman's / elevated VEGF) + an additional system feature.",
+    "severityClassification": "MGUS vs smoldering (asymptomatic) myeloma vs symptomatic multiple myeloma per IMWG criteria (Harrison Table 116-1). MGUS: non-IgM serum M-protein <30 g/L, clonal marrow plasma cells <10%, no myeloma-defining events/amyloidosis. Smoldering MM: serum M-protein (IgG/IgA) >=30 g/L or urine M-protein >=500 mg/24h and/or clonal marrow plasma cells 10-60%, without myeloma-defining events. Symptomatic MM: clonal plasma cells (or plasmacytoma) plus a myeloma-defining event; CRAB end-organ damage (hyperCalcemia, Renal insufficiency, Anemia, Bone lesions) or a biomarker of malignancy (clonal marrow plasma cells >=60%, involved:uninvolved serum free light chain ratio >=100, or >1 focal MRI lesion). POEMS requires polyneuropathy + monoclonal plasma cell disorder + (sclerotic bone lesions / Castleman's / elevated VEGF) + an additional system feature.",
     "references": [
       "Harrison 22e p.883",
       "Harrison 22e p.884",
@@ -141,6 +142,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of plasma cell disorders (mgus, waldenström)."
+    },
+    {
+      "id": "plasma_cell_disorders-waldenstro-m-macroglobulinaemia-mgus-total-management",
+      "title": "Waldenström Macroglobulinaemia & MGUS Total Management",
+      "page": "/kb/pathways/waldenstro-m-macroglobulinaemia-mgus-total-management.html"
     }
   ],
   "tables": [
@@ -188,11 +194,6 @@
       "id": "c1",
       "label": "Harrison's Principles of Internal Medicine, 22e",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 111-2",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -664,6 +665,26 @@
           "label": "No"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "plasma-cell-disorders-fig1",
+      "type": "image",
+      "title": "Plasma cell disorders comparative features",
+      "src": "v1/kb/media/plasma-cell-disorders-fig1.webp",
+      "alt": "Comparative medical illustration showing MGUS criteria with normal end-organs versus Waldenstrom macroglobulinemia characterized by MYD88 mutation, IgM hyperviscosity, and retinal changes.",
+      "caption": "Illustration comparing MGUS bone marrow findings with Waldenstrom macroglobulinemia hyperviscosity manifestations. Illustration: StewardMD original.",
+      "ar": 1.3333
+    },
+    {
+      "id": "plasma-cell-disorders-fig2",
+      "type": "image",
+      "title": "Multiple Myeloma CRAB Drugs",
+      "src": "v1/kb/media/plasma-cell-disorders-fig2.webp",
+      "alt": "Marrow packed with clock face plasma cells, CRAB organ insets, myeloma cell drug targets.",
+      "caption": "Marrow plasmacytosis, CRAB features, IMiD proteasome CD38 mechanisms. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

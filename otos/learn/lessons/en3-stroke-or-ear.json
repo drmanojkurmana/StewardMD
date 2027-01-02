@@ -1,0 +1,265 @@
+{
+  "id": "en3-stroke-or-ear",
+  "unit": "en3",
+  "level": "mbbs",
+  "minutes": 6,
+  "review": {
+    "status": "ai_drafted",
+    "verify": [
+      "HINTS / HINTS plus sensitivity (95% vs 99%) and INFARCT mnemonic from GRACE-3 2023 and docs/otos/rules-vertigo.md rules V17 to V21",
+      "AICA vs PICA stroke traps (ipsilateral abnormal HIT + hearing loss in AICA; normal HIT in PICA) from rules V18, V28",
+      "CT sensitivity (<30 to 40%) and early MRI-DWI false-negative rate (12 to 20% in first 12 to 48 h) from rule V31"
+    ]
+  },
+  "competencies": ["EN4.17"],
+  "title": {
+    "en": "Vertigo: stroke or ear?",
+    "hi": "चक्कर: स्ट्रोक या कान?"
+  },
+  "idea": {
+    "en": "In [[en3-avs]] with continuous vertigo and spontaneous nystagmus, use the [[en3-hints]] only if trained. Any central INFARCT sign, new unilateral hearing loss, or inability to walk unaided means posterior circulation stroke until proved otherwise. Never clear vertigo with a normal CT scan.",
+    "hi": "लगातार चक्कर और स्वतः निस्टैगमस वाले [[en3-avs]] में प्रशिक्षित होने पर ही [[en3-hints]] करें। कोई भी INFARCT संकेत, नया एकतरफ़ा बहरापन या बिना सहारे न चल पाना उल्टा साबित होने तक स्ट्रोक है। सामान्य CT स्कैन से स्ट्रोक कभी खारिज न करें।"
+  },
+  "see": {
+    "diagram": "diagrams/en3-stroke-or-ear.svg",
+    "w": 480,
+    "h": 300,
+    "alt": {
+      "en": "Three dark panels showing the HINTS plus exam: head impulse test with peripheral catch-up saccade above and central locked gaze below, direction-changing nystagmus in opposite gazes, and skew deviation on alternate cover test with an ear-plus hearing badge.",
+      "hi": "HINTS प्लस जाँच दिखाने वाले तीन गहरे पैनल: ऊपर पेरिफ़ेरल कैच-अप सैकैड और नीचे सेंट्रल स्थिर दृष्टि के साथ हेड इम्पल्स टेस्ट, विपरीत दिशाओं में बदलता निस्टैगमस, और कवर टेस्ट पर वर्टिकल स्क्यू के साथ कान और प्लस का सुनने वाला चिह्न।"
+    },
+    "caption": {
+      "en": "HINTS plus red flags in acute vestibular syndrome: normal head impulse, direction-changing nystagmus, skew deviation and new hearing loss.",
+      "hi": "एक्यूट वेस्टिबुलर सिंड्रोम में HINTS प्लस के खतरे के संकेत: सामान्य हेड इम्पल्स, दिशा बदलने वाला निस्टैगमस, स्क्यू डेविएशन और नया बहरापन।"
+    },
+    "credit": "StewardMD original",
+    "hotspots": [
+      {
+        "x": 0.179,
+        "y": 0.29,
+        "label": {
+          "en": "Abnormal HIT (peripheral)",
+          "hi": "असामान्य HIT (पेरिफ़ेरल)"
+        },
+        "note": {
+          "en": "During a brisk turn toward the damaged ear, eyes drift off the target and make a visible catch-up saccade back (typical of neuritis, though AICA stroke can mimic it).",
+          "hi": "खराब कान की ओर तेज़ी से सिर घुमाने पर आँखें लक्ष्य से हटती हैं और तुरंत वापस कैच-अप सैकैड करती हैं (न्यूराइटिस में आम, पर AICA स्ट्रोक भी इसकी नकल कर सकता है)।"
+        }
+      },
+      {
+        "x": 0.179,
+        "y": 0.69,
+        "label": {
+          "en": "Normal HIT (central red flag)",
+          "hi": "सामान्य HIT (स्ट्रोक चेतावनी)"
+        },
+        "note": {
+          "en": "If eyes stay locked effortlessly on the examiner's nose in continuous AVS with nystagmus, suspect a PICA brainstem or cerebellar stroke.",
+          "hi": "लगातार चक्कर और निस्टैगमस के बावजूद यदि आँखें नाक पर स्थिर टिकी रहें, तो PICA ब्रेनस्टेम या सेरेबेलर स्ट्रोक मानें।"
+        }
+      },
+      {
+        "x": 0.5,
+        "y": 0.5,
+        "label": {
+          "en": "Direction-changing nystagmus",
+          "hi": "दिशा बदलने वाला निस्टैगमस"
+        },
+        "note": {
+          "en": "Fast phase beating right on right gaze and left on left gaze indicates brainstem or cerebellar gaze-holding failure (central).",
+          "hi": "दाएँ देखने पर दाएँ और बाएँ देखने पर बाएँ धड़कने वाला निस्टैगमस ब्रेनस्टेम या सेरेबेलम की खराबी दर्शाता है।"
+        }
+      },
+      {
+        "x": 0.821,
+        "y": 0.44,
+        "label": {
+          "en": "Skew deviation",
+          "hi": "स्क्यू डेविएशन"
+        },
+        "note": {
+          "en": "Vertical refixation of the uncovered eye during alternate cover testing points strongly to brainstem or cerebellar injury.",
+          "hi": "एक-एक आँख ढँककर हटाने पर आँख का ऊपर-नीचे खिसकना मज़बूती से ब्रेनस्टेम या सेरेबेलम की चोट बताता है।"
+        }
+      },
+      {
+        "x": 0.821,
+        "y": 0.78,
+        "label": {
+          "en": "Plus: hearing check",
+          "hi": "प्लस: सुनने की जाँच"
+        },
+        "note": {
+          "en": "Bedside finger rub checks for new acute unilateral hearing loss, raising concern for an AICA stroke involving the labyrinthine artery.",
+          "hi": "कान के पास उँगली रगड़कर नया एकतरफ़ा बहरापन जाँचें; यह लैबिरिंथाइन धमनी वाले AICA स्ट्रोक का संकेत हो सकता है।"
+        }
+      }
+    ]
+  },
+  "why": {
+    "steps": [
+      {
+        "en": "Check eligibility FIRST: HINTS is valid ONLY in acute vestibular syndrome (sudden, continuous vertigo STILL present at the bedside, lasting hours to days, with spontaneous nystagmus). Do NOT use HINTS for brief BPPV spells or resolved dizziness, and only trained examiners should rely on it.",
+        "hi": "पहले पात्रता जाँचें: HINTS केवल एक्यूट वेस्टिबुलर सिंड्रोम (अचानक, अभी मौजूद लगातार चक्कर और स्वतः निस्टैगमस) में लागू होता है। कुछ सेकंड के BPPV या ठीक हो चुके चक्कर में इसका उपयोग न करें, और केवल प्रशिक्षित चिकित्सक इस पर निर्भर हों।"
+      },
+      {
+        "en": "Remember the central red-flag mnemonic INFARCT: Impulse Normal, Fast-phase Alternating (direction-changing gaze-evoked nystagmus), Refixation on Cover Test (vertical skew deviation). ANY single central finding makes the whole exam central (stroke until proved otherwise).",
+        "hi": "खतरे के संकेतों का सूत्र INFARCT याद रखें: I-Impulse Normal, F-Fast-phase Alternating (दिशा बदलने वाला निस्टैगमस), R-Refixation on Cover Test (स्क्यू डेविएशन)। इनमें से एक भी संकेत हो तो उसे स्ट्रोक मानें।"
+      },
+      {
+        "en": "HINTS plus adds a quick bedside hearing check (finger rub each ear, then 512 Hz tuning forks if reduced). Sensitivity for posterior circulation stroke reaches about 99% with HINTS plus versus 95% with HINTS alone.",
+        "hi": "HINTS प्लस में सुनने की जाँच (फिंगर-रब और ज़रूरत पर 512 Hz ट्यूनिंग फ़ॉर्क) जोड़ते हैं। पोस्टीरियर सर्कुलेशन स्ट्रोक पकड़ने की संवेदनशीलता HINTS प्लस से लगभग 99% तक पहुँच जाती है।"
+      },
+      {
+        "en": "Know the two stroke traps: a PICA stroke classically gives a NORMAL bilateral HIT (and often severe truncal ataxia or direction-changing nystagmus). An AICA stroke infarcts the inner-ear artery, so it can give BOTH acute unilateral hearing loss AND an abnormal ipsilateral HIT mimicking neuritis or labyrinthitis.",
+        "hi": "दो स्ट्रोक जाल पहचानें: PICA स्ट्रोक में सामान्यतः दोनों तरफ HIT नॉर्मल रहता है। AICA स्ट्रोक आंतरिक कान की धमनी बंद करता है, इसलिए उसमें नया एकतरफ़ा बहरापन और असामान्य HIT दोनों होकर लैबिरिंथाइटिस की नकल कर सकते हैं।"
+      },
+      {
+        "en": "Always sit the patient up and test standing and walking if safe (severe truncal ataxia: unable to sit or walk unaided strongly predicts stroke). Screen for diplopia, dysarthria, dysphagia, limb ataxia, Horner syndrome, crossed numbness and severe new neck pain or headache (vertebral artery dissection).",
+        "hi": "सुरक्षित हो तो मरीज़ को बिठाकर और चलाकर अवश्य देखें (बिना सहारे न बैठ या चल पाना स्ट्रोक का बड़ा संकेत है)। दोहरा दिखना, बोली लड़खड़ाना, निगलने में दिक्कत, हाथ-पैर का असंतुलन, हॉर्नर सिंड्रोम और गर्दन में तेज़ नया दर्द (डिसेक्शन) जाँचें।"
+      },
+      {
+        "en": "Imaging trap 1: non-contrast CT head has poor sensitivity in the posterior fossa (often under 30 to 40%), so NEVER rule out stroke in vertigo using a normal plain CT. It only excludes haemorrhage or mass effect before thrombolysis.",
+        "hi": "इमेजिंग जाल 1: मस्तिष्क के पिछले हिस्से में बिना कॉन्ट्रास्ट CT की संवेदनशीलता बहुत कम (अक्सर 30 से 40% से कम) होती है, इसलिए सामान्य CT देखकर स्ट्रोक खारिज न करें।"
+      },
+      {
+        "en": "Imaging trap 2: early MRI with diffusion-weighted imaging (MRI-DWI) done in the first 12 to 48 hours still misses roughly 12 to 20% of posterior circulation strokes. If bedside HINTS plus or ataxia stays central despite a negative early MRI, manage as stroke and repeat MRI-DWI after 48 hours. If episodic vertigo has already resolved with vascular risk factors (suspected TIA), arrange same-day MRI/MRA or CTA head and neck plus ECG and start antiplatelets if not contraindicated.",
+        "hi": "इमेजिंग जाल 2: पहले 12 से 48 घंटे में किया गया MRI-DWI भी 12 से 20% स्ट्रोक छोड़ सकता है। यदि HINTS प्लस या चलने में अक्षमता सेंट्रल रहे तो स्ट्रोक मानकर इलाज जारी रखें और 48 घंटे बाद MRI-DWI दोहराएँ। ठीक हो चुके संदिग्ध TIA दौरों में उसी दिन MRI/MRA या CTA और ECG कराएँ।"
+      }
+    ],
+    "analogy": {
+      "en": "In acute continuous vertigo, a plain CT is like checking a dark basement with a dim matchstick; a trained HINTS plus exam shines a torch straight on the circuit breaker.",
+      "hi": "लगातार तीव्र चक्कर में सामान्य CT अंधेरे तहखाने में माचिस जलाने जैसा है; प्रशिक्षित HINTS प्लस जाँच सीधे ब्रेनस्टेम के खतरे पर रोशनी डालती है।"
+    }
+  },
+  "spot": [
+    {
+      "en": "A NORMAL head impulse test in a patient with active continuous vertigo and spontaneous nystagmus is a stroke red flag, not a reassuring sign.",
+      "hi": "लगातार चक्कर और स्वतः निस्टैगमस वाले मरीज़ में नॉर्मल हेड इम्पल्स टेस्ट आश्वस्त करने वाला नहीं बल्कि स्ट्रोक का बड़ा संकेत है।"
+    },
+    {
+      "en": "Inability to sit or walk unaided (grade 3 truncal ataxia) is an immediate red flag for cerebellar or brainstem stroke.",
+      "hi": "बिना सहारे न बैठ या चल पाना सेरेबेलर या ब्रेनस्टेम स्ट्रोक की सीधी चेतावनी है।"
+    },
+    {
+      "en": "Severe new neck pain or occipital headache with vertigo warns of vertebral artery dissection.",
+      "hi": "चक्कर के साथ गर्दन या सिर के पिछले हिस्से में तेज़ नया दर्द वर्टिब्रल आर्टरी डिसेक्शन का संकेत है।"
+    }
+  ],
+  "todo": [
+    {
+      "en": "Document blood glucose, vitals, full cranial nerves, limb coordination, bedside hearing (finger rub) and safe gait testing in every dizzy emergency patient.",
+      "hi": "चक्कर के हर आपातकालीन मरीज़ में ब्लड शुगर, वाइटल्स, कपाल तंत्रिकाएँ, अंगों का तालमेल, सुनने की जाँच और सुरक्षित चाल अवश्य दर्ज करें।"
+    },
+    {
+      "en": "If no clinician trained in HINTS is present in suspected AVS, admit and image with MRI-DWI rather than discharging on antivertigo pills.",
+      "hi": "संदिग्ध AVS में यदि HINTS में प्रशिक्षित चिकित्सक न हो तो दवा देकर घर न भेजें; भर्ती कर MRI-DWI कराएँ।"
+    }
+  ],
+  "remember": {
+    "en": "In continuous AVS with nystagmus: INFARCT (Impulse Normal, Fast-phase Alternating, Refixation on Cover Test) plus new hearing loss or inability to walk means stroke. Normal CT never excludes it, and early MRI-DWI misses 12 to 20%.",
+    "hi": "निस्टैगमस वाले लगातार AVS में INFARCT, नया बहरापन या न चल पाना स्ट्रोक है। सामान्य CT इसे खारिज नहीं करता, और शुरुआती MRI-DWI भी 12 से 20% मामले छोड़ सकता है।"
+  },
+  "check": [
+    {
+      "q": {
+        "en": "A 66-year-old hypertensive man has continuous spinning vertigo for 10 hours with spontaneous nystagmus. Head impulse test is normal on both sides. What does the normal HIT indicate?",
+        "hi": "66 वर्षीय उच्च रक्तचाप के मरीज़ को 10 घंटे से लगातार चक्कर और स्वतः निस्टैगमस है। दोनों ओर हेड इम्पल्स टेस्ट नॉर्मल है। इसका क्या मतलब है?"
+      },
+      "o": [
+        {
+          "en": "Benign vestibular neuritis confirmed",
+          "hi": "सामान्य वेस्टिबुलर न्यूराइटिस की पुष्टि"
+        },
+        {
+          "en": "High risk of posterior fossa stroke",
+          "hi": "पोस्टीरियर फ़ोसा स्ट्रोक का उच्च जोखिम"
+        },
+        {
+          "en": "Posterior canal BPPV on left side",
+          "hi": "बाईं तरफ पोस्टीरियर कैनाल BPPV"
+        },
+        {
+          "en": "Simple mild orthostatic dehydration",
+          "hi": "हल्की पानी की कमी से चक्कर"
+        }
+      ],
+      "a": 1,
+      "why": {
+        "en": "In active AVS with spontaneous nystagmus, a normal bilateral HIT shows the peripheral vestibular-ocular reflex is intact, pointing straight to a central stroke (often PICA). Confirming benign neuritis (the nearest wrong interpretation) requires an abnormal ipsilateral HIT with catch-up saccade.",
+        "hi": "लगातार AVS और स्वतः निस्टैगमस में सामान्य HIT दर्शाता है कि बाहरी संतुलन तंत्रिका ठीक है, इसलिए खतरा ब्रेनस्टेम/सेरेबेलर स्ट्रोक (अक्सर PICA) का है। सामान्य न्यूराइटिस (निकटतम गलत विकल्प) में खराब तरफ कैच-अप सैकैड मिलता है।"
+      }
+    },
+    {
+      "q": {
+        "en": "A 62-year-old diabetic man has acute continuous vertigo, an abnormal right HIT, and NEW right-sided hearing loss. Which stroke territory mimics labyrinthitis this way?",
+        "hi": "62 वर्षीय मधुमेह मरीज़ को लगातार चक्कर, असामान्य दायाँ HIT और दाएँ कान में नया बहरापन है। कौन-सा स्ट्रोक ऐसे लैबिरिंथाइटिस की नकल करता है?"
+      },
+      "o": [
+        {
+          "en": "Anterior cerebral artery infarct",
+          "hi": "एंटिरियर सेरेब्रल आर्टरी स्ट्रोक"
+        },
+        {
+          "en": "Middle cerebral artery infarct",
+          "hi": "मिडिल सेरेब्रल आर्टरी स्ट्रोक"
+        },
+        {
+          "en": "Anterior inferior cerebellar artery",
+          "hi": "एंटिरियर इन्फ़ीरियर सेरेबेलर आर्टरी"
+        },
+        {
+          "en": "Superior sagittal venous sinus clot",
+          "hi": "सुपीरियर सैजिटल साइनस थ्रॉम्बोसिस"
+        }
+      ],
+      "a": 2,
+      "why": {
+        "en": "The labyrinthine artery arises from AICA (anterior inferior cerebellar artery), so an AICA infarct damages the inner ear directly, causing sudden unilateral hearing loss and an abnormal ipsilateral HIT. MCA infarct (the nearest wrong arterial distractor) causes contralateral hemiparesis, not isolated inner-ear loss.",
+        "hi": "लैबिरिंथाइन धमनी AICA से निकलती है, इसलिए AICA स्ट्रोक आंतरिक कान को क्षति पहुँचाकर अचानक बहरापन और असामान्य HIT पैदा करता है। MCA स्ट्रोक (निकटतम गलत विकल्प) विपरीत दिशा में लकवा करता है।"
+      }
+    },
+    {
+      "q": {
+        "en": "A 70-year-old woman with skew deviation on bedside exam has a negative non-contrast CT head and a negative MRI-DWI performed 8 hours after symptom onset. What is the safest next step?",
+        "hi": "स्क्यू डेविएशन वाली 70 वर्षीय महिला का बिना कॉन्ट्रास्ट CT और लक्षण शुरू होने के 8 घंटे बाद का MRI-DWI दोनों सामान्य आए हैं। सबसे सुरक्षित अगला कदम क्या है?"
+      },
+      "o": [
+        {
+          "en": "Discharge home with oral cinnarizine",
+          "hi": "सिनारिज़ीन देकर घर भेज दें"
+        },
+        {
+          "en": "Perform bilateral Dix-Hallpike tests",
+          "hi": "दोनों तरफ डिक्स-हॉलपाइक टेस्ट करें"
+        },
+        {
+          "en": "Give high-dose oral betahistine alone",
+          "hi": "केवल हाई-डोज़ बीटाहिस्टीन दें"
+        },
+        {
+          "en": "Manage as stroke and repeat MRI-DWI",
+          "hi": "स्ट्रोक मानकर बाद में MRI-DWI दोहराएँ"
+        }
+      ],
+      "a": 3,
+      "why": {
+        "en": "Early MRI-DWI within 12 to 48 hours misses roughly 12 to 20% of posterior circulation strokes, so when central HINTS signs remain, manage as stroke and repeat MRI-DWI after 48 hours. Discharging on cinnarizine (the nearest wrong common error) risks missed brainstem infarction.",
+        "hi": "शुरुआती 12 से 48 घंटे का MRI-DWI लगभग 12 से 20% स्ट्रोक छोड़ सकता है, इसलिए सेंट्रल संकेत होने पर स्ट्रोक मानकर इलाज करें और 48 घंटे बाद MRI-DWI दोहराएँ। सिनारिज़ीन देकर घर भेजना (निकटतम गलत विकल्प) घातक चूक हो सकती है।"
+      }
+    }
+  ],
+  "test": {
+    "mcqTopic": "vertigo-vestibular"
+  },
+  "glossary": [
+    "en3-avs",
+    "en3-hints"
+  ],
+  "sources": [
+    "Edlow JA, et al. GRACE-3: acute dizziness and vertigo in the emergency department, Acad Emerg Med (2023). https://doi.org/10.1111/acem.14728",
+    "Kattah JC, et al. HINTS to diagnose stroke in the acute vestibular syndrome, Stroke (2009). https://pubmed.ncbi.nlm.nih.gov/19762709/",
+    "Newman-Toker DE, et al. HINTS outperforms ABCD2 to screen for stroke in acute continuous vertigo, Acad Emerg Med (2013). https://pubmed.ncbi.nlm.nih.gov/24127701/",
+    "StewardMD Otos rules docs/otos/rules-vertigo.md (rules V17 to V21, V28, V31)."
+  ]
+}

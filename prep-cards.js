@@ -21,7 +21,7 @@
   function grade(store, C, card, knew, today) { return C.review(store, cardDeckKey(card.deckId), card.id, C.gradeFor(!!knew), today); }
   // Where the fact came from: the section heading. No page numbers on screen (owner rule, 2026-09-24: emoji-icons.js
   // strips page locators from the rendered page); src.p stays stored for "View source".
-  function srcLine(card) { var s = card && card.src; return s && s.h ? "From your source: " + s.h : ""; }
+  function srcLine(card) { var s = card && card.src; return s && s.h ? "From your material: " + s.h : ""; }
   function nextDueText(store, cards, today) {
     var min = null;
     (cards || []).forEach(function (c) { var v = store.cards[cardDeckKey(c.deckId) + ":" + c.id]; if (v && v[3] > today && (min == null || v[3] < min)) min = v[3]; });
@@ -58,7 +58,7 @@
     var c = ss.list[ss.i];
     host.paint(host.bar("Flashcards", "Card " + (ss.i + 1) + " of " + ss.list.length, "back") + '<div class="pn-body" id="pcCardsView">' +
       '<section class="pn-panel pc-card" aria-label="Card ' + (ss.i + 1) + '"><p class="pc-front">' + esc(c.front) + "</p>" +
-      (ss.shown ? '<div class="pc-back" id="pcBack" tabindex="-1"><p>' + esc(c.back) + "</p></div>" : "") + "</section>" +
+      (ss.shown ? '<div class="pc-back" id="pcBack" tabindex="-1"><p>' + esc(c.back) + "</p>" + (G.PREP_C && G.PREP_C.srcLink ? G.PREP_C.srcLink(c) : "") + "</div>" : "") + "</section>" +
       (ss.shown ? '<div class="pn-navrow"><button type="button" class="pn-btn" data-act="c-kno">I did not</button><button type="button" class="pn-btn pri" data-act="c-kyes">I knew it</button></div>' :
         '<button type="button" class="pn-btn pri" data-act="c-kflip" id="pcFlip">Show answer</button>') +
       '<p class="pn-mut pn-small">' + esc(title) + "</p></div>", ss.shown ? "#pcBack" : "#pcFlip");

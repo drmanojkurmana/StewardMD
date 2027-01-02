@@ -1,6 +1,7 @@
 {
   "id": "lamellar_ichthyosis",
   "name": "Lamellar ichthyosis",
+  "hyTerms": ["Lamellar ichthyosis","transglutaminase-1","cornified cell envelope","stratum corneum","corneocytes","autosomal recessive congenital ichthyosis","TGM1","collodion baby","plate-like, dark brown adherent scales","Ectropion","eclabium","scarring alopecia","palmoplantar keratoderma","heat intolerance","congenital ichthyosiform erythroderma","anhidrosis","orthohyperkeratosis","thickened granular layer","Harlequin ichthyosis","X-linked ichthyosis","Netherton syndrome","Ichthyosis vulgaris","emollients","keratolytics","urea","alpha-hydroxy acids","humidified incubator","acitretin","autosomal recessive inheritance"],
   "aliases": [
     "TGM1",
     "transglutaminase-1 deficiency",
@@ -107,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of lamellar ichthyosis."
+    },
+    {
+      "id": "lamellar_ichthyosis-lamellar-harlequin-ichthyosis-arci-total-management-european-consensus-aad-bad-aap",
+      "title": "Lamellar & Harlequin Ichthyosis (ARCI) Total Management (European Consensus / AAD / BAD / AAP)",
+      "page": "/kb/pathways/lamellar-harlequin-ichthyosis-arci-total-management-european-consensus-aad-bad-aap.html"
     }
   ],
   "tables": [
@@ -458,6 +464,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "lamellar-ichthyosis-fig1",
+      "type": "image",
+      "title": "Lamellar Ichthyosis Morphology and Histopathology",
+      "src": "v1/kb/media/lamellar-ichthyosis-fig1.webp",
+      "alt": "Illustration of large dark plate-like epidermal scales alongside a skin block diagram showing massive compact orthokeratotic hyperkeratosis.",
+      "caption": "Diagram of cutaneous plate-like scales and skin cross section showing orthokeratotic hyperkeratosis. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

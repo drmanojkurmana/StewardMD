@@ -1,6 +1,7 @@
 {
   "id": "herpes_simplex",
   "name": "Herpes Simplex Virus Infection",
+  "hyTerms": ["HSV-1","HSV-2","grouped vesicles","herpes labialis","herpes genitalis","herpes gladiatorum","herpetic whitlow","acute herpetic gingivostomatitis","cervical lymphadenopathy","eczema herpeticum","unilateral temporal-lobe involvement","HSV encephalitis","empiric aciclovir","CSF PCR","falsely negative early","Tzanck smear","multinucleated epithelial giant cells","valaciclovir","famciclovir","suppressive antiviral therapy","intravenous aciclovir","anti-NMDAR","choreoathetosis","genital ulcer disease","cell-mediated immunity","lifelong latency in sensory ganglia","neurotropic DNA herpesviruses","cold sores","Disseminated/visceral HSV","Neonatal HSV"],
   "system": "Infectious Diseases",
   "class": "infective",
   "chapter": 197,
@@ -67,7 +68,8 @@
       "Harrison's 22e, Ch. 134 (Skin and Soft Tissue Infections), p.1050",
       "Harrison's 22e, Ch. 38 (Oral Manifestations of Disease), Table 38-1",
       "Harrison's 22e, encephalitis in immunocompromised hosts (HSV encephalitis), p.747",
-      "Harrison's 22e, Ch. 141 (Sexually Transmitted Infections: Overview and Clinical Approach), p.1096"
+      "Harrison's 22e, Ch. 141 (Sexually Transmitted Infections: Overview and Clinical Approach), p.1096",
+      "FDA Novel Drug Approvals for 2026: pritelivir for refractory mucocutaneous herpes simplex in immunocompromised adults, approved Oct 2026"
     ],
     "crossLinks": [],
     "management": [
@@ -75,7 +77,7 @@
       "Offer suppressive antiviral therapy for frequent or troublesome recurrences of orolabial or genital herpes",
       "Give supportive care with analgesia, oral hydration and mouth care for painful gingivostomatitis",
       "Treat suspected herpes simplex encephalitis with prompt empirical intravenous aciclovir before confirmation, given the temporal-lobe involvement and morbidity of delay",
-      "Use systemic antiviral therapy for disseminated or visceral disease, eczema herpeticum, and infection in the immunocompromised",
+      "Use systemic antiviral therapy for disseminated or visceral disease, eczema herpeticum, and infection in the immunocompromised; for lesions not responding to other therapy in immunocompromised adults, the helicase-primase inhibitor pritelivir was FDA approved in Oct 2026",
       "Counsel on transmission reduction with barrier measures and disclosure, and manage the neonatal exposure risk in maternal genital herpes",
       "Escalate urgently for central nervous system, disseminated or ophthalmic involvement and for immunocompromised hosts"
     ]
@@ -111,6 +113,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of herpes simplex virus infection."
+    },
+    {
+      "id": "herpes_simplex-herpes-simplex-virus-total-management-cdc-sti-2021-idsa-who",
+      "title": "Herpes Simplex Virus Total Management (CDC STI 2021 / IDSA / WHO)",
+      "page": "/kb/pathways/herpes-simplex-virus-total-management-cdc-sti-2021-idsa-who.html"
     }
   ],
   "tables": [
@@ -164,21 +171,6 @@
       "label": "CDC STI Treatment Guidelines 2021, Genital Herpes",
       "kind": "web",
       "url": "https://www.cdc.gov/std/treatment-guidelines/herpes.htm"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 130-7",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c4",
-      "label": "Tables PDF, DNA Viruses (p60)",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c5",
-      "label": "Tables PDF, Table 120-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -413,7 +405,7 @@
       "rowHeader": "Option",
       "columns": [
         "When to use",
-        "Regimen as stated by source"
+        "Regimen as stated by the reference"
       ],
       "rows": [
         {
@@ -504,7 +496,7 @@
           "cite": "c1"
         }
       ],
-      "footnote": "Encephalitis treatment duration is not stated in the opened sources."
+      "footnote": "Encephalitis treatment duration is not stated in the opened references."
     },
     {
       "id": "herpes_simplex-diagnostic-2",
@@ -589,7 +581,7 @@
           "cite": "c4"
         }
       ],
-      "footnote": "The source marks some viruses with superscript letters whose footnote text is not on the page."
+      "footnote": "The reference marks some viruses with superscript letters whose footnote text is not on the page."
     },
     {
       "id": "herpes_simplex-diagnostic-3",
@@ -641,7 +633,7 @@
           "parameter": "Human herpesvirus type 6",
           "cells": [
             {
-              "text": "Not stated (question mark in source)"
+              "text": "Not stated (question mark in the reference)"
             },
             {
               "text": "CD46"
@@ -878,7 +870,7 @@
           "cite": "c5"
         }
       ],
-      "footnote": "The source groups rows as viral, bacterial, fungal and protozoal pathogens."
+      "footnote": "The reference groups rows as viral, bacterial, fungal and protozoal pathogens."
     }
   ],
   "flowcharts": [
@@ -1023,11 +1015,20 @@
     {
       "id": "herpes-simplex-fig1",
       "type": "image",
-      "title": "HSV Clinical Manifestations",
+      "title": "Herpes Simplex Lesions on Lip",
       "src": "v1/kb/media/herpes-simplex-fig1.webp",
-      "alt": "A composite image showing grouped vesicles, herpes labialis, herpetic whitlow, and an MRI of HSV encephalitis.",
-      "caption": "Key clinical presentations of HSV infection, including skin lesions and encephalitis imaging. Image: Metju12, CC0/PD, Wikimedia Commons.",
+      "alt": "Close-up clinical photograph of a lower lip showing multiple erythematous vesicles and yellowish crusts, consistent with herpes simplex virus infection.",
+      "caption": "Clinical photograph of lower lip with erythematous vesicles and crusts. Image: Metju12, CC0/PD, Wikimedia Commons.",
       "ar": 1.3395
+    },
+    {
+      "id": "herpes-simplex-fig2",
+      "type": "image",
+      "title": "HSV Latency and Acyclovir Action",
+      "src": "v1/kb/media/herpes-simplex-fig2.webp",
+      "alt": "Sensory ganglion latency with axonal transport to skin blisters, Tzanck and inclusion insets, acyclovir activation chain termination and resistance box",
+      "caption": "HSV latency reactivation with acyclovir mechanism and resistance. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

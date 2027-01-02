@@ -284,7 +284,7 @@ const server = http.createServer(async (req, res) => {
 
     // GET /patients?patientId=&floorId=&deptId=&empId=
     if (path === '/patients') {
-      if (!sessionCookies) return send(res, { error: 'Not connected — set cookies first' }, 401);
+      if (!sessionCookies) return send(res, { error: 'Not connected: set cookies first' }, 401);
       const r = await getIPWorklist({
         patientId: url.searchParams.get('patientId') || '',
         floorId: url.searchParams.get('floorId') || '',

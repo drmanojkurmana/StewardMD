@@ -43,6 +43,13 @@
   // overlay header has BOTH (e.g. insulin: aria-label="Back" then aria-label="Close"), swipe-back must
   // click Back — clicking Close dumped the user to home instead of the previous screen.
   var BACK_ONLY = '[data-act="back"],[aria-label^="Back"],[aria-label^="back"],.step-nav-back,[class*="-back"],[class*="-sback"]';
+  // Click the control; an element without .click() (an SVG) gets a real bubbling click so its button's handler still runs.
+  function press(el) {
+    try {
+      if (typeof el.click === "function") el.click();
+      else el.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, view: window }));
+    } catch (e) {}
+  }
   function isBack(el) { try { return !!(el.matches && el.matches(BACK_ONLY)); } catch (e) { return false; } }
 
   function onScreen(el) {
@@ -73,8 +80,19 @@
   // The element goBack() activates at step 1: the top-most overlay's control, preferring a Back control
   // (step one screen back) over a Close control (dismiss to home). null when no overlay control is on screen.
   function topBackControl() {
-    var els = [].slice.call(document.querySelectorAll(BACK_SEL)).filter(function (el) { return el.id !== "smdTopBack" && onScreen(el) && interactive(el); });
+    // An icon inside a Back button can match the pattern too (Drugs' "db-back-ic", Scheme Search / ICD's "r2-backic"
+    // SVGs). An SVG has no .click(), so back pressed nothing and those screens never closed by swipe or Android back
+    // (whole-app UI audit 2026-12-16). Such a match stands for the button that holds it.
+    var els = [].slice.call(document.querySelectorAll(BACK_SEL)).map(function (el) {
+      if (typeof HTMLElement !== "undefined" && !(el instanceof HTMLElement)) return el.closest ? el.closest('button,a,[role="button"],[data-act],[onclick]') : null;
+      return el;
+    }).filter(function (el, i, all) { return el && all.indexOf(el) === i && onScreen(el) && interactive(el); });
     if (!els.length) return null;
+    // A control the user can actually see wins over one buried under another screen. onScreen() passes a covered
+    // control (owner 2026-11-22: Android back in SURGX steps went home, i.e. a "Back to home" control left on a layer
+    // underneath was pressed instead of the SURGX Back on top). Falls back to all candidates if none is hit.
+    var seen = els.filter(visibleAtCentre);
+    if (seen.length) els = seen;
     els.sort(function (a, b) {
       var za = zOf(a), zb = zOf(b);
       if (za !== zb) return za - zb;
@@ -84,6 +102,14 @@
     var top = els.filter(function (el) { return zOf(el) === topZ; });
     var backs = top.filter(isBack);
     return backs.length ? backs[backs.length - 1] : top[top.length - 1];
+  }
+  function visibleAtCentre(el) {
+    try {
+      var r = el.getBoundingClientRect();
+      var x = Math.min(Math.max(r.left + r.width / 2, 1), window.innerWidth - 1), y = Math.min(Math.max(r.top + r.height / 2, 1), window.innerHeight - 1);
+      var hit = document.elementFromPoint(x, y);
+      return !!hit && (hit === el || el.contains(hit));
+    } catch (e) { return false; }
   }
   // Home is the true foreground screen (nothing covering it) — the same check refreshFab() in
   // home.js uses for the FAB's own visibility. If home owns the screen center there is nowhere
@@ -109,7 +135,7 @@
     var kids = document.body.children;
     for (var i = 0; i < kids.length; i++) {
       var n = kids[i];
-      if (n === h || n.id === "smdTopBack") continue;
+      if (n === h) continue;
       var cs = window.getComputedStyle(n);
       if (cs.position !== "fixed" && cs.position !== "absolute") continue;
       if (cs.display === "none" || cs.visibility === "hidden") continue;
@@ -117,40 +143,75 @@
       if (cs.pointerEvents === "none") continue;                   // click-through -> not a real layer
       var z = parseInt(cs.zIndex, 10); if (isNaN(z) || z <= hz) continue;
       var r = n.getBoundingClientRect();
+      // Only a layer that covers at least half the screen is a screen above home. Bars, chips, the bottom nav, a floating
+      // buddy or a parked strip are not (owner 2026-11-20 recording: one of them made home "not in front", so the edge
+      // swipe dragged the home screen off over a blank white page and the menu never opened).
       if (r.width < 120 || r.height < 80) continue;                // toasts/badges are not screens
+      if (visArea(r) < 0.5) continue;
       if (r.right <= 0 || r.left >= window.innerWidth) continue;   // parked off-screen (closed drawer)
       if (r.bottom <= 0 || r.top >= window.innerHeight) continue;  // parked below (closed sheet)
       return true;
     }
     return false;
   }
+  function visArea(r) {
+    var W = window.innerWidth || 1, H = window.innerHeight || 1;
+    var w = Math.max(0, Math.min(r.right, W) - Math.max(r.left, 0)), h = Math.max(0, Math.min(r.bottom, H) - Math.max(r.top, 0));
+    return (w * h) / (W * H);
+  }
+  // The positioned layer that holds el and covers at least half the screen (a real screen), else null.
+  function screenLayerOf(el) {
+    var n = el;
+    while (n && n.nodeType === 1 && n !== document.body) {
+      var cs = window.getComputedStyle(n);
+      if ((cs.position === "fixed" || cs.position === "absolute") && visArea(n.getBoundingClientRect()) >= 0.5) return n;
+      n = n.parentElement;
+    }
+    return null;
+  }
   function homeIsForeground() {
     var h = document.getElementById("homeV2");
     if (!h || !h.classList.contains("on")) return false;
     var cs = window.getComputedStyle(h);
     if (cs.display === "none" || cs.visibility === "hidden") return false;
+    try { var hs = document.getElementById("hvSheet"); if (hs && hs.classList.contains("on")) return false; } catch (e) {}   // a home sheet is up
     if (overlayAboveHome()) return false;          // a sheet/dialog is up -> home is NOT the root screen
     try {
       // Kept as a second, independent condition: it still catches an overlay rendered INSIDE #homeV2,
       // which the body-level scan above cannot see. Both must agree that home owns the screen.
       var el = document.elementFromPoint(Math.round(window.innerWidth / 2), Math.round(window.innerHeight / 2));
-      return !!(el && h.contains(el));
+      // what sits at the centre is home, or something small floating over it (not a screen layer)
+      if (!el || h.contains(el)) return true;
+      return !screenLayerOf(el);
     } catch (e) { return false; }
   }
   // True when there is somewhere to go back to (drives the universal edge back-handle's visibility).
   function canGoBack() {
     if (homeIsForeground()) return false;
+    try { if (window.SMD_ACC && window.SMD_ACC.isOpen()) return true; } catch (e) {} // Bedside tools open above any module
+    // AnatoMotion sits above RadioAnatome (z 890 over 880), so it is asked first.
+    try { if (window.ANATOMOTION && window.ANATOMOTION.isOpen && window.ANATOMOTION.isOpen()) return true; } catch (e) {}
     try { if (window.ATLAS && window.ATLAS.isOpen && window.ATLAS.isOpen()) return true; } catch (e) {}
     try { if (window.OPHTHALMOS && window.OPHTHALMOS.isOpen && window.OPHTHALMOS.isOpen()) return true; } catch (e) {}
     try { if (window.TOKOS && window.TOKOS.isOpen && window.TOKOS.isOpen()) return true; } catch (e) {}
     try { if (window.PREP && window.PREP.isOpen && window.PREP.isOpen()) return true; } catch (e) {}
     try { if (window.NARKE && window.NARKE.isOpen && window.NARKE.isOpen()) return true; } catch (e) {}
+    try { if (window.NEURON && window.NEURON.isOpen && window.NEURON.isOpen()) return true; } catch (e) {}
+    try { if (window.PSYCHE && window.PSYCHE.isOpen && window.PSYCHE.isOpen()) return true; } catch (e) {}
+    try { if (window.OSTEON && window.OSTEON.isOpen && window.OSTEON.isOpen()) return true; } catch (e) {}
+    try { if (window.OTOS && window.OTOS.isOpen && window.OTOS.isOpen()) return true; } catch (e) {}
+    try { if (window.KARDIA && window.KARDIA.isOpen && window.KARDIA.isOpen()) return true; } catch (e) {}
     try { if (window.FUNDX && window.FUNDX.isOpen && window.FUNDX.isOpen()) return true; } catch (e) {}
+    try { if (window.ENDOLAB && window.ENDOLAB.isOpen && window.ENDOLAB.isOpen()) return true; } catch (e) {}
+    try { if (window.ENDOREPORT && window.ENDOREPORT.isOpen && window.ENDOREPORT.isOpen()) return true; } catch (e) {}
     if (topBackControl()) return true;
     return !!(engineActive() && typeof window._SMD_goBack === "function");
   }
 
-  var _last = 0;
+  var _last = 0, _heldCtrl = null;
+  /* Settings > Preferences > "Swipe from the left edge" (owner 2026-11-19). localStorage smd_swipe_back "0" turns the
+     gesture off everywhere: no back-swipe, no menu-swipe. Back buttons and Android's system back keep working. */
+  function swipeOn() { try { return window.localStorage.getItem("smd_swipe_back") !== "0"; } catch (e) { return true; } }
   function goBack() {
     var now = Date.now();
     if (now - _last < 400) return true;                        // debounce: one back per gesture
@@ -159,13 +220,24 @@
     // 0) FundX / Atlas AI full-screen overlay owns back while open, unless the MaiK sheet sits above it
     // (Ophthalmós "Ask MaiK" opens MaiK over the overlay): then step 1 below closes MaiK first.
     var maikOver = false; try { maikOver = document.body.classList.contains("maik-open"); } catch (e) {}
+    try { if (!maikOver && window.SMD_ACC && window.SMD_ACC.isOpen()) { _last = now; return window.SMD_ACC.back() !== false; } } catch (e) {}
+    // AnatoMotion (anatomotion.mjs) can open over RadioAnatome, so it steps back first: info, list, 3D view, module home.
+    try { if (window.ANATOMOTION && window.ANATOMOTION.isOpen && window.ANATOMOTION.isOpen()) { _last = now; return window.ANATOMOTION.back() !== false; } } catch (e) {}
     if (!maikOver) try { if (window.ATLAS && window.ATLAS.isOpen && window.ATLAS.isOpen()) { _last = now; return window.ATLAS.back() !== false; }
     if (window.OPHTHALMOS && window.OPHTHALMOS.isOpen && window.OPHTHALMOS.isOpen()) { _last = now; return window.OPHTHALMOS.back() !== false; }
     // Tokós opens the CliniX OSCE above itself (CLINIX.openDeep): while CliniX is open, back belongs to CliniX (step 1).
     if (window.TOKOS && window.TOKOS.isOpen && window.TOKOS.isOpen() && !(window.CLINIX && window.CLINIX.isOpen && window.CLINIX.isOpen())) { _last = now; return window.TOKOS.back() !== false; }
-    if (window.PREP && window.PREP.isOpen && window.PREP.isOpen()) { _last = now; return window.PREP.back() !== false; }
+    // PrepNucleus opens a CliniX topic above itself (clinix-bridge.js): while CliniX is on top, back belongs to CliniX (step 1).
+    if (window.PREP && window.PREP.isOpen && window.PREP.isOpen() && !(window.CLINIX && window.CLINIX.isOnTop && window.CLINIX.isOnTop())) { _last = now; return window.PREP.back() !== false; }
+    if (window.NEURON && window.NEURON.isOpen && window.NEURON.isOpen()) { _last = now; return window.NEURON.back() !== false; }
+    if (window.PSYCHE && window.PSYCHE.isOpen && window.PSYCHE.isOpen()) { _last = now; return window.PSYCHE.back() !== false; }
+    if (window.OSTEON && window.OSTEON.isOpen && window.OSTEON.isOpen()) { _last = now; return window.OSTEON.back() !== false; }
+    if (window.OTOS && window.OTOS.isOpen && window.OTOS.isOpen()) { _last = now; return window.OTOS.back() !== false; }
     if (window.NARKE && window.NARKE.isOpen && window.NARKE.isOpen() && !(window.CLINIX && window.CLINIX.isOpen && window.CLINIX.isOpen())) { _last = now; return window.NARKE.back() !== false; }
-    if (window.FUNDX && window.FUNDX.isOpen && window.FUNDX.isOpen()) { _last = now; return window.FUNDX.back() !== false; } } catch (e) {}
+    try { var kxRoot = document.getElementById("kardioxRoot"); var kxOpen = !!(kxRoot && kxRoot.classList && kxRoot.classList.contains("kx-open")); if (window.KARDIA && window.KARDIA.isOpen && window.KARDIA.isOpen() && !kxOpen) { _last = now; return window.KARDIA.back() !== false; } } catch (e) {}
+    if (window.FUNDX && window.FUNDX.isOpen && window.FUNDX.isOpen()) { _last = now; return window.FUNDX.back() !== false; }
+    if (window.ENDOLAB && window.ENDOLAB.isOpen && window.ENDOLAB.isOpen()) { _last = now; return window.ENDOLAB.back() !== false; } } catch (e) {}
+    try { if (window.ENDOREPORT && window.ENDOREPORT.isOpen && window.ENDOREPORT.isOpen()) { _last = now; return window.ENDOREPORT.back() !== false; } } catch (e) {}
     // 0b) home's bottom-sheet system (#hvSheet + #hvScrim): the More sheet, the settings sheets,
     // Customize tools, Account. Its rows are `.hv-mi` buttons and it ships NO back/close control, so
     // the BACK_SEL scan below finds nothing inside it and instead clicks a stray match on the home
@@ -176,8 +248,11 @@
       if (_sheet && _scrim && _sheet.classList.contains("on")) { _last = now; _scrim.click(); return true; }
     } catch (e) {}
     // 1) top-most open overlay → its BACK control (never Close, so we step back, not jump home)
-    var ctrl = topBackControl();
-    if (ctrl) { _last = now; try { ctrl.click(); } catch (e) {} return true; }
+    // A completed drag slides the screen fully off before this runs, so its Back control is no longer "on screen":
+    // the control found when the drag started is the one to press (owner recording 2026-11-20: from Settings the swipe
+    // found nothing, fell through to "open the menu", and Settings slid back over an open menu with its scroll lock).
+    var ctrl = topBackControl() || (_heldCtrl && _heldCtrl.isConnected ? _heldCtrl : null);
+    if (ctrl) { _last = now; press(ctrl); return true; }
     // 2) clinical engine (incl. the Clinical Decision output, which has no visible Back button)
     if (engineActive() && typeof window._SMD_goBack === "function") {
       _last = now;
@@ -193,8 +268,28 @@
   // opens the main menu instead of doing nothing — the drawer slides in on release (its own CSS
   // transition). Gesture-only: the Android hardware back must still exit at root, so this is NOT
   // inside goBack(). No-op when the drawer is already open or home isn't the foreground screen.
-  function openMenuAtHome() {
-    if (!homeIsForeground()) return false;
+  /* A full-screen module (PrepNucleus, MaiK, Atlas, Ophthalmos, Tokos, Narke, Kardia, FundX, CliniX) is open: then
+     home is NOT the screen, whatever the layer test says. Owner 2026-11-19: the menu opened BEHIND PrepNucleus and
+     its scroll lock froze PrepNucleus. Belt and braces with homeIsForeground(). */
+  function moduleOpen() {
+    var W = window, mods = ["PREP", "ATLAS", "OPHTHALMOS", "TOKOS", "NARKE", "OTOS", "NEURON", "PSYCHE", "OSTEON", "KARDIA", "FUNDX", "CLINIX", "SURGX"];
+    for (var i = 0; i < mods.length; i++) { try { var m = W[mods[i]]; if (m && m.isOpen && m.isOpen()) return true; } catch (e) {} }
+    try {
+      var de = document.documentElement, b = document.body;
+      if (de.classList.contains("pn-open") || b.classList.contains("maik-open")) return true;
+      if (document.getElementById("smdPrep")) return true;
+    } catch (e) {}
+    return false;
+  }
+  // The menu never opens in the same breath as a back step: one swipe that closes a screen must not also open the menu.
+  var MENU_AFTER_BACK_MS = 900;
+  function openMenuAtHome(nothingBehind) {
+    if (!swipeOn()) return false;                 // Settings > Preferences: the edge swipe is off
+    if (Date.now() - _last < MENU_AFTER_BACK_MS) return false;
+    if (moduleOpen()) return false;
+    // nothingBehind: the swipe found no screen to go back to and no module is open, so home is what the user sees even if
+    // the layer test was unsure (owner 2026-11-20: the swipe then did nothing at all on home).
+    if (!homeIsForeground() && !(nothingBehind && homeOn())) return false;
     try { var d = document.getElementById("sbDrawer"); if (d && d.classList.contains("open")) return false; } catch (e) {}
     try { if (window.SB && typeof SB.open === "function") { SB.open(); return true; } } catch (e) {}
     return false;
@@ -206,11 +301,17 @@
    * opened the menu on a screen the user expected to step back from, and — when SB was missing —
    * could fall through to goBack() ON HOME and click whatever stray "-close" element BACK_SEL
    * matched there. Home (and only home) opens the menu; every other screen goes back. */
-  function edgeSwipeAction() {
+  // fromScreen: the swipe dragged a screen (it is not home), so the only possible outcome is back, never the menu.
+  function edgeSwipeAction(fromScreen) {
+    if (!swipeOn()) return false;
     if (document.getElementById("wsq-alert")) return true;   // the alert screen owns the edge gesture too
     try { var d = document.getElementById("sbDrawer"); if (d && d.classList.contains("open")) return true; } catch (e) {}
-    if (homeIsForeground()) return openMenuAtHome();
-    return goBack();
+    if (!fromScreen && !moduleOpen() && homeIsForeground()) return openMenuAtHome();
+    if (goBack()) return true;
+    return fromScreen ? false : openMenuAtHome(true);
+  }
+  function homeOn() {
+    try { var h = document.getElementById("homeV2"), hs = document.getElementById("hvSheet"); return !!(h && h.classList.contains("on") && !(hs && hs.classList.contains("on"))); } catch (e) { return false; }
   }
 
   // The screen to slide during an interactive edge-drag = the largest positioned (fixed/absolute) ancestor
@@ -221,7 +322,7 @@
       var cs = window.getComputedStyle(n);
       if (cs.position === "fixed" || cs.position === "absolute") {
         var r = n.getBoundingClientRect();
-        if (r.width >= window.innerWidth * 0.55 && r.height >= window.innerHeight * 0.45) best = n;
+        if (r.width >= window.innerWidth * 0.55 && r.height >= window.innerHeight * 0.45 && n.id !== "homeV2" && !(n.querySelector && n.querySelector("#homeV2"))) best = n;   // never the home screen
       }
       n = n.parentElement;
     }
@@ -247,88 +348,13 @@
     return false;
   }
 
-  // ── Universal top-left back button (WhatsApp-style): shown on any screen that CAN go back but does NOT
-  //    already have its own top-left back/close control — so every module gets a visible back button without
-  //    per-module edits and without duplicating existing ones. Tap = goBack. Hidden at home/root. ──
-  var _btn = null;
-  function ensureBackBtn() {
-    if (_btn) return _btn;
-    var b = document.createElement("button");
-    b.id = "smdTopBack"; b.type = "button"; b.setAttribute("aria-label", "Back");
-    b.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
-    // display stays flex; visibility does the hiding. wouldOverlap() has to know where this button
-    // WOULD land before deciding whether to show it, and a display:none element measures 0x0.
-    b.style.cssText = "position:fixed;left:9px;top:calc(env(safe-area-inset-top,0px) + 9px);z-index:99000;width:38px;height:38px;"
-      + "display:flex;visibility:hidden;opacity:0;pointer-events:none;align-items:center;justify-content:center;border:none;border-radius:50%;cursor:pointer;"
-      + "background:rgba(15,118,110,.92);color:#fff;box-shadow:0 2px 10px -2px rgba(0,0,0,.45);-webkit-tap-highlight-color:transparent";
-    b.addEventListener("click", function (ev) { ev.stopPropagation(); goBack(); setTimeout(syncHandle, 80); });
-    (document.body || document.documentElement).appendChild(b);
-    _btn = b; return b;
-  }
-  // Does the top-most screen already show a back/close control in the top-left corner? (Then no need for ours.)
-  function hasTopLeftControl() {
-    var els = [].slice.call(document.querySelectorAll(BACK_SEL)).filter(function (el) { return el.id !== "smdTopBack" && onScreen(el) && interactive(el); });
-    for (var i = 0; i < els.length; i++) {
-      var r = els[i].getBoundingClientRect();
-      if (r.width > 4 && r.height > 4 && r.top < 150 && r.left < 150) return true;
-    }
-    return false;
-  }
-  // hasTopLeftControl() only catches a BACK_SEL match sitting top-left. A bottom sheet like MaiK
-  // (height:86vh) leaves home's OWN top-left header button genuinely visible above it, while MaiK's
-  // Close sits top-RIGHT — so hasTopLeftControl sees no top-left match and would show our button
-  // right on top of home's. Detect that by asking whether the topmost overlay's own root even
-  // reaches the top of the viewport: if it doesn't, home is exposed above it and our button would
-  // double up on home's control regardless of where the overlay's own control sits. A full-screen
-  // overlay (root.top===0) doesn't expose home, so this never falsely suppresses the button on a
-  // dead-end screen that has no back control of its own.
-  function topExposesHome() {
-    var ctrl = topBackControl();
-    var root = ctrl && overlayRootOf(ctrl);
-    return !!(root && root.getBoundingClientRect().top > 8);
-  }
-  /* GEOMETRY, NOT NAMING. hasTopLeftControl() only recognises a control that MATCHES BACK_SEL, so a
-   * header whose own control is simply named something else (the OPD queue's round add-patient /
-   * refresh cluster) or a screen whose TITLE starts at the left edge (the insulin module) was
-   * invisible to it, and this button was painted straight on top - the reported "bad overlapping.
-   * I never asked for overlapping button". Ask the much simpler question instead: is anything
-   * already drawn where this button would sit? elementsFromPoint gives the answer exactly, and only
-   * probes three points rather than walking the DOM. */
-  var OVERLAP_SEL = 'button,a[href],[role="button"],[data-act],[data-ins],[data-oh-act],[data-oe-act],'
-    + 'input,select,textarea,h1,h2,h3,[class*="title"],[class*="-tt"],[class*="head"]';
-  function wouldOverlap(b) {
-    if (!document.elementsFromPoint) return false;
-    var r = b.getBoundingClientRect();
-    if (!(r.width > 0 && r.height > 0)) return false;
-    var pts = [[r.left + r.width / 2, r.top + r.height / 2], [r.left + 4, r.top + 4], [r.right - 4, r.bottom - 4]];
-    for (var p = 0; p < pts.length; p++) {
-      var stack = document.elementsFromPoint(pts[p][0], pts[p][1]) || [];
-      for (var i = 0; i < stack.length; i++) {
-        var e = stack[i];
-        if (e === b || e === document.body || e === document.documentElement) continue;
-        try { if (e.matches && e.matches(OVERLAP_SEL)) return true; } catch (x) {}
-      }
-    }
-    return false;
-  }
-  function syncHandle() {
-    try {
-      var b = ensureBackBtn();
-      // Measure BEFORE deciding: the button must be laid out for wouldOverlap() to read its rect,
-      // which is why hiding is visibility-based rather than display:none.
-      var show = canGoBack() && !hasTopLeftControl() && !topExposesHome() && !wouldOverlap(b);
-      b.style.visibility = show ? "visible" : "hidden";
-      b.style.opacity = show ? "1" : "0";
-      b.style.pointerEvents = show ? "auto" : "none";
-    } catch (e) {}
-  }
-
   var enable = isNative || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
   if (enable) {
-    var sx = 0, sy = 0, t0 = 0, tracking = false, dragging = false, dragEl = null, curDx = 0, finishing = false;
+    var sx = 0, sy = 0, t0 = 0, tracking = false, dragging = false, crossed = false, dragEl = null, curDx = 0, finishing = false;
+    function hap(kind) { try { var H = window.SMD_HAPTICS; if (H && typeof H[kind] === "function") H[kind](); } catch (e) {} }
     var lx = 0, lt = 0, vx = 0;                               // last sample + smoothed finger velocity (px/ms)
     var DIST = 70, EDGE = 30, MAXTIME = 800;                  // start <=30px from the left edge; >=70px (or 32% width) completes
-    var DRAWER = "cubic-bezier(0.32,0.72,0,1)";               // iOS-like settle curve
+    // (The drawer settle curve lives in settleTransition below.)
     function vw() { return window.innerWidth || 360; }
     // smd_swipe_depth=0 restores the previous gesture exactly (old .18s ease settle, distance-only commit).
     function depthOn() { try { return window.localStorage.getItem("smd_swipe_depth") !== "0"; } catch (e) { return true; } }
@@ -338,76 +364,109 @@
     function swipeCommit(dx, dt, vx, w, depth) {
       if (!depth) return dx >= w * 0.32 || (dx >= 70 && dt <= 800);
       if (vx < -0.3) return false;
-      return dx >= w * 0.4 || (vx > 0.35 && dx >= 24) || (dx >= 70 && dt <= 800 && vx >= 0);
+      // a flick must still travel 56 px (24 px let a stray thumb brush at the edge count; owner 2026-11-19)
+      return dx >= w * 0.4 || (vx > 0.35 && dx >= 56) || (dx >= 70 && dt <= 800 && vx >= 0);
+    }
+    // Settle ms seeded with release velocity (px/ms): distance/speed, clamped 110-300; slow release keeps 260.
+    function settleMs(dist, vPxMs) {
+      var a = Math.abs(vPxMs || 0);
+      if (a < 0.05) return 260;
+      return Math.round(Math.max(110, Math.min(300, Math.abs(dist) / a)));
+    }
+    // Settle transition: depth-on uses the velocity-seeded ms on the drawer curve; depth-off
+    // keeps the pre-depth timing exactly (.18s ease), whatever ms the caller computed.
+    function settleTransition(depth, ms) {
+      return depth ? ((ms || 260) / 1000) + "s cubic-bezier(0.32,0.72,0,1)" : ".18s ease";
     }
     /* @pure-end */
-    function setX(el, x, anim) {
+    function setX(el, x, anim, ms) {
       if (!el) return;
-      el.style.transition = anim ? "transform " + (depthOn() ? ".26s " + DRAWER : ".18s ease") : "none";
+      el.style.transition = anim ? "transform " + settleTransition(depthOn(), ms) : "none";
       el.style.transform = x ? ("translateX(" + x + "px)") : "";
       el.style.boxShadow = x ? "-14px 0 34px -12px rgba(0,0,0,.45)" : "";
     }
     function clearEl(el) { try { el.style.transition = ""; el.style.transform = ""; el.style.boxShadow = ""; } catch (e) {} }
     function endDrag(complete) {
-      var el = dragEl; dragging = false; dragEl = null;
+      var el = dragEl; dragging = false; dragEl = null; crossed = false;
       if (complete) {
+        hap("light");
         if (el && depthOn()) {
           // Finish the slide off-screen on the drawer curve, THEN go back, so the screen is not yanked.
-          finishing = true; setX(el, vw(), true);
-          setTimeout(function () { finishing = false; edgeSwipeAction(); clearEl(el); setTimeout(syncHandle, 80); }, 200);
+          var ms = settleMs(vw() - curDx, vx);
+          finishing = true; setX(el, vw(), true, ms);
+          setTimeout(function () { finishing = false; edgeSwipeAction(true); _heldCtrl = null; clearEl(el); }, Math.max(120, ms - 60));
           return;
         }
-        edgeSwipeAction(); if (el) clearEl(el); setTimeout(syncHandle, 80);
+        edgeSwipeAction(!!el); _heldCtrl = null; if (el) clearEl(el);
       }
-      else if (el) { setX(el, 0, true); setTimeout(function () { try { if (dragEl !== el && el.style.transition !== "none") el.style.transition = ""; } catch (e) {} }, 300); }
+      else if (el) { setX(el, 0, true, settleMs(curDx, vx)); setTimeout(function () { try { if (dragEl !== el && el.style.transition !== "none") el.style.transition = ""; } catch (e) {} }, 320); }
+    }
+    /* FASTUP (smd_fastup / smd_fastup_touch): a document-wide non-passive touchmove makes iOS WebKit wait on JS
+     * before every scroll in the app (vault/modules/Premium Motion.md). With the flag on it is attached only while
+     * a left-edge touch is being tracked, and taken off when that touch ends. */
+    var lazyMove = false; try { lazyMove = !!(window.SMD_FASTUP && SMD_FASTUP.on("touch")); } catch (e0) {}
+    var moveOn = false;
+    function armMove(on) {
+      if (!lazyMove || on === moveOn) return; moveOn = on;
+      if (on) document.addEventListener("touchmove", onTouchMove, { passive: false }); else document.removeEventListener("touchmove", onTouchMove, { passive: false });
     }
     document.addEventListener("touchstart", function (e) {
+      armMove(false);
       if (finishing) return;
-      dragging = false; dragEl = null; curDx = 0; tracking = false; vx = 0;
+      dragging = false; crossed = false; dragEl = null; curDx = 0; tracking = false; vx = 0;
       if (e.touches.length !== 1) return;
       var t = e.touches[0]; sx = t.clientX; sy = t.clientY; t0 = Date.now(); lx = sx; lt = t0;
+      if (!swipeOn()) return;                                  // switched off in Settings
       if (sx > EDGE || inHScroll(e.target)) return;           // only a left-edge start can be a back-swipe
+      // typing or dragging a control at the edge (text box, slider, map, anything marked data-no-swipe) is not a swipe
+      try { if (e.target && e.target.closest && e.target.closest('input,textarea,select,[contenteditable="true"],[data-no-swipe]')) return; } catch (x) {}
       tracking = true;
-      var ctrl = topBackControl(); dragEl = ctrl ? overlayRootOf(ctrl) : null;
+      // On home nothing slides under the finger: the swipe opens the menu. Dragging a stray back-style control's layer
+      // there moved the home screen itself off, so the menu check no longer saw home in front and did nothing.
+      var atHome = !moduleOpen() && homeIsForeground();
+      var ctrl = atHome ? null : topBackControl(); dragEl = ctrl ? overlayRootOf(ctrl) : null;
+      _heldCtrl = dragEl ? ctrl : null;   // pressed on release even after the screen has slid off (goBack)
+      armMove(true);
     }, { passive: true });
-    document.addEventListener("touchmove", function (e) {
+    function onTouchMove(e) {
       if (!tracking) return;
       var t = e.touches && e.touches[0]; if (!t) return;
       var dx = t.clientX - sx, dy = t.clientY - sy;
       if (!dragging) {
-        if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
-        if (dx <= 0 || Math.abs(dy) > Math.abs(dx)) { tracking = false; return; }   // not a rightward-horizontal drag
+        if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+        // clearly sideways only: at least twice as far across as down (a scroll that drifts right is not a back-swipe)
+        if (dx <= 0 || Math.abs(dy) * 2 > dx) { tracking = false; return; }
         dragging = true;
       }
+      if (Math.abs(dy) > 60 && Math.abs(dy) > dx * 0.6) { tracking = false; if (dragging) endDrag(false); return; }   // turned into a scroll
       curDx = Math.max(0, dx);
       var nt = Date.now();
       if (nt > lt) { vx = vx * 0.6 + ((t.clientX - lx) / (nt - lt)) * 0.4; lx = t.clientX; lt = nt; }
+      var over = swipeCommit(curDx, nt - t0, vx, vw(), depthOn());
+      if (over && !crossed) { crossed = true; hap("selection"); }
+      else if (!over && crossed) { crossed = false; }
       if (dragEl) { setX(dragEl, curDx, false); if (e.cancelable) e.preventDefault(); }   // own the horizontal drag
-    }, { passive: false });
+    }
+    if (!lazyMove) document.addEventListener("touchmove", onTouchMove, { passive: false });
     // The SYSTEM can claim a gesture mid-stream — Android's edge back-gesture does exactly this — and
     // then touchend NEVER arrives. Without this the screen stayed frozen mid-slide under the finger
     // and `tracking` stayed true until the next touchstart happened to reset it.
     document.addEventListener("touchcancel", function () {
+      armMove(false);
       if (!tracking && !dragging) return;
       tracking = false;
       if (dragging) endDrag(false);          // slide back, take NO action: the system owns the gesture now
     }, { passive: true });
     document.addEventListener("touchend", function (e) {
+      armMove(false);
       if (!tracking) return; tracking = false;
       var t = e.changedTouches && e.changedTouches[0], dt = Date.now() - t0;
-      var dx = t ? (t.clientX - sx) : curDx;
-      var far = swipeCommit(dx, dt, vx, vw(), depthOn());
+      var dx = t ? (t.clientX - sx) : curDx, dyEnd = t ? Math.abs(t.clientY - sy) : 0;
+      var far = swipeCommit(dx, dt, vx, vw(), depthOn()) && dyEnd <= Math.max(48, dx * 0.5);
       if (dragging) endDrag(far);
-      else if (far) edgeSwipeAction();                          // valid edge flick with no draggable overlay (at home: opens the menu)
+      else if (far) { hap("light"); edgeSwipeAction(); }                          // valid edge flick with no draggable overlay (at home: opens the menu)
     }, { passive: true });
   }
-
-  // keep the handle synced as screens open/close (cheap DOM poll; also refreshed after each goBack)
-  // Skip while backgrounded: nothing can touch the DOM while hidden, and syncHandle re-reconciles
-  // on the next tick after resume anyway.
-  setInterval(function () { if (document.hidden) return; syncHandle(); }, 900);
-  if (document.readyState !== "loading") syncHandle();
-  else document.addEventListener("DOMContentLoaded", syncHandle);
 
   /* Android system-gesture / hardware back. THE EDGE DRAG ARRIVES HERE, NOT AS TOUCH EVENTS.
    *
@@ -430,21 +489,23 @@
   }
   // false → nothing left to do at this level, so the caller exits the app.
   function hardwareBack() {
+    try { if (window.SMD_OB3D && window.SMD_OB3D.back()) return true; } catch (e) {}   // the 3D onboarding steps back inside itself
     var wasOpen = drawerIsOpen();
     if (goBack()) { if (wasOpen) _menuClosedAt = Date.now(); return true; }   // incl. closing the menu via .sb-x
+    if (moduleOpen()) return true;                                            // inside a module back never exits the app
     if (Date.now() - _menuClosedAt < EXIT_MS) return false;                   // menu was just closed by back → exit
+    if (Date.now() - _last < MENU_AFTER_BACK_MS) return true;                 // a back just landed on home: stay, no menu, no exit
     return openMenuAtHome();                                                  // at home: the same action as the edge drag
   }
   try {
     if (isNative && C.Plugins && C.Plugins.App && C.Plugins.App.addListener) {
       C.Plugins.App.addListener("backButton", function () {
         if (!hardwareBack()) { try { C.Plugins.App.exitApp(); } catch (e) {} }
-        setTimeout(syncHandle, 80);
       });
     }
   } catch (e) {}
 
-  window.SMD_SWIPE_BACK = { goBack: goBack, hardwareBack: hardwareBack, drawerIsOpen: drawerIsOpen, canGoBack: canGoBack, openMenuAtHome: openMenuAtHome, edgeSwipeAction: edgeSwipeAction, enabled: enable, engineActive: engineActive, syncHandle: syncHandle };
+  window.SMD_SWIPE_BACK = { lastBackAt: function () { return _last; }, swipeOn: swipeOn, moduleOpen: moduleOpen, goBack: goBack, hardwareBack: hardwareBack, drawerIsOpen: drawerIsOpen, canGoBack: canGoBack, openMenuAtHome: openMenuAtHome, edgeSwipeAction: edgeSwipeAction, enabled: enable, engineActive: engineActive };
 })();
 
 /* SMD-15 (QA sheet 2026-09-27): the grey "<" / ">" tab parked on the screen edge in the reports is

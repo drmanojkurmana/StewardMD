@@ -3,7 +3,7 @@
  "module": "mcc-ac-delirium",
  "subject": "mcc-acute-care",
  "title": "Acute delirium: recognition, causes and first-line management",
- "minutes": 5,
+ "minutes": 6,
  "steps": [
   {
    "tx": "**Delirium** is an acute fluctuation in attention and awareness that develops over hours to days, with disorganised thinking. It usually has a identifiable cause. Its three main subtypes are hyperactive, hypoactive and mixed, and hypoactive delirium is often missed. Recognise it early, because it carries high mortality and prolonged hospital stay in older patients after surgery.",
@@ -90,6 +90,17 @@
    }
   },
   {
+   "tx": "The bedside scene captures alcohol withdrawal care: **thiamine** given before glucose, with dextrose already hanging, plus a **symptom-triggered benzodiazepine** scale guiding sedation for tremens and dangerous agitation. Low dose antipsychotics stay reserved for agitation uncontrolled by other means. Because haloperidol and ondansetron prolong repolarisation, check the **QTc** and correct potassium and magnesium.",
+   "say": "Take in the monitored bed with the withdrawal scale on the clipboard, the syringe of thiamine and the glucose bag on the stand. Thiamine must come before any glucose during alcohol withdrawal, with a symptom triggered benzodiazepine plan guiding sedation. Keep low dose antipsychotics for dangerous agitation that other measures cannot control, and check the heart tracing with potassium and magnesium first.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/mcc-ac-delirium-gen1.webp",
+    "alt": "Monitored inpatient receiving intravenous thiamine beside a nurse scoring a withdrawal assessment scale during alcohol withdrawal care.",
+    "caption": "Monitored alcohol withdrawal care with thiamine before glucose. Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "In **Parkinson disease**, avoid **dopamine blockers** such as haloperidol, as they can worsen **parkinsonism**. Prefer **quetiapine** or other low-dose agents with weak D2 affinity. Never stop **levodopa** abruptly. With delirium plus focal deficit, anticoagulation or head injury, arrange an urgent **non-contrast CT head**. Remember that **capacity** is decision-specific and fluctuates, so reassess it before acting on consent.",
    "say": "In Parkinson disease, avoid dopamine blockers such as haloperidol, as they can worsen parkinsonism. Prefer quetiapine or other low-dose agents with weak D2 affinity. Never stop levodopa abruptly. With delirium plus focal deficit, anticoagulation or head injury, arrange an urgent non-contrast CT head. Remember that capacity is decision-specific and fluctuates, so reassess it before acting on consent.",
    "vis": {
@@ -108,6 +119,51 @@
       "Withdraw offending sedatives"
      ]
     }
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Delirium is an acute fluctuation in attention and awareness over hours to days. The hypoactive subtype, with drowsiness and slowed movement, is often missed. Use multicomponent non-drug prevention, and do not give routine antipsychotics to prevent it. In alcohol withdrawal give **thiamine** before glucose and a symptom-triggered benzodiazepine. In Parkinson disease avoid haloperidol, because dopamine blockade worsens parkinsonism. Prefer quetiapine and never stop **levodopa** abruptly. With a focal deficit, anticoagulation or head injury, arrange an urgent non-contrast CT head.",
+   "say": "High-yield for the exam: Delirium is an acute fluctuation in attention and awareness over hours to days. The hypoactive subtype, with drowsiness and slowed movement, is often missed. Use multicomponent non-drug prevention, and do not give routine antipsychotics to prevent it. In alcohol withdrawal give thiamine before glucose and a symptom-triggered benzodiazepine. In Parkinson disease avoid haloperidol, because dopamine blockade worsens parkinsonism. Prefer quetiapine and never stop levodopa abruptly. With a focal deficit, anticoagulation or head injury, arrange an urgent non-contrast CT head.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Core definition",
+      "Fluctuating attention over hours"
+     ],
+     [
+      "Hypoactive form",
+      "Drowsy and often missed"
+     ],
+     [
+      "Prevention",
+      "Non-drug bundle, not antipsychotics"
+     ],
+     [
+      "Alcohol withdrawal",
+      "Thiamine before glucose"
+     ],
+     [
+      "Benzodiazepine",
+      "Symptom-triggered for withdrawal"
+     ],
+     [
+      "Parkinson disease",
+      "Avoid haloperidol, continue levodopa"
+     ],
+     [
+      "QT risk",
+      "Check QTc, potassium, magnesium"
+     ],
+     [
+      "Head imaging",
+      "Focal deficit or head injury"
+     ]
+    ]
    }
   }
  ],

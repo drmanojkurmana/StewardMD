@@ -1,0 +1,254 @@
+{
+  "id": "en5-tonsillitis-quinsy",
+  "unit": "en5",
+  "level": "mbbs",
+  "minutes": 7,
+  "review": {
+    "status": "ai_drafted",
+    "verify": [
+      "Centor and FeverPAIN cut-offs match kb/clinical-protocols/acute-pharyngitis.json (IDSA 2012/2025, NICE NG84)",
+      "Antibiotic doses match kb/clinical-protocols/acute-pharyngitis.json",
+      "Paradise criteria (7 in 1 year, 5/year for 2 years, 3/year for 3 years) match AAO-HNSF Tonsillectomy 2019 (PMID 30798778)",
+      "Post-tonsillectomy haemorrhage timing (primary <24 h, secondary days 5 to 10) matches surgx/protocols/ent-post-tonsillectomy-haemorrhage.json"
+    ]
+  },
+  "competencies": ["EN1.2", "EN4.38", "EN4.39"],
+  "title": {
+    "en": "Acute tonsillitis, quinsy and tonsillectomy",
+    "hi": "एक्यूट टॉन्सिलाइटिस, क्विंसी और टॉन्सिलेक्टॉमी"
+  },
+  "idea": {
+    "en": "Most sore throats are viral. Use Centor or FeverPAIN to spot group A streptococcus (GAS), treat confirmed or high-risk cases for 10 days where rheumatic fever matters, and drain a [[quinsy]] promptly.",
+    "hi": "अधिकतर गले की खराश वायरल होती हैं। ग्रुप A स्ट्रेप्टोकोकस (GAS) पहचानने के लिए Centor या FeverPAIN का उपयोग करें, जहाँ रूमेटिक बुखार का ख़तरा है वहाँ 10 दिन इलाज दें, और [[quinsy]] का तुरंत निकास करें।"
+  },
+  "see": {
+    "img": "learn/media/en5-tonsillitis-quinsy.webp",
+    "w": 960,
+    "h": 720,
+    "alt": {
+      "en": "Clean clinical oral view of a left peritonsillar abscess (quinsy). The patient's left soft palate on the viewer's right is red, shiny and bulging, the swollen uvula is pushed toward the viewer's left, the left tonsil is displaced downward and inward, and the right tonsil on the viewer's left is normal in size.",
+      "hi": "बाएँ पेरीटॉन्सिलर एब्सेस (quinsy) का साफ़ क्लिनिकल मुँह दृश्य। दर्शक के दाईं ओर मरीज़ का बायाँ नरम तालु (soft palate) लाल, चमकीला और फूला हुआ है, सूजा हुआ युवला (uvula) दर्शक के बाईं ओर खिसका है, बायाँ टॉन्सिल नीचे व भीतर धकेला गया है, और दर्शक के बाईं ओर दायाँ टॉन्सिल सामान्य आकार का है।"
+    },
+    "caption": {
+      "en": "Left peritonsillar abscess (quinsy): tense bulging red left soft palate, uvula pushed to the opposite side and left tonsil displaced downward and inward.",
+      "hi": "बायाँ पेरीटॉन्सिलर एब्सेस (quinsy): तना हुआ लाल फूला बायाँ नरम तालु, विपरीत ओर खिसका युवला और नीचे-भीतर धकेला गया बायाँ टॉन्सिल।"
+    },
+    "credit": "StewardMD original",
+    "hotspots": [
+      {
+        "x": 0.59,
+        "y": 0.48,
+        "label": {
+          "en": "Bulging left soft palate",
+          "hi": "फूला बायाँ नरम तालु (soft palate)"
+        },
+        "note": {
+          "en": "Tense red unilateral swelling above and lateral to the tonsil marks pus trapped between the capsule and constrictor muscle.",
+          "hi": "टॉन्सिल के ऊपर और बाहर की तनी हुई लाल एकतरफ़ा सूजन कैप्सूल और पेशी के बीच मवाद दिखाती है।"
+        }
+      },
+      {
+        "x": 0.46,
+        "y": 0.53,
+        "label": {
+          "en": "Deviated uvula",
+          "hi": "खिसका हुआ युवला (uvula)"
+        },
+        "note": {
+          "en": "Pushed toward the healthy right side (viewer's left), separating quinsy from symmetric tonsillitis.",
+          "hi": "स्वस्थ दाईं ओर (दर्शक के बाएँ) धकेला गया युवला quinsy को साधारण टॉन्सिलाइटिस से अलग करता है।"
+        }
+      },
+      {
+        "x": 0.59,
+        "y": 0.61,
+        "label": {
+          "en": "Displaced left tonsil",
+          "hi": "विस्थापित बायाँ टॉन्सिल (palatine tonsil)"
+        },
+        "note": {
+          "en": "Forced downward and inward by the abscess behind its capsule; drainage targets the bulging superomedial palate.",
+          "hi": "पीछे जमा मवाद से नीचे और भीतर धकेला गया टॉन्सिल; ड्रेनेज फूले हुए ऊपरी-भीतरी तालु से करते हैं।"
+        }
+      },
+      {
+        "x": 0.38,
+        "y": 0.56,
+        "label": {
+          "en": "Normal right tonsil",
+          "hi": "सामान्य दायाँ टॉन्सिल"
+        },
+        "note": {
+          "en": "Small right tonsil beneath a flat soft palate shows the sharp asymmetry characteristic of quinsy.",
+          "hi": "चपटे नरम तालु के नीचे छोटा दायाँ टॉन्सिल quinsy की स्पष्ट असमानता दिखाता है।"
+        }
+      }
+    ]
+  },
+  "why": {
+    "steps": [
+      {
+        "en": "Group A streptococcus (GAS) causes up to 30% of sore throats in children and up to 15% in adults. Cough, runny nose, hoarseness and mouth ulcers point to a virus instead.",
+        "hi": "ग्रुप A स्ट्रेप्टोकोकस (GAS) बच्चों में 30% तक और वयस्कों में 15% तक गले के दर्द का कारण बनता है। खाँसी, बहती नाक, आवाज़ बैठना और मुँह के छाले वायरल कारण दर्शाते हैं।"
+      },
+      {
+        "en": "Centor (1 point each): tonsillar exudate, tender anterior cervical nodes, fever over 38 C and no cough. FeverPAIN (5 points total) uses fever in the past 24 hours, purulence, rapid attendance (3 days or less), severely inflamed tonsils and no cough or coryza. Score 3 to 4 on Centor or 4 to 5 on FeverPAIN justifies testing or targeted antibiotic.",
+        "hi": "Centor (हर एक का 1 अंक): टॉन्सिल पर मवाद, आगे के गर्दन के कोमल लिम्फ़ नोड, 38 C से अधिक बुखार और खाँसी न होना। FeverPAIN (कुल 5 अंक) में पिछले 24 घंटे में बुखार, मवाद, 3 दिन के भीतर आना, गंभीर रूप से सूजे टॉन्सिल और खाँसी या ज़ुकाम न होना शामिल हैं। Centor 3 से 4 या FeverPAIN 4 से 5 होने पर जाँच या एंटीबायोटिक उचित है।"
+      },
+      {
+        "en": "For confirmed GAS pharyngitis, give penicillin V (adults 250 mg four times daily or 500 mg twice daily; children 250 mg two or three times daily) or amoxicillin (50 mg/kg once daily, max 1 g, or 25 mg/kg twice daily, max 500 mg per dose) for 10 days. In India, where rheumatic fever still occurs, complete the full 10 days (or single IM benzathine penicillin G: 600 000 U under 27 kg, 1 200 000 U at 27 kg or more). Avoid amoxicillin if mononucleosis is likely.",
+        "hi": "पुष्ट GAS के लिए 10 दिन पेनिसिलिन V (वयस्क 250 mg दिन में चार बार या 500 mg दो बार; बच्चे 250 mg दो या तीन बार) या एमोक्सिसिलिन (50 mg/kg दिन में एक बार, अधिकतम 1 g, या 25 mg/kg दो बार, अधिकतम 500 mg) दें। भारत में रूमेटिक बुखार रोकने के लिए पूरे 10 दिन का कोर्स पूरा करें (या एक बार IM बेंज़ैथीन पेनिसिलिन G: 27 kg से कम पर 600 000 U, 27 kg या अधिक पर 1 200 000 U)। मोनोन्यूक्लियोसिस की आशंका हो तो एमोक्सिसिलिन न दें।"
+      },
+      {
+        "en": "Suspect a [[quinsy]] when one-sided severe throat pain gets worse with drooling, trismus, a muffled hot-potato voice, ipsilateral ear pain, bulging of the soft palate above the tonsil and uvular deviation to the opposite side.",
+        "hi": "जब एक तरफ़ तेज़ दर्द, लार टपकना, जबड़ा न खुलना (ट्रिस्मस), दबी हुई आवाज़, उसी कान में दर्द, टॉन्सिल के ऊपर कोमल तालु का उभार और युवला का विपरीत ओर खिसकना दिखे, तो [[quinsy]] समझें।"
+      },
+      {
+        "en": "Treat quinsy with same-day ENT drainage (needle aspiration or incision and drainage under local anaesthesia at the most fluctuant superomedial point, avoiding the posterolateral internal carotid artery), IV antibiotics covering streptococci and anaerobes, analgesia and fluids.",
+        "hi": "क्विंसी का इलाज उसी दिन ENT द्वारा मवाद निकालने (लोकल एनेस्थीसिया में सबसे नरम सुपीरोमीडियल बिंदु पर नीडल एस्पिरेशन या चीरा व निकास, पार्श्व इंटरनल कैरोटिड धमनी से बचते हुए), स्ट्रेप्टोकोकस और एनारोब को कवर करने वाले IV एंटीबायोटिक, दर्दनिवारक और तरल से करें।"
+      },
+      {
+        "en": "For recurrent tonsillitis in children, tonsillectomy uses the Paradise criteria: at least 7 documented episodes in 1 year, 5 per year for 2 years, or 3 per year for 3 years (each with fever over 38.3 C, nodes over 2 cm or tender, exudate, or positive GAS test), or modifying factors such as prior quinsy or PFAPA.",
+        "hi": "बच्चों में बार-बार टॉन्सिलाइटिस के लिए टॉन्सिलेक्टॉमी Paradise मापदंडों पर आधारित है: 1 वर्ष में कम से कम 7, 2 वर्षों में 5 प्रति वर्ष, या 3 वर्षों में 3 प्रति वर्ष दर्ज प्रकरण (प्रत्येक में 38.3 C से अधिक बुखार, 2 cm से बड़े या कोमल नोड, मवाद या पॉजिटिव GAS जाँच), या पहले क्विंसी अथवा PFAPA जैसे कारक।"
+      },
+      {
+        "en": "Any fresh blood from the mouth or nose after tonsillectomy is an emergency and must be admitted. Primary bleeding occurs within 24 hours; secondary bleeding occurs after 24 hours, typically days 5 to 10, often from infection or slough separation.",
+        "hi": "टॉन्सिलेक्टॉमी के बाद मुँह या नाक से कोई भी ताज़ा खून आना आपातकाल है और मरीज़ को भर्ती करना अनिवार्य है। प्राथमिक रक्तस्राव 24 घंटे के भीतर होता है; द्वितीयक रक्तस्राव 24 घंटे के बाद, आमतौर पर दिन 5 से 10 में, अक्सर संक्रमण या पपड़ी हटने से होता है।"
+      }
+    ],
+    "analogy": {
+      "en": "A simple tonsillitis swells both gateposts symmetrically; a quinsy packs a pocket of pus behind one gatepost and shoves the doorway crooked.",
+      "hi": "साधारण टॉन्सिलाइटिस में दरवाज़े के दोनों खंभे बराबर सूजते हैं; क्विंसी में एक खंभे के पीछे मवाद भरकर पूरे दरवाज़े को टेढ़ा कर देता है।"
+    }
+  },
+  "spot": [
+    {
+      "en": "A child swallowing repeatedly after tonsillectomy, even while asleep, is bleeding until proved otherwise. Watch heart rate and capillary refill; hypotension is a late sign.",
+      "hi": "टॉन्सिलेक्टॉमी के बाद बार-बार थूक निगलता बच्चा, भले सो रहा हो, तब तक रक्तस्राव माना जाएगा जब तक उल्टा साबित न हो। धड़कन और कैपिलरी रिफ़िल देखें; कम BP देर से दिखता है।"
+    },
+    {
+      "en": "An adherent grey membrane with a bull neck and incomplete immunisation raises suspicion of diphtheria: isolate, swab, give antitoxin urgently and notify public health.",
+      "hi": "चिपकी हुई धूसर झिल्ली, सूजी गर्दन (bull neck) और अधूरा टीकाकरण डिफ़्थीरिया की आशंका बढ़ाते हैं: अलग रखें, स्वाब लें, तुरंत एंटीटॉक्सिन दें और स्वास्थ्य विभाग को सूचित करें।"
+    },
+    {
+      "en": "Normal white slough in the tonsil fossa on days 5 to 7 after surgery is healing fibrin, not pus or infection.",
+      "hi": "सर्जरी के 5 से 7 दिन बाद टॉन्सिलर फ़ॉसा में सफ़ेद परत सामान्य फ़ाइब्रिन है, संक्रमण या मवाद नहीं।"
+    }
+  ],
+  "todo": [
+    {
+      "en": "Calculate a Centor or FeverPAIN score on the next three sore-throat patients before reaching for an antibiotic pad.",
+      "hi": "अगले तीन गले के दर्द के मरीज़ों में एंटीबायोटिक लिखने से पहले Centor या FeverPAIN स्कोर निकालें।"
+    },
+    {
+      "en": "Ask about trismus, drooling and unilateral ear pain in every severe sore throat to catch quinsy early.",
+      "hi": "क्विंसी जल्दी पकड़ने के लिए हर गंभीर गले के दर्द में ट्रिस्मस, लार टपकने और एकतरफ़ा कान दर्द के बारे में पूछें।"
+    }
+  ],
+  "remember": {
+    "en": "Score sore throats before antibiotics; treat GAS for 10 days where rheumatic fever matters; unilateral bulge with trismus and uvular shift means quinsy; any post-tonsillectomy bleed is admitted.",
+    "hi": "एंटीबायोटिक से पहले स्कोर करें; जहाँ रूमेटिक बुखार का ख़तरा हो वहाँ GAS का 10 दिन इलाज; ट्रिस्मस और युवला खिसकने के साथ एकतरफ़ा उभार क्विंसी है; टॉन्सिलेक्टॉमी के बाद हर रक्तस्राव भर्ती होता है।"
+  },
+  "check": [
+    {
+      "q": {
+        "en": "A 22-year-old has unilateral severe throat pain, trismus, muffled voice and the uvula pushed to the right. What is the diagnosis?",
+        "hi": "22 वर्षीय व्यक्ति में एकतरफ़ा तेज़ गले का दर्द, ट्रिस्मस, दबी आवाज़ और युवला दाईं ओर खिसका है। निदान क्या है?"
+      },
+      "o": [
+        {
+          "en": "Left peritonsillar abscess",
+          "hi": "बायाँ पेरीटॉन्सिलर एब्सेस"
+        },
+        {
+          "en": "Right peritonsillar abscess",
+          "hi": "दायाँ पेरीटॉन्सिलर एब्सेस"
+        },
+        {
+          "en": "Acute viral tonsillitis",
+          "hi": "एक्यूट वायरल टॉन्सिलाइटिस"
+        },
+        {
+          "en": "Infectious mononucleosis",
+          "hi": "इन्फ़ेक्शियस मोनोन्यूक्लियोसिस"
+        }
+      ],
+      "a": 0,
+      "why": {
+        "en": "Pus behind the left tonsil pushes the left soft palate medially and shifts the uvula away to the right. A right abscess would deviate the uvula to the left.",
+        "hi": "बाएँ टॉन्सिल के पीछे मवाद कोमल तालु को भीतर धकेलकर युवला को विपरीत (दाईं) ओर खिसकाता है। दायाँ एब्सेस युवला को बाईं ओर खिसकाता।"
+      }
+    },
+    {
+      "q": {
+        "en": "Which throat-infection pattern meets Paradise criteria for paediatric tonsillectomy?",
+        "hi": "बच्चों में टॉन्सिलेक्टॉमी के लिए कौन-सा पैटर्न Paradise मापदंड पूरा करता है?"
+      },
+      "o": [
+        {
+          "en": "5 documented episodes in 1 year",
+          "hi": "1 वर्ष में 5 दर्ज प्रकरण"
+        },
+        {
+          "en": "7 documented episodes in 1 year",
+          "hi": "1 वर्ष में 7 दर्ज प्रकरण"
+        },
+        {
+          "en": "4 documented episodes per year for 2 years",
+          "hi": "2 वर्ष तक प्रति वर्ष 4 दर्ज प्रकरण"
+        },
+        {
+          "en": "2 documented episodes per year for 3 years",
+          "hi": "3 वर्ष तक प्रति वर्ष 2 दर्ज प्रकरण"
+        }
+      ],
+      "a": 1,
+      "why": {
+        "en": "Paradise requires at least 7 episodes in 1 year, 5 per year for 2 years, or 3 per year for 3 years. Five episodes in a single year falls below the threshold and warrants watchful waiting.",
+        "hi": "Paradise के लिए 1 वर्ष में कम से कम 7, 2 वर्षों में प्रति वर्ष 5, या 3 वर्षों में प्रति वर्ष 3 प्रकरण चाहिए। केवल 1 वर्ष में 5 प्रकरण सीमा से कम हैं।"
+      }
+    },
+    {
+      "q": {
+        "en": "A 6-year-old spits a spoonful of fresh blood 7 days after tonsillectomy, then stops. What is the right action?",
+        "hi": "6 वर्षीय बच्चा टॉन्सिलेक्टॉमी के 7 दिन बाद एक चम्मच ताज़ा खून थूककर रुक जाता है। सही कदम क्या है?"
+      },
+      "o": [
+        {
+          "en": "Reassure and send home with analgesia",
+          "hi": "आश्वस्त करें और दर्द निवारक देकर घर भेजें"
+        },
+        {
+          "en": "Start oral ibuprofen and review tomorrow",
+          "hi": "ओरल इबुप्रोफ़ेन दें और कल दोबारा देखें"
+        },
+        {
+          "en": "Admit for observation, IV access and ENT review",
+          "hi": "निगरानी, IV लाइन और ENT जाँच के लिए भर्ती करें"
+        },
+        {
+          "en": "Order outpatient throat swab and antibiotics",
+          "hi": "OPD थ्रोट स्वाब और एंटीबायोटिक लिखें"
+        }
+      ],
+      "a": 2,
+      "why": {
+        "en": "A small secondary bleed on day 7 can herald a catastrophic haemorrhage. Every post-tonsillectomy bleed must be admitted with IV access, bloods and ENT review; sending the child home with analgesia risks sudden collapse.",
+        "hi": "दिन 7 पर छोटा द्वितीयक रक्तस्राव बड़े रक्तस्राव की चेतावनी हो सकता है। हर ऐसे मरीज़ को IV लाइन, खून जाँच और ENT जाँच के साथ भर्ती करना अनिवार्य है; केवल दर्द निवारक देकर घर भेजना खतरनाक है।"
+      }
+    }
+  ],
+  "test": {
+    "mcqTopic": "oral-tonsil-pharynx"
+  },
+  "glossary": [
+    "quinsy"
+  ],
+  "sources": [
+    "StewardMD protocol kb/clinical-protocols/acute-pharyngitis.json (IDSA 2012, IDSA 2025, NICE NG84 doses and Centor/FeverPAIN).",
+    "StewardMD protocol surgx/protocols/ent-post-tonsillectomy-haemorrhage.json.",
+    "StewardMD protocol surgx/protocols/ent-deep-neck-infection.json.",
+    "Mitchell RB, Archer SM, Ishman SL, et al. AAO-HNSF Clinical Practice Guideline: Tonsillectomy in Children (Update). Otolaryngol Head Neck Surg 2019;160(1_suppl):S1-S42 (https://pubmed.ncbi.nlm.nih.gov/30798778/).",
+    "NICE NG84: Sore throat (acute): antimicrobial prescribing, 2018 (https://www.nice.org.uk/guidance/ng84/chapter/recommendations)."
+  ]
+}

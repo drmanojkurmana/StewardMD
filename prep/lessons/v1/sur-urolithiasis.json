@@ -43,6 +43,17 @@
    }
   },
   {
+   "tx": "This figure maps stones from formation to clearance. Calcium, uric acid and struvite types sit beside the three narrow points where the ureter grips them. Scanning with computed tomography finds every stone, small ureteric ones pass with **medical expulsive therapy**, and larger or staghorn burdens yield to shock waves, scope or **percutaneous nephrolithotomy** with stents and tubes securing drainage.",
+   "say": "Name each stone type with the urine chemistry behind it. Point to the three narrow points and explain why stones halt there. Arrange shock waves, scope and tunnel surgery by stone burden and state when a stent or tube must secure the kidney first.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/sur-urolithiasis-fig1.webp",
+    "alt": "Kidney with staghorn and ureteric stones at three constriction sites, CT diagnosis, medical expulsion and ESWL, ureteroscopy, PCNL and stents.",
+    "caption": "Urinary stones: types, sites, imaging and endourological treatment.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Acute renal colic classically manifests as sudden, severe unilateral flank **pain** that radiates anteriorly toward the ipsilateral groin and genitalia. Patients typically writhe in discomfort, unlike peritonitis patients who remain motionless. Non-contrast helical computed tomography of the kidneys, ureters, and bladder represents the definitive diagnostic gold standard. It detects all stone varieties with high sensitivity, measuring stone dimensions, location, and Hounsfield unit density.",
    "say": "Acute renal colic produces severe flank pain radiating toward the groin. Non-contrast helical CT scan of the abdomen and pelvis is the gold standard diagnostic test, accurately determining stone size, location, and density.",
    "vis": {
@@ -79,6 +90,17 @@
       "n4"
      ]
     ]
+   }
+  },
+  {
+   "tx": "The coronal scan traces the whole story of one blocked ureter. The right kidney looks swollen with hazy surrounding fat, the ureter below it is dilated, and a bright **stone** sits near the bladder with its density value marked. This upstream swelling plus downstream blockage is the classic **obstruction** pattern, and mapping size, site and **density** on this scan decides between waiting, drugs or urgent drainage.",
+   "say": "The coronal scan follows one blocked ureter from kidney to bladder. The right kidney is swollen with hazy surrounding fat, the ureter below is dilated, and a bright stone sits near the bladder with its density marked. Swelling above and blockage below is the classic obstruction pattern. Measuring the stone and grading the swelling guides whether to wait, use expulsive drugs or drain urgently.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/sur-urolithiasis-gen1.webp",
+    "alt": "Coronal scan shows a swollen right kidney with a dilated ureter leading to a bright stone near the bladder.",
+    "caption": "Coronal scan traces blocked ureter from swollen kidney to stone, Illustration: StewardMD original.",
+    "ar": 1.3393
    }
   },
   {
@@ -137,7 +159,48 @@
      ]
     }
    }
-  }
+  },
+    {
+      "tx": "**High-yield for the exam**: Most stones are calcium oxalate, uric acid stones are radiolucent on plain films yet seen on computed tomography, and struvite from urease-producing bacteria grows in alkaline urine as a staghorn. Non contrast helical computed tomography is the gold standard for colic. Small ureteric stones often pass with medical expulsive therapy, obstruction with infection needs immediate stent or nephrostomy, staghorn burdens need percutaneous nephrolithotomy, and prevention uses fluids, thiazides, or citrate.",
+      "say": "Most stones are calcium oxalate, uric acid stones are radiolucent on plain films yet seen on computed tomography, and struvite from urease-producing bacteria grows in alkaline urine as a staghorn. Non contrast helical computed tomography is the gold standard for colic. Small ureteric stones often pass with medical expulsive therapy, obstruction with infection needs immediate stent or nephrostomy, staghorn burdens need percutaneous nephrolithotomy, and prevention uses fluids, thiazides, or citrate.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Point",
+          "What the exam asks"
+        ],
+        "rows": [
+          [
+            "Calcium oxalate",
+            "Commonest stone in adults"
+          ],
+          [
+            "Uric acid stone",
+            "Radiolucent on a plain film"
+          ],
+          [
+            "Struvite calculus",
+            "Alkaline infected urine, staghorn shape"
+          ],
+          [
+            "Colic imaging",
+            "Non contrast helical computed tomography"
+          ],
+          [
+            "Small ureteric stone",
+            "Often passes with expulsive therapy"
+          ],
+          [
+            "Infected blockage",
+            "Urgent stent or nephrostomy"
+          ],
+          [
+            "Stone prevention",
+            "Fluids, thiazides, or potassium citrate"
+          ]
+        ]
+      }
+    }
  ],
  "v": 1,
  "gen": "AI",

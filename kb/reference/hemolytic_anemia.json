@@ -1,6 +1,7 @@
 {
   "id": "hemolytic_anemia",
   "name": "Hemolytic Anemia",
+  "hyTerms": ["anaerobic glycolysis","Embden-Meyerhof pathway","hexose-monophosphate shunt","reduced glutathione","oxidant stress","cation pump","band-3 neoantigens","extravascular hemolysis","intravascular hemolysis","hemoglobinuria","hemosiderinuria","pigment gallstones","absolute count","macrocytes","polychromasia","unconjugated bilirubin","haptoglobin","direct antiglobulin","Coombs","spherocytes","schistocytes","bite cells","basophilic stippling","Evans syndrome","march hemoglobinuria","paroxysmal cold hemoglobinuria","Donath-Landsteiner antibody","CD59-negative red cell population","warm AIHA","cold agglutinin disease","free plasma hemoglobin","erythroid hyperplasia","quantitative assay","favism"],
   "system": "Haematology",
   "class": "non_infective",
   "chapter": 105,
@@ -179,26 +180,6 @@
       "label": "Merck Manual Professional, Autoimmune Hemolytic Anemia",
       "kind": "web",
       "url": "https://www.merckmanuals.com/professional/hematology-and-oncology/anemias-caused-by-hemolysis/autoimmune-hemolytic-anemia"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 106-6",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c4",
-      "label": "Tables PDF, Table 106-5",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c5",
-      "label": "Tables PDF, Table 59-3",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c6",
-      "label": "Tables PDF, Table 106-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -682,7 +663,7 @@
           "cite": "c6"
         }
       ],
-      "footnote": "The source table carries an asterisk whose footnote text is not printed."
+      "footnote": "The reference table carries an asterisk whose footnote text is not printed."
     }
   ],
   "flowcharts": [
@@ -838,11 +819,20 @@
     {
       "id": "hemolytic-anemia-fig1",
       "type": "image",
-      "title": "Hemolytic Anemia Smear Findings",
+      "title": "Peripheral Blood Schistocytes",
       "src": "v1/kb/media/hemolytic-anemia-fig1.webp",
-      "alt": "Peripheral blood smear showing normal red cells, schistocytes (fragmented), spherocytes (dense), and polychromatic cells (reticulocytes) characteristic of hemolytic anemia.",
-      "caption": "Key red cell morphologies in hemolytic anemia, aiding diagnosis of specific types. Image: Ed Uthman from Houston, TX, USA, CC BY 2.0, Wikimedia Commons.",
+      "alt": "Wright-Giemsa peripheral blood smear with fragmented red blood cells (schistocytes).",
+      "caption": "Peripheral blood smear showing numerous schistocytes and red blood cells. Image: Ed Uthman from Houston, TX, USA, CC BY 2.0, Wikimedia Commons.",
       "ar": 0.9143
+    },
+    {
+      "id": "hemolytic-anemia-fig2",
+      "type": "image",
+      "title": "Haemolysis Types and Coombs",
+      "src": "v1/kb/media/hemolytic-anemia-fig2.webp",
+      "alt": "Splenic extravascular versus vessel intravascular haemolysis findings plus direct and indirect Coombs test steps.",
+      "caption": "Extravascular versus intravascular haemolysis with Coombs testing. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

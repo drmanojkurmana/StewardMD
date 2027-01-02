@@ -1,6 +1,7 @@
 {
   "id": "neuroblastoma",
   "name": "Neuroblastoma",
+  "hyTerms": ["neural crest-derived precursors","MYCN amplification","ganglioneuroblastoma","ganglioneuroma","most common extracranial solid tumour","most common malignancy of infancy","adrenal medulla","crosses the midline","raccoon eyes","proptosis with periorbital bruising","opsoclonus-myoclonus","dancing eyes, dancing feet","vasoactive intestinal peptide","secretory diarrhoea","homovanillic acid","vanillylmandelic acid","HVA","stage MS/4S disease","spontaneous regression","MIBG scintigraphy","Bone marrow aspirate and trephine biopsy","Wilms tumour","small round blue cell tumours","dumbbell","spinal cord compression","anti-GD2 immunotherapy","dinutuximab","retinoic acid differentiation therapy","autologous stem-cell rescue","lactate dehydrogenase","Phaeochromocytoma","catecholamines"],
   "aliases": [
     "neuroblastic tumour"
   ],
@@ -56,14 +57,15 @@
       "Assuming all disease is aggressive and over-treating low-risk or regressing tumours"
     ],
     "references": [
-      "Nelson Textbook of Pediatrics, 22e"
+      "Nelson Textbook of Pediatrics, 22e",
+      "FDA approval of eflornithine for high-risk neuroblastoma (Dec 2023)"
     ],
     "crossLinks": [],
     "management": [
       "Stratify treatment by risk group using stage, age, MYCN status and tumour biology, as intensity ranges from observation to intensive multimodal therapy",
       "For low-risk and infant (stage 4S/MS) disease, offer surgical resection or observation, as many such tumours regress spontaneously",
       "Treat intermediate-risk disease with moderate-intensity chemotherapy (carboplatin, etoposide, cyclophosphamide and doxorubicin) combined with surgical resection",
-      "Manage high-risk disease with intensive induction chemotherapy, surgery, high-dose chemotherapy with autologous stem-cell rescue, radiotherapy, and maintenance anti-GD2 immunotherapy (dinutuximab) with retinoic acid differentiation therapy",
+      "Manage high-risk disease with intensive induction chemotherapy, surgery, high-dose chemotherapy with autologous stem-cell rescue, radiotherapy, and maintenance anti-GD2 immunotherapy (dinutuximab) with retinoic acid differentiation therapy, followed by oral eflornithine to lower the risk of relapse in those with at least a partial response (FDA approved Dec 2023)",
       "Provide supportive oncology care, treat cord compression from a paraspinal mass urgently, and manage paraneoplastic opsoclonus-myoclonus with immunotherapy",
       "Refer to a paediatric oncology multidisciplinary team and consider MIBG-directed radionuclide therapy for refractory or relapsed disease",
       "Undertake long-term surveillance for relapse and monitoring for late effects of therapy"
@@ -107,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of neuroblastoma."
+    },
+    {
+      "id": "neuroblastoma-neuroblastoma-pediatric-total-management",
+      "title": "Neuroblastoma (Pediatric) Total Management",
+      "page": "/kb/pathways/neuroblastoma-pediatric-total-management.html"
     }
   ],
   "tables": [
@@ -300,7 +307,7 @@
           "parameter": "Multimodal therapy for high-risk disease",
           "cells": [
             {
-              "text": "Intensive treatment for MYCN amplification or widespread metastases"
+              "text": "Intensive treatment for MYCN amplification or widespread metastases; anti-GD2 maintenance then oral eflornithine"
             }
           ],
           "cite": "c1"
@@ -447,6 +454,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "neuroblastoma-fig1",
+      "type": "image",
+      "title": "Neuroblastoma Pathology and Clinical Findings",
+      "src": "v1/kb/media/neuroblastoma-fig1.webp",
+      "alt": "Pediatric abdominal cutaway showing an adrenal neuroblastoma encasing the aorta, accompanied by periorbital ecchymosis and a histology inset demonstrating Homer Wright pseudorosettes with MYCN amplification.",
+      "caption": "Anatomical diagrams showing neuroblastoma encasing aorta, orbital ecchymosis, and Homer Wright rosettes. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

@@ -1,6 +1,7 @@
 {
   "id": "salicylate_tox",
   "name": "Salicylate toxicity",
+  "hyTerms": ["hyperventilation","uncouples oxidative phosphorylation","inhibits Krebs cycle enzymes","high-anion-gap metabolic acidosis","paradoxical aciduria","acidemia","CNS and respiratory depression","drug-induced respiratory alkalosis","medullary respiratory chemoreceptor","lactic acid production","Cerebral and pulmonary edema","ARDS","Hypoglycemia","hypocalcemia","hypokalemia","seizures","Ketosis","quantitative serum assay","gastric concretions","bezoars","Coma","cerebral edema","Renal failure",">7 mmol/L (100 mg/dL)","isotonic saline","NOT NaHCO3","Acid (acidic) diuresis","Acetazolamide","systemic metabolic acidosis","bicarbonate","alkaluria","Anion gap","serum lactate","radiopaque enteric-coated salicylate tablets"],
   "class": "non_infective",
   "system": "Toxicology",
   "coding": {
@@ -112,11 +113,11 @@
       ],
       "severityClassification": "Stages by clinical/acid-base course: (1) early respiratory alkalosis with alkalemia, alkaluria, nausea/vomiting and hyperventilation; (2) mixed respiratory alkalosis plus high-anion-gap metabolic acidosis with paradoxical aciduria; (3) late acidemia with CNS and respiratory depression, cerebral and pulmonary edema in severe cases. Severe-toxicity markers include coma, cerebral edema, seizures, pulmonary edema, renal failure, progressive acid-base disturbance, and salicylate level >7 mmol/L (100 mg/dL) after acute overdose (p.3714).",
       "references": [
-        "Harrison 22e p.370 (Fluid/Electrolyte/Acid-Base — drug- and toxin-induced acidosis: salicylates)",
-        "Harrison 22e p.376 (Respiratory alkalosis — salicylate mechanism)",
+        "Harrison 22e p.370 (Fluid/Electrolyte/Acid-Base, drug- and toxin-induced acidosis: salicylates)",
+        "Harrison 22e p.376 (Respiratory alkalosis: salicylate mechanism)",
         "Harrison 22e p.412 (Causes of high-anion-gap metabolic acidosis)",
-        "Harrison 22e p.3705-3706 (Poisoning and Drug Overdose — laboratory/radiologic assessment)",
-        "Harrison 22e p.3714-3715 (Table 470-4 — pathophysiologic features of salicylate poisoning)",
+        "Harrison 22e p.3705-3706 (Poisoning and Drug Overdose: laboratory/radiologic assessment)",
+        "Harrison 22e p.3714-3715 (Table 470-4: pathophysiologic features of salicylate poisoning)",
         "Harrison 22e p.3752 (Enhancement of poison elimination; toxic time-bombs)"
       ],
       "crossLinks": [
@@ -158,6 +159,11 @@
         }
       ],
       "caption": "Clinical decision and evaluation pathway for salicylate toxicity."
+    },
+    {
+      "id": "salicylate_tox-snakebite-drug-overdose-opioid-paracetamol-salicylate-total-management",
+      "title": "Snakebite & Drug Overdose (Opioid, Paracetamol, Salicylate) Total Management",
+      "page": "/kb/pathways/snakebite-drug-overdose-opioid-paracetamol-salicylate-total-management.html"
     }
   ],
   "tables": [
@@ -217,11 +223,6 @@
       "label": "Juurlink et al, EXTRIP recommendations for salicylate poisoning, Ann Emerg Med 2015 (abstract)",
       "url": "https://research.regionh.dk/en/publications/extracorporeal-treatment-for-salicylate-poisoning-systematic-revi/",
       "kind": "web"
-    },
-    {
-      "id": "c4",
-      "label": "Tables PDF, Table 47-4",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -694,6 +695,26 @@
           "label": "No"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "salicylate-tox-fig1",
+      "type": "image",
+      "title": "Salicylate Toxicity Pathophysiology",
+      "src": "v1/kb/media/salicylate-tox-fig1.webp",
+      "alt": "Medical illustration of salicylate toxicity showing direct medullary stimulation inducing hyperventilation and respiratory alkalosis, alongside mitochondrial oxidative phosphorylation uncoupling leading to anaerobic glycolysis, lactic acidosis, and ketosis.",
+      "caption": "Illustration of medullary hyperventilation, mitochondrial uncoupling, respiratory alkalosis, and metabolic acidosis. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "salicylate-tox-fig2",
+      "type": "image",
+      "title": "Salicylate Toxicity Lung Injury",
+      "src": "v1/kb/media/salicylate-tox-fig2.webp",
+      "alt": "Frontal chest radiograph showing diffuse bilateral alveolar infiltrates with ARDS pattern and normal cardiac silhouette.",
+      "caption": "Chest radiograph showing diffuse alveolar infiltrates, normal heart. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

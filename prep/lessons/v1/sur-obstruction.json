@@ -43,6 +43,17 @@
    }
   },
   {
+   "tx": "This figure moves from simple blockage to surgical emergency. Dilated loops with stepladder fluid levels mark small bowel **obstruction**, most often from postoperative adhesions. A closed loop with dusky violaceous bowel warns of **strangulation** with dead gut ahead. The coffee bean loop points to sigmoid volvulus, and the management ladder runs from tube decompression and contrast challenge to resection for dead or twisted bowel.",
+   "say": "Read the plain film signs and separate simple obstruction from strangulation. List the clinical and blood markers that warn of dead bowel. Explain what contrast reaching the colon proves and when the coffee bean loop goes for the scope rather than the knife.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/sur-obstruction-fig1.webp",
+    "alt": "Dilated small bowel loops, strangulated closed loop with dusky bowel, sigmoid volvulus coffee bean sign and a conservative versus surgery flow box.",
+    "caption": "Bowel obstruction: SBO, strangulation, volvulus and management.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Distinguishing simple obstruction from **strangulated** obstruction is paramount, as strangulation produces bowel wall ischemia, transmural necrosis, and fatal perforation. Classic markers of strangulation include continuous severe pain, fever, tachycardia, localized peritoneal signs, leukocytosis with left shift, and metabolic lactic acidosis. A closed-loop obstruction (e.g., volvulus or bowel occluded at two points by a single band) rapidly progresses to strangulation without proximal decompression.",
    "say": "Strangulation causes vascular compromise and bowel necrosis. Clinical signs include fever, tachycardia, localized peritonitis, leukocytosis, and lactic acidosis. Closed-loop obstructions progress rapidly to strangulation and mandate emergency laparotomy.",
    "vis": {
@@ -87,6 +98,17 @@
       "o5"
      ]
     ]
+   }
+  },
+  {
+   "tx": "The axial scan shows a **closed loop** of small bowel pinched at two points with twisted swollen segments. Labels point to gas trapped within the bowel wall and to dulled grey segments of **ischaemic** bowel losing blood supply. These signs mark **strangulation**, which can progress to dead gut and perforation, so continuous pain with fever, fast pulse and tender abdomen demands urgent operation.",
+   "say": "The scan shows small bowel trapped at two points so it cannot decompress. Gas sits within the bowel wall and grey segments show bowel losing its blood supply. These findings mean strangulation with risk of dead gut and perforation. Continuous severe pain with fever, fast pulse, local tenderness and acid buildup in the blood should prompt an urgent operation.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/sur-obstruction-gen1.webp",
+    "alt": "Axial abdominal scan shows trapped bowel loops with gas inside the bowel wall and grey segments of bowel losing blood supply.",
+    "caption": "Axial scan shows trapped ischaemic bowel with wall gas, Illustration: StewardMD original.",
+    "ar": 1.3393
    }
   },
   {
@@ -165,6 +187,51 @@
       "Organoaxial (59%) vs mesenteroaxial",
       "Borchardt triad (retching, pain, NG failure)",
       "Emergency laparotomy & gastropexy"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Most small bowel **obstruction** is caused by postoperative adhesions. Plain films show central loops wider than 3 cm, stepladder air-fluid levels, and absent distal colonic gas. **Strangulation** brings continuous pain, fever, tachycardia, peritonitis, and lactic acidosis, and a closed loop can necrose without decompression. Non-strangulated adhesive obstruction is managed with nasogastric suction and water-soluble contrast. Contrast reaching the colon within 24 hours predicts resolution. Sigmoid volvulus in elderly constipated patients shows a coffee-bean sign toward the right upper quadrant. Decompress by sigmoidoscopy, then resect.",
+   "say": "High-yield for the exam: Most small bowel obstruction is caused by postoperative adhesions. Plain films show central loops wider than 3 cm, stepladder air-fluid levels, and absent distal colonic gas. Strangulation brings continuous pain, fever, tachycardia, peritonitis, and lactic acidosis, and a closed loop can necrose without decompression. Non-strangulated adhesive obstruction is managed with nasogastric suction and water-soluble contrast. Contrast reaching the colon within 24 hours predicts resolution. Sigmoid volvulus in elderly constipated patients shows a coffee-bean sign toward the right upper quadrant. Decompress by sigmoidoscopy, then resect.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Commonest cause",
+      "Postoperative peritoneal adhesive bands"
+     ],
+     [
+      "Plain film",
+      "Loops over 3 cm, stepladder levels"
+     ],
+     [
+      "Strangulation",
+      "Continuous pain, fever, peritonitis, acidosis"
+     ],
+     [
+      "Closed loop",
+      "Pinched at two points, risk of ischaemia"
+     ],
+     [
+      "Adhesive care",
+      "Nasogastric tube plus Gastrografin"
+     ],
+     [
+      "Contrast success",
+      "Reaches the colon within 24 hours"
+     ],
+     [
+      "Sigmoid volvulus",
+      "Coffee-bean sign toward the right upper quadrant"
+     ],
+     [
+      "Cecal volvulus",
+      "Kidney-bean loop, resect without delay"
      ]
     ]
    }

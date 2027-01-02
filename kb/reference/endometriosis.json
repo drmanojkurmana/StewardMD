@@ -1,6 +1,7 @@
 {
   "id": "endometriosis",
   "name": "Endometriosis",
+  "hyTerms": ["retrograde menstruation","coelomic metaplasia","altered immune surveillance","oestrogen-dependent","adhesion formation","dysmenorrhoea","deep dyspareunia","chocolate cysts","laparoscopic visualisation","histological confirmation","hypo-oestrogenic","haematochezia or haematuria","deep infiltrating disease","silent renal obstruction","Bowel obstruction","Transvaginal ultrasound","Pelvic MRI","Diagnostic laparoscopy with biopsy","levonorgestrel intrauterine system","GnRH agonists or antagonists","hormonal add-back therapy","laparoscopic excision or ablation","assisted reproduction","Adenomyosis"],
   "aliases": [
     "endometriotic disease",
     "pelvic endometriosis",
@@ -57,12 +58,14 @@
     ],
     "references": [
       "Williams Obstetrics",
-      "Novak's Gynecology"
+      "Novak's Gynecology",
+      "Becker CM et al: ESHRE guideline: endometriosis. Hum Reprod Open 2022:hoac009",
+      "Giudice LC et al: Once daily oral relugolix combination therapy versus placebo in patients with endometriosis-associated pain (SPIRIT 1 and 2). Lancet 399:2267, 2022"
     ],
     "crossLinks": [],
     "management": [
       "Start first-line analgesia with NSAIDs alongside hormonal suppression using combined hormonal contraceptives or progestogens to induce a progestogen-dominant, hypo-oestrogenic state and reduce pain",
-      "Escalate to second-line GnRH agonists or antagonists with hormonal add-back therapy to limit hypo-oestrogenic side effects",
+      "Escalate to second-line GnRH agonists or antagonists with hormonal add-back therapy to limit hypo-oestrogenic side effects; once-daily oral relugolix with estradiol and norethindrone acetate add-back is approved for moderate to severe endometriosis pain (FDA August 2022, SPIRIT 1 and 2), limited to 24 months because of bone loss",
       "Offer the levonorgestrel intrauterine system as an effective progestogen-delivery option for pain and menstrual bleeding",
       "Perform laparoscopic excision or ablation of endometriotic deposits with adhesiolysis when pain is not controlled medically or fertility is affected",
       "For subfertility, refer to reproductive medicine for assisted reproduction rather than relying on hormonal suppression, which prevents conception",
@@ -108,6 +111,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of endometriosis."
+    },
+    {
+      "id": "endometriosis-endometriosis-total-management-eshre-2022-2024-acog-fogsi-india",
+      "title": "Endometriosis Total Management (ESHRE 2022/2024 / ACOG / FOGSI India)",
+      "page": "/kb/pathways/endometriosis-total-management-eshre-2022-2024-acog-fogsi-india.html"
     }
   ],
   "tables": [
@@ -430,6 +438,15 @@
       "alt": "Diagram showing endometrial tissue on ovaries, uterosacral ligaments, and pelvic peritoneum, with an inset of a chocolate cyst.",
       "caption": "Illustrates common sites of endometriosis and ovarian endometrioma (chocolate cyst). Illustration: StewardMD original.",
       "ar": 1.8349
+    },
+    {
+      "id": "endometriosis-fig2",
+      "type": "image",
+      "title": "Endometriosis Laparoscopy Findings",
+      "src": "v1/kb/media/endometriosis-fig2.webp",
+      "alt": "Laparoscopy showing uterus with powder burn implants, red implants and endometrioma",
+      "caption": "Laparoscopy showing powder burn implants and endometrioma. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

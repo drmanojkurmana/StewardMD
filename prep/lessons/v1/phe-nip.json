@@ -3,7 +3,7 @@
  "module": "phe-nip",
  "subject": "population-health-and-ethics",
  "title": "National Immunisation Program: Key Principles for Exams",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "Vaccines are either **live attenuated** or **inactivated**. Live vaccines such as MMR, varicella and yellow fever replicate in the host, so they are avoided in pregnancy and in people with significant immunosuppression, such as high-dose corticosteroids. Inactivated vaccines such as influenza, pertussis-containing and hepatitis B vaccines cannot replicate and are generally safe in these groups.",
@@ -71,6 +71,17 @@
    }
   },
   {
+   "tx": "This placenta diagram explains why the lesson times **Tdap** for the third trimester. Maternal **IgG** against pertussis gathers in the maternal blood spaces, then crosses the trophoblast layer into the fetal capillary. That borrowed antibody circulates in the fetus and shields the newborn during early infancy, before the infant's own doses can work. For exams, the chain is late pregnancy vaccine, placental IgG transfer, then **passive protection** that bridges the gap to infant immunisation.",
+   "say": "This diagram shows why maternal vaccination is timed late in pregnancy. After the third trimester Tdap dose, maternal IgG against pertussis crosses the placenta into the fetal blood. The newborn then carries borrowed antibodies that guard against pertussis in the first weeks of life. That passive cover bridges the gap until the infant starts its own vaccine doses.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/phe-nip-gen1.webp",
+    "alt": "Placenta diagram shows maternal IgG crossing from maternal blood spaces into the fetal capillary to protect the newborn.",
+    "caption": "Maternal pertussis antibodies crossing the placenta to shield the newborn. Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Exposure to **varicella** in pregnancy needs a quick check of immunity. If varicella IgG is negative, the woman is susceptible, and **varicella-zoster immunoglobulin** given promptly can reduce severe disease. Live varicella vaccine is contraindicated in pregnancy and cannot give timely protection after exposure. Platelet count does not change this decision.",
    "say": "Exposure to varicella in pregnancy needs a quick check of immunity. If varicella IgG is negative, the woman is susceptible, and varicella zoster immunoglobulin given promptly can reduce severe disease. Live varicella vaccine is contraindicated in pregnancy and cannot give timely protection after exposure. Platelet count does not change this decision.",
    "vis": {
@@ -121,6 +132,51 @@
      [
       "c",
       "d"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: National Immunisation Program vaccines are live attenuated or inactivated. Live vaccines such as MMR, varicella, and yellow fever are avoided in pregnancy and significant immunosuppression. Third trimester Tdap or dTpa lets maternal IgG cross the placenta and protect the newborn from pertussis. Varicella exposure with negative IgG needs varicella-zoster immunoglobulin, not live vaccine. A cold chain breach means quarantine stock before use.",
+   "say": "High-yield for the exam: National Immunisation Program vaccines are live attenuated or inactivated. Live vaccines such as MMR, varicella, and yellow fever are avoided in pregnancy and significant immunosuppression. Third trimester Tdap or dTpa lets maternal IgG cross the placenta and protect the newborn from pertussis. Varicella exposure with negative IgG needs varicella-zoster immunoglobulin, not live vaccine. A cold chain breach means quarantine stock before use.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Live examples",
+      "MMR, varicella, yellow fever"
+     ],
+     [
+      "Inactivated examples",
+      "Influenza, pertussis, hepatitis B"
+     ],
+     [
+      "Pregnancy live vaccines",
+      "Avoid because they replicate"
+     ],
+     [
+      "Pertussis timing",
+      "Tdap in the third trimester"
+     ],
+     [
+      "Newborn cover",
+      "Maternal IgG crosses placenta"
+     ],
+     [
+      "Varicella exposure",
+      "Give immunoglobulin if IgG negative"
+     ],
+     [
+      "Missed doses",
+      "Catch up, do not repeat doses"
+     ],
+     [
+      "Cold chain breach",
+      "Quarantine then seek advice"
      ]
     ]
    }

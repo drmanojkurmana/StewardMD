@@ -19,6 +19,14 @@
   var MODES = { adult: "Adult", paediatric: "Paediatric", pediatric: "Paediatric", neonatal: "Neonatal" };
   var NON_EPI = /amiodarone|lidocaine|lignocaine|atropine|adenosine|vasopressin|calcium|bicarb|magnesium|sodium|fluid|oxygen/i;
 
+  /* Who logged it, when a team kept the log (codeblue-team-core.js ROLES). */
+  var ROLE = { comp1: "Compressor 1", comp2: "Compressor 2", airway: "Airway", drugs: "Drugs", defib: "Defibrillator", recorder: "Recorder" };
+  function who(ev) { return ev.role ? " (" + ev.role + ")" : ""; }
+  function report(state) {
+    var R = (typeof window !== "undefined" && window.CodeBlueReport) || null;
+    return R ? R.lines(R.build(state.events, state.durationSeconds, { firstCompressionAt: state.firstCompressionAt })) : [];
+  }
+
   function asNum(x, fb) { x = Number(x); return isFinite(x) && x >= 0 ? x : fb; }
   function asStr(x, fb) { return (typeof x === "string" && x.trim()) ? x : fb; }
 
@@ -28,7 +36,7 @@
       cprstart: "cprStart", shock: "shock", drug: "drug", pausestart: "pauseStart",
       resume: "resume", switchcompressor: "switchCompressor", rosc: "rosc",
       cprend: "cprEnd", rhythm: "rhythm", procedure: "procedure",
-      rearrest: "reArrest", note: "note", modeset: "modeSet"
+      rearrest: "reArrest", note: "note", modeset: "modeSet", recognised: "recognised"
     };
     return map[k] || (k ? k : "note");
   }
@@ -47,14 +55,16 @@
       case "procedure": return "Procedure";
       case "reArrest": return "Re-arrest";
       case "modeSet": return "Mode set";
+      case "recognised": return "Arrest recognised";
       default: return "Note";
     }
   }
 
   function normEvent(raw, i) {
     raw = raw || {};
-    var kind = normKind(raw.kind);
+    var kind = normKind(raw.kind), role = ROLE[raw.role] || "";
     return {
+      role: role,
       id: asStr(raw.id, "ev-" + i),
       elapsed: asNum(raw.elapsed, 0),
       kind: kind,
@@ -84,6 +94,7 @@
       startedAt: asStr(p.startedAt, ""),
       durationSeconds: asNum(p.durationSeconds, events.length ? events[events.length - 1].elapsed : 0),
       cycles: asNum(p.cycles, 0),
+      firstCompressionAt: typeof p.firstCompressionAt === "number" ? p.firstCompressionAt : null,
       events: events,
       summary: {
         compressions: asNum(s.compressions, 0),
@@ -156,7 +167,8 @@
   function computeDebrief(state) {
     var dur = state.durationSeconds;
     var ps = pauseStats(state.events, dur);
-    var frac = state.summary.compressionFractionPct;
+    var frac = state.summary.compressionFractionPct, R = (typeof window !== "undefined" && window.CodeBlueReport) || null;
+    if (frac === null && R) frac = R.build(state.events, dur).fractionPct;
     if (frac === null) {
       frac = dur > 0 ? Math.max(0, Math.min(100, Math.round((dur - ps.pauseSeconds) / dur * 100))) : null;
     }
@@ -196,7 +208,7 @@
       L.push("  No events logged.");
     } else {
       state.events.forEach(function (ev) {
-        L.push("  " + fmtMMSS(ev.elapsed) + "  " + ev.label + (ev.edited ? " (edited)" : ""));
+        L.push("  " + fmtMMSS(ev.elapsed) + "  " + ev.label + who(ev) + (ev.edited ? " (edited)" : ""));
       });
     }
     L.push("");
@@ -212,6 +224,7 @@
     L.push("Time to first epinephrine: " + fmtTimeOrDash(d.timeToFirstEpi) + ".");
     L.push("Rhythm check cycles: " + d.rhythmCycles + ".");
     L.push("");
+    var rep = report(state); if (rep.length) L.push(rep.join("\n"), "");
     L.push(CLINICAL_DISCLAIMER);
     L.push(MOTION_DISCLAIMER);
     return L.join("\n");
@@ -283,6 +296,38 @@
     return { bytes: bytes, pages: pages };
   }
 
+  /* FASTUP 3.4: the same sheet as a document for the Rust PDF maker (smd-pdf.js). It runs onto further pages
+   * instead of stopping at "+ N further events". Used first; jsPDF (buildPdfBytes) when it cannot. */
+  function buildDoc(state) {
+    var c = computeCounts(state.events), d = computeDebrief(state), B = [];
+    function t(text, size, bold, after) { B.push({ t: "text", text: String(text), size: size, b: !!bold, after: after == null ? 3 : after }); }
+    t("Code sheet (" + modeLabel(state.mode).toLowerCase() + ")" + (state.training ? " TRAINING" : ""), 16, true, 2);
+    if (state.startedAt) t("Started: " + state.startedAt, 10, false, 0);
+    t("Duration: " + fmtMMSS(state.durationSeconds), 10, false, 2);
+    t("Patient: ________________________________", 11, false, 8);
+    t("Timeline", 12, true, 2);
+    var rows = state.events.length ? state.events : [{ elapsed: 0, label: "No events logged.", edited: false }];
+    B.push({ t: "table", cols: [1, 7], border: 0, pad: 1.5, size: 9.5, after: 6, rows: rows.map(function (r) {
+      return { cells: [{ text: fmtMMSS(r.elapsed) }, { text: r.label + (r.role ? who(r) : "") + (r.edited ? " (edited)" : "") }] };
+    }) });
+    t("Totals: epinephrine " + c.epi + ", shocks " + c.shocks + ".", 10, true, 0);
+    t("Pauses: " + d.pauses + " (" + d.pauseSeconds + " s). Estimated compression fraction: " +
+      (d.compressionFractionPct === null ? "not available" : d.compressionFractionPct + "%") + ".", 10, false, 0);
+    t("Time to first shock: " + fmtTimeOrDash(d.timeToFirstShock) + ". " +
+      "Time to first epinephrine: " + fmtTimeOrDash(d.timeToFirstEpi) + ". " +
+      "Rhythm check cycles: " + d.rhythmCycles + ".", 10, false, 6);
+    report(state).forEach(function (l, i, a) { t(l.replace(/^ +/, "   "), i ? 10 : 12, !i, i === a.length - 1 ? 6 : 1); });
+    t(CLINICAL_DISCLAIMER, 8.5, false, 0);
+    t(MOTION_DISCLAIMER, 8.5, false, 0);
+    return { title: "Code sheet", margin: [56, 48, 48, 48], footer: { text: "Page {p} of {n}", align: "center", size: 8 }, blocks: B };
+  }
+  // Rust first (bytes or null), else jsPDF; throws only when neither engine exists
+  function pdfBytes(state) {
+    var R = (typeof window !== "undefined") && window.SMD_RUST_PDF_FROM_DOC;
+    var p = R ? R(buildDoc(state)) : Promise.resolve(null);
+    return p.then(function (bytes) { return bytes ? { bytes: bytes } : buildPdfBytes(state); });
+  }
+
   /* Map a native watch event to a payload. v2 JSON travels as ev.payload or
    * ev.json (object or string); anything else yields safe defaults. */
   function fromWatchEvent(ev) {
@@ -335,6 +380,7 @@
       try {
         if (nav.clipboard && typeof nav.clipboard.writeText === "function") {
           return nav.clipboard.writeText(text).then(function () {
+            try { if (typeof window !== "undefined" && window.SMD_HAPTICS && window.SMD_HAPTICS.success) window.SMD_HAPTICS.success(); } catch (e0) {}
             setStatus(handle, "Copied to clipboard.");
           }, function () {
             setStatus(handle, "Copy failed. The sheet text is on screen.");
@@ -349,14 +395,12 @@
   }
 
   function pdfAction(handle) {
-    var nav = (typeof navigator !== "undefined") ? navigator : {};
-    var built;
-    try {
-      built = buildPdfBytes(handle.state);
-    } catch (e) {
+    return pdfBytes(handle.state).then(function (built) { return pdfShare(handle, built); }, function () {
       setStatus(handle, "PDF engine unavailable. Use Share as text.");
-      return Promise.resolve();
-    }
+    });
+  }
+  function pdfShare(handle, built) {
+    var nav = (typeof navigator !== "undefined") ? navigator : {};
     try {
       var blob = new Blob([built.bytes], { type: "application/pdf" });
       var file = null;
@@ -408,7 +452,7 @@
         var lab = el("span", "cb-label", ev.label);
         mid.appendChild(lab);
         if (ev.edited) mid.appendChild(el("span", "cb-edited", "edited"));
-        mid.appendChild(el("span", "cb-kind", ev.kind));
+        mid.appendChild(el("span", "cb-kind", ev.kind + (ev.role ? ", " + ev.role : "")));
       }
       var acts = el("div", "cb-acts");
       if (handle.editingId === ev.id) {
@@ -453,6 +497,11 @@
       dt.appendChild(k); dt.appendChild(v);
       handle.debriefEl.appendChild(dt);
     });
+
+    if (handle.reportEl) {
+      handle.reportEl.innerHTML = "";
+      report(st).forEach(function (l, i) { handle.reportEl.appendChild(el(i ? "p" : "h3", i ? "cb-repline" : "cb-h", l.trim())); });
+    }
 
     if (handle.undoStack.length) {
       handle.undoEl.style.display = "";
@@ -565,6 +614,8 @@
     card.appendChild(el("h3", "cb-h", "Debrief"));
     var debrief = el("div", "cb-debrief");
     card.appendChild(debrief);
+    var repEl = el("div", "cb-report");
+    card.appendChild(repEl);
 
     var discs = el("div", "cb-discs");
     discs.appendChild(el("p", "cb-disc", CLINICAL_DISCLAIMER));
@@ -588,7 +639,7 @@
 
     var handle = {
       overlay: overlay, card: card, state: state, listEl: list,
-      totalsEl: totals, debriefEl: debrief, undoEl: undo, statusEl: status,
+      totalsEl: totals, debriefEl: debrief, reportEl: repEl, undoEl: undo, statusEl: status,
       undoStack: [], editingId: null, editInput: null,
       durationSeconds: state.durationSeconds,
       close: closeSheet,
@@ -631,6 +682,7 @@
     computeDebrief: computeDebrief,
     renderText: renderText,
     buildPdfBytes: buildPdfBytes,
+    buildDoc: buildDoc,
     fmtMMSS: fmtMMSS,
     CLINICAL_DISCLAIMER: CLINICAL_DISCLAIMER,
     MOTION_DISCLAIMER: MOTION_DISCLAIMER,

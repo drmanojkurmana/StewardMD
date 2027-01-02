@@ -1,0 +1,229 @@
+{
+  "id": "chronic_traumatic_encephalopathy",
+  "name": "Chronic traumatic encephalopathy",
+  "hyTerms": [
+    "History of repeated head impacts",
+    "Cognitive and mood assessment",
+    "MRI brain",
+    "Tau PET and blood biomarkers",
+    "Alzheimer disease",
+    "Post-concussion syndrome",
+    "Frontotemporal dementia",
+    "Primary depression or substance use",
+    "Treat mood, sleep, headache and behaviour",
+    "Cognitive, vestibular and physical rehabilitation",
+    "Aerobic exercise",
+    "Stop further head impacts",
+    "Explain uncertainty"
+  ],
+  "aliases": [
+    "CTE",
+    "dementia pugilistica",
+    "traumatic encephalopathy syndrome",
+    "punch-drunk syndrome"
+  ],
+  "class": "non_infective",
+  "system": "Nervous system / Neurology",
+  "specialty": "Neurology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Chronic Traumatic Encephalopathy: Update on Current Clinical Diagnosis and Management. Biomedicines, 2021",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Degenerative brain disease linked to repeated head impacts, including impacts that did not cause concussion",
+      "It can be proven only after death; in life the term is traumatic encephalopathy syndrome",
+      "Contact sport athletes and military personnel are most studied; abuse, head-banging and poorly controlled epilepsy are other settings",
+      "Features are cognitive (memory, planning), behavioural (impulsive or explosive) and mood related",
+      "There is no approved test or disease-modifying treatment, so prevention matters most"
+    ],
+    "pathophysiology": "Repeated impact is followed by build-up of phosphorylated tau around small vessels at the depths of the cortical sulci, which is the defining lesion. It spreads over years through four stages, with brain shrinkage in the later ones. Amyloid plaques are present in about half.",
+    "additionalDifferentials": [
+      "Alzheimer disease: Tau lies mainly in deeper cortical layers; may coexist",
+      "Post-concussion syndrome: Can be hard to separate clinically",
+      "Frontotemporal dementia",
+      "Primary depression or substance use"
+    ],
+    "additionalInvestigations": [
+      "History of repeated head impacts: Essential to the clinical criteria",
+      "Cognitive and mood assessment: Symptoms lasting at least 12 months with a core cognitive, behavioural or mood feature",
+      "MRI brain: Excludes other disease; atrophy is not specific",
+      "Tau PET and blood biomarkers: Research use only"
+    ],
+    "redFlags": [
+      "Suicidal thoughts",
+      "Violence or unsafe behaviour",
+      "Rapid decline or focal deficit, which suggests another diagnosis",
+      "Return to contact sport while symptomatic"
+    ],
+    "prognosis": "Usually progressive, but the course is poorly defined because most evidence comes from selected autopsy series.",
+    "pitfalls": [
+      "Telling a patient that they definitely have the disease",
+      "Attributing treatable depression, sleep disorder or drug effects to it",
+      "Relying on PET or blood tests outside research"
+    ],
+    "management": [
+      "Treat mood, sleep, headache and behaviour: The main way to help now; monitor suicide risk, including when starting an antidepressant",
+      "Cognitive, vestibular and physical rehabilitation: According to symptoms",
+      "Aerobic exercise: Listed among the non-drug options, with limited evidence",
+      "Stop further head impacts: Immediate removal from play after injury and strict return-to-play rules",
+      "Explain uncertainty: Give a working diagnosis and review over time"
+    ],
+    "references": [
+      "Chronic Traumatic Encephalopathy: Update on Current Clinical Diagnosis and Management. Biomedicines, 2021. https://pmc.ncbi.nlm.nih.gov/articles/PMC8069746/"
+    ],
+    "crossLinks": [
+      "alzheimers_disease",
+      "frontotemporal_dementia"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Chronic Traumatic Encephalopathy: Update on Current Clinical Diagnosis and Management. Biomedicines, 2021",
+      "kind": "web",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8069746/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "chronic_traumatic_encephalopathy-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "History of repeated head impacts",
+          "cells": [
+            {
+              "text": "Essential to the clinical criteria"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cognitive and mood assessment",
+          "cells": [
+            {
+              "text": "Symptoms lasting at least 12 months with a core cognitive, behavioural or mood feature"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MRI brain",
+          "cells": [
+            {
+              "text": "Excludes other disease; atrophy is not specific"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Tau PET and blood biomarkers",
+          "cells": [
+            {
+              "text": "Research use only"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "chronic_traumatic_encephalopathy-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Alzheimer disease",
+          "cells": [
+            {
+              "text": "Tau lies mainly in deeper cortical layers; may coexist"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Post-concussion syndrome",
+          "cells": [
+            {
+              "text": "Can be hard to separate clinically"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "chronic_traumatic_encephalopathy-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Treat mood, sleep, headache and behaviour",
+          "cells": [
+            {
+              "text": "The main way to help now; monitor suicide risk, including when starting an antidepressant"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cognitive, vestibular and physical rehabilitation",
+          "cells": [
+            {
+              "text": "According to symptoms"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Aerobic exercise",
+          "cells": [
+            {
+              "text": "Listed among the non-drug options, with limited evidence"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Stop further head impacts",
+          "cells": [
+            {
+              "text": "Immediate removal from play after injury and strict return-to-play rules"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Explain uncertainty",
+          "cells": [
+            {
+              "text": "Give a working diagnosis and review over time"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

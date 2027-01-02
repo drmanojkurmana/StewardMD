@@ -3,7 +3,7 @@
  "module": "der-vesiculobullous",
  "subject": "dermatology",
  "title": "Immunobullous disorders: pemphigus vulgaris vs bullous pemphigoid, target antigens, immunofluorescence",
- "minutes": 7,
+ "minutes": 5,
  "steps": [
   {
    "tx": "**Pemphigus vulgaris** is an autoimmune blistering disorder characterized by IgG autoantibodies targeting desmoglein 3 (and desmoglein 1 in mucocutaneous disease). Autoantibody binding disrupts epidermal desmosomes, causing intraepidermal acantholysis. Blisters are thin-walled, flaccid, and rupture easily, leaving extensive painful denuded erosions that heal without scarring. Oral mucosal ulceration precedes cutaneous lesions in the majority of patients.",
@@ -107,9 +107,65 @@
    }
   },
   {
+   "tx": "The paired panels teach **Direct immunofluorescence** at one glance. On the left, **fishnet pattern** glow outlines each keratinocyte, marking pemphigus vulgaris with intercellular IgG and C3. On the right, a smooth **linear basement membrane** band marks bullous pemphigoid. Fishnet means within the epidermis, while a line means disease at the junction below it.",
+   "say": "Compare the two glowing panels. The left panel shows a fishnet network around each surface cell, which is intercellular IgG and C3 of pemphigus vulgaris. The right panel shows one smooth bright line along the base, which is linear IgG and C3 of bullous pemphigoid. Use fishnet versus line to separate the two diseases quickly.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/der-vesiculobullous-gen1.webp",
+    "alt": "The image shows two fluorescence panels with a fishnet cell pattern on the left and a linear basal band on the right.",
+    "caption": "Immunofluorescence patterns in bullous disease, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "**Dermatitis herpetiformis** is an intensely pruritic subepidermal blistering disease strongly linked to coeliac disease. IgA autoantibodies target epidermal transglutaminase, depositing in a granular pattern within the dermal papillae on DIF. Lesions present as symmetrical grouped vesicles on extensor elbows, knees, and buttocks, responding promptly to a gluten-free diet and dapsone.",
    "say": "Dermatitis herpetiformis features grouped itchy vesicles on extensors with granular IgA in dermal papillae, responding to dapsone.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Pemphigus vulgaris attacks desmoglein, splits inside the epidermis and gives flaccid blisters, oral erosions and a positive Nikolsky sign. Bullous pemphigoid attacks the basement membrane zone and gives tense blisters with a negative Nikolsky sign. Immunofluorescence separates fishnet intercellular staining from a linear basement membrane band.",
+   "say": "High-yield for the exam. Pemphigus vulgaris attacks desmoglein, splits inside the epidermis and gives flaccid blisters, oral erosions and a positive Nikolsky sign. Bullous pemphigoid attacks the basement membrane zone and gives tense blisters with a negative Nikolsky sign. Immunofluorescence separates fishnet intercellular staining from a linear basement membrane band.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Pemphigus target",
+      "Desmoglein three and desmoglein one"
+     ],
+     [
+      "Pemphigus split",
+      "Suprabasal intraepidermal acantholysis, flaccid blisters"
+     ],
+     [
+      "Pemphigus immunofluorescence",
+      "Intercellular fishnet IgG and C3"
+     ],
+     [
+      "Pemphigoid target",
+      "BP antigens at basement membrane zone"
+     ],
+     [
+      "Pemphigoid split",
+      "Subepidermal split, tense durable bullae"
+     ],
+     [
+      "Pemphigoid immunofluorescence",
+      "Linear IgG and C3 along junction"
+     ],
+     [
+      "Nikolsky contrast",
+      "Positive in pemphigus, negative in pemphigoid"
+     ],
+     [
+      "Dermatitis herpetiformis",
+      "Granular IgA in dermal papillae, coeliac link"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [],

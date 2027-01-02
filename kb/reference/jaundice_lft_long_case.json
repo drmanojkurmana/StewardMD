@@ -1,6 +1,7 @@
 {
   "id": "jaundice_lft_long_case",
   "name": "Jaundice LFT Long Case",
+  "hyTerms": ["Urine stools colours","Courvoisier","R ratio","MRCP","biopsy","Charcot","Rumack","lactulose","LFT","retics","viral","autoimmune","Ultrasound","CT","alcohol","travel","contacts","hepatic versus cholestatic","ALP","Stones versus tumour","Murphy","Benign versus malignant","weight nodes"],
   "aliases": [
     "Pre hepatic haemolysis unconjugated",
     "Hepatocellular ALT drugs viral",
@@ -34,6 +35,16 @@
       "LFT with retics viral autoimmune",
       "Ultrasound with CT MRCP biopsy",
       "Drugs with alcohol travel contacts"
+    ],
+    "management": [
+      "Pattern by R ratio: hepatocellular or cholestatic",
+      "Ultrasound first, then MRCP or EUS",
+      "Cholangitis: antibiotics and ERCP drainage within 24 to 48 hours",
+      "Drug-induced liver injury: stop the drug"
+    ],
+    "references": [
+      "Tokyo Guidelines 2018",
+      "ACG 2017 guideline on abnormal liver tests"
     ]
   }
 }

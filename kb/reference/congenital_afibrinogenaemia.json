@@ -1,6 +1,7 @@
 {
   "id": "congenital_afibrinogenaemia",
   "name": "Congenital afibrinogenaemia",
+  "hyTerms": ["hexameric glycoprotein","FGA, FGB and FGG","chromosome 4","biallelic loss-of-function mutations","glycoprotein IIb/IIIa","antithrombin-I activity","autosomal recessive","Umbilical cord stump bleeding","prothrombin time","activated partial thromboplastin time","thrombin time","reptilase time","arterial and venous thrombosis","Spontaneous splenic rupture","intracranial haemorrhage","Recurrent early pregnancy loss","placental abruption","Fibrinogen concentrate","dysfibrinogenaemia","hypofibrinogenaemia","disseminated intravascular coagulation","Clauss","antigenic fibrinogen","Platelet aggregation studies","Factor XIII deficiency","cryoprecipitate","tranexamic acid","thromboprophylaxis"],
   "aliases": [
     "Congenital fibrinogen deficiency",
     "FGA/FGB/FGG-related afibrinogenaemia",
@@ -22,14 +23,14 @@
     "clinicalPearls": [
       "Complete absence of functional and antigenic fibrinogen due to biallelic loss-of-function mutations in FGA, FGB or FGG, inherited in an autosomal recessive pattern.",
       "Umbilical cord stump bleeding in a neonate is a classic and often first presentation.",
-      "All clot-based coagulation tests are markedly prolonged because fibrin is the common endpoint — prothrombin time, activated partial thromboplastin time, thrombin time and reptilase time.",
+      "All clot-based coagulation tests are markedly prolonged because fibrin is the common endpoint: prothrombin time, activated partial thromboplastin time, thrombin time and reptilase time.",
       "Paradoxical arterial and venous thrombosis can occur despite the bleeding tendency, both spontaneously and after fibrinogen replacement.",
       "Spontaneous splenic rupture and intracranial haemorrhage are feared, potentially fatal complications.",
       "Recurrent early pregnancy loss and placental abruption occur because fibrinogen is essential for maintaining placental integrity.",
       "Fibrinogen concentrate is the treatment of choice, used therapeutically and prophylactically around surgery, trauma and pregnancy.",
       "Distinguish from dysfibrinogenaemia (dysfunctional protein, near-normal antigen) and hypofibrinogenaemia (reduced quantity)."
     ],
-    "pathophysiology": "Fibrinogen is a large hexameric glycoprotein composed of paired Aa, Bb and g chains, synthesised in the liver and encoded by the clustered FGA, FGB and FGG genes on chromosome 4. In congenital afibrinogenaemia, biallelic loss-of-function mutations abolish production or secretion of intact fibrinogen, leaving plasma essentially devoid of the protein. Because fibrinogen is the terminal substrate of the coagulation cascade — cleaved by thrombin into fibrin monomers that polymerise into the clot scaffold and are then cross-linked by factor XIII — its absence prevents stable clot formation and produces a lifelong bleeding tendency. Fibrinogen is also the principal ligand bridging activated platelet glycoprotein IIb/IIIa receptors, so primary haemostasis is simultaneously impaired despite a normal platelet count. The paradoxical thrombotic risk is thought to arise partly because fibrinogen normally binds and sequesters thrombin (its antithrombin-I activity); without this buffering, unbound thrombin persists, and abnormal or infused fibrin can precipitate clotting.",
+    "pathophysiology": "Fibrinogen is a large hexameric glycoprotein composed of paired Aa, Bb and g chains, synthesised in the liver and encoded by the clustered FGA, FGB and FGG genes on chromosome 4. In congenital afibrinogenaemia, biallelic loss-of-function mutations abolish production or secretion of intact fibrinogen, leaving plasma essentially devoid of the protein. Because fibrinogen is the terminal substrate of the coagulation cascade, cleaved by thrombin into fibrin monomers that polymerise into the clot scaffold and are then cross-linked by factor XIII, its absence prevents stable clot formation and produces a lifelong bleeding tendency. Fibrinogen is also the principal ligand bridging activated platelet glycoprotein IIb/IIIa receptors, so primary haemostasis is simultaneously impaired despite a normal platelet count. The paradoxical thrombotic risk is thought to arise partly because fibrinogen normally binds and sequesters thrombin (its antithrombin-I activity); without this buffering, unbound thrombin persists, and abnormal or infused fibrin can precipitate clotting.",
     "additionalDifferentials": [
       "Dysfibrinogenaemia and hypodysfibrinogenaemia",
       "Severe hypofibrinogenaemia",
@@ -117,6 +118,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of congenital afibrinogenaemia."
+    },
+    {
+      "id": "congenital_afibrinogenaemia-congenital-afibrinogenaemia-dysfibrinogenaemia-total-management-isth-bsh-wfh",
+      "title": "Congenital Afibrinogenaemia & Dysfibrinogenaemia Total Management (ISTH / BSH / WFH)",
+      "page": "/kb/pathways/congenital-afibrinogenaemia-dysfibrinogenaemia-total-management-isth-bsh-wfh.html"
     }
   ],
   "tables": [
@@ -164,11 +170,6 @@
       "id": "c1",
       "label": "Haematology references",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 58-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [

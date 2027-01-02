@@ -23,7 +23,7 @@ const MODELS = readFileSync(new URL("../maik-models.js", import.meta.url), "utf8
 test("REGRESSION: a load failure reported as corrupt removes the unusable pack", () => {
   const i = LOCAL.indexOf("A CORRUPT MODEL IS A DEAD END");
   assert.ok(i > -1, "the recovery path must exist");
-  const blk = LOCAL.slice(i, i + 1800);
+  const blk = LOCAL.slice(i, i + 3000);
   assert.match(blk, /model-corrupted\|corrupt\|failed to load/, "matches what the plugin actually reports");
   assert.match(blk, /M\.remove\(packId\)/, "the file is deleted, not just unmarked");
   assert.match(blk, /_loadedPack = null/, "and the cached load is dropped");
@@ -31,13 +31,13 @@ test("REGRESSION: a load failure reported as corrupt removes the unusable pack",
 
 test("the corrupt path rethrows a stable code the UI can branch on", () => {
   const i = LOCAL.indexOf("A CORRUPT MODEL IS A DEAD END");
-  const blk = LOCAL.slice(i, i + 1800);
+  const blk = LOCAL.slice(i, i + 3000);
   assert.match(blk, /code = "model-corrupted"/);
 });
 
 test("a non-corrupt load error is NOT treated as corruption", () => {
   const i = LOCAL.indexOf("A CORRUPT MODEL IS A DEAD END");
-  const blk = LOCAL.slice(i, i + 1800);
+  const blk = LOCAL.slice(i, i + 3000);
   assert.match(blk, /throw err;/, "anything else propagates untouched - never delete 2.5 GB on a guess");
 });
 

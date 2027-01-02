@@ -1,0 +1,182 @@
+{
+ "id": "rs11",
+ "code": "RS11",
+ "title": "Vocal Resonance: Bronchophony and Egophony",
+ "short": "VR",
+ "name": "Voice sounds",
+ "category": "abnormal voice sounds",
+ "timing": "While patient speaks",
+ "pitch": "Voice louder/clearer than normal",
+ "character": null,
+ "best_site": "Over consolidation or above pleural effusion",
+ "position": null,
+ "stethoscope": null,
+ "radiates_to": null,
+ "maneuvers": [],
+ "causes": [
+  "Consolidation (pneumonia)",
+  "Upper level of pleural effusion (egophony)"
+ ],
+ "compare_with": "Normal: voice muffled. Bronchophony: 'ninety-nine' loud and clear. Egophony: 'E' heard as nasal 'A'.",
+ "key_points": [
+  "Voice muffled normally; clear over consolidation.",
+  "Bronchophony: ninety-nine loud and distinct.",
+  "Egophony: E heard as nasal A.",
+  "Egophony at upper level of effusion."
+ ],
+ "key_points_easy": [
+  "Voice muffled normally; clear over consolidation.",
+  "Bronchophony: ninety-nine loud and distinct.",
+  "Egophony: E heard as nasal A.",
+  "Egophony at upper level of effusion."
+ ],
+ "listen_for": "Words are distinct instead of muffled: solid lung conducts voice.",
+ "steps": [
+  {
+   "id": "s01",
+   "type": "text",
+   "title": "Why voice sounds matter",
+   "repeat": false,
+   "body": "Sound travels better through solid tissue and fluid than through air. Normal air-filled lung muffles the voice. If lung becomes solid, the voice becomes loud and clear through the chest wall. We test this by asking the patient to speak while we listen with the stethoscope. This is vocal resonance.",
+   "body_easy": "Sound travels better through solid tissue and fluid than through air. Normal air-filled lung muffles the voice. If lung becomes solid, the voice becomes loud and clear through the chest wall. We test this by asking the patient to speak while we listen with the stethoscope. This is vocal resonance.",
+   "sentences": [
+    "Sound travels better through solid tissue and fluid than through air.",
+    "Normal air-filled lung muffles the voice.",
+    "If lung becomes solid, the voice becomes loud and clear through the chest wall.",
+    "We test this by asking the patient to speak while we listen with the stethoscope.",
+    "This is vocal resonance."
+   ],
+   "sentences_easy": [
+    "Sound travels better through solid tissue and fluid than through air.",
+    "Normal air-filled lung muffles the voice.",
+    "If lung becomes solid, the voice becomes loud and clear through the chest wall.",
+    "We test this by asking the patient to speak while we listen with the stethoscope.",
+    "This is vocal resonance."
+   ]
+  },
+  {
+   "id": "s02",
+   "type": "audio",
+   "title": "Listen 1",
+   "repeat": false,
+   "cue": "Now listen to bronchophony. The voice sounds loud and clear through the chest.",
+   "cue_easy": "Now listen to bronchophony. The voice sounds loud and clear through the chest.",
+   "listen_for": "Words are distinct instead of muffled: solid lung conducts voice.",
+   "listen_for_easy": "Words are distinct instead of muffled: solid lung conducts voice.",
+   "audio": {
+    "src": "clinix/lung-sounds/audio/rs11/step_02_rs11_clip_01.mp4",
+    "dur": 5.77,
+    "peaks": "001443334344556767swxxxyyyzzzzzyzzyyzxyxxxxxxxxxxyxxwlg8a7559d9luxxxxxyzzyyzwwrifd795554343444753443334434434445cmuuvwwwwwwyzxxwwwwwwwvwwwwxwxwxwxvwvwvvvwvwwvuuuuvwvvvvuuutssrstrrqlea775644433446443433433324444554445544444544534465443438565254654457lloqqrruuvwwwwwvuvvvwxxyyxwwwwwwwwwutc88855554bswwwwvwwwwwwuvtolf9676554364554453344443444434335couvuvuvvwuvuuuuututuuwvwwwwwwwwwwwwwvvururrsuvvwwvtttsqrttvutnoqnhbb75566544435444454444332334445464353444545444422",
+    "markers": [],
+    "credit": "mediscuss",
+    "looped": false
+   }
+  },
+  {
+   "id": "s03",
+   "type": "text",
+   "title": "Bronchophony",
+   "repeat": false,
+   "body": "Ask the patient to say 'ninety-nine'. Normally you hear a muffled, unclear sound. Over consolidation, like pneumonia, the words become loud and distinct. This is bronchophony. It tells you the lung under your stethoscope is solid, not air-filled.",
+   "body_easy": "Ask the patient to say 'ninety-nine'. Normally you hear a muffled, unclear sound. Over consolidation, like pneumonia, the words become loud and distinct. This is bronchophony. It tells you the lung under your stethoscope is solid, not air-filled.",
+   "sentences": [
+    "Ask the patient to say 'ninety-nine'.",
+    "Normally you hear a muffled, unclear sound.",
+    "Over consolidation, like pneumonia, the words become loud and distinct.",
+    "This is bronchophony.",
+    "It tells you the lung under your stethoscope is solid, not air-filled."
+   ],
+   "sentences_easy": [
+    "Ask the patient to say 'ninety-nine'.",
+    "Normally you hear a muffled, unclear sound.",
+    "Over consolidation, like pneumonia, the words become loud and distinct.",
+    "This is bronchophony.",
+    "It tells you the lung under your stethoscope is solid, not air-filled."
+   ]
+  },
+  {
+   "id": "s04",
+   "type": "audio",
+   "title": "Listen 2",
+   "repeat": false,
+   "cue": "Now listen to egophony.",
+   "cue_easy": "Now listen to egophony.",
+   "listen_for": "The spoken 'E' is heard as a nasal 'A'.",
+   "listen_for_easy": "The spoken 'E' is heard as a nasal 'A'.",
+   "audio": {
+    "src": "clinix/lung-sounds/audio/rs11/step_04_rs11_clip_02.mp4",
+    "dur": 5.09,
+    "peaks": "00112333233335534356545755546664556443555554443333ed443333333223333323233323423343237aeqvxxxwwwvwuuuvwxxxyxwyxwxxxwwwwwwwwwwvwxxwxxwwwvwwxwvwuvvwvuvvvsusuuvvuuuuttsqprukg79555435fi7444433433322333333333322232232223333345654434555454546655556554554464554444333233333333333233323333333234eeruwyyxyxyyyzyzzyyyyzyyyxwwwxwwvuuuuutuuuuuuuuwxxxyyyyyyxxyyyxyxxwxyyyyzzzyxxxxxxxwwxxwwpeb97564344343332222232332211110",
+    "markers": [],
+    "credit": "mediscuss",
+    "looped": false
+   }
+  },
+  {
+   "id": "s05",
+   "type": "text",
+   "title": "Egophony",
+   "repeat": false,
+   "body": "Ask the patient to say 'E'. Normally you hear a muffled 'E'. Over consolidated or compressed lung, you hear a nasal 'A' sound instead. This is egophony. It is often heard at the upper level of a pleural effusion, where fluid compresses the lung above it.",
+   "body_easy": "Ask the patient to say 'E'. Normally you hear a muffled 'E'. Over consolidated or compressed lung, you hear a nasal 'A' sound instead. This is egophony. It is often heard at the upper level of a pleural effusion, where fluid compresses the lung above it.",
+   "sentences": [
+    "Ask the patient to say 'E'.",
+    "Normally you hear a muffled 'E'.",
+    "Over consolidated or compressed lung, you hear a nasal 'A' sound instead.",
+    "This is egophony.",
+    "It is often heard at the upper level of a pleural effusion, where fluid compresses the lung above it."
+   ],
+   "sentences_easy": [
+    "Ask the patient to say 'E'.",
+    "Normally you hear a muffled 'E'.",
+    "Over consolidated or compressed lung, you hear a nasal 'A' sound instead.",
+    "This is egophony.",
+    "It is often heard at the upper level of a pleural effusion, where fluid compresses the lung above it."
+   ]
+  },
+  {
+   "id": "s06",
+   "type": "text",
+   "title": "Remember",
+   "repeat": false,
+   "body": "Remember: bronchophony = 'ninety-nine' too clear. Egophony = 'E' becomes nasal 'A'. Both mean solid/compressed lung.",
+   "body_easy": "Remember: bronchophony = 'ninety-nine' too clear. Egophony = 'E' becomes nasal 'A'. Both mean solid/compressed lung.",
+   "sentences": [
+    "Remember: bronchophony = 'ninety-nine' too clear.",
+    "Egophony = 'E' becomes nasal 'A'.",
+    "Both mean solid/compressed lung."
+   ],
+   "sentences_easy": [
+    "Remember: bronchophony = 'ninety-nine' too clear.",
+    "Egophony = 'E' becomes nasal 'A'.",
+    "Both mean solid/compressed lung."
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "question": "In egophony, spoken 'E' is heard as:",
+   "options": [
+    "Muffled E",
+    "Nasal A",
+    "Whisper",
+    "Nothing"
+   ],
+   "answer_index": 1,
+   "answer": "Nasal A",
+   "explanation": "E-to-A change over compressed/consolidated lung."
+  },
+  {
+   "question": "Bronchophony is tested by asking patient to say:",
+   "options": [
+    "E",
+    "Ninety-nine",
+    "Ah",
+    "Cough"
+   ],
+   "answer_index": 1,
+   "answer": "Ninety-nine",
+   "explanation": "Ninety-nine becomes loud and clear."
+  }
+ ]
+}

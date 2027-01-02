@@ -1,6 +1,7 @@
 {
   "id": "infectious_arthritis",
   "name": "Infectious Arthritis",
+  "hyTerms": ["Staphylococcus aureus","Neisseria gonorrhoeae","within about 48 hours","often the knee, then the hip","arthritis-dermatitis syndrome","hemorrhagic pustular rash","tenosynovitis","migratory arthritis","peak risk during menses and pregnancy","Synovial fluid Gram stain","Synovial fluid cultures","over 90% of nongonococcal bacterial arthritis","positive in fewer than 45%","serologic IgG to B. burgdorferi","Borrelia DNA","synovial tissue culture","Parvovirus B19","about 60% of infected women","Prosthetic joint infection","roughly 0.5-2% of total joint replacements","Cutibacterium","Sonication of explanted prosthetic material","synovial fluid into blood-culture bottles","urine NAAT","Narrowing of joint space","bony erosions","Acutely inflamed joint","about 100,000 cells/uL","over 90% neutrophils","Drain the joint promptly"],
   "system": "Musculoskeletal",
   "class": "infective",
   "chapter": 135,
@@ -137,6 +138,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of infectious arthritis."
+    },
+    {
+      "id": "infectious_arthritis-acute-septic-arthritis-total-management-bsr-idsa-icmr",
+      "title": "Acute Septic Arthritis Total Management (BSR / IDSA / ICMR)",
+      "page": "/kb/pathways/acute-septic-arthritis-total-management-bsr-idsa-icmr.html"
     }
   ],
   "tables": [
@@ -190,11 +196,6 @@
       "label": "Merck Manual Professional, Acute Infectious Arthritis",
       "kind": "web",
       "url": "https://www.merckmanuals.com/professional/musculoskeletal-and-connective-tissue-disorders/infections-of-joints-and-bones/acute-infectious-arthritis"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 135-3",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -354,7 +355,7 @@
           "cite": "c1"
         }
       ],
-      "footnote": "Sources differ on thresholds: Harrison 22e gives Gram stain positivity of 30 to 50% and over 90% neutrophils; Merck gives 50 to 75% and over 95%. Both kept."
+      "footnote": "References differ on thresholds: Harrison 22e gives Gram stain positivity of 30 to 50% and over 90% neutrophils; Merck gives 50 to 75% and over 95%. Both kept."
     },
     {
       "id": "infectious_arthritis-ddx",
@@ -471,7 +472,7 @@
       "rowHeader": "Option",
       "columns": [
         "When to use",
-        "Regimen as stated by source"
+        "Regimen as stated by the reference"
       ],
       "rows": [
         {

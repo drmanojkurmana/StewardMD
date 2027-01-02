@@ -1,6 +1,7 @@
 {
   "id": "breast_cancer_staging_subtypes_and_surgical_management",
   "name": "Invasive Breast Carcinoma, Molecular Subtypes, and Surgical Oncology",
+  "hyTerms": ["TP53","PIK3CA","HER2 amplification","Luminal A","ER+/PR+/HER2-, low Ki-67","Luminal B","Triple-Negative","basal-like","axillary lymph nodes","Breast-conserving surgery","total mastectomy","Sentinel lymph node biopsy","technetium-99m colloid and blue dye","ACOSOG Z0011 trial","completion axillary dissection","trastuzumab and pertuzumab","Tamoxifen","aromatase inhibitors","Digital bilateral mammography","Core needle biopsy","Nottingham grading","Contrast-enhanced dynamic breast MRI","invasive lobular carcinoma","E-cadherin loss","Inflammatory breast cancer"],
   "aliases": [
     "Breast cancer",
     "Sentinel lymph node biopsy",
@@ -37,5 +38,37 @@
       "Contrast-enhanced dynamic breast MRI for evaluating occult multifocality in invasive lobular cancer or dense breast tissue",
       "Contrast-enhanced CT of chest, abdomen, and pelvis plus bone scintigraphy for systemic staging in Stage III or symptomatic patients"
     ]
-  }
+  },
+  "figures": [
+    {
+      "id": "breast-cancer-staging-subtypes-and-surgical-management-fig1",
+      "type": "image",
+      "title": "Breast Cancer Surgical Anatomy",
+      "src": "v1/kb/media/breast-cancer-staging-subtypes-and-surgical-management-fig1.webp",
+      "alt": "Medical illustration showing breast anatomy with an invasive ductal tumour, planned excision margin, pectoralis major muscle, and lymphatic channels leading to a sentinel node.",
+      "caption": "Anatomic diagram showing invasive ductal tumour, resection margin, and sentinel lymph node drainage. Illustration: StewardMD original.",
+      "ar": 1.3333
+    },
+    {
+      "id": "breast-cancer-staging-subtypes-and-surgical-management-fig2",
+      "type": "image",
+      "title": "Malignant Mammogram Mass",
+      "src": "v1/kb/media/breast-cancer-staging-subtypes-and-surgical-management-fig2.webp",
+      "alt": "Mammogram showing spiculated mass with microcalcifications, nipple in profile and pectoral muscle",
+      "caption": "Mammogram showing spiculated mass with microcalcifications. Illustration: StewardMD original.",
+      "ar": 1.3405
+    }
+  ],
+  "algorithms": [
+    {
+      "id": "breast_cancer_staging_subtypes_and_surgical_management-breast-cancer-total-management-decision-tree",
+      "title": "Breast Cancer Total Management Decision Tree",
+      "page": "/kb/pathways/breast-cancer-total-management-decision-tree.html"
+    },
+    {
+      "id": "breast_cancer_staging_subtypes_and_surgical_management-breast-cancer-surgical-timing-decision-tree",
+      "title": "Breast Cancer Surgical Timing Decision Tree",
+      "page": "/kb/pathways/breast-cancer-surgical-timing.html"
+    }
+  ]
 }

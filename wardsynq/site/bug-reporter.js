@@ -308,6 +308,7 @@
   }
 
   function injectFab() {
+    if (G.WSQ_BUG_REPORTER_NO_FAB) return;
     if (document.getElementById("wsqBugFab")) return;
 
     fab = document.createElement("button");

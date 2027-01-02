@@ -3,7 +3,7 @@
  "module": "mic-antibodies-complement",
  "subject": "microbiology",
  "title": "Immunoglobulins and complement: high-yield essentials",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "Immunoglobulins, or antibodies, are glycoproteins made by plasma cells. Each molecule is Y shaped, with two identical **heavy chains** and two identical **light chains** joined by disulfide bonds. The heavy chain constant region decides the class, or isotype. Five classes exist: IgG, IgM, IgA, IgD and IgE. The variable region at the tips of the arms binds antigen, and this part forms the **Fab** fragment.",
@@ -131,6 +131,17 @@
    }
   },
   {
+   "tx": "The diagram maps all three complement routes to one killing step. Antibody bound antigen triggers the **classical pathway**, microbial sugars trigger the **lectin pathway**, and spontaneous C3b deposition starts the **alternative pathway**. Each builds a C3 convertase, then a C5 convertase, ending in the **membrane attack complex** that punches holes in the microbe. The exam logic is simple: three different starts, one shared C3 cleavage, and lysis by C5b to C9.",
+   "say": "This diagram traces the three complement pathways to a single killing step. Antibody bound antigen starts the classical route, microbial sugars start the lectin route, and spontaneous C3b starts the alternative route without antibody. All three form C3 convertase, then C5 convertase, ending in the membrane attack complex that lyses the microbe. Three different starts, one shared C3 cleavage, and lysis by the terminal components.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/mic-antibodies-complement-gen1.webp",
+    "alt": "A diagram shows the classical, lectin and alternative pathways converging through C3 and C5 convertases to a membrane attack complex lysing a microbe.",
+    "caption": "Three complement pathways converging on microbial lysis, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Complement fragments have distinct roles. **C3a** and **C5a** are anaphylatoxins that release histamine, and C5a is the most powerful chemotactic agent. **C3b** is the main opsonin. The membrane attack complex, made of the terminal components C5 to C9, lyses microbes with thin cell walls. Deficiency of C5 to C8 raises the risk of Neisseria infection, meningococcal and gonococcal.",
    "say": "Complement fragments have distinct roles. C3a and C5a are anaphylatoxins that release histamine, and C5a is the strongest chemotactic agent. C3b acts as the main opsonin. The membrane attack complex kills microbes with thin cell walls. Deficiency of C5 to C8 increases the risk of Neisseria infections.",
    "vis": {
@@ -155,6 +166,51 @@
      [
       "C5b to C9",
       "Membrane attack complex, lysis"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: **IgG** is about 80 percent of serum antibody and the only class that crosses the placenta. Primary exposure makes IgM first, then IgG. Secondary responses are fast and IgG heavy. Newborn IgM means intrauterine infection. Secretory **IgA** is a dimer with J chain and secretory component and does not fix complement. IgE arms mast cells for type I hypersensitivity. Classical complement needs antibody. Alternative starts with C3b and needs none. Lectin uses mannose binding lectin. All three cleave C3 then build the membrane attack complex.",
+   "say": "High-yield for the exam: IgG is about 80 percent of serum antibody and the only class that crosses the placenta. Primary exposure makes IgM first, then IgG. Secondary responses are fast and IgG heavy. Newborn IgM means intrauterine infection. Secretory IgA is a dimer with J chain and secretory component and does not fix complement. IgE arms mast cells for type I hypersensitivity. Classical complement needs antibody. Alternative starts with C3b and needs none. Lectin uses mannose binding lectin. All three cleave C3 then build the membrane attack complex.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "IgG",
+      "About 80 percent, only placental class"
+     ],
+     [
+      "Primary response",
+      "IgM first, then IgG follows"
+     ],
+     [
+      "Newborn IgM",
+      "Means infection, IgM cannot cross"
+     ],
+     [
+      "Secretory IgA",
+      "Dimer, J chain, secretory component"
+     ],
+     [
+      "IgE",
+      "Mast cells, type I, heat labile"
+     ],
+     [
+      "Classical start",
+      "C1 binds antibody on antigen"
+     ],
+     [
+      "Other starts",
+      "C3b alternative, lectin binds sugars"
+     ],
+     [
+      "Shared end",
+      "C3 cleavage then membrane attack complex"
      ]
     ]
    }

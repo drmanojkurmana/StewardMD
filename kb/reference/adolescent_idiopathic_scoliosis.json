@@ -1,6 +1,7 @@
 {
   "id": "adolescent_idiopathic_scoliosis",
   "name": "Adolescent idiopathic scoliosis",
+  "hyTerms": ["lateral curvature","axial vertebral rotation","adolescent growth spurt","right thoracic curve","left thoracic curve","Adams forward-bend test","rib hump","scoliometer","Cobb angle","standing posteroanterior spinal radiograph","Risser sign","skeletal maturity","bracing","posterior spinal fusion","asymmetric abdominal reflexes","night pain","syrinx","tethered cord","Chiari malformation","osteoid osteoma","leg-length discrepancy","neurofibromatosis","Marfan","cerebral palsy","spinal muscular atrophy","whole-spine MRI"],
   "aliases": [
     "AIS",
     "idiopathic scoliosis of adolescence",
@@ -108,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of adolescent idiopathic scoliosis."
+    },
+    {
+      "id": "adolescent_idiopathic_scoliosis-adolescent-idiopathic-scoliosis-ais-total-management-srs-sosort-nice-aaos",
+      "title": "Adolescent Idiopathic Scoliosis (AIS) Total Management (SRS / SOSORT / NICE / AAOS)",
+      "page": "/kb/pathways/adolescent-idiopathic-scoliosis-ais-total-management-srs-sosort-nice-aaos.html"
     }
   ],
   "tables": [
@@ -510,6 +516,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "adolescent-idiopathic-scoliosis-fig1",
+      "type": "image",
+      "title": "Adolescent Idiopathic Scoliosis Anatomy",
+      "src": "v1/kb/media/adolescent-idiopathic-scoliosis-fig1.webp",
+      "alt": "Medical illustration of a spine showing thoracic scoliosis with vertebral rotation, rib cage asymmetry on forward bend test, and Cobb angle on radiograph.",
+      "caption": "Skeletal model, radiograph, and clinical forward-bend test demonstrating thoracic curvature and rotation. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

@@ -1,6 +1,7 @@
 {
   "id": "gestational_trophoblastic_disease_and_choriocarcinoma",
   "name": "Gestational Trophoblastic Disease, Hydatidiform Mole and Choriocarcinoma",
+  "hyTerms": ["complete and partial hydatidiform moles","invasive moles","choriocarcinomas","placental site trophoblastic tumors","enucleated ovum","haploid sperm","paternal nuclear DNA","p57 cyclin-dependent kinase inhibitor","diffuse trophoblastic hyperplasia","syncytiotrophoblast","cytotrophoblast","chorionic villi","androgenetic diploid","46,XX","absent p57 expression","diffuse villous hydropic swelling","diandric triploid","69,XXY","fetal tissue present","positive p57 expression","Suction curettage under oxytocin infusion","Weekly quantitative serum beta-hCG monitoring","three consecutive normal titers","avascular epithelial tumor","metastasizing hematogenously","lungs and vagina","highly sensitive to chemotherapy","Quantitative serum beta-hCG measurement","Transvaginal pelvic ultrasound","snowstorm","bunch of grapes","cannonball","pulmonary metastases","Immunohistochemical staining for p57","KIP2","Placental site trophoblastic tumor (PSTT)","hydropic degeneration"],
   "aliases": [
     "Molar pregnancy",
     "Hydatidiform mole",
@@ -40,5 +41,23 @@
       "Chest radiography to screen for pulmonary metastases ('cannonball' lesions)",
       "Immunohistochemical staining for p57 (KIP2) protein"
     ]
-  }
+  },
+  "figures": [
+    {
+      "id": "gestational-trophoblastic-disease-and-choriocarcinoma-fig1",
+      "type": "image",
+      "title": "Molar Pregnancy Histology Comparison",
+      "src": "v1/kb/media/gestational-trophoblastic-disease-and-choriocarcinoma-fig1.webp",
+      "alt": "Microscopic comparison of complete hydatidiform mole (diffuse hydropic villi, p57 negative) and partial hydatidiform mole (fetal tissue, p57 positive).",
+      "caption": "Histological features differentiate complete and partial hydatidiform moles. Illustration: StewardMD original.",
+      "ar": 1.8349
+    }
+  ],
+  "algorithms": [
+    {
+      "id": "gestational_trophoblastic_disease_and_choriocarcinoma-gestational-trophoblastic-neoplasia-gtn-total-management",
+      "title": "Gestational Trophoblastic Neoplasia (GTN) Total Management",
+      "page": "/kb/pathways/gestational-trophoblastic-neoplasia-gtn-total-management.html"
+    }
+  ]
 }

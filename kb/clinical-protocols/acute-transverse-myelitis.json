@@ -1,0 +1,110 @@
+{
+ "id": "acute-transverse-myelitis",
+ "title": "Acute transverse myelitis",
+ "subject": "neurology",
+ "population": "Adults and children",
+ "basis": "international",
+ "aliases": [
+  "Acute transverse myelitis",
+  "Transverse myelitis",
+  "Acute myelopathy",
+  "LETM",
+  "Longitudinally extensive transverse myelitis"
+ ],
+ "summary": "Perform an EMERGENCY contrast MRI of the entire spine first to exclude compressive myelopathy (epidural abscess, tumour, disc), then initiate high-dose IV methylprednisolone (1 g/day x 3 to 5 days) promptly while testing for NMOSD (AQP4-IgG), MOGAD (MOG-IgG), MS, and infectious/nutritional mimics.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Acute-to-subacute (hours to <21 days) bilateral (occasionally asymmetric) motor weakness, sensory level on trunk/limbs, and early bladder/bowel retention or incontinence.",
+    "Often preceded by a viral infection or vaccination, or represents first attack of NMOSD (AQP4-IgG+ LETM >=3 vertebral segments), MOGAD, multiple sclerosis (short-segment partial myelitis), SLE/Sjogren, or neurosarcoidosis.",
+    "Must rapidly differentiate from spinal cord compression (emergency surgery!), spinal cord infarction (hyperacute <12 h), and Guillain-Barre syndrome (areflexia, no clear sensory level)."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Order EMERGENCY MRI spine (with contrast) of the affected and upper levels to rule out surgical spinal cord compression (epidural abscess/haematoma/tumour/TB Pott spine).",
+    "Check bladder scan / insert Foley catheter immediately for urinary retention and assess respiratory effort (FVC/NIF) if cervical level (>=C5).",
+    "Send serum AQP4-IgG (NMO) and MOG-IgG BEFORE starting plasma exchange or IVIG, plus B12, copper, HIV, VDRL, ANA, and viral serologies.",
+    "Once compressive/bacterial epidural abscess is ruled out on MRI, start high-dose IV methylprednisolone IMMEDIATELY."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Urgent contrast MRI whole spine + MRI brain (short-segment <3 segments = MS; longitudinally extensive >=3 segments = NMOSD/MOGAD/SLE/infection).",
+    "Lumbar puncture (CSF cell count, protein, glucose, oligoclonal bands, viral PCR [HSV/VZV/enterovirus], Gram stain/culture, VDRL, TB workup).",
+    "Serum AQP4-IgG (cell-based assay), MOG-IgG, Vitamin B12, folate, copper, HIV, VDRL, ANA/dsDNA/ENA, ACE."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "First-line acute immunotherapy: High-dose IV methylprednisolone 1 g/day for 3 to 5 days (followed by oral prednisolone taper if NMOSD/MOGAD or severe residual deficit).",
+    "Second-line / rescue (if poor or no response after 3 to 5 days of IV steroids, especially in severe NMOSD/LETM): Therapeutic plasma exchange (PLEX, 5 to 7 exchanges over 10 to 14 days) OR IVIG (2 g/kg over 5 days).",
+    "Supportive neuro-rehabilitation: DVT prophylaxis (LMWH), bladder catheterisation/bowel regimen, pressure-ulcer prevention, neuropathic pain control (pregabalin/gabapentin), spasticity control (baclofen), and early physiotherapy.",
+    "Long-term relapse prevention (if AQP4-IgG+ NMOSD or relapsing MOGAD/MS): Specialist-directed rituximab, azathioprine, mycophenolate, or eculizumab/satralizumab."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "ALL suspected acute transverse myelitis patients require immediate inpatient neurology admission (ICU if cervical cord involvement C3 to C5 with diaphragmatic weakness or autonomic dysreflexia).",
+    "Immediate neurosurgical referral if MRI reveals ANY compressive lesion."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Starting IV steroids before MRI spine excludes a pyogenic epidural abscess or tuberculous spinal compression.",
+    "Forgetting to send serum AQP4-IgG and MOG-IgG before plasma exchange (PLEX washes out antibodies and causes false-negative results).",
+    "Using MS disease-modifying drugs (like interferon-beta or fingolimod) in AQP4-IgG+ NMOSD (they catastrophically worsen NMOSD relapses)."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Acute 1st-line (adult)",
+   "dose": "Methylprednisolone 1,000 mg IV OD (infused over 1 to 2 h with PPI gastroprotection and blood glucose monitoring) x 3 to 5 days."
+  },
+  {
+   "name": "Rescue (steroid-refractory)",
+   "dose": "Plasma exchange (5 to 7 sessions q48h) OR IVIG 0.4 g/kg/day IV x 5 days (total 2 g/kg)."
+  },
+  {
+   "name": "Neuropathic pain / spasticity",
+   "dose": "Pregabalin 75 to 150 mg PO BID (or Gabapentin 300 mg TID); Baclofen 5 to 20 mg PO TID."
+  },
+  {
+   "name": "Child dose",
+   "dose": "Methylprednisolone 30 mg/kg/day IV (max 1,000 mg/day) x 3 to 5 days; IVIG 2 g/kg divided over 2 to 5 days if refractory."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Methylprednisolone needs no renal adjustment; monitor hydration/Cr during IVIG; reduce pregabalin/gabapentin/baclofen by CrCl."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "High-dose IV methylprednisolone and PLEX are safe and indicated for acute transverse myelitis in pregnancy."
+  }
+ ],
+ "sources": [
+  {
+   "org": "AAN",
+   "title": "Evidence-based guideline: clinical evaluation and treatment of transverse myelitis: report of the Therapeutics and Technology Assessment Subcommittee of the American Academy of Neurology",
+   "year": 2011,
+   "url": "https://doi.org/10.1212/wnl.0b013e31823dc535"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

@@ -3,12 +3,23 @@
  "module": "ahs-bladder",
  "subject": "adult-health-surgery",
  "title": "Bladder and haematuria: key principles for exams",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "**Painless visible haematuria** is a red flag until proven otherwise. In adults it must be investigated for urological malignancy, even when a urine culture is negative. Infection, stones and anticoagulation are common contributors, but they do not explain the bleeding away. The exam question is usually about recognising this pattern and choosing the right next investigation.",
    "say": "Painless visible haematuria is a red flag until proven otherwise. In adults it must be investigated for urological malignancy, even when a urine culture is negative. Infection, stones and anticoagulation are common contributors, but they do not explain the bleeding away. The exam question is usually about recognising this pattern and choosing the right next investigation.",
    "vis": null
+  },
+  {
+   "tx": "The ultrasound shows an echogenic **bladder wall lesion** projecting into dark urine despite a **negative urine culture**. **Painless visible haematuria** is a red flag until proven otherwise and must be investigated for urological malignancy in adults. Infection, stones and anticoagulation do not explain the bleeding away. The exam point is recognising this pattern and choosing cystoscopy with upper tract imaging next.",
+   "say": "The ultrasound shows a bright bladder wall lesion projecting into the dark urine filled bladder, with a note of negative urine culture. Painless visible haematuria is a red flag until proven otherwise and must be investigated for urological malignancy in adults, even when the culture is negative. Infection, stones and anticoagulation do not explain the bleeding away, so the next step is urological evaluation with cystoscopy and upper tract imaging.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/ahs-bladder-gen1.webp",
+    "alt": "Bladder ultrasound showing an echogenic wall lesion protruding into dark urine with a negative urine culture note.",
+    "caption": "Bladder wall lesion on ultrasound with negative urine culture. Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
   },
   {
    "tx": "Work out the cause from the context. A **therapeutic INR** on warfarin does not rule out a bleeding lesion, so anticoagulation should not be blamed alone. Cyclophosphamide can cause **haemorrhagic cystitis** through its metabolite acrolein, which damages the urothelium. Mesna binds acrolein in the urine and is the agent used to reduce this toxicity.",
@@ -98,6 +109,51 @@
    "tx": "Exam tip: **haemorrhagic cystitis** with a negative culture points to a drug cause, not infection. Mesna is the agent that neutralises acrolein. Oral antibiotics, allopurinol and prednisolone do not address this mechanism. Use the clinical picture, including counts, creatinine and timing of the cycle, to reach the answer.",
    "say": "Exam tip: haemorrhagic cystitis with a negative culture points to a drug cause, not infection. Mesna is the agent that neutralises acrolein. Oral antibiotics, allopurinol and prednisolone do not address this mechanism. Use the clinical picture, including counts, creatinine and timing of the cycle, to reach the answer.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Painless visible haematuria in adults needs a cancer search even if culture is negative. A therapeutic warfarin INR is not an excuse. Cyclophosphamide injures bladder through acrolein, and mesna binds it. Drain acute retention with a urethral catheter first. If creatinine is high, use ultrasound and cystoscopy rather than contrast CT. After prostate resection, catheter clots need a three-way catheter and irrigation. Cytology alone cannot exclude tumour.",
+   "say": "High-yield for the exam: Painless visible haematuria in adults needs a cancer search even if culture is negative. A therapeutic warfarin INR is not an excuse. Cyclophosphamide injures bladder through acrolein, and mesna binds it. Drain acute retention with a urethral catheter first. If creatinine is high, use ultrasound and cystoscopy rather than contrast CT. After prostate resection, catheter clots need a three-way catheter and irrigation. Cytology alone cannot exclude tumour.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Red flag",
+      "Painless visible haematuria"
+     ],
+     [
+      "Negative culture",
+      "Still investigate for malignancy"
+     ],
+     [
+      "Warfarin",
+      "In-range INR does not exclude a lesion"
+     ],
+     [
+      "Cyclophosphamide",
+      "Acrolein injures urothelium"
+     ],
+     [
+      "Antidote role",
+      "Mesna binds acrolein"
+     ],
+     [
+      "Retention",
+      "Urethral catheter before imaging"
+     ],
+     [
+      "High creatinine",
+      "Ultrasound and cystoscopy first"
+     ],
+     [
+      "Post-TURP clots",
+      "Three-way catheter and irrigation"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [],

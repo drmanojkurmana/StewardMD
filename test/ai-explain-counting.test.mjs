@@ -39,16 +39,16 @@ async function hit(env, seg, body) {
 const counted = (kv) => { const k = [...kv._m.keys()].find((x) => x.startsWith("aiu:mod:") && x.endsWith(":maik:" + DAY)); return k ? Number(kv._m.get(k)) : 0; };
 const Q = { question: "maintenance dose of amiodarone in atrial fibrillation", grounding: [{ diseaseId: "af", text: "x" }], retrieved: [{ diseaseId: "af", text: "a" }, { diseaseId: "af", text: "b" }] };
 
-test("a generated answer counts once; the cache hit that follows counts zero and skips the re-rank", async () => {
+test("a generated answer counts once; the cache hit that follows counts zero and never calls Workers AI", async () => {
   const h = setup();
   try {
     await hit(h.env, "explain", Q);
     assert.equal(counted(h.kv), 1);
-    assert.equal(h.calls.rerank, 1);
+    assert.equal(h.calls.rerank, 0, "lexicalRank is synchronous and never calls Workers AI");
     const second = await hit(h.env, "explain", Q);
     assert.match(second.t, /"cached":true/);
     assert.equal(counted(h.kv), 1, "a cache hit must not use up a question");
-    assert.equal(h.calls.rerank, 1, "a cache hit must not call the Workers AI re-rank");
+    assert.equal(h.calls.rerank, 0, "a cache hit must not call Workers AI");
     assert.equal(h.calls.gen, 1);
   } finally { h.restore(); }
 });

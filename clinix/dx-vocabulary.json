@@ -103,7 +103,9 @@
    "s": "cvs",
    "syn": [
     "adhf",
-    "acute heart failure"
+    "acute heart failure",
+    "pulmonary oedema in pregnancy",
+    "cardiac decompensation in pregnancy"
    ]
   },
   {
@@ -179,7 +181,8 @@
    "s": "cvs",
    "syn": [
     "pah",
-    "pulmonary hypertension"
+    "pulmonary hypertension",
+    "pulmonary hypertension in pregnancy"
    ]
   },
   {
@@ -201,14 +204,19 @@
    "n": "Rheumatic heart disease",
    "s": "cvs",
    "syn": [
-    "rhd"
+    "rhd",
+    "rheumatic heart disease in pregnancy",
+    "rheumatic valvular heart disease"
    ]
   },
   {
    "n": "Mitral stenosis",
    "s": "cvs",
    "syn": [
-    "ms"
+    "ms",
+    "rheumatic mitral stenosis",
+    "mitral stenosis in pregnancy",
+    "valvular mitral stenosis"
    ]
   },
   {
@@ -329,7 +337,8 @@
    "n": "Peripartum cardiomyopathy",
    "s": "cvs",
    "syn": [
-    "ppcm"
+    "ppcm",
+    "peripartum heart failure"
    ]
   },
   {
@@ -689,7 +698,8 @@
    "syn": [
     "pud",
     "gastric ulcer",
-    "duodenal ulcer"
+    "duodenal ulcer",
+    "benign gastric ulcer"
    ]
   },
   {
@@ -722,7 +732,10 @@
    "syn": [
     "age",
     "gastroenteritis",
-    "food poisoning"
+    "food poisoning",
+    "acute infectious gastroenteritis",
+    "viral gastroenteritis",
+    "acute stomach flu"
    ]
   },
   {
@@ -780,7 +793,9 @@
    "n": "Acute appendicitis",
    "s": "gi",
    "syn": [
-    "appendicitis"
+    "appendicitis",
+    "acute inflamed appendix",
+    "perforated appendicitis"
    ]
   },
   {
@@ -2088,7 +2103,9 @@
    "n": "Carcinoma of the stomach",
    "s": "onc",
    "syn": [
-    "gastric cancer"
+    "gastric cancer",
+    "gastric carcinoma",
+    "stomach cancer"
    ]
   },
   {
@@ -2127,7 +2144,12 @@
    "n": "Carcinoma of the cervix",
    "s": "onc",
    "syn": [
-    "cervical cancer"
+    "cervical cancer",
+    "cervical carcinoma",
+    "invasive cervical carcinoma",
+    "squamous cell carcinoma of the cervix",
+    "microinvasive cervical cancer",
+    "adenocarcinoma of the cervix"
    ]
   },
   {
@@ -2383,14 +2405,23 @@
   },
   {
    "n": "Ectopic pregnancy",
-   "s": "obgy"
+   "s": "obgy",
+   "syn": [
+    "tubal pregnancy",
+    "unruptured ectopic pregnancy",
+    "ruptured ectopic pregnancy",
+    "ectopic gestation",
+    "extrauterine pregnancy",
+    "tubal gestation"
+   ]
   },
   {
    "n": "Abortion",
    "s": "obgy",
    "syn": [
     "miscarriage",
-    "threatened abortion"
+    "threatened abortion",
+    "early pregnancy loss"
    ]
   },
   {
@@ -2448,18 +2479,33 @@
   },
   {
    "n": "Hyperemesis gravidarum",
-   "s": "obgy"
+   "s": "obgy",
+   "syn": [
+    "hyperemesis",
+    "pernicious vomiting of pregnancy",
+    "intractable vomiting of pregnancy",
+    "severe pregnancy sickness"
+   ]
   },
   {
    "n": "Neonatal jaundice",
    "s": "paeds",
    "syn": [
-    "physiological jaundice"
+    "physiological jaundice",
+    "neonatal hyperbilirubinaemia",
+    "unconjugated hyperbilirubinaemia",
+    "icterus neonatorum"
    ]
   },
   {
    "n": "Neonatal sepsis",
-   "s": "paeds"
+   "s": "paeds",
+   "syn": [
+    "early onset neonatal sepsis",
+    "late onset neonatal sepsis",
+    "neonatal septicaemia",
+    "severe neonatal infection"
+   ]
   },
   {
    "n": "Respiratory distress syndrome of the newborn",
@@ -2910,14 +2956,19 @@
    "syn": [
     "twisted ovarian cyst",
     "adnexal torsion",
-    "torted ovarian cyst"
+    "torted ovarian cyst",
+    "ovarian twist"
    ]
   },
   {
    "n": "Ruptured ovarian cyst",
    "s": "obgy",
    "syn": [
-    "ruptured corpus luteal cyst"
+    "ruptured corpus luteal cyst",
+    "ruptured corpus luteum",
+    "bleeding corpus luteum",
+    "ruptured luteal cyst",
+    "hemorrhagic corpus luteum cyst"
    ]
   },
   {
@@ -2927,7 +2978,10 @@
     "diarrhoea",
     "watery stools",
     "loose motions",
-    "acute diarrhoea"
+    "acute diarrhoea",
+    "acute watery diarrhoea",
+    "acute enteritis",
+    "childhood diarrhoea"
    ]
   },
   {
@@ -2937,7 +2991,10 @@
     "dehydration",
     "some dehydration",
     "severe dehydration",
-    "fluid loss"
+    "fluid loss",
+    "moderate dehydration",
+    "fluid deficit",
+    "hypovolaemia"
    ]
   },
   {
@@ -2953,7 +3010,10 @@
    "s": "paeds",
    "syn": [
     "rotavirus",
-    "rotaviral diarrhoea"
+    "rotaviral diarrhoea",
+    "rotaviral enteritis",
+    "rotavirus diarrhoea",
+    "rotavirus infection"
    ]
   },
   {
@@ -3608,7 +3668,8 @@
    "syn": [
     "endometrial cancer",
     "endometrial carcinoma",
-    "carcinoma endometrium"
+    "carcinoma endometrium",
+    "uterine cancer"
    ]
   },
   {
@@ -3978,7 +4039,16 @@
    "syn": [
     "cin",
     "cervical dysplasia",
-    "cervical precancer"
+    "cervical precancer",
+    "cin 1",
+    "cin 2",
+    "cin 3",
+    "cin 2/3",
+    "high grade squamous intraepithelial lesion",
+    "low grade squamous intraepithelial lesion",
+    "hsil",
+    "lsil",
+    "cervical squamous intraepithelial lesion"
    ]
   },
   {
@@ -3987,7 +4057,9 @@
    "syn": [
     "infection of the cervix",
     "inflammation of the cervix",
-    "mucopurulent cervicitis"
+    "mucopurulent cervicitis",
+    "chronic cervicitis",
+    "acute cervicitis"
    ]
   },
   {
@@ -3995,7 +4067,9 @@
    "s": "obgy",
    "syn": [
     "endocervical polyp",
-    "cervical growth benign"
+    "cervical growth benign",
+    "benign cervical polyp",
+    "mucous polyp of the cervix"
    ]
   },
   {
@@ -4003,15 +4077,9 @@
    "s": "obgy",
    "syn": [
     "cervical erosion",
-    "cervical ectopy"
-   ]
-  },
-  {
-   "n": "Endometrial carcinoma",
-   "s": "onc",
-   "syn": [
-    "endometrial cancer",
-    "carcinoma of the endometrium"
+    "cervical ectopy",
+    "cervical eversion",
+    "glandular ectopy"
    ]
   },
   {
@@ -4491,7 +4559,10 @@
    "s": "paeds",
    "syn": [
     "ABO incompatibility",
-    "ABO isoimmune haemolysis"
+    "ABO isoimmune haemolysis",
+    "abo isoimmunisation",
+    "abo haemolysis",
+    "maternal infant abo incompatibility"
    ]
   },
   {
@@ -4507,7 +4578,9 @@
    "s": "paeds",
    "syn": [
     "isoimmune haemolytic disease",
-    "neonatal haemolytic disease"
+    "neonatal haemolytic disease",
+    "erythroblastosis fetalis",
+    "immune hydrops"
    ]
   },
   {
@@ -4528,7 +4601,10 @@
    "n": "Breastfeeding jaundice",
    "s": "paeds",
    "syn": [
-    "suboptimal intake jaundice"
+    "suboptimal intake jaundice",
+    "breastfeeding-associated jaundice",
+    "lack of breast milk jaundice",
+    "starvation jaundice"
    ]
   },
   {
@@ -4705,7 +4781,10 @@
    "n": "Acute pelvic inflammatory disease",
    "s": "obgy",
    "syn": [
-    "acute pid"
+    "acute pid",
+    "acute salpingitis",
+    "salpingo-oophoritis",
+    "acute endometritis"
    ]
   },
   {
@@ -4961,6 +5040,1671 @@
    "syn": [
     "hidradenitis",
     "acne inversa"
+   ]
+  },
+  {
+   "n": "Incomplete miscarriage",
+   "s": "obgy",
+   "syn": [
+    "incomplete abortion"
+   ]
+  },
+  {
+   "n": "Threatened miscarriage",
+   "s": "obgy",
+   "syn": [
+    "threatened early pregnancy loss"
+   ]
+  },
+  {
+   "n": "Inevitable miscarriage",
+   "s": "obgy",
+   "syn": [
+    "inevitable abortion"
+   ]
+  },
+  {
+   "n": "Complete miscarriage",
+   "s": "obgy",
+   "syn": [
+    "complete abortion"
+   ]
+  },
+  {
+   "n": "Missed miscarriage",
+   "s": "obgy",
+   "syn": [
+    "missed abortion",
+    "early embryonic demise",
+    "anembryonic pregnancy"
+   ]
+  },
+  {
+   "n": "Septic miscarriage",
+   "s": "obgy",
+   "syn": [
+    "septic abortion",
+    "post-abortion sepsis"
+   ]
+  },
+  {
+   "n": "Implantation bleeding",
+   "s": "obgy",
+   "syn": [
+    "implantation bleed"
+   ]
+  },
+  {
+   "n": "Post-term pregnancy",
+   "s": "obgy",
+   "syn": [
+    "postterm pregnancy",
+    "prolonged pregnancy",
+    "post-dates pregnancy",
+    "post-term gestation",
+    "postdated pregnancy"
+   ]
+  },
+  {
+   "n": "Inaccurate gestational dating",
+   "s": "obgy",
+   "syn": [
+    "wrong dates",
+    "inaccurate dating",
+    "uncertain dates",
+    "incorrect last menstrual period"
+   ]
+  },
+  {
+   "n": "Oligohydramnios",
+   "s": "obgy",
+   "syn": [
+    "reduced amniotic fluid",
+    "isolated oligohydramnios",
+    "low liquor volume",
+    "low amniotic fluid",
+    "severe oligohydramnios",
+    "oligoamnios"
+   ]
+  },
+  {
+   "n": "Fetal growth restriction",
+   "s": "obgy",
+   "syn": [
+    "intrauterine growth restriction",
+    "IUGR",
+    "small for gestational age",
+    "asymmetrical fetal growth restriction",
+    "symmetrical fetal growth restriction",
+    "placental insufficiency",
+    "small for gestational age with pathology",
+    "fgr"
+   ]
+  },
+  {
+   "n": "Prelabour rupture of membranes",
+   "s": "obgy",
+   "syn": [
+    "PROM",
+    "premature rupture of membranes",
+    "rupture of membranes at term"
+   ]
+  },
+  {
+   "n": "Fetal distress",
+   "s": "obgy",
+   "syn": [
+    "intrauterine hypoxia",
+    "non-reassuring fetal status",
+    "fetal heart rate deceleration"
+   ]
+  },
+  {
+   "n": "Monochorionic diamniotic twin pregnancy",
+   "s": "obgy",
+   "syn": [
+    "MCDA twin pregnancy",
+    "monochorionic twin pregnancy",
+    "monochorionic diamniotic twins",
+    "MCDA twins"
+   ]
+  },
+  {
+   "n": "Dichorionic diamniotic twin pregnancy",
+   "s": "obgy",
+   "syn": [
+    "DCDA twin pregnancy",
+    "dichorionic twin pregnancy",
+    "dichorionic diamniotic twins",
+    "DCDA twins"
+   ]
+  },
+  {
+   "n": "Twin-to-twin transfusion syndrome",
+   "s": "obgy",
+   "syn": [
+    "TTTS",
+    "twin-twin transfusion syndrome",
+    "feto-fetal transfusion syndrome"
+   ]
+  },
+  {
+   "n": "Selective fetal growth restriction",
+   "s": "obgy",
+   "syn": [
+    "sFGR",
+    "selective intrauterine growth restriction",
+    "selective IUGR",
+    "discordant twin growth"
+   ]
+  },
+  {
+   "n": "Twin anaemia-polycythaemia sequence",
+   "s": "obgy",
+   "syn": [
+    "TAPS",
+    "twin anemia-polycythemia sequence"
+   ]
+  },
+  {
+   "n": "Monoamniotic twin pregnancy",
+   "s": "obgy",
+   "syn": [
+    "monoamniotic twins",
+    "MCMA twin pregnancy",
+    "monochorionic monoamniotic twins"
+   ]
+  },
+  {
+   "n": "Constitutionally small fetus",
+   "s": "obgy",
+   "syn": [
+    "constitutionally small for gestational age",
+    "constitutional sga",
+    "small for gestational age healthy",
+    "normal small fetus"
+   ]
+  },
+  {
+   "n": "Congenital fetal infection",
+   "s": "obgy",
+   "syn": [
+    "torch infection",
+    "congenital cytomegalovirus"
+   ]
+  },
+  {
+   "n": "Fetal chromosomal abnormality",
+   "s": "obgy",
+   "syn": [
+    "chromosomal abnormality",
+    "fetal aneuploidy",
+    "trisomy 18",
+    "trisomy 13"
+   ]
+  },
+  {
+   "n": "Incorrect gestational dating",
+   "s": "obgy",
+   "syn": [
+    "dating discrepancy",
+    "inaccurate lmp"
+   ]
+  },
+  {
+   "n": "Rh isoimmunisation",
+   "s": "obgy",
+   "syn": [
+    "rh isoimmunization",
+    "rhesus isoimmunisation",
+    "rhesus alloimmunisation",
+    "rh alloimmunisation",
+    "rhd alloimmunisation",
+    "rh incompatibility in pregnancy",
+    "rh sensitisation"
+   ]
+  },
+  {
+   "n": "ABO incompatibility in pregnancy",
+   "s": "obgy",
+   "syn": [
+    "maternal fetal abo incompatibility",
+    "abo alloimmunisation"
+   ]
+  },
+  {
+   "n": "Non-immune hydrops fetalis",
+   "s": "obgy",
+   "syn": [
+    "nihf",
+    "non-immune hydrops",
+    "non immune hydrops",
+    "fetal hydrops non-immune"
+   ]
+  },
+  {
+   "n": "Minor red cell alloimmunisation",
+   "s": "obgy",
+   "syn": [
+    "minor red cell antibodies",
+    "anti-kell alloimmunisation",
+    "anti-c alloimmunisation",
+    "kell alloimmunisation",
+    "anti-e alloimmunisation"
+   ]
+  },
+  {
+   "n": "Congenital parvovirus B19 infection",
+   "s": "id",
+   "syn": [
+    "parvovirus b19 infection in pregnancy",
+    "fetal parvovirus infection",
+    "parvovirus b19"
+   ]
+  },
+  {
+   "n": "Alpha thalassaemia major",
+   "s": "heme",
+   "syn": [
+    "barts hydrops fetalis",
+    "hb barts",
+    "homozygous alpha thalassaemia",
+    "alpha thalassaemia"
+   ]
+  },
+  {
+   "n": "Fetomaternal haemorrhage",
+   "s": "obgy",
+   "syn": [
+    "massive fetomaternal haemorrhage",
+    "transplacental haemorrhage"
+   ]
+  },
+  {
+   "n": "Puerperal sepsis",
+   "s": "obgy",
+   "syn": [
+    "postpartum sepsis",
+    "puerperal pelvic infection",
+    "puerperal pyrexia",
+    "puerperal fever"
+   ]
+  },
+  {
+   "n": "Puerperal endometritis",
+   "s": "obgy",
+   "syn": [
+    "postpartum endometritis",
+    "endomyometritis"
+   ]
+  },
+  {
+   "n": "Acute mastitis",
+   "s": "obgy",
+   "syn": [
+    "puerperal mastitis",
+    "mastitis"
+   ]
+  },
+  {
+   "n": "Surgical site infection",
+   "s": "obgy",
+   "syn": [
+    "wound infection",
+    "episiotomy infection",
+    "perineal wound infection",
+    "caesarean wound infection"
+   ]
+  },
+  {
+   "n": "Pelvic peritonitis",
+   "s": "obgy",
+   "syn": [
+    "puerperal peritonitis",
+    "pelvic abscess",
+    "pouch of Douglas abscess"
+   ]
+  },
+  {
+   "n": "Septic pelvic thrombophlebitis",
+   "s": "obgy",
+   "syn": [
+    "pelvic thrombophlebitis",
+    "ovarian vein thrombosis",
+    "septic thrombophlebitis"
+   ]
+  },
+  {
+   "n": "Physiological dyspnoea of pregnancy",
+   "s": "obgy",
+   "syn": [
+    "gestational dyspnoea",
+    "physiological dyspnea",
+    "normal breathlessness of pregnancy"
+   ]
+  },
+  {
+   "n": "Right inguinal hernia",
+   "s": "gi",
+   "syn": [
+    "right indirect inguinal hernia",
+    "right groin hernia"
+   ]
+  },
+  {
+   "n": "Nausea and vomiting of pregnancy",
+   "s": "obgy",
+   "syn": [
+    "morning sickness",
+    "emesis gravidarum",
+    "nvp"
+   ]
+  },
+  {
+   "n": "Cephalopelvic disproportion",
+   "s": "obgy",
+   "syn": [
+    "CPD",
+    "fetopelvic disproportion",
+    "pelvifetal disproportion",
+    "contracted pelvis"
+   ]
+  },
+  {
+   "n": "Obstructed labour",
+   "s": "obgy",
+   "syn": [
+    "obstructed labor",
+    "mechanical obstruction in labour",
+    "arrest of descent",
+    "deep transverse arrest"
+   ]
+  },
+  {
+   "n": "Failure to progress in labour",
+   "s": "obgy",
+   "syn": [
+    "failure to progress",
+    "prolonged labour",
+    "labour dystocia",
+    "arrest of active phase",
+    "secondary arrest of cervical dilatation"
+   ]
+  },
+  {
+   "n": "Impending uterine rupture",
+   "s": "obgy",
+   "syn": [
+    "threatened uterine rupture",
+    "scar tenderness in labour",
+    "scar dehiscence"
+   ]
+  },
+  {
+   "n": "Fetal distress in labour",
+   "s": "obgy",
+   "syn": [
+    "intrapartum fetal distress",
+    "fetal compromise in labour",
+    "pathological fetal heart rate pattern"
+   ]
+  },
+  {
+   "n": "Secondary uterine inertia",
+   "s": "obgy",
+   "syn": [
+    "hypotonic uterine dysfunction",
+    "uterine inertia"
+   ]
+  },
+  {
+   "n": "Failed trial of labour after caesarean section",
+   "s": "obgy",
+   "syn": [
+    "failed TOLAC",
+    "failed VBAC",
+    "failed trial of scar",
+    "previous caesarean section in labour"
+   ]
+  },
+  {
+   "n": "Turner syndrome",
+   "s": "obgy",
+   "syn": [
+    "turner syndrome",
+    "turner's syndrome",
+    "gonadal dysgenesis",
+    "45,X gonadal dysgenesis",
+    "45,X",
+    "45,XO",
+    "monosomy X",
+    "45 x syndrome"
+   ]
+  },
+  {
+   "n": "Mayer-Rokitansky-Kuster-Hauser syndrome",
+   "s": "obgy",
+   "syn": [
+    "mayer-rokitansky-kuster-hauser syndrome",
+    "MRKH syndrome",
+    "mrkh",
+    "mullerian agenesis",
+    "mullerian aplasia",
+    "vaginal agenesis"
+   ]
+  },
+  {
+   "n": "Androgen insensitivity syndrome",
+   "s": "obgy",
+   "syn": [
+    "androgen insensitivity syndrome",
+    "complete androgen insensitivity syndrome",
+    "cais",
+    "testicular feminisation",
+    "testicular feminization"
+   ]
+  },
+  {
+   "n": "Constitutional delay of growth and puberty",
+   "s": "paeds",
+   "syn": [
+    "constitutional delay of growth and puberty",
+    "constitutional delay",
+    "delayed puberty",
+    "constitutional delay of puberty"
+   ]
+  },
+  {
+   "n": "Kallmann syndrome",
+   "s": "endo",
+   "syn": [
+    "kallmann syndrome",
+    "hypogonadotropic hypogonadism with anosmia",
+    "isolated hypogonadotropic hypogonadism",
+    "congenital hypogonadotropic hypogonadism"
+   ]
+  },
+  {
+   "n": "Hypogonadotropic hypogonadism",
+   "s": "endo",
+   "syn": [
+    "hypogonadotropic hypogonadism",
+    "central hypogonadism",
+    "pituitary hypogonadism",
+    "hypothalamic-pituitary deficiency"
+   ]
+  },
+  {
+   "n": "Asherman syndrome",
+   "s": "obgy",
+   "syn": [
+    "asherman syndrome",
+    "asherman's syndrome",
+    "intrauterine adhesions",
+    "intrauterine synechiae",
+    "uterine synechiae"
+   ]
+  },
+  {
+   "n": "Imperforate hymen",
+   "s": "obgy",
+   "syn": [
+    "imperforate hymen",
+    "haematocolpos",
+    "obstructed hymen",
+    "hematocolpos"
+   ]
+  },
+  {
+   "n": "Transverse vaginal septum",
+   "s": "obgy",
+   "syn": [
+    "transverse vaginal septum",
+    "vaginal septum",
+    "obstructed hemivagina"
+   ]
+  },
+  {
+   "n": "Primary amenorrhoea",
+   "s": "obgy",
+   "syn": [
+    "primary amenorrhea",
+    "failure of menarche"
+   ]
+  },
+  {
+   "n": "Secondary amenorrhoea",
+   "s": "obgy",
+   "syn": [
+    "secondary amenorrhea",
+    "cessation of menses"
+   ]
+  },
+  {
+   "n": "Atypical endometrial hyperplasia",
+   "s": "obgy",
+   "syn": [
+    "ein",
+    "endometrial intraepithelial neoplasia",
+    "atypical hyperplasia"
+   ]
+  },
+  {
+   "n": "Postmenopausal bleeding",
+   "s": "obgy",
+   "syn": [
+    "pmb"
+   ]
+  },
+  {
+   "n": "Mixed urinary incontinence",
+   "s": "obgy",
+   "syn": [
+    "mixed incontinence",
+    "MUI",
+    "mixed stress and urge incontinence",
+    "mixed urinary incontinence"
+   ]
+  },
+  {
+   "n": "Overflow urinary incontinence",
+   "s": "obgy",
+   "syn": [
+    "overflow incontinence",
+    "urinary retention with overflow",
+    "overflow urinary leakage",
+    "chronic urinary retention with incontinence"
+   ]
+  },
+  {
+   "n": "Vesicovaginal fistula",
+   "s": "obgy",
+   "syn": [
+    "VVF",
+    "vesico-vaginal fistula",
+    "urinary fistula",
+    "continuous urinary incontinence"
+   ]
+  },
+  {
+   "n": "Ureterovaginal fistula",
+   "s": "obgy",
+   "syn": [
+    "uretero-vaginal fistula",
+    "ureteric fistula"
+   ]
+  },
+  {
+   "n": "Intrinsic sphincter deficiency",
+   "s": "obgy",
+   "syn": [
+    "ISD",
+    "severe intrinsic sphincteric deficiency",
+    "type III stress incontinence"
+   ]
+  },
+  {
+   "n": "Urethral hypermobility",
+   "s": "obgy",
+   "syn": [
+    "bladder neck hypermobility",
+    "anatomical stress incontinence",
+    "type II stress incontinence"
+   ]
+  },
+  {
+   "n": "Contraceptive counselling",
+   "s": "obgy",
+   "syn": [
+    "contraception counselling",
+    "contraceptive counseling",
+    "family planning counselling",
+    "contraceptive advice",
+    "contraceptive method choice"
+   ]
+  },
+  {
+   "n": "Intrauterine contraceptive device",
+   "s": "obgy",
+   "syn": [
+    "intrauterine device",
+    "iud",
+    "iucd",
+    "copper iud",
+    "copper t",
+    "cu-t 380a"
+   ]
+  },
+  {
+   "n": "Levonorgestrel intrauterine system",
+   "s": "obgy",
+   "syn": [
+    "lng-ius",
+    "mirena",
+    "hormonal iud",
+    "levonorgestrel ius",
+    "hormonal intrauterine system"
+   ]
+  },
+  {
+   "n": "Combined oral contraceptive pill",
+   "s": "obgy",
+   "syn": [
+    "cocp",
+    "combined oral pill",
+    "combined pill",
+    "coc",
+    "mala-n",
+    "oral contraceptive pill"
+   ]
+  },
+  {
+   "n": "Progestogen-only injectable contraceptive",
+   "s": "obgy",
+   "syn": [
+    "dmpa",
+    "depo-provera",
+    "depot medroxyprogesterone acetate",
+    "antara",
+    "injectable contraceptive"
+   ]
+  },
+  {
+   "n": "Progestogen-only pill",
+   "s": "obgy",
+   "syn": [
+    "pop",
+    "progestin-only pill",
+    "minipill",
+    "oral progestin"
+   ]
+  },
+  {
+   "n": "Subdermal contraceptive implant",
+   "s": "obgy",
+   "syn": [
+    "contraceptive implant",
+    "subdermal implant",
+    "nexplanon",
+    "implanon"
+   ]
+  },
+  {
+   "n": "Barrier contraception",
+   "s": "obgy",
+   "syn": [
+    "condom",
+    "male condom",
+    "nirodh",
+    "barrier method"
+   ]
+  },
+  {
+   "n": "Episodic viral wheeze",
+   "s": "paeds",
+   "syn": [
+    "viral wheeze",
+    "viral induced wheeze",
+    "post viral wheeze",
+    "transient viral wheeze"
+   ]
+  },
+  {
+   "n": "Multiple-trigger wheeze",
+   "s": "paeds",
+   "syn": [
+    "multi trigger wheeze",
+    "multitrigger wheeze",
+    "atopic wheeze",
+    "interval wheeze"
+   ]
+  },
+  {
+   "n": "Status asthmaticus in children",
+   "s": "paeds",
+   "syn": [
+    "pediatric status asthmaticus",
+    "paediatric status asthmaticus",
+    "acute severe childhood asthma",
+    "pediatric acute severe asthma"
+   ]
+  },
+  {
+   "n": "Tracheomalacia",
+   "s": "paeds",
+   "syn": [
+    "congenital tracheomalacia",
+    "floppy airway"
+   ]
+  },
+  {
+   "n": "Laryngomalacia",
+   "s": "paeds",
+   "syn": [
+    "congenital laryngeal stridor",
+    "floppy larynx"
+   ]
+  },
+  {
+   "n": "Vocal cord dysfunction",
+   "s": "resp",
+   "syn": [
+    "paradoxical vocal fold motion",
+    "vcd"
+   ]
+  },
+  {
+   "n": "Bronchopulmonary dysplasia",
+   "s": "paeds",
+   "syn": [
+    "bpd",
+    "chronic lung disease of prematurity"
+   ]
+  },
+  {
+   "n": "Membranoproliferative glomerulonephritis",
+   "s": "renal",
+   "syn": [
+    "mpgn",
+    "mesangiocapillary glomerulonephritis"
+   ]
+  },
+  {
+   "n": "Haemolytic uraemic syndrome",
+   "s": "renal",
+   "syn": [
+    "hus",
+    "hemolytic uremic syndrome",
+    "diarrhoea associated haemolytic uraemic syndrome"
+   ]
+  },
+  {
+   "n": "Alport syndrome",
+   "s": "renal",
+   "syn": [
+    "hereditary nephritis",
+    "alport"
+   ]
+  },
+  {
+   "n": "Rapidly progressive glomerulonephritis",
+   "s": "renal",
+   "syn": [
+    "rpgn",
+    "crescentic glomerulonephritis",
+    "rapidly progressive gn"
+   ]
+  },
+  {
+   "n": "Vesicoureteric reflux",
+   "s": "paeds",
+   "syn": [
+    "vesicoureteral reflux",
+    "vesico-ureteric reflux",
+    "vur"
+   ]
+  },
+  {
+   "n": "Posterior urethral valves",
+   "s": "paeds",
+   "syn": [
+    "posterior urethral valve",
+    "puv"
+   ]
+  },
+  {
+   "n": "Bladder and bowel dysfunction",
+   "s": "paeds",
+   "syn": [
+    "dysfunctional voiding",
+    "bladder bowel dysfunction",
+    "bbd"
+   ]
+  },
+  {
+   "n": "Asymptomatic bacteriuria",
+   "s": "renal",
+   "syn": [
+    "symptomless bacteriuria",
+    "covert bacteriuria"
+   ]
+  },
+  {
+   "n": "Spastic diplegic cerebral palsy",
+   "s": "paeds",
+   "syn": [
+    "spastic diplegia",
+    "diplegic cerebral palsy"
+   ]
+  },
+  {
+   "n": "Cerebral palsy",
+   "s": "paeds",
+   "syn": [
+    "static encephalopathy"
+   ]
+  },
+  {
+   "n": "Global developmental delay",
+   "s": "paeds",
+   "syn": [
+    "gdd",
+    "developmental delay"
+   ]
+  },
+  {
+   "n": "Dopa-responsive dystonia",
+   "s": "neuro",
+   "syn": [
+    "segawa disease",
+    "dopa responsive dystonia"
+   ]
+  },
+  {
+   "n": "Hereditary spastic paraplegia",
+   "s": "neuro",
+   "syn": [
+    "familial spastic paraplegia"
+   ]
+  },
+  {
+   "n": "Spinal muscular atrophy",
+   "s": "neuro",
+   "syn": [
+    "sma",
+    "werdnig hoffmann disease"
+   ]
+  },
+  {
+   "n": "Down syndrome",
+   "s": "paeds",
+   "syn": [
+    "trisomy 21",
+    "down's syndrome",
+    "trisomy 21 syndrome",
+    "downs"
+   ]
+  },
+  {
+   "n": "Atrioventricular septal defect",
+   "s": "cvs",
+   "syn": [
+    "av septal defect",
+    "av canal defect",
+    "endocardial cushion defect",
+    "complete atrioventricular canal defect"
+   ]
+  },
+  {
+   "n": "Duodenal atresia",
+   "s": "gi",
+   "syn": [
+    "duodenal obstruction",
+    "congenital duodenal obstruction"
+   ]
+  },
+  {
+   "n": "Hirschsprung disease",
+   "s": "gi",
+   "syn": [
+    "hirschsprung's disease",
+    "congenital aganglionic megacolon"
+   ]
+  },
+  {
+   "n": "Transient myeloproliferative disorder",
+   "s": "heme",
+   "syn": [
+    "transient leukaemia of down syndrome",
+    "transient myeloproliferative disorder of down syndrome"
+   ]
+  },
+  {
+   "n": "Atlantoaxial instability",
+   "s": "neuro",
+   "syn": [
+    "atlanto axial instability",
+    "c1 c2 instability"
+   ]
+  },
+  {
+   "n": "Noonan syndrome",
+   "s": "paeds",
+   "syn": [
+    "noonan's syndrome"
+   ]
+  },
+  {
+   "n": "Fragile X syndrome",
+   "s": "paeds",
+   "syn": [
+    "fragile x",
+    "martin bell syndrome"
+   ]
+  },
+  {
+   "n": "Monogenic diabetes",
+   "s": "endo",
+   "syn": [
+    "mody",
+    "maturity-onset diabetes of the young",
+    "single gene diabetes"
+   ]
+  },
+  {
+   "n": "Neonatal diabetes mellitus",
+   "s": "endo",
+   "syn": [
+    "neonatal diabetes",
+    "transient neonatal diabetes",
+    "permanent neonatal diabetes"
+   ]
+  },
+  {
+   "n": "Diabetes insipidus",
+   "s": "endo",
+   "syn": [
+    "water diabetes",
+    "cranial diabetes insipidus",
+    "nephrogenic diabetes insipidus"
+   ]
+  },
+  {
+   "n": "Stress hyperglycaemia",
+   "s": "endo",
+   "syn": [
+    "stress hyperglycemia",
+    "transient hyperglycaemia",
+    "transient stress hyperglycemia"
+   ]
+  },
+  {
+   "n": "Preterm newborn",
+   "s": "paeds",
+   "syn": [
+    "preterm birth",
+    "preterm infant",
+    "premature baby"
+   ]
+  },
+  {
+   "n": "Low birth weight",
+   "s": "paeds",
+   "syn": [
+    "low birthweight",
+    "LBW"
+   ]
+  },
+  {
+   "n": "Necrotising enterocolitis",
+   "s": "paeds",
+   "syn": [
+    "necrotizing enterocolitis",
+    "NEC"
+   ]
+  },
+  {
+   "n": "Retinopathy of prematurity",
+   "s": "paeds",
+   "syn": [
+    "ROP",
+    "retrolental fibroplasia"
+   ]
+  },
+  {
+   "n": "Apnoea of prematurity",
+   "s": "paeds",
+   "syn": [
+    "apnea of prematurity",
+    "premature apnoea"
+   ]
+  },
+  {
+   "n": "Transient neonatal hypothyroidism",
+   "s": "paeds",
+   "syn": [
+    "transient congenital hypothyroidism",
+    "transient neonatal thyroid slump"
+   ]
+  },
+  {
+   "n": "Central hypothyroidism",
+   "s": "paeds",
+   "syn": [
+    "secondary hypothyroidism",
+    "tertiary hypothyroidism",
+    "central congenital hypothyroidism"
+   ]
+  },
+  {
+   "n": "Sialolithiasis",
+   "s": "misc",
+   "syn": [
+    "salivary calculus",
+    "salivary duct stone",
+    "submandibular calculus",
+    "Wharton duct calculus",
+    "submandibular sialolithiasis"
+   ]
+  },
+  {
+   "n": "Pleomorphic adenoma",
+   "s": "onc",
+   "syn": [
+    "benign mixed tumour",
+    "mixed parotid tumour",
+    "mixed salivary tumour"
+   ]
+  },
+  {
+   "n": "Warthin tumour",
+   "s": "onc",
+   "syn": [
+    "adenolymphoma",
+    "papillary cystadenoma lymphomatosum",
+    "Warthin tumor"
+   ]
+  },
+  {
+   "n": "Mucoepidermoid carcinoma",
+   "s": "onc",
+   "syn": [
+    "mucoepidermoid tumour",
+    "mucoepidermoid cancer"
+   ]
+  },
+  {
+   "n": "Adenoid cystic carcinoma",
+   "s": "onc",
+   "syn": [
+    "cylindroma",
+    "adenoid cystic cancer"
+   ]
+  },
+  {
+   "n": "Acute sialadenitis",
+   "s": "id",
+   "syn": [
+    "acute suppurative parotitis",
+    "acute suppurative sialadenitis",
+    "suppurative parotitis"
+   ]
+  },
+  {
+   "n": "Chronic sialadenitis",
+   "s": "id",
+   "syn": [
+    "recurrent sialadenitis",
+    "chronic suppurative sialadenitis"
+   ]
+  },
+  {
+   "n": "Ranula",
+   "s": "misc",
+   "syn": [
+    "plunging ranula",
+    "sublingual retention cyst",
+    "mucous extravasation cyst"
+   ]
+  },
+  {
+   "n": "Epididymo-orchitis",
+   "s": "renal",
+   "syn": [
+    "epididymoorchitis",
+    "epididymitis with orchitis",
+    "acute epididymo-orchitis",
+    "epididymitis",
+    "orchitis"
+   ]
+  },
+  {
+   "n": "Testicular torsion",
+   "s": "renal",
+   "syn": [
+    "torsion of the testis",
+    "torsion testis",
+    "spermatic cord torsion",
+    "acute torsion",
+    "testicular pain with torsion"
+   ]
+  },
+  {
+   "n": "Epididymal cyst",
+   "s": "renal",
+   "syn": [
+    "cyst of the epididymis",
+    "epididymal cysts",
+    "multilocular epididymal cyst"
+   ]
+  },
+  {
+   "n": "Spermatocele",
+   "s": "renal",
+   "syn": [
+    "spermatocoele",
+    "spermatic cyst",
+    "epididymal spermatocele"
+   ]
+  },
+  {
+   "n": "Haematocele",
+   "s": "renal",
+   "syn": [
+    "hematocele",
+    "haematocoele",
+    "blood-filled hydrocele",
+    "traumatic haematocele"
+   ]
+  },
+  {
+   "n": "Testicular tumour",
+   "s": "renal",
+   "syn": [
+    "testicular cancer",
+    "testis tumour",
+    "testicular malignancy",
+    "seminoma",
+    "teratoma",
+    "malignant testicular swelling"
+   ]
+  },
+  {
+   "n": "Oesophageal varices",
+   "s": "gi",
+   "syn": [
+    "esophageal varices",
+    "bleeding varices",
+    "variceal bleeding"
+   ]
+  },
+  {
+   "n": "Mallory-Weiss tear",
+   "s": "gi",
+   "syn": [
+    "mallory weiss tear",
+    "Mallory-Weiss syndrome",
+    "oesophagogastric laceration",
+    "mallory-weiss"
+   ]
+  },
+  {
+   "n": "Acute erosive gastritis",
+   "s": "gi",
+   "syn": [
+    "erosive gastritis",
+    "acute gastric mucosal lesions",
+    "NSAID gastritis"
+   ]
+  },
+  {
+   "n": "Ruptured Baker's cyst",
+   "s": "rheum",
+   "syn": [
+    "ruptured popliteal cyst",
+    "burst baker's cyst",
+    "baker's cyst rupture"
+   ]
+  },
+  {
+   "n": "Calf muscle strain",
+   "s": "rheum",
+   "syn": [
+    "calf strain",
+    "gastrocnemius tear",
+    "plantaris rupture"
+   ]
+  },
+  {
+   "n": "Penetrating abdominal trauma",
+   "s": "emerg",
+   "syn": [
+    "abdominal stab wound",
+    "stab wound abdomen",
+    "penetrating abdominal injury",
+    "gunshot wound abdomen",
+    "penetrating abdominal wound"
+   ]
+  },
+  {
+   "n": "Anterior abdominal stab wound",
+   "s": "emerg",
+   "syn": [
+    "stab wound of the anterior abdominal wall",
+    "anterior wall stab laceration",
+    "abdominal wall stab wound"
+   ]
+  },
+  {
+   "n": "Traumatic peritonitis",
+   "s": "emerg",
+   "syn": [
+    "peritonitis following trauma",
+    "post-traumatic peritonitis",
+    "peritonitis after stab wound"
+   ]
+  },
+  {
+   "n": "Small bowel perforation",
+   "s": "emerg",
+   "syn": [
+    "jejunal perforation",
+    "ileal perforation",
+    "traumatic bowel perforation",
+    "small intestinal perforation"
+   ]
+  },
+  {
+   "n": "Haemoperitoneum",
+   "s": "emerg",
+   "syn": [
+    "hemoperitoneum",
+    "intraperitoneal haemorrhage",
+    "free intraperitoneal blood",
+    "traumatic haemoperitoneum"
+   ]
+  },
+  {
+   "n": "Splenic rupture",
+   "s": "emerg",
+   "syn": [
+    "ruptured spleen",
+    "splenic injury",
+    "traumatic splenic rupture",
+    "splenic laceration"
+   ]
+  },
+  {
+   "n": "Diaphragmatic injury",
+   "s": "emerg",
+   "syn": [
+    "diaphragmatic rupture",
+    "traumatic diaphragmatic hernia",
+    "diaphragm tear",
+    "thoraco-abdominal diaphragmatic injury"
+   ]
+  },
+  {
+   "n": "Scald",
+   "s": "emerg",
+   "syn": [
+    "scald burn",
+    "hot liquid burn",
+    "scald injury"
+   ]
+  },
+  {
+   "n": "Partial thickness burn",
+   "s": "emerg",
+   "syn": [
+    "partial thickness injury",
+    "deep dermal burn",
+    "superficial partial thickness burn",
+    "deep partial thickness burn"
+   ]
+  },
+  {
+   "n": "Full thickness burn",
+   "s": "emerg",
+   "syn": [
+    "full thickness injury",
+    "third degree burn",
+    "deep burn"
+   ]
+  },
+  {
+   "n": "Flame burn",
+   "s": "emerg",
+   "syn": [
+    "flame injury",
+    "open flame burn"
+   ]
+  },
+  {
+   "n": "Inhalation injury",
+   "s": "emerg",
+   "syn": [
+    "smoke inhalation",
+    "inhalational injury",
+    "airway burn",
+    "soot inhalation"
+   ]
+  },
+  {
+   "n": "Burn shock",
+   "s": "emerg",
+   "syn": [
+    "burn hypovolaemia",
+    "burn hypovolemia"
+   ]
+  },
+  {
+   "n": "Chemical burn",
+   "s": "emerg",
+   "syn": [
+    "caustic burn",
+    "acid burn",
+    "alkali burn",
+    "chemical injury"
+   ]
+  },
+  {
+   "n": "Electrical burn",
+   "s": "emerg",
+   "syn": [
+    "electrical injury",
+    "high voltage burn",
+    "high-voltage burn"
+   ]
+  },
+  {
+   "n": "Frostbite",
+   "s": "emerg",
+   "syn": [
+    "cold injury",
+    "freezing injury"
+   ]
+  },
+  {
+   "n": "Staphylococcal scalded skin syndrome",
+   "s": "id",
+   "syn": [
+    "scalded skin syndrome",
+    "ssss",
+    "ritter disease"
+   ]
+  },
+  {
+   "n": "Burn wound infection",
+   "s": "id",
+   "syn": [
+    "burn wound sepsis",
+    "infected burn",
+    "burn infection"
+   ]
+  },
+  {
+   "n": "Burn scar contracture",
+   "s": "emerg",
+   "syn": [
+    "burn contracture",
+    "post burn contracture",
+    "postburn contracture"
+   ]
+  },
+  {
+   "n": "Hypertrophic scar",
+   "s": "derm",
+   "syn": [
+    "hypertrophic scarring"
+   ]
+  },
+  {
+   "n": "Gastrointestinal stromal tumour",
+   "s": "onc",
+   "syn": [
+    "gist",
+    "gastric stromal tumour"
+   ]
+  },
+  {
+   "n": "Gastric lymphoma",
+   "s": "onc",
+   "syn": [
+    "gastric malt lymphoma",
+    "primary gastric lymphoma"
+   ]
+  },
+  {
+   "n": "Branchial cyst",
+   "s": "misc",
+   "syn": [
+    "branchial cleft cyst",
+    "second cleft cyst",
+    "lateral neck cyst",
+    "branchial cyst of the neck"
+   ]
+  },
+  {
+   "n": "Branchial fistula",
+   "s": "misc",
+   "syn": [
+    "second cleft fistula",
+    "lateral neck fistula",
+    "congenital neck fistula"
+   ]
+  },
+  {
+   "n": "Thyroglossal cyst",
+   "s": "misc",
+   "syn": [
+    "thyroglossal duct cyst",
+    "midline neck cyst",
+    "cyst moving with the tongue"
+   ]
+  },
+  {
+   "n": "Cystic hygroma",
+   "s": "paeds",
+   "syn": [
+    "cystic lymphangioma",
+    "lymphangioma of the neck",
+    "congenital lymphatic cyst",
+    "hydrocele of the neck"
+   ]
+  },
+  {
+   "n": "Carotid body tumour",
+   "s": "onc",
+   "syn": [
+    "carotid body paraganglioma",
+    "chemodectoma",
+    "carotid bifurcation tumour",
+    "carotid body tumor"
+   ]
+  },
+  {
+   "n": "Laryngocele",
+   "s": "misc",
+   "syn": [
+    "laryngeal air sac",
+    "lateral laryngocele",
+    "air filled neck swelling"
+   ]
+  },
+  {
+   "n": "Sternomastoid tumour",
+   "s": "paeds",
+   "syn": [
+    "fibromatosis coli",
+    "birth injury tumour of the neck",
+    "neonatal sternomastoid lump"
+   ]
+  },
+  {
+   "n": "Metastatic neck nodes",
+   "s": "onc",
+   "syn": [
+    "secondary carcinoma of the neck",
+    "metastatic cervical nodes",
+    "neck secondaries",
+    "metastatic neck disease"
+   ]
+  },
+  {
+   "n": "Reactive lymphadenitis",
+   "s": "id",
+   "syn": [
+    "reactive neck nodes",
+    "reactive cervical lymphadenitis",
+    "nonspecific lymphadenitis"
+   ]
+  },
+  {
+   "n": "Carcinoma of unknown primary",
+   "s": "onc",
+   "syn": [
+    "unknown primary with neck nodes",
+    "occult primary head and neck cancer",
+    "neck metastasis with hidden primary"
+   ]
+  },
+  {
+   "n": "Oral squamous cell carcinoma",
+   "s": "onc",
+   "syn": [
+    "oral cavity squamous cell carcinoma",
+    "oral cavity cancer",
+    "mouth cancer",
+    "carcinoma of the tongue",
+    "carcinoma of the cheek"
+   ]
+  },
+  {
+   "n": "Traumatic oral ulcer",
+   "s": "misc",
+   "syn": [
+    "dental ulcer",
+    "denture ulcer",
+    "traumatic ulcer of the tongue"
+   ]
+  },
+  {
+   "n": "Recurrent aphthous ulceration",
+   "s": "misc",
+   "syn": [
+    "aphthous ulcer",
+    "aphthous stomatitis",
+    "recurrent aphthous stomatitis"
+   ]
+  },
+  {
+   "n": "Oral leukoplakia",
+   "s": "onc",
+   "syn": [
+    "leukoplakia of the mouth",
+    "chronic superficial glossitis"
+   ]
+  },
+  {
+   "n": "Oral erythroplakia",
+   "s": "onc",
+   "syn": [
+    "erythroplakia of the mouth"
+   ]
+  },
+  {
+   "n": "Oral lichen planus",
+   "s": "derm",
+   "syn": [
+    "lichen planus of the mouth"
+   ]
+  },
+  {
+   "n": "Oral candidiasis",
+   "s": "id",
+   "syn": [
+    "oral thrush",
+    "pseudomembranous oral candidiasis"
+   ]
+  },
+  {
+   "n": "Minor salivary gland tumour",
+   "s": "onc",
+   "syn": [
+    "salivary gland tumour of the lip",
+    "pleomorphic adenoma of the palate"
+   ]
+  },
+  {
+   "n": "Atypical facial cleft",
+   "s": "paeds",
+   "syn": [
+    "facial cleft",
+    "oblique facial cleft"
+   ]
+  },
+  {
+   "n": "Bifid uvula",
+   "s": "paeds",
+   "syn": [
+    "split uvula",
+    "cleft uvula"
+   ]
+  },
+  {
+   "n": "Cleft lip",
+   "s": "paeds",
+   "syn": [
+    "hare lip",
+    "cleft of the lip",
+    "unilateral cleft lip"
+   ]
+  },
+  {
+   "n": "Cleft lip and palate",
+   "s": "paeds",
+   "syn": [
+    "orofacial cleft",
+    "CLP",
+    "complete cleft lip and palate"
+   ]
+  },
+  {
+   "n": "Cleft palate",
+   "s": "paeds",
+   "syn": [
+    "palatal cleft",
+    "cleft of the palate"
+   ]
+  },
+  {
+   "n": "Otitis media with effusion",
+   "s": "misc",
+   "syn": [
+    "middle ear effusion",
+    "glue ear",
+    "secretory otitis media"
+   ]
+  },
+  {
+   "n": "Pierre Robin sequence",
+   "s": "paeds",
+   "syn": [
+    "robin sequence",
+    "pierre robin syndrome"
+   ]
+  },
+  {
+   "n": "Submucous cleft palate",
+   "s": "paeds",
+   "syn": [
+    "occult cleft palate",
+    "submucous cleft"
+   ]
+  },
+  {
+   "n": "Van der Woude syndrome",
+   "s": "paeds",
+   "syn": [
+    "van der woude",
+    "lip pit syndrome"
+   ]
+  },
+  {
+   "n": "Velopharyngeal insufficiency",
+   "s": "paeds",
+   "syn": [
+    "VPI",
+    "velopharyngeal incompetence",
+    "velopharyngeal dysfunction"
+   ]
+  },
+  {
+   "n": "Ureterocele",
+   "s": "renal",
+   "syn": [
+    "ectopic ureterocele"
    ]
   }
  ],

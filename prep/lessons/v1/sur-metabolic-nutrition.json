@@ -3,7 +3,7 @@
  "module": "sur-metabolic-nutrition",
  "subject": "surgery",
  "title": "Metabolic response to injury and surgical nutrition",
- "minutes": 5,
+ "minutes": 6,
  "steps": [
   {
    "tx": "After injury, the body enters a **neuroendocrine stress response** designed to help survival. The response has an early **ebb phase**, with reduced cardiac output and low metabolic rate, followed by a **flow phase** of hypermetabolism and catabolism. Catecholamines peak within 24 to 48 hours, cortisol and glucagon rise, and insulin release is suppressed, which favours the hyperglycaemic state seen after trauma.",
@@ -108,6 +108,17 @@
    }
   },
   {
+   "tx": "The illustration maps three enteral access points on one torso. A tube passes through the nose into the stomach for short term **gastric feeding**, a button enters the stomach directly through the abdominal wall, and a lower tube enters the **jejunum** for post pyloric delivery. Feeding through the **gut** preserves barrier function and lowers infection risk, so this route is chosen whenever the intestine can safely receive feed.",
+   "say": "The torso shows three feeding routes. One tube runs through the nose into the stomach, a second enters the stomach through the abdominal wall, and a third enters the small bowel below the stomach. Using the gut in this way keeps the intestinal barrier working and lowers infection risk, so it is preferred whenever the bowel can safely take feed. The lower bowel route suits patients at risk of vomiting and aspiration.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/sur-metabolic-nutrition-gen1.webp",
+    "alt": "Sagittal torso illustration shows a nasal tube to the stomach, a direct stomach tube through the abdominal wall and a lower tube into the small bowel.",
+    "caption": "Torso view maps three enteral feeding routes, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Enteral feeding is contraindicated in **small bowel obstruction or ileus**, severe diarrhoea, proximal small intestinal fistula and severe pancreatitis. Distal low-output fistulas under 200 ml per day are a recognised indication. In inflammatory bowel disease with poor mucosa, parenteral feeding may be needed. Parenteral nutrition is indicated after massive small bowel resection, when enteral needs cannot be met.",
    "say": "Enteral feeding is contraindicated in small bowel obstruction or ileus, severe diarrhoea, proximal small intestinal fistula and severe pancreatitis. Distal low-output fistulas under 200 ml per day are a recognised indication. In inflammatory bowel disease with poor mucosa, parenteral feeding may be needed. Parenteral nutrition is indicated after massive small bowel resection, when enteral needs cannot be met.",
    "vis": {
@@ -116,6 +127,51 @@
     "alt": "Flowchart showing clinical scenarios where enteral or parenteral nutrition is indicated or contraindicated, guiding feeding route selection.",
     "caption": "Decision tree for enteral vs. parenteral nutrition in surgical patients",
     "ar": 1.8349
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Metabolic response to injury starts with an ebb phase of low output, then a flow phase of hypermetabolism. Catecholamines peak within 24 to 48 hours while insulin stays suppressed. Breakdown exceeds synthesis, so nitrogen balance is negative. Enteral feeding is preferred whenever the gut works. It is contraindicated in obstruction, ileus, and severe pancreatitis. A distal fistula under 200 ml per day may still be fed.",
+   "say": "High-yield for the exam: Metabolic response to injury starts with an ebb phase of low output, then a flow phase of hypermetabolism. Catecholamines peak within 24 to 48 hours while insulin stays suppressed. Breakdown exceeds synthesis, so nitrogen balance is negative. Enteral feeding is preferred whenever the gut works. It is contraindicated in obstruction, ileus, and severe pancreatitis. A distal fistula under 200 ml per day may still be fed.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Ebb phase",
+      "Low output and low metabolic rate"
+     ],
+     [
+      "Flow phase",
+      "Hypermetabolism and protein catabolism"
+     ],
+     [
+      "Catecholamines",
+      "Peak within 24 to 48 hours"
+     ],
+     [
+      "Insulin",
+      "Suppressed, so glucose rises"
+     ],
+     [
+      "Nitrogen",
+      "Negative balance from muscle breakdown"
+     ],
+     [
+      "Preferred route",
+      "Enteral feed if the gut works"
+     ],
+     [
+      "Withhold gut",
+      "Obstruction, ileus, or severe pancreatitis"
+     ],
+     [
+      "Fistula exception",
+      "Distal output under 200 ml daily"
+     ]
+    ]
    }
   }
  ],

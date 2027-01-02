@@ -3,7 +3,7 @@
  "module": "cm-case-control",
  "subject": "community-medicine",
  "title": "Case-control studies: design, bias and odds ratio",
- "minutes": 5,
+ "minutes": 6,
  "steps": [
   {
    "tx": "A **case-control study** starts with the outcome. Investigators select people with the disease (cases) and people without it (controls), then look backwards to compare past exposure. Both exposure and outcome have already occurred before the study begins, so it is called a **retrospective study**. It proceeds from effect to cause and is usually the first approach to test a causal hypothesis.",
@@ -42,6 +42,17 @@
       "d"
      ]
     ]
+   }
+  },
+  {
+   "tx": "The office scene makes the study direction memorable for exams. One side holds people with the **disease outcome** and the other reaches back toward **past exposure**. Arrows run from outcome to cause to stress the look back through calendar notes and old records. That backward direction is why the design is called a **retrospective study**. Starting from effect and searching for cause suits rare diseases and needs only a small group.",
+   "say": "Read the arrows from right to left. Investigators first gather people with the disease and people without it, then trace their histories backward to compare earlier exposure. Calendars and records supply the past. Because both exposure and outcome already happened, the study moves from effect to cause. That backward logic makes it quick cheap and handy for rare diseases.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/cm-case-control-gen1.webp",
+    "alt": "Two men review calendars while arrows trace from disease outcome back to past exposure.",
+    "caption": "Office scene shows outcome to cause look back design Illustration: StewardMD original.",
+    "ar": 1.3393
    }
   },
   {
@@ -107,6 +118,47 @@
     "alt": "Two panels of stacked bars. Truth: half of cases and half of controls exposed, odds ratio 1. As remembered: cases report four-fifths exposed against two-fifths of controls, a false odds ratio of 6.",
     "caption": "Cases remember more than controls, so a harmless exposure can look six times riskier: blind and verify.",
     "ar": 1.5384615384615385
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Case-control studies proceed retrospectively from effect to cause and are ideal for investigating rare diseases or conditions with long latency periods. The measure of association is the odds ratio, which approximates relative risk when disease incidence is low. Key limitations include recall bias, interviewer bias, and the inability to directly calculate incidence rates or relative risk. Matching controls to cases on potential confounding variables minimizes distortion of findings.",
+   "say": "Case-control studies proceed retrospectively from effect to cause and are ideal for investigating rare diseases or conditions with long latency periods. The measure of association is the odds ratio, which approximates relative risk when disease incidence is low. Key limitations include recall bias, interviewer bias, and the inability to directly calculate incidence rates or relative risk. Matching controls to cases on potential confounding variables minimizes distortion of findings.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Study directionality",
+      "Retrospective design proceeding from disease status backwards to exposure"
+     ],
+     [
+      "Primary advantage",
+      "Optimal and cost-effective design for rare diseases"
+     ],
+     [
+      "Primary measure of effect",
+      "Odds ratio approximating relative risk under rare disease assumption"
+     ],
+     [
+      "Odds ratio formula",
+      "Cross-product ratio calculated as ad divided by bc"
+     ],
+     [
+      "Major inherent bias",
+      "Recall bias due to differential memory between cases and controls"
+     ],
+     [
+      "Incidence calculation",
+      "Cannot calculate true incidence rate or absolute disease risk"
+     ],
+     [
+      "Confounding mitigation",
+      "Individual or group matching of controls during study selection"
+     ]
+    ]
    }
   }
  ],

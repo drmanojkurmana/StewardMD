@@ -1,0 +1,156 @@
+{
+ "id": "rs02",
+ "code": "RS02",
+ "title": "Bronchovesicular Breath Sounds",
+ "short": "BV",
+ "name": "Bronchovesicular",
+ "category": "normal",
+ "timing": "Inspiration and expiration about equal (1:1)",
+ "pitch": "Medium",
+ "character": null,
+ "best_site": "1st and 2nd intercostal spaces in front; between the shoulder blades at the back",
+ "position": null,
+ "stethoscope": null,
+ "radiates_to": null,
+ "maneuvers": [],
+ "causes": [
+  "Healthy lungs, near the main bronchi",
+  "Abnormal if heard far from these areas (consolidation)"
+ ],
+ "compare_with": "Between vesicular (soft, low) and bronchial (loud, hollow).",
+ "key_points": [
+  "Medium pitch and loudness.",
+  "Inspiration and expiration equal.",
+  "Normal near main bronchi only.",
+  "Elsewhere: think consolidation."
+ ],
+ "key_points_easy": [
+  "Medium pitch and loudness.",
+  "Inspiration and expiration equal.",
+  "Normal near main bronchi only.",
+  "Elsewhere: think consolidation."
+ ],
+ "listen_for": "Medium pitch. Breathing in and out are about equal.",
+ "steps": [
+  {
+   "id": "s01",
+   "type": "text",
+   "title": "What it is",
+   "repeat": false,
+   "body": "Bronchovesicular breathing is also a normal sound, but only in certain places. It is medium in loudness and medium in pitch. Breathing in and breathing out are about equal in length. The name tells you the story: it is between bronchial and vesicular.",
+   "body_easy": "Bronchovesicular breathing is also a normal sound, but only in certain places. It is medium in loudness and medium in pitch. Breathing in and breathing out are about equal in length. The name tells you the story: it is between bronchial and vesicular.",
+   "sentences": [
+    "Bronchovesicular breathing is also a normal sound, but only in certain places.",
+    "It is medium in loudness and medium in pitch.",
+    "Breathing in and breathing out are about equal in length.",
+    "The name tells you the story: it is between bronchial and vesicular."
+   ],
+   "sentences_easy": [
+    "Bronchovesicular breathing is also a normal sound, but only in certain places.",
+    "It is medium in loudness and medium in pitch.",
+    "Breathing in and breathing out are about equal in length.",
+    "The name tells you the story: it is between bronchial and vesicular."
+   ]
+  },
+  {
+   "id": "s02",
+   "type": "audio",
+   "title": "Listen 1",
+   "repeat": false,
+   "cue": "Now listen to bronchovesicular breathing.",
+   "cue_easy": "Now listen to bronchovesicular breathing.",
+   "listen_for": "Medium pitch. Breathing in and out are about equal.",
+   "listen_for_easy": "Medium pitch. Breathing in and out are about equal.",
+   "audio": {
+    "src": "clinix/lung-sounds/audio/rs02/step_02_rs02_clip_01.mp4",
+    "dur": 15,
+    "peaks": "00122345554555556545687bfffipuntvxvrurzyvtrwsuktruwrqzwtrtspstwsprnprsqrtvwnorrumpsqsmrwqpsgrsurnquqsmrmsosmnnlliigkgjeegdeaba997764555888bcddhljikjqnojmrrqkpstunuqsqhntvutqttyvrrwvtnqvtvpruvstnpmrnwmlqtohmlmigkhff9hf79ca864555454555564565565666655455555444544555454544aefgjllmovtsvzvvutwywyqwxrwrnqvurtwrpsmqmwsrooptoortrnruuorlrqunuqutowkprrtrstovsnriokpmlknpqihkjjafeeea9aab645555799deilplkptyttvxtuuytqvusxnuuuuqwsyuvqosrvporstsrqsuwuuutxwortwqpqjqojjpomgjfbeged9786566556565555545544333222000000000000000000000000000000000122345555555556545587bbffiptptvxvvuszywtrswujtrvwrpqzustrsptwssrnprnsrtvwnorrumpsqsmrrwnsirsurnmumsmrmsoskmnmljiikgjedfge9ba997765555688bcddhiljgkqpoolrrqjpstunuqqskntvutqttyvrrvwtnqvtvpkruvsmpornwtmqtoomkmmfkheffhfe9ca8665554545455645653656566545555554445445545545546efcjlllovrtuzvvutwyyyqwxrwlrqvurtwwpspnqwvroontlprqtnruuorlrquququutwjprrtrstorvqriokpmlkknqiikhjffedeaaa8b645555589deilolkntystvxtvuytlvusxmutuulwsyuvqorrvqprsrtrqsvwuuutxwrrtwqpqlqojjpomijefegee9986666456565555555544333222000000000000000000000000000000000112344555554556455578bbffippttrvxvruzsyqtqwvjtrvwrmqzwsrtsqtwtsrnorqsrtvwnoorumpsqsmqowosirsurnmuqsmrmroskmnmljiikgjhdfgecba9997665536889cddhhljffc7",
+    "markers": [],
+    "credit": "mediscuss",
+    "looped": true
+   }
+  },
+  {
+   "id": "s03",
+   "type": "text",
+   "title": "Where it is normal",
+   "repeat": false,
+   "body": "In front, listen in the 1st and 2nd intercostal spaces, near the top of the breastbone. At the back, listen between the shoulder blades. These places are close to the main bronchi, the big air tubes. That is why the sound is stronger here.",
+   "body_easy": "In front, listen in the 1st and 2nd intercostal spaces, near the top of the breastbone. At the back, listen between the shoulder blades. These places are close to the main bronchi, the big air tubes. That is why the sound is stronger here.",
+   "sentences": [
+    "In front, listen in the 1st and 2nd intercostal spaces, near the top of the breastbone.",
+    "At the back, listen between the shoulder blades.",
+    "These places are close to the main bronchi, the big air tubes.",
+    "That is why the sound is stronger here."
+   ],
+   "sentences_easy": [
+    "In front, listen in the 1st and 2nd intercostal spaces, near the top of the breastbone.",
+    "At the back, listen between the shoulder blades.",
+    "These places are close to the main bronchi, the big air tubes.",
+    "That is why the sound is stronger here."
+   ]
+  },
+  {
+   "id": "s04",
+   "type": "text",
+   "title": "When it is abnormal",
+   "repeat": false,
+   "body": "If you hear bronchovesicular breathing far away from these places, it is not normal. It can mean the lung tissue has become solid, for example in pneumonia. Solid lung carries sound better than air-filled lung. So the breath sound becomes louder and clearer than it should be.",
+   "body_easy": "If you hear bronchovesicular breathing far away from these places, it is not normal. It can mean the lung tissue has become solid, for example in pneumonia. Solid lung carries sound better than air-filled lung. So the breath sound becomes louder and clearer than it should be.",
+   "sentences": [
+    "If you hear bronchovesicular breathing far away from these places, it is not normal.",
+    "It can mean the lung tissue has become solid, for example in pneumonia.",
+    "Solid lung carries sound better than air-filled lung.",
+    "So the breath sound becomes louder and clearer than it should be."
+   ],
+   "sentences_easy": [
+    "If you hear bronchovesicular breathing far away from these places, it is not normal.",
+    "It can mean the lung tissue has become solid, for example in pneumonia.",
+    "Solid lung carries sound better than air-filled lung.",
+    "So the breath sound becomes louder and clearer than it should be."
+   ]
+  },
+  {
+   "id": "s05",
+   "type": "text",
+   "title": "Remember",
+   "repeat": false,
+   "body": "Remember: bronchovesicular = medium pitch, inspiration = expiration. Normal only near the main bronchi.",
+   "body_easy": "Remember: bronchovesicular = medium pitch, inspiration = expiration. Normal only near the main bronchi.",
+   "sentences": [
+    "Remember: bronchovesicular = medium pitch, inspiration = expiration.",
+    "Normal only near the main bronchi."
+   ],
+   "sentences_easy": [
+    "Remember: bronchovesicular = medium pitch, inspiration = expiration.",
+    "Normal only near the main bronchi."
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "question": "Bronchovesicular breathing is normal where?",
+   "options": [
+    "At the lung bases",
+    "Near the main bronchi",
+    "Over the trachea",
+    "Over the heart"
+   ],
+   "answer_index": 1,
+   "answer": "Near the main bronchi",
+   "explanation": "1st/2nd intercostal spaces and between the shoulder blades."
+  },
+  {
+   "question": "In bronchovesicular breathing, inspiration and expiration are:",
+   "options": [
+    "3:1",
+    "1:3",
+    "About equal",
+    "Expiration not heard"
+   ],
+   "answer_index": 2,
+   "answer": "About equal",
+   "explanation": "Both phases are about equal in length."
+  }
+ ]
+}

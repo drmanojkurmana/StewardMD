@@ -1,6 +1,7 @@
 {
   "id": "tracheobronchomegaly",
   "name": "tracheobronchomegaly",
+  "hyTerms": ["Tracheobronchomegaly","Mounier-Kuhn syndrome","elastic fibres","smooth muscle","tracheal diverticulosis","scalloped contour","expiratory collapse","ineffective cough","impaired mucus clearance","recurrent lower respiratory infection","bronchiectasis","adult men","chronic productive cough","tracheal and main bronchial diameters","dynamic expiratory CT","flexible bronchoscopy","flow-volume loop","Ehlers-Danlos","cutis laxa","haemoptysis","mucus plugging","chest physiotherapy","postural drainage","mucolytics","culture-guided antibiotics","Immunisation against influenza and pneumococcus","saber-sheath trachea","cystic fibrosis","Positive-pressure ventilation"],
   "aliases": [
     "Mounier-Kuhn syndrome",
     "tracheobronchial dilatation"
@@ -21,7 +22,7 @@
       "Diagnosis rests on measuring the tracheal and main bronchial diameters on CT, which exceed defined upper limits of normal.",
       "Dynamic imaging or bronchoscopy demonstrates the excessive expiratory collapse that accompanies the fixed dilatation.",
       "Associations include connective-tissue and cartilage disorders (such as Ehlers-Danlos and cutis laxa) and, in children, certain congenital syndromes.",
-      "Management is largely supportive — airway clearance, prompt treatment of infection and immunisation — as no therapy reverses the structural abnormality; positive-pressure support may aid selected patients."
+      "Management is largely supportive, airway clearance, prompt treatment of infection and immunisation, as no therapy reverses the structural abnormality; positive-pressure support may aid selected patients."
     ],
     "pathophysiology": "Tracheobronchomegaly results from deficiency or atrophy of the elastic fibres and smooth muscle within the membranous and cartilaginous portions of the tracheal and main bronchial walls. The weakened wall dilates progressively under normal transmural pressures, and the redundant, poorly supported tissue between cartilage rings herniates outward to form the characteristic corrugations and diverticula. The enlarged, flaccid airway loses its structural rigidity and collapses during expiration and coughing; because cough depends on generating high linear airflow velocities in a stable airway, the dynamic collapse renders cough ineffective and severely impairs mucus clearance. Retained secretions and recurrent infection damage the distal airways, producing bronchiectasis and further inflammation in a self-perpetuating cycle. The condition may be idiopathic, familial, or associated with heritable connective-tissue disorders in which generalised deficiency of elastic tissue affects the airway as one of several sites.",
     "additionalDifferentials": [
@@ -471,6 +472,17 @@
           "cite": "c1"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "tracheobronchomegaly-fig1",
+      "type": "image",
+      "title": "Tracheobronchomegaly Mounier-Kuhn Syndrome Pathology",
+      "src": "v1/kb/media/tracheobronchomegaly-fig1.webp",
+      "alt": "Cutaway showing marked dilation of trachea and mainstem bronchi with mucosal diverticula, coronal and sagittal chest CT displaying corrugated trachea, and histology demonstrating atrophy of elastic fibers.",
+      "caption": "Diagram showing massive tracheal dilation, corrugated airway wall, and chest CT. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

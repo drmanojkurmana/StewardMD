@@ -3,7 +3,7 @@
  "module": "mcc-pb-child",
  "subject": "mcc-professional-behaviours",
  "title": "Child maltreatment: recognition, reporting and key mimics",
- "minutes": 5,
+ "minutes": 6,
  "steps": [
   {
    "tx": "Child maltreatment covers **physical abuse**, **sexual abuse**, neglect and emotional abuse. Clinicians must recognise injury patterns that do not fit the history. A **sentinel injury** such as a bruise in a non-mobile infant, or a fracture in a child who cannot walk, should prompt concern. Irritability, unexplained bruises and fractures of different ages are classic warning signs. The lesson covers recognition, reporting and mimics of abuse, and does not cover adult-related or forensic court procedures.",
@@ -50,6 +50,17 @@
    }
   },
   {
+   "tx": "The films show healing **rib fractures** with dense **callus** on the chest view and a small **metaphyseal fracture** near the knee. Multiple healing sites at once suggest injuries of different ages that do not fit a single accident. Consider a **skeletal survey** when abuse is suspected in an infant. Report through the child protection pathway, since the duty rests with the individual clinician.",
+   "say": "These films show healing rib fractures with dense callus on the chest view, plus a small metaphyseal fracture near the knee. Several healing sites at once suggest injuries of different ages that do not fit a single accident. Consider a skeletal survey when abuse is suspected in an infant. Report through the child protection pathway, since the duty rests with the individual clinician and cannot be passed to someone else.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/mcc-pb-child-gen1.webp",
+    "alt": "The paired films show healing rib fractures with callus plus a small metaphyseal fracture near the knee.",
+    "caption": "Healing rib and metaphyseal fractures raising concern for abuse, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Hypernatraemia with a raised chloride and urea can signal excess sodium intake or water loss. Recurrent episodes that resolve only when the caregiver is present, and not in hospital, suggest an externally driven cause. This is a **fabricated or induced illness** pattern. Admit for observed feeding and notify child protection, rather than discharging the child with the caregiver after correcting the sodium.",
    "say": "Hypernatraemia with a raised chloride and urea can signal excess sodium intake or water loss. Recurrent episodes that resolve only when the caregiver is present, and not in hospital, suggest an externally driven cause. This is a fabricated or induced illness pattern. Admit for observed feeding and notify child protection, rather than discharging the child with the caregiver after correcting the sodium.",
    "vis": {
@@ -64,6 +75,51 @@
    "tx": "Neglect and **growth faltering** often coexist with caregiver strain. A child whose weight has fallen below the previous growth curve needs a full feeding history, examination for dysmorphism, and a dietitian review. Address caregiver stress through social work and support services. Removal from home is reserved for immediate danger, not for poor growth alone. Multidisciplinary care is the safest first step in most cases.",
    "say": "Neglect and growth faltering often coexist with caregiver strain. A child whose weight has fallen below the previous growth curve needs a full feeding history, examination for dysmorphism, and a dietitian review. Address caregiver stress through social work and support services. Removal from home is reserved for immediate danger, not for poor growth alone. Multidisciplinary care is the safest first step in most cases.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Child maltreatment recognition starts when the injury does not match the story. A bruise in a non-mobile infant, or a fracture before walking, is a sentinel injury. Bruises of different ages on the cheeks, ear or trunk are high risk. Healing rib fractures with a metaphyseal fracture suggest separate events, so consider a skeletal survey. The reporting duty cannot be delegated. Hypernatraemia that recurs only with a caregiver suggests fabricated illness.",
+   "say": "High-yield for the exam: Child maltreatment recognition starts when the injury does not match the story. A bruise in a non-mobile infant, or a fracture before walking, is a sentinel injury. Bruises of different ages on the cheeks, ear or trunk are high risk. Healing rib fractures with a metaphyseal fracture suggest separate events, so consider a skeletal survey. The reporting duty cannot be delegated. Hypernatraemia that recurs only with a caregiver suggests fabricated illness.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Sentinel injury",
+      "Bruise in a non-mobile infant"
+     ],
+     [
+      "High-risk sites",
+      "Cheeks, ear, or trunk"
+     ],
+     [
+      "Normal clotting",
+      "Against a primary bleeding disorder"
+     ],
+     [
+      "Infant films",
+      "Consider a skeletal survey"
+     ],
+     [
+      "Fracture pattern",
+      "Rib callus plus metaphyseal injury"
+     ],
+     [
+      "Who reports",
+      "The clinician, duty cannot be delegated"
+     ],
+     [
+      "Fabricated illness",
+      "High sodium only with the caregiver"
+     ],
+     [
+      "Poor growth alone",
+      "Support first, removal if immediate danger"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [],

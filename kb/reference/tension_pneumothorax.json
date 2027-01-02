@@ -1,6 +1,7 @@
 {
   "id": "tension_pneumothorax",
   "name": "Tension pneumothorax",
+  "hyTerms": ["one-way valve mechanism","intrapleural pressure","mediastinum towards the opposite side","obstructive shock","Positive-pressure ventilation","clinical diagnosis","hyperresonance","reduced breath sounds","Distended neck veins","tracheal deviation","hypotension","emergency decompression","chest drain insertion","high airway pressures","primary survey","absent lung sliding","Bedside thoracic ultrasound","Chest radiograph","Massive haemothorax","Cardiac tamponade","Massive pulmonary embolism","Right main bronchus intubation","needle or finger thoracostomy","high-flow supplemental oxygen","intercostal chest drain","persistent air leak"],
   "aliases": [
     "tension PTX"
   ],
@@ -104,6 +105,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of tension pneumothorax."
+    },
+    {
+      "id": "tension_pneumothorax-pneumothorax-total-management-bts-2023-symptom-led",
+      "title": "Pneumothorax Total Management (BTS 2023 Symptom-Led)",
+      "page": "/kb/pathways/pneumothorax-total-management-bts-2023-symptom-led.html"
     }
   ],
   "tables": [
@@ -426,6 +432,29 @@
           "cite": "c1"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "tension-pneumothorax-fig1",
+      "type": "image",
+      "title": "Tension Pneumothorax With Shift",
+      "src": "v1/kb/media/tension-pneumothorax-fig1.webp",
+      "alt": "Medical illustration of right tension pneumothorax with collapsed lung, tracheal deviation, mediastinal shift and distended neck veins.",
+      "caption": "Collapsed lung, pleural air, mediastinal shift and compressed vena cava. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "tension-pneumothorax-fig2",
+      "type": "image",
+      "title": "Tension pneumothorax chest X-ray",
+      "src": "v1/kb/media/tension-pneumothorax-fig2.webp",
+      "alt": "Chest X-ray with a large left-sided pneumothorax, visible pleural line and mediastinal shift, with a lead L marker over the shoulder.",
+      "caption": "Chest X-ray in tension pneumothorax showing a large left-sided pneumothorax with a visible pleural line, absent peripheral lung markings and mediastinal shift, with rib fractures and a chest drain. A lead L laterality marker overlies the clavicle. Image: James Heilman, MD, CC BY-SA 3.0, Wikimedia Commons.",
+      "ar": 1.0821,
+      "licence": "CC BY-SA 3.0",
+      "author": "James Heilman, MD",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tpneumopneumomed.png"
     }
   ]
 }

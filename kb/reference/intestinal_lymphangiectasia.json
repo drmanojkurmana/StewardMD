@@ -1,6 +1,7 @@
 {
   "id": "intestinal_lymphangiectasia",
   "name": "Intestinal lymphangiectasia",
+  "hyTerms": ["protein-losing enteropathy","hypoalbuminaemia","hypogammaglobulinaemia","lymphopenia","medium-chain triglycerides","low-fat diet","faecal alpha-1-antitrypsin clearance","dilated mucosal and submucosal lymphatics","snow-flake mucosal appearance","white villous tips","chylous ascites","chylothorax","Fat-soluble vitamin deficiencies","hypocalcaemia","fat malabsorption","somatostatin analogue","Menetrier disease","Nephrotic syndrome","constrictive pericarditis","enteric protein loss"],
   "aliases": [
     "Waldmann disease",
     "primary intestinal lymphangiectasia",
@@ -105,6 +106,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of intestinal lymphangiectasia."
+    },
+    {
+      "id": "intestinal_lymphangiectasia-intestinal-lymphangiectasia-total-management-acg-naspghan-orphanet",
+      "title": "Intestinal Lymphangiectasia Total Management (ACG / NASPGHAN / Orphanet)",
+      "page": "/kb/pathways/intestinal-lymphangiectasia-total-management-acg-naspghan-orphanet.html"
     }
   ],
   "tables": [
@@ -152,16 +158,6 @@
       "id": "c1",
       "label": "Sleisenger and Fordtran's Gastrointestinal and Liver Disease",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 294-7",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 294-6",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -786,6 +782,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "intestinal-lymphangiectasia-fig1",
+      "type": "image",
+      "title": "Intestinal Lymphangiectasia Histopathology and Endoscopy",
+      "src": "v1/kb/media/intestinal-lymphangiectasia-fig1.webp",
+      "alt": "Illustration of intestinal villi with dilated lacteals and submucosal lymphatics, accompanied by an endoscopic circular inset showing white mucosal spots.",
+      "caption": "Diagram of dilated villous lacteals alongside endoscopic view of white mucosal spots. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

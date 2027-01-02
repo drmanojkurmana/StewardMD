@@ -1,6 +1,7 @@
 {
   "id": "hemosuccus_pancreaticus",
   "name": "Haemosuccus pancreaticus",
+  "hyTerms": ["splenic artery","pseudoaneurysm","enzymatic erosion","activated pancreatic secretions","chronic pancreatitis","pseudocyst","pancreatic duct","ampulla of Vater","duodenum","upper gastrointestinal bleeding","melaena","haematemesis","Epigastric pain","raised serum amylase","Contrast-enhanced computed tomography","visceral angiography","Transcatheter arterial embolisation","distal pancreatectomy","Side-viewing endoscopy","Haemobilia","Dieulafoy lesion","arterial ligation","Serum amylase and lipase"],
   "aliases": [
     "hemosuccus pancreaticus",
     "pseudohaemobilia",
@@ -105,6 +106,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of haemosuccus pancreaticus."
+    },
+    {
+      "id": "hemosuccus_pancreaticus-hemosuccus-pancreaticus-total-management-acg-sir-wses",
+      "title": "Hemosuccus Pancreaticus Total Management (ACG / SIR / WSES)",
+      "page": "/kb/pathways/hemosuccus-pancreaticus-total-management-acg-sir-wses.html"
     }
   ],
   "tables": [
@@ -436,6 +442,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "hemosuccus-pancreaticus-fig1",
+      "type": "image",
+      "title": "Hemosuccus Pancreaticus Anatomy and Pathophysiology",
+      "src": "v1/kb/media/hemosuccus-pancreaticus-fig1.webp",
+      "alt": "Medical illustration showing a splenic artery pseudoaneurysm next to a pseudocyst rupturing into the main pancreatic duct, with intraductal hemorrhage emptying through the ampulla of Vater into the duodenum.",
+      "caption": "Splenic artery pseudoaneurysm rupturing into the pancreatic duct with ampullary duodenal bleeding. Illustration: StewardMD original.",
+      "ar": 1.7921
     }
   ]
 }

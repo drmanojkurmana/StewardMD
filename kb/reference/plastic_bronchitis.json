@@ -1,6 +1,7 @@
 {
   "id": "plastic_bronchitis",
   "name": "plastic bronchitis",
+  "hyTerms": ["branching airway casts","bronchial tree","Fontan palliation","single-ventricle physiology","protein-rich, fibrin-laden lymph","acellular fibrinous casts","allergic bronchopulmonary aspergillosis","acute chest syndrome","eosinophil-rich","atelectasis","post-obstructive infection","Fontan-type palliation","thoracic duct abnormalities","Bronchoscopy","magnetic resonance lymphangiography","intranodal lymphangiography","Fontan haemodynamics","mucoid impaction","thoracic duct embolisation","medium-chain-triglyceride diet","octreotide","tissue plasminogen activator","DNase","cystic fibrosis"],
   "aliases": [
     "cast bronchitis",
     "fibrinous bronchitis"
@@ -23,7 +24,7 @@
       "Bronchoscopy is both diagnostic and therapeutic, allowing extraction of casts and sampling to characterise their composition.",
       "In lymphatic disease, cross-sectional lymphatic imaging can identify abnormal pulmonary lymphatic flow amenable to lymphatic embolisation or surgical correction."
     ],
-    "pathophysiology": "Plastic bronchitis involves the accumulation and consolidation of material within the airways into firm, cohesive casts that replicate the branching bronchial anatomy. In lymphatic-type disease, often after Fontan palliation of single-ventricle physiology, chronically elevated systemic venous and lymphatic pressures cause abnormal pulmonary lymphatic networks to leak protein-rich, fibrin-laden lymph into the airways, which coagulates into acellular fibrinous casts. In inflammatory-type disease, airway inflammation — as in asthma, allergic bronchopulmonary aspergillosis or the acute chest syndrome of sickle cell disease — generates mucin, fibrin and cellular exudate (frequently eosinophil-rich) that inspissates into casts. Once formed, a cast behaves as an obstructing intraluminal plug: it impairs ventilation of the subtended lung, promotes atelectasis and post-obstructive infection, and, if it dislodges into a central airway, can cause acute critical obstruction. The composition of the cast reflects the underlying mechanism and guides directed therapy.",
+    "pathophysiology": "Plastic bronchitis involves the accumulation and consolidation of material within the airways into firm, cohesive casts that replicate the branching bronchial anatomy. In lymphatic-type disease, often after Fontan palliation of single-ventricle physiology, chronically elevated systemic venous and lymphatic pressures cause abnormal pulmonary lymphatic networks to leak protein-rich, fibrin-laden lymph into the airways, which coagulates into acellular fibrinous casts. In inflammatory-type disease, airway inflammation, as in asthma, allergic bronchopulmonary aspergillosis or the acute chest syndrome of sickle cell disease, generates mucin, fibrin and cellular exudate (frequently eosinophil-rich) that inspissates into casts. Once formed, a cast behaves as an obstructing intraluminal plug: it impairs ventilation of the subtended lung, promotes atelectasis and post-obstructive infection, and, if it dislodges into a central airway, can cause acute critical obstruction. The composition of the cast reflects the underlying mechanism and guides directed therapy.",
     "additionalDifferentials": [
       "mucoid impaction in allergic bronchopulmonary aspergillosis",
       "aspirated foreign body causing lobar collapse",
@@ -111,6 +112,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of plastic bronchitis."
+    },
+    {
+      "id": "plastic_bronchitis-plastic-bronchitis-total-management-ats-chop-aha-fontan",
+      "title": "Plastic Bronchitis Total Management (ATS / CHOP / AHA Fontan)",
+      "page": "/kb/pathways/plastic-bronchitis-total-management-ats-chop-aha-fontan.html"
     }
   ],
   "tables": [
@@ -471,6 +477,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "plastic-bronchitis-fig1",
+      "type": "image",
+      "title": "Plastic bronchitis lymphatic pathophysiology",
+      "src": "v1/kb/media/plastic-bronchitis-fig1.webp",
+      "alt": "Anatomical diagram of thorax and lungs illustrating elevated Fontan pressures driving pulmonary lymphatic leakage, producing cohesive branching bronchial casts treated by thoracic duct embolization.",
+      "caption": "Illustration showing branching bronchial cast, airway obstruction, elevated Fontan pressures, and lymphatic leakage. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

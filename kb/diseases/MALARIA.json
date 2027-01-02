@@ -1,6 +1,7 @@
 {
   "id": "MALARIA",
   "name": "Malaria",
+  "hyTerms": ["sporozoites","preerythrocytic schizogony","merozoites","trophozoites","hypnozoites","cytoadherence","PfEMP1","ICAM-1","endothelial protein C receptor","VAR2CSA/chondroitin sulfate A","rosetting","cerebral malaria","thick and thin blood smears","febrile paroxysms","Mild thrombocytopenia","PfHRP2","Noncardiogenic pulmonary edema","nontyphoidal Salmonella bacteremia","artesunate","hyperlactatemia >=5 mmol/L","plasma glucose <2.2 mmol/L","blackwater fever","creatinine >265 umol/L","Thick blood film","Thin blood film","acridine orange","parasite LDH","aldolase","malaria pigment in neutrophils","Hyperparasitemia"],
   "class": "infective",
   "system": "Tropical Fever",
   "coding": {
@@ -85,7 +86,7 @@
   "investigations": [
     {
       "test": "Peripheral blood smear (thick and thin film)",
-      "why": "Gold standard for diagnosis, species identification, and parasitemia quantification — directly determines treatment choice and monitoring."
+      "why": "Gold standard for diagnosis, species identification, and parasitemia quantification: directly determines treatment choice and monitoring."
     },
     {
       "test": "Rapid diagnostic test (malaria antigen)",
@@ -116,24 +117,30 @@
     ]
   },
   "review": {
-    "status": "approved",
+    "status": "pending_owner_review",
     "reviewedBy": null,
-    "reviewedAt": null
+    "reviewedAt": null,
+    "guidelineName": "National Drug Policy on Malaria & Guidelines for Diagnosis and Treatment of Malaria in India (NVBDCP / NCVBDC, MoHFW)",
+    "guidelineYear": 2013,
+    "guidelineUrl": "https://ncvbdc.mohfw.gov.in/WriteReadData/l892s/National-Drug-Policy-2013.pdf",
+    "guidelineNotes": "Aligned with NCVBDC National Drug Policy on Malaria (2013), NIMR/NVBDCP Diagnosis and Treatment Guidelines (2014: https://ncvbdc.mohfw.gov.in/WriteReadData/l892s/20627628441542176662.pdf), and NCVBDC MPHW Training Module (2025: https://ncvbdc.mohfw.gov.in/Doc/Malaria-Training-Module-MPHW-2025.pdf)."
   },
   "version": 1,
   "contentHash": null,
   "references": [
+    "National Drug Policy on Malaria (NVBDCP / NCVBDC, MoHFW India, 2013)",
+    "Guidelines for Diagnosis and Treatment of Malaria in India (NIMR / NVBDCP, MoHFW India, 2014)",
+    "Malaria Training Module for MPHW (NCVBDC, MoHFW India, 2025)",
     "WHO Guidelines for Malaria",
-    "National Vector Borne Disease Control Programme (NVBDCP) India Guidelines",
     "Harrison's Principles of Internal Medicine"
   ],
   "decision": {
-    "status": "green",
-    "label": "Antibiotics NOT indicated"
+    "status": "orange",
+    "label": "Antimalarial therapy indicated (not an antibiotic)"
   },
   "reason": [
     "lit",
-    "Fever with chills/rigors, thrombocytopenia and/or splenomegaly in a patient from or travelling through an endemic area is most consistent with malaria — a protozoal infection. Antibiotics have no role here; the priority is urgent peripheral smear/rapid diagnostic testing and prompt antimalarial therapy specific to the Plasmodium species identified, since delay (especially in P. falciparum) can progress rapidly to severe/complicated malaria."
+    "Fever with chills/rigors, thrombocytopenia and/or splenomegaly in a patient from or travelling through an endemic area is most consistent with malaria: a protozoal infection. Antibiotics have no role here; the priority is urgent peripheral smear/rapid diagnostic testing and prompt antimalarial therapy specific to the Plasmodium species identified, since delay (especially in P. falciparum) can progress rapidly to severe/complicated malaria."
   ],
   "enrichment": {
     "harrison": {
@@ -271,6 +278,11 @@
         }
       ],
       "caption": "Clinical decision and evaluation pathway for malaria."
+    },
+    {
+      "id": "MALARIA-malaria-total-management-who-india-nvbdcp",
+      "title": "Malaria Total Management (WHO / India NVBDCP)",
+      "page": "/kb/pathways/malaria-total-management-who-india-nvbdcp.html"
     }
   ],
   "tables": [
@@ -358,31 +370,6 @@
       "label": "CDC, Treatment of Severe Malaria",
       "url": "https://cdc.gov/malaria/hcp/clinical-guidance/treatment-of-severe-malaria-1.html",
       "kind": "web"
-    },
-    {
-      "id": "c5",
-      "label": "Tables PDF, Table 210-1",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c6",
-      "label": "Tables PDF, Table 210-6",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c7",
-      "label": "Tables PDF, Table 210-8",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c8",
-      "label": "Tables PDF, Table 120-1",
-      "kind": "user-supplied"
-    },
-    {
-      "id": "c9",
-      "label": "Tables PDF, Table 210-4",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -1665,6 +1652,26 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "malaria-fig1",
+      "type": "image",
+      "title": "Malaria Parasite Life Cycle",
+      "src": "v1/kb/media/malaria-fig1.webp",
+      "alt": "Medical diagram showing Plasmodium sporozoite transmission, hepatic schizont maturation and rupture, merozoite invasion of erythrocytes, ring trophozoite development, red cell lysis, and gametocyte stage.",
+      "caption": "Diagram illustrating Plasmodium liver schizogony, erythrocyte invasion, ring trophozoites, and gametocyte formation. Illustration: StewardMD original.",
+      "ar": 1.3405
+    },
+    {
+      "id": "malaria-fig2",
+      "type": "image",
+      "title": "Cerebral Malaria Microvascular Sequestration",
+      "src": "v1/kb/media/malaria-fig2.webp",
+      "alt": "Medical illustration showing Plasmodium falciparum infected red blood cells adhering via PfEMP1 knobs to venular endothelium, leading to sequestration, blood-brain barrier disruption, and ring hemorrhages.",
+      "caption": "Illustration showing parasitized erythrocyte cytoadherence and microvascular occlusion in cerebral venules. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

@@ -1,6 +1,7 @@
 {
   "id": "erythroderma",
   "name": "Erythroderma",
+  "hyTerms": ["per cent of the body surface","cutaneous T-cell lymphoma","Sezary syndrome","circulating atypical (Sezary) cells","flow cytometry","Pityriasis rubra pilaris","DRESS","Erythrodermic psoriasis","high-output cardiac state","transepidermal water loss","hypoalbuminaemia","causes impaired thermoregulation","fluid and electrolyte disturbance","Repeated skin biopsies over time","peripheral blood film","withdrawal of any culprit drug","Systemic corticosteroids for drug-related causes","may precipitate deterioration","high cutaneous blood flow","Skin biopsy, often repeated","Drug history review","eosinophilia and organ involvement","secondary skin infection and sepsis","hypothermia","high-dependency support","Dermatology-led multidisciplinary care","liberal emollients","bland topical therapy","phototherapy or chemotherapy","high-output cardiac failure"],
   "aliases": [
     "exfoliative dermatitis",
     "generalised exfoliative dermatitis",
@@ -108,6 +109,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of erythroderma."
+    },
+    {
+      "id": "erythroderma-erythroderma-exfoliative-dermatitis-total-management-bad-aad-iadvl-india",
+      "title": "Erythroderma (Exfoliative Dermatitis) Total Management (BAD / AAD / IADVL India)",
+      "page": "/kb/pathways/erythroderma-exfoliative-dermatitis-total-management-bad-aad-iadvl-india.html"
     }
   ],
   "tables": [
@@ -155,11 +161,6 @@
       "id": "c1",
       "label": "Fitzpatrick's Dermatology / Rook's Textbook of Dermatology",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 53-2",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -510,6 +511,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "erythroderma-fig1",
+      "type": "image",
+      "title": "Erythroderma Clinical and Histologic Features",
+      "src": "v1/kb/media/erythroderma-fig1.webp",
+      "alt": "Medical illustration of a patient's back showing generalized erythema and exfoliative scaling, alongside a skin cross section displaying dermal vasodilation and epidermal acanthosis.",
+      "caption": "Posterior torso showing generalized erythema with scaling, and skin block showing acanthosis. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

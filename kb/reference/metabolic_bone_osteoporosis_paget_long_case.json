@@ -1,6 +1,7 @@
 {
   "id": "metabolic_bone_osteoporosis_paget_long_case",
   "name": "Metabolic Bone Osteoporosis Paget Long Case",
+  "hyTerms": ["Oestrogen loss","uncouple remodelling","fragile trabeculae","vitamin D lack","Looser zones","chaotic mosaic overgrowth","deafness","high ALP","Fragility","DEXA","Kyphotic","waddling","Osteoporosis","osteomalacia","myeloma","calcium phosphate ALP","falls review","pathologic","creatinine"],
   "aliases": [
     "Fragility hip Colles vertebral steroids",
     "Looser zones bowed osteomalacia D",
@@ -34,6 +35,31 @@
       "DEXA with calcium phosphate ALP vitamin D",
       "X-ray with falls review",
       "Rheumatology with secondary hunt"
+    ],
+    "management": [
+      "Assess fracture risk with FRAX and DEXA; calcium and vitamin D for all",
+      "Oral bisphosphonate first line; zoledronic acid if not tolerated",
+      "Very high risk or recent fracture: anabolic first (romosozumab, teriparatide or abaloparatide), then an antiresorptive",
+      "Denosumab: never stop without a follow-on bisphosphonate, to avoid rebound vertebral fractures",
+      "Drug holiday after 5 years of oral or 3 years of IV bisphosphonate in lower risk",
+      "Paget: single dose zoledronic acid for bone pain",
+      "Osteomalacia: vitamin D and calcium replacement"
+    ],
+    "references": [
+      "Endocrine Society 2020 guideline on postmenopausal osteoporosis",
+      "NOGG 2024 UK guideline",
+      "Endocrine Society 2014 guideline on Paget disease"
     ]
-  }
+  },
+  "figures": [
+    {
+      "id": "metabolic-bone-osteoporosis-paget-long-case-fig1",
+      "type": "image",
+      "title": "Metabolic Bone Disease Features",
+      "src": "v1/kb/media/metabolic-bone-osteoporosis-paget-long-case-fig1.webp",
+      "alt": "Composite image showing X-ray and clinical signs of osteoporosis (vertebral fracture, kyphosis), osteomalacia (Looser zones, bowed legs), and Paget's disease (thickened skull, bowed tibia, waddling gait).",
+      "caption": "Key clinical and imaging features of osteoporosis, osteomalacia, and Paget's disease. Illustration: StewardMD original.",
+      "ar": 1.8349
+    }
+  ]
 }

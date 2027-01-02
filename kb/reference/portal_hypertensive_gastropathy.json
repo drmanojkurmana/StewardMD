@@ -1,6 +1,7 @@
 {
   "id": "portal_hypertensive_gastropathy",
   "name": "Portal hypertensive gastropathy",
+  "hyTerms": ["snake-skin","mosaic","gastric body and fundus","red or brown spots","gastric antral vascular ectasia","watermelon stomach","antrum","iron-deficiency anaemia","chronic, slow blood loss","non-selective beta-blockers","transjugular intrahepatic portosystemic shunting","Iron supplementation","haemodynamic compromise","transfusion dependence","decompensated liver disease","variceal obliteration","Full blood count and iron studies","hepatic venous pressure gradient","Faecal occult blood testing","Gastric varices","Dieulafoy lesion","Peptic ulcer disease","propranolol or carvedilol","Iron replacement","blood transfusion","vasoactive splanchnic vasoconstrictors","argon plasma coagulation","portal-pressure reduction"],
   "aliases": [
     "PHG",
     "congestive gastropathy"
@@ -103,6 +104,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of portal hypertensive gastropathy."
+    },
+    {
+      "id": "portal_hypertensive_gastropathy-portal-hypertensive-gastropathy-phg-total-management-baveno-vii-aasld-inasl",
+      "title": "Portal Hypertensive Gastropathy (PHG) Total Management (Baveno VII / AASLD / INASL)",
+      "page": "/kb/pathways/portal-hypertensive-gastropathy-phg-total-management-baveno-vii-aasld-inasl.html"
     }
   ],
   "tables": [
@@ -445,6 +451,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "portal-hypertensive-gastropathy-fig1",
+      "type": "image",
+      "title": "Portal Hypertensive Gastropathy Pathology",
+      "src": "v1/kb/media/portal-hypertensive-gastropathy-fig1.webp",
+      "alt": "Gross cutaway of stomach demonstrating snakeskin mosaic mucosa with cherry-red spots in liver cirrhosis alongside histology showing dilated mucosal capillaries.",
+      "caption": "Diagram and micrograph showing mosaic gastric mucosa, cherry-red spots, and dilated capillaries. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

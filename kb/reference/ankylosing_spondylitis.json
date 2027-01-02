@@ -1,6 +1,7 @@
 {
   "id": "ankylosing_spondylitis",
   "name": "Ankylosing spondylitis",
+  "hyTerms": ["HLA-B27","IL-23/IL-17 pathway","entheses","sacroiliac joints","seronegative spondyloarthritides","syndesmophyte development","bamboo spine","stiffness lasting more than 30 minutes","modified Schober test","chest expansion measurement","Enthesitis","Achilles tendon and plantar fascia","acute anterior uveitis","inflammatory bowel disease","bone marrow oedema","sclerosis, erosions, and eventual ankylosis","NSAIDs first-line","TNF or IL-17 inhibitors","tumour necrosis factor inhibitors","sulfasalazine for peripheral (not axial) involvement","Cauda equina syndrome from arachnoiditis","aortic regurgitation","apical pulmonary fibrosis","fracture through a rigid fused spine","Diffuse idiopathic skeletal hyperostosis (DISH)"],
   "aliases": [
     "AS",
     "radiographic axial spondyloarthritis",
@@ -57,13 +58,14 @@
     ],
     "references": [
       "Harrison's Principles of Internal Medicine, 22e",
-      "ACR/EULAR guidelines"
+      "ACR/EULAR guidelines",
+      "Ramiro S et al: ASAS-EULAR recommendations for the management of axial spondyloarthritis: 2022 update. Ann Rheum Dis 82:19, 2023"
     ],
     "crossLinks": [],
     "management": [
       "Prescribe regular exercise and structured physiotherapy to maintain spinal mobility, posture, and function as the foundation of care",
       "Use non-steroidal anti-inflammatory drugs as first-line pharmacological therapy for pain and stiffness",
-      "Escalate to biologic or targeted therapy with tumour necrosis factor inhibitors or interleukin-17 inhibitors when response to NSAIDs is inadequate",
+      "Escalate to biologic or targeted therapy with tumour necrosis factor inhibitors, interleukin-17 inhibitors or a JAK inhibitor when disease stays active despite NSAIDs, as the ASAS-EULAR 2022 update advises",
       "Treat peripheral arthritis and enthesitis with local corticosteroid injections and consider sulfasalazine for peripheral (not axial) involvement",
       "Identify and co-manage extra-articular disease including acute anterior uveitis with ophthalmology, inflammatory bowel disease, and psoriasis",
       "Monitor for and manage osteoporosis, spinal fracture risk, and cardiovascular risk, and advise smoking cessation",
@@ -108,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of ankylosing spondylitis."
+    },
+    {
+      "id": "ankylosing_spondylitis-ankylosing-spondylitis-r-axspa-total-management-asas-eular-2022-acr-saa-ira",
+      "title": "Ankylosing Spondylitis (r-axSpA) Total Management (ASAS-EULAR 2022 / ACR-SAA / IRA)",
+      "page": "/kb/pathways/ankylosing-spondylitis-r-axspa-total-management-asas-eular-2022-acr-saa-ira.html"
     }
   ],
   "tables": [
@@ -155,11 +162,6 @@
       "id": "c1",
       "label": "Harrison's Principles of Internal Medicine / ACR-EULAR",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 315-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -1044,11 +1046,20 @@
     {
       "id": "ankylosing-spondylitis-fig1",
       "type": "image",
-      "title": "AS: Imaging & Assessment",
+      "title": "Whole-body MRI Ankylosing Spondylitis",
       "src": "v1/kb/media/ankylosing-spondylitis-fig1.webp",
-      "alt": "Composite image showing MRI of sacroiliac joints with inflammation, X-ray of 'bamboo spine', modified Schober test, and chest expansion measurement for Ankylosing Spondylitis.",
-      "caption": "Key imaging and clinical assessment findings in Ankylosing Spondylitis. Image: Weber et al., CC BY 2.0, Wikimedia Commons.",
+      "alt": "Coronal whole-body MRI demonstrating bone marrow edema in thoracic and lumbar vertebral bodies, bilateral sacroiliac joints, left hip joint, and pubic symphysis.",
+      "caption": "Coronal MRI showing spondylitis, sacroiliitis, and enthesitis. Image: Weber et al., CC BY 2.0, Wikimedia Commons.",
       "ar": 1.3994
+    },
+    {
+      "id": "ankylosing-spondylitis-fig2",
+      "type": "image",
+      "title": "Ankylosing Spondylitis Pathology and Manifestations",
+      "src": "v1/kb/media/ankylosing-spondylitis-fig2.webp",
+      "alt": "Medical illustration of ankylosing spondylitis featuring bilateral sacroiliitis, vertebral bamboo spine, enthesitis, kyphotic posture, anterior uveitis, aortic regurgitation, pulmonary fibrosis, and amyloidosis.",
+      "caption": "Illustration of sacroiliac ankylosis, vertebral syndesmophytes, stooped posture, and extra-articular manifestations. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

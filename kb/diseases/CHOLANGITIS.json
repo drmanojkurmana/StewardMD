@@ -1,6 +1,7 @@
 {
   "id": "CHOLANGITIS",
   "name": "Acute Cholangitis",
+  "hyTerms": ["choledocholithiasis","translocation of organisms into the bloodstream","biliary sepsis","suppurative cholangitis","Charcot's triad","biliary pain","jaundice","spiking fevers with rigors","ascending cholangitis","Reynolds's pentad","shock and confusion","urgent biliary drainage","Bile cultures","blood cultures","nonsuppurative form","ERCP","septic shock","multiple hepatic abscesses","biliary decompression","nonsuppurative acute cholangitis","suppurative acute cholangitis","Serum alkaline phosphatase","Serum aminotransferases","endoscopic sphincterotomy","EUS","Biliary colic","Acute cholecystitis","Gallstone pancreatitis","Primary sclerosing cholangitis"],
   "class": "infective",
   "system": "Hepatobiliary",
   "coding": {
@@ -71,7 +72,7 @@
       "Enterobacter species"
     ],
     "possible": [
-      "Anaerobes (Bacteroides species) — particularly with prior biliary instrumentation or surgery"
+      "Anaerobes (Bacteroides species): particularly with prior biliary instrumentation or surgery"
     ],
     "why": "Cholangitis pathogens reflect ascending enteric flora from the duodenum into an obstructed biliary tree, dominated by gram-negative Enterobacteriaceae, with anaerobes and enterococci becoming more relevant with prior instrumentation (ERCP, stents) or recurrent disease."
   },
@@ -152,7 +153,7 @@
     ],
     [
       "lit",
-      " are consistent with acute cholangitis, a condition that can progress rapidly to septic shock from biliary obstruction. Empiric broad-spectrum antibiotics must be started immediately, with urgent biliary drainage (ERCP or percutaneous) as the definitive source control measure — antibiotics alone are insufficient if obstruction is not relieved."
+      " are consistent with acute cholangitis, a condition that can progress rapidly to septic shock from biliary obstruction. Empiric broad-spectrum antibiotics must be started immediately, with urgent biliary drainage (ERCP or percutaneous) as the definitive source control measure: antibiotics alone are insufficient if obstruction is not relieved."
     ]
   ],
   "enrichment": {
@@ -253,6 +254,11 @@
         }
       ],
       "caption": "Clinical decision and evaluation pathway for acute cholangitis."
+    },
+    {
+      "id": "CHOLANGITIS-acute-cholecystitis-cholangitis-total-management-tokyo-tg18",
+      "title": "Acute Cholecystitis & Cholangitis Total Management (Tokyo TG18)",
+      "page": "/kb/pathways/acute-cholecystitis-cholangitis-total-management-tokyo-tg18.html"
     }
   ],
   "tables": [
@@ -845,6 +851,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "cholangitis-fig1",
+      "type": "image",
+      "title": "Acute Ascending Bacterial Cholangitis",
+      "src": "v1/kb/media/cholangitis-fig1.webp",
+      "alt": "Liver, gallbladder, bile ducts with CBD stone, ascending bacteria arrows, hepatocyte inset, Charcot triad and treatment boxes.",
+      "caption": "Illustrated biliary tree with obstructing stone, reflux diagram, clinical panels. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

@@ -1,0 +1,117 @@
+{
+ "id": "pertussis",
+ "title": "Pertussis",
+ "subject": "infectious-disease",
+ "population": "Adults and children",
+ "basis": "international",
+ "aliases": [
+  "Pertussis",
+  "Whooping cough",
+  "Bordetella pertussis",
+  "100-day cough"
+ ],
+ "summary": "Start oral azithromycin immediately on clinical suspicion (without waiting for PCR) to halt transmission and shorten early illness, hospitalise ALL infants <4 to 6 months due to fatal apnoea risk, and give macrolide post-exposure prophylaxis to household and high-risk contacts.",
+ "sections": [
+  {
+   "kind": "recognise",
+   "title": "Recognise",
+   "items": [
+    "Catarrhal phase (1 to 2 wk, most contagious): rhinorrhoea, mild cough, minimal/no fever, indistinguishable from common cold.",
+    "Paroxysmal phase (2 to 6 wk): severe staccato coughing fits ending in an inspiratory 'whoop', post-tussive vomiting, facial cyanosis, or subconjunctival haemorrhage; between fits the patient looks well.",
+    "Infants <6 months often lack a classic whoop and present with life-threatening apnoea, cyanosis, bradycardia, and extreme lymphocytosis (WBC >30,000 to 50,000 -> high risk of fatal pulmonary hypertension).",
+    "Convalescent phase: lingering cough over weeks ('100-day cough')."
+   ]
+  },
+  {
+   "kind": "immediate",
+   "title": "First steps",
+   "items": [
+    "Assess airway, oxygenation, and apnoea risk, admit ALL infants <4 to 6 months (or any child with cyanosis, apnoea, poor feeding, or hypoxia) immediately.",
+    "Place on droplet isolation until 5 full days of appropriate macrolide therapy are completed (or 21 days from cough onset if untreated).",
+    "Start oral azithromycin immediately, do NOT wait for nasopharyngeal PCR/culture results.",
+    "Identify household contacts, infants <12 months, and 3rd-trimester pregnant women for immediate post-exposure prophylaxis (PEP)."
+   ]
+  },
+  {
+   "kind": "investigations",
+   "title": "Tests",
+   "items": [
+    "Nasopharyngeal swab/aspirate for Bordetella pertussis PCR (highest yield within first 3 weeks of cough) and culture (within 2 weeks).",
+    "CBC with differential (marked leukocytosis with absolute lymphocytosis >10,000/uL, in infants, WBC >50,000 predicts malignant pertussis/pulmonary hypertension and requires ICU).",
+    "Chest X-ray only if hypoxia, fever, or suspected secondary pneumonia/pneumothorax."
+   ]
+  },
+  {
+   "kind": "treatment",
+   "title": "Treatment",
+   "items": [
+    "First-line antibiotic across ALL ages (including neonates <1 month): Azithromycin (safest macrolide in neonates, lowest risk of infantile hypertrophic pyloric stenosis; still monitor infants <1 mo for projectile vomiting).",
+    "Alternative (>2 months, if macrolide-allergic): Trimethoprim-sulfamethoxazole (TMP-SMX) x 14 days.",
+    "Antibiotics ameliorate symptoms mainly if started in the catarrhal/early paroxysmal phase (<3 wk; <6 wk in infants/pregnant), and eliminate infectivity within 5 days.",
+    "Avoid cough suppressants, antihistamines, salbutamol, and corticosteroids (ineffective in pertussis).",
+    "Prevention: Tdap in every pregnancy (27 to 36 weeks) and timely DTP infant vaccination."
+   ]
+  },
+  {
+   "kind": "escalate",
+   "title": "When to admit or refer",
+   "items": [
+    "ALL infants <4 to 6 months (mandatory inpatient cardiorespiratory monitoring for apnoea/bradycardia).",
+    "Any patient with cyanosis, apnoea, hypoxia, seizures, inability to feed, secondary pneumonia, or infant WBC >30,000 to 50,000/uL (PICU, risk of lethal pulmonary hypertension)."
+   ]
+  },
+  {
+   "kind": "pitfalls",
+   "title": "Mistakes to avoid",
+   "items": [
+    "Giving erythromycin to a neonate <1 month (high risk of pyloric stenosis, use azithromycin).",
+    "Discharging a young infant (<4 mo) with paroxysmal cough because they look well between coughing spells.",
+    "Forgetting to prescribe macrolide PEP to household contacts and pregnant women."
+   ]
+  }
+ ],
+ "drugs": [
+  {
+   "name": "Azithromycin (1st-line, ALL ages)",
+   "dose": "Adult: 500 mg PO Day 1, then 250 mg PO OD Days 2 to 5. Infant <6 months (incl. <1 mo): 10 mg/kg PO OD x 5 days. Child >=6 months: 10 mg/kg (max 500 mg) PO Day 1, then 5 mg/kg (max 250 mg) PO OD Days 2 to 5."
+  },
+  {
+   "name": "Clarithromycin (alternative >=1 month; AVOID <1 mo)",
+   "dose": "Adult 500 mg PO BID x 7 days; Child 15 mg/kg/day PO div BID x 7 days (max 1 g/day)."
+  },
+  {
+   "name": "TMP-SMX (macrolide allergy, >=2 months only)",
+   "dose": "Adult 160/800 mg PO BID x 14 days; Child 8 mg/kg/day TMP component div BID x 14 days (avoid <2 mo due to kernicterus)."
+  },
+  {
+   "name": "Post-exposure prophylaxis (household & high-risk contacts within 21 days of exposure)",
+   "dose": "Same azithromycin dose/duration as treatment."
+  },
+  {
+   "name": "Kidney disease",
+   "dose": "Azithromycin requires no renal adjustment; reduce clarithromycin/TMP-SMX by 50% if CrCl <30 mL/min."
+  },
+  {
+   "name": "Pregnancy",
+   "dose": "Azithromycin is safe and first-line; avoid TMP-SMX (1st/3rd trimester) and clarithromycin."
+  }
+ ],
+ "sources": [
+  {
+   "org": "CDC",
+   "title": "Treatment of Pertussis",
+   "year": 2024,
+   "url": "https://www.cdc.gov/pertussis/hcp/clinical-care/index.html"
+  },
+  {
+   "org": "Elsevier",
+   "title": "Nelson Textbook of Pediatrics, 22nd edition",
+   "year": 2024,
+   "url": "https://shop.elsevier.com/books/nelson-textbook-of-pediatrics-2-volume-set/kliegman/978-0-323-88305-4"
+  }
+ ],
+ "review": {
+  "status": "ai_drafted",
+  "compiled": "2026-12-19"
+ }
+}

@@ -1,6 +1,7 @@
 {
   "id": "desquamative_interstitial_pneumonia",
   "name": "Desquamative interstitial pneumonia",
+  "hyTerms": ["Desquamative interstitial pneumonia","diffuse parenchymal lung disease","cigarette smoking","golden-brown smoker's pigment","usual interstitial pneumonia","ground-glass change","restrictive defect","reduced diffusing capacity","smoking cessation","dry cough","exertional breathlessness","finger clubbing","pigmented macrophages","desquamated epithelial cells","lower-zone and peripheral ground-glass opacity","small cysts","respiratory bronchiolitis-associated interstitial lung disease","centrilobular nodularity","uniform accumulation of macrophages within alveoli","Corticosteroids","Progressive breathlessness","hypoxaemia despite smoking cessation","honeycombing on follow-up imaging","High-resolution CT","Pulmonary function tests","Bronchoalveolar lavage","pigmented smoker's macrophages","Surgical lung biopsy","uniform intra-alveolar macrophage accumulation","Nonspecific interstitial pneumonia","Hypersensitivity pneumonitis","Pulmonary alveolar proteinosis","Pulmonary Langerhans cell histiocytosis","Corticosteroid therapy","steroid-sparing immunosuppressant","supplemental oxygen for hypoxaemia","pulmonary rehabilitation","Influenza and pneumococcal vaccination","interstitial lung disease multidisciplinary team","lung transplantation assessment"],
   "aliases": [
     "DIP",
     "desquamative interstitial pneumonitis",
@@ -107,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of desquamative interstitial pneumonia."
+    },
+    {
+      "id": "desquamative_interstitial_pneumonia-desquamative-respiratory-bronchiolitis-ild-total-management-ats-ers-smoking-related-ild",
+      "title": "Desquamative & Respiratory Bronchiolitis ILD Total Management (ATS / ERS Smoking-Related ILD)",
+      "page": "/kb/pathways/desquamative-respiratory-bronchiolitis-ild-total-management-ats-ers-smoking-related-ild.html"
     }
   ],
   "tables": [
@@ -458,6 +464,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "desquamative-interstitial-pneumonia-fig1",
+      "type": "image",
+      "title": "DIP: HRCT and Histology",
+      "src": "v1/kb/media/desquamative-interstitial-pneumonia-fig1.webp",
+      "alt": "A two-panel image showing HRCT with ground-glass opacity in lung periphery and lower zones, and histology with alveolar spaces filled with pigmented macrophages.",
+      "caption": "Characteristic HRCT ground-glass opacity and alveolar macrophage accumulation in DIP. Illustration: StewardMD original.",
+      "ar": 1.8349
     }
   ]
 }

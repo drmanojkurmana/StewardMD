@@ -1,6 +1,7 @@
 {
   "id": "calcium_pyrophosphate_deposition",
   "name": "Calcium pyrophosphate deposition disease",
+  "hyTerms": ["calcium pyrophosphate crystals","chondrocalcinosis","acute CPP crystal arthritis","pseudogout","chronic CPP crystal inflammatory arthritis","linear calcification of fibrocartilage","positively birefringent rhomboid CPP crystals","haemochromatosis","hyperparathyroidism","hypomagnesaemia","hypophosphatasia","crowned dens syndrome","intra-articular corticosteroid injection","low-dose colchicine","methotrexate","hydroxychloroquine","venesection","Synovial fluid polarised microscopy","ferritin and transferrin saturation","symphysis pubis","Basic calcium phosphate crystal arthropathy","Septic arthritis","iron overload","inorganic pyrophosphate"],
   "aliases": [
     "CPPD",
     "calcium pyrophosphate deposition disease",
@@ -57,14 +58,15 @@
     ],
     "references": [
       "Firestein & Kelley's Textbook of Rheumatology",
-      "Oxford Textbook of Rheumatology"
+      "Oxford Textbook of Rheumatology",
+      "Yusuf IH, Foot B, Lotery AJ. Royal College of Ophthalmologists recommendations on monitoring for hydroxychloroquine and chloroquine users, 2020 revision. Eye 2021;35:1532-1537"
     ],
     "crossLinks": [],
     "management": [
       "Aspirate the acutely inflamed joint to confirm crystals, exclude sepsis and provide symptomatic relief",
       "Treat an acute pseudogout attack with intra-articular corticosteroid injection, an NSAID, colchicine or a short course of oral corticosteroid according to comorbidity",
       "Use low-dose colchicine or an NSAID as prophylaxis in patients with frequently recurrent attacks",
-      "Manage chronic inflammatory CPPD with methotrexate or hydroxychloroquine where simpler measures fail",
+      "Manage chronic inflammatory CPPD with methotrexate or hydroxychloroquine where simpler measures fail; keep hydroxychloroquine at or below 5 mg/kg actual body weight a day and arrange yearly retinal screening after 5 years of use, or after 1 year with eGFR below 60, tamoxifen or a higher dose",
       "Identify and treat an underlying metabolic driver, with venesection for haemochromatosis, correction of hypomagnesaemia and treatment of primary hyperparathyroidism",
       "Support the degenerative arthropathy with analgesia, physiotherapy and joint protection",
       "Leave asymptomatic chondrocalcinosis untreated, reserving therapy for symptomatic disease"
@@ -108,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of calcium pyrophosphate deposition disease."
+    },
+    {
+      "id": "calcium_pyrophosphate_deposition-calcium-pyrophosphate-deposition-disease-cppd-pseudogout-total-management-eular-acr-eular-2023",
+      "title": "Calcium Pyrophosphate Deposition Disease (CPPD / Pseudogout) Total Management (EULAR / ACR-EULAR 2023)",
+      "page": "/kb/pathways/calcium-pyrophosphate-deposition-disease-cppd-pseudogout-total-management-eular-acr-eular-2023.html"
     }
   ],
   "tables": [
@@ -155,11 +162,6 @@
       "id": "c1",
       "label": "Firestein & Kelley's Textbook of Rheumatology",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 333-2",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -524,10 +526,10 @@
     {
       "id": "calcium-pyrophosphate-deposition-fig1",
       "type": "image",
-      "title": "CPPD: Imaging & Crystals",
+      "title": "Knee X-ray: Chondrocalcinosis",
       "src": "v1/kb/media/calcium-pyrophosphate-deposition-fig1.webp",
-      "alt": "A composite image showing a radiograph with linear cartilage calcification (chondrocalcinosis) and a polarized light micrograph of synovial fluid with rhomboid, positively birefringent calcium pyrophosphate crystals.",
-      "caption": "Radiographic chondrocalcinosis and positively birefringent rhomboid CPP crystals in synovial fluid. Image: Taokinesis (Pixabay profile) Annotated by Mikael Häggström, CC0/PD, Wikimedia Commons.",
+      "alt": "Anteroposterior knee X-ray demonstrating linear meniscal calcification (chondrocalcinosis) and joint space narrowing, highlighted by arrows.",
+      "caption": "Knee X-ray showing meniscal chondrocalcinosis (arrows) and joint space narrowing. Image: Taokinesis (Pixabay profile) Annotated by Mikael Häggström, CC0/PD, Wikimedia Commons.",
       "ar": 0.75
     }
   ]

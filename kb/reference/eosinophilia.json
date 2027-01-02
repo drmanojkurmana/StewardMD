@@ -1,6 +1,7 @@
 {
   "id": "eosinophilia",
   "name": "Eosinophilia",
+  "hyTerms": ["interleukin-5","IL-3","GM-CSF","FIP1L1-PDGFRA fusion","PDGFRB","FGFR1","JAK2","major basic protein","eosinophil cationic protein","absolute eosinophil count","hypereosinophilia","helminth infection is the leading cause","strongyloidiasis","Hypereosinophilic syndrome","endomyocardial fibrosis and thrombosis","troponin and echocardiography","imatinib-responsive myeloid variant","Corticosteroids are the mainstay","DRESS","Allergic bronchopulmonary aspergillosis","Eosinophilic granulomatosis with polyangiitis","Serum tryptase","vitamin B12","IgE","ivermectin","imatinib","mepolizumab","anti-IL-5 biologics","intracardiac thrombus","splenomegaly"],
   "aliases": [
     "peripheral blood eosinophilia",
     "hypereosinophilia",
@@ -109,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of eosinophilia."
+    },
+    {
+      "id": "eosinophilia-eosinophilia-hypereosinophilic-syndrome-hes-total-management-bsh-who-2022-icog-eo",
+      "title": "Eosinophilia & Hypereosinophilic Syndrome (HES) Total Management (BSH / WHO 2022 / ICOG-Eo)",
+      "page": "/kb/pathways/eosinophilia-hypereosinophilic-syndrome-hes-total-management-bsh-who-2022-icog-eo.html"
     }
   ],
   "tables": [
@@ -156,11 +162,6 @@
       "id": "c1",
       "label": "Harrison's Principles of Internal Medicine / Middleton's Allergy",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table e21-4",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -557,6 +558,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "eosinophilia-fig1",
+      "type": "image",
+      "title": "Eosinophilia Grading and Workup",
+      "src": "v1/kb/media/eosinophilia-fig1.webp",
+      "alt": "Bilobed eosinophil with granules beside severity thresholds and four pillar chart of allergic, drug, parasitic, and neoplastic causes",
+      "caption": "Eosinophil diagram, AEC severity thresholds, four pillar aetiology workup chart. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

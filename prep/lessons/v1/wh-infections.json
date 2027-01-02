@@ -3,7 +3,7 @@
  "module": "wh-infections",
  "subject": "womens-health",
  "title": "Infections in pregnancy: key principles for exam practice",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "Infections in pregnancy can harm the mother and the fetus, so recognising them early matters. **Asymptomatic bacteriuria** is bacteria in urine without symptoms, and it should be treated in pregnancy because it can progress to pyelonephritis and is linked to preterm birth. Treatment is guided by culture sensitivities, and the usual approach is a course of oral antibiotics with a test of cure afterwards.",
@@ -92,6 +92,17 @@
    }
   },
   {
+   "tx": "The left panel shows a swollen fetus with fluid in the belly and thickened skin, the hydrops pattern of severe fetal **anaemia**. The right panel shows colour flow in the brain vessels above a tall Doppler waveform, marking raised peak velocity in the middle **cerebral artery**. Together these views link the cause and its test, so a positive maternal blood result plus these **scan** signs triggers urgent fetal medicine referral.",
+   "say": "The left scan shows a swollen fetus with fluid in the belly and thickened skin, the hydrops pattern caused by severe fetal anaemia. The right panel shows brain blood flow with a tall Doppler waveform marking raised velocity in the middle cerebral artery. When a maternal blood test is positive and these scan signs appear, urgent referral to fetal medicine follows for possible transfusion.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/wh-infections-gen1.webp",
+    "alt": "Paired scans show a swollen fetus with belly fluid and skin thickening beside brain flow with a tall Doppler waveform.",
+    "caption": "Paired scans link fetal swelling with raised brain flow velocity, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "**Listeria monocytogenes** causes maternal bacteraemia with fever and myalgia, often after eating soft cheese or chilled ready meals. The organism is intracellular and crosses the placenta, so it can lead to miscarriage, stillbirth, preterm birth or neonatal sepsis. Suspected infection needs urgent blood cultures and prompt intravenous antibiotics chosen with local microbiology and obstetric guidance.",
    "say": "Listeria monocytogenes causes maternal bacteraemia with fever and myalgia, often after eating soft cheese or chilled ready meals. The organism is intracellular and crosses the placenta, so it can lead to miscarriage, stillbirth, preterm birth or neonatal sepsis. Suspected infection needs urgent blood cultures and prompt intravenous antibiotics chosen with local microbiology and obstetric guidance.",
    "vis": {
@@ -129,6 +140,43 @@
    "tx": "**Hepatitis B** in pregnancy needs a newborn plan regardless of maternal health or partner vaccination. Perinatal transmission occurs mainly at birth, so the infant needs hepatitis B immunoglobulin plus the vaccine series, usually within 24 hours. Together they give passive and active protection and prevent chronic infection.",
    "say": "Hepatitis B in pregnancy needs a newborn plan regardless of maternal health or partner vaccination. Perinatal transmission occurs mainly at birth, so the infant needs hepatitis B immunoglobulin plus the vaccine series, usually within 24 hours. Together they give passive and active protection and prevent chronic infection.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Treat asymptomatic bacteriuria in pregnancy, unlike outside it. Benzathine penicillin treats fetal syphilis through the placenta. Parvovirus hydrops needs middle cerebral artery Doppler urgently. Newborns of hepatitis B mothers need immunoglobulin plus vaccine within twenty four hours.",
+   "say": "High-yield for the exam: Treat asymptomatic bacteriuria in pregnancy, unlike outside it. Benzathine penicillin treats fetal syphilis through the placenta. Parvovirus hydrops needs middle cerebral artery Doppler urgently. Newborns of hepatitis B mothers need immunoglobulin plus vaccine within twenty four hours.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Asymptomatic bacteriuria",
+      "Treat in pregnancy, prevents pyelonephritis and preterm birth"
+     ],
+     [
+      "Syphilis treatment",
+      "Benzathine benzylpenicillin, treats fetus transplacentally"
+     ],
+     [
+      "Parvovirus B19",
+      "Fetal anaemia, hydrops, MCA Doppler referral"
+     ],
+     [
+      "Listeria source",
+      "Soft cheese, chilled meals, blood cultures urgently"
+     ],
+     [
+      "Varicella exposure",
+      "Immunoglobulin urgently, live vaccine contraindicated"
+     ],
+     [
+      "Hepatitis B newborn",
+      "Immunoglobulin plus vaccine within 24 hours"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [],

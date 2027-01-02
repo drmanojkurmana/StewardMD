@@ -1,6 +1,7 @@
 {
   "id": "cog7_cdg",
   "name": "COG7-congenital disorder of glycosylation (COG7-CDG, CDG type IIe)",
+  "hyTerms": ["COG7","conserved oligomeric Golgi (COG) complex","retrograde vesicular trafficking","glycosyltransferases","nucleotide-sugar transporters","N-linked glycan processing","mucin-type O-linked glycosylation","type II CDG","type 2 transferrin isoform pattern","apolipoprotein C-III profile","hypoglycosylation","neonatal encephalopathy","cholestatic liver disease","cardiac dysfunction","episodic hyperthermia","autosomal-recessive","hypotonia","microcephaly","coagulopathy","Serum transferrin isoelectric focusing","mass spectrometry","Apolipoprotein C-III isoform analysis","PMM2-CDG","MGAT2-CDG","B4GALT1-CDG","SLC35A1/A2-CDG","TMEM165-CDG","Mitochondrial hepatoencephalopathies","Peroxisomal biogenesis disorders","gastrostomy feeding","fat-soluble vitamin supplementation"],
   "aliases": [
     "COG7-CDG",
     "CDG-IIe",
@@ -435,6 +436,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "cog7-cdg-fig1",
+      "type": "image",
+      "title": "COG7-CDG: Golgi Defect",
+      "src": "v1/kb/media/cog7-cdg-fig1.webp",
+      "alt": "Cellular diagram showing a dysfunctional Golgi apparatus due to COG7 defect, impairing N- and O-glycosylation.",
+      "caption": "COG7 defect impairs Golgi trafficking and N-/O-glycosylation. Illustration: StewardMD original.",
+      "ar": 1.8349
     }
   ]
 }

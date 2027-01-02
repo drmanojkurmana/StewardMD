@@ -1,6 +1,7 @@
 {
   "id": "oligoarticular_juvenile_idiopathic_arthritis",
   "name": "Oligoarticular juvenile idiopathic arthritis",
+  "hyTerms": ["four or fewer joints","chronic anterior uveitis","white eye","slit-lamp surveillance","antinuclear antibody","knee and ankle","morning stiffness","limb-length discrepancy","localised overgrowth","erosive joint damage","Intra-articular corticosteroid injection","methotrexate","band keratopathy","leukaemia","erythrocyte sedimentation rate","C-reactive protein","Joint ultrasound","synovial fluid analysis","Full blood count","Rheumatoid factor","HLA-B27","Septic arthritis","osteomyelitis","Lyme arthritis","tumour necrosis factor inhibitors","topical corticosteroids","Physiotherapy and occupational therapy","cataract","glaucoma","pannus formation"],
   "aliases": [
     "oligoarticular JIA",
     "oligo JIA",
@@ -59,11 +60,12 @@
     "references": [
       "Textbook of Pediatric Rheumatology",
       "ILAR classification of juvenile idiopathic arthritis",
-      "PRINTO/PReS uveitis screening guidance"
+      "PRINTO/PReS uveitis screening guidance",
+      "Onel KB et al. 2021 American College of Rheumatology guideline for the treatment of juvenile idiopathic arthritis: therapeutic approaches for oligoarthritis, temporomandibular joint arthritis, and systemic juvenile idiopathic arthritis. Arthritis Care Res 2022;74:521-537"
     ],
     "crossLinks": [],
     "management": [
-      "Intra-articular corticosteroid injection is the mainstay for active oligoarthritis, combined with non-steroidal anti-inflammatory drugs for symptom relief",
+      "Intra-articular corticosteroid injection is the mainstay for active oligoarthritis, with triamcinolone hexacetonide preferred over triamcinolone acetonide (ACR 2021), combined with non-steroidal anti-inflammatory drugs for symptom relief",
       "Escalate to methotrexate for persistent or extended disease, and to biologic agents such as tumour necrosis factor inhibitors for refractory arthritis or uveitis",
       "Scheduled slit-lamp surveillance for chronic anterior uveitis stratified by antinuclear-antibody status and age, treated with topical corticosteroids and, if needed, methotrexate or a tumour necrosis factor inhibitor",
       "Physiotherapy and occupational therapy to preserve joint function, muscle strength and range of movement",
@@ -101,7 +103,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: Intra-articular corticosteroid injection is the mainstay for active oligoarthritis, combined with non-steroidal anti-inflammatory drugs for symptom relief"
+          "action": "Targeted management: Intra-articular corticosteroid injection is the mainstay for active oligoarthritis, with triamcinolone hexacetonide preferred over triamcinolone acetonide (ACR 2021), combined with non-steroidal anti-inflammatory drugs for symptom relief"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -109,6 +111,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of oligoarticular juvenile idiopathic arthritis."
+    },
+    {
+      "id": "oligoarticular_juvenile_idiopathic_arthritis-oligoarticular-polyarticular-juvenile-idiopathic-arthritis-jia-total-management-acr-2019-2021-eular-pres-iap-india",
+      "title": "Oligoarticular & Polyarticular Juvenile Idiopathic Arthritis (JIA) Total Management (ACR 2019/2021 / EULAR-PReS / IAP India)",
+      "page": "/kb/pathways/oligoarticular-polyarticular-juvenile-idiopathic-arthritis-jia-total-management-acr-2019-2021-eular-pres-iap-india.html"
     }
   ],
   "tables": [
@@ -138,7 +145,7 @@
         ],
         [
           "Management Strategy",
-          "Intra-articular corticosteroid injection is the mainstay for active oligoarthritis, combined with non-steroidal anti-inflammatory",
+          "Intra-articular corticosteroid injection is the mainstay for active oligoarthritis, with triamcinolone hexacetonide preferred over triamcinolone acetonide (ACR 2021), combined with non-steroidal anti-inflammatory",
           "Core treatment modality"
         ],
         [
@@ -488,6 +495,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "oligoarticular-juvenile-idiopathic-arthritis-fig1",
+      "type": "image",
+      "title": "Oligoarticular JIA Manifestations and Pathology",
+      "src": "v1/kb/media/oligoarticular-juvenile-idiopathic-arthritis-fig1.webp",
+      "alt": "Illustration of asymmetric pediatric knee arthritis demonstrating synovial hypertrophy, pannus, effusion, and bony overgrowth, paired with an anterior segment photograph showing band keratopathy and posterior synechiae in uveitis.",
+      "caption": "Knee cutaway and ocular photograph showing asymmetric synovitis, limb overgrowth, and anterior uveitis. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

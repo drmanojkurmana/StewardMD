@@ -1,6 +1,7 @@
 {
   "id": "whipple_disease",
   "name": "Whipple Disease",
+  "hyTerms": ["Tropheryma whipplei","gram-positive, non-acid-fast bacillus","M2 macrophage polarization","foamy macrophages","PAS-staining inclusions","villus atrophy","lymphangiectasia","migratory arthralgias/seronegative arthritis","weight loss","chronic diarrhea","duodenum and/or jejunum","Migratory oligo- or polyarthralgia","Oculomasticatory and oculofacial myorhythmia","supranuclear gaze palsy","diastase-resistant PAS-positive inclusions","lamina propria infiltration","CSF PCR for T. whipplei","Endocarditis","congestive heart failure","Immune reconstitution inflammatory syndrome","cycle threshold of <=30","Immunohistochemistry","trilaminar cell wall","vegetations seen in 50-75%","HLA alleles DRB1*13 and DQB1*06","hypothalamic involvement","cognitive decline progressing to dementia"],
   "system": "Infectious Diseases",
   "class": "infective",
   "chapter": 181,
@@ -119,6 +120,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of whipple disease."
+    },
+    {
+      "id": "whipple_disease-whipple-disease-tropheryma-whipplei-total-management-idsa-acg-european-consensus",
+      "title": "Whipple Disease (Tropheryma whipplei) Total Management (IDSA / ACG / European Consensus)",
+      "page": "/kb/pathways/whipple-disease-tropheryma-whipplei-total-management-idsa-acg-european-consensus.html"
     }
   ],
   "tables": [
@@ -172,11 +178,6 @@
       "label": "Merck Manual Professional, Whipple Disease",
       "kind": "web",
       "url": "https://www.merckmanuals.com/professional/gastrointestinal-disorders/malabsorption-syndromes/whipple-disease"
-    },
-    {
-      "id": "c3",
-      "label": "Tables PDF, Table 294-6",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -850,6 +851,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "whipple-disease-fig1",
+      "type": "image",
+      "title": "Whipple Disease Intestinal Histology",
+      "src": "v1/kb/media/whipple-disease-fig1.webp",
+      "alt": "Cross section of small intestinal villi showing blunted architecture, dilated central lacteals, and lamina propria distended with foamy macrophages containing periodic acid-Schiff magenta-stained bacilli.",
+      "caption": "Blunted intestinal villi with dilated lacteals, lamina propria macrophages, and magenta-stained bacilli. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

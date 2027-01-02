@@ -3,7 +3,7 @@
  "module": "cm-biomedical-waste",
  "subject": "community-medicine",
  "title": "Biomedical Waste Management: Colour Coding and Treatment",
- "minutes": 5,
+ "minutes": 6,
  "steps": [
   {
    "tx": "India's **Bio-Medical Waste Management Rules** govern how healthcare facilities handle the waste they create. The foundation is **segregation at source**: waste is sorted at the bedside or procedure room where it arises, rather than being sorted later in a central store. Each waste stream then goes into a colour-coded container tied to a defined treatment route, such as **incineration**, **autoclaving** or **deep burial**.",
@@ -53,6 +53,17 @@
       "Secured landfill"
      ]
     ]
+   }
+  },
+  {
+   "tx": "The photo shows **segregation at source** with three vessels in a row. A tied and labelled **yellow bag** stands beside a closed **red container** and a translucent sharps box holding needles. Yellow waste goes for incineration or deep burial, while red and sharps waste goes for autoclaving or chemical treatment. Correct sorting at the bedside decides the whole treatment route.",
+   "say": "The photo shows segregation at the point of care. A tied and labelled yellow bag stands beside a closed red container and a puncture proof sharps box. Each stream has its own vessel and route. Yellow waste goes for incineration or deep burial, while red and sharps waste goes for autoclaving or chemical treatment. Sorting at the bedside keeps staff and the community safe.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/cm-biomedical-waste-gen1.webp",
+    "alt": "A tied yellow bag plus a red bin plus a clear sharps box stand in a row against a tiled wall.",
+    "caption": "Ward lineup of yellow bag red bin and sharps box Illustration: StewardMD original.",
+    "ar": 1.3393
    }
   },
   {
@@ -109,6 +120,51 @@
    "tx": "Remember the chamber types: a **double-chamber pyrolytic incinerator** is best for infectious waste, a single-chamber furnace is a fallback when pyrolytic units are unaffordable, and rotary kilns handle genotoxic substances. Hepatitis B and tetanus vaccination is recommended for all staff who handle biomedical waste, with yearly health checks.",
    "say": "Remember the chamber types. A double-chamber pyrolytic incinerator is best for infectious waste. A single-chamber furnace is a fallback when pyrolytic units are unaffordable. Rotary kilns handle genotoxic substances. Hepatitis B and tetanus vaccination is recommended for all staff who handle biomedical waste, with yearly health checks.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Segregation at source is the foundation of biomedical waste management. Yellow waste goes for incineration or deep burial. Red and sharps waste goes for autoclaving, microwaving or chemical treatment. Autoclaving uses steam at 121 degrees for over 45 minutes at 15 psi.",
+   "say": "High-yield for the exam. Segregation at source is the foundation of biomedical waste management. Yellow waste goes for incineration or deep burial. Red and sharps waste goes for autoclaving, microwaving or chemical treatment. Autoclaving uses steam at 121 degrees for over 45 minutes at 15 psi.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Segregation principle",
+      "Sort at source, never later"
+     ],
+     [
+      "Yellow bag",
+      "Anatomical, soiled waste, incineration"
+     ],
+     [
+      "Red container",
+      "Contaminated plastic, autoclaving"
+     ],
+     [
+      "Sharps container",
+      "Puncture proof, shredding after treatment"
+     ],
+     [
+      "Black bag",
+      "Discarded medicines, secured landfill"
+     ],
+     [
+      "Autoclave conditions",
+      "121 degrees, 45 minutes, 15 psi"
+     ],
+     [
+      "Autoclave check",
+      "Geobacillus stearothermophilus organism"
+     ],
+     [
+      "Best incinerator",
+      "Double chamber pyrolytic type"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [

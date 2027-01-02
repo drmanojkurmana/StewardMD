@@ -171,6 +171,9 @@
       "@media(prefers-reduced-motion:reduce){.db-renal-btn{animation:none}}",
       "body.dark .db-renal-btn{background:var(--teal,#0e857a);color:#fff;box-shadow:0 1px 2px rgba(0,0,0,.4)}",
       "body.dark .db-renal-btn:hover{background:var(--teal-dk,#0aa090)}",
+      ".rd-pick{width:100%;min-height:46px;border-radius:12px;border:1px solid var(--teal,#0F766E);background:var(--teal,#0F766E);color:#fff;font:700 15px var(--sans,system-ui);cursor:pointer}",
+      ".rd-picked{margin-top:6px;font:600 14px var(--sans,system-ui);color:var(--ink,#0f172a)}",
+      ".rd-picked:empty{display:none}",
       ".rd-scrim{position:fixed;inset:0;z-index:2147482000;background:rgba(8,12,18,.55);display:flex;align-items:flex-end;justify-content:center;animation:rdFade .18s ease}",
       "@media(min-width:560px){.rd-scrim{align-items:center}}",
       "@keyframes rdFade{from{opacity:0}to{opacity:1}}",
@@ -187,7 +190,7 @@
       ".rd-body{display:flex;flex-direction:column;gap:10px}",
       // Two filters side by side above the picker; they wrap on a narrow phone rather than squash.
       ".rd-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}",
-      ".rd-filters select{flex:1 1 45%;min-width:0;border:1px solid var(--line,#d7dee3);border-radius:9px;padding:9px 10px;font:600 13px var(--sans,system-ui);background:var(--card,#fff);color:var(--slate,#2d4356)}",
+      ".rd-filters select{flex:1 1 45%;min-width:0;border:1px solid var(--line,#d7dee3);border-radius:9px;padding:9px 10px;font:600 13px var(--sans,system-ui);background:var(--card,var(--panel,#fff));color:var(--slate,#2d4356)}",
       ".rd-field{display:flex;flex-direction:column;gap:4px}",
       ".rd-field label{font:600 12px var(--sans,system-ui);color:var(--slate,#2d4356)}",
       ".rd-field input,.rd-field select{border:1px solid var(--line,#d7dee3);border-radius:9px;padding:10px 11px;font:600 14px var(--sans,system-ui);background:var(--paper,#fff);color:var(--ink,#14202b);width:100%;box-sizing:border-box}",
@@ -246,7 +249,7 @@
     _el = document.createElement("div");
     _el.className = "rd-scrim";
     _el.setAttribute("role", "dialog");
-    _el.setAttribute("aria-label", "Renal dose — " + abx.label);
+    _el.setAttribute("aria-label", "Renal dose: " + abx.label);
     _el.innerHTML =
       '<div class="rd-sheet" role="document">' +
         '<div class="rd-h"><h3>🫘 Renal dose · ' + escH(abx.label) + '</h3><button type="button" class="rd-x" aria-label="Close">×</button></div>' +
@@ -254,7 +257,7 @@
         '<div class="rd-tabs">' + tabs.map(function (x, i) { return '<button type="button" class="rd-tab' + (i === 0 ? " on" : "") + '" data-rd-tab="' + x.k + '">' + escH(x.t) + '</button>'; }).join("") + '</div>' +
         '<div class="rd-body" id="rdInputs"></div>' +
         '<div class="rd-result" id="rdResult" style="display:none"></div>' +
-        '<div class="rd-foot">Decision support only — always verify against the local formulary and the product label before prescribing. Cockcroft-Gault estimates absolute CrCl; a reported eGFR is normalised to 1.73 m².</div>' +
+        '<div class="rd-foot">Decision support only: always verify against the local formulary and the product label before prescribing. Cockcroft-Gault estimates absolute CrCl; a reported eGFR is normalised to 1.73 m².</div>' +
       '</div>';
     document.body.appendChild(_el);
     try { document.body.classList.add("rd-open"); } catch (e) {}
@@ -291,6 +294,19 @@
         var branches = rdDistinct(pats.map(function (p) { return p.deptDescription; }));
         var doctors = rdDistinct(pats.map(function (p) { return p.employeeFirstName; }));
         var opts = rdPatientOptions(pats, "", "");
+        /* Owner 2026-11-22: choosing the patient happens in Ward Sync itself (one roster, Select on every patient).
+         * The select below stays as the hidden source of truth so the lookup code is unchanged. */
+        var pickable = !!(window.GHIS && GHIS.pickPatient);
+        if (pickable) {
+          return '<div class="rd-patients">' +
+            '<div class="rd-field"><label for="rdPick">Ward Sync patient</label>' +
+              '<button type="button" class="rd-pick" id="rdPick">Choose patient in Ward Sync</button>' +
+              '<div class="rd-picked" id="rdPicked" aria-live="polite"></div>' +
+              '<select id="rdPt" hidden aria-hidden="true">' + opts + '</select></div>' +
+            '<div class="rd-note" id="rdWardNote">Pulls the latest eGFR / creatinine from the patient’s report. Weight isn’t on the EMR: enter it below only if no eGFR is reported.</div>' +
+            '<div class="rd-field"><label for="rdWt2">Weight (kg): for CrCl if no eGFR</label><input id="rdWt2" type="number" inputmode="decimal" min="0" step="0.5" placeholder="optional"></div>' +
+            '</div>';
+        }
         return '<div class="rd-patients">' +
           (pats.length > 6 ?
             '<div class="rd-filters">' +
@@ -302,8 +318,8 @@
               '</select>' +
             '</div>' : '') +
           '<div class="rd-field"><label for="rdPt">Ward Sync patient</label><select id="rdPt">' + opts + '</select></div>' +
-          '<div class="rd-note" id="rdWardNote">Pulls the latest eGFR / creatinine from the patient’s report. Weight isn’t on the EMR — enter it below only if no eGFR is reported.</div>' +
-          '<div class="rd-field"><label for="rdWt2">Weight (kg) — for CrCl if no eGFR</label><input id="rdWt2" type="number" inputmode="decimal" min="0" step="0.5" placeholder="optional"></div>' +
+          '<div class="rd-note" id="rdWardNote">Pulls the latest eGFR / creatinine from the patient’s report. Weight isn’t on the EMR: enter it below only if no eGFR is reported.</div>' +
+          '<div class="rd-field"><label for="rdWt2">Weight (kg): for CrCl if no eGFR</label><input id="rdWt2" type="number" inputmode="decimal" min="0" step="0.5" placeholder="optional"></div>' +
           '</div>';
       }
       // labs (default)
@@ -320,21 +336,21 @@
       var band = bandFor(v), d = doseFor(abx.slug, abx.label, v);
       var html = '<div class="rd-crcl">' + Math.round(v) + ' <small>mL/min</small></div>' +
         '<span class="rd-band ' + bandClass(band) + '">' + escH(band) + '</span>';
-      if (sourceLabel) html += '<div class="rd-src">Source: ' + escH(sourceLabel) + '</div>';
+      if (sourceLabel) html += '<div class="rd-src">Reference: ' + escH(sourceLabel) + '</div>';
       html += '<div class="rd-dose">';
       if (d && d.dose) {
         html += '<div class="lbl">Give at this renal function</div><div class="rd-give">' + escH(d.dose) + (d.draft ? '<span class="rd-draft">draft · verify locally</span>' : '') + '</div>';
         if (d.note) html += '<div class="rd-dnote">' + escH(d.note) + '</div>';
       } else if (d && d.noChange) {
-        html += '<div class="lbl">Adjusted dose</div><div class="rd-give">Usual dose — no reduction at this level' + (d.draft ? '<span class="rd-draft">draft · verify locally</span>' : '') + '</div>';
+        html += '<div class="lbl">Adjusted dose</div><div class="rd-give">Usual dose: no reduction at this level' + (d.draft ? '<span class="rd-draft">draft · verify locally</span>' : '') + '</div>';
       } else {
         // no structured band for this antibiotic → show the monograph's renal guidance text
         html += '<div class="lbl">Renal guidance (monograph)</div>';
         if (prose == null) {
           html += '<div class="rd-prose" id="rdProse">Loading renal guidance…</div>';
-          fetchRenalProse(composition).then(function (txt) { prose = txt || ""; var el = document.getElementById("rdProse"); if (el) el.textContent = prose || "No structured renal adjustment for this drug — see the product label."; });
+          fetchRenalProse(composition).then(function (txt) { prose = txt || ""; var el = document.getElementById("rdProse"); if (el) el.textContent = prose || "No structured renal adjustment for this drug: see the product label."; });
         } else {
-          html += '<div class="rd-prose">' + escH(prose || "No structured renal adjustment for this drug — see the product label.") + '</div>';
+          html += '<div class="rd-prose">' + escH(prose || "No structured renal adjustment for this drug: see the product label.") + '</div>';
         }
       }
       html += '</div>';
@@ -392,6 +408,22 @@
       if (fDr) fDr.addEventListener("change", rdRefilter);
 
       var pt = inputs.querySelector("#rdPt");
+      var pickBtn = inputs.querySelector("#rdPick");
+      if (pickBtn && pt) pickBtn.addEventListener("click", function () {
+        // This sheet sits above Ward Sync: step aside while the doctor picks, come back on Select or on cancel.
+        if (_el) _el.style.display = "none";
+        GHIS.pickPatient(function (sel) {
+          if (_el) _el.style.display = "";
+          var id = sel && sel.patientId; if (!id) return;
+          if (!Array.prototype.some.call(pt.options, function (o) { return String(o.value) === String(id); })) {
+            var o = document.createElement("option"); o.value = id; o.textContent = (sel.name || id); pt.appendChild(o);
+          }
+          pt.value = id;
+          var picked = inputs.querySelector("#rdPicked"); if (picked) picked.textContent = (sel.name || "") + " · " + id;
+          pickBtn.textContent = "Change patient";
+          pt.dispatchEvent(new Event("change"));
+        }, { onCancel: function () { if (_el) _el.style.display = ""; } });
+      });
       if (pt) pt.addEventListener("change", function () {
         var id = pt.value; fetched = null; recompute();
         if (!id) return;
@@ -401,8 +433,8 @@
           fetched = f;
           if (note) {
             if (!f) note.textContent = "Couldn’t fetch this patient’s labs.";
-            else if (f.egfr != null) note.textContent = "Using reported eGFR — no weight needed.";
-            else if (f.creat != null) note.textContent = "No eGFR in report — enter weight to compute CrCl from creatinine (" + f.creat.toFixed(2) + " mg/dL).";
+            else if (f.egfr != null) note.textContent = "Using reported eGFR: no weight needed.";
+            else if (f.creat != null) note.textContent = "No eGFR in report: enter weight to compute CrCl from creatinine (" + f.creat.toFixed(2) + " mg/dL).";
             else note.textContent = "No eGFR or creatinine found in this patient’s report.";
           }
           recompute();
@@ -428,7 +460,7 @@
   function buttonHTML(composition) {
     if (!isAntibiotic(composition)) return "";
     try { injectCSS(); } catch (e) {}   // ensure the button is styled the instant it renders (not only after a popup opens)
-    return '<button type="button" class="db-renal-btn" data-renal-comp="' + escH(composition) + '">'
+    return '<button type="button" class="db-renal-btn" aria-label="Dose for a patient: patient safety check first" data-renal-comp="' + escH(composition) + '">'
       + '<svg class="db-renal-ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
       + '<path d="M12 3C8 3 5.5 6 5.5 9.7c0 2 .9 3.2.9 4.8 0 1.9-1.3 3-2.9 3"/>'
       + '<path d="M12 3c4 0 6.5 3 6.5 6.7 0 2-.9 3.2-.9 4.8 0 1.9 1.3 3 2.9 3"/>'
@@ -441,7 +473,9 @@
     var b = e.target && e.target.closest ? e.target.closest("[data-renal-comp]") : null;
     if (!b) return;
     e.preventDefault();
-    open(b.getAttribute("data-renal-comp"));
+    var comp = b.getAttribute("data-renal-comp");
+    if (window.SMD_DRUGS_SAFETY && SMD_DRUGS_SAFETY.openGate) SMD_DRUGS_SAFETY.openGate(comp, function () { open(comp); });
+    else open(comp);
   }, false);
 
   // ── public API ────────────────────────────────────────────────────────────────────────────────

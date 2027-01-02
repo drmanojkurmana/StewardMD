@@ -30,25 +30,27 @@ const BD = await import("../scripts/build-documents.mjs");
 const BK = await import("../scripts/build-specialty-kits.mjs");
 
 /* ================================ local anaesthetic ================================ */
-test("LA maximum dose: mg/kg, the mg ceiling, and nobody counted above 70 kg", () => {
+test("LA maximum dose: mg/kg, absolute mg ceilings, lean-weight rule (no separate 70 kg cutoff)", () => {
   const la = (drug, weight, adr, strength) => K._laCalc({ drug, weight: String(weight), adr, strength });
   let r = la("Lidocaine (lignocaine)", 50, "Plain", "1%");
   assert.equal(r.mg, 150); assert.equal(r.ml, 15); assert.equal(r.capped, false);
-  r = la("Lidocaine (lignocaine)", 80, "Plain", "2%");               // 70 x 3 = 210, ceiling 200
-  assert.equal(r.w, 70); assert.equal(r.wCapped, true); assert.equal(r.mg, 200); assert.equal(r.capped, true); assert.equal(r.ml, 10);
-  r = la("Lidocaine (lignocaine)", 120, "With adrenaline", "1%");     // 70 x 7 = 490, under the 500 mg ceiling
-  assert.equal(r.mg, 490); assert.equal(r.ml, 49); assert.equal(r.capped, false);
+  r = la("Lidocaine (lignocaine)", 80, "Plain", "2%");               // 80 x 3 = 240, ceiling 200
+  assert.equal(r.w, 80); assert.equal(r.wCapped, false); assert.equal(r.mg, 200); assert.equal(r.capped, true); assert.equal(r.ml, 10);
+  r = la("Lidocaine (lignocaine)", 120, "With adrenaline", "1%");     // 120 x 7 = 840, capped at 500 mg ceiling
+  assert.equal(r.mg, 500); assert.equal(r.ml, 50); assert.equal(r.capped, true);
   r = la("Lidocaine (lignocaine)", 69, "With adrenaline", "2%");      // 69 x 7 = 483
   assert.equal(r.mg, 483);
   r = la("Bupivacaine", 60, "Plain", "0.5%");
   assert.equal(r.mg, 120); assert.equal(r.ml, 24);
-  r = la("Ropivacaine", 40, "With adrenaline", "0.75%");            // 3 mg/kg with or without adrenaline
+  r = la("Ropivacaine", 40, "With adrenaline", "0.75%");            // 3 mg/kg with or without adrenaline, cap 200 mg
   assert.equal(r.mg, 120); assert.equal(r.ml, 16);
+  assert.equal(la("Ropivacaine", 90, "Plain", "0.75%").mg, 200);
   assert.equal(la("Bupivacaine", 60, "Plain", "2%").pct, null, "a strength the drug does not come in gives no volume");
   assert.equal(la("Bupivacaine", 0, "Plain", "0.5%"), null);
   const d = BUNDLE.data["la-doses"];
-  d.drugs.forEach((x) => { assert.ok(x.plain.mgPerKg > 0); assert.ok(x.strengths.length); });
-  assert.ok(K._tools["la-dose"].text({ drug: "Lidocaine (lignocaine)", weight: "90", adr: "Plain", strength: "1%" }).includes("capped at 70"));
+  d.drugs.forEach((x) => { assert.ok(x.plain.mgPerKg > 0); assert.ok(x.plain.maxMg > 0); assert.ok(x.strengths.length); });
+  const lidoTxt = K._tools["la-dose"].text({ drug: "Lidocaine (lignocaine)", weight: "90", adr: "Plain", strength: "1%" });
+  assert.ok(lidoTxt.includes("dosing weight 90 kg") && !lidoTxt.includes("capped at 70"));
 });
 
 /* ================================ burns ================================ */
@@ -142,19 +144,21 @@ test("LA doses, MCCD vague terms and notifiable conditions read from the source 
     const la = (drug, weight, adr, strength) => K._laCalc({ drug, weight: String(weight), adr, strength });
     let r = la("Levobupivacaine", 60, "Plain", "0.5%");
     assert.equal(r.mg, 120); assert.equal(r.ml, 24);
-    r = la("Levobupivacaine", 90, "With adrenaline", "0.25%");            // no premix with adrenaline: plain, 70 kg
-    assert.equal(r.withA, false); assert.equal(r.mg, 140); assert.equal(r.ml, 56);
-    r = la("Bupivacaine", 70, "With adrenaline", "0.5%");                 // 2.5 x 70 = 175, SmPC ceiling 150
+    r = la("Levobupivacaine", 90, "With adrenaline", "0.25%");            // no premix with adrenaline: falls back to plain, 150 mg ceiling
+    assert.equal(r.withA, false); assert.equal(r.mg, 150); assert.equal(r.capped, true); assert.equal(r.ml, 60);
+    r = la("Bupivacaine", 70, "With adrenaline", "0.5%");                 // UK SmPC 6621 / BJA Educ 2020: 2 x 70 = 140
+    assert.equal(r.mg, 140); assert.equal(r.capped, false); assert.equal(r.ml, 28);
+    r = la("Bupivacaine", 90, "With adrenaline", "0.5%");                 // 2 x 90 = 180, UK SmPC 6621 ceiling 150
     assert.equal(r.mg, 150); assert.equal(r.capped, true); assert.equal(r.ml, 30);
-    assert.equal(la("Bupivacaine", 50, "With adrenaline", "0.5%").mg, 125);
-    // Prilocaine with adrenaline: 8 mg/kg, not more than 600 mg (Citanest Forte label); 70 x 8 = 560 is under it.
+    assert.equal(la("Bupivacaine", 50, "With adrenaline", "0.5%").mg, 100);
+    // Prilocaine with adrenaline: 8 mg/kg, not more than 600 mg (Citanest Forte label); 90 x 8 = 720 -> 600 cap.
     const pri = data["la-doses"].drugs.find((x) => x.id === "prilocaine").withAdrenaline;
     assert.equal(pri.mgPerKg, 8); assert.equal(pri.maxMg, 600); assert.match(pri.ref, /600 mg/);
     r = la("Prilocaine", 90, "With adrenaline", "2%");
-    assert.equal(r.mg, 560); assert.equal(r.capped, false);
+    assert.equal(r.mg, 600); assert.equal(r.capped, true); assert.equal(r.ml, 30);
     const T = K._tools["la-dose"];
-    assert.match(T.text({ drug: "Levobupivacaine", weight: "60", adr: "Plain", strength: "0.5%" }), /^Local anaesthetic maximum dose \(BJA Education 2020/);
-    assert.match(T.text({ drug: "Lidocaine (lignocaine)", weight: "60", adr: "Plain", strength: "1%" }), /^Local anaesthetic maximum dose \(Association of Anaesthetists 2014\)/);
+    assert.match(T.text({ drug: "Levobupivacaine", weight: "60", adr: "Plain", strength: "0.5%" }), /UK SmPC 13644.*BJA Education 2020/);
+    assert.match(T.text({ drug: "Lidocaine (lignocaine)", weight: "60", adr: "Plain", strength: "1%" }), /UK SmPC \/ BNF and BJA Education 2020/);
     assert.ok(data["la-doses"].notes.some((n) => /1\.5 mL\/kg IV over 1 min/.test(n) && /15 mL\/kg\/h/.test(n) && /30 mL\/kg\/h/.test(n) && /12 mL\/kg/.test(n)), "lipid rescue note");
 
     const flagged = (c) => K._mccdCheck({ c0: c, i0: "2 days" }).warnings.some((w) => /mode of dying or a vague term/.test(w));

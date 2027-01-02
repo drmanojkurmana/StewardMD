@@ -1,66 +1,7 @@
 {
- "v": 1,
+ "gen": "AI",
+ "minutes": 9,
  "module": "spl-burns-hand",
- "subject": "surgery",
- "title": "Burns resuscitation, excision-grafting and hand surgery",
- "minutes": 6,
- "steps": [
-  {
-   "tx": "**Assess** (**rule of nines** adult, **Lund-Browder** children, **first** epidermal painful, **second** blistered, **third** leathery painless, **inhalation** soot stridor carboxy, **TBSA** maps) with **resuscitation** (**Parkland 4 ml lactated Ringer per kg per percent**, half 8 hours, **urine 0.5 ml**, **MAP** 65, **cover** clean, **tetanus** updates) fluids; **transfer** (major 10 percent child, face hands feet perineum) criteria. Maps fluids.",
-   "say": "Nines Lund blisters leathery soot stridor is burns mapped: Parkland fours halves urine halves tetanus covers. Transfers major.",
-   "vis": null
-  },
-  {
-   "tx": "**Excision** (**early tangential** 3 to 5 days, **fascial** massive, **tourniquet** limbs bloodless, **tumescence** adrenaline, **STSG** 4 to 1 mesh, **Meek** wide, **allograft** sandwich, **cultured** epicel) with **escharotomy** (**circumferential** chest limbs, **compartments** pressures, **fasciotomy** calves) releases; **face hands** (sheet grafts, **splints** anti-contracture, **pressure** garments) prioritise. Days mesh.",
-   "say": "Dead sliced meshed sandwich cultured is excision grafting: chests limbs released pressures fasciotomise faces sheet splint. Early covers.",
-   "vis": {
-    "kind": "image",
-    "src": "v1/lessons/media/spl-burns-hand-fig1.webp",
-    "alt": "Diagram showing skin graft meshing, escharotomy incisions on torso and limbs, and depths of burn excision.",
-    "caption": "Burn excision, grafting, and escharotomy techniques",
-    "ar": 1.8349
-   }
-  },
-  {
-   "tx": "**Hand** (**zones** flexor 2 no mans land, **tendon** 4-strand Kessler early motion, **nerves** digital repair, **amputation** replant thumb multiple, **carpal** night splints release, **Dupuytren** fasciectomy) with **fractures** (**metacarpal** buddy straps, **scaphoid** snuffbox cast, **tendon** mallet splints, **nails** trephine) fixes; **therapy** (edema elevation, **motion** protocols) moves. Zones motion.",
-   "say": "No mans strands motions nerves replant thumbs nights release cords cut is hand: buddies snuffboxes mallets trephines fix. Therapists move.",
-   "vis": null
-  },
-  {
-   "tx": "**Scars** (**contracture** splints serial, **hypertrophic** pressure silicone, **keloid** ears sternum excise radiate, **Z-plasty** lengthens, **laser** redness) with **rehab** (physio OT, **psychology** trauma, **work** hardening, **school** returns) and **prevention** (smoke alarms, **first aid** cool 20 minutes) matures; **inhalation** (bronchoscopy, **100 percent** oxygen, **ventilation** lung protective) breathes. Cools prevent.",
-   "say": "Tight presses inject lengthens lasers reddens is scars: therapy trauma hardens schools return alarms cool twenties. Airways scope.",
-   "vis": {
-    "kind": "table",
-    "cols": [
-     "Burns hand",
-     "Pearl",
-     "Act"
-    ],
-    "rows": [
-     [
-      "Assess",
-      "Nines Lund",
-      "Parkland"
-     ],
-     [
-      "Excise",
-      "Days mesh",
-      "Release"
-     ],
-     [
-      "Hand",
-      "Zones motion",
-      "Splint"
-     ],
-     [
-      "Scars",
-      "Press inject",
-      "Cool"
-     ]
-    ]
-   }
-  }
- ],
  "quiz": [
   "bk2-pla-011",
   "bk2-pla-012",
@@ -73,23 +14,254 @@
   "bk2-pla-019",
   "bk2-pla-020"
  ],
- "src": [],
- "refs": [
-  "Plastic Surgery 5th Edition 2024 (topic map; text rewritten, no verbatim copy)"
+ "steps": [
+  {
+   "say": "The Rule of Nines estimates burnt surface area quickly at the bedside without any chart. The head and neck together form nine percent of the body surface. Each upper limb also forms nine percent of the total surface area. The trunk front and back each form eighteen percent of surface area. Each lower limb forms eighteen percent and the perineum forms one percent.",
+   "tx": "The **Rule of Nines** estimates the burnt **total body surface area** by dividing the body into regions that are multiples of nine percent. The head and neck together form nine percent and each upper limb forms nine percent. The front and back of the trunk form eighteen percent each and each lower limb forms eighteen percent. The perineum forms one percent and the total allows rapid bedside estimation.",
+   "vis": {
+    "alt": "Rule of Nines body map with head 9 percent, upper limbs 9 percent each, trunk front and back 18 percent each, lower limbs 18 percent each, and perineum 1 percent, beside burn depth panels.",
+    "ar": 1.8349,
+    "caption": "Rule of Nines map with depth panels. Paediatric adjustments are in the text, not on the drawing (StewardMD).",
+    "kind": "image",
+    "src": "v1/kb/media/thermal-burns-fig1.webp"
+   }
+  },
+  {
+   "say": "The Lund and Browder chart gives a fairer burn map for young children. A child carries a proportionally larger head surface than an adult carries. The lower limbs form a proportionally smaller share than they form in adults. The chart therefore prevents the adult nines from distorting the paediatric estimate.",
+   "tx": "The **Lund and Browder chart** refines burn estimation for **children**, whose body proportions differ clearly from those of adults. A child has a proportionally larger head surface area, so the adult rule overestimates trunk and limb shares. The lower limbs contribute a proportionally smaller share than they do in an adult. Using the chart therefore gives a fairer percentage for fluid calculation and referral decisions in paediatric burns.",
+   "vis": {
+    "cols": [
+     "Lund-Browder",
+     "Adjustment"
+    ],
+    "kind": "table",
+    "rows": [
+     [
+      "Population",
+      "Pediatric patients"
+     ],
+     [
+      "Head",
+      "Proportionally larger surface area share"
+     ],
+     [
+      "Lower limbs",
+      "Proportionally smaller share"
+     ]
+    ]
+   }
+  },
+  {
+   "say": "The Parkland formula prescribes four millilitres of lactated Ringer solution per kilogram for each percent of deep burn. Second and third degree burns alone form the percentage used in the calculation. The team gives the total volume across the first twenty four hours. The fluid replaces losses while capillary leak continues during the first day.",
+   "tx": "The **Parkland formula** prescribes four millilitres of **lactated Ringer solution** per kilogram of body weight for each percent of body surface burnt. Only **second and third degree burns** count toward the percentage used in the calculation. The total volume is given over the first twenty four hours after the burn. This formula fills the circulation while capillary leak continues through the first day.",
+   "vis": {
+    "cols": [
+     "Parkland",
+     "Dose"
+    ],
+    "kind": "table",
+    "rows": [
+     [
+      "Fluid",
+      "Lactated Ringer solution"
+     ],
+     [
+      "Dose",
+      "4 mL per kg per percent second and third-degree TBSA"
+     ],
+     [
+      "Window",
+      "First 24 hours post-burn"
+     ]
+    ]
+   }
+  },
+  {
+   "say": "The team gives half the Parkland volume during the first eight hours after injury. The remaining half runs slowly across the next sixteen hours of care. Front loading matches the early hours when capillary leak is greatest. The slower second half tapers support as the leak settles.",
+   "tx": "The Parkland plan gives **half the total volume** during the **first eight hours** after the burn injury occurs. The team gives the **remaining half** slowly across the next sixteen hours of resuscitation. Early front loading matches the early phase when capillary leak is greatest. The slower second half then tapers support as the leak begins to settle.",
+   "vis": {
+    "cols": [
+     "Parkland timing",
+     "Split"
+    ],
+    "kind": "table",
+    "rows": [
+     [
+      "First 8 hours",
+      "Half of the calculated 24-hour volume"
+     ],
+     [
+      "Next 16 hours",
+      "Remaining half, tapered resuscitation"
+     ]
+    ]
+   }
+  },
+  {
+   "say": "Hourly urine output shows whether burn resuscitation is adequate at the bedside. An adult should produce half a millilitre per kilogram every hour. A child under thirty kilograms should produce one millilitre per kilogram every hour. The kidneys report tissue perfusion hourly and guide further fluid titration.",
+   "tx": "Hourly **urine output** is the bedside guide that shows whether **resuscitation** is adequate during burn care. Adults should produce **0.5 millilitres per kilogram per hour** when perfusion is sufficient. Children under thirty kilograms should produce one millilitre per kilogram per hour. The kidneys therefore report tissue perfusion every hour and guide further fluid titration.",
+   "vis": {
+    "cols": [
+     "Urine target",
+     "Rate"
+    ],
+    "kind": "table",
+    "rows": [
+     [
+      "Adults",
+      "0.5 mL per kg per hour"
+     ],
+     [
+      "Children under 30 kg",
+      "1.0 mL per kg per hour"
+     ]
+    ]
+   }
+  },
+  {
+   "say": "The wound has three Jackson zones that predict tissue survival. The central zone of coagulation is irreversibly dead and cannot recover. The surrounding zone of stasis remains salvageable but deteriorates without good perfusion. The outer zone of hyperaemia shows reactive flushing and usually recovers fully.",
+   "tx": "The burn wound shows the three **Jackson zones**, which predict which tissue survives after injury. The central **zone of coagulation** is irreversibly necrotic and cannot recover. The surrounding **zone of stasis** is salvageable but deteriorates without good perfusion and wound care. The outer zone of hyperaemia shows reactive vasodilation and usually recovers fully.",
+   "vis": {
+    "cols": [
+     "Jackson zone",
+     "Fate"
+    ],
+    "kind": "table",
+    "rows": [
+     [
+      "Zone of coagulation",
+      "Central, irreversible necrosis"
+     ],
+     [
+      "Zone of stasis",
+      "Surrounding, salvageable but at risk"
+     ],
+     [
+      "Zone of hyperemia",
+      "Outer, reactive vasodilation"
+     ]
+    ]
+   }
+  },
+  {
+   "say": "Inhalation injury raises burn mortality well beyond skin loss alone. Facial burns with soot in the sputum or stridor mean the airway needs urgent attention. The airway swells quickly after such an injury develops. Early endotracheal intubation keeps the airway open before oedema closes the glottis.",
+   "tx": "**Inhalation injury** greatly increases mortality beyond the skin loss alone and demands early airway action. **Facial burns**, soot in the sputum, or stridor warn that the airway is swelling. The team should perform **early endotracheal intubation** before oedema closes the glottis. Waiting for complete obstruction makes intubation far harder and more dangerous.",
+   "vis": {
+    "cols": [
+     "Inhalation warning",
+     "Action"
+    ],
+    "kind": "table",
+    "rows": [
+     [
+      "Clues",
+      "Facial burns, soot in sputum, stridor"
+     ],
+     [
+      "Risk",
+      "Greatly increased burn mortality"
+     ],
+     [
+      "Airway",
+      "Early proactive endotracheal intubation"
+     ]
+    ]
+   }
+  },
+  {
+   "say": "Carbon monoxide binds haemoglobin and shifts the dissociation curve leftward. Tissues starve although the skin looks pink and readings seem reassuring. The team gives one hundred percent oxygen immediately by mask. Severe poisoning needs hyperbaric oxygen inside a chamber where available.",
+   "tx": "**Carbon monoxide poisoning** binds haemoglobin and shifts the **oxyhaemoglobin dissociation curve** to the left. Tissues starve although the skin looks pink and oxygen readings seem reassuring. Treatment gives **one hundred percent oxygen** by mask without delay. Severe poisoning needs hyperbaric oxygen inside a chamber where available.",
+   "vis": {
+    "cols": [
+     "CO poisoning",
+     "Care"
+    ],
+    "kind": "table",
+    "rows": [
+     [
+      "Effect",
+      "Oxyhemoglobin dissociation curve shifted left"
+     ],
+     [
+      "Mask",
+      "Pink skin with tissue hypoxia"
+     ],
+     [
+      "Treatment",
+      "100% normobaric oxygen, hyperbaric chamber for severe cases"
+     ]
+    ]
+   }
+  },
+  {
+   "say": "A circumferential full thickness burn acts like a tight tourniquet around a limb or chest. Emergency escharotomy within twelve hours cuts the leathery eschar open. The incision releases pressure before muscle dies inside tight compartments. Chest release also restores ventilation when constriction limits breathing.",
+   "tx": "A **circumferential full thickness burn** of a limb or chest acts like a tight tourniquet around tissues. Emergency **escharotomy** within the first twelve hours cuts the leathery eschar and releases pressure. Without release, **compartment syndrome** destroys muscle and chest constriction impairs ventilation. Early incision therefore frees compartments before muscle and lungs fail.",
+   "vis": {
+    "alt": "Diagram showing skin graft meshing, escharotomy incisions on torso and limbs, and depths of burn excision.",
+    "ar": 1.8349,
+    "caption": "Burn excision, grafting, and escharotomy techniques",
+    "kind": "image",
+    "src": "v1/lessons/media/spl-burns-hand-fig1.webp"
+   }
+  },
+  {
+   "tx": "This dissection maps the **flexor tendon zones** from forearm to fingertip and shows why zone injuries differ in difficulty. **Zone II** remains the hardest territory because both flexor tendons glide inside a tight fibro osseous sheath. The insets show a **Kessler core suture** reinforced by a running epitendinous suture. Examiners expect the zone, the repair principle, and the stiffness risk together.",
+   "say": "This dissection presents flexor tendon zones from the forearm to the fingertip. Zone two remains the hardest territory because both tendons glide inside a tight sheath. The insets show a Kessler core suture with a running epitendinous repair. The zone predicts repair difficulty and stiffness risk after injury.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/spl-burns-hand-gen1.webp",
+    "alt": "Palmar hand dissection marking flexor tendon zones I through V with Kessler core and epitendinous suture insets.",
+    "caption": "Hand dissection mapping flexor tendon zones with tendon repair insets. Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Acute burn resuscitation estimates area, then replaces fluid to a urine target. Rule of Nines assigns head and each arm 9%, each trunk side and each leg 18%, and perineum 1%. Parkland is 4 mL/kg per percent of second and third degree burn over 24 hours, half in the first 8 hours. Adults target 0.5 mL/kg hourly. Children under 30 kg need 1.0 mL/kg hourly. The Jackson stasis zone can still be saved. Soot or stridor needs early intubation. Carbon monoxide needs 100% oxygen.",
+   "say": "High-yield for the exam: Acute burn resuscitation estimates area, then replaces fluid to a urine target. Rule of Nines assigns head and each arm 9%, each trunk side and each leg 18%, and perineum 1%. Parkland is 4 mL/kg per percent of second and third degree burn over 24 hours, half in the first 8 hours. Adults target 0.5 mL/kg hourly. Children under 30 kg need 1.0 mL/kg hourly. The Jackson stasis zone can still be saved. Soot or stridor needs early intubation. Carbon monoxide needs 100% oxygen.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Head and arm",
+      "Each is 9% in adults"
+     ],
+     [
+      "Trunk and leg",
+      "Each side or leg is 18%"
+     ],
+     [
+      "Parkland dose",
+      "4 mL per kg per percent"
+     ],
+     [
+      "First half",
+      "Give in the first 8 hours"
+     ],
+     [
+      "Adult urine",
+      "0.5 mL per kg per hour"
+     ],
+     [
+      "Small child",
+      "1.0 mL/kg/h under 30 kg"
+     ],
+     [
+      "Zone of stasis",
+      "Salvageable if perfusion is kept"
+     ],
+     [
+      "Carbon monoxide",
+      "100% oxygen, hyperbaric if severe"
+     ]
+    ]
+   }
+  }
  ],
- "gen": "AI",
- "run": "books2-plas1",
- "model": "muse-wonder (local authoring, no external API)",
- "checks": {
-  "shape": true,
-  "numbers": true,
-  "drugs": true,
-  "verbatim": true,
-  "dashes": true,
-  "verify": true,
-  "redone": 0,
-  "dropped": 0,
-  "kbWords": 0,
-  "itemN": 10
- }
+ "subject": "ss-plastic-surgery",
+ "title": "Acute Burn Resuscitation, Parkland Formula and Inhalation Injury",
+ "v": 1
 }

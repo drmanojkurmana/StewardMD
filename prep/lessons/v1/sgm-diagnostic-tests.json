@@ -3,7 +3,7 @@
  "module": "sgm-diagnostic-tests",
  "subject": "ss-general-medicine",
  "title": "Evaluation of Diagnostic Tests",
- "minutes": 7,
+ "minutes": 8,
  "steps": [
   {
    "tx": "A **diagnostic test** is judged by how well it separates people with a disease from those without it. Its core properties are **sensitivity**, the proportion of diseased people who test positive, and **specificity**, the proportion of healthy people who test negative. A sensitive test is useful for ruling out disease when negative, while a specific test is useful for ruling in disease when positive. Both are intrinsic to the test and do not change with the population tested.",
@@ -127,6 +127,17 @@
    }
   },
   {
+   "tx": "The image shows a Fagan nomogram with three vertical scales for pretest probability, likelihood ratio and posttest probability joined by a straight red line. It demonstrates **Bayes theorem** in graphical form, converting **pretest probability** to odds, multiplying by the **likelihood ratio**, then reading the revised posttest probability. The tool makes test updating visual and exam friendly.",
+   "say": "The picture shows three upright scales for pretest probability, likelihood ratio and posttest probability with one straight line crossing them. It shows how the Fagan nomogram applies Bayes thinking without calculation. Read from the starting probability through the test strength to find the updated probability after the result.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/sgm-diagnostic-tests-gen1.webp",
+    "alt": "Three vertical nomogram scales for pretest probability likelihood ratio and posttest probability joined by a line shown.",
+    "caption": "Fagan nomogram linking pretest and posttest probability visually Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "**Screening** aims to detect disease early, but it can mislead. **Lead-time bias** makes survival appear longer simply because diagnosis is moved earlier, without any change in the course of disease. **Length-time bias** occurs because slowly progressing cases, which have a longer detectable preclinical phase, are over-represented among screen-detected cases. Both biases inflate apparent benefit, so a valid screening programme must be judged by mortality reduction in randomised trials, not by survival figures alone.",
    "say": "Screening aims to detect disease early, but it can mislead. Lead-time bias makes survival appear longer simply because diagnosis is moved earlier, without any change in the course of disease. Length-time bias occurs because slowly progressing cases, which have a longer detectable preclinical phase, are over-represented among screen-detected cases. Both biases inflate apparent benefit, so a valid screening programme must be judged by mortality reduction in randomised trials, not by survival figures alone.",
    "vis": {
@@ -174,6 +185,51 @@
      [
       "Negative predictive value",
       "All negative results"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Evaluation of diagnostic tests rests on sensitivity and specificity. Sensitivity is positives among diseased people and helps rule disease out when negative. Specificity is negatives among healthy people and helps rule disease in when positive. Predictive values shift with prevalence, whereas likelihood ratios do not. Bayes updates pretest odds by the likelihood ratio, which the Fagan nomogram draws. Lead time bias and length time bias make screening look better than it is.",
+   "say": "High-yield for the exam: Evaluation of diagnostic tests rests on sensitivity and specificity. Sensitivity is positives among diseased people and helps rule disease out when negative. Specificity is negatives among healthy people and helps rule disease in when positive. Predictive values shift with prevalence, whereas likelihood ratios do not. Bayes updates pretest odds by the likelihood ratio, which the Fagan nomogram draws. Lead time bias and length time bias make screening look better than it is.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Sensitivity",
+      "True positives over all diseased"
+     ],
+     [
+      "Specificity",
+      "True negatives over all healthy"
+     ],
+     [
+      "SnNout",
+      "Negative sensitive test helps rule out"
+     ],
+     [
+      "SpPin",
+      "Positive specific test helps rule in"
+     ],
+     [
+      "Predictive values",
+      "Depend strongly on prevalence"
+     ],
+     [
+      "Likelihood ratio",
+      "Does not depend on prevalence"
+     ],
+     [
+      "Fagan nomogram",
+      "Line from pretest through the ratio"
+     ],
+     [
+      "Screening traps",
+      "Lead time and length time bias"
      ]
     ]
    }

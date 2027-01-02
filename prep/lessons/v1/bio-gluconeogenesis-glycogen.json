@@ -3,7 +3,7 @@
  "module": "bio-gluconeogenesis-glycogen",
  "subject": "biochemistry",
  "title": "Gluconeogenesis, glycogen metabolism and glycogen storage disorders",
- "minutes": 7,
+ "minutes": 6,
  "steps": [
   {
    "tx": "Gluconeogenesis synthesizes glucose from non-carbohydrate precursors during fasting, overcoming three irreversible glycolytic steps using four specialized enzymes. **Pyruvate carboxylase** converts pyruvate to oxaloacetate in mitochondria, requiring biotin and acetyl-CoA. **Phosphoenolpyruvate carboxykinase** converts oxaloacetate to PEP in cytoplasm. **Fructose-1,6-bisphosphatase** bypasses phosphofructokinase-1, inhibited allosterically by AMP and fructose-2,6-bisphosphate. Finally, **glucose-6-phosphatase** in the endoplasmic reticulum releases free glucose into the systemic circulation.",
@@ -42,6 +42,17 @@
      ]
     ],
     "kind": "table"
+   }
+  },
+  {
+   "tx": "This figure gathers the **bypass enzymes** of gluconeogenesis with their hormonal controls beside the glycogen synthesis and breakdown cascade. Trace how glucagon and adrenaline oppose **insulin** at each regulatory step. Then use the disease panel to match **Von Gierke**, Cori, Pompe and McArdle disease to the blocked enzyme and its storage pattern.",
+   "say": "Start with the fasting logic that builds glucose from lactate, glycerol and amino acids. Follow each bypass around its blocked glycolytic step and note whether glucagon or insulin drives it. Then read the storage disease rows and link each missing enzyme to its accumulated pattern and leading symptom.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/bio-gluconeogenesis-glycogen-fig1.webp",
+    "alt": "Gluconeogenesis bypass enzymes with hormonal control, glycogen synthesis and breakdown, and glycogen storage disease types I, II, III and V with their enzyme defects and features.",
+    "caption": "Gluconeogenesis control points and glycogen storage disease types",
+    "ar": 1.3393
    }
   },
   {
@@ -144,6 +155,17 @@
    }
   },
   {
+   "tx": "The image shows an enlarged fatty liver packed with stored glycogen beside a hepatocyte where the G6PC step is blocked, with fasting hypoglycaemia plus lactic acidosis below. **Von Gierke disease** comes from deficient **glucose 6 phosphatase**, so the liver cannot release free glucose. Expect severe fasting **hypoglycaemia**, lactic acidosis, raised uric acid and lipids, and massive hepatomegaly without splenomegaly.",
+   "say": "Von Gierke disease reflects missing glucose 6 phosphatase, so glycogen builds up in the liver while blood glucose falls during fasting. The picture pairs the swollen liver and packed glycogen with low glucose, lactic acidosis and raised lipids. Cori disease by contrast gives milder hypoglycaemia with normal lactate.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/bio-gluconeogenesis-glycogen-gen1.webp",
+    "alt": "An enlarged liver and packed hepatocyte glycogen show blocked glucose release with fasting hypoglycaemia in Von Gierke disease.",
+    "caption": "Von Gierke disease with blocked glucose release and stored glycogen, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "**Pompe disease (type II)** is a lysosomal storage disorder caused by **lysosomal acid alpha-1,4-glucosidase deficiency**. Glycogen accumulates within lysosomes, causing hypertrophic cardiomyopathy, generalized hypotonia, and early infant death without hypoglycaemia. **McArdle disease (type V)** involves **muscle glycogen phosphorylase deficiency**. Patients develop painful exercise-induced muscle cramps, fatigue, and **myoglobinuria** causing red urine after strenuous exertion, with absent venous lactate elevation during ischaemic exercise testing.",
    "say": "Pompe disease involves lysosomal acid maltase deficiency, causing massive glycogen accumulation in the heart, leading to fatal infantile cardiomyopathy. McArdle disease involves muscle phosphorylase deficiency, causing exercise cramps, fatigue, and myoglobinuria without rise in blood lactate.",
    "vis": {
@@ -175,6 +197,51 @@
      ]
     ],
     "kind": "table"
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Gluconeogenesis bypasses irreversible glycolytic steps using pyruvate carboxylase, PEP carboxykinase, fructose-1,6-bisphosphatase, and glucose-6-phosphatase. Type I glycogen storage disease (Von Gierke) results from glucose-6-phosphatase deficiency, presenting with severe fasting hypoglycemia, hepatomegaly, lactic acidosis, and hyperuricemia. Type II (Pompe disease) involves lysosomal acid alpha-1,4-glucosidase deficiency, presenting with massive cardiomegaly and early infantile death.",
+   "say": "High-yield for the exam: Gluconeogenesis bypasses irreversible glycolytic steps using pyruvate carboxylase, PEP carboxykinase, fructose-1,6-bisphosphatase, and glucose-6-phosphatase. Type I glycogen storage disease Von Gierke results from glucose-6-phosphatase deficiency, presenting with severe fasting hypoglycemia, hepatomegaly, lactic acidosis, and hyperuricemia. Type II Pompe disease involves lysosomal acid alpha-1,4-glucosidase deficiency, presenting with massive cardiomegaly and early infantile death.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "First gluconeogenic bypass",
+      "Mitochondrial pyruvate carboxylase requires biotin and is allosterically activated by acetyl-CoA"
+     ],
+     [
+      "Rate-limiting GNG enzyme",
+      "Fructose-1,6-bisphosphatase-1, allosterically inhibited by fructose-2,6-bisphosphate and AMP"
+     ],
+     [
+      "Terminal glucose release",
+      "Glucose-6-phosphatase in endoplasmic reticulum of liver and kidney cortex"
+     ],
+     [
+      "Von Gierke (Type I) defect",
+      "Glucose-6-phosphatase deficiency causing severe fasting hypoglycemia, doll-like facies, and lactic acidosis"
+     ],
+     [
+      "Pompe (Type II) defect",
+      "Lysosomal acid maltase (alpha-1,4-glucosidase) deficiency causing hypertrophic cardiomyopathy and hypotonia"
+     ],
+     [
+      "Cori (Type III) defect",
+      "Debranching enzyme deficiency with accumulation of abnormally short outer glycogen branches"
+     ],
+     [
+      "McArdle (Type V) defect",
+      "Muscle glycogen phosphorylase deficiency causing exercise cramps and myoglobinuria"
+     ],
+     [
+      "Substrate for GNG",
+      "Glycerol, lactate, and glucogenic amino acids; acetyl-CoA cannot yield net glucose"
+     ]
+    ]
    }
   }
  ],

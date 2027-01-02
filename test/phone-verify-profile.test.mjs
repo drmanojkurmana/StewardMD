@@ -20,7 +20,8 @@ mock.module("../functions/_fbfirestore.js", {
 });
 mock.module("../functions/_fbadmin.js", { namedExports: { ...realAdmin, mergeUserClaims: async () => {}, getUserClaims: async () => ({}) } });
 mock.module("../functions/_lifecycle.js", { namedExports: { markPhoneVerified: async () => {}, checkPhoneAvailable: async () => ({ ok: true }), bindPhone: async () => ({ ok: true }) } });
-mock.module("../functions/_aibudget.js", { namedExports: { clearBudgetCache: async () => {} } });
+const realBudget = await import("../functions/_aibudget.js");
+mock.module("../functions/_aibudget.js", { namedExports: { ...realBudget, clearBudgetCache: async () => {} } });
 mock.module("../functions/_trial_ledger.js", { namedExports: { warmTrialMode: async () => "off", phoneTrialPatch: async () => ({}) } });
 
 const { onRequestPost } = await import("../functions/api/auth/[[path]].js");

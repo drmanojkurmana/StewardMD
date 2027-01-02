@@ -3,7 +3,7 @@
  "module": "ch-newborn",
  "subject": "child-health",
  "title": "Newborn care and resuscitation: high-yield essentials for exams",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "Most newborns breathe and cry within seconds of birth. Resuscitation begins with **drying**, warming, stimulation and positioning, then assessment of breathing, heart rate and colour. A baby who is apnoeic, gasping or has a **heart rate below 100 per minute** needs **positive pressure ventilation** (PPV) as the key intervention, because hypoxia is the usual cause of failure to breathe at birth.",
@@ -117,9 +117,65 @@
    }
   },
   {
+   "tx": "Developmental dysplasia of the **hip** is likelier after **breech presentation**, especially in girls. A click with asymmetric thigh folds suggests instability, though clicks alone are not always pathological. In young infants **ultrasound** is preferred because the cartilaginous socket stays invisible on plain film, as this view of the femoral head against the shallow bony roof shows. Repeat the examination and refer when signs persist.",
+   "say": "This hip ultrasound shows the femoral head seated against a shallow bony roof, which is why early scans matter. Breech birth and female sex raise the risk of hip dysplasia, and a click with uneven thigh folds suggests instability. Ultrasound suits young infants since cartilage stays invisible on plain film. Repeat the exam and refer if signs persist.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/ch-newborn-gen1.webp",
+    "alt": "Hip ultrasound showing the femoral head against a shallow bony roof with baseline and roof lines marked.",
+    "caption": "Infant hip ultrasound assessing the femoral head and bony roof. Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Vitamin K deficiency bleeding results from low stores at birth. Routine **prophylaxis** is offered to all newborns, usually as an intramuscular dose soon after birth. If parents decline, discuss the risks clearly, including late bleeding in breastfed babies, and document informed refusal. Coercion is not appropriate, and the baby should be offered oral alternatives where available.",
    "say": "Vitamin K deficiency bleeding results from low stores at birth. Routine prophylaxis is offered to all newborns, usually as an intramuscular dose soon after birth. If parents decline, discuss the risks clearly, including late bleeding in breastfed babies, and document informed refusal. Coercion is not appropriate, and the baby should be offered oral alternatives where available.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Newborn resuscitation starts by drying, warming, and stimulating. Apnoea or a heart rate below 100 needs positive-pressure ventilation. A rate still below 60 after 30 seconds of good breaths needs chest compressions and oxygen. Infants of diabetic mothers may need intravenous dextrose for hypoglycaemia. Breech birth and female sex raise hip dysplasia risk, best seen early on ultrasound. Offer vitamin K to every newborn and document any refusal.",
+   "say": "High-yield for the exam: Newborn resuscitation starts by drying, warming, and stimulating. Apnoea or a heart rate below 100 needs positive-pressure ventilation. A rate still below 60 after 30 seconds of good breaths needs chest compressions and oxygen. Infants of diabetic mothers may need intravenous dextrose for hypoglycaemia. Breech birth and female sex raise hip dysplasia risk, best seen early on ultrasound. Offer vitamin K to every newborn and document any refusal.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "First actions",
+      "Dry, warm, stimulate, position"
+     ],
+     [
+      "Start ventilation",
+      "Apnoea or heart rate below 100"
+     ],
+     [
+      "Add compressions",
+      "Rate below 60 after 30 seconds"
+     ],
+     [
+      "Oxygen then",
+      "With chest compressions"
+     ],
+     [
+      "Diabetic mother",
+      "Watch for hypoglycaemia"
+     ],
+     [
+      "Low glucose treatment",
+      "Intravenous dextrose"
+     ],
+     [
+      "Hip risk",
+      "Breech birth and female sex"
+     ],
+     [
+      "Early hip test",
+      "Ultrasound, not a plain film"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [],

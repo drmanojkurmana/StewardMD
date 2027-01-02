@@ -1,6 +1,7 @@
 {
   "id": "cutaneous_b_cell_lymphoma",
   "name": "cutaneous b cell lymphoma",
+  "hyTerms": ["clonal proliferation of B lymphocytes","t(14;18) BCL2 rearrangement","Leg-type diffuse large B-cell lymphoma","MUM1/IRF4","MYD88 mutation","NF-kB signalling","WHO-EORTC scheme","primary cutaneous marginal zone lymphoma","primary cutaneous follicle centre lymphoma","elderly women","red-blue tumours","BCL6","CD10","monotypic light-chain restriction","plasmacytic differentiation","FOXP1","Borrelia burgdorferi","anthracycline-based chemoimmunotherapy","systemic B symptoms","lactate dehydrogenase","reactive cutaneous lymphoid hyperplasia","Skin biopsy","CD79a","immunoglobulin heavy-chain gene rearrangement studies","PET-CT","Bone marrow aspirate and trephine","Cutaneous T-cell lymphoma","mycosis fungoides","Leukaemia cutis","Cutaneous plasmacytoma","low-dose radiotherapy","rituximab","anti-CD20 monoclonal antibody"],
   "aliases": [
     "primary cutaneous B-cell lymphoma",
     "CBCL",
@@ -116,6 +117,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of cutaneous b cell lymphoma."
+    },
+    {
+      "id": "cutaneous_b_cell_lymphoma-primary-cutaneous-b-cell-lymphoma-pcbcl-total-management-nccn-2026",
+      "title": "Primary Cutaneous B-Cell Lymphoma (PCBCL) Total Management (NCCN 2026)",
+      "page": "/kb/pathways/primary-cutaneous-b-cell-lymphoma-pcbcl-total-management-nccn-2026.html"
     }
   ],
   "tables": [
@@ -465,6 +471,20 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "cutaneous-b-cell-lymphoma-fig1",
+      "type": "image",
+      "title": "Cutaneous B-cell lymphoma histology panels",
+      "src": "v1/kb/media/cutaneous-b-cell-lymphoma-fig1.webp",
+      "alt": "Four-panel microscopy composite showing dense blue lymphoid infiltrate in skin at low and high magnification.",
+      "caption": "Four-panel H and E microscopy composite of skin showing a dense dermal B-lymphocyte infiltrate at low and high power with panel labels A to D.",
+      "ar": 1.5094,
+      "licence": "CC BY 4.0",
+      "author": "Lucioni, M. et al.",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:PCMZL._At_histological_evaluation,_this_lymphoma_shows_a_nodular_((A),_HE_2×)_or_a_diffuse_growth_pattern_((B).png"
     }
   ]
 }

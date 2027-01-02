@@ -1,6 +1,7 @@
 {
   "id": "proximal_renal_tubular_acidosis",
   "name": "Proximal Renal Tubular Acidosis (Type 2)",
+  "hyTerms": ["proximal convoluted tubule","normal anion gap","hyperchloraemic","bicarbonate reabsorptive threshold","Hypokalaemia","Fanconi syndrome","normoglycaemic glycosuria","phosphaturia","aminoaciduria","uricosuria","low-molecular-weight proteinuria","retinol-binding protein","Nephrocalcinosis","Rickets","osteomalacia","Cystinosis","SLC4A4","NBCe1","sodium-bicarbonate cotransporter","band keratopathy","Fractional excretion of bicarbonate","Urine pH","urine anion or osmolal gap","Leucocyte cystine assay","slit-lamp examination","carbonic anhydrase inhibitors","ifosfamide","tenofovir","potassium citrate","calcitriol","cysteamine"],
   "aliases": [
     "Type 2 renal tubular acidosis",
     "Proximal RTA",
@@ -112,6 +113,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of proximal renal tubular acidosis (type 2)."
+    },
+    {
+      "id": "proximal_renal_tubular_acidosis-distal-type-1-proximal-type-2-rta-total-management-kdigo-espn-erknet",
+      "title": "Distal (Type 1) & Proximal (Type 2) RTA Total Management (KDIGO / ESPN / ERKNet)",
+      "page": "/kb/pathways/distal-type-1-proximal-type-2-rta-total-management-kdigo-espn-erknet.html"
     }
   ],
   "tables": [
@@ -477,6 +483,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "proximal-renal-tubular-acidosis-fig1",
+      "type": "image",
+      "title": "Proximal Renal Tubular Acidosis",
+      "src": "v1/kb/media/proximal-renal-tubular-acidosis-fig1.webp",
+      "alt": "Proximal tubule cell solute transport diagram plus etiologies and treatment side panel.",
+      "caption": "Tubule reabsorption defect diagram with etiologies and treatment panel. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

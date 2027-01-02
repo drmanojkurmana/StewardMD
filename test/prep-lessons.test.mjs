@@ -78,14 +78,23 @@ test("boldHtml escapes and bolds; boldTerms lists the terms", () => {
   assert.equal(P.boldHtml("odd ** mark"), "odd ** mark");
   assert.deepEqual(P.boldTerms("**x** and **y z**"), ["x", "y z"]);
 });
-test("speeds cycle 0.75, 1, 1.25, 1.5; swipe needs a clear horizontal move", () => {
-  assert.deepEqual([0.75, 1, 1.25, 1.5].map(P.nextSpeed), [1, 1.25, 1.5, 0.75]);
+test("speeds cycle 0.75, 1, 1.25, 1.5, 1.75, 2; swipe needs a clear horizontal move", () => {
+  assert.deepEqual([0.75, 1, 1.25, 1.5, 1.75, 2].map(P.nextSpeed), [1, 1.25, 1.5, 1.75, 2, 0.75]);
+  assert.equal(P.speedLabel(2), "2x"); assert.equal(P.speedLabel(1.75), "1.75x");
   assert.equal(P.speedLabel(0.75), ".75x");
   assert.equal(P.swipeDir(-80, 10), 1); assert.equal(P.swipeDir(80, 10), -1);
   assert.equal(P.swipeDir(-40, 0), 0); assert.equal(P.swipeDir(-80, 70), 0);
 });
 test("pickQuiz keeps the lesson's order and skips missing ids", () => {
   assert.deepEqual(P.pickQuiz([{ id: "a" }, { id: "b" }], ["b", "x", "a"]).map((x) => x.id), ["b", "a"]);
+});
+
+test("checkLesson: up to 10 steps (room for an image step beside 8 text steps), never 11", () => {
+  const step = SAMPLE.steps.find((s) => s.vis && s.vis.kind === "image");
+  const les = (n) => Object.assign({}, SAMPLE, { steps: Array.from({ length: n }, () => step) });
+  assert.deepEqual(P.checkLesson(les(12)), []);
+  assert.ok(P.checkLesson(les(13)).includes("a lesson has 4 to 12 steps"));
+  assert.ok(P.checkLesson(les(3)).includes("a lesson has 4 to 12 steps"));
 });
 
 /* ---------------- the committed sample ---------------- */
@@ -95,7 +104,7 @@ test("sample lesson: drawable, hand-written, 3 quiz ids, every visual kind, in t
   assert.equal(SAMPLE.quiz.length, 3);
   assert.deepEqual([...new Set(SAMPLE.steps.map((s) => s.vis && s.vis.kind))].sort(), ["compare", "flow", "image", "table"]);
   const ix = JSON.parse(fs.readFileSync(join(ROOT, "prep/lessons/v1/index.json"), "utf8"));
-  assert.deepEqual(ix.modules["sur-breast-cancer"], { title: SAMPLE.title, minutes: SAMPLE.minutes, steps: SAMPLE.steps.length, gen: "hand" });
+  assert.deepEqual(ix.modules["sur-breast-cancer"], { title: SAMPLE.title, minutes: SAMPLE.minutes, steps: SAMPLE.steps.length, gen: "hand", module: SAMPLE.module });
   for (const s of SAMPLE.steps) if (s.vis && s.vis.kind === "image") assert.ok(fs.existsSync(join(ROOT, s.vis.src)), s.vis.src);
   assert.ok(!/[–—]/.test(JSON.stringify(SAMPLE)), "no em or en dash in app text");
 });
@@ -121,7 +130,33 @@ test("gate: no 12-word copy, no dash, only cleared images", () => {
   assert.match(G.gateStep(copy12, GROUND).join(), /copies 12/);
   assert.match(G.gateStep(step({ say: "Short — dashed" }), GROUND).join(), /dash/);
   assert.match(G.gateStep(step({ vis: { kind: "image", src: "assets/kardiox-learn/x.png", alt: "a", caption: "c" } }), GROUND).join(), /not cleared/);
+  assert.match(G.gateStep(step({ vis: { kind: "image", src: "https://stewardmd.in/api/prep/bank/v1/kb/media/achalasia-fig1.webp", alt: "a", caption: "c" } }), GROUND).join(), /not cleared/);
   assert.deepEqual(G.gateStep(step({ vis: { kind: "image", src: "prep/lessons/media/breast-t-size.svg", alt: "a", caption: "c" } }), GROUND), []);
+  for (const src of [
+    "v1/kb/media/achalasia-fig1.webp",
+    "v1/lessons/media/sgi-gi-physiology-nutrition-fig1.webp",
+    "clinix/media/practicals/surg-tub-minnesota-tube.webp",
+    "clinix/media/skills/skill-ix-surg-dysphagia_workup.webp",
+    "tokos/media/instruments/in-01.webp",
+    "clinix-barrelchest.jpg",
+  ]) assert.deepEqual(G.gateStep(step({ vis: { kind: "image", src, alt: "a", caption: "c" } }), GROUND), [], src);
+  assert.match(G.gateStep(step({ vis: { kind: "image", src: "prep/pearl-figs/pearl-heart-shunts.svg", alt: "a", caption: "c" } }), GROUND).join(), /not cleared/, "pearl SVGs stay rejected: not bundled by scripts/build-www.sh");
+});
+test("gate: narration must be full natural sentences, rejecting telegraphic chains", () => {
+  const good = "Monosaccharides cannot be hydrolysed into simpler sugars. They are classed as aldoses or ketoses by their carbonyl group.";
+  assert.deepEqual(G.checkNarration(good), []);
+
+  const shortAvg = "Small dogs bark. Cats run. Cows eat.";
+  assert.match(G.checkNarration(shortAvg).join(), /under 8 words/);
+
+  const museWonder = "Monitors rhythms causes teams is recognition: positions drop stops halt calls summon times stamp drills rehearse trolleys stock drugs draw airways plan records save defibrillators charge. Theatres arrest.";
+  assert.match(G.checkNarration(museWonder).join(), /plural-noun keyword chain/);
+
+  const museWonder2 = "BMIs feet neuros eyes is exam: kidneys swell skins mark DKAs breathe.";
+  assert.match(G.checkNarration(museWonder2).join(), /plural-noun keyword chain/);
+
+  const noVerb = "Standard preoperative risk stratification and comprehensive clinical assessment.";
+  assert.match(G.checkNarration(noVerb).join(), /no verb/);
 });
 test("grounding: citations and metadata are stripped", () => {
   assert.equal(G.stripCites("About 70% are 55 or older (Harrison 22e p.632)."), "About 70% are 55 or older.");
@@ -267,4 +302,134 @@ test("startPage: a link into the lesson opens at its step, a bad step keeps the 
   assert.equal(P.startPage(les, "x", 1), 1);
   assert.equal(P.startPage(les, undefined, 1), 1, "no step, no change");
   assert.equal(P.startPage(les, null, 0), 0);
+});
+
+test("narration: units and symbols are spoken as words, sentences are read one at a time", () => {
+  assert.equal(P.sayText("Give **TMP-SMX** 1500 mg daily, CD4+ > 200/uL and 7%."), "Give TMP-SMX 1500 milligrams daily, CD4+ greater than 200 per microlitre and 7 percent.");
+  assert.equal(P.sayText("1.5 mg/kg"), "1.5 milligrams per kilogram");
+  const c = P.sayChunks("Give TMP-SMX 1 DS tablet 3 times weekly. Atovaquone 1.5 g is the alternative, for example in adults. Done.");
+  assert.equal(c.length, 2, "a decimal never splits and a short tail joins the sentence before it");
+  assert.ok(c[0].endsWith("weekly.") && /1\.5 grams/.test(c[1]));
+  assert.deepEqual(P.sayChunks(""), []);
+});
+
+test("narration: the voice picker takes a premium or enhanced on-device English voice and never a network or robotic one", () => {
+  const v = (name, lang, id, local) => ({ name, lang, voiceURI: id, localService: local !== false });
+  const vs = [v("Rishi", "en-IN", "com.apple.voice.compact.en-IN.Rishi"), v("Eddy", "en-US", "com.apple.eloquence.en-US.Eddy"), v("Ava", "en-US", "com.apple.voice.premium.en-US.Ava"), v("Isha", "en-IN", "com.apple.voice.enhanced.en-IN.Isha"), v("Net", "en-IN", "premium-net", false)];
+  assert.equal(P.bestVoice(vs), 2, "premium US beats enhanced Indian (quality first)");
+  assert.equal(P.bestVoice(vs.slice(0, 2)), -1, "only compact and robotic voices: keep the system default");
+  assert.equal(P.bestVoice(vs.slice(3)), 0, "enhanced Indian is taken");
+  assert.equal(P.bestVoice(vs.slice(4)), -1, "a voice that needs the network is never used");
+  assert.equal(P.bestVoice([v("Hindi", "hi-IN", "com.apple.voice.premium.hi-IN.Lekha")]), -1);
+});
+
+test("read-along: the displayed text is split like the spoken text and never inside a bold term", () => {
+  const tx = "A lump goes through **triple assessment**: clinical examination, imaging and tissue diagnosis. Imaging is **mammography**, with ultrasound. A normal mammogram never clears a lump.";
+  const s = P.stepSentences(tx);
+  assert.ok(s.length >= 3);
+  assert.equal(s.join(" "), tx.replace(/\s+/g, " "), "nothing lost, nothing added");
+  for (const x of s) assert.equal((x.match(/\*\*/g) || []).length % 2, 0, "balanced bold: " + x);
+  assert.deepEqual(P.stepSentences(""), []);
+  assert.equal(P.stepSentences("One **bold. term** here. Another one follows now.").some((x) => (x.match(/\*\*/g) || []).length % 2), false);
+});
+
+test("read-along: spoken pieces are matched to displayed sentences by shared words, in order, even when the wording differs", () => {
+  const shown = ["Bleeding disorders split into primary haemostasis problems (platelets and von Willebrand factor) and secondary haemostasis problems.", "Warfarin reversal depends on bleeding severity.", "Life-threatening bleeding with an elevated INR needs an immediate prothrombin complex concentrate."];
+  const said = P.sayChunks("Bleeding disorders split into primary haemostasis problems, involving platelets and von Willebrand factor, and secondary haemostasis problems. Warfarin reversal depends on bleeding severity. Life-threatening bleeding with a raised INR needs an immediate prothrombin complex concentrate.");
+  assert.deepEqual(P.alignSay(said, shown), [0, 1, 2]);
+  const two = P.alignSay(["Warfarin reversal depends.", "On bleeding severity today.", "Life threatening bleeding with a raised INR."], shown.slice(1));
+  assert.deepEqual(two, [0, 0, 1]);
+  const m = P.alignSay(said, shown); for (let i = 1; i < m.length; i++) assert.ok(m[i] >= m[i - 1]);
+  assert.deepEqual(P.alignSay([], shown), []); assert.deepEqual(P.alignSay(said, []), []);
+});
+
+test("read-along: across the shipped lessons the spoken pieces always map in order to a displayed sentence", () => {
+  const dir = new URL("../prep/lessons/v1/", import.meta.url);
+  let steps = 0, bad = 0;
+  for (const f of fs.readdirSync(dir)) {
+    if (f === "index.json") continue;
+    let j; try { j = JSON.parse(fs.readFileSync(new URL(f, dir), "utf8")); } catch { continue; }
+    for (const st of j.steps || []) {
+      if (!st.say || !st.tx) continue; steps++;
+      const sents = P.stepSentences(st.tx), pieces = P.sayChunks(st.say), m = P.alignSay(pieces, sents);
+      const ok = m.length === pieces.length && m.every((k, i) => k >= 0 && k < sents.length && (!i || k >= m[i - 1]));
+      if (!ok) bad++;
+    }
+  }
+  assert.ok(steps > 5000, "steps checked: " + steps); assert.equal(bad, 0);
+});
+
+test("narration reads everything the step shows: the displayed text, then the visual, never the short stored script", () => {
+  const st = { tx: "**Mannitol** is freely filtered and not reabsorbed. It lowers intracranial pressure but is avoided in pulmonary oedema.", say: "Mannitol is an osmotic diuretic.",
+    vis: { kind: "table", cols: ["Drug", "Site", "Use"], rows: [["Mannitol", "Proximal tubule", "Raised **ICP**"], ["Furosemide", "Thick ascending limb", "Oedema"]] } };
+  const s = P.stepSay(st), all = s.tx.concat(s.vis).join(" ");
+  assert.match(s.tx.join(" "), /^Mannitol is freely filtered and not reabsorbed\. It lowers intracranial pressure but is avoided in pulmonary oedema\.$/);
+  assert.ok(!/osmotic diuretic/.test(all), "the stored summary is not what is read");
+  for (const w of ["Drug", "Site", "Use", "Mannitol", "Proximal tubule", "Raised ICP", "Furosemide", "Thick ascending limb", "Oedema"]) assert.ok(all.includes(w), w);
+  assert.ok(!/\*\*/.test(all));
+  assert.deepEqual(P.visSay(null), []);
+  const flow = P.visSay({ kind: "flow", nodes: [{ id: "a", label: "Lump", sub: "any age" }, { id: "b", label: "Triple assessment" }], edges: [["a", "b", "always"]] });
+  assert.deepEqual(flow, ["Lump, any age.", "Triple assessment.", "From Lump to Triple assessment, always."]);
+  assert.deepEqual(P.visSay({ kind: "compare", left: { title: "Benign", points: ["Mobile", "Smooth."] }, right: { title: "Malignant", points: ["Fixed"] } }), ["Benign.", "Mobile.", "Smooth.", "Malignant.", "Fixed."]);
+  assert.deepEqual(P.visSay({ kind: "image", src: "a.webp", alt: "x-ray", caption: "Chest film", marks: [{ x: 0.1, y: 0.1, label: "Hidden label" }] }), ["Chest film."], "labels behind a tap are not read out");
+  assert.deepEqual(P.visSay({ kind: "image", src: "a.webp", alt: "x", caption: "Cap", spot: { q: "Where is the fracture?", label: "Answer", why: "Because", box: [0, 0, 0.1, 0.1] } }), ["Where is the fracture?", "Cap."], "the spot answer is not given away");
+});
+
+test("narration covers the page in every bundled lesson: each word of the displayed text and of the visual is spoken", () => {
+  const dir = new URL("../prep/lessons/v1/", import.meta.url), W = (t) => new Set((String(t).toLowerCase().replace(/\*\*/g, "").match(/[a-z]{4,}/g) || []));
+  let steps = 0, low = 0;
+  for (const f of fs.readdirSync(dir)) {
+    if (!f.endsWith(".json") || f === "index.json") continue;
+    let l; try { l = JSON.parse(fs.readFileSync(new URL(f, dir), "utf8")); } catch (e) { continue; }
+    for (const st of l.steps || []) {
+      if (!st || !st.tx) continue; steps++;
+      const s = P.stepSay(st), said = W(s.tx.concat(s.vis).join(" ")), want = W(st.tx);
+      let hit = 0; for (const w of want) if (said.has(w)) hit++;
+      if (want.size && hit / want.size < 0.9) low++;
+    }
+  }
+  assert.ok(steps > 1000, "lessons read: " + steps);
+  assert.equal(low, 0, low + " steps where the voice drops over a tenth of the displayed words");
+});
+
+test("isNew: a lesson is new on the day it was added and for 45 days after, then not", () => {
+  const today = new Date(2026, 10, 13, 12, 0, 0);
+  const shift = (n) => {
+    const d = new Date(today);
+    d.setDate(d.getDate() - n);
+    const y = d.getFullYear(), m = d.getMonth() + 1, day = d.getDate();
+    return y + "-" + (m < 10 ? "0" : "") + m + "-" + (day < 10 ? "0" : "") + day;
+  };
+  assert.equal(P.isNew({ added: shift(0) }, today), true);
+  assert.equal(P.isNew({ added: shift(45) }, today), true);
+  assert.equal(P.isNew({ added: shift(46) }, today), false);
+  assert.equal(P.isNew({ added: shift(-1) }, today), false);
+  assert.equal(P.isNew({}, today), false);
+  assert.equal(P.isNew({ added: "2026/11/13" }, today), false);
+  assert.equal(P.isNew(null, today), false);
+});
+
+test("buildIndex keys each lesson file and copies module from the file", () => {
+  const dir = fs.mkdtempSync(join(os.tmpdir(), "lsn-ix-"));
+  const a = structuredClone(SAMPLE);
+  const b = structuredClone(SAMPLE);
+  b.module = a.module;
+  fs.writeFileSync(join(dir, "sur-breast-cancer.json"), JSON.stringify(a));
+  fs.writeFileSync(join(dir, "sur-breast-cancer-b.json"), JSON.stringify(b));
+  fs.writeFileSync(join(dir, "index.json"), JSON.stringify({ v: 1, modules: { "sur-breast-cancer": { title: "old", minutes: 1, steps: 1, gen: "AI", added: "2026-11-08", set: "keep", r: 2 } } }));
+  const ix = G.buildIndex(dir);
+  assert.equal(Object.keys(ix.modules).length, 2);
+  assert.equal(ix.modules["sur-breast-cancer"].module, a.module);
+  assert.equal(ix.modules["sur-breast-cancer-b"].module, a.module);
+  assert.equal(ix.modules["sur-breast-cancer"].added, "2026-11-08");
+  assert.equal(ix.modules["sur-breast-cancer"].set, "keep");
+  assert.equal(ix.modules["sur-breast-cancer"].r, 2);
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test("QUIZ_FROM: every lesson routed elsewhere names subject/module pairs", () => {
+  const P = req("../prep-lessons.js");
+  const keys = Object.keys(P.QUIZ_FROM);
+  assert.ok(keys.includes("son-bleomycin-infusion"));
+  for (const k of keys) for (const sm of P.QUIZ_FROM[k]) assert.match(sm, /^[a-z0-9-]+\/[a-z0-9-]+$/, k);
 });

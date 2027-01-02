@@ -1,6 +1,34 @@
 {
   "id": "posterior_vitreous_detachment",
   "name": "Posterior vitreous detachment",
+  "hyTerms": [
+    "vitreous liquefaction (synchysis)",
+    "posterior vitreous cortex",
+    "internal limiting membrane",
+    "vitreoretinal adhesion",
+    "vitreous base",
+    "lattice degeneration",
+    "retinal break",
+    "vitreous haemorrhage",
+    "Photopsiae",
+    "flashing lights (photopsia)",
+    "Weiss ring",
+    "pathognomonic",
+    "rhegmatogenous retinal detachment",
+    "tobacco dust",
+    "Shafer's sign",
+    "Pigmented cells in the anterior vitreous",
+    "curtain, shadow or progressive field defect",
+    "myopia",
+    "scleral indentation",
+    "Dilated slit-lamp biomicroscopy",
+    "B-scan ultrasonography",
+    "vitreomacular traction",
+    "laser retinopexy or cryotherapy",
+    "shower of new floaters",
+    "Vitreomacular traction syndrome",
+    "floaters"
+  ],
   "aliases": [
     "PVD",
     "acute posterior vitreous detachment",
@@ -107,6 +135,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of posterior vitreous detachment."
+    },
+    {
+      "id": "posterior_vitreous_detachment-posterior-vitreous-detachment-total-management-aao-ppp-2024-rcophth-aios",
+      "title": "Posterior Vitreous Detachment Total Management (AAO PPP 2024 / RCOphth / AIOS)",
+      "page": "/kb/pathways/posterior-vitreous-detachment-total-management-aao-ppp-2024-rcophth-aios.html"
     }
   ],
   "tables": [
@@ -485,6 +518,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "posterior-vitreous-detachment-fig1",
+      "type": "image",
+      "title": "Posterior Vitreous Detachment Anatomy",
+      "src": "v1/kb/media/posterior-vitreous-detachment-fig1.webp",
+      "alt": "Sagittal eye section with liquefaction, shrunken detaching vitreous, Weiss ring, traction, tear, flashes, and labeled layers",
+      "caption": "Vitreous syneresis, detachment, traction, and tear. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

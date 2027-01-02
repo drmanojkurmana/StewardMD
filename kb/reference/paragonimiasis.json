@@ -1,6 +1,7 @@
 {
   "id": "paragonimiasis",
   "name": "Paragonimiasis",
+  "hyTerms": ["metacercariae","paired adult flukes","fibrous cysts","cerebral involvement","lung flukes","Paragonimus","P. westermani","freshwater crabs","crayfish","paratenic hosts","migratory subcutaneous swellings","parasitic cysts","rusty-brown or blood-streaked sputum","cerebral paragonimiasis","seizures","focal deficits","space-occupying lesions","operculated eggs","eosinophilia","ring shadows","pleural effusion","Praziquantel","corticosteroid cover","raised intracranial pressure","Massive or persistent haemoptysis","empyema","anti-TB therapy","smear-negative tuberculosis","Serology","Pulmonary tuberculosis","Bronchiectasis","Lung abscess","necrotising pneumonia","Bronchogenic carcinoma","Neurocysticercosis","triclabendazole","Adjunctive corticosteroids","Anticonvulsants"],
   "aliases": [
     "Paragonimus westermani",
     "lung fluke infection",
@@ -109,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of paragonimiasis."
+    },
+    {
+      "id": "paragonimiasis-paragonimiasis-lung-fluke-total-management-who-cdc-icmr-india",
+      "title": "Paragonimiasis (Lung Fluke) Total Management (WHO / CDC / ICMR India)",
+      "page": "/kb/pathways/paragonimiasis-lung-fluke-total-management-who-cdc-icmr-india.html"
     }
   ],
   "tables": [
@@ -156,11 +162,6 @@
       "id": "c1",
       "label": "Manson's Tropical Diseases / Mandell, Douglas and Bennett's Principles and Practice of Infectious Diseases",
       "kind": "entry"
-    },
-    {
-      "id": "c2",
-      "label": "Tables PDF, Table 219-1",
-      "kind": "user-supplied"
     }
   ],
   "valueTables": [
@@ -680,6 +681,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "paragonimiasis-fig1",
+      "type": "image",
+      "title": "Paragonimiasis pulmonary pathology and lifecycle",
+      "src": "v1/kb/media/paragonimiasis-fig1.webp",
+      "alt": "Anatomical cross section of lung with cystic fluke cavities producing rusty hemoptysis, accompanied by depictions of an infective crab host and operculated egg.",
+      "caption": "Illustration showing lung flukes within pulmonary cyst, hemoptysis, freshwater crab, and operculated egg. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

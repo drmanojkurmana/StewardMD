@@ -151,5 +151,19 @@
       { values: { condition: "iron_def", method: "chc" }, expect: { value: 1, band: "normal" } }
     ]
   };
+  // Every method for one condition, for the Clinic's "Contraception by condition" table. Same data as compute, nothing new.
+  // Returns {ok, condition: {en, hi}, cells: [{method, label: {en, hi}, i, c, star, top, band}]}; a method the chart does not
+  // classify for this row has i = null.
+  M.matrix = function (condition) {
+    var r = byId[condition];
+    if (!r) return bad("Choose a condition from the list.", "सूची से स्थिति चुनें।");
+    return { ok: true, condition: { en: r[1], hi: r[2] }, cells: METHODS.map(function (m, k) {
+      var raw = r[3 + k];
+      if (raw === null) return { method: m[0], label: { en: m[1], hi: m[2] }, i: null, c: null, star: false, top: null, band: null };
+      var x = cell(raw), t = Math.max(top(x.i), top(x.c));
+      return { method: m[0], label: { en: m[1], hi: m[2] }, i: x.i, c: x.c, star: x.star, top: t, band: t === 1 ? "normal" : t === 4 ? "danger" : "caution" };
+    }) };
+  };
+  M.categories = CAT;
   return M;
 });

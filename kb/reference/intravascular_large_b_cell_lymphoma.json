@@ -1,6 +1,7 @@
 {
   "id": "intravascular_large_b_cell_lymphoma",
   "name": "Intravascular large B-cell lymphoma",
+  "hyTerms": ["CD20-positive large B-cells","haemophagocytic syndrome","fever of unknown origin","lactate dehydrogenase","Skin biopsy","blind skin biopsy","rituximab","anthracycline based regimen","high dose systemic methotrexate","intrathecal chemotherapy","tumor lysis syndrome prophylaxis","CAR T-cell therapy","allogeneic transplant","thrombocytopenia","anaemia","stroke-like episodes","multi-infarct disease","polyarteritis nodosa","Thrombotic microangiopathy","hepatosplenomegaly","cytopenias","Ferritin, triglycerides, and fibrinogen","PET-CT","adhesion molecules","small vessels"],
   "aliases": [
     "IVLBCL",
     "angiotropic large cell lymphoma",
@@ -115,6 +116,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of intravascular large b-cell lymphoma."
+    },
+    {
+      "id": "intravascular_large_b_cell_lymphoma-intravascular-large-b-cell-lymphoma-ivlbcl-total-management-nccn-2026",
+      "title": "Intravascular Large B-Cell Lymphoma (IVLBCL) Total Management (NCCN 2026)",
+      "page": "/kb/pathways/intravascular-large-b-cell-lymphoma-ivlbcl-total-management-nccn-2026.html"
     }
   ],
   "tables": [
@@ -455,6 +461,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "intravascular-large-b-cell-lymphoma-fig1",
+      "type": "image",
+      "title": "Intravascular Large B-Cell Lymphoma Histology",
+      "src": "v1/kb/media/intravascular-large-b-cell-lymphoma-fig1.webp",
+      "alt": "Cutaway diagram and histological circular inset of a blood vessel with its lumen packed with large atypical malignant lymphocytes.",
+      "caption": "Diagram and histology cross section showing malignant lymphocytes occluding a vascular lumen. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

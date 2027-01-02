@@ -2,7 +2,7 @@
  "module": "phy-vision",
  "subject": "physiology",
  "title": "Photoreceptor phototransduction, dark current and visual processing",
- "minutes": 6,
+ "minutes": 5,
  "refs": [
   "Guyton and Hall Textbook of Medical Physiology",
   "Kandel's Principles of Neural Science"
@@ -73,6 +73,17 @@
    }
   },
   {
+   "tx": "A photon strikes **rhodopsin** in the disc membrane and flips its retinal switch, which activates the G protein **transducin**. Transducin turns on phosphodiesterase, an enzyme that breaks down cyclic GMP. As cyclic GMP falls, sodium channels in the outer segment close and the cell hyperpolarises. This light driven shutdown of entering positive charge lowers glutamate release onto the next retinal neurons.",
+   "say": "Light hits rhodopsin in the rod disc membrane and flips its retinal from one form to another. The activated pigment switches on transducin, which stimulates phosphodiesterase to chew up cyclic GMP. With less cyclic GMP around, sodium channels in the outer segment shut, the membrane hyperpolarises, and glutamate release onto bipolar cells falls. That drop in transmitter is the light signal.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/phy-vision-gen1.webp",
+    "alt": "The rendering shows photon activated rhodopsin driving transducin and phosphodiesterase to close sodium channels in a rod.",
+    "caption": "Molecular view of light triggered channel closure in a rod outer segment, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Retinal bipolar cells process reduced glutamate release through two opposite pathways, creating **center-surround receptive fields**. On-center bipolar cells express metabotropic mGluR6 receptors that invert the signal: light-induced glutamate reduction relieves inhibition, depolarizing on-bipolar cells. Off-center bipolar cells express ionotropic AMPA receptors that hyperpolarize upon light. Horizontal cells provide lateral inhibition across neighboring photoreceptors, enhancing contrast detection and spatial edge definition.",
    "say": "Retinal bipolar cells process reduced glutamate release through two opposite pathways, creating center-surround receptive fields. On-center bipolar cells express metabotropic receptors, depolarizing in response to light. Off-center bipolar cells express ionotropic receptors, hyperpolarizing with light. Horizontal cells provide lateral inhibition, enhancing edge detection.",
    "vis": {
@@ -80,6 +91,51 @@
     "src": "prep/lessons/media/ap-eye-gross.webp",
     "alt": "Photoreceptor phototransduction cascade",
     "caption": "Schematic detailing rhodopsin photoisomerization, transducin activation, cGMP phosphodiesterase cleavage and bipolar cell signaling."
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Rods carry rhodopsin for dim light without color. Cones carry photopsins for sharp, trichromatic vision, and the fovea contains only cones. Darkness sustains the **dark current**, so photoreceptors stay depolarized and release glutamate. Light flips retinal, activates **transducin**, and phosphodiesterase destroys cyclic GMP. Channels close, the cell hyperpolarizes, and glutamate falls. On-center bipolar cells then depolarize through mGluR6. Off-center cells hyperpolarize through AMPA receptors. Horizontal cells add lateral inhibition.",
+   "say": "High-yield for the exam: Rods carry rhodopsin for dim light without color. Cones carry photopsins for sharp, trichromatic vision, and the fovea contains only cones. Darkness sustains the dark current, so photoreceptors stay depolarized and release glutamate. Light flips retinal, activates transducin, and phosphodiesterase destroys cyclic GMP. Channels close, the cell hyperpolarizes, and glutamate falls. On-center bipolar cells then depolarize through mGluR6. Off-center cells hyperpolarize through AMPA receptors. Horizontal cells add lateral inhibition.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "Rods",
+      "Rhodopsin, dim light, no color"
+     ],
+     [
+      "Cones",
+      "Photopsins, acuity, and color"
+     ],
+     [
+      "Fovea",
+      "Packed cones, no overlying layers"
+     ],
+     [
+      "Dark current",
+      "Open channels and tonic glutamate"
+     ],
+     [
+      "Light enzyme path",
+      "Retinal flip, transducin, phosphodiesterase"
+     ],
+     [
+      "Light result",
+      "Channels close and glutamate falls"
+     ],
+     [
+      "On-center bipolar",
+      "mGluR6 depolarizes as glutamate falls"
+     ],
+     [
+      "Off-center bipolar",
+      "AMPA receptors hyperpolarize in light"
+     ]
+    ]
    }
   }
  ],

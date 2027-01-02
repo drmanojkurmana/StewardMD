@@ -1,6 +1,7 @@
 {
   "id": "oculocutaneous_albinism_type_3",
   "name": "Oculocutaneous albinism type 3",
+  "hyTerms": ["TYRP1","chromosome 9","tyrosinase-related protein 1","eumelanin","phaeomelanin","rufous","reddish-bronze","ginger-red skin","blue-to-hazel irides","foveal hypoplasia","nystagmus","MC1R","Constitutional red-hair phenotype","Ocular albinism","GPR143","autosomal recessive","cutaneous malignancy","Visual evoked potentials","Optical coherence tomography","Hermansky-Pudlak","Chediak-Higashi syndromes"],
   "aliases": [
     "OCA3",
     "TYRP1 albinism",
@@ -27,12 +28,12 @@
     "pathophysiology": "OCA3 arises from loss-of-function variants in TYRP1 on chromosome 9, encoding tyrosinase-related protein 1. TYRP1 functions within the melanosome to stabilise tyrosinase and to catalyse a step in the eumelanin (brown-black pigment) synthetic pathway. Deficient TYRP1 activity therefore selectively curtails eumelanin production while red-yellow phaeomelanin is relatively spared, generating the characteristic rufous colouring of skin and hair. Because some pigment is retained and the ocular pathway is less severely disrupted than in tyrosinase-negative albinism, ophthalmic features such as foveal hypoplasia, nystagmus and chiasmal misrouting are variable and sometimes mild.",
     "additionalDifferentials": [
       "Oculocutaneous albinism type 1 (TYR).",
-      "Oculocutaneous albinism type 2 (OCA2 gene) — pigment-permitting phenotype.",
+      "Oculocutaneous albinism type 2 (OCA2 gene): pigment-permitting phenotype.",
       "Oculocutaneous albinism type 4 (SLC45A2).",
       "Constitutional red-hair phenotype due to MC1R variants without albinism.",
       "Ocular albinism (GPR143).",
       "Other OCA subtypes such as OCA6 and OCA7.",
-      "Syndromic albinism — Hermansky-Pudlak and Chediak-Higashi syndromes."
+      "Syndromic albinism: Hermansky-Pudlak and Chediak-Higashi syndromes."
     ],
     "additionalInvestigations": [
       "Ophthalmological assessment including acuity, nystagmus and iris transillumination.",
@@ -476,6 +477,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "oculocutaneous-albinism-type-3-fig1",
+      "type": "image",
+      "title": "Oculocutaneous albinism type 3 features",
+      "src": "v1/kb/media/oculocutaneous-albinism-type-3-fig1.webp",
+      "alt": "Illustration detailing oculocutaneous albinism type 3, including a mutated chromosome, melanocyte with reddish-brown melanosomes, cross section of copper-red skin with hair, and an eye showing iris transillumination.",
+      "caption": "Medical illustration showing TYRP1 mutation, brown melanosomes, reddish skin, and iris transillumination. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

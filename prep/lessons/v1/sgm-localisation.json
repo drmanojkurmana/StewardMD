@@ -3,7 +3,7 @@
  "module": "sgm-localisation",
  "subject": "ss-general-medicine",
  "title": "Neuroanatomical localisation and neurological examination",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "Localisation starts with one question: where is the lesion along the neuraxis? **Upper motor neurons** lie in the cortex and descending tracts; **lower motor neurons** are the anterior horn cells and peripheral nerves. UMN lesions give spasticity, hyperreflexia, clonus, extensor plantar responses and a Hoffmann sign, with no fasciculation or atrophy. LMN lesions give flaccidity, fasciculation, atrophy and reduced reflexes. Fasciculation is absent in pure UMN disease.",
@@ -100,6 +100,17 @@
    }
   },
   {
+   "tx": "The image pairs a midbrain section with a medulla section. On the left, the **Weber** lesion interrupts the third nerve fascicle with weakness on the opposite side through the corticospinal tract. On the right, the **Wallenberg** lesion involves the Horner pathway with spinothalamic tract signs. The **crossed** pattern with cranial signs on one side and body signs on the other points to the brainstem level during exams.",
+   "say": "Look at the two sections side by side. The midbrain lesion explains a third nerve palsy on the same side with weakness on the other side. The medullary lesion explains Horner signs plus facial pain loss on the same side with body pain loss on the other side. That crossed layout is the clue that the lesion sits in the brainstem, so match each cranial sign with the opposite body finding to name Weber or Wallenberg.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/sgm-localisation-gen1.webp",
+    "alt": "The image shows a midbrain section labelled Weber with third nerve and corticospinal involvement beside a medulla section labelled Wallenberg with Horner plus sensory tract involvement.",
+    "caption": "Weber and Wallenberg lesions with labelled tracts, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Dermatomes and cortical signs help place the lesion. Each spinal level maps to a skin territory, so a sensory level on the trunk points to the cord segment. **Gerstmann syndrome** from a dominant parietal lesion, usually the angular gyrus, gives agraphia, acalculia, finger agnosia and left-right confusion. Examination should check tone, reflexes, plantar response, power in myotomes, and sensation across dermatomes, then match the pattern to one anatomical level.",
    "say": "Dermatomes and cortical signs help place the lesion. Each spinal level maps to a skin territory, so a sensory level on the trunk points to the cord segment. Gerstmann syndrome from a dominant parietal lesion, usually the angular gyrus, gives agraphia, acalculia, finger agnosia and left-right confusion. Examination should check tone, reflexes, plantar response, power in myotomes, and sensation across dermatomes, then match the pattern to one anatomical level.",
    "vis": null
@@ -113,6 +124,51 @@
     "alt": "Flowchart showing steps to localize neurological lesions: UMN/LMN, crossing deficits, then matching signs to brainstem, spinal cord, or cortical levels.",
     "caption": "Systematic approach to neuroanatomical lesion localization",
     "ar": 1.8349
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: First separate upper from lower motor neuron signs, then use crossing to place the lesion. Forehead sparing means an upper motor neuron facial lesion. Crossed signs point to brainstem, and Gerstmann syndrome localises to dominant angular gyrus.",
+   "say": "High-yield for the exam: First separate upper from lower motor neuron signs, then use crossing to place the lesion. Forehead sparing means an upper motor neuron facial lesion. Crossed signs point to brainstem, and Gerstmann syndrome localises to dominant angular gyrus.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "UMN pattern",
+      "Spastic, brisk reflexes, extensor plantar"
+     ],
+     [
+      "LMN pattern",
+      "Flaccid, wasting, fasciculations present"
+     ],
+     [
+      "Fasciculations in pure UMN",
+      "Absent, classic exam trap"
+     ],
+     [
+      "Corticospinal decussation site",
+      "Lower medulla, weakness contralateral"
+     ],
+     [
+      "UMN facial lesion",
+      "Forehead spared, lower face weak"
+     ],
+     [
+      "Weber syndrome",
+      "Ipsilateral third palsy, contralateral hemiplegia"
+     ],
+     [
+      "Wallenberg artery",
+      "Posterior inferior cerebellar artery"
+     ],
+     [
+      "Gerstmann syndrome site",
+      "Dominant parietal angular gyrus"
+     ]
+    ]
    }
   }
  ],

@@ -1,6 +1,7 @@
 {
   "id": "arrhythmogenic_right_ventricular_cardiomyopathy",
   "name": "Arrhythmogenic right ventricular cardiomyopathy",
+  "hyTerms": ["progressively replaces right ventricular myocardium","sudden death in athletes","autosomal dominant","plakophilin-2 (PKP2)","desmoglein-2 and desmocollin-2","right precordial leads","epsilon wave","Task Force Criteria","major and minor criteria","right ventricular dilatation","fibrofatty infiltration","exercise restriction","implantable cardioverter defibrillator","Intense endurance exercise accelerates disease progression","aborted sudden cardiac death","left bundle branch block morphology","Family history of premature sudden death","benign idiopathic outflow tract tachycardia","athlete's heart remodelling","Signal-averaged ECG to detect late potentials","prolonged terminal activation","cascade family screening","Idiopathic right ventricular outflow tract tachycardia","Brugada syndrome","Beta-blockers as first-line antiarrhythmic therapy","sotalol or amiodarone","frequently requiring an epicardial approach","advanced heart failure evaluation and transplantation","vigorous exercise","re-entry circuits"],
   "aliases": [
     "ARVC",
     "ARVD",
@@ -60,13 +61,15 @@
     ],
     "references": [
       "Revised Task Force Criteria for the diagnosis of arrhythmogenic right ventricular cardiomyopathy",
-      "Braunwald's Heart Disease: A Textbook of Cardiovascular Medicine"
+      "Braunwald's Heart Disease: A Textbook of Cardiovascular Medicine",
+      "Cadrin-Tourigny J, Bosman LP, Nozza A, et al. A new prediction model for ventricular arrhythmias in arrhythmogenic right ventricular cardiomyopathy. Eur Heart J 2019;40:1850-1858 (retracted and republished 2022)",
+      "Arbelo E, Protonotarios A, Gimeno JR, et al. 2023 ESC Guidelines for the management of cardiomyopathies. Eur Heart J 2023;44:3503-3626"
     ],
     "crossLinks": [],
     "management": [
       "Restrict competitive and endurance exercise, which aggravates desmosomal injury and accelerates disease progression",
       "Beta-blockers as first-line antiarrhythmic therapy, with sotalol or amiodarone added for ventricular arrhythmia",
-      "Implantable cardioverter-defibrillator for secondary prevention and for primary prevention in patients with high arrhythmic risk",
+      "Implantable cardioverter-defibrillator for secondary prevention, and for primary prevention when arrhythmic risk is high, estimating 5-year risk with the validated ARVC risk calculator (endorsed by the ESC 2023 cardiomyopathy guideline) alongside syncope, ventricular ectopy burden, non-sustained VT and ventricular function",
       "Catheter ablation, frequently requiring an epicardial approach, for recurrent ventricular tachycardia",
       "Guideline-directed heart failure therapy for progressive right or biventricular dysfunction",
       "Surveillance with ECG, ambulatory monitoring, echocardiography and cardiac MRI to quantify arrhythmia and structural change",
@@ -112,6 +115,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of arrhythmogenic right ventricular cardiomyopathy."
+    },
+    {
+      "id": "arrhythmogenic_right_ventricular_cardiomyopathy-arrhythmogenic-right-ventricular-cardiomyopathy-total-management-esc-2023-hrs",
+      "title": "Arrhythmogenic Right Ventricular Cardiomyopathy Total Management (ESC 2023 / HRS)",
+      "page": "/kb/pathways/arrhythmogenic-right-ventricular-cardiomyopathy-total-management-esc-2023-hrs.html"
     }
   ],
   "tables": [
@@ -486,6 +494,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "arrhythmogenic-right-ventricular-cardiomyopathy-fig1",
+      "type": "image",
+      "title": "ARVC ECG and MRI",
+      "src": "v1/kb/media/arrhythmogenic-right-ventricular-cardiomyopathy-fig1.webp",
+      "alt": "ECG strips showing epsilon waves and T wave inversion plus cardiac MRI showing fibrofatty right ventricular replacement.",
+      "caption": "ECG epsilon waves with V1-V3 inversion and MRI fibrofatty RV replacement. Illustration: StewardMD original.",
+      "ar": 1.3405
     }
   ]
 }

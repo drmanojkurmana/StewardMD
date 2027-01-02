@@ -3,7 +3,7 @@
  "module": "ahs-venous",
  "subject": "adult-health-surgery",
  "title": "Venous Disease: Chronic Venous Insufficiency and Venous Ulcers",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "Chronic venous disease spans a spectrum from **telangiectasias** and reticular veins, through varicose veins, to chronic venous insufficiency with oedema, skin changes and ulceration. The core problem is sustained venous hypertension from reflux, obstruction, or calf-muscle pump failure. Raised venous pressure forces fluid and blood elements into the limb tissues, which drives the clinical picture.",
@@ -90,6 +90,17 @@
    }
   },
   {
+   "tx": "Core investigation is venous duplex scanning, which maps **reflux** and obstruction before any compression. The colour Doppler frame shows bright flow reversal at the saphenofemoral junction with thickened **valve leaflets** typical of **post thrombotic syndrome**. Such deep vein valve damage explains why ulceration usually reflects deep disease, and compression follows only once arterial disease is excluded.",
+   "say": "The key scan for leg vein disease is duplex ultrasound, which traces backward flow and blockages before any pressure bandage is used. This colour frame shows reversed flow at the groin junction with scarred valve flaps from an old clot. Damage of this kind in the deep veins is what usually drives ulcers, so compression starts only after poor arterial supply has been ruled out.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/ahs-venous-gen1.webp",
+    "alt": "Colour Doppler frame shows reversed flow at the groin junction with scarred valve flaps.",
+    "caption": "Doppler scan showing reflux with damaged valves, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Recurrence is common after **surgical stripping**, with up to half of patients developing recurrent varicose veins within five years. **Endovenous thermal ablation** performs better, keeping occlusion above roughly 90 per cent at one and five years. **Sclerotherapy** sits lower, around 81 and 74 per cent. Because **chronic venous disease** relapses without ongoing compression and risk-factor control, long-term review remains essential.",
    "say": "Recurrence is common after surgical stripping, with up to half of patients developing recurrent varicose veins within five years. Endovenous thermal ablation performs better, keeping occlusion above roughly ninety per cent at one and five years. Sclerotherapy sits lower, at around eighty-one and seventy-four per cent. Because chronic venous disease relapses without ongoing compression and risk-factor control, long-term review remains essential.",
    "vis": {
@@ -117,6 +128,51 @@
    "tx": "Exam point: always distinguish acute unilateral swelling from **deep vein thrombosis** before diagnosing chronic venous insufficiency. Duration of oedema helps. Also exclude heart failure, hypoalbuminaemia and myxoedema for bilateral swelling. No drugs are approved for chronic venous insufficiency in the US, and evidence for herbal supplements is weak.",
    "say": "Exam point: always distinguish acute unilateral swelling from deep vein thrombosis before diagnosing chronic venous insufficiency. The duration of oedema helps. For bilateral swelling, exclude heart failure, hypoalbuminaemia and myxoedema. No drugs are approved for chronic venous insufficiency in the United States, and evidence for herbal supplements is weak.",
    "vis": null
+  },
+  {
+   "tx": "**High-yield for the exam**: Chronic venous disease is driven by sustained **venous hypertension** from reflux, obstruction or calf muscle pump failure. CEAP grade C6 is an active venous ulcer. Check the ankle-brachial pressure index before compression, and use duplex to map reflux and obstruction. Biopsy an atypical or non-healing ulcer to exclude Marjolin ulcer. Ulceration usually reflects deep-vein disease, including post-thrombotic syndrome. Distinguish acute unilateral swelling from deep vein thrombosis before diagnosing chronic insufficiency.",
+   "say": "High-yield for the exam: Chronic venous disease is driven by sustained venous hypertension from reflux, obstruction or calf muscle pump failure. CEAP grade C6 is an active venous ulcer. Check the ankle-brachial pressure index before compression, and use duplex to map reflux and obstruction. Biopsy an atypical or non-healing ulcer to exclude Marjolin ulcer. Ulceration usually reflects deep-vein disease, including post-thrombotic syndrome. Distinguish acute unilateral swelling from deep vein thrombosis before diagnosing chronic insufficiency.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "CEAP C6",
+      "Active venous ulcer"
+     ],
+     [
+      "Before compression",
+      "Check ankle-brachial pressure index"
+     ],
+     [
+      "Venous duplex",
+      "Maps reflux and obstruction"
+     ],
+     [
+      "Atypical ulcer",
+      "Biopsy to exclude Marjolin ulcer"
+     ],
+     [
+      "Post-thrombotic syndrome",
+      "Damaged valves after deep vein thrombosis"
+     ],
+     [
+      "Ulcer driver",
+      "Usually deep, not only superficial disease"
+     ],
+     [
+      "Stripping recurrence",
+      "Up to half within five years"
+     ],
+     [
+      "Ablation occlusion",
+      "Above 90 percent at five years"
+     ]
+    ]
+   }
   }
  ],
  "quiz": [],

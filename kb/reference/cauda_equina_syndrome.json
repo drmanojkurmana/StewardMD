@@ -1,6 +1,7 @@
 {
   "id": "cauda_equina_syndrome",
   "name": "Cauda equina syndrome",
+  "hyTerms": ["lumbosacral nerve roots","conus","lower motor neuron","areflexia","flaccid weakness","saddle","perineal","overflow incontinence","painless retention","anal tone","bilateral sciatica","lumbar disc herniation","epidural abscess","epidural haematoma","MRI of the whole lumbosacral spine","Post-void residual","bladder scan","CT myelography","Emergency surgical decompression","discectomy","laminectomy","catheterisation","urinary retention","Saddle anaesthesia","Conus medullaris syndrome","Guillain-Barre syndrome"],
   "aliases": [
     "CES",
     "cauda equina compression"
@@ -105,6 +106,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of cauda equina syndrome."
+    },
+    {
+      "id": "cauda_equina_syndrome-cauda-equina-syndrome-ces-total-management-girft-bass-nass",
+      "title": "Cauda Equina Syndrome (CES) Total Management (GIRFT / BASS / NASS)",
+      "page": "/kb/pathways/cauda-equina-syndrome-ces-total-management-girft-bass-nass.html"
     }
   ],
   "tables": [
@@ -420,10 +426,10 @@
     {
       "id": "cauda-equina-syndrome-fig1",
       "type": "image",
-      "title": "Cauda Equina Syndrome: Compression",
+      "title": "Sagittal T2 MRI lumbar spine",
       "src": "v1/kb/media/cauda-equina-syndrome-fig1.webp",
-      "alt": "Sagittal diagram of lower lumbar spine showing a large central disc herniation compressing the cauda equina nerve roots below the conus medullaris.",
-      "caption": "Large central lumbar disc herniation compressing cauda equina nerve roots below conus. Image: Stillwaterising, CC0/PD, Wikimedia Commons.",
+      "alt": "Sagittal T2-weighted MRI of the lumbar spine demonstrating a large posterior disc extrusion causing severe compression of the cauda equina within the spinal canal.",
+      "caption": "Sagittal T2 MRI showing large lumbar disc extrusion compressing cauda equina. Image: Stillwaterising, CC0/PD, Wikimedia Commons.",
       "ar": 0.8527
     }
   ]

@@ -3,7 +3,7 @@
  "module": "phm-antileprotic",
  "subject": "pharmacology",
  "title": "Antileprotic drugs: MDT, lepra reactions and key toxicities",
- "minutes": 6,
+ "minutes": 7,
  "steps": [
   {
    "tx": "Leprosy is treated with **multidrug therapy** (MDT), a combination of dapsone, **rifampicin** and clofazimine. Dapsone is the oldest and most commonly used sulfone, acting by blocking folic acid synthesis. Rifampicin is the most important bactericidal drug in leprosy and is given once a month under supervision. Clofazimine is a dye with leprostatic and anti-inflammatory properties.",
@@ -134,10 +134,62 @@
    }
   },
   {
+   "tx": "The photo shows both hands with dark reddish black colour change plus dry scaly skin labelled as **ichthyosis**. This is the classic **clofazimine** effect taught in the lesson. The pigment change can be widespread and distressing, and the dryness adds scaling over the knuckles and wrists. Recognise this picture as **skin discolouration** from antileprotic therapy, not infection spread, and counsel that appearance changes are expected during treatment.",
+   "say": "Look at both hands. The skin has a dark reddish black colour with dry scaling. This is the well known clofazimine effect from leprosy treatment. The scaling is called ichthyosis. In exams, link this picture to clofazimine, and remember it is an expected drug effect, not worsening infection.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/phm-antileprotic-gen1.webp",
+    "alt": "Clinical photo of both hands showing dark pigmentation with dry scaly skin.",
+    "caption": "Dark pigmented dry hands from clofazimine therapy, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "**Thalidomide** is also used for erythema nodosum leprosum, multiple myeloma, Behcet syndrome and HIV-associated aphthous ulcers and wasting. Its main toxicity is teratogenicity, plus peripheral neuropathy. Minocycline and ofloxacin are useful in leprosy but not as standard monotherapy. Rifampicin is the key drug to remember for exams.",
    "say": "Thalidomide is also used for erythema nodosum leprosum, multiple myeloma, Behcet syndrome and HIV-associated aphthous ulcers and wasting. Its main toxicity is teratogenicity, plus peripheral neuropathy. Minocycline and ofloxacin are useful in leprosy but not as standard monotherapy. Rifampicin is the key drug to remember for exams.",
    "vis": null
-  }
+  },
+    {
+      "tx": "**High-yield for the exam**: Leprosy multidrug therapy combines dapsone, monthly supervised rifampicin as the key bactericidal drug, and clofazimine, with paucibacillary treatment for 6 months and multibacillary treatment for 12 months. Type 1 reversal reactions are treated with corticosteroids, whereas thalidomide is kept for steroid resistant erythema nodosum leprosum and is teratogenic. Dapsone most often causes haemolysis, worse in G6PD deficiency, and sulfone syndrome appears around 5 to 6 weeks.",
+      "say": "Leprosy multidrug therapy combines dapsone, monthly supervised rifampicin as the key bactericidal drug, and clofazimine, with paucibacillary treatment for 6 months and multibacillary treatment for 12 months. Type 1 reversal reactions are treated with corticosteroids, whereas thalidomide is kept for steroid resistant erythema nodosum leprosum and is teratogenic. Dapsone most often causes haemolysis, worse in G6PD deficiency, and sulfone syndrome appears around 5 to 6 weeks.",
+      "vis": {
+        "kind": "table",
+        "cols": [
+          "Point",
+          "What the exam asks"
+        ],
+        "rows": [
+          [
+            "MDT three drugs",
+            "Dapsone, rifampicin and clofazimine"
+          ],
+          [
+            "Rifampicin role",
+            "Most important bactericidal drug"
+          ],
+          [
+            "Paucibacillary course",
+            "Treated for 6 months"
+          ],
+          [
+            "Multibacillary course",
+            "Treated for 12 months"
+          ],
+          [
+            "ROM single dose",
+            "Rifampicin ofloxacin and minocycline"
+          ],
+          [
+            "Steroid resistant ENL",
+            "Thalidomide but it is teratogenic"
+          ],
+          [
+            "Dapsone common harm",
+            "Haemolysis worse in G6PD deficiency"
+          ]
+        ]
+      }
+    }
  ],
  "quiz": [
   "c916f5f5-936e-4b7f-9053-f84203d18081",

@@ -3,7 +3,7 @@
  "module": "sgm-genomic-testing",
  "subject": "ss-general-medicine",
  "title": "Genomic testing and gene therapy: an exam overview",
- "minutes": 6,
+ "minutes": 8,
  "steps": [
   {
    "tx": "Genomic testing reads DNA to find variants that explain disease. A **gene panel** checks a fixed set of genes linked to a known phenotype. **Whole exome sequencing** reads the protein-coding regions, about 1 to 2 percent of the genome, and is used for undiagnosed disorders. **Whole genome sequencing** reads nearly all DNA, including non-coding and structural changes. All three rely on next-generation sequencing, which reads many fragments in parallel and is faster and cheaper than Sanger sequencing.",
@@ -65,6 +65,17 @@
       "Not causal"
      ]
     ]
+   }
+  },
+  {
+   "tx": "The photo shows a counsellor and patient reviewing a genomic report marked as uncertain significance. A **variant of uncertain significance** must not guide diagnosis or family testing alone. Good **counselling** explains the five tier classification and plans review because **reclassification** can follow new family data and functional studies. The report should be revisited over time.",
+   "say": "The photo shows a counsellor and patient reviewing a genomic report marked as uncertain significance. Such a variant must not guide diagnosis or family testing alone. Good counselling explains the five level classification and plans later review, because new family data and functional studies can change the result. The report should be revisited over time.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/sgm-genomic-testing-gen1.webp",
+    "alt": "A counsellor and patient review a genomic report marked as uncertain significance at a clinic desk.",
+    "caption": "Counselling review of an uncertain genomic result, Illustration: StewardMD original.",
+    "ar": 1.3393
    }
   },
   {
@@ -131,6 +142,17 @@
    }
   },
   {
+   "tx": "The diagram shows a GalNAc linked duplex binding its liver receptor with uptake into a hepatocyte pit. Inside, the guide strand enters the silencing complex and cuts matching target messenger RNA. This is **small interfering RNA** action aided by **GalNAc** conjugation to the **asialoglycoprotein receptor**. It silences hepatic messages without altering DNA itself.",
+   "say": "The diagram shows a GalNAc linked molecule binding its liver receptor with uptake into a liver cell. Inside, the guide strand enters the silencing complex and cuts matching messenger RNA. This is small interfering RNA action aided by GalNAc linkage to the liver receptor. It silences liver messages without changing DNA itself.",
+   "vis": {
+    "kind": "image",
+    "src": "v1/lessons/media/sgm-genomic-testing-gen2.webp",
+    "alt": "A cell diagram shows liver receptor binding and uptake with a silencing complex cutting target messenger RNA.",
+    "caption": "Liver targeted silencing with messenger cleavage, Illustration: StewardMD original.",
+    "ar": 1.3393
+   }
+  },
+  {
    "tx": "Gene therapy delivers a working copy of a gene using a **viral vector**. **Adeno-associated virus** is the most widely used vector because it is non-pathogenic and supports long-term expression, mostly as episomes in non-dividing cells. Its **packaging capacity** is modest, so large genes are difficult to fit. **Pre-existing neutralising antibodies** can exclude patients, and high doses carry a risk of liver toxicity. By contrast, **CRISPR-Cas9** edits the genome itself at a guide RNA-directed site.",
    "say": "Gene therapy delivers a working copy of a gene using a viral vector. Adeno-associated virus is the most widely used vector because it is non-pathogenic and supports long-term expression, mostly as episomes in non-dividing cells. Its packaging capacity is modest, so large genes are difficult to fit. Pre-existing neutralising antibodies can exclude patients, and high doses carry a risk of liver toxicity. By contrast, CRISPR-Cas9 edits the genome itself at a guide RNA-directed site.",
    "vis": {
@@ -155,6 +177,47 @@
      [
       "Limit",
       "Neutralising antibodies"
+     ]
+    ]
+   }
+  },
+  {
+   "tx": "**High-yield for the exam**: Genomic medicine questions test classification of genetic variants, gene panels versus exome sequencing, and gene therapy delivery vectors. Variants of uncertain significance must never guide invasive surgical decisions. Adeno-associated viral vectors remain standard for in vivo monogenic gene replacement therapies.",
+   "say": "High-yield for the exam: Genomic medicine questions test classification of genetic variants, gene panels versus exome sequencing, and gene therapy delivery vectors. Variants of uncertain significance must never guide invasive surgical decisions. Adeno-associated viral vectors remain standard for in vivo monogenic gene replacement therapies.",
+   "vis": {
+    "kind": "table",
+    "cols": [
+     "Point",
+     "What the exam asks"
+    ],
+    "rows": [
+     [
+      "ACMG variant classes",
+      "Five tier system ranging from pathogenic to benign"
+     ],
+     [
+      "VUS rule",
+      "Never use uncertain variant to direct prophylactic surgery"
+     ],
+     [
+      "Targeted gene panel",
+      "High depth coverage for specific clinical disease phenotypes"
+     ],
+     [
+      "Whole exome sequencing",
+      "Analyzes 1 to 2 percent genome containing protein coding exons"
+     ],
+     [
+      "AAV viral vectors",
+      "Non-integrating episomal vector used for in vivo gene therapy"
+     ],
+     [
+      "Lentiviral vectors",
+      "Integrating retroviral vector used for ex vivo CAR-T therapy"
+     ],
+     [
+      "CRISPR-Cas9",
+      "Targeted double-strand DNA cleavage guided by single guide RNA"
      ]
     ]
    }

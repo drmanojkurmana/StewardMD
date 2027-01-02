@@ -1,6 +1,7 @@
 {
   "id": "epistaxis",
   "name": "Epistaxis",
+  "hyTerms": ["Little's area","Kiesselbach's plexus","sphenopalatine artery","anterior or posterior","silver nitrate","electrocautery","Anterior nasal packing","posterior packing or balloon devices","endoscopic sphenopalatine artery ligation","arterial embolisation","juvenile angiofibroma in adolescent males","Hereditary haemorrhagic telangiectasia","nasal endoscopy","group and save or crossmatch","nasal emollient","Airway compromise from blood aspiration","haemodynamic instability","anticoagulant and antiplatelet medication","base of skull fracture","Haemoptysis or upper gastrointestinal bleeding","Fluid resuscitation and blood transfusion","anterior packing","nasal tampon","Juvenile nasopharyngeal angiofibroma"],
   "aliases": [
     "nosebleed",
     "nasal haemorrhage"
@@ -53,13 +54,15 @@
       "Neglecting to review anticoagulation and correct coagulopathy"
     ],
     "references": [
-      "Dhingra, Diseases of Ear, Nose and Throat"
+      "Dhingra, Diseases of Ear, Nose and Throat",
+      "Reuben A, Appelboam A, Stevens KN, et al. The Use of Tranexamic Acid to Reduce the Need for Nasal Packing in Epistaxis (NoPAC): Randomized Controlled Trial. Ann Emerg Med 2021;77(6):631-640. doi:10.1016/j.annemergmed.2020.12.013"
     ],
     "crossLinks": [],
     "management": [
       "Immediate first aid: sit the patient upright, leaning forward, and pinch the soft cartilaginous part of the nose continuously while applying ice, with attention to airway and circulation",
       "Chemical (silver nitrate) or electrocautery of an identified anterior bleeding point in Little's area once the source is localised",
       "Anterior nasal packing with a nasal tampon, balloon device or ribbon gauze when cautery fails or the bleeding point cannot be seen",
+      "Topical tranexamic acid on a cotton roll did not reduce the need for nasal packing compared with placebo in a randomised trial of 496 adults with persistent epistaxis in the emergency department, so it should not delay cautery or packing",
       "Posterior packing or balloon catheter for posterior bleeds, with admission and monitoring given the higher risk of airway soiling and significant blood loss",
       "Correct systemic contributors: control hypertension, reverse or adjust anticoagulant and antiplatelet therapy, and correct any underlying coagulopathy",
       "Fluid resuscitation and blood transfusion for haemodynamically significant blood loss",
@@ -105,6 +108,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of epistaxis."
+    },
+    {
+      "id": "epistaxis-acute-epistaxis-total-management-aao-hns-2020-clinical-practice-guideline",
+      "title": "Acute Epistaxis Total Management (AAO-HNS 2020 Clinical Practice Guideline)",
+      "page": "/kb/pathways/acute-epistaxis-total-management-aao-hns-2020-clinical-practice-guideline.html"
     }
   ],
   "tables": [

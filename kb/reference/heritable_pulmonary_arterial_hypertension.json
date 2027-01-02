@@ -1,6 +1,7 @@
 {
   "id": "heritable_pulmonary_arterial_hypertension",
   "name": "Heritable pulmonary arterial hypertension (BMPR2)",
+  "hyTerms": ["bone morphogenetic protein receptor type 2","loss-of-function variant","plexiform lesions","medial hypertrophy","pulmonary vascular resistance","pre-capillary haemodynamic profile","right heart catheterisation","pulmonary artery wedge pressure","Autosomal dominant","female predominance","exertional breathlessness","loud pulmonary second sound","raised jugular venous pressure","right heart failure","cascade testing","surveillance echocardiography","Vasoreactivity testing","Syncope or presyncope on exertion","Pulmonary veno-occlusive disease","Ventilation-perfusion scan","chronic thromboembolic disease","six-minute walk distance","endothelin receptor antagonists","phosphodiesterase-5 inhibitors","prostacyclin analogues","high-dose calcium channel blockade","lung transplantation","group 1 pre-capillary pulmonary arterial hypertension"],
   "aliases": [
     "hereditary PAH",
     "familial pulmonary arterial hypertension",
@@ -57,11 +58,12 @@
     ],
     "references": [
       "ESC/ERS Guidelines for the Diagnosis and Treatment of Pulmonary Hypertension",
-      "Nunn's Applied Respiratory Physiology"
+      "Nunn's Applied Respiratory Physiology",
+      "FDA approval of sotatercept for adults with PAH, Mar 26 2024 (STELLAR, added to background therapy)"
     ],
     "crossLinks": [],
     "management": [
-      "Initiate targeted pulmonary vasodilator therapy through a specialist centre, using endothelin receptor antagonists, phosphodiesterase-5 inhibitors or the guanylate cyclase stimulator, and prostacyclin analogues or receptor agonists, with early combination therapy for higher-risk disease",
+      "Initiate targeted pulmonary vasodilator therapy through a specialist centre, using endothelin receptor antagonists, phosphodiesterase-5 inhibitors or the guanylate cyclase stimulator, and prostacyclin analogues or receptor agonists, with early combination therapy for higher-risk disease; sotatercept, an activin signalling inhibitor given subcutaneously every 3 weeks, can be added for adults not at treatment goal, checking haemoglobin and platelets",
       "Reserve high-dose calcium channel blockade for the minority who are acute vasoreactive responders at catheterisation",
       "Provide supportive care with diuretics for right heart failure, supplemental oxygen for hypoxaemia, and supervised exercise rehabilitation",
       "Advise against pregnancy given its high risk, with counselling on effective contraception, and recommend vaccination against respiratory pathogens",
@@ -100,7 +102,7 @@
         {
           "step": "Targeted Clinical Management",
           "branch": "Treatment Pathway",
-          "action": "Targeted management: Initiate targeted pulmonary vasodilator therapy through a specialist centre, using endothelin receptor antagonists, phosphodiesterase-5 inhibitors or the guanylate cyclase stimulator, and prostacyclin analogues or"
+          "action": "Targeted management: Initiate targeted pulmonary vasodilator therapy through a specialist centre, using endothelin receptor antagonists, phosphodiesterase-5 inhibitors or the guanylate cyclase stimulator, and prostacyclin analogues or receptor agonists, with early combination therapy for higher-risk disease; sotatercept, an activin signalling inhibitor given subcutaneously every 3 weeks, can be added for adults not at treatment goal, checking haemoglobin and platelets"
         },
         {
           "step": "Monitoring & Critical Pitfalls",
@@ -475,6 +477,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "heritable-pulmonary-arterial-hypertension-fig1",
+      "type": "image",
+      "title": "Heritable Pulmonary Arterial Hypertension",
+      "src": "v1/kb/media/heritable-pulmonary-arterial-hypertension-fig1.webp",
+      "alt": "Illustration of pulmonary artery concentric intimal fibrosis and plexiform lesion alongside gross anatomy showing right ventricular hypertrophy.",
+      "caption": "Diagram showing pulmonary arterial intimal fibrosis, plexiform lesion, and right ventricular hypertrophy. Illustration: StewardMD original.",
+      "ar": 1.3333
     }
   ]
 }

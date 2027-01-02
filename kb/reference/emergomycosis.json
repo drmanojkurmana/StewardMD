@@ -1,6 +1,7 @@
 {
   "id": "emergomycosis",
   "name": "Emergomycosis",
+  "hyTerms": ["Emergomyces species","thermally dimorphic","yeast-like form","inhalation of conidia","impaired cell-mediated immunity","advanced HIV","disseminates haematogenously","bone marrow","intracellular yeast-like form","low CD4 counts","widespread skin lesions","disseminated histoplasmosis","talaromycosis","tissue biopsy","thermal dimorphism","molecular identification","amphotericin-based induction","azole antifungal therapy","antiretroviral treatment","multi-organ involvement","pulmonary dissemination","Immune reconstitution inflammatory syndrome","southern Africa","liposomal amphotericin","itraconazole","secondary antifungal prophylaxis"],
   "aliases": [
     "Emergomyces infection",
     "Emergomyces africanus infection",
@@ -109,6 +110,11 @@
         }
       ],
       "caption": "Clinical pathway for the evaluation and management of emergomycosis."
+    },
+    {
+      "id": "emergomycosis-emergomycosis-emergomyces-africanus-pasteurianus-orientalis-total-management-who-samj-ecmm",
+      "title": "Emergomycosis (Emergomyces africanus / pasteurianus / orientalis) Total Management (WHO / SAMJ / ECMM)",
+      "page": "/kb/pathways/emergomycosis-emergomyces-africanus-pasteurianus-orientalis-total-management-who-samj-ecmm.html"
     }
   ],
   "tables": [
@@ -469,6 +475,17 @@
           "label": "Next"
         }
       ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "emergomycosis-fig1",
+      "type": "image",
+      "title": "Emergomycosis: Skin & Histology",
+      "src": "v1/kb/media/emergomycosis-fig1.webp",
+      "alt": "Composite image showing diverse skin lesions (papules, plaques, ulcers) and a photomicrograph of tissue histology with small intracellular yeast-like cells from an Emergomycosis patient.",
+      "caption": "Widespread skin lesions (papules, plaques, ulcers) and intracellular yeast on histology. Illustration: StewardMD original.",
+      "ar": 1.8349
     }
   ]
 }
