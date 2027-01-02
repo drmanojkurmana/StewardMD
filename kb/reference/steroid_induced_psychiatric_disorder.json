@@ -1,0 +1,123 @@
+{
+  "id": "steroid_induced_psychiatric_disorder",
+  "name": "Steroid-induced psychiatric disorder",
+  "hyTerms": [
+    "Link the start date to the drug chart",
+    "Sodium, glucose, infection tests",
+    "Brain imaging or spinal tap",
+    "Delirium",
+    "Lupus of the brain",
+    "Bipolar disorder",
+    "Drug misuse",
+    "Lower or stop the steroid where safe",
+    "Antipsychotic or mood stabiliser",
+    "Give the dose in the morning",
+    "Warn person and family before a high dose"
+  ],
+  "aliases": [
+    "steroid psychosis",
+    "corticosteroid-induced mania"
+  ],
+  "class": "non_infective",
+  "system": "Psychiatry / General Medicine",
+  "specialty": "Psychiatry / General Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Corticosteroid-Induced Psychiatric Disorders: Mechanisms, Outcomes, and Clinical Implications. Diseases, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Sleepless, racing, tearful or paranoid within days of starting steroid tablets or drip",
+      "Nearly one in five on high dose against about 1 in 75 on lower doses",
+      "Long courses bring low mood and poor memory"
+    ],
+    "pathophysiology": "Steroids change the stress hormone system and the memory and emotion centres.",
+    "additionalDifferentials": [
+      "Delirium",
+      "Lupus of the brain",
+      "Bipolar disorder",
+      "Drug misuse"
+    ],
+    "additionalInvestigations": [
+      "Link the start date to the drug chart",
+      "Sodium, glucose, infection tests",
+      "Brain imaging or spinal tap: Lupus or immune-suppressed"
+    ],
+    "redFlags": [
+      "Thoughts of suicide or harm",
+      "Not sleeping for days"
+    ],
+    "prognosis": "Often settles within about a week of stopping.",
+    "pitfalls": [
+      "Stopping long-term steroid at once: adrenal crisis",
+      "Blaming lupus and raising the dose"
+    ],
+    "management": [
+      "Lower or stop the steroid where safe",
+      "Antipsychotic or mood stabiliser: Severe",
+      "Give the dose in the morning",
+      "Warn person and family before a high dose"
+    ],
+    "references": [
+      "Corticosteroid-Induced Psychiatric Disorders: Mechanisms, Outcomes, and Clinical Implications. Diseases, 2024. https://www.mdpi.com/2079-9721/12/12/300"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Corticosteroid-Induced Psychiatric Disorders: Mechanisms, Outcomes, and Clinical Implications. Diseases, 2024",
+      "kind": "web",
+      "url": "https://www.mdpi.com/2079-9721/12/12/300"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "steroid_induced_psychiatric_disorder-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Brain imaging or spinal tap",
+          "cells": [
+            {
+              "text": "Lupus or immune-suppressed"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "steroid_induced_psychiatric_disorder-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Antipsychotic or mood stabiliser",
+          "cells": [
+            {
+              "text": "Severe"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

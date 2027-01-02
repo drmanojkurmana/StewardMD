@@ -1,0 +1,149 @@
+{
+  "id": "renal_cortical_necrosis",
+  "name": "Renal cortical necrosis",
+  "hyTerms": [
+    "Ultrasound or CT",
+    "Creatinine, potassium and urine",
+    "Clotting tests",
+    "Kidney biopsy",
+    "Acute tubular necrosis",
+    "Haemolytic uraemic syndrome",
+    "HELLP syndrome",
+    "Both ureters blocked",
+    "Treat the cause",
+    "Early dialysis",
+    "Blood pressure care and transplant planning"
+  ],
+  "aliases": [
+    "bilateral renal cortical necrosis"
+  ],
+  "class": "non_infective",
+  "system": "Nephrology / Obstetrics",
+  "specialty": "Nephrology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Renal Cortical Necrosis. Merck Manual Professional, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Almost no urine, with flank pain, blood in urine and fever after placental abruption, sepsis or heavy bleeding",
+      "Mostly newborns and women around childbirth"
+    ],
+    "pathophysiology": "Small arteries of both kidneys clamp or clot, and the outer kidney dies.",
+    "additionalDifferentials": [
+      "Acute tubular necrosis",
+      "Haemolytic uraemic syndrome",
+      "HELLP syndrome",
+      "Both ureters blocked"
+    ],
+    "additionalInvestigations": [
+      "Ultrasound or CT: Usually confirms",
+      "Creatinine, potassium and urine",
+      "Clotting tests: DIC",
+      "Kidney biopsy: Only if unclear"
+    ],
+    "redFlags": [
+      "No urine at all after delivery",
+      "High potassium"
+    ],
+    "prognosis": "About one in five die within a year. Up to one in five survivors regain some function.",
+    "pitfalls": [
+      "Calling it tubular necrosis and waiting for recovery"
+    ],
+    "management": [
+      "Treat the cause: Bleeding, sepsis, abruption",
+      "Early dialysis",
+      "Blood pressure care and transplant planning: Lasting failure"
+    ],
+    "references": [
+      "Renal Cortical Necrosis. Merck Manual Professional, 2026. https://www.merckmanuals.com/professional/nephrology/renovascular-disorders/renal-cortical-necrosis"
+    ],
+    "crossLinks": [
+      "dic"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Renal Cortical Necrosis. Merck Manual Professional, 2026",
+      "kind": "web",
+      "url": "https://www.merckmanuals.com/professional/nephrology/renovascular-disorders/renal-cortical-necrosis"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "renal_cortical_necrosis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Ultrasound or CT",
+          "cells": [
+            {
+              "text": "Usually confirms"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Clotting tests",
+          "cells": [
+            {
+              "text": "DIC"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Kidney biopsy",
+          "cells": [
+            {
+              "text": "Only if unclear"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "renal_cortical_necrosis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Treat the cause",
+          "cells": [
+            {
+              "text": "Bleeding, sepsis, abruption"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood pressure care and transplant planning",
+          "cells": [
+            {
+              "text": "Lasting failure"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "id": "mastalgia",
+  "name": "Mastalgia",
+  "hyTerms": [
+    "Breast examination",
+    "Pregnancy test",
+    "Ultrasound or mammogram",
+    "Breast cyst",
+    "Mastitis or abscess",
+    "Costochondritis",
+    "Shingles",
+    "Angina",
+    "Explain and reassure",
+    "Well-fitted bra",
+    "Paracetamol or anti-inflammatory",
+    "Review oestrogen or progestogen",
+    "Short danazol or tamoxifen"
+  ],
+  "aliases": [
+    "breast pain",
+    "cyclical breast pain"
+  ],
+  "class": "non_infective",
+  "system": "Breast / Gynaecology",
+  "specialty": "Breast Surgery / General Practice",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Mastalgia (Breast Pain). Merck Manual Professional, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Aching in both breasts before periods is usually hormonal",
+      "Pain in one spot suggests a cyst, infection or a strained chest wall",
+      "Very common in women with normal breasts"
+    ],
+    "pathophysiology": "Hormone swings, large breasts, cysts or infection. Pain alone is rarely cancer.",
+    "additionalDifferentials": [
+      "Breast cyst",
+      "Mastitis or abscess",
+      "Costochondritis",
+      "Shingles",
+      "Angina"
+    ],
+    "additionalInvestigations": [
+      "Breast examination: Normal: often no test",
+      "Pregnancy test: Recent unexplained pain",
+      "Ultrasound or mammogram: Lump or abnormal examination"
+    ],
+    "redFlags": [
+      "Lump, nipple pulled in, skin change or bloody discharge",
+      "Red hot breast with fever"
+    ],
+    "prognosis": "Often settles by itself.",
+    "pitfalls": [
+      "Scan after scan for a normal examination",
+      "Missing heart pain"
+    ],
+    "management": [
+      "Explain and reassure",
+      "Well-fitted bra",
+      "Paracetamol or anti-inflammatory: First choice",
+      "Review oestrogen or progestogen",
+      "Short danazol or tamoxifen: Severe, specialist"
+    ],
+    "references": [
+      "Mastalgia (Breast Pain). Merck Manual Professional, 2026. https://www.merckmanuals.com/professional/gynecology-and-obstetrics/breast-disorders/mastalgia-breast-pain"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Mastalgia (Breast Pain). Merck Manual Professional, 2026",
+      "kind": "web",
+      "url": "https://www.merckmanuals.com/professional/gynecology-and-obstetrics/breast-disorders/mastalgia-breast-pain"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "mastalgia-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Breast examination",
+          "cells": [
+            {
+              "text": "Normal: often no test"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Pregnancy test",
+          "cells": [
+            {
+              "text": "Recent unexplained pain"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ultrasound or mammogram",
+          "cells": [
+            {
+              "text": "Lump or abnormal examination"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "mastalgia-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Paracetamol or anti-inflammatory",
+          "cells": [
+            {
+              "text": "First choice"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Short danazol or tamoxifen",
+          "cells": [
+            {
+              "text": "Severe, specialist"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

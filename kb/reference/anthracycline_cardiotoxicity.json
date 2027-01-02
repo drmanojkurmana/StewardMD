@@ -1,0 +1,141 @@
+{
+  "id": "anthracycline_cardiotoxicity",
+  "name": "Anthracycline cardiotoxicity",
+  "hyTerms": [
+    "Echocardiogram with strain",
+    "Troponin",
+    "ECG and natriuretic peptide",
+    "Coronary disease",
+    "Trastuzumab effect",
+    "Myocarditis from immune treatment",
+    "Sepsis",
+    "Heart failure medicines early",
+    "Limit total dose, or use liposomal form or dexrazoxane",
+    "ACE inhibitor or beta-blocker",
+    "Joint plan of cancer and heart teams"
+  ],
+  "aliases": [
+    "doxorubicin cardiomyopathy",
+    "chemotherapy-induced cardiomyopathy",
+    "cardiotoxicity of cancer treatment"
+  ],
+  "class": "non_infective",
+  "system": "Cardiology / Oncology",
+  "specialty": "Cardiology / Oncology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Cardiotoxicity of Anthracyclines. Frontiers in Cardiovascular Medicine, 2020",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Breathlessness or falling heart function after doxorubicin, epirubicin or daunorubicin, even years later",
+      "Risk climbs with total dose, chest radiotherapy, very young or old age and heart disease"
+    ],
+    "pathophysiology": "Injury to heart muscle cells begins with the first doses and can go on to heart failure.",
+    "additionalDifferentials": [
+      "Coronary disease",
+      "Trastuzumab effect",
+      "Myocarditis from immune treatment",
+      "Sepsis"
+    ],
+    "additionalInvestigations": [
+      "Echocardiogram with strain: Before, during and after treatment",
+      "Troponin: Rises before pump function falls",
+      "ECG and natriuretic peptide"
+    ],
+    "redFlags": [
+      "Breathlessness at rest, swelling or fainting"
+    ],
+    "prognosis": "Heart function can recover if treated early, and seldom if late.",
+    "pitfalls": [
+      "No heart scan until symptoms appear"
+    ],
+    "management": [
+      "Heart failure medicines early",
+      "Limit total dose, or use liposomal form or dexrazoxane: Prevention",
+      "ACE inhibitor or beta-blocker: If troponin rises or function falls",
+      "Joint plan of cancer and heart teams"
+    ],
+    "references": [
+      "Cardiotoxicity of Anthracyclines. Frontiers in Cardiovascular Medicine, 2020. https://www.frontiersin.org/journals/cardiovascular-medicine/articles/10.3389/fcvm.2020.00026/full"
+    ],
+    "crossLinks": [
+      "dilated_cardiomyopathy"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Cardiotoxicity of Anthracyclines. Frontiers in Cardiovascular Medicine, 2020",
+      "kind": "web",
+      "url": "https://www.frontiersin.org/journals/cardiovascular-medicine/articles/10.3389/fcvm.2020.00026/full"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "anthracycline_cardiotoxicity-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Echocardiogram with strain",
+          "cells": [
+            {
+              "text": "Before, during and after treatment"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Troponin",
+          "cells": [
+            {
+              "text": "Rises before pump function falls"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "anthracycline_cardiotoxicity-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Limit total dose, or use liposomal form or dexrazoxane",
+          "cells": [
+            {
+              "text": "Prevention"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "ACE inhibitor or beta-blocker",
+          "cells": [
+            {
+              "text": "If troponin rises or function falls"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

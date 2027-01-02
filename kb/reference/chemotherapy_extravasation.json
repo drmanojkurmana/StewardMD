@@ -1,0 +1,152 @@
+{
+  "id": "chemotherapy_extravasation",
+  "name": "Chemotherapy extravasation",
+  "hyTerms": [
+    "Mark the edge and take a photo",
+    "Know the exact drug",
+    "Flare reaction along the vein",
+    "Phlebitis",
+    "Cellulitis",
+    "Allergy",
+    "Stop, leave the cannula, draw back what you can",
+    "Cold or warm packs by drug, for 24 to 48 hours",
+    "Dexrazoxane",
+    "Hyaluronidase",
+    "Plastic surgery review",
+    "Report and record"
+  ],
+  "aliases": [
+    "drug extravasation injury",
+    "vesicant extravasation"
+  ],
+  "class": "non_infective",
+  "system": "Oncology / Nursing",
+  "specialty": "Oncology / Plastic Surgery",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Exploring Extravasation in Cancer Patients. Cancers, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Burning, swelling or redness at the drip site, or a drip that slows",
+      "Doxorubicin-type drugs and vincristine-type drugs can kill tissue",
+      "Blisters and dead skin can come days later"
+    ],
+    "pathophysiology": "A tissue-damaging drug leaks from the vein into the skin around it.",
+    "additionalDifferentials": [
+      "Flare reaction along the vein",
+      "Phlebitis",
+      "Cellulitis",
+      "Allergy"
+    ],
+    "additionalInvestigations": [
+      "Mark the edge and take a photo: Repeat each day",
+      "Know the exact drug: Sets cold or warm packs and antidote"
+    ],
+    "redFlags": [
+      "Tight painful limb: compartment syndrome",
+      "Black or blistered skin"
+    ],
+    "prognosis": "Good when stopped early. Late ulcers may need surgery.",
+    "pitfalls": [
+      "Pulling the cannula out before drawing back",
+      "Warm packs for doxorubicin"
+    ],
+    "management": [
+      "Stop, leave the cannula, draw back what you can",
+      "Cold or warm packs by drug, for 24 to 48 hours",
+      "Dexrazoxane: Anthracycline, by local protocol",
+      "Hyaluronidase: Vincristine type, by local protocol",
+      "Plastic surgery review: Dead tissue",
+      "Report and record"
+    ],
+    "references": [
+      "Exploring Extravasation in Cancer Patients. Cancers, 2024. https://www.mdpi.com/2072-6694/16/13/2308"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Exploring Extravasation in Cancer Patients. Cancers, 2024",
+      "kind": "web",
+      "url": "https://www.mdpi.com/2072-6694/16/13/2308"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "chemotherapy_extravasation-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Mark the edge and take a photo",
+          "cells": [
+            {
+              "text": "Repeat each day"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Know the exact drug",
+          "cells": [
+            {
+              "text": "Sets cold or warm packs and antidote"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "chemotherapy_extravasation-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Dexrazoxane",
+          "cells": [
+            {
+              "text": "Anthracycline, by local protocol"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hyaluronidase",
+          "cells": [
+            {
+              "text": "Vincristine type, by local protocol"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Plastic surgery review",
+          "cells": [
+            {
+              "text": "Dead tissue"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

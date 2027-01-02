@@ -1,0 +1,161 @@
+{
+  "id": "differentiation_syndrome",
+  "name": "Differentiation syndrome",
+  "hyTerms": [
+    "Blood count",
+    "Creatinine, troponin and natriuretic peptide",
+    "Chest imaging",
+    "Cultures and echocardiogram",
+    "Pneumonia or sepsis",
+    "Heart failure",
+    "Lung bleeding",
+    "Pulmonary embolism",
+    "Dexamethasone into a vein on suspicion",
+    "Diuretic and oxygen",
+    "Pause ATRA or arsenic",
+    "Preventive steroid"
+  ],
+  "aliases": [
+    "retinoic acid syndrome",
+    "ATRA syndrome"
+  ],
+  "class": "non_infective",
+  "system": "Haematology / Oncology",
+  "specialty": "Haematology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Differentiation Syndrome in Acute Leukemia: APL and Beyond. Cancers, 2023",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Breathlessness, fever, swelling and over 5 kg weight gain on ATRA or arsenic for promyelocytic leukaemia",
+      "First week or after the third week; later with IDH, FLT3 or menin inhibitors",
+      "Chest X-ray is normal in up to 40%"
+    ],
+    "pathophysiology": "Maturing leukaemia cells flood tissues and release cytokines.",
+    "additionalDifferentials": [
+      "Pneumonia or sepsis",
+      "Heart failure",
+      "Lung bleeding",
+      "Pulmonary embolism"
+    ],
+    "additionalInvestigations": [
+      "Blood count: White cells often climbing",
+      "Creatinine, troponin and natriuretic peptide",
+      "Chest imaging: Effusions or shadows, or normal",
+      "Cultures and echocardiogram: Look-alikes"
+    ],
+    "redFlags": [
+      "Low oxygen, low blood pressure or kidney failure"
+    ],
+    "prognosis": "About 1% die with prompt treatment.",
+    "pitfalls": [
+      "Waiting for proof before dexamethasone"
+    ],
+    "management": [
+      "Dexamethasone into a vein on suspicion: At once",
+      "Diuretic and oxygen",
+      "Pause ATRA or arsenic: Severe only",
+      "Preventive steroid: High risk"
+    ],
+    "references": [
+      "Differentiation Syndrome in Acute Leukemia: APL and Beyond. Cancers, 2023. https://www.mdpi.com/2072-6694/15/19/4767"
+    ],
+    "crossLinks": [
+      "acute_promyelocytic_leukaemia"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Differentiation Syndrome in Acute Leukemia: APL and Beyond. Cancers, 2023",
+      "kind": "web",
+      "url": "https://www.mdpi.com/2072-6694/15/19/4767"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "differentiation_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Blood count",
+          "cells": [
+            {
+              "text": "White cells often climbing"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Chest imaging",
+          "cells": [
+            {
+              "text": "Effusions or shadows, or normal"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cultures and echocardiogram",
+          "cells": [
+            {
+              "text": "Look-alikes"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "differentiation_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Dexamethasone into a vein on suspicion",
+          "cells": [
+            {
+              "text": "At once"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Pause ATRA or arsenic",
+          "cells": [
+            {
+              "text": "Severe only"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Preventive steroid",
+          "cells": [
+            {
+              "text": "High risk"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

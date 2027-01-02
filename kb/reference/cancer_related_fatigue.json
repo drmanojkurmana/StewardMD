@@ -1,0 +1,133 @@
+{
+  "id": "cancer_related_fatigue",
+  "name": "Cancer-related fatigue",
+  "hyTerms": [
+    "Ask for a 0 to 10 score at each stage",
+    "Blood count",
+    "Thyroid, kidney, liver and calcium tests",
+    "Mood, sleep, pain and medicine review",
+    "Depression",
+    "Hypothyroidism",
+    "Anaemia",
+    "Heart failure from treatment",
+    "Cancer that has come back",
+    "Regular gentle exercise or yoga",
+    "Talking therapy such as CBT",
+    "Treat anaemia, pain, sleep and mood",
+    "SSRI for tiredness alone"
+  ],
+  "aliases": [
+    "cancer fatigue"
+  ],
+  "class": "non_infective",
+  "system": "Oncology / Palliative Care",
+  "specialty": "Oncology / Palliative Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Fatigue (PDQ). National Cancer Institute, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Tiredness out of proportion to effort that rest does not fix",
+      "About 80% during chemotherapy or radiotherapy, and it can last for years",
+      "A score of 4 or more out of 10 matters"
+    ],
+    "pathophysiology": "Many causes together: cancer, treatment, anaemia, poor sleep, low mood, pain, inactivity and medicines.",
+    "additionalDifferentials": [
+      "Depression",
+      "Hypothyroidism",
+      "Anaemia",
+      "Heart failure from treatment",
+      "Cancer that has come back"
+    ],
+    "additionalInvestigations": [
+      "Ask for a 0 to 10 score at each stage",
+      "Blood count: Anaemia",
+      "Thyroid, kidney, liver and calcium tests",
+      "Mood, sleep, pain and medicine review"
+    ],
+    "redFlags": [
+      "Sudden heavy tiredness with breathlessness, bleeding or fever"
+    ],
+    "prognosis": "Often improves after treatment ends. It can stay for months or years.",
+    "pitfalls": [
+      "Advising more rest only"
+    ],
+    "management": [
+      "Regular gentle exercise or yoga: Best supported",
+      "Talking therapy such as CBT",
+      "Treat anaemia, pain, sleep and mood",
+      "SSRI for tiredness alone: Does not help"
+    ],
+    "references": [
+      "Fatigue (PDQ). National Cancer Institute, 2024. https://www.cancer.gov/about-cancer/treatment/side-effects/fatigue/fatigue-hp-pdq"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Fatigue (PDQ). National Cancer Institute, 2024",
+      "kind": "web",
+      "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/fatigue/fatigue-hp-pdq"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "cancer_related_fatigue-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Blood count",
+          "cells": [
+            {
+              "text": "Anaemia"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "cancer_related_fatigue-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Regular gentle exercise or yoga",
+          "cells": [
+            {
+              "text": "Best supported"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "SSRI for tiredness alone",
+          "cells": [
+            {
+              "text": "Does not help"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

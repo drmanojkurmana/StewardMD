@@ -1,0 +1,148 @@
+{
+  "id": "laryngospasm",
+  "name": "Laryngospasm",
+  "hyTerms": [
+    "Clinical diagnosis",
+    "Laryngoscopy",
+    "Reflux assessment",
+    "Inhaled foreign body",
+    "Anaphylaxis",
+    "Croup or epiglottitis",
+    "Bronchospasm",
+    "Inducible laryngeal obstruction",
+    "Deepen anaesthesia, then a fast muscle relaxant",
+    "Treat reflux"
+  ],
+  "aliases": [
+    "vocal cord spasm"
+  ],
+  "class": "non_infective",
+  "system": "Anaesthesia / ENT",
+  "specialty": "Anaesthesia / ENT",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Laryngospasm. Cleveland Clinic",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Sudden crowing breath or silent effort with no air moving",
+      "Comes on waking from an anaesthetic, or at home with reflux, often at night",
+      "Most attacks pass in about 20 seconds"
+    ],
+    "pathophysiology": "The vocal cords clamp shut in reply to secretions, acid, touch or light anaesthesia.",
+    "additionalDifferentials": [
+      "Inhaled foreign body",
+      "Anaphylaxis",
+      "Croup or epiglottitis",
+      "Bronchospasm",
+      "Inducible laryngeal obstruction"
+    ],
+    "additionalInvestigations": [
+      "Clinical diagnosis: Treat first",
+      "Laryngoscopy: Repeated attacks at home",
+      "Reflux assessment"
+    ],
+    "redFlags": [
+      "Blue, silent or drowsy: no air is moving",
+      "Falling pulse in a child"
+    ],
+    "prognosis": "Good with fast action.",
+    "pitfalls": [
+      "Waiting for noise: full closure is silent"
+    ],
+    "management": [
+      "Call for help, clear the airway, jaw thrust and oxygen with steady pressure: Theatre",
+      "Deepen anaesthesia, then a fast muscle relaxant: If it does not break",
+      "Stay calm, breathe slowly through a straw, press behind the ear lobe: Home attack",
+      "Treat reflux"
+    ],
+    "references": [
+      "Laryngospasm. Cleveland Clinic. https://my.clevelandclinic.org/health/diseases/22406-laryngospasm"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Laryngospasm. Cleveland Clinic",
+      "kind": "web",
+      "url": "https://my.clevelandclinic.org/health/diseases/22406-laryngospasm"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "laryngospasm-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Clinical diagnosis",
+          "cells": [
+            {
+              "text": "Treat first"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Laryngoscopy",
+          "cells": [
+            {
+              "text": "Repeated attacks at home"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "laryngospasm-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Call for help, clear the airway, jaw thrust and oxygen with steady pressure",
+          "cells": [
+            {
+              "text": "Theatre"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Deepen anaesthesia, then a fast muscle relaxant",
+          "cells": [
+            {
+              "text": "If it does not break"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Stay calm, breathe slowly through a straw, press behind the ear lobe",
+          "cells": [
+            {
+              "text": "Home attack"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "id": "ace_inhibitor_angioedema",
+  "name": "ACE inhibitor-induced angioedema",
+  "hyTerms": [
+    "Clinical diagnosis",
+    "C4 and C1 inhibitor",
+    "CT abdomen",
+    "Allergic angioedema or anaphylaxis",
+    "Hereditary angioedema",
+    "Cellulitis or Ludwig angina",
+    "Superior vena cava obstruction",
+    "Airway first, with a skilled team",
+    "Stop ACE inhibitors for life",
+    "Angiotensin receptor blocker later",
+    "Icatibant or C1 inhibitor",
+    "Give adrenaline if anaphylaxis is possible"
+  ],
+  "aliases": [
+    "ACEI angioedema",
+    "bradykinin angioedema from medicine"
+  ],
+  "class": "non_infective",
+  "system": "Emergency / Allergy",
+  "specialty": "Emergency Medicine / Immunology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "ACE inhibitor-induced angioedema. DermNet, 2020",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Swollen lips, tongue or floor of the mouth with NO itch or hives, on a drug ending in -pril",
+      "Usually in the first month, but can come after years",
+      "Commoner in people of African descent, over 65, women and smokers"
+    ],
+    "pathophysiology": "The drug slows the breakdown of bradykinin. Histamine plays no part.",
+    "additionalDifferentials": [
+      "Allergic angioedema or anaphylaxis",
+      "Hereditary angioedema",
+      "Cellulitis or Ludwig angina",
+      "Superior vena cava obstruction"
+    ],
+    "additionalInvestigations": [
+      "Clinical diagnosis: Check the medicine list",
+      "C4 and C1 inhibitor: Family history or repeated attacks",
+      "CT abdomen: Belly pain from gut swelling"
+    ],
+    "redFlags": [
+      "Voice change, drooling, tongue swelling or noisy breathing: secure the airway early"
+    ],
+    "prognosis": "Settles in days once stopped.",
+    "pitfalls": [
+      "Expecting adrenaline, antihistamine or steroid to work",
+      "Restarting any ACE inhibitor"
+    ],
+    "management": [
+      "Airway first, with a skilled team",
+      "Stop ACE inhibitors for life",
+      "Angiotensin receptor blocker later: Safest replacement",
+      "Icatibant or C1 inhibitor: Tried; evidence is weak",
+      "Give adrenaline if anaphylaxis is possible"
+    ],
+    "references": [
+      "ACE inhibitor-induced angioedema. DermNet, 2020. https://dermnetnz.org/topics/ace-inhibitor-induced-angioedema"
+    ],
+    "crossLinks": [
+      "hereditary_angioedema"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "ACE inhibitor-induced angioedema. DermNet, 2020",
+      "kind": "web",
+      "url": "https://dermnetnz.org/topics/ace-inhibitor-induced-angioedema"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "ace_inhibitor_angioedema-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Clinical diagnosis",
+          "cells": [
+            {
+              "text": "Check the medicine list"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "C4 and C1 inhibitor",
+          "cells": [
+            {
+              "text": "Family history or repeated attacks"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CT abdomen",
+          "cells": [
+            {
+              "text": "Belly pain from gut swelling"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "ace_inhibitor_angioedema-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Angiotensin receptor blocker later",
+          "cells": [
+            {
+              "text": "Safest replacement"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Icatibant or C1 inhibitor",
+          "cells": [
+            {
+              "text": "Tried; evidence is weak"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

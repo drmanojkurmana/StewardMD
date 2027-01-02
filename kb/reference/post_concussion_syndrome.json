@@ -1,0 +1,144 @@
+{
+  "id": "post_concussion_syndrome",
+  "name": "Post-concussion syndrome",
+  "hyTerms": [
+    "Neurological and neck examination",
+    "CT or MRI",
+    "Mood, sleep and balance assessment",
+    "Chronic subdural haematoma",
+    "Whiplash",
+    "Migraine",
+    "Depression or PTSD",
+    "Medicine-overuse headache",
+    "Explain and expect recovery",
+    "Step-by-step return to activity",
+    "Cognitive behavioural therapy and brain training",
+    "Hyperbaric oxygen",
+    "No contact sport until clear of symptoms"
+  ],
+  "aliases": [
+    "persistent post-concussion symptoms",
+    "PPCS"
+  ],
+  "class": "non_infective",
+  "system": "Neurology",
+  "specialty": "Neurology / Rehabilitation",
+  "referenceOnly": true,
+  "reference": {
+    "source": "A Systematic Review of Treatments of Post-Concussion Symptoms. Journal of Clinical Medicine, 2022",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Headache, dizziness, tiredness, poor sleep, irritability and poor focus that last after a mild head injury",
+      "Starts within four weeks of the injury",
+      "Affects 10 to 20% after mild head injury"
+    ],
+    "pathophysiology": "Brain, neck, balance and mood factors act together. Scans are usually normal.",
+    "additionalDifferentials": [
+      "Chronic subdural haematoma",
+      "Whiplash",
+      "Migraine",
+      "Depression or PTSD",
+      "Medicine-overuse headache"
+    ],
+    "additionalInvestigations": [
+      "Neurological and neck examination",
+      "CT or MRI: Worsening or red flags",
+      "Mood, sleep and balance assessment"
+    ],
+    "redFlags": [
+      "Worsening headache, vomiting, drowsiness, weakness or fits"
+    ],
+    "prognosis": "Most improve over weeks to months. Some have trouble for years.",
+    "pitfalls": [
+      "Weeks of dark-room rest",
+      "Painkillers every day"
+    ],
+    "management": [
+      "Explain and expect recovery",
+      "Step-by-step return to activity: Helps",
+      "Cognitive behavioural therapy and brain training: Some benefit",
+      "Hyperbaric oxygen: Not supported",
+      "No contact sport until clear of symptoms"
+    ],
+    "references": [
+      "A Systematic Review of Treatments of Post-Concussion Symptoms. Journal of Clinical Medicine, 2022. https://www.mdpi.com/2077-0383/11/20/6224"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "A Systematic Review of Treatments of Post-Concussion Symptoms. Journal of Clinical Medicine, 2022",
+      "kind": "web",
+      "url": "https://www.mdpi.com/2077-0383/11/20/6224"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "post_concussion_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "CT or MRI",
+          "cells": [
+            {
+              "text": "Worsening or red flags"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "post_concussion_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Step-by-step return to activity",
+          "cells": [
+            {
+              "text": "Helps"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cognitive behavioural therapy and brain training",
+          "cells": [
+            {
+              "text": "Some benefit"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hyperbaric oxygen",
+          "cells": [
+            {
+              "text": "Not supported"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

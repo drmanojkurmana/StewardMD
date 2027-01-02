@@ -1,0 +1,160 @@
+{
+  "id": "air_embolism",
+  "name": "Air embolism",
+  "hyTerms": [
+    "Echocardiogram",
+    "CT brain or chest",
+    "ECG and blood gas",
+    "Pulmonary embolism",
+    "Stroke",
+    "Tension pneumothorax",
+    "Heart attack",
+    "Clamp the line, stop the infusion, 100% oxygen",
+    "Left side down with head down",
+    "Lie flat",
+    "Hyperbaric oxygen",
+    "Lie flat, press and seal the site when removing a line"
+  ],
+  "aliases": [
+    "gas embolism",
+    "venous air embolism"
+  ],
+  "class": "non_infective",
+  "system": "Emergency / Intensive Care",
+  "specialty": "Intensive Care / Anaesthesia",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Air Embolism: Practical Tips for Prevention and Treatment. Journal of Clinical Medicine, 2016",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Sudden breathlessness, chest pain, fit or collapse as a central line goes in, comes out or is open",
+      "Under anaesthesia the carbon dioxide reading falls first",
+      "A little air in an artery can cause a stroke"
+    ],
+    "pathophysiology": "Air sucked into a vein blocks the lung vessels, or crosses a hole in the heart to the brain.",
+    "additionalDifferentials": [
+      "Pulmonary embolism",
+      "Stroke",
+      "Tension pneumothorax",
+      "Heart attack"
+    ],
+    "additionalInvestigations": [
+      "Echocardiogram: Air in the heart",
+      "CT brain or chest: Gas, if stable",
+      "ECG and blood gas"
+    ],
+    "redFlags": [
+      "Any collapse linked to a line"
+    ],
+    "prognosis": "Depends on volume and speed of care.",
+    "pitfalls": [
+      "Sitting the person up to remove a neck line",
+      "Long scans before treatment"
+    ],
+    "management": [
+      "Clamp the line, stop the infusion, 100% oxygen",
+      "Left side down with head down: Venous air",
+      "Lie flat: Arterial air",
+      "Hyperbaric oxygen: Brain signs, best within about 6 hours",
+      "Lie flat, press and seal the site when removing a line: Prevention"
+    ],
+    "references": [
+      "Air Embolism: Practical Tips for Prevention and Treatment. Journal of Clinical Medicine, 2016. https://www.mdpi.com/2077-0383/5/11/93"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Air Embolism: Practical Tips for Prevention and Treatment. Journal of Clinical Medicine, 2016",
+      "kind": "web",
+      "url": "https://www.mdpi.com/2077-0383/5/11/93"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "air_embolism-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Echocardiogram",
+          "cells": [
+            {
+              "text": "Air in the heart"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CT brain or chest",
+          "cells": [
+            {
+              "text": "Gas, if stable"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "air_embolism-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Left side down with head down",
+          "cells": [
+            {
+              "text": "Venous air"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Lie flat",
+          "cells": [
+            {
+              "text": "Arterial air"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hyperbaric oxygen",
+          "cells": [
+            {
+              "text": "Brain signs, best within about 6 hours"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Lie flat, press and seal the site when removing a line",
+          "cells": [
+            {
+              "text": "Prevention"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

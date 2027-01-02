@@ -1,0 +1,150 @@
+{
+  "id": "malignant_bowel_obstruction",
+  "name": "Malignant bowel obstruction",
+  "hyTerms": [
+    "CT abdomen",
+    "Water-soluble contrast",
+    "Potassium, kidney function and albumin",
+    "Adhesions",
+    "Constipation from opioids",
+    "Ileus",
+    "Radiation stricture",
+    "Octreotide and antisickness medicine",
+    "Dexamethasone",
+    "Pain relief through the skin",
+    "Venting gastrostomy",
+    "Stent or bypass"
+  ],
+  "aliases": [
+    "MBO",
+    "bowel obstruction in advanced cancer"
+  ],
+  "class": "neoplastic",
+  "system": "Oncology / Surgery / Palliative Care",
+  "specialty": "Palliative Medicine / Surgery",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Management of Malignant Bowel Obstruction in Patients with Gynaecological Cancer: A Systematic Review. Journal of Clinical Medicine, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Vomiting, colic, swelling and no stool in someone with abdominal cancer, above all ovarian",
+      "Often more than one blocked point"
+    ],
+    "pathophysiology": "Tumour presses, grows into or stiffens the bowel at one or many sites.",
+    "additionalDifferentials": [
+      "Adhesions",
+      "Constipation from opioids",
+      "Ileus",
+      "Radiation stricture"
+    ],
+    "additionalInvestigations": [
+      "CT abdomen: Site, number and cause",
+      "Water-soluble contrast: May open a partial block and guides surgery",
+      "Potassium, kidney function and albumin"
+    ],
+    "redFlags": [
+      "Constant pain, fever or rigid belly: dead or torn bowel"
+    ],
+    "prognosis": "Short in most. Surgery helps a few well-chosen people.",
+    "pitfalls": [
+      "Metoclopramide with complete block and colic",
+      "Long-term nose tube when a vent would do"
+    ],
+    "management": [
+      "Octreotide and antisickness medicine",
+      "Dexamethasone: Small bowel block",
+      "Pain relief through the skin",
+      "Venting gastrostomy: Lasting vomiting",
+      "Stent or bypass: Single block, fit person"
+    ],
+    "references": [
+      "Management of Malignant Bowel Obstruction in Patients with Gynaecological Cancer: A Systematic Review. Journal of Clinical Medicine, 2024. https://www.mdpi.com/2077-0383/13/14/4213"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Management of Malignant Bowel Obstruction in Patients with Gynaecological Cancer: A Systematic Review. Journal of Clinical Medicine, 2024",
+      "kind": "web",
+      "url": "https://www.mdpi.com/2077-0383/13/14/4213"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "malignant_bowel_obstruction-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "CT abdomen",
+          "cells": [
+            {
+              "text": "Site, number and cause"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Water-soluble contrast",
+          "cells": [
+            {
+              "text": "May open a partial block and guides surgery"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "malignant_bowel_obstruction-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Dexamethasone",
+          "cells": [
+            {
+              "text": "Small bowel block"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Venting gastrostomy",
+          "cells": [
+            {
+              "text": "Lasting vomiting"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Stent or bypass",
+          "cells": [
+            {
+              "text": "Single block, fit person"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

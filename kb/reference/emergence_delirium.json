@@ -1,0 +1,140 @@
+{
+  "id": "emergence_delirium",
+  "name": "Emergence delirium",
+  "hyTerms": [
+    "PAED score",
+    "Oxygen level, glucose and pain score",
+    "Pain",
+    "Low oxygen",
+    "Low glucose",
+    "Full bladder",
+    "Fear",
+    "Protect, quiet room, parent present",
+    "Pain relief",
+    "Propofol, clonidine or dexmedetomidine",
+    "Ease fear before theatre"
+  ],
+  "aliases": [
+    "emergence agitation",
+    "post-anaesthetic delirium"
+  ],
+  "class": "non_infective",
+  "system": "Anaesthesia",
+  "specialty": "Anaesthesia / Paediatrics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Improving Postoperative Pediatric Recovery by Efficient Recovery Room Care. Children, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Preschool child who wakes thrashing, cannot be comforted and makes no eye contact",
+      "Commoner after head and neck surgery and in an anxious child",
+      "Reported in up to 80%, by how it is measured"
+    ],
+    "pathophysiology": "The brain wakes unevenly after an anaesthetic gas.",
+    "additionalDifferentials": [
+      "Pain",
+      "Low oxygen",
+      "Low glucose",
+      "Full bladder",
+      "Fear"
+    ],
+    "additionalInvestigations": [
+      "PAED score: Tells it from plain distress",
+      "Oxygen level, glucose and pain score: Rule these out first"
+    ],
+    "redFlags": [
+      "Blue colour or falling oxygen level",
+      "Pulling out lines or harm to self"
+    ],
+    "prognosis": "Passes, usually without lasting effect.",
+    "pitfalls": [
+      "Giving a sedative before checking oxygen and pain"
+    ],
+    "management": [
+      "Protect, quiet room, parent present",
+      "Pain relief",
+      "Propofol, clonidine or dexmedetomidine: Severe or risk of harm",
+      "Ease fear before theatre: Prevention"
+    ],
+    "references": [
+      "Improving Postoperative Pediatric Recovery by Efficient Recovery Room Care. Children, 2025. https://www.mdpi.com/2227-9067/12/5/568"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Improving Postoperative Pediatric Recovery by Efficient Recovery Room Care. Children, 2025",
+      "kind": "web",
+      "url": "https://www.mdpi.com/2227-9067/12/5/568"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "emergence_delirium-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "PAED score",
+          "cells": [
+            {
+              "text": "Tells it from plain distress"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Oxygen level, glucose and pain score",
+          "cells": [
+            {
+              "text": "Rule these out first"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "emergence_delirium-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Propofol, clonidine or dexmedetomidine",
+          "cells": [
+            {
+              "text": "Severe or risk of harm"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ease fear before theatre",
+          "cells": [
+            {
+              "text": "Prevention"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "id": "dentigerous_cyst",
+  "name": "Dentigerous cyst",
+  "hyTerms": [
+    "Panoramic X-ray",
+    "Cone beam CT",
+    "Pathology of the lining",
+    "Radicular cyst",
+    "Odontogenic keratocyst",
+    "Ameloblastoma",
+    "Remove the cyst, with or without the tooth",
+    "Open it and let it shrink",
+    "X-ray follow-up"
+  ],
+  "aliases": [
+    "follicular cyst of the jaw"
+  ],
+  "class": "non_infective",
+  "system": "Dentistry",
+  "specialty": "Oral Surgery",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Dentigerous Cysts in Children: Clinical, Radiological, and Healing Aspects. Medicina, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Jaw cyst around the crown of a tooth that has not come through",
+      "Back of the lower jaw most often",
+      "Silent until it swells, loosens or moves teeth"
+    ],
+    "pathophysiology": "Fluid collects between the crown and its follicle.",
+    "additionalDifferentials": [
+      "Radicular cyst",
+      "Odontogenic keratocyst",
+      "Ameloblastoma"
+    ],
+    "additionalInvestigations": [
+      "Panoramic X-ray: Single dark area with a clear rim at the neck of the tooth",
+      "Cone beam CT: Size and nerve",
+      "Pathology of the lining: Always"
+    ],
+    "redFlags": [
+      "Numb lip",
+      "Fast swelling or broken jaw"
+    ],
+    "prognosis": "Bone heals well after removal.",
+    "pitfalls": [
+      "Assuming every cyst round a crown is harmless"
+    ],
+    "management": [
+      "Remove the cyst, with or without the tooth",
+      "Open it and let it shrink: Large cyst or a tooth worth saving",
+      "X-ray follow-up"
+    ],
+    "references": [
+      "Dentigerous Cysts in Children: Clinical, Radiological, and Healing Aspects. Medicina, 2024. https://www.mdpi.com/1648-9144/60/7/1133"
+    ],
+    "crossLinks": [
+      "odontogenic_keratocyst",
+      "ameloblastoma"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Dentigerous Cysts in Children: Clinical, Radiological, and Healing Aspects. Medicina, 2024",
+      "kind": "web",
+      "url": "https://www.mdpi.com/1648-9144/60/7/1133"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "dentigerous_cyst-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Panoramic X-ray",
+          "cells": [
+            {
+              "text": "Single dark area with a clear rim at the neck of the tooth"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cone beam CT",
+          "cells": [
+            {
+              "text": "Size and nerve"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Pathology of the lining",
+          "cells": [
+            {
+              "text": "Always"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "dentigerous_cyst-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Open it and let it shrink",
+          "cells": [
+            {
+              "text": "Large cyst or a tooth worth saving"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

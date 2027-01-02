@@ -1,0 +1,154 @@
+{
+  "id": "malignant_ascites",
+  "name": "Malignant ascites",
+  "hyTerms": [
+    "Tap with protein, albumin and cytology",
+    "CT abdomen and pelvis",
+    "CA-125",
+    "Cell count and culture",
+    "Cirrhosis",
+    "Heart failure",
+    "Tuberculous peritonitis",
+    "Nephrotic syndrome",
+    "Drain for comfort",
+    "Tunnelled drain",
+    "Cancer treatment",
+    "Palliative care"
+  ],
+  "aliases": [
+    "cancer-related ascites",
+    "peritoneal carcinomatosis with ascites"
+  ],
+  "class": "neoplastic",
+  "system": "Oncology / Palliative Care",
+  "specialty": "Oncology / Palliative Medicine",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Research progress and treatment status of malignant ascites. Frontiers in Oncology, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Tight swollen belly, early fullness and breathlessness in advanced cancer",
+      "Ovarian cancer is the commonest cause, then gut, peritoneum, lymphoma, lung and breast",
+      "No primary is found in about 20%"
+    ],
+    "pathophysiology": "Cancer on the peritoneum leaks fluid and blocks its drainage.",
+    "additionalDifferentials": [
+      "Cirrhosis",
+      "Heart failure",
+      "Tuberculous peritonitis",
+      "Nephrotic syndrome"
+    ],
+    "additionalInvestigations": [
+      "Tap with protein, albumin and cytology: Protein above 30 g/L and SAAG below 1.1 g/dL; cytology finds 50 to 60%",
+      "CT abdomen and pelvis",
+      "CA-125: Suspected ovarian cancer",
+      "Cell count and culture: Infection"
+    ],
+    "redFlags": [
+      "Fever or belly pain with ascites",
+      "Blocked bowel"
+    ],
+    "prognosis": "Median survival is about 5 to 6 months, and longer with ovarian cancer that responds.",
+    "pitfalls": [
+      "Accepting one negative cytology",
+      "Diuretics alone when the liver is clear of cancer"
+    ],
+    "management": [
+      "Drain for comfort",
+      "Tunnelled drain: Refills fast",
+      "Cancer treatment: Ovarian, breast, lymphoma",
+      "Palliative care"
+    ],
+    "references": [
+      "Research progress and treatment status of malignant ascites. Frontiers in Oncology, 2024. https://www.frontiersin.org/journals/oncology/articles/10.3389/fonc.2024.1390426/full"
+    ],
+    "crossLinks": [
+      "ovarian_cancer"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Research progress and treatment status of malignant ascites. Frontiers in Oncology, 2024",
+      "kind": "web",
+      "url": "https://www.frontiersin.org/journals/oncology/articles/10.3389/fonc.2024.1390426/full"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "malignant_ascites-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Tap with protein, albumin and cytology",
+          "cells": [
+            {
+              "text": "Protein above 30 g/L and SAAG below 1.1 g/dL; cytology finds 50 to 60%"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CA-125",
+          "cells": [
+            {
+              "text": "Suspected ovarian cancer"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cell count and culture",
+          "cells": [
+            {
+              "text": "Infection"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "malignant_ascites-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Tunnelled drain",
+          "cells": [
+            {
+              "text": "Refills fast"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Cancer treatment",
+          "cells": [
+            {
+              "text": "Ovarian, breast, lymphoma"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

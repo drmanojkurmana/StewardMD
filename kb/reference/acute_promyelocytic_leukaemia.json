@@ -1,0 +1,185 @@
+{
+  "id": "acute_promyelocytic_leukaemia",
+  "name": "Acute promyelocytic leukaemia",
+  "hyTerms": [
+    "Blood film the same day",
+    "Fibrinogen, clotting, D-dimer and platelets",
+    "PML-RARA test",
+    "Bone marrow",
+    "Other acute myeloid leukaemia",
+    "Sepsis with DIC",
+    "Immune thrombocytopenia",
+    "Aplastic anaemia",
+    "ATRA at once on suspicion",
+    "Platelets, fibrinogen and plasma",
+    "Arsenic trioxide with ATRA",
+    "Add chemotherapy",
+    "Dexamethasone"
+  ],
+  "aliases": [
+    "APL",
+    "APML",
+    "AML M3"
+  ],
+  "class": "neoplastic",
+  "system": "Haematology / Oncology",
+  "specialty": "Haematology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Acute Promyelocytic Leukemia (APL): A Review of the Classic and Emerging Target Therapies towards Molecular Heterogeneity. Future Pharmacology, 2023",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Bruising, gum or brain bleeding in a child or young adult with few blood cells",
+      "Deadly in days if missed, yet one of the most curable leukaemias",
+      "White cells above 10 x 10^9/L mean high risk"
+    ],
+    "pathophysiology": "t(15;17) joins PML to RARA and stops white cells maturing. The cells set off DIC.",
+    "additionalDifferentials": [
+      "Other acute myeloid leukaemia",
+      "Sepsis with DIC",
+      "Immune thrombocytopenia",
+      "Aplastic anaemia"
+    ],
+    "additionalInvestigations": [
+      "Blood film the same day: Promyelocytes packed with granules",
+      "Fibrinogen, clotting, D-dimer and platelets: DIC; repeat at least daily",
+      "PML-RARA test: Confirms; do not wait for it",
+      "Bone marrow"
+    ],
+    "redFlags": [
+      "Headache, drowsiness or coughing blood: bleeding",
+      "Breathlessness with weight gain: differentiation syndrome"
+    ],
+    "prognosis": "Disease-free survival is about 80 to 90%. Early bleeding is the main killer.",
+    "pitfalls": [
+      "Waiting for the gene result before ATRA",
+      "Central line or spinal tap before clotting is corrected"
+    ],
+    "management": [
+      "ATRA at once on suspicion: Emergency",
+      "Platelets, fibrinogen and plasma: Daily by blood tests",
+      "Arsenic trioxide with ATRA: Standard",
+      "Add chemotherapy: High risk",
+      "Dexamethasone: Differentiation syndrome"
+    ],
+    "references": [
+      "Acute Promyelocytic Leukemia (APL): A Review of the Classic and Emerging Target Therapies towards Molecular Heterogeneity. Future Pharmacology, 2023. https://www.mdpi.com/2673-9879/3/1/12"
+    ],
+    "crossLinks": [
+      "differentiation_syndrome",
+      "dic"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Acute Promyelocytic Leukemia (APL): A Review of the Classic and Emerging Target Therapies towards Molecular Heterogeneity. Future Pharmacology, 2023",
+      "kind": "web",
+      "url": "https://www.mdpi.com/2673-9879/3/1/12"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "acute_promyelocytic_leukaemia-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Blood film the same day",
+          "cells": [
+            {
+              "text": "Promyelocytes packed with granules"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Fibrinogen, clotting, D-dimer and platelets",
+          "cells": [
+            {
+              "text": "DIC; repeat at least daily"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "PML-RARA test",
+          "cells": [
+            {
+              "text": "Confirms; do not wait for it"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "acute_promyelocytic_leukaemia-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "ATRA at once on suspicion",
+          "cells": [
+            {
+              "text": "Emergency"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Platelets, fibrinogen and plasma",
+          "cells": [
+            {
+              "text": "Daily by blood tests"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Arsenic trioxide with ATRA",
+          "cells": [
+            {
+              "text": "Standard"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Add chemotherapy",
+          "cells": [
+            {
+              "text": "High risk"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Dexamethasone",
+          "cells": [
+            {
+              "text": "Differentiation syndrome"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

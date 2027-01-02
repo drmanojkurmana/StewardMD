@@ -1,0 +1,161 @@
+{
+  "id": "renal_trauma",
+  "name": "Renal trauma",
+  "hyTerms": [
+    "CT with arterial, venous and late urine phase",
+    "Blood count, creatinine and crossmatch",
+    "Ultrasound (FAST)",
+    "Spleen or liver injury",
+    "Rib fracture",
+    "Spontaneous bleed from angiomyolipoma",
+    "Ureter injury",
+    "Bed rest, fluids and repeat blood counts",
+    "Embolisation",
+    "Surgery",
+    "Ureteric stent",
+    "Check blood pressure and kidney function later"
+  ],
+  "aliases": [
+    "kidney injury from trauma",
+    "blunt renal trauma"
+  ],
+  "class": "non_infective",
+  "system": "Urology / Emergency",
+  "specialty": "Urology / Trauma Surgery",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Interdisciplinary Management of Traumatic Injuries to the Kidneys and Urinary Tract Caused by Blunt Abdominopelvic Trauma. Journal of Clinical Medicine, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Flank pain, bruise and blood in urine after a fall, crash or blow",
+      "Urine can be clear even with a bad injury",
+      "About 5% of all trauma"
+    ],
+    "pathophysiology": "The kidney tears, bleeds or leaks urine. Graded 1 to 5; 4 and 5 are severe.",
+    "additionalDifferentials": [
+      "Spleen or liver injury",
+      "Rib fracture",
+      "Spontaneous bleed from angiomyolipoma",
+      "Ureter injury"
+    ],
+    "additionalInvestigations": [
+      "CT with arterial, venous and late urine phase: Late films show a urine leak",
+      "Blood count, creatinine and crossmatch",
+      "Ultrasound (FAST): Unstable person; can miss kidney injury"
+    ],
+    "redFlags": [
+      "Shock or falling haemoglobin",
+      "Growing flank mass"
+    ],
+    "prognosis": "Most heal without surgery: about 95% of grade 3, 90% of grade 4 and 76% of grade 5.",
+    "pitfalls": [
+      "Relying on urine colour",
+      "Opening a stable kidney bruise, which often ends in removal"
+    ],
+    "management": [
+      "Bed rest, fluids and repeat blood counts: Stable",
+      "Embolisation: Bleeding",
+      "Surgery: Cannot be stabilised",
+      "Ureteric stent: Urine leak that goes on",
+      "Check blood pressure and kidney function later"
+    ],
+    "references": [
+      "Interdisciplinary Management of Traumatic Injuries to the Kidneys and Urinary Tract Caused by Blunt Abdominopelvic Trauma. Journal of Clinical Medicine, 2024. https://www.mdpi.com/2077-0383/13/19/5765"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Interdisciplinary Management of Traumatic Injuries to the Kidneys and Urinary Tract Caused by Blunt Abdominopelvic Trauma. Journal of Clinical Medicine, 2024",
+      "kind": "web",
+      "url": "https://www.mdpi.com/2077-0383/13/19/5765"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "renal_trauma-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "CT with arterial, venous and late urine phase",
+          "cells": [
+            {
+              "text": "Late films show a urine leak"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ultrasound (FAST)",
+          "cells": [
+            {
+              "text": "Unstable person; can miss kidney injury"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "renal_trauma-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Bed rest, fluids and repeat blood counts",
+          "cells": [
+            {
+              "text": "Stable"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Embolisation",
+          "cells": [
+            {
+              "text": "Bleeding"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Surgery",
+          "cells": [
+            {
+              "text": "Cannot be stabilised"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ureteric stent",
+          "cells": [
+            {
+              "text": "Urine leak that goes on"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

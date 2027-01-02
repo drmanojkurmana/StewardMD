@@ -1,0 +1,153 @@
+{
+  "id": "cytokine_release_syndrome",
+  "name": "Cytokine release syndrome",
+  "hyTerms": [
+    "Blood and urine cultures, chest X-ray",
+    "Echocardiogram",
+    "Neurology score every shift",
+    "Sepsis",
+    "Tumour lysis syndrome",
+    "Haemophagocytic syndrome",
+    "Heart failure",
+    "Grade it each time by blood pressure and oxygen",
+    "Fluids, oxygen and fever relief",
+    "Tocilizumab, then dexamethasone",
+    "Intensive care",
+    "Antibiotics until cultures are clear"
+  ],
+  "aliases": [
+    "CAR T cell toxicity"
+  ],
+  "class": "non_infective",
+  "system": "Haematology / Oncology",
+  "specialty": "Haematology / Intensive Care",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Mechanisms and management of CAR T toxicity. Frontiers in Oncology, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Fever within 14 days of CAR T cells or a bispecific antibody, then low blood pressure or low oxygen",
+      "Fever must be there at the start"
+    ],
+    "pathophysiology": "Activated immune cells pour out cytokines, mainly IL-6, and vessels leak.",
+    "additionalDifferentials": [
+      "Sepsis",
+      "Tumour lysis syndrome",
+      "Haemophagocytic syndrome",
+      "Heart failure"
+    ],
+    "additionalInvestigations": [
+      "Blood and urine cultures, chest X-ray: Infection looks the same",
+      "Blood count, kidney and liver tests, clotting, ferritin and CRP",
+      "Echocardiogram: Severe",
+      "Neurology score every shift: ICANS can follow"
+    ],
+    "redFlags": [
+      "Low pressure or need for oxygen",
+      "New confusion or trouble writing"
+    ],
+    "prognosis": "Most recover with fast treatment.",
+    "pitfalls": [
+      "Withholding antibiotics in a neutropenic person",
+      "Steroids or tocilizumab late"
+    ],
+    "management": [
+      "Grade it each time by blood pressure and oxygen",
+      "Fluids, oxygen and fever relief",
+      "Tocilizumab, then dexamethasone: Grade 2 and above",
+      "Intensive care: Grade 3 and 4",
+      "Antibiotics until cultures are clear"
+    ],
+    "references": [
+      "Mechanisms and management of CAR T toxicity. Frontiers in Oncology, 2024. https://www.frontiersin.org/journals/oncology/articles/10.3389/fonc.2024.1396490/full"
+    ],
+    "crossLinks": [
+      "icans_neurotoxicity"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Mechanisms and management of CAR T toxicity. Frontiers in Oncology, 2024",
+      "kind": "web",
+      "url": "https://www.frontiersin.org/journals/oncology/articles/10.3389/fonc.2024.1396490/full"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "cytokine_release_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Blood and urine cultures, chest X-ray",
+          "cells": [
+            {
+              "text": "Infection looks the same"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Echocardiogram",
+          "cells": [
+            {
+              "text": "Severe"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Neurology score every shift",
+          "cells": [
+            {
+              "text": "ICANS can follow"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "cytokine_release_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Tocilizumab, then dexamethasone",
+          "cells": [
+            {
+              "text": "Grade 2 and above"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Intensive care",
+          "cells": [
+            {
+              "text": "Grade 3 and 4"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

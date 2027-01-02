@@ -1,0 +1,160 @@
+{
+  "id": "microvascular_angina",
+  "name": "Microvascular angina",
+  "hyTerms": [
+    "CT or invasive coronary angiogram",
+    "Coronary flow reserve",
+    "Index of microvascular resistance",
+    "Stress MRI or PET",
+    "Spasm test",
+    "Coronary artery spasm",
+    "Blocked coronary artery",
+    "Reflux or chest wall pain",
+    "Takotsubo cardiomyopathy",
+    "Beta-blocker or calcium channel blocker",
+    "Ranolazine or nicorandil",
+    "Cardiac rehabilitation"
+  ],
+  "aliases": [
+    "cardiac syndrome X",
+    "INOCA",
+    "ischaemia with no obstructive coronary arteries"
+  ],
+  "class": "non_infective",
+  "system": "Cardiology",
+  "specialty": "Cardiology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Ischemia with No Obstructive Coronary Artery Disease (INOCA): A Review. Life, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Angina or breathlessness on effort with open main coronary arteries",
+      "More often women: up to half of women with typical symptoms have no large narrowing"
+    ],
+    "pathophysiology": "Tiny heart vessels do not widen, or they clamp.",
+    "additionalDifferentials": [
+      "Coronary artery spasm",
+      "Blocked coronary artery",
+      "Reflux or chest wall pain",
+      "Takotsubo cardiomyopathy"
+    ],
+    "additionalInvestigations": [
+      "CT or invasive coronary angiogram: No tight narrowing",
+      "Coronary flow reserve: Below 2.0",
+      "Index of microvascular resistance: Above 25",
+      "Stress MRI or PET",
+      "Spasm test: ECG change with symptoms"
+    ],
+    "redFlags": [
+      "Pain at rest or rising troponin"
+    ],
+    "prognosis": "Symptoms can limit life for years. Long-term data are few.",
+    "pitfalls": [
+      "Telling the person the heart is normal and stopping treatment"
+    ],
+    "management": [
+      "Statin and ACE inhibitor, stop smoking, treat blood pressure and sugar",
+      "Beta-blocker or calcium channel blocker: Match to the test result",
+      "Ranolazine or nicorandil: Still has pain",
+      "Cardiac rehabilitation"
+    ],
+    "references": [
+      "Ischemia with No Obstructive Coronary Artery Disease (INOCA): A Review. Life, 2025. https://www.mdpi.com/2075-1729/15/10/1554"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Ischemia with No Obstructive Coronary Artery Disease (INOCA): A Review. Life, 2025",
+      "kind": "web",
+      "url": "https://www.mdpi.com/2075-1729/15/10/1554"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "microvascular_angina-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "CT or invasive coronary angiogram",
+          "cells": [
+            {
+              "text": "No tight narrowing"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Coronary flow reserve",
+          "cells": [
+            {
+              "text": "Below 2.0"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Index of microvascular resistance",
+          "cells": [
+            {
+              "text": "Above 25"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Spasm test",
+          "cells": [
+            {
+              "text": "ECG change with symptoms"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "microvascular_angina-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Beta-blocker or calcium channel blocker",
+          "cells": [
+            {
+              "text": "Match to the test result"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Ranolazine or nicorandil",
+          "cells": [
+            {
+              "text": "Still has pain"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

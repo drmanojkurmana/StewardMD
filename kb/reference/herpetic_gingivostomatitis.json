@@ -1,0 +1,145 @@
+{
+  "id": "herpetic_gingivostomatitis",
+  "name": "Primary herpetic gingivostomatitis",
+  "hyTerms": [
+    "Clinical diagnosis",
+    "PCR of a fresh blister",
+    "Herpangina",
+    "Hand, foot and mouth disease",
+    "Aphthous ulcers",
+    "Stevens-Johnson syndrome",
+    "Acute necrotising gingivitis",
+    "Fluids and pain relief",
+    "Aciclovir by mouth early",
+    "Admit for fluids",
+    "Wash hands; keep fingers out of eyes"
+  ],
+  "aliases": [
+    "primary oral herpes",
+    "acute herpetic gingivostomatitis"
+  ],
+  "class": "infective",
+  "system": "Dentistry / Paediatrics",
+  "specialty": "Paediatrics / Dentistry",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Herpes simplex. DermNet, 2015",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Child of 1 to 5 with high fever, drooling, bad breath and red bleeding gums",
+      "Blisters turn to yellow ulcers on tongue, gums, palate and lips",
+      "Fever lasts 3 to 5 days and all heals within 2 weeks"
+    ],
+    "pathophysiology": "First infection with herpes simplex virus. It then sleeps in the nerve and can return as cold sores.",
+    "additionalDifferentials": [
+      "Herpangina",
+      "Hand, foot and mouth disease",
+      "Aphthous ulcers",
+      "Stevens-Johnson syndrome",
+      "Acute necrotising gingivitis"
+    ],
+    "additionalInvestigations": [
+      "Clinical diagnosis",
+      "PCR of a fresh blister: Unsure, or weak immunity"
+    ],
+    "redFlags": [
+      "Not drinking or dry nappies",
+      "Red painful eye",
+      "Drowsy or fits",
+      "Eczema with spreading blisters"
+    ],
+    "prognosis": "Full recovery. Cold sores may follow.",
+    "pitfalls": [
+      "Steroid or antibiotic for the ulcers",
+      "Kissing a newborn with an active sore"
+    ],
+    "management": [
+      "Fluids and pain relief: Main treatment",
+      "Aciclovir by mouth early: Severe",
+      "Admit for fluids: Cannot drink",
+      "Wash hands; keep fingers out of eyes"
+    ],
+    "references": [
+      "Herpes simplex. DermNet, 2015. https://dermnetnz.org/topics/herpes-simplex"
+    ],
+    "crossLinks": [
+      "herpes_simplex"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Herpes simplex. DermNet, 2015",
+      "kind": "web",
+      "url": "https://dermnetnz.org/topics/herpes-simplex"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "herpetic_gingivostomatitis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "PCR of a fresh blister",
+          "cells": [
+            {
+              "text": "Unsure, or weak immunity"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "herpetic_gingivostomatitis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Fluids and pain relief",
+          "cells": [
+            {
+              "text": "Main treatment"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Aciclovir by mouth early",
+          "cells": [
+            {
+              "text": "Severe"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Admit for fluids",
+          "cells": [
+            {
+              "text": "Cannot drink"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

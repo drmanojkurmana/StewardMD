@@ -1,0 +1,173 @@
+{
+  "id": "icans_neurotoxicity",
+  "name": "Immune effector cell-associated neurotoxicity syndrome",
+  "hyTerms": [
+    "ICE score each shift",
+    "EEG",
+    "MRI or CT brain",
+    "Spinal tap when safe",
+    "Brain infection",
+    "Stroke or bleed",
+    "Fits",
+    "Drug effect or delirium",
+    "Lymphoma in the brain",
+    "Dexamethasone",
+    "High-dose steroid and intensive care",
+    "Seizure treatment",
+    "Tocilizumab"
+  ],
+  "aliases": [
+    "ICANS",
+    "CAR T cell neurotoxicity"
+  ],
+  "class": "non_infective",
+  "system": "Haematology / Neurology",
+  "specialty": "Haematology / Intensive Care",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Mechanisms and management of CAR T toxicity. Frontiers in Oncology, 2024",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Word-finding trouble, shaky writing, poor attention or drowsiness after CAR T cells",
+      "With, after or without cytokine release syndrome, up to a month after the infusion",
+      "Can go on to fits and brain swelling"
+    ],
+    "pathophysiology": "Immune signals open the barrier between blood and brain.",
+    "additionalDifferentials": [
+      "Brain infection",
+      "Stroke or bleed",
+      "Fits",
+      "Drug effect or delirium",
+      "Lymphoma in the brain"
+    ],
+    "additionalInvestigations": [
+      "ICE score each shift: 10 is normal; 7 to 9 grade 1, 3 to 6 grade 2, 0 to 2 grade 3",
+      "EEG: Slow or periodic waves, silent fits",
+      "MRI or CT brain: Often normal; thalamic change in some",
+      "Spinal tap when safe: High protein; excludes infection"
+    ],
+    "redFlags": [
+      "Cannot be woken",
+      "Fits or unequal pupils"
+    ],
+    "prognosis": "Most clear. Brain swelling can kill.",
+    "pitfalls": [
+      "Tocilizumab alone, without steroid, for ICANS"
+    ],
+    "management": [
+      "Dexamethasone: Grade 2 and above",
+      "High-dose steroid and intensive care: Grade 3 and 4",
+      "Seizure treatment",
+      "Tocilizumab: Only for cytokine release syndrome at the same time"
+    ],
+    "references": [
+      "Mechanisms and management of CAR T toxicity. Frontiers in Oncology, 2024. https://www.frontiersin.org/journals/oncology/articles/10.3389/fonc.2024.1396490/full"
+    ],
+    "crossLinks": [
+      "cytokine_release_syndrome"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Mechanisms and management of CAR T toxicity. Frontiers in Oncology, 2024",
+      "kind": "web",
+      "url": "https://www.frontiersin.org/journals/oncology/articles/10.3389/fonc.2024.1396490/full"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "icans_neurotoxicity-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "ICE score each shift",
+          "cells": [
+            {
+              "text": "10 is normal; 7 to 9 grade 1, 3 to 6 grade 2, 0 to 2 grade 3"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "EEG",
+          "cells": [
+            {
+              "text": "Slow or periodic waves, silent fits"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MRI or CT brain",
+          "cells": [
+            {
+              "text": "Often normal; thalamic change in some"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Spinal tap when safe",
+          "cells": [
+            {
+              "text": "High protein; excludes infection"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "icans_neurotoxicity-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Dexamethasone",
+          "cells": [
+            {
+              "text": "Grade 2 and above"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "High-dose steroid and intensive care",
+          "cells": [
+            {
+              "text": "Grade 3 and 4"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Tocilizumab",
+          "cells": [
+            {
+              "text": "Only for cytokine release syndrome at the same time"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

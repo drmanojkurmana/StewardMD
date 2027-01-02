@@ -1,0 +1,103 @@
+{
+  "id": "post_intensive_care_syndrome",
+  "name": "Post-intensive care syndrome",
+  "hyTerms": [
+    "Screen mood (PHQ-2, HADS)",
+    "Memory test (MoCA)",
+    "Six-minute walk and grip",
+    "Swallow and weight check",
+    "Depression alone",
+    "Dementia",
+    "Critical illness neuropathy",
+    "Heart or lung failure",
+    "Rehabilitation that starts in intensive care",
+    "Short sedation, early walking and delirium care",
+    "Therapy for mood and trauma",
+    "Support for the family"
+  ],
+  "aliases": [
+    "PICS"
+  ],
+  "class": "non_infective",
+  "system": "Intensive Care / General Medicine",
+  "specialty": "Intensive Care / General Practice",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Supporting Post-ICU Recovery: A Narrative Review for General Practitioners. Diseases, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "New weakness, poor memory, or anxiety, depression or flashbacks after intensive care",
+      "More than half of survivors have at least one",
+      "Relatives can have it too: nearly half are anxious in the first six months"
+    ],
+    "pathophysiology": "Critical illness, delirium, deep sedation and lying still harm muscle, brain and mood.",
+    "additionalDifferentials": [
+      "Depression alone",
+      "Dementia",
+      "Critical illness neuropathy",
+      "Heart or lung failure"
+    ],
+    "additionalInvestigations": [
+      "Screen mood (PHQ-2, HADS)",
+      "Memory test (MoCA)",
+      "Six-minute walk and grip",
+      "Swallow and weight check"
+    ],
+    "redFlags": [
+      "Thoughts of suicide",
+      "Choking or weight loss"
+    ],
+    "prognosis": "Improves over a year in many, but not all recover fully.",
+    "pitfalls": [
+      "Nobody asking about it after discharge"
+    ],
+    "management": [
+      "Rehabilitation that starts in intensive care",
+      "Short sedation, early walking and delirium care: Prevention",
+      "Therapy for mood and trauma",
+      "Support for the family"
+    ],
+    "references": [
+      "Supporting Post-ICU Recovery: A Narrative Review for General Practitioners. Diseases, 2025. https://www.mdpi.com/2079-9721/13/6/183"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Supporting Post-ICU Recovery: A Narrative Review for General Practitioners. Diseases, 2025",
+      "kind": "web",
+      "url": "https://www.mdpi.com/2079-9721/13/6/183"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "post_intensive_care_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Short sedation, early walking and delirium care",
+          "cells": [
+            {
+              "text": "Prevention"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

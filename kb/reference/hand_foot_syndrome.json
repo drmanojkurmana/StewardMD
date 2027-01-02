@@ -1,0 +1,138 @@
+{
+  "id": "hand_foot_syndrome",
+  "name": "Hand-foot syndrome",
+  "hyTerms": [
+    "Clinical diagnosis and grade",
+    "DPYD test",
+    "Hand, foot and mouth disease",
+    "Contact dermatitis",
+    "Cellulitis",
+    "Graft versus host disease",
+    "Pause the drug, then restart lower",
+    "Cold packs, raise limbs, pain relief",
+    "Moisturiser, soft shoes, avoid heat and friction",
+    "Diclofenac gel"
+  ],
+  "aliases": [
+    "palmar-plantar erythrodysaesthesia",
+    "acral erythema from chemotherapy"
+  ],
+  "class": "non_infective",
+  "system": "Dermatology / Oncology",
+  "specialty": "Oncology / Dermatology",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Hand-foot syndrome. DermNet, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Tingling then sharp red, sore palms and soles in someone on capecitabine, fluorouracil or liposomal doxorubicin",
+      "Sorafenib, sunitinib and regorafenib can do it too",
+      "Starts within days to months"
+    ],
+    "pathophysiology": "The drug damages skin at points of pressure and heat.",
+    "additionalDifferentials": [
+      "Hand, foot and mouth disease",
+      "Contact dermatitis",
+      "Cellulitis",
+      "Graft versus host disease"
+    ],
+    "additionalInvestigations": [
+      "Clinical diagnosis and grade: Grade 4 limits daily life, with blisters or ulcers",
+      "DPYD test: Severe early reaction to fluorouracil or capecitabine"
+    ],
+    "redFlags": [
+      "Blisters, ulcers or fever",
+      "Diarrhoea and mouth ulcers as well: fluorouracil toxicity"
+    ],
+    "prognosis": "Settles in 1 to 2 weeks off the drug. Returns faster with later cycles.",
+    "pitfalls": [
+      "Carrying on at full dose because it is 'only skin'"
+    ],
+    "management": [
+      "Pause the drug, then restart lower: Decision of the cancer team",
+      "Cold packs, raise limbs, pain relief",
+      "Moisturiser, soft shoes, avoid heat and friction",
+      "Diclofenac gel: May prevent it"
+    ],
+    "references": [
+      "Hand-foot syndrome. DermNet, 2026. https://dermnetnz.org/topics/hand-foot-syndrome"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Hand-foot syndrome. DermNet, 2026",
+      "kind": "web",
+      "url": "https://dermnetnz.org/topics/hand-foot-syndrome"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "hand_foot_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Clinical diagnosis and grade",
+          "cells": [
+            {
+              "text": "Grade 4 limits daily life, with blisters or ulcers"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "DPYD test",
+          "cells": [
+            {
+              "text": "Severe early reaction to fluorouracil or capecitabine"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "hand_foot_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Pause the drug, then restart lower",
+          "cells": [
+            {
+              "text": "Decision of the cancer team"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Diclofenac gel",
+          "cells": [
+            {
+              "text": "May prevent it"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

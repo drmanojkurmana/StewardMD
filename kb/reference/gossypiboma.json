@@ -1,0 +1,139 @@
+{
+  "id": "gossypiboma",
+  "name": "Gossypiboma",
+  "hyTerms": [
+    "CT abdomen",
+    "X-ray",
+    "Abscess",
+    "Tumour",
+    "Haematoma",
+    "Faecaloma",
+    "Remove it",
+    "Fluids and antibiotics",
+    "Tell the person openly and report the event",
+    "Count swabs, and X-ray when the count is unsure"
+  ],
+  "aliases": [
+    "retained surgical sponge",
+    "retained surgical swab",
+    "textiloma"
+  ],
+  "class": "non_infective",
+  "system": "Surgery",
+  "specialty": "General Surgery",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Delayed intestinal obstruction from an unintentionally retained surgical gauze. Patient Safety in Surgery, 2023",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Mass, abscess, fistula or blocked bowel months or years after an operation",
+      "About 1 in 1,000 to 1,500 abdominal operations",
+      "Emergency surgery, a change of plan, high BMI and rushed counts raise the risk"
+    ],
+    "pathophysiology": "A swab left inside sets off infection or a wall of scar around it.",
+    "additionalDifferentials": [
+      "Abscess",
+      "Tumour",
+      "Haematoma",
+      "Faecaloma"
+    ],
+    "additionalInvestigations": [
+      "CT abdomen: Best test; gas bubbles in a mass",
+      "X-ray: Shows the marker strip, if there is one"
+    ],
+    "redFlags": [
+      "Blocked bowel or sepsis in someone with a past operation"
+    ],
+    "prognosis": "Good once removed.",
+    "pitfalls": [
+      "Biopsy or cancer surgery without asking about past operations",
+      "Hiding the error"
+    ],
+    "management": [
+      "Remove it: Keyhole if found early",
+      "Fluids and antibiotics",
+      "Tell the person openly and report the event",
+      "Count swabs, and X-ray when the count is unsure: Prevention"
+    ],
+    "references": [
+      "Delayed intestinal obstruction from an unintentionally retained surgical gauze. Patient Safety in Surgery, 2023. https://link.springer.com/article/10.1186/s13037-023-00371-y"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Delayed intestinal obstruction from an unintentionally retained surgical gauze. Patient Safety in Surgery, 2023",
+      "kind": "web",
+      "url": "https://link.springer.com/article/10.1186/s13037-023-00371-y"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "gossypiboma-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "CT abdomen",
+          "cells": [
+            {
+              "text": "Best test; gas bubbles in a mass"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "X-ray",
+          "cells": [
+            {
+              "text": "Shows the marker strip, if there is one"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "gossypiboma-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Remove it",
+          "cells": [
+            {
+              "text": "Keyhole if found early"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Count swabs, and X-ray when the count is unsure",
+          "cells": [
+            {
+              "text": "Prevention"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

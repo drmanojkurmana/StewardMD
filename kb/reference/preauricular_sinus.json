@@ -1,0 +1,154 @@
+{
+  "id": "preauricular_sinus",
+  "name": "Preauricular sinus",
+  "hyTerms": [
+    "Examination of ears, neck and hearing",
+    "Kidney ultrasound",
+    "Swab",
+    "First branchial cleft fistula",
+    "Epidermoid cyst",
+    "Infected lymph node",
+    "Leave it alone",
+    "Antibiotic, or needle drainage",
+    "Remove the whole tract when calm"
+  ],
+  "aliases": [
+    "preauricular pit",
+    "ear pit"
+  ],
+  "class": "non_infective",
+  "system": "ENT / Paediatrics",
+  "specialty": "ENT",
+  "referenceOnly": true,
+  "reference": {
+    "source": "A Defect-Based Reconstructive Strategy Following Preauricular Sinus Excision. Journal of Clinical Medicine, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Tiny hole in front of the ear since birth, mostly silent",
+      "Can leak, swell or form an abscess again and again"
+    ],
+    "pathophysiology": "The small mounds that build the ear do not join fully.",
+    "additionalDifferentials": [
+      "First branchial cleft fistula",
+      "Epidermoid cyst",
+      "Infected lymph node"
+    ],
+    "additionalInvestigations": [
+      "Examination of ears, neck and hearing: Neck pits or deafness suggest branchio-oto-renal syndrome",
+      "Kidney ultrasound: If there are other ear defects, deafness or a family history",
+      "Swab: Infected"
+    ],
+    "redFlags": [
+      "Abscess or spreading redness"
+    ],
+    "prognosis": "Harmless in most. Can return if part of the tract is left.",
+    "pitfalls": [
+      "Repeated cutting and draining with no later removal"
+    ],
+    "management": [
+      "Leave it alone: Silent",
+      "Antibiotic, or needle drainage: Infected",
+      "Remove the whole tract when calm: Repeated infection"
+    ],
+    "references": [
+      "A Defect-Based Reconstructive Strategy Following Preauricular Sinus Excision. Journal of Clinical Medicine, 2026. https://www.mdpi.com/2077-0383/15/23/9268"
+    ],
+    "crossLinks": [
+      "branchio_oto_renal_syndrome"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "A Defect-Based Reconstructive Strategy Following Preauricular Sinus Excision. Journal of Clinical Medicine, 2026",
+      "kind": "web",
+      "url": "https://www.mdpi.com/2077-0383/15/23/9268"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "preauricular_sinus-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Examination of ears, neck and hearing",
+          "cells": [
+            {
+              "text": "Neck pits or deafness suggest branchio-oto-renal syndrome"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Kidney ultrasound",
+          "cells": [
+            {
+              "text": "If there are other ear defects, deafness or a family history"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Swab",
+          "cells": [
+            {
+              "text": "Infected"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "preauricular_sinus-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Leave it alone",
+          "cells": [
+            {
+              "text": "Silent"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Antibiotic, or needle drainage",
+          "cells": [
+            {
+              "text": "Infected"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Remove the whole tract when calm",
+          "cells": [
+            {
+              "text": "Repeated infection"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

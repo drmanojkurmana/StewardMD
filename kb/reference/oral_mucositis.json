@@ -1,0 +1,132 @@
+{
+  "id": "oral_mucositis",
+  "name": "Oral mucositis",
+  "hyTerms": [
+    "Look and grade (WHO scale)",
+    "Swab",
+    "Blood count",
+    "Oral thrush",
+    "Herpes simplex",
+    "Graft versus host disease",
+    "Aphthous ulcers",
+    "Benzydamine, numbing gel or stronger pain relief",
+    "Ice chips, light therapy or palifermin",
+    "Feeding support",
+    "Avoid tobacco, alcohol and spicy or acid food"
+  ],
+  "aliases": [
+    "chemotherapy mouth ulcers",
+    "radiation mucositis"
+  ],
+  "class": "non_infective",
+  "system": "Oncology / Dentistry",
+  "specialty": "Oncology / Dentistry",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Oncological-Therapy Related Oral Mucositis as an Interdisciplinary Problem. International Journal of Environmental Research and Public Health, 2020",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Sore red mouth, then ulcers on cheeks, tongue edge, floor of mouth and soft palate",
+      "About a week after chemotherapy, healing in two weeks",
+      "From the second week of head and neck radiotherapy, healing three to four weeks after it ends"
+    ],
+    "pathophysiology": "Treatment kills the fast-growing lining cells, and germs enter the raw surface.",
+    "additionalDifferentials": [
+      "Oral thrush",
+      "Herpes simplex",
+      "Graft versus host disease",
+      "Aphthous ulcers"
+    ],
+    "additionalInvestigations": [
+      "Look and grade (WHO scale)",
+      "Swab: Thrush or herpes suspected",
+      "Blood count: Neutropenia"
+    ],
+    "redFlags": [
+      "Fever with low neutrophils",
+      "Cannot drink or swallow tablets"
+    ],
+    "prognosis": "Heals when treatment ends, but can delay cancer treatment.",
+    "pitfalls": [
+      "Missing herpes or thrush on top"
+    ],
+    "management": [
+      "Gentle brushing, bland rinses, dental check before treatment",
+      "Benzydamine, numbing gel or stronger pain relief",
+      "Ice chips, light therapy or palifermin: Help in severe cases or high risk",
+      "Feeding support",
+      "Avoid tobacco, alcohol and spicy or acid food"
+    ],
+    "references": [
+      "Oncological-Therapy Related Oral Mucositis as an Interdisciplinary Problem. International Journal of Environmental Research and Public Health, 2020. https://www.mdpi.com/1660-4601/17/7/2464"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Oncological-Therapy Related Oral Mucositis as an Interdisciplinary Problem. International Journal of Environmental Research and Public Health, 2020",
+      "kind": "web",
+      "url": "https://www.mdpi.com/1660-4601/17/7/2464"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "oral_mucositis-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Swab",
+          "cells": [
+            {
+              "text": "Thrush or herpes suspected"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood count",
+          "cells": [
+            {
+              "text": "Neutropenia"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "oral_mucositis-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Ice chips, light therapy or palifermin",
+          "cells": [
+            {
+              "text": "Help in severe cases or high risk"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

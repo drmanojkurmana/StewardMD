@@ -1,0 +1,111 @@
+{
+  "id": "radicular_cyst",
+  "name": "Radicular cyst",
+  "hyTerms": [
+    "Pulp test",
+    "Dental X-ray or cone beam CT",
+    "Pathology",
+    "Dentigerous cyst",
+    "Odontogenic keratocyst",
+    "Ameloblastoma",
+    "Healing scar after root treatment",
+    "Root canal treatment or removal of the tooth",
+    "Remove the cyst, or open it if large",
+    "X-ray until bone fills"
+  ],
+  "aliases": [
+    "periapical cyst",
+    "dental cyst",
+    "residual cyst"
+  ],
+  "class": "non_infective",
+  "system": "Dentistry",
+  "specialty": "Dentistry / Oral Surgery",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Development and Treatment of Radicular Cyst in Pediatric Patient: Case Report. Journal of Clinical Medicine, 2025",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Cyst at the root tip of a dead tooth",
+      "Often found by chance on X-ray, or as a jaw swelling"
+    ],
+    "pathophysiology": "Pulp death after decay or injury wakes up cells around the root, which form a cyst.",
+    "additionalDifferentials": [
+      "Dentigerous cyst",
+      "Odontogenic keratocyst",
+      "Ameloblastoma",
+      "Healing scar after root treatment"
+    ],
+    "additionalInvestigations": [
+      "Pulp test: Tooth does not respond",
+      "Dental X-ray or cone beam CT: Round dark area with a sharp edge at the root",
+      "Pathology"
+    ],
+    "redFlags": [
+      "Face swelling with fever",
+      "Numb lip"
+    ],
+    "prognosis": "Good once the dead tooth is treated.",
+    "pitfalls": [
+      "Removing a cyst at a live tooth without thinking of another cause"
+    ],
+    "management": [
+      "Root canal treatment or removal of the tooth",
+      "Remove the cyst, or open it if large",
+      "X-ray until bone fills"
+    ],
+    "references": [
+      "Development and Treatment of Radicular Cyst in Pediatric Patient: Case Report. Journal of Clinical Medicine, 2025. https://www.mdpi.com/2077-0383/14/2/452"
+    ],
+    "crossLinks": [
+      "dentigerous_cyst"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Development and Treatment of Radicular Cyst in Pediatric Patient: Case Report. Journal of Clinical Medicine, 2025",
+      "kind": "web",
+      "url": "https://www.mdpi.com/2077-0383/14/2/452"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "radicular_cyst-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Pulp test",
+          "cells": [
+            {
+              "text": "Tooth does not respond"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Dental X-ray or cone beam CT",
+          "cells": [
+            {
+              "text": "Round dark area with a sharp edge at the root"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

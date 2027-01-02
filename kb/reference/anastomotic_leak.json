@@ -1,0 +1,172 @@
+{
+  "id": "anastomotic_leak",
+  "name": "Anastomotic leak",
+  "hyTerms": [
+    "CRP trend",
+    "CT with contrast",
+    "MRI",
+    "Blood cultures and lactate",
+    "Prolonged postoperative ileus",
+    "Pelvic abscess from another cause",
+    "Pneumonia or urine infection",
+    "Pulmonary embolism",
+    "Resuscitation and antibiotics",
+    "Drain, or vacuum sponge through the rectum",
+    "Urgent operation",
+    "Diverting stoma"
+  ],
+  "aliases": [
+    "anastomotic leakage",
+    "bowel join leak",
+    "colorectal anastomotic leak"
+  ],
+  "class": "non_infective",
+  "system": "Surgery",
+  "specialty": "Colorectal Surgery",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Prevention, Recognition, and Management of Anastomotic Leakage and Pelvic Sepsis After Rectal Cancer Surgery. Journal of Clinical Medicine, 2026",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Fast pulse, fever, pelvic or belly pain, or a slow gut in the days after a bowel join",
+      "Happens in about 5 to 20% of low rectal joins",
+      "Often shows after discharge",
+      "Male sex, obesity, smoking, poor nutrition, radiotherapy and a very low join raise the risk"
+    ],
+    "pathophysiology": "The join fails to heal, so bowel content leaks and causes pelvic or general sepsis.",
+    "additionalDifferentials": [
+      "Prolonged postoperative ileus",
+      "Pelvic abscess from another cause",
+      "Pneumonia or urine infection",
+      "Pulmonary embolism"
+    ],
+    "additionalInvestigations": [
+      "CRP trend: A low value helps rule it out",
+      "CT with contrast: First scan",
+      "MRI: Small or old sinus",
+      "Blood cultures and lactate: Sepsis"
+    ],
+    "redFlags": [
+      "Sepsis, rigid belly or bowel content in the drain",
+      "New fast atrial fibrillation or confusion after bowel surgery"
+    ],
+    "prognosis": "Leaks that need a further operation carry a higher death rate: 3.9% against 1.5% at 90 days in one national series.",
+    "pitfalls": [
+      "Treating a fast pulse as pain",
+      "Believing a normal CT when the person looks ill"
+    ],
+    "management": [
+      "Resuscitation and antibiotics",
+      "Drain, or vacuum sponge through the rectum: Contained leak",
+      "Urgent operation: Unwell or free leak",
+      "Diverting stoma: Lowers the harm, does not prevent a leak"
+    ],
+    "references": [
+      "Prevention, Recognition, and Management of Anastomotic Leakage and Pelvic Sepsis After Rectal Cancer Surgery. Journal of Clinical Medicine, 2026. https://www.mdpi.com/2077-0383/15/16/6427"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Prevention, Recognition, and Management of Anastomotic Leakage and Pelvic Sepsis After Rectal Cancer Surgery. Journal of Clinical Medicine, 2026",
+      "kind": "web",
+      "url": "https://www.mdpi.com/2077-0383/15/16/6427"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "anastomotic_leak-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "CRP trend",
+          "cells": [
+            {
+              "text": "A low value helps rule it out"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CT with contrast",
+          "cells": [
+            {
+              "text": "First scan"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "MRI",
+          "cells": [
+            {
+              "text": "Small or old sinus"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Blood cultures and lactate",
+          "cells": [
+            {
+              "text": "Sepsis"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "anastomotic_leak-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Drain, or vacuum sponge through the rectum",
+          "cells": [
+            {
+              "text": "Contained leak"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Urgent operation",
+          "cells": [
+            {
+              "text": "Unwell or free leak"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Diverting stoma",
+          "cells": [
+            {
+              "text": "Lowers the harm, does not prevent a leak"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

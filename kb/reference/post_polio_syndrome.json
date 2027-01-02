@@ -1,0 +1,143 @@
+{
+  "id": "post_polio_syndrome",
+  "name": "Post-polio syndrome",
+  "hyTerms": [
+    "History and exclusion of other causes",
+    "EMG",
+    "Lung function and sleep study",
+    "Motor neurone disease",
+    "Pressure on a nerve or spine",
+    "Thyroid disease",
+    "Myopathy",
+    "Chronic fatigue syndrome",
+    "Pace activity, with gentle non-tiring exercise",
+    "Braces, sticks and wheelchair when useful",
+    "Night breathing support",
+    "Pain and swallowing care"
+  ],
+  "aliases": [
+    "PPS",
+    "late effects of polio"
+  ],
+  "class": "non_infective",
+  "system": "Neurology",
+  "specialty": "Neurology / Rehabilitation",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Post-Polio Syndrome Revisited. Neurology International, 2023",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "New weakness, tiredness and muscle pain 15 to 30 years after polio",
+      "Affects a quarter to two fifths of survivors",
+      "Cold is poorly tolerated; breathing or swallowing may weaken"
+    ],
+    "pathophysiology": "Nerve cells that took over extra muscle after polio wear out.",
+    "additionalDifferentials": [
+      "Motor neurone disease",
+      "Pressure on a nerve or spine",
+      "Thyroid disease",
+      "Myopathy",
+      "Chronic fatigue syndrome"
+    ],
+    "additionalInvestigations": [
+      "History and exclusion of other causes: Main method",
+      "EMG: Old and new nerve loss",
+      "Lung function and sleep study: Breathless or morning headache"
+    ],
+    "redFlags": [
+      "Morning headache or breathlessness lying down",
+      "Choking"
+    ],
+    "prognosis": "Usually slow.",
+    "pitfalls": [
+      "Hard training to exhaustion, which can worsen weakness",
+      "Calling it motor neurone disease"
+    ],
+    "management": [
+      "Pace activity, with gentle non-tiring exercise",
+      "Braces, sticks and wheelchair when useful",
+      "Night breathing support: Weak breathing",
+      "Pain and swallowing care"
+    ],
+    "references": [
+      "Post-Polio Syndrome Revisited. Neurology International, 2023. https://www.mdpi.com/2035-8377/15/2/35"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Post-Polio Syndrome Revisited. Neurology International, 2023",
+      "kind": "web",
+      "url": "https://www.mdpi.com/2035-8377/15/2/35"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "post_polio_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "History and exclusion of other causes",
+          "cells": [
+            {
+              "text": "Main method"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "EMG",
+          "cells": [
+            {
+              "text": "Old and new nerve loss"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Lung function and sleep study",
+          "cells": [
+            {
+              "text": "Breathless or morning headache"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "post_polio_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Night breathing support",
+          "cells": [
+            {
+              "text": "Weak breathing"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}
