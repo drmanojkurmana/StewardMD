@@ -1,0 +1,146 @@
+{
+  "id": "weismann_netter_syndrome",
+  "name": "Weismann-Netter-Stuhl syndrome",
+  "hyTerms": [
+    "X-rays of both legs",
+    "Calcium, phosphate, alkaline phosphatase and vitamin D",
+    "Rickets",
+    "Syphilis sabre shin",
+    "Paget disease",
+    "Fibrous dysplasia",
+    "Physiotherapy",
+    "Surgery",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "Weismann-Netter syndrome",
+    "tibioperoneal diaphyseal toxopachyosteosis"
+  ],
+  "class": "non_infective",
+  "system": "Orthopaedics",
+  "specialty": "Orthopaedics",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Weismann-Netter-Stuhl Syndrome. NORD, 2017",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Short adult or child with both shins bowed backward or forward since early life",
+      "Both tibia and fibula are curved, and walking is often late",
+      "Often labelled old rickets"
+    ],
+    "pathophysiology": "Cause unknown. It is thought to be dominant.",
+    "additionalDifferentials": [
+      "Rickets: Common wrong label",
+      "Syphilis sabre shin",
+      "Paget disease",
+      "Fibrous dysplasia"
+    ],
+    "additionalInvestigations": [
+      "X-rays of both legs: Bowing of tibia and fibula",
+      "Calcium, phosphate, alkaline phosphatase and vitamin D"
+    ],
+    "redFlags": [
+      "Pain with fever or swelling"
+    ],
+    "prognosis": "Most have few limits in daily life.",
+    "pitfalls": [
+      "Years of vitamin D for healed or absent rickets"
+    ],
+    "management": [
+      "Physiotherapy: If needed",
+      "Surgery: Only for trouble with function",
+      "Genetic counselling"
+    ],
+    "references": [
+      "Weismann-Netter-Stuhl Syndrome. NORD, 2017. https://rarediseases.org/rare-diseases/weismann-netter-stuhl-syndrome/"
+    ],
+    "crossLinks": []
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Weismann-Netter-Stuhl Syndrome. NORD, 2017",
+      "kind": "web",
+      "url": "https://rarediseases.org/rare-diseases/weismann-netter-stuhl-syndrome/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "weismann_netter_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "X-rays of both legs",
+          "cells": [
+            {
+              "text": "Bowing of tibia and fibula"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "weismann_netter_syndrome-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Rickets",
+          "cells": [
+            {
+              "text": "Common wrong label"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "weismann_netter_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Physiotherapy",
+          "cells": [
+            {
+              "text": "If needed"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Surgery",
+          "cells": [
+            {
+              "text": "Only for trouble with function"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

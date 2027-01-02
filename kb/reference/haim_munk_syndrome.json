@@ -1,0 +1,163 @@
+{
+  "id": "haim_munk_syndrome",
+  "name": "Haim-Munk syndrome",
+  "hyTerms": [
+    "Dental examination and X-ray",
+    "Hand X-ray",
+    "CTSC gene test",
+    "Papillon-Lefèvre syndrome",
+    "Mal de Meleda",
+    "Pachyonychia congenita",
+    "Psoriasis",
+    "Intensive gum care and antibiotics",
+    "Moisturising and softening creams",
+    "Retinoid by mouth",
+    "Special shoes",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "Cochin Jewish disorder",
+    "keratosis palmoplantaris with periodontopathia and onychogryposis"
+  ],
+  "class": "non_infective",
+  "system": "Dermatology / Dentistry",
+  "specialty": "Dermatology / Dentistry",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Haim-Munk Syndrome. NORD, 2008",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Thick red palms and soles from age 1 to 5 with early loss of teeth",
+      "Claw-like thick nails, long thin fingers and worn finger tips set it apart from Papillon-Lefèvre syndrome",
+      "Repeated skin infection with pus"
+    ],
+    "pathophysiology": "Autosomal recessive CTSC change, the same gene as Papillon-Lefèvre syndrome.",
+    "additionalDifferentials": [
+      "Papillon-Lefèvre syndrome: Same gene; nails and fingers are normal",
+      "Mal de Meleda",
+      "Pachyonychia congenita",
+      "Psoriasis"
+    ],
+    "additionalInvestigations": [
+      "Dental examination and X-ray: Bone loss, clear by age 3 to 5",
+      "Hand X-ray: Bone loss at finger tips",
+      "CTSC gene test: Confirms"
+    ],
+    "redFlags": [
+      "Spreading skin infection with fever"
+    ],
+    "prognosis": "Without treatment most permanent teeth are gone by about 16.",
+    "pitfalls": [
+      "Treating the skin and not the gums"
+    ],
+    "management": [
+      "Intensive gum care and antibiotics: Infections",
+      "Moisturising and softening creams",
+      "Retinoid by mouth",
+      "Special shoes",
+      "Genetic counselling"
+    ],
+    "references": [
+      "Haim-Munk Syndrome. NORD, 2008. https://rarediseases.org/rare-diseases/haim-munk-syndrome/"
+    ],
+    "crossLinks": [
+      "papillon_lefevre_syndrome"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Haim-Munk Syndrome. NORD, 2008",
+      "kind": "web",
+      "url": "https://rarediseases.org/rare-diseases/haim-munk-syndrome/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "haim_munk_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "Dental examination and X-ray",
+          "cells": [
+            {
+              "text": "Bone loss, clear by age 3 to 5"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hand X-ray",
+          "cells": [
+            {
+              "text": "Bone loss at finger tips"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "CTSC gene test",
+          "cells": [
+            {
+              "text": "Confirms"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "haim_munk_syndrome-ddx",
+      "kind": "ddx",
+      "title": "Look-alike conditions",
+      "rowHeader": "Condition",
+      "columns": [
+        "Key distinguishing feature"
+      ],
+      "rows": [
+        {
+          "parameter": "Papillon-Lefèvre syndrome",
+          "cells": [
+            {
+              "text": "Same gene; nails and fingers are normal"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "haim_munk_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Intensive gum care and antibiotics",
+          "cells": [
+            {
+              "text": "Infections"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}

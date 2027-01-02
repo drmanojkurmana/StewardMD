@@ -1,0 +1,153 @@
+{
+  "id": "catel_manzke_syndrome",
+  "name": "Catel-Manzke syndrome",
+  "hyTerms": [
+    "X-rays of both hands",
+    "Echocardiogram",
+    "TGDS gene test",
+    "Isolated Pierre Robin sequence",
+    "Desbuquois dysplasia type 1",
+    "Temtamy brachydactyly",
+    "Otopalatodigital syndrome",
+    "Lay the baby prone or support the airway",
+    "Cleft repair",
+    "Hand surgery",
+    "Heart care",
+    "Genetic counselling"
+  ],
+  "aliases": [
+    "Pierre Robin sequence with hyperphalangy",
+    "TGDS-related Catel-Manzke syndrome"
+  ],
+  "class": "non_infective",
+  "system": "Medical Genetics",
+  "specialty": "Medical Genetics / Hand Surgery",
+  "referenceOnly": true,
+  "reference": {
+    "source": "Catel-Manzke Syndrome. NORD, 2015",
+    "sourceEdition": "as cited",
+    "pages": null,
+    "clinicalPearls": [
+      "Newborn with a tiny jaw and cleft palate plus index fingers that stay bent",
+      "An extra small bone sits at the base of the index finger",
+      "Heart septal defects in some",
+      "Thinking is usually normal"
+    ],
+    "pathophysiology": "Autosomal recessive TGDS change in several families.",
+    "additionalDifferentials": [
+      "Isolated Pierre Robin sequence",
+      "Desbuquois dysplasia type 1",
+      "Temtamy brachydactyly",
+      "Otopalatodigital syndrome"
+    ],
+    "additionalInvestigations": [
+      "X-rays of both hands: Extra bone at the base of the index finger",
+      "Echocardiogram: Septal defects",
+      "TGDS gene test: Explains some"
+    ],
+    "redFlags": [
+      "Hard breathing or blue spells when lying on the back"
+    ],
+    "prognosis": "Good once breathing and feeding are safe. About 33 people were known by 2015.",
+    "pitfalls": [
+      "Not looking at the fingers in Pierre Robin sequence"
+    ],
+    "management": [
+      "Lay the baby prone or support the airway: First weeks",
+      "Cleft repair",
+      "Hand surgery: If the finger limits use",
+      "Heart care",
+      "Genetic counselling"
+    ],
+    "references": [
+      "Catel-Manzke Syndrome. NORD, 2015. https://rarediseases.org/rare-diseases/catel-manzke-syndrome/"
+    ],
+    "crossLinks": [
+      "pierre_robin_sequence"
+    ]
+  },
+  "review": {
+    "status": "ai_drafted",
+    "reviewedBy": null,
+    "reviewedAt": null,
+    "clinicianApproved": false
+  },
+  "version": 1,
+  "citations": [
+    {
+      "id": "c1",
+      "label": "Catel-Manzke Syndrome. NORD, 2015",
+      "kind": "web",
+      "url": "https://rarediseases.org/rare-diseases/catel-manzke-syndrome/"
+    }
+  ],
+  "valueTables": [
+    {
+      "id": "catel_manzke_syndrome-diagnostic",
+      "kind": "diagnostic",
+      "title": "Investigations and what they show",
+      "rowHeader": "Test",
+      "columns": [
+        "What it shows"
+      ],
+      "rows": [
+        {
+          "parameter": "X-rays of both hands",
+          "cells": [
+            {
+              "text": "Extra bone at the base of the index finger"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Echocardiogram",
+          "cells": [
+            {
+              "text": "Septal defects"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "TGDS gene test",
+          "cells": [
+            {
+              "text": "Explains some"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    },
+    {
+      "id": "catel_manzke_syndrome-treatment",
+      "kind": "treatment",
+      "title": "Management options, in order",
+      "rowHeader": "Option",
+      "columns": [
+        "Notes"
+      ],
+      "rows": [
+        {
+          "parameter": "Lay the baby prone or support the airway",
+          "cells": [
+            {
+              "text": "First weeks"
+            }
+          ],
+          "cite": "c1"
+        },
+        {
+          "parameter": "Hand surgery",
+          "cells": [
+            {
+              "text": "If the finger limits use"
+            }
+          ],
+          "cite": "c1"
+        }
+      ]
+    }
+  ]
+}
